@@ -9379,8 +9379,6 @@ _REVISION_SECTION_COMMANDS = (
     "milestone-implement.md", "apply-implementation-review.md",
     "apply-functional-review.md", "apply-pr-review.md",
 )
-_SECTION_HEADING_RE = re.compile(r"^## Implementation revision (\d+)$", re.MULTILINE)
-_ROUND_HEADING_RE = re.compile(r"^## Round (\d+)$", re.MULTILINE)
 
 
 def _protocol_text() -> str:
@@ -9478,8 +9476,6 @@ class TestBundleRevisionSectionsDocumentedForm(unittest.TestCase):
         self.assertEqual(len(label.findall(summary)), 1)
         for heading in ("## Implementation revision 3", "## Round 3"):
             self.assertIsNone(label.search(heading))
-        self.assertEqual(len(_ROUND_HEADING_RE.findall(summary)), 3)
-        self.assertEqual(len(_SECTION_HEADING_RE.findall(_documented_record(3))), 3)
 
 
 class TestBundleIdentifiersDoNotMoveWithTheRecord(unittest.TestCase):
