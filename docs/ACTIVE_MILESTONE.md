@@ -2,41 +2,48 @@
 
 ## Milestone
 
-W64: `payload-polish-4` (`process`, governing version `2.2`), branch `milestone/payload-polish-4`, base
-`f4926525ef73cc80eef3e5951f669591f8f76d23`. Release Workflow 2.29.15, a `fix:` patch. Row 57 of `docs/ROADMAP.md`. Issues
-RodrigoFAbreu/workflow#143, #119 and #113 (the still-open test pins). The plan is `docs/ai-workflow/PAYLOAD_POLISH_4_PLAN.md`
-(revision 2).
+W65: `payload-polish-5` (`process`, governing version `2.2`), branch `milestone/payload-polish-5`, base
+`4de6d4e8e3d324b1734ec66d68e105d34010433b`. Release Workflow 2.29.16, a `fix:` patch. Row 58 of `docs/ROADMAP.md`. Issues
+RodrigoFAbreu/workflow#190 (points 1, 2 and 4; point 3 dropped by the owner) and #221. The plan is
+`docs/ai-workflow/PAYLOAD_POLISH_5_PLAN.md` (revision 2).
 
 ## Goal
 
-Pin the errno text and the permissions hint of the `remove_failed` refusals of the remove command's delete step. No refusal
-order, command, exit code, message or working path changes.
+Three existing tests say exactly what they prove. No refusal order, command, exit code, message, command file or working path
+changes; no line of `workflow_retention.py` changes.
 
-## Outcome (complete)
+## Progress
 
-- CP1 (the errno and permissions pins of the remove delete step): complete. `test_t4_...` (`RetentionErrorPathsTwo`) pins the
-  exact message and next step of the open arm; `test_t12_...` (`RetentionRemove`) pins the `unlink`, in-folder `rmdir`,
-  not-empty `rmdir` and last `rmdir` arms, each in its own subtest. Only
-  `payload/scripts/workflow_state_completion_obligations_test.py` changes in `payload/`. Mutations m1 to m6 on scratch copies
-  fail exactly the subtests the plan names; the obligations suite still counts 322.
-- CP2 (release 2.29.15): complete. `WORKFLOW_RELEASE` and the protocol document's lines name 2.29.15 (protocol 1.5); the manifest
-  carries the version, the posture and the four changed records' sentence, `sha256` and `size`; the history row and stamp, the
-  `PayloadPolishFourReleaseTest` class (the 2.29.14 class gives up the pins a newer release owns) and roadmap row 57 (`Done`).
-- Self-review: the `unlink fails` subtest of `test_t12` now carries the no-write proof (the archive's bytes, `.ai-review/w00`
-  absent, the leftover minus 3 entries, the clean second run) and checks that the shown path is an entry of the folder whose
-  basename is the failing third call's, as D-Pins item 2 says; the `observed_run` docstring names its three arguments. The
-  manifest record of the obligations test moves with it (`sha256`, `size`); m1 still fails only that subtest.
-- Implementation review: `LOCAL_MODEL_IMPLEMENTATION_REVIEW` (round 1) and `MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW` (round 1) both
-  APPROVE the implementation bundle at `9fd9c5757ffa4c1b846f67b478526baea089b083`.
-- The functional review passed all eight flows (`flow-1` to `flow-8`, recorded by the orchestrator). The technical approval is
-  `CURRENT` (recorded by policy).
-- The six recorded Optional findings are dispositioned in `docs/ai-workflow/registry/payload-polish-4-dispositions.json` (two
-  dropped, four follow-ups to RodrigoFAbreu/workflow#221); the record is `docs/milestones/completed/payload-polish-4-findings.md`.
-- Nothing is pushed, merged or published. The installation (`.claude/`, `scripts/`, `.workflow-manager/`, managed blocks,
-  `.github/`) is untouched. Release 2.29.15 is published only after this work is merged to `main`.
+- CP1 (test hardening): complete (`d6d4b8b`). `no_write_proof` (`test_t12`, `RetentionRemove`) compares every survivor of a
+  stopped delete with the entry that was there and compares the observed deleted entries with the entries gone from the disk;
+  `observed_run` returns the observed names; the `unlink fails` subtest observes its deletions through `observed_run` and drops
+  the `assertRegex` and the two `assertIn` that the exact message and next step imply (the `next_step` equality stays); T6 replaces
+  its inferred count line with `set(rest) <= set(everything)`; T4 (`TestBundleRevisionSectionsDocumentedForm`) drops its two
+  builder-only assertions and the constants `_SECTION_HEADING_RE` and `_ROUND_HEADING_RE`. Only the two test files change in
+  `payload/` before the release checkpoint. Roadmap row 58 added (`Current`).
+- CP2 (release 2.29.16): complete (`88d4bc1`). `WORKFLOW_RELEASE` and the protocol document's lines name 2.29.16 (protocol 1.5);
+  the manifest carries the version, the posture and the five changed records' sentence, `sha256` and `size`; the history row and
+  stamp, the `PayloadPolishFiveReleaseTest` class (the 2.29.15 class gives up the pins a newer release owns) and roadmap row 58
+  (`Done`).
+- Self-review (measured at `88d4bc1`, each mutation on its own copy of a stock `stage-conformance` fixture, never in the
+  repository; "before" is the fixture with the two test files of `4de6d4e`):
+  - unmutated: obligations 322 OK and integration 385 OK, before and after;
+  - m1 (the `unlink` arm touches the entry it failed on): before, all 322 pass; after, only `test_t12` `the unlink fails`
+    fails, at the value comparison of `no_write_proof`. Re-measured on the edited test (which counts only `dir_fd` unlinks):
+    the failing third `unlink` is `a.txt`, a regular file;
+  - m3 (`_stopped` gives the hint only when `deleted == 0`): `the unlink fails`, `a directory that cannot be removed` and
+    `the folder itself cannot be removed` fail, before and after (after, `the unlink fails` fails at the kept `next_step`
+    equality);
+  - m4 (the `unlink` arm drops its errno text): only `the unlink fails` fails, before and after (after, at the `re.fullmatch`);
+  - m2 (a second label line in `_documented_summary`): only T4 fails, at the label count, before and after;
+  - F3 (T6's subset assertion): a scratch walk that leaves a new entry in `.removing/w00` when it stops fails only T6 (both
+    subtests, at the subset assertion). Without the subset assertion T6 still fails, but at its final rerun, because the rerun's
+    archive comparison refuses the new entry. Only when the walk also deletes the planted entry silently and the comparison
+    ignores it does the whole suite pass without the assertion. So the assertion is the first and most direct guard, and the
+    rerun is a second one;
+  - both touched classes under the Manager's reaper: status 0; `RetentionRemove` orphans are 119 `[git]`, all `exited`; the
+    revision-sections class has none.
 
 ## Next action
 
-`payload-polish-4` is complete (accepted by policy, `policy:bae758b4f4ce`). No roadmap item is ready for `PLANNING` in this
-repository: the open rows are waiting on the Controller (rows 12 and 13) or are deferred ("Later (open items)"). Run `/milestone-plan`
-when the next milestone is chosen. Nothing is pushed, merged or published; the release (Workflow 2.29.15) follows the merge.
+The implementation bundle is generated for the local implementation review. Nothing is pushed, merged or published.
