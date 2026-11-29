@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "work_item_id": "payload-polish-5",
+  "requirements": {
+    "R1": {
+      "description": "every point of RodrigoFAbreu/workflow#190 (1, 2 and 4; the owner dropped 3) and #221 (1 to 4 and the comment) is verified on main with file:line evidence and classified; only what is true is changed (#190 4, #221 1, 2 and 4); #190 1 and 2 and #221 3 are already fixed and recorded; a point that needs a behaviour change is recorded and excluded",
+      "checkpoint_ids": [
+        "CP1"
+      ]
+    },
+    "R2": {
+      "description": "#190 point 4: the two assertions of the revision-sections test T4 that test only the sample builder are dropped (with the constants only they used); the test still fails when the sample carries a second label line",
+      "checkpoint_ids": [
+        "CP1"
+      ]
+    },
+    "R3": {
+      "description": "#221 points 1, 2 and 4: test_t12's no-write proof compares the surviving leftover entries' values and the observed deleted entries with the disk, the unlink subtest observes its deletions, the duplicated checks the exact ones imply are dropped (the exact next-step assertion stays), and the redundant inferred count of the T6 test is dropped",
+      "checkpoint_ids": [
+        "CP1"
+      ]
+    },
+    "R4": {
+      "description": "each assertion change has an exact pin or a failure-only mutation run in a scratch copy of a staged fixture (results stated as the failing subtests over the whole obligations suite), the touched classes run under the reaper, and the suite counts do not move",
+      "checkpoint_ids": [
+        "CP1"
+      ]
+    },
+    "R5": {
+      "description": "release 2.29.16 (a fix: patch): manifest records and digests of the five changed shipped files, the protocol constant, the protocol document's lines, the release-history row, the release-test class and the roadmap row Done; every refusal order, exit code and message not named stays byte-identical",
+      "checkpoint_ids": [
+        "CP2"
+      ]
+    }
+  }
+}

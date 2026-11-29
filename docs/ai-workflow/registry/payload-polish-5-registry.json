@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "work_item_id": "payload-polish-5",
+  "plan_revision": 2,
+  "checkpoints": [
+    {
+      "id": "CP1",
+      "name": "Test hardening: the remove flow's leftover values and observed deletions, and the revision-sections assertion",
+      "depends_on": [],
+      "complexity": 1,
+      "session_target": 1
+    },
+    {
+      "id": "CP2",
+      "name": "Release 2.29.16",
+      "depends_on": [
+        "CP1"
+      ],
+      "complexity": 2,
+      "session_target": 1
+    }
+  ]
+}

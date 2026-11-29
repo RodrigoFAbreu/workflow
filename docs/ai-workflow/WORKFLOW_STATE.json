@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "active_work_item_id": null,
+  "active_work_item_id": "payload-polish-5",
   "work_items": {
     "workflow-repository-setup": {
       "work_item_type": "process",
@@ -50862,6 +50862,233 @@
         },
         "evaluated_at": "2026-11-26T06:41:36Z",
         "workflow_release": "2.29.14"
+      }
+    },
+    "payload-polish-5": {
+      "work_item_type": "process",
+      "work_item_kind": "process",
+      "work_item_id": "payload-polish-5",
+      "parent_work_item_id": null,
+      "plan_path": "docs/ai-workflow/PAYLOAD_POLISH_5_PLAN.md",
+      "registry_path": "docs/ai-workflow/registry/payload-polish-5-registry.json",
+      "mapping_path": "docs/ai-workflow/requirements/payload-polish-5-mapping.json",
+      "governing_workflow_version": "2.2",
+      "phase": "IMPLEMENTING",
+      "plan_revision": 2,
+      "implementation_revision": null,
+      "functional_review_round": null,
+      "base_commit": "4de6d4e8e3d324b1734ec66d68e105d34010433b",
+      "reviewed_implementation_head": null,
+      "current_checkpoint_id": null,
+      "last_completed_checkpoint_id": null,
+      "checkpoints": {},
+      "current_bundle_id": "ac0f9dabc51ccc86e505c9ba36e4e27422e9834e0298d3ecc7fdebd749bcea29",
+      "plan_approval": {
+        "status": "CURRENT",
+        "basis": "POLICY_SATISFIED",
+        "reviewed_bundle_id": "ac0f9dabc51ccc86e505c9ba36e4e27422e9834e0298d3ecc7fdebd749bcea29",
+        "approved_review_content_id": "36b06b05e77fc85b3d126f100587a153b12348e160d14833338480630ea33f23",
+        "review_content_manifest": [
+          {
+            "path": "docs/ai-workflow/PAYLOAD_POLISH_5_PLAN.md",
+            "exists": true,
+            "mode": "100644",
+            "blob": "d3c74b4b8469d297b93d750fe7e69d4e4225039b"
+          },
+          {
+            "path": "docs/ai-workflow/registry/payload-polish-5-registry.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "765a13ec82838dc081c428a4c55a8a8f725a79d5"
+          },
+          {
+            "path": "docs/ai-workflow/requirements/payload-polish-5-mapping.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "0e3f9f85503deedc906e3f6f7401e3f3af05459a"
+          }
+        ],
+        "reviewed_content_commit": null,
+        "legacy_evidence": null,
+        "user_confirmation": "policy:bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+        "waived_guarantees": [],
+        "recorded_at": "2026-11-29T02:29:58Z",
+        "policy_evidence": {
+          "policy_digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+          "policy_source": "default",
+          "file_digest": null,
+          "adopted_digest": null,
+          "adopted_at": null,
+          "requirements": [
+            {
+              "id": "gate_reachable",
+              "met": true,
+              "detail": "the approval gate is reachable"
+            },
+            {
+              "id": "verdict_approve_bound",
+              "met": true,
+              "detail": "the latest verdict is APPROVE and names the current bundle"
+            },
+            {
+              "id": "distinct_reviewer_models",
+              "met": true,
+              "detail": "families 'anthropic' and 'openai' differ"
+            },
+            {
+              "id": "review_evidence_audited",
+              "met": true,
+              "detail": "both stages carry the audit keys"
+            }
+          ],
+          "inputs": {
+            "review_content_id": "36b06b05e77fc85b3d126f100587a153b12348e160d14833338480630ea33f23",
+            "ledger": {
+              "local": {
+                "bundle_id": "ac0f9dabc51ccc86e505c9ba36e4e27422e9834e0298d3ecc7fdebd749bcea29",
+                "verdict": "APPROVE",
+                "round": 2,
+                "verdict_sha256": "d8247ba8bbcfe58d361f05963d6c2ba060595f1beb64d76d5172039f0f2bd159",
+                "ledger_entry_sha256": "dc01189636246a9106c1bf0e01a0bfbc3f1303903d1cb4b15e66ab75f02d208e",
+                "run_ref": "session:local .ai-review/payload-polish-5/feedback/REVIEW_FEEDBACK.md",
+                "reviewer_model": "anthropic/claude-opus-5-5"
+              },
+              "manual": {
+                "bundle_id": "ac0f9dabc51ccc86e505c9ba36e4e27422e9834e0298d3ecc7fdebd749bcea29",
+                "verdict": "APPROVE",
+                "round": 2,
+                "verdict_sha256": "0eae260916bab1ac4690b866dc0c726ca7466bc1e6fff4e4e57697820fab78db",
+                "ledger_entry_sha256": "557fe3f6f411c8ee1214a730becc02a3a88796e52a159ac951184d26484ff842",
+                "run_ref": "codex:20261129T022657Z-9d8b8284",
+                "reviewer_model": "openai/gpt-6.1-sol"
+              }
+            },
+            "gate_status_digest": "208019226c6b1f204dc9cf40421b18bfb7dcdd87f3fee052ed0d7e6aa156165f"
+          },
+          "floor_digest": null,
+          "trust": {
+            "review_verdicts": "orchestrator"
+          },
+          "evaluated_at": "2026-11-29T02:29:58Z",
+          "workflow_release": "2.29.15"
+        }
+      },
+      "technical_approval": null,
+      "technical_review_block_pins": [],
+      "plan_review_stages": {
+        "review_content_id": "36b06b05e77fc85b3d126f100587a153b12348e160d14833338480630ea33f23",
+        "LOCAL_MODEL_PLAN_REVIEW": {
+          "bundle_id": "ac0f9dabc51ccc86e505c9ba36e4e27422e9834e0298d3ecc7fdebd749bcea29",
+          "verdict": "APPROVE",
+          "round": 2,
+          "completed_at": "2026-11-29T02:25:30Z",
+          "verdict_sha256": "d8247ba8bbcfe58d361f05963d6c2ba060595f1beb64d76d5172039f0f2bd159",
+          "run_ref": "session:local .ai-review/payload-polish-5/feedback/REVIEW_FEEDBACK.md",
+          "reviewer_model": "anthropic/claude-opus-5-5"
+        },
+        "MANUAL_EXTERNAL_PLAN_REVIEW": {
+          "bundle_id": "ac0f9dabc51ccc86e505c9ba36e4e27422e9834e0298d3ecc7fdebd749bcea29",
+          "verdict": "APPROVE",
+          "round": 2,
+          "completed_at": "2026-11-29T02:28:27Z",
+          "verdict_sha256": "0eae260916bab1ac4690b866dc0c726ca7466bc1e6fff4e4e57697820fab78db",
+          "run_ref": "codex:20261129T022657Z-9d8b8284",
+          "reviewer_model": "openai/gpt-6.1-sol"
+        }
+      },
+      "functional_acceptance_status": null,
+      "blocking_decisions": [],
+      "review_round_counts": {
+        "plan": {
+          "local": 2,
+          "external": 1
+        },
+        "implementation": {
+          "local": 0,
+          "external": 0
+        }
+      },
+      "state_revision": 9,
+      "last_transition": "2026-11-29T02:29:58Z",
+      "feedback_layout": "scoped",
+      "plan_review_binding": {
+        "status": "BOUND",
+        "at": "2026-11-29T02:23:05Z",
+        "consumed": {
+          "review_content_id": "b0eb11c6aa81a3c2218617a387ed09763964e9800d207316bcc4f961e6d4faa6",
+          "plan_revision": 1,
+          "legacy": false
+        },
+        "published": {
+          "review_content_id": "36b06b05e77fc85b3d126f100587a153b12348e160d14833338480630ea33f23",
+          "plan_revision": 2
+        },
+        "bound": {
+          "review_content_id": "36b06b05e77fc85b3d126f100587a153b12348e160d14833338480630ea33f23",
+          "bundle_id": "ac0f9dabc51ccc86e505c9ba36e4e27422e9834e0298d3ecc7fdebd749bcea29",
+          "plan_revision": 2
+        }
+      },
+      "consumed_plan_review_content_ids": [
+        "b0eb11c6aa81a3c2218617a387ed09763964e9800d207316bcc4f961e6d4faa6"
+      ],
+      "optional_findings": {
+        "F-4becad65f470": {
+          "digest": "4becad65f47048dff12b5eee4ca1480a459ede0d49ac3ed328b73ea7c15cd305",
+          "text": "D-Pins 4 changes which call fails in the unlink subtest. The old injector counted every `os.unlink` call; the new `failing` counts only calls made with a `dir_fd`. If any `unlink` without a `dir_fd` happens before the third deletion, the failing entry moves. The pinned message (\"3 entries\", the shown path checked against the recorded third attempt) keeps this honest, and D-Stop covers a mismatch. Still, the implementation record should state that the failing entry, and m1's result, were re-measured on the edited test.",
+          "raised": [
+            {
+              "stage": "plan",
+              "role": "LOCAL_MODEL_PLAN_REVIEW",
+              "round": 1,
+              "review_content_id": "b0eb11c6aa81a3c2218617a387ed09763964e9800d207316bcc4f961e6d4faa6",
+              "verdict": "REVISE",
+              "at": "2026-11-29T02:20:48Z"
+            }
+          ]
+        },
+        "F-6a49e445895b": {
+          "digest": "6a49e445895b2b5e5889ce63184ce184b478397970c85b4fe0e47247077510eb",
+          "text": "m1 (the `utime` on the entry the `unlink` failed on) is caught by the value comparison only when that entry is a regular file. For a symlink, `rr.files` records the link target and no mtime. The plan's measurement says m1 is caught, so the third unlinked entry is a file under the current walk order. A sentence naming that dependency would make the mutation's claim self-explaining.",
+          "raised": [
+            {
+              "stage": "plan",
+              "role": "LOCAL_MODEL_PLAN_REVIEW",
+              "round": 1,
+              "review_content_id": "b0eb11c6aa81a3c2218617a387ed09763964e9800d207316bcc4f961e6d4faa6",
+              "verdict": "REVISE",
+              "at": "2026-11-29T02:20:48Z"
+            }
+          ]
+        },
+        "F-c8075276999b": {
+          "digest": "c8075276999bbfce4dc8a748ecad400ff57e40b991b1d88e08286aa053b56c50",
+          "text": "F3 says CP1 checks the T6 subset pin with a scratch edit that adds an entry to the leftover: T6 must fail with the subset check and pass without it. CP1's **Verification** line and functional-review flow 4 list only m1 to m4. Adding this scratch check to both would make sure the implementation record reports it.",
+          "raised": [
+            {
+              "stage": "plan",
+              "role": "LOCAL_MODEL_PLAN_REVIEW",
+              "round": 2,
+              "review_content_id": "36b06b05e77fc85b3d126f100587a153b12348e160d14833338480630ea33f23",
+              "verdict": "APPROVE",
+              "at": "2026-11-29T02:25:30Z"
+            }
+          ]
+        },
+        "F-433e1824df70": {
+          "digest": "433e1824df7097d09500079b803ef72c1c6efa01376049056e44f975305c5a84",
+          "text": "Update requirement R3 in `docs/ai-workflow/requirements/payload-polish-5-mapping.json`: it still calls T6’s count assertion “redundant” and says it is dropped. Match D-Pins 6 by stating that it is replaced with a subset assertion preserving the guard against new leftover entries.",
+          "raised": [
+            {
+              "stage": "plan",
+              "role": "MANUAL_EXTERNAL_PLAN_REVIEW",
+              "round": 2,
+              "review_content_id": "36b06b05e77fc85b3d126f100587a153b12348e160d14833338480630ea33f23",
+              "verdict": "APPROVE",
+              "at": "2026-11-29T02:28:27Z"
+            }
+          ]
+        }
       }
     }
   }
