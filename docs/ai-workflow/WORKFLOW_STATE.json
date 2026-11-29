@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "active_work_item_id": "payload-polish-5",
+  "active_work_item_id": null,
   "work_items": {
     "workflow-repository-setup": {
       "work_item_type": "process",
@@ -50873,7 +50873,7 @@
       "registry_path": "docs/ai-workflow/registry/payload-polish-5-registry.json",
       "mapping_path": "docs/ai-workflow/requirements/payload-polish-5-mapping.json",
       "governing_workflow_version": "2.2",
-      "phase": "AWAITING_FUNCTIONAL_REVIEW",
+      "phase": "MILESTONE_COMPLETE",
       "plan_revision": 2,
       "implementation_revision": 1,
       "functional_review_round": null,
@@ -51142,8 +51142,8 @@
           "external": 1
         }
       },
-      "state_revision": 17,
-      "last_transition": "2026-11-29T03:41:51Z",
+      "state_revision": 18,
+      "last_transition": "2026-11-29T05:19:13Z",
       "feedback_layout": "scoped",
       "plan_review_binding": {
         "status": "BOUND",
@@ -51272,6 +51272,273 @@
           "run_ref": "codex:20261129T033909Z-3f258424",
           "reviewer_model": "openai/gpt-6.1-sol"
         }
+      },
+      "gate_evidence": {
+        "functional": {
+          "flow-1": {
+            "flow_id": "flow-1",
+            "status": "passed",
+            "head": "7af2aa6ec06ffc274f38436f6ff44f6abbb20785",
+            "ran_at": "2026-11-29T03:57:48Z",
+            "summary": {
+              "checklist_blob": "784705b9a8e9f824c56698b9bd039bef28eba5f3",
+              "text": "Exactly the five specified payload files changed; retention and command files are absent."
+            },
+            "log_digest": "f2d0ddb563efe449d4aa3942d6c0df4d4b6c21b8220e90e27243d878e490c692",
+            "run_ref": "controller:20261129T034618Z-b7f45a12",
+            "reporter": "workflow-controller 1.32.0",
+            "identity": "ac24b9642ad8f461e11d96518be225b25527f9c0233cebdfa64e7d06fd3e12d7",
+            "recorded_at": "2026-11-29T03:57:49Z"
+          },
+          "flow-2": {
+            "flow_id": "flow-2",
+            "status": "passed",
+            "head": "7af2aa6ec06ffc274f38436f6ff44f6abbb20785",
+            "ran_at": "2026-11-29T03:57:49Z",
+            "summary": {
+              "checklist_blob": "784705b9a8e9f824c56698b9bd039bef28eba5f3",
+              "text": "The requested diff is empty."
+            },
+            "log_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run_ref": "controller:20261129T034618Z-b7f45a12",
+            "reporter": "workflow-controller 1.32.0",
+            "identity": "ac24b9642ad8f461e11d96518be225b25527f9c0233cebdfa64e7d06fd3e12d7",
+            "recorded_at": "2026-11-29T03:57:49Z"
+          },
+          "flow-3": {
+            "flow_id": "flow-3",
+            "status": "passed",
+            "head": "7af2aa6ec06ffc274f38436f6ff44f6abbb20785",
+            "ran_at": "2026-11-29T03:57:49Z",
+            "summary": {
+              "checklist_blob": "784705b9a8e9f824c56698b9bd039bef28eba5f3",
+              "text": "RetentionRemove: 25 OK; TestBundleRevisionSectionsDocumentedForm: 2 OK."
+            },
+            "log_digest": "1b00cb1ef8576eb34bbad176b0251ae804f3ccc8221472cfdd406acb4ed4b4db",
+            "run_ref": "controller:20261129T034618Z-b7f45a12",
+            "reporter": "workflow-controller 1.32.0",
+            "identity": "ac24b9642ad8f461e11d96518be225b25527f9c0233cebdfa64e7d06fd3e12d7",
+            "recorded_at": "2026-11-29T03:57:49Z"
+          },
+          "flow-4": {
+            "flow_id": "flow-4",
+            "status": "passed",
+            "head": "7af2aa6ec06ffc274f38436f6ff44f6abbb20785",
+            "ran_at": "2026-11-29T05:17:55Z",
+            "summary": {
+              "checklist_blob": "784705b9a8e9f824c56698b9bd039bef28eba5f3",
+              "text": "All four mutations (m1, m3, m4, m2), each on its own fixture copy whose only diff was the mutation (plus, for \"before\", the two test files from 4de6d4e), failed exactly the sets in the Expected column, before and after."
+            },
+            "log_digest": "c8935094a90157233d2c1601d8fe5c245d80bd63a2045ac5f438e93205a5830e",
+            "run_ref": "claude-functional:w66-functional-r1",
+            "reporter": "manager claude-functional.sh (Sonnet 5.5)",
+            "identity": "ac24b9642ad8f461e11d96518be225b25527f9c0233cebdfa64e7d06fd3e12d7",
+            "recorded_at": "2026-11-29T05:17:55Z"
+          },
+          "flow-5": {
+            "flow_id": "flow-5",
+            "status": "passed",
+            "head": "7af2aa6ec06ffc274f38436f6ff44f6abbb20785",
+            "ran_at": "2026-11-29T05:17:55Z",
+            "summary": {
+              "checklist_blob": "784705b9a8e9f824c56698b9bd039bef28eba5f3",
+              "text": "The reaper ran both commands with status 0 (RetentionRemove 25 OK, 119 orphans, all exited; the revision-sections class 2 OK, 0 orphans); one of the 119 orphans has the cmdline `git maintenance run --auto --quiet --detach` instead of `[git]` (see Notes)."
+            },
+            "log_digest": "d5a4b1bf959e2586d61f2641d613a61b148f5e174aa80ab7784303e859595dea",
+            "run_ref": "claude-functional:w66-functional-r1",
+            "reporter": "manager claude-functional.sh (Sonnet 5.5)",
+            "identity": "ac24b9642ad8f461e11d96518be225b25527f9c0233cebdfa64e7d06fd3e12d7",
+            "recorded_at": "2026-11-29T05:17:55Z"
+          },
+          "flow-6": {
+            "flow_id": "flow-6",
+            "status": "passed",
+            "head": "7af2aa6ec06ffc274f38436f6ff44f6abbb20785",
+            "ran_at": "2026-11-29T05:17:55Z",
+            "summary": {
+              "checklist_blob": "784705b9a8e9f824c56698b9bd039bef28eba5f3",
+              "text": "(a) the nine suites, (b) tools/docs and the checker, (c), (d) and (e) (407 OK, workflow-2.29.16.tar.gz with the expected archive_sha256) all match the Expected column."
+            },
+            "log_digest": "c8f3ea010230c838434397dc86180048c4cef519e8e17f1dca7d34bc31993a6a",
+            "run_ref": "claude-functional:w66-functional-r1",
+            "reporter": "manager claude-functional.sh (Sonnet 5.5)",
+            "identity": "ac24b9642ad8f461e11d96518be225b25527f9c0233cebdfa64e7d06fd3e12d7",
+            "recorded_at": "2026-11-29T05:17:55Z"
+          },
+          "flow-7": {
+            "flow_id": "flow-7",
+            "status": "passed",
+            "head": "7af2aa6ec06ffc274f38436f6ff44f6abbb20785",
+            "ran_at": "2026-11-29T03:57:50Z",
+            "summary": {
+              "checklist_blob": "784705b9a8e9f824c56698b9bd039bef28eba5f3",
+              "text": "The requested diff is empty."
+            },
+            "log_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "run_ref": "controller:20261129T034618Z-b7f45a12",
+            "reporter": "workflow-controller 1.32.0",
+            "identity": "ac24b9642ad8f461e11d96518be225b25527f9c0233cebdfa64e7d06fd3e12d7",
+            "recorded_at": "2026-11-29T03:57:50Z"
+          },
+          "flow-8": {
+            "flow_id": "flow-8",
+            "status": "passed",
+            "head": "7af2aa6ec06ffc274f38436f6ff44f6abbb20785",
+            "ran_at": "2026-11-29T03:57:50Z",
+            "summary": {
+              "checklist_blob": "784705b9a8e9f824c56698b9bd039bef28eba5f3",
+              "text": "The complete diff of the two tests matches D-Pins 1 through 6, with no other changes."
+            },
+            "log_digest": "9e517cffa42408d8e8a9809b5f6bfb7c39a0644a8874e85e7aeb04c1f75a9c33",
+            "run_ref": "controller:20261129T034618Z-b7f45a12",
+            "reporter": "workflow-controller 1.32.0",
+            "identity": "ac24b9642ad8f461e11d96518be225b25527f9c0233cebdfa64e7d06fd3e12d7",
+            "recorded_at": "2026-11-29T03:57:50Z"
+          }
+        },
+        "pr": {
+          "pr": {
+            "number": 223,
+            "url": "https://github.com/RodrigoFAbreu/workflow/pull/223"
+          },
+          "state": "open",
+          "head": "7af2aa6ec06ffc274f38436f6ff44f6abbb20785",
+          "review_decision": null,
+          "reviewed_head": null,
+          "checks": {
+            "state": "success",
+            "failing": []
+          },
+          "review_id": null,
+          "findings": null,
+          "identity_at_head": "ac24b9642ad8f461e11d96518be225b25527f9c0233cebdfa64e7d06fd3e12d7",
+          "observed_at": "2026-11-29T05:19:13Z",
+          "ingest_seq": 1,
+          "repository": "RodrigoFAbreu/workflow",
+          "queried_commit": "ee8c37b07450edf0e18f2ef320ee8cf5bddfafb1",
+          "provenance": {
+            "source": "workflow_gh",
+            "fetched_by": {
+              "name": "workflow-gh",
+              "version": "pr-list-v1"
+            },
+            "fetched_at": "2026-11-29T05:19:13Z",
+            "raw_sha256": "af2a7382143a30c4e37abd50ac73b6fb706738994f6cd768178ac87f06b99e5c",
+            "run_ref": null,
+            "gh_path": "/usr/bin/gh",
+            "gh_sha256": "978350509c2883379c95475668f0173a838512fa57d52a0dde4a0579be7c1cbb"
+          },
+          "fact_id": "7c3923535ea8654d82b0cfa6e2704979ad3298e787690257ba3675237e7b0840"
+        },
+        "pr_reported": null,
+        "pr_keys": {
+          "reopened_for": [],
+          "applied": [],
+          "ingest_seq": 1
+        }
+      },
+      "acceptance_satisfaction": {
+        "policy_digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+        "policy_source": "default",
+        "file_digest": null,
+        "adopted_digest": null,
+        "floor_digest": null,
+        "requirements": [
+          {
+            "id": "checkpoints_complete",
+            "met": true,
+            "detail": "every checkpoint of the item's own registry is COMPLETE"
+          },
+          {
+            "id": "technical_approval_current",
+            "met": true,
+            "detail": "the technical approval is CURRENT for the content now"
+          },
+          {
+            "id": "functional_flows_passed",
+            "met": true,
+            "detail": "flows ['flow-1', 'flow-2', 'flow-3', 'flow-4', 'flow-5', 'flow-6', 'flow-7', 'flow-8'] passed at the approved content"
+          },
+          {
+            "id": "pr_fact_current",
+            "met": true,
+            "detail": "workflow_gh fact for PR #223 at 7af2aa6ec06ffc274f38436f6ff44f6abbb20785 is current"
+          },
+          {
+            "id": "no_standing_pr_objection",
+            "met": true,
+            "detail": "no CHANGES_REQUESTED decision and no failed check"
+          },
+          {
+            "id": "ci_green",
+            "met": true,
+            "detail": "checks are 'success'"
+          }
+        ],
+        "inputs": {
+          "anchor_commit": "ee8c37b07450edf0e18f2ef320ee8cf5bddfafb1",
+          "anchor_identity": "ac24b9642ad8f461e11d96518be225b25527f9c0233cebdfa64e7d06fd3e12d7",
+          "technical_approval": {
+            "basis": "POLICY_SATISFIED",
+            "approved_review_content_id": "ac24b9642ad8f461e11d96518be225b25527f9c0233cebdfa64e7d06fd3e12d7",
+            "recorded_at": "2026-11-29T03:41:51Z"
+          },
+          "functional": {
+            "flow-1": {
+              "evidence_id": "0b17e0157462901ac3429aad15cb5f9f4a17e0841c74a7e9bbf86ef1f44a585a",
+              "log_digest": "f2d0ddb563efe449d4aa3942d6c0df4d4b6c21b8220e90e27243d878e490c692",
+              "run_ref": "controller:20261129T034618Z-b7f45a12"
+            },
+            "flow-2": {
+              "evidence_id": "5b8e5bf0e8dbaedc285fbb58d91f316fffcca14f1e153a7f490d8ac11d4ca598",
+              "log_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "run_ref": "controller:20261129T034618Z-b7f45a12"
+            },
+            "flow-3": {
+              "evidence_id": "66676cee15f6d31a6513c3c5ce6e8f85b8dc14b6a5569d3d72814b24bc748ec5",
+              "log_digest": "1b00cb1ef8576eb34bbad176b0251ae804f3ccc8221472cfdd406acb4ed4b4db",
+              "run_ref": "controller:20261129T034618Z-b7f45a12"
+            },
+            "flow-4": {
+              "evidence_id": "d2176827cf6970c4c2d04063b8ea0f6bbc60d7ab18b4a368fda2098394535652",
+              "log_digest": "c8935094a90157233d2c1601d8fe5c245d80bd63a2045ac5f438e93205a5830e",
+              "run_ref": "claude-functional:w66-functional-r1"
+            },
+            "flow-5": {
+              "evidence_id": "c43f84f2207cab9f34a85af04f8429ed891408317854bbc71ec979938b813ef1",
+              "log_digest": "d5a4b1bf959e2586d61f2641d613a61b148f5e174aa80ab7784303e859595dea",
+              "run_ref": "claude-functional:w66-functional-r1"
+            },
+            "flow-6": {
+              "evidence_id": "679cced1bf76b1745432c666eb985616a27771bb758554afcbb1a3ab60f7273b",
+              "log_digest": "c8f3ea010230c838434397dc86180048c4cef519e8e17f1dca7d34bc31993a6a",
+              "run_ref": "claude-functional:w66-functional-r1"
+            },
+            "flow-7": {
+              "evidence_id": "28fa29ac7ef26a7ff108a4f7e89cfd7a34d85b32fe7cd2332f60e4af0efb9eff",
+              "log_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "run_ref": "controller:20261129T034618Z-b7f45a12"
+            },
+            "flow-8": {
+              "evidence_id": "66836adfd1a0ae48b4af9208524f388d6d41cb9555b5b8e013e07743b46afd62",
+              "log_digest": "9e517cffa42408d8e8a9809b5f6bfb7c39a0644a8874e85e7aeb04c1f75a9c33",
+              "run_ref": "controller:20261129T034618Z-b7f45a12"
+            }
+          },
+          "pr": {
+            "fact_id": "7c3923535ea8654d82b0cfa6e2704979ad3298e787690257ba3675237e7b0840",
+            "head": "7af2aa6ec06ffc274f38436f6ff44f6abbb20785",
+            "provenance": "workflow_gh",
+            "raw_sha256": "af2a7382143a30c4e37abd50ac73b6fb706738994f6cd768178ac87f06b99e5c"
+          }
+        },
+        "trust": {
+          "review_verdicts": "orchestrator",
+          "functional_evidence": "orchestrator",
+          "pr_fact": "workflow_gh"
+        },
+        "evaluated_at": "2026-11-29T05:19:13Z",
+        "workflow_release": "2.29.15"
       }
     }
   }
