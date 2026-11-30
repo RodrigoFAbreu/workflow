@@ -51550,7 +51550,7 @@
       "registry_path": "docs/ai-workflow/registry/release-test-tidy-6-registry.json",
       "mapping_path": "docs/ai-workflow/requirements/release-test-tidy-6-mapping.json",
       "governing_workflow_version": "2.2",
-      "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+      "phase": "AWAITING_FUNCTIONAL_REVIEW",
       "plan_revision": 2,
       "implementation_revision": 1,
       "functional_review_round": null,
@@ -51655,7 +51655,90 @@
           "workflow_release": "2.29.16"
         }
       },
-      "technical_approval": null,
+      "technical_approval": {
+        "status": "CURRENT",
+        "basis": "POLICY_SATISFIED",
+        "reviewed_bundle_id": "8b20462149ce82ec8a377689ca40afbc250e4737a3f1fbd05d472ce012fd800f",
+        "approved_review_content_id": "284c9db53776eabdb0c6f1922b2dd319031563678e9687b87576d562e3022a8d",
+        "review_content_manifest": [
+          {
+            "path": "docs/ai-workflow/registry/release-test-tidy-6-artifacts.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "ee81e07aa3800984fe01d7455843019a489e386d"
+          },
+          {
+            "path": "tools/release/release_test.py",
+            "exists": true,
+            "mode": "100644",
+            "blob": "604a8a481b06640e3524899e0c17685c933e2d2c"
+          }
+        ],
+        "reviewed_content_commit": "83ad19285935c431f0afa57276fb472449c6249f",
+        "legacy_evidence": null,
+        "user_confirmation": "policy:bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+        "waived_guarantees": [],
+        "recorded_at": "2026-11-30T01:10:18Z",
+        "policy_evidence": {
+          "policy_digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+          "policy_source": "default",
+          "file_digest": null,
+          "adopted_digest": null,
+          "adopted_at": null,
+          "requirements": [
+            {
+              "id": "gate_reachable",
+              "met": true,
+              "detail": "the approval gate is reachable"
+            },
+            {
+              "id": "verdict_approve_bound",
+              "met": true,
+              "detail": "the latest verdict is APPROVE and names the current bundle"
+            },
+            {
+              "id": "distinct_reviewer_models",
+              "met": true,
+              "detail": "families 'anthropic' and 'openai' differ"
+            },
+            {
+              "id": "review_evidence_audited",
+              "met": true,
+              "detail": "both stages carry the audit keys"
+            }
+          ],
+          "inputs": {
+            "review_content_id": "284c9db53776eabdb0c6f1922b2dd319031563678e9687b87576d562e3022a8d",
+            "ledger": {
+              "local": {
+                "bundle_id": "8b20462149ce82ec8a377689ca40afbc250e4737a3f1fbd05d472ce012fd800f",
+                "verdict": "APPROVE",
+                "round": 1,
+                "verdict_sha256": "d709ec2e121447ce79c1e30868660741ef9900803c317c25214228243a2fe0a0",
+                "ledger_entry_sha256": "fec7e0916fe3041cd7cb02f30545804c55d8224c8b43f7b2ea31b772b42da135",
+                "run_ref": "session:local /home/rodrigo/Workspace/workflow/.ai-review/release-test-tidy-6/feedback/REVIEW_FEEDBACK.md",
+                "reviewer_model": "anthropic/claude-opus-5-5"
+              },
+              "manual": {
+                "bundle_id": "8b20462149ce82ec8a377689ca40afbc250e4737a3f1fbd05d472ce012fd800f",
+                "verdict": "APPROVE",
+                "round": 1,
+                "verdict_sha256": "09f4a9a16a6b559d5d401d20865fe9856bbf39640a40c3074bdb41a40e85c207",
+                "ledger_entry_sha256": "0a6d4a401c9c0dd3ba526197541ec04dc94bc0506e4cc08483e9e1b750b813ef",
+                "run_ref": "codex:20261130T010718Z-7e60d4e8",
+                "reviewer_model": "openai/gpt-6.1-sol"
+              }
+            },
+            "gate_status_digest": "208019226c6b1f204dc9cf40421b18bfb7dcdd87f3fee052ed0d7e6aa156165f"
+          },
+          "floor_digest": null,
+          "trust": {
+            "review_verdicts": "orchestrator"
+          },
+          "evaluated_at": "2026-11-30T01:10:18Z",
+          "workflow_release": "2.29.16"
+        }
+      },
       "technical_review_block_pins": [],
       "plan_review_stages": {
         "review_content_id": "95f4093417f085871ba806495515972c729929b8a261eafff44fe1c6b2c59945",
@@ -51686,12 +51769,12 @@
           "external": 1
         },
         "implementation": {
-          "local": 0,
-          "external": 0
+          "local": 1,
+          "external": 1
         }
       },
-      "state_revision": 12,
-      "last_transition": "2026-11-30T01:00:38Z",
+      "state_revision": 15,
+      "last_transition": "2026-11-30T01:10:18Z",
       "feedback_layout": "scoped",
       "plan_review_binding": {
         "status": "BOUND",
@@ -51812,6 +51895,41 @@
               "at": "2026-11-30T00:29:15Z"
             }
           ]
+        },
+        "F-715d5ffb542e": {
+          "digest": "715d5ffb542ebe18857e6cd6be325347d94b9b5c96d5effc699dc8662b25d909",
+          "text": "O1. `roadmap_row_is_done` checks the work item with a substring test (`item in row`), so `payload-polish-5` would also match a row naming only `payload-polish-50`. The row-number prefix and the release-anchored ending make a false pass unrealistic for rows 55 to 58, and the plan says \"contains `item`\", so this conforms. A later reuse could match the backticked form (`` `<item>` ``) instead.",
+          "raised": [
+            {
+              "stage": "implementation",
+              "role": "LOCAL_MODEL_IMPLEMENTATION_REVIEW",
+              "round": 1,
+              "review_content_id": "284c9db53776eabdb0c6f1922b2dd319031563678e9687b87576d562e3022a8d",
+              "verdict": "APPROVE",
+              "at": "2026-11-30T01:06:06Z"
+            }
+          ]
+        }
+      },
+      "implementation_review_stages": {
+        "review_content_id": "284c9db53776eabdb0c6f1922b2dd319031563678e9687b87576d562e3022a8d",
+        "LOCAL_MODEL_IMPLEMENTATION_REVIEW": {
+          "bundle_id": "8b20462149ce82ec8a377689ca40afbc250e4737a3f1fbd05d472ce012fd800f",
+          "verdict": "APPROVE",
+          "round": 1,
+          "completed_at": "2026-11-30T01:06:06Z",
+          "verdict_sha256": "d709ec2e121447ce79c1e30868660741ef9900803c317c25214228243a2fe0a0",
+          "run_ref": "session:local /home/rodrigo/Workspace/workflow/.ai-review/release-test-tidy-6/feedback/REVIEW_FEEDBACK.md",
+          "reviewer_model": "anthropic/claude-opus-5-5"
+        },
+        "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW": {
+          "bundle_id": "8b20462149ce82ec8a377689ca40afbc250e4737a3f1fbd05d472ce012fd800f",
+          "verdict": "APPROVE",
+          "round": 1,
+          "completed_at": "2026-11-30T01:09:00Z",
+          "verdict_sha256": "09f4a9a16a6b559d5d401d20865fe9856bbf39640a40c3074bdb41a40e85c207",
+          "run_ref": "codex:20261130T010718Z-7e60d4e8",
+          "reviewer_model": "openai/gpt-6.1-sol"
         }
       }
     }
