@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "work_item_id": "release-test-tidy-6",
+  "requirements": {
+    "R1": {
+      "description": "every point of RodrigoFAbreu/workflow#224 and the roadmap-row pins is verified on main with file:line evidence and classified; the two nits and the pins are true and are fixed, the other digest loops are KEEP",
+      "checkpoint_ids": [
+        "CP1"
+      ]
+    },
+    "R2": {
+      "description": "#224 point 1: the 2.29.16 class's method is renamed test_the_release_names_2_29_16_and_adds_no_record; #224 point 2: the duplicate all-records digest loop of the 2.29.15 class's sentence test is dropped, the current class keeps pinning the digests",
+      "checkpoint_ids": [
+        "CP1"
+      ]
+    },
+    "R3": {
+      "description": "the four roadmap-row pins become one shared helper (row starts with its number, names its work item, ends with Done, an optional 'accepted by policy; ' clause, the type clause and the exact release number) with its own tests on both wordings and failure-only cases (wrong release number, missing Done, other row, other item, other clause, trailing text)",
+      "checkpoint_ids": [
+        "CP1"
+      ]
+    },
+    "R4": {
+      "description": "the change is tests of the release source only: no shipped byte changes, no release (no version change, a test: title), the roadmap row 59 goes Current to Done, and failure-only mutations m1 to m5 and the reaper run are recorded",
+      "checkpoint_ids": [
+        "CP1"
+      ]
+    }
+  }
+}
