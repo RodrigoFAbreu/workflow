@@ -2,7 +2,7 @@
 
 ## Milestone
 
-**Awaiting functional review.** W66: `release-test-tidy-6` (`process`, governing version `2.2`), branch
+**Complete** (accepted by policy; no release, a `test:` change). W66: `release-test-tidy-6` (`process`, governing version `2.2`), branch
 `milestone/release-test-tidy-6`, base `a29c8da31c8149899908ee782c936fde6fde4026`. The plan is
 `docs/ai-workflow/RELEASE_TEST_TIDY_6_PLAN.md` (revision 2). Issue RodrigoFAbreu/workflow#224 (both nits) and the
 roadmap-row pins of the release tests; roadmap row 59. No release: the title is `test:` with impact `none`, and the
@@ -28,7 +28,8 @@ The release tests say exactly what they prove and stop breaking on the acceptanc
 
 ## Outcome
 
-Not yet. The item is at `AWAITING_FUNCTIONAL_REVIEW`; the functional flows below are the user's to run.
+Accepted by policy at `83ad192`: functional flows 1 to 6 passed, pull request #226 has green checks and no
+objection. The plan archive copy is `docs/milestones/completed/RELEASE_TEST_TIDY_6_PLAN.md`.
 
 ## Functional review checklist
 
@@ -99,4 +100,5 @@ child item for new or wider scope.
 
 ## Next action
 
-The user runs the checklist above and places any findings in `FUNCTIONAL_REVIEW.md`. No further automated step is pending.
+The next incomplete milestone in `docs/ROADMAP.md`, ready for `PLANNING`: run `/milestone-plan`. No backlog is declared and
+no roadmap row beyond row 59 is waiting, so name the next item when planning.
