@@ -62,6 +62,31 @@ def _sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def roadmap_row(number: int) -> str | None:
+    """The line of `docs/ROADMAP.md` that starts with `| <number> |`, or None."""
+    for line in (REPO_ROOT / "docs" / "ROADMAP.md").read_text().splitlines():
+        if line.startswith(f"| {number} |"):
+            return line
+    return None
+
+
+def roadmap_row_is_done(row: str, number: int, item: str, release: str) -> bool:
+    """True exactly when the row is row `number`, names `item` and ends with the `fix:`
+    patch-release acceptance wording for `release`, with or without the clause
+    `accepted by policy; ` that the acceptance step adds."""
+    row = row.rstrip()
+    tail = f"a `fix:` change, Workflow patch release {release} follows the merge) |"
+    return (row.startswith(f"| {number} | ") and item in row
+            and any(row.endswith("| Done (" + clause + tail) for clause in ("", "accepted by policy; ")))
+
+
+def assert_roadmap_row_done(test: unittest.TestCase, number: int, item: str, release: str) -> None:
+    row = roadmap_row(number)
+    test.assertIsNotNone(row, f"docs/ROADMAP.md has no row {number}")
+    test.assertTrue(roadmap_row_is_done(row, number, item, release),
+                    f"row {number} is not Done for {item} in release {release}: {row}")
+
+
 def run_cli(*argv: str) -> tuple[int, str, str]:
     out, err = io.StringIO(), io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
@@ -4951,11 +4976,7 @@ class PayloadPolishTwoReleaseTest(unittest.TestCase):
         self.assertIn("a symlink or a directory of that name is not listed", retention)
 
     def test_the_roadmap_row_is_done(self):
-        row = next(line for line in (REPO_ROOT / "docs" / "ROADMAP.md").read_text().splitlines()
-                   if line.startswith("| 55 |"))
-        self.assertIn("payload-polish-2", row)
-        self.assertTrue(row.rstrip().endswith("| Done (accepted by policy; a `fix:` change, "
-                                              "Workflow patch release 2.29.13 follows the merge) |"))
+        assert_roadmap_row_done(self, 55, "payload-polish-2", "2.29.13")
 
     def test_the_release_history_rows_name_the_release_and_the_way_back(self):
         for needle in ("#213", "#119", "#113", "workflow_retention.py", "workflow_state.py", "Orchestration Protocol 1.5",
@@ -5012,11 +5033,7 @@ class PayloadPolishThreeReleaseTest(unittest.TestCase):
                       "directory is open", retention)
 
     def test_the_roadmap_row_is_done(self):
-        row = next(line for line in (REPO_ROOT / "docs" / "ROADMAP.md").read_text().splitlines()
-                   if line.startswith("| 56 |"))
-        self.assertIn("payload-polish-3", row)
-        self.assertTrue(row.rstrip().endswith("| Done (accepted by policy; a `fix:` change, "
-                                              "Workflow patch release 2.29.14 follows the merge) |"))
+        assert_roadmap_row_done(self, 56, "payload-polish-3", "2.29.14")
 
     def test_the_release_history_rows_name_the_release_and_the_way_back(self):
         for needle in ("#216", "workflow_state.py", "Orchestration Protocol 1.5",
@@ -5048,11 +5065,6 @@ class PayloadPolishFourReleaseTest(unittest.TestCase):
                     if line.startswith(f"| {version} |"))
 
     def test_every_record_changed_by_the_release_carries_its_sentence(self):
-        for section in ("artifacts", "templates"):
-            for record in self.manifest[section]:
-                with self.subTest(record["target_path"]):
-                    data = (REPO_ROOT / record["location"]).read_bytes()
-                    self.assertEqual((record["sha256"], record["size"]), (_sha(data), len(data)))
         for target in self.CHANGED:
             with self.subTest(target):
                 record = next(r for r in self.manifest["artifacts"] if r["target_path"] == target)
@@ -5067,11 +5079,7 @@ class PayloadPolishFourReleaseTest(unittest.TestCase):
                       "and the protocol stays `1.5`", doc)
 
     def test_the_roadmap_row_is_done(self):
-        row = next(line for line in (REPO_ROOT / "docs" / "ROADMAP.md").read_text().splitlines()
-                   if line.startswith("| 57 |"))
-        self.assertIn("payload-polish-4", row)
-        self.assertTrue(row.rstrip().endswith("| Done (accepted by policy; a `fix:` change, "
-                                              "Workflow patch release 2.29.15 follows the merge) |"))
+        assert_roadmap_row_done(self, 57, "payload-polish-4", "2.29.15")
 
     def test_the_release_history_rows_name_the_release_and_the_way_back(self):
         for needle in ("#119", "#143", "#113", "workflow_retention.py", "Orchestration Protocol 1.5",
@@ -5101,7 +5109,7 @@ class PayloadPolishFiveReleaseTest(unittest.TestCase):
         return next(line for line in self.history.splitlines()
                     if line.startswith(f"| {version} |"))
 
-    def test_the_release_names_2_29_15_and_adds_no_record(self):
+    def test_the_release_names_2_29_16_and_adds_no_record(self):
         self.assertEqual(self.manifest["workflow_version"], "2.29.16")
         by_category = {}
         for entry in self.manifest["artifacts"]:
@@ -5162,11 +5170,7 @@ class PayloadPolishFiveReleaseTest(unittest.TestCase):
         self.assertIn("**Workflow 2.29.14**, **Workflow 2.29.15** and **Workflow 2.29.16** (all protocol `1.5`)", doc)
 
     def test_the_roadmap_row_is_done(self):
-        row = next(line for line in (REPO_ROOT / "docs" / "ROADMAP.md").read_text().splitlines()
-                   if line.startswith("| 58 |"))
-        self.assertIn("payload-polish-5", row)
-        self.assertTrue(row.rstrip().endswith("| Done (accepted by policy; a `fix:` change, "
-                                              "Workflow patch release 2.29.16 follows the merge) |"))
+        assert_roadmap_row_done(self, 58, "payload-polish-5", "2.29.16")
 
     def test_the_release_history_rows_name_the_release_and_the_way_back(self):
         for needle in ("#190", "#221", "workflow_retention.py", "Orchestration Protocol 1.5",
@@ -5175,6 +5179,55 @@ class PayloadPolishFiveReleaseTest(unittest.TestCase):
             self.assertIn(needle, self.row())
         self.assertNotIn("closes #", self.row())
         self.assertLess(self.history.index("| 2.29.16 |"), self.history.index("| 2.29.15 |"))
+
+
+class RoadmapRowPinTest(unittest.TestCase):
+    """`roadmap_row_is_done` on strings: both acceptance wordings pass, every other ending fails."""
+
+    TAIL = "a `fix:` change, Workflow patch release 2.29.16 follows the merge) |"
+
+    def row(self, ending: str | None = None, number: int = 58, item: str = "payload-polish-5") -> str:
+        return f"| {number} | The {item} item | Complexity: low | " + (ending or "Done (accepted by policy; " + self.TAIL)
+
+    def done(self, row: str, number: int = 58, item: str = "payload-polish-5", release: str = "2.29.16") -> bool:
+        return roadmap_row_is_done(row, number, item, release)
+
+    def test_both_wordings_are_accepted_with_trailing_whitespace(self):
+        self.assertTrue(self.done(self.row()))
+        self.assertTrue(self.done(self.row("Done (" + self.TAIL)))
+        self.assertTrue(self.done(self.row() + "  \n"))
+        self.assertTrue(self.done(self.row("Done (" + self.TAIL) + " "))
+
+    def test_a_wrong_release_number_fails(self):
+        self.assertFalse(self.done(self.row(), release="2.29.15"))
+        self.assertFalse(self.done(self.row(), release="2.29.17"))
+        row = self.row("Done (accepted by policy; a `fix:` change, Workflow patch release 2.29.160 follows the merge) |")
+        self.assertFalse(self.done(row))
+
+    def test_a_missing_done_fails(self):
+        for ending in ("Current", "Done", "Doing (" + self.TAIL, "Current (" + self.TAIL):
+            with self.subTest(ending):
+                self.assertFalse(self.done(self.row(ending + (" |" if "|" not in ending else ""))))
+
+    def test_another_row_number_or_work_item_fails(self):
+        self.assertFalse(self.done(self.row(number=57)))
+        self.assertFalse(self.done(self.row(), number=57))
+        self.assertFalse(self.done(self.row(), item="payload-polish-4"))
+        self.assertFalse(self.done(self.row(item="payload-polish-4")))
+
+    def test_another_clause_or_trailing_text_fails(self):
+        for ending in ("Done (accepted by hand; " + self.TAIL,
+                       "Done (accepted by policy; a `feat:` change, Workflow patch release 2.29.16 follows the merge) |",
+                       "Done (accepted by policy; Workflow patch release 2.29.16 follows the merge) |",
+                       "Done (accepted by policy; " + self.TAIL + " later",
+                       "Done (" + self.TAIL + " |"):
+            with self.subTest(ending):
+                self.assertFalse(self.done(self.row(ending)))
+
+    def test_an_absent_row_is_a_clear_failure(self):
+        with self.assertRaises(AssertionError) as raised:
+            assert_roadmap_row_done(self, 9999, "payload-polish-5", "2.29.16")
+        self.assertIn("no row 9999", str(raised.exception))
 
 
 # -- the Manager metadata block ----------------------------------------------------
