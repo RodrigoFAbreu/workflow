@@ -3261,19 +3261,46 @@ class BacklogPageTest(unittest.TestCase):
         this = next(item for item in items if item["id"] == "backlog-declare-wf")
         self.assertIsInstance(this["size"], int)
 
+    FIXTURE = (
+        "version: 1\n"
+        "items:\n"
+        "  - id: {first}\n"
+        "    title: A done item\n"
+        "    status: done\n"
+        "    order: 1\n"
+        '    release: "2.29.13"\n'
+        "  - id: {second}\n"
+        "    title: Another item\n"
+        "    status: done\n"
+        "    order: 2\n"
+        '    release: "2.29.14"\n'
+        "  - id: backlog-declare-wf\n"
+        "    title: This item\n"
+        "    status: in-progress\n"
+        "    order: 3\n"
+        "    size: 3\n")
+    FIXTURE_REQUIRED = ("backlog-declare-wf", "payload-polish-2", "release-test-tidy-6")
+
+    def fixture(self, first="payload-polish-2", second="release-test-tidy-6") -> bytes:
+        """A fixed in-memory backlog, independent of the live file's spelling."""
+        return self.FIXTURE.format(first=first, second=second).encode()
+
     def test_the_inventory_check_follows_parsed_semantics(self):
-        text = (REPO_ROOT / "docs/backlog.yaml").read_text()
-        quoted = text.replace("  - id: payload-polish-2\n", '  - id: "payload-polish-2"\n', 1)
-        underscored = text.replace("  - id: controller-c10\n", "  - id: controller_c10\n", 1)
-        self.assertNotEqual(quoted, text)
-        self.assertNotEqual(underscored, text)
-        required = ("backlog-declare-wf", "payload-polish-2", "release-test-tidy-6")
-        for variant in (quoted, underscored):
-            self.assert_inventory(self.parsed_items(variant.encode()), required)
-        missing = text.replace("  - id: payload-polish-3\n", "  - id: payload-polish-3x\n", 1)
+        for first, second in (("payload-polish-2", "release-test-tidy-6"),
+                              ('"payload-polish-2"', "release-test-tidy-6"),
+                              ("payload-polish-2", "'release-test-tidy-6'"),
+                              ("payload-polish-2", "release_test_tidy-6x")):
+            items = self.parsed_items(self.fixture(first, second))
+            if second.endswith("6x"):
+                with self.assertRaises(AssertionError):
+                    self.assert_inventory(items, self.FIXTURE_REQUIRED)
+            else:
+                self.assert_inventory(items, self.FIXTURE_REQUIRED)
+        underscored = self.parsed_items(self.fixture("controller_c10", "release-test-tidy-6"))
+        self.assertEqual(underscored[0]["id"], "controller_c10")
+        self.assert_inventory(underscored, ("backlog-declare-wf", "release-test-tidy-6"))
         with self.assertRaises(AssertionError):
-            self.assert_inventory(self.parsed_items(missing.encode()),
-                                  required + ("payload-polish-3",))
+            self.assert_inventory(underscored, self.FIXTURE_REQUIRED)
 
     def test_backlog_declare_wf_is_done(self):
         assert_item_done(self, "backlog-declare-wf", None)
