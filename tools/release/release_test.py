@@ -3177,7 +3177,8 @@ class BacklogPageTest(unittest.TestCase):
         file (or `file_text`) and its page (with one line changed when `page_edit`)."""
         tmp = Path(tempfile.mkdtemp(prefix="backlog-page-"))
         self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
-        subprocess.run(["git", "init", "-q", str(tmp)], check=True)
+        subprocess.run(["git", "init", "-q", str(tmp)], check=True,
+                       stdin=subprocess.DEVNULL, timeout=120)
         (tmp / "docs/ai-workflow").mkdir(parents=True)
         backlog = {"file": "docs/backlog.yaml", "roadmap": "docs/ROADMAP.md"}
         (tmp / self.FILES[0]).write_text(json.dumps({"backlog": backlog}))
@@ -3235,15 +3236,44 @@ class BacklogPageTest(unittest.TestCase):
     def test_the_declared_file_holds_this_item_and_the_pinned_done_items(self):
         status = json.loads(self.backlog(REPO_ROOT, "status").stdout)
         self.assertTrue(status["valid"])
-        text = (REPO_ROOT / "docs/backlog.yaml").read_text()
-        ids = re.findall(r"^  - id: (\S+)$", text, re.M)
-        for item in ("backlog-declare-wf", "payload-polish-2", "payload-polish-3",
-                     "payload-polish-4", "payload-polish-5", "release-test-tidy-6"):
+        items = self.parsed_items((REPO_ROOT / "docs/backlog.yaml").read_bytes())
+        self.assert_inventory(items, ("backlog-declare-wf", "payload-polish-2", "payload-polish-3",
+                                      "payload-polish-4", "payload-polish-5", "release-test-tidy-6",
+                                      "multi-worktree-closure"))
+
+    @staticmethod
+    def parsed_items(raw: bytes) -> list[dict]:
+        """The items as the backlog parser reads them, so quoting and the documented id rule
+        (`^[a-z0-9][a-z0-9_-]{0,63}$`) are the parser's, not a regex over the YAML spelling."""
+        sys.path.insert(0, str(REPO_ROOT / "scripts"))
+        try:
+            import workflow_backlog
+            return workflow_backlog.parse_and_validate(raw, REPO_ROOT)[0]["items"]
+        finally:
+            sys.path.remove(str(REPO_ROOT / "scripts"))
+
+    def assert_inventory(self, items: list[dict], required) -> None:
+        ids = [item["id"] for item in items]
+        for item in required:
             self.assertIn(item, ids)
-        block = text.split("  - id: backlog-declare-wf\n", 1)[1].split("\n  - id:", 1)[0]
-        self.assertRegex(block, r"(?m)^    size: \d+$")
-        for item in ids:
-            self.assertRegex(item, r"^[a-z0-9][a-z0-9-]*$")
+        for item_id in ids:
+            self.assertRegex(item_id, r"^[a-z0-9][a-z0-9_-]{0,63}$")
+        this = next(item for item in items if item["id"] == "backlog-declare-wf")
+        self.assertIsInstance(this["size"], int)
+
+    def test_the_inventory_check_follows_parsed_semantics(self):
+        text = (REPO_ROOT / "docs/backlog.yaml").read_text()
+        quoted = text.replace("  - id: payload-polish-2\n", '  - id: "payload-polish-2"\n', 1)
+        underscored = text.replace("  - id: controller-c10\n", "  - id: controller_c10\n", 1)
+        self.assertNotEqual(quoted, text)
+        self.assertNotEqual(underscored, text)
+        required = ("backlog-declare-wf", "payload-polish-2", "release-test-tidy-6")
+        for variant in (quoted, underscored):
+            self.assert_inventory(self.parsed_items(variant.encode()), required)
+        missing = text.replace("  - id: payload-polish-3\n", "  - id: payload-polish-3x\n", 1)
+        with self.assertRaises(AssertionError):
+            self.assert_inventory(self.parsed_items(missing.encode()),
+                                  required + ("payload-polish-3",))
 
     def test_backlog_declare_wf_is_done(self):
         assert_item_done(self, "backlog-declare-wf", None)
