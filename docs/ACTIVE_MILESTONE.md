@@ -26,8 +26,16 @@ writes. Only `docs/backlog.yaml`, `docs/ai-workflow/WORKFLOW_CONFIG.json` (the `
   `none`, agrees; `git diff 3c2b9f4` over the shipped and installed paths is empty. m4 (one release number changed in a
   scratch copy, page regenerated): exactly `PayloadPolishFourReleaseTest.test_the_roadmap_row_is_done` fails among the
   backlog tests.
-- CP2 (not started): `BacklogPageTest`, this item's own pin, and the item marked `done`.
+- CP2 (complete once committed, see `git log --grep 'Workflow-Checkpoint: CP2'`): `BacklogPageTest` (6 tests: the
+  repository's `check`/`status`, the stale-page and unknown-item-key and unknown-declaration-key failure paths each with a
+  no-write proof on a scratch copy built from a config the test writes, the file's ids and size, and this item's own pin
+  `assert_item_done(self, "backlog-declare-wf", None)`); `docs/backlog.yaml` sets this item `done` and `generate --replace`
+  rewrote the page (one row changed, `In progress` to `Done`). Verified: `BacklogPageTest` 6 tests OK; `check` exit 0 and
+  fresh; `tools/docs` 34 tests OK; `check_docs.py` OK; `check-manager-block` ok; `git diff 3c2b9f4` over
+  `payload fixtures templates manifest.json docs/release-history.md` is empty. The full `tools/release` run on the system
+  Python (no `zlib_ng`) has 15 failures and 27 errors, all in the reproduction, publication and updated-repository tests
+  that need the pinned runtime; none is a backlog test.
 
 ## Next action
 
-Run `/milestone-implement backlog-declare-wf` again for CP2.
+Run `/milestone-implement backlog-declare-wf` again: every checkpoint is complete, so it enters self-review.

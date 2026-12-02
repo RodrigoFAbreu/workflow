@@ -3160,6 +3160,95 @@ class BacklogReleaseTest(unittest.TestCase):
         self.assertFalse((tmp / "docs/ROADMAP.md").exists())
 
 
+class BacklogPageTest(unittest.TestCase):
+    """backlog-declare-wf (D-Stale-Page): this repository's declared backlog is valid and its
+    generated roadmap page is fresh, and the two failure paths of `check` stop without writing."""
+
+    SCRIPT = REPO_ROOT / "scripts" / "workflow_backlog.py"
+    FILES = ("docs/ai-workflow/WORKFLOW_CONFIG.json", "docs/backlog.yaml", "docs/ROADMAP.md")
+
+    def backlog(self, root: Path, *args: str) -> subprocess.CompletedProcess:
+        return subprocess.run([sys.executable, "-I", "-B", str(self.SCRIPT), "--repo-root", str(root), *args],
+                              cwd=root, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=120)
+
+    def scratch(self, *, config_extra: dict | None = None, file_text: str | None = None,
+                page_edit: bool = False) -> Path:
+        """A scratch copy of the declared backlog: a config the test writes itself, the repository's
+        file (or `file_text`) and its page (with one line changed when `page_edit`)."""
+        tmp = Path(tempfile.mkdtemp(prefix="backlog-page-"))
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        subprocess.run(["git", "init", "-q", str(tmp)], check=True)
+        (tmp / "docs/ai-workflow").mkdir(parents=True)
+        backlog = {"file": "docs/backlog.yaml", "roadmap": "docs/ROADMAP.md"}
+        (tmp / self.FILES[0]).write_text(json.dumps({"backlog": backlog}))
+        text = (REPO_ROOT / "docs/backlog.yaml").read_text() if file_text is None else file_text
+        (tmp / self.FILES[1]).write_text(text)
+        self.assertEqual(self.backlog(tmp, "generate", "--replace").returncode, 0)
+        if config_extra:
+            (tmp / self.FILES[0]).write_text(json.dumps({"backlog": dict(backlog, **config_extra)}))
+        if page_edit:
+            page = tmp / self.FILES[2]
+            original = page.read_text()
+            page.write_text(original.replace("| Done", "| Edited", 1))
+            self.assertNotEqual(page.read_text(), original)
+        return tmp
+
+    def snapshot(self, root: Path) -> dict[str, bytes]:
+        return {name: (root / name).read_bytes() for name in self.FILES}
+
+    def test_the_repository_backlog_is_valid_and_its_page_fresh(self):
+        checked = self.backlog(REPO_ROOT, "check")
+        self.assertEqual(checked.returncode, 0, checked.stderr)
+        self.assertEqual(json.loads(checked.stdout),
+                         {"declared": True, "fresh": True, "roadmap": "docs/ROADMAP.md"})
+        status = json.loads(self.backlog(REPO_ROOT, "status").stdout)
+        self.assertTrue(status["valid"])
+        self.assertTrue(status["roadmap_fresh"])
+
+    def test_a_stale_page_fails_check_and_nothing_is_written(self):
+        tmp = self.scratch(page_edit=True)
+        before = self.snapshot(tmp)
+        checked = self.backlog(tmp, "check")
+        self.assertEqual(checked.returncode, 1, checked.stderr)
+        self.assertIn("roadmap_stale", checked.stderr)
+        self.assertEqual(self.snapshot(tmp), before)
+
+    def test_an_unknown_item_key_fails_check_and_nothing_is_written(self):
+        text = (REPO_ROOT / "docs/backlog.yaml").read_text().replace(
+            "    status: done\n", "    status: done\n    bogus_key: 1\n", 1)
+        tmp = self.scratch()
+        (tmp / self.FILES[1]).write_text(text)
+        before = self.snapshot(tmp)
+        checked = self.backlog(tmp, "check")
+        self.assertEqual(checked.returncode, 2, checked.stderr)
+        self.assertIn("backlog_invalid", checked.stderr)
+        self.assertEqual(self.snapshot(tmp), before)
+
+    def test_an_unknown_declaration_key_fails_check_and_nothing_is_written(self):
+        tmp = self.scratch(config_extra={"bogus": True})
+        before = self.snapshot(tmp)
+        checked = self.backlog(tmp, "check")
+        self.assertEqual(checked.returncode, 2, checked.stderr)
+        self.assertIn("declaration_invalid", checked.stderr)
+        self.assertEqual(self.snapshot(tmp), before)
+
+    def test_the_declared_file_holds_this_item_and_the_pinned_done_items(self):
+        status = json.loads(self.backlog(REPO_ROOT, "status").stdout)
+        self.assertTrue(status["valid"])
+        text = (REPO_ROOT / "docs/backlog.yaml").read_text()
+        ids = re.findall(r"^  - id: (\S+)$", text, re.M)
+        for item in ("backlog-declare-wf", "payload-polish-2", "payload-polish-3",
+                     "payload-polish-4", "payload-polish-5", "release-test-tidy-6"):
+            self.assertIn(item, ids)
+        block = text.split("  - id: backlog-declare-wf\n", 1)[1].split("\n  - id:", 1)[0]
+        self.assertRegex(block, r"(?m)^    size: \d+$")
+        for item in ids:
+            self.assertRegex(item, r"^[a-z0-9][a-z0-9-]*$")
+
+    def test_backlog_declare_wf_is_done(self):
+        assert_item_done(self, "backlog-declare-wf", None)
+
+
 class HarnessNeutralReleaseTest(unittest.TestCase):
     """Release 2.18.0 (harness-neutral-commands): the new record, the counts and
     the release-history row. The current version, release constant and posture
