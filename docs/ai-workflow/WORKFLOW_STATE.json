@@ -52169,7 +52169,7 @@
       "registry_path": "docs/ai-workflow/registry/backlog-declare-wf-registry.json",
       "mapping_path": "docs/ai-workflow/requirements/backlog-declare-wf-mapping.json",
       "governing_workflow_version": "2.2",
-      "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+      "phase": "APPLYING_REVIEW_FEEDBACK",
       "plan_revision": 2,
       "implementation_revision": 2,
       "functional_review_round": null,
@@ -52309,12 +52309,12 @@
           "external": 1
         },
         "implementation": {
-          "local": 1,
-          "external": 1
+          "local": 2,
+          "external": 2
         }
       },
-      "state_revision": 17,
-      "last_transition": "2026-12-02T04:43:30Z",
+      "state_revision": 19,
+      "last_transition": "2026-12-02T05:17:34Z",
       "feedback_layout": "scoped",
       "plan_review_binding": {
         "status": "BOUND",
@@ -52449,16 +52449,44 @@
               "at": "2026-12-02T04:15:46Z"
             }
           ]
+        },
+        "F-763dc54d31d4": {
+          "digest": "763dc54d31d47a0015b50223be6999842f6324b6f9080104997c915bb15b2a92",
+          "text": "**O1: two sub-bullets of the earlier \"Later\" list are not named in any title.** `longer-term-evolution`'s title lists \"stronger transactional publication, a deprecation policy for old governing versions, compatibility contracts\". It does not name \"generalized repository-wide lifecycle leases\" or \"cheaper review convergence and review-history compaction\" (the latter arguably sits under `review-data-simplification`). The full text survives at `3c2b9f4`, and the file's header names that commit, so nothing is lost from history. A later backlog edit could add the two phrases if they are meant to stay visible on the page.",
+          "raised": [
+            {
+              "stage": "implementation",
+              "role": "LOCAL_MODEL_IMPLEMENTATION_REVIEW",
+              "round": 2,
+              "review_content_id": "2009a3c47e6ac67716ddcbab4dde94320e001ff49487fbb96a22b2bf7a44ffa6",
+              "verdict": "APPROVE",
+              "at": "2026-12-02T05:14:17Z"
+            }
+          ]
+        },
+        "F-c2869dae1b44": {
+          "digest": "c2869dae1b44b2da3f7c9a81716e1a40df88c9f2d55b32b2a27a61b6353985a1",
+          "text": "**O2: the plan still says \"13 items\" and \"the file's `items:` block, exactly\".** The file now has 14 because I2 was applied. This deviation was asked for by the review and is recorded in `IMPLEMENTATION_SUMMARY.md` (Round 2), and the plan is plan-stage-bound. Mention it in the acceptance or completion notes so a later reader does not count the items against D-File.",
+          "raised": [
+            {
+              "stage": "implementation",
+              "role": "LOCAL_MODEL_IMPLEMENTATION_REVIEW",
+              "round": 2,
+              "review_content_id": "2009a3c47e6ac67716ddcbab4dde94320e001ff49487fbb96a22b2bf7a44ffa6",
+              "verdict": "APPROVE",
+              "at": "2026-12-02T05:14:17Z"
+            }
+          ]
         }
       },
       "implementation_review_stages": {
-        "review_content_id": "f0031329f392fdfe765106f6914e7df67ef2ba2a18b357ddb8b409fd312943cf",
+        "review_content_id": "2009a3c47e6ac67716ddcbab4dde94320e001ff49487fbb96a22b2bf7a44ffa6",
         "LOCAL_MODEL_IMPLEMENTATION_REVIEW": {
-          "bundle_id": "eac71a1a586ae06b3c1fdd146c96edb9b2a953bd7232da69b3916fea2ac1dc49",
+          "bundle_id": "03462145ad31988dd06536565000f2b7ea7769fae3ea646bae9b01291c2af99c",
           "verdict": "APPROVE",
-          "round": 1,
-          "completed_at": "2026-12-02T04:15:46Z",
-          "verdict_sha256": "0ec0f82ac6c39fa8793cf5e4aa4d6b9b75f1102a7b17f3928b1002ebf9becffd",
+          "round": 2,
+          "completed_at": "2026-12-02T05:14:17Z",
+          "verdict_sha256": "89aca7e73cc8396d66660b0f350e164c36bbbbb5c0098d75a8c9b44258c22af4",
           "run_ref": "session:local .ai-review/backlog-declare-wf/feedback/REVIEW_FEEDBACK.md",
           "reviewer_model": "anthropic/claude-opus-5-5"
         },
