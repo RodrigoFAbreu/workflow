@@ -3207,7 +3207,7 @@ class BacklogPageTest(unittest.TestCase):
         self.assertTrue(status["roadmap_fresh"])
 
     def test_a_stale_page_fails_check_and_nothing_is_written(self):
-        tmp = self.scratch(page_edit=True)
+        tmp = self.scratch(page_edit=True, file_text=self.fixture().decode())
         before = self.snapshot(tmp)
         checked = self.backlog(tmp, "check")
         self.assertEqual(checked.returncode, 1, checked.stderr)
@@ -3215,9 +3215,10 @@ class BacklogPageTest(unittest.TestCase):
         self.assertEqual(self.snapshot(tmp), before)
 
     def test_an_unknown_item_key_fails_check_and_nothing_is_written(self):
-        text = (REPO_ROOT / "docs/backlog.yaml").read_text().replace(
-            "    status: done\n", "    status: done\n    bogus_key: 1\n", 1)
-        tmp = self.scratch()
+        valid = self.fixture().decode()
+        text = valid.replace("    status: done\n", "    status: done\n    bogus_key: 1\n", 1)
+        self.assertNotEqual(text, valid)
+        tmp = self.scratch(file_text=valid)
         (tmp / self.FILES[1]).write_text(text)
         before = self.snapshot(tmp)
         checked = self.backlog(tmp, "check")
