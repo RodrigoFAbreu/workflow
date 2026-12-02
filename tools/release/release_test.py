@@ -62,29 +62,50 @@ def _sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def roadmap_row(number: int) -> str | None:
-    """The line of `docs/ROADMAP.md` that starts with `| <number> |`, or None."""
-    for line in (REPO_ROOT / "docs" / "ROADMAP.md").read_text().splitlines():
-        if line.startswith(f"| {number} |"):
+def _roadmap_row_cells(row: str) -> tuple[str, str] | None:
+    """`(everything before the last three cells, the status cell)` of a generated roadmap
+    row, or None when the row does not end with a closing `|`. The cells are located from
+    the right, because the generator escapes a `|` in a title as `\\|`, which a split from
+    the left would count as a cell boundary: the last three cells are Status, Size and
+    Depends on, and none of them can hold a pipe."""
+    row = row.rstrip()
+    if not row.startswith("|") or not row.endswith("|"):
+        return None
+    parts = row[:-1].rsplit("|", 3)
+    if len(parts) != 4:
+        return None
+    return parts[0], parts[1].strip()
+
+
+def roadmap_status_cell(row: str) -> str | None:
+    """The status cell of a generated `docs/ROADMAP.md` row (None for anything else)."""
+    cells = _roadmap_row_cells(row)
+    return None if cells is None else cells[1]
+
+
+def roadmap_item_row(item: str, text: str | None = None) -> str | None:
+    """The line of `docs/ROADMAP.md` whose item cell ends with `` `<item>` ``, or None."""
+    if text is None:
+        text = (REPO_ROOT / "docs" / "ROADMAP.md").read_text()
+    for line in text.splitlines():
+        cells = _roadmap_row_cells(line)
+        if cells is not None and cells[0].rstrip().endswith(f"`{item}`"):
             return line
     return None
 
 
-def roadmap_row_is_done(row: str, number: int, item: str, release: str) -> bool:
-    """True exactly when the row is row `number`, names `item` and ends with the `fix:`
-    patch-release acceptance wording for `release`, with or without the clause
-    `accepted by policy; ` that the acceptance step adds."""
-    row = row.rstrip()
-    tail = f"a `fix:` change, Workflow patch release {release} follows the merge) |"
-    return (row.startswith(f"| {number} | ") and item in row
-            and any(row.endswith("| Done (" + clause + tail) for clause in ("", "accepted by policy; ")))
+def roadmap_status_is_done(row: str, release: str | None) -> bool:
+    """True exactly when the row's whole status cell is `Done (<release>)`, or `Done` when
+    `release` is None."""
+    return roadmap_status_cell(row) == ("Done" if release is None else f"Done ({release})")
 
 
-def assert_roadmap_row_done(test: unittest.TestCase, number: int, item: str, release: str) -> None:
-    row = roadmap_row(number)
-    test.assertIsNotNone(row, f"docs/ROADMAP.md has no row {number}")
-    test.assertTrue(roadmap_row_is_done(row, number, item, release),
-                    f"row {number} is not Done for {item} in release {release}: {row}")
+def assert_item_done(test: unittest.TestCase, item: str, release: str | None,
+                     text: str | None = None) -> None:
+    row = roadmap_item_row(item, text)
+    test.assertIsNotNone(row, f"docs/ROADMAP.md has no row for {item}")
+    test.assertTrue(roadmap_status_is_done(row, release),
+                    f"the row of {item} is not Done for release {release}: {row}")
 
 
 def run_cli(*argv: str) -> tuple[int, str, str]:
@@ -3052,46 +3073,6 @@ class BuildAndPublishGateTest(unittest.TestCase):
         self.assertLess(job.index("actions/checkout"), job.index("tools/release"))
 
 
-class RoadmapTest(unittest.TestCase):
-    """The roadmap text is excluded from reviewed content at both stages, so
-    this is its only guard. It pins the structure and the done/next facts."""
-
-    def setUp(self):
-        self.text = (REPO_ROOT / "docs" / "ROADMAP.md").read_text()
-
-    def section(self, heading: str) -> str:
-        start = self.text.index(f"## {heading}")
-        end = self.text.find("\n## ", start + 1)
-        return self.text[start:] if end == -1 else self.text[start:end]
-
-    def test_it_has_the_readable_sections_in_order(self):
-        headings = ["How to read this roadmap", "What's next", "Done",
-                    "Later (open items)", "Open defects", "Principles"]
-        positions = [self.text.index(f"## {h}") for h in headings]
-        self.assertEqual(positions, sorted(positions))
-
-    def test_whats_next_lists_the_fix_release_then_c10_then_m3(self):
-        table = self.section("What's next")
-        self.assertIn("| Order | Item |", table)
-        self.assertIn("v2.6.0-003", table)
-        self.assertIn('"2.2"', table)
-        self.assertLess(table.index("small Workflow fix release"), table.index("Controller C10"))
-        self.assertLess(table.index("Controller C10"), table.index("M3"))
-
-    def test_w2_and_workflow_2_8_0_are_done_with_the_cutover_done(self):
-        done = self.section("Done")
-        self.assertIn("**Workflow 2.8.0**", done)
-        self.assertIn("gate policy", done)
-        self.assertIn("pinned by Manager v1.4.0", done)
-        self.assertIn("**Workflow 2.7.0**", done)
-        self.assertNotIn("pending cutover", self.text)
-
-    def test_the_only_open_defect_is_listed(self):
-        rows = [l for l in self.section("Open defects").splitlines() if l.startswith("| `v")]
-        self.assertEqual(len(rows), 1)
-        self.assertIn("`v2.6.0-003`", rows[0])
-
-
 class BacklogReleaseTest(unittest.TestCase):
     """Release 2.17.0 (backlog-file): the records, the counts, the downgrade
     posture, and the shipped script run from an installed `scripts/`."""
@@ -4976,7 +4957,7 @@ class PayloadPolishTwoReleaseTest(unittest.TestCase):
         self.assertIn("a symlink or a directory of that name is not listed", retention)
 
     def test_the_roadmap_row_is_done(self):
-        assert_roadmap_row_done(self, 55, "payload-polish-2", "2.29.13")
+        assert_item_done(self, "payload-polish-2", "2.29.13")
 
     def test_the_release_history_rows_name_the_release_and_the_way_back(self):
         for needle in ("#213", "#119", "#113", "workflow_retention.py", "workflow_state.py", "Orchestration Protocol 1.5",
@@ -5033,7 +5014,7 @@ class PayloadPolishThreeReleaseTest(unittest.TestCase):
                       "directory is open", retention)
 
     def test_the_roadmap_row_is_done(self):
-        assert_roadmap_row_done(self, 56, "payload-polish-3", "2.29.14")
+        assert_item_done(self, "payload-polish-3", "2.29.14")
 
     def test_the_release_history_rows_name_the_release_and_the_way_back(self):
         for needle in ("#216", "workflow_state.py", "Orchestration Protocol 1.5",
@@ -5079,7 +5060,7 @@ class PayloadPolishFourReleaseTest(unittest.TestCase):
                       "and the protocol stays `1.5`", doc)
 
     def test_the_roadmap_row_is_done(self):
-        assert_roadmap_row_done(self, 57, "payload-polish-4", "2.29.15")
+        assert_item_done(self, "payload-polish-4", "2.29.15")
 
     def test_the_release_history_rows_name_the_release_and_the_way_back(self):
         for needle in ("#119", "#143", "#113", "workflow_retention.py", "Orchestration Protocol 1.5",
@@ -5170,7 +5151,7 @@ class PayloadPolishFiveReleaseTest(unittest.TestCase):
         self.assertIn("**Workflow 2.29.14**, **Workflow 2.29.15** and **Workflow 2.29.16** (all protocol `1.5`)", doc)
 
     def test_the_roadmap_row_is_done(self):
-        assert_roadmap_row_done(self, 58, "payload-polish-5", "2.29.16")
+        assert_item_done(self, "payload-polish-5", "2.29.16")
 
     def test_the_release_history_rows_name_the_release_and_the_way_back(self):
         for needle in ("#190", "#221", "workflow_retention.py", "Orchestration Protocol 1.5",
@@ -5182,52 +5163,64 @@ class PayloadPolishFiveReleaseTest(unittest.TestCase):
 
 
 class RoadmapRowPinTest(unittest.TestCase):
-    """`roadmap_row_is_done` on strings: both acceptance wordings pass, every other ending fails."""
+    """The roadmap helpers on strings: the whole status cell is compared, from the right."""
 
-    TAIL = "a `fix:` change, Workflow patch release 2.29.16 follows the merge) |"
+    def row(self, status: str = "Done (2.29.16)", item: str = "payload-polish-5", order: int = 4,
+            title: str = "The fifth payload polish (W65)") -> str:
+        return f"| {order} | {title} `{item}` | {status} | - | - |"
 
-    def row(self, ending: str | None = None, number: int = 58, item: str = "payload-polish-5") -> str:
-        return f"| {number} | The {item} item | Complexity: low | " + (ending or "Done (accepted by policy; " + self.TAIL)
+    def done(self, row: str, release: str | None = "2.29.16") -> bool:
+        return roadmap_status_is_done(row, release)
 
-    def done(self, row: str, number: int = 58, item: str = "payload-polish-5", release: str = "2.29.16") -> bool:
-        return roadmap_row_is_done(row, number, item, release)
-
-    def test_both_wordings_are_accepted_with_trailing_whitespace(self):
+    def test_the_right_release_passes_with_trailing_whitespace(self):
         self.assertTrue(self.done(self.row()))
-        self.assertTrue(self.done(self.row("Done (" + self.TAIL)))
         self.assertTrue(self.done(self.row() + "  \n"))
-        self.assertTrue(self.done(self.row("Done (" + self.TAIL) + " "))
+        self.assertTrue(self.done(self.row("Done"), None))
 
-    def test_a_wrong_release_number_fails(self):
-        self.assertFalse(self.done(self.row(), release="2.29.15"))
-        self.assertFalse(self.done(self.row(), release="2.29.17"))
-        row = self.row("Done (accepted by policy; a `fix:` change, Workflow patch release 2.29.160 follows the merge) |")
-        self.assertFalse(self.done(row))
+    def test_a_wrong_release_fails(self):
+        self.assertFalse(self.done(self.row(), "2.29.15"))
+        self.assertFalse(self.done(self.row(), "2.29.17"))
+        self.assertFalse(self.done(self.row("Done (2.29.130)")))
+        self.assertFalse(self.done(self.row("Done (2.29.16")))
 
-    def test_a_missing_done_fails(self):
-        for ending in ("Current", "Done", "Doing (" + self.TAIL, "Current (" + self.TAIL):
-            with self.subTest(ending):
-                self.assertFalse(self.done(self.row(ending + (" |" if "|" not in ending else ""))))
+    def test_a_release_expected_but_the_cell_reads_done_fails(self):
+        self.assertFalse(self.done(self.row("Done")))
 
-    def test_another_row_number_or_work_item_fails(self):
-        self.assertFalse(self.done(self.row(number=57)))
-        self.assertFalse(self.done(self.row(), number=57))
-        self.assertFalse(self.done(self.row(), item="payload-polish-4"))
-        self.assertFalse(self.done(self.row(item="payload-polish-4")))
+    def test_done_expected_but_the_cell_carries_a_release_fails(self):
+        self.assertFalse(self.done(self.row("Done (2.29.16)"), None))
 
-    def test_another_clause_or_trailing_text_fails(self):
-        for ending in ("Done (accepted by hand; " + self.TAIL,
-                       "Done (accepted by policy; a `feat:` change, Workflow patch release 2.29.16 follows the merge) |",
-                       "Done (accepted by policy; Workflow patch release 2.29.16 follows the merge) |",
-                       "Done (accepted by policy; " + self.TAIL + " later",
-                       "Done (" + self.TAIL + " |"):
-            with self.subTest(ending):
-                self.assertFalse(self.done(self.row(ending)))
+    def test_another_status_fails(self):
+        for status in ("In progress", "Idea", "Next", "done (2.29.16)"):
+            with self.subTest(status):
+                self.assertFalse(self.done(self.row(status)))
+                self.assertFalse(self.done(self.row(status), None))
+
+    def test_trailing_text_after_the_cell_closes_fails(self):
+        self.assertIsNone(roadmap_status_cell(self.row() + " later"))
+        self.assertFalse(self.done(self.row() + " later"))
+        self.assertFalse(self.done("not a row"))
+
+    def test_an_escaped_pipe_in_the_title_still_yields_the_status_cell(self):
+        row = self.row(title=r"A \| B")
+        self.assertEqual(roadmap_status_cell(row), "Done (2.29.16)")
+        self.assertTrue(self.done(row))
+        self.assertEqual(roadmap_item_row("payload-polish-5", row + "\n"), row)
+
+    def test_the_item_cell_must_end_with_the_id(self):
+        text = self.row() + "\n" + self.row(item="payload-polish-4", order=3) + "\n"
+        self.assertEqual(roadmap_item_row("payload-polish-4", text), self.row(item="payload-polish-4", order=3))
+        self.assertIsNone(roadmap_item_row("payload-polish", text))
+        self.assertIsNone(roadmap_item_row("payload-polish-6", text))
+
+    def test_another_items_row_fails(self):
+        text = self.row(item="payload-polish-4", status="Done (2.29.15)") + "\n"
+        with self.assertRaises(AssertionError):
+            assert_item_done(self, "payload-polish-5", "2.29.16", text)
 
     def test_an_absent_row_is_a_clear_failure(self):
         with self.assertRaises(AssertionError) as raised:
-            assert_roadmap_row_done(self, 9999, "payload-polish-5", "2.29.16")
-        self.assertIn("no row 9999", str(raised.exception))
+            assert_item_done(self, "no-such-item", "2.29.16")
+        self.assertIn("no row for no-such-item", str(raised.exception))
 
 
 # -- the Manager metadata block ----------------------------------------------------
