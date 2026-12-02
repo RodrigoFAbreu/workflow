@@ -18,7 +18,7 @@
 # repositories (RodrigoFAbreu/workflow-controller and
 # RodrigoFAbreu/workflow-manager), not here.
 #
-# Principles (kept verbatim from the earlier roadmap):
+# Principles (kept from the earlier roadmap, without its bold markers):
 #  1. Published releases are immutable. Fixes ship as new releases.
 #  2. Work-item governance is durable. Installing a newer Workflow never silently changes how an already-governed work item behaves.
 #  3. Review identity must describe exactly what was reviewed. Approvals, bundles, ledgers and protected-path declarations stay consistent.
@@ -72,19 +72,24 @@ items:
     title: "Multi-worktree invariants, step 2 (tests), the rest: a shared harness and one test per row of docs/CONCURRENCY_INVARIANTS.md; trigger-driven"
     status: idea
     order: 9
+  - id: multi-worktree-closure
+    title: "Multi-worktree maturity, the rest: close the mixed-release worktree limitation; first define which state an older-release worktree may read"
+    status: idea
+    order: 10
+    depends_on: [multi-worktree-tests]
   - id: review-data-simplification
     title: "Review-data simplification: one authoritative copy of each review fact, other views generated; first slice is a measuring script"
     status: idea
-    order: 10
+    order: 11
   - id: plan-correction-after-implementation
     title: "Correct an approved plan once implementation is over (issue #30 part 2); trigger-driven, plan it when a second case appears"
     status: idea
-    order: 11
+    order: 12
   - id: longer-term-evolution
     title: "Longer-term evolution: stronger transactional publication, a deprecation policy for old governing versions, compatibility contracts; each with its own trigger"
     status: idea
-    order: 12
+    order: 13
   - id: functional-validation-evolution
     title: "Functional validation evolution: strong automated evidence in place of repetitive manual testing, chosen and configured per repository"
     status: idea
-    order: 13
+    order: 14
