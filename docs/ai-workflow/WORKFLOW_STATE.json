@@ -52169,7 +52169,7 @@
       "registry_path": "docs/ai-workflow/registry/backlog-declare-wf-registry.json",
       "mapping_path": "docs/ai-workflow/requirements/backlog-declare-wf-mapping.json",
       "governing_workflow_version": "2.2",
-      "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+      "phase": "AWAITING_FUNCTIONAL_REVIEW",
       "plan_revision": 2,
       "implementation_revision": 4,
       "functional_review_round": null,
@@ -52278,7 +52278,96 @@
           "workflow_release": "2.29.16"
         }
       },
-      "technical_approval": null,
+      "technical_approval": {
+        "status": "CURRENT",
+        "basis": "POLICY_SATISFIED",
+        "reviewed_bundle_id": "4083be7c47cd55e25f9c4a3fef2575b30baf3174b281ede5abbc8fc3ad06c63f",
+        "approved_review_content_id": "1dfd552e17901333550309a4b0323a51313c0b55ced606c39029a6c0c9215ad0",
+        "review_content_manifest": [
+          {
+            "path": "docs/ai-workflow/WORKFLOW_CONFIG.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "eef244c0caa59c5f4b7b1c05a1ce3afd500480eb"
+          },
+          {
+            "path": "docs/ai-workflow/registry/backlog-declare-wf-artifacts.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "625d98143e7ddeb16ea27dcdd51aaf6af3246a4f"
+          },
+          {
+            "path": "tools/release/release_test.py",
+            "exists": true,
+            "mode": "100644",
+            "blob": "3d72fdcfd423ce053a7f639c81dea5f503bd2557"
+          }
+        ],
+        "reviewed_content_commit": "aab8452c9a4f21d286311495bade7b6c0f6410f6",
+        "legacy_evidence": null,
+        "user_confirmation": "policy:bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+        "waived_guarantees": [],
+        "recorded_at": "2026-12-02T06:24:16Z",
+        "policy_evidence": {
+          "policy_digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+          "policy_source": "default",
+          "file_digest": null,
+          "adopted_digest": null,
+          "adopted_at": null,
+          "requirements": [
+            {
+              "id": "gate_reachable",
+              "met": true,
+              "detail": "the approval gate is reachable"
+            },
+            {
+              "id": "verdict_approve_bound",
+              "met": true,
+              "detail": "the latest verdict is APPROVE and names the current bundle"
+            },
+            {
+              "id": "distinct_reviewer_models",
+              "met": true,
+              "detail": "families 'anthropic' and 'openai' differ"
+            },
+            {
+              "id": "review_evidence_audited",
+              "met": true,
+              "detail": "both stages carry the audit keys"
+            }
+          ],
+          "inputs": {
+            "review_content_id": "1dfd552e17901333550309a4b0323a51313c0b55ced606c39029a6c0c9215ad0",
+            "ledger": {
+              "local": {
+                "bundle_id": "4083be7c47cd55e25f9c4a3fef2575b30baf3174b281ede5abbc8fc3ad06c63f",
+                "verdict": "APPROVE",
+                "round": 4,
+                "verdict_sha256": "5a507865bad64cca3267a0f94f3e77963032d0413df8bdb77f4774162557939b",
+                "ledger_entry_sha256": "c6a81bee7aa96d7e5d18966d303159a5dfb36fd1781f650dabcca07b23577755",
+                "run_ref": "session:local .ai-review/backlog-declare-wf/feedback/REVIEW_FEEDBACK.md",
+                "reviewer_model": "anthropic/claude-opus-5-5"
+              },
+              "manual": {
+                "bundle_id": "4083be7c47cd55e25f9c4a3fef2575b30baf3174b281ede5abbc8fc3ad06c63f",
+                "verdict": "APPROVE",
+                "round": 4,
+                "verdict_sha256": "cc7550feb36ca04d9375e10b8c2ab2184e7437e6ff5cce4e8520c065ca6d6770",
+                "ledger_entry_sha256": "027fc7a0d716f9921b1635a46e4651ae666066d93d82c61ee94034cd7670eadf",
+                "run_ref": "codex:20261202T061931Z-3662e08e",
+                "reviewer_model": "openai/gpt-6.1-sol"
+              }
+            },
+            "gate_status_digest": "208019226c6b1f204dc9cf40421b18bfb7dcdd87f3fee052ed0d7e6aa156165f"
+          },
+          "floor_digest": null,
+          "trust": {
+            "review_verdicts": "orchestrator"
+          },
+          "evaluated_at": "2026-12-02T06:24:16Z",
+          "workflow_release": "2.29.16"
+        }
+      },
       "technical_review_block_pins": [],
       "plan_review_stages": {
         "review_content_id": "b712607597d16d7867dab6f86b9bc9b3d039668f66310a14eabda847403f195e",
@@ -52309,12 +52398,12 @@
           "external": 1
         },
         "implementation": {
-          "local": 3,
-          "external": 2
+          "local": 4,
+          "external": 3
         }
       },
-      "state_revision": 22,
-      "last_transition": "2026-12-02T05:53:54Z",
+      "state_revision": 25,
+      "last_transition": "2026-12-02T06:24:16Z",
       "feedback_layout": "scoped",
       "plan_review_binding": {
         "status": "BOUND",
@@ -52505,20 +52594,56 @@
               "at": "2026-12-02T05:49:43Z"
             }
           ]
+        },
+        "F-b8e96f9b6bdd": {
+          "digest": "b8e96f9b6bdd05dfcdb491636e0d910f1fb24ad06304a8a981a9cd6f9a990a9d",
+          "text": "`BacklogPageTest.test_an_unknown_declaration_key_fails_check_and_nothing_is_written` still seeds its scratch copy from the live `docs/backlog.yaml` (`scratch()` with no `file_text`). This is harmless: the test needs only a valid file, and `test_the_repository_backlog_is_valid_and_its_page_fresh` guards that. No valid re-spelling can break it. Passing `file_text=self.fixture().decode()` would make all three scratch tests independent of the live file in the same way.",
+          "raised": [
+            {
+              "stage": "implementation",
+              "role": "LOCAL_MODEL_IMPLEMENTATION_REVIEW",
+              "round": 4,
+              "review_content_id": "1dfd552e17901333550309a4b0323a51313c0b55ced606c39029a6c0c9215ad0",
+              "verdict": "APPROVE",
+              "at": "2026-12-02T06:18:19Z"
+            }
+          ]
+        },
+        "F-ed372e8a1dc9": {
+          "digest": "ed372e8a1dc90131b15f8e4942a8f9b6efdbb239d952fce5a1f06494f10593c6",
+          "text": "`BacklogPageTest.parsed_items` puts `scripts/` on `sys.path` only for the import, but `workflow_backlog` stays in `sys.modules` for the rest of the run. This is harmless here because every caller wants this repository's copy. It is worth knowing if a later test imports a different copy of the script under the same name.",
+          "raised": [
+            {
+              "stage": "implementation",
+              "role": "LOCAL_MODEL_IMPLEMENTATION_REVIEW",
+              "round": 4,
+              "review_content_id": "1dfd552e17901333550309a4b0323a51313c0b55ced606c39029a6c0c9215ad0",
+              "verdict": "APPROVE",
+              "at": "2026-12-02T06:18:19Z"
+            }
+          ]
         }
       },
       "implementation_review_stages": {
-        "review_content_id": "2009a3c47e6ac67716ddcbab4dde94320e001ff49487fbb96a22b2bf7a44ffa6",
+        "review_content_id": "1dfd552e17901333550309a4b0323a51313c0b55ced606c39029a6c0c9215ad0",
         "LOCAL_MODEL_IMPLEMENTATION_REVIEW": {
-          "bundle_id": "03462145ad31988dd06536565000f2b7ea7769fae3ea646bae9b01291c2af99c",
+          "bundle_id": "4083be7c47cd55e25f9c4a3fef2575b30baf3174b281ede5abbc8fc3ad06c63f",
           "verdict": "APPROVE",
-          "round": 2,
-          "completed_at": "2026-12-02T05:14:17Z",
-          "verdict_sha256": "89aca7e73cc8396d66660b0f350e164c36bbbbb5c0098d75a8c9b44258c22af4",
+          "round": 4,
+          "completed_at": "2026-12-02T06:18:19Z",
+          "verdict_sha256": "5a507865bad64cca3267a0f94f3e77963032d0413df8bdb77f4774162557939b",
           "run_ref": "session:local .ai-review/backlog-declare-wf/feedback/REVIEW_FEEDBACK.md",
           "reviewer_model": "anthropic/claude-opus-5-5"
         },
-        "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW": null
+        "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW": {
+          "bundle_id": "4083be7c47cd55e25f9c4a3fef2575b30baf3174b281ede5abbc8fc3ad06c63f",
+          "verdict": "APPROVE",
+          "round": 4,
+          "completed_at": "2026-12-02T06:22:54Z",
+          "verdict_sha256": "cc7550feb36ca04d9375e10b8c2ab2184e7437e6ff5cce4e8520c065ca6d6770",
+          "run_ref": "codex:20261202T061931Z-3662e08e",
+          "reviewer_model": "openai/gpt-6.1-sol"
+        }
       }
     }
   }
