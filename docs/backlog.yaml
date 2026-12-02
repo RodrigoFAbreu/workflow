@@ -1,0 +1,95 @@
+# The Workflow's own backlog. This file is the source of the roadmap page,
+# docs/ROADMAP.md, which is generated from it: edit this file, then run
+#   python3 scripts/workflow_backlog.py generate
+# and never edit the page by hand (check fails on a stale page).
+#
+# The format is documented in docs/ai-workflow/BACKLOG_FILE.md. Statuses:
+#   idea         agreed or proposed, not scheduled; promote it to next first
+#   next         ready to start when its dependencies are done
+#   in-progress  being worked on now
+#   done         finished; release names the Workflow release, when there is one
+#
+# What this file holds: every open item, the item in progress, and the done
+# items whose release numbers the release tests pin. It does not hold the
+# older done rows (1 to 54) or the prose "Done" list of the earlier roadmap:
+# the full text of that page is in Git history, at commit 3c2b9f4
+# (docs/ROADMAP.md before this file existed).
+# The Controller's and the Workflow Manager's plans live in their own
+# repositories (RodrigoFAbreu/workflow-controller and
+# RodrigoFAbreu/workflow-manager), not here.
+#
+# Principles (kept from the earlier roadmap, without its bold markers):
+#  1. Published releases are immutable. Fixes ship as new releases.
+#  2. Work-item governance is durable. Installing a newer Workflow never silently changes how an already-governed work item behaves.
+#  3. Review identity must describe exactly what was reviewed. Approvals, bundles, ledgers and protected-path declarations stay consistent.
+#  4. Publish only durable truths. Never claim a review-ready or approved state before its artifacts are valid and durable.
+#  5. Fail closed, recover cleanly. Unknown or stale input stops progress with an actionable recovery instead of corrupting state.
+#  6. Repository-wide claims need repository-wide primitives. A worktree-local lock cannot guarantee a repository-wide property.
+#  7. Legacy compatibility is explicit. A fix for new work items is not automatically a fix for already-approved ones.
+#  8. One home per fact. Keep minimal canonical state and derive views on demand; do not add files that restate what state, ledgers, bundles or Git already record.
+#  9. Dogfood migrations first. Try them on a disposable repository before touching a real long-lived one.
+# 10. Size an item by what its reviewers must prove, not by its diff. A planned item is releasable alone, of low to medium complexity, and adds at most one new mechanism. An item that combines concurrency, a trust or security record, or a launch path, or that has needed a second review round for the same class of finding, is split before the next review, and each part gets its own row with a complexity label. Optional findings are recorded and triaged; they never start another round. (Owner, 2026-10-23: deliver often and fast.)
+version: 1
+items:
+  - id: payload-polish-2
+    title: The second payload polish batch (W62)
+    status: done
+    order: 1
+    release: "2.29.13"
+  - id: payload-polish-3
+    title: The third payload polish (W63)
+    status: done
+    order: 2
+    release: "2.29.14"
+  - id: payload-polish-4
+    title: The fourth payload polish (W64)
+    status: done
+    order: 3
+    release: "2.29.15"
+  - id: payload-polish-5
+    title: The fifth payload polish (W65)
+    status: done
+    order: 4
+    release: "2.29.16"
+  - id: release-test-tidy-6
+    title: "The sixth release-test tidy (W66), a `test:` change, no release"
+    status: done
+    order: 5
+  - id: backlog-declare-wf
+    title: "Declare this repository's backlog in docs/backlog.yaml and generate the roadmap page from it"
+    status: done
+    order: 6
+    size: 2
+  - id: controller-c10
+    title: "Controller C10 (in the Controller's repository): the Controller satisfies the automatic gates itself; waiting on the Controller"
+    status: idea
+    order: 7
+  - id: m3-controller-loop
+    title: "M3: the Controller's own loop drives workflow and workflow-manager; waiting on the Controller's C11"
+    status: idea
+    order: 8
+  - id: multi-worktree-tests
+    title: "Multi-worktree invariants, step 2 (tests), the rest: a shared harness and one test per row of docs/CONCURRENCY_INVARIANTS.md; trigger-driven"
+    status: idea
+    order: 9
+  - id: multi-worktree-closure
+    title: "Multi-worktree maturity, the rest: close the mixed-release worktree limitation; first define which state an older-release worktree may read"
+    status: idea
+    order: 10
+    depends_on: [multi-worktree-tests]
+  - id: review-data-simplification
+    title: "Review-data simplification: one authoritative copy of each review fact, other views generated; first slice is a measuring script"
+    status: idea
+    order: 11
+  - id: plan-correction-after-implementation
+    title: "Correct an approved plan once implementation is over (issue #30 part 2); trigger-driven, plan it when a second case appears"
+    status: idea
+    order: 12
+  - id: longer-term-evolution
+    title: "Longer-term evolution: stronger transactional publication, a deprecation policy for old governing versions, compatibility contracts; each with its own trigger"
+    status: idea
+    order: 13
+  - id: functional-validation-evolution
+    title: "Functional validation evolution: strong automated evidence in place of repetitive manual testing, chosen and configured per repository"
+    status: idea
+    order: 14

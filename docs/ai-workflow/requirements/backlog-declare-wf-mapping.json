@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "work_item_id": "backlog-declare-wf",
+  "requirements": {
+    "R1": {
+      "description": "every fact is verified on main (the page, the pins in the release tests, the checker, the references, the Controller's and the Manager's way) and the findings F1 to F3 are recorded, including that no release is planned",
+      "checkpoint_ids": [
+        "CP1"
+      ]
+    },
+    "R2": {
+      "description": "docs/backlog.yaml holds every open item, the pinned done items and this item, with the orientation text and the principles in its comment header; the backlog key is declared in WORKFLOW_CONFIG.json; the prose page is replaced by the generated one",
+      "checkpoint_ids": [
+        "CP1"
+      ]
+    },
+    "R3": {
+      "description": "the release tests that pinned the prose page and the row wording pin the file and the generated page by item id and exact status cell, with string-level tests and failure-only mutations",
+      "checkpoint_ids": [
+        "CP1"
+      ]
+    },
+    "R4": {
+      "description": "a stale generated page is caught by a test in the existing tools/release selection, with a no-write proof for each failure path, and this item is marked done with a pin that acceptance cannot break",
+      "checkpoint_ids": [
+        "CP2"
+      ]
+    },
+    "R5": {
+      "description": "no shipped byte, manifest record or release-history row changes (INV-1), the title is docs: with impact none, and the artifact declaration classifies every named path at both stages",
+      "checkpoint_ids": [
+        "CP1",
+        "CP2"
+      ]
+    }
+  }
+}
