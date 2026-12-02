@@ -52169,7 +52169,7 @@
       "registry_path": "docs/ai-workflow/registry/backlog-declare-wf-registry.json",
       "mapping_path": "docs/ai-workflow/requirements/backlog-declare-wf-mapping.json",
       "governing_workflow_version": "2.2",
-      "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+      "phase": "APPLYING_REVIEW_FEEDBACK",
       "plan_revision": 2,
       "implementation_revision": 3,
       "functional_review_round": null,
@@ -52309,12 +52309,12 @@
           "external": 1
         },
         "implementation": {
-          "local": 2,
+          "local": 3,
           "external": 2
         }
       },
-      "state_revision": 20,
-      "last_transition": "2026-12-02T05:45:10Z",
+      "state_revision": 21,
+      "last_transition": "2026-12-02T05:49:43Z",
       "feedback_layout": "scoped",
       "plan_review_binding": {
         "status": "BOUND",
@@ -52475,6 +52475,34 @@
               "review_content_id": "2009a3c47e6ac67716ddcbab4dde94320e001ff49487fbb96a22b2bf7a44ffa6",
               "verdict": "APPROVE",
               "at": "2026-12-02T05:14:17Z"
+            }
+          ]
+        },
+        "F-99ce28be88d0": {
+          "digest": "99ce28be88d0a6e775ecc25049bc0e9bb10f96f0cc6b48c6b31e0dafa689abe1",
+          "text": "`REVIEW_REQUEST.md` in this bundle was not refreshed for revision 3. It still says \"implementation revision 2\", HEAD `ba7dd0b` (code HEAD `9ad51ea`), \"rounds 1 and 2\", and cites the revision-1 test results (419 OK). `IMPLEMENTATION_SUMMARY.md` and `TEST_RESULTS.md` are current (revision 3, 420 OK). Refresh it when the next bundle is generated.",
+          "raised": [
+            {
+              "stage": "implementation",
+              "role": "LOCAL_MODEL_IMPLEMENTATION_REVIEW",
+              "round": 3,
+              "review_content_id": "2b72972071b5582ec9717dc6bab160237d2431571a1054006a0397ccf2385049",
+              "verdict": "REVISE",
+              "at": "2026-12-02T05:49:43Z"
+            }
+          ]
+        },
+        "F-dbcd873a49ed": {
+          "digest": "dbcd873a49ed874cf256be41aa193f75027cbff955e11f30a5f88aa30e2d0222",
+          "text": "`scratch(page_edit=True)` changes the first `| Done` on the generated page. This depends on the live file holding at least one done item. That is guaranteed while the pinned done items stay in the file, so this is acceptable. A fixed fixture there would also remove the dependence.",
+          "raised": [
+            {
+              "stage": "implementation",
+              "role": "LOCAL_MODEL_IMPLEMENTATION_REVIEW",
+              "round": 3,
+              "review_content_id": "2b72972071b5582ec9717dc6bab160237d2431571a1054006a0397ccf2385049",
+              "verdict": "REVISE",
+              "at": "2026-12-02T05:49:43Z"
             }
           ]
         }
