@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "work_item_id": "backlog-declare-wf",
+  "plan_revision": 2,
+  "checkpoints": [
+    {
+      "id": "CP1",
+      "name": "Declare the backlog: the file, the config key, the generated page and the pins that move with them",
+      "depends_on": [],
+      "complexity": 2,
+      "session_target": 1
+    },
+    {
+      "id": "CP2",
+      "name": "The stale-page check, this item's own pin, and the item marked done",
+      "depends_on": [
+        "CP1"
+      ],
+      "complexity": 1,
+      "session_target": 1
+    }
+  ]
+}

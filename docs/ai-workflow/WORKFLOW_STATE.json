@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "active_work_item_id": null,
+  "active_work_item_id": "backlog-declare-wf",
   "work_items": {
     "workflow-repository-setup": {
       "work_item_type": "process",
@@ -52158,6 +52158,247 @@
         },
         "evaluated_at": "2026-11-30T03:19:14Z",
         "workflow_release": "2.29.16"
+      }
+    },
+    "backlog-declare-wf": {
+      "work_item_type": "process",
+      "work_item_kind": "process",
+      "work_item_id": "backlog-declare-wf",
+      "parent_work_item_id": null,
+      "plan_path": "docs/ai-workflow/BACKLOG_DECLARE_WF_PLAN.md",
+      "registry_path": "docs/ai-workflow/registry/backlog-declare-wf-registry.json",
+      "mapping_path": "docs/ai-workflow/requirements/backlog-declare-wf-mapping.json",
+      "governing_workflow_version": "2.2",
+      "phase": "IMPLEMENTING",
+      "plan_revision": 2,
+      "implementation_revision": null,
+      "functional_review_round": null,
+      "base_commit": "3c2b9f402a6d5822b056ac6fcd2e4a0ac9988149",
+      "reviewed_implementation_head": null,
+      "current_checkpoint_id": null,
+      "last_completed_checkpoint_id": null,
+      "checkpoints": {},
+      "current_bundle_id": "4ffc59f5ee3c66b004518c0c2e13d061c85dfa517e0df8827a07e49bd7195988",
+      "plan_approval": {
+        "status": "CURRENT",
+        "basis": "POLICY_SATISFIED",
+        "reviewed_bundle_id": "4ffc59f5ee3c66b004518c0c2e13d061c85dfa517e0df8827a07e49bd7195988",
+        "approved_review_content_id": "b712607597d16d7867dab6f86b9bc9b3d039668f66310a14eabda847403f195e",
+        "review_content_manifest": [
+          {
+            "path": "docs/ai-workflow/BACKLOG_DECLARE_WF_PLAN.md",
+            "exists": true,
+            "mode": "100644",
+            "blob": "90262f055c8426660e55e719daca90a2cc8e3ac2"
+          },
+          {
+            "path": "docs/ai-workflow/registry/backlog-declare-wf-registry.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "129be66e436292cfcdd358325d6c222cfbdaebc2"
+          },
+          {
+            "path": "docs/ai-workflow/requirements/backlog-declare-wf-mapping.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "66dd4c6f2970ac2015d5f344dab6afe055a00f28"
+          }
+        ],
+        "reviewed_content_commit": null,
+        "legacy_evidence": null,
+        "user_confirmation": "policy:bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+        "waived_guarantees": [],
+        "recorded_at": "2026-12-02T02:32:37Z",
+        "policy_evidence": {
+          "policy_digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+          "policy_source": "default",
+          "file_digest": null,
+          "adopted_digest": null,
+          "adopted_at": null,
+          "requirements": [
+            {
+              "id": "gate_reachable",
+              "met": true,
+              "detail": "the approval gate is reachable"
+            },
+            {
+              "id": "verdict_approve_bound",
+              "met": true,
+              "detail": "the latest verdict is APPROVE and names the current bundle"
+            },
+            {
+              "id": "distinct_reviewer_models",
+              "met": true,
+              "detail": "families 'anthropic' and 'openai' differ"
+            },
+            {
+              "id": "review_evidence_audited",
+              "met": true,
+              "detail": "both stages carry the audit keys"
+            }
+          ],
+          "inputs": {
+            "review_content_id": "b712607597d16d7867dab6f86b9bc9b3d039668f66310a14eabda847403f195e",
+            "ledger": {
+              "local": {
+                "bundle_id": "4ffc59f5ee3c66b004518c0c2e13d061c85dfa517e0df8827a07e49bd7195988",
+                "verdict": "APPROVE",
+                "round": 2,
+                "verdict_sha256": "defc87802096fd10c2e714b9c31e1f328ca3f1966d5cd1877eb37dfdacc32694",
+                "ledger_entry_sha256": "c18b843174f0ccb415e732cce2d225b7c2e5ad82e5ad9845fff2e429eef0a540",
+                "run_ref": "session:local .ai-review/backlog-declare-wf/feedback/REVIEW_FEEDBACK.md",
+                "reviewer_model": "anthropic/claude-opus-5-5"
+              },
+              "manual": {
+                "bundle_id": "4ffc59f5ee3c66b004518c0c2e13d061c85dfa517e0df8827a07e49bd7195988",
+                "verdict": "APPROVE",
+                "round": 2,
+                "verdict_sha256": "4235e06eeca9c1cfe16cd9dcf553753c993517616009876634fa2f166da9d34e",
+                "ledger_entry_sha256": "3e30573c591f01012fdb504a6d8257cfdc982dac7cb19a447d80eca1fd7e87bd",
+                "run_ref": "codex:20261202T022831Z-661752f9",
+                "reviewer_model": "openai/gpt-6.1-sol"
+              }
+            },
+            "gate_status_digest": "208019226c6b1f204dc9cf40421b18bfb7dcdd87f3fee052ed0d7e6aa156165f"
+          },
+          "floor_digest": null,
+          "trust": {
+            "review_verdicts": "orchestrator"
+          },
+          "evaluated_at": "2026-12-02T02:32:37Z",
+          "workflow_release": "2.29.16"
+        }
+      },
+      "technical_approval": null,
+      "technical_review_block_pins": [],
+      "plan_review_stages": {
+        "review_content_id": "b712607597d16d7867dab6f86b9bc9b3d039668f66310a14eabda847403f195e",
+        "LOCAL_MODEL_PLAN_REVIEW": {
+          "bundle_id": "4ffc59f5ee3c66b004518c0c2e13d061c85dfa517e0df8827a07e49bd7195988",
+          "verdict": "APPROVE",
+          "round": 2,
+          "completed_at": "2026-12-02T02:27:30Z",
+          "verdict_sha256": "defc87802096fd10c2e714b9c31e1f328ca3f1966d5cd1877eb37dfdacc32694",
+          "run_ref": "session:local .ai-review/backlog-declare-wf/feedback/REVIEW_FEEDBACK.md",
+          "reviewer_model": "anthropic/claude-opus-5-5"
+        },
+        "MANUAL_EXTERNAL_PLAN_REVIEW": {
+          "bundle_id": "4ffc59f5ee3c66b004518c0c2e13d061c85dfa517e0df8827a07e49bd7195988",
+          "verdict": "APPROVE",
+          "round": 2,
+          "completed_at": "2026-12-02T02:31:00Z",
+          "verdict_sha256": "4235e06eeca9c1cfe16cd9dcf553753c993517616009876634fa2f166da9d34e",
+          "run_ref": "codex:20261202T022831Z-661752f9",
+          "reviewer_model": "openai/gpt-6.1-sol"
+        }
+      },
+      "functional_acceptance_status": null,
+      "blocking_decisions": [],
+      "review_round_counts": {
+        "plan": {
+          "local": 2,
+          "external": 1
+        },
+        "implementation": {
+          "local": 0,
+          "external": 0
+        }
+      },
+      "state_revision": 9,
+      "last_transition": "2026-12-02T02:32:38Z",
+      "feedback_layout": "scoped",
+      "plan_review_binding": {
+        "status": "BOUND",
+        "at": "2026-12-02T02:24:02Z",
+        "consumed": {
+          "review_content_id": "71b23ed1dc408bc3d46388086002e3d5fc8c41da6811c2eb752c0bfcfecb7a94",
+          "plan_revision": 1,
+          "legacy": false
+        },
+        "published": {
+          "review_content_id": "b712607597d16d7867dab6f86b9bc9b3d039668f66310a14eabda847403f195e",
+          "plan_revision": 2
+        },
+        "bound": {
+          "review_content_id": "b712607597d16d7867dab6f86b9bc9b3d039668f66310a14eabda847403f195e",
+          "bundle_id": "4ffc59f5ee3c66b004518c0c2e13d061c85dfa517e0df8827a07e49bd7195988",
+          "plan_revision": 2
+        }
+      },
+      "consumed_plan_review_content_ids": [
+        "71b23ed1dc408bc3d46388086002e3d5fc8c41da6811c2eb752c0bfcfecb7a94"
+      ],
+      "optional_findings": {
+        "F-91666bda66d0": {
+          "digest": "91666bda66d0fb1a992b6bb23f344d72960253cfcf40e3c2c41267d14558a209",
+          "text": "**LPR-R1-003, the quoting rule in D-File is incomplete.** \"Titles that contain `: ` are quoted\" leaves out the other cases that require quotes. A plain value also cannot contain `,`, `[`, `]`, `{`, `}` or ` #`, and must start with a letter (scripts/workflow_backlog.py `_check_plain`). Item 5's title, \"The sixth release-test tidy (W66), a `test:` change, no release\", contains a comma, so it must be quoted (I confirmed it parses quoted). State the rule as \"every title that is not a valid plain value (see BACKLOG_FILE.md, The accepted form) is double-quoted\", or quote all titles.",
+          "raised": [
+            {
+              "stage": "plan",
+              "role": "LOCAL_MODEL_PLAN_REVIEW",
+              "round": 1,
+              "review_content_id": "71b23ed1dc408bc3d46388086002e3d5fc8c41da6811c2eb752c0bfcfecb7a94",
+              "verdict": "REVISE",
+              "at": "2026-12-02T02:22:00Z"
+            }
+          ]
+        },
+        "F-69dbe6fa78fd": {
+          "digest": "69dbe6fa78fdc23c029910e0436abe362e76553ab7f7ff7a0a9d02ba32329577",
+          "text": "**LPR-R1-004, `roadmap_status_cell` should not split on escaped pipes.** The built-in generator escapes Markdown-significant characters in titles (`_escape_title`), so a future title with `|` appears as `\\|` in the Item cell. A naive `row.split(\"|\")` would then take the wrong third cell. No current title has a `|`. Either split on unescaped `|` only, or locate the status cell from the right (`| Status | Size | Depends on |` are the last three cells). Add one string test for it.",
+          "raised": [
+            {
+              "stage": "plan",
+              "role": "LOCAL_MODEL_PLAN_REVIEW",
+              "round": 1,
+              "review_content_id": "71b23ed1dc408bc3d46388086002e3d5fc8c41da6811c2eb752c0bfcfecb7a94",
+              "verdict": "REVISE",
+              "at": "2026-12-02T02:22:00Z"
+            }
+          ]
+        },
+        "F-2b6704c4148c": {
+          "digest": "2b6704c4148ca4184a9e075d27e3a9bf626c8a2417feeb9ae20edb72dd039d84",
+          "text": "**LPR-R1-005, protecting `WORKFLOW_CONFIG.json` at the implementation stage has no precedent here.** No other `*-artifacts.json` in this repository protects it. `/approve-review`'s step text says \"`WORKFLOW_STATE.json`/`WORKFLOW_CONFIG.json` dirtiness never blocks this, by construction of that classification\", and that is no longer true for this item. It is harmless as long as nothing rewrites the file between CP1 and acceptance (no Workflow command does). A `workflow-manager update` merged from `main` during the item that regenerates it would stale the technical approval. Add one sentence to D-Declaration acknowledging this and saying the item does not take a concurrent installation change.",
+          "raised": [
+            {
+              "stage": "plan",
+              "role": "LOCAL_MODEL_PLAN_REVIEW",
+              "round": 1,
+              "review_content_id": "71b23ed1dc408bc3d46388086002e3d5fc8c41da6811c2eb752c0bfcfecb7a94",
+              "verdict": "REVISE",
+              "at": "2026-12-02T02:22:00Z"
+            }
+          ]
+        },
+        "F-e24ea4e5a489": {
+          "digest": "e24ea4e5a4897634286e340e5b50a9c4a7c47ef565e101eecc8ae095a57307c5",
+          "text": "**LPR-R2-001, say that tests 2 to 4 write the `backlog` value as a literal.** D-Stale-Page describes the scratch config as \"the repository's config with the `backlog` key ... never a copy of the repository's own config file\". Suppose an implementer loads the repository's config as JSON and dumps it again into the scratch copy. That is not a byte copy, but under m3 the key is gone, so tests 2 to 4 fail again and m3's \"exactly the first and fifth\" no longer holds. State that the test writes `{\"backlog\": {\"file\": \"docs/backlog.yaml\", \"roadmap\": \"docs/ROADMAP.md\"}}` (plus the unknown key for test 4) from a literal in the test. The script reads nothing else from the config (`_config_backlog`). CP2's m3 verification catches the mistake if it happens, so this is a clarity fix, not a gap.",
+          "raised": [
+            {
+              "stage": "plan",
+              "role": "LOCAL_MODEL_PLAN_REVIEW",
+              "round": 2,
+              "review_content_id": "b712607597d16d7867dab6f86b9bc9b3d039668f66310a14eabda847403f195e",
+              "verdict": "APPROVE",
+              "at": "2026-12-02T02:27:30Z"
+            }
+          ]
+        },
+        "F-8f6f4a5800d0": {
+          "digest": "8f6f4a5800d0e150d5b27a88672bef235ed82dde1503cab6c8960a5a0b1b535c",
+          "text": "Section 0 says this item excludes `WORKFLOW_CONFIG.json` at both stages. The actual declaration protects it at the implementation stage, consistent with D-Declaration. Update Section 0 to describe that distinction.",
+          "raised": [
+            {
+              "stage": "plan",
+              "role": "MANUAL_EXTERNAL_PLAN_REVIEW",
+              "round": 2,
+              "review_content_id": "b712607597d16d7867dab6f86b9bc9b3d039668f66310a14eabda847403f195e",
+              "verdict": "APPROVE",
+              "at": "2026-12-02T02:31:00Z"
+            }
+          ]
+        }
       }
     }
   }
