@@ -52822,7 +52822,7 @@
       "registry_path": "docs/ai-workflow/registry/guard-and-nits-wf-registry.json",
       "mapping_path": "docs/ai-workflow/requirements/guard-and-nits-wf-mapping.json",
       "governing_workflow_version": "2.2",
-      "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+      "phase": "AWAITING_FUNCTIONAL_REVIEW",
       "plan_revision": 2,
       "implementation_revision": 1,
       "functional_review_round": null,
@@ -52931,7 +52931,126 @@
           "workflow_release": "2.29.16"
         }
       },
-      "technical_approval": null,
+      "technical_approval": {
+        "status": "CURRENT",
+        "basis": "POLICY_SATISFIED",
+        "reviewed_bundle_id": "d1221ef1f5a78ced6c1a375b2bd3722bc69563af0036464c4e06221bbe8dc069",
+        "approved_review_content_id": "d6aced36abdb11589abcc521278195253c82c828577f8b1cbe1374e9e5dc22cd",
+        "review_content_manifest": [
+          {
+            "path": "docs/ai-workflow/registry/guard-and-nits-wf-artifacts.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "0a0b22c3546102c6a1d593a3a9d0131a7a6c3b19"
+          },
+          {
+            "path": "docs/release-history.md",
+            "exists": true,
+            "mode": "100644",
+            "blob": "2f46c5b57297fcfcc9a9c9a5c12b5aa1d9bbbcac"
+          },
+          {
+            "path": "manifest.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "19abc06376a583f4a6e64c9bb5e7cb91f5b7dd81"
+          },
+          {
+            "path": "payload/docs/ai-workflow/ORCHESTRATION_PROTOCOL.md",
+            "exists": true,
+            "mode": "100644",
+            "blob": "6c50eadb7ac65d73b3109ecbd82acf58e8717a5e"
+          },
+          {
+            "path": "payload/scripts/workflow_protocol.py",
+            "exists": true,
+            "mode": "100644",
+            "blob": "53c50c2e41eacda84a54c460990b4b9c8018827a"
+          },
+          {
+            "path": "payload/scripts/workflow_protocol_test.py",
+            "exists": true,
+            "mode": "100644",
+            "blob": "9d83aa4064abd6698e0680536e8c311ded9b7274"
+          },
+          {
+            "path": "payload/scripts/workflow_state_test.py",
+            "exists": true,
+            "mode": "100644",
+            "blob": "09f56f378e764d2b02751d7d135309f42b69ad4a"
+          },
+          {
+            "path": "tools/release/release_test.py",
+            "exists": true,
+            "mode": "100644",
+            "blob": "26e7f62871f73a0d4ea2ab94a1bd5331b0329fc4"
+          }
+        ],
+        "reviewed_content_commit": "a5b348db0071bf503140f8cf839f71f7dccda07c",
+        "legacy_evidence": null,
+        "user_confirmation": "policy:bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+        "waived_guarantees": [],
+        "recorded_at": "2026-12-03T18:02:46Z",
+        "policy_evidence": {
+          "policy_digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+          "policy_source": "default",
+          "file_digest": null,
+          "adopted_digest": null,
+          "adopted_at": null,
+          "requirements": [
+            {
+              "id": "gate_reachable",
+              "met": true,
+              "detail": "the approval gate is reachable"
+            },
+            {
+              "id": "verdict_approve_bound",
+              "met": true,
+              "detail": "the latest verdict is APPROVE and names the current bundle"
+            },
+            {
+              "id": "distinct_reviewer_models",
+              "met": true,
+              "detail": "families 'anthropic' and 'openai' differ"
+            },
+            {
+              "id": "review_evidence_audited",
+              "met": true,
+              "detail": "both stages carry the audit keys"
+            }
+          ],
+          "inputs": {
+            "review_content_id": "d6aced36abdb11589abcc521278195253c82c828577f8b1cbe1374e9e5dc22cd",
+            "ledger": {
+              "local": {
+                "bundle_id": "d1221ef1f5a78ced6c1a375b2bd3722bc69563af0036464c4e06221bbe8dc069",
+                "verdict": "APPROVE",
+                "round": 1,
+                "verdict_sha256": "134cb20f9bbc7c3ce6493269afda4be8b4592679ff2500ff3a27826f8f517cd4",
+                "ledger_entry_sha256": "5458b83431d759f407168d1c2280b61b69cb0871ae5254dcdff32319762dc9cd",
+                "run_ref": "session:local .ai-review/guard-and-nits-wf/feedback/REVIEW_FEEDBACK.md",
+                "reviewer_model": "anthropic/claude-opus-5-5"
+              },
+              "manual": {
+                "bundle_id": "d1221ef1f5a78ced6c1a375b2bd3722bc69563af0036464c4e06221bbe8dc069",
+                "verdict": "APPROVE",
+                "round": 1,
+                "verdict_sha256": "49c3d8714c0e893f1e696171452eff6e35beb6dd144ae44daf00d36c9e5f3f5d",
+                "ledger_entry_sha256": "bfbdc06c9bac4575a3c6f0094219faba2c7593852ca77c8877fc3324e2047706",
+                "run_ref": "codex:20261203T175702Z-78c28284",
+                "reviewer_model": "openai/gpt-6.1-sol"
+              }
+            },
+            "gate_status_digest": "208019226c6b1f204dc9cf40421b18bfb7dcdd87f3fee052ed0d7e6aa156165f"
+          },
+          "floor_digest": null,
+          "trust": {
+            "review_verdicts": "orchestrator"
+          },
+          "evaluated_at": "2026-12-03T18:02:46Z",
+          "workflow_release": "2.29.16"
+        }
+      },
       "technical_review_block_pins": [],
       "plan_review_stages": {
         "review_content_id": "8088d0d0a5a0018419e84df955f7351e721bda724fa148c9e5826ca6fd4591fb",
@@ -52962,12 +53081,12 @@
           "external": 1
         },
         "implementation": {
-          "local": 0,
-          "external": 0
+          "local": 1,
+          "external": 1
         }
       },
-      "state_revision": 14,
-      "last_transition": "2026-12-03T17:33:49Z",
+      "state_revision": 17,
+      "last_transition": "2026-12-03T18:02:46Z",
       "feedback_layout": "scoped",
       "plan_review_binding": {
         "status": "BOUND",
@@ -53074,6 +53193,55 @@
               "at": "2026-12-03T16:22:25Z"
             }
           ]
+        },
+        "F-1cce8d9fcb6e": {
+          "digest": "1cce8d9fcb6ec30958313a5bf901a568de8702c741f440ec203a9ae593b2b0d0",
+          "text": "`payload/scripts/workflow_state_test.py` `_escaped_non_ascii_sequences`: `json.dumps(..., ensure_ascii=True)` also escapes DEL (0x7f) as `\\u007f`, which the 0x80 floor does not flag. This is correct for a guard about non-ASCII content, and the neighbouring bytes-equal-canonical test catches such a file anyway, because the canonical form writes DEL raw. If the docstring is touched again, it could say that 0x7f is left to that test.",
+          "raised": [
+            {
+              "stage": "implementation",
+              "role": "LOCAL_MODEL_IMPLEMENTATION_REVIEW",
+              "round": 1,
+              "review_content_id": "d6aced36abdb11589abcc521278195253c82c828577f8b1cbe1374e9e5dc22cd",
+              "verdict": "APPROVE",
+              "at": "2026-12-03T17:55:33Z"
+            }
+          ]
+        },
+        "F-9d9738f31ab2": {
+          "digest": "9d9738f31ab26bec7f3d007a04176f89ca472e1163376e51109b624f45fac94e",
+          "text": "The plan header (`docs/ai-workflow/GUARD_AND_NITS_WF_PLAN.md`, \"Plan revision: 1\") still disagrees with its title and its state (revision 2). The plan reviewer already noted this. It is plan-stage content and outside this bundle's protected set.",
+          "raised": [
+            {
+              "stage": "implementation",
+              "role": "LOCAL_MODEL_IMPLEMENTATION_REVIEW",
+              "round": 1,
+              "review_content_id": "d6aced36abdb11589abcc521278195253c82c828577f8b1cbe1374e9e5dc22cd",
+              "verdict": "APPROVE",
+              "at": "2026-12-03T17:55:33Z"
+            }
+          ]
+        }
+      },
+      "implementation_review_stages": {
+        "review_content_id": "d6aced36abdb11589abcc521278195253c82c828577f8b1cbe1374e9e5dc22cd",
+        "LOCAL_MODEL_IMPLEMENTATION_REVIEW": {
+          "bundle_id": "d1221ef1f5a78ced6c1a375b2bd3722bc69563af0036464c4e06221bbe8dc069",
+          "verdict": "APPROVE",
+          "round": 1,
+          "completed_at": "2026-12-03T17:55:33Z",
+          "verdict_sha256": "134cb20f9bbc7c3ce6493269afda4be8b4592679ff2500ff3a27826f8f517cd4",
+          "run_ref": "session:local .ai-review/guard-and-nits-wf/feedback/REVIEW_FEEDBACK.md",
+          "reviewer_model": "anthropic/claude-opus-5-5"
+        },
+        "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW": {
+          "bundle_id": "d1221ef1f5a78ced6c1a375b2bd3722bc69563af0036464c4e06221bbe8dc069",
+          "verdict": "APPROVE",
+          "round": 1,
+          "completed_at": "2026-12-03T18:01:19Z",
+          "verdict_sha256": "49c3d8714c0e893f1e696171452eff6e35beb6dd144ae44daf00d36c9e5f3f5d",
+          "run_ref": "codex:20261203T175702Z-78c28284",
+          "reviewer_model": "openai/gpt-6.1-sol"
         }
       }
     }
