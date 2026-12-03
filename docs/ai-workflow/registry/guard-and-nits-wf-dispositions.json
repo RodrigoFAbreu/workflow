@@ -1,0 +1,38 @@
+{
+  "dispositions": {
+    "F-13e6925998c4": {
+      "disposition": "dropped",
+      "reason": "Plan header revision number; plan-stage text, no shipped consequence."
+    },
+    "F-1cce8d9fcb6e": {
+      "disposition": "dropped",
+      "reason": "Correct as designed: the guard is about non-ASCII content and the bytes-equal-canonical test catches a DEL escape."
+    },
+    "F-58c3d4944f55": {
+      "disposition": "dropped",
+      "reason": "Same plan header revision number as another finding."
+    },
+    "F-6626bd3a3771": {
+      "disposition": "dropped",
+      "reason": "The live guard is covered by the bytes-equal-canonical test and the new helper tests; m5 is acknowledged by the plan."
+    },
+    "F-9a828bf35350": {
+      "disposition": "dropped",
+      "reason": "Plan wording about which suites the release counts name; the measured manager block is correct (check-manager-block passes)."
+    },
+    "F-9d9738f31ab2": {
+      "disposition": "dropped",
+      "reason": "Plan header revision number; plan-stage content outside the protected set."
+    },
+    "F-c828374db7e0": {
+      "disposition": "dropped",
+      "reason": "Process note for this branch: no recorded text may carry a literal backslash-u until the fix is installed; observed."
+    },
+    "F-e9cb67203b9c": {
+      "disposition": "dropped",
+      "reason": "Docstring wish: the test's purpose is visible through its mutation m3; optional."
+    }
+  },
+  "schema_version": 1,
+  "work_item_id": "guard-and-nits-wf"
+}

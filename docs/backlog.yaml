@@ -60,36 +60,42 @@ items:
     status: done
     order: 6
     size: 2
+  - id: guard-and-nits-wf
+    title: "The escaped-unicode guard accepts a literal backslash-u, and the backlog follow-up nits are already fixed (W68), a fix: change, Workflow patch release 2.29.17"
+    status: done
+    order: 7
+    size: 2
+    release: "2.29.17"
   - id: controller-c10
     title: "Controller C10 (in the Controller's repository): the Controller satisfies the automatic gates itself; waiting on the Controller"
     status: idea
-    order: 7
+    order: 8
   - id: m3-controller-loop
     title: "M3: the Controller's own loop drives workflow and workflow-manager; waiting on the Controller's C11"
     status: idea
-    order: 8
+    order: 9
   - id: multi-worktree-tests
     title: "Multi-worktree invariants, step 2 (tests), the rest: a shared harness and one test per row of docs/CONCURRENCY_INVARIANTS.md; trigger-driven"
     status: idea
-    order: 9
+    order: 10
   - id: multi-worktree-closure
     title: "Multi-worktree maturity, the rest: close the mixed-release worktree limitation; first define which state an older-release worktree may read"
     status: idea
-    order: 10
+    order: 11
     depends_on: [multi-worktree-tests]
   - id: review-data-simplification
     title: "Review-data simplification: one authoritative copy of each review fact, other views generated; first slice is a measuring script"
     status: idea
-    order: 11
+    order: 12
   - id: plan-correction-after-implementation
     title: "Correct an approved plan once implementation is over (issue #30 part 2); trigger-driven, plan it when a second case appears"
     status: idea
-    order: 12
+    order: 13
   - id: longer-term-evolution
     title: "Longer-term evolution: stronger transactional publication, a deprecation policy for old governing versions, compatibility contracts; each with its own trigger"
     status: idea
-    order: 13
+    order: 14
   - id: functional-validation-evolution
     title: "Functional validation evolution: strong automated evidence in place of repetitive manual testing, chosen and configured per repository"
     status: idea
-    order: 14
+    order: 15

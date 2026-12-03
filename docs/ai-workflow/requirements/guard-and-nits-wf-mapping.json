@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "work_item_id": "guard-and-nits-wf",
+  "requirements": {
+    "R1": {
+      "description": "RodrigoFAbreu/workflow#230 and #229 (each with all its comments) are verified on main with file:line evidence and classified; only what is true is changed (#230); the three #229 points are already fixed by #228 and recorded",
+      "checkpoint_ids": [
+        "CP1"
+      ]
+    },
+    "R2": {
+      "description": "#230: the live-state escaped-unicode guard reads escape sequences, accepting a literal backslash-u (and a real control character) in a recorded text and rejecting every escaped non-ASCII character (an ensure_ascii=True style output)",
+      "checkpoint_ids": [
+        "CP1"
+      ]
+    },
+    "R3": {
+      "description": "the guard has a test with a finding text holding a literal backslash-u that must pass and a failure-only mutation (ensure_ascii=True output still fails), mutations m1 to m5 run in scratch copies of a staged fixture, the new tests run under the reaper, and only the workflow_state suite count moves (1250 to 1252)",
+      "checkpoint_ids": [
+        "CP1"
+      ]
+    },
+    "R4": {
+      "description": "release 2.29.17 (a fix: patch): manifest records and digests of the four changed shipped files, the protocol constant, the protocol document's lines, the release-history row, the release-test class, the suite count, and the backlog item done with its release; every other test and script stays byte-identical",
+      "checkpoint_ids": [
+        "CP2"
+      ]
+    }
+  }
+}
