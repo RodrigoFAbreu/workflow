@@ -49,33 +49,33 @@ Flow 6 builds its own synthetic state text.
 
 **Flows** (run each from the directory named; record passed, failed or blocked, with the output line)
 
-- **Flow 1: the changed payload is exactly four files.** From the repository root:
+1. **Flow 1: the changed payload is exactly four files.** From the repository root:
   `git diff --stat c0a2326 -- payload`. Expect four files: `payload/docs/ai-workflow/ORCHESTRATION_PROTOCOL.md`,
   `payload/scripts/workflow_protocol.py`, `payload/scripts/workflow_protocol_test.py`, `payload/scripts/workflow_state_test.py`
   (the last one is the only one CP1 changed). Then `git diff --name-only c0a2326 -- .claude scripts .workflow-manager .github CLAUDE.md`
   must print nothing: the installation is not edited by hand.
-- **Flow 2: the nine suites from a staged fixture.** `python3 tools/release/release.py stage-conformance --commit HEAD --out "$S/fixture"`,
+2. **Flow 2: the nine suites from a staged fixture.** `python3 tools/release/release.py stage-conformance --commit HEAD --out "$S/fixture"`,
   then the loop of `docs/RELEASING.md`, "The nine payload suites", run from `$S/fixture/scripts`. Expect nine `rc=0`, and
   `workflow_state_test.py` runs 1252 tests.
-- **Flow 3: the live-state guard and its two new tests.** From `$S/fixture/scripts`:
+3. **Flow 3: the live-state guard and its two new tests.** From `$S/fixture/scripts`:
   `python3 -B workflow_state_test.py TestCanonicalStateSerialization`. Expect `OK`. Two of its tests are the new ones:
   `test_a_literal_backslash_u_in_recorded_text_is_not_an_escaped_sequence` and
   `test_ensure_ascii_true_output_of_non_ascii_content_is_still_caught`.
-- **Flow 4: the five mutations.** In a copy of `$S/fixture/scripts` for each mutation, edit only `workflow_state_test.py`, then run the
+4. **Flow 4: the five mutations.** In a copy of `$S/fixture/scripts` for each mutation, edit only `workflow_state_test.py`, then run the
   whole S suite (`python3 -B workflow_state_test.py`). The originals must pass first.
   - m1: the helper searches the raw substrings `\u00` and `\u20` (the old rule). Expect both new tests to fail.
   - m2: the helper always returns `[]`. Expect only `test_ensure_ascii_true_output_of_non_ascii_content_is_still_caught` to fail.
   - m3: the helper has no code-point floor, so it flags every escape. Expect only `test_a_literal_backslash_u_in_recorded_text_is_not_an_escaped_sequence` to fail.
   - m4: the expression has no escape-pair alternative, so `\\u` followed by four hex digits also counts. Expect both new tests to fail.
   - m5: the live guard is reverted to its two old `assertNotIn` lines. Expect no test to fail.
-- **Flow 5: the reaper.** From `$S/fixture/scripts`:
+5. **Flow 5: the reaper.** From `$S/fixture/scripts`:
   `python3 ~/Workspace/workflow-manager/tests/parallel/reaper.py --report "$S/R.json" --chunk-id guard -- python3 -B workflow_state_test.py TestCanonicalStateSerialization`.
   Expect status 0. In `R.json`, the only orphans are `[git]` processes, all with state `exited`.
-- **Flow 6: a literal backslash-u is accepted.** Run
+6. **Flow 6: a literal backslash-u is accepted.** Run
   `python3 -B workflow_state_test.py TestCanonicalStateSerialization.test_a_literal_backslash_u_in_recorded_text_is_not_an_escaped_sequence`
   from `$S/fixture/scripts`. Expect `OK`. The first assertion reproduces the bug: the canonical text contains `\\u0000`, which the old
   substring rule rejects.
-- **Flow 7: the release metadata agrees.** From the repository root, with `$PY` the Python 3.12 zlib-ng interpreter:
+7. **Flow 7: the release metadata agrees.** From the repository root, with `$PY` the Python 3.12 zlib-ng interpreter:
   - `$PY -m unittest discover -s tools/release -p '*_test.py'`: expect `OK` (the 2.29.16 suite-count pin is re-pointed to 2.29.17).
   - `python3 -m unittest discover -s tools/docs -p '*_test.py'` and `python3 tools/docs/check_docs.py`: expect `OK` and exit 0.
   - `python3 tools/release/release.py check-manager-block --commit HEAD --manager-releases tools/release/manager-releases.json`:
@@ -85,7 +85,7 @@ Flow 6 builds its own synthetic state text.
   - `python3 scripts/workflow_backlog.py check`: expect `"fresh": true`.
   - `workflow-manager verify .`: expect `installation matches workflow 2.29.16`. The installation stays on 2.29.16 until the
     Manager pull request follows the merge, so this is correct and not a failure.
-- **Flow 8: the #229 nits are already fixed.** `$PY tools/release/release_test.py` (the `tools/release` run in Flow 7) includes
+8. **Flow 8: the #229 nits are already fixed.** `$PY tools/release/release_test.py` (the `tools/release` run in Flow 7) includes
   `RoadmapRowPinTest.test_an_escaped_pipe_in_the_title_still_yields_the_status_cell` and the `BacklogPageTest` scratch test. Both pass.
   Nothing changed for #229 in this item.
 
