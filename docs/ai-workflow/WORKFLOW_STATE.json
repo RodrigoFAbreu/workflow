@@ -52822,18 +52822,22 @@
       "registry_path": "docs/ai-workflow/registry/guard-and-nits-wf-registry.json",
       "mapping_path": "docs/ai-workflow/requirements/guard-and-nits-wf-mapping.json",
       "governing_workflow_version": "2.2",
-      "phase": "IMPLEMENTING",
+      "phase": "SELF_REVIEWING_IMPLEMENTATION",
       "plan_revision": 2,
       "implementation_revision": null,
       "functional_review_round": null,
       "base_commit": "c0a23269b63861f3bc8374f2b4dc28c5d2e92878",
       "reviewed_implementation_head": null,
       "current_checkpoint_id": null,
-      "last_completed_checkpoint_id": "CP1",
+      "last_completed_checkpoint_id": "CP2",
       "checkpoints": {
         "CP1": {
           "status": "COMPLETE",
           "start_commit": "675bc6ac1ec67d2fb5639a78b2ec80360767c2c6"
+        },
+        "CP2": {
+          "status": "COMPLETE",
+          "start_commit": "cf1de0821e5eeb2dd1414640d2d942a62a5269ca"
         }
       },
       "current_bundle_id": "e7b9703019a34db9d0f78b38d51f47244037a34335dcb11fb77820341bdc9946",
@@ -52962,8 +52966,8 @@
           "external": 0
         }
       },
-      "state_revision": 11,
-      "last_transition": "2026-12-03T16:45:39Z",
+      "state_revision": 13,
+      "last_transition": "2026-12-03T16:53:00Z",
       "feedback_layout": "scoped",
       "plan_review_binding": {
         "status": "BOUND",

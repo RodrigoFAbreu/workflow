@@ -23,4 +23,7 @@ substrings `\u00` and `\u20`, so a canonical state that quotes a literal backsla
   `tools/docs` 34 tests and `check_docs.py` OK; `tools/release` 420 tests, one failure: the 2.29.16-era suite-count pin
   (1250), which CP2 re-points. Mutations over `TestCanonicalStateSerialization`: m1 and m4 fail both new tests, m2 the
   `ensure_ascii=True` test only, m3 the literal-backslash test only, m5 none, as D-Guard states.
-- CP2: not started.
+- CP2 (complete once committed, see `git log --grep 'Workflow-Checkpoint: CP2'`): Workflow 2.29.17. `WORKFLOW_RELEASE` and its two
+  pinned assertions, the protocol document's matching lines (protocol 1.5), `manifest.json` (version, the four records' sentence,
+  `sha256` and `size`, the posture, S 1252), the release-history row and stamp, the `GuardAndNitsReleaseTest` class and the
+  2.29.16 class's given-up pins, and `docs/backlog.yaml` `done` with `release: "2.29.17"` plus the regenerated roadmap page.

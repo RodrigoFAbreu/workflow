@@ -10,7 +10,7 @@
 | 4 | The fifth payload polish (W65) `payload-polish-5` | Done (2.29.16) | - | - |
 | 5 | The sixth release-test tidy (W66), a \`test:\` change, no release `release-test-tidy-6` | Done | - | - |
 | 6 | Declare this repository's backlog in docs/backlog.yaml and generate the roadmap page from it `backlog-declare-wf` | Done | 2 | - |
-| 7 | The escaped-unicode guard accepts a literal backslash-u, and the backlog follow-up nits are already fixed (W68), a fix: change, Workflow patch release 2.29.17 `guard-and-nits-wf` | In progress | 2 | - |
+| 7 | The escaped-unicode guard accepts a literal backslash-u, and the backlog follow-up nits are already fixed (W68), a fix: change, Workflow patch release 2.29.17 `guard-and-nits-wf` | Done (2.29.17) | 2 | - |
 | 8 | Controller C10 (in the Controller's repository): the Controller satisfies the automatic gates itself; waiting on the Controller `controller-c10` | Idea | - | - |
 | 9 | M3: the Controller's own loop drives workflow and workflow-manager; waiting on the Controller's C11 `m3-controller-loop` | Idea | - | - |
 | 10 | Multi-worktree invariants, step 2 (tests), the rest: a shared harness and one test per row of docs/CONCURRENCY_INVARIANTS.md; trigger-driven `multi-worktree-tests` | Idea | - | - |
