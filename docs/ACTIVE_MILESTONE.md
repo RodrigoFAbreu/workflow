@@ -2,7 +2,7 @@
 
 ## Milestone
 
-**In progress.** W68: `guard-and-nits-wf` (`process`, governing version `2.2`), branch `milestone/guard-and-nits-wf`, base
+**Complete** (accepted by the owner with /accept-milestone; a `fix:` change, Workflow patch release 2.29.17 follows the merge). W68: `guard-and-nits-wf` (`process`, governing version `2.2`), branch `milestone/guard-and-nits-wf`, base
 `c0a23269b63861f3bc8374f2b4dc28c5d2e92878`. The plan is `docs/ai-workflow/GUARD_AND_NITS_WF_PLAN.md` (revision 2). The
 live-state guard of `workflow_state_test.py` accepts a literal backslash-u and still rejects every escaped non-ASCII
 character; the backlog follow-up nits (#229) are already fixed. A `fix:` change, Workflow patch release 2.29.17 (CP2). The
@@ -98,3 +98,11 @@ Flow 6 builds its own synthetic state text.
 - The live-state tests read `docs/ai-workflow/WORKFLOW_STATE.json` beside `scripts/`. Run them from the staged fixture or the
   installed repository, not from `payload/scripts`, where the state file does not exist.
 - Every other test, script, refusal, exit code and message is byte-identical to 2.29.16 (Flow 1 shows which files moved).
+
+## Outcome
+
+Accepted by the owner: functional flows 1 to 8 passed (flows 2, 5, 7 and 8 by the independent executor, the rest by the Controller's tester). The required `workflow-conformance` check of pull request #231 fails by design until 2.29.17 is installed, because the installed 2.29.16 guard rejects one recorded finding that quotes a literal backslash-u (workflow#230); the owner merges past that check. The plan archive copy is `docs/milestones/completed/GUARD_AND_NITS_WF_PLAN.md`.
+
+## Next action
+
+No item is ready in the backlog (`python3 scripts/workflow_backlog.py next` reports `no_ready_item`): set an item to `next`, then run `/milestone-plan`.

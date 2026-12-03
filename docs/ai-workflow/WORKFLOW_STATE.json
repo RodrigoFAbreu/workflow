@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "active_work_item_id": "guard-and-nits-wf",
+  "active_work_item_id": null,
   "work_items": {
     "workflow-repository-setup": {
       "work_item_type": "process",
@@ -52822,7 +52822,7 @@
       "registry_path": "docs/ai-workflow/registry/guard-and-nits-wf-registry.json",
       "mapping_path": "docs/ai-workflow/requirements/guard-and-nits-wf-mapping.json",
       "governing_workflow_version": "2.2",
-      "phase": "AWAITING_FUNCTIONAL_REVIEW",
+      "phase": "MILESTONE_COMPLETE",
       "plan_revision": 2,
       "implementation_revision": 1,
       "functional_review_round": null,
@@ -53085,8 +53085,8 @@
           "external": 1
         }
       },
-      "state_revision": 17,
-      "last_transition": "2026-12-03T18:02:46Z",
+      "state_revision": 19,
+      "last_transition": "2026-12-03T23:20:24Z",
       "feedback_layout": "scoped",
       "plan_review_binding": {
         "status": "BOUND",
@@ -53243,7 +53243,187 @@
           "run_ref": "codex:20261203T175702Z-78c28284",
           "reviewer_model": "openai/gpt-6.1-sol"
         }
-      }
+      },
+      "gate_evidence": {
+        "functional": {
+          "flow-1": {
+            "flow_id": "flow-1",
+            "status": "passed",
+            "head": "f965098377e1a5cf2a25b3c107b74adb1c396172",
+            "ran_at": "2026-12-03T19:46:46Z",
+            "summary": {
+              "checklist_blob": "b2638a1520370d86781b2a68dfe545737f2e40e0",
+              "text": "The payload diff contains exactly the four specified files, and the installation paths have no diff."
+            },
+            "log_digest": "b49ddb8ee4b564481f111fde0c0bed46d669b0d95795d30bcfd17f91e8a566b9",
+            "run_ref": "controller:20261203T192536Z-c560d967",
+            "reporter": "workflow-controller 1.32.0",
+            "identity": "d6aced36abdb11589abcc521278195253c82c828577f8b1cbe1374e9e5dc22cd",
+            "recorded_at": "2026-12-03T19:46:46Z"
+          },
+          "flow-2": {
+            "flow_id": "flow-2",
+            "status": "passed",
+            "head": "f965098377e1a5cf2a25b3c107b74adb1c396172",
+            "ran_at": "2026-12-03T21:22:14Z",
+            "summary": {
+              "checklist_blob": "b2638a1520370d86781b2a68dfe545737f2e40e0",
+              "text": "stage-conformance staged the fixture and all nine suites returned rc=0; workflow_state_test.py ran 1252 tests."
+            },
+            "log_digest": "0f006db1d77b49277a1c69f023666204c81102272fd6f94afce4e11ad60fb2c6",
+            "run_ref": "claude-functional:w72-functional-r1",
+            "reporter": "manager claude-functional.sh (Sonnet 5.5)",
+            "identity": "d6aced36abdb11589abcc521278195253c82c828577f8b1cbe1374e9e5dc22cd",
+            "recorded_at": "2026-12-03T21:22:14Z"
+          },
+          "flow-3": {
+            "flow_id": "flow-3",
+            "status": "passed",
+            "head": "f965098377e1a5cf2a25b3c107b74adb1c396172",
+            "ran_at": "2026-12-03T19:46:46Z",
+            "summary": {
+              "checklist_blob": "b2638a1520370d86781b2a68dfe545737f2e40e0",
+              "text": "All nine canonical serialization tests passed, including both named regression tests."
+            },
+            "log_digest": "1712f2a6b7b7b6689e9537f5b93701262f5bfd7a58dc69b5ed70cb53f3cd59d4",
+            "run_ref": "controller:20261203T192536Z-c560d967",
+            "reporter": "workflow-controller 1.32.0",
+            "identity": "d6aced36abdb11589abcc521278195253c82c828577f8b1cbe1374e9e5dc22cd",
+            "recorded_at": "2026-12-03T19:46:47Z"
+          },
+          "flow-4": {
+            "flow_id": "flow-4",
+            "status": "passed",
+            "head": "f965098377e1a5cf2a25b3c107b74adb1c396172",
+            "ran_at": "2026-12-03T19:46:47Z",
+            "summary": {
+              "checklist_blob": "b2638a1520370d86781b2a68dfe545737f2e40e0",
+              "text": "The original 1252-test suite passed, and all five mutations produced exactly the expected failure sets; m5 passed."
+            },
+            "log_digest": "cfa5a370abd2f68a5b2730fda51c3340135dbe84e54b345bbfb3c9789d97e28b",
+            "run_ref": "controller:20261203T192536Z-c560d967",
+            "reporter": "workflow-controller 1.32.0",
+            "identity": "d6aced36abdb11589abcc521278195253c82c828577f8b1cbe1374e9e5dc22cd",
+            "recorded_at": "2026-12-03T19:46:47Z"
+          },
+          "flow-5": {
+            "flow_id": "flow-5",
+            "status": "passed",
+            "head": "f965098377e1a5cf2a25b3c107b74adb1c396172",
+            "ran_at": "2026-12-03T21:22:14Z",
+            "summary": {
+              "checklist_blob": "b2638a1520370d86781b2a68dfe545737f2e40e0",
+              "text": "reaper exited 0 with chunk_status 0; the only orphan in R.json is `[git]` (pid 1701328) with fate `exited`."
+            },
+            "log_digest": "ca18ffc8e8fdc6b71e49e9b4fd64e04661daa3243fb767d57a64ce80ea2d7b63",
+            "run_ref": "claude-functional:w72-functional-r1",
+            "reporter": "manager claude-functional.sh (Sonnet 5.5)",
+            "identity": "d6aced36abdb11589abcc521278195253c82c828577f8b1cbe1374e9e5dc22cd",
+            "recorded_at": "2026-12-03T21:22:14Z"
+          },
+          "flow-6": {
+            "flow_id": "flow-6",
+            "status": "passed",
+            "head": "f965098377e1a5cf2a25b3c107b74adb1c396172",
+            "ran_at": "2026-12-03T19:46:47Z",
+            "summary": {
+              "checklist_blob": "b2638a1520370d86781b2a68dfe545737f2e40e0",
+              "text": "The literal-backslash-u regression test passed; its assertion confirms the serialized text contains the substring rejected by the old guard."
+            },
+            "log_digest": "f369b1abaa1e8aeae4add09cf1767cf75cff5db4fade3db375aa99a809760457",
+            "run_ref": "controller:20261203T192536Z-c560d967",
+            "reporter": "workflow-controller 1.32.0",
+            "identity": "d6aced36abdb11589abcc521278195253c82c828577f8b1cbe1374e9e5dc22cd",
+            "recorded_at": "2026-12-03T19:46:47Z"
+          },
+          "flow-7": {
+            "flow_id": "flow-7",
+            "status": "passed",
+            "head": "f965098377e1a5cf2a25b3c107b74adb1c396172",
+            "ran_at": "2026-12-03T21:22:14Z",
+            "summary": {
+              "checklist_blob": "b2638a1520370d86781b2a68dfe545737f2e40e0",
+              "text": "tools/release 424 tests OK (zlib-ng 3.12); tools/docs 34 tests OK and check_docs exit 0; manager block \"ok: 2.29.17 ...\"; check-title impact=patch and agrees; backlog \"fresh\": true; verify \"installation matches workflow 2.29.16\"."
+            },
+            "log_digest": "8f9df375b13b5bc378c0383c3939cafb648937c960e1e2e418c40c4a16f3d25a",
+            "run_ref": "claude-functional:w72-functional-r1",
+            "reporter": "manager claude-functional.sh (Sonnet 5.5)",
+            "identity": "d6aced36abdb11589abcc521278195253c82c828577f8b1cbe1374e9e5dc22cd",
+            "recorded_at": "2026-12-03T21:22:14Z"
+          },
+          "flow-8": {
+            "flow_id": "flow-8",
+            "status": "passed",
+            "head": "f965098377e1a5cf2a25b3c107b74adb1c396172",
+            "ran_at": "2026-12-03T21:22:14Z",
+            "summary": {
+              "checklist_blob": "b2638a1520370d86781b2a68dfe545737f2e40e0",
+              "text": "release_test.py ran 424 tests OK, including RoadmapRowPinTest.test_an_escaped_pipe_in_the_title_still_yields_the_status_cell and the BacklogPageTest tests."
+            },
+            "log_digest": "8813759bead45da8249e6ce2b83be10e93db622bfaaf2af1bc00ee34e38c3b46",
+            "run_ref": "claude-functional:w72-functional-r1",
+            "reporter": "manager claude-functional.sh (Sonnet 5.5)",
+            "identity": "d6aced36abdb11589abcc521278195253c82c828577f8b1cbe1374e9e5dc22cd",
+            "recorded_at": "2026-12-03T21:22:14Z"
+          }
+        },
+        "pr": {
+          "pr": {
+            "number": 231,
+            "url": "https://github.com/RodrigoFAbreu/workflow/pull/231"
+          },
+          "state": "open",
+          "head": "f965098377e1a5cf2a25b3c107b74adb1c396172",
+          "review_decision": null,
+          "reviewed_head": null,
+          "checks": {
+            "state": "failure",
+            "failing": [
+              "workflow-conformance"
+            ]
+          },
+          "review_id": null,
+          "findings": null,
+          "identity_at_head": "d6aced36abdb11589abcc521278195253c82c828577f8b1cbe1374e9e5dc22cd",
+          "observed_at": "2026-12-03T21:23:43Z",
+          "ingest_seq": 1,
+          "repository": "RodrigoFAbreu/workflow",
+          "queried_commit": "a5b348db0071bf503140f8cf839f71f7dccda07c",
+          "provenance": {
+            "source": "workflow_gh",
+            "fetched_by": {
+              "name": "workflow-gh",
+              "version": "pr-list-v1"
+            },
+            "fetched_at": "2026-12-03T21:23:43Z",
+            "raw_sha256": "f75139e502bf5422573cf50bd538006d47980a618aae8a0a113c5c34828e4abb",
+            "run_ref": null,
+            "gh_path": "/usr/bin/gh",
+            "gh_sha256": "978350509c2883379c95475668f0173a838512fa57d52a0dde4a0579be7c1cbb"
+          },
+          "fact_id": "78c3b166087a753c1c9bcdee708da4e00da98085eee3caa8aed10143580a1a1a"
+        },
+        "pr_reported": null,
+        "pr_keys": {
+          "reopened_for": [
+            "[231,\"checks_failed\",\"f965098377e1a5cf2a25b3c107b74adb1c396172\",[\"workflow-conformance\"]]"
+          ],
+          "applied": [],
+          "ingest_seq": 1
+        }
+      },
+      "reopenings": [
+        {
+          "n": 1,
+          "at": "2026-12-03T21:23:43Z",
+          "from_phase": "AWAITING_FUNCTIONAL_REVIEW",
+          "cause": "checks_failed",
+          "pr_number": 231,
+          "pr_head": "f965098377e1a5cf2a25b3c107b74adb1c396172",
+          "fact_id": "78c3b166087a753c1c9bcdee708da4e00da98085eee3caa8aed10143580a1a1a",
+          "key": "[231,\"checks_failed\",\"f965098377e1a5cf2a25b3c107b74adb1c396172\",[\"workflow-conformance\"]]"
+        }
+      ]
     }
   }
 }
