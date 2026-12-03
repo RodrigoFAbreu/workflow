@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "active_work_item_id": null,
+  "active_work_item_id": "guard-and-nits-wf",
   "work_items": {
     "workflow-repository-setup": {
       "work_item_type": "process",
@@ -52811,6 +52811,261 @@
         },
         "evaluated_at": "2026-12-02T08:19:27Z",
         "workflow_release": "2.29.16"
+      }
+    },
+    "guard-and-nits-wf": {
+      "work_item_type": "process",
+      "work_item_kind": "process",
+      "work_item_id": "guard-and-nits-wf",
+      "parent_work_item_id": null,
+      "plan_path": "docs/ai-workflow/GUARD_AND_NITS_WF_PLAN.md",
+      "registry_path": "docs/ai-workflow/registry/guard-and-nits-wf-registry.json",
+      "mapping_path": "docs/ai-workflow/requirements/guard-and-nits-wf-mapping.json",
+      "governing_workflow_version": "2.2",
+      "phase": "IMPLEMENTING",
+      "plan_revision": 2,
+      "implementation_revision": null,
+      "functional_review_round": null,
+      "base_commit": "c0a23269b63861f3bc8374f2b4dc28c5d2e92878",
+      "reviewed_implementation_head": null,
+      "current_checkpoint_id": null,
+      "last_completed_checkpoint_id": null,
+      "checkpoints": {},
+      "current_bundle_id": "e7b9703019a34db9d0f78b38d51f47244037a34335dcb11fb77820341bdc9946",
+      "plan_approval": {
+        "status": "CURRENT",
+        "basis": "POLICY_SATISFIED",
+        "reviewed_bundle_id": "e7b9703019a34db9d0f78b38d51f47244037a34335dcb11fb77820341bdc9946",
+        "approved_review_content_id": "8088d0d0a5a0018419e84df955f7351e721bda724fa148c9e5826ca6fd4591fb",
+        "review_content_manifest": [
+          {
+            "path": "docs/ai-workflow/GUARD_AND_NITS_WF_PLAN.md",
+            "exists": true,
+            "mode": "100644",
+            "blob": "3be9afcdfc1e3e9fe24bd74bde5a8c2d699ab177"
+          },
+          {
+            "path": "docs/ai-workflow/registry/guard-and-nits-wf-registry.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "5e4558148db6455c27504c31c14048e277647d49"
+          },
+          {
+            "path": "docs/ai-workflow/requirements/guard-and-nits-wf-mapping.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "1336e84946fe5f9faa808a4d8a37aa824480760a"
+          }
+        ],
+        "reviewed_content_commit": null,
+        "legacy_evidence": null,
+        "user_confirmation": "policy:bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+        "waived_guarantees": [],
+        "recorded_at": "2026-12-03T16:24:07Z",
+        "policy_evidence": {
+          "policy_digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+          "policy_source": "default",
+          "file_digest": null,
+          "adopted_digest": null,
+          "adopted_at": null,
+          "requirements": [
+            {
+              "id": "gate_reachable",
+              "met": true,
+              "detail": "the approval gate is reachable"
+            },
+            {
+              "id": "verdict_approve_bound",
+              "met": true,
+              "detail": "the latest verdict is APPROVE and names the current bundle"
+            },
+            {
+              "id": "distinct_reviewer_models",
+              "met": true,
+              "detail": "families 'anthropic' and 'openai' differ"
+            },
+            {
+              "id": "review_evidence_audited",
+              "met": true,
+              "detail": "both stages carry the audit keys"
+            }
+          ],
+          "inputs": {
+            "review_content_id": "8088d0d0a5a0018419e84df955f7351e721bda724fa148c9e5826ca6fd4591fb",
+            "ledger": {
+              "local": {
+                "bundle_id": "e7b9703019a34db9d0f78b38d51f47244037a34335dcb11fb77820341bdc9946",
+                "verdict": "APPROVE",
+                "round": 2,
+                "verdict_sha256": "0e615100fcdaf1f1f927a3547824e24fb58eb36a7a10321b01bce538f798befe",
+                "ledger_entry_sha256": "ce50fec45dd80de2636bc6509a03271f2ac0c657697c5abd8986e5bb7f486504",
+                "run_ref": "session:local /home/rodrigo/Workspace/workflow/.ai-review/guard-and-nits-wf/feedback/REVIEW_FEEDBACK.md",
+                "reviewer_model": "anthropic/claude-opus-5-5"
+              },
+              "manual": {
+                "bundle_id": "e7b9703019a34db9d0f78b38d51f47244037a34335dcb11fb77820341bdc9946",
+                "verdict": "APPROVE",
+                "round": 2,
+                "verdict_sha256": "05ffd9c210a30fef56508e10db11b86b3e17c8502014353dc15564b4f4aba869",
+                "ledger_entry_sha256": "84219a40b2f24ada053158a3f55619848e771ecc6198e1b846dfe39c9ab7a460",
+                "run_ref": "codex:20261203T161918Z-1c0a66e6",
+                "reviewer_model": "openai/gpt-6.1-sol"
+              }
+            },
+            "gate_status_digest": "208019226c6b1f204dc9cf40421b18bfb7dcdd87f3fee052ed0d7e6aa156165f"
+          },
+          "floor_digest": null,
+          "trust": {
+            "review_verdicts": "orchestrator"
+          },
+          "evaluated_at": "2026-12-03T16:24:07Z",
+          "workflow_release": "2.29.16"
+        }
+      },
+      "technical_approval": null,
+      "technical_review_block_pins": [],
+      "plan_review_stages": {
+        "review_content_id": "8088d0d0a5a0018419e84df955f7351e721bda724fa148c9e5826ca6fd4591fb",
+        "LOCAL_MODEL_PLAN_REVIEW": {
+          "bundle_id": "e7b9703019a34db9d0f78b38d51f47244037a34335dcb11fb77820341bdc9946",
+          "verdict": "APPROVE",
+          "round": 2,
+          "completed_at": "2026-12-03T16:17:48Z",
+          "verdict_sha256": "0e615100fcdaf1f1f927a3547824e24fb58eb36a7a10321b01bce538f798befe",
+          "run_ref": "session:local /home/rodrigo/Workspace/workflow/.ai-review/guard-and-nits-wf/feedback/REVIEW_FEEDBACK.md",
+          "reviewer_model": "anthropic/claude-opus-5-5"
+        },
+        "MANUAL_EXTERNAL_PLAN_REVIEW": {
+          "bundle_id": "e7b9703019a34db9d0f78b38d51f47244037a34335dcb11fb77820341bdc9946",
+          "verdict": "APPROVE",
+          "round": 2,
+          "completed_at": "2026-12-03T16:22:25Z",
+          "verdict_sha256": "05ffd9c210a30fef56508e10db11b86b3e17c8502014353dc15564b4f4aba869",
+          "run_ref": "codex:20261203T161918Z-1c0a66e6",
+          "reviewer_model": "openai/gpt-6.1-sol"
+        }
+      },
+      "functional_acceptance_status": null,
+      "blocking_decisions": [],
+      "review_round_counts": {
+        "plan": {
+          "local": 2,
+          "external": 1
+        },
+        "implementation": {
+          "local": 0,
+          "external": 0
+        }
+      },
+      "state_revision": 9,
+      "last_transition": "2026-12-03T16:24:07Z",
+      "feedback_layout": "scoped",
+      "plan_review_binding": {
+        "status": "BOUND",
+        "at": "2026-12-03T16:14:43Z",
+        "consumed": {
+          "review_content_id": "f74cf463b4d57a49f657ef2b72b1a4a521206f8c09b923708cdfd31f74241b75",
+          "plan_revision": 1,
+          "legacy": false
+        },
+        "published": {
+          "review_content_id": "8088d0d0a5a0018419e84df955f7351e721bda724fa148c9e5826ca6fd4591fb",
+          "plan_revision": 2
+        },
+        "bound": {
+          "review_content_id": "8088d0d0a5a0018419e84df955f7351e721bda724fa148c9e5826ca6fd4591fb",
+          "bundle_id": "e7b9703019a34db9d0f78b38d51f47244037a34335dcb11fb77820341bdc9946",
+          "plan_revision": 2
+        }
+      },
+      "consumed_plan_review_content_ids": [
+        "f74cf463b4d57a49f657ef2b72b1a4a521206f8c09b923708cdfd31f74241b75"
+      ],
+      "optional_findings": {
+        "F-9a828bf35350": {
+          "digest": "9a828bf35350b9f5b378b59cefea840f32455028a6797c6b6d8cbec75c51048a",
+          "text": "D-Release says `manager.conformance.suites` \"becomes 1252, 429, 385 and 322 for the four named suites\" but names only the first one. Name all four (`workflow_state_test.py`, `workflow_gate_policy_test.py`, `workflow_integration_test.py`, `workflow_state_completion_obligations_test.py`, if that is the intent). Also say that `workflow_protocol_test.py` stays at 344, because its pinned assertions change and its count does not.",
+          "raised": [
+            {
+              "stage": "plan",
+              "role": "LOCAL_MODEL_PLAN_REVIEW",
+              "round": 1,
+              "review_content_id": "f74cf463b4d57a49f657ef2b72b1a4a521206f8c09b923708cdfd31f74241b75",
+              "verdict": "REVISE",
+              "at": "2026-12-03T16:12:16Z"
+            }
+          ]
+        },
+        "F-e9cb67203b9c": {
+          "digest": "e9cb67203b9cb1843bfc6782d7a71838c445cc45b2b16bf7e53acf8fdcc76bdc",
+          "text": "The first new test's docstring should say why it holds a real NUL: the canonical serializer writes a real control character as a backslash-u-0000 escape, so the real NUL is the case that tells a literal backslash-u text apart from a canonical control-character escape. That makes m3's purpose visible in the test itself.",
+          "raised": [
+            {
+              "stage": "plan",
+              "role": "LOCAL_MODEL_PLAN_REVIEW",
+              "round": 1,
+              "review_content_id": "f74cf463b4d57a49f657ef2b72b1a4a521206f8c09b923708cdfd31f74241b75",
+              "verdict": "REVISE",
+              "at": "2026-12-03T16:12:16Z"
+            }
+          ]
+        },
+        "F-13e6925998c4": {
+          "digest": "13e6925998c405dee726281571a5865d809d95148e59bf2b4e09142daa5bfd37",
+          "text": "The header's metadata line still says \"Plan revision: 1\" while the title and the registry say revision 2. Make it say 2 at the next edit of the plan, or when the plan is archived.",
+          "raised": [
+            {
+              "stage": "plan",
+              "role": "LOCAL_MODEL_PLAN_REVIEW",
+              "round": 2,
+              "review_content_id": "8088d0d0a5a0018419e84df955f7351e721bda724fa148c9e5826ca6fd4591fb",
+              "verdict": "APPROVE",
+              "at": "2026-12-03T16:17:48Z"
+            }
+          ]
+        },
+        "F-c828374db7e0": {
+          "digest": "c828374db7e030a664f02e3d7903a117cc0c824cbbac32092e35ff93baeaae21",
+          "text": "Until 2.29.17 is installed here, this repository's installed `scripts/workflow_state_test.py` still runs the old two-prefix guard against the live state file, through the `workflow-conformance` check. So any text recorded into `WORKFLOW_STATE.json` on this branch (optional findings, ledger notes, implementation records) must describe the escape in words, like \"backslash-u\", and never quote it literally. If it quoted it, the branch would hit #230 itself. CP1's implementation record and the later review verdicts should follow this rule.",
+          "raised": [
+            {
+              "stage": "plan",
+              "role": "LOCAL_MODEL_PLAN_REVIEW",
+              "round": 2,
+              "review_content_id": "8088d0d0a5a0018419e84df955f7351e721bda724fa148c9e5826ca6fd4591fb",
+              "verdict": "APPROVE",
+              "at": "2026-12-03T16:17:48Z"
+            }
+          ]
+        },
+        "F-58c3d4944f55": {
+          "digest": "58c3d4944f55d0f1e7ac76b1868458f39fafd560c09b9369ada2e6944c3f8c72",
+          "text": "`docs/ai-workflow/GUARD_AND_NITS_WF_PLAN.md:12` still says “Plan revision: 1”; align it with revision 2 when next editing the plan.",
+          "raised": [
+            {
+              "stage": "plan",
+              "role": "MANUAL_EXTERNAL_PLAN_REVIEW",
+              "round": 2,
+              "review_content_id": "8088d0d0a5a0018419e84df955f7351e721bda724fa148c9e5826ca6fd4591fb",
+              "verdict": "APPROVE",
+              "at": "2026-12-03T16:22:25Z"
+            }
+          ]
+        },
+        "F-6626bd3a3771": {
+          "digest": "6626bd3a37714b9277666194c8ed956cf65dba8dda41c4c685a8ba361ef93c2b",
+          "text": "Consider a synthetic-input test that exercises the live guard itself. The planned helper tests leave mutation m5 undetected, as the plan correctly acknowledges.",
+          "raised": [
+            {
+              "stage": "plan",
+              "role": "MANUAL_EXTERNAL_PLAN_REVIEW",
+              "round": 2,
+              "review_content_id": "8088d0d0a5a0018419e84df955f7351e721bda724fa148c9e5826ca6fd4591fb",
+              "verdict": "APPROVE",
+              "at": "2026-12-03T16:22:25Z"
+            }
+          ]
+        }
       }
     }
   }
