@@ -1,0 +1,19 @@
+{
+  "id": "fp-io-feedback-dir-contract-undecidable",
+  "kind": "function",
+  "description": "undecidable state",
+  "function": {
+    "python": "parity_wrappers.fp_resolve_feedback_path_contract",
+    "rust_op": "fingerprint.resolve_feedback_path_contract",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

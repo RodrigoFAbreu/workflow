@@ -1,0 +1,19 @@
+{
+  "id": "fp-io-bundle-dir-bad-id-6",
+  "kind": "function",
+  "description": "invalid id '-x'",
+  "function": {
+    "python": "parity_wrappers.fp_resolve_bundle_dir",
+    "rust_op": "fingerprint.resolve_bundle_dir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "-x"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

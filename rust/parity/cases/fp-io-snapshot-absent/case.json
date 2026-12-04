@@ -1,0 +1,18 @@
+{
+  "id": "fp-io-snapshot-absent",
+  "kind": "function",
+  "description": "an absent directory gives {}",
+  "function": {
+    "python": "parity_wrappers.fp_snapshot_directory_file_hashes",
+    "rust_op": "fingerprint._snapshot_directory_file_hashes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "nope"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "fp-io-feedback-dir-ensure-existing",
+  "kind": "function",
+  "description": "an existing directory is left alone",
+  "function": {
+    "python": "parity_wrappers.fp_ensure_feedback_dir",
+    "rust_op": "fingerprint.ensure_feedback_dir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,18 @@
+{
+  "id": "fp-io-load-work-items-bom",
+  "kind": "function",
+  "description": "a UTF-8 BOM is decoded by json.loads(bytes)",
+  "function": {
+    "python": "parity_wrappers.fp_load_feedback_layout_work_items",
+    "rust_op": "fingerprint._load_feedback_layout_work_items",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

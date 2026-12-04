@@ -1,0 +1,21 @@
+{
+  "id": "fp-io-pathspec-env-literal-kept",
+  "kind": "function",
+  "description": "GIT_LITERAL_PATHSPECS is not in the set",
+  "function": {
+    "python": "parity_wrappers.fp_literal_pathspec_env",
+    "rust_op": "fingerprint.literal_pathspec_env",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "GIT_LITERAL_PATHSPECS": "1",
+      "GIT_GLOB_PATHSPECS": "0"
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

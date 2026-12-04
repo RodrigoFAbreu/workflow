@@ -1,0 +1,20 @@
+{
+  "id": "fp-io-withdraw-flat",
+  "kind": "function",
+  "description": "the flat bundle is withdrawn",
+  "function": {
+    "python": "parity_wrappers.fp_withdraw_bundle",
+    "rust_op": "fingerprint.withdraw_bundle",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "binding failed"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

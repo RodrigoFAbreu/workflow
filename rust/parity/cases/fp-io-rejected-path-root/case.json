@@ -1,0 +1,19 @@
+{
+  "id": "fp-io-rejected-path-root",
+  "kind": "function",
+  "description": "the path is relative to the root",
+  "function": {
+    "python": "parity_wrappers.fp_resolve_rejected_marker_path",
+    "rust_op": "fingerprint.resolve_rejected_marker_path",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "repo",
+    "wi"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

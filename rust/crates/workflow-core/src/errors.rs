@@ -100,6 +100,17 @@ impl WorkflowError {
         }
     }
 
+    /// An exception class of the standard library that is neither a builtin nor a
+    /// Workflow class (`shutil.Error` is `Error`, `shutil.SpecialFileError` ...): only
+    /// the name and the text matter to the callers.
+    pub fn stdlib(class: &'static str, message: impl Into<String>) -> Self {
+        WorkflowError {
+            class,
+            message: message.into(),
+            attrs: Vec::new(),
+        }
+    }
+
     fn build(class: &str, message: String, attrs: Vec<(&'static str, Attr)>) -> Self {
         let class = EXCEPTION_CLASSES
             .iter()

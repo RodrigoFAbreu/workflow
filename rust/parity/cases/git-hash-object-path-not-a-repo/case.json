@@ -1,0 +1,19 @@
+{
+  "id": "git-hash-object-path-not-a-repo",
+  "kind": "function",
+  "description": "no repository, no file",
+  "function": {
+    "python": "workflow_fingerprint._hash_object",
+    "rust_op": "git.fingerprint_hash_object",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "a.txt"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

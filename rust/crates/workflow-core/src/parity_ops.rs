@@ -340,6 +340,10 @@ pub fn dispatch(
             fp::resolve_base(&git, Path::new(root(0)?), a.string(1, "base")?),
             Frame::Str,
         ),
+        "git.fingerprint_hash_object" => frame(
+            fp::hash_object(&git, Path::new(root(0)?), a.string(1, "rel_path")?),
+            Frame::Str,
+        ),
         "git.core_file_mode_enabled" => {
             frame(fp::core_file_mode_enabled(&git, Path::new(root(0)?)), |b| {
                 Frame::Json(Value::Bool(b))

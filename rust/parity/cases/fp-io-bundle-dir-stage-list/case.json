@@ -1,0 +1,24 @@
+{
+  "id": "fp-io-bundle-dir-stage-list",
+  "kind": "function",
+  "description": "an unhashable stage is a TypeError",
+  "function": {
+    "python": "parity_wrappers.fp_resolve_bundle_dir",
+    "rust_op": "fingerprint.resolve_bundle_dir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi"
+  ],
+  "kwargs": {
+    "stage": [
+      "plan"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

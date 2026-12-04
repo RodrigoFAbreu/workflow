@@ -1,0 +1,22 @@
+{
+  "id": "fp-io-bundle-dir-stage-unknown-bad-id",
+  "kind": "function",
+  "description": "the id is validated before the stage",
+  "function": {
+    "python": "parity_wrappers.fp_resolve_bundle_dir",
+    "rust_op": "fingerprint.resolve_bundle_dir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "UPPER"
+  ],
+  "kwargs": {
+    "stage": "bogus"
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

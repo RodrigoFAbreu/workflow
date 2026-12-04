@@ -1,0 +1,23 @@
+{
+  "id": "fp-io-validate-file-unreadable-dir",
+  "kind": "function",
+  "description": "a directory that cannot be searched",
+  "function": {
+    "python": "parity_wrappers.fp_validate_repo_relative_file",
+    "rust_op": "fingerprint._validate_repo_relative_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "plan_path",
+    "locked/f.md"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "locked": "0o000"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "fp-io-pathspec-env-empty-value",
+  "kind": "function",
+  "description": "an empty value is still dropped; an empty unrelated one kept",
+  "function": {
+    "python": "parity_wrappers.fp_literal_pathspec_env",
+    "rust_op": "fingerprint.literal_pathspec_env",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "GIT_GLOB_PATHSPECS": "",
+      "WF_EMPTY": ""
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
