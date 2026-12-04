@@ -1,0 +1,211 @@
+# The checks of the Rust workspace in rust/ (rust/README.md). ci.yml calls it
+# (`workflow_call`, its `rust` job) when a pull request changes rust/, this file
+# or ci.yml, and on every `main` push and dispatch with `all: true`; it also runs
+# by itself (`workflow_dispatch`, which checks every crate). Checks only: it
+# never publishes.
+#
+#   changes       seconds long: which workspace crates are affected
+#                 (rust/ci/affected_crates.py): the crates whose directory
+#                 changed and every crate that depends on them by path; a change
+#                 to a workspace file (Cargo.toml, Cargo.lock,
+#                 rust-toolchain.toml, deny.toml, rust/ci/, rust/parity/, this file) or `all`
+#                 means every crate. On a pull request's merge ref the change is
+#                 HEAD^1..HEAD.
+#   checks        only when a crate is affected: the pinned toolchain
+#                 (rust/rust-toolchain.toml), `cargo fmt --all --check`,
+#                 `cargo clippy --workspace --all-targets --locked -D warnings`,
+#                 `cargo test --locked` for the affected crates, the tests of
+#                 affected_crates.py and, once rust/parity/parity.py exists, the
+#                 parity harness.
+#   supply-chain  only when a crate is affected, and after `checks` (one job
+#                 fewer at once: docs/RELEASING.md, "GitHub Actions layout"):
+#                 `cargo deny check` and `cargo audit`, both pinned.
+#   verdict       fails unless `changes` succeeded and `checks` and
+#                 `supply-chain` each succeeded or were skipped because
+#                 `changes` succeeded and reported no affected crate: it fails
+#                 closed on any other result. A job added here is added to
+#                 `verdict`.
+#
+# Sets no concurrency of its own: ci.yml's group covers it.
+name: Rust
+
+on:
+  workflow_call:
+    inputs:
+      all:
+        description: "Check every crate, whatever changed"
+        type: boolean
+        default: false
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Check every crate, whatever changed"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_DENY_VERSION: "0.18.3"
+  CARGO_AUDIT_VERSION: "0.21.2"
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      any: ${{ steps.decide.outputs.any }}
+      all: ${{ steps.decide.outputs.all }}
+      packages: ${{ steps.decide.outputs.packages }}
+    steps:
+      # Two commits: on a pull request's merge ref, HEAD and its first parent, the base tip.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Decide which crates are affected
+        id: decide
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          ALL: ${{ inputs.all }}
+        run: |
+          if [ "$ALL" = true ] || [ "$EVENT_NAME" != pull_request ]; then
+            python3 rust/ci/affected_crates.py --all > "$RUNNER_TEMP/affected.json"
+          else
+            python3 rust/ci/affected_crates.py --base HEAD^1 --head HEAD > "$RUNNER_TEMP/affected.json"
+          fi
+          cat "$RUNNER_TEMP/affected.json"
+          python3 - "$RUNNER_TEMP/affected.json" >> "$GITHUB_OUTPUT" <<'PY'
+          import json, sys
+          data = json.load(open(sys.argv[1]))
+          print("any=" + ("true" if data["crates"] else "false"))
+          print("all=" + ("true" if data["all"] else "false"))
+          print("packages=" + " ".join("-p " + c for c in data["crates"]))
+          PY
+
+  checks:
+    needs: [changes]
+    if: needs.changes.outputs.any == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # `rustup toolchain install` with no argument reads rust-toolchain.toml
+      # (channel and components).
+      - name: Install the pinned toolchain
+        run: |
+          rustup toolchain install --profile minimal
+          rustup show active-toolchain
+          cargo --version
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            rust/target
+          key: rust-checks-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml', 'rust/Cargo.lock') }}
+      - name: cargo fmt
+        run: cargo fmt --all --check
+      - name: cargo clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: cargo test
+        env:
+          ALL: ${{ needs.changes.outputs.all }}
+          PACKAGES: ${{ needs.changes.outputs.packages }}
+        run: |
+          if [ "$ALL" = true ]; then
+            cargo test --workspace --locked
+          else
+            # shellcheck disable=SC2086
+            cargo test --locked $PACKAGES
+          fi
+      - name: affected_crates.py tests
+        working-directory: .
+        run: python3 rust/ci/affected_crates_test.py
+      # The parity harness of the port (rust/parity/), once it exists in the
+      # checkout. A nonzero exit fails the job; the harness reports its own SKIPs.
+      - name: Parity harness
+        working-directory: .
+        run: |
+          if [ -f rust/parity/parity.py ]; then
+            python3 -m unittest discover -s rust/parity -p 'test_*.py'
+            python3 rust/parity/parity.py both rust/parity/cases
+          else
+            echo "rust/parity/parity.py does not exist: no parity harness yet"
+          fi
+
+  supply-chain:
+    needs: [changes, checks]
+    if: needs.changes.outputs.any == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the pinned toolchain
+        run: rustup toolchain install --profile minimal
+      - uses: actions/cache@v4
+        id: tools
+        with:
+          path: ~/.cargo/bin
+          key: rust-supply-chain-${{ runner.os }}-deny-${{ env.CARGO_DENY_VERSION }}-audit-${{ env.CARGO_AUDIT_VERSION }}
+      - name: Install cargo-deny and cargo-audit
+        if: steps.tools.outputs.cache-hit != 'true'
+        run: |
+          cargo install --locked --version "$CARGO_DENY_VERSION" cargo-deny
+          cargo install --locked --version "$CARGO_AUDIT_VERSION" cargo-audit
+      - name: cargo deny
+        run: cargo deny check
+      - name: cargo audit
+        run: cargo audit
+
+  verdict:
+    needs: [changes, checks, supply-chain]
+    # Always, so a failed, skipped or cancelled job fails this workflow rather
+    # than skipping it.
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # `changes` must succeed. `checks` and `supply-chain` must succeed too, or
+      # be skipped because `changes` itself succeeded and reported no affected
+      # crate: any other result fails this job.
+      - name: Require every job
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          ANY: ${{ needs.changes.outputs.any }}
+          CHECKS: ${{ needs.checks.result }}
+          SUPPLY_CHAIN: ${{ needs.supply-chain.result }}
+        run: |
+          status=0
+          if [ "$CHANGES" != success ]; then echo "::error::the changes job concluded $CHANGES"; status=1; fi
+          none=0
+          if [ "$CHANGES" = success ] && [ "$ANY" = false ]; then none=1; fi
+          for pair in "checks=$CHECKS" "supply-chain=$SUPPLY_CHAIN"; do
+            job="${pair%%=*}" result="${pair#*=}"
+            if [ "$result" = success ]; then continue; fi
+            if [ "$result" = skipped ] && [ "$none" -eq 1 ]; then
+              echo "the $job job was skipped: no Rust crate is affected"
+              continue
+            fi
+            echo "::error::the $job job concluded $result"; status=1
+          done
+          exit "$status"
