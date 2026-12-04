@@ -8,6 +8,7 @@ pub mod ops;
 pub mod os;
 mod path;
 pub mod relit;
+pub mod setorder;
 mod text;
 mod value;
 

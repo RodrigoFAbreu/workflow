@@ -150,6 +150,11 @@ impl PySet {
         Ok(self.index.contains(&py_key(value, Hashing::SetElement)?))
     }
 
+    /// Membership by an already computed key.
+    pub fn contains_key(&self, key: &PyKey) -> bool {
+        self.index.contains(key)
+    }
+
     /// The elements, in insertion order.
     pub fn items(&self) -> &[Value] {
         &self.items
@@ -204,37 +209,27 @@ pub fn py_lt(a: &Value, b: &Value) -> Result<bool, WorkflowError> {
     }
 }
 
-/// `sorted(items, key=...)` over `(key, payload)` pairs. For up to 64 items this is CPython's
-/// own order of comparisons (a run count, then binary insertion), so the `TypeError` of an
-/// unorderable pair names the same two types; beyond that a stable merge sort is used and only
-/// that error text can differ.
+/// `sorted(items, key=...)` over `(key, payload)` pairs. Below 64 items this is CPython 3.14's
+/// `list.sort` exactly (`count_run` with its equal-element handling, then binary insertion; the
+/// minimum run is the whole list), so the `TypeError` of an unorderable pair names the same two
+/// types. From 64 items on CPython merges runs with galloping; a plain stable merge sort stands
+/// in, which gives the same order for orderable keys and may name different types in the error
+/// of an unorderable pair (register entry `DIV-LIST-SORT-GALLOP`).
 pub fn py_sort_by_key<T: Clone>(items: Vec<(Value, T)>) -> Result<Vec<(Value, T)>, WorkflowError> {
     let n = items.len();
     if n < 2 {
         return Ok(items);
     }
-    if n > 64 {
+    if n >= 64 {
         return merge_sort(items);
     }
     let mut v = items;
-    // count_run: an ascending run, or a strictly descending one that is reversed in place
-    let mut run = 2;
-    if py_lt(&v[1].0, &v[0].0)? {
-        while run < n && py_lt(&v[run].0, &v[run - 1].0)? {
-            run += 1;
-        }
-        v[..run].reverse();
-    } else {
-        while run < n && !py_lt(&v[run].0, &v[run - 1].0)? {
-            run += 1;
-        }
-    }
-    // binary insertion of the rest
+    let run = count_run(&mut v)?;
     for start in run..n {
         let pivot = v[start].clone();
         let (mut lo, mut hi) = (0, start);
         while lo < hi {
-            let mid = (lo + hi) / 2;
+            let mid = lo + ((hi - lo) >> 1);
             if py_lt(&pivot.0, &v[mid].0)? {
                 hi = mid;
             } else {
@@ -247,6 +242,59 @@ pub fn py_sort_by_key<T: Clone>(items: Vec<(Value, T)>) -> Result<Vec<(Value, T)
         v[lo] = pivot;
     }
     Ok(v)
+}
+
+/// CPython 3.14's `count_run`: the length of the leading run, ascending or strictly descending
+/// (reversed in place, runs of equal elements reversed twice so they keep their order), extended
+/// by a naturally increasing suffix.
+fn count_run<T>(v: &mut [(Value, T)]) -> Result<usize, WorkflowError> {
+    let nrem = v.len();
+    let mut n = 1;
+    while n < nrem {
+        if py_lt(&v[n].0, &v[n - 1].0)? {
+            break;
+        }
+        n += 1;
+    }
+    if n == nrem {
+        return Ok(n);
+    }
+    // v[n] is strictly smaller than v[n - 1]
+    let mut neq = 0;
+    let reverse_last_neq = |v: &mut [(Value, T)], n: usize, neq: &mut usize| {
+        if *neq > 0 {
+            *neq += 1;
+            v[n - *neq..n].reverse();
+            *neq = 0;
+        }
+    };
+    if n > 1 {
+        if py_lt(&v[0].0, &v[n - 1].0)? {
+            return Ok(n);
+        }
+        neq = n - 1; // the prefix is all equal: it belongs to a descending run
+        reverse_last_neq(v, n, &mut neq);
+    }
+    n += 1;
+    while n < nrem {
+        if py_lt(&v[n].0, &v[n - 1].0)? {
+            reverse_last_neq(v, n, &mut neq);
+        } else if py_lt(&v[n - 1].0, &v[n].0)? {
+            break;
+        } else {
+            neq += 1;
+        }
+        n += 1;
+    }
+    reverse_last_neq(v, n, &mut neq);
+    v[..n].reverse();
+    while n < nrem {
+        if py_lt(&v[n].0, &v[n - 1].0)? {
+            break;
+        }
+        n += 1;
+    }
+    Ok(n)
 }
 
 fn merge_sort<T: Clone>(v: Vec<(Value, T)>) -> Result<Vec<(Value, T)>, WorkflowError> {
@@ -378,6 +426,26 @@ mod tests {
         assert_eq!(
             py_sorted(&[v("3"), v("-10"), v("true"), v("2")]).unwrap(),
             vec![v("-10"), v("true"), v("2"), v("3")]
+        );
+    }
+
+    #[test]
+    fn equal_element_runs_name_pythons_pair() {
+        let v = |s: &str| serde_json::from_str::<Value>(s).unwrap();
+        let err = |items: &str| {
+            py_sorted(&serde_json::from_str::<Vec<Value>>(items).unwrap())
+                .unwrap_err()
+                .message()
+                .to_string()
+        };
+        // checked against CPython 3.14.10
+        assert_eq!(
+            err(r#"[2, 2, true, "a"]"#),
+            "'<' not supported between instances of 'str' and 'bool'"
+        );
+        assert_eq!(
+            py_sorted(&[v("2"), v("2"), v("true")]).unwrap(),
+            vec![v("true"), v("2"), v("2")]
         );
     }
 

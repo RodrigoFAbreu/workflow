@@ -6,8 +6,9 @@ use serde_json::Value;
 
 use super::raise;
 use crate::errors::WorkflowError;
-use crate::pyfmt::ops::{py_get, py_items, py_iter, py_sorted, py_subscript, PySet};
+use crate::pyfmt::ops::{py_get, py_items, py_iter, py_sorted, py_subscript, PyKey, PySet};
 use crate::pyfmt::py_repr_value;
+use crate::pyfmt::setorder::difference_order;
 
 /// `repr(list)` of decoded values.
 fn repr_list(values: &[Value]) -> String {
@@ -58,8 +59,11 @@ pub fn validate_registry_mapping_coverage(
     mapping: &Value,
 ) -> Result<(), WorkflowError> {
     let mut checkpoint_ids = PySet::new();
+    let mut added = Vec::new();
     for entry in py_iter(py_subscript(registry, "checkpoints")?)? {
-        checkpoint_ids.add(py_subscript(&entry, "id")?)?;
+        let id = py_subscript(&entry, "id")?;
+        checkpoint_ids.add(id)?;
+        added.push(id.clone());
     }
     let mut owned = PySet::new();
     let empty = Value::Object(serde_json::Map::new());
@@ -82,12 +86,21 @@ pub fn validate_registry_mapping_coverage(
             owned.add(&checkpoint_id)?;
         }
     }
-    let mut unowned = Vec::new();
-    for id in checkpoint_ids.items() {
-        if !owned.contains(id)? {
-            unowned.push(id.clone());
+    // Python iterates `checkpoint_ids - owned` in slot order: emulated when no id is a str
+    // (every hash is then seed-independent), insertion order otherwise (DIV-HASH-SEED-ORDER)
+    let contains = |k: &PyKey| owned.contains_key(k);
+    let unowned = match difference_order(&added, owned.len(), contains) {
+        Some(order) => order,
+        None => {
+            let mut unowned = Vec::new();
+            for id in checkpoint_ids.items() {
+                if !owned.contains(id)? {
+                    unowned.push(id.clone());
+                }
+            }
+            unowned
         }
-    }
+    };
     if !unowned.is_empty() {
         return Err(raise(
             "UnownedCheckpointError",
@@ -123,6 +136,41 @@ mod tests {
                 .unwrap_err()
                 .message(),
             "checkpoints owned by no requirement: ['b']"
+        );
+    }
+
+    #[test]
+    fn unowned_ints_and_none_sort_in_pythons_slot_order() {
+        // CPython 3.14: `'<' not supported between instances of 'int' and 'NoneType'`
+        let reg = json!({"checkpoints": [{"id": 1}, {"id": null}]});
+        assert_eq!(
+            validate_registry_mapping_coverage(&reg, &json!({}))
+                .unwrap_err()
+                .message(),
+            "'<' not supported between instances of 'int' and 'NoneType'"
+        );
+    }
+
+    #[test]
+    fn unowned_ids_with_a_str_use_insertion_order() {
+        // DIV-HASH-SEED-ORDER: Python's order follows the str hash seed; Rust's is the document order
+        let err = |ids: Value| {
+            validate_registry_mapping_coverage(&json!({"checkpoints": ids}), &json!({}))
+                .unwrap_err()
+                .message()
+                .to_string()
+        };
+        assert_eq!(
+            err(json!([{"id": "a"}, {"id": 1}])),
+            "'<' not supported between instances of 'int' and 'str'"
+        );
+        assert_eq!(
+            err(json!([{"id": 1}, {"id": "a"}])),
+            "'<' not supported between instances of 'str' and 'int'"
+        );
+        assert_eq!(
+            err(json!([{"id": "b"}, {"id": "a"}])),
+            "checkpoints owned by no requirement: ['a', 'b']"
         );
     }
 }

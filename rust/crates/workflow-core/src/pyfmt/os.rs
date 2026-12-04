@@ -431,11 +431,18 @@ pub fn read_bytes(path: &Path) -> Result<Vec<u8>, ReadFail> {
 mod tests {
     use super::*;
 
+    /// `Path` equality compares components (`//a/b == /a/b`), so path text is compared as bytes.
+    fn same(path: PathBuf, want: &str) {
+        assert_eq!(path.as_os_str().as_bytes(), want.as_bytes());
+    }
+
     #[test]
     fn join_keeps_a_root_base_as_pathlib_does() {
-        assert_eq!(py_join(Path::new("/"), Path::new("a/b")), Path::new("/a/b"));
-        assert_eq!(py_join(Path::new("//"), Path::new("a")), Path::new("//a"));
-        assert_eq!(py_join(Path::new("r"), Path::new("a")), Path::new("r/a"));
+        same(py_join(Path::new("/"), Path::new("a/b")), "/a/b");
+        same(py_join(Path::new("//"), Path::new("a")), "//a");
+        same(py_join(Path::new("//x"), Path::new("a")), "//x/a");
+        same(py_join(Path::new("///x"), Path::new("a")), "/x/a");
+        same(py_join(Path::new("r"), Path::new("a")), "r/a");
     }
 
     #[test]
@@ -464,20 +471,18 @@ mod tests {
 
     #[test]
     fn pathlib_shapes() {
-        assert_eq!(py_join(Path::new("."), Path::new("a/b")), Path::new("a/b"));
-        assert_eq!(
-            py_join(Path::new("/r/"), Path::new("a/./b")),
-            Path::new("/r/a/b")
-        );
-        assert_eq!(
-            py_join(Path::new("/r"), Path::new("/abs")),
-            Path::new("/abs")
-        );
-        assert_eq!(py_parent(Path::new("a/b")), Path::new("a"));
-        assert_eq!(py_parent(Path::new("b")), Path::new("."));
-        assert_eq!(py_parent(Path::new("/b")), Path::new("/"));
-        assert_eq!(py_parent(Path::new("/")), Path::new("/"));
-        assert_eq!(py_parent(Path::new("")), Path::new("."));
+        same(py_join(Path::new("."), Path::new("a/b")), "a/b");
+        same(py_join(Path::new("/r/"), Path::new("a/./b")), "/r/a/b");
+        same(py_join(Path::new("/r"), Path::new("/abs")), "/abs");
+        same(py_join(Path::new("/r"), Path::new("//abs")), "//abs");
+        same(py_parent(Path::new("a/b")), "a");
+        same(py_parent(Path::new("b")), ".");
+        same(py_parent(Path::new("/b")), "/");
+        same(py_parent(Path::new("/")), "/");
+        same(py_parent(Path::new("")), ".");
+        same(py_parent(Path::new("//a")), "//");
+        same(py_parent(Path::new("//")), "//");
+        same(py_parent(Path::new("///a")), "/");
         assert_eq!(py_name(Path::new("/x/.f.json")), ".f.json");
         assert_eq!(py_name(Path::new("/")), "");
     }
