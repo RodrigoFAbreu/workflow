@@ -2947,8 +2947,9 @@ class CIWorkflowTest(unittest.TestCase):
         ruleset = json.loads((REPO_ROOT / ".github/repository/ruleset-main.json").read_text())
         rule = next(r for r in ruleset["rules"] if r["type"] == "required_status_checks")
         contexts = [c["context"] for c in rule["parameters"]["required_status_checks"]]
-        self.assertEqual(contexts, ["aggregate", "Conventional Commit title",
-                                    "workflow-conformance"])
+        # workflow-conformance is advisory during the Rust port (docs/rust-port/DECISIONS.md,
+        # D-014); it is required again at cutover and for a severe-hotfix pull request.
+        self.assertEqual(contexts, ["aggregate", "Conventional Commit title"])
         self.assertIn("aggregate", _job_ids(self.text))
         title = (WORKFLOWS / "pr-title.yml").read_text()
         self.assertIn("\n  title:\n    name: Conventional Commit title\n", title)
