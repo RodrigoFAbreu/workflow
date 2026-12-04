@@ -1,0 +1,19 @@
+{
+  "id": "ps-witness-template-id-false",
+  "kind": "function",
+  "description": "id-false",
+  "function": {
+    "python": "workflow_state._witness_template",
+    "rust_op": "pure_state._witness_template",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    false
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

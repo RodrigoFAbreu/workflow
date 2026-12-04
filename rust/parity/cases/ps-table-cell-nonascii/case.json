@@ -1,0 +1,19 @@
+{
+  "id": "ps-table-cell-nonascii",
+  "kind": "function",
+  "description": "nonascii",
+  "function": {
+    "python": "workflow_state._table_cell",
+    "rust_op": "pure_state._table_cell",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "é ✓ 日本"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

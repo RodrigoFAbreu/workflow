@@ -1,0 +1,46 @@
+{
+  "id": "ps-select-next-checkpoint-in-progress-current-returns-registry-ignoring-deps",
+  "kind": "function",
+  "description": "in-progress-current-returns-registry-ignoring-deps",
+  "function": {
+    "python": "workflow_state.select_next_checkpoint",
+    "rust_op": "pure_state.select_next_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": {
+        "c": {
+          "status": "IN_PROGRESS"
+        }
+      },
+      "current_checkpoint_id": "c"
+    },
+    {
+      "checkpoints": [
+        {
+          "id": "a"
+        },
+        {
+          "id": "b",
+          "depends_on": [
+            "a"
+          ]
+        },
+        {
+          "id": "c",
+          "depends_on": [
+            "a",
+            "b"
+          ]
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

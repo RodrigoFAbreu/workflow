@@ -1,0 +1,23 @@
+{
+  "id": "ps-amendment-request-projection-sha256-only-resolution-keys",
+  "kind": "function",
+  "description": "only-resolution-keys",
+  "function": {
+    "python": "workflow_state.amendment_request_projection_sha256",
+    "rust_op": "pure_state.amendment_request_projection_sha256",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "resolved_at_plan_revision": 1,
+      "reconciliation_outcome": 2,
+      "resolved_review_content_id": 3
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

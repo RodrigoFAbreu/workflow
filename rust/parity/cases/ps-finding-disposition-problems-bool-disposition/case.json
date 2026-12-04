@@ -1,0 +1,22 @@
+{
+  "id": "ps-finding-disposition-problems-bool-disposition",
+  "kind": "function",
+  "description": "bool-disposition",
+  "function": {
+    "python": "workflow_state._finding_disposition_problems",
+    "rust_op": "pure_state._finding_disposition_problems",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "F-1",
+    {
+      "disposition": true
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

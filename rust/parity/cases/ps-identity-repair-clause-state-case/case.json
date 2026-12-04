@@ -1,0 +1,23 @@
+{
+  "id": "ps-identity-repair-clause-state-case",
+  "kind": "function",
+  "description": "state-case",
+  "function": {
+    "python": "workflow_state._identity_repair_clause",
+    "rust_op": "pure_state._identity_repair_clause",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "local_identity": {
+        "state": "Undecidable"
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

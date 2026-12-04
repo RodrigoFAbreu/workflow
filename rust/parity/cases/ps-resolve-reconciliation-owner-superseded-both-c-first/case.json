@@ -1,0 +1,20 @@
+{
+  "id": "ps-resolve-reconciliation-owner-superseded-both-c-first",
+  "kind": "function",
+  "description": "superseded-both-c-first",
+  "function": {
+    "python": "workflow_state._resolve_reconciliation_owner",
+    "rust_op": "pure_state._resolve_reconciliation_owner",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "SUPERSEDED",
+    "WF8c (WFR-67, reassigned from WF8b)"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

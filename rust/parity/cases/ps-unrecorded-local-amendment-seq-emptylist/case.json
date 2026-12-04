@@ -1,0 +1,24 @@
+{
+  "id": "ps-unrecorded-local-amendment-seq-emptylist",
+  "kind": "function",
+  "description": "seq-emptylist",
+  "function": {
+    "python": "parity_wrappers.ps_unrecorded_local_amendment",
+    "rust_op": "pure_state._unrecorded_local_amendment",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w",
+    {
+      "status": "OPEN",
+      "amendment_seq": []
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

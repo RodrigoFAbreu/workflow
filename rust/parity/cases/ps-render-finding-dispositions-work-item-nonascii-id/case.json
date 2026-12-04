@@ -1,0 +1,41 @@
+{
+  "id": "ps-render-finding-dispositions-work-item-nonascii-id",
+  "kind": "function",
+  "description": "work-item-nonascii-id",
+  "function": {
+    "python": "parity_wrappers.ps_render_finding_dispositions",
+    "rust_op": "pure_state.render_finding_dispositions",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_items": {
+        "é✓": {
+          "optional_findings": {
+            "F-a": {
+              "text": "x",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "é✓"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

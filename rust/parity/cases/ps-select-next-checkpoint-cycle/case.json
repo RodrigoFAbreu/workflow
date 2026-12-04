@@ -1,0 +1,35 @@
+{
+  "id": "ps-select-next-checkpoint-cycle",
+  "kind": "function",
+  "description": "cycle",
+  "function": {
+    "python": "workflow_state.select_next_checkpoint",
+    "rust_op": "pure_state.select_next_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {},
+    {
+      "checkpoints": [
+        {
+          "id": "x",
+          "depends_on": [
+            "y"
+          ]
+        },
+        {
+          "id": "y",
+          "depends_on": [
+            "x"
+          ]
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

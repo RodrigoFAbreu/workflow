@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "work_item_id": "w",
+  "dispositions": {
+    "F-a": {
+      "disposition": "fixed",
+      "reason": 5
+    },
+    "F-b": {
+      "disposition": "fixed",
+      "reason": [
+        "a|b",
+        null
+      ]
+    },
+    "F-c": {
+      "disposition": "fixed",
+      "note": {
+        "k": "v w"
+      }
+    },
+    "F-d": {
+      "disposition": "fixed",
+      "reason": true
+    },
+    "F-e": {
+      "disposition": "fixed",
+      "reason": 0,
+      "note": "fallback"
+    }
+  }
+}

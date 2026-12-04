@@ -1,0 +1,22 @@
+{
+  "id": "ps-finding-disposition-problems-key-nonascii-bad-disposition",
+  "kind": "function",
+  "description": "key-nonascii-bad-disposition",
+  "function": {
+    "python": "workflow_state._finding_disposition_problems",
+    "rust_op": "pure_state._finding_disposition_problems",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "é✓",
+    {
+      "disposition": "?"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,23 @@
+{
+  "id": "ps-finding-disposition-problems-followup-repo-empty-owner",
+  "kind": "function",
+  "description": "followup-repo-empty-owner",
+  "function": {
+    "python": "workflow_state._finding_disposition_problems",
+    "rust_op": "pure_state._finding_disposition_problems",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "F-1",
+    {
+      "disposition": "follow-up",
+      "link": "/r#1"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

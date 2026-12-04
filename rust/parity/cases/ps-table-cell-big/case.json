@@ -1,0 +1,19 @@
+{
+  "id": "ps-table-cell-big",
+  "kind": "function",
+  "description": "big",
+  "function": {
+    "python": "workflow_state._table_cell",
+    "rust_op": "pure_state._table_cell",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    1000000000000000000000000000000
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

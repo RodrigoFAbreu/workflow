@@ -1,0 +1,26 @@
+{
+  "id": "ps-journal-tokens-owner-types-int",
+  "kind": "function",
+  "description": "owner-types-int",
+  "function": {
+    "python": "workflow_state._journal_tokens",
+    "rust_op": "pure_state._journal_tokens",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "owner_token": 5,
+      "previous_owner_tokens": [
+        1,
+        null,
+        true
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

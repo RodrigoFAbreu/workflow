@@ -1,0 +1,23 @@
+{
+  "id": "ps-finding-disposition-problems-followup-https-newline-only",
+  "kind": "function",
+  "description": "followup-https-newline-only",
+  "function": {
+    "python": "workflow_state._finding_disposition_problems",
+    "rust_op": "pure_state._finding_disposition_problems",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "F-1",
+    {
+      "disposition": "follow-up",
+      "link": "https://\n"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

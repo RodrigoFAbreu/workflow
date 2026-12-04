@@ -1,0 +1,19 @@
+{
+  "id": "ps-parse-reconciliation-table-text-separator-only",
+  "kind": "function",
+  "description": "separator-only",
+  "function": {
+    "python": "workflow_state._parse_reconciliation_table_text",
+    "rust_op": "pure_state._parse_reconciliation_table_text",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "### Reconciliation table\n| Items | Topic | Status | Owner | Evidence / rationale |\n|---|---|---|---|---|\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

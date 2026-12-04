@@ -1,0 +1,19 @@
+{
+  "id": "ps-canonical-json-bytes-escapes",
+  "kind": "function",
+  "description": "escapes",
+  "function": {
+    "python": "workflow_state._canonical_json_bytes",
+    "rust_op": "pure_state._canonical_json_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "\"\\\n\r\t\b\f"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

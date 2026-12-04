@@ -1,0 +1,19 @@
+{
+  "id": "ps-resolve-reconciliation-status-empty",
+  "kind": "function",
+  "description": "empty",
+  "function": {
+    "python": "workflow_state._resolve_reconciliation_status",
+    "rust_op": "pure_state._resolve_reconciliation_status",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ""
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

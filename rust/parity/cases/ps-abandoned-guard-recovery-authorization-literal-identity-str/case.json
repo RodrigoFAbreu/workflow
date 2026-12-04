@@ -1,0 +1,28 @@
+{
+  "id": "ps-abandoned-guard-recovery-authorization-literal-identity-str",
+  "kind": "function",
+  "description": "identity-str",
+  "function": {
+    "python": "workflow_state.abandoned_guard_recovery_authorization_literal",
+    "rust_op": "pure_state.abandoned_guard_recovery_authorization_literal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "w",
+    {
+      "claim_observation_id": "co1",
+      "observed_checkpoint_id": "cp2",
+      "guard": {
+        "step": 4
+      },
+      "guard_observation_id": "go1",
+      "local_identity": "x"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

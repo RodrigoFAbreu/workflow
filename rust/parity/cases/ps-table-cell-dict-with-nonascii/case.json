@@ -1,0 +1,21 @@
+{
+  "id": "ps-table-cell-dict-with-nonascii",
+  "kind": "function",
+  "description": "dict-with-nonascii",
+  "function": {
+    "python": "workflow_state._table_cell",
+    "rust_op": "pure_state._table_cell",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "é": "✓"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

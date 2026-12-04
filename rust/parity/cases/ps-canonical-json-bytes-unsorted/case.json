@@ -1,0 +1,22 @@
+{
+  "id": "ps-canonical-json-bytes-unsorted",
+  "kind": "function",
+  "description": "unsorted",
+  "function": {
+    "python": "workflow_state._canonical_json_bytes",
+    "rust_op": "pure_state._canonical_json_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "b": 1,
+      "a": 2
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

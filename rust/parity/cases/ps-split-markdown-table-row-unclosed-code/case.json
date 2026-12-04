@@ -1,0 +1,19 @@
+{
+  "id": "ps-split-markdown-table-row-unclosed-code",
+  "kind": "function",
+  "description": "unclosed-code",
+  "function": {
+    "python": "workflow_state._split_markdown_table_row",
+    "rust_op": "pure_state._split_markdown_table_row",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "| a | `x | y |"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

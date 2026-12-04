@@ -1,0 +1,27 @@
+{
+  "id": "ps-select-next-checkpoint-bad-entry-after-selectable-not-reached",
+  "kind": "function",
+  "description": "bad-entry-after-selectable-not-reached",
+  "function": {
+    "python": "workflow_state.select_next_checkpoint",
+    "rust_op": "pure_state.select_next_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {},
+    {
+      "checkpoints": [
+        {
+          "id": "a"
+        },
+        "never reached"
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

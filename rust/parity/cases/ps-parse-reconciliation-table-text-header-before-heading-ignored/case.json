@@ -1,0 +1,19 @@
+{
+  "id": "ps-parse-reconciliation-table-text-header-before-heading-ignored",
+  "kind": "function",
+  "description": "header-before-heading-ignored",
+  "function": {
+    "python": "workflow_state._parse_reconciliation_table_text",
+    "rust_op": "pure_state._parse_reconciliation_table_text",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "| Items | Topic | Status | Owner | Evidence / rationale |\n|---|---|---|---|---|\n| 1-3 | Topic one | IMPLEMENTED | WF8b | e |\n### Reconciliation table\ntext\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

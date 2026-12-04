@@ -1,0 +1,23 @@
+{
+  "id": "ps-pinned-resolution-pre-b64-zero",
+  "kind": "function",
+  "description": "pre-b64-zero",
+  "function": {
+    "python": "workflow_state._pinned_resolution",
+    "rust_op": "pure_state._pinned_resolution",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "w",
+      "pre_procedure_state_b64": 0,
+      "expected_post_state_b64": "eyJ3b3JrX2l0ZW1zIjogeyJ3IjogeyJhbWVuZG1lbnRfaGlzdG9yeSI6IFt7InJlYXNvbiI6ICJvbmUiLCAicmVxdWVzdGVkX2F0IjogInQwIiwgInJlc29sdmVkX2F0X3BsYW5fcmV2aXNpb24iOiAzLCAicmVjb25jaWxpYXRpb25fb3V0Y29tZSI6ICJvayIsICJyZXNvbHZlZF9yZXZpZXdfY29udGVudF9pZCI6ICJjMSJ9XX19fQ=="
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

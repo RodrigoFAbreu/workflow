@@ -1,0 +1,30 @@
+{
+  "id": "ps-amendment-request-projection-sha256-open-entry",
+  "kind": "function",
+  "description": "open-entry",
+  "function": {
+    "python": "workflow_state.amendment_request_projection_sha256",
+    "rust_op": "pure_state.amendment_request_projection_sha256",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "reason": "why",
+      "requested_at": "t0",
+      "state_revision": 4,
+      "nested": {
+        "b": [
+          1,
+          2
+        ],
+        "a": null
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

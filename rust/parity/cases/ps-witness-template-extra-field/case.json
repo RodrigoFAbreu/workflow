@@ -1,0 +1,24 @@
+{
+  "id": "ps-witness-template-extra-field",
+  "kind": "function",
+  "description": "extra-field",
+  "function": {
+    "python": "workflow_state._witness_template",
+    "rust_op": "pure_state._witness_template",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "w"
+  ],
+  "kwargs": {
+    "zzz": 1,
+    "aaa": [
+      1
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ps-resolve-reconciliation-owner-partial-kelvin-none",
+  "kind": "function",
+  "description": "partial-kelvin-none",
+  "function": {
+    "python": "workflow_state._resolve_reconciliation_owner",
+    "rust_op": "pure_state._resolve_reconciliation_owner",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "PARTIAL",
+    "noKe"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

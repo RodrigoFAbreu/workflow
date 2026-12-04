@@ -1,0 +1,40 @@
+{
+  "id": "ps-select-next-checkpoint-extra-keys-ignored",
+  "kind": "function",
+  "description": "extra-keys-ignored",
+  "function": {
+    "python": "workflow_state.select_next_checkpoint",
+    "rust_op": "pure_state.select_next_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": {
+        "a": {
+          "status": "COMPLETE"
+        }
+      }
+    },
+    {
+      "checkpoints": [
+        {
+          "id": "x",
+          "name": "n",
+          "depends_on": [
+            "a"
+          ],
+          "other": [
+            1
+          ]
+        }
+      ],
+      "more": 1
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

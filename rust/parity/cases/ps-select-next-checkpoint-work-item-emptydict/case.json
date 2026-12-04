@@ -1,0 +1,39 @@
+{
+  "id": "ps-select-next-checkpoint-work-item-emptydict",
+  "kind": "function",
+  "description": "work-item-emptydict",
+  "function": {
+    "python": "workflow_state.select_next_checkpoint",
+    "rust_op": "pure_state.select_next_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {},
+    {
+      "checkpoints": [
+        {
+          "id": "a"
+        },
+        {
+          "id": "b",
+          "depends_on": [
+            "a"
+          ]
+        },
+        {
+          "id": "c",
+          "depends_on": [
+            "a",
+            "b"
+          ]
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

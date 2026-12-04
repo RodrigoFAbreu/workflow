@@ -1,0 +1,21 @@
+{
+  "id": "ps-checkpoint-start-release-confirmation-wid-false",
+  "kind": "function",
+  "description": "wid-false",
+  "function": {
+    "python": "workflow_state.checkpoint_start_release_confirmation",
+    "rust_op": "pure_state.checkpoint_start_release_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    false,
+    "cp",
+    "r"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

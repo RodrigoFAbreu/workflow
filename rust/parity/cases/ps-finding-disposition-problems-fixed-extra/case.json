@@ -1,0 +1,29 @@
+{
+  "id": "ps-finding-disposition-problems-fixed-extra",
+  "kind": "function",
+  "description": "fixed-extra",
+  "function": {
+    "python": "workflow_state._finding_disposition_problems",
+    "rust_op": "pure_state._finding_disposition_problems",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "F-1",
+    {
+      "disposition": "fixed",
+      "reason": 5,
+      "link": [
+        1
+      ],
+      "note": {
+        "a": 1
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

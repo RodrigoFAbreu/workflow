@@ -1,0 +1,24 @@
+{
+  "id": "ps-canonical-json-bytes-nonascii-keys",
+  "kind": "function",
+  "description": "nonascii-keys",
+  "function": {
+    "python": "workflow_state._canonical_json_bytes",
+    "rust_op": "pure_state._canonical_json_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "é": 1,
+      "e": 2,
+      "日本": 3,
+      "Z": 4
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

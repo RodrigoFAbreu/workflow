@@ -1,0 +1,28 @@
+{
+  "id": "ps-select-next-checkpoint-entry-id-unhashable-dict",
+  "kind": "function",
+  "description": "entry-id-unhashable-dict",
+  "function": {
+    "python": "workflow_state.select_next_checkpoint",
+    "rust_op": "pure_state.select_next_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {},
+    {
+      "checkpoints": [
+        {
+          "id": {
+            "a": 1
+          }
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ps-state-file-digest-subdir-root-absent",
+  "kind": "function",
+  "description": "subdir-root-absent",
+  "function": {
+    "python": "parity_wrappers.ps_state_file_digest",
+    "rust_op": "pure_state._state_file_digest",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "sub"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}
