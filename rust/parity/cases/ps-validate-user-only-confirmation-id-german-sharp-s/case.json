@@ -1,0 +1,22 @@
+{
+  "id": "ps-validate-user-only-confirmation-id-german-sharp-s",
+  "kind": "function",
+  "description": "id-german-sharp-s",
+  "function": {
+    "python": "workflow_state.validate_user_only_confirmation",
+    "rust_op": "pure_state.validate_user_only_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "retirement STRASSE"
+  ],
+  "kwargs": {
+    "work_item_id": "straße",
+    "stage": "retirement"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

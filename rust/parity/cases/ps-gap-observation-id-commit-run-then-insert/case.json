@@ -1,0 +1,58 @@
+{
+  "id": "ps-gap-observation-id-commit-run-then-insert",
+  "kind": "function",
+  "description": "commit-run-then-insert",
+  "function": {
+    "python": "workflow_state.gap_observation_id",
+    "rust_op": "pure_state.gap_observation_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "undecidable_commits": [
+        {
+          "commit": "a",
+          "failure_class": "x"
+        },
+        {
+          "commit": "b",
+          "failure_class": "x"
+        },
+        {
+          "commit": "c",
+          "failure_class": "x"
+        },
+        {
+          "commit": "m",
+          "failure_class": "x"
+        },
+        {
+          "commit": "z",
+          "failure_class": "x"
+        },
+        {
+          "commit": "d",
+          "failure_class": "x"
+        },
+        {
+          "commit": "e",
+          "failure_class": "x"
+        },
+        {
+          "commit": "f",
+          "failure_class": "x"
+        },
+        {
+          "commit": "k",
+          "failure_class": "x"
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

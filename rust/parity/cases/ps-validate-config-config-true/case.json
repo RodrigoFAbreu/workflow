@@ -1,0 +1,19 @@
+{
+  "id": "ps-validate-config-config-true",
+  "kind": "function",
+  "description": "config-true",
+  "function": {
+    "python": "workflow_state.validate_config",
+    "rust_op": "pure_state.validate_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    true
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

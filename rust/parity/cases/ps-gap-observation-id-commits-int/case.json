@@ -1,0 +1,21 @@
+{
+  "id": "ps-gap-observation-id-commits-int",
+  "kind": "function",
+  "description": "commits-int",
+  "function": {
+    "python": "workflow_state.gap_observation_id",
+    "rust_op": "pure_state.gap_observation_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "undecidable_commits": 3
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

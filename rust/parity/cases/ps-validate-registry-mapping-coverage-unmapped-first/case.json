@@ -1,0 +1,43 @@
+{
+  "id": "ps-validate-registry-mapping-coverage-unmapped-first",
+  "kind": "function",
+  "description": "unmapped-first",
+  "function": {
+    "python": "workflow_state.validate_registry_mapping_coverage",
+    "rust_op": "pure_state.validate_registry_mapping_coverage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": [
+        {
+          "id": "a"
+        },
+        {
+          "id": "b"
+        }
+      ]
+    },
+    {
+      "requirements": {
+        "R1": {
+          "checkpoint_ids": [
+            "z"
+          ]
+        },
+        "R2": {
+          "checkpoint_ids": [
+            "a",
+            "b"
+          ]
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

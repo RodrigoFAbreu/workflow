@@ -1,0 +1,20 @@
+{
+  "id": "ps-journal-holds-token-previous-second",
+  "kind": "function",
+  "description": "previous-second",
+  "function": {
+    "python": "workflow_state._journal_holds_token",
+    "rust_op": "pure_state._journal_holds_token",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "old2"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

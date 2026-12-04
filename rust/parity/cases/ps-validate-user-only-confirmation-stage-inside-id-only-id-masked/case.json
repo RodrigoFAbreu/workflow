@@ -1,0 +1,22 @@
+{
+  "id": "ps-validate-user-only-confirmation-stage-inside-id-only-id-masked",
+  "kind": "function",
+  "description": "stage-inside-id-only-id-masked",
+  "function": {
+    "python": "workflow_state.validate_user_only_confirmation",
+    "rust_op": "pure_state.validate_user_only_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "retirement-milestone milestone-8 retirement"
+  ],
+  "kwargs": {
+    "work_item_id": "retirement-milestone",
+    "stage": "retirement"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

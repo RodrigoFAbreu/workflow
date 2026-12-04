@@ -1,0 +1,24 @@
+{
+  "id": "ps-census-module-names-second-entry-bad",
+  "kind": "function",
+  "description": "second-entry-bad",
+  "function": {
+    "python": "workflow_state._census_module_names",
+    "rust_op": "pure_state._census_module_names",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "path": "scripts/a.py"
+      },
+      5
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

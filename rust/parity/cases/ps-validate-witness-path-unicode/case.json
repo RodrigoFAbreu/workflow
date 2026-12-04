@@ -1,0 +1,30 @@
+{
+  "id": "ps-validate-witness-path-unicode",
+  "kind": "function",
+  "description": "path-unicode",
+  "function": {
+    "python": "parity_wrappers.ps_validate_witness",
+    "rust_op": "pure_state._validate_witness",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "é/✓.json",
+    {
+      "schema_version": 1,
+      "work_item_id": "w",
+      "status": "OPEN",
+      "amendment_seq": 0,
+      "request_projection_sha256": "rp",
+      "previous": {
+        "status": "NONE"
+      }
+    },
+    "w"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

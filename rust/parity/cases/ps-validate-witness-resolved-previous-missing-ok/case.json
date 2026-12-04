@@ -1,0 +1,28 @@
+{
+  "id": "ps-validate-witness-resolved-previous-missing-ok",
+  "kind": "function",
+  "description": "resolved-previous-missing-ok",
+  "function": {
+    "python": "parity_wrappers.ps_validate_witness",
+    "rust_op": "pure_state._validate_witness",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "x/w.json",
+    {
+      "schema_version": 1,
+      "work_item_id": "w",
+      "status": "RESOLVED",
+      "amendment_seq": 3,
+      "request_projection_sha256": "rp",
+      "resolution_projection_sha256": "rs"
+    },
+    "w"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

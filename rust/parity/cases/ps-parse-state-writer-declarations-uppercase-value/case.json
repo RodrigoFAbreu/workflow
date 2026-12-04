@@ -1,0 +1,19 @@
+{
+  "id": "ps-parse-state-writer-declarations-uppercase-value",
+  "kind": "function",
+  "description": "uppercase-value",
+  "function": {
+    "python": "workflow_state._parse_state_writer_declarations",
+    "rust_op": "pure_state._parse_state_writer_declarations",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "state_writer: TRUE"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

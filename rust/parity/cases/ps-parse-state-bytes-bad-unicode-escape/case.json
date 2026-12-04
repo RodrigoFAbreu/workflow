@@ -1,0 +1,20 @@
+{
+  "id": "ps-parse-state-bytes-bad-unicode-escape",
+  "kind": "function",
+  "description": "bad-unicode-escape",
+  "function": {
+    "python": "parity_wrappers.ps_parse_state_bytes",
+    "rust_op": "pure_state._parse_state_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"a\": \"\\u12\"}",
+    "W"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,35 @@
+{
+  "id": "ps-build-verifier-driver-commit-list",
+  "kind": "function",
+  "description": "commit-list",
+  "function": {
+    "python": "parity_wrappers.ps_build_verifier_driver",
+    "rust_op": "pure_state._build_verifier_driver",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "/tmp/scratch",
+    "workflow_state",
+    "verify_wfo_x",
+    "/repo",
+    [
+      "a",
+      1,
+      null,
+      true,
+      {
+        "k": "v'"
+      }
+    ],
+    [
+      "scripts.a",
+      "b"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

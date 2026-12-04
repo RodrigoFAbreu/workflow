@@ -1,0 +1,20 @@
+{
+  "id": "ps-parse-state-bytes-list-of-objects",
+  "kind": "function",
+  "description": "list-of-objects",
+  "function": {
+    "python": "parity_wrappers.ps_parse_state_bytes",
+    "rust_op": "pure_state._parse_state_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "[{\"a\": 1}]",
+    "W"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

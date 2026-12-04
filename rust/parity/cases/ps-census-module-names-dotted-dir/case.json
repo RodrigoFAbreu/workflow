@@ -1,0 +1,23 @@
+{
+  "id": "ps-census-module-names-dotted-dir",
+  "kind": "function",
+  "description": "dotted-dir",
+  "function": {
+    "python": "workflow_state._census_module_names",
+    "rust_op": "pure_state._census_module_names",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "path": "scripts/a.b/c.py"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

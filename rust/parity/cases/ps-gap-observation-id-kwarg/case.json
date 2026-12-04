@@ -1,0 +1,21 @@
+{
+  "id": "ps-gap-observation-id-kwarg",
+  "kind": "function",
+  "description": "kwarg",
+  "function": {
+    "python": "workflow_state.gap_observation_id",
+    "rust_op": "pure_state.gap_observation_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "evidence": {
+      "work_item_id": "w"
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

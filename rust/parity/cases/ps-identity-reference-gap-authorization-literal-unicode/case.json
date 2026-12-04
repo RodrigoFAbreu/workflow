@@ -1,0 +1,28 @@
+{
+  "id": "ps-identity-reference-gap-authorization-literal-unicode",
+  "kind": "function",
+  "description": "unicode",
+  "function": {
+    "python": "workflow_state.identity_reference_gap_authorization_literal",
+    "rust_op": "pure_state.identity_reference_gap_authorization_literal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "é✓",
+    "ü",
+    {
+      "undecidable_commits": [
+        {
+          "commit": "é",
+          "failure_class": "x"
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

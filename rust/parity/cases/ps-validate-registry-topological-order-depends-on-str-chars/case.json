@@ -1,0 +1,29 @@
+{
+  "id": "ps-validate-registry-topological-order-depends-on-str-chars",
+  "kind": "function",
+  "description": "depends-on-str-chars",
+  "function": {
+    "python": "workflow_state.validate_registry_topological_order",
+    "rust_op": "pure_state.validate_registry_topological_order",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": [
+        {
+          "id": "a"
+        },
+        {
+          "id": "b",
+          "depends_on": "a"
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

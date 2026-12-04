@@ -1,0 +1,23 @@
+{
+  "id": "ps-bundle-generation-record-role-recovered",
+  "kind": "function",
+  "description": "recovered",
+  "function": {
+    "python": "workflow_state._bundle_generation_record_role",
+    "rust_op": "pure_state._bundle_generation_record_role",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "Workflow-Bundle-Generation-Record": "x",
+      "Workflow-Work-Item": "w",
+      "Workflow-Supersedes": "y"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

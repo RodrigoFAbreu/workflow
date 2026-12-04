@@ -1,0 +1,23 @@
+{
+  "id": "ps-bundle-generation-record-role-extra-key",
+  "kind": "function",
+  "description": "extra-key",
+  "function": {
+    "python": "workflow_state._bundle_generation_record_role",
+    "rust_op": "pure_state._bundle_generation_record_role",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "Workflow-Bundle-Generation-Record": "x",
+      "Workflow-Work-Item": "w",
+      "Workflow-Other": "z"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

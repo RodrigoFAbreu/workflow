@@ -1,0 +1,33 @@
+{
+  "id": "ps-gap-observation-id-full",
+  "kind": "function",
+  "description": "full",
+  "function": {
+    "python": "workflow_state.gap_observation_id",
+    "rust_op": "pure_state.gap_observation_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "w",
+      "checkpoint_id": "cp",
+      "reference_unresolvable": true,
+      "undecidable_commits": [
+        {
+          "commit": "b",
+          "failure_class": "y"
+        },
+        {
+          "commit": "a",
+          "failure_class": "x"
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

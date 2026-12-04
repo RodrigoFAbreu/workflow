@@ -1,0 +1,25 @@
+{
+  "id": "ps-validate-config-valid-single",
+  "kind": "function",
+  "description": "valid-single",
+  "function": {
+    "python": "workflow_state.validate_config",
+    "rust_op": "pure_state.validate_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "default_workflow_version": "x",
+      "supported_versions": [
+        "x"
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

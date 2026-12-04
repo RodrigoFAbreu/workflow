@@ -1,0 +1,20 @@
+{
+  "id": "ps-validate-registry-mapping-coverage-registry-before-mapping-error",
+  "kind": "function",
+  "description": "registry-before-mapping-error",
+  "function": {
+    "python": "workflow_state.validate_registry_mapping_coverage",
+    "rust_op": "pure_state.validate_registry_mapping_coverage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [],
+    []
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ps-gap-observation-id-unresolvable-zero",
+  "kind": "function",
+  "description": "unresolvable-zero",
+  "function": {
+    "python": "workflow_state.gap_observation_id",
+    "rust_op": "pure_state.gap_observation_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "reference_unresolvable": 0
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

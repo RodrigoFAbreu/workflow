@@ -1,0 +1,36 @@
+{
+  "id": "ps-validate-registry-topological-order-extra-fields",
+  "kind": "function",
+  "description": "extra-fields",
+  "function": {
+    "python": "workflow_state.validate_registry_topological_order",
+    "rust_op": "pure_state.validate_registry_topological_order",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": [
+        {
+          "id": "a",
+          "name": "n",
+          "complexity": 3
+        },
+        {
+          "id": "b",
+          "depends_on": [
+            "a"
+          ],
+          "x": [
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

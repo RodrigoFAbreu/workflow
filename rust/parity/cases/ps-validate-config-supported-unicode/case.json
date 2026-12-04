@@ -1,0 +1,26 @@
+{
+  "id": "ps-validate-config-supported-unicode",
+  "kind": "function",
+  "description": "supported-unicode",
+  "function": {
+    "python": "workflow_state.validate_config",
+    "rust_op": "pure_state.validate_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "default_workflow_version": "ü",
+      "supported_versions": [
+        "é",
+        "it's"
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

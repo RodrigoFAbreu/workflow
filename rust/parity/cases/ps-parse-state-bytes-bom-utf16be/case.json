@@ -1,0 +1,21 @@
+{
+  "id": "ps-parse-state-bytes-bom-utf16be",
+  "kind": "function",
+  "description": "bom-utf16be",
+  "function": {
+    "python": "parity_wrappers.ps_parse_state_bytes",
+    "rust_op": "pure_state._parse_state_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "þÿ\u0000{\u0000}",
+    "W"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "defect": "DIV-JSON-ENCODING"
+}

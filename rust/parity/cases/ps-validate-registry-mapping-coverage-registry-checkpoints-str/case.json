@@ -1,0 +1,22 @@
+{
+  "id": "ps-validate-registry-mapping-coverage-registry-checkpoints-str",
+  "kind": "function",
+  "description": "registry-checkpoints-str",
+  "function": {
+    "python": "workflow_state.validate_registry_mapping_coverage",
+    "rust_op": "pure_state.validate_registry_mapping_coverage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": "ab"
+    },
+    {}
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

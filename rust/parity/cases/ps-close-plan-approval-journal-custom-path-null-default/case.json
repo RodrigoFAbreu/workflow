@@ -1,0 +1,20 @@
+{
+  "id": "ps-close-plan-approval-journal-custom-path-null-default",
+  "kind": "function",
+  "description": "custom-path-null-default",
+  "function": {
+    "python": "parity_wrappers.ps_close_plan_approval_journal",
+    "rust_op": "pure_state.close_plan_approval_journal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    null
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

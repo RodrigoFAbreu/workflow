@@ -1,0 +1,22 @@
+{
+  "id": "ps-validate-user-only-confirmation-id-int-stage-bad",
+  "kind": "function",
+  "description": "id-int-stage-bad",
+  "function": {
+    "python": "workflow_state.validate_user_only_confirmation",
+    "rust_op": "pure_state.validate_user_only_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "x"
+  ],
+  "kwargs": {
+    "work_item_id": 5,
+    "stage": "nope"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

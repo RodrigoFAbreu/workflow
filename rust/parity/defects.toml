@@ -23,14 +23,14 @@ id = "DIV-LONE-SURROGATE"
 kind = "divergence"
 description = "A lone-surrogate escape is refused at read by the Rust state reader; Python accepts it on read and fails only on write (D-006, D-007). The bytes path is the same: json.loads(bytes) decodes with surrogatepass and so accepts an encoded surrogate (ED A0..BF xx) inside a string, which pyjson::loads_bytes refuses as out of domain (ValueError). The text of the refusal is the reader's own (the escape and its position), not Python's."
 link = ""
-cases = ["state-serialize-lone-surrogate", "state-load-lone-surrogate", "git-checkpoint-entry-bytes-surrogate", "git-checkpoint-entry-bytes-surrogate-low"]
+cases = ["state-serialize-lone-surrogate", "state-load-lone-surrogate", "git-checkpoint-entry-bytes-surrogate", "git-checkpoint-entry-bytes-surrogate-low", "ps-parse-state-bytes-surrogate-utf8"]
 
 [[defect]]
 id = "DIV-FLOAT"
 kind = "divergence"
 description = "A JSON number with '.', 'e' or 'E' (and NaN/Infinity) is refused as a float by Rust; Python reads floats (D-007, D-008)."
 link = ""
-cases = ["state-serialize-float-refused", "state-load-float", "state-load-nan"]
+cases = ["state-serialize-float-refused", "state-load-float", "state-load-nan", "ps-parse-state-bytes-infinity-bare", "ps-parse-state-bytes-nan"]
 
 [[defect]]
 id = "DIV-NESTING"
@@ -50,5 +50,19 @@ cases = []
 id = "DIV-PIN-LEDGER-ORDER"
 kind = "divergence"
 description = "state_transaction's pin-ledger check iterates set(prev) | set(new) of work item ids, whose order depends on the string hash seed (PYTHONHASHSEED, different in every Python process); when two work items break the rule in one write, Python itself reports a different first refusal from run to run. Rust visits the pre-state's ids first, then the new ones. Python's own output is not reproducible, so this is outside the parity domain (D-007). No case is needed: none could be recorded deterministically."
+link = ""
+cases = []
+
+[[defect]]
+id = "DIV-JSON-ENCODING"
+kind = "divergence"
+description = "json.loads(bytes) detects UTF-16 and UTF-32 text (a byte-order mark, or NUL bytes in the first four) and decodes it; pyjson::loads_bytes reads UTF-8 (with or without a BOM) only and refuses text json.detect_encoding takes for another encoding with a named ValueError (D-007, D-011). A state, journal or registry file in UTF-16 or UTF-32 is not something a Workflow command writes (every writer emits UTF-8). Pinned through _parse_state_bytes and _journal_holds_token."
+link = ""
+cases = ["ps-parse-state-bytes-bom-utf16be", "ps-parse-state-bytes-bom-utf16le", "ps-parse-state-bytes-bom-utf32be", "ps-parse-state-bytes-bom-utf32le", "ps-parse-state-bytes-utf16-odd-length", "ps-parse-state-bytes-utf16-surrogate-pair", "ps-parse-state-bytes-utf16-unicode", "ps-parse-state-bytes-utf16be-nobom", "ps-parse-state-bytes-utf16le-nobom", "ps-parse-state-bytes-utf32be-nobom", "ps-parse-state-bytes-utf32le-nobom", "ps-journal-holds-token-not-utf8"]
+
+[[defect]]
+id = "DIV-UNORDERED-SORT"
+kind = "divergence"
+description = "validate_registry_mapping_coverage reports sorted(checkpoints - owned); a set iterates in hash order, so when the unowned checkpoint ids mix types that cannot be ordered (a str and an int, None and a str) Python's TypeError names whichever pair its hash order compared first, which changes with PYTHONHASHSEED. Rust reports them in insertion order. Python's own output is not reproducible, so this is outside the parity domain (D-007). No case is needed: none could be recorded deterministically. The same holds for sorted() over more than 64 mixed-type keys in gap_observation_id (a merge sort replaces CPython's run order there)."
 link = ""
 cases = []
