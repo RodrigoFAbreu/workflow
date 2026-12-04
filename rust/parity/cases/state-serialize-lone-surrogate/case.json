@@ -16,5 +16,7 @@
   ],
   "cwd_tree": false,
   "env": {},
-  "normalize": []
+  "normalize": [],
+  "defect": "DIV-LONE-SURROGATE",
+  "note": "Divergence (D-006, D-007). expected-rust/ cannot be recorded yet: the Rust parity shim is not on main (Manager lane PR #238). The case stays SKIP (rust-missing) until then; once a Rust binary exists, record it with `parity.py record-rust`."
 }
