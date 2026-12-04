@@ -15,7 +15,7 @@ for t in json.load(sys.stdin):
     try:
         v = json.loads(t)
         try:
-            out.append(["ok", json.dumps(v, ensure_ascii=True)])
+            out.append(["ok", json.dumps(v, ensure_ascii=True, separators=(",", ":"))])
         except Exception:
             out.append(["ok", ""])
     except json.JSONDecodeError as e:
@@ -46,6 +46,22 @@ fn canon(s: &str) -> String {
         } else {
             out.push(b[i] as char);
             i += 1;
+        }
+    }
+    out
+}
+
+/// `ensure_ascii=True`: everything outside space..`~` becomes lowercase `\uXXXX` (UTF-16 units).
+fn ascii(s: &str) -> String {
+    let mut out = String::new();
+    for c in s.chars() {
+        if (' '..='~').contains(&c) || c < ' ' {
+            out.push(c);
+        } else {
+            let mut units = [0u16; 2];
+            for u in c.encode_utf16(&mut units) {
+                out.push_str(&format!("\\u{u:04x}"));
+            }
         }
     }
     out
@@ -190,12 +206,13 @@ fn loads_matches_json_loads() {
         let ok = match (&got, w[0].as_str()) {
             (Ok(v), "ok") => {
                 // Same value, same key order (duplicates: first position, last value).
-                let want: Value = serde_json::from_str(&w[1]).expect("python's dumps");
-                if canon(&v.to_string()) == canon(&want.to_string()) {
+                // Python's compact dumps against the value's own compact text: no
+                // second parse, so a deep document needs no recursion limit.
+                if canon(&ascii(&v.to_string())) == canon(&w[1]) {
                     true
                 } else {
-                    bad.push(format!("{t:?}\n  rust {v}\n  py   {want}"));
-                    true
+                    bad.push(format!("{t:?}\n  rust {v}\n  py   {}", w[1]));
+                    false
                 }
             }
             // Python accepts, the state reader refuses (D-007).
