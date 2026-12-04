@@ -474,7 +474,26 @@ pub fn py_exists(path: &Path) -> bool {
 /// symlink loop leaves the component as it is, `..` is applied to the already
 /// resolved prefix. A relative path starts at the current directory.
 pub fn py_realpath(path: &Path) -> Result<PathBuf, WorkflowError> {
+    realpath_impl(path, false)
+}
+
+/// `os.path.realpath(path, strict=os.path.ALLOW_MISSING)`: like [`py_realpath`], but only a
+/// missing component (`FileNotFoundError`) is tolerated. A symlink loop (`ELOOP`), a component
+/// that is not a directory but has more path after it (`ENOTDIR`) and any other `lstat` or
+/// `readlink` failure raise the `OSError`, naming the path resolved so far.
+pub fn py_realpath_allow_missing(path: &Path) -> Result<PathBuf, WorkflowError> {
+    realpath_impl(path, true)
+}
+
+fn realpath_impl(path: &Path, allow_missing: bool) -> Result<PathBuf, WorkflowError> {
     use std::collections::HashMap;
+    let strict_error = |errno: i32, at: &[u8]| {
+        oserror(
+            &io::Error::from_raw_os_error(errno),
+            Some(Path::new(&std::ffi::OsString::from_vec(at.to_vec()))),
+            None,
+        )
+    };
     let filename = normalized_bytes(path);
     let mut rest: Vec<Option<Vec<u8>>> = filename
         .split(|b| *b == b'/')
@@ -527,27 +546,41 @@ pub fn py_realpath(path: &Path) -> Result<PathBuf, WorkflowError> {
             ));
         }
         let as_path = || PathBuf::from(std::ffi::OsString::from_vec(newpath.clone()));
-        let is_link = match fs::symlink_metadata(as_path()) {
-            Ok(m) => m.file_type().is_symlink(),
-            Err(_) => {
+        let meta = match fs::symlink_metadata(as_path()) {
+            Ok(m) => m,
+            Err(e) => {
+                if allow_missing && e.raw_os_error() != Some(2) {
+                    return Err(oserror(&e, Some(&as_path()), None));
+                }
                 current = newpath;
                 continue;
             }
         };
+        let is_link = meta.file_type().is_symlink();
         if !is_link {
+            if allow_missing && part_count > 0 && !meta.is_dir() {
+                return Err(strict_error(20, &newpath));
+            }
             current = newpath;
             continue;
         }
         if let Some(known) = seen.get(&newpath) {
             match known {
                 Some(done) => current = done.clone(),
+                None if allow_missing => return Err(strict_error(ELOOP, &newpath)),
                 None => current = newpath, // a loop: left as it is (non-strict)
             }
             continue;
         }
-        let Ok(target) = fs::read_link(as_path()) else {
-            current = newpath;
-            continue;
+        let target = match fs::read_link(as_path()) {
+            Ok(t) => t,
+            Err(e) => {
+                if allow_missing && e.raw_os_error() != Some(2) {
+                    return Err(oserror(&e, Some(&as_path()), None));
+                }
+                current = newpath;
+                continue;
+            }
         };
         let target = target.into_os_string().into_vec();
         if target.first() == Some(&b'/') {

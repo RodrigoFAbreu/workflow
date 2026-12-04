@@ -5,12 +5,15 @@
 
 pub mod conv;
 pub mod dumps;
+pub mod gzip;
 pub mod ops;
 pub mod os;
 mod path;
+pub mod posixpath;
 pub mod relit;
 pub mod setorder;
 pub mod shutil;
+pub mod tarfile;
 mod text;
 mod value;
 
