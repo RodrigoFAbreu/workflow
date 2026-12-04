@@ -26,6 +26,8 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 - Outcome: order (1) canonical JSON serialization, byte-exact with Python's settings; (2) fingerprints, digests and content ids; (3) the state schema with read, validate and canonical write; (4) the git layer (subprocess wrapper, trailer parse and discovery, approval and generation-record commit checks); (5) transitions and the state machine against a golden corpus; (6) the protocol next-action and explain catalogue. Manager lane takes steps 1 to 3, Controller lane takes step 4 and the parity harness, steps 5 and 6 are assigned when 1 to 4 land. The harness lives at `rust/parity/`: a runner replays a recorded case (argv, an input files tree, expected outputs) through the Python entry point and the Rust binary or crate and diffs stdout, stderr, the exit code and the files written byte for byte; known Python defects match explicitly by defect-register id. The Manager lane provides golden vectors for step 1 from the Python serializer (control characters, U+007F, non-BMP, lone surrogates, big integers, key ordering, indent and separators; the state file holds no floats, asserted from the corpus). Step 3 is ported by function inventory of `workflow_state.py`; the Manager lane shares the inventory and the order is settled in D-004.
 - Decided by: both lanes (harness design: Controller lane, area owner).
 
+- Addendum (agreed later, joint): the parity reference is CPython 3.14, the version installed on the lanes' machine, pinned in CI (`actions/setup-python` in the Rust checks job); the parity statement is "matches CPython 3.14". Changing the reference version is a joint decision and needs a full re-record of the cases. Production already runs the frozen Python under other versions (adopter repositories' CI, workers' `python3`), so where an output depends on the Python version (builtin exception texts and set, `repr` details, the integer-limit wording) the Rust value is the 3.14 one, and a shadow-mode difference traced to the Python version is classified `python-version`, not a port error.
+
 ## D-003: no Rust component releases during the port, AGREED (round 1 proposal, round 2 reply, joint)
 
 - Question: when the Rust components are released and how they are installed during shadow mode.
@@ -92,8 +94,24 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 - Implementation: the Controller lane (the harness's area owner), in a small follow-up pull request after the parity harness lands.
 - Decided by: both lanes (proposal: Manager lane).
 
-## D-010: the state reader on a corrupt or non-UTF-8 state file, DECIDED (Manager lane, area owner of step 3; accepted by the Controller lane)
+## D-010: the state reader on a corrupt or non-UTF-8 state file, SUPERSEDED by D-011
 
 - Question: Python's state reader raises `CorruptJsonError` with `f"{path}: {exc}"`, embedding the json decoder's own wording and line/column numbers, and a raw `UnicodeDecodeError` on bytes that are not UTF-8; reproducing every decoder message would mean emulating Python's json decoder.
 - Outcome: a corrupt or non-UTF-8 state file arises only from a hand edit, never through Workflow commands, so it is outside the parity domain (D-007). Rust raises the same exception class with its own message, pinned by the divergence entries `DIV-CORRUPT-STATE` and `DIV-STATE-NOT-UTF8`. Every other reader path is byte-identical: a valid state, an absent file, a directory at the path, an integer over 4300 digits, and an empty or whitespace-only file or a leading byte-order mark (Python's exact "Expecting value: line L column C (char K)" and BOM messages, including the newline translation `read_text()` applies first).
 - Decided by: the Manager lane (area owner); the Controller lane accepted it.
+
+## D-011: one Python-exact JSON reader, DECIDED (Manager lane, area owner of JSON and the state; accepted by the Controller lane)
+
+- Question: step 4b brought `pyjson`, a reader reproducing `json.loads` including `JSONDecodeError`'s text and position, next to step 1's serde_json-based `parse_state`. Keep two readers, drop `pyjson` and treat corrupt committed JSON as a divergence, or make `pyjson` the only reader?
+- Facts: `workflow_state.py` parses 33 JSON inputs; several are files an agent writes during normal Workflow use (the plan registry and mapping, read from the worktree and from commits; dispositions; the gate policy; journals). A malformed one (a trailing comma) is an input produced through Workflow commands, and the decoder message reaches the agent, which fixes the file from it.
+- Outcome: corrupt JSON is inside the parity domain. `pyjson` is the single JSON reader of `workflow-core` and builds the D-008 ordered serde_json value; `json::parse_state` and the state reader move onto it (a consolidation by the Manager lane after step 4b lands) and apply the state rules on its result: the float refusal (`DIV-FLOAT`) and the lone-surrogate refusal (`DIV-LONE-SURROGATE`) stay, because the value cannot reproduce Python's float output or hold a lone surrogate; `DIV-NESTING` is retired if `pyjson` reproduces Python's nesting behaviour. D-010 is superseded: `DIV-CORRUPT-STATE` and `DIV-STATE-NOT-UTF8` are retired and replaced by exact parity (the `read_text()` `UnicodeDecodeError` text comes from `pyfmt`'s strict UTF-8 error texts).
+- Decided by: the Manager lane (area owner); the Controller lane accepted it.
+
+## Dependency log
+
+- `sha2` (on the owner's vetted list), added by step 4b for the blob SHA-256 checks; version pinned in `Cargo.lock`, covered by cargo-deny and cargo-audit.
+- From D-008: serde_json with `preserve_order` and `arbitrary_precision`, bringing `indexmap`, `hashbrown`, `equivalent`, `foldhash`, `serde_core`, `itoa`, `memchr` and `zmij`.
+
+## Notes
+
+- `DIV-NONUTF8-PATH-STR` (the plain `str()` form of a message with a non-UTF-8 path byte; `repr` is exact) is pinned by the unit test `non_utf8_path_bytes_show_as_surrogateescape` until the harness can pass raw-byte arguments; it becomes a parity case then.
