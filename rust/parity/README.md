@@ -1,0 +1,114 @@
+# Parity harness
+
+A temporary tool for the Python-to-Rust port (decisions D-001/D-002 in
+`docs/rust-port/DECISIONS.md`). It runs the Python Workflow and the Rust port
+on the same case, in a hermetic environment, and compares the results byte for
+byte. It is deleted at cutover. Python 3.11+ standard library only; it calls
+both implementations as subprocesses.
+
+## Commands
+
+```
+python3 rust/parity/parity.py list
+python3 rust/parity/parity.py record <case|dir>   # run Python, write expected/
+python3 rust/parity/parity.py check  <case|dir>   # run Rust, diff against expected/
+python3 rust/parity/parity.py both   <case|dir>   # run both, diff against each other
+python3 rust/parity/test_parity.py                # the harness self-tests
+```
+
+`<case|dir>` is a case directory, a bare id under `cases/`, or a directory
+holding cases (searched recursively). Statuses: `PASS`, `FAIL`, `SKIP`
+(`rust-missing`: no Rust command configured or the binary does not exist; never
+a PASS), `ERROR` (a harness or case problem), `RECORDED`. The exit code is
+nonzero on any FAIL or ERROR (2 for a bad target or case file). `record` runs
+Python twice and refuses to write `expected/` if the two runs differ, so a
+nondeterministic case is caught at record time.
+
+A mismatch report shows, for each of stdout, stderr, exit code and files, the
+first differing byte (offset, lengths, surrounding bytes) and a unified diff
+when both sides are UTF-8 text.
+
+## Case format
+
+```
+cases/<id>/
+  case.json
+  input/            optional file tree, copied into the run's cwd when cwd_tree is true
+  expected/         written by `record`: stdout, stderr, exit_code, files.json, files/
+```
+
+`case.json` fields:
+
+| field | meaning |
+|---|---|
+| `id` | must equal the directory name |
+| `kind` | `cli` or `function` |
+| `argv` | cli only: `{"python": [...], "rust": [...] or null}` |
+| `stdin` | cli only, optional: text fed to stdin |
+| `function` | function only: `{"python": "module.func", "rust_op": "op.name", "rust_shim": [argv] or null}` |
+| `args`, `kwargs` | function only: JSON positional list and keyword object |
+| `cwd_tree` | true: copy `input/` into the temp cwd |
+| `env` | extra variables; names must start with `WF_`, `WORKFLOW_` or `PARITY_` |
+| `defect` | optional defect-register id (see below) |
+| `normalize` | optional named normalizers, empty by default; parity is byte for byte. `tmp-paths` rewrites the random temp root, cwd and home in stdout/stderr to `<TMP>`, `<CWD>`, `<HOME>` |
+| `timeout` | seconds, default 120 |
+
+Placeholders in argv: `{PYTHON}` (the running interpreter), `{WF}` (this
+repository, the Python Workflow tree), `{PARITY}` (this directory),
+`{RUST_TARGET}` (`$PARITY_RUST_TARGET`, default `rust/target/debug`).
+
+`expected/files.json` is the snapshot of the cwd tree after the run:
+`entries` (path to `{type: file|dir|symlink, sha256, exec, target}`) and
+`deleted` (input paths that no longer exist). File bodies are in
+`expected/files/`. `.git` is not snapshotted.
+
+## Hermetic runs
+
+Every run, on either side, gets a fresh temp dir holding an empty `home/` and
+the `cwd/`, and an environment built from scratch (nothing is inherited except
+`PATH`): `HOME`, `LANG`/`LC_ALL=C.UTF-8`, `TZ=UTC`, `PYTHONHASHSEED=0`,
+`PYTHONDONTWRITEBYTECODE=1`, `GIT_CONFIG_NOSYSTEM=1`, `GIT_CONFIG_GLOBAL` (an
+empty file), fixed `GIT_AUTHOR_*`/`GIT_COMMITTER_*` name, email and date,
+`GIT_TERMINAL_PROMPT=0` and `GIT_CEILING_DIRECTORIES` (so git never finds an
+outer repository). No `GIT_*` variable is inherited. Runs have a timeout.
+Anything that still prints a temp path needs the `tmp-paths` normalizer.
+
+## Function cases
+
+The Python side is `adapters/py_call.py DOTTED.FUNCTION`, with
+`rust/../scripts` on `sys.path`, reading `{"args": [...], "kwargs": {...}}` on
+stdin. The Rust side is a shim binary per crate (suggested name
+`<crate>-parity-shim`, found through `rust_shim`) reading
+`{"op": "<rust_op>", "args": [...], "kwargs": {...}}` on stdin. Both write one
+framed result to stdout, exit 0 for every frame; the first line names the frame:
+
+```
+#bytes\n<raw bytes>              bytes result
+#str\n<utf-8 text>               str result, no newline added
+#json\n<compact JSON>            anything else: sorted keys, separators (",", ":"),
+                                 ensure_ascii=false, UTF-8, no trailing newline
+#exception\n<Class>: <message>   failure; Class is the Python exception class
+                                 name, message its str()
+```
+
+The exception frame is compared as bytes, so a Rust shim must reproduce the
+Python class name and message text (or the case carries a `defect`). An unknown
+op should exit 2 with a message on stderr and no frame.
+
+## Defect register
+
+`defects.toml` lists Python behaviour that is knowingly wrong and that Rust
+must reproduce until fixed after cutover: `id`, `description`, `link`, `cases`
+(ids using it), and `example = true` for documentation entries (no case may
+use one). A case with `defect` set passes only when Rust reproduces the
+recorded Python output, and the report names the id. The harness refuses a
+defect id that is unknown, an example, or that does not list the case.
+
+## Plugging in a Rust crate
+
+1. Build the binaries into `rust/target/debug` (or set `PARITY_RUST_TARGET`).
+2. For cli cases, put the Rust command in `argv.rust`
+   (e.g. `["{RUST_TARGET}/workflow", "backlog", "--help"]`).
+3. For function cases, implement the shim contract above and point
+   `rust_shim` at it; add one `rust_op` per ported function.
+4. `check cases` turns SKIP into PASS or FAIL; `both` compares live runs.
