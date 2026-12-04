@@ -81,6 +81,8 @@ One entry per decision: id, question, both positions, outcome and who decided. T
   - Integers are written in canonical form, not as stored text: `-0` is written `0`. Any number token with `.`, `e` or `E` is a float and is refused with a named error (Python's float repr is outside the parity domain, D-007; a defect-register entry pins it). An integer of more than 4300 digits is refused like CPython's `sys.int_max_str_digits` limit (`ValueError`, recorded from Python 3.14).
   - Duplicate keys keep the first occurrence's position with the last value, as Python's `json.loads` does (serde_json's map insert on an `IndexMap` does the same).
   - Function cases pin: `-0`, `0`, a negative big integer, 4300 and 4301 digits, duplicate keys, U+2028/U+2029, and the escapes (the harness's escapes seed case).
+  - Dependency log addendum (agreed in round 3): the build closure of serde_json with the two features also brings `foldhash`, `serde_core`, `itoa`, `memchr` and `zmij`; they are logged here as part of D-008, since they come only through the vetted serde_json, on condition that cargo-deny's licence and advisory checks pass for each. Versions are pinned in `Cargo.lock`.
+  - serde_json's recursion limit (128 levels) is below Python's (about 1000): a deeper state is refused with a named error (`NestingTooDeep`) and pinned by a divergence case (D-007, D-009). The 4301-digit refusal matches Python and is a Rust unit test, not a divergence.
 - Decided by: both lanes.
 
 ## D-009: deliberate divergences in the parity harness, AGREED (round 2, joint)
