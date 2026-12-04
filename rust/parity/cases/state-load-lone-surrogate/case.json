@@ -1,0 +1,19 @@
+{
+  "id": "state-load-lone-surrogate",
+  "kind": "function",
+  "description": "a lone surrogate escape: Python reads it (D-006)",
+  "function": {
+    "python": "parity_wrappers.state_load",
+    "rust_op": "state.load",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "state.json"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "defect": "DIV-LONE-SURROGATE"
+}

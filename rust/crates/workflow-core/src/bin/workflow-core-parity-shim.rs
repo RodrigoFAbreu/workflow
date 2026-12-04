@@ -4,8 +4,11 @@
 use std::io::{Read, Write};
 use std::process::ExitCode;
 
+use serde_json::Value;
+
 use workflow_core::json::{canonical_state_bytes, compact_sorted_bytes, parse_state, JsonError};
 use workflow_core::parity_ops::{dispatch, json_frame_bytes, Frame};
+use workflow_core::state_reader::load_json;
 
 fn frame(tag: &str, payload: &[u8]) -> ExitCode {
     let mut out = std::io::stdout().lock();
@@ -55,6 +58,23 @@ fn main() -> ExitCode {
             match parse_state(text.as_bytes()).and_then(|v| compact_sorted_bytes(&v)) {
                 Ok(bytes) => frame("json", &bytes),
                 Err(e) => exception(&e),
+            }
+        }
+        // `args[0]` is a path relative to the working directory; `_load_json(Path(p))`.
+        ("state.load", Some(path)) => {
+            let Some(path) = path.as_str() else {
+                eprintln!("workflow-core-parity-shim: state.load needs a string argument");
+                return ExitCode::from(2);
+            };
+            match load_json(std::path::Path::new(path)) {
+                Ok(None) => frame("json", b"null"),
+                // Like py_call.py: a str result is a `#str` frame, everything else compact JSON.
+                Ok(Some(Value::String(text))) => frame("str", text.as_bytes()),
+                Ok(Some(v)) => match compact_sorted_bytes(&v) {
+                    Ok(bytes) => frame("json", &bytes),
+                    Err(e) => exception(&e),
+                },
+                Err(e) => frame("exception", e.frame_text().as_bytes()),
             }
         }
         _ => {

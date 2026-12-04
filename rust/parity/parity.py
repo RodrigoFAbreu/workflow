@@ -101,7 +101,7 @@ class Case:
                 "kwargs": substitute_shas(s.get("kwargs", {}), shas)}
         if side == "python":
             argv = [expand("{PYTHON}"), str(HERE / "adapters" / "py_call.py"),
-                    "--path", str(REPO / "scripts"), fn["python"]]
+                    "--path", str(REPO / "scripts"), "--path", str(HERE / "adapters"), fn["python"]]
             return argv, json.dumps(body).encode("utf-8")
         shim = fn.get("rust_shim")
         if shim is None:

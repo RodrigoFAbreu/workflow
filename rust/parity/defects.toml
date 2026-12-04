@@ -23,14 +23,14 @@ id = "DIV-LONE-SURROGATE"
 kind = "divergence"
 description = "A lone-surrogate escape is refused at read by the Rust state reader; Python accepts it on read and fails only on write (D-006, D-007)."
 link = ""
-cases = ["state-serialize-lone-surrogate"]
+cases = ["state-serialize-lone-surrogate", "state-load-lone-surrogate"]
 
 [[defect]]
 id = "DIV-FLOAT"
 kind = "divergence"
 description = "A JSON number with '.', 'e' or 'E' (and NaN/Infinity) is refused as a float by Rust; Python reads floats (D-007, D-008)."
 link = ""
-cases = ["state-serialize-float-refused"]
+cases = ["state-serialize-float-refused", "state-load-float", "state-load-nan"]
 
 [[defect]]
 id = "DIV-NESTING"
@@ -38,3 +38,24 @@ kind = "divergence"
 description = "State nested deeper than 127 levels is refused by name (NestingTooDeep) by Rust; Python reads it (D-007, D-008)."
 link = ""
 cases = ["state-serialize-nesting-129"]
+
+[[defect]]
+id = "DIV-CORRUPT-STATE"
+kind = "divergence"
+description = "A corrupt state file (other than an empty or whitespace-only one or a leading BOM, which are byte-identical; \"whitespace\" means JSON whitespace only: space, tab, LF and CR, so content of vertical tab, form feed, NBSP, U+2028, U+0085 or NUL is a corrupt file under this divergence) raises CorruptJsonError in both, but with serde_json's wording in Rust and the json decoder's wording (message, line, column, char) in Python; such a file only arises from a hand edit, outside the parity domain (D-007, D-010)."
+link = ""
+cases = ["state-load-corrupt-truncated", "state-load-corrupt-extra-data", "state-load-corrupt-single-quotes"]
+
+[[defect]]
+id = "DIV-STATE-NOT-UTF8"
+kind = "divergence"
+description = "A state file that is not UTF-8 raises UnicodeDecodeError in both, but with Rust's own text instead of Python's codec message; such a file only arises from a hand edit, outside the parity domain (D-007, D-010)."
+link = ""
+cases = ["state-load-not-utf8"]
+
+[[defect]]
+id = "DIV-NONUTF8-PATH-STR"
+kind = "divergence"
+description = "In the plain str() form of a message (a CorruptJsonError prefix, `{path}: ...`), a non-UTF-8 byte of a path shows in Rust as the literal text \\udcXX because a Rust String cannot hold a lone surrogate; Python holds the code point. repr is exact. Outside the parity domain under D-007: a repository at a non-UTF-8 path is an environment property no Workflow command produces. No case pins it: a case argument cannot carry the byte (the harness JSON has no raw bytes and the Rust shim refuses a lone-surrogate escape, D-006); it is covered by the unit test non_utf8_path_bytes_show_as_surrogateescape."
+link = ""
+cases = []

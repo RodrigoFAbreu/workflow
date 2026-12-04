@@ -1,0 +1,18 @@
+{
+  "id": "state-load-path-dot-segments",
+  "kind": "function",
+  "description": "./sub//./state.json normalises to sub/state.json",
+  "function": {
+    "python": "parity_wrappers.state_load",
+    "rust_op": "state.load",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "./sub//./state.json"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}
