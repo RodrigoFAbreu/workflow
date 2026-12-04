@@ -96,8 +96,8 @@ fn digit_limit_is_4300() {
 fn floats_are_refused_at_read_and_write() {
     for tok in ["1.5", "1e21", "1E2", "-0.0", "0e0", "1.0"] {
         let err = parse_state(format!("{{\"n\":[{tok}]}}").as_bytes()).unwrap_err();
-        // serde_json re-spells exponent tokens (`1e21` as `1e+21`), so only the variant is pinned.
-        assert!(matches!(err, JsonError::FloatRefused(_)), "{tok}: {err:?}");
+        // The refusal names the token as written.
+        assert_eq!(err, JsonError::FloatRefused(tok.to_string()), "{tok}");
     }
     // Built in memory (never parsed), the writer refuses too.
     let v = serde_json::json!({"n": [1.5]});
@@ -144,7 +144,11 @@ fn invalid_utf8_and_syntax_errors_are_named() {
         Err(JsonError::InvalidUtf8(_))
     ));
     assert!(matches!(parse_state(b"{"), Err(JsonError::Syntax(_))));
-    assert!(matches!(parse_state(b"NaN"), Err(JsonError::Syntax(_))));
+    // NaN is valid for Python: a refusal of the state rules, not a syntax error.
+    assert_eq!(
+        parse_state(b"NaN"),
+        Err(JsonError::FloatRefused("NaN".into()))
+    );
     assert!(matches!(
         parse_state(b"\xef\xbb\xbf{}"),
         Err(JsonError::Syntax(_))
@@ -215,16 +219,35 @@ fn nested(levels: usize) -> String {
 }
 
 #[test]
-fn nesting_limit_is_127() {
-    assert!(parse_state(nested(MAX_NESTING).as_bytes()).is_ok());
+fn the_reader_builds_up_to_its_depth_limit_and_the_writers_stop_at_127() {
+    use workflow_core::pyjson::MAX_READ_DEPTH;
+    // Reading is no longer bound by serde_json's 128: the reader is exact up to MAX_READ_DEPTH.
+    let deep = parse_state(nested(MAX_NESTING + 1).as_bytes()).unwrap();
+    assert_eq!(canonical_state_bytes(&deep), Err(JsonError::NestingTooDeep));
+    assert!(parse_state(nested(MAX_READ_DEPTH).as_bytes()).is_ok());
     assert_eq!(
-        parse_state(nested(MAX_NESTING + 1).as_bytes()),
-        Err(JsonError::NestingTooDeep)
+        parse_state(nested(MAX_READ_DEPTH + 1).as_bytes()),
+        Err(JsonError::ReadNestingTooDeep)
     );
-    let objs = format!("{}1{}", "{\"a\":".repeat(128), "}".repeat(128));
-    assert_eq!(parse_state(objs.as_bytes()), Err(JsonError::NestingTooDeep));
-    let objs127 = format!("{}1{}", "{\"a\":".repeat(127), "}".repeat(127));
-    assert!(parse_state(objs127.as_bytes()).is_ok());
+    let objs = format!(
+        "{}1{}",
+        "{\"a\":".repeat(MAX_READ_DEPTH + 1),
+        "}".repeat(MAX_READ_DEPTH + 1)
+    );
+    assert_eq!(
+        parse_state(objs.as_bytes()),
+        Err(JsonError::ReadNestingTooDeep)
+    );
+    // A syntax error after a too-deep prefix is still Python's.
+    let text = format!("{}x", "[".repeat(MAX_READ_DEPTH + 500));
+    assert_eq!(
+        parse_state(text.as_bytes()),
+        Err(JsonError::Syntax(format!(
+            "Expecting value: line 1 column {} (char {})",
+            MAX_READ_DEPTH + 501,
+            MAX_READ_DEPTH + 500
+        )))
+    );
     assert_eq!(
         JsonError::NestingTooDeep.to_string(),
         "the state nests deeper than 127 levels, refused"
@@ -248,17 +271,16 @@ fn shim(request: &str) -> String {
 }
 
 #[test]
-fn shim_nesting_125_is_written_and_126_is_an_exception_frame() {
-    // The shim reads the request with the state rules: the request wraps the state
-    // in two containers, so the state may nest 125 levels there.
+fn shim_nesting_127_is_written_and_128_is_an_exception_frame() {
+    // The request is read by the one reader (no 127 limit there); the writer stops at 127.
     let ok = shim(&format!(
         r#"{{"op":"state.serialize","args":[{}]}}"#,
-        nested(125)
+        nested(127)
     ));
     assert!(ok.starts_with("#bytes\n["), "{ok}");
     let bad = shim(&format!(
         r#"{{"op":"state.serialize","args":[{}]}}"#,
-        nested(126)
+        nested(128)
     ));
     assert_eq!(
         bad,

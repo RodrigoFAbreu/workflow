@@ -1,0 +1,18 @@
+{
+  "id": "state-load-deep-20000-truncated",
+  "kind": "function",
+  "description": "20000 levels deep, truncated",
+  "function": {
+    "python": "parity_wrappers.state_load",
+    "rust_op": "state.load",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "state.json"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

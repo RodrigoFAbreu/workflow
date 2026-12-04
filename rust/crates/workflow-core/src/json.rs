@@ -1,15 +1,16 @@
 //! Canonical JSON of the state file (port step 1; decisions D-005 to D-008).
 //!
-//! The reader is `serde_json` (features `preserve_order`, `arbitrary_precision`)
-//! plus a validation walk; the writer is our own and reproduces Python's
+//! The reader is [`crate::pyjson`], the one Python-exact JSON reader (D-011); the
+//! writer is our own and reproduces Python's
 //! `json.dumps(value, indent=2, ensure_ascii=False) + "\n"` byte for byte.
 //!
 //! Deliberate divergences from Python, all outside the parity domain (D-007):
-//! - a number with `.`, `e` or `E` (a float) is refused, at read and at write;
+//! - a number with `.`, `e` or `E` (a float, `NaN`, `Infinity`) is refused, at read and at write;
 //! - a lone UTF-16 surrogate escape is refused at read time (D-006); Python
 //!   accepts it on read and fails only on write;
-//! - nesting deeper than serde_json's recursion limit (127 containers deep) is refused with
-//!   `NestingTooDeep`, where Python's limit is its recursion limit (about 1000).
+//! - the writers refuse nesting deeper than 127 containers (`NestingTooDeep`, D-008),
+//!   and the reader builds at most [`crate::pyjson::MAX_READ_DEPTH`] levels
+//!   (`ReadNestingTooDeep`); Python's limit is a stack-dependent `RecursionError`.
 
 use std::fmt;
 
@@ -27,19 +28,20 @@ pub const MAX_NESTING: usize = 127;
 pub enum JsonError {
     /// The input is not valid UTF-8.
     InvalidUtf8(String),
-    /// A lone UTF-16 surrogate escape such as `"\ud800"` (D-006).
+    /// A lone UTF-16 surrogate escape such as `"\ud800"` (D-006); the text names it and its position.
     LoneSurrogate(String),
-    /// Any other syntax error, with serde_json's text.
+    /// Any other syntax error, with Python's `JSONDecodeError` text.
     Syntax(String),
-    /// A number with a fraction or an exponent; the text is serde_json's
-    /// normalised spelling of the token (`1e5` is shown as `1e+5`), not the input's.
+    /// A number with a fraction or an exponent, or `NaN`/`Infinity`; the text is the token as written.
     FloatRefused(String),
     /// An integer with more digits than CPython's int-string limit.
     IntegerTooLarge(usize),
     /// The write-side counterpart: Python's `str(int)` fails without the digit count.
     IntegerTooLargeToWrite,
-    /// Nesting deeper than serde_json's recursion limit.
+    /// The writers' nesting limit (D-008).
     NestingTooDeep,
+    /// A document nested deeper than the reader builds ([`crate::pyjson::MAX_READ_DEPTH`]).
+    ReadNestingTooDeep,
 }
 
 impl fmt::Display for JsonError {
@@ -62,6 +64,11 @@ impl fmt::Display for JsonError {
             JsonError::NestingTooDeep => {
                 write!(f, "the state nests deeper than {MAX_NESTING} levels, refused")
             }
+            JsonError::ReadNestingTooDeep => write!(
+                f,
+                "the document nests deeper than {} levels, outside the parity domain (D-011), refused",
+                crate::pyjson::MAX_READ_DEPTH
+            ),
             // Python 3.14's `ValueError` text, verbatim.
             JsonError::IntegerTooLarge(n) => write!(
                 f,
@@ -73,67 +80,20 @@ impl fmt::Display for JsonError {
 
 impl std::error::Error for JsonError {}
 
-/// Read state bytes: UTF-8 check, serde_json parse, then refuse floats and
-/// integers over the digit limit anywhere in the tree.
+/// Read state bytes: the one Python-exact reader ([`crate::pyjson`], D-011) over
+/// UTF-8 text, then the state rules it applies: a float or `NaN` is refused
+/// (`DIV-FLOAT`), a lone surrogate escape is refused (`DIV-LONE-SURROGATE`), an
+/// integer over the digit limit is [`JsonError::IntegerTooLarge`], and a syntax
+/// error carries Python's `JSONDecodeError` text.
 pub fn parse_state(bytes: &[u8]) -> Result<Value, JsonError> {
-    let text = std::str::from_utf8(bytes).map_err(|e| JsonError::InvalidUtf8(e.to_string()))?;
-    let value: Value = serde_json::from_str(text).map_err(|e| {
-        let m = e.to_string();
-        if m.contains("recursion limit") {
-            return JsonError::NestingTooDeep;
+    let text = match std::str::from_utf8(bytes) {
+        Ok(t) => t,
+        Err(_) => {
+            let e = crate::pyfmt::decode_utf8_strict(bytes).expect_err("not UTF-8");
+            return Err(JsonError::InvalidUtf8(e.to_string()));
         }
-        if (m.contains("surrogate") || m.contains("hex escape")) && has_lone_surrogate(text) {
-            JsonError::LoneSurrogate(m)
-        } else {
-            JsonError::Syntax(m)
-        }
-    })?;
-    validate(&value)?;
-    Ok(value)
-}
-
-/// Whether the text holds a `\uD800`..`\uDFFF` escape that is not half of a
-/// valid pair. Only called after serde_json refused the text over a hex escape.
-fn has_lone_surrogate(text: &str) -> bool {
-    let b = text.as_bytes();
-    let hex = |i: usize| -> Option<u32> {
-        let h = std::str::from_utf8(b.get(i..i + 4)?).ok()?;
-        u32::from_str_radix(h, 16).ok()
     };
-    let mut i = 0;
-    while i < b.len() {
-        if b[i] != b'\\' {
-            i += 1;
-            continue;
-        }
-        if b.get(i + 1) == Some(&b'u') {
-            match hex(i + 2) {
-                Some(0xD800..=0xDBFF) => {
-                    let low = b.get(i + 6) == Some(&b'\\')
-                        && b.get(i + 7) == Some(&b'u')
-                        && matches!(hex(i + 8), Some(0xDC00..=0xDFFF));
-                    if !low {
-                        return true;
-                    }
-                    i += 12;
-                    continue;
-                }
-                Some(0xDC00..=0xDFFF) => return true,
-                _ => {}
-            }
-        }
-        i += 2;
-    }
-    false
-}
-
-fn validate(value: &Value) -> Result<(), JsonError> {
-    match value {
-        Value::Number(n) => canonical_int(&n.to_string(), false).map(|_| ()),
-        Value::Array(a) => a.iter().try_for_each(validate),
-        Value::Object(o) => o.values().try_for_each(validate),
-        _ => Ok(()),
-    }
+    crate::pyjson::read(text, true).map_err(JsonError::from)
 }
 
 /// The canonical decimal text of an integer token: `-0` is `0`.
