@@ -1,0 +1,26 @@
+{
+  "id": "git5b-claims-dir-empty-repo",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_claims_dir",
+    "rust_op": "git.claims_dir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "repo": {
+    "commits": []
+  }
+}

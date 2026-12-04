@@ -1,0 +1,38 @@
+{
+  "id": "git5b-verify-resume-document-null-is-missing",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_verify_dirty_resume_safety",
+    "rust_op": "git.verify_dirty_resume_safety",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "kwargs": {
+    "setup": [
+      {
+        "write": ".ai-review/runtime/WORKTREE_IDENTITY.json",
+        "b64": "bnVsbA=="
+      }
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

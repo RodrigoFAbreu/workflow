@@ -1,0 +1,52 @@
+{
+  "id": "git5b-attach-origination-identity-symlink-undecidable",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_attach_ownership_evidence",
+    "rust_op": "git.attach_ownership_evidence",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "class": "CheckpointOriginationUnprovableError",
+      "message": "origination refused",
+      "evidence": {
+        "route": "observed",
+        "commit": "abc",
+        "examined_commits": 3
+      }
+    },
+    "w1",
+    null
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "real.json",
+        "text": "{}"
+      },
+      {
+        "symlink": ".ai-review/runtime/WORKTREE_IDENTITY.json",
+        "to": "real.json"
+      }
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

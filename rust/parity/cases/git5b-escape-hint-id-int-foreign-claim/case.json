@@ -1,0 +1,34 @@
+{
+  "id": "git5b-escape-hint-id-int-foreign-claim",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_ownership_escape_hint",
+    "rust_op": "git.ownership_escape_hint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    5,
+    {
+      "checkpoint_id": "c",
+      "worktree_root": "/o"
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

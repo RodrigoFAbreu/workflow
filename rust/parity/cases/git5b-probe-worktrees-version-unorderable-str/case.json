@@ -1,0 +1,35 @@
+{
+  "id": "git5b-probe-worktrees-version-unorderable-str",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_probe_worktrees",
+    "rust_op": "git.probe_worktrees",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1",
+          ".workflow-manager/installation.json": "{\"workflow_version\": \"x.y\"}"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

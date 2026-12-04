@@ -1,0 +1,38 @@
+{
+  "id": "git5b-package-subtree-empty-package-dir",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_package_tracked_subtree",
+    "rust_op": "git.package_tracked_subtree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c0}}",
+    ""
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "files": {
+          "pkg/a.py": "1",
+          "pkg/b.txt": "2",
+          "pkg/sub/c.py": "3",
+          "other/e.py": "5",
+          "pkg2/f.py": "6",
+          "pkg/.py": "7",
+          "pkg/d.pyx": "4",
+          "pkg/e.py.orig": "8"
+        },
+        "id": "c0",
+        "message": "c0\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "git5b-verify-resume-id-int-mismatch-message",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_verify_dirty_resume_safety",
+    "rust_op": "git.verify_dirty_resume_safety",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    5
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "file:.ai-review/runtime/WORKTREE_IDENTITY.json:re:.*"
+    }
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": ".ai-review/runtime/WORKTREE_IDENTITY.json",
+        "text": "{\"repo_root\": \"/x\", \"git_common_dir\": \"{common}\", \"worktree_root\": \"{top}\", \"generated_at\": \"t\", \"expected_dirty_paths_by_work_item\": {\"w1\": []}}"
+      }
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "git5b-index-clean-staged-sorted-many",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_assert_plan_approval_index_clean",
+    "rust_op": "git.assert_plan_approval_index_clean",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "files": {
+          "f0": "x"
+        },
+        "message": "c0\n",
+        "id": "c0"
+      }
+    ],
+    "staged": {
+      "z": "1",
+      "b": "1",
+      "a/c": "1",
+      "A": "1",
+      "\u00e9": "1"
+    }
+  }
+}

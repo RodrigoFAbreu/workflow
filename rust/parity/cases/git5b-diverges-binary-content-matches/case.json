@@ -1,0 +1,36 @@
+{
+  "id": "git5b-diverges-binary-content-matches",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_working_tree_diverges_from_commit",
+    "rust_op": "git.working_tree_diverges_from_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "HEAD",
+    [
+      {
+        "path": "scripts/b.bin",
+        "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    ]
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "files": {
+          "scripts/b.bin": ""
+        },
+        "id": "c0",
+        "message": "c0\n"
+      }
+    ]
+  }
+}

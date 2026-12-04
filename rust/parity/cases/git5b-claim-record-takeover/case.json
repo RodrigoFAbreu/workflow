@@ -1,0 +1,52 @@
+{
+  "id": "git5b-claim-record-takeover",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_build_claim_record",
+    "rust_op": "git.build_claim_record",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "cp1",
+    "t"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    },
+    {
+      "name": "uuid-hex",
+      "where": "stdout:re:owner_token"
+    }
+  ],
+  "kwargs": {
+    "takeover_count": 3,
+    "previous_owner_tokens": [
+      "a",
+      "b"
+    ],
+    "taken_over_from": {
+      "worktree_root": "/x",
+      "owner_token": "old"
+    }
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

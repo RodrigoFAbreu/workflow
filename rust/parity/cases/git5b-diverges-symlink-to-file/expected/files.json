@@ -1,0 +1,28 @@
+{
+  "deleted": [],
+  "entries": {
+    ".claude": {
+      "type": "dir"
+    },
+    ".claude/commands": {
+      "type": "dir"
+    },
+    ".claude/commands/c.md": {
+      "exec": false,
+      "sha256": "12f37a8a84034d3e623d726fe10e5031f4df997ac13f4d5571b5a90c41fb84fe",
+      "type": "file"
+    },
+    "other.txt": {
+      "exec": false,
+      "sha256": "7427d152005f9ed0fa31c76ef9963cf4bb47dce6e2768111d9eb0edbfe59c704",
+      "type": "file"
+    },
+    "scripts": {
+      "type": "dir"
+    },
+    "scripts/a.py": {
+      "target": "../other.txt",
+      "type": "symlink"
+    }
+  }
+}

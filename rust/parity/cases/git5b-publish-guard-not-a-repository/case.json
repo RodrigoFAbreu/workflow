@@ -1,0 +1,24 @@
+{
+  "id": "git5b-publish-guard-not-a-repository",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_publish_guard",
+    "rust_op": "git.publish_guard",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    {
+      "lease_id": "lease-1",
+      "holder": "p1",
+      "mode": "destructive"
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,46 @@
+{
+  "id": "git5b-protected-changed-mapping-lists",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_any_protected_path_changed_since",
+    "rust_op": "git.any_protected_path_changed_since",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c0}}",
+    "{{sha:c1}}",
+    [
+      "p"
+    ],
+    [
+      "src/"
+    ],
+    [],
+    []
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "files": {
+          "f0": "x"
+        },
+        "message": "c0\n",
+        "id": "c0"
+      },
+      {
+        "files": {
+          "src/a": "1"
+        },
+        "id": "c1",
+        "message": "c1\n"
+      }
+    ]
+  }
+}

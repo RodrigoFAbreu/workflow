@@ -1,0 +1,33 @@
+{
+  "id": "git5b-release-current-version-lone-surrogate-pinned",
+  "kind": "function",
+  "description": "a lone surrogate escape in a string",
+  "function": {
+    "python": "parity_wrappers.g5b_working_tree_release_is_current",
+    "rust_op": "git.working_tree_release_is_current",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "files": {
+          "f0": "x"
+        },
+        "message": "c0\n",
+        "id": "c0"
+      }
+    ],
+    "untracked": {
+      ".workflow-manager/installation.json": "{\"workflow_version\": \"\\ud800\"}"
+    }
+  },
+  "defect": "DIV-LONE-SURROGATE"
+}

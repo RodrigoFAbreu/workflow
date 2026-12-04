@@ -1,0 +1,19 @@
+{
+  "id": "git5b-lifecycle-lock-path-not-a-repository",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_lifecycle_lock_path",
+    "rust_op": "git.lifecycle_lock_path",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

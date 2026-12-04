@@ -1,0 +1,24 @@
+{
+  "id": "git5b-claim-record-bad-previous-tokens-after-git-error",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_build_claim_record",
+    "rust_op": "git.build_claim_record",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "cp1",
+    "t"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "kwargs": {
+    "previous_owner_tokens": 5
+  }
+}

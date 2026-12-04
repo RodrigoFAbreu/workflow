@@ -1,0 +1,45 @@
+{
+  "id": "git5b-diverges-untracked-nested-on-scripts-surface",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_working_tree_diverges_from_commit",
+    "rust_op": "git.working_tree_diverges_from_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "HEAD",
+    [
+      {
+        "path": "scripts/a.py",
+        "blob": "f70f10e4db19068f79bc43844b49f3eece45c4e8"
+      },
+      {
+        "path": ".claude/commands/c.md",
+        "blob": "3cc58df83752123644fef39faab2393af643b1d2"
+      }
+    ]
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "files": {
+          "scripts/a.py": "A\n",
+          ".claude/commands/c.md": "C\n",
+          "other.txt": "o\n"
+        },
+        "id": "c0",
+        "message": "c0\n"
+      }
+    ],
+    "untracked": {
+      "scripts/sub/deep.md": "n"
+    }
+  }
+}

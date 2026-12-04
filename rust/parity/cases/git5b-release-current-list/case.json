@@ -1,0 +1,32 @@
+{
+  "id": "git5b-release-current-list",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_working_tree_release_is_current",
+    "rust_op": "git.working_tree_release_is_current",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "files": {
+          "f0": "x"
+        },
+        "message": "c0\n",
+        "id": "c0"
+      }
+    ],
+    "untracked": {
+      ".workflow-manager/installation.json": "[]"
+    }
+  }
+}

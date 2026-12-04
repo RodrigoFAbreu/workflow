@@ -1,0 +1,44 @@
+{
+  "id": "git5b-identity-scan-undecidable-evidence",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_scan_identity_reference",
+    "rust_op": "git.scan_identity_reference",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "s1",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"work_items\": []}"
+        },
+        "message": "s1\n"
+      },
+      {
+        "id": "s2",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{bad"
+        },
+        "message": "s2\n"
+      }
+    ]
+  }
+}

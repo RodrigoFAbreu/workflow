@@ -1,0 +1,42 @@
+{
+  "id": "git5b-diverges-hash-object-failure-path-has-no-file-in-git",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_working_tree_diverges_from_commit",
+    "rust_op": "git.working_tree_diverges_from_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "HEAD",
+    [
+      {
+        "path": "unreadable",
+        "blob": "x"
+      }
+    ]
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "files": {
+          "f0": "x"
+        },
+        "message": "c0\n",
+        "id": "c0"
+      }
+    ],
+    "untracked": {
+      "unreadable": "x"
+    }
+  },
+  "chmod": {
+    "unreadable": "0o000"
+  }
+}

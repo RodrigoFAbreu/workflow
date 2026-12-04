@@ -1,0 +1,43 @@
+{
+  "id": "git5b-witness-bytes-dangling-symlink-refused",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_read_amendment_witness_bytes",
+    "rust_op": "git.read_amendment_witness_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "symlink": "{claims}/{token:w1}.amendment.json",
+        "to": "nowhere"
+      }
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

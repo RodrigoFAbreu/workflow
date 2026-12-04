@@ -1,0 +1,34 @@
+{
+  "id": "git5b-probe-worktrees-record-is-a-directory-unreadable",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_probe_worktrees",
+    "rust_op": "git.probe_worktrees",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          ".workflow-manager/installation.json/x": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}
