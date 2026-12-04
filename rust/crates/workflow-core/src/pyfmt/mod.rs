@@ -6,6 +6,7 @@
 pub mod dumps;
 pub mod os;
 mod path;
+pub mod shutil;
 mod text;
 mod value;
 
