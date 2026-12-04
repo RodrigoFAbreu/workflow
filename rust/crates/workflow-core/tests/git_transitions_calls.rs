@@ -417,32 +417,33 @@ fn mixed_id_sorts_name_the_first_failing_comparison_of_the_slot_order() {
 }
 
 #[test]
-fn mixed_str_ids_name_an_int_and_str_pair_in_either_order() {
-    // The order follows the hash seed (DIV-HASH-SEED-ORDER): Python names `int`/`str` or
-    // `str`/`int`, never two of one type.
-    for before in [
-        "[1, 2, \"a\"]",
-        "[\"a\", \"b\", 1]",
-        "[2, 1, \"a\"]",
-        "[1, 2, 3, \"a\"]",
+fn mixed_str_ids_sort_in_document_order() {
+    // DIV-HASH-SEED-ORDER: a set holding a str iterates in first-appearance order, so the first
+    // failing comparison of `sorted()` is the one of that order.
+    for (before, message) in [
+        ("[1, 2, \"a\"]", "'str' and 'int'"),
+        ("[\"a\", \"b\", 1]", "'int' and 'str'"),
+        ("[2, 1, \"a\"]", "'str' and 'int'"),
+        ("[1, 2, 3, \"a\"]", "'str' and 'int'"),
     ] {
         let git = FakeGit::new();
         git.push(ok("parent\n"))
             .push(ok(&format!("{{\"work_items\": {before}}}")))
             .push(ok("{\"work_items\": []}"));
-        let message = t::forbidden_state_mutation(&git, Path::new(ROOT), "c", "w")
+        let got = t::forbidden_state_mutation(&git, Path::new(ROOT), "c", "w")
             .unwrap_err()
             .message();
-        assert!(
-            message == "'<' not supported between instances of 'int' and 'str'"
-                || message == "'<' not supported between instances of 'str' and 'int'",
-            "{before}: {message}"
+        assert_eq!(
+            got,
+            format!("'<' not supported between instances of {message}")
         );
     }
 }
 
 #[test]
-fn field_diff_of_a_list_against_a_str_names_the_first_non_str_in_slot_order() {
+fn field_diff_of_a_list_with_a_str_against_a_str_uses_document_order() {
+    // Python's own error follows the hash seed here (DIV-HASH-SEED-ORDER); document order
+    // reaches `1` before `None`.
     let git = FakeGit::new();
     git.push(ok("parent\n"))
         .push(ok(
@@ -452,7 +453,7 @@ fn field_diff_of_a_list_against_a_str_names_the_first_non_str_in_slot_order() {
     let e = t::work_item_field_diff(&git, Path::new(ROOT), "c", "w").unwrap_err();
     assert_eq!(
         e.message(),
-        "'in <string>' requires string as left operand, not NoneType"
+        "'in <string>' requires string as left operand, not int"
     );
 }
 
