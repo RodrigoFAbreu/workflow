@@ -1,0 +1,19 @@
+{
+  "id": "sio-guard-release-ok",
+  "kind": "cli",
+  "description": "release removes the guard and drops the holder lock and primitive",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"acquire\", \"holder_owner_token\": \"own1\", \"step\": \"step-5-declaration-pin\", \"now\": \"t1\"}, {\"do\": \"release\", \"lease\": 0}, {\"do\": \"held\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

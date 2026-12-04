@@ -1,0 +1,19 @@
+{
+  "id": "sio-guard-observation-bytes",
+  "kind": "cli",
+  "description": "a readable record: sha256 of the bytes",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"guard_observation\", \"path\": \"claims/c.json\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

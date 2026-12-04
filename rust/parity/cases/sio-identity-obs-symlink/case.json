@@ -1,0 +1,19 @@
+{
+  "id": "sio-identity-obs-symlink",
+  "kind": "cli",
+  "description": "a symlink: undecidable, link target in the descriptor",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"symlink\", \"path\": \".ai-review/runtime/WORKTREE_IDENTITY.json\", \"target\": \"elsewhere\"}, {\"do\": \"identity_observation\"}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

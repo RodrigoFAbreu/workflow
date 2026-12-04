@@ -1,0 +1,24 @@
+{
+  "id": "sio-publish-state-empty-path",
+  "kind": "cli",
+  "description": "the empty state path is the cwd: the final rename fails",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"publish_state_file\", \"path\": \"\", \"state\": {\"x\": 1}}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:error"
+    }
+  ]
+}

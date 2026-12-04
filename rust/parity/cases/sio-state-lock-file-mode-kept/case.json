@@ -1,0 +1,22 @@
+{
+  "id": "sio-state-lock-file-mode-kept",
+  "kind": "cli",
+  "description": "an existing lock file keeps its mode (open does not chmod)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"state_lock\"}, {\"do\": \"mode\", \"path\": \".ai-review/runtime/WORKFLOW_STATE.lock\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    ".ai-review/runtime/WORKFLOW_STATE.lock": "0o640"
+  }
+}

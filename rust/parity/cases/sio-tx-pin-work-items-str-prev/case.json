@@ -1,0 +1,19 @@
+{
+  "id": "sio-tx-pin-work-items-str-prev",
+  "kind": "cli",
+  "description": "a str for work_items: its characters are the ids, then AttributeError",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"state_transaction\", \"spec\": {\"mutate\": \"replace\", \"value\": {\"work_items\": {}}}}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

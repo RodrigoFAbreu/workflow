@@ -1,0 +1,22 @@
+{
+  "id": "sio-claim-read-unstattable",
+  "kind": "cli",
+  "description": "the claims directory cannot be searched",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"read_claim_bytes\", \"path\": \"claims/c.json\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "claims": "0o000"
+  }
+}

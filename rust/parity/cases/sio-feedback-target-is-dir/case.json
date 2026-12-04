@@ -1,0 +1,24 @@
+{
+  "id": "sio-feedback-target-is-dir",
+  "kind": "cli",
+  "description": "rename onto a directory fails and cleans up",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"write_feedback\", \"path\": \"fb/REVIEW_FEEDBACK.md\", \"text\": \"x\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:error"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "sio-gate-evidence-fails",
+  "kind": "cli",
+  "description": "a writer refusal writes nothing",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"gate_evidence\", \"new_state\": {\"x\": 1}, \"result\": {}, \"fail\": true}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

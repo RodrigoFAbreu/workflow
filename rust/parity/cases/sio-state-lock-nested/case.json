@@ -1,0 +1,19 @@
+{
+  "id": "sio-state-lock-nested",
+  "kind": "cli",
+  "description": "a nested acquisition is refused, the outer lock survives, a third one works",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"state_lock\", \"nested\": true}, {\"do\": \"state_lock\"}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

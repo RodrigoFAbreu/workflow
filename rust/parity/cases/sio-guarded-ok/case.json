@@ -1,0 +1,19 @@
+{
+  "id": "sio-guarded-ok",
+  "kind": "cli",
+  "description": "the window: acquire, assert owner, body, advance progress, release",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"guarded\", \"owner_token\": \"own1\", \"step\": \"step-5-declaration-pin\", \"now\": \"t1\"}, {\"do\": \"held\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

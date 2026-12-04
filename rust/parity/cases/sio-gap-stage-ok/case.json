@@ -1,0 +1,19 @@
+{
+  "id": "sio-gap-stage-ok",
+  "kind": "cli",
+  "description": "staged payload",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"stage_gap\", \"path\": \"gaps/g.json\", \"record\": {\"schema_version\": 1, \"k\": \"\\u00e9\"}}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

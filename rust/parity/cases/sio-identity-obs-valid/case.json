@@ -1,0 +1,19 @@
+{
+  "id": "sio-identity-obs-valid",
+  "kind": "cli",
+  "description": "a valid document: its content id",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"identity_observation\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

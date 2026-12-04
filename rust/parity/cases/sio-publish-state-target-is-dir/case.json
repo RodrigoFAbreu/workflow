@@ -1,0 +1,24 @@
+{
+  "id": "sio-publish-state-target-is-dir",
+  "kind": "cli",
+  "description": "the final rename fails: the temp file is unlinked, the target untouched",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"publish_state_file\", \"path\": \"s.json\", \"state\": {\"x\": 1}}, {\"do\": \"mode\", \"path\": \"s.json\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:error"
+    }
+  ]
+}

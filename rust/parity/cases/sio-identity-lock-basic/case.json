@@ -1,0 +1,19 @@
+{
+  "id": "sio-identity-lock-basic",
+  "kind": "cli",
+  "description": "the leaf lock notes primitive 3",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"identity_lock\"}, {\"do\": \"mode\", \"path\": \".ai-review/runtime/WORKTREE_IDENTITY.lock\"}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

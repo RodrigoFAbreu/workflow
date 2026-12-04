@@ -1,0 +1,24 @@
+{
+  "id": "sio-identity-publish-target-is-dir",
+  "kind": "cli",
+  "description": "the rename fails, the temp file is removed",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"publish_identity\", \"path\": \".ai-review/runtime/WORKTREE_IDENTITY.json\", \"document\": {\"repo_root\": \"r\", \"git_common_dir\": \"g\", \"worktree_root\": \"w\", \"generated_at\": \"t\", \"expected_dirty_paths_by_work_item\": {\"wi\": [{\"path\": \"p\", \"sha256\": \"s\"}]}}}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:error"
+    }
+  ]
+}

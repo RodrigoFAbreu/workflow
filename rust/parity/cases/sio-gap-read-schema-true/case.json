@@ -1,0 +1,19 @@
+{
+  "id": "sio-gap-read-schema-true",
+  "kind": "cli",
+  "description": "True == 1: schema_version true passes",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"gap_read\", \"path\": \"gaps/g.json\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

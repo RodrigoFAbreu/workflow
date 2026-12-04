@@ -1,0 +1,19 @@
+{
+  "id": "sio-claim-exclusive-lease",
+  "kind": "cli",
+  "description": "with a lease the staged inode is locked and kept as the holder lock",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"claim_exclusive\", \"path\": \"claims/g.lease\", \"record\": {\"lease_id\": \"L\"}, \"lock_lease_id\": \"L\"}, {\"do\": \"guard_probe\", \"guard_file\": \"claims/g.lease\", \"lease_id\": \"L\"}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

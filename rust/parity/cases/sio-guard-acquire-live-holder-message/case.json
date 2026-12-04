@@ -1,0 +1,19 @@
+{
+  "id": "sio-guard-acquire-live-holder-message",
+  "kind": "cli",
+  "description": "the live-holder refusal, byte for byte: this process's guard under lease L, rewritten to lease M, is a live holder it does not recognise",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"publish_guard\", \"body\": {\"acquired_at\": \"t0\", \"holder_owner_token\": \"own1\", \"lease_id\": \"L-original\", \"stage\": \"plan\", \"step\": \"step-5-declaration-pin\", \"step_class\": \"ordinary\"}}, {\"do\": \"write_file\", \"path\": \".ai-review/runtime/PLAN_APPROVAL_MUTATION.lease\", \"text\": \"{\\\"acquired_at\\\": \\\"t0\\\", \\\"holder_owner_token\\\": \\\"own1\\\", \\\"lease_id\\\": \\\"M-rewritten\\\", \\\"stage\\\": \\\"plan\\\", \\\"step\\\": \\\"step-5-declaration-pin\\\", \\\"step_class\\\": \\\"ordinary\\\"}\"}, {\"do\": \"acquire\", \"holder_owner_token\": \"own1\", \"step\": \"step-5-declaration-pin\", \"now\": \"t1\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}
