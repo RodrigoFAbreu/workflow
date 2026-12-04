@@ -55,8 +55,15 @@ cases = []
 
 
 [[defect]]
-id = "DIV-UNORDERED-SORT"
+id = "DIV-HASH-SEED-ORDER"
 kind = "divergence"
-description = "validate_registry_mapping_coverage reports sorted(checkpoints - owned); a set iterates in hash order, so when the unowned checkpoint ids mix types that cannot be ordered (a str and an int, None and a str) Python's TypeError names whichever pair its hash order compared first, which changes with PYTHONHASHSEED. Rust reports them in insertion order. Python's own output is not reproducible, so this is outside the parity domain (D-007). No case is needed: none could be recorded deterministically. The same holds for sorted() over more than 64 mixed-type keys in gap_observation_id (a merge sort replaces CPython's run order there)."
+description = "Every site where Python's output follows the str hash seed (PYTHONHASHSEED, different in every Python process) because a set or dict of str is iterated in hash order (D-005, D-007). Where the elements are only int, bool or None Rust emulates CPython 3.14's slot order exactly; with a str among them Python's own output is not reproducible and Rust uses its documented insertion order, not the harness's PYTHONHASHSEED=0 order. Functions: validate_registry_mapping_coverage (the unowned ids it sorts; the TypeError of unorderable ids, e.g. a str and an int, names whichever pair Python's hash order compared first). gap_observation_id does not iterate a set (it sorts a list), so it is not affected. Covered by unit tests of Rust's order; no parity case can be recorded deterministically."
 link = ""
 cases = []
+
+[[defect]]
+id = "DIV-LIST-SORT-GALLOP"
+kind = "divergence"
+description = "CPython's list.sort of 64 or more keys merges runs with galloping (merge_collapse, merge_lo, merge_hi), which is not ported (D-007). Below 64 keys Rust follows list.sort exactly (count_run with equal-element runs, then binary insertion; py_sort_by_key). From n = 64 on a stable merge sort stands in: the sorted order of orderable keys is identical, and only the pair of types named in the TypeError of unorderable keys can differ. Reached by gap_observation_id (it sorts the undecidable commits, which are strings) and validate_registry_mapping_coverage (unowned ids). Pinned for n = 64, 65 and 70."
+link = ""
+cases = ["ps-gap-observation-id-sort-n64-mixed-pinned-divergence", "ps-gap-observation-id-sort-n65-mixed-pinned-divergence", "ps-gap-observation-id-sort-n70-mixed-pinned-divergence"]

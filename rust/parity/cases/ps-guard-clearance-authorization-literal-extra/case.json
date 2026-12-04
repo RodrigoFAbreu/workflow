@@ -1,0 +1,23 @@
+{
+  "id": "ps-guard-clearance-authorization-literal-extra",
+  "kind": "function",
+  "description": "extra",
+  "function": {
+    "python": "workflow_state.guard_clearance_authorization_literal",
+    "rust_op": "pure_state.guard_clearance_authorization_literal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "w",
+      "guard_observation_id": "o",
+      "x": 1
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ps-claim-reference-claim-null",
+  "kind": "function",
+  "description": "claim-null",
+  "function": {
+    "python": "workflow_state.claim_reference",
+    "rust_op": "pure_state.claim_reference",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    null
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ps-worktree-item-view-root-is-file",
+  "kind": "function",
+  "description": "root-is-file",
+  "function": {
+    "python": "workflow_state._worktree_item_view",
+    "rust_op": "pure_state._worktree_item_view",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "f",
+    "w"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

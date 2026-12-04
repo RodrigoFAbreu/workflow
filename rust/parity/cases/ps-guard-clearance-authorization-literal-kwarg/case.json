@@ -1,0 +1,21 @@
+{
+  "id": "ps-guard-clearance-authorization-literal-kwarg",
+  "kind": "function",
+  "description": "kwarg",
+  "function": {
+    "python": "workflow_state.guard_clearance_authorization_literal",
+    "rust_op": "pure_state.guard_clearance_authorization_literal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "evidence": {
+      "work_item_id": "w"
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ps-claim-reference-token-quote",
+  "kind": "function",
+  "description": "token-quote",
+  "function": {
+    "python": "workflow_state.claim_reference",
+    "rust_op": "pure_state.claim_reference",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "owner_token": "it's it's it's it's"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

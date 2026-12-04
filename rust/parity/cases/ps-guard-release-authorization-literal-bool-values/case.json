@@ -1,0 +1,23 @@
+{
+  "id": "ps-guard-release-authorization-literal-bool-values",
+  "kind": "function",
+  "description": "bool-values",
+  "function": {
+    "python": "workflow_state.guard_release_authorization_literal",
+    "rust_op": "pure_state.guard_release_authorization_literal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "lease_id": true,
+      "step": false,
+      "step_class": true
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
