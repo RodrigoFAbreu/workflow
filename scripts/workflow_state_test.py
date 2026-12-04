@@ -31,6 +31,7 @@ import importlib.util
 import io
 import json
 import os
+import re
 import select
 import signal
 import subprocess
@@ -12460,6 +12461,26 @@ class TestAbandonedDestructiveGuardRecovery(unittest.TestCase):
             ws.release_guard(repo.root, "wi", new_lease)
 
 
+_ESCAPE_RE = re.compile(r"\\(?:u([0-9a-fA-F]{4})|[^u])")
+
+
+def _escaped_non_ascii_sequences(text):
+    """The `\\uXXXX` escape sequences in `text` whose code point is 0x80 or
+    more, in order -- what `json.dumps(..., ensure_ascii=True)` writes for
+    non-ASCII content and the canonical serialization never does. The
+    expression consumes a backslash together with the one character after
+    it, so the pair `\\\\` is one token and a `u0000` after it is plain text:
+    only an escape whose backslash is itself unescaped is a sequence. A
+    canonical control-character escape (`\\u0000`) is below 0x80 and a
+    literal backslash-u in recorded text is an escaped backslash, so
+    neither is flagged."""
+    return [
+        match.group(0)
+        for match in _ESCAPE_RE.finditer(text)
+        if match.group(1) is not None and int(match.group(1), 16) >= 0x80
+    ]
+
+
 class TestCanonicalStateSerialization(unittest.TestCase):
     """`WFR-63` item 353 (`GPT-R73-002`): `_serialize_state` is the single
     source of truth for `WORKFLOW_STATE.json` bytes, `ensure_ascii=False`,
@@ -12521,11 +12542,62 @@ class TestCanonicalStateSerialization(unittest.TestCase):
         free of `ensure_ascii=True`-style escaped sequences -- the
         historical-bug regression guard: had the prior, wrong
         `ensure_ascii=True` ever actually round-tripped non-ASCII content
-        through a real write, this would catch it."""
+        through a real write, this would catch it. It reads escape
+        sequences, not substrings, so a recorded text that quotes a literal
+        backslash-u is accepted."""
         live_path = Path(__file__).resolve().parent.parent / "docs/ai-workflow/WORKFLOW_STATE.json"
         text = live_path.read_text(encoding="utf-8")
-        self.assertNotIn("\\u00", text)
-        self.assertNotIn("\\u20", text)
+        self.assertEqual(_escaped_non_ascii_sequences(text), [])
+
+    def test_a_literal_backslash_u_in_recorded_text_is_not_an_escaped_sequence(self):
+        """A canonical state whose recorded text quotes a literal backslash-u
+        (a finding about an escape, as the Settle repository's) is accepted;
+        the old substring guard rejected it. It also holds a real NUL because
+        the canonical serializer writes a real control character as a
+        backslash-u-0000 escape: the real NUL is the case that tells a
+        literal backslash-u text apart from a canonical control-character
+        escape (a helper that flags every code point fails here)."""
+        state = {
+            "schema_version": 1,
+            "work_items": {
+                "wi": {
+                    "notes": [
+                        "A\\u0000B",
+                        "\\u00e9 \\u2192",
+                        "A\x00B",
+                        "real \u00e9",
+                    ]
+                }
+            },
+        }
+        text = ws._serialize_state(state).decode("utf-8")
+        self.assertIn("\\u00", text)
+        self.assertEqual(_escaped_non_ascii_sequences(text), [])
+        self.assertEqual(json.loads(text), state)
+
+    def test_ensure_ascii_true_output_of_non_ascii_content_is_still_caught(self):
+        """The guard stays precise both ways: every escaped non-ASCII
+        character is flagged (a surrogate pair as two sequences), the
+        canonical form of the same content is not, a literal backslash-u
+        text beside a real non-ASCII character yields exactly the real
+        one, and the same mutation applied to the live state is caught."""
+        content = "\u00e9\u2192\u2014\U0001F600"
+        escaped = json.dumps({"note": content}, ensure_ascii=True)
+        self.assertEqual(
+            _escaped_non_ascii_sequences(escaped),
+            ["\\u00e9", "\\u2192", "\\u2014", "\\ud83d", "\\ude00"],
+        )
+        canonical = ws._serialize_state({"note": content}).decode("utf-8")
+        self.assertEqual(_escaped_non_ascii_sequences(canonical), [])
+        pair = json.dumps({"literal": "\\u00e9", "real": "\u00e9"}, ensure_ascii=True)
+        self.assertEqual(_escaped_non_ascii_sequences(pair), ["\\u00e9"])
+        live_path = Path(__file__).resolve().parent.parent / "docs/ai-workflow/WORKFLOW_STATE.json"
+        live_text = live_path.read_text(encoding="utf-8")
+        live = json.loads(live_text)
+        live["mutation_note"] = "\u2192"
+        mutated = json.dumps(live, indent=2, ensure_ascii=True)
+        self.assertNotEqual(_escaped_non_ascii_sequences(mutated), [])
+        self.assertEqual(_escaped_non_ascii_sequences(live_text), [])
 
     def test_publish_state_file_uses_the_canonical_serialization(self):
         with ScratchRepo() as repo:
