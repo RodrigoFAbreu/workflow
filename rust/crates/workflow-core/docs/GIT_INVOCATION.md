@@ -220,8 +220,14 @@ Python wrappers are `g5b_*`, and the cases are `rust/parity/cases/git5b-*`.
   contents and the held primitives afterwards.
 - **Randomness.** `_build_claim_record` draws `owner_token` from the `IdSource` seam; its cases
   declare the `uuid-hex` normalizer on that line.
-- **`_publish_guard`** takes a body whose `lease_id` is a str: the library builds the body, and
-  the 3d registry is keyed by str, so another type is outside the parity domain (D-007).
+- **Typed parameters traced to their Python producers (D-011).**
+  - `any_protected_path_*` mappings: the only callers pass `fingerprint.load_implementation_stage_classification(...)`, which returns `MappingProxyType(dict(...))` and validates every prefix key with `_validate_exclusion_prefixes`. A hand-written wrong type fails inside the loader (a different function, earlier). A non-`str` key can survive only in the two path mappings (`dict([[1, 2]])`); it never equals a `str` path, so a key list of the `str` keys is exact. Not reachable at this boundary.
+  - `work_item_id`: a CLI argument, a state key (JSON object keys are always `str`) or `work_item["work_item_id"]`, a state value a hand edit can type wrongly. The first act of every path builder is `work_item_id.encode()`. Reachable from a file, so a caller that holds a `Value` passes it through `git_transitions_5b::encode_arg` (Python's `AttributeError` text, raised before any git call) and the shim does exactly that, with cases (`*-int-id-attribute-error`, `*-null-id-attribute-error`, `*-list-id-attribute-error`). `_release_guard_path_locked` takes `Value` ids itself because its refusal prints them with `repr`.
+  - `gap_oid`: `gap_observation_id(...)`, a sha256 hex digest, in all three callers. Not reachable. The shim still raises the `.encode()` `AttributeError` for another type.
+  - `_publish_guard` body `lease_id`: `secrets.token_hex(16)` built by `acquire_guard` (and its sibling at the guard takeover). Not reachable; a non-`str` lease is refused by the shim as outside the domain.
+  - `release_guard_path_locked(lease_id)`: `held.get("lease_id")` of a guard `read_guard` validated, or a caller value; typed as `Value` with the exact refusal, cases `release-guard-lease-*`.
+- **Temp names.** `_publish_guard`'s case replaces Python's `mkstemp` names with the counter `00000001` (the wrapper patches `tempfile._get_candidate_names`, the op uses `FixedRootTemp`), as the 3d cases do, so the `FileExistsError` text compares byte for byte.
+- **Scratch files in a recorded tree.** The `diverges-untracked-pyc*` and `*pycache*` cases write their `.pyc` and `__pycache__` fixtures with `setup` steps and remove them with `teardown` steps after the call, so no bytecode-named file is recorded (they are text fixtures, not bytecode, and neither side runs Python on them).
 - **`DIV-HASH-SEED-ORDER`.** `validate_technical_approval_commit` sorts the field diff of a
   hand-edited work item (a list holding a str and an int); the `TypeError` operand order follows the
   string-hash seed in Python, document order in Rust. Unit test

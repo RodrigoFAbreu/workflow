@@ -37,9 +37,19 @@
         "id": "c0",
         "message": "c0\n"
       }
+    ]
+  },
+  "kwargs": {
+    "setup": [
+      {
+        "write": "scripts/mod.pyc",
+        "text": "n"
+      }
     ],
-    "untracked": {
-      "scripts/mod.pyc": "n"
-    }
+    "teardown": [
+      {
+        "remove": "scripts/mod.pyc"
+      }
+    ]
   }
 }

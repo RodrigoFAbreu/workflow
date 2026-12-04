@@ -37,9 +37,19 @@
         "id": "c0",
         "message": "c0\n"
       }
+    ]
+  },
+  "kwargs": {
+    "setup": [
+      {
+        "write": "scripts/__pycache__/notes.txt",
+        "text": "n"
+      }
     ],
-    "untracked": {
-      "scripts/__pycache__/notes.txt": "n"
-    }
+    "teardown": [
+      {
+        "rmtree": "scripts/__pycache__"
+      }
+    ]
   }
 }

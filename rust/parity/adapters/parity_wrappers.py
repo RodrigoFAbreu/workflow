@@ -530,6 +530,9 @@ def fp_after_mkdir(dirs, func, args):
 # carries `.evidence` answers `{"raised", "evidence"}` so the evidence is compared too.
 
 import hashlib  # noqa: E402
+import itertools  # noqa: E402
+import shutil  # noqa: E402
+import tempfile as _tempfile  # noqa: E402
 
 
 def _expand(text, repo_root):
@@ -576,6 +579,8 @@ def _setup(repo_root, steps):
             os.symlink(_expand(step["to"], repo_root), path)
         elif "remove" in step:
             os.remove(_expand(step["remove"], repo_root))
+        elif "rmtree" in step:
+            shutil.rmtree(_expand(step["rmtree"], repo_root))
         elif "git" in step:
             subprocess.run(["git", *step["git"]], check=True, capture_output=True)
         elif "note_primitive" in step:
@@ -779,6 +784,10 @@ def g5b_read_guard(repo_root, work_item_id, setup=None):
 
 
 def g5b_publish_guard(repo_root, work_item_id, body, setup=None):
+    """The staged name is the counter 00000001, ... (as the 3d cases fix it), so an
+    `os.link` failure names the same temp file on both sides."""
+    names = itertools.count(1)
+    _tempfile._get_candidate_names = lambda: ("%08d" % next(names) for _ in itertools.count())
     _setup(repo_root, setup)
     ws._publish_guard(Path(repo_root), work_item_id, body)
     return _probing(repo_root, True, None)
@@ -810,6 +819,11 @@ def g5b_witness_sha256(repo_root, work_item_id, setup=None):
     return _evidence(lambda: ws._witness_sha256(Path(repo_root), work_item_id))
 
 
-def g5b_working_tree_diverges_from_commit(repo_root, commit, surface_census, setup=None):
+def g5b_working_tree_diverges_from_commit(repo_root, commit, surface_census, setup=None, teardown=None):
+    """`teardown` steps run after the call, so scratch files (`.pyc`, `__pycache__`) the case
+    needs while the function runs never enter the recorded tree."""
     _setup(repo_root, setup)
-    return ws._working_tree_diverges_from_commit(Path(repo_root), commit, surface_census)
+    try:
+        return ws._working_tree_diverges_from_commit(Path(repo_root), commit, surface_census)
+    finally:
+        _setup(repo_root, teardown)

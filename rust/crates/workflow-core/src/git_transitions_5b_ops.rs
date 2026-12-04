@@ -20,7 +20,6 @@ use crate::git_transitions_5b as t;
 use crate::ids::SystemIds;
 use crate::parity_ops::{bad, frame, null, Args, BadRequest, Frame};
 use crate::state_io::{held_primitives, note_primitive_acquired};
-use crate::temp::SystemTempRoot;
 use crate::wferr::Error;
 
 const KW: usize = usize::MAX;
@@ -176,7 +175,16 @@ fn make_parent(path: &Path) -> Result<(), BadRequest> {
 }
 
 fn run_setup(git: &dyn GitRunner, a: &Args<'_>, repo_root: &str) -> Result<(), BadRequest> {
-    let steps = match a.opt(KW, "setup") {
+    run_steps(git, a, repo_root, "setup")
+}
+
+fn run_steps(
+    git: &dyn GitRunner,
+    a: &Args<'_>,
+    repo_root: &str,
+    key: &str,
+) -> Result<(), BadRequest> {
+    let steps = match a.opt(KW, key) {
         None | Some(Value::Null) => return Ok(()),
         Some(Value::Array(steps)) => steps,
         Some(_) => return bad(format!("{}: setup must be a list", a.op)),
@@ -208,6 +216,10 @@ fn run_setup(git: &dyn GitRunner, a: &Args<'_>, repo_root: &str) -> Result<(), B
             make_parent(Path::new(&path))?;
             std::os::unix::fs::symlink(&to, &path)
                 .map_err(|e| BadRequest(format!("setup: symlink {path}: {e}")))?;
+        } else if let Some(path) = step.get("rmtree") {
+            let path = text(path)?;
+            std::fs::remove_dir_all(&path)
+                .map_err(|e| BadRequest(format!("setup: rmtree {path}: {e}")))?;
         } else if let Some(path) = step.get("remove") {
             let path = text(path)?;
             std::fs::remove_file(&path)
@@ -328,7 +340,6 @@ pub fn dispatch(
         return crate::state_io_ops::dispatch(op, args, kwargs);
     };
     let git = SystemGit::default();
-    let temp = SystemTempRoot;
     let ids = SystemIds;
     let a = Args { op, args, kwargs };
     let root_str = |i| a.string(i, "repo_root");
@@ -635,9 +646,11 @@ pub fn dispatch(
             if matches!(body.get("lease_id"), Some(v) if !v.is_string()) {
                 return bad("git.publish_guard: lease_id must be a string");
             }
+            // The staged name is the counter 00000001, ... like the 3d cases.
+            let fixed = crate::temp::FixedRootTemp::new(".");
             probe_frame(
                 root_str(0)?,
-                t::publish_guard(&git, &temp, root(0)?, id, body),
+                t::publish_guard(&git, &fixed, root(0)?, id, body),
             )
         }
         "lifecycle_lock_held" => {
@@ -676,10 +689,10 @@ pub fn dispatch(
         }
         "working_tree_diverges_from_commit" => {
             run_setup(&git, &a, root_str(0)?)?;
-            frame(
-                t::working_tree_diverges_from_commit(&git, root(0)?, a.raw(2, "surface_census")?),
-                bool_frame,
-            )
+            let done =
+                t::working_tree_diverges_from_commit(&git, root(0)?, a.raw(2, "surface_census")?);
+            run_steps(&git, &a, root_str(0)?, "teardown")?;
+            frame(done, bool_frame)
         }
         _ => return crate::state_io_ops::dispatch(op, args, kwargs),
     };

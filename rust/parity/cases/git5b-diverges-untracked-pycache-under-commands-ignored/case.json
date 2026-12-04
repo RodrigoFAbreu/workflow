@@ -37,9 +37,19 @@
         "id": "c0",
         "message": "c0\n"
       }
+    ]
+  },
+  "kwargs": {
+    "setup": [
+      {
+        "write": ".claude/commands/__pycache__/x",
+        "text": "n"
+      }
     ],
-    "untracked": {
-      ".claude/commands/__pycache__/x": "n"
-    }
+    "teardown": [
+      {
+        "rmtree": ".claude/commands/__pycache__"
+      }
+    ]
   }
 }
