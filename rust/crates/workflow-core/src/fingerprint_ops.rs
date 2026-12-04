@@ -287,11 +287,14 @@ pub fn call(
             ),
             str_frame,
         ),
-        "_stage_baseline_known_to_state" => json_frame(&json!(fp::stage_baseline_known_to_state(
-            c.value(a0, "work_item")?,
-            c.string(a1, "stage")?,
-            c.value(a2, "record")?
-        ))),
+        "_stage_baseline_known_to_state" => outcome(
+            fp::stage_baseline_known_to_state(
+                c.value(a0, "work_item")?,
+                c.string(a1, "stage")?,
+                c.value(a2, "record")?,
+            ),
+            |b| json_frame(&json!(b)),
+        ),
         "classify_path" => outcome(
             fp::classify_path(
                 c.string(a0, "path")?,
@@ -320,12 +323,20 @@ pub fn call(
         "_validate_exclusion_prefixes" => {
             null_frame(fp::validate_exclusion_prefixes(c.keys(a0, "prefixes")?))
         }
-        "_owner_executable" => json_frame(&json!(fp::owner_executable(
-            c.value(a0, "st_mode")?
-                .as_u64()
-                .ok_or("st_mode must be an integer")? as u32
-        ))),
-        "_canonical_json" => bytes_frame(fp::canonical_json(c.value(a0, "obj")?)),
+        "_owner_executable" => match c.value(a0, "st_mode")?.as_i64() {
+            Some(mode) => json_frame(&json!(fp::owner_executable(mode))),
+            None => Frame {
+                tag: "exception",
+                payload: b"OverflowError: st_mode outside the 64-bit range".to_vec(),
+            },
+        },
+        "_canonical_json" => match fp::canonical_json(c.value(a0, "obj")?) {
+            Ok(bytes) => bytes_frame(bytes),
+            Err(e) => Frame {
+                tag: "exception",
+                payload: format!("JsonError: {e}").into_bytes(),
+            },
+        },
         "render_manifest_md" => str_frame(fp::render_manifest_md(
             c.string(None, "review_content_id")?,
             &c.keys(None, "protected")?

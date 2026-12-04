@@ -1,0 +1,41 @@
+{
+  "id": "fp-baseline-known-bundle-list-eq",
+  "kind": "function",
+  "description": "Python equality: True == 1 inside containers",
+  "function": {
+    "python": "workflow_fingerprint._stage_baseline_known_to_state",
+    "rust_op": "fingerprint._stage_baseline_known_to_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "plan_review_stages": {
+        "R": {
+          "bundle_id": [
+            1,
+            {
+              "a": true
+            }
+          ]
+        }
+      }
+    },
+    "plan",
+    {
+      "review_content_id": "q",
+      "revision": 1,
+      "verdict": "APPROVE",
+      "role": "R",
+      "bundle_id": [
+        true,
+        {
+          "a": 1
+        }
+      ]
+    }
+  ],
+  "env": {},
+  "normalize": []
+}

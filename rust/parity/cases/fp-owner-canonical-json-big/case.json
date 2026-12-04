@@ -1,0 +1,19 @@
+{
+  "id": "fp-owner-canonical-json-big",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "workflow_fingerprint._canonical_json",
+    "rust_op": "fingerprint._canonical_json",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "n": 10000000000000000000000000000000000000000
+    }
+  ],
+  "env": {},
+  "normalize": []
+}

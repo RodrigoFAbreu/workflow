@@ -17,7 +17,7 @@ use crate::errors::{Attr, WorkflowError};
 use crate::fingerprint_constants as c;
 use crate::json::compact_sorted_ascii_bytes;
 use crate::pyfmt::{py_repr_list, py_repr_str};
-use crate::pytext::{is_space, posix_join, py_repr_value, py_str_value};
+use crate::pytext::{is_space, posix_join, py_repr_value, py_str_value, py_type_name};
 
 pub type Fallible<T> = Result<T, WorkflowError>;
 
@@ -170,13 +170,13 @@ fn valid_id(id: &str) -> Fallible<()> {
 }
 
 /// `_owner_executable(st_mode)`.
-pub fn owner_executable(st_mode: u32) -> bool {
+pub fn owner_executable(st_mode: i64) -> bool {
     st_mode & 0o100 != 0
 }
 
 /// `_canonical_json(obj)`: `json.dumps(obj, sort_keys=True, separators=(",", ":"))`, UTF-8.
-pub fn canonical_json(value: &Value) -> Vec<u8> {
-    compact_sorted_ascii_bytes(value).expect("a fingerprint digest input holds no float")
+pub fn canonical_json(value: &Value) -> Result<Vec<u8>, crate::json::JsonError> {
+    compact_sorted_ascii_bytes(value)
 }
 
 /// `artifacts_path_for_work_item(work_item_id)`, as `str(Path)`.
@@ -267,41 +267,152 @@ pub fn stage_baseline_role_dir(
     ))
 }
 
-/// `_stage_baseline_known_to_state(work_item, stage, record)`.
-pub fn stage_baseline_known_to_state(work_item: &Value, stage: &str, record: &Value) -> bool {
-    let field = |v: &Value, k: &str| v.get(k).cloned().unwrap_or(Value::Null);
-    let str_of = |v: &Value| v.as_str().map(str::to_string);
-    let review_content_id = str_of(&field(record, "review_content_id"));
-    let verdict = str_of(&field(record, "verdict"));
+fn builtin(class: &'static str, message: String) -> WorkflowError {
+    WorkflowError::builtin(class, message)
+}
+
+/// `value.get(...)` on a value that must be a dict: `AttributeError` otherwise.
+fn dict_get<'a>(value: &'a Value, key: &str) -> Fallible<Option<&'a Value>> {
+    match value {
+        Value::Object(o) => Ok(o.get(key)),
+        other => Err(builtin(
+            "AttributeError",
+            format!("'{}' object has no attribute 'get'", py_type_name(other)),
+        )),
+    }
+}
+
+/// `value["key"]`: `KeyError` for a dict without it, `TypeError` for anything else.
+fn subscript<'a>(value: &'a Value, key: &str) -> Fallible<&'a Value> {
+    match value {
+        Value::Object(o) => o
+            .get(key)
+            .ok_or_else(|| builtin("KeyError", py_repr_str(key))),
+        Value::Array(_) => Err(builtin(
+            "TypeError",
+            "list indices must be integers or slices, not str".to_string(),
+        )),
+        Value::String(_) => Err(builtin(
+            "TypeError",
+            "string indices must be integers, not 'str'".to_string(),
+        )),
+        other => Err(builtin(
+            "TypeError",
+            format!("'{}' object is not subscriptable", py_type_name(other)),
+        )),
+    }
+}
+
+/// Using a list or dict as a set element or dict key.
+fn unhashable(value: &Value, what: &str) -> Option<WorkflowError> {
+    matches!(value, Value::Array(_) | Value::Object(_)).then(|| {
+        let t = py_type_name(value);
+        let detail = if what == "set element" {
+            format!("cannot use '{t}' as a set element (unhashable type: '{t}')")
+        } else {
+            format!("cannot use '{t}' as a dict key (unhashable type: '{t}')")
+        };
+        builtin("TypeError", detail)
+    })
+}
+
+/// An `int` (bool included) as sign and decimal digits, `-0` read as `0`.
+fn py_int(v: &Value) -> Option<(bool, String)> {
+    let text = match v {
+        Value::Bool(b) => return Some((false, u8::from(*b).to_string())),
+        Value::Number(n) => n.to_string(),
+        _ => return None,
+    };
+    let (neg, digits) = match text.strip_prefix('-') {
+        Some(d) => (true, d.to_string()),
+        None => (false, text),
+    };
+    let zero = digits.bytes().all(|b| b == b'0');
+    Some((neg && !zero, if zero { "0".to_string() } else { digits }))
+}
+
+/// `a <= b` of two Python ints.
+fn py_int_le(a: &(bool, String), b: &(bool, String)) -> bool {
+    use std::cmp::Ordering::*;
+    let magnitude = |x: &str, y: &str| x.len().cmp(&y.len()).then_with(|| x.cmp(y));
+    let order = match (a.0, b.0) {
+        (true, false) => Less,
+        (false, true) => Greater,
+        (false, false) => magnitude(&a.1, &b.1),
+        (true, true) => magnitude(&b.1, &a.1),
+    };
+    order != Greater
+}
+
+/// Python `==` on two JSON values (`True == 1`, dicts by content).
+pub fn py_eq(a: &Value, b: &Value) -> bool {
+    match (a, b) {
+        (Value::Array(x), Value::Array(y)) => {
+            x.len() == y.len() && x.iter().zip(y).all(|(p, q)| py_eq(p, q))
+        }
+        (Value::Object(x), Value::Object(y)) => {
+            x.len() == y.len() && x.iter().all(|(k, v)| y.get(k).is_some_and(|w| py_eq(v, w)))
+        }
+        _ => match (py_int(a), py_int(b)) {
+            (Some(p), Some(q)) => p == q,
+            _ => a == b,
+        },
+    }
+}
+
+/// `_stage_baseline_known_to_state(work_item, stage, record)`, with Python's exceptions for
+/// values of the wrong JSON type (`AttributeError`, `TypeError`, `KeyError`) in the order
+/// Python evaluates them.
+pub fn stage_baseline_known_to_state(
+    work_item: &Value,
+    stage: &str,
+    record: &Value,
+) -> Fallible<bool> {
+    let review_content_id = subscript(record, "review_content_id")?;
     if stage == "plan" {
-        let mut consumed: Vec<String> = field(work_item, "consumed_plan_review_content_ids")
-            .as_array()
-            .map(|a| a.iter().filter_map(str_of).collect())
-            .unwrap_or_default();
-        let binding = field(work_item, "plan_review_binding");
-        if let Some(id) = binding
-            .get("consumed")
+        let mut consumed: Vec<String> = Vec::new();
+        match dict_get(work_item, "consumed_plan_review_content_ids")? {
+            Some(Value::Array(a)) => {
+                consumed.extend(a.iter().filter_map(|v| v.as_str().map(String::from)))
+            }
+            Some(Value::String(s)) => consumed.extend(s.chars().map(String::from)),
+            Some(Value::Object(o)) => consumed.extend(o.keys().cloned()),
+            Some(Value::Bool(true)) => {
+                return Err(builtin("TypeError", "'bool' object is not iterable".into()))
+            }
+            Some(n @ Value::Number(_)) if py_int(n).is_some_and(|(_, d)| d != "0") => {
+                return Err(builtin("TypeError", "'int' object is not iterable".into()))
+            }
+            _ => {}
+        }
+        if let Some(id) = dict_get(work_item, "plan_review_binding")?
+            .and_then(|b| b.get("consumed"))
             .and_then(|slot| slot.get("review_content_id"))
             .and_then(Value::as_str)
         {
             consumed.push(id.to_string());
         }
-        if let Some(id) = field(work_item, "plan_approval")
-            .get("approved_review_content_id")
+        if let Some(id) = dict_get(work_item, "plan_approval")?
+            .and_then(|a| a.get("approved_review_content_id"))
             .and_then(Value::as_str)
         {
             consumed.push(id.to_string());
         }
-        if review_content_id.is_some_and(|id| consumed.contains(&id)) {
-            return true;
+        if let Some(e) = unhashable(review_content_id, "set element") {
+            return Err(e);
         }
-    } else if let (Some(Value::Number(current)), Some(Value::Number(revision))) = (
-        work_item.get("implementation_revision"),
-        record.get("revision"),
-    ) {
-        if let (Some(cur), Some(rev)) = (current.as_i64(), revision.as_i64()) {
-            if rev <= cur && verdict.as_deref() == Some("REVISE") {
-                return true;
+        if review_content_id
+            .as_str()
+            .is_some_and(|id| consumed.iter().any(|c| c == id))
+        {
+            return Ok(true);
+        }
+    } else if let Some(current @ Value::Number(_)) = dict_get(work_item, "implementation_revision")?
+    {
+        let current = py_int(current).expect("a number is an int");
+        if let Some(revision) = py_int(subscript(record, "revision")?) {
+            if py_int_le(&revision, &current) && subscript(record, "verdict")? == "REVISE" {
+                return Ok(true);
             }
         }
     }
@@ -310,13 +421,30 @@ pub fn stage_baseline_known_to_state(work_item: &Value, stage: &str, record: &Va
     } else {
         "implementation_review_stages"
     };
-    let role = str_of(&field(record, "role"));
-    let entry = role
-        .as_deref()
-        .and_then(|r| work_item.get(ledger_key).and_then(|l| l.get(r)))
-        .filter(|e| e.is_object());
-    verdict.as_deref() == Some("APPROVE")
-        && entry.is_some_and(|e| e.get("bundle_id") == record.get("bundle_id"))
+    let ledger = dict_get(work_item, ledger_key)?;
+    let entry = match ledger {
+        Some(l @ Value::Object(_)) => {
+            let role = subscript(record, "role")?;
+            if let Some(e) = unhashable(role, "dict key") {
+                return Err(e);
+            }
+            role.as_str().and_then(|r| l.get(r))
+        }
+        _ => None,
+    };
+    if subscript(record, "verdict")? != "APPROVE" {
+        return Ok(false);
+    }
+    match entry {
+        Some(e @ Value::Object(_)) => {
+            let want = subscript(record, "bundle_id")?;
+            Ok(match e.get("bundle_id") {
+                Some(have) => py_eq(have, want),
+                None => want.is_null(),
+            })
+        }
+        _ => Ok(false),
+    }
 }
 
 /// `_validate_repo_relative_path_grammar(field_name, value)`.
@@ -645,7 +773,9 @@ fn sha256_hex(bytes: &[u8]) -> String {
 
 /// The in-memory core of `compute_bundle_id(bundle_dir, manifest_content_override=...)`: the
 /// digest and the `{rel: {"mode", "sha256"}}` entries of `files` (in the order the caller walked
-/// them; the Python walk is `sorted(rglob)`), without touching a file system.
+/// them), without touching a file system. The Python walk is `sorted(p.rglob("*"))`, which orders
+/// `Path` objects by path parts: the 2b walker must feed files sorted by parts (`a/b` before `a-b`),
+/// not by the joined string; the order decides which error is raised first.
 pub fn bundle_id_from_files(
     files: &[BundleFile],
     manifest_content_override: Option<&[u8]>,
@@ -690,7 +820,10 @@ pub fn bundle_id_from_files(
         ));
     }
     let value = Value::Object(entries.into_iter().collect());
-    Ok((sha256_hex(&canonical_json(&value)), value))
+    Ok((
+        sha256_hex(&canonical_json(&value).expect("bundle entries hold only strings")),
+        value,
+    ))
 }
 
 /// One section of `CHANGES_SINCE_REVIEW.md`: a reason (the stage has no basis) or a basis.

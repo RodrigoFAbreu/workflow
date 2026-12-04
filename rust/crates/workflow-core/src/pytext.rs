@@ -80,6 +80,18 @@ pub fn splitlines(s: &str, keepends: bool) -> Vec<&str> {
     out
 }
 
+/// `type(value).__name__` of a JSON value read by `json.loads`.
+pub fn py_type_name(v: &Value) -> &'static str {
+    match v {
+        Value::Null => "NoneType",
+        Value::Bool(_) => "bool",
+        Value::Number(_) => "int",
+        Value::String(_) => "str",
+        Value::Array(_) => "list",
+        Value::Object(_) => "dict",
+    }
+}
+
 /// `str(value)` of a JSON value read by `json.loads` (no floats: the readers refuse them).
 pub fn py_str_value(v: &Value) -> String {
     match v {

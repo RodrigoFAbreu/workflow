@@ -5,6 +5,15 @@
 use std::path::Path;
 use std::process::Command;
 
+/// A skip, or a failure when CI is "true": a gated test must not pass silently there.
+fn skip(reason: &str) {
+    assert!(
+        std::env::var("CI").as_deref() != Ok("true"),
+        "CI is true but: {reason}"
+    );
+    eprintln!("SKIP: {reason}");
+}
+
 #[test]
 fn committed_tables_equal_the_generator_output() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
@@ -12,11 +21,11 @@ fn committed_tables_equal_the_generator_output() {
         .args(["-c", "import sys; print('%d.%d' % sys.version_info[:2])"])
         .output();
     let Ok(version) = version else {
-        eprintln!("SKIP: python3 not runnable");
+        skip("python3 not runnable");
         return;
     };
     if String::from_utf8_lossy(&version.stdout).trim() != "3.14" {
-        eprintln!("SKIP: python3 is not 3.14");
+        skip("python3 is not 3.14");
         return;
     }
     let out = Command::new("python3")
@@ -50,7 +59,7 @@ fn python_314() -> bool {
 #[test]
 fn py_lower_equals_python_for_every_code_point_and_sigma_contexts() {
     if !python_314() {
-        eprintln!("SKIP: python3 is not 3.14");
+        skip("python3 is not 3.14");
         return;
     }
     let script = r#"

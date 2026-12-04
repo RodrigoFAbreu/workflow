@@ -20,7 +20,7 @@ use crate::fingerprint::Fallible;
 use crate::fingerprint_constants as c;
 use crate::pyfmt::{py_lower, py_repr_str, py_strip};
 use crate::pytext::{
-    is_decimal, is_punct_symbol_space, is_space, is_word, py_repr_value, splitlines,
+    is_decimal, is_punct_symbol_space, is_space, is_word, py_repr_value, py_type_name, splitlines,
 };
 
 fn err(class: &str, message: impl Into<String>) -> WorkflowError {
@@ -686,19 +686,40 @@ pub fn assert_feedback_not_owned_by_other_work_item(
         return Ok(());
     };
     if let Some(state) = state {
-        let work_items = state.get("work_items");
-        let writer = work_items.and_then(|w| w.get(work_item_id));
-        let owner = work_items.and_then(|w| w.get(owner_id.as_str()));
+        let attr_error = |v: &Value| {
+            WorkflowError::builtin(
+                "AttributeError",
+                format!("'{}' object has no attribute 'get'", py_type_name(v)),
+            )
+        };
+        let Value::Object(state) = state else {
+            return Err(attr_error(state));
+        };
+        let empty = Value::Object(serde_json::Map::new());
+        let work_items = state.get("work_items").unwrap_or(&empty);
+        let Value::Object(work_items) = work_items else {
+            return Err(attr_error(work_items));
+        };
+        let writer = work_items.get(work_item_id);
+        let owner = work_items.get(owner_id.as_str());
         let writer_is_legacy =
             !writer.is_some_and(|w| w.is_object() && w.get("feedback_layout").is_some());
-        let terminal = owner.is_some_and(|o| {
-            o.is_object()
-                && o.get("phase")
-                    .and_then(Value::as_str)
-                    .is_some_and(|p| c::FEEDBACK_OWNER_TERMINAL_PHASES.contains(&p))
-        });
-        if writer_is_legacy && terminal {
-            return Ok(());
+        if let (true, Some(owner @ Value::Object(_))) = (writer_is_legacy, owner) {
+            match owner.get("phase") {
+                Some(p @ (Value::Array(_) | Value::Object(_))) => {
+                    let t = py_type_name(p);
+                    return Err(WorkflowError::builtin(
+                        "TypeError",
+                        format!("cannot use '{t}' as a set element (unhashable type: '{t}')"),
+                    ));
+                }
+                Some(Value::String(p))
+                    if c::FEEDBACK_OWNER_TERMINAL_PHASES.contains(&p.as_str()) =>
+                {
+                    return Ok(())
+                }
+                _ => {}
+            }
         }
     }
     Err(err(
