@@ -174,7 +174,16 @@ its Python line); the shim ops are `git.<function>` without the leading undersco
 - **Index and HEAD probes:** the case snapshot leaves `.git` out, so the
   `*-probe-*` cases of `_stage_state_for_commit` and `rollback_plan_approval_write` call the
   `_probe` wrapper/op, which returns the call's effect as `git ls-files -s` plus `HEAD`.
-- **Simplification (D-007):** a work-item entry or `work_items` mapping that is a JSON list or
-  string (hand-edited state only) raises the `AttributeError` at the first `.get`; Python can
-  also succeed when every key differs in membership.
+- **Wrong JSON shapes (D-011):** the three per-commit state diffs reproduce Python's `set()`, `in`,
+  `.get` and `sorted()` on a list, str, int, bool or null where a dict belongs (320 `shape` cases,
+  and a 1,125-case grid checked once). The only inexact spot is `sorted()` over mixed str and int
+  keys, whose `TypeError` operand order follows the string-hash seed; Rust matches seed 0.
+- **Non-UTF-8 paths:** `_git_identity` refuses a repository at such a path with the same
+  `UnicodeDecodeError`; `_find_probed_worktree` compares real paths as bytes (equal to Python's
+  surrogate-escaped comparison). See `DIV-NONUTF8-PATH-STR`.
+- **`py_realpath` inputs exercised** (for the later merge onto the shared one): the unit test
+  covers a symlink to a relative directory, `..` through a symlink, a missing tail with `..`, a
+  two-link loop, `/..`, `//a`; the cases use `.`, `./sub/.`, `sub/..`, `sub`, `.git` and absolute
+  nonexistent paths (`/no/such/...`, `/../../a`, `/no/such/./x/..`) through `_git_identity` and
+  `_find_probed_worktree`.
 - `// TODO(3c-1): use pyfmt::ops` marks the four local JSON-value helpers to consolidate.

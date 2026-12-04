@@ -363,7 +363,7 @@ pub fn dispatch(
                 a.string(1, "commit")?,
                 a.string(2, "work_item_id")?,
             ),
-            set_frame,
+            |keys| Frame::Json(Value::Array(keys)),
         ),
         "forbidden_state_mutation" => frame(
             t::forbidden_state_mutation(
@@ -398,7 +398,7 @@ pub fn dispatch(
         "commit_top_level_diff" => frame(
             t::commit_top_level_diff(&git, root(0)?, a.string(1, "commit")?),
             |(changed, before, after)| {
-                Frame::Json(Value::Array(vec![strings_value(changed), before, after]))
+                Frame::Json(Value::Array(vec![Value::Array(changed), before, after]))
             },
         ),
         "assert_index_clean_apart_from_state" => {

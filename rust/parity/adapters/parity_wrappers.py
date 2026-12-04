@@ -249,7 +249,7 @@ def g5a_bundle_generation_record_chain_tip(repo_root, commit, value, candidates)
 
 
 def g5a_work_item_field_diff(repo_root, commit, work_item_id):
-    return sorted(ws._work_item_field_diff(Path(repo_root), commit, work_item_id))
+    return sorted(ws._work_item_field_diff(Path(repo_root), commit, work_item_id), key=repr)
 
 
 def g5a_forbidden_state_mutation(repo_root, commit, work_item_id):
@@ -266,7 +266,7 @@ def g5a_discover_legacy_retirement_commit(repo_root, work_item_id, head="HEAD"):
 
 def g5a_commit_top_level_diff(repo_root, commit):
     changed, before, after = ws._commit_top_level_diff(Path(repo_root), commit)
-    return [sorted(changed), before, after]
+    return [sorted(changed, key=repr), before, after]
 
 
 def g5a_assert_index_clean_apart_from_state(repo_root):

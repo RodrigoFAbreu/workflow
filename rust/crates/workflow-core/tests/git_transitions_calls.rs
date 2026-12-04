@@ -352,13 +352,20 @@ fn realpath_follows_symlinks_collapses_dotdot_and_survives_loops() {
 }
 
 #[test]
-fn field_diff_on_non_dict_items_follows_the_documented_simplification() {
+fn field_diff_follows_python_set_and_membership_semantics_on_wrong_shapes() {
+    // `[1]` against `{"a": 1}`: the keys 1 and "a" each differ in membership, so Python succeeds.
     let git = FakeGit::new();
     git.push(ok("parent\n"))
         .push(ok("{\"work_items\": {\"w\": [1]}}"))
         .push(ok("{\"work_items\": {\"w\": {\"a\": 1}}}"));
+    let got = t::work_item_field_diff(&git, Path::new(ROOT), "c", "w").unwrap();
+    assert_eq!(got, vec![json!("a"), json!(1)]);
+    // `["a"]` against `["a"]`: no key differs in membership, so `.get` is reached on a list.
+    let git = FakeGit::new();
+    git.push(ok("parent\n"))
+        .push(ok("{\"work_items\": {\"w\": [\"a\"]}}"))
+        .push(ok("{\"work_items\": {\"w\": [\"a\"]}}"));
     let e = t::work_item_field_diff(&git, Path::new(ROOT), "c", "w").unwrap_err();
-    assert_eq!(e.class_name(), "AttributeError");
     assert_eq!(e.message(), "'list' object has no attribute 'get'");
 }
 
@@ -373,4 +380,40 @@ fn version_key_handles_unicode_digits_and_python_int_limits() {
         e.message(),
         "invalid literal for int() with base 10: '\u{b2}'"
     );
+}
+
+#[test]
+fn a_repository_at_a_non_utf8_path_is_refused_by_the_text_mode_toplevel_read() {
+    // `_git_identity` reads `--show-toplevel` in text mode first: the strict decode fails exactly as Python's.
+    let base = scratch("nonutf8");
+    let dir = base.join(OsStr::from_bytes(b"repo-\xff"));
+    std::fs::create_dir(&dir).unwrap();
+    let init = std::process::Command::new("git")
+        .args(["init", "-q"])
+        .current_dir(&dir)
+        .status()
+        .unwrap();
+    assert!(init.success());
+    let e = t::git_identity(&workflow_core::git::SystemGit::default(), &dir).unwrap_err();
+    assert_eq!(e.class_name(), "UnicodeDecodeError");
+    assert!(e
+        .message()
+        .starts_with("'utf-8' codec can't decode byte 0xff in position"));
+    std::fs::remove_dir_all(&base).unwrap();
+}
+
+#[test]
+fn probed_worktree_matching_compares_real_paths_as_bytes() {
+    // Two spellings of one non-UTF-8 directory resolve to the same bytes, as Python's equal
+    // surrogate-escaped strings do; a different directory does not match.
+    let base = scratch("probe-bytes");
+    let real = base.join(OsStr::from_bytes(b"r\xff"));
+    std::fs::create_dir(&real).unwrap();
+    std::fs::create_dir(base.join(".git")).ok();
+    std::os::unix::fs::symlink(&real, base.join("link")).unwrap();
+    let a = py_realpath(real.as_os_str().as_bytes()).unwrap();
+    let b = py_realpath(base.join("link").as_os_str().as_bytes()).unwrap();
+    assert_eq!(a, b);
+    assert!(a.ends_with(b"r\xff"));
+    std::fs::remove_dir_all(&base).unwrap();
 }

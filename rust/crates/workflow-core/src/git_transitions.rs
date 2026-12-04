@@ -19,13 +19,16 @@
 //! lone surrogate `U+DC80..U+DCFF`, which sorts and prints as in Python),
 //! `os.path.realpath`, `int()` over Unicode digits and its 4300-digit limit,
 //! `dict` equality with `True == 1`, and the `AttributeError`/`TypeError`/
-//! `KeyError` texts of a malformed committed document. A work-item entry or a
-//! `work_items` mapping that is a JSON list or string (not a dict) is reproduced
-//! only as far as an `AttributeError` at the first `.get`; the Python can also
-//! succeed there when every key differs in membership, which only a hand-edited
-//! state can reach (D-007).
+//! `KeyError` texts of a malformed committed document. The per-commit state diffs
+//! (`_work_item_field_diff`, `_forbidden_state_mutation`, `_commit_top_level_diff`) follow
+//! Python's `set()`, `in`, `.get` and `sorted()` on any JSON shape (a list, str, int, bool or
+//! null where a dict belongs), including the cases where Python succeeds; the one
+//! inexact spot is `sorted()` over a mix of str and int keys, whose `TypeError` names its
+//! operands in an order that follows Python's string-hash seed (checked over seeds 0..12): Rust
+//! answers what `PYTHONHASHSEED=0`, the harness's seed, answers.
 
 use std::collections::{BTreeMap, BTreeSet};
+use std::os::unix::ffi::OsStrExt;
 use std::path::{Path, PathBuf};
 
 use serde_json::{Map, Value};
@@ -38,8 +41,8 @@ use crate::git::{
     GitError, GitRunner, RunFailure, Timeout,
 };
 use crate::git_state::{
-    attr_get, is_ancestor, py_set_keys, read_committed_bytes, read_json_at_commit_or_empty,
-    sha256_hex, stage_scoped_state, unpack3, Scope, DEFAULT_STATE_PATH,
+    attr_get, is_ancestor, read_committed_bytes, read_json_at_commit_or_empty, sha256_hex,
+    stage_scoped_state, unpack3, Scope, DEFAULT_STATE_PATH,
 };
 use crate::pyfmt::os::oserror;
 use crate::pyfmt::os::{
@@ -479,7 +482,8 @@ pub fn git_identity(git: &dyn GitRunner, repo_root: &Path) -> R<(String, String,
         let joined = py_join(repo_root, Path::new(raw));
         let resolved = py_realpath(std::os::unix::ffi::OsStrExt::as_bytes(joined.as_os_str()))
             .map_err(|e| oserror(&e, None, None))?;
-        String::from_utf8_lossy(&resolved).into_owned()
+        // A name that is not UTF-8 shows as its `\udcXX` escapes (DIV-NONUTF8-PATH-STR).
+        py_path_str(Path::new(std::ffi::OsStr::from_bytes(&resolved)))
     };
     Ok((top.clone(), common, top))
 }
@@ -1252,52 +1256,167 @@ fn parent_and_commit_states(
     Ok((before, after))
 }
 
-// TODO(3c-1): use pyfmt::ops (Python get/[]/iter/set on JSON values) once 3c-1 is on main.
-/// `{k for k in set(a) | set(b) if <differs>}` over two decoded values that Python
-/// treats as dicts. `membership` adds the `(k in a) != (k in b)` test of the
-/// field and top-level diffs; without it a missing key reads as `None`. Two dicts
-/// are exact; for any other pair the first key needing `.get` raises the
-/// `AttributeError` (see the module note).
-fn differing_keys(
-    a: &Value,
-    b: &Value,
-    membership: bool,
-    exclude: Option<&str>,
-) -> R<BTreeSet<String>> {
-    let keys_a = py_set_keys(a)?;
-    let keys_b = py_set_keys(b)?;
-    if let (Value::Object(x), Value::Object(y)) = (a, b) {
-        let mut out = BTreeSet::new();
-        for k in x.keys().chain(y.keys()) {
-            if exclude == Some(k.as_str()) {
-                continue;
+// TODO(3c-1): use pyfmt::ops (Python get/[]/iter/set/in/sorted on JSON values) once 3c-1 is on main.
+/// `set(value)` of a decoded JSON value as ordered unique elements (`True` is `1`): a
+/// dict's keys, a list's hashable elements, a str's characters.
+fn set_of(value: &Value) -> R<Vec<Value>> {
+    let items: Vec<Value> = match value {
+        Value::Object(m) => m.keys().map(|k| Value::String(k.clone())).collect(),
+        Value::String(text) => text.chars().map(|c| Value::String(c.to_string())).collect(),
+        Value::Array(items) => {
+            for item in items {
+                if matches!(item, Value::Array(_) | Value::Object(_)) {
+                    return Err(Error::builtin(
+                        "TypeError",
+                        format!(
+                            "cannot use '{0}' as a set element (unhashable type: '{0}')",
+                            py_type_name(item)
+                        ),
+                    ));
+                }
             }
-            let differs = if membership && x.contains_key(k) != y.contains_key(k) {
-                true
-            } else {
-                !py_eq(
-                    x.get(k).unwrap_or(&Value::Null),
-                    y.get(k).unwrap_or(&Value::Null),
-                )
-            };
-            if differs {
-                out.insert(k.clone());
-            }
+            items.clone()
         }
-        return Ok(out);
+        other => {
+            return Err(Error::builtin(
+                "TypeError",
+                format!("'{}' object is not iterable", py_type_name(other)),
+            ))
+        }
+    };
+    let mut unique: Vec<Value> = Vec::new();
+    for item in items {
+        if !unique.iter().any(|u| py_eq(u, &item)) {
+            unique.push(item);
+        }
     }
-    let any_key = keys_a
-        .iter()
-        .chain(keys_b.iter())
-        .any(|k| exclude.is_none_or(|e| *k != format!("s:{e}")));
-    if !any_key {
-        return Ok(BTreeSet::new());
+    Ok(unique)
+}
+
+/// `key in container` for a container that Python treats as a dict (a list or str
+/// container is what a hand-edited state can hold).
+fn py_contains(container: &Value, key: &Value) -> R<bool> {
+    match container {
+        Value::Object(m) => Ok(matches!(key, Value::String(k) if m.contains_key(k))),
+        Value::Array(items) => Ok(items.iter().any(|e| py_eq(key, e))),
+        Value::String(text) => match key {
+            Value::String(k) => Ok(text.contains(k.as_str())),
+            other => Err(Error::builtin(
+                "TypeError",
+                format!(
+                    "'in <string>' requires string as left operand, not {}",
+                    py_type_name(other)
+                ),
+            )),
+        },
+        other => Err(Error::builtin(
+            "TypeError",
+            format!(
+                "argument of type '{}' is not a container or iterable",
+                py_type_name(other)
+            ),
+        )),
     }
-    let lacking = if matches!(a, Value::Object(_)) { b } else { a };
-    Err(Error::builtin(
-        "AttributeError",
-        format!("'{}' object has no attribute 'get'", py_type_name(lacking)),
-    ))
+}
+
+/// `container.get(key)`: `None` for a missing key, `AttributeError` for a non-dict.
+fn py_get(container: &Value, key: &Value) -> R<Value> {
+    match container {
+        Value::Object(m) => Ok(match key {
+            Value::String(k) => m.get(k).cloned().unwrap_or(Value::Null),
+            _ => Value::Null,
+        }),
+        other => Err(Error::builtin(
+            "AttributeError",
+            format!("'{}' object has no attribute 'get'", py_type_name(other)),
+        )),
+    }
+}
+
+/// `{k for k in set(a) | set(b) - {exclude} if <differs>}` in set-iteration order
+/// (first appearance). `membership` adds the `(k in a) != (k in b)` test of the
+/// field and top-level diffs; without it a missing key reads as `None`.
+fn differing_keys(a: &Value, b: &Value, membership: bool, exclude: Option<&str>) -> R<Vec<Value>> {
+    let mut union = set_of(a)?;
+    for item in set_of(b)? {
+        if !union.iter().any(|u| py_eq(u, &item)) {
+            union.push(item);
+        }
+    }
+    let excluded = exclude.map(|e| Value::String(e.to_owned()));
+    union.retain(|k| excluded.as_ref().is_none_or(|e| !py_eq(k, e)));
+    let mut out = Vec::new();
+    for k in union {
+        let differs = if membership && py_contains(a, &k)? != py_contains(b, &k)? {
+            true
+        } else {
+            !py_eq(&py_get(a, &k)?, &py_get(b, &k)?)
+        };
+        if differs {
+            out.push(k);
+        }
+    }
+    Ok(out)
+}
+
+/// `sorted(keys)`: all strings, or all numbers (`bool` included), else the
+/// `TypeError` of the first comparison Python makes (`keys[1] < keys[0]`).
+fn py_sorted(mut keys: Vec<Value>) -> R<Vec<Value>> {
+    let numeric = |v: &Value| matches!(v, Value::Number(_) | Value::Bool(_));
+    if keys.iter().all(|k| matches!(k, Value::String(_))) {
+        keys.sort_by(|x, y| x.as_str().cmp(&y.as_str()));
+    } else if keys.iter().all(numeric) {
+        let sign_digits = |v: &Value| crate::pyfmt::py_int(v).expect("numeric");
+        keys.sort_by(|x, y| {
+            let ((nx, dx), (ny, dy)) = (sign_digits(x), sign_digits(y));
+            let magnitude = dx.len().cmp(&dy.len()).then_with(|| dx.cmp(&dy));
+            match (nx, ny) {
+                (false, false) => magnitude,
+                (true, true) => magnitude.reverse(),
+                (true, false) => std::cmp::Ordering::Less,
+                (false, true) => std::cmp::Ordering::Greater,
+            }
+        });
+    } else if keys.iter().any(|k| matches!(k, Value::String(_)))
+        && keys.iter().any(|k| matches!(k, Value::Number(_)))
+    {
+        // Which operand Python names depends on the set's iteration order, which for str keys
+        // follows the per-process string-hash seed (checked over PYTHONHASHSEED 0..12: both orders
+        // occur). The harness pins PYTHONHASHSEED=0, which answers `str` then `int`; so does this.
+        return Err(Error::builtin(
+            "TypeError",
+            "'<' not supported between instances of 'str' and 'int'",
+        ));
+    } else if keys.len() > 1 {
+        let (first, second) = (&keys[0], &keys[1]);
+        return Err(Error::builtin(
+            "TypeError",
+            format!(
+                "'<' not supported between instances of '{}' and '{}'",
+                py_type_name(second),
+                py_type_name(first)
+            ),
+        ));
+    }
+    Ok(keys)
+}
+
+/// `repr(list)` of already-sorted keys.
+fn repr_values(keys: &[Value]) -> String {
+    format!(
+        "[{}]",
+        keys.iter()
+            .map(crate::pyfmt::py_repr_value)
+            .collect::<Vec<_>>()
+            .join(", ")
+    )
+}
+
+/// Keys ordered for a stable frame (`sorted(keys, key=repr)`): the parity wrapper's order for
+/// results that Python returns as a `set`.
+fn sorted_for_frame(mut keys: Vec<Value>) -> Vec<Value> {
+    keys.sort_by_key(crate::pyfmt::py_repr_value);
+    keys
 }
 
 /// `_work_item_field_diff(repo_root, commit, work_item_id)`
@@ -1308,13 +1427,18 @@ pub fn work_item_field_diff(
     repo_root: &Path,
     commit: &str,
     work_item_id: &str,
-) -> R<BTreeSet<String>> {
+) -> R<Vec<Value>> {
     let (before, after) = parent_and_commit_states(git, repo_root, commit)?;
     let before_items = get_or_empty(&before, "work_items")?;
     let after_items = get_or_empty(&after, "work_items")?;
     let before_item = get_or_empty(&before_items, work_item_id)?;
     let after_item = get_or_empty(&after_items, work_item_id)?;
-    differing_keys(&before_item, &after_item, true, None)
+    Ok(sorted_for_frame(differing_keys(
+        &before_item,
+        &after_item,
+        true,
+        None,
+    )?))
 }
 
 /// `.items()` of a state that must be a dict, minus `work_items`.
@@ -1345,17 +1469,26 @@ pub fn forbidden_state_mutation(
     let (before, after) = parent_and_commit_states(git, repo_root, commit)?;
     let before_top = top_level_without_items(&before)?;
     let after_top = top_level_without_items(&after)?;
-    let changed_top = differing_keys(&before_top, &after_top, true, None)?;
+    let changed_top = py_sorted(differing_keys(&before_top, &after_top, true, None)?)?;
     if !changed_top.is_empty() {
-        let keys: Vec<String> = changed_top.into_iter().collect();
-        return Ok(Some(format!("top-level field(s) {}", py_repr_list(&keys))));
+        return Ok(Some(format!(
+            "top-level field(s) {}",
+            repr_values(&changed_top)
+        )));
     }
     let before_items = get_or_empty(&before, "work_items")?;
     let after_items = get_or_empty(&after, "work_items")?;
-    let changed_others = differing_keys(&before_items, &after_items, true, Some(work_item_id))?;
+    let changed_others = py_sorted(differing_keys(
+        &before_items,
+        &after_items,
+        true,
+        Some(work_item_id),
+    )?)?;
     if !changed_others.is_empty() {
-        let ids: Vec<String> = changed_others.into_iter().collect();
-        return Ok(Some(format!("other work item(s) {}", py_repr_list(&ids))));
+        return Ok(Some(format!(
+            "other work item(s) {}",
+            repr_values(&changed_others)
+        )));
     }
     Ok(None)
 }
@@ -1367,9 +1500,9 @@ pub fn commit_top_level_diff(
     git: &dyn GitRunner,
     repo_root: &Path,
     commit: &str,
-) -> R<(BTreeSet<String>, Value, Value)> {
+) -> R<(Vec<Value>, Value, Value)> {
     let (before, after) = parent_and_commit_states(git, repo_root, commit)?;
-    let changed = differing_keys(&before, &after, false, None)?;
+    let changed = sorted_for_frame(differing_keys(&before, &after, false, None)?);
     Ok((changed, before, after))
 }
 
