@@ -117,24 +117,42 @@ the branch itself.
 
 ## GitHub Actions layout
 
-Three repository-owned workflows, plus `PR title` and the managed
+Four repository-owned workflows, plus `PR title` and the managed
 `workflow-conformance.yml`:
 
 | file | name | role |
 | --- | --- | --- |
-| `ci.yml` | `CI` | the entry point: every pull request, `main` push and `workflow_dispatch` (with the input `dry-run`). Its jobs are `tests` (calls `tests.yml`), `aggregate` (the required check) and `build-and-publish` (calls `build-and-publish.yml`, only on `main` for a push or a dispatch, after `aggregate`) |
+| `ci.yml` | `CI` | the entry point: every pull request, `main` push and `workflow_dispatch` (with the input `dry-run`). Its jobs are `changes` (decides the `python` and `rust` flags), `tests` (calls `tests.yml`, when `python`), `rust` (calls `rust.yml`, when `rust`), `freeze-guard` (pull requests only), `aggregate` (the required check) and `build-and-publish` (calls `build-and-publish.yml`, only on `main` for a push or a dispatch, after `aggregate`) |
+| `rust.yml` | `Rust` | the checks of the Cargo workspace in `rust/`: `changes` (which crates are affected, `rust/ci/affected_crates.py`), `checks` (pinned toolchain from `rust/rust-toolchain.toml`, fmt, clippy, tests, the parity harness once `rust/parity/parity.py` exists), `supply-chain` (`cargo deny`, `cargo audit`) and `verdict`. Reusable (`workflow_call`, input `all`) and runnable by itself (`workflow_dispatch`) |
 | `tests.yml` | `Tests` | tests and checks only: every check of the release source and of the installation ("What CI checks" below). Reusable (`workflow_call`) and runnable by itself (`workflow_dispatch`, which runs everything and reports no required check) |
 | `build-and-publish.yml` | `Build and publish` | building and publishing only: the release gate and the release job ("The release job" below). Reusable and runnable by itself on `main` (`workflow_dispatch`), both with the inputs `validated` (set only by `ci.yml`) and `dry-run` |
 | `pr-title.yml` | `PR title` | the required `Conventional Commit title` check |
 | `workflow-conformance.yml` | `Workflow conformance` | the installation's suites, the required `workflow-conformance` check. Managed by the Workflow release: never edited here |
 
+`changes` answers two booleans. `python` is true unless a pull request changes
+only `rust/` and `docs/rust-port/`; `rust` is true when it changes `rust/`,
+`rust.yml` or `ci.yml`. A push, a dispatch and a decision that cannot be
+computed answer yes to both. `rust.yml` checks only the affected crates on a
+pull request (the changed ones and their path dependents; every crate when a
+workspace file changes) and every crate otherwise; its `verdict` fails closed
+(a skip counts only when `changes` succeeded and reported no affected crate).
+
+`freeze-guard` fails a pull request that changes the frozen Python release
+source: `payload/`, `scripts/`, `.claude/`, `templates/`, `fixtures/`,
+`manifest.json` or a file of `tools/release/` whose name does not end in
+`_test.py`, unless the pull request carries the label `severe-hotfix`. The
+`pull_request` trigger includes `labeled` and `unlabeled`, so a label change
+re-runs it. Nothing under `rust/` is frozen.
+
 `aggregate` is a job of `ci.yml` itself, with no `name:`, because a job called
 through `uses:` reports as `<caller job> / <called job>` (`tests / checks`):
 only a job of the calling workflow reports under the bare name the ruleset
-requires. It always runs and fails unless the `tests` job succeeded, so a
-failed, skipped or cancelled test run fails it. The aggregation proper stays
-in `tests.yml`'s `verdict` job, which fails that workflow, and with it
-`aggregate`. No ruleset context names a called job, so the prefix (`tests /`,
+requires. It always runs and fails closed: `changes` must succeed; `tests` and
+`rust` must succeed, or be skipped only because `changes` succeeded and said no;
+`freeze-guard` must succeed on a pull request and be skipped on a push or a
+dispatch. So a failed, cancelled or wrongly skipped job fails it. The
+aggregation proper stays in `tests.yml`'s and `rust.yml`'s `verdict` jobs,
+which fail their workflow, and with it `aggregate`. No ruleset context names a called job, so the prefix (`tests /`,
 `build-and-publish /`) is free to change.
 
 A revision is validated once: `build-and-publish` runs in the same `CI` run,
@@ -151,10 +169,12 @@ cancelled by its next push, and every other run is per event and commit and
 never cancelled (a called workflow with its caller's group would deadlock).
 Publications are serialized by the release job's own group.
 
-One `CI` run starts at most four jobs at once, within the six runners per
-repository allowed: `tests`' `checks`, `docs-tests`, `release-source-conformance`
-and `update-fixture` (the last two wait for `changes`); `verdict`, `aggregate`
-and the two `build-and-publish` jobs each wait for the previous one. No job has
+One `CI` run starts at most six jobs at once, the six runners per repository
+allowed: `tests`' `checks`, `docs-tests`, `release-source-conformance` and
+`update-fixture` (the last two wait for `changes`), `freeze-guard` and one job of
+`rust` (`rust / supply-chain` waits for `rust / checks` to stay within six);
+`verdict`, `aggregate` and the two `build-and-publish` jobs each wait for the
+previous one. No job has
 a matrix; the conformance suites' shards are processes inside their job.
 `release_test.py` computes this from the `needs:` graph and fails above six.
 

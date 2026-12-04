@@ -1,21 +1,41 @@
 # The entry point of this repository's CI and releases (docs/RELEASING.md,
-# "GitHub Actions layout"). It holds no check of its own: it calls the two
-# reusable workflows next to it and owns the one required status check.
+# "GitHub Actions layout"). It holds almost no check of its own: it decides what
+# a pull request touched, calls the reusable workflows next to it and owns the
+# one required status check.
 #
+#   changes            seconds long: two booleans. `python` is true unless a
+#                      pull request changes only rust/ and docs/rust-port/ (the
+#                      Python tests and checks have nothing to say about those);
+#                      `rust` is true when a pull request changes rust/,
+#                      rust.yml or this file. A push, a dispatch and any
+#                      decision that cannot be computed answer yes to both.
 #   tests              calls tests.yml (`Tests`): every check of the release
 #                      source and of this repository's installation
 #                      (`changes`, `checks`, `docs-tests`,
 #                      `release-source-conformance`, `update-fixture`), and its
 #                      `verdict` job, which fails unless every one of them
-#                      concluded as it must.
+#                      concluded as it must. Runs only when `python` is true.
+#   rust               calls rust.yml (`Rust`): fmt, clippy, tests, cargo-deny
+#                      and cargo-audit of the Cargo workspace in rust/, for the
+#                      affected crates on a pull request and for every crate
+#                      otherwise (`all`). Runs only when `rust` is true.
+#   freeze-guard       pull requests only: fails when the pull request changes
+#                      the frozen Python release source (payload/, scripts/,
+#                      .claude/, templates/, fixtures/, manifest.json, and the
+#                      non-test files of tools/release/) unless it carries the
+#                      label `severe-hotfix`. The pull_request trigger includes
+#                      `labeled` and `unlabeled`, so a label change re-runs it.
 #   aggregate          the required status check. A job called through `uses:`
 #                      reports as `<caller job> / <called job>`, so the check
 #                      named `aggregate` must be a job of this file, with no
-#                      `name:`. It always runs and fails unless `tests`
-#                      succeeded, so a failed, skipped or cancelled test run
-#                      fails it rather than skipping it. Adding a job to
-#                      tests.yml means adding it to `verdict`, never to the
-#                      ruleset.
+#                      `name:`. It always runs and FAILS CLOSED: `changes` must
+#                      succeed; `tests` and `rust` must succeed, or be skipped
+#                      only because `changes` succeeded and said no; and
+#                      `freeze-guard` must succeed on a pull request and be
+#                      skipped on a push or a dispatch. Any other result, a
+#                      failed, cancelled or wrongly skipped job, fails it.
+#                      Adding a job to tests.yml or rust.yml means adding it to
+#                      that workflow's `verdict`, never to the ruleset.
 #   build-and-publish  calls build-and-publish.yml (`Build and publish`) with
 #                      `validated: true`, only on `main`, on a push or a
 #                      dispatch of this workflow, and only after `aggregate`
@@ -46,6 +66,7 @@ name: CI
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   push:
     branches: [main]
   workflow_dispatch:
@@ -67,26 +88,124 @@ defaults:
     shell: bash
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      python: ${{ steps.decide.outputs.python }}
+      rust: ${{ steps.decide.outputs.rust }}
+    steps:
+      # Two commits: on a pull request's merge ref, HEAD and its first parent, the base tip.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Decide what changed
+        id: decide
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python=true rust=true
+          if [ "$EVENT_NAME" = pull_request ]; then
+            if files="$(git diff --name-only HEAD^1 HEAD)"; then
+              python=false rust=false
+              while IFS= read -r file; do
+                [ -n "$file" ] || continue
+                case "$file" in
+                  rust/*|docs/rust-port/*) ;;
+                  *) python=true ;;
+                esac
+                case "$file" in
+                  rust/*|.github/workflows/rust.yml|.github/workflows/ci.yml) rust=true ;;
+                esac
+              done <<< "$files"
+            else
+              echo "::warning::the changed files could not be computed; running everything"
+            fi
+          fi
+          echo "python=$python" | tee -a "$GITHUB_OUTPUT"
+          echo "rust=$rust" | tee -a "$GITHUB_OUTPUT"
+
   tests:
+    needs: [changes]
+    if: needs.changes.outputs.python == 'true'
     uses: ./.github/workflows/tests.yml
 
+  rust:
+    needs: [changes]
+    if: needs.changes.outputs.rust == 'true'
+    uses: ./.github/workflows/rust.yml
+    with:
+      all: ${{ github.event_name != 'pull_request' }}
+
+  # A pull request that changes the frozen Python release source fails, unless
+  # it carries the `severe-hotfix` label (read from the event payload).
+  freeze-guard:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Refuse changes to the frozen release source
+        env:
+          LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+        run: |
+          if printf '%s' "$LABELS" | grep -q '"severe-hotfix"'; then
+            echo "the severe-hotfix label is set: the freeze is lifted"
+            exit 0
+          fi
+          status=0
+          while IFS= read -r file; do
+            case "$file" in
+              payload/*|scripts/*|.claude/*|templates/*|fixtures/*|manifest.json) ;;
+              tools/release/*_test.py) continue ;;
+              tools/release/*) ;;
+              *) continue ;;
+            esac
+            echo "::error file=$file::$file is frozen (add the severe-hotfix label for a severe hotfix)"
+            status=1
+          done < <(git diff --name-only HEAD^1 HEAD)
+          exit "$status"
+
   aggregate:
-    needs: [tests]
-    # Always, so a failed, skipped or cancelled test run fails this required
-    # check rather than skipping it.
+    needs: [changes, tests, rust, freeze-guard]
+    # Always, so a failed, skipped or cancelled job fails this required check
+    # rather than skipping it. It fails closed: a job may be skipped only for the
+    # reason named below, never otherwise.
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Require the tests
+      - name: Require every job
         env:
+          EVENT_NAME: ${{ github.event_name }}
+          CHANGES: ${{ needs.changes.result }}
+          PYTHON: ${{ needs.changes.outputs.python }}
+          RUST: ${{ needs.changes.outputs.rust }}
           TESTS: ${{ needs.tests.result }}
+          RUST_RESULT: ${{ needs.rust.result }}
+          FREEZE_GUARD: ${{ needs.freeze-guard.result }}
         run: |
-          if [ "$TESTS" != success ]; then
-            echo "::error::the tests workflow concluded $TESTS"
-            exit 1
+          status=0
+          if [ "$CHANGES" != success ]; then echo "::error::the changes job concluded $CHANGES"; status=1; fi
+          # `tests` and `rust`: success, or skipped because `changes` succeeded and said no.
+          for triple in "tests=$TESTS=$PYTHON" "rust=$RUST_RESULT=$RUST"; do
+            job="${triple%%=*}" rest="${triple#*=}"
+            result="${rest%%=*}" flag="${rest#*=}"
+            if [ "$result" = success ]; then continue; fi
+            if [ "$result" = skipped ] && [ "$CHANGES" = success ] && [ "$flag" = false ]; then
+              echo "the $job job was skipped: nothing it checks changed"
+              continue
+            fi
+            echo "::error::the $job job concluded $result"; status=1
+          done
+          # `freeze-guard`: success on a pull request, skipped on a push or a dispatch.
+          if [ "$EVENT_NAME" = pull_request ]; then expected=success; else expected=skipped; fi
+          if [ "$FREEZE_GUARD" != "$expected" ]; then
+            echo "::error::the freeze-guard job concluded $FREEZE_GUARD, expected $expected"; status=1
           fi
-          echo "the tests workflow succeeded"
+          exit "$status"
 
   # On `main` only, a push or a dispatch of this workflow, once `aggregate`
   # succeeded in this run (the implicit success()). A pull request, another

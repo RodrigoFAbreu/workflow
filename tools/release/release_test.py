@@ -24,6 +24,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -1446,6 +1447,8 @@ WORKFLOWS = REPO_ROOT / ".github" / "workflows"
 CI_YML = WORKFLOWS / "ci.yml"
 TESTS_YML = WORKFLOWS / "tests.yml"
 BUILD_AND_PUBLISH_YML = WORKFLOWS / "build-and-publish.yml"
+RUST_YML = WORKFLOWS / "rust.yml"
+RUST_TOOLCHAIN = REPO_ROOT / "rust" / "rust-toolchain.toml"
 
 
 def _job_ids(text: str) -> list[str]:
@@ -2561,7 +2564,9 @@ class CIWorkflowTest(unittest.TestCase):
 
     def test_triggers_permissions_and_concurrency(self):
         self.assertIn("name: CI\n", self.text)
-        self.assertIn("\non:\n  pull_request:\n  push:\n    branches: [main]\n"
+        self.assertIn("\non:\n  pull_request:\n"
+                      "    types: [opened, synchronize, reopened, labeled, unlabeled]\n"
+                      "  push:\n    branches: [main]\n"
                       "  workflow_dispatch:\n"
                       "    inputs:\n"
                       "      dry-run:\n"
@@ -2584,39 +2589,193 @@ class CIWorkflowTest(unittest.TestCase):
         self.assertIn("defaults:\n  run:\n    shell: bash\n", self.text)
         self.assertNotIn("workflow-ci", self.text)
 
-    def test_three_jobs(self):
-        self.assertEqual(_job_ids(self.text), ["tests", "aggregate", "build-and-publish"])
+    def test_six_jobs(self):
+        self.assertEqual(_job_ids(self.text), ["changes", "tests", "rust", "freeze-guard",
+                                               "aggregate", "build-and-publish"])
 
-    def test_tests_calls_the_tests_workflow(self):
+    def test_tests_calls_the_tests_workflow_only_when_python_changed(self):
         self.assertEqual(self.job("tests"),
-                         "\n  tests:\n    uses: ./.github/workflows/tests.yml\n")
+                         "\n  tests:\n    needs: [changes]\n"
+                         "    if: needs.changes.outputs.python == 'true'\n"
+                         "    uses: ./.github/workflows/tests.yml\n")
+
+    def test_rust_calls_the_rust_workflow_only_when_rust_changed(self):
+        self.assertEqual(self.job("rust"),
+                         "\n  rust:\n    needs: [changes]\n"
+                         "    if: needs.changes.outputs.rust == 'true'\n"
+                         "    uses: ./.github/workflows/rust.yml\n"
+                         "    with:\n"
+                         "      all: ${{ github.event_name != 'pull_request' }}\n")
+        expression = re.search(r"\n      all: \$\{\{ (.*) \}\}\n", self.job("rust")).group(1)
+        for event in ("pull_request", "push", "workflow_dispatch"):
+            self.assertIs(_expression(expression, {"github.event_name": event}),
+                          event != "pull_request")
+
+    def decide(self, event, files):
+        """Run the `changes` step in a scratch git repository whose HEAD^1..HEAD changes
+        `files`; the two outputs it writes."""
+        tmp = Path(tempfile.mkdtemp(prefix="ci-changes-"))
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        git = ["git", "-C", str(tmp), "-c", "user.name=t", "-c", "user.email=t@t"]
+        subprocess.run([*git[:3], "init", "-q"], check=True)
+        (tmp / "base").write_text("x")
+        subprocess.run([*git, "add", "-A"], check=True)
+        subprocess.run([*git, "commit", "-qm", "base"], check=True)
+        for f in files:
+            (tmp / f).parent.mkdir(parents=True, exist_ok=True)
+            (tmp / f).write_text("y")
+        subprocess.run([*git, "add", "-A"], check=True)
+        subprocess.run([*git, "commit", "-qm", "change", "--allow-empty"], check=True)
+        out = tmp / "out"
+        body = _step_script(self.job("changes"), "Decide what changed")
+        proc = subprocess.run(["bash", "-eo", "pipefail", "-c", body], cwd=tmp,
+                              env=dict(os.environ, EVENT_NAME=event, GITHUB_OUTPUT=str(out)),
+                              capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        return dict(l.split("=") for l in out.read_text().split())
+
+    def test_changes_decides_the_python_and_rust_flags(self):
+        job = self.job("changes")
+        self.assertIn("      python: ${{ steps.decide.outputs.python }}\n"
+                      "      rust: ${{ steps.decide.outputs.rust }}\n", job)
+        self.assertIn("          fetch-depth: 2\n", job)
+        for files, python, rust in (
+                (["rust/crates/x/src/lib.rs"], "false", "true"),
+                (["docs/rust-port/DECISIONS.md"], "false", "false"),
+                (["rust/parity/parity.py", "docs/rust-port/a.md"], "false", "true"),
+                (["docs/README.md"], "true", "false"),
+                (["payload/x"], "true", "false"),
+                (["rust/Cargo.toml", "payload/x"], "true", "true"),
+                ([".github/workflows/rust.yml"], "true", "true"),
+                ([".github/workflows/ci.yml"], "true", "true"),
+                ([".github/workflows/tests.yml"], "true", "false")):
+            with self.subTest(files=files):
+                self.assertEqual(self.decide("pull_request", files),
+                                 {"python": python, "rust": rust})
+        for event in ("push", "workflow_dispatch"):
+            self.assertEqual(self.decide(event, ["docs/rust-port/a.md"]),
+                             {"python": "true", "rust": "true"})
+
+    def test_changes_runs_everything_when_the_diff_cannot_be_computed(self):
+        tmp = Path(tempfile.mkdtemp(prefix="ci-changes-"))
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        subprocess.run(["git", "-C", str(tmp), "init", "-q"], check=True)
+        out = tmp / "out"
+        proc = subprocess.run(["bash", "-eo", "pipefail", "-c",
+                               _step_script(self.job("changes"), "Decide what changed")],
+                              cwd=tmp, env=dict(os.environ, EVENT_NAME="pull_request",
+                                                GITHUB_OUTPUT=str(out)),
+                              capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertEqual(dict(l.split("=") for l in out.read_text().split()),
+                         {"python": "true", "rust": "true"})
+
+    def test_freeze_guard_is_pull_request_only_and_reads_the_label(self):
+        job = self.job("freeze-guard")
+        self.assertIn("\n    if: github.event_name == 'pull_request'\n", job)
+        self.assertNotIn("needs:", job)
+        self.assertIn("LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}\n", job)
+        self.assertIn("          fetch-depth: 2\n", job)
+        self.assertEqual(_write_permission_lines(job), [])
+
+    def freeze(self, files, labels):
+        tmp = Path(tempfile.mkdtemp(prefix="ci-freeze-"))
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        git = ["git", "-C", str(tmp), "-c", "user.name=t", "-c", "user.email=t@t"]
+        subprocess.run([*git[:3], "init", "-q"], check=True)
+        (tmp / "base").write_text("x")
+        subprocess.run([*git, "add", "-A"], check=True)
+        subprocess.run([*git, "commit", "-qm", "base"], check=True)
+        for f in files:
+            (tmp / f).parent.mkdir(parents=True, exist_ok=True)
+            (tmp / f).write_text("y")
+        subprocess.run([*git, "add", "-A"], check=True)
+        subprocess.run([*git, "commit", "-qm", "change", "--allow-empty"], check=True)
+        body = _step_script(self.job("freeze-guard"), "Refuse changes to the frozen release source")
+        return subprocess.run(["bash", "-eo", "pipefail", "-c", body], cwd=tmp,
+                              env=dict(os.environ, LABELS=json.dumps(labels)),
+                              capture_output=True, text=True)
+
+    def test_freeze_guard_refuses_exactly_the_frozen_paths(self):
+        for path in ("payload/a", "scripts/a.py", ".claude/commands/x.md", "templates/t",
+                     "fixtures/f", "manifest.json", "tools/release/release.py",
+                     "tools/release/manager-pin.json", "tools/release/sub/x.py"):
+            with self.subTest(path=path):
+                proc = self.freeze([path], [])
+                self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
+                self.assertIn(f"::error file={path}::", proc.stdout)
+        for path in ("tools/release/release_test.py", "tools/docs/check_docs.py", "docs/a.md",
+                     ".github/workflows/ci.yml", "rust/crates/x/src/lib.rs",
+                     "rust/parity/parity.py", "rust/Cargo.toml", "README.md", "manifest.json.bak"):
+            with self.subTest(path=path):
+                proc = self.freeze([path], ["bug"])
+                self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
+    def test_the_severe_hotfix_label_lifts_the_freeze(self):
+        for labels, code in ((["severe-hotfix"], 0), (["bug", "severe-hotfix"], 0), ([], 1),
+                             (["severe-hotfix-not"], 1), (["bug"], 1)):
+            with self.subTest(labels=labels):
+                self.assertEqual(self.freeze(["payload/a"], labels).returncode, code)
 
     def test_aggregate_is_the_required_check_and_always_runs(self):
         job = self.job("aggregate")
         # No `name:`: the check is reported as the job id, `aggregate`, the ruleset's context.
         self.assertNotRegex(job, r"(?m)^    name:")
-        self.assertIn("\n    needs: [tests]\n", job)
+        self.assertIn("\n    needs: [changes, tests, rust, freeze-guard]\n", job)
         self.assertIn("\n    if: always()\n", job)
         self.assertNotIn("uses:", job.split("    steps:")[0])
-        self.assertIn("TESTS: ${{ needs.tests.result }}\n", job)
+        for env in ("EVENT_NAME: ${{ github.event_name }}",
+                    "CHANGES: ${{ needs.changes.result }}",
+                    "PYTHON: ${{ needs.changes.outputs.python }}",
+                    "RUST: ${{ needs.changes.outputs.rust }}",
+                    "TESTS: ${{ needs.tests.result }}",
+                    "RUST_RESULT: ${{ needs.rust.result }}",
+                    "FREEZE_GUARD: ${{ needs.freeze-guard.result }}"):
+            self.assertIn(f"          {env}\n", job)
         self.assertEqual(_write_permission_lines(job), [])
 
-    def aggregate(self, result):
-        body = _step_script(self.job("aggregate"), "Require the tests")
+    def aggregate(self, event="pull_request", changes="success", python="true", rust="true",
+                  tests="success", rust_result="success", freeze="success"):
+        body = _step_script(self.job("aggregate"), "Require every job")
         return subprocess.run(["bash", "-eo", "pipefail", "-c", body],
-                              env=dict(os.environ, TESTS=result),
+                              env=dict(os.environ, EVENT_NAME=event, CHANGES=changes,
+                                       PYTHON=python, RUST=rust, TESTS=tests,
+                                       RUST_RESULT=rust_result, FREEZE_GUARD=freeze),
                               capture_output=True, text=True)
 
-    def test_aggregate_passes_only_when_the_tests_succeeded(self):
-        proc = self.aggregate("success")
-        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        self.assertNotIn("::error", proc.stdout)
-        for result in ("failure", "cancelled", "skipped", "", "Success"):
-            with self.subTest(result=result):
-                proc = self.aggregate(result)
+    def test_aggregate_passes_when_every_job_concluded_as_it_must(self):
+        for kwargs in ({}, {"event": "push", "freeze": "skipped"},
+                       {"event": "workflow_dispatch", "freeze": "skipped"},
+                       {"python": "false", "tests": "skipped"},
+                       {"rust": "false", "rust_result": "skipped"},
+                       {"python": "false", "rust": "false", "tests": "skipped",
+                        "rust_result": "skipped"}):
+            with self.subTest(**kwargs):
+                proc = self.aggregate(**kwargs)
+                self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+                self.assertNotIn("::error", proc.stdout)
+
+    def test_aggregate_fails_closed_on_any_other_result(self):
+        failing = (
+            {"changes": "failure"}, {"changes": "cancelled"}, {"changes": "skipped"},
+            {"changes": "failure", "python": "false", "tests": "skipped"},
+            {"tests": "failure"}, {"tests": "cancelled"}, {"tests": "skipped"},
+            {"tests": "skipped", "python": ""}, {"tests": "skipped", "python": "true"},
+            {"tests": "Success"}, {"tests": ""},
+            {"rust_result": "failure"}, {"rust_result": "cancelled"},
+            {"rust_result": "skipped"}, {"rust_result": "skipped", "rust": ""},
+            {"python": "false", "tests": "skipped", "changes": "cancelled"},
+            {"freeze": "failure"}, {"freeze": "skipped"}, {"freeze": "cancelled"},
+            {"freeze": ""}, {"event": "push", "freeze": "success"},
+            {"event": "workflow_dispatch", "freeze": "failure"},
+            {"event": "push", "freeze": "skipped", "tests": "failure"})
+        for kwargs in failing:
+            with self.subTest(**kwargs):
+                proc = self.aggregate(**kwargs)
                 self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
-                self.assertEqual(proc.stdout.splitlines(),
-                                 [f"::error::the tests workflow concluded {result}"])
+                self.assertIn("::error::", proc.stdout)
+        self.assertEqual(self.aggregate(tests="failure").stdout.splitlines(),
+                         ["::error::the tests job concluded failure"])
 
     def test_publish_runs_only_on_a_push_or_dispatch_on_main_after_aggregate(self):
         job = self.job("build-and-publish")
@@ -2671,21 +2830,33 @@ class CIWorkflowTest(unittest.TestCase):
     def test_no_ci_run_starts_more_than_six_jobs_at_once(self):
         """The widest fan-out of one `CI` run (owner decision 2026-11-17): every job of ci.yml
         and of the workflows it calls, ordered by `needs:`, is one runner (no matrix), and the
-        largest set that can run at once is `tests`' four independent jobs."""
-        for path in (CI_YML, TESTS_YML, BUILD_AND_PUBLISH_YML):
+        largest set that can run at once is `tests`' four independent jobs, `rust / checks` and
+        `freeze-guard` (`rust / supply-chain` waits for `rust / checks` to stay within six)."""
+        for path in (CI_YML, TESTS_YML, RUST_YML, BUILD_AND_PUBLISH_YML):
             self.assertNotRegex(path.read_text(), r"(?m)^\s+(strategy|matrix|max-parallel):",
                                 path.name)
         graph = _ci_job_graph()
         self.assertEqual(sorted(graph), sorted([
-            "tests / changes", "tests / checks", "tests / docs-tests",
+            "changes", "freeze-guard", "rust / changes", "rust / checks", "rust / supply-chain",
+            "rust / verdict", "tests / changes", "tests / checks", "tests / docs-tests",
             "tests / release-source-conformance", "tests / update-fixture", "tests / verdict",
             "aggregate", "build-and-publish / gate", "build-and-publish / release"]))
-        self.assertEqual(graph["aggregate"], {n for n in graph if n.startswith("tests / ")})
+        self.assertEqual(graph["aggregate"],
+                         {n for n in graph if n.startswith(("tests / ", "rust / "))}
+                         | {"changes", "freeze-guard"})
+        self.assertEqual(graph["freeze-guard"], set())
+        self.assertEqual(graph["rust / supply-chain"],
+                         {"changes", "rust / changes", "rust / checks"})
         self.assertEqual(graph["build-and-publish / release"],
                          graph["build-and-publish / gate"] | {"build-and-publish / gate"})
         widest = _widest_concurrent_jobs(graph)
-        self.assertEqual(widest, ["tests / checks", "tests / docs-tests",
-                                  "tests / release-source-conformance", "tests / update-fixture"])
+        # Six at most; the sixth is `rust / changes` or `rust / checks` (one waits for the
+        # other, so the rust workflow adds one runner at a time).
+        self.assertEqual(len(widest), 6)
+        self.assertEqual(sorted(set(widest) - {"rust / changes", "rust / checks"}),
+                         ["freeze-guard", "tests / checks", "tests / docs-tests",
+                          "tests / release-source-conformance", "tests / update-fixture"])
+        self.assertEqual(len(set(widest) & {"rust / changes", "rust / checks"}), 1)
         self.assertLessEqual(len(widest), MAX_CONCURRENT_CI_JOBS)
         # The docs tests are one runner: the shared python-tests.yml has a single job.
         self.assertIn("    uses: RodrigoFAbreu/action-workflows/.github/workflows/"
@@ -2713,7 +2884,8 @@ class CIWorkflowTest(unittest.TestCase):
                                  ("ci.yml", "build-and-publish")])
         # The repository-owned workflows default to read-only (workflow-conformance.yml is
         # managed and stays as installed).
-        for path in (CI_YML, TESTS_YML, BUILD_AND_PUBLISH_YML, WORKFLOWS / "pr-title.yml"):
+        for path in (CI_YML, TESTS_YML, RUST_YML, BUILD_AND_PUBLISH_YML,
+                     WORKFLOWS / "pr-title.yml"):
             self.assertIn("\npermissions:\n  contents: read\n", path.read_text(), path.name)
 
     def test_the_required_checks_keep_their_names(self):
@@ -2739,7 +2911,7 @@ class CIWorkflowTest(unittest.TestCase):
         """A plain scalar cannot hold `: ` or ` #` (YAML reads a mapping or a comment): a
         command with either must be a `run: |` block. No YAML parser in the stdlib, so this
         is the one-line form's guard."""
-        for path in (CI_YML, TESTS_YML, BUILD_AND_PUBLISH_YML):
+        for path in (CI_YML, TESTS_YML, RUST_YML, BUILD_AND_PUBLISH_YML):
             for line in path.read_text().splitlines():
                 match = re.fullmatch(r" +run: (.*)", line)
                 if match and match.group(1) not in ("|", "|-", ">", ">-"):
@@ -2750,8 +2922,135 @@ class CIWorkflowTest(unittest.TestCase):
 
     def test_the_old_workflows_are_gone(self):
         self.assertEqual(sorted(p.name for p in WORKFLOWS.glob("*.yml")),
-                         ["build-and-publish.yml", "ci.yml", "pr-title.yml", "tests.yml",
-                          "workflow-conformance.yml"])
+                         ["build-and-publish.yml", "ci.yml", "pr-title.yml", "rust.yml",
+                          "tests.yml", "workflow-conformance.yml"])
+
+
+class RustWorkflowTest(unittest.TestCase):
+    """`Rust` (rust.yml, which ci.yml calls): the Cargo workspace's checks under the toolchain
+    pinned in rust/rust-toolchain.toml, and a `verdict` that fails closed."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.text = RUST_YML.read_text()
+
+    def job(self, name):
+        return _job_section(self.text, name).rstrip("\n") + "\n"
+
+    def test_triggers_permissions_and_no_concurrency(self):
+        self.assertIn("name: Rust\n", self.text)
+        self.assertIn("\non:\n  workflow_call:\n    inputs:\n      all:\n"
+                      '        description: "Check every crate, whatever changed"\n'
+                      "        type: boolean\n        default: false\n"
+                      "  workflow_dispatch:\n    inputs:\n      all:\n"
+                      '        description: "Check every crate, whatever changed"\n'
+                      "        type: boolean\n        default: true\n\n", self.text)
+        self.assertNotRegex(self.text, r"(?m)^  (pull_request|push|schedule|workflow_run):")
+        self.assertIn("\npermissions:\n  contents: read\n", self.text)
+        self.assertEqual(_write_permission_lines(self.text), [])
+        self.assertNotRegex(self.text, r"(?m)^\s*(concurrency|permissions):\s*\n\s+(contents|actions|"
+                                       r"packages|id-token): write")
+        self.assertNotRegex(self.text, r"(?m)^concurrency:")
+        self.assertNotRegex(self.text, r"(?m)^\s+(strategy|matrix|max-parallel):")
+        self.assertIn("defaults:\n  run:\n    shell: bash\n", self.text)
+
+    def test_four_jobs(self):
+        self.assertEqual(_job_ids(self.text), ["changes", "checks", "supply-chain", "verdict"])
+        self.assertEqual(_job_needs(self.job("changes")), [])
+        self.assertEqual(_job_needs(self.job("checks")), ["changes"])
+        self.assertEqual(_job_needs(self.job("supply-chain")), ["changes", "checks"])
+        self.assertEqual(_job_needs(self.job("verdict")),
+                         ["changes", "checks", "supply-chain"])
+        for name in ("checks", "supply-chain"):
+            self.assertIn("\n    if: needs.changes.outputs.any == 'true'\n", self.job(name))
+        self.assertIn("\n    if: always()\n", self.job("verdict"))
+
+    def test_changes_runs_affected_crates(self):
+        job = self.job("changes")
+        self.assertIn("          fetch-depth: 2\n", job)
+        script = _step_script(job, "Decide which crates are affected")
+        self.assertIn("rust/ci/affected_crates.py --all", script)
+        self.assertIn("rust/ci/affected_crates.py --base HEAD^1 --head HEAD", script)
+        self.assertIn('[ "$ALL" = true ] || [ "$EVENT_NAME" != pull_request ]', script)
+        self.assertIn("          ALL: ${{ inputs.all }}\n", job)
+
+    def test_the_toolchain_is_the_pinned_one_read_from_the_file(self):
+        pinned = tomllib.loads(RUST_TOOLCHAIN.read_text())["toolchain"]
+        self.assertRegex(pinned["channel"], r"^\d+\.\d+\.\d+$")
+        self.assertEqual(sorted(pinned["components"]), ["clippy", "rustfmt"])
+        # No version of Rust is written in the workflow: `rustup toolchain install` reads the file.
+        self.assertNotIn(pinned["channel"], self.text)
+        self.assertNotRegex(self.text, r"(?m)^\s+(toolchain|rust-version):")
+        for name in ("checks", "supply-chain"):
+            job = self.job(name)
+            self.assertIn("        working-directory: rust\n", job)
+            self.assertIn("rustup toolchain install --profile minimal\n", job)
+
+    def test_checks_steps(self):
+        job = self.job("checks")
+        self.assertIn("            ~/.cargo/registry\n            ~/.cargo/git\n"
+                      "            rust/target\n", job)
+        self.assertIn("hashFiles('rust/rust-toolchain.toml', 'rust/Cargo.lock')", job)
+        self.assertIn("uses: actions/cache@v4\n", job)
+        self.assertIn("        run: cargo fmt --all --check\n", job)
+        self.assertIn("        run: cargo clippy --workspace --all-targets --locked -- "
+                      "-D warnings\n", job)
+        test = _step_script(job, "cargo test")
+        self.assertIn("cargo test --workspace --locked", test)
+        self.assertIn("cargo test --locked $PACKAGES", test)
+        self.assertIn("run: python3 rust/ci/affected_crates_test.py\n", job)
+
+    def test_the_parity_harness_runs_only_when_it_exists(self):
+        script = _step_script(self.job("checks"), "Parity harness")
+        self.assertIn("if [ -f rust/parity/parity.py ]; then\n", script)
+        self.assertIn("python3 -m unittest discover -s rust/parity -p 'test_*.py'\n", script)
+        self.assertIn("python3 rust/parity/parity.py both rust/parity/cases\n", script)
+        self.assertNotIn("|| true", script)
+        run = subprocess.run(["bash", "-eo", "pipefail", "-c", script], cwd=tempfile.gettempdir(),
+                             capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
+    def test_supply_chain_pins_both_tools(self):
+        self.assertRegex(self.text, r'(?m)^  CARGO_DENY_VERSION: "\d+\.\d+\.\d+"$')
+        self.assertRegex(self.text, r'(?m)^  CARGO_AUDIT_VERSION: "\d+\.\d+\.\d+"$')
+        job = self.job("supply-chain")
+        self.assertIn('cargo install --locked --version "$CARGO_DENY_VERSION" cargo-deny\n', job)
+        self.assertIn('cargo install --locked --version "$CARGO_AUDIT_VERSION" cargo-audit\n',
+                      job)
+        self.assertIn("        run: cargo deny check\n", job)
+        self.assertIn("        run: cargo audit\n", job)
+        self.assertIn("uses: actions/cache@v4\n", job)
+
+    def verdict(self, changes="success", any_="true", checks="success", supply="success"):
+        body = _step_script(self.job("verdict"), "Require every job")
+        return subprocess.run(["bash", "-eo", "pipefail", "-c", body],
+                              env=dict(os.environ, CHANGES=changes, ANY=any_, CHECKS=checks,
+                                       SUPPLY_CHAIN=supply),
+                              capture_output=True, text=True)
+
+    def test_verdict_passes_only_on_success_or_a_skip_because_nothing_is_affected(self):
+        for kwargs in ({}, {"any_": "false", "checks": "skipped", "supply": "skipped"}):
+            with self.subTest(**kwargs):
+                proc = self.verdict(**kwargs)
+                self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+                self.assertNotIn("::error", proc.stdout)
+
+    def test_verdict_fails_closed(self):
+        for kwargs in (
+                {"changes": "failure"}, {"changes": "cancelled"}, {"changes": "skipped"},
+                {"changes": "failure", "any_": "false", "checks": "skipped",
+                 "supply": "skipped"},
+                {"checks": "failure"}, {"checks": "cancelled"}, {"checks": "skipped"},
+                {"checks": "skipped", "any_": ""}, {"supply": "failure"},
+                {"supply": "cancelled"}, {"supply": "skipped"},
+                {"any_": "false", "checks": "failure", "supply": "skipped"},
+                {"any_": "false", "checks": "skipped", "supply": "failure"},
+                {"changes": "cancelled", "any_": "false", "checks": "skipped",
+                 "supply": "skipped"}):
+            with self.subTest(**kwargs):
+                proc = self.verdict(**kwargs)
+                self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
+                self.assertIn("::error::", proc.stdout)
 
 
 class BuildAndPublishWorkflowTest(unittest.TestCase):
