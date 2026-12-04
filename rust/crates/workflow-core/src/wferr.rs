@@ -141,7 +141,10 @@ pub fn py_type_name(v: &Value) -> &'static str {
     }
 }
 
-/// An integer token as Python prints it: `-0` is `0`.
+/// An integer token as Python prints it: `-0` is `0`. The state value keeps the
+/// token `-0` (D-008 canonicalises it only when writing), while Python's int is
+/// `0`, so every place that prints, tests or compares a number (`repr`,
+/// truthiness, `==`) goes through here.
 fn py_int_text(n: &serde_json::Number) -> String {
     let t = n.to_string();
     if t == "-0" {
@@ -240,7 +243,7 @@ pub fn os_error_for_path(e: &std::io::Error, path_text: &str) -> Error {
     let errno = e.raw_os_error().unwrap_or(0);
     let class: &'static str = match errno {
         2 => "FileNotFoundError",
-        13 => "PermissionError",
+        1 | 13 => "PermissionError",
         20 => "NotADirectoryError",
         21 => "IsADirectoryError",
         _ => "OSError",

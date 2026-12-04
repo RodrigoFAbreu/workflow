@@ -803,6 +803,50 @@ pub fn hash_object(git: &dyn GitRunner, repo_root: &Path, data: &[u8]) -> Result
     hash_object_stdin(git, repo_root, &["git", "hash-object", "--stdin"], data)
 }
 
+/// `set(value)` of a decoded JSON value, as comparable keys: a dict's keys, a
+/// list's hashable elements (`True` is `1`), a str's characters; anything else raises.
+fn py_set_keys(v: &Value) -> Result<Vec<String>, Error> {
+    let mut out: Vec<String> = Vec::new();
+    let mut add = |k: String| {
+        if !out.contains(&k) {
+            out.push(k);
+        }
+    };
+    match v {
+        Value::Object(m) => m.keys().for_each(|k| add(format!("s:{k}"))),
+        Value::String(s) => s.chars().for_each(|c| add(format!("s:{c}"))),
+        Value::Array(items) => {
+            for item in items {
+                match item {
+                    Value::Array(_) | Value::Object(_) => {
+                        return Err(Error::builtin(
+                            "TypeError",
+                            format!(
+                                "cannot use '{0}' as a set element (unhashable type: '{0}')",
+                                py_type_name(item)
+                            ),
+                        ))
+                    }
+                    Value::Null => add("n".into()),
+                    Value::String(s) => add(format!("s:{s}")),
+                    Value::Bool(b) => add(format!("i:{}", u8::from(*b))),
+                    Value::Number(n) => {
+                        let t = n.to_string();
+                        add(format!("i:{}", if t == "-0" { "0" } else { &t }))
+                    }
+                }
+            }
+        }
+        other => {
+            return Err(Error::builtin(
+                "TypeError",
+                format!("'{}' object is not iterable", py_type_name(other)),
+            ))
+        }
+    }
+    Ok(out)
+}
+
 /// `a.get(k) == b.get(k)`: a missing key reads as `None`.
 fn get_eq(a: Option<&Value>, b: Option<&Value>) -> bool {
     py_eq(a.unwrap_or(&Value::Null), b.unwrap_or(&Value::Null))
@@ -832,11 +876,27 @@ fn scope_outside_equal(head: &Value, working: &Value, scope: &Scope) -> Result<b
             let empty = Value::Object(Map::new());
             let items_head = h.get("work_items").unwrap_or(&empty);
             let items_work = w.get("work_items").unwrap_or(&empty);
+            // `set(items_head) | set(items_work)`, minus `{scope}`: a work_items that is
+            // not a dict still iterates (a list, a str) or raises (a number, null, bool).
+            let mut keys = py_set_keys(items_head)?;
+            for k in py_set_keys(items_work)? {
+                if !keys.contains(&k) {
+                    keys.push(k);
+                }
+            }
+            keys.retain(|k| *k != format!("s:{id}"));
+            if keys.is_empty() {
+                // `all(...)` over nothing.
+                return Ok(true);
+            }
+            // The first `.get(k)` on a non-dict raises, whichever key comes first.
+            for v in [items_head, items_work] {
+                if !matches!(v, Value::Object(_)) {
+                    return Err(attr(v, "get"));
+                }
+            }
             let (Value::Object(ih), Value::Object(iw)) = (items_head, items_work) else {
-                return Err(Error::builtin(
-                    "TypeError",
-                    "work_items of the state is not an object (outside the parity domain)",
-                ));
+                unreachable!("both are objects here")
             };
             let mut keys: Vec<&String> = ih.keys().chain(iw.keys()).collect();
             keys.sort();
@@ -869,21 +929,81 @@ fn scoped_state_from(head: &Value, working: &Value, scope: &Scope) -> Result<Val
     let mut scoped = h.clone();
     match scope {
         Scope::WorkItem(id) => {
+            // `items = scoped.setdefault("work_items", {})`: whatever is there stays.
             let slot = scoped
                 .entry("work_items")
                 .or_insert_with(|| Value::Object(Map::new()));
-            let Value::Object(items) = slot else {
-                return Err(Error::builtin(
+            let ty = |v: &Value| py_type_name(v);
+            let nobj = |v: &Value, what: &str| {
+                Error::builtin(
                     "TypeError",
-                    "work_items of the state is not an object (outside the parity domain)",
-                ));
+                    format!("'{}' object does not support {what}", ty(v)),
+                )
             };
-            match w.get("work_items") {
-                Some(Value::Object(wi)) if wi.contains_key(id) => {
-                    items.insert(id.clone(), wi[id].clone());
+            // `if scope in working.get("work_items", {})`
+            let empty = Value::Object(Map::new());
+            let wi = w.get("work_items").unwrap_or(&empty);
+            let present = match wi {
+                Value::Object(m) => m.contains_key(id),
+                Value::Array(a) => a.iter().any(|e| e.as_str() == Some(id)),
+                Value::String(t) => t.contains(id.as_str()),
+                other => {
+                    return Err(Error::builtin(
+                        "TypeError",
+                        format!(
+                            "argument of type '{}' is not a container or iterable",
+                            ty(other)
+                        ),
+                    ))
                 }
-                _ => {
-                    items.shift_remove(id);
+            };
+            if present {
+                // `items[scope] = deepcopy(working["work_items"][scope])`: right side first.
+                let value = match wi {
+                    Value::Object(m) => m[id.as_str()].clone(),
+                    Value::Array(_) => {
+                        return Err(Error::builtin(
+                            "TypeError",
+                            "list indices must be integers or slices, not str",
+                        ))
+                    }
+                    _ => {
+                        return Err(Error::builtin(
+                            "TypeError",
+                            "string indices must be integers, not 'str'",
+                        ))
+                    }
+                };
+                match slot {
+                    Value::Object(items) => {
+                        items.insert(id.clone(), value);
+                    }
+                    Value::Array(_) => {
+                        return Err(Error::builtin(
+                            "TypeError",
+                            "list indices must be integers or slices, not str",
+                        ))
+                    }
+                    other => return Err(nobj(other, "item assignment")),
+                }
+            } else {
+                // `items.pop(scope, None)`
+                match slot {
+                    Value::Object(items) => {
+                        items.shift_remove(id);
+                    }
+                    Value::Array(_) => {
+                        return Err(Error::builtin(
+                            "TypeError",
+                            "pop expected at most 1 argument, got 2",
+                        ))
+                    }
+                    other => {
+                        return Err(Error::builtin(
+                            "AttributeError",
+                            format!("'{}' object has no attribute 'pop'", ty(other)),
+                        ))
+                    }
                 }
             }
         }

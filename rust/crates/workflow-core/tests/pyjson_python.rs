@@ -133,6 +133,21 @@ fn corpus() -> Vec<String> {
             }
         }
     }
+    // Deeper than the state reader accepts: Python keeps scanning, so a later
+    // syntax error or a truncation is still a JSONDecodeError.
+    out.push(format!("{}x", "[".repeat(200)));
+    out.push("[".repeat(200));
+    out.push(format!("{}1", "[".repeat(200)));
+    out.push(format!("{}1{}", "[".repeat(200), "]".repeat(199)));
+    out.push(format!("{}1{}", "[".repeat(200), "]".repeat(200)));
+    out.push(format!("{}1{}x", "[".repeat(200), "]".repeat(200)));
+    out.push(format!("{}1,]", "[".repeat(150)));
+    out.push(format!("{}\"a\": x", "{\"k\": ".repeat(150)));
+    out.push(format!(
+        "{}\"a\": 1{}",
+        "{\"k\": ".repeat(130),
+        "}".repeat(130)
+    ));
     out.push("1".repeat(4300));
     out.push("1".repeat(4301));
     out.push(format!("[{}, x", "1".repeat(4301)));
@@ -203,4 +218,112 @@ fn loads_matches_json_loads() {
         bad.len(),
         bad.iter().take(8).cloned().collect::<Vec<_>>().join("\n")
     );
+}
+
+const PY_BYTES: &str = r#"
+import json, sys, base64
+out = []
+for b in json.load(sys.stdin):
+    raw = base64.b64decode(b)
+    try:
+        v = json.loads(raw)
+        out.append(["ok", json.dumps(v, ensure_ascii=True)])
+    except json.JSONDecodeError as e:
+        out.append(["JSONDecodeError", str(e)])
+    except UnicodeDecodeError as e:
+        out.append(["UnicodeDecodeError", str(e)])
+    except ValueError as e:
+        out.append(["ValueError", str(e)])
+print(json.dumps(out))
+"#;
+
+/// `json.loads(bytes)`: the encoding detection, one BOM stripped by `utf-8-sig`
+/// (a second one stays in the text), `surrogatepass`, strict UTF-8 errors.
+#[test]
+fn loads_bytes_matches_json_loads() {
+    use workflow_core::pyjson::{loads_bytes, LoadsBytesError};
+    match Command::new("python3")
+        .args(["-c", "import sys; print('%d.%d' % sys.version_info[:2])"])
+        .output()
+    {
+        Ok(v) if String::from_utf8_lossy(&v.stdout).trim() == "3.14" => {}
+        _ => {
+            eprintln!("SKIP: python3 is not 3.14");
+            return;
+        }
+    }
+    let bom: &[u8] = b"\xef\xbb\xbf";
+    let cases: Vec<Vec<u8>> = vec![
+        [bom, b"1"].concat(),
+        [bom, bom, b"1"].concat(),
+        [bom, bom].concat(),
+        bom.to_vec(),
+        [bom, b"{\"a\": [1, 2]}"].concat(),
+        [bom, b"{\"a\": [1, 2,]}"].concat(),
+        [bom, b" \n"].concat(),
+        b"".to_vec(),
+        b" ".to_vec(),
+        b"{}".to_vec(),
+        b"{\"a\": 1".to_vec(),
+        b"\xff{}".to_vec(),
+        b"{\"a\": \"\xc3\"}".to_vec(),
+        b"{\"a\": \"\xe2\x82\"}".to_vec(),
+        b"[\"\xed\xa0\x80\"]".to_vec(),
+        b"[\"\xed\xbf\xbf\"]".to_vec(),
+        b"[\"\xf0\x9f\x98\x80\"]".to_vec(),
+        b"[\"\xc0\x80\"]".to_vec(),
+        b"[\"\xf4\x90\x80\x80\"]".to_vec(),
+    ];
+    let enc: Vec<String> = cases.iter().map(|c| b64(c)).collect();
+    let mut child = Command::new("python3")
+        .args(["-c", PY_BYTES])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .unwrap();
+    child
+        .stdin
+        .take()
+        .unwrap()
+        .write_all(&serde_json::to_vec(&enc).unwrap())
+        .unwrap();
+    let out = child.wait_with_output().unwrap();
+    assert!(out.status.success());
+    let want: Vec<Vec<String>> = serde_json::from_slice(&out.stdout).unwrap();
+    let mut bad = Vec::new();
+    for (raw, w) in cases.iter().zip(&want) {
+        let got = loads_bytes(raw);
+        let ok = match (&got, w[0].as_str()) {
+            (Ok(_), "ok") => true,
+            // Python accepts an encoded surrogate; the reader refuses it (DIV-LONE-SURROGATE).
+            (Err(LoadsBytesError::Loads(LoadsError::OutOfDomain(_))), "ok") => true,
+            (Err(LoadsBytesError::Loads(e)), class) => {
+                e.class_name() == class && e.message() == w[1]
+            }
+            (Err(LoadsBytesError::Unicode(e)), "UnicodeDecodeError") => e.to_string() == w[1],
+            _ => false,
+        };
+        if !ok {
+            bad.push(format!("{raw:?}\n  rust {got:?}\n  py   {w:?}"));
+        }
+    }
+    assert!(bad.is_empty(), "{}", bad.join("\n"));
+}
+
+fn b64(b: &[u8]) -> String {
+    const T: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = String::new();
+    for ch in b.chunks(3) {
+        let n = (u32::from(ch[0]) << 16)
+            | (u32::from(*ch.get(1).unwrap_or(&0)) << 8)
+            | u32::from(*ch.get(2).unwrap_or(&0));
+        for i in 0..4 {
+            if i <= ch.len() {
+                out.push(T[((n >> (18 - 6 * i)) & 63) as usize] as char);
+            } else {
+                out.push('=');
+            }
+        }
+    }
+    out
 }

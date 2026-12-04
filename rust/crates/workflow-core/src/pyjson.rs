@@ -50,7 +50,13 @@ impl std::fmt::Display for LoadsError {
 
 /// `json.loads(text)` for a `str`.
 pub fn loads(text: &str) -> Result<Value, LoadsError> {
-    Scanner::new(text).validate()?;
+    loads_checked(text, true)
+}
+
+/// `check_bom` is the `str` entry's own refusal of a leading U+FEFF; the bytes
+/// entry decodes first and has no such check (`json.loads` only tests it for `str`).
+fn loads_checked(text: &str, check_bom: bool) -> Result<Value, LoadsError> {
+    Scanner::new(text, check_bom).validate()?;
     parse_state(text.as_bytes()).map_err(|e| match e {
         JsonError::IntegerTooLarge(_) => LoadsError::Value(e.to_string()),
         other => LoadsError::OutOfDomain(other.to_string()),
@@ -66,9 +72,23 @@ pub fn loads_bytes(bytes: &[u8]) -> Result<Value, LoadsBytesError> {
             "JSON text detected as {name} by json.detect_encoding, outside the parity domain (D-007)"
         ))));
     }
+    // `utf-8-sig` strips ONE byte-order mark; a second one stays in the text.
     let body = bytes.strip_prefix(b"\xef\xbb\xbf").unwrap_or(bytes);
-    let text = crate::pyfmt::decode_utf8_strict(body).map_err(LoadsBytesError::Unicode)?;
-    loads(&text).map_err(LoadsBytesError::Loads)
+    let text = match crate::pyfmt::decode_utf8_strict(body) {
+        Ok(t) => t,
+        Err(e) => {
+            // Python decodes with `surrogatepass`: an encoded surrogate (ED A0..BF xx)
+            // is accepted there (DIV-LONE-SURROGATE); everything else is an error.
+            let at = e.start;
+            if body.get(at) == Some(&0xed) && matches!(body.get(at + 1), Some(0xa0..=0xbf)) {
+                return Err(LoadsBytesError::Loads(LoadsError::OutOfDomain(
+                    "an encoded UTF-16 surrogate in JSON bytes (Python decodes it with surrogatepass), outside the parity domain (D-006, DIV-LONE-SURROGATE)".into(),
+                )));
+            }
+            return Err(LoadsBytesError::Unicode(e));
+        }
+    };
+    loads_checked(&text, false).map_err(LoadsBytesError::Loads)
 }
 
 /// `json.detect_encoding(b)` for the encodings other than UTF-8 / UTF-8-with-BOM.
@@ -114,21 +134,28 @@ pub enum LoadsBytesError {
 struct Scanner<'a> {
     text: &'a str,
     b: &'a [u8],
+    check_bom: bool,
 }
 
 /// The failure of one scan step: a decoder error at a byte offset, or a `ValueError`.
 enum Fail {
     At(&'static str, usize),
     Value(String),
+    /// Deeper than [`MAX_SCAN_DEPTH`]: outside the domain.
+    Depth,
 }
+
+/// How deep the scanner recurses before giving up (Python's own limit is about 1000).
+const MAX_SCAN_DEPTH: usize = 2000;
 
 const WS: [u8; 4] = *b" \t\n\r";
 
 impl<'a> Scanner<'a> {
-    fn new(text: &'a str) -> Self {
+    fn new(text: &'a str, check_bom: bool) -> Self {
         Scanner {
             text,
             b: text.as_bytes(),
+            check_bom,
         }
     }
 
@@ -136,6 +163,9 @@ impl<'a> Scanner<'a> {
         match self.run() {
             Ok(()) => Ok(()),
             Err(Fail::Value(m)) => Err(LoadsError::Value(m)),
+            Err(Fail::Depth) => Err(LoadsError::OutOfDomain(
+                JsonError::NestingTooDeep.to_string(),
+            )),
             Err(Fail::At(msg, pos)) => Err(LoadsError::Decode(self.format(msg, pos))),
         }
     }
@@ -160,7 +190,7 @@ impl<'a> Scanner<'a> {
     }
 
     fn run(&self) -> Result<(), Fail> {
-        if self.text.starts_with('\u{feff}') {
+        if self.check_bom && self.text.starts_with('\u{feff}') {
             return Err(Fail::At("Unexpected UTF-8 BOM (decode using utf-8-sig)", 0));
         }
         let start = self.skip_ws(0);
@@ -363,11 +393,15 @@ impl<'a> Scanner<'a> {
         }
     }
 
-    /// The state reader's own limit (127) is below Python's; deeper texts are
-    /// out of the domain, and refusing early keeps this recursion bounded.
+    /// Python scans on past any depth its recursion limit allows (about 1000),
+    /// so a syntax error after a deep prefix is still a `JSONDecodeError`. The
+    /// scan therefore keeps going; a text that is deeper than the state
+    /// reader's limit (127) and otherwise valid is refused afterwards by
+    /// `parse_state` (`OutOfDomain`). Only this bound keeps the recursion
+    /// itself from overflowing the stack.
     fn too_deep(&self, depth: usize) -> Result<(), Fail> {
-        if depth > crate::json::MAX_NESTING + 1 {
-            return Err(Fail::Value(JsonError::NestingTooDeep.to_string()));
+        if depth > MAX_SCAN_DEPTH {
+            return Err(Fail::Depth);
         }
         Ok(())
     }
