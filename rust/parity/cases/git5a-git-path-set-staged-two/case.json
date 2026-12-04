@@ -1,0 +1,42 @@
+{
+  "id": "git5a-git-path-set-staged-two",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_git_path_set",
+    "rust_op": "git.git_path_set",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "git",
+      "diff",
+      "--name-only",
+      "-z",
+      "--cached",
+      "HEAD"
+    ],
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a.txt": "1\n",
+          "b.txt": "2\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "staged": {
+      "a.txt": "x\n",
+      "n.txt": "new\n"
+    }
+  }
+}

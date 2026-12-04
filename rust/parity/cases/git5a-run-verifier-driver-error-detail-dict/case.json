@@ -1,0 +1,19 @@
+{
+  "id": "git5a-run-verifier-driver-error-detail-dict",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_run_verifier_driver",
+    "rust_op": "git.run_verifier_driver",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "import json\nprint(json.dumps({'status': 'ERROR', 'detail': {'a': [1, None, True]}}))\n"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

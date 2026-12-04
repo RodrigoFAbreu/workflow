@@ -1,0 +1,35 @@
+{
+  "id": "git5a-git-ls-tree-blobs-scratch-subdirectory",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_git_ls_tree_blobs",
+    "rust_op": "git.git_ls_tree_blobs",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "sub",
+    "HEAD"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "scripts/a.py": "1",
+          "scripts/sub/b.py": "2",
+          "top.txt": "4",
+          "sp ace/f g": "5",
+          "caf\u00e9/\u65e5.txt": "6",
+          "t\tab/f": "7"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

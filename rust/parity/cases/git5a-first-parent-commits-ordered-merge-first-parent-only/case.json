@@ -1,0 +1,58 @@
+{
+  "id": "git5a-first-parent-commits-ordered-merge-first-parent-only",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_first_parent_commits_ordered",
+    "rust_op": "git.first_parent_commits_ordered",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "base",
+        "files": {
+          "a": "0"
+        },
+        "message": "base\n"
+      },
+      {
+        "id": "side",
+        "files": {
+          "s": "1"
+        },
+        "message": "side\n",
+        "branch": "side"
+      },
+      {
+        "id": "m2",
+        "files": {
+          "m": "2"
+        },
+        "message": "m2\n",
+        "branch": "main"
+      },
+      {
+        "id": "merge",
+        "files": {
+          "x": "x"
+        },
+        "message": "merge\n",
+        "branch": "main",
+        "parents": [
+          "side"
+        ]
+      }
+    ],
+    "checkout": "main"
+  }
+}

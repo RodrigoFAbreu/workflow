@@ -1,0 +1,69 @@
+{
+  "id": "git5a-origination-reference-commits-path-never-touched",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_origination_reference_commits",
+    "rust_op": "git.origination_reference_commits",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "never.txt"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "1\n"
+        },
+        "message": "c1\n"
+      },
+      {
+        "id": "c2",
+        "files": {
+          "b": "2"
+        },
+        "message": "c2\n"
+      },
+      {
+        "id": "c3",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "2\n"
+        },
+        "message": "c3\n"
+      },
+      {
+        "id": "s1",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "side\n"
+        },
+        "message": "s1\n",
+        "branch": "side"
+      },
+      {
+        "id": "c4",
+        "files": {
+          "d": "4"
+        },
+        "message": "c4\n",
+        "branch": "main"
+      }
+    ],
+    "checkout": "main"
+  }
+}

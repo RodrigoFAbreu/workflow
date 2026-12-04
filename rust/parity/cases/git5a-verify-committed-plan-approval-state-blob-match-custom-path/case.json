@@ -1,0 +1,35 @@
+{
+  "id": "git5a-verify-committed-plan-approval-state-blob-match-custom-path",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_verify_committed_plan_approval_state_blob",
+    "rust_op": "git.verify_committed_plan_approval_state_blob",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c0}}",
+    "427f62fb740d3d6cc1bfc65cf4a1ec7605bf562287fea00eaa7ae607108f7ee3"
+  ],
+  "kwargs": {
+    "state_path": "alt/s.json"
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "state one\n",
+          "alt/s.json": "alt\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

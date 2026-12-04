@@ -1,0 +1,40 @@
+{
+  "id": "git5a-assert-staged-path-set-within-unexpected-several-sorted",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_assert_staged_path_set_within",
+    "rust_op": "git.assert_staged_path_set_within",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [
+      "z",
+      "a"
+    ]
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1",
+          "b": "2",
+          "d/e": "3"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "staged": {
+      "d/e": "x",
+      "b": "y",
+      "a": "q"
+    }
+  }
+}

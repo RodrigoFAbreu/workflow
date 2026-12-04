@@ -1,0 +1,20 @@
+{
+  "id": "git5a-work-item-field-diff-missing-directory",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_work_item_field_diff",
+    "rust_op": "git.work_item_field_diff",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "no-such-dir",
+    "HEAD",
+    "w1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

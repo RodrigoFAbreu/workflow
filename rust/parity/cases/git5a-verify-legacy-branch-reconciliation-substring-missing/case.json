@@ -1,0 +1,42 @@
+{
+  "id": "git5a-verify-legacy-branch-reconciliation-substring-missing",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_verify_legacy_branch_reconciliation",
+    "rust_op": "git.verify_legacy_branch_reconciliation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "reviewed_content_commit": "{{sha:rev}}",
+    "required_active_milestone_substring": "not there"
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "rev",
+        "files": {
+          "docs/ACTIVE_MILESTONE.md": "old narrative\n"
+        },
+        "message": "rev\n"
+      },
+      {
+        "id": "later",
+        "files": {
+          "docs/ACTIVE_MILESTONE.md": "Integrated and accepted: legacy-1\n"
+        },
+        "message": "later\n"
+      }
+    ],
+    "checkout": "main"
+  }
+}

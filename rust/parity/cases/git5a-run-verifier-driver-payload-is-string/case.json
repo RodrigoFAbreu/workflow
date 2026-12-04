@@ -1,0 +1,19 @@
+{
+  "id": "git5a-run-verifier-driver-payload-is-string",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_run_verifier_driver",
+    "rust_op": "git.run_verifier_driver",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "print('\"x\"')\n"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

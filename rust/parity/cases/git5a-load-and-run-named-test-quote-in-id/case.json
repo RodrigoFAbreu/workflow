@@ -1,0 +1,35 @@
+{
+  "id": "git5a-load-and-run-named-test-quote-in-id",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_load_and_run_named_test",
+    "rust_op": "git.load_and_run_named_test",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "te'st.\"x"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "scripts/test_ok.py": "import os, sys, unittest\n\nclass OkTest(unittest.TestCase):\n    def test_pass(self):\n        self.assertTrue(True)\n    def test_pass_two(self):\n        self.assertEqual(1, 1)\n    def test_fail(self):\n        self.assertEqual(1, 2)\n    def test_error(self):\n        raise RuntimeError(\"boom\")\n    def test_skip(self):\n        self.skipTest(\"later\")\n    def test_noise(self):\n        print(\"noise on stdout\")\n        sys.stderr.write(\"noise on stderr\\n\")\n    def test_exit_list(self):\n        print(\"[1, 2]\"); sys.stdout.flush(); os._exit(0)\n    def test_exit_scalar(self):\n        print(\"5\"); sys.stdout.flush(); os._exit(0)\n    def test_exit_garbage(self):\n        print(\"garbage\"); sys.stdout.flush(); os._exit(0)\n    def test_exit_silent(self):\n        sys.stderr.write(\"boom\\n\"); sys.stderr.flush(); os._exit(3)\n    def test_exit_truthy_detail(self):\n        print('{\"ok\": 1, \"detail\": [1, 2]}'); sys.stdout.flush(); os._exit(0)\n    def test_exit_falsy_no_detail(self):\n        print('{\"ok\": 0}'); sys.stdout.flush(); os._exit(0)\n    def test_exit_unicode(self):\n        sys.stdout.buffer.write(\"\\u00e9\\u65e5\\n\".encode() + b'{\"ok\": true, \"detail\": \"caf\\\\u00e9\"}\\n'); sys.stdout.flush(); os._exit(0)\n    def test_exit_nonutf8(self):\n        sys.stdout.buffer.write(b\"\\xff\\xfe\\n\"); sys.stdout.flush(); os._exit(0)\n    def test_exit_blank_lines(self):\n        print('{\"ok\": true, \"detail\": \"x\"}'); print(\"\"); print(\"   \"); sys.stdout.flush(); os._exit(0)\n\nclass AllPass(unittest.TestCase):\n    def test_a(self): pass\n    def test_b(self): pass\n\nclass Helper(unittest.TestCase):\n    def test_import(self):\n        import helper_mod\n        self.assertEqual(helper_mod.VALUE, 7)\n\ndef test_function_not_a_case():\n    pass\n",
+          "scripts/test_empty.py": "X = 1\n",
+          "scripts/test_syntax.py": "def (:\n",
+          "scripts/helper_mod.py": "VALUE = 7\n",
+          "scripts/test_importerr.py": "import module_that_does_not_exist\n",
+          "scripts/test_raises_at_import.py": "raise ValueError('at import')\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

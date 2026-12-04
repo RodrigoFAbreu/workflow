@@ -1,0 +1,43 @@
+{
+  "id": "git5a-registered-worktrees-feature-branch",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_registered_worktrees",
+    "rust_op": "git.registered_worktrees",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "b": "1"
+        },
+        "message": "c1\n",
+        "branch": "feat/x"
+      }
+    ],
+    "checkout": "feat/x"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "git5a-bundle-generation-record-chain-tip-missing-directory",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_bundle_generation_record_chain_tip",
+    "rust_op": "git.bundle_generation_record_chain_tip",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "no-such-dir",
+    "x",
+    "v",
+    [
+      "y"
+    ]
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

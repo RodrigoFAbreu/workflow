@@ -1,0 +1,34 @@
+{
+  "id": "git5a-assert-index-clean-apart-from-state-untracked-ignored",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_assert_index_clean_apart_from_state",
+    "rust_op": "git.assert_index_clean_apart_from_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{}",
+          "a": "1",
+          "b": "2"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "untracked": {
+      "u": "1"
+    }
+  }
+}

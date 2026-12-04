@@ -1,0 +1,20 @@
+{
+  "id": "git5a-git-show-json-at-commit-missing-directory",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_git_show_json_at_commit",
+    "rust_op": "git.git_show_json_at_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "no-such-dir",
+    "HEAD",
+    "x.json"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

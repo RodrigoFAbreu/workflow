@@ -1,0 +1,59 @@
+{
+  "id": "git5a-origination-reference-commits-merge-both-sides",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_origination_reference_commits",
+    "rust_op": "git.origination_reference_commits",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "docs/ai-workflow/WORKFLOW_STATE.json"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "base",
+        "files": {
+          "a": "1"
+        },
+        "message": "base\n"
+      },
+      {
+        "id": "side",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "side\n"
+        },
+        "message": "side\n",
+        "branch": "side"
+      },
+      {
+        "id": "m1",
+        "files": {
+          "m": "1"
+        },
+        "message": "m1\n",
+        "branch": "main"
+      },
+      {
+        "id": "merge",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "merged\n"
+        },
+        "message": "merge\n",
+        "branch": "main",
+        "parents": [
+          "side"
+        ]
+      }
+    ],
+    "checkout": "main"
+  }
+}

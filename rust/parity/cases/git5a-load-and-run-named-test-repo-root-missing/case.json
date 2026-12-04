@@ -1,0 +1,24 @@
+{
+  "id": "git5a-load-and-run-named-test-repo-root-missing",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_load_and_run_named_test",
+    "rust_op": "git.load_and_run_named_test",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "no-such-dir",
+    "x.y"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ]
+}

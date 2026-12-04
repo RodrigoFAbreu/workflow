@@ -1,0 +1,38 @@
+{
+  "id": "git5a-forbidden-state-mutation-state-absent-both",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_forbidden_state_mutation",
+    "rust_op": "git.forbidden_state_mutation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c1}}",
+    "w1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "a": "2"
+        },
+        "message": "c1\n"
+      }
+    ]
+  }
+}

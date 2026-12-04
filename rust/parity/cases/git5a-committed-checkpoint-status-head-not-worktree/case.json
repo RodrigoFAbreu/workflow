@@ -1,0 +1,34 @@
+{
+  "id": "git5a-committed-checkpoint-status-head-not-worktree",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_committed_checkpoint_status",
+    "rust_op": "git.committed_checkpoint_status",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "cp1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"w1\": {\n      \"state_revision\": 1,\n      \"checkpoints\": {\n        \"cp1\": {\n          \"status\": \"COMPLETE\"\n        },\n        \"cp2\": {\n          \"status\": \"IN_PROGRESS\"\n        }\n      }\n    }\n  }\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "unstaged": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"w1\": {\n      \"state_revision\": 1,\n      \"checkpoints\": {\n        \"cp1\": {\n          \"status\": \"IN_PROGRESS\"\n        }\n      }\n    }\n  }\n}\n"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "git5a-git-ls-tree-blobs-executable-looking-names",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_git_ls_tree_blobs",
+    "rust_op": "git.git_ls_tree_blobs",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "HEAD"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "run.sh": "#!/bin/sh\n",
+          "dir/.hidden": "h"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

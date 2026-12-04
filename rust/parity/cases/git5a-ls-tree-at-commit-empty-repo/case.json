@@ -1,0 +1,23 @@
+{
+  "id": "git5a-ls-tree-at-commit-empty-repo",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_ls_tree_at_commit",
+    "rust_op": "git.ls_tree_at_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "HEAD",
+    "a"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": []
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "git5a-assert-staged-path-set-within-missing-directory",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_assert_staged_path_set_within",
+    "rust_op": "git.assert_staged_path_set_within",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "no-such-dir",
+    [
+      "a"
+    ]
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,29 @@
+{
+  "id": "git5a-git-path-set-no-head",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_git_path_set",
+    "rust_op": "git.git_path_set",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "git",
+      "diff",
+      "--name-only",
+      "-z",
+      "--cached",
+      "HEAD"
+    ],
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": []
+  }
+}

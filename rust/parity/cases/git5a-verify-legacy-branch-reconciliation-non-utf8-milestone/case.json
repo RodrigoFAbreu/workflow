@@ -1,0 +1,35 @@
+{
+  "id": "git5a-verify-legacy-branch-reconciliation-non-utf8-milestone",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_verify_legacy_branch_reconciliation",
+    "rust_op": "git.verify_legacy_branch_reconciliation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "reviewed_content_commit": "{{sha:rev}}",
+    "required_active_milestone_substring": "x"
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "rev",
+        "files": {
+          "docs/ACTIVE_MILESTONE.md": {
+            "base64": "//4="
+          }
+        },
+        "message": "rev\n"
+      }
+    ]
+  }
+}

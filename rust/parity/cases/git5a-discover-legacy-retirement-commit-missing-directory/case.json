@@ -1,0 +1,19 @@
+{
+  "id": "git5a-discover-legacy-retirement-commit-missing-directory",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_discover_legacy_retirement_commit",
+    "rust_op": "git.discover_legacy_retirement_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "no-such-dir",
+    "w1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

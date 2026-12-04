@@ -1,0 +1,19 @@
+{
+  "id": "git5a-run-verifier-driver-exit-nonzero-with-valid-json",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_run_verifier_driver",
+    "rust_op": "git.run_verifier_driver",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "import json, sys\nprint(json.dumps({'status': 'OK'}))\nsys.exit(9)\n"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

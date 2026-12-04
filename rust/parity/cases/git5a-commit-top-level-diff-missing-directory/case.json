@@ -1,0 +1,19 @@
+{
+  "id": "git5a-commit-top-level-diff-missing-directory",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_commit_top_level_diff",
+    "rust_op": "git.commit_top_level_diff",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "no-such-dir",
+    "HEAD"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

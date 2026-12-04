@@ -1,0 +1,35 @@
+{
+  "id": "git5a-materialize-plan-approval-state-writes-committed-bytes",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_materialize_plan_approval_state",
+    "rust_op": "git.materialize_plan_approval_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c0}}",
+    "e092183dcd59e540b1c42cf799acb6d3124bca4fe1793e58aff72bfb088f6ae9"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "state one\n",
+          "alt/s.json": "alt\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "unstaged": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "dirty\n"
+    }
+  }
+}
