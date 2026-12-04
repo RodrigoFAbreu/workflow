@@ -81,7 +81,7 @@ A failed publish unlinks its temp file (a failed write in `_stage_claim_payload`
 - `schema_version != 1` accepts `true` (`True == 1`).
 - `shutil.rmtree(ignore_errors=True)` leaves a symlink and a regular file alone but removes a symlink inside the tree without following it, and keeps going after an unremovable entry.
 - `validate_worktree_identity` calls `set(entry)`: a list entry `["path", "sha256"]` passes, a string entry reports `unexpected keys: 'path'`, an int entry is `TypeError: 'int' object is not iterable`, a nested list is `TypeError: cannot use 'list' as a set element (unhashable type: 'list')` (3.14 wording).
-- The set `set(prev_work_items) | set(new_work_items)` in the pin check iterates in hash order (`PYTHONHASHSEED`); Rust visits the pre-state's ids first, then the new ones. Only which of two simultaneous violations is reported first can differ.
+- The set `set(prev_work_items) | set(new_work_items)` in the pin check iterates in hash order, which changes with `PYTHONHASHSEED` in every process: **Python is itself nondeterministic, Rust uses pre-state order** (pre-state ids first, then new ones). It only shows when two work items break the rule in one write. Register entry `DIV-PIN-LEDGER-ORDER` (D-007); no case, since none can be recorded.
 
 ## Differences (none outside D-007)
 

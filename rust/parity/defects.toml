@@ -59,3 +59,10 @@ kind = "divergence"
 description = "In the plain str() form of a message (a CorruptJsonError prefix, `{path}: ...`), a non-UTF-8 byte of a path shows in Rust as the literal text \\udcXX because a Rust String cannot hold a lone surrogate; Python holds the code point. repr is exact. Outside the parity domain under D-007: a repository at a non-UTF-8 path is an environment property no Workflow command produces. No case pins it: a case argument cannot carry the byte (the harness JSON has no raw bytes and the Rust shim refuses a lone-surrogate escape, D-006); it is covered by the unit test non_utf8_path_bytes_show_as_surrogateescape."
 link = ""
 cases = []
+
+[[defect]]
+id = "DIV-PIN-LEDGER-ORDER"
+kind = "divergence"
+description = "state_transaction's pin-ledger check iterates set(prev) | set(new) of work item ids, whose order depends on the string hash seed (PYTHONHASHSEED, different in every Python process); when two work items break the rule in one write, Python itself reports a different first refusal from run to run. Rust visits the pre-state's ids first, then the new ones. Python's own output is not reproducible, so this is outside the parity domain (D-007). No case is needed: none could be recorded deterministically."
+link = ""
+cases = []
