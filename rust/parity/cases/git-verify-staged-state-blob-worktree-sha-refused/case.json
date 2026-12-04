@@ -1,0 +1,34 @@
+{
+  "id": "git-verify-staged-state-blob-worktree-sha-refused",
+  "kind": "function",
+  "description": "the unstaged sha is not the staged one",
+  "function": {
+    "python": "workflow_state.verify_staged_plan_approval_state_blob",
+    "rust_op": "git.verify_staged_plan_approval_state_blob",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "04d645983333da9af808f0b3278fb9c7e6b308fe1120409fe7080af2f061fdc6"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"top\": \"a\",\n  \"work_items\": {\n    \"wi1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {\n        \"cp1\": {\n          \"status\": \"NEEDS_REVALIDATION\"\n        }\n      }\n    }\n  }\n}\n",
+          "a.txt": "a\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "unstaged": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "worktree\n"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "git-read-bytes-at-source-worktree-not-dir",
+  "kind": "cli",
+  "description": "NotADirectoryError",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "\"$0\" -c \"$1\"; echo; true",
+      "{PYTHON}",
+      "import sys, json, base64, pathlib, subprocess\nsys.path.insert(0, \"{WF}/scripts\")\nimport importlib\nd = json.load(sys.stdin)\ndef conv(x):\n    if isinstance(x, dict) and set(x) == {\"b64\"}: return base64.b64decode(x[\"b64\"])\n    if isinstance(x, dict) and set(x) == {\"path\"}: return pathlib.Path(x[\"path\"])\n    return x\ndef frame(tag, payload):\n    sys.stdout.buffer.write(b\"#\" + tag.encode() + b\"\\n\" + payload); sys.stdout.buffer.flush()\nmod, name = d[\"py\"].split(\".\")\nfunc = getattr(importlib.import_module(mod), name)\ntry:\n    r = func(*[conv(x) for x in d.get(\"args\", [])], **{k: conv(v) for k, v in d.get(\"kwargs\", {}).items()})\n    if isinstance(r, subprocess.CompletedProcess):\n        r = {\"returncode\": r.returncode, \"stdout\": r.stdout.decode(\"utf-8\", \"replace\"), \"stderr\": r.stderr.decode(\"utf-8\", \"replace\")}\n    if isinstance(r, (bytes, bytearray)): frame(\"bytes\", bytes(r))\n    elif isinstance(r, str): frame(\"str\", r.encode())\n    else: frame(\"json\", json.dumps(r, sort_keys=True, ensure_ascii=False, separators=(\",\", \":\")).encode())\nexcept Exception as exc:\n    frame(\"exception\", (\"%s: %s\" % (type(exc).__name__, exc)).encode(\"utf-8\", \"replace\"))"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "\"$0\"; echo; true",
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"py\": \"workflow_fingerprint._read_bytes_at_source\", \"op\": \"git.read_bytes_at_source\", \"args\": [{\"path\": \".\"}, \"a.txt/x\", null]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a.txt": "one\n",
+          "sub/b.txt": "bee\n",
+          "bin.dat": {
+            "base64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w=="
+          },
+          "docs/p.md": "# Plan (Revision 3)\n"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "a.txt": "two\n",
+          "sub/c.txt": "see\n"
+        },
+        "message": "c1\n",
+        "tag": "v1"
+      },
+      {
+        "id": "c2",
+        "files": {
+          "d.txt": "dee\n"
+        },
+        "message": "c2\n",
+        "branch": "feat"
+      },
+      {
+        "id": "c3",
+        "files": {
+          "e.txt": "eee\n"
+        },
+        "message": "c3\n",
+        "branch": "main"
+      }
+    ],
+    "checkout": "main",
+    "unstaged": {
+      "a.txt": "worktree edit\n"
+    },
+    "untracked": {
+      "u.txt": "untracked\n"
+    }
+  }
+}

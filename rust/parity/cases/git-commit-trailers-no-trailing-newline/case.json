@@ -1,0 +1,37 @@
+{
+  "id": "git-commit-trailers-no-trailing-newline",
+  "kind": "function",
+  "description": "message without a final newline",
+  "function": {
+    "python": "workflow_state._commit_trailers",
+    "rust_op": "git.commit_trailers",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "HEAD"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "files": {
+          "a.txt": "one\n"
+        },
+        "message": "base\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "a.txt": "two\n"
+        },
+        "message": "s\n\nWorkflow-Work-Item: wi1"
+      }
+    ]
+  }
+}

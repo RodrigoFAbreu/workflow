@@ -1,0 +1,47 @@
+{
+  "id": "git-assert-no-commit-past-start-baseline-none-no-state",
+  "kind": "function",
+  "description": "no state anywhere: absent entry equals the None baseline",
+  "function": {
+    "python": "workflow_state._assert_no_commit_past_start",
+    "rust_op": "git.assert_no_commit_past_start",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi1",
+    "cp1",
+    "{{sha:start}}",
+    null
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "files": {
+          "a": "1\n"
+        },
+        "message": "base\n"
+      },
+      {
+        "id": "start",
+        "files": {
+          "s": "1\n"
+        },
+        "message": "start\n"
+      },
+      {
+        "id": "o",
+        "files": {
+          "x": "1\n"
+        },
+        "message": "o\n"
+      }
+    ]
+  }
+}

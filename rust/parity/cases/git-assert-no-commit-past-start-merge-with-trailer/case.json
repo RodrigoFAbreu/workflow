@@ -1,0 +1,66 @@
+{
+  "id": "git-assert-no-commit-past-start-merge-with-trailer",
+  "kind": "function",
+  "description": "a merge whose side commit carries the trailer",
+  "function": {
+    "python": "workflow_state._assert_no_commit_past_start",
+    "rust_op": "git.assert_no_commit_past_start",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi1",
+    "cp1",
+    "{{sha:start}}",
+    {
+      "status": "NEEDS_REVALIDATION"
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {\n        \"cp1\": {\n          \"status\": \"NEEDS_REVALIDATION\"\n        }\n      }\n    }\n  }\n}\n"
+        },
+        "message": "base\n"
+      },
+      {
+        "id": "start",
+        "files": {
+          "s": "1\n"
+        },
+        "message": "start\n"
+      },
+      {
+        "id": "side",
+        "files": {
+          "b": "1\n"
+        },
+        "message": "work\n\nWorkflow-Work-Item: wi1\nWorkflow-Checkpoint: cp1\n",
+        "branch": "side"
+      },
+      {
+        "id": "m2",
+        "files": {
+          "c": "1\n"
+        },
+        "message": "m2\n",
+        "branch": "main"
+      },
+      {
+        "id": "merge",
+        "files": {},
+        "message": "Merge side\n",
+        "parents": [
+          "side"
+        ]
+      }
+    ]
+  }
+}

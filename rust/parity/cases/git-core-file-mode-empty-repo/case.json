@@ -1,0 +1,21 @@
+{
+  "id": "git-core-file-mode-empty-repo",
+  "kind": "function",
+  "description": "an empty repository",
+  "function": {
+    "python": "workflow_fingerprint._core_file_mode_enabled",
+    "rust_op": "git.core_file_mode_enabled",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": []
+  }
+}

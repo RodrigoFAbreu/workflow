@@ -1,0 +1,35 @@
+{
+  "id": "git-checkpoint-entry-head",
+  "kind": "function",
+  "description": "HEAD spelling",
+  "function": {
+    "python": "workflow_state._checkpoint_entry_at",
+    "rust_op": "git.checkpoint_entry_at",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "HEAD",
+    "wi1",
+    "cp1"
+  ],
+  "kwargs": {
+    "required": true
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "a",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {\n        \"cp1\": {\n          \"status\": \"IN_PROGRESS\"\n        }\n      }\n    }\n  }\n}\n"
+        },
+        "message": "a\n"
+      }
+    ]
+  }
+}

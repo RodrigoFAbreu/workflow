@@ -1,0 +1,32 @@
+{
+  "id": "git-verify-staged-blob-mismatch",
+  "kind": "function",
+  "description": "StagedBlobMismatchError text",
+  "function": {
+    "python": "workflow_state.verify_staged_blob_sha256",
+    "rust_op": "git.verify_staged_blob_sha256",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "notes.md",
+    "7e4fa2eb8c7ac089739d5defc4489fad68a100d92082ca35c6b40a4524821f87"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "notes.md": "committed\n",
+          "0:notes.md": "colon file\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

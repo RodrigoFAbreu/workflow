@@ -1,0 +1,54 @@
+{
+  "id": "git-commit-trailers-merge-commit",
+  "kind": "function",
+  "description": "a merge commit",
+  "function": {
+    "python": "workflow_state._commit_trailers",
+    "rust_op": "git.commit_trailers",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:merge}}"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "files": {
+          "a.txt": "1\n"
+        },
+        "message": "base\n"
+      },
+      {
+        "id": "side",
+        "files": {
+          "b.txt": "1\n"
+        },
+        "message": "side\n\nWorkflow-Work-Item: side\n",
+        "branch": "side"
+      },
+      {
+        "id": "main2",
+        "files": {
+          "c.txt": "1\n"
+        },
+        "message": "main2\n",
+        "branch": "main"
+      },
+      {
+        "id": "merge",
+        "files": {},
+        "message": "Merge side\n\nWorkflow-Work-Item: merged\nWorkflow-Checkpoint: cpm\n",
+        "parents": [
+          "side"
+        ]
+      }
+    ]
+  }
+}

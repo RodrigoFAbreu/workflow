@@ -1,0 +1,35 @@
+{
+  "id": "git-checkpoint-status-non-utf8-blob",
+  "kind": "function",
+  "description": "a blob that is not UTF-8: UnicodeDecodeError from text mode",
+  "function": {
+    "python": "workflow_state._checkpoint_status_at_commit",
+    "rust_op": "git.checkpoint_status_at_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c1}}",
+    "wi1",
+    "cp1",
+    "bad.json"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c1",
+        "files": {
+          "bad.json": {
+            "base64": "//57fQo="
+          }
+        },
+        "message": "c1\n"
+      }
+    ]
+  }
+}

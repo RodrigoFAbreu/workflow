@@ -1,0 +1,30 @@
+{
+  "id": "git-absent-pr-head-no-evidence",
+  "kind": "function",
+  "description": "no gate_evidence",
+  "function": {
+    "python": "workflow_state._absent_stored_pr_head",
+    "rust_op": "git.absent_stored_pr_head",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {}
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}
