@@ -1,0 +1,34 @@
+{
+  "id": "state-serialize-key-order",
+  "kind": "function",
+  "description": "insertion order kept (no sort_keys); nested list/dict/null/bool",
+  "function": {
+    "python": "workflow_state._serialize_state",
+    "rust_op": "state.serialize",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "z": 1,
+      "a": {
+        "y": [
+          3,
+          2,
+          1
+        ],
+        "b": null
+      },
+      "m": [
+        {
+          "k": true,
+          "j": false
+        }
+      ]
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,27 @@
+{
+  "id": "state-serialize-escapes",
+  "kind": "function",
+  "description": "quote, backslash, control chars, floats and big ints",
+  "function": {
+    "python": "workflow_state._serialize_state",
+    "rust_op": "state.serialize",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "q": "say \"hi\"\\ \n\t\u0001\u007f",
+      "num": [
+        0,
+        -1,
+        1.5,
+        1e+21,
+        10000000000000000000000
+      ]
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
