@@ -3,7 +3,7 @@
 
 Imports the real `workflow_state`, builds every custom-method exception class
 with sample arguments and records `str(exc)` and the structured attributes,
-plus the real ancestry (`__mro__`) of every workflow exception class. Output
+plus the real ancestry (`__mro__`, up to BaseException) of every exception class in the table. Output
 is JSON on stdout; the committed copy is
 rust/crates/workflow-core/tests/exception_vectors.json and a Rust test
 regenerates and compares it. Python standard library only.
@@ -67,16 +67,23 @@ def main():
     for cls in ("GatePolicyFileInvalidError", "GatePolicyFileUncommittedError"):
         for errs in ([], ["a", TRICKY]):
             out.append(vec("gate_policy_file_invalid", cls, ("msg " + cls, errs), {}, ["errors"]))
-    bare = []
-    for name, c in vars(ws).items():
-        if isinstance(c, type) and issubclass(c, Exception) and c.__module__ == ws.__name__:
-            bare.append({"class": name, "parent": c.__bases__[0].__name__,
-                         "ancestry": [b.__name__ for b in c.__mro__[:-3]] + ["Exception"]})
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import gen_workflow_state_tables as tables
+    wf_rows, builtin_rows = tables.exception_tables()
+
+    def mro(row):
+        cls = getattr(sys.modules[row[2]], row[0])
+        return {"class": row[0], "module": row[2], "parent": row[1],
+                "ancestry": [b.__name__ for b in cls.__mro__ if b is not object]}
+
+    bare = [mro(r) for r in wf_rows]
+    builtin = [mro(r) for r in builtin_rows]
+
     def lines(rows):
         return "[\n" + ",\n".join(" " + json.dumps(r, ensure_ascii=False) for r in rows) + "\n]"
 
-    print('{"constructors": %s,\n"classes": %s,\n"empty_exception_str": %s}'
-          % (lines(out), lines(bare), json.dumps(str(Exception()))))
+    print('{"constructors": %s,\n"classes": %s,\n"builtin_classes": %s,\n"empty_exception_str": %s}'
+          % (lines(out), lines(bare), lines(builtin), json.dumps(str(Exception()))))
 
 
 if __name__ == "__main__":

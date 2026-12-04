@@ -18,6 +18,7 @@
 //! | valid state | the value | the value (canonical form) | identical |
 //! | empty or whitespace-only | `CorruptJsonError`, `Expecting value: line L column C (char K)` | same text | identical |
 //! | leading U+FEFF | `CorruptJsonError`, `Unexpected UTF-8 BOM ...` | same text | identical |
+//! | a path spelled `state.json/`, `./state.json`, `///x` | opened as pathlib normalises it | same | identical |
 //! | a directory | `IsADirectoryError: [Errno 21] Is a directory: 'p'` | same text | identical |
 //! | integer over 4300 digits | `ValueError` (raw) | `ValueError`, same text | identical |
 //! | any other corrupt content | `CorruptJsonError`, the `json` decoder's text | `CorruptJsonError`, serde_json's text | divergence `DIV-CORRUPT-STATE` (D-007) |
@@ -28,71 +29,120 @@
 //! outside the parity domain, D-006/D-007/D-008), so they are not reachable
 //! through Workflow commands.
 
-use std::io::ErrorKind;
-use std::path::{Component, Path};
+use std::io::{ErrorKind, Read};
+use std::os::unix::ffi::{OsStrExt, OsStringExt};
+use std::path::{Path, PathBuf};
 
 use serde_json::Value;
 
 use crate::errors::WorkflowError;
 use crate::json::{parse_state, JsonError};
 
-/// `str(Path(p))`: components joined by `/`, `.` and empty parts dropped, `.` when nothing is left.
-pub fn py_path_str(path: &Path) -> String {
-    let mut out = String::new();
-    let mut rooted = false;
-    let mut parts: Vec<String> = Vec::new();
-    for c in path.components() {
-        match c {
-            Component::RootDir => rooted = true,
-            Component::CurDir | Component::Prefix(_) => {}
-            Component::ParentDir => parts.push("..".to_string()),
-            Component::Normal(s) => parts.push(s.to_string_lossy().into_owned()),
+/// One character of a Python `str` built from OS bytes with `surrogateescape`:
+/// a real character, or the lone surrogate U+DC80..U+DCFF that stands for a
+/// byte that is not UTF-8 (Rust's `String` cannot hold it).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Unit {
+    Ch(char),
+    Esc(u8),
+}
+
+fn units_of(mut bytes: &[u8]) -> Vec<Unit> {
+    let mut out = Vec::new();
+    while !bytes.is_empty() {
+        match std::str::from_utf8(bytes) {
+            Ok(t) => {
+                out.extend(t.chars().map(Unit::Ch));
+                break;
+            }
+            Err(e) => {
+                let (good, rest) = bytes.split_at(e.valid_up_to());
+                out.extend(std::str::from_utf8(good).unwrap().chars().map(Unit::Ch));
+                let bad = e.error_len().unwrap_or(rest.len());
+                out.extend(rest[..bad].iter().map(|b| Unit::Esc(*b)));
+                bytes = &rest[bad..];
+            }
         }
     }
-    if rooted {
-        out.push('/');
-    }
-    out.push_str(&parts.join("/"));
+    out
+}
+
+/// The bytes of `str(PurePosixPath(p))`: components joined by `/`, `.` and
+/// empty parts dropped, `..` kept, `.` when nothing is left, a leading `//`
+/// kept exactly and one or three or more leading slashes collapsed to `/`.
+fn py_path_bytes(path: &Path) -> Vec<u8> {
+    let raw = path.as_os_str().as_bytes();
+    let slashes = raw.iter().take_while(|b| **b == b'/').count();
+    let mut out: Vec<u8> = match slashes {
+        0 => Vec::new(),
+        2 => b"//".to_vec(),
+        _ => b"/".to_vec(),
+    };
+    let parts: Vec<&[u8]> = raw
+        .split(|b| *b == b'/')
+        .filter(|p| !p.is_empty() && *p != b".")
+        .collect();
+    out.extend(parts.join(&b'/'));
     if out.is_empty() {
-        out.push('.');
+        out.push(b'.');
     }
+    out
+}
+
+/// `str(Path(p))` as far as a Rust `String` can show it: a byte that is not
+/// UTF-8 appears as the text `\udcXX` of its surrogateescape code point.
+pub fn py_path_str(path: &Path) -> String {
+    units_of(&py_path_bytes(path))
+        .into_iter()
+        .map(|u| match u {
+            Unit::Ch(c) => c.to_string(),
+            Unit::Esc(b) => format!("\\udc{b:02x}"),
+        })
+        .collect()
+}
+
+fn repr_units(units: &[Unit]) -> String {
+    let has = |c: char| units.contains(&Unit::Ch(c));
+    let quote = if has('\'') && !has('"') { '"' } else { '\'' };
+    let mut out = String::new();
+    out.push(quote);
+    for u in units {
+        match *u {
+            Unit::Esc(b) => out.push_str(&format!("\\udc{b:02x}")),
+            Unit::Ch('\\') => out.push_str("\\\\"),
+            Unit::Ch('\n') => out.push_str("\\n"),
+            Unit::Ch('\r') => out.push_str("\\r"),
+            Unit::Ch('\t') => out.push_str("\\t"),
+            Unit::Ch(c) if c == quote => {
+                out.push('\\');
+                out.push(c);
+            }
+            Unit::Ch(c) if (c as u32) < 0x20 || c as u32 == 0x7f => {
+                out.push_str(&format!("\\x{:02x}", c as u32))
+            }
+            Unit::Ch(c) => out.push(c),
+        }
+    }
+    out.push(quote);
     out
 }
 
 /// `repr(str)` for the common cases: single quotes, unless the text holds a
 /// single quote and no double quote; backslash, newline, carriage return and
-/// tab escaped; other control characters as `\xNN`.
+/// tab escaped; other control characters as `\xNN`. (An approximation: it is
+/// replaced by the exact repr of step 4a.)
 pub fn py_repr_str(s: &str) -> String {
-    let quote = if s.contains('\'') && !s.contains('"') {
-        '"'
-    } else {
-        '\''
-    };
-    let mut out = String::new();
-    out.push(quote);
-    for ch in s.chars() {
-        match ch {
-            '\\' => out.push_str("\\\\"),
-            '\n' => out.push_str("\\n"),
-            '\r' => out.push_str("\\r"),
-            '\t' => out.push_str("\\t"),
-            c if c == quote => {
-                out.push('\\');
-                out.push(c);
-            }
-            c if (c as u32) < 0x20 || c as u32 == 0x7f => {
-                out.push_str(&format!("\\x{:02x}", c as u32))
-            }
-            c => out.push(c),
-        }
-    }
-    out.push(quote);
-    out
+    repr_units(&s.chars().map(Unit::Ch).collect::<Vec<_>>())
 }
 
-/// What `open()` raises, as Python formats it: `[Errno N] strerror: 'path'`.
-fn io_error(err: &std::io::Error, path: &Path) -> WorkflowError {
-    let shown = py_repr_str(&py_path_str(path));
+/// `repr(str(Path(p)))`, a non-UTF-8 byte shown as `\udcXX` like Python's surrogateescape.
+pub fn py_repr_path(path: &Path) -> String {
+    repr_units(&units_of(&py_path_bytes(path)))
+}
+
+/// `[Errno N] strerror` plus, for an error of `open()` only, `: 'path'`.
+/// `Some(filename)` is the repr of the path.
+fn io_error(err: &std::io::Error, filename: Option<String>) -> WorkflowError {
     let (class, errno, text): (&'static str, i32, String) = match err.kind() {
         ErrorKind::IsADirectory => ("IsADirectoryError", 21, "Is a directory".into()),
         ErrorKind::NotADirectory => ("NotADirectoryError", 20, "Not a directory".into()),
@@ -107,7 +157,10 @@ fn io_error(err: &std::io::Error, path: &Path) -> WorkflowError {
             ("OSError", raw, text)
         }
     };
-    WorkflowError::builtin(class, format!("[Errno {errno}] {text}: {shown}"))
+    match filename {
+        Some(f) => WorkflowError::builtin(class, format!("[Errno {errno}] {text}: {f}")),
+        None => WorkflowError::builtin(class, format!("[Errno {errno}] {text}")),
+    }
 }
 
 /// Python's `Path.read_text()` newline handling: `\r\n` and `\r` become `\n`.
@@ -146,11 +199,20 @@ fn python_decoder_message(text: &str) -> Option<String> {
 
 /// `_load_json(path)`: `Ok(None)` for an absent file or JSON `null`.
 pub fn load_json(path: &Path) -> Result<Option<Value>, WorkflowError> {
-    let bytes = match std::fs::read(path) {
-        Ok(b) => b,
+    // pathlib opens the normalised path (`state.json/` reads the file, an empty path is `.`).
+    let opened = PathBuf::from(std::ffi::OsString::from_vec(py_path_bytes(path)));
+    let mut file = match std::fs::File::open(&opened) {
+        Ok(f) => f,
         Err(e) if e.kind() == ErrorKind::NotFound => return Ok(None),
-        Err(e) => return Err(io_error(&e, path)),
+        Err(e) => return Err(io_error(&e, Some(py_repr_path(path)))),
     };
+    let mut bytes = Vec::new();
+    if let Err(e) = file.read_to_end(&mut bytes) {
+        // Python's `open()` itself refuses a directory (with the filename); any other
+        // failure comes from `read()` and carries no filename.
+        let filename = (e.kind() == ErrorKind::IsADirectory).then(|| py_repr_path(path));
+        return Err(io_error(&e, filename));
+    }
     let text = match String::from_utf8(bytes) {
         Ok(t) => universal_newlines(&t),
         Err(e) => {
@@ -192,6 +254,12 @@ mod tests {
         assert_eq!(py_path_str(Path::new("/a/./b")), "/a/b");
         assert_eq!(py_path_str(Path::new("")), ".");
         assert_eq!(py_path_str(Path::new("../x")), "../x");
+        assert_eq!(py_path_str(Path::new("//a")), "//a");
+        assert_eq!(py_path_str(Path::new("///a")), "/a");
+        assert_eq!(py_path_str(Path::new("////")), "/");
+        assert_eq!(py_path_str(Path::new("/")), "/");
+        assert_eq!(py_path_str(Path::new("state.json/")), "state.json");
+        assert_eq!(py_path_str(Path::new(".")), ".");
     }
 
     #[test]
@@ -269,5 +337,44 @@ mod tests {
         let e = load_json(&f.join("below")).unwrap_err();
         assert_eq!(e.class(), "NotADirectoryError");
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn non_utf8_path_bytes_show_as_surrogateescape() {
+        use std::ffi::OsStr;
+        // Python: repr(os.fsdecode(b"a\xff\x80b")) == "'a\\udcff\\udc80b'"
+        let p = Path::new(OsStr::from_bytes(b"a\xff\x80b"));
+        assert_eq!(py_repr_path(p), "'a\\udcff\\udc80b'");
+        assert_eq!(py_path_str(p), "a\\udcff\\udc80b");
+        // A valid multi-byte character followed by a truncated one.
+        let p = Path::new(OsStr::from_bytes(b"\xc3\xa9\xe2\x82"));
+        assert_eq!(py_repr_path(p), "'\u{e9}\\udce2\\udc82'");
+    }
+
+    #[test]
+    fn a_trailing_slash_reads_the_file_and_an_empty_path_is_a_directory() {
+        let dir = scratch("normalise");
+        std::fs::write(dir.join("state.json"), "[1]").unwrap();
+        let spelled = format!("{}/./state.json/", dir.display());
+        assert!(load_json(Path::new(&spelled)).unwrap().is_some());
+        let e = load_json(Path::new("")).unwrap_err();
+        assert_eq!(
+            (e.class(), e.message()),
+            ("IsADirectoryError", "[Errno 21] Is a directory: '.'")
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_read_error_carries_no_filename_and_an_open_error_does() {
+        let err = std::io::Error::from_raw_os_error(5);
+        assert_eq!(
+            io_error(&err, None).message(),
+            "[Errno 5] Input/output error"
+        );
+        assert_eq!(
+            io_error(&err, Some("'p'".into())).message(),
+            "[Errno 5] Input/output error: 'p'"
+        );
     }
 }

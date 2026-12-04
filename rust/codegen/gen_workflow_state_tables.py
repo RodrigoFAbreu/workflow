@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Generate the Rust tables of workflow_state.py (port slice 3a).
 
-Reads payload/scripts/workflow_state.py with `ast` (nothing is imported or
-executed) and writes, for `workflow-core`:
+Reads payload/scripts/workflow_state.py with `ast` for the constants (nothing is
+executed for them) and imports the module for the exception tree. Writes, for
+`workflow-core`:
 
-  exception_table.rs  every exception class: name and parent, source order
+  exception_table.rs  every exception class in the public namespace of workflow_state
+                      (its own, imported and re-exported ones, and their bases in the
+                      sibling modules) plus Python's builtin exception tree, read from
+                      the imported modules' real __mro__
   constants.rs        the literal-valued module-level constants
 
 Usage:
@@ -56,6 +60,19 @@ class Regex:
         self.pattern, self.flags = pattern, flags
 
 
+MODULE_ALIASES = {"gate_policy": "workflow_gate_policy", "fingerprint": "workflow_fingerprint"}
+_SIBLING_CACHE = {}
+
+
+def sibling_values(module):
+    """The constants of a sibling module, by the same AST evaluator."""
+    if module not in _SIBLING_CACHE:
+        tree = ast.parse((SOURCE.parent / (module + ".py")).read_text(encoding="utf-8"))
+        emitted, _ = constants(tree)
+        _SIBLING_CACHE[module] = {n: v for n, (v, _) in emitted.items()}
+    return _SIBLING_CACHE[module]
+
+
 class Env:
     def __init__(self, classes):
         self.values = {}
@@ -73,6 +90,17 @@ def ev(node, env):
         if node.id in env.classes:
             return ClassRef(node.id)
         raise Skip("name " + node.id)
+    if isinstance(node, ast.Attribute):
+        base = node.value
+        if isinstance(base, ast.Name) and base.id in MODULE_ALIASES:
+            sibling = sibling_values(MODULE_ALIASES[base.id])
+            if node.attr in sibling:
+                return sibling[node.attr]
+            raise Skip("attribute %s.%s" % (base.id, node.attr))
+        inner = ev(base, env)
+        if isinstance(inner, Regex) and node.attr == "pattern":
+            return inner.pattern
+        raise Skip("attribute " + ast.unparse(node))
     if isinstance(node, ast.Tuple):
         return tuple(ev(e, env) for e in node.elts)
     if isinstance(node, ast.List):
@@ -184,6 +212,14 @@ def lit(v):
     raise Skip("cannot emit " + type(v).__name__)
 
 
+def has_set(v):
+    if isinstance(v, (tuple, list)):
+        return any(isinstance(x, OSet) or has_set(x) for x in v)
+    if isinstance(v, dict):
+        return any(isinstance(x, OSet) or has_set(x) for x in v.values())
+    return False
+
+
 def kind_of(v):
     if isinstance(v, OSet):
         return "frozenset/set, source order"
@@ -220,37 +256,88 @@ def parse():
     return tree
 
 
-def exception_classes(tree):
-    classes = {n.name: n for n in tree.body if isinstance(n, ast.ClassDef)}
-    exc = {}
+def live():
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(SOURCE.parent))
+    import workflow_state
+    return workflow_state
 
-    def is_exc(name, seen=()):
-        if name == "Exception":
-            return True
-        c = classes.get(name)
-        if c is None or name in seen:
-            return False
-        return any(is_exc(ast.unparse(b), seen + (name,)) for b in c.bases)
 
-    rows = []
-    for n in tree.body:
-        if isinstance(n, ast.ClassDef) and n.bases and is_exc(n.name):
-            if len(n.bases) != 1:
-                raise SystemExit("class %s has several bases" % n.name)
-            rows.append((n.name, ast.unparse(n.bases[0])))
-    for name, parent in rows:
-        if parent != "Exception" and parent not in {r[0] for r in rows}:
-            raise SystemExit("parent %s of %s is not a workflow exception" % (parent, name))
-    return rows
+def exception_tables():
+    """(workflow rows, builtin rows): (class, parent, defining module), from the real __mro__.
+
+    Workflow classes: every exception class that is an attribute of the imported
+    workflow_state module, of the sibling workflow modules it imports
+    (workflow_fingerprint, workflow_gate_policy) or a base of one of those.
+    """
+    import builtins
+    import json
+    import subprocess
+    ws = live()
+    here = SOURCE.parent
+    siblings = [m for m in vars(ws).values()
+                if type(m).__name__ == "module" and getattr(m, "__file__", None)
+                and pathlib.Path(m.__file__).resolve().parent == here]
+    seen, rows = {}, []
+
+    def add(cls):
+        if cls.__module__ == "builtins" or cls.__name__ in seen:
+            return
+        if len(cls.__bases__) != 1:
+            raise SystemExit("class %s has several bases" % cls.__name__)
+        base = cls.__bases__[0]
+        add(base)
+        parent = base.__name__
+        seen[cls.__name__] = (cls, parent)
+        rows.append((cls.__name__, parent, cls.__module__))
+
+    def public(ns):
+        return [v for v in vars(ns).values() if isinstance(v, type) and issubclass(v, BaseException)]
+
+    for cls in public(ws):
+        add(cls)
+    for mod in siblings:
+        for cls in public(mod):
+            add(cls)
+    for name, (cls, parent) in seen.items():
+        if getattr(cls, "__name__", None) != name:
+            raise SystemExit("name clash " + name)
+    builtin = []
+    pool = [v for v in vars(builtins).values() if isinstance(v, type) and issubclass(v, BaseException)]
+    pool += [subprocess.SubprocessError, subprocess.CalledProcessError, subprocess.TimeoutExpired,
+             json.JSONDecodeError]
+    done = set()
+    for cls in pool:
+        if len(cls.__bases__) != 1:  # BaseExceptionGroup and ExceptionGroup have two bases
+            continue
+        if cls.__name__ in done:
+            continue
+        done.add(cls.__name__)
+        parent = "" if cls is BaseException else cls.__bases__[0].__name__
+        builtin.append((cls.__name__, parent, cls.__module__))
+    names = {r[0] for r in builtin}
+    for n, p, m in builtin:
+        if p and p not in names:
+            raise SystemExit("builtin parent %s of %s is not listed" % (p, n))
+    return rows, builtin
 
 
 def gen_exceptions(tree):
-    rows = exception_classes(tree)
-    out = [HEADER, "/// Every exception class of `workflow_state.py`: (class name, parent), in source order.\n",
-           "/// A root class has the parent `\"Exception\"`.\n",
-           "pub const EXCEPTION_CLASSES: &[(&str, &str)] = &[\n"]
-    for n, p in rows:
-        out.append("    (%s, %s),\n" % (rs_str(n), rs_str(p)))
+    rows, builtin = exception_tables()
+    out = [HEADER,
+           "/// Every exception class in the public namespace of `workflow_state` (its own, the ones it imports\n",
+           "/// or re-exports, and their bases in `workflow_fingerprint` and `workflow_gate_policy`):\n",
+           "/// (class name, parent, defining module), in import order. A root class has the parent `\"Exception\"`.\n",
+           "pub const EXCEPTION_CLASSES: &[(&str, &str, &str)] = &[\n"]
+    for n, p, m in rows:
+        out.append("    (%s, %s, %s),\n" % (rs_str(n), rs_str(p), rs_str(m)))
+    out.append("];\n\n")
+    out.append("/// Python's builtin exceptions (and `subprocess`'s and `json.JSONDecodeError`) the port raises or\n"
+               "/// catches: (class name, parent, defining module). `BaseException` has the parent `\"\"`.\n"
+               "/// `BaseExceptionGroup` and `ExceptionGroup` (two bases) are not listed.\n")
+    out.append("pub const BUILTIN_EXCEPTION_CLASSES: &[(&str, &str, &str)] = &[\n")
+    for n, p, m in builtin:
+        out.append("    (%s, %s, %s),\n" % (rs_str(n), rs_str(p), rs_str(m)))
     out.append("];\n")
     return "".join(out)
 
@@ -269,7 +356,7 @@ def constants(tree):
         if not isinstance(tg, ast.Name):
             continue
         name = tg.id
-        if re.match(r"^_?[a-z]", name) or re.match(r"^[A-Z][a-z]", name):
+        if re.match(r"^_?[a-z]", name) or re.match(r"^[A-Z][a-z]", name):  # variables, aliases of classes
             skipped.append((name, "not a constant name (variable or alias)"))
             continue
         try:
@@ -290,6 +377,9 @@ def gen_constants(tree):
     out = [HEADER, "use crate::pyconst::{Lit, PyRegex};\n"]
     for name, (v, line) in emitted.items():
         out.append("\n/// `workflow_state.py` line %d (%s).\n" % (line, kind_of(v)))
+        if isinstance(v, OSet) or has_set(v):
+            out.append("/// A Python set: its iteration order is hash-seeded, so callers must not depend on the\n"
+                       "/// order of these elements (source order is kept only to keep the file stable).\n")
         out.append(emit_const(name, v) + "\n")
     return "".join(out)
 

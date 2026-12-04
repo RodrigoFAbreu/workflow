@@ -20,27 +20,41 @@ pub const SCHEMA_VERSION: i64 = 1;
 pub const PRE_ACTIVATION_FAILSAFE_VERSION: &str = "1";
 
 /// `workflow_state.py` line 221 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const WORK_ITEM_TYPES: &[&str] = &["process", "product"];
 
 /// `workflow_state.py` line 224 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const WORK_ITEM_KINDS: &[&str] = &["process", "product", "synthetic"];
 
 /// `workflow_state.py` line 237 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const CHECKPOINT_STATUSES: &[&str] = &["IN_PROGRESS", "COMPLETE", "NEEDS_REVALIDATION"];
 
 /// `workflow_state.py` line 247 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const APPROVAL_STATUSES: &[&str] = &["CURRENT", "STALE", "SUPERSEDED"];
 
 /// `workflow_state.py` line 252 (str).
 pub const POLICY_SATISFIED: &str = "POLICY_SATISFIED";
 
 /// `workflow_state.py` line 253 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const APPROVAL_BASES: &[&str] = &["EXTERNAL_APPROVE", "USER_OVERRIDE", "LEGACY_V1", "POLICY_SATISFIED"];
 
 /// `workflow_state.py` line 257 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const WAIVED_GUARANTEES: &[&str] = &["no_bundle_id", "no_telemetry"];
 
 /// `workflow_state.py` line 271 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const APPROVAL_STAGES: &[&str] = &["plan", "implementation", "acceptance"];
 
 /// `workflow_state.py` line 277 (str).
@@ -53,9 +67,13 @@ pub const _GIT_OBJECT_ID_RE: PyRegex = PyRegex { pattern: "^[0-9a-f]{40}$", flag
 pub const _SHA256_HEX_RE: PyRegex = PyRegex { pattern: "^[0-9a-f]{64}$", flags: "" };
 
 /// `workflow_state.py` line 285 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const PLAN_REVIEW_VERDICTS: &[&str] = &["APPROVE", "REVISE", "BLOCK"];
 
 /// `workflow_state.py` line 291 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const IMPLEMENTATION_REVIEW_VERDICTS: &[&str] = &["APPROVE", "REVISE", "BLOCK"];
 
 /// `workflow_state.py` line 299 (str).
@@ -65,12 +83,18 @@ pub const LOCAL_MODEL_PLAN_REVIEW: &str = "LOCAL_MODEL_PLAN_REVIEW";
 pub const MANUAL_EXTERNAL_PLAN_REVIEW: &str = "MANUAL_EXTERNAL_PLAN_REVIEW";
 
 /// `workflow_state.py` line 309 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const TWO_STAGE_PLAN_REVIEW_VERSIONS: &[&str] = &["2.1", "2.2"];
 
 /// `workflow_state.py` line 316 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const PLAN_REVIEW_READY_PHASES: &[&str] = &["AWAITING_LOCAL_PLAN_REVIEW", "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "AWAITING_PLAN_APPROVAL"];
 
 /// `workflow_state.py` line 321 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const PLAN_REVIEW_NON_READY_PHASES: &[&str] = &["PLANNING", "REVISING_PLAN", "AMENDING_PLAN"];
 
 /// `workflow_state.py` line 324 (str).
@@ -83,6 +107,8 @@ pub const PLAN_REVIEW_BINDING_PUBLISHED: &str = "PUBLISHED";
 pub const PLAN_REVIEW_BINDING_BOUND: &str = "BOUND";
 
 /// `workflow_state.py` line 327 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const PLAN_REVIEW_BINDING_STATUSES: &[&str] = &["CONSUMED", "PUBLISHED", "BOUND"];
 
 /// `workflow_state.py` line 343 (str).
@@ -92,9 +118,13 @@ pub const LOCAL_MODEL_IMPLEMENTATION_REVIEW: &str = "LOCAL_MODEL_IMPLEMENTATION_
 pub const MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW: &str = "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW";
 
 /// `workflow_state.py` line 348 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const TERMINAL_PHASES: &[&str] = &["MILESTONE_COMPLETE"];
 
 /// `workflow_state.py` line 358 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const KNOWN_PHASES: &[&str] = &["PLANNING", "SELF_REVIEWING_PLAN", "AWAITING_EXTERNAL_PLAN_REVIEW", "REVISING_PLAN", "IMPLEMENTING", "SELF_REVIEWING_IMPLEMENTATION", "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW", "APPLYING_REVIEW_FEEDBACK", "AWAITING_FUNCTIONAL_REVIEW", "FIXING_FUNCTIONAL_FINDINGS", "AWAITING_USER_ACCEPTANCE", "MILESTONE_COMPLETE", "AWAITING_LOCAL_PLAN_REVIEW", "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "AWAITING_PLAN_APPROVAL", "AWAITING_TECHNICAL_APPROVAL", "LEGACY_READY", "AMENDING_PLAN", "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW"];
 
 /// `workflow_state.py` line 515 (str).
@@ -104,9 +134,13 @@ pub const POST_COMMIT_FAILURE_TREE_CONTENT: &str = "TREE_CONTENT";
 pub const POST_COMMIT_FAILURE_RECORD_OR_INPUT: &str = "RECORD_OR_INPUT";
 
 /// `workflow_state.py` line 1413 (dict, insertion order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const BUNDLE_GENERATION_LEGAL_SOURCE_PHASES_BY_STAGE: Lit = Lit::Map(&[(Lit::Str("implementation"), Lit::Seq(&[Lit::Str("SELF_REVIEWING_IMPLEMENTATION")])), (Lit::Str("post-fix"), Lit::Seq(&[Lit::Str("APPLYING_REVIEW_FEEDBACK"), Lit::Str("AWAITING_FUNCTIONAL_REVIEW")]))]);
 
 /// `workflow_state.py` line 1434 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const BUNDLE_GENERATION_LEGAL_SOURCE_PHASES: &[&str] = &["SELF_REVIEWING_IMPLEMENTATION", "APPLYING_REVIEW_FEEDBACK", "AWAITING_FUNCTIONAL_REVIEW"];
 
 /// `workflow_state.py` line 1747 (Path).
@@ -140,9 +174,13 @@ pub const PLAN_APPROVAL_GUARD_PATH: &str = ".ai-review/runtime/PLAN_APPROVAL_MUT
 pub const PLAN_APPROVAL_GUARD_LOCK_PATH: &str = ".ai-review/runtime/PLAN_APPROVAL_MUTATION.guardlock";
 
 /// `workflow_state.py` line 3577 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const PLAN_APPROVAL_DESTRUCTIVE_STEPS: &[&str] = &["step-6.5-commit", "step-7d-amend-commit", "step-8b-materialize", "rollback-index-reset", "rollback-close-journal", "step-8a-close-journal"];
 
 /// `workflow_state.py` line 3585 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const PLAN_APPROVAL_ORDINARY_STEPS: &[&str] = &["step-5-declaration-pin", "step-5-stage-and-pin", "step-6.1b-state-pin", "step-6.2-stage-ordinary", "step-7b-amend-stage", "takeover"];
 
 /// `workflow_state.py` line 4262 (str).
@@ -185,6 +223,8 @@ pub const _BACKTICK_SPAN_RE: PyRegex = PyRegex { pattern: "`([^`\\n]+)`", flags:
 pub const _NAMED_PATH_ANNOTATION_RE: PyRegex = PyRegex { pattern: "(?::\\d+(?:-\\d+)?|#L\\d+(?:-L?\\d+)?)\\Z", flags: "" };
 
 /// `workflow_state.py` line 4892 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const _NAMED_PATH_NON_PATH_CHARS: &[&str] = &["*", "?", "[", "]", "{", "}", "<", ">", "(", ")", "…"];
 
 /// `workflow_state.py` line 4893 (Regex).
@@ -197,6 +237,8 @@ pub const _VERSION_STRING_RE: PyRegex = PyRegex { pattern: "^(?=.*\\d)[0-9.]+\\Z
 pub const _RECONCILIATION_ROW_FIELDS: &[&str] = &["name", "depends_on", "complexity", "session_target"];
 
 /// `workflow_state.py` line 5215 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const CHECKPOINT_START_LEGAL_PHASES: &[&str] = &["IMPLEMENTING"];
 
 /// `workflow_state.py` line 5451 (Path).
@@ -215,6 +257,8 @@ pub const ORDINARY: &str = "ordinary";
 pub const DESTRUCTIVE: &str = "destructive";
 
 /// `workflow_state.py` line 5862 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const GUARD_STEP_CLASSES: &[&str] = &["ordinary", "destructive"];
 
 /// `workflow_state.py` line 5864 (str).
@@ -224,6 +268,8 @@ pub const ABSENT_OBSERVATION: &str = "absent";
 pub const UNREADABLE_OBSERVATION_DOMAIN: &[u8] = b"\x75\x6e\x72\x65\x61\x64\x61\x62\x6c\x65\x2d\x63\x68\x65\x63\x6b\x70\x6f\x69\x6e\x74\x2d\x72\x65\x63\x6f\x72\x64\x2d\x76\x31\x00";
 
 /// `workflow_state.py` line 5876 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const REPLACEABLE_UNREADABLE_KINDS: &[&str] = &["symlink", "unreadable-file", "not-a-regular-file"];
 
 /// `workflow_state.py` line 6576 (int).
@@ -245,6 +291,8 @@ pub const AMENDMENT_WITNESS_RESOLVED: &str = "RESOLVED";
 pub const AMENDMENT_WITNESS_NONE: &str = "NONE";
 
 /// `workflow_state.py` line 7714 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const AMENDMENT_WITNESS_STATUSES: &[&str] = &["OPEN", "RESOLVING", "RESOLVED", "NONE"];
 
 /// `workflow_state.py` line 7722 (str).
@@ -254,6 +302,8 @@ pub const LIFECYCLE_MIN_RELEASE: &str = "2.6.0";
 pub const INSTALLATION_RECORD_PATH: &str = ".workflow-manager/installation.json";
 
 /// `workflow_state.py` line 7728 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const AMENDMENT_RESOLUTION_TIME_KEYS: &[&str] = &["resolved_at_plan_revision", "reconciliation_outcome", "resolved_review_content_id"];
 
 /// `workflow_state.py` line 7731 (tuple).
@@ -275,6 +325,8 @@ pub const LIFECYCLE_SIDE_RESOLUTION: &str = "resolution";
 pub const LIFECYCLE_SIDE_ADVANCE: &str = "advance";
 
 /// `workflow_state.py` line 7748 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const _LIFECYCLE_SIDES: &[&str] = &["claim", "amendment", "resolution", "advance"];
 
 /// `workflow_state.py` line 7753 (str).
@@ -284,6 +336,8 @@ pub const PLAN_APPROVAL_STAGING_FIRST_COMMIT: &str = "first_commit";
 pub const PLAN_APPROVAL_STAGING_AMEND_RECOVERY: &str = "amend_recovery";
 
 /// `workflow_state.py` line 7755 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const PLAN_APPROVAL_STAGING_MODES: &[&str] = &["first_commit", "amend_recovery"];
 
 /// `workflow_state.py` line 9348 (str).
@@ -299,6 +353,8 @@ pub const CONTINUE_CLAIM: &str = "CONTINUE_CLAIM";
 pub const NO_CHECKPOINT: &str = "NO_CHECKPOINT";
 
 /// `workflow_state.py` line 9352 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const CHECKPOINT_OWNERSHIP_OUTCOMES: &[&str] = &["RESUME", "FRESH", "CONTINUE_CLAIM", "NO_CHECKPOINT"];
 
 /// `workflow_state.py` line 9622 (str).
@@ -311,6 +367,8 @@ pub const IDENTITY_GAP_LOCK_RELPATH: &str = "ai-workflow/identity-gap.lock";
 pub const ACTIVATION_ROLLBACK_PREDECESSOR: Lit = Lit::Map(&[(Lit::Str("2.1"), Lit::Str("1")), (Lit::Str("2.2"), Lit::Str("2.1"))]);
 
 /// `workflow_state.py` line 10391 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const NEW_WORK_RETIRED_VERSIONS: &[&str] = &["2.1"];
 
 /// `workflow_state.py` line 10393 (str).
@@ -376,7 +434,12 @@ pub const _STATE_WRITER_DECLARATION_RE: PyRegex = PyRegex { pattern: "(?m)^[ \\t
 /// `workflow_state.py` line 11831 (Regex).
 pub const _DIRECT_WRITE_VIOLATION_RE: PyRegex = PyRegex { pattern: "_publish_state_file|open\\([^)]*WORKFLOW_STATE\\.json[^)]*['\"]w|>{1,2}\\s*\\S*WORKFLOW_STATE\\.json|sed\\s+-i[^\\n]*WORKFLOW_STATE\\.json", flags: "" };
 
+/// `workflow_state.py` line 11841 (Regex).
+pub const _NON_WRITER_VIOLATION_RE: PyRegex = PyRegex { pattern: "_publish_state_file|open\\([^)]*WORKFLOW_STATE\\.json[^)]*['\"]w|>{1,2}\\s*\\S*WORKFLOW_STATE\\.json|sed\\s+-i[^\\n]*WORKFLOW_STATE\\.json|state_transaction\\s*\\(", flags: "" };
+
 /// `workflow_state.py` line 11899 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const REVIEW_SUBJECT_ROSTER: &[&str] = &[".claude/commands/accept-milestone.md", ".claude/commands/apply-functional-review.md", ".claude/commands/apply-implementation-review.md", ".claude/commands/apply-plan-review.md", ".claude/commands/approve-review.md", ".claude/commands/bootstrap-workflow-v2.md", ".claude/commands/milestone-implement.md", ".claude/commands/milestone-plan.md", ".claude/commands/prepare-functional-review.md", ".claude/commands/prepare-review.md", ".claude/commands/record-manual-plan-review.md", ".claude/commands/review-functional.md", ".claude/commands/review-implementation.md", ".claude/commands/review-plan.md"];
 
 /// `workflow_state.py` line 11925 (Regex).
@@ -413,6 +476,8 @@ pub const PLAN_APPROVAL_GATE_CAUSES: &[&str] = &["bundle_generation_mismatch", "
 pub const TECHNICAL_APPROVAL_GATE_CAUSES: &[&str] = &["bundle_generation_mismatch", "bundle_unverified", "review_block_pinned", "no_review_round", "review_blocked", "protected_path_dirty", "implementation_provenance_stale", "review_ledger_stale"];
 
 /// `workflow_state.py` line 14376 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const USER_ONLY_ACTION_STAGES: &[&str] = &["retirement", "resumption"];
 
 /// `workflow_state.py` line 14378 (str).
@@ -425,21 +490,33 @@ pub const POLICY_EVIDENCE_KEYS: &[&str] = &["policy_digest", "policy_source", "f
 pub const POLICY_CONFIRMATION_PREFIX: &str = "policy:";
 
 /// `workflow_state.py` line 14863 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const _AMENDMENT_REQUEST_ALLOWED_PHASES: &[&str] = &["IMPLEMENTING", "SELF_REVIEWING_IMPLEMENTATION"];
 
 /// `workflow_state.py` line 15352 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const ORDINARY_BUNDLE_GENERATION_RECORD_FIELDS: &[&str] = &["phase", "reviewed_implementation_head", "implementation_revision", "state_revision", "last_transition", "implementation_review_stages", "gate_evidence", "reopenings", "optional_findings", "review_round_counts"];
 
 /// `workflow_state.py` line 15385 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const RECOVERED_BUNDLE_GENERATION_RECORD_FIELDS: &[&str] = &["phase", "state_revision", "last_transition", "implementation_review_stages", "gate_evidence", "reopenings", "optional_findings", "review_round_counts"];
 
 /// `workflow_state.py` line 15410 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const REVIEW_STAGE_WRITE_COMMIT_FIELDS: &[&str] = &["phase", "state_revision", "last_transition", "implementation_review_stages", "gate_evidence", "reopenings", "optional_findings", "review_round_counts"];
 
 /// `workflow_state.py` line 15419 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const RECOVERED_BUNDLE_GENERATION_RECORD_LEGAL_SOURCE_PHASES: &[&str] = &["SELF_REVIEWING_IMPLEMENTATION", "APPLYING_REVIEW_FEEDBACK", "AWAITING_FUNCTIONAL_REVIEW", "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW", "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW"];
 
 /// `workflow_state.py` line 15577 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const TECHNICAL_APPROVAL_COMMIT_FIELDS: &[&str] = &["technical_approval", "phase", "state_revision", "last_transition", "implementation_review_stages", "gate_evidence", "reopenings", "optional_findings", "review_round_counts"];
 
 /// `workflow_state.py` line 16447 (int).
@@ -458,6 +535,8 @@ pub const OPTIONAL_FINDING_VERDICTS: &[&str] = &["APPROVE", "REVISE"];
 pub const _OPTIONAL_FINDING_KEY_RE: PyRegex = PyRegex { pattern: "^F-[0-9a-f]{12}$", flags: "" };
 
 /// `workflow_state.py` line 16502 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const _OPTIONAL_FINDING_REF_FIELDS: &[&str] = &["stage", "role", "round", "review_content_id", "verdict", "at"];
 
 /// `workflow_state.py` line 16532 (str).
@@ -482,15 +561,23 @@ pub const _FINDING_LINK_RE: PyRegex = PyRegex { pattern: "^(https://\\S+|[A-Za-z
 pub const FINDING_LABEL_LIMIT: i64 = 240;
 
 /// `workflow_state.py` line 17037 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const PLAN_REVIEW_BINDING_KEYS: &[&str] = &["status", "at", "consumed", "published", "bound"];
 
 /// `workflow_state.py` line 17038 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const _PLAN_REVIEW_BINDING_CONSUMED_KEYS: &[&str] = &["review_content_id", "plan_revision", "legacy"];
 
 /// `workflow_state.py` line 17039 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const _PLAN_REVIEW_BINDING_PUBLISHED_KEYS: &[&str] = &["review_content_id", "plan_revision"];
 
 /// `workflow_state.py` line 17040 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const _PLAN_REVIEW_BINDING_BOUND_KEYS: &[&str] = &["review_content_id", "bundle_id", "plan_revision"];
 
 /// `workflow_state.py` line 17044 (str).
@@ -527,6 +614,8 @@ pub const PLAN_REVIEW_STATUS_PUBLISHED_UNBOUND: &str = "PUBLISHED_UNBOUND";
 pub const PLAN_REVIEW_STATUS_EDIT_IN_PROGRESS: &str = "EDIT_IN_PROGRESS";
 
 /// `workflow_state.py` line 17062 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const PLAN_REVIEW_DURABLE_FEEDBACK_CHECK_STATUSES: &[&str] = &["PUBLISHED_UNBOUND", "EDIT_IN_PROGRESS"];
 
 /// `workflow_state.py` line 17874 (tuple).
@@ -557,12 +646,16 @@ pub const LEGACY_RETIREMENT_TRAILER: &str = "Workflow-Legacy-Retirement";
 pub const LEGACY_RETIREMENT_CONFIRMATION_PREFIX: &str = "Retirement-Confirmation:";
 
 /// `workflow_state.py` line 18955 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const LEGACY_RETIREMENT_FIELDS: &[&str] = &["phase", "current_checkpoint_id", "state_revision", "last_transition"];
 
 /// `workflow_state.py` line 19106 (str).
 pub const RESUME_CONFIRMATION_PREFIX: &str = "Resume-Confirmation:";
 
 /// `workflow_state.py` line 19108 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const RESUME_IMPLEMENTATION_FIELDS: &[&str] = &["phase", "technical_approval", "state_revision", "last_transition"];
 
 /// `workflow_state.py` line 19706 (tuple).
@@ -619,10 +712,32 @@ pub const _ACCEPTANCE_REPORT_BLOCKING_REQUIREMENTS: &[&str] = &["checkpoints_com
 /// `workflow_state.py` line 20313 (list).
 pub const _ACCEPTANCE_REPORT_NOT_CHECKED: &[&str] = &["complete_work_item refusals: incomplete child work items, completion obligations", "the backlog pre-flight (scripts/workflow_backlog.py preflight-accept)", "the GitHub query and the pull-request requirements it replaces (the stage runs it first and it decides)", "the requires_pr_approved pre-flight (a query)"];
 
+/// `workflow_state.py` line 20748 (str).
+pub const GATE_POLICY_ADOPTION_KEY: &str = "gate_policy_adoption";
+
+/// `workflow_state.py` line 20749 (str).
+pub const GATE_POLICY_FLOOR_KEY: &str = "gate_policy_floor";
+
+/// `workflow_state.py` line 20750 (str).
+pub const GATE_POLICY_ADOPTION_TRAILER: &str = "Workflow-Gate-Policy-Adoption";
+
+/// `workflow_state.py` line 20751 (str).
+pub const GATE_POLICY_FLOOR_TRAILER: &str = "Workflow-Gate-Policy-Floor";
+
+/// `workflow_state.py` line 20754 (tuple).
+pub const GATE_POLICY_ADOPTION_SCOPE: &[&str] = &["gate_policy_adoption", "gate_policy_floor"];
+
+/// `workflow_state.py` line 20755 (tuple).
+pub const GATE_POLICY_FLOOR_SCOPE: &[&str] = &["gate_policy_floor"];
+
 /// `workflow_state.py` line 20759 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const _PLAN_STAGE_OPEN_BUNDLE_PHASES: &[&str] = &["AWAITING_LOCAL_PLAN_REVIEW", "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "AWAITING_PLAN_APPROVAL", "AWAITING_EXTERNAL_PLAN_REVIEW"];
 
 /// `workflow_state.py` line 20760 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const _IMPLEMENTATION_STAGE_OPEN_BUNDLE_PHASES: &[&str] = &["AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW", "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW"];
 
 /// `workflow_state.py` line 21356 (str).
@@ -635,13 +750,19 @@ pub const POLICY_EVIDENCE_TRUST: Lit = Lit::Map(&[(Lit::Str("review_verdicts"), 
 pub const ACCEPTANCE_SATISFACTION_KEY: &str = "acceptance_satisfaction";
 
 /// `workflow_state.py` line 21637 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const _ACCEPTANCE_SATISFACTION_FIELDS: &[&str] = &["policy_digest", "policy_source", "file_digest", "adopted_digest", "floor_digest", "requirements", "inputs", "trust", "evaluated_at", "workflow_release"];
 
 /// `workflow_state.py` line 21640 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const _ACCEPTANCE_INPUT_FIELDS: &[&str] = &["anchor_commit", "anchor_identity", "technical_approval", "functional", "pr"];
 
 /// `workflow_state.py` line 21813 (str).
 pub const REOPENINGS_KEY: &str = "reopenings";
 
 /// `workflow_state.py` line 21814 (frozenset/set, source order).
+/// A Python set: its iteration order is hash-seeded, so callers must not depend on the
+/// order of these elements (source order is kept only to keep the file stable).
 pub const _REOPENING_FIELDS: &[&str] = &["n", "at", "from_phase", "cause", "pr_number", "pr_head", "fact_id", "key"];

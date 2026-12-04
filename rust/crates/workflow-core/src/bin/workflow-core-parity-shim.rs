@@ -4,6 +4,8 @@
 use std::io::{Read, Write};
 use std::process::ExitCode;
 
+use serde_json::Value;
+
 use workflow_core::json::{canonical_state_bytes, compact_sorted_bytes, parse_state, JsonError};
 use workflow_core::state_reader::load_json;
 
@@ -65,6 +67,8 @@ fn main() -> ExitCode {
             };
             match load_json(std::path::Path::new(path)) {
                 Ok(None) => frame("json", b"null"),
+                // Like py_call.py: a str result is a `#str` frame, everything else compact JSON.
+                Ok(Some(Value::String(text))) => frame("str", text.as_bytes()),
                 Ok(Some(v)) => match compact_sorted_bytes(&v) {
                     Ok(bytes) => frame("json", &bytes),
                     Err(e) => exception(&e),

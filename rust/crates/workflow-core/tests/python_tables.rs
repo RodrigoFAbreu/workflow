@@ -102,8 +102,8 @@ fn vectors() -> Value {
 fn class_table_and_ancestry_match_python_mro() {
     let v = vectors();
     let classes = v["classes"].as_array().unwrap();
-    assert_eq!(classes.len(), 211);
-    assert_eq!(EXCEPTION_CLASSES.len(), 211);
+    assert_eq!(classes.len(), 267);
+    assert_eq!(EXCEPTION_CLASSES.len(), 267);
     for c in classes {
         let name = c["class"].as_str().unwrap();
         assert!(is_workflow_class(name), "{name} missing from the table");
@@ -118,7 +118,37 @@ fn class_table_and_ancestry_match_python_mro() {
             assert!(is_a(name, a));
         }
         assert_eq!(workflow_core::errors::parent_of(name), c["parent"].as_str());
+        // `new` accepts every class of the public namespace, imported ones included.
+        assert_eq!(WorkflowError::new(name, "m").class(), name);
     }
+    let builtins = v["builtin_classes"].as_array().unwrap();
+    assert_eq!(
+        builtins.len(),
+        workflow_core::exception_table::BUILTIN_EXCEPTION_CLASSES.len()
+    );
+    for c in builtins {
+        let name = c["class"].as_str().unwrap();
+        let want: Vec<&str> = c["ancestry"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|x| x.as_str().unwrap())
+            .collect();
+        assert_eq!(ancestry(name), want, "{name}");
+    }
+    for (child, parent) in [
+        ("FileNotFoundError", "OSError"),
+        ("IsADirectoryError", "OSError"),
+        ("UnicodeDecodeError", "ValueError"),
+        ("JSONDecodeError", "ValueError"),
+        ("CalledProcessError", "SubprocessError"),
+        ("KeyError", "LookupError"),
+    ] {
+        assert!(is_a(child, parent), "{child} is a {parent}");
+    }
+    assert!(is_a("InvalidGatePolicyError", "GatePolicyError"));
+    assert!(is_a("InvalidWorkItemIdError", "Exception"));
+    assert!(!is_a("ValueError", "OSError"));
     // Siblings and unrelated classes are not caught by an `except` of another branch.
     assert!(is_a("LifecycleLockOrderError", "LifecycleRefusalError"));
     assert!(!is_a("LifecycleRefusalError", "LifecycleLockOrderError"));
@@ -252,4 +282,47 @@ fn spot_checked_constants() {
         constants::ACTIVATION_ROLLBACK_PREDECESSOR,
         Lit::Map(_)
     ));
+}
+
+#[test]
+fn the_skip_list_is_pinned() {
+    // Not ported on purpose: three mutable lock variables, the function-valued dict, and the
+    // three class aliases (the exception table covers those).
+    let Some((ok, out)) = generate("gen_workflow_state_tables.py", &["--skipped"]) else {
+        return;
+    };
+    assert!(ok);
+    let got: Vec<String> = String::from_utf8(out)
+        .unwrap()
+        .lines()
+        .map(|l| l.split(':').next().unwrap().to_string())
+        .collect();
+    assert_eq!(
+        got,
+        [
+            "_state_lock_held",
+            "_held_primitives",
+            "_guard_holder_locks",
+            "_PRE_CHECKPOINT_COMPLETION_PRE_FLIGHT",
+            "GatePolicyConfirmationRejectedError",
+            "GatePolicyFieldsChangedError",
+            "InvalidGatePolicyError",
+        ]
+    );
+}
+
+#[test]
+fn gate_policy_aliases_carry_their_real_values() {
+    assert_eq!(constants::GATE_POLICY_ADOPTION_KEY, "gate_policy_adoption");
+    assert_eq!(
+        constants::GATE_POLICY_FLOOR_TRAILER,
+        "Workflow-Gate-Policy-Floor"
+    );
+    assert_eq!(
+        constants::GATE_POLICY_ADOPTION_SCOPE,
+        ["gate_policy_adoption", "gate_policy_floor"]
+    );
+    assert!(constants::_NON_WRITER_VIOLATION_RE
+        .pattern
+        .ends_with("|state_transaction\\s*\\("));
 }

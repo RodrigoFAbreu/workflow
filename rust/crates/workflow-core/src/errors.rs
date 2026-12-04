@@ -1,6 +1,8 @@
 //! The exception model of `workflow_state.py` (port slice 3a, D-005).
 //!
-//! Python raises 211 named exception classes. Rust has one error type,
+//! The public namespace of `workflow_state` holds 267 named exception classes
+//! (211 defined there, the rest imported from `workflow_fingerprint` and
+//! `workflow_gate_policy`), plus Python's builtin tree for the builtins the port raises. Rust has one error type,
 //! [`WorkflowError`], that carries the Python class name (exact), the message
 //! (`str(exc)`) and the structured attributes the custom classes define.
 //! [`is_a`] reproduces the inheritance tree so a later port of
@@ -15,7 +17,7 @@ use std::fmt;
 
 use serde_json::{Map, Value};
 
-use crate::exception_table::EXCEPTION_CLASSES;
+use crate::exception_table::{BUILTIN_EXCEPTION_CLASSES, EXCEPTION_CLASSES};
 
 /// A structured attribute of a custom exception class.
 #[derive(Debug, Clone, PartialEq)]
@@ -36,22 +38,32 @@ pub struct WorkflowError {
     attrs: Vec<(&'static str, Attr)>,
 }
 
-/// The parent of a workflow exception class, `None` for an unknown class.
-/// A root class has the parent `"Exception"`.
+/// The parent of a workflow or builtin exception class, `None` for an
+/// unknown class and for `BaseException`. A workflow root class has the
+/// parent `"Exception"`.
 pub fn parent_of(class: &str) -> Option<&'static str> {
     EXCEPTION_CLASSES
         .iter()
-        .find(|(n, _)| *n == class)
-        .map(|(_, p)| *p)
+        .chain(BUILTIN_EXCEPTION_CLASSES.iter())
+        .find(|(n, _, _)| *n == class)
+        .map(|(_, p, _)| *p)
+        .filter(|p| !p.is_empty())
 }
 
-/// True when `class` is one of the 211 workflow exception classes.
+/// True when `class` is one of the 267 workflow exception classes.
 pub fn is_workflow_class(class: &str) -> bool {
-    parent_of(class).is_some()
+    EXCEPTION_CLASSES.iter().any(|(n, _, _)| *n == class)
 }
 
-/// The class and its ancestors up to and including `"Exception"`, nearest
-/// first. A class that is not a workflow class yields just itself.
+/// True when `class` is a builtin exception class of the table (`OSError`, `ValueError`, ...).
+pub fn is_builtin_class(class: &str) -> bool {
+    BUILTIN_EXCEPTION_CLASSES
+        .iter()
+        .any(|(n, _, _)| *n == class)
+}
+
+/// The class and its ancestors up to and including `"BaseException"`, nearest
+/// first. A class that is in neither table yields just itself.
 pub fn ancestry(class: &str) -> Vec<&str> {
     let mut chain = vec![class];
     let mut cur = class;
@@ -77,6 +89,10 @@ impl WorkflowError {
     /// A Python builtin exception (`IsADirectoryError`, `ValueError`, ...) as
     /// the reader can surface it. Not part of the workflow tree.
     pub fn builtin(class: &'static str, message: impl Into<String>) -> Self {
+        debug_assert!(
+            is_builtin_class(class),
+            "{class} is not in the builtin exception table"
+        );
         WorkflowError {
             class,
             message: message.into(),
@@ -87,8 +103,8 @@ impl WorkflowError {
     fn build(class: &str, message: String, attrs: Vec<(&'static str, Attr)>) -> Self {
         let class = EXCEPTION_CLASSES
             .iter()
-            .find(|(n, _)| *n == class)
-            .map(|(n, _)| *n)
+            .find(|(n, _, _)| *n == class)
+            .map(|(n, _, _)| *n)
             .unwrap_or_else(|| panic!("{class} is not a workflow_state.py exception class"));
         WorkflowError {
             class,

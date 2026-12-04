@@ -1,0 +1,18 @@
+{
+  "id": "state-load-path-double-slash",
+  "kind": "function",
+  "description": "a leading // is kept exactly by POSIX pathlib: IsADirectoryError for '//'",
+  "function": {
+    "python": "parity_wrappers.state_load",
+    "rust_op": "state.load",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "//"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}
