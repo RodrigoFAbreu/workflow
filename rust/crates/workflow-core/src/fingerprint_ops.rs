@@ -155,7 +155,7 @@ fn manifest_fields(call: &Call) -> Result<ManifestFields, BadArgs> {
         Ok(call
             .get(None, name)
             .filter(|v| !v.is_null())
-            .map(crate::pytext::py_str_value))
+            .map(crate::pyfmt::py_str_value))
     };
     Ok(ManifestFields {
         bundle_id: text("bundle_id")?,
@@ -175,7 +175,7 @@ fn changes_section(v: &Value) -> Result<ChangesSection, BadArgs> {
         return Ok(ChangesSection::Unavailable(reason.to_string()));
     }
     let field = |k: &str| v.get(k).ok_or_else(|| format!("section lacks {k}"));
-    let opt = |k: &str| field(k).map(|f| (!f.is_null()).then(|| crate::pytext::py_str_value(f)));
+    let opt = |k: &str| field(k).map(|f| (!f.is_null()).then(|| crate::pyfmt::py_str_value(f)));
     Ok(ChangesSection::Basis {
         previous_id: opt("previous_id")?,
         previous_revision: opt("previous_revision")?,
@@ -451,7 +451,7 @@ pub fn call(
             let revision = c
                 .get(None, "current_revision")
                 .filter(|v| !v.is_null())
-                .map(crate::pytext::py_str_value);
+                .map(crate::pyfmt::py_str_value);
             str_frame(from_latin1(&fp::render_changes_since_review(
                 c.string(None, "work_item_id")?,
                 c.string(None, "stage")?,

@@ -1,7 +1,8 @@
-//! Python text formatting helpers the seams need to reproduce Python's
-//! exception texts byte for byte (D-005): `repr()` of a `str`, the
+//! Text helpers: `repr()` of a `str` and `bytes`, `str.lower()` / `strip()` /
+//! `split()` / `splitlines()`, the `re` classes `\s`, `\d` and `\w` for `str`, the
 //! `UnicodeDecodeError` message of a strict UTF-8 decode, and the
-//! universal-newline translation `subprocess` applies in text mode.
+//! universal-newline translation `subprocess` applies in text mode. The Unicode
+//! tables are generated from Python 3.14 (`pytables`).
 
 /// Python's `repr(str)`, exact: the quote choice and escapes follow CPython
 /// and printability comes from `crate::pytables::PRINTABLE`, generated from
@@ -223,6 +224,67 @@ pub fn decode_text_mode(bytes: &[u8]) -> Result<String, Utf8DecodeError> {
         .replace('\r', "\n"))
 }
 
+/// `re` `\s` (and `str.isspace()`) for a `str` character.
+pub fn is_space(c: char) -> bool {
+    c.is_whitespace() || ('\u{1c}'..='\u{1f}').contains(&c)
+}
+
+/// `re` `\d` for a `str` character (Unicode category Nd).
+pub fn is_decimal(c: char) -> bool {
+    in_ranges(crate::pytables::DECIMAL, c)
+}
+
+/// `re` `\w` for a `str` character.
+pub fn is_word(c: char) -> bool {
+    in_ranges(crate::pytables::WORD, c)
+}
+
+/// True when `unicodedata.category(c)` starts with `P`, `S` or `Z`.
+pub fn is_punct_symbol_space(c: char) -> bool {
+    in_ranges(crate::pytables::PUNCT_SYMBOL_SPACE, c)
+}
+
+/// `str.splitlines(keepends)`: breaks at `\n`, `\r`, `\r\n`, `\v`, `\f`, `\x1c` to `\x1e`,
+/// `\x85`, ` ` and ` `.
+pub fn splitlines(s: &str, keepends: bool) -> Vec<&str> {
+    let mut out = Vec::new();
+    let mut start = 0;
+    let mut chars = s.char_indices().peekable();
+    while let Some((i, c)) = chars.next() {
+        let is_break = matches!(
+            c,
+            '\n' | '\r'
+                | '\u{b}'
+                | '\u{c}'
+                | '\u{1c}'
+                | '\u{1d}'
+                | '\u{1e}'
+                | '\u{85}'
+                | '\u{2028}'
+                | '\u{2029}'
+        );
+        if !is_break {
+            continue;
+        }
+        let mut end = i + c.len_utf8();
+        if c == '\r' && matches!(chars.peek(), Some((_, '\n'))) {
+            chars.next();
+            end += 1;
+        }
+        out.push(&s[start..if keepends { end } else { i }]);
+        start = end;
+    }
+    if start < s.len() {
+        out.push(&s[start..]);
+    }
+    out
+}
+
+/// `str.split()` with no argument: runs of `str.isspace()` characters separate, none yield empty fields.
+pub fn py_split_ws(s: &str) -> Vec<&str> {
+    s.split(is_space).filter(|p| !p.is_empty()).collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -273,5 +335,54 @@ mod tests {
     #[test]
     fn text_mode_translates_newlines() {
         assert_eq!(decode_text_mode(b"a\r\nb\rc\n").unwrap(), "a\nb\nc\n");
+    }
+
+    #[test]
+    fn space_is_the_29_characters_python_reports() {
+        let all: Vec<u32> = (0..0x110000u32)
+            .filter(|&n| char::from_u32(n).is_some_and(is_space))
+            .collect();
+        let mut expected: Vec<u32> = (9..=13).chain(28..=32).collect();
+        expected.extend([0x85, 0xA0, 0x1680, 0x2028, 0x2029, 0x202F, 0x205F, 0x3000]);
+        expected.extend(0x2000..=0x200A);
+        expected.sort_unstable();
+        assert_eq!(all, expected);
+        assert_eq!(all.len(), 29);
+    }
+
+    #[test]
+    fn classes() {
+        assert!(is_decimal('٣') && !is_decimal('²') && is_decimal('7'));
+        assert!(is_word('_') && is_word('é') && is_word('²') && !is_word('-'));
+        assert!(
+            is_punct_symbol_space('-') && is_punct_symbol_space(' ') && !is_punct_symbol_space('a')
+        );
+    }
+
+    #[test]
+    fn splitlines_matches_python() {
+        assert_eq!(splitlines("a\r\nb\nc", false), ["a", "b", "c"]);
+        assert_eq!(splitlines("a\r\nb\n", true), ["a\r\n", "b\n"]);
+        assert_eq!(splitlines("a\u{2028}b\u{85}", false), ["a", "b"]);
+        assert_eq!(splitlines("\n\n", false), ["", ""]);
+        assert!(splitlines("", true).is_empty());
+        assert_eq!(splitlines("a\r", true), ["a\r"]);
+    }
+
+    #[test]
+    fn split_ws_splits_on_isspace_runs() {
+        assert_eq!(py_split_ws(" a\u{1f}b\u{a0}\u{85}c\t"), ["a", "b", "c"]);
+        assert!(py_split_ws(" \n").is_empty());
+    }
+
+    #[test]
+    fn splitlines_without_keepends() {
+        assert_eq!(splitlines("a\nb\r\nc\rd", false), ["a", "b", "c", "d"]);
+        assert_eq!(splitlines("a\n\nb\n", false), ["a", "", "b"]);
+        assert_eq!(
+            splitlines("a\u{2028}b\u{85}c\u{b}d", false),
+            ["a", "b", "c", "d"]
+        );
+        assert_eq!(splitlines("\n", false), [""]);
     }
 }

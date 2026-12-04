@@ -1,0 +1,12 @@
+//! Generic "how Python does it" helpers, in one place: text (`repr`, `lower`,
+//! `split`, `splitlines`, the `re` character classes, UTF-8 decoding), decoded
+//! JSON values (`type`, `str`, `repr`, truthiness, `==`) and POSIX path text.
+//! Workflow-specific error construction lives in `wferr` / `errors`, not here.
+
+mod path;
+mod text;
+mod value;
+
+pub use path::{posix_join, py_path_join, py_path_str};
+pub use text::*;
+pub use value::*;
