@@ -1,0 +1,19 @@
+{
+  "id": "fp-io-bundle-dir-id-trailing-newline",
+  "kind": "function",
+  "description": "re's $ accepts one trailing newline",
+  "function": {
+    "python": "parity_wrappers.fp_resolve_bundle_dir",
+    "rust_op": "fingerprint.resolve_bundle_dir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi\n"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

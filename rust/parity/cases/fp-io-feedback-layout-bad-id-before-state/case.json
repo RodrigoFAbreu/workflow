@@ -1,0 +1,19 @@
+{
+  "id": "fp-io-feedback-layout-bad-id-before-state",
+  "kind": "function",
+  "description": "id validated before the state is read",
+  "function": {
+    "python": "parity_wrappers.fp_resolve_feedback_layout",
+    "rust_op": "fingerprint.resolve_feedback_layout",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "Bad"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

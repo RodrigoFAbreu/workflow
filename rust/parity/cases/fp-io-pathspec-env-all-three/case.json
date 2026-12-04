@@ -1,0 +1,23 @@
+{
+  "id": "fp-io-pathspec-env-all-three",
+  "kind": "function",
+  "description": "all three dropped, an unrelated variable kept",
+  "function": {
+    "python": "parity_wrappers.fp_literal_pathspec_env",
+    "rust_op": "fingerprint.literal_pathspec_env",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "GIT_GLOB_PATHSPECS": "1",
+      "GIT_NOGLOB_PATHSPECS": "1",
+      "GIT_ICASE_PATHSPECS": "1",
+      "WF_KEEP": "kept"
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

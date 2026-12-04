@@ -115,3 +115,90 @@ def fp_render_changes_since_review(work_item_id, stage, current_id, current_revi
         work_item_id=work_item_id, stage=stage, current_id=current_id, current_revision=current_revision,
         sections=[(role, _section(body)) for role, body in sections],
     ).decode("latin-1")
+
+
+# --- workflow_fingerprint file IO without git (port step 2b-i) ---------------
+# `repo_root` and directories are strings relative to the case's working
+# directory; a `Path` result becomes `str`.
+
+import os  # noqa: E402
+import types  # noqa: E402
+
+
+def fp_literal_pathspec_env(extra):
+    """Put `extra` in the environment, call it; answer the sorted keys and the values of `extra`."""
+    os.environ.update(extra)
+    env = fp.literal_pathspec_env()
+    return {"keys": sorted(env), "extra": {k: env.get(k) for k in extra}}
+
+
+def fp_validate_repo_relative_file(repo_root, field_name, value):
+    return str(fp._validate_repo_relative_file(Path(repo_root), field_name, value))
+
+
+def fp_resolve_bundle_dir(repo_root, work_item_id, stage=None):
+    return str(fp.resolve_bundle_dir(Path(repo_root), work_item_id, stage=stage))
+
+
+def fp_load_feedback_layout_work_items(repo_root):
+    return fp._load_feedback_layout_work_items(Path(repo_root))
+
+
+def fp_resolve_feedback_layout(repo_root, work_item_id):
+    return fp.resolve_feedback_layout(Path(repo_root), work_item_id)
+
+
+def fp_resolve_feedback_dir(repo_root, work_item_id):
+    return str(fp.resolve_feedback_dir(Path(repo_root), work_item_id))
+
+
+def fp_ensure_feedback_dir(repo_root, work_item_id):
+    return str(fp.ensure_feedback_dir(Path(repo_root), work_item_id))
+
+
+def fp_resolve_feedback_path_contract(repo_root, work_item_id):
+    return fp.resolve_feedback_path_contract(Path(repo_root), work_item_id)
+
+
+def fp_resolve_functional_review_consumed_marker_path(repo_root, work_item_id):
+    return str(fp.resolve_functional_review_consumed_marker_path(Path(repo_root), work_item_id))
+
+
+def fp_snapshot_directory_file_hashes(directory):
+    return fp._snapshot_directory_file_hashes(Path(directory))
+
+
+def fp_verify_relocation_file_set_complete(source_snapshot, dest_dir):
+    return fp.verify_relocation_file_set_complete(source_snapshot, Path(dest_dir))
+
+
+def fp_relocate_flat_bundle_to_scoped_layout(repo_root, work_item_id):
+    return fp.relocate_flat_bundle_to_scoped_layout(Path(repo_root), work_item_id)
+
+
+def fp_resolve_rejected_marker_path(repo_root, work_item_id):
+    return str(fp.resolve_rejected_marker_path(Path(repo_root), work_item_id))
+
+
+def fp_assert_bundle_not_rejected(repo_root, work_item_id):
+    return fp.assert_bundle_not_rejected(Path(repo_root), work_item_id)
+
+
+def fp_withdraw_bundle(repo_root, work_item_id, reason):
+    """`uuid.uuid4().hex` is the counter 1, 2, ... as 32 hex digits (D-005); the Rust side is `SequenceIds`."""
+    counter = iter(range(1, 1 << 30))
+    fp.uuid = types.SimpleNamespace(
+        uuid4=lambda: types.SimpleNamespace(hex="%032x" % next(counter))
+    )
+    return str(fp.withdraw_bundle(Path(repo_root), work_item_id, reason))
+
+
+def fp_clear_rejected_marker_if_present(repo_root, work_item_id):
+    return fp.clear_rejected_marker_if_present(Path(repo_root), work_item_id)
+
+
+def fp_after_mkdir(dirs, func, args):
+    """Create the (possibly empty) directories an input tree cannot hold, then run the named wrapper."""
+    for d in dirs:
+        os.makedirs(d, exist_ok=True)
+    return globals()["fp_" + func.lstrip("_")](*args)

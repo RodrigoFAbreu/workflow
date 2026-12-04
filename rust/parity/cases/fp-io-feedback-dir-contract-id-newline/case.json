@@ -1,0 +1,19 @@
+{
+  "id": "fp-io-feedback-dir-contract-id-newline",
+  "kind": "function",
+  "description": "trailing newline in the id",
+  "function": {
+    "python": "parity_wrappers.fp_resolve_feedback_path_contract",
+    "rust_op": "fingerprint.resolve_feedback_path_contract",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi\n"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

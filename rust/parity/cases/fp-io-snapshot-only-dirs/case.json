@@ -1,0 +1,25 @@
+{
+  "id": "fp-io-snapshot-only-dirs",
+  "kind": "function",
+  "description": "only empty directories",
+  "function": {
+    "python": "parity_wrappers.fp_after_mkdir",
+    "rust_op": "fingerprint.after_mkdir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "d/a/b",
+      "d/c"
+    ],
+    "_snapshot_directory_file_hashes",
+    [
+      "d"
+    ]
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

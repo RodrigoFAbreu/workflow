@@ -1,0 +1,20 @@
+{
+  "id": "fp-io-withdraw-preexisting-marker",
+  "kind": "function",
+  "description": "a previous marker is overwritten, then removed",
+  "function": {
+    "python": "parity_wrappers.fp_withdraw_bundle",
+    "rust_op": "fingerprint.withdraw_bundle",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "r"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

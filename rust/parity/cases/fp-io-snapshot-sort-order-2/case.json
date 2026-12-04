@@ -1,0 +1,23 @@
+{
+  "id": "fp-io-snapshot-sort-order-2",
+  "kind": "function",
+  "description": "component order again",
+  "function": {
+    "python": "parity_wrappers.fp_snapshot_directory_file_hashes",
+    "rust_op": "fingerprint._snapshot_directory_file_hashes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "d"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "d/a-b": "0o000",
+    "d/a/z": "0o000",
+    "d/a0": "0o000"
+  }
+}

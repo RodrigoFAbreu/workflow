@@ -1,0 +1,19 @@
+{
+  "id": "fp-io-feedback-dir-ensure-root-slash",
+  "kind": "function",
+  "description": "repo root spelled with a trailing slash",
+  "function": {
+    "python": "parity_wrappers.fp_ensure_feedback_dir",
+    "rust_op": "fingerprint.ensure_feedback_dir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "repo/",
+    "wi"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

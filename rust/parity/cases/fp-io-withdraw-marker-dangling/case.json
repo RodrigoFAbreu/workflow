@@ -1,0 +1,20 @@
+{
+  "id": "fp-io-withdraw-marker-dangling",
+  "kind": "function",
+  "description": "the marker is a dangling symlink: the write creates its target",
+  "function": {
+    "python": "parity_wrappers.fp_withdraw_bundle",
+    "rust_op": "fingerprint.withdraw_bundle",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "r"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

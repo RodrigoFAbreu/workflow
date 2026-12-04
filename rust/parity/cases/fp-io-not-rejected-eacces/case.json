@@ -1,0 +1,22 @@
+{
+  "id": "fp-io-not-rejected-eacces",
+  "kind": "function",
+  "description": "cannot search .ai-review: treated as present",
+  "function": {
+    "python": "parity_wrappers.fp_assert_bundle_not_rejected",
+    "rust_op": "fingerprint.assert_bundle_not_rejected",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    ".ai-review": "0o000"
+  }
+}

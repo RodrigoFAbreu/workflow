@@ -1,0 +1,19 @@
+{
+  "id": "fp-io-clear-rejected-loop",
+  "kind": "function",
+  "description": "a loop symlink: exists() is False",
+  "function": {
+    "python": "parity_wrappers.fp_clear_rejected_marker_if_present",
+    "rust_op": "fingerprint.clear_rejected_marker_if_present",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

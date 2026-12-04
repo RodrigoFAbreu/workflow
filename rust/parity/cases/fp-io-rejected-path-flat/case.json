@@ -1,0 +1,19 @@
+{
+  "id": "fp-io-rejected-path-flat",
+  "kind": "function",
+  "description": "flat",
+  "function": {
+    "python": "parity_wrappers.fp_resolve_rejected_marker_path",
+    "rust_op": "fingerprint.resolve_rejected_marker_path",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

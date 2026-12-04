@@ -1,0 +1,25 @@
+{
+  "id": "fp-io-relocate-ok-empty-flat",
+  "kind": "function",
+  "description": "an empty flat directory moves",
+  "function": {
+    "python": "parity_wrappers.fp_after_mkdir",
+    "rust_op": "fingerprint.after_mkdir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      ".ai-review/current"
+    ],
+    "relocate_flat_bundle_to_scoped_layout",
+    [
+      ".",
+      "wi"
+    ]
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

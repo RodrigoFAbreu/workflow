@@ -1,0 +1,23 @@
+{
+  "id": "fp-io-validate-file-unreadable-file-ok",
+  "kind": "function",
+  "description": "mode 000 file is still a regular file",
+  "function": {
+    "python": "parity_wrappers.fp_validate_repo_relative_file",
+    "rust_op": "fingerprint._validate_repo_relative_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "plan_path",
+    "f.md"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "f.md": "0o000"
+  }
+}

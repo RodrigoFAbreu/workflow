@@ -1,0 +1,18 @@
+{
+  "id": "fp-io-load-work-items-root-subdir",
+  "kind": "function",
+  "description": "repo root is a subdirectory",
+  "function": {
+    "python": "parity_wrappers.fp_load_feedback_layout_work_items",
+    "rust_op": "fingerprint._load_feedback_layout_work_items",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "repo"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

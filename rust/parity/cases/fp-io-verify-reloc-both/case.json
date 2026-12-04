@@ -1,0 +1,24 @@
+{
+  "id": "fp-io-verify-reloc-both",
+  "kind": "function",
+  "description": "missing and mismatched, sorted",
+  "function": {
+    "python": "parity_wrappers.fp_verify_relocation_file_set_complete",
+    "rust_op": "fingerprint.verify_relocation_file_set_complete",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "a": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "b": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c",
+      "c": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d",
+      "n": "8ce86a6ae65d3692e7305e2c58ac62eebd97d3d943e093f577da25c36988246b"
+    },
+    "d"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}
