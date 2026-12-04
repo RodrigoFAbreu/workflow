@@ -48,6 +48,7 @@ fn lit(v: &str) -> Value {
 // ---------------------------------------------------------------------------
 
 /// `plan_approval_step_class(step)` (line 3622).
+/// Shared with slice 3c; do not port again.
 pub fn plan_approval_step_class(step: &str) -> Result<&'static str, WorkflowError> {
     if PLAN_APPROVAL_DESTRUCTIVE_STEPS.contains(&step) {
         return Ok(DESTRUCTIVE);
@@ -83,6 +84,7 @@ fn read_file_json(
 
 /// `read_plan_approval_guard(repo_root, path)` (line 3636): the guard body, `None`
 /// when not held; an undecidable guard fails closed.
+/// Shared with slice 3c; do not port again.
 pub fn read_plan_approval_guard(
     repo_root: &Path,
     path: &Path,
@@ -109,6 +111,7 @@ pub fn read_plan_approval_guard(
 }
 
 /// `read_plan_approval_journal(repo_root, path)` (line 3352).
+/// Shared with slice 3c; do not port again.
 pub fn read_plan_approval_journal(
     repo_root: &Path,
     path: &Path,
@@ -176,6 +179,7 @@ pub fn read_plan_approval_journal(
 }
 
 /// `assert_plan_approval_journal_owner(repo_root, owner_token, path)` (line 3408).
+/// Shared with slice 3c; do not port again.
 pub fn assert_plan_approval_journal_owner(
     repo_root: &Path,
     owner_token: &str,
@@ -211,6 +215,7 @@ pub fn plan_approval_owner_progress_path(repo_root: &Path, owner_token: &str) ->
 }
 
 /// `read_plan_approval_owner_progress(repo_root, owner_token)` (line 3909).
+/// Shared with slice 3c; do not port again.
 pub fn read_plan_approval_owner_progress(
     repo_root: &Path,
     owner_token: &str,
@@ -238,7 +243,8 @@ pub fn read_plan_approval_owner_progress(
 }
 
 /// `plan_approval_guard_release_authorization_literal(guard)` (line 4042).
-fn release_authorization_literal(guard: &Value) -> String {
+/// Shared with slice 3c; do not port again.
+pub fn release_authorization_literal(guard: &Value) -> String {
     format!(
         "release plan-approval guard {} step {} class {}",
         str_of(guard, "lease_id"),
@@ -257,7 +263,8 @@ fn str_of(v: &Value, key: &str) -> String {
 }
 
 /// `_live_holder_message(subject, held, guard_file)` (line 1890).
-fn live_holder_message(subject: &str, held: &Value, guard_file: &Path) -> String {
+/// Shared with slice 3c; do not port again.
+pub fn live_holder_message(subject: &str, held: &Value, guard_file: &Path) -> String {
     format!(
         "{subject} (lease {}, step {}, class {}) belongs to this session's own owner token, and the process holding the guard's lock is still running -- a second window of the same owner must not open beside it. Wait for that window to finish and retry; if it is certain that process is not doing this work, find it with `fuser {}` and stop it. A crashed holder holds nothing: its leftover guard is reclaimed by the next entry, with no further step",
         repr_get(held, "lease_id"),
@@ -607,7 +614,8 @@ fn acquire_locked(
 
 /// `_release_plan_approval_guard_locked(repo_root, lease_id, path)` (line 3860):
 /// compare-and-delete on `lease_id`. The caller holds the guard-mutation lock.
-fn release_locked(
+/// Shared with slice 3c; do not port again.
+pub fn release_locked(
     repo_root: &Path,
     lease_id: Option<&Value>,
     path: &Path,

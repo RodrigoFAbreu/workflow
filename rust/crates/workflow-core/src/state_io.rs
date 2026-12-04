@@ -243,6 +243,12 @@ pub(crate) fn loads_raw(raw: &[u8]) -> Result<Value, LoadFail> {
             e.class_name(),
             e.message().to_owned(),
         ))),
+        // A variant added later: any other failure to decode is a ValueError here, uncaught as in Python.
+        #[allow(unreachable_patterns)]
+        Err(other) => Err(LoadFail::Other(WorkflowError::builtin(
+            "ValueError",
+            format!("{other:?}"),
+        ))),
     }
 }
 
@@ -447,6 +453,7 @@ fn pins_of(item: &Value) -> Result<Vec<Value>, WorkflowError> {
 /// the string hash seed; here ids are visited in the pre-state's order, then the
 /// new ones. Only the choice of the first refusal can differ, when two work
 /// items break the rule in one write.
+/// Shared with slice 3c; do not port again.
 pub fn assert_technical_review_block_pins_monotonic(
     previous_state: &Value,
     new_state: &Value,

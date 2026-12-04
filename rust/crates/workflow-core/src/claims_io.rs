@@ -52,6 +52,7 @@ const NOT_READABLE_SUFFIX: &str =
 
 /// `_assert_not_symlink(path, what)` (line 5959): the claims directory and the
 /// record must be real objects.
+/// Shared with slice 3c; do not port again.
 pub fn assert_not_symlink(path: &Path, what: &str) -> Result<(), WorkflowError> {
     match std::fs::symlink_metadata(path) {
         Ok(m) if m.file_type().is_symlink() => Err(ownership_unavailable(format!(
@@ -169,6 +170,7 @@ pub fn describe_unreadable_record(path: &Path) -> Option<Value> {
 }
 
 /// `observation_id(raw)` (line 6082): the sha256 of the exact bytes, or `"absent"`.
+/// Shared with slice 3c; do not port again.
 pub fn observation_id(raw: Option<&[u8]>) -> String {
     match raw {
         None => ABSENT_OBSERVATION.to_owned(),
@@ -178,6 +180,7 @@ pub fn observation_id(raw: Option<&[u8]>) -> String {
 
 /// `unreadable_observation_id(descriptor)` (line 6076): sha256 of the domain tag plus
 /// the compact, sorted JSON of the descriptor.
+/// Shared with slice 3c; do not port again.
 pub fn unreadable_observation_id(descriptor: &Value) -> Result<String, WorkflowError> {
     let mut payload = UNREADABLE_OBSERVATION_DOMAIN.to_vec();
     payload.extend_from_slice(dumps_compact_sorted(descriptor)?.as_bytes());
@@ -421,6 +424,7 @@ fn entry_keys_differ(entry: &Value) -> Result<bool, WorkflowError> {
 }
 
 /// `validate_worktree_identity(data)` (line 19672).
+/// Shared with slice 3c; do not port again.
 pub fn validate_worktree_identity(data: &Value) -> Result<(), WorkflowError> {
     for key in [
         "repo_root",
