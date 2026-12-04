@@ -3,6 +3,7 @@
 
 use workflow_core::json::{
     canonical_state_bytes, compact_sorted_bytes, parse_state, JsonError, MAX_INT_DIGITS,
+    MAX_NESTING,
 };
 
 fn data(name: &str) -> Vec<u8> {
@@ -207,4 +208,58 @@ fn the_repository_state_file_round_trips_exactly() {
     };
     let value = parse_state(&bytes).unwrap();
     assert_eq!(canonical_state_bytes(&value).unwrap(), bytes);
+}
+
+fn nested(levels: usize) -> String {
+    format!("{}1{}", "[".repeat(levels), "]".repeat(levels))
+}
+
+#[test]
+fn nesting_limit_is_127() {
+    assert!(parse_state(nested(MAX_NESTING).as_bytes()).is_ok());
+    assert_eq!(
+        parse_state(nested(MAX_NESTING + 1).as_bytes()),
+        Err(JsonError::NestingTooDeep)
+    );
+    let objs = format!("{}1{}", "{\"a\":".repeat(128), "}".repeat(128));
+    assert_eq!(parse_state(objs.as_bytes()), Err(JsonError::NestingTooDeep));
+    assert_eq!(
+        JsonError::NestingTooDeep.to_string(),
+        "the state nests deeper than 127 levels, refused"
+    );
+}
+
+fn shim(request: &str) -> String {
+    use std::io::Write;
+    let mut child = std::process::Command::new(env!("CARGO_BIN_EXE_workflow-core-parity-shim"))
+        .stdin(std::process::Stdio::piped())
+        .stdout(std::process::Stdio::piped())
+        .spawn()
+        .unwrap();
+    child
+        .stdin
+        .take()
+        .unwrap()
+        .write_all(request.as_bytes())
+        .unwrap();
+    String::from_utf8(child.wait_with_output().unwrap().stdout).unwrap()
+}
+
+#[test]
+fn shim_nesting_125_is_written_and_126_is_an_exception_frame() {
+    // The shim reads the request with the state rules: the request wraps the state
+    // in two containers, so the state may nest 125 levels there.
+    let ok = shim(&format!(
+        r#"{{"op":"state.serialize","args":[{}]}}"#,
+        nested(125)
+    ));
+    assert!(ok.starts_with("#bytes\n["), "{ok}");
+    let bad = shim(&format!(
+        r#"{{"op":"state.serialize","args":[{}]}}"#,
+        nested(126)
+    ));
+    assert_eq!(
+        bad,
+        "#exception\nJsonError: the state nests deeper than 127 levels, refused"
+    );
 }

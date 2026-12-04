@@ -1,0 +1,18 @@
+{
+  "id": "state-serialize-nesting-129",
+  "kind": "function",
+  "description": "DIVERGENCE (nesting limit): Python writes 129 nested arrays, Rust refuses with NestingTooDeep",
+  "function": {
+    "python": "workflow_state._serialize_state",
+    "rust_op": "state.serialize",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {"a": [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

@@ -8,8 +8,8 @@
 //! - a number with `.`, `e` or `E` (a float) is refused, at read and at write;
 //! - a lone UTF-16 surrogate escape is refused at read time (D-006); Python
 //!   accepts it on read and fails only on write;
-//! - nesting deeper than serde_json's recursion limit (128) is refused, where
-//!   Python's limit is its interpreter recursion limit (about 1000).
+//! - nesting deeper than serde_json's recursion limit (127 containers deep) is refused with
+//!   `NestingTooDeep`, where Python's limit is its recursion limit (about 1000).
 
 use std::fmt;
 
@@ -17,6 +17,10 @@ use serde_json::Value;
 
 /// CPython's `sys.get_int_max_str_digits()` default.
 pub const MAX_INT_DIGITS: usize = 4300;
+
+/// The deepest container nesting serde_json accepts (its limit of 128 counts
+/// the scalar level: 127 nested containers parse, 128 are refused).
+pub const MAX_NESTING: usize = 127;
 
 /// Why a state file could not be read or written.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -31,6 +35,8 @@ pub enum JsonError {
     FloatRefused(String),
     /// An integer with more digits than CPython's int-string limit.
     IntegerTooLarge(usize),
+    /// Nesting deeper than serde_json's recursion limit.
+    NestingTooDeep,
 }
 
 impl fmt::Display for JsonError {
@@ -44,6 +50,9 @@ impl fmt::Display for JsonError {
             JsonError::Syntax(m) => write!(f, "invalid JSON: {m}"),
             JsonError::FloatRefused(t) => {
                 write!(f, "floating-point number {t} is outside the parity domain (D-007), refused")
+            }
+            JsonError::NestingTooDeep => {
+                write!(f, "the state nests deeper than {MAX_NESTING} levels, refused")
             }
             // Python 3.14's `ValueError` text, verbatim.
             JsonError::IntegerTooLarge(n) => write!(
@@ -62,6 +71,9 @@ pub fn parse_state(bytes: &[u8]) -> Result<Value, JsonError> {
     let text = std::str::from_utf8(bytes).map_err(|e| JsonError::InvalidUtf8(e.to_string()))?;
     let value: Value = serde_json::from_str(text).map_err(|e| {
         let m = e.to_string();
+        if m.contains("recursion limit") {
+            return JsonError::NestingTooDeep;
+        }
         if (m.contains("surrogate") || m.contains("hex escape")) && has_lone_surrogate(text) {
             JsonError::LoneSurrogate(m)
         } else {
