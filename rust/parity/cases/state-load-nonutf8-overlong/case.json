@@ -1,0 +1,18 @@
+{
+  "id": "state-load-nonutf8-overlong",
+  "kind": "function",
+  "description": "an overlong encoding (C0 80)",
+  "function": {
+    "python": "parity_wrappers.state_load",
+    "rust_op": "state.load",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "state.json"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}
