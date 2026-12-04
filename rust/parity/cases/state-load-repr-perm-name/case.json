@@ -1,0 +1,21 @@
+{
+  "id": "state-load-repr-perm-name",
+  "kind": "function",
+  "description": "an unreadable file with such a name: PermissionError with the exact repr",
+  "function": {
+    "python": "parity_wrappers.state_load",
+    "rust_op": "state.load",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "w ­​　͸😀'\"\\"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "w ­​　͸😀'\"\\": "0o000"
+  }
+}

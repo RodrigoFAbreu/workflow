@@ -193,7 +193,7 @@ reproduce case in the other direction, so "divergence id in a reproduce case"
 shows up as exactly that ERROR.
 
 Registered divergences: `DIV-LONE-SURROGATE`, `DIV-FLOAT`, `DIV-NESTING`,
-`DIV-CORRUPT-STATE`, `DIV-STATE-NOT-UTF8`.
+`DIV-CORRUPT-STATE`, `DIV-STATE-NOT-UTF8`, `DIV-NONUTF8-PATH-STR`.
 
 ## Plugging in a Rust crate
 

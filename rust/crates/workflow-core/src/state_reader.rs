@@ -113,7 +113,10 @@ fn repr_units(units: &[Unit]) -> String {
             Unit::Esc(_) => None,
         })
         .collect();
-    let stand_in = (0x4e00u32..).filter_map(char::from_u32).find(|c| !chars.contains(c)).unwrap();
+    let stand_in = (0x4e00u32..)
+        .filter_map(char::from_u32)
+        .find(|c| !chars.contains(c))
+        .unwrap();
     let text: String = units
         .iter()
         .map(|u| match u {
@@ -134,11 +137,6 @@ fn repr_units(units: &[Unit]) -> String {
         }
     }
     out
-}
-
-/// `repr(str)` of an ordinary string (exact: `pyfmt::py_repr_str`).
-pub fn py_repr_str(s: &str) -> String {
-    crate::pyfmt::py_repr_str(s)
 }
 
 /// `repr(str(Path(p)))`, a non-UTF-8 byte shown as `\udcXX` like Python's surrogateescape.
@@ -269,11 +267,38 @@ mod tests {
     }
 
     #[test]
-    fn repr_follows_python() {
-        assert_eq!(py_repr_str("a"), "'a'");
-        assert_eq!(py_repr_str("it's"), "\"it's\"");
-        assert_eq!(py_repr_str("it's \"q\""), "'it\\'s \"q\"'");
-        assert_eq!(py_repr_str("a\\b\n"), "'a\\\\b\\n'");
+    fn repr_of_names_is_pythons_exactly() {
+        // Expected texts generated with Python 3.14: repr(name).
+        let names = [
+            ("a\u{80}\u{9f}b", "'a\\x80\\x9fb'"),
+            ("nb\u{a0}sp", "'nb\\xa0sp'"),
+            ("soft\u{ad}hyphen", "'soft\\xadhyphen'"),
+            ("zw\u{200b}sp", "'zw\\u200bsp'"),
+            ("ideo\u{3000}space", "'ideo\\u3000space'"),
+            ("pua\u{e000}", "'pua\\ue000'"),
+            ("unassigned\u{378}", "'unassigned\\u0378'"),
+            ("emoji\u{1f600}", "'emoji\u{1f600}'"),
+            ("it's", "\"it's\""),
+            ("say \"hi\"", "'say \"hi\"'"),
+            ("both ' and \"", "'both \\' and \"'"),
+            ("back\\slash", "'back\\\\slash'"),
+            ("tab\u{9}here\u{a}", "'tab\\there\\n'"),
+        ];
+        for (name, want) in names {
+            assert_eq!(py_repr_path(Path::new(name)), want, "{name:?}");
+        }
+        // Mixed with non-UTF-8 bytes (surrogateescape): the quote choice still follows Python.
+        use std::ffi::OsStr;
+        let mixed: [(&[u8], &str); 2] = [
+            (
+                &[0x61, 0xff, 0x62, 0x27, 0xe3, 0x80, 0x80],
+                "\"a\\udcffb'\\u3000\"",
+            ),
+            (&[0x71, 0x22, 0x80, 0x27], "'q\"\\udc80\\''"),
+        ];
+        for (raw, want) in mixed {
+            assert_eq!(py_repr_path(Path::new(OsStr::from_bytes(raw))), want);
+        }
     }
 
     #[test]
