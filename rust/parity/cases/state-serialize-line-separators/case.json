@@ -1,0 +1,18 @@
+{
+  "id": "state-serialize-line-separators",
+  "kind": "function",
+  "description": "DEL, U+2028 and U+2029 are written raw",
+  "function": {
+    "python": "workflow_state._serialize_state",
+    "rust_op": "state.serialize",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {"s": "a\u007fb\u2028c\u2029d"}
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

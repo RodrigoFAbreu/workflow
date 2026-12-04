@@ -1,0 +1,64 @@
+//! Parity-harness shim of `workflow-core` (see `rust/parity/README.md`):
+//! reads `{"op", "args", "kwargs"}` on stdin, writes one framed result.
+
+use std::io::{Read, Write};
+use std::process::ExitCode;
+
+use workflow_core::json::{canonical_state_bytes, compact_sorted_bytes, parse_state, JsonError};
+
+fn frame(tag: &str, payload: &[u8]) -> ExitCode {
+    let mut out = std::io::stdout().lock();
+    let ok = out.write_all(format!("#{tag}\n").as_bytes()).is_ok()
+        && out.write_all(payload).is_ok()
+        && out.flush().is_ok();
+    if ok {
+        ExitCode::SUCCESS
+    } else {
+        ExitCode::from(2)
+    }
+}
+
+/// The exception frame text: Python's class name where one exists, else `JsonError`.
+fn exception(err: &JsonError) -> ExitCode {
+    let class = match err {
+        JsonError::IntegerTooLarge(_) => "ValueError",
+        _ => "JsonError",
+    };
+    frame("exception", format!("{class}: {err}").as_bytes())
+}
+
+fn main() -> ExitCode {
+    let mut input = Vec::new();
+    if std::io::stdin().read_to_end(&mut input).is_err() {
+        eprintln!("workflow-core-parity-shim: cannot read stdin");
+        return ExitCode::from(2);
+    }
+    // The request is read with the state rules (floats and lone surrogates refused).
+    let request = match parse_state(&input) {
+        Ok(v) => v,
+        Err(e) => return exception(&e),
+    };
+    let op = request.get("op").and_then(|v| v.as_str()).unwrap_or("");
+    let arg0 = request.get("args").and_then(|a| a.get(0));
+    match (op, arg0) {
+        ("state.serialize", Some(state)) => match canonical_state_bytes(state) {
+            Ok(bytes) => frame("bytes", &bytes),
+            Err(e) => exception(&e),
+        },
+        // `args[0]` is the state as text; it is parsed again, then written compact.
+        ("json.parse_state", Some(text)) => {
+            let Some(text) = text.as_str() else {
+                eprintln!("workflow-core-parity-shim: json.parse_state needs a string argument");
+                return ExitCode::from(2);
+            };
+            match parse_state(text.as_bytes()).and_then(|v| compact_sorted_bytes(&v)) {
+                Ok(bytes) => frame("json", &bytes),
+                Err(e) => exception(&e),
+            }
+        }
+        _ => {
+            eprintln!("workflow-core-parity-shim: unknown op or missing args: {op:?}");
+            ExitCode::from(2)
+        }
+    }
+}
