@@ -30,6 +30,7 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 
 - Question: when the Rust components are released and how they are installed during shadow mode.
 - Outcome: no Rust component releases during the port; CI artifacts only; shadow mode installs from a pinned commit build. The `rs-<component>-vX.Y.Z` release automation is designed and agreed as its own joint decision before shadow mode starts. The Manager's discovery test (non-`v<semver>` releases are ignored) lands in a later item so that release design starts from a proven invariant.
+- Follow-up: item 0's `rust/deny.toml` sets `allow-wildcard-paths = true`, because the workspace's own path dependencies carry no version and nothing is published. It flips back (versioned path dependencies, no wildcard allowance) when the `rs-<component>` release design lands, since a published crate needs versioned path dependencies.
 - Decided by: both lanes (proposal: Controller lane).
 
 ## D-004: step 3 porting order by function inventory (reserved)
