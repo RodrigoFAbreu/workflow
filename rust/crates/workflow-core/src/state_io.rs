@@ -27,8 +27,8 @@ use crate::constants::{DEFAULT_STATE_PATH, STATE_LOCK_PATH};
 use crate::errors::WorkflowError;
 use crate::json::canonical_state_bytes;
 use crate::pyfmt::os::{
-    errno_error, mkdir_parents_exist_ok, oserror, path_text, py_join, py_name, py_parent,
-    unlink_missing_ok, EAGAIN, O_NOFOLLOW,
+    errno_error, mkdir_parents_exist_ok, oserror, path_text, py_join, py_name, py_normalize,
+    py_parent, unlink_missing_ok, EAGAIN, O_NOFOLLOW,
 };
 use crate::pyfmt::{py_eq, py_repr_value as py_repr_json, py_truthy, py_type_name};
 use crate::pyjson::{loads_bytes, LoadsBytesError, LoadsError};
@@ -370,6 +370,7 @@ pub fn publish_state_file(
     state: &Value,
     temp: &dyn TempRoot,
 ) -> Result<(), WorkflowError> {
+    let full_path = &py_normalize(full_path); // `Path("x.json/")` is `x.json`, `Path("")` is `.`
     let parent = py_parent(full_path);
     mkdir_parents_exist_ok(&parent)?;
     let prefix = format!(".{}-", py_name(full_path));
@@ -433,16 +434,60 @@ fn unhashable(v: &Value) -> Option<WorkflowError> {
     }
 }
 
-fn pins_of(item: &Value) -> Result<Vec<Value>, WorkflowError> {
-    let pins = or_empty_list(attr_get(item, "technical_review_block_pins")?);
-    match pins {
-        Value::Array(a) => Ok(a),
-        // Iterating a dict or a str yields keys or characters; pins are lists in every state the Workflow writes.
+/// `iter(x)` of a JSON value: list elements, dict keys, str characters; anything else is the
+/// `TypeError` of a non-iterable.
+fn py_iter(x: &Value) -> Result<Vec<Value>, WorkflowError> {
+    match x {
+        Value::Array(a) => Ok(a.clone()),
+        Value::Object(o) => Ok(o.keys().map(|k| Value::String(k.clone())).collect()),
+        Value::String(t) => Ok(t.chars().map(|c| Value::String(c.to_string())).collect()),
         other => Err(WorkflowError::builtin(
-            "AttributeError",
-            format!("'{}' object has no attribute 'get'", py_type_name(&other)),
+            "TypeError",
+            format!("'{}' object is not iterable", py_type_name(other)),
         )),
     }
+}
+
+/// `len(x)`: an int or bool raises `TypeError`.
+fn py_len(x: &Value) -> Result<usize, WorkflowError> {
+    match x {
+        Value::Array(a) => Ok(a.len()),
+        Value::Object(o) => Ok(o.len()),
+        Value::String(t) => Ok(t.chars().count()),
+        other => Err(WorkflowError::builtin(
+            "TypeError",
+            format!("object of type '{}' has no len()", py_type_name(other)),
+        )),
+    }
+}
+
+/// `set(x)`: a list of unhashable elements raises; the result is only used for its emptiness.
+fn py_set_of(x: &Value) -> Result<Vec<Value>, WorkflowError> {
+    let items = py_iter(x)?;
+    for v in &items {
+        if let Some(e) = unhashable(v) {
+            let msg = e.message().replace("as a dict key", "as a set element");
+            return Err(WorkflowError::builtin("TypeError", msg));
+        }
+    }
+    Ok(items)
+}
+
+/// `(item.get("technical_review_block_pins") or [])`; the container may be any truthy JSON value.
+fn pins_of(item: &Value) -> Result<Value, WorkflowError> {
+    Ok(or_empty_list(attr_get(
+        item,
+        "technical_review_block_pins",
+    )?))
+}
+
+/// `{pin.get("bundle_id"): pin for pin in pins}`'s iteration: each element must be dict-like.
+fn pin_elements(pins: &Value) -> Result<Vec<Value>, WorkflowError> {
+    let items = py_iter(pins)?;
+    for pin in &items {
+        attr_get(pin, "bundle_id")?;
+    }
+    Ok(items)
 }
 
 /// `_assert_technical_review_block_pins_monotonic(previous_state, new_state)`
@@ -460,34 +505,47 @@ pub fn assert_technical_review_block_pins_monotonic(
 ) -> Result<(), WorkflowError> {
     let prev_work_items = or_empty(attr_get(&or_empty(Some(previous_state)), "work_items")?);
     let new_work_items = or_empty(attr_get(&or_empty(Some(new_state)), "work_items")?);
-    let mut ids: Vec<String> = Vec::new();
+    // `set(prev) | set(new)`: a dict gives its keys, a list its elements, a str its characters;
+    // anything else raises. Visited in that order (Python's depends on the hash seed).
+    let mut ids: Vec<Value> = Vec::new();
     for items in [&prev_work_items, &new_work_items] {
-        if let Value::Object(o) = items {
-            for k in o.keys() {
-                if !ids.contains(k) {
-                    ids.push(k.clone());
-                }
+        for k in py_set_of(items)? {
+            if !ids.iter().any(|seen| py_eq(seen, &k)) {
+                ids.push(k);
             }
         }
     }
+    let item_of = |items: &Value, id: &Value| -> Result<Option<Value>, WorkflowError> {
+        attr_get(items, "")?; // `items.get(...)`: only a dict has `get`
+        Ok(match (items, id) {
+            (Value::Object(o), Value::String(k)) => o.get(k).cloned(),
+            _ => None,
+        })
+    };
     for work_item_id in ids {
-        let prev_work_item = or_empty(attr_get(&prev_work_items, &work_item_id)?);
-        let prev_pins = pins_of(&prev_work_item)?;
-        let new_work_item = attr_get(&new_work_items, &work_item_id)?;
+        let shown = match &work_item_id {
+            Value::String(t) => t.clone(),
+            other => py_repr_json(other),
+        };
+        let prev_work_item = or_empty(item_of(&prev_work_items, &work_item_id)?.as_ref());
+        let prev_pins_value = pins_of(&prev_work_item)?;
+        let new_work_item = item_of(&new_work_items, &work_item_id)?;
         let Some(new_work_item) = new_work_item.filter(|v| !v.is_null()) else {
-            if !prev_pins.is_empty() {
+            if py_truthy(&prev_pins_value) {
+                let n = py_len(&prev_pins_value)?;
                 return Err(WorkflowError::new(
                     "PinLedgerMonotonicityError",
                     format!(
-                        "{work_item_id}: technical_review_block_pins had {} entr{} in the pre-state but the work item is absent from the candidate state",
-                        prev_pins.len(),
-                        if prev_pins.len() == 1 { "y" } else { "ies" }
+                        "{shown}: technical_review_block_pins had {n} entr{} in the pre-state but the work item is absent from the candidate state",
+                        if n == 1 { "y" } else { "ies" }
                     ),
                 ));
             }
             continue;
         };
-        let new_pins = pins_of(new_work_item)?;
+        let new_pins_value = pins_of(&new_work_item)?;
+        let new_pins = pin_elements(&new_pins_value)?;
+        let work_item_id = shown;
         let mut new_by_bundle: Vec<(Value, Value)> = Vec::new();
         for pin in &new_pins {
             let bundle = attr_get(pin, "bundle_id")?.cloned().unwrap_or(Value::Null);
@@ -500,6 +558,7 @@ pub fn assert_technical_review_block_pins_monotonic(
                 new_by_bundle.push((bundle, pin.clone()));
             }
         }
+        let prev_pins = pin_elements(&prev_pins_value)?;
         for prev_pin in &prev_pins {
             let bundle_id = attr_get(prev_pin, "bundle_id")?
                 .cloned()

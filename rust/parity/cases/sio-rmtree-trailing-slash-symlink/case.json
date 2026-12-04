@@ -1,0 +1,19 @@
+{
+  "id": "sio-rmtree-trailing-slash-symlink",
+  "kind": "cli",
+  "description": "a symlink spelled with a trailing slash is still a symlink: pathlib drops the slash, the target is left alone",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"write_file\", \"path\": \"t/f\", \"text\": \"x\"}, {\"do\": \"symlink\", \"path\": \"l\", \"target\": \"t\"}, {\"do\": \"remove_worktree\", \"scratch\": \"l/\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

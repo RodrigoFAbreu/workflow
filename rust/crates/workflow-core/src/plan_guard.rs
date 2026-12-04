@@ -669,6 +669,61 @@ pub fn release_plan_approval_guard(
 // Owner progress, guarded window (lines 3935, 3975) and journal replacement (4191).
 // ---------------------------------------------------------------------------
 
+/// `n + 1` for an integer literal beyond `i64`. Digits are carried by hand: a positive literal
+/// grows, a negative one (below `i64::MIN`, so at least 19 digits) loses 1 of its magnitude.
+fn increment_big(literal: &str) -> Result<Value, WorkflowError> {
+    let (negative, digits) = match literal.strip_prefix('-') {
+        Some(d) => (true, d),
+        None => (false, literal),
+    };
+    if digits.is_empty() || !digits.bytes().all(|c| c.is_ascii_digit()) {
+        return Err(WorkflowError::builtin(
+            "OverflowError",
+            "step_seq is outside the supported range",
+        ));
+    }
+    let mut out: Vec<u8> = digits.bytes().collect();
+    let mut i = out.len();
+    if negative {
+        // Borrow: the magnitude is huge, so it never reaches zero.
+        while i > 0 {
+            i -= 1;
+            if out[i] == b'0' {
+                out[i] = b'9';
+            } else {
+                out[i] -= 1;
+                break;
+            }
+        }
+        while out.len() > 1 && out[0] == b'0' {
+            out.remove(0);
+        }
+    } else {
+        loop {
+            if i == 0 {
+                out.insert(0, b'1');
+                break;
+            }
+            i -= 1;
+            if out[i] == b'9' {
+                out[i] = b'0';
+            } else {
+                out[i] += 1;
+                break;
+            }
+        }
+    }
+    let mut text = String::from_utf8(out).expect("ascii digits");
+    if negative {
+        text.insert(0, '-');
+    }
+    text.parse::<serde_json::Number>()
+        .map(Value::Number)
+        .map_err(|_| {
+            WorkflowError::builtin("OverflowError", "step_seq is outside the supported range")
+        })
+}
+
 /// `_advance_plan_approval_owner_progress(repo_root, owner_token, step, now)` (line 3935).
 /// Written inside the guard after the step's own mutation; atomic temp write and
 /// `os.replace`, same directory.
@@ -689,13 +744,12 @@ pub fn advance_plan_approval_owner_progress(
     let seq = match &previous {
         Some(p) => match get(p, "step_seq") {
             Some(Value::Number(n)) => {
-                let cur: i64 = n.to_string().parse().map_err(|_| {
-                    WorkflowError::builtin(
-                        "OverflowError",
-                        "step_seq is outside the supported range",
-                    )
-                })?;
-                Value::from(cur + 1)
+                // Python's int does not overflow: past `i64::MAX` the increment is done on the
+                // decimal digits and carried as an arbitrary-precision JSON number (D-008).
+                match n.as_i64().and_then(|c| c.checked_add(1)) {
+                    Some(next) => Value::from(next),
+                    None => increment_big(&n.to_string())?,
+                }
             }
             _ => Value::from(1),
         },
@@ -887,7 +941,7 @@ mod tests {
     fn a_second_session_with_another_token_is_refused_and_a_superseded_guard_is_reclaimed() {
         let root = scratch("held");
         let temp = FixedRootTemp::new(&root);
-        let ids = SequenceIds::new();
+        let ids = SequenceIds::starting_after(0x100);
         write_journal(&root, "owner-a");
         let a = acquire_plan_approval_guard(
             &root,
@@ -927,7 +981,7 @@ mod tests {
     fn guarded_mutation_advances_progress_only_on_success() {
         let root = scratch("window");
         let temp = FixedRootTemp::new(&root);
-        let ids = SequenceIds::new();
+        let ids = SequenceIds::starting_after(0x200);
         write_journal(&root, "o");
         let win = |owner, step, now| GuardedWindow::new(owner, step, now);
         let progress = |root: &Path| {
@@ -998,7 +1052,20 @@ mod tests {
         // Another process-like probe (a third open description) sees the holder.
         assert!(guard_held_by_another_process(&f1, "not-ours", None).unwrap());
         drop(a);
-        assert!(!guard_held_by_another_process(&f1, "not-ours", None).unwrap());
+        // A concurrent test's `fork` can hold a copy of the descriptor until its `exec` closes it
+        // (CLOEXEC), so the lock may outlive `drop` for an instant: wait, with a bound.
+        let mut released = false;
+        for _ in 0..200 {
+            if !guard_held_by_another_process(&f1, "not-ours", None).unwrap() {
+                released = true;
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(10));
+        }
+        assert!(
+            released,
+            "the lock is still held 2 s after the holder closed it"
+        );
         std::fs::remove_dir_all(&root).unwrap();
     }
 

@@ -69,6 +69,10 @@ const CHARS: &[u8] = b"abcdefghijklmnopqrstuvwxyz0123456789_";
 const MAX_TRIES: usize = 10_000;
 /// `O_NOFOLLOW` on x86_64 Linux (`0o400000`).
 const O_NOFOLLOW: i32 = 0o400000;
+// `O_NOFOLLOW` is 0o400000 on x86_64 Linux only (it is `O_LARGEFILE` on aarch64); the project
+// targets nothing else, and libc is not a dependency.
+#[cfg(not(all(target_os = "linux", target_arch = "x86_64")))]
+compile_error!("O_NOFOLLOW is hard-coded for x86_64 Linux");
 
 fn random_name() -> io::Result<String> {
     let mut b = [0u8; 8];

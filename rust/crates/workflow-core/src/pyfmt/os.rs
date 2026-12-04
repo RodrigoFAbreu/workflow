@@ -17,6 +17,10 @@ use crate::state_reader::{py_path_str, py_repr_path};
 
 /// `os.O_NOFOLLOW` on x86_64 Linux (`0o400000`), as in `temp.rs`.
 pub const O_NOFOLLOW: i32 = 0o400000;
+// `O_NOFOLLOW` is 0o400000 on x86_64 Linux only (it is `O_LARGEFILE` on aarch64); the project
+// targets nothing else, and libc is not a dependency.
+#[cfg(not(all(target_os = "linux", target_arch = "x86_64")))]
+compile_error!("O_NOFOLLOW is hard-coded for x86_64 Linux");
 
 /// `errno.EAGAIN` (also `EWOULDBLOCK`): what `flock(LOCK_NB)` reports on contention.
 pub const EAGAIN: i32 = 11;
@@ -353,23 +357,29 @@ pub fn unlink_missing_ok(path: &Path) -> Result<(), WorkflowError> {
 /// alone (`rmtree` refuses them and `ignore_errors` swallows the refusal); inside
 /// the tree every failure is skipped and the removal carries on with the siblings.
 pub fn rmtree_ignore_errors(path: &Path) {
-    match fs::symlink_metadata(path) {
-        Ok(m) if m.is_dir() => remove_tree(path),
+    // pathlib first: `Path("l/")` is `l` (so a symlink `l` is left alone), `Path("d/.")` is `d`
+    // and `Path("")` is `.`.
+    let path = py_normalize(path);
+    match fs::symlink_metadata(&path) {
+        Ok(m) if m.is_dir() => remove_tree(&path),
         _ => {}
     }
 }
 
 fn remove_tree(dir: &Path) {
-    if let Ok(entries) = fs::read_dir(dir) {
-        for entry in entries.flatten() {
-            let p = entry.path();
-            match fs::symlink_metadata(&p) {
-                Ok(m) if m.is_dir() => remove_tree(&p),
-                Ok(_) => {
-                    let _ = fs::remove_file(&p);
-                }
-                Err(_) => {}
+    // CPython opens each directory before listing it; one that cannot be opened is reported to
+    // `onexc` and kept, even when it is empty (so a mode 000/100/200/300 directory survives).
+    let Ok(entries) = fs::read_dir(dir) else {
+        return;
+    };
+    for entry in entries.flatten() {
+        let p = entry.path();
+        match fs::symlink_metadata(&p) {
+            Ok(m) if m.is_dir() => remove_tree(&p),
+            Ok(_) => {
+                let _ = fs::remove_file(&p);
             }
+            Err(_) => {}
         }
     }
     let _ = fs::remove_dir(dir);
@@ -477,6 +487,41 @@ mod tests {
         assert!(dir.join("t/sub/f").exists() && dir.join("file").exists());
         rmtree_ignore_errors(&dir.join("t"));
         assert!(!dir.join("t").exists());
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn rmtree_keeps_an_empty_directory_it_cannot_open() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = std::env::temp_dir().join(format!("wc-pyos-rm-empty-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        for mode in [0o000, 0o100, 0o200, 0o300] {
+            fs::create_dir_all(dir.join("top/e")).unwrap();
+            fs::set_permissions(dir.join("top/e"), fs::Permissions::from_mode(mode)).unwrap();
+            rmtree_ignore_errors(&dir.join("top"));
+            assert!(
+                dir.join("top/e").exists(),
+                "mode {mode:o}: CPython keeps it"
+            );
+            fs::set_permissions(dir.join("top/e"), fs::Permissions::from_mode(0o700)).unwrap();
+            fs::remove_dir_all(dir.join("top")).unwrap();
+        }
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn rmtree_reads_the_path_as_pathlib_does() {
+        let dir = std::env::temp_dir().join(format!("wc-pyos-rm-norm-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(dir.join("t")).unwrap();
+        fs::write(dir.join("t/f"), "x").unwrap();
+        std::os::unix::fs::symlink(dir.join("t"), dir.join("l")).unwrap();
+        let slash = PathBuf::from(format!("{}/l/", dir.display()));
+        rmtree_ignore_errors(&slash); // `Path("l/")` is the symlink `l`
+        assert!(dir.join("t/f").exists());
+        fs::create_dir_all(dir.join("d")).unwrap();
+        rmtree_ignore_errors(&PathBuf::from(format!("{}/d/.", dir.display())));
+        assert!(!dir.join("d").exists());
         let _ = fs::remove_dir_all(&dir);
     }
 }

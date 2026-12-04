@@ -212,7 +212,7 @@ fn rust_sees_the_holder_lock_of_a_live_python_guard_and_a_crashed_one_holds_noth
     let e = acquire_plan_approval_guard(
         &root,
         &AcquireArgs::new("own1", "step-5-declaration-pin", "t2"),
-        &SequenceIds::new(),
+        &SequenceIds::starting_after(0x1000),
         &temp,
     )
     .unwrap_err();
@@ -226,7 +226,7 @@ fn rust_sees_the_holder_lock_of_a_live_python_guard_and_a_crashed_one_holds_noth
     let lease = acquire_plan_approval_guard(
         &root,
         &AcquireArgs::new("own1", "step-5-declaration-pin", "t3"),
-        &SequenceIds::new(),
+        &SequenceIds::starting_after(0x2100),
         &temp,
     )
     .unwrap();
@@ -247,7 +247,7 @@ fn python_sees_the_holder_lock_of_a_live_rust_guard() {
     let lease = acquire_plan_approval_guard(
         &root,
         &AcquireArgs::new("own1", "step-5-declaration-pin", "t"),
-        &SequenceIds::new(),
+        &SequenceIds::starting_after(0x3000),
         &temp,
     )
     .unwrap();
@@ -260,6 +260,14 @@ fn python_sees_the_holder_lock_of_a_live_rust_guard() {
     py.expect("HELD-ERROR");
     py.signal();
     py.finish();
+    // Keep the guard's inode open across the release: the release unlinks the path, but the
+    // inode (and its flock) outlives it, so it can be probed afterwards.
+    let guard_path = root.join(workflow_core::constants::PLAN_APPROVAL_GUARD_PATH);
+    let probe = std::fs::File::open(&guard_path).unwrap();
+    assert!(
+        matches!(probe.try_lock(), Err(std::fs::TryLockError::WouldBlock)),
+        "the live Rust guard must hold the flock before release"
+    );
     release_plan_approval_guard(
         &root,
         &lease,
@@ -273,6 +281,10 @@ fn python_sees_the_holder_lock_of_a_live_rust_guard() {
     );
     py.expect("False");
     py.finish();
+    // The kept inode is no longer locked by anyone: a fresh non-blocking flock succeeds.
+    probe
+        .try_lock()
+        .expect("release must drop the guard's flock");
     let _ = lease_id;
     std::fs::remove_dir_all(&root).unwrap();
 }
