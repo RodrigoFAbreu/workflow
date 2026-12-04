@@ -1,0 +1,22 @@
+{
+  "id": "sio-gap-read-unreadable",
+  "kind": "cli",
+  "description": "cannot be opened",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"gap_read\", \"path\": \"gaps/g.json\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "gaps/g.json": "0o000"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "sio-tx-pin-work-item-absent-many",
+  "kind": "cli",
+  "description": "a work item with several pins missing from the candidate",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"state_transaction\", \"spec\": {\"mutate\": \"replace\", \"value\": {\"work_items\": {}}}}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

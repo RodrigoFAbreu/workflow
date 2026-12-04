@@ -1,0 +1,19 @@
+{
+  "id": "sio-tx-pin-pins-dict-prev",
+  "kind": "cli",
+  "description": "pins as a dict in the pre-state: its keys are str, so AttributeError",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"state_transaction\", \"spec\": {\"mutate\": \"replace\", \"value\": {\"work_items\": {\"w\": {\"technical_review_block_pins\": []}}}}}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

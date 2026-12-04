@@ -57,6 +57,12 @@ impl SequenceIds {
     pub fn new() -> Self {
         SequenceIds(Mutex::new(0))
     }
+
+    /// Counts on from `base`: the first id is `base + 1`. Tests that share a process (and so the
+    /// process-global guard-lock registry, keyed by lease id) give each one a distinct base.
+    pub fn starting_after(base: u128) -> Self {
+        SequenceIds(Mutex::new(base))
+    }
 }
 
 impl IdSource for SequenceIds {

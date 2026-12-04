@@ -1,0 +1,19 @@
+{
+  "id": "sio-identity-obs-custom-path",
+  "kind": "cli",
+  "description": "path override",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"identity_observation\", \"path\": \"other/id.json\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

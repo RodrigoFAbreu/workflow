@@ -1,0 +1,19 @@
+{
+  "id": "sio-tx-before-publish-raises",
+  "kind": "cli",
+  "description": "before_publish refuses: nothing published, on_failure runs",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"state_transaction\", \"spec\": {\"mutate\": \"set\", \"value\": {\"n\": 5}, \"before_publish\": \"raise\", \"on_failure\": \"ok\"}}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

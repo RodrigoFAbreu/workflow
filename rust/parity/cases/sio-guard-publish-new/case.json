@@ -1,0 +1,19 @@
+{
+  "id": "sio-guard-publish-new",
+  "kind": "cli",
+  "description": "publish_guard publishes the body and notes primitive 1",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"publish_guard\", \"body\": {\"lease_id\": \"abc\", \"x\": \"\\u00e9\"}}, {\"do\": \"held\"}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

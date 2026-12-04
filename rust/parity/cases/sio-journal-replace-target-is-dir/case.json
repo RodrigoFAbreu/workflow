@@ -1,0 +1,24 @@
+{
+  "id": "sio-journal-replace-target-is-dir",
+  "kind": "cli",
+  "description": "a directory at the journal path: rename fails",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"replace_journal\", \"journal\": {\"a\": 1}}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:error"
+    }
+  ]
+}

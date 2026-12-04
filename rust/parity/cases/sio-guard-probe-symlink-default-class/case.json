@@ -1,0 +1,19 @@
+{
+  "id": "sio-guard-probe-symlink-default-class",
+  "kind": "cli",
+  "description": "a symlinked guard cannot be probed: the default unavailable class",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"symlink\", \"path\": \".ai-review/runtime/PLAN_APPROVAL_MUTATION.lease\", \"target\": \"elsewhere\"}, {\"do\": \"guard_probe\", \"guard_file\": \".ai-review/runtime/PLAN_APPROVAL_MUTATION.lease\", \"lease_id\": \"l\"}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

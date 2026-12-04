@@ -1,0 +1,19 @@
+{
+  "id": "sio-identity-obs-bom",
+  "kind": "cli",
+  "description": "a leading BOM is decoded away by json.loads(bytes)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"identity_observation\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

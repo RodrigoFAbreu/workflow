@@ -1,0 +1,19 @@
+{
+  "id": "sio-tx-absent-state",
+  "kind": "cli",
+  "description": "an absent state file is read as {}",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"state_transaction\", \"spec\": {\"mutate\": \"set\", \"value\": {\"n\": 2}}}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

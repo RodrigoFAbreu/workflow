@@ -1,0 +1,19 @@
+{
+  "id": "sio-feedback-new",
+  "kind": "cli",
+  "description": "written atomically, parent created",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"write_feedback\", \"path\": \"fb/REVIEW_FEEDBACK.md\", \"text\": \"Status: APPROVE\\n\\u00e9\\n\"}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

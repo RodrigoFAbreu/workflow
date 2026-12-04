@@ -128,6 +128,13 @@ worktree content.
   outside the cwd, an unknown or later parent label, duplicate labels, an
   unknown `checkout`, bad base64.
 
+## `.ai-review/` inside cases
+
+The repository's root `.gitignore` hides `.ai-review/`, but cases need it (the
+state IO cases keep runtime files under `input/.ai-review/` and
+`expected/files/.ai-review/`). `cases/.gitignore` re-includes any `.ai-review/`
+below `cases/`, so a plain `git add` tracks those files; no `git add -f`.
+
 ## Permission cases (`chmod`)
 
 `chmod` maps paths inside the cwd tree to octal mode strings (`"0o000"`). It is

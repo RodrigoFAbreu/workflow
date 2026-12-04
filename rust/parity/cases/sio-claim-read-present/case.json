@@ -1,0 +1,19 @@
+{
+  "id": "sio-claim-read-present",
+  "kind": "cli",
+  "description": "the exact bytes",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"read_claim_bytes\", \"path\": \"claims/c.json\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

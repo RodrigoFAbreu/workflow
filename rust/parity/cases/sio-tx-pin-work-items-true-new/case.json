@@ -1,0 +1,19 @@
+{
+  "id": "sio-tx-pin-work-items-true-new",
+  "kind": "cli",
+  "description": "True for work_items: TypeError, not iterable",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"state_transaction\", \"spec\": {\"mutate\": \"replace\", \"value\": {\"work_items\": true}}}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

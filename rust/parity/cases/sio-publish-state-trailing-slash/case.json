@@ -1,0 +1,19 @@
+{
+  "id": "sio-publish-state-trailing-slash",
+  "kind": "cli",
+  "description": "a state path with a trailing slash is the path without it",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"publish_state_file\", \"path\": \"x.json/\", \"state\": {\"x\": 1}}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "sio-rmtree-empty-path",
+  "kind": "cli",
+  "description": "the empty path is the cwd: its contents go (the case cwd is a scratch dir)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"write_file\", \"path\": \"a/f\", \"text\": \"x\"}, {\"do\": \"write_file\", \"path\": \"g\", \"text\": \"y\"}, {\"do\": \"remove_worktree\", \"scratch\": \"\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

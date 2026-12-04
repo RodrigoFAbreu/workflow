@@ -1,0 +1,19 @@
+{
+  "id": "sio-identity-lock-symlink",
+  "kind": "cli",
+  "description": "a symlinked lock file is refused",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"symlink\", \"path\": \".ai-review/runtime/WORKTREE_IDENTITY.lock\", \"target\": \"x\"}, {\"do\": \"identity_lock\"}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

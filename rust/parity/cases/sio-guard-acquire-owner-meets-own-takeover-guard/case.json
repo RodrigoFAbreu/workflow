@@ -1,0 +1,19 @@
+{
+  "id": "sio-guard-acquire-owner-meets-own-takeover-guard",
+  "kind": "cli",
+  "description": "an owner meets a takeover guard carrying its own token",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"acquire\", \"holder_owner_token\": \"own1\", \"step\": \"step-5-declaration-pin\", \"now\": \"t1\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

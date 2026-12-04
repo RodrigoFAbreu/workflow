@@ -1,0 +1,19 @@
+{
+  "id": "sio-publish-state-unicode-controls",
+  "kind": "cli",
+  "description": "ensure_ascii=False: raw non-ASCII, escaped controls",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"publish_state_file\", \"path\": \"s.json\", \"state\": {\"k\": \"tab\\t nl\\n \\u007f \\u2028 \\u00e9 \\ud83d\\ude00 \\u0001\"}}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

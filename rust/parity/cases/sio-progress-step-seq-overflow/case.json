@@ -1,0 +1,19 @@
+{
+  "id": "sio-progress-step-seq-overflow",
+  "kind": "cli",
+  "description": "step_seq 2**63-1 plus one is a big int in Python",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"advance_progress\", \"owner_token\": \"own1\", \"step\": \"b\", \"now\": \"t1\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

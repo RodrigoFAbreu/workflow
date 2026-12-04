@@ -1,0 +1,19 @@
+{
+  "id": "sio-guard-acquire-ordinary",
+  "kind": "cli",
+  "description": "an ordinary step: guard published and locked, guardlock created, primitive 1 noted",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"acquire\", \"holder_owner_token\": \"own1\", \"step\": \"step-5-declaration-pin\", \"now\": \"t1\"}, {\"do\": \"held\"}, {\"do\": \"mode\", \"path\": \".ai-review/runtime/PLAN_APPROVAL_MUTATION.lease\"}, {\"do\": \"mode\", \"path\": \".ai-review/runtime/PLAN_APPROVAL_MUTATION.guardlock\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

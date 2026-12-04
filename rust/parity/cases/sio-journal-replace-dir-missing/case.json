@@ -1,0 +1,24 @@
+{
+  "id": "sio-journal-replace-dir-missing",
+  "kind": "cli",
+  "description": "the runtime directory is absent: mkstemp fails, nothing is created",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"replace_journal\", \"journal\": {\"a\": 1}}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:error"
+    }
+  ]
+}
