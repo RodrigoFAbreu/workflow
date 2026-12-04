@@ -1,0 +1,37 @@
+{
+  "id": "git-checkpoint-entry-bytes-utf16-be-bom",
+  "kind": "function",
+  "description": "UTF-16-BE with a BOM decodes like Python",
+  "function": {
+    "python": "workflow_state._checkpoint_entry_at",
+    "rust_op": "git.checkpoint_entry_at",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c0}}",
+    "wi1",
+    "cp1"
+  ],
+  "kwargs": {
+    "required": false
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": {
+            "base64": "/v8AewAKACAAIAAiAHMAYwBoAGUAbQBhAF8AdgBlAHIAcwBpAG8AbgAiADoAIAAxACwACgAgACAAIgB3AG8AcgBrAF8AaQB0AGUAbQBzACIAOgAgAHsACgAgACAAIAAgACIAdwBpADEAIgA6ACAAewAKACAAIAAgACAAIAAgACIAcABoAGEAcwBlACIAOgAgACIASQBNAFAATABFAE0ARQBOAFQASQBOAEcAIgAsAAoAIAAgACAAIAAgACAAIgBjAGgAZQBjAGsAcABvAGkAbgB0AHMAIgA6ACAAewAKACAAIAAgACAAIAAgACAAIAAiAGMAcAAxACIAOgAgAHsACgAgACAAIAAgACAAIAAgACAAIAAgACIAcwB0AGEAdAB1AHMAIgA6ACAAIgBDAE8ATQBQAEwARQBUAEUAIgAKACAAIAAgACAAIAAgACAAIAB9AAoAIAAgACAAIAAgACAAfQAKACAAIAAgACAAfQAKACAAIAB9AAoAfQAK"
+          }
+        },
+        "message": "utf16-be-bom\n"
+      }
+    ]
+  }
+}
