@@ -1,0 +1,46 @@
+{
+  "id": "ps-gap-observation-id-commit-long-run-descending",
+  "kind": "function",
+  "description": "commit-long-run-descending",
+  "function": {
+    "python": "workflow_state.gap_observation_id",
+    "rust_op": "pure_state.gap_observation_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "undecidable_commits": [
+        {
+          "commit": "z",
+          "failure_class": "x"
+        },
+        {
+          "commit": "y",
+          "failure_class": "x"
+        },
+        {
+          "commit": "x",
+          "failure_class": "x"
+        },
+        {
+          "commit": "w",
+          "failure_class": "x"
+        },
+        {
+          "commit": "v",
+          "failure_class": "x"
+        },
+        {
+          "commit": "u",
+          "failure_class": "x"
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

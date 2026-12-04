@@ -1,0 +1,34 @@
+{
+  "id": "ps-build-verifier-driver-modules-nested",
+  "kind": "function",
+  "description": "modules-nested",
+  "function": {
+    "python": "parity_wrappers.ps_build_verifier_driver",
+    "rust_op": "pure_state._build_verifier_driver",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "/tmp/scratch",
+    "workflow_state",
+    "verify_wfo_x",
+    "/repo",
+    "abc123",
+    [
+      [
+        1,
+        [
+          2
+        ]
+      ],
+      {
+        "x": null
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

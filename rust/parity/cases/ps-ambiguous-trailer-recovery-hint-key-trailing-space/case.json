@@ -1,0 +1,19 @@
+{
+  "id": "ps-ambiguous-trailer-recovery-hint-key-trailing-space",
+  "kind": "function",
+  "description": "key-trailing-space",
+  "function": {
+    "python": "workflow_state._ambiguous_trailer_recovery_hint",
+    "rust_op": "pure_state._ambiguous_trailer_recovery_hint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "Workflow-Bundle-Generation-Record "
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

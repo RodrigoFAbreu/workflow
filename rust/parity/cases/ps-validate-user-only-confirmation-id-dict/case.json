@@ -1,0 +1,24 @@
+{
+  "id": "ps-validate-user-only-confirmation-id-dict",
+  "kind": "function",
+  "description": "id-dict",
+  "function": {
+    "python": "workflow_state.validate_user_only_confirmation",
+    "rust_op": "pure_state.validate_user_only_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "milestone-8 retirement"
+  ],
+  "kwargs": {
+    "work_item_id": {
+      "a": 1
+    },
+    "stage": "retirement"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

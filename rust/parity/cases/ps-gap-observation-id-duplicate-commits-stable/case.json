@@ -1,0 +1,34 @@
+{
+  "id": "ps-gap-observation-id-duplicate-commits-stable",
+  "kind": "function",
+  "description": "duplicate-commits-stable",
+  "function": {
+    "python": "workflow_state.gap_observation_id",
+    "rust_op": "pure_state.gap_observation_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "undecidable_commits": [
+        {
+          "commit": "a",
+          "failure_class": "z"
+        },
+        {
+          "commit": "a",
+          "failure_class": "y"
+        },
+        {
+          "commit": "a",
+          "failure_class": "x"
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

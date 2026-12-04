@@ -1,0 +1,24 @@
+{
+  "id": "ps-bundle-generation-record-role-list-ordinary-dups",
+  "kind": "function",
+  "description": "list-ordinary-dups",
+  "function": {
+    "python": "workflow_state._bundle_generation_record_role",
+    "rust_op": "pure_state._bundle_generation_record_role",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "Workflow-Bundle-Generation-Record",
+      "Workflow-Work-Item",
+      "Workflow-Bundle-Generation-Record",
+      "Workflow-Work-Item"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

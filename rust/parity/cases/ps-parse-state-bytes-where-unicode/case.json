@@ -1,0 +1,20 @@
+{
+  "id": "ps-parse-state-bytes-where-unicode",
+  "kind": "function",
+  "description": "where-unicode",
+  "function": {
+    "python": "parity_wrappers.ps_parse_state_bytes",
+    "rust_op": "pure_state._parse_state_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "[",
+    "é: ✓"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

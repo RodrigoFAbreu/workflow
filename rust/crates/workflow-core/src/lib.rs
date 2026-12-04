@@ -15,6 +15,8 @@ pub mod ids;
 pub mod json;
 pub mod parity_ops;
 pub mod plan_guard;
+pub mod pure_state;
+pub mod pure_state_ops;
 pub mod pyconst;
 pub mod pyfmt;
 pub mod pyjson;

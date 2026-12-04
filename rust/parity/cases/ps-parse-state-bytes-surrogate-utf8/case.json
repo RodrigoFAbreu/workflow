@@ -1,0 +1,21 @@
+{
+  "id": "ps-parse-state-bytes-surrogate-utf8",
+  "kind": "function",
+  "description": "surrogate-utf8",
+  "function": {
+    "python": "parity_wrappers.ps_parse_state_bytes",
+    "rust_op": "pure_state._parse_state_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"a\": \"í \"}",
+    "W"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "defect": "DIV-LONE-SURROGATE"
+}

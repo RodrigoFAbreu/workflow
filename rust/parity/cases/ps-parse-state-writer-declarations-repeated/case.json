@@ -1,0 +1,19 @@
+{
+  "id": "ps-parse-state-writer-declarations-repeated",
+  "kind": "function",
+  "description": "repeated",
+  "function": {
+    "python": "workflow_state._parse_state_writer_declarations",
+    "rust_op": "pure_state._parse_state_writer_declarations",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "state_writer: true\nstate_writer: true\nstate_writer: false"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

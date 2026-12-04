@@ -1,0 +1,26 @@
+{
+  "id": "ps-build-verifier-driver-kwargs",
+  "kind": "function",
+  "description": "kwargs",
+  "function": {
+    "python": "parity_wrappers.ps_build_verifier_driver",
+    "rust_op": "pure_state._build_verifier_driver",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "scratch_dir": "/s",
+    "entry_module": "m",
+    "conformance_name": "c",
+    "repo_root": "/r",
+    "commit": "c",
+    "module_names": [
+      "m"
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

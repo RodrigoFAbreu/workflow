@@ -1,0 +1,19 @@
+{
+  "id": "ps-guard-release-authorization-literal-null-guard",
+  "kind": "function",
+  "description": "null-guard",
+  "function": {
+    "python": "workflow_state.guard_release_authorization_literal",
+    "rust_op": "pure_state.guard_release_authorization_literal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    null
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

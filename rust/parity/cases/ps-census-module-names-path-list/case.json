@@ -1,0 +1,25 @@
+{
+  "id": "ps-census-module-names-path-list",
+  "kind": "function",
+  "description": "path-list",
+  "function": {
+    "python": "workflow_state._census_module_names",
+    "rust_op": "pure_state._census_module_names",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "path": [
+          "a"
+        ]
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ps-plain-command-state-wid-true",
+  "kind": "function",
+  "description": "wid-true",
+  "function": {
+    "python": "parity_wrappers.ps_plain_command_state",
+    "rust_op": "pure_state._plain_command_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    true
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

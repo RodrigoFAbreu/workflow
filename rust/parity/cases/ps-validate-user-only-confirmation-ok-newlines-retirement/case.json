@@ -1,0 +1,22 @@
+{
+  "id": "ps-validate-user-only-confirmation-ok-newlines-retirement",
+  "kind": "function",
+  "description": "ok-newlines-retirement",
+  "function": {
+    "python": "workflow_state.validate_user_only_confirmation",
+    "rust_op": "pure_state.validate_user_only_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "\nretirement\nmilestone-8\n"
+  ],
+  "kwargs": {
+    "work_item_id": "milestone-8",
+    "stage": "retirement"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

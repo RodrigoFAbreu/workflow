@@ -1,0 +1,21 @@
+{
+  "id": "ps-validate-witness-data-true",
+  "kind": "function",
+  "description": "data-true",
+  "function": {
+    "python": "parity_wrappers.ps_validate_witness",
+    "rust_op": "pure_state._validate_witness",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "x/w.json",
+    true,
+    "w"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

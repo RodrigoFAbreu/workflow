@@ -1,0 +1,21 @@
+{
+  "id": "ps-claim-reference-token-unicode",
+  "kind": "function",
+  "description": "token-unicode",
+  "function": {
+    "python": "workflow_state.claim_reference",
+    "rust_op": "pure_state.claim_reference",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "owner_token": "é✓😀é✓😀é✓😀é✓😀é✓😀é✓😀"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

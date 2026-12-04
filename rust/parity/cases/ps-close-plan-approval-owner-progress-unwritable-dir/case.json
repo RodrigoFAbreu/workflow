@@ -1,0 +1,23 @@
+{
+  "id": "ps-close-plan-approval-owner-progress-unwritable-dir",
+  "kind": "function",
+  "description": "unwritable-dir",
+  "function": {
+    "python": "parity_wrappers.ps_close_plan_approval_owner_progress",
+    "rust_op": "pure_state._close_plan_approval_owner_progress",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "tok1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true,
+  "chmod": {
+    ".ai-review/runtime": "0o500"
+  }
+}

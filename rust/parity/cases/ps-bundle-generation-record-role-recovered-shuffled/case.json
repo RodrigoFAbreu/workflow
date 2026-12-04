@@ -1,0 +1,23 @@
+{
+  "id": "ps-bundle-generation-record-role-recovered-shuffled",
+  "kind": "function",
+  "description": "recovered-shuffled",
+  "function": {
+    "python": "workflow_state._bundle_generation_record_role",
+    "rust_op": "pure_state._bundle_generation_record_role",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "Workflow-Supersedes": "y",
+      "Workflow-Bundle-Generation-Record": "x",
+      "Workflow-Work-Item": "w"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

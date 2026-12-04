@@ -1,0 +1,22 @@
+{
+  "id": "ps-validate-user-only-confirmation-id-long-s-alphabet-boundary",
+  "kind": "function",
+  "description": "id-long-s-alphabet-boundary",
+  "function": {
+    "python": "workflow_state.validate_user_only_confirmation",
+    "rust_op": "pure_state.validate_user_only_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "retirement aſ"
+  ],
+  "kwargs": {
+    "work_item_id": "a",
+    "stage": "retirement"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

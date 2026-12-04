@@ -1,0 +1,21 @@
+{
+  "id": "ps-claim-reference-token-combining",
+  "kind": "function",
+  "description": "token-combining",
+  "function": {
+    "python": "workflow_state.claim_reference",
+    "rust_op": "pure_state.claim_reference",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "owner_token": "éééééééé"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

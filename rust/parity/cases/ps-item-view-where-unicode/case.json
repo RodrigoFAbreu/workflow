@@ -1,0 +1,23 @@
+{
+  "id": "ps-item-view-where-unicode",
+  "kind": "function",
+  "description": "where-unicode",
+  "function": {
+    "python": "workflow_state._item_view",
+    "rust_op": "pure_state._item_view",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": 1
+    },
+    "w",
+    "é: ✓"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

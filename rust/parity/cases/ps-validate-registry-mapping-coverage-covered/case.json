@@ -1,0 +1,42 @@
+{
+  "id": "ps-validate-registry-mapping-coverage-covered",
+  "kind": "function",
+  "description": "covered",
+  "function": {
+    "python": "workflow_state.validate_registry_mapping_coverage",
+    "rust_op": "pure_state.validate_registry_mapping_coverage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": [
+        {
+          "id": "a"
+        },
+        {
+          "id": "b"
+        }
+      ]
+    },
+    {
+      "requirements": {
+        "R1": {
+          "checkpoint_ids": [
+            "a"
+          ]
+        },
+        "R2": {
+          "checkpoint_ids": [
+            "b"
+          ]
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

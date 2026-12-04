@@ -1,0 +1,31 @@
+{
+  "id": "ps-validate-registry-topological-order-forward-dep",
+  "kind": "function",
+  "description": "forward-dep",
+  "function": {
+    "python": "workflow_state.validate_registry_topological_order",
+    "rust_op": "pure_state.validate_registry_topological_order",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": [
+        {
+          "id": "b",
+          "depends_on": [
+            "a"
+          ]
+        },
+        {
+          "id": "a"
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

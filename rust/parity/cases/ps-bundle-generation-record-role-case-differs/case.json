@@ -1,0 +1,22 @@
+{
+  "id": "ps-bundle-generation-record-role-case-differs",
+  "kind": "function",
+  "description": "case-differs",
+  "function": {
+    "python": "workflow_state._bundle_generation_record_role",
+    "rust_op": "pure_state._bundle_generation_record_role",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "workflow-bundle-generation-record": "x",
+      "Workflow-Work-Item": "w"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

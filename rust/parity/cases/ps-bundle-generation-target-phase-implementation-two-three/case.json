@@ -1,0 +1,20 @@
+{
+  "id": "ps-bundle-generation-target-phase-implementation-two-three",
+  "kind": "function",
+  "description": "implementation-two-three",
+  "function": {
+    "python": "workflow_state.bundle_generation_target_phase",
+    "rust_op": "pure_state.bundle_generation_target_phase",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "implementation",
+    "2.3"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

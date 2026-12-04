@@ -119,6 +119,15 @@ pub fn py_lower(s: &str) -> String {
     out
 }
 
+/// The simple lowercase mapping `re` applies under `re.IGNORECASE` (CPython's
+/// `_sre.unicode_tolower`): one character, the first of `str.lower()`'s result for the
+/// few code points it expands (`U+0130` becomes `i`), and no final-sigma rule.
+pub fn sre_lower(c: char) -> char {
+    let mut out = String::new();
+    lower_char(c, &mut out);
+    out.chars().next().unwrap_or(c)
+}
+
 /// `str.strip()`: strips characters for which `str.isspace()` holds
 /// (Unicode White_Space plus U+001C..U+001F).
 pub fn py_strip(s: &str) -> &str {

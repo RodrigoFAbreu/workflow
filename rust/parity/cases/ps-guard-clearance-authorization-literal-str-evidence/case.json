@@ -1,0 +1,19 @@
+{
+  "id": "ps-guard-clearance-authorization-literal-str-evidence",
+  "kind": "function",
+  "description": "str-evidence",
+  "function": {
+    "python": "workflow_state.guard_clearance_authorization_literal",
+    "rust_op": "pure_state.guard_clearance_authorization_literal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "w"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

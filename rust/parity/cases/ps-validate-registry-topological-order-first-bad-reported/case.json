@@ -1,0 +1,29 @@
+{
+  "id": "ps-validate-registry-topological-order-first-bad-reported",
+  "kind": "function",
+  "description": "first-bad-reported",
+  "function": {
+    "python": "workflow_state.validate_registry_topological_order",
+    "rust_op": "pure_state.validate_registry_topological_order",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": [
+        {
+          "id": "b",
+          "depends_on": [
+            "q",
+            "r"
+          ]
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

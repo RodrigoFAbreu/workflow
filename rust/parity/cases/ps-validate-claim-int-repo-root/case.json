@@ -1,0 +1,31 @@
+{
+  "id": "ps-validate-claim-int-repo-root",
+  "kind": "function",
+  "description": "int-repo_root",
+  "function": {
+    "python": "parity_wrappers.ps_validate_claim",
+    "rust_op": "pure_state._validate_claim",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "x/claim.json",
+    {
+      "schema_version": 3,
+      "work_item_id": "w",
+      "checkpoint_id": "cp",
+      "repo_root": 5,
+      "git_common_dir": "/g",
+      "worktree_root": "/wt",
+      "worktree_git_dir": "/wg",
+      "claimed_at": "t",
+      "owner_token": "tok"
+    },
+    "w"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

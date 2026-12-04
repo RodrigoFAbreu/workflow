@@ -1,0 +1,23 @@
+{
+  "id": "ps-census-module-names-missing-path-key",
+  "kind": "function",
+  "description": "missing-path-key",
+  "function": {
+    "python": "workflow_state._census_module_names",
+    "rust_op": "pure_state._census_module_names",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "blob": "a"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

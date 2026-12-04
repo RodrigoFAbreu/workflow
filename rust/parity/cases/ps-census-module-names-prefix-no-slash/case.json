@@ -1,0 +1,23 @@
+{
+  "id": "ps-census-module-names-prefix-no-slash",
+  "kind": "function",
+  "description": "prefix-no-slash",
+  "function": {
+    "python": "workflow_state._census_module_names",
+    "rust_op": "pure_state._census_module_names",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "path": "scriptsx/y.py"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

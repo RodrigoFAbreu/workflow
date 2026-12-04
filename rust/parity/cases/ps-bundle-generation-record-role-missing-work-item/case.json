@@ -1,0 +1,21 @@
+{
+  "id": "ps-bundle-generation-record-role-missing-work-item",
+  "kind": "function",
+  "description": "missing-work-item",
+  "function": {
+    "python": "workflow_state._bundle_generation_record_role",
+    "rust_op": "pure_state._bundle_generation_record_role",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "Workflow-Bundle-Generation-Record": "x"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

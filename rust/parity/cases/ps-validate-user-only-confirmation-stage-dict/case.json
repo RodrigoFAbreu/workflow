@@ -1,0 +1,24 @@
+{
+  "id": "ps-validate-user-only-confirmation-stage-dict",
+  "kind": "function",
+  "description": "stage-dict",
+  "function": {
+    "python": "workflow_state.validate_user_only_confirmation",
+    "rust_op": "pure_state.validate_user_only_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "milestone-8"
+  ],
+  "kwargs": {
+    "work_item_id": "milestone-8",
+    "stage": {
+      "a": 1
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,23 @@
+{
+  "id": "ps-guard-release-authorization-literal-quote",
+  "kind": "function",
+  "description": "quote",
+  "function": {
+    "python": "workflow_state.guard_release_authorization_literal",
+    "rust_op": "pure_state.guard_release_authorization_literal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "lease_id": "it's",
+      "step": "a\"b",
+      "step_class": "x"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

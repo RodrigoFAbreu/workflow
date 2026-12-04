@@ -1,0 +1,26 @@
+{
+  "id": "ps-census-module-names-nested",
+  "kind": "function",
+  "description": "nested",
+  "function": {
+    "python": "workflow_state._census_module_names",
+    "rust_op": "pure_state._census_module_names",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "path": "scripts/a/b/c.py"
+      },
+      {
+        "path": "scripts/a/b/__init__.py"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

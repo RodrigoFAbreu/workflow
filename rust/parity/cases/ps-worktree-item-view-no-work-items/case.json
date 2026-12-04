@@ -1,0 +1,20 @@
+{
+  "id": "ps-worktree-item-view-no-work-items",
+  "kind": "function",
+  "description": "no-work-items",
+  "function": {
+    "python": "workflow_state._worktree_item_view",
+    "rust_op": "pure_state._worktree_item_view",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

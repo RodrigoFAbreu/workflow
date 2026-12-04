@@ -1,0 +1,26 @@
+{
+  "id": "ps-validate-registry-mapping-coverage-registry-id-missing",
+  "kind": "function",
+  "description": "registry-id-missing",
+  "function": {
+    "python": "workflow_state.validate_registry_mapping_coverage",
+    "rust_op": "pure_state.validate_registry_mapping_coverage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": [
+        {
+          "name": "x"
+        }
+      ]
+    },
+    {}
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

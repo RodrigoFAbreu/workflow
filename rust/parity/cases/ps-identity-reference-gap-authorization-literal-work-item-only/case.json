@@ -1,0 +1,33 @@
+{
+  "id": "ps-identity-reference-gap-authorization-literal-work-item-only",
+  "kind": "function",
+  "description": "work-item-only",
+  "function": {
+    "python": "workflow_state.identity_reference_gap_authorization_literal",
+    "rust_op": "pure_state.identity_reference_gap_authorization_literal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "w",
+    null,
+    {
+      "undecidable_commits": [
+        {
+          "commit": "b",
+          "failure_class": "y"
+        },
+        {
+          "commit": "a",
+          "failure_class": "x"
+        }
+      ],
+      "work_item_id": "w"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

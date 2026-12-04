@@ -1,0 +1,34 @@
+{
+  "id": "ps-gap-observation-id-commit-ints",
+  "kind": "function",
+  "description": "commit-ints",
+  "function": {
+    "python": "workflow_state.gap_observation_id",
+    "rust_op": "pure_state.gap_observation_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "undecidable_commits": [
+        {
+          "commit": 3,
+          "failure_class": "x"
+        },
+        {
+          "commit": 1,
+          "failure_class": "x"
+        },
+        {
+          "commit": 2,
+          "failure_class": "x"
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

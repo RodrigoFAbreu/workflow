@@ -1,0 +1,20 @@
+{
+  "id": "ps-bundle-generation-target-phase-post-fix-dict",
+  "kind": "function",
+  "description": "post-fix-dict",
+  "function": {
+    "python": "workflow_state.bundle_generation_target_phase",
+    "rust_op": "pure_state.bundle_generation_target_phase",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "post-fix",
+    {}
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

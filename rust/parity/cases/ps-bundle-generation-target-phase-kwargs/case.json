@@ -1,0 +1,20 @@
+{
+  "id": "ps-bundle-generation-target-phase-kwargs",
+  "kind": "function",
+  "description": "kwargs",
+  "function": {
+    "python": "workflow_state.bundle_generation_target_phase",
+    "rust_op": "pure_state.bundle_generation_target_phase",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "stage": "post-fix",
+    "governing_workflow_version": "2.2"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

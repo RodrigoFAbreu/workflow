@@ -4,8 +4,11 @@
 //! Workflow-specific error construction lives in `wferr` / `errors`, not here.
 
 pub mod dumps;
+pub mod ops;
 pub mod os;
 mod path;
+pub mod relit;
+pub mod setorder;
 pub mod shutil;
 mod text;
 mod value;

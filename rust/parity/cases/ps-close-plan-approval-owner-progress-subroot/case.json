@@ -1,0 +1,20 @@
+{
+  "id": "ps-close-plan-approval-owner-progress-subroot",
+  "kind": "function",
+  "description": "subroot",
+  "function": {
+    "python": "parity_wrappers.ps_close_plan_approval_owner_progress",
+    "rust_op": "pure_state._close_plan_approval_owner_progress",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "sub/",
+    "tok1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

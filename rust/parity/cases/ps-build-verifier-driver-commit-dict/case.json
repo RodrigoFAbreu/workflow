@@ -1,0 +1,32 @@
+{
+  "id": "ps-build-verifier-driver-commit-dict",
+  "kind": "function",
+  "description": "commit-dict",
+  "function": {
+    "python": "parity_wrappers.ps_build_verifier_driver",
+    "rust_op": "pure_state._build_verifier_driver",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "/tmp/scratch",
+    "workflow_state",
+    "verify_wfo_x",
+    "/repo",
+    {
+      "b": 1,
+      "a": [
+        2
+      ]
+    },
+    [
+      "scripts.a",
+      "b"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

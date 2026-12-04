@@ -1,0 +1,30 @@
+{
+  "id": "ps-gap-observation-id-commit-mixed-null-first",
+  "kind": "function",
+  "description": "commit-mixed-null-first",
+  "function": {
+    "python": "workflow_state.gap_observation_id",
+    "rust_op": "pure_state.gap_observation_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "undecidable_commits": [
+        {
+          "commit": null,
+          "failure_class": "x"
+        },
+        {
+          "commit": 1,
+          "failure_class": "x"
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

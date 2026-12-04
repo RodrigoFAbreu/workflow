@@ -278,7 +278,9 @@ pub fn py_join(base: &Path, rel: &Path) -> PathBuf {
         return py_normalize(rel);
     }
     let mut joined = normalized_bytes(base);
-    joined.push(b'/');
+    if !joined.ends_with(b"/") {
+        joined.push(b'/'); // a root base (`/`, `//`) already ends in its separator
+    }
     joined.extend_from_slice(rel.as_os_str().as_bytes());
     py_normalize(Path::new(&std::ffi::OsString::from_vec(joined)))
 }
@@ -666,6 +668,20 @@ pub fn write_text(path: &Path, text: &str) -> Result<(), WorkflowError> {
 mod tests {
     use super::*;
 
+    /// `Path` equality compares components (`//a/b == /a/b`), so path text is compared as bytes.
+    fn same(path: PathBuf, want: &str) {
+        assert_eq!(path.as_os_str().as_bytes(), want.as_bytes());
+    }
+
+    #[test]
+    fn join_keeps_a_root_base_as_pathlib_does() {
+        same(py_join(Path::new("/"), Path::new("a/b")), "/a/b");
+        same(py_join(Path::new("//"), Path::new("a")), "//a");
+        same(py_join(Path::new("//x"), Path::new("a")), "//x/a");
+        same(py_join(Path::new("///x"), Path::new("a")), "/x/a");
+        same(py_join(Path::new("r"), Path::new("a")), "r/a");
+    }
+
     #[test]
     fn errno_names_and_classes() {
         assert_eq!(errno_name(13), "EACCES");
@@ -692,38 +708,18 @@ mod tests {
 
     #[test]
     fn pathlib_shapes() {
-        assert_eq!(
-            (py_join(Path::new("."), Path::new("a/b"))).as_os_str(),
-            (Path::new("a/b")).as_os_str()
-        );
-        assert_eq!(
-            py_join(Path::new("/r/"), Path::new("a/./b")).as_os_str(),
-            Path::new("/r/a/b").as_os_str()
-        );
-        assert_eq!(
-            py_join(Path::new("/r"), Path::new("/abs")).as_os_str(),
-            Path::new("/abs").as_os_str()
-        );
-        assert_eq!(
-            (py_parent(Path::new("a/b"))).as_os_str(),
-            (Path::new("a")).as_os_str()
-        );
-        assert_eq!(
-            (py_parent(Path::new("b"))).as_os_str(),
-            (Path::new(".")).as_os_str()
-        );
-        assert_eq!(
-            (py_parent(Path::new("/b"))).as_os_str(),
-            (Path::new("/")).as_os_str()
-        );
-        assert_eq!(
-            (py_parent(Path::new("/"))).as_os_str(),
-            (Path::new("/")).as_os_str()
-        );
-        assert_eq!(
-            (py_parent(Path::new(""))).as_os_str(),
-            (Path::new(".")).as_os_str()
-        );
+        same(py_join(Path::new("."), Path::new("a/b")), "a/b");
+        same(py_join(Path::new("/r/"), Path::new("a/./b")), "/r/a/b");
+        same(py_join(Path::new("/r"), Path::new("/abs")), "/abs");
+        same(py_join(Path::new("/r"), Path::new("//abs")), "//abs");
+        same(py_parent(Path::new("a/b")), "a");
+        same(py_parent(Path::new("b")), ".");
+        same(py_parent(Path::new("/b")), "/");
+        same(py_parent(Path::new("/")), "/");
+        same(py_parent(Path::new("")), ".");
+        same(py_parent(Path::new("//a")), "//");
+        same(py_parent(Path::new("//")), "//");
+        same(py_parent(Path::new("///a")), "/");
         assert_eq!(py_name(Path::new("/x/.f.json")), ".f.json");
         assert_eq!(py_name(Path::new("/")), "");
     }

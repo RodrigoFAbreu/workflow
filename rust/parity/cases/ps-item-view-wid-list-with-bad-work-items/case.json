@@ -1,0 +1,25 @@
+{
+  "id": "ps-item-view-wid-list-with-bad-work-items",
+  "kind": "function",
+  "description": "wid-list-with-bad-work-items",
+  "function": {
+    "python": "workflow_state._item_view",
+    "rust_op": "pure_state._item_view",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": []
+    },
+    [
+      1
+    ],
+    "loc"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

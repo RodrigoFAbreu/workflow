@@ -1,0 +1,26 @@
+{
+  "id": "ps-require-state-revision-step-error-class-state-writer",
+  "kind": "function",
+  "description": "error-class-state-writer",
+  "function": {
+    "python": "parity_wrappers.ps_require_state_revision_step",
+    "rust_op": "pure_state._require_state_revision_step",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "c0ffee",
+    {
+      "state_revision": 4
+    },
+    {
+      "state_revision": 9
+    },
+    "StateWriterDeclarationError"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
