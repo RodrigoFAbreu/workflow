@@ -11,6 +11,7 @@ and compare byte for byte. Temporary tool, deleted at cutover. Stdlib only.
 See README.md for the case format and the hermetic environment.
 """
 import argparse
+import base64
 import difflib
 import hashlib
 import json
@@ -70,6 +71,8 @@ class Case:
             self.divergence = check_defect(self.id, self.defect)["kind"] == "divergence"
         self.note = s.get("note")
         self.chmod = parse_chmod(self.id, s.get("chmod", {}))
+        self.repo = parse_repo(self.id, s.get("repo"))
+        check_placeholders(self.id, s, self.repo)
         if self.expected_rust.exists() and not self.divergence:
             raise HarnessError("%s: expected-rust/ exists but the case does not name a divergence id "
                                "(reproduce cases and plain cases have no expected-rust/)" % self.id)
@@ -82,17 +85,20 @@ class Case:
     def expected_rust(self):
         return self.dir / "expected-rust"
 
-    def command(self, side):
+    def command(self, side, shas=None):
         """Return (argv, stdin_bytes) for `side`, or None when the side is not
-        configured. Placeholders are expanded by `expand`."""
+        configured. Placeholders are expanded by `expand`; with `shas` (the
+        repo fixture's labels, known only after the build) `{{sha:label}}`
+        placeholders are substituted too."""
         s = self.spec
         if self.kind == "cli":
             argv = s.get("argv", {}).get(side)
             if argv is None:
                 return None
-            return [expand(a) for a in argv], self.stdin.encode("utf-8")
+            return substitute_shas([expand(a) for a in argv], shas), substitute_shas(self.stdin, shas).encode("utf-8")
         fn = s.get("function", {})
-        body = {"args": s.get("args", []), "kwargs": s.get("kwargs", {})}
+        body = {"args": substitute_shas(s.get("args", []), shas),
+                "kwargs": substitute_shas(s.get("kwargs", {}), shas)}
         if side == "python":
             argv = [expand("{PYTHON}"), str(HERE / "adapters" / "py_call.py"),
                     "--path", str(REPO / "scripts"), fn["python"]]
@@ -102,6 +108,218 @@ class Case:
             return None
         body["op"] = fn["rust_op"]
         return [expand(a) for a in shim], json.dumps(body).encode("utf-8")
+
+
+# ------------------------------------------------------------ repo fixtures
+# An optional `repo` object in case.json builds a real git repository in the
+# run's cwd before every run (Python, Rust, each record run). Commits are made
+# with `git commit-tree`, so no hook, template or editor is involved and the
+# SHAs depend only on trees, messages, parents and the fixed dates.
+
+REPO_EPOCH = 946684800      # 2000-01-01T00:00:00Z
+REPO_STEP = 60              # seconds between consecutive commits
+_SHA_RX = re.compile(r"\{\{sha:([^{}]+)\}\}")
+_STATE_KEYS = ("staged", "unstaged", "untracked", "deleted", "intent_to_add")
+_REPO_KEYS = {"default_branch", "commits", "checkout"} | set(_STATE_KEYS)
+_COMMIT_KEYS = {"files", "message", "branch", "parents", "id", "tag"}
+
+
+def _rel_path(case_id, path):
+    parts = Path(path).parts if isinstance(path, str) else ()
+    if not parts or os.path.isabs(path) or ".." in parts or parts[0] == ".git":
+        raise HarnessError("%s: repo path %r must be relative, stay inside the cwd and not touch .git" % (case_id, path))
+    return Path(*parts).as_posix()
+
+
+def _files_map(case_id, files, what):
+    if not isinstance(files, dict):
+        raise HarnessError("%s: repo %s must be an object {path: content}" % (case_id, what))
+    out = {}
+    for path, content in files.items():
+        rel = _rel_path(case_id, path)
+        if not (content is None or isinstance(content, str)
+                or (isinstance(content, dict) and set(content) == {"base64"} and isinstance(content["base64"], str))):
+            raise HarnessError("%s: repo %s %r: content is text, {\"base64\": ...} or null" % (case_id, what, path))
+        if isinstance(content, dict):
+            try:
+                content = {"bytes": base64.b64decode(content["base64"], validate=True)}
+            except ValueError:
+                raise HarnessError("%s: repo %s %r: bad base64" % (case_id, what, path))
+        out[rel] = content
+    return out
+
+
+def _paths_list(case_id, paths, what):
+    if not isinstance(paths, list):
+        raise HarnessError("%s: repo %s must be a list of paths" % (case_id, what))
+    return [_rel_path(case_id, p) for p in paths]
+
+
+def parse_repo(case_id, spec):
+    """Validate the `repo` object (None when absent). Refuses unknown keys,
+    unsafe paths, unknown or forward parent labels and duplicate labels."""
+    if spec is None:
+        return None
+    if not isinstance(spec, dict) or set(spec) - _REPO_KEYS:
+        raise HarnessError("%s: repo must be an object with keys from %s" % (case_id, sorted(_REPO_KEYS)))
+    branch = spec.get("default_branch", "main")
+    if not isinstance(branch, str) or not branch:
+        raise HarnessError("%s: repo default_branch must be a non-empty string" % case_id)
+    commits, ids, tags, branches = [], set(), set(), {branch}
+    if not isinstance(spec.get("commits", []), list):
+        raise HarnessError("%s: repo commits must be a list" % case_id)
+    for n, c in enumerate(spec.get("commits", [])):
+        if not isinstance(c, dict) or set(c) - _COMMIT_KEYS or not isinstance(c.get("message"), str):
+            raise HarnessError("%s: repo commit %d must be an object with a message and keys from %s"
+                               % (case_id, n, sorted(_COMMIT_KEYS)))
+        parents = c.get("parents", [])
+        if not isinstance(parents, list):
+            raise HarnessError("%s: repo commit %d: parents must be a list of ids" % (case_id, n))
+        for p in parents:
+            if p not in ids:
+                raise HarnessError("%s: repo commit %d: unknown parent label %r (must be the id of an earlier commit)"
+                                   % (case_id, n, p))
+        for key, bag in (("id", ids), ("tag", tags)):
+            if key in c:
+                if not isinstance(c[key], str) or not c[key] or c[key] in ids | tags:
+                    raise HarnessError("%s: repo commit %d: %s %r is empty or duplicates a label" % (case_id, n, key, c[key]))
+                bag.add(c[key])
+        if "branch" in c:
+            if not isinstance(c["branch"], str) or not c["branch"]:
+                raise HarnessError("%s: repo commit %d: branch must be a non-empty string" % (case_id, n))
+            branches.add(c["branch"])
+        commits.append({"files": _files_map(case_id, c.get("files", {}), "commit %d files" % n),
+                        "message": c["message"], "branch": c.get("branch"), "parents": parents,
+                        "id": c.get("id"), "tag": c.get("tag")})
+    checkout = spec.get("checkout")
+    if checkout is not None and checkout not in branches and checkout not in ids:
+        raise HarnessError("%s: repo checkout %r is neither a branch nor a commit id" % (case_id, checkout))
+    out = {"default_branch": branch, "commits": commits, "checkout": checkout}
+    for key in ("staged", "unstaged", "untracked"):
+        out[key] = _files_map(case_id, spec.get(key, {}), key)
+    out["deleted"] = _paths_list(case_id, spec.get("deleted", []), "deleted")
+    out["intent_to_add"] = _paths_list(case_id, spec.get("intent_to_add", []), "intent_to_add")
+    out["labels"] = ids | tags | {"HEAD"} | {"branch:" + b for b in branches}
+    return out
+
+
+def check_placeholders(case_id, spec, repo):
+    """Every {{sha:label}} in the case must name a label of the fixture."""
+    found = set(_SHA_RX.findall(json.dumps({k: spec.get(k) for k in ("argv", "args", "kwargs", "stdin")})))
+    if found and repo is None:
+        raise HarnessError("%s: {{sha:...}} placeholders need a repo fixture" % case_id)
+    for label in sorted(found - (repo["labels"] if repo else set())):
+        raise HarnessError("%s: placeholder {{sha:%s}} names no commit id, tag, HEAD or branch:NAME of the fixture"
+                           % (case_id, label))
+
+
+def substitute_shas(obj, shas):
+    """Replace {{sha:label}} inside every string of obj (None: leave as is)."""
+    if shas is None:
+        return obj
+    if isinstance(obj, str):
+        return _SHA_RX.sub(lambda m: shas[m.group(1)], obj)
+    if isinstance(obj, list):
+        return [substitute_shas(x, shas) for x in obj]
+    if isinstance(obj, dict):
+        return {k: substitute_shas(v, shas) for k, v in obj.items()}
+    return obj
+
+
+def _git(case_id, cwd, env, *args, stdin=None):
+    proc = subprocess.run(["git", *args], cwd=cwd, env=env, input=stdin, capture_output=True)
+    if proc.returncode != 0:
+        raise HarnessError("%s: repo fixture: git %s failed: %s" % (
+            case_id, " ".join(args), proc.stderr.decode("utf-8", "replace").strip()))
+    return proc.stdout.decode("utf-8", "replace").strip()
+
+
+def _write(cwd, rel, content):
+    """Write (or, for None, delete) cwd/rel; refuses a path that resolves outside cwd."""
+    full = Path(cwd) / rel
+    base = Path(os.path.realpath(cwd))
+    real = Path(os.path.realpath(full.parent))
+    if real != base and base not in real.parents:
+        raise HarnessError("repo fixture path %r resolves outside the cwd" % rel)
+    if content is None:
+        if os.path.lexists(full):
+            full.unlink()
+        return
+    full.parent.mkdir(parents=True, exist_ok=True)
+    full.write_bytes(content["bytes"] if isinstance(content, dict) else content.encode("utf-8"))
+
+
+def build_repo(case_id, repo, cwd, env):
+    """Build the fixture in cwd; returns {"commits", "tags", "heads", "head"}."""
+    def git(*a, stdin=None, env=env):
+        return _git(case_id, cwd, env, *a, stdin=stdin)
+    git("init", "-q")
+    git("symbolic-ref", "HEAD", "refs/heads/" + repo["default_branch"])
+    ids, tags, current = {}, {}, repo["default_branch"]
+    for n, c in enumerate(repo["commits"]):
+        if c["branch"] and c["branch"] != current:
+            exists = subprocess.run(["git", "rev-parse", "-q", "--verify", "refs/heads/" + c["branch"]],
+                                    cwd=cwd, env=env, capture_output=True).returncode == 0
+            has_head = subprocess.run(["git", "rev-parse", "-q", "--verify", "HEAD"],
+                                      cwd=cwd, env=env, capture_output=True).returncode == 0
+            if not has_head:
+                git("symbolic-ref", "HEAD", "refs/heads/" + c["branch"])
+            elif exists:
+                git("checkout", "-q", c["branch"])
+            else:
+                git("checkout", "-q", "-b", c["branch"])
+            current = c["branch"]
+        for rel, content in c["files"].items():
+            _write(cwd, rel, content)
+            git("add", "-A", "--", rel)
+        cenv = dict(env)
+        stamp = "@%d +0000" % (REPO_EPOCH + n * REPO_STEP)
+        cenv["GIT_AUTHOR_DATE"] = cenv["GIT_COMMITTER_DATE"] = stamp
+        tree = git("write-tree")
+        parents = []
+        if subprocess.run(["git", "rev-parse", "-q", "--verify", "HEAD"], cwd=cwd, env=env,
+                          capture_output=True).returncode == 0:
+            parents.append(git("rev-parse", "HEAD"))
+        parents += [ids[p] for p in c["parents"]]
+        argv = ["commit-tree", tree]
+        for p in parents:
+            argv += ["-p", p]
+        sha = _git(case_id, cwd, cenv, *argv, stdin=c["message"].encode("utf-8"))
+        git("update-ref", "HEAD", sha)
+        if c["id"]:
+            ids[c["id"]] = sha
+        if c["tag"]:
+            git("tag", c["tag"], sha)
+            tags[c["tag"]] = sha
+    if repo["checkout"]:
+        if repo["checkout"] in ids:
+            git("checkout", "-q", "--detach", ids[repo["checkout"]])
+        else:
+            git("checkout", "-q", repo["checkout"])
+    # uncommitted state, in this order: staged, unstaged, untracked, deleted, intent_to_add
+    for rel, content in repo["staged"].items():
+        _write(cwd, rel, content)
+        git("add", "-A", "--", rel)
+    for key in ("unstaged", "untracked"):
+        for rel, content in repo[key].items():
+            _write(cwd, rel, content)
+    for rel in repo["deleted"]:
+        _write(cwd, rel, None)
+    for rel in repo["intent_to_add"]:
+        git("add", "-N", "--", rel)
+    refs = git("for-each-ref", "--format=%(refname:short) %(objectname)", "refs/heads")
+    heads = dict(line.split(" ") for line in refs.splitlines())
+    head = git("rev-parse", "-q", "--verify", "HEAD") if heads else None
+    return {"commits": ids, "tags": tags, "heads": heads, "head": head}
+
+
+def sha_labels(built):
+    labels = dict(built["commits"])
+    labels.update(built["tags"])
+    labels.update({"branch:" + b: s for b, s in built["heads"].items()})
+    if built["head"]:
+        labels["HEAD"] = built["head"]
+    return labels
 
 
 def expand(arg):
@@ -293,9 +511,17 @@ def run_side(case, side):
         (home / "empty-gitconfig").write_bytes(b"")
         if case.cwd_tree and (case.dir / "input").is_dir():
             shutil.copytree(case.dir / "input", cwd, symlinks=True, dirs_exist_ok=True)
+        env = hermetic_env(case, home, {"GIT_CEILING_DIRECTORIES": str(tmp)})
+        built = None
+        if case.repo is not None:
+            built = build_repo(case.id, case.repo, cwd, env)
+            labels = sha_labels(built)
+            try:
+                argv, stdin = case.command(side, labels)
+            except KeyError as exc:
+                raise HarnessError("%s: placeholder label %s has no commit in the built repo" % (case.id, exc))
         before = set(snapshot(cwd)[0])
         apply_chmod(case, cwd)
-        env = hermetic_env(case, home, {"GIT_CEILING_DIRECTORIES": str(tmp)})
         try:
             proc = subprocess.run(argv, input=stdin, capture_output=True, cwd=cwd, env=env, timeout=case.timeout)
         except subprocess.TimeoutExpired:
@@ -310,6 +536,7 @@ def run_side(case, side):
             "files": after, "deleted": gone,
         }
         res["root"], res["repo"] = str(tmp), str(REPO)
+        res["git"] = built
         return res
     finally:
         restore_permissions(tmp)
@@ -533,7 +760,10 @@ def write_expected(case, res, exp=None):
     if exp.exists():
         shutil.rmtree(exp)
     (exp / "files").mkdir(parents=True)
-    (exp / "meta.json").write_text(json.dumps({"root": res["root"], "repo": res["repo"]}) + "\n")
+    meta = {"root": res["root"], "repo": res["repo"]}
+    if res.get("git"):
+        meta.update(res["git"])  # commits (id -> sha), tags, heads, head
+    (exp / "meta.json").write_text(json.dumps(meta, indent=None, sort_keys=False) + "\n")
     (exp / "stdout").write_bytes(res["stdout"])
     (exp / "stderr").write_bytes(res["stderr"])
     (exp / "exit_code").write_text("%d\n" % res["exit_code"])
@@ -644,6 +874,8 @@ def cmd_record(case):
     stale = stale_report(case, [("python run 1", c1), ("python run 2", c2)])
     if stale:
         return "ERROR", "\n".join(stale), {}
+    if first.get("git") != second.get("git"):
+        return "ERROR", "repo fixture commit SHAs differ between the two python runs", {}
     drift = compare(n1, n2, "run1", "run2", exc_mode=case.runtime_exception)
     if drift:
         return "ERROR", ("python side is not deterministic outside the declared normalizer locations:\n"
