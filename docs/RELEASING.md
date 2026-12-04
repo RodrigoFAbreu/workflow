@@ -771,7 +771,9 @@ are applied by the repository owner with `gh api`, never by CI or an agent:
   bypass actors: no deletion, no force push, linear history, pull requests
   merged by squash, and the required checks `aggregate`, `Conventional Commit
   title` and `workflow-conformance` with `strict_required_status_checks_policy:
-  true`.
+  true`. During the Rust port `workflow-conformance` is advisory, not required
+  (docs/rust-port/DECISIONS.md, D-014): put it back in the file and re-apply
+  the ruleset at cutover, and before a `severe-hotfix` pull request merges.
 
 They are `workflow-manager`'s files with two deliberate differences: the
 third required check, `workflow-conformance`, the installed suites that guard

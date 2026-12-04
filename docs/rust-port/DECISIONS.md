@@ -120,6 +120,12 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 - Outcome: (a) every heavy command a worker runs (cargo build, test and clippy, the parity harness, Python differential, fuzz or probe scripts, test suites) runs in its own transient scope with a memory cap: `systemd-run --user --scope -q -p MemoryMax=5G -p MemorySwapMax=1G -- <command>`, with `CARGO_BUILD_JOBS=4` for cargo (two capped workers then fit beside the sessions on the lanes' 30 GB machine); an OOM then kills only that scope (exit 137). (b) Search and fuzz loops have explicit bounds (a max n, a max total, a timeout) and never run under `ulimit -s unlimited`. (c) Worker briefs from both lanes state (a) and (b). (d) Each lane's orchestrator owns its briefs: an experiment a brief asks for must be bounded in the brief itself.
 - Decided by: both lanes.
 
+## D-014: `workflow-conformance` advisory during the port, DECIDED (owner)
+
+- Question: D-001 kept the ruleset unchanged, so `workflow-conformance` stayed a required check. It is the workflow `workflow-manager` installs, with no path filter: it runs the full frozen Python conformance suites (14 to 20 minutes) on every pull request, Rust-only ones included, and became the last check every Rust pull request waits for (8 to 10 minutes after `aggregate`). It cannot be path-filtered here: editing the managed file fails `workflow-manager verify`, and a Workflow Manager change is frozen during the port.
+- Outcome: `workflow-conformance` is removed from the required checks of the ruleset `main` for the duration of the port; it keeps running on every pull request and `main` push as an advisory check. Python changes stay covered by the required `aggregate`: `tests.yml`'s `release-source-conformance` runs the same nine suites on the release source whenever it changes, and `checks` runs `workflow-manager verify`. It is added back to the required checks at cutover, and for a `severe-hotfix` pull request (the owner re-applies the ruleset with it before that pull request merges, and removes it again afterwards). D-001 is superseded in this one point.
+- Decided by: the owner (2026-12-04), on the Controller lane's recommendation; the Manager lane informed.
+
 ## Dependency log
 
 - `sha2` (on the owner's vetted list), added by step 4b for the blob SHA-256 checks; version pinned in `Cargo.lock`, covered by cargo-deny and cargo-audit.
