@@ -71,12 +71,15 @@ pub fn wf8c_evidence_path_for_work_item(work_item_id: &Value) -> Result<PathBuf,
 mod tests {
     use super::*;
     use serde_json::json;
+    use std::os::unix::ffi::OsStrExt;
 
     #[test]
     fn names_and_refusals() {
-        assert_eq!(
+        // `Path` equality compares components, so the text is compared as bytes
+        let same = |p: PathBuf, want: &str| assert_eq!(p.as_os_str().as_bytes(), want.as_bytes());
+        same(
             ledger_status_path_for_work_item(&json!("m-1")).unwrap(),
-            Path::new("docs/ai-workflow/registry/m-1-ledger-status.json")
+            "docs/ai-workflow/registry/m-1-ledger-status.json",
         );
         assert_eq!(
             wf8c_evidence_path_for_work_item(&json!("M 1"))
@@ -84,9 +87,13 @@ mod tests {
                 .frame_text(),
             "InvalidWorkItemIdError: M 1"
         );
-        assert_eq!(
+        same(
             plan_approval_journal_path(Path::new("r/"), default_journal_path()),
-            Path::new("r/.ai-review/runtime/PLAN_APPROVAL_JOURNAL.json")
+            "r/.ai-review/runtime/PLAN_APPROVAL_JOURNAL.json",
+        );
+        same(
+            plan_approval_journal_path(Path::new("//"), default_journal_path()),
+            "//.ai-review/runtime/PLAN_APPROVAL_JOURNAL.json",
         );
     }
 }

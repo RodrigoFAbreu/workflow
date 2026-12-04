@@ -212,7 +212,7 @@ pub fn py_lt(a: &Value, b: &Value) -> Result<bool, WorkflowError> {
 /// `sorted(items, key=...)` over `(key, payload)` pairs. Below 64 items this is CPython 3.14's
 /// `list.sort` exactly (`count_run` with its equal-element handling, then binary insertion; the
 /// minimum run is the whole list), so the `TypeError` of an unorderable pair names the same two
-/// types. From 64 items on CPython merges runs with galloping; a plain stable merge sort stands
+/// types. From 64 items on CPython merges runs with galloping (powersort); a plain stable merge sort stands
 /// in, which gives the same order for orderable keys and may name different types in the error
 /// of an unorderable pair (register entry `DIV-LIST-SORT-GALLOP`).
 pub fn py_sort_by_key<T: Clone>(items: Vec<(Value, T)>) -> Result<Vec<(Value, T)>, WorkflowError> {

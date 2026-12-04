@@ -64,6 +64,6 @@ cases = []
 [[defect]]
 id = "DIV-LIST-SORT-GALLOP"
 kind = "divergence"
-description = "CPython's list.sort of 64 or more keys merges runs with galloping (merge_collapse, merge_lo, merge_hi), which is not ported (D-007). Below 64 keys Rust follows list.sort exactly (count_run with equal-element runs, then binary insertion; py_sort_by_key). From n = 64 on a stable merge sort stands in: the sorted order of orderable keys is identical, and only the pair of types named in the TypeError of unorderable keys can differ. Reached by gap_observation_id (it sorts the undecidable commits, which are strings) and validate_registry_mapping_coverage (unowned ids). Pinned for n = 64, 65 and 70."
+description = "CPython's list.sort of 64 or more keys merges runs with galloping under its powersort run-merging policy (found_new_run, merge_force_collapse), which is not ported (D-007). Below 64 keys Rust follows list.sort exactly (count_run with equal-element runs, then binary insertion; py_sort_by_key). From n = 64 on a stable merge sort stands in: the sorted order of orderable keys is identical, and only the pair of types named in the TypeError of unorderable keys can differ. Reached by gap_observation_id (it sorts the undecidable commits, which are strings) and validate_registry_mapping_coverage (unowned ids). Pinned for n = 64, 65 and 70."
 link = ""
 cases = ["ps-gap-observation-id-sort-n64-mixed-pinned-divergence", "ps-gap-observation-id-sort-n65-mixed-pinned-divergence", "ps-gap-observation-id-sort-n70-mixed-pinned-divergence"]

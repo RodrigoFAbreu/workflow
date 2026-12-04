@@ -84,7 +84,10 @@ impl Table {
         }
     }
 
-    /// `set_add_entry`.
+    /// `set_add_entry`. Unlike CPython's (which remembers the first dummy slot it passes, `freeslot`,
+    /// and reuses it for a new key), this never reuses a `Dummy` slot. That is unreachable today:
+    /// `discard` runs only on a finished copy and nothing adds afterwards. Add the `freeslot`
+    /// reuse before anything deletes and then adds.
     fn add(&mut self, hash: i64, key: PyKey, value: Value) {
         let (at, found) = self.probe(hash, &key);
         if found {
