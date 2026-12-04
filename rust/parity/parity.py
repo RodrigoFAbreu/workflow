@@ -4,6 +4,7 @@ and compare byte for byte. Temporary tool, deleted at cutover. Stdlib only.
 
     parity.py list
     parity.py record <case|dir>   run Python, write expected/
+    parity.py record-rust <case>  run Rust, write expected-rust/ (divergence cases only)
     parity.py check  <case|dir>   run Rust, diff against expected/
     parity.py both   <case|dir>   run both, diff them against each other
 
@@ -64,12 +65,21 @@ class Case:
             raise HarnessError("%s: py-runtime-exception needs a defect id or runtime_exception_note" % self.id)
         self.timeout = float(s.get("timeout", DEFAULT_TIMEOUT))
         self.stdin = s.get("stdin", "")
+        self.divergence = False
         if self.defect is not None:
-            check_defect(self.id, self.defect)
+            self.divergence = check_defect(self.id, self.defect)["kind"] == "divergence"
+        self.note = s.get("note")
+        if self.expected_rust.exists() and not self.divergence:
+            raise HarnessError("%s: expected-rust/ exists but the case does not name a divergence id "
+                               "(reproduce cases and plain cases have no expected-rust/)" % self.id)
 
     @property
     def expected(self):
         return self.dir / "expected"
+
+    @property
+    def expected_rust(self):
+        return self.dir / "expected-rust"
 
     def command(self, side):
         """Return (argv, stdin_bytes) for `side`, or None when the side is not
@@ -107,19 +117,35 @@ def rust_available(cmd):
     return shutil.which(exe) is not None if os.sep not in exe else os.access(exe, os.X_OK)
 
 
-def check_defect(case_id, defect_id):
+def load_register():
+    """The defect register as {id: entry}. Every entry has a kind (default
+    "reproduce"); a "divergence" entry must cite a decision id (D-0nn)."""
     try:
         reg = tomllib.loads(DEFECTS_FILE.read_text("utf-8"))
     except (OSError, ValueError) as exc:
         raise HarnessError("cannot read defect register: %s" % exc)
+    out = {}
     for d in reg.get("defect", []):
-        if d.get("id") == defect_id:
-            if d.get("example"):
-                raise HarnessError("%s: defect %s is an example entry" % (case_id, defect_id))
-            if case_id not in d.get("cases", []):
-                raise HarnessError("%s: defect %s does not list this case in defects.toml" % (case_id, defect_id))
-            return
-    raise HarnessError("%s: defect %s is not in defects.toml" % (case_id, defect_id))
+        d = dict(d)
+        d.setdefault("kind", "reproduce")
+        if d["kind"] not in ("reproduce", "divergence"):
+            raise HarnessError("defects.toml: %s has unknown kind %r" % (d.get("id"), d["kind"]))
+        if d["kind"] == "divergence" and not re.search(r"D-0\d\d", d.get("description", "")):
+            raise HarnessError("defects.toml: divergence %s must cite a decision id (D-0nn) in its description"
+                               % d.get("id"))
+        out[d.get("id")] = d
+    return out
+
+
+def check_defect(case_id, defect_id):
+    d = load_register().get(defect_id)
+    if d is None:
+        raise HarnessError("%s: defect %s is not in defects.toml" % (case_id, defect_id))
+    if d.get("example"):
+        raise HarnessError("%s: defect %s is an example entry" % (case_id, defect_id))
+    if case_id not in d.get("cases", []):
+        raise HarnessError("%s: defect %s does not list this case in defects.toml" % (case_id, defect_id))
+    return d
 
 
 def discover(target):
@@ -422,8 +448,8 @@ def exception_category(stderr):
 
 # -------------------------------------------------------------- expected I/O
 
-def write_expected(case, res):
-    exp = case.expected
+def write_expected(case, res, exp=None):
+    exp = exp or case.expected
     if exp.exists():
         shutil.rmtree(exp)
     (exp / "files").mkdir(parents=True)
@@ -442,10 +468,11 @@ def write_expected(case, res):
         json.dumps({"entries": entries, "deleted": res["deleted"]}, indent=2, sort_keys=True) + "\n")
 
 
-def read_expected(case):
-    exp = case.expected
+def read_expected(case, exp=None):
+    exp = exp or case.expected
     if not (exp / "exit_code").is_file():
-        raise HarnessError("%s: not recorded; run `parity.py record %s`" % (case.id, case.id))
+        raise HarnessError("%s: %s not recorded; run `parity.py %s %s`" % (
+            case.id, exp.name, "record-rust" if exp.name == "expected-rust" else "record", case.id))
     man = json.loads((exp / "files.json").read_text("utf-8"))
     files = {}
     for rel, e in man["entries"].items():
@@ -537,10 +564,11 @@ def with_defect(case, status, detail, counts):
     return status, detail, counts
 
 
-def judge(case, want, got, wname, gname, ok_detail):
+def diff_pair(case, want, got, wname, gname):
+    """(problems, counts): stale declarations and differences between two raw
+    results after the case's normalizers are applied to both."""
     nw, cw = normalize(case, want, want["root"])
     ng, cg = normalize(case, got, got["root"])
-    counts = tally(case, cw)
     stale = stale_report(case, [(wname, cw), (gname, cg)])
     diffs = []
     if case.runtime_exception:
@@ -548,12 +576,38 @@ def judge(case, want, got, wname, gname, ok_detail):
         if nw["stdout"] != ng["stdout"] or nw["exit_code"] != ng["exit_code"]:
             diffs.append("py-runtime-exception requires identical stdout and exit code")
     diffs += compare(nw, ng, wname, gname, exc_mode=case.runtime_exception)
-    if stale or diffs:
-        return with_defect(case, "FAIL", "\n".join(stale + diffs), counts)
+    return stale + diffs, tally(case, cw)
+
+
+def judge(case, want, got, wname, gname, ok_detail):
+    problems, counts = diff_pair(case, want, got, wname, gname)
+    if problems:
+        return with_defect(case, "FAIL", "\n".join(problems), counts)
     return with_defect(case, "PASS", ok_detail, counts)
 
 
+def judge_divergence(case, py, rs):
+    """Python live vs expected/ (the frozen Python is still watched), Rust live
+    vs the committed expected-rust/. Never PASS: a match is DIVERGED."""
+    if not case.expected_rust.is_dir():
+        return "ERROR", ("divergence case has no expected-rust/ and a Rust binary exists; "
+                         "run `parity.py record-rust %s`" % case.id), {}
+    p1, c1 = diff_pair(case, read_expected(case), py, "python-expected", "python-live")
+    p2, c2 = diff_pair(case, read_expected(case, case.expected_rust), rs, "expected-rust", "rust")
+    counts = {k: c1.get(k, 0) + c2.get(k, 0) for k in set(c1) | set(c2)}
+    if p1 or p2:
+        return with_defect(case, "FAIL", "\n".join(
+            (["python side no longer matches expected/:"] + p1 if p1 else [])
+            + (["rust side does not match expected-rust/:"] + p2 if p2 else [])), counts)
+    return "DIVERGED", "%s (kind=divergence; Rust matches expected-rust/)" % case.defect, counts
+
+
 def cmd_check(case):
+    if case.divergence:
+        rs = run_side(case, "rust")
+        if rs is None:
+            return "SKIP", "rust-missing", {}
+        return judge_divergence(case, run_side(case, "python"), rs)
     want = read_expected(case)
     got = run_side(case, "rust")
     if got is None:
@@ -567,7 +621,30 @@ def cmd_both(case):
     rs = run_side(case, "rust")
     if rs is None:
         return "SKIP", "rust-missing", {}
+    if case.divergence:
+        return judge_divergence(case, py, rs)
     return judge(case, py, rs, "python", "rust", "")
+
+
+def cmd_record_rust(case):
+    """Record expected-rust/ from the Rust side; divergence cases only."""
+    if not case.divergence:
+        raise HarnessError("%s: record-rust is only for divergence cases" % case.id)
+    py = read_expected(case)
+    first, second = run_side(case, "rust"), run_side(case, "rust")
+    if first is None:
+        raise HarnessError("%s: rust side is missing; build it first" % case.id)
+    n1, c1 = normalize(case, first, first["root"])
+    n2, c2 = normalize(case, second, second["root"])
+    stale = stale_report(case, [("rust run 1", c1), ("rust run 2", c2)])
+    drift = compare(n1, n2, "run1", "run2", exc_mode=case.runtime_exception)
+    if stale or drift:
+        return "ERROR", "\n".join(stale + drift), {}
+    problems, _ = diff_pair(case, py, first, "python-expected", "rust")
+    if not problems:
+        return "ERROR", "rust output equals the Python output: this is not a divergence; nothing written", {}
+    write_expected(case, first, case.expected_rust)
+    return "RECORDED", "expected-rust/ written; differences from the Python side:\n" + "\n".join(problems), {}
 
 
 def cmd_list(_args):
@@ -575,7 +652,8 @@ def cmd_list(_args):
         cmd = c.command("rust")
         rust = "rust-ready" if rust_available(cmd[0] if cmd else None) else "rust-missing"
         rec = "recorded" if (c.expected / "exit_code").is_file() else "unrecorded"
-        print("%-40s %-8s %-10s %-12s%s" % (c.id, c.kind, rec, rust, "  defect=" + c.defect if c.defect else ""))
+        tag = ("  %s=%s" % ("divergence" if c.divergence else "defect", c.defect)) if c.defect else ""
+        print("%-40s %-8s %-10s %-12s%s" % (c.id, c.kind, rec, rust, tag))
     return 0
 
 
@@ -583,7 +661,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="parity.py", description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="command", required=True)
     sub.add_parser("list")
-    for name in ("record", "check", "both"):
+    for name in ("record", "record-rust", "check", "both"):
         sub.add_parser(name).add_argument("target")
     args = ap.parse_args(argv)
     if args.command == "list":
@@ -592,7 +670,7 @@ def main(argv=None):
         except HarnessError as exc:
             print("ERROR: %s" % exc, file=sys.stderr)
             return 2
-    fn = {"record": cmd_record, "check": cmd_check, "both": cmd_both}[args.command]
+    fn = {"record": cmd_record, "record-rust": cmd_record_rust, "check": cmd_check, "both": cmd_both}[args.command]
     bad, counts, norms = False, {}, {}
     try:
         cases = discover(args.target)
@@ -613,6 +691,8 @@ def main(argv=None):
         print("%-8s %s%s" % (status, case.id, (": " + detail) if detail else ""))
         bad |= status in ("FAIL", "ERROR")
     print("summary: " + ", ".join("%d %s" % (v, k) for k, v in sorted(counts.items())))
+    if counts.get("DIVERGED"):
+        print("diverged: %d case(s) differ from Python on purpose (a divergence is never a pass)" % counts["DIVERGED"])
     if norms:
         print("normalizer uses: " + ", ".join("%s=%d" % kv for kv in sorted(norms.items())))
     return 1 if bad else 0
