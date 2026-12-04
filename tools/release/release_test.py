@@ -2992,6 +2992,11 @@ class RustWorkflowTest(unittest.TestCase):
     def job(self, name):
         return _job_section(self.text, name).rstrip("\n") + "\n"
 
+    def test_checks_run_the_reference_python(self):
+        # The parity cases and the regenerated Python tables were recorded with
+        # Python 3.14: the checks job must run that version, not the runner's.
+        self.assertIn('          python-version: "3.14"\n', self.job("checks"))
+
     def test_triggers_permissions_and_no_concurrency(self):
         self.assertIn("name: Rust\n", self.text)
         self.assertIn("\non:\n  workflow_call:\n    inputs:\n      all:\n"

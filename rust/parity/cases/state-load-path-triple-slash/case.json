@@ -1,0 +1,18 @@
+{
+  "id": "state-load-path-triple-slash",
+  "kind": "function",
+  "description": "three leading slashes collapse to one: IsADirectoryError for '/'",
+  "function": {
+    "python": "parity_wrappers.state_load",
+    "rust_op": "state.load",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "///"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

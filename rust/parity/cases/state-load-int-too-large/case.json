@@ -1,0 +1,18 @@
+{
+  "id": "state-load-int-too-large",
+  "kind": "function",
+  "description": "an integer over 4300 digits escapes json.loads as a raw ValueError",
+  "function": {
+    "python": "parity_wrappers.state_load",
+    "rust_op": "state.load",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "state.json"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

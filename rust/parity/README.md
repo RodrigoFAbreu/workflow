@@ -137,7 +137,7 @@ difference there FAILs.
 ## Function cases
 
 The Python side is `adapters/py_call.py DOTTED.FUNCTION`, with
-the repository `scripts/` directory on `sys.path`, reading `{"args": [...], "kwargs": {...}}` on
+the repository `scripts/` and `adapters/` directories on `sys.path` (`adapters/parity_wrappers.py` holds thin wrappers for functions whose arguments JSON cannot carry, such as a `Path`), reading `{"args": [...], "kwargs": {...}}` on
 stdin. The Rust side is a shim binary per crate (suggested name
 `<crate>-parity-shim`, found through `rust_shim`) reading
 `{"op": "<rust_op>", "args": [...], "kwargs": {...}}` on stdin. Both write one
@@ -192,7 +192,8 @@ ERROR. A divergence id with no `expected-rust/` cannot be told apart from a
 reproduce case in the other direction, so "divergence id in a reproduce case"
 shows up as exactly that ERROR.
 
-Registered divergences: `DIV-LONE-SURROGATE`, `DIV-FLOAT`, `DIV-NESTING`.
+Registered divergences: `DIV-LONE-SURROGATE`, `DIV-FLOAT`, `DIV-NESTING`,
+`DIV-CORRUPT-STATE`, `DIV-STATE-NOT-UTF8`, `DIV-NONUTF8-PATH-STR`.
 
 ## Plugging in a Rust crate
 
