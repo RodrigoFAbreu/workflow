@@ -1,0 +1,18 @@
+{
+  "id": "fp-man-bundle-id-foreign-after-crlf",
+  "kind": "function",
+  "description": "CRLF: the first line ends with CR, the second does too: no match",
+  "function": {
+    "python": "parity_wrappers.fp_compute_bundle_id",
+    "rust_op": "fingerprint.compute_bundle_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bd"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

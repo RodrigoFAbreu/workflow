@@ -1,0 +1,20 @@
+{
+  "id": "fp-man-stage-plan-ok-positional",
+  "kind": "function",
+  "description": "plan_revision positional (the wrapper keeps it a keyword)",
+  "function": {
+    "python": "parity_wrappers.fp_assert_stage_completeness",
+    "rust_op": "fingerprint.assert_stage_completeness",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bd",
+    "plan",
+    3
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

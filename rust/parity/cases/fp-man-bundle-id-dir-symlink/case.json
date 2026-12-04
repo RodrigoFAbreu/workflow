@@ -1,0 +1,18 @@
+{
+  "id": "fp-man-bundle-id-dir-symlink",
+  "kind": "function",
+  "description": "a symlink to a directory is refused",
+  "function": {
+    "python": "parity_wrappers.fp_compute_bundle_id",
+    "rust_op": "fingerprint.compute_bundle_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bd"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

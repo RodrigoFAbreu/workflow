@@ -1,0 +1,22 @@
+{
+  "id": "fp-man-archived-unreadable",
+  "kind": "function",
+  "description": "PermissionError",
+  "function": {
+    "python": "parity_wrappers.fp_compute_archived_bundle_id",
+    "rust_op": "fingerprint.compute_archived_bundle_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "arc.tar.gz",
+    ".scr-tmp"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "arc.tar.gz": "0o000"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "fp-man-bundle-id-override-with-id",
+  "kind": "function",
+  "description": "the identity line of the override is stripped",
+  "function": {
+    "python": "parity_wrappers.fp_compute_bundle_id",
+    "rust_op": "fingerprint.compute_bundle_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bd"
+  ],
+  "kwargs": {
+    "manifest_content_override": "# Bundle Manifest\n\nstage: plan\nbundle_id: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\n"
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

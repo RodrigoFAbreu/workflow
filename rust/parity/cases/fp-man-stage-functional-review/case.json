@@ -1,0 +1,19 @@
+{
+  "id": "fp-man-stage-functional-review",
+  "kind": "function",
+  "description": "no-op, no files, no revisions",
+  "function": {
+    "python": "parity_wrappers.fp_assert_stage_completeness",
+    "rust_op": "fingerprint.assert_stage_completeness",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bd",
+    "functional-review"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

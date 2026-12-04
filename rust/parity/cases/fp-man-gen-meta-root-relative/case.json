@@ -1,0 +1,18 @@
+{
+  "id": "fp-man-gen-meta-root-relative",
+  "kind": "function",
+  "description": "any text is a root here (the grammar check is the strict mode's)",
+  "function": {
+    "python": "parity_wrappers.fp_read_manifest_generation_metadata",
+    "rust_op": "fingerprint.read_manifest_generation_metadata",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bd/MANIFEST.md"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "fp-man-stage-plan-leading-zeros",
+  "kind": "function",
+  "description": "int('007') == 7; the message would show 007",
+  "function": {
+    "python": "parity_wrappers.fp_assert_stage_completeness",
+    "rust_op": "fingerprint.assert_stage_completeness",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bd",
+    "plan"
+  ],
+  "kwargs": {
+    "plan_revision": 7
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

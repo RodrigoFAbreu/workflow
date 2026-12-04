@@ -1,0 +1,3 @@
+## Protected paths
+- a
+ÿ

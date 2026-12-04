@@ -1,0 +1,19 @@
+{
+  "id": "fp-man-archived-absent-dotted",
+  "kind": "function",
+  "description": "the path in the FileNotFoundError is pathlib's",
+  "function": {
+    "python": "parity_wrappers.fp_compute_archived_bundle_id",
+    "rust_op": "fingerprint.compute_archived_bundle_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "./sub//nope.tar.gz",
+    ".scr-tmp"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,2 @@
+## Protected paths (x)
+- a

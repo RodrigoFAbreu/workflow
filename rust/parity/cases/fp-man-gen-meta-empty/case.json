@@ -1,0 +1,18 @@
+{
+  "id": "fp-man-gen-meta-empty",
+  "kind": "function",
+  "description": "an empty file",
+  "function": {
+    "python": "parity_wrappers.fp_read_manifest_generation_metadata",
+    "rust_op": "fingerprint.read_manifest_generation_metadata",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bd/MANIFEST.md"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

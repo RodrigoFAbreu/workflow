@@ -520,3 +520,94 @@ def fp_after_mkdir(dirs, func, args):
     for d in dirs:
         os.makedirs(d, exist_ok=True)
     return globals()["fp_" + func.lstrip("_")](*args)
+
+
+# --- workflow_fingerprint manifest readers and bundle checks (port step 2b-iii) ---------------
+# Paths are strings relative to the case's working directory; a `Path` result becomes `str`.
+
+
+def fp_read_manifest_generation_metadata(manifest_path):
+    return fp.read_manifest_generation_metadata(Path(manifest_path))
+
+
+def fp_assert_stage_completeness(bundle_dir, stage, plan_revision=None, implementation_revision=None):
+    return fp.assert_stage_completeness(
+        Path(bundle_dir), stage,
+        plan_revision=plan_revision, implementation_revision=implementation_revision,
+    )
+
+
+def fp_assert_test_results_consistent_with_plan_review_request(bundle_dir, plan_revision, generation_head):
+    return fp.assert_test_results_consistent_with_plan_review_request(
+        Path(bundle_dir), plan_revision, generation_head,
+    )
+
+
+def fp_compute_bundle_id(bundle_dir, manifest_content_override=None):
+    """The override travels as a Latin-1 string (one character per byte); answers `[digest, entries]`."""
+    over = None if manifest_content_override is None else manifest_content_override.encode("latin-1")
+    digest, entries = fp.compute_bundle_id(Path(bundle_dir), manifest_content_override=over)
+    return [digest, entries]
+
+
+def fp_read_manifest_binding_fields(manifest_path):
+    return fp._read_manifest_binding_fields(Path(manifest_path))
+
+
+def fp_assert_manifest_binding_agrees(manifest_path, work_item_id, base_commit):
+    return fp._assert_manifest_binding_agrees(
+        Path(manifest_path), work_item_id=work_item_id, base_commit=base_commit,
+    )
+
+
+def fp_read_manifest_identifiers(manifest_path):
+    return fp.read_manifest_identifiers(Path(manifest_path))
+
+
+def fp_read_plan_stage_manifest_fields(manifest_path):
+    return fp.read_plan_stage_manifest_fields(Path(manifest_path))
+
+
+def fp_read_plan_stage_manifest_base_commit(manifest_path):
+    return fp.read_plan_stage_manifest_base_commit(Path(manifest_path))
+
+
+def fp_read_plan_stage_manifest_protected_paths(manifest_path):
+    """A frozenset's order follows the hash seed (`DIV-HASH-SEED-ORDER`): answer it sorted."""
+    result = fp.read_plan_stage_manifest_protected_paths(Path(manifest_path))
+    return None if result is None else sorted(result)
+
+
+def fp_compute_archived_bundle_id(archive_path, tmp_root):
+    """Scratch directories go under `tmp_root` (created, removed again) and are named
+    `tmp00000001`, `tmp00000002`, ... instead of random (D-005); the Rust side is `FixedRootTemp`."""
+    import itertools
+    import tempfile
+
+    os.makedirs(tmp_root, exist_ok=True)
+    counter = itertools.count(1)
+    tempfile.tempdir = os.path.abspath(tmp_root)
+    tempfile._get_candidate_names = lambda: ("%08d" % n for n in counter)
+    try:
+        return fp.compute_archived_bundle_id(Path(archive_path))
+    finally:
+        try:
+            os.rmdir(tmp_root)
+        except OSError:
+            pass
+
+
+def fp_assert_review_request_states_review_content_id(bundle_dir, review_content_id):
+    return fp.assert_review_request_states_review_content_id(Path(bundle_dir), review_content_id)
+
+
+def fp_after_mkfifo(fifos, func, args):
+    """Create the named pipes an input tree cannot hold (git stores no FIFO), then run the named wrapper."""
+    for f in fifos:
+        os.makedirs(os.path.dirname(f) or ".", exist_ok=True)
+        os.mkfifo(f)
+    try:
+        return globals()["fp_" + func.lstrip("_")](*args)
+    finally:
+        for f in fifos:  # the harness reads every file it snapshots: a pipe would block it
+            os.unlink(f)

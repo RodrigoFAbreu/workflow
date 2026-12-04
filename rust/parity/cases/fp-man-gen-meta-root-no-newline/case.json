@@ -1,0 +1,18 @@
+{
+  "id": "fp-man-gen-meta-root-no-newline",
+  "kind": "function",
+  "description": "the root at the end of the text",
+  "function": {
+    "python": "parity_wrappers.fp_read_manifest_generation_metadata",
+    "rust_op": "fingerprint.read_manifest_generation_metadata",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bd/MANIFEST.md"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

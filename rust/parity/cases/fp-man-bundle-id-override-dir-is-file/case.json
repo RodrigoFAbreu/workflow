@@ -1,0 +1,21 @@
+{
+  "id": "fp-man-bundle-id-override-dir-is-file",
+  "kind": "function",
+  "description": "the bundle directory is a file",
+  "function": {
+    "python": "parity_wrappers.fp_compute_bundle_id",
+    "rust_op": "fingerprint.compute_bundle_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bd"
+  ],
+  "kwargs": {
+    "manifest_content_override": "# m\n"
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

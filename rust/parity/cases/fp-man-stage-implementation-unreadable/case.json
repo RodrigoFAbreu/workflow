@@ -1,0 +1,25 @@
+{
+  "id": "fp-man-stage-implementation-unreadable",
+  "kind": "function",
+  "description": "PermissionError",
+  "function": {
+    "python": "parity_wrappers.fp_assert_stage_completeness",
+    "rust_op": "fingerprint.assert_stage_completeness",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bd",
+    "implementation"
+  ],
+  "kwargs": {
+    "implementation_revision": 4
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "bd/IMPLEMENTATION_SUMMARY.md": "0o000"
+  }
+}

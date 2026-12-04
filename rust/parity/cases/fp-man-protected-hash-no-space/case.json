@@ -1,0 +1,18 @@
+{
+  "id": "fp-man-protected-hash-no-space",
+  "kind": "function",
+  "description": "'##x' is not a heading and does not end the section",
+  "function": {
+    "python": "parity_wrappers.fp_read_plan_stage_manifest_protected_paths",
+    "rust_op": "fingerprint.read_plan_stage_manifest_protected_paths",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bd/MANIFEST.md"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

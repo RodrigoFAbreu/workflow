@@ -1,0 +1,19 @@
+{
+  "id": "fp-man-archived-gnu-longname-first-truncated",
+  "kind": "function",
+  "description": "truncated inside the long-name header (not the first member)",
+  "function": {
+    "python": "parity_wrappers.fp_compute_archived_bundle_id",
+    "rust_op": "fingerprint.compute_archived_bundle_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "arc.tar.gz",
+    ".scr-tmp"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

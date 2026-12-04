@@ -1,0 +1,21 @@
+{
+  "id": "fp-man-bundle-id-override-replaces",
+  "kind": "function",
+  "description": "the override replaces the file",
+  "function": {
+    "python": "parity_wrappers.fp_compute_bundle_id",
+    "rust_op": "fingerprint.compute_bundle_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bd"
+  ],
+  "kwargs": {
+    "manifest_content_override": "# other\n"
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

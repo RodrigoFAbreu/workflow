@@ -1,0 +1,23 @@
+{
+  "id": "fp-man-binding-agrees-unreadable",
+  "kind": "function",
+  "description": "PermissionError",
+  "function": {
+    "python": "parity_wrappers.fp_assert_manifest_binding_agrees",
+    "rust_op": "fingerprint._assert_manifest_binding_agrees",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bd/MANIFEST.md",
+    "wi",
+    "0123456789abcdef0123456789abcdef01234567"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "bd/MANIFEST.md": "0o000"
+  }
+}
