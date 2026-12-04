@@ -1,0 +1,18 @@
+{
+  "id": "state-serialize-negative-big-int",
+  "kind": "function",
+  "description": "a negative integer beyond 64 bits",
+  "function": {
+    "python": "workflow_state._serialize_state",
+    "rust_op": "state.serialize",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {"n": -123456789012345678901234567890, "m": 18446744073709551616}
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

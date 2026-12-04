@@ -1,0 +1,22 @@
+{
+  "id": "state-serialize-float-refused",
+  "kind": "function",
+  "description": "DIVERGENCE (D-007): Python writes the float, Rust refuses it",
+  "function": {
+    "python": "workflow_state._serialize_state",
+    "rust_op": "state.serialize",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "n": 1.5,
+      "e": 1e+21
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "defect": "DIV-FLOAT"
+}

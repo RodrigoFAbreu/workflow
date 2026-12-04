@@ -30,11 +30,11 @@ id = "DIV-FLOAT"
 kind = "divergence"
 description = "A JSON number with '.', 'e' or 'E' (and NaN/Infinity) is refused as a float by Rust; Python reads floats (D-007, D-008)."
 link = ""
-cases = []
+cases = ["state-serialize-float-refused"]
 
 [[defect]]
 id = "DIV-NESTING"
 kind = "divergence"
 description = "State nested deeper than 127 levels is refused by name (NestingTooDeep) by Rust; Python reads it (D-007, D-008)."
 link = ""
-cases = []
+cases = ["state-serialize-nesting-129"]

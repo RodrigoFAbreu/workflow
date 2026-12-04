@@ -4,6 +4,7 @@ pub mod clock;
 pub(crate) mod entropy;
 pub mod git;
 pub mod ids;
+pub mod json;
 pub mod pyfmt;
 pub mod temp;
 

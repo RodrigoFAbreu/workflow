@@ -1,0 +1,18 @@
+{
+  "id": "state-serialize-minus-zero",
+  "kind": "function",
+  "description": "-0 is written as 0 (canonical integer)",
+  "function": {
+    "python": "workflow_state._serialize_state",
+    "rust_op": "state.serialize",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {"a": -0, "l": [-0, 0, {"z": -0}]}
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
