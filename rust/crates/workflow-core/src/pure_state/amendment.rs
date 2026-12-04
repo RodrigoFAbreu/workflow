@@ -1,0 +1,484 @@
+//! The amendment history and witness helpers of the lifecycle code: the item view's `history`
+//! and `entry` accessors, the canonical JSON digest and the two projections of an
+//! `amendment_history` entry, the witness records, the journal's pinned resolution and the two
+//! clear literals.
+
+use serde_json::{Map, Value};
+use sha2::{Digest, Sha256};
+
+use super::views::{item_view, parse_state_bytes, worktree_item_view, ItemView};
+use crate::constants::{
+    _AMENDMENT_WITNESS_FIELDS, AMENDMENT_RESOLUTION_TIME_KEYS, AMENDMENT_WITNESS_NONE,
+    AMENDMENT_WITNESS_RESOLVED, AMENDMENT_WITNESS_SCHEMA_VERSION, LIFECYCLE_MIN_RELEASE,
+};
+use crate::errors::WorkflowError;
+use crate::json::compact_sorted_bytes;
+use crate::pyfmt::conv::{py_b64decode, PyInt};
+use crate::pyfmt::ops::{py_get, py_iter, py_subscript};
+use crate::pyfmt::{py_eq, py_str_value, py_type_name};
+
+fn unreadable(message: impl Into<String>) -> WorkflowError {
+    WorkflowError::lifecycle_refusal("LifecycleStateUnreadableError", message.into(), None)
+}
+
+fn builtin(class: &'static str, message: impl Into<String>) -> WorkflowError {
+    WorkflowError::builtin(class, message)
+}
+
+fn sha256_hex(bytes: &[u8]) -> String {
+    Sha256::digest(bytes)
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect()
+}
+
+/// `_history(view)` (line 8064): the `amendment_history` of an item view, `[]` without a view.
+pub fn history(view: Option<&ItemView>) -> &[Value] {
+    view.map_or(&[], |v| v.history.as_slice())
+}
+
+/// `_entry(view, seq)` (line 8068): the 1-based entry `seq` of the history, `None` when `seq` is
+/// below 1 or beyond the history (`seq` is an `int`; a `bool` counts as 0 or 1).
+pub fn entry(view: Option<&ItemView>, seq: i64) -> Option<&Value> {
+    let history = history(view);
+    if seq >= 1 && history.len() as i64 >= seq {
+        history.get(seq as usize - 1)
+    } else {
+        None
+    }
+}
+
+/// `_shows_resolved(view, seq)` (line 8073): the entry exists and its `resolved_at_plan_revision`
+/// is not `None` (`AttributeError` for an entry that is not an object).
+pub fn shows_resolved(view: Option<&ItemView>, seq: i64) -> Result<bool, WorkflowError> {
+    match entry(view, seq) {
+        None | Some(Value::Null) => Ok(false),
+        Some(e) => Ok(!py_get(e, "resolved_at_plan_revision")?
+            .unwrap_or(&Value::Null)
+            .is_null()),
+    }
+}
+
+/// `_journal_tokens(journal)` (line 8093): `[journal["owner_token"], *journal.get(
+/// "previous_owner_tokens", [])]`.
+pub fn journal_tokens(journal: &Value) -> Result<Vec<Value>, WorkflowError> {
+    let mut tokens = vec![py_subscript(journal, "owner_token")?.clone()];
+    if let Some(previous) = py_get(journal, "previous_owner_tokens")? {
+        match previous {
+            Value::Array(_) | Value::Object(_) | Value::String(_) => {
+                tokens.extend(py_iter(previous)?)
+            }
+            other => {
+                return Err(WorkflowError::builtin(
+                    "TypeError",
+                    format!(
+                        "Value after * must be an iterable, not {}",
+                        py_type_name(other)
+                    ),
+                ))
+            }
+        }
+    }
+    Ok(tokens)
+}
+
+/// `_canonical_json_bytes(value)` (line 7914): `json.dumps(value, sort_keys=True,
+/// separators=(",", ":"), ensure_ascii=False).encode("utf-8")`, which is `json::compact_sorted_bytes`
+/// (nesting over 127 levels is the writer's refusal, `DIV-NESTING`).
+pub fn canonical_json_bytes(value: &Value) -> Result<Vec<u8>, WorkflowError> {
+    compact_sorted_bytes(value).map_err(|e| WorkflowError::builtin("ValueError", e.to_string()))
+}
+
+/// `amendment_request_projection_sha256(entry)` (line 7918): the SHA-256 of the canonical JSON of
+/// the entry without its three resolution-time keys.
+pub fn amendment_request_projection_sha256(entry: &Value) -> Result<String, WorkflowError> {
+    let Value::Object(map) = entry else {
+        return Err(unreadable(format!(
+            "an amendment_history entry must be an object, got {}",
+            py_type_name(entry)
+        )));
+    };
+    let projected: Map<String, Value> = map
+        .iter()
+        .filter(|(k, _)| !AMENDMENT_RESOLUTION_TIME_KEYS.contains(&k.as_str()))
+        .map(|(k, v)| (k.clone(), v.clone()))
+        .collect();
+    Ok(sha256_hex(&canonical_json_bytes(&Value::Object(
+        projected,
+    ))?))
+}
+
+/// `amendment_resolution_projection_sha256(entry)` (line 7931): the SHA-256 of the canonical JSON
+/// of the request digest, the revision, the outcome and the approved content id of a resolved
+/// entry (an absent key is `null`).
+pub fn amendment_resolution_projection_sha256(entry: &Value) -> Result<String, WorkflowError> {
+    let resolved = match entry {
+        Value::Object(_) => !py_get(entry, "resolved_at_plan_revision")?
+            .unwrap_or(&Value::Null)
+            .is_null(),
+        _ => false,
+    };
+    if !resolved {
+        return Err(unreadable(
+            "the resolution projection is defined only for a resolved amendment_history entry",
+        ));
+    }
+    let get = |key: &str| -> Result<Value, WorkflowError> {
+        Ok(py_get(entry, key)?.cloned().unwrap_or(Value::Null))
+    };
+    let mut projected = Map::new();
+    projected.insert(
+        "request_projection_sha256".into(),
+        Value::String(amendment_request_projection_sha256(entry)?),
+    );
+    projected.insert(
+        "resolved_at_plan_revision".into(),
+        get("resolved_at_plan_revision")?,
+    );
+    projected.insert(
+        "reconciliation_outcome".into(),
+        get("reconciliation_outcome")?,
+    );
+    projected.insert(
+        "resolved_review_content_id".into(),
+        get("resolved_review_content_id")?,
+    );
+    Ok(sha256_hex(&canonical_json_bytes(&Value::Object(
+        projected,
+    ))?))
+}
+
+/// `_witness_template(work_item_id, **fields)` (line 8164): every witness field `null`, the
+/// schema version and the work item set, then `fields`. A `work_item_id` among `fields` is the
+/// `TypeError` of a repeated keyword.
+pub fn witness_template(
+    work_item_id: &Value,
+    fields: &Map<String, Value>,
+) -> Result<Value, WorkflowError> {
+    if fields.contains_key("work_item_id") {
+        return Err(WorkflowError::builtin(
+            "TypeError",
+            "_witness_template() got multiple values for argument 'work_item_id'",
+        ));
+    }
+    let mut witness = Map::new();
+    for name in _AMENDMENT_WITNESS_FIELDS {
+        witness.insert((*name).to_string(), Value::Null);
+    }
+    witness.insert(
+        "schema_version".into(),
+        Value::from(AMENDMENT_WITNESS_SCHEMA_VERSION),
+    );
+    witness.insert("work_item_id".into(), work_item_id.clone());
+    for (k, v) in fields {
+        witness.insert(k.clone(), v.clone());
+    }
+    Ok(Value::Object(witness))
+}
+
+/// `_none_witness(work_item_id)` (line 8172): the template with `amendment_seq` 0 and status
+/// `NONE`.
+pub fn none_witness(work_item_id: &Value) -> Value {
+    let mut fields = Map::new();
+    fields.insert("amendment_seq".into(), Value::from(0));
+    fields.insert("status".into(), Value::from(AMENDMENT_WITNESS_NONE));
+    witness_template(work_item_id, &fields).expect("no work_item_id among the fields")
+}
+
+/// `dict(value)` of a decoded JSON value: a dict is copied, a sequence of pairs (a list of
+/// two-element lists, strings or dicts) builds one. A pair whose key is not a string would give
+/// a dict with a non-string key, which no frame can show: `NotImplementedError`.
+fn dict_of(value: &Value) -> Result<Map<String, Value>, WorkflowError> {
+    match value {
+        Value::Object(m) => Ok(m.clone()),
+        Value::String(s) if s.is_empty() => Ok(Map::new()),
+        Value::String(_) => Err(builtin(
+            "ValueError",
+            "dictionary update sequence element #0 has length 1; 2 is required",
+        )),
+        Value::Array(items) => {
+            let mut out = Map::new();
+            for (i, el) in items.iter().enumerate() {
+                let pair: Vec<Value> = match el {
+                    Value::Array(x) => x.clone(),
+                    Value::String(t) => t.chars().map(|c| Value::String(c.to_string())).collect(),
+                    Value::Object(o) => o.keys().map(|k| Value::String(k.clone())).collect(),
+                    // CPython 3.14: `PySequence_Fast(item, "")`
+                    _ => return Err(builtin("TypeError", "object is not iterable")),
+                };
+                if pair.len() != 2 {
+                    return Err(builtin(
+                        "ValueError",
+                        format!(
+                            "dictionary update sequence element #{i} has length {}; 2 is required",
+                            pair.len()
+                        ),
+                    ));
+                }
+                match &pair[0] {
+                    Value::String(k) => {
+                        out.insert(k.clone(), pair[1].clone());
+                    }
+                    Value::Array(_) | Value::Object(_) => {
+                        let t = py_type_name(&pair[0]);
+                        return Err(builtin(
+                            "TypeError",
+                            format!("cannot use '{t}' as a dict key (unhashable type: '{t}')"),
+                        ));
+                    }
+                    _ => {
+                        return Err(builtin(
+                            "NotImplementedError",
+                            "a dict with a non-string key has no JSON frame",
+                        ))
+                    }
+                }
+            }
+            Ok(out)
+        }
+        other => Err(builtin(
+            "TypeError",
+            format!("'{}' object is not iterable", py_type_name(other)),
+        )),
+    }
+}
+
+/// `_resolved_witness_from(base, *, entry, commit)` (line 8271): `base` advanced to `RESOLVED`,
+/// binding `entry`'s resolution; the reservation and `previous` are dropped. `base` is a witness
+/// object (every caller passes a validated one); any other value is what `dict(base)` makes of
+/// it.
+pub fn resolved_witness_from(
+    base: &Value,
+    entry: &Value,
+    commit: &Value,
+) -> Result<Value, WorkflowError> {
+    let mut resolved = dict_of(base)?;
+    let revision = py_get(entry, "resolved_at_plan_revision")?
+        .cloned()
+        .unwrap_or(Value::Null);
+    let digest = amendment_resolution_projection_sha256(entry)?;
+    resolved.insert("status".into(), Value::from(AMENDMENT_WITNESS_RESOLVED));
+    resolved.insert("resolved_at_plan_revision".into(), revision);
+    resolved.insert("resolved_commit".into(), commit.clone());
+    resolved.insert("resolution_projection_sha256".into(), Value::String(digest));
+    resolved.insert("resolution_reservation".into(), Value::Null);
+    resolved.insert("previous".into(), Value::Null);
+    Ok(Value::Object(resolved))
+}
+
+/// What `_pinned_resolution` finds: the sequence number of the amendment the journal's pinned
+/// post-state resolves, that resolved entry and its resolution digest.
+pub type PinnedResolution = (usize, Value, String);
+
+/// `_pinned_resolution(journal)` (line 9015): `None` when the journal's pinned pre-state has no
+/// open amendment; `LifecycleStateUnreadableError` when the post-state does not resolve it. The
+/// pinned states are base64 (`base64.b64decode`, non-strict) of state bytes.
+pub fn pinned_resolution(journal: &Value) -> Result<Option<PinnedResolution>, WorkflowError> {
+    let work_item_id = py_subscript(journal, "work_item_id")?;
+    let pre_where = "journal pre-state";
+    let pre = parse_state_bytes(
+        &py_b64decode(py_subscript(journal, "pre_procedure_state_b64")?)?,
+        pre_where,
+    )?;
+    let pre_view = item_view(Some(&pre), work_item_id, pre_where)?;
+    let history = history(pre_view.as_ref());
+    let open = match history.last() {
+        None => false,
+        Some(last) => py_get(last, "resolved_at_plan_revision")?
+            .unwrap_or(&Value::Null)
+            .is_null(),
+    };
+    if !open {
+        return Ok(None);
+    }
+    let post_where = "journal post-state";
+    let post = parse_state_bytes(
+        &py_b64decode(py_subscript(journal, "expected_post_state_b64")?)?,
+        post_where,
+    )?;
+    let post_view = item_view(Some(&post), work_item_id, post_where)?;
+    let seq = history.len();
+    let resolved = match entry(post_view.as_ref(), seq as i64) {
+        Some(e)
+            if !py_get(e, "resolved_at_plan_revision")?
+                .unwrap_or(&Value::Null)
+                .is_null() =>
+        {
+            e.clone()
+        }
+        _ => {
+            return Err(unreadable(format!(
+            "{}: the journal's expected post-state does not resolve amendment seq {seq} (INV-3)",
+            crate::pyfmt::py_repr_value(work_item_id)
+        )))
+        }
+    };
+    let digest = amendment_resolution_projection_sha256(&resolved)?;
+    Ok(Some((seq, resolved, digest)))
+}
+
+/// `index > recorded` of two `int`s, the `TypeError` of `<`-style operands otherwise.
+fn int_gt(index: usize, recorded: &Value) -> Result<bool, WorkflowError> {
+    match PyInt::from_value(recorded) {
+        Some(r) => Ok(PyInt::from_u64(index as u64) > r),
+        None => Err(WorkflowError::builtin(
+            "TypeError",
+            format!(
+                "'>' not supported between instances of 'int' and '{}'",
+                py_type_name(recorded)
+            ),
+        )),
+    }
+}
+
+/// `_unrecorded_local_amendment(repo_root, work_item_id, witness)` (line 8917): a description of
+/// an unresolved entry of this worktree's own working-tree state that the witness does not
+/// record, or `None`. Reads the state file of `repo_root` (plain file read, no git).
+pub fn unrecorded_local_amendment(
+    repo_root: &str,
+    work_item_id: &Value,
+    witness: &Value,
+) -> Result<Option<String>, WorkflowError> {
+    let view = worktree_item_view(repo_root, work_item_id)?;
+    let history = history(view.as_ref());
+    let status = py_subscript(witness, "status")?;
+    let recorded = if py_eq(status, &Value::from(AMENDMENT_WITNESS_NONE)) {
+        Value::from(0)
+    } else {
+        py_subscript(witness, "amendment_seq")?.clone()
+    };
+    for (i, entry) in history.iter().enumerate() {
+        let index = i + 1;
+        if int_gt(index, &recorded)?
+            && py_get(entry, "resolved_at_plan_revision")?
+                .unwrap_or(&Value::Null)
+                .is_null()
+        {
+            return Ok(Some(format!(
+                "this worktree's own state holds unresolved amendment seq {index}, which the \
+                 amendment witness ({} at seq {}) does not record -- it was requested by a \
+                 pre-{LIFECYCLE_MIN_RELEASE} release and cannot be resolved under this one; \
+                 discard it (restore this worktree's WORKFLOW_STATE.json to its pre-amendment \
+                 committed state) and request the amendment again",
+                py_str_value(py_subscript(witness, "status")?),
+                py_str_value(py_subscript(witness, "amendment_seq")?),
+            )));
+        }
+    }
+    Ok(None)
+}
+
+/// `amendment_witness_clear_literal(work_item_id, witness_sha256)` (line 8469).
+pub fn amendment_witness_clear_literal(work_item_id: &Value, witness_sha256: &Value) -> String {
+    format!(
+        "clear amendment witness {} {}",
+        py_str_value(work_item_id),
+        py_str_value(witness_sha256)
+    )
+}
+
+/// `amendment_resolution_clear_literal(work_item_id, witness_sha256)` (line 8473).
+pub fn amendment_resolution_clear_literal(work_item_id: &Value, witness_sha256: &Value) -> String {
+    format!(
+        "clear amendment resolution {} {}",
+        py_str_value(work_item_id),
+        py_str_value(witness_sha256)
+    )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    fn view(history: Value) -> ItemView {
+        ItemView {
+            history: history.as_array().unwrap().clone(),
+            amendment_base_commit: Value::Null,
+            state_revision: Value::Null,
+        }
+    }
+
+    #[test]
+    fn history_and_entries() {
+        let v = view(json!([{"a": 1}, {"resolved_at_plan_revision": 3}]));
+        assert_eq!(history(None).len(), 0);
+        assert_eq!(history(Some(&v)).len(), 2);
+        assert!(entry(Some(&v), 0).is_none());
+        assert!(entry(Some(&v), 3).is_none());
+        assert!(entry(Some(&v), -1).is_none());
+        assert_eq!(entry(Some(&v), 1), Some(&json!({"a": 1})));
+        assert!(!shows_resolved(Some(&v), 1).unwrap());
+        assert!(shows_resolved(Some(&v), 2).unwrap());
+        assert!(!shows_resolved(None, 1).unwrap());
+    }
+
+    #[test]
+    fn projections_ignore_the_resolution_keys() {
+        let open = json!({"reason": "r", "requested_at": "t"});
+        let resolved = json!({"reason": "r", "requested_at": "t", "resolved_at_plan_revision": 4,
+            "reconciliation_outcome": "x", "resolved_review_content_id": "c"});
+        assert_eq!(
+            amendment_request_projection_sha256(&open).unwrap(),
+            amendment_request_projection_sha256(&resolved).unwrap()
+        );
+        assert_eq!(
+            amendment_request_projection_sha256(&json!(1))
+                .unwrap_err()
+                .frame_text(),
+            "LifecycleStateUnreadableError: an amendment_history entry must be an object, got int"
+        );
+        assert_eq!(
+            amendment_resolution_projection_sha256(&open)
+                .unwrap_err()
+                .message(),
+            "the resolution projection is defined only for a resolved amendment_history entry"
+        );
+        assert_eq!(
+            amendment_resolution_projection_sha256(&resolved)
+                .unwrap()
+                .len(),
+            64
+        );
+    }
+
+    #[test]
+    fn witness_templates() {
+        let w = none_witness(&json!("w"));
+        let keys: Vec<&String> = w.as_object().unwrap().keys().collect();
+        assert_eq!(keys.len(), _AMENDMENT_WITNESS_FIELDS.len());
+        assert_eq!(w["status"], json!("NONE"));
+        assert_eq!(w["amendment_seq"], json!(0));
+        let mut extra = Map::new();
+        extra.insert("zzz".into(), json!(1));
+        let w = witness_template(&json!("w"), &extra).unwrap();
+        assert_eq!(w.as_object().unwrap().keys().next_back().unwrap(), "zzz");
+        let mut clash = Map::new();
+        clash.insert("work_item_id".into(), json!("x"));
+        assert_eq!(
+            witness_template(&json!("w"), &clash)
+                .unwrap_err()
+                .frame_text(),
+            "TypeError: _witness_template() got multiple values for argument 'work_item_id'"
+        );
+    }
+
+    #[test]
+    fn journal_tokens_unpack() {
+        assert_eq!(
+            journal_tokens(&json!({"owner_token": "a", "previous_owner_tokens": ["b", "c"]}))
+                .unwrap(),
+            vec![json!("a"), json!("b"), json!("c")]
+        );
+        assert_eq!(
+            journal_tokens(&json!({"owner_token": "a"})).unwrap(),
+            vec![json!("a")]
+        );
+        assert_eq!(
+            journal_tokens(&json!({"owner_token": "a", "previous_owner_tokens": null}))
+                .unwrap_err()
+                .frame_text(),
+            "TypeError: Value after * must be an iterable, not NoneType"
+        );
+    }
+}

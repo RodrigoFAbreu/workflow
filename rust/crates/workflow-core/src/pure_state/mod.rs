@@ -14,14 +14,32 @@
 //! * `verifier`: the verifier driver, census and import-path helpers, the blob SHA-1, and the
 //!   `state_writer:` / `review-subject:` declaration parsers.
 //!
+//! Slice 3c-2 adds the 38 helpers step 5e needs (`docs/PURE_STATE.md`):
+//!
+//! * `amendment`: the item view's `history` and `entry`, the canonical JSON digest, the request
+//!   and resolution projections, the witness records, the journal's pinned resolution and the
+//!   two clear literals.
+//! * `authorization`: the takeover, abandoned-guard and release-sentence literals and the
+//!   release-sentence check.
+//! * `checkpoint`: `select_next_checkpoint`.
+//! * `reconciliation`: the reconciliation table parser and its evidence files.
+//! * `dispositions`: the Optional-finding dispositions file, report and record.
+//! * `file_digests`: `_state_file_digest` and `_path_marker`.
+//!
 //! Wrong JSON types reproduce CPython's own exception (`crate::pyfmt::ops`), because these
 //! functions take state, registry and config values an agent can hand-edit (D-011).
 
+pub mod amendment;
+pub mod authorization;
 pub mod bundle_generation;
+pub mod checkpoint;
 pub mod config;
 pub mod confirmation;
+pub mod dispositions;
+pub mod file_digests;
 pub mod literals;
 pub mod paths;
+pub mod reconciliation;
 pub mod registry;
 pub mod verifier;
 pub mod views;
