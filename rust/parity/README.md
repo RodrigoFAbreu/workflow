@@ -207,6 +207,12 @@ The exception frame is compared as bytes, so a Rust shim must reproduce the
 Python class name and message text (or the case carries a `defect`). An unknown
 op should exit 2 with a message on stderr and no frame.
 
+The Rust shim writes a `#json` frame with the compact writer, which keeps
+D-008's 127-level limit, so an op returning a value nested 128 to 1000 levels
+deep (which the reader accepts, D-011) shows the writer's refusal, not the
+value: a case cannot show the reader alone at those depths
+(`DIV-NESTING`).
+
 ## Defect register
 
 `defects.toml` lists deliberate non-identities between Python and Rust. Each

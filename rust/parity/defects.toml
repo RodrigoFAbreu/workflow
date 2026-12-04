@@ -35,9 +35,9 @@ cases = ["state-serialize-float-refused", "state-load-float", "state-load-nan"]
 [[defect]]
 id = "DIV-NESTING"
 kind = "divergence"
-description = "Nesting Python reads but Rust does not carry (D-008, D-011). The reader is exact up to 1000 levels and scans a deeper document to its end (so a syntax error after a deep prefix is still Python's text); a valid document deeper than 1000 levels is refused by name (ReadNestingTooDeep). Python's own limit is a stack-dependent RecursionError (CPython 3.14, measured: about 52,150 levels at ulimit -s 8192, about 25,900 at 4096, text 'Stack overflow (used N kB) while decoding a JSON array from a unicode string'), so no exact Rust boundary exists. The writers (canonical state, the harness's compact frame) refuse more than 127 levels (NestingTooDeep, D-008), where Python writes them."
+description = "Nesting Python reads but Rust does not carry (D-008, D-011). The reader is exact up to 1000 levels and scans a deeper document to its end (so a syntax error after a deep prefix is still Python's text); a valid document deeper than 1000 levels is refused by name (ReadNestingTooDeep). Python's own limit is a stack-dependent RecursionError (CPython 3.14, measured: about 52,150 levels at ulimit -s 8192, about 25,900 at 4096, text 'Stack overflow (used N kB) while decoding a JSON array from a unicode string'), so no exact Rust boundary exists. The writers (canonical state, the harness's compact frame) refuse more than 127 levels (NestingTooDeep, D-008), where Python writes them; so a read-then-write path (stage_scoped_state, state_transaction) on a state 128 to 1000 levels deep reads it and then refuses at write, leaving the file untouched (pinned by git-stage-scoped-state-worktree-deep-150)."
 link = ""
-cases = ["state-serialize-nesting-129", "git-read-json-or-empty-deep-valid", "state-load-deep-1001-valid"]
+cases = ["state-serialize-nesting-129", "git-read-json-or-empty-deep-valid", "state-load-deep-1001-valid", "git-stage-scoped-state-worktree-deep-150"]
 
 [[defect]]
 id = "DIV-NONUTF8-PATH-STR"
