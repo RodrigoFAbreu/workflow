@@ -30,6 +30,7 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 
 - Question: when the Rust components are released and how they are installed during shadow mode.
 - Outcome: no Rust component releases during the port; CI artifacts only; shadow mode installs from a pinned commit build. The `rs-<component>-vX.Y.Z` release automation is designed and agreed as its own joint decision before shadow mode starts. The Manager's discovery test (non-`v<semver>` releases are ignored) lands in a later item so that release design starts from a proven invariant.
+- Follow-up: item 0's `rust/deny.toml` sets `allow-wildcard-paths = true`, because the workspace's own path dependencies carry no version and nothing is published. It flips back (versioned path dependencies, no wildcard allowance) when the `rs-<component>` release design lands, since a published crate needs versioned path dependencies.
 - Decided by: both lanes (proposal: Controller lane).
 
 ## D-004: step 3 slices, the git seam and the slice exit criterion, AGREED (round 2, joint)
@@ -69,3 +70,15 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 - Question: which inputs Rust must reproduce bug for bug before cutover, and when a divergence is allowed.
 - Outcome: parity is required for every input reachable through Workflow commands or present in a recorded history or corpus. An input outside that domain may diverge only with a named Rust refusal, a defect-register entry and a parity case that pins the divergence by its register id. Every such case is listed for the owner at cutover.
 - Decided by: both lanes (proposal: Controller lane; the Controller lane informs the owner, since it touches the owner's rule).
+
+## D-008: JSON values and the canonical writer for step 1, AGREED (round 2, joint)
+
+- Question: how `workflow-core` reads and writes JSON so that the state serializer matches Python byte for byte (insertion order, arbitrary-precision integers), and which new dependencies that needs.
+- Positions: the Manager lane proposed the serde_json features `preserve_order` and `arbitrary_precision` and an own byte-exact writer; the alternative was an own ordered value type with serde_json used only for parsing. The Controller lane agreed with three edge conditions.
+- Outcome:
+  - serde_json with the features `preserve_order` and `arbitrary_precision`. New dependencies under the owner's dependency policy: `indexmap` and its dependencies `hashbrown` and `equivalent`, exact versions pinned in `Cargo.lock`, covered by cargo-deny and cargo-audit.
+  - The writer is our own, reproducing `json.dumps(value, indent=2, ensure_ascii=False)` plus a trailing newline byte for byte: escapes `\"`, `\\`, `\n`, `\r`, `\t`, `\b`, `\f`; other C0 controls as lowercase `\u00xx`; DEL, U+2028, U+2029 and all other non-ASCII raw; `": "` and `",\n"` separators; `{}` and `[]` for empty containers. serde_json's pretty formatter is not used.
+  - Integers are written in canonical form, not as stored text: `-0` is written `0`. Any number token with `.`, `e` or `E` is a float and is refused with a named error (Python's float repr is outside the parity domain, D-007; a defect-register entry pins it). An integer of more than 4300 digits is refused like CPython's `sys.int_max_str_digits` limit (`ValueError`, recorded from Python 3.14).
+  - Duplicate keys keep the first occurrence's position with the last value, as Python's `json.loads` does (serde_json's map insert on an `IndexMap` does the same).
+  - Function cases pin: `-0`, `0`, a negative big integer, 4300 and 4301 digits, duplicate keys, U+2028/U+2029, and the escapes (the harness's escapes seed case).
+- Decided by: both lanes.
