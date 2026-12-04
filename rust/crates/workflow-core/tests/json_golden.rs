@@ -223,6 +223,8 @@ fn nesting_limit_is_127() {
     );
     let objs = format!("{}1{}", "{\"a\":".repeat(128), "}".repeat(128));
     assert_eq!(parse_state(objs.as_bytes()), Err(JsonError::NestingTooDeep));
+    let objs127 = format!("{}1{}", "{\"a\":".repeat(127), "}".repeat(127));
+    assert!(parse_state(objs127.as_bytes()).is_ok());
     assert_eq!(
         JsonError::NestingTooDeep.to_string(),
         "the state nests deeper than 127 levels, refused"
@@ -261,5 +263,42 @@ fn shim_nesting_125_is_written_and_126_is_an_exception_frame() {
     assert_eq!(
         bad,
         "#exception\nJsonError: the state nests deeper than 127 levels, refused"
+    );
+}
+
+#[test]
+fn writers_guard_depth_of_hand_built_values() {
+    let build = |levels: usize| {
+        let mut v = serde_json::json!(1);
+        for i in 0..levels {
+            v = if i % 2 == 0 {
+                serde_json::json!([v])
+            } else {
+                serde_json::json!({"a": v})
+            };
+        }
+        v
+    };
+    assert!(canonical_state_bytes(&build(MAX_NESTING)).is_ok());
+    assert!(compact_sorted_bytes(&build(MAX_NESTING)).is_ok());
+    assert_eq!(
+        canonical_state_bytes(&build(MAX_NESTING + 1)),
+        Err(JsonError::NestingTooDeep)
+    );
+    assert_eq!(
+        compact_sorted_bytes(&build(MAX_NESTING + 1)),
+        Err(JsonError::NestingTooDeep)
+    );
+}
+
+#[test]
+fn write_side_digit_limit_uses_pythons_str_int_text() {
+    // Built from a parsed 4301-digit token with the limit check bypassed (from_str).
+    let v: serde_json::Value = serde_json::from_str(&"9".repeat(MAX_INT_DIGITS + 1)).unwrap();
+    let err = canonical_state_bytes(&v).unwrap_err();
+    assert_eq!(err, JsonError::IntegerTooLargeToWrite);
+    assert_eq!(
+        err.to_string(),
+        "Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit"
     );
 }

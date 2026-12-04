@@ -31,10 +31,13 @@ pub enum JsonError {
     LoneSurrogate(String),
     /// Any other syntax error, with serde_json's text.
     Syntax(String),
-    /// A number with a fraction or an exponent; the text is the token.
+    /// A number with a fraction or an exponent; the text is serde_json's
+    /// normalised spelling of the token (`1e5` is shown as `1e+5`), not the input's.
     FloatRefused(String),
     /// An integer with more digits than CPython's int-string limit.
     IntegerTooLarge(usize),
+    /// The write-side counterpart: Python's `str(int)` fails without the digit count.
+    IntegerTooLargeToWrite,
     /// Nesting deeper than serde_json's recursion limit.
     NestingTooDeep,
 }
@@ -51,6 +54,11 @@ impl fmt::Display for JsonError {
             JsonError::FloatRefused(t) => {
                 write!(f, "floating-point number {t} is outside the parity domain (D-007), refused")
             }
+            // What Python 3.14's `json.dumps`/`str(int)` raises (checked with python3).
+            JsonError::IntegerTooLargeToWrite => write!(
+                f,
+                "Exceeds the limit ({MAX_INT_DIGITS} digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit"
+            ),
             JsonError::NestingTooDeep => {
                 write!(f, "the state nests deeper than {MAX_NESTING} levels, refused")
             }
@@ -100,12 +108,12 @@ fn has_lone_surrogate(text: &str) -> bool {
         }
         if b.get(i + 1) == Some(&b'u') {
             match hex(i + 2) {
-                Some(n @ 0xD800..=0xDBFF) => {
+                Some(0xD800..=0xDBFF) => {
                     let low = b.get(i + 6) == Some(&b'\\')
                         && b.get(i + 7) == Some(&b'u')
                         && matches!(hex(i + 8), Some(0xDC00..=0xDFFF));
                     if !low {
-                        return n != 0;
+                        return true;
                     }
                     i += 12;
                     continue;
@@ -121,7 +129,7 @@ fn has_lone_surrogate(text: &str) -> bool {
 
 fn validate(value: &Value) -> Result<(), JsonError> {
     match value {
-        Value::Number(n) => canonical_int(&n.to_string()).map(|_| ()),
+        Value::Number(n) => canonical_int(&n.to_string(), false).map(|_| ()),
         Value::Array(a) => a.iter().try_for_each(validate),
         Value::Object(o) => o.values().try_for_each(validate),
         _ => Ok(()),
@@ -129,13 +137,17 @@ fn validate(value: &Value) -> Result<(), JsonError> {
 }
 
 /// The canonical decimal text of an integer token: `-0` is `0`.
-fn canonical_int(token: &str) -> Result<String, JsonError> {
+fn canonical_int(token: &str, writing: bool) -> Result<String, JsonError> {
     if token.contains(['.', 'e', 'E']) {
         return Err(JsonError::FloatRefused(token.to_string()));
     }
     let digits = token.strip_prefix('-').unwrap_or(token);
     if digits.len() > MAX_INT_DIGITS {
-        return Err(JsonError::IntegerTooLarge(digits.len()));
+        return Err(if writing {
+            JsonError::IntegerTooLargeToWrite
+        } else {
+            JsonError::IntegerTooLarge(digits.len())
+        });
     }
     if digits.bytes().all(|b| b == b'0') {
         return Ok("0".to_string());
@@ -166,9 +178,12 @@ fn write_indented(out: &mut String, value: &Value, depth: usize) -> Result<(), J
         Value::Null => out.push_str("null"),
         Value::Bool(true) => out.push_str("true"),
         Value::Bool(false) => out.push_str("false"),
-        Value::Number(n) => out.push_str(&canonical_int(&n.to_string())?),
+        Value::Number(n) => out.push_str(&canonical_int(&n.to_string(), true)?),
         Value::String(s) => write_string(out, s),
         Value::Array(a) if a.is_empty() => out.push_str("[]"),
+        Value::Array(_) | Value::Object(_) if depth >= MAX_NESTING => {
+            return Err(JsonError::NestingTooDeep)
+        }
         Value::Array(a) => {
             out.push_str("[\n");
             for (i, v) in a.iter().enumerate() {
@@ -210,15 +225,18 @@ pub fn canonical_state_bytes(value: &Value) -> Result<Vec<u8>, JsonError> {
     Ok(out.into_bytes())
 }
 
-fn write_compact(out: &mut String, value: &Value) -> Result<(), JsonError> {
+fn write_compact(out: &mut String, value: &Value, depth: usize) -> Result<(), JsonError> {
     match value {
+        Value::Array(_) | Value::Object(_) if depth >= MAX_NESTING => {
+            Err(JsonError::NestingTooDeep)?
+        }
         Value::Array(a) => {
             out.push('[');
             for (i, v) in a.iter().enumerate() {
                 if i > 0 {
                     out.push(',');
                 }
-                write_compact(out, v)?;
+                write_compact(out, v, depth + 1)?;
             }
             out.push(']');
         }
@@ -233,7 +251,7 @@ fn write_compact(out: &mut String, value: &Value) -> Result<(), JsonError> {
                 }
                 write_string(out, k);
                 out.push(':');
-                write_compact(out, v)?;
+                write_compact(out, v, depth + 1)?;
             }
             out.push('}');
         }
@@ -246,6 +264,6 @@ fn write_compact(out: &mut String, value: &Value) -> Result<(), JsonError> {
 /// as UTF-8 bytes, no trailing newline (the harness's `#json` frame).
 pub fn compact_sorted_bytes(value: &Value) -> Result<Vec<u8>, JsonError> {
     let mut out = String::new();
-    write_compact(&mut out, value)?;
+    write_compact(&mut out, value, 0)?;
     Ok(out.into_bytes())
 }
