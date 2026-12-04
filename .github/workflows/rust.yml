@@ -108,9 +108,11 @@ jobs:
         working-directory: rust
     steps:
       - uses: actions/checkout@v4
+      # The parity harness and the regenerate-and-compare table tests run the
+      # frozen Python: its version is the reference the cases were recorded with.
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.14"
       # `rustup toolchain install` with no argument reads rust-toolchain.toml
       # (channel and components).
       - name: Install the pinned toolchain
