@@ -30,10 +30,10 @@ use crate::pyfmt::os::{
     errno_error, mkdir_parents_exist_ok, oserror, path_text, py_join, py_name, py_parent,
     unlink_missing_ok, EAGAIN, O_NOFOLLOW,
 };
+use crate::pyfmt::{py_eq, py_repr_value as py_repr_json, py_truthy, py_type_name};
 use crate::pyjson::{loads_bytes, LoadsBytesError, LoadsError};
 use crate::state_reader::load_json;
 use crate::temp::TempRoot;
-use crate::wferr::{py_eq, py_repr_json, py_truthy, py_type_name};
 
 // ---------------------------------------------------------------------------
 // The process-local registry (workflow_state.py:1771, 1790-1830).

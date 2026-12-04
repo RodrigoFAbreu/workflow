@@ -38,7 +38,7 @@ fn raw<'a>(a: Action<'a>, key: &str) -> Result<&'a Value, BadRequest> {
 }
 
 fn flag(a: Action<'_>, key: &str) -> bool {
-    a.get(key).is_some_and(crate::wferr::py_truthy)
+    a.get(key).is_some_and(crate::pyfmt::py_truthy)
 }
 
 fn held() -> Value {
@@ -68,7 +68,7 @@ fn update(target: &mut Value, with: &Value) -> Result<(), WorkflowError> {
             "AttributeError",
             format!(
                 "'{}' object has no attribute 'update'",
-                crate::wferr::py_type_name(other)
+                crate::pyfmt::py_type_name(other)
             ),
         )),
     }

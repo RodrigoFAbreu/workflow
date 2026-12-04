@@ -16,8 +16,10 @@ use sha2::{Digest, Sha256};
 use crate::errors::{Attr, WorkflowError};
 use crate::fingerprint_constants as c;
 use crate::json::compact_sorted_ascii_bytes;
+use crate::pyfmt::{
+    is_space, posix_join, py_eq, py_int, py_repr_value, py_str_value, py_type_name,
+};
 use crate::pyfmt::{py_repr_list, py_repr_str};
-use crate::pytext::{is_space, posix_join, py_repr_value, py_str_value, py_type_name};
 
 pub type Fallible<T> = Result<T, WorkflowError>;
 
@@ -316,21 +318,6 @@ fn unhashable(value: &Value, what: &str) -> Option<WorkflowError> {
     })
 }
 
-/// An `int` (bool included) as sign and decimal digits, `-0` read as `0`.
-fn py_int(v: &Value) -> Option<(bool, String)> {
-    let text = match v {
-        Value::Bool(b) => return Some((false, u8::from(*b).to_string())),
-        Value::Number(n) => n.to_string(),
-        _ => return None,
-    };
-    let (neg, digits) = match text.strip_prefix('-') {
-        Some(d) => (true, d.to_string()),
-        None => (false, text),
-    };
-    let zero = digits.bytes().all(|b| b == b'0');
-    Some((neg && !zero, if zero { "0".to_string() } else { digits }))
-}
-
 /// `a <= b` of two Python ints.
 fn py_int_le(a: &(bool, String), b: &(bool, String)) -> bool {
     use std::cmp::Ordering::*;
@@ -342,22 +329,6 @@ fn py_int_le(a: &(bool, String), b: &(bool, String)) -> bool {
         (true, true) => magnitude(&b.1, &a.1),
     };
     order != Greater
-}
-
-/// Python `==` on two JSON values (`True == 1`, dicts by content).
-pub fn py_eq(a: &Value, b: &Value) -> bool {
-    match (a, b) {
-        (Value::Array(x), Value::Array(y)) => {
-            x.len() == y.len() && x.iter().zip(y).all(|(p, q)| py_eq(p, q))
-        }
-        (Value::Object(x), Value::Object(y)) => {
-            x.len() == y.len() && x.iter().all(|(k, v)| y.get(k).is_some_and(|w| py_eq(v, w)))
-        }
-        _ => match (py_int(a), py_int(b)) {
-            (Some(p), Some(q)) => p == q,
-            _ => a == b,
-        },
-    }
 }
 
 /// `_stage_baseline_known_to_state(work_item, stage, record)`, with Python's exceptions for

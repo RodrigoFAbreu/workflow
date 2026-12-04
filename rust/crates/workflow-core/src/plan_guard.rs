@@ -27,13 +27,13 @@ use crate::pyfmt::os::{
     read_bytes, unlink_missing_ok, O_NOFOLLOW,
 };
 use crate::pyfmt::py_repr_list;
+use crate::pyfmt::{py_eq, py_repr_value as py_repr_json};
 use crate::state_io::{
     drop_guard_lock, flock_blocking, flock_nonblocking, fsync_dir, get, get_is, guard_lock_is_ours,
     is_py_int, keep_guard_lock, link, loads_raw, make_temp, note_primitive_acquired,
     note_primitive_released, open_lock_file, replace, repr_get, write_flush_fsync, PrimitiveHeld,
 };
 use crate::temp::TempRoot;
-use crate::wferr::{py_eq, py_repr_json};
 
 fn unavailable(msg: String) -> WorkflowError {
     WorkflowError::new("PlanApprovalGuardUnavailableError", msg)

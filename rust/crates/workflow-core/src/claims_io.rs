@@ -32,12 +32,12 @@ use crate::pyfmt::os::{
     py_normalize, py_parent, rmtree_ignore_errors, unlink_missing_ok, ELOOP, EMLINK, O_NOFOLLOW,
 };
 use crate::pyfmt::{decode_utf8_strict, py_repr_str};
+use crate::pyfmt::{py_eq, py_repr_value as py_repr_json, py_type_name};
 use crate::state_io::{
     flock_blocking, is_oserror, keep_guard_lock, link, loads_raw, make_temp, open_lock_file,
     replace, sha256_hex, state_transaction, write_flush_fsync, LoadFail, PrimitiveHeld, TxOptions,
 };
 use crate::temp::TempRoot;
-use crate::wferr::{py_eq, py_repr_json, py_type_name};
 
 fn ownership_unavailable(msg: String) -> WorkflowError {
     WorkflowError::new("CheckpointOwnershipUnavailableError", msg)
