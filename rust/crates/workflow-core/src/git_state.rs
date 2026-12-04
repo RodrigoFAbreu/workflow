@@ -578,6 +578,7 @@ pub fn checkpoint_entry_at(
         Err(LoadsBytesError::Unicode(e)) => {
             return Err(torn(commit, checkpoint_id, &e.to_string()))
         }
+        Err(LoadsBytesError::Codec(e)) => return Err(torn(commit, checkpoint_id, &e.to_string())),
         Err(LoadsBytesError::Loads(LoadsError::Decode(m))) => {
             return Err(torn(commit, checkpoint_id, &m))
         }

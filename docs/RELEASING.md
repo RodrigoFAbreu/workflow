@@ -144,7 +144,11 @@ source: `payload/`, `scripts/`, `.claude/`, `templates/`, `fixtures/`,
 `manifest.json` or a file of `tools/release/` whose name does not end in
 `_test.py`, unless the pull request carries the label `severe-hotfix`. The
 `pull_request` trigger includes `labeled` and `unlabeled`, so a label change
-re-runs it. Nothing under `rust/` is frozen. The changed files are listed
+re-runs it. A `severe-hotfix` pull request also needs the
+`workflow-conformance` check: while the Rust port keeps it advisory (D-014),
+the owner re-applies the ruleset with it required before such a pull request
+merges, waits for its green run, and removes it again afterwards. Nothing
+under `rust/` is frozen. The changed files are listed
 NUL-separated, unquoted and without rename detection, so a rename or a
 non-ASCII name cannot dodge a path. The `_test.py` exemption is deliberate:
 the release-source tests stay editable during the freeze while the tools
@@ -771,7 +775,9 @@ are applied by the repository owner with `gh api`, never by CI or an agent:
   bypass actors: no deletion, no force push, linear history, pull requests
   merged by squash, and the required checks `aggregate`, `Conventional Commit
   title` and `workflow-conformance` with `strict_required_status_checks_policy:
-  true`.
+  true`. During the Rust port `workflow-conformance` is advisory, not required
+  (docs/rust-port/DECISIONS.md, D-014): put it back in the file and re-apply
+  the ruleset at cutover, and before a `severe-hotfix` pull request merges.
 
 They are `workflow-manager`'s files with two deliberate differences: the
 third required check, `workflow-conformance`, the installed suites that guard

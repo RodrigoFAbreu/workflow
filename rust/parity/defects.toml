@@ -21,9 +21,9 @@ cases = []
 [[defect]]
 id = "DIV-LONE-SURROGATE"
 kind = "divergence"
-description = "A lone-surrogate escape is refused at read by the Rust state reader; Python accepts it on read and fails only on write (D-006, D-007). The bytes path is the same: json.loads(bytes) decodes with surrogatepass and so accepts an encoded surrogate (ED A0..BF xx) inside a string, which pyjson::loads_bytes refuses as out of domain (ValueError). The text of the refusal is the reader's own (the escape and its position), not Python's."
+description = "A lone-surrogate escape is refused at read by the Rust state reader; Python accepts it on read and fails only on write (D-006, D-007). The bytes path is the same: json.loads(bytes) decodes with surrogatepass and so accepts an encoded surrogate (ED A0..BF xx) inside a string, which pyjson::loads_bytes refuses as out of domain (ValueError). The same holds for the other codecs json.loads(bytes) detects: an unpaired UTF-16 surrogate (high or low) and a UTF-32 code point in D800..DFFF. The refusal comes only when the text decodes and parses cleanly: a decode error (a truncated unit, a UTF-32 code point past 0x10FFFF) or a syntax error is Python's own, with its exact text. The text of the refusal is the reader's own (the escape and its position), not Python's."
 link = ""
-cases = ["state-serialize-lone-surrogate", "state-load-lone-surrogate", "git-checkpoint-entry-bytes-surrogate", "git-checkpoint-entry-bytes-surrogate-low"]
+cases = ["state-serialize-lone-surrogate", "state-load-lone-surrogate", "git-checkpoint-entry-bytes-surrogate", "git-checkpoint-entry-bytes-surrogate-low", "git-checkpoint-entry-bytes-utf16-surrogate", "git-checkpoint-entry-bytes-utf32-surrogate"]
 
 [[defect]]
 id = "DIV-FLOAT"
