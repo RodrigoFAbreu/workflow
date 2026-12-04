@@ -1,0 +1,25 @@
+{
+  "id": "fp-classify-impl-protected-prefix",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "workflow_fingerprint.classify_path_implementation_stage",
+    "rust_op": "fingerprint.classify_path_implementation_stage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "s/x.py",
+    {},
+    {
+      "s/": "r"
+    },
+    {
+      "s/x.py": "r"
+    },
+    {}
+  ],
+  "env": {},
+  "normalize": []
+}

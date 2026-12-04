@@ -1,0 +1,18 @@
+{
+  "id": "fp-foreign-bundle-id-found",
+  "kind": "function",
+  "description": "the error text is str((rel, [line numbers]))",
+  "function": {
+    "python": "parity_wrappers.fp_reject_foreign_bundle_id_field",
+    "rust_op": "fingerprint._reject_foreign_bundle_id_field",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "TEST_RESULTS.md",
+    "a\nbundle_id: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\nb\nbundle_id: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\n"
+  ],
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,29 @@
+{
+  "id": "fp-baseline-known-binding-consumed-shape-false",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "workflow_fingerprint._stage_baseline_known_to_state",
+    "rust_op": "fingerprint._stage_baseline_known_to_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "plan_review_binding": {
+        "consumed": false
+      }
+    },
+    "plan",
+    {
+      "review_content_id": "q",
+      "revision": 1,
+      "verdict": "APPROVE",
+      "role": "R",
+      "bundle_id": "b"
+    }
+  ],
+  "env": {},
+  "normalize": []
+}

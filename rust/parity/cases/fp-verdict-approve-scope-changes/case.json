@@ -1,0 +1,17 @@
+{
+  "id": "fp-verdict-approve-scope-changes",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "workflow_fingerprint.assert_verdict_well_formed",
+    "rust_op": "fingerprint.assert_verdict_well_formed",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "Status: APPROVE\nReview scope: changes\n## Blocking findings\n- none\n## Important findings\n## Optional findings\n"
+  ],
+  "env": {},
+  "normalize": []
+}

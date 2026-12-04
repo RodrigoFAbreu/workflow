@@ -1,0 +1,20 @@
+{
+  "id": "fp-exclusion-prefixes-ok",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "workflow_fingerprint._validate_exclusion_prefixes",
+    "rust_op": "fingerprint._validate_exclusion_prefixes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "a/": "x",
+      "b/": "y"
+    }
+  ],
+  "env": {},
+  "normalize": []
+}

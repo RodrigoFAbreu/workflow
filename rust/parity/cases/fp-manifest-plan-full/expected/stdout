@@ -1,0 +1,22 @@
+#str
+# Bundle Manifest
+
+stage: plan
+bundle_id: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+review_content_id: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+work_item_id: w
+work_item_type: process
+plan_revision: 3
+base_commit: 0123456789abcdef0123456789abcdef01234567
+worktree_root: /w
+generation_head: 0123456789abcdef0123456789abcdef01234567
+
+## Protected paths
+- a/b
+- b
+
+## Excluded paths (exact match)
+- `z` — r1
+
+## Excluded prefixes (directories)
+- `p/` — why é

@@ -1,0 +1,18 @@
+{
+  "id": "fp-path-grammar-empty-component",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "workflow_fingerprint._validate_repo_relative_path_grammar",
+    "rust_op": "fingerprint._validate_repo_relative_path_grammar",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "plan_path",
+    "a//b"
+  ],
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,20 @@
+{
+  "id": "fp-unclassified-plan-declaration-unknown-item",
+  "kind": "function",
+  "description": "a declaration is used only for a known item",
+  "function": {
+    "python": "workflow_fingerprint.unclassified_path_message",
+    "rust_op": "fingerprint.unclassified_path_message",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "a/b.md"
+  ],
+  "env": {},
+  "normalize": [],
+  "kwargs": {
+    "declaration": "docs/other.json"
+  }
+}

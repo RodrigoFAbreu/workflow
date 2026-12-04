@@ -1,0 +1,17 @@
+{
+  "id": "fp-changed-files-header-crlf",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fp_normalize_changed_files_header",
+    "rust_op": "fingerprint._normalize_changed_files_header",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "generated: x\r\n\r\nb\r\n"
+  ],
+  "env": {},
+  "normalize": []
+}

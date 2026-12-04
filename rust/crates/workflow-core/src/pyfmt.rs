@@ -58,6 +58,66 @@ pub fn printable(c: char) -> bool {
         .is_ok()
 }
 
+fn in_ranges(table: &[(u32, u32)], c: char) -> bool {
+    let n = c as u32;
+    table
+        .binary_search_by(|&(lo, hi)| {
+            if n < lo {
+                std::cmp::Ordering::Greater
+            } else if n > hi {
+                std::cmp::Ordering::Less
+            } else {
+                std::cmp::Ordering::Equal
+            }
+        })
+        .is_ok()
+}
+
+/// `str.lower()` of one character from the generated table (`'\u{3a3}'` is the context-free `σ`).
+fn lower_char(c: char, out: &mut String) {
+    use crate::pytables::{LOWER, LOWER_MULTI};
+    let n = c as u32;
+    if let Ok(i) = LOWER_MULTI.binary_search_by_key(&n, |&(cp, _)| cp) {
+        out.push_str(LOWER_MULTI[i].1);
+        return;
+    }
+    let i = LOWER.partition_point(|&(first, _, _, _)| first <= n);
+    if let Some(&(first, last, stride, delta)) = i.checked_sub(1).and_then(|i| LOWER.get(i)) {
+        if n <= last && (n - first).is_multiple_of(stride) {
+            out.push(
+                char::from_u32((n as i64 + delta as i64) as u32).expect("table delta is valid"),
+            );
+            return;
+        }
+    }
+    out.push(c);
+}
+
+/// `str.lower()`: the generated full lowercase mapping of Python 3.14, with CPython's
+/// final-sigma rule (`Σ` becomes `ς` after a cased letter, skipping case-ignorable
+/// characters, and not before one).
+pub fn py_lower(s: &str) -> String {
+    use crate::pytables::{CASED_STOP, CASE_IGNORABLE};
+    let chars: Vec<char> = s.chars().collect();
+    let mut out = String::with_capacity(s.len());
+    for (i, &c) in chars.iter().enumerate() {
+        if c != '\u{3a3}' {
+            lower_char(c, &mut out);
+            continue;
+        }
+        let skip = |ch: &char| in_ranges(CASE_IGNORABLE, *ch);
+        let before = chars[..i].iter().rev().find(|ch| !skip(ch));
+        let after = chars[i + 1..].iter().find(|ch| !skip(ch));
+        let cased = |ch: Option<&char>| ch.is_some_and(|ch| in_ranges(CASED_STOP, *ch));
+        out.push(if cased(before) && !cased(after) {
+            '\u{3c2}'
+        } else {
+            '\u{3c3}'
+        });
+    }
+    out
+}
+
 /// `str.strip()`: strips characters for which `str.isspace()` holds
 /// (Unicode White_Space plus U+001C..U+001F).
 pub fn py_strip(s: &str) -> &str {

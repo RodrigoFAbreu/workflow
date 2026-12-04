@@ -1,0 +1,17 @@
+{
+  "id": "fp-split-lines-no-trailing",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fp_split_lines_preserve_trailing",
+    "rust_op": "fingerprint._split_lines_preserve_trailing",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "a\nb"
+  ],
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "fp-staging-paths-double-slash-root",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fp_plan_stage_staging_paths",
+    "rust_op": "fingerprint.plan_stage_staging_paths",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "//r",
+    "wi",
+    "0123456789abcdef0123456789abcdef"
+  ],
+  "env": {},
+  "normalize": []
+}

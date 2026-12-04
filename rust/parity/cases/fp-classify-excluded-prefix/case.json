@@ -1,0 +1,24 @@
+{
+  "id": "fp-classify-excluded-prefix",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "workflow_fingerprint.classify_path",
+    "rust_op": "fingerprint.classify_path",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "d/x/y",
+    [
+      "p"
+    ],
+    {},
+    {
+      "d/": "r"
+    }
+  ],
+  "env": {},
+  "normalize": []
+}

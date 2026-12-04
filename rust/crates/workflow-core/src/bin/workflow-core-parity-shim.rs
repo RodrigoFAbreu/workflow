@@ -6,6 +6,7 @@ use std::process::ExitCode;
 
 use serde_json::Value;
 
+use workflow_core::fingerprint_ops;
 use workflow_core::json::{canonical_state_bytes, compact_sorted_bytes, parse_state, JsonError};
 use workflow_core::parity_ops::{dispatch, json_frame_bytes, Frame};
 use workflow_core::state_reader::load_json;
@@ -43,6 +44,26 @@ fn main() -> ExitCode {
         Err(e) => return exception(&e),
     };
     let op = request.get("op").and_then(|v| v.as_str()).unwrap_or("");
+    if op.starts_with("fingerprint.") {
+        let args = request
+            .get("args")
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default();
+        let kwargs = request
+            .get("kwargs")
+            .and_then(Value::as_object)
+            .cloned()
+            .unwrap_or_default();
+        return match fingerprint_ops::call(op, &args, &kwargs) {
+            Ok(Some(f)) => frame(f.tag, &f.payload),
+            Ok(None) => unreachable!("the prefix matched"),
+            Err(message) => {
+                eprintln!("workflow-core-parity-shim: {op}: {message}");
+                ExitCode::from(2)
+            }
+        };
+    }
     let arg0 = request.get("args").and_then(|a| a.get(0));
     match (op, arg0) {
         ("state.serialize", Some(state)) => match canonical_state_bytes(state) {

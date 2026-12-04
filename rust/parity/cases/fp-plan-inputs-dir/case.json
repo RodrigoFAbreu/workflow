@@ -1,0 +1,18 @@
+{
+  "id": "fp-plan-inputs-dir",
+  "kind": "function",
+  "description": "the repo root is ignored",
+  "function": {
+    "python": "parity_wrappers.fp_resolve_plan_review_inputs_dir",
+    "rust_op": "fingerprint.resolve_plan_review_inputs_dir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "/repo",
+    "wi"
+  ],
+  "env": {},
+  "normalize": []
+}

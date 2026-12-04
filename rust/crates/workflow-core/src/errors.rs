@@ -213,6 +213,19 @@ impl WorkflowError {
         )
     }
 
+    /// `UnclassifiedPathError(message, path=None, stage=None)` of `workflow_fingerprint`.
+    pub fn unclassified_path(
+        message: impl Into<String>,
+        path: Option<String>,
+        stage: Option<String>,
+    ) -> Self {
+        Self::build(
+            "UnclassifiedPathError",
+            message.into(),
+            vec![("path", Attr::OptStr(path)), ("stage", Attr::OptStr(stage))],
+        )
+    }
+
     /// `BacklogScriptUnavailableError(message)`; its class attribute
     /// `code = "declaration_invalid"` is carried as the attribute `code`.
     pub fn backlog_script_unavailable(message: impl Into<String>) -> Self {
