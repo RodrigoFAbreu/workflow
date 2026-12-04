@@ -1,0 +1,25 @@
+{
+  "id": "git5a-materialize-census-repo-missing",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_materialize_census",
+    "rust_op": "git.materialize_census",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "out",
+    "no-such-dir",
+    [
+      {
+        "path": "scripts/a.py",
+        "blob": "c1b0730e0133447badcfd47fd144e254807b06e1"
+      }
+    ]
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

@@ -30,34 +30,34 @@ pub enum Frame {
 #[derive(Debug)]
 pub struct BadRequest(pub String);
 
-fn bad<T>(m: impl Into<String>) -> Result<T, BadRequest> {
+pub(crate) fn bad<T>(m: impl Into<String>) -> Result<T, BadRequest> {
     Err(BadRequest(m.into()))
 }
 
-struct Args<'a> {
-    op: &'a str,
-    args: &'a [Value],
-    kwargs: &'a Map<String, Value>,
+pub(crate) struct Args<'a> {
+    pub(crate) op: &'a str,
+    pub(crate) args: &'a [Value],
+    pub(crate) kwargs: &'a Map<String, Value>,
 }
 
 impl<'a> Args<'a> {
-    fn raw(&self, i: usize, name: &str) -> Result<&'a Value, BadRequest> {
+    pub(crate) fn raw(&self, i: usize, name: &str) -> Result<&'a Value, BadRequest> {
         self.args
             .get(i)
             .or_else(|| self.kwargs.get(name))
             .ok_or_else(|| BadRequest(format!("{}: missing argument {name}", self.op)))
     }
 
-    fn opt(&self, i: usize, name: &str) -> Option<&'a Value> {
+    pub(crate) fn opt(&self, i: usize, name: &str) -> Option<&'a Value> {
         self.args.get(i).or_else(|| self.kwargs.get(name))
     }
 
-    fn string(&self, i: usize, name: &str) -> Result<&'a str, BadRequest> {
+    pub(crate) fn string(&self, i: usize, name: &str) -> Result<&'a str, BadRequest> {
         text_of(self.raw(i, name)?)
             .ok_or_else(|| BadRequest(format!("{}: {name} must be a string", self.op)))
     }
 
-    fn strings(&self, i: usize, name: &str) -> Result<Vec<&'a str>, BadRequest> {
+    pub(crate) fn strings(&self, i: usize, name: &str) -> Result<Vec<&'a str>, BadRequest> {
         match self.raw(i, name)? {
             Value::Array(a) => a
                 .iter()
@@ -70,7 +70,7 @@ impl<'a> Args<'a> {
         }
     }
 
-    fn bytes(&self, i: usize, name: &str) -> Result<Vec<u8>, BadRequest> {
+    pub(crate) fn bytes(&self, i: usize, name: &str) -> Result<Vec<u8>, BadRequest> {
         match self.raw(i, name)? {
             Value::Object(m) => match m.get("b64").and_then(Value::as_str) {
                 Some(b) => {
@@ -82,13 +82,17 @@ impl<'a> Args<'a> {
         }
     }
 
-    fn boolean(&self, i: usize, name: &str) -> Result<bool, BadRequest> {
+    pub(crate) fn boolean(&self, i: usize, name: &str) -> Result<bool, BadRequest> {
         self.raw(i, name)?
             .as_bool()
             .ok_or_else(|| BadRequest(format!("{}: {name} must be a bool", self.op)))
     }
 
-    fn optional_string(&self, i: usize, name: &str) -> Result<Option<&'a str>, BadRequest> {
+    pub(crate) fn optional_string(
+        &self,
+        i: usize,
+        name: &str,
+    ) -> Result<Option<&'a str>, BadRequest> {
         match self.opt(i, name) {
             None | Some(Value::Null) => Ok(None),
             Some(v) => text_of(v)
@@ -130,14 +134,14 @@ fn decode_b64(s: &str) -> Option<Vec<u8>> {
     Some(out)
 }
 
-fn frame<T>(r: Result<T, Error>, ok: impl FnOnce(T) -> Frame) -> Frame {
+pub(crate) fn frame<T>(r: Result<T, Error>, ok: impl FnOnce(T) -> Frame) -> Frame {
     match r {
         Ok(v) => ok(v),
         Err(e) => Frame::Exception(format!("{}: {}", e.class_name(), e.message())),
     }
 }
 
-fn null(_: ()) -> Frame {
+pub(crate) fn null(_: ()) -> Frame {
     Frame::Json(Value::Null)
 }
 
@@ -405,7 +409,7 @@ pub fn dispatch(
                 Frame::Bytes,
             )
         }
-        _ => return crate::state_io_ops::dispatch(op, args, kwargs),
+        _ => return crate::git_transitions_ops::dispatch(op, args, kwargs),
     };
     Ok(Some(f))
 }

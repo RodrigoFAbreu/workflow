@@ -1,0 +1,41 @@
+{
+  "id": "git5a-assert-committed-path-set-matches-unicode-paths",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_assert_committed_path_set_matches",
+    "rust_op": "git.assert_committed_path_set_matches",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c1}}",
+    [
+      "a"
+    ]
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "caf\u00e9": "1",
+          "\u65e5": "2"
+        },
+        "message": "c1\n"
+      }
+    ]
+  }
+}

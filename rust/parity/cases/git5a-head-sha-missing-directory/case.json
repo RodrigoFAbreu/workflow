@@ -1,0 +1,18 @@
+{
+  "id": "git5a-head-sha-missing-directory",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_head_sha",
+    "rust_op": "git.head_sha",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "no-such-dir"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

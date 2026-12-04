@@ -1,0 +1,33 @@
+{
+  "id": "git5a-committed-checkpoint-status-nul-zero-filled",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_committed_checkpoint_status",
+    "rust_op": "git.committed_checkpoint_status",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w",
+    "cp"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": {
+            "base64": "AAAAAAAAAAA="
+          }
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

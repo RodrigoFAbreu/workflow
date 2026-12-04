@@ -1,0 +1,24 @@
+{
+  "id": "git5a-run-verifier-driver-pythonpath-ignored-by-isolated-mode",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_run_verifier_driver",
+    "rust_op": "git.run_verifier_driver",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "import json, sys\nprint(json.dumps({'has': any('evil' in p for p in sys.path)}))\n"
+  ],
+  "kwargs": {
+    "extra_env": {
+      "PYTHONPATH": "/evil"
+    }
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "git5a-assert-staged-path-set-within-unicode-path-unexpected",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_assert_staged_path_set_within",
+    "rust_op": "git.assert_staged_path_set_within",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [
+      "a"
+    ]
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1",
+          "b": "2",
+          "d/e": "3"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "staged": {
+      "caf\u00e9.txt": "1",
+      "\u65e5\u672c": "2"
+    }
+  }
+}

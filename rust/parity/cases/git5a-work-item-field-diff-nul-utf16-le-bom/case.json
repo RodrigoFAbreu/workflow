@@ -1,0 +1,40 @@
+{
+  "id": "git5a-work-item-field-diff-nul-utf16-le-bom",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_work_item_field_diff",
+    "rust_op": "git.work_item_field_diff",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c1}}",
+    "w"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"w\": {\n      \"state_revision\": 1,\n      \"checkpoints\": {}\n    }\n  }\n}\n"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": {
+            "base64": "//57AH0A"
+          }
+        },
+        "message": "c1\n"
+      }
+    ]
+  }
+}

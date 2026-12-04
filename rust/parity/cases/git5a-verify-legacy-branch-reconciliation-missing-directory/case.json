@@ -1,0 +1,22 @@
+{
+  "id": "git5a-verify-legacy-branch-reconciliation-missing-directory",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_verify_legacy_branch_reconciliation",
+    "rust_op": "git.verify_legacy_branch_reconciliation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "no-such-dir"
+  ],
+  "kwargs": {
+    "reviewed_content_commit": "x",
+    "required_active_milestone_substring": "y"
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

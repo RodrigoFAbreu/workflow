@@ -1,0 +1,34 @@
+{
+  "id": "git5a-git-identity-deep-subdirectory",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_git_identity",
+    "rust_op": "git.git_identity",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "sub/deeper"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "sub/deeper/f": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

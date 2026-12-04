@@ -1,0 +1,38 @@
+{
+  "id": "git5a-symbolic-head-branch-on-feature",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_symbolic_head_branch",
+    "rust_op": "git.symbolic_head_branch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "b": "1"
+        },
+        "message": "c1\n",
+        "branch": "feature"
+      }
+    ],
+    "checkout": "feature"
+  }
+}

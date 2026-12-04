@@ -1,0 +1,38 @@
+{
+  "id": "git5a-work-item-field-diff-shape-items-dict-a-dict-b",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_work_item_field_diff",
+    "rust_op": "git.work_item_field_diff",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c1}}",
+    "w"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"work_items\": {\"a\": 1}}"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"work_items\": {\"b\": 2}}"
+        },
+        "message": "c1\n"
+      }
+    ]
+  }
+}

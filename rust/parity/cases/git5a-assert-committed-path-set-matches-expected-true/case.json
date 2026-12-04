@@ -1,0 +1,40 @@
+{
+  "id": "git5a-assert-committed-path-set-matches-expected-true",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_assert_committed_path_set_matches",
+    "rust_op": "git.assert_committed_path_set_matches",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c1}}",
+    true
+  ],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1",
+          "b": "2"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "a": "9",
+          "b": "8"
+        },
+        "message": "c1\n"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

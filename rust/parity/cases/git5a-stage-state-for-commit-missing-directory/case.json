@@ -1,0 +1,19 @@
+{
+  "id": "git5a-stage-state-for-commit-missing-directory",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_stage_state_for_commit",
+    "rust_op": "git.stage_state_for_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "no-such-dir",
+    "w1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

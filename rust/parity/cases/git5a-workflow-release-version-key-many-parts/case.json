@@ -1,0 +1,18 @@
+{
+  "id": "git5a-workflow-release-version-key-many-parts",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_workflow_release_version_key",
+    "rust_op": "git.workflow_release_version_key",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "1.2.3.4.5.6.7.8"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

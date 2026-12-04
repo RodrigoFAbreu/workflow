@@ -1,0 +1,21 @@
+{
+  "id": "git5a-verify-committed-blob-sha256-missing-directory",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_verify_committed_blob_sha256",
+    "rust_op": "git.verify_committed_blob_sha256",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "no-such-dir",
+    "HEAD",
+    "a",
+    "b"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

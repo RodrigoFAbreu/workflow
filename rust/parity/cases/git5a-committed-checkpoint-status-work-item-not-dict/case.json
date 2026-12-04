@@ -1,0 +1,31 @@
+{
+  "id": "git5a-committed-checkpoint-status-work-item-not-dict",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_committed_checkpoint_status",
+    "rust_op": "git.committed_checkpoint_status",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "cp1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": [\n      1\n    ]\n  }\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

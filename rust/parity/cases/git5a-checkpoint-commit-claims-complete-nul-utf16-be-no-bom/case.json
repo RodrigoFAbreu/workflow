@@ -1,0 +1,34 @@
+{
+  "id": "git5a-checkpoint-commit-claims-complete-nul-utf16-be-no-bom",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_checkpoint_commit_claims_complete",
+    "rust_op": "git.checkpoint_commit_claims_complete",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c0}}",
+    "cp",
+    "w"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": {
+            "base64": "AHsAfQ=="
+          }
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

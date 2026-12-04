@@ -1,0 +1,37 @@
+{
+  "id": "git5a-head-sha-after-checkout-detached",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_head_sha",
+    "rust_op": "git.head_sha",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "a": "2"
+        },
+        "message": "c1\n"
+      }
+    ],
+    "checkout": "c0"
+  }
+}

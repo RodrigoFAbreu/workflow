@@ -373,6 +373,88 @@ pub fn is_decimal(c: char) -> bool {
     in_ranges(crate::pytables::DECIMAL, c)
 }
 
+/// `str.isdigit()` of one character: category Nd plus the other digit characters
+/// (superscripts, circled digits, ...) that `int()` refuses.
+pub fn is_digit(c: char) -> bool {
+    in_ranges(crate::pytables::DIGIT, c)
+}
+
+/// The value 0 to 9 of a category-Nd character (`unicodedata.decimal`): every
+/// Nd run starts at its zero and holds ten characters (checked against Python 3.14).
+fn decimal_value(c: char) -> Option<u8> {
+    let n = c as u32;
+    let i = crate::pytables::DECIMAL
+        .binary_search_by(|&(lo, hi)| {
+            if n < lo {
+                std::cmp::Ordering::Greater
+            } else if n > hi {
+                std::cmp::Ordering::Less
+            } else {
+                std::cmp::Ordering::Equal
+            }
+        })
+        .ok()?;
+    Some(((n - crate::pytables::DECIMAL[i].0) % 10) as u8)
+}
+
+/// `int(text)` for a non-empty string of `isdigit()` characters, as the canonical
+/// decimal text (no leading zeros), or the `ValueError` message: a digit character
+/// that is not Nd (`'\u{b2}'`) is an invalid literal (its `repr` cut at 200 characters, `%.200R`); more than 4300 digits (leading
+/// zeros count) exceeds the integer-string limit.
+pub fn int_of_digits(text: &str) -> Result<String, String> {
+    let mut digits = String::with_capacity(text.len());
+    for c in text.chars() {
+        match decimal_value(c) {
+            Some(v) => digits.push(char::from(b'0' + v)),
+            None => {
+                // `%.200R`: the repr cut to 200 characters, its closing quote with it.
+                let shown: String = py_repr_str(text).chars().take(200).collect();
+                return Err(format!("invalid literal for int() with base 10: {shown}"));
+            }
+        }
+    }
+    if digits.len() > 4300 {
+        return Err(format!(
+            "Exceeds the limit (4300 digits) for integer string conversion: value has {} digits; use sys.set_int_max_str_digits() to increase the limit",
+            digits.len()
+        ));
+    }
+    let trimmed = digits.trim_start_matches('0');
+    Ok(if trimmed.is_empty() {
+        "0".into()
+    } else {
+        trimmed.into()
+    })
+}
+
+/// `repr()` of a `str` given as code points, lone surrogates included (what
+/// `os.fsdecode` makes of a non-UTF-8 byte): quotes and escapes as [`py_repr_str`],
+/// a surrogate as `\udcXX`.
+pub fn py_repr_code_points(units: &[u32]) -> String {
+    let has = |q: char| units.contains(&(q as u32));
+    let quote = if has('\'') && !has('"') { '"' } else { '\'' };
+    let mut out = String::with_capacity(units.len() + 2);
+    out.push(quote);
+    for &u in units {
+        match char::from_u32(u) {
+            Some('\\') => out.push_str("\\\\"),
+            Some('\n') => out.push_str("\\n"),
+            Some('\r') => out.push_str("\\r"),
+            Some('\t') => out.push_str("\\t"),
+            Some(c) if c == quote => {
+                out.push('\\');
+                out.push(c);
+            }
+            Some(c) if printable(c) => out.push(c),
+            _ if u <= 0xff => out.push_str(&format!("\\x{u:02x}")),
+            _ if u <= 0xffff => out.push_str(&format!("\\u{u:04x}")),
+            _ => out.push_str(&format!("\\U{u:08x}")),
+        }
+    }
+    out.push(quote);
+    out
+}
+
 /// `re` `\w` for a `str` character.
 pub fn is_word(c: char) -> bool {
     in_ranges(crate::pytables::WORD, c)
@@ -427,6 +509,18 @@ pub fn py_split_ws(s: &str) -> Vec<&str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn int_of_digits_error_cuts_the_repr_at_200_characters_without_a_closing_quote() {
+        for (n, quoted) in [(198, true), (199, false), (200, false), (300, false)] {
+            let message = int_of_digits(&"\u{b2}".repeat(n)).unwrap_err();
+            let shown = message
+                .strip_prefix("invalid literal for int() with base 10: ")
+                .unwrap();
+            assert_eq!(shown.chars().count(), 200.min(n + 2));
+            assert_eq!(shown.ends_with('\''), quoted, "{n}");
+        }
+    }
 
     #[test]
     fn repr_quotes_and_escapes() {

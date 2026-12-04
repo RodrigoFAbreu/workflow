@@ -1,0 +1,38 @@
+{
+  "id": "git5a-first-parent-commits-ordered-head-tag",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_first_parent_commits_ordered",
+    "rust_op": "git.first_parent_commits_ordered",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "t1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n",
+        "tag": "t1"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "a": "2"
+        },
+        "message": "c1\n"
+      }
+    ]
+  }
+}
