@@ -194,7 +194,7 @@ pub fn py_int_from_str(text: &str) -> Result<PyInt, WorkflowError> {
     let ascii: Vec<u8> = text
         .chars()
         .map(|c| {
-            if super::text::is_space(c) {
+            if !c.is_ascii() && super::text::is_space(c) {
                 b' '
             } else if let Some(d) = decimal_value(c) {
                 b'0' + d as u8
@@ -478,6 +478,35 @@ mod tests {
             n("100000000000000000000").diff_u128(&n("99999999999999999999")),
             Some(1)
         );
+    }
+
+    /// `int(c + "7")`, `int("7" + c)` and `int(c + "7" + c)` for each ASCII character `c`, as
+    /// CPython 3.14 answers them (bit 0, 1, 2 set when the text converts): only the blanks
+    /// `\t\n\v\f\r` and space are whitespace, `\x1c`-`\x1f` are not; a sign leads, an
+    /// underscore sits between digits.
+    const ASCII_AROUND_A_DIGIT: [u8; 128] = [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 7, 7, 7, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0,
+    ];
+
+    #[test]
+    fn ascii_characters_around_a_digit() {
+        for (i, want) in ASCII_AROUND_A_DIGIT.iter().enumerate() {
+            let c = char::from(i as u8);
+            for (k, text) in [format!("{c}7"), format!("7{c}"), format!("{c}7{c}")]
+                .iter()
+                .enumerate()
+            {
+                assert_eq!(
+                    py_int_from_str(text).is_ok(),
+                    want >> k & 1 == 1,
+                    "{text:?}"
+                );
+            }
+        }
     }
 
     #[test]

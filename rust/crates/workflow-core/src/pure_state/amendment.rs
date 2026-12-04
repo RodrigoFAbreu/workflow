@@ -14,7 +14,7 @@ use crate::constants::{
 use crate::errors::WorkflowError;
 use crate::json::compact_sorted_bytes;
 use crate::pyfmt::conv::{py_b64decode, PyInt};
-use crate::pyfmt::ops::{py_get, py_iter, py_subscript};
+use crate::pyfmt::ops::{py_get, py_iter, py_key, py_sort_by_key, py_subscript, Hashing};
 use crate::pyfmt::{py_eq, py_str_value, py_type_name};
 
 fn unreadable(message: impl Into<String>) -> WorkflowError {
@@ -185,19 +185,37 @@ pub fn none_witness(work_item_id: &Value) -> Value {
     witness_template(work_item_id, &fields).expect("no work_item_id among the fields")
 }
 
+/// A Python dict of decoded JSON values whose keys may be any hashable one (`dict(pairs)` can
+/// build `{1: 2}` or `{None: 1}`): insertion order, `True` and `1` one key that keeps its first
+/// object.
+type PyDict = Vec<(Value, Value)>;
+
+fn dict_set(dict: &mut PyDict, key: Value, value: Value) {
+    let hashed = py_key(&key, Hashing::DictKey).ok();
+    match dict
+        .iter()
+        .position(|(k, _)| py_key(k, Hashing::DictKey).ok() == hashed)
+    {
+        Some(i) => dict[i].1 = value,
+        None => dict.push((key, value)),
+    }
+}
+
 /// `dict(value)` of a decoded JSON value: a dict is copied, a sequence of pairs (a list of
-/// two-element lists, strings or dicts) builds one. A pair whose key is not a string would give
-/// a dict with a non-string key, which no frame can show: `NotImplementedError`.
-fn dict_of(value: &Value) -> Result<Map<String, Value>, WorkflowError> {
+/// two-element lists, strings or dicts) builds one.
+fn dict_of(value: &Value) -> Result<PyDict, WorkflowError> {
     match value {
-        Value::Object(m) => Ok(m.clone()),
-        Value::String(s) if s.is_empty() => Ok(Map::new()),
+        Value::Object(m) => Ok(m
+            .iter()
+            .map(|(k, v)| (Value::String(k.clone()), v.clone()))
+            .collect()),
+        Value::String(s) if s.is_empty() => Ok(Vec::new()),
         Value::String(_) => Err(builtin(
             "ValueError",
             "dictionary update sequence element #0 has length 1; 2 is required",
         )),
         Value::Array(items) => {
-            let mut out = Map::new();
+            let mut out = PyDict::new();
             for (i, el) in items.iter().enumerate() {
                 let pair: Vec<Value> = match el {
                     Value::Array(x) => x.clone(),
@@ -215,24 +233,8 @@ fn dict_of(value: &Value) -> Result<Map<String, Value>, WorkflowError> {
                         ),
                     ));
                 }
-                match &pair[0] {
-                    Value::String(k) => {
-                        out.insert(k.clone(), pair[1].clone());
-                    }
-                    Value::Array(_) | Value::Object(_) => {
-                        let t = py_type_name(&pair[0]);
-                        return Err(builtin(
-                            "TypeError",
-                            format!("cannot use '{t}' as a dict key (unhashable type: '{t}')"),
-                        ));
-                    }
-                    _ => {
-                        return Err(builtin(
-                            "NotImplementedError",
-                            "a dict with a non-string key has no JSON frame",
-                        ))
-                    }
-                }
+                py_key(&pair[0], Hashing::DictKey)?;
+                dict_set(&mut out, pair[0].clone(), pair[1].clone());
             }
             Ok(out)
         }
@@ -246,7 +248,9 @@ fn dict_of(value: &Value) -> Result<Map<String, Value>, WorkflowError> {
 /// `_resolved_witness_from(base, *, entry, commit)` (line 8271): `base` advanced to `RESOLVED`,
 /// binding `entry`'s resolution; the reservation and `previous` are dropped. `base` is a witness
 /// object (every caller passes a validated one); any other value is what `dict(base)` makes of
-/// it.
+/// it. A dict with a non-string key (`dict([[1, 2]])`) always meets the string keys of the
+/// update, so the `json.dumps(sort_keys=True)` of the answer raises the `TypeError` of comparing
+/// the keys: that is the error returned.
 pub fn resolved_witness_from(
     base: &Value,
     entry: &Value,
@@ -257,13 +261,29 @@ pub fn resolved_witness_from(
         .cloned()
         .unwrap_or(Value::Null);
     let digest = amendment_resolution_projection_sha256(entry)?;
-    resolved.insert("status".into(), Value::from(AMENDMENT_WITNESS_RESOLVED));
-    resolved.insert("resolved_at_plan_revision".into(), revision);
-    resolved.insert("resolved_commit".into(), commit.clone());
-    resolved.insert("resolution_projection_sha256".into(), Value::String(digest));
-    resolved.insert("resolution_reservation".into(), Value::Null);
-    resolved.insert("previous".into(), Value::Null);
-    Ok(Value::Object(resolved))
+    for (k, v) in [
+        ("status", Value::from(AMENDMENT_WITNESS_RESOLVED)),
+        ("resolved_at_plan_revision", revision),
+        ("resolved_commit", commit.clone()),
+        ("resolution_projection_sha256", Value::String(digest)),
+        ("resolution_reservation", Value::Null),
+        ("previous", Value::Null),
+    ] {
+        dict_set(&mut resolved, Value::String(k.to_string()), v);
+    }
+    if resolved.iter().any(|(k, _)| !k.is_string()) {
+        let keys = resolved.into_iter().map(|(k, _)| (k, ())).collect();
+        return Err(match py_sort_by_key(keys) {
+            Err(e) => e,
+            Ok(_) => builtin("NotImplementedError", "a dict with mixed keys sorted"),
+        });
+    }
+    Ok(Value::Object(
+        resolved
+            .into_iter()
+            .map(|(k, v)| (k.as_str().expect("string keys").to_string(), v))
+            .collect(),
+    ))
 }
 
 /// What `_pinned_resolution` finds: the sequence number of the amendment the journal's pinned

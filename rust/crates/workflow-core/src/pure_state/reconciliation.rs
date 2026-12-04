@@ -24,9 +24,12 @@ use crate::pyjson::{loads, LoadsError};
 /// The plan the table is read from (`parse_reconciliation_table`'s default `plan_path`).
 pub const DEFAULT_PLAN_PATH: &str = "docs/ai-workflow/WORKFLOW_V2_PLAN.md";
 
-/// The most items one `lo-hi` range of an `Items` cell expands to. CPython would build the
-/// list until it runs out of memory; here a larger range is a `MemoryError` (`DIV-RECON-RANGE`).
-pub const MAX_RANGE_ITEMS: usize = 5_000_000;
+/// The most items one parse of a table (one cell, or all the rows of a table text) builds: a cap
+/// of 1,000,000 chosen by the port (D-007, `DIV-RECON-RANGE`). CPython builds the lists until
+/// memory runs out; a debug build holds about 170 bytes per item, so this keeps the resident set
+/// well under 1 GB where a larger cap could get the process killed instead of raising
+/// `MemoryError`.
+pub const MAX_RANGE_ITEMS: usize = 1_000_000;
 
 /// One resolved row of the table: `{"status", "owner", "topic"}`.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -80,10 +83,11 @@ fn range_len_exceeds_ssize(start: &PyInt, end: &PyInt) -> bool {
 /// `_expand_reconciliation_items_cell(cell)` (line 12025): the item numbers an `Items` cell names
 /// (`'229-230, 233-241'`, `'166 (prose)'`); `ValueError` from `int()` for any other part.
 pub fn expand_reconciliation_items_cell(cell: &str) -> Result<Vec<PyInt>, WorkflowError> {
-    expand_with_cap(cell, MAX_RANGE_ITEMS)
+    expand_with_budget(cell, &mut MAX_RANGE_ITEMS.clone())
 }
 
-fn expand_with_cap(cell: &str, cap: usize) -> Result<Vec<PyInt>, WorkflowError> {
+/// The cell's items, each one taken from `budget` (the items this parse may still build).
+fn expand_with_budget(cell: &str, budget: &mut usize) -> Result<Vec<PyInt>, WorkflowError> {
     let cell = py_strip(cell.split('(').next().unwrap_or(""));
     let mut items = Vec::new();
     for part in cell.split(',') {
@@ -103,18 +107,22 @@ fn expand_with_cap(cell: &str, cap: usize) -> Result<Vec<PyInt>, WorkflowError> 
                 ));
             }
             let mut cur = lo;
-            let mut count = 0usize;
             while cur < end {
-                count += 1;
-                if count > cap {
+                if *budget == 0 {
                     return Err(WorkflowError::builtin("MemoryError", ""));
                 }
+                *budget -= 1;
                 let next = cur.plus_one();
                 items.push(cur);
                 cur = next;
             }
         } else {
-            items.push(py_int_from_str(part)?);
+            let item = py_int_from_str(part)?;
+            if *budget == 0 {
+                return Err(WorkflowError::builtin("MemoryError", ""));
+            }
+            *budget -= 1;
+            items.push(item);
         }
     }
     Ok(items)
@@ -202,6 +210,7 @@ pub fn parse_reconciliation_table_text(text: &str) -> Result<ReconTable, Workflo
     };
     let mut result: ReconTable = Vec::new();
     let mut seen: HashSet<PyInt> = HashSet::new();
+    let mut budget = MAX_RANGE_ITEMS;
     for line in lines.iter().skip(header_idx + 2) {
         if !line.starts_with('|') {
             break;
@@ -215,7 +224,7 @@ pub fn parse_reconciliation_table_text(text: &str) -> Result<ReconTable, Workflo
         }
         let status = resolve_reconciliation_status(&cells[2])?;
         let owner = resolve_reconciliation_owner(&status, &cells[3])?;
-        for item in expand_reconciliation_items_cell(&cells[0])? {
+        for item in expand_with_budget(&cells[0], &mut budget)? {
             if !seen.insert(item.clone()) {
                 return Err(parse_error(format!(
                     "item {} appears in more than one reconciliation table row",
@@ -407,14 +416,14 @@ mod tests {
             "0-9223372036854775807",
         ] {
             assert_eq!(
-                expand_with_cap(cell, 10).unwrap_err().frame_text(),
+                expand_with_budget(cell, &mut 10).unwrap_err().frame_text(),
                 "OverflowError: Python int too large to convert to C ssize_t",
                 "{cell}"
             );
         }
         // the largest count CPython accepts is above the cap here: a MemoryError
         assert_eq!(
-            expand_with_cap("1-9223372036854775807", 10)
+            expand_with_budget("1-9223372036854775807", &mut 10)
                 .unwrap_err()
                 .frame_text(),
             "MemoryError: "
@@ -424,10 +433,37 @@ mod tests {
     #[test]
     fn range_cap_is_a_memory_error() {
         assert_eq!(
-            expand_with_cap("1-11", 10).unwrap_err().frame_text(),
+            expand_with_budget("1-11", &mut 10)
+                .unwrap_err()
+                .frame_text(),
             "MemoryError: "
         );
-        assert_eq!(expand_with_cap("1-10", 10).unwrap().len(), 10);
+        assert_eq!(expand_with_budget("1-10", &mut 10).unwrap().len(), 10);
+    }
+
+    #[test]
+    fn the_cap_is_cumulative_over_a_table() {
+        let mut budget = 10;
+        assert_eq!(expand_with_budget("1-6", &mut budget).unwrap().len(), 6);
+        assert_eq!(
+            expand_with_budget("10-14", &mut budget)
+                .unwrap_err()
+                .frame_text(),
+            "MemoryError: "
+        );
+        let row = |n: usize| format!("| {n}-{} | t | IMPLEMENTED | WF8b | e |\n", n + 600_000);
+        let text = format!(
+            "### Reconciliation table\n\n{}\n|---|---|---|---|---|\n{}{}",
+            crate::constants::RECONCILIATION_TABLE_HEADER_ROW,
+            row(1),
+            row(700_000)
+        );
+        assert_eq!(
+            parse_reconciliation_table_text(&text)
+                .unwrap_err()
+                .frame_text(),
+            "MemoryError: "
+        );
     }
 
     #[test]
