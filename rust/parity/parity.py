@@ -12,6 +12,7 @@ See README.md for the case format and the hermetic environment.
 """
 import argparse
 import base64
+import atexit
 import difflib
 import hashlib
 import json
@@ -496,6 +497,27 @@ def snapshot(root):
     return snap, snap_dirs
 
 
+_RUN_ROOT = None
+
+
+def run_root():
+    """This process's private temp root (one mkdtemp per harness run).
+
+    Every side directory is nested under it, and teardown removes only this
+    root: nothing globs or deletes shared /tmp names, so two harness runs (or
+    a run and a self-test) at the same time cannot touch each other's files."""
+    global _RUN_ROOT
+    if _RUN_ROOT is None:
+        _RUN_ROOT = Path(tempfile.mkdtemp(prefix="parity-"))
+        atexit.register(_remove_run_root, _RUN_ROOT)
+    return _RUN_ROOT
+
+
+def _remove_run_root(root):
+    restore_permissions(root)
+    shutil.rmtree(root, ignore_errors=True)
+
+
 def run_side(case, side):
     """Run one side in a fresh hermetic dir. Returns a result dict, or None when
     the side is not available."""
@@ -503,7 +525,7 @@ def run_side(case, side):
     if cmd is None or (side == "rust" and not rust_available(cmd[0])):
         return None
     argv, stdin = cmd
-    tmp = Path(tempfile.mkdtemp(prefix="parity-"))
+    tmp = Path(tempfile.mkdtemp(prefix="side-", dir=run_root()))
     try:
         home, cwd = tmp / "home", tmp / "cwd"
         home.mkdir()

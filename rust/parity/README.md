@@ -69,8 +69,10 @@ repository, the Python Workflow tree), `{PARITY}` (this directory),
 
 ## Hermetic runs
 
-Every run, on either side, gets a fresh temp dir holding an empty `home/` and
-the `cwd/`, and an environment built from scratch (nothing is inherited except
+Every harness process makes one private temp root (`tempfile.mkdtemp(prefix="parity-")`,
+removed at exit; nothing globs or deletes shared `/tmp` names, so concurrent runs
+cannot touch each other). Every run, on either side, gets a fresh `side-*` dir
+under it holding an empty `home/` and the `cwd/`, and an environment built from scratch (nothing is inherited except
 `PATH`): `HOME`, `LANG`/`LC_ALL=C.UTF-8`, `TZ=UTC`, `PYTHONHASHSEED=0`,
 `PYTHONDONTWRITEBYTECODE=1`, `GIT_CONFIG_NOSYSTEM=1`, `GIT_CONFIG_GLOBAL` (an
 empty file), fixed `GIT_AUTHOR_*`/`GIT_COMMITTER_*` name, email and date,

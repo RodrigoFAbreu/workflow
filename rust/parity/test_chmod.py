@@ -89,10 +89,10 @@ class ChmodTest(unittest.TestCase):
     @NOT_ROOT
     def test_teardown_cleans_up(self):
         d = self.make()
-        before = {p for p in Path(tempfile.gettempdir()).glob("parity-*")}
+        # only this process's private root is inspected: no shared /tmp glob
         run("record", str(d))
         run("check", str(d))
-        self.assertEqual({p for p in Path(tempfile.gettempdir()).glob("parity-*")} - before, set())
+        self.assertEqual(list(parity.run_root().iterdir()), [])
 
     def test_restore_permissions(self):
         root = self.tmp / "tree"
