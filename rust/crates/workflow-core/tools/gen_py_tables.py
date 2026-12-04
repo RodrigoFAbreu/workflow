@@ -112,6 +112,7 @@ for i in range(0, len(_runs), 3):
     out.append("    " + " ".join(f"(0x{a:X}, 0x{b:X}, {st}, {d})," for a, b, st, d in _runs[i:i + 3]) + "\n")
 out.append("];\n\n")
 out.append("/// `str.lower()` of the code points it changes to several characters.\n")
+out.append("#[rustfmt::skip]\n")
 out.append("pub const LOWER_MULTI: &[(u32, &str)] = &[\n")
 for cp, lo in _multi:
     out.append(f"    (0x{cp:X}, {rust_str(lo)}),\n")

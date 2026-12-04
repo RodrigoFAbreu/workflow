@@ -1127,7 +1127,10 @@ pub const LOWER: &[(u32, u32, u32, i32)] = &[
 ];
 
 /// `str.lower()` of the code points it changes to several characters.
-pub const LOWER_MULTI: &[(u32, &str)] = &[(0x130, "\u{69}\u{307}")];
+#[rustfmt::skip]
+pub const LOWER_MULTI: &[(u32, &str)] = &[
+    (0x130, "\u{69}\u{307}"),
+];
 
 /// Code points the final-sigma rule of `str.lower()` skips (case-ignorable).
 #[rustfmt::skip]
