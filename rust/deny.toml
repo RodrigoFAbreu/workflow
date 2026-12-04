@@ -16,6 +16,8 @@ ignore = true
 [bans]
 multiple-versions = "deny"
 wildcards = "deny"
+# The workspace's own path dependencies carry no version: allowed because no crate is published.
+allow-wildcard-paths = true
 
 [sources]
 unknown-registry = "deny"
