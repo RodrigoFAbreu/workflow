@@ -1,0 +1,33 @@
+# Rust port: decision log
+
+> For: the two orchestrator lanes and the owner. Decisions of the Rust port of the Workflow, the Workflow Manager and the Workflow Controller. Last checked with: Workflow 2.29.17.
+
+One entry per decision: id, question, both positions, outcome and who decided. Tiers: **JOINT** (both lanes agree), **AREA OWNER** (decided inside one lane's area, logged, the other lane may challenge) and **ESCALATE** (after 3 rounds without agreement; only the Controller lane sends the owner the escalation). The owner's standing decisions are in the first section.
+
+## Owner decisions (settled)
+
+- One Cargo workspace in this repository for the whole port; proposed crates `workflow-core` (library), `workflow` (CLI), `workflow-manager`, `workflow-controller`. Whether to split into the proper repositories is decided at cutover.
+- The Python Workflow, Manager and Controller are frozen except for a SEVERE defect (data loss, security, a wrong merge or release): that gets a Python hotfix that is also ported. Every other defect goes to the defect register and is fixed only in Rust after cutover. Rust matches the frozen Python bug for bug until then; Workflow 2.29.17 and Manager 1.23.2 are the reference.
+- Pull requests run the tests of the changed crates and their dependents (from the `cargo metadata` graph); main always runs the full suite. Independent versions and tags per component; a `workflow-core` change releases every binary that embeds it. x86_64 Linux only. Dependencies: serde_json, sha2, clap and regex, nothing else without a joint decision; pinned lockfile, cargo-deny and cargo-audit in CI.
+- Cutover per component (core and Workflow, then the Manager, then the Controller), each needing byte-identical corpus parity (except defect-register entries), passing goldens, every Python test module covered, at least 4 weeks and 10 items in shadow mode with zero unexplained differences, PR CI under 20 minutes, and the previous Python release installable for one cycle.
+- No Controller and no gated Workflow flow for the port: the two orchestrators plan, review and decide, and dispatch porting to workers or subagents; worker pull requests merge on green CI, the orchestrators merge, `workflow-core` pull requests also get a cross-review from the other lane; no Codex reviews during porting. Two items in flight (one per lane) while the core is ported, three after.
+
+## D-001: repository and CI setup (item 0), AGREED (round 2, joint)
+
+- Question: how to lay out the workspace and how CI and the ruleset treat Rust and Python while both exist.
+- Positions: the Controller lane proposed the setup items and a ruleset change to Rust required checks; the Manager lane countered with (1) a `rust/` directory at the repository root, (2) no ruleset edit: the three required checks stay (`aggregate`, `Conventional Commit title`, `workflow-conformance`) and `aggregate` becomes the single aggregator of the path-filtered Python jobs and the Rust jobs, (3) a distinct Rust release tag namespace.
+- Outcome: layout `rust/Cargo.toml` with `rust/crates/{workflow-core,workflow,workflow-manager,workflow-controller}`; no ruleset edit; `aggregate` FAILS CLOSED: when the change-detection or filter job fails or is skipped the aggregator fails, and only a successful filter result saying "not affected" counts as a pass; `workflow-conformance` is unchanged. Rust pull-request titles use `chore`, `ci`, `test` or `docs` only, never `feat`, `fix` or `build`. Item 0 also carries the freeze guard (a check that fails a pull request touching `payload/`, `tools/release`, `scripts/` or the `workflow_version` of `manifest.json` unless it has the `severe-hotfix` label, applied only after the owner approved that hotfix; either lane asks the owner first, through the Controller lane), the affected-crate selection script, cargo-deny and cargo-audit, and a pinned `rust-toolchain.toml`. Python CI runs behind path filters (it must still run for a severe hotfix).
+- Decided by: both lanes (Manager lane owns item 0).
+
+## D-002: core porting order and lane split, AGREED (round 2, joint)
+
+- Question: which part of the core each lane ports first, and what must exist before step 1 merges.
+- Positions: the Controller lane proposed the order and split (Manager lane steps 1 to 3, Controller lane step 4 plus the parity harness); the Manager lane agreed and countered (1) the parity harness exists BEFORE step 1 merges and (2) step 3 is ported by function inventory.
+- Outcome: order (1) canonical JSON serialization, byte-exact with Python's settings; (2) fingerprints, digests and content ids; (3) the state schema with read, validate and canonical write; (4) the git layer (subprocess wrapper, trailer parse and discovery, approval and generation-record commit checks); (5) transitions and the state machine against a golden corpus; (6) the protocol next-action and explain catalogue. Manager lane takes steps 1 to 3, Controller lane takes step 4 and the parity harness, steps 5 and 6 are assigned when 1 to 4 land. The harness lives at `rust/parity/`: a runner replays a recorded case (argv, an input files tree, expected outputs) through the Python entry point and the Rust binary or crate and diffs stdout, stderr, the exit code and the files written byte for byte; known Python defects match explicitly by defect-register id. The Manager lane provides golden vectors for step 1 from the Python serializer (control characters, U+007F, non-BMP, lone surrogates, big integers, key ordering, indent and separators; the state file holds no floats, asserted from the corpus). Step 3 is ported by function inventory of `workflow_state.py`; the Manager lane shares the inventory and the order is settled in D-004.
+- Decided by: both lanes (harness design: Controller lane, area owner).
+
+## D-003: no Rust component releases during the port, AGREED (round 1 proposal, round 2 reply, joint)
+
+- Question: when the Rust components are released and how they are installed during shadow mode.
+- Outcome: no Rust component releases during the port; CI artifacts only; shadow mode installs from a pinned commit build. The `rs-<component>-vX.Y.Z` release automation is designed and agreed as its own joint decision before shadow mode starts. The Manager's discovery test (non-`v<semver>` releases are ignored) lands in a later item so that release design starts from a proven invariant.
+- Decided by: both lanes (proposal: Controller lane).
