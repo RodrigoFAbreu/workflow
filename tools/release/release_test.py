@@ -2611,16 +2611,22 @@ class CIWorkflowTest(unittest.TestCase):
             self.assertIs(_expression(expression, {"github.event_name": event}),
                           event != "pull_request")
 
-    def decide(self, event, files):
-        """Run the `changes` step in a scratch git repository whose HEAD^1..HEAD changes
-        `files`; the two outputs it writes."""
+    def decide(self, event, files, base=(), moves=()):
+        """Run the `changes` step in a scratch git repository whose HEAD^1..HEAD adds `files`
+        and renames each `(src, dst)` of `moves` (`src` is in the base commit with `base`);
+        the two outputs it writes."""
         tmp = Path(tempfile.mkdtemp(prefix="ci-changes-"))
         self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
         git = ["git", "-C", str(tmp), "-c", "user.name=t", "-c", "user.email=t@t"]
         subprocess.run([*git[:3], "init", "-q"], check=True)
-        (tmp / "base").write_text("x")
+        for f in ("base", *base, *(src for src, _ in moves)):
+            (tmp / f).parent.mkdir(parents=True, exist_ok=True)
+            (tmp / f).write_text("x")
         subprocess.run([*git, "add", "-A"], check=True)
         subprocess.run([*git, "commit", "-qm", "base"], check=True)
+        for src, dst in moves:
+            (tmp / dst).parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run([*git, "mv", src, dst], check=True)
         for f in files:
             (tmp / f).parent.mkdir(parents=True, exist_ok=True)
             (tmp / f).write_text("y")
@@ -2656,6 +2662,22 @@ class CIWorkflowTest(unittest.TestCase):
             self.assertEqual(self.decide(event, ["docs/rust-port/a.md"]),
                              {"python": "true", "rust": "true"})
 
+    def test_changes_sees_a_rename_and_a_non_ascii_path(self):
+        # A rename is a delete plus an add: moving payload/x into rust/ is a payload change.
+        self.assertEqual(self.decide("pull_request", [], moves=[("payload/x", "rust/x")]),
+                         {"python": "true", "rust": "true"})
+        self.assertEqual(self.decide("pull_request", [], moves=[("payload/x", "docs_x")]),
+                         {"python": "true", "rust": "false"})
+        self.assertEqual(self.decide("pull_request", [], moves=[("rust/x", "docs/rust-port/x")]),
+                         {"python": "false", "rust": "true"})
+        # Unquoted and NUL-separated: a quoted non-ASCII path cannot hide behind the quotes.
+        self.assertEqual(self.decide("pull_request", ["payload/\u00e9.txt"]),
+                         {"python": "true", "rust": "false"})
+        self.assertEqual(self.decide("pull_request", ["rust/\u00e9.rs", "docs/rust-port/\u00e9.md"]),
+                         {"python": "false", "rust": "true"})
+        self.assertEqual(self.decide("pull_request", ["docs/rust-port/a b.md"]),
+                         {"python": "false", "rust": "false"})
+
     def test_changes_runs_everything_when_the_diff_cannot_be_computed(self):
         tmp = Path(tempfile.mkdtemp(prefix="ci-changes-"))
         self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
@@ -2678,14 +2700,19 @@ class CIWorkflowTest(unittest.TestCase):
         self.assertIn("          fetch-depth: 2\n", job)
         self.assertEqual(_write_permission_lines(job), [])
 
-    def freeze(self, files, labels):
+    def freeze(self, files, labels, moves=()):
         tmp = Path(tempfile.mkdtemp(prefix="ci-freeze-"))
         self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
         git = ["git", "-C", str(tmp), "-c", "user.name=t", "-c", "user.email=t@t"]
         subprocess.run([*git[:3], "init", "-q"], check=True)
-        (tmp / "base").write_text("x")
+        for f in ("base", *(src for src, _ in moves)):
+            (tmp / f).parent.mkdir(parents=True, exist_ok=True)
+            (tmp / f).write_text("x")
         subprocess.run([*git, "add", "-A"], check=True)
         subprocess.run([*git, "commit", "-qm", "base"], check=True)
+        for src, dst in moves:
+            (tmp / dst).parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run([*git, "mv", src, dst], check=True)
         for f in files:
             (tmp / f).parent.mkdir(parents=True, exist_ok=True)
             (tmp / f).write_text("y")
@@ -2699,11 +2726,23 @@ class CIWorkflowTest(unittest.TestCase):
     def test_freeze_guard_refuses_exactly_the_frozen_paths(self):
         for path in ("payload/a", "scripts/a.py", ".claude/commands/x.md", "templates/t",
                      "fixtures/f", "manifest.json", "tools/release/release.py",
-                     "tools/release/manager-pin.json", "tools/release/sub/x.py"):
+                     "tools/release/manager-pin.json", "tools/release/sub/x.py",
+                     "payload/\u00e9.txt", "scripts/caf\u00e9/x.py", "manifest.json"):
             with self.subTest(path=path):
                 proc = self.freeze([path], [])
                 self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
                 self.assertIn(f"::error file={path}::", proc.stdout)
+        # A rename is a delete plus an add: moving a frozen file out of its directory (or a
+        # harmless one into it) is still a change to the frozen path.
+        for src, dst in (("payload/x", "docs_x"), ("scripts/a.py", "rust/a.py"),
+                         ("tools/release/release.py", "tools/docs/release.py"),
+                         ("docs/x", "payload/x"), ("tools/release/release_test.py",
+                                                   "tools/release/release.py")):
+            with self.subTest(rename=(src, dst)):
+                proc = self.freeze([], [], moves=[(src, dst)])
+                self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
+        proc = self.freeze([], [], moves=[("docs/x", "rust/x")])
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         for path in ("tools/release/release_test.py", "tools/docs/check_docs.py", "docs/a.md",
                      ".github/workflows/ci.yml", "rust/crates/x/src/lib.rs",
                      "rust/parity/parity.py", "rust/Cargo.toml", "README.md", "manifest.json.bak"):
@@ -2960,8 +2999,13 @@ class RustWorkflowTest(unittest.TestCase):
                       "        type: boolean\n        default: false\n"
                       "  workflow_dispatch:\n    inputs:\n      all:\n"
                       '        description: "Check every crate, whatever changed"\n'
-                      "        type: boolean\n        default: true\n\n", self.text)
-        self.assertNotRegex(self.text, r"(?m)^  (pull_request|push|schedule|workflow_run):")
+                      "        type: boolean\n        default: true\n"
+                      "  # Weekly, on the default branch, whatever the pull requests do: a new "
+                      "advisory\n  # fails `supply-chain` without a change. Checks every crate.\n"
+                      '  schedule:\n    - cron: "17 5 * * 1"\n\n', self.text)
+        self.assertNotRegex(self.text, r"(?m)^  (pull_request|push|workflow_run):")
+        # Weekly, on the default branch: a new advisory fails `supply-chain` without a change.
+        self.assertRegex(self.text, r'(?m)^  schedule:\n    - cron: "\d+ \d+ \* \* \d"\n\npermissions:')
         self.assertIn("\npermissions:\n  contents: read\n", self.text)
         self.assertEqual(_write_permission_lines(self.text), [])
         self.assertNotRegex(self.text, r"(?m)^\s*(concurrency|permissions):\s*\n\s+(contents|actions|"
@@ -3006,14 +3050,24 @@ class RustWorkflowTest(unittest.TestCase):
         job = self.job("checks")
         self.assertIn("            ~/.cargo/registry\n            ~/.cargo/git\n"
                       "            rust/target\n", job)
-        self.assertIn("hashFiles('rust/rust-toolchain.toml', 'rust/Cargo.lock')", job)
+        # Keyed on OS, toolchain, lock and sources, with restore keys that refresh the cache.
+        self.assertIn("key: rust-checks-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml') }}"
+                      "-${{ hashFiles('rust/Cargo.lock') }}"
+                      "-${{ hashFiles('rust/**/*.rs', 'rust/**/Cargo.toml') }}\n", job)
+        self.assertIn("          restore-keys: |\n"
+                      "            rust-checks-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml') }}"
+                      "-${{ hashFiles('rust/Cargo.lock') }}-\n"
+                      "            rust-checks-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml') }}-\n",
+                      job)
         self.assertIn("uses: actions/cache@v4\n", job)
         self.assertIn("        run: cargo fmt --all --check\n", job)
         self.assertIn("        run: cargo clippy --workspace --all-targets --locked -- "
                       "-D warnings\n", job)
         test = _step_script(job, "cargo test")
         self.assertIn("cargo test --workspace --locked", test)
-        self.assertIn("cargo test --locked $PACKAGES", test)
+        self.assertIn('read -r -a packages <<< "$PACKAGES"', test)
+        self.assertIn('cargo test --locked "${packages[@]}"', test)
+        self.assertNotIn("$PACKAGES\n", test.replace('<<< "$PACKAGES"', ""))
         self.assertIn("run: python3 rust/ci/affected_crates_test.py\n", job)
 
     def test_the_parity_harness_runs_only_when_it_exists(self):
@@ -3036,6 +3090,35 @@ class RustWorkflowTest(unittest.TestCase):
         self.assertIn("        run: cargo deny check\n", job)
         self.assertIn("        run: cargo audit\n", job)
         self.assertIn("uses: actions/cache@v4\n", job)
+        # A separate install root is the only thing cached, never ~/.cargo/bin.
+        self.assertIn("          CARGO_INSTALL_ROOT: ${{ runner.temp }}/cargo-tools\n", job)
+        self.assertIn('echo "$RUNNER_TEMP/cargo-tools/bin" >> "$GITHUB_PATH"', job)
+        self.assertIn("          path: ${{ runner.temp }}/cargo-tools\n", job)
+        self.assertIn("key: rust-tools-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml') }}"
+                      "-deny-${{ env.CARGO_DENY_VERSION }}-audit-${{ env.CARGO_AUDIT_VERSION }}\n",
+                      job)
+        self.assertNotIn(".cargo/bin",
+                         "\n".join(l for l in job.splitlines() if not l.lstrip().startswith("#")))
+
+    def test_the_supply_chain_tools_are_current(self):
+        # cargo-deny before 0.22 cannot read CVSS 4.0 advisories (RUSTSEC-2026-0009).
+        self.assertIn('  CARGO_DENY_VERSION: "0.22.3"\n  CARGO_AUDIT_VERSION: "0.23.0"\n',
+                      self.text)
+
+    def test_every_file_listing_is_nul_separated_unquoted_and_rename_free(self):
+        for name, job in (("ci.yml changes", _job_section(CI_YML.read_text(), "changes")),
+                          ("ci.yml freeze-guard",
+                           _job_section(CI_YML.read_text(), "freeze-guard"))):
+            with self.subTest(job=name):
+                self.assertIn("git -c core.quotePath=false diff -z --name-only --no-renames "
+                              "HEAD^1 HEAD", job)
+                self.assertIn("read -r -d ''", job)
+                self.assertNotIn("git diff", job)
+        script = (REPO_ROOT / "rust/ci/affected_crates.py").read_text()
+        self.assertIn('"--no-renames"', script)
+        self.assertIn('"-z"', script)
+        self.assertIn('split("\\0")', script)
+        self.assertNotIn("splitlines", script)
 
     def verdict(self, changes="success", any_="true", checks="success", supply="success"):
         body = _step_script(self.job("verdict"), "Require every job")

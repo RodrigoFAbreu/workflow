@@ -1,8 +1,9 @@
 # The checks of the Rust workspace in rust/ (rust/README.md). ci.yml calls it
 # (`workflow_call`, its `rust` job) when a pull request changes rust/, this file
 # or ci.yml, and on every `main` push and dispatch with `all: true`; it also runs
-# by itself (`workflow_dispatch`, which checks every crate). Checks only: it
-# never publishes.
+# by itself (`workflow_dispatch`, which checks every crate) and weekly
+# (`schedule`, every crate, so a new advisory fails `supply-chain` without a
+# change). Checks only: it never publishes.
 #
 #   changes       seconds long: which workspace crates are affected
 #                 (rust/ci/affected_crates.py): the crates whose directory
@@ -42,6 +43,10 @@ on:
         description: "Check every crate, whatever changed"
         type: boolean
         default: true
+  # Weekly, on the default branch, whatever the pull requests do: a new advisory
+  # fails `supply-chain` without a change. Checks every crate.
+  schedule:
+    - cron: "17 5 * * 1"
 
 permissions:
   contents: read
@@ -52,8 +57,8 @@ defaults:
 
 env:
   CARGO_TERM_COLOR: always
-  CARGO_DENY_VERSION: "0.18.3"
-  CARGO_AUDIT_VERSION: "0.21.2"
+  CARGO_DENY_VERSION: "0.22.3"
+  CARGO_AUDIT_VERSION: "0.23.0"
 
 jobs:
   changes:
@@ -77,6 +82,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           ALL: ${{ inputs.all }}
         run: |
+          # Every crate on anything but a pull request (a schedule, a dispatch, a push).
           if [ "$ALL" = true ] || [ "$EVENT_NAME" != pull_request ]; then
             python3 rust/ci/affected_crates.py --all > "$RUNNER_TEMP/affected.json"
           else
@@ -118,7 +124,10 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             rust/target
-          key: rust-checks-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml', 'rust/Cargo.lock') }}
+          key: rust-checks-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml') }}-${{ hashFiles('rust/Cargo.lock') }}-${{ hashFiles('rust/**/*.rs', 'rust/**/Cargo.toml') }}
+          restore-keys: |
+            rust-checks-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml') }}-${{ hashFiles('rust/Cargo.lock') }}-
+            rust-checks-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml') }}-
       - name: cargo fmt
         run: cargo fmt --all --check
       - name: cargo clippy
@@ -131,8 +140,8 @@ jobs:
           if [ "$ALL" = true ]; then
             cargo test --workspace --locked
           else
-            # shellcheck disable=SC2086
-            cargo test --locked $PACKAGES
+            read -r -a packages <<< "$PACKAGES"
+            cargo test --locked "${packages[@]}"
           fi
       - name: affected_crates.py tests
         working-directory: .
@@ -162,13 +171,19 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install the pinned toolchain
         run: rustup toolchain install --profile minimal
+      # The two tools live in their own install root, which is the only thing
+      # cached (never ~/.cargo/bin, which holds the toolchain's own proxies).
+      - name: Put the tools directory on PATH
+        run: echo "$RUNNER_TEMP/cargo-tools/bin" >> "$GITHUB_PATH"
       - uses: actions/cache@v4
         id: tools
         with:
-          path: ~/.cargo/bin
-          key: rust-supply-chain-${{ runner.os }}-deny-${{ env.CARGO_DENY_VERSION }}-audit-${{ env.CARGO_AUDIT_VERSION }}
+          path: ${{ runner.temp }}/cargo-tools
+          key: rust-tools-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml') }}-deny-${{ env.CARGO_DENY_VERSION }}-audit-${{ env.CARGO_AUDIT_VERSION }}
       - name: Install cargo-deny and cargo-audit
         if: steps.tools.outputs.cache-hit != 'true'
+        env:
+          CARGO_INSTALL_ROOT: ${{ runner.temp }}/cargo-tools
         run: |
           cargo install --locked --version "$CARGO_DENY_VERSION" cargo-deny
           cargo install --locked --version "$CARGO_AUDIT_VERSION" cargo-audit

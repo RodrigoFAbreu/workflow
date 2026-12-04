@@ -106,9 +106,11 @@ jobs:
         run: |
           python=true rust=true
           if [ "$EVENT_NAME" = pull_request ]; then
-            if files="$(git diff --name-only HEAD^1 HEAD)"; then
+            list="$(mktemp)"
+            # NUL-separated, unquoted, renames as a delete plus an add: a path cannot dodge a pattern.
+            if git -c core.quotePath=false diff -z --name-only --no-renames HEAD^1 HEAD > "$list"; then
               python=false rust=false
-              while IFS= read -r file; do
+              while IFS= read -r -d '' file; do
                 [ -n "$file" ] || continue
                 case "$file" in
                   rust/*|docs/rust-port/*) ;;
@@ -117,7 +119,7 @@ jobs:
                 case "$file" in
                   rust/*|.github/workflows/rust.yml|.github/workflows/ci.yml) rust=true ;;
                 esac
-              done <<< "$files"
+              done < "$list"
             else
               echo "::warning::the changed files could not be computed; running everything"
             fi
@@ -138,7 +140,13 @@ jobs:
       all: ${{ github.event_name != 'pull_request' }}
 
   # A pull request that changes the frozen Python release source fails, unless
-  # it carries the `severe-hotfix` label (read from the event payload).
+  # it carries the `severe-hotfix` label (read from the event payload). The
+  # `tools/release/*_test.py` exemption is deliberate: the release-source TESTS
+  # stay editable during the freeze, the tools themselves are frozen. `.claude/`,
+  # `templates/`, `fixtures/` and the whole `manifest.json` are frozen on
+  # purpose, stricter than the minimum. Limit: on a pull request the PR's own
+  # ci.yml runs, so this logic is only as protected as the repository settings
+  # (docs/RELEASING.md, "GitHub Actions layout").
   freeze-guard:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
@@ -156,12 +164,14 @@ jobs:
             exit 0
           fi
           # Fail closed: a diff that cannot be computed refuses the pull request.
-          if ! files="$(git diff --name-only HEAD^1 HEAD)"; then
+          # NUL-separated, unquoted, renames as a delete plus an add: a path cannot dodge a pattern.
+          list="$(mktemp)"
+          if ! git -c core.quotePath=false diff -z --name-only --no-renames HEAD^1 HEAD > "$list"; then
             echo "::error::the changed files could not be computed"
             exit 1
           fi
           status=0
-          while IFS= read -r file; do
+          while IFS= read -r -d '' file; do
             [ -n "$file" ] || continue
             case "$file" in
               payload/*|scripts/*|.claude/*|templates/*|fixtures/*|manifest.json) ;;
@@ -171,7 +181,7 @@ jobs:
             esac
             echo "::error file=$file::$file is frozen (add the severe-hotfix label for a severe hotfix)"
             status=1
-          done <<< "$files"
+          done < "$list"
           exit "$status"
 
   aggregate:

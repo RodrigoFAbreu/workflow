@@ -132,9 +132,11 @@ Four repository-owned workflows, plus `PR title` and the managed
 `changes` answers two booleans. `python` is true unless a pull request changes
 only `rust/` and `docs/rust-port/`; `rust` is true when it changes `rust/`,
 `rust.yml` or `ci.yml`. A push, a dispatch and a decision that cannot be
-computed answer yes to both. `rust.yml` checks only the affected crates on a
-pull request (the changed ones and their path dependents; every crate when a
-workspace file changes) and every crate otherwise; its `verdict` fails closed
+computed answer yes to both. `rust.yml` also runs weekly (`schedule`, every crate), so a new advisory
+fails `supply-chain` without a change. It checks only the affected crates on a
+pull request (the changed ones and their path dependents, read from `cargo metadata`;
+every crate when any file under `rust/` outside a crate, `README.md`,
+`.gitignore` and `docs/` changes) and every crate otherwise; its `verdict` fails closed
 (a skip counts only when `changes` succeeded and reported no affected crate).
 
 `freeze-guard` fails a pull request that changes the frozen Python release
@@ -142,7 +144,19 @@ source: `payload/`, `scripts/`, `.claude/`, `templates/`, `fixtures/`,
 `manifest.json` or a file of `tools/release/` whose name does not end in
 `_test.py`, unless the pull request carries the label `severe-hotfix`. The
 `pull_request` trigger includes `labeled` and `unlabeled`, so a label change
-re-runs it. Nothing under `rust/` is frozen.
+re-runs it. Nothing under `rust/` is frozen. The changed files are listed
+NUL-separated, unquoted and without rename detection, so a rename or a
+non-ASCII name cannot dodge a path. The `_test.py` exemption is deliberate:
+the release-source tests stay editable during the freeze while the tools
+themselves are frozen; `.claude/`, `templates/`, `fixtures/` and the whole of
+`manifest.json` are frozen on purpose, stricter than the minimum.
+
+The limit of this guard: on a `pull_request` run the pull request's own
+`ci.yml` runs, so a pull request can edit the freeze guard or `aggregate` in
+the same change. The required check names do not protect the logic behind
+them. The real fix is an owner security setting (a ruleset-required workflow,
+or a required CODEOWNERS review of `.github/workflows/` and `tools/release/`);
+it is not done here.
 
 `aggregate` is a job of `ci.yml` itself, with no `name:`, because a job called
 through `uses:` reports as `<caller job> / <called job>` (`tests / checks`):
