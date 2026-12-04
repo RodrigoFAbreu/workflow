@@ -82,7 +82,7 @@ One entry per decision: id, question, both positions, outcome and who decided. T
   - Duplicate keys keep the first occurrence's position with the last value, as Python's `json.loads` does (serde_json's map insert on an `IndexMap` does the same).
   - Function cases pin: `-0`, `0`, a negative big integer, 4300 and 4301 digits, duplicate keys, U+2028/U+2029, and the escapes (the harness's escapes seed case).
   - Dependency log addendum (agreed in round 3): the build closure of serde_json with the two features also brings `foldhash`, `serde_core`, `itoa`, `memchr` and `zmij`; they are logged here as part of D-008, since they come only through the vetted serde_json, on condition that cargo-deny's licence and advisory checks pass for each. Versions are pinned in `Cargo.lock`.
-  - serde_json's recursion limit (128 levels) is below Python's (about 1000): a deeper state is refused with a named error (`NestingTooDeep`) and pinned by a divergence case (D-007, D-009). The 4301-digit refusal matches Python and is a Rust unit test, not a divergence.
+  - serde_json's recursion limit is below Python's (about 1000): a state nesting more than 127 containers (serde_json's 128 counts the scalar level) is refused with a named error (`NestingTooDeep`) and pinned by a divergence case (D-007, D-009). Through the parity shim the usable depth is 125, because the request wraps the state in two containers; this is a shim artifact, not a behaviour of `parse_state`. The 4301-digit refusal matches Python and is a Rust unit test, not a divergence.
 - Decided by: both lanes.
 
 ## D-009: deliberate divergences in the parity harness, AGREED (round 2, joint)
