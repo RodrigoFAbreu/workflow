@@ -1,0 +1,27 @@
+{
+  "id": "ps-select-next-checkpoint-depends-on-zero",
+  "kind": "function",
+  "description": "depends-on-zero",
+  "function": {
+    "python": "workflow_state.select_next_checkpoint",
+    "rust_op": "pure_state.select_next_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {},
+    {
+      "checkpoints": [
+        {
+          "id": "a",
+          "depends_on": 0
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

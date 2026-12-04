@@ -1,0 +1,35 @@
+{
+  "id": "ps-select-next-checkpoint-depends-on-dict-keys",
+  "kind": "function",
+  "description": "depends-on-dict-keys",
+  "function": {
+    "python": "workflow_state.select_next_checkpoint",
+    "rust_op": "pure_state.select_next_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": {
+        "a": {
+          "status": "COMPLETE"
+        }
+      }
+    },
+    {
+      "checkpoints": [
+        {
+          "id": "x",
+          "depends_on": {
+            "a": 1
+          }
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

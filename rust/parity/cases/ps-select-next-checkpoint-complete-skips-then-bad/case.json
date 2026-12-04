@@ -1,0 +1,33 @@
+{
+  "id": "ps-select-next-checkpoint-complete-skips-then-bad",
+  "kind": "function",
+  "description": "complete-skips-then-bad",
+  "function": {
+    "python": "workflow_state.select_next_checkpoint",
+    "rust_op": "pure_state.select_next_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": {
+        "a": {
+          "status": "COMPLETE"
+        }
+      }
+    },
+    {
+      "checkpoints": [
+        {
+          "id": "a"
+        },
+        5
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ps-resolve-reconciliation-owner-superseded-lower",
+  "kind": "function",
+  "description": "superseded-lower",
+  "function": {
+    "python": "workflow_state._resolve_reconciliation_owner",
+    "rust_op": "pure_state._resolve_reconciliation_owner",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "SUPERSEDED",
+    "wf8c"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

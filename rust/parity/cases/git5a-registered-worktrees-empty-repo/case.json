@@ -1,0 +1,26 @@
+{
+  "id": "git5a-registered-worktrees-empty-repo",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_registered_worktrees",
+    "rust_op": "git.registered_worktrees",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "repo": {
+    "commits": []
+  }
+}

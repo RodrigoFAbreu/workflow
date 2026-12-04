@@ -1,0 +1,20 @@
+{
+  "id": "ps-resolve-reconciliation-owner-implemented-other",
+  "kind": "function",
+  "description": "implemented-other",
+  "function": {
+    "python": "workflow_state._resolve_reconciliation_owner",
+    "rust_op": "pure_state._resolve_reconciliation_owner",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "IMPLEMENTED",
+    "someone"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

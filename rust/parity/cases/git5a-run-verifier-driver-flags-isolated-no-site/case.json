@@ -1,0 +1,19 @@
+{
+  "id": "git5a-run-verifier-driver-flags-isolated-no-site",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_run_verifier_driver",
+    "rust_op": "git.run_verifier_driver",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "import json, sys\nprint(json.dumps({'isolated': sys.flags.isolated, 'no_site': sys.flags.no_site, 'dont_write_bytecode': sys.flags.dont_write_bytecode, 'argv': len(sys.argv)}))\n"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

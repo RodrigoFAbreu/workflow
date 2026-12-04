@@ -1,0 +1,19 @@
+{
+  "id": "ps-split-markdown-table-row-many",
+  "kind": "function",
+  "description": "many",
+  "function": {
+    "python": "workflow_state._split_markdown_table_row",
+    "rust_op": "pure_state._split_markdown_table_row",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "| c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8 | c9 | c10 | c11 | c12 | c13 | c14 | c15 | c16 | c17 | c18 | c19 |"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,48 @@
+{
+  "id": "ps-resolved-witness-from-commit-false",
+  "kind": "function",
+  "description": "commit-false",
+  "function": {
+    "python": "workflow_state._resolved_witness_from",
+    "rust_op": "pure_state._resolved_witness_from",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "work_item_id": "w",
+      "amendment_seq": 2,
+      "status": "OPEN",
+      "request_projection_sha256": "ab",
+      "resolution_reservation": {
+        "x": 1
+      },
+      "previous": {
+        "y": 2
+      }
+    }
+  ],
+  "kwargs": {
+    "entry": {
+      "reason": "why",
+      "requested_at": "t0",
+      "state_revision": 4,
+      "nested": {
+        "b": [
+          1,
+          2
+        ],
+        "a": null
+      },
+      "resolved_at_plan_revision": 7,
+      "reconciliation_outcome": "x",
+      "resolved_review_content_id": "c1"
+    },
+    "commit": false
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ps-split-markdown-table-row-pipe-in-middle-of-code",
+  "kind": "function",
+  "description": "pipe-in-middle-of-code",
+  "function": {
+    "python": "workflow_state._split_markdown_table_row",
+    "rust_op": "pure_state._split_markdown_table_row",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "| x`a|b`y | z |"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,33 @@
+{
+  "id": "git5a-git-show-json-at-commit-nul-utf16-le-bom",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_git_show_json_at_commit",
+    "rust_op": "git.git_show_json_at_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "HEAD",
+    "docs/ai-workflow/WORKFLOW_STATE.json"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": {
+            "base64": "//57AH0A"
+          }
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "ps-pinned-resolution-pre-spaces",
+  "kind": "function",
+  "description": "pre-spaces",
+  "function": {
+    "python": "workflow_state._pinned_resolution",
+    "rust_op": "pure_state._pinned_resolution",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "w",
+      "pre_procedure_state_b64": "eyJ3b3J rX2l0ZW 1zIjoge yJ3Ijog eyJhbWV uZG1lbn RfaGlzd G9yeSI6 IFt7InJ lYXNvbi I6ICJvb mUiLCAi cmVxdWV zdGVkX2 F0IjogI nQwIn1d fX19",
+      "expected_post_state_b64": "eyJ3b3JrX2l0ZW1zIjogeyJ3IjogeyJhbWVuZG1lbnRfaGlzdG9yeSI6IFt7InJlYXNvbiI6ICJvbmUiLCAicmVxdWVzdGVkX2F0IjogInQwIiwgInJlc29sdmVkX2F0X3BsYW5fcmV2aXNpb24iOiAzLCAicmVjb25jaWxpYXRpb25fb3V0Y29tZSI6ICJvayIsICJyZXNvbHZlZF9yZXZpZXdfY29udGVudF9pZCI6ICJjMSJ9XX19fQ=="
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

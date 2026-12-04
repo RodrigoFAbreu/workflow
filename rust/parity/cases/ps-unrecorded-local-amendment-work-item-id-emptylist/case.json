@@ -1,0 +1,24 @@
+{
+  "id": "ps-unrecorded-local-amendment-work-item-id-emptylist",
+  "kind": "function",
+  "description": "work-item-id-emptylist",
+  "function": {
+    "python": "parity_wrappers.ps_unrecorded_local_amendment",
+    "rust_op": "pure_state._unrecorded_local_amendment",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [],
+    {
+      "status": "NONE",
+      "amendment_seq": 0
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

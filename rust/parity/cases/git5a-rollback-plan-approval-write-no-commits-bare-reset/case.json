@@ -1,0 +1,31 @@
+{
+  "id": "git5a-rollback-plan-approval-write-no-commits-bare-reset",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_rollback_plan_approval_write",
+    "rust_op": "git.rollback_plan_approval_write",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "docs/ai-workflow/WORKFLOW_STATE.json",
+    {
+      "b64": "cHJlCg=="
+    }
+  ],
+  "kwargs": {
+    "commit_created": false
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [],
+    "untracked": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "w"
+    }
+  }
+}

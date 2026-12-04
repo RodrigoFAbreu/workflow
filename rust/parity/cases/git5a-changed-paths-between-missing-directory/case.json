@@ -1,0 +1,20 @@
+{
+  "id": "git5a-changed-paths-between-missing-directory",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_changed_paths_between",
+    "rust_op": "git.changed_paths_between",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "no-such-dir",
+    "HEAD",
+    "HEAD"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

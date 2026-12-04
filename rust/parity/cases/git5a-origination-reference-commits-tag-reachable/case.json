@@ -1,0 +1,38 @@
+{
+  "id": "git5a-origination-reference-commits-tag-reachable",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_origination_reference_commits",
+    "rust_op": "git.origination_reference_commits",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "docs/ai-workflow/WORKFLOW_STATE.json"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "1"
+        },
+        "message": "c0\n",
+        "tag": "t"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "x": "1"
+        },
+        "message": "c1\n"
+      }
+    ]
+  }
+}

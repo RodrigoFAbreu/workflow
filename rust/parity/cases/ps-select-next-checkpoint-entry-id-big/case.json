@@ -1,0 +1,26 @@
+{
+  "id": "ps-select-next-checkpoint-entry-id-big",
+  "kind": "function",
+  "description": "entry-id-big",
+  "function": {
+    "python": "workflow_state.select_next_checkpoint",
+    "rust_op": "pure_state.select_next_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {},
+    {
+      "checkpoints": [
+        {
+          "id": 1000000000000000000000000000000
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

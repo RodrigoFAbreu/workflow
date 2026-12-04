@@ -1,0 +1,37 @@
+{
+  "id": "git5a-origination-reference-commits-pathspec-glob-chars",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_origination_reference_commits",
+    "rust_op": "git.origination_reference_commits",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "*.txt"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a.txt": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "b.md": "1"
+        },
+        "message": "c1\n"
+      }
+    ]
+  }
+}

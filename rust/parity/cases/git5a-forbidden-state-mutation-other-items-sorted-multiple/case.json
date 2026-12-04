@@ -1,0 +1,38 @@
+{
+  "id": "git5a-forbidden-state-mutation-other-items-sorted-multiple",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_forbidden_state_mutation",
+    "rust_op": "git.forbidden_state_mutation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c1}}",
+    "w1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"z\": 1,\n    \"y\": 1\n  }\n}\n"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"z\": 2,\n    \"y\": 2,\n    \"x\": 0\n  }\n}\n"
+        },
+        "message": "c1\n"
+      }
+    ]
+  }
+}

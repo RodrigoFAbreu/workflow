@@ -1,0 +1,19 @@
+{
+  "id": "ps-split-markdown-table-row-c0-strip",
+  "kind": "function",
+  "description": "c0-strip",
+  "function": {
+    "python": "workflow_state._split_markdown_table_row",
+    "rust_op": "pure_state._split_markdown_table_row",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "|\u001ca\u001f|b|"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

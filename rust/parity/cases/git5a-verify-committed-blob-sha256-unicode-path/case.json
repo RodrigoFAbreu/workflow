@@ -1,0 +1,32 @@
+{
+  "id": "git5a-verify-committed-blob-sha256-unicode-path",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_verify_committed_blob_sha256",
+    "rust_op": "git.verify_committed_blob_sha256",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c0}}",
+    "caf\u00e9.txt",
+    "0bfe935e70c321c7ca3afc75ce0d0ca2f98b5422e008bb31c00c6d7f1f1c0ad6"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "caf\u00e9.txt": "u"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

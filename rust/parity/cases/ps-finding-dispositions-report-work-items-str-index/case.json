@@ -1,0 +1,23 @@
+{
+  "id": "ps-finding-dispositions-report-work-items-str-index",
+  "kind": "function",
+  "description": "work-items-str-index",
+  "function": {
+    "python": "parity_wrappers.ps_finding_dispositions_report",
+    "rust_op": "pure_state.finding_dispositions_report",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_items": "abc"
+    },
+    1
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

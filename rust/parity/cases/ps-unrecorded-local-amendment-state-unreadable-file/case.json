@@ -1,0 +1,27 @@
+{
+  "id": "ps-unrecorded-local-amendment-state-unreadable-file",
+  "kind": "function",
+  "description": "state-unreadable-file",
+  "function": {
+    "python": "parity_wrappers.ps_unrecorded_local_amendment",
+    "rust_op": "pure_state._unrecorded_local_amendment",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w",
+    {
+      "status": "NONE",
+      "amendment_seq": 0
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true,
+  "chmod": {
+    "docs/ai-workflow/WORKFLOW_STATE.json": "0o000"
+  }
+}

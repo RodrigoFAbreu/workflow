@@ -1,0 +1,41 @@
+{
+  "id": "ps-render-finding-dispositions-text-nonascii",
+  "kind": "function",
+  "description": "text-nonascii",
+  "function": {
+    "python": "parity_wrappers.ps_render_finding_dispositions",
+    "rust_op": "pure_state.render_finding_dispositions",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_items": {
+        "w": {
+          "optional_findings": {
+            "F-a": {
+              "text": "é✓ 日本 😀   x",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "w"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

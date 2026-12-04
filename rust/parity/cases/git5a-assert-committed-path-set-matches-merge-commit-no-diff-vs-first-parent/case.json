@@ -1,0 +1,62 @@
+{
+  "id": "git5a-assert-committed-path-set-matches-merge-commit-no-diff-vs-first-parent",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_assert_committed_path_set_matches",
+    "rust_op": "git.assert_committed_path_set_matches",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:g}}",
+    [
+      "g"
+    ]
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "b",
+        "files": {
+          "a": "1"
+        },
+        "message": "b\n"
+      },
+      {
+        "id": "s",
+        "files": {
+          "s": "1"
+        },
+        "message": "s\n",
+        "branch": "side"
+      },
+      {
+        "id": "m",
+        "files": {
+          "m": "1"
+        },
+        "message": "m\n",
+        "branch": "main"
+      },
+      {
+        "id": "g",
+        "files": {
+          "g": "1"
+        },
+        "message": "g\n",
+        "branch": "main",
+        "parents": [
+          "s"
+        ]
+      }
+    ],
+    "checkout": "main"
+  }
+}

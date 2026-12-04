@@ -1,0 +1,19 @@
+{
+  "id": "ps-none-witness-plain",
+  "kind": "function",
+  "description": "plain",
+  "function": {
+    "python": "workflow_state._none_witness",
+    "rust_op": "pure_state._none_witness",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "w"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ps-resolve-reconciliation-owner-implemented-prose",
+  "kind": "function",
+  "description": "implemented-prose",
+  "function": {
+    "python": "workflow_state._resolve_reconciliation_owner",
+    "rust_op": "pure_state._resolve_reconciliation_owner",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "IMPLEMENTED",
+    "owner is WF8c here"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

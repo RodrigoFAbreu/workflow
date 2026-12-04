@@ -1,0 +1,25 @@
+{
+  "id": "ps-finding-disposition-problems-followup-list-link",
+  "kind": "function",
+  "description": "followup-list-link",
+  "function": {
+    "python": "workflow_state._finding_disposition_problems",
+    "rust_op": "pure_state._finding_disposition_problems",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "F-1",
+    {
+      "disposition": "follow-up",
+      "link": [
+        "https://x"
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

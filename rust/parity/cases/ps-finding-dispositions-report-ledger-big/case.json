@@ -1,0 +1,27 @@
+{
+  "id": "ps-finding-dispositions-report-ledger-big",
+  "kind": "function",
+  "description": "ledger-big",
+  "function": {
+    "python": "parity_wrappers.ps_finding_dispositions_report",
+    "rust_op": "pure_state.finding_dispositions_report",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_items": {
+        "w": {
+          "optional_findings": 1000000000000000000000000000000
+        }
+      }
+    },
+    "w"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ps-resolve-reconciliation-status-quotes",
+  "kind": "function",
+  "description": "quotes",
+  "function": {
+    "python": "workflow_state._resolve_reconciliation_status",
+    "rust_op": "pure_state._resolve_reconciliation_status",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "'x' \"y\""
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

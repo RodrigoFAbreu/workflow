@@ -1,0 +1,36 @@
+{
+  "id": "ps-resolved-witness-from-empty-base",
+  "kind": "function",
+  "description": "empty-base",
+  "function": {
+    "python": "workflow_state._resolved_witness_from",
+    "rust_op": "pure_state._resolved_witness_from",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {}
+  ],
+  "kwargs": {
+    "entry": {
+      "reason": "why",
+      "requested_at": "t0",
+      "state_revision": 4,
+      "nested": {
+        "b": [
+          1,
+          2
+        ],
+        "a": null
+      },
+      "resolved_at_plan_revision": 7,
+      "reconciliation_outcome": "x",
+      "resolved_review_content_id": "c1"
+    },
+    "commit": "c"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

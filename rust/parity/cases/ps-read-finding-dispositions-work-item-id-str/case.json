@@ -1,0 +1,20 @@
+{
+  "id": "ps-read-finding-dispositions-work-item-id-str",
+  "kind": "function",
+  "description": "work-item-id-str",
+  "function": {
+    "python": "parity_wrappers.ps_read_finding_dispositions",
+    "rust_op": "pure_state.read_finding_dispositions",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "x"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

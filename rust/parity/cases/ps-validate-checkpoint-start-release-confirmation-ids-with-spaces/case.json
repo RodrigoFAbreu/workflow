@@ -1,0 +1,23 @@
+{
+  "id": "ps-validate-checkpoint-start-release-confirmation-ids-with-spaces",
+  "kind": "function",
+  "description": "ids-with-spaces",
+  "function": {
+    "python": "workflow_state.validate_checkpoint_start_release_confirmation",
+    "rust_op": "pure_state.validate_checkpoint_start_release_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "Release checkpoint start c d of a b held under claim e f; its owner session is stopped and stays stopped until this release has completed."
+  ],
+  "kwargs": {
+    "work_item_id": "a b",
+    "checkpoint_id": "c d",
+    "claim_ref": "e f"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ps-finding-dispositions-report-work-items-list-bad-index",
+  "kind": "function",
+  "description": "work-items-list-bad-index",
+  "function": {
+    "python": "parity_wrappers.ps_finding_dispositions_report",
+    "rust_op": "pure_state.finding_dispositions_report",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_items": [
+        {}
+      ]
+    },
+    5
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

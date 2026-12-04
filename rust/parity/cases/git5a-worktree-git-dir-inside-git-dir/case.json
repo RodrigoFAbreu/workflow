@@ -1,0 +1,35 @@
+{
+  "id": "git5a-worktree-git-dir-inside-git-dir",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_worktree_git_dir",
+    "rust_op": "git.worktree_git_dir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".git"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1",
+          "sub/b": "2"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ps-canonical-json-bytes-spaces",
+  "kind": "function",
+  "description": "spaces",
+  "function": {
+    "python": "workflow_state._canonical_json_bytes",
+    "rust_op": "pure_state._canonical_json_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "a b": "c d"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

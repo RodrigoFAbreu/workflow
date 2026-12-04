@@ -1,0 +1,33 @@
+{
+  "id": "git5a-git-show-json-at-commit-non-utf8",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_git_show_json_at_commit",
+    "rust_op": "git.git_show_json_at_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "HEAD",
+    "x.json"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "x.json": {
+            "base64": "eyJhIjogIv8ifQ=="
+          }
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

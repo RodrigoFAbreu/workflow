@@ -1,0 +1,25 @@
+{
+  "id": "git5a-rollback-plan-approval-write-missing-directory",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_rollback_plan_approval_write",
+    "rust_op": "git.rollback_plan_approval_write",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "no-such-dir",
+    "docs/ai-workflow/WORKFLOW_STATE.json",
+    {
+      "b64": "eA=="
+    }
+  ],
+  "kwargs": {
+    "commit_created": false
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

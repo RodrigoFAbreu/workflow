@@ -1,0 +1,23 @@
+{
+  "id": "ps-finding-disposition-problems-dropped-c0-reason",
+  "kind": "function",
+  "description": "dropped-c0-reason",
+  "function": {
+    "python": "workflow_state._finding_disposition_problems",
+    "rust_op": "pure_state._finding_disposition_problems",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "F-1",
+    {
+      "disposition": "dropped",
+      "reason": "\u001c\u001f"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ps-amendment-resolution-projection-sha256-revision-null",
+  "kind": "function",
+  "description": "revision-null",
+  "function": {
+    "python": "workflow_state.amendment_resolution_projection_sha256",
+    "rust_op": "pure_state.amendment_resolution_projection_sha256",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "resolved_at_plan_revision": null
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

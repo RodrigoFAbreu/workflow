@@ -1,0 +1,19 @@
+{
+  "id": "ps-parse-reconciliation-table-text-crlf",
+  "kind": "function",
+  "description": "crlf",
+  "function": {
+    "python": "workflow_state._parse_reconciliation_table_text",
+    "rust_op": "pure_state._parse_reconciliation_table_text",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "intro\r\n\r\n### Reconciliation table\r\n\r\n| Items | Topic | Status | Owner | Evidence / rationale |\r\n|---|---|---|---|---|\r\n| 1-3 | Topic one | IMPLEMENTED | WF8b | e |\r\n| 4, 6 | Topic two | **ABSENT** | WF8c | e |\r\n\r\nafter\r\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

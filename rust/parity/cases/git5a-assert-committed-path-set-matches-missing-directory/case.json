@@ -1,0 +1,20 @@
+{
+  "id": "git5a-assert-committed-path-set-matches-missing-directory",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_assert_committed_path_set_matches",
+    "rust_op": "git.assert_committed_path_set_matches",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "no-such-dir",
+    "HEAD",
+    []
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

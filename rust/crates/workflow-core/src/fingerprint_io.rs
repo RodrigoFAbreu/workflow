@@ -561,6 +561,28 @@ mod tests {
         fs::write(p, text).unwrap();
     }
 
+    /// Git cannot commit a `.git` entry, so the case `fp-io-snapshot-dotfiles` has none; the
+    /// listing (`rglob("*")` lists hidden entries and a `.git` directory like any other) is
+    /// checked here with one made at run time.
+    #[test]
+    fn snapshot_lists_a_dot_git_entry_and_hidden_files() {
+        let root = scratch("snapshot-dotgit");
+        put(&root, "d/.git/x", "g");
+        put(&root, "d/.hidden", "h");
+        put(&root, "d/n", "n");
+        let snapshot = snapshot_directory_file_hashes(&root.join("d")).unwrap();
+        let names: Vec<String> = snapshot
+            .keys()
+            .map(|k| units_path(k).to_string_lossy().into_owned())
+            .collect();
+        assert_eq!(names, vec![".git/x", ".hidden", "n"]);
+        assert_eq!(
+            snapshot[&str_units(b".git/x")],
+            "cd0aa9856147b6c5b4ff2b7dfee5da20aa38253099ef1b4a64aced233c9afe29"
+        );
+        let _ = fs::remove_dir_all(&root);
+    }
+
     #[test]
     fn bundle_dir_follows_the_item_root_not_current() {
         let root = scratch("bundle");

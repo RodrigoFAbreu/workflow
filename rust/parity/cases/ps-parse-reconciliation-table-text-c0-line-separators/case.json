@@ -1,0 +1,19 @@
+{
+  "id": "ps-parse-reconciliation-table-text-c0-line-separators",
+  "kind": "function",
+  "description": "c0-line-separators",
+  "function": {
+    "python": "workflow_state._parse_reconciliation_table_text",
+    "rust_op": "pure_state._parse_reconciliation_table_text",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "intro\u001c\u001c### Reconciliation table\u001c\u001c| Items | Topic | Status | Owner | Evidence / rationale |\u001c|---|---|---|---|---|\u001c| 1-3 | Topic one | IMPLEMENTED | WF8b | e |\u001c| 4, 6 | Topic two | **ABSENT** | WF8c | e |\u001cx"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

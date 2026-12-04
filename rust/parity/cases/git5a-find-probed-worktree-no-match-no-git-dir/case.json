@@ -1,0 +1,32 @@
+{
+  "id": "git5a-find-probed-worktree-no-match-no-git-dir",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_find_probed_worktree",
+    "rust_op": "git.find_probed_worktree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "worktrees": [
+        {
+          "path": ".",
+          "realpath": "/no/such/root-a",
+          "branch": "main"
+        },
+        {
+          "path": "/no/such/other",
+          "realpath": "/no/such/root-b"
+        }
+      ]
+    },
+    "/no/such/root-c",
+    null
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ps-amendment-request-projection-sha256-partial-resolution-keys",
+  "kind": "function",
+  "description": "partial-resolution-keys",
+  "function": {
+    "python": "workflow_state.amendment_request_projection_sha256",
+    "rust_op": "pure_state.amendment_request_projection_sha256",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "a": 1,
+      "resolved_at_plan_revision": 9
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

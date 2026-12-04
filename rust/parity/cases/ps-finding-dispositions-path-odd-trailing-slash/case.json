@@ -1,0 +1,19 @@
+{
+  "id": "ps-finding-dispositions-path-odd-trailing-slash",
+  "kind": "function",
+  "description": "odd-trailing-slash",
+  "function": {
+    "python": "parity_wrappers.ps_finding_dispositions_path",
+    "rust_op": "pure_state.finding_dispositions_path",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "a/"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

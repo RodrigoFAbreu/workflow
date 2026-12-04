@@ -1,0 +1,38 @@
+{
+  "id": "ps-select-next-checkpoint-depends-on-unhashable-after-satisfied",
+  "kind": "function",
+  "description": "depends-on-unhashable-after-satisfied",
+  "function": {
+    "python": "workflow_state.select_next_checkpoint",
+    "rust_op": "pure_state.select_next_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": {
+        "a": {
+          "status": "COMPLETE"
+        }
+      }
+    },
+    {
+      "checkpoints": [
+        {
+          "id": "x",
+          "depends_on": [
+            "a",
+            {
+              "k": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

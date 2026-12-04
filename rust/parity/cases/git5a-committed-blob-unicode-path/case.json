@@ -1,0 +1,31 @@
+{
+  "id": "git5a-committed-blob-unicode-path",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_committed_blob",
+    "rust_op": "git.committed_blob",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "HEAD",
+    "caf\u00e9.txt"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "caf\u00e9.txt": "u"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

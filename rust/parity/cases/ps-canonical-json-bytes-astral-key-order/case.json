@@ -1,0 +1,24 @@
+{
+  "id": "ps-canonical-json-bytes-astral-key-order",
+  "kind": "function",
+  "description": "astral-key-order",
+  "function": {
+    "python": "workflow_state._canonical_json_bytes",
+    "rust_op": "pure_state._canonical_json_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "𐀀": 1,
+      "": 2,
+      "￿": 3,
+      "a": 4
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

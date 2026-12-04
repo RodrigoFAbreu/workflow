@@ -161,19 +161,35 @@ impl Table {
     /// `set_copy`: a new set filled by `set_merge`.
     fn copy(&self) -> Table {
         let mut new = Table::new();
-        if (new.fill + self.used) * 5 >= new.mask() * 3 {
-            new.resize((new.used + self.used) * 2);
-        }
-        if new.fill == 0 && new.mask() == self.mask() && self.fill == self.used {
-            new.slots = self.slots.clone();
-        } else {
-            for (h, k, v) in self.entries() {
-                Self::insert_clean(&mut new.slots, h, k, v);
-            }
-        }
-        new.fill = self.used;
-        new.used = self.used;
+        new.merge(self);
         new
+    }
+
+    /// `set_merge(self, other)`.
+    fn merge(&mut self, other: &Table) {
+        if other.used == 0 {
+            return;
+        }
+        if (self.fill + other.used) * 5 >= self.mask() * 3 {
+            self.resize((self.used + other.used) * 2);
+        }
+        if self.fill == 0 && self.mask() == other.mask() && other.fill == other.used {
+            self.slots = other.slots.clone();
+            self.fill = other.used;
+            self.used = other.used;
+            return;
+        }
+        if self.fill == 0 {
+            for (h, k, v) in other.entries() {
+                Self::insert_clean(&mut self.slots, h, k, v);
+            }
+            self.fill = other.used;
+            self.used = other.used;
+            return;
+        }
+        for (h, k, v) in other.entries() {
+            self.add(h, k, v);
+        }
     }
 
     fn discard(&mut self, hash: i64, key: &PyKey) {
@@ -183,6 +199,33 @@ impl Table {
             self.used -= 1;
         }
     }
+}
+
+/// `so - other` in the order Python iterates it (`set_difference`'s two strategies), `other`
+/// given by its element count and a membership test.
+fn difference_of(
+    so: &Table,
+    other_len: usize,
+    other_contains: impl Fn(&PyKey) -> bool,
+) -> Vec<Value> {
+    if (so.used >> 2) > other_len {
+        // `set_copy_and_difference`: copy, then discard what `other` holds
+        // (other's own table order does not matter: discards do not move elements)
+        let mut result = so.copy();
+        for (h, k, _) in so.entries() {
+            if other_contains(&k) {
+                result.discard(h, &k);
+            }
+        }
+        return result.entries().into_iter().map(|(_, _, v)| v).collect();
+    }
+    let mut result = Table::new();
+    for (h, k, v) in so.entries() {
+        if !other_contains(&k) {
+            result.add(h, k, v);
+        }
+    }
+    result.entries().into_iter().map(|(_, _, v)| v).collect()
 }
 
 /// The elements of `ids_set - owned`, in the order Python iterates them, where `ids` are the
@@ -199,22 +242,158 @@ pub fn difference_order(
         let key = super::ops::py_key(v, super::ops::Hashing::SetElement).ok()?;
         so.add(hash, key, v.clone());
     }
-    if (so.used >> 2) > owned_len {
-        // `set_copy_and_difference`: copy, then discard what `owned` holds
-        // (owned's own table order does not matter: discards do not move elements)
-        let mut result = so.copy();
-        for (h, k, _) in so.entries() {
-            if owned_contains(&k) {
-                result.discard(h, &k);
+    Some(difference_of(&so, owned_len, owned_contains))
+}
+
+/// What `set(x)` is built from: a generic iterable (list, str: each element added) or a dict
+/// (its keys, after one presizing resize).
+#[derive(Debug, Clone, Copy)]
+pub enum SetSource<'a> {
+    Iterable(&'a [Value]),
+    DictKeys(&'a [Value]),
+}
+
+/// A CPython 3.14 `set` of hashable decoded JSON values (the elements must already be known to
+/// hash: a list or dict element is the caller's `TypeError`). A set of int, bool and `None`
+/// only is iterated in CPython's slot order. A set holding any str is iterated in document
+/// order (first appearance): the str's real slot follows the hash seed and shifts every
+/// collision, so no partial emulation is real (DIV-HASH-SEED-ORDER).
+pub struct OrderedSet {
+    table: Table,
+    document: Vec<(PyKey, Value)>,
+    has_str: bool,
+}
+
+impl OrderedSet {
+    /// `set(source)`.
+    pub fn new(source: SetSource) -> Self {
+        let mut table = Table::new();
+        let (items, dict) = match source {
+            SetSource::Iterable(i) => (i, false),
+            SetSource::DictKeys(i) => (i, true),
+        };
+        let has_str = items.iter().any(|v| matches!(v, Value::String(_)));
+        let mut document: Vec<(PyKey, Value)> = Vec::new();
+        if !has_str && dict && (table.fill + items.len()) * 5 >= table.mask() * 3 {
+            table.resize((table.used + items.len()) * 2);
+        }
+        for v in items {
+            let Ok(key) = super::ops::py_key(v, super::ops::Hashing::SetElement) else {
+                continue;
+            };
+            if !document.iter().any(|(k, _)| *k == key) {
+                document.push((key.clone(), v.clone()));
+            }
+            if !has_str {
+                if let Some(hash) = py_hash(v) {
+                    table.add(hash, key, v.clone());
+                }
             }
         }
-        return Some(result.entries().into_iter().map(|(_, _, v)| v).collect());
-    }
-    let mut result = Table::new();
-    for (h, k, v) in so.entries() {
-        if !owned_contains(&k) {
-            result.add(h, k, v);
+        OrderedSet {
+            table,
+            document,
+            has_str,
         }
     }
-    Some(result.entries().into_iter().map(|(_, _, v)| v).collect())
+
+    /// Whether a member is a str (the set is then iterated in document order).
+    pub fn has_str(&self) -> bool {
+        self.has_str
+    }
+
+    /// `self | other` (`set_copy`, then `set_merge`; document order: `self`'s, then `other`'s
+    /// new elements).
+    pub fn union(&self, other: &OrderedSet) -> OrderedSet {
+        let mut document = self.document.clone();
+        for (k, v) in &other.document {
+            if !document.iter().any(|(d, _)| d == k) {
+                document.push((k.clone(), v.clone()));
+            }
+        }
+        let has_str = self.has_str || other.has_str;
+        let mut table = self.table.copy();
+        if !has_str {
+            table.merge(&other.table);
+        }
+        OrderedSet {
+            table,
+            document,
+            has_str,
+        }
+    }
+
+    /// `self - {excluded}` as the elements in iteration order.
+    pub fn difference_single(&self, excluded: &Value) -> Vec<Value> {
+        let key = super::ops::py_key(excluded, super::ops::Hashing::SetElement).ok();
+        if self.has_str {
+            return self
+                .document
+                .iter()
+                .filter(|(k, _)| key.as_ref() != Some(k))
+                .map(|(_, v)| v.clone())
+                .collect();
+        }
+        difference_of(&self.table, 1, |k| key.as_ref() == Some(k))
+    }
+
+    /// The elements in iteration order.
+    pub fn order(&self) -> Vec<Value> {
+        if self.has_str {
+            return self.document.iter().map(|(_, v)| v.clone()).collect();
+        }
+        self.table
+            .entries()
+            .into_iter()
+            .map(|(_, _, v)| v)
+            .collect()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    fn items(v: &Value) -> Vec<Value> {
+        v.as_array().unwrap().clone()
+    }
+
+    #[test]
+    fn union_follows_slot_order() {
+        // None hashes to slot 0, 1 to slot 1, 2 to slot 2 of the eight-slot table.
+        let a = items(&json!([1, null, 2]));
+        let set = OrderedSet::new(SetSource::Iterable(&a));
+        assert_eq!(set.order(), items(&json!([null, 1, 2])));
+        let b = items(&json!([8, true]));
+        let other = OrderedSet::new(SetSource::Iterable(&b));
+        // `True` is `1`: one element, the first one added stays.
+        assert_eq!(set.union(&other).order(), items(&json!([null, 1, 2, 8])));
+    }
+
+    #[test]
+    fn a_set_holding_a_str_iterates_in_document_order() {
+        let a = items(&json!([2, "a", 1, null]));
+        let set = OrderedSet::new(SetSource::Iterable(&a));
+        assert!(set.has_str());
+        assert_eq!(set.order(), items(&json!([2, "a", 1, null])));
+        let b = items(&json!([null, "z", true]));
+        let other = OrderedSet::new(SetSource::Iterable(&b));
+        assert_eq!(
+            set.union(&other).order(),
+            items(&json!([2, "a", 1, null, "z"]))
+        );
+        assert_eq!(
+            set.difference_single(&json!(1)),
+            items(&json!([2, "a", null]))
+        );
+    }
+
+    #[test]
+    fn difference_single_removes_the_excluded_element() {
+        let a = items(&json!([3, 1, 2]));
+        let set = OrderedSet::new(SetSource::Iterable(&a));
+        assert_eq!(set.difference_single(&json!(2)), items(&json!([1, 3])));
+        assert_eq!(set.difference_single(&json!("w")), items(&json!([1, 2, 3])));
+    }
 }

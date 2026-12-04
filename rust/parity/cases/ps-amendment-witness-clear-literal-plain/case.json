@@ -1,0 +1,20 @@
+{
+  "id": "ps-amendment-witness-clear-literal-plain",
+  "kind": "function",
+  "description": "plain",
+  "function": {
+    "python": "workflow_state.amendment_witness_clear_literal",
+    "rust_op": "pure_state.amendment_witness_clear_literal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "milestone-8",
+    "ab12"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

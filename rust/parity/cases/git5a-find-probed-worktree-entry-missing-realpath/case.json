@@ -1,0 +1,26 @@
+{
+  "id": "git5a-find-probed-worktree-entry-missing-realpath",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_find_probed_worktree",
+    "rust_op": "git.find_probed_worktree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "worktrees": [
+        {
+          "path": "."
+        }
+      ]
+    },
+    "/x",
+    null
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

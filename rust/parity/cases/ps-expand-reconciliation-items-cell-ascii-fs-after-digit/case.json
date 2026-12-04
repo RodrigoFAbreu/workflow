@@ -1,0 +1,19 @@
+{
+  "id": "ps-expand-reconciliation-items-cell-ascii-fs-after-digit",
+  "kind": "function",
+  "description": "ascii-fs-after-digit",
+  "function": {
+    "python": "workflow_state._expand_reconciliation_items_cell",
+    "rust_op": "pure_state._expand_reconciliation_items_cell",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "1\u001f"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

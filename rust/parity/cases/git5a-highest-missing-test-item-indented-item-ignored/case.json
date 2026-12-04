@@ -1,0 +1,30 @@
+{
+  "id": "git5a-highest-missing-test-item-indented-item-ignored",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_highest_missing_test_item",
+    "rust_op": "git.highest_missing_test_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "HEAD"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_V2_PLAN.md": "## Missing tests\n 9. no\n3. yes\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

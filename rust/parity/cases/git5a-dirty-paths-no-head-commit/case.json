@@ -1,0 +1,24 @@
+{
+  "id": "git5a-dirty-paths-no-head-commit",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_dirty_paths",
+    "rust_op": "git.dirty_paths",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [],
+    "untracked": {
+      "u": "1"
+    }
+  }
+}

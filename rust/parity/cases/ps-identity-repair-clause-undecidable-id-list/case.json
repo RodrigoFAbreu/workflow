@@ -1,0 +1,27 @@
+{
+  "id": "ps-identity-repair-clause-undecidable-id-list",
+  "kind": "function",
+  "description": "undecidable-id-list",
+  "function": {
+    "python": "workflow_state._identity_repair_clause",
+    "rust_op": "pure_state._identity_repair_clause",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "local_identity": {
+        "state": "undecidable",
+        "identity_observation_id": [
+          1,
+          "a"
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

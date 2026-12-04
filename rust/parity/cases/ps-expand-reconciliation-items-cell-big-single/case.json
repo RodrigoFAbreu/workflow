@@ -1,0 +1,19 @@
+{
+  "id": "ps-expand-reconciliation-items-cell-big-single",
+  "kind": "function",
+  "description": "big-single",
+  "function": {
+    "python": "workflow_state._expand_reconciliation_items_cell",
+    "rust_op": "pure_state._expand_reconciliation_items_cell",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "123456789012345678901234567890"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
