@@ -2995,8 +2995,9 @@ class RustWorkflowTest(unittest.TestCase):
 
     def test_checks_run_the_reference_python(self):
         # The parity cases and the regenerated Python tables were recorded with
-        # Python 3.14: the checks job must run that version, not the runner's.
-        self.assertIn('          python-version: "3.14"\n', self.job("checks"))
+        # CPython 3.14.10: the checks job must run exactly that version, not the
+        # runner's (docs/rust-port/DECISIONS.md, D-016).
+        self.assertIn('          python-version: "3.14.10"\n', self.job("checks"))
 
     def test_triggers_permissions_and_no_concurrency(self):
         self.assertIn("name: Rust\n", self.text)
