@@ -1,0 +1,19 @@
+{
+  "id": "fp-man-archived-rv-raw-refill-corruption-late",
+  "kind": "function",
+  "description": "354 KB archive, damaged in its last deflate bytes after the end blocks: Python's 128 KiB raw refills end the call before the damage",
+  "function": {
+    "python": "parity_wrappers.fp_compute_archived_bundle_id",
+    "rust_op": "fingerprint.compute_archived_bundle_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "arc.tar.gz",
+    ".scr-tmp"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "fp-man-archived-rv-mism33-604",
+  "kind": "function",
+  "description": "review fuzz mismatch mism33_604",
+  "function": {
+    "python": "parity_wrappers.fp_compute_archived_bundle_id",
+    "rust_op": "fingerprint.compute_archived_bundle_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "arc.tar.gz",
+    ".scr-tmp"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}
