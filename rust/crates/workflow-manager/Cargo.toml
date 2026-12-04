@@ -1,0 +1,12 @@
+[package]
+name = "workflow-manager"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "workflow-manager"
+path = "src/main.rs"
+
+[dependencies]
+workflow-core = { path = "../workflow-core" }

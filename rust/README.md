@@ -1,0 +1,20 @@
+# Rust workspace
+
+The Cargo workspace of the Rust port of the Workflow tooling. It is separate
+from the Python release source: nothing here is part of a Workflow release.
+
+Crates, under `crates/`:
+
+- `workflow-core`: the library the other crates share.
+- `workflow`: the `workflow` binary.
+- `workflow-manager`: the `workflow-manager` binary.
+- `workflow-controller`: the `workflow-controller` binary.
+
+The toolchain is pinned in `rust-toolchain.toml`; there are no external
+dependencies, and `deny.toml` configures cargo-deny.
+
+CI: `.github/workflows/rust.yml`, called by `ci.yml`'s `rust` job when
+anything under `rust/` changes. `ci/affected_crates.py` picks the crates that
+changed plus their dependents (everything when a workspace file changes);
+the workflow runs `cargo fmt`, `cargo clippy` and `cargo test` for them, then
+`cargo deny` and `cargo audit`. Locally: `cd rust && cargo test --locked`.
