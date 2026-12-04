@@ -54,6 +54,7 @@ cases/<id>/
 | `defect` | optional defect-register id (see below) |
 | `normalize` | optional list of `{"name", "where"}` normalizer uses (see Normalizers); empty by default, parity is byte for byte |
 | `runtime_exception_note` | text; required with `py-runtime-exception` unless `defect` is set |
+| `chmod` | optional `{relative path: "0o000"}` map, see Permission cases |
 | `timeout` | seconds, default 120 |
 
 Placeholders in argv: `{PYTHON}` (the running interpreter), `{WF}` (this
@@ -75,6 +76,27 @@ empty file), fixed `GIT_AUTHOR_*`/`GIT_COMMITTER_*` name, email and date,
 `GIT_TERMINAL_PROMPT=0` and `GIT_CEILING_DIRECTORIES` (so git never finds an
 outer repository). No `GIT_*` variable is inherited. Runs have a timeout.
 Anything that still prints a temp path, a clock value or a pid needs a declared normalizer (below).
+
+## Permission cases (`chmod`)
+
+`chmod` maps paths inside the cwd tree to octal mode strings (`"0o000"`). It is
+applied after `input/` is copied and before the run, for the Python and the Rust
+run and for every record run. Paths must be relative, without `..`, must exist,
+and must resolve (symlinks included) to inside the cwd; otherwise the case is
+refused. Deeper paths are changed first. At teardown every mode under the temp
+dir is restored (0o700 dirs, 0o600 files) before it is removed, so cleanup never
+fails.
+
+The files snapshot does not restore readability: an entry that is not readable
+after the run is recorded in `files.json` as `{type, mode, unreadable: true}`
+with no content (`mode` is the octal permission, e.g. `"0o0"`), and an
+unreadable directory is not descended into; paths below it are neither listed
+nor reported as deleted. A difference in unreadable state or mode is a files
+mismatch. Readable entries are recorded exactly as before.
+
+When the harness runs as root (`os.geteuid() == 0`) permissions are bypassed, so
+a case with `chmod` reports `SKIP` with reason `root-bypasses-permissions` (in
+`record`, `record-rust`, `check` and `both`) and is never a PASS.
 
 ## Normalizers (D-005)
 
