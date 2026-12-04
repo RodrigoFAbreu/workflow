@@ -1,0 +1,37 @@
+{
+  "id": "git-hardened-run-no-output",
+  "kind": "function",
+  "description": "empty stdout",
+  "function": {
+    "python": "workflow_state._hardened_run",
+    "rust_op": "git.hardened_run",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "status",
+      "--porcelain"
+    ],
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a.txt": "one\r\ntwo\rthree\n",
+          "bin.dat": {
+            "base64": "//4AYmlu"
+          },
+          "u.txt": "é✓\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

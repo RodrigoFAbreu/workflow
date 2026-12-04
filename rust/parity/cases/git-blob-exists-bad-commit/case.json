@@ -1,0 +1,39 @@
+{
+  "id": "git-blob-exists-bad-commit",
+  "kind": "function",
+  "description": "an unknown commit is False",
+  "function": {
+    "python": "workflow_state._blob_exists_at_commit",
+    "rust_op": "git.blob_exists_at_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "nope",
+    "a.txt"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a.txt": "1\n",
+          "d/b.txt": "2\n"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "c.txt": "3\n"
+        },
+        "message": "c1\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "git-assert-no-commit-past-start-state-key-order-irrelevant",
+  "kind": "function",
+  "description": "dict equality ignores key order",
+  "function": {
+    "python": "workflow_state._assert_no_commit_past_start",
+    "rust_op": "git.assert_no_commit_past_start",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi1",
+    "cp1",
+    "{{sha:start}}",
+    {
+      "status": "NEEDS_REVALIDATION",
+      "n": 1
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"work_items\": {\"wi1\": {\"checkpoints\": {\"cp1\": {\"n\": 1, \"status\": \"NEEDS_REVALIDATION\"}}}}}\n"
+        },
+        "message": "base\n"
+      },
+      {
+        "id": "start",
+        "files": {
+          "s.txt": "start\n"
+        },
+        "message": "start\n"
+      },
+      {
+        "id": "chg",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"work_items\": {\"wi1\": {\"checkpoints\": {\"cp1\": {\"n\": 1, \"status\": \"NEEDS_REVALIDATION\"}}}}}\n"
+        },
+        "message": "chg\n"
+      }
+    ]
+  }
+}

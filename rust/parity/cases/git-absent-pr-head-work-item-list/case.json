@@ -1,0 +1,32 @@
+{
+  "id": "git-absent-pr-head-work-item-list",
+  "kind": "function",
+  "description": "a work item that is not a dict: AttributeError",
+  "function": {
+    "python": "workflow_state._absent_stored_pr_head",
+    "rust_op": "git.absent_stored_pr_head",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [
+      1
+    ]
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

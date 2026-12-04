@@ -1,0 +1,31 @@
+{
+  "id": "git-verify-staged-state-blob-mismatch",
+  "kind": "function",
+  "description": "StagedStateBlobMismatchError text",
+  "function": {
+    "python": "workflow_state.verify_staged_plan_approval_state_blob",
+    "rust_op": "git.verify_staged_plan_approval_state_blob",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "d9298a10d1b0735837dc4bd85dac641b0f3cef27a47e5d53a54f2f3f5b2fcffa"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"top\": \"a\",\n  \"work_items\": {\n    \"wi1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {\n        \"cp1\": {\n          \"status\": \"NEEDS_REVALIDATION\"\n        }\n      }\n    }\n  }\n}\n",
+          "a.txt": "a\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

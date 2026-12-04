@@ -1,0 +1,50 @@
+{
+  "id": "git-assert-no-commit-past-start-true-equals-one",
+  "kind": "function",
+  "description": "Python compares True == 1 (reproduced)",
+  "function": {
+    "python": "workflow_state._assert_no_commit_past_start",
+    "rust_op": "git.assert_no_commit_past_start",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi1",
+    "cp1",
+    "{{sha:start}}",
+    {
+      "status": "X",
+      "n": 1
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"work_items\": {\"wi1\": {\"checkpoints\": {\"cp1\": {\"status\": \"X\", \"n\": true}}}}}\n"
+        },
+        "message": "base\n"
+      },
+      {
+        "id": "start",
+        "files": {
+          "s.txt": "start\n"
+        },
+        "message": "start\n"
+      },
+      {
+        "id": "o",
+        "files": {
+          "x": "1\n"
+        },
+        "message": "o\n"
+      }
+    ]
+  }
+}

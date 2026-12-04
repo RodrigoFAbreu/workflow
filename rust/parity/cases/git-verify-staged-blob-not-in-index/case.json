@@ -1,0 +1,35 @@
+{
+  "id": "git-verify-staged-blob-not-in-index",
+  "kind": "function",
+  "description": "an untracked file is not in the index: CalledProcessError",
+  "function": {
+    "python": "workflow_state.verify_staged_blob_sha256",
+    "rust_op": "git.verify_staged_blob_sha256",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "new.md",
+    "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "notes.md": "committed\n",
+          "0:notes.md": "colon file\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "untracked": {
+      "new.md": "x"
+    }
+  }
+}

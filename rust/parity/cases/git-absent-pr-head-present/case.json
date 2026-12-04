@@ -1,0 +1,36 @@
+{
+  "id": "git-absent-pr-head-present",
+  "kind": "function",
+  "description": "the stored head exists: None",
+  "function": {
+    "python": "workflow_state._absent_stored_pr_head",
+    "rust_op": "git.absent_stored_pr_head",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "gate_evidence": {
+        "pr": {
+          "head": "{{sha:c0}}"
+        }
+      }
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "git-verify-staged-blob-worktree-bytes-refused",
+  "kind": "function",
+  "description": "the worktree sha does not match the staged blob",
+  "function": {
+    "python": "workflow_state.verify_staged_blob_sha256",
+    "rust_op": "git.verify_staged_blob_sha256",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "notes.md",
+    "04d645983333da9af808f0b3278fb9c7e6b308fe1120409fe7080af2f061fdc6"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "notes.md": "committed\n",
+          "0:notes.md": "colon file\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "staged": {
+      "notes.md": "staged\n"
+    },
+    "unstaged": {
+      "notes.md": "worktree\n"
+    }
+  }
+}

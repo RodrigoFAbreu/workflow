@@ -1,0 +1,31 @@
+{
+  "id": "git-verify-staged-state-blob-committed-ok",
+  "kind": "function",
+  "description": "the index holds the committed state",
+  "function": {
+    "python": "workflow_state.verify_staged_plan_approval_state_blob",
+    "rust_op": "git.verify_staged_plan_approval_state_blob",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "79e37e9ea94f26ec17171990d8eeda3bf054172c1bb3aa57da2967c6e9ae9ae3"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"top\": \"a\",\n  \"work_items\": {\n    \"wi1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {\n        \"cp1\": {\n          \"status\": \"NEEDS_REVALIDATION\"\n        }\n      }\n    }\n  }\n}\n",
+          "a.txt": "a\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

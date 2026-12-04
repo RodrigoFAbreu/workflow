@@ -1,0 +1,37 @@
+{
+  "id": "git-pinned-diff-unicode-path",
+  "kind": "function",
+  "description": "a non-ASCII path is quoted in the header",
+  "function": {
+    "python": "workflow_fingerprint._pinned_git_diff",
+    "rust_op": "git.pinned_git_diff",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "HEAD",
+      "--",
+      "é.txt"
+    ],
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "é.txt": "a\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "unstaged": {
+      "é.txt": "b\n"
+    }
+  }
+}
