@@ -1,7 +1,7 @@
 {
   "id": "state-serialize-escapes",
   "kind": "function",
-  "description": "quote, backslash, control chars, floats and big ints",
+  "description": "quote, backslash, control chars and ints (float-free; floats are DIV-FLOAT)",
   "function": {
     "python": "workflow_state._serialize_state",
     "rust_op": "state.serialize",
@@ -15,8 +15,6 @@
       "num": [
         0,
         -1,
-        1.5,
-        1e+21,
         10000000000000000000000
       ]
     }
