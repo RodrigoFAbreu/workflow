@@ -1,0 +1,38 @@
+{
+  "id": "ps-select-next-checkpoint-nonascii-ids-complete",
+  "kind": "function",
+  "description": "nonascii-ids-complete",
+  "function": {
+    "python": "workflow_state.select_next_checkpoint",
+    "rust_op": "pure_state.select_next_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": {
+        "é": {
+          "status": "COMPLETE"
+        }
+      }
+    },
+    {
+      "checkpoints": [
+        {
+          "id": "é"
+        },
+        {
+          "id": "✓",
+          "depends_on": [
+            "é"
+          ]
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

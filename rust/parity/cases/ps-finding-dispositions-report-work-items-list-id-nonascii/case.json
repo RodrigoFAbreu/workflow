@@ -1,0 +1,68 @@
+{
+  "id": "ps-finding-dispositions-report-work-items-list-id-nonascii",
+  "kind": "function",
+  "description": "work-items-list-id-nonascii",
+  "function": {
+    "python": "parity_wrappers.ps_finding_dispositions_report",
+    "rust_op": "pure_state.finding_dispositions_report",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_items": [
+        {
+          "optional_findings": {
+            "F-b": {
+              "text": "second finding",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-a": {
+              "text": "first finding",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-c": {
+              "text": "third",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            }
+          }
+        },
+        {}
+      ]
+    },
+    "é✓"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

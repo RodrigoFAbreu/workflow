@@ -1,0 +1,19 @@
+{
+  "id": "ps-parse-reconciliation-table-text-stops-at-non-pipe",
+  "kind": "function",
+  "description": "stops-at-non-pipe",
+  "function": {
+    "python": "workflow_state._parse_reconciliation_table_text",
+    "rust_op": "pure_state._parse_reconciliation_table_text",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "intro\n\n### Reconciliation table\n\n| Items | Topic | Status | Owner | Evidence / rationale |\n|---|---|---|---|---|\n| 1-3 | Topic one | IMPLEMENTED | WF8b | e |\n\n| 4, 6 | Topic two | **ABSENT** | WF8c | e |\n\nafter\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

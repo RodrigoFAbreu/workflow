@@ -1,0 +1,36 @@
+{
+  "id": "ps-resolved-witness-from-entry-revision-null",
+  "kind": "function",
+  "description": "entry-revision-null",
+  "function": {
+    "python": "workflow_state._resolved_witness_from",
+    "rust_op": "pure_state._resolved_witness_from",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "work_item_id": "w",
+      "amendment_seq": 2,
+      "status": "OPEN",
+      "request_projection_sha256": "ab",
+      "resolution_reservation": {
+        "x": 1
+      },
+      "previous": {
+        "y": 2
+      }
+    }
+  ],
+  "kwargs": {
+    "entry": {
+      "resolved_at_plan_revision": null
+    },
+    "commit": "c"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

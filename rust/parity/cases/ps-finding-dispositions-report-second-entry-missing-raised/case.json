@@ -1,0 +1,35 @@
+{
+  "id": "ps-finding-dispositions-report-second-entry-missing-raised",
+  "kind": "function",
+  "description": "second-entry-missing-raised",
+  "function": {
+    "python": "parity_wrappers.ps_finding_dispositions_report",
+    "rust_op": "pure_state.finding_dispositions_report",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_items": {
+        "w": {
+          "optional_findings": {
+            "F-a": {
+              "text": "t",
+              "raised": []
+            },
+            "F-b": {
+              "text": "t"
+            }
+          }
+        }
+      }
+    },
+    "w"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ps-validate-checkpoint-start-release-confirmation-text-listlist",
+  "kind": "function",
+  "description": "text-listlist",
+  "function": {
+    "python": "workflow_state.validate_checkpoint_start_release_confirmation",
+    "rust_op": "pure_state.validate_checkpoint_start_release_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        1
+      ]
+    ]
+  ],
+  "kwargs": {
+    "work_item_id": "milestone-8",
+    "checkpoint_id": "cp1",
+    "claim_ref": "abcdef012345"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

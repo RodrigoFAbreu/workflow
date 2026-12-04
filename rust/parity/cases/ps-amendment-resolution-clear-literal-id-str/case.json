@@ -1,0 +1,20 @@
+{
+  "id": "ps-amendment-resolution-clear-literal-id-str",
+  "kind": "function",
+  "description": "id-str",
+  "function": {
+    "python": "workflow_state.amendment_resolution_clear_literal",
+    "rust_op": "pure_state.amendment_resolution_clear_literal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "x",
+    "d"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

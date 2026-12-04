@@ -1,0 +1,36 @@
+{
+  "id": "ps-history-view",
+  "kind": "function",
+  "description": "view",
+  "function": {
+    "python": "workflow_state._history",
+    "rust_op": "pure_state._history",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "history": [
+        {
+          "a": 1
+        },
+        {
+          "resolved_at_plan_revision": 4
+        },
+        {
+          "resolved_at_plan_revision": null
+        },
+        {
+          "x": 0
+        }
+      ],
+      "amendment_base_commit": "abc",
+      "state_revision": 3
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

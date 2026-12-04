@@ -1,0 +1,22 @@
+{
+  "id": "ps-finding-disposition-problems-case-differs",
+  "kind": "function",
+  "description": "case-differs",
+  "function": {
+    "python": "workflow_state._finding_disposition_problems",
+    "rust_op": "pure_state._finding_disposition_problems",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "F-1",
+    {
+      "disposition": "Fixed"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

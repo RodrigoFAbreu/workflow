@@ -1,0 +1,20 @@
+{
+  "id": "ps-amendment-resolution-clear-literal-sha-int",
+  "kind": "function",
+  "description": "sha-int",
+  "function": {
+    "python": "workflow_state.amendment_resolution_clear_literal",
+    "rust_op": "pure_state.amendment_resolution_clear_literal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "w",
+    5
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

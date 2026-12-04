@@ -1,0 +1,19 @@
+{
+  "id": "ps-journal-tokens-journal-empty",
+  "kind": "function",
+  "description": "journal-empty",
+  "function": {
+    "python": "workflow_state._journal_tokens",
+    "rust_op": "pure_state._journal_tokens",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ""
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

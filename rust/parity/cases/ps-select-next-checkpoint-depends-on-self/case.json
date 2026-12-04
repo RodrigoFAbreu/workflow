@@ -1,0 +1,29 @@
+{
+  "id": "ps-select-next-checkpoint-depends-on-self",
+  "kind": "function",
+  "description": "depends-on-self",
+  "function": {
+    "python": "workflow_state.select_next_checkpoint",
+    "rust_op": "pure_state.select_next_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {},
+    {
+      "checkpoints": [
+        {
+          "id": "x",
+          "depends_on": [
+            "x"
+          ]
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

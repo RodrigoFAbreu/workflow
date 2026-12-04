@@ -1,0 +1,808 @@
+{
+  "id": "ps-write-finding-dispositions-record-many-findings",
+  "kind": "function",
+  "description": "many-findings",
+  "function": {
+    "python": "parity_wrappers.ps_write_finding_dispositions_record",
+    "rust_op": "pure_state.write_finding_dispositions_record",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_items": {
+        "w": {
+          "optional_findings": {
+            "F-000": {
+              "text": "finding 0",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-001": {
+              "text": "finding 1",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-002": {
+              "text": "finding 2",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-003": {
+              "text": "finding 3",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-004": {
+              "text": "finding 4",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-005": {
+              "text": "finding 5",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-006": {
+              "text": "finding 6",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-007": {
+              "text": "finding 7",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-008": {
+              "text": "finding 8",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-009": {
+              "text": "finding 9",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-010": {
+              "text": "finding 10",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-011": {
+              "text": "finding 11",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-012": {
+              "text": "finding 12",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-013": {
+              "text": "finding 13",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-014": {
+              "text": "finding 14",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-015": {
+              "text": "finding 15",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-016": {
+              "text": "finding 16",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-017": {
+              "text": "finding 17",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-018": {
+              "text": "finding 18",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-019": {
+              "text": "finding 19",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-020": {
+              "text": "finding 20",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-021": {
+              "text": "finding 21",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-022": {
+              "text": "finding 22",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-023": {
+              "text": "finding 23",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-024": {
+              "text": "finding 24",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-025": {
+              "text": "finding 25",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-026": {
+              "text": "finding 26",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-027": {
+              "text": "finding 27",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-028": {
+              "text": "finding 28",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-029": {
+              "text": "finding 29",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-030": {
+              "text": "finding 30",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-031": {
+              "text": "finding 31",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-032": {
+              "text": "finding 32",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-033": {
+              "text": "finding 33",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-034": {
+              "text": "finding 34",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-035": {
+              "text": "finding 35",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-036": {
+              "text": "finding 36",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-037": {
+              "text": "finding 37",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-038": {
+              "text": "finding 38",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-039": {
+              "text": "finding 39",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-040": {
+              "text": "finding 40",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-041": {
+              "text": "finding 41",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-042": {
+              "text": "finding 42",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-043": {
+              "text": "finding 43",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-044": {
+              "text": "finding 44",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-045": {
+              "text": "finding 45",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-046": {
+              "text": "finding 46",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-047": {
+              "text": "finding 47",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-048": {
+              "text": "finding 48",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-049": {
+              "text": "finding 49",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-050": {
+              "text": "finding 50",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-051": {
+              "text": "finding 51",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-052": {
+              "text": "finding 52",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-053": {
+              "text": "finding 53",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-054": {
+              "text": "finding 54",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-055": {
+              "text": "finding 55",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-056": {
+              "text": "finding 56",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-057": {
+              "text": "finding 57",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-058": {
+              "text": "finding 58",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            },
+            "F-059": {
+              "text": "finding 59",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "w"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

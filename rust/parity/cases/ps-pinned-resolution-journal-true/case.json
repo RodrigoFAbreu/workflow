@@ -1,0 +1,19 @@
+{
+  "id": "ps-pinned-resolution-journal-true",
+  "kind": "function",
+  "description": "journal-true",
+  "function": {
+    "python": "workflow_state._pinned_resolution",
+    "rust_op": "pure_state._pinned_resolution",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    true
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

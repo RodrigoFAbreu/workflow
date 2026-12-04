@@ -1,0 +1,22 @@
+{
+  "id": "ps-select-next-checkpoint-registry-checkpoints-true",
+  "kind": "function",
+  "description": "registry-checkpoints-true",
+  "function": {
+    "python": "workflow_state.select_next_checkpoint",
+    "rust_op": "pure_state.select_next_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {},
+    {
+      "checkpoints": true
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

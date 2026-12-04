@@ -1,0 +1,21 @@
+{
+  "id": "ps-identity-repair-clause-identity-neg",
+  "kind": "function",
+  "description": "identity-neg",
+  "function": {
+    "python": "workflow_state._identity_repair_clause",
+    "rust_op": "pure_state._identity_repair_clause",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "local_identity": -3
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

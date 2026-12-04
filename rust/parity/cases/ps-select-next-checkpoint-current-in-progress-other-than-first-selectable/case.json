@@ -1,0 +1,49 @@
+{
+  "id": "ps-select-next-checkpoint-current-in-progress-other-than-first-selectable",
+  "kind": "function",
+  "description": "current-in-progress-other-than-first-selectable",
+  "function": {
+    "python": "workflow_state.select_next_checkpoint",
+    "rust_op": "pure_state.select_next_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": {
+        "a": {
+          "status": "COMPLETE"
+        },
+        "c": {
+          "status": "IN_PROGRESS"
+        }
+      },
+      "current_checkpoint_id": "c"
+    },
+    {
+      "checkpoints": [
+        {
+          "id": "a"
+        },
+        {
+          "id": "b",
+          "depends_on": [
+            "a"
+          ]
+        },
+        {
+          "id": "c",
+          "depends_on": [
+            "a",
+            "b"
+          ]
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

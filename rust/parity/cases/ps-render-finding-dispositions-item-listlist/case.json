@@ -1,0 +1,29 @@
+{
+  "id": "ps-render-finding-dispositions-item-listlist",
+  "kind": "function",
+  "description": "item-listlist",
+  "function": {
+    "python": "parity_wrappers.ps_render_finding_dispositions",
+    "rust_op": "pure_state.render_finding_dispositions",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_items": {
+        "w": [
+          [
+            1
+          ]
+        ]
+      }
+    },
+    "w"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

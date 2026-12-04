@@ -1,0 +1,23 @@
+{
+  "id": "ps-unrecorded-local-amendment-seq-missing-open-status-no-history",
+  "kind": "function",
+  "description": "seq-missing-open-status-no-history",
+  "function": {
+    "python": "parity_wrappers.ps_unrecorded_local_amendment",
+    "rust_op": "pure_state._unrecorded_local_amendment",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w",
+    {
+      "status": "OPEN"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

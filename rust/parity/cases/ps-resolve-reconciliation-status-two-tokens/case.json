@@ -1,0 +1,19 @@
+{
+  "id": "ps-resolve-reconciliation-status-two-tokens",
+  "kind": "function",
+  "description": "two-tokens",
+  "function": {
+    "python": "workflow_state._resolve_reconciliation_status",
+    "rust_op": "pure_state._resolve_reconciliation_status",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "ABSENT PARTIAL"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

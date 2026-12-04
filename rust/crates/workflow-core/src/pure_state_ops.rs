@@ -15,23 +15,23 @@ use crate::pure_state::{
     bundle_generation as bg, config, confirmation, literals, paths, registry, verifier, views,
 };
 
-type BadArgs = String;
+pub(crate) type BadArgs = String;
 
-fn json_frame(v: &Value) -> Frame {
+pub(crate) fn json_frame(v: &Value) -> Frame {
     Frame {
         tag: "json",
         payload: compact_sorted_bytes(v).expect("a frame value holds no float"),
     }
 }
 
-fn str_frame(s: impl Into<String>) -> Frame {
+pub(crate) fn str_frame(s: impl Into<String>) -> Frame {
     Frame {
         tag: "str",
         payload: s.into().into_bytes(),
     }
 }
 
-fn outcome<T>(r: Result<T, WorkflowError>, ok: impl FnOnce(T) -> Frame) -> Frame {
+pub(crate) fn outcome<T>(r: Result<T, WorkflowError>, ok: impl FnOnce(T) -> Frame) -> Frame {
     match r {
         Ok(v) => ok(v),
         Err(e) => Frame {
@@ -41,35 +41,35 @@ fn outcome<T>(r: Result<T, WorkflowError>, ok: impl FnOnce(T) -> Frame) -> Frame
     }
 }
 
-fn null_frame(r: Result<(), WorkflowError>) -> Frame {
+pub(crate) fn null_frame(r: Result<(), WorkflowError>) -> Frame {
     outcome(r, |()| json_frame(&Value::Null))
 }
 
-struct Call<'a> {
-    args: &'a [Value],
-    kwargs: &'a Map<String, Value>,
+pub(crate) struct Call<'a> {
+    pub(crate) args: &'a [Value],
+    pub(crate) kwargs: &'a Map<String, Value>,
 }
 
 impl<'a> Call<'a> {
-    fn get(&self, index: Option<usize>, name: &str) -> Option<&'a Value> {
+    pub(crate) fn get(&self, index: Option<usize>, name: &str) -> Option<&'a Value> {
         self.kwargs
             .get(name)
             .or_else(|| index.and_then(|i| self.args.get(i)))
     }
 
-    fn value(&self, index: Option<usize>, name: &str) -> Result<&'a Value, BadArgs> {
+    pub(crate) fn value(&self, index: Option<usize>, name: &str) -> Result<&'a Value, BadArgs> {
         self.get(index, name)
             .ok_or_else(|| format!("missing argument {name}"))
     }
 
-    fn string(&self, index: Option<usize>, name: &str) -> Result<&'a str, BadArgs> {
+    pub(crate) fn string(&self, index: Option<usize>, name: &str) -> Result<&'a str, BadArgs> {
         self.value(index, name)?
             .as_str()
             .ok_or_else(|| format!("argument {name} must be a string"))
     }
 
     /// A path argument with a default: absent or `null` is the default.
-    fn path_or(
+    pub(crate) fn path_or(
         &self,
         index: Option<usize>,
         name: &str,
@@ -85,7 +85,7 @@ impl<'a> Call<'a> {
         }
     }
 
-    fn bytes(&self, index: Option<usize>, name: &str) -> Result<Vec<u8>, BadArgs> {
+    pub(crate) fn bytes(&self, index: Option<usize>, name: &str) -> Result<Vec<u8>, BadArgs> {
         self.string(index, name)?
             .chars()
             .map(|c| {
@@ -96,7 +96,7 @@ impl<'a> Call<'a> {
     }
 }
 
-fn strings_json(items: impl IntoIterator<Item = impl Into<String>>) -> Value {
+pub(crate) fn strings_json(items: impl IntoIterator<Item = impl Into<String>>) -> Value {
     Value::Array(items.into_iter().map(|s| json!(s.into())).collect())
 }
 
@@ -286,7 +286,10 @@ pub fn call(
         "validate_registry_topological_order" => null_frame(
             registry::validate_registry_topological_order(c.value(a0, "registry")?),
         ),
-        _ => return Err(format!("unknown op {op}")),
+        _ => match crate::pure_state_ops2::call(name, &c)? {
+            Some(frame) => frame,
+            None => return Err(format!("unknown op {op}")),
+        },
     };
     Ok(Some(frame))
 }

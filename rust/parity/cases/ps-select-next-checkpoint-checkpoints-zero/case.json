@@ -1,0 +1,41 @@
+{
+  "id": "ps-select-next-checkpoint-checkpoints-zero",
+  "kind": "function",
+  "description": "checkpoints-zero",
+  "function": {
+    "python": "workflow_state.select_next_checkpoint",
+    "rust_op": "pure_state.select_next_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": 0
+    },
+    {
+      "checkpoints": [
+        {
+          "id": "a"
+        },
+        {
+          "id": "b",
+          "depends_on": [
+            "a"
+          ]
+        },
+        {
+          "id": "c",
+          "depends_on": [
+            "a",
+            "b"
+          ]
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

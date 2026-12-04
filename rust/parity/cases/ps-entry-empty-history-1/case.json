@@ -1,0 +1,24 @@
+{
+  "id": "ps-entry-empty-history-1",
+  "kind": "function",
+  "description": "empty-history-1",
+  "function": {
+    "python": "workflow_state._entry",
+    "rust_op": "pure_state._entry",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "history": [],
+      "amendment_base_commit": null,
+      "state_revision": null
+    },
+    1
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

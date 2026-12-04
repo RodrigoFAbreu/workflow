@@ -1,0 +1,23 @@
+{
+  "id": "ps-validate-checkpoint-start-release-confirmation-quote-ids",
+  "kind": "function",
+  "description": "quote-ids",
+  "function": {
+    "python": "workflow_state.validate_checkpoint_start_release_confirmation",
+    "rust_op": "pure_state.validate_checkpoint_start_release_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "Release checkpoint start q\"x of it's held under claim r; its owner session is stopped and stays stopped until this release has completed."
+  ],
+  "kwargs": {
+    "work_item_id": "it's",
+    "checkpoint_id": "q\"x",
+    "claim_ref": "r"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

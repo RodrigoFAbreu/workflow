@@ -1,0 +1,414 @@
+{
+  "id": "ps-select-next-checkpoint-many-checkpoints",
+  "kind": "function",
+  "description": "many-checkpoints",
+  "function": {
+    "python": "workflow_state.select_next_checkpoint",
+    "rust_op": "pure_state.select_next_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": {
+        "c0": {
+          "status": "COMPLETE"
+        },
+        "c1": {
+          "status": "COMPLETE"
+        },
+        "c2": {
+          "status": "COMPLETE"
+        },
+        "c3": {
+          "status": "COMPLETE"
+        },
+        "c4": {
+          "status": "COMPLETE"
+        },
+        "c5": {
+          "status": "COMPLETE"
+        },
+        "c6": {
+          "status": "COMPLETE"
+        },
+        "c7": {
+          "status": "COMPLETE"
+        },
+        "c8": {
+          "status": "COMPLETE"
+        },
+        "c9": {
+          "status": "COMPLETE"
+        },
+        "c10": {
+          "status": "COMPLETE"
+        },
+        "c11": {
+          "status": "COMPLETE"
+        },
+        "c12": {
+          "status": "COMPLETE"
+        },
+        "c13": {
+          "status": "COMPLETE"
+        },
+        "c14": {
+          "status": "COMPLETE"
+        },
+        "c15": {
+          "status": "COMPLETE"
+        },
+        "c16": {
+          "status": "COMPLETE"
+        },
+        "c17": {
+          "status": "COMPLETE"
+        },
+        "c18": {
+          "status": "COMPLETE"
+        },
+        "c19": {
+          "status": "COMPLETE"
+        },
+        "c20": {
+          "status": "COMPLETE"
+        },
+        "c21": {
+          "status": "COMPLETE"
+        },
+        "c22": {
+          "status": "COMPLETE"
+        },
+        "c23": {
+          "status": "COMPLETE"
+        },
+        "c24": {
+          "status": "COMPLETE"
+        },
+        "c25": {
+          "status": "COMPLETE"
+        },
+        "c26": {
+          "status": "COMPLETE"
+        },
+        "c27": {
+          "status": "COMPLETE"
+        },
+        "c28": {
+          "status": "COMPLETE"
+        },
+        "c29": {
+          "status": "COMPLETE"
+        },
+        "c30": {
+          "status": "COMPLETE"
+        },
+        "c31": {
+          "status": "COMPLETE"
+        },
+        "c32": {
+          "status": "COMPLETE"
+        },
+        "c33": {
+          "status": "COMPLETE"
+        },
+        "c34": {
+          "status": "COMPLETE"
+        },
+        "c35": {
+          "status": "COMPLETE"
+        },
+        "c36": {
+          "status": "COMPLETE"
+        },
+        "c37": {
+          "status": "COMPLETE"
+        },
+        "c38": {
+          "status": "COMPLETE"
+        },
+        "c39": {
+          "status": "COMPLETE"
+        }
+      }
+    },
+    {
+      "checkpoints": [
+        {
+          "id": "c0",
+          "depends_on": []
+        },
+        {
+          "id": "c1",
+          "depends_on": [
+            "c0"
+          ]
+        },
+        {
+          "id": "c2",
+          "depends_on": [
+            "c1"
+          ]
+        },
+        {
+          "id": "c3",
+          "depends_on": [
+            "c2"
+          ]
+        },
+        {
+          "id": "c4",
+          "depends_on": [
+            "c3"
+          ]
+        },
+        {
+          "id": "c5",
+          "depends_on": [
+            "c4"
+          ]
+        },
+        {
+          "id": "c6",
+          "depends_on": [
+            "c5"
+          ]
+        },
+        {
+          "id": "c7",
+          "depends_on": [
+            "c6"
+          ]
+        },
+        {
+          "id": "c8",
+          "depends_on": [
+            "c7"
+          ]
+        },
+        {
+          "id": "c9",
+          "depends_on": [
+            "c8"
+          ]
+        },
+        {
+          "id": "c10",
+          "depends_on": [
+            "c9"
+          ]
+        },
+        {
+          "id": "c11",
+          "depends_on": [
+            "c10"
+          ]
+        },
+        {
+          "id": "c12",
+          "depends_on": [
+            "c11"
+          ]
+        },
+        {
+          "id": "c13",
+          "depends_on": [
+            "c12"
+          ]
+        },
+        {
+          "id": "c14",
+          "depends_on": [
+            "c13"
+          ]
+        },
+        {
+          "id": "c15",
+          "depends_on": [
+            "c14"
+          ]
+        },
+        {
+          "id": "c16",
+          "depends_on": [
+            "c15"
+          ]
+        },
+        {
+          "id": "c17",
+          "depends_on": [
+            "c16"
+          ]
+        },
+        {
+          "id": "c18",
+          "depends_on": [
+            "c17"
+          ]
+        },
+        {
+          "id": "c19",
+          "depends_on": [
+            "c18"
+          ]
+        },
+        {
+          "id": "c20",
+          "depends_on": [
+            "c19"
+          ]
+        },
+        {
+          "id": "c21",
+          "depends_on": [
+            "c20"
+          ]
+        },
+        {
+          "id": "c22",
+          "depends_on": [
+            "c21"
+          ]
+        },
+        {
+          "id": "c23",
+          "depends_on": [
+            "c22"
+          ]
+        },
+        {
+          "id": "c24",
+          "depends_on": [
+            "c23"
+          ]
+        },
+        {
+          "id": "c25",
+          "depends_on": [
+            "c24"
+          ]
+        },
+        {
+          "id": "c26",
+          "depends_on": [
+            "c25"
+          ]
+        },
+        {
+          "id": "c27",
+          "depends_on": [
+            "c26"
+          ]
+        },
+        {
+          "id": "c28",
+          "depends_on": [
+            "c27"
+          ]
+        },
+        {
+          "id": "c29",
+          "depends_on": [
+            "c28"
+          ]
+        },
+        {
+          "id": "c30",
+          "depends_on": [
+            "c29"
+          ]
+        },
+        {
+          "id": "c31",
+          "depends_on": [
+            "c30"
+          ]
+        },
+        {
+          "id": "c32",
+          "depends_on": [
+            "c31"
+          ]
+        },
+        {
+          "id": "c33",
+          "depends_on": [
+            "c32"
+          ]
+        },
+        {
+          "id": "c34",
+          "depends_on": [
+            "c33"
+          ]
+        },
+        {
+          "id": "c35",
+          "depends_on": [
+            "c34"
+          ]
+        },
+        {
+          "id": "c36",
+          "depends_on": [
+            "c35"
+          ]
+        },
+        {
+          "id": "c37",
+          "depends_on": [
+            "c36"
+          ]
+        },
+        {
+          "id": "c38",
+          "depends_on": [
+            "c37"
+          ]
+        },
+        {
+          "id": "c39",
+          "depends_on": [
+            "c38"
+          ]
+        },
+        {
+          "id": "c40",
+          "depends_on": [
+            "c39"
+          ]
+        },
+        {
+          "id": "c41",
+          "depends_on": [
+            "c40"
+          ]
+        },
+        {
+          "id": "c42",
+          "depends_on": [
+            "c41"
+          ]
+        },
+        {
+          "id": "c43",
+          "depends_on": [
+            "c42"
+          ]
+        },
+        {
+          "id": "c44",
+          "depends_on": [
+            "c43"
+          ]
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

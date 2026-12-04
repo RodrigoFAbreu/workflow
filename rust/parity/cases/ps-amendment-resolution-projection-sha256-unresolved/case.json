@@ -1,0 +1,30 @@
+{
+  "id": "ps-amendment-resolution-projection-sha256-unresolved",
+  "kind": "function",
+  "description": "unresolved",
+  "function": {
+    "python": "workflow_state.amendment_resolution_projection_sha256",
+    "rust_op": "pure_state.amendment_resolution_projection_sha256",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "reason": "why",
+      "requested_at": "t0",
+      "state_revision": 4,
+      "nested": {
+        "b": [
+          1,
+          2
+        ],
+        "a": null
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

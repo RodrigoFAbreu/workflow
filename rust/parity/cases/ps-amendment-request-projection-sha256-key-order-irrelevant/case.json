@@ -1,0 +1,22 @@
+{
+  "id": "ps-amendment-request-projection-sha256-key-order-irrelevant",
+  "kind": "function",
+  "description": "key-order-irrelevant",
+  "function": {
+    "python": "workflow_state.amendment_request_projection_sha256",
+    "rust_op": "pure_state.amendment_request_projection_sha256",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "b": 1,
+      "a": 2
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

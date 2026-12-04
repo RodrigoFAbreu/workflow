@@ -1,0 +1,19 @@
+{
+  "id": "ps-identity-repair-clause-evidence-nonascii",
+  "kind": "function",
+  "description": "evidence-nonascii",
+  "function": {
+    "python": "workflow_state._identity_repair_clause",
+    "rust_op": "pure_state._identity_repair_clause",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "é✓"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

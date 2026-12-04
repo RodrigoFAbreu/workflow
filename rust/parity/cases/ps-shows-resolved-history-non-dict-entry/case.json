@@ -1,0 +1,27 @@
+{
+  "id": "ps-shows-resolved-history-non-dict-entry",
+  "kind": "function",
+  "description": "history-non-dict-entry",
+  "function": {
+    "python": "workflow_state._shows_resolved",
+    "rust_op": "pure_state._shows_resolved",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "history": [
+        5,
+        {
+          "a": 1
+        }
+      ]
+    },
+    1
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

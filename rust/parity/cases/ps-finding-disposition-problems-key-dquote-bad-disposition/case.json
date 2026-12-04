@@ -1,0 +1,22 @@
+{
+  "id": "ps-finding-disposition-problems-key-dquote-bad-disposition",
+  "kind": "function",
+  "description": "key-dquote-bad-disposition",
+  "function": {
+    "python": "workflow_state._finding_disposition_problems",
+    "rust_op": "pure_state._finding_disposition_problems",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "q\"x",
+    {
+      "disposition": "?"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

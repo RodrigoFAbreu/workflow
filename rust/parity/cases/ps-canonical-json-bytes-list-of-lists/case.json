@@ -1,0 +1,31 @@
+{
+  "id": "ps-canonical-json-bytes-list-of-lists",
+  "kind": "function",
+  "description": "list-of-lists",
+  "function": {
+    "python": "workflow_state._canonical_json_bytes",
+    "rust_op": "pure_state._canonical_json_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        1,
+        [
+          2,
+          [
+            3,
+            []
+          ]
+        ]
+      ],
+      {}
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

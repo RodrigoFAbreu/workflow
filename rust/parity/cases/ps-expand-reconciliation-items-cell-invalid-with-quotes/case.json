@@ -1,0 +1,19 @@
+{
+  "id": "ps-expand-reconciliation-items-cell-invalid-with-quotes",
+  "kind": "function",
+  "description": "invalid-with-quotes",
+  "function": {
+    "python": "workflow_state._expand_reconciliation_items_cell",
+    "rust_op": "pure_state._expand_reconciliation_items_cell",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "a'b\"c"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
