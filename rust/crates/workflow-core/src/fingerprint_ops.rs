@@ -659,17 +659,28 @@ fn io_call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
         ),
         "_snapshot_directory_file_hashes" => outcome(
             io::snapshot_directory_file_hashes(Path::new(c.string(a0, "directory")?)),
-            |m| json_frame(&json!(m)),
+            |m| {
+                let shown: std::collections::BTreeMap<String, String> = m
+                    .into_iter()
+                    .map(|(k, v)| {
+                        (
+                            crate::pyfmt::os::path_text(&crate::pyfmt::os::units_path(&k)),
+                            v,
+                        )
+                    })
+                    .collect();
+                json_frame(&json!(shown))
+            },
         ),
         "verify_relocation_file_set_complete" => {
-            let source: std::collections::BTreeMap<String, String> = c
+            let source: crate::fingerprint_io::Snapshot = c
                 .value(a0, "source_snapshot")?
                 .as_object()
                 .ok_or("argument source_snapshot must be an object")?
                 .iter()
                 .map(|(k, v)| {
                     v.as_str()
-                        .map(|v| (k.clone(), v.to_owned()))
+                        .map(|v| (k.chars().map(|c| c as u32).collect(), v.to_owned()))
                         .ok_or("source_snapshot holds a non-string value")
                 })
                 .collect::<Result<_, _>>()?;

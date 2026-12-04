@@ -25,7 +25,7 @@ use crate::ids::IdSource;
 use crate::pyfmt::os::{
     mkdir_parents_exist_ok, oserror, oserror_repr, path_text, py_exists, py_is_dir, py_is_file,
     py_is_symlink, py_join, py_parent, py_path_sort_key, py_realpath, py_rglob_star, read_bytes,
-    read_text, scandir_names, write_text, ReadTextFail,
+    read_text, scandir_names, str_units, units_path, write_text, ReadTextFail,
 };
 use crate::pyfmt::{py_repr_list, py_repr_str, py_repr_value, py_strip, shutil};
 use crate::pyjson::{loads_bytes, LoadsBytesError, LoadsError};
@@ -293,9 +293,18 @@ fn sha256_hex(bytes: &[u8]) -> String {
         .collect()
 }
 
+/// A snapshot: the relative POSIX path as the code points of Python's surrogate-escaped
+/// `str` (so ordering and `repr` are Python's), with the sha256.
+pub type Snapshot = BTreeMap<Vec<u32>, String>;
+
+/// `repr` of a snapshot key.
+fn key_repr(key: &[u32]) -> String {
+    crate::state_reader::py_repr_path(&units_path(key))
+}
+
 /// `_snapshot_directory_file_hashes(directory)`: every regular file under `directory`
 /// (symlinks to regular files included), keyed by its relative POSIX path, with its sha256.
-pub fn snapshot_directory_file_hashes(directory: &Path) -> Fallible<BTreeMap<String, String>> {
+pub fn snapshot_directory_file_hashes(directory: &Path) -> Fallible<Snapshot> {
     let mut entries = py_rglob_star(directory);
     entries.sort_by_key(|p| py_path_sort_key(p));
     let mut out = BTreeMap::new();
@@ -303,31 +312,38 @@ pub fn snapshot_directory_file_hashes(directory: &Path) -> Fallible<BTreeMap<Str
         let full = py_join(directory, &entry);
         if py_is_file(&full) {
             let bytes = read_bytes(&full).map_err(|f| f.exception(&full))?;
-            out.insert(path_text(&entry), sha256_hex(&bytes));
+            out.insert(
+                str_units(entry.as_os_str().as_encoded_bytes()),
+                sha256_hex(&bytes),
+            );
         }
     }
     Ok(out)
 }
 
+fn list_of_reprs(reprs: &[String]) -> String {
+    format!("[{}]", reprs.join(", "))
+}
+
 /// `verify_relocation_file_set_complete(source_snapshot, dest_dir)`.
 pub fn verify_relocation_file_set_complete(
-    source_snapshot: &BTreeMap<String, String>,
+    source_snapshot: &Snapshot,
     dest_dir: &Path,
 ) -> Fallible<()> {
     let dest_snapshot = if py_is_dir(dest_dir) {
         snapshot_directory_file_hashes(dest_dir)?
     } else {
-        BTreeMap::new()
+        Snapshot::new()
     };
     let missing: Vec<String> = source_snapshot
         .keys()
         .filter(|k| !dest_snapshot.contains_key(*k))
-        .cloned()
+        .map(|k| key_repr(k))
         .collect();
     let mismatched: Vec<String> = source_snapshot
         .iter()
         .filter(|(k, v)| dest_snapshot.get(*k).is_some_and(|d| d != *v))
-        .map(|(k, _)| k.clone())
+        .map(|(k, _)| key_repr(k))
         .collect();
     if missing.is_empty() && mismatched.is_empty() {
         return Ok(());
@@ -337,8 +353,8 @@ pub fn verify_relocation_file_set_complete(
         format!(
             "post-move verification failed for {}: missing={}, content_mismatched={}",
             path_text(dest_dir),
-            py_repr_list(&missing),
-            py_repr_list(&mismatched)
+            list_of_reprs(&missing),
+            list_of_reprs(&mismatched)
         ),
     ))
 }
@@ -660,5 +676,36 @@ mod tests {
                 pair("HOME", "/h")
             ]
         );
+    }
+}
+
+#[cfg(test)]
+mod non_utf8_tests {
+    use super::*;
+    use std::os::unix::ffi::OsStrExt;
+
+    /// Python: files `\xff` and `a` missing from an existing empty destination gives
+    /// `missing=['a', '\udcff']` (code-point order, the lone surrogate escaped by repr).
+    #[test]
+    fn a_non_utf8_name_sorts_and_prints_like_a_surrogate_escaped_str() {
+        let root = std::env::temp_dir().join(format!("wc-fpio-nonutf8-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join(".ai-review/current")).unwrap();
+        fs::create_dir_all(root.join(".ai-review/wi/current")).unwrap();
+        fs::write(root.join(".ai-review/current/a"), "1").unwrap();
+        fs::write(
+            root.join(".ai-review/current")
+                .join(std::ffi::OsStr::from_bytes(b"\xff")),
+            "2",
+        )
+        .unwrap();
+        let e = relocate_flat_bundle_to_scoped_layout(&root, "wi").unwrap_err();
+        assert_eq!(e.class(), "BundleRelocationPartialMoveError");
+        assert!(
+            e.message()
+                .ends_with("missing=['a', '\\udcff'], content_mismatched=[]"),
+            "{e}"
+        );
+        let _ = fs::remove_dir_all(&root);
     }
 }

@@ -554,7 +554,7 @@ pub fn py_realpath(path: &Path) -> PathBuf {
 
 /// The code points of a surrogate-escaped `str` made from OS bytes: UTF-8
 /// characters as they are, each undecodable byte as `U+DC00 + byte`.
-fn str_units(mut bytes: &[u8]) -> Vec<u32> {
+pub fn str_units(mut bytes: &[u8]) -> Vec<u32> {
     let mut out = Vec::new();
     while !bytes.is_empty() {
         match std::str::from_utf8(bytes) {
@@ -572,6 +572,23 @@ fn str_units(mut bytes: &[u8]) -> Vec<u32> {
         }
     }
     out
+}
+
+/// The path whose `str` has these code points (U+DC80..U+DCFF stand for the raw bytes
+/// 0x80..0xFF): the inverse of [`str_units`], for showing a key with [`crate::state_reader::py_repr_path`].
+pub fn units_path(units: &[u32]) -> PathBuf {
+    let mut bytes = Vec::new();
+    for u in units {
+        match *u {
+            0xdc80..=0xdcff => bytes.push((*u - 0xdc00) as u8),
+            u => {
+                let c = char::from_u32(u).unwrap_or('\u{fffd}');
+                let mut buf = [0u8; 4];
+                bytes.extend_from_slice(c.encode_utf8(&mut buf).as_bytes());
+            }
+        }
+    }
+    PathBuf::from(std::ffi::OsString::from_vec(bytes))
 }
 
 /// The key `sorted()` orders `Path` objects by: the tuple of the components'
@@ -810,6 +827,15 @@ mod tests {
         let mut v = vec!["a.b", "a/z", "a", "a-b", "a0", "a b", "\u{e9}"];
         v.sort_by_key(|p| py_path_sort_key(Path::new(p)));
         assert_eq!(v, ["a", "a/z", "a b", "a-b", "a.b", "a0", "\u{e9}"]);
+    }
+
+    #[test]
+    fn units_roundtrip_and_order_by_code_point() {
+        let raw = Path::new(std::ffi::OsStr::from_bytes(b"a\xffb"));
+        let units = str_units(raw.as_os_str().as_bytes());
+        assert_eq!(units, [0x61, 0xdcff, 0x62]);
+        assert_eq!(units_path(&units), raw);
+        assert!(str_units(b"a") < str_units(b"\xff")); // 'a' < U+DCFF
     }
 
     #[test]
