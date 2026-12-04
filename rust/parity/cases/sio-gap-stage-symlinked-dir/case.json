@@ -1,0 +1,19 @@
+{
+  "id": "sio-gap-stage-symlinked-dir",
+  "kind": "cli",
+  "description": "a symlinked directory is refused",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"symlink\", \"path\": \"gaps\", \"target\": \"real\"}, {\"do\": \"stage_gap\", \"path\": \"gaps/g.json\", \"record\": {}}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

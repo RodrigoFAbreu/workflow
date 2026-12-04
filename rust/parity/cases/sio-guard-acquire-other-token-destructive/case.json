@@ -1,0 +1,19 @@
+{
+  "id": "sio-guard-acquire-other-token-destructive",
+  "kind": "cli",
+  "description": "another token meets a destructive guard",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"acquire\", \"holder_owner_token\": \"own1\", \"step\": \"step-6.5-commit\", \"now\": \"t1\"}, {\"do\": \"acquire\", \"holder_owner_token\": \"other\", \"step\": \"step-5-declaration-pin\", \"now\": \"t2\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

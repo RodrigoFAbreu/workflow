@@ -1,0 +1,19 @@
+{
+  "id": "sio-progress-unicode",
+  "kind": "cli",
+  "description": "ensure_ascii for non-ASCII in the record",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"advance_progress\", \"owner_token\": \"own1\", \"step\": \"\\u00e9-step\", \"now\": \"t1\"}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

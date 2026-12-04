@@ -1,0 +1,19 @@
+{
+  "id": "sio-gap-exclusive-new",
+  "kind": "cli",
+  "description": "published once",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"gap_exclusive\", \"path\": \"gaps/g.json\", \"record\": {\"schema_version\": 1}}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

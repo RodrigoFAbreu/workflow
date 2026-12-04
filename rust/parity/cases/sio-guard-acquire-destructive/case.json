@@ -1,0 +1,19 @@
+{
+  "id": "sio-guard-acquire-destructive",
+  "kind": "cli",
+  "description": "a destructive step class",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"acquire\", \"holder_owner_token\": \"own1\", \"step\": \"step-6.5-commit\", \"now\": \"t1\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

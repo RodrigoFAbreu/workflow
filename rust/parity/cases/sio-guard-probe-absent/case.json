@@ -1,0 +1,19 @@
+{
+  "id": "sio-guard-probe-absent",
+  "kind": "cli",
+  "description": "an absent guard is not held",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"guard_probe\", \"guard_file\": \".ai-review/runtime/PLAN_APPROVAL_MUTATION.lease\", \"lease_id\": \"l\"}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

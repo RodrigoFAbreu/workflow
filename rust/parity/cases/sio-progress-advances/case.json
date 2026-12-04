@@ -1,0 +1,19 @@
+{
+  "id": "sio-progress-advances",
+  "kind": "cli",
+  "description": "step_seq counts up per owner token",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"advance_progress\", \"owner_token\": \"own1\", \"step\": \"a\", \"now\": \"t1\"}, {\"do\": \"advance_progress\", \"owner_token\": \"own1\", \"step\": \"b\", \"now\": \"t2\"}, {\"do\": \"advance_progress\", \"owner_token\": \"other\", \"step\": \"c\", \"now\": \"t3\"}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

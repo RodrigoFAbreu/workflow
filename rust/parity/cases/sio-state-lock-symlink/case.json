@@ -1,0 +1,19 @@
+{
+  "id": "sio-state-lock-symlink",
+  "kind": "cli",
+  "description": "a symlinked lock file is refused by O_NOFOLLOW",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"symlink\", \"path\": \".ai-review/runtime/WORKFLOW_STATE.lock\", \"target\": \"elsewhere\"}, {\"do\": \"state_lock\"}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

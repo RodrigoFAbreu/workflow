@@ -1,0 +1,19 @@
+{
+  "id": "sio-journal-replace-unicode",
+  "kind": "cli",
+  "description": "ensure_ascii for non-ASCII",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"replace_journal\", \"journal\": {\"owner_token\": \"\\u00e9\\ud83d\\ude00\"}}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "sio-tx-null-state",
+  "kind": "cli",
+  "description": "a state of null is read as {}",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"state_transaction\", \"spec\": {\"mutate\": \"set\", \"value\": {\"n\": 1}}}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

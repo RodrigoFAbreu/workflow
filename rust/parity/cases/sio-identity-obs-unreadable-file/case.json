@@ -1,0 +1,22 @@
+{
+  "id": "sio-identity-obs-unreadable-file",
+  "kind": "cli",
+  "description": "an unreadable regular file: undecidable with the unreadable descriptor",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"identity_observation\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    ".ai-review/runtime/WORKTREE_IDENTITY.json": "0o000"
+  }
+}

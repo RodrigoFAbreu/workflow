@@ -1,0 +1,22 @@
+{
+  "id": "sio-rmtree-protected-subdir",
+  "kind": "cli",
+  "description": "an unremovable subdirectory does not stop the siblings",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"remove_worktree\", \"scratch\": \"s\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "s/p": "0o500"
+  }
+}

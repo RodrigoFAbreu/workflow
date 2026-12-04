@@ -1,0 +1,19 @@
+{
+  "id": "sio-guard-acquire-takeover-no-authorization",
+  "kind": "cli",
+  "description": "a takeover with no authorization is refused",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"acquire\", \"holder_owner_token\": \"own1\", \"step\": \"takeover\", \"now\": \"t1\", \"role\": \"takeover\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

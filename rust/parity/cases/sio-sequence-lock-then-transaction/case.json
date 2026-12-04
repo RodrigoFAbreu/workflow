@@ -1,0 +1,19 @@
+{
+  "id": "sio-sequence-lock-then-transaction",
+  "kind": "cli",
+  "description": "state_lock released, then a transaction, then the lock again",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"state_lock\"}, {\"do\": \"state_transaction\", \"spec\": {\"mutate\": \"set\", \"value\": {\"n\": 2}}}, {\"do\": \"state_lock\"}, {\"do\": \"held\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

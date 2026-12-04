@@ -1,0 +1,19 @@
+{
+  "id": "sio-guard-release-other-lease",
+  "kind": "cli",
+  "description": "a guard naming another lease is not removed",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"release\", \"lease\": {\"lease_id\": \"mine\"}}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

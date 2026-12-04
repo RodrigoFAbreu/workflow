@@ -1,0 +1,19 @@
+{
+  "id": "sio-gap-stage-parent-is-file",
+  "kind": "cli",
+  "description": "mkdir fails: IdentityGapAuthorizationUnavailableError",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"stage_gap\", \"path\": \"a/b/g.json\", \"record\": {}}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

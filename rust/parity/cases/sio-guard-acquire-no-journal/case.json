@@ -1,0 +1,19 @@
+{
+  "id": "sio-guard-acquire-no-journal",
+  "kind": "cli",
+  "description": "no journal open: the first publish needs none",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"acquire\", \"holder_owner_token\": \"own1\", \"step\": \"takeover\", \"now\": \"t1\"}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "sio-tx-pin-inplace-passes",
+  "kind": "cli",
+  "description": "an in-place mutation compares the object with itself: no refusal",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"state_transaction\", \"spec\": {\"mutate\": \"inplace\", \"value\": {\"work_items\": {\"w\": {\"technical_review_block_pins\": []}}}}}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

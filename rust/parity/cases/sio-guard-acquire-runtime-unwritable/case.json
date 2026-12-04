@@ -1,0 +1,27 @@
+{
+  "id": "sio-guard-acquire-runtime-unwritable",
+  "kind": "cli",
+  "description": "the runtime directory is read-only: the lock file cannot be created",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"acquire\", \"holder_owner_token\": \"own1\", \"step\": \"step-5-declaration-pin\", \"now\": \"t1\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:error"
+    }
+  ],
+  "chmod": {
+    ".ai-review/runtime": "0o500"
+  }
+}

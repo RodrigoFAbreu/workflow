@@ -1,0 +1,19 @@
+{
+  "id": "sio-rmtree-symlink",
+  "kind": "cli",
+  "description": "a symlink is left alone, its target too",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"symlink\", \"path\": \"s\", \"target\": \"real\"}, {\"do\": \"remove_worktree\", \"scratch\": \"s\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}
