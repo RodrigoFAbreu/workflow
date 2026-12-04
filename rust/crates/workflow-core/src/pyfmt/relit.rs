@@ -118,6 +118,23 @@ pub fn token_search(text: &str, literal: &str) -> bool {
     (0..=text.len()).any(|at| match_at(&text, at, &literal).is_some())
 }
 
+/// `re.compile(rf"(?<![A-Za-z0-9_-]){re.escape(literal)}", re.IGNORECASE).search(text) is not
+/// None`: the same literal token with the id-alphabet boundary before it only (the release
+/// sentence of `validate_checkpoint_start_release_confirmation`).
+pub fn prefix_token_search(text: &str, literal: &str) -> bool {
+    let text: Vec<char> = text.chars().collect();
+    let literal: Vec<char> = literal.chars().collect();
+    (0..=text.len()).any(|at| {
+        let end = at + literal.len();
+        !(at > 0 && in_id_alphabet(text[at - 1]))
+            && end <= text.len()
+            && literal
+                .iter()
+                .zip(&text[at..end])
+                .all(|(p, t)| literal_matches(*p, *t))
+    })
+}
+
 /// `pattern.sub(" ", text, count=count)`; `count == 0` replaces every match.
 pub fn token_sub_space(text: &str, literal: &str, count: usize) -> String {
     let text: Vec<char> = text.chars().collect();
@@ -168,6 +185,15 @@ mod tests {
         // and they are id-alphabet characters on the boundary
         assert!(!token_search("a\u{17f}", "a"));
         assert!(!token_search("a\u{131}", "a"));
+    }
+
+    #[test]
+    fn prefix_only_boundary() {
+        assert!(prefix_token_search("say hello world", "hello"));
+        assert!(prefix_token_search("say HELLOWORLD", "hello"));
+        assert!(!prefix_token_search("sayhello", "hello"));
+        assert!(!prefix_token_search("say-hello", "hello"));
+        assert!(prefix_token_search("", ""));
     }
 
     #[test]
