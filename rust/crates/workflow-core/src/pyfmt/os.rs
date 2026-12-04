@@ -518,6 +518,14 @@ pub fn py_realpath(path: &Path) -> Result<PathBuf, WorkflowError> {
             newpath.push(b'/');
         }
         newpath.extend_from_slice(&name);
+        // `os.lstat` refuses a NUL before any system call, and `realpath` does not
+        // catch it (only `OSError` is ignored in the non-strict mode).
+        if newpath.contains(&0) {
+            return Err(WorkflowError::builtin(
+                "ValueError",
+                "lstat: embedded null character in path",
+            ));
+        }
         let as_path = || PathBuf::from(std::ffi::OsString::from_vec(newpath.clone()));
         let is_link = match fs::symlink_metadata(as_path()) {
             Ok(m) => m.file_type().is_symlink(),
@@ -781,6 +789,30 @@ mod tests {
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
         dir
+    }
+
+    #[test]
+    fn realpath_refuses_an_embedded_nul_like_cpython() {
+        // CPython 3.14: os.path.realpath('/a\x00b') and every other path holding a
+        // NUL in a part it reaches raise ValueError('lstat: embedded null
+        // character in path'), absent prefix or not.
+        for raw in [
+            &b"/a\x00b"[..],
+            b"a\x00b",
+            b"/nonexistent/a\x00b",
+            b"/nonexistent/x/../a\x00",
+            b"a\x00/..",
+            b".\x00",
+            b"/\x00",
+        ] {
+            let path = PathBuf::from(std::ffi::OsString::from_vec(raw.to_vec()));
+            let err = py_realpath(&path).unwrap_err();
+            assert_eq!(
+                err.frame_text(),
+                "ValueError: lstat: embedded null character in path",
+                "{raw:?}"
+            );
+        }
     }
 
     #[test]
