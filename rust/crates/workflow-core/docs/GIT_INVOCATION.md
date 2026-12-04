@@ -1,0 +1,113 @@
+# Git invocation inventory (step 4a)
+
+Reference: Workflow 2.29.17 scripts, `scripts/workflow_state.py` (S) and
+`scripts/workflow_fingerprint.py` (F). Every line below was read from the
+frozen Python; the Rust seam is `workflow_core::git`.
+
+## What the Python does NOT do
+
+There is no isolation layer. None of these appear anywhere in `scripts/`:
+`GIT_CONFIG_NOSYSTEM`, `GIT_CONFIG_GLOBAL`, `LC_ALL`/`LANG`, `core.fsmonitor`,
+`GIT_DIR`/`GIT_*` bulk removal, and no `query_git_not_isolated` (that name is
+not in this repository). The environment is always the inherited
+`os.environ` with at most the small edits below. `core.hooksPath` is passed
+by a few callers as a `-c` argument of their own (S:12677, 12737, 12738,
+12886, 12897), always as part of the caller's argument list, never by the
+hardened helpers; that belongs to step 4b with those callers.
+
+## Argv and environment patterns
+
+| # | Pattern | argv (after the program) | Environment | Output / errors | Where |
+|---|---|---|---|---|---|
+| 1 | `_git_probe(cwd, args)` | `git <args>`, cwd `str(cwd)` | inherited | no check, bytes; only spawn errors raise | S:7979 (used S:7987-8306, 8444) |
+| 2 | `_hardened_run(args, cwd)` | `git --no-replace-objects <args>` | inherited + `GIT_NO_REPLACE_OBJECTS=1` | text mode; `CalledProcessError(rc, args, out, err)`, `args` without `git`/flag | S:11649-11664 (callers S:11722..13509) |
+| 3 | `_hardened_run_bytes` | as 2 | as 2 | bytes, same error | S:11667-11678 (S:13278) |
+| 4 | `_blob_exists_at_commit` | `git --no-replace-objects cat-file -e <c>:<p>` | as 2 | bytes, status only | S:13149-13156 |
+| 5 | state `_run(args, cwd, env=None)` | args as given (`git ...`) | inherited, or the given dict | text mode, `check=True`, `CalledProcessError(rc, args)` with `git` included | S:1702-1704 |
+| 6 | state `_run_bytes` | args as given | inherited | bytes, `check=True` | S:1711-1713 |
+| 7 | fingerprint `_run(args, cwd, input_bytes=None)` | args as given | inherited | no input: text mode `check=True`; with input: bytes in, bytes out, `.decode()` strict | F:730-734 |
+| 8 | literal-pathspec calls | `git --literal-pathspecs <ls-files/ls-tree> ...` | inherited minus `GIT_GLOB_PATHSPECS`, `GIT_NOGLOB_PATHSPECS`, `GIT_ICASE_PATHSPECS` (`literal_pathspec_env`) | bytes or text, `check` varies | F:720-726, 978-980, 986-988, 1627-1629; S:2361, 2677, 2680 |
+| 9 | `_pinned_git_diff` | `git --literal-pathspecs diff --no-ext-diff --no-textconv --no-color --no-renames --binary -U3 --src-prefix=P --dst-prefix=Q <args>` | inherited minus `GIT_DIFF_OPTS` | bytes; rc 0, or rc 1 with output, else `RuntimeError("git diff failed (<rc>): <stderr replaced, stripped>")` | F:3205-3235 |
+| 10 | plain direct calls | `git <args>` with `cwd=repo_root` | inherited | per call: raw `capture_output`, `text=True`, `check=True` | F:748-751, 796-799, 832-835, 845-847, 3473-3841; S:2101, 2321, 2611, 2719, 4351, 4370, 5681, 5695, 6382, 6471, 9650, 9665, 15516, 20355, 21040, 21158 |
+| 11 | `-c core.hooksPath=<dir>` callers | `git -c core.hooksPath=<dir> <args>` (inside 2/3 or 12886 `git -c core.hooksPath=... clone`) | as 2 or inherited | see callers | S:12677, 12737, 12738, 12886, 12897 |
+| 12 | `-c core.quotepath=off` | `git -c core.quotepath=off diff --no-renames --name-only -z <h>` | inherited | text | F:3687 |
+| 13 | driver subprocesses (Python, not git) | `env={"PATH": ...}` only | PATH only | not a git call; no seam | S:12249, 12952, 13326 |
+
+Locale: text-mode decoding assumes UTF-8, which PEP 538/540 give Python in
+the C/POSIX locale and which is the locale of every recorded run; other
+locales are outside the parity domain.
+
+Generated tables: `src/pytables.rs` (printability of every code point for
+`repr(str)`, Unicode 16.0.0 from Python 3.14, and `signal.Signals`) is written
+by `tools/gen_py_tables.py`; `tests/pytables_fresh.rs` reruns it under Python
+3.14 and compares byte for byte.
+
+Notes on Python text mode (`text=True`): output is decoded with the locale
+encoding (UTF-8 here), strictly, stdout then stderr, and `\r\n`/`\r` become
+`\n`, all before the return code is checked, so an undecodable stderr raises
+`UnicodeDecodeError` even on a failing command. `stdin` is inherited unless
+`input=` is given.
+
+## Calls outside the two core modules (deferred, supported by the seam)
+
+These modules are ported later; `git::subprocess_run(&SubprocessCall)` already
+expresses each call (optional cwd, optional `input`, `text`, `check`,
+`timeout`), and `tests/git_python_equivalence.rs` checks the argv, cwd,
+environment and flags of each against the real Python.
+
+| Module | Call | Shape |
+|---|---|---|
+| `workflow_gate_policy.py:432-433` `_git` | `git <args>`, cwd `Path` | bytes, optional `input`, optional `check`, no `OSError` wrapping |
+| `workflow_protocol.py:339` `head_commit` | `git rev-parse --verify --quiet HEAD^{commit}` | text, no check |
+| `workflow_protocol.py:1664` `_worktree_blob` | `git hash-object -- <path>` | text, no check |
+| `workflow_retention.py:159` `_tracked_counts`, `:1091` `_git_tracked` | `git ls-files -z -- .ai-review[/<id>]` | bytes, no check, `OSError` converted to `RetentionError` |
+| `workflow_forge.py:82` `_git` | `git <args>` | text, no check, `OSError` becomes `ForgeUnavailableError` |
+| `workflow_backlog.py:1347` `_default_root` | `git rev-parse --show-toplevel`, no cwd | text, no check, `timeout=30`, `OSError`/`SubprocessError` swallowed |
+| `workflow_backlog.py:931` | `tempfile.mkstemp(dir=path.parent, prefix=".backlog-")` | covered by `TempRoot::make_file` |
+
+`workflow_forge.py:156` and `workflow_backlog.py:1051` run non-git programs and
+are out of scope for the git seam.
+
+## Exceptions and texts (mirrored in `GitError`)
+
+| Python | Class | `str(exc)` |
+|---|---|---|
+| nonzero rc, `check=True` or the hardened helpers | `subprocess.CalledProcessError` | `Command '<repr(list)>' returned non-zero exit status N.` (killed: `Command '<repr(list)>' died with <Signals.SIGKILL: 9>.`) |
+| missing `git` | `FileNotFoundError` | `[Errno 2] No such file or directory: 'git'` |
+| missing cwd, cwd not a directory, cwd without search permission | `FileNotFoundError` / `NotADirectoryError` / `PermissionError` | `[Errno N] <strerror>: PosixPath('<cwd>')` when Python passed a `Path`, `'<cwd>'` when it passed a `str` (`_git_probe`); a chdir failure blames the cwd, an exec failure blames `'git'` |
+| undecodable text-mode output | `UnicodeDecodeError` | `'utf-8' codec can't decode byte 0xff in position 2: invalid start byte` (and the `bytes ... position A-B` / `unexpected end of data` forms) |
+| `_pinned_git_diff` failure | `RuntimeError` | `git diff failed (<rc>): <stderr>` |
+| `timeout=` elapsed | `subprocess.TimeoutExpired` | `Command '<repr(list)>' timed out after N seconds` (`N` is `str(timeout)`: `30`, `0.5`, `30.0`) |
+
+`CalledProcessError.stdout`/`.stderr` keep Python's representation:
+decoded, newline-translated `str` for `text=True` calls, `bytes` otherwise
+(`Captured`). `Captured::strip_for_fstring` renders `(exc.stderr or "").strip()`
+as an f-string prints it (`_refusal_detail`, workflow_protocol.py:433): text
+stripped, bytes as `b'...'`. Signal names come from `signal.Signals`
+(all members, generated).
+
+Workflow-level exceptions built on top (`AmbiguousBaseError`,
+`LifecycleStateUnreadableError`, `CheckpointOwnershipStateMismatchError`, ...)
+are step 4b.
+
+## Deterministic seams and the Python they replace
+
+| Seam | Replaces |
+|---|---|
+| `Clock` / `utc_now_stamp` | S:20501 `_utc_now_stamp()`, `strftime("%Y-%m-%dT%H:%M:%SZ")`, truncated to seconds |
+| `IdSource` | F:2800, F:3352 `uuid.uuid4().hex` (32 lowercase hex, version and variant bits as `uuid4`) |
+| `TempRoot::make_dir` / `gettempdir` | `tempfile.mkdtemp(prefix=)`: S:12229, 12879, 12882, 12932, 13322, 13360, 13388 |
+| `TempRoot::make_file` | `tempfile.mkstemp(dir=, prefix=, suffix=)`: S:1972, 3316, 3665, 3953, 4200, 4425, 5508, 6179, 8248, 9860, 10020, 18458; F:2395; workflow_backlog.py:931 |
+| `TempRoot` (TemporaryDirectory) | F:2871, 3613, 4825 (callers create a dir and remove it themselves) |
+
+`TempRoot::make_file` opens `O_RDWR|O_CREAT|O_EXCL|O_NOFOLLOW` mode 0600; paths are `os.path.abspath`-normalised; the system root follows `tempfile.gettempdir()`'s candidate search (`TMPDIR`, `TEMP`, `TMP`, `/tmp`, `/var/tmp`, `/usr/tmp`, cwd; each probed by creating a file) without Python's process-wide cache.
+
+Process ids in temporary manifest names (D-005 `pid`) are not part of 4a.
+
+## Verification
+
+`tests/git_python_equivalence.rs` imports the real Python modules with
+`subprocess.run` recorded and compares argv, cwd kind, environment edits and
+stdin per pattern, and compares exception class and text for real git
+failures, a missing cwd, undecodable output and a sample of UTF-8 decode
+errors. `tests/git_system.rs` runs `SystemGit` in scratch repositories.

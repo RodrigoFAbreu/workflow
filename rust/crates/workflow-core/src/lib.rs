@@ -1,6 +1,13 @@
 //! Shared code of the Rust port of the Workflow tooling.
 
+pub mod clock;
+pub(crate) mod entropy;
+pub mod git;
+pub mod ids;
 pub mod json;
+pub mod pyfmt;
+pub mod pytables;
+pub mod temp;
 
 /// The line every binary prints for `--version`: `<crate name> <version>`.
 pub fn version_line(name: &str, version: &str) -> String {
