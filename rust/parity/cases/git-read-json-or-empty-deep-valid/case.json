@@ -1,7 +1,7 @@
 {
   "id": "git-read-json-or-empty-deep-valid",
   "kind": "function",
-  "description": "a valid document nested 200 deep: Python returns it, Rust refuses past 127 (D-007, DIV-NESTING)",
+  "description": "a valid document nested 200 deep: Python returns it, Rust reads it exactly (D-011) but the compact frame writer refuses past 127 (D-008, DIV-NESTING)",
   "function": {
     "python": "workflow_state._read_json_at_commit_or_empty",
     "rust_op": "git.read_json_at_commit_or_empty",

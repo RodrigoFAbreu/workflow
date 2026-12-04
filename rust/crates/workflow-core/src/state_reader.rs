@@ -21,13 +21,14 @@
 //! | a path spelled `state.json/`, `./state.json`, `///x` | opened as pathlib normalises it | same | identical |
 //! | a directory | `IsADirectoryError: [Errno 21] Is a directory: 'p'` | same text | identical |
 //! | integer over 4300 digits | `ValueError` (raw) | `ValueError`, same text | identical |
-//! | any other corrupt content | `CorruptJsonError`, the `json` decoder's text | `CorruptJsonError`, serde_json's text | divergence `DIV-CORRUPT-STATE` (D-007) |
-//! | not UTF-8 | raw `UnicodeDecodeError` | `UnicodeDecodeError`, own text | divergence `DIV-STATE-NOT-UTF8` (D-007) |
-//! | a float, a lone surrogate escape, nesting over 127 | read successfully | refused as `CorruptJsonError` | divergences `DIV-FLOAT`, `DIV-LONE-SURROGATE`, `DIV-NESTING` |
+//! | any other corrupt content | `CorruptJsonError`, the `json` decoder's text | same text (`pyjson`, D-011) | identical |
+//! | not UTF-8 | raw `UnicodeDecodeError`, the codec's text | same text (`pyfmt`'s strict decoder) | identical |
+//! | a float or `NaN`, a lone surrogate escape, nesting over `MAX_READ_DEPTH` | read successfully | refused as `CorruptJsonError` | divergences `DIV-FLOAT`, `DIV-LONE-SURROGATE`, `DIV-NESTING` |
 //!
-//! The divergent inputs only arise from a hand edit (or, for the last row, are
-//! outside the parity domain, D-006/D-007/D-008), so they are not reachable
-//! through Workflow commands.
+//! `read_text()` decodes strictly and translates `\r\n` and a lone `\r` to `\n`
+//! before the decoder sees the text, so the positions it reports count the
+//! translated text. The divergent inputs are outside the parity domain
+//! (D-006, D-007, D-008, D-011).
 
 use std::io::{ErrorKind, Read};
 use std::os::unix::ffi::{OsStrExt, OsStringExt};
@@ -36,7 +37,7 @@ use std::path::{Path, PathBuf};
 use serde_json::Value;
 
 use crate::errors::WorkflowError;
-use crate::json::{parse_state, JsonError};
+use crate::pyjson::{read, Failure};
 
 /// One character of a Python `str` built from OS bytes with `surrogateescape`:
 /// a real character, or the lone surrogate U+DC80..U+DCFF that stands for a
@@ -171,40 +172,6 @@ fn io_error(err: &std::io::Error, filename: Option<String>) -> WorkflowError {
     }
 }
 
-/// Python's `Path.read_text()` newline handling: `\r\n` and `\r` become `\n`.
-fn universal_newlines(text: &str) -> String {
-    text.replace("\r\n", "\n").replace('\r', "\n")
-}
-
-/// `json.decoder`'s position suffix: `line L column C (char K)`.
-fn position(text: &str, pos: usize) -> String {
-    let chars: Vec<char> = text.chars().collect();
-    let upto = &chars[..pos.min(chars.len())];
-    let lineno = upto.iter().filter(|c| **c == '\n').count() + 1;
-    let colno = match upto.iter().rposition(|c| *c == '\n') {
-        Some(i) => pos - i,
-        None => pos + 1,
-    };
-    format!("line {lineno} column {colno} (char {pos})")
-}
-
-/// The `JSONDecodeError` text of the inputs the Workflow's own tooling could
-/// leave behind (an empty or whitespace-only file) and of a leading BOM; `None`
-/// for every other corrupt input (divergence `DIV-CORRUPT-STATE`).
-fn python_decoder_message(text: &str) -> Option<String> {
-    if text.starts_with('\u{feff}') {
-        return Some(format!(
-            "Unexpected UTF-8 BOM (decode using utf-8-sig): {}",
-            position(text, 0)
-        ));
-    }
-    if text.chars().all(|c| matches!(c, ' ' | '\t' | '\n' | '\r')) {
-        let end = text.chars().count();
-        return Some(format!("Expecting value: {}", position(text, end)));
-    }
-    None
-}
-
 /// `_load_json(path)`: `Ok(None)` for an absent file or JSON `null`.
 pub fn load_json(path: &Path) -> Result<Option<Value>, WorkflowError> {
     // pathlib opens the normalised path (`state.json/` reads the file, an empty path is `.`).
@@ -221,34 +188,26 @@ pub fn load_json(path: &Path) -> Result<Option<Value>, WorkflowError> {
         let filename = (e.kind() == ErrorKind::IsADirectory).then(|| py_repr_path(path));
         return Err(io_error(&e, filename));
     }
-    let text = match String::from_utf8(bytes) {
-        Ok(t) => universal_newlines(&t),
-        Err(e) => {
-            // DIV-STATE-NOT-UTF8: Python's text is "'utf-8' codec can't decode byte ..." (its own decoder wording).
-            return Err(WorkflowError::builtin(
-                "UnicodeDecodeError",
-                format!("state file is not valid UTF-8: {}", e.utf8_error()),
-            ));
-        }
-    };
+    // `read_text()`: strict UTF-8, then universal newlines.
+    let text = crate::pyfmt::decode_text_mode(&bytes)
+        .map_err(|e| WorkflowError::builtin("UnicodeDecodeError", e.to_string()))?;
     let corrupt = |detail: String| {
         WorkflowError::new(
             "CorruptJsonError",
             format!("{}: {detail}", py_path_str(path)),
         )
     };
-    if let Some(detail) = python_decoder_message(&text) {
-        return Err(corrupt(detail));
-    }
-    match parse_state(text.as_bytes()) {
+    match read(&text, true) {
         Ok(Value::Null) => Ok(None),
         Ok(v) => Ok(Some(v)),
+        Err(Failure::Decode(m)) => Err(corrupt(m)),
         // Python's own text: `int()` over the digit limit escapes `json.loads` as a raw ValueError.
-        Err(e @ JsonError::IntegerTooLarge(_)) => {
-            Err(WorkflowError::builtin("ValueError", e.to_string()))
-        }
-        // DIV-CORRUPT-STATE (and DIV-FLOAT, DIV-LONE-SURROGATE, DIV-NESTING): serde_json's wording.
-        Err(e) => Err(corrupt(e.to_string())),
+        Err(Failure::TooManyDigits(n)) => Err(WorkflowError::builtin(
+            "ValueError",
+            crate::json::JsonError::IntegerTooLarge(n).to_string(),
+        )),
+        // DIV-FLOAT, DIV-LONE-SURROGATE, DIV-NESTING: Python reads these, the state reader refuses them.
+        Err(Failure::Refused(e)) => Err(corrupt(e.to_string())),
     }
 }
 
@@ -315,21 +274,20 @@ mod tests {
             ("\n\n  ", "line 3 column 3 (char 4)"),
             ("\t", "line 1 column 2 (char 1)"),
             ("\n\t", "line 2 column 2 (char 2)"),
+            (" \r\n\t", "line 2 column 2 (char 3)"),
         ];
+        let dir = scratch("ws");
+        let f = dir.join("state.json");
         for (text, want) in cases {
-            assert_eq!(
-                python_decoder_message(text).unwrap(),
-                format!("Expecting value: {want}"),
-                "{text:?}"
+            std::fs::write(&f, text).unwrap();
+            let e = load_json(&f).unwrap_err();
+            assert!(
+                e.message()
+                    .ends_with(&format!("state.json: Expecting value: {want}")),
+                "{text:?}: {e}"
             );
         }
-        assert_eq!(universal_newlines("\r\n"), "\n");
-        assert_eq!(universal_newlines(" \r\n\t"), " \n\t");
-        assert_eq!(
-            python_decoder_message(" \n\t").unwrap(),
-            "Expecting value: line 2 column 2 (char 3)"
-        );
-        assert!(python_decoder_message("{").is_none());
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     fn scratch(tag: &str) -> std::path::PathBuf {

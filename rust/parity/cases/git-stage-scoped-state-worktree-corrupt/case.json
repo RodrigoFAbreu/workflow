@@ -1,7 +1,7 @@
 {
   "id": "git-stage-scoped-state-worktree-corrupt",
   "kind": "cli",
-  "description": "CorruptJsonError with the decoder's text TEMPORARY divergence: retire when state_reader uses pyjson (consolidation after #244).",
+  "description": "CorruptJsonError with the decoder's text (exact parity since the D-011 consolidation).",
   "argv": {
     "python": [
       "sh",
@@ -34,6 +34,5 @@
     "unstaged": {
       "docs/ai-workflow/WORKFLOW_STATE.json": "{not json"
     }
-  },
-  "defect": "DIV-CORRUPT-STATE"
+  }
 }
