@@ -373,7 +373,7 @@ pub fn dispatch(
                 t::verify_dirty_resume_safety(
                     &git,
                     root(0)?,
-                    a.string(1, "work_item_id")?,
+                    a.raw(1, "work_item_id")?,
                     Path::new(path),
                 ),
                 null,
@@ -477,6 +477,7 @@ pub fn dispatch(
             )
         }
         "any_protected_path_changed_since" => {
+            let repo = root(0)?;
             let (pp, ppre, ep, epre) = (
                 mapping_keys(&a, 3, "protected_paths")?,
                 mapping_keys(&a, 4, "protected_prefixes")?,
@@ -490,13 +491,9 @@ pub fn dispatch(
                 excluded_prefixes: &epre,
             };
             frame(
-                t::any_protected_path_changed_since(
-                    &git,
-                    root(0)?,
-                    a.string(1, "base")?,
-                    a.string(2, "head")?,
-                    &classes,
-                ),
+                fspath_pair(a.raw(1, "base")?, a.raw(2, "head")?).and_then(|(base, head)| {
+                    t::any_protected_path_changed_since(&git, repo, base, head, &classes)
+                }),
                 bool_frame,
             )
         }
@@ -537,15 +534,15 @@ pub fn dispatch(
             ),
             null,
         ),
-        "generation_record_interval_first_parent_members" => frame(
-            t::generation_record_interval_first_parent_members(
-                &git,
-                root(0)?,
-                a.string(1, "older")?,
-                a.string(2, "newer")?,
-            ),
-            |v| Frame::Json(strings_value(v)),
-        ),
+        "generation_record_interval_first_parent_members" => {
+            let repo = root(0)?;
+            frame(
+                fspath_pair(a.raw(1, "older")?, a.raw(2, "newer")?).and_then(|(older, newer)| {
+                    t::generation_record_interval_first_parent_members(&git, repo, older, newer)
+                }),
+                |v| Frame::Json(strings_value(v)),
+            )
+        }
         "head_sha_or_none" => {
             let repo = match a.raw(0, "repo_root")? {
                 Value::Null => None,
@@ -583,7 +580,18 @@ pub fn dispatch(
         }
         "probe_worktrees" => {
             run_setup(&git, &a, root_str(0)?)?;
-            frame(t::probe_worktrees(&git, root(0)?), value_frame)
+            let versions_only = a.opt(KW, "versions_only").and_then(Value::as_bool) == Some(true);
+            frame(t::probe_worktrees(&git, root(0)?), |probe| {
+                if !versions_only {
+                    return Frame::Json(probe);
+                }
+                let rows = probe["worktrees"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .map(|w| Value::Array(vec![w["version"].clone(), w["lagging"].clone()]));
+                Frame::Json(Value::Array(rows.collect()))
+            })
         }
         "working_tree_release_is_current" => frame(
             t::working_tree_release_is_current(a.raw(0, "worktree_root")?),
@@ -596,7 +604,7 @@ pub fn dispatch(
                 t::ownership_escape_hint(
                     &git,
                     root(0)?,
-                    a.string(1, "work_item_id")?,
+                    a.raw(1, "work_item_id")?,
                     optional_claim(&claim),
                 ),
                 Frame::Str,
@@ -610,7 +618,7 @@ pub fn dispatch(
                 &git,
                 root(0)?,
                 &mut exc,
-                a.string(2, "work_item_id")?,
+                a.raw(2, "work_item_id")?,
                 optional_claim(&claim),
             );
             let attached = match exc.attr("ownership_evidence") {
@@ -697,6 +705,11 @@ pub fn dispatch(
         _ => return crate::state_io_ops::dispatch(op, args, kwargs),
     };
     Ok(Some(f))
+}
+
+/// Both git revisions as `os.fsencode` takes them (the first non-str raises, as in `subprocess`).
+fn fspath_pair<'a>(first: &'a Value, second: &'a Value) -> Result<(&'a str, &'a str), Error> {
+    Ok((t::fspath_arg(first)?, t::fspath_arg(second)?))
 }
 
 /// A path-builder op: the work item id's `.encode()` first, then the builder.

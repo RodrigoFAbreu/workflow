@@ -44,7 +44,7 @@ use crate::git_state::{
 use crate::git_transitions as t;
 use crate::ids::IdSource;
 use crate::pyconst::Lit;
-use crate::pyfmt::ops::{py_get, py_iter, py_lt, py_sorted, py_subscript};
+use crate::pyfmt::ops::{py_get, py_iter, py_key, py_lt, py_sorted, py_subscript, Hashing};
 use crate::pyfmt::os::{
     path_text, py_is_dir, py_is_file, py_is_symlink, py_join, py_realpath, read_bytes,
     unlink_missing_ok,
@@ -80,6 +80,22 @@ pub fn encode_arg(value: &Value) -> R<&str> {
         other => Err(Error::builtin(
             "AttributeError",
             format!("'{}' object has no attribute 'encode'", py_type_name(other)),
+        )),
+    }
+}
+
+/// An argument of a git argv that Python only tests for truthiness before it reaches
+/// `subprocess`: any value but a str is the `TypeError` of `os.fsencode` (hand-edited
+/// `reviewed_implementation_head`, `reviewed_content_commit`).
+pub fn fspath_arg(value: &Value) -> R<&str> {
+    match value {
+        Value::String(s) => Ok(s),
+        other => Err(Error::builtin(
+            "TypeError",
+            format!(
+                "expected str, bytes or os.PathLike object, not {}",
+                py_type_name(other)
+            ),
         )),
     }
 }
@@ -203,7 +219,7 @@ pub fn any_protected_path_changed_since(
 pub fn verify_dirty_resume_safety(
     git: &dyn GitRunner,
     repo_root: &Path,
-    work_item_id: &str,
+    work_item_id: &Value,
     path: &Path,
 ) -> R<()> {
     let full_path = py_join(repo_root, path);
@@ -214,7 +230,7 @@ pub fn verify_dirty_resume_safety(
                 "{} not found -- cannot resume {}'s IN_PROGRESS checkpoint from a worktree \
                  with no local identity record",
                 path_text(path),
-                py_repr_str(work_item_id)
+                py_repr_value(work_item_id)
             ),
         ));
     };
@@ -237,12 +253,17 @@ pub fn verify_dirty_resume_safety(
                 "{} records a different worktree's identity than this one -- resume {}'s \
                  IN_PROGRESS checkpoint from the worktree that started it",
                 path_text(path),
-                py_repr_str(work_item_id)
+                py_repr_value(work_item_id)
             ),
         ));
     }
+    // `work_item_id not in <dict>`: a list or dict id is unhashable, any other non-str is absent.
+    py_key(work_item_id, Hashing::DictKey)?;
     let expected = py_get(&data, "expected_dirty_paths_by_work_item")?;
-    let listed = matches!(expected, Some(Value::Object(m)) if m.contains_key(work_item_id));
+    let listed = matches!(
+        (expected, work_item_id),
+        (Some(Value::Object(m)), Value::String(id)) if m.contains_key(id)
+    );
     if !listed {
         return Err(Error::workflow(
             "WorktreeIdentityMissingError",
@@ -250,7 +271,7 @@ pub fn verify_dirty_resume_safety(
                 "{} has no expected_dirty_paths_by_work_item entry for {} -- this worktree \
                  never started (or lost the record for) this work item's IN_PROGRESS checkpoint",
                 path_text(path),
-                py_repr_str(work_item_id)
+                py_repr_value(work_item_id)
             ),
         ));
     }
@@ -812,10 +833,10 @@ pub fn witness_sha256(git: &dyn GitRunner, repo_root: &Path, work_item_id: &str)
 pub fn ownership_escape_hint(
     git: &dyn GitRunner,
     repo_root: &Path,
-    work_item_id: &str,
+    work_item_id: &Value,
     claim: Option<&Value>,
 ) -> R<String> {
-    let wid = py_repr_str(work_item_id);
+    let wid = py_repr_value(work_item_id);
     let Some(claim) = claim else {
         return Ok(format!(
             "no claim exists for {wid} -- the escape for a locally IN_PROGRESS checkpoint \
@@ -851,7 +872,7 @@ pub fn attach_ownership_evidence(
     git: &dyn GitRunner,
     repo_root: &Path,
     exc: &mut WorkflowError,
-    work_item_id: &str,
+    work_item_id: &Value,
     claim: Option<&Value>,
 ) -> R<()> {
     if matches!(exc.attr("ownership_evidence"), Some(Attr::Json(v)) if !v.is_null()) {

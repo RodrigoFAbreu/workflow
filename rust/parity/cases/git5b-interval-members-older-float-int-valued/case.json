@@ -1,0 +1,45 @@
+{
+  "id": "git5b-interval-members-older-float-int-valued",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_generation_record_interval_first_parent_members",
+    "rust_op": "git.generation_record_interval_first_parent_members",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    7,
+    "{{sha:c2}}"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "files": {
+          "f0": "x"
+        },
+        "message": "c0\n",
+        "id": "c0"
+      },
+      {
+        "files": {
+          "f1": "x"
+        },
+        "message": "c1\n",
+        "id": "c1"
+      },
+      {
+        "files": {
+          "f2": "x"
+        },
+        "message": "c2\n",
+        "id": "c2"
+      }
+    ]
+  }
+}

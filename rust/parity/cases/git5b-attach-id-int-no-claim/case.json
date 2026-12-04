@@ -1,0 +1,35 @@
+{
+  "id": "git5b-attach-id-int-no-claim",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_attach_ownership_evidence",
+    "rust_op": "git.attach_ownership_evidence",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "class": "DirtyIndexBeforeStagingError",
+      "message": "d"
+    },
+    5,
+    null
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

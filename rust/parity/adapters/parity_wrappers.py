@@ -741,9 +741,14 @@ def g5b_amendment_witness_path(repo_root, work_item_id, setup=None):
     return str(ws.amendment_witness_path(Path(repo_root), work_item_id))
 
 
-def g5b_probe_worktrees(repo_root, setup=None):
+def g5b_probe_worktrees(repo_root, setup=None, versions_only=False):
+    """`versions_only` answers `[version, lagging]` per worktree, so a case pinning a reader
+    divergence prints no run-specific path."""
     _setup(repo_root, setup)
-    return ws._probe_worktrees(Path(repo_root))
+    probe = ws._probe_worktrees(Path(repo_root))
+    if versions_only:
+        return [[w["version"], w["lagging"]] for w in probe["worktrees"]]
+    return probe
 
 
 def g5b_working_tree_release_is_current(worktree_root):

@@ -1,0 +1,34 @@
+{
+  "id": "git5b-probe-worktrees-record-float-pinned",
+  "kind": "function",
+  "description": "a float version in the committed record",
+  "function": {
+    "python": "parity_wrappers.g5b_probe_worktrees",
+    "rust_op": "git.probe_worktrees",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1",
+          ".workflow-manager/installation.json": "{\"workflow_version\": 2.6}"
+        },
+        "message": "c0\n"
+      }
+    ]
+  },
+  "defect": "DIV-FLOAT",
+  "kwargs": {
+    "versions_only": true
+  }
+}
