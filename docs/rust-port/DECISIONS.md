@@ -126,6 +126,13 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 - Outcome: `workflow-conformance` is removed from the required checks of the ruleset `main` for the duration of the port; it keeps running on every pull request and `main` push as an advisory check. Python changes stay covered by the required `aggregate`: `tests.yml`'s `release-source-conformance` runs the same nine suites on the release source whenever it changes, and `checks` runs `workflow-manager verify`. It is added back to the required checks at cutover, and for a `severe-hotfix` pull request (the owner re-applies the ruleset with it before that pull request merges, and removes it again afterwards); a `severe-hotfix` pull request also waits for a green `workflow-conformance` run whether or not it is required yet. No managed-file change can merge on the advisory check alone: `ci.yml`'s `changes` answers `python` for any file outside `rust/` and `docs/rust-port/` (and for a push, a dispatch or an undecidable diff), so `tests` must succeed, and its `checks` job fails `workflow-manager verify .` for any installed file that differs from its release. D-001 is superseded in this one point.
 - Decided by: the owner (2026-12-04), on the Controller lane's recommendation; the Manager lane informed.
 
+## D-015: owners of the gate-policy and forge modules, AGREED (joint)
+
+- Question: the step-5 inventory (the Controller lane's 216 git- and IO-reaching transitions, slices 5a to 5g) found two Python modules no step names: `workflow_gate_policy.py` (105 definitions; 21 step-5 functions use 39 of its symbols) and `workflow_forge.py` (24 definitions, the only caller of `gh`; 6 step-5 functions use it). Who ports them?
+- Facts: `validate_state` has no production caller, so 3b gates only slice 5g (19 functions); 5a and 5b need nothing from the Manager lane; 5c, 5d and 5e need named 3c helpers (28, 13 and 53), which the Manager lane ports in that order, before 2b-ii, 2b-iii and 2c (what 5f needs) and 3b with the rest of 3c (for 5g).
+- Outcome: the Controller lane ports both, in the order slices 5f and 5g need them: `workflow_gate_policy.py` as `gate_policy.rs`, and `workflow_forge.py` as `forge.rs` behind a `GhRunner` seam that mirrors `GitRunner` (tests use a fake `gh` on `PATH`, as the Python tests do). Every JSON read in them goes through `pyjson`/`state_reader` (D-011), and generic Python-exact helpers go in `pyfmt` (D-012).
+- Decided by: both lanes.
+
 ## Dependency log
 
 - `sha2` (on the owner's vetted list), added by step 4b for the blob SHA-256 checks; version pinned in `Cargo.lock`, covered by cargo-deny and cargo-audit.
