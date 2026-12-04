@@ -333,15 +333,16 @@ mod tests {
 
     #[test]
     fn abspath_normalises_like_posixpath() {
-        assert_eq!(
-            py_abspath(Path::new("/a/./b//c/../d")).unwrap(),
-            Path::new("/a/b/d")
-        );
-        assert_eq!(py_abspath(Path::new("//a")).unwrap(), Path::new("//a"));
-        assert_eq!(py_abspath(Path::new("///a")).unwrap(), Path::new("/a"));
-        assert_eq!(py_abspath(Path::new("/..")).unwrap(), Path::new("/"));
+        let text = |p: &str| py_abspath(Path::new(p)).unwrap().as_os_str().to_owned();
+        assert_eq!(text("/a/./b//c/../d"), std::ffi::OsStr::new("/a/b/d"));
+        assert_eq!(text("//a"), std::ffi::OsStr::new("//a"));
+        assert_eq!(text("///a"), std::ffi::OsStr::new("/a"));
+        assert_eq!(text("/.."), std::ffi::OsStr::new("/"));
         let rel = py_abspath(Path::new("x/../y")).unwrap();
-        assert_eq!(rel, std::env::current_dir().unwrap().join("y"));
+        assert_eq!(
+            rel.as_os_str(),
+            std::env::current_dir().unwrap().join("y").as_os_str()
+        );
     }
 
     #[test]

@@ -132,7 +132,7 @@ pub fn read_committed_bytes(
     )?)
 }
 
-fn sha256_hex(bytes: &[u8]) -> String {
+pub(crate) fn sha256_hex(bytes: &[u8]) -> String {
     let digest = Sha256::digest(bytes);
     digest.iter().map(|b| format!("{b:02x}")).collect()
 }
@@ -186,7 +186,7 @@ pub fn blob_mode_and_sha_at_commit(
 }
 
 /// `a, b, c = parts`: the `ValueError` texts CPython 3.14 gives.
-fn unpack3(parts: &[&str]) -> Result<(), Error> {
+pub(crate) fn unpack3(parts: &[&str]) -> Result<(), Error> {
     match parts.len().cmp(&3) {
         std::cmp::Ordering::Less => Err(Error::builtin(
             "ValueError",
@@ -535,7 +535,7 @@ pub fn identity_query_at_commit(
 
 /// `.get(key)` on a value that Python treats as a dict, with the
 /// `AttributeError` a non-dict raises.
-fn attr_get<'a>(v: &'a Value, key: &str) -> Result<Option<&'a Value>, Error> {
+pub(crate) fn attr_get<'a>(v: &'a Value, key: &str) -> Result<Option<&'a Value>, Error> {
     match v {
         Value::Object(m) => Ok(m.get(key)),
         other => Err(Error::builtin(
@@ -806,7 +806,7 @@ pub fn hash_object(git: &dyn GitRunner, repo_root: &Path, data: &[u8]) -> Result
 
 /// `set(value)` of a decoded JSON value, as comparable keys: a dict's keys, a
 /// list's hashable elements (`True` is `1`), a str's characters; anything else raises.
-fn py_set_keys(v: &Value) -> Result<Vec<String>, Error> {
+pub(crate) fn py_set_keys(v: &Value) -> Result<Vec<String>, Error> {
     let mut out: Vec<String> = Vec::new();
     let mut add = |k: String| {
         if !out.contains(&k) {

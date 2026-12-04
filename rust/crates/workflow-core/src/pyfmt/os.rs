@@ -283,6 +283,90 @@ pub fn py_join(base: &Path, rel: &Path) -> PathBuf {
     py_normalize(Path::new(&std::ffi::OsString::from_vec(joined)))
 }
 
+/// `os.path.realpath(path)` (non-strict; also `Path.resolve()`), CPython 3.14's
+/// algorithm over bytes: the path is made absolute with the working directory, `.`
+/// and empty parts vanish, `..` removes the last resolved part, symbolic links are
+/// followed with a `seen` table (a loop leaves the link unresolved), and a part
+/// that cannot be read is kept as is. Only a missing working directory fails.
+pub fn py_realpath(path: &[u8]) -> io::Result<Vec<u8>> {
+    enum Item {
+        Part(Vec<u8>),
+        Resolved(Vec<u8>),
+    }
+    let mut rest: Vec<Item> = path
+        .split(|b| *b == b'/')
+        .rev()
+        .map(|p| Item::Part(p.to_vec()))
+        .collect();
+    let mut part_count = rest.len();
+    let mut cur: Vec<u8> = if path.first() == Some(&b'/') {
+        b"/".to_vec()
+    } else {
+        std::env::current_dir()?.as_os_str().as_bytes().to_vec()
+    };
+    let mut seen: std::collections::HashMap<Vec<u8>, Option<Vec<u8>>> = Default::default();
+    while part_count > 0 {
+        let Some(item) = rest.pop() else { break };
+        let name = match item {
+            Item::Resolved(link) => {
+                seen.insert(link, Some(cur.clone()));
+                continue;
+            }
+            Item::Part(name) => name,
+        };
+        part_count -= 1;
+        if name.is_empty() || name == b"." {
+            continue;
+        }
+        if name == b".." {
+            let cut = cur.iter().rposition(|b| *b == b'/').unwrap_or(0);
+            cur.truncate(cut);
+            if cur.is_empty() {
+                cur.push(b'/');
+            }
+            continue;
+        }
+        let mut newpath = cur.clone();
+        if cur != b"/" {
+            newpath.push(b'/');
+        }
+        newpath.extend_from_slice(&name);
+        let os_new = Path::new(std::ffi::OsStr::from_bytes(&newpath));
+        let is_link = match fs::symlink_metadata(os_new) {
+            Ok(m) => m.file_type().is_symlink(),
+            Err(_) => {
+                cur = newpath;
+                continue;
+            }
+        };
+        if !is_link {
+            cur = newpath;
+            continue;
+        }
+        if let Some(known) = seen.get(&newpath) {
+            match known {
+                Some(done) => cur = done.clone(),
+                None => cur = newpath,
+            }
+            continue;
+        }
+        let Ok(target) = fs::read_link(os_new) else {
+            cur = newpath;
+            continue;
+        };
+        let target = target.as_os_str().as_bytes().to_vec();
+        if target.first() == Some(&b'/') {
+            cur = b"/".to_vec();
+        }
+        seen.insert(newpath.clone(), None);
+        rest.push(Item::Resolved(newpath));
+        let parts: Vec<&[u8]> = target.split(|b| *b == b'/').collect();
+        part_count += parts.len();
+        rest.extend(parts.into_iter().rev().map(|p| Item::Part(p.to_vec())));
+    }
+    Ok(cur)
+}
+
 /// `Path.parent` of a normalised path: `.` for a bare name, the root for the root.
 pub fn py_parent(path: &Path) -> PathBuf {
     let b = normalized_bytes(path);
