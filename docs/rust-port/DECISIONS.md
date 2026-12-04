@@ -54,4 +54,11 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 - Question: Python's `json.loads` accepts a lone-surrogate escape such as `"\ud800"` in `WORKFLOW_STATE.json` and fails only when it writes the state again, while serde_json refuses it at parse time; a read-only command over such a file therefore succeeds in Python and fails in Rust.
 - Facts: the Controller lane's scan found no lone-surrogate escape in the full history of `docs/ai-workflow/WORKFLOW_STATE.json` in the workflow (68 commits), workflow-manager (181) and workflow-controller (349) repositories; the matches in the Controller corpus are literal text in worker and review logs, not state data.
 - Outcome: no tolerant parser. The Rust state reader refuses such a file with a named, documented error at read time. The Python behaviour is entered in the defect register (a state that can be read but never written again is itself a defect), and one parity case pins the divergence by its register id, so it is matched explicitly and never silently. Reason: the input has never occurred, a tolerant path would need a custom JSON parser outside the agreed dependency set, and a state holding a lone surrogate can never be written again by either implementation.
-- Decided by: the Manager lane (area owner); the Controller lane may challenge.
+- Why this holds under the owner's bug-for-bug rule (accepted by the Controller lane): parity covers the inputs the Workflow can produce and everything in the recorded histories and corpora (D-007). Python can never write a state holding a lone surrogate (it fails at encode), and none appears in any history, so such a state exists only through a hand edit and lies outside the parity domain.
+- Decided by: the Manager lane (area owner); accepted by the Controller lane. The register entry and its parity case are added by the Manager lane after the parity harness lands.
+
+## D-007: the parity domain, AGREED (round 2, joint)
+
+- Question: which inputs Rust must reproduce bug for bug before cutover, and when a divergence is allowed.
+- Outcome: parity is required for every input reachable through Workflow commands or present in a recorded history or corpus. An input outside that domain may diverge only with a named Rust refusal, a defect-register entry and a parity case that pins the divergence by its register id. Every such case is listed for the owner at cutover.
+- Decided by: both lanes (proposal: Controller lane; the Controller lane informs the owner, since it touches the owner's rule).
