@@ -12,6 +12,7 @@ See README.md for the case format and the hermetic environment.
 """
 import argparse
 import base64
+import atexit
 import difflib
 import hashlib
 import json
@@ -20,6 +21,7 @@ import re
 import shutil
 import subprocess
 import sys
+import sysconfig
 import tempfile
 import tomllib
 from pathlib import Path
@@ -496,6 +498,27 @@ def snapshot(root):
     return snap, snap_dirs
 
 
+_RUN_ROOT = None
+
+
+def run_root():
+    """This process's private temp root (one mkdtemp per harness run).
+
+    Every side directory is nested under it, and teardown removes only this
+    root: nothing globs or deletes shared /tmp names, so two harness runs (or
+    a run and a self-test) at the same time cannot touch each other's files."""
+    global _RUN_ROOT
+    if _RUN_ROOT is None:
+        _RUN_ROOT = Path(tempfile.mkdtemp(prefix="parity-"))
+        atexit.register(_remove_run_root, _RUN_ROOT)
+    return _RUN_ROOT
+
+
+def _remove_run_root(root):
+    restore_permissions(root)
+    shutil.rmtree(root, ignore_errors=True)
+
+
 def run_side(case, side):
     """Run one side in a fresh hermetic dir. Returns a result dict, or None when
     the side is not available."""
@@ -503,7 +526,7 @@ def run_side(case, side):
     if cmd is None or (side == "rust" and not rust_available(cmd[0])):
         return None
     argv, stdin = cmd
-    tmp = Path(tempfile.mkdtemp(prefix="parity-"))
+    tmp = Path(tempfile.mkdtemp(prefix="side-", dir=run_root()))
     try:
         home, cwd = tmp / "home", tmp / "cwd"
         home.mkdir()
@@ -555,8 +578,28 @@ _PATTERNS = {
     "uuid-hex": r"(?<![0-9a-fA-F])[0-9a-f]{32}(?![0-9a-fA-F])",
     "pid": r"(?<!\d)\d+(?!\d)",
 }
+
+
+def _stdlib_pattern():
+    """py-stdlib-path (D-016): any `.../lib/python3.N` prefix, so a recording
+    made on machine A (/usr/lib/python3.14) matches machine B
+    (/opt/hostedtoolcache/Python/3.14.x/x64/lib/python3.14); the running
+    interpreter's own stdlib dirs are also matched literally."""
+    own = {sysconfig.get_paths().get(k) for k in ("stdlib", "platstdlib")}
+    own |= {os.path.join(sys.base_prefix, "lib", "python%d.%d" % sys.version_info[:2])}
+    lits = sorted((re.escape(d) for d in own if d), key=len, reverse=True)
+    generic = r"(?:/[^/\s\"'\\]+)*?/lib(?:64)?/python3\.\d+t?"
+    return "|".join(lits + [generic])
+
+
+_PATTERNS["py-stdlib-path"] = _stdlib_pattern()
 _PLACEHOLDER = {"utc-now": "<utc-now>", "uuid-hex": "<uuid-hex>", "pid": "<pid>",
-                "tmp-paths": "<ROOT>", "abs-repo-root": "<REPO>"}
+                "tmp-paths": "<ROOT>", "abs-repo-root": "<REPO>",
+                "py-stdlib-path": "<stdlib>", "git-binary-payload": "<zlib-payload>"}
+# line-based only: declared with where stdout:re:... / stderr:re:... / file:F:re:...
+_LINE_ONLY = {"py-stdlib-path", "git-binary-payload"}
+# a `GIT binary patch` payload line: base85 length char A-Za-z, then base85 data
+_B85_LINE = re.compile(r"^[A-Za-z][0-9A-Za-z!#$%&()*+\-;<=>?@^_`{|}~]*$")
 NORMALIZERS = set(_PLACEHOLDER) | {"py-runtime-exception"}
 _WHERE = (re.compile(r"^(?P<t>stdout|stderr)(?::(?P<m>\$.*|re:.*))?$"),
           re.compile(r"^file:(?P<f>.+?):(?P<m>\$.*|re:.*)$"))
@@ -577,6 +620,8 @@ def parse_use(case_id, use):
         if m and m.group("m"):
             d = m.groupdict()
             mode = d["m"]
+            if name in _LINE_ONLY and not mode.startswith("re:"):
+                raise HarnessError("%s: %s needs a re: location, not %r" % (case_id, name, where))
             if mode.startswith("re:"):
                 try:
                     re.compile(mode[3:])
@@ -683,7 +728,33 @@ def _norm_json(name, data, path, ctx):
     return text.encode("utf-8"), sum(e[3] for e in edits)
 
 
+def _norm_binary_payload(data, line_re):
+    """Collapse each base85 payload block of a `GIT binary patch` hunk (the
+    lines after its `literal N`/`delta N` header, up to the blank line) into
+    one `<zlib-payload>` line. The headers carry the uncompressed size, which
+    is stable; the compressed bytes depend on the zlib build, and so does the
+    number of payload lines. line_re must match the payload lines."""
+    out, n, state = [], 0, 0  # state 0: outside, 1: seen "GIT binary patch", 2: in payload
+    for line in data.decode("latin-1").splitlines(True):
+        body = line.rstrip("\n")
+        if body == "GIT binary patch":
+            state = 1
+        elif state >= 1 and re.match(r"(?:literal|delta) \d+$", body):
+            state = 2
+        elif state == 2 and _B85_LINE.match(body) and re.search(line_re, line):
+            if not (out and out[-1] == _PLACEHOLDER["git-binary-payload"] + "\n"):
+                out.append(_PLACEHOLDER["git-binary-payload"] + "\n")
+            n += 1
+            continue
+        elif state == 2:
+            state = 1 if body == "" else 0
+        out.append(line)
+    return "".join(out).encode("latin-1"), n
+
+
 def _norm_lines(name, data, line_re, ctx):
+    if name == "git-binary-payload":
+        return _norm_binary_payload(data, line_re)
     text, n, out = data.decode("latin-1"), 0, []
     for line in text.splitlines(True):
         if re.search(line_re, line):

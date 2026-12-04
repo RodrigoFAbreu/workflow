@@ -69,8 +69,10 @@ repository, the Python Workflow tree), `{PARITY}` (this directory),
 
 ## Hermetic runs
 
-Every run, on either side, gets a fresh temp dir holding an empty `home/` and
-the `cwd/`, and an environment built from scratch (nothing is inherited except
+Every harness process makes one private temp root (`tempfile.mkdtemp(prefix="parity-")`,
+removed at exit; nothing globs or deletes shared `/tmp` names, so concurrent runs
+cannot touch each other). Every run, on either side, gets a fresh `side-*` dir
+under it holding an empty `home/` and the `cwd/`, and an environment built from scratch (nothing is inherited except
 `PATH`): `HOME`, `LANG`/`LC_ALL=C.UTF-8`, `TZ=UTC`, `PYTHONHASHSEED=0`,
 `PYTHONDONTWRITEBYTECODE=1`, `GIT_CONFIG_NOSYSTEM=1`, `GIT_CONFIG_GLOBAL` (an
 empty file), fixed `GIT_AUTHOR_*`/`GIT_COMMITTER_*` name, email and date,
@@ -168,6 +170,8 @@ A closed set of named normalizers; each use in `case.json` is
 | `pid` | a decimal process id |
 | `tmp-paths` | the run's temp root, replaced by `<ROOT>` |
 | `abs-repo-root` | the absolute repository root, replaced by `<REPO>` |
+| `py-stdlib-path` | the stdlib directory prefix, `.../lib/python3.N`, replaced by `<stdlib>`; the rest of the path, the line number and the source line stay compared. Line-regex locations only |
+| `git-binary-payload` | the base85 payload block of a `GIT binary patch` hunk (after its `literal N`/`delta N` header, up to the blank line), collapsed to one `<zlib-payload>` line; the header stays. Line-regex locations only |
 | `py-runtime-exception` | see below |
 
 `where` is `stdout:$.json.path`, `file:PATH:$.json.path` (path segments are keys,
@@ -177,6 +181,11 @@ replaced inside them). A value is replaced only at a declared location and only
 when it matches the pattern; the same value anywhere else stays raw and a
 difference there FAILs.
 
+- `py-stdlib-path` recognises any `.../lib/python3.N` prefix (plus the running
+  interpreter's own stdlib dirs), not only this machine's, so a recording made
+  under `/usr/lib/python3.14` passes under `/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14`
+  and the reverse. `git-binary-payload` hides only the zlib-build-dependent
+  bytes (zlib-ng versus stock zlib). See D-016 in `docs/rust-port/DECISIONS.md`.
 - Expected outputs are stored raw, exactly as Python produced them
   (`expected/meta.json` keeps the temp root and repo root of the recording run).
   Normalization is applied to both sides only inside the compare, and the

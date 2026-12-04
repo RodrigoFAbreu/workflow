@@ -138,6 +138,12 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 - `sha2` (on the owner's vetted list), added by step 4b for the blob SHA-256 checks; version pinned in `Cargo.lock`, covered by cargo-deny and cargo-audit.
 - From D-008: serde_json with `preserve_order` and `arbitrary_precision`, bringing `indexmap`, `hashbrown`, `equivalent`, `foldhash`, `serde_core`, `itoa`, `memchr` and `zmij`.
 
+## D-016: normalizers `py-stdlib-path` and `git-binary-payload`, AGREED (Controller lane proposal, Manager lane agreed)
+
+- Context: the `check` CI step (it compares the Rust shim with the recorded `expected/`) found recorded output that depends on the recording machine: stdlib paths in unittest tracebacks (`/usr/lib/python3.14/...` locally, `/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/...` on CI), and the zlib-compressed base85 payload of `git diff --binary` (zlib-ng locally, stock zlib on CI; the `literal N` header is identical).
+- Outcome: two new normalizers, declared per case as D-005 requires. `py-stdlib-path` replaces only the path prefix up to and including `lib/python3.N` with `<stdlib>`; the file name inside the stdlib, the line number and the source line stay compared. `git-binary-payload` keeps the `literal N`/`delta N` header and collapses the payload block to `<zlib-payload>`. Both work on line-regex locations, are counted, and FAIL when stale. Expected outputs stay raw.
+- CI runs the parity harness on CPython 3.14.10, the version both lanes record with (D-002 addendum's CPython 3.14 made concrete); stdlib traceback frames then match apart from the prefix. Widening the normalization to line numbers would need a new joint decision.
+
 ## Notes
 
 - `DIV-NONUTF8-PATH-STR` (the plain `str()` form of a message with a non-UTF-8 path byte; `repr` is exact) is pinned by the unit test `non_utf8_path_bytes_show_as_surrogateescape` until the harness can pass raw-byte arguments; it becomes a parity case then.
