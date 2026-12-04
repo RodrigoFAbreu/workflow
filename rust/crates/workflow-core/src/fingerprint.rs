@@ -11,11 +11,11 @@
 use std::collections::BTreeMap;
 
 use serde_json::Value;
-use sha2::{Digest, Sha256};
 
 use crate::errors::{Attr, WorkflowError};
 use crate::fingerprint_constants as c;
 use crate::json::compact_sorted_ascii_bytes;
+use crate::pyfmt::digest::sha256_hex;
 use crate::pyfmt::{
     is_space, posix_join, py_eq, py_int, py_repr_value, py_str_value, py_type_name,
 };
@@ -733,13 +733,6 @@ pub struct BundleFile {
     pub rel: String,
     pub executable: bool,
     pub content: Vec<u8>,
-}
-
-pub(crate) fn sha256_hex(bytes: &[u8]) -> String {
-    Sha256::digest(bytes)
-        .iter()
-        .map(|b| format!("{b:02x}"))
-        .collect()
 }
 
 /// One file of `compute_bundle_id`'s walk, after it was read: the `{"mode", "sha256"}` entry of

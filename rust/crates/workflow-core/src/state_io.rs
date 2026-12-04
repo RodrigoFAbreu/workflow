@@ -275,14 +275,7 @@ pub(crate) fn is_py_int(value: Option<&Value>) -> bool {
     matches!(value, Some(Value::Number(_)))
 }
 
-/// Lowercase hex of a SHA-256 digest of `data`.
-pub(crate) fn sha256_hex(data: &[u8]) -> String {
-    use sha2::{Digest, Sha256};
-    Sha256::digest(data)
-        .iter()
-        .map(|b| format!("{b:02x}"))
-        .collect()
-}
+pub(crate) use crate::pyfmt::digest::sha256_hex;
 
 // ---------------------------------------------------------------------------
 // state_lock (workflow_state.py:1902).

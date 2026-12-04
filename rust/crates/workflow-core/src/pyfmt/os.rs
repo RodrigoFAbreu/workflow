@@ -474,7 +474,7 @@ pub fn py_exists(path: &Path) -> bool {
 /// symlink loop leaves the component as it is, `..` is applied to the already
 /// resolved prefix. A relative path starts at the current directory.
 pub fn py_realpath(path: &Path) -> Result<PathBuf, WorkflowError> {
-    realpath_impl(path, false)
+    realpath_impl(normalized_bytes(path), false)
 }
 
 /// `os.path.realpath(path, strict=os.path.ALLOW_MISSING)`: like [`py_realpath`], but only a
@@ -482,10 +482,12 @@ pub fn py_realpath(path: &Path) -> Result<PathBuf, WorkflowError> {
 /// that is not a directory but has more path after it (`ENOTDIR`) and any other `lstat` or
 /// `readlink` failure raise the `OSError`, naming the path resolved so far.
 pub fn py_realpath_allow_missing(path: &Path) -> Result<PathBuf, WorkflowError> {
-    realpath_impl(path, true)
+    realpath_impl(path.as_os_str().as_bytes().to_vec(), true)
 }
 
-fn realpath_impl(path: &Path, allow_missing: bool) -> Result<PathBuf, WorkflowError> {
+/// `posixpath.realpath(filename, strict=...)` on the bytes as given: the components are split at
+/// every `/` and an empty one still counts as a part after a non-directory (`ENOTDIR`).
+fn realpath_impl(filename: Vec<u8>, allow_missing: bool) -> Result<PathBuf, WorkflowError> {
     use std::collections::HashMap;
     let strict_error = |errno: i32, at: &[u8]| {
         oserror(
@@ -494,7 +496,6 @@ fn realpath_impl(path: &Path, allow_missing: bool) -> Result<PathBuf, WorkflowEr
             None,
         )
     };
-    let filename = normalized_bytes(path);
     let mut rest: Vec<Option<Vec<u8>>> = filename
         .split(|b| *b == b'/')
         .rev()

@@ -24,9 +24,9 @@ use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::os::unix::fs::{symlink, OpenOptionsExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 
-use super::gzip::{self, GzFail};
+use super::gzip::{GzFail, GzFile};
 use super::os::{oserror_class, py_realpath_allow_missing, read_bytes, str_units, strerror};
-use super::posixpath::{dirname, join, normpath};
+use super::posixpath::{dirname, join, normpath, split};
 use super::text::{py_repr_code_points, py_repr_str};
 use crate::errors::WorkflowError;
 
@@ -42,23 +42,44 @@ fn unsupported(what: &str) -> WorkflowError {
     ))
 }
 
-/// The bytes of the decompressed archive a reader can get, and what it meets after them.
-struct Source {
-    data: Vec<u8>,
-    fail: Option<GzFail>,
+/// The archive as a file object: the plain file, or `GzipFile` over it.
+enum File<'a> {
+    Plain { data: &'a [u8], pos: usize },
+    Gz(GzFile<'a>),
 }
 
-impl Source {
-    /// `fileobj.read(n)` at `pos`: a short slice at a clean end, the failure when the read
-    /// needs a byte the stream cannot give.
-    fn read(&self, pos: usize, n: usize) -> Result<&[u8], &GzFail> {
-        let end = pos.saturating_add(n);
-        if end <= self.data.len() {
-            return Ok(&self.data[pos..end]);
+impl File<'_> {
+    /// `fileobj.read(n)`: a short result at the end of the file, the failure the stream raises.
+    fn read(&mut self, n: usize) -> Result<Vec<u8>, GzFail> {
+        match self {
+            File::Plain { data, pos } => {
+                let start = (*pos).min(data.len());
+                let end = start.saturating_add(n).min(data.len());
+                if *pos <= data.len() {
+                    *pos = end;
+                }
+                Ok(data[start..end].to_vec())
+            }
+            File::Gz(g) => g.read(n),
         }
-        match &self.fail {
-            Some(f) => Err(f),
-            None => Ok(&self.data[pos.min(self.data.len())..]),
+    }
+
+    /// `fileobj.seek(target)`.
+    fn seek(&mut self, target: u64) -> Result<(), GzFail> {
+        match self {
+            File::Plain { pos, .. } => {
+                *pos = usize::try_from(target).unwrap_or(usize::MAX);
+                Ok(())
+            }
+            File::Gz(g) => g.seek(target),
+        }
+    }
+
+    /// `fileobj.tell()`.
+    fn tell(&self) -> usize {
+        match self {
+            File::Plain { pos, .. } => *pos,
+            File::Gz(g) => usize::try_from(g.tell()).unwrap_or(usize::MAX),
         }
     }
 }
@@ -186,9 +207,9 @@ fn nti(s: &[u8]) -> Result<i128, Hdr> {
         let mut n: i128 = 0;
         for b in &s[1..] {
             n = n
-                .checked_shl(8)
-                .unwrap_or(i128::MAX)
-                .saturating_add(i128::from(*b));
+                .checked_mul(256)
+                .and_then(|x| x.checked_add(i128::from(*b)))
+                .unwrap_or(i128::MAX);
         }
         if s[0] == 0o377 {
             let span = 1i128
@@ -210,7 +231,7 @@ fn block(count: i128) -> Result<i128, Hdr> {
     if count < 0 {
         return Err(Hdr::Invalid("invalid offset".to_owned()));
     }
-    Ok((count + 511) / 512 * 512)
+    Ok(count.saturating_add(511) / 512 * 512)
 }
 
 /// `str.rstrip("/")` on bytes.
@@ -223,9 +244,7 @@ fn rstrip_slash(name: &[u8]) -> &[u8] {
 }
 
 struct TarFile<'a> {
-    src: &'a Source,
-    /// `fileobj.tell()`.
-    fpos: usize,
+    file: File<'a>,
     /// `TarFile.offset`.
     offset: i128,
     pax: Vec<(Vec<u8>, Vec<u8>)>,
@@ -273,17 +292,28 @@ impl Member {
 }
 
 impl<'a> TarFile<'a> {
-    fn read(&mut self, n: usize) -> Result<&'a [u8], Hdr> {
-        let src: &'a Source = self.src;
-        let got = src.read(self.fpos, n).map_err(|f| Hdr::Fatal(in_next(f)))?;
-        self.fpos += got.len();
-        Ok(got)
+    fn read(&mut self, n: usize) -> Result<Vec<u8>, Hdr> {
+        self.file.read(n).map_err(|f| Hdr::Fatal(in_next(&f)))
     }
 
-    /// `_safe_read(fileobj, size)`.
-    fn safe_read(&mut self, size: i128) -> Result<&'a [u8], Hdr> {
-        let n = usize::try_from(size).unwrap_or(usize::MAX);
-        self.read(n)
+    /// `_safe_read(fileobj, size)`: in chunks of 1 MiB, so that a huge size field reads what the
+    /// file has and no more.
+    fn safe_read(&mut self, size: i128) -> Result<Vec<u8>, Hdr> {
+        const CHUNK: usize = 1 << 20;
+        let mut left = usize::try_from(size).unwrap_or(usize::MAX);
+        if left <= CHUNK {
+            return self.read(left);
+        }
+        let mut out = Vec::new();
+        while left > 0 {
+            let chunk = self.read(left.min(CHUNK))?;
+            if chunk.is_empty() {
+                break;
+            }
+            left -= chunk.len();
+            out.extend(chunk);
+        }
+        Ok(out)
     }
 
     /// `TarInfo._frombuf`.
@@ -348,8 +378,8 @@ impl<'a> TarFile<'a> {
     /// `TarInfo._fromtarfile`.
     fn fromtarfile(&mut self, dircheck: bool) -> Result<Member, Hdr> {
         let buf = self.read(BLOCKSIZE)?;
-        let mut m = Self::frombuf(buf, dircheck)?;
-        m.offset = (self.fpos - BLOCKSIZE) as i128;
+        let mut m = Self::frombuf(&buf, dircheck)?;
+        m.offset = (self.file.tell() - BLOCKSIZE) as i128;
         self.proc_member(m)
     }
 
@@ -363,10 +393,10 @@ impl<'a> TarFile<'a> {
     }
 
     fn proc_builtin(&mut self, mut m: Member) -> Result<Member, Hdr> {
-        m.offset_data = self.fpos;
-        let mut offset = self.fpos as i128;
+        m.offset_data = self.file.tell();
+        let mut offset = self.file.tell() as i128;
         if m.is_reg() || !m.supported() {
-            offset += block(m.size)?;
+            offset = offset.saturating_add(block(m.size)?);
         }
         self.offset = offset;
         let global = self.pax.clone();
@@ -389,9 +419,9 @@ impl<'a> TarFile<'a> {
         let mut next = self.subsequent()?;
         next.offset = m.offset;
         if m.typ == b'L' {
-            next.name = nts(buf).to_vec();
+            next.name = nts(&buf).to_vec();
         } else {
-            next.linkname = nts(buf).to_vec();
+            next.linkname = nts(&buf).to_vec();
         }
         if next.is_dir() {
             if let Some(stripped) = next.name.strip_suffix(b"/") {
@@ -402,7 +432,8 @@ impl<'a> TarFile<'a> {
     }
 
     fn proc_pax(&mut self, m: Member) -> Result<Member, Hdr> {
-        let buf = self.safe_read(block(m.size)?)?;
+        let owned = self.safe_read(block(m.size)?)?;
+        let buf: &[u8] = &owned;
         // a global record is merged into the reader's own headers before the member after it is
         // read (that member applies them); an extended one is a copy
         let mut headers = self.pax.clone();
@@ -450,9 +481,9 @@ impl<'a> TarFile<'a> {
         if m.typ == b'x' || m.typ == b'X' {
             next.apply_pax(&headers);
             if let Some((_, size)) = headers.iter().find(|(k, _)| k == b"size") {
-                let mut offset = next.offset + BLOCKSIZE as i128;
+                let mut offset = next.offset.saturating_add(BLOCKSIZE as i128);
                 if next.is_reg() || !next.supported() {
-                    offset += block(pax_int(size))?;
+                    offset = offset.saturating_add(block(pax_int(size))?);
                 }
                 self.offset = offset;
             }
@@ -463,15 +494,14 @@ impl<'a> TarFile<'a> {
 
     /// `TarFile.next()`.
     fn next(&mut self) -> Result<Option<Member>, WorkflowError> {
-        if self.offset != self.fpos as i128 {
+        if self.offset != self.file.tell() as i128 {
             if self.offset == 0 {
                 return Ok(None);
             }
-            let at = usize::try_from(self.offset - 1).unwrap_or(usize::MAX);
-            match self.src.read(at, 1) {
-                Err(f) => return Err(raw(f)),
-                Ok([]) => return Err(read_error("unexpected end of data")),
-                Ok(_) => self.fpos = at + 1,
+            let at = u64::try_from(self.offset - 1).unwrap_or(u64::MAX);
+            self.file.seek(at).map_err(|f| raw(&f))?;
+            if self.file.read(1).map_err(|f| raw(&f))?.is_empty() {
+                return Err(read_error("unexpected end of data"));
             }
         }
         let found = match self.fromtarfile(true) {
@@ -507,47 +537,100 @@ fn method_line(method: &str, message: &str) -> String {
     format!("- method {method}: ReadError({})", py_repr_str(message))
 }
 
-enum Opened {
-    Tar,
+enum TarOpen {
+    /// A `ReadError` of the method: its text is a line of the final error.
     Failed(String),
     Raise(WorkflowError),
 }
 
-/// `TarFile.__init__` over `src`: the first member is read at once.
-fn taropen(src: &Source) -> Opened {
+/// `TarFile.__init__` over `file`: the first member is read at once.
+fn taropen(file: File<'_>) -> Result<TarFile<'_>, TarOpen> {
     let mut tf = TarFile {
-        src,
-        fpos: 0,
+        file,
         offset: 0,
         pax: Vec::new(),
         members: Vec::new(),
         loaded: false,
     };
     match tf.next() {
-        Ok(_) => Opened::Tar,
+        Ok(_) => Ok(tf),
         Err(e) if e.class() == "ReadError" && !e.message().starts_with("workflow-core:") => {
-            Opened::Failed(e.message().to_owned())
+            Err(TarOpen::Failed(e.message().to_owned()))
         }
-        Err(e) => Opened::Raise(e),
+        Err(e) => Err(TarOpen::Raise(e)),
+    }
+}
+
+/// What `LZMAFile(path)` (format auto: xz, else the legacy `lzma_alone`) does with `raw`, as far
+/// as it matters to `tarfile`: the tar reader asks for 512 bytes.
+enum Lzma {
+    /// An `LZMAError` or `EOFError`: `ReadError("not an lzma file")`.
+    Refused,
+    /// A clean end with no bytes: the tar reader's `ReadError("empty file")`.
+    Empty,
+    /// A stream that carries data: not read by the port.
+    Unsupported,
+}
+
+/// A legacy `.lzma` header is 13 bytes (properties, dictionary size, uncompressed size) and a
+/// stream of size 0 is that header and the 5 bytes of the range coder; anything after it is read
+/// as the next stream, and a next stream that is not valid is trailing data, ignored. A tar
+/// header whose name is one character long starts like such a stream (`d`, then zeros).
+fn lzma_probe(raw: &[u8]) -> Lzma {
+    let mut pos = 0usize;
+    loop {
+        let rest = &raw[pos..];
+        if rest.is_empty() && pos > 0 {
+            return Lzma::Empty;
+        }
+        if rest.starts_with(b"\xfd7zXZ\x00") {
+            return Lzma::Unsupported;
+        }
+        let refused = |first: bool| if first { Lzma::Refused } else { Lzma::Empty };
+        if rest.len() < 13 {
+            return Lzma::Refused;
+        }
+        let size = u64::from_le_bytes(rest[5..13].try_into().expect("8 bytes"));
+        // liblzma's picky `lzma_alone` header: the properties (`lc + lp <= 4`), the dictionary size
+        // (`0`, `2^n`, `2^n + 2^(n-1)` or `u32::MAX`) and the uncompressed size
+        let props = rest[0];
+        let dict = u32::from_le_bytes(rest[1..5].try_into().expect("4 bytes"));
+        let mut rounded = dict.wrapping_sub(1);
+        for shift in [2, 3, 4, 8, 16] {
+            rounded |= rounded >> shift;
+        }
+        let dict_ok = dict == u32::MAX || rounded.wrapping_add(1) == dict;
+        let props_ok = props < 225 && props % 9 + (props / 9) % 5 <= 4;
+        if !props_ok || !dict_ok || (size != u64::MAX && size >= 1 << 38) {
+            return refused(pos == 0);
+        }
+        if rest.len() < 14 {
+            return Lzma::Refused;
+        }
+        // the range coder's first byte must be 0
+        if rest[13] != 0 {
+            return refused(pos == 0);
+        }
+        if size != 0 {
+            // a real LZMA stream would be decoded here; the port assumes the decode fails, which
+            // it does for what a tar header holds (`DIV-TAR-SUBSET`)
+            return refused(pos == 0);
+        }
+        if rest.len() < 18 {
+            return Lzma::Refused;
+        }
+        pos += 18;
     }
 }
 
 /// Open `raw` as the `r:*` search does. `Err` is what `tarfile.open` raises.
-fn open_archive(raw_bytes: &[u8], source: &mut Option<Source>) -> Result<(), WorkflowError> {
+fn open_archive(raw_bytes: &[u8]) -> Result<TarFile<'_>, WorkflowError> {
     let mut lines = Vec::new();
     // gzip
-    let decoded = gzip::decode(raw_bytes);
-    let gz = Source {
-        data: decoded.data,
-        fail: decoded.fail,
-    };
-    match taropen(&gz) {
-        Opened::Tar => {
-            *source = Some(gz);
-            return Ok(());
-        }
-        Opened::Failed(m) => lines.push(method_line("gz", &m)),
-        Opened::Raise(e) => {
+    match taropen(File::Gz(GzFile::new(raw_bytes))) {
+        Ok(tf) => return Ok(tf),
+        Err(TarOpen::Failed(m)) => lines.push(method_line("gz", &m)),
+        Err(TarOpen::Raise(e)) => {
             if e.class() == "BadGzipFile" {
                 lines.push(method_line("gz", "not a gzip file"));
             } else {
@@ -556,31 +639,30 @@ fn open_archive(raw_bytes: &[u8], source: &mut Option<Source>) -> Result<(), Wor
         }
     }
     // bzip2, lzma, zstd: a stream with their magic is not read; anything else fails at the first read
-    for (name, magic, text) in [
-        ("bz2", &b"BZh"[..], "not a bzip2 file"),
-        ("xz", &b"\xfd7zXZ\x00"[..], "not an lzma file"),
-        ("zst", &b"\x28\xb5\x2f\xfd"[..], "not a zstd file"),
-    ] {
-        if raw_bytes.starts_with(magic) {
-            return Err(unsupported(&format!("a {name} archive")));
-        }
-        lines.push(method_line(name, text));
+    if raw_bytes.starts_with(b"BZh") {
+        return Err(unsupported("a bz2 archive"));
     }
+    lines.push(method_line("bz2", "not a bzip2 file"));
+    match lzma_probe(raw_bytes) {
+        Lzma::Unsupported => return Err(unsupported("a xz archive")),
+        Lzma::Empty => lines.push(method_line("xz", "empty file")),
+        Lzma::Refused => lines.push(method_line("xz", "not an lzma file")),
+    }
+    if raw_bytes.starts_with(b"\x28\xb5\x2f\xfd") {
+        return Err(unsupported("a zst archive"));
+    }
+    lines.push(method_line("zst", "not a zstd file"));
     // plain tar
-    let plain = Source {
-        data: raw_bytes.to_vec(),
-        fail: None,
-    };
-    match taropen(&plain) {
-        Opened::Tar => {
-            *source = Some(plain);
-            Ok(())
-        }
-        Opened::Failed(m) => {
+    match taropen(File::Plain {
+        data: raw_bytes,
+        pos: 0,
+    }) {
+        Ok(tf) => Ok(tf),
+        Err(TarOpen::Failed(m)) => {
             lines.push(method_line("tar", &m));
             Err(open_failure(&lines))
         }
-        Opened::Raise(e) => Err(e),
+        Err(TarOpen::Raise(e)) => Err(e),
     }
 }
 
@@ -711,42 +793,51 @@ fn lexists(p: &Path) -> bool {
     fs::symlink_metadata(p).is_ok()
 }
 
-/// `os.makedirs(path, exist_ok=True)`.
-fn makedirs(path: &[u8]) -> Result<(), WorkflowError> {
-    let p = path_of(path);
-    if fs::create_dir_all(&p).is_ok() {
-        return Ok(());
+/// `os.makedirs(name, exist_ok=True)`: the head is made first and its `FileExistsError` is
+/// swallowed, only the last `mkdir`'s error counts.
+fn makedirs(name: &[u8]) -> Result<(), WorkflowError> {
+    let (mut head, mut tail) = split(name);
+    if tail.is_empty() {
+        (head, tail) = split(&head);
     }
-    // find the failing component to name it as `os.makedirs` does
-    let mut cur: Vec<u8> = Vec::new();
-    for (i, comp) in path.split(|b| *b == b'/').enumerate() {
-        if i > 0 {
-            cur.push(b'/');
+    if !head.is_empty() && !tail.is_empty() && !path_of(&head).exists() {
+        match makedirs(&head) {
+            Err(e) if e.class() != "FileExistsError" => return Err(e),
+            _ => {}
         }
-        cur.extend_from_slice(comp);
-        if comp.is_empty() {
-            continue;
+        if tail == b"." {
+            return Ok(());
         }
-        let cp = path_of(&cur);
-        if let Err(e) = fs::create_dir(&cp) {
-            if !cp.is_dir() {
-                return Err(os_error(&e, &cur));
+    }
+    let p = path_of(name);
+    match fs::create_dir(&p) {
+        Ok(()) => Ok(()),
+        Err(e) => {
+            if p.is_dir() {
+                Ok(())
+            } else {
+                Err(os_error(&e, name))
             }
         }
     }
-    Ok(())
 }
+
+/// `Python's RecursionError` is raised where its stack runs out; the guard stops the port at a
+/// depth no archive with a finite chain needs (`DIV-TAR-SUBSET`).
+const MAX_DEPTH: usize = 200;
 
 struct Extraction<'a> {
     tf: TarFile<'a>,
     dest: Vec<u8>,
+    depth: usize,
 }
 
 /// What a link member's extraction came to.
 enum Linked {
     /// The link or the copy that replaced it is in place.
     Done,
-    /// An `ExtractError` that `errorlevel` 1 does not raise: the member is skipped.
+    /// An `ExtractError` that `errorlevel` 1 does not raise: the member is skipped, with the
+    /// attribute pass of every member that was extracting it.
     Skipped,
 }
 
@@ -770,7 +861,7 @@ impl Extraction<'_> {
     fn extract_one(&mut self, m: &Member, f: &Filtered) -> Result<(), WorkflowError> {
         let joined = join(&self.dest, &[&f.name]);
         let target = rstrip_slash(&joined).to_vec();
-        self.extract_member(m, f, &target, true)
+        self.extract_member(m, f, &target, true).map(|_| ())
     }
 
     /// `TarFile._extract_member` (the attributes are set): `direct` is whether the member has a
@@ -781,7 +872,27 @@ impl Extraction<'_> {
         f: &Filtered,
         target: &[u8],
         direct: bool,
-    ) -> Result<(), WorkflowError> {
+    ) -> Result<Linked, WorkflowError> {
+        self.depth += 1;
+        let r = if self.depth > MAX_DEPTH {
+            Err(WorkflowError::builtin(
+                "RecursionError",
+                "maximum recursion depth exceeded",
+            ))
+        } else {
+            self.extract_member_inner(m, f, target, direct)
+        };
+        self.depth -= 1;
+        r
+    }
+
+    fn extract_member_inner(
+        &mut self,
+        m: &Member,
+        f: &Filtered,
+        target: &[u8],
+        direct: bool,
+    ) -> Result<Linked, WorkflowError> {
         let upper = dirname(target);
         if !upper.is_empty() && !path_of(&upper).exists() {
             makedirs(&upper)?;
@@ -802,7 +913,7 @@ impl Extraction<'_> {
             }
         } else if m.is_lnk() || m.is_sym() {
             if matches!(self.makelink(m, f, target, direct)?, Linked::Skipped) {
-                return Ok(());
+                return Ok(Linked::Skipped);
             }
         } else {
             self.makefile(m, target)?;
@@ -813,7 +924,7 @@ impl Extraction<'_> {
                 let _ = fs::set_permissions(&tp, fs::Permissions::from_mode(mode as u32));
             }
         }
-        Ok(())
+        Ok(Linked::Done)
     }
 
     /// `TarFile.makefile`: the member's bytes, `ReadError` when the archive ends early.
@@ -827,15 +938,22 @@ impl Extraction<'_> {
             .mode(0o666)
             .open(&tp)
             .map_err(|e| os_error(&e, target))?;
-        let size = usize::try_from(m.size).unwrap_or(usize::MAX);
-        let src: &Source = self.tf.src;
-        let data = src.read(m.offset_data, size).map_err(raw)?;
-        if data.len() < size {
-            // copyfileobj writes the blocks it read before it finds the short one
-            let _ = file.write_all(data);
-            return Err(read_error("unexpected end of data"));
+        self.tf
+            .file
+            .seek(m.offset_data as u64)
+            .map_err(|f| raw(&f))?;
+        // `copyfileobj(source, target, size, ReadError, 16 KiB)`
+        let mut left = usize::try_from(m.size).unwrap_or(usize::MAX);
+        while left > 0 {
+            let want = left.min(16 * 1024);
+            let chunk = self.tf.file.read(want).map_err(|f| raw(&f))?;
+            if chunk.len() < want {
+                return Err(read_error("unexpected end of data"));
+            }
+            file.write_all(&chunk).map_err(|e| os_error(&e, target))?;
+            left -= want;
         }
-        file.write_all(data).map_err(|e| os_error(&e, target))
+        Ok(())
     }
 
     /// `TarFile.makelink_with_filter` for a filtered link member.
@@ -942,30 +1060,19 @@ impl Extraction<'_> {
             }
             Err(e) => return Err(e),
         };
-        self.extract_member(&unfiltered, &filtered, target, false)?;
-        Ok(Linked::Done)
+        self.extract_member(&unfiltered, &filtered, target, false)
     }
 }
 
 /// `tarfile.open(archive)` then `extractall(dest, filter="data")`.
 pub fn extract_data(archive: &Path, dest: &Path) -> Result<(), WorkflowError> {
     let bytes = read_bytes(archive).map_err(|f| f.exception(archive))?;
-    let mut source = None;
-    open_archive(&bytes, &mut source)?;
-    let source = source.expect("an opened archive has a source");
-    // the first member is read again from a fresh reader: `open_archive` only proved it opens
+    let tf = open_archive(&bytes)?;
     let mut ex = Extraction {
-        tf: TarFile {
-            src: &source,
-            fpos: 0,
-            offset: 0,
-            pax: Vec::new(),
-            members: Vec::new(),
-            loaded: false,
-        },
+        tf,
         dest: dest.as_os_str().as_bytes().to_vec(),
+        depth: 0,
     };
-    ex.tf.next()?;
     let mut index = 0usize;
     loop {
         let member = if index < ex.tf.members.len() {
@@ -1010,6 +1117,310 @@ mod tests {
         let mut g = [0xffu8; 12];
         g[11] = 0xfb;
         assert_eq!(nti(&g).unwrap(), -5);
+    }
+
+    fn header(name: &[u8], typ: u8, size: usize, mode: u32, link: &[u8]) -> Vec<u8> {
+        let mut h = vec![0u8; 512];
+        h[..name.len()].copy_from_slice(name);
+        h[100..108].copy_from_slice(format!("{mode:07o}\0").as_bytes());
+        h[108..116].copy_from_slice(b"0000000\0");
+        h[116..124].copy_from_slice(b"0000000\0");
+        h[124..136].copy_from_slice(format!("{size:011o}\0").as_bytes());
+        h[136..148].copy_from_slice(b"00000000000\0");
+        h[148..156].copy_from_slice(b"        ");
+        h[156] = typ;
+        h[157..157 + link.len()].copy_from_slice(link);
+        h[257..265].copy_from_slice(b"ustar\x0000");
+        let sum: u32 = h.iter().map(|b| u32::from(*b)).sum();
+        h[148..156].copy_from_slice(format!("{sum:06o}\0 ").as_bytes());
+        h
+    }
+
+    fn body(data: &[u8]) -> Vec<u8> {
+        let mut v = data.to_vec();
+        v.resize(data.len().div_ceil(512) * 512, 0);
+        v
+    }
+
+    fn tar(members: &[(Vec<u8>, &[u8])]) -> Vec<u8> {
+        let mut out = Vec::new();
+        for (h, data) in members {
+            out.extend_from_slice(h);
+            out.extend(body(data));
+        }
+        out.extend(vec![0u8; 1024]);
+        out
+    }
+
+    /// A gzip file of `raw` as stored deflate blocks.
+    fn gz(raw: &[u8]) -> Vec<u8> {
+        let mut out = vec![0x1f, 0x8b, 8, 0, 0, 0, 0, 0, 0, 3];
+        let mut chunks = raw.chunks(60000).peekable();
+        if raw.is_empty() {
+            out.extend_from_slice(&[1, 0, 0, 0xff, 0xff]);
+        }
+        while let Some(c) = chunks.next() {
+            out.push(u8::from(chunks.peek().is_none()));
+            out.extend_from_slice(&(c.len() as u16).to_le_bytes());
+            out.extend_from_slice(&(!(c.len() as u16)).to_le_bytes());
+            out.extend_from_slice(c);
+        }
+        out.extend_from_slice(&crate::pyfmt::gzip::crc32(raw).to_le_bytes());
+        out.extend_from_slice(&(raw.len() as u32).to_le_bytes());
+        out
+    }
+
+    fn scratch(tag: &str) -> PathBuf {
+        let d = std::env::temp_dir().join(format!("wc-tar-{tag}-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&d);
+        fs::create_dir_all(&d).unwrap();
+        d
+    }
+
+    fn extract(tag: &str, archive: &[u8]) -> (PathBuf, Result<(), WorkflowError>) {
+        let d = scratch(tag);
+        fs::write(d.join("a.tgz"), archive).unwrap();
+        fs::create_dir(d.join("out")).unwrap();
+        let r = extract_data(&d.join("a.tgz"), &d.join("out"));
+        (d, r)
+    }
+
+    #[test]
+    fn extracts_files_with_the_data_filter_modes() {
+        let raw = tar(&[
+            (header(b"current", b'5', 0, 0o700, b""), b""),
+            (header(b"current/a.txt", b'0', 3, 0o644, b""), b"abc"),
+            (header(b"current/x.sh", b'0', 1, 0o4755, b""), b"x"),
+            (header(b"current/ro", b'0', 1, 0o000, b""), b"r"),
+        ]);
+        let (d, r) = extract("modes", &gz(&raw));
+        r.unwrap();
+        let mode = |p: &str| {
+            fs::metadata(d.join("out").join(p))
+                .unwrap()
+                .permissions()
+                .mode()
+                & 0o7777
+        };
+        assert_eq!(fs::read(d.join("out/current/a.txt")).unwrap(), b"abc");
+        assert_eq!(mode("current/a.txt"), 0o644);
+        assert_eq!(mode("current/x.sh"), 0o755);
+        assert_eq!(mode("current/ro"), 0o600);
+    }
+
+    #[test]
+    fn plain_tar_is_opened_by_the_last_method() {
+        let raw = tar(&[(header(b"current/a", b'0', 1, 0o644, b""), b"z")]);
+        let (d, r) = extract("plain", &raw);
+        r.unwrap();
+        assert_eq!(fs::read(d.join("out/current/a")).unwrap(), b"z");
+    }
+
+    #[test]
+    fn a_name_that_leaves_the_destination_is_refused_with_the_resolved_path() {
+        let raw = tar(&[(header(b"../x", b'0', 1, 0o644, b""), b"z")]);
+        let (d, r) = extract("escape", &raw);
+        let e = r.unwrap_err();
+        assert_eq!(e.class(), "OutsideDestinationError");
+        let shown = d.join("x").display().to_string();
+        assert_eq!(
+            e.message(),
+            format!("'../x' would be extracted to '{shown}', which is outside the destination")
+        );
+    }
+
+    #[test]
+    fn special_files_absolute_links_and_escaping_links_are_refused() {
+        let cases: [(u8, &[u8], &str, &str); 3] = [
+            (b'6', b"", "SpecialFileError", "'p' is a special file"),
+            (
+                b'2',
+                b"/etc/passwd",
+                "AbsoluteLinkError",
+                "'p' is a link to an absolute path",
+            ),
+            (
+                b'1',
+                b"/etc/passwd",
+                "AbsoluteLinkError",
+                "'p' is a link to an absolute path",
+            ),
+        ];
+        for (typ, link, class, text) in cases {
+            let raw = tar(&[(header(b"p", typ, 0, 0o644, link), b"")]);
+            let (_, r) = extract("refused", &raw);
+            let e = r.unwrap_err();
+            assert_eq!((e.class(), e.message()), (class, text));
+        }
+        let raw = tar(&[(header(b"d/l", b'2', 0, 0o644, b"../../x"), b"")]);
+        let (_, r) = extract("linkout", &raw);
+        assert_eq!(r.unwrap_err().class(), "LinkOutsideDestinationError");
+    }
+
+    #[test]
+    fn a_gnu_long_name_and_a_pax_path_name_the_next_member() {
+        let long = "current/".to_owned() + &"n".repeat(120);
+        let mut raw = Vec::new();
+        raw.extend(header(b"././@LongLink", b'L', long.len() + 1, 0o644, b""));
+        raw.extend(body(format!("{long}\0").as_bytes()));
+        raw.extend(header(b"short", b'0', 1, 0o644, b""));
+        raw.extend(body(b"L"));
+        let rec = b"20 path=current/pax\n";
+        raw.extend(header(b"PaxHeader", b'x', rec.len(), 0o644, b""));
+        raw.extend(body(rec));
+        raw.extend(header(b"shorter", b'0', 1, 0o644, b""));
+        raw.extend(body(b"P"));
+        raw.extend(vec![0u8; 1024]);
+        let (d, r) = extract("names", &raw);
+        r.unwrap();
+        assert_eq!(fs::read(d.join("out").join(&long)).unwrap(), b"L");
+        assert_eq!(fs::read(d.join("out/current/pax")).unwrap(), b"P");
+    }
+
+    #[test]
+    fn a_hard_link_to_an_extracted_file_shares_it_and_its_mode() {
+        let raw = tar(&[
+            (header(b"current/a", b'0', 1, 0o644, b""), b"z"),
+            (header(b"current/h", b'1', 0, 0o755, b"current/a"), b""),
+        ]);
+        let (d, r) = extract("hard", &raw);
+        r.unwrap();
+        let m = fs::metadata(d.join("out/current/a")).unwrap();
+        assert_eq!(m.permissions().mode() & 0o777, 0o755);
+        assert_eq!(fs::read(d.join("out/current/h")).unwrap(), b"z");
+        let e = {
+            let raw = tar(&[(header(b"h", b'1', 0, 0o644, b"ghost"), b"")]);
+            extract("hard2", &raw).1.unwrap_err()
+        };
+        assert_eq!(
+            (e.class(), e.message()),
+            ("KeyError", "\"linkname 'ghost' not found\"")
+        );
+    }
+
+    #[test]
+    fn header_damage_is_an_error_first_and_a_silent_end_later() {
+        let raw = tar(&[(header(b"current/a", b'0', 1, 0o644, b""), b"z")]);
+        let mut first = raw.clone();
+        first[148..156].copy_from_slice(b"0000000\0");
+        let e = extract("badfirst", &first).1.unwrap_err();
+        assert_eq!(e.class(), "ReadError");
+        assert!(e.message().starts_with(
+            "file could not be opened successfully:\n- method gz: ReadError('not a gzip file')\n- method bz2:"
+        ));
+        assert!(e
+            .message()
+            .ends_with("- method tar: ReadError('bad checksum')"));
+        let mut later = raw.clone();
+        later[1024 + 148..1024 + 156].copy_from_slice(b"0000000\0");
+        let (d, r) = extract("badlater", &later);
+        r.unwrap();
+        assert!(d.join("out/current/a").exists());
+        let (_, r) = extract("short", &raw[..700]);
+        assert_eq!(r.unwrap_err().message(), "unexpected end of data");
+        let (_, r) = extract("empty", b"");
+        assert!(r
+            .unwrap_err()
+            .message()
+            .contains("- method tar: ReadError('empty file')"));
+    }
+
+    fn pax_record(key: &str, value: &str) -> Vec<u8> {
+        let body = format!(" {key}={value}\n");
+        let mut n = body.len();
+        while n.to_string().len() + body.len() != n {
+            n = n.to_string().len() + body.len();
+        }
+        format!("{n}{body}").into_bytes()
+    }
+
+    #[test]
+    fn a_pax_size_of_any_length_ends_the_archive_like_a_huge_number() {
+        for size in [
+            "9".repeat(41),
+            "9".repeat(2000),
+            i128::MAX.to_string(),
+            "170141183460469231731687303715884105728".to_owned(),
+        ] {
+            let rec = pax_record("size", &size);
+            let mut raw = Vec::new();
+            raw.extend(header(b"PaxHeader", b'x', rec.len(), 0o644, b""));
+            raw.extend(body(&rec));
+            raw.extend(header(b"current/a", b'0', 0, 0o644, b""));
+            raw.extend(vec![0u8; 2048]);
+            let (_, r) = extract("paxhuge", &raw);
+            assert_eq!(r.unwrap_err().message(), "unexpected end of data", "{size}");
+        }
+    }
+
+    #[test]
+    fn a_link_member_that_extracts_itself_is_a_recursion_error_not_an_abort() {
+        let raw = tar(&[
+            (header(b"s", b'5', 0, 0o755, b""), b""),
+            (header(b"s", b'2', 0, 0o777, b"s"), b""),
+        ]);
+        let (_, r) = extract("recursion", &raw);
+        let e = r.unwrap_err();
+        assert_eq!(
+            (e.class(), e.message()),
+            ("RecursionError", "maximum recursion depth exceeded")
+        );
+    }
+
+    #[test]
+    fn a_trailing_slash_after_a_file_is_not_a_directory() {
+        let raw = tar(&[
+            (header(b"d", b'0', 1, 0o644, b""), b"x"),
+            (header(b"d/", b'0', 1, 0o644, b""), b"y"),
+        ]);
+        let (d, r) = extract("trailslash", &raw);
+        let e = r.unwrap_err();
+        assert_eq!(e.class(), "NotADirectoryError");
+        assert!(e
+            .message()
+            .ends_with(&format!("'{}'", d.join("out/d").display())));
+    }
+
+    #[test]
+    fn a_stream_is_read_as_far_as_the_reader_goes_and_no_further() {
+        // 150 MB of zeros after the end-of-archive blocks, in a 146 KB file
+        let case = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../parity/cases/fp-man-archived-rv-bomb-trailing-zeros/input/arc.tar.gz");
+        let d = scratch("bomb");
+        fs::create_dir(d.join("out")).unwrap();
+        extract_data(&case, &d.join("out")).unwrap();
+        let status = fs::read_to_string("/proc/self/status").unwrap();
+        let hwm_kb: u64 = status
+            .lines()
+            .find_map(|l| l.strip_prefix("VmHWM:"))
+            .and_then(|v| v.trim().trim_end_matches("kB").trim().parse().ok())
+            .unwrap();
+        assert!(hwm_kb < 100_000, "peak {hwm_kb} kB");
+    }
+
+    #[test]
+    fn compressed_formats_the_port_does_not_read_are_named() {
+        let (_, r) = extract("bz2", b"BZh9 not really");
+        let e = r.unwrap_err();
+        assert_eq!(e.class(), "ReadError");
+        assert!(e
+            .message()
+            .starts_with("workflow-core: a bz2 archive is not supported"));
+    }
+
+    #[test]
+    fn a_legacy_lzma_header_that_a_tar_name_makes_is_a_run_of_empty_streams() {
+        // `d` then zeros: properties, dictionary 0, size 0, then 18-byte empty streams until a header
+        // that is not valid ends them
+        let mut raw = vec![0u8; 100];
+        raw[0] = b'd';
+        raw.extend_from_slice(b"0000644\0");
+        raw.extend(vec![0u8; 404]);
+        assert!(matches!(lzma_probe(&raw), Lzma::Empty));
+        let mut two = raw.clone();
+        two[..2].copy_from_slice(b"dd");
+        assert!(matches!(lzma_probe(&two), Lzma::Refused));
+        assert!(matches!(lzma_probe(b"short"), Lzma::Refused));
     }
 
     #[test]

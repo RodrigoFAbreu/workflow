@@ -48,6 +48,23 @@ pub fn join(base: &[u8], parts: &[&[u8]]) -> Vec<u8> {
     out
 }
 
+/// `os.path.split(path)`: the head (without its trailing slashes unless it is all slashes) and
+/// the tail.
+pub fn split(path: &[u8]) -> (Vec<u8>, Vec<u8>) {
+    let i = path.iter().rposition(|b| *b == b'/').map_or(0, |i| i + 1);
+    let (head, tail) = (&path[..i], &path[i..]);
+    let head = if !head.is_empty() && head.iter().any(|b| *b != b'/') {
+        let mut n = head.len();
+        while n > 0 && head[n - 1] == b'/' {
+            n -= 1;
+        }
+        &head[..n]
+    } else {
+        head
+    };
+    (head.to_vec(), tail.to_vec())
+}
+
 /// `os.path.dirname(path)`.
 pub fn dirname(path: &[u8]) -> Vec<u8> {
     let i = path.iter().rposition(|b| *b == b'/').map_or(0, |i| i + 1);

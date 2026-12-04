@@ -4,6 +4,7 @@
 //! Workflow-specific error construction lives in `wferr` / `errors`, not here.
 
 pub mod conv;
+pub mod digest;
 pub mod dumps;
 pub mod gzip;
 pub mod ops;

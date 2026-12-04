@@ -16,7 +16,6 @@
 use std::path::Path;
 
 use serde_json::{Map, Value};
-use sha2::{Digest, Sha256};
 
 use crate::git::{
     hardened_run, probe, run_bytes, run_text, run_unchecked, subprocess_run, Captured, CwdRepr,
@@ -132,10 +131,7 @@ pub fn read_committed_bytes(
     )?)
 }
 
-pub(crate) fn sha256_hex(bytes: &[u8]) -> String {
-    let digest = Sha256::digest(bytes);
-    digest.iter().map(|b| format!("{b:02x}")).collect()
-}
+pub(crate) use crate::pyfmt::digest::sha256_hex;
 
 /// `verify_staged_blob_sha256(repo_root, rel_path, expected_sha256)`
 /// (workflow_state.py:2707): reads `:0:<path>` (never `:<path>`), raises

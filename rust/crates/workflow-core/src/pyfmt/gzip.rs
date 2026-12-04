@@ -1,21 +1,26 @@
 //! Reading a gzip file as Python's `gzip.GzipFile` does, for the one caller that needs it
-//! (`tarfile.open(path)` in `compute_archived_bundle_id`, step 2b-iii): an own RFC 1951 inflater
-//! that reports the failures `zlib` reports with their texts, the `_GzipReader` header, trailer
-//! and padding rules, and the point up to which a reader gets data before the failure.
+//! (`tarfile.open(path)` in `compute_archived_bundle_id`, step 2b-iii): an own RFC 1951
+//! inflater that reports the failures `zlib` reports with their texts, and a model of the three
+//! Python layers above it, so that a reader gets the same bytes and meets the same failure at the
+//! same point:
 //!
-//! The crate has no compression dependency (D-008), so the inflater is written here. It follows
-//! zlib's `inflate` for the error taxonomy (`invalid block type`, `invalid stored block lengths`,
-//! `invalid distance too far back`, ...), not `puff`'s.
+//! - `zlib._ZlibDecompressor.decompress(data, max_length)` ([`Inflater::run`]): resumable, stops
+//!   when `max_length` bytes are out, and loses the output of the call that fails;
+//! - `gzip._GzipReader.read(size)` ([`GzReader`]): refills from the file 128 KiB at a time, header,
+//!   trailer (crc and size) and zero padding rules, concatenated members, `_rewind`;
+//! - `io.BufferedReader` over it with `DecompressReader.seek` ([`GzFile`]): the 128 KiB buffer, the
+//!   direct reads of whole blocks, forward seeks by reading and discarding.
 //!
-//! **Laziness.** Python reads the stream as the caller asks, so a damaged tail is never seen by a
-//! caller that stops reading before it (`tarfile` stops at the end-of-archive blocks, long before
-//! the trailer). [`Decoded`] therefore carries the bytes a reader can get and the failure it
-//! meets when it asks for more. A failure inside the deflate data loses the whole 128 KiB chunk
-//! `BufferedReader` asked for (`io.DEFAULT_BUFFER_SIZE` of CPython 3.14); a failure of the header,
-//! trailer or an early end of the file is met after all the bytes before it.
+//! Everything is pulled: nothing is decompressed that the caller did not ask for, and the memory
+//! held is the compressed input, one 128 KiB buffer and the 32 KiB window, whatever the archive
+//! holds after the point where the caller stops reading. The crate has no compression dependency
+//! (D-008); the inflater follows zlib's `inflate` for the error taxonomy, not `puff`'s.
 
-/// `io.DEFAULT_BUFFER_SIZE` of CPython 3.14: the size of each read the buffered gzip reader makes.
+/// `io.DEFAULT_BUFFER_SIZE` of CPython 3.14: the buffer of `BufferedReader` and the size of its
+/// raw reads, and `gzip.READ_BUFFER_SIZE`, the size of a refill from the compressed file.
 const CHUNK: usize = 131_072;
+
+use std::rc::Rc;
 
 /// What a read beyond the available bytes raises.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -50,14 +55,6 @@ impl GzFail {
     }
 }
 
-/// The result of reading a whole gzip file: the bytes a reader gets, and the failure it meets
-/// when it asks for the byte after them (`None`: the stream ended cleanly there).
-#[derive(Debug)]
-pub struct Decoded {
-    pub data: Vec<u8>,
-    pub fail: Option<GzFail>,
-}
-
 enum Inflate {
     /// The input ended inside the stream.
     NeedInput,
@@ -69,6 +66,8 @@ enum Inflate {
 
 struct Bits<'a> {
     src: &'a [u8],
+    /// The input available so far: bytes from here on are not there yet.
+    limit: usize,
     pos: usize,
     buf: u32,
     cnt: u32,
@@ -77,7 +76,10 @@ struct Bits<'a> {
 impl Bits<'_> {
     fn take(&mut self, n: u32) -> Result<u32, Inflate> {
         while self.cnt < n {
-            let b = *self.src.get(self.pos).ok_or(Inflate::NeedInput)?;
+            if self.pos >= self.limit {
+                return Err(Inflate::NeedInput);
+            }
+            let b = self.src[self.pos];
             self.pos += 1;
             self.buf |= u32::from(b) << self.cnt;
             self.cnt += 8;
@@ -202,47 +204,6 @@ const ORDER: [usize; 19] = [
     16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15,
 ];
 
-fn codes(
-    bits: &mut Bits,
-    out: &mut Vec<u8>,
-    start: usize,
-    lit: &Huffman,
-    dist: &Huffman,
-) -> Result<(), Inflate> {
-    loop {
-        let sym = decode_symbol(bits, lit).map_err(|e| match e {
-            Inflate::BadCode => Inflate::Data("invalid literal/length code"),
-            other => other,
-        })?;
-        if sym < 256 {
-            out.push(sym as u8);
-            continue;
-        }
-        if sym == 256 {
-            return Ok(());
-        }
-        let s = usize::from(sym - 257);
-        if s >= 29 {
-            return Err(Inflate::Data("invalid literal/length code"));
-        }
-        let len = usize::from(LEN_BASE[s]) + bits.take(u32::from(LEN_EXTRA[s]))? as usize;
-        let d = decode_symbol(bits, dist).map_err(|e| match e {
-            Inflate::BadCode => Inflate::Data("invalid distance code"),
-            other => other,
-        })? as usize;
-        if d >= 30 {
-            return Err(Inflate::Data("invalid distance code"));
-        }
-        let distance = usize::from(DIST_BASE[d]) + bits.take(u32::from(DIST_EXTRA[d]))? as usize;
-        if distance > out.len() - start {
-            return Err(Inflate::Data("invalid distance too far back"));
-        }
-        for _ in 0..len {
-            out.push(out[out.len() - distance]);
-        }
-    }
-}
-
 fn fixed() -> (Huffman, Huffman) {
     let mut l = [8u8; 288];
     l[144..256].fill(9);
@@ -300,67 +261,284 @@ fn dynamic(bits: &mut Bits) -> Result<(Huffman, Huffman), Inflate> {
     Ok((lit, dist))
 }
 
-/// One raw deflate stream from `src`: appends to `out` (everything produced before a failure
-/// stays there) and returns the number of input bytes the stream used.
-fn inflate(src: &[u8], out: &mut Vec<u8>) -> Result<usize, Inflate> {
-    let start = out.len();
-    let mut bits = Bits {
-        src,
-        pos: 0,
-        buf: 0,
-        cnt: 0,
-    };
-    loop {
-        let last = bits.take(1)?;
-        match bits.take(2)? {
-            0 => {
-                bits.buf = 0;
-                bits.cnt = 0;
-                let len = bits.take(16)? as usize;
-                let nlen = bits.take(16)? as usize;
-                if len != (!nlen & 0xffff) {
-                    return Err(Inflate::Data("invalid stored block lengths"));
+/// What a [`Inflater::run`] call came to (`decompress(data, max_length)`).
+enum Run {
+    /// `max_length` bytes are out; more may follow.
+    Full,
+    /// The input given so far is used up inside the stream.
+    NeedInput,
+    /// The last block ended (`eof`).
+    End,
+    /// zlib's text for a stream it refuses.
+    Err(&'static str),
+}
+
+enum St {
+    Block,
+    Stored {
+        left: usize,
+        last: bool,
+    },
+    Codes {
+        lit: Rc<Huffman>,
+        dist: Rc<Huffman>,
+        last: bool,
+    },
+    Done,
+}
+
+/// One raw deflate stream as `zlib.decompressobj(-15)` reads it, resumable at symbol
+/// granularity: a symbol that needs bytes not yet given is read again from its start.
+struct Inflater {
+    pos: usize,
+    buf: u32,
+    cnt: u32,
+    window: Vec<u8>,
+    wpos: usize,
+    total: usize,
+    pend_len: usize,
+    pend_dist: usize,
+    st: St,
+    eof: bool,
+}
+
+impl Inflater {
+    fn new(pos: usize) -> Self {
+        Inflater {
+            pos,
+            buf: 0,
+            cnt: 0,
+            window: vec![0; 32768],
+            wpos: 0,
+            total: 0,
+            pend_len: 0,
+            pend_dist: 0,
+            st: St::Block,
+            eof: false,
+        }
+    }
+
+    fn emit(&mut self, out: &mut Vec<u8>, b: u8) {
+        out.push(b);
+        self.window[self.wpos] = b;
+        self.wpos = (self.wpos + 1) & 0x7fff;
+        self.total += 1;
+    }
+
+    /// Decode from `raw[..limit]`, appending at most `max` bytes to `out`.
+    fn run(&mut self, raw: &[u8], limit: usize, max: usize, out: &mut Vec<u8>) -> Run {
+        let mut bits = Bits {
+            src: raw,
+            limit,
+            pos: self.pos,
+            buf: self.buf,
+            cnt: self.cnt,
+        };
+        let r = self.run_inner(&mut bits, max, out);
+        self.pos = bits.pos;
+        self.buf = bits.buf;
+        self.cnt = bits.cnt;
+        r
+    }
+
+    fn run_inner(&mut self, bits: &mut Bits, max: usize, out: &mut Vec<u8>) -> Run {
+        let start = out.len();
+        loop {
+            match std::mem::replace(&mut self.st, St::Done) {
+                St::Done => return Run::End,
+                St::Block => {
+                    let snap = (bits.pos, bits.buf, bits.cnt);
+                    let parsed = (|| -> Result<St, Inflate> {
+                        let last = bits.take(1)? == 1;
+                        match bits.take(2)? {
+                            0 => {
+                                bits.buf = 0;
+                                bits.cnt = 0;
+                                let len = bits.take(16)? as usize;
+                                let nlen = bits.take(16)? as usize;
+                                if len != (!nlen & 0xffff) {
+                                    return Err(Inflate::Data("invalid stored block lengths"));
+                                }
+                                Ok(St::Stored { left: len, last })
+                            }
+                            1 => {
+                                let (lit, dist) = fixed();
+                                Ok(St::Codes {
+                                    lit: Rc::new(lit),
+                                    dist: Rc::new(dist),
+                                    last,
+                                })
+                            }
+                            2 => {
+                                let (lit, dist) = dynamic(bits)?;
+                                Ok(St::Codes {
+                                    lit: Rc::new(lit),
+                                    dist: Rc::new(dist),
+                                    last,
+                                })
+                            }
+                            _ => Err(Inflate::Data("invalid block type")),
+                        }
+                    })();
+                    match parsed {
+                        Ok(st) => self.st = st,
+                        Err(Inflate::NeedInput) => {
+                            (bits.pos, bits.buf, bits.cnt) = snap;
+                            self.st = St::Block;
+                            return Run::NeedInput;
+                        }
+                        Err(Inflate::Data(m)) => return Run::Err(m),
+                        Err(Inflate::BadCode) => return Run::Err("invalid code lengths set"),
+                    }
                 }
-                let avail = src.len() - bits.pos;
-                let n = len.min(avail);
-                out.extend_from_slice(&src[bits.pos..bits.pos + n]);
-                bits.pos += n;
-                if n < len {
+                St::Stored { left, last } => {
+                    let room = max - (out.len() - start);
+                    let n = left.min(bits.limit - bits.pos).min(room);
+                    for i in 0..n {
+                        let b = bits.src[bits.pos + i];
+                        self.emit(out, b);
+                    }
+                    bits.pos += n;
+                    let left = left - n;
+                    if left == 0 {
+                        if last {
+                            self.eof = true;
+                            return Run::End;
+                        }
+                        self.st = St::Block;
+                    } else {
+                        self.st = St::Stored { left, last };
+                        return if n == room { Run::Full } else { Run::NeedInput };
+                    }
+                }
+                St::Codes { lit, dist, last } => {
+                    let r = self.codes(bits, max, start, out, &lit, &dist);
+                    match r {
+                        Ok(true) => {
+                            if last {
+                                self.eof = true;
+                                return Run::End;
+                            }
+                            self.st = St::Block;
+                        }
+                        Ok(false) => {
+                            self.st = St::Codes { lit, dist, last };
+                            return Run::Full;
+                        }
+                        Err(Inflate::NeedInput) => {
+                            self.st = St::Codes { lit, dist, last };
+                            return Run::NeedInput;
+                        }
+                        Err(Inflate::Data(m)) => return Run::Err(m),
+                        Err(Inflate::BadCode) => return Run::Err("invalid literal/length code"),
+                    }
+                }
+            }
+        }
+    }
+
+    /// The symbols of one block: `Ok(true)` at its end-of-block code, `Ok(false)` when `max`
+    /// bytes are out.
+    fn codes(
+        &mut self,
+        bits: &mut Bits,
+        max: usize,
+        start: usize,
+        out: &mut Vec<u8>,
+        lit: &Huffman,
+        dist: &Huffman,
+    ) -> Result<bool, Inflate> {
+        loop {
+            while self.pend_len > 0 {
+                if out.len() - start >= max {
+                    return Ok(false);
+                }
+                let b = self.window[(self.wpos + 32768 - self.pend_dist) & 0x7fff];
+                self.emit(out, b);
+                self.pend_len -= 1;
+            }
+            if out.len() - start >= max {
+                return Ok(false);
+            }
+            let snap = (bits.pos, bits.buf, bits.cnt);
+            let total = self.total;
+            let symbol = (|| -> Result<Option<(usize, usize)>, Inflate> {
+                let sym = decode_symbol(bits, lit).map_err(|e| match e {
+                    Inflate::BadCode => Inflate::Data("invalid literal/length code"),
+                    other => other,
+                })?;
+                if sym < 256 {
+                    return Ok(Some((usize::MAX, usize::from(sym))));
+                }
+                if sym == 256 {
+                    return Ok(None);
+                }
+                let s = usize::from(sym - 257);
+                if s >= 29 {
+                    return Err(Inflate::Data("invalid literal/length code"));
+                }
+                let len = usize::from(LEN_BASE[s]) + bits.take(u32::from(LEN_EXTRA[s]))? as usize;
+                let d = decode_symbol(bits, dist).map_err(|e| match e {
+                    Inflate::BadCode => Inflate::Data("invalid distance code"),
+                    other => other,
+                })? as usize;
+                if d >= 30 {
+                    return Err(Inflate::Data("invalid distance code"));
+                }
+                let distance =
+                    usize::from(DIST_BASE[d]) + bits.take(u32::from(DIST_EXTRA[d]))? as usize;
+                if distance > total {
+                    return Err(Inflate::Data("invalid distance too far back"));
+                }
+                Ok(Some((len, distance)))
+            })();
+            match symbol {
+                Ok(None) => return Ok(true),
+                Ok(Some((usize::MAX, byte))) => self.emit(out, byte as u8),
+                Ok(Some((len, distance))) => {
+                    self.pend_len = len;
+                    self.pend_dist = distance;
+                }
+                Err(Inflate::NeedInput) => {
+                    (bits.pos, bits.buf, bits.cnt) = snap;
                     return Err(Inflate::NeedInput);
                 }
+                Err(e) => return Err(e),
             }
-            1 => {
-                let (lit, dist) = fixed();
-                codes(&mut bits, out, start, &lit, &dist)?;
-            }
-            2 => {
-                let (lit, dist) = dynamic(&mut bits)?;
-                codes(&mut bits, out, start, &lit, &dist)?;
-            }
-            _ => return Err(Inflate::Data("invalid block type")),
-        }
-        if last == 1 {
-            return Ok(bits.pos);
         }
     }
 }
 
-pub(crate) fn crc32(data: &[u8]) -> u32 {
-    let mut table = [0u32; 256];
-    for (i, slot) in table.iter_mut().enumerate() {
-        let mut c = i as u32;
-        for _ in 0..8 {
-            c = if c & 1 == 1 {
-                0xedb8_8320 ^ (c >> 1)
-            } else {
-                c >> 1
-            };
+fn crc_table() -> &'static [u32; 256] {
+    static TABLE: std::sync::OnceLock<[u32; 256]> = std::sync::OnceLock::new();
+    TABLE.get_or_init(|| {
+        let mut table = [0u32; 256];
+        for (i, slot) in table.iter_mut().enumerate() {
+            let mut c = i as u32;
+            for _ in 0..8 {
+                c = if c & 1 == 1 {
+                    0xedb8_8320 ^ (c >> 1)
+                } else {
+                    c >> 1
+                };
+            }
+            *slot = c;
         }
-        *slot = c;
-    }
-    !data.iter().fold(!0u32, |c, &b| {
+        table
+    })
+}
+
+/// `zlib.crc32(data, crc)`.
+pub(crate) fn crc32_update(crc: u32, data: &[u8]) -> u32 {
+    let table = crc_table();
+    !data.iter().fold(!crc, |c, &b| {
         table[((c ^ u32::from(b)) & 0xff) as usize] ^ (c >> 8)
     })
+}
+
+#[cfg(test)]
+pub(crate) fn crc32(data: &[u8]) -> u32 {
+    crc32_update(0, data)
 }
 
 fn bad_magic(magic: &[u8]) -> GzFail {
@@ -418,73 +596,255 @@ fn header(raw: &[u8], pos: &mut usize) -> Result<bool, GzFail> {
     Ok(true)
 }
 
-/// Read the whole of `raw` as a gzip file (members concatenated, zero padding between them).
-pub fn decode(raw: &[u8]) -> Decoded {
-    let mut out: Vec<u8> = Vec::new();
-    let mut pos = 0usize;
-    let finish = |out: Vec<u8>, fail: GzFail| Decoded {
-        data: out,
-        fail: Some(fail),
-    };
-    loop {
-        match header(raw, &mut pos) {
-            Ok(true) => {}
-            Ok(false) => {
-                return Decoded {
-                    data: out,
-                    fail: None,
+/// `gzip._GzipReader` over the compressed file (`DecompressReader` underneath).
+struct GzReader<'a> {
+    raw: &'a [u8],
+    /// The position of the `_PaddedFile` (what `prepend` moves back).
+    fp: usize,
+    inf: Inflater,
+    /// The input given to the decompressor so far.
+    limit: usize,
+    needs_input: bool,
+    new_member: bool,
+    crc: u32,
+    stream_size: u64,
+    /// `DecompressReader._pos`: the decompressed position.
+    pos: u64,
+}
+
+impl<'a> GzReader<'a> {
+    fn new(raw: &'a [u8]) -> Self {
+        GzReader {
+            raw,
+            fp: 0,
+            inf: Inflater::new(0),
+            limit: 0,
+            needs_input: true,
+            new_member: true,
+            crc: 0,
+            stream_size: 0,
+            pos: 0,
+        }
+    }
+
+    fn rewind(&mut self) {
+        *self = GzReader::new(self.raw);
+    }
+
+    /// `_read_eof`: the trailer, then the zero padding.
+    fn read_eof(&mut self) -> Result<(), GzFail> {
+        if self.raw.len() - self.fp < 8 {
+            self.fp = self.raw.len();
+            return Err(GzFail::Eof);
+        }
+        let r = &self.raw[self.fp..self.fp + 8];
+        let stored_crc = u32::from_le_bytes(r[..4].try_into().expect("4 bytes"));
+        let stored_size = u32::from_le_bytes(r[4..].try_into().expect("4 bytes"));
+        self.fp += 8;
+        if stored_crc != self.crc {
+            return Err(GzFail::BadGzipFile(format!(
+                "CRC check failed {:#x} != {:#x}",
+                stored_crc, self.crc
+            )));
+        }
+        if u64::from(stored_size) != self.stream_size & 0xffff_ffff {
+            return Err(GzFail::BadGzipFile(
+                "Incorrect length of data produced".to_owned(),
+            ));
+        }
+        while self.raw.get(self.fp) == Some(&0) {
+            self.fp += 1;
+        }
+        Ok(())
+    }
+
+    /// `_GzipReader.read(size)`: up to `size` bytes, empty at the end of the file.
+    fn read(&mut self, size: usize) -> Result<Vec<u8>, GzFail> {
+        if size == 0 {
+            return Ok(Vec::new());
+        }
+        let mut out = Vec::new();
+        loop {
+            if self.inf.eof {
+                self.read_eof()?;
+                self.new_member = true;
+                self.inf = Inflater::new(self.fp);
+                self.limit = self.fp;
+                self.needs_input = true;
+            }
+            if self.new_member {
+                self.crc = 0;
+                self.stream_size = 0;
+                if !header(self.raw, &mut self.fp)? {
+                    return Ok(Vec::new());
+                }
+                self.new_member = false;
+                self.inf = Inflater::new(self.fp);
+                self.limit = self.fp;
+                self.needs_input = true;
+            }
+            let fed = if self.needs_input {
+                let n = CHUNK.min(self.raw.len() - self.fp);
+                self.fp += n;
+                self.limit = self.fp;
+                n
+            } else {
+                0
+            };
+            match self.inf.run(self.raw, self.limit, size, &mut out) {
+                Run::Err(m) => return Err(GzFail::Zlib(m.to_owned())),
+                Run::Full => self.needs_input = self.inf.pos >= self.limit,
+                Run::NeedInput => self.needs_input = true,
+                Run::End => {
+                    self.needs_input = false;
+                    // the unused tail of the input goes back to the file
+                    self.fp = self.inf.pos;
+                    self.limit = self.inf.pos;
                 }
             }
-            Err(f) => return finish(out, f),
-        }
-        let member_start = out.len();
-        match inflate(&raw[pos..], &mut out) {
-            Ok(used) => pos += used,
-            Err(Inflate::NeedInput) => return finish(out, GzFail::Eof),
-            Err(e @ (Inflate::Data(_) | Inflate::BadCode)) => {
-                let m = match e {
-                    Inflate::Data(m) => m,
-                    _ => "invalid literal/length code",
-                };
-                // the chunk being produced when zlib failed is lost
-                let keep = out.len() / CHUNK * CHUNK;
-                out.truncate(keep);
-                return finish(out, GzFail::Zlib(m.to_owned()));
+            if !out.is_empty() {
+                break;
+            }
+            if fed == 0 {
+                return Err(GzFail::Eof);
             }
         }
-        // `_read_eof`
-        if raw.len() - pos < 8 {
-            return finish(out, GzFail::Eof);
+        self.crc = crc32_update(self.crc, &out);
+        self.stream_size += out.len() as u64;
+        self.pos += out.len() as u64;
+        Ok(out)
+    }
+
+    /// `DecompressReader.seek(target)`: a backward seek rewinds, a forward one reads and discards.
+    fn seek(&mut self, target: u64) -> Result<u64, GzFail> {
+        let mut offset = if target < self.pos {
+            self.rewind();
+            target
+        } else {
+            target - self.pos
+        };
+        while offset > 0 {
+            let data = self.read(CHUNK.min(usize::try_from(offset).unwrap_or(usize::MAX)))?;
+            if data.is_empty() {
+                break;
+            }
+            offset -= data.len() as u64;
         }
-        let stored_crc = u32::from_le_bytes(raw[pos..pos + 4].try_into().expect("4 bytes"));
-        let stored_size = u32::from_le_bytes(raw[pos + 4..pos + 8].try_into().expect("4 bytes"));
-        pos += 8;
-        let member = &out[member_start..];
-        let computed = crc32(member);
-        if stored_crc != computed {
-            return finish(
-                out,
-                GzFail::BadGzipFile(format!(
-                    "CRC check failed {:#x} != {:#x}",
-                    stored_crc, computed
-                )),
-            );
+        Ok(self.pos)
+    }
+}
+
+/// `gzip.GzipFile(path, "rb")`: [`GzReader`] under an `io.BufferedReader`.
+pub struct GzFile<'a> {
+    raw: GzReader<'a>,
+    buf: Vec<u8>,
+    pos: usize,
+    read_end: usize,
+    /// The raw position at `read_end`.
+    abs: u64,
+}
+
+impl<'a> GzFile<'a> {
+    pub fn new(raw: &'a [u8]) -> Self {
+        GzFile {
+            raw: GzReader::new(raw),
+            buf: Vec::new(),
+            pos: 0,
+            read_end: 0,
+            abs: 0,
         }
-        if stored_size != (member.len() as u64 & 0xffff_ffff) as u32 {
-            return finish(
-                out,
-                GzFail::BadGzipFile("Incorrect length of data produced".to_owned()),
-            );
+    }
+
+    /// `read(n)`, CPython's `_bufferedreader_read_generic`: from the buffer, then whole blocks
+    /// straight from the raw reader, then one block into the buffer.
+    pub fn read(&mut self, n: usize) -> Result<Vec<u8>, GzFail> {
+        let avail = self.read_end - self.pos;
+        if n <= avail {
+            let r = self.buf[self.pos..self.pos + n].to_vec();
+            self.pos += n;
+            return Ok(r);
         }
-        while raw.get(pos) == Some(&0) {
-            pos += 1;
+        let mut res: Vec<u8> = self.buf[self.pos..self.read_end].to_vec();
+        let mut remaining = n - avail;
+        self.pos = 0;
+        self.read_end = 0;
+        self.buf.clear();
+        while remaining > 0 {
+            let r = remaining / CHUNK * CHUNK;
+            if r == 0 {
+                break;
+            }
+            let got = self.raw.read(r)?;
+            self.abs += got.len() as u64;
+            if got.is_empty() {
+                return Ok(res);
+            }
+            remaining -= got.len();
+            res.extend_from_slice(&got);
         }
+        while remaining > 0 && self.read_end < CHUNK {
+            let got = self.raw.read(CHUNK - self.read_end)?;
+            self.abs += got.len() as u64;
+            if got.is_empty() {
+                return Ok(res);
+            }
+            self.buf = got;
+            self.read_end = self.buf.len();
+            let take = remaining.min(self.read_end);
+            res.extend_from_slice(&self.buf[..take]);
+            self.pos = take;
+            remaining -= take;
+            if remaining == 0 {
+                break;
+            }
+            // the whole buffer was consumed and more is wanted: the next fill starts afresh
+            self.pos = 0;
+            self.read_end = 0;
+            self.buf.clear();
+        }
+        Ok(res)
+    }
+
+    /// `tell()`: the logical position.
+    pub fn tell(&self) -> u64 {
+        self.abs - (self.read_end - self.pos) as u64
+    }
+
+    /// `seek(target)` (absolute): inside the buffer it moves, otherwise the raw reader seeks.
+    pub fn seek(&mut self, target: u64) -> Result<(), GzFail> {
+        let avail = self.read_end - self.pos;
+        let current = self.abs - avail as u64;
+        if avail > 0 {
+            let offset = i128::from(target) - i128::from(current);
+            if offset >= -(self.pos as i128) && offset <= avail as i128 {
+                self.pos = (self.pos as i128 + offset) as usize;
+                return Ok(());
+            }
+        }
+        self.pos = 0;
+        self.read_end = 0;
+        self.buf.clear();
+        self.abs = self.raw.seek(target)?;
+        Ok(())
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Everything a reader gets with `read(1)` until the end or a failure.
+    fn read_all(raw: &[u8]) -> (Vec<u8>, Option<GzFail>) {
+        let mut f = GzFile::new(raw);
+        let mut out = Vec::new();
+        loop {
+            match f.read(1) {
+                Ok(b) if b.is_empty() => return (out, None),
+                Ok(b) => out.extend(b),
+                Err(e) => return (out, Some(e)),
+            }
+        }
+    }
 
     // `gzip.compress(b"hello hello hello\n", mtime=0)`
     const HELLO_GZ: &[u8] = &[
@@ -494,9 +854,9 @@ mod tests {
 
     #[test]
     fn reads_a_member_and_reports_a_clean_end() {
-        let d = decode(HELLO_GZ);
-        assert_eq!(d.data, b"hello hello hello\n");
-        assert!(d.fail.is_none());
+        let (d, f) = read_all(HELLO_GZ);
+        assert_eq!(d, b"hello hello hello\n");
+        assert!(f.is_none());
     }
 
     #[test]
@@ -504,9 +864,9 @@ mod tests {
         let mut raw = HELLO_GZ.to_vec();
         raw.extend_from_slice(&[0, 0, 0]);
         raw.extend_from_slice(HELLO_GZ);
-        let d = decode(&raw);
-        assert_eq!(d.data, b"hello hello hello\nhello hello hello\n");
-        assert!(d.fail.is_none());
+        let (d, f) = read_all(&raw);
+        assert_eq!(d, b"hello hello hello\nhello hello hello\n");
+        assert!(f.is_none());
     }
 
     #[test]
@@ -514,35 +874,40 @@ mod tests {
         let mut raw = HELLO_GZ.to_vec();
         let n = raw.len();
         raw[n - 8] ^= 1;
-        let d = decode(&raw);
-        assert_eq!(d.data, b"hello hello hello\n");
+        let (d, f) = read_all(&raw);
+        assert_eq!(d, b"hello hello hello\n");
         assert_eq!(
-            d.fail.unwrap().message(),
+            f.unwrap().message(),
             "CRC check failed 0xdf8a7c3a != 0xdf8a7c3b"
+        );
+        let mut raw = HELLO_GZ.to_vec();
+        raw[n - 1] ^= 1;
+        assert_eq!(
+            read_all(&raw).1.unwrap().message(),
+            "Incorrect length of data produced"
         );
     }
 
     #[test]
     fn header_failures() {
         assert_eq!(
-            decode(b"\x1f").fail.unwrap().message(),
+            read_all(b"\x1f").1.unwrap().message(),
             "Not a gzipped file (b'\\x1f')"
         );
         assert_eq!(
-            decode(&[0x1f, 0x8b, 9, 0, 0, 0, 0, 0, 0, 0])
-                .fail
+            read_all(&[0x1f, 0x8b, 9, 0, 0, 0, 0, 0, 0, 0])
+                .1
                 .unwrap()
                 .message(),
             "Unknown compression method"
         );
-        assert_eq!(decode(&[0x1f, 0x8b, 8]).fail, Some(GzFail::Eof));
-        assert!(decode(b"").fail.is_none());
+        assert_eq!(read_all(&[0x1f, 0x8b, 8]).1, Some(GzFail::Eof));
+        assert!(read_all(b"").1.is_none());
     }
 
     #[test]
     fn a_truncated_stream_is_an_eof() {
-        let d = decode(&HELLO_GZ[..16]);
-        assert_eq!(d.fail, Some(GzFail::Eof));
+        assert_eq!(read_all(&HELLO_GZ[..16]).1, Some(GzFail::Eof));
     }
 
     #[test]
@@ -550,8 +915,7 @@ mod tests {
         // every code-length symbol reads as length 0 (one bit each), so 160 zero bits end the input
         let mut raw = vec![0x1f, 0x8b, 8, 0, 0, 0, 0, 0, 0, 3, 0x05, 0xe0, 0, 0, 0, 0];
         raw.extend(vec![0u8; 20]);
-        let d = decode(&raw);
-        assert_eq!(d.fail, Some(GzFail::Eof));
+        assert_eq!(read_all(&raw).1, Some(GzFail::Eof));
     }
 
     #[test]
@@ -560,11 +924,32 @@ mod tests {
         let raw = [
             0x1f, 0x8b, 8, 0, 0, 0, 0, 0, 0, 0, 0x07, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ];
-        let d = decode(&raw);
+        let (d, f) = read_all(&raw);
         assert_eq!(
-            d.fail.unwrap().message(),
+            f.unwrap().message(),
             "Error -3 while decompressing data: invalid block type"
         );
-        assert!(d.data.is_empty());
+        assert!(d.is_empty());
+    }
+
+    #[test]
+    fn a_failure_loses_the_output_of_its_own_call_only() {
+        // member 1 is good, member 2 is bad: the bytes of member 1 are read first
+        let mut raw = HELLO_GZ.to_vec();
+        raw.extend_from_slice(&[0x1f, 0x8b, 8, 0, 0, 0, 0, 0, 0, 0, 0x07, 0, 0, 0, 0]);
+        let (d, f) = read_all(&raw);
+        assert_eq!(d, b"hello hello hello\n");
+        assert_eq!(f.unwrap().class(), "error");
+    }
+
+    #[test]
+    fn seek_forward_reads_and_backward_rewinds() {
+        let mut f = GzFile::new(HELLO_GZ);
+        f.seek(6).unwrap();
+        assert_eq!(f.read(5).unwrap(), b"hello");
+        f.seek(0).unwrap();
+        assert_eq!(f.read(5).unwrap(), b"hello");
+        f.seek(100).unwrap();
+        assert!(f.read(1).unwrap().is_empty());
     }
 }

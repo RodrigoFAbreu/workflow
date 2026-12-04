@@ -16,12 +16,12 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use serde_json::{Map, Value};
-use sha2::{Digest, Sha256};
 
 use crate::errors::WorkflowError;
 use crate::fingerprint::{validate_repo_relative_path_grammar, validate_work_item_id};
 use crate::fingerprint_constants as c;
 use crate::ids::IdSource;
+use crate::pyfmt::digest::sha256_hex;
 use crate::pyfmt::os::{
     mkdir_parents_exist_ok, oserror, oserror_repr, path_text, py_exists, py_is_dir, py_is_file,
     py_is_symlink, py_join, py_parent, py_path_sort_key, py_realpath, py_rglob_star, read_bytes,
@@ -288,13 +288,6 @@ pub fn resolve_functional_review_consumed_marker_path(
         &resolve_feedback_dir(repo_root, work_item_id)?,
         Path::new("FUNCTIONAL_REVIEW.consumed"),
     ))
-}
-
-fn sha256_hex(bytes: &[u8]) -> String {
-    Sha256::digest(bytes)
-        .iter()
-        .map(|b| format!("{b:02x}"))
-        .collect()
 }
 
 /// A snapshot: the relative POSIX path as the code points of Python's surrogate-escaped
