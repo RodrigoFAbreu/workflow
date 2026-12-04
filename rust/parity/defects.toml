@@ -23,14 +23,14 @@ id = "DIV-LONE-SURROGATE"
 kind = "divergence"
 description = "A lone-surrogate escape is refused at read by the Rust state reader; Python accepts it on read and fails only on write (D-006, D-007)."
 link = ""
-cases = ["state-serialize-lone-surrogate"]
+cases = ["state-serialize-lone-surrogate", "state-load-lone-surrogate"]
 
 [[defect]]
 id = "DIV-FLOAT"
 kind = "divergence"
 description = "A JSON number with '.', 'e' or 'E' (and NaN/Infinity) is refused as a float by Rust; Python reads floats (D-007, D-008)."
 link = ""
-cases = ["state-serialize-float-refused"]
+cases = ["state-serialize-float-refused", "state-load-float", "state-load-nan"]
 
 [[defect]]
 id = "DIV-NESTING"
@@ -38,3 +38,17 @@ kind = "divergence"
 description = "State nested deeper than 127 levels is refused by name (NestingTooDeep) by Rust; Python reads it (D-007, D-008)."
 link = ""
 cases = ["state-serialize-nesting-129"]
+
+[[defect]]
+id = "DIV-CORRUPT-STATE"
+kind = "divergence"
+description = "A corrupt state file (other than an empty or whitespace-only one or a leading BOM, which are byte-identical) raises CorruptJsonError in both, but with serde_json's wording in Rust and the json decoder's wording (message, line, column, char) in Python; such a file only arises from a hand edit, outside the parity domain (D-007, D-010)."
+link = ""
+cases = ["state-load-corrupt-truncated", "state-load-corrupt-extra-data", "state-load-corrupt-single-quotes"]
+
+[[defect]]
+id = "DIV-STATE-NOT-UTF8"
+kind = "divergence"
+description = "A state file that is not UTF-8 raises UnicodeDecodeError in both, but with Rust's own text instead of Python's codec message; such a file only arises from a hand edit, outside the parity domain (D-007, D-010)."
+link = ""
+cases = ["state-load-not-utf8"]

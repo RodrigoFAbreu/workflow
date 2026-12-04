@@ -1,0 +1,19 @@
+{
+  "id": "state-load-float",
+  "kind": "function",
+  "description": "a float: Python reads it, Rust refuses (D-007)",
+  "function": {
+    "python": "parity_wrappers.state_load",
+    "rust_op": "state.load",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "state.json"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "defect": "DIV-FLOAT"
+}
