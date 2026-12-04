@@ -18,7 +18,7 @@ use sha2::{Digest, Sha256};
 use crate::errors::WorkflowError;
 use crate::fingerprint::Fallible;
 use crate::fingerprint_constants as c;
-use crate::pyfmt::{py_repr_str, py_strip};
+use crate::pyfmt::{py_lower, py_repr_str, py_strip};
 use crate::pytext::{
     is_decimal, is_punct_symbol_space, is_space, is_word, py_repr_value, splitlines,
 };
@@ -310,7 +310,7 @@ fn declared_review_scopes(content: &str) -> BTreeSet<String> {
     feedback_header_block(content)
         .split('\n')
         .filter_map(review_scope_in_line)
-        .map(|v| v.to_lowercase())
+        .map(|v| py_lower(&v))
         .collect()
 }
 
@@ -400,7 +400,7 @@ pub fn is_placeholder(text: &str) -> bool {
         .chars()
         .filter(|c| !matches!(c, '*' | '_' | '`'))
         .collect();
-    let plain = collapse_space(py_strip(&plain)).to_lowercase();
+    let plain = py_lower(&collapse_space(py_strip(&plain)));
     let known = |p: &str| matches!(p, "none" | "n/a" | "-" | "none identified");
     if known(&plain) {
         return true;
@@ -423,11 +423,11 @@ fn is_no_findings(plain: &str) -> bool {
 
 /// `_section_has_finding(content, heading)`.
 pub fn section_has_finding(content: &str, heading: &str) -> bool {
-    let wanted = heading.to_lowercase();
+    let wanted = py_lower(heading);
     let mut in_section = false;
     for line in splitlines(content, false) {
         if let Some(title) = line.strip_prefix("## ") {
-            in_section = py_strip(title).to_lowercase() == wanted;
+            in_section = py_lower(py_strip(title)) == wanted;
             continue;
         }
         if in_section && finding_item(line).is_some_and(|text| !is_placeholder(text)) {
@@ -501,7 +501,7 @@ pub fn parse_optional_findings(content: &str) -> Vec<OptionalFinding> {
     let mut indent: Option<usize> = None;
     for line in splitlines(content, false) {
         if let Some(title) = line.strip_prefix("## ") {
-            in_section = py_strip(title).to_lowercase() == "optional findings";
+            in_section = py_lower(py_strip(title)) == "optional findings";
             continue;
         }
         if !in_section {

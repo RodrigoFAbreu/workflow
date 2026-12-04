@@ -1,0 +1,18 @@
+{
+  "id": "fp-section-has-finding-medial-sigma",
+  "kind": "function",
+  "description": "a trailing capital sigma is final, not medial",
+  "function": {
+    "python": "workflow_fingerprint._section_has_finding",
+    "rust_op": "fingerprint._section_has_finding",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "## ΑΣ\n- x\n",
+    "ασ"
+  ],
+  "env": {},
+  "normalize": []
+}
