@@ -10,8 +10,9 @@ use crate::git::{
     pinned_git_diff as seam_pinned_git_diff, run_unchecked, subprocess_run, Captured, CwdRepr,
     GitEnv, GitRunner, SubprocessCall,
 };
+use crate::pyfmt::py_path_join;
 use crate::pyfmt::{py_repr_str, py_strip};
-use crate::wferr::{os_error_for_path, py_path_join, Error};
+use crate::wferr::{os_error_for_path, Error};
 
 fn argv(parts: &[&str]) -> Vec<String> {
     parts.iter().map(|s| s.to_string()).collect()

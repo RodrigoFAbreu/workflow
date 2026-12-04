@@ -5,7 +5,7 @@
 //!
 //! The crate has no regex engine (D-008 keeps the dependency set closed), so each
 //! pattern of the Python module is a hand-written matcher that follows the regex's
-//! semantics for `str`: Unicode `\s`, `\d` and `\w` (`crate::pytext`), `^`/`$` per
+//! semantics for `str`: Unicode `\s`, `\d` and `\w` (`crate::pyfmt`), `^`/`$` per
 //! line only at `\n` under `re.MULTILINE`, `re.IGNORECASE` folding of the pattern
 //! letters (`i` also matches U+0130 and U+0131, `s` U+017F, `k` U+212A), and the
 //! backtracking order of optional groups. Differential tests against Python cover them.
@@ -18,10 +18,10 @@ use sha2::{Digest, Sha256};
 use crate::errors::WorkflowError;
 use crate::fingerprint::Fallible;
 use crate::fingerprint_constants as c;
-use crate::pyfmt::{py_lower, py_repr_str, py_strip};
-use crate::pytext::{
+use crate::pyfmt::{
     is_decimal, is_punct_symbol_space, is_space, is_word, py_repr_value, py_type_name, splitlines,
 };
+use crate::pyfmt::{py_lower, py_repr_str, py_strip};
 
 fn err(class: &str, message: impl Into<String>) -> WorkflowError {
     WorkflowError::new(class, message)

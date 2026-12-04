@@ -16,7 +16,6 @@ pub mod pyconst;
 pub mod pyfmt;
 pub mod pyjson;
 pub mod pytables;
-pub mod pytext;
 pub mod state_reader;
 pub mod temp;
 pub mod trailers;

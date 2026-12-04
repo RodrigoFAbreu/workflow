@@ -5,7 +5,8 @@ use std::path::Path;
 
 use crate::git::{run_text, subprocess_run, Captured, CwdRepr, GitEnv, GitRunner, SubprocessCall};
 use crate::pyfmt::py_strip;
-use crate::wferr::{py_splitlines, Error};
+use crate::pyfmt::splitlines;
+use crate::wferr::Error;
 
 /// The dict `_commit_trailers` returns: insertion order of the first
 /// occurrence of a key, the last occurrence's value.
@@ -51,7 +52,7 @@ impl Trailers {
 /// git's decision; this does not second-guess it.
 pub fn parse_trailer_lines(parsed: &str) -> Trailers {
     let mut trailers = Trailers::default();
-    for line in py_splitlines(parsed) {
+    for line in splitlines(parsed, false) {
         let Some((key, value)) = line.split_once(':') else {
             continue;
         };

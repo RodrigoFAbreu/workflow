@@ -23,11 +23,12 @@ use crate::git::{
     GitEnv, GitOutput, GitRunner, SubprocessCall,
 };
 use crate::json::canonical_state_bytes;
+use crate::pyfmt::{py_eq, py_eq_opt, py_repr_value, py_split_ws, py_truthy, py_type_name};
 use crate::pyfmt::{py_repr_str, py_strip};
 use crate::pyjson::{loads, loads_bytes, LoadsBytesError, LoadsError};
 use crate::state_reader::load_json;
 use crate::trailers::commit_trailers;
-use crate::wferr::{py_eq, py_eq_opt, py_repr_json, py_split_ws, py_truthy, py_type_name, Error};
+use crate::wferr::Error;
 
 /// `DEFAULT_STATE_PATH.as_posix()` (workflow_state.py:211).
 pub const DEFAULT_STATE_PATH: &str = "docs/ai-workflow/WORKFLOW_STATE.json";
@@ -452,7 +453,7 @@ pub fn checkpoint_status_at_commit(
         _ => None,
     };
     let Some(status) = known else {
-        let shown = status.map_or("None".to_owned(), py_repr_json);
+        let shown = status.map_or("None".to_owned(), py_repr_value);
         return und(format!(
             "status is not a readable checkpoint status ({shown})"
         ));
@@ -655,7 +656,7 @@ pub fn assert_no_commit_past_start(
                 "{} checkpoint {cid}'s start_commit {} does not resolve to an ancestor of HEAD -- \
                  refusing to decide whether a commit followed the start",
                 py_repr_str(work_item_id),
-                py_repr_json(start_commit)
+                py_repr_value(start_commit)
             )))
         }
     };
