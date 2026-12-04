@@ -31,3 +31,20 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 - Question: when the Rust components are released and how they are installed during shadow mode.
 - Outcome: no Rust component releases during the port; CI artifacts only; shadow mode installs from a pinned commit build. The `rs-<component>-vX.Y.Z` release automation is designed and agreed as its own joint decision before shadow mode starts. The Manager's discovery test (non-`v<semver>` releases are ignored) lands in a later item so that release design starts from a proven invariant.
 - Decided by: both lanes (proposal: Controller lane).
+
+## D-004: step 3 porting order by function inventory (reserved)
+
+- Reserved for the order in which the functions of `workflow_state.py` are ported (the Manager lane shares the function inventory first).
+
+## D-005: parity normalization rules, AGREED (round 2, joint)
+
+- Question: how parity treats nondeterminism in the frozen Python that cannot be injected without editing Python (wall-clock stamps, uuid4 hex in quarantine and staging names, process ids in temporary manifest names, mkstemp/mkdtemp scratch paths, absolute working-directory and repository-root paths in envelopes and error texts), and how exceptions compare.
+- Positions: the Controller lane proposed opt-in, closed, named normalizers (`utc-now`, `uuid-hex`, `pid`, `tmp-paths`, `abs-repo-root`, `py-runtime-exception`), Rust not copying randomness, and byte-identical Workflow exceptions; the Manager lane agreed with three counters (location-scoped normalizers with raw expected outputs; injectable seams in the Rust core; a strict condition on `py-runtime-exception`) and a cutover addition.
+- Outcome:
+  - Byte for byte stays the default. Normalization is opt-in per case from the closed set above, and each use declares its location: a JSON path in a JSON output, or a line regex for text and stderr. A matching value anywhere else is not replaced, and a normalizer replaces a value only when it matches the expected pattern.
+  - Expected outputs are stored raw (the recorded Python output stays auditable); normalization happens only inside the compare. An undeclared normalizer use is a FAIL. Every use is counted in the report.
+  - The Rust implementation uses its own clock and ids and does not copy randomness. `workflow-core` has `Clock`, `IdSource` and `TempRoot` seams, so function cases (which pass a fixed `now` where the Python takes one) and Rust's own tests need no normalizers; only CLI cases use them.
+  - The Workflow's own named exceptions (class name and message text) match byte for byte, because CLI JSON carries them. `py-runtime-exception` (a Python runtime exception such as `UnicodeEncodeError` or `KeyError` against the equivalent Rust failure) is allowed only when stdout, the exit code and the Workflow-level outcome (the envelope's error kind or refusal code) are byte-identical; stderr then compares by category. A defect-register note is required when the Python behaviour is itself a contract defect (an uncaught traceback where the contract promises a named refusal).
+  - At cutover the per-normalizer counts are part of "zero unexplained differences".
+- Decided by: both lanes.
+- Open point for step 3 (Manager lane, area owner, logged when decided): Python's `json.loads` accepts a lone-surrogate escape such as `"\ud800"` and fails only when writing, while serde_json refuses it at parse time, so a read-only command over such a state file would succeed in Python and fail in Rust. Default: the core's state reader keeps Python's acceptance (parity first). If the corpus scan of every state-file history (Controller lane) finds no such escape, the alternative of a defect-register entry plus one parity case is weighed against the cost of a tolerant parser path, and the choice is recorded here.
