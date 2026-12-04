@@ -144,7 +144,11 @@ source: `payload/`, `scripts/`, `.claude/`, `templates/`, `fixtures/`,
 `manifest.json` or a file of `tools/release/` whose name does not end in
 `_test.py`, unless the pull request carries the label `severe-hotfix`. The
 `pull_request` trigger includes `labeled` and `unlabeled`, so a label change
-re-runs it. Nothing under `rust/` is frozen. The changed files are listed
+re-runs it. A `severe-hotfix` pull request also needs the
+`workflow-conformance` check: while the Rust port keeps it advisory (D-014),
+the owner re-applies the ruleset with it required before such a pull request
+merges, waits for its green run, and removes it again afterwards. Nothing
+under `rust/` is frozen. The changed files are listed
 NUL-separated, unquoted and without rename detection, so a rename or a
 non-ASCII name cannot dodge a path. The `_test.py` exemption is deliberate:
 the release-source tests stay editable during the freeze while the tools
