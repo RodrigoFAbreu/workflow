@@ -1,0 +1,38 @@
+{
+  "id": "git-checkpoint-entry-bytes-utf32-surrogate",
+  "kind": "function",
+  "description": "a UTF-32 surrogate code point: Python decodes it (surrogatepass), Rust refuses it (DIV-LONE-SURROGATE)",
+  "function": {
+    "python": "workflow_state._checkpoint_entry_at",
+    "rust_op": "git.checkpoint_entry_at",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c0}}",
+    "wi1",
+    "cp1"
+  ],
+  "kwargs": {
+    "required": false
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": {
+            "base64": "AAAAewAAACIAAAB4AAAAIgAAADoAAAAgAAAAIgAA3AAAAAAiAAAALAAAACAAAAAiAAAAdwAAAG8AAAByAAAAawAAAF8AAABpAAAAdAAAAGUAAABtAAAAcwAAACIAAAA6AAAAIAAAAHsAAAB9AAAAfQ=="
+          }
+        },
+        "message": "utf32-surrogate\n"
+      }
+    ]
+  },
+  "defect": "DIV-LONE-SURROGATE"
+}

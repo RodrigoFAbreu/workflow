@@ -1,0 +1,37 @@
+{
+  "id": "git-checkpoint-entry-bytes-utf16-odd-length",
+  "kind": "function",
+  "description": "an odd byte count: truncated data, the utf-16-le codec text",
+  "function": {
+    "python": "workflow_state._checkpoint_entry_at",
+    "rust_op": "git.checkpoint_entry_at",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c0}}",
+    "wi1",
+    "cp1"
+  ],
+  "kwargs": {
+    "required": false
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": {
+            "base64": "//57AAoAIAAgACIAcwBjAGgAZQBtAGEAXwB2AGUAcgBzAGkAbwBuACIAOgAgADEALAAKACAAIAAiAHcAbwByAGsAXwBpAHQAZQBtAHMAIgA6ACAAewAKACAAIAAgACAAIgB3AGkAMQAiADoAIAB7AAoAIAAgACAAIAAgACAAIgBwAGgAYQBzAGUAIgA6ACAAIgBJAE0AUABMAEUATQBFAE4AVABJAE4ARwAiACwACgAgACAAIAAgACAAIAAiAGMAaABlAGMAawBwAG8AaQBuAHQAcwAiADoAIAB7AAoAIAAgACAAIAAgACAAIAAgACIAYwBwADEAIgA6ACAAewAKACAAIAAgACAAIAAgACAAIAAgACAAIgBzAHQAYQB0AHUAcwAiADoAIAAiAEMATwBNAFAATABFAFQARQAiAAoAIAAgACAAIAAgACAAIAAgAH0ACgAgACAAIAAgACAAIAB9AAoAIAAgACAAIAB9AAoAIAAgAH0ACgB9AAoAeA=="
+          }
+        },
+        "message": "utf16-odd-length\n"
+      }
+    ]
+  }
+}

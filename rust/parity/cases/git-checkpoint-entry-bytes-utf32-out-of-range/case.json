@@ -1,0 +1,37 @@
+{
+  "id": "git-checkpoint-entry-bytes-utf32-out-of-range",
+  "kind": "function",
+  "description": "a UTF-32 code point past 0x10FFFF: the codec error text",
+  "function": {
+    "python": "workflow_state._checkpoint_entry_at",
+    "rust_op": "git.checkpoint_entry_at",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c0}}",
+    "wi1",
+    "cp1"
+  ],
+  "kwargs": {
+    "required": false
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": {
+            "base64": "ewAAACIAAAB4AAAAIgAAADoAAAAgAAAAIgAAAAAAEQAiAAAAfQAAAA=="
+          }
+        },
+        "message": "utf32-out-of-range\n"
+      }
+    ]
+  }
+}
