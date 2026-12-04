@@ -14,6 +14,7 @@ import difflib
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -57,10 +58,10 @@ class Case:
             if not k.startswith(ALLOWED_ENV_PREFIXES):
                 raise HarnessError("%s: env %s not allowlisted (prefixes %s)" % (self.id, k, ALLOWED_ENV_PREFIXES))
         self.defect = s.get("defect")
-        self.normalize = list(s.get("normalize", []))
-        for n in self.normalize:
-            if n not in NORMALIZERS:
-                raise HarnessError("%s: unknown normalizer %r" % (self.id, n))
+        self.normalize = [parse_use(self.id, u) for u in s.get("normalize", [])]
+        self.runtime_exception = any(u["name"] == "py-runtime-exception" for u in self.normalize)
+        if self.runtime_exception and not (s.get("defect") or s.get("runtime_exception_note")):
+            raise HarnessError("%s: py-runtime-exception needs a defect id or runtime_exception_note" % self.id)
         self.timeout = float(s.get("timeout", DEFAULT_TIMEOUT))
         self.stdin = s.get("stdin", "")
         if self.defect is not None:
@@ -205,26 +206,218 @@ def run_side(case, side):
             "stdout": proc.stdout, "stderr": proc.stderr, "exit_code": proc.returncode,
             "files": after, "deleted": sorted(before - set(after)),
         }
-        return normalize(case, res, {str(cwd): "<CWD>", str(home): "<HOME>", str(tmp): "<TMP>"})
+        res["root"], res["repo"] = str(tmp), str(REPO)
+        return res
 
 
-def _norm_paths(data, repl):
-    for k, v in repl.items():
-        data = data.replace(k.encode(), v.encode())
-    return data
+# -------------------------------------------------------------- normalizers
+# D-005: a closed set of named normalizers. Each use in case.json is
+# {"name": ..., "where": ...}. A value is replaced only at the declared
+# location AND when it matches the normalizer's pattern; everywhere else it
+# stays raw and a difference FAILs. Expected outputs are stored raw; both
+# sides are normalized only inside the compare.
 
-
-NORMALIZERS = {
-    # Replace the random temp root, cwd and home paths in stdout and stderr.
-    "tmp-paths": lambda res, repl: {**res, "stdout": _norm_paths(res["stdout"], repl),
-                                    "stderr": _norm_paths(res["stderr"], repl)},
+_PATTERNS = {
+    "utc-now": r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z",
+    "uuid-hex": r"(?<![0-9a-fA-F])[0-9a-f]{32}(?![0-9a-fA-F])",
+    "pid": r"(?<!\d)\d+(?!\d)",
 }
+_PLACEHOLDER = {"utc-now": "<utc-now>", "uuid-hex": "<uuid-hex>", "pid": "<pid>",
+                "tmp-paths": "<ROOT>", "abs-repo-root": "<REPO>"}
+NORMALIZERS = set(_PLACEHOLDER) | {"py-runtime-exception"}
+_WHERE = (re.compile(r"^(?P<t>stdout|stderr)(?::(?P<m>\$.*|re:.*))?$"),
+          re.compile(r"^file:(?P<f>.+?):(?P<m>\$.*|re:.*)$"))
 
 
-def normalize(case, res, repl):
-    for n in case.normalize:
-        res = NORMALIZERS[n](res, repl)
-    return res
+def parse_use(case_id, use):
+    if not isinstance(use, dict) or set(use) != {"name", "where"}:
+        raise HarnessError('%s: normalize entries are {"name", "where"} objects' % case_id)
+    name, where = use["name"], use["where"]
+    if name not in NORMALIZERS:
+        raise HarnessError("%s: unknown normalizer %r" % (case_id, name))
+    if name == "py-runtime-exception":
+        if where != "stderr":
+            raise HarnessError('%s: py-runtime-exception must be declared with where "stderr"' % case_id)
+        return {"name": name, "where": where, "target": "stderr", "file": None, "mode": None}
+    for rx in _WHERE:
+        m = rx.match(where)
+        if m and m.group("m"):
+            d = m.groupdict()
+            mode = d["m"]
+            if mode.startswith("re:"):
+                try:
+                    re.compile(mode[3:])
+                except re.error as exc:
+                    raise HarnessError("%s: bad regex in %r: %s" % (case_id, where, exc))
+            return {"name": name, "where": where, "target": d.get("t") or "file", "file": d.get("f"), "mode": mode}
+    raise HarnessError("%s: bad where %r (use stdout:$.path, stderr:re:REGEX, file:PATH:$.path, file:PATH:re:REGEX)"
+                       % (case_id, where))
+
+
+def _ws(t, i):
+    while i < len(t) and t[i] in " \t\r\n":
+        i += 1
+    return i
+
+
+def _json_spans(t, i=0):
+    """Parse JSON text keeping byte spans: returns (node, end). A node is
+    ("obj", start, end, [(key, node)]), ("arr", start, end, [node]) or
+    ("val", start, end, value)."""
+    i = _ws(t, i)
+    start = i
+    if t[i] == "{":
+        i, items = _ws(t, i + 1), []
+        if t[i] == "}":
+            return ("obj", start, i + 1, items), i + 1
+        while True:
+            key, i = json.JSONDecoder().raw_decode(t, _ws(t, i))
+            i = _ws(t, i)
+            if t[i] != ":":
+                raise ValueError("expected ':'")
+            node, i = _json_spans(t, i + 1)
+            items.append((key, node))
+            i = _ws(t, i)
+            if t[i] == ",":
+                i += 1
+            elif t[i] == "}":
+                return ("obj", start, i + 1, items), i + 1
+            else:
+                raise ValueError("expected ',' or '}'")
+    if t[i] == "[":
+        i, items = _ws(t, i + 1), []
+        if t[i] == "]":
+            return ("arr", start, i + 1, items), i + 1
+        while True:
+            node, i = _json_spans(t, i)
+            items.append(node)
+            i = _ws(t, i)
+            if t[i] == ",":
+                i += 1
+            elif t[i] == "]":
+                return ("arr", start, i + 1, items), i + 1
+            else:
+                raise ValueError("expected ',' or ']'")
+    val, end = json.JSONDecoder().raw_decode(t, i)
+    return ("val", start, end, val), end
+
+
+def _select(node, segs):
+    if not segs:
+        return [node]
+    seg, rest, out = segs[0], segs[1:], []
+    if node[0] == "obj":
+        for k, child in node[3]:
+            if seg == "*" or k == seg:
+                out += _select(child, rest)
+    elif node[0] == "arr":
+        for n, child in enumerate(node[3]):
+            if seg == "*" or seg == str(n):
+                out += _select(child, rest)
+    return out
+
+
+def _leaf_sub(name, raw, value, ctx):
+    """New raw text for a JSON leaf, or None when it does not match."""
+    if name in ("tmp-paths", "abs-repo-root"):
+        needle = ctx["root"] if name == "tmp-paths" else ctx["repo"]
+        if isinstance(value, str) and needle in raw:
+            return raw.replace(needle, _PLACEHOLDER[name]), raw.count(needle)
+        return None
+    if isinstance(value, bool) or not isinstance(value, (str, int)) or (isinstance(value, int) and name != "pid"):
+        return None
+    if re.fullmatch(_PATTERNS[name], str(value)):
+        return json.dumps(_PLACEHOLDER[name]), 1
+    return None
+
+
+def _norm_json(name, data, path, ctx):
+    try:
+        text = data.decode("utf-8")
+        root, _ = _json_spans(text)
+    except (ValueError, IndexError):
+        return data, 0
+    segs = path.split(".")[1:] if path != "$" else []
+    edits = []
+    for node in _select(root, segs):
+        if node[0] != "val":
+            continue
+        sub = _leaf_sub(name, text[node[1]:node[2]], node[3], ctx)
+        if sub:
+            edits.append((node[1], node[2], sub[0], sub[1]))
+    for st, en, new, _ in sorted(edits, reverse=True):
+        text = text[:st] + new + text[en:]
+    return text.encode("utf-8"), sum(e[3] for e in edits)
+
+
+def _norm_lines(name, data, line_re, ctx):
+    text, n, out = data.decode("latin-1"), 0, []
+    for line in text.splitlines(True):
+        if re.search(line_re, line):
+            if name in ("tmp-paths", "abs-repo-root"):
+                needle = ctx["root"] if name == "tmp-paths" else ctx["repo"]
+                k = line.count(needle)
+                line, n = line.replace(needle, _PLACEHOLDER[name]), n + k
+            else:
+                line, k = re.subn(_PATTERNS[name], _PLACEHOLDER[name], line)
+                n += k
+        out.append(line)
+    return "".join(out).encode("latin-1"), n
+
+
+def normalize(case, res, root):
+    """Apply the case's normalizers to a copy of a raw result. Returns
+    (normalized result, counts) where counts[i] is the number of values the
+    i-th declared use replaced (0 means the declaration is stale)."""
+    ctx = {"root": root, "repo": res["repo"]}
+    res = {**res, "files": {k: dict(v) for k, v in res["files"].items()}}
+    counts = []
+    for use in case.normalize:
+        name = use["name"]
+        if name == "py-runtime-exception":
+            counts.append(1 if res["stderr"] else 0)
+            continue
+        if use["target"] == "file":
+            ent = res["files"].get(use["file"])
+            data = ent["data"] if ent and ent["type"] == "file" else None
+        else:
+            data = res[use["target"]]
+        if data is None:
+            counts.append(0)
+            continue
+        mode = use["mode"]
+        new, n = (_norm_json(name, data, mode, ctx) if mode.startswith("$")
+                  else _norm_lines(name, data, mode[3:], ctx))
+        if use["target"] == "file":
+            res["files"][use["file"]]["data"] = new
+        else:
+            res[use["target"]] = new
+        counts.append(n)
+    return res, counts
+
+
+def tally(case, counts):
+    out = {}
+    for use, n in zip(case.normalize, counts):
+        out[use["name"]] = out.get(use["name"], 0) + n
+    return out
+
+
+def stale_report(case, counts_by_side):
+    msgs = []
+    for side, counts in counts_by_side:
+        for use, n in zip(case.normalize, counts):
+            if n == 0:
+                msgs.append("stale normalizer: %s at %s matched nothing on the %s side" % (use["name"], use["where"], side))
+    return msgs
+
+
+def exception_category(stderr):
+    lines = [l for l in stderr.decode("utf-8", "replace").splitlines() if l.strip()]
+    if not lines:
+        return None
+    line = lines[-1] if lines[0].startswith("Traceback") else lines[0]
+    return line.split(":", 1)[0].strip().rsplit(".", 1)[-1]
 
 
 # -------------------------------------------------------------- expected I/O
@@ -234,6 +427,7 @@ def write_expected(case, res):
     if exp.exists():
         shutil.rmtree(exp)
     (exp / "files").mkdir(parents=True)
+    (exp / "meta.json").write_text(json.dumps({"root": res["root"], "repo": res["repo"]}) + "\n")
     (exp / "stdout").write_bytes(res["stdout"])
     (exp / "stderr").write_bytes(res["stderr"])
     (exp / "exit_code").write_text("%d\n" % res["exit_code"])
@@ -260,7 +454,8 @@ def read_expected(case):
             e["data"] = (exp / "files" / rel).read_bytes()
         files[rel] = e
     return {"stdout": (exp / "stdout").read_bytes(), "stderr": (exp / "stderr").read_bytes(),
-            "exit_code": int((exp / "exit_code").read_text()), "files": files, "deleted": man["deleted"]}
+            "exit_code": int((exp / "exit_code").read_text()), "files": files, "deleted": man["deleted"],
+            **json.loads((exp / "meta.json").read_text())}
 
 
 # ----------------------------------------------------------------- comparing
@@ -281,15 +476,19 @@ def text_diff(a, b, na, nb):
     return "".join(difflib.unified_diff(ta.splitlines(True), tb.splitlines(True), na, nb, n=2))
 
 
-def compare(want, got, wname, gname):
+def compare(want, got, wname, gname, exc_mode=False):
     """List of mismatch report strings; empty when identical."""
     out = []
-    for key in ("stdout", "stderr"):
+    for key in ("stdout",) if exc_mode else ("stdout", "stderr"):
         if want[key] != got[key]:
             out.append("%s differs: %s\n%s" % (key, first_diff(want[key], got[key]),
                                               text_diff(want[key], got[key], wname + "/" + key, gname + "/" + key)))
     if want["exit_code"] != got["exit_code"]:
         out.append("exit code differs: %s %d vs %s %d" % (wname, want["exit_code"], gname, got["exit_code"]))
+    if exc_mode:
+        cw, cg = exception_category(want["stderr"]), exception_category(got["stderr"])
+        if cw != cg:
+            out.append("stderr exception category differs (py-runtime-exception): %s %r vs %s %r" % (wname, cw, gname, cg))
     wf, gf = want["files"], got["files"]
     for rel in sorted(set(wf) | set(gf)):
         a, b = wf.get(rel), gf.get(rel)
@@ -315,44 +514,60 @@ def compare(want, got, wname, gname):
 # ------------------------------------------------------------------ commands
 
 def cmd_record(case):
-    first = run_side(case, "python")
+    first, second = run_side(case, "python"), run_side(case, "python")
     if first is None:
         raise HarnessError("%s: no python command" % case.id)
-    second = run_side(case, "python")
-    drift = compare(first, second, "run1", "run2")
+    n1, c1 = normalize(case, first, first["root"])
+    n2, c2 = normalize(case, second, second["root"])
+    stale = stale_report(case, [("python run 1", c1), ("python run 2", c2)])
+    if stale:
+        return "ERROR", "\n".join(stale), {}
+    drift = compare(n1, n2, "run1", "run2", exc_mode=case.runtime_exception)
     if drift:
-        return "ERROR", "python side is not deterministic under the hermetic environment:\n" + "\n".join(drift)
+        return "ERROR", ("python side is not deterministic outside the declared normalizer locations:\n"
+                         + "\n".join(drift)), {}
     write_expected(case, first)
     return "RECORDED", "exit %d, stdout %d B, stderr %d B, %d files" % (
-        first["exit_code"], len(first["stdout"]), len(first["stderr"]), len(first["files"]))
+        first["exit_code"], len(first["stdout"]), len(first["stderr"]), len(first["files"])), tally(case, c1)
 
 
-def with_defect(case, status, detail):
+def with_defect(case, status, detail, counts):
     if case.defect:
-        return status, "[defect %s] %s" % (case.defect, detail)
-    return status, detail
+        detail = "[defect %s] %s" % (case.defect, detail)
+    return status, detail, counts
+
+
+def judge(case, want, got, wname, gname, ok_detail):
+    nw, cw = normalize(case, want, want["root"])
+    ng, cg = normalize(case, got, got["root"])
+    counts = tally(case, cw)
+    stale = stale_report(case, [(wname, cw), (gname, cg)])
+    diffs = []
+    if case.runtime_exception:
+        # allowed only when stdout and the exit code are byte-identical
+        if nw["stdout"] != ng["stdout"] or nw["exit_code"] != ng["exit_code"]:
+            diffs.append("py-runtime-exception requires identical stdout and exit code")
+    diffs += compare(nw, ng, wname, gname, exc_mode=case.runtime_exception)
+    if stale or diffs:
+        return with_defect(case, "FAIL", "\n".join(stale + diffs), counts)
+    return with_defect(case, "PASS", ok_detail, counts)
 
 
 def cmd_check(case):
     want = read_expected(case)
     got = run_side(case, "rust")
     if got is None:
-        return "SKIP", "rust-missing"
-    diffs = compare(want, got, "python-expected", "rust")
-    if diffs:
-        return with_defect(case, "FAIL", "\n".join(diffs))
-    return with_defect(case, "PASS", "Rust reproduces the recorded Python behaviour" if case.defect else "")
+        return "SKIP", "rust-missing", {}
+    return judge(case, want, got, "python-expected", "rust",
+                 "Rust reproduces the recorded Python behaviour" if case.defect else "")
 
 
 def cmd_both(case):
     py = run_side(case, "python")
     rs = run_side(case, "rust")
     if rs is None:
-        return "SKIP", "rust-missing"
-    diffs = compare(py, rs, "python", "rust")
-    if diffs:
-        return with_defect(case, "FAIL", "\n".join(diffs))
-    return with_defect(case, "PASS", "")
+        return "SKIP", "rust-missing", {}
+    return judge(case, py, rs, "python", "rust", "")
 
 
 def cmd_list(_args):
@@ -378,7 +593,7 @@ def main(argv=None):
             print("ERROR: %s" % exc, file=sys.stderr)
             return 2
     fn = {"record": cmd_record, "check": cmd_check, "both": cmd_both}[args.command]
-    bad, counts = False, {}
+    bad, counts, norms = False, {}, {}
     try:
         cases = discover(args.target)
     except HarnessError as exc:
@@ -386,13 +601,20 @@ def main(argv=None):
         return 2
     for case in cases:
         try:
-            status, detail = fn(case)
+            status, detail, used = fn(case)
         except HarnessError as exc:
-            status, detail = "ERROR", str(exc)
+            status, detail, used = "ERROR", str(exc), {}
         counts[status] = counts.get(status, 0) + 1
+        for k, v in used.items():
+            norms[k] = norms.get(k, 0) + v
+        if used:
+            detail = (detail + "\n" if detail else "") + "normalizers: " + ", ".join(
+                "%s=%d" % kv for kv in sorted(used.items()))
         print("%-8s %s%s" % (status, case.id, (": " + detail) if detail else ""))
         bad |= status in ("FAIL", "ERROR")
     print("summary: " + ", ".join("%d %s" % (v, k) for k, v in sorted(counts.items())))
+    if norms:
+        print("normalizer uses: " + ", ".join("%s=%d" % kv for kv in sorted(norms.items())))
     return 1 if bad else 0
 
 

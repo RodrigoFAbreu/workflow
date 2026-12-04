@@ -145,11 +145,11 @@ class ParityTest(unittest.TestCase):
         d.mkdir(parents=True)
         (d / "case.json").write_text(json.dumps(
             {"id": "env", "kind": "cli", "argv": {"python": [PY, str(self.tmp / "env.py")], "rust": None},
-             "env": {"WF_X": "1"}, "normalize": ["tmp-paths"]}))
+             "env": {"WF_X": "1"}, "normalize": [{"name": "tmp-paths", "where": "stdout:re:."}]}))
         code, out = run("record", str(d))
         self.assertEqual(code, 0, out)
         seen = json.loads((d / "expected" / "stdout").read_text())
-        self.assertEqual(seen["HOME"], "<HOME>")
+        self.assertTrue(seen["HOME"].endswith("/home"))
         self.assertEqual(seen["TZ"], "UTC")
         self.assertEqual(seen["LC_ALL"], "C.UTF-8")
         self.assertEqual(seen["PYTHONHASHSEED"], "0")

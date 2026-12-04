@@ -13,7 +13,7 @@ python3 rust/parity/parity.py list
 python3 rust/parity/parity.py record <case|dir>   # run Python, write expected/
 python3 rust/parity/parity.py check  <case|dir>   # run Rust, diff against expected/
 python3 rust/parity/parity.py both   <case|dir>   # run both, diff against each other
-python3 rust/parity/test_parity.py                # the harness self-tests
+python3 -m unittest discover -s rust/parity -p 'test_*.py'   # the harness self-tests
 ```
 
 `<case|dir>` is a case directory, a bare id under `cases/`, or a directory
@@ -50,7 +50,8 @@ cases/<id>/
 | `cwd_tree` | true: copy `input/` into the temp cwd |
 | `env` | extra variables; names must start with `WF_`, `WORKFLOW_` or `PARITY_` |
 | `defect` | optional defect-register id (see below) |
-| `normalize` | optional named normalizers, empty by default; parity is byte for byte. `tmp-paths` rewrites the random temp root, cwd and home in stdout/stderr to `<TMP>`, `<CWD>`, `<HOME>` |
+| `normalize` | optional list of `{"name", "where"}` normalizer uses (see Normalizers); empty by default, parity is byte for byte |
+| `runtime_exception_note` | text; required with `py-runtime-exception` unless `defect` is set |
 | `timeout` | seconds, default 120 |
 
 Placeholders in argv: `{PYTHON}` (the running interpreter), `{WF}` (this
@@ -71,7 +72,43 @@ the `cwd/`, and an environment built from scratch (nothing is inherited except
 empty file), fixed `GIT_AUTHOR_*`/`GIT_COMMITTER_*` name, email and date,
 `GIT_TERMINAL_PROMPT=0` and `GIT_CEILING_DIRECTORIES` (so git never finds an
 outer repository). No `GIT_*` variable is inherited. Runs have a timeout.
-Anything that still prints a temp path needs the `tmp-paths` normalizer.
+Anything that still prints a temp path, a clock value or a pid needs a declared normalizer (below).
+
+## Normalizers (D-005)
+
+A closed set of named normalizers; each use in `case.json` is
+`{"name": ..., "where": ...}`:
+
+| name | pattern |
+|---|---|
+| `utc-now` | ISO-8601 UTC stamp, `2026-12-04T10:20:30Z` (optional fraction) |
+| `uuid-hex` | 32 lowercase hex digits |
+| `pid` | a decimal process id |
+| `tmp-paths` | the run's temp root, replaced by `<ROOT>` |
+| `abs-repo-root` | the absolute repository root, replaced by `<REPO>` |
+| `py-runtime-exception` | see below |
+
+`where` is `stdout:$.json.path`, `file:PATH:$.json.path` (path segments are keys,
+list indexes or `*`), or a line regex: `stdout:re:REGEX`, `stderr:re:REGEX`,
+`file:PATH:re:REGEX` (the regex selects lines; the normalizer's pattern is
+replaced inside them). A value is replaced only at a declared location and only
+when it matches the pattern; the same value anywhere else stays raw and a
+difference there FAILs.
+
+- Expected outputs are stored raw, exactly as Python produced them
+  (`expected/meta.json` keeps the temp root and repo root of the recording run).
+  Normalization is applied to both sides only inside the compare, and the
+  report counts uses per normalizer, per case and in total.
+- A declared location that matches nothing is a FAIL (`stale normalizer`), and
+  an ERROR at record time, so declarations cannot rot.
+- `record` runs Python twice and refuses when the runs differ outside the
+  declared locations.
+- `py-runtime-exception` (declared with `where: "stderr"`) is allowed only when
+  stdout and the exit code are byte-identical, and the case must carry a
+  `defect` id or a `runtime_exception_note`. stderr then compares by exception
+  category: for a Python traceback the last line, otherwise the first line, up
+  to the first `:`, with any module prefix dropped (`ValueError`, `KeyError`);
+  the rest is ignored.
 
 ## Function cases
 
