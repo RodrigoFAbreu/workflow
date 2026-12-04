@@ -1,0 +1,30 @@
+{
+  "id": "git5b-is-activated-unknown-head",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_is_activated",
+    "rust_op": "git.is_activated",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "nope"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

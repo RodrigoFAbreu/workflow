@@ -1,0 +1,35 @@
+{
+  "id": "git5b-diverges-hash-ok-then-blob-key-error",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_working_tree_diverges_from_commit",
+    "rust_op": "git.working_tree_diverges_from_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "HEAD",
+    [
+      {
+        "path": "a"
+      }
+    ]
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

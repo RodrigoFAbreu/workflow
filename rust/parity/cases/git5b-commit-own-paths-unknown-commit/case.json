@@ -1,0 +1,30 @@
+{
+  "id": "git5b-commit-own-paths-unknown-commit",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_commit_own_changed_paths",
+    "rust_op": "git.commit_own_changed_paths",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "nope"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

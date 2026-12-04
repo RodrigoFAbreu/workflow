@@ -1,0 +1,43 @@
+{
+  "id": "git5b-here-identity-other-branch",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_here_identity",
+    "rust_op": "git.here_identity",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "b": "1"
+        },
+        "message": "c1\n",
+        "branch": "feat/x"
+      }
+    ],
+    "checkout": "feat/x"
+  }
+}

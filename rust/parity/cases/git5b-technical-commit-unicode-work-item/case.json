@@ -1,0 +1,38 @@
+{
+  "id": "git5b-technical-commit-unicode-work-item",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_validate_technical_approval_commit",
+    "rust_op": "git.validate_technical_approval_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c1}}",
+    "w\u00e9\u4e2d"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w\\u00e9\\u4e2d\": {\n      \"phase\": \"AWAITING_TECHNICAL_APPROVAL\",\n      \"technical_approval\": null,\n      \"state_revision\": 1,\n      \"title\": \"t\",\n      \"last_transition\": \"a\"\n    }\n  }\n}\n"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w\\u00e9\\u4e2d\": {\n      \"phase\": \"I\",\n      \"technical_approval\": {},\n      \"state_revision\": 1,\n      \"title\": \"t\",\n      \"last_transition\": \"a\",\n      \"extra\": 1\n    }\n  }\n}\n"
+        },
+        "message": "c1\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "git5b-commit-own-paths-added",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_commit_own_changed_paths",
+    "rust_op": "git.commit_own_changed_paths",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c1}}"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "files": {
+          "f0": "x"
+        },
+        "message": "c0\n",
+        "id": "c0"
+      },
+      {
+        "files": {
+          "n": "1",
+          "d/m": "2"
+        },
+        "id": "c1",
+        "message": "c1\n"
+      }
+    ]
+  }
+}

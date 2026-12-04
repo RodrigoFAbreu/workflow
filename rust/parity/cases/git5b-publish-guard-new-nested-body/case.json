@@ -1,0 +1,45 @@
+{
+  "id": "git5b-publish-guard-new-nested-body",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_publish_guard",
+    "rust_op": "git.publish_guard",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    {
+      "lease_id": "lease-1",
+      "holder": "p1",
+      "mode": "destructive",
+      "z": {
+        "b": [
+          1,
+          2,
+          {
+            "c": null
+          }
+        ],
+        "a": "\u00e9"
+      }
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

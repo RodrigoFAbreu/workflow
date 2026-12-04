@@ -1,0 +1,40 @@
+{
+  "id": "git5b-hash-dirty-file-replaced-by-directory-listing",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_hash_dirty_paths",
+    "rust_op": "git.hash_dirty_paths",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "kwargs": {
+    "setup": [
+      {
+        "remove": "d"
+      },
+      {
+        "write": "d/inner",
+        "text": "1"
+      }
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "files": {
+          "d": "file"
+        },
+        "id": "c0",
+        "message": "c0\n"
+      }
+    ]
+  }
+}

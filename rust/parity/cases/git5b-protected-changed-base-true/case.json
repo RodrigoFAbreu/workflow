@@ -1,0 +1,57 @@
+{
+  "id": "git5b-protected-changed-base-true",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_any_protected_path_changed_since",
+    "rust_op": "git.any_protected_path_changed_since",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    true,
+    "HEAD",
+    {
+      "app/main.kt": "m"
+    },
+    {
+      "src/": "s"
+    },
+    {
+      "docs/x.md": "d"
+    },
+    {
+      "docs/gen/": "g"
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "files": {
+          "f0": "x"
+        },
+        "message": "c0\n",
+        "id": "c0"
+      },
+      {
+        "files": {
+          "f1": "x"
+        },
+        "message": "c1\n",
+        "id": "c1"
+      },
+      {
+        "files": {
+          "f2": "x"
+        },
+        "message": "c2\n",
+        "id": "c2"
+      }
+    ]
+  }
+}

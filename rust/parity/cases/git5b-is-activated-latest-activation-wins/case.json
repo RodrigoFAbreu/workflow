@@ -1,0 +1,43 @@
+{
+  "id": "git5b-is-activated-latest-activation-wins",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_is_activated",
+    "rust_op": "git.is_activated",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "t1",
+        "files": {
+          "f1": "x"
+        },
+        "message": "subject\n\nWorkflow-Rollback: 2.2\n"
+      },
+      {
+        "id": "t2",
+        "files": {
+          "f2": "x"
+        },
+        "message": "subject\n\nWorkflow-Activation: 2.1\n"
+      }
+    ]
+  }
+}

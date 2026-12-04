@@ -1,0 +1,35 @@
+{
+  "id": "git5b-hash-dirty-unreadable-subdir-file",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_hash_dirty_paths",
+    "rust_op": "git.hash_dirty_paths",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "files": {
+          "f0": "x"
+        },
+        "message": "c0\n",
+        "id": "c0"
+      }
+    ],
+    "untracked": {
+      "d/locked": "secret"
+    }
+  },
+  "chmod": {
+    "d/locked": "0o000"
+  }
+}

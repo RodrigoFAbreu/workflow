@@ -1,0 +1,47 @@
+{
+  "id": "git5b-witness-sha-symlink-refused",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_witness_sha256",
+    "rust_op": "git.witness_sha256",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "t.json",
+        "text": "{}"
+      },
+      {
+        "symlink": "{claims}/{token:w1}.amendment.json",
+        "to": "../../../t.json"
+      }
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

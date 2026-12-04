@@ -1,0 +1,43 @@
+{
+  "id": "git5b-verify-resume-subdirectory-root-mismatch",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_verify_dirty_resume_safety",
+    "rust_op": "git.verify_dirty_resume_safety",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "sub",
+    "w1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "file:sub/.ai-review/runtime/WORKTREE_IDENTITY.json:re:.*"
+    }
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "sub/.ai-review/runtime/WORKTREE_IDENTITY.json",
+        "text": "{\"repo_root\": \"{top}\", \"git_common_dir\": \"{common}\", \"worktree_root\": \"{top}\", \"generated_at\": \"2026-01-01T00:00:00Z\", \"expected_dirty_paths_by_work_item\": {\"w1\": []}}"
+      }
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "files": {
+          "sub/f": "1"
+        },
+        "id": "c0",
+        "message": "c0\n"
+      }
+    ]
+  }
+}

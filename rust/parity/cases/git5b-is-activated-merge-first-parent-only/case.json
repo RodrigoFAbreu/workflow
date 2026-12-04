@@ -1,0 +1,56 @@
+{
+  "id": "git5b-is-activated-merge-first-parent-only",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_is_activated",
+    "rust_op": "git.is_activated",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "side",
+        "files": {
+          "b": "1"
+        },
+        "message": "subject\n\nWorkflow-Activation: 2.2\n",
+        "branch": "side"
+      },
+      {
+        "id": "m1",
+        "files": {
+          "c": "1"
+        },
+        "message": "main work\n",
+        "branch": "main"
+      },
+      {
+        "id": "mg",
+        "files": {
+          "d": "1"
+        },
+        "message": "merge\n",
+        "parents": [
+          "side"
+        ]
+      }
+    ],
+    "checkout": "main"
+  }
+}

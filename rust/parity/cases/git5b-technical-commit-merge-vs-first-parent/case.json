@@ -1,0 +1,58 @@
+{
+  "id": "git5b-technical-commit-merge-vs-first-parent",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_validate_technical_approval_commit",
+    "rust_op": "git.validate_technical_approval_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:mg}}",
+    "w1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"work_items\": {\"w1\": {\"phase\": \"AWAITING_TECHNICAL_APPROVAL\", \"technical_approval\": null, \"state_revision\": 1, \"title\": \"t\", \"last_transition\": \"a\"}, \"w2\": {\"phase\": \"X\"}}}"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "side",
+        "files": {
+          "s": "1"
+        },
+        "message": "side\n",
+        "branch": "side"
+      },
+      {
+        "id": "m1",
+        "files": {
+          "m": "1"
+        },
+        "message": "m1\n",
+        "branch": "main"
+      },
+      {
+        "id": "mg",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"work_items\": {\"w1\": {\"phase\": \"I\", \"technical_approval\": {}, \"state_revision\": 1, \"title\": \"t\", \"last_transition\": \"a\"}, \"w2\": {\"phase\": \"X\"}}}"
+        },
+        "message": "merge\n",
+        "parents": [
+          "side"
+        ]
+      }
+    ],
+    "checkout": "main"
+  }
+}

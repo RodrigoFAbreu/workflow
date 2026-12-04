@@ -1,0 +1,19 @@
+{
+  "id": "git5b-commit-own-paths-missing-directory",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_commit_own_changed_paths",
+    "rust_op": "git.commit_own_changed_paths",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "nowhere",
+    "HEAD"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

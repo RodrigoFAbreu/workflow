@@ -1,0 +1,47 @@
+{
+  "id": "git5b-claim-record-odd-field-types",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_build_claim_record",
+    "rust_op": "git.build_claim_record",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    5,
+    null,
+    [
+      "now"
+    ]
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    },
+    {
+      "name": "uuid-hex",
+      "where": "stdout:re:owner_token"
+    }
+  ],
+  "kwargs": {
+    "adopted": "yes",
+    "takeover_count": "n"
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

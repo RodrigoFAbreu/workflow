@@ -1,0 +1,41 @@
+{
+  "id": "git5b-origination-null-state-path-is-default",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_checkpoint_origination_provable",
+    "rust_op": "git.checkpoint_origination_provable",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "cp1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "kwargs": {
+    "state_rel_path": null
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "s1",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"checkpoints\": {\n        \"cp1\": {\n          \"status\": \"COMPLETE\"\n        }\n      }\n    }\n  }\n}\n"
+        },
+        "message": "s1\n"
+      }
+    ]
+  }
+}

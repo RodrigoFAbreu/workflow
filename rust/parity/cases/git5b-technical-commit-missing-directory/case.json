@@ -1,0 +1,20 @@
+{
+  "id": "git5b-technical-commit-missing-directory",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_validate_technical_approval_commit",
+    "rust_op": "git.validate_technical_approval_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "nowhere",
+    "HEAD",
+    "w1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

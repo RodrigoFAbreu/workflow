@@ -1,0 +1,47 @@
+{
+  "id": "git5b-origination-branch-only-commit-counted",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_checkpoint_origination_provable",
+    "rust_op": "git.checkpoint_origination_provable",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "cp1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "m1",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"checkpoints\": {\n        \"cp1\": {\n          \"status\": \"COMPLETE\"\n        }\n      }\n    }\n  }\n}\n"
+        },
+        "message": "m1\n"
+      },
+      {
+        "id": "side",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"checkpoints\": {\n        \"cp1\": {\n          \"status\": \"IN_PROGRESS\"\n        }\n      }\n    }\n  }\n}\n"
+        },
+        "message": "side\n",
+        "branch": "side"
+      }
+    ],
+    "checkout": "main"
+  }
+}

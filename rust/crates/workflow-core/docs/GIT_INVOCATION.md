@@ -158,7 +158,7 @@ its Python line); the shim ops are `git.<function>` without the leading undersco
 
 - **Held back:** `_working_tree_diverges_from_commit` (13440) calls
   `workflow_fingerprint._hash_object`, a git-layer fingerprint function owned by step 2c
-  that is not in Rust yet.
+  that was not in Rust yet; it is ported in step 5b.
 - **Interpreter drivers** (`_load_and_run_named_test`, `_run_named_test_in_scratch`,
   `_run_verifier_driver`): the same `GitRunner` seam starts the interpreter (`-I -B -S
   <driver>`, environment `{"PATH": ...}` plus `extra_env`, `timeout=120`, text mode);
@@ -187,3 +187,49 @@ its Python line); the shim ops are `git.<function>` without the leading undersco
   nonexistent paths (`/no/such/...`, `/../../a`, `/no/such/./x/..`) through `_git_identity` and
   `_find_probed_worktree`.
 - `// TODO(3c-1): use pyfmt::ops` marks the four local JSON-value helpers to consolidate.
+
+## Step 5b: the claim, guard and lifecycle helpers and the history checks
+
+`src/git_transitions_5b.rs` ports the 38 functions of slice 5b and the held-back
+`_working_tree_diverges_from_commit`; the shim ops are `git.<function>` without the leading
+underscore (`src/git_transitions_5b_ops.rs`, reached through the end of the 5a dispatch), the
+Python wrappers are `g5b_*`, and the cases are `rust/parity/cases/git5b-*`.
+
+- **Nothing was ported twice.** The 3d primitives the functions need (`read_claim_bytes`,
+  `publish_claim_exclusive`, `validate_worktree_identity`, `local_identity_observation`, the
+  process registry of held primitives and guard locks) and the 5a functions (`git_identity`,
+  `dirty_paths`, `origination_reference_commits`, ...) are called, not copied. None of the 38
+  existed in 3d under another name (3d has `read_plan_approval_guard`, not `read_guard`).
+- **Where the types are `Value`.** What Python stores or prints as it came is a `serde_json`
+  `Value`: the fields of `_build_claim_record`, the claim of `claim_is_this_worktree`,
+  `_ownership_escape_hint` and `_attach_ownership_evidence`, the ids of
+  `_release_guard_path_locked`, the census, the version of `workflow_release_lags` and the root of
+  `_working_tree_release_is_current` (`Path(5)` is a `TypeError`). `work_item_id` and `gap_oid` are
+  `&str` in the core; the shim raises `'<type>' object has no attribute 'encode'` for any other
+  type before it calls them. The mappings of `any_protected_path_*` are passed as key lists; the
+  callers validate them.
+- **Exceptions that carry data.** `WorkflowError::set_attr` and `attr_mut` let
+  `_attach_ownership_evidence` set `ownership_evidence` in place; a failure part-way leaves what was
+  attached before it, as Python does. A refusal with `.evidence` answers `{"raised", "evidence"}` in
+  the wrapper and the op, so the evidence is compared too.
+- **Files under `.git`.** The case snapshot leaves `.git` out, so a case seeds the claim, guard and
+  witness files, a linked worktree or a held primitive with `setup` steps (`write`, `mkdir`,
+  `symlink`, `remove`, `git`, `note_primitive`; `{claims}`, `{top}`, `{common}`, `{token:ID}` and
+  `{lifecycle:ID}` in paths and texts), run by the same rules in the wrapper and in the op; the
+  writing ops (`_publish_guard`, `_release_guard_path_locked`) answer the claims directory's
+  contents and the held primitives afterwards.
+- **Randomness.** `_build_claim_record` draws `owner_token` from the `IdSource` seam; its cases
+  declare the `uuid-hex` normalizer on that line.
+- **Typed parameters traced to their Python producers (D-011).**
+  - `any_protected_path_*` mappings: the only callers pass `fingerprint.load_implementation_stage_classification(...)`, which returns `MappingProxyType(dict(...))` and validates every prefix key with `_validate_exclusion_prefixes`. A hand-written wrong type fails inside the loader (a different function, earlier). A non-`str` key can survive only in the two path mappings (`dict([[1, 2]])`); it never equals a `str` path, so a key list of the `str` keys is exact. Not reachable at this boundary.
+  - `work_item_id`: production values are CLI arguments or state dict keys (JSON object keys are always `str`); `work_item["work_item_id"]` is the one state value a hand edit could type wrongly. Only the path builders and what calls them (`claim_path`, `guard_path`, `guard_mutation_lock_path`, `lifecycle_lock_path`, `amendment_witness_path`, `read_guard`, `lifecycle_lock_held`, `assert_lifecycle_lock_held`, `read_amendment_witness_bytes`, `_witness_sha256`, `_publish_guard`) call `work_item_id.encode()`, so only they raise `'<type>' object has no attribute 'encode'` for a non-`str` id; a caller that holds a `Value` passes it through `git_transitions_5b::encode_arg`, as the shim does (cases `*-int-id-attribute-error`). `_ownership_escape_hint`, `_attach_ownership_evidence` and `verify_dirty_resume_safety` never encode: Python carries on and prints `repr(work_item_id)` (`no claim exists for 5 -- ...`), and `verify_dirty_resume_safety` tests `id not in <dict>` (a list or dict id is `TypeError: cannot use 'list' as a dict key`); these three take a `Value` and reproduce that (cases `*-id-int-*`, `verify-resume-id-*`). `scan_identity_reference`, `checkpoint_origination_provable` and `validate_technical_approval_commit` also never encode but pass the id to the shared 5a/git_state readers (`.get(id)` on decoded state, `repr`), which take `&str`; a non-`str` id has no production caller (state keys are `str`), so it is documented, not reproduced, and the shim refuses it as a bad request.
+  - `gap_oid`: `identity_gap_authorization_path` is called with `gap_observation_id(...)` (a sha256 hex digest) by `authorize_identity_reference_gap` and the identity query that reads an authorization, and with a caller-supplied `gap_oid` by `mark_identity_reference_gap_consumed`; no production caller passes a non-`str`. The shim raises the `.encode()` `AttributeError` for another type.
+  - `reviewed_implementation_head` (`older` of `_generation_record_interval_first_parent_members`) and `technical_approval["reviewed_content_commit"]` (`base` of `any_protected_path_changed_since`): hand-edited state values that Python only tests for truthiness. A truthy non-`str` reaches `subprocess` and raises `TypeError: expected str, bytes or os.PathLike object, not <type>`. Reproduced by `git_transitions_5b::fspath_arg` at the boundary (the first bad argument wins), with int, list, true, dict, null and float-valued cases.
+  - `_publish_guard` body `lease_id`: `secrets.token_hex(16)` built by `acquire_guard` (and its sibling at the guard takeover). Not reachable; a non-`str` lease is refused by the shim as outside the domain.
+  - `release_guard_path_locked(lease_id)`: `held.get("lease_id")` of a guard `read_guard` validated, or a caller value; typed as `Value` with the exact refusal, cases `release-guard-lease-*`.
+- **Temp names.** `_publish_guard`'s case replaces Python's `mkstemp` names with the counter `00000001` (the wrapper patches `tempfile._get_candidate_names`, the op uses `FixedRootTemp`), as the 3d cases do, so the `FileExistsError` text compares byte for byte.
+- **Scratch files in a recorded tree.** The `diverges-untracked-pyc*` and `*pycache*` cases write their `.pyc` and `__pycache__` fixtures with `setup` steps and remove them with `teardown` steps after the call, so no bytecode-named file is recorded (they are text fixtures, not bytecode, and neither side runs Python on them).
+- **`DIV-HASH-SEED-ORDER`.** `validate_technical_approval_commit` sorts the field diff of a
+  hand-edited work item (a list holding a str and an int); the `TypeError` operand order follows the
+  string-hash seed in Python, document order in Rust. Unit test
+  `technical_commit_field_diff_with_mixed_key_types_is_ordered_by_document_position`; no case.

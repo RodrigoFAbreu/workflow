@@ -1,0 +1,65 @@
+{
+  "id": "git5b-interval-members-merge-commit-as-older",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_generation_record_interval_first_parent_members",
+    "rust_op": "git.generation_record_interval_first_parent_members",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:mg}}",
+    "{{sha:m2}}"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "side",
+        "files": {
+          "s": "1"
+        },
+        "message": "side\n",
+        "branch": "side"
+      },
+      {
+        "id": "m1",
+        "files": {
+          "m": "1"
+        },
+        "message": "m1\n",
+        "branch": "main"
+      },
+      {
+        "id": "mg",
+        "files": {
+          "x": "1"
+        },
+        "message": "merge\n",
+        "parents": [
+          "side"
+        ]
+      },
+      {
+        "id": "m2",
+        "files": {
+          "y": "1"
+        },
+        "message": "m2\n"
+      }
+    ],
+    "checkout": "main"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "git5b-release-guard-lease-none-refused",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_release_guard_path_locked",
+    "rust_op": "git.release_guard_path_locked",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    null
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{claims}/{token:w1}.lease",
+        "text": "{\"lease_id\": \"lease-1\", \"holder\": \"p1\", \"mode\": \"destructive\"}"
+      }
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

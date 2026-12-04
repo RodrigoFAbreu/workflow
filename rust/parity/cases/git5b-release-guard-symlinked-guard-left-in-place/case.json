@@ -1,0 +1,43 @@
+{
+  "id": "git5b-release-guard-symlinked-guard-left-in-place",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_release_guard_path_locked",
+    "rust_op": "git.release_guard_path_locked",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "lease-1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "target.json",
+        "text": "{\"lease_id\": \"lease-1\", \"holder\": \"p1\", \"mode\": \"destructive\"}"
+      },
+      {
+        "symlink": "{claims}/{token:w1}.lease",
+        "to": "../../../target.json"
+      }
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

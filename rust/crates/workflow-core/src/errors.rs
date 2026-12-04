@@ -154,6 +154,23 @@ impl WorkflowError {
         self.attrs.iter().find(|(n, _)| *n == name).map(|(_, a)| a)
     }
 
+    /// `exc.<name> = value`: replaces the attribute or adds it (a Python exception takes any
+    /// attribute; step 5b's `_attach_ownership_evidence` sets `ownership_evidence`).
+    pub fn set_attr(&mut self, name: &'static str, attr: Attr) {
+        match self.attrs.iter_mut().find(|(n, _)| *n == name) {
+            Some(slot) => slot.1 = attr,
+            None => self.attrs.push((name, attr)),
+        }
+    }
+
+    /// A structured attribute by name, for in-place edits (`exc.ownership_evidence[k] = v`).
+    pub fn attr_mut(&mut self, name: &str) -> Option<&mut Attr> {
+        self.attrs
+            .iter_mut()
+            .find(|(n, _)| *n == name)
+            .map(|(_, a)| a)
+    }
+
     /// The text of the parity exception frame: `Class: message`.
     pub fn frame_text(&self) -> String {
         format!("{}: {}", self.class, self.message)
