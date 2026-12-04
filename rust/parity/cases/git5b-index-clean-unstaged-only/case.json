@@ -1,0 +1,35 @@
+{
+  "id": "git5b-index-clean-unstaged-only",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_assert_plan_approval_index_clean",
+    "rust_op": "git.assert_plan_approval_index_clean",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "files": {
+          "d": "1"
+        },
+        "id": "c0",
+        "message": "c0\n"
+      }
+    ],
+    "unstaged": {
+      "d": "2"
+    },
+    "untracked": {
+      "u": "1"
+    }
+  }
+}

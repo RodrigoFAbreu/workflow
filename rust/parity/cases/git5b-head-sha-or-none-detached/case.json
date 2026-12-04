@@ -1,0 +1,37 @@
+{
+  "id": "git5b-head-sha-or-none-detached",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_head_sha_or_none",
+    "rust_op": "git.head_sha_or_none",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "files": {
+          "f0": "x"
+        },
+        "message": "c0\n",
+        "id": "c0"
+      },
+      {
+        "files": {
+          "f1": "x"
+        },
+        "message": "c1\n",
+        "id": "c1"
+      }
+    ],
+    "checkout": "c0"
+  }
+}

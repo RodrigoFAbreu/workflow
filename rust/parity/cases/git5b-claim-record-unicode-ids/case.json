@@ -1,0 +1,41 @@
+{
+  "id": "git5b-claim-record-unicode-ids",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_build_claim_record",
+    "rust_op": "git.build_claim_record",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w\u00e9\u4e2d",
+    "c'p\"",
+    "t\u00e9"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    },
+    {
+      "name": "uuid-hex",
+      "where": "stdout:re:owner_token"
+    }
+  ],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

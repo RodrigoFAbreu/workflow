@@ -1,0 +1,34 @@
+{
+  "id": "git5b-claim-this-worktree-worktree-root-differs",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_claim_is_this_worktree",
+    "rust_op": "git.claim_is_this_worktree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "repo_root": "{top}",
+      "git_common_dir": "{common}",
+      "worktree_root": "/x"
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

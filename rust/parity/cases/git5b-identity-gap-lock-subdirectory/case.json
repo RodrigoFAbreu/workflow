@@ -1,0 +1,34 @@
+{
+  "id": "git5b-identity-gap-lock-subdirectory",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_identity_gap_lock_path",
+    "rust_op": "git.identity_gap_lock_path",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "sub"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "repo": {
+    "commits": [
+      {
+        "files": {
+          "sub/f": "1"
+        },
+        "id": "c0",
+        "message": "c0\n"
+      }
+    ]
+  }
+}

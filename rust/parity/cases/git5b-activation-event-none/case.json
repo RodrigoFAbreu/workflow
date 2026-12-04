@@ -1,0 +1,36 @@
+{
+  "id": "git5b-activation-event-none",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_find_latest_activation_event",
+    "rust_op": "git.find_latest_activation_event",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "t1",
+        "files": {
+          "f1": "x"
+        },
+        "message": "plain\n"
+      }
+    ]
+  }
+}

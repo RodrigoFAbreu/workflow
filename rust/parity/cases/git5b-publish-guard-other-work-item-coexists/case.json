@@ -1,0 +1,43 @@
+{
+  "id": "git5b-publish-guard-other-work-item-coexists",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_publish_guard",
+    "rust_op": "git.publish_guard",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w2",
+    {
+      "lease_id": "lease-1",
+      "holder": "p1",
+      "mode": "destructive"
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{claims}/{token:w1}.lease",
+        "text": "{\"lease_id\": \"old\"}"
+      }
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

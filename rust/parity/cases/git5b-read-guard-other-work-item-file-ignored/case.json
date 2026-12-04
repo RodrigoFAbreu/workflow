@@ -1,0 +1,38 @@
+{
+  "id": "git5b-read-guard-other-work-item-file-ignored",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_read_guard",
+    "rust_op": "git.read_guard",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w2"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{claims}/{token:w1}.lease",
+        "text": "{\"lease_id\": \"lease-1\", \"holder\": \"p1\", \"mode\": \"destructive\"}"
+      }
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

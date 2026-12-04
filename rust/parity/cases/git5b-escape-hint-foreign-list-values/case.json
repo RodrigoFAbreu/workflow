@@ -1,0 +1,38 @@
+{
+  "id": "git5b-escape-hint-foreign-list-values",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_ownership_escape_hint",
+    "rust_op": "git.ownership_escape_hint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    {
+      "checkpoint_id": [
+        "a"
+      ],
+      "worktree_root": {
+        "b": 1
+      }
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

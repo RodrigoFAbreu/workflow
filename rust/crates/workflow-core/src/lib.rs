@@ -12,6 +12,8 @@ pub mod git;
 pub mod git_fingerprint;
 pub mod git_state;
 pub mod git_transitions;
+pub mod git_transitions_5b;
+pub mod git_transitions_5b_ops;
 pub mod git_transitions_ops;
 pub mod ids;
 pub mod json;

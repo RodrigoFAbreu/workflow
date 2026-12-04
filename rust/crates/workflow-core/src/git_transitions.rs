@@ -85,7 +85,7 @@ fn units_of(s: &str) -> PyStr {
 }
 
 /// `[line for line in text.splitlines() if line]`.
-fn nonempty_lines(text: &str) -> Vec<String> {
+pub(crate) fn nonempty_lines(text: &str) -> Vec<String> {
     splitlines(text, false)
         .into_iter()
         .filter(|l| !l.is_empty())
@@ -103,7 +103,7 @@ fn nul_set(text: &str) -> BTreeSet<String> {
 
 /// `git rev-parse <commit>^` through `_run`, stripped (the parent lookup of the
 /// per-commit state diffs).
-fn parent_of(git: &dyn GitRunner, repo_root: &Path, commit: &str) -> R<String> {
+pub(crate) fn parent_of(git: &dyn GitRunner, repo_root: &Path, commit: &str) -> R<String> {
     let out = run_text(
         git,
         &["git", "rev-parse", &format!("{commit}^")],
@@ -171,7 +171,7 @@ pub fn git_path_set(git: &dyn GitRunner, args: &[&str], repo_root: &Path) -> R<B
 }
 
 /// `sorted(paths)` as `repr(list[str])`.
-fn repr_sorted(paths: &BTreeSet<PyStr>) -> String {
+pub(crate) fn repr_sorted(paths: &BTreeSet<PyStr>) -> String {
     let items: Vec<String> = paths.iter().map(|p| py_repr_code_points(p)).collect();
     format!("[{}]", items.join(", "))
 }
@@ -1321,7 +1321,7 @@ fn differing_keys(a: &Value, b: &Value, membership: bool, exclude: Option<&str>)
 }
 
 /// `repr(list)` of already-sorted keys.
-fn repr_values(keys: &[Value]) -> String {
+pub(crate) fn repr_values(keys: &[Value]) -> String {
     format!(
         "[{}]",
         keys.iter()
@@ -1347,17 +1347,28 @@ pub fn work_item_field_diff(
     commit: &str,
     work_item_id: &str,
 ) -> R<Vec<Value>> {
+    Ok(sorted_for_frame(work_item_field_diff_set(
+        git,
+        repo_root,
+        commit,
+        work_item_id,
+    )?))
+}
+
+/// The set `_work_item_field_diff` returns, in its iteration order (the callers sort it or
+/// test membership; step 5b's `validate_technical_approval_commit`).
+pub(crate) fn work_item_field_diff_set(
+    git: &dyn GitRunner,
+    repo_root: &Path,
+    commit: &str,
+    work_item_id: &str,
+) -> R<Vec<Value>> {
     let (before, after) = parent_and_commit_states(git, repo_root, commit)?;
     let before_items = get_or_empty(&before, "work_items")?;
     let after_items = get_or_empty(&after, "work_items")?;
     let before_item = get_or_empty(&before_items, work_item_id)?;
     let after_item = get_or_empty(&after_items, work_item_id)?;
-    Ok(sorted_for_frame(differing_keys(
-        &before_item,
-        &after_item,
-        true,
-        None,
-    )?))
+    differing_keys(&before_item, &after_item, true, None)
 }
 
 /// `.items()` of a state that must be a dict, minus `work_items`.

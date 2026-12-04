@@ -1,0 +1,33 @@
+{
+  "id": "git5b-package-subtree-quoted-names",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5b_package_tracked_subtree",
+    "rust_op": "git.package_tracked_subtree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c0}}",
+    "pkg"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "files": {
+          "pkg/it's.py": "1",
+          "pkg/a b.py": "1",
+          "pkg/q\"d.py": "1"
+        },
+        "id": "c0",
+        "message": "c0\n"
+      }
+    ]
+  }
+}
