@@ -11,11 +11,16 @@
   },
   "args": [
     ".",
-    "t\u00e9st.\u65e5"
+    "tést.日"
   ],
   "cwd_tree": false,
   "env": {},
-  "normalize": [],
+  "normalize": [
+    {
+      "name": "py-stdlib-path",
+      "where": "stdout:re:."
+    }
+  ],
   "repo": {
     "commits": [
       {

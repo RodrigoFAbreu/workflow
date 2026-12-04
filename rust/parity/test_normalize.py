@@ -191,3 +191,74 @@ class RuntimeExceptionTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EnvironmentNormalizerTest(unittest.TestCase):
+    """py-stdlib-path and git-binary-payload (D-016): a recording made on one
+    machine must pass on another."""
+
+    @staticmethod
+    def norm(name, text, where="stdout:re:."):
+        case = mock_case([{"name": name, "where": where}])
+        res = {"stdout": text.encode("latin-1"), "stderr": b"", "files": {}, "repo": "/r"}
+        out, counts = parity.normalize(case, res, "/root")
+        return out["stdout"].decode("latin-1"), counts
+
+    def test_stdlib_path_recorded_elsewhere_matches(self):
+        rec = '  File "/usr/lib/python3.14/unittest/loader.py", line 137, in loadTestsFromName\n    module = __import__(module_name)\n'
+        ci = '  File "/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/unittest/loader.py", line 137, in loadTestsFromName\n    module = __import__(module_name)\n'
+        a, ca = self.norm("py-stdlib-path", rec)
+        b, cb = self.norm("py-stdlib-path", ci)
+        self.assertEqual(a, b)
+        self.assertEqual((ca, cb), ([1], [1]))
+        self.assertIn('"<stdlib>/unittest/loader.py", line 137', a)
+
+    def test_stdlib_path_in_json_escaped_text(self):
+        a, _ = self.norm("py-stdlib-path", r'[false,"Traceback:\n  File \"/usr/lib/python3.14/x.py\", line 1"]')
+        self.assertIn(r'File \"<stdlib>/x.py\", line 1', a)
+
+    def test_stdlib_path_stays_narrow(self):
+        # the file name, the line number and the source line still differ
+        base = '  File "/usr/lib/python3.14/a.py", line 1, in f\n    x = 1\n'
+        for other in (base.replace("a.py", "b.py"), base.replace("line 1", "line 2"), base.replace("x = 1", "x = 2")):
+            self.assertNotEqual(self.norm("py-stdlib-path", base)[0], self.norm("py-stdlib-path", other)[0])
+        text, counts = self.norm("py-stdlib-path", "/home/u/project/lib/other.py\n")
+        self.assertEqual((text, counts), ("/home/u/project/lib/other.py\n", [0]))
+
+    def test_binary_payload_other_zlib(self):
+        import base64
+        import zlib
+        data = bytes(range(256))
+        head = "diff --git a/b b/b\nindex 1..2 100644\nGIT binary patch\nliteral 256\n"
+
+        def hunk(comp):  # git's base85 payload lines, 52 bytes per line
+            lines = []
+            for i in range(0, len(comp), 52):
+                chunk = comp[i:i + 52]
+                lines.append(chr(ord("A") + len(chunk) - 1) + base64.b85encode(chunk).decode())
+            return head + "\n".join(lines) + "\n\n"
+        stock = zlib.compress(data, 9)
+        other = zlib.compress(data, 1)  # a different compressor setting stands for zlib-ng
+        self.assertNotEqual(stock, other)
+        a, ca = self.norm("git-binary-payload", hunk(stock))
+        b, cb = self.norm("git-binary-payload", hunk(other))
+        self.assertEqual(a, b)
+        self.assertEqual(a, head + "<zlib-payload>\n\n")
+        self.assertTrue(ca[0] >= 1 and cb[0] >= 1)
+
+    def test_binary_payload_header_and_text_stay_compared(self):
+        t = "GIT binary patch\nliteral 256\nzcmZ\n\nzcmZ is plain text\n"
+        out, _ = self.norm("git-binary-payload", t)
+        self.assertEqual(out, "GIT binary patch\nliteral 256\n<zlib-payload>\n\nzcmZ is plain text\n")
+        self.assertNotEqual(self.norm("git-binary-payload", t.replace("256", "257"))[0], out)
+
+    def test_line_locations_only(self):
+        for name in ("py-stdlib-path", "git-binary-payload"):
+            with self.assertRaises(parity.HarnessError):
+                parity.parse_use("t", {"name": name, "where": "stdout:$.a"})
+
+
+def mock_case(uses):
+    class C:
+        normalize = [parity.parse_use("t", u) for u in uses]
+    return C()
