@@ -1,0 +1,17 @@
+{
+  "id": "protocol-verify-fixture",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "--repo-root",
+      ".",
+      "verify"
+    ],
+    "rust": null
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

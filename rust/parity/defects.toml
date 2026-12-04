@@ -1,0 +1,14 @@
+# Defect register: Python behaviour that is knowingly wrong but that Rust must
+# reproduce until the defect is fixed on its own, after cutover (D-001/D-002).
+#
+# A case names a register id in its case.json `defect` field. Such a case
+# passes only when Rust reproduces the recorded Python output byte for byte;
+# the report names the id. `example = true` entries are documentation: no real
+# case may use them (the harness refuses).
+
+[[defect]]
+id = "DEF-EXAMPLE"
+example = true
+description = "Illustrative entry: a Python function mis-sorts keys containing a hyphen; Rust copies the mis-sort."
+link = "https://github.com/RodrigoFAbreu/workflow/issues/0"
+cases = []

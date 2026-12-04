@@ -1,0 +1,21 @@
+{
+  "id": "state-serialize-non-ascii",
+  "kind": "function",
+  "description": "non-ASCII written as literal UTF-8, not escapes",
+  "function": {
+    "python": "workflow_state._serialize_state",
+    "rust_op": "state.serialize",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "title": "a \u2192 b \u2014 c \u00e9",
+      "emoji": "\ud83d\ude00"
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
