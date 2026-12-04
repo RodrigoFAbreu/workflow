@@ -87,8 +87,8 @@ stripped, bytes as `b'...'`. Signal names come from `signal.Signals`
 (all members, generated).
 
 Workflow-level exceptions built on top (`AmbiguousBaseError`,
-`LifecycleStateUnreadableError`, `CheckpointOwnershipStateMismatchError`, ...)
-are step 4b.
+`CheckpointOwnershipStateMismatchError`, ...) are raised by the step 4b
+functions (see below) as `wferr::Error::Named { class, message }`.
 
 ## Deterministic seams and the Python they replace
 
@@ -111,3 +111,40 @@ Process ids in temporary manifest names (D-005 `pid`) are not part of 4a.
 stdin per pattern, and compares exception class and text for real git
 failures, a missing cwd, undecodable output and a sample of UTF-8 decode
 errors. `tests/git_system.rs` runs `SystemGit` in scratch repositories.
+
+## Step 4b: the functions that run git
+
+`src/git_state.rs` (workflow_state.py), `src/git_fingerprint.rs`
+(workflow_fingerprint.py) and `src/trailers.rs` port the 25 functions of
+`state_layers.json` (`direct_git_workflow_state`, `direct_git_workflow_fingerprint`)
+over the seam above; each doc comment names the Python original and line. The
+shim ops are `git.<function>` (`src/parity_ops.rs`), and the cases are
+`rust/parity/cases/git-*`.
+
+- **Errors.** `wferr::Error` is `Git(GitError)` (the seam's `CalledProcessError`,
+  `UnicodeDecodeError`, `FileNotFoundError`, `RuntimeError`, ...) or
+  `Named { class, message }` for the Workflow's own classes and the builtins
+  the Python raises (`ValueError`, `IndexError`, `AttributeError`, `TypeError`).
+  Until the exception table of slice 3a is in this crate the classes are named
+  by string.
+- **JSON.** `pyjson::loads` is `json.loads(str)`: it validates the text the way
+  CPython's C scanner does and reproduces `JSONDecodeError` messages and
+  positions (compared with the real Python over every prefix and many single
+  mutations of sample documents in `tests/pyjson_python.rs`), then builds the
+  value with the state reader. Floats, lone surrogate escapes, `NaN`, nesting
+  beyond 127 and UTF-16/32 encoded bytes are Python-valid but outside the
+  parity domain (D-007): `LoadsError::OutOfDomain`, no case.
+- **Python behaviours reproduced.** `str.splitlines()` (U+2028 etc. split a
+  trailer line), `dict == dict` with `True == 1` and `-0 == 0`, `.get()` equality
+  where a missing key reads as `None` (`stage_scoped_state`), `Path` joins
+  and normalisation in error texts, `set(stored)` over a non-dict
+  `gate_evidence` (`TypeError` texts), an empty-string commit that is not
+  `None` (`git show :path` reads the index), a directory path accepted by
+  `cat-file -e`.
+- **The corpus test** (`tests/trailer_corpus.rs`) reads the private local trailer
+  corpus (not committed; skipped when absent) and checks the Rust trailer
+  parse, in key order, against Python's recorded answer for every record.
+- **Cases that need a `Path` or bytes argument** (a JSON argument is a `str`)
+  are `cli` cases: both sides read the same request on stdin, Python through a
+  small wrapper that turns `{"path": ...}` into `pathlib.Path` and
+  `{"b64": ...}` into bytes, then `git ls-files -s` shows the index.
