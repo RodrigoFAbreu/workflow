@@ -64,7 +64,7 @@ cases = []
 [[defect]]
 id = "DIV-RECON-RANGE"
 kind = "divergence"
-description = "An Items cell of the reconciliation table with a range of more than 5,000,000 items ('1-999999999'): CPython builds the list until it runs out of memory, Rust refuses it with MemoryError (slice 3c-2, _expand_reconciliation_items_cell and everything that parses a table; D-007: hand-edited plan text, no recorded plan has one). Unit-tested; no parity case can record a Python run that exhausts memory."
+description = "An Items cell of the reconciliation table with a range of more than 5,000,000 items ('1-999999999'), slice 3c-2 (_expand_reconciliation_items_cell and everything that parses a table; D-007: hand-edited plan text, no recorded plan has one). The 5,000,000 cap is Rust's own choice, not CPython's boundary: CPython builds the list up to its memory limit (1-5000001 and 0-5000000 work) where a Rust allocation that large aborts the process, so Rust refuses with MemoryError. Above sys.maxsize items both raise the same OverflowError ('Python int too large to convert to C ssize_t'), which has parity cases. Unit-tested; no case can record a Python run that exhausts memory."
 link = ""
 cases = []
 

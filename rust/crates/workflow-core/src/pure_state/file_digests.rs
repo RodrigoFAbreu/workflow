@@ -13,7 +13,7 @@ use crate::state_io::sha256_hex;
 /// A path with a NUL is a `ValueError`, which that `except` does not catch.
 pub fn state_file_digest(repo_root: &Path) -> Result<Option<String>, WorkflowError> {
     let full = py_join(repo_root, Path::new(DEFAULT_STATE_PATH));
-    refuse_nul_path(&full)?;
+    refuse_nul_path(&full, None)?;
     Ok(read_bytes(&full).ok().map(|bytes| sha256_hex(&bytes)))
 }
 
@@ -26,7 +26,7 @@ pub fn path_marker(path: &Path) -> Result<String, WorkflowError> {
         return Ok("directory".to_string());
     }
     let normal = py_normalize(path);
-    refuse_nul_path(&normal)?;
+    refuse_nul_path(&normal, None)?;
     Ok(match read_bytes(&normal) {
         Ok(bytes) => sha256_hex(&bytes),
         Err(fail) if fail.err.raw_os_error() == Some(2) => "absent".to_string(),

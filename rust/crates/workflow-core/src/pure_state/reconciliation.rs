@@ -72,6 +72,11 @@ pub fn split_markdown_table_row(line: &str) -> Vec<String> {
     cells
 }
 
+/// Whether `end - start` is above `sys.maxsize` (2**63 - 1), for `start < end`.
+fn range_len_exceeds_ssize(start: &PyInt, end: &PyInt) -> bool {
+    end.diff_u128(start).is_none_or(|d| d > i64::MAX as u128)
+}
+
 /// `_expand_reconciliation_items_cell(cell)` (line 12025): the item numbers an `Items` cell names
 /// (`'229-230, 233-241'`, `'166 (prose)'`); `ValueError` from `int()` for any other part.
 pub fn expand_reconciliation_items_cell(cell: &str) -> Result<Vec<PyInt>, WorkflowError> {
@@ -90,6 +95,13 @@ fn expand_with_cap(cell: &str, cap: usize) -> Result<Vec<PyInt>, WorkflowError> 
             let lo = py_int_from_str(py_strip(lo))?;
             let hi = py_int_from_str(py_strip(hi))?;
             let end = hi.plus_one();
+            // `list.extend(range(lo, end))` asks the range for its length first
+            if end > lo && range_len_exceeds_ssize(&lo, &end) {
+                return Err(WorkflowError::builtin(
+                    "OverflowError",
+                    "Python int too large to convert to C ssize_t",
+                ));
+            }
             let mut cur = lo;
             let mut count = 0usize;
             while cur < end {
@@ -243,7 +255,7 @@ pub fn parse_reconciliation_table_working_tree(
     plan_path: &str,
 ) -> Result<ReconTable, WorkflowError> {
     let full = py_join(Path::new(repo_root), Path::new(plan_path));
-    refuse_nul_path(&full)?;
+    refuse_nul_path(&full, None)?;
     let text = read_text(&full).map_err(|f| read_text_error(&full, f))?;
     parse_reconciliation_table_text(&text)
 }
@@ -385,6 +397,28 @@ mod tests {
             Err("ValueError: invalid literal for int() with base 10: '2-3'".to_string())
         );
         assert_eq!(items("\u{663}-\u{665}").unwrap().len(), 3);
+    }
+
+    #[test]
+    fn counts_above_ssize_are_an_overflow_error() {
+        for cell in [
+            "1-9223372036854775808",
+            "1-99999999999999999999",
+            "0-9223372036854775807",
+        ] {
+            assert_eq!(
+                expand_with_cap(cell, 10).unwrap_err().frame_text(),
+                "OverflowError: Python int too large to convert to C ssize_t",
+                "{cell}"
+            );
+        }
+        // the largest count CPython accepts is above the cap here: a MemoryError
+        assert_eq!(
+            expand_with_cap("1-9223372036854775807", 10)
+                .unwrap_err()
+                .frame_text(),
+            "MemoryError: "
+        );
     }
 
     #[test]

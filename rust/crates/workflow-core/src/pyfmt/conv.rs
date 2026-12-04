@@ -17,12 +17,20 @@ fn builtin(class: &'static str, message: impl Into<String>) -> WorkflowError {
     WorkflowError::builtin(class, message)
 }
 
-/// What `open()`, `os.mkdir` and the like raise for a path with a NUL: `ValueError`, not an
-/// `OSError` (so `except OSError` does not catch it).
-pub fn refuse_nul_path(path: &std::path::Path) -> Result<(), WorkflowError> {
+/// What a call raises for a path with a NUL: `ValueError`, not an `OSError` (so `except OSError`
+/// does not catch it). `open()`, `read_text` and `read_bytes` say `embedded null byte`
+/// (`call` is `None`); the `os` functions say `<call>: embedded null character in path`
+/// (`mkdir`, `stat`, `lstat`).
+pub fn refuse_nul_path(path: &std::path::Path, call: Option<&str>) -> Result<(), WorkflowError> {
     use std::os::unix::ffi::OsStrExt;
     if path.as_os_str().as_bytes().contains(&0) {
-        return Err(builtin("ValueError", "embedded null byte"));
+        return Err(builtin(
+            "ValueError",
+            match call {
+                None => "embedded null byte".to_string(),
+                Some(c) => format!("{c}: embedded null character in path"),
+            },
+        ));
     }
     Ok(())
 }
@@ -52,6 +60,73 @@ impl PyInt {
     pub fn plus_one(&self) -> PyInt {
         let (neg, digits) = py_int_plus_one(self.neg, &self.digits);
         PyInt { neg, digits }
+    }
+
+    /// `self - other` for `other <= self` when it fits a `u128`, `None` when it does not.
+    pub fn diff_u128(&self, other: &PyInt) -> Option<u128> {
+        // signed magnitudes: same sign subtracts, opposite signs add
+        let (a, b) = (self.digits.as_bytes(), other.digits.as_bytes());
+        let digits: Vec<u8> = if self.neg == other.neg {
+            let (big, small) = if (a.len(), a) >= (b.len(), b) {
+                (a, b)
+            } else {
+                (b, a)
+            };
+            let mut out = Vec::with_capacity(big.len());
+            let mut borrow = 0i16;
+            for i in 0..big.len() {
+                let x = (big[big.len() - 1 - i] - b'0') as i16;
+                let y = if i < small.len() {
+                    (small[small.len() - 1 - i] - b'0') as i16
+                } else {
+                    0
+                };
+                let mut d = x - y - borrow;
+                borrow = 0;
+                if d < 0 {
+                    d += 10;
+                    borrow = 1;
+                }
+                out.push(b'0' + d as u8);
+            }
+            out.reverse();
+            out
+        } else {
+            let mut out = Vec::with_capacity(a.len().max(b.len()) + 1);
+            let mut carry = 0u8;
+            for i in 0..a.len().max(b.len()) {
+                let x = if i < a.len() {
+                    a[a.len() - 1 - i] - b'0'
+                } else {
+                    0
+                };
+                let y = if i < b.len() {
+                    b[b.len() - 1 - i] - b'0'
+                } else {
+                    0
+                };
+                let d = x + y + carry;
+                out.push(b'0' + d % 10);
+                carry = d / 10;
+            }
+            if carry > 0 {
+                out.push(b'1');
+            }
+            out.reverse();
+            out
+        };
+        std::str::from_utf8(&digits)
+            .ok()?
+            .trim_start_matches('0')
+            .parse::<u128>()
+            .ok()
+            .or_else(|| {
+                if digits.iter().all(|c| *c == b'0') {
+                    Some(0)
+                } else {
+                    None
+                }
+            })
     }
 
     /// The value when it fits an `i64`.
@@ -388,6 +463,20 @@ mod tests {
         assert_eq!(
             shown.len(),
             "ValueError: invalid literal for int() with base 10: ".len() + 200
+        );
+    }
+
+    #[test]
+    fn differences() {
+        let n = |s: &str| py_int_from_str(s).unwrap();
+        assert_eq!(n("10").diff_u128(&n("3")), Some(7));
+        assert_eq!(n("3").diff_u128(&n("-4")), Some(7));
+        assert_eq!(n("-3").diff_u128(&n("-10")), Some(7));
+        assert_eq!(n("5").diff_u128(&n("5")), Some(0));
+        assert_eq!(n(&format!("1{}", "0".repeat(40))).diff_u128(&n("1")), None);
+        assert_eq!(
+            n("100000000000000000000").diff_u128(&n("99999999999999999999")),
+            Some(1)
         );
     }
 

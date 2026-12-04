@@ -316,9 +316,9 @@ pub fn write_finding_dispositions_record(
     let full = py_join(Path::new(repo_root), &record);
     // a NUL is a `ValueError` from `mkdir` (the parent) and from `open` (the file)
     let parent = py_parent(&full);
-    refuse_nul_path(&parent)?;
+    refuse_nul_path(&parent, Some("mkdir"))?;
     mkdir_parents_exist_ok(&parent)?;
-    refuse_nul_path(&full)?;
+    refuse_nul_path(&full, None)?;
     write_text(&full, &text)?;
     let mut paths = vec![record];
     let dispositions = finding_dispositions_path(work_item_id);

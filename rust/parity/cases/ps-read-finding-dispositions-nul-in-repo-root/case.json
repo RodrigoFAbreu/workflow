@@ -1,0 +1,20 @@
+{
+  "id": "ps-read-finding-dispositions-nul-in-repo-root",
+  "kind": "function",
+  "description": "nul-in-repo-root",
+  "function": {
+    "python": "parity_wrappers.ps_read_finding_dispositions",
+    "rust_op": "pure_state.read_finding_dispositions",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "a\u0000b",
+    "w"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}
