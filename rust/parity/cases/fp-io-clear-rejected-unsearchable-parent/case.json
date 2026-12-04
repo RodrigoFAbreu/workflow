@@ -1,0 +1,22 @@
+{
+  "id": "fp-io-clear-rejected-unsearchable-parent",
+  "kind": "function",
+  "description": "exists() is False when the parent cannot be searched",
+  "function": {
+    "python": "parity_wrappers.fp_clear_rejected_marker_if_present",
+    "rust_op": "fingerprint.clear_rejected_marker_if_present",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    ".ai-review": "0o000"
+  }
+}

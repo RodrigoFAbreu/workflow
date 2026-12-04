@@ -1,0 +1,22 @@
+{
+  "id": "ps-bundle-generation-record-role-work-item-supersedes",
+  "kind": "function",
+  "description": "work-item-supersedes",
+  "function": {
+    "python": "workflow_state._bundle_generation_record_role",
+    "rust_op": "pure_state._bundle_generation_record_role",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "Workflow-Work-Item": "w",
+      "Workflow-Supersedes": "y"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

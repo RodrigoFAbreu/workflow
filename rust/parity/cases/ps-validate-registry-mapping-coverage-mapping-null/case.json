@@ -1,0 +1,29 @@
+{
+  "id": "ps-validate-registry-mapping-coverage-mapping-null",
+  "kind": "function",
+  "description": "mapping-null",
+  "function": {
+    "python": "workflow_state.validate_registry_mapping_coverage",
+    "rust_op": "pure_state.validate_registry_mapping_coverage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": [
+        {
+          "id": "a"
+        },
+        {
+          "id": "b"
+        }
+      ]
+    },
+    null
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

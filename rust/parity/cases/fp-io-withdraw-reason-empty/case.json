@@ -1,0 +1,20 @@
+{
+  "id": "fp-io-withdraw-reason-empty",
+  "kind": "function",
+  "description": "an empty reason",
+  "function": {
+    "python": "parity_wrappers.fp_withdraw_bundle",
+    "rust_op": "fingerprint.withdraw_bundle",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    ""
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

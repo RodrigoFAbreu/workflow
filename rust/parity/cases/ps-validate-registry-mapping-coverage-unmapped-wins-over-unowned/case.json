@@ -1,0 +1,37 @@
+{
+  "id": "ps-validate-registry-mapping-coverage-unmapped-wins-over-unowned",
+  "kind": "function",
+  "description": "unmapped-wins-over-unowned",
+  "function": {
+    "python": "workflow_state.validate_registry_mapping_coverage",
+    "rust_op": "pure_state.validate_registry_mapping_coverage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": [
+        {
+          "id": "a"
+        },
+        {
+          "id": "b"
+        }
+      ]
+    },
+    {
+      "requirements": {
+        "R1": {
+          "checkpoint_ids": [
+            "z"
+          ]
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

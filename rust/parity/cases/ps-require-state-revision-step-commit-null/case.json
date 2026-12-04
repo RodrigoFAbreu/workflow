@@ -1,0 +1,26 @@
+{
+  "id": "ps-require-state-revision-step-commit-null",
+  "kind": "function",
+  "description": "commit-null",
+  "function": {
+    "python": "parity_wrappers.ps_require_state_revision_step",
+    "rust_op": "pure_state._require_state_revision_step",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    null,
+    {
+      "state_revision": 4
+    },
+    {
+      "state_revision": 4
+    },
+    "MalformedLegacyRetirementCommitError"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

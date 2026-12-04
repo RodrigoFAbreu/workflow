@@ -1,0 +1,31 @@
+{
+  "id": "ps-validate-witness-open-ignores-reservation",
+  "kind": "function",
+  "description": "open-ignores-reservation",
+  "function": {
+    "python": "parity_wrappers.ps_validate_witness",
+    "rust_op": "pure_state._validate_witness",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "x/w.json",
+    {
+      "schema_version": 1,
+      "work_item_id": "w",
+      "status": "OPEN",
+      "amendment_seq": 1,
+      "request_projection_sha256": "rp",
+      "previous": {
+        "status": "NONE"
+      },
+      "resolution_reservation": null
+    },
+    "w"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

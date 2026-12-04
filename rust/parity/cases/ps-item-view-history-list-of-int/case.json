@@ -1,0 +1,29 @@
+{
+  "id": "ps-item-view-history-list-of-int",
+  "kind": "function",
+  "description": "history-list-of-int",
+  "function": {
+    "python": "workflow_state._item_view",
+    "rust_op": "pure_state._item_view",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "w": {
+          "amendment_history": [
+            1
+          ]
+        }
+      }
+    },
+    "w",
+    "loc"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

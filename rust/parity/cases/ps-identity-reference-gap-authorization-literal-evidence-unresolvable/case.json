@@ -1,0 +1,25 @@
+{
+  "id": "ps-identity-reference-gap-authorization-literal-evidence-unresolvable",
+  "kind": "function",
+  "description": "evidence-unresolvable",
+  "function": {
+    "python": "workflow_state.identity_reference_gap_authorization_literal",
+    "rust_op": "pure_state.identity_reference_gap_authorization_literal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "w",
+    "cp",
+    {
+      "reference_unresolvable": true,
+      "work_item_id": "w",
+      "checkpoint_id": "cp"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

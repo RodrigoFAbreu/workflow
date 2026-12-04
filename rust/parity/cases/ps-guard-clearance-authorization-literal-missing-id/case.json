@@ -1,0 +1,21 @@
+{
+  "id": "ps-guard-clearance-authorization-literal-missing-id",
+  "kind": "function",
+  "description": "missing-id",
+  "function": {
+    "python": "workflow_state.guard_clearance_authorization_literal",
+    "rust_op": "pure_state.guard_clearance_authorization_literal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "guard_observation_id": "o"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

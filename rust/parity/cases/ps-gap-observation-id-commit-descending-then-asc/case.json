@@ -1,0 +1,54 @@
+{
+  "id": "ps-gap-observation-id-commit-descending-then-asc",
+  "kind": "function",
+  "description": "commit-descending-then-asc",
+  "function": {
+    "python": "workflow_state.gap_observation_id",
+    "rust_op": "pure_state.gap_observation_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "undecidable_commits": [
+        {
+          "commit": "d",
+          "failure_class": "x"
+        },
+        {
+          "commit": "c",
+          "failure_class": "x"
+        },
+        {
+          "commit": "b",
+          "failure_class": "x"
+        },
+        {
+          "commit": "a",
+          "failure_class": "x"
+        },
+        {
+          "commit": "e",
+          "failure_class": "x"
+        },
+        {
+          "commit": "f",
+          "failure_class": "x"
+        },
+        {
+          "commit": "g",
+          "failure_class": "x"
+        },
+        {
+          "commit": "h",
+          "failure_class": "x"
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

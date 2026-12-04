@@ -1,0 +1,19 @@
+{
+  "id": "fp-io-feedback-layout-utf16-scoped",
+  "kind": "function",
+  "description": "the layout decided from a UTF-16 state file",
+  "function": {
+    "python": "parity_wrappers.fp_resolve_feedback_layout",
+    "rust_op": "fingerprint.resolve_feedback_layout",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "a"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

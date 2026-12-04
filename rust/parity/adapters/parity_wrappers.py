@@ -310,3 +310,158 @@ def g5a_stage_state_for_commit_probe(repo_root, scope):
 def g5a_rollback_plan_approval_write_probe(repo_root, state_path, pre_write_bytes, *, commit_created):
     g5a_rollback_plan_approval_write(repo_root, state_path, pre_write_bytes, commit_created=commit_created)
     return _after_state()
+
+
+# --- pure state helpers of workflow_state (port slice 3c-1) --------------------
+# A `Path` argument or result travels as `str`, `bytes` as a Latin-1 string, a `frozenset`
+# result as a sorted list; every wrapper only converts and calls the real function.
+
+
+def ps_build_verifier_driver(scratch_dir, entry_module, conformance_name, repo_root, commit, module_names):
+    return workflow_state._build_verifier_driver(
+        Path(scratch_dir), entry_module, conformance_name, Path(repo_root), commit, module_names)
+
+
+def ps_close_plan_approval_owner_progress(repo_root, owner_token):
+    return workflow_state._close_plan_approval_owner_progress(Path(repo_root), owner_token)
+
+
+def ps_git_blob_sha1(data):
+    return workflow_state._git_blob_sha1(data.encode("latin-1"))
+
+
+def ps_parse_state_bytes(raw, where):
+    return workflow_state._parse_state_bytes(raw.encode("latin-1"), where)
+
+
+def ps_plain_command_state(repo_root, work_item_id):
+    return workflow_state._plain_command_state(Path(repo_root), work_item_id)
+
+
+def ps_require_state_revision_step(commit, before_item, after_item, error):
+    return workflow_state._require_state_revision_step(
+        commit, before_item, after_item, getattr(workflow_state, error))
+
+
+def ps_validate_claim(path, data, work_item_id):
+    return workflow_state._validate_claim(Path(path), data, work_item_id)
+
+
+def ps_validate_witness(path, data, work_item_id):
+    return workflow_state._validate_witness(Path(path), data, work_item_id)
+
+
+def ps_legal_committed_phases(governing_workflow_version):
+    return sorted(workflow_state.bundle_generation_recovered_role_legal_committed_phases(
+        governing_workflow_version))
+
+
+def _ps_path_args(repo_root, path):
+    return (Path(repo_root),) if path is None else (Path(repo_root), Path(path))
+
+
+def ps_close_plan_approval_journal(repo_root, path=None):
+    return workflow_state.close_plan_approval_journal(*_ps_path_args(repo_root, path))
+
+
+def ps_identity_document_lock_path(repo_root, path=None):
+    return str(workflow_state.identity_document_lock_path(*_ps_path_args(repo_root, path)))
+
+
+def ps_plan_approval_journal_path(repo_root, path=None):
+    return str(workflow_state.plan_approval_journal_path(*_ps_path_args(repo_root, path)))
+
+
+def ps_ledger_status_path_for_work_item(work_item_id):
+    return str(workflow_state.ledger_status_path_for_work_item(work_item_id))
+
+
+def ps_wf8c_evidence_path_for_work_item(work_item_id):
+    return str(workflow_state.wf8c_evidence_path_for_work_item(work_item_id))
+
+
+# --- workflow_fingerprint file IO without git (port step 2b-i) ---------------
+# `repo_root` and directories are strings relative to the case's working
+# directory; a `Path` result becomes `str`.
+
+import os  # noqa: E402
+import types  # noqa: E402
+
+
+def fp_literal_pathspec_env(extra):
+    """Put `extra` in the environment, call it; answer the sorted keys and the values of `extra`."""
+    os.environ.update(extra)
+    env = fp.literal_pathspec_env()
+    return {"keys": sorted(env), "extra": {k: env.get(k) for k in extra}}
+
+
+def fp_validate_repo_relative_file(repo_root, field_name, value):
+    return str(fp._validate_repo_relative_file(Path(repo_root), field_name, value))
+
+
+def fp_resolve_bundle_dir(repo_root, work_item_id, stage=None):
+    return str(fp.resolve_bundle_dir(Path(repo_root), work_item_id, stage=stage))
+
+
+def fp_load_feedback_layout_work_items(repo_root):
+    return fp._load_feedback_layout_work_items(Path(repo_root))
+
+
+def fp_resolve_feedback_layout(repo_root, work_item_id):
+    return fp.resolve_feedback_layout(Path(repo_root), work_item_id)
+
+
+def fp_resolve_feedback_dir(repo_root, work_item_id):
+    return str(fp.resolve_feedback_dir(Path(repo_root), work_item_id))
+
+
+def fp_ensure_feedback_dir(repo_root, work_item_id):
+    return str(fp.ensure_feedback_dir(Path(repo_root), work_item_id))
+
+
+def fp_resolve_feedback_path_contract(repo_root, work_item_id):
+    return fp.resolve_feedback_path_contract(Path(repo_root), work_item_id)
+
+
+def fp_resolve_functional_review_consumed_marker_path(repo_root, work_item_id):
+    return str(fp.resolve_functional_review_consumed_marker_path(Path(repo_root), work_item_id))
+
+
+def fp_snapshot_directory_file_hashes(directory):
+    return fp._snapshot_directory_file_hashes(Path(directory))
+
+
+def fp_verify_relocation_file_set_complete(source_snapshot, dest_dir):
+    return fp.verify_relocation_file_set_complete(source_snapshot, Path(dest_dir))
+
+
+def fp_relocate_flat_bundle_to_scoped_layout(repo_root, work_item_id):
+    return fp.relocate_flat_bundle_to_scoped_layout(Path(repo_root), work_item_id)
+
+
+def fp_resolve_rejected_marker_path(repo_root, work_item_id):
+    return str(fp.resolve_rejected_marker_path(Path(repo_root), work_item_id))
+
+
+def fp_assert_bundle_not_rejected(repo_root, work_item_id):
+    return fp.assert_bundle_not_rejected(Path(repo_root), work_item_id)
+
+
+def fp_withdraw_bundle(repo_root, work_item_id, reason):
+    """`uuid.uuid4().hex` is the counter 1, 2, ... as 32 hex digits (D-005); the Rust side is `SequenceIds`."""
+    counter = iter(range(1, 1 << 30))
+    fp.uuid = types.SimpleNamespace(
+        uuid4=lambda: types.SimpleNamespace(hex="%032x" % next(counter))
+    )
+    return str(fp.withdraw_bundle(Path(repo_root), work_item_id, reason))
+
+
+def fp_clear_rejected_marker_if_present(repo_root, work_item_id):
+    return fp.clear_rejected_marker_if_present(Path(repo_root), work_item_id)
+
+
+def fp_after_mkdir(dirs, func, args):
+    """Create the (possibly empty) directories an input tree cannot hold, then run the named wrapper."""
+    for d in dirs:
+        os.makedirs(d, exist_ok=True)
+    return globals()["fp_" + func.lstrip("_")](*args)

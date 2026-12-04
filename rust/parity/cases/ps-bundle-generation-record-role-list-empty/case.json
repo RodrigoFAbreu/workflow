@@ -1,0 +1,19 @@
+{
+  "id": "ps-bundle-generation-record-role-list-empty",
+  "kind": "function",
+  "description": "list-empty",
+  "function": {
+    "python": "workflow_state._bundle_generation_record_role",
+    "rust_op": "pure_state._bundle_generation_record_role",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    []
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,24 @@
+{
+  "id": "fp-io-verify-reloc-dest-unreadable",
+  "kind": "function",
+  "description": "the destination file cannot be read",
+  "function": {
+    "python": "parity_wrappers.fp_verify_relocation_file_set_complete",
+    "rust_op": "fingerprint.verify_relocation_file_set_complete",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "a": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+    },
+    "d"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "d/a": "0o000"
+  }
+}

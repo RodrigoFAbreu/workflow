@@ -1,0 +1,25 @@
+{
+  "id": "ps-identity-reference-gap-authorization-literal-evidence-bad-entries",
+  "kind": "function",
+  "description": "evidence-bad-entries",
+  "function": {
+    "python": "workflow_state.identity_reference_gap_authorization_literal",
+    "rust_op": "pure_state.identity_reference_gap_authorization_literal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "w",
+    "cp",
+    {
+      "undecidable_commits": [
+        5
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

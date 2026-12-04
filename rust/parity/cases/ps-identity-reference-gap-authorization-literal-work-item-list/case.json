@@ -1,0 +1,24 @@
+{
+  "id": "ps-identity-reference-gap-authorization-literal-work-item-list",
+  "kind": "function",
+  "description": "work-item-list",
+  "function": {
+    "python": "workflow_state.identity_reference_gap_authorization_literal",
+    "rust_op": "pure_state.identity_reference_gap_authorization_literal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "a",
+      1
+    ],
+    "cp",
+    {}
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

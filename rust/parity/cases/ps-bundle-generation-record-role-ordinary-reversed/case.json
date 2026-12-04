@@ -1,0 +1,22 @@
+{
+  "id": "ps-bundle-generation-record-role-ordinary-reversed",
+  "kind": "function",
+  "description": "ordinary-reversed",
+  "function": {
+    "python": "workflow_state._bundle_generation_record_role",
+    "rust_op": "pure_state._bundle_generation_record_role",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "Workflow-Work-Item": "w",
+      "Workflow-Bundle-Generation-Record": "x"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,26 @@
+{
+  "id": "fp-io-verify-reloc-sorted-order",
+  "kind": "function",
+  "description": "code point order of the missing names",
+  "function": {
+    "python": "parity_wrappers.fp_verify_relocation_file_set_complete",
+    "rust_op": "fingerprint.verify_relocation_file_set_complete",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "b": "1111111111111111111111111111111111111111111111111111111111111111",
+      "a": "1111111111111111111111111111111111111111111111111111111111111111",
+      "B": "1111111111111111111111111111111111111111111111111111111111111111",
+      "é": "1111111111111111111111111111111111111111111111111111111111111111",
+      "a/b": "1111111111111111111111111111111111111111111111111111111111111111",
+      "a.b": "1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "d"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

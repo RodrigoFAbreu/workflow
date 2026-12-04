@@ -1,0 +1,31 @@
+{
+  "id": "ps-validate-registry-topological-order-int-ids-bad",
+  "kind": "function",
+  "description": "int-ids-bad",
+  "function": {
+    "python": "workflow_state.validate_registry_topological_order",
+    "rust_op": "pure_state.validate_registry_topological_order",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": [
+        {
+          "id": 1
+        },
+        {
+          "id": 2,
+          "depends_on": [
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

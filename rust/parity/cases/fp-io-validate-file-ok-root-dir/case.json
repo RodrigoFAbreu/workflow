@@ -1,0 +1,20 @@
+{
+  "id": "fp-io-validate-file-ok-root-dir",
+  "kind": "function",
+  "description": "repo root is a subdirectory",
+  "function": {
+    "python": "parity_wrappers.fp_validate_repo_relative_file",
+    "rust_op": "fingerprint._validate_repo_relative_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "repo",
+    "plan_path",
+    "docs/plan.md"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

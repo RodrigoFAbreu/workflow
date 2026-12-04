@@ -1,0 +1,23 @@
+{
+  "id": "fp-io-withdraw-manifest-readonly-dir",
+  "kind": "function",
+  "description": "current/ is read-only: MANIFEST.md cannot be removed",
+  "function": {
+    "python": "parity_wrappers.fp_withdraw_bundle",
+    "rust_op": "fingerprint.withdraw_bundle",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "r"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    ".ai-review/wi/current": "0o555"
+  }
+}

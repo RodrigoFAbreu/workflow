@@ -1,0 +1,25 @@
+{
+  "id": "ps-gap-observation-id-entry-list",
+  "kind": "function",
+  "description": "entry-list",
+  "function": {
+    "python": "workflow_state.gap_observation_id",
+    "rust_op": "pure_state.gap_observation_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "undecidable_commits": [
+        [
+          "commit"
+        ]
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -23,14 +23,14 @@ id = "DIV-LONE-SURROGATE"
 kind = "divergence"
 description = "A lone-surrogate escape is refused at read by the Rust state reader; Python accepts it on read and fails only on write (D-006, D-007). The bytes path is the same: json.loads(bytes) decodes with surrogatepass and so accepts an encoded surrogate (ED A0..BF xx) inside a string, which pyjson::loads_bytes refuses as out of domain (ValueError). The same holds for the other codecs json.loads(bytes) detects: an unpaired UTF-16 surrogate (high or low) and a UTF-32 code point in D800..DFFF. The refusal comes only when the text decodes and parses cleanly: a decode error (a truncated unit, a UTF-32 code point past 0x10FFFF) or a syntax error is Python's own, with its exact text. The text of the refusal is the reader's own (the escape and its position), not Python's."
 link = ""
-cases = ["state-serialize-lone-surrogate", "state-load-lone-surrogate", "git-checkpoint-entry-bytes-surrogate", "git-checkpoint-entry-bytes-surrogate-low", "git-checkpoint-entry-bytes-utf16-surrogate", "git-checkpoint-entry-bytes-utf32-surrogate"]
+cases = ["state-serialize-lone-surrogate", "state-load-lone-surrogate", "git-checkpoint-entry-bytes-surrogate", "git-checkpoint-entry-bytes-surrogate-low", "git-checkpoint-entry-bytes-utf16-surrogate", "git-checkpoint-entry-bytes-utf32-surrogate", "ps-parse-state-bytes-surrogate-utf8", "git-checkpoint-entry-bytes-utf32-le-nobom-surrogate"]
 
 [[defect]]
 id = "DIV-FLOAT"
 kind = "divergence"
 description = "A JSON number with '.', 'e' or 'E' (and NaN/Infinity) is refused as a float by Rust; Python reads floats (D-007, D-008)."
 link = ""
-cases = ["state-serialize-float-refused", "state-load-float", "state-load-nan"]
+cases = ["state-serialize-float-refused", "state-load-float", "state-load-nan", "ps-parse-state-bytes-infinity-bare", "ps-parse-state-bytes-nan"]
 
 [[defect]]
 id = "DIV-NESTING"
@@ -56,6 +56,20 @@ cases = []
 [[defect]]
 id = "DIV-HASH-SEED-ORDER"
 kind = "divergence"
-description = "Where the order of a set or frozenset holding str elements reaches the output, CPython's order follows the per-process string hash seed (PYTHONHASHSEED, different in every Python process), so Python's own output is not reproducible run to run (D-005, D-007). Rust uses the input's document (first-appearance) order, deterministically. Site in step 5a: `_forbidden_state_mutation`, whose `sorted()` over a mix of str and int work-item ids (a hand-edited `work_items` that is a list holding ints against ids that are strings) raises a TypeError naming its operands in hash order; Rust names the first comparison `keys[1] < keys[0]` of the document order. Seed-independent orders (sets and dicts of int, bool, None) are emulated exactly. No case pins it: none can be recorded deterministically. To be consolidated with the Manager lane's entry of the same id."
+description = "Every site where Python's output follows the str hash seed (PYTHONHASHSEED, different in every Python process) because a set or dict of str is iterated in hash order (D-005, D-007). It covers only orders that depend on the str hash seed. Where the elements are only int, bool or None Rust emulates CPython 3.14's slot order exactly; with a str among them Python's own output is not reproducible and Rust uses its documented insertion (document) order, not the harness's PYTHONHASHSEED=0 order. Sites: validate_registry_mapping_coverage (the unowned ids it sorts; the TypeError of unorderable ids, e.g. a str and an int, names whichever pair Python's hash order compared first) and, in step 5a, _forbidden_state_mutation (its sorted() over the work-item ids of a hand-edited work_items). gap_observation_id does not iterate a set (it sorts a list), so it is not affected. Covered by unit tests of Rust's order; no parity case can be recorded deterministically."
+link = ""
+cases = []
+
+[[defect]]
+id = "DIV-LIST-SORT-GALLOP"
+kind = "divergence"
+description = "CPython's list.sort of 64 or more keys merges runs with galloping under its powersort run-merging policy (found_new_run, merge_force_collapse), which is not ported (D-007). Below 64 keys Rust follows list.sort exactly (count_run with equal-element runs, then binary insertion; py_sort_by_key). From n = 64 on a stable merge sort stands in: the sorted order of orderable keys is identical, and only the pair of types named in the TypeError of unorderable keys can differ. Reached by gap_observation_id (it sorts the undecidable commits, which are strings) and validate_registry_mapping_coverage (unowned ids). Pinned for n = 64, 65 and 70."
+link = ""
+cases = ["ps-gap-observation-id-sort-n64-mixed-pinned-divergence", "ps-gap-observation-id-sort-n65-mixed-pinned-divergence", "ps-gap-observation-id-sort-n70-mixed-pinned-divergence"]
+
+[[defect]]
+id = "DIV-COPYTREE-METADATA"
+kind = "divergence"
+description = "In the rename-failed fallback of shutil.move (a read-only parent or source directory), the Rust copytree does not copy the access and modification times of a copied symlink itself (std has no no-follow utime and the port has no libc) and does not copy extended attributes (D-007, D-009). The harness cannot observe either: files.json records neither times nor xattrs. Both are irrelevant for bundle files."
 link = ""
 cases = []

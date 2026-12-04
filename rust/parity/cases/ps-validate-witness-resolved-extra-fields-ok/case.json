@@ -1,0 +1,34 @@
+{
+  "id": "ps-validate-witness-resolved-extra-fields-ok",
+  "kind": "function",
+  "description": "resolved-extra-fields-ok",
+  "function": {
+    "python": "parity_wrappers.ps_validate_witness",
+    "rust_op": "pure_state._validate_witness",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "x/w.json",
+    {
+      "schema_version": 1,
+      "work_item_id": "w",
+      "status": "RESOLVED",
+      "amendment_seq": 4,
+      "request_projection_sha256": "rp",
+      "resolution_projection_sha256": "rs",
+      "extra": {
+        "k": [
+          1,
+          2
+        ]
+      }
+    },
+    "w"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

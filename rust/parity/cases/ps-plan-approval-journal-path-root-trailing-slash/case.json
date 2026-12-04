@@ -1,0 +1,19 @@
+{
+  "id": "ps-plan-approval-journal-path-root-trailing-slash",
+  "kind": "function",
+  "description": "root-trailing-slash",
+  "function": {
+    "python": "parity_wrappers.ps_plan_approval_journal_path",
+    "rust_op": "pure_state.plan_approval_journal_path",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "repo/"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

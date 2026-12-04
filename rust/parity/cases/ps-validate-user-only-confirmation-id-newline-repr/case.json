@@ -1,0 +1,22 @@
+{
+  "id": "ps-validate-user-only-confirmation-id-newline-repr",
+  "kind": "function",
+  "description": "id-newline-repr",
+  "function": {
+    "python": "workflow_state.validate_user_only_confirmation",
+    "rust_op": "pure_state.validate_user_only_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "no match"
+  ],
+  "kwargs": {
+    "work_item_id": "a\nb",
+    "stage": "retirement"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

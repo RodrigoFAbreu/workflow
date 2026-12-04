@@ -85,6 +85,19 @@ pub fn resolve_base(git: &dyn GitRunner, repo_root: &Path, base: &str) -> Result
     Ok(resolved.to_owned())
 }
 
+/// `_hash_object(repo_root, rel_path)` (workflow_fingerprint.py:762): `git hash-object -- <path>`
+/// run in `repo_root` (check=True, text mode), stripped. Not the stdin variant of `workflow_state`.
+pub fn hash_object(git: &dyn GitRunner, repo_root: &Path, rel_path: &str) -> Result<String, Error> {
+    let (_, out) = text_call(
+        git,
+        repo_root,
+        &["git", "hash-object", "--", rel_path],
+        GitEnv::Inherit,
+        true,
+    )?;
+    Ok(py_strip(&out).to_owned())
+}
+
 /// `_core_file_mode_enabled(repo_root)` (workflow_fingerprint.py:792): `git
 /// config --type=bool core.fileMode`; a failing config read means git's default, `true`.
 pub fn core_file_mode_enabled(git: &dyn GitRunner, repo_root: &Path) -> Result<bool, Error> {

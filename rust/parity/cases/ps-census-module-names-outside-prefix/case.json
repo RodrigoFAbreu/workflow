@@ -1,0 +1,26 @@
+{
+  "id": "ps-census-module-names-outside-prefix",
+  "kind": "function",
+  "description": "outside-prefix",
+  "function": {
+    "python": "workflow_state._census_module_names",
+    "rust_op": "pure_state._census_module_names",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "path": "other/x.py"
+      },
+      {
+        "path": "x.py"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,23 @@
+{
+  "id": "ps-worktree-item-view-unsearchable-dir",
+  "kind": "function",
+  "description": "unsearchable-dir",
+  "function": {
+    "python": "workflow_state._worktree_item_view",
+    "rust_op": "pure_state._worktree_item_view",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true,
+  "chmod": {
+    "docs/ai-workflow": "0o000"
+  }
+}

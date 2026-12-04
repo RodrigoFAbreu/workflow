@@ -1,0 +1,38 @@
+{
+  "id": "ps-gap-observation-id-sort-three-lists-vs-int",
+  "kind": "function",
+  "description": "sort-three-lists-vs-int",
+  "function": {
+    "python": "workflow_state.gap_observation_id",
+    "rust_op": "pure_state.gap_observation_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "undecidable_commits": [
+        {
+          "commit": [
+            1
+          ],
+          "failure_class": 0
+        },
+        {
+          "commit": [
+            2
+          ],
+          "failure_class": 1
+        },
+        {
+          "commit": 3,
+          "failure_class": 2
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

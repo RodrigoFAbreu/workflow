@@ -1,0 +1,20 @@
+{
+  "id": "ps-parse-state-bytes-where-path",
+  "kind": "function",
+  "description": "where-path",
+  "function": {
+    "python": "parity_wrappers.ps_parse_state_bytes",
+    "rust_op": "pure_state._parse_state_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "{",
+    "/r:abc:docs/ai-workflow/WORKFLOW_STATE.json"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

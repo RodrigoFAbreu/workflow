@@ -1,0 +1,20 @@
+{
+  "id": "ps-parse-state-bytes-bytes-nul-a",
+  "kind": "function",
+  "description": "bytes-nul-a",
+  "function": {
+    "python": "parity_wrappers.ps_parse_state_bytes",
+    "rust_op": "pure_state._parse_state_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "\u0000a",
+    "W"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

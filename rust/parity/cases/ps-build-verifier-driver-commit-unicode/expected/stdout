@@ -1,0 +1,17 @@
+#str
+import json, sys
+sys.path.insert(0, '/tmp/scratch')
+try:
+    import workflow_state as _verifier_module
+    _result = _verifier_module.verify_wfo_x('/repo', 'é✓😀')
+except Exception as _exc:
+    print(json.dumps({'status': 'ERROR', 'detail': repr(_exc)}))
+    sys.exit(1)
+_scratch = '/tmp/scratch'
+for _name in ['scripts.a', 'b']:
+    _mod = sys.modules.get(_name)
+    _f = getattr(_mod, '__file__', None) if _mod is not None else None
+    if _f is not None and not str(_f).startswith(_scratch):
+        print(json.dumps({'status': 'ERROR', 'detail': 'module ' + _name + ' resolved outside the scratch tree: ' + str(_f)}))
+        sys.exit(1)
+print(json.dumps(_result))

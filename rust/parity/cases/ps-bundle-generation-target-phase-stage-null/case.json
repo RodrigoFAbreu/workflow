@@ -1,0 +1,20 @@
+{
+  "id": "ps-bundle-generation-target-phase-stage-null",
+  "kind": "function",
+  "description": "stage-null",
+  "function": {
+    "python": "workflow_state.bundle_generation_target_phase",
+    "rust_op": "pure_state.bundle_generation_target_phase",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    null,
+    "2.2"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

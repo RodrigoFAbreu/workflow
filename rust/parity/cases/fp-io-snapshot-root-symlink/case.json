@@ -1,0 +1,18 @@
+{
+  "id": "fp-io-snapshot-root-symlink",
+  "kind": "function",
+  "description": "the root directory is a symlink",
+  "function": {
+    "python": "parity_wrappers.fp_snapshot_directory_file_hashes",
+    "rust_op": "fingerprint._snapshot_directory_file_hashes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "dl"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

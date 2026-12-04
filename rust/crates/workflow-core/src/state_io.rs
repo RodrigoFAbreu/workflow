@@ -238,6 +238,8 @@ pub(crate) fn loads_raw(raw: &[u8]) -> Result<Value, LoadFail> {
     match loads_bytes(raw) {
         Ok(v) => Ok(v),
         Err(LoadsBytesError::Unicode(e)) => Err(LoadFail::Unicode(e.to_string())),
+        // a UTF-16/32 decode error is a `UnicodeDecodeError` like the UTF-8 one
+        Err(LoadsBytesError::Codec(e)) => Err(LoadFail::Unicode(e.to_string())),
         Err(LoadsBytesError::Loads(LoadsError::Decode(m))) => Err(LoadFail::Decode(m)),
         Err(LoadsBytesError::Loads(e)) => Err(LoadFail::Other(WorkflowError::builtin(
             e.class_name(),

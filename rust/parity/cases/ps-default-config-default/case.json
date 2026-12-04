@@ -1,0 +1,17 @@
+{
+  "id": "ps-default-config-default",
+  "kind": "function",
+  "description": "default",
+  "function": {
+    "python": "workflow_state.default_config",
+    "rust_op": "pure_state.default_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

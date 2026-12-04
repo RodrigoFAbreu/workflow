@@ -1,0 +1,44 @@
+{
+  "id": "ps-validate-registry-mapping-coverage-set-order-collisions-8-16",
+  "kind": "function",
+  "description": "set-order-collisions-8-16",
+  "function": {
+    "python": "workflow_state.validate_registry_mapping_coverage",
+    "rust_op": "pure_state.validate_registry_mapping_coverage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": [
+        {
+          "id": 8
+        },
+        {
+          "id": 16
+        },
+        {
+          "id": null
+        },
+        {
+          "id": 24
+        },
+        {
+          "id": 32
+        }
+      ]
+    },
+    {
+      "requirements": {
+        "R": {
+          "checkpoint_ids": []
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

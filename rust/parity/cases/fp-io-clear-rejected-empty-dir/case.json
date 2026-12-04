@@ -1,0 +1,25 @@
+{
+  "id": "fp-io-clear-rejected-empty-dir",
+  "kind": "function",
+  "description": "an empty directory marker",
+  "function": {
+    "python": "parity_wrappers.fp_after_mkdir",
+    "rust_op": "fingerprint.after_mkdir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      ".ai-review/REJECTED"
+    ],
+    "clear_rejected_marker_if_present",
+    [
+      ".",
+      "wi"
+    ]
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

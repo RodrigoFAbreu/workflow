@@ -1,0 +1,27 @@
+{
+  "id": "ps-build-verifier-driver-scratch-backslash",
+  "kind": "function",
+  "description": "scratch-backslash",
+  "function": {
+    "python": "parity_wrappers.ps_build_verifier_driver",
+    "rust_op": "pure_state._build_verifier_driver",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "/tmp/a\\b",
+    "workflow_state",
+    "verify_wfo_x",
+    "/repo",
+    "abc123",
+    [
+      "scripts.a",
+      "b"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

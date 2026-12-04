@@ -1,0 +1,22 @@
+{
+  "id": "ps-bundle-generation-record-role-kwarg",
+  "kind": "function",
+  "description": "kwarg",
+  "function": {
+    "python": "workflow_state._bundle_generation_record_role",
+    "rust_op": "pure_state._bundle_generation_record_role",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "trailers": {
+      "Workflow-Bundle-Generation-Record": "x",
+      "Workflow-Work-Item": "w"
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

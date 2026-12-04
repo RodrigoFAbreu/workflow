@@ -1,0 +1,20 @@
+{
+  "id": "ps-journal-holds-token-root-unicode",
+  "kind": "function",
+  "description": "root-unicode",
+  "function": {
+    "python": "workflow_state._journal_holds_token",
+    "rust_op": "pure_state._journal_holds_token",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "é",
+    "own1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

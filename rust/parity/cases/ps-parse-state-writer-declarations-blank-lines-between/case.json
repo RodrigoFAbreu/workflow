@@ -1,0 +1,19 @@
+{
+  "id": "ps-parse-state-writer-declarations-blank-lines-between",
+  "kind": "function",
+  "description": "blank-lines-between",
+  "function": {
+    "python": "workflow_state._parse_state_writer_declarations",
+    "rust_op": "pure_state._parse_state_writer_declarations",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "\n\nstate_writer: true\n\n\nstate_writer: false\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

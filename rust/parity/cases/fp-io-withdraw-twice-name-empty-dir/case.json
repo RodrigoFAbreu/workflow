@@ -1,0 +1,26 @@
+{
+  "id": "fp-io-withdraw-twice-name-empty-dir",
+  "kind": "function",
+  "description": "the quarantine name is an empty directory: rename replaces it",
+  "function": {
+    "python": "parity_wrappers.fp_after_mkdir",
+    "rust_op": "fingerprint.after_mkdir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      ".ai-review/wi/current.rejected-00000000000000000000000000000001"
+    ],
+    "withdraw_bundle",
+    [
+      ".",
+      "wi",
+      "r"
+    ]
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

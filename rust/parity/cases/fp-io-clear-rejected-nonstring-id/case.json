@@ -1,0 +1,19 @@
+{
+  "id": "fp-io-clear-rejected-nonstring-id",
+  "kind": "function",
+  "description": "non-string id",
+  "function": {
+    "python": "parity_wrappers.fp_clear_rejected_marker_if_present",
+    "rust_op": "fingerprint.clear_rejected_marker_if_present",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    1
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

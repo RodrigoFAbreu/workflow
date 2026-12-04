@@ -1,0 +1,20 @@
+{
+  "id": "fp-io-validate-file-ok-top",
+  "kind": "function",
+  "description": "a file at the root",
+  "function": {
+    "python": "parity_wrappers.fp_validate_repo_relative_file",
+    "rust_op": "fingerprint._validate_repo_relative_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "f",
+    "a.txt"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

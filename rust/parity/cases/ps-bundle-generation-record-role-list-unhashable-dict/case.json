@@ -1,0 +1,24 @@
+{
+  "id": "ps-bundle-generation-record-role-list-unhashable-dict",
+  "kind": "function",
+  "description": "list-unhashable-dict",
+  "function": {
+    "python": "workflow_state._bundle_generation_record_role",
+    "rust_op": "pure_state._bundle_generation_record_role",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "a": 1
+      },
+      "Workflow-Bundle-Generation-Record"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

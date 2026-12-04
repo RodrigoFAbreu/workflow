@@ -1,0 +1,31 @@
+{
+  "id": "ps-item-view-wid-unicode",
+  "kind": "function",
+  "description": "wid-unicode",
+  "function": {
+    "python": "workflow_state._item_view",
+    "rust_op": "pure_state._item_view",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "é✓": {
+          "amendment_history": [
+            {
+              "k": "v"
+            }
+          ]
+        }
+      }
+    },
+    "é✓",
+    "loc"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

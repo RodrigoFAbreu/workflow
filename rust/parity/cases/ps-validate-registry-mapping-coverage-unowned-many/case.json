@@ -1,0 +1,181 @@
+{
+  "id": "ps-validate-registry-mapping-coverage-unowned-many",
+  "kind": "function",
+  "description": "unowned-many",
+  "function": {
+    "python": "workflow_state.validate_registry_mapping_coverage",
+    "rust_op": "pure_state.validate_registry_mapping_coverage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": [
+        {
+          "id": "c00"
+        },
+        {
+          "id": "c07"
+        },
+        {
+          "id": "c14"
+        },
+        {
+          "id": "c21"
+        },
+        {
+          "id": "c28"
+        },
+        {
+          "id": "c35"
+        },
+        {
+          "id": "c42"
+        },
+        {
+          "id": "c49"
+        },
+        {
+          "id": "c06"
+        },
+        {
+          "id": "c13"
+        },
+        {
+          "id": "c20"
+        },
+        {
+          "id": "c27"
+        },
+        {
+          "id": "c34"
+        },
+        {
+          "id": "c41"
+        },
+        {
+          "id": "c48"
+        },
+        {
+          "id": "c05"
+        },
+        {
+          "id": "c12"
+        },
+        {
+          "id": "c19"
+        },
+        {
+          "id": "c26"
+        },
+        {
+          "id": "c33"
+        },
+        {
+          "id": "c40"
+        },
+        {
+          "id": "c47"
+        },
+        {
+          "id": "c04"
+        },
+        {
+          "id": "c11"
+        },
+        {
+          "id": "c18"
+        },
+        {
+          "id": "c25"
+        },
+        {
+          "id": "c32"
+        },
+        {
+          "id": "c39"
+        },
+        {
+          "id": "c46"
+        },
+        {
+          "id": "c03"
+        },
+        {
+          "id": "c10"
+        },
+        {
+          "id": "c17"
+        },
+        {
+          "id": "c24"
+        },
+        {
+          "id": "c31"
+        },
+        {
+          "id": "c38"
+        },
+        {
+          "id": "c45"
+        },
+        {
+          "id": "c02"
+        },
+        {
+          "id": "c09"
+        },
+        {
+          "id": "c16"
+        },
+        {
+          "id": "c23"
+        },
+        {
+          "id": "c30"
+        },
+        {
+          "id": "c37"
+        },
+        {
+          "id": "c44"
+        },
+        {
+          "id": "c01"
+        },
+        {
+          "id": "c08"
+        },
+        {
+          "id": "c15"
+        },
+        {
+          "id": "c22"
+        },
+        {
+          "id": "c29"
+        },
+        {
+          "id": "c36"
+        },
+        {
+          "id": "c43"
+        }
+      ]
+    },
+    {
+      "requirements": {
+        "R1": {
+          "checkpoint_ids": [
+            "c05"
+          ]
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

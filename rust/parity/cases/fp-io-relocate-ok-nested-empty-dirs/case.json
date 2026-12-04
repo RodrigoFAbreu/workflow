@@ -1,0 +1,25 @@
+{
+  "id": "fp-io-relocate-ok-nested-empty-dirs",
+  "kind": "function",
+  "description": "empty subdirectories move too",
+  "function": {
+    "python": "parity_wrappers.fp_after_mkdir",
+    "rust_op": "fingerprint.after_mkdir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      ".ai-review/current/a/b"
+    ],
+    "relocate_flat_bundle_to_scoped_layout",
+    [
+      ".",
+      "wi"
+    ]
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

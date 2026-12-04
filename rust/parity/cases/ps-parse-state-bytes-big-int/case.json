@@ -1,0 +1,20 @@
+{
+  "id": "ps-parse-state-bytes-big-int",
+  "kind": "function",
+  "description": "big-int",
+  "function": {
+    "python": "parity_wrappers.ps_parse_state_bytes",
+    "rust_op": "pure_state._parse_state_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"a\": 999999999999999999999999999999}",
+    "W"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

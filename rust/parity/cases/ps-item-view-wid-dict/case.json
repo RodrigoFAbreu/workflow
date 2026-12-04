@@ -1,0 +1,27 @@
+{
+  "id": "ps-item-view-wid-dict",
+  "kind": "function",
+  "description": "wid-dict",
+  "function": {
+    "python": "workflow_state._item_view",
+    "rust_op": "pure_state._item_view",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "w": {}
+      }
+    },
+    {
+      "w": 1
+    },
+    "loc"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

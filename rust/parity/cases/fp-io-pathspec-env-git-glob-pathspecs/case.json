@@ -1,0 +1,20 @@
+{
+  "id": "fp-io-pathspec-env-git-glob-pathspecs",
+  "kind": "function",
+  "description": "GIT_GLOB_PATHSPECS is dropped",
+  "function": {
+    "python": "parity_wrappers.fp_literal_pathspec_env",
+    "rust_op": "fingerprint.literal_pathspec_env",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "GIT_GLOB_PATHSPECS": "1"
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ps-validate-user-only-confirmation-id-contains-stage-compound-extra",
+  "kind": "function",
+  "description": "id-contains-stage-compound-extra",
+  "function": {
+    "python": "workflow_state.validate_user_only_confirmation",
+    "rust_op": "pure_state.validate_user_only_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "legacy-retirement-2 retirement"
+  ],
+  "kwargs": {
+    "work_item_id": "legacy-retirement",
+    "stage": "retirement"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ps-validate-user-only-confirmation-id-unicode",
+  "kind": "function",
+  "description": "id-unicode",
+  "function": {
+    "python": "workflow_state.validate_user_only_confirmation",
+    "rust_op": "pure_state.validate_user_only_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "retirement é✓"
+  ],
+  "kwargs": {
+    "work_item_id": "é✓",
+    "stage": "retirement"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

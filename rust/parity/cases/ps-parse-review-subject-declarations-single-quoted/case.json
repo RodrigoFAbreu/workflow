@@ -1,0 +1,19 @@
+{
+  "id": "ps-parse-review-subject-declarations-single-quoted",
+  "kind": "function",
+  "description": "single-quoted",
+  "function": {
+    "python": "workflow_state._parse_review_subject_declarations",
+    "rust_op": "pure_state._parse_review_subject_declarations",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "review-subject: 'bundle'"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

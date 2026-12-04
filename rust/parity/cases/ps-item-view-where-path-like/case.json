@@ -1,0 +1,25 @@
+{
+  "id": "ps-item-view-where-path-like",
+  "kind": "function",
+  "description": "where-path-like",
+  "function": {
+    "python": "workflow_state._item_view",
+    "rust_op": "pure_state._item_view",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "w": 3
+      }
+    },
+    "w",
+    "/r:abc:docs/ai-workflow/WORKFLOW_STATE.json"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

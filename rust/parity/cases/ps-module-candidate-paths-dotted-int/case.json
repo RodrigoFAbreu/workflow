@@ -1,0 +1,20 @@
+{
+  "id": "ps-module-candidate-paths-dotted-int",
+  "kind": "function",
+  "description": "dotted-int",
+  "function": {
+    "python": "workflow_state._module_candidate_paths",
+    "rust_op": "pure_state._module_candidate_paths",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "scripts",
+    5
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

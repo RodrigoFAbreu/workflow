@@ -1,0 +1,20 @@
+{
+  "id": "fp-io-pathspec-env-git-icase-pathspecs",
+  "kind": "function",
+  "description": "GIT_ICASE_PATHSPECS is dropped",
+  "function": {
+    "python": "parity_wrappers.fp_literal_pathspec_env",
+    "rust_op": "fingerprint.literal_pathspec_env",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "GIT_ICASE_PATHSPECS": "1"
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

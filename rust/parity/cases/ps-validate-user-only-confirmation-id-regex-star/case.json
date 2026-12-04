@@ -1,0 +1,22 @@
+{
+  "id": "ps-validate-user-only-confirmation-id-regex-star",
+  "kind": "function",
+  "description": "id-regex-star",
+  "function": {
+    "python": "workflow_state.validate_user_only_confirmation",
+    "rust_op": "pure_state.validate_user_only_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "retirement a*"
+  ],
+  "kwargs": {
+    "work_item_id": "a*",
+    "stage": "retirement"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

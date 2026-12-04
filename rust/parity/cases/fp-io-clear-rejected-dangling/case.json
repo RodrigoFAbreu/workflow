@@ -1,0 +1,19 @@
+{
+  "id": "fp-io-clear-rejected-dangling",
+  "kind": "function",
+  "description": "a dangling symlink is not removed",
+  "function": {
+    "python": "parity_wrappers.fp_clear_rejected_marker_if_present",
+    "rust_op": "fingerprint.clear_rejected_marker_if_present",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

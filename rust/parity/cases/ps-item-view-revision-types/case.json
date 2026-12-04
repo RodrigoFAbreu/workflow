@@ -1,0 +1,28 @@
+{
+  "id": "ps-item-view-revision-types",
+  "kind": "function",
+  "description": "revision-types",
+  "function": {
+    "python": "workflow_state._item_view",
+    "rust_op": "pure_state._item_view",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "w": {
+          "state_revision": "3",
+          "amendment_base_commit": 5
+        }
+      }
+    },
+    "w",
+    "loc"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

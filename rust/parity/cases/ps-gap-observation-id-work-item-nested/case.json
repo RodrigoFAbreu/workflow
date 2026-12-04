@@ -1,0 +1,28 @@
+{
+  "id": "ps-gap-observation-id-work-item-nested",
+  "kind": "function",
+  "description": "work-item-nested",
+  "function": {
+    "python": "workflow_state.gap_observation_id",
+    "rust_op": "pure_state.gap_observation_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": {
+        "b": 1,
+        "a": [
+          true,
+          null,
+          "é"
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

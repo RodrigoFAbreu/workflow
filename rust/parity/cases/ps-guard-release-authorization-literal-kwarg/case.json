@@ -1,0 +1,21 @@
+{
+  "id": "ps-guard-release-authorization-literal-kwarg",
+  "kind": "function",
+  "description": "kwarg",
+  "function": {
+    "python": "workflow_state.guard_release_authorization_literal",
+    "rust_op": "pure_state.guard_release_authorization_literal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "guard": {
+      "lease_id": "l"
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

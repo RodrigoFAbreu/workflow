@@ -1,0 +1,22 @@
+{
+  "id": "ps-module-candidate-paths-root-dict",
+  "kind": "function",
+  "description": "root-dict",
+  "function": {
+    "python": "workflow_state._module_candidate_paths",
+    "rust_op": "pure_state._module_candidate_paths",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "a": 1
+    },
+    "a"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

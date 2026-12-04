@@ -1,0 +1,30 @@
+{
+  "id": "ps-validate-registry-mapping-coverage-empty-registry-req-absent-id",
+  "kind": "function",
+  "description": "empty-registry-req-absent-id",
+  "function": {
+    "python": "workflow_state.validate_registry_mapping_coverage",
+    "rust_op": "pure_state.validate_registry_mapping_coverage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": []
+    },
+    {
+      "requirements": {
+        "R1": {
+          "checkpoint_ids": [
+            "a"
+          ]
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

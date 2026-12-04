@@ -1,0 +1,20 @@
+{
+  "id": "fp-io-validate-file-parent-is-file",
+  "kind": "function",
+  "description": "a file as an ancestor",
+  "function": {
+    "python": "parity_wrappers.fp_validate_repo_relative_file",
+    "rust_op": "fingerprint._validate_repo_relative_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "plan_path",
+    "f/g.md"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

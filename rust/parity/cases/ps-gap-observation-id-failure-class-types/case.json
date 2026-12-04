@@ -1,0 +1,44 @@
+{
+  "id": "ps-gap-observation-id-failure-class-types",
+  "kind": "function",
+  "description": "failure-class-types",
+  "function": {
+    "python": "workflow_state.gap_observation_id",
+    "rust_op": "pure_state.gap_observation_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "undecidable_commits": [
+        {
+          "commit": "a",
+          "failure_class": null
+        },
+        {
+          "commit": "b",
+          "failure_class": 5
+        },
+        {
+          "commit": "c",
+          "failure_class": [
+            1,
+            "é"
+          ]
+        },
+        {
+          "commit": "d",
+          "failure_class": {
+            "z": 1,
+            "a": 2
+          }
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

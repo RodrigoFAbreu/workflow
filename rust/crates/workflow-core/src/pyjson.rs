@@ -230,7 +230,7 @@ fn decode_utf8_sig(bytes: &[u8]) -> Result<(String, bool), LoadsBytesError> {
     } else {
         0
     };
-    let mut text = String::new();
+    let mut text = String::with_capacity(bytes.len() - skip);
     let mut lone = false;
     let mut at = skip;
     loop {

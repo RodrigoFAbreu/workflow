@@ -1,0 +1,19 @@
+{
+  "id": "ps-plan-approval-journal-path-root-double-slash",
+  "kind": "function",
+  "description": "root-double-slash",
+  "function": {
+    "python": "parity_wrappers.ps_plan_approval_journal_path",
+    "rust_op": "pure_state.plan_approval_journal_path",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "a//b/./c"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
