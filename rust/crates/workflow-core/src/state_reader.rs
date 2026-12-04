@@ -113,10 +113,14 @@ fn repr_units(units: &[Unit]) -> String {
             Unit::Esc(_) => None,
         })
         .collect();
+    // The stand-in must be printed RAW by `py_repr_str` (printable, not a quote,
+    // not a backslash), or the substitution below would miss it.
     let stand_in = (0x4e00u32..)
         .filter_map(char::from_u32)
-        .find(|c| !chars.contains(c))
-        .unwrap();
+        .find(|c| {
+            !chars.contains(c) && crate::pyfmt::py_repr_str(&c.to_string()) == format!("'{c}'")
+        })
+        .expect("a CJK ideograph absent from the name is always available");
     let text: String = units
         .iter()
         .map(|u| match u {
