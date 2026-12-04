@@ -1,0 +1,24 @@
+{
+  "id": "ps-shows-resolved-unresolved-key-absent",
+  "kind": "function",
+  "description": "unresolved-key-absent",
+  "function": {
+    "python": "workflow_state._shows_resolved",
+    "rust_op": "pure_state._shows_resolved",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "history": [
+        {}
+      ]
+    },
+    1
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ps-split-markdown-table-row-only-pipe",
+  "kind": "function",
+  "description": "only-pipe",
+  "function": {
+    "python": "workflow_state._split_markdown_table_row",
+    "rust_op": "pure_state._split_markdown_table_row",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "|"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

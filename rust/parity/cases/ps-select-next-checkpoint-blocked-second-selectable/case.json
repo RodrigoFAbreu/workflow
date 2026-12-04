@@ -1,0 +1,38 @@
+{
+  "id": "ps-select-next-checkpoint-blocked-second-selectable",
+  "kind": "function",
+  "description": "blocked-second-selectable",
+  "function": {
+    "python": "workflow_state.select_next_checkpoint",
+    "rust_op": "pure_state.select_next_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": {
+        "a": {
+          "status": "COMPLETE"
+        }
+      }
+    },
+    {
+      "checkpoints": [
+        {
+          "id": "x",
+          "depends_on": [
+            "y"
+          ]
+        },
+        {
+          "id": "z"
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

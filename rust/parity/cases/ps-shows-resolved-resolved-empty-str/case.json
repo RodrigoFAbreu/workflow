@@ -1,0 +1,26 @@
+{
+  "id": "ps-shows-resolved-resolved-empty-str",
+  "kind": "function",
+  "description": "resolved-empty-str",
+  "function": {
+    "python": "workflow_state._shows_resolved",
+    "rust_op": "pure_state._shows_resolved",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "history": [
+        {
+          "resolved_at_plan_revision": ""
+        }
+      ]
+    },
+    1
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

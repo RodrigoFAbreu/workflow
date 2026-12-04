@@ -1,0 +1,19 @@
+{
+  "id": "ps-parse-reconciliation-table-working-tree-repo-root-dotslash",
+  "kind": "function",
+  "description": "repo-root-dotslash",
+  "function": {
+    "python": "parity_wrappers.ps_parse_reconciliation_table_working_tree",
+    "rust_op": "pure_state._parse_reconciliation_table_working_tree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "./"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ps-checkpoint-start-release-confirmation-cp-zero",
+  "kind": "function",
+  "description": "cp-zero",
+  "function": {
+    "python": "workflow_state.checkpoint_start_release_confirmation",
+    "rust_op": "pure_state.checkpoint_start_release_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "w",
+    0,
+    "r"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

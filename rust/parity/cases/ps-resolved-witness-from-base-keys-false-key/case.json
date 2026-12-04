@@ -1,0 +1,32 @@
+{
+  "id": "ps-resolved-witness-from-base-keys-false-key",
+  "kind": "function",
+  "description": "base-keys-false-key",
+  "function": {
+    "python": "workflow_state._resolved_witness_from",
+    "rust_op": "pure_state._resolved_witness_from",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        false,
+        0
+      ]
+    ]
+  ],
+  "kwargs": {
+    "entry": {
+      "reason": "why",
+      "resolved_at_plan_revision": 7,
+      "reconciliation_outcome": "x",
+      "resolved_review_content_id": "c1"
+    },
+    "commit": "c"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

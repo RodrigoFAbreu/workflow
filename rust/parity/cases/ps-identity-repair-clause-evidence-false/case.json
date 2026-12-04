@@ -1,0 +1,19 @@
+{
+  "id": "ps-identity-repair-clause-evidence-false",
+  "kind": "function",
+  "description": "evidence-false",
+  "function": {
+    "python": "workflow_state._identity_repair_clause",
+    "rust_op": "pure_state._identity_repair_clause",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    false
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

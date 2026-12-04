@@ -1,0 +1,27 @@
+{
+  "id": "ps-render-finding-dispositions-ledger-emptylist",
+  "kind": "function",
+  "description": "ledger-emptylist",
+  "function": {
+    "python": "parity_wrappers.ps_render_finding_dispositions",
+    "rust_op": "pure_state.render_finding_dispositions",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_items": {
+        "w": {
+          "optional_findings": []
+        }
+      }
+    },
+    "w"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

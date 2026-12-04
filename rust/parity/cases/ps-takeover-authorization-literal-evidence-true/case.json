@@ -1,0 +1,21 @@
+{
+  "id": "ps-takeover-authorization-literal-evidence-true",
+  "kind": "function",
+  "description": "evidence-true",
+  "function": {
+    "python": "workflow_state.takeover_authorization_literal",
+    "rust_op": "pure_state.takeover_authorization_literal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "w",
+    true,
+    "cp3"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

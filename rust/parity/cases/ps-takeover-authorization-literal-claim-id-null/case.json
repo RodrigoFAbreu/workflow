@@ -1,0 +1,32 @@
+{
+  "id": "ps-takeover-authorization-literal-claim-id-null",
+  "kind": "function",
+  "description": "claim-id-null",
+  "function": {
+    "python": "workflow_state.takeover_authorization_literal",
+    "rust_op": "pure_state.takeover_authorization_literal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "w",
+    {
+      "claim_observation_id": null,
+      "observed_checkpoint_id": "cp2",
+      "guard": {
+        "step": 4
+      },
+      "guard_observation_id": "go1",
+      "local_identity": {
+        "state": "undecidable",
+        "identity_observation_id": "io1"
+      }
+    },
+    "cp3"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

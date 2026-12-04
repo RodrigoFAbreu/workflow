@@ -1,0 +1,20 @@
+{
+  "id": "ps-resolve-reconciliation-owner-absent-both-b-first",
+  "kind": "function",
+  "description": "absent-both-b-first",
+  "function": {
+    "python": "workflow_state._resolve_reconciliation_owner",
+    "rust_op": "pure_state._resolve_reconciliation_owner",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "ABSENT",
+    "WF8b for the core; WF8c for the rest"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

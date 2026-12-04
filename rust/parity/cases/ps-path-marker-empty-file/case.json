@@ -1,0 +1,19 @@
+{
+  "id": "ps-path-marker-empty-file",
+  "kind": "function",
+  "description": "empty-file",
+  "function": {
+    "python": "parity_wrappers.ps_path_marker",
+    "rust_op": "pure_state._path_marker",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "f.txt"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

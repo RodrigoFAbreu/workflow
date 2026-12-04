@@ -1,0 +1,20 @@
+{
+  "id": "ps-finding-disposition-problems-entry-int",
+  "kind": "function",
+  "description": "entry-int",
+  "function": {
+    "python": "workflow_state._finding_disposition_problems",
+    "rust_op": "pure_state._finding_disposition_problems",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "F-1",
+    5
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

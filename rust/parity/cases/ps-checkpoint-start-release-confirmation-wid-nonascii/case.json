@@ -1,0 +1,21 @@
+{
+  "id": "ps-checkpoint-start-release-confirmation-wid-nonascii",
+  "kind": "function",
+  "description": "wid-nonascii",
+  "function": {
+    "python": "workflow_state.checkpoint_start_release_confirmation",
+    "rust_op": "pure_state.checkpoint_start_release_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "é✓",
+    "cp",
+    "r"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

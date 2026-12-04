@@ -1,0 +1,23 @@
+{
+  "id": "ps-validate-checkpoint-start-release-confirmation-dotted-i",
+  "kind": "function",
+  "description": "dotted-i",
+  "function": {
+    "python": "workflow_state.validate_checkpoint_start_release_confirmation",
+    "rust_op": "pure_state.validate_checkpoint_start_release_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "Release checkpoint start cp1 of İd held under claim r; its owner session is stopped and stays stopped until this release has completed."
+  ],
+  "kwargs": {
+    "work_item_id": "id",
+    "checkpoint_id": "cp1",
+    "claim_ref": "r"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ps-parse-reconciliation-table-working-tree-custom-plan-path-missing",
+  "kind": "function",
+  "description": "custom-plan-path-missing",
+  "function": {
+    "python": "parity_wrappers.ps_parse_reconciliation_table_working_tree",
+    "rust_op": "pure_state._parse_reconciliation_table_working_tree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "plans/p.md"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

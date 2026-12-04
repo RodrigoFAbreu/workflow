@@ -1,0 +1,21 @@
+{
+  "id": "ps-amendment-resolution-projection-sha256-resolved-minimal",
+  "kind": "function",
+  "description": "resolved-minimal",
+  "function": {
+    "python": "workflow_state.amendment_resolution_projection_sha256",
+    "rust_op": "pure_state.amendment_resolution_projection_sha256",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "resolved_at_plan_revision": 0
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

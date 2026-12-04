@@ -1,0 +1,23 @@
+{
+  "id": "ps-finding-dispositions-report-work-items-false",
+  "kind": "function",
+  "description": "work-items-false",
+  "function": {
+    "python": "parity_wrappers.ps_finding_dispositions_report",
+    "rust_op": "pure_state.finding_dispositions_report",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_items": false
+    },
+    "w"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

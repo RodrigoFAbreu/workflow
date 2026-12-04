@@ -1,0 +1,21 @@
+{
+  "id": "ps-table-cell-repr-pipe",
+  "kind": "function",
+  "description": "repr-pipe",
+  "function": {
+    "python": "workflow_state._table_cell",
+    "rust_op": "pure_state._table_cell",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "a|b"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

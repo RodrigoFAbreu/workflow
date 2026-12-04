@@ -1,0 +1,19 @@
+{
+  "id": "ps-table-cell-pipes",
+  "kind": "function",
+  "description": "pipes",
+  "function": {
+    "python": "workflow_state._table_cell",
+    "rust_op": "pure_state._table_cell",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "||"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,23 @@
+{
+  "id": "ps-validate-checkpoint-start-release-confirmation-null-ids-match",
+  "kind": "function",
+  "description": "null-ids-match",
+  "function": {
+    "python": "workflow_state.validate_checkpoint_start_release_confirmation",
+    "rust_op": "pure_state.validate_checkpoint_start_release_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "Release checkpoint start None of None held under claim None; its owner session is stopped and stays stopped until this release has completed."
+  ],
+  "kwargs": {
+    "work_item_id": null,
+    "checkpoint_id": null,
+    "claim_ref": null
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

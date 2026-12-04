@@ -1,0 +1,19 @@
+{
+  "id": "ps-expand-reconciliation-items-cell-count-ssize-from-zero-overflow",
+  "kind": "function",
+  "description": "count-ssize-from-zero-overflow",
+  "function": {
+    "python": "workflow_state._expand_reconciliation_items_cell",
+    "rust_op": "pure_state._expand_reconciliation_items_cell",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "0-9223372036854775807"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

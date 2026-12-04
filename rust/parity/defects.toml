@@ -30,14 +30,14 @@ id = "DIV-FLOAT"
 kind = "divergence"
 description = "A JSON number with '.', 'e' or 'E' (and NaN/Infinity) is refused as a float by Rust; Python reads floats (D-007, D-008)."
 link = ""
-cases = ["state-serialize-float-refused", "state-load-float", "state-load-nan", "ps-parse-state-bytes-infinity-bare", "ps-parse-state-bytes-nan"]
+cases = ["state-serialize-float-refused", "state-load-float", "state-load-nan", "ps-parse-state-bytes-infinity-bare", "ps-parse-state-bytes-nan", "ps-read-json-from-working-tree-nan"]
 
 [[defect]]
 id = "DIV-NESTING"
 kind = "divergence"
 description = "Nesting Python reads but Rust does not carry (D-008, D-011). The reader is exact up to 1000 levels and scans a deeper document to its end (so a syntax error after a deep prefix is still Python's text); a valid document deeper than 1000 levels is refused by name (ReadNestingTooDeep). Python's own limit is a stack-dependent RecursionError (CPython 3.14, measured: about 52,150 levels at ulimit -s 8192, about 25,900 at 4096, text 'Stack overflow (used N kB) while decoding a JSON array from a unicode string'), so no exact Rust boundary exists. The writers (canonical state, the harness's compact frame) refuse more than 127 levels (NestingTooDeep, D-008), where Python writes them; so a read-then-write path (stage_scoped_state, state_transaction) on a state 128 to 1000 levels deep reads it and then refuses at write, leaving the file untouched (pinned by git-stage-scoped-state-worktree-deep-150 and sio-tx-deep-129)."
 link = ""
-cases = ["state-serialize-nesting-129", "git-read-json-or-empty-deep-valid", "state-load-deep-1001-valid", "git-stage-scoped-state-worktree-deep-150", "sio-tx-deep-129"]
+cases = ["state-serialize-nesting-129", "git-read-json-or-empty-deep-valid", "state-load-deep-1001-valid", "git-stage-scoped-state-worktree-deep-150", "sio-tx-deep-129", "ps-canonical-json-bytes-deep-128-nesting-refused"]
 
 [[defect]]
 id = "DIV-NONUTF8-PATH-STR"
@@ -53,6 +53,14 @@ description = "state_transaction's pin-ledger check iterates set(prev) | set(new
 link = ""
 cases = []
 
+
+[[defect]]
+id = "DIV-RECON-RANGE"
+kind = "divergence"
+description = "Items cells of the reconciliation table that expand to more than 1,000,000 items in one parse (one cell, or all rows of one table text), slice 3c-2 (_expand_reconciliation_items_cell and everything that parses a table; D-007: hand-edited plan text, no recorded plan has one). The cap of 1,000,000 items is a choice of the port, cumulative over the parse (a debug build holds about 170 bytes per item, so a larger cap could get the process killed instead of raising); CPython builds the lists until memory runs out ('1-5000001' and '0-5000000' work) where Rust refuses with MemoryError. Above sys.maxsize items in one range both raise the same OverflowError ('Python int too large to convert to C ssize_t'), which has parity cases. Unit-tested; no case records a Python run that builds over a million items."
+link = ""
+cases = []
+
 [[defect]]
 id = "DIV-LIST-SORT-GALLOP"
 kind = "divergence"
@@ -63,7 +71,7 @@ cases = ["ps-gap-observation-id-sort-n64-mixed-pinned-divergence", "ps-gap-obser
 [[defect]]
 id = "DIV-HASH-SEED-ORDER"
 kind = "divergence"
-description = "Every site where Python's output follows the str hash seed (PYTHONHASHSEED, different in every Python process) because a set or dict of str is iterated in hash order (D-005, D-007). It covers only orders that depend on the str hash seed. Where the elements are only int, bool or None Rust emulates CPython 3.14's slot order exactly; with a str among them Python's own output is not reproducible and Rust iterates the whole set in document order (first appearance), not the harness's PYTHONHASHSEED=0 order. Sites: validate_registry_mapping_coverage (the unowned ids it sorts; the TypeError of unorderable ids, e.g. a str and an int, names whichever pair Python's hash order compared first) and, in step 5a, _forbidden_state_mutation (its sorted() over the work-item ids of a hand-edited work_items), plus the set-iteration order in _work_item_field_diff, _commit_top_level_diff and the expected_paths set of assert_staged_path_set_within / assert_committed_path_set_matches, and, in step 5b, validate_technical_approval_commit (its sorted() over the field diff of a hand-edited work item that holds a str and an int); at these 5a and 5b sites, and in validate_registry_mapping_coverage, a set holding any str iterates in document order (first appearance). gap_observation_id does not iterate a set (it sorts a list), so it is not affected. Covered by unit tests of Rust's order; no parity case can be recorded deterministically."
+description = "Every site where Python's output follows the str hash seed (PYTHONHASHSEED, different in every Python process) because a set or dict of str is iterated in hash order (D-005, D-007). It covers only orders that depend on the str hash seed. Where the elements are only int, bool or None Rust emulates CPython 3.14's slot order exactly; with a str among them Python's own output is not reproducible and Rust iterates the whole set in document order (first appearance), not the harness's PYTHONHASHSEED=0 order. Sites: validate_registry_mapping_coverage (the unowned ids it sorts; the TypeError of unorderable ids, e.g. a str and an int, names whichever pair Python's hash order compared first) and, in step 5a, _forbidden_state_mutation (its sorted() over the work-item ids of a hand-edited work_items), plus the set-iteration order in _work_item_field_diff, _commit_top_level_diff and the expected_paths set of assert_staged_path_set_within / assert_committed_path_set_matches, and, in step 5b, validate_technical_approval_commit (its sorted() over the field diff of a hand-edited work item that holds a str and an int); at these 5a and 5b sites, and in validate_registry_mapping_coverage, a set holding any str iterates in document order (first appearance). gap_observation_id does not iterate a set (it sorts a list), so it is not affected. The slice 3c-2 helpers have no site: select_next_checkpoint and the amendment projections only test membership of a set, and render_finding_dispositions sorts the set difference before it reaches the output. Covered by unit tests of Rust's order; no parity case can be recorded deterministically."
 link = ""
 cases = []
 

@@ -1,0 +1,33 @@
+{
+  "id": "ps-canonical-json-bytes-nested",
+  "kind": "function",
+  "description": "nested",
+  "function": {
+    "python": "workflow_state._canonical_json_bytes",
+    "rust_op": "pure_state._canonical_json_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "z": [
+        {
+          "y": 1,
+          "x": [
+            3,
+            2,
+            {
+              "b": null,
+              "a": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ps-expand-reconciliation-items-cell-trailing-comma",
+  "kind": "function",
+  "description": "trailing-comma",
+  "function": {
+    "python": "workflow_state._expand_reconciliation_items_cell",
+    "rust_op": "pure_state._expand_reconciliation_items_cell",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "1,"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

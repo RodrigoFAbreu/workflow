@@ -1,0 +1,43 @@
+{
+  "id": "ps-select-next-checkpoint-blocked-multi",
+  "kind": "function",
+  "description": "blocked-multi",
+  "function": {
+    "python": "workflow_state.select_next_checkpoint",
+    "rust_op": "pure_state.select_next_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": {
+        "a": {
+          "status": "COMPLETE"
+        }
+      }
+    },
+    {
+      "checkpoints": [
+        {
+          "id": "x",
+          "depends_on": [
+            "a",
+            "y",
+            "z"
+          ]
+        },
+        {
+          "id": "w",
+          "depends_on": [
+            "x"
+          ]
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

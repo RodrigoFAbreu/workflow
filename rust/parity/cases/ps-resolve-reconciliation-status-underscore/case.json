@@ -1,0 +1,19 @@
+{
+  "id": "ps-resolve-reconciliation-status-underscore",
+  "kind": "function",
+  "description": "underscore",
+  "function": {
+    "python": "workflow_state._resolve_reconciliation_status",
+    "rust_op": "pure_state._resolve_reconciliation_status",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "PARTIAL_X"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

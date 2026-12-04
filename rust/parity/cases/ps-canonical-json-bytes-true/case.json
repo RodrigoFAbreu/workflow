@@ -1,0 +1,19 @@
+{
+  "id": "ps-canonical-json-bytes-true",
+  "kind": "function",
+  "description": "true",
+  "function": {
+    "python": "workflow_state._canonical_json_bytes",
+    "rust_op": "pure_state._canonical_json_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    true
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

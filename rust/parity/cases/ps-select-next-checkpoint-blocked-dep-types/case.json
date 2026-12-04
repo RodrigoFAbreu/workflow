@@ -1,0 +1,33 @@
+{
+  "id": "ps-select-next-checkpoint-blocked-dep-types",
+  "kind": "function",
+  "description": "blocked-dep-types",
+  "function": {
+    "python": "workflow_state.select_next_checkpoint",
+    "rust_op": "pure_state.select_next_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {},
+    {
+      "checkpoints": [
+        {
+          "id": "x",
+          "depends_on": [
+            1,
+            null,
+            true,
+            "s",
+            1000000000000000000000000000000
+          ]
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

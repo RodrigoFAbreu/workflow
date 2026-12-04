@@ -1,0 +1,21 @@
+{
+  "id": "ps-checkpoint-start-release-confirmation-ref-int",
+  "kind": "function",
+  "description": "ref-int",
+  "function": {
+    "python": "workflow_state.checkpoint_start_release_confirmation",
+    "rust_op": "pure_state.checkpoint_start_release_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "w",
+    "cp",
+    5
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

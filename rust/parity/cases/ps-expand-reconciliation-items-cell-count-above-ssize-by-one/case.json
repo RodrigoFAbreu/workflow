@@ -1,0 +1,19 @@
+{
+  "id": "ps-expand-reconciliation-items-cell-count-above-ssize-by-one",
+  "kind": "function",
+  "description": "count-above-ssize-by-one",
+  "function": {
+    "python": "workflow_state._expand_reconciliation_items_cell",
+    "rust_op": "pure_state._expand_reconciliation_items_cell",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "1-9223372036854775808"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ps-reconciliation-evidence-by-item-bool-and-int-collide",
+  "kind": "function",
+  "description": "bool-and-int-collide",
+  "function": {
+    "python": "parity_wrappers.ps_reconciliation_evidence_by_item",
+    "rust_op": "pure_state._reconciliation_evidence_by_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

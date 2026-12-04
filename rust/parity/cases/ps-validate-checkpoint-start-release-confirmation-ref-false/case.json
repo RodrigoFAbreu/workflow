@@ -1,0 +1,23 @@
+{
+  "id": "ps-validate-checkpoint-start-release-confirmation-ref-false",
+  "kind": "function",
+  "description": "ref-false",
+  "function": {
+    "python": "workflow_state.validate_checkpoint_start_release_confirmation",
+    "rust_op": "pure_state.validate_checkpoint_start_release_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "Release checkpoint start cp1 of milestone-8 held under claim abcdef012345; its owner session is stopped and stays stopped until this release has completed."
+  ],
+  "kwargs": {
+    "work_item_id": "milestone-8",
+    "checkpoint_id": "cp1",
+    "claim_ref": false
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

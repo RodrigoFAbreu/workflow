@@ -1,0 +1,28 @@
+{
+  "id": "ps-history-non-dict-items",
+  "kind": "function",
+  "description": "non-dict-items",
+  "function": {
+    "python": "workflow_state._history",
+    "rust_op": "pure_state._history",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "history": [
+        1,
+        "a",
+        null,
+        [
+          1
+        ]
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

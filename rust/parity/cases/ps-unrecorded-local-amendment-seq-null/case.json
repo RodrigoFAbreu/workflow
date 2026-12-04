@@ -1,0 +1,24 @@
+{
+  "id": "ps-unrecorded-local-amendment-seq-null",
+  "kind": "function",
+  "description": "seq-null",
+  "function": {
+    "python": "parity_wrappers.ps_unrecorded_local_amendment",
+    "rust_op": "pure_state._unrecorded_local_amendment",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w",
+    {
+      "status": "OPEN",
+      "amendment_seq": null
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

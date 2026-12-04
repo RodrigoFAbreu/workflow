@@ -1,0 +1,24 @@
+{
+  "id": "ps-journal-tokens-previous-dict",
+  "kind": "function",
+  "description": "previous-dict",
+  "function": {
+    "python": "workflow_state._journal_tokens",
+    "rust_op": "pure_state._journal_tokens",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "owner_token": "a",
+      "previous_owner_tokens": {
+        "a": 1
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

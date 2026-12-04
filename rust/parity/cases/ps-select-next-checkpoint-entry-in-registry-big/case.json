@@ -1,0 +1,24 @@
+{
+  "id": "ps-select-next-checkpoint-entry-in-registry-big",
+  "kind": "function",
+  "description": "entry-in-registry-big",
+  "function": {
+    "python": "workflow_state.select_next_checkpoint",
+    "rust_op": "pure_state.select_next_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {},
+    {
+      "checkpoints": [
+        1000000000000000000000000000000
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

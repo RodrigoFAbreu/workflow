@@ -1,0 +1,19 @@
+{
+  "id": "ps-finding-dispositions-path-odd-nul",
+  "kind": "function",
+  "description": "odd-nul",
+  "function": {
+    "python": "parity_wrappers.ps_finding_dispositions_path",
+    "rust_op": "pure_state.finding_dispositions_path",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "a\u0000b"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

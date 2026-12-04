@@ -1,0 +1,19 @@
+{
+  "id": "ps-split-markdown-table-row-escaped-pipe",
+  "kind": "function",
+  "description": "escaped-pipe",
+  "function": {
+    "python": "workflow_state._split_markdown_table_row",
+    "rust_op": "pure_state._split_markdown_table_row",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "| a \\| b | c |"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
