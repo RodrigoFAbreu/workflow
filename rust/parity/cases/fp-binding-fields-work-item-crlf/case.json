@@ -1,0 +1,17 @@
+{
+  "id": "fp-binding-fields-work-item-crlf",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "workflow_fingerprint.parse_review_feedback_binding_fields",
+    "rust_op": "fingerprint.parse_review_feedback_binding_fields",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "Work item: foo\r\nStatus: APPROVE\r\n"
+  ],
+  "env": {},
+  "normalize": []
+}

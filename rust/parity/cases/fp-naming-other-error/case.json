@@ -1,0 +1,22 @@
+{
+  "id": "fp-naming-other-error",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fp_naming_work_item",
+    "rust_op": "fingerprint.naming_work_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi-1",
+    null,
+    {
+      "class": "InvalidWorkItemIdError",
+      "message": "x"
+    }
+  ],
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,17 @@
+{
+  "id": "fp-optional-findings-crlf",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "workflow_fingerprint.parse_optional_findings",
+    "rust_op": "fingerprint.parse_optional_findings",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "## Optional findings\r\n- A1: x\r\n- B2: y\r\n"
+  ],
+  "env": {},
+  "normalize": []
+}

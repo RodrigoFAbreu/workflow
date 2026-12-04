@@ -1,0 +1,32 @@
+{
+  "id": "fp-baseline-known-impl-ledger",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "workflow_fingerprint._stage_baseline_known_to_state",
+    "rust_op": "fingerprint._stage_baseline_known_to_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "implementation_revision": 1,
+      "implementation_review_stages": {
+        "R": {
+          "bundle_id": "b"
+        }
+      }
+    },
+    "implementation",
+    {
+      "review_content_id": "q",
+      "revision": 2,
+      "verdict": "APPROVE",
+      "role": "R",
+      "bundle_id": "b"
+    }
+  ],
+  "env": {},
+  "normalize": []
+}

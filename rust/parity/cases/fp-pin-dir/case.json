@@ -1,0 +1,18 @@
+{
+  "id": "fp-pin-dir",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fp_pin_dir_for_work_item",
+    "rust_op": "fingerprint._pin_dir_for_work_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "/repo/",
+    "wi"
+  ],
+  "env": {},
+  "normalize": []
+}

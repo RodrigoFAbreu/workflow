@@ -1,0 +1,28 @@
+{
+  "id": "fp-canonical-json",
+  "kind": "function",
+  "description": "sorted keys, compact, ensure_ascii",
+  "function": {
+    "python": "workflow_fingerprint._canonical_json",
+    "rust_op": "fingerprint._canonical_json",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "b": [
+        1,
+        "é 😀\"\\\n"
+      ],
+      "a": null,
+      "c": true,
+      "e": {
+        "z": 0,
+        "y": 1000000000000000000000000000000
+      }
+    }
+  ],
+  "env": {},
+  "normalize": []
+}

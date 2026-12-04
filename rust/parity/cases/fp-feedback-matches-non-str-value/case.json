@@ -1,0 +1,28 @@
+{
+  "id": "fp-feedback-matches-non-str-value",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "workflow_fingerprint.assert_feedback_matches_bundle",
+    "rust_op": "fingerprint.assert_feedback_matches_bundle",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "status": "APPROVE",
+      "reviewed_bundle_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "reviewed_base_commit": "0123456789abcdef0123456789abcdef01234567",
+      "work_item": 5,
+      "reviewer_role": null
+    }
+  ],
+  "env": {},
+  "normalize": [],
+  "kwargs": {
+    "bundle_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "base_commit": "0123456789abcdef0123456789abcdef01234567",
+    "work_item_id": "wi-1"
+  }
+}

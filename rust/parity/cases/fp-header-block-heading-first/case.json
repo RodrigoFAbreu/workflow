@@ -1,0 +1,17 @@
+{
+  "id": "fp-header-block-heading-first",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "workflow_fingerprint.feedback_header_block",
+    "rust_op": "fingerprint.feedback_header_block",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "## Review Decision\nStatus: APPROVE\n## Findings\nbody\n"
+  ],
+  "env": {},
+  "normalize": []
+}

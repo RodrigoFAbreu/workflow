@@ -1,0 +1,17 @@
+{
+  "id": "fp-reviewer-model-in-body",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "workflow_fingerprint.parse_feedback_reviewer_model",
+    "rust_op": "fingerprint.parse_feedback_reviewer_model",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "A: b\n## F\nReviewer model: a/b"
+  ],
+  "env": {},
+  "normalize": []
+}

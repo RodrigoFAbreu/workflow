@@ -156,6 +156,12 @@ fn canonical_int(token: &str, writing: bool) -> Result<String, JsonError> {
 }
 
 fn write_string(out: &mut String, s: &str) {
+    write_string_as(out, s, false);
+}
+
+/// `ascii` is Python's `ensure_ascii=True`: everything outside space..`~` is a
+/// `\uXXXX` escape (a surrogate pair above the BMP, lowercase hex).
+fn write_string_as(out: &mut String, s: &str, ascii: bool) {
     out.push('"');
     for c in s.chars() {
         match c {
@@ -167,6 +173,12 @@ fn write_string(out: &mut String, s: &str) {
             '\u{8}' => out.push_str("\\b"),
             '\u{c}' => out.push_str("\\f"),
             c if (c as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", c as u32)),
+            c if ascii && !(' '..='~').contains(&c) => {
+                let mut units = [0u16; 2];
+                for unit in c.encode_utf16(&mut units) {
+                    out.push_str(&format!("\\u{unit:04x}"));
+                }
+            }
             c => out.push(c),
         }
     }
@@ -226,6 +238,15 @@ pub fn canonical_state_bytes(value: &Value) -> Result<Vec<u8>, JsonError> {
 }
 
 fn write_compact(out: &mut String, value: &Value, depth: usize) -> Result<(), JsonError> {
+    write_compact_as(out, value, depth, false)
+}
+
+fn write_compact_as(
+    out: &mut String,
+    value: &Value,
+    depth: usize,
+    ascii: bool,
+) -> Result<(), JsonError> {
     match value {
         Value::Array(_) | Value::Object(_) if depth >= MAX_NESTING => {
             Err(JsonError::NestingTooDeep)?
@@ -236,7 +257,7 @@ fn write_compact(out: &mut String, value: &Value, depth: usize) -> Result<(), Js
                 if i > 0 {
                     out.push(',');
                 }
-                write_compact(out, v, depth + 1)?;
+                write_compact_as(out, v, depth + 1, ascii)?;
             }
             out.push(']');
         }
@@ -249,12 +270,13 @@ fn write_compact(out: &mut String, value: &Value, depth: usize) -> Result<(), Js
                 if i > 0 {
                     out.push(',');
                 }
-                write_string(out, k);
+                write_string_as(out, k, ascii);
                 out.push(':');
-                write_compact(out, v, depth + 1)?;
+                write_compact_as(out, v, depth + 1, ascii)?;
             }
             out.push('}');
         }
+        Value::String(text) => write_string_as(out, text, ascii),
         scalar => write_indented(out, scalar, 0)?,
     }
     Ok(())
@@ -265,5 +287,13 @@ fn write_compact(out: &mut String, value: &Value, depth: usize) -> Result<(), Js
 pub fn compact_sorted_bytes(value: &Value) -> Result<Vec<u8>, JsonError> {
     let mut out = String::new();
     write_compact(&mut out, value, 0)?;
+    Ok(out.into_bytes())
+}
+
+/// `json.dumps(value, sort_keys=True, separators=(",", ":"))` (Python's default
+/// `ensure_ascii=True`) as bytes: the digest input of `workflow_fingerprint._canonical_json`.
+pub fn compact_sorted_ascii_bytes(value: &Value) -> Result<Vec<u8>, JsonError> {
+    let mut out = String::new();
+    write_compact_as(&mut out, value, 0, true)?;
     Ok(out.into_bytes())
 }

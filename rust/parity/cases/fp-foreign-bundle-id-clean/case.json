@@ -1,0 +1,18 @@
+{
+  "id": "fp-foreign-bundle-id-clean",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fp_reject_foreign_bundle_id_field",
+    "rust_op": "fingerprint._reject_foreign_bundle_id_field",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "TEST_RESULTS.md",
+    "a\nbundle_id: x\n"
+  ],
+  "env": {},
+  "normalize": []
+}

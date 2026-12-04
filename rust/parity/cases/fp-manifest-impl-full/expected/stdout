@@ -1,0 +1,26 @@
+#str
+# Bundle Manifest
+
+stage: implementation
+bundle_id: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+review_content_id: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+work_item_id: w
+work_item_type: product
+base_commit: 0123456789abcdef0123456789abcdef01234567
+reviewed_implementation_head: 0123456789abcdef0123456789abcdef01234567
+implementation_revision: 2
+worktree_root: /w
+generation_head: 0123456789abcdef0123456789abcdef01234567
+
+## Protected paths
+- `s/a.py` — src2
+- `s/b.py` — src
+
+## Protected prefixes (directories)
+- `t/` — tests
+
+## Excluded paths (exact match)
+- `e` — docs
+
+## Excluded prefixes (directories)
+- `x/` — y
