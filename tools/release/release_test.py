@@ -2711,6 +2711,22 @@ class CIWorkflowTest(unittest.TestCase):
                 proc = self.freeze([path], ["bug"])
                 self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
 
+    def test_the_freeze_guard_fails_closed_when_the_diff_cannot_be_computed(self):
+        # A repository with one commit has no HEAD^1: the diff fails and the guard must refuse.
+        tmp = Path(tempfile.mkdtemp(prefix="ci-freeze-"))
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        git = ["git", "-C", str(tmp), "-c", "user.name=t", "-c", "user.email=t@t"]
+        subprocess.run([*git[:3], "init", "-q"], check=True)
+        (tmp / "docs.md").write_text("x")
+        subprocess.run([*git, "add", "-A"], check=True)
+        subprocess.run([*git, "commit", "-qm", "only"], check=True)
+        body = _step_script(self.job("freeze-guard"), "Refuse changes to the frozen release source")
+        proc = subprocess.run(["bash", "-eo", "pipefail", "-c", body], cwd=tmp,
+                              env=dict(os.environ, LABELS=json.dumps([])),
+                              capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
+        self.assertIn("::error::the changed files could not be computed", proc.stdout)
+
     def test_the_severe_hotfix_label_lifts_the_freeze(self):
         for labels, code in ((["severe-hotfix"], 0), (["bug", "severe-hotfix"], 0), ([], 1),
                              (["severe-hotfix-not"], 1), (["bug"], 1)):

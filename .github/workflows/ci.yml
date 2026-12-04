@@ -155,8 +155,14 @@ jobs:
             echo "the severe-hotfix label is set: the freeze is lifted"
             exit 0
           fi
+          # Fail closed: a diff that cannot be computed refuses the pull request.
+          if ! files="$(git diff --name-only HEAD^1 HEAD)"; then
+            echo "::error::the changed files could not be computed"
+            exit 1
+          fi
           status=0
           while IFS= read -r file; do
+            [ -n "$file" ] || continue
             case "$file" in
               payload/*|scripts/*|.claude/*|templates/*|fixtures/*|manifest.json) ;;
               tools/release/*_test.py) continue ;;
@@ -165,7 +171,7 @@ jobs:
             esac
             echo "::error file=$file::$file is frozen (add the severe-hotfix label for a severe hotfix)"
             status=1
-          done < <(git diff --name-only HEAD^1 HEAD)
+          done <<< "$files"
           exit "$status"
 
   aggregate:
