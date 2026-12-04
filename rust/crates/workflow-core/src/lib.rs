@@ -1,5 +1,6 @@
 //! Shared code of the Rust port of the Workflow tooling.
 
+pub mod claims_io;
 pub mod clock;
 pub(crate) mod entropy;
 pub mod errors;
@@ -9,10 +10,13 @@ pub mod git_state;
 pub mod ids;
 pub mod json;
 pub mod parity_ops;
+pub mod plan_guard;
 pub mod pyconst;
 pub mod pyfmt;
 pub mod pyjson;
 pub mod pytables;
+pub mod state_io;
+pub mod state_io_ops;
 pub mod state_reader;
 pub mod temp;
 pub mod trailers;

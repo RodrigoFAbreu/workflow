@@ -17,6 +17,7 @@
 //! Also replaces `workflow_backlog.py:931` `mkstemp(dir=path.parent,
 //! prefix=".backlog-")`.
 
+use std::cell::RefCell;
 use std::ffi::OsString;
 use std::fs::{DirBuilder, File, OpenOptions};
 use std::io;
@@ -45,6 +46,23 @@ pub trait TempRoot {
         prefix: &str,
         suffix: &str,
     ) -> io::Result<(PathBuf, File)>;
+}
+
+thread_local! {
+    static LAST_ATTEMPT: RefCell<Option<PathBuf>> = const { RefCell::new(None) };
+}
+
+/// The absolute path the last [`TempRoot::make_file`] of this thread tried to
+/// create. CPython names that file in the `OSError` of a failed `mkstemp`
+/// (`[Errno 13] Permission denied: '/d/.claim-ab12cd34.tmp'`); callers read it
+/// to build the same text.
+pub fn last_attempt() -> Option<PathBuf> {
+    LAST_ATTEMPT.with(|c| c.borrow().clone())
+}
+
+fn note_attempt(path: &Path) {
+    let shown = py_abspath(path).unwrap_or_else(|_| path.to_path_buf());
+    LAST_ATTEMPT.with(|c| *c.borrow_mut() = Some(shown));
 }
 
 const CHARS: &[u8] = b"abcdefghijklmnopqrstuvwxyz0123456789_";
@@ -208,6 +226,7 @@ impl TempRoot for SystemTempRoot {
         };
         let (p, f) = first_free(random_name, |n| {
             let p = dir.join(format!("{prefix}{n}{suffix}"));
+            note_attempt(&p);
             create_file(&p).map(|f| (p, f))
         })?;
         Ok((py_abspath(&p)?, f))
@@ -265,6 +284,7 @@ impl TempRoot for FixedRootTemp {
             || self.next_name(),
             |n| {
                 let p = dir.join(format!("{prefix}{n}{suffix}"));
+                note_attempt(&p);
                 create_file(&p).map(|f| (p, f))
             },
         )?;

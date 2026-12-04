@@ -1,0 +1,278 @@
+//! Cross-language lock interoperability (port slice 3d): a Python process
+//! holding a lock blocks the Rust side, and the other way round. Both use
+//! `flock(2)` on the same file, so the kernel serialises them.
+//!
+//! Every wait has a timeout and the Python child is killed on every exit path,
+//! so a regression fails the test instead of hanging it.
+
+use std::io::{BufRead, BufReader, Write};
+use std::path::{Path, PathBuf};
+use std::process::{Child, ChildStdin, Command, Stdio};
+use std::sync::mpsc::{self, Receiver};
+use std::thread;
+use std::time::Duration;
+
+use serde_json::Value;
+use workflow_core::ids::SequenceIds;
+use workflow_core::plan_guard::{
+    acquire_plan_approval_guard, guard_held_by_another_process, release_plan_approval_guard,
+    AcquireArgs,
+};
+use workflow_core::state_io::state_lock;
+use workflow_core::temp::{FixedRootTemp, SystemTempRoot, TempRoot};
+
+const WAIT: Duration = Duration::from_secs(20);
+const SETTLE: Duration = Duration::from_millis(600);
+
+fn scripts_dir() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../scripts")
+}
+
+struct Py {
+    child: Child,
+    stdin: Option<ChildStdin>,
+    lines: Receiver<String>,
+}
+
+impl Py {
+    /// Runs `body` after `import workflow_state as ws` with `ROOT` set; every line it prints
+    /// reaches [`Py::expect`].
+    fn spawn(root: &Path, body: &str) -> Py {
+        let program = format!(
+            "import sys\nsys.path.insert(0, {scripts:?})\nimport workflow_state as ws\nfrom pathlib import Path\nROOT = Path({root:?})\n{body}",
+            scripts = scripts_dir().to_string_lossy(),
+            root = root.to_string_lossy(),
+        );
+        let mut child = Command::new("python3")
+            .arg("-I")
+            .arg("-c")
+            .arg(program)
+            .env("PYTHONDONTWRITEBYTECODE", "1")
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::inherit())
+            .spawn()
+            .expect("python3 is installed");
+        let stdin = child.stdin.take();
+        let out = child.stdout.take().unwrap();
+        let (tx, rx) = mpsc::channel();
+        thread::spawn(move || {
+            for line in BufReader::new(out).lines().map_while(Result::ok) {
+                if tx.send(line).is_err() {
+                    break;
+                }
+            }
+        });
+        Py {
+            child,
+            stdin,
+            lines: rx,
+        }
+    }
+
+    fn expect(&self, want: &str) {
+        let got = self
+            .lines
+            .recv_timeout(WAIT)
+            .unwrap_or_else(|e| panic!("no line {want:?} from Python: {e}"));
+        assert_eq!(got, want);
+    }
+
+    fn silent_for(&self, how_long: Duration) {
+        match self.lines.recv_timeout(how_long) {
+            Err(mpsc::RecvTimeoutError::Timeout) => {}
+            other => panic!("Python spoke when it should be blocked: {other:?}"),
+        }
+    }
+
+    /// One newline on its stdin: the "release now" signal the scripts wait for.
+    fn signal(&mut self) {
+        let stdin = self.stdin.as_mut().expect("stdin is open");
+        stdin.write_all(b"\n").unwrap();
+        stdin.flush().unwrap();
+    }
+
+    fn finish(mut self) {
+        drop(self.stdin.take());
+        let status = self.child.wait().unwrap();
+        assert!(status.success(), "python exited with {status}");
+    }
+}
+
+impl Drop for Py {
+    fn drop(&mut self) {
+        let _ = self.child.kill();
+        let _ = self.child.wait();
+    }
+}
+
+fn scratch(tag: &str) -> PathBuf {
+    SystemTempRoot
+        .make_dir(&format!("wc-xlang-{tag}-"))
+        .unwrap()
+}
+
+const LOCK: &str = ".ai-review/runtime/WORKFLOW_STATE.lock";
+
+#[test]
+fn a_python_holder_blocks_rust_until_it_releases() {
+    let root = scratch("py-holds");
+    let mut py = Py::spawn(
+        &root,
+        "with ws.state_lock(ROOT):\n    print('HELD', flush=True)\n    sys.stdin.readline()\nprint('RELEASED', flush=True)\n",
+    );
+    py.expect("HELD");
+    let (tx, rx) = mpsc::channel();
+    let r = root.clone();
+    let rust = thread::spawn(move || {
+        let out = state_lock(&r, Path::new(LOCK), || Ok(()));
+        tx.send(()).unwrap();
+        out
+    });
+    assert!(
+        rx.recv_timeout(SETTLE).is_err(),
+        "Rust took the lock while Python held it"
+    );
+    py.signal();
+    rx.recv_timeout(WAIT)
+        .expect("Rust did not get the lock after Python released it");
+    rust.join().unwrap().unwrap();
+    py.expect("RELEASED");
+    py.finish();
+    std::fs::remove_dir_all(&root).unwrap();
+}
+
+#[test]
+fn a_rust_holder_blocks_python_until_it_releases() {
+    let root = scratch("rust-holds");
+    let result = state_lock(&root, Path::new(LOCK), || {
+        let py = Py::spawn(
+            &root,
+            "print('TRYING', flush=True)\nwith ws.state_lock(ROOT):\n    print('ACQUIRED', flush=True)\n",
+        );
+        py.expect("TRYING");
+        py.silent_for(SETTLE); // blocked in flock(LOCK_EX)
+        Ok(py)
+    });
+    let py = result.unwrap(); // the Rust lock is released here
+    py.expect("ACQUIRED");
+    py.finish();
+    std::fs::remove_dir_all(&root).unwrap();
+}
+
+#[test]
+fn a_rust_holder_does_not_block_a_python_reader_of_another_lock_file() {
+    // The identity lock and the state lock are different files: no cross-talk.
+    let root = scratch("independent");
+    let result = state_lock(&root, Path::new(LOCK), || {
+        let py = Py::spawn(
+            &root,
+            "with ws.identity_document_lock(ROOT):\n    print('IDENTITY', flush=True)\n",
+        );
+        py.expect("IDENTITY");
+        Ok(py)
+    });
+    result.unwrap().finish();
+    std::fs::remove_dir_all(&root).unwrap();
+}
+
+fn journal(root: &Path, owner: &str) {
+    let mut j = serde_json::Map::new();
+    for f in workflow_core::constants::_PLAN_APPROVAL_JOURNAL_REQUIRED_STR_FIELDS {
+        j.insert((*f).into(), Value::String("x".into()));
+    }
+    j.insert("owner_token".into(), Value::String(owner.into()));
+    j.insert("schema_version".into(), Value::from(3));
+    j.insert("applicable_paths".into(), Value::Array(vec![]));
+    j.insert("fifth_member_applies".into(), Value::Bool(false));
+    j.insert("takeover_count".into(), Value::from(0));
+    j.insert("previous_owner_tokens".into(), Value::Array(vec![]));
+    let p = root.join(workflow_core::constants::PLAN_APPROVAL_JOURNAL_PATH);
+    std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+    std::fs::write(p, serde_json::to_string(&Value::Object(j)).unwrap()).unwrap();
+}
+
+#[test]
+fn rust_sees_the_holder_lock_of_a_live_python_guard_and_a_crashed_one_holds_nothing() {
+    let root = scratch("guard-py");
+    journal(&root, "own1");
+    let mut py = Py::spawn(
+        &root,
+        "lease = ws.acquire_plan_approval_guard(ROOT, holder_owner_token='own1', step='step-5-declaration-pin', now='t')\nprint(lease['lease_id'], flush=True)\nsys.stdin.readline()\n",
+    );
+    let lease_id = py
+        .lines
+        .recv_timeout(WAIT)
+        .expect("the Python guard's lease id");
+    let guard = root.join(workflow_core::constants::PLAN_APPROVAL_GUARD_PATH);
+    // The probe takes LOCK_SH|LOCK_NB: Python's LOCK_EX on the guard inode refuses it.
+    assert!(guard_held_by_another_process(&guard, &lease_id, None).unwrap());
+    // A Rust acquire by the same owner meets that live guard and refuses it.
+    let temp = FixedRootTemp::new(&root);
+    let e = acquire_plan_approval_guard(
+        &root,
+        &AcquireArgs::new("own1", "step-5-declaration-pin", "t2"),
+        &SequenceIds::new(),
+        &temp,
+    )
+    .unwrap_err();
+    assert_eq!(e.class(), "PlanApprovalGuardHeldError");
+    assert!(e.message().contains("is still running"), "{}", e.message());
+    // A crashed holder holds nothing: kill Python, the kernel drops the lock.
+    py.child.kill().unwrap();
+    py.child.wait().unwrap();
+    assert!(!guard_held_by_another_process(&guard, &lease_id, None).unwrap());
+    // The leftover guard is now this owner's own and is reclaimed.
+    let lease = acquire_plan_approval_guard(
+        &root,
+        &AcquireArgs::new("own1", "step-5-declaration-pin", "t3"),
+        &SequenceIds::new(),
+        &temp,
+    )
+    .unwrap();
+    release_plan_approval_guard(
+        &root,
+        &lease,
+        Path::new(workflow_core::constants::PLAN_APPROVAL_GUARD_PATH),
+    )
+    .unwrap();
+    std::fs::remove_dir_all(&root).unwrap();
+}
+
+#[test]
+fn python_sees_the_holder_lock_of_a_live_rust_guard() {
+    let root = scratch("guard-rust");
+    journal(&root, "own1");
+    let temp = FixedRootTemp::new(&root);
+    let lease = acquire_plan_approval_guard(
+        &root,
+        &AcquireArgs::new("own1", "step-5-declaration-pin", "t"),
+        &SequenceIds::new(),
+        &temp,
+    )
+    .unwrap();
+    let lease_id = lease["lease_id"].as_str().unwrap().to_owned();
+    let mut py = Py::spawn(
+        &root,
+        "g = ROOT / '.ai-review/runtime/PLAN_APPROVAL_MUTATION.lease'\nprint(ws._guard_held_by_another_process(g, 'not-ours'), flush=True)\ntry:\n    ws.acquire_plan_approval_guard(ROOT, holder_owner_token='own1', step='step-5-declaration-pin', now='t')\nexcept ws.PlanApprovalGuardHeldError as exc:\n    print('HELD-ERROR', flush=True)\n",
+    );
+    py.expect("True");
+    py.expect("HELD-ERROR");
+    py.signal();
+    py.finish();
+    release_plan_approval_guard(
+        &root,
+        &lease,
+        Path::new(workflow_core::constants::PLAN_APPROVAL_GUARD_PATH),
+    )
+    .unwrap();
+    // Released: Python no longer sees a holder.
+    let py = Py::spawn(
+        &root,
+        "g = ROOT / '.ai-review/runtime/PLAN_APPROVAL_MUTATION.lease'\nprint(ws._guard_held_by_another_process(g, 'x'), flush=True)\n",
+    );
+    py.expect("False");
+    py.finish();
+    let _ = lease_id;
+    std::fs::remove_dir_all(&root).unwrap();
+}

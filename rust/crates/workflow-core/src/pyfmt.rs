@@ -3,6 +3,9 @@
 //! `UnicodeDecodeError` message of a strict UTF-8 decode, and the
 //! universal-newline translation `subprocess` applies in text mode.
 
+pub mod dumps;
+pub mod os;
+
 /// Python's `repr(str)`, exact: the quote choice and escapes follow CPython
 /// and printability comes from `crate::pytables::PRINTABLE`, generated from
 /// Python 3.14's `str.isprintable()` over every code point (Unicode
