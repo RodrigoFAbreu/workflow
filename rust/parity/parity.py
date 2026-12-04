@@ -69,6 +69,7 @@ class Case:
         if self.defect is not None:
             self.divergence = check_defect(self.id, self.defect)["kind"] == "divergence"
         self.note = s.get("note")
+        self.chmod = parse_chmod(self.id, s.get("chmod", {}))
         if self.expected_rust.exists() and not self.divergence:
             raise HarnessError("%s: expected-rust/ exists but the case does not name a divergence id "
                                "(reproduce cases and plain cases have no expected-rust/)" % self.id)
@@ -184,24 +185,97 @@ def hermetic_env(case, home, extra=None):
     return env
 
 
+def parse_chmod(case_id, spec):
+    if not isinstance(spec, dict):
+        raise HarnessError("%s: chmod must be an object {path: mode}" % case_id)
+    out = {}
+    for path, mode in spec.items():
+        parts = Path(path).parts
+        if not path or os.path.isabs(path) or ".." in parts:
+            raise HarnessError("%s: chmod path %r must be relative and stay inside the cwd" % (case_id, path))
+        if not isinstance(mode, str) or not re.fullmatch(r"0o[0-7]{1,4}", mode):
+            raise HarnessError("%s: chmod mode %r must be an octal string like \"0o000\"" % (case_id, mode))
+        out[Path(*parts).as_posix()] = int(mode, 8)
+    return out
+
+
+def apply_chmod(case, cwd):
+    """Apply the case's chmod map inside cwd (after input/ is copied). Every
+    path must exist and resolve (symlinks included) to inside cwd. Deeper paths
+    go first so a locked parent never hides a child."""
+    base = Path(os.path.realpath(cwd))
+    targets = []
+    for rel, mode in case.chmod.items():
+        full = Path(cwd) / rel
+        if not os.path.lexists(full):
+            raise HarnessError("%s: chmod path %r does not exist in the cwd tree" % (case.id, rel))
+        real = Path(os.path.realpath(full))
+        if real != base and base not in real.parents:
+            raise HarnessError("%s: chmod path %r resolves outside the cwd" % (case.id, rel))
+        targets.append((real, mode))
+    for real, mode in sorted(targets, key=lambda t: -len(t[0].parts)):
+        os.chmod(real, mode)
+
+
+def restore_permissions(root):
+    """Make everything under root removable again: 0o700 dirs, 0o600 files."""
+    stack = [Path(root)]
+    while stack:
+        d = stack.pop()
+        try:
+            os.chmod(d, 0o700)
+            names = os.listdir(d)
+        except OSError:
+            continue
+        for n in names:
+            f = d / n
+            if f.is_symlink():
+                continue
+            if f.is_dir():
+                stack.append(f)
+            else:
+                try:
+                    os.chmod(f, 0o600)
+                except OSError:
+                    pass
+
+
 def snapshot(root):
-    """Map relative path -> entry for everything under root (skipping .git)."""
+    """Map relative path -> entry for everything under root (skipping .git).
+
+    A file or directory that is not readable (a chmod case) is recorded as
+    {type, mode, unreadable: true} with no content, and an unreadable
+    directory is not descended into, so the snapshot is deterministic and the
+    permission state itself is part of the comparison."""
     snap = {}
+    unreadable_dirs = []
     for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = sorted(d for d in dirnames if d not in SNAPSHOT_SKIP)
+        keep = []
+        for d in sorted(x for x in dirnames if x not in SNAPSHOT_SKIP):
+            full = Path(dirpath) / d
+            if not full.is_symlink() and not os.access(full, os.R_OK | os.X_OK):
+                rel = (Path(dirpath).relative_to(root) / d).as_posix()
+                snap[rel] = {"type": "dir", "mode": oct(full.stat().st_mode & 0o777), "unreadable": True}
+                unreadable_dirs.append(rel)
+            else:
+                keep.append(d)
+        dirnames[:] = keep
         rel_dir = Path(dirpath).relative_to(root)
-        for name in dirnames + sorted(filenames):
+        for name in keep + sorted(filenames):
             full = Path(dirpath) / name
             rel = (rel_dir / name).as_posix()
             if full.is_symlink():
                 snap[rel] = {"type": "symlink", "target": os.readlink(full)}
             elif full.is_dir():
                 snap[rel] = {"type": "dir"}
+            elif not os.access(full, os.R_OK):
+                snap[rel] = {"type": "file", "mode": oct(full.stat().st_mode & 0o777), "unreadable": True}
             else:
                 data = full.read_bytes()
                 snap[rel] = {"type": "file", "sha256": hashlib.sha256(data).hexdigest(),
                              "exec": bool(full.stat().st_mode & 0o100), "data": data}
-    return snap
+    snap_dirs = tuple(d + "/" for d in unreadable_dirs)
+    return snap, snap_dirs
 
 
 def run_side(case, side):
@@ -211,15 +285,16 @@ def run_side(case, side):
     if cmd is None or (side == "rust" and not rust_available(cmd[0])):
         return None
     argv, stdin = cmd
-    with tempfile.TemporaryDirectory(prefix="parity-") as tmp:
-        tmp = Path(tmp)
+    tmp = Path(tempfile.mkdtemp(prefix="parity-"))
+    try:
         home, cwd = tmp / "home", tmp / "cwd"
         home.mkdir()
         cwd.mkdir()
         (home / "empty-gitconfig").write_bytes(b"")
         if case.cwd_tree and (case.dir / "input").is_dir():
             shutil.copytree(case.dir / "input", cwd, symlinks=True, dirs_exist_ok=True)
-        before = set(snapshot(cwd))
+        before = set(snapshot(cwd)[0])
+        apply_chmod(case, cwd)
         env = hermetic_env(case, home, {"GIT_CEILING_DIRECTORIES": str(tmp)})
         try:
             proc = subprocess.run(argv, input=stdin, capture_output=True, cwd=cwd, env=env, timeout=case.timeout)
@@ -227,13 +302,18 @@ def run_side(case, side):
             raise HarnessError("%s: %s side timed out after %ss" % (case.id, side, case.timeout))
         except OSError as exc:
             raise HarnessError("%s: cannot run %s side %s: %s" % (case.id, side, argv[0], exc))
-        after = snapshot(cwd)
+        after, locked = snapshot(cwd)
+        # paths inside an unreadable directory cannot be listed: not "deleted"
+        gone = sorted(p for p in before - set(after) if not p.startswith(locked))
         res = {
             "stdout": proc.stdout, "stderr": proc.stderr, "exit_code": proc.returncode,
-            "files": after, "deleted": sorted(before - set(after)),
+            "files": after, "deleted": gone,
         }
         res["root"], res["repo"] = str(tmp), str(REPO)
         return res
+    finally:
+        restore_permissions(tmp)
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 # -------------------------------------------------------------- normalizers
@@ -405,7 +485,7 @@ def normalize(case, res, root):
             continue
         if use["target"] == "file":
             ent = res["files"].get(use["file"])
-            data = ent["data"] if ent and ent["type"] == "file" else None
+            data = ent.get("data") if ent and ent["type"] == "file" else None
         else:
             data = res[use["target"]]
         if data is None:
@@ -460,7 +540,7 @@ def write_expected(case, res, exp=None):
     entries = {}
     for rel, e in sorted(res["files"].items()):
         entries[rel] = {k: v for k, v in e.items() if k != "data"}
-        if e["type"] == "file":
+        if e["type"] == "file" and "data" in e:
             dest = exp / "files" / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(e["data"])
@@ -477,7 +557,7 @@ def read_expected(case, exp=None):
     files = {}
     for rel, e in man["entries"].items():
         e = dict(e)
-        if e["type"] == "file":
+        if e["type"] == "file" and not e.get("unreadable"):
             e["data"] = (exp / "files" / rel).read_bytes()
         files[rel] = e
     return {"stdout": (exp / "stdout").read_bytes(), "stderr": (exp / "stderr").read_bytes(),
@@ -501,6 +581,10 @@ def text_diff(a, b, na, nb):
     except UnicodeDecodeError:
         return ""
     return "".join(difflib.unified_diff(ta.splitlines(True), tb.splitlines(True), na, nb, n=2))
+
+
+def _perm(e):
+    return "unreadable mode %s" % e["mode"] if e.get("unreadable") else "readable"
 
 
 def compare(want, got, wname, gname, exc_mode=False):
@@ -527,6 +611,9 @@ def compare(want, got, wname, gname, exc_mode=False):
             out.append("files: %s type %s vs %s" % (rel, a["type"], b["type"]))
         elif a["type"] == "symlink" and a["target"] != b["target"]:
             out.append("files: %s symlink target %r vs %r" % (rel, a["target"], b["target"]))
+        elif a.get("unreadable") or b.get("unreadable"):
+            if (a.get("unreadable"), a.get("mode")) != (b.get("unreadable"), b.get("mode")):
+                out.append("files: %s permissions differ: %s vs %s" % (rel, _perm(a), _perm(b)))
         elif a["type"] == "file":
             if a["data"] != b["data"]:
                 out.append("files: %s content differs: %s\n%s" % (
@@ -540,7 +627,15 @@ def compare(want, got, wname, gname, exc_mode=False):
 
 # ------------------------------------------------------------------ commands
 
+def root_skip(case):
+    if case.chmod and os.geteuid() == 0:
+        return "SKIP", "root-bypasses-permissions", {}
+    return None
+
+
 def cmd_record(case):
+    if root_skip(case):
+        return root_skip(case)
     first, second = run_side(case, "python"), run_side(case, "python")
     if first is None:
         raise HarnessError("%s: no python command" % case.id)
@@ -603,6 +698,8 @@ def judge_divergence(case, py, rs):
 
 
 def cmd_check(case):
+    if root_skip(case):
+        return root_skip(case)
     if case.divergence:
         rs = run_side(case, "rust")
         if rs is None:
@@ -617,6 +714,8 @@ def cmd_check(case):
 
 
 def cmd_both(case):
+    if root_skip(case):
+        return root_skip(case)
     py = run_side(case, "python")
     rs = run_side(case, "rust")
     if rs is None:
@@ -628,6 +727,8 @@ def cmd_both(case):
 
 def cmd_record_rust(case):
     """Record expected-rust/ from the Rust side; divergence cases only."""
+    if root_skip(case):
+        return root_skip(case)
     if not case.divergence:
         raise HarnessError("%s: record-rust is only for divergence cases" % case.id)
     py = read_expected(case)
