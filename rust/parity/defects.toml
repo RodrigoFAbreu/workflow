@@ -52,3 +52,10 @@ kind = "divergence"
 description = "state_transaction's pin-ledger check iterates set(prev) | set(new) of work item ids, whose order depends on the string hash seed (PYTHONHASHSEED, different in every Python process); when two work items break the rule in one write, Python itself reports a different first refusal from run to run. Rust visits the pre-state's ids first, then the new ones. Python's own output is not reproducible, so this is outside the parity domain (D-007). No case is needed: none could be recorded deterministically."
 link = ""
 cases = []
+
+[[defect]]
+id = "DIV-COPYTREE-METADATA"
+kind = "divergence"
+description = "In the rename-failed fallback of shutil.move (a read-only parent or source directory), the Rust copytree does not copy the access and modification times of a copied symlink itself (std has no no-follow utime and the port has no libc) and does not copy extended attributes (D-007, D-009). The harness cannot observe either: files.json records neither times nor xattrs. Both are irrelevant for bundle files."
+link = ""
+cases = []

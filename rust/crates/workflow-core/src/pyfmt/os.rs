@@ -471,7 +471,7 @@ pub fn py_exists(path: &Path) -> bool {
 /// algorithm: each component is resolved with `lstat`/`readlink`, an error or a
 /// symlink loop leaves the component as it is, `..` is applied to the already
 /// resolved prefix. A relative path starts at the current directory.
-pub fn py_realpath(path: &Path) -> PathBuf {
+pub fn py_realpath(path: &Path) -> Result<PathBuf, WorkflowError> {
     use std::collections::HashMap;
     let filename = normalized_bytes(path);
     let mut rest: Vec<Option<Vec<u8>>> = filename
@@ -483,9 +483,10 @@ pub fn py_realpath(path: &Path) -> PathBuf {
     let mut current: Vec<u8> = if filename.first() == Some(&b'/') {
         b"/".to_vec()
     } else {
+        // `os.getcwd()` raises (no filename) when the working directory is gone.
         std::env::current_dir()
             .map(|d| d.into_os_string().into_vec())
-            .unwrap_or_else(|_| b"/".to_vec())
+            .map_err(|e| oserror(&e, None, None))?
     };
     let mut seen: HashMap<Vec<u8>, Option<Vec<u8>>> = HashMap::new();
     while part_count > 0 {
@@ -549,7 +550,7 @@ pub fn py_realpath(path: &Path) -> PathBuf {
         part_count += parts.len();
         rest.extend(parts.into_iter().rev().map(Some));
     }
-    PathBuf::from(std::ffi::OsString::from_vec(current))
+    Ok(PathBuf::from(std::ffi::OsString::from_vec(current)))
 }
 
 /// The code points of a surrogate-escaped `str` made from OS bytes: UTF-8
@@ -691,20 +692,38 @@ mod tests {
 
     #[test]
     fn pathlib_shapes() {
-        assert_eq!(py_join(Path::new("."), Path::new("a/b")), Path::new("a/b"));
         assert_eq!(
-            py_join(Path::new("/r/"), Path::new("a/./b")),
-            Path::new("/r/a/b")
+            (py_join(Path::new("."), Path::new("a/b"))).as_os_str(),
+            (Path::new("a/b")).as_os_str()
         );
         assert_eq!(
-            py_join(Path::new("/r"), Path::new("/abs")),
-            Path::new("/abs")
+            py_join(Path::new("/r/"), Path::new("a/./b")).as_os_str(),
+            Path::new("/r/a/b").as_os_str()
         );
-        assert_eq!(py_parent(Path::new("a/b")), Path::new("a"));
-        assert_eq!(py_parent(Path::new("b")), Path::new("."));
-        assert_eq!(py_parent(Path::new("/b")), Path::new("/"));
-        assert_eq!(py_parent(Path::new("/")), Path::new("/"));
-        assert_eq!(py_parent(Path::new("")), Path::new("."));
+        assert_eq!(
+            py_join(Path::new("/r"), Path::new("/abs")).as_os_str(),
+            Path::new("/abs").as_os_str()
+        );
+        assert_eq!(
+            (py_parent(Path::new("a/b"))).as_os_str(),
+            (Path::new("a")).as_os_str()
+        );
+        assert_eq!(
+            (py_parent(Path::new("b"))).as_os_str(),
+            (Path::new(".")).as_os_str()
+        );
+        assert_eq!(
+            (py_parent(Path::new("/b"))).as_os_str(),
+            (Path::new("/")).as_os_str()
+        );
+        assert_eq!(
+            (py_parent(Path::new("/"))).as_os_str(),
+            (Path::new("/")).as_os_str()
+        );
+        assert_eq!(
+            (py_parent(Path::new(""))).as_os_str(),
+            (Path::new(".")).as_os_str()
+        );
         assert_eq!(py_name(Path::new("/x/.f.json")), ".f.json");
         assert_eq!(py_name(Path::new("/")), "");
     }
@@ -780,22 +799,43 @@ mod tests {
         symlink("a", dir.join("b")).unwrap();
         symlink("b", dir.join("a")).unwrap();
         // links in the middle and at the end, `..` applied to the resolved prefix
-        assert_eq!(py_realpath(&dir.join("l2")), dir.join("real/sub"));
-        assert_eq!(py_realpath(&dir.join("l2/../x")), dir.join("real/x"));
         assert_eq!(
-            py_realpath(&dir.join("real/sub/up/sub")),
-            dir.join("real/sub")
+            (py_realpath(&dir.join("l2")).unwrap()).as_os_str(),
+            (dir.join("real/sub")).as_os_str()
+        );
+        assert_eq!(
+            (py_realpath(&dir.join("l2/../x")).unwrap()).as_os_str(),
+            (dir.join("real/x")).as_os_str()
+        );
+        assert_eq!(
+            (py_realpath(&dir.join("real/sub/up/sub")).unwrap()).as_os_str(),
+            (dir.join("real/sub")).as_os_str()
         );
         // a loop and an absent name stay as they are (non-strict)
-        assert_eq!(py_realpath(&dir.join("loop")), dir.join("loop"));
-        assert_eq!(py_realpath(&dir.join("a")), dir.join("a"));
         assert_eq!(
-            py_realpath(&dir.join("absent/deeper")),
-            dir.join("absent/deeper")
+            (py_realpath(&dir.join("loop")).unwrap()).as_os_str(),
+            (dir.join("loop")).as_os_str()
         );
-        assert_eq!(py_realpath(Path::new("/")), Path::new("/"));
-        assert_eq!(py_realpath(Path::new("/..")), Path::new("/"));
-        assert_eq!(py_realpath(Path::new("//usr")), Path::new("/usr"));
+        assert_eq!(
+            (py_realpath(&dir.join("a")).unwrap()).as_os_str(),
+            (dir.join("a")).as_os_str()
+        );
+        assert_eq!(
+            (py_realpath(&dir.join("absent/deeper")).unwrap()).as_os_str(),
+            (dir.join("absent/deeper")).as_os_str()
+        );
+        assert_eq!(
+            (py_realpath(Path::new("/")).unwrap()).as_os_str(),
+            (Path::new("/")).as_os_str()
+        );
+        assert_eq!(
+            (py_realpath(Path::new("/..")).unwrap()).as_os_str(),
+            (Path::new("/")).as_os_str()
+        );
+        assert_eq!(
+            (py_realpath(Path::new("//usr")).unwrap()).as_os_str(),
+            (Path::new("/usr")).as_os_str()
+        );
         let _ = fs::remove_dir_all(&dir);
     }
 

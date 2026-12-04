@@ -72,7 +72,7 @@ pub fn validate_repo_relative_file(
     value: &str,
 ) -> Fallible<PathBuf> {
     validate_repo_relative_path_grammar(field_name, value)?;
-    let canonical_root = py_realpath(repo_root);
+    let canonical_root = py_realpath(repo_root)?;
     let mut current = py_join(repo_root, Path::new("."));
     for part in value.split('/') {
         current = py_join(&current, Path::new(part));
@@ -93,7 +93,7 @@ pub fn validate_repo_relative_file(
             ),
         ));
     }
-    let resolved = py_realpath(&full);
+    let resolved = py_realpath(&full)?;
     if resolved != canonical_root && !resolved.starts_with(&canonical_root) {
         return Err(err(
             "InvalidPlanStageMetadataPathError",
@@ -565,10 +565,16 @@ mod tests {
     fn bundle_dir_follows_the_item_root_not_current() {
         let root = scratch("bundle");
         let flat = resolve_bundle_dir(&root, "wi", None).unwrap();
-        assert_eq!(flat, Path::new(".ai-review/current"));
+        assert_eq!(
+            flat.as_os_str(),
+            Path::new(".ai-review/current").as_os_str()
+        );
         put(&root, ".ai-review/wi/current.rejected-1/x", "x");
         let scoped = resolve_bundle_dir(&root, "wi", None).unwrap();
-        assert_eq!(scoped, Path::new(".ai-review/wi/current"));
+        assert_eq!(
+            scoped.as_os_str(),
+            Path::new(".ai-review/wi/current").as_os_str()
+        );
         assert_eq!(
             resolve_bundle_dir(&root, "other", Some("plan")).unwrap(),
             Path::new(".ai-review/other/current")

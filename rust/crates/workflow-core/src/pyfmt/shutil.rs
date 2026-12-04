@@ -9,6 +9,7 @@
 
 use std::fs;
 use std::io;
+use std::os::unix::ffi::OsStrExt;
 use std::os::unix::fs::{FileTypeExt, MetadataExt, OpenOptionsExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 
@@ -236,10 +237,11 @@ pub fn rmtree(path: &Path) -> Result<(), WorkflowError> {
         // `os.open(name, O_RDONLY | O_NONBLOCK)` of a link or file, then the `samestat` check.
         return match fs::File::open(&path) {
             Err(e) => Err(oserror(&e, Some(&path), None)),
+            // `OSError("Cannot call rmtree on a symbolic link")` with `err.filename = path`: no errno.
             Ok(_) if meta.file_type().is_symlink() => Err(WorkflowError::builtin(
                 "OSError",
                 format!(
-                    "Cannot call rmtree on a symbolic link: {}",
+                    "[Errno None] None: {}",
                     py_repr_str(&crate::pyfmt::os::path_text(&path))
                 ),
             )),
@@ -284,14 +286,14 @@ fn rmtree_dir(dir: &Path) -> Result<(), WorkflowError> {
 }
 
 /// `shutil.move(src, dst)`; the destination it moved to.
-pub fn move_path(src: &Path, dst: &Path) -> Result<PathBuf, WorkflowError> {
+pub fn move_path(src: &Path, dst: &Path) -> Result<Option<PathBuf>, WorkflowError> {
     let mut real_dst = dst.to_path_buf();
     if py_is_dir(dst) {
         if samefile(src, dst) && !py_is_symlink(src) {
             fs::rename(src, dst).map_err(|e| oserror(&e, Some(src), Some(dst)))?;
-            return Ok(dst.to_path_buf());
+            return Ok(None); // Python returns None here
         }
-        real_dst = py_join(dst, Path::new(&py_name(src)));
+        real_dst = py_join(dst, std::ffi::OsStr::from_bytes(&basename(src)).as_ref());
         if py_exists(&real_dst) {
             return Err(shutil_error(format!(
                 "Destination path '{}' already exists",
@@ -300,7 +302,7 @@ pub fn move_path(src: &Path, dst: &Path) -> Result<PathBuf, WorkflowError> {
         }
     }
     if fs::rename(src, &real_dst).is_ok() {
-        return Ok(real_dst);
+        return Ok(Some(real_dst));
     }
     if py_is_symlink(src) {
         let linkto = fs::read_link(src).map_err(|e| oserror(&e, Some(src), None))?;
@@ -308,8 +310,8 @@ pub fn move_path(src: &Path, dst: &Path) -> Result<PathBuf, WorkflowError> {
             .map_err(|e| oserror(&e, Some(&linkto), Some(&real_dst)))?;
         fs::remove_file(src).map_err(|e| oserror(&e, Some(src), None))?;
     } else if py_is_dir(src) {
-        let mut inside_src = py_realpath(src).into_os_string().into_encoded_bytes();
-        let mut inside_dst = py_realpath(dst).into_os_string().into_encoded_bytes();
+        let mut inside_src = py_realpath(src)?.into_os_string().into_encoded_bytes();
+        let mut inside_dst = py_realpath(dst)?.into_os_string().into_encoded_bytes();
         for b in [&mut inside_src, &mut inside_dst] {
             if b.last() != Some(&b'/') {
                 b.push(b'/');
@@ -328,7 +330,19 @@ pub fn move_path(src: &Path, dst: &Path) -> Result<PathBuf, WorkflowError> {
         copy2(src, &real_dst)?;
         fs::remove_file(src).map_err(|e| oserror(&e, Some(src), None))?;
     }
-    Ok(real_dst)
+    Ok(Some(real_dst))
+}
+
+/// `shutil._basename(path)`: the part after the last separator once trailing separators are
+/// stripped (`"."` stays `"."`, `"a/b/"` is `"b"`).
+fn basename(path: &Path) -> Vec<u8> {
+    let raw = path.as_os_str().as_bytes();
+    let end = raw.iter().rposition(|b| *b != b'/').map_or(0, |i| i + 1);
+    let trimmed = &raw[..end];
+    match trimmed.iter().rposition(|b| *b == b'/') {
+        Some(i) => trimmed[i + 1..].to_vec(),
+        None => trimmed.to_vec(),
+    }
 }
 
 #[cfg(test)]
@@ -359,8 +373,11 @@ mod tests {
         fs::create_dir_all(dir.join("src/sub")).unwrap();
         fs::write(dir.join("src/sub/f"), "x").unwrap();
         assert_eq!(
-            move_path(&dir.join("src"), &dir.join("dst")).unwrap(),
-            dir.join("dst")
+            move_path(&dir.join("src"), &dir.join("dst"))
+                .unwrap()
+                .unwrap()
+                .as_os_str(),
+            dir.join("dst").as_os_str()
         );
         assert!(dir.join("dst/sub/f").is_file() && !dir.join("src").exists());
         let _ = fs::remove_dir_all(&dir);
@@ -373,8 +390,11 @@ mod tests {
         fs::write(dir.join("src/f"), "x").unwrap();
         fs::create_dir_all(dir.join("dst")).unwrap();
         assert_eq!(
-            move_path(&dir.join("src"), &dir.join("dst")).unwrap(),
-            dir.join("dst/src")
+            move_path(&dir.join("src"), &dir.join("dst"))
+                .unwrap()
+                .unwrap()
+                .as_os_str(),
+            dir.join("dst/src").as_os_str()
         );
         assert!(dir.join("dst/src/f").is_file());
         fs::create_dir_all(dir.join("again")).unwrap();
@@ -482,5 +502,31 @@ mod tests {
         );
         assert!(dir.join("d/ok").is_file());
         let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn rmtree_of_a_symlink_is_python_s_errnoless_oserror() {
+        let dir = scratch("rmlink");
+        fs::create_dir_all(dir.join("t")).unwrap();
+        symlink(dir.join("t"), dir.join("l")).unwrap();
+        let e = rmtree(&dir.join("l")).unwrap_err();
+        assert_eq!(e.class(), "OSError");
+        assert_eq!(
+            e.message(),
+            format!("[Errno None] None: '{}'", dir.join("l").display())
+        );
+        assert!(dir.join("t").is_dir());
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn basename_strips_trailing_separators_only() {
+        let b = |p: &str| basename(Path::new(p));
+        assert_eq!(b("."), b".");
+        assert_eq!(b("a/."), b".");
+        assert_eq!(b("a/b/"), b"b");
+        assert_eq!(b("a//"), b"a");
+        assert_eq!(b("/"), b"");
+        assert_eq!(b("x"), b"x");
     }
 }
