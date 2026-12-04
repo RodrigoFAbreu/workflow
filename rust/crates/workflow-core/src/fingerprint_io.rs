@@ -171,11 +171,15 @@ pub fn load_feedback_layout_work_items(repo_root: &Path) -> Fallible<Option<Map<
             )))
         }
     };
-    // `except (ValueError, UnicodeDecodeError)`: a decode error, a bad UTF-8 sequence and the
-    // integer digit limit are all caught; a value the reader refuses (D-007) is not Python's.
+    // `except (ValueError, UnicodeDecodeError)`: a decode error (UTF-8, UTF-16/32 codec, BOM), a
+    // JSON syntax error and the integer digit limit are all caught; a value the reader refuses
+    // (D-006, D-007) is not Python's.
     let data = match loads_bytes(&raw) {
         Ok(v) => v,
         Err(LoadsBytesError::Unicode(e)) => {
+            return Err(undecidable(format!("{shown} is not valid JSON: {e}")))
+        }
+        Err(LoadsBytesError::Codec(e)) => {
             return Err(undecidable(format!("{shown} is not valid JSON: {e}")))
         }
         Err(LoadsBytesError::Loads(e @ (LoadsError::Decode(_) | LoadsError::Value(_)))) => {

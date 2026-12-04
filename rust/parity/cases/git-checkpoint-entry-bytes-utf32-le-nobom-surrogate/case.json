@@ -1,0 +1,38 @@
+{
+  "id": "git-checkpoint-entry-bytes-utf32-le-nobom-surrogate",
+  "kind": "function",
+  "description": "UTF-32 little endian without a BOM holding a lone surrogate: Python decodes it, Rust refuses it (DIV-LONE-SURROGATE)",
+  "function": {
+    "python": "workflow_state._checkpoint_entry_at",
+    "rust_op": "git.checkpoint_entry_at",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c0}}",
+    "wi1",
+    "cp1"
+  ],
+  "kwargs": {
+    "required": false
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": {
+            "base64": "ewAAACIAAAB4AAAAIgAAADoAAAAgAAAAIgAAAADYAAAiAAAAfQAAAA=="
+          }
+        },
+        "message": "utf32-le-surrogate\n"
+      }
+    ]
+  },
+  "defect": "DIV-LONE-SURROGATE"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "fp-io-load-work-items-ff-fe-brace",
+  "kind": "function",
+  "description": "BOM FF FE then one byte",
+  "function": {
+    "python": "parity_wrappers.fp_load_feedback_layout_work_items",
+    "rust_op": "fingerprint._load_feedback_layout_work_items",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}
