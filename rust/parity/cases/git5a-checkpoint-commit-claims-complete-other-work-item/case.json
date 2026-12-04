@@ -1,0 +1,39 @@
+{
+  "id": "git5a-checkpoint-commit-claims-complete-other-work-item",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_checkpoint_commit_claims_complete",
+    "rust_op": "git.checkpoint_commit_claims_complete",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c1}}",
+    "cp1",
+    "w9"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"w1\": {\n      \"state_revision\": 1,\n      \"checkpoints\": {\n        \"cp1\": {\n          \"status\": \"COMPLETE\"\n        }\n      }\n    }\n  }\n}\n"
+        },
+        "message": "c1\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "git5a-rollback-plan-approval-write-probe-single-commit-fails",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_rollback_plan_approval_write_probe",
+    "rust_op": "git.rollback_plan_approval_write_probe",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "docs/ai-workflow/WORKFLOW_STATE.json",
+    {
+      "b64": "cHJlCg=="
+    }
+  ],
+  "kwargs": {
+    "commit_created": true
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "x"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

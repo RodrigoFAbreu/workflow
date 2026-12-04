@@ -1,0 +1,34 @@
+{
+  "id": "git5a-verify-legacy-branch-reconciliation-custom-path",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_verify_legacy_branch_reconciliation",
+    "rust_op": "git.verify_legacy_branch_reconciliation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "reviewed_content_commit": "{{sha:rev}}",
+    "required_active_milestone_substring": "alt",
+    "active_milestone_path": "alt/m.md"
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "rev",
+        "files": {
+          "alt/m.md": "alt text"
+        },
+        "message": "rev\n"
+      }
+    ]
+  }
+}

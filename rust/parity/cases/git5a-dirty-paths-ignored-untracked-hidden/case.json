@@ -1,0 +1,34 @@
+{
+  "id": "git5a-dirty-paths-ignored-untracked-hidden",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_dirty_paths",
+    "rust_op": "git.dirty_paths",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          ".gitignore": "*.log\n",
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "untracked": {
+      "x.log": "l",
+      "y.txt": "y"
+    }
+  }
+}

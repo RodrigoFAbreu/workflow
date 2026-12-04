@@ -1,0 +1,18 @@
+{
+  "id": "git5a-symbolic-head-branch-missing-directory",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_symbolic_head_branch",
+    "rust_op": "git.symbolic_head_branch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "no-such-dir"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

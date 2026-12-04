@@ -42,7 +42,7 @@ cases = ["state-serialize-nesting-129", "git-read-json-or-empty-deep-valid", "st
 [[defect]]
 id = "DIV-NONUTF8-PATH-STR"
 kind = "divergence"
-description = "In the plain str() form of a message (a CorruptJsonError prefix, `{path}: ...`), a non-UTF-8 byte of a path shows in Rust as the literal text \\udcXX because a Rust String cannot hold a lone surrogate; Python holds the code point. repr is exact. Outside the parity domain under D-007: a repository at a non-UTF-8 path is an environment property no Workflow command produces. No case pins it: a case argument cannot carry the byte (the harness JSON has no raw bytes and the Rust shim refuses a lone-surrogate escape, D-006); it is covered by the unit test non_utf8_path_bytes_show_as_surrogateescape."
+description = "In the plain str() form of a message (a CorruptJsonError prefix, `{path}: ...`), a non-UTF-8 byte of a path shows in Rust as the literal text \\udcXX because a Rust String cannot hold a lone surrogate; Python holds the code point. repr is exact. Outside the parity domain under D-007: a repository at a non-UTF-8 path is an environment property no Workflow command produces. No case pins it: a case argument cannot carry the byte (the harness JSON has no raw bytes and the Rust shim refuses a lone-surrogate escape, D-006); it is covered by the unit test non_utf8_path_bytes_show_as_surrogateescape. Step 5a adds the same property to `_git_identity` (the resolved git common directory, when it is a relative spelling that resolves through a symlink to a non-UTF-8 name: Rust shows the \\udcXX escapes, Python holds the surrogates; a repository itself at a non-UTF-8 path is refused first by both with the UnicodeDecodeError of the text-mode `git rev-parse --show-toplevel`) and notes that `_find_probed_worktree` compares real paths as bytes, which equals Python's comparison of the surrogate-escaped strings; both are covered by unit tests in tests/git_transitions_calls.rs."
 link = ""
 cases = []
 
@@ -53,20 +53,19 @@ description = "state_transaction's pin-ledger check iterates set(prev) | set(new
 link = ""
 cases = []
 
-
-[[defect]]
-id = "DIV-HASH-SEED-ORDER"
-kind = "divergence"
-description = "Every site where Python's output follows the str hash seed (PYTHONHASHSEED, different in every Python process) because a set or dict of str is iterated in hash order (D-005, D-007). Where the elements are only int, bool or None Rust emulates CPython 3.14's slot order exactly; with a str among them Python's own output is not reproducible and Rust uses its documented insertion order, not the harness's PYTHONHASHSEED=0 order. Functions: validate_registry_mapping_coverage (the unowned ids it sorts; the TypeError of unorderable ids, e.g. a str and an int, names whichever pair Python's hash order compared first). gap_observation_id does not iterate a set (it sorts a list), so it is not affected. Covered by unit tests of Rust's order; no parity case can be recorded deterministically."
-link = ""
-cases = []
-
 [[defect]]
 id = "DIV-LIST-SORT-GALLOP"
 kind = "divergence"
 description = "CPython's list.sort of 64 or more keys merges runs with galloping under its powersort run-merging policy (found_new_run, merge_force_collapse), which is not ported (D-007). Below 64 keys Rust follows list.sort exactly (count_run with equal-element runs, then binary insertion; py_sort_by_key). From n = 64 on a stable merge sort stands in: the sorted order of orderable keys is identical, and only the pair of types named in the TypeError of unorderable keys can differ. Reached by gap_observation_id (it sorts the undecidable commits, which are strings) and validate_registry_mapping_coverage (unowned ids). Pinned for n = 64, 65 and 70."
 link = ""
 cases = ["ps-gap-observation-id-sort-n64-mixed-pinned-divergence", "ps-gap-observation-id-sort-n65-mixed-pinned-divergence", "ps-gap-observation-id-sort-n70-mixed-pinned-divergence"]
+
+[[defect]]
+id = "DIV-HASH-SEED-ORDER"
+kind = "divergence"
+description = "Every site where Python's output follows the str hash seed (PYTHONHASHSEED, different in every Python process) because a set or dict of str is iterated in hash order (D-005, D-007). It covers only orders that depend on the str hash seed. Where the elements are only int, bool or None Rust emulates CPython 3.14's slot order exactly; with a str among them Python's own output is not reproducible and Rust iterates the whole set in document order (first appearance), not the harness's PYTHONHASHSEED=0 order. Sites: validate_registry_mapping_coverage (the unowned ids it sorts; the TypeError of unorderable ids, e.g. a str and an int, names whichever pair Python's hash order compared first) and, in step 5a, _forbidden_state_mutation (its sorted() over the work-item ids of a hand-edited work_items), plus the set-iteration order in _work_item_field_diff, _commit_top_level_diff and the expected_paths set of assert_staged_path_set_within / assert_committed_path_set_matches; at these 5a sites, and in validate_registry_mapping_coverage, a set holding any str iterates in document order (first appearance). gap_observation_id does not iterate a set (it sorts a list), so it is not affected. Covered by unit tests of Rust's order; no parity case can be recorded deterministically."
+link = ""
+cases = []
 
 [[defect]]
 id = "DIV-COPYTREE-METADATA"

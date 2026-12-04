@@ -1,0 +1,76 @@
+{
+  "id": "git5a-activation-event-description-activation-blank-reads-trailer",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_activation_event_description",
+    "rust_op": "git.activation_event_description",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [
+      "activation",
+      "",
+      "{{sha:act}}"
+    ]
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "act",
+        "files": {
+          "b": "1"
+        },
+        "message": "subject\n\nWorkflow-Activation: weird value\n"
+      },
+      {
+        "id": "blank",
+        "files": {
+          "c": "1"
+        },
+        "message": "s\n\nWorkflow-Activation:\n"
+      },
+      {
+        "id": "rb",
+        "files": {
+          "d": "1"
+        },
+        "message": "subject\n\nWorkflow-Rollback: 9.9\n"
+      },
+      {
+        "id": "none",
+        "files": {
+          "e": "1"
+        },
+        "message": "plain message\n"
+      },
+      {
+        "id": "quoted",
+        "files": {
+          "f": "1"
+        },
+        "message": "subject\n\nWorkflow-Activation: it's \"q\"\n"
+      },
+      {
+        "id": "both",
+        "files": {
+          "g": "1"
+        },
+        "message": "s\n\nWorkflow-Activation: a\nWorkflow-Activation: b\n"
+      }
+    ]
+  }
+}

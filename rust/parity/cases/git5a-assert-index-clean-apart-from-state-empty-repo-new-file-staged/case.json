@@ -1,0 +1,24 @@
+{
+  "id": "git5a-assert-index-clean-apart-from-state-empty-repo-new-file-staged",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_assert_index_clean_apart_from_state",
+    "rust_op": "git.assert_index_clean_apart_from_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [],
+    "staged": {
+      "a": "1"
+    }
+  }
+}

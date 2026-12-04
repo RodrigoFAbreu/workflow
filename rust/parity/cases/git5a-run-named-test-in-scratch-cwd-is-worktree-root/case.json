@@ -1,0 +1,30 @@
+{
+  "id": "git5a-run-named-test-in-scratch-cwd-is-worktree-root",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_run_named_test_in_scratch",
+    "rust_op": "git.run_named_test_in_scratch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "test_cwd.C.test_cwd"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "scripts/test_cwd.py": "import os, unittest\nclass C(unittest.TestCase):\n    def test_cwd(self):\n        self.assertTrue(os.path.isdir('scripts'))\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

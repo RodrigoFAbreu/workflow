@@ -1,0 +1,19 @@
+{
+  "id": "git5a-run-named-test-in-scratch-scratch-subdirectory",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_run_named_test_in_scratch",
+    "rust_op": "git.run_named_test_in_scratch",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "sub",
+    "test_ok.OkTest.test_pass"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

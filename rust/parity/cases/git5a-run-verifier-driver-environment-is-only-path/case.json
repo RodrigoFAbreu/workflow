@@ -1,0 +1,19 @@
+{
+  "id": "git5a-run-verifier-driver-environment-is-only-path",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_run_verifier_driver",
+    "rust_op": "git.run_verifier_driver",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "import json, os\nprint(json.dumps(sorted(os.environ)))\n"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

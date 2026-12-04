@@ -6,6 +6,8 @@ Prints the Rust source on stdout. Tables:
              (what `repr(str)` keeps unescaped), 0..=0x10FFFF.
   SIGNALS    every member of `signal.Signals` (name, number), in value order.
   DECIMAL    ranges matching `re` `\\d` for `str` (Unicode category Nd).
+  DIGIT      ranges where `str.isdigit()` is true (Nd plus the other digit characters
+             such as superscripts, which `int()` refuses).
   WORD       ranges matching `re` `\\w` for `str` (`str.isalnum()` or `_`).
   LOWER      `str.lower()` of every code point it changes: (first, last, stride, delta) runs of
              single-character results, plus LOWER_MULTI for multi-character results.
@@ -98,6 +100,8 @@ for a, b in ranges:
 out.append("];\n\n")
 emit_ranges(out, "DECIMAL", "/// Inclusive code point ranges matching `re` `\\d` for `str` (category Nd).\n",
             ranges_of(lambda cp: bool(_decimal.fullmatch(chr(cp)))))
+emit_ranges(out, "DIGIT", "/// Inclusive code point ranges where `str.isdigit()` is true.\n",
+            ranges_of(lambda cp: chr(cp).isdigit()))
 emit_ranges(out, "WORD", "/// Inclusive code point ranges matching `re` `\\w` for `str`.\n",
             ranges_of(lambda cp: bool(_word.fullmatch(chr(cp)))))
 emit_ranges(out, "PUNCT_SYMBOL_SPACE",

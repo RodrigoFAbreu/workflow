@@ -1,0 +1,19 @@
+{
+  "id": "git5a-run-verifier-driver-non-utf8-stderr",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_run_verifier_driver",
+    "rust_op": "git.run_verifier_driver",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "import sys\nsys.stderr.buffer.write(b'\\xff')\nsys.stdout.write('{}\\n')\n"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

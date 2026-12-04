@@ -1,0 +1,38 @@
+{
+  "id": "git5a-ls-tree-at-commit-tab-in-path",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_ls_tree_at_commit",
+    "rust_op": "git.ls_tree_at_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "HEAD",
+    "t\tab"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "scripts/a.py": "1",
+          "scripts/sub/b.py": "2",
+          "docs/x.md": "3",
+          "top.txt": "4",
+          "sp ace/f g.txt": "5",
+          "caf\u00e9/\u65e5.txt": "6",
+          "t\tab/f": "7",
+          "nl\nd/f": "8"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "git5a-run-verifier-driver-no-output-stderr-and-rc",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_run_verifier_driver",
+    "rust_op": "git.run_verifier_driver",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "import sys\nsys.stderr.write('bad thing\\n')\nsys.exit(4)\n"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

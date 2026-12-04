@@ -1,0 +1,51 @@
+{
+  "id": "git5a-verify-legacy-branch-reconciliation-not-an-ancestor",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_verify_legacy_branch_reconciliation",
+    "rust_op": "git.verify_legacy_branch_reconciliation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "reviewed_content_commit": "{{sha:other}}",
+    "required_active_milestone_substring": "x"
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "base",
+        "files": {
+          "docs/ACTIVE_MILESTONE.md": "x"
+        },
+        "message": "base\n"
+      },
+      {
+        "id": "other",
+        "files": {
+          "o": "1"
+        },
+        "message": "other\n",
+        "branch": "other"
+      },
+      {
+        "id": "m",
+        "files": {
+          "m": "1"
+        },
+        "message": "m\n",
+        "branch": "main"
+      }
+    ],
+    "checkout": "main"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "git5a-bundle-generation-record-chain-tip-candidate-appears-twice",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5a_bundle_generation_record_chain_tip",
+    "rust_op": "git.bundle_generation_record_chain_tip",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:b}}",
+    "w/1",
+    [
+      "{{sha:b}}",
+      "{{sha:b}}",
+      "{{sha:plain}}"
+    ]
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "a",
+        "files": {
+          "a": "1"
+        },
+        "message": "a\n"
+      },
+      {
+        "id": "b",
+        "files": {
+          "b": "1"
+        },
+        "message": "b\n\nWorkflow-Supersedes: aaaa\n"
+      },
+      {
+        "id": "plain",
+        "files": {
+          "p": "1"
+        },
+        "message": "plain\n"
+      },
+      {
+        "id": "two",
+        "files": {
+          "t": "1"
+        },
+        "message": "t\n\nWorkflow-Supersedes: aaaa\nWorkflow-Supersedes: bbbb\n"
+      },
+      {
+        "id": "cyc",
+        "files": {
+          "c": "1"
+        },
+        "message": "c\n\nWorkflow-Supersedes: {x}\n"
+      }
+    ]
+  }
+}
