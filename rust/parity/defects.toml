@@ -21,9 +21,9 @@ cases = []
 [[defect]]
 id = "DIV-LONE-SURROGATE"
 kind = "divergence"
-description = "A lone-surrogate escape is refused at read by the Rust state reader; Python accepts it on read and fails only on write (D-006, D-007)."
+description = "A lone-surrogate escape is refused at read by the Rust state reader; Python accepts it on read and fails only on write (D-006, D-007). The bytes path is the same: json.loads(bytes) decodes with surrogatepass and so accepts an encoded surrogate (ED A0..BF xx) inside a string, which pyjson::loads_bytes refuses as out of domain (ValueError)."
 link = ""
-cases = ["state-serialize-lone-surrogate", "state-load-lone-surrogate"]
+cases = ["state-serialize-lone-surrogate", "state-load-lone-surrogate", "git-checkpoint-entry-bytes-surrogate", "git-checkpoint-entry-bytes-surrogate-low"]
 
 [[defect]]
 id = "DIV-FLOAT"
@@ -37,14 +37,14 @@ id = "DIV-NESTING"
 kind = "divergence"
 description = "State nested deeper than 127 levels is refused by name (NestingTooDeep) by Rust; Python reads it (D-007, D-008)."
 link = ""
-cases = ["state-serialize-nesting-129"]
+cases = ["state-serialize-nesting-129", "git-read-json-or-empty-deep-valid"]
 
 [[defect]]
 id = "DIV-CORRUPT-STATE"
 kind = "divergence"
 description = "A corrupt state file (other than an empty or whitespace-only one or a leading BOM, which are byte-identical; \"whitespace\" means JSON whitespace only: space, tab, LF and CR, so content of vertical tab, form feed, NBSP, U+2028, U+0085 or NUL is a corrupt file under this divergence) raises CorruptJsonError in both, but with serde_json's wording in Rust and the json decoder's wording (message, line, column, char) in Python; such a file only arises from a hand edit, outside the parity domain (D-007, D-010)."
 link = ""
-cases = ["state-load-corrupt-truncated", "state-load-corrupt-extra-data", "state-load-corrupt-single-quotes"]
+cases = ["state-load-corrupt-truncated", "state-load-corrupt-extra-data", "state-load-corrupt-single-quotes", "git-stage-scoped-state-worktree-corrupt", "git-stage-scoped-state-worktree-corrupt-truncated"]
 
 [[defect]]
 id = "DIV-STATE-NOT-UTF8"

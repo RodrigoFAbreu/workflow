@@ -1,0 +1,298 @@
+{
+  "id": "git-checkpoint-entry-utf8bom-optional",
+  "kind": "function",
+  "description": "state shape utf8bom, required=False",
+  "function": {
+    "python": "workflow_state._checkpoint_entry_at",
+    "rust_op": "git.checkpoint_entry_at",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:s_utf8bom}}",
+    "wi1",
+    "cp1"
+  ],
+  "kwargs": {
+    "required": false
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "s_nodoc",
+        "files": {
+          "readme": "nodoc\n"
+        },
+        "message": "state nodoc\n"
+      },
+      {
+        "id": "s_inprog",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {\n        \"cp1\": {\n          \"status\": \"IN_PROGRESS\"\n        }\n      }\n    }\n  }\n}\n"
+        },
+        "message": "state inprog\n"
+      },
+      {
+        "id": "s_complete",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {\n        \"cp1\": {\n          \"status\": \"COMPLETE\"\n        }\n      }\n    }\n  }\n}\n"
+        },
+        "message": "state complete\n"
+      },
+      {
+        "id": "s_needsrev",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {\n        \"cp1\": {\n          \"status\": \"NEEDS_REVALIDATION\"\n        }\n      }\n    }\n  }\n}\n"
+        },
+        "message": "state needsrev\n"
+      },
+      {
+        "id": "s_badjson",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{not json"
+        },
+        "message": "state badjson\n"
+      },
+      {
+        "id": "s_jsonlist",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "[1, 2]\n"
+        },
+        "message": "state jsonlist\n"
+      },
+      {
+        "id": "s_nowi",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"schema_version\": 1}\n"
+        },
+        "message": "state nowi\n"
+      },
+      {
+        "id": "s_wilist",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"work_items\": []}\n"
+        },
+        "message": "state wilist\n"
+      },
+      {
+        "id": "s_wi_other",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"other\": {\n      \"checkpoints\": {}\n    }\n  }\n}\n"
+        },
+        "message": "state wi_other\n"
+      },
+      {
+        "id": "s_wi_notobj",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi1\": 5\n  }\n}\n"
+        },
+        "message": "state wi_notobj\n"
+      },
+      {
+        "id": "s_wi_nocps",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi1\": {\n      \"phase\": \"X\"\n    }\n  }\n}\n"
+        },
+        "message": "state wi_nocps\n"
+      },
+      {
+        "id": "s_cps_notobj",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi1\": {\n      \"checkpoints\": [\n        1\n      ]\n    }\n  }\n}\n"
+        },
+        "message": "state cps_notobj\n"
+      },
+      {
+        "id": "s_cp_other",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi1\": {\n      \"checkpoints\": {\n        \"cp9\": {\n          \"status\": \"COMPLETE\"\n        }\n      }\n    }\n  }\n}\n"
+        },
+        "message": "state cp_other\n"
+      },
+      {
+        "id": "s_entry_notobj",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi1\": {\n      \"checkpoints\": {\n        \"cp1\": \"x\"\n      }\n    }\n  }\n}\n"
+        },
+        "message": "state entry_notobj\n"
+      },
+      {
+        "id": "s_status_missing",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi1\": {\n      \"checkpoints\": {\n        \"cp1\": {}\n      }\n    }\n  }\n}\n"
+        },
+        "message": "state status_missing\n"
+      },
+      {
+        "id": "s_status_int",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi1\": {\n      \"checkpoints\": {\n        \"cp1\": {\n          \"status\": 5\n        }\n      }\n    }\n  }\n}\n"
+        },
+        "message": "state status_int\n"
+      },
+      {
+        "id": "s_status_weird",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi1\": {\n      \"checkpoints\": {\n        \"cp1\": {\n          \"status\": \"WEIRD\"\n        }\n      }\n    }\n  }\n}\n"
+        },
+        "message": "state status_weird\n"
+      },
+      {
+        "id": "s_status_null",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi1\": {\n      \"checkpoints\": {\n        \"cp1\": {\n          \"status\": null\n        }\n      }\n    }\n  }\n}\n"
+        },
+        "message": "state status_null\n"
+      },
+      {
+        "id": "s_status_list",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi1\": {\n      \"checkpoints\": {\n        \"cp1\": {\n          \"status\": [\n            \"a\",\n            {\n              \"b\": true\n            }\n          ]\n        }\n      }\n    }\n  }\n}\n"
+        },
+        "message": "state status_list\n"
+      },
+      {
+        "id": "s_status_lower",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi1\": {\n      \"checkpoints\": {\n        \"cp1\": {\n          \"status\": \"complete\"\n        }\n      }\n    }\n  }\n}\n"
+        },
+        "message": "state status_lower\n"
+      },
+      {
+        "id": "s_wi_null",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi1\": null\n  }\n}\n"
+        },
+        "message": "state wi_null\n"
+      },
+      {
+        "id": "s_empty_obj",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{}\n"
+        },
+        "message": "state empty_obj\n"
+      },
+      {
+        "id": "s_ws_only",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "  \n"
+        },
+        "message": "state ws_only\n"
+      },
+      {
+        "id": "s_trailing_comma",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"a\": 1,}\n"
+        },
+        "message": "state trailing_comma\n"
+      },
+      {
+        "id": "s_bom",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "﻿{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {\n        \"cp1\": {\n          \"status\": \"COMPLETE\"\n        }\n      }\n    }\n  }\n}\n"
+        },
+        "message": "state bom\n"
+      },
+      {
+        "id": "s_empty_file",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": ""
+        },
+        "message": "state empty_file\n"
+      },
+      {
+        "id": "s_dup_keys",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"work_items\": {\"wi1\": {\"checkpoints\": {\"cp1\": {\"status\": \"COMPLETE\", \"status\": \"IN_PROGRESS\"}}}}}\n"
+        },
+        "message": "state dup_keys\n"
+      },
+      {
+        "id": "s_wi_quote",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"w'i\\\"1\": {\n      \"checkpoints\": {\n        \"c'p\": {\n          \"status\": \"COMPLETE\"\n        }\n      }\n    }\n  }\n}\n"
+        },
+        "message": "state wi_quote\n"
+      },
+      {
+        "id": "s_utf8bad",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": {
+            "base64": "/3sid29ya19pdGVtcyI6IHt9fQ=="
+          }
+        },
+        "message": "bad utf8\n"
+      },
+      {
+        "id": "s_utf8bom",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": {
+            "base64": "77u/ewogICJzY2hlbWFfdmVyc2lvbiI6IDEsCiAgIndvcmtfaXRlbXMiOiB7CiAgICAid2kxIjogewogICAgICAicGhhc2UiOiAiSU1QTEVNRU5USU5HIiwKICAgICAgImNoZWNrcG9pbnRzIjogewogICAgICAgICJjcDEiOiB7CiAgICAgICAgICAic3RhdHVzIjogIkNPTVBMRVRFIgogICAgICAgIH0KICAgICAgfQogICAgfQogIH0KfQo="
+          }
+        },
+        "message": "bom bytes\n"
+      },
+      {
+        "id": "s_big",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "[99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999]"
+        },
+        "message": "big int\n"
+      },
+      {
+        "id": "s_wi_str",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"work_items\": \"text\"}"
+        },
+        "message": "work_items is a str\n"
+      },
+      {
+        "id": "s_wi_listtrue",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"work_items\": [1]}"
+        },
+        "message": "work_items is a list\n"
+      },
+      {
+        "id": "s_wi_zero",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"work_items\": 0}"
+        },
+        "message": "work_items is 0\n"
+      },
+      {
+        "id": "s_wi_true",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"work_items\": true}"
+        },
+        "message": "work_items is true\n"
+      },
+      {
+        "id": "s_item_list",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"work_items\": {\"wi1\": [1]}}"
+        },
+        "message": "item is a list\n"
+      },
+      {
+        "id": "s_cps_str",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"work_items\": {\"wi1\": {\"checkpoints\": \"x\"}}}"
+        },
+        "message": "checkpoints is a str\n"
+      },
+      {
+        "id": "s_nested",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi1\": {\n      \"checkpoints\": {\n        \"cp1\": {\n          \"status\": \"COMPLETE\",\n          \"n\": {\n            \"a\": [\n              1,\n              2,\n              {\n                \"b\": null\n              }\n            ]\n          },\n          \"t\": true\n        }\n      }\n    }\n  }\n}\n"
+        },
+        "message": "nested entry\n"
+      }
+    ]
+  }
+}

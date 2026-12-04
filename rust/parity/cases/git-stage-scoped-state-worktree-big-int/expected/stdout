@@ -1,0 +1,21 @@
+#exception
+ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit
+100644 a45e81cbc7e627cc5ebd952c2ea7d65f3617d32e 0	docs/ai-workflow/WORKFLOW_STATE.json
+{
+  "schema_version": 1,
+  "gate_policy_floor": {
+    "digest": "d0"
+  },
+  "note": "é",
+  "work_items": {
+    "wi1": {
+      "phase": "A",
+      "n": 1
+    },
+    "wi2": {
+      "phase": "B"
+    }
+  }
+}
+
+ M docs/ai-workflow/WORKFLOW_STATE.json

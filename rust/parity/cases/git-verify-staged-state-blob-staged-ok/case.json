@@ -1,0 +1,34 @@
+{
+  "id": "git-verify-staged-state-blob-staged-ok",
+  "kind": "function",
+  "description": "the staged state is verified",
+  "function": {
+    "python": "workflow_state.verify_staged_plan_approval_state_blob",
+    "rust_op": "git.verify_staged_plan_approval_state_blob",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "7513dbc88c3730504ea5c73f815f442e7190bea0ab26a1dbb42009ebb9b88030"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"top\": \"a\",\n  \"work_items\": {\n    \"wi1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {\n        \"cp1\": {\n          \"status\": \"NEEDS_REVALIDATION\"\n        }\n      }\n    }\n  }\n}\n",
+          "a.txt": "a\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "staged": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"top\": \"a\",\n  \"work_items\": {\n    \"wi1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {\n        \"cp1\": {\n          \"status\": \"COMPLETE\"\n        }\n      }\n    }\n  }\n}\n"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "git-absent-pr-head-pr-reported-only",
+  "kind": "function",
+  "description": "only pr_reported has a head: ignored",
+  "function": {
+    "python": "workflow_state._absent_stored_pr_head",
+    "rust_op": "git.absent_stored_pr_head",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "gate_evidence": {
+        "pr_reported": {
+          "head": "0123456789abcdef0123456789abcdef01234567"
+        }
+      }
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "git-verify-staged-blob-colon-path",
+  "kind": "function",
+  "description": "a path named 0:notes.md is read at stage 0, not as notes.md",
+  "function": {
+    "python": "workflow_state.verify_staged_blob_sha256",
+    "rust_op": "git.verify_staged_blob_sha256",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "0:notes.md",
+    "06a00b0e2f9299b3cea4e3a327c200b9233f386e49106bb8f14c65805aaa2149"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "notes.md": "committed\n",
+          "0:notes.md": "colon file\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

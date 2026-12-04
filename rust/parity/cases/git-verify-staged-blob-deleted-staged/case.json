@@ -1,0 +1,35 @@
+{
+  "id": "git-verify-staged-blob-deleted-staged",
+  "kind": "function",
+  "description": "staged deletion: the index no longer has it",
+  "function": {
+    "python": "workflow_state.verify_staged_blob_sha256",
+    "rust_op": "git.verify_staged_blob_sha256",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "notes.md",
+    "cc2e4bb51f522b77c0c3ad04f7a87386a7e06d4fa287c004b6c066410c5c24dc"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "notes.md": "committed\n",
+          "0:notes.md": "colon file\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "staged": {
+      "notes.md": null
+    }
+  }
+}

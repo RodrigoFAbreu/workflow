@@ -1,0 +1,34 @@
+{
+  "id": "git-verify-staged-state-blob-colon-path",
+  "kind": "function",
+  "description": "no :0: prefix here: ':0:x' is read as stage 0 of x, not the file named 0:x",
+  "function": {
+    "python": "workflow_state.verify_staged_plan_approval_state_blob",
+    "rust_op": "git.verify_staged_plan_approval_state_blob",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "a3a5e715f0cc574a73c3f9bebb6bc24f32ffd5b67b387244c2c909da779a1478"
+  ],
+  "kwargs": {
+    "state_path": "0:x"
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "0:x": "c\n",
+          "x": "plain\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "git-is-ancestor-empty-repo",
+  "kind": "function",
+  "description": "no commit: False",
+  "function": {
+    "python": "workflow_state._is_ancestor",
+    "rust_op": "git.is_ancestor",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "HEAD",
+    "HEAD"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": []
+  }
+}

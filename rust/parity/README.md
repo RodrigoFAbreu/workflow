@@ -54,6 +54,7 @@ cases/<id>/
 | `defect` | optional defect-register id (see below) |
 | `normalize` | optional list of `{"name", "where"}` normalizer uses (see Normalizers); empty by default, parity is byte for byte |
 | `runtime_exception_note` | text; required with `py-runtime-exception` unless `defect` is set |
+| `repo` | optional git fixture built in the cwd before every run, see Repo fixtures |
 | `chmod` | optional `{relative path: "0o000"}` map, see Permission cases |
 | `timeout` | seconds, default 120 |
 
@@ -76,6 +77,56 @@ empty file), fixed `GIT_AUTHOR_*`/`GIT_COMMITTER_*` name, email and date,
 `GIT_TERMINAL_PROMPT=0` and `GIT_CEILING_DIRECTORIES` (so git never finds an
 outer repository). No `GIT_*` variable is inherited. Runs have a timeout.
 Anything that still prints a temp path, a clock value or a pid needs a declared normalizer (below).
+
+## Repo fixtures (`repo`)
+
+Git-backed cases need a real repository in the cwd, which `input/` cannot carry
+(no `.git`). An optional `repo` object is built in the run's cwd after `input/`
+is copied and before `chmod` and the run, for every run (Python, Rust, each
+record run), so the cwd is a normal repository with the cases' files as
+worktree content.
+
+```
+"repo": {
+  "default_branch": "main",                       # optional
+  "commits": [                                     # ordered
+    {"id": "base",                                 # optional label
+     "files": {"a.txt": "text", "b.bin": {"base64": "AAEC"}, "old.txt": null},
+     "message": "full message, trailers included, verbatim\n",
+     "branch": "feat",                             # optional; created from HEAD if new
+     "parents": ["other-id"],                      # optional merge, see below
+     "tag": "v1"}                                  # optional lightweight tag
+  ],
+  "checkout": "main",                              # branch or commit id (detached) to leave checked out
+  "staged":    {"path": "text" | {base64} | null}, # written AND git add-ed; null = staged deletion
+  "unstaged":  {"path": "text" | {base64}},        # written, not staged (index keeps committed/staged content)
+  "untracked": {"path": "text" | {base64}},        # new files never added
+  "deleted":   ["path"],                           # removed from the worktree only
+  "intent_to_add": ["path"]                        # git add -N (the file must exist, e.g. in untracked)
+}
+```
+
+- Commits are made with `git commit-tree` (no hooks, templates or editor); the
+  message bytes are exactly the `message` string. `files` is applied on top of
+  the current branch's tree, so a merge commit (`parents`: ids of earlier
+  commits, added after the first parent, which is the current branch tip) gets
+  that tree, like `merge -s ours` plus `files`.
+- The uncommitted state is applied after the last commit and `checkout`, in
+  the order staged, unstaged, untracked, deleted, intent_to_add. A path in
+  `staged` and then `unstaged` gives a staged version plus a different
+  worktree version.
+- Determinism: the hermetic git env plus commit `n` dated `2000-01-01T00:00:00Z
+  + 60 s * n` (UTC), so SHAs are identical on every run and for both sides.
+  `record` refuses to write when its two Python runs built different SHAs.
+- `expected/meta.json` gains `commits` (id to SHA), `tags`, `heads` (branch to
+  SHA) and `head`. The files snapshot still excludes `.git`.
+- Placeholders `{{sha:LABEL}}` in `args`, `kwargs`, `argv` and `stdin` are
+  substituted after the build, for both sides. `LABEL` is a commit `id`, a
+  `tag`, `HEAD` or `branch:NAME`. A label the fixture lacks, or a placeholder
+  in a case without `repo`, is refused (exit 2).
+- Refused: unknown keys, absolute or `..` or `.git` paths, a path resolving
+  outside the cwd, an unknown or later parent label, duplicate labels, an
+  unknown `checkout`, bad base64.
 
 ## Permission cases (`chmod`)
 

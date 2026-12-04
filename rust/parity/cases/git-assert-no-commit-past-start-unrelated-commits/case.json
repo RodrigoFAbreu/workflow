@@ -1,0 +1,56 @@
+{
+  "id": "git-assert-no-commit-past-start-unrelated-commits",
+  "kind": "function",
+  "description": "commits that leave the state alone",
+  "function": {
+    "python": "workflow_state._assert_no_commit_past_start",
+    "rust_op": "git.assert_no_commit_past_start",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi1",
+    "cp1",
+    "{{sha:start}}",
+    {
+      "status": "NEEDS_REVALIDATION"
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {\n        \"cp1\": {\n          \"status\": \"NEEDS_REVALIDATION\"\n        }\n      }\n    }\n  }\n}\n"
+        },
+        "message": "base\n"
+      },
+      {
+        "id": "start",
+        "files": {
+          "s.txt": "start\n"
+        },
+        "message": "start\n"
+      },
+      {
+        "id": "o1",
+        "files": {
+          "x": "1\n"
+        },
+        "message": "o1\n"
+      },
+      {
+        "id": "o2",
+        "files": {
+          "y": "1\n"
+        },
+        "message": "o2\n"
+      }
+    ]
+  }
+}

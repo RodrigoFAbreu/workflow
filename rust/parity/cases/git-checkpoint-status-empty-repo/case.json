@@ -1,0 +1,25 @@
+{
+  "id": "git-checkpoint-status-empty-repo",
+  "kind": "function",
+  "description": "no commit",
+  "function": {
+    "python": "workflow_state._checkpoint_status_at_commit",
+    "rust_op": "git.checkpoint_status_at_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "HEAD",
+    "wi1",
+    "cp1",
+    "docs/ai-workflow/WORKFLOW_STATE.json"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": []
+  }
+}

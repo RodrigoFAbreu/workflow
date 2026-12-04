@@ -8,6 +8,7 @@ use serde_json::Value;
 
 use workflow_core::fingerprint_ops;
 use workflow_core::json::{canonical_state_bytes, compact_sorted_bytes, parse_state, JsonError};
+use workflow_core::parity_ops::{dispatch, json_frame_bytes, Frame};
 use workflow_core::state_reader::load_json;
 
 fn frame(tag: &str, payload: &[u8]) -> ExitCode {
@@ -98,6 +99,32 @@ fn main() -> ExitCode {
             }
         }
         _ => {
+            let args = request
+                .get("args")
+                .and_then(|a| a.as_array())
+                .cloned()
+                .unwrap_or_default();
+            let kwargs = request
+                .get("kwargs")
+                .and_then(|a| a.as_object())
+                .cloned()
+                .unwrap_or_default();
+            match dispatch(op, &args, &kwargs) {
+                Ok(Some(Frame::Bytes(b))) => return frame("bytes", &b),
+                Ok(Some(Frame::Str(s))) => return frame("str", s.as_bytes()),
+                Ok(Some(Frame::Json(v))) => {
+                    return match json_frame_bytes(&v) {
+                        Ok(b) => frame("json", &b),
+                        Err(e) => exception(&e),
+                    }
+                }
+                Ok(Some(Frame::Exception(m))) => return frame("exception", m.as_bytes()),
+                Ok(None) => {}
+                Err(e) => {
+                    eprintln!("workflow-core-parity-shim: {}", e.0);
+                    return ExitCode::from(2);
+                }
+            }
             eprintln!("workflow-core-parity-shim: unknown op or missing args: {op:?}");
             ExitCode::from(2)
         }

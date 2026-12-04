@@ -1,0 +1,73 @@
+{
+  "id": "git-checkpoint-entry-two-boms-only",
+  "kind": "function",
+  "description": "bytes: BOM BOM and nothing else",
+  "function": {
+    "python": "workflow_state._checkpoint_entry_at",
+    "rust_op": "git.checkpoint_entry_at",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c2}}",
+    "wi1",
+    "cp1"
+  ],
+  "kwargs": {
+    "required": false
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": {
+            "base64": "77u/77u/ewogICJzY2hlbWFfdmVyc2lvbiI6IDEsCiAgIndvcmtfaXRlbXMiOiB7CiAgICAid2kxIjogewogICAgICAicGhhc2UiOiAiSU1QTEVNRU5USU5HIiwKICAgICAgImNoZWNrcG9pbnRzIjogewogICAgICAgICJjcDEiOiB7CiAgICAgICAgICAic3RhdHVzIjogIkNPTVBMRVRFIgogICAgICAgIH0KICAgICAgfQogICAgfQogIH0KfQo="
+          }
+        },
+        "message": "double bom\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": {
+            "base64": "77u/ewogICJzY2hlbWFfdmVyc2lvbiI6IDEsCiAgIndvcmtfaXRlbXMiOiB7CiAgICAid2kxIjogewogICAgICAicGhhc2UiOiAiSU1QTEVNRU5USU5HIiwKICAgICAgImNoZWNrcG9pbnRzIjogewogICAgICAgICJjcDEiOiB7CiAgICAgICAgICAic3RhdHVzIjogIkNPTVBMRVRFIgogICAgICAgIH0KICAgICAgfQogICAgfQogIH0KfQo="
+          }
+        },
+        "message": "single bom\n"
+      },
+      {
+        "id": "c2",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": {
+            "base64": "77u/77u/"
+          }
+        },
+        "message": "only two boms\n"
+      },
+      {
+        "id": "c3",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": {
+            "base64": "eyJ4IjogIu2ggCIsICJ3b3JrX2l0ZW1zIjoge319"
+          }
+        },
+        "message": "encoded surrogate\n"
+      },
+      {
+        "id": "c4",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": {
+            "base64": "eyJ4IjogIu2/vyIsICJ3b3JrX2l0ZW1zIjoge319"
+          }
+        },
+        "message": "encoded low surrogate\n"
+      }
+    ]
+  }
+}

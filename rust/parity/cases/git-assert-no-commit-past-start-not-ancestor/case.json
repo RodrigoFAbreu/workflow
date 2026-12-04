@@ -1,0 +1,51 @@
+{
+  "id": "git-assert-no-commit-past-start-not-ancestor",
+  "kind": "function",
+  "description": "the start is on another branch",
+  "function": {
+    "python": "workflow_state._assert_no_commit_past_start",
+    "rust_op": "git.assert_no_commit_past_start",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi1",
+    "cp1",
+    "{{sha:side}}",
+    {
+      "status": "NEEDS_REVALIDATION"
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "files": {
+          "a": "1\n"
+        },
+        "message": "base\n"
+      },
+      {
+        "id": "side",
+        "files": {
+          "b": "1\n"
+        },
+        "message": "side\n",
+        "branch": "side"
+      },
+      {
+        "id": "m",
+        "files": {
+          "c": "1\n"
+        },
+        "message": "m\n",
+        "branch": "main"
+      }
+    ]
+  }
+}

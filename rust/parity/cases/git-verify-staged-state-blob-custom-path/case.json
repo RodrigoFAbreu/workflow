@@ -1,0 +1,33 @@
+{
+  "id": "git-verify-staged-state-blob-custom-path",
+  "kind": "function",
+  "description": "a state_path other than the default",
+  "function": {
+    "python": "workflow_state.verify_staged_plan_approval_state_blob",
+    "rust_op": "git.verify_staged_plan_approval_state_blob",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+  ],
+  "kwargs": {
+    "state_path": "sub/state.json"
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "sub/state.json": "x\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

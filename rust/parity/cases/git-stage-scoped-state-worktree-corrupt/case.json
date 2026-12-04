@@ -1,0 +1,39 @@
+{
+  "id": "git-stage-scoped-state-worktree-corrupt",
+  "kind": "cli",
+  "description": "CorruptJsonError with the decoder's text TEMPORARY divergence: retire when state_reader uses pyjson (consolidation after #244).",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "\"$0\" -c \"$1\"; echo; git ls-files -s; git show :docs/ai-workflow/WORKFLOW_STATE.json; echo; git status --porcelain",
+      "{PYTHON}",
+      "import sys, json, base64, pathlib, subprocess\nsys.path.insert(0, \"{WF}/scripts\")\nimport importlib\nd = json.load(sys.stdin)\ndef conv(x):\n    if isinstance(x, dict) and set(x) == {\"b64\"}: return base64.b64decode(x[\"b64\"])\n    if isinstance(x, dict) and set(x) == {\"path\"}: return pathlib.Path(x[\"path\"])\n    return x\ndef frame(tag, payload):\n    sys.stdout.buffer.write(b\"#\" + tag.encode() + b\"\\n\" + payload); sys.stdout.buffer.flush()\nmod, name = d[\"py\"].split(\".\")\nfunc = getattr(importlib.import_module(mod), name)\ntry:\n    r = func(*[conv(x) for x in d.get(\"args\", [])], **{k: conv(v) for k, v in d.get(\"kwargs\", {}).items()})\n    if isinstance(r, subprocess.CompletedProcess):\n        r = {\"returncode\": r.returncode, \"stdout\": r.stdout.decode(\"utf-8\", \"replace\"), \"stderr\": r.stderr.decode(\"utf-8\", \"replace\")}\n    if isinstance(r, (bytes, bytearray)): frame(\"bytes\", bytes(r))\n    elif isinstance(r, str): frame(\"str\", r.encode())\n    else: frame(\"json\", json.dumps(r, sort_keys=True, ensure_ascii=False, separators=(\",\", \":\")).encode())\nexcept Exception as exc:\n    frame(\"exception\", (\"%s: %s\" % (type(exc).__name__, exc)).encode(\"utf-8\", \"replace\"))"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "\"$0\"; echo; git ls-files -s; git show :docs/ai-workflow/WORKFLOW_STATE.json; echo; git status --porcelain",
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"py\": \"workflow_state.stage_scoped_state\", \"op\": \"git.stage_scoped_state\", \"args\": [{\"path\": \".\"}, \"wi1\"]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"gate_policy_floor\": {\n    \"digest\": \"d0\"\n  },\n  \"note\": \"é\",\n  \"work_items\": {\n    \"wi1\": {\n      \"phase\": \"A\",\n      \"n\": 1\n    },\n    \"wi2\": {\n      \"phase\": \"B\"\n    }\n  }\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "unstaged": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{not json"
+    }
+  },
+  "defect": "DIV-CORRUPT-STATE"
+}

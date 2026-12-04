@@ -1,0 +1,22 @@
+{
+  "id": "git-commit-trailers-empty-repo",
+  "kind": "function",
+  "description": "a repository with no commit",
+  "function": {
+    "python": "workflow_state._commit_trailers",
+    "rust_op": "git.commit_trailers",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "HEAD"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": []
+  }
+}

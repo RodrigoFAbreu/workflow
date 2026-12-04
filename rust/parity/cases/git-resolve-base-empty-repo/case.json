@@ -1,0 +1,22 @@
+{
+  "id": "git-resolve-base-empty-repo",
+  "kind": "function",
+  "description": "no commit",
+  "function": {
+    "python": "workflow_fingerprint.resolve_base",
+    "rust_op": "git.resolve_base",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "HEAD"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": []
+  }
+}

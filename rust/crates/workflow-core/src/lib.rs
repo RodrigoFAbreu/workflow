@@ -7,14 +7,20 @@ pub mod feedback;
 pub mod fingerprint;
 pub mod fingerprint_ops;
 pub mod git;
+pub mod git_fingerprint;
+pub mod git_state;
 pub mod ids;
 pub mod json;
+pub mod parity_ops;
 pub mod pyconst;
 pub mod pyfmt;
+pub mod pyjson;
 pub mod pytables;
 pub mod pytext;
 pub mod state_reader;
 pub mod temp;
+pub mod trailers;
+pub mod wferr;
 
 /// Generated from `workflow_state.py` by `rust/codegen/gen_workflow_state_tables.py`.
 #[rustfmt::skip]

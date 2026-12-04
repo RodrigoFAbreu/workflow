@@ -1,0 +1,47 @@
+{
+  "id": "git-assert-no-commit-past-start-baseline-none-state-torn",
+  "kind": "function",
+  "description": "a torn state past the start: CheckpointOwnershipStateMismatchError text",
+  "function": {
+    "python": "workflow_state._assert_no_commit_past_start",
+    "rust_op": "git.assert_no_commit_past_start",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi1",
+    "cp1",
+    "{{sha:start}}",
+    null
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"other\": {}\n  }\n}\n"
+        },
+        "message": "base\n"
+      },
+      {
+        "id": "start",
+        "files": {
+          "s.txt": "start\n"
+        },
+        "message": "start\n"
+      },
+      {
+        "id": "torn",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{oops"
+        },
+        "message": "torn\n"
+      }
+    ]
+  }
+}

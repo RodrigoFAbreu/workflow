@@ -1,0 +1,55 @@
+{
+  "id": "git-is-ancestor-self",
+  "kind": "function",
+  "description": "a commit is its own ancestor",
+  "function": {
+    "python": "workflow_state._is_ancestor",
+    "rust_op": "git.is_ancestor",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c1}}",
+    "{{sha:c1}}"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "0\n"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "a": "1\n"
+        },
+        "message": "c1\n"
+      },
+      {
+        "id": "c2",
+        "files": {
+          "a": "2\n"
+        },
+        "message": "c2\n"
+      },
+      {
+        "id": "side",
+        "files": {
+          "b": "1\n"
+        },
+        "message": "side\n",
+        "branch": "side",
+        "parents": []
+      }
+    ],
+    "checkout": "main"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "git-pinned-diff-no-renames",
+  "kind": "function",
+  "description": "a rename shows as delete plus add",
+  "function": {
+    "python": "workflow_fingerprint._pinned_git_diff",
+    "rust_op": "git.pinned_git_diff",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "{{sha:c0}}",
+      "HEAD"
+    ],
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "x.txt": "same content\nline2\nline3\n"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "x.txt": null,
+          "y.txt": "same content\nline2\nline3\n"
+        },
+        "message": "c1\n"
+      }
+    ]
+  }
+}
