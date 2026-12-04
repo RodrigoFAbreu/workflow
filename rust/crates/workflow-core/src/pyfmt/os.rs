@@ -278,7 +278,9 @@ pub fn py_join(base: &Path, rel: &Path) -> PathBuf {
         return py_normalize(rel);
     }
     let mut joined = normalized_bytes(base);
-    joined.push(b'/');
+    if !joined.ends_with(b"/") {
+        joined.push(b'/'); // a root base (`/`, `//`) already ends in its separator
+    }
     joined.extend_from_slice(rel.as_os_str().as_bytes());
     py_normalize(Path::new(&std::ffi::OsString::from_vec(joined)))
 }
@@ -428,6 +430,13 @@ pub fn read_bytes(path: &Path) -> Result<Vec<u8>, ReadFail> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn join_keeps_a_root_base_as_pathlib_does() {
+        assert_eq!(py_join(Path::new("/"), Path::new("a/b")), Path::new("/a/b"));
+        assert_eq!(py_join(Path::new("//"), Path::new("a")), Path::new("//a"));
+        assert_eq!(py_join(Path::new("r"), Path::new("a")), Path::new("r/a"));
+    }
 
     #[test]
     fn errno_names_and_classes() {

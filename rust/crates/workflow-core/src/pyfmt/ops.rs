@@ -1,0 +1,391 @@
+//! Python's behaviour of the operations the ported functions run on decoded JSON
+//! values that an agent may have hand-edited: `x.get(k)`, `x[k]`, `iter(x)`,
+//! `set`/`dict`/`frozenset` membership and insertion, `<` and `sorted()`. Every
+//! failure is the `AttributeError`/`TypeError`/`KeyError` of CPython 3.14 with its
+//! exact text (D-011, D-012: the one home of these helpers).
+
+use std::cmp::Ordering;
+use std::collections::HashSet;
+
+use serde_json::Value;
+
+use super::{py_eq, py_int, py_repr_str, py_type_name};
+use crate::errors::WorkflowError;
+
+fn builtin(class: &'static str, message: impl Into<String>) -> WorkflowError {
+    WorkflowError::builtin(class, message)
+}
+
+/// `x.get(key)` where `x` must be a dict: any other type is `AttributeError`.
+pub fn py_get<'a>(x: &'a Value, key: &str) -> Result<Option<&'a Value>, WorkflowError> {
+    match x {
+        Value::Object(o) => Ok(o.get(key)),
+        other => Err(builtin(
+            "AttributeError",
+            format!("'{}' object has no attribute 'get'", py_type_name(other)),
+        )),
+    }
+}
+
+/// `x.items()` of a value that must be a dict.
+pub fn py_items(x: &Value) -> Result<Vec<(&String, &Value)>, WorkflowError> {
+    match x {
+        Value::Object(o) => Ok(o.iter().collect()),
+        other => Err(builtin(
+            "AttributeError",
+            format!("'{}' object has no attribute 'items'", py_type_name(other)),
+        )),
+    }
+}
+
+/// `x[key]` for a string `key`: a dict raises `KeyError`, a list, a str, `None`, an int or a
+/// bool `TypeError`.
+pub fn py_subscript<'a>(x: &'a Value, key: &str) -> Result<&'a Value, WorkflowError> {
+    match x {
+        Value::Object(o) => o
+            .get(key)
+            .ok_or_else(|| builtin("KeyError", py_repr_str(key))),
+        Value::Array(_) => Err(builtin(
+            "TypeError",
+            "list indices must be integers or slices, not str",
+        )),
+        Value::String(_) => Err(builtin(
+            "TypeError",
+            "string indices must be integers, not 'str'",
+        )),
+        other => Err(builtin(
+            "TypeError",
+            format!("'{}' object is not subscriptable", py_type_name(other)),
+        )),
+    }
+}
+
+/// `iter(x)`: list elements, dict keys, str characters; anything else is a `TypeError`.
+pub fn py_iter(x: &Value) -> Result<Vec<Value>, WorkflowError> {
+    match x {
+        Value::Array(a) => Ok(a.clone()),
+        Value::Object(o) => Ok(o.keys().map(|k| Value::String(k.clone())).collect()),
+        Value::String(t) => Ok(t.chars().map(|c| Value::String(c.to_string())).collect()),
+        other => Err(builtin(
+            "TypeError",
+            format!("'{}' object is not iterable", py_type_name(other)),
+        )),
+    }
+}
+
+/// What a hashable decoded JSON value is to a `set` or a `dict`: `True` and `1` are one key,
+/// `-0` and `0` too.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub enum PyKey {
+    Null,
+    Int(bool, String),
+    Str(String),
+}
+
+/// Which message an unhashable value gets: a `set` element or a `dict` key (CPython 3.14).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Hashing {
+    SetElement,
+    DictKey,
+}
+
+/// The key of `value` in a set or dict; a list or a dict is `TypeError: cannot use ...`.
+pub fn py_key(value: &Value, what: Hashing) -> Result<PyKey, WorkflowError> {
+    match value {
+        Value::Null => Ok(PyKey::Null),
+        Value::String(s) => Ok(PyKey::Str(s.clone())),
+        Value::Bool(_) | Value::Number(_) => {
+            let (neg, digits) = py_int(value).expect("a bool or a number is an int");
+            Ok(PyKey::Int(neg, digits))
+        }
+        Value::Array(_) | Value::Object(_) => {
+            let t = py_type_name(value);
+            let role = match what {
+                Hashing::SetElement => "a set element",
+                Hashing::DictKey => "a dict key",
+            };
+            Err(builtin(
+                "TypeError",
+                format!("cannot use '{t}' as {role} (unhashable type: '{t}')"),
+            ))
+        }
+    }
+}
+
+/// A Python `set` of decoded JSON values: insertion order kept (Python's iteration order is the
+/// hash order, which only matters where Python itself is not deterministic).
+#[derive(Debug, Default, Clone)]
+pub struct PySet {
+    index: HashSet<PyKey>,
+    items: Vec<Value>,
+}
+
+impl PySet {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// `set(iterable)`: each element is added; an unhashable one raises.
+    pub fn of(values: &[Value]) -> Result<Self, WorkflowError> {
+        let mut set = Self::new();
+        for v in values {
+            set.add(v)?;
+        }
+        Ok(set)
+    }
+
+    /// `s.add(value)`: whether it was new.
+    pub fn add(&mut self, value: &Value) -> Result<bool, WorkflowError> {
+        let key = py_key(value, Hashing::SetElement)?;
+        if self.index.insert(key) {
+            self.items.push(value.clone());
+            Ok(true)
+        } else {
+            Ok(false)
+        }
+    }
+
+    /// `value in s`.
+    pub fn contains(&self, value: &Value) -> Result<bool, WorkflowError> {
+        Ok(self.index.contains(&py_key(value, Hashing::SetElement)?))
+    }
+
+    /// The elements, in insertion order.
+    pub fn items(&self) -> &[Value] {
+        &self.items
+    }
+
+    pub fn len(&self) -> usize {
+        self.items.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.items.is_empty()
+    }
+}
+
+fn unsupported_lt(a: &Value, b: &Value) -> WorkflowError {
+    builtin(
+        "TypeError",
+        format!(
+            "'<' not supported between instances of '{}' and '{}'",
+            py_type_name(a),
+            py_type_name(b)
+        ),
+    )
+}
+
+fn cmp_digits(a: &str, b: &str) -> Ordering {
+    a.len().cmp(&b.len()).then_with(|| a.cmp(b))
+}
+
+/// `a < b` for decoded JSON values: numbers (bool included) and strings order, lists order
+/// lexicographically, everything else is `TypeError`.
+pub fn py_lt(a: &Value, b: &Value) -> Result<bool, WorkflowError> {
+    if let (Some((an, ad)), Some((bn, bd))) = (py_int(a), py_int(b)) {
+        return Ok(match (an, bn) {
+            (true, false) => true,
+            (false, true) => false,
+            (false, false) => cmp_digits(&ad, &bd) == Ordering::Less,
+            (true, true) => cmp_digits(&bd, &ad) == Ordering::Less,
+        });
+    }
+    match (a, b) {
+        (Value::String(x), Value::String(y)) => Ok(x < y),
+        (Value::Array(x), Value::Array(y)) => {
+            for (p, q) in x.iter().zip(y) {
+                if !py_eq(p, q) {
+                    return py_lt(p, q);
+                }
+            }
+            Ok(x.len() < y.len())
+        }
+        _ => Err(unsupported_lt(a, b)),
+    }
+}
+
+/// `sorted(items, key=...)` over `(key, payload)` pairs. For up to 64 items this is CPython's
+/// own order of comparisons (a run count, then binary insertion), so the `TypeError` of an
+/// unorderable pair names the same two types; beyond that a stable merge sort is used and only
+/// that error text can differ.
+pub fn py_sort_by_key<T: Clone>(items: Vec<(Value, T)>) -> Result<Vec<(Value, T)>, WorkflowError> {
+    let n = items.len();
+    if n < 2 {
+        return Ok(items);
+    }
+    if n > 64 {
+        return merge_sort(items);
+    }
+    let mut v = items;
+    // count_run: an ascending run, or a strictly descending one that is reversed in place
+    let mut run = 2;
+    if py_lt(&v[1].0, &v[0].0)? {
+        while run < n && py_lt(&v[run].0, &v[run - 1].0)? {
+            run += 1;
+        }
+        v[..run].reverse();
+    } else {
+        while run < n && !py_lt(&v[run].0, &v[run - 1].0)? {
+            run += 1;
+        }
+    }
+    // binary insertion of the rest
+    for start in run..n {
+        let pivot = v[start].clone();
+        let (mut lo, mut hi) = (0, start);
+        while lo < hi {
+            let mid = (lo + hi) / 2;
+            if py_lt(&pivot.0, &v[mid].0)? {
+                hi = mid;
+            } else {
+                lo = mid + 1;
+            }
+        }
+        for i in (lo..start).rev() {
+            v[i + 1] = v[i].clone();
+        }
+        v[lo] = pivot;
+    }
+    Ok(v)
+}
+
+fn merge_sort<T: Clone>(v: Vec<(Value, T)>) -> Result<Vec<(Value, T)>, WorkflowError> {
+    if v.len() < 2 {
+        return Ok(v);
+    }
+    let mid = v.len() / 2;
+    let right = merge_sort(v[mid..].to_vec())?;
+    let left = merge_sort(v[..mid].to_vec())?;
+    let mut out = Vec::with_capacity(left.len() + right.len());
+    let (mut i, mut j) = (0, 0);
+    while i < left.len() && j < right.len() {
+        if py_lt(&right[j].0, &left[i].0)? {
+            out.push(right[j].clone());
+            j += 1;
+        } else {
+            out.push(left[i].clone());
+            i += 1;
+        }
+    }
+    out.extend_from_slice(&left[i..]);
+    out.extend_from_slice(&right[j..]);
+    Ok(out)
+}
+
+/// `sorted(values)`.
+pub fn py_sorted(values: &[Value]) -> Result<Vec<Value>, WorkflowError> {
+    let keyed = values.iter().map(|v| (v.clone(), ())).collect();
+    Ok(py_sort_by_key(keyed)?
+        .into_iter()
+        .map(|(k, ())| k)
+        .collect())
+}
+
+/// `int + 1` for an `int` (bool included) given as sign and digits, as sign and digits.
+pub fn py_int_plus_one(neg: bool, digits: &str) -> (bool, String) {
+    let mut d: Vec<u8> = digits.bytes().collect();
+    if !neg {
+        let mut i = d.len();
+        loop {
+            if i == 0 {
+                d.insert(0, b'1');
+                break;
+            }
+            i -= 1;
+            if d[i] == b'9' {
+                d[i] = b'0';
+            } else {
+                d[i] += 1;
+                break;
+            }
+        }
+        return (false, String::from_utf8(d).expect("ASCII digits"));
+    }
+    // -(n) + 1 = -(n - 1)
+    let mut i = d.len();
+    while i > 0 {
+        i -= 1;
+        if d[i] == b'0' {
+            d[i] = b'9';
+        } else {
+            d[i] -= 1;
+            break;
+        }
+    }
+    let text = String::from_utf8(d).expect("ASCII digits");
+    let trimmed = text.trim_start_matches('0');
+    if trimmed.is_empty() {
+        (false, "0".to_string())
+    } else {
+        (true, trimmed.to_string())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn subscript_and_get_texts() {
+        assert_eq!(
+            py_subscript(&json!({}), "path").unwrap_err().frame_text(),
+            "KeyError: 'path'"
+        );
+        assert_eq!(
+            py_subscript(&json!([1]), "p").unwrap_err().message(),
+            "list indices must be integers or slices, not str"
+        );
+        assert_eq!(
+            py_subscript(&json!(null), "p").unwrap_err().message(),
+            "'NoneType' object is not subscriptable"
+        );
+        assert_eq!(
+            py_get(&json!("x"), "p").unwrap_err().message(),
+            "'str' object has no attribute 'get'"
+        );
+    }
+
+    #[test]
+    fn sets_follow_python_equality() {
+        let mut s = PySet::new();
+        assert!(s.add(&json!(true)).unwrap());
+        assert!(!s.add(&json!(1)).unwrap());
+        assert!(!s.contains(&json!(-0)).unwrap());
+        assert!(s.add(&json!(0)).unwrap());
+        assert!(s.contains(&json!(-0)).unwrap());
+        assert_eq!(
+            s.add(&json!([])).unwrap_err().message(),
+            "cannot use 'list' as a set element (unhashable type: 'list')"
+        );
+    }
+
+    #[test]
+    fn sorting_orders_and_refuses_like_python() {
+        let v = |s: &str| serde_json::from_str::<Value>(s).unwrap();
+        assert_eq!(
+            py_sorted(&[v("\"b\""), v("\"a\"")]).unwrap(),
+            vec![v("\"a\""), v("\"b\"")]
+        );
+        assert_eq!(
+            py_sorted(&[v("\"a\""), v("1")]).unwrap_err().message(),
+            "'<' not supported between instances of 'int' and 'str'"
+        );
+        assert_eq!(
+            py_sorted(&[v("null"), v("null")]).unwrap_err().message(),
+            "'<' not supported between instances of 'NoneType' and 'NoneType'"
+        );
+        assert_eq!(
+            py_sorted(&[v("3"), v("-10"), v("true"), v("2")]).unwrap(),
+            vec![v("-10"), v("true"), v("2"), v("3")]
+        );
+    }
+
+    #[test]
+    fn plus_one_carries_and_crosses_zero() {
+        assert_eq!(py_int_plus_one(false, "99"), (false, "100".into()));
+        assert_eq!(py_int_plus_one(true, "1"), (false, "0".into()));
+        assert_eq!(py_int_plus_one(true, "100"), (true, "99".into()));
+        assert_eq!(py_int_plus_one(false, "0"), (false, "1".into()));
+    }
+}
