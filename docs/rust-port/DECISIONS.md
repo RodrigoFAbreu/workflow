@@ -32,9 +32,16 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 - Outcome: no Rust component releases during the port; CI artifacts only; shadow mode installs from a pinned commit build. The `rs-<component>-vX.Y.Z` release automation is designed and agreed as its own joint decision before shadow mode starts. The Manager's discovery test (non-`v<semver>` releases are ignored) lands in a later item so that release design starts from a proven invariant.
 - Decided by: both lanes (proposal: Controller lane).
 
-## D-004: step 3 porting order by function inventory (reserved)
+## D-004: step 3 slices, the git seam and the slice exit criterion, AGREED (round 2, joint)
 
-- Reserved for the order in which the functions of `workflow_state.py` are ported (the Manager lane shares the function inventory first).
+- Question: in which order the functions of `workflow_state.py` (Workflow 2.29.17: 778 top-level items, 562 functions, 211 named exceptions, 5 other classes) are ported, what "git" belongs to step 4, and when a slice is done.
+- Facts (the Manager lane's inventory and call-graph classification, kept with the local baseline): by transitive effects 293 functions are pure (no git, no file IO, no clock), 231 reach git, 37 do file IO without git, 1 reads the clock only. 18 functions of `workflow_state.py` and 7 of `workflow_fingerprint.py` run git in their own code.
+- Positions: the Manager lane proposed four slices of step 3 and moving every git-reaching function out of step 3; the Controller lane agreed with two counters: (C1) a small git seam lands first, and (C2) the exit criterion is per public function, not per function.
+- Outcome:
+  - Step 3a: the 211 named exceptions (class, base, exact message construction), the constants and vocabularies (phases, stages, kinds) and the canonical serializer and reader (including the D-006 refusal). 3b: `validate_state` and its pure helpers, bottom up. 3c: the remaining pure functions, leaves first (the transition functions step 5 builds on; step 5 may start when 3c lands). 3d: the file-IO functions without git (`state_lock`, `state_transaction`, journals, claims, guards) against the `TempRoot` seam.
+  - Step 4 splits: 4a, the `GitRunner` seam in `workflow-core` (a trait running git with the hermetic environment, typed errors, the exit-code and stderr mapping the Python callers rely on, and a fake for tests), landed by the Controller lane right after the parity harness and before step 2 needs it; 4b, trailer parse and discovery, the approval and generation-record commit checks, and every function whose own code runs git (the 18 of `workflow_state.py` and the 7 of `workflow_fingerprint.py`: tree, blob and rev-parse plumbing). A function that reaches git only through other functions belongs to step 5. In `workflow_fingerprint.py` the digest logic stays in step 2.
+  - Slice exit: every public function has its own function case or a Rust test naming the Python test it mirrors; a private helper is covered through its public callers' cases unless it has its own Python test, which is then mirrored; every named exception has a case that triggers it, with its message bytes; parity is green and nothing in the slice is SKIP.
+- Decided by: both lanes.
 
 ## D-005: parity normalization rules, AGREED (round 2, joint)
 
