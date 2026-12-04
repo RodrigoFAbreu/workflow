@@ -101,38 +101,44 @@ pub fn py_path_str(path: &Path) -> String {
         .collect()
 }
 
+/// `repr` of a surrogateescaped `str`: the exact `pyfmt::py_repr_str` over the
+/// characters, with each lone surrogate shown as `\udcXX`. The surrogates are
+/// stood in for by one printable character absent from the text (so the quote
+/// choice and escapes of the rest are exactly Python's), then spelled out.
 fn repr_units(units: &[Unit]) -> String {
-    let has = |c: char| units.contains(&Unit::Ch(c));
-    let quote = if has('\'') && !has('"') { '"' } else { '\'' };
-    let mut out = String::new();
-    out.push(quote);
-    for u in units {
-        match *u {
-            Unit::Esc(b) => out.push_str(&format!("\\udc{b:02x}")),
-            Unit::Ch('\\') => out.push_str("\\\\"),
-            Unit::Ch('\n') => out.push_str("\\n"),
-            Unit::Ch('\r') => out.push_str("\\r"),
-            Unit::Ch('\t') => out.push_str("\\t"),
-            Unit::Ch(c) if c == quote => {
-                out.push('\\');
-                out.push(c);
-            }
-            Unit::Ch(c) if (c as u32) < 0x20 || c as u32 == 0x7f => {
-                out.push_str(&format!("\\x{:02x}", c as u32))
-            }
-            Unit::Ch(c) => out.push(c),
+    let chars: Vec<char> = units
+        .iter()
+        .filter_map(|u| match u {
+            Unit::Ch(c) => Some(*c),
+            Unit::Esc(_) => None,
+        })
+        .collect();
+    let stand_in = (0x4e00u32..).filter_map(char::from_u32).find(|c| !chars.contains(c)).unwrap();
+    let text: String = units
+        .iter()
+        .map(|u| match u {
+            Unit::Ch(c) => *c,
+            Unit::Esc(_) => stand_in,
+        })
+        .collect();
+    let repr = crate::pyfmt::py_repr_str(&text);
+    let mut escapes = units.iter().filter_map(|u| match u {
+        Unit::Esc(b) => Some(*b),
+        Unit::Ch(_) => None,
+    });
+    let mut out = String::with_capacity(repr.len());
+    for c in repr.chars() {
+        match c {
+            c if c == stand_in => out.push_str(&format!("\\udc{:02x}", escapes.next().unwrap())),
+            c => out.push(c),
         }
     }
-    out.push(quote);
     out
 }
 
-/// `repr(str)` for the common cases: single quotes, unless the text holds a
-/// single quote and no double quote; backslash, newline, carriage return and
-/// tab escaped; other control characters as `\xNN`. (An approximation: it is
-/// replaced by the exact repr of step 4a.)
+/// `repr(str)` of an ordinary string (exact: `pyfmt::py_repr_str`).
 pub fn py_repr_str(s: &str) -> String {
-    repr_units(&s.chars().map(Unit::Ch).collect::<Vec<_>>())
+    crate::pyfmt::py_repr_str(s)
 }
 
 /// `repr(str(Path(p)))`, a non-UTF-8 byte shown as `\udcXX` like Python's surrogateescape.

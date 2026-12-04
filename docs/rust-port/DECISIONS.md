@@ -30,11 +30,19 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 
 - Question: when the Rust components are released and how they are installed during shadow mode.
 - Outcome: no Rust component releases during the port; CI artifacts only; shadow mode installs from a pinned commit build. The `rs-<component>-vX.Y.Z` release automation is designed and agreed as its own joint decision before shadow mode starts. The Manager's discovery test (non-`v<semver>` releases are ignored) lands in a later item so that release design starts from a proven invariant.
+- Follow-up: item 0's `rust/deny.toml` sets `allow-wildcard-paths = true`, because the workspace's own path dependencies carry no version and nothing is published. It flips back (versioned path dependencies, no wildcard allowance) when the `rs-<component>` release design lands, since a published crate needs versioned path dependencies.
 - Decided by: both lanes (proposal: Controller lane).
 
-## D-004: step 3 porting order by function inventory (reserved)
+## D-004: step 3 slices, the git seam and the slice exit criterion, AGREED (round 2, joint)
 
-- Reserved for the order in which the functions of `workflow_state.py` are ported (the Manager lane shares the function inventory first).
+- Question: in which order the functions of `workflow_state.py` (Workflow 2.29.17: 778 top-level items, 562 functions, 211 named exceptions, 5 other classes) are ported, what "git" belongs to step 4, and when a slice is done.
+- Facts (the Manager lane's inventory and call-graph classification, kept with the local baseline): by transitive effects 293 functions are pure (no git, no file IO, no clock), 231 reach git, 37 do file IO without git, 1 reads the clock only. 18 functions of `workflow_state.py` and 7 of `workflow_fingerprint.py` run git in their own code.
+- Positions: the Manager lane proposed four slices of step 3 and moving every git-reaching function out of step 3; the Controller lane agreed with two counters: (C1) a small git seam lands first, and (C2) the exit criterion is per public function, not per function.
+- Outcome:
+  - Step 3a: the 211 named exceptions (class, base, exact message construction), the constants and vocabularies (phases, stages, kinds) and the canonical serializer and reader (including the D-006 refusal). 3b: `validate_state` and its pure helpers, bottom up. 3c: the remaining pure functions, leaves first (the transition functions step 5 builds on; step 5 may start when 3c lands). 3d: the file-IO functions without git (`state_lock`, `state_transaction`, journals, claims, guards) against the `TempRoot` seam.
+  - Step 4 splits: 4a, the `GitRunner` seam in `workflow-core` (a trait running git with the hermetic environment, typed errors, the exit-code and stderr mapping the Python callers rely on, and a fake for tests), landed by the Controller lane right after the parity harness and before step 2 needs it; 4b, trailer parse and discovery, the approval and generation-record commit checks, and every function whose own code runs git (the 18 of `workflow_state.py` and the 7 of `workflow_fingerprint.py`: tree, blob and rev-parse plumbing). A function that reaches git only through other functions belongs to step 5. In `workflow_fingerprint.py` the digest logic stays in step 2.
+  - Slice exit: every public function has its own function case or a Rust test naming the Python test it mirrors; a private helper is covered through its public callers' cases unless it has its own Python test, which is then mirrored; every named exception has a case that triggers it, with its message bytes; parity is green and nothing in the slice is SKIP.
+- Decided by: both lanes.
 
 ## D-005: parity normalization rules, AGREED (round 2, joint)
 
@@ -62,3 +70,30 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 - Question: which inputs Rust must reproduce bug for bug before cutover, and when a divergence is allowed.
 - Outcome: parity is required for every input reachable through Workflow commands or present in a recorded history or corpus. An input outside that domain may diverge only with a named Rust refusal, a defect-register entry and a parity case that pins the divergence by its register id. Every such case is listed for the owner at cutover.
 - Decided by: both lanes (proposal: Controller lane; the Controller lane informs the owner, since it touches the owner's rule).
+
+## D-008: JSON values and the canonical writer for step 1, AGREED (round 2, joint)
+
+- Question: how `workflow-core` reads and writes JSON so that the state serializer matches Python byte for byte (insertion order, arbitrary-precision integers), and which new dependencies that needs.
+- Positions: the Manager lane proposed the serde_json features `preserve_order` and `arbitrary_precision` and an own byte-exact writer; the alternative was an own ordered value type with serde_json used only for parsing. The Controller lane agreed with three edge conditions.
+- Outcome:
+  - serde_json with the features `preserve_order` and `arbitrary_precision`. New dependencies under the owner's dependency policy: `indexmap` and its dependencies `hashbrown` and `equivalent`, exact versions pinned in `Cargo.lock`, covered by cargo-deny and cargo-audit.
+  - The writer is our own, reproducing `json.dumps(value, indent=2, ensure_ascii=False)` plus a trailing newline byte for byte: escapes `\"`, `\\`, `\n`, `\r`, `\t`, `\b`, `\f`; other C0 controls as lowercase `\u00xx`; DEL, U+2028, U+2029 and all other non-ASCII raw; `": "` and `",\n"` separators; `{}` and `[]` for empty containers. serde_json's pretty formatter is not used.
+  - Integers are written in canonical form, not as stored text: `-0` is written `0`. Any number token with `.`, `e` or `E` is a float and is refused with a named error (Python's float repr is outside the parity domain, D-007; a defect-register entry pins it). An integer of more than 4300 digits is refused like CPython's `sys.int_max_str_digits` limit (`ValueError`, recorded from Python 3.14).
+  - Duplicate keys keep the first occurrence's position with the last value, as Python's `json.loads` does (serde_json's map insert on an `IndexMap` does the same).
+  - Function cases pin: `-0`, `0`, a negative big integer, 4300 and 4301 digits, duplicate keys, U+2028/U+2029, and the escapes (the harness's escapes seed case).
+  - Dependency log addendum (agreed in round 3): the build closure of serde_json with the two features also brings `foldhash`, `serde_core`, `itoa`, `memchr` and `zmij`; they are logged here as part of D-008, since they come only through the vetted serde_json, on condition that cargo-deny's licence and advisory checks pass for each. Versions are pinned in `Cargo.lock`.
+  - serde_json's recursion limit is below Python's (about 1000): a state nesting more than 127 containers (serde_json's 128 counts the scalar level) is refused with a named error (`NestingTooDeep`) and pinned by a divergence case (D-007, D-009). Through the parity shim the usable depth is 125, because the request wraps the state in two containers; this is a shim artifact, not a behaviour of `parse_state`. The 4301-digit refusal matches Python and is a Rust unit test, not a divergence.
+- Decided by: both lanes.
+
+## D-009: deliberate divergences in the parity harness, AGREED (round 2, joint)
+
+- Question: D-007 pins a divergence outside the parity domain with a defect-register entry and a parity case, but the harness's `defect` field means "Rust reproduces the recorded Python output", so a deliberate divergence (D-006, the D-008 refusals) had no way to pass.
+- Outcome: the defect register has two entry kinds, `reproduce` (the default: Rust must reproduce the recorded Python output) and `divergence`. A divergence case keeps both sides pinned: `check` and `both` compare the Python side against `expected/` (a change in the frozen Python is still caught) and the Rust side against a committed `expected-rust/` directory in the same format; the report prints `DIVERGED <id>` with a count, never a silent PASS. The harness refuses a divergence case without `expected-rust/`, a divergence entry whose description cites no decision id (D-0xx), and a divergence id used by a `reproduce` case or the other way round. Divergence cases are the cases listed for the owner at cutover (D-007).
+- Implementation: the Controller lane (the harness's area owner), in a small follow-up pull request after the parity harness lands.
+- Decided by: both lanes (proposal: Manager lane).
+
+## D-010: the state reader on a corrupt or non-UTF-8 state file, DECIDED (Manager lane, area owner of step 3; accepted by the Controller lane)
+
+- Question: Python's state reader raises `CorruptJsonError` with `f"{path}: {exc}"`, embedding the json decoder's own wording and line/column numbers, and a raw `UnicodeDecodeError` on bytes that are not UTF-8; reproducing every decoder message would mean emulating Python's json decoder.
+- Outcome: a corrupt or non-UTF-8 state file arises only from a hand edit, never through Workflow commands, so it is outside the parity domain (D-007). Rust raises the same exception class with its own message, pinned by the divergence entries `DIV-CORRUPT-STATE` and `DIV-STATE-NOT-UTF8`. Every other reader path is byte-identical: a valid state, an absent file, a directory at the path, an integer over 4300 digits, and an empty or whitespace-only file or a leading byte-order mark (Python's exact "Expecting value: line L column C (char K)" and BOM messages, including the newline translation `read_text()` applies first).
+- Decided by: the Manager lane (area owner); the Controller lane accepted it.

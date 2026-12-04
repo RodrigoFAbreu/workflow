@@ -1,9 +1,16 @@
 //! Shared code of the Rust port of the Workflow tooling.
 
+pub mod clock;
+pub(crate) mod entropy;
 pub mod errors;
+pub mod git;
+pub mod ids;
 pub mod json;
 pub mod pyconst;
+pub mod pyfmt;
+pub mod pytables;
 pub mod state_reader;
+pub mod temp;
 
 /// Generated from `workflow_state.py` by `rust/codegen/gen_workflow_state_tables.py`.
 #[rustfmt::skip]

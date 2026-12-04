@@ -1,0 +1,974 @@
+//! The git seam: how the Workflow runs `git`, reproduced from the frozen
+//! Python (see `docs/GIT_INVOCATION.md` for the inventory with file:line).
+//!
+//! The Python has no isolation layer beyond two things: the hardened reads
+//! add `--no-replace-objects` and `GIT_NO_REPLACE_OBJECTS=1`, and some calls
+//! drop pathspec or diff variables from an otherwise inherited environment.
+//! There is no `GIT_CONFIG_NOSYSTEM`, `LC_ALL`, `core.fsmonitor` or hook
+//! isolation in this layer (callers that want `core.hooksPath` pass it in
+//! the argument list themselves). The seam therefore builds exactly:
+//!
+//! * argv = `git` + the pattern's prefix + the caller's arguments;
+//! * environment = the inherited environment, minus `env_remove`, plus
+//!   `env_set` (Python builds `dict(os.environ)` and edits it; the same
+//!   result);
+//! * stdin inherited when the caller gives no input, a pipe otherwise.
+//!
+//! Text-mode calls assume the UTF-8 locale Python runs in here (PEP 538/540
+//! make the locale encoding UTF-8 for the C/POSIX locale; other locales are
+//! outside the parity domain).
+//!
+//! Scope: the seam only (D-002 step 4a). Trailer parsing, commit checks and
+//! the Workflow-level exceptions built on top (`AmbiguousBaseError`,
+//! `LifecycleStateUnreadableError`, ...) are step 4b.
+
+use std::collections::BTreeMap;
+use std::ffi::OsString;
+use std::io::{Read, Write};
+use std::path::{Path, PathBuf};
+use std::process::{Command, Stdio};
+use std::sync::Mutex;
+use std::time::{Duration, Instant};
+
+use crate::pyfmt::{
+    decode_text_mode, decode_utf8_strict, py_repr_bytes, py_repr_list, py_repr_str, py_strip,
+    Utf8DecodeError,
+};
+
+/// `workflow_fingerprint.CONFLICTING_PATHSPEC_ENV` (workflow_fingerprint.py:720).
+pub const CONFLICTING_PATHSPEC_ENV: [&str; 3] = [
+    "GIT_GLOB_PATHSPECS",
+    "GIT_NOGLOB_PATHSPECS",
+    "GIT_ICASE_PATHSPECS",
+];
+
+/// How Python spelled the working directory: `str` (`_git_probe` passes
+/// `str(cwd)`) or `Path` (everything else). It only matters for the text of
+/// a `FileNotFoundError`-family error on a bad directory (`PosixPath('...')`
+/// vs `'...'`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CwdRepr {
+    Str,
+    Path,
+}
+
+/// The `timeout=` argument, kept as the Python value so `TimeoutExpired`
+/// prints it the way Python does (`30` vs `30.0`). Floats are printed with
+/// Rust's shortest round-trip form, which equals Python's `repr` for
+/// magnitudes in `[1e-4, 1e16)`; call sites use small values.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Timeout {
+    Int(u64),
+    Float(f64),
+}
+
+impl Timeout {
+    fn duration(self) -> Duration {
+        match self {
+            Timeout::Int(n) => Duration::from_secs(n),
+            Timeout::Float(f) => Duration::from_secs_f64(f.max(0.0)),
+        }
+    }
+
+    /// `str(timeout)`.
+    pub fn py_str(self) -> String {
+        match self {
+            Timeout::Int(n) => n.to_string(),
+            Timeout::Float(f) => format!("{f:?}"),
+        }
+    }
+}
+
+/// One git invocation, fully resolved.
+#[derive(Debug, Clone, PartialEq)]
+pub struct GitCommand {
+    /// Arguments after the program name `git`, including any pattern prefix.
+    pub args: Vec<String>,
+    /// `cwd=`; `None` inherits the process working directory.
+    pub cwd: Option<PathBuf>,
+    pub cwd_repr: CwdRepr,
+    /// Variables removed from the inherited environment.
+    pub env_remove: Vec<String>,
+    /// Variables set after the removals.
+    pub env_set: Vec<(String, String)>,
+    /// Bytes for stdin; `None` leaves stdin inherited (Python passes no `input`).
+    pub stdin: Option<Vec<u8>>,
+    /// `timeout=`.
+    pub timeout: Option<Timeout>,
+}
+
+impl GitCommand {
+    /// The full argv, `git` first.
+    pub fn argv(&self) -> Vec<String> {
+        std::iter::once("git".to_string())
+            .chain(self.args.iter().cloned())
+            .collect()
+    }
+
+    /// The environment the child sees, given the inherited one.
+    pub fn resolve_env(&self, base: &BTreeMap<OsString, OsString>) -> BTreeMap<OsString, OsString> {
+        let mut env = base.clone();
+        for k in &self.env_remove {
+            env.remove(&OsString::from(k));
+        }
+        for (k, v) in &self.env_set {
+            env.insert(k.into(), v.into());
+        }
+        env
+    }
+}
+
+/// The environment a call asked for.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum GitEnv {
+    /// `env=None`: inherit everything.
+    Inherit,
+    /// `_hardened_run*`: `GIT_NO_REPLACE_OBJECTS=1` (workflow_state.py:11657, 11668, 13150).
+    NoReplaceObjects,
+    /// `fingerprint.literal_pathspec_env()`: drop the three conflicting pathspec variables.
+    LiteralPathspec,
+    /// `_pinned_git_diff`: drop `GIT_DIFF_OPTS` (workflow_fingerprint.py:3233).
+    NoDiffOpts,
+}
+
+impl GitEnv {
+    fn apply(self, cmd: &mut GitCommand) {
+        match self {
+            GitEnv::Inherit => {}
+            GitEnv::NoReplaceObjects => cmd
+                .env_set
+                .push(("GIT_NO_REPLACE_OBJECTS".into(), "1".into())),
+            GitEnv::LiteralPathspec => cmd
+                .env_remove
+                .extend(CONFLICTING_PATHSPEC_ENV.iter().map(|s| s.to_string())),
+            GitEnv::NoDiffOpts => cmd.env_remove.push("GIT_DIFF_OPTS".into()),
+        }
+    }
+}
+
+/// What a finished git process produced.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct GitOutput {
+    /// Python's `returncode`: the exit status, or `-N` when killed by signal N.
+    pub status: i32,
+    pub stdout: Vec<u8>,
+    pub stderr: Vec<u8>,
+}
+
+impl GitOutput {
+    pub fn ok(stdout: &[u8]) -> Self {
+        GitOutput {
+            status: 0,
+            stdout: stdout.to_vec(),
+            stderr: Vec::new(),
+        }
+    }
+
+    pub fn failed(status: i32, stderr: &[u8]) -> Self {
+        GitOutput {
+            status,
+            stdout: Vec::new(),
+            stderr: stderr.to_vec(),
+        }
+    }
+}
+
+/// The process could not be started: Python's `OSError` family from `Popen`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SpawnError {
+    pub errno: i32,
+    /// The text after `[Errno N] <strerror>: `, already `repr`-formatted.
+    pub filename_repr: String,
+}
+
+impl SpawnError {
+    pub const ENOENT: i32 = 2;
+    pub const EACCES: i32 = 13;
+    pub const ENOTDIR: i32 = 20;
+
+    /// The Python class for the errno (`OSError` maps these to subclasses).
+    pub fn class_name(&self) -> &'static str {
+        match self.errno {
+            Self::ENOENT => "FileNotFoundError",
+            Self::EACCES => "PermissionError",
+            Self::ENOTDIR => "NotADirectoryError",
+            _ => "OSError",
+        }
+    }
+}
+
+impl std::fmt::Display for SpawnError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let text = match self.errno {
+            Self::ENOENT => "No such file or directory",
+            Self::EACCES => "Permission denied",
+            Self::ENOTDIR => "Not a directory",
+            _ => "Unknown error",
+        };
+        write!(f, "[Errno {}] {}: {}", self.errno, text, self.filename_repr)
+    }
+}
+
+/// Why a run produced no output.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum RunFailure {
+    Spawn(SpawnError),
+    /// The timeout elapsed and the child was killed.
+    TimedOut,
+}
+
+/// Runs one git command. The only thing tests replace.
+pub trait GitRunner {
+    fn run(&self, cmd: &GitCommand) -> Result<GitOutput, RunFailure>;
+}
+
+/// Runs the real `git` found on `PATH` (or `program`, for tests that put a
+/// fake `git` elsewhere; Python's PATH lookup is what `Command` does too).
+#[derive(Debug, Default, Clone)]
+pub struct SystemGit {
+    program: Option<PathBuf>,
+}
+
+impl SystemGit {
+    pub fn with_program(program: impl Into<PathBuf>) -> Self {
+        SystemGit {
+            program: Some(program.into()),
+        }
+    }
+}
+
+impl GitRunner for SystemGit {
+    fn run(&self, cmd: &GitCommand) -> Result<GitOutput, RunFailure> {
+        let mut c = Command::new(self.program.as_deref().unwrap_or(Path::new("git")));
+        c.args(&cmd.args);
+        if let Some(cwd) = &cmd.cwd {
+            c.current_dir(cwd);
+        }
+        for k in &cmd.env_remove {
+            c.env_remove(k);
+        }
+        for (k, v) in &cmd.env_set {
+            c.env(k, v);
+        }
+        c.stdout(Stdio::piped()).stderr(Stdio::piped());
+        c.stdin(if cmd.stdin.is_some() {
+            Stdio::piped()
+        } else {
+            Stdio::inherit()
+        });
+        let mut child = c.spawn().map_err(|e| spawn_error(cmd, &e))?;
+        let writer = cmd.stdin.clone().map(|data| {
+            let mut stdin = child.stdin.take().expect("piped stdin");
+            std::thread::spawn(move || {
+                // A child that exits early closes the pipe; Python ignores EPIPE too.
+                let _ = stdin.write_all(&data);
+            })
+        });
+        let drain = |mut pipe: Box<dyn Read + Send>| {
+            std::thread::spawn(move || {
+                let mut buf = Vec::new();
+                let _ = pipe.read_to_end(&mut buf);
+                buf
+            })
+        };
+        let out_t = drain(Box::new(child.stdout.take().expect("piped stdout")));
+        let err_t = drain(Box::new(child.stderr.take().expect("piped stderr")));
+        let deadline = cmd.timeout.map(|t| Instant::now() + t.duration());
+        let status = loop {
+            match child.try_wait() {
+                Ok(Some(s)) => break s,
+                Ok(None) => {}
+                Err(e) => return Err(spawn_error(cmd, &e)),
+            }
+            if deadline.is_some_and(|d| Instant::now() >= d) {
+                // Python kills and waits for the process, not for the pipes;
+                // the reader threads are left to finish on their own.
+                let _ = child.kill();
+                let _ = child.wait();
+                return Err(RunFailure::TimedOut);
+            }
+            std::thread::sleep(Duration::from_millis(2));
+        };
+        if let Some(w) = writer {
+            let _ = w.join();
+        }
+        use std::os::unix::process::ExitStatusExt;
+        let code = match (status.code(), status.signal()) {
+            (Some(code), _) => code,
+            (None, Some(sig)) => -sig,
+            (None, None) => -1,
+        };
+        Ok(GitOutput {
+            status: code,
+            stdout: out_t.join().unwrap_or_default(),
+            stderr: err_t.join().unwrap_or_default(),
+        })
+    }
+}
+
+/// Mirrors `subprocess`: a failing `chdir` (missing, not a directory, no
+/// search permission; `stat("<cwd>/.")` fails exactly when `chdir` would)
+/// reports the directory, a failing `exec` reports `'git'`.
+fn spawn_error(cmd: &GitCommand, e: &std::io::Error) -> RunFailure {
+    if let Some(cwd) = &cmd.cwd {
+        if let Err(dir_err) = std::fs::metadata(cwd.join(".")) {
+            let lossy = py_repr_str(&cwd.to_string_lossy());
+            let repr = match cmd.cwd_repr {
+                CwdRepr::Str => lossy,
+                CwdRepr::Path => format!("PosixPath({lossy})"),
+            };
+            return RunFailure::Spawn(SpawnError {
+                errno: dir_err.raw_os_error().unwrap_or(SpawnError::ENOENT),
+                filename_repr: repr,
+            });
+        }
+    }
+    RunFailure::Spawn(SpawnError {
+        errno: e.raw_os_error().unwrap_or(SpawnError::ENOENT),
+        filename_repr: py_repr_str("git"),
+    })
+}
+
+/// Records every call and answers from a script, for unit tests.
+#[derive(Debug, Default)]
+pub struct FakeGit {
+    calls: Mutex<Vec<GitCommand>>,
+    script: Mutex<std::collections::VecDeque<Result<GitOutput, RunFailure>>>,
+}
+
+impl FakeGit {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// Queue the next answer.
+    pub fn push(&self, answer: Result<GitOutput, RunFailure>) -> &Self {
+        self.script.lock().unwrap().push_back(answer);
+        self
+    }
+
+    /// Every command run so far, in order.
+    pub fn calls(&self) -> Vec<GitCommand> {
+        self.calls.lock().unwrap().clone()
+    }
+}
+
+impl GitRunner for FakeGit {
+    fn run(&self, cmd: &GitCommand) -> Result<GitOutput, RunFailure> {
+        self.calls.lock().unwrap().push(cmd.clone());
+        self.script
+            .lock()
+            .unwrap()
+            .pop_front()
+            .expect("FakeGit: no scripted answer left for this call")
+    }
+}
+
+/// Captured output in the representation Python's exception holds: `str`
+/// (decoded, newlines translated) for `text=True`, `bytes` otherwise.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Captured {
+    Text(String),
+    Bytes(Vec<u8>),
+}
+
+impl Captured {
+    /// `repr`-free rendering of `(value or "").strip()` as an f-string prints
+    /// it: text is stripped; bytes print as their `repr` (`b'...'`) unless
+    /// empty (falsy, so `""`). This is what `_refusal_detail`
+    /// (workflow_protocol.py:433) shows.
+    pub fn strip_for_fstring(&self) -> String {
+        match self {
+            Captured::Text(s) => py_strip(s).to_owned(),
+            Captured::Bytes(b) if b.is_empty() => String::new(),
+            Captured::Bytes(b) => {
+                let ws = |c: &u8| matches!(c, b' ' | b'\t' | b'\n' | b'\r' | 0x0b | 0x0c);
+                let start = b.iter().position(|c| !ws(c)).unwrap_or(b.len());
+                let end = b.iter().rposition(|c| !ws(c)).map_or(start, |i| i + 1);
+                py_repr_bytes(&b[start..end])
+            }
+        }
+    }
+}
+
+/// An error the Python paths raise, with the exception's class and text.
+#[derive(Debug, Clone, PartialEq)]
+pub enum GitError {
+    /// `subprocess.CalledProcessError` (a `check=True` call, or the hardened
+    /// helpers, saw a nonzero status). `cmd` is the list Python stored.
+    CalledProcess {
+        returncode: i32,
+        cmd: Vec<String>,
+        stdout: Captured,
+        stderr: Captured,
+    },
+    /// `subprocess.TimeoutExpired`.
+    Timeout { cmd: Vec<String>, timeout: Timeout },
+    /// `FileNotFoundError` / `NotADirectoryError` / `PermissionError` / `OSError`.
+    Spawn(SpawnError),
+    /// `UnicodeDecodeError` from a `text=True` call.
+    Decode(Utf8DecodeError),
+    /// `RuntimeError` with the message text `_pinned_git_diff` builds.
+    Runtime(String),
+}
+
+impl GitError {
+    /// The Python class name (`type(exc).__name__`).
+    pub fn class_name(&self) -> &'static str {
+        match self {
+            GitError::CalledProcess { .. } => "CalledProcessError",
+            GitError::Timeout { .. } => "TimeoutExpired",
+            GitError::Spawn(e) => e.class_name(),
+            GitError::Decode(_) => "UnicodeDecodeError",
+            GitError::Runtime(_) => "RuntimeError",
+        }
+    }
+}
+
+impl std::fmt::Display for GitError {
+    /// `str(exc)`.
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            GitError::CalledProcess {
+                returncode, cmd, ..
+            } => {
+                let cmd = py_repr_list(cmd);
+                if *returncode < 0 {
+                    let sig = -*returncode;
+                    match crate::pytables::SIGNALS.iter().find(|(n, _)| *n == sig) {
+                        Some((n, name)) => {
+                            write!(f, "Command '{cmd}' died with <Signals.{name}: {n}>.")
+                        }
+                        None => write!(f, "Command '{cmd}' died with unknown signal {sig}."),
+                    }
+                } else {
+                    write!(
+                        f,
+                        "Command '{cmd}' returned non-zero exit status {returncode}."
+                    )
+                }
+            }
+            GitError::Timeout { cmd, timeout } => write!(
+                f,
+                "Command '{}' timed out after {} seconds",
+                py_repr_list(cmd),
+                timeout.py_str()
+            ),
+            GitError::Spawn(e) => e.fmt(f),
+            GitError::Decode(e) => e.fmt(f),
+            GitError::Runtime(m) => f.write_str(m),
+        }
+    }
+}
+
+impl std::error::Error for GitError {}
+
+/// A `subprocess.run(["git", ...], ...)` call, for the call sites outside
+/// the two core modules (`workflow_gate_policy`, `workflow_protocol`,
+/// `workflow_retention`, `workflow_forge`, `workflow_backlog`; see
+/// `docs/GIT_INVOCATION.md`). The seam supports them; the modules are
+/// ported later.
+#[derive(Debug, Clone)]
+pub struct SubprocessCall {
+    /// The whole argv, `git` first.
+    pub argv: Vec<String>,
+    pub cwd: Option<(PathBuf, CwdRepr)>,
+    pub env: GitEnv,
+    pub input: Option<Vec<u8>>,
+    /// `text=True`.
+    pub text: bool,
+    /// `check=True`.
+    pub check: bool,
+    pub timeout: Option<Timeout>,
+}
+
+/// A finished call: Python's `CompletedProcess`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Completed {
+    pub returncode: i32,
+    pub stdout: Captured,
+    pub stderr: Captured,
+}
+
+/// `subprocess.run` over the seam. Order of effects as CPython: spawn,
+/// timeout, then (text mode) decode stdout, decode stderr, then (`check`)
+/// the return-code test. The `OSError` is returned as [`GitError::Spawn`];
+/// callers that convert it (retention, forge) map it themselves.
+pub fn subprocess_run(git: &dyn GitRunner, call: &SubprocessCall) -> Result<Completed, GitError> {
+    assert_eq!(
+        call.argv.first().map(String::as_str),
+        Some("git"),
+        "argv must start with git"
+    );
+    let mut cmd = GitCommand {
+        args: call.argv[1..].to_vec(),
+        cwd: call.cwd.as_ref().map(|(p, _)| p.clone()),
+        cwd_repr: call.cwd.as_ref().map_or(CwdRepr::Path, |(_, r)| *r),
+        env_remove: Vec::new(),
+        env_set: Vec::new(),
+        stdin: call.input.clone(),
+        timeout: call.timeout,
+    };
+    call.env.apply(&mut cmd);
+    execute(git, &cmd, call.text, call.check, call.argv.clone())
+}
+
+fn execute(
+    git: &dyn GitRunner,
+    cmd: &GitCommand,
+    text: bool,
+    check: bool,
+    error_cmd: Vec<String>,
+) -> Result<Completed, GitError> {
+    let out = match git.run(cmd) {
+        Ok(o) => o,
+        Err(RunFailure::Spawn(e)) => return Err(GitError::Spawn(e)),
+        Err(RunFailure::TimedOut) => {
+            return Err(GitError::Timeout {
+                cmd: error_cmd,
+                timeout: cmd.timeout.expect("timed out without a timeout"),
+            })
+        }
+    };
+    // `communicate()` decodes stdout, then stderr, before `check_returncode`.
+    let (stdout, stderr) = if text {
+        let o = decode_text_mode(&out.stdout).map_err(GitError::Decode)?;
+        let e = decode_text_mode(&out.stderr).map_err(GitError::Decode)?;
+        (Captured::Text(o), Captured::Text(e))
+    } else {
+        (Captured::Bytes(out.stdout), Captured::Bytes(out.stderr))
+    };
+    if check && out.status != 0 {
+        return Err(GitError::CalledProcess {
+            returncode: out.status,
+            cmd: error_cmd,
+            stdout,
+            stderr,
+        });
+    }
+    Ok(Completed {
+        returncode: out.status,
+        stdout,
+        stderr,
+    })
+}
+
+fn command(
+    args: Vec<String>,
+    cwd: &Path,
+    cwd_repr: CwdRepr,
+    env: GitEnv,
+    stdin: Option<&[u8]>,
+) -> GitCommand {
+    let mut cmd = GitCommand {
+        args,
+        cwd: Some(cwd.to_path_buf()),
+        cwd_repr,
+        env_remove: Vec::new(),
+        env_set: Vec::new(),
+        stdin: stdin.map(<[u8]>::to_vec),
+        timeout: None,
+    };
+    env.apply(&mut cmd);
+    cmd
+}
+
+fn owned(args: &[&str]) -> Vec<String> {
+    args.iter().map(|s| s.to_string()).collect()
+}
+
+fn into_text(c: Completed) -> String {
+    match c.stdout {
+        Captured::Text(s) => s,
+        Captured::Bytes(_) => unreachable!("text mode"),
+    }
+}
+
+fn into_bytes(c: Completed) -> Vec<u8> {
+    match c.stdout {
+        Captured::Bytes(b) => b,
+        Captured::Text(_) => unreachable!("bytes mode"),
+    }
+}
+
+/// `_git_probe(cwd, args)` (workflow_state.py:7979): `git <args>`, cwd passed
+/// as `str(cwd)`, no `check`, no text decoding, environment inherited.
+pub fn probe(git: &dyn GitRunner, cwd: &Path, args: &[&str]) -> Result<GitOutput, GitError> {
+    let cmd = command(owned(args), cwd, CwdRepr::Str, GitEnv::Inherit, None);
+    run_unchecked_cmd(git, &cmd)
+}
+
+/// `subprocess.run(["git", ...], cwd=..., capture_output=True)` with an
+/// optional environment and no `check`, bytes out: the raw call of
+/// fingerprint.py:796, 832, 845, 978 and state.py:2321, 6382, 6471 and the
+/// like. Text-mode callers use [`subprocess_run`] with `text: true`.
+pub fn run_unchecked(
+    git: &dyn GitRunner,
+    args: &[&str],
+    cwd: &Path,
+    env: GitEnv,
+) -> Result<GitOutput, GitError> {
+    let cmd = command(owned(args), cwd, CwdRepr::Path, env, None);
+    run_unchecked_cmd(git, &cmd)
+}
+
+/// `_hardened_run(args, cwd)` (workflow_state.py:11649): `git
+/// --no-replace-objects <args>` with `GIT_NO_REPLACE_OBJECTS=1`, text mode,
+/// `CalledProcessError(rc, args, ...)` where `args` excludes `git` and the
+/// hardening flag.
+pub fn hardened_run(git: &dyn GitRunner, args: &[&str], cwd: &Path) -> Result<String, GitError> {
+    let mut full = vec!["--no-replace-objects".to_string()];
+    full.extend(owned(args));
+    let cmd = command(full, cwd, CwdRepr::Path, GitEnv::NoReplaceObjects, None);
+    execute(git, &cmd, true, true, owned(args)).map(into_text)
+}
+
+/// `_hardened_run_bytes(args, cwd)` (workflow_state.py:11667): as
+/// [`hardened_run`] without text decoding.
+pub fn hardened_run_bytes(
+    git: &dyn GitRunner,
+    args: &[&str],
+    cwd: &Path,
+) -> Result<Vec<u8>, GitError> {
+    let mut full = vec!["--no-replace-objects".to_string()];
+    full.extend(owned(args));
+    let cmd = command(full, cwd, CwdRepr::Path, GitEnv::NoReplaceObjects, None);
+    execute(git, &cmd, false, true, owned(args)).map(into_bytes)
+}
+
+/// The `_run` helpers (workflow_state.py:1702, workflow_fingerprint.py:730
+/// without input): `argv` is the whole list including `git`, text mode,
+/// `check=True`, `CalledProcessError(rc, argv, ...)`.
+pub fn run_text(
+    git: &dyn GitRunner,
+    argv: &[&str],
+    cwd: &Path,
+    env: GitEnv,
+) -> Result<String, GitError> {
+    let cmd = command(split_git(argv), cwd, CwdRepr::Path, env, None);
+    execute(git, &cmd, true, true, owned(argv)).map(into_text)
+}
+
+/// `_run(argv, cwd, input_bytes=...)` (workflow_fingerprint.py:730-733): with
+/// input, no text mode; the result is a strict `.decode()` of stdout.
+/// `CalledProcessError` carries `argv` and bytes output.
+pub fn run_with_input(
+    git: &dyn GitRunner,
+    argv: &[&str],
+    cwd: &Path,
+    input: &[u8],
+) -> Result<String, GitError> {
+    let cmd = command(
+        split_git(argv),
+        cwd,
+        CwdRepr::Path,
+        GitEnv::Inherit,
+        Some(input),
+    );
+    let bytes = execute(git, &cmd, false, true, owned(argv)).map(into_bytes)?;
+    decode_utf8_strict(&bytes).map_err(GitError::Decode)
+}
+
+/// `_run_bytes` / `subprocess.run(..., check=True, capture_output=True)`
+/// (workflow_state.py:1711, 2611, 2719; fingerprint 733): raw bytes, no text mode.
+pub fn run_bytes(
+    git: &dyn GitRunner,
+    argv: &[&str],
+    cwd: &Path,
+    env: GitEnv,
+    input: Option<&[u8]>,
+) -> Result<Vec<u8>, GitError> {
+    let cmd = command(split_git(argv), cwd, CwdRepr::Path, env, input);
+    execute(git, &cmd, false, true, owned(argv)).map(into_bytes)
+}
+
+fn split_git(argv: &[&str]) -> Vec<String> {
+    assert_eq!(argv.first(), Some(&"git"), "argv must start with git");
+    owned(&argv[1..])
+}
+
+/// `_PINNED_DIFF_OPTIONS` (workflow_fingerprint.py:3205-3207).
+pub const PINNED_DIFF_OPTIONS: [&str; 6] = [
+    "--no-ext-diff",
+    "--no-textconv",
+    "--no-color",
+    "--no-renames",
+    "--binary",
+    "-U3",
+];
+
+/// `_pinned_git_diff(args, cwd, prefixes=...)` (workflow_fingerprint.py:3217):
+/// `git --literal-pathspecs diff <pinned options> --src-prefix=.. --dst-prefix=.. <args>`
+/// with `GIT_DIFF_OPTS` removed, bytes out. Status 1 with output means "the
+/// sides differ" and is not a failure; anything else nonzero is a
+/// `RuntimeError("git diff failed (<rc>): <stderr, replaced, stripped>")`.
+pub fn pinned_git_diff(
+    git: &dyn GitRunner,
+    args: &[&str],
+    cwd: &Path,
+    prefixes: (&str, &str),
+) -> Result<Vec<u8>, GitError> {
+    let mut full = owned(&["--literal-pathspecs", "diff"]);
+    full.extend(owned(&PINNED_DIFF_OPTIONS));
+    full.push(format!("--src-prefix={}", prefixes.0));
+    full.push(format!("--dst-prefix={}", prefixes.1));
+    full.extend(owned(args));
+    let cmd = command(full, cwd, CwdRepr::Path, GitEnv::NoDiffOpts, None);
+    let out = run_unchecked_cmd(git, &cmd)?;
+    if (out.status != 0 && out.status != 1) || (out.status == 1 && out.stdout.is_empty()) {
+        let err = String::from_utf8_lossy(&out.stderr);
+        return Err(GitError::Runtime(format!(
+            "git diff failed ({}): {}",
+            out.status,
+            py_strip(&err)
+        )));
+    }
+    Ok(out.stdout)
+}
+
+fn run_unchecked_cmd(git: &dyn GitRunner, cmd: &GitCommand) -> Result<GitOutput, GitError> {
+    let done = execute(git, cmd, false, false, Vec::new())?;
+    let (Captured::Bytes(stdout), Captured::Bytes(stderr)) = (done.stdout, done.stderr) else {
+        unreachable!("bytes mode")
+    };
+    Ok(GitOutput {
+        status: done.returncode,
+        stdout,
+        stderr,
+    })
+}
+
+/// The inherited environment, losslessly (names and values are bytes on Linux).
+pub fn current_env() -> BTreeMap<OsString, OsString> {
+    std::env::vars_os().collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn cwd() -> PathBuf {
+        PathBuf::from("/repo")
+    }
+
+    #[test]
+    fn probe_builds_plain_git_argv_with_str_cwd() {
+        let g = FakeGit::new();
+        g.push(Ok(GitOutput::failed(1, b"")));
+        let out = probe(
+            &g,
+            &cwd(),
+            &["rev-parse", "--verify", "-q", "HEAD^{commit}"],
+        )
+        .unwrap();
+        assert_eq!(out.status, 1);
+        let c = &g.calls()[0];
+        assert_eq!(
+            c.argv(),
+            ["git", "rev-parse", "--verify", "-q", "HEAD^{commit}"]
+        );
+        assert_eq!(c.cwd_repr, CwdRepr::Str);
+        assert!(
+            c.env_remove.is_empty()
+                && c.env_set.is_empty()
+                && c.stdin.is_none()
+                && c.timeout.is_none()
+        );
+    }
+
+    #[test]
+    fn hardened_adds_flag_and_env_and_reports_short_cmd() {
+        let g = FakeGit::new();
+        g.push(Ok(GitOutput::failed(128, b"fatal\n")));
+        let e = hardened_run(&g, &["cat-file", "blob", "abc"], &cwd()).unwrap_err();
+        assert_eq!(e.class_name(), "CalledProcessError");
+        assert_eq!(
+            e.to_string(),
+            "Command '['cat-file', 'blob', 'abc']' returned non-zero exit status 128."
+        );
+        let c = &g.calls()[0];
+        assert_eq!(
+            c.argv(),
+            ["git", "--no-replace-objects", "cat-file", "blob", "abc"]
+        );
+        assert_eq!(
+            c.env_set,
+            [("GIT_NO_REPLACE_OBJECTS".to_string(), "1".to_string())]
+        );
+        assert!(c.env_remove.is_empty());
+    }
+
+    #[test]
+    fn hardened_text_mode_decodes_and_translates() {
+        let g = FakeGit::new();
+        g.push(Ok(GitOutput::ok(b"a\r\nb")));
+        assert_eq!(hardened_run(&g, &["show", "x"], &cwd()).unwrap(), "a\nb");
+        g.push(Ok(GitOutput::ok(b"\xff")));
+        let e = hardened_run(&g, &["show", "x"], &cwd()).unwrap_err();
+        assert_eq!(e.class_name(), "UnicodeDecodeError");
+        g.push(Ok(GitOutput::ok(b"\xff")));
+        assert_eq!(
+            hardened_run_bytes(&g, &["show", "x"], &cwd()).unwrap(),
+            b"\xff"
+        );
+    }
+
+    #[test]
+    fn literal_pathspec_env_removes_three_variables() {
+        let g = FakeGit::new();
+        g.push(Ok(GitOutput::ok(b"")));
+        run_text(
+            &g,
+            &["git", "--literal-pathspecs", "ls-tree", "c", "--", "p"],
+            &cwd(),
+            GitEnv::LiteralPathspec,
+        )
+        .unwrap();
+        let c = &g.calls()[0];
+        assert_eq!(c.env_remove, CONFLICTING_PATHSPEC_ENV);
+        let mut base = BTreeMap::new();
+        for k in CONFLICTING_PATHSPEC_ENV
+            .iter()
+            .chain(&["GIT_DIFF_OPTS", "PATH"])
+        {
+            base.insert(OsString::from(k), OsString::from("1"));
+        }
+        let resolved = c.resolve_env(&base);
+        assert_eq!(
+            resolved.keys().collect::<Vec<_>>(),
+            ["GIT_DIFF_OPTS", "PATH"]
+        );
+    }
+
+    #[test]
+    fn input_is_passed_and_stdout_decoded_strictly() {
+        let g = FakeGit::new();
+        g.push(Ok(GitOutput::ok(b"deadbeef\n")));
+        let s = run_with_input(
+            &g,
+            &["git", "hash-object", "--stdin", "-t", "blob"],
+            &cwd(),
+            b"data",
+        )
+        .unwrap();
+        assert_eq!(s, "deadbeef\n");
+        assert_eq!(g.calls()[0].stdin.as_deref(), Some(&b"data"[..]));
+    }
+
+    #[test]
+    fn signal_death_text() {
+        let e = GitError::CalledProcess {
+            returncode: -9,
+            cmd: vec!["x".into()],
+            stdout: Captured::Bytes(vec![]),
+            stderr: Captured::Bytes(vec![]),
+        };
+        assert_eq!(
+            e.to_string(),
+            "Command '['x']' died with <Signals.SIGKILL: 9>."
+        );
+        let e = GitError::CalledProcess {
+            returncode: -60,
+            cmd: vec![],
+            stdout: Captured::Bytes(vec![]),
+            stderr: Captured::Bytes(vec![]),
+        };
+        assert_eq!(e.to_string(), "Command '[]' died with unknown signal 60.");
+        let e = GitError::CalledProcess {
+            returncode: -34,
+            cmd: vec![],
+            stdout: Captured::Bytes(vec![]),
+            stderr: Captured::Bytes(vec![]),
+        };
+        assert_eq!(
+            e.to_string(),
+            "Command '[]' died with <Signals.SIGRTMIN: 34>."
+        );
+    }
+
+    #[test]
+    fn spawn_errors_name_cwd_or_git() {
+        let missing = Path::new("/definitely/not/here");
+        let e = probe(&SystemGit::default(), missing, &["status"]).unwrap_err();
+        assert_eq!(
+            e.to_string(),
+            "[Errno 2] No such file or directory: '/definitely/not/here'"
+        );
+        let e = hardened_run(&SystemGit::default(), &["status"], missing).unwrap_err();
+        assert_eq!(
+            e.to_string(),
+            "[Errno 2] No such file or directory: PosixPath('/definitely/not/here')"
+        );
+        assert_eq!(e.class_name(), "FileNotFoundError");
+    }
+
+    #[test]
+    #[should_panic(expected = "no scripted answer")]
+    fn fake_panics_when_script_is_empty() {
+        let _ = probe(&FakeGit::new(), &cwd(), &["status"]);
+    }
+
+    #[test]
+    fn stderr_accessor_renders_text_and_bytes_the_python_way() {
+        assert_eq!(
+            Captured::Text("  boom\n".into()).strip_for_fstring(),
+            "boom"
+        );
+        assert_eq!(
+            Captured::Bytes(b" boom\n".to_vec()).strip_for_fstring(),
+            "b'boom'"
+        );
+        assert_eq!(Captured::Bytes(vec![]).strip_for_fstring(), "");
+        assert_eq!(Captured::Text(String::new()).strip_for_fstring(), "");
+    }
+
+    #[test]
+    fn called_process_keeps_output_per_mode() {
+        let g = FakeGit::new();
+        g.push(Ok(GitOutput {
+            status: 2,
+            stdout: b"a\r\n".to_vec(),
+            stderr: b"e\r\n".to_vec(),
+        }));
+        let e = hardened_run(&g, &["x"], &cwd()).unwrap_err();
+        let GitError::CalledProcess { stdout, stderr, .. } = e else {
+            panic!()
+        };
+        assert_eq!(stdout, Captured::Text("a\n".into()));
+        assert_eq!(stderr, Captured::Text("e\n".into()));
+        g.push(Ok(GitOutput {
+            status: 2,
+            stdout: b"a\r\n".to_vec(),
+            stderr: b"e".to_vec(),
+        }));
+        let e = hardened_run_bytes(&g, &["x"], &cwd()).unwrap_err();
+        let GitError::CalledProcess { stdout, .. } = e else {
+            panic!()
+        };
+        assert_eq!(stdout, Captured::Bytes(b"a\r\n".to_vec()));
+    }
+
+    #[test]
+    fn subprocess_run_supports_optional_cwd_and_timeout_text() {
+        let g = FakeGit::new();
+        g.push(Err(RunFailure::TimedOut));
+        let call = SubprocessCall {
+            argv: vec!["git".into(), "rev-parse".into(), "--show-toplevel".into()],
+            cwd: None,
+            env: GitEnv::Inherit,
+            input: None,
+            text: true,
+            check: false,
+            timeout: Some(Timeout::Int(30)),
+        };
+        let e = subprocess_run(&g, &call).unwrap_err();
+        assert_eq!(e.class_name(), "TimeoutExpired");
+        assert_eq!(
+            e.to_string(),
+            "Command '['git', 'rev-parse', '--show-toplevel']' timed out after 30 seconds"
+        );
+        assert!(g.calls()[0].cwd.is_none());
+        assert_eq!(Timeout::Float(0.5).py_str(), "0.5");
+        assert_eq!(Timeout::Float(30.0).py_str(), "30.0");
+    }
+}
