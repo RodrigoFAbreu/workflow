@@ -1,0 +1,182 @@
+# Parity harness
+
+A temporary tool for the Python-to-Rust port (decisions D-001/D-002 in
+`docs/rust-port/DECISIONS.md`). It runs the Python Workflow and the Rust port
+on the same case, in a hermetic environment, and compares the results byte for
+byte. It is deleted at cutover. Python 3.11+ standard library only; it calls
+both implementations as subprocesses.
+
+## Commands
+
+```
+python3 rust/parity/parity.py list
+python3 rust/parity/parity.py record <case|dir>   # run Python, write expected/
+python3 rust/parity/parity.py record-rust <case>  # divergence cases only: run Rust, write expected-rust/
+python3 rust/parity/parity.py check  <case|dir>   # run Rust, diff against expected/
+python3 rust/parity/parity.py both   <case|dir>   # run both, diff against each other
+python3 -m unittest discover -s rust/parity -p 'test_*.py'   # the harness self-tests
+```
+
+`<case|dir>` is a case directory, a bare id under `cases/`, or a directory
+holding cases (searched recursively). Statuses: `PASS`, `FAIL`, `SKIP`
+(`rust-missing`: no Rust command configured or the binary does not exist; never
+a PASS), `ERROR` (a harness or case problem), `RECORDED`. The exit code is
+nonzero on any FAIL or ERROR (2 for a bad target or case file). `record` runs
+Python twice and refuses to write `expected/` if the two runs differ, so a
+nondeterministic case is caught at record time.
+
+A mismatch report shows, for each of stdout, stderr, exit code and files, the
+first differing byte (offset, lengths, surrounding bytes) and a unified diff
+when both sides are UTF-8 text.
+
+## Case format
+
+```
+cases/<id>/
+  case.json
+  input/            optional file tree, copied into the run's cwd when cwd_tree is true
+  expected/         written by `record`: stdout, stderr, exit_code, files.json, files/
+  expected-rust/    divergence cases only, written by `record-rust`, same format
+```
+
+`case.json` fields:
+
+| field | meaning |
+|---|---|
+| `id` | must equal the directory name |
+| `kind` | `cli` or `function` |
+| `argv` | cli only: `{"python": [...], "rust": [...] or null}` |
+| `stdin` | cli only, optional: text fed to stdin |
+| `function` | function only: `{"python": "module.func", "rust_op": "op.name", "rust_shim": [argv] or null}` |
+| `args`, `kwargs` | function only: JSON positional list and keyword object |
+| `cwd_tree` | true: copy `input/` into the temp cwd |
+| `env` | extra variables; names must start with `WF_`, `WORKFLOW_` or `PARITY_` |
+| `defect` | optional defect-register id (see below) |
+| `normalize` | optional list of `{"name", "where"}` normalizer uses (see Normalizers); empty by default, parity is byte for byte |
+| `runtime_exception_note` | text; required with `py-runtime-exception` unless `defect` is set |
+| `timeout` | seconds, default 120 |
+
+Placeholders in argv: `{PYTHON}` (the running interpreter), `{WF}` (this
+repository, the Python Workflow tree), `{PARITY}` (this directory),
+`{RUST_TARGET}` (`$PARITY_RUST_TARGET`, default `rust/target/debug`).
+
+`expected/files.json` is the snapshot of the cwd tree after the run:
+`entries` (path to `{type: file|dir|symlink, sha256, exec, target}`) and
+`deleted` (input paths that no longer exist). File bodies are in
+`expected/files/`. `.git` is not snapshotted.
+
+## Hermetic runs
+
+Every run, on either side, gets a fresh temp dir holding an empty `home/` and
+the `cwd/`, and an environment built from scratch (nothing is inherited except
+`PATH`): `HOME`, `LANG`/`LC_ALL=C.UTF-8`, `TZ=UTC`, `PYTHONHASHSEED=0`,
+`PYTHONDONTWRITEBYTECODE=1`, `GIT_CONFIG_NOSYSTEM=1`, `GIT_CONFIG_GLOBAL` (an
+empty file), fixed `GIT_AUTHOR_*`/`GIT_COMMITTER_*` name, email and date,
+`GIT_TERMINAL_PROMPT=0` and `GIT_CEILING_DIRECTORIES` (so git never finds an
+outer repository). No `GIT_*` variable is inherited. Runs have a timeout.
+Anything that still prints a temp path, a clock value or a pid needs a declared normalizer (below).
+
+## Normalizers (D-005)
+
+A closed set of named normalizers; each use in `case.json` is
+`{"name": ..., "where": ...}`:
+
+| name | pattern |
+|---|---|
+| `utc-now` | ISO-8601 UTC stamp, `2026-12-04T10:20:30Z` (optional fraction) |
+| `uuid-hex` | 32 lowercase hex digits |
+| `pid` | a decimal process id |
+| `tmp-paths` | the run's temp root, replaced by `<ROOT>` |
+| `abs-repo-root` | the absolute repository root, replaced by `<REPO>` |
+| `py-runtime-exception` | see below |
+
+`where` is `stdout:$.json.path`, `file:PATH:$.json.path` (path segments are keys,
+list indexes or `*`), or a line regex: `stdout:re:REGEX`, `stderr:re:REGEX`,
+`file:PATH:re:REGEX` (the regex selects lines; the normalizer's pattern is
+replaced inside them). A value is replaced only at a declared location and only
+when it matches the pattern; the same value anywhere else stays raw and a
+difference there FAILs.
+
+- Expected outputs are stored raw, exactly as Python produced them
+  (`expected/meta.json` keeps the temp root and repo root of the recording run).
+  Normalization is applied to both sides only inside the compare, and the
+  report counts uses per normalizer, per case and in total.
+- A declared location that matches nothing is a FAIL (`stale normalizer`), and
+  an ERROR at record time, so declarations cannot rot.
+- `record` runs Python twice and refuses when the runs differ outside the
+  declared locations.
+- `py-runtime-exception` (declared with `where: "stderr"`) is allowed only when
+  stdout and the exit code are byte-identical, and the case must carry a
+  `defect` id or a `runtime_exception_note`. stderr then compares by exception
+  category: for a Python traceback the last line, otherwise the first line, up
+  to the first `:`, with any module prefix dropped (`ValueError`, `KeyError`);
+  the rest is ignored.
+
+## Function cases
+
+The Python side is `adapters/py_call.py DOTTED.FUNCTION`, with
+the repository `scripts/` directory on `sys.path`, reading `{"args": [...], "kwargs": {...}}` on
+stdin. The Rust side is a shim binary per crate (suggested name
+`<crate>-parity-shim`, found through `rust_shim`) reading
+`{"op": "<rust_op>", "args": [...], "kwargs": {...}}` on stdin. Both write one
+framed result to stdout, exit 0 for every frame; the first line names the frame:
+
+```
+#bytes\n<raw bytes>              bytes result
+#str\n<utf-8 text>               str result, no newline added
+#json\n<compact JSON>            anything else: sorted keys, separators (",", ":"),
+                                 ensure_ascii=false, UTF-8, no trailing newline
+#exception\n<Class>: <message>   failure; Class is the Python exception class
+                                 name, message its str()
+```
+
+The exception frame is compared as bytes, so a Rust shim must reproduce the
+Python class name and message text (or the case carries a `defect`). An unknown
+op should exit 2 with a message on stderr and no frame.
+
+## Defect register
+
+`defects.toml` lists deliberate non-identities between Python and Rust. Each
+entry has `id`, `description`, `link`, `cases` (ids using it), optional
+`example = true` (documentation only; no case may use it) and a `kind`:
+
+- `reproduce` (the default): Python behaviour that is knowingly wrong and that
+  Rust must reproduce until fixed after cutover. A case naming it passes only
+  when Rust reproduces the recorded Python output; the report names the id.
+- `divergence` (D-009): a deliberate difference. Its description must cite a
+  decision id matching `D-0\d\d`, or the harness refuses to load the register.
+
+A case names an entry with `defect`; the entry must list the case in `cases`.
+
+### Divergence cases
+
+A case naming a divergence id keeps `expected/` (the recorded Python output)
+and commits `expected-rust/` (same format) which the Rust side must match byte
+for byte; declared normalizers apply to both. `check` and `both` compare the
+live Python side with `expected/` (so a change in the frozen Python is still
+caught) and the live Rust side with `expected-rust/`. A match is reported as
+`DIVERGED <id>` (never PASS) and counted in a total line. A Rust side that is
+missing is still SKIP (`rust-missing`).
+
+Record `expected-rust/` with `parity.py record-rust <case>`: it runs Rust twice
+(refusing nondeterminism and stale declarations like `record`), prints the diff
+against the Python side, and refuses to write when the two are identical.
+
+The harness refuses: `expected-rust/` in a case that does not name a divergence
+id (plain or reproduce); an unknown, example or unlisted id; `record-rust` on a
+non-divergence case. A divergence case without `expected-rust/` is accepted
+only while the Rust side is missing (SKIP); once a Rust binary exists it is an
+ERROR. A divergence id with no `expected-rust/` cannot be told apart from a
+reproduce case in the other direction, so "divergence id in a reproduce case"
+shows up as exactly that ERROR.
+
+Registered divergences: `DIV-LONE-SURROGATE`, `DIV-FLOAT`, `DIV-NESTING`.
+
+## Plugging in a Rust crate
+
+1. Build the binaries into `rust/target/debug` (or set `PARITY_RUST_TARGET`).
+2. For cli cases, put the Rust command in `argv.rust`
+   (e.g. `["{RUST_TARGET}/workflow", "backlog", "--help"]`).
+3. For function cases, implement the shim contract above and point
+   `rust_shim` at it; add one `rust_op` per ported function.
+4. `check cases` turns SKIP into PASS or FAIL; `both` compares live runs.

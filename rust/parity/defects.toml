@@ -1,0 +1,40 @@
+# Defect register: Python behaviour that is knowingly wrong but that Rust must
+# reproduce until the defect is fixed on its own, after cutover (D-001/D-002).
+#
+# A case names a register id in its case.json `defect` field. Such a case
+# passes only when Rust reproduces the recorded Python output byte for byte;
+# the report names the id. `example = true` entries are documentation: no real
+# case may use them (the harness refuses).
+
+[[defect]]
+id = "DEF-EXAMPLE"
+example = true
+description = "Illustrative entry: a Python function mis-sorts keys containing a hyphen; Rust copies the mis-sort."
+link = "https://github.com/RodrigoFAbreu/workflow/issues/0"
+cases = []
+
+# kind = "reproduce" (the default): Rust must reproduce the recorded Python
+# output. kind = "divergence": a deliberate difference; the case keeps
+# expected/ (Python) and commits expected-rust/ (what Rust must produce). A
+# divergence description must cite a decision id (D-0nn).
+
+[[defect]]
+id = "DIV-LONE-SURROGATE"
+kind = "divergence"
+description = "A lone-surrogate escape is refused at read by the Rust state reader; Python accepts it on read and fails only on write (D-006, D-007)."
+link = ""
+cases = ["state-serialize-lone-surrogate"]
+
+[[defect]]
+id = "DIV-FLOAT"
+kind = "divergence"
+description = "A JSON number with '.', 'e' or 'E' (and NaN/Infinity) is refused as a float by Rust; Python reads floats (D-007, D-008)."
+link = ""
+cases = ["state-serialize-float-refused"]
+
+[[defect]]
+id = "DIV-NESTING"
+kind = "divergence"
+description = "State nested deeper than 127 levels is refused by name (NestingTooDeep) by Rust; Python reads it (D-007, D-008)."
+link = ""
+cases = ["state-serialize-nesting-129"]

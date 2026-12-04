@@ -1,0 +1,21 @@
+{
+  "id": "state-serialize-minimal",
+  "kind": "function",
+  "description": "plain ASCII, empty container",
+  "function": {
+    "python": "workflow_state._serialize_state",
+    "rust_op": "state.serialize",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "work_items": {}
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

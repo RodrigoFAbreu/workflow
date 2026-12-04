@@ -1,0 +1,13 @@
+usage: workflow_backlog.py [-h] [--repo-root REPO_ROOT]
+                           {status,next,check,preflight-accept,accept,generate} ...
+
+The structured backlog file (workflow-2.17.0).
+
+positional arguments:
+  {status,next,check,preflight-accept,accept,generate}
+
+options:
+  -h, --help            show this help message and exit
+  --repo-root REPO_ROOT
+                        the repository root (default: the working directory's
+                        git top level, else the working directory)
