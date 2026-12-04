@@ -1,0 +1,17 @@
+{
+  "id": "fp-optional-findings-not-in-section",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "workflow_fingerprint.parse_optional_findings",
+    "rust_op": "fingerprint.parse_optional_findings",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "## Blocking findings\n- x\n## Optional findings\n- y\n## Other\n- z\n"
+  ],
+  "env": {},
+  "normalize": []
+}

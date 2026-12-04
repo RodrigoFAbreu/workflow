@@ -1,0 +1,22 @@
+{
+  "id": "fp-classify-empty-prefix",
+  "kind": "function",
+  "description": "an empty prefix matches every path",
+  "function": {
+    "python": "workflow_fingerprint.classify_path",
+    "rust_op": "fingerprint.classify_path",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "anything",
+    [],
+    {},
+    {
+      "": "r"
+    }
+  ],
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,26 @@
+{
+  "id": "fp-render-section-empty-id",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fp_render_section",
+    "rust_op": "fingerprint._render_section",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "ROLE",
+    {
+      "previous_id": "",
+      "previous_revision": 2,
+      "extra_lines": [
+        "x: y"
+      ],
+      "findings": "F",
+      "diff": "+a\n-b"
+    }
+  ],
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "fp-manifest-impl-full",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "workflow_fingerprint.render_manifest_md_implementation_stage",
+    "rust_op": "fingerprint.render_manifest_md_implementation_stage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "env": {},
+  "normalize": [],
+  "kwargs": {
+    "review_content_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "protected_paths": {
+      "s/b.py": "src",
+      "s/a.py": "src2"
+    },
+    "protected_prefixes": {
+      "t/": "tests"
+    },
+    "excluded_paths": {
+      "e": "docs"
+    },
+    "excluded_prefixes": {
+      "x/": "y"
+    },
+    "bundle_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "work_item_id": "w",
+    "work_item_type": "product",
+    "base_commit": "0123456789abcdef0123456789abcdef01234567",
+    "reviewed_implementation_head": "0123456789abcdef0123456789abcdef01234567",
+    "implementation_revision": 2,
+    "worktree_root": "/w",
+    "generation_head": "0123456789abcdef0123456789abcdef01234567"
+  }
+}

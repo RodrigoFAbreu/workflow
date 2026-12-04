@@ -1,0 +1,26 @@
+{
+  "id": "fp-classify-protected",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "workflow_fingerprint.classify_path",
+    "rust_op": "fingerprint.classify_path",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "p/a.md",
+    [
+      "p/a.md"
+    ],
+    {
+      "p/a.md": "r"
+    },
+    {
+      "p/": "r"
+    }
+  ],
+  "env": {},
+  "normalize": []
+}

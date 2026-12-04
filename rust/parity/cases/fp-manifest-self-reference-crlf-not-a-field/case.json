@@ -1,0 +1,17 @@
+{
+  "id": "fp-manifest-self-reference-crlf-not-a-field",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fp_strip_manifest_self_reference",
+    "rust_op": "fingerprint._strip_manifest_self_reference",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bundle_id: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\r\nx"
+  ],
+  "env": {},
+  "normalize": []
+}

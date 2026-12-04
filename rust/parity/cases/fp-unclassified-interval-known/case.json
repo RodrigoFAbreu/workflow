@@ -1,0 +1,22 @@
+{
+  "id": "fp-unclassified-interval-known",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "workflow_fingerprint.unclassified_path_message",
+    "rust_op": "fingerprint.unclassified_path_message",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "a/b.md",
+    "wi-1"
+  ],
+  "env": {},
+  "normalize": [],
+  "kwargs": {
+    "stage": "implementation",
+    "interval": true
+  }
+}

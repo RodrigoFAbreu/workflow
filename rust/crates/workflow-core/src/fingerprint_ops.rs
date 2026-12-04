@@ -1,0 +1,532 @@
+//! The parity-harness operations of the `workflow_fingerprint` pure layer
+//! (`fingerprint.<function>` ops of `workflow-core-parity-shim`, step 2a). Each op
+//! takes the JSON `args`/`kwargs` of a function case, calls the ported function and
+//! answers a harness frame: `#json`, `#str`, `#bytes` or `#exception`.
+//!
+//! Bytes arguments and results travel as Latin-1 strings (one character per byte),
+//! as the Python wrappers in `rust/parity/adapters/parity_wrappers.py` encode them.
+
+use serde_json::{json, Map, Value};
+
+use crate::errors::WorkflowError;
+use crate::feedback::{self, OptionalFinding};
+use crate::fingerprint::{self as fp, BundleFile, ChangesSection, ManifestFields};
+use crate::json::compact_sorted_bytes;
+
+/// One harness frame: `#<tag>\n<payload>`.
+pub struct Frame {
+    pub tag: &'static str,
+    pub payload: Vec<u8>,
+}
+
+fn json_frame(v: &Value) -> Frame {
+    Frame {
+        tag: "json",
+        payload: compact_sorted_bytes(v).expect("a frame value holds no float"),
+    }
+}
+
+fn str_frame(s: impl Into<String>) -> Frame {
+    Frame {
+        tag: "str",
+        payload: s.into().into_bytes(),
+    }
+}
+
+fn opt_str_frame(s: Option<String>) -> Frame {
+    s.map_or_else(|| json_frame(&Value::Null), str_frame)
+}
+
+fn bytes_frame(b: Vec<u8>) -> Frame {
+    Frame {
+        tag: "bytes",
+        payload: b,
+    }
+}
+
+/// Anything that went wrong before a Workflow answer: a malformed request.
+pub type BadArgs = String;
+
+struct Call<'a> {
+    args: &'a [Value],
+    kwargs: &'a Map<String, Value>,
+}
+
+impl<'a> Call<'a> {
+    fn get(&self, index: Option<usize>, name: &str) -> Option<&'a Value> {
+        self.kwargs
+            .get(name)
+            .or_else(|| index.and_then(|i| self.args.get(i)))
+    }
+
+    fn value(&self, index: Option<usize>, name: &str) -> Result<&'a Value, BadArgs> {
+        self.get(index, name)
+            .ok_or_else(|| format!("missing argument {name}"))
+    }
+
+    fn string(&self, index: Option<usize>, name: &str) -> Result<&'a str, BadArgs> {
+        self.value(index, name)?
+            .as_str()
+            .ok_or_else(|| format!("argument {name} must be a string"))
+    }
+
+    fn opt_string(&self, index: Option<usize>, name: &str) -> Result<Option<&'a str>, BadArgs> {
+        match self.get(index, name) {
+            None | Some(Value::Null) => Ok(None),
+            Some(Value::String(s)) => Ok(Some(s)),
+            Some(_) => Err(format!("argument {name} must be a string or null")),
+        }
+    }
+
+    fn flag(&self, index: Option<usize>, name: &str) -> Result<bool, BadArgs> {
+        match self.get(index, name) {
+            None => Ok(false),
+            Some(Value::Bool(b)) => Ok(*b),
+            Some(_) => Err(format!("argument {name} must be a boolean")),
+        }
+    }
+
+    fn keys(&self, index: Option<usize>, name: &str) -> Result<Vec<&'a str>, BadArgs> {
+        match self.value(index, name)? {
+            Value::Object(o) => Ok(o.keys().map(String::as_str).collect()),
+            Value::Array(a) => a
+                .iter()
+                .map(|v| {
+                    v.as_str()
+                        .ok_or_else(|| format!("{name} holds a non-string"))
+                })
+                .collect(),
+            _ => Err(format!("argument {name} must be a list or an object")),
+        }
+    }
+
+    fn pairs(&self, name: &str) -> Result<Vec<(String, String)>, BadArgs> {
+        match self.value(None, name)? {
+            Value::Object(o) => o
+                .iter()
+                .map(|(k, v)| {
+                    v.as_str()
+                        .map(|v| (k.clone(), v.to_string()))
+                        .ok_or_else(|| format!("{name} holds a non-string value"))
+                })
+                .collect(),
+            _ => Err(format!("argument {name} must be an object")),
+        }
+    }
+
+    fn bytes(&self, index: Option<usize>, name: &str) -> Result<Vec<u8>, BadArgs> {
+        latin1(self.string(index, name)?)
+    }
+}
+
+fn latin1(s: &str) -> Result<Vec<u8>, BadArgs> {
+    s.chars()
+        .map(|c| {
+            u8::try_from(c as u32)
+                .map_err(|_| "a bytes argument holds a character above U+00FF".to_string())
+        })
+        .collect()
+}
+
+fn from_latin1(b: &[u8]) -> String {
+    b.iter().map(|&x| x as char).collect()
+}
+
+fn outcome<T>(r: Result<T, WorkflowError>, ok: impl FnOnce(T) -> Frame) -> Frame {
+    match r {
+        Ok(v) => ok(v),
+        Err(e) => Frame {
+            tag: "exception",
+            payload: e.frame_text().into_bytes(),
+        },
+    }
+}
+
+fn null_frame(r: Result<(), WorkflowError>) -> Frame {
+    outcome(r, |()| json_frame(&Value::Null))
+}
+
+fn optional_finding_value(f: &OptionalFinding) -> Value {
+    json!([f.key, f.digest, f.label, f.text])
+}
+
+fn manifest_fields(call: &Call) -> Result<ManifestFields, BadArgs> {
+    let text = |name: &str| -> Result<Option<String>, BadArgs> {
+        Ok(call
+            .get(None, name)
+            .filter(|v| !v.is_null())
+            .map(crate::pytext::py_str_value))
+    };
+    Ok(ManifestFields {
+        bundle_id: text("bundle_id")?,
+        work_item_id: text("work_item_id")?,
+        work_item_type: text("work_item_type")?,
+        plan_revision: text("plan_revision")?,
+        base_commit: text("base_commit")?,
+        reviewed_implementation_head: text("reviewed_implementation_head")?,
+        implementation_revision: text("implementation_revision")?,
+        worktree_root: text("worktree_root")?,
+        generation_head: text("generation_head")?,
+    })
+}
+
+fn changes_section(v: &Value) -> Result<ChangesSection, BadArgs> {
+    if let Some(reason) = v.as_str() {
+        return Ok(ChangesSection::Unavailable(reason.to_string()));
+    }
+    let field = |k: &str| v.get(k).ok_or_else(|| format!("section lacks {k}"));
+    let opt = |k: &str| field(k).map(|f| (!f.is_null()).then(|| crate::pytext::py_str_value(f)));
+    Ok(ChangesSection::Basis {
+        previous_id: opt("previous_id")?,
+        previous_revision: opt("previous_revision")?,
+        extra_lines: field("extra_lines")?
+            .as_array()
+            .ok_or("extra_lines must be a list")?
+            .iter()
+            .map(|l| {
+                l.as_str()
+                    .map(str::to_string)
+                    .ok_or("extra_lines holds a non-string")
+            })
+            .collect::<Result<_, _>>()?,
+        findings: field("findings")?
+            .as_str()
+            .ok_or("findings must be a string")?
+            .to_string(),
+        diff: latin1(field("diff")?.as_str().ok_or("diff must be a string")?)?,
+    })
+}
+
+fn pairs_of(call: &Call, name: &str) -> Result<Vec<(String, String)>, BadArgs> {
+    call.pairs(name)
+}
+
+/// Run the op `fingerprint.<name>`; `Ok(None)` when the name is not one of this layer's ops.
+pub fn call(
+    op: &str,
+    args: &[Value],
+    kwargs: &Map<String, Value>,
+) -> Result<Option<Frame>, BadArgs> {
+    let Some(name) = op.strip_prefix("fingerprint.") else {
+        return Ok(None);
+    };
+    let c = Call { args, kwargs };
+    let (a0, a1, a2) = (Some(0), Some(1), Some(2));
+    let frame = match name {
+        "unclassified_path_message" => str_frame(fp::unclassified_path_message(
+            c.string(a0, "path")?,
+            c.opt_string(a1, "work_item_id")?,
+            c.opt_string(Some(2), "stage")?.unwrap_or("plan"),
+            c.flag(Some(3), "interval")?,
+            c.opt_string(Some(4), "declaration")?,
+        )),
+        // wrapper: `naming_work_item(work_item_id, declaration, raised)`; answers the resulting exception
+        "naming_work_item" => {
+            let raised = c.value(a2, "raised")?;
+            let text = |k: &str| raised.get(k).and_then(Value::as_str).map(str::to_string);
+            let exc = match text("class").as_deref() {
+                Some("UnclassifiedPathError") => WorkflowError::unclassified_path(
+                    text("message").unwrap_or_default(),
+                    text("path"),
+                    text("stage"),
+                ),
+                Some(other) => WorkflowError::new(other, text("message").unwrap_or_default()),
+                None => return Err("raised lacks class".into()),
+            };
+            let out = fp::naming_work_item(
+                exc,
+                c.string(a0, "work_item_id")?,
+                c.opt_string(a1, "declaration")?,
+            );
+            let attr = |n: &str| match out.attr(n) {
+                Some(crate::errors::Attr::OptStr(s)) => json!(s),
+                _ => Value::Null,
+            };
+            json_frame(&json!({
+                "class": out.class(),
+                "message": out.message(),
+                "path": attr("path"),
+                "stage": attr("stage"),
+            }))
+        }
+        "validate_work_item_id" => {
+            null_frame(fp::validate_work_item_id(c.value(a0, "work_item_id")?))
+        }
+        "validate_work_item_type" => {
+            null_frame(fp::validate_work_item_type(c.value(a0, "work_item_type")?))
+        }
+        "artifacts_path_for_work_item" => outcome(
+            fp::artifacts_path_for_work_item(c.string(a0, "work_item_id")?),
+            str_frame,
+        ),
+        "resolve_plan_review_inputs_dir" => outcome(
+            fp::resolve_plan_review_inputs_dir(c.string(a1, "work_item_id")?),
+            str_frame,
+        ),
+        "plan_stage_staging_paths" => outcome(
+            fp::plan_stage_staging_paths(
+                c.string(a0, "repo_root")?,
+                c.string(a1, "work_item_id")?,
+                c.value(a2, "token")?,
+            ),
+            |m| json_frame(&json!(m)),
+        ),
+        "_pin_dir_for_work_item" => str_frame(fp::pin_dir_for_work_item(
+            c.string(a0, "repo_root")?,
+            c.string(a1, "work_item_id")?,
+        )),
+        "_stage_baseline_root" => str_frame(fp::stage_baseline_root(
+            c.string(a0, "repo_root")?,
+            c.string(a1, "work_item_id")?,
+        )),
+        "_stage_baseline_role_dir" => outcome(
+            fp::stage_baseline_role_dir(
+                c.string(a0, "repo_root")?,
+                c.string(a1, "work_item_id")?,
+                c.string(a2, "role")?,
+            ),
+            str_frame,
+        ),
+        "_stage_baseline_known_to_state" => outcome(
+            fp::stage_baseline_known_to_state(
+                c.value(a0, "work_item")?,
+                c.string(a1, "stage")?,
+                c.value(a2, "record")?,
+            ),
+            |b| json_frame(&json!(b)),
+        ),
+        "classify_path" => outcome(
+            fp::classify_path(
+                c.string(a0, "path")?,
+                &c.keys(a1, "protected")?,
+                &c.keys(a2, "excluded_paths")?,
+                &c.keys(Some(3), "excluded_prefixes")?,
+            ),
+            str_frame,
+        ),
+        "classify_path_implementation_stage" => outcome(
+            fp::classify_path_implementation_stage(
+                c.string(a0, "path")?,
+                &c.keys(a1, "protected_paths")?,
+                &c.keys(a2, "protected_prefixes")?,
+                &c.keys(Some(3), "excluded_paths")?,
+                &c.keys(Some(4), "excluded_prefixes")?,
+            ),
+            str_frame,
+        ),
+        "_validate_repo_relative_path_grammar" => {
+            null_frame(fp::validate_repo_relative_path_grammar(
+                c.string(a0, "field_name")?,
+                c.string(a1, "value")?,
+            ))
+        }
+        "_validate_exclusion_prefixes" => {
+            null_frame(fp::validate_exclusion_prefixes(c.keys(a0, "prefixes")?))
+        }
+        "_owner_executable" => match c.value(a0, "st_mode")?.as_i64() {
+            Some(mode) => json_frame(&json!(fp::owner_executable(mode))),
+            None => Frame {
+                tag: "exception",
+                payload: b"OverflowError: st_mode outside the 64-bit range".to_vec(),
+            },
+        },
+        "_canonical_json" => match fp::canonical_json(c.value(a0, "obj")?) {
+            Ok(bytes) => bytes_frame(bytes),
+            Err(e) => Frame {
+                tag: "exception",
+                payload: format!("JsonError: {e}").into_bytes(),
+            },
+        },
+        "render_manifest_md" => str_frame(fp::render_manifest_md(
+            c.string(None, "review_content_id")?,
+            &c.keys(None, "protected")?
+                .into_iter()
+                .map(String::from)
+                .collect::<Vec<_>>(),
+            &pairs_of(&c, "excluded_paths")?,
+            &pairs_of(&c, "excluded_prefixes")?,
+            &manifest_fields(&c)?,
+        )),
+        "render_manifest_md_implementation_stage" => {
+            str_frame(fp::render_manifest_md_implementation_stage(
+                c.string(None, "review_content_id")?,
+                &pairs_of(&c, "protected_paths")?,
+                &pairs_of(&c, "protected_prefixes")?,
+                &pairs_of(&c, "excluded_paths")?,
+                &pairs_of(&c, "excluded_prefixes")?,
+                &manifest_fields(&c)?,
+            ))
+        }
+        // bytes helpers (wrappers pass Latin-1 strings)
+        "_split_lines_preserve_trailing" => {
+            let bytes = c.bytes(a0, "content")?;
+            let (lines, trailing) = fp::split_lines_preserve_trailing(&bytes);
+            json_frame(&json!([
+                lines.iter().map(|l| from_latin1(l)).collect::<Vec<_>>(),
+                trailing
+            ]))
+        }
+        "_join_lines_preserve_trailing" => {
+            let lines: Vec<Vec<u8>> = c
+                .value(a0, "lines")?
+                .as_array()
+                .ok_or("lines must be a list")?
+                .iter()
+                .map(|l| latin1(l.as_str().unwrap_or_default()))
+                .collect::<Result<_, _>>()?;
+            let refs: Vec<&[u8]> = lines.iter().map(Vec::as_slice).collect();
+            bytes_frame(fp::join_lines_preserve_trailing(
+                &refs,
+                c.flag(a1, "had_trailing_nl")?,
+            ))
+        }
+        "_normalize_changed_files_header" => outcome(
+            fp::normalize_changed_files_header(&c.bytes(a0, "content")?),
+            bytes_frame,
+        ),
+        "_strip_manifest_self_reference" => outcome(
+            fp::strip_manifest_self_reference(&c.bytes(a0, "content")?),
+            bytes_frame,
+        ),
+        "_reject_foreign_bundle_id_field" => null_frame(fp::reject_foreign_bundle_id_field(
+            c.string(a0, "rel")?,
+            &c.bytes(a1, "content")?,
+        )),
+        // wrapper: `compute_bundle_id_files(files, manifest_content_override=None)`
+        "compute_bundle_id_files" => {
+            let files: Vec<BundleFile> = c
+                .value(a0, "files")?
+                .as_array()
+                .ok_or("files must be a list")?
+                .iter()
+                .map(|f| {
+                    Ok(BundleFile {
+                        rel: f
+                            .get("rel")
+                            .and_then(Value::as_str)
+                            .ok_or("file lacks rel")?
+                            .to_string(),
+                        executable: f
+                            .get("executable")
+                            .and_then(Value::as_bool)
+                            .unwrap_or(false),
+                        content: latin1(
+                            f.get("content")
+                                .and_then(Value::as_str)
+                                .ok_or("file lacks content")?,
+                        )?,
+                    })
+                })
+                .collect::<Result<_, BadArgs>>()?;
+            let over = c
+                .opt_string(a1, "manifest_content_override")?
+                .map(latin1)
+                .transpose()?;
+            outcome(
+                fp::bundle_id_from_files(&files, over.as_deref()),
+                |(digest, entries)| json_frame(&json!([digest, entries])),
+            )
+        }
+        "_render_section" => str_frame(from_latin1(&fp::render_section(
+            c.string(a0, "role")?,
+            &changes_section(c.value(a1, "section")?)?,
+        ))),
+        "_render_changes_since_review" => {
+            let sections = c
+                .value(None, "sections")?
+                .as_array()
+                .ok_or("sections must be a list")?
+                .iter()
+                .map(|s| {
+                    let role = s
+                        .get(0)
+                        .and_then(Value::as_str)
+                        .ok_or("section lacks a role")?;
+                    Ok((
+                        role.to_string(),
+                        changes_section(s.get(1).ok_or("section lacks a body")?)?,
+                    ))
+                })
+                .collect::<Result<Vec<_>, BadArgs>>()?;
+            let revision = c
+                .get(None, "current_revision")
+                .filter(|v| !v.is_null())
+                .map(crate::pytext::py_str_value);
+            str_frame(from_latin1(&fp::render_changes_since_review(
+                c.string(None, "work_item_id")?,
+                c.string(None, "stage")?,
+                c.string(None, "current_id")?,
+                revision.as_deref(),
+                &sections,
+            )))
+        }
+        // the feedback parsers
+        "parse_review_feedback_binding_fields" => {
+            let f = feedback::parse_review_feedback_binding_fields(c.string(a0, "content")?);
+            json_frame(&json!({
+                "status": f.status,
+                "reviewed_bundle_id": f.reviewed_bundle_id,
+                "reviewed_base_commit": f.reviewed_base_commit,
+                "work_item": f.work_item,
+            }))
+        }
+        "feedback_header_block" => {
+            str_frame(feedback::feedback_header_block(c.string(a0, "content")?))
+        }
+        "parse_feedback_review_content_id" => opt_str_frame(
+            feedback::parse_feedback_review_content_id(c.string(a0, "content")?),
+        ),
+        "parse_feedback_reviewer_model" => opt_str_frame(feedback::parse_feedback_reviewer_model(
+            c.string(a0, "content")?,
+        )),
+        "parse_review_scope" => {
+            opt_str_frame(feedback::parse_review_scope(c.string(a0, "content")?))
+        }
+        "parse_review_feedback_header" => {
+            let map: Map<String, Value> =
+                feedback::parse_review_feedback_header(c.string(a0, "content")?)
+                    .into_iter()
+                    .map(|(k, v)| (k.to_string(), json!(v)))
+                    .collect();
+            json_frame(&Value::Object(map))
+        }
+        "parse_optional_findings" => json_frame(&Value::Array(
+            feedback::parse_optional_findings(c.string(a0, "content")?)
+                .iter()
+                .map(optional_finding_value)
+                .collect(),
+        )),
+        "_optional_finding_label" => opt_str_frame(feedback::optional_finding_label(
+            c.string(a0, "first_line")?,
+        )),
+        "_is_placeholder" => json_frame(&json!(feedback::is_placeholder(c.string(a0, "text")?))),
+        "_section_has_finding" => json_frame(&json!(feedback::section_has_finding(
+            c.string(a0, "content")?,
+            c.string(a1, "heading")?
+        ))),
+        "assert_verdict_well_formed" => null_frame(feedback::assert_verdict_well_formed(
+            c.string(a0, "content")?,
+        )),
+        "assert_manual_feedback_names_work_item" => {
+            null_frame(feedback::assert_manual_feedback_names_work_item(
+                c.string(a0, "content")?,
+                c.string(None, "work_item_id")?,
+            ))
+        }
+        "assert_feedback_matches_bundle" => null_frame(feedback::assert_feedback_matches_bundle(
+            c.value(a0, "feedback_fields")?,
+            c.string(None, "bundle_id")?,
+            c.string(None, "base_commit")?,
+            c.string(None, "work_item_id")?,
+        )),
+        "assert_feedback_not_owned_by_other_work_item" => {
+            null_frame(feedback::assert_feedback_not_owned_by_other_work_item(
+                c.opt_string(a0, "existing_content")?,
+                c.string(None, "work_item_id")?,
+                c.get(None, "state").filter(|v| !v.is_null()),
+            ))
+        }
+        _ => return Err(format!("unknown op {op}")),
+    };
+    Ok(Some(frame))
+}

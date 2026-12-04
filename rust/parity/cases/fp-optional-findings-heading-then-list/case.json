@@ -1,0 +1,17 @@
+{
+  "id": "fp-optional-findings-heading-then-list",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "workflow_fingerprint.parse_optional_findings",
+    "rust_op": "fingerprint.parse_optional_findings",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "## Optional findings\n### H\n- item in body\n- another\n"
+  ],
+  "env": {},
+  "normalize": []
+}

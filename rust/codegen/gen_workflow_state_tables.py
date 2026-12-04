@@ -384,11 +384,12 @@ def gen_constants(tree):
     return "".join(out)
 
 
-def verify(tree):
+def verify(tree, module="workflow_state"):
+    import importlib
     import re as _re
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(SOURCE.parent))
-    import workflow_state as live
+    live = importlib.import_module(module)
 
     def same(v, real):
         if isinstance(v, bool) or v is None or isinstance(v, (int, bytes)):

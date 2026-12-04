@@ -1,0 +1,17 @@
+{
+  "id": "fp-feedback-header-all",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "workflow_fingerprint.parse_review_feedback_header",
+    "rust_op": "fingerprint.parse_review_feedback_header",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "Work item: wi-1\nStatus: APPROVE\nReviewed bundle ID: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\nReviewed base commit: 0123456789abcdef0123456789abcdef01234567\nReviewer role: LOCAL_MODEL_PLAN_REVIEW\nReviewer model: anthropic/opus\nReviewed review_content_id: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\n"
+  ],
+  "env": {},
+  "normalize": []
+}

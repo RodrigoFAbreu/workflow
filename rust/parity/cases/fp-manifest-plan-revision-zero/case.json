@@ -1,0 +1,24 @@
+{
+  "id": "fp-manifest-plan-revision-zero",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "workflow_fingerprint.render_manifest_md",
+    "rust_op": "fingerprint.render_manifest_md",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "env": {},
+  "normalize": [],
+  "kwargs": {
+    "review_content_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "protected": [
+      "a"
+    ],
+    "excluded_paths": {},
+    "excluded_prefixes": {},
+    "plan_revision": 0
+  }
+}

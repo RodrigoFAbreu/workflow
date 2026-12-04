@@ -1,0 +1,17 @@
+{
+  "id": "fp-optional-findings-numbered",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "workflow_fingerprint.parse_optional_findings",
+    "rust_op": "fingerprint.parse_optional_findings",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "## Optional findings\n1. A1: one\n2) B2 remains: two\n"
+  ],
+  "env": {},
+  "normalize": []
+}

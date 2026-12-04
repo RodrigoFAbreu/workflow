@@ -10,8 +10,9 @@ Crates, under `crates/`:
 - `workflow-manager`: the `workflow-manager` binary.
 - `workflow-controller`: the `workflow-controller` binary.
 
-The toolchain is pinned in `rust-toolchain.toml`; there are no external
-dependencies, and `deny.toml` configures cargo-deny.
+The toolchain is pinned in `rust-toolchain.toml`; the external dependencies are
+`serde_json` (D-008) and `sha2` (the digests of `workflow_fingerprint`), and
+`deny.toml` configures cargo-deny.
 
 CI: `.github/workflows/rust.yml`, called by `ci.yml`'s `rust` job when
 anything under `rust/` changes. `ci/affected_crates.py` picks the crates that

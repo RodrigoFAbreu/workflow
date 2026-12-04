@@ -1,0 +1,35 @@
+{
+  "id": "fp-manifest-plan-full",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "workflow_fingerprint.render_manifest_md",
+    "rust_op": "fingerprint.render_manifest_md",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "env": {},
+  "normalize": [],
+  "kwargs": {
+    "review_content_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "protected": [
+      "b",
+      "a/b"
+    ],
+    "excluded_paths": {
+      "z": "r1"
+    },
+    "excluded_prefixes": {
+      "p/": "why é"
+    },
+    "bundle_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "work_item_id": "w",
+    "work_item_type": "process",
+    "plan_revision": 3,
+    "base_commit": "0123456789abcdef0123456789abcdef01234567",
+    "worktree_root": "/w",
+    "generation_head": "0123456789abcdef0123456789abcdef01234567"
+  }
+}

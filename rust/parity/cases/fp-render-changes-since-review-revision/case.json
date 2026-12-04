@@ -1,0 +1,27 @@
+{
+  "id": "fp-render-changes-since-review-revision",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fp_render_changes_since_review",
+    "rust_op": "fingerprint._render_changes_since_review",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "env": {},
+  "normalize": [],
+  "kwargs": {
+    "work_item_id": "w",
+    "stage": "implementation",
+    "current_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "current_revision": 4,
+    "sections": [
+      [
+        "A",
+        "x"
+      ]
+    ]
+  }
+}

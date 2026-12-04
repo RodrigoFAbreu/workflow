@@ -1,0 +1,28 @@
+{
+  "id": "fp-owned-state-without-writer",
+  "kind": "function",
+  "description": "an absent writer counts as legacy",
+  "function": {
+    "python": "workflow_fingerprint.assert_feedback_not_owned_by_other_work_item",
+    "rust_op": "fingerprint.assert_feedback_not_owned_by_other_work_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "Work item: wi-2\n"
+  ],
+  "env": {},
+  "normalize": [],
+  "kwargs": {
+    "work_item_id": "wi-9",
+    "state": {
+      "work_items": {
+        "wi-1": {},
+        "wi-2": {
+          "phase": "MILESTONE_COMPLETE"
+        }
+      }
+    }
+  }
+}

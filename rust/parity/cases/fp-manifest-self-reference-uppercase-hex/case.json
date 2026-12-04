@@ -1,0 +1,17 @@
+{
+  "id": "fp-manifest-self-reference-uppercase-hex",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fp_strip_manifest_self_reference",
+    "rust_op": "fingerprint._strip_manifest_self_reference",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bundle_id: 0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF\n"
+  ],
+  "env": {},
+  "normalize": []
+}

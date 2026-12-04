@@ -1,0 +1,26 @@
+{
+  "id": "fp-classify-lists",
+  "kind": "function",
+  "description": "lists stand for the mappings",
+  "function": {
+    "python": "workflow_fingerprint.classify_path",
+    "rust_op": "fingerprint.classify_path",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "d/x",
+    [
+      "p"
+    ],
+    [
+      "e"
+    ],
+    [
+      "d/"
+    ]
+  ],
+  "env": {},
+  "normalize": []
+}

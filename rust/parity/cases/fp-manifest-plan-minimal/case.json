@@ -1,0 +1,27 @@
+{
+  "id": "fp-manifest-plan-minimal",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "workflow_fingerprint.render_manifest_md",
+    "rust_op": "fingerprint.render_manifest_md",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "env": {},
+  "normalize": [],
+  "kwargs": {
+    "review_content_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "protected": [
+      "b",
+      "a"
+    ],
+    "excluded_paths": {
+      "z": "r1",
+      "y": "r2"
+    },
+    "excluded_prefixes": {}
+  }
+}

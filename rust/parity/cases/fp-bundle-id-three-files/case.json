@@ -1,0 +1,31 @@
+{
+  "id": "fp-bundle-id-three-files",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fp_compute_bundle_id_files",
+    "rust_op": "fingerprint.compute_bundle_id_files",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "rel": "MANIFEST.md",
+        "content": "stage: plan\nbundle_id: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\n"
+      },
+      {
+        "rel": "a/b.txt",
+        "content": "éé\n",
+        "executable": true
+      },
+      {
+        "rel": "CHANGED_FILES.txt",
+        "content": "generated: x\n\nf\n"
+      }
+    ]
+  ],
+  "env": {},
+  "normalize": []
+}
