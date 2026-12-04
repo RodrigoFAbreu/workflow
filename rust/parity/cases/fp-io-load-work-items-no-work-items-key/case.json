@@ -1,0 +1,18 @@
+{
+  "id": "fp-io-load-work-items-no-work-items-key",
+  "kind": "function",
+  "description": "work_items key absent: {}",
+  "function": {
+    "python": "parity_wrappers.fp_load_feedback_layout_work_items",
+    "rust_op": "fingerprint._load_feedback_layout_work_items",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,18 @@
+{
+  "id": "fp-io-snapshot-dir-symlink",
+  "kind": "function",
+  "description": "a symlink to a directory is not descended",
+  "function": {
+    "python": "parity_wrappers.fp_snapshot_directory_file_hashes",
+    "rust_op": "fingerprint._snapshot_directory_file_hashes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "d"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "fp-io-verify-reloc-empty-source",
+  "kind": "function",
+  "description": "empty source snapshot",
+  "function": {
+    "python": "parity_wrappers.fp_verify_relocation_file_set_complete",
+    "rust_op": "fingerprint.verify_relocation_file_set_complete",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {},
+    "d"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

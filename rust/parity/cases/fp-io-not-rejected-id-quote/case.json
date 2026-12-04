@@ -1,0 +1,19 @@
+{
+  "id": "fp-io-not-rejected-id-quote",
+  "kind": "function",
+  "description": "an id with a trailing newline in the message",
+  "function": {
+    "python": "parity_wrappers.fp_assert_bundle_not_rejected",
+    "rust_op": "fingerprint.assert_bundle_not_rejected",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi\n"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

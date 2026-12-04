@@ -1,0 +1,21 @@
+{
+  "id": "fp-io-load-work-items-unreadable",
+  "kind": "function",
+  "description": "mode 000 state file",
+  "function": {
+    "python": "parity_wrappers.fp_load_feedback_layout_work_items",
+    "rust_op": "fingerprint._load_feedback_layout_work_items",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "docs/ai-workflow/WORKFLOW_STATE.json": "0o000"
+  }
+}

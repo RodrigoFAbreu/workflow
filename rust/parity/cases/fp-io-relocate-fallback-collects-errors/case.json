@@ -1,0 +1,23 @@
+{
+  "id": "fp-io-relocate-fallback-collects-errors",
+  "kind": "function",
+  "description": "rename fails (read-only flat directory); the copy cannot list one subdirectory: shutil.Error with the collected tuples",
+  "function": {
+    "python": "parity_wrappers.fp_relocate_flat_bundle_to_scoped_layout",
+    "rust_op": "fingerprint.relocate_flat_bundle_to_scoped_layout",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    ".ai-review/current/sub": "0o000",
+    ".ai-review/current": "0o555"
+  }
+}

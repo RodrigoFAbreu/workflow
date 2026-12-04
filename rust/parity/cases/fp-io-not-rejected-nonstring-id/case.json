@@ -1,0 +1,19 @@
+{
+  "id": "fp-io-not-rejected-nonstring-id",
+  "kind": "function",
+  "description": "non-string id",
+  "function": {
+    "python": "parity_wrappers.fp_assert_bundle_not_rejected",
+    "rust_op": "fingerprint.assert_bundle_not_rejected",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    3
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

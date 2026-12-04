@@ -1,0 +1,19 @@
+{
+  "id": "fp-io-bundle-dir-root-subdir",
+  "kind": "function",
+  "description": "repo root is a subdirectory",
+  "function": {
+    "python": "parity_wrappers.fp_resolve_bundle_dir",
+    "rust_op": "fingerprint.resolve_bundle_dir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "repo",
+    "wi"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

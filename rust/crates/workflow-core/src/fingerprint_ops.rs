@@ -526,7 +526,200 @@ pub fn call(
                 c.get(None, "state").filter(|v| !v.is_null()),
             ))
         }
-        _ => return Err(format!("unknown op {op}")),
+        _ => match io_call(name, &c)? {
+            Some(frame) => frame,
+            None => return Err(format!("unknown op {op}")),
+        },
+    };
+    Ok(Some(frame))
+}
+
+fn path_frame(r: Result<std::path::PathBuf, WorkflowError>) -> Frame {
+    outcome(r, |p| str_frame(crate::pyfmt::os::path_text(&p)))
+}
+
+/// The `fingerprint_io` ops (step 2b-i): the arguments of the Python wrappers in
+/// `rust/parity/adapters/parity_wrappers.py` (`fp_*`), `repo_root` and directories as paths
+/// relative to the case's working directory.
+fn io_call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
+    use crate::fingerprint_io as io;
+    use std::path::Path;
+    let (a0, a1) = (Some(0), Some(1));
+    let root = || -> Result<&Path, BadArgs> { Ok(Path::new(c.string(a0, "repo_root")?)) };
+    // A non-string work item id fails in the function's first step, whichever function it is.
+    macro_rules! with_id {
+        ($id:ident, $body:expr) => {{
+            let v = c.value(a1, "work_item_id")?;
+            match v.as_str() {
+                Some($id) => $body,
+                None => null_frame(fp::validate_work_item_id(v)),
+            }
+        }};
+    }
+    let frame = match name {
+        // wrapper: creates the directories (the input tree cannot hold empty ones), then runs the named op
+        "after_mkdir" => {
+            let dirs = c.keys(a0, "dirs")?;
+            for dir in dirs {
+                std::fs::create_dir_all(dir).map_err(|e| format!("cannot create {dir}: {e}"))?;
+            }
+            let inner = c.string(a1, "func")?;
+            let inner_args = c
+                .value(Some(2), "args")?
+                .as_array()
+                .ok_or("argument args must be a list")?;
+            return call(&format!("fingerprint.{inner}"), inner_args, c.kwargs);
+        }
+        "literal_pathspec_env" => {
+            let extra = c
+                .value(a0, "extra")?
+                .as_object()
+                .ok_or("argument extra must be an object")?;
+            for (key, value) in extra {
+                let text = value.as_str().ok_or("extra holds a non-string")?;
+                std::env::set_var(key, text);
+            }
+            let env = io::literal_pathspec_env();
+            let mut keys: Vec<String> = env
+                .iter()
+                .map(|(k, _)| k.to_string_lossy().into_owned())
+                .collect();
+            keys.sort();
+            let mut shown = Map::new();
+            for key in extra.keys() {
+                let value = env
+                    .iter()
+                    .find(|(k, _)| k.to_string_lossy() == key.as_str())
+                    .map(|(_, v)| json!(v.to_string_lossy()));
+                shown.insert(key.clone(), value.unwrap_or(Value::Null));
+            }
+            json_frame(&json!({"keys": keys, "extra": shown}))
+        }
+        "_validate_repo_relative_file" => path_frame(io::validate_repo_relative_file(
+            root()?,
+            c.string(a1, "field_name")?,
+            c.string(Some(2), "value")?,
+        )),
+        "resolve_bundle_dir" => {
+            let stage = match c.get(None, "stage") {
+                None | Some(Value::Null) => None,
+                Some(Value::String(s)) => Some(s.as_str()),
+                Some(other) => {
+                    // `stage not in frozenset(...)`: an unhashable stage is a TypeError, any other value is refused.
+                    let v = c.value(a1, "work_item_id")?;
+                    if let Err(e) = fp::validate_work_item_id(v) {
+                        return Ok(Some(outcome(Err::<(), _>(e), |()| {
+                            json_frame(&Value::Null)
+                        })));
+                    }
+                    let e = match other {
+                        Value::Array(_) | Value::Object(_) => WorkflowError::builtin(
+                            "TypeError",
+                            format!(
+                                "cannot use '{0}' as a set element (unhashable type: '{0}')",
+                                crate::pyfmt::py_type_name(other)
+                            ),
+                        ),
+                        _ => io::unknown_bundle_stage(other),
+                    };
+                    return Ok(Some(outcome(Err::<(), _>(e), |()| {
+                        json_frame(&Value::Null)
+                    })));
+                }
+            };
+            with_id!(id, path_frame(io::resolve_bundle_dir(root()?, id, stage)))
+        }
+        "_load_feedback_layout_work_items" => {
+            outcome(io::load_feedback_layout_work_items(root()?), |m| {
+                json_frame(&m.map_or(Value::Null, Value::Object))
+            })
+        }
+        "resolve_feedback_layout" => with_id!(
+            id,
+            outcome(io::resolve_feedback_layout(root()?, id), str_frame)
+        ),
+        "resolve_feedback_dir" => {
+            with_id!(id, path_frame(io::resolve_feedback_dir(root()?, id)))
+        }
+        "ensure_feedback_dir" => {
+            with_id!(id, path_frame(io::ensure_feedback_dir(root()?, id)))
+        }
+        "resolve_feedback_path_contract" => with_id!(
+            id,
+            outcome(io::resolve_feedback_path_contract(root()?, id), |v| {
+                json_frame(&v)
+            })
+        ),
+        "resolve_functional_review_consumed_marker_path" => with_id!(
+            id,
+            path_frame(io::resolve_functional_review_consumed_marker_path(
+                root()?,
+                id
+            ))
+        ),
+        "_snapshot_directory_file_hashes" => outcome(
+            io::snapshot_directory_file_hashes(Path::new(c.string(a0, "directory")?)),
+            |m| {
+                let shown: std::collections::BTreeMap<String, String> = m
+                    .into_iter()
+                    .map(|(k, v)| {
+                        (
+                            crate::pyfmt::os::path_text(&crate::pyfmt::os::units_path(&k)),
+                            v,
+                        )
+                    })
+                    .collect();
+                json_frame(&json!(shown))
+            },
+        ),
+        "verify_relocation_file_set_complete" => {
+            let source: crate::fingerprint_io::Snapshot = c
+                .value(a0, "source_snapshot")?
+                .as_object()
+                .ok_or("argument source_snapshot must be an object")?
+                .iter()
+                .map(|(k, v)| {
+                    v.as_str()
+                        .map(|v| (k.chars().map(|c| c as u32).collect(), v.to_owned()))
+                        .ok_or("source_snapshot holds a non-string value")
+                })
+                .collect::<Result<_, _>>()?;
+            null_frame(io::verify_relocation_file_set_complete(
+                &source,
+                Path::new(c.string(a1, "dest_dir")?),
+            ))
+        }
+        "relocate_flat_bundle_to_scoped_layout" => with_id!(
+            id,
+            null_frame(io::relocate_flat_bundle_to_scoped_layout(root()?, id))
+        ),
+        "resolve_rejected_marker_path" => {
+            with_id!(
+                id,
+                path_frame(io::resolve_rejected_marker_path(root()?, id))
+            )
+        }
+        "assert_bundle_not_rejected" => {
+            with_id!(id, null_frame(io::assert_bundle_not_rejected(root()?, id)))
+        }
+        // wrapper: `uuid.uuid4().hex` is the counter 1, 2, ... (D-005); answers `str(quarantine)`
+        "withdraw_bundle" => {
+            let reason = c.string(Some(2), "reason")?;
+            with_id!(
+                id,
+                path_frame(io::withdraw_bundle(
+                    root()?,
+                    id,
+                    reason,
+                    &crate::ids::SequenceIds::new()
+                ))
+            )
+        }
+        "clear_rejected_marker_if_present" => with_id!(
+            id,
+            null_frame(io::clear_rejected_marker_if_present(root()?, id))
+        ),
+        _ => return Ok(None),
     };
     Ok(Some(frame))
 }

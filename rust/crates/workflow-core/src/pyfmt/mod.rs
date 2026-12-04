@@ -9,6 +9,7 @@ pub mod os;
 mod path;
 pub mod relit;
 pub mod setorder;
+pub mod shutil;
 mod text;
 mod value;
 

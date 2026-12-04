@@ -1,0 +1,19 @@
+{
+  "id": "fp-io-feedback-layout-utf16-odd",
+  "kind": "function",
+  "description": "an odd-length UTF-16 state file is undecidable",
+  "function": {
+    "python": "parity_wrappers.fp_resolve_feedback_layout",
+    "rust_op": "fingerprint.resolve_feedback_layout",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "a"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

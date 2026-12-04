@@ -1,0 +1,21 @@
+{
+  "id": "fp-io-snapshot-unreadable-subdir",
+  "kind": "function",
+  "description": "an unlistable subdirectory is skipped silently",
+  "function": {
+    "python": "parity_wrappers.fp_snapshot_directory_file_hashes",
+    "rust_op": "fingerprint._snapshot_directory_file_hashes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "d"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "d/locked": "0o000"
+  }
+}

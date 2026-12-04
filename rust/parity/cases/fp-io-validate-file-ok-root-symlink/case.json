@@ -1,0 +1,20 @@
+{
+  "id": "fp-io-validate-file-ok-root-symlink",
+  "kind": "function",
+  "description": "the repo root itself is a symlink: only the value's components are checked",
+  "function": {
+    "python": "parity_wrappers.fp_validate_repo_relative_file",
+    "rust_op": "fingerprint._validate_repo_relative_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "rootlink",
+    "plan_path",
+    "a.md"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,21 @@
+{
+  "id": "fp-io-snapshot-unreadable-file",
+  "kind": "function",
+  "description": "an unreadable file raises PermissionError",
+  "function": {
+    "python": "parity_wrappers.fp_snapshot_directory_file_hashes",
+    "rust_op": "fingerprint._snapshot_directory_file_hashes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "d"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "d/secret": "0o000"
+  }
+}

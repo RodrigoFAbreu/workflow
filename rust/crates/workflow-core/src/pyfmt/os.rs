@@ -427,6 +427,243 @@ pub fn read_bytes(path: &Path) -> Result<Vec<u8>, ReadFail> {
     Ok(bytes)
 }
 
+// ---------------------------------------------------------------------------
+// Slice 2b-i: the `os.path` / `pathlib` / `shutil` behaviours the fingerprint IO
+// functions use (`workflow_fingerprint.py`, Workflow 2.29.17, CPython 3.14).
+// ---------------------------------------------------------------------------
+
+/// `repr(exc)` of an `OSError` raised by a system call: `Class(errno, 'strerror')`
+/// (the filenames are attributes, not part of `args`).
+pub fn oserror_repr(err: &io::Error) -> String {
+    let errno = err.raw_os_error().unwrap_or(0);
+    format!(
+        "{}({errno}, {})",
+        oserror_class(errno),
+        crate::pyfmt::py_repr_str(&strerror(errno))
+    )
+}
+
+/// `Path.is_symlink()` (`os.path.islink`): any error is `False`.
+pub fn py_is_symlink(path: &Path) -> bool {
+    fs::symlink_metadata(py_normalize(path))
+        .map(|m| m.file_type().is_symlink())
+        .unwrap_or(false)
+}
+
+/// `Path.is_dir()` (`os.path.isdir`, symlinks followed): any error is `False`.
+pub fn py_is_dir(path: &Path) -> bool {
+    fs::metadata(py_normalize(path))
+        .map(|m| m.is_dir())
+        .unwrap_or(false)
+}
+
+/// `Path.is_file()` (`os.path.isfile`, symlinks followed): any error is `False`.
+pub fn py_is_file(path: &Path) -> bool {
+    fs::metadata(py_normalize(path))
+        .map(|m| m.is_file())
+        .unwrap_or(false)
+}
+
+/// `Path.exists()` (`os.path.exists`, symlinks followed): any error is `False`.
+pub fn py_exists(path: &Path) -> bool {
+    fs::metadata(py_normalize(path)).is_ok()
+}
+
+/// `os.path.realpath(path)` (`Path.resolve()`, non-strict), CPython 3.14's
+/// algorithm: each component is resolved with `lstat`/`readlink`, an error or a
+/// symlink loop leaves the component as it is, `..` is applied to the already
+/// resolved prefix. A relative path starts at the current directory.
+pub fn py_realpath(path: &Path) -> Result<PathBuf, WorkflowError> {
+    use std::collections::HashMap;
+    let filename = normalized_bytes(path);
+    let mut rest: Vec<Option<Vec<u8>>> = filename
+        .split(|b| *b == b'/')
+        .rev()
+        .map(|p| Some(p.to_vec()))
+        .collect();
+    let mut part_count = rest.len();
+    let mut current: Vec<u8> = if filename.first() == Some(&b'/') {
+        b"/".to_vec()
+    } else {
+        // `os.getcwd()` raises (no filename) when the working directory is gone.
+        std::env::current_dir()
+            .map(|d| d.into_os_string().into_vec())
+            .map_err(|e| oserror(&e, None, None))?
+    };
+    let mut seen: HashMap<Vec<u8>, Option<Vec<u8>>> = HashMap::new();
+    while part_count > 0 {
+        let Some(name) = rest.pop().expect("part_count tracks the stack") else {
+            // A symlink target is fully resolved: remember it for the link's own path.
+            let link = rest
+                .pop()
+                .flatten()
+                .expect("a link path follows its marker");
+            seen.insert(link, Some(current.clone()));
+            continue;
+        };
+        part_count -= 1;
+        if name.is_empty() || name == b"." {
+            continue;
+        }
+        if name == b".." {
+            let cut = current.iter().rposition(|b| *b == b'/').unwrap_or(0);
+            current.truncate(cut);
+            if current.is_empty() {
+                current.push(b'/');
+            }
+            continue;
+        }
+        let mut newpath = current.clone();
+        if newpath != b"/" {
+            newpath.push(b'/');
+        }
+        newpath.extend_from_slice(&name);
+        let as_path = || PathBuf::from(std::ffi::OsString::from_vec(newpath.clone()));
+        let is_link = match fs::symlink_metadata(as_path()) {
+            Ok(m) => m.file_type().is_symlink(),
+            Err(_) => {
+                current = newpath;
+                continue;
+            }
+        };
+        if !is_link {
+            current = newpath;
+            continue;
+        }
+        if let Some(known) = seen.get(&newpath) {
+            match known {
+                Some(done) => current = done.clone(),
+                None => current = newpath, // a loop: left as it is (non-strict)
+            }
+            continue;
+        }
+        let Ok(target) = fs::read_link(as_path()) else {
+            current = newpath;
+            continue;
+        };
+        let target = target.into_os_string().into_vec();
+        if target.first() == Some(&b'/') {
+            current = b"/".to_vec();
+        }
+        seen.insert(newpath.clone(), None);
+        rest.push(Some(newpath));
+        rest.push(None);
+        let parts: Vec<Vec<u8>> = target.split(|b| *b == b'/').map(<[u8]>::to_vec).collect();
+        part_count += parts.len();
+        rest.extend(parts.into_iter().rev().map(Some));
+    }
+    Ok(PathBuf::from(std::ffi::OsString::from_vec(current)))
+}
+
+/// The code points of a surrogate-escaped `str` made from OS bytes: UTF-8
+/// characters as they are, each undecodable byte as `U+DC00 + byte`.
+pub fn str_units(mut bytes: &[u8]) -> Vec<u32> {
+    let mut out = Vec::new();
+    while !bytes.is_empty() {
+        match std::str::from_utf8(bytes) {
+            Ok(t) => {
+                out.extend(t.chars().map(|c| c as u32));
+                break;
+            }
+            Err(e) => {
+                let (good, rest) = bytes.split_at(e.valid_up_to());
+                out.extend(std::str::from_utf8(good).unwrap().chars().map(|c| c as u32));
+                let bad = e.error_len().unwrap_or(rest.len());
+                out.extend(rest[..bad].iter().map(|b| 0xdc00 + u32::from(*b)));
+                bytes = &rest[bad..];
+            }
+        }
+    }
+    out
+}
+
+/// The path whose `str` has these code points (U+DC80..U+DCFF stand for the raw bytes
+/// 0x80..0xFF): the inverse of [`str_units`], for showing a key with [`crate::state_reader::py_repr_path`].
+pub fn units_path(units: &[u32]) -> PathBuf {
+    let mut bytes = Vec::new();
+    for u in units {
+        match *u {
+            0xdc80..=0xdcff => bytes.push((*u - 0xdc00) as u8),
+            u => {
+                let c = char::from_u32(u).unwrap_or('\u{fffd}');
+                let mut buf = [0u8; 4];
+                bytes.extend_from_slice(c.encode_utf8(&mut buf).as_bytes());
+            }
+        }
+    }
+    PathBuf::from(std::ffi::OsString::from_vec(bytes))
+}
+
+/// The key `sorted()` orders `Path` objects by: the tuple of the components'
+/// code points (`Path.__lt__` compares `str(path).split("/")`).
+pub fn py_path_sort_key(path: &Path) -> Vec<Vec<u32>> {
+    normalized_bytes(path)
+        .split(|b| *b == b'/')
+        .map(str_units)
+        .collect()
+}
+
+/// `os.scandir(path)` as a list of entry names: the error names `path`.
+/// Iteration errors after the open are not reproduced (none occurs on a directory that opened).
+pub fn scandir_names(path: &Path) -> Result<Vec<std::ffi::OsString>, WorkflowError> {
+    let entries = fs::read_dir(py_normalize(path)).map_err(|e| oserror(&e, Some(path), None))?;
+    Ok(entries.flatten().map(|e| e.file_name()).collect())
+}
+
+/// `Path.rglob("*")`, as paths relative to `dir`: every entry below `dir`, the
+/// symlinks themselves included but never followed into. A directory that
+/// cannot be listed is skipped without an error (pathlib's globber ignores `OSError`).
+pub fn py_rglob_star(dir: &Path) -> Vec<PathBuf> {
+    fn walk(base: &Path, rel: &Path, out: &mut Vec<PathBuf>) {
+        let here = py_join(base, rel);
+        let Ok(entries) = fs::read_dir(&here) else {
+            return;
+        };
+        for entry in entries.flatten() {
+            let child = py_join(rel, Path::new(&entry.file_name()));
+            let is_dir = entry.file_type().map(|t| t.is_dir()).unwrap_or(false);
+            out.push(child.clone());
+            if is_dir {
+                walk(base, &child, out);
+            }
+        }
+    }
+    let mut out = Vec::new();
+    walk(&py_normalize(dir), Path::new("."), &mut out);
+    out
+}
+
+/// Why `Path.read_text()` failed.
+#[derive(Debug)]
+pub enum ReadTextFail {
+    /// The `OSError` of `open()` or `read()`.
+    Os(ReadFail),
+    /// The strict UTF-8 decode (`UnicodeDecodeError`).
+    Decode(crate::pyfmt::Utf8DecodeError),
+}
+
+/// `Path.read_text()`: strict UTF-8, then universal newlines.
+pub fn read_text(path: &Path) -> Result<String, ReadTextFail> {
+    let bytes = read_bytes(path).map_err(ReadTextFail::Os)?;
+    crate::pyfmt::decode_text_mode(&bytes).map_err(ReadTextFail::Decode)
+}
+
+/// `Path.write_text(text)`: the file is created `0o666` (less the umask) or
+/// truncated, symlinks followed. An `open` error names the path, a `write` error does not.
+pub fn write_text(path: &Path, text: &str) -> Result<(), WorkflowError> {
+    use std::io::Write;
+    use std::os::unix::fs::OpenOptionsExt;
+    let mut file = fs::OpenOptions::new()
+        .write(true)
+        .create(true)
+        .truncate(true)
+        .mode(0o666)
+        .open(py_normalize(path))
+        .map_err(|e| oserror(&e, Some(path), None))?;
+    file.write_all(text.as_bytes())
+        .map_err(|e| oserror(&e, None, None))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -536,6 +773,138 @@ mod tests {
         fs::create_dir_all(dir.join("d")).unwrap();
         rmtree_ignore_errors(&PathBuf::from(format!("{}/d/.", dir.display())));
         assert!(!dir.join("d").exists());
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    fn scratch(tag: &str) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!("wc-pyos-2b1-{tag}-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    #[test]
+    fn realpath_follows_links_like_cpython() {
+        use std::os::unix::fs::symlink;
+        let dir = fs::canonicalize(scratch("realpath")).unwrap();
+        fs::create_dir_all(dir.join("real/sub")).unwrap();
+        symlink("real", dir.join("l1")).unwrap();
+        symlink("l1/sub", dir.join("l2")).unwrap();
+        symlink("../../real", dir.join("real/sub/up")).unwrap();
+        symlink("loop", dir.join("loop")).unwrap();
+        symlink("a", dir.join("b")).unwrap();
+        symlink("b", dir.join("a")).unwrap();
+        // links in the middle and at the end, `..` applied to the resolved prefix
+        assert_eq!(
+            (py_realpath(&dir.join("l2")).unwrap()).as_os_str(),
+            (dir.join("real/sub")).as_os_str()
+        );
+        assert_eq!(
+            (py_realpath(&dir.join("l2/../x")).unwrap()).as_os_str(),
+            (dir.join("real/x")).as_os_str()
+        );
+        assert_eq!(
+            (py_realpath(&dir.join("real/sub/up/sub")).unwrap()).as_os_str(),
+            (dir.join("real/sub")).as_os_str()
+        );
+        // a loop and an absent name stay as they are (non-strict)
+        assert_eq!(
+            (py_realpath(&dir.join("loop")).unwrap()).as_os_str(),
+            (dir.join("loop")).as_os_str()
+        );
+        assert_eq!(
+            (py_realpath(&dir.join("a")).unwrap()).as_os_str(),
+            (dir.join("a")).as_os_str()
+        );
+        assert_eq!(
+            (py_realpath(&dir.join("absent/deeper")).unwrap()).as_os_str(),
+            (dir.join("absent/deeper")).as_os_str()
+        );
+        assert_eq!(
+            (py_realpath(Path::new("/")).unwrap()).as_os_str(),
+            (Path::new("/")).as_os_str()
+        );
+        assert_eq!(
+            (py_realpath(Path::new("/..")).unwrap()).as_os_str(),
+            (Path::new("/")).as_os_str()
+        );
+        assert_eq!(
+            (py_realpath(Path::new("//usr")).unwrap()).as_os_str(),
+            (Path::new("/usr")).as_os_str()
+        );
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn rglob_lists_links_without_following_them() {
+        use std::os::unix::fs::symlink;
+        let dir = scratch("rglob");
+        fs::create_dir_all(dir.join("d/sub/deep")).unwrap();
+        fs::write(dir.join("d/f"), "x").unwrap();
+        fs::write(dir.join("d/sub/deep/g"), "x").unwrap();
+        symlink("sub", dir.join("d/dl")).unwrap();
+        symlink("nowhere", dir.join("d/dangling")).unwrap();
+        let mut got: Vec<String> = py_rglob_star(&dir.join("d"))
+            .iter()
+            .map(|p| p.display().to_string())
+            .collect();
+        got.sort();
+        assert_eq!(
+            got,
+            ["dangling", "dl", "f", "sub", "sub/deep", "sub/deep/g"]
+        );
+        assert!(py_rglob_star(&dir.join("absent")).is_empty());
+        assert!(py_rglob_star(&dir.join("d/f")).is_empty());
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn path_order_is_by_component() {
+        let mut v = vec!["a.b", "a/z", "a", "a-b", "a0", "a b", "\u{e9}"];
+        v.sort_by_key(|p| py_path_sort_key(Path::new(p)));
+        assert_eq!(v, ["a", "a/z", "a b", "a-b", "a.b", "a0", "\u{e9}"]);
+    }
+
+    #[test]
+    fn units_roundtrip_and_order_by_code_point() {
+        let raw = Path::new(std::ffi::OsStr::from_bytes(b"a\xffb"));
+        let units = str_units(raw.as_os_str().as_bytes());
+        assert_eq!(units, [0x61, 0xdcff, 0x62]);
+        assert_eq!(units_path(&units), raw);
+        assert!(str_units(b"a") < str_units(b"\xff")); // 'a' < U+DCFF
+    }
+
+    #[test]
+    fn oserror_repr_has_no_filename() {
+        assert_eq!(
+            oserror_repr(&io::Error::from_raw_os_error(13)),
+            "PermissionError(13, 'Permission denied')"
+        );
+        assert_eq!(
+            oserror_repr(&io::Error::from_raw_os_error(40)),
+            "OSError(40, 'Too many levels of symbolic links')"
+        );
+    }
+
+    #[test]
+    fn text_files_roundtrip_and_fail_like_python() {
+        let dir = scratch("text");
+        let f = dir.join("m");
+        write_text(&f, "a\r\nb\rc\n").unwrap();
+        assert_eq!(read_text(&f).unwrap(), "a\nb\nc\n");
+        assert_eq!(fs::read(&f).unwrap(), b"a\r\nb\rc\n");
+        write_text(&f, "x").unwrap();
+        assert_eq!(fs::read(&f).unwrap(), b"x");
+        let e = write_text(&dir.join("no/such"), "x").unwrap_err();
+        assert_eq!(e.class(), "FileNotFoundError");
+        let e = write_text(&dir, "x").unwrap_err();
+        assert!(
+            e.message().starts_with("[Errno 21] Is a directory: '"),
+            "{e}"
+        );
+        fs::write(&f, [0xff]).unwrap();
+        assert!(matches!(read_text(&f), Err(ReadTextFail::Decode(_))));
+        assert!(matches!(read_text(&dir), Err(ReadTextFail::Os(_))));
         let _ = fs::remove_dir_all(&dir);
     }
 }

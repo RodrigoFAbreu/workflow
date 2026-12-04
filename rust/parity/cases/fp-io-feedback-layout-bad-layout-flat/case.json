@@ -1,0 +1,19 @@
+{
+  "id": "fp-io-feedback-layout-bad-layout-flat",
+  "kind": "function",
+  "description": "feedback_layout flat",
+  "function": {
+    "python": "parity_wrappers.fp_resolve_feedback_layout",
+    "rust_op": "fingerprint.resolve_feedback_layout",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

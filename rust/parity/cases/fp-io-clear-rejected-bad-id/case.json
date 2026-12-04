@@ -1,0 +1,19 @@
+{
+  "id": "fp-io-clear-rejected-bad-id",
+  "kind": "function",
+  "description": "invalid id clears nothing",
+  "function": {
+    "python": "parity_wrappers.fp_clear_rejected_marker_if_present",
+    "rust_op": "fingerprint.clear_rejected_marker_if_present",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "A"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,20 @@
+{
+  "id": "fp-io-validate-file-symlink-to-outside",
+  "kind": "function",
+  "description": "a symlink to outside is refused as a symlink",
+  "function": {
+    "python": "parity_wrappers.fp_validate_repo_relative_file",
+    "rust_op": "fingerprint._validate_repo_relative_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "plan_path",
+    "out.md"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

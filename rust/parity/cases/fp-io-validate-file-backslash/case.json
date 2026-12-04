@@ -1,0 +1,20 @@
+{
+  "id": "fp-io-validate-file-backslash",
+  "kind": "function",
+  "description": "backslash separator",
+  "function": {
+    "python": "parity_wrappers.fp_validate_repo_relative_file",
+    "rust_op": "fingerprint._validate_repo_relative_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "registry_path",
+    "a\\b"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

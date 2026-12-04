@@ -1,0 +1,26 @@
+{
+  "id": "fp-io-withdraw-bare-current",
+  "kind": "function",
+  "description": "an empty current/ only",
+  "function": {
+    "python": "parity_wrappers.fp_after_mkdir",
+    "rust_op": "fingerprint.after_mkdir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      ".ai-review/wi/current"
+    ],
+    "withdraw_bundle",
+    [
+      ".",
+      "wi",
+      "r"
+    ]
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
