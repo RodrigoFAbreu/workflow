@@ -44,7 +44,7 @@ id = "DIV-CORRUPT-STATE"
 kind = "divergence"
 description = "A corrupt state file (other than an empty or whitespace-only one or a leading BOM, which are byte-identical; \"whitespace\" means JSON whitespace only: space, tab, LF and CR, so content of vertical tab, form feed, NBSP, U+2028, U+0085 or NUL is a corrupt file under this divergence) raises CorruptJsonError in both, but with serde_json's wording in Rust and the json decoder's wording (message, line, column, char) in Python; such a file only arises from a hand edit, outside the parity domain (D-007, D-010)."
 link = ""
-cases = ["state-load-corrupt-truncated", "state-load-corrupt-extra-data", "state-load-corrupt-single-quotes"]
+cases = ["state-load-corrupt-truncated", "state-load-corrupt-extra-data", "state-load-corrupt-single-quotes", "git-stage-scoped-state-worktree-corrupt", "git-stage-scoped-state-worktree-corrupt-truncated"]
 
 [[defect]]
 id = "DIV-STATE-NOT-UTF8"

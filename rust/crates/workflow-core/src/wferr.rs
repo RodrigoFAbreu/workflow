@@ -2,12 +2,11 @@
 //! Python behaviours they share: `str.split()`, `str.splitlines()`, `repr()` of
 //! a JSON value, `dict ==`, the `OSError` text of a failed file read.
 //!
-//! The 211 named exceptions of `workflow_state.py` are a separate slice (3a);
-//! until it lands in this crate the few classes these functions raise are
-//! named here by their Python class name, with the exact message text.
+//! The exceptions are slice 3a's [`WorkflowError`] (named classes and builtins).
 
 use serde_json::Value;
 
+use crate::errors::WorkflowError;
 use crate::git::GitError;
 use crate::pyfmt::{py_repr_str, Utf8DecodeError};
 use crate::pyjson::LoadsError;
@@ -17,23 +16,26 @@ use crate::pyjson::LoadsError;
 pub enum Error {
     /// `subprocess` / `UnicodeDecodeError` / `RuntimeError` raised by the git seam.
     Git(GitError),
-    /// Any other exception: its class name and `str(exc)`.
-    Named { class: String, message: String },
+    /// A named workflow exception or a Python builtin, from slice 3a's exception model.
+    Workflow(WorkflowError),
 }
 
 impl Error {
-    pub fn named(class: &str, message: impl Into<String>) -> Self {
-        Error::Named {
-            class: class.to_owned(),
-            message: message.into(),
-        }
+    /// A class of `workflow_state.py`'s exception table (`WorkflowError::new`).
+    pub fn workflow(class: &str, message: impl Into<String>) -> Self {
+        Error::Workflow(WorkflowError::new(class, message))
+    }
+
+    /// A Python builtin class (`ValueError`, `IndexError`, ...).
+    pub fn builtin(class: &'static str, message: impl Into<String>) -> Self {
+        Error::Workflow(WorkflowError::builtin(class, message))
     }
 
     /// `type(exc).__name__`.
     pub fn class_name(&self) -> &str {
         match self {
             Error::Git(e) => e.class_name(),
-            Error::Named { class, .. } => class,
+            Error::Workflow(e) => e.class(),
         }
     }
 
@@ -41,7 +43,7 @@ impl Error {
     pub fn message(&self) -> String {
         match self {
             Error::Git(e) => e.to_string(),
-            Error::Named { message, .. } => message.clone(),
+            Error::Workflow(e) => e.message().to_owned(),
         }
     }
 
@@ -65,15 +67,25 @@ impl From<GitError> for Error {
     }
 }
 
+impl From<WorkflowError> for Error {
+    fn from(e: WorkflowError) -> Self {
+        Error::Workflow(e)
+    }
+}
+
 impl From<LoadsError> for Error {
     fn from(e: LoadsError) -> Self {
-        Error::named(e.class_name(), e.message())
+        let class = match e {
+            LoadsError::Decode(_) => "JSONDecodeError",
+            _ => "ValueError",
+        };
+        Error::builtin(class, e.message())
     }
 }
 
 impl From<Utf8DecodeError> for Error {
     fn from(e: Utf8DecodeError) -> Self {
-        Error::named("UnicodeDecodeError", e.to_string())
+        Error::builtin("UnicodeDecodeError", e.to_string())
     }
 }
 
@@ -226,7 +238,7 @@ fn strerror(errno: i32) -> Option<&'static str> {
 /// The Python exception a failed `open(path)` raises: class and `str(exc)`.
 pub fn os_error_for_path(e: &std::io::Error, path_text: &str) -> Error {
     let errno = e.raw_os_error().unwrap_or(0);
-    let class = match errno {
+    let class: &'static str = match errno {
         2 => "FileNotFoundError",
         13 => "PermissionError",
         20 => "NotADirectoryError",
@@ -237,7 +249,7 @@ pub fn os_error_for_path(e: &std::io::Error, path_text: &str) -> Error {
         let full = e.to_string();
         full.split(" (os error").next().unwrap_or("").to_owned()
     });
-    Error::named(
+    Error::builtin(
         class,
         format!("[Errno {errno}] {text}: {}", py_repr_str(path_text)),
     )

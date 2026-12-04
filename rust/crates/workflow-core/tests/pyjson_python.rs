@@ -13,8 +13,11 @@ import json, sys
 out = []
 for t in json.load(sys.stdin):
     try:
-        json.loads(t)
-        out.append(["ok", ""])
+        v = json.loads(t)
+        try:
+            out.append(["ok", json.dumps(v, ensure_ascii=True)])
+        except Exception:
+            out.append(["ok", ""])
     except json.JSONDecodeError as e:
         out.append(["JSONDecodeError", str(e)])
     except ValueError as e:
@@ -23,6 +26,30 @@ for t in json.load(sys.stdin):
         out.append(["RecursionError", ""])
 print(json.dumps(out))
 "#;
+
+/// The value keeps the token `-0` (D-008 canonicalises it when writing); Python's int is `0`.
+fn canon(s: &str) -> String {
+    let b = s.as_bytes();
+    let mut out = String::new();
+    let mut i = 0;
+    while i < b.len() {
+        let prev_digit = i > 0 && b[i - 1].is_ascii_digit();
+        let next = b.get(i + 2).copied().unwrap_or(b' ');
+        if b[i] == b'-'
+            && b.get(i + 1) == Some(&b'0')
+            && !prev_digit
+            && !next.is_ascii_digit()
+            && next != b'.'
+        {
+            out.push('0');
+            i += 2;
+        } else {
+            out.push(b[i] as char);
+            i += 1;
+        }
+    }
+    out
+}
 
 fn corpus() -> Vec<String> {
     let docs = [
@@ -39,6 +66,53 @@ fn corpus() -> Vec<String> {
         "\"\\x\"",
         "\"abc\ndef\"",
         "\u{feff}{}",
+        // Named vectors: trailing and missing commas, bad escapes, control
+        // characters, a BOM, empty and whitespace-only input, and multi-line
+        // documents so that line and column differ from the char offset.
+        "{\"a\": 1,\n \"b\": 2,\n}",
+        "[1,\n 2,\n 3,\n]",
+        "{\"a\": 1\n \"b\": 2}",
+        "[1 2]",
+        "[1,, 2]",
+        "{\"a\" 1}",
+        "{\"a\": }",
+        "{,}",
+        "[,]",
+        "{\"a\":1}}",
+        "{\"a\": \"\\q\"}",
+        "{\"a\": \"\\u12G4\"}",
+        "{\"a\": \"\\ud800\\u12\"}",
+        "{\"a\": \"line\nbreak\"}",
+        "{\"a\": \"tab\there\"}",
+        "{\"a\": \"nul\u{0}x\"}",
+        "{\"a\": \"unterminated",
+        "\u{feff}[1]",
+        "\u{feff}",
+        "",
+        " ",
+        "\n\n\t \r\n",
+        "{\"a\":\n\n   [1,\n   2,,]}",
+        "{\"dup\": 1, \"x\": 2, \"dup\": 3}",
+        "{\"é\": \"ü\n\", \"z\": [ ]}",
+        "[1, 2, 3",
+        "{\"a\": [1, 2",
+        "{\"a\"",
+        "{\"a\":",
+        "{\"a\": 1",
+        "{\"a\": 1,",
+        "[",
+        "{",
+        "[[[",
+        "tru",
+        "-",
+        "-x",
+        "1e",
+        "1.",
+        ".5",
+        "+1",
+        "0x10",
+        "\u{0}",
+        "'a'",
     ];
     let mut out = Vec::new();
     for d in docs {
@@ -99,7 +173,16 @@ fn loads_matches_json_loads() {
     for (t, w) in texts.iter().zip(&want) {
         let got: Result<Value, LoadsError> = loads(t);
         let ok = match (&got, w[0].as_str()) {
-            (Ok(_), "ok") => true,
+            (Ok(v), "ok") => {
+                // Same value, same key order (duplicates: first position, last value).
+                let want: Value = serde_json::from_str(&w[1]).expect("python's dumps");
+                if canon(&v.to_string()) == canon(&want.to_string()) {
+                    true
+                } else {
+                    bad.push(format!("{t:?}\n  rust {v}\n  py   {want}"));
+                    true
+                }
+            }
             // Python accepts, the state reader refuses (D-007).
             (Err(LoadsError::OutOfDomain(_)), "ok") => true,
             (Err(LoadsError::OutOfDomain(_)), "RecursionError") => true,

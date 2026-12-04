@@ -25,11 +25,9 @@ use crate::git::{
 use crate::json::canonical_state_bytes;
 use crate::pyfmt::{py_repr_str, py_strip};
 use crate::pyjson::{loads, loads_bytes, LoadsBytesError, LoadsError};
+use crate::state_reader::load_json;
 use crate::trailers::commit_trailers;
-use crate::wferr::{
-    os_error_for_path, py_eq, py_eq_opt, py_path_join, py_repr_json, py_split_ws, py_truthy,
-    py_type_name, Error,
-};
+use crate::wferr::{py_eq, py_eq_opt, py_repr_json, py_split_ws, py_truthy, py_type_name, Error};
 
 /// `DEFAULT_STATE_PATH.as_posix()` (workflow_state.py:211).
 pub const DEFAULT_STATE_PATH: &str = "docs/ai-workflow/WORKFLOW_STATE.json";
@@ -156,7 +154,7 @@ pub fn verify_staged_blob_sha256(
     )?;
     let actual = sha256_hex(&content);
     if actual != expected_sha256 {
-        return Err(Error::named(
+        return Err(Error::workflow(
             "StagedBlobMismatchError",
             format!(
                 "{rel_path}: staged blob sha256 {actual} does not match the sha256 \
@@ -189,14 +187,14 @@ pub fn blob_mode_and_sha_at_commit(
 /// `a, b, c = parts`: the `ValueError` texts CPython 3.14 gives.
 fn unpack3(parts: &[&str]) -> Result<(), Error> {
     match parts.len().cmp(&3) {
-        std::cmp::Ordering::Less => Err(Error::named(
+        std::cmp::Ordering::Less => Err(Error::builtin(
             "ValueError",
             format!(
                 "not enough values to unpack (expected 3, got {})",
                 parts.len()
             ),
         )),
-        std::cmp::Ordering::Greater => Err(Error::named(
+        std::cmp::Ordering::Greater => Err(Error::builtin(
             "ValueError",
             format!(
                 "too many values to unpack (expected 3, got {})",
@@ -232,7 +230,7 @@ pub fn pin_plan_approval_state_blob(
         GitEnv::Inherit,
     )?;
     if !py_strip(&already).is_empty() {
-        return Err(Error::named(
+        return Err(Error::workflow(
             "DirtyIndexBeforeStagingError",
             format!(
                 "{state_path} is already staged and differs from HEAD before \
@@ -274,8 +272,7 @@ fn hash_object_stdin(
 ) -> Result<String, Error> {
     let out = run_bytes(git, argv, repo_root, GitEnv::Inherit, Some(data))?;
     if let Some(pos) = out.iter().position(|b| !b.is_ascii()) {
-        return Err(Error::named(
-            "UnicodeDecodeError",
+        return Err(Error::builtin("UnicodeDecodeError",
             format!(
                 "'ascii' codec can't decode byte 0x{:02x} in position {pos}: ordinal not in range(128)",
                 out[pos]
@@ -302,7 +299,7 @@ pub fn verify_staged_plan_approval_state_blob(
     )?;
     let actual = sha256_hex(&content);
     if actual != expected_sha256 {
-        return Err(Error::named(
+        return Err(Error::workflow(
             "StagedStateBlobMismatchError",
             format!(
                 "{state_path}: staged blob sha256 {actual} does not match the sha256 \
@@ -356,7 +353,7 @@ fn read_state_doc(
     }
     let meta = line.split('\t').next().unwrap_or("");
     let parts = py_split_ws(meta);
-    let index_error = || Error::named("IndexError", "list index out of range");
+    let index_error = || Error::builtin("IndexError", "list index out of range");
     let mode = parts.first().ok_or_else(index_error)?;
     let blob_sha = parts.get(2).ok_or_else(index_error)?;
     if *mode != "100644" && *mode != "100755" {
@@ -540,7 +537,7 @@ pub fn identity_query_at_commit(
 fn attr_get<'a>(v: &'a Value, key: &str) -> Result<Option<&'a Value>, Error> {
     match v {
         Value::Object(m) => Ok(m.get(key)),
-        other => Err(Error::named(
+        other => Err(Error::builtin(
             "AttributeError",
             format!("'{}' object has no attribute 'get'", py_type_name(other)),
         )),
@@ -564,7 +561,7 @@ pub fn checkpoint_entry_at(
         repo_root,
         GitEnv::Inherit,
     )?;
-    let mismatch = |m: String| Error::named("CheckpointOwnershipStateMismatchError", m);
+    let mismatch = |m: String| Error::workflow("CheckpointOwnershipStateMismatchError", m);
     if shown.status != 0 {
         if required {
             return Err(mismatch(format!(
@@ -608,7 +605,7 @@ pub fn checkpoint_entry_at(
 }
 
 fn torn(commit: &str, checkpoint_id: &str, exc: &str) -> Error {
-    Error::named(
+    Error::workflow(
         "CheckpointOwnershipStateMismatchError",
         format!(
             "the {DEFAULT_STATE_PATH} committed at {commit} is not valid JSON ({exc}) -- \
@@ -628,7 +625,7 @@ pub fn assert_no_commit_past_start(
     start_commit: &Value,
     baseline: Option<&Value>,
 ) -> Result<(), Error> {
-    let mismatch = |m: String| Error::named("CheckpointOwnershipStateMismatchError", m);
+    let mismatch = |m: String| Error::workflow("CheckpointOwnershipStateMismatchError", m);
     let cid = py_repr_str(checkpoint_id);
     let mut resolved: Option<String> = None;
     if let Value::String(s) = start_commit {
@@ -773,7 +770,7 @@ fn gate_evidence_pr(work_item: &Value) -> Result<Option<Value>, Error> {
         Value::Array(items) => {
             for item in items {
                 if matches!(item, Value::Array(_) | Value::Object(_)) {
-                    return Err(Error::named(
+                    return Err(Error::builtin(
                         "TypeError",
                         format!(
                             "cannot use '{0}' as a set element (unhashable type: '{0}')",
@@ -787,14 +784,14 @@ fn gate_evidence_pr(work_item: &Value) -> Result<Option<Value>, Error> {
                 .iter()
                 .any(|i| i.as_str().is_some_and(|k| GATE_EVIDENCE_KEYS.contains(&k)))
             {
-                return Err(Error::named(
+                return Err(Error::builtin(
                     "TypeError",
                     "list indices must be integers or slices, not str",
                 ));
             }
             Ok(None)
         }
-        other => Err(Error::named(
+        other => Err(Error::builtin(
             "TypeError",
             format!("'{}' object is not iterable", py_type_name(other)),
         )),
@@ -813,7 +810,7 @@ fn get_eq(a: Option<&Value>, b: Option<&Value>) -> bool {
 
 fn scope_outside_equal(head: &Value, working: &Value, scope: &Scope) -> Result<bool, Error> {
     let attr = |v: &Value, name: &str| {
-        Error::named(
+        Error::builtin(
             "AttributeError",
             format!("'{}' object has no attribute '{name}'", py_type_name(v)),
         )
@@ -836,7 +833,7 @@ fn scope_outside_equal(head: &Value, working: &Value, scope: &Scope) -> Result<b
             let items_head = h.get("work_items").unwrap_or(&empty);
             let items_work = w.get("work_items").unwrap_or(&empty);
             let (Value::Object(ih), Value::Object(iw)) = (items_head, items_work) else {
-                return Err(Error::named(
+                return Err(Error::builtin(
                     "TypeError",
                     "work_items of the state is not an object (outside the parity domain)",
                 ));
@@ -876,7 +873,7 @@ fn scoped_state_from(head: &Value, working: &Value, scope: &Scope) -> Result<Val
                 .entry("work_items")
                 .or_insert_with(|| Value::Object(Map::new()));
             let Value::Object(items) = slot else {
-                return Err(Error::named(
+                return Err(Error::builtin(
                     "TypeError",
                     "work_items of the state is not an object (outside the parity domain)",
                 ));
@@ -906,22 +903,6 @@ fn scoped_state_from(head: &Value, working: &Value, scope: &Scope) -> Result<Val
     Ok(Value::Object(scoped))
 }
 
-/// `_load_json(path)` (workflow_state.py:1716) for the state file: `None` when
-/// the file is absent, `CorruptJsonError` when it does not parse.
-fn load_state_file(path: &str) -> Result<Option<Value>, Error> {
-    let bytes = match std::fs::read(path) {
-        Ok(b) => b,
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(None),
-        Err(e) => return Err(os_error_for_path(&e, path)),
-    };
-    let text = crate::pyfmt::decode_text_mode(&bytes)?;
-    match loads(&text) {
-        Ok(v) => Ok(Some(v)),
-        Err(LoadsError::Decode(m)) => Err(Error::named("CorruptJsonError", format!("{path}: {m}"))),
-        Err(e) => Err(e.into()),
-    }
-}
-
 /// `stage_scoped_state(repo_root, scope)` (workflow_state.py:20988): item- or
 /// top-level-scoped staging of `WORKFLOW_STATE.json`. Returns whether it staged.
 pub fn stage_scoped_state(
@@ -933,8 +914,8 @@ pub fn stage_scoped_state(
     if !py_truthy(&head) {
         return Ok(false);
     }
-    let state_file = py_path_join(&repo_root.to_string_lossy(), DEFAULT_STATE_PATH);
-    let Some(working) = load_state_file(&state_file)? else {
+    // `_load_json(repo_root / DEFAULT_STATE_PATH)` (workflow_state.py:1716), slice 3a's reader.
+    let Some(working) = load_json(&repo_root.join(DEFAULT_STATE_PATH))? else {
         return Ok(false);
     };
     if !matches!(working, Value::Object(_)) {
@@ -958,7 +939,7 @@ pub fn stage_scoped_state(
         GitEnv::Inherit,
     )?;
     if !py_strip(&already).is_empty() {
-        return Err(Error::named(
+        return Err(Error::workflow(
             "DirtyIndexBeforeStagingError",
             format!(
                 "{DEFAULT_STATE_PATH} is already staged and differs from HEAD before scoped \
@@ -971,7 +952,7 @@ pub fn stage_scoped_state(
         .map(|(m, _)| m)
         .unwrap_or_else(|| FALLBACK_STATE_BLOB_MODE.to_owned());
     let bytes =
-        canonical_state_bytes(&scoped).map_err(|e| Error::named("ValueError", e.to_string()))?;
+        canonical_state_bytes(&scoped).map_err(|e| Error::builtin("ValueError", e.to_string()))?;
     let blob_sha = hash_object_stdin(
         git,
         repo_root,

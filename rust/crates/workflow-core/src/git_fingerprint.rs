@@ -60,7 +60,7 @@ pub fn resolve_base(git: &dyn GitRunner, repo_root: &Path, base: &str) -> Result
     ) {
         Ok((_, out)) => out,
         Err(e) if e.is_called_process() => {
-            return Err(Error::named(
+            return Err(Error::workflow(
                 "AmbiguousBaseError",
                 format!(
                     "base {} does not resolve to exactly one commit",
@@ -72,7 +72,7 @@ pub fn resolve_base(git: &dyn GitRunner, repo_root: &Path, base: &str) -> Result
     };
     let resolved = py_strip(&out);
     if resolved.chars().count() != 40 {
-        return Err(Error::named(
+        return Err(Error::workflow(
             "AmbiguousBaseError",
             format!(
                 "base {} resolved to unexpected value: {}",
@@ -119,7 +119,7 @@ pub fn read_bytes_at_source(
         GitEnv::Inherit,
     )?;
     if out.status != 0 {
-        return Err(Error::named(
+        return Err(Error::builtin(
             "FileNotFoundError",
             format!(
                 "{} not found at {}",
@@ -155,7 +155,7 @@ pub fn path_exists_at_source(
 }
 
 fn invalid_path(msg: String) -> Error {
-    Error::named("InvalidPlanStageMetadataPathError", msg)
+    Error::workflow("InvalidPlanStageMetadataPathError", msg)
 }
 
 /// `_validate_repo_relative_path_grammar(field_name, value)` (workflow_fingerprint.py:924):
@@ -285,14 +285,14 @@ pub fn validate_plan_stage_metadata_path(
 fn split_meta(meta: &str) -> Result<(&str, &str), Error> {
     let parts: Vec<&str> = meta.split(' ').collect();
     match parts.len().cmp(&3) {
-        std::cmp::Ordering::Less => Err(Error::named(
+        std::cmp::Ordering::Less => Err(Error::builtin(
             "ValueError",
             format!(
                 "not enough values to unpack (expected 3, got {})",
                 parts.len()
             ),
         )),
-        std::cmp::Ordering::Greater => Err(Error::named(
+        std::cmp::Ordering::Greater => Err(Error::builtin(
             "ValueError",
             format!(
                 "too many values to unpack (expected 3, got {})",
@@ -337,7 +337,7 @@ pub fn snapshot_commit(
     let parts: Vec<&str> = meta.split(' ').collect();
     let (mode, obj_type) = split_meta(meta)?;
     if obj_type != "blob" {
-        return Err(Error::named("UnsupportedPathTypeError", rel_path));
+        return Err(Error::workflow("UnsupportedPathTypeError", rel_path));
     }
     m.insert("exists".into(), Value::Bool(true));
     m.insert("mode".into(), Value::String(mode.to_owned()));
