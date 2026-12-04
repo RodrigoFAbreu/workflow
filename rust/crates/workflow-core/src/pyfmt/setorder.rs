@@ -31,6 +31,21 @@ fn py_hash(v: &Value) -> Option<i64> {
     }
 }
 
+/// `hash(value)`; with `standin` a str, whose real hash is seeded and so not reproducible, is
+/// hashed by a fixed FNV-1a stand-in (one of the orders a seed can give: DIV-HASH-SEED-ORDER).
+fn hash_of(v: &Value, standin: bool) -> Option<i64> {
+    match v {
+        Value::String(s) if standin => {
+            let mut h: u64 = 0xcbf2_9ce4_8422_2325;
+            for b in s.bytes() {
+                h = (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3);
+            }
+            Some(h as i64)
+        }
+        _ => py_hash(v),
+    }
+}
+
 #[derive(Clone)]
 enum Slot {
     Empty,
@@ -161,19 +176,35 @@ impl Table {
     /// `set_copy`: a new set filled by `set_merge`.
     fn copy(&self) -> Table {
         let mut new = Table::new();
-        if (new.fill + self.used) * 5 >= new.mask() * 3 {
-            new.resize((new.used + self.used) * 2);
-        }
-        if new.fill == 0 && new.mask() == self.mask() && self.fill == self.used {
-            new.slots = self.slots.clone();
-        } else {
-            for (h, k, v) in self.entries() {
-                Self::insert_clean(&mut new.slots, h, k, v);
-            }
-        }
-        new.fill = self.used;
-        new.used = self.used;
+        new.merge(self);
         new
+    }
+
+    /// `set_merge(self, other)`.
+    fn merge(&mut self, other: &Table) {
+        if other.used == 0 {
+            return;
+        }
+        if (self.fill + other.used) * 5 >= self.mask() * 3 {
+            self.resize((self.used + other.used) * 2);
+        }
+        if self.fill == 0 && self.mask() == other.mask() && other.fill == other.used {
+            self.slots = other.slots.clone();
+            self.fill = other.used;
+            self.used = other.used;
+            return;
+        }
+        if self.fill == 0 {
+            for (h, k, v) in other.entries() {
+                Self::insert_clean(&mut self.slots, h, k, v);
+            }
+            self.fill = other.used;
+            self.used = other.used;
+            return;
+        }
+        for (h, k, v) in other.entries() {
+            self.add(h, k, v);
+        }
     }
 
     fn discard(&mut self, hash: i64, key: &PyKey) {
@@ -183,6 +214,33 @@ impl Table {
             self.used -= 1;
         }
     }
+}
+
+/// `so - other` in the order Python iterates it (`set_difference`'s two strategies), `other`
+/// given by its element count and a membership test.
+fn difference_of(
+    so: &Table,
+    other_len: usize,
+    other_contains: impl Fn(&PyKey) -> bool,
+) -> Vec<Value> {
+    if (so.used >> 2) > other_len {
+        // `set_copy_and_difference`: copy, then discard what `other` holds
+        // (other's own table order does not matter: discards do not move elements)
+        let mut result = so.copy();
+        for (h, k, _) in so.entries() {
+            if other_contains(&k) {
+                result.discard(h, &k);
+            }
+        }
+        return result.entries().into_iter().map(|(_, _, v)| v).collect();
+    }
+    let mut result = Table::new();
+    for (h, k, v) in so.entries() {
+        if !other_contains(&k) {
+            result.add(h, k, v);
+        }
+    }
+    result.entries().into_iter().map(|(_, _, v)| v).collect()
 }
 
 /// The elements of `ids_set - owned`, in the order Python iterates them, where `ids` are the
@@ -199,22 +257,96 @@ pub fn difference_order(
         let key = super::ops::py_key(v, super::ops::Hashing::SetElement).ok()?;
         so.add(hash, key, v.clone());
     }
-    if (so.used >> 2) > owned_len {
-        // `set_copy_and_difference`: copy, then discard what `owned` holds
-        // (owned's own table order does not matter: discards do not move elements)
-        let mut result = so.copy();
-        for (h, k, _) in so.entries() {
-            if owned_contains(&k) {
-                result.discard(h, &k);
+    Some(difference_of(&so, owned_len, owned_contains))
+}
+
+/// What `set(x)` is built from: a generic iterable (list, str: each element added) or a dict
+/// (its keys, after one presizing resize).
+#[derive(Debug, Clone, Copy)]
+pub enum SetSource<'a> {
+    Iterable(&'a [Value]),
+    DictKeys(&'a [Value]),
+}
+
+/// A CPython 3.14 `set` of hashable decoded JSON values (the elements must already be known to
+/// hash: a list or dict element is the caller's `TypeError`). An int, bool or `None` sits where
+/// CPython puts it; a str is hashed by a fixed stand-in (see `hash_of`), so a set holding one is
+/// ordered as one of the orders some `PYTHONHASHSEED` gives (DIV-HASH-SEED-ORDER).
+pub struct OrderedSet {
+    table: Table,
+}
+
+impl OrderedSet {
+    /// `set(source)`.
+    pub fn new(source: SetSource) -> Self {
+        let mut table = Table::new();
+        let (items, dict) = match source {
+            SetSource::Iterable(i) => (i, false),
+            SetSource::DictKeys(i) => (i, true),
+        };
+        if dict && (table.fill + items.len()) * 5 >= table.mask() * 3 {
+            table.resize((table.used + items.len()) * 2);
+        }
+        for v in items {
+            if let (Some(hash), Ok(key)) = (
+                hash_of(v, true),
+                super::ops::py_key(v, super::ops::Hashing::SetElement),
+            ) {
+                table.add(hash, key, v.clone());
             }
         }
-        return Some(result.entries().into_iter().map(|(_, _, v)| v).collect());
+        OrderedSet { table }
     }
-    let mut result = Table::new();
-    for (h, k, v) in so.entries() {
-        if !owned_contains(&k) {
-            result.add(h, k, v);
-        }
+
+    /// `self | other` (`set_copy`, then `set_merge`).
+    pub fn union(&self, other: &OrderedSet) -> OrderedSet {
+        let mut table = self.table.copy();
+        table.merge(&other.table);
+        OrderedSet { table }
     }
-    Some(result.entries().into_iter().map(|(_, _, v)| v).collect())
+
+    /// `self - {excluded}` as the elements in iteration order.
+    pub fn difference_single(&self, excluded: &Value) -> Vec<Value> {
+        let key = super::ops::py_key(excluded, super::ops::Hashing::SetElement).ok();
+        difference_of(&self.table, 1, |k| key.as_ref() == Some(k))
+    }
+
+    /// The elements in iteration order.
+    pub fn order(&self) -> Vec<Value> {
+        self.table
+            .entries()
+            .into_iter()
+            .map(|(_, _, v)| v)
+            .collect()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    fn items(v: &Value) -> Vec<Value> {
+        v.as_array().unwrap().clone()
+    }
+
+    #[test]
+    fn union_follows_slot_order() {
+        // None hashes to slot 0, 1 to slot 1, 2 to slot 2 of the eight-slot table.
+        let a = items(&json!([1, null, 2]));
+        let set = OrderedSet::new(SetSource::Iterable(&a));
+        assert_eq!(set.order(), items(&json!([null, 1, 2])));
+        let b = items(&json!([8, true]));
+        let other = OrderedSet::new(SetSource::Iterable(&b));
+        // `True` is `1`: one element, the first one added stays.
+        assert_eq!(set.union(&other).order(), items(&json!([null, 1, 2, 8])));
+    }
+
+    #[test]
+    fn difference_single_removes_the_excluded_element() {
+        let a = items(&json!([3, 1, 2]));
+        let set = OrderedSet::new(SetSource::Iterable(&a));
+        assert_eq!(set.difference_single(&json!(2)), items(&json!([1, 3])));
+        assert_eq!(set.difference_single(&json!("w")), items(&json!([1, 2, 3])));
+    }
 }

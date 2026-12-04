@@ -45,11 +45,13 @@ use crate::git_state::{
     attr_get, is_ancestor, read_committed_bytes, read_json_at_commit_or_empty, sha256_hex,
     stage_scoped_state, unpack3, Scope, DEFAULT_STATE_PATH,
 };
+use crate::pyfmt::ops::{py_get, py_iter, py_key, py_sorted, py_subscript, Hashing};
 use crate::pyfmt::os::oserror;
 use crate::pyfmt::os::{
     mkdir_parents_exist_ok, py_join, py_name, py_parent, py_realpath, read_bytes,
     rmtree_ignore_errors, unlink_missing_ok,
 };
+use crate::pyfmt::setorder::{OrderedSet, SetSource};
 use crate::pyfmt::{
     decode_text_mode, decode_utf8_strict, int_of_digits, is_decimal, is_digit, py_eq,
     py_repr_code_points, py_repr_list, py_repr_str, py_split_ws, py_str_value, py_strip, py_truthy,
@@ -115,48 +117,9 @@ fn empty_object() -> Value {
     Value::Object(Map::new())
 }
 
-// TODO(3c-1): use pyfmt::ops (Python get/[]/iter/set on JSON values) once 3c-1 is on main.
 /// `value.get(key, {})` with the `AttributeError` of a non-dict.
 fn get_or_empty(value: &Value, key: &str) -> R<Value> {
-    Ok(attr_get(value, key)?.cloned().unwrap_or_else(empty_object))
-}
-
-// TODO(3c-1): use pyfmt::ops (Python get/[]/iter/set on JSON values) once 3c-1 is on main.
-/// `value[key]` for a decoded JSON value: the `KeyError` of a missing key and the
-/// `TypeError` of a value that cannot be indexed by a string.
-fn subscript(value: &Value, key: &str) -> R<Value> {
-    match value {
-        Value::Object(m) => m
-            .get(key)
-            .cloned()
-            .ok_or_else(|| Error::builtin("KeyError", py_repr_str(key))),
-        Value::Array(_) => Err(Error::builtin(
-            "TypeError",
-            "list indices must be integers or slices, not str",
-        )),
-        Value::String(_) => Err(Error::builtin(
-            "TypeError",
-            "string indices must be integers, not 'str'",
-        )),
-        other => Err(Error::builtin(
-            "TypeError",
-            format!("'{}' object is not subscriptable", py_type_name(other)),
-        )),
-    }
-}
-
-// TODO(3c-1): use pyfmt::ops (Python get/[]/iter/set on JSON values) once 3c-1 is on main.
-/// `for x in value`: a list's elements, a dict's keys, a str's characters.
-fn py_iter(value: &Value) -> R<Vec<Value>> {
-    match value {
-        Value::Array(a) => Ok(a.clone()),
-        Value::Object(m) => Ok(m.keys().map(|k| Value::String(k.clone())).collect()),
-        Value::String(s) => Ok(s.chars().map(|c| Value::String(c.to_string())).collect()),
-        other => Err(Error::builtin(
-            "TypeError",
-            format!("'{}' object is not iterable", py_type_name(other)),
-        )),
-    }
+    Ok(py_get(value, key)?.cloned().unwrap_or_else(empty_object))
 }
 
 // ---------------------------------------------------------------------------
@@ -213,13 +176,24 @@ fn repr_sorted(paths: &BTreeSet<PyStr>) -> String {
     format!("[{}]", items.join(", "))
 }
 
+/// `actual - set(expected_paths)` and the elements of `set(expected_paths)` in iteration order,
+/// `None` when nothing is unexpected (the callers sort the elements only then, so only then can
+/// unorderable members raise their `TypeError`). `expected_paths` is whatever the caller passed: a wrong type raises Python's
+/// error from `set(...)`.
 fn unexpected_and_expected(
     actual: &BTreeSet<PyStr>,
-    expected_paths: &[String],
-) -> (BTreeSet<PyStr>, BTreeSet<PyStr>) {
-    let expected: BTreeSet<PyStr> = expected_paths.iter().map(|p| units_of(p)).collect();
-    let unexpected = actual.difference(&expected).cloned().collect();
-    (unexpected, expected)
+    expected_paths: &Value,
+) -> R<Option<(BTreeSet<PyStr>, Vec<Value>)>> {
+    let expected = ordered_set(expected_paths)?.order();
+    let known: BTreeSet<PyStr> = expected
+        .iter()
+        .filter_map(|v| v.as_str().map(units_of))
+        .collect();
+    let unexpected: BTreeSet<PyStr> = actual.difference(&known).cloned().collect();
+    if unexpected.is_empty() {
+        return Ok(None);
+    }
+    Ok(Some((unexpected, expected)))
 }
 
 /// `assert_staged_path_set_within(repo_root, expected_paths)`
@@ -228,7 +202,7 @@ fn unexpected_and_expected(
 pub fn assert_staged_path_set_within(
     git: &dyn GitRunner,
     repo_root: &Path,
-    expected_paths: &[String],
+    expected_paths: &Value,
 ) -> R<()> {
     let actual = git_path_set(
         git,
@@ -243,15 +217,14 @@ pub fn assert_staged_path_set_within(
         ],
         repo_root,
     )?;
-    let (unexpected, expected) = unexpected_and_expected(&actual, expected_paths);
-    if !unexpected.is_empty() {
+    if let Some((unexpected, expected)) = unexpected_and_expected(&actual, expected_paths)? {
         return Err(Error::workflow(
             "UnexpectedStagedPathSetError",
             format!(
                 "staged diff includes unexpected paths {}, outside the resolved \
                  approval-commit member set {}",
                 repr_sorted(&unexpected),
-                repr_sorted(&expected)
+                repr_values(&py_sorted(&expected)?)
             ),
         ));
     }
@@ -265,7 +238,7 @@ pub fn assert_committed_path_set_matches(
     git: &dyn GitRunner,
     repo_root: &Path,
     commit: &str,
-    expected_paths: &[String],
+    expected_paths: &Value,
 ) -> R<()> {
     let actual = git_path_set(
         git,
@@ -280,15 +253,14 @@ pub fn assert_committed_path_set_matches(
         ],
         repo_root,
     )?;
-    let (unexpected, expected) = unexpected_and_expected(&actual, expected_paths);
-    if !unexpected.is_empty() {
+    if let Some((unexpected, expected)) = unexpected_and_expected(&actual, expected_paths)? {
         return Err(Error::workflow(
             "CommittedPathSetMismatchError",
             format!(
                 "commit {commit}'s own changed-path set includes unexpected paths {}, outside \
                  the resolved approval-commit member set {}",
                 repr_sorted(&unexpected),
-                repr_sorted(&expected)
+                repr_values(&py_sorted(&expected)?)
             ),
         ));
     }
@@ -481,10 +453,9 @@ pub fn git_identity(git: &dyn GitRunner, repo_root: &Path) -> R<(String, String,
         raw.to_owned()
     } else {
         let joined = py_join(repo_root, Path::new(raw));
-        let resolved = py_realpath(std::os::unix::ffi::OsStrExt::as_bytes(joined.as_os_str()))
-            .map_err(|e| oserror(&e, None, None))?;
+        let resolved = py_realpath(&joined)?;
         // A name that is not UTF-8 shows as its `\udcXX` escapes (DIV-NONUTF8-PATH-STR).
-        py_path_str(Path::new(std::ffi::OsStr::from_bytes(&resolved)))
+        py_path_str(&resolved)
     };
     Ok((top.clone(), common, top))
 }
@@ -722,39 +693,53 @@ pub fn symbolic_head_branch(git: &dyn GitRunner, cwd: &Path) -> R<Option<String>
     Ok(reference.strip_prefix("refs/heads/").map(str::to_owned))
 }
 
-fn realpath_of(text: &str) -> R<Vec<u8>> {
-    py_realpath(text.as_bytes()).map_err(|e| Error::from(oserror(&e, None, None)))
+/// `os.path.realpath(value)`: a str resolves, anything else is the `TypeError` of `os.fspath`.
+fn realpath_of(value: &Value) -> R<PathBuf> {
+    match value {
+        Value::String(s) => Ok(py_realpath(Path::new(s))?),
+        other => Err(Error::builtin(
+            "TypeError",
+            format!(
+                "expected str, bytes or os.PathLike object, not {}",
+                py_type_name(other)
+            ),
+        )),
+    }
 }
 
 /// `_find_probed_worktree(probe, root, git_dir)` (workflow_state.py:8144): the
 /// registered worktree whose real path, or else whose admin directory, matches a
-/// recorded identity.
+/// recorded identity. `root` and `git_dir` are the recorded values as decoded (a hand-edited
+/// one of another type raises Python's error).
 pub fn find_probed_worktree(
     git: &dyn GitRunner,
     probe_doc: &Value,
-    root: Option<&str>,
-    git_dir: Option<&str>,
+    root: &Value,
+    git_dir: &Value,
 ) -> R<Option<Value>> {
-    let real_root = match root {
-        Some(r) if !r.is_empty() => Some(realpath_of(r)?),
-        _ => None,
+    let real_root = if py_truthy(root) {
+        Some(realpath_of(root)?)
+    } else {
+        None
     };
-    let worktrees = py_iter(&subscript(probe_doc, "worktrees")?)?;
+    let worktrees = py_iter(py_subscript(probe_doc, "worktrees")?)?;
     if let Some(real_root) = &real_root {
         for worktree in &worktrees {
-            let real = subscript(worktree, "realpath")?;
-            if matches!(&real, Value::String(s) if s.as_bytes() == real_root.as_slice()) {
+            let real = py_subscript(worktree, "realpath")?;
+            if matches!(real, Value::String(s) if s.as_bytes() == real_root.as_os_str().as_bytes())
+            {
                 return Ok(Some(worktree.clone()));
             }
         }
     }
-    if let Some(git_dir) = git_dir.filter(|g| !g.is_empty()) {
-        for worktree in py_iter(&subscript(probe_doc, "worktrees")?)? {
-            let path = py_str_value(&subscript(&worktree, "path")?);
+    if py_truthy(git_dir) {
+        for worktree in py_iter(py_subscript(probe_doc, "worktrees")?)? {
+            let path = py_str_value(py_subscript(&worktree, "path")?);
             let out = probe(git, Path::new(&path), &["rev-parse", "--absolute-git-dir"])?;
             if out.status == 0 {
                 let text = decode_utf8_strict(&out.stdout)?;
-                if realpath_of(py_strip(&text))? == realpath_of(git_dir)? {
+                let probed = realpath_of(&Value::String(py_strip(&text).to_owned()))?;
+                if probed.as_os_str() == realpath_of(git_dir)?.as_os_str() {
                     return Ok(Some(worktree));
                 }
             }
@@ -948,30 +933,30 @@ pub fn materialize_census(
 ) -> R<()> {
     let prefix = format!("{}/", VERIFIER_SOURCE_ROOT.trim_end_matches('/'));
     for entry in census {
-        let rel = subscript(entry, "path")?;
+        let rel = py_subscript(entry, "path")?;
         let Value::String(rel) = rel else {
             return Err(Error::builtin(
                 "AttributeError",
                 format!(
                     "'{}' object has no attribute 'startswith'",
-                    py_type_name(&rel)
+                    py_type_name(rel)
                 ),
             ));
         };
-        let rel = rel.strip_prefix(prefix.as_str()).unwrap_or(&rel);
+        let rel = rel.strip_prefix(prefix.as_str()).unwrap_or(rel);
         let dest = py_join(scratch_dir, Path::new(rel));
         mkdir_parents_exist_ok(&py_parent(&dest))?;
-        let blob = subscript(entry, "blob")?;
+        let blob = py_subscript(entry, "blob")?;
         let Value::String(blob) = blob else {
             return Err(Error::builtin(
                 "TypeError",
                 format!(
                     "expected str, bytes or os.PathLike object, not {}",
-                    py_type_name(&blob)
+                    py_type_name(blob)
                 ),
             ));
         };
-        let bytes = hardened_run_bytes(git, &["cat-file", "blob", &blob], repo_root)?;
+        let bytes = hardened_run_bytes(git, &["cat-file", "blob", blob], repo_root)?;
         let mut file = std::fs::OpenOptions::new()
             .write(true)
             .create(true)
@@ -1257,41 +1242,18 @@ fn parent_and_commit_states(
     Ok((before, after))
 }
 
-// TODO(3c-1): use pyfmt::ops (Python get/[]/iter/set/in/sorted on JSON values) once 3c-1 is on main.
-/// `set(value)` of a decoded JSON value as ordered unique elements (`True` is `1`): a
-/// dict's keys, a list's hashable elements, a str's characters.
-fn set_of(value: &Value) -> R<Vec<Value>> {
-    let items: Vec<Value> = match value {
-        Value::Object(m) => m.keys().map(|k| Value::String(k.clone())).collect(),
-        Value::String(text) => text.chars().map(|c| Value::String(c.to_string())).collect(),
-        Value::Array(items) => {
-            for item in items {
-                if matches!(item, Value::Array(_) | Value::Object(_)) {
-                    return Err(Error::builtin(
-                        "TypeError",
-                        format!(
-                            "cannot use '{0}' as a set element (unhashable type: '{0}')",
-                            py_type_name(item)
-                        ),
-                    ));
-                }
-            }
-            items.clone()
-        }
-        other => {
-            return Err(Error::builtin(
-                "TypeError",
-                format!("'{}' object is not iterable", py_type_name(other)),
-            ))
-        }
-    };
-    let mut unique: Vec<Value> = Vec::new();
-    for item in items {
-        if !unique.iter().any(|u| py_eq(u, &item)) {
-            unique.push(item);
-        }
+/// `set(value)`: a list's hashable elements, a dict's keys, a str's characters, in the table
+/// order of CPython 3.14 (`pyfmt::setorder`).
+fn ordered_set(value: &Value) -> R<OrderedSet> {
+    let items = py_iter(value)?;
+    for item in &items {
+        py_key(item, Hashing::SetElement)?;
     }
-    Ok(unique)
+    Ok(OrderedSet::new(if matches!(value, Value::Object(_)) {
+        SetSource::DictKeys(&items)
+    } else {
+        SetSource::Iterable(&items)
+    }))
 }
 
 /// `key in container` for a container that Python treats as a dict (a list or str
@@ -1320,76 +1282,42 @@ fn py_contains(container: &Value, key: &Value) -> R<bool> {
     }
 }
 
-/// `container.get(key)`: `None` for a missing key, `AttributeError` for a non-dict.
-fn py_get(container: &Value, key: &Value) -> R<Value> {
-    match container {
-        Value::Object(m) => Ok(match key {
-            Value::String(k) => m.get(k).cloned().unwrap_or(Value::Null),
-            _ => Value::Null,
-        }),
-        other => Err(Error::builtin(
-            "AttributeError",
-            format!("'{}' object has no attribute 'get'", py_type_name(other)),
-        )),
-    }
+/// `container.get(key)`: `None` for a missing key, `AttributeError` for a non-dict. A
+/// non-str key is never in a decoded JSON dict.
+fn get_by_value(container: &Value, key: &Value) -> R<Value> {
+    let name = match key {
+        Value::String(k) => k.as_str(),
+        _ => "",
+    };
+    let found = py_get(container, name)?.cloned().unwrap_or(Value::Null);
+    Ok(if matches!(key, Value::String(_)) {
+        found
+    } else {
+        Value::Null
+    })
 }
 
-/// `{k for k in set(a) | set(b) - {exclude} if <differs>}` in set-iteration order
-/// (first appearance). `membership` adds the `(k in a) != (k in b)` test of the
-/// field and top-level diffs; without it a missing key reads as `None`.
+/// `{k for k in set(a) | set(b) - {exclude} if <differs>}` in the set-iteration order of
+/// CPython. `membership` adds the `(k in a) != (k in b)` test of the field and top-level
+/// diffs; without it a missing key reads as `None`.
 fn differing_keys(a: &Value, b: &Value, membership: bool, exclude: Option<&str>) -> R<Vec<Value>> {
-    let mut union = set_of(a)?;
-    for item in set_of(b)? {
-        if !union.iter().any(|u| py_eq(u, &item)) {
-            union.push(item);
-        }
-    }
-    let excluded = exclude.map(|e| Value::String(e.to_owned()));
-    union.retain(|k| excluded.as_ref().is_none_or(|e| !py_eq(k, e)));
+    let union = ordered_set(a)?.union(&ordered_set(b)?);
+    let keys = match exclude {
+        Some(e) => union.difference_single(&Value::String(e.to_owned())),
+        None => union.order(),
+    };
     let mut out = Vec::new();
-    for k in union {
+    for k in keys {
         let differs = if membership && py_contains(a, &k)? != py_contains(b, &k)? {
             true
         } else {
-            !py_eq(&py_get(a, &k)?, &py_get(b, &k)?)
+            !py_eq(&get_by_value(a, &k)?, &get_by_value(b, &k)?)
         };
         if differs {
             out.push(k);
         }
     }
     Ok(out)
-}
-
-/// `sorted(keys)`: all strings, or all numbers (`bool` included), else the
-/// `TypeError` of the first comparison Python makes (`keys[1] < keys[0]`).
-fn py_sorted(mut keys: Vec<Value>) -> R<Vec<Value>> {
-    let numeric = |v: &Value| matches!(v, Value::Number(_) | Value::Bool(_));
-    if keys.iter().all(|k| matches!(k, Value::String(_))) {
-        keys.sort_by(|x, y| x.as_str().cmp(&y.as_str()));
-    } else if keys.iter().all(numeric) {
-        let sign_digits = |v: &Value| crate::pyfmt::py_int(v).expect("numeric");
-        keys.sort_by(|x, y| {
-            let ((nx, dx), (ny, dy)) = (sign_digits(x), sign_digits(y));
-            let magnitude = dx.len().cmp(&dy.len()).then_with(|| dx.cmp(&dy));
-            match (nx, ny) {
-                (false, false) => magnitude,
-                (true, true) => magnitude.reverse(),
-                (true, false) => std::cmp::Ordering::Less,
-                (false, true) => std::cmp::Ordering::Greater,
-            }
-        });
-    } else if keys.len() > 1 {
-        let (first, second) = (&keys[0], &keys[1]);
-        return Err(Error::builtin(
-            "TypeError",
-            format!(
-                "'<' not supported between instances of '{}' and '{}'",
-                py_type_name(second),
-                py_type_name(first)
-            ),
-        ));
-    }
-    Ok(keys)
 }
 
 /// `repr(list)` of already-sorted keys.
@@ -1460,7 +1388,7 @@ pub fn forbidden_state_mutation(
     let (before, after) = parent_and_commit_states(git, repo_root, commit)?;
     let before_top = top_level_without_items(&before)?;
     let after_top = top_level_without_items(&after)?;
-    let changed_top = py_sorted(differing_keys(&before_top, &after_top, true, None)?)?;
+    let changed_top = py_sorted(&differing_keys(&before_top, &after_top, true, None)?)?;
     if !changed_top.is_empty() {
         return Ok(Some(format!(
             "top-level field(s) {}",
@@ -1469,7 +1397,7 @@ pub fn forbidden_state_mutation(
     }
     let before_items = get_or_empty(&before, "work_items")?;
     let after_items = get_or_empty(&after, "work_items")?;
-    let changed_others = py_sorted(differing_keys(
+    let changed_others = py_sorted(&differing_keys(
         &before_items,
         &after_items,
         true,

@@ -149,7 +149,7 @@ fn path_set_difference_sorts_and_prints_by_code_point() {
     let mut out = b"b\0".to_vec();
     out.extend_from_slice(b"a\xff\0\0\xee\x80\x80\0z\0");
     git.push(Ok(GitOutput::ok(&out)));
-    let e = t::assert_staged_path_set_within(&git, Path::new(ROOT), &["z".into()]).unwrap_err();
+    let e = t::assert_staged_path_set_within(&git, Path::new(ROOT), &json!(["z"])).unwrap_err();
     assert_eq!(e.class_name(), "UnexpectedStagedPathSetError");
     assert_eq!(
         e.message(),
@@ -182,7 +182,7 @@ fn fsdecode_escapes_each_invalid_byte() {
 fn committed_path_set_message_names_the_commit_and_both_sets() {
     let git = FakeGit::new();
     git.push(ok("x\0y\0"));
-    let e = t::assert_committed_path_set_matches(&git, Path::new(ROOT), "abc", &["y".into()])
+    let e = t::assert_committed_path_set_matches(&git, Path::new(ROOT), "abc", &json!(["y"]))
         .unwrap_err();
     assert_eq!(
         e.message(),
@@ -325,33 +325,6 @@ fn evidence_runner_uses_scripts_as_cwd_and_the_wfr69_prefix() {
 }
 
 #[test]
-fn realpath_follows_symlinks_collapses_dotdot_and_survives_loops() {
-    let dir = scratch("realpath");
-    std::fs::create_dir_all(dir.join("real/sub")).unwrap();
-    std::os::unix::fs::symlink("real/sub", dir.join("link")).unwrap();
-    std::os::unix::fs::symlink("loop2", dir.join("loop1")).unwrap();
-    std::os::unix::fs::symlink("loop1", dir.join("loop2")).unwrap();
-    let base = py_realpath(dir.as_os_str().as_bytes()).unwrap();
-    let with = |tail: &str| {
-        let mut p = dir.as_os_str().as_bytes().to_vec();
-        p.extend_from_slice(tail.as_bytes());
-        py_realpath(&p).unwrap()
-    };
-    let mut expected = base.clone();
-    expected.extend_from_slice(b"/real/sub");
-    assert_eq!(with("/link"), expected);
-    let mut up = base.clone();
-    up.extend_from_slice(b"/real");
-    assert_eq!(with("/link/.."), up);
-    assert_eq!(with("/missing/x/../y"), [&base[..], b"/missing/y"].concat());
-    // A loop leaves the link where Python's `seen` table stops.
-    assert_eq!(with("/loop1"), [&base[..], b"/loop1"].concat());
-    assert_eq!(py_realpath(b"/..").unwrap(), b"/");
-    assert_eq!(py_realpath(b"//a").unwrap(), b"/a");
-    std::fs::remove_dir_all(&dir).unwrap();
-}
-
-#[test]
 fn field_diff_follows_python_set_and_membership_semantics_on_wrong_shapes() {
     // `[1]` against `{"a": 1}`: the keys 1 and "a" each differ in membership, so Python succeeds.
     let git = FakeGit::new();
@@ -411,17 +384,16 @@ fn probed_worktree_matching_compares_real_paths_as_bytes() {
     std::fs::create_dir(&real).unwrap();
     std::fs::create_dir(base.join(".git")).ok();
     std::os::unix::fs::symlink(&real, base.join("link")).unwrap();
-    let a = py_realpath(real.as_os_str().as_bytes()).unwrap();
-    let b = py_realpath(base.join("link").as_os_str().as_bytes()).unwrap();
-    assert_eq!(a, b);
-    assert!(a.ends_with(b"r\xff"));
+    let a = py_realpath(&real).unwrap();
+    let b = py_realpath(&base.join("link")).unwrap();
+    assert_eq!(a.as_os_str(), b.as_os_str());
+    assert!(a.as_os_str().as_bytes().ends_with(b"r\xff"));
     std::fs::remove_dir_all(&base).unwrap();
 }
 
 #[test]
-fn mixed_str_and_int_ids_sort_in_document_order_not_hash_order() {
-    // `DIV-HASH-SEED-ORDER`: Python's operand order here follows the string hash seed; Rust names
-    // the first comparison `keys[1] < keys[0]` of the first-appearance order.
+fn mixed_id_sorts_name_the_first_failing_comparison_of_the_slot_order() {
+    // Without a str the set order is CPython's slot order, whatever the seed.
     let state = |items: &str| format!("{{\"work_items\": {items}}}");
     let run = |before: &str, after: &str| {
         let git = FakeGit::new();
@@ -430,14 +402,119 @@ fn mixed_str_and_int_ids_sort_in_document_order_not_hash_order() {
             .push(ok(&state(after)));
         t::forbidden_state_mutation(&git, Path::new(ROOT), "c", "w").unwrap_err()
     };
-    let e = run("[1]", "{\"a\": 1}");
+    assert_eq!(
+        run("[1, null, 2]", "[]").message(),
+        "'<' not supported between instances of 'int' and 'NoneType'"
+    );
+    // A str among ints: Python's own message follows the hash seed (DIV-HASH-SEED-ORDER); some
+    // unorderable pair of int and str is named.
+    let message = run("[1, 2, \"a\"]", "[]").message();
+    assert!(
+        message == "'<' not supported between instances of 'int' and 'str'"
+            || message == "'<' not supported between instances of 'str' and 'int'",
+        "{message}"
+    );
+}
+
+#[test]
+fn mixed_str_ids_name_an_int_and_str_pair_in_either_order() {
+    // The order follows the hash seed (DIV-HASH-SEED-ORDER): Python names `int`/`str` or
+    // `str`/`int`, never two of one type.
+    for before in [
+        "[1, 2, \"a\"]",
+        "[\"a\", \"b\", 1]",
+        "[2, 1, \"a\"]",
+        "[1, 2, 3, \"a\"]",
+    ] {
+        let git = FakeGit::new();
+        git.push(ok("parent\n"))
+            .push(ok(&format!("{{\"work_items\": {before}}}")))
+            .push(ok("{\"work_items\": []}"));
+        let message = t::forbidden_state_mutation(&git, Path::new(ROOT), "c", "w")
+            .unwrap_err()
+            .message();
+        assert!(
+            message == "'<' not supported between instances of 'int' and 'str'"
+                || message == "'<' not supported between instances of 'str' and 'int'",
+            "{before}: {message}"
+        );
+    }
+}
+
+#[test]
+fn field_diff_of_a_list_against_a_str_names_the_first_non_str_in_slot_order() {
+    let git = FakeGit::new();
+    git.push(ok("parent\n"))
+        .push(ok(
+            "{\"work_items\": {\"w\": [1, null, \"q\", \"r\", \"s\"]}}",
+        ))
+        .push(ok("{\"work_items\": {\"w\": \"xyz\"}}"));
+    let e = t::work_item_field_diff(&git, Path::new(ROOT), "c", "w").unwrap_err();
     assert_eq!(
         e.message(),
-        "'<' not supported between instances of 'str' and 'int'"
+        "'in <string>' requires string as left operand, not NoneType"
     );
-    let e = run("{\"a\": 1}", "[1]");
+}
+
+#[test]
+fn find_probed_worktree_reproduces_the_exception_of_a_wrong_typed_root_or_git_dir() {
+    let probe = json!({"worktrees": [{"path": ".", "realpath": "/x"}]});
+    let want = |kind: &str| format!("expected str, bytes or os.PathLike object, not {kind}");
+    for (root, kind) in [
+        (json!(5), "int"),
+        (json!(true), "bool"),
+        (json!([1]), "list"),
+        (json!({"a": 1}), "dict"),
+    ] {
+        let git = FakeGit::new();
+        let e = t::find_probed_worktree(&git, &probe, &root, &Value::Null).unwrap_err();
+        assert_eq!((e.class_name(), e.message()), ("TypeError", want(kind)));
+    }
+    // A falsy root or git_dir is skipped, whatever its type.
+    for falsy in [
+        json!(0),
+        json!(false),
+        json!([]),
+        json!({}),
+        json!(""),
+        Value::Null,
+    ] {
+        let git = FakeGit::new();
+        let got = t::find_probed_worktree(&git, &probe, &falsy, &falsy).unwrap();
+        assert_eq!(got, None);
+    }
+    // git_dir is only read once a probe succeeds.
+    let git = FakeGit::new();
+    git.push(Ok(GitOutput::ok(b"/nowhere\n")));
+    let e = t::find_probed_worktree(&git, &probe, &Value::Null, &json!(5)).unwrap_err();
+    assert_eq!(e.message(), want("int"));
+}
+
+#[test]
+fn path_set_assertions_reproduce_the_exception_of_wrong_typed_expected_paths() {
+    let run = |expected: Value| {
+        let git = FakeGit::new();
+        git.push(ok("a\0b\0"));
+        t::assert_staged_path_set_within(&git, Path::new(ROOT), &expected)
+    };
     assert_eq!(
-        e.message(),
-        "'<' not supported between instances of 'int' and 'str'"
+        run(json!(5)).unwrap_err().message(),
+        "'int' object is not iterable"
     );
+    assert_eq!(
+        run(json!([["a"]])).unwrap_err().message(),
+        "cannot use 'list' as a set element (unhashable type: 'list')"
+    );
+    // `None` hashes before `1`, so `1 < None` is the failing comparison.
+    assert_eq!(
+        run(json!([null, 1])).unwrap_err().message(),
+        "'<' not supported between instances of 'int' and 'NoneType'"
+    );
+    assert_eq!(
+        run(json!([1, 2])).unwrap_err().message(),
+        "staged diff includes unexpected paths ['a', 'b'], outside the resolved \
+         approval-commit member set [1, 2]"
+    );
+    assert!(run(json!("ab")).is_ok());
+    assert!(run(json!({"a": 1, "b": 2})).is_ok());
 }

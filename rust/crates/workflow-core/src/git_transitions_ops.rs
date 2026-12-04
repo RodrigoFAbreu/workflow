@@ -220,8 +220,8 @@ pub fn dispatch(
             t::find_probed_worktree(
                 &git,
                 a.raw(0, "probe")?,
-                a.optional_string(1, "root")?,
-                a.optional_string(2, "git_dir")?,
+                a.raw(1, "root")?,
+                a.raw(2, "git_dir")?,
             ),
             |v| value_frame(v.unwrap_or(Value::Null)),
         ),
@@ -425,22 +425,25 @@ pub fn dispatch(
         }
         "head_sha" => frame(t::head_sha(&git, root(0)?), Frame::Str),
         "assert_staged_path_set_within" => frame(
-            t::assert_staged_path_set_within(
-                &git,
-                root(0)?,
-                &owned_strings(&a, 1, "expected_paths")?,
-            ),
+            t::assert_staged_path_set_within(&git, root(0)?, a.raw(1, "expected_paths")?),
             null,
         ),
-        "assert_committed_path_set_matches" => frame(
-            t::assert_committed_path_set_matches(
-                &git,
-                root(0)?,
-                a.string(1, "commit")?,
-                &owned_strings(&a, 2, "expected_paths")?,
-            ),
-            null,
-        ),
+        "assert_committed_path_set_matches" => {
+            // The Python wrapper passes `tuple(expected_paths)`, which raises before git runs.
+            let expected = match crate::pyfmt::ops::py_iter(a.raw(2, "expected_paths")?) {
+                Ok(items) => Value::Array(items),
+                Err(e) => return Ok(Some(frame::<()>(Err(e.into()), null))),
+            };
+            frame(
+                t::assert_committed_path_set_matches(
+                    &git,
+                    root(0)?,
+                    a.string(1, "commit")?,
+                    &expected,
+                ),
+                null,
+            )
+        }
         _ => return crate::state_io_ops::dispatch(op, args, kwargs),
     };
     Ok(Some(f))

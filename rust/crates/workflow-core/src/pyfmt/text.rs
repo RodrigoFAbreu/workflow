@@ -399,7 +399,7 @@ fn decimal_value(c: char) -> Option<u8> {
 
 /// `int(text)` for a non-empty string of `isdigit()` characters, as the canonical
 /// decimal text (no leading zeros), or the `ValueError` message: a digit character
-/// that is not Nd (`'\u{b2}'`) is an invalid literal; more than 4300 digits (leading
+/// that is not Nd (`'\u{b2}'`) is an invalid literal (its `repr` cut at 200 characters, `%.200R`); more than 4300 digits (leading
 /// zeros count) exceeds the integer-string limit.
 pub fn int_of_digits(text: &str) -> Result<String, String> {
     let mut digits = String::with_capacity(text.len());
@@ -407,10 +407,9 @@ pub fn int_of_digits(text: &str) -> Result<String, String> {
         match decimal_value(c) {
             Some(v) => digits.push(char::from(b'0' + v)),
             None => {
-                return Err(format!(
-                    "invalid literal for int() with base 10: {}",
-                    py_repr_str(text)
-                ))
+                // `%.200R`: the repr cut to 200 characters, its closing quote with it.
+                let shown: String = py_repr_str(text).chars().take(200).collect();
+                return Err(format!("invalid literal for int() with base 10: {shown}"));
             }
         }
     }
@@ -510,6 +509,18 @@ pub fn py_split_ws(s: &str) -> Vec<&str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn int_of_digits_error_cuts_the_repr_at_200_characters_without_a_closing_quote() {
+        for (n, quoted) in [(198, true), (199, false), (200, false), (300, false)] {
+            let message = int_of_digits(&"\u{b2}".repeat(n)).unwrap_err();
+            let shown = message
+                .strip_prefix("invalid literal for int() with base 10: ")
+                .unwrap();
+            assert_eq!(shown.chars().count(), 200.min(n + 2));
+            assert_eq!(shown.ends_with('\''), quoted, "{n}");
+        }
+    }
 
     #[test]
     fn repr_quotes_and_escapes() {
