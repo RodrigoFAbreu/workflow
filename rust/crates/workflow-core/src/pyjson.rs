@@ -108,73 +108,163 @@ pub(crate) fn read(text: &str, check_bom: bool) -> Result<Value, Failure> {
     Parser::new(text, check_bom).run()
 }
 
-/// `json.loads(bytes)`: Python detects the encoding first. Only UTF-8, with or
-/// without a byte-order mark, is supported; a text that `json.detect_encoding`
-/// takes for UTF-16/32 is outside the parity domain ([`LoadsError::OutOfDomain`]).
-pub fn loads_bytes(bytes: &[u8]) -> Result<Value, LoadsBytesError> {
-    if let Some(name) = non_utf8_encoding(bytes) {
-        return Err(LoadsBytesError::Loads(LoadsError::OutOfDomain(format!(
-            "JSON text detected as {name} by json.detect_encoding, outside the parity domain (D-007)"
-        ))));
-    }
-    // `utf-8-sig` strips ONE byte-order mark; a second one stays in the text.
-    let body = bytes.strip_prefix(b"\xef\xbb\xbf").unwrap_or(bytes);
-    let text = match crate::pyfmt::decode_utf8_strict(body) {
-        Ok(t) => t,
-        Err(e) => {
-            // Python decodes with `surrogatepass`: an encoded surrogate (ED A0..BF xx)
-            // is accepted there (DIV-LONE-SURROGATE); everything else is an error.
-            let at = e.start;
-            if body.get(at) == Some(&0xed) && matches!(body.get(at + 1), Some(0xa0..=0xbf)) {
-                return Err(LoadsBytesError::Loads(LoadsError::OutOfDomain(
-                    "an encoded UTF-16 surrogate in JSON bytes (Python decodes it with surrogatepass), outside the parity domain (D-006, DIV-LONE-SURROGATE)".into(),
-                )));
-            }
-            return Err(LoadsBytesError::Unicode(e));
-        }
-    };
-    read(&text, false)
-        .map_err(LoadsError::from)
-        .map_err(LoadsBytesError::Loads)
+/// The codec `json.detect_encoding` picks, and the byte-order mark it consumes.
+#[derive(Clone, Copy)]
+enum Detected {
+    Utf8,
+    Utf16 { skip: usize, big_endian: bool },
+    Utf32 { skip: usize, big_endian: bool },
 }
 
-/// `json.detect_encoding(b)` for the encodings other than UTF-8 / UTF-8-with-BOM.
-fn non_utf8_encoding(b: &[u8]) -> Option<&'static str> {
-    if b.starts_with(&[0xff, 0xfe, 0, 0]) || b.starts_with(&[0, 0, 0xfe, 0xff]) {
-        return Some("utf-32");
+/// `json.detect_encoding(b)`: byte-order marks first, then the NUL pattern of
+/// the first four bytes (two for a two-byte input), else UTF-8 (with or
+/// without a BOM; the caller strips it).
+fn detect_encoding(b: &[u8]) -> Detected {
+    if b.starts_with(&[0xff, 0xfe, 0, 0]) {
+        return Detected::Utf32 {
+            skip: 4,
+            big_endian: false,
+        };
     }
-    if b.starts_with(&[0xfe, 0xff]) || b.starts_with(&[0xff, 0xfe]) {
-        return Some("utf-16");
+    if b.starts_with(&[0, 0, 0xfe, 0xff]) {
+        return Detected::Utf32 {
+            skip: 4,
+            big_endian: true,
+        };
+    }
+    if b.starts_with(&[0xff, 0xfe]) {
+        return Detected::Utf16 {
+            skip: 2,
+            big_endian: false,
+        };
+    }
+    if b.starts_with(&[0xfe, 0xff]) {
+        return Detected::Utf16 {
+            skip: 2,
+            big_endian: true,
+        };
     }
     if b.starts_with(b"\xef\xbb\xbf") {
-        return None;
+        return Detected::Utf8;
     }
     if b.len() >= 4 {
         if b[0] == 0 {
-            return Some(if b[1] != 0 { "utf-16-be" } else { "utf-32-be" });
+            return if b[1] != 0 {
+                Detected::Utf16 {
+                    skip: 0,
+                    big_endian: true,
+                }
+            } else {
+                Detected::Utf32 {
+                    skip: 0,
+                    big_endian: true,
+                }
+            };
         }
         if b[1] == 0 {
-            return Some(if b[2] != 0 || b[3] != 0 {
-                "utf-16-le"
+            return if b[2] != 0 || b[3] != 0 {
+                Detected::Utf16 {
+                    skip: 0,
+                    big_endian: false,
+                }
             } else {
-                "utf-32-le"
-            });
+                Detected::Utf32 {
+                    skip: 0,
+                    big_endian: false,
+                }
+            };
         }
     } else if b.len() == 2 {
         if b[0] == 0 {
-            return Some("utf-16-be");
+            return Detected::Utf16 {
+                skip: 0,
+                big_endian: true,
+            };
         }
         if b[1] == 0 {
-            return Some("utf-16-le");
+            return Detected::Utf16 {
+                skip: 0,
+                big_endian: false,
+            };
         }
     }
-    None
+    Detected::Utf8
+}
+
+/// `json.loads(bytes)`: `json.detect_encoding`, then a decode with
+/// `surrogatepass` (UTF-8, UTF-8 with BOM, UTF-16 and UTF-32, each endian), then
+/// the text reader. A lone surrogate that `surrogatepass` lets through is
+/// refused only when the text otherwise parses (DIV-LONE-SURROGATE): a decode
+/// error or a syntax error elsewhere is Python's own.
+pub fn loads_bytes(bytes: &[u8]) -> Result<Value, LoadsBytesError> {
+    let (text, lone) = match detect_encoding(bytes) {
+        Detected::Utf16 { skip, big_endian } => {
+            crate::pyfmt::decode_utf16_surrogatepass(bytes, skip, big_endian)
+                .map_err(LoadsBytesError::Codec)?
+        }
+        Detected::Utf32 { skip, big_endian } => {
+            crate::pyfmt::decode_utf32_surrogatepass(bytes, skip, big_endian)
+                .map_err(LoadsBytesError::Codec)?
+        }
+        Detected::Utf8 => decode_utf8_sig(bytes)?,
+    };
+    let value = read(&text, false)
+        .map_err(LoadsError::from)
+        .map_err(LoadsBytesError::Loads)?;
+    if lone {
+        return Err(LoadsBytesError::Loads(LoadsError::OutOfDomain(
+            "an encoded UTF-16 surrogate in JSON bytes (Python decodes it with surrogatepass), outside the parity domain (D-006, DIV-LONE-SURROGATE)".into(),
+        )));
+    }
+    Ok(value)
+}
+
+/// `bytes.decode('utf-8-sig', 'surrogatepass')`: the strict UTF-8 errors,
+/// except that `surrogatepass` accepts a whole encoded surrogate (ED A0..BF 80..BF)
+/// (a lone one becomes U+FFFD and sets the flag; the error positions stay the
+/// offsets of the BOM-stripped bytes).
+fn decode_utf8_sig(bytes: &[u8]) -> Result<(String, bool), LoadsBytesError> {
+    // `utf-8-sig` strips ONE byte-order mark; a second one stays in the text.
+    let skip = if bytes.starts_with(b"\xef\xbb\xbf") {
+        3
+    } else {
+        0
+    };
+    let mut text = String::new();
+    let mut lone = false;
+    let mut at = skip;
+    loop {
+        match crate::pyfmt::decode_utf8_strict(&bytes[at..]) {
+            Ok(t) => {
+                text.push_str(&t);
+                return Ok((text, lone));
+            }
+            Err(mut e) => {
+                let bad = at + e.start;
+                let tail = &bytes[bad..];
+                let surrogate = matches!(tail, [0xed, 0xa0..=0xbf, 0x80..=0xbf, ..]);
+                if !surrogate {
+                    // `utf-8-sig` positions count from after the byte-order mark
+                    e.start += at - skip;
+                    e.end += at - skip;
+                    return Err(LoadsBytesError::Unicode(e));
+                }
+                // the valid prefix of the failed decode, then the surrogate
+                text.push_str(std::str::from_utf8(&bytes[at..bad]).expect("valid up to the error"));
+                text.push('\u{fffd}');
+                lone = true;
+                at = bad + 3;
+            }
+        }
+    }
 }
 
 /// `json.loads(bytes)` failure: a decode error before parsing, or a parse error.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum LoadsBytesError {
     Unicode(crate::pyfmt::Utf8DecodeError),
+    /// A UTF-16 / UTF-32 decode error (`utf-16-le`...).
+    Codec(crate::pyfmt::CodecDecodeError),
     Loads(LoadsError),
 }
 

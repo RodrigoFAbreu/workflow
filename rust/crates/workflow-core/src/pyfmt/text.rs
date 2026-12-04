@@ -169,22 +169,152 @@ pub struct Utf8DecodeError {
 
 impl std::fmt::Display for Utf8DecodeError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        if self.end - self.start == 1 {
-            write!(
-                f,
-                "'utf-8' codec can't decode byte 0x{:02x} in position {}: {}",
-                self.byte, self.start, self.reason
-            )
+        write_decode_error(f, "utf-8", self.start, self.end, self.byte, self.reason)
+    }
+}
+
+/// CPython's `UnicodeDecodeError` text: one byte reads "byte 0x.. in position N",
+/// a range "bytes in position N-M".
+fn write_decode_error(
+    f: &mut std::fmt::Formatter<'_>,
+    codec: &str,
+    start: usize,
+    end: usize,
+    byte: u8,
+    reason: &str,
+) -> std::fmt::Result {
+    if end - start == 1 {
+        write!(
+            f,
+            "'{codec}' codec can't decode byte 0x{byte:02x} in position {start}: {reason}"
+        )
+    } else {
+        write!(
+            f,
+            "'{codec}' codec can't decode bytes in position {start}-{}: {reason}",
+            end - 1
+        )
+    }
+}
+
+/// A UTF-16 / UTF-32 decode failure (`errors='surrogatepass'`), with CPython's
+/// `UnicodeDecodeError` text. `codec` is the name CPython reports: the
+/// endian-specific one (`utf-16-le`...), also when a byte-order mark chose it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CodecDecodeError {
+    pub codec: &'static str,
+    pub start: usize,
+    pub end: usize,
+    pub byte: u8,
+    pub reason: &'static str,
+}
+
+impl std::fmt::Display for CodecDecodeError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write_decode_error(f, self.codec, self.start, self.end, self.byte, self.reason)
+    }
+}
+
+/// `bytes.decode(codec, 'surrogatepass')` for `utf-16-le`/`-be` over
+/// `bytes[skip..]` (`skip` is a consumed byte-order mark; positions still count
+/// from the start of `bytes`). A lone surrogate is accepted by `surrogatepass`
+/// but a Rust `String` cannot hold it: it becomes U+FFFD and the flag is set.
+/// Only an odd trailing byte fails.
+pub fn decode_utf16_surrogatepass(
+    bytes: &[u8],
+    skip: usize,
+    big_endian: bool,
+) -> Result<(String, bool), CodecDecodeError> {
+    let codec = if big_endian { "utf-16-be" } else { "utf-16-le" };
+    let body = &bytes[skip..];
+    let mut out = String::with_capacity(body.len() / 2);
+    let mut lone = false;
+    let unit = |i: usize| {
+        let pair = [body[2 * i], body[2 * i + 1]];
+        if big_endian {
+            u16::from_be_bytes(pair)
         } else {
-            write!(
-                f,
-                "'utf-8' codec can't decode bytes in position {}-{}: {}",
-                self.start,
-                self.end - 1,
-                self.reason
-            )
+            u16::from_le_bytes(pair)
+        }
+    };
+    let n = body.len() / 2;
+    let mut i = 0;
+    while i < n {
+        let u = unit(i);
+        i += 1;
+        match u {
+            0xd800..=0xdbff if i < n && (0xdc00..=0xdfff).contains(&unit(i)) => {
+                let c = 0x10000 + ((u32::from(u) - 0xd800) << 10) + (u32::from(unit(i)) - 0xdc00);
+                out.push(char::from_u32(c).expect("a surrogate pair is a scalar value"));
+                i += 1;
+            }
+            0xd800..=0xdfff => {
+                lone = true;
+                out.push('\u{fffd}');
+            }
+            _ => out.push(char::from_u32(u32::from(u)).expect("not a surrogate")),
         }
     }
+    if body.len() % 2 == 1 {
+        let at = skip + body.len() - 1;
+        return Err(CodecDecodeError {
+            codec,
+            start: at,
+            end: at + 1,
+            byte: bytes[at],
+            reason: "truncated data",
+        });
+    }
+    Ok((out, lone))
+}
+
+/// `bytes.decode(codec, 'surrogatepass')` for `utf-32-le`/`-be`; see
+/// [`decode_utf16_surrogatepass`]. A code point above 0x10FFFF and a trailing
+/// partial unit fail; D800..DFFF is a lone surrogate.
+pub fn decode_utf32_surrogatepass(
+    bytes: &[u8],
+    skip: usize,
+    big_endian: bool,
+) -> Result<(String, bool), CodecDecodeError> {
+    let codec = if big_endian { "utf-32-be" } else { "utf-32-le" };
+    let mut out = String::with_capacity(bytes.len() / 4);
+    let mut lone = false;
+    let mut at = skip;
+    while at < bytes.len() {
+        let Some(chunk) = bytes.get(at..at + 4) else {
+            return Err(CodecDecodeError {
+                codec,
+                start: at,
+                end: bytes.len(),
+                byte: bytes[at],
+                reason: "truncated data",
+            });
+        };
+        let quad = [chunk[0], chunk[1], chunk[2], chunk[3]];
+        let c = if big_endian {
+            u32::from_be_bytes(quad)
+        } else {
+            u32::from_le_bytes(quad)
+        };
+        match char::from_u32(c) {
+            Some(ch) => out.push(ch),
+            None if (0xd800..=0xdfff).contains(&c) => {
+                lone = true;
+                out.push('\u{fffd}');
+            }
+            None => {
+                return Err(CodecDecodeError {
+                    codec,
+                    start: at,
+                    end: at + 4,
+                    byte: bytes[at],
+                    reason: "code point not in range(0x110000)",
+                })
+            }
+        }
+        at += 4;
+    }
+    Ok((out, lone))
 }
 
 /// `bytes.decode("utf-8")` (strict).
