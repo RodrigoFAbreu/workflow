@@ -1,0 +1,18 @@
+{
+  "id": "state-load-repr-below-file-name",
+  "kind": "function",
+  "description": "a path below a regular file with such a name: NotADirectoryError with the exact repr",
+  "function": {
+    "python": "parity_wrappers.state_load",
+    "rust_op": "state.load",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "w ­​　͸😀'\"\\/state.json"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,18 @@
+{
+  "id": "state-load-repr-dir-name",
+  "kind": "function",
+  "description": "a directory whose name holds NBSP, soft hyphen, ZWSP, U+3000, unassigned, private-use, C1, emoji, quotes and a backslash: exact repr",
+  "function": {
+    "python": "parity_wrappers.state_load",
+    "rust_op": "state.load",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "w ­​　͸😀'\"\\"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

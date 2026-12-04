@@ -1,0 +1,21 @@
+{
+  "id": "state-load-perm-file-000",
+  "kind": "function",
+  "description": "state file mode 0o000: PermissionError at open, with the filename",
+  "function": {
+    "python": "parity_wrappers.state_load",
+    "rust_op": "state.load",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "sub/state.json"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "sub/state.json": "0o000"
+  }
+}

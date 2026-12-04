@@ -1,0 +1,18 @@
+{
+  "id": "state-load-path-dot",
+  "kind": "function",
+  "description": "the path '.' is a directory",
+  "function": {
+    "python": "parity_wrappers.state_load",
+    "rust_op": "state.load",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

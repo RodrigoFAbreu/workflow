@@ -1,0 +1,21 @@
+{
+  "id": "state-load-perm-dir-600",
+  "kind": "function",
+  "description": "parent directory mode 0o600 (no x): search permission denied",
+  "function": {
+    "python": "parity_wrappers.state_load",
+    "rust_op": "state.load",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "sub/state.json"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "sub": "0o600"
+  }
+}
