@@ -1,0 +1,19 @@
+{
+  "id": "sio-publish-state-parent-is-file",
+  "kind": "cli",
+  "description": "the parent path is a regular file",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"publish_state_file\", \"path\": \"a/s.json\", \"state\": {}}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

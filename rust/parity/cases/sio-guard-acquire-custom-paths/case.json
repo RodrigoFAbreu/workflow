@@ -1,0 +1,19 @@
+{
+  "id": "sio-guard-acquire-custom-paths",
+  "kind": "cli",
+  "description": "guard_path and journal_path overrides",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"acquire\", \"holder_owner_token\": \"t\", \"step\": \"step-5-declaration-pin\", \"now\": \"t1\", \"guard_path\": \"g/lease\", \"journal_path\": \"j/journal.json\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

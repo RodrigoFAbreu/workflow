@@ -1,0 +1,19 @@
+{
+  "id": "sio-gate-evidence-ok",
+  "kind": "cli",
+  "description": "_record_gate_evidence runs the writer inside a transaction and returns its result",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"gate_evidence\", \"new_state\": {\"x\": 1}, \"result\": {\"stored\": true, \"slot\": \"pr\"}}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

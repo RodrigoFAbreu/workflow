@@ -1,0 +1,20 @@
+{
+  "id": "sio-tx-deep-129",
+  "kind": "cli",
+  "description": "DIVERGENCE (nesting limit, read-then-write): a state 129 levels deep is read (reader exact to 1000) and a mutation published; Python writes it, Rust refuses at write with NestingTooDeep and leaves the file untouched",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"state_transaction\", \"spec\": {\"mutate\": \"set\", \"value\": {\"n\": 2}}}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "defect": "DIV-NESTING"
+}

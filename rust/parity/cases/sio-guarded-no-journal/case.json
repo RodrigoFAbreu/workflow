@@ -1,0 +1,19 @@
+{
+  "id": "sio-guarded-no-journal",
+  "kind": "cli",
+  "description": "no transaction is open",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"guarded\", \"owner_token\": \"own1\", \"step\": \"takeover\", \"now\": \"t1\"}, {\"do\": \"held\"}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

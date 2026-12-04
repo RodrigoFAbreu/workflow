@@ -401,7 +401,7 @@ pub fn dispatch(
                 Frame::Bytes,
             )
         }
-        _ => return Ok(None),
+        _ => return crate::state_io_ops::dispatch(op, args, kwargs),
     };
     Ok(Some(f))
 }

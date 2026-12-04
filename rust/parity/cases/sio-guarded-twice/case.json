@@ -1,0 +1,19 @@
+{
+  "id": "sio-guarded-twice",
+  "kind": "cli",
+  "description": "two windows in a row, progress at step_seq 2",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"guarded\", \"owner_token\": \"own1\", \"step\": \"step-5-declaration-pin\", \"now\": \"t1\"}, {\"do\": \"guarded\", \"owner_token\": \"own1\", \"step\": \"step-5-stage-and-pin\", \"now\": \"t2\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

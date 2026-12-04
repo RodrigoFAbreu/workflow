@@ -1,0 +1,19 @@
+{
+  "id": "sio-guard-probe-own-lease",
+  "kind": "cli",
+  "description": "a lease held by this process is its own",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"acquire\", \"holder_owner_token\": \"own1\", \"step\": \"step-5-declaration-pin\", \"now\": \"t1\"}, {\"do\": \"guard_probe\", \"guard_file\": \".ai-review/runtime/PLAN_APPROVAL_MUTATION.lease\", \"lease_id\": \"00000000000000000000000000000001\"}, {\"do\": \"guard_probe\", \"guard_file\": \".ai-review/runtime/PLAN_APPROVAL_MUTATION.lease\", \"lease_id\": \"someone-else\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

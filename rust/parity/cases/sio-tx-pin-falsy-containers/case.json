@@ -1,0 +1,19 @@
+{
+  "id": "sio-tx-pin-falsy-containers",
+  "kind": "cli",
+  "description": "empty or null work_items and pins are treated as absent",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"state_transaction\", \"spec\": {\"mutate\": \"replace\", \"value\": {\"work_items\": {\"w\": {\"technical_review_block_pins\": null}}}}}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

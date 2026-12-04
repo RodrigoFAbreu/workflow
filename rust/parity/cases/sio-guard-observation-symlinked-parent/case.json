@@ -1,0 +1,19 @@
+{
+  "id": "sio-guard-observation-symlinked-parent",
+  "kind": "cli",
+  "description": "a symlinked parent: undecidable but describable as absent -> re-raise",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"symlink\", \"path\": \"claims\", \"target\": \"real\"}, {\"do\": \"guard_observation\", \"path\": \"claims/c.json\"}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "sio-identity-obs-expected-not-dict",
+  "kind": "cli",
+  "description": "expected_dirty_paths_by_work_item is a list",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"identity_observation\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "sio-rmtree-dot-suffix",
+  "kind": "cli",
+  "description": "a directory spelled d/. is removed: pathlib drops the dot",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"write_file\", \"path\": \"d/f\", \"text\": \"x\"}, {\"do\": \"remove_worktree\", \"scratch\": \"d/.\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

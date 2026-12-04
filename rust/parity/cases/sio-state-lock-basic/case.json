@@ -1,0 +1,19 @@
+{
+  "id": "sio-state-lock-basic",
+  "kind": "cli",
+  "description": "state_lock creates the 0600 lock file, notes primitive 2, forgets it after",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"state_lock\"}, {\"do\": \"held\"}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

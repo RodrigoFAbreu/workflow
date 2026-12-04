@@ -1,0 +1,19 @@
+{
+  "id": "sio-tx-on-failure-raises-suppressed",
+  "kind": "cli",
+  "description": "an Exception from on_failure is suppressed, the original propagates",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"state_transaction\", \"spec\": {\"mutate\": \"raise\", \"on_failure\": \"raise\"}}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

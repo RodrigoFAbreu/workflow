@@ -1,0 +1,24 @@
+{
+  "id": "sio-claim-exclusive-lease-exists",
+  "kind": "cli",
+  "description": "with a lease and an existing guard: the descriptor is closed",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"claim_exclusive\", \"path\": \"claims/g.lease\", \"record\": {\"lease_id\": \"L\"}, \"lock_lease_id\": \"L\"}, {\"do\": \"guard_probe\", \"guard_file\": \"claims/g.lease\", \"lease_id\": \"L\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:error"
+    }
+  ]
+}

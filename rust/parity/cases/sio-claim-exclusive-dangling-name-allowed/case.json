@@ -1,0 +1,19 @@
+{
+  "id": "sio-claim-exclusive-dangling-name-allowed",
+  "kind": "cli",
+  "description": "the link target of a dangling symlink... refused by the stage check",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"symlink\", \"path\": \"claims/d.json\", \"target\": \"nowhere\"}, {\"do\": \"claim_exclusive\", \"path\": \"claims/d.json\", \"record\": {\"schema_version\": 3, \"work_item_id\": \"wi\", \"z\": \"\\u00e9\", \"a\": [1, {\"b\": null}]}}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

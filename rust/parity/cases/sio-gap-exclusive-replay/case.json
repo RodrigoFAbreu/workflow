@@ -1,0 +1,24 @@
+{
+  "id": "sio-gap-exclusive-replay",
+  "kind": "cli",
+  "description": "the second publish is the replay: FileExistsError",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"gap_exclusive\", \"path\": \"gaps/g.json\", \"record\": {\"schema_version\": 1}}, {\"do\": \"gap_exclusive\", \"path\": \"gaps/g.json\", \"record\": {\"schema_version\": 1}}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:error"
+    }
+  ]
+}

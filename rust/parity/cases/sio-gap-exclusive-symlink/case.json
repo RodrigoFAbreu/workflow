@@ -1,0 +1,19 @@
+{
+  "id": "sio-gap-exclusive-symlink",
+  "kind": "cli",
+  "description": "a symlinked record name is refused",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"symlink\", \"path\": \"gaps/g.json\", \"target\": \"x\"}, {\"do\": \"gap_exclusive\", \"path\": \"gaps/g.json\", \"record\": {}}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

@@ -3,6 +3,8 @@
 //! JSON values (`type`, `str`, `repr`, truthiness, `==`) and POSIX path text.
 //! Workflow-specific error construction lives in `wferr` / `errors`, not here.
 
+pub mod dumps;
+pub mod os;
 mod path;
 mod text;
 mod value;

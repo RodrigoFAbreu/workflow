@@ -1,0 +1,24 @@
+{
+  "id": "sio-claim-replacing-directory",
+  "kind": "cli",
+  "description": "rename onto a directory fails: the previous record stays, temp removed",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"claim_replacing\", \"path\": \"claims/c.json\", \"record\": {\"schema_version\": 3, \"work_item_id\": \"wi\", \"z\": \"\\u00e9\", \"a\": [1, {\"b\": null}]}, \"allow\": true}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:error"
+    }
+  ]
+}

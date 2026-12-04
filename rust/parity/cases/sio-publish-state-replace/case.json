@@ -1,0 +1,19 @@
+{
+  "id": "sio-publish-state-replace",
+  "kind": "cli",
+  "description": "an existing file is replaced whole",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"publish_state_file\", \"path\": \"s.json\", \"state\": {\"new\": true}}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

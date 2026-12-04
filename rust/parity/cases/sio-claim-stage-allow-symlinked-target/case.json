@@ -1,0 +1,19 @@
+{
+  "id": "sio-claim-stage-allow-symlinked-target",
+  "kind": "cli",
+  "description": "allow_unreadable_target relaxes the check on the name only",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"symlink\", \"path\": \"claims/c.json\", \"target\": \"x\"}, {\"do\": \"stage_claim\", \"path\": \"claims/c.json\", \"record\": {\"schema_version\": 3, \"work_item_id\": \"wi\", \"z\": \"\\u00e9\", \"a\": [1, {\"b\": null}]}, \"allow\": true}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

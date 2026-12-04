@@ -1,0 +1,24 @@
+{
+  "id": "sio-guard-publish-exists",
+  "kind": "cli",
+  "description": "an existing guard: FileExistsError, the temp file unlinked",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"publish_guard\", \"body\": {\"lease_id\": \"abc\"}}, {\"do\": \"held\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:error"
+    }
+  ]
+}

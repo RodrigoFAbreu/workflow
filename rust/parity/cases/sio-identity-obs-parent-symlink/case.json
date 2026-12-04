@@ -1,0 +1,19 @@
+{
+  "id": "sio-identity-obs-parent-symlink",
+  "kind": "cli",
+  "description": "a symlinked runtime directory",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"symlink\", \"path\": \".ai-review/runtime\", \"target\": \"real\"}, {\"do\": \"identity_observation\"}]]}",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

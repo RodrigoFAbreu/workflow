@@ -1,0 +1,19 @@
+{
+  "id": "sio-guard-publish-parent-is-file",
+  "kind": "cli",
+  "description": "the runtime path is a file",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"publish_guard\", \"body\": {\"lease_id\": \"abc\"}}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

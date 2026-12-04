@@ -1,0 +1,19 @@
+{
+  "id": "sio-journal-replace",
+  "kind": "cli",
+  "description": "the takeover's journal rotation: whole file replaced, no temp left",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"replace_journal\", \"journal\": {\"applicable_paths\": [], \"approval_now\": \"x\", \"base_commit\": \"x\", \"created_at\": \"x\", \"expected_bundle_id\": \"x\", \"expected_post_state_b64\": \"x\", \"expected_post_state_sha256\": \"x\", \"expected_review_content_id\": \"x\", \"fifth_member_applies\": false, \"git_common_dir\": \"x\", \"owner_token\": \"new\", \"pre_procedure_head\": \"x\", \"pre_procedure_state_b64\": \"x\", \"pre_procedure_state_sha256\": \"x\", \"previous_owner_tokens\": [\"own1\"], \"quiescence_authorization\": \"x\", \"repo_root\": \"x\", \"schema_version\": 3, \"stage\": \"x\", \"takeover_count\": 1, \"user_confirmation\": \"x\", \"work_item_id\": \"x\", \"worktree_root\": \"x\"}}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "sio-progress-malformed-previous",
+  "kind": "cli",
+  "description": "a malformed previous record fails closed",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"advance_progress\", \"owner_token\": \"own1\", \"step\": \"a\", \"now\": \"t1\"}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

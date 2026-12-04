@@ -1,0 +1,19 @@
+{
+  "id": "sio-tx-custom-path",
+  "kind": "cli",
+  "description": "path= relative to the repository root",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"state_transaction\", \"path\": \"other/state.json\", \"spec\": {\"mutate\": \"set\", \"value\": {\"n\": 9}}}]]}",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}
