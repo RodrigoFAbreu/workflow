@@ -24,8 +24,9 @@
 //! Python's `set()`, `in`, `.get` and `sorted()` on any JSON shape (a list, str, int, bool or
 //! null where a dict belongs), including the cases where Python succeeds; the one
 //! inexact spot is `sorted()` over a mix of str and int keys, whose `TypeError` names its
-//! operands in an order that follows Python's string-hash seed (checked over seeds 0..12): Rust
-//! answers what `PYTHONHASHSEED=0`, the harness's seed, answers.
+//! operands in an order that follows Python's string-hash seed; Rust sorts the keys in document
+//! (first-appearance) order and names the first comparison `keys[1] < keys[0]` of that order
+//! (`DIV-HASH-SEED-ORDER`).
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::os::unix::ffi::OsStrExt;
@@ -1377,16 +1378,6 @@ fn py_sorted(mut keys: Vec<Value>) -> R<Vec<Value>> {
                 (false, true) => std::cmp::Ordering::Greater,
             }
         });
-    } else if keys.iter().any(|k| matches!(k, Value::String(_)))
-        && keys.iter().any(|k| matches!(k, Value::Number(_)))
-    {
-        // Which operand Python names depends on the set's iteration order, which for str keys
-        // follows the per-process string-hash seed (checked over PYTHONHASHSEED 0..12: both orders
-        // occur). The harness pins PYTHONHASHSEED=0, which answers `str` then `int`; so does this.
-        return Err(Error::builtin(
-            "TypeError",
-            "'<' not supported between instances of 'str' and 'int'",
-        ));
     } else if keys.len() > 1 {
         let (first, second) = (&keys[0], &keys[1]);
         return Err(Error::builtin(

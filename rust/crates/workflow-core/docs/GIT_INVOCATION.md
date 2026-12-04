@@ -177,7 +177,7 @@ its Python line); the shim ops are `git.<function>` without the leading undersco
 - **Wrong JSON shapes (D-011):** the three per-commit state diffs reproduce Python's `set()`, `in`,
   `.get` and `sorted()` on a list, str, int, bool or null where a dict belongs (320 `shape` cases,
   and a 1,125-case grid checked once). The only inexact spot is `sorted()` over mixed str and int
-  keys, whose `TypeError` operand order follows the string-hash seed; Rust matches seed 0.
+  keys, whose `TypeError` operand order follows the string-hash seed; Rust uses document order (first appearance) and names the first comparison of that order; registered as `DIV-HASH-SEED-ORDER`. Five shape cases whose Python output varies with the seed were dropped.
 - **Non-UTF-8 paths:** `_git_identity` refuses a repository at such a path with the same
   `UnicodeDecodeError`; `_find_probed_worktree` compares real paths as bytes (equal to Python's
   surrogate-escaped comparison). See `DIV-NONUTF8-PATH-STR`.

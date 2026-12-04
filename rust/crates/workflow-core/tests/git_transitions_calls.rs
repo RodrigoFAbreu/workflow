@@ -417,3 +417,27 @@ fn probed_worktree_matching_compares_real_paths_as_bytes() {
     assert!(a.ends_with(b"r\xff"));
     std::fs::remove_dir_all(&base).unwrap();
 }
+
+#[test]
+fn mixed_str_and_int_ids_sort_in_document_order_not_hash_order() {
+    // `DIV-HASH-SEED-ORDER`: Python's operand order here follows the string hash seed; Rust names
+    // the first comparison `keys[1] < keys[0]` of the first-appearance order.
+    let state = |items: &str| format!("{{\"work_items\": {items}}}");
+    let run = |before: &str, after: &str| {
+        let git = FakeGit::new();
+        git.push(ok("parent\n"))
+            .push(ok(&state(before)))
+            .push(ok(&state(after)));
+        t::forbidden_state_mutation(&git, Path::new(ROOT), "c", "w").unwrap_err()
+    };
+    let e = run("[1]", "{\"a\": 1}");
+    assert_eq!(
+        e.message(),
+        "'<' not supported between instances of 'str' and 'int'"
+    );
+    let e = run("{\"a\": 1}", "[1]");
+    assert_eq!(
+        e.message(),
+        "'<' not supported between instances of 'int' and 'str'"
+    );
+}

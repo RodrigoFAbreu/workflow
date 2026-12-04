@@ -52,3 +52,10 @@ kind = "divergence"
 description = "state_transaction's pin-ledger check iterates set(prev) | set(new) of work item ids, whose order depends on the string hash seed (PYTHONHASHSEED, different in every Python process); when two work items break the rule in one write, Python itself reports a different first refusal from run to run. Rust visits the pre-state's ids first, then the new ones. Python's own output is not reproducible, so this is outside the parity domain (D-007). No case is needed: none could be recorded deterministically."
 link = ""
 cases = []
+
+[[defect]]
+id = "DIV-HASH-SEED-ORDER"
+kind = "divergence"
+description = "Where the order of a set or frozenset holding str elements reaches the output, CPython's order follows the per-process string hash seed (PYTHONHASHSEED, different in every Python process), so Python's own output is not reproducible run to run (D-005, D-007). Rust uses the input's document (first-appearance) order, deterministically. Site in step 5a: `_forbidden_state_mutation`, whose `sorted()` over a mix of str and int work-item ids (a hand-edited `work_items` that is a list holding ints against ids that are strings) raises a TypeError naming its operands in hash order; Rust names the first comparison `keys[1] < keys[0]` of the document order. Seed-independent orders (sets and dicts of int, bool, None) are emulated exactly. No case pins it: none can be recorded deterministically. To be consolidated with the Manager lane's entry of the same id."
+link = ""
+cases = []
