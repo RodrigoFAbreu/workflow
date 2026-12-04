@@ -82,3 +82,10 @@ One entry per decision: id, question, both positions, outcome and who decided. T
   - Duplicate keys keep the first occurrence's position with the last value, as Python's `json.loads` does (serde_json's map insert on an `IndexMap` does the same).
   - Function cases pin: `-0`, `0`, a negative big integer, 4300 and 4301 digits, duplicate keys, U+2028/U+2029, and the escapes (the harness's escapes seed case).
 - Decided by: both lanes.
+
+## D-009: deliberate divergences in the parity harness, AGREED (round 2, joint)
+
+- Question: D-007 pins a divergence outside the parity domain with a defect-register entry and a parity case, but the harness's `defect` field means "Rust reproduces the recorded Python output", so a deliberate divergence (D-006, the D-008 refusals) had no way to pass.
+- Outcome: the defect register has two entry kinds, `reproduce` (the default: Rust must reproduce the recorded Python output) and `divergence`. A divergence case keeps both sides pinned: `check` and `both` compare the Python side against `expected/` (a change in the frozen Python is still caught) and the Rust side against a committed `expected-rust/` directory in the same format; the report prints `DIVERGED <id>` with a count, never a silent PASS. The harness refuses a divergence case without `expected-rust/`, a divergence entry whose description cites no decision id (D-0xx), and a divergence id used by a `reproduce` case or the other way round. Divergence cases are the cases listed for the owner at cutover (D-007).
+- Implementation: the Controller lane (the harness's area owner), in a small follow-up pull request after the parity harness lands.
+- Decided by: both lanes (proposal: Manager lane).
