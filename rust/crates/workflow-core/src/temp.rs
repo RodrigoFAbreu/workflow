@@ -11,26 +11,34 @@
 //! directories are created `0700`, files `0600` with `O_EXCL`. The system
 //! implementation follows that; the fixed-root implementation uses
 //! counter names so tests see stable paths. The system root is
-//! `std::env::temp_dir()` (Python's `tempfile.gettempdir()` also tries
-//! `TMPDIR`, `TEMP`, `TMP`, then `/tmp`, `/var/tmp`, `/usr/tmp`; `temp_dir`
-//! honours `TMPDIR` and falls back to `/tmp`).
+//! [`gettempdir`], a port of `tempfile.gettempdir()`'s candidate search
+//! (not cached, unlike Python). Files are opened `O_RDWR|O_CREAT|O_EXCL|
+//! O_NOFOLLOW`, and returned paths are `os.path.abspath`-normalised.
+//! Also replaces `workflow_backlog.py:931` `mkstemp(dir=path.parent,
+//! prefix=".backlog-")`.
 
+use std::ffi::OsString;
 use std::fs::{DirBuilder, File, OpenOptions};
 use std::io;
+use std::os::unix::ffi::OsStrExt;
 use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 use std::sync::Mutex;
+
+use crate::pyfmt::py_repr_list;
 
 /// A place to create scratch directories and files.
 pub trait TempRoot {
-    /// The directory used when a call names none.
-    fn root(&self) -> PathBuf;
+    /// The directory used when a call names none (`tempfile.gettempdir()`).
+    fn root(&self) -> io::Result<PathBuf>;
 
-    /// `tempfile.mkdtemp(prefix=prefix)`: a new `0700` directory under the root.
+    /// `tempfile.mkdtemp(prefix=prefix)`: a new `0700` directory under the
+    /// root, returned as an absolute, normalised path (`os.path.abspath`).
     fn make_dir(&self, prefix: &str) -> io::Result<PathBuf>;
 
     /// `tempfile.mkstemp(dir=dir, prefix=prefix, suffix=suffix)`: a new
-    /// `0600` file in `dir` (the root when `None`), opened for writing.
+    /// `0600` file in `dir` (the root when `None`), opened read-write with
+    /// `O_EXCL|O_NOFOLLOW`, path absolute and normalised.
     fn make_file(
         &self,
         dir: Option<&Path>,
@@ -41,6 +49,8 @@ pub trait TempRoot {
 
 const CHARS: &[u8] = b"abcdefghijklmnopqrstuvwxyz0123456789_";
 const MAX_TRIES: usize = 10_000;
+/// `O_NOFOLLOW` on x86_64 Linux (`0o400000`).
+const O_NOFOLLOW: i32 = 0o400000;
 
 fn random_name() -> io::Result<String> {
     let mut b = [0u8; 8];
@@ -54,12 +64,50 @@ fn create_dir(path: &Path) -> io::Result<()> {
     DirBuilder::new().mode(0o700).create(path)
 }
 
+/// `os.O_RDWR | O_CREAT | O_EXCL | O_NOFOLLOW`, mode `0600` (`tempfile._bin_openflags`).
 fn create_file(path: &Path) -> io::Result<File> {
     OpenOptions::new()
+        .read(true)
         .write(true)
         .create_new(true)
         .mode(0o600)
+        .custom_flags(O_NOFOLLOW)
         .open(path)
+}
+
+/// `os.path.abspath`: join to the working directory when relative, then
+/// `normpath` (collapse `.`, `..` and repeated slashes lexically; exactly two
+/// leading slashes are kept, as POSIX allows and `posixpath` does).
+pub fn py_abspath(path: &Path) -> io::Result<PathBuf> {
+    let joined = if path.is_absolute() {
+        path.to_path_buf()
+    } else {
+        std::env::current_dir()?.join(path)
+    };
+    let bytes = joined.as_os_str().as_bytes();
+    let initial = if bytes.starts_with(b"//") && !bytes.starts_with(b"///") {
+        2
+    } else {
+        1
+    };
+    let mut parts: Vec<OsString> = Vec::new();
+    for c in joined.components() {
+        match c {
+            Component::Normal(n) => parts.push(n.to_os_string()),
+            Component::ParentDir => {
+                parts.pop();
+            }
+            _ => {}
+        }
+    }
+    let mut out = OsString::from(if initial == 2 { "//" } else { "/" });
+    for (i, p) in parts.iter().enumerate() {
+        if i > 0 {
+            out.push("/");
+        }
+        out.push(p);
+    }
+    Ok(PathBuf::from(out))
 }
 
 fn first_free<T>(
@@ -78,21 +126,74 @@ fn first_free<T>(
     ))
 }
 
-/// The real temporary directory, random names.
+/// `tempfile.gettempdir()`: the first candidate (`TMPDIR`, `TEMP`, `TMP`
+/// when set and non-empty, then `/tmp`, `/var/tmp`, `/usr/tmp`, then the
+/// working directory) in which a probe file can be created. Python caches
+/// the answer for the life of the process; this does not (it only matters if
+/// the environment or the directories change mid-run).
+pub fn gettempdir() -> io::Result<PathBuf> {
+    let mut dirlist: Vec<PathBuf> = Vec::new();
+    for var in ["TMPDIR", "TEMP", "TMP"] {
+        if let Some(v) = std::env::var_os(var).filter(|v| !v.is_empty()) {
+            dirlist.push(PathBuf::from(v));
+        }
+    }
+    dirlist.extend(["/tmp", "/var/tmp", "/usr/tmp"].map(PathBuf::from));
+    let cwd = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
+    dirlist.push(cwd.clone());
+    for dir in &dirlist {
+        let dir = if dir.as_os_str() == "." || dir == &cwd {
+            dir.clone()
+        } else {
+            match py_abspath(dir) {
+                Ok(d) => d,
+                Err(_) => continue,
+            }
+        };
+        for _ in 0..100 {
+            let probe = dir.join(random_name()?);
+            match create_file(&probe) {
+                Ok(mut f) => {
+                    use std::io::Write;
+                    let _ = f.write_all(b"blat");
+                    drop(f);
+                    let _ = std::fs::remove_file(&probe);
+                    return Ok(dir);
+                }
+                Err(e) if e.kind() == io::ErrorKind::AlreadyExists => continue,
+                Err(_) => break,
+            }
+        }
+    }
+    let shown: Vec<String> = dirlist
+        .iter()
+        .map(|d| d.to_string_lossy().into_owned())
+        .collect();
+    Err(io::Error::new(
+        io::ErrorKind::NotFound,
+        format!(
+            "No usable temporary directory found in {}",
+            py_repr_list(&shown)
+        ),
+    ))
+}
+
+/// The real temporary directory (`tempfile.gettempdir()`), random names.
 #[derive(Debug, Default, Clone, Copy)]
 pub struct SystemTempRoot;
 
 impl TempRoot for SystemTempRoot {
-    fn root(&self) -> PathBuf {
-        std::env::temp_dir()
+    fn root(&self) -> io::Result<PathBuf> {
+        gettempdir()
     }
 
     fn make_dir(&self, prefix: &str) -> io::Result<PathBuf> {
-        let root = self.root();
-        first_free(random_name, |n| {
+        let root = self.root()?;
+        let p = first_free(random_name, |n| {
             let p = root.join(format!("{prefix}{n}"));
             create_dir(&p).map(|()| p)
-        })
+        })?;
+        py_abspath(&p)
     }
 
     fn make_file(
@@ -101,11 +202,15 @@ impl TempRoot for SystemTempRoot {
         prefix: &str,
         suffix: &str,
     ) -> io::Result<(PathBuf, File)> {
-        let dir = dir.map(Path::to_path_buf).unwrap_or_else(|| self.root());
-        first_free(random_name, |n| {
+        let dir = match dir {
+            Some(d) => d.to_path_buf(),
+            None => self.root()?,
+        };
+        let (p, f) = first_free(random_name, |n| {
             let p = dir.join(format!("{prefix}{n}{suffix}"));
             create_file(&p).map(|f| (p, f))
-        })
+        })?;
+        Ok((py_abspath(&p)?, f))
     }
 }
 
@@ -132,18 +237,19 @@ impl FixedRootTemp {
 }
 
 impl TempRoot for FixedRootTemp {
-    fn root(&self) -> PathBuf {
-        self.root.clone()
+    fn root(&self) -> io::Result<PathBuf> {
+        Ok(self.root.clone())
     }
 
     fn make_dir(&self, prefix: &str) -> io::Result<PathBuf> {
-        first_free(
+        let p = first_free(
             || self.next_name(),
             |n| {
                 let p = self.root.join(format!("{prefix}{n}"));
                 create_dir(&p).map(|()| p)
             },
-        )
+        )?;
+        py_abspath(&p)
     }
 
     fn make_file(
@@ -155,13 +261,14 @@ impl TempRoot for FixedRootTemp {
         let dir = dir
             .map(Path::to_path_buf)
             .unwrap_or_else(|| self.root.clone());
-        first_free(
+        let (p, f) = first_free(
             || self.next_name(),
             |n| {
                 let p = dir.join(format!("{prefix}{n}{suffix}"));
                 create_file(&p).map(|f| (p, f))
             },
-        )
+        )?;
+        Ok((py_abspath(&p)?, f))
     }
 }
 
@@ -195,8 +302,36 @@ mod tests {
             std::fs::metadata(&d).unwrap().permissions().mode() & 0o777,
             0o700
         );
-        assert!(d.starts_with(std::env::temp_dir()));
+        assert!(d.starts_with(gettempdir().unwrap()));
         std::fs::remove_dir(&d).unwrap();
+        std::fs::remove_dir_all(&base).unwrap();
+    }
+
+    #[test]
+    fn abspath_normalises_like_posixpath() {
+        assert_eq!(
+            py_abspath(Path::new("/a/./b//c/../d")).unwrap(),
+            Path::new("/a/b/d")
+        );
+        assert_eq!(py_abspath(Path::new("//a")).unwrap(), Path::new("//a"));
+        assert_eq!(py_abspath(Path::new("///a")).unwrap(), Path::new("/a"));
+        assert_eq!(py_abspath(Path::new("/..")).unwrap(), Path::new("/"));
+        let rel = py_abspath(Path::new("x/../y")).unwrap();
+        assert_eq!(rel, std::env::current_dir().unwrap().join("y"));
+    }
+
+    #[test]
+    fn file_is_read_write_and_refuses_a_symlink() {
+        use std::io::{Read, Seek, Write};
+        let base = scratch("rw");
+        let (_, mut f) = SystemTempRoot.make_file(Some(&base), "p", "").unwrap();
+        f.write_all(b"hi").unwrap();
+        f.rewind().unwrap();
+        let mut s = String::new();
+        f.read_to_string(&mut s).unwrap();
+        assert_eq!(s, "hi");
+        std::os::unix::fs::symlink(base.join("nowhere"), base.join("link")).unwrap();
+        assert!(create_file(&base.join("link")).is_err());
         std::fs::remove_dir_all(&base).unwrap();
     }
 
@@ -204,7 +339,7 @@ mod tests {
     fn fixed_root_is_deterministic() {
         let base = scratch("fixed");
         let t = FixedRootTemp::new(&base);
-        assert_eq!(t.root(), base);
+        assert_eq!(t.root().unwrap(), base);
         let d = t.make_dir("x-").unwrap();
         assert_eq!(d, base.join("x-00000001"));
         let (f, _) = t.make_file(None, ".a-", ".tmp").unwrap();

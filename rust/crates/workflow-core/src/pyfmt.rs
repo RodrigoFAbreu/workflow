@@ -3,14 +3,10 @@
 //! `UnicodeDecodeError` message of a strict UTF-8 decode, and the
 //! universal-newline translation `subprocess` applies in text mode.
 
-/// Python's `repr(str)`.
-///
-/// Quote choice and escapes follow CPython (`'` unless the text holds a `'`
-/// and no `"`). Printability uses an approximation of `str.isprintable` for
-/// non-ASCII characters: controls, whitespace other than the ASCII space,
-/// the common format characters (U+00AD, U+200B..U+200F, U+2028..U+202E,
-/// U+2060..U+206F, U+FEFF) and the private-use block are escaped; everything
-/// else is kept. Exact Unicode category tables would need a table crate.
+/// Python's `repr(str)`, exact: the quote choice and escapes follow CPython
+/// and printability comes from `crate::pytables::PRINTABLE`, generated from
+/// Python 3.14's `str.isprintable()` over every code point (Unicode
+/// `crate::pytables::UNICODE_VERSION`) by `tools/gen_py_tables.py`.
 pub fn py_repr_str(text: &str) -> String {
     let quote = if text.contains('\'') && !text.contains('"') {
         '"'
@@ -46,17 +42,53 @@ pub fn py_repr_str(text: &str) -> String {
     out
 }
 
-fn printable(c: char) -> bool {
-    if c == ' ' {
-        return true;
-    }
-    if c.is_control() || c.is_whitespace() {
-        return false;
-    }
+/// `str.isprintable()` of one character.
+pub fn printable(c: char) -> bool {
     let n = c as u32;
-    !matches!(n,
-        0xad | 0x200b..=0x200f | 0x2028..=0x202e | 0x2060..=0x206f | 0xfeff | 0xe000..=0xf8ff
-        | 0xf0000..=0x10ffff)
+    crate::pytables::PRINTABLE
+        .binary_search_by(|&(lo, hi)| {
+            if n < lo {
+                std::cmp::Ordering::Greater
+            } else if n > hi {
+                std::cmp::Ordering::Less
+            } else {
+                std::cmp::Ordering::Equal
+            }
+        })
+        .is_ok()
+}
+
+/// `str.strip()`: strips characters for which `str.isspace()` holds
+/// (Unicode White_Space plus U+001C..U+001F).
+pub fn py_strip(s: &str) -> &str {
+    s.trim_matches(|c: char| c.is_whitespace() || ('\u{1c}'..='\u{1f}').contains(&c))
+}
+
+/// Python's `repr(bytes)`.
+pub fn py_repr_bytes(bytes: &[u8]) -> String {
+    let quote = if bytes.contains(&b'\'') && !bytes.contains(&b'"') {
+        '"'
+    } else {
+        '\''
+    };
+    let mut out = String::from("b");
+    out.push(quote);
+    for &b in bytes {
+        match b {
+            b'\\' => out.push_str("\\\\"),
+            b'\n' => out.push_str("\\n"),
+            b'\r' => out.push_str("\\r"),
+            b'\t' => out.push_str("\\t"),
+            b if b as char == quote => {
+                out.push('\\');
+                out.push(b as char);
+            }
+            0x20..=0x7e => out.push(b as char),
+            b => out.push_str(&format!("\\x{b:02x}")),
+        }
+    }
+    out.push(quote);
+    out
 }
 
 /// Python's `repr(list[str])`.
@@ -143,6 +175,14 @@ mod tests {
         assert_eq!(py_repr_str("a\nb\\"), "'a\\nb\\\\'");
         assert_eq!(py_repr_str("\u{1}\u{7f}\u{a0}é"), "'\\x01\\x7f\\xa0é'");
         assert_eq!(py_repr_str("\u{200b}"), "'\\u200b'");
+        assert_eq!(
+            py_repr_str("\u{600}\u{61c}\u{180e}\u{fff9}\u{e0001}\u{e0020}"),
+            "'\\u0600\\u061c\\u180e\\ufff9\\U000e0001\\U000e0020'"
+        );
+        assert_eq!(py_repr_str("\u{378}"), "'\\u0378'");
+        assert_eq!(py_repr_str("\u{10ffff}"), "'\\U0010ffff'");
+        assert_eq!(py_repr_bytes(b"a'\xff\n"), "b\"a'\\xff\\n\"");
+        assert_eq!(py_strip("\u{1c} x\u{a0}"), "x");
     }
 
     #[test]

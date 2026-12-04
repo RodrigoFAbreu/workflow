@@ -6,7 +6,7 @@ use workflow_core::git::*;
 use workflow_core::temp::{SystemTempRoot, TempRoot};
 
 fn git(repo: &Path, args: &[&str]) -> GitOutput {
-    let out = probe(&SystemGit, repo, args).expect("git runs");
+    let out = probe(&SystemGit::default(), repo, args).expect("git runs");
     assert_eq!(
         out.status,
         0,
@@ -53,19 +53,24 @@ fn text(out: &GitOutput) -> String {
 fn init_commit_and_rev_parse() {
     let repo = scratch_repo();
     commit(&repo, "a.txt", b"one\n", "one");
-    let head = hardened_run(&SystemGit, &["rev-parse", "HEAD"], &repo).unwrap();
+    let head = hardened_run(&SystemGit::default(), &["rev-parse", "HEAD"], &repo).unwrap();
     assert_eq!(head.len(), 41);
     assert!(head.ends_with('\n'));
-    let bytes = hardened_run_bytes(&SystemGit, &["show", "HEAD:a.txt"], &repo).unwrap();
+    let bytes = hardened_run_bytes(&SystemGit::default(), &["show", "HEAD:a.txt"], &repo).unwrap();
     assert_eq!(bytes, b"one\n");
     let p = probe(
-        &SystemGit,
+        &SystemGit::default(),
         &repo,
         &["rev-parse", "--verify", "-q", "nope^{commit}"],
     )
     .unwrap();
     assert_eq!(p.status, 1);
-    let e = hardened_run(&SystemGit, &["rev-parse", "--verify", "nope"], &repo).unwrap_err();
+    let e = hardened_run(
+        &SystemGit::default(),
+        &["rev-parse", "--verify", "nope"],
+        &repo,
+    )
+    .unwrap_err();
     assert_eq!(e.class_name(), "CalledProcessError");
     assert!(e.to_string().starts_with(
         "Command '['rev-parse', '--verify', 'nope']' returned non-zero exit status 128"
@@ -86,7 +91,7 @@ fn hardened_reads_ignore_replace_refs_and_plain_probes_do_not() {
         &["cat-file", "-p", &format!("{real}^{{tree}}")],
     ));
     let hardened = run_text(
-        &SystemGit,
+        &SystemGit::default(),
         &[
             "git",
             "--no-replace-objects",
@@ -99,7 +104,7 @@ fn hardened_reads_ignore_replace_refs_and_plain_probes_do_not() {
     )
     .unwrap();
     let via_seam = hardened_run(
-        &SystemGit,
+        &SystemGit::default(),
         &["cat-file", "-p", &format!("{real}^{{tree}}")],
         &repo,
     )
@@ -118,7 +123,7 @@ fn stdin_and_literal_pathspec_and_diff() {
     let repo = scratch_repo();
     commit(&repo, ":x", b"colon\n", "colon");
     let sha = run_with_input(
-        &SystemGit,
+        &SystemGit::default(),
         &["git", "hash-object", "--stdin", "-t", "blob"],
         &repo,
         b"abc",
@@ -126,7 +131,7 @@ fn stdin_and_literal_pathspec_and_diff() {
     .unwrap();
     assert_eq!(sha.trim(), "f2ba8f84ab5c1bce84a7b441cb1959cfc7093b7f");
     let ls = run_text(
-        &SystemGit,
+        &SystemGit::default(),
         &["git", "--literal-pathspecs", "ls-tree", "HEAD", "--", ":x"],
         &repo,
         GitEnv::LiteralPathspec,
@@ -135,11 +140,23 @@ fn stdin_and_literal_pathspec_and_diff() {
     assert!(ls.ends_with("\t:x\n"), "{ls:?}");
     std::fs::write(repo.join("b"), b"1\n").unwrap();
     std::fs::write(repo.join("c"), b"2\n").unwrap();
-    let diff = pinned_git_diff(&SystemGit, &["--no-index", "b", "c"], &repo, ("a/", "b/")).unwrap();
+    let diff = pinned_git_diff(
+        &SystemGit::default(),
+        &["--no-index", "b", "c"],
+        &repo,
+        ("a/", "b/"),
+    )
+    .unwrap();
     assert!(String::from_utf8(diff)
         .unwrap()
         .starts_with("diff --git a/b b/c\n"));
-    let e = pinned_git_diff(&SystemGit, &["--bogus-option"], &repo, ("a/", "b/")).unwrap_err();
+    let e = pinned_git_diff(
+        &SystemGit::default(),
+        &["--bogus-option"],
+        &repo,
+        ("a/", "b/"),
+    )
+    .unwrap_err();
     assert_eq!(e.class_name(), "RuntimeError");
     assert!(e.to_string().starts_with("git diff failed ("));
     std::fs::remove_dir_all(&repo).unwrap();

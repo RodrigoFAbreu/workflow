@@ -6,6 +6,7 @@ pub mod git;
 pub mod ids;
 pub mod json;
 pub mod pyfmt;
+pub mod pytables;
 pub mod temp;
 
 /// The line every binary prints for `--version`: `<crate name> <version>`.
