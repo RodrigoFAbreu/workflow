@@ -76,7 +76,7 @@ Anything that still prints a temp path needs the `tmp-paths` normalizer.
 ## Function cases
 
 The Python side is `adapters/py_call.py DOTTED.FUNCTION`, with
-`rust/../scripts` on `sys.path`, reading `{"args": [...], "kwargs": {...}}` on
+the repository `scripts/` directory on `sys.path`, reading `{"args": [...], "kwargs": {...}}` on
 stdin. The Rust side is a shim binary per crate (suggested name
 `<crate>-parity-shim`, found through `rust_shim`) reading
 `{"op": "<rust_op>", "args": [...], "kwargs": {...}}` on stdin. Both write one
