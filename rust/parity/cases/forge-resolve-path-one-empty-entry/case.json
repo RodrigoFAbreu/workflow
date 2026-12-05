@@ -1,0 +1,37 @@
+{
+  "id": "forge-resolve-path-one-empty-entry",
+  "kind": "function",
+  "description": "resolve-path-one-empty-entry",
+  "function": {
+    "python": "parity_wrappers.forge_resolve_gh",
+    "rust_op": "forge.resolve_gh",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "env": {
+      "PATH": [
+        ""
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README": "x\n"
+        },
+        "message": "init\n"
+      }
+    ]
+  }
+}

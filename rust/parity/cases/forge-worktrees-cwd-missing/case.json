@@ -1,0 +1,30 @@
+{
+  "id": "forge-worktrees-cwd-missing",
+  "kind": "function",
+  "description": "worktrees-cwd-missing",
+  "function": {
+    "python": "parity_wrappers.forge_worktree_roots",
+    "rust_op": "forge.worktree_roots",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "nope"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "gitlink": "{HOME}/gitbin"
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/gitbin"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,50 @@
+{
+  "id": "forge-worktrees-real-linked",
+  "kind": "function",
+  "description": "worktrees-real-linked",
+  "function": {
+    "python": "parity_wrappers.forge_worktree_roots",
+    "rust_op": "forge.worktree_roots",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "gitlink": "{HOME}/gitbin"
+      },
+      {
+        "git": [
+          "worktree",
+          "add",
+          "-q",
+          "{HOME}/wt"
+        ]
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/gitbin"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README": "x\n"
+        },
+        "message": "init\n"
+      }
+    ]
+  }
+}

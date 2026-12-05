@@ -30,6 +30,10 @@ from pathlib import PurePosixPath
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 SOURCE = REPO / "payload" / "scripts" / "workflow_state.py"
+# The sibling modules whose exception classes the table holds, in emission order (after
+# workflow_state's own namespace): the two workflow_state imports, then workflow_forge,
+# which workflow_gate_policy imports and workflow_state imports inside functions.
+SIBLING_MODULES = ("workflow_fingerprint", "workflow_gate_policy", "workflow_forge")
 OUT = REPO / "rust" / "crates" / "workflow-core" / "src"
 FILES = {"exceptions": "exception_table.rs", "constants": "constants.rs"}
 HEADER = (
@@ -267,17 +271,29 @@ def exception_tables():
     """(workflow rows, builtin rows): (class, parent, defining module), from the real __mro__.
 
     Workflow classes: every exception class that is an attribute of the imported
-    workflow_state module, of the sibling workflow modules it imports
-    (workflow_fingerprint, workflow_gate_policy) or a base of one of those.
+    workflow_state module, then of each module of SIBLING_MODULES in that order (each
+    module's classes in its namespace order), or a base of one of those. The walk is
+    explicit: a module-level import of another sibling by workflow_state or a listed
+    module that the list does not name is refused, so a new import cannot silently add,
+    drop or reorder rows.
     """
     import builtins
+    import importlib
     import json
     import subprocess
     ws = live()
     here = SOURCE.parent
-    siblings = [m for m in vars(ws).values()
+
+    def sibling_imports(mod):
+        return [m.__name__ for m in vars(mod).values()
                 if type(m).__name__ == "module" and getattr(m, "__file__", None)
                 and pathlib.Path(m.__file__).resolve().parent == here]
+
+    siblings = [importlib.import_module(name) for name in SIBLING_MODULES]
+    for mod in [ws] + siblings:
+        for name in sibling_imports(mod):
+            if name != "workflow_state" and name not in SIBLING_MODULES:
+                raise SystemExit("%s imports %s, which SIBLING_MODULES does not list" % (mod.__name__, name))
     seen, rows = {}, []
 
     def add(cls):
@@ -326,7 +342,7 @@ def gen_exceptions(tree):
     rows, builtin = exception_tables()
     out = [HEADER,
            "/// Every exception class in the public namespace of `workflow_state` (its own, the ones it imports\n",
-           "/// or re-exports, and their bases in `workflow_fingerprint` and `workflow_gate_policy`):\n",
+           "/// or re-exports, and their bases in `workflow_fingerprint`, `workflow_gate_policy` and `workflow_forge`):\n",
            "/// (class name, parent, defining module), in import order. A root class has the parent `\"Exception\"`.\n",
            "pub const EXCEPTION_CLASSES: &[(&str, &str, &str)] = &[\n"]
     for n, p, m in rows:

@@ -77,13 +77,19 @@ fn in_ranges(table: &[(u32, u32)], c: char) -> bool {
 /// `str.lower()` of one character from the generated table (`'\u{3a3}'` is the context-free `σ`).
 fn lower_char(c: char, out: &mut String) {
     use crate::pytables::{LOWER, LOWER_MULTI};
+    map_char(LOWER, LOWER_MULTI, c, out);
+}
+
+/// One character through a generated case table: the multi-character results first, then the
+/// (first, last, stride, delta) runs, else the character itself.
+fn map_char(runs: &[(u32, u32, u32, i32)], multi: &[(u32, &str)], c: char, out: &mut String) {
     let n = c as u32;
-    if let Ok(i) = LOWER_MULTI.binary_search_by_key(&n, |&(cp, _)| cp) {
-        out.push_str(LOWER_MULTI[i].1);
+    if let Ok(i) = multi.binary_search_by_key(&n, |&(cp, _)| cp) {
+        out.push_str(multi[i].1);
         return;
     }
-    let i = LOWER.partition_point(|&(first, _, _, _)| first <= n);
-    if let Some(&(first, last, stride, delta)) = i.checked_sub(1).and_then(|i| LOWER.get(i)) {
+    let i = runs.partition_point(|&(first, _, _, _)| first <= n);
+    if let Some(&(first, last, stride, delta)) = i.checked_sub(1).and_then(|i| runs.get(i)) {
         if n <= last && (n - first).is_multiple_of(stride) {
             out.push(
                 char::from_u32((n as i64 + delta as i64) as u32).expect("table delta is valid"),
@@ -92,6 +98,17 @@ fn lower_char(c: char, out: &mut String) {
         }
     }
     out.push(c);
+}
+
+/// `str.upper()`: the generated full uppercase mapping of Python 3.14 (`ß` becomes `SS`,
+/// `ı` becomes `I`); CPython applies no context rule for it.
+pub fn py_upper(s: &str) -> String {
+    use crate::pytables::{UPPER, UPPER_MULTI};
+    let mut out = String::with_capacity(s.len());
+    for c in s.chars() {
+        map_char(UPPER, UPPER_MULTI, c, &mut out);
+    }
+    out
 }
 
 /// `str.lower()`: the generated full lowercase mapping of Python 3.14, with CPython's

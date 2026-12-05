@@ -346,7 +346,14 @@
  {"class": "_NoSectionBasis", "module": "workflow_fingerprint", "parent": "Exception", "ancestry": ["_NoSectionBasis", "Exception", "BaseException"]},
  {"class": "MalformedVerdictError", "module": "workflow_fingerprint", "parent": "Exception", "ancestry": ["MalformedVerdictError", "Exception", "BaseException"]},
  {"class": "EvidenceRefusedError", "module": "workflow_gate_policy", "parent": "GatePolicyError", "ancestry": ["EvidenceRefusedError", "GatePolicyError", "Exception", "BaseException"]},
- {"class": "AcceptanceEvidenceNotCurrentError", "module": "workflow_gate_policy", "parent": "GatePolicyError", "ancestry": ["AcceptanceEvidenceNotCurrentError", "GatePolicyError", "Exception", "BaseException"]}
+ {"class": "AcceptanceEvidenceNotCurrentError", "module": "workflow_gate_policy", "parent": "GatePolicyError", "ancestry": ["AcceptanceEvidenceNotCurrentError", "GatePolicyError", "Exception", "BaseException"]},
+ {"class": "ForgeError", "module": "workflow_forge", "parent": "Exception", "ancestry": ["ForgeError", "Exception", "BaseException"]},
+ {"class": "ForgeUnavailableError", "module": "workflow_forge", "parent": "ForgeError", "ancestry": ["ForgeUnavailableError", "ForgeError", "Exception", "BaseException"]},
+ {"class": "ForgeUndecidableError", "module": "workflow_forge", "parent": "ForgeError", "ancestry": ["ForgeUndecidableError", "ForgeError", "Exception", "BaseException"]},
+ {"class": "ForgeProvenanceRequiredError", "module": "workflow_forge", "parent": "ForgeError", "ancestry": ["ForgeProvenanceRequiredError", "ForgeError", "Exception", "BaseException"]},
+ {"class": "ForgeDigestMismatchError", "module": "workflow_forge", "parent": "ForgeError", "ancestry": ["ForgeDigestMismatchError", "ForgeError", "Exception", "BaseException"]},
+ {"class": "ForgeRepositoryMismatchError", "module": "workflow_forge", "parent": "ForgeError", "ancestry": ["ForgeRepositoryMismatchError", "ForgeError", "Exception", "BaseException"]},
+ {"class": "ForgeUnparseableError", "module": "workflow_forge", "parent": "ForgeError", "ancestry": ["ForgeUnparseableError", "ForgeError", "Exception", "BaseException"]}
 ],
 "builtin_classes": [
  {"class": "BaseException", "module": "builtins", "parent": "", "ancestry": ["BaseException"]},

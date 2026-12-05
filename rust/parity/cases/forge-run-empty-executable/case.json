@@ -1,0 +1,29 @@
+{
+  "id": "forge-run-empty-executable",
+  "kind": "function",
+  "description": "run-empty-executable",
+  "function": {
+    "python": "parity_wrappers.forge_default_run",
+    "rust_op": "forge.default_run",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      ""
+    ],
+    30
+  ],
+  "kwargs": {
+    "setup": [],
+    "env": {
+      "PATH": [
+        "{HOME}"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

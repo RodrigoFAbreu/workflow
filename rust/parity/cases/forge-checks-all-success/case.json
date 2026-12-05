@@ -1,0 +1,28 @@
+{
+  "id": "forge-checks-all-success",
+  "kind": "function",
+  "description": "checks-all-success",
+  "function": {
+    "python": "parity_wrappers.forge_checks",
+    "rust_op": "forge.checks",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "name": "a",
+        "conclusion": "SUCCESS"
+      },
+      {
+        "context": "b",
+        "state": "SUCCESS"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

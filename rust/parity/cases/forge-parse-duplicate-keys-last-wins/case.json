@@ -1,0 +1,21 @@
+{
+  "id": "forge-parse-duplicate-keys-last-wins",
+  "kind": "function",
+  "description": "parse-duplicate-keys-last-wins",
+  "function": {
+    "python": "parity_wrappers.forge_parse_forge_raw",
+    "rust_op": "forge.parse_forge_raw",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "[{\"number\": 1, \"number\": 2, \"state\": \"CLOSED\", \"url\": \"u\", \"headRefOid\": \"0123456789abcdef0123456789abcdef01234567\"}]",
+    "o/n",
+    "0123456789abcdef0123456789abcdef01234567"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

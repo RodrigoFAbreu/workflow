@@ -1,0 +1,32 @@
+{
+  "id": "forge-run-none-element",
+  "kind": "function",
+  "description": "run-none-element",
+  "function": {
+    "python": "parity_wrappers.forge_default_run",
+    "rust_op": "forge.default_run",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "{PARITY}/fixtures/forge/gh",
+      null
+    ],
+    30
+  ],
+  "kwargs": {
+    "setup": [],
+    "env": {
+      "PATH": [
+        "{PARITY}/fixtures/forge"
+      ]
+    },
+    "parity": "{PARITY}"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "expand_parity": true
+}

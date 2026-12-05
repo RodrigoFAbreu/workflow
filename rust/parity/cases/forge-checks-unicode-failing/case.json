@@ -1,0 +1,32 @@
+{
+  "id": "forge-checks-unicode-failing",
+  "kind": "function",
+  "description": "checks-unicode-failing",
+  "function": {
+    "python": "parity_wrappers.forge_checks",
+    "rust_op": "forge.checks",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "name": "é",
+        "conclusion": "FAILURE"
+      },
+      {
+        "name": "e",
+        "conclusion": "FAILURE"
+      },
+      {
+        "name": "😀",
+        "conclusion": "FAILURE"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

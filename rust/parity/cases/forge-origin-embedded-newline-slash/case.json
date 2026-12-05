@@ -1,0 +1,35 @@
+{
+  "id": "forge-origin-embedded-newline-slash",
+  "kind": "function",
+  "description": "origin-embedded-newline-slash",
+  "function": {
+    "python": "parity_wrappers.forge_origin_repository",
+    "rust_op": "forge.origin_repository",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{HOME}/fakegit/git",
+        "text": "#!/bin/sh\ncase \"$1\" in\nremote)\nprintf '\\150\\164\\164\\160\\163\\072\\057\\057\\147\\151\\164\\150\\165\\142\\056\\143\\157\\155\\057\\157\\057\\156\\012\\057\\012'\n:\nexit 0;;\nesac\n:\n:\nexit 0\n"
+      },
+      {
+        "chmod": "{HOME}/fakegit/git",
+        "mode": 493
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/fakegit"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

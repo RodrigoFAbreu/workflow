@@ -1,8 +1,9 @@
 //! The exception model of `workflow_state.py` (port slice 3a, D-005).
 //!
-//! The public namespace of `workflow_state` holds 267 named exception classes
-//! (211 defined there, the rest imported from `workflow_fingerprint` and
-//! `workflow_gate_policy`), plus Python's builtin tree for the builtins the port raises. Rust has one error type,
+//! The table holds 274 named exception classes: the 267 of the public namespace of
+//! `workflow_state` (211 defined there, the rest imported from `workflow_fingerprint` and
+//! `workflow_gate_policy`) and the 7 of `workflow_forge` (which `workflow_gate_policy`
+//! imports and `workflow_state` imports inside functions), plus Python's builtin tree for the builtins the port raises. Rust has one error type,
 //! [`WorkflowError`], that carries the Python class name (exact), the message
 //! (`str(exc)`) and the structured attributes the custom classes define.
 //! [`is_a`] reproduces the inheritance tree so a later port of
@@ -50,7 +51,7 @@ pub fn parent_of(class: &str) -> Option<&'static str> {
         .filter(|p| !p.is_empty())
 }
 
-/// True when `class` is one of the 267 workflow exception classes.
+/// True when `class` is one of the 274 workflow exception classes.
 pub fn is_workflow_class(class: &str) -> bool {
     EXCEPTION_CLASSES.iter().any(|(n, _, _)| *n == class)
 }

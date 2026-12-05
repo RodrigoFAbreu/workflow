@@ -1,0 +1,34 @@
+{
+  "id": "forge-standing-three-reruns",
+  "kind": "function",
+  "description": "standing-three-reruns",
+  "function": {
+    "python": "parity_wrappers.forge_standing_state",
+    "rust_op": "forge.standing_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "conclusion": "FAILURE",
+        "startedAt": "2026-01-01T00:00:00Z",
+        "completedAt": "2026-01-01T00:01:00Z"
+      },
+      {
+        "status": "QUEUED",
+        "startedAt": "2026-01-01T00:02:00Z",
+        "completedAt": "2026-01-01T00:03:00Z"
+      },
+      {
+        "conclusion": "SUCCESS",
+        "startedAt": "2026-01-01T00:04:00Z"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

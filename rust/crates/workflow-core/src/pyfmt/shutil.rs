@@ -1,5 +1,5 @@
 //! Python's `shutil.move` and what it falls back to (`copytree`, `copy2`,
-//! `copystat`, `rmtree`), CPython 3.14 on Linux (slice 2b-i).
+//! `copystat`, `rmtree`), CPython 3.14 on Linux (slice 2b-i), and `shutil.which` (slice FG).
 //!
 //! `shutil.move(src, dst)` is `os.rename` first; only when the rename fails does
 //! it copy and delete. The copy half keeps content, the permission bits and the
@@ -9,7 +9,7 @@
 
 use std::fs;
 use std::io;
-use std::os::unix::ffi::OsStrExt;
+use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::os::unix::fs::{FileTypeExt, MetadataExt, OpenOptionsExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 
@@ -444,6 +444,51 @@ fn basename(path: &Path) -> Vec<u8> {
         Some(i) => trimmed[i + 1..].to_vec(),
         None => trimmed.to_vec(),
     }
+}
+
+/// `os.confstr("CS_PATH")` of glibc on Linux: what `shutil.which` searches when `PATH` is unset.
+pub const CS_PATH: &str = "/bin:/usr/bin";
+
+/// `os.path.join(dir, cmd)` for a relative `cmd`.
+fn join_cmd(dir: &[u8], cmd: &str) -> Vec<u8> {
+    let mut out = dir.to_vec();
+    if !out.is_empty() && !out.ends_with(b"/") {
+        out.push(b'/');
+    }
+    out.extend_from_slice(cmd.as_bytes());
+    out
+}
+
+/// `shutil.which(cmd)` (CPython 3.14) for a `cmd` without a `/`, `path` being `os.environ.get("PATH")`:
+/// the first `<dir>/<cmd>` along `PATH` (unset: `CS_PATH`, glibc's `os.confstr("CS_PATH")`; empty: none) that exists, passes
+/// `os.access(F_OK | X_OK)` and is not a directory (both followed through symlinks). Each
+/// directory spelling is tried once; an empty entry is the working directory (`cmd` itself).
+pub fn which(
+    path: Option<std::ffi::OsString>,
+    cmd: &str,
+) -> Result<Option<std::ffi::OsString>, WorkflowError> {
+    let path = path.unwrap_or_else(|| std::ffi::OsString::from(CS_PATH));
+    if path.is_empty() {
+        return Ok(None);
+    }
+    let mut seen: Vec<&[u8]> = Vec::new();
+    for dir in path.as_bytes().split(|b| *b == b':') {
+        if seen.contains(&dir) {
+            continue;
+        }
+        seen.push(dir);
+        let name = std::ffi::OsString::from_vec(join_cmd(dir, cmd));
+        let candidate = Path::new(&name);
+        // `os.path.exists`: an environment value holds no NUL, so only an `OSError` is left,
+        // which is `False`.
+        let Ok(meta) = std::fs::metadata(candidate) else {
+            continue;
+        };
+        if crate::sys_access::executable(candidate)? && !meta.is_dir() {
+            return Ok(Some(name));
+        }
+    }
+    Ok(None)
 }
 
 #[cfg(test)]

@@ -1,0 +1,38 @@
+{
+  "id": "forge-resolve-worktree-git-fails",
+  "kind": "function",
+  "description": "resolve-worktree-git-fails",
+  "function": {
+    "python": "parity_wrappers.forge_resolve_gh",
+    "rust_op": "forge.resolve_gh",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{HOME}/fakegit/git",
+        "text": "#!/bin/sh\ncase \"$1\" in\nworktree)\n:\nprintf '\\170' >&2\nexit 1;;\nesac\n:\n:\nexit 0\n"
+      },
+      {
+        "chmod": "{HOME}/fakegit/git",
+        "mode": 493
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{PARITY}/fixtures/forge",
+        "{HOME}/fakegit"
+      ]
+    },
+    "parity": "{PARITY}"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "expand_parity": true
+}

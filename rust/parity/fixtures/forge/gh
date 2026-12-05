@@ -1,0 +1,9 @@
+#!/bin/sh
+# The parity cases' fake `gh` (rust/parity/README.md, "Forge cases"). It never contacts
+# anything: it runs the behaviour file the case wrote in its working directory, and refuses
+# to run without one, so nothing else can make it act.
+if [ ! -f ./.fake-gh ]; then
+    echo "fake gh: no ./.fake-gh behaviour file" >&2
+    exit 97
+fi
+. ./.fake-gh

@@ -1,0 +1,49 @@
+{
+  "id": "forge-origin-real-git-config-newline",
+  "kind": "function",
+  "description": "origin-real-git-config-newline",
+  "function": {
+    "python": "parity_wrappers.forge_origin_repository",
+    "rust_op": "forge.origin_repository",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "gitlink": "{HOME}/gitbin"
+      },
+      {
+        "git": [
+          "config",
+          "remote.origin.url",
+          "git@github.com:o/n\n.git"
+        ]
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/gitbin"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README": "x\n"
+        },
+        "message": "init\n"
+      }
+    ]
+  }
+}

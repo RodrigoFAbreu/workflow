@@ -1,0 +1,58 @@
+{
+  "id": "forge-query-canned-success",
+  "kind": "function",
+  "description": "query-canned-success",
+  "function": {
+    "python": "parity_wrappers.forge_query_forge_pr_facts",
+    "rust_op": "forge.query_forge_pr_facts",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "0123456789abcdef0123456789abcdef01234567"
+  ],
+  "kwargs": {
+    "run": {
+      "stdout": "[{\"number\": 4, \"url\": \"https://github.com/o/n/pull/7\", \"state\": \"OPEN\", \"headRefOid\": \"0123456789abcdef0123456789abcdef01234567\", \"reviewDecision\": \"APPROVED\", \"reviews\": [{\"id\": \"R1\", \"state\": \"APPROVED\", \"commit\": {\"oid\": \"fedcba9876543210fedcba9876543210fedcba98\"}}], \"statusCheckRollup\": [{\"name\": \"t\", \"conclusion\": \"SUCCESS\"}]}]"
+    },
+    "resolve": {
+      "path": "/canned/gh",
+      "sha256": "abababababababababababababababababababababababababababababababab"
+    },
+    "setup": [
+      {
+        "gitlink": "{HOME}/gitbin"
+      },
+      {
+        "git": [
+          "remote",
+          "add",
+          "origin",
+          "https://github.com/o/n.git"
+        ]
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/gitbin"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README": "x\n"
+        },
+        "message": "init\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "forge-check-time-after-first",
+  "kind": "function",
+  "description": "check-time-after-first",
+  "function": {
+    "python": "parity_wrappers.forge_check_time",
+    "rust_op": "forge.check_time",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "0001-01-01T00:00:00.000001Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

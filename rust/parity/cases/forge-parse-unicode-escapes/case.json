@@ -1,0 +1,21 @@
+{
+  "id": "forge-parse-unicode-escapes",
+  "kind": "function",
+  "description": "parse-unicode-escapes",
+  "function": {
+    "python": "parity_wrappers.forge_parse_forge_raw",
+    "rust_op": "forge.parse_forge_raw",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "[{\"number\": 3, \"url\": \"\\u00e9\\\\u\", \"state\": \"OPEN\", \"headRefOid\": \"0123456789abcdef0123456789abcdef01234567\", \"reviewDecision\": \"\", \"reviews\": [{\"state\": \"COMMENTED\", \"body\": \"\\ud83d\\ude00\"}], \"statusCheckRollup\": []}]",
+    "o/n",
+    "0123456789abcdef0123456789abcdef01234567"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

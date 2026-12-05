@@ -1,0 +1,58 @@
+{
+  "id": "forge-query-canned-commit-bad",
+  "kind": "function",
+  "description": "query-canned-commit-bad",
+  "function": {
+    "python": "parity_wrappers.forge_query_forge_pr_facts",
+    "rust_op": "forge.query_forge_pr_facts",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "xyz"
+  ],
+  "kwargs": {
+    "run": {
+      "stdout": "[]"
+    },
+    "resolve": {
+      "path": "/canned/gh",
+      "sha256": "abababababababababababababababababababababababababababababababab"
+    },
+    "setup": [
+      {
+        "gitlink": "{HOME}/gitbin"
+      },
+      {
+        "git": [
+          "remote",
+          "add",
+          "origin",
+          "https://github.com/o/n.git"
+        ]
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/gitbin"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README": "x\n"
+        },
+        "message": "init\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "forge-ww-missing",
+  "kind": "function",
+  "description": "ww-missing",
+  "function": {
+    "python": "parity_wrappers.forge_world_writable",
+    "rust_op": "forge.world_writable",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "nope"
+  ],
+  "kwargs": {
+    "setup": []
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

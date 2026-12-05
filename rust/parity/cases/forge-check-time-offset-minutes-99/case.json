@@ -1,0 +1,19 @@
+{
+  "id": "forge-check-time-offset-minutes-99",
+  "kind": "function",
+  "description": "check-time-offset-minutes-99",
+  "function": {
+    "python": "parity_wrappers.forge_check_time",
+    "rust_op": "forge.check_time",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "2026-01-02T03:04:05+00:99"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

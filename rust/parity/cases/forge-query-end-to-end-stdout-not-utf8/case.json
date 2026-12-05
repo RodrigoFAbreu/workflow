@@ -1,0 +1,58 @@
+{
+  "id": "forge-query-end-to-end-stdout-not-utf8",
+  "kind": "function",
+  "description": "query-end-to-end-stdout-not-utf8",
+  "function": {
+    "python": "parity_wrappers.forge_query_forge_pr_facts",
+    "rust_op": "forge.query_forge_pr_facts",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "0123456789abcdef0123456789abcdef01234567"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "gitlink": "{HOME}/gitbin"
+      },
+      {
+        "git": [
+          "remote",
+          "add",
+          "origin",
+          "https://github.com/o/n.git"
+        ]
+      },
+      {
+        "write": ".fake-gh",
+        "text": "printf '%s\\n' \"$@\" > .gh-argv\nprintf '\\133\\377\\135'\nexit 0\n"
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{PARITY}/fixtures/forge",
+        "{HOME}/gitbin"
+      ]
+    },
+    "parity": "{PARITY}"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "expand_parity": true,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README": "x\n"
+        },
+        "message": "init\n"
+      }
+    ]
+  }
+}

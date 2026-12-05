@@ -1,0 +1,43 @@
+{
+  "id": "forge-query-no-origin",
+  "kind": "function",
+  "description": "query-no-origin",
+  "function": {
+    "python": "parity_wrappers.forge_query_forge_pr_facts",
+    "rust_op": "forge.query_forge_pr_facts",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "0123456789abcdef0123456789abcdef01234567"
+  ],
+  "kwargs": {
+    "run": {
+      "stdout": "[]"
+    },
+    "resolve": {
+      "path": "/canned/gh",
+      "sha256": "abababababababababababababababababababababababababababababababab"
+    },
+    "setup": [
+      {
+        "write": "{HOME}/fakegit/git",
+        "text": "#!/bin/sh\ncase \"$1\" in\nremote)\n:\nprintf '\\156\\157\\156\\145\\012' >&2\nexit 2;;\nesac\n:\n:\nexit 0\n"
+      },
+      {
+        "chmod": "{HOME}/fakegit/git",
+        "mode": 493
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/fakegit"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

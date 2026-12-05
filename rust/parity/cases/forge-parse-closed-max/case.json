@@ -1,0 +1,21 @@
+{
+  "id": "forge-parse-closed-max",
+  "kind": "function",
+  "description": "parse-closed-max",
+  "function": {
+    "python": "parity_wrappers.forge_parse_forge_raw",
+    "rust_op": "forge.parse_forge_raw",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "[{\"number\": 3, \"url\": \"https://github.com/o/n/pull/7\", \"state\": \"CLOSED\", \"headRefOid\": \"0123456789abcdef0123456789abcdef01234567\", \"reviewDecision\": \"\", \"reviews\": [], \"statusCheckRollup\": []}, {\"number\": 9, \"url\": \"https://github.com/o/n/pull/7\", \"state\": \"MERGED\", \"headRefOid\": \"0123456789abcdef0123456789abcdef01234567\", \"reviewDecision\": \"\", \"reviews\": [], \"statusCheckRollup\": []}, {\"number\": 5, \"url\": \"https://github.com/o/n/pull/7\", \"state\": \"CLOSED\", \"headRefOid\": \"0123456789abcdef0123456789abcdef01234567\", \"reviewDecision\": \"\", \"reviews\": [], \"statusCheckRollup\": []}]",
+    "o/n",
+    "0123456789abcdef0123456789abcdef01234567"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

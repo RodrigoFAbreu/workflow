@@ -1,0 +1,34 @@
+{
+  "id": "forge-ww-symlink-to-644",
+  "kind": "function",
+  "description": "ww-symlink-to-644",
+  "function": {
+    "python": "parity_wrappers.forge_world_writable",
+    "rust_op": "forge.world_writable",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "l"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "f",
+        "text": "x"
+      },
+      {
+        "chmod": "f",
+        "mode": 420
+      },
+      {
+        "symlink": "l",
+        "to": "f"
+      }
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

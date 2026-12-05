@@ -1,12 +1,16 @@
 //! Parity-harness shim of `workflow-core` (see `rust/parity/README.md`):
 //! reads `{"op", "args", "kwargs"}` on stdin, writes one framed result.
 
+#![deny(unsafe_code)]
+#![deny(clippy::undocumented_unsafe_blocks)]
+
 use std::io::{Read, Write};
 use std::process::ExitCode;
 
 use serde_json::Value;
 
 use workflow_core::fingerprint_ops;
+use workflow_core::forge_ops;
 use workflow_core::gate_policy_ops;
 use workflow_core::json::{canonical_state_bytes, compact_sorted_bytes, parse_state, JsonError};
 use workflow_core::parity_ops::{dispatch, json_frame_bytes, Frame};
@@ -78,6 +82,29 @@ fn main() -> ExitCode {
             .cloned()
             .unwrap_or_default();
         return match gate_policy_ops::call(op, &args, &kwargs) {
+            Ok(Some(f)) => frame(f.tag, &f.payload),
+            Ok(None) => {
+                eprintln!("workflow-core-parity-shim: unknown op {op:?}");
+                ExitCode::from(2)
+            }
+            Err(message) => {
+                eprintln!("workflow-core-parity-shim: {op}: {message}");
+                ExitCode::from(2)
+            }
+        };
+    }
+    if op.starts_with("forge.") {
+        let args = request
+            .get("args")
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default();
+        let kwargs = request
+            .get("kwargs")
+            .and_then(Value::as_object)
+            .cloned()
+            .unwrap_or_default();
+        return match forge_ops::call(op, &args, &kwargs) {
             Ok(Some(f)) => frame(f.tag, &f.payload),
             Ok(None) => {
                 eprintln!("workflow-core-parity-shim: unknown op {op:?}");
