@@ -319,7 +319,13 @@ fn run_setup(a: &Args<'_>, repo_root: &Path) -> Result<(), BadRequest> {
         } else if let Some(spec) = step.get("write").and_then(Value::as_object) {
             write_step(repo_root, spec)?;
         } else if let Some(args) = step.get("git").and_then(Value::as_array) {
-            let args: Vec<&str> = args.iter().filter_map(Value::as_str).collect();
+            let Some(args) = args
+                .iter()
+                .map(Value::as_str)
+                .collect::<Option<Vec<&str>>>()
+            else {
+                return bad(format!("{}: setup git arguments must be strings", a.op));
+            };
             git_out(repo_root, &[], &args, None)?;
         } else if let Some(spec) = step.get("chmod").and_then(Value::as_object) {
             chmod_step(spec)?;
