@@ -6,8 +6,9 @@
 //! These read files (bundle directories, archives, the state and registry files) through the
 //! ported fingerprint IO; none of them runs git itself. Two computations they need are not ported
 //! and are taken through [`ReviewContentSource`] (the worktree plan-stage content id of
-//! `workflow_fingerprint.py` and `approval_review_content_id(stage="implementation")`); the step
-//! that ports them plugs the real one in.
+//! `workflow_fingerprint.py` and `approval_review_content_id(stage="implementation")`).
+//! [`WorktreeContent`] answers the first from the port (step 2c-gamma); the second stays
+//! `NotImplementedError` until step 3c-4 ports it.
 
 use std::path::{Path, PathBuf};
 
@@ -27,6 +28,8 @@ use crate::fingerprint_io::{assert_bundle_not_rejected, resolve_bundle_dir, reso
 use crate::fingerprint_manifest::{
     compute_archived_bundle_id, compute_bundle_id, read_plan_stage_manifest_fields,
 };
+use crate::fingerprint_worktree::compute_review_content_id_plan_stage_for_work_item;
+use crate::git::GitRunner;
 use crate::pyfmt::conv::PyInt;
 use crate::pyfmt::ops::py_subscript;
 use crate::pyfmt::os::{
@@ -40,8 +43,8 @@ use crate::wferr::Error;
 type R<T> = Result<T, Error>;
 
 /// The two review-content computations the bundle verifiers call and no earlier step ported.
-// TODO(step 2c-gamma, the worktree plan-stage id; step 3c-4, `approval_review_content_id`): implement
-// this trait over the ported fingerprint functions and drop `NotPorted`.
+// TODO(step 3c-4, `approval_review_content_id`): implement `implementation_stage_id` in
+// `WorktreeContent` and drop `NotPorted`.
 pub trait ReviewContentSource {
     /// `fingerprint.compute_review_content_id_plan_stage_for_work_item(repo_root, id)[0]`: the
     /// worktree's plan-stage `review_content_id`. `AbsentProtectedPathError` and
@@ -84,6 +87,38 @@ impl ReviewContentSource for NotPorted {
             "NotImplementedError",
             "workflow_state.approval_review_content_id is not ported",
         ))
+    }
+}
+
+/// The real source over `git`: the plan-stage id is
+/// `compute_review_content_id_plan_stage_for_work_item(repo_root, work_item_id)[0]` (no base
+/// override, as both callers pass none); the implementation-stage id is not ported yet.
+#[derive(Clone, Copy)]
+pub struct WorktreeContent<'a> {
+    pub git: &'a dyn GitRunner,
+}
+
+impl ReviewContentSource for WorktreeContent<'_> {
+    fn plan_stage_worktree_id(&self, repo_root: &Path, work_item_id: &str) -> R<String> {
+        compute_review_content_id_plan_stage_for_work_item(self.git, repo_root, work_item_id, None)
+            .map(|(id, _)| id)
+    }
+
+    fn implementation_stage_id(
+        &self,
+        repo_root: &Path,
+        base_commit: &Value,
+        work_item_type: &Value,
+        work_item_id: &str,
+        artifacts_path: &str,
+    ) -> R<String> {
+        NotPorted.implementation_stage_id(
+            repo_root,
+            base_commit,
+            work_item_type,
+            work_item_id,
+            artifacts_path,
+        )
     }
 }
 
@@ -836,6 +871,26 @@ mod tests {
         assert_eq!(e.class_name(), "NotImplementedError");
         let e = NotPorted
             .implementation_stage_id(Path::new("."), &Value::Null, &Value::Null, "wi-1", "a")
+            .unwrap_err();
+        assert_eq!(e.class_name(), "NotImplementedError");
+    }
+
+    #[test]
+    fn the_worktree_source_answers_the_ported_plan_stage_id() {
+        // No state file under the root: the port's own refusal comes back, the same one a
+        // direct call gives, and never the stand-in's NotImplementedError.
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("no-such-repo-for-2c-gamma");
+        let git = crate::git::FakeGit::new();
+        let via = WorktreeContent { git: &git }
+            .plan_stage_worktree_id(&root, "wi-1")
+            .unwrap_err();
+        let direct = compute_review_content_id_plan_stage_for_work_item(&git, &root, "wi-1", None)
+            .unwrap_err();
+        assert_ne!(via.class_name(), "NotImplementedError");
+        assert_eq!(via.class_name(), direct.class_name());
+        assert_eq!(format!("{via:?}"), format!("{direct:?}"));
+        let e = WorktreeContent { git: &git }
+            .implementation_stage_id(&root, &Value::Null, &Value::Null, "wi-1", "a")
             .unwrap_err();
         assert_eq!(e.class_name(), "NotImplementedError");
     }

@@ -13,6 +13,8 @@
 //! revision and points a ref at the new commit, `symlink` puts a link in the worktree (replacing
 //! what is there) and `write` writes a file whose text may name `{root}` and `{head}`.
 
+use std::ffi::OsStr;
+use std::os::unix::ffi::OsStrExt;
 use std::path::Path;
 use std::process::{Command, Stdio};
 
@@ -20,6 +22,7 @@ use serde_json::{Map, Value};
 
 use crate::errors::WorkflowError;
 use crate::fingerprint_git as fg;
+use crate::fingerprint_worktree as fw;
 use crate::git::SystemGit;
 use crate::json::compact_sorted_bytes;
 use crate::parity_ops::{bad, frame, null, Args, BadRequest, Frame};
@@ -315,6 +318,30 @@ fn run_setup(a: &Args<'_>, repo_root: &Path) -> Result<(), BadRequest> {
             symlink_step(spec)?;
         } else if let Some(spec) = step.get("write").and_then(Value::as_object) {
             write_step(repo_root, spec)?;
+        } else if let Some(args) = step.get("git").and_then(Value::as_array) {
+            let Some(args) = args
+                .iter()
+                .map(Value::as_str)
+                .collect::<Option<Vec<&str>>>()
+            else {
+                return bad(format!("{}: setup git arguments must be strings", a.op));
+            };
+            git_out(repo_root, &[], &args, None)?;
+        } else if let Some(spec) = step.get("chmod").and_then(Value::as_object) {
+            chmod_step(spec)?;
+        } else if let Some(spec) = step.get("rm").and_then(Value::as_object) {
+            let path = Path::new(step_text(spec, "path")?);
+            match std::fs::symlink_metadata(path) {
+                Ok(m) if m.is_dir() => std::fs::remove_dir_all(path),
+                Ok(_) => std::fs::remove_file(path),
+                Err(_) => Ok(()),
+            }
+            .map_err(|e| BadRequest(format!("setup: {e}")))?;
+        } else if let Some(spec) = step.get("mkdir").and_then(Value::as_object) {
+            std::fs::create_dir_all(step_text(spec, "path")?)
+                .map_err(|e| BadRequest(format!("setup: {e}")))?;
+        } else if let Some(spec) = step.get("mkfifo").and_then(Value::as_object) {
+            mkfifo_step(spec)?;
         } else {
             return bad(format!("{}: unknown setup step", a.op));
         }
@@ -337,25 +364,74 @@ fn symlink_step(spec: &Map<String, Value>) -> Result<(), BadRequest> {
     if std::fs::symlink_metadata(path).is_ok() {
         std::fs::remove_file(path).map_err(|e| BadRequest(format!("setup: {e}")))?;
     }
-    std::os::unix::fs::symlink(step_text(spec, "target")?, path)
+    std::os::unix::fs::symlink(OsStr::from_bytes(&step_bytes(spec, "target")?), path)
         .map_err(|e| BadRequest(format!("setup: {e}")))
+}
+
+/// A step's text as bytes: `<key>_latin1` (every character one byte, for what UTF-8 cannot carry)
+/// or `<key>` (UTF-8).
+fn step_bytes(spec: &Map<String, Value>, key: &str) -> Result<Vec<u8>, BadRequest> {
+    match spec.get(&format!("{key}_latin1")).and_then(Value::as_str) {
+        Some(text) => latin1_bytes(text, &format!("setup: {key}_latin1")),
+        None => Ok(step_text(spec, key)?.as_bytes().to_vec()),
+    }
+}
+
+/// `mkfifo`: `os.mkfifo(path)` (the parent directories are made).
+fn mkfifo_step(spec: &Map<String, Value>) -> Result<(), BadRequest> {
+    let path = Path::new(step_text(spec, "path")?);
+    if let Some(parent) = path.parent().filter(|p| !p.as_os_str().is_empty()) {
+        std::fs::create_dir_all(parent).map_err(|e| BadRequest(format!("setup: {e}")))?;
+    }
+    let status = Command::new("mkfifo")
+        .arg(path)
+        .status()
+        .map_err(|e| BadRequest(format!("setup: mkfifo: {e}")))?;
+    if status.success() {
+        Ok(())
+    } else {
+        bad("setup: mkfifo failed")
+    }
+}
+
+/// `chmod`: `os.chmod(path, mode)` (an octal text).
+fn chmod_step(spec: &Map<String, Value>) -> Result<(), BadRequest> {
+    use std::os::unix::fs::PermissionsExt;
+    let text = step_text(spec, "mode")?;
+    let mode = u32::from_str_radix(text.strip_prefix("0o").unwrap_or(text), 8)
+        .map_err(|e| BadRequest(format!("setup: {e}")))?;
+    std::fs::set_permissions(
+        step_text(spec, "path")?,
+        std::fs::Permissions::from_mode(mode),
+    )
+    .map_err(|e| BadRequest(format!("setup: {e}")))
 }
 
 /// `write`: a file at `path` whose text may name `{root}` and `{head}`.
 fn write_step(repo_root: &Path, spec: &Map<String, Value>) -> Result<(), BadRequest> {
     let path = Path::new(step_text(spec, "path")?);
-    let mut text = step_text(spec, "text")?.to_owned();
-    if text.contains("{root}") {
-        text = text.replace(
-            "{root}",
-            &git_out(repo_root, &[], &["rev-parse", "--show-toplevel"], None)?,
-        );
+    let mut text = step_bytes(spec, "text")?;
+    let replace = |text: Vec<u8>, key: &[u8], value: &str| -> Vec<u8> {
+        let mut out = Vec::new();
+        let mut i = 0;
+        while i < text.len() {
+            if text[i..].starts_with(key) {
+                out.extend_from_slice(value.as_bytes());
+                i += key.len();
+            } else {
+                out.push(text[i]);
+                i += 1;
+            }
+        }
+        out
+    };
+    if text.windows(6).any(|w| w == b"{root}") {
+        let root = git_out(repo_root, &[], &["rev-parse", "--show-toplevel"], None)?;
+        text = replace(text, b"{root}", &root);
     }
-    if text.contains("{head}") {
-        text = text.replace(
-            "{head}",
-            &git_out(repo_root, &[], &["rev-parse", "HEAD"], None)?,
-        );
+    if text.windows(6).any(|w| w == b"{head}") {
+        let head = git_out(repo_root, &[], &["rev-parse", "HEAD"], None)?;
+        text = replace(text, b"{head}", &head);
     }
     if let Some(parent) = path.parent().filter(|p| !p.as_os_str().is_empty()) {
         std::fs::create_dir_all(parent).map_err(|e| BadRequest(format!("setup: {e}")))?;
@@ -748,9 +824,150 @@ pub fn dispatch(
                 null,
             )
         }
+        // ---- step 2c-gamma: the worktree-source functions
+        "snapshot_worktree" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            frame(
+                fw::snapshot_worktree(&git, root, a.raw(1, "rel_path")?),
+                json,
+            )
+        }
+        "hash_blob_bytes" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            let data = latin1_arg(a.string(1, "data_latin1")?)?;
+            frame(
+                crate::git_fingerprint::hash_blob_bytes(&git, root, &data),
+                Frame::Str,
+            )
+        }
+        "assert_all_changed_paths_classified_worktree" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            let class = fg::PlanClassification {
+                protected: tri!(set_arg(&a, 2, "protected")?),
+                excluded_paths: tri!(dict_arg(&a, 3, "excluded_paths")?),
+                excluded_prefixes: tri!(prefix_arg(&a, 4, "excluded_prefixes")?),
+            };
+            frame(
+                fw::assert_all_changed_paths_classified_worktree(
+                    &git,
+                    root,
+                    a.string(1, "base_full")?,
+                    &class,
+                ),
+                null,
+            )
+        }
+        "compute_review_content_manifest_plan_stage_worktree" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            let protected = tri!(set_arg(&a, 1, "protected")?);
+            frame(
+                fw::compute_review_content_manifest_plan_stage_worktree(&git, root, &protected),
+                |m| json(Value::Array(m)),
+            )
+        }
+        "compute_review_content_id_plan_stage" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            // a Python caller builds the three sets before the call, so their errors come first;
+            // then `validate_work_item_id` and `validate_work_item_type`, the function's own first calls
+            let class = fg::PlanClassification {
+                protected: tri!(set_arg(&a, 5, "protected")?),
+                excluded_paths: tri!(dict_arg(&a, 6, "excluded_paths")?),
+                excluded_prefixes: tri!(prefix_arg(&a, 7, "excluded_prefixes")?),
+            };
+            tri!(crate::fingerprint::validate_work_item_id(
+                a.raw(3, "work_item_id")?
+            ));
+            tri!(crate::fingerprint::validate_work_item_type(
+                a.raw(2, "work_item_type")?
+            ));
+            frame(
+                fw::compute_review_content_id_plan_stage(
+                    &git,
+                    root,
+                    a.raw(1, "base")?,
+                    a.string(2, "work_item_type")?,
+                    a.string(3, "work_item_id")?,
+                    a.raw(4, "plan_revision")?,
+                    &class,
+                ),
+                |(digest, projection)| json(Value::Array(vec![digest.into(), projection])),
+            )
+        }
+        "compute_review_content_id_plan_stage_for_work_item" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            let id = tri!(id_arg(&a, 1)?);
+            frame(
+                fw::compute_review_content_id_plan_stage_for_work_item(
+                    &git,
+                    root,
+                    &id,
+                    a.optional_string(2, "base")?,
+                ),
+                |(digest, projection)| json(Value::Array(vec![digest.into(), projection])),
+            )
+        }
+        "compute_review_content_manifest_implementation_stage_worktree" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            let class = tri!(impl_class_arg(&a, 2)?);
+            frame(
+                fw::compute_review_content_manifest_implementation_stage_worktree(
+                    &git,
+                    root,
+                    a.string(1, "base_full")?,
+                    &class,
+                ),
+                |m| json(Value::Array(m)),
+            )
+        }
+        "compute_review_content_id_implementation_stage" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            // a Python caller builds the four mappings before the call, so their errors come first;
+            // then `validate_work_item_id` and `validate_work_item_type`, the function's own first calls
+            let class = tri!(impl_class_arg(&a, 4)?);
+            tri!(crate::fingerprint::validate_work_item_id(
+                a.raw(3, "work_item_id")?
+            ));
+            tri!(crate::fingerprint::validate_work_item_type(
+                a.raw(2, "work_item_type")?
+            ));
+            frame(
+                fw::compute_review_content_id_implementation_stage(
+                    &git,
+                    root,
+                    a.raw(1, "base")?,
+                    a.string(2, "work_item_type")?,
+                    a.string(3, "work_item_id")?,
+                    &class,
+                ),
+                |(digest, projection)| json(Value::Array(vec![digest.into(), projection])),
+            )
+        }
         _ => return Ok(None),
     };
     Ok(Some(f))
+}
+
+/// A byte string carried as text whose every character is one byte (`str.encode("latin-1")`).
+fn latin1_arg(text: &str) -> Result<Vec<u8>, BadRequest> {
+    latin1_bytes(text, "data_latin1")
+}
+
+/// One byte per character (U+0000..=U+00FF); `what` names the field in the refusal.
+fn latin1_bytes(text: &str, what: &str) -> Result<Vec<u8>, BadRequest> {
+    text.chars()
+        .map(|c| {
+            u8::try_from(u32::from(c))
+                .map_err(|_| BadRequest(format!("{what} holds {c:?}, not a byte")))
+        })
+        .collect()
 }
 
 /// The work item id argument: any other type than a string is what `validate_work_item_id`
