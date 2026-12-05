@@ -277,6 +277,9 @@ fn the_git_calls_and_the_cache_hits_are_the_python_ones() {
         .all(|c| c[0][0] == "rev-parse" || c[0][0] == "merge-base"));
 }
 
+/// One public call, its answer printed.
+type Probe<'r> = Box<dyn Fn(Gp<'_>) -> String + 'r>;
+
 #[test]
 fn a_cold_a_warm_and_a_cleared_cache_answer_the_same() {
     let Some(r) = records() else {
@@ -287,7 +290,7 @@ fn a_cold_a_warm_and_a_cleared_cache_answer_the_same() {
     fixture(&dir.0, &r);
     let git = SystemGit::default();
     let root = dir.0.as_path();
-    let calls: Vec<(&str, Box<dyn Fn(Gp<'_>) -> String>)> = vec![
+    let calls: Vec<(&str, Probe)> = vec![
         (
             "effective",
             Box::new(|cx| format!("{:?}", h::effective_policy(cx, root, &json!({}), false))),

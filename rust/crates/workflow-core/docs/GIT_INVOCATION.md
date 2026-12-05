@@ -745,3 +745,79 @@ functions are called directly (`gp2_history_call`, `gp2_prefetch_blobs`, ...):
 `assert_gate_policy_fields_unchanged_or_tightened`'s `_history(repo_root, sha)` answering `None`
 right after `head_commit` resolved `sha` (Rust: `AttributeError: 'NoneType' object has no attribute
 'gp'`) needs the commit to vanish in between: race-only, no case.
+
+### Cases, coverage and mutants
+
+- **Cases.** 1147 `gp2-*` cases in the full set (committed first, in two commits of this branch, so
+  the dropped ones stay recoverable), 859 after the trim of 288. A case is kept when it is the first
+  (by id) of its group (rust op and `_History` call, `twice`, exact recorded stdout, set of Python
+  arcs), when its name marks a boundary value (`-null`, `-empty`, `-zero`, `-false`, `-true`, `-int`,
+  `-bool`, `-list-empty`, `-str-empty`, `-unicode`, `-nul`, `-not-utf8`, `-bom`, `-utf16`, `-dup`,
+  `-crlf`, `-line-separator`, `-quote`, the 5/6 unreferenced runs around `[:5]`, `-true-equals-one`),
+  at most three per op and output, or when it alone kills a mutant (9 such cases). Every case runs a
+  real repository built by the harness (`repo`), and `setup`/`between` steps where a symlink, a
+  directory, a repo-local git config, a literal commit or a removed object is needed.
+- **Coverage.** A line and arc tracer (`sys.settrace`) over the Python side of every case: all 421
+  statement lines of the 30 functions run, and 623 line-to-line arcs are reached, the same 421 and 623
+  with the full set and with the kept set.
+- **Mutants.** 158 hand-written mutants of `gate_policy_history.rs`: argv and flags, `check`, strip
+  and decode, the batch parsers, the sort and the cache filters of `_prefetch_blobs` and `_load_gp`,
+  the chunk size, every cache read and write, the history's fallbacks, `isinstance` and truthiness
+  tests, `==` against Python's `==`, the holders' `in`, the three-way bound, the reset, the range,
+  the merge cause, the provenance cache, the label, the file and working-file checks, the virtual
+  floor, the effective policy's sources and `verify_check`'s texts and limits.
+  - 144 are killed by the full set, and the kept set kills the same 144.
+  - 4 are killed only by `tests/gate_policy_history_calls.rs`: they change the git calls and not the
+    answers. `rev-parse --verify` without `--quiet` (only stderr changes), `_load_gp` with a chunk of 1
+    or 2 (more `cat-file --batch` processes), and `_merge_bases` always taking the `rev-list` fallback.
+  - 10 are equivalent over the whole input domain:
+    - `_blob_shas` keeping a repeated commit twice in its `Vec`: every consumer (the shim's map, the
+      history's `HashMap`) collects it last-wins, which is the Python dict's `result[commit] =`.
+    - `_History.__init__` splitting `rev-list` output on `\n` rather than `splitlines()`: the output of
+      `rev-list --parents <id>` is hexadecimal ids, spaces and `\n` only (after `strip()`), none of the
+      other line boundaries `splitlines()` knows.
+    - `_check_adoption_change` comparing the history prefix with `==` of `serde_json` rather than
+      Python's: the adoption is validated first, so its history is a list of 64-hex `str`; for a `str`
+      operand Python's `==` is true exactly for the same `str`, whatever the other side's type, and so
+      is the structural one, and both compare lengths first.
+    - `gate_lowering_event`'s `label_agrees` with structural `==`: `lowered` is a list of field-name
+      `str`, so the same argument holds.
+    - `_merge_bases` accepting only status 0, or any status: `git merge-base --all A B` writes ids to
+      stdout only when it exits 0; every exit 1 path (no merge base) prints nothing, and the 128
+      (`die`) and 129 (usage) paths write to stderr. So `[]` comes back either way. (`-h` exits 0 and
+      prints the usage on stdout in Git 2.56: case `gp2-history-call-merge-bases-option-other`.)
+    - `adoption_merge_cause` testing `len(parents) > 0` for `> 1`: a single-parent commit has no other
+      parent, so `_adoption_digests_held` is empty and `_introduces_adoption` is true, and `None` comes
+      back either way; a root commit fails both tests.
+    - `working_file_differs_from_head` with `working or committed` for `working != committed`: that
+      return is taken only when at most one of the two is true, where `or` and `!=` agree.
+    - `effective_policy` computing `base` from the adoption also when the provenance failed: that
+      branch returns before `base` is read, and `_base_resolved` raises nothing (`resolve_policy` runs
+      only on a policy `policy_errors` passed).
+    - `effective_policy` computing the ignored fields before `effective = stricter(effective, file)`:
+      field by field, `looser(e or f, f) = e and not f = looser(e, f)` for a `bool`, and
+      `set(sorted(e | f)) - f = e - f` for a set; both operands are validated resolved forms, so the
+      sort cannot raise.
+  - The first run had 47 survivors. They led to the 64 cases added in the second full-set commit:
+    - objects removed between two calls in one process, which show every cache read and write
+      (`*-twice-*-removed`);
+    - an octopus merge (`_adoption_digests_held`, the first of two holders, a failing second holder);
+    - a merge base with its own floor (the three-way bound);
+    - records `==`-equal under Python's `1 == True`;
+    - falsy adoption and floor records;
+    - a floor change before the newest introducing commit;
+    - a working file whose digest repeats a committed version;
+    - a policy version only before the adoption;
+    - a merge cause under a failed provenance;
+    - `HEAD` naming a tree;
+    - `cat-file` names holding ` blob ` or U+2028;
+    - a repo-local `trailer.<name>.key` with trailing spaces, and `trailer.separators` set to a space.
+
+    Two survivors first thought equivalent are not:
+    - `_commit_trailer` without `name.strip()`, killed by a configured trailer key with trailing
+      spaces, which `interpret-trailers --parse` prints padded;
+    - `_commit_trailer` without the separator test, killed by `trailer.separators = " "` with an
+      empty value, which prints the bare key.
+- **Gate.** See the pull request: `cargo fmt --check`, `clippy -D warnings`, `cargo test --workspace`,
+  parity `both` and `check` on `rust/parity/cases` (also with `TMPDIR` set to a long path), and the
+  harness self-tests.
