@@ -1,0 +1,41 @@
+{
+  "id": "fg-iid-not-a-repo",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg_compute_review_content_id_implementation_stage_at_commit",
+    "rust_op": "git.compute_review_content_id_implementation_stage_at_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "HEAD",
+    "HEAD",
+    "process",
+    "wi",
+    {
+      "src/a.py": "code",
+      "build.sh": "build",
+      "src/gone.py": "removed"
+    },
+    {
+      "src/": "code",
+      "tests/": "tests"
+    },
+    {
+      "docs/x.md": "doc",
+      "notes.txt": "n"
+    },
+    {
+      "docs/": "docs",
+      ".ai-review/": "bundles",
+      "gen/": "generated"
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

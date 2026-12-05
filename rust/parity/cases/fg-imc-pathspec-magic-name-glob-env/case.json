@@ -1,0 +1,85 @@
+{
+  "id": "fg-imc-pathspec-magic-name-glob-env",
+  "kind": "function",
+  "description": "GIT_GLOB_PATHSPECS in the harness environment is not set: the literal env is the seam's own",
+  "function": {
+    "python": "parity_wrappers.fg_compute_review_content_manifest_implementation_stage_commit",
+    "rust_op": "git.compute_review_content_manifest_implementation_stage_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c0}}",
+    "odd",
+    {
+      ":(top)src/a.py": "p",
+      ":/src/a.py": "p",
+      ":!src": "p",
+      ":(literal)x": "p"
+    },
+    {},
+    {},
+    {}
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "tree_commit": {
+          "ref": "refs/heads/odd",
+          "from": "HEAD",
+          "entries": [
+            {
+              "path": ":(top)src/a.py",
+              "mode": "100644",
+              "text": ":(top)src/a.py\n"
+            },
+            {
+              "path": ":/src/a.py",
+              "mode": "100644",
+              "text": ":/src/a.py\n"
+            },
+            {
+              "path": ":!src",
+              "mode": "100644",
+              "text": ":!src\n"
+            },
+            {
+              "path": ":(literal)x",
+              "mode": "100644",
+              "text": ":(literal)x\n"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n",
+          "src/a.py": "a0\n",
+          "src/gone.py": "g\n",
+          "docs/x.md": "x\n",
+          "build.sh": "b\n",
+          "tests/t.py": "t\n",
+          "notes.txt": "n\n"
+        },
+        "message": "c0\n",
+        "tag": "v0"
+      },
+      {
+        "id": "c1",
+        "files": {},
+        "message": "c1\n"
+      }
+    ],
+    "checkout": "main"
+  }
+}

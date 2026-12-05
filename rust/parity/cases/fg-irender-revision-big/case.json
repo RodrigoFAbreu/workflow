@@ -1,0 +1,39 @@
+{
+  "id": "fg-irender-revision-big",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg_render_manifest_md_implementation_stage",
+    "rust_op": "git.render_manifest_md_implementation_stage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    {
+      "src/a.py": "code",
+      "build.sh": "build",
+      "src/gone.py": "removed"
+    },
+    {
+      "src/": "code",
+      "tests/": "tests"
+    },
+    {
+      "docs/x.md": "doc",
+      "notes.txt": "n"
+    },
+    {
+      "docs/": "docs",
+      ".ai-review/": "bundles",
+      "gen/": "generated"
+    }
+  ],
+  "kwargs": {
+    "implementation_revision": 1000000000000000000000000000000
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
