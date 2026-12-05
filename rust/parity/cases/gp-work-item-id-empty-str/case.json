@@ -1,0 +1,26 @@
+{
+  "id": "gp-work-item-id-empty-str",
+  "kind": "function",
+  "description": "_work_item: id-empty-str",
+  "function": {
+    "python": "workflow_gate_policy._work_item",
+    "rust_op": "gate_policy._work_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "": {
+          "phase": "X"
+        }
+      }
+    },
+    ""
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,22 @@
+{
+  "id": "gp-evidential-causes-behind-bad-fact",
+  "kind": "function",
+  "description": "evidential_causes: behind-bad-fact",
+  "function": {
+    "python": "workflow_gate_policy.evidential_causes",
+    "rust_op": "gate_policy.evidential_causes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "behind",
+    {
+      "state": "open"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

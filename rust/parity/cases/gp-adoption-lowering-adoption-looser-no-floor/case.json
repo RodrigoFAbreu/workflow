@@ -1,0 +1,35 @@
+{
+  "id": "gp-adoption-lowering-adoption-looser-no-floor",
+  "kind": "function",
+  "description": "adoption_lowering: adoption-looser-no-floor",
+  "function": {
+    "python": "workflow_gate_policy.adoption_lowering",
+    "rust_op": "gate_policy.adoption_lowering",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "policy": {
+        "gates": {
+          "plan_approval": {
+            "require": []
+          }
+        }
+      }
+    },
+    null,
+    {
+      "gates": {
+        "plan_approval": {
+          "require": []
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
