@@ -1,0 +1,24 @@
+{
+  "id": "ps-assert-default-admits-new-work-item-default-empty-string-admitted-if-supported",
+  "kind": "function",
+  "description": "default-empty-string-admitted-if-supported",
+  "function": {
+    "python": "workflow_state.assert_default_admits_new_work_item",
+    "rust_op": "pure_state.assert_default_admits_new_work_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "default_workflow_version": "",
+      "supported_versions": [
+        ""
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

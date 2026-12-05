@@ -31,7 +31,7 @@ fn builtin(class: &'static str, message: impl Into<String>) -> WorkflowError {
 }
 
 /// `x + 1` for a decoded JSON value `x`.
-fn py_plus_one(x: &Value) -> Result<Value, WorkflowError> {
+pub(crate) fn py_plus_one(x: &Value) -> Result<Value, WorkflowError> {
     match x {
         Value::Number(_) | Value::Bool(_) => Ok(PyInt::from_value(x)
             .expect("a number or a bool is an int")
@@ -993,12 +993,35 @@ mod tests {
 
     #[test]
     fn the_publication_status_lists_row_status_remedy_before_the_extras() {
-        use super::super::review_bundles::{plan_review_publication_status, NotPorted, ReviewIo};
+        use super::super::review_bundles::{
+            plan_review_publication_status, ReviewContentSource, ReviewIo,
+        };
+        /// A source no row of this test reaches.
+        struct Unused;
+        impl ReviewContentSource for Unused {
+            fn plan_stage_worktree_id(
+                &self,
+                _repo_root: &std::path::Path,
+                _work_item_id: &str,
+            ) -> Result<String, crate::wferr::Error> {
+                unreachable!("the row needs no content id")
+            }
+            fn implementation_stage_id(
+                &self,
+                _repo_root: &std::path::Path,
+                _base_commit: &Value,
+                _work_item_type: &Value,
+                _work_item_id: &str,
+                _artifacts_path: &str,
+            ) -> Result<String, crate::wferr::Error> {
+                unreachable!("the row needs no content id")
+            }
+        }
         let mut it = item();
         it["phase"] = json!("IMPLEMENTING");
         let state = json!({"work_items": {"wi-1": it}});
         let io = ReviewIo {
-            content: &NotPorted,
+            content: &Unused,
             temp: &crate::temp::SystemTempRoot,
         };
         let status =

@@ -1,0 +1,19 @@
+{
+  "id": "ps-parse-checkpoint-anchor-spans-unicode-digit-id",
+  "kind": "function",
+  "description": "unicode-digit-id",
+  "function": {
+    "python": "workflow_state.parse_checkpoint_anchor_spans",
+    "rust_op": "pure_state.parse_checkpoint_anchor_spans",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "<!-- CP١٢ -->a<!-- /CP١٢ -->"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

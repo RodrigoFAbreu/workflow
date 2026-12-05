@@ -1,0 +1,24 @@
+{
+  "id": "ps-validate-governing-version-version-zero-equals-false-in-list",
+  "kind": "function",
+  "description": "version-zero-equals-false-in-list",
+  "function": {
+    "python": "workflow_state.validate_governing_version",
+    "rust_op": "pure_state.validate_governing_version",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    0,
+    {
+      "supported_versions": [
+        false
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

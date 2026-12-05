@@ -1,0 +1,36 @@
+{
+  "id": "ps-reconcile-checkpoints-after-amendment-missing-checkpoints-key-both",
+  "kind": "function",
+  "description": "missing-checkpoints-key-both",
+  "function": {
+    "python": "workflow_state.reconcile_checkpoints_after_amendment",
+    "rust_op": "pure_state.reconcile_checkpoints_after_amendment",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {},
+    {},
+    "",
+    "",
+    {
+      "CP1": {
+        "status": "COMPLETE",
+        "n": 1
+      },
+      "CP2": {
+        "status": "COMPLETE",
+        "n": 2
+      },
+      "CP3": {
+        "status": "COMPLETE",
+        "n": 3
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

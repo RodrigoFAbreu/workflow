@@ -1,0 +1,19 @@
+{
+  "id": "ps-sha256-canonical-empty-dict",
+  "kind": "function",
+  "description": "empty-dict",
+  "function": {
+    "python": "workflow_state._sha256_canonical",
+    "rust_op": "pure_state._sha256_canonical",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {}
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

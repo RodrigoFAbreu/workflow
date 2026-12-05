@@ -1,0 +1,22 @@
+{
+  "id": "ps-validate-governing-version-supported-null-not-container",
+  "kind": "function",
+  "description": "supported-null-not-container",
+  "function": {
+    "python": "workflow_state.validate_governing_version",
+    "rust_op": "pure_state.validate_governing_version",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "x",
+    {
+      "supported_versions": null
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
