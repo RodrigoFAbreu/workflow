@@ -1,0 +1,37 @@
+{
+  "id": "git5e-verify-reachability-clause-b1-owner-already-complete",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5e_verify_checkpoint_reachability_conformance",
+    "rust_op": "git.verify_checkpoint_reachability_conformance",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c0}}",
+    "w1"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {\n        \"WF8c\": {\n          \"status\": \"COMPLETE\"\n        },\n        \"WF8b\": {\n          \"status\": \"IN_PROGRESS\"\n        }\n      },\n      \"current_checkpoint_id\": \"WF8b\",\n      \"state_revision\": 1,\n      \"amendment_history\": [],\n      \"amendment_base_commit\": null,\n      \"registry_path\": \"docs/ai-workflow/registry/w1-registry.json\",\n      \"mapping_path\": \"docs/ai-workflow/registry/w1-mapping.json\"\n    }\n  }\n}\n",
+          ".workflow-manager/installation.json": "{\n  \"workflow_version\": \"2.29.18\"\n}\n",
+          "a.txt": "a",
+          "docs/ai-workflow/registry/w1-registry.json": "{\n  \"checkpoints\": [\n    {\n      \"id\": \"WF8b\"\n    },\n    {\n      \"id\": \"WF8c\"\n    }\n  ]\n}\n",
+          "docs/ai-workflow/WORKFLOW_V2_PLAN.md": "# Plan\n\n### Reconciliation table\n\n| Items | Topic | Status | Owner | Evidence / rationale |\n|---|---|---|---|---|\n| 1 | T | ABSENT | WF8c | e |\n| 2 | T | IMPLEMENTED | WF8b | e |\n\n## Missing tests\n\n1. test 1\n2. test 2\n\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

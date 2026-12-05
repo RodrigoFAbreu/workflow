@@ -1,0 +1,33 @@
+{
+  "id": "git5e-write-findings-record-cli-state-malformed-no-work-items",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5e_write_findings_record_cli",
+    "rust_op": "git.write_findings_record_cli",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "w1"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"x\": 1\n}\n",
+          ".workflow-manager/installation.json": "{\n  \"workflow_version\": \"2.29.18\"\n}\n",
+          "a.txt": "a"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

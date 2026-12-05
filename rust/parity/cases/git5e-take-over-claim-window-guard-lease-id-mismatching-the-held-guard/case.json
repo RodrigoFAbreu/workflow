@@ -1,0 +1,61 @@
+{
+  "id": "git5e-take-over-claim-window-guard-lease-id-mismatching-the-held-guard",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5e_take_over_claim_window",
+    "rust_op": "git.take_over_claim_window",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "cp2",
+    "2026-01-01T00:00:00Z",
+    "@evidence",
+    "absent",
+    {
+      "lease_id": "22222222222222222222222222222222"
+    }
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{claims}/{token:w1}.lease",
+        "text": "{\"lease_id\": \"11111111111111111111111111111111\", \"holder_owner_token\": \"tok-other\", \"holder_worktree_git_dir\": \"/elsewhere/.git\", \"work_item_id\": \"w1\", \"checkpoint_id\": \"cp1\", \"step\": \"1f\", \"step_class\": \"ordinary\", \"acquired_at\": \"2026-01-01T00:00:00Z\"}"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    },
+    {
+      "name": "uuid-hex",
+      "where": "stdout:re:.*"
+    },
+    {
+      "name": "tmp-paths",
+      "where": "file:.ai-review/runtime/WORKTREE_IDENTITY.json:re:.*"
+    }
+  ],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {},\n      \"current_checkpoint_id\": null,\n      \"state_revision\": 1,\n      \"amendment_history\": [],\n      \"amendment_base_commit\": null\n    }\n  }\n}\n",
+          ".workflow-manager/installation.json": "{\n  \"workflow_version\": \"2.29.18\"\n}\n",
+          "a.txt": "a"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "git5e-evaluate-lifecycle-resolved-wrong-seq-beyond-history",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5e_evaluate_lifecycle",
+    "rust_op": "git.evaluate_lifecycle",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "claim"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{claims}/{token:w1}.amendment.json",
+        "text": "{\"schema_version\": 1, \"work_item_id\": \"w1\", \"amendment_seq\": 2, \"status\": \"RESOLVED\", \"amendment_base_commit\": null, \"requester_worktree_root\": null, \"requester_worktree_git_dir\": null, \"requester_branch\": null, \"state_revision\": 1, \"requested_at\": \"2026-01-02T00:00:00Z\", \"request_projection_sha256\": \"274eafb7dba085a2b649e55333088913772f7e8f88f2b375c5157066de791e9d\", \"resolved_at_plan_revision\": 4, \"resolved_commit\": \"abc\", \"resolution_projection_sha256\": \"7f3fd32f41f93c271aa6b816f1c85f7bd7ce5b1aaa346c5ffe23cba6e7fd5598\", \"resolution_reservation\": null, \"previous\": null}"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {},\n      \"current_checkpoint_id\": null,\n      \"state_revision\": 1,\n      \"amendment_history\": [\n        {\n          \"requested_at\": \"2026-01-01T00:00:00Z\",\n          \"reason\": \"r1\",\n          \"resolved_at_plan_revision\": 3,\n          \"reconciliation_outcome\": \"ok\",\n          \"resolved_review_content_id\": \"rc1\"\n        }\n      ],\n      \"amendment_base_commit\": null\n    }\n  }\n}\n",
+          ".workflow-manager/installation.json": "{\n  \"workflow_version\": \"2.29.18\"\n}\n",
+          "a.txt": "a"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}
