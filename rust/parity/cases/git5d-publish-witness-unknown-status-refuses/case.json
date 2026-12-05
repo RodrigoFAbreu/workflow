@@ -1,0 +1,49 @@
+{
+  "id": "git5d-publish-witness-unknown-status-refuses",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_publish_amendment_witness",
+    "rust_op": "git.publish_amendment_witness",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    {
+      "schema_version": 1,
+      "work_item_id": "w1",
+      "status": "CLOSED",
+      "amendment_seq": 1,
+      "request_projection_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": {
+        "schema_version": 1,
+        "work_item_id": "w1",
+        "status": "NONE",
+        "amendment_seq": 0
+      }
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "c0"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

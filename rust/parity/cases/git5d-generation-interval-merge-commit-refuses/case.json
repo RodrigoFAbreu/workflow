@@ -1,0 +1,77 @@
+{
+  "id": "git5d-generation-interval-merge-commit-refuses",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_classify_generation_record_interval",
+    "rust_op": "git.classify_generation_record_interval",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    2,
+    [
+      "{{sha:mg}}"
+    ],
+    {
+      "protected_paths": [
+        "src/a.py"
+      ],
+      "protected_prefixes": [
+        "src/"
+      ],
+      "excluded_paths": [
+        "docs/ai-workflow/WORKFLOW_STATE.json",
+        "notes.md"
+      ],
+      "excluded_prefixes": [
+        "docs/"
+      ]
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"governing_workflow_version\": \"2.2\",\n      \"state_revision\": 1\n    }\n  }\n}\n"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "s1",
+        "files": {
+          "docs/s.md": "s"
+        },
+        "message": "s1\n",
+        "branch": "side"
+      },
+      {
+        "id": "m1",
+        "files": {
+          "docs/m.md": "m"
+        },
+        "message": "m1\n",
+        "branch": "main"
+      },
+      {
+        "id": "mg",
+        "files": {
+          "docs/mg.md": "x"
+        },
+        "message": "merge\n",
+        "parents": [
+          "s1"
+        ]
+      }
+    ],
+    "checkout": "main"
+  }
+}

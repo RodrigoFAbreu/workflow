@@ -21,6 +21,8 @@ pub mod git_transitions_5b_ops;
 pub mod git_transitions_5c;
 pub mod git_transitions_5c_claims;
 pub mod git_transitions_5c_ops;
+pub mod git_transitions_5d;
+pub mod git_transitions_5d_ops;
 pub mod git_transitions_ops;
 pub mod ids;
 pub mod json;

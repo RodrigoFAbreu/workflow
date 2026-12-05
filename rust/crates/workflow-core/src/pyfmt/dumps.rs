@@ -54,6 +54,14 @@ fn refusal(e: JsonError) -> WorkflowError {
     WorkflowError::builtin("ValueError", e.to_string())
 }
 
+/// `json.dumps(value, indent=2)` (keys in insertion order, no trailing newline).
+pub fn dumps_indent2(value: &Value) -> Result<String, WorkflowError> {
+    let bytes = canonical_state_bytes(value).map_err(refusal)?;
+    let text = String::from_utf8(bytes).expect("the writer emits UTF-8");
+    let text = text.strip_suffix('\n').unwrap_or(&text);
+    Ok(ascii_escape(text))
+}
+
 /// `json.dumps(value, indent=2, sort_keys=True)` (no trailing newline).
 pub fn dumps_indent2_sorted(value: &Value) -> Result<String, WorkflowError> {
     let bytes = canonical_state_bytes(&sorted(value)).map_err(refusal)?;

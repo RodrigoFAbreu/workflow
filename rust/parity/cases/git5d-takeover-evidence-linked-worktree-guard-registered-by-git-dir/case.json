@@ -1,0 +1,60 @@
+{
+  "id": "git5d-takeover-evidence-linked-worktree-guard-registered-by-git-dir",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_takeover_evidence",
+    "rust_op": "git.takeover_evidence",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "git": [
+          "worktree",
+          "add",
+          "-q",
+          "-b",
+          "wt1",
+          "../wt1",
+          "HEAD"
+        ]
+      },
+      {
+        "write": "{claims}/{token:w1}.lease",
+        "text": "{\"lease_id\": \"11111111111111111111111111111111\", \"holder_owner_token\": \"tok1\", \"holder_worktree_git_dir\": \"{common}/worktrees/wt1\", \"work_item_id\": \"w1\", \"checkpoint_id\": \"cp1\", \"step\": \"1f\", \"step_class\": \"ordinary\", \"acquired_at\": \"2026-01-01T00:00:00Z\"}"
+      }
+    ],
+    "mask": [
+      "claim_observation_id",
+      "guard_observation_id",
+      "identity_observation_id"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "c0"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}
