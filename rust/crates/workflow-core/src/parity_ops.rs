@@ -409,7 +409,13 @@ pub fn dispatch(
                 Frame::Bytes,
             )
         }
-        _ => return crate::git_transitions_ops::dispatch(op, args, kwargs),
+        _ => {
+            // step 2c-alpha's ops, then the Controller lane's step 5 ops
+            return match crate::fingerprint_git_ops::dispatch(op, args, kwargs)? {
+                Some(f) => Ok(Some(f)),
+                None => crate::git_transitions_ops::dispatch(op, args, kwargs),
+            };
+        }
     };
     Ok(Some(f))
 }

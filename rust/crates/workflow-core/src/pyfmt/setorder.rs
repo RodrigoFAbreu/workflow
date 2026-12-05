@@ -31,13 +31,14 @@ fn py_hash(v: &Value) -> Option<i64> {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 enum Slot {
     Empty,
     Dummy,
     Full(i64, PyKey, Value),
 }
 
+#[derive(Clone, Debug)]
 struct Table {
     slots: Vec<Slot>,
     fill: usize,
@@ -258,6 +259,7 @@ pub enum SetSource<'a> {
 /// only is iterated in CPython's slot order. A set holding any str is iterated in document
 /// order (first appearance): the str's real slot follows the hash seed and shifts every
 /// collision, so no partial emulation is real (DIV-HASH-SEED-ORDER).
+#[derive(Clone, Debug)]
 pub struct OrderedSet {
     table: Table,
     document: Vec<(PyKey, Value)>,
@@ -337,6 +339,68 @@ impl OrderedSet {
         difference_of(&self.table, 1, |k| key.as_ref() == Some(k))
     }
 
+    /// `value in self` (a hashable value; an unhashable one is never a member).
+    pub fn contains(&self, value: &Value) -> bool {
+        super::ops::py_key(value, super::ops::Hashing::SetElement)
+            .is_ok_and(|k| self.document.iter().any(|(d, _)| *d == k))
+    }
+
+    /// The number of elements.
+    pub fn len(&self) -> usize {
+        self.document.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.document.is_empty()
+    }
+
+    /// The `str` members, in iteration order.
+    pub fn str_members(&self) -> Vec<String> {
+        self.order()
+            .into_iter()
+            .filter_map(|v| v.as_str().map(str::to_owned))
+            .collect()
+    }
+
+    /// `self - {excluded...}` as the elements in iteration order (the excluded values are
+    /// hashable: a `str` literal set).
+    pub fn difference_values(&self, excluded: &[Value]) -> Vec<Value> {
+        let keys: Vec<PyKey> = excluded
+            .iter()
+            .filter_map(|v| super::ops::py_key(v, super::ops::Hashing::SetElement).ok())
+            .collect();
+        let mut distinct: Vec<&PyKey> = Vec::new();
+        for k in &keys {
+            if !distinct.contains(&k) {
+                distinct.push(k);
+            }
+        }
+        if self.has_str {
+            return self
+                .document
+                .iter()
+                .filter(|(k, _)| !keys.contains(k))
+                .map(|(_, v)| v.clone())
+                .collect();
+        }
+        difference_of(&self.table, distinct.len(), |k| keys.contains(k))
+    }
+
+    /// `self - other` as the elements in iteration order.
+    pub fn difference(&self, other: &OrderedSet) -> Vec<Value> {
+        if self.has_str {
+            return self
+                .document
+                .iter()
+                .filter(|(k, _)| !other.document.iter().any(|(d, _)| d == k))
+                .map(|(_, v)| v.clone())
+                .collect();
+        }
+        difference_of(&self.table, other.len(), |k| {
+            other.document.iter().any(|(d, _)| d == k)
+        })
+    }
+
     /// The elements in iteration order.
     pub fn order(&self) -> Vec<Value> {
         if self.has_str {
@@ -348,6 +412,17 @@ impl OrderedSet {
             .map(|(_, _, v)| v)
             .collect()
     }
+}
+
+/// `frozenset(x)` of a decoded JSON value: the iteration of `x` (list elements, dict keys, str
+/// characters, else `TypeError`), each element hashed (an unhashable one is `TypeError`).
+pub fn frozenset_of(x: &Value) -> Result<OrderedSet, crate::errors::WorkflowError> {
+    let items = super::ops::py_iter(x)?;
+    super::ops::PySet::of(&items)?;
+    Ok(OrderedSet::new(match x {
+        Value::Object(_) => SetSource::DictKeys(&items),
+        _ => SetSource::Iterable(&items),
+    }))
 }
 
 #[cfg(test)]
@@ -395,5 +470,56 @@ mod tests {
         let set = OrderedSet::new(SetSource::Iterable(&a));
         assert_eq!(set.difference_single(&json!(2)), items(&json!([1, 3])));
         assert_eq!(set.difference_single(&json!("w")), items(&json!([1, 2, 3])));
+    }
+
+    #[test]
+    fn frozenset_of_follows_the_iterable_and_refuses_what_python_refuses() {
+        let set = |v: Value| frozenset_of(&v).map(|s| s.order());
+        assert_eq!(
+            set(serde_json::json!({"b": 1, "a": 2})).unwrap(),
+            items(&serde_json::json!(["b", "a"]))
+        );
+        assert_eq!(
+            set(serde_json::json!("ab")).unwrap(),
+            items(&serde_json::json!(["a", "b"]))
+        );
+        assert_eq!(
+            set(serde_json::json!([3, null, 1])).unwrap(),
+            items(&serde_json::json!([null, 1, 3]))
+        );
+        assert_eq!(
+            set(serde_json::json!([[1]])).unwrap_err().message(),
+            "cannot use 'list' as a set element (unhashable type: 'list')"
+        );
+        assert_eq!(
+            set(serde_json::json!(5)).unwrap_err().message(),
+            "'int' object is not iterable"
+        );
+    }
+
+    #[test]
+    fn differences_keep_the_slot_order_or_the_document_order() {
+        let a = items(&serde_json::json!([5, 1, 3]));
+        let ints = OrderedSet::new(SetSource::Iterable(&a));
+        let b = items(&serde_json::json!([1]));
+        let other = OrderedSet::new(SetSource::Iterable(&b));
+        assert_eq!(ints.difference(&other), items(&serde_json::json!([3, 5])));
+        assert_eq!(
+            ints.difference_values(&items(&serde_json::json!(["x", "y"]))),
+            items(&serde_json::json!([1, 3, 5]))
+        );
+        let c = items(&serde_json::json!(["z", "a", "m"]));
+        let strs = OrderedSet::new(SetSource::Iterable(&c));
+        assert_eq!(
+            strs.difference(&other),
+            items(&serde_json::json!(["z", "a", "m"]))
+        );
+        assert_eq!(
+            strs.difference_values(&items(&serde_json::json!(["a", "z"]))),
+            items(&serde_json::json!(["m"]))
+        );
+        assert!(
+            strs.contains(&serde_json::json!("a")) && !strs.contains(&serde_json::json!(["a"]))
+        );
     }
 }

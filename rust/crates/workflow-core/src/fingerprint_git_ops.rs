@@ -1,0 +1,612 @@
+//! The parity shim's ops for step 2c-alpha (`git.<function>`): one op per ported function of
+//! [`crate::fingerprint_git`], taking the JSON arguments of the Python wrappers in
+//! `rust/parity/adapters/parity_wrappers.py` (`fg_*`) and answering the frame they would print.
+//!
+//! The wrappers hold the answer shapes that JSON cannot carry: a `frozenset` is answered as a list
+//! sorted by the compact JSON text of its members (its order follows the hash seed, so it is
+//! never compared as Python iterates it), a mapping as the list of its `[key, value]` pairs in
+//! insertion order (a key may be an `int`, `bool` or `null`), a `NamedTuple` as an object.
+//!
+//! A case builds its repository with the harness's `repo` fixture, which cannot carry a symlink,
+//! an executable file or a submodule in a commit tree. The optional `setup` argument lists steps run
+//! by the same rules in both wrappers before the call: `tree_commit` adds such entries on top of a
+//! revision and points a ref at the new commit, `symlink` puts a link in the worktree (replacing
+//! what is there) and `write` writes a file whose text may name `{root}` and `{head}`.
+
+use std::path::Path;
+use std::process::{Command, Stdio};
+
+use serde_json::{Map, Value};
+
+use crate::errors::WorkflowError;
+use crate::fingerprint_git as fg;
+use crate::git::SystemGit;
+use crate::json::compact_sorted_bytes;
+use crate::parity_ops::{bad, frame, null, Args, BadRequest, Frame};
+use crate::pyfmt::ops::PyDict;
+use crate::pyfmt::setorder::frozenset_of;
+use crate::pyfmt::setorder::OrderedSet;
+use crate::temp::FixedRootTemp;
+use crate::wferr::Error;
+
+const KW: usize = usize::MAX;
+
+fn json(v: Value) -> Frame {
+    Frame::Json(v)
+}
+
+fn strs(items: impl IntoIterator<Item = String>) -> Value {
+    Value::Array(items.into_iter().map(Value::String).collect())
+}
+
+/// The members of a `frozenset`, in the order the wrappers answer them.
+fn canon_sorted(values: Vec<Value>) -> Value {
+    let mut keyed: Vec<(Vec<u8>, Value)> = values
+        .into_iter()
+        .map(|v| (compact_sorted_bytes(&v).unwrap_or_default(), v))
+        .collect();
+    keyed.sort_by(|a, b| a.0.cmp(&b.0));
+    Value::Array(keyed.into_iter().map(|(_, v)| v).collect())
+}
+
+/// A mapping as its `[key, value]` pairs in insertion order.
+fn pairs(d: &PyDict) -> Value {
+    Value::Array(
+        d.items()
+            .iter()
+            .map(|(k, v)| Value::Array(vec![k.clone(), v.clone()]))
+            .collect(),
+    )
+}
+
+fn plan_classification_value(c: &fg::PlanClassification) -> Value {
+    let mut m = Map::new();
+    m.insert("protected".into(), canon_sorted(c.protected.order()));
+    m.insert("excluded_paths".into(), pairs(&c.excluded_paths));
+    m.insert("excluded_prefixes".into(), pairs(&c.excluded_prefixes));
+    Value::Object(m)
+}
+
+fn metadata_value(m: &fg::PlanStageMetadata) -> Value {
+    let mut o = Map::new();
+    o.insert("work_item_id".into(), m.work_item_id.clone().into());
+    o.insert("work_item_type".into(), m.work_item_type.clone().into());
+    o.insert("plan_path".into(), m.plan_path.clone().into());
+    o.insert("registry_path".into(), m.registry_path.clone().into());
+    o.insert("mapping_path".into(), m.mapping_path.clone().into());
+    o.insert("base_commit".into(), m.base_commit.clone());
+    o.insert("plan_revision".into(), m.plan_revision.clone());
+    o.insert(
+        "protected_paths".into(),
+        canon_sorted(m.protected_paths.order()),
+    );
+    o.insert("excluded_paths".into(), pairs(&m.excluded_paths));
+    o.insert("excluded_prefixes".into(), pairs(&m.excluded_prefixes));
+    Value::Object(o)
+}
+
+fn commit_plan_value(p: &fg::PlanApprovalCommitPlan) -> Value {
+    let mut o = Map::new();
+    o.insert("paths".into(), Value::Array(p.paths.clone()));
+    o.insert(
+        "artifacts_declaration_path".into(),
+        p.artifacts_declaration_path
+            .clone()
+            .map_or(Value::Null, Value::String),
+    );
+    o.insert(
+        "artifacts_declaration_sha256".into(),
+        p.artifacts_declaration_sha256
+            .clone()
+            .map_or(Value::Null, Value::String),
+    );
+    o.insert(
+        "protected_paths".into(),
+        Value::Array(p.protected_paths.clone()),
+    );
+    o.insert("removal_paths".into(), strs(p.removal_paths.clone()));
+    Value::Object(o)
+}
+
+fn exception(e: impl Into<Error>) -> Frame {
+    frame::<()>(Err(e.into()), null)
+}
+
+/// `frozenset(x)` of an op argument: the `TypeError` Python's own `frozenset` raises is the answer.
+fn set_arg(
+    a: &Args<'_>,
+    i: usize,
+    name: &str,
+) -> Result<Result<OrderedSet, WorkflowError>, BadRequest> {
+    Ok(frozenset_of(a.raw(i, name)?))
+}
+
+/// `dict(x)` of an op argument.
+fn dict_arg(
+    a: &Args<'_>,
+    i: usize,
+    name: &str,
+) -> Result<Result<PyDict, WorkflowError>, BadRequest> {
+    Ok(PyDict::of(a.raw(i, name)?))
+}
+
+/// A mapping argument of the direct classifier ops whose keys the Python never validates: the
+/// prefix keys must be strings (a non-string prefix is a `TypeError` of `startswith` there, which
+/// no loader can produce).
+fn prefix_arg(
+    a: &Args<'_>,
+    i: usize,
+    name: &str,
+) -> Result<Result<PyDict, WorkflowError>, BadRequest> {
+    let d = dict_arg(a, i, name)?;
+    if let Ok(d) = &d {
+        if d.items().iter().any(|(k, _)| !k.is_string()) {
+            return bad(format!("{}: {name} keys must be strings", a.op));
+        }
+    }
+    Ok(d)
+}
+
+macro_rules! tri {
+    ($r:expr) => {
+        match $r {
+            Ok(v) => v,
+            Err(e) => return Ok(Some(exception(e))),
+        }
+    };
+}
+
+// ---------------------------------------------------------------------------------------------
+// The `setup` steps
+// ---------------------------------------------------------------------------------------------
+
+fn git_out(
+    repo_root: &Path,
+    envs: &[(&str, String)],
+    args: &[&str],
+    stdin: Option<&[u8]>,
+) -> Result<String, BadRequest> {
+    let mut cmd = Command::new("git");
+    cmd.args(args)
+        .current_dir(repo_root)
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .stdin(if stdin.is_some() {
+            Stdio::piped()
+        } else {
+            Stdio::null()
+        });
+    for (k, v) in envs {
+        cmd.env(k, v);
+    }
+    let mut child = cmd
+        .spawn()
+        .map_err(|e| BadRequest(format!("setup: git {args:?}: {e}")))?;
+    if let (Some(data), Some(mut pipe)) = (stdin, child.stdin.take()) {
+        use std::io::Write;
+        pipe.write_all(data)
+            .map_err(|e| BadRequest(format!("setup: git {args:?}: {e}")))?;
+    }
+    let out = child
+        .wait_with_output()
+        .map_err(|e| BadRequest(format!("setup: git {args:?}: {e}")))?;
+    if !out.status.success() {
+        return bad(format!(
+            "setup: git {args:?} failed: {}",
+            String::from_utf8_lossy(&out.stderr).trim()
+        ));
+    }
+    Ok(String::from_utf8_lossy(&out.stdout).trim().to_owned())
+}
+
+/// One `tree_commit` step: `from`'s tree plus the entries (`{path, mode, text}` or
+/// `{path, mode, sha}`, or `{path, remove: true}`), committed on top of `from` and pointed at by
+/// `ref`. Plumbing only, with a private index, fixed dates and no hooks.
+fn tree_commit(repo_root: &Path, step: &Map<String, Value>) -> Result<(), BadRequest> {
+    let text = |k: &str| {
+        step.get(k)
+            .and_then(Value::as_str)
+            .ok_or_else(|| BadRequest(format!("setup: tree_commit needs {k}")))
+    };
+    let (ref_name, from) = (text("ref")?, text("from")?);
+    let entries = step
+        .get("entries")
+        .and_then(Value::as_array)
+        .ok_or_else(|| BadRequest("setup: tree_commit needs entries".into()))?;
+    let index = repo_root.join(".git").join("parity-setup-index");
+    let index_env = ("GIT_INDEX_FILE", index.to_string_lossy().into_owned());
+    let envs = [index_env.clone()];
+    git_out(repo_root, &envs, &["read-tree", from], None)?;
+    for entry in entries {
+        let e = entry
+            .as_object()
+            .ok_or_else(|| BadRequest("setup: an entry must be an object".into()))?;
+        let path = e
+            .get("path")
+            .and_then(Value::as_str)
+            .ok_or_else(|| BadRequest("setup: an entry needs a path".into()))?;
+        if e.get("remove") == Some(&Value::Bool(true)) {
+            git_out(
+                repo_root,
+                &envs,
+                &["update-index", "--force-remove", "--", path],
+                None,
+            )?;
+            continue;
+        }
+        let mode = e
+            .get("mode")
+            .and_then(Value::as_str)
+            .ok_or_else(|| BadRequest("setup: an entry needs a mode".into()))?;
+        let sha = match (
+            e.get("sha").and_then(Value::as_str),
+            e.get("text").and_then(Value::as_str),
+        ) {
+            (Some(sha), _) => sha.to_owned(),
+            (None, Some(t)) => git_out(
+                repo_root,
+                &[],
+                &["hash-object", "-w", "--stdin"],
+                Some(t.as_bytes()),
+            )?,
+            _ => return bad("setup: an entry needs sha or text"),
+        };
+        git_out(
+            repo_root,
+            &envs,
+            &[
+                "update-index",
+                "--add",
+                "--cacheinfo",
+                &format!("{mode},{sha},{path}"),
+            ],
+            None,
+        )?;
+    }
+    let tree = git_out(repo_root, &envs, &["write-tree"], None)?;
+    let stamp = "@946684800 +0000".to_owned();
+    let cenv = [
+        ("GIT_AUTHOR_DATE", stamp.clone()),
+        ("GIT_COMMITTER_DATE", stamp),
+    ];
+    let parent = git_out(repo_root, &[], &["rev-parse", from], None)?;
+    let commit = git_out(
+        repo_root,
+        &cenv,
+        &["commit-tree", &tree, "-p", &parent, "-m", "tree commit"],
+        None,
+    )?;
+    git_out(repo_root, &[], &["update-ref", ref_name, &commit], None)?;
+    let _ = std::fs::remove_file(&index);
+    Ok(())
+}
+
+fn run_setup(a: &Args<'_>, repo_root: &Path) -> Result<(), BadRequest> {
+    let steps = match a.opt(KW, "setup") {
+        None | Some(Value::Null) => return Ok(()),
+        Some(Value::Array(steps)) => steps,
+        Some(_) => return bad(format!("{}: setup must be a list", a.op)),
+    };
+    for step in steps {
+        if let Some(spec) = step.get("tree_commit").and_then(Value::as_object) {
+            tree_commit(repo_root, spec)?;
+        } else if let Some(spec) = step.get("symlink").and_then(Value::as_object) {
+            symlink_step(spec)?;
+        } else if let Some(spec) = step.get("write").and_then(Value::as_object) {
+            write_step(repo_root, spec)?;
+        } else {
+            return bad(format!("{}: unknown setup step", a.op));
+        }
+    }
+    Ok(())
+}
+
+fn step_text<'a>(spec: &'a Map<String, Value>, key: &str) -> Result<&'a str, BadRequest> {
+    spec.get(key)
+        .and_then(Value::as_str)
+        .ok_or_else(|| BadRequest(format!("setup: a step needs {key}")))
+}
+
+/// `symlink`: a link at `path` replacing whatever is there.
+fn symlink_step(spec: &Map<String, Value>) -> Result<(), BadRequest> {
+    let path = Path::new(step_text(spec, "path")?);
+    if let Some(parent) = path.parent().filter(|p| !p.as_os_str().is_empty()) {
+        std::fs::create_dir_all(parent).map_err(|e| BadRequest(format!("setup: {e}")))?;
+    }
+    if std::fs::symlink_metadata(path).is_ok() {
+        std::fs::remove_file(path).map_err(|e| BadRequest(format!("setup: {e}")))?;
+    }
+    std::os::unix::fs::symlink(step_text(spec, "target")?, path)
+        .map_err(|e| BadRequest(format!("setup: {e}")))
+}
+
+/// `write`: a file at `path` whose text may name `{root}` and `{head}`.
+fn write_step(repo_root: &Path, spec: &Map<String, Value>) -> Result<(), BadRequest> {
+    let path = Path::new(step_text(spec, "path")?);
+    let mut text = step_text(spec, "text")?.to_owned();
+    if text.contains("{root}") {
+        text = text.replace(
+            "{root}",
+            &git_out(repo_root, &[], &["rev-parse", "--show-toplevel"], None)?,
+        );
+    }
+    if text.contains("{head}") {
+        text = text.replace(
+            "{head}",
+            &git_out(repo_root, &[], &["rev-parse", "HEAD"], None)?,
+        );
+    }
+    if let Some(parent) = path.parent().filter(|p| !p.as_os_str().is_empty()) {
+        std::fs::create_dir_all(parent).map_err(|e| BadRequest(format!("setup: {e}")))?;
+    }
+    std::fs::write(path, text).map_err(|e| BadRequest(format!("setup: {e}")))
+}
+
+// ---------------------------------------------------------------------------------------------
+// The ops
+// ---------------------------------------------------------------------------------------------
+
+/// Runs one op of step 2c-alpha. `Ok(None)` is not one of its ops.
+pub fn dispatch(
+    op: &str,
+    args: &[Value],
+    kwargs: &Map<String, Value>,
+) -> Result<Option<Frame>, BadRequest> {
+    let a = Args { op, args, kwargs };
+    let Some(name) = op.strip_prefix("git.") else {
+        return Ok(None);
+    };
+    let git = SystemGit::default();
+    let f = match name {
+        "load_workflow_state_work_items" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            frame(
+                fg::load_workflow_state_work_items(&git, root, a.optional_string(1, "at_commit")?),
+                |(wi, active)| json(Value::Array(vec![wi, active])),
+            )
+        }
+        "load_plan_revision" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            frame(
+                fg::load_plan_revision(
+                    &git,
+                    root,
+                    a.string(1, "registry_path")?,
+                    a.string(2, "plan_path")?,
+                    a.optional_string(3, "at_commit")?,
+                ),
+                json,
+            )
+        }
+        "load_plan_stage_classification" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            frame(
+                fg::load_plan_stage_classification(
+                    &git,
+                    root,
+                    a.string(1, "artifacts_path")?,
+                    a.optional_string(2, "at_commit")?,
+                ),
+                |c| json(plan_classification_value(&c)),
+            )
+        }
+        "load_implementation_stage_classification" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            frame(
+                fg::load_implementation_stage_classification(
+                    &git,
+                    root,
+                    a.string(1, "artifacts_path")?,
+                    a.optional_string(2, "at_commit")?,
+                ),
+                |c| {
+                    let mut o = Map::new();
+                    o.insert("protected_paths".into(), pairs(&c.protected_paths));
+                    o.insert("protected_prefixes".into(), pairs(&c.protected_prefixes));
+                    o.insert("excluded_paths".into(), pairs(&c.excluded_paths));
+                    o.insert("excluded_prefixes".into(), pairs(&c.excluded_prefixes));
+                    json(Value::Object(o))
+                },
+            )
+        }
+        "resolve_plan_stage_metadata" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            let id = tri!(id_arg(&a, 1)?);
+            frame(
+                fg::resolve_plan_stage_metadata(
+                    &git,
+                    root,
+                    &id,
+                    a.optional_string(2, "at_commit")?,
+                ),
+                |m| json(metadata_value(&m)),
+            )
+        }
+        "resolve_plan_stage_approval_commit_paths" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            let id = tri!(id_arg(&a, 1)?);
+            frame(
+                fg::resolve_plan_stage_approval_commit_paths(
+                    &git,
+                    root,
+                    &id,
+                    a.string(2, "state_path")?,
+                ),
+                |p| json(commit_plan_value(&p)),
+            )
+        }
+        "plan_approval_removal_paths" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            let current = tri!(set_arg(&a, 2, "current_protected")?);
+            frame(
+                fg::plan_approval_removal_paths(
+                    &git,
+                    root,
+                    a.string(1, "artifacts_rel")?,
+                    &current,
+                ),
+                |p| json(strs(p)),
+            )
+        }
+        "changed_tracked_paths_between" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            frame(
+                fg::changed_tracked_paths_between(
+                    &git,
+                    root,
+                    a.string(1, "base_full")?,
+                    a.string(2, "target")?,
+                ),
+                |p| json(strs(p)),
+            )
+        }
+        "assert_all_changed_paths_classified_commit" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            let class = fg::PlanClassification {
+                protected: tri!(set_arg(&a, 3, "protected")?),
+                excluded_paths: tri!(dict_arg(&a, 4, "excluded_paths")?),
+                excluded_prefixes: tri!(prefix_arg(&a, 5, "excluded_prefixes")?),
+            };
+            frame(
+                fg::assert_all_changed_paths_classified_commit(
+                    &git,
+                    root,
+                    a.string(1, "base_full")?,
+                    a.string(2, "commit")?,
+                    &class,
+                ),
+                null,
+            )
+        }
+        "compute_review_content_manifest_plan_stage_commit" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            let protected = tri!(set_arg(&a, 2, "protected")?);
+            frame(
+                fg::compute_review_content_manifest_plan_stage_commit(
+                    &git,
+                    root,
+                    a.string(1, "commit")?,
+                    &protected,
+                ),
+                |m| json(Value::Array(m)),
+            )
+        }
+        "compute_review_content_id_plan_stage_at_commit" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            // a Python caller builds the three sets before the call, so their errors come first;
+            // then `validate_work_item_id` and `validate_work_item_type`, the function's own first calls
+            let class = fg::PlanClassification {
+                protected: tri!(set_arg(&a, 6, "protected")?),
+                excluded_paths: tri!(dict_arg(&a, 7, "excluded_paths")?),
+                excluded_prefixes: tri!(prefix_arg(&a, 8, "excluded_prefixes")?),
+            };
+            tri!(crate::fingerprint::validate_work_item_id(
+                a.raw(4, "work_item_id")?
+            ));
+            tri!(crate::fingerprint::validate_work_item_type(
+                a.raw(3, "work_item_type")?
+            ));
+            frame(
+                fg::compute_review_content_id_plan_stage_at_commit(
+                    &git,
+                    root,
+                    a.raw(1, "base")?,
+                    a.string(2, "commit")?,
+                    a.string(3, "work_item_type")?,
+                    a.string(4, "work_item_id")?,
+                    a.raw(5, "plan_revision")?,
+                    &class,
+                ),
+                |(digest, projection)| json(Value::Array(vec![digest.into(), projection])),
+            )
+        }
+        "compute_review_content_id_plan_stage_at_commit_for_work_item" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            let id = tri!(id_arg(&a, 1)?);
+            frame(
+                fg::compute_review_content_id_plan_stage_at_commit_for_work_item(
+                    &git,
+                    root,
+                    &id,
+                    a.string(2, "commit")?,
+                    a.optional_string(3, "base")?,
+                ),
+                |(digest, projection)| json(Value::Array(vec![digest.into(), projection])),
+            )
+        }
+        "current_worktree_root_and_head" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            frame(fg::current_worktree_root_and_head(&git, root), |(r, h)| {
+                json(Value::Array(vec![r.into(), h.into()]))
+            })
+        }
+        "assert_local_generation_matches" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            let require = match a.opt(2, "require_metadata") {
+                None => false,
+                Some(Value::Bool(b)) => *b,
+                Some(_) => {
+                    return bad(
+                        "git.assert_local_generation_matches: require_metadata must be a bool",
+                    )
+                }
+            };
+            frame(
+                fg::assert_local_generation_matches(
+                    &git,
+                    root,
+                    a.string(1, "manifest_path")?,
+                    require,
+                ),
+                null,
+            )
+        }
+        "assert_functional_review_not_already_consumed" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            let id = tri!(id_arg(&a, 1)?);
+            frame(
+                fg::assert_functional_review_not_already_consumed(&git, root, &id),
+                null,
+            )
+        }
+        "mark_functional_review_consumed" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            let id = tri!(id_arg(&a, 1)?);
+            // the temp file is named by the counter 00000001, ... (D-005); the wrapper patches the same
+            let fixed = FixedRootTemp::new(".");
+            frame(
+                fg::mark_functional_review_consumed(&git, &fixed, root, &id),
+                null,
+            )
+        }
+        _ => return Ok(None),
+    };
+    Ok(Some(f))
+}
+
+/// The work item id argument: any other type than a string is what `validate_work_item_id`
+/// (the first call of every function that takes one) answers.
+fn id_arg(a: &Args<'_>, i: usize) -> Result<Result<String, WorkflowError>, BadRequest> {
+    let v = a.raw(i, "work_item_id")?;
+    Ok(match v {
+        Value::String(s) => Ok(s.clone()),
+        other => crate::fingerprint::validate_work_item_id(other)
+            .map(|()| unreachable!("a non-string id is refused")),
+    })
+}
