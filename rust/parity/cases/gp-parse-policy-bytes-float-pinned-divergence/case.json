@@ -1,0 +1,20 @@
+{
+  "id": "gp-parse-policy-bytes-float-pinned-divergence",
+  "kind": "function",
+  "description": "_parse_policy_bytes: a float in the policy file",
+  "function": {
+    "python": "parity_wrappers.gp_parse_policy_bytes",
+    "rust_op": "gate_policy._parse_policy_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"schema_version\": 1.0}"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "defect": "DIV-FLOAT"
+}

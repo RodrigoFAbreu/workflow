@@ -1,0 +1,37 @@
+{
+  "id": "gp-pr-query-trigger-evidence-list",
+  "kind": "function",
+  "description": "pr_query_trigger: evidence-list",
+  "function": {
+    "python": "workflow_gate_policy.pr_query_trigger",
+    "rust_op": "gate_policy.pr_query_trigger",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "wi": {
+          "gate_evidence": [
+            "pr"
+          ]
+        }
+      }
+    },
+    "wi",
+    {
+      "pr_review": {
+        "enabled": true,
+        "reopen_on": [
+          "changes_requested",
+          "checks_failed"
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

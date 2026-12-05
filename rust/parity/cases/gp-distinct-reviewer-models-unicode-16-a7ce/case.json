@@ -1,0 +1,24 @@
+{
+  "id": "gp-distinct-reviewer-models-unicode-16-a7ce",
+  "kind": "function",
+  "description": "distinct_reviewer_models: U+A7CE and U+A7CF are one family under Python's Unicode 16 lowercase (Manager review of #303)",
+  "function": {
+    "python": "workflow_gate_policy.distinct_reviewer_models",
+    "rust_op": "gate_policy.distinct_reviewer_models",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "reviewer_model": "꟎"
+    },
+    {
+      "reviewer_model": "꟏"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

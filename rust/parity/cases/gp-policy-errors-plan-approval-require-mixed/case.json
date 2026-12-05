@@ -1,0 +1,30 @@
+{
+  "id": "gp-policy-errors-plan-approval-require-mixed",
+  "kind": "function",
+  "description": "policy_errors: plan_approval-require-mixed",
+  "function": {
+    "python": "workflow_gate_policy.policy_errors",
+    "rust_op": "gate_policy.policy_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "gates": {
+        "plan_approval": {
+          "require": [
+            "x",
+            2,
+            "distinct_reviewer_models",
+            "x"
+          ]
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

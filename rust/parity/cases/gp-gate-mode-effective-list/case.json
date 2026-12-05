@@ -1,0 +1,21 @@
+{
+  "id": "gp-gate-mode-effective-list",
+  "kind": "function",
+  "description": "gate_mode: effective-list",
+  "function": {
+    "python": "workflow_gate_policy.gate_mode",
+    "rust_op": "gate_policy.gate_mode",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [],
+    "plan_approval",
+    "2.2"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

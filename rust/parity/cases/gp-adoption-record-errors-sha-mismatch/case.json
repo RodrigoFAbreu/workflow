@@ -1,0 +1,30 @@
+{
+  "id": "gp-adoption-record-errors-sha-mismatch",
+  "kind": "function",
+  "description": "adoption_record_errors: sha-mismatch",
+  "function": {
+    "python": "workflow_gate_policy.adoption_record_errors",
+    "rust_op": "gate_policy.adoption_record_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "adopted_at": "2026-12-05T00:00:00Z",
+      "confirmation": "gate_policy f5b32ba65d14",
+      "policy": {
+        "schema_version": 1,
+        "human_approval": true
+      },
+      "history": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,9 +1,10 @@
 //! The audit a review-stage ledger entry carries while its gate is automatic (slice 3c-3):
 //! `review_stage_gate_context` and `review_stage_audit`.
 //!
-//! The gate policy (`workflow_gate_policy`) belongs to the Controller lane (D-015): the effective
-//! policy and the gate's mode are taken through [`ReviewGatePolicy`], as slice 3b took the
-//! gate-evidence checks. [`NotPorted`] is the stand-in.
+//! The effective policy and the gate's mode are taken through [`ReviewGatePolicy`] (D-015), as
+//! slice 3b took the gate-evidence checks. [`crate::gate_policy::GatePolicy`] (slice GP-1) is the
+//! native implementation: `gate_mode` is ported, `effective_policy` reads the repository's
+//! history and is slice GP-2.
 
 use std::path::Path;
 
@@ -12,18 +13,11 @@ use serde_json::{Map, Value};
 use super::validate_leaf::get;
 use crate::errors::WorkflowError;
 use crate::feedback::parse_feedback_reviewer_model;
+use crate::gate_policy::stage_gate;
 use crate::pyfmt::digest::sha256_hex;
 use crate::pyfmt::ops::{py_contains_str, py_subscript};
 use crate::pyfmt::py_repr_str;
 
-// TODO(gate_policy.rs, D-015): replace with the Controller lane's gate_policy table.
-/// `workflow_gate_policy.STAGE_GATE` (line 1195).
-pub const STAGE_GATE: &[(&str, &str)] = &[
-    ("plan", "plan_approval"),
-    ("implementation", "technical_approval"),
-];
-
-// TODO(gate_policy.rs, D-015): implement this trait in gate_policy.rs and drop NotPorted.
 /// The two `workflow_gate_policy` functions `review_stage_gate_context` calls.
 pub trait ReviewGatePolicy {
     /// `gate_policy.effective_policy(repo_root, state)`.
@@ -35,33 +29,6 @@ pub trait ReviewGatePolicy {
         gate_id: &str,
         governing_version: &Value,
     ) -> Result<String, WorkflowError>;
-}
-
-// TODO(gate_policy.rs, D-015): remove once gate_policy.rs implements ReviewGatePolicy.
-/// The stand-in until `workflow_gate_policy` is ported: every call is `NotImplementedError`.
-#[derive(Debug, Default, Clone, Copy)]
-pub struct NotPorted;
-
-impl ReviewGatePolicy for NotPorted {
-    fn effective_policy(&self, _repo_root: &Path, _state: &Value) -> Result<Value, WorkflowError> {
-        Err(WorkflowError::builtin(
-            "NotImplementedError",
-            "workflow_gate_policy.effective_policy is not ported (D-015: the Controller lane's \
-             module)",
-        ))
-    }
-
-    fn gate_mode(
-        &self,
-        _effective: &Value,
-        _gate_id: &str,
-        _governing_version: &Value,
-    ) -> Result<String, WorkflowError> {
-        Err(WorkflowError::builtin(
-            "NotImplementedError",
-            "workflow_gate_policy.gate_mode is not ported (D-015: the Controller lane's module)",
-        ))
-    }
 }
 
 /// What the stage's gate asks of a ledger write.
@@ -96,11 +63,8 @@ pub fn review_stage_gate_context(
     work_item_id: &str,
     stage: &str,
 ) -> Result<GateContext, WorkflowError> {
-    let gate_id = STAGE_GATE
-        .iter()
-        .find(|(s, _)| *s == stage)
-        .map(|(_, g)| *g)
-        .ok_or_else(|| WorkflowError::builtin("KeyError", py_repr_str(stage)))?;
+    let gate_id =
+        stage_gate(stage).ok_or_else(|| WorkflowError::builtin("KeyError", py_repr_str(stage)))?;
     let work_item = py_subscript(py_subscript(state, "work_items")?, work_item_id)?;
     let effective = policy.effective_policy(repo_root, state)?;
     let mode = policy.gate_mode(
@@ -162,16 +126,50 @@ pub fn review_stage_audit(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::gate_policy::GatePolicy;
+    use serde_json::json;
+
+    /// A canned effective policy over the native `gate_mode`.
+    struct Effective(Value);
+
+    impl ReviewGatePolicy for Effective {
+        fn effective_policy(&self, _: &Path, _: &Value) -> Result<Value, WorkflowError> {
+            Ok(self.0.clone())
+        }
+        fn gate_mode(&self, e: &Value, g: &str, v: &Value) -> Result<String, WorkflowError> {
+            GatePolicy.gate_mode(e, g, v)
+        }
+    }
+
+    fn state(version: &str) -> Value {
+        json!({"work_items": {"wi-1": {"governing_workflow_version": version}}})
+    }
 
     #[test]
-    fn the_stand_in_answers_not_implemented() {
-        let e = NotPorted
-            .effective_policy(Path::new("."), &Value::Null)
-            .unwrap_err();
+    fn the_native_policy_answers_gate_mode_and_refuses_the_effective_policy() {
+        let e =
+            review_stage_gate_context(&GatePolicy, Path::new("."), &state("2.2"), "wi-1", "plan")
+                .unwrap_err();
         assert_eq!(e.class(), "NotImplementedError");
-        let e = NotPorted
-            .gate_mode(&Value::Null, "plan_approval", &Value::Null)
-            .unwrap_err();
-        assert_eq!(e.class(), "NotImplementedError");
+        let effective = json!({"policy": crate::gate_policy::default_resolved()});
+        let ctx = review_stage_gate_context(
+            &Effective(effective.clone()),
+            Path::new("."),
+            &state("2.2"),
+            "wi-1",
+            "implementation",
+        )
+        .unwrap();
+        assert_eq!(ctx.gate, "technical_approval");
+        assert!(ctx.automatic && ctx.requires_distinct);
+        let ctx = review_stage_gate_context(
+            &Effective(effective),
+            Path::new("."),
+            &state("2.1"),
+            "wi-1",
+            "implementation",
+        )
+        .unwrap();
+        assert!(!ctx.automatic && !ctx.requires_distinct);
     }
 }

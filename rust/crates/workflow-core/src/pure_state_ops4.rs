@@ -7,7 +7,8 @@
 //! The seams are canned from a `seam` argument: `plan_id` and `impl_id` are the two review-content
 //! computations ([`ReviewContentSource`]), `effective` and `mode` the gate policy
 //! ([`ReviewGatePolicy`]). A value is the string a computation answers or `{"raise": [class,
-//! message]}`; a seam the case does not give answers `NotImplementedError`.
+//! message]}`; a seam the case does not give answers `NotImplementedError`, except `mode`: without
+//! it the native `gate_mode` answers (slice GP-1), as the Python wrapper leaves the real one in.
 
 use std::path::Path;
 
@@ -15,6 +16,7 @@ use serde_json::Value;
 
 use crate::errors::{is_workflow_class, WorkflowError};
 use crate::fingerprint_ops::Frame;
+use crate::gate_policy::GatePolicy;
 use crate::git::SystemGit;
 use crate::ids::SequenceIds;
 use crate::pure_state::manual_verdict as mv;
@@ -188,13 +190,17 @@ impl ReviewGatePolicy for CannedPolicy {
         self.effective.answer("effective")
     }
 
+    /// The canned `mode`, else the native `gate_mode` (slice GP-1).
     fn gate_mode(
         &self,
-        _effective: &Value,
-        _gate_id: &str,
-        _governing_version: &Value,
+        effective: &Value,
+        gate_id: &str,
+        governing_version: &Value,
     ) -> Result<String, WorkflowError> {
-        self.mode.text("mode")
+        match self.mode {
+            Canned::Absent => GatePolicy.gate_mode(effective, gate_id, governing_version),
+            _ => self.mode.text("mode"),
+        }
     }
 }
 

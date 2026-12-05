@@ -1,0 +1,38 @@
+{
+  "id": "gp-adoption-merge-notice-sha-list",
+  "kind": "function",
+  "description": "adoption_merge_notice: sha-list",
+  "function": {
+    "python": "workflow_gate_policy.adoption_merge_notice",
+    "rust_op": "gate_policy.adoption_merge_notice",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "sha256": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "commit": "c"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

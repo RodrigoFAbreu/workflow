@@ -1,0 +1,21 @@
+{
+  "id": "gp-validate-policy-schema-two",
+  "kind": "function",
+  "description": "validate_policy: schema-two",
+  "function": {
+    "python": "workflow_gate_policy.validate_policy",
+    "rust_op": "gate_policy.validate_policy",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

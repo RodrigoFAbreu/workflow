@@ -1,0 +1,25 @@
+{
+  "id": "gp-adoption-lowering-from-adoption",
+  "kind": "function",
+  "description": "adoption_lowering: from-adoption",
+  "function": {
+    "python": "workflow_gate_policy.adoption_lowering",
+    "rust_op": "gate_policy.adoption_lowering",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "policy": {
+        "human_approval": true
+      }
+    },
+    null,
+    {}
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

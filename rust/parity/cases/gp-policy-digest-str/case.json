@@ -1,0 +1,19 @@
+{
+  "id": "gp-policy-digest-str",
+  "kind": "function",
+  "description": "policy_digest: str",
+  "function": {
+    "python": "workflow_gate_policy.policy_digest",
+    "rust_op": "gate_policy.policy_digest",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "x"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

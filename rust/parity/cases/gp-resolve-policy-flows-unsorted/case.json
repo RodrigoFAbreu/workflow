@@ -1,0 +1,29 @@
+{
+  "id": "gp-resolve-policy-flows-unsorted",
+  "kind": "function",
+  "description": "resolve_policy: flows-unsorted",
+  "function": {
+    "python": "workflow_gate_policy.resolve_policy",
+    "rust_op": "gate_policy.resolve_policy",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "gates": {
+        "acceptance": {
+          "required_flows": [
+            "b",
+            "a",
+            "c"
+          ]
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

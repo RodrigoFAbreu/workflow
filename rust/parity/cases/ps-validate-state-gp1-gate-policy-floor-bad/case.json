@@ -1,0 +1,68 @@
+{
+  "id": "ps-validate-state-gp1-gate-policy-floor-bad",
+  "kind": "function",
+  "description": "e2e_validate_state: gate-policy-floor-bad",
+  "function": {
+    "python": "parity_wrappers.ps_validate_state",
+    "rust_op": "pure_state.validate_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "active_work_item_id": null,
+      "work_items": {
+        "wi-1": {
+          "work_item_id": "wi-1",
+          "work_item_type": "process",
+          "work_item_kind": "process",
+          "phase": "IMPLEMENTING",
+          "feedback_layout": "scoped",
+          "governing_workflow_version": "2.2",
+          "plan_revision": 1,
+          "plan_path": null,
+          "registry_path": null,
+          "mapping_path": null
+        }
+      },
+      "gate_policy_floor": {
+        "policy": {
+          "plan_approval": {
+            "human": false,
+            "require": [
+              "distinct_reviewer_models"
+            ]
+          },
+          "technical_approval": {
+            "human": false,
+            "require": [
+              "distinct_reviewer_models"
+            ]
+          },
+          "acceptance": {
+            "human": false,
+            "require_ci": true,
+            "required_flows": [],
+            "requires_pr_approved": false
+          },
+          "pr_review": {
+            "enabled": true,
+            "reopen_on": [
+              "changes_requested",
+              "checks_failed"
+            ]
+          }
+        },
+        "digest": "x",
+        "recorded_at": "2026-12-05T00:00:00Z",
+        "observed": []
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

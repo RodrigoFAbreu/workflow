@@ -1,0 +1,22 @@
+{
+  "id": "gp-review-gate-requirements-inputs-list",
+  "kind": "function",
+  "description": "_review_gate_requirements: inputs-list",
+  "function": {
+    "python": "workflow_gate_policy._review_gate_requirements",
+    "rust_op": "gate_policy._review_gate_requirements",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [],
+    [
+      "distinct_reviewer_models"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

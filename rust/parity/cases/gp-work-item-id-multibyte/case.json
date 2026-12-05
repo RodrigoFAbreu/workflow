@@ -1,0 +1,24 @@
+{
+  "id": "gp-work-item-id-multibyte",
+  "kind": "function",
+  "description": "_work_item: id-multibyte",
+  "function": {
+    "python": "workflow_gate_policy._work_item",
+    "rust_op": "gate_policy._work_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "é": {}
+      }
+    },
+    "é"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

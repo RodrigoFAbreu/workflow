@@ -1,0 +1,27 @@
+{
+  "id": "gp-policy-errors-technical-approval-require-null-entry",
+  "kind": "function",
+  "description": "policy_errors: technical_approval-require-null-entry",
+  "function": {
+    "python": "workflow_gate_policy.policy_errors",
+    "rust_op": "gate_policy.policy_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "gates": {
+        "technical_approval": {
+          "require": [
+            null
+          ]
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -13,6 +13,9 @@ pub mod fingerprint_manifest;
 pub mod fingerprint_ops;
 pub mod fingerprint_staging;
 pub mod fingerprint_worktree;
+pub mod gate_policy;
+pub mod gate_policy_evidence;
+pub mod gate_policy_ops;
 pub mod git;
 pub mod git_fingerprint;
 pub mod git_state;
@@ -56,6 +59,9 @@ pub mod exception_table;
 /// Generated from `workflow_fingerprint.py` by `rust/codegen/gen_workflow_fingerprint_tables.py`.
 #[rustfmt::skip]
 pub mod fingerprint_constants;
+/// Generated from `workflow_gate_policy.py` by `rust/codegen/gen_workflow_gate_policy_tables.py`.
+#[rustfmt::skip]
+pub mod gate_policy_constants;
 
 /// The line every binary prints for `--version`: `<crate name> <version>`.
 pub fn version_line(name: &str, version: &str) -> String {

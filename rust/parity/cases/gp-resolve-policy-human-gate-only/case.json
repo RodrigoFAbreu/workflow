@@ -1,0 +1,25 @@
+{
+  "id": "gp-resolve-policy-human-gate-only",
+  "kind": "function",
+  "description": "resolve_policy: human-gate-only",
+  "function": {
+    "python": "workflow_gate_policy.resolve_policy",
+    "rust_op": "gate_policy.resolve_policy",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "gates": {
+        "acceptance": {
+          "human": true
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

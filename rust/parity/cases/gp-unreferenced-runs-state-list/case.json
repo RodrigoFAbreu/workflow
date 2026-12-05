@@ -1,0 +1,21 @@
+{
+  "id": "gp-unreferenced-runs-state-list",
+  "kind": "function",
+  "description": "unreferenced_runs: state-list",
+  "function": {
+    "python": "workflow_gate_policy.unreferenced_runs",
+    "rust_op": "gate_policy.unreferenced_runs",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      1
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

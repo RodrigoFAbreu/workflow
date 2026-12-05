@@ -1,0 +1,86 @@
+{
+  "id": "gp-unreferenced-runs-skips",
+  "kind": "function",
+  "description": "unreferenced_runs: skips",
+  "function": {
+    "python": "workflow_gate_policy.unreferenced_runs",
+    "rust_op": "gate_policy.unreferenced_runs",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "a": [
+          1
+        ],
+        "b": {
+          "plan_review_stages": [
+            {
+              "verdict_sha256": "x",
+              "run_ref": null
+            }
+          ]
+        },
+        "c": {
+          "plan_review_stages": {
+            "S": [
+              1
+            ]
+          }
+        },
+        "d": {
+          "plan_review_stages": {
+            "S": {
+              "run_ref": null
+            }
+          }
+        },
+        "e": {
+          "plan_review_stages": {
+            "S": {
+              "verdict_sha256": null,
+              "run_ref": "r"
+            }
+          }
+        },
+        "f": {
+          "plan_review_stages": {
+            "S": {
+              "verdict_sha256": null
+            }
+          }
+        },
+        "g": {
+          "plan_review_stages": {
+            "S": {
+              "verdict_sha256": "x",
+              "run_ref": ""
+            }
+          }
+        },
+        "h": {
+          "plan_review_stages": {
+            "S": {
+              "verdict_sha256": "x",
+              "run_ref": false
+            }
+          }
+        },
+        "i": {
+          "other_stages": {
+            "S": {
+              "verdict_sha256": "x",
+              "run_ref": null
+            }
+          }
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

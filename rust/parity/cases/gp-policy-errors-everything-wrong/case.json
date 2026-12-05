@@ -1,0 +1,50 @@
+{
+  "id": "gp-policy-errors-everything-wrong",
+  "kind": "function",
+  "description": "policy_errors: everything-wrong",
+  "function": {
+    "python": "workflow_gate_policy.policy_errors",
+    "rust_op": "gate_policy.policy_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "x": 1,
+      "schema_version": 2,
+      "human_approval": 1,
+      "gates": {
+        "q": 1,
+        "plan_approval": {
+          "human": 1,
+          "require": [
+            1,
+            "x"
+          ],
+          "require_ci": 1
+        },
+        "technical_approval": [],
+        "acceptance": {
+          "required_flows": [
+            "A",
+            "A"
+          ],
+          "requires_pr_approved": "n",
+          "require": []
+        }
+      },
+      "pr_review": {
+        "enabled": 0,
+        "reopen_on": [
+          "x"
+        ],
+        "y": 1
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -501,8 +501,8 @@ pub fn validate_work_item(
 
 #[cfg(test)]
 mod tests {
-    use super::super::validate_gate::NotPorted;
     use super::*;
+    use crate::gate_policy::GatePolicy;
     use serde_json::json;
 
     fn text<T>(r: Result<T, WorkflowError>) -> String {
@@ -534,17 +534,17 @@ mod tests {
 
     #[test]
     fn a_valid_item_passes_and_the_checks_run_in_order() {
-        assert!(validate_work_item(&json!("wi-1"), &item(), &NotPorted).is_ok());
+        assert!(validate_work_item(&json!("wi-1"), &item(), &GatePolicy).is_ok());
         let mut w = item();
         w["phase"] = json!("NOPE");
         w["plan_review_stages"] = json!(5);
         assert_eq!(
-            text(validate_work_item(&json!("wi-1"), &w, &NotPorted)),
+            text(validate_work_item(&json!("wi-1"), &w, &GatePolicy)),
             "UnknownPhaseError: work_items['wi-1'].phase == 'NOPE'"
         );
         w["phase"] = json!("PLANNING");
         assert_eq!(
-            text(validate_work_item(&json!("wi-1"), &w, &NotPorted)),
+            text(validate_work_item(&json!("wi-1"), &w, &GatePolicy)),
             "AttributeError: 'int' object has no attribute 'items'"
         );
     }
@@ -557,17 +557,13 @@ mod tests {
             text(validate_work_item(&json!("wi-1"), &w, &Reports)),
             "InvalidGateEvidenceError: work_items['wi-1']: e1; e2"
         );
-        assert_eq!(
-            text(validate_work_item(&json!("wi-1"), &w, &NotPorted)),
-            "NotImplementedError: workflow_gate_policy.gate_evidence_errors is not ported \
-             (D-015: the Controller lane's module)"
-        );
+        assert!(validate_work_item(&json!("wi-1"), &w, &GatePolicy).is_ok());
         let s = json!({"gate_policy_floor": {}});
         assert_eq!(
             text(validate_gate_policy_state_fields(&s, &Reports)),
             "InvalidGatePolicyStateError: f1; f2"
         );
-        assert!(validate_gate_policy_state_fields(&json!({}), &NotPorted).is_ok());
+        assert!(validate_gate_policy_state_fields(&json!({}), &GatePolicy).is_ok());
     }
 
     #[test]
