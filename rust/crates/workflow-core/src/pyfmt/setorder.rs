@@ -334,6 +334,20 @@ impl OrderedSet {
         let mut table = self.table.copy();
         if !has_str {
             table.merge(&other.table);
+        } else {
+            // with a str on either side the merge order follows the seed; keep every non-str
+            // member in the table (and count each new str) so a later difference that leaves no
+            // str still finds all its survivors (DIV-HASH-SEED-ORDER covers the collisions)
+            for (k, v) in &other.document {
+                if self.document.iter().any(|(d, _)| d == k) {
+                    continue;
+                }
+                if v.is_string() {
+                    table.add_phantom();
+                } else if let Some(hash) = py_hash(v) {
+                    table.add(hash, k.clone(), v.clone());
+                }
+            }
         }
         OrderedSet {
             table,
