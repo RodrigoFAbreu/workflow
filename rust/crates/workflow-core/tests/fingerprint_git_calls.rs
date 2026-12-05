@@ -3,6 +3,7 @@
 //! (a success of the strict local-generation check, whose worktree root is the run's own).
 //! Each expectation was read from the Python line named next to it.
 
+use std::os::unix::ffi::OsStrExt;
 use std::path::{Path, PathBuf};
 
 use serde_json::{json, Value};
@@ -23,6 +24,11 @@ fn fail(status: i32) -> Answer {
 
 fn argv(c: &GitCommand) -> Vec<&str> {
     c.args.iter().map(String::as_str).collect()
+}
+
+/// The working directory as bytes: `Path ==` ignores `//` and `.`, the text of a path does not.
+fn cwd_bytes(c: &GitCommand) -> Option<&[u8]> {
+    c.cwd.as_ref().map(|p| p.as_os_str().as_bytes())
 }
 
 const ROOT: &str = "/repo";
@@ -109,9 +115,7 @@ fn resolve_plan_stage_metadata_reads_everything_at_the_commit_in_python_order() 
             ]
         );
     }
-    assert!(calls
-        .iter()
-        .all(|c| c.cwd.as_deref() == Some(Path::new(ROOT))));
+    assert!(calls.iter().all(|c| cwd_bytes(c) == Some(ROOT.as_bytes())));
     assert_eq!(STATE, "docs/ai-workflow/WORKFLOW_STATE.json");
     assert_eq!(ART, "docs/ai-workflow/registry/wi-artifacts.json");
 }
@@ -315,7 +319,7 @@ fn the_consumed_marker_hashes_the_review_with_git_hash_object() {
             ".ai-review/wi/feedback/FUNCTIONAL_REVIEW.md"
         ]
     );
-    assert_eq!(c.cwd.as_deref(), Some(dir.as_path()));
+    assert_eq!(cwd_bytes(c), Some(dir.as_os_str().as_bytes()));
     assert!(e.message().contains(&format!("(blob {blob})")));
 
     // a marker that differs passes
@@ -381,4 +385,128 @@ fn the_implementation_loader_exposes_str_keys_for_a_step_5b_caller() {
         argv(&calls[1]),
         ["show", "C:docs/ai-workflow/registry/wi-artifacts.json"]
     );
+}
+
+const LITERAL_ENV: [&str; 3] = [
+    "GIT_GLOB_PATHSPECS",
+    "GIT_NOGLOB_PATHSPECS",
+    "GIT_ICASE_PATHSPECS",
+];
+
+fn head_declaration() -> String {
+    json!({"work_item_id": "wi", "plan_stage": {
+        "protected_paths": ["p.md", "r.json", "m.json", "gone.md"],
+        "excluded_prefixes": {"docs/ai-workflow/registry/": "declarations"}}})
+    .to_string()
+}
+
+#[test]
+fn the_removal_set_reads_the_declaration_at_head_and_snapshots_at_head() {
+    // workflow_fingerprint.py:1307-1334: `cat-file -e HEAD:<decl>`, `show HEAD:<decl>`, the same two
+    // again through load_plan_stage_classification(at_commit="HEAD"), then `ls-tree HEAD -- <path>`
+    let dir = scratch("removal");
+    let git = FakeGit::new();
+    git.push(ok("")).push(ok(&head_declaration()));
+    git.push(ok("")).push(ok(&head_declaration()));
+    git.push(ok(&tree_line("gone.md")));
+    let current = frozenset_of(&json!(["p.md", "r.json", "m.json"])).unwrap();
+    let removals = fg::plan_approval_removal_paths(&git, &dir, ART, &current).unwrap();
+    assert_eq!(removals, ["gone.md"]);
+    let calls = git.calls();
+    let shown: Vec<Vec<&str>> = calls.iter().map(argv).collect();
+    let decl = format!("HEAD:{ART}");
+    assert_eq!(
+        shown,
+        vec![
+            vec!["cat-file", "-e", decl.as_str()],
+            vec!["show", decl.as_str()],
+            vec!["cat-file", "-e", decl.as_str()],
+            vec!["show", decl.as_str()],
+            vec!["--literal-pathspecs", "ls-tree", "HEAD", "--", "gone.md"],
+        ]
+    );
+    assert_eq!(calls[4].env_remove, LITERAL_ENV);
+    assert!(calls[..4].iter().all(|c| c.env_remove.is_empty()));
+    assert!(calls
+        .iter()
+        .all(|c| cwd_bytes(c) == Some(dir.as_os_str().as_bytes())));
+    // a path still in the worktree is never snapshotted
+    std::fs::write(dir.join("gone.md"), "x").unwrap();
+    let git = FakeGit::new();
+    git.push(ok("")).push(ok(&head_declaration()));
+    git.push(ok("")).push(ok(&head_declaration()));
+    let removals = fg::plan_approval_removal_paths(&git, &dir, ART, &current).unwrap();
+    assert!(removals.is_empty());
+    assert_eq!(git.calls().len(), 4);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn the_approval_member_set_runs_ls_files_then_the_head_reads() {
+    // workflow_fingerprint.py:1192-1304 with an unchanged declaration: the three `ls-files
+    // --error-unmatch` of the worktree resolver, the removal reads at HEAD, then one more
+    // `cat-file -e` and `show` at HEAD to compare the declaration with the worktree
+    let dir = scratch("approval");
+    let put = |rel: &str, text: &str| {
+        let p = dir.join(rel);
+        std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+        std::fs::write(p, text).unwrap();
+    };
+    put(STATE, &state());
+    put("r.json", r#"{"work_item_id": "wi", "plan_revision": 3}"#);
+    put("m.json", r#"{"work_item_id": "wi"}"#);
+    put("p.md", "# Plan (Revision 3)\n");
+    put(ART, &artifacts());
+    let git = FakeGit::new();
+    for _ in 0..3 {
+        git.push(ok("p.md\n"));
+    }
+    git.push(ok("")).push(ok(&artifacts())); // removal: exists, read
+    git.push(ok("")).push(ok(&artifacts())); // load_plan_stage_classification at HEAD
+    git.push(ok("")).push(ok(&artifacts())); // exists and read again for the comparison
+    let plan = fg::resolve_plan_stage_approval_commit_paths(&git, &dir, "wi", STATE).unwrap();
+    assert_eq!(plan.artifacts_declaration_path, None);
+    assert_eq!(plan.removal_paths, Vec::<String>::new());
+    assert_eq!(
+        plan.paths,
+        [
+            json!("p.md"),
+            json!("r.json"),
+            json!("m.json"),
+            json!(STATE)
+        ]
+    );
+    let calls = git.calls();
+    let shown: Vec<Vec<&str>> = calls.iter().map(argv).collect();
+    let decl = format!("HEAD:{ART}");
+    let ls = |p: &'static str| {
+        vec![
+            "--literal-pathspecs",
+            "ls-files",
+            "--error-unmatch",
+            "--",
+            p,
+        ]
+    };
+    assert_eq!(
+        shown,
+        vec![
+            ls("p.md"),
+            ls("r.json"),
+            ls("m.json"),
+            vec!["cat-file", "-e", decl.as_str()],
+            vec!["show", decl.as_str()],
+            vec!["cat-file", "-e", decl.as_str()],
+            vec!["show", decl.as_str()],
+            vec!["cat-file", "-e", decl.as_str()],
+            vec!["show", decl.as_str()],
+        ]
+    );
+    for c in &calls[..3] {
+        assert_eq!(c.env_remove, LITERAL_ENV);
+    }
+    assert!(calls
+        .iter()
+        .all(|c| cwd_bytes(c) == Some(dir.as_os_str().as_bytes())));
+    let _ = std::fs::remove_dir_all(&dir);
 }
