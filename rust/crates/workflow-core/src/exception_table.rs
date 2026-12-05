@@ -3,7 +3,7 @@
 // `python3 rust/codegen/gen_workflow_state_tables.py --write`.
 
 /// Every exception class in the public namespace of `workflow_state` (its own, the ones it imports
-/// or re-exports, and their bases in `workflow_fingerprint` and `workflow_gate_policy`):
+/// or re-exports, and their bases in `workflow_fingerprint`, `workflow_gate_policy` and `workflow_forge`):
 /// (class name, parent, defining module), in import order. A root class has the parent `"Exception"`.
 pub const EXCEPTION_CLASSES: &[(&str, &str, &str)] = &[
     ("InvalidWorkItemIdError", "Exception", "workflow_fingerprint"),
@@ -273,6 +273,13 @@ pub const EXCEPTION_CLASSES: &[(&str, &str, &str)] = &[
     ("MalformedVerdictError", "Exception", "workflow_fingerprint"),
     ("EvidenceRefusedError", "GatePolicyError", "workflow_gate_policy"),
     ("AcceptanceEvidenceNotCurrentError", "GatePolicyError", "workflow_gate_policy"),
+    ("ForgeError", "Exception", "workflow_forge"),
+    ("ForgeUnavailableError", "ForgeError", "workflow_forge"),
+    ("ForgeUndecidableError", "ForgeError", "workflow_forge"),
+    ("ForgeProvenanceRequiredError", "ForgeError", "workflow_forge"),
+    ("ForgeDigestMismatchError", "ForgeError", "workflow_forge"),
+    ("ForgeRepositoryMismatchError", "ForgeError", "workflow_forge"),
+    ("ForgeUnparseableError", "ForgeError", "workflow_forge"),
 ];
 
 /// Python's builtin exceptions (and `subprocess`'s and `json.JSONDecodeError`) the port raises or

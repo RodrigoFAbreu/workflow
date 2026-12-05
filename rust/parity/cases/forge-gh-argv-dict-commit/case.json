@@ -1,0 +1,23 @@
+{
+  "id": "forge-gh-argv-dict-commit",
+  "kind": "function",
+  "description": "gh-argv-dict-commit",
+  "function": {
+    "python": "parity_wrappers.forge_gh_argv",
+    "rust_op": "forge.gh_argv",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    true,
+    {
+      "a": 1
+    },
+    0
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

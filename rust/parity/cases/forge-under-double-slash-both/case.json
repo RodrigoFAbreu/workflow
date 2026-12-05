@@ -1,0 +1,20 @@
+{
+  "id": "forge-under-double-slash-both",
+  "kind": "function",
+  "description": "under-double-slash-both",
+  "function": {
+    "python": "parity_wrappers.forge_under",
+    "rust_op": "forge.under",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "//a/b",
+    "//a"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

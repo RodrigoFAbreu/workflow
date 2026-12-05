@@ -1,0 +1,26 @@
+{
+  "id": "forge-temp-roots-tmpdir-dotdot",
+  "kind": "function",
+  "description": "temp-roots-tmpdir-dotdot",
+  "function": {
+    "python": "parity_wrappers.forge_temp_roots",
+    "rust_op": "forge.temp_roots",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "setup": [
+      {
+        "mkdir": "{HOME}/a"
+      }
+    ],
+    "env": {
+      "TMPDIR": "{HOME}/a/.."
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

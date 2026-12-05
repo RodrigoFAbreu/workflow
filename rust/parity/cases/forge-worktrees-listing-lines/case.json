@@ -1,0 +1,35 @@
+{
+  "id": "forge-worktrees-listing-lines",
+  "kind": "function",
+  "description": "worktrees-listing-lines",
+  "function": {
+    "python": "parity_wrappers.forge_worktree_roots",
+    "rust_op": "forge.worktree_roots",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{HOME}/fakegit/git",
+        "text": "#!/bin/sh\ncase \"$1\" in\nworktree)\nprintf '\\167\\157\\162\\153\\164\\162\\145\\145\\040\\057\\141\\057\\142\\012\\110\\105\\101\\104\\040\\061\\062\\063\\064\\012\\142\\162\\141\\156\\143\\150\\040\\162\\145\\146\\163\\057\\150\\145\\141\\144\\163\\057\\170\\012\\012\\167\\157\\162\\153\\164\\162\\145\\145\\040\\057\\143\\012\\142\\141\\162\\145\\012'\n:\nexit 0;;\nesac\n:\n:\nexit 0\n"
+      },
+      {
+        "chmod": "{HOME}/fakegit/git",
+        "mode": 493
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/fakegit"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

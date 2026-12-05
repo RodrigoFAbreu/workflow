@@ -1,0 +1,21 @@
+{
+  "id": "forge-temp-roots-tmpdir-empty",
+  "kind": "function",
+  "description": "temp-roots-tmpdir-empty",
+  "function": {
+    "python": "parity_wrappers.forge_temp_roots",
+    "rust_op": "forge.temp_roots",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "env": {
+      "TMPDIR": ""
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

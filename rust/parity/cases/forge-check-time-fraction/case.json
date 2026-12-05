@@ -1,0 +1,19 @@
+{
+  "id": "forge-check-time-fraction",
+  "kind": "function",
+  "description": "check-time-fraction",
+  "function": {
+    "python": "parity_wrappers.forge_check_time",
+    "rust_op": "forge.check_time",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "2026-01-02T03:04:05.123456789Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

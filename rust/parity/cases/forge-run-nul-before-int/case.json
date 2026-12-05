@@ -1,0 +1,33 @@
+{
+  "id": "forge-run-nul-before-int",
+  "kind": "function",
+  "description": "run-nul-before-int",
+  "function": {
+    "python": "parity_wrappers.forge_default_run",
+    "rust_op": "forge.default_run",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "{PARITY}/fixtures/forge/gh",
+      "a\u0000",
+      2
+    ],
+    30
+  ],
+  "kwargs": {
+    "setup": [],
+    "env": {
+      "PATH": [
+        "{PARITY}/fixtures/forge"
+      ]
+    },
+    "parity": "{PARITY}"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "expand_parity": true
+}

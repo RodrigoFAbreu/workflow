@@ -1,0 +1,28 @@
+{
+  "id": "forge-checks-context-vs-name-distinct",
+  "kind": "function",
+  "description": "checks-context-vs-name-distinct",
+  "function": {
+    "python": "parity_wrappers.forge_checks",
+    "rust_op": "forge.checks",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "context": "x",
+        "state": "FAILURE"
+      },
+      {
+        "name": "x",
+        "conclusion": "SUCCESS"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

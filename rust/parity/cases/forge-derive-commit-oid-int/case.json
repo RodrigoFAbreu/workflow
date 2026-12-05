@@ -1,0 +1,37 @@
+{
+  "id": "forge-derive-commit-oid-int",
+  "kind": "function",
+  "description": "derive-commit-oid-int",
+  "function": {
+    "python": "parity_wrappers.forge_derive",
+    "rust_op": "forge.derive",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "number": 7,
+      "url": "https://github.com/o/n/pull/7",
+      "state": "OPEN",
+      "headRefOid": "0123456789abcdef0123456789abcdef01234567",
+      "reviewDecision": "APPROVED",
+      "reviews": [
+        {
+          "state": "APPROVED",
+          "commit": {
+            "oid": 1
+          },
+          "id": [
+            1
+          ]
+        }
+      ],
+      "statusCheckRollup": []
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -102,8 +102,8 @@ fn vectors() -> Value {
 fn class_table_and_ancestry_match_python_mro() {
     let v = vectors();
     let classes = v["classes"].as_array().unwrap();
-    assert_eq!(classes.len(), 267);
-    assert_eq!(EXCEPTION_CLASSES.len(), 267);
+    assert_eq!(classes.len(), 274);
+    assert_eq!(EXCEPTION_CLASSES.len(), 274);
     for c in classes {
         let name = c["class"].as_str().unwrap();
         assert!(is_workflow_class(name), "{name} missing from the table");

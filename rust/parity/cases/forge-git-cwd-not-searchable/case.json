@@ -1,0 +1,40 @@
+{
+  "id": "forge-git-cwd-not-searchable",
+  "kind": "function",
+  "description": "git-cwd-not-searchable",
+  "function": {
+    "python": "parity_wrappers.forge_git",
+    "rust_op": "forge.git",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "locked",
+    [
+      "status"
+    ]
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "gitlink": "{HOME}/gitbin"
+      },
+      {
+        "mkdir": "locked"
+      },
+      {
+        "chmod": "locked",
+        "mode": 384
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/gitbin"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

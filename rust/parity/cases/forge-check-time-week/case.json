@@ -1,0 +1,19 @@
+{
+  "id": "forge-check-time-week",
+  "kind": "function",
+  "description": "check-time-week",
+  "function": {
+    "python": "parity_wrappers.forge_check_time",
+    "rust_op": "forge.check_time",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "2026-W01-1T00:00Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

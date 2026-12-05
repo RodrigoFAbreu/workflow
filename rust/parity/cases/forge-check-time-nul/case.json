@@ -1,0 +1,19 @@
+{
+  "id": "forge-check-time-nul",
+  "kind": "function",
+  "description": "check-time-nul",
+  "function": {
+    "python": "parity_wrappers.forge_check_time",
+    "rust_op": "forge.check_time",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "2026-01-02T03:04:05Z\u0000"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

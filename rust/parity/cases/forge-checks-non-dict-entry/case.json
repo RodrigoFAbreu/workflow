@@ -1,0 +1,24 @@
+{
+  "id": "forge-checks-non-dict-entry",
+  "kind": "function",
+  "description": "checks-non-dict-entry",
+  "function": {
+    "python": "parity_wrappers.forge_checks",
+    "rust_op": "forge.checks",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "conclusion": "SUCCESS"
+      },
+      "x"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

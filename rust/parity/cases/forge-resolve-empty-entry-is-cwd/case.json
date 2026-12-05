@@ -1,0 +1,51 @@
+{
+  "id": "forge-resolve-empty-entry-is-cwd",
+  "kind": "function",
+  "description": "resolve-empty-entry-is-cwd",
+  "function": {
+    "python": "parity_wrappers.forge_resolve_gh",
+    "rust_op": "forge.resolve_gh",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "gitlink": "{HOME}/gitbin"
+      },
+      {
+        "write": "gh",
+        "text": ""
+      },
+      {
+        "chmod": "gh",
+        "mode": 493
+      }
+    ],
+    "env": {
+      "PATH": [
+        "",
+        "{HOME}/gitbin"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README": "x\n"
+        },
+        "message": "init\n"
+      }
+    ]
+  }
+}

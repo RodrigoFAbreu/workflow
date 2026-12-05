@@ -1,0 +1,24 @@
+{
+  "id": "forge-check-identity-list-context",
+  "kind": "function",
+  "description": "check-identity-list-context",
+  "function": {
+    "python": "parity_wrappers.forge_check_identity",
+    "rust_op": "forge.check_identity",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "context": [
+        "a",
+        1
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

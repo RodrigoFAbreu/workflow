@@ -1,0 +1,29 @@
+{
+  "id": "forge-standing-tie-by-offset",
+  "kind": "function",
+  "description": "standing-tie-by-offset",
+  "function": {
+    "python": "parity_wrappers.forge_standing_state",
+    "rust_op": "forge.standing_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "conclusion": "SUCCESS",
+        "startedAt": "2026-01-01T01:10:00+01:00",
+        "completedAt": "2026-01-01T00:05:00Z"
+      },
+      {
+        "conclusion": "FAILURE",
+        "startedAt": "2026-01-01T00:10:00Z"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

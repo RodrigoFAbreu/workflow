@@ -1,0 +1,50 @@
+{
+  "id": "forge-origin-real-git",
+  "kind": "function",
+  "description": "origin-real-git",
+  "function": {
+    "python": "parity_wrappers.forge_origin_repository",
+    "rust_op": "forge.origin_repository",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "gitlink": "{HOME}/gitbin"
+      },
+      {
+        "git": [
+          "remote",
+          "add",
+          "origin",
+          "https://github.com/RealOwner/real-repo.git"
+        ]
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/gitbin"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README": "x\n"
+        },
+        "message": "init\n"
+      }
+    ]
+  }
+}

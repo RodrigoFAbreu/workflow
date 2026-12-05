@@ -1,0 +1,45 @@
+{
+  "id": "forge-git-cwd-is-file",
+  "kind": "function",
+  "description": "git-cwd-is-file",
+  "function": {
+    "python": "parity_wrappers.forge_git",
+    "rust_op": "forge.git",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "README",
+    [
+      "status"
+    ]
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "gitlink": "{HOME}/gitbin"
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/gitbin"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README": "x\n"
+        },
+        "message": "init\n"
+      }
+    ]
+  }
+}

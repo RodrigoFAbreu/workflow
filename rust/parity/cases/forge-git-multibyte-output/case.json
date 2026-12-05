@@ -1,0 +1,39 @@
+{
+  "id": "forge-git-multibyte-output",
+  "kind": "function",
+  "description": "git-multibyte-output",
+  "function": {
+    "python": "parity_wrappers.forge_git",
+    "rust_op": "forge.git",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [
+      "status",
+      "--short"
+    ]
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{HOME}/fakegit/git",
+        "text": "#!/bin/sh\ncase \"$1\" in\nesac\nprintf '\\303\\251\\344\\270\\255\\360\\237\\230\\200\\012'\n:\nexit 0\n"
+      },
+      {
+        "chmod": "{HOME}/fakegit/git",
+        "mode": 493
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/fakegit"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

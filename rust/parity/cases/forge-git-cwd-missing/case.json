@@ -1,0 +1,33 @@
+{
+  "id": "forge-git-cwd-missing",
+  "kind": "function",
+  "description": "git-cwd-missing",
+  "function": {
+    "python": "parity_wrappers.forge_git",
+    "rust_op": "forge.git",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "nope",
+    [
+      "status"
+    ]
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "gitlink": "{HOME}/gitbin"
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/gitbin"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

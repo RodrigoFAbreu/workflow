@@ -1,0 +1,36 @@
+{
+  "id": "forge-run-timeout",
+  "kind": "function",
+  "description": "run-timeout",
+  "function": {
+    "python": "parity_wrappers.forge_default_run",
+    "rust_op": "forge.default_run",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "{PARITY}/fixtures/forge/gh"
+    ],
+    1
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": ".fake-gh",
+        "text": "exec /bin/sleep 5\n"
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{PARITY}/fixtures/forge"
+      ]
+    },
+    "parity": "{PARITY}"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "expand_parity": true
+}

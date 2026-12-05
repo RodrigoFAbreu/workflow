@@ -1,0 +1,39 @@
+{
+  "id": "forge-run-bare-name-argv0",
+  "kind": "function",
+  "description": "run-bare-name-argv0",
+  "function": {
+    "python": "parity_wrappers.forge_default_run",
+    "rust_op": "forge.default_run",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "gh",
+      "-c",
+      "printf %s \"$0\""
+    ],
+    30
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "mkdir": "{HOME}/bin"
+      },
+      {
+        "symlink": "{HOME}/bin/gh",
+        "to": "/bin/sh"
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/bin"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

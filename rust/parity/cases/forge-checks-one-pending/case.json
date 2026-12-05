@@ -1,0 +1,28 @@
+{
+  "id": "forge-checks-one-pending",
+  "kind": "function",
+  "description": "checks-one-pending",
+  "function": {
+    "python": "parity_wrappers.forge_checks",
+    "rust_op": "forge.checks",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "name": "a",
+        "conclusion": "SUCCESS"
+      },
+      {
+        "name": "b",
+        "status": "IN_PROGRESS"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

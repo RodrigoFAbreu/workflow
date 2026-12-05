@@ -1,0 +1,60 @@
+{
+  "id": "forge-resolve-in-linked-worktree",
+  "kind": "function",
+  "description": "resolve-in-linked-worktree",
+  "function": {
+    "python": "parity_wrappers.forge_resolve_gh",
+    "rust_op": "forge.resolve_gh",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "gitlink": "{HOME}/gitbin"
+      },
+      {
+        "git": [
+          "worktree",
+          "add",
+          "-q",
+          "{HOME}/wt"
+        ]
+      },
+      {
+        "write": "{HOME}/wt/bin/gh",
+        "text": ""
+      },
+      {
+        "chmod": "{HOME}/wt/bin/gh",
+        "mode": 493
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/wt/bin",
+        "{HOME}/gitbin"
+      ],
+      "TMPDIR": "{HOME}"
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README": "x\n"
+        },
+        "message": "init\n"
+      }
+    ]
+  }
+}

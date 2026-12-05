@@ -1,0 +1,28 @@
+{
+  "id": "forge-checks-failing-and-pending",
+  "kind": "function",
+  "description": "checks-failing-and-pending",
+  "function": {
+    "python": "parity_wrappers.forge_checks",
+    "rust_op": "forge.checks",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "name": "a",
+        "conclusion": "FAILURE"
+      },
+      {
+        "name": "b",
+        "status": "QUEUED"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

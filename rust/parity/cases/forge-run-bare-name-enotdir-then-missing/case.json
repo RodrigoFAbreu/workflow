@@ -1,0 +1,35 @@
+{
+  "id": "forge-run-bare-name-enotdir-then-missing",
+  "kind": "function",
+  "description": "run-bare-name-enotdir-then-missing",
+  "function": {
+    "python": "parity_wrappers.forge_default_run",
+    "rust_op": "forge.default_run",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "gh"
+    ],
+    30
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{HOME}/file",
+        "text": "x"
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/file",
+        "{HOME}/none"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

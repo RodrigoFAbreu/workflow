@@ -1,0 +1,28 @@
+{
+  "id": "forge-git-missing",
+  "kind": "function",
+  "description": "git-missing",
+  "function": {
+    "python": "parity_wrappers.forge_git",
+    "rust_op": "forge.git",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [
+      "status"
+    ]
+  ],
+  "kwargs": {
+    "env": {
+      "PATH": [
+        "{HOME}/nothing"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

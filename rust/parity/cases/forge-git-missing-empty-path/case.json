@@ -1,0 +1,26 @@
+{
+  "id": "forge-git-missing-empty-path",
+  "kind": "function",
+  "description": "git-missing-empty-path",
+  "function": {
+    "python": "parity_wrappers.forge_git",
+    "rust_op": "forge.git",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [
+      "status"
+    ]
+  ],
+  "kwargs": {
+    "env": {
+      "PATH": []
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

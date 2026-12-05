@@ -1,0 +1,52 @@
+{
+  "id": "forge-resolve-in-home-temp",
+  "kind": "function",
+  "description": "resolve-in-home-temp",
+  "function": {
+    "python": "parity_wrappers.forge_resolve_gh",
+    "rust_op": "forge.resolve_gh",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "gitlink": "{HOME}/gitbin"
+      },
+      {
+        "write": "{HOME}/bin/gh",
+        "text": ""
+      },
+      {
+        "chmod": "{HOME}/bin/gh",
+        "mode": 493
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/bin",
+        "{HOME}/gitbin"
+      ],
+      "TMPDIR": "{HOME}"
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README": "x\n"
+        },
+        "message": "init\n"
+      }
+    ]
+  }
+}

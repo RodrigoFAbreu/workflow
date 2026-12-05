@@ -11,6 +11,7 @@ Prints the Rust source on stdout. Tables:
   WORD       ranges matching `re` `\\w` for `str` (`str.isalnum()` or `_`).
   LOWER      `str.lower()` of every code point it changes: (first, last, stride, delta) runs of
              single-character results, plus LOWER_MULTI for multi-character results.
+  UPPER      the same for `str.upper()` (UPPER and UPPER_MULTI); it has no context rule.
   CASE_IGNORABLE, CASED_STOP  the two classes of the final-sigma rule, probed through `str.lower()`.
   PUNCT_SYMBOL_SPACE  ranges whose `unicodedata.category` starts with P, S or Z.
 The Unicode version is `unicodedata.unidata_version`.
@@ -54,10 +55,10 @@ _decimal = re.compile(r"\d")
 _word = re.compile(r"\w")
 
 
-def lower_tables():
+def case_tables(convert):
     single, multi = [], []
     for cp in range(0x110000):
-        lo = chr(cp).lower()
+        lo = convert(chr(cp))
         if lo == chr(cp):
             continue
         if len(lo) == 1:
@@ -107,7 +108,7 @@ emit_ranges(out, "WORD", "/// Inclusive code point ranges matching `re` `\\w` fo
 emit_ranges(out, "PUNCT_SYMBOL_SPACE",
             "/// Inclusive code point ranges whose `unicodedata.category` starts with P, S or Z.\n",
             ranges_of(lambda cp: unicodedata.category(chr(cp))[0] in "PSZ"))
-_runs, _multi = lower_tables()
+_runs, _multi = case_tables(str.lower)
 out.append("/// `str.lower()` of every code point it changes to a single character: (first, last, stride, delta),\n")
 out.append("/// the code points first, first+stride, .. last each map to code point + delta.\n")
 out.append("#[rustfmt::skip]\n")
@@ -120,6 +121,20 @@ out.append("#[rustfmt::skip]\n")
 out.append("pub const LOWER_MULTI: &[(u32, &str)] = &[\n")
 for cp, lo in _multi:
     out.append(f"    (0x{cp:X}, {rust_str(lo)}),\n")
+out.append("];\n\n")
+_uruns, _umulti = case_tables(str.upper)
+out.append("/// `str.upper()` of every code point it changes to a single character: (first, last, stride, delta),\n")
+out.append("/// the code points first, first+stride, .. last each map to code point + delta.\n")
+out.append("#[rustfmt::skip]\n")
+out.append("pub const UPPER: &[(u32, u32, u32, i32)] = &[\n")
+for i in range(0, len(_uruns), 3):
+    out.append("    " + " ".join(f"(0x{a:X}, 0x{b:X}, {st}, {d})," for a, b, st, d in _uruns[i:i + 3]) + "\n")
+out.append("];\n\n")
+out.append("/// `str.upper()` of the code points it changes to several characters.\n")
+out.append("#[rustfmt::skip]\n")
+out.append("pub const UPPER_MULTI: &[(u32, &str)] = &[\n")
+for cp, up in _umulti:
+    out.append(f"    (0x{cp:X}, {rust_str(up)}),\n")
 out.append("];\n\n")
 _ignorable, _cased = sigma_classes()
 emit_ranges(out, "CASE_IGNORABLE", "/// Code points the final-sigma rule of `str.lower()` skips (case-ignorable).\n", _ignorable)

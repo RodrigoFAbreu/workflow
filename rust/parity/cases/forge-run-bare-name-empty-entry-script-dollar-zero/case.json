@@ -1,0 +1,43 @@
+{
+  "id": "forge-run-bare-name-empty-entry-script-dollar-zero",
+  "kind": "function",
+  "description": "run-bare-name-empty-entry-script-dollar-zero",
+  "function": {
+    "python": "parity_wrappers.forge_default_run",
+    "rust_op": "forge.default_run",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "gh"
+    ],
+    30
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "gh",
+        "text": "#!/bin/sh\n# The parity cases' fake `gh` (rust/parity/README.md, \"Forge cases\"). It never contacts\n# anything: it runs the behaviour file the case wrote in its working directory, and refuses\n# to run without one, so nothing else can make it act.\nif [ ! -f ./.fake-gh ]; then\n    echo \"fake gh: no ./.fake-gh behaviour file\" >&2\n    exit 97\nfi\n. ./.fake-gh\n"
+      },
+      {
+        "chmod": "gh",
+        "mode": 493
+      },
+      {
+        "write": ".fake-gh",
+        "text": "printf %s \"$0\"\nexit 0\n"
+      }
+    ],
+    "env": {
+      "PATH": [
+        "",
+        "{HOME}/none"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

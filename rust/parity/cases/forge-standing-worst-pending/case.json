@@ -1,0 +1,26 @@
+{
+  "id": "forge-standing-worst-pending",
+  "kind": "function",
+  "description": "standing-worst-pending",
+  "function": {
+    "python": "parity_wrappers.forge_standing_state",
+    "rust_op": "forge.standing_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "status": "QUEUED"
+      },
+      {
+        "conclusion": "SUCCESS"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

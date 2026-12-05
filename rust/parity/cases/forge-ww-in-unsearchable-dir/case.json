@@ -1,0 +1,37 @@
+{
+  "id": "forge-ww-in-unsearchable-dir",
+  "kind": "function",
+  "description": "ww-in-unsearchable-dir",
+  "function": {
+    "python": "parity_wrappers.forge_world_writable",
+    "rust_op": "forge.world_writable",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "d/f"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "mkdir": "d"
+      },
+      {
+        "write": "d/f",
+        "text": "x"
+      },
+      {
+        "chmod": "d/f",
+        "mode": 420
+      },
+      {
+        "chmod": "d",
+        "mode": 384
+      }
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
