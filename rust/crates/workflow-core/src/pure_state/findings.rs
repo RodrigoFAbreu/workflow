@@ -122,6 +122,11 @@ pub fn finding_dispositions_skeleton(
 /// `_finding_dispositions_cli(repo_root, work_item_id)` (line 20288): the exit code and what the
 /// command prints. Any failure is a one-line JSON error, never a traceback.
 pub fn finding_dispositions_cli(repo_root: &Path, work_item_id: &Value) -> (i32, String) {
+    // Python runs the skeleton and the final `json.dumps` after its `try`, so an error there is a
+    // traceback; here they run inside the catch-all and would print the JSON error instead. That is
+    // unobservable: the skeleton cannot raise on a report `finding_dispositions_report` built (its
+    // rows hold a `str` key and a `None` or dict disposition), and the dump can only fail on a
+    // nesting deeper than 127 levels, which `DIV-NESTING` already refuses on this side.
     let attempt = (|| -> Result<String, WorkflowError> {
         let state = plain_command_state(repo_root, work_item_id)?;
         let report = finding_dispositions_report(&path_text(repo_root), &state, work_item_id)?;

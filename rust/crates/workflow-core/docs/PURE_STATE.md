@@ -373,7 +373,7 @@ Already ported and reused, not re-ported: `merge_optional_findings` and `_record
 
 ## Differences and notes
 
-- **`DIV-NONSTR-KEYS`** (the one register entry of slices 3c-4a and 3c-4b; three of its seven pinning cases are 3c-4b's, a fourth is the `dict(r)` pair-key case of `build_acceptance_satisfaction`): a dict key that is not a `str` is held as its `json.dumps` text. Reached by a hand-built report row in `finding_dispositions_skeleton` and by a pair key in `dict(r)` of `build_acceptance_satisfaction`; no real report holds one.
+- **`DIV-NONSTR-KEYS`** (the one register entry of slices 3c-4a and 3c-4b, with eight pinning cases: three are 3c-4a's reconciliation-outcome keys, three pin `finding_dispositions_skeleton` and two pin the `dict(r)` pair keys of `build_acceptance_satisfaction`): a dict key that is not a `str` is held as its `json.dumps` text. Reached by a hand-built report row in `finding_dispositions_skeleton` and by a pair key in `dict(r)` of `build_acceptance_satisfaction`; no real report holds one.
 - **`workflow_protocol.WORKFLOW_RELEASE`** changes with every Workflow release; `build_acceptance_satisfaction` takes it as an argument and the shim wrapper patches it, so no case pins a release number.
 - **Key order of a state written in place** is pinned by the `key_order_of_*` ops (the frames sort keys): `record_gate_policy_adoption` keeps an existing key's position and appends new ones, `reopen_work_item` keeps `phase` in place and appends `reopenings` and `last_transition`.
 
