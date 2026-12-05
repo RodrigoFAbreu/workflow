@@ -1,0 +1,46 @@
+{
+  "id": "fg-irender-all-fields",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg_render_manifest_md_implementation_stage",
+    "rust_op": "git.render_manifest_md_implementation_stage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    {
+      "src/a.py": "code",
+      "build.sh": "build",
+      "src/gone.py": "removed"
+    },
+    {
+      "src/": "code",
+      "tests/": "tests"
+    },
+    {
+      "docs/x.md": "doc",
+      "notes.txt": "n"
+    },
+    {
+      "docs/": "docs",
+      ".ai-review/": "bundles",
+      "gen/": "generated"
+    }
+  ],
+  "kwargs": {
+    "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "work_item_id": "wi",
+    "work_item_type": "process",
+    "base_commit": "cccccccccccccccccccccccccccccccccccccccc",
+    "reviewed_implementation_head": "dddddddddddddddddddddddddddddddddddddddd",
+    "implementation_revision": 3,
+    "worktree_root": "/x/y",
+    "generation_head": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

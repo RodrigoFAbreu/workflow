@@ -1,0 +1,53 @@
+{
+  "id": "fg-idecl-basic",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg_compute_review_content_id_implementation_stage_at_commit_for_declaration",
+    "rust_op": "git.compute_review_content_id_implementation_stage_at_commit_for_declaration",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "docs/ai-workflow/registry/wi-artifacts.json",
+    "{{sha:c0}}",
+    "{{sha:c1}}",
+    "process",
+    "wi"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n",
+          "src/a.py": "a0\n",
+          "src/gone.py": "g\n",
+          "docs/x.md": "x\n",
+          "build.sh": "b\n",
+          "tests/t.py": "t\n",
+          "notes.txt": "n\n"
+        },
+        "message": "c0\n",
+        "tag": "v0"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "src/a.py": "a1\n",
+          "docs/x.md": "x1\n",
+          "tests/t.py": "t1\n",
+          "docs/ai-workflow/registry/wi-artifacts.json": "{\n  \"work_item_id\": \"wi\",\n  \"schema_version\": 2,\n  \"plan_stage\": {\n    \"protected_paths\": []\n  },\n  \"implementation_stage\": {\n    \"protected_paths\": {\n      \"src/a.py\": \"code\",\n      \"build.sh\": \"build\",\n      \"src/gone.py\": \"removed\"\n    },\n    \"protected_prefixes\": {\n      \"src/\": \"code\",\n      \"tests/\": \"tests\"\n    },\n    \"excluded_paths\": {\n      \"docs/x.md\": \"doc\",\n      \"notes.txt\": \"n\",\n      \"docs/ai-workflow/registry/wi-artifacts.json\": \"decl\"\n    },\n    \"excluded_prefixes\": {\n      \"docs/\": \"docs\",\n      \".ai-review/\": \"bundles\",\n      \"gen/\": \"generated\"\n    }\n  }\n}\n"
+        },
+        "message": "c1\n"
+      }
+    ],
+    "checkout": "main"
+  }
+}

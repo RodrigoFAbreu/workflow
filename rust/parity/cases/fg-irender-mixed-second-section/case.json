@@ -1,0 +1,34 @@
+{
+  "id": "fg-irender-mixed-second-section",
+  "kind": "function",
+  "description": "the first section renders, the third raises",
+  "function": {
+    "python": "parity_wrappers.fg_render_manifest_md_implementation_stage",
+    "rust_op": "git.render_manifest_md_implementation_stage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    {
+      "a": "1"
+    },
+    {},
+    [
+      [
+        "a",
+        "x"
+      ],
+      [
+        1,
+        "y"
+      ]
+    ],
+    {}
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

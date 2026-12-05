@@ -1,0 +1,31 @@
+#str
+# Bundle Manifest
+
+stage: implementation
+bundle_id: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+review_content_id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+work_item_id: wi
+work_item_type: process
+base_commit: cccccccccccccccccccccccccccccccccccccccc
+reviewed_implementation_head: dddddddddddddddddddddddddddddddddddddddd
+implementation_revision: 3
+worktree_root: /x/y
+generation_head: eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+
+## Protected paths
+- `build.sh` — build
+- `src/a.py` — code
+- `src/gone.py` — removed
+
+## Protected prefixes (directories)
+- `src/` — code
+- `tests/` — tests
+
+## Excluded paths (exact match)
+- `docs/x.md` — doc
+- `notes.txt` — n
+
+## Excluded prefixes (directories)
+- `.ai-review/` — bundles
+- `docs/` — docs
+- `gen/` — generated

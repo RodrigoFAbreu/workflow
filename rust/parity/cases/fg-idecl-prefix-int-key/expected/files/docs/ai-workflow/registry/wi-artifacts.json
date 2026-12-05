@@ -1,0 +1,29 @@
+{
+  "work_item_id": "wi",
+  "schema_version": 2,
+  "plan_stage": {
+    "protected_paths": []
+  },
+  "implementation_stage": {
+    "protected_paths": {
+      "src/a.py": "code",
+      "build.sh": "build",
+      "src/gone.py": "removed"
+    },
+    "protected_prefixes": {
+      "src/": "code",
+      "tests/": "tests"
+    },
+    "excluded_paths": {
+      "docs/x.md": "doc",
+      "notes.txt": "n",
+      "docs/ai-workflow/registry/wi-artifacts.json": "decl"
+    },
+    "excluded_prefixes": [
+      [
+        1,
+        "x"
+      ]
+    ]
+  }
+}
