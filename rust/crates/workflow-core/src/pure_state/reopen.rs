@@ -65,11 +65,15 @@ pub fn reopen_work_item(
     let id = py_str_value(work_item_id);
     let phase = get(work_item, "phase")?;
     if !in_frozenset(phase, REOPENABLE_PHASES)? {
+        // `sorted(gate_policy.REOPENABLE_PHASES)`
+        let mut sorted_phases: Vec<Value> =
+            REOPENABLE_PHASES.iter().map(|p| Value::from(*p)).collect();
+        sorted_phases.sort_by(|a, b| a.as_str().cmp(&b.as_str()));
         return Err(refuse(
             "reopen_phase_illegal",
             format!(
-                "{id}: a reopen is legal only from ['AWAITING_FUNCTIONAL_REVIEW', \
-                 'MILESTONE_COMPLETE'], not {}",
+                "{id}: a reopen is legal only from {}, not {}",
+                py_repr_value(&Value::Array(sorted_phases)),
                 py_repr_value(phase)
             ),
         ));
