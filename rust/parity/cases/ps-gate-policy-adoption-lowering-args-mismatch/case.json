@@ -1,0 +1,48 @@
+{
+  "id": "ps-gate-policy-adoption-lowering-args-mismatch",
+  "kind": "function",
+  "description": "args-mismatch",
+  "function": {
+    "python": "parity_wrappers.ps6_gate_policy_adoption_lowering",
+    "rust_op": "pure_state.gate_policy_adoption_lowering",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "a": 2
+    },
+    [
+      2
+    ],
+    {
+      "schema_version": 1,
+      "human_approval": false
+    }
+  ],
+  "kwargs": {
+    "seam": {
+      "adoption_lowering": {
+        "ret": [
+          "a"
+        ],
+        "expect": [
+          {
+            "a": 1
+          },
+          [
+            2
+          ],
+          {
+            "schema_version": 1,
+            "human_approval": false
+          }
+        ]
+      }
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

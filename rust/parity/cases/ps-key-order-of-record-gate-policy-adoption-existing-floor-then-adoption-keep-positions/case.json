@@ -1,0 +1,56 @@
+{
+  "id": "ps-key-order-of-record-gate-policy-adoption-existing-floor-then-adoption-keep-positions",
+  "kind": "function",
+  "description": "existing-floor-then-adoption-keep-positions",
+  "function": {
+    "python": "parity_wrappers.ps6_key_order_of_record_gate_policy_adoption",
+    "rust_op": "pure_state.key_order_of_record_gate_policy_adoption",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "gate_policy_floor": {
+        "o": 1
+      },
+      "k": 1,
+      "gate_policy_adoption": {
+        "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+      }
+    }
+  ],
+  "kwargs": {
+    "policy": {
+      "schema_version": 1,
+      "human_approval": false
+    },
+    "confirmation": "c",
+    "now": "2026-03-04T05:06:07Z",
+    "lowered": [
+      "a"
+    ],
+    "seam": {
+      "validate_policy": {
+        "ret": true
+      },
+      "policy_digest": {
+        "ret": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "validate_gate_policy_confirmation": {
+        "ret": true
+      },
+      "adoption_record_errors": {
+        "ret": []
+      },
+      "resolve_policy": {
+        "ret": {
+          "resolved": true
+        }
+      }
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

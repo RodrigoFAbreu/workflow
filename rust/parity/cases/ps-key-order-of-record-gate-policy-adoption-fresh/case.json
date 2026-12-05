@@ -1,0 +1,52 @@
+{
+  "id": "ps-key-order-of-record-gate-policy-adoption-fresh",
+  "kind": "function",
+  "description": "fresh",
+  "function": {
+    "python": "parity_wrappers.ps6_key_order_of_record_gate_policy_adoption",
+    "rust_op": "pure_state.key_order_of_record_gate_policy_adoption",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "b": 1,
+      "a": {
+        "y": 1,
+        "x": 2
+      }
+    }
+  ],
+  "kwargs": {
+    "policy": {
+      "schema_version": 1,
+      "human_approval": false
+    },
+    "confirmation": "c",
+    "now": "2026-03-04T05:06:07Z",
+    "lowered": [],
+    "seam": {
+      "validate_policy": {
+        "ret": true
+      },
+      "policy_digest": {
+        "ret": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "validate_gate_policy_confirmation": {
+        "ret": true
+      },
+      "adoption_record_errors": {
+        "ret": []
+      },
+      "resolve_policy": {
+        "ret": {
+          "resolved": true
+        }
+      }
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -2200,10 +2200,21 @@ def _ps6_exception(spec):
     return exc
 
 
-def _ps6_answer(seam, key, what=None):
+def _ps6_answer(seam, key, what=None, args=None):
+    """The canned answer of `key`. `expect` pins the positional arguments (without `repo_root`),
+    `ret_by_arg` maps the compact sorted JSON of the arguments to the answer."""
     spec = (seam or {}).get(key)
+    what = what or key
     if spec is None:
-        raise NotImplementedError("%s is not canned by this case" % (what or key))
+        raise NotImplementedError("%s is not canned by this case" % what)
+    if args is not None:
+        if "expect" in spec and json.loads(json.dumps(args)) != spec["expect"]:
+            raise NotImplementedError("%s: unexpected arguments" % what)
+        if "ret_by_arg" in spec:
+            text = json.dumps(args, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+            if text not in spec["ret_by_arg"]:
+                raise NotImplementedError("%s: no answer for the arguments" % what)
+            return copy.deepcopy(spec["ret_by_arg"][text])
     if "raise" in spec:
         raise _ps6_exception(spec)
     return copy.deepcopy(spec["ret"])
@@ -2226,19 +2237,24 @@ def _ps6_seam(seam):
     saved = {n: getattr(gp, n) for n in names}
     calls = {"digest": 0}
 
-    def digest(*a, **kw):
+    def digest(policy):
         n = calls["digest"]
         calls["digest"] += 1
-        if n > 0 and "policy_digest_resolved" in (seam or {}):
-            return _ps6_answer(seam, "policy_digest_resolved", "policy_digest")
-        return _ps6_answer(seam, "policy_digest")
+        key = "policy_digest_resolved" if n > 0 and "policy_digest_resolved" in (seam or {}) else "policy_digest"
+        return _ps6_answer(seam, key, "policy_digest", [policy])
 
-    def retired(*a, **kw):
+    def retired(work_item):
         spec = (seam or {}).get("is_retired_legacy_item")
         return False if spec is None else spec["ret"]
 
+    def rooted(name):
+        return lambda repo_root, *a, **kw: _ps6_answer(seam, name, args=list(a) + ([kw["identity_at_head"]] if "identity_at_head" in kw else []))
+
+    def plain(name):
+        return lambda *a, **kw: _ps6_answer(seam, name, args=list(a))
+
     for n in _GP_SEAM_NAMES:
-        setattr(gp, n, lambda *a, _n=n, **kw: _ps6_answer(seam, _n))
+        setattr(gp, n, rooted(n) if n in ("assert_gate_policy_fields_unchanged_or_tightened", "effective_policy", "reopen_candidate", "position_of") else plain(n))
     gp.policy_digest = digest
     gp.is_retired_legacy_item = retired
     try:
@@ -2307,3 +2323,20 @@ def ps6_reopen_for_stored_fact(repo_root, state, work_item_id, now, seam=None):
     with _ps6_seam(seam):
         result = workflow_state.reopen_for_stored_fact(Path(repo_root), state, work_item_id, now=now)
     return list(result)
+
+
+def _ps6_order(value):
+    """The key order of every dict of `value`: a dict as `[[key, order(item)], ...]`."""
+    if isinstance(value, dict):
+        return [[k, _ps6_order(v)] for k, v in value.items()]
+    if isinstance(value, list):
+        return [_ps6_order(v) for v in value]
+    return value
+
+
+def ps6_key_order_of_record_gate_policy_adoption(state, policy, confirmation, now, lowered, seam=None):
+    return _ps6_order(ps6_record_gate_policy_adoption(state, policy, confirmation, now, lowered, seam))
+
+
+def ps6_key_order_of_reopen_work_item(state, work_item_id, cause, fact, now, repo_root, seam=None):
+    return _ps6_order(ps6_reopen_work_item(state, work_item_id, cause, fact, now, repo_root, seam))

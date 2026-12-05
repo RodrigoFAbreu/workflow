@@ -1,0 +1,190 @@
+{
+  "id": "ps-reopen-work-item-args-passed-exactly",
+  "kind": "function",
+  "description": "args-passed-exactly",
+  "function": {
+    "python": "parity_wrappers.ps6_reopen_work_item",
+    "rust_op": "pure_state.reopen_work_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "wi": {
+          "work_item_id": "wi",
+          "phase": "MILESTONE_COMPLETE",
+          "plan_path": "docs/plan.md",
+          "state_revision": 4,
+          "last_transition": "t0",
+          "technical_approval": {
+            "status": "CURRENT"
+          }
+        }
+      },
+      "active_work_item_id": null
+    },
+    "wi"
+  ],
+  "kwargs": {
+    "cause": "content_changed",
+    "fact": {
+      "provenance": {
+        "source": "workflow_gh"
+      },
+      "state": "open",
+      "head": "abc",
+      "identity_at_head": "idh",
+      "pr": {
+        "number": 7
+      },
+      "fact_id": "fact-1"
+    },
+    "now": "2026-03-04T05:06:07Z",
+    "repo_root": ".",
+    "seam": {
+      "effective_policy": {
+        "ret": {
+          "policy": {
+            "pr_review": {
+              "enabled": true,
+              "reopen_on": [
+                "content_changed"
+              ]
+            }
+          }
+        },
+        "expect": [
+          {
+            "work_items": {
+              "wi": {
+                "work_item_id": "wi",
+                "phase": "MILESTONE_COMPLETE",
+                "plan_path": "docs/plan.md",
+                "state_revision": 4,
+                "last_transition": "t0",
+                "technical_approval": {
+                  "status": "CURRENT"
+                }
+              }
+            },
+            "active_work_item_id": null
+          }
+        ]
+      },
+      "pr_key_actionable": {
+        "ret": true,
+        "expect": [
+          {
+            "pr_review": {
+              "enabled": true,
+              "reopen_on": [
+                "content_changed"
+              ]
+            }
+          },
+          {
+            "provenance": {
+              "source": "workflow_gh"
+            },
+            "state": "open",
+            "head": "abc",
+            "identity_at_head": "idh",
+            "pr": {
+              "number": 7
+            },
+            "fact_id": "fact-1"
+          },
+          "content_changed"
+        ]
+      },
+      "position_of": {
+        "ret": "ahead",
+        "expect": [
+          "wi",
+          {
+            "work_item_id": "wi",
+            "phase": "MILESTONE_COMPLETE",
+            "plan_path": "docs/plan.md",
+            "state_revision": 4,
+            "last_transition": "t0",
+            "technical_approval": {
+              "status": "CURRENT"
+            }
+          },
+          "abc",
+          "idh"
+        ]
+      },
+      "evidential_causes": {
+        "ret": [
+          "content_changed"
+        ],
+        "expect": [
+          "ahead",
+          {
+            "provenance": {
+              "source": "workflow_gh"
+            },
+            "state": "open",
+            "head": "abc",
+            "identity_at_head": "idh",
+            "pr": {
+              "number": 7
+            },
+            "fact_id": "fact-1"
+          }
+        ]
+      },
+      "cause_key": {
+        "ret": "content_changed:7:abc",
+        "expect": [
+          "content_changed",
+          {
+            "provenance": {
+              "source": "workflow_gh"
+            },
+            "state": "open",
+            "head": "abc",
+            "identity_at_head": "idh",
+            "pr": {
+              "number": 7
+            },
+            "fact_id": "fact-1"
+          }
+        ]
+      },
+      "gate_evidence_of": {
+        "ret": {
+          "functional": {},
+          "pr": null,
+          "pr_reported": null,
+          "pr_keys": {
+            "reopened_for": [],
+            "applied": [],
+            "ingest_seq": 0
+          }
+        },
+        "expect": [
+          {
+            "work_item_id": "wi",
+            "phase": "MILESTONE_COMPLETE",
+            "plan_path": "docs/plan.md",
+            "state_revision": 4,
+            "last_transition": "t0",
+            "technical_approval": {
+              "status": "CURRENT"
+            }
+          }
+        ]
+      },
+      "is_retired_legacy_item": {
+        "ret": false
+      }
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

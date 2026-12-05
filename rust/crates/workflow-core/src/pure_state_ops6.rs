@@ -43,14 +43,16 @@ impl CannedSeam {
             Some(_) => return Err("argument seam must be an object or null".to_string()),
         };
         for (name, spec) in &map {
-            let ok = matches!(spec, Value::Object(o) if o.len() == 1
-            && (o.contains_key("ret") || o.get("raise").is_some_and(|r| {
-                matches!(r.as_array().map(Vec::as_slice),
-                    Some([Value::String(_), Value::String(_)]))
-            })));
+            let ok = matches!(spec, Value::Object(o)
+            if o.keys().all(|k| matches!(k.as_str(), "ret" | "raise" | "expect" | "ret_by_arg"))
+                && (o.contains_key("ret") || o.contains_key("ret_by_arg")
+                    || o.get("raise").is_some_and(|r| {
+                        matches!(r.as_array().map(Vec::as_slice),
+                            Some([Value::String(_), Value::String(_)]))
+                    })));
             if !ok {
                 return Err(format!(
-                    "seam {name}: needs {{ret}} or {{raise: [class, text]}}"
+                    "seam {name}: needs {{ret}}, {{ret_by_arg}} or {{raise: [class, text]}}, with an optional expect"
                 ));
             }
         }
@@ -90,8 +92,50 @@ impl CannedSeam {
         self.answer_of(name, name)
     }
 
-    fn list(&self, name: &str) -> Result<Vec<String>, WorkflowError> {
-        match self.answer(name)? {
+    /// `answer` for a call whose arguments the case pins: `expect` lists the arguments (without
+    /// `repo_root`) and `ret_by_arg` maps the compact sorted JSON of the arguments to the answer.
+    fn answer_args(&self, name: &str, args: &[&Value]) -> Result<Value, WorkflowError> {
+        self.answer_args_of(name, name, args)
+    }
+
+    fn answer_args_of(
+        &self,
+        key: &str,
+        name: &str,
+        args: &[&Value],
+    ) -> Result<Value, WorkflowError> {
+        if let Some(Value::Object(spec)) = self.map.get(key) {
+            if let Some(Value::Array(expect)) = spec.get("expect") {
+                let same =
+                    expect.len() == args.len() && expect.iter().zip(args).all(|(e, a)| e == *a);
+                if !same {
+                    return Err(WorkflowError::builtin(
+                        "NotImplementedError",
+                        format!("{name}: unexpected arguments"),
+                    ));
+                }
+            }
+            if let Some(Value::Object(by_arg)) = spec.get("ret_by_arg") {
+                let key = String::from_utf8(
+                    crate::json::compact_sorted_bytes(&Value::Array(
+                        args.iter().map(|a| (*a).clone()).collect(),
+                    ))
+                    .expect("a frame value holds no float"),
+                )
+                .expect("UTF-8");
+                return by_arg.get(&key).cloned().ok_or_else(|| {
+                    WorkflowError::builtin(
+                        "NotImplementedError",
+                        format!("{name}: no answer for the arguments"),
+                    )
+                });
+            }
+        }
+        self.answer_of(key, name)
+    }
+
+    fn list_args(&self, name: &str, args: &[&Value]) -> Result<Vec<String>, WorkflowError> {
+        match self.answer_args(name, args)? {
             Value::Array(items) => Ok(items
                 .iter()
                 .map(|v| v.as_str().unwrap_or_default().to_string())
@@ -105,13 +149,13 @@ impl CannedSeam {
 }
 
 impl GatePolicySeam for CannedSeam {
-    fn validate_policy(&self, _policy: &Value) -> Result<(), WorkflowError> {
-        self.answer("validate_policy").map(|_| ())
+    fn validate_policy(&self, policy: &Value) -> Result<(), WorkflowError> {
+        self.answer_args("validate_policy", &[policy]).map(|_| ())
     }
-    fn resolve_policy(&self, _policy: &Value) -> Result<Value, WorkflowError> {
-        self.answer("resolve_policy")
+    fn resolve_policy(&self, policy: &Value) -> Result<Value, WorkflowError> {
+        self.answer_args("resolve_policy", &[policy])
     }
-    fn policy_digest(&self, _policy: &Value) -> Result<String, WorkflowError> {
+    fn policy_digest(&self, policy: &Value) -> Result<String, WorkflowError> {
         let n = self.digest_calls.get();
         self.digest_calls.set(n + 1);
         let key = if n > 0 && self.map.contains_key("policy_digest_resolved") {
@@ -119,7 +163,13 @@ impl GatePolicySeam for CannedSeam {
         } else {
             "policy_digest"
         };
-        match self.answer_of(key, "policy_digest")? {
+        if !self.map.contains_key(key) {
+            return Err(WorkflowError::builtin(
+                "NotImplementedError",
+                "policy_digest is not canned by this case",
+            ));
+        }
+        match self.answer_args_of(key, "policy_digest", &[policy])? {
             Value::String(s) => Ok(s),
             _ => Err(WorkflowError::builtin(
                 "NotImplementedError",
@@ -129,78 +179,105 @@ impl GatePolicySeam for CannedSeam {
     }
     fn validate_gate_policy_confirmation(
         &self,
-        _text: &Value,
-        _digest: &Value,
+        text: &Value,
+        digest: &Value,
     ) -> Result<(), WorkflowError> {
-        self.answer("validate_gate_policy_confirmation").map(|_| ())
+        self.answer_args("validate_gate_policy_confirmation", &[text, digest])
+            .map(|_| ())
     }
-    fn adoption_record_errors(&self, _record: &Value) -> Result<Vec<String>, WorkflowError> {
-        self.list("adoption_record_errors")
+    fn adoption_record_errors(&self, record: &Value) -> Result<Vec<String>, WorkflowError> {
+        self.list_args("adoption_record_errors", &[record])
     }
     fn adoption_lowering(
         &self,
-        _adoption_before: &Value,
-        _floor_before: &Value,
-        _policy: &Value,
+        adoption_before: &Value,
+        floor_before: &Value,
+        policy: &Value,
     ) -> Result<Vec<String>, WorkflowError> {
-        self.list("adoption_lowering")
+        self.list_args(
+            "adoption_lowering",
+            &[adoption_before, floor_before, policy],
+        )
     }
     fn assert_gate_policy_fields_unchanged_or_tightened(
         &self,
         _repo_root: &Path,
-        _commit: &Value,
+        commit: &Value,
     ) -> Result<(), WorkflowError> {
-        self.answer("assert_gate_policy_fields_unchanged_or_tightened")
-            .map(|_| ())
+        self.answer_args(
+            "assert_gate_policy_fields_unchanged_or_tightened",
+            &[commit],
+        )
+        .map(|_| ())
     }
-    fn effective_policy(&self, _repo_root: &Path, _state: &Value) -> Result<Value, WorkflowError> {
-        self.answer("effective_policy")
+    fn effective_policy(&self, _repo_root: &Path, state: &Value) -> Result<Value, WorkflowError> {
+        self.answer_args("effective_policy", &[state])
     }
     fn reopen_candidate(
         &self,
         _repo_root: &Path,
-        _state: &Value,
-        _work_item_id: &Value,
-        _policy: &Value,
+        state: &Value,
+        work_item_id: &Value,
+        policy: &Value,
     ) -> Result<Value, WorkflowError> {
-        self.answer("reopen_candidate")
+        self.answer_args("reopen_candidate", &[state, work_item_id, policy])
     }
-    fn gate_evidence_of(&self, _work_item: &Value) -> Result<Value, WorkflowError> {
-        self.answer("gate_evidence_of")
+    fn gate_evidence_of(&self, work_item: &Value) -> Result<Value, WorkflowError> {
+        self.answer_args("gate_evidence_of", &[work_item])
     }
     fn is_retired_legacy_item(&self, _work_item: &Value) -> bool {
         matches!(self.answer("is_retired_legacy_item"), Ok(Value::Bool(true)))
     }
     fn pr_key_actionable(
         &self,
-        _policy: &Value,
-        _fact: &Value,
-        _cause: &Value,
+        policy: &Value,
+        fact: &Value,
+        cause: &Value,
     ) -> Result<bool, WorkflowError> {
-        Ok(self.answer("pr_key_actionable")? == Value::Bool(true))
+        Ok(self.answer_args("pr_key_actionable", &[policy, fact, cause])? == Value::Bool(true))
     }
     fn position_of(
         &self,
         _repo_root: &Path,
-        _work_item_id: &Value,
-        _work_item: &Value,
-        _head: &Value,
-        _identity_at_head: &Value,
+        work_item_id: &Value,
+        work_item: &Value,
+        head: &Value,
+        identity_at_head: &Value,
     ) -> Result<Value, WorkflowError> {
-        self.answer("position_of")
+        self.answer_args(
+            "position_of",
+            &[work_item_id, work_item, head, identity_at_head],
+        )
     }
     fn evidential_causes(
         &self,
-        _position: &Value,
-        _fact: &Value,
+        position: &Value,
+        fact: &Value,
     ) -> Result<Vec<String>, WorkflowError> {
-        self.list("evidential_causes")
+        self.list_args("evidential_causes", &[position, fact])
     }
-    fn cause_key(&self, _cause: &Value, _fact: &Value) -> Result<Option<String>, WorkflowError> {
-        Ok(self.answer("cause_key")?.as_str().map(str::to_string))
+    fn cause_key(&self, cause: &Value, fact: &Value) -> Result<Option<String>, WorkflowError> {
+        Ok(self
+            .answer_args("cause_key", &[cause, fact])?
+            .as_str()
+            .map(str::to_string))
     }
     fn acceptance_trust(&self) -> Result<Value, WorkflowError> {
         self.answer("acceptance_trust")
+    }
+}
+
+/// The key order of every object of `value`: an object as `[[key, order(item)], ...]` (the
+/// harness frame sorts keys, so this is how a case pins the insertion order a state write keeps).
+fn key_order(value: &Value) -> Value {
+    match value {
+        Value::Object(o) => Value::Array(
+            o.iter()
+                .map(|(k, v)| Value::Array(vec![Value::String(k.clone()), key_order(v)]))
+                .collect(),
+        ),
+        Value::Array(a) => Value::Array(a.iter().map(key_order).collect()),
+        other => other.clone(),
     }
 }
 
@@ -321,6 +398,29 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
                 c.value(None, "lowered")?,
             ),
             |v| json_frame(&v),
+        ),
+        "key_order_of_record_gate_policy_adoption" => outcome(
+            adoption::record_gate_policy_adoption(
+                &seam(None)?,
+                c.value(a0, "state")?,
+                c.value(None, "policy")?,
+                c.value(None, "confirmation")?,
+                c.value(None, "now")?,
+                c.value(None, "lowered")?,
+            ),
+            |v| json_frame(&key_order(&v)),
+        ),
+        "key_order_of_reopen_work_item" => outcome(
+            reopen::reopen_work_item(
+                &seam(None)?,
+                c.value(a0, "state")?,
+                c.value(a1, "work_item_id")?,
+                c.value(None, "cause")?,
+                c.value(None, "fact")?,
+                c.value(None, "now")?,
+                root_of(c.string(None, "repo_root")?),
+            ),
+            |v| json_frame(&key_order(&v)),
         ),
         "open_bundles_staled_by_adoption" => outcome(
             adoption::open_bundles_staled_by_adoption(c.value(a0, "state")?),
