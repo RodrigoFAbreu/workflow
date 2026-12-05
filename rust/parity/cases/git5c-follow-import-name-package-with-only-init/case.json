@@ -1,0 +1,51 @@
+{
+  "id": "git5c-follow-import-name-package-with-only-init",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_follow_import_name",
+    "rust_op": "git.follow_import_name",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c1}}",
+    "scripts",
+    "solo",
+    [],
+    []
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "scripts/mod.py": "x",
+          "scripts/pkg/__init__.py": "x",
+          "scripts/pkg/a.py": "x",
+          "scripts/pkg/b.txt": "x",
+          "scripts/pkg/sub/__init__.py": "x",
+          "scripts/pkg/sub/c.py": "x",
+          "scripts/both.py": "x",
+          "scripts/both/__init__.py": "x",
+          "scripts/both/z.py": "x",
+          "scripts/solo/__init__.py": "x"
+        },
+        "message": "tree\n"
+      }
+    ]
+  }
+}

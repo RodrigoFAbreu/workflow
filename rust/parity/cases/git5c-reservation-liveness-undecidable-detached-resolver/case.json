@@ -1,0 +1,50 @@
+{
+  "id": "git5c-reservation-liveness-undecidable-detached-resolver",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_reservation_liveness",
+    "rust_op": "git.reservation_liveness",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    {
+      "resolution_reservation": {
+        "journal_owner_token": "tok",
+        "resolver_worktree_root": "{top}",
+        "resolver_worktree_git_dir": "{common}",
+        "resolver_branch": null,
+        "pre_procedure_head": "h",
+        "pre_resolution_witness_sha256": "s"
+      }
+    },
+    {
+      "worktrees": [
+        {
+          "path": ".",
+          "realpath": "{top}",
+          "branch": "main"
+        }
+      ]
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

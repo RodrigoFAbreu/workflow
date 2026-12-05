@@ -1,0 +1,40 @@
+{
+  "id": "git5c-validate-bundle-generation-recovered-empty-diff",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_validate_bundle_generation_record_commit",
+    "rust_op": "git.validate_bundle_generation_record_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:t}}",
+    "w1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1",
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"APPLYING_REVIEW_FEEDBACK\",\n      \"governing_workflow_version\": \"2.2\",\n      \"state_revision\": 3\n    }\n  }\n}\n"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "t",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"APPLYING_REVIEW_FEEDBACK\",\n      \"governing_workflow_version\": \"2.2\",\n      \"state_revision\": 3\n    },\n    \"w2\": {}\n  }\n}\n"
+        },
+        "message": "record\n\nWorkflow-Bundle-Generation-Record: w1/1\nWorkflow-Work-Item: w1\nWorkflow-Supersedes: abc\n"
+      }
+    ]
+  }
+}

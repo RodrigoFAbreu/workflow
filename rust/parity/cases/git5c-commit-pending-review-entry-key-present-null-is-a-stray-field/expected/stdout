@@ -1,0 +1,2 @@
+#exception
+ReviewStageWriteNotCommittableError: the pending write also changes ['stray'] of 'w1', outside ['gate_evidence', 'implementation_review_stages', 'last_transition', 'optional_findings', 'phase', 'reopenings', 'review_round_counts', 'state_revision']; the write is not a pure review-stage entry; investigate those fields, and commit or revert them deliberately, then re-run this step

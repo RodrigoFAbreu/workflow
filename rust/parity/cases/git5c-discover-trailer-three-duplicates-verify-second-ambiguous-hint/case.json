@@ -1,0 +1,57 @@
+{
+  "id": "git5c-discover-trailer-three-duplicates-verify-second-ambiguous-hint",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_discover_trailer_commits",
+    "rust_op": "git.discover_trailer_commits",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "Workflow-Bundle-Generation-Record",
+    "WI1",
+    "{{sha:c0}}",
+    "HEAD",
+    "AmbiguousBundleGenerationRecordTrailerError",
+    "false"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "a",
+        "files": {
+          "f0": "x0"
+        },
+        "message": "a\n\nWorkflow-Work-Item: WI1\nWorkflow-Bundle-Generation-Record: WI1/1\n"
+      },
+      {
+        "id": "b",
+        "files": {
+          "f1": "x1"
+        },
+        "message": "b\n\nWorkflow-Work-Item: WI1\nWorkflow-Bundle-Generation-Record: WI1/1\n"
+      },
+      {
+        "id": "c",
+        "files": {
+          "f2": "x2"
+        },
+        "message": "c\n\nWorkflow-Work-Item: WI1\nWorkflow-Bundle-Generation-Record: WI1/1\n"
+      }
+    ]
+  }
+}

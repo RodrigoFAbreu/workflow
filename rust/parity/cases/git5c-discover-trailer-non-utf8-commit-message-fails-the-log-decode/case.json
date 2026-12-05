@@ -1,0 +1,52 @@
+{
+  "id": "git5c-discover-trailer-non-utf8-commit-message-fails-the-log-decode",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_discover_trailer_commits",
+    "rust_op": "git.discover_trailer_commits",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "Workflow-Checkpoint",
+    "WI1",
+    "{{sha:c0}}",
+    "HEAD",
+    "AmbiguousApprovalTrailerError"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "msg.txt",
+        "b64": "bGF0aW4xIOkgc3ViamVjdAoKV29ya2Zsb3ctQ2hlY2twb2ludDogQ1AxCldvcmtmbG93LVdvcmstSXRlbTogV0kxCg=="
+      },
+      {
+        "git": [
+          "commit",
+          "--allow-empty",
+          "-q",
+          "-F",
+          "msg.txt"
+        ]
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

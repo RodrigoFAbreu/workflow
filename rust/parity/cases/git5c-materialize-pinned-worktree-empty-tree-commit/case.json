@@ -1,0 +1,42 @@
+{
+  "id": "git5c-materialize-pinned-worktree-empty-tree-commit",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_materialize_pinned_worktree_at_commit",
+    "rust_op": "git.materialize_pinned_worktree_at_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:e}}"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a.txt": "alpha\n",
+          "d/b.txt": "beta\n",
+          "d/e/c.txt": "gamma\n"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "e",
+        "files": {
+          "a.txt": null,
+          "d/b.txt": null,
+          "d/e/c.txt": null
+        },
+        "message": "e\n"
+      }
+    ]
+  }
+}

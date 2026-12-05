@@ -1,0 +1,61 @@
+{
+  "id": "git5c-authorize-identity-gap-digest-changed-since-the-evidence-refused",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_authorize_identity_reference_gap",
+    "rust_op": "git.authorize_identity_reference_gap",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    null,
+    "2026-05-06T07:08:09Z",
+    {
+      "derive": true
+    },
+    {
+      "from_scan": true,
+      "patch": {
+        "undecidable_commits": [
+          {
+            "commit": "dddddddddddddddddddddddddddddddddddddddd",
+            "failure_class": "state document unparseable"
+          }
+        ]
+      }
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "s1",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"work_items\": []}"
+        },
+        "message": "s1\n"
+      },
+      {
+        "id": "s2",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{bad"
+        },
+        "message": "s2\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "git5c-discover-approval-merge-tie-break",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_discover_approval_commits",
+    "rust_op": "git.discover_approval_commits",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "Workflow-Plan-Approval",
+    "WI1",
+    "{{sha:c0}}"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "s",
+        "files": {
+          "s": "1"
+        },
+        "message": "s\n\nWorkflow-Work-Item: WI1\nWorkflow-Plan-Approval: RC1\n",
+        "branch": "side"
+      },
+      {
+        "id": "mn",
+        "files": {
+          "m": "1"
+        },
+        "message": "mn\n\nWorkflow-Work-Item: WI1\nWorkflow-Plan-Approval: RC1\n",
+        "branch": "main"
+      },
+      {
+        "id": "mg",
+        "files": {
+          "g": "1"
+        },
+        "message": "merge\n",
+        "branch": "main",
+        "parents": [
+          "s"
+        ]
+      }
+    ],
+    "checkout": "main"
+  }
+}

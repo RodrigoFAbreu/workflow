@@ -1,0 +1,39 @@
+{
+  "id": "git5c-scan-views-committed-state-corrupt",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_scan_views",
+    "rust_op": "git.scan_views",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "worktrees": [
+        {
+          "path": ".",
+          "realpath": "x"
+        }
+      ]
+    },
+    "w1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1",
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{oops"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

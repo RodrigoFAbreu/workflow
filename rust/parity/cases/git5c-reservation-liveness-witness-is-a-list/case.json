@@ -1,0 +1,43 @@
+{
+  "id": "git5c-reservation-liveness-witness-is-a-list",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_reservation_liveness",
+    "rust_op": "git.reservation_liveness",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    [
+      1
+    ],
+    {
+      "worktrees": [
+        {
+          "path": ".",
+          "realpath": "{top}",
+          "branch": "main"
+        }
+      ]
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

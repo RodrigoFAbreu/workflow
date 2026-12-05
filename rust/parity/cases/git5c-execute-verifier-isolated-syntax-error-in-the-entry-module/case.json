@@ -1,0 +1,45 @@
+{
+  "id": "git5c-execute-verifier-isolated-syntax-error-in-the-entry-module",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_execute_verifier_isolated",
+    "rust_op": "git.execute_verifier_isolated",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c1}}",
+    [
+      {
+        "path": "scripts/workflow_state.py",
+        "blob": "c440d6d7f7fca646fb897d0b5d279ec775aeddfd"
+      }
+    ],
+    "verify_demo"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "scripts/workflow_state.py": "def broken(:\n"
+        },
+        "message": "s\n"
+      }
+    ]
+  }
+}

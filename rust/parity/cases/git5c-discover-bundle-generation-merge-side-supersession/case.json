@@ -1,0 +1,67 @@
+{
+  "id": "git5c-discover-bundle-generation-merge-side-supersession",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_discover_bundle_generation_record_commits",
+    "rust_op": "git.discover_bundle_generation_record_commits",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "WI1",
+    "{{sha:c0}}"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "a",
+        "files": {
+          "a2": "1"
+        },
+        "message": "a\n\nWorkflow-Work-Item: WI1\nWorkflow-Bundle-Generation-Record: WI1/1\n"
+      },
+      {
+        "id": "s",
+        "files": {
+          "s": "1"
+        },
+        "message": "s\n\nWorkflow-Work-Item: WI1\nWorkflow-Bundle-Generation-Record: WI1/1\nWorkflow-Supersedes: d5f874a2512e97328c852bf5ace5f69e78ea4ee6\n",
+        "branch": "side"
+      },
+      {
+        "id": "mn",
+        "files": {
+          "m": "1"
+        },
+        "message": "main\n",
+        "branch": "main"
+      },
+      {
+        "id": "mg",
+        "files": {
+          "g": "1"
+        },
+        "message": "merge\n",
+        "branch": "main",
+        "parents": [
+          "s"
+        ]
+      }
+    ],
+    "checkout": "main"
+  }
+}
