@@ -1,0 +1,38 @@
+{
+  "id": "fp-st-rc-fifo-is-role-dir",
+  "kind": "function",
+  "description": "rc-fifo-is-role-dir",
+  "function": {
+    "python": "parity_wrappers.fp_after_mkfifo",
+    "rust_op": "fingerprint.after_mkfifo",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      ".ai-review/wi/review-baselines/MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW"
+    ],
+    "record_stage_baseline",
+    [
+      ".",
+      "wi",
+      "implementation",
+      "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW",
+      "APPROVE",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      null,
+      2,
+      null,
+      {
+        "a": 1
+      },
+      "t\n",
+      "n",
+      7
+    ]
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

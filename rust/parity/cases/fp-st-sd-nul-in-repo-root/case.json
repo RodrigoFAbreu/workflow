@@ -1,0 +1,20 @@
+{
+  "id": "fp-st-sd-nul-in-repo-root",
+  "kind": "function",
+  "description": "sd-nul-in-repo-root",
+  "function": {
+    "python": "parity_wrappers.fp_seed_plan_review_inputs",
+    "rust_op": "fingerprint.seed_plan_review_inputs",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "r\u0000",
+    "wi",
+    "bd"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}
