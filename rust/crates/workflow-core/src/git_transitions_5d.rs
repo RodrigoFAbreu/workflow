@@ -1767,6 +1767,58 @@ mod tests {
         assert!(!claim_file.exists());
     }
 
+    /// Reads the guard file at every git command, which is the only way to see the guard of
+    /// `release_checkpoint`'s window: it is gone when the function returns.
+    struct WatchGuard {
+        inner: SystemGit,
+        guard: std::path::PathBuf,
+        seen: Mutex<Vec<Value>>,
+    }
+
+    impl GitRunner for WatchGuard {
+        fn run(&self, cmd: &GitCommand) -> Result<GitOutput, RunFailure> {
+            if let Ok(bytes) = std::fs::read(&self.guard) {
+                if let Ok(body) = serde_json::from_slice::<Value>(&bytes) {
+                    self.seen.lock().unwrap().push(body);
+                }
+            }
+            self.inner.run(cmd)
+        }
+    }
+
+    #[test]
+    fn release_checkpoint_holds_an_ordinary_1f_release_guard_for_its_window() {
+        let (dir, _claim, guard_file, _git_dir) = repo_with_claim("5d-release-window-guard");
+        let root = std::fs::canonicalize(&dir).unwrap();
+        let git = WatchGuard {
+            inner: SystemGit::default(),
+            guard: guard_file.clone(),
+            seen: Mutex::new(Vec::new()),
+        };
+        let ids = SequenceIds::starting_after(0x5d80);
+        release_checkpoint(
+            &git,
+            &FixedRootTemp::new("."),
+            &ids,
+            &root,
+            "w1",
+            "cp9",
+            "tok1",
+            "the-time",
+        )
+        .unwrap();
+        let seen = git.seen.lock().unwrap();
+        assert!(!seen.is_empty(), "the guard was never observed");
+        for body in seen.iter() {
+            assert_eq!(body["step"], "1f-release");
+            assert_eq!(body["step_class"], "ordinary");
+            assert_eq!(body["checkpoint_id"], "cp9");
+            assert_eq!(body["acquired_at"], "the-time");
+            assert_eq!(body["holder_owner_token"], "tok1");
+        }
+        assert!(!guard_file.exists());
+    }
+
     #[test]
     fn release_checkpoint_turns_an_os_error_of_the_window_into_the_ownership_refusal() {
         use std::os::unix::fs::{MetadataExt, PermissionsExt};
