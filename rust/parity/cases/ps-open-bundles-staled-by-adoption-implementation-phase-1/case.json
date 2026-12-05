@@ -1,0 +1,25 @@
+{
+  "id": "ps-open-bundles-staled-by-adoption-implementation-phase-1",
+  "kind": "function",
+  "description": "implementation-phase-1",
+  "function": {
+    "python": "workflow_state.open_bundles_staled_by_adoption",
+    "rust_op": "pure_state.open_bundles_staled_by_adoption",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "w": {
+          "phase": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW"
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

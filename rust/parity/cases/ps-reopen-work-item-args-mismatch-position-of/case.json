@@ -52,37 +52,6 @@
     "now": "2026-03-04T05:06:07Z",
     "repo_root": ".",
     "seam": {
-      "effective_policy": {
-        "ret": {
-          "policy": {
-            "pr_review": {
-              "enabled": true,
-              "reopen_on": [
-                "content_changed",
-                "changes_requested",
-                "checks_failed"
-              ]
-            }
-          }
-        },
-        "expect": [
-          {
-            "work_items": {
-              "wi": {
-                "work_item_id": "wi",
-                "phase": "MILESTONE_COMPLETE",
-                "plan_path": "docs/plan.md",
-                "state_revision": 4,
-                "last_transition": "t0",
-                "technical_approval": {
-                  "status": "CURRENT"
-                }
-              }
-            },
-            "active_work_item_id": null
-          }
-        ]
-      },
       "position_of": {
         "ret": "ahead",
         "expect": [

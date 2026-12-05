@@ -1,0 +1,37 @@
+{
+  "id": "ps-open-bundles-staled-by-adoption-sorted-by-code-point-not-locale",
+  "kind": "function",
+  "description": "sorted-by-code-point-not-locale",
+  "function": {
+    "python": "workflow_state.open_bundles_staled_by_adoption",
+    "rust_op": "pure_state.open_bundles_staled_by_adoption",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "é": {
+          "phase": "AWAITING_LOCAL_PLAN_REVIEW"
+        },
+        "z": {
+          "phase": "AWAITING_LOCAL_PLAN_REVIEW"
+        },
+        "Z": {
+          "phase": "AWAITING_LOCAL_PLAN_REVIEW"
+        },
+        "😀": {
+          "phase": "AWAITING_LOCAL_PLAN_REVIEW"
+        },
+        "～": {
+          "phase": "AWAITING_LOCAL_PLAN_REVIEW"
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

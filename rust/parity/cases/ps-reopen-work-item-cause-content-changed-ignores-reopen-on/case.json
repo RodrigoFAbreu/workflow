@@ -1,0 +1,124 @@
+{
+  "id": "ps-reopen-work-item-cause-content-changed-ignores-reopen-on",
+  "kind": "function",
+  "description": "cause-content-changed-ignores-reopen-on",
+  "function": {
+    "python": "parity_wrappers.ps6_reopen_work_item",
+    "rust_op": "pure_state.reopen_work_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "wi": {
+          "work_item_id": "wi",
+          "phase": "AWAITING_FUNCTIONAL_REVIEW",
+          "plan_path": "docs/plan.md",
+          "state_revision": 4,
+          "last_transition": "t0",
+          "technical_approval": {
+            "status": "CURRENT"
+          }
+        }
+      },
+      "active_work_item_id": null,
+      "gate_policy_adoption": {
+        "sha256": "16cd033a8b1b09a044973b1aa8cbd9ced230c07c1b2f2368b178bc2cbd1231c7",
+        "adopted_at": "2026-03-04T05:06:07Z",
+        "confirmation": "gate_policy 16cd033a8b1b",
+        "policy": {
+          "schema_version": 1,
+          "pr_review": {
+            "enabled": true,
+            "reopen_on": [
+              "changes_requested"
+            ]
+          }
+        },
+        "history": [],
+        "lowered": []
+      },
+      "gate_policy_floor": {
+        "policy": {
+          "plan_approval": {
+            "human": false,
+            "require": [
+              "distinct_reviewer_models"
+            ]
+          },
+          "technical_approval": {
+            "human": false,
+            "require": [
+              "distinct_reviewer_models"
+            ]
+          },
+          "acceptance": {
+            "human": false,
+            "require_ci": true,
+            "required_flows": [],
+            "requires_pr_approved": false
+          },
+          "pr_review": {
+            "enabled": true,
+            "reopen_on": [
+              "changes_requested"
+            ]
+          }
+        },
+        "digest": "9fb56b27505bbf9f0ce5ac37f894cf3f9cc67fc474fe9fc3e44aed3d5ceae187",
+        "recorded_at": "2026-03-04T05:06:07Z",
+        "observed": [
+          "16cd033a8b1b09a044973b1aa8cbd9ced230c07c1b2f2368b178bc2cbd1231c7"
+        ]
+      }
+    },
+    "wi"
+  ],
+  "kwargs": {
+    "cause": "content_changed",
+    "fact": {
+      "provenance": {
+        "source": "workflow_gh"
+      },
+      "state": "open",
+      "head": "abc",
+      "identity_at_head": "idh",
+      "pr": {
+        "number": 7
+      },
+      "fact_id": "fact-1",
+      "review_decision": "NONE",
+      "reviewed_head": null,
+      "review_id": null,
+      "checks": {
+        "state": "success",
+        "failing": []
+      },
+      "findings": []
+    },
+    "now": "2026-03-04T05:06:07Z",
+    "repo_root": ".",
+    "seam": {
+      "position_of": {
+        "ret": "ahead"
+      }
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_id\": \"wi\",\n      \"phase\": \"AWAITING_FUNCTIONAL_REVIEW\",\n      \"plan_path\": \"docs/plan.md\",\n      \"state_revision\": 4,\n      \"last_transition\": \"t0\",\n      \"technical_approval\": {\n        \"status\": \"CURRENT\"\n      }\n    }\n  },\n  \"active_work_item_id\": null,\n  \"gate_policy_adoption\": {\n    \"sha256\": \"16cd033a8b1b09a044973b1aa8cbd9ced230c07c1b2f2368b178bc2cbd1231c7\",\n    \"adopted_at\": \"2026-03-04T05:06:07Z\",\n    \"confirmation\": \"gate_policy 16cd033a8b1b\",\n    \"policy\": {\n      \"schema_version\": 1,\n      \"pr_review\": {\n        \"enabled\": true,\n        \"reopen_on\": [\n          \"changes_requested\"\n        ]\n      }\n    },\n    \"history\": [],\n    \"lowered\": []\n  },\n  \"gate_policy_floor\": {\n    \"policy\": {\n      \"plan_approval\": {\n        \"human\": false,\n        \"require\": [\n          \"distinct_reviewer_models\"\n        ]\n      },\n      \"technical_approval\": {\n        \"human\": false,\n        \"require\": [\n          \"distinct_reviewer_models\"\n        ]\n      },\n      \"acceptance\": {\n        \"human\": false,\n        \"require_ci\": true,\n        \"required_flows\": [],\n        \"requires_pr_approved\": false\n      },\n      \"pr_review\": {\n        \"enabled\": true,\n        \"reopen_on\": [\n          \"changes_requested\"\n        ]\n      }\n    },\n    \"digest\": \"9fb56b27505bbf9f0ce5ac37f894cf3f9cc67fc474fe9fc3e44aed3d5ceae187\",\n    \"recorded_at\": \"2026-03-04T05:06:07Z\",\n    \"observed\": [\n      \"16cd033a8b1b09a044973b1aa8cbd9ced230c07c1b2f2368b178bc2cbd1231c7\"\n    ]\n  }\n}\n"
+        },
+        "message": "adopt\n\nWorkflow-Gate-Policy-Adoption: 16cd033a8b1b09a044973b1aa8cbd9ced230c07c1b2f2368b178bc2cbd1231c7\n"
+      }
+    ]
+  }
+}

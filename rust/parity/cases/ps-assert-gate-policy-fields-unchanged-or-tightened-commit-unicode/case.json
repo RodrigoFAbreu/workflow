@@ -1,0 +1,39 @@
+{
+  "id": "ps-assert-gate-policy-fields-unchanged-or-tightened-commit-unicode",
+  "kind": "function",
+  "description": "commit-unicode",
+  "function": {
+    "python": "parity_wrappers.ps6_assert_gate_policy_fields_unchanged_or_tightened",
+    "rust_op": "pure_state.assert_gate_policy_fields_unchanged_or_tightened",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "é"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {}\n}\n"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {},\n  \"extra\": 1\n}\n"
+        },
+        "message": "c1\n"
+      }
+    ]
+  }
+}

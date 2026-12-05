@@ -1,0 +1,28 @@
+{
+  "id": "ps-finding-label-ref-list-typeerror",
+  "kind": "function",
+  "description": "ref-list-typeerror",
+  "function": {
+    "python": "workflow_state._finding_label",
+    "rust_op": "pure_state._finding_label",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "key": "F-a",
+      "text": "a finding",
+      "raised": [
+        [
+          1
+        ]
+      ],
+      "disposition": null
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

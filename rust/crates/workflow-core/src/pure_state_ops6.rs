@@ -18,11 +18,12 @@ use serde_json::Value;
 
 use crate::errors::WorkflowError;
 use crate::fingerprint_ops::Frame;
-use crate::git::SystemGit;
+use crate::gate_policy_history::{Gp, GpCache};
+use crate::git::{GitRunner, SystemGit};
 use crate::pure_state::gate_policy_seam::GatePolicySeam;
 use crate::pure_state::{acceptance, adoption, findings, gate_reach, reopen};
 use crate::pure_state_ops::{json_frame, null_frame, outcome, strings_json, BadArgs, Call};
-use crate::pure_state_ops4::{root_of, value_frame};
+use crate::pure_state_ops4::{error_outcome, root_of, value_frame};
 
 fn string_list(list: Vec<String>) -> Value {
     strings_json(list)
@@ -126,20 +127,6 @@ impl CannedSeam {
 }
 
 impl GatePolicySeam for CannedSeam {
-    fn assert_gate_policy_fields_unchanged_or_tightened(
-        &self,
-        _repo_root: &Path,
-        commit: &Value,
-    ) -> Result<(), WorkflowError> {
-        self.answer_args(
-            "assert_gate_policy_fields_unchanged_or_tightened",
-            &[commit],
-        )
-        .map(|_| ())
-    }
-    fn effective_policy(&self, _repo_root: &Path, state: &Value) -> Result<Value, WorkflowError> {
-        self.answer_args("effective_policy", &[state])
-    }
     fn reopen_candidate(
         &self,
         _repo_root: &Path,
@@ -277,11 +264,16 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
             |l| json_frame(&string_list(l)),
         ),
         "assert_gate_policy_fields_unchanged_or_tightened" => {
-            null_frame(adoption::assert_gate_policy_fields_unchanged_or_tightened(
-                &seam(None)?,
-                root_of(c.string(a0, "repo_root")?),
-                c.value(a1, "commit")?,
-            ))
+            let (git, cache) = (SystemGit::default(), GpCache::new());
+            let cx = Gp::new(&git as &dyn GitRunner, &cache);
+            error_outcome(
+                adoption::assert_gate_policy_fields_unchanged_or_tightened(
+                    cx,
+                    root_of(c.string(a0, "repo_root")?),
+                    c.value(a1, "commit")?,
+                ),
+                |()| json_frame(&Value::Null),
+            )
         }
         "record_gate_policy_adoption" => outcome(
             adoption::record_gate_policy_adoption(
@@ -303,44 +295,59 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
             ),
             |v| json_frame(&key_order(&v)),
         ),
-        "key_order_of_reopen_work_item" => outcome(
-            reopen::reopen_work_item(
-                &seam(None)?,
-                c.value(a0, "state")?,
-                c.value(a1, "work_item_id")?,
-                c.value(None, "cause")?,
-                c.value(None, "fact")?,
-                c.value(None, "now")?,
-                root_of(c.string(None, "repo_root")?),
-            ),
-            |v| json_frame(&key_order(&v)),
-        ),
+        "key_order_of_reopen_work_item" => {
+            let (git, cache) = (SystemGit::default(), GpCache::new());
+            let cx = Gp::new(&git as &dyn GitRunner, &cache);
+            error_outcome(
+                reopen::reopen_work_item(
+                    cx,
+                    &seam(None)?,
+                    c.value(a0, "state")?,
+                    c.value(a1, "work_item_id")?,
+                    c.value(None, "cause")?,
+                    c.value(None, "fact")?,
+                    c.value(None, "now")?,
+                    root_of(c.string(None, "repo_root")?),
+                ),
+                |v| json_frame(&key_order(&v)),
+            )
+        }
         "open_bundles_staled_by_adoption" => outcome(
             adoption::open_bundles_staled_by_adoption(c.value(a0, "state")?),
             |l| json_frame(&Value::Array(l)),
         ),
-        "reopen_work_item" => outcome(
-            reopen::reopen_work_item(
-                &seam(None)?,
-                c.value(a0, "state")?,
-                c.value(a1, "work_item_id")?,
-                c.value(None, "cause")?,
-                c.value(None, "fact")?,
-                c.value(None, "now")?,
-                root_of(c.string(None, "repo_root")?),
-            ),
-            |v| json_frame(&v),
-        ),
-        "reopen_for_stored_fact" => outcome(
-            reopen::reopen_for_stored_fact(
-                &seam(None)?,
-                root_of(c.string(a0, "repo_root")?),
-                c.value(a1, "state")?,
-                c.value(a2, "work_item_id")?,
-                c.value(None, "now")?,
-            ),
-            |(state, outcome)| json_frame(&Value::Array(vec![state, outcome])),
-        ),
+        "reopen_work_item" => {
+            let (git, cache) = (SystemGit::default(), GpCache::new());
+            let cx = Gp::new(&git as &dyn GitRunner, &cache);
+            error_outcome(
+                reopen::reopen_work_item(
+                    cx,
+                    &seam(None)?,
+                    c.value(a0, "state")?,
+                    c.value(a1, "work_item_id")?,
+                    c.value(None, "cause")?,
+                    c.value(None, "fact")?,
+                    c.value(None, "now")?,
+                    root_of(c.string(None, "repo_root")?),
+                ),
+                |v| json_frame(&v),
+            )
+        }
+        "reopen_for_stored_fact" => {
+            let (git, cache) = (SystemGit::default(), GpCache::new());
+            let cx = Gp::new(&git as &dyn GitRunner, &cache);
+            error_outcome(
+                reopen::reopen_for_stored_fact(
+                    cx,
+                    &seam(None)?,
+                    root_of(c.string(a0, "repo_root")?),
+                    c.value(a1, "state")?,
+                    c.value(a2, "work_item_id")?,
+                    c.value(None, "now")?,
+                ),
+                |(state, outcome)| json_frame(&Value::Array(vec![state, outcome])),
+            )
+        }
         _ => return crate::pure_state_ops4::call(name, c),
     };
     Ok(Some(frame))

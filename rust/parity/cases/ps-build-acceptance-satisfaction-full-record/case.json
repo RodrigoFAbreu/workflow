@@ -1,0 +1,52 @@
+{
+  "id": "ps-build-acceptance-satisfaction-full-record",
+  "kind": "function",
+  "description": "full-record",
+  "function": {
+    "python": "parity_wrappers.ps6_build_acceptance_satisfaction",
+    "rust_op": "pure_state.build_acceptance_satisfaction",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "policy_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "source": "file",
+      "digests": {
+        "file": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "adopted": null,
+        "floor": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg"
+      },
+      "requirements": [
+        {
+          "id": "checkpoints_complete",
+          "met": true
+        },
+        {
+          "id": "ci_green",
+          "met": false,
+          "detail": "x"
+        }
+      ],
+      "evidence": {
+        "anchor": {
+          "commit": "c"
+        },
+        "flows": {
+          "1": {
+            "log_digest": "l",
+            "run_ref": "r"
+          }
+        }
+      }
+    }
+  ],
+  "kwargs": {
+    "now": "2026-03-04T05:06:07Z",
+    "workflow_release": "2.29.17"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

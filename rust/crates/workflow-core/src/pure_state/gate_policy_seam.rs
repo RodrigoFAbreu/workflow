@@ -1,14 +1,14 @@
 //! The seam to the part of the Controller lane's `workflow_gate_policy` that is not native yet
 //! (D-015), for the acceptance, reopen and gate-policy-adoption helpers of slice 3c-4b.
 //!
-//! GP-1 (`gate_policy`, `gate_policy_evidence`, `gate_policy_constants`) made the pure functions
-//! native, and the helpers call them directly. Four functions are not ported: the git-history pair
-//! `assert_gate_policy_fields_unchanged_or_tightened` and `effective_policy` (GP-2) and
-//! `reopen_candidate` and `position_of` (GP-3). [`GatePolicySeam`] has one method for each, with the
-//! Python argument names and order, `&Value` wherever Python takes JSON, `&Path` for `repo_root`.
-//! Every method returns the `workflow_gate_policy` exception as a [`WorkflowError`] of the Python
-//! class. [`NotPorted`] is the production stand-in (`NotImplementedError` naming the function); the
-//! shim takes canned answers from a `seam` argument.
+//! GP-1 (`gate_policy`, `gate_policy_evidence`, `gate_policy_constants`) and GP-2
+//! (`gate_policy_history`) made every function but two native, and the helpers call them
+//! directly. Two are not ported: `reopen_candidate` and `position_of` (GP-3). [`GatePolicySeam`]
+//! has one method for each, with the Python argument names and order, `&Value` wherever Python
+//! takes JSON, `&Path` for `repo_root`. Every method returns the `workflow_gate_policy` exception
+//! as a [`WorkflowError`] of the Python class. [`NotPorted`] is the production stand-in
+//! (`NotImplementedError` naming the function); the shim takes canned answers from a `seam`
+//! argument.
 
 use std::path::Path;
 
@@ -16,23 +16,10 @@ use serde_json::Value;
 
 use crate::errors::WorkflowError;
 
-// TODO(gate_policy.rs, D-015): implement this trait in gate_policy.rs (GP-2, GP-3) and drop NotPorted.
+// TODO(gate_policy.rs, D-015): implement this trait in gate_policy.rs (GP-3) and drop NotPorted.
 /// The `workflow_gate_policy` functions the 3c-4b helpers call that are not native yet. Line
 /// numbers are those of `scripts/workflow_gate_policy.py` (Workflow 2.29.18).
 pub trait GatePolicySeam {
-    /// `gate_policy.assert_gate_policy_fields_unchanged_or_tightened(repo_root, commit)`
-    /// (line 806; reaches git history, GP-2): `GatePolicyFieldsChangedError` on a violation.
-    /// `assert_gate_policy_fields_unchanged_or_tightened` is the full delegation.
-    fn assert_gate_policy_fields_unchanged_or_tightened(
-        &self,
-        repo_root: &Path,
-        commit: &Value,
-    ) -> Result<(), WorkflowError>;
-
-    /// `gate_policy.effective_policy(repo_root, state)` (line 989, GP-2; `ignore_file` is never
-    /// passed here): the dict whose `policy` key the reopen reads.
-    fn effective_policy(&self, repo_root: &Path, state: &Value) -> Result<Value, WorkflowError>;
-
     /// `gate_policy.reopen_candidate(repo_root, state, work_item_id, policy)` (line 1729, GP-3):
     /// the first actionable unapplied `{cause, key}`, or JSON `null`.
     fn reopen_candidate(
@@ -68,18 +55,6 @@ fn not_ported(name: &str) -> WorkflowError {
 }
 
 impl GatePolicySeam for NotPorted {
-    fn assert_gate_policy_fields_unchanged_or_tightened(
-        &self,
-        _repo_root: &Path,
-        _commit: &Value,
-    ) -> Result<(), WorkflowError> {
-        Err(not_ported(
-            "assert_gate_policy_fields_unchanged_or_tightened",
-        ))
-    }
-    fn effective_policy(&self, _repo_root: &Path, _state: &Value) -> Result<Value, WorkflowError> {
-        Err(not_ported("effective_policy"))
-    }
     fn reopen_candidate(
         &self,
         _repo_root: &Path,

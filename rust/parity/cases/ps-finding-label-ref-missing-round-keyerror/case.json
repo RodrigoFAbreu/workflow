@@ -1,0 +1,29 @@
+{
+  "id": "ps-finding-label-ref-missing-round-keyerror",
+  "kind": "function",
+  "description": "ref-missing-round-keyerror",
+  "function": {
+    "python": "workflow_state._finding_label",
+    "rust_op": "pure_state._finding_label",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "key": "F-a",
+      "text": "a finding",
+      "raised": [
+        {
+          "stage": "s",
+          "role": "r"
+        }
+      ],
+      "disposition": null
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

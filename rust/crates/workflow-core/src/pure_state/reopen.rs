@@ -18,11 +18,13 @@ use crate::constants as c;
 use crate::errors::{Attr, WorkflowError};
 use crate::gate_policy_constants::{GATE_EVIDENCE_KEY, REOPENABLE_PHASES, SOURCE_WORKFLOW_GH};
 use crate::gate_policy_evidence as evidence_of;
+use crate::gate_policy_history::{self as history, Gp};
 use crate::pyfmt::ops::{py_get, py_in, py_iter, py_key, py_subscript, Hashing, PyKey};
 use crate::pyfmt::{py_eq, py_repr_value, py_str_value, py_truthy};
+use crate::wferr::Error;
 
-fn refuse(code: &str, message: impl AsRef<str>) -> WorkflowError {
-    WorkflowError::evidence_refused(code, message)
+fn refuse(code: &str, message: impl AsRef<str>) -> Error {
+    Error::Workflow(WorkflowError::evidence_refused(code, message))
 }
 
 /// `(state.get("work_items") or {}).get(work_item_id)`: the work item or `None`.
@@ -47,7 +49,10 @@ fn lookup_item<'a>(
 }
 
 /// `reopen_work_item(state, work_item_id, *, cause, fact, now, repo_root)` (line 21855).
+// the arguments of the Python function plus the git and cache context of GP-2
+#[allow(clippy::too_many_arguments)]
 pub fn reopen_work_item(
+    cx: Gp<'_>,
     seam: &dyn GatePolicySeam,
     state: &Value,
     work_item_id: &Value,
@@ -55,7 +60,7 @@ pub fn reopen_work_item(
     fact: &Value,
     now: &Value,
     repo_root: &Path,
-) -> Result<Value, WorkflowError> {
+) -> Result<Value, Error> {
     let Some(work_item) = lookup_item(state, work_item_id)?.filter(|w| w.is_object()) else {
         return Err(refuse(
             "reopen_unknown_work_item",
@@ -112,7 +117,11 @@ pub fn reopen_work_item(
             format!("{id}: the pull request is merged; the follow-up is a new work item"),
         ));
     }
-    let policy = py_subscript(&seam.effective_policy(repo_root, state)?, "policy")?.clone();
+    let policy = py_subscript(
+        &history::effective_policy(cx, repo_root, state, false)?,
+        "policy",
+    )?
+    .clone();
     if !py_truthy(py_subscript(
         py_subscript(&policy, "pr_review")?,
         "enabled",
@@ -201,7 +210,7 @@ pub fn reopen_work_item(
         } else if let Value::String(p) = plan_path {
             crate::pyfmt::os::py_is_file(&crate::pyfmt::os::py_join(repo_root, Path::new(p)))
         } else {
-            return Err(WorkflowError::builtin(
+            return Err(Error::builtin(
                 "TypeError",
                 format!(
                     "unsupported operand type(s) for /: 'PosixPath' and '{}'",
@@ -232,7 +241,7 @@ pub fn reopen_work_item(
         };
         let Some(Value::Array(list)) = keys.get_mut("reopened_for") else {
             // `.append` on a non-list
-            return Err(WorkflowError::builtin(
+            return Err(Error::builtin(
                 "AttributeError",
                 format!("'{reopened_type}' object has no attribute 'append'"),
             ));
@@ -286,12 +295,13 @@ fn new_item_mut<'a>(
 /// `reopen_for_stored_fact(repo_root, state, work_item_id, *, now)` (line 21947): the state and
 /// the outcome `{reopened, cause, key, refused}`.
 pub fn reopen_for_stored_fact(
+    cx: Gp<'_>,
     seam: &dyn GatePolicySeam,
     repo_root: &Path,
     state: &Value,
     work_item_id: &Value,
     now: &Value,
-) -> Result<(Value, Value), WorkflowError> {
+) -> Result<(Value, Value), Error> {
     let mut outcome = Map::new();
     outcome.insert("reopened".into(), Value::Bool(false));
     outcome.insert("cause".into(), Value::Null);
@@ -302,21 +312,25 @@ pub fn reopen_for_stored_fact(
     if !in_frozenset(get(&work_item, "phase")?, REOPENABLE_PHASES)? {
         return Ok((state.clone(), Value::Object(outcome)));
     }
-    let policy = py_subscript(&seam.effective_policy(repo_root, state)?, "policy")?.clone();
+    let policy = py_subscript(
+        &history::effective_policy(cx, repo_root, state, false)?,
+        "policy",
+    )?
+    .clone();
     let candidate = seam.reopen_candidate(repo_root, state, work_item_id, &policy)?;
     if candidate.is_null() {
         return Ok((state.clone(), Value::Object(outcome)));
     }
     let fact = py_subscript(&evidence_of::gate_evidence_of(&work_item)?, "pr")?.clone();
     let cause = py_subscript(&candidate, "cause")?;
-    match reopen_work_item(seam, state, work_item_id, cause, &fact, now, repo_root) {
+    match reopen_work_item(cx, seam, state, work_item_id, cause, &fact, now, repo_root) {
         Ok(new_state) => {
             outcome.insert("reopened".into(), Value::Bool(true));
             outcome.insert("cause".into(), cause.clone());
             outcome.insert("key".into(), py_subscript(&candidate, "key")?.clone());
             Ok((new_state, Value::Object(outcome)))
         }
-        Err(e) if e.is_a("EvidenceRefusedError") => {
+        Err(Error::Workflow(e)) if e.is_a("EvidenceRefusedError") => {
             outcome.insert("cause".into(), cause.clone());
             outcome.insert("key".into(), py_subscript(&candidate, "key")?.clone());
             outcome.insert(

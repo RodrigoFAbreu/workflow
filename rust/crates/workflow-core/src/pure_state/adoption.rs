@@ -11,14 +11,15 @@ use std::path::Path;
 
 use serde_json::{Map, Value};
 
-use super::gate_policy_seam::GatePolicySeam;
 use super::raise;
 use super::validate_leaf::{get, in_frozenset};
 use crate::constants as c;
 use crate::errors::WorkflowError;
 use crate::gate_policy;
+use crate::gate_policy_history::{self as history, Gp};
 use crate::pyfmt::ops::{py_get, py_items, py_iter, py_subscript};
 use crate::pyfmt::py_truthy;
+use crate::wferr::Error;
 
 /// `gate_policy_adoption_lowering(adoption_before, floor_before, policy)` (line 20846).
 pub fn gate_policy_adoption_lowering(
@@ -31,11 +32,11 @@ pub fn gate_policy_adoption_lowering(
 
 /// `assert_gate_policy_fields_unchanged_or_tightened(repo_root, commit)` (line 20820).
 pub fn assert_gate_policy_fields_unchanged_or_tightened(
-    seam: &dyn GatePolicySeam,
+    cx: Gp<'_>,
     repo_root: &Path,
     commit: &Value,
-) -> Result<(), WorkflowError> {
-    seam.assert_gate_policy_fields_unchanged_or_tightened(repo_root, commit)
+) -> Result<(), Error> {
+    history::assert_gate_policy_fields_unchanged_or_tightened(cx, repo_root, commit)
 }
 
 /// `record_gate_policy_adoption(state, *, policy, confirmation, now, lowered)` (line 20854):

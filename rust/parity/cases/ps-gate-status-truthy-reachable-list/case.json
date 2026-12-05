@@ -1,0 +1,25 @@
+{
+  "id": "ps-gate-status-truthy-reachable-list",
+  "kind": "function",
+  "description": "truthy-reachable-list",
+  "function": {
+    "python": "workflow_state._gate_status",
+    "rust_op": "pure_state._gate_status",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      0
+    ],
+    "c",
+    {
+      "i": 1
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

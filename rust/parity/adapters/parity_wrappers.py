@@ -2494,7 +2494,7 @@ def ps4_assert_ingest_reviewer_model_admissible(repo_root, state, work_item_id, 
 
 
 # --- slice 3c-4b: the acceptance, finding, reopen and gate-policy adoption helpers -------------
-_GP_SEAM_NAMES = ("assert_gate_policy_fields_unchanged_or_tightened", "effective_policy", "reopen_candidate", "position_of")
+_GP_SEAM_NAMES = ("reopen_candidate", "position_of")
 
 
 def _ps6_exception(key, name, text):
@@ -2542,9 +2542,9 @@ def _ps6_answer(seam, key, args):
 
 @contextlib.contextmanager
 def _ps6_seam(seam):
-    """Patches the four `workflow_gate_policy` functions that are not native in the port yet
-    (GP-2: `assert_gate_policy_fields_unchanged_or_tightened`, `effective_policy`; GP-3:
-    `reopen_candidate`, `position_of`). The pure functions of GP-1 run for real on both sides."""
+    """Patches the two `workflow_gate_policy` functions that are not native in the port yet
+    (GP-3: `reopen_candidate`, `position_of`). Everything else (GP-1, GP-2) runs for real on
+    both sides."""
     gp = workflow_state.gate_policy
     saved = {n: getattr(gp, n) for n in _GP_SEAM_NAMES}
 
@@ -2590,9 +2590,8 @@ def ps6_gate_policy_adoption_lowering(adoption_before, floor_before, policy):
     return workflow_state.gate_policy_adoption_lowering(adoption_before, floor_before, policy)
 
 
-def ps6_assert_gate_policy_fields_unchanged_or_tightened(repo_root, commit, seam=None):
-    with _ps6_seam(seam):
-        return workflow_state.assert_gate_policy_fields_unchanged_or_tightened(Path(repo_root), commit)
+def ps6_assert_gate_policy_fields_unchanged_or_tightened(repo_root, commit):
+    return workflow_state.assert_gate_policy_fields_unchanged_or_tightened(Path(repo_root), commit)
 
 
 def ps6_record_gate_policy_adoption(state, policy, confirmation, now, lowered):
