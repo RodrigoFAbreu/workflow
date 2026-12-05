@@ -171,7 +171,7 @@ pub struct GitResult {
 /// `_git(repo_root, *args, input=None, check=True)` (line 432): `subprocess.run(["git", *args],
 /// cwd=repo_root, input=input, capture_output=True, check=check)`. No `input` leaves stdin
 /// inherited, as `subprocess` does.
-pub fn git(
+pub(crate) fn git(
     cx: Gp<'_>,
     repo_root: &Path,
     args: &[&str],
@@ -204,7 +204,7 @@ pub fn git(
 
 /// `_git_text(repo_root, *args)` (line 436): the checked call's stdout,
 /// `.decode("utf-8", "replace").strip()`.
-pub fn git_text(cx: Gp<'_>, repo_root: &Path, args: &[&str]) -> R<String> {
+pub(crate) fn git_text(cx: Gp<'_>, repo_root: &Path, args: &[&str]) -> R<String> {
     let out = git(cx, repo_root, args, None, true)?.stdout;
     Ok(py_strip(&String::from_utf8_lossy(&out)).to_owned())
 }
@@ -240,7 +240,7 @@ pub fn head_commit_of_head(cx: Gp<'_>, repo_root: &Path) -> R<Option<String>> {
 /// `_blob_shas(repo_root, commits, path)` (line 445): the blob id of `path` at each commit
 /// (`None` when absent or not a blob), one `git cat-file --batch-check` process. The map keeps
 /// the commits' order (`zip` stops at the shorter side).
-pub fn blob_shas(
+pub(crate) fn blob_shas(
     cx: Gp<'_>,
     repo_root: &Path,
     commits: &[String],
@@ -317,7 +317,7 @@ fn int_of_bytes(b: &[u8]) -> R<usize> {
 /// `_prefetch_blobs(repo_root, shas)` (line 458): loads every uncached blob in one
 /// `git cat-file --batch` process. A header that is not `<id> blob <size>` is
 /// `GatePolicyError: git cat-file could not read blob <sha>`.
-pub fn prefetch_blobs<'s>(
+pub(crate) fn prefetch_blobs<'s>(
     cx: Gp<'_>,
     repo_root: &Path,
     shas: impl IntoIterator<Item = Option<&'s str>>,
@@ -355,14 +355,16 @@ pub fn prefetch_blobs<'s>(
             .blobs
             .borrow_mut()
             .insert(key(repo_root, sha), out[start..end].to_vec());
-        position = newline + 1 + size + 1;
+        // `newline + 1 + size + 1` saturates where Python's int grows: either way the next
+        // header search starts past the end and finds nothing.
+        position = newline.saturating_add(2).saturating_add(size);
     }
     Ok(())
 }
 
 /// `_blob(repo_root, sha)` (line 477): the cached blob, else `git cat-file blob <sha>`
 /// (checked).
-pub fn blob(cx: Gp<'_>, repo_root: &Path, sha: &str) -> R<Vec<u8>> {
+pub(crate) fn blob(cx: Gp<'_>, repo_root: &Path, sha: &str) -> R<Vec<u8>> {
     if let Some(b) = cx.cache.blob(repo_root, sha) {
         return Ok(b);
     }
@@ -377,7 +379,7 @@ pub fn blob(cx: Gp<'_>, repo_root: &Path, sha: &str) -> R<Vec<u8>> {
 /// `_load_gp(repo_root, shas, chunk=256)` (line 496): parses `(adoption, floor)` of every
 /// uncached state blob, `chunk` blobs per `git cat-file --batch` process, dropping each raw
 /// blob once parsed (popped before the parse, so a parse failure leaves neither entry).
-pub fn load_gp<'s>(
+pub(crate) fn load_gp<'s>(
     cx: Gp<'_>,
     repo_root: &Path,
     shas: impl IntoIterator<Item = Option<&'s str>>,
@@ -407,7 +409,7 @@ pub fn load_gp<'s>(
 
 /// `_gp_fields(repo_root, blob_sha)` (line 508): `(adoption, floor)` of the state blob;
 /// `(None, None)` for no blob.
-pub fn gp_fields(cx: Gp<'_>, repo_root: &Path, blob_sha: Option<&str>) -> R<(Value, Value)> {
+pub(crate) fn gp_fields(cx: Gp<'_>, repo_root: &Path, blob_sha: Option<&str>) -> R<(Value, Value)> {
     let Some(sha) = blob_sha else {
         return Ok((Value::Null, Value::Null));
     };
@@ -445,7 +447,10 @@ impl History {
     /// `_History.__init__(repo_root, head)`: `rev-list --first-parent --parents <head>`, the
     /// state and policy blob ids (two `--batch-check` processes), the state blobs parsed and the
     /// policy blobs prefetched.
-    pub fn build(cx: Gp<'_>, repo_root: &Path, head: &str) -> R<History> {
+    /// Callers pass full hex object ids; the values come only from `head_commit` or `rev-list`
+    /// (the parity shim passes a case's ids). Crate-private: the revision goes into the git argv as
+    /// the Python passes it, with no `--` and no validation.
+    pub(crate) fn build(cx: Gp<'_>, repo_root: &Path, head: &str) -> R<History> {
         let out = git_text(
             cx,
             repo_root,
@@ -491,7 +496,7 @@ impl History {
 
     /// `_History.gp(commit)`: `(adoption, floor)` at a first-parent commit, or at any other
     /// commit read on demand (and kept).
-    pub fn gp(&self, cx: Gp<'_>, commit: &str) -> R<(Value, Value)> {
+    pub(crate) fn gp(&self, cx: Gp<'_>, commit: &str) -> R<(Value, Value)> {
         if let Some(blob) = self.state_blobs.get(commit) {
             return gp_fields(cx, &self.repo_root, blob.as_deref());
         }
@@ -532,7 +537,10 @@ impl History {
 
     /// `_History.first_parent_gp(commit)`: the first parent's `(adoption, floor)`, `(None,
     /// None)` for a root commit.
-    pub fn first_parent_gp(&self, cx: Gp<'_>, commit: &str) -> R<(Value, Value)> {
+    /// Callers pass full hex object ids; the values come only from `head_commit` or `rev-list`
+    /// (the parity shim passes a case's ids). Crate-private: the revision goes into the git argv as
+    /// the Python passes it, with no `--` and no validation.
+    pub(crate) fn first_parent_gp(&self, cx: Gp<'_>, commit: &str) -> R<(Value, Value)> {
         let parents = self.parents_of(cx, commit)?;
         match parents.first() {
             Some(p) => self.gp(cx, p),
@@ -541,7 +549,7 @@ impl History {
     }
 
     /// `_History.other_parents(commit)`: `self.parents[commit][1:]`.
-    pub fn other_parents(&self, commit: &str) -> R<Vec<String>> {
+    pub(crate) fn other_parents(&self, commit: &str) -> R<Vec<String>> {
         self.parents
             .get(commit)
             .map(|p| p.iter().skip(1).cloned().collect())
@@ -597,7 +605,7 @@ fn history_of_head(cx: Gp<'_>, repo_root: &Path) -> R<Option<Rc<History>>> {
 
 /// `_adoption_digests_held(history, commit)` (line 571): every adoption digest a non-first
 /// parent of `commit` holds, as its `sha256` or in its `history` (only `str` values).
-pub fn adoption_digests_held(cx: Gp<'_>, h: &History, commit: &str) -> R<HashSet<String>> {
+pub(crate) fn adoption_digests_held(cx: Gp<'_>, h: &History, commit: &str) -> R<HashSet<String>> {
     let mut held = HashSet::new();
     for parent in h.other_parents(commit)? {
         let (adoption, _) = h.gp(cx, &parent)?;
@@ -615,7 +623,12 @@ pub fn adoption_digests_held(cx: Gp<'_>, h: &History, commit: &str) -> R<HashSet
 
 /// `_introduces_adoption(history, commit, adoption)` (line 585): the adoption's `sha256` is a
 /// `str` held by no other parent.
-pub fn introduces_adoption(cx: Gp<'_>, h: &History, commit: &str, adoption: &Value) -> R<bool> {
+pub(crate) fn introduces_adoption(
+    cx: Gp<'_>,
+    h: &History,
+    commit: &str,
+    adoption: &Value,
+) -> R<bool> {
     let Value::Object(a) = adoption else {
         return Ok(false);
     };
@@ -639,7 +652,15 @@ fn partition_colon(line: &str) -> (&str, bool, &str) {
 
 /// `_commit_trailer(repo_root, commit, key)` (line 624): the value of the first `key` trailer
 /// `git interpret-trailers --parse` finds in the commit's message, or `None`.
-pub fn commit_trailer(cx: Gp<'_>, repo_root: &Path, commit: &str, key: &str) -> R<Option<String>> {
+/// Callers pass full hex object ids; the values come only from `head_commit` or `rev-list`
+/// (the parity shim passes a case's ids). Crate-private: the revision goes into the git argv as
+/// the Python passes it, with no `--` and no validation.
+pub(crate) fn commit_trailer(
+    cx: Gp<'_>,
+    repo_root: &Path,
+    commit: &str,
+    key: &str,
+) -> R<Option<String>> {
     let body = git(
         cx,
         repo_root,
@@ -674,7 +695,7 @@ fn prefix(s: &str, n: usize) -> String {
 
 /// `_check_adoption_change(history, commit)` (line 634): why the adoption change `commit` made is
 /// not valid, or `None`.
-pub fn check_adoption_change(cx: Gp<'_>, h: &History, commit: &str) -> R<Option<String>> {
+pub(crate) fn check_adoption_change(cx: Gp<'_>, h: &History, commit: &str) -> R<Option<String>> {
     let (adoption, _) = h.gp(cx, commit)?;
     let (parent_adoption, _) = h.first_parent_gp(cx, commit)?;
     if adoption.is_null() {
@@ -716,7 +737,10 @@ pub fn check_adoption_change(cx: Gp<'_>, h: &History, commit: &str) -> R<Option<
 
 /// `_merge_bases(history, commit, other)` (line 659): `git merge-base --all <first parent>
 /// <other>`; `[]` unless git answers 0 or 1.
-pub fn merge_bases(cx: Gp<'_>, h: &History, commit: &str, other: &str) -> R<Vec<String>> {
+/// Callers pass full hex object ids; the values come only from `head_commit` or `rev-list`
+/// (the parity shim passes a case's ids). Crate-private: the revision goes into the git argv as
+/// the Python passes it, with no `--` and no validation.
+pub(crate) fn merge_bases(cx: Gp<'_>, h: &History, commit: &str, other: &str) -> R<Vec<String>> {
     let first = match h.parents.get(commit) {
         Some(p) => p
             .first()
@@ -754,7 +778,7 @@ fn get_or_null<'v>(m: &'v Map<String, Value>, k: &str) -> &'v Value {
 
 /// `_check_floor_change(history, commit)` (line 666): why the floor change `commit` made is not
 /// valid, or `None`.
-pub fn check_floor_change(cx: Gp<'_>, h: &History, commit: &str) -> R<Option<String>> {
+pub(crate) fn check_floor_change(cx: Gp<'_>, h: &History, commit: &str) -> R<Option<String>> {
     let (adoption, floor) = h.gp(cx, commit)?;
     let (parent_adoption, parent_floor) = h.first_parent_gp(cx, commit)?;
     if floor.is_null() {
@@ -848,7 +872,7 @@ pub fn check_floor_change(cx: Gp<'_>, h: &History, commit: &str) -> R<Option<Str
 
 /// `_range_for_floor(history)` (line 722): first-parent commits from `HEAD` back to and
 /// including the newest adoption-introducing commit, or to the root.
-pub fn range_for_floor(cx: Gp<'_>, h: &History) -> R<Vec<String>> {
+pub(crate) fn range_for_floor(cx: Gp<'_>, h: &History) -> R<Vec<String>> {
     let mut result = Vec::new();
     for commit in &h.commits {
         result.push(commit.clone());
@@ -1297,13 +1321,12 @@ pub fn effective_policy(
     report.insert("ignored_fields".into(), Value::Array(Vec::new()));
     report.insert("adoption_merge".into(), adoption_merge);
     if !ok {
+        // `report.update({policy, source, digest, base, floor})`: the keys in that order.
         let resolved = gp::all_human_resolved();
-        report.insert(
-            "digest".into(),
-            Value::String(gp::policy_digest(&resolved)?),
-        );
+        let digest = Value::String(gp::policy_digest(&resolved)?);
         report.insert("policy".into(), resolved);
         report.insert("source".into(), Value::String("provenance_failed".into()));
+        report.insert("digest".into(), digest);
         report.insert(
             "base".into(),
             obj(vec![
@@ -1352,12 +1375,12 @@ pub fn effective_policy(
         base_source.into()
     };
     let committed_floor_resolved = gp::floor_resolved(&committed_floor);
-    report.insert(
-        "digest".into(),
-        Value::String(gp::policy_digest(&effective)?),
-    );
+    // `report.update({policy, source, digest, base, floor, ignored_fields})`: new keys in that
+    // order, `ignored_fields` keeping its place.
+    let digest = Value::String(gp::policy_digest(&effective)?);
     report.insert("policy".into(), effective);
     report.insert("source".into(), Value::String(source));
+    report.insert("digest".into(), digest);
     let base_sha = if base_source == "adopted" {
         py_subscript(&adoption, "sha256")?.clone()
     } else {
@@ -1421,9 +1444,12 @@ pub fn record_gate_policy_floor(
         // A working-tree edit removed or loosened the committed floor: the committed one stands.
         committed
     } else {
+        // `{"policy", "digest", "recorded_at", "observed"}`, in the Python's order: the record is
+        // written into the state file as it is built.
+        let digest = Value::String(gp::policy_digest(&floor)?);
         obj(vec![
-            ("digest", Value::String(gp::policy_digest(&floor)?)),
             ("policy", floor),
+            ("digest", digest),
             ("recorded_at", now.clone()),
             ("observed", strings(observed)),
         ])

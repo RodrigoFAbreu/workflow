@@ -731,6 +731,29 @@ addressing that answers what the Python's process-wide cache answers.
 - **Floats and lone surrogates** in a state blob or a policy file are read by Python and refused by
   the Rust reader (`DIV-FLOAT`, `DIV-LONE-SURROGATE`, cases `gp2-*-pinned-divergence`).
 
+### Visibility
+
+The functions whose arguments go into the git argv as revisions (`git`, `git_text`, `blob_shas`,
+`prefetch_blobs`, `blob`, `load_gp`, `gp_fields`, `History::{build, gp, first_parent_gp,
+other_parents}`, `adoption_digests_held`, `introduces_adoption`, `commit_trailer`,
+`check_adoption_change`, `merge_bases`, `check_floor_change`, `range_for_floor`) are `pub(crate)`.
+Their callers pass full hexadecimal object ids that come only from `head_commit` or `rev-list`; the
+parity shim, which is in this crate (`gate_policy_history_ops.rs`), passes a case's own values. As
+in the Python, they pass the value as it is, with no `--` and no validation. The public entry points
+are the functions the Workflow modules call (`head_commit`, `history`, `committed_gp`,
+`virtual_floor`, `observed_file_versions` and the public functions of the module).
+
+### Key order
+
+`serde_json` keeps insertion order here (`preserve_order`). Every dict the slice builds is built in
+the Python's order: the floor record `{policy, digest, recorded_at, observed}`, which
+`_serialize_state` writes into `WORKFLOW_STATE.json` without sorting; `effective_policy`'s report
+(`file, provenance, gate_lowering, ignored_fields, adoption_merge`, then `policy, source, digest,
+base, floor`, with `ignored_fields` keeping its place); the provenance, the lowering event, the merge
+cause and the file report. `tests/gate_policy_history_calls.rs` compares them byte for byte with
+the live Python's `json.dumps(indent=2)`, on a passing and on a failing provenance. The parity frames
+sort keys, so the cases cannot show it.
+
 ### Statements no public entry point reaches
 
 Every one of the 421 statement lines of the 30 functions (as `co_lines()` lists them, header lines of
@@ -783,9 +806,12 @@ right after `head_commit` resolved `sha` (Rust: `AttributeError: 'NoneType' obje
       is the structural one, and both compare lengths first.
     - `gate_lowering_event`'s `label_agrees` with structural `==`: `lowered` is a list of field-name
       `str`, so the same argument holds.
-    - `_merge_bases` accepting only status 0, or any status: `git merge-base --all A B` writes ids to
-      stdout only when it exits 0; every exit 1 path (no merge base) prints nothing, and the 128
-      (`die`) and 129 (usage) paths write to stderr. So `[]` comes back either way.
+    - `_merge_bases` accepting only status 0, or any status, over its production domain: both
+      arguments are full hexadecimal object ids (the first parent from the history, `other` from
+      `rev-list --parents`). For two object ids, `git merge-base --all A B` writes ids to stdout only
+      when it exits 0; it exits 1, printing nothing, when there is no merge base, and a failure
+      (`die`, 128) writes to stderr. So `[]` comes back either way. Outside that domain (an argument
+      git parses another way) this is not claimed.
     - `adoption_merge_cause` testing `len(parents) > 0` for `> 1`: a single-parent commit has no other
       parent, so `_adoption_digests_held` is empty and `_introduces_adoption` is true, and `None` comes
       back either way; a root commit fails both tests.

@@ -346,3 +346,118 @@ fn a_cold_a_warm_and_a_cleared_cache_answer_the_same() {
         assert_eq!(first, f(Gp::new(&git, &shared)), "{name}: shared");
     }
 }
+
+const ORDERED: &str = r#"
+import json, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+import workflow_gate_policy as g
+root = Path(sys.argv[2])
+out = {
+    "record": g.record_gate_policy_floor(root, {"schema_version": 1, "work_items": {}}, "now"),
+    "effective": g.effective_policy(root, {}),
+    "effective_ignore": g.effective_policy(root, None, ignore_file=True),
+    "provenance": g.verify_gate_policy_provenance(root),
+    "lowering": g.gate_lowering_event(root),
+    "cause": g.adoption_merge_cause(root),
+    "file": g.read_policy_file(root),
+}
+# `_serialize_state`: indent 2, insertion order, ensure_ascii=False.
+print(json.dumps(out, indent=2, ensure_ascii=False))
+"#;
+
+/// Every dict the slice builds keeps the Python's insertion order: the floor record is written
+/// into `WORKFLOW_STATE.json` as built (`_serialize_state` does not sort keys), and the reports
+/// are printed by callers. Compared byte for byte with the live Python on a passing and on a
+/// failing provenance.
+#[test]
+fn every_built_dict_keeps_the_python_key_order() {
+    let scripts = wf_root().join("payload/scripts");
+    let Some(r) = records() else {
+        eprintln!("SKIP: python3 not runnable");
+        return;
+    };
+    let dir = TestDir::new("order");
+    fixture(&dir.0, &r);
+    let failing = TestDir::new("order-failing");
+    fixture(&failing.0, &r);
+    write(&failing.0, STATE, "{}");
+    commit(&failing.0, "the adoption removed");
+    for root in [&dir.0, &failing.0] {
+        let py = Command::new("python3")
+            .env("PYTHONDONTWRITEBYTECODE", "1")
+            .args(["-c", ORDERED])
+            .arg(&scripts)
+            .arg(root)
+            .output()
+            .unwrap();
+        assert!(py.status.success(), "{py:?}");
+        let git = SystemGit::default();
+        let cache = GpCache::new();
+        let cx = Gp::new(&git, &cache);
+        let state = json!({"schema_version": 1, "work_items": {}});
+        let record = h::record_gate_policy_floor(cx, root, &state, &json!("now"))
+            .unwrap()
+            .unwrap_or(state);
+        let mut out = serde_json::Map::new();
+        out.insert("record".into(), record);
+        out.insert(
+            "effective".into(),
+            h::effective_policy(cx, root, &json!({}), false).unwrap(),
+        );
+        out.insert(
+            "effective_ignore".into(),
+            h::effective_policy(cx, root, &Value::Null, true).unwrap(),
+        );
+        out.insert(
+            "provenance".into(),
+            h::verify_gate_policy_provenance(cx, root, &Value::Null).unwrap(),
+        );
+        out.insert(
+            "lowering".into(),
+            h::gate_lowering_event(cx, root, &Value::Null).unwrap(),
+        );
+        out.insert(
+            "cause".into(),
+            h::adoption_merge_cause(cx, root, &Value::Null).unwrap(),
+        );
+        out.insert("file".into(), h::read_policy_file(root).unwrap());
+        let rs = workflow_core::json::canonical_state_bytes(&Value::Object(out)).unwrap();
+        assert_eq!(
+            String::from_utf8(rs).unwrap(),
+            String::from_utf8(py.stdout).unwrap()
+        );
+    }
+}
+
+/// The floor record `record_gate_policy_floor` writes: `{policy, digest, recorded_at, observed}`
+/// in that order, as `_serialize_state` writes it.
+#[test]
+fn the_new_floor_record_is_written_in_the_python_key_order() {
+    let Some(r) = records() else {
+        eprintln!("SKIP: python3 not runnable");
+        return;
+    };
+    let dir = TestDir::new("floor-order");
+    fixture(&dir.0, &r);
+    let git = SystemGit::default();
+    let cache = GpCache::new();
+    let state = json!({"schema_version": 1});
+    let new = h::record_gate_policy_floor(Gp::new(&git, &cache), &dir.0, &state, &json!("now"))
+        .unwrap()
+        .expect("the working-tree file is stricter than the committed floor");
+    let keys: Vec<&str> = new["gate_policy_floor"]
+        .as_object()
+        .unwrap()
+        .keys()
+        .map(String::as_str)
+        .collect();
+    assert_eq!(keys, ["policy", "digest", "recorded_at", "observed"]);
+    let top: Vec<&str> = new
+        .as_object()
+        .unwrap()
+        .keys()
+        .map(String::as_str)
+        .collect();
+    assert_eq!(top, ["schema_version", "gate_policy_floor"]);
+}
