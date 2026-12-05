@@ -1,0 +1,51 @@
+{
+  "id": "gp-gate-mode-gate-list",
+  "kind": "function",
+  "description": "gate_mode: gate-list",
+  "function": {
+    "python": "workflow_gate_policy.gate_mode",
+    "rust_op": "gate_policy.gate_mode",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "policy": {
+        "plan_approval": {
+          "human": false,
+          "require": [
+            "distinct_reviewer_models"
+          ]
+        },
+        "technical_approval": {
+          "human": false,
+          "require": [
+            "distinct_reviewer_models"
+          ]
+        },
+        "acceptance": {
+          "human": false,
+          "require_ci": true,
+          "required_flows": [],
+          "requires_pr_approved": false
+        },
+        "pr_review": {
+          "enabled": true,
+          "reopen_on": [
+            "changes_requested",
+            "checks_failed"
+          ]
+        }
+      }
+    },
+    [
+      "plan_approval"
+    ],
+    "2.2"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

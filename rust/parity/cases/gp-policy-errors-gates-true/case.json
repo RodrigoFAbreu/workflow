@@ -1,0 +1,21 @@
+{
+  "id": "gp-policy-errors-gates-true",
+  "kind": "function",
+  "description": "policy_errors: gates-true",
+  "function": {
+    "python": "workflow_gate_policy.policy_errors",
+    "rust_op": "gate_policy.policy_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "gates": true
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

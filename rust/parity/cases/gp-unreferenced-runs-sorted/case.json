@@ -1,0 +1,56 @@
+{
+  "id": "gp-unreferenced-runs-sorted",
+  "kind": "function",
+  "description": "unreferenced_runs: sorted",
+  "function": {
+    "python": "workflow_gate_policy.unreferenced_runs",
+    "rust_op": "gate_policy.unreferenced_runs",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "b": {
+          "implementation_review_stages": {
+            "Z": {
+              "verdict_sha256": "x",
+              "run_ref": null
+            },
+            "A": {
+              "verdict_sha256": "x",
+              "run_ref": null
+            }
+          },
+          "plan_review_stages": {
+            "M": {
+              "verdict_sha256": "x",
+              "run_ref": null
+            }
+          }
+        },
+        "a": {
+          "plan_review_stages": {
+            "Q": {
+              "verdict_sha256": "x",
+              "run_ref": null
+            }
+          }
+        },
+        "é": {
+          "plan_review_stages": {
+            "x": {
+              "verdict_sha256": "x",
+              "run_ref": null
+            }
+          }
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

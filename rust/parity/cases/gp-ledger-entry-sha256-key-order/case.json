@@ -1,0 +1,31 @@
+{
+  "id": "gp-ledger-entry-sha256-key-order",
+  "kind": "function",
+  "description": "ledger_entry_sha256: key-order",
+  "function": {
+    "python": "workflow_gate_policy.ledger_entry_sha256",
+    "rust_op": "gate_policy.ledger_entry_sha256",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "b": 1,
+      "a": {
+        "d": 2,
+        "c": [
+          3,
+          {
+            "z": 0,
+            "y": 1
+          }
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

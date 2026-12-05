@@ -522,6 +522,27 @@ pub fn py_int_plus_one(neg: bool, digits: &str) -> (bool, String) {
     }
 }
 
+/// `a > b` for decoded JSON values: `b < a` with the `TypeError` of the pair that cannot be
+/// ordered reworded as CPython words a `>` (the operator, and the two types in `a`, `b` order;
+/// a list compares its first unequal elements with the same operator).
+pub fn py_gt(a: &Value, b: &Value) -> Result<bool, WorkflowError> {
+    py_lt(b, a).map_err(|e| {
+        let text = e.message();
+        let prefix = "'<' not supported between instances of '";
+        match text
+            .strip_prefix(prefix)
+            .and_then(|rest| rest.strip_suffix('\''))
+            .and_then(|rest| rest.split_once("' and '"))
+        {
+            Some((first, second)) => builtin(
+                "TypeError",
+                format!("'>' not supported between instances of '{second}' and '{first}'"),
+            ),
+            None => e,
+        }
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -689,6 +710,33 @@ mod tests {
         assert_eq!(
             py_contains_str(&v("true"), "k").unwrap_err().message(),
             "argument of type 'bool' is not a container or iterable"
+        );
+    }
+
+    #[test]
+    fn py_in_takes_the_needle_first() {
+        use serde_json::json;
+        let d = json!({"k": "v"});
+        assert!(py_in(&json!("k"), &d).unwrap());
+        assert!(!py_in(&json!("v"), &d).unwrap());
+        assert_eq!(
+            py_in(&d, &json!("k")).unwrap_err().frame_text(),
+            "TypeError: 'in <string>' requires string as left operand, not dict"
+        );
+        assert!(py_in(&json!("ab"), &json!("xaby")).unwrap());
+        assert!(!py_in(&json!("xaby"), &json!("ab")).unwrap());
+        assert!(py_in(&json!(1), &json!([true])).unwrap());
+        assert_eq!(
+            py_in(&json!([true]), &json!(1)).unwrap_err().frame_text(),
+            "TypeError: argument of type 'int' is not a container or iterable"
+        );
+        assert_eq!(
+            py_in(&json!(1), &json!("abc")).unwrap_err().frame_text(),
+            "TypeError: 'in <string>' requires string as left operand, not int"
+        );
+        assert_eq!(
+            py_in(&json!([1]), &json!({})).unwrap_err().frame_text(),
+            "TypeError: cannot use 'list' as a dict key (unhashable type: 'list')"
         );
     }
 }

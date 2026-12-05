@@ -1,0 +1,19 @@
+{
+  "id": "gp-parse-gp-dup-keys",
+  "kind": "function",
+  "description": "_parse_gp: dup-keys",
+  "function": {
+    "python": "parity_wrappers.gp_parse_gp",
+    "rust_op": "gate_policy._parse_gp",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"gate_policy_floor\": 1, \"gate_policy_floor\": 2}"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

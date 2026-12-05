@@ -1,0 +1,27 @@
+{
+  "id": "gp-key-string-nested",
+  "kind": "function",
+  "description": "key_string: nested",
+  "function": {
+    "python": "parity_wrappers.gp_key_string",
+    "rust_op": "gate_policy.key_string",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      7,
+      "checks_failed",
+      "h",
+      [
+        "b",
+        "a"
+      ]
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

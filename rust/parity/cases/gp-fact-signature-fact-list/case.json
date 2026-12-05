@@ -1,0 +1,21 @@
+{
+  "id": "gp-fact-signature-fact-list",
+  "kind": "function",
+  "description": "_fact_signature: fact-list",
+  "function": {
+    "python": "workflow_gate_policy._fact_signature",
+    "rust_op": "gate_policy._fact_signature",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      1
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

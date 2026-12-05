@@ -1,0 +1,47 @@
+{
+  "id": "gp-floor-resolved-policy-only",
+  "kind": "function",
+  "description": "_floor_resolved: policy-only",
+  "function": {
+    "python": "workflow_gate_policy._floor_resolved",
+    "rust_op": "gate_policy._floor_resolved",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "policy": {
+        "plan_approval": {
+          "human": true,
+          "require": [
+            "distinct_reviewer_models"
+          ]
+        },
+        "technical_approval": {
+          "human": true,
+          "require": [
+            "distinct_reviewer_models"
+          ]
+        },
+        "acceptance": {
+          "human": true,
+          "require_ci": true,
+          "required_flows": [],
+          "requires_pr_approved": false
+        },
+        "pr_review": {
+          "enabled": true,
+          "reopen_on": [
+            "changes_requested",
+            "checks_failed"
+          ]
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

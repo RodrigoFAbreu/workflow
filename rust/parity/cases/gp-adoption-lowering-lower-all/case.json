@@ -1,0 +1,62 @@
+{
+  "id": "gp-adoption-lowering-lower-all",
+  "kind": "function",
+  "description": "adoption_lowering: lower-all",
+  "function": {
+    "python": "workflow_gate_policy.adoption_lowering",
+    "rust_op": "gate_policy.adoption_lowering",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    null,
+    {
+      "policy": {
+        "plan_approval": {
+          "human": true,
+          "require": [
+            "distinct_reviewer_models"
+          ]
+        },
+        "technical_approval": {
+          "human": true,
+          "require": [
+            "distinct_reviewer_models"
+          ]
+        },
+        "acceptance": {
+          "human": true,
+          "require_ci": true,
+          "required_flows": [],
+          "requires_pr_approved": false
+        },
+        "pr_review": {
+          "enabled": true,
+          "reopen_on": [
+            "changes_requested",
+            "checks_failed"
+          ]
+        }
+      }
+    },
+    {
+      "gates": {
+        "plan_approval": {
+          "require": []
+        },
+        "technical_approval": {
+          "require": []
+        }
+      },
+      "pr_review": {
+        "enabled": false,
+        "reopen_on": []
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

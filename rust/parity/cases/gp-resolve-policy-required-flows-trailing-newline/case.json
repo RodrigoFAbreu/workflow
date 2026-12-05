@@ -1,0 +1,27 @@
+{
+  "id": "gp-resolve-policy-required-flows-trailing-newline",
+  "kind": "function",
+  "description": "resolve_policy: required-flows-trailing-newline",
+  "function": {
+    "python": "workflow_gate_policy.resolve_policy",
+    "rust_op": "gate_policy.resolve_policy",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "gates": {
+        "acceptance": {
+          "required_flows": [
+            "a\n"
+          ]
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

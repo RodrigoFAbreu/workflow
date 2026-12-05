@@ -207,6 +207,16 @@ fn write_compact_as(
     depth: usize,
     ascii: bool,
 ) -> Result<(), JsonError> {
+    write_compact_with(out, value, depth, ascii, true)
+}
+
+fn write_compact_with(
+    out: &mut String,
+    value: &Value,
+    depth: usize,
+    ascii: bool,
+    sort: bool,
+) -> Result<(), JsonError> {
     match value {
         Value::Array(_) | Value::Object(_) if depth >= MAX_NESTING => {
             Err(JsonError::NestingTooDeep)?
@@ -217,14 +227,16 @@ fn write_compact_as(
                 if i > 0 {
                     out.push(',');
                 }
-                write_compact_as(out, v, depth + 1, ascii)?;
+                write_compact_with(out, v, depth + 1, ascii, sort)?;
             }
             out.push(']');
         }
         Value::Object(o) => {
             // `sort_keys=True`: code-point order, which is UTF-8 byte order.
             let mut entries: Vec<_> = o.iter().collect();
-            entries.sort_by(|a, b| a.0.cmp(b.0));
+            if sort {
+                entries.sort_by(|a, b| a.0.cmp(b.0));
+            }
             out.push('{');
             for (i, (k, v)) in entries.into_iter().enumerate() {
                 if i > 0 {
@@ -232,7 +244,7 @@ fn write_compact_as(
                 }
                 write_string_as(out, k, ascii);
                 out.push(':');
-                write_compact_as(out, v, depth + 1, ascii)?;
+                write_compact_with(out, v, depth + 1, ascii, sort)?;
             }
             out.push('}');
         }
@@ -247,6 +259,14 @@ fn write_compact_as(
 pub fn compact_sorted_bytes(value: &Value) -> Result<Vec<u8>, JsonError> {
     let mut out = String::new();
     write_compact(&mut out, value, 0)?;
+    Ok(out.into_bytes())
+}
+
+/// `json.dumps(value, separators=(",", ":"), ensure_ascii=False)` as UTF-8 bytes: keys in
+/// insertion order (`workflow_gate_policy.key_string`).
+pub fn compact_bytes(value: &Value) -> Result<Vec<u8>, JsonError> {
+    let mut out = String::new();
+    write_compact_with(&mut out, value, 0, false, false)?;
     Ok(out.into_bytes())
 }
 

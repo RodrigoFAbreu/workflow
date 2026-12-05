@@ -2322,7 +2322,8 @@ def ps_validate_state(state, registry=None, repo_root=None):
 # `approval_review_content_id`) and the gate policy (`gate_policy.effective_policy`,
 # `gate_policy.gate_mode`, the Controller lane's module) are canned from a `seam` object:
 # `plan_id`, `impl_id`, `effective`, `mode` are each the value the call answers or
-# `{"raise": [class, message]}`. An in-place writer answers the work item it changed.
+# `{"raise": [class, message]}`; without `mode` the real `gate_mode` answers (ported in slice
+# GP-1). An in-place writer answers the work item it changed.
 import contextlib  # noqa: E402
 
 
@@ -2353,7 +2354,8 @@ def _ps3_seam(seam):
         lambda repo_root, work_item_id, **kw: (_seam_call(seam, "plan_id"), {}))
     workflow_state.approval_review_content_id = lambda *a, **kw: _seam_call(seam, "impl_id")
     workflow_state.gate_policy.effective_policy = lambda *a, **kw: _seam_call(seam, "effective")
-    workflow_state.gate_policy.gate_mode = lambda *a, **kw: _seam_call(seam, "mode")
+    if (seam or {}).get("mode") is not None:  # else the real `gate_mode` answers (slice GP-1)
+        workflow_state.gate_policy.gate_mode = lambda *a, **kw: _seam_call(seam, "mode")
     try:
         yield
     finally:
@@ -2487,3 +2489,27 @@ def ps4_assert_ingest_reviewer_model_admissible(repo_root, state, work_item_id, 
     with _ps3_seam(seam):
         return workflow_state.assert_ingest_reviewer_model_admissible(
             Path(repo_root), state, work_item_id, stage=stage, verdict=verdict, verdict_text=verdict_text)
+
+
+# --- workflow_gate_policy (port slice GP-1) ---------------------------------------------------
+# Most functions take decoded JSON and are called directly; these wrappers carry what JSON
+# cannot: a `bytes` argument as a Latin-1 string, the `*parts` of `key_string`, and the
+# evidence `_next_seq` changes in place (answered with the new value).
+import workflow_gate_policy as gate_policy  # noqa: E402
+
+
+def gp_parse_gp(raw):
+    return list(gate_policy._parse_gp(raw.encode("latin-1")))
+
+
+def gp_parse_policy_bytes(raw):
+    return gate_policy._parse_policy_bytes(raw.encode("latin-1"))
+
+
+def gp_key_string(parts):
+    return gate_policy.key_string(*parts)
+
+
+def gp_next_seq(evidence):
+    seq = gate_policy._next_seq(evidence)
+    return [evidence, seq]

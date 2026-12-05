@@ -7,7 +7,6 @@
 
 use serde_json::Value;
 
-use super::validate_gate::{CAUSES, REOPENABLE_PHASES, SOURCE_WORKFLOW_GH};
 use super::validate_leaf::{
     get, in_frozenset, in_tuple, is_dict_with_keys, is_plain_int, repr_list, repr_sorted,
 };
@@ -15,6 +14,7 @@ use crate::constants as c;
 use crate::errors::WorkflowError;
 use crate::fingerprint_constants::OPTIONAL_FINDING_TEXT_LIMIT;
 use crate::fingerprint_manifest::is_hex_lower;
+use crate::gate_policy_constants::{CAUSES, REOPENABLE_PHASES, SOURCE_WORKFLOW_GH};
 use crate::pyfmt::ops::{py_iter, PySet};
 use crate::pyfmt::{py_repr_str, py_strip, py_truthy, py_type_name};
 

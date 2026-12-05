@@ -1,0 +1,27 @@
+{
+  "id": "gp-adopted-resolved-policy-custom",
+  "kind": "function",
+  "description": "_adopted_resolved: policy-custom",
+  "function": {
+    "python": "workflow_gate_policy._adopted_resolved",
+    "rust_op": "gate_policy._adopted_resolved",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "policy": {
+        "gates": {
+          "plan_approval": {
+            "require": []
+          }
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

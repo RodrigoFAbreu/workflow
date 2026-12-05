@@ -1,0 +1,19 @@
+{
+  "id": "gp-parse-policy-bytes-dup-keys",
+  "kind": "function",
+  "description": "_parse_policy_bytes: dup-keys",
+  "function": {
+    "python": "parity_wrappers.gp_parse_policy_bytes",
+    "rust_op": "gate_policy._parse_policy_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"human_approval\": 1, \"human_approval\": true}"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

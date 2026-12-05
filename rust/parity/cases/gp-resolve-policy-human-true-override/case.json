@@ -1,0 +1,26 @@
+{
+  "id": "gp-resolve-policy-human-true-override",
+  "kind": "function",
+  "description": "resolve_policy: human-true-override",
+  "function": {
+    "python": "workflow_gate_policy.resolve_policy",
+    "rust_op": "gate_policy.resolve_policy",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "human_approval": true,
+      "gates": {
+        "plan_approval": {
+          "human": false
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

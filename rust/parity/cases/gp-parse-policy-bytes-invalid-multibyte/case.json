@@ -1,0 +1,19 @@
+{
+  "id": "gp-parse-policy-bytes-invalid-multibyte",
+  "kind": "function",
+  "description": "_parse_policy_bytes: invalid-multibyte",
+  "function": {
+    "python": "parity_wrappers.gp_parse_policy_bytes",
+    "rust_op": "gate_policy._parse_policy_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"Ã©\": 1}"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,21 @@
+{
+  "id": "gp-adopted-resolved-policy-null",
+  "kind": "function",
+  "description": "_adopted_resolved: policy-null",
+  "function": {
+    "python": "workflow_gate_policy._adopted_resolved",
+    "rust_op": "gate_policy._adopted_resolved",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "policy": null
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,19 @@
+{
+  "id": "gp-parse-policy-bytes-utf16-bom",
+  "kind": "function",
+  "description": "_parse_policy_bytes: utf16-bom",
+  "function": {
+    "python": "parity_wrappers.gp_parse_policy_bytes",
+    "rust_op": "gate_policy._parse_policy_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "ÿþ{\u0000}\u0000"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,20 @@
+{
+  "id": "gp-cause-key-fact-null",
+  "kind": "function",
+  "description": "cause_key: fact-null",
+  "function": {
+    "python": "workflow_gate_policy.cause_key",
+    "rust_op": "gate_policy.cause_key",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "content_changed",
+    null
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

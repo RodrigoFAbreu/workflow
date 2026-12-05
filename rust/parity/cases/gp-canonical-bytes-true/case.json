@@ -1,0 +1,19 @@
+{
+  "id": "gp-canonical-bytes-true",
+  "kind": "function",
+  "description": "canonical_bytes: true",
+  "function": {
+    "python": "workflow_gate_policy.canonical_bytes",
+    "rust_op": "gate_policy.canonical_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    true
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

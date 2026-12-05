@@ -1,0 +1,29 @@
+{
+  "id": "gp-with-evidence-ok",
+  "kind": "function",
+  "description": "_with_evidence: ok",
+  "function": {
+    "python": "workflow_gate_policy._with_evidence",
+    "rust_op": "gate_policy._with_evidence",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "wi-1": {
+          "phase": "X"
+        }
+      }
+    },
+    "wi-1",
+    {
+      "pr": null
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

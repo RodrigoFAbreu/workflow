@@ -1,0 +1,19 @@
+{
+  "id": "gp-reviewer-family-unicode-16-a7ce-sigma",
+  "kind": "function",
+  "description": "reviewer_family: final sigma before U+A7CE (Unicode 16 tables) (Manager review of #303)",
+  "function": {
+    "python": "workflow_gate_policy.reviewer_family",
+    "rust_op": "gate_policy.reviewer_family",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "AΣ꟎"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

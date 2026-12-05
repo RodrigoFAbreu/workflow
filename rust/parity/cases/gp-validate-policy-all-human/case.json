@@ -1,0 +1,22 @@
+{
+  "id": "gp-validate-policy-all-human",
+  "kind": "function",
+  "description": "validate_policy: all-human",
+  "function": {
+    "python": "workflow_gate_policy.validate_policy",
+    "rust_op": "gate_policy.validate_policy",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "human_approval": true
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

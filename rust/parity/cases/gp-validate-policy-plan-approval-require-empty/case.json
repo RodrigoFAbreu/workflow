@@ -1,0 +1,25 @@
+{
+  "id": "gp-validate-policy-plan-approval-require-empty",
+  "kind": "function",
+  "description": "validate_policy: plan_approval-require-empty",
+  "function": {
+    "python": "workflow_gate_policy.validate_policy",
+    "rust_op": "gate_policy.validate_policy",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "gates": {
+        "plan_approval": {
+          "require": []
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

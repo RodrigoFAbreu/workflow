@@ -1,0 +1,21 @@
+{
+  "id": "gp-req-met-zero",
+  "kind": "function",
+  "description": "_req: met-zero",
+  "function": {
+    "python": "workflow_gate_policy._req",
+    "rust_op": "gate_policy._req",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "x",
+    0,
+    "d"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

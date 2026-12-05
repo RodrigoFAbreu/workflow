@@ -1,0 +1,31 @@
+{
+  "id": "gp-adoption-lowering-adoption-invalid",
+  "kind": "function",
+  "description": "adoption_lowering: adoption-invalid",
+  "function": {
+    "python": "workflow_gate_policy.adoption_lowering",
+    "rust_op": "gate_policy.adoption_lowering",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "policy": {
+        "zz": 1
+      }
+    },
+    null,
+    {
+      "gates": {
+        "acceptance": {
+          "require_ci": false
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

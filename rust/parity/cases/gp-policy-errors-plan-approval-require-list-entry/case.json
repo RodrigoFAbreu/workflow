@@ -1,0 +1,29 @@
+{
+  "id": "gp-policy-errors-plan-approval-require-list-entry",
+  "kind": "function",
+  "description": "policy_errors: plan_approval-require-list-entry",
+  "function": {
+    "python": "workflow_gate_policy.policy_errors",
+    "rust_op": "gate_policy.policy_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "gates": {
+        "plan_approval": {
+          "require": [
+            [
+              "a"
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,22 @@
+{
+  "id": "gp-work-item-id-dict",
+  "kind": "function",
+  "description": "_work_item: id-dict",
+  "function": {
+    "python": "workflow_gate_policy._work_item",
+    "rust_op": "gate_policy._work_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {}
+    },
+    {}
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

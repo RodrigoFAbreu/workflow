@@ -1,0 +1,23 @@
+{
+  "id": "gp-adoption-lowering-tighten-only",
+  "kind": "function",
+  "description": "adoption_lowering: tighten-only",
+  "function": {
+    "python": "workflow_gate_policy.adoption_lowering",
+    "rust_op": "gate_policy.adoption_lowering",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    null,
+    null,
+    {
+      "human_approval": true
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

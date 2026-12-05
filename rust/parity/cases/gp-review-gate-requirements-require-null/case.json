@@ -1,0 +1,39 @@
+{
+  "id": "gp-review-gate-requirements-require-null",
+  "kind": "function",
+  "description": "_review_gate_requirements: require-null",
+  "function": {
+    "python": "workflow_gate_policy._review_gate_requirements",
+    "rust_op": "gate_policy._review_gate_requirements",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "status": {
+        "reachable": true,
+        "cause": null
+      },
+      "fields": {
+        "status": "APPROVE",
+        "reviewed_bundle_id": "B1"
+      },
+      "bundle_id": "B1",
+      "local": {
+        "verdict_sha256": "v",
+        "reviewer_model": "anthropic/x"
+      },
+      "manual": {
+        "verdict_sha256": "w",
+        "reviewer_model": "openai/y"
+      },
+      "review_content_id": "R"
+    },
+    null
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

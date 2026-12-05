@@ -1,0 +1,19 @@
+{
+  "id": "gp-parse-gp-escaped-marker",
+  "kind": "function",
+  "description": "_parse_gp: a key spelled with a JSON escape has no literal gate_policy_ marker (Manager review of #303)",
+  "function": {
+    "python": "parity_wrappers.gp_parse_gp",
+    "rust_op": "gate_policy._parse_gp",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"gate_policy\\u005fadoption\": {\"a\": 1}}"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

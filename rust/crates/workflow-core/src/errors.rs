@@ -339,6 +339,40 @@ impl WorkflowError {
     }
 }
 
+impl WorkflowError {
+    /// `workflow_gate_policy.InvalidGatePolicyError(errors)`: `errors` copied, the message their
+    /// `"; "` join.
+    pub fn invalid_gate_policy(errors: Vec<String>) -> Self {
+        Self::build(
+            "InvalidGatePolicyError",
+            errors.join("; "),
+            vec![("errors", Attr::StrList(errors))],
+        )
+    }
+
+    /// `workflow_gate_policy.GatePolicyFieldsChangedError(failures)`: each failure is
+    /// `(field, commit, reason)`; the message joins `"{field} at {commit}: {reason}"` with
+    /// `"; "`, and `failures` keeps the dicts.
+    pub fn gate_policy_fields_changed(failures: &[(String, String, String)]) -> Self {
+        let message = failures
+            .iter()
+            .map(|(field, commit, reason)| format!("{field} at {commit}: {reason}"))
+            .collect::<Vec<_>>()
+            .join("; ");
+        let dicts = failures
+            .iter()
+            .map(|(field, commit, reason)| {
+                serde_json::json!({"field": field, "commit": commit, "reason": reason})
+            })
+            .collect();
+        Self::build(
+            "GatePolicyFieldsChangedError",
+            message,
+            vec![("failures", Attr::Json(Value::Array(dicts)))],
+        )
+    }
+}
+
 impl fmt::Display for WorkflowError {
     /// `str(exc)`: the message alone.
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
