@@ -1,0 +1,41 @@
+{
+  "id": "git5e-bootstrap-derivable-entries-unreadable-state-raises",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5e_bootstrap_derivable_entries",
+    "rust_op": "git.bootstrap_derivable_entries",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "@probe",
+    "@here"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{bad",
+          ".workflow-manager/installation.json": "{\n  \"workflow_version\": \"2.29.18\"\n}\n",
+          "a.txt": "a"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

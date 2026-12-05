@@ -17,7 +17,8 @@ CASES = Path(__file__).resolve().parent / "cases"
 # machine. /tmp/ is deliberately NOT denied: recorded outputs legitimately hold
 # raw /tmp/parity-... paths, which the tmp-paths normalizer replaces in the
 # compare. /etc/... and the like are not machine-specific.
-DENY = [re.compile(p) for p in (rb"/home/", rb"/Users/", rb"/root/", rb"/opt/hostedtoolcache")]
+DENY = [re.compile(p) for p in (rb"/home/", rb"/Users/", rb"/root/", rb"/opt/hostedtoolcache", rb"/usr/lib/python3", rb"/usr/local/lib/python3")]
+STDLIB_DENY = (rb"/opt/hostedtoolcache", rb"/usr/lib/python3", rb"/usr/local/lib/python3")
 # (case id, regex on the matched text): inputs that deliberately hold such a path.
 ALLOW = []
 FIX = "run `python3 rust/parity/parity.py scrub-meta rust/parity/cases` to strip meta.json, and re-record other files from a /tmp checkout"
@@ -91,7 +92,7 @@ class NoLocalPathsTest(unittest.TestCase):
                 cid = cd.name if cd else ""
                 if any(cid == a and re.search(pat, data) for a, pat in allow):
                     continue
-                if rx.pattern == rb"/opt/hostedtoolcache" and cd and b"py-stdlib-path" in (cd / "case.json").read_bytes():
+                if rx.pattern in STDLIB_DENY and cd and b"py-stdlib-path" in (cd / "case.json").read_bytes():
                     continue  # D-016: the stdlib prefix is normalized for this case
                 hits.append("%s: %s" % (f, rx.pattern.decode()))
         return hits
@@ -100,6 +101,18 @@ class NoLocalPathsTest(unittest.TestCase):
         hits = self.scan(CASES)
         self.assertEqual(hits, [], "machine-specific absolute paths in committed cases (%s):\n%s"
                          % (FIX, "\n".join(hits[:20])))
+
+    def test_guard_flags_a_stdlib_path_unless_normalized(self):
+        with tempfile.TemporaryDirectory() as t:
+            c = Path(t) / "c1"
+            (c / "expected").mkdir(parents=True)
+            (c / "case.json").write_text("{}")
+            for prefix in ("/usr/lib/python3.14", "/usr/local/lib/python3.14", "/opt/hostedtoolcache/Python"):
+                (c / "expected" / "stdout").write_text("File \"%s/unittest/loader.py\"\n" % prefix)
+                self.assertEqual(len(self.scan(t)), 1, prefix)
+                (c / "case.json").write_text('{"normalize": [{"name": "py-stdlib-path"}]}')
+                self.assertEqual(self.scan(t), [], prefix)
+                (c / "case.json").write_text("{}")
 
     def test_guard_fails_on_planted_path(self):
         with tempfile.TemporaryDirectory() as t:

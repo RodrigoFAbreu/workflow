@@ -1,0 +1,25 @@
+{
+  "id": "git5e-resolve-ownership-not-a-repository",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5e_resolve_checkpoint_ownership",
+    "rust_op": "git.resolve_checkpoint_ownership",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "/nonexistent-dir-for-5e",
+    {
+      "phase": "X"
+    },
+    "w1",
+    null,
+    "2026-01-01T00:00:00Z"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

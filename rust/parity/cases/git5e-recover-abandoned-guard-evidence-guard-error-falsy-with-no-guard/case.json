@@ -1,0 +1,58 @@
+{
+  "id": "git5e-recover-abandoned-guard-evidence-guard-error-falsy-with-no-guard",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5e_recover_abandoned_destructive_guard",
+    "rust_op": "git.recover_abandoned_destructive_guard",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "cp1",
+    "2026-01-01T00:00:00Z",
+    "@literal:recovery",
+    "@evidence"
+  ],
+  "kwargs": {
+    "evidence_set": {
+      "guard": null,
+      "guard_error": 0
+    },
+    "setup": [
+      {
+        "write": "{claims}/{token:w1}.json",
+        "text": "{\"schema_version\": 3, \"work_item_id\": \"w1\", \"checkpoint_id\": \"cp1\", \"repo_root\": \"/r\", \"git_common_dir\": \"/r/.git\", \"worktree_root\": \"/elsewhere\", \"worktree_git_dir\": \"/elsewhere/.git\", \"claimed_at\": \"2026-01-01T00:00:00Z\", \"owner_token\": \"tok-other\"}"
+      },
+      {
+        "write": "{claims}/{token:w1}.lease",
+        "text": "{\"lease_id\": \"11111111111111111111111111111111\", \"holder_owner_token\": \"tok-other\", \"holder_worktree_git_dir\": \"/elsewhere/.git\", \"work_item_id\": \"w1\", \"checkpoint_id\": \"cp1\", \"step\": \"step-6.5-commit\", \"step_class\": \"destructive\", \"acquired_at\": \"2026-01-01T00:00:00Z\"}"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "uuid-hex",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {},\n      \"current_checkpoint_id\": null,\n      \"state_revision\": 1,\n      \"amendment_history\": [],\n      \"amendment_base_commit\": null\n    }\n  }\n}\n",
+          ".workflow-manager/installation.json": "{\n  \"workflow_version\": \"2.29.18\"\n}\n",
+          "a.txt": "a"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}
