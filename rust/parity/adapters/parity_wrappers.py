@@ -2494,12 +2494,7 @@ def ps4_assert_ingest_reviewer_model_admissible(repo_root, state, work_item_id, 
 
 
 # --- slice 3c-4b: the acceptance, finding, reopen and gate-policy adoption helpers -------------
-_GP_SEAM_NAMES = (
-    "validate_policy", "resolve_policy", "policy_digest", "validate_gate_policy_confirmation",
-    "adoption_record_errors", "adoption_lowering", "assert_gate_policy_fields_unchanged_or_tightened",
-    "effective_policy", "reopen_candidate", "gate_evidence_of", "is_retired_legacy_item",
-    "pr_key_actionable", "position_of", "evidential_causes", "cause_key",
-)
+_GP_SEAM_NAMES = ("assert_gate_policy_fields_unchanged_or_tightened", "effective_policy", "reopen_candidate", "position_of")
 
 
 def _ps6_exception(spec):
@@ -2534,51 +2529,21 @@ def _ps6_answer(seam, key, what=None, args=None):
     return copy.deepcopy(spec["ret"])
 
 
-class _Ps6Raiser:
-    """`dict(raiser)` raises `exc`: a constant that cannot be read (`ACCEPTANCE_TRUST` canned as an error)."""
-
-    def __init__(self, exc):
-        self.exc = exc
-
-    def keys(self):
-        raise self.exc
-
-
 @contextlib.contextmanager
 def _ps6_seam(seam):
+    """Patches the four `workflow_gate_policy` functions that are not native in the port yet
+    (GP-2: `assert_gate_policy_fields_unchanged_or_tightened`, `effective_policy`; GP-3:
+    `reopen_candidate`, `position_of`). The pure functions of GP-1 run for real on both sides."""
     gp = workflow_state.gate_policy
-    names = _GP_SEAM_NAMES + ("ACCEPTANCE_TRUST",)
-    saved = {n: getattr(gp, n) for n in names}
-    calls = {"digest": 0}
-
-    def digest(policy):
-        n = calls["digest"]
-        calls["digest"] += 1
-        key = "policy_digest_resolved" if n > 0 and "policy_digest_resolved" in (seam or {}) else "policy_digest"
-        return _ps6_answer(seam, key, "policy_digest", [policy])
-
-    def retired(work_item):
-        spec = (seam or {}).get("is_retired_legacy_item")
-        return False if spec is None else spec["ret"]
+    saved = {n: getattr(gp, n) for n in _GP_SEAM_NAMES}
 
     def rooted(name):
-        return lambda repo_root, *a, **kw: _ps6_answer(seam, name, args=list(a) + ([kw["identity_at_head"]] if "identity_at_head" in kw else []))
-
-    def plain(name):
-        return lambda *a, **kw: _ps6_answer(seam, name, args=list(a))
+        return lambda repo_root, *a, **kw: _ps6_answer(
+            seam, name, args=list(a) + ([kw["identity_at_head"]] if "identity_at_head" in kw else []))
 
     for n in _GP_SEAM_NAMES:
-        setattr(gp, n, rooted(n) if n in ("assert_gate_policy_fields_unchanged_or_tightened", "effective_policy", "reopen_candidate", "position_of") else plain(n))
-    gp.policy_digest = digest
-    gp.is_retired_legacy_item = retired
+        setattr(gp, n, rooted(n))
     try:
-        spec = (seam or {}).get("acceptance_trust")
-        if spec is None:
-            gp.ACCEPTANCE_TRUST = _Ps6Raiser(NotImplementedError("acceptance_trust is not canned by this case"))
-        elif "raise" in spec:
-            gp.ACCEPTANCE_TRUST = _Ps6Raiser(_ps6_exception(spec))
-        else:
-            gp.ACCEPTANCE_TRUST = spec["ret"]
         yield
     finally:
         for n, v in saved.items():
@@ -2600,20 +2565,18 @@ def ps6__finding_dispositions_cli(repo_root, work_item_id):
     return [code, buffer.getvalue()]
 
 
-def ps6_build_acceptance_satisfaction(evaluation, now, workflow_release, seam=None):
+def ps6_build_acceptance_satisfaction(evaluation, now, workflow_release):
     import workflow_protocol
     saved = workflow_protocol.WORKFLOW_RELEASE
     workflow_protocol.WORKFLOW_RELEASE = workflow_release
     try:
-        with _ps6_seam(seam):
-            return workflow_state.build_acceptance_satisfaction(evaluation, now=now)
+        return workflow_state.build_acceptance_satisfaction(evaluation, now=now)
     finally:
         workflow_protocol.WORKFLOW_RELEASE = saved
 
 
-def ps6_gate_policy_adoption_lowering(adoption_before, floor_before, policy, seam=None):
-    with _ps6_seam(seam):
-        return workflow_state.gate_policy_adoption_lowering(adoption_before, floor_before, policy)
+def ps6_gate_policy_adoption_lowering(adoption_before, floor_before, policy):
+    return workflow_state.gate_policy_adoption_lowering(adoption_before, floor_before, policy)
 
 
 def ps6_assert_gate_policy_fields_unchanged_or_tightened(repo_root, commit, seam=None):
@@ -2621,10 +2584,9 @@ def ps6_assert_gate_policy_fields_unchanged_or_tightened(repo_root, commit, seam
         return workflow_state.assert_gate_policy_fields_unchanged_or_tightened(Path(repo_root), commit)
 
 
-def ps6_record_gate_policy_adoption(state, policy, confirmation, now, lowered, seam=None):
-    with _ps6_seam(seam):
-        return workflow_state.record_gate_policy_adoption(
-            state, policy=policy, confirmation=confirmation, now=now, lowered=lowered)
+def ps6_record_gate_policy_adoption(state, policy, confirmation, now, lowered):
+    return workflow_state.record_gate_policy_adoption(
+        state, policy=policy, confirmation=confirmation, now=now, lowered=lowered)
 
 
 def ps6_reopen_work_item(state, work_item_id, cause, fact, now, repo_root, seam=None):
@@ -2648,8 +2610,8 @@ def _ps6_order(value):
     return value
 
 
-def ps6_key_order_of_record_gate_policy_adoption(state, policy, confirmation, now, lowered, seam=None):
-    return _ps6_order(ps6_record_gate_policy_adoption(state, policy, confirmation, now, lowered, seam))
+def ps6_key_order_of_record_gate_policy_adoption(state, policy, confirmation, now, lowered):
+    return _ps6_order(ps6_record_gate_policy_adoption(state, policy, confirmation, now, lowered))
 
 
 def ps6_key_order_of_reopen_work_item(state, work_item_id, cause, fact, now, repo_root, seam=None):

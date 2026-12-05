@@ -1,15 +1,15 @@
 //! The acceptance satisfaction record of slice 3c-4b: `build_acceptance_satisfaction` and
 //! `acceptance_satisfied_by_trailer`.
 //!
-//! `build_acceptance_satisfaction` reads `gate_policy.ACCEPTANCE_TRUST` (a [`GatePolicySeam`]
-//! method, D-015) and `workflow_protocol.WORKFLOW_RELEASE`, which changes with every Workflow
+//! `build_acceptance_satisfaction` reads `gate_policy.ACCEPTANCE_TRUST` (GP-1's
+//! `gate_policy_constants`) and `workflow_protocol.WORKFLOW_RELEASE`, which changes with every Workflow
 //! release and is the caller's argument here.
 
 use serde_json::{Map, Value};
 
-use super::gate_policy_seam::GatePolicySeam;
 use crate::constants as c;
 use crate::errors::WorkflowError;
+use crate::gate_policy_constants::ACCEPTANCE_TRUST;
 use crate::pyfmt::ops::{py_iter, py_key, py_subscript, Hashing, PyKey};
 use crate::pyfmt::{py_repr_value, py_type_name};
 
@@ -66,7 +66,6 @@ pub fn py_dict_of(x: &Value) -> Result<Map<String, Value>, WorkflowError> {
 /// `build_acceptance_satisfaction(evaluation, *, now)` (line 21678). `workflow_release` is
 /// `workflow_protocol.WORKFLOW_RELEASE`.
 pub fn build_acceptance_satisfaction(
-    seam: &dyn GatePolicySeam,
     evaluation: &Value,
     now: &Value,
     workflow_release: &str,
@@ -101,7 +100,7 @@ pub fn build_acceptance_satisfaction(
     );
     out.insert(
         "trust".into(),
-        Value::Object(py_dict_of(&seam.acceptance_trust()?)?),
+        Value::Object(py_dict_of(&ACCEPTANCE_TRUST.to_value())?),
     );
     out.insert("evaluated_at".into(), now.clone());
     out.insert(

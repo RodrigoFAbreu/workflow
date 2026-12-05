@@ -15,17 +15,17 @@ use super::raise;
 use super::validate_leaf::{get, in_frozenset};
 use crate::constants as c;
 use crate::errors::WorkflowError;
+use crate::gate_policy;
 use crate::pyfmt::ops::{py_get, py_items, py_iter, py_subscript};
 use crate::pyfmt::py_truthy;
 
 /// `gate_policy_adoption_lowering(adoption_before, floor_before, policy)` (line 20846).
 pub fn gate_policy_adoption_lowering(
-    seam: &dyn GatePolicySeam,
     adoption_before: &Value,
     floor_before: &Value,
     policy: &Value,
 ) -> Result<Vec<String>, WorkflowError> {
-    seam.adoption_lowering(adoption_before, floor_before, policy)
+    gate_policy::adoption_lowering(adoption_before, floor_before, policy)
 }
 
 /// `assert_gate_policy_fields_unchanged_or_tightened(repo_root, commit)` (line 20820).
@@ -40,14 +40,13 @@ pub fn assert_gate_policy_fields_unchanged_or_tightened(
 /// `record_gate_policy_adoption(state, *, policy, confirmation, now, lowered)` (line 20854):
 /// the new state, `state` untouched.
 pub fn record_gate_policy_adoption(
-    seam: &dyn GatePolicySeam,
     state: &Value,
     policy: &Value,
     confirmation: &Value,
     now: &Value,
     lowered: &Value,
 ) -> Result<Value, WorkflowError> {
-    if let Err(e) = seam.validate_policy(policy) {
+    if let Err(e) = gate_policy::validate_policy(policy) {
         if e.is_a("InvalidGatePolicyError") {
             return Err(raise(
                 "InvalidGatePolicyAdoptionError",
@@ -56,8 +55,8 @@ pub fn record_gate_policy_adoption(
         }
         return Err(e);
     }
-    let digest = Value::String(seam.policy_digest(policy)?);
-    seam.validate_gate_policy_confirmation(confirmation, &digest)?;
+    let digest = Value::String(gate_policy::policy_digest(policy)?);
+    gate_policy::validate_gate_policy_confirmation(confirmation, &digest)?;
     let previous = py_get(state, c::GATE_POLICY_ADOPTION_KEY)?;
     let mut history: Vec<Value> = Vec::new();
     if let Some(previous @ Value::Object(_)) = previous {
@@ -76,16 +75,16 @@ pub fn record_gate_policy_adoption(
     record.insert("history".into(), Value::Array(history));
     record.insert("lowered".into(), Value::Array(py_iter(lowered)?));
     let record = Value::Object(record);
-    let problems = seam.adoption_record_errors(&record)?;
+    let problems = gate_policy::adoption_record_errors(&record)?;
     if !problems.is_empty() {
         return Err(raise("InvalidGatePolicyAdoptionError", problems.join("; ")));
     }
-    let resolved = seam.resolve_policy(policy)?;
+    let resolved = gate_policy::resolve_policy(policy)?;
     let mut floor = Map::new();
     floor.insert("policy".into(), resolved.clone());
     floor.insert(
         "digest".into(),
-        Value::String(seam.policy_digest(&resolved)?),
+        Value::String(gate_policy::policy_digest(&resolved)?),
     );
     floor.insert("recorded_at".into(), now.clone());
     floor.insert("observed".into(), Value::Array(vec![digest]));

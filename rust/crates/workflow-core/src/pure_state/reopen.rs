@@ -10,13 +10,13 @@ use std::path::Path;
 use serde_json::{Map, Value};
 
 use super::completion::incomplete_children;
-use super::gate_policy_seam::{
-    GatePolicySeam, GATE_EVIDENCE_KEY, REOPENABLE_PHASES, SOURCE_WORKFLOW_GH,
-};
+use super::gate_policy_seam::GatePolicySeam;
 use super::review_stages::py_plus_one;
 use super::validate_leaf::{get, in_frozenset};
 use crate::constants as c;
 use crate::errors::{Attr, WorkflowError};
+use crate::gate_policy_constants::{GATE_EVIDENCE_KEY, REOPENABLE_PHASES, SOURCE_WORKFLOW_GH};
+use crate::gate_policy_evidence as evidence_of;
 use crate::pyfmt::ops::{py_get, py_in, py_iter, py_key, py_subscript, Hashing, PyKey};
 use crate::pyfmt::{py_eq, py_repr_value, py_str_value, py_truthy};
 
@@ -73,7 +73,7 @@ pub fn reopen_work_item(
             ),
         ));
     }
-    if seam.is_retired_legacy_item(work_item) {
+    if evidence_of::is_retired_legacy_item(work_item) {
         return Err(refuse(
             "reopen_retired_legacy_item",
             format!(
@@ -117,7 +117,7 @@ pub fn reopen_work_item(
             "pr_review is disabled in the policy in effect",
         ));
     }
-    if !seam.pr_key_actionable(&policy, fact, cause)? {
+    if !evidence_of::pr_key_actionable(&policy, fact, cause)? {
         return Err(refuse(
             "cause_not_actionable",
             format!(
@@ -133,7 +133,7 @@ pub fn reopen_work_item(
         py_subscript(fact, "head")?,
         get(fact, "identity_at_head")?,
     )?;
-    let causes = seam.evidential_causes(&position, fact)?;
+    let causes = evidence_of::evidential_causes(&position, fact)?;
     if !causes
         .iter()
         .any(|c| py_eq(cause, &Value::from(c.as_str())))
@@ -147,11 +147,11 @@ pub fn reopen_work_item(
             ),
         ));
     }
-    let key = match seam.cause_key(cause, fact)? {
+    let key = match evidence_of::cause_key(cause, fact)? {
         Some(k) => Value::String(k),
         None => Value::Null,
     };
-    let mut evidence = seam.gate_evidence_of(work_item)?;
+    let mut evidence = evidence_of::gate_evidence_of(work_item)?;
     let key_text = py_str_value(&key);
     if py_in(
         &key,
@@ -302,7 +302,7 @@ pub fn reopen_for_stored_fact(
     if candidate.is_null() {
         return Ok((state.clone(), Value::Object(outcome)));
     }
-    let fact = py_subscript(&seam.gate_evidence_of(&work_item)?, "pr")?.clone();
+    let fact = py_subscript(&evidence_of::gate_evidence_of(&work_item)?, "pr")?.clone();
     let cause = py_subscript(&candidate, "cause")?;
     match reopen_work_item(seam, state, work_item_id, cause, &fact, now, repo_root) {
         Ok(new_state) => {

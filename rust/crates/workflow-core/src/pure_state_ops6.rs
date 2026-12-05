@@ -12,7 +12,6 @@
 //! not canned. The Python side of an `EvidenceRefusedError` takes its `code` from the text before
 //! the first `: `.
 
-use std::cell::Cell;
 use std::path::Path;
 
 use serde_json::{Map, Value};
@@ -32,7 +31,6 @@ fn string_list(list: Vec<String>) -> Value {
 /// The canned answers of `workflow_gate_policy` for one case.
 pub(crate) struct CannedSeam {
     map: Map<String, Value>,
-    digest_calls: Cell<u32>,
 }
 
 impl CannedSeam {
@@ -56,10 +54,7 @@ impl CannedSeam {
                 ));
             }
         }
-        Ok(CannedSeam {
-            map,
-            digest_calls: Cell::new(0),
-        })
+        Ok(CannedSeam { map })
     }
 
     fn answer_of(&self, key: &str, what: &str) -> Result<Value, WorkflowError> {
@@ -86,10 +81,6 @@ impl CannedSeam {
             });
         }
         Ok(spec["ret"].clone())
-    }
-
-    fn answer(&self, name: &str) -> Result<Value, WorkflowError> {
-        self.answer_of(name, name)
     }
 
     /// `answer` for a call whose arguments the case pins: `expect` lists the arguments (without
@@ -133,72 +124,9 @@ impl CannedSeam {
         }
         self.answer_of(key, name)
     }
-
-    fn list_args(&self, name: &str, args: &[&Value]) -> Result<Vec<String>, WorkflowError> {
-        match self.answer_args(name, args)? {
-            Value::Array(items) => Ok(items
-                .iter()
-                .map(|v| v.as_str().unwrap_or_default().to_string())
-                .collect()),
-            _ => Err(WorkflowError::builtin(
-                "NotImplementedError",
-                format!("{name} must be canned as a list"),
-            )),
-        }
-    }
 }
 
 impl GatePolicySeam for CannedSeam {
-    fn validate_policy(&self, policy: &Value) -> Result<(), WorkflowError> {
-        self.answer_args("validate_policy", &[policy]).map(|_| ())
-    }
-    fn resolve_policy(&self, policy: &Value) -> Result<Value, WorkflowError> {
-        self.answer_args("resolve_policy", &[policy])
-    }
-    fn policy_digest(&self, policy: &Value) -> Result<String, WorkflowError> {
-        let n = self.digest_calls.get();
-        self.digest_calls.set(n + 1);
-        let key = if n > 0 && self.map.contains_key("policy_digest_resolved") {
-            "policy_digest_resolved"
-        } else {
-            "policy_digest"
-        };
-        if !self.map.contains_key(key) {
-            return Err(WorkflowError::builtin(
-                "NotImplementedError",
-                "policy_digest is not canned by this case",
-            ));
-        }
-        match self.answer_args_of(key, "policy_digest", &[policy])? {
-            Value::String(s) => Ok(s),
-            _ => Err(WorkflowError::builtin(
-                "NotImplementedError",
-                "policy_digest must be canned as a string",
-            )),
-        }
-    }
-    fn validate_gate_policy_confirmation(
-        &self,
-        text: &Value,
-        digest: &Value,
-    ) -> Result<(), WorkflowError> {
-        self.answer_args("validate_gate_policy_confirmation", &[text, digest])
-            .map(|_| ())
-    }
-    fn adoption_record_errors(&self, record: &Value) -> Result<Vec<String>, WorkflowError> {
-        self.list_args("adoption_record_errors", &[record])
-    }
-    fn adoption_lowering(
-        &self,
-        adoption_before: &Value,
-        floor_before: &Value,
-        policy: &Value,
-    ) -> Result<Vec<String>, WorkflowError> {
-        self.list_args(
-            "adoption_lowering",
-            &[adoption_before, floor_before, policy],
-        )
-    }
     fn assert_gate_policy_fields_unchanged_or_tightened(
         &self,
         _repo_root: &Path,
@@ -222,20 +150,6 @@ impl GatePolicySeam for CannedSeam {
     ) -> Result<Value, WorkflowError> {
         self.answer_args("reopen_candidate", &[state, work_item_id, policy])
     }
-    fn gate_evidence_of(&self, work_item: &Value) -> Result<Value, WorkflowError> {
-        self.answer_args("gate_evidence_of", &[work_item])
-    }
-    fn is_retired_legacy_item(&self, _work_item: &Value) -> bool {
-        matches!(self.answer("is_retired_legacy_item"), Ok(Value::Bool(true)))
-    }
-    fn pr_key_actionable(
-        &self,
-        policy: &Value,
-        fact: &Value,
-        cause: &Value,
-    ) -> Result<bool, WorkflowError> {
-        Ok(self.answer_args("pr_key_actionable", &[policy, fact, cause])? == Value::Bool(true))
-    }
     fn position_of(
         &self,
         _repo_root: &Path,
@@ -248,22 +162,6 @@ impl GatePolicySeam for CannedSeam {
             "position_of",
             &[work_item_id, work_item, head, identity_at_head],
         )
-    }
-    fn evidential_causes(
-        &self,
-        position: &Value,
-        fact: &Value,
-    ) -> Result<Vec<String>, WorkflowError> {
-        self.list_args("evidential_causes", &[position, fact])
-    }
-    fn cause_key(&self, cause: &Value, fact: &Value) -> Result<Option<String>, WorkflowError> {
-        Ok(self
-            .answer_args("cause_key", &[cause, fact])?
-            .as_str()
-            .map(str::to_string))
-    }
-    fn acceptance_trust(&self) -> Result<Value, WorkflowError> {
-        self.answer("acceptance_trust")
     }
 }
 
@@ -361,7 +259,6 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
         }
         "build_acceptance_satisfaction" => outcome(
             acceptance::build_acceptance_satisfaction(
-                &seam(None)?,
                 c.value(a0, "evaluation")?,
                 c.value(None, "now")?,
                 c.string(None, "workflow_release")?,
@@ -374,7 +271,6 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
         ),
         "gate_policy_adoption_lowering" => outcome(
             adoption::gate_policy_adoption_lowering(
-                &seam(None)?,
                 c.value(a0, "adoption_before")?,
                 c.value(a1, "floor_before")?,
                 c.value(a2, "policy")?,
@@ -390,7 +286,6 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
         }
         "record_gate_policy_adoption" => outcome(
             adoption::record_gate_policy_adoption(
-                &seam(None)?,
                 c.value(a0, "state")?,
                 c.value(None, "policy")?,
                 c.value(None, "confirmation")?,
@@ -401,7 +296,6 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
         ),
         "key_order_of_record_gate_policy_adoption" => outcome(
             adoption::record_gate_policy_adoption(
-                &seam(None)?,
                 c.value(a0, "state")?,
                 c.value(None, "policy")?,
                 c.value(None, "confirmation")?,
