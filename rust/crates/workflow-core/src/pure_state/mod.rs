@@ -60,6 +60,8 @@
 //! Wrong JSON types reproduce CPython's own exception (`crate::pyfmt::ops`), because these
 //! functions take state, registry and config values an agent can hand-edit (D-011).
 
+pub mod acceptance;
+pub mod adoption;
 pub mod amendment;
 pub mod anchors;
 pub mod approval;
@@ -72,7 +74,9 @@ pub mod confirmation;
 pub mod defaults;
 pub mod dispositions;
 pub mod file_digests;
+pub mod findings;
 pub mod gate_policy_seam;
+pub mod gate_reach;
 pub mod literals;
 pub mod manual_verdict;
 pub mod paths;
@@ -80,6 +84,7 @@ pub mod plan_approval;
 pub mod reconcile;
 pub mod reconciliation;
 pub mod registry;
+pub mod reopen;
 pub mod review_audit;
 pub mod review_bundles;
 pub mod review_counts;
