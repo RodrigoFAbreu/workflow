@@ -329,14 +329,28 @@ impl OrderedSet {
     pub fn difference_single(&self, excluded: &Value) -> Vec<Value> {
         let key = super::ops::py_key(excluded, super::ops::Hashing::SetElement).ok();
         if self.has_str {
-            return self
-                .document
-                .iter()
-                .filter(|(k, _)| key.as_ref() != Some(k))
-                .map(|(_, v)| v.clone())
-                .collect();
+            return self.survivors(|k| key.as_ref() != Some(k));
         }
         difference_of(&self.table, 1, |k| key.as_ref() == Some(k))
+    }
+
+    /// The members of a str-holding set that `keep` keeps, in iteration order. While a str
+    /// survives its real slot follows the hash seed: document order (DIV-HASH-SEED-ORDER). When
+    /// none survives, CPython's difference is a table of the survivors alone, whose slot order
+    /// is seed-independent (the str only shifted collisions in the source): the survivors are
+    /// inserted in document order into a fresh table and listed in its slot order.
+    fn survivors(&self, keep: impl Fn(&PyKey) -> bool) -> Vec<Value> {
+        let kept: Vec<&(PyKey, Value)> = self.document.iter().filter(|(k, _)| keep(k)).collect();
+        if kept.iter().any(|(_, v)| v.is_string()) {
+            return kept.into_iter().map(|(_, v)| v.clone()).collect();
+        }
+        let mut table = Table::new();
+        for (k, v) in &kept {
+            if let Some(hash) = py_hash(v) {
+                table.add(hash, k.clone(), v.clone());
+            }
+        }
+        table.entries().into_iter().map(|(_, _, v)| v).collect()
     }
 
     /// `value in self` (a hashable value; an unhashable one is never a member).
@@ -376,12 +390,7 @@ impl OrderedSet {
             }
         }
         if self.has_str {
-            return self
-                .document
-                .iter()
-                .filter(|(k, _)| !keys.contains(k))
-                .map(|(_, v)| v.clone())
-                .collect();
+            return self.survivors(|k| !keys.contains(k));
         }
         difference_of(&self.table, distinct.len(), |k| keys.contains(k))
     }
@@ -389,12 +398,7 @@ impl OrderedSet {
     /// `self - other` as the elements in iteration order.
     pub fn difference(&self, other: &OrderedSet) -> Vec<Value> {
         if self.has_str {
-            return self
-                .document
-                .iter()
-                .filter(|(k, _)| !other.document.iter().any(|(d, _)| d == k))
-                .map(|(_, v)| v.clone())
-                .collect();
+            return self.survivors(|k| !other.document.iter().any(|(d, _)| d == k));
         }
         difference_of(&self.table, other.len(), |k| {
             other.document.iter().any(|(d, _)| d == k)
@@ -470,6 +474,32 @@ mod tests {
         let set = OrderedSet::new(SetSource::Iterable(&a));
         assert_eq!(set.difference_single(&json!(2)), items(&json!([1, 3])));
         assert_eq!(set.difference_single(&json!("w")), items(&json!([1, 2, 3])));
+    }
+
+    #[test]
+    fn a_difference_with_no_str_left_is_listed_in_slot_order() {
+        // CPython 3.14.10, seeds 0..7: list(frozenset(['a', None, 2, True]) - {'a'}) == [None, True, 2]
+        let a = items(&serde_json::json!(["a", null, 2, true]));
+        let set = OrderedSet::new(SetSource::Iterable(&a));
+        assert_eq!(
+            set.difference_values(&items(&serde_json::json!(["a"]))),
+            items(&serde_json::json!([null, true, 2]))
+        );
+        assert_eq!(
+            set.difference_single(&serde_json::json!("a")),
+            items(&serde_json::json!([null, true, 2]))
+        );
+        let b = items(&serde_json::json!(["a"]));
+        let other = OrderedSet::new(SetSource::Iterable(&b));
+        assert_eq!(
+            set.difference(&other),
+            items(&serde_json::json!([null, true, 2]))
+        );
+        // a str that survives keeps the document order
+        assert_eq!(
+            set.difference_values(&items(&serde_json::json!([2]))),
+            items(&serde_json::json!(["a", null, true]))
+        );
     }
 
     #[test]

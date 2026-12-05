@@ -65,7 +65,7 @@ fn lines(text: &str) -> impl Iterator<Item = &str> {
     text.split('\n')
 }
 
-fn is_hex_lower(s: &str, n: usize) -> bool {
+pub(crate) fn is_hex_lower(s: &str, n: usize) -> bool {
     s.len() == n
         && s.bytes()
             .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))

@@ -604,9 +604,11 @@ pub fn dispatch(
 /// (the first call of every function that takes one) answers.
 fn id_arg(a: &Args<'_>, i: usize) -> Result<Result<String, WorkflowError>, BadRequest> {
     let v = a.raw(i, "work_item_id")?;
-    Ok(match v {
-        Value::String(s) => Ok(s.clone()),
-        other => crate::fingerprint::validate_work_item_id(other)
-            .map(|()| unreachable!("a non-string id is refused")),
-    })
+    match v {
+        Value::String(s) => Ok(Ok(s.clone())),
+        other => match crate::fingerprint::validate_work_item_id(other) {
+            Err(e) => Ok(Err(e)),
+            Ok(()) => bad(format!("{}: work_item_id must be a string", a.op)),
+        },
+    }
 }

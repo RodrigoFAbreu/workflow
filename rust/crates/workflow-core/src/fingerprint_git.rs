@@ -28,7 +28,9 @@ use crate::fingerprint_io::{
     ensure_feedback_dir, resolve_bundle_dir, resolve_feedback_dir,
     resolve_functional_review_consumed_marker_path,
 };
-use crate::fingerprint_manifest::{plan_title_revision, read_manifest_generation_metadata};
+use crate::fingerprint_manifest::{
+    is_hex_lower, plan_title_revision, read_manifest_generation_metadata,
+};
 use crate::git::{run_text, GitEnv, GitRunner};
 use crate::git_fingerprint::{
     hash_object, path_exists_at_source, read_bytes_at_source, resolve_base_value, snapshot_commit,
@@ -868,12 +870,6 @@ pub fn current_worktree_root_and_head(
     Ok((py_strip(&root).to_owned(), py_strip(&head).to_owned()))
 }
 
-fn is_hex40(s: &str) -> bool {
-    s.len() == 40
-        && s.bytes()
-            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
-}
-
 /// `_assert_strict_metadata_field(manifest_path, content, field_name, any_line_re, wellformed_re)`
 /// (workflow_fingerprint.py:3863): exactly one line states the field, and some line states it in
 /// the field's grammar. `^<field>:.*$` counts the lines that start with `<field>:`;
@@ -931,7 +927,9 @@ pub fn assert_local_generation_matches(
         assert_strict_metadata_field(&manifest, &content, "worktree_root", |rest| {
             rest.starts_with('/') && rest.chars().count() >= 2
         })?;
-        assert_strict_metadata_field(&manifest, &content, "generation_head", is_hex40)?;
+        assert_strict_metadata_field(&manifest, &content, "generation_head", |s| {
+            is_hex_lower(s, 40)
+        })?;
     }
     let recorded = read_manifest_generation_metadata(&manifest)?;
     let (current_root, current_head) = current_worktree_root_and_head(git, repo_root)?;
