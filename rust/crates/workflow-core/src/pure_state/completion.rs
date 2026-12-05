@@ -428,6 +428,25 @@ mod tests {
     }
 
     #[test]
+    fn only_a_path_refusal_is_a_coverage_error() {
+        use crate::git::RunFailure;
+        let dir = crate::testdir::TestDir::new("3c4a-load");
+        std::fs::create_dir_all(dir.join("docs")).unwrap();
+        std::fs::write(dir.join("docs/registry.json"), "{}").unwrap();
+        let git = FakeGit::new();
+        git.push(Err(RunFailure::Spawn(crate::git::SpawnError {
+            errno: 2,
+            filename_repr: "'git'".to_owned(),
+        })));
+        let wi = json!({"work_item_id": "wi", "registry_path": "docs/registry.json"});
+        let e = load_authoritative_registry_or_none(&git, &dir, &wi, false).unwrap_err();
+        assert_ne!(e.class_name(), "RegistryCoverageError");
+        let wi = json!({"work_item_id": "wi", "registry_path": "docs/none.json"});
+        let e = load_authoritative_registry_or_none(&git, &dir, &wi, false).unwrap_err();
+        assert_eq!(e.class_name(), "RegistryCoverageError");
+    }
+
+    #[test]
     fn resume_refuses_in_python_order() {
         let git = FakeGit::new();
         let run = |state: Value, conf: &str| {

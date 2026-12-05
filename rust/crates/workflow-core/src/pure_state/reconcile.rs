@@ -239,6 +239,27 @@ mod tests {
     }
 
     #[test]
+    fn dropping_keeps_the_order_of_the_other_entries() {
+        let pre = json!({"checkpoints": [{"id": "CP9"}]});
+        let post = json!({"checkpoints": []});
+        let out = run(
+            pre,
+            post,
+            "",
+            "",
+            json!({"CP9": {"status": "X"}, "a": {}, "b": {}, "c": {}}),
+        )
+        .unwrap();
+        let keys: Vec<&str> = out["checkpoints"]
+            .as_object()
+            .unwrap()
+            .keys()
+            .map(String::as_str)
+            .collect();
+        assert_eq!(keys, ["a", "b", "c"]);
+    }
+
+    #[test]
     fn a_non_dict_map_fails_where_python_does() {
         let reg = json!({"checkpoints": [{"id": "CP1"}]});
         let t = "<!-- CP1 -->a<!-- /CP1 -->";

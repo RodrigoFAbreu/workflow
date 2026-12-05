@@ -366,6 +366,22 @@ mod tests {
     }
 
     #[test]
+    fn a_null_pin_is_no_pin() {
+        let git = FakeGit::new();
+        let wi = json!({"plan_approval": {"approved_review_content_id": "aa"}});
+        let e = verify_post_approval_manifest_match(
+            &git,
+            root(),
+            &wi,
+            &json!("plan"),
+            &Value::Null,
+            "abc",
+            Some(&Value::Null),
+        );
+        assert_eq!(msg(e), "KeyError: 'work_item_type'");
+    }
+
+    #[test]
     fn the_closure_asks_git_per_path_and_names_the_first_difference() {
         let git = FakeGit::new();
         let ls = |blob: &str| {

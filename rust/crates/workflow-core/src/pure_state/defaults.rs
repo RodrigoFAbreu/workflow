@@ -147,6 +147,49 @@ mod tests {
     }
 
     #[test]
+    fn the_new_item_keeps_the_state_files_key_order() {
+        let n = Value::Null;
+        let (id, ty, kind, ver) = (
+            json!("wi"),
+            json!("process"),
+            json!("process"),
+            json!("2.2"),
+        );
+        let item = default_work_item(&NewWorkItem {
+            work_item_id: &id,
+            work_item_type: &ty,
+            work_item_kind: &kind,
+            plan_path: &n,
+            registry_path: &n,
+            governing_workflow_version: &ver,
+            plan_revision: &json!(1),
+            last_transition: &json!("t"),
+            mapping_path: &n,
+            base_commit: &n,
+        })
+        .unwrap();
+        let keys: Vec<&str> = item
+            .as_object()
+            .unwrap()
+            .keys()
+            .map(String::as_str)
+            .collect();
+        assert_eq!(
+            &keys[..6],
+            [
+                "work_item_type",
+                "work_item_kind",
+                "work_item_id",
+                "parent_work_item_id",
+                "plan_path",
+                "registry_path"
+            ]
+        );
+        assert_eq!(keys.last(), Some(&"last_transition"));
+        assert_eq!(keys.len(), 27);
+    }
+
+    #[test]
     fn membership_follows_the_container_type() {
         let v = |x: Value, cfg: Value| msg(validate_governing_version(&x, &cfg));
         assert_eq!(
