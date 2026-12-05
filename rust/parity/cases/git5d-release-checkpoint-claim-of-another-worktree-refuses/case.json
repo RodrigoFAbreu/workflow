@@ -1,0 +1,41 @@
+{
+  "id": "git5d-release-checkpoint-claim-of-another-worktree-refuses",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_release_checkpoint",
+    "rust_op": "git.release_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "cp1",
+    "tok1"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{claims}/{token:w1}.json",
+        "text": "{\"schema_version\": 3, \"work_item_id\": \"w1\", \"checkpoint_id\": \"cp1\", \"repo_root\": \"/r\", \"git_common_dir\": \"/r/.git\", \"worktree_root\": \"/r\", \"worktree_git_dir\": \"/r/.git\", \"claimed_at\": \"2026-01-01T00:00:00Z\", \"owner_token\": \"tok1\"}"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "c0"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+#exception
+CheckpointNotInProgressLocallyError: 'w1' checkpoint 'cp1' is 'NEEDS_REVALIDATION' in this worktree, not IN_PROGRESS -- there is no start to release. If a completion is committed, step 1c releases the claim; if it is an uncommitted one (an owner died in 1f-commit after persisting it and before committing), resume step 1f in the owner's worktree

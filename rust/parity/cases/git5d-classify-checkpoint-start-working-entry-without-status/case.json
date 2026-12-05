@@ -1,0 +1,43 @@
+{
+  "id": "git5d-classify-checkpoint-start-working-entry-without-status",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_classify_checkpoint_start",
+    "rust_op": "git.classify_checkpoint_start",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "cp1"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{claims}/{token:w1}.json",
+        "text": "{\"schema_version\": 3, \"work_item_id\": \"w1\", \"checkpoint_id\": \"cp1\", \"repo_root\": \"{top}\", \"git_common_dir\": \"{common}\", \"worktree_root\": \"{top}\", \"worktree_git_dir\": \"{top}/.git\", \"claimed_at\": \"2026-01-01T00:00:00Z\", \"owner_token\": \"tok1\"}"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"w1\": {\n      \"checkpoints\": {}\n    }\n  }\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "unstaged": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"w1\": {\n      \"checkpoints\": {\n        \"cp1\": {\n          \"n\": 1\n        }\n      }\n    }\n  }\n}\n"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "git5d-other-revision-ambiguous-propagates",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_other_revision_found_suffix",
+    "rust_op": "git.other_revision_found_suffix",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "{{sha:c0}}",
+    "HEAD",
+    2
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "c0"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "c1.txt": "c1"
+        },
+        "message": "record\n\nWorkflow-Work-Item: w1\nWorkflow-Bundle-Generation-Record: w1/1\n"
+      },
+      {
+        "id": "c2",
+        "files": {
+          "c2.txt": "c2"
+        },
+        "message": "record\n\nWorkflow-Work-Item: w1\nWorkflow-Bundle-Generation-Record: w1/1\n"
+      }
+    ]
+  }
+}

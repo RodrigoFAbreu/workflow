@@ -1,0 +1,41 @@
+{
+  "id": "git5d-checklist-evidence-blob-with-slashes",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_discover_current_functional_checklist_evidence",
+    "rust_op": "git.discover_current_functional_checklist_evidence",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "{{sha:c0}}",
+    "HEAD",
+    2
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "c0"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "c1.txt": "c1"
+        },
+        "message": "evidence\n\nWorkflow-Work-Item: w1\nWorkflow-Functional-Checklist: w1/2/a/b/c\n"
+      }
+    ]
+  }
+}

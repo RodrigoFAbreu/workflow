@@ -1,0 +1,2 @@
+#exception
+CheckpointOwnershipStateMismatchError: 'w\'1"x\\é' checkpoint 'c\'p"\n' is IN_PROGRESS here but nothing claims it, so nothing fences it -- step 1c adopts it only when current_checkpoint_id names it; with that pointer absent or naming another checkpoint it is not adopted, and the entry is not releasable until state and claim agree; refusing to release

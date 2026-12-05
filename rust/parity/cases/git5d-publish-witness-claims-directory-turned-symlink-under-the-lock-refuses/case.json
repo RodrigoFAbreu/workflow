@@ -1,0 +1,67 @@
+{
+  "id": "git5d-publish-witness-claims-directory-turned-symlink-under-the-lock-refuses",
+  "kind": "function",
+  "description": "the lifecycle lock is held (primitive 9 noted) and the claims directory is a symlink: the assertion of _publish_amendment_witness itself refuses",
+  "function": {
+    "python": "parity_wrappers.g5d_publish_amendment_witness",
+    "rust_op": "git.publish_amendment_witness",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    {
+      "schema_version": 1,
+      "work_item_id": "w1",
+      "status": "OPEN",
+      "amendment_seq": 1,
+      "request_projection_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": {
+        "schema_version": 1,
+        "work_item_id": "w1",
+        "status": "NONE",
+        "amendment_seq": 0
+      }
+    }
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "mkdir": "elsewhere"
+      },
+      {
+        "symlink": "{claims}",
+        "to": "{top}/elsewhere"
+      },
+      {
+        "note_primitive": [
+          "9",
+          "{lifecycle:w1}"
+        ]
+      }
+    ],
+    "locked": false
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "c0"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

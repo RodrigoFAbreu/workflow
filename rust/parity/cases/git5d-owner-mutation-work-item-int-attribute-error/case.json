@@ -1,0 +1,37 @@
+{
+  "id": "git5d-owner-mutation-work-item-int-attribute-error",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_owner_mutation",
+    "rust_op": "git.owner_mutation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    5,
+    "tok1",
+    "cp1",
+    "1f-test",
+    "ordinary",
+    "2026-01-01T00:00:00Z",
+    null
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "c0"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

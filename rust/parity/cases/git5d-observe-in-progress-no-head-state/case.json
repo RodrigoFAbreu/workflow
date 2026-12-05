@@ -1,0 +1,40 @@
+{
+  "id": "git5d-observe-in-progress-no-head-state",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_observe_checkpoint_start_release",
+    "rust_op": "git.observe_checkpoint_start_release",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "cp1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "x"
+        },
+        "message": "c0\n"
+      }
+    ]
+  },
+  "kwargs": {
+    "setup": [
+      {
+        "write": "docs/ai-workflow/WORKFLOW_STATE.json",
+        "text": "{\"work_items\": {\"w1\": {\"checkpoints\": {\"cp1\": {\"status\": \"IN_PROGRESS\"}}}}}"
+      }
+    ]
+  }
+}

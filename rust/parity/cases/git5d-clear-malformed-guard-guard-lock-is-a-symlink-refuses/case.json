@@ -1,0 +1,49 @@
+{
+  "id": "git5d-clear-malformed-guard-guard-lock-is-a-symlink-refuses",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_clear_malformed_guard",
+    "rust_op": "git.clear_malformed_guard",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "clear malformed checkpoint guard w1 observation 2fd0d9a1723cd31f4171a7e5216a563e8957fb3a975acea5b03f818191d0d86c"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{claims}/{token:w1}.lease",
+        "text": "{torn"
+      },
+      {
+        "symlink": "{claims}/{token:w1}.guardlock",
+        "to": "/no/such"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "c0"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

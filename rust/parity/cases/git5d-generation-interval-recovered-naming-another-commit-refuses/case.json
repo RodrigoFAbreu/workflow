@@ -1,0 +1,130 @@
+{
+  "id": "git5d-generation-interval-recovered-naming-another-commit-refuses",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_classify_generation_record_interval",
+    "rust_op": "git.classify_generation_record_interval",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    2,
+    [
+      "{{sha:g1}}",
+      "{{sha:rbad}}"
+    ],
+    {
+      "protected_paths": [
+        "src/a.py"
+      ],
+      "protected_prefixes": [
+        "src/"
+      ],
+      "excluded_paths": [
+        "docs/ai-workflow/WORKFLOW_STATE.json",
+        "notes.md"
+      ],
+      "excluded_prefixes": [
+        "docs/"
+      ]
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"governing_workflow_version\": \"2.2\",\n      \"state_revision\": 1\n    }\n  }\n}\n",
+          "keep.txt": "k"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "e1",
+        "files": {
+          "docs/x.md": "x"
+        },
+        "message": "e1\n"
+      },
+      {
+        "id": "p1",
+        "files": {
+          "src/a.py": "x"
+        },
+        "message": "p1\n"
+      },
+      {
+        "id": "u1",
+        "files": {
+          "other.txt": "x"
+        },
+        "message": "u1\n"
+      },
+      {
+        "id": "g1",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"AWAITING_LOCAL_IMPLEMENTATION_REVIEW\",\n      \"governing_workflow_version\": \"2.2\",\n      \"state_revision\": 2\n    }\n  }\n}\n"
+        },
+        "message": "record\n\nWorkflow-Work-Item: w1\nWorkflow-Bundle-Generation-Record: w1/2\n"
+      },
+      {
+        "id": "r1",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"AWAITING_LOCAL_IMPLEMENTATION_REVIEW\",\n      \"governing_workflow_version\": \"2.2\",\n      \"state_revision\": 3\n    }\n  }\n}\n"
+        },
+        "message": "record\n\nWorkflow-Work-Item: w1\nWorkflow-Bundle-Generation-Record: w1/2\nWorkflow-Supersedes: f3e03e749d256199f85db61c4c07d11a55abe3dc\n"
+      },
+      {
+        "id": "x1",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"APPLYING_REVIEW_FEEDBACK\",\n      \"governing_workflow_version\": \"2.2\",\n      \"state_revision\": 4\n    }\n  }\n}\n"
+        },
+        "message": "x1\n"
+      },
+      {
+        "id": "g1b",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"AWAITING_LOCAL_IMPLEMENTATION_REVIEW\",\n      \"governing_workflow_version\": \"2.2\",\n      \"state_revision\": 5\n    }\n  }\n}\n"
+        },
+        "message": "record\n\nWorkflow-Work-Item: w1\nWorkflow-Bundle-Generation-Record: w1/2\n"
+      },
+      {
+        "id": "rbad",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"AWAITING_LOCAL_IMPLEMENTATION_REVIEW\",\n      \"governing_workflow_version\": \"2.2\",\n      \"state_revision\": 6\n    }\n  }\n}\n"
+        },
+        "message": "record\n\nWorkflow-Work-Item: w1\nWorkflow-Bundle-Generation-Record: w1/2\nWorkflow-Supersedes: deadbeef\n"
+      },
+      {
+        "id": "gextra",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"AWAITING_LOCAL_IMPLEMENTATION_REVIEW\",\n      \"governing_workflow_version\": \"2.2\",\n      \"state_revision\": 7\n    }\n  }\n}\n",
+          "extra.txt": "e"
+        },
+        "message": "record\n\nWorkflow-Work-Item: w1\nWorkflow-Bundle-Generation-Record: w1/2\n"
+      },
+      {
+        "id": "gother",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"AWAITING_LOCAL_IMPLEMENTATION_REVIEW\",\n      \"governing_workflow_version\": \"2.2\",\n      \"state_revision\": 8\n    }\n  }\n}\n"
+        },
+        "message": "record\n\nWorkflow-Work-Item: w1\nWorkflow-Bundle-Generation-Record: w1/3\n"
+      },
+      {
+        "id": "gextratrailer",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"AWAITING_LOCAL_IMPLEMENTATION_REVIEW\",\n      \"governing_workflow_version\": \"2.2\",\n      \"state_revision\": 9\n    }\n  }\n}\n"
+        },
+        "message": "record\n\nWorkflow-Work-Item: w1\nWorkflow-Bundle-Generation-Record: w1/2\nCo-Authored-By: x\n"
+      }
+    ]
+  }
+}
