@@ -219,3 +219,58 @@ fn the_implementation_manifest_reads_disk_once_per_protected_path_and_a_deletion
     assert_eq!(got, expected);
     assert_eq!(git.calls().len(), 4);
 }
+
+fn plan_class() -> fg::PlanClassification {
+    fg::PlanClassification {
+        protected: frozenset_of(&json!([])).unwrap(),
+        excluded_paths: PyDict::of(&json!({})).unwrap(),
+        excluded_prefixes: PyDict::of(&json!({})).unwrap(),
+    }
+}
+
+fn impl_class() -> fg::ImplementationClassification {
+    fg::ImplementationClassification {
+        protected_paths: PyDict::of(&json!({})).unwrap(),
+        protected_prefixes: PyDict::of(&json!({})).unwrap(),
+        excluded_paths: PyDict::of(&json!({})).unwrap(),
+        excluded_prefixes: PyDict::of(&json!({})).unwrap(),
+    }
+}
+
+#[test]
+fn the_ids_check_the_work_item_id_then_the_type_before_any_git_call() {
+    // workflow_fingerprint.py:1696-1697 and 2043-2044 (`validate_work_item_id`, then `_type`)
+    let root = scratch("validate");
+    let git = FakeGit::new();
+    let plan = |wtype: &str, wid: &str| {
+        fw::compute_review_content_id_plan_stage(
+            &git,
+            &root,
+            &json!("HEAD"),
+            wtype,
+            wid,
+            &json!(1),
+            &plan_class(),
+        )
+        .unwrap_err()
+    };
+    let imp = |wtype: &str, wid: &str| {
+        fw::compute_review_content_id_implementation_stage(
+            &git,
+            &root,
+            &json!("HEAD"),
+            wtype,
+            wid,
+            &impl_class(),
+        )
+        .unwrap_err()
+    };
+    for e in [plan("task", "Bad Id"), imp("task", "Bad Id")] {
+        assert_eq!(e.class_name(), "InvalidWorkItemIdError");
+    }
+    for e in [plan("task", "wi"), imp("task", "wi")] {
+        assert_eq!(e.class_name(), "InvalidWorkItemTypeError");
+        assert_eq!(e.message(), "task");
+    }
+    assert!(git.calls().is_empty());
+}
