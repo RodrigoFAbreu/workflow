@@ -15,13 +15,15 @@
 //! non-`str` member or key is legal and is only ever compared, sorted and listed): see
 //! [`PlanClassification`] and [`ImplementationClassification`], and `docs/FINGERPRINT_GIT.md`.
 
+use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use serde_json::{Map, Value};
 
 use crate::fingerprint::{
-    artifacts_path_for_work_item, canonical_json, classify_path, naming_work_item,
-    validate_work_item_id, validate_work_item_type,
+    artifacts_path_for_work_item, canonical_json, classify_path,
+    classify_path_implementation_stage, naming_work_item, validate_work_item_id,
+    validate_work_item_type,
 };
 use crate::fingerprint_constants as c;
 use crate::fingerprint_io::{
@@ -843,6 +845,164 @@ pub fn compute_review_content_id_plan_stage_at_commit_for_work_item(
             excluded_prefixes: metadata.excluded_prefixes,
         },
     )
+}
+
+// ---------------------------------------------------------------------------------------------
+// The implementation-stage review content
+// ---------------------------------------------------------------------------------------------
+
+/// The names of a NUL-separated git listing, as the set of `{p for p in out.split("\x00") if p}`.
+fn nul_set(out: &str) -> BTreeSet<String> {
+    out.split('\0')
+        .filter(|p| !p.is_empty())
+        .map(str::to_owned)
+        .collect()
+}
+
+/// `_untracked_paths(repo_root)` (workflow_fingerprint.py:772): `git ls-files --others
+/// --exclude-standard -z`; a set (its callers sort it, and `BTreeSet` order is `sorted()`'s).
+pub fn untracked_paths(git: &dyn GitRunner, repo_root: &Path) -> R<BTreeSet<String>> {
+    let out = run_text(
+        git,
+        &["git", "ls-files", "--others", "--exclude-standard", "-z"],
+        repo_root,
+        GitEnv::Inherit,
+    )?;
+    Ok(nul_set(&out))
+}
+
+/// `_changed_tracked_paths(repo_root, base_full)` (workflow_fingerprint.py:782): `git diff
+/// --name-only -z <base>` (the base against the working tree), as a set.
+pub fn changed_tracked_paths(
+    git: &dyn GitRunner,
+    repo_root: &Path,
+    base_full: &str,
+) -> R<BTreeSet<String>> {
+    let out = run_text(
+        git,
+        &["git", "diff", "--name-only", "-z", base_full],
+        repo_root,
+        GitEnv::Inherit,
+    )?;
+    Ok(nul_set(&out))
+}
+
+/// The paths of `changed` (already in `sorted()` order) that classify `protected` under the
+/// implementation-stage rules; the first path neither side names is `UnclassifiedPathError`.
+fn protected_among(
+    changed: impl IntoIterator<Item = String>,
+    class: &ImplementationClassification,
+) -> R<Vec<String>> {
+    let protected_paths = class.protected_paths.str_keys();
+    let protected_prefixes = class.protected_prefixes.str_keys();
+    let excluded_paths = class.excluded_paths.str_keys();
+    let excluded_prefixes = class.excluded_prefixes.str_keys();
+    let mut protected = Vec::new();
+    for path in changed {
+        let classification = classify_path_implementation_stage(
+            &path,
+            &protected_paths,
+            &protected_prefixes,
+            &excluded_paths,
+            &excluded_prefixes,
+        )?;
+        if classification == "protected" {
+            protected.push(path);
+        }
+    }
+    Ok(protected)
+}
+
+/// `_implementation_stage_protected_changed_paths(repo_root, base_full, protected_paths,
+/// protected_prefixes, excluded_paths, excluded_prefixes)` (workflow_fingerprint.py:1950): every
+/// path changed from `base` to the working tree or untracked must classify; the sorted subset that
+/// classifies `protected`. The tracked listing is read before the untracked one.
+pub fn implementation_stage_protected_changed_paths(
+    git: &dyn GitRunner,
+    repo_root: &Path,
+    base_full: &str,
+    class: &ImplementationClassification,
+) -> R<Vec<String>> {
+    let mut changed = changed_tracked_paths(git, repo_root, base_full)?;
+    changed.extend(untracked_paths(git, repo_root)?);
+    protected_among(changed, class)
+}
+
+/// `compute_review_content_manifest_implementation_stage_commit(repo_root, base_full, commit,
+/// protected_paths, protected_prefixes, excluded_paths, excluded_prefixes)`
+/// (workflow_fingerprint.py:1999): one `{path, exists, mode, blob}` entry per protected path changed
+/// from `base_full` to `commit`, in sorted order. Every changed path classifies first; an absent
+/// protected path is a tombstone entry (`exists: false`), never an error.
+pub fn compute_review_content_manifest_implementation_stage_commit(
+    git: &dyn GitRunner,
+    repo_root: &Path,
+    base_full: &str,
+    commit: &str,
+    class: &ImplementationClassification,
+) -> R<Vec<Value>> {
+    let changed = changed_tracked_paths_between(git, repo_root, base_full, commit)?;
+    let mut manifest = Vec::new();
+    for path in protected_among(changed, class)? {
+        let entry = snapshot_commit(git, repo_root, commit, &path)?;
+        let mut item = Map::new();
+        item.insert("path".into(), Value::String(path));
+        if let Value::Object(fields) = entry {
+            item.extend(fields);
+        }
+        manifest.push(Value::Object(item));
+    }
+    Ok(manifest)
+}
+
+/// `compute_review_content_id_implementation_stage_at_commit(repo_root, base, commit,
+/// work_item_type, work_item_id, protected_paths, protected_prefixes, excluded_paths,
+/// excluded_prefixes)` (workflow_fingerprint.py:2072): the digest and the projection of the
+/// implementation stage as it is at `commit`, scoped to `base..commit`. `base` and `commit` are
+/// any values git can be asked about (`f"{x}^{{commit}}"`; the messages show `repr(x)`). The
+/// projection's four lists are `sorted()` of the mappings' keys, taken after the manifest (a mix of
+/// key types is the `TypeError` of `<`, outside the work-item naming).
+pub fn compute_review_content_id_implementation_stage_at_commit(
+    git: &dyn GitRunner,
+    repo_root: &Path,
+    base: &Value,
+    commit: &Value,
+    work_item_type: &str,
+    work_item_id: &str,
+    class: &ImplementationClassification,
+) -> R<(String, Value)> {
+    valid_id(work_item_id)?;
+    validate_work_item_type(&Value::String(work_item_type.to_owned()))?;
+    let base_full = resolve_base_value(git, repo_root, base)?;
+    let commit_full = resolve_base_value(git, repo_root, commit)?;
+    let manifest = compute_review_content_manifest_implementation_stage_commit(
+        git,
+        repo_root,
+        &base_full,
+        &commit_full,
+        class,
+    )
+    .map_err(|e| match e {
+        Error::Workflow(w) => Error::Workflow(naming_work_item(w, work_item_id, None)),
+        other => other,
+    })?;
+    let mut projection = Map::new();
+    projection.insert("stage".into(), "implementation".into());
+    projection.insert("work_item_type".into(), work_item_type.into());
+    projection.insert("work_item_id".into(), work_item_id.into());
+    projection.insert("base_commit".into(), Value::String(base_full));
+    projection.insert("reviewed_implementation_head".into(), Value::Null);
+    projection.insert("review_content_manifest".into(), Value::Array(manifest));
+    for (name, mapping) in [
+        ("protected_paths", &class.protected_paths),
+        ("protected_prefixes", &class.protected_prefixes),
+        ("excluded_paths", &class.excluded_paths),
+        ("excluded_prefixes", &class.excluded_prefixes),
+    ] {
+        projection.insert(name.into(), Value::Array(py_sorted(&mapping.keys())?));
+    }
+    let projection = Value::Object(projection);
+    let bytes = canonical_json(&projection).map_err(|e| builtin("ValueError", e.to_string()))?;
+    Ok((sha256_hex(&bytes), projection))
 }
 
 // ---------------------------------------------------------------------------------------------
