@@ -484,17 +484,18 @@ pub fn py_int_plus_one(neg: bool, digits: &str) -> (bool, String) {
     }
 }
 
-/// `needle in container` for any decoded JSON values: a list compares with `==`, a dict hashes
-/// the needle as a dict key (an unhashable one is `TypeError`), a `str` needs a `str` needle
-/// (`TypeError: 'in <string>' requires string as left operand, not int`), and any other
-/// container is `TypeError: argument of type '...' is not a container or iterable`.
-pub fn py_contains(needle: &Value, container: &Value) -> Result<bool, WorkflowError> {
-    match container {
-        Value::Array(a) => Ok(a.iter().any(|v| py_eq(needle, v))),
-        Value::Object(o) => Ok(match py_key(needle, Hashing::DictKey)? {
-            PyKey::Str(s) => o.contains_key(&s),
-            _ => false,
-        }),
+/// Python's `needle in container` for any decoded `needle`, arguments in the operator's order: a dict
+/// holds keys (the needle is hashed first), a list elements (compared with `==`, nothing hashed), a
+/// `str` substrings (the needle must be a `str`); anything else is
+/// `TypeError: argument of type '...' is not a container or iterable` (CPython 3.14 text).
+pub fn py_in(needle: &Value, container: &Value) -> Result<bool, WorkflowError> {
+    let x = container;
+    match x {
+        Value::Object(o) => {
+            let key = py_key(needle, Hashing::DictKey)?;
+            Ok(matches!(key, PyKey::Str(s) if o.contains_key(&s)))
+        }
+        Value::Array(a) => Ok(a.iter().any(|v| py_eq(v, needle))),
         Value::String(s) => match needle {
             Value::String(n) => Ok(s.contains(n.as_str())),
             other => Err(builtin(
@@ -693,6 +694,33 @@ mod tests {
         assert_eq!(
             py_contains_str(&v("true"), "k").unwrap_err().message(),
             "argument of type 'bool' is not a container or iterable"
+        );
+    }
+
+    #[test]
+    fn py_in_takes_the_needle_first() {
+        use serde_json::json;
+        let d = json!({"k": "v"});
+        assert!(py_in(&json!("k"), &d).unwrap());
+        assert!(!py_in(&json!("v"), &d).unwrap());
+        assert_eq!(
+            py_in(&d, &json!("k")).unwrap_err().frame_text(),
+            "TypeError: 'in <string>' requires string as left operand, not dict"
+        );
+        assert!(py_in(&json!("ab"), &json!("xaby")).unwrap());
+        assert!(!py_in(&json!("xaby"), &json!("ab")).unwrap());
+        assert!(py_in(&json!(1), &json!([true])).unwrap());
+        assert_eq!(
+            py_in(&json!([true]), &json!(1)).unwrap_err().frame_text(),
+            "TypeError: argument of type 'int' is not a container or iterable"
+        );
+        assert_eq!(
+            py_in(&json!(1), &json!("abc")).unwrap_err().frame_text(),
+            "TypeError: 'in <string>' requires string as left operand, not int"
+        );
+        assert_eq!(
+            py_in(&json!([1]), &json!({})).unwrap_err().frame_text(),
+            "TypeError: cannot use 'list' as a dict key (unhashable type: 'list')"
         );
     }
 }

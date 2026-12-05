@@ -17,8 +17,7 @@ use crate::json::compact_bytes;
 use crate::pyfmt::conv::{py_getitem, PyInt};
 use crate::pyfmt::digest::sha256_hex;
 use crate::pyfmt::ops::{
-    py_contains, py_get, py_gt, py_items, py_iter, py_key, py_lt, py_sorted, py_subscript, Hashing,
-    PyKey,
+    py_get, py_gt, py_in, py_items, py_iter, py_key, py_lt, py_sorted, py_subscript, Hashing, PyKey,
 };
 use crate::pyfmt::setorder::frozenset_of;
 use crate::pyfmt::{
@@ -706,7 +705,7 @@ pub fn pr_key_actionable(policy: &Value, fact: &Value, cause: &Value) -> R<bool>
     if is_str(cause, "content_changed") {
         return Ok(true);
     }
-    if !py_contains(cause, py_subscript(section, "reopen_on")?)? {
+    if !py_in(cause, py_subscript(section, "reopen_on")?)? {
         return Ok(false);
     }
     Ok(match py_key(cause, Hashing::SetElement)? {

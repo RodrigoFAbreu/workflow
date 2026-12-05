@@ -264,7 +264,7 @@ The constants come from the new generator `rust/codegen/gen_workflow_gate_policy
 | `_fact_errors` (1408), `gate_evidence_errors` (1436) | `gate_policy_evidence::{fact_errors, gate_evidence_errors}` | `GatePolicyChecks` |
 | `key_string` (1468) | `gate_policy_evidence::key_string` | `json::compact_bytes`: insertion order, no `sort_keys` |
 | `_work_item` (1536), `_with_evidence` (1543), `_next_seq` (1549) | `gate_policy_evidence::{work_item, with_evidence, next_seq}` | `x[k] = v` and `x += 1` with CPython's texts |
-| `cause_key` (1664), `evidential_causes` (1679), `pr_key_actionable` (1697), `_fact_signature` (1742), `pr_query_trigger` (1747) | `gate_policy_evidence::*` | `a > b` through `py_gt` (`'>' not supported ...`) |
+| `cause_key` (1664), `evidential_causes` (1679), `pr_key_actionable` (1697), `_fact_signature` (1742), `pr_query_trigger` (1747) | `gate_policy_evidence::*` | `a > b` through `py_gt` (`'>' not supported ...`), `x in y` through `pyfmt::ops::py_in` (needle first, shared with #304) |
 
 The exception constructors `WorkflowError::{invalid_gate_policy, gate_policy_fields_changed}` reproduce the two classes with their own `__init__` (`errors`, `failures`); the second is raised by GP-2's `assert_gate_policy_fields_unchanged_or_tightened` and is unit-tested only.
 
