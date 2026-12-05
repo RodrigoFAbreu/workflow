@@ -1,0 +1,21 @@
+{
+  "id": "ps-parse-checkpoint-anchor-spans-nonstrict-orphan-close-drops-id",
+  "kind": "function",
+  "description": "nonstrict-orphan-close-drops-id",
+  "function": {
+    "python": "workflow_state.parse_checkpoint_anchor_spans",
+    "rust_op": "pure_state.parse_checkpoint_anchor_spans",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "<!-- /CP2 --><!-- CP2 -->x<!-- /CP2 -->"
+  ],
+  "kwargs": {
+    "strict": false
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

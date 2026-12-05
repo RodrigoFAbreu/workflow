@@ -1,0 +1,19 @@
+{
+  "id": "ps-checkpoint-id-supports-anchor-superscript-digit-not-decimal",
+  "kind": "function",
+  "description": "superscript-digit-not-decimal",
+  "function": {
+    "python": "workflow_state.checkpoint_id_supports_anchor",
+    "rust_op": "pure_state.checkpoint_id_supports_anchor",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "CP²"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

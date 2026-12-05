@@ -1,0 +1,19 @@
+{
+  "id": "ps-parse-checkpoint-anchor-spans-tab-newline-in-tag",
+  "kind": "function",
+  "description": "tab-newline-in-tag",
+  "function": {
+    "python": "workflow_state.parse_checkpoint_anchor_spans",
+    "rust_op": "pure_state.parse_checkpoint_anchor_spans",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "<!--\n\tCP1\r\n-->a<!--\t/CP1\n\t-->"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

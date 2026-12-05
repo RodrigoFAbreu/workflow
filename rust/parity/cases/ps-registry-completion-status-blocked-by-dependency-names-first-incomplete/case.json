@@ -1,0 +1,40 @@
+{
+  "id": "ps-registry-completion-status-blocked-by-dependency-names-first-incomplete",
+  "kind": "function",
+  "description": "blocked-by-dependency-names-first-incomplete",
+  "function": {
+    "python": "workflow_state.registry_completion_status",
+    "rust_op": "pure_state.registry_completion_status",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": {
+        "CP2": {
+          "status": "COMPLETE"
+        }
+      }
+    },
+    {
+      "work_item_id": "wi-1",
+      "plan_revision": 2,
+      "checkpoints": [
+        {
+          "id": "CP2",
+          "depends_on": [
+            "CPX"
+          ]
+        },
+        {
+          "id": "CP3"
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

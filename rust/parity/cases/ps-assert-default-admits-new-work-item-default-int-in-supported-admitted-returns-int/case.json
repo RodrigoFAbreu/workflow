@@ -1,0 +1,24 @@
+{
+  "id": "ps-assert-default-admits-new-work-item-default-int-in-supported-admitted-returns-int",
+  "kind": "function",
+  "description": "default-int-in-supported-admitted-returns-int",
+  "function": {
+    "python": "workflow_state.assert_default_admits_new_work_item",
+    "rust_op": "pure_state.assert_default_admits_new_work_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "default_workflow_version": 5,
+      "supported_versions": [
+        5
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

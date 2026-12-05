@@ -1,0 +1,19 @@
+{
+  "id": "ps-sha256-canonical-slash-not-escaped",
+  "kind": "function",
+  "description": "slash-not-escaped",
+  "function": {
+    "python": "workflow_state._sha256_canonical",
+    "rust_op": "pure_state._sha256_canonical",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "a/b"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

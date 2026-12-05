@@ -1,0 +1,21 @@
+{
+  "id": "ps-parse-checkpoint-anchor-spans-nonstrict-orphan-close-keeps-other",
+  "kind": "function",
+  "description": "nonstrict-orphan-close-keeps-other",
+  "function": {
+    "python": "workflow_state.parse_checkpoint_anchor_spans",
+    "rust_op": "pure_state.parse_checkpoint_anchor_spans",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "<!-- /CP2 --><!-- CP1 -->x<!-- /CP1 -->"
+  ],
+  "kwargs": {
+    "strict": false
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

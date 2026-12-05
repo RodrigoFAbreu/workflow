@@ -1,0 +1,27 @@
+{
+  "id": "ps-incomplete-children-child-phase-absent-counts-incomplete",
+  "kind": "function",
+  "description": "child-phase-absent-counts-incomplete",
+  "function": {
+    "python": "workflow_state.incomplete_children",
+    "rust_op": "pure_state.incomplete_children",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "work_items": {
+        "a": {
+          "parent_work_item_id": "parent"
+        }
+      }
+    },
+    "parent"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

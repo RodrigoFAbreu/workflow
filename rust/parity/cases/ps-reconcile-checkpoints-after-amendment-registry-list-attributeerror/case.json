@@ -1,0 +1,27 @@
+{
+  "id": "ps-reconcile-checkpoints-after-amendment-registry-list-attributeerror",
+  "kind": "function",
+  "description": "registry-list-attributeerror",
+  "function": {
+    "python": "workflow_state.reconcile_checkpoints_after_amendment",
+    "rust_op": "pure_state.reconcile_checkpoints_after_amendment",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [],
+    {
+      "work_item_id": "wi-1",
+      "plan_revision": 2,
+      "checkpoints": []
+    },
+    "",
+    "",
+    {}
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

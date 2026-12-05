@@ -1,0 +1,21 @@
+{
+  "id": "ps-parse-checkpoint-anchor-spans-strict-nested-open-explicit",
+  "kind": "function",
+  "description": "strict-nested-open-explicit",
+  "function": {
+    "python": "workflow_state.parse_checkpoint_anchor_spans",
+    "rust_op": "pure_state.parse_checkpoint_anchor_spans",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "<!-- CP1 -->a<!-- CP1 -->b<!-- /CP1 -->"
+  ],
+  "kwargs": {
+    "strict": true
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

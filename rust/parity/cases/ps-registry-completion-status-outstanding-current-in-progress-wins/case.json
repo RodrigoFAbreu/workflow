@@ -1,0 +1,44 @@
+{
+  "id": "ps-registry-completion-status-outstanding-current-in-progress-wins",
+  "kind": "function",
+  "description": "outstanding-current-in-progress-wins",
+  "function": {
+    "python": "workflow_state.registry_completion_status",
+    "rust_op": "pure_state.registry_completion_status",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "current_checkpoint_id": "CP2",
+      "checkpoints": {
+        "CP1": {
+          "status": "COMPLETE"
+        },
+        "CP2": {
+          "status": "IN_PROGRESS"
+        }
+      }
+    },
+    {
+      "work_item_id": "wi-1",
+      "plan_revision": 2,
+      "checkpoints": [
+        {
+          "id": "CP1"
+        },
+        {
+          "id": "CP2",
+          "depends_on": [
+            "CP1"
+          ]
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

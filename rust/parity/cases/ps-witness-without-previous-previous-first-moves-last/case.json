@@ -1,0 +1,23 @@
+{
+  "id": "ps-witness-without-previous-previous-first-moves-last",
+  "kind": "function",
+  "description": "previous-first-moves-last",
+  "function": {
+    "python": "workflow_state._witness_without_previous",
+    "rust_op": "pure_state._witness_without_previous",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "previous": 1,
+      "a": 2,
+      "b": 3
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,37 @@
+{
+  "id": "ps-incomplete-children-two-children-one-complete",
+  "kind": "function",
+  "description": "two-children-one-complete",
+  "function": {
+    "python": "workflow_state.incomplete_children",
+    "rust_op": "pure_state.incomplete_children",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "work_items": {
+        "parent": {},
+        "a": {
+          "parent_work_item_id": "parent",
+          "phase": "IMPLEMENTING"
+        },
+        "b": {
+          "parent_work_item_id": "parent",
+          "phase": "MILESTONE_COMPLETE"
+        },
+        "c": {
+          "parent_work_item_id": "parent",
+          "phase": "PLANNING"
+        }
+      }
+    },
+    "parent"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

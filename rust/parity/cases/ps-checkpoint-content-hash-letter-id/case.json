@@ -1,0 +1,20 @@
+{
+  "id": "ps-checkpoint-content-hash-letter-id",
+  "kind": "function",
+  "description": "letter-id",
+  "function": {
+    "python": "workflow_state.checkpoint_content_hash",
+    "rust_op": "pure_state.checkpoint_content_hash",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "<!-- CP4B -->z<!-- /CP4B -->",
+    "CP4B"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

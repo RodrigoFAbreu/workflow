@@ -1,0 +1,28 @@
+{
+  "id": "ps-validate-post-anchor-coverage-shape-empty-id-empty",
+  "kind": "function",
+  "description": "shape-empty-id-empty",
+  "function": {
+    "python": "workflow_state.validate_post_anchor_coverage",
+    "rust_op": "pure_state.validate_post_anchor_coverage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "<!-- CP1 -->a<!-- /CP1 --><!-- CP2 -->b<!-- /CP2 --><!-- CP4B -->c<!-- /CP4B -->",
+    {
+      "work_item_id": "wi-1",
+      "plan_revision": 2,
+      "checkpoints": [
+        {
+          "id": ""
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

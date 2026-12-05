@@ -1,0 +1,22 @@
+{
+  "id": "ps-incomplete-children-work-items-string-attributeerror",
+  "kind": "function",
+  "description": "work-items-string-attributeerror",
+  "function": {
+    "python": "workflow_state.incomplete_children",
+    "rust_op": "pure_state.incomplete_children",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": "x"
+    },
+    "parent"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

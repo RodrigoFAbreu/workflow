@@ -1,0 +1,25 @@
+{
+  "id": "ps-incomplete-children-child-int-attributeerror",
+  "kind": "function",
+  "description": "child-int-attributeerror",
+  "function": {
+    "python": "workflow_state.incomplete_children",
+    "rust_op": "pure_state.incomplete_children",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "work_items": {
+        "a": 0
+      }
+    },
+    "parent"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

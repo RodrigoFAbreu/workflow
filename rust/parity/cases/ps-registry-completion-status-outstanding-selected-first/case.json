@@ -1,0 +1,36 @@
+{
+  "id": "ps-registry-completion-status-outstanding-selected-first",
+  "kind": "function",
+  "description": "outstanding-selected-first",
+  "function": {
+    "python": "workflow_state.registry_completion_status",
+    "rust_op": "pure_state.registry_completion_status",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": {}
+    },
+    {
+      "work_item_id": "wi-1",
+      "plan_revision": 2,
+      "checkpoints": [
+        {
+          "id": "CP1"
+        },
+        {
+          "id": "CP2",
+          "depends_on": [
+            "CP1"
+          ]
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

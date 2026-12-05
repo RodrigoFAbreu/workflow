@@ -1,0 +1,85 @@
+{
+  "id": "ps-resume-implementation-state-item-unknown",
+  "kind": "function",
+  "description": "item-unknown",
+  "function": {
+    "python": "parity_wrappers.ps4_resume_implementation_state",
+    "rust_op": "pure_state.resume_implementation_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "active_work_item_id": null,
+      "work_items": {
+        "wi": {
+          "work_item_id": "wi",
+          "work_item_type": "process",
+          "governing_workflow_version": "2.2",
+          "phase": "AWAITING_FUNCTIONAL_REVIEW",
+          "registry_path": "docs/registry.json",
+          "plan_approval": {
+            "status": "CURRENT",
+            "basis": "EXTERNAL_APPROVE",
+            "review_content_manifest": [
+              {
+                "path": "docs/plan.md",
+                "exists": true,
+                "mode": "100644",
+                "blob": "fd34ce0a71736f5d4283c393e4791568139e635f"
+              },
+              {
+                "path": "docs/registry.json",
+                "exists": true,
+                "mode": "100644",
+                "blob": "72c02bdff01c4c62bd9c85bd048e2d5c28bff2bc"
+              },
+              {
+                "path": "docs/mapping.json",
+                "exists": true,
+                "mode": "100644",
+                "blob": "991a06324806feb736251c8b30d22c84c987d5fe"
+              }
+            ]
+          },
+          "technical_approval": {
+            "status": "CURRENT",
+            "basis": "EXTERNAL_APPROVE"
+          },
+          "checkpoints": {
+            "CP1": {
+              "status": "COMPLETE"
+            }
+          },
+          "state_revision": 4,
+          "last_transition": "t0"
+        }
+      }
+    },
+    ".",
+    "other",
+    "2026-03-04T05:06:07Z",
+    "resumption of other"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n",
+          "docs/plan.md": "# Plan (Revision 3)\n\nbody\n",
+          "docs/registry.json": "{\n  \"work_item_id\": \"wi\",\n  \"plan_revision\": 3,\n  \"checkpoints\": [\n    {\n      \"id\": \"CP1\"\n    },\n    {\n      \"id\": \"CP2\",\n      \"depends_on\": [\n        \"CP1\"\n      ]\n    }\n  ]\n}\n",
+          "docs/mapping.json": "{\n  \"work_item_id\": \"wi\"\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "checkout": "main"
+  }
+}

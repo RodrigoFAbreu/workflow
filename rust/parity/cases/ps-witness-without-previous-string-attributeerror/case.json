@@ -1,0 +1,19 @@
+{
+  "id": "ps-witness-without-previous-string-attributeerror",
+  "kind": "function",
+  "description": "string-attributeerror",
+  "function": {
+    "python": "workflow_state._witness_without_previous",
+    "rust_op": "pure_state._witness_without_previous",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "previous"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

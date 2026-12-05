@@ -1,0 +1,20 @@
+{
+  "id": "ps-assert-post-registry-well-formed-registry-str-without-key",
+  "kind": "function",
+  "description": "registry-str-without-key",
+  "function": {
+    "python": "workflow_state._assert_post_registry_well_formed",
+    "rust_op": "pure_state._assert_post_registry_well_formed",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi-1",
+    "nothing"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,31 @@
+{
+  "id": "ps-assert-post-registry-well-formed-ok-with-ids",
+  "kind": "function",
+  "description": "ok-with-ids",
+  "function": {
+    "python": "workflow_state._assert_post_registry_well_formed",
+    "rust_op": "pure_state._assert_post_registry_well_formed",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi-1",
+    {
+      "work_item_id": "wi-1",
+      "plan_revision": 2,
+      "checkpoints": [
+        {
+          "id": "CP1"
+        },
+        {
+          "id": "CP2"
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

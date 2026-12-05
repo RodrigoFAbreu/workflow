@@ -1,0 +1,37 @@
+{
+  "id": "fg-wsnap-file-crlf-attr-eol-lf",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg_snapshot_worktree",
+    "rust_op": "git.snapshot_worktree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "c.txt"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n",
+          "a.txt": "a\n",
+          "sub/b.txt": "b\n",
+          ".gitattributes": "* text eol=lf\n",
+          "c.txt": "a\r\nb\r\n"
+        },
+        "message": "c0\n",
+        "tag": "v0"
+      }
+    ],
+    "checkout": "main"
+  }
+}

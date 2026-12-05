@@ -1,0 +1,22 @@
+{
+  "id": "ps-release-start-next-step-unclaimed-false-explicit",
+  "kind": "function",
+  "description": "unclaimed-false-explicit",
+  "function": {
+    "python": "workflow_state._release_start_next_step",
+    "rust_op": "pure_state._release_start_next_step",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi-1",
+    "CP2"
+  ],
+  "kwargs": {
+    "entry_may_be_unclaimed": false
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

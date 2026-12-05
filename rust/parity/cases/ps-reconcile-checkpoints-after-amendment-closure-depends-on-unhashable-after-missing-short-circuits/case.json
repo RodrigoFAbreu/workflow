@@ -1,0 +1,55 @@
+{
+  "id": "ps-reconcile-checkpoints-after-amendment-closure-depends-on-unhashable-after-missing-short-circuits",
+  "kind": "function",
+  "description": "closure-depends-on-unhashable-after-missing-short-circuits",
+  "function": {
+    "python": "workflow_state.reconcile_checkpoints_after_amendment",
+    "rust_op": "pure_state.reconcile_checkpoints_after_amendment",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1",
+      "plan_revision": 2,
+      "checkpoints": [
+        {
+          "id": "CP1",
+          "depends_on": [
+            "gone",
+            [
+              "x"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "work_item_id": "wi-1",
+      "plan_revision": 2,
+      "checkpoints": [
+        {
+          "id": "CP1",
+          "depends_on": [
+            "gone",
+            [
+              "x"
+            ]
+          ]
+        }
+      ]
+    },
+    "<!-- CP1 -->a<!-- /CP1 -->",
+    "<!-- CP1 -->a<!-- /CP1 -->",
+    {
+      "CP1": {
+        "status": "COMPLETE"
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

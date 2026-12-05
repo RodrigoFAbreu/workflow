@@ -1,0 +1,43 @@
+{
+  "id": "ps-reconcile-checkpoints-after-amendment-pre-multibyte-content-same-retained",
+  "kind": "function",
+  "description": "pre-multibyte-content-same-retained",
+  "function": {
+    "python": "workflow_state.reconcile_checkpoints_after_amendment",
+    "rust_op": "pure_state.reconcile_checkpoints_after_amendment",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1",
+      "plan_revision": 2,
+      "checkpoints": [
+        {
+          "id": "CP1"
+        }
+      ]
+    },
+    {
+      "work_item_id": "wi-1",
+      "plan_revision": 2,
+      "checkpoints": [
+        {
+          "id": "CP1"
+        }
+      ]
+    },
+    "<!-- CP1 -->é中<!-- /CP1 -->",
+    "<!-- CP1 -->é中<!-- /CP1 -->",
+    {
+      "CP1": {
+        "status": "COMPLETE"
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

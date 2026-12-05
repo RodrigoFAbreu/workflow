@@ -1,0 +1,28 @@
+{
+  "id": "ps-validate-post-anchor-coverage-coverage-unterminated-span-malformed-first",
+  "kind": "function",
+  "description": "coverage-unterminated-span-malformed-first",
+  "function": {
+    "python": "workflow_state.validate_post_anchor_coverage",
+    "rust_op": "pure_state.validate_post_anchor_coverage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "<!-- CP1 -->x",
+    {
+      "work_item_id": "wi-1",
+      "plan_revision": 2,
+      "checkpoints": [
+        {
+          "id": "CP1"
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

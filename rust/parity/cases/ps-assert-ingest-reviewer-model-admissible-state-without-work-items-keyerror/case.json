@@ -1,0 +1,43 @@
+{
+  "id": "ps-assert-ingest-reviewer-model-admissible-state-without-work-items-keyerror",
+  "kind": "function",
+  "description": "state-without-work-items-keyerror",
+  "function": {
+    "python": "parity_wrappers.ps4_assert_ingest_reviewer_model_admissible",
+    "rust_op": "pure_state.assert_ingest_reviewer_model_admissible",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1
+    },
+    "wi-1",
+    "plan",
+    "APPROVE",
+    "# Review feedback\n\nStatus: APPROVE\nReviewer model: openai/gpt\n\n## Summary\n\nok\n",
+    {
+      "effective": {
+        "policy": {
+          "plan_approval": {
+            "require": [
+              "distinct_reviewer_models"
+            ]
+          },
+          "technical_approval": {
+            "require": [
+              "distinct_reviewer_models"
+            ]
+          }
+        }
+      },
+      "mode": "automatic"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

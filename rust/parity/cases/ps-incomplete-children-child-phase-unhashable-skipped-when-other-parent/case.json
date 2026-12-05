@@ -1,0 +1,28 @@
+{
+  "id": "ps-incomplete-children-child-phase-unhashable-skipped-when-other-parent",
+  "kind": "function",
+  "description": "child-phase-unhashable-skipped-when-other-parent",
+  "function": {
+    "python": "workflow_state.incomplete_children",
+    "rust_op": "pure_state.incomplete_children",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "work_items": {
+        "a": {
+          "parent_work_item_id": "other",
+          "phase": []
+        }
+      }
+    },
+    "parent"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

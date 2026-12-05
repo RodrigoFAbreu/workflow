@@ -1,0 +1,71 @@
+{
+  "id": "ps-assert-registry-covered-by-current-plan-approval-live-entry-path-multibyte-absent-ok",
+  "kind": "function",
+  "description": "live-entry-path-multibyte-absent-ok",
+  "function": {
+    "python": "parity_wrappers.ps4_assert_registry_covered_by_current_plan_approval",
+    "rust_op": "pure_state._assert_registry_covered_by_current_plan_approval",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_item_id": "wi",
+      "work_item_type": "process",
+      "governing_workflow_version": "2.2",
+      "phase": "AWAITING_FUNCTIONAL_REVIEW",
+      "registry_path": "docs/registry.json",
+      "plan_approval": {
+        "status": "CURRENT",
+        "basis": "EXTERNAL_APPROVE",
+        "review_content_manifest": [
+          {
+            "path": "docs/registry.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "72c02bdff01c4c62bd9c85bd048e2d5c28bff2bc"
+          },
+          {
+            "path": "é中.md",
+            "exists": false,
+            "mode": null,
+            "blob": null
+          }
+        ]
+      },
+      "technical_approval": {
+        "status": "CURRENT",
+        "basis": "EXTERNAL_APPROVE"
+      },
+      "checkpoints": {
+        "CP1": {
+          "status": "COMPLETE"
+        }
+      },
+      "state_revision": 4,
+      "last_transition": "t0"
+    },
+    "docs/registry.json"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n",
+          "docs/plan.md": "# Plan (Revision 3)\n\nbody\n",
+          "docs/registry.json": "{\n  \"work_item_id\": \"wi\",\n  \"plan_revision\": 3,\n  \"checkpoints\": [\n    {\n      \"id\": \"CP1\"\n    },\n    {\n      \"id\": \"CP2\",\n      \"depends_on\": [\n        \"CP1\"\n      ]\n    }\n  ]\n}\n",
+          "docs/mapping.json": "{\n  \"work_item_id\": \"wi\"\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "checkout": "main"
+  }
+}

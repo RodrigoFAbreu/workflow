@@ -1,0 +1,64 @@
+{
+  "id": "ps-assert-ingest-reviewer-model-admissible-distinct-implementation-stage-ledger-absent-admitted",
+  "kind": "function",
+  "description": "distinct-implementation-stage-ledger-absent-admitted",
+  "function": {
+    "python": "parity_wrappers.ps4_assert_ingest_reviewer_model_admissible",
+    "rust_op": "pure_state.assert_ingest_reviewer_model_admissible",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "active_work_item_id": null,
+      "work_items": {
+        "wi-1": {
+          "work_item_id": "wi-1",
+          "work_item_type": "process",
+          "governing_workflow_version": "2.2",
+          "phase": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW",
+          "state_revision": 5,
+          "implementation_review_stages": null,
+          "review_round_counts": {
+            "plan": {
+              "local": 1,
+              "external": 1
+            },
+            "implementation": {
+              "local": 1,
+              "external": 0
+            }
+          }
+        }
+      }
+    },
+    "wi-1",
+    "implementation",
+    "APPROVE",
+    "# Review feedback\n\nStatus: APPROVE\nReviewer model: openai/x\n\n## Summary\n\nok\n",
+    {
+      "effective": {
+        "policy": {
+          "plan_approval": {
+            "require": [
+              "distinct_reviewer_models"
+            ]
+          },
+          "technical_approval": {
+            "require": [
+              "distinct_reviewer_models"
+            ]
+          }
+        }
+      },
+      "mode": "automatic"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

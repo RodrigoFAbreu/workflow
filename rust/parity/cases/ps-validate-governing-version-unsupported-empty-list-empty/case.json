@@ -1,0 +1,22 @@
+{
+  "id": "ps-validate-governing-version-unsupported-empty-list-empty",
+  "kind": "function",
+  "description": "unsupported-empty-list-empty",
+  "function": {
+    "python": "workflow_state.validate_governing_version",
+    "rust_op": "pure_state.validate_governing_version",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "2.2",
+    {
+      "supported_versions": []
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

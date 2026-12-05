@@ -1,0 +1,24 @@
+{
+  "id": "ps-assert-post-registry-well-formed-row-true-typeerror",
+  "kind": "function",
+  "description": "row-true-typeerror",
+  "function": {
+    "python": "workflow_state._assert_post_registry_well_formed",
+    "rust_op": "pure_state._assert_post_registry_well_formed",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi-1",
+    {
+      "checkpoints": [
+        true
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

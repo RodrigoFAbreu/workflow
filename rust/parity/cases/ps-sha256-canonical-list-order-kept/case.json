@@ -1,0 +1,23 @@
+{
+  "id": "ps-sha256-canonical-list-order-kept",
+  "kind": "function",
+  "description": "list-order-kept",
+  "function": {
+    "python": "workflow_state._sha256_canonical",
+    "rust_op": "pure_state._sha256_canonical",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      3,
+      1,
+      2
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

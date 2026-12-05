@@ -1,0 +1,19 @@
+{
+  "id": "ps-checkpoint-id-supports-anchor-cp1",
+  "kind": "function",
+  "description": "cp1",
+  "function": {
+    "python": "workflow_state.checkpoint_id_supports_anchor",
+    "rust_op": "pure_state.checkpoint_id_supports_anchor",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "CP1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

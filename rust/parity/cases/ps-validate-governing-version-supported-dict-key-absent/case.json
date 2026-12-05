@@ -1,0 +1,24 @@
+{
+  "id": "ps-validate-governing-version-supported-dict-key-absent",
+  "kind": "function",
+  "description": "supported-dict-key-absent",
+  "function": {
+    "python": "workflow_state.validate_governing_version",
+    "rust_op": "pure_state.validate_governing_version",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "2.1",
+    {
+      "supported_versions": {
+        "2.2": 1
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
