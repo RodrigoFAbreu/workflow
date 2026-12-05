@@ -17,7 +17,7 @@ use serde_json::{Map, Value};
 use crate::claims_io::{assert_not_symlink, publish_claim_replacing};
 use crate::constants::{
     ABSENT_OBSERVATION, CHECKPOINT_START_LEGAL_PHASES, CONTINUE_CLAIM, DEFAULT_STATE_PATH,
-    DESTRUCTIVE, FRESH, NO_CHECKPOINT, ORDINARY, RESUME, STATE_LOCK_PATH,
+    DESTRUCTIVE, FRESH, NO_CHECKPOINT, ORDINARY, RESUME, STATE_LOCK_PATH, WORKTREE_IDENTITY_PATH,
 };
 use crate::errors::{Attr, WorkflowError};
 use crate::git::GitRunner;
@@ -27,9 +27,7 @@ use crate::git_transitions_5b as b;
 use crate::git_transitions_5b::ClaimFields;
 use crate::git_transitions_5c_claims as c;
 use crate::git_transitions_5d as d;
-use crate::git_transitions_5e_lifecycle::{
-    enforce_claim_lifecycle, get_v, obj, repr_get, sv,
-};
+use crate::git_transitions_5e_lifecycle::{enforce_claim_lifecycle, get_v, obj, repr_get, sv};
 use crate::ids::IdSource;
 use crate::pure_state::authorization::{
     abandoned_guard_recovery_authorization_literal, takeover_authorization_literal,
@@ -270,7 +268,7 @@ pub fn adopt_claim(
     temp: &dyn TempRoot,
     ids: &dyn IdSource,
     repo_root: &Path,
-    work_item_id: &str,
+    work_item_id: &Value,
     checkpoint_id: &str,
     now: &str,
     state_rel_path: Option<&str>,
@@ -282,8 +280,8 @@ pub fn adopt_claim(
     let state = load_state_or_empty(&py_join(repo_root, Path::new(state_rel_path)))?;
     let work_items = py_get(&state, "work_items")?;
     let mut status = Value::Null;
-    if let Some(Value::Object(items)) = work_items {
-        if let Some(item @ Value::Object(_)) = items.get(work_item_id) {
+    if let Some(items @ Value::Object(_)) = work_items {
+        if let Some(item @ Value::Object(_)) = dict_get(items, work_item_id)? {
             if let Some(checkpoints @ Value::Object(_)) = py_get(item, "checkpoints")? {
                 if let Some(entry @ Value::Object(_)) = py_get(checkpoints, checkpoint_id)? {
                     status = get_v(entry, "status")?;
@@ -298,15 +296,29 @@ pub fn adopt_claim(
                 "{} checkpoint {} is not IN_PROGRESS in this worktree's own {state_rel_path} \
                  (status: {}) -- there is nothing to adopt; adoption never invents an ownership \
                  fact where none exists",
-                py_repr_str(work_item_id),
+                py_repr_value(work_item_id),
                 py_repr_str(checkpoint_id),
                 py_repr_value(&status)
             ),
         ));
     }
+    // a found entry means the id is a `str` (a decoded dict has only `str` keys)
+    let work_item_id = str_of(work_item_id)?;
+    let work_item_id = work_item_id.as_str();
 
-    b::verify_dirty_resume_safety(git, repo_root, &sv(work_item_id), Path::new(DEFAULT_STATE_PATH))?;
-    b::checkpoint_origination_provable(git, repo_root, work_item_id, checkpoint_id, Some(state_rel_path))?;
+    b::verify_dirty_resume_safety(
+        git,
+        repo_root,
+        &sv(work_item_id),
+        Path::new(WORKTREE_IDENTITY_PATH),
+    )?;
+    b::checkpoint_origination_provable(
+        git,
+        repo_root,
+        work_item_id,
+        checkpoint_id,
+        Some(state_rel_path),
+    )?;
 
     let (wid, cid, now_v) = (sv(work_item_id), sv(checkpoint_id), sv(now));
     let (yes, zero, empty) = (Value::Bool(true), Value::from(0), Value::Array(Vec::new()));
@@ -351,7 +363,8 @@ pub fn release_checkpoint_start(
 ) -> R<()> {
     let wid = sv(work_item_id);
     c::lifecycle_lock(git, repo_root, work_item_id, || {
-        let (_, _, _, claim) = d::classify_checkpoint_start(git, repo_root, &wid, checkpoint_id, None)?;
+        let (_, _, _, claim) =
+            d::classify_checkpoint_start(git, repo_root, &wid, checkpoint_id, None)?;
         if let Some(confirmed) = confirmed_claim_ref {
             if claim_reference(&claim)? != confirmed {
                 return Err(mismatch(format!(
@@ -389,7 +402,8 @@ pub fn release_checkpoint_start(
             &owner_str,
             &window,
             |_claim| {
-                let kind = d::classify_checkpoint_start(git, repo_root, &wid, checkpoint_id, None)?.0;
+                let kind =
+                    d::classify_checkpoint_start(git, repo_root, &wid, checkpoint_id, None)?.0;
                 if kind == "entry" {
                     let stash = Stash::default();
                     let restored = state_transaction(
@@ -452,8 +466,13 @@ fn restore(
     now: &str,
     state: &Value,
 ) -> R<Value> {
-    let (kind_now, entry, base, _) =
-        d::classify_checkpoint_start(git, repo_root, &sv(work_item_id), checkpoint_id, Some(state))?;
+    let (kind_now, entry, base, _) = d::classify_checkpoint_start(
+        git,
+        repo_root,
+        &sv(work_item_id),
+        checkpoint_id,
+        Some(state),
+    )?;
     if kind_now != "entry" {
         return Err(Error::workflow(
             "CheckpointNotInProgressLocallyError",
@@ -474,7 +493,10 @@ fn restore(
         base.as_ref(),
     )?;
     let mut new_state = state.clone();
-    let item = match new_state.get_mut("work_items").and_then(|w| w.get_mut(work_item_id)) {
+    let item = match new_state
+        .get_mut("work_items")
+        .and_then(|w| w.get_mut(work_item_id))
+    {
         Some(i) => i,
         None => return Err(Error::builtin("KeyError", py_repr_str(work_item_id))),
     };
@@ -491,7 +513,10 @@ fn restore(
         }
     }
     let item_ro = item.clone();
-    if py_eq(&get_v(&item_ro, "current_checkpoint_id")?, &sv(checkpoint_id)) {
+    if py_eq(
+        &get_v(&item_ro, "current_checkpoint_id")?,
+        &sv(checkpoint_id),
+    ) {
         item["current_checkpoint_id"] = Value::Null;
     }
     let revision = match py_get(&item_ro, "state_revision")? {
@@ -518,7 +543,8 @@ pub fn release_checkpoint_start_confirmed(
     user_confirmation: &Value,
     now: &str,
 ) -> R<Value> {
-    let observed = d::observe_checkpoint_start_release(git, repo_root, &sv(work_item_id), checkpoint_id)?;
+    let observed =
+        d::observe_checkpoint_start_release(git, repo_root, &sv(work_item_id), checkpoint_id)?;
     if py_eq(py_subscript(&observed, "kind")?, &sv("released")) {
         return Ok(observed);
     }
@@ -597,8 +623,7 @@ pub fn take_over_claim(
             &gathered
         }
     };
-    let expected =
-        takeover_authorization_literal(&sv(work_item_id), evidence, &sv(checkpoint_id))?;
+    let expected = takeover_authorization_literal(&sv(work_item_id), evidence, &sv(checkpoint_id))?;
     if !py_eq(user_authorization, &sv(&expected)) {
         return Err(takeover_refused(format!(
             "explicit takeover requires the literal authorization {} derived from the evidence \
@@ -701,7 +726,10 @@ pub fn take_over_claim_window(
     guard: &Value,
 ) -> R<Value> {
     let path = b::claim_path(git, repo_root, work_item_id)?;
-    let holder = opt_str(&get_v(evidence, "observed_owner_token")?, "observed_owner_token")?;
+    let holder = opt_str(
+        &get_v(evidence, "observed_owner_token")?,
+        "observed_owner_token",
+    )?;
     let authorized = if py_truthy(guard) {
         opt_str(&get_v(guard, "lease_id")?, "the guard's lease_id")?
     } else {
@@ -774,7 +802,15 @@ pub fn take_over_claim_window(
                 previous_owner_tokens: &tokens,
             },
         )?;
-        c::establish_or_repair_identity(git, temp, repo_root, work_item_id, now, evidence, "takeover")?;
+        c::establish_or_repair_identity(
+            git,
+            temp,
+            repo_root,
+            work_item_id,
+            now,
+            evidence,
+            "takeover",
+        )?;
         let unreadable = !get_v(evidence, "claim_unreadable")?.is_null();
         publish_claim_replacing(&path, &record, unreadable, temp)?;
         Ok(record)
@@ -871,7 +907,10 @@ pub fn recover_abandoned_destructive_guard(
                 py_repr_str(checkpoint_id)
             )));
         }
-        if !matches!(get_v(evidence, "guard_holder_registered")?, Value::Bool(false)) {
+        if !matches!(
+            get_v(evidence, "guard_holder_registered")?,
+            Value::Bool(false)
+        ) {
             return Err(takeover_refused(format!(
                 "{wid_repr}'s guard is held by worktree {}, which is still registered (currently \
                  {}) -- a registered holder's destructive window is never broken from outside, \
@@ -971,7 +1010,10 @@ pub fn recover_abandoned_destructive_guard(
         )));
     }
 
-    let holder = opt_str(&get_v(evidence, "observed_owner_token")?, "observed_owner_token")?;
+    let holder = opt_str(
+        &get_v(evidence, "observed_owner_token")?,
+        "observed_owner_token",
+    )?;
     let authorized = opt_str(&get_v(&guard, "lease_id")?, "the guard's lease_id")?;
     let lease = d::acquire_guard(
         git,
@@ -1015,7 +1057,10 @@ pub fn recover_abandoned_destructive_guard(
             ("holder_registered", Value::Bool(false)),
             ("authorized_at", sv(now)),
             ("claim_was_undecidable", Value::Bool(claim_undecidable)),
-            ("claim_unreadable", current_unreadable.unwrap_or(Value::Null)),
+            (
+                "claim_unreadable",
+                current_unreadable.unwrap_or(Value::Null),
+            ),
             ("epoch_chain_lost", Value::Bool(claim_undecidable)),
             (
                 "recovered_from_abandoned_guard",
@@ -1023,7 +1068,10 @@ pub fn recover_abandoned_destructive_guard(
                     ("lease_id", get_v(&guard, "lease_id")?),
                     ("step", get_v(&guard, "step")?),
                     ("step_class", get_v(&guard, "step_class")?),
-                    ("guard_observation_id", get_v(evidence, "guard_observation_id")?),
+                    (
+                        "guard_observation_id",
+                        get_v(evidence, "guard_observation_id")?,
+                    ),
                     (
                         "holder_worktree_git_dir",
                         get_v(&guard, "holder_worktree_git_dir")?,
@@ -1065,7 +1113,15 @@ pub fn recover_abandoned_destructive_guard(
                 previous_owner_tokens: &tokens,
             },
         )?;
-        c::establish_or_repair_identity(git, temp, repo_root, work_item_id, now, evidence, "recovery")?;
+        c::establish_or_repair_identity(
+            git,
+            temp,
+            repo_root,
+            work_item_id,
+            now,
+            evidence,
+            "recovery",
+        )?;
         publish_claim_replacing(&path, &record, claim_undecidable, temp)?;
         Ok(record)
     })();
@@ -1103,7 +1159,8 @@ pub fn resolve_checkpoint_ownership(
         let found = dict_get(checkpoints, &current_id)?.unwrap_or(&empty);
         get_v(found, "status")?
     };
-    let local_in_progress = if matches!(&status_of_current, Value::String(s) if s == "IN_PROGRESS") {
+    let local_in_progress = if matches!(&status_of_current, Value::String(s) if s == "IN_PROGRESS")
+    {
         current_id.clone()
     } else {
         Value::Null
@@ -1122,7 +1179,7 @@ pub fn resolve_checkpoint_ownership(
             git,
             repo_root,
             &sv(work_item_id),
-            Path::new(DEFAULT_STATE_PATH),
+            Path::new(WORKTREE_IDENTITY_PATH),
         )?;
         if let Some(claim) = &claim {
             if !b::claim_is_this_worktree(git, repo_root, claim)? {
@@ -1146,8 +1203,21 @@ pub fn resolve_checkpoint_ownership(
                     )));
                 }
                 let local = str_of(&local_in_progress)?;
-                let adopted = adopt_claim(git, temp, ids, repo_root, work_item_id, &local, now, None)?;
-                return Ok((RESUME, local_in_progress.clone(), get_v(&adopted, "owner_token")?));
+                let adopted = adopt_claim(
+                    git,
+                    temp,
+                    ids,
+                    repo_root,
+                    &sv(work_item_id),
+                    &local,
+                    now,
+                    None,
+                )?;
+                return Ok((
+                    RESUME,
+                    local_in_progress.clone(),
+                    get_v(&adopted, "owner_token")?,
+                ));
             };
             let claimed_id = get_v(claim, "checkpoint_id")?;
             if !py_eq(&local_in_progress, &claimed_id)
@@ -1166,7 +1236,9 @@ pub fn resolve_checkpoint_ownership(
             return Ok((RESUME, claimed_id, get_v(claim, "owner_token")?));
         }
 
-        let claim = claim.as_ref().expect("a claim exists when nothing is IN_PROGRESS");
+        let claim = claim
+            .as_ref()
+            .expect("a claim exists when nothing is IN_PROGRESS");
         let claimed_id = get_v(claim, "checkpoint_id")?;
         let local_status = {
             let found = dict_get(checkpoints, &claimed_id)?.unwrap_or(&empty);
@@ -1224,14 +1296,26 @@ pub fn resolve_checkpoint_ownership(
     match outcome {
         Ok(o) => Ok(o),
         Err(Error::Workflow(mut exc)) => {
-            b::attach_ownership_evidence(git, repo_root, &mut exc, &sv(work_item_id), claim.as_ref())?;
+            b::attach_ownership_evidence(
+                git,
+                repo_root,
+                &mut exc,
+                &sv(work_item_id),
+                claim.as_ref(),
+            )?;
             Err(Error::Workflow(exc))
         }
         Err(other) => {
             // `except Exception` takes the git seam's errors too: the evidence is attached to a
             // scratch exception (its calls can still fail and replace the original).
             let mut scratch = WorkflowError::builtin("Exception", other.message());
-            b::attach_ownership_evidence(git, repo_root, &mut scratch, &sv(work_item_id), claim.as_ref())?;
+            b::attach_ownership_evidence(
+                git,
+                repo_root,
+                &mut scratch,
+                &sv(work_item_id),
+                claim.as_ref(),
+            )?;
             Err(other)
         }
     }
@@ -1260,5 +1344,107 @@ pub fn ownership_evidence_of(e: &Error) -> Option<Value> {
             _ => None,
         },
         _ => None,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn plus_one_is_python_addition_of_one() {
+        assert_eq!(plus_one(&json!(1)).unwrap(), json!(2));
+        assert_eq!(plus_one(&json!(-1)).unwrap(), json!(0));
+        assert_eq!(plus_one(&json!(true)).unwrap(), json!(2));
+        assert_eq!(plus_one(&json!(false)).unwrap(), json!(1));
+        assert_eq!(
+            plus_one(&json!(10u64.pow(19))).unwrap().to_string(),
+            "10000000000000000001"
+        );
+        let text = |v: Value| plus_one(&v).unwrap_err().message();
+        assert_eq!(
+            text(json!("1")),
+            "can only concatenate str (not \"int\") to str"
+        );
+        assert_eq!(
+            text(json!([1])),
+            "can only concatenate list (not \"int\") to list"
+        );
+        assert_eq!(
+            text(json!(null)),
+            "unsupported operand type(s) for +: 'NoneType' and 'int'"
+        );
+        assert_eq!(
+            text(json!({})),
+            "unsupported operand type(s) for +: 'dict' and 'int'"
+        );
+    }
+
+    #[test]
+    fn dict_get_checks_the_container_before_the_key() {
+        let d = json!({"a": 1});
+        assert_eq!(dict_get(&d, &json!("a")).unwrap(), Some(&json!(1)));
+        assert_eq!(dict_get(&d, &json!(5)).unwrap(), None);
+        assert_eq!(dict_get(&d, &json!(null)).unwrap(), None);
+        // a list is no dict: the attribute is looked up first, whatever the key
+        let e = dict_get(&json!([1]), &json!([2])).unwrap_err();
+        assert_eq!(e.message(), "'list' object has no attribute 'get'");
+        let e = dict_get(&d, &json!(["x"])).unwrap_err();
+        assert_eq!(
+            e.message(),
+            "cannot use 'list' as a dict key (unhashable type: 'list')"
+        );
+    }
+
+    #[test]
+    fn a_git_error_set_aside_by_a_primitive_comes_back_unchanged() {
+        let stash = Stash::default();
+        let git_error = Error::Git(crate::git::GitError::CalledProcess {
+            returncode: 128,
+            cmd: vec!["git".into(), "x".into()],
+            stdout: crate::git::Captured::Bytes(Vec::new()),
+            stderr: crate::git::Captured::Bytes(Vec::new()),
+        });
+        let lowered = stash.lower(git_error.clone());
+        assert_eq!(lowered.class(), "RuntimeError");
+        assert_eq!(stash.raise(lowered), git_error);
+        // a named error passes through untouched and leaves nothing behind
+        let named = Error::workflow("CheckpointOwnershipUnavailableError", "m");
+        let lowered = stash.lower(named.clone());
+        assert_eq!(stash.raise(lowered), named);
+    }
+
+    #[test]
+    fn token_and_optional_strings_follow_the_claim_validation() {
+        assert_eq!(token_of(&json!({"owner_token": "t"})).unwrap(), "t");
+        assert!(token_of(&json!({"owner_token": 5})).is_err());
+        assert!(token_of(&json!({})).is_err());
+        assert_eq!(opt_str(&json!(null), "x").unwrap(), None);
+        assert_eq!(opt_str(&json!("a"), "x").unwrap(), Some("a".to_owned()));
+        assert!(opt_str(&json!(5), "x").is_err());
+    }
+
+    #[test]
+    fn the_displaced_record_keeps_the_evidence_fields_in_order() {
+        let previous = json!({"worktree_root": "/r", "owner_token": "t"});
+        let evidence = json!({"holder_registered": false});
+        let shown = displaced_record(&previous, "oid", &evidence, "now").unwrap();
+        let keys: Vec<&String> = shown.as_object().unwrap().keys().collect();
+        assert_eq!(
+            keys,
+            [
+                "worktree_root",
+                "worktree_git_dir",
+                "checkpoint_id",
+                "claimed_at",
+                "owner_token",
+                "claim_observation_id",
+                "holder_registered",
+                "authorized_at"
+            ]
+        );
+        assert_eq!(shown["worktree_git_dir"], json!(null));
+        assert_eq!(shown["holder_registered"], json!(false));
     }
 }

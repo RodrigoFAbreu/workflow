@@ -29,7 +29,9 @@ use crate::pure_state::dispositions::{
     finding_dispositions_record_path, write_finding_dispositions_record,
 };
 use crate::pure_state::file_digests::{path_marker, state_file_digest};
-use crate::pure_state::paths::{ledger_status_path_for_work_item, wf8c_evidence_path_for_work_item};
+use crate::pure_state::paths::{
+    ledger_status_path_for_work_item, wf8c_evidence_path_for_work_item,
+};
 use crate::pure_state::reconciliation::{
     parse_reconciliation_table_text, parse_reconciliation_table_working_tree,
     reconciliation_evidence_by_item, ReconTable, DEFAULT_PLAN_PATH,
@@ -150,10 +152,14 @@ pub fn write_findings_record_cli(
     let attempt = (|| -> R<Vec<std::path::PathBuf>> {
         let (root, state) = c::acceptance_cli_context(git, cwd, work_item_id)?;
         repo_root = Some(root.clone());
-        let record = crate::pyfmt::os::py_join(&root, &finding_dispositions_record_path(work_item_id));
+        let record =
+            crate::pyfmt::os::py_join(&root, &finding_dispositions_record_path(work_item_id));
         record_before = Some(path_marker(&record)?);
         state_before = Some(state_file_digest(&root)?);
-        let item = py_subscript(py_subscript(&state, "work_items")?, &py_str_value(work_item_id))?;
+        let item = py_subscript(
+            py_subscript(&state, "work_items")?,
+            &py_str_value(work_item_id),
+        )?;
         let phase = get_v(item, "phase")?;
         if !matches!(&phase, Value::String(p) if p == "MILESTONE_COMPLETE") {
             return Err(Error::Workflow(
@@ -200,7 +206,10 @@ pub fn write_findings_record_cli(
             };
             let (mut record_changed, mut state_changed) = (false, false);
             if let Some(root) = &repo_root {
-                let record = crate::pyfmt::os::py_join(root, &finding_dispositions_record_path(work_item_id));
+                let record = crate::pyfmt::os::py_join(
+                    root,
+                    &finding_dispositions_record_path(work_item_id),
+                );
                 record_changed = Some(path_marker(&record)?) != record_before;
                 state_changed = Some(state_file_digest(root)?) != state_before;
             }
@@ -294,7 +303,10 @@ pub fn verify_checkpoint_reachability_conformance(
         let Value::Object(m) = &checkpoints else {
             return Err(Error::builtin(
                 "AttributeError",
-                format!("'{}' object has no attribute 'items'", py_type_name(&checkpoints)),
+                format!(
+                    "'{}' object has no attribute 'items'",
+                    py_type_name(&checkpoints)
+                ),
             ));
         };
         for (cid, entry) in m {
@@ -317,7 +329,8 @@ pub fn verify_checkpoint_reachability_conformance(
     };
 
     let table = parse_reconciliation_table_default(git, repo_root, commit)?;
-    let evidence_ids = h::reconciliation_evidence_ids_at_commit(git, repo_root, commit, work_item_id)?;
+    let evidence_ids =
+        h::reconciliation_evidence_ids_at_commit(git, repo_root, commit, work_item_id)?;
 
     let mut open_owners: BTreeSet<String> = BTreeSet::new();
     for (item, row) in &table {
@@ -619,11 +632,16 @@ pub fn verify_wfo_ledger_coverage(
         if count != Some(1) {
             continue;
         }
-        let entry = &by_item.iter().find(|(k, _)| *k == key).expect("one entry").1;
+        let entry = &by_item
+            .iter()
+            .find(|(k, _)| *k == key)
+            .expect("one entry")
+            .1;
         let entry_status = get_v(entry, "status")?;
         let entry_owner = get_v(entry, "owner_checkpoint")?;
         let item_text = py_str_value(&item);
-        if !py_eq(&entry_status, &sv(&table_row.status)) && !py_eq(&entry_status, &sv("IMPLEMENTED"))
+        if !py_eq(&entry_status, &sv(&table_row.status))
+            && !py_eq(&entry_status, &sv("IMPLEMENTED"))
         {
             failing.push(format!(
                 "item {item_text}: ledger status {} diverges from the reconciliation table's {} \
@@ -679,4 +697,94 @@ pub fn verify_wfo_ledger_coverage(
             table.len()
         ),
     ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::git::SystemGit;
+    use crate::testdir::TestDir;
+    use serde_json::json;
+
+    #[test]
+    fn a_report_joins_the_failures_or_passes() {
+        let r = report(vec!["a".into(), "b".into()], "ok".into());
+        assert_eq!(r["status"], "FAIL");
+        assert_eq!(r["detail"], "a; b");
+        assert_eq!(r["failing_assertions"], json!(["a", "b"]));
+        let r = report(vec![], "ok".into());
+        assert_eq!(
+            r,
+            json!({"status": "PASS", "detail": "ok", "failing_assertions": []})
+        );
+        let r = fail_report("why".into());
+        assert_eq!(r["failing_assertions"], json!(["why"]));
+    }
+
+    #[test]
+    fn an_integer_is_a_number_without_a_fraction_or_a_bool() {
+        for v in [json!(1), json!(true), json!(false), json!(10u64.pow(19))] {
+            assert!(is_int(&v), "{v}");
+        }
+        for v in [json!("1"), json!(null), json!([1]), json!({"a": 1})] {
+            assert!(!is_int(&v), "{v}");
+        }
+    }
+
+    #[test]
+    fn the_evidence_ids_match_a_bool_and_the_int_it_equals() {
+        let ids = vec![(json!(1), "t".to_owned()), (json!(7), "u".to_owned())];
+        assert!(evidence_has(&ids, &json!(1)));
+        assert!(evidence_has(&ids, &json!(true)));
+        assert!(!evidence_has(&ids, &json!(2)));
+        assert!(!evidence_has(&ids, &json!(["x"])));
+    }
+
+    fn state_repo(tag: &str, state: &str) -> TestDir {
+        let dir = TestDir::new(tag);
+        let ok = std::process::Command::new("git")
+            .args(["init", "-q", "-b", "main"])
+            .current_dir(&dir)
+            .status()
+            .unwrap()
+            .success();
+        assert!(ok);
+        std::fs::create_dir_all(dir.join("docs/ai-workflow")).unwrap();
+        std::fs::write(dir.join(STATE_PATH), state).unwrap();
+        dir
+    }
+
+    #[test]
+    fn the_findings_command_prints_one_json_line_for_a_refusal() {
+        let dir = state_repo(
+            "5e-findings-refusal",
+            r#"{"work_items": {"w1": {"phase": "X"}}}"#,
+        );
+        let git = SystemGit::default();
+        let (code, out) = write_findings_record_cli(&git, &dir, &json!("w9")).unwrap();
+        assert_eq!(code, 1);
+        assert_eq!(
+            out,
+            "{\"error\": \"UnknownWorkItem\", \"message\": \"w9\", \"record_changed\": false, \"state_changed\": false}\n"
+        );
+        let (_, out) = write_findings_record_cli(&git, &dir, &json!("w1")).unwrap();
+        assert_eq!(
+            out,
+            "{\"code\": \"work_item_not_complete\", \"error\": \"FindingsRecordPreflightError\", \"message\": \"w1 is at phase 'X'; the findings record is written on the completed state (MILESTONE_COMPLETE)\", \"record_changed\": false, \"state_changed\": false}\n"
+        );
+    }
+
+    #[test]
+    fn the_findings_command_escapes_non_ascii_text_and_prints_no_paths_for_no_findings() {
+        let dir = state_repo(
+            "5e-findings-ascii",
+            "{\"work_items\": {\"w\u{e9}\": {\"phase\": \"MILESTONE_COMPLETE\"}}}",
+        );
+        let git = SystemGit::default();
+        let (code, out) = write_findings_record_cli(&git, &dir, &json!("w\u{e9}")).unwrap();
+        assert_eq!((code, out.as_str()), (0, "{\n  \"paths\": []\n}\n"));
+        let (code, out) = write_findings_record_cli(&git, &dir, &json!("w\u{1f600}")).unwrap();
+        assert_eq!(code, 1);
+        assert!(out.contains("\"message\": \"w\\ud83d\\ude00\""), "{out}");
+    }
 }

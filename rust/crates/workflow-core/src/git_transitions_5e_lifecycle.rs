@@ -17,9 +17,9 @@ use std::path::Path;
 use serde_json::{Map, Value};
 
 use crate::constants::{
-    AMENDMENT_WITNESS_NONE, AMENDMENT_WITNESS_OPEN, AMENDMENT_WITNESS_RESOLVED,
-    AMENDMENT_WITNESS_RESOLVING, DEFAULT_STATE_PATH, LIFECYCLE_MIN_RELEASE,
-    LIFECYCLE_SIDE_ADVANCE, LIFECYCLE_SIDE_CLAIM, LIFECYCLE_SIDE_RESOLUTION, _LIFECYCLE_SIDES,
+    _LIFECYCLE_SIDES, AMENDMENT_WITNESS_NONE, AMENDMENT_WITNESS_OPEN, AMENDMENT_WITNESS_RESOLVED,
+    AMENDMENT_WITNESS_RESOLVING, DEFAULT_STATE_PATH, LIFECYCLE_MIN_RELEASE, LIFECYCLE_SIDE_ADVANCE,
+    LIFECYCLE_SIDE_CLAIM, LIFECYCLE_SIDE_RESOLUTION,
 };
 use crate::errors::{is_a, WorkflowError};
 use crate::git::GitRunner;
@@ -32,8 +32,8 @@ use crate::git_transitions_5d as d;
 use crate::pure_state::amendment::{
     amendment_request_projection_sha256, amendment_resolution_clear_literal,
     amendment_resolution_projection_sha256, amendment_witness_clear_literal, entry, history,
-    journal_tokens, none_witness, pinned_resolution, resolved_witness_from,
-    unrecorded_local_amendment, witness_template, shows_resolved,
+    journal_tokens, none_witness, pinned_resolution, resolved_witness_from, shows_resolved,
+    unrecorded_local_amendment, witness_template,
 };
 use crate::pure_state::views::{journal_holds_token, worktree_item_view, ItemView};
 use crate::pyfmt::ops::{py_get, py_iter, py_subscript, PySet};
@@ -124,7 +124,10 @@ pub(crate) fn view_of(v: Option<Value>) -> Option<ItemView> {
     };
     Some(ItemView {
         history,
-        amendment_base_commit: m.get("amendment_base_commit").cloned().unwrap_or(Value::Null),
+        amendment_base_commit: m
+            .get("amendment_base_commit")
+            .cloned()
+            .unwrap_or(Value::Null),
         state_revision: m.get("state_revision").cloned().unwrap_or(Value::Null),
     })
 }
@@ -136,7 +139,12 @@ pub(crate) fn committed_view(
     rev: &str,
     work_item_id: &str,
 ) -> R<Option<ItemView>> {
-    Ok(view_of(h::committed_item_view(git, cwd, rev, &sv(work_item_id))?))
+    Ok(view_of(h::committed_item_view(
+        git,
+        cwd,
+        rev,
+        &sv(work_item_id),
+    )?))
 }
 
 /// `_worktree_item_view(root, work_item_id)`.
@@ -215,14 +223,20 @@ pub fn resolving_commits_trailers(
     let mut trailers = BTreeSet::new();
     let listing = decode_utf8_strict(&listed.stdout)?;
     for commit in py_split_ws(&listing) {
-        if !shows_resolved(committed_view(git, cwd, commit, work_item_id)?.as_ref(), seq)? {
+        if !shows_resolved(
+            committed_view(git, cwd, commit, work_item_id)?.as_ref(),
+            seq,
+        )? {
             continue;
         }
         let parents = git_probe(git, cwd, &["rev-list", "--parents", "-n", "1", commit])?;
         let parents_text = decode_utf8_strict(&parents.stdout)?;
         let mut any = false;
         for parent in py_split_ws(&parents_text).into_iter().skip(1) {
-            if shows_resolved(committed_view(git, cwd, parent, work_item_id)?.as_ref(), seq)? {
+            if shows_resolved(
+                committed_view(git, cwd, parent, work_item_id)?.as_ref(),
+                seq,
+            )? {
                 any = true;
                 break;
             }
@@ -311,7 +325,11 @@ pub fn bootstrap_amendment_witness(
             views.push((&record.path, "working tree", v));
         }
     }
-    let s = views.iter().map(|(_, _, v)| v.history.len()).max().unwrap_or(0) as i64;
+    let s = views
+        .iter()
+        .map(|(_, _, v)| v.history.len())
+        .max()
+        .unwrap_or(0) as i64;
     if s == 0 {
         let none = none_witness(&wid);
         if !py_truthy(py_subscript(probe, "lagging")?) {
@@ -399,8 +417,9 @@ pub fn bootstrap_amendment_witness(
                     let (a, sa) = &trailer_sets[i];
                     let (bp, sb) = &trailer_sets[j];
                     if !sa.is_empty() && !sb.is_empty() && sa.intersection(sb).next().is_none() {
-                        let listed =
-                            |s: &BTreeSet<String>| py_repr_list(&s.iter().cloned().collect::<Vec<_>>());
+                        let listed = |s: &BTreeSet<String>| {
+                            py_repr_list(&s.iter().cloned().collect::<Vec<_>>())
+                        };
                         conflicts.push(format!(
                             "seq {k}: {a} and {bp} resolved it in different approval commits \
                              (Workflow-Plan-Approval {} vs {})",
@@ -491,7 +510,10 @@ pub fn bootstrap_amendment_witness(
         let mut fields = Map::new();
         fields.insert("amendment_seq".into(), Value::from(s));
         fields.insert("status".into(), sv(AMENDMENT_WITNESS_RESOLVED));
-        fields.insert("amendment_base_commit".into(), head.amendment_base_commit.clone());
+        fields.insert(
+            "amendment_base_commit".into(),
+            head.amendment_base_commit.clone(),
+        );
         fields.insert("state_revision".into(), head.state_revision.clone());
         fields.insert("requested_at".into(), get_v(e, "requested_at")?);
         fields.insert("request_projection_sha256".into(), sv(&request_digest));
@@ -569,7 +591,11 @@ pub fn bootstrap_amendment_witness(
         );
         witness_template(&wid, &fields)?
     };
-    let requester_dir = git_probe(git, Path::new(&requester.path), &["rev-parse", "--absolute-git-dir"])?;
+    let requester_dir = git_probe(
+        git,
+        Path::new(&requester.path),
+        &["rev-parse", "--absolute-git-dir"],
+    )?;
     let requester_git_dir = if requester_dir.status == 0 {
         Value::String(py_strip(&decode_utf8_strict(&requester_dir.stdout)?).to_owned())
     } else {
@@ -588,7 +614,10 @@ pub fn bootstrap_amendment_witness(
         "requester_branch".into(),
         py_subscript(&requester.worktree, "branch")?.clone(),
     );
-    fields.insert("state_revision".into(), requester_view.state_revision.clone());
+    fields.insert(
+        "state_revision".into(),
+        requester_view.state_revision.clone(),
+    );
     fields.insert("requested_at".into(), get_v(entry_s, "requested_at")?);
     fields.insert("request_projection_sha256".into(), sv(&request_digest));
     fields.insert("previous".into(), previous);
@@ -674,7 +703,10 @@ pub fn open_witness_liveness(
     if !unreadable.is_empty() {
         return Ok((
             "undecidable".into(),
-            format!("a worktree's state cannot be read: {}", unreadable.join("; ")),
+            format!(
+                "a worktree's state cannot be read: {}",
+                unreadable.join("; ")
+            ),
         ));
     }
     if branch.is_null() {
@@ -726,7 +758,10 @@ pub fn open_witness_liveness(
         Ok(false) => Ok(("orphan".into(), String::new())),
         Err(e) if is_unreadable(&e) => Ok((
             "undecidable".into(),
-            format!("the requester worktree's state cannot be read: {}", e.message()),
+            format!(
+                "the requester worktree's state cannot be read: {}",
+                e.message()
+            ),
         )),
         Err(e) => Err(e),
     }
@@ -761,7 +796,9 @@ pub fn resolution_visible_anywhere(
             Err(e) => return Err(e),
         };
         if shows_resolved(view.as_ref(), seq)? {
-            let e = entry(view.as_ref(), seq).expect("a resolved entry exists").clone();
+            let e = entry(view.as_ref(), seq)
+                .expect("a resolved entry exists")
+                .clone();
             found.push((format!("worktree {path} HEAD"), e, sha));
         }
     }
@@ -789,7 +826,9 @@ pub fn resolution_visible_anywhere(
             None => None,
         };
         if shows_resolved(view.as_ref(), seq)? {
-            let e = entry(view.as_ref(), seq).expect("a resolved entry exists").clone();
+            let e = entry(view.as_ref(), seq)
+                .expect("a resolved entry exists")
+                .clone();
             found.push((format!("refs/heads/{name} tip"), e, tip));
         }
     }
@@ -839,7 +878,10 @@ pub fn bootstrap_derivable_entries(
                         amendment_request_projection_sha256(e)?,
                         base,
                     );
-                    if !derivable.iter().any(|d| d.0 == item.0 && d.1 == item.1 && py_eq(&d.2, &item.2)) {
+                    if !derivable
+                        .iter()
+                        .any(|d| d.0 == item.0 && d.1 == item.1 && py_eq(&d.2, &item.2))
+                    {
                         derivable.push(item);
                     }
                 }
@@ -915,20 +957,19 @@ pub fn lagging_checks(
                         .any(|d| d.0 == key.0 && d.1 == key.1 && py_eq(&d.2, &key.2));
                 }
                 if !recorded {
-                    let remedy = if b::working_tree_release_is_current(py_subscript(
-                        &worktree, "path",
-                    )?)? {
-                        format!(
+                    let remedy =
+                        if b::working_tree_release_is_current(py_subscript(&worktree, "path")?)? {
+                            format!(
                             "commit the {LIFECYCLE_MIN_RELEASE} update in that worktree -- its \
                              working tree already carries it, but its committed installation \
                              record does not"
                         )
-                    } else {
-                        format!(
-                            "finish or discard it there, or merge the {LIFECYCLE_MIN_RELEASE} \
+                        } else {
+                            format!(
+                                "finish or discard it there, or merge the {LIFECYCLE_MIN_RELEASE} \
                              update into that branch"
-                        )
-                    };
+                            )
+                        };
                     let branch = py_subscript(&worktree, "branch")?;
                     let version = py_subscript(&worktree, "version")?;
                     return Err(refusal(
@@ -1054,7 +1095,8 @@ pub fn evaluate_lifecycle(
         None => bootstrap_amendment_witness(git, temp, repo_root, work_item_id, &probe)?,
     };
 
-    let side_resolution_or_advance = side == LIFECYCLE_SIDE_RESOLUTION || side == LIFECYCLE_SIDE_ADVANCE;
+    let side_resolution_or_advance =
+        side == LIFECYCLE_SIDE_RESOLUTION || side == LIFECYCLE_SIDE_ADVANCE;
     for _ in 0..8 {
         let status = py_subscript(&witness, "status")?.clone();
         let seq_value = py_subscript(&witness, "amendment_seq")?.clone();
@@ -1094,14 +1136,15 @@ pub fn evaluate_lifecycle(
                         }
                     } else if !is_here {
                         let rpath = probe_str(r, "path")?;
-                        let view = match committed_view(git, Path::new(&rpath), "HEAD", work_item_id) {
-                            Ok(v) => v,
-                            Err(e) if is_unreadable(&e) => {
-                                unreadable.push(e.message());
-                                None
-                            }
-                            Err(e) => return Err(e),
-                        };
+                        let view =
+                            match committed_view(git, Path::new(&rpath), "HEAD", work_item_id) {
+                                Ok(v) => v,
+                                Err(e) if is_unreadable(&e) => {
+                                    unreadable.push(e.message());
+                                    None
+                                }
+                                Err(e) => return Err(e),
+                            };
                         if shows_resolved(view.as_ref(), seq)? {
                             visible.push((
                                 format!("resolver worktree {rpath} HEAD"),
@@ -1182,7 +1225,12 @@ pub fn evaluate_lifecycle(
                         py_repr_str(&amendment_resolution_projection_sha256(&v.1)?),
                     );
                 }
-                let digests_json = digests_value(&visible.iter().map(|v| (v.0.clone(), v.1.clone())).collect::<Vec<_>>())?;
+                let digests_json = digests_value(
+                    &visible
+                        .iter()
+                        .map(|v| (v.0.clone(), v.1.clone()))
+                        .collect::<Vec<_>>(),
+                )?;
                 let token = py_subscript(
                     py_subscript(&witness, "resolution_reservation")?,
                     "journal_owner_token",
@@ -1193,7 +1241,9 @@ pub fn evaluate_lifecycle(
                     if let Some(r) = &resolver {
                         match journal_holds_token(&probe_str(r, "path")?, &token) {
                             Ok(v) => own_pending = v,
-                            Err(e) if e.is_a("LifecycleStateUnreadableError") => own_pending = false,
+                            Err(e) if e.is_a("LifecycleStateUnreadableError") => {
+                                own_pending = false
+                            }
                             Err(e) => return Err(e.into()),
                         }
                     }
@@ -1249,7 +1299,10 @@ pub fn evaluate_lifecycle(
                     "requester_worktree".into(),
                     get_v(&witness, "requester_worktree_root")?,
                 );
-                evidence.insert("requester_branch".into(), get_v(&witness, "requester_branch")?);
+                evidence.insert(
+                    "requester_branch".into(),
+                    get_v(&witness, "requester_branch")?,
+                );
                 evidence.insert("holder".into(), sv(&detail));
                 evidence.insert("skipped_worktrees".into(), skipped_of(&probe)?);
                 let mut message = format!(
@@ -1326,7 +1379,12 @@ pub fn evaluate_lifecycle(
                         py_repr_str(&amendment_resolution_projection_sha256(&v.1)?),
                     );
                 }
-                let digests_json = digests_value(&elsewhere.iter().map(|v| (v.0.clone(), v.1.clone())).collect::<Vec<_>>())?;
+                let digests_json = digests_value(
+                    &elsewhere
+                        .iter()
+                        .map(|v| (v.0.clone(), v.1.clone()))
+                        .collect::<Vec<_>>(),
+                )?;
                 return Err(refusal(
                     "AmendmentResolutionConflictError",
                     format!(
@@ -1490,7 +1548,14 @@ pub fn enforce_claim_lifecycle(
     repo_root: &Path,
     work_item_id: &str,
 ) -> R<()> {
-    evaluate_lifecycle(git, temp, repo_root, work_item_id, LIFECYCLE_SIDE_CLAIM, None)?;
+    evaluate_lifecycle(
+        git,
+        temp,
+        repo_root,
+        work_item_id,
+        LIFECYCLE_SIDE_CLAIM,
+        None,
+    )?;
     Ok(())
 }
 
@@ -1503,7 +1568,8 @@ fn held_error(work_item_id: &str, seq: usize, witness: &Option<Value>, digest: &
         None => "None".to_owned(),
         Some(w) => format!(
             "({}, {})",
-            repr_get(w, "status").or_else(|_| Ok::<_, Error>(py_repr_value(py_subscript(w, "status")?)))?,
+            repr_get(w, "status")
+                .or_else(|_| Ok::<_, Error>(py_repr_value(py_subscript(w, "status")?)))?,
             py_str_value(py_subscript(w, "amendment_seq")?)
         ),
     };
@@ -1572,11 +1638,12 @@ pub fn reserve_amendment_resolution(
             true
         };
         if stale {
-            let unrecorded = if is_status(AMENDMENT_WITNESS_NONE) || is_status(AMENDMENT_WITNESS_RESOLVED) {
-                unrecorded_local_amendment(&path_text(repo_root), &sv(work_item_id), &witness)?
-            } else {
-                None
-            };
+            let unrecorded =
+                if is_status(AMENDMENT_WITNESS_NONE) || is_status(AMENDMENT_WITNESS_RESOLVED) {
+                    unrecorded_local_amendment(&path_text(repo_root), &sv(work_item_id), &witness)?
+                } else {
+                    None
+                };
             let evidence = Some(obj(vec![
                 ("seq", Value::from(seq)),
                 ("witness_status", status.clone()),
@@ -1858,14 +1925,27 @@ pub fn release_amendment_resolution(
         }
         let branch = get_v(reservation, "resolver_branch")?;
         if !branch.is_null() {
-            let tip = t::rev_sha(git, repo_root, &format!("refs/heads/{}", py_str_value(&branch)))?;
+            let tip = t::rev_sha(
+                git,
+                repo_root,
+                &format!("refs/heads/{}", py_str_value(&branch)),
+            )?;
             if let Some(tip) = tip.filter(|t| !t.is_empty()) {
-                if shows_resolved(committed_view(git, repo_root, &tip, work_item_id)?.as_ref(), seq)? {
+                if shows_resolved(
+                    committed_view(git, repo_root, &tip, work_item_id)?.as_ref(),
+                    seq,
+                )? {
                     return Ok(Some(witness));
                 }
             }
         }
-        Ok(Some(d::rollback_witness(git, temp, repo_root, work_item_id, &witness)?))
+        Ok(Some(d::rollback_witness(
+            git,
+            temp,
+            repo_root,
+            work_item_id,
+            &witness,
+        )?))
     })
 }
 
@@ -1898,7 +1978,9 @@ pub fn clear_witness(
         let raw = b::read_amendment_witness_bytes(git, repo_root, work_item_id)?;
         let witness = d::read_amendment_witness(git, repo_root, work_item_id)?;
         let witness = match witness {
-            Some(w) if matches!(py_subscript(&w, "status")?, Value::String(s) if s == expected_status) => w,
+            Some(w) if matches!(py_subscript(&w, "status")?, Value::String(s) if s == expected_status) => {
+                w
+            }
             other => {
                 let shown = match &other {
                     None => "None".to_owned(),
@@ -1938,7 +2020,10 @@ pub fn clear_witness(
             let (found, _unreadable) =
                 resolution_visible_anywhere(git, repo_root, work_item_id, &witness, &probe)?;
             if !found.is_empty() {
-                ("live".to_owned(), "a resolution of this seq is committed".to_owned())
+                (
+                    "live".to_owned(),
+                    "a resolution of this seq is committed".to_owned(),
+                )
             } else {
                 c::reservation_liveness(git, &witness, &probe)?
             }
@@ -1995,4 +2080,107 @@ pub fn clear_amendment_resolution(
         AMENDMENT_WITNESS_RESOLVING,
         Clear::Resolution,
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn dict_displays_keep_the_first_position_and_the_last_value() {
+        let mut pairs = Vec::new();
+        dict_put(&mut pairs, "'a'".into(), "1".into());
+        dict_put(&mut pairs, "'b'".into(), "2".into());
+        dict_put(&mut pairs, "'a'".into(), "3".into());
+        assert_eq!(repr_dict(&pairs), "{'a': 3, 'b': 2}");
+        assert_eq!(repr_dict(&[]), "{}");
+        assert_eq!(repr_pair("p", "HEAD"), "('p', 'HEAD')");
+    }
+
+    #[test]
+    fn a_seq_is_an_index_like_python_compares_it() {
+        assert_eq!(seq_of(&json!(3)).unwrap(), 3);
+        assert_eq!(seq_of(&json!(true)).unwrap(), 1);
+        assert_eq!(seq_of(&json!(false)).unwrap(), 0);
+        // beyond every history, either way
+        assert_eq!(seq_of(&json!(10u64.pow(19))).unwrap(), i64::MAX);
+        assert_eq!(seq_of(&json!(-(10i128.pow(25)))).unwrap(), i64::MIN);
+        let e = seq_of(&json!("1")).unwrap_err();
+        assert_eq!(
+            e.message(),
+            "'>=' not supported between instances of 'str' and 'int'"
+        );
+    }
+
+    #[test]
+    fn a_tuple_holding_a_list_or_a_dict_is_unhashable() {
+        assert!(hash_tuple_check(&json!(null)).is_ok());
+        assert!(hash_tuple_check(&json!("b")).is_ok());
+        assert!(hash_tuple_check(&json!(5)).is_ok());
+        for (v, t) in [(json!([1]), "list"), (json!({"a": 1}), "dict")] {
+            assert_eq!(
+                hash_tuple_check(&v).unwrap_err().message(),
+                format!("cannot use 'tuple' as a set element (unhashable type: '{t}')")
+            );
+        }
+    }
+
+    #[test]
+    fn a_set_of_values_counts_one_per_python_key() {
+        assert_eq!(
+            distinct_count(&[json!(1), json!(true), json!("1")]).unwrap(),
+            2
+        );
+        assert_eq!(distinct_count(&[]).unwrap(), 0);
+        assert_eq!(
+            distinct_count(&[json!(["x"])]).unwrap_err().message(),
+            "cannot use 'list' as a set element (unhashable type: 'list')"
+        );
+    }
+
+    #[test]
+    fn an_item_view_round_trips_through_its_dict() {
+        let view = ItemView {
+            history: vec![json!({"requested_at": "t"})],
+            amendment_base_commit: json!("b0"),
+            state_revision: json!(4),
+        };
+        assert_eq!(view_of(Some(view.to_value())), Some(view));
+        assert_eq!(view_of(None), None);
+    }
+
+    #[test]
+    fn a_probed_worktree_path_must_be_a_string() {
+        let record = json!({"path": "/p", "branch": null});
+        assert_eq!(probe_str(&record, "path").unwrap(), "/p");
+        assert!(probe_str(&record, "branch").is_err());
+        assert_eq!(
+            probe_str(&record, "missing").unwrap_err().class_name(),
+            "KeyError"
+        );
+    }
+
+    #[test]
+    fn a_refusal_without_evidence_carries_an_empty_dict() {
+        let e = refusal("AmendmentInFlightError", "m".into(), None);
+        match e {
+            Error::Workflow(w) => {
+                assert!(
+                    matches!(w.attr("evidence"), Some(crate::errors::Attr::Json(v)) if v == &json!({}))
+                )
+            }
+            other => panic!("{other:?}"),
+        }
+    }
+
+    #[test]
+    fn the_digests_of_the_visible_resolutions_are_keyed_by_source() {
+        let entry = json!({"requested_at": "t", "resolved_at_plan_revision": 3, "reconciliation_outcome": "ok", "resolved_review_content_id": "rc"});
+        let shown =
+            digests_value(&[("a".into(), entry.clone()), ("a".into(), entry.clone())]).unwrap();
+        assert_eq!(shown.as_object().unwrap().len(), 1);
+        let open = json!({"requested_at": "t", "resolved_at_plan_revision": null});
+        assert!(digests_value(&[("a".into(), open)]).is_err());
+    }
 }

@@ -85,12 +85,25 @@ macro_rules! wid {
     };
 }
 
+macro_rules! tri {
+    ($e:expr, $root:expr) => {
+        match $e? {
+            Ok(v) => v,
+            Err(e) => return Ok(Some(wframe($root, Err(e)))),
+        }
+    };
+}
+
 /// `"@probe"` is the live probe, anything else the case's own (expanded) probe.
-fn probe_arg(git: &dyn GitRunner, a: &Args<'_>, i: usize, root: &str) -> Result<Value, BadRequest> {
+fn probe_arg(
+    git: &dyn GitRunner,
+    a: &Args<'_>,
+    i: usize,
+    root: &str,
+) -> Result<Result<Value, Error>, BadRequest> {
     match a.raw(i, "probe")? {
-        Value::String(s) if s == "@probe" => b::probe_worktrees(git, Path::new(root))
-            .map_err(|e| BadRequest(format!("@probe: {}", raised_text(&e)))),
-        other => subst(git, other, root),
+        Value::String(s) if s == "@probe" => Ok(b::probe_worktrees(git, Path::new(root))),
+        other => Ok(Ok(subst(git, other, root)?)),
     }
 }
 
@@ -102,14 +115,13 @@ fn witness_arg(
     name: &str,
     root: &str,
     id: &str,
-) -> Result<Value, BadRequest> {
+) -> Result<Result<Value, Error>, BadRequest> {
     match a.raw(i, name)? {
         Value::String(s) if s == "@witness" => {
             Ok(d::read_amendment_witness(git, Path::new(root), id)
-                .map_err(|e| BadRequest(format!("@witness: {}", raised_text(&e))))?
-                .unwrap_or(Value::Null))
+                .map(|w| w.unwrap_or(Value::Null)))
         }
-        other => subst(git, other, root),
+        other => Ok(Ok(subst(git, other, root)?)),
     }
 }
 
@@ -121,12 +133,14 @@ fn evidence_arg(
     i: usize,
     root: &str,
     id: &str,
-) -> Result<Option<Value>, BadRequest> {
+) -> Result<Result<Option<Value>, Error>, BadRequest> {
     let mut evidence = match a.opt(i, "evidence") {
-        None | Some(Value::Null) => return Ok(None),
+        None | Some(Value::Null) => return Ok(Ok(None)),
         Some(Value::String(s)) if s == "@evidence" => {
-            d::takeover_evidence(git, Path::new(root), id)
-                .map_err(|e| BadRequest(format!("@evidence: {}", raised_text(&e))))?
+            match d::takeover_evidence(git, Path::new(root), id) {
+                Ok(v) => v,
+                Err(e) => return Ok(Err(e)),
+            }
         }
         Some(other) => subst(git, other, root)?,
     };
@@ -142,7 +156,7 @@ fn evidence_arg(
             m.shift_remove(k);
         }
     }
-    Ok(Some(evidence))
+    Ok(Ok(Some(evidence)))
 }
 
 /// A `"@literal:KIND"` marker, or the value itself.
@@ -153,14 +167,18 @@ fn literal_arg(
     evidence: Option<&Value>,
 ) -> Result<Value, BadRequest> {
     let Some(v) = v else { return Ok(Value::Null) };
-    let Value::String(s) = v else { return Ok(v.clone()) };
+    let Value::String(s) = v else {
+        return Ok(v.clone());
+    };
     let Some(kind) = s.strip_prefix("@literal:") else {
         return Ok(v.clone());
     };
     let evidence = evidence.ok_or_else(|| BadRequest("@literal needs evidence".into()))?;
     let made = match kind {
         "takeover" => takeover_authorization_literal(&lc::sv(id), evidence, &lc::sv(cid)),
-        "guard-release" => guard_release_authorization_literal(py_subscript(evidence, "guard").map_err(|e| BadRequest(e.to_string()))?),
+        "guard-release" => guard_release_authorization_literal(
+            py_subscript(evidence, "guard").map_err(|e| BadRequest(e.to_string()))?,
+        ),
         "recovery" => abandoned_guard_recovery_authorization_literal(&lc::sv(id), evidence),
         other => return bad(format!("unknown literal marker {other}")),
     };
@@ -284,8 +302,8 @@ pub fn dispatch(
             let r = root_str(0)?;
             run_setup(&git, &a, r)?;
             let id = wid!(a, 1, r);
-            let witness = witness_arg(&git, &a, 2, "witness", r, id)?;
-            let probe = probe_arg(&git, &a, 3, r)?;
+            let witness = tri!(witness_arg(&git, &a, 2, "witness", r, id), r);
+            let probe = tri!(probe_arg(&git, &a, 3, r), r);
             let result = match name {
                 "open_witness_liveness" => {
                     lc::open_witness_liveness(&git, root(0)?, id, &witness, &probe)
@@ -318,7 +336,11 @@ pub fn dispatch(
                             .iter()
                             .filter_map(|r| {
                                 let r = r.as_array()?;
-                                Some((r.first()?.as_i64()?, r.get(1)?.as_str()?.to_owned(), r.get(2)?.clone()))
+                                Some((
+                                    r.first()?.as_i64()?,
+                                    r.get(1)?.as_str()?.to_owned(),
+                                    r.get(2)?.clone(),
+                                ))
                             })
                             .collect(),
                         _ => Vec::new(),
@@ -326,7 +348,11 @@ pub fn dispatch(
                     lc::lagging_checks(
                         &git,
                         id,
-                        if witness.is_null() { None } else { Some(&witness) },
+                        if witness.is_null() {
+                            None
+                        } else {
+                            Some(&witness)
+                        },
                         &probe,
                         &derivable,
                     )
@@ -339,12 +365,15 @@ pub fn dispatch(
             let r = root_str(0)?;
             run_setup(&git, &a, r)?;
             let id = wid!(a, 1, r);
-            let probe = probe_arg(&git, &a, 2, r)?;
+            let probe = tri!(probe_arg(&git, &a, 2, r), r);
             let here = match a.opt(3, "here") {
                 None | Some(Value::Null) => None,
                 Some(Value::String(s)) if s == "@here" => {
-                    let top = t::git_identity(&git, root(0)?).map_err(|e| BadRequest(e.to_string()))?.2;
-                    let gd = t::worktree_git_dir(&git, root(0)?).map_err(|e| BadRequest(e.to_string()))?;
+                    let top = t::git_identity(&git, root(0)?)
+                        .map_err(|e| BadRequest(e.to_string()))?
+                        .2;
+                    let gd = t::worktree_git_dir(&git, root(0)?)
+                        .map_err(|e| BadRequest(e.to_string()))?;
                     t::find_probed_worktree(&git, &probe, &lc::sv(&top), &lc::sv(&gd))
                         .map_err(|e| BadRequest(e.to_string()))?
                 }
@@ -369,7 +398,7 @@ pub fn dispatch(
                 match name {
                     "bootstrap_amendment_witness" => {
                         let probe = probe_arg(&git, &a, 2, r)
-                            .map_err(|e| Error::builtin("RuntimeError", e.0))?;
+                            .map_err(|e| Error::builtin("RuntimeError", e.0))??;
                         lc::bootstrap_amendment_witness(&git, &tmp, root(0).unwrap(), id, &probe)
                     }
                     "evaluate_lifecycle" => {
@@ -402,7 +431,10 @@ pub fn dispatch(
             run_setup(&git, &a, r)?;
             let id = wid!(a, 1, r);
             let journal = subst(&git, a.raw(2, "journal")?, r)?;
-            wframe(r, lc::assert_amendment_resolution_held(&git, root(0)?, id, &journal))
+            wframe(
+                r,
+                lc::assert_amendment_resolution_held(&git, root(0)?, id, &journal),
+            )
         }
         "reserve_amendment_resolution" => {
             let r = root_str(0)?;
@@ -412,8 +444,15 @@ pub fn dispatch(
             let tmp = fixed();
             wframe(
                 r,
-                lc::reserve_amendment_resolution(&git, &tmp, root(0)?, id, &journal, text(3, "now")?)
-                    .map(|v| v.unwrap_or(Value::Null)),
+                lc::reserve_amendment_resolution(
+                    &git,
+                    &tmp,
+                    root(0)?,
+                    id,
+                    &journal,
+                    text(3, "now")?,
+                )
+                .map(|v| v.unwrap_or(Value::Null)),
             )
         }
         "advance_amendment_witness" => {
@@ -444,8 +483,14 @@ pub fn dispatch(
             let tmp = fixed();
             wframe(
                 r,
-                lc::release_amendment_resolution(&git, &tmp, root(0)?, id, a.raw(2, "journal_tokens")?)
-                    .map(|v| v.unwrap_or(Value::Null)),
+                lc::release_amendment_resolution(
+                    &git,
+                    &tmp,
+                    root(0)?,
+                    id,
+                    a.raw(2, "journal_tokens")?,
+                )
+                .map(|v| v.unwrap_or(Value::Null)),
             )
         }
         "clear_witness" | "clear_amendment_witness" | "clear_amendment_resolution" => {
@@ -456,18 +501,19 @@ pub fn dispatch(
             let auth = match a.raw(2, "user_authorization")? {
                 Value::String(s) if s.starts_with("@clear-literal:") => {
                     let digest = b::witness_sha256(&git, root(0)?, id)
-                        .map_err(|e| BadRequest(format!("@clear-literal: {}", raised_text(&e))));
-                    match digest {
-                        Ok(d) => {
-                            let literal = if s.ends_with("witness") {
-                                crate::pure_state::amendment::amendment_witness_clear_literal(&lc::sv(id), &lc::sv(&d))
-                            } else {
-                                crate::pure_state::amendment::amendment_resolution_clear_literal(&lc::sv(id), &lc::sv(&d))
-                            };
-                            Value::String(literal)
-                        }
-                        Err(e) => return Err(e),
-                    }
+                        .map_err(|e| BadRequest(format!("@clear-literal: {}", raised_text(&e))))?;
+                    let literal = if s.ends_with("witness") {
+                        crate::pure_state::amendment::amendment_witness_clear_literal(
+                            &lc::sv(id),
+                            &lc::sv(&digest),
+                        )
+                    } else {
+                        crate::pure_state::amendment::amendment_resolution_clear_literal(
+                            &lc::sv(id),
+                            &lc::sv(&digest),
+                        )
+                    };
+                    Value::String(literal)
                 }
                 other => subst(&git, other, r)?,
             };
@@ -483,7 +529,15 @@ pub fn dispatch(
                         "witness" => lc::Clear::Witness,
                         _ => lc::Clear::Resolution,
                     };
-                    lc::clear_witness(&git, &tmp, root(0)?, id, &auth, a.string(3, "expected_status")?, which)
+                    lc::clear_witness(
+                        &git,
+                        &tmp,
+                        root(0)?,
+                        id,
+                        &auth,
+                        a.string(3, "expected_status")?,
+                        which,
+                    )
                 }
             };
             wframe(r, result)
@@ -495,13 +549,20 @@ pub fn dispatch(
             let tmp = fixed();
             wframe(
                 r,
-                cl::claim_checkpoint(&git, &tmp, &ids, root(0)?, id, text(2, "checkpoint_id")?, text(3, "now")?),
+                cl::claim_checkpoint(
+                    &git,
+                    &tmp,
+                    &ids,
+                    root(0)?,
+                    id,
+                    text(2, "checkpoint_id")?,
+                    text(3, "now")?,
+                ),
             )
         }
         "adopt_claim" => {
             let r = root_str(0)?;
             run_setup(&git, &a, r)?;
-            let id = wid!(a, 1, r);
             let tmp = fixed();
             wframe(
                 r,
@@ -510,7 +571,7 @@ pub fn dispatch(
                     &tmp,
                     &ids,
                     root(0)?,
-                    id,
+                    a.raw(1, "work_item_id")?,
                     text(2, "checkpoint_id")?,
                     text(3, "now")?,
                     a.optional_string(4, "state_rel_path")?,
@@ -563,7 +624,20 @@ pub fn dispatch(
             let cid = text(2, "checkpoint_id")?;
             let now = text(3, "now")?;
             let tmp = fixed();
-            let evidence = evidence_arg(&git, &a, if name == "take_over_claim_window" { 4 } else { 5 }, r, id)?;
+            let evidence = tri!(
+                evidence_arg(
+                    &git,
+                    &a,
+                    if name == "take_over_claim_window" {
+                        4
+                    } else {
+                        5
+                    },
+                    r,
+                    id
+                ),
+                r
+            );
             let result = match name {
                 "take_over_claim_window" => {
                     let observed = subst(&git, a.raw(5, "observed_oid")?, r)?;
@@ -582,7 +656,8 @@ pub fn dispatch(
                     )
                 }
                 "recover_abandoned_destructive_guard" => {
-                    let auth = literal_arg(a.opt(4, "user_authorization"), id, cid, evidence.as_ref())?;
+                    let auth =
+                        literal_arg(a.opt(4, "user_authorization"), id, cid, evidence.as_ref())?;
                     cl::recover_abandoned_destructive_guard(
                         &git,
                         &tmp,
@@ -596,9 +671,14 @@ pub fn dispatch(
                     )
                 }
                 _ => {
-                    let auth = literal_arg(a.opt(4, "user_authorization"), id, cid, evidence.as_ref())?;
-                    let guard_auth =
-                        literal_arg(a.opt(6, "guard_release_authorization"), id, cid, evidence.as_ref())?;
+                    let auth =
+                        literal_arg(a.opt(4, "user_authorization"), id, cid, evidence.as_ref())?;
+                    let guard_auth = literal_arg(
+                        a.opt(6, "guard_release_authorization"),
+                        id,
+                        cid,
+                        evidence.as_ref(),
+                    )?;
                     cl::take_over_claim(
                         &git,
                         &tmp,
