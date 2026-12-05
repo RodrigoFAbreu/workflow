@@ -908,8 +908,7 @@ GP-2 (above) are reused, not copied: `_work_item`, `_with_evidence`, `_next_seq`
 | `ingest_pr_facts` | `forge.origin_repository` (only with a falsy `repository`) | `remote get-url origin`, text mode | no |
 | `evaluate_gate` | GP-2's `effective_policy` | GP-2's calls | as there |
 
-`is_ancestor` passes both values into the argv exactly as the Python does: no validation, no
-`--end-of-options`, no `--`. A value that is not a `str` is `subprocess`'s `TypeError: expected str,
+`is_ancestor` passes both values into the argv exactly as the Python does, unvalidated. A value that is not a `str` is `subprocess`'s `TypeError: expected str,
 bytes or os.PathLike object, not <type>` and a NUL its `ValueError: embedded null byte`, checked item
 by item in argv order (the ancestor first), as `_posixsubprocess` converts them; both come before
 any `cwd` failure. A stored fact's `head`, a recorded `reviewed_content_commit` or a
@@ -1010,11 +1009,12 @@ entry point, and no statement depends on a race.
 - **Cases.** 434 in the full set, committed before the trim in two commits of this branch (404,
   then 30 more that the first mutation run asked for, with the plan and technical gate cases
   re-recorded once their feedback file moved to the scoped `.ai-review/<id>/feedback/` path): 418
-  `gp3-*` and 16 `ps-*-native*` / `ps-*-seam-null-*`. The trim keeps 379 (363 `gp3-*`, all 16
-  `ps-*`): the first case (by id) of each group (rust op, exact recorded stdout, set of Python
+  `gp3-*` and 16 `ps-*-native*` / `ps-*-seam-null-*`. The trim kept 379 (363 `gp3-*`, all 16
+  `ps-*`), and one `is_ancestor` case was dropped afterwards because its result depended on the git
+  installation, so 378 remain (362 `gp3-*`). The trim kept: the first case (by id) of each group (rust op, exact recorded stdout, set of Python
   arcs), cases whose name marks a boundary value (`-null`, `-int`, `-true`, `-list`, `-empty`,
   `-unicode`, `-nul`, `-trailing-newline`, `-two-newlines`, `-64`, `-65`, `-upper`, `-short`,
-  `-long`, `-str`, `-dict`, `-big`, `-unhashable`, `-equals-one`, `-option-like`) at most three per
+  `-long`, `-str`, `-dict`, `-big`, `-unhashable`, `-equals-one`) at most three per
   op and output, and 13 cases kept only because they alone kill a mutant. Every case builds the
   same seven-commit repository (`main`: c0, c1 with the artifact declarations, c2 with a protected
   change, c3 with an excluded one; `twin` off c1 with c2's tree; `ahead` off c3 with another
@@ -1025,14 +1025,15 @@ entry point, and no statement depends on a race.
   reached; the same 341 and 560 with the full set and with the kept set.
 - **Mutants.** 189 hand-written mutants of `gate_policy_evidence_git.rs`, `approval_is_current` and
   the shim's seam choice: argument and check order, `py_truthy` against `is None`, Python's `==`
-  against `serde_json`'s, the regex and its `$`, the argv of `merge-base` (swapped, with
-  `--end-of-options`, checked), the refusal codes and texts, `repr` against `str`, the key orders,
+  against `serde_json`'s, the regex and its `$`, the argv of `merge-base` (swapped, extended,
+  checked), the refusal codes and texts, `repr` against `str`, the key orders,
   the fact digest's excluded keys, slots and provenance, the cause and invalidation tables' order,
   the acceptance requirements, `obtainable` and `satisfiable_after_query`, the plan-bundle fallback,
   the ledger, the human gate.
-  - 165 are killed by the full set, and the kept set kills the same 165.
-  - 17 are killed only by `tests/gate_policy_evidence_git_calls.rs`: 15 key orders the frames cannot
-    show, and `approval_is_current`'s two (its key order of evaluation, and `KeyError` against
+  - 164 are killed by the full set, and the kept set kills the same 164.
+  - 18 are killed only by `tests/gate_policy_evidence_git_calls.rs`: 15 key orders the frames cannot
+    show, one that changes only the argv of `merge-base` (the test pins every argv), and
+    `approval_is_current`'s two (its key order of evaluation, and `KeyError` against
     `False` for a record without `approved_review_content_id`), which `_evaluate_acceptance`'s
     catch-all hides from every case.
   - 7 are equivalent over the whole input domain:

@@ -265,7 +265,7 @@ fn argv_item(value: &Value) -> R<&str> {
 
 /// `is_ancestor(repo_root, ancestor, descendant)` (line 1502): `git merge-base --is-ancestor
 /// <ancestor> <descendant>`, unchecked, status 0. The two values go into the argv as they are,
-/// with no validation and no `--end-of-options`, as in the Python.
+/// unvalidated, as in the Python.
 pub fn is_ancestor(cx: Gp<'_>, repo_root: &Path, ancestor: &Value, descendant: &Value) -> R<bool> {
     let a = argv_item(ancestor)?;
     let d = argv_item(descendant)?;

@@ -191,7 +191,7 @@ step("anchor", lambda: g.anchor_of(root, "wi", item))
 step("anchor-reviewed-head", lambda: g.anchor_of(root, "wi", {**item, "technical_approval": None, "reviewed_implementation_head": sha["c2"]}))
 for label in ("c3", "c4", "c1", "t1"):
     step("position-" + label, lambda label=label: g.position_of(root, "wi", item, sha[label]))
-step("position-given", lambda: g.position_of(root, "wi", item, "--help", identity_at_head="other"))
+step("position-given", lambda: g.position_of(root, "wi", item, "no-such-rev", identity_at_head="other"))
 step("require", lambda: g._require_head(root, sha["c4"], "pr"))
 step("functional", lambda: g.ingest_functional_evidence(root, state, "wi", record, now="n1"))
 state = out[-2][1][0]
@@ -293,7 +293,7 @@ fn rust_sequence(root: &Path, py: &Value) -> Value {
             root,
             &wi,
             item,
-            &json!("--help"),
+            &json!("no-such-rev"),
             &json!("other"),
             &Value::Null,
         ),
