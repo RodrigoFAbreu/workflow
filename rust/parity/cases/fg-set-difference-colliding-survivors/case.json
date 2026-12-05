@@ -1,0 +1,39 @@
+{
+  "id": "fg-set-difference-colliding-survivors",
+  "kind": "function",
+  "description": "list(frozenset(src) - frozenset(excluded)) on set_difference's new-table branch with colliding survivors: they are added while iterating the source table in slot order (seed-stable under PYTHONHASHSEED 0..7)",
+  "function": {
+    "python": "parity_wrappers.fg_set_difference",
+    "rust_op": "git.set_difference",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      160,
+      48,
+      "m",
+      451386,
+      33,
+      true,
+      null
+    ],
+    [
+      1361,
+      1123,
+      1769,
+      1903,
+      1511,
+      1364,
+      1299,
+      1221,
+      1682,
+      "m"
+    ]
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

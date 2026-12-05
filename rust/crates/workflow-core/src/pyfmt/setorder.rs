@@ -373,11 +373,13 @@ impl OrderedSet {
             }
             return result.entries().into_iter().map(|(_, _, v)| v).collect();
         }
-        // otherwise a new set of the survivors, added in the source's iteration order
+        // otherwise a new set of the survivors, added while iterating the source table: its slot
+        // order for the non-`str` members (the `str` members, absent from the table, have no
+        // observable place here once none of them survives)
         let mut table = Table::new();
-        for (k, v) in &kept {
-            if let Some(hash) = py_hash(v) {
-                table.add(hash, k.clone(), v.clone());
+        for (hash, k, v) in self.table.entries() {
+            if keep(&k) {
+                table.add(hash, k, v);
             }
         }
         table.entries().into_iter().map(|(_, _, v)| v).collect()
