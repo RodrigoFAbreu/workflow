@@ -9,6 +9,8 @@
 
 use std::sync::Mutex;
 
+use crate::fingerprint_manifest::is_hex_lower;
+
 /// A source of `uuid4().hex`-shaped identifiers.
 pub trait IdSource {
     fn next_hex(&self) -> String;
@@ -36,7 +38,7 @@ impl FixedId {
     /// Panics unless `hex` is 32 lowercase hexadecimal characters.
     pub fn new(hex: &str) -> Self {
         assert!(
-            is_hex32(hex),
+            is_hex_lower(hex, 32),
             "not a 32-character lowercase hex id: {hex:?}"
         );
         FixedId(hex.to_owned())
@@ -73,10 +75,6 @@ impl IdSource for SequenceIds {
     }
 }
 
-fn is_hex32(s: &str) -> bool {
-    s.len() == 32 && s.bytes().all(|c| matches!(c, b'0'..=b'9' | b'a'..=b'f'))
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -85,7 +83,7 @@ mod tests {
     fn system_ids_have_uuid4_shape() {
         let a = SystemIds.next_hex();
         let b = SystemIds.next_hex();
-        assert!(is_hex32(&a));
+        assert!(is_hex_lower(&a, 32));
         assert_ne!(a, b);
         assert_eq!(&a[12..13], "4");
         assert!(matches!(&a[16..17], "8" | "9" | "a" | "b"));

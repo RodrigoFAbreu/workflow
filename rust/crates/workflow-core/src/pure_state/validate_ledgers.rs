@@ -9,12 +9,12 @@ use serde_json::Value;
 
 use super::validate_gate::{CAUSES, REOPENABLE_PHASES, SOURCE_WORKFLOW_GH};
 use super::validate_leaf::{
-    get, hex_fullmatch, in_frozenset, in_tuple, is_dict_with_keys, is_plain_int, repr_list,
-    repr_sorted,
+    get, in_frozenset, in_tuple, is_dict_with_keys, is_plain_int, repr_list, repr_sorted,
 };
 use crate::constants as c;
 use crate::errors::WorkflowError;
 use crate::fingerprint_constants::OPTIONAL_FINDING_TEXT_LIMIT;
+use crate::fingerprint_manifest::is_hex_lower;
 use crate::pyfmt::ops::{py_iter, PySet};
 use crate::pyfmt::{py_repr_str, py_strip, py_truthy, py_type_name};
 
@@ -58,7 +58,7 @@ pub fn acceptance_satisfaction_errors(record: &Value) -> Vec<String> {
     let mut errors = Vec::new();
     let digest_ok = rec["policy_digest"]
         .as_str()
-        .is_some_and(|d| hex_fullmatch(d, 64));
+        .is_some_and(|d| is_hex_lower(d, 64));
     if !digest_ok {
         errors.push("acceptance_satisfaction.policy_digest must be 64 hex".to_string());
     }
@@ -129,7 +129,7 @@ pub fn optional_findings_errors(ledger: &Value) -> Vec<String> {
             .strip_suffix('\n')
             .unwrap_or(key)
             .strip_prefix("F-")
-            .is_some_and(|rest| hex_fullmatch(rest, 12));
+            .is_some_and(|rest| is_hex_lower(rest, 12));
         if !key_ok {
             problems.push(format!(
                 "optional_findings key {key_repr} is not F- and 12 lowercase hex characters"
@@ -145,7 +145,7 @@ pub fn optional_findings_errors(ledger: &Value) -> Vec<String> {
         let (digest, text, raised) = (&entry["digest"], &entry["text"], &entry["raised"]);
         let digest_ok = digest
             .as_str()
-            .is_some_and(|d| hex_fullmatch(d, 64) && *key == format!("F-{}", &d[..12]));
+            .is_some_and(|d| is_hex_lower(d, 64) && *key == format!("F-{}", &d[..12]));
         if !digest_ok {
             problems.push(format!(
                 "optional_findings[{key_repr}].digest must be 64 hex characters matching the key"
@@ -260,13 +260,13 @@ pub fn reopenings_errors(
         }
         if !entry["pr_head"]
             .as_str()
-            .is_some_and(|s| hex_fullmatch(s, 40))
+            .is_some_and(|s| is_hex_lower(s, 40))
         {
             errors.push(format!("{label}.pr_head must be 40 hex"));
         }
         if !entry["fact_id"]
             .as_str()
-            .is_some_and(|s| hex_fullmatch(s, 64))
+            .is_some_and(|s| is_hex_lower(s, 64))
         {
             errors.push(format!("{label}.fact_id must be 64 hex"));
         }
