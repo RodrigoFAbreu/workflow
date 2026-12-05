@@ -1,0 +1,23 @@
+{
+  "id": "ps-finding-label-raised-error-before-text-error",
+  "kind": "function",
+  "description": "raised-error-before-text-error",
+  "function": {
+    "python": "workflow_state._finding_label",
+    "rust_op": "pure_state._finding_label",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "raised": [],
+      "text": 5,
+      "key": "k"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

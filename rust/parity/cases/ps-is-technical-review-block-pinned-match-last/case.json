@@ -1,0 +1,29 @@
+{
+  "id": "ps-is-technical-review-block-pinned-match-last",
+  "kind": "function",
+  "description": "match-last",
+  "function": {
+    "python": "workflow_state.is_technical_review_block_pinned",
+    "rust_op": "pure_state.is_technical_review_block_pinned",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "technical_review_block_pins": [
+        {
+          "bundle_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        {
+          "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    },
+    "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

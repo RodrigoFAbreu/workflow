@@ -1,0 +1,20 @@
+{
+  "id": "ps-milestone-complete-gate-reachable-not-terminal-returns-input-emptylist",
+  "kind": "function",
+  "description": "not-terminal-returns-input-emptylist",
+  "function": {
+    "python": "workflow_state.milestone_complete_gate_reachable",
+    "rust_op": "pure_state.milestone_complete_gate_reachable",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "phase": "AWAITING_FUNCTIONAL_REVIEW",
+    "is_terminal": []
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

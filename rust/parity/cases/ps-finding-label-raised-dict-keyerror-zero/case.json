@@ -1,0 +1,26 @@
+{
+  "id": "ps-finding-label-raised-dict-keyerror-zero",
+  "kind": "function",
+  "description": "raised-dict-keyerror-zero",
+  "function": {
+    "python": "workflow_state._finding_label",
+    "rust_op": "pure_state._finding_label",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "key": "F-a",
+      "text": "a finding",
+      "raised": {
+        "a": 1
+      },
+      "disposition": null
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

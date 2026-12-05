@@ -1,0 +1,25 @@
+{
+  "id": "ps-technical-approval-gate-reachable-dirty-short-circuits-before-bad-stages",
+  "kind": "function",
+  "description": "dirty-short-circuits-before-bad-stages",
+  "function": {
+    "python": "workflow_state.technical_approval_gate_reachable",
+    "rust_op": "pure_state.technical_approval_gate_reachable",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "latest_round_status": "APPROVE",
+    "protected_path_dirty": true,
+    "head_matches_reviewed_implementation_head": true,
+    "governing_workflow_version": "2.2",
+    "implementation_review_stages": [],
+    "current_review_content_id": "9999999999999999999999999999999999999999999999999999999999999999",
+    "pinned_block": false
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

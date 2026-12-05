@@ -1,0 +1,29 @@
+{
+  "id": "ps-assert-gate-policy-fields-unchanged-or-tightened-fields-changed-unicode",
+  "kind": "function",
+  "description": "fields-changed-unicode",
+  "function": {
+    "python": "parity_wrappers.ps6_assert_gate_policy_fields_unchanged_or_tightened",
+    "rust_op": "pure_state.assert_gate_policy_fields_unchanged_or_tightened",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "abc"
+  ],
+  "kwargs": {
+    "seam": {
+      "assert_gate_policy_fields_unchanged_or_tightened": {
+        "raise": [
+          "GatePolicyFieldsChangedError",
+          "fé at 中: r"
+        ]
+      }
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

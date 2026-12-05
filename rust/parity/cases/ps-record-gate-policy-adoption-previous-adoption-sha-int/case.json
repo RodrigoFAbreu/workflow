@@ -1,0 +1,51 @@
+{
+  "id": "ps-record-gate-policy-adoption-previous-adoption-sha-int",
+  "kind": "function",
+  "description": "previous-adoption-sha-int",
+  "function": {
+    "python": "parity_wrappers.ps6_record_gate_policy_adoption",
+    "rust_op": "pure_state.record_gate_policy_adoption",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "gate_policy_adoption": {
+        "sha256": 7,
+        "history": []
+      }
+    }
+  ],
+  "kwargs": {
+    "policy": {
+      "schema_version": 1,
+      "human_approval": false
+    },
+    "confirmation": "gate_policy 1111111111",
+    "now": "2026-03-04T05:06:07Z",
+    "lowered": [],
+    "seam": {
+      "validate_policy": {
+        "ret": true
+      },
+      "policy_digest": {
+        "ret": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "validate_gate_policy_confirmation": {
+        "ret": true
+      },
+      "adoption_record_errors": {
+        "ret": []
+      },
+      "resolve_policy": {
+        "ret": {
+          "resolved": true
+        }
+      }
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ps-approval-gate-reachable-zero",
+  "kind": "function",
+  "description": "zero",
+  "function": {
+    "python": "workflow_state.approval_gate_reachable",
+    "rust_op": "pure_state.approval_gate_reachable",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    0
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -2012,6 +2012,8 @@ def ps_validate_state(state, registry=None, repo_root=None):
 # `plan_id`, `impl_id`, `effective`, `mode` are each the value the call answers or
 # `{"raise": [class, message]}`. An in-place writer answers the work item it changed.
 import contextlib  # noqa: E402
+import copy  # noqa: E402
+import io  # noqa: E402
 
 
 def _seam_exception(spec):
@@ -2175,3 +2177,133 @@ def ps4_assert_ingest_reviewer_model_admissible(repo_root, state, work_item_id, 
     with _ps3_seam(seam):
         return workflow_state.assert_ingest_reviewer_model_admissible(
             Path(repo_root), state, work_item_id, stage=stage, verdict=verdict, verdict_text=verdict_text)
+
+
+# --- slice 3c-4b: the acceptance, finding, reopen and gate-policy adoption helpers -------------
+_GP_SEAM_NAMES = (
+    "validate_policy", "resolve_policy", "policy_digest", "validate_gate_policy_confirmation",
+    "adoption_record_errors", "adoption_lowering", "assert_gate_policy_fields_unchanged_or_tightened",
+    "effective_policy", "reopen_candidate", "gate_evidence_of", "is_retired_legacy_item",
+    "pr_key_actionable", "position_of", "evidential_causes", "cause_key",
+)
+
+
+def _ps6_exception(spec):
+    """The exception of a canned `{"raise": [class, text]}`: `str(exc)` is `text` (an
+    `EvidenceRefusedError` takes its `code` from the text before the first ': ')."""
+    name, text = spec["raise"]
+    cls = getattr(workflow_state, name, None) or getattr(workflow_state.gate_policy, name)
+    exc = cls.__new__(cls)
+    Exception.__init__(exc, text)
+    if name == "EvidenceRefusedError":
+        exc.code = text.split(": ", 1)[0]
+    return exc
+
+
+def _ps6_answer(seam, key, what=None):
+    spec = (seam or {}).get(key)
+    if spec is None:
+        raise NotImplementedError("%s is not canned by this case" % (what or key))
+    if "raise" in spec:
+        raise _ps6_exception(spec)
+    return copy.deepcopy(spec["ret"])
+
+
+class _Ps6Raiser:
+    """`dict(raiser)` raises `exc`: a constant that cannot be read (`ACCEPTANCE_TRUST` canned as an error)."""
+
+    def __init__(self, exc):
+        self.exc = exc
+
+    def keys(self):
+        raise self.exc
+
+
+@contextlib.contextmanager
+def _ps6_seam(seam):
+    gp = workflow_state.gate_policy
+    names = _GP_SEAM_NAMES + ("ACCEPTANCE_TRUST",)
+    saved = {n: getattr(gp, n) for n in names}
+    calls = {"digest": 0}
+
+    def digest(*a, **kw):
+        n = calls["digest"]
+        calls["digest"] += 1
+        if n > 0 and "policy_digest_resolved" in (seam or {}):
+            return _ps6_answer(seam, "policy_digest_resolved", "policy_digest")
+        return _ps6_answer(seam, "policy_digest")
+
+    def retired(*a, **kw):
+        spec = (seam or {}).get("is_retired_legacy_item")
+        return False if spec is None else spec["ret"]
+
+    for n in _GP_SEAM_NAMES:
+        setattr(gp, n, lambda *a, _n=n, **kw: _ps6_answer(seam, _n))
+    gp.policy_digest = digest
+    gp.is_retired_legacy_item = retired
+    try:
+        spec = (seam or {}).get("acceptance_trust")
+        if spec is None:
+            gp.ACCEPTANCE_TRUST = _Ps6Raiser(NotImplementedError("acceptance_trust is not canned by this case"))
+        elif "raise" in spec:
+            gp.ACCEPTANCE_TRUST = _Ps6Raiser(_ps6_exception(spec))
+        else:
+            gp.ACCEPTANCE_TRUST = spec["ret"]
+        yield
+    finally:
+        for n, v in saved.items():
+            setattr(gp, n, v)
+
+
+def ps6__acceptance_reachability_blocker(repo_root, work_item_id, work_item):
+    return workflow_state._acceptance_reachability_blocker(Path(repo_root), work_item_id, work_item)
+
+
+def ps6_assert_finding_dispositions_recorded(repo_root, state, work_item_id):
+    return workflow_state.assert_finding_dispositions_recorded(Path(repo_root), state, work_item_id)
+
+
+def ps6__finding_dispositions_cli(repo_root, work_item_id):
+    buffer = io.StringIO()
+    with contextlib.redirect_stdout(buffer):
+        code = workflow_state._finding_dispositions_cli(Path(repo_root), work_item_id)
+    return [code, buffer.getvalue()]
+
+
+def ps6_build_acceptance_satisfaction(evaluation, now, workflow_release, seam=None):
+    import workflow_protocol
+    saved = workflow_protocol.WORKFLOW_RELEASE
+    workflow_protocol.WORKFLOW_RELEASE = workflow_release
+    try:
+        with _ps6_seam(seam):
+            return workflow_state.build_acceptance_satisfaction(evaluation, now=now)
+    finally:
+        workflow_protocol.WORKFLOW_RELEASE = saved
+
+
+def ps6_gate_policy_adoption_lowering(adoption_before, floor_before, policy, seam=None):
+    with _ps6_seam(seam):
+        return workflow_state.gate_policy_adoption_lowering(adoption_before, floor_before, policy)
+
+
+def ps6_assert_gate_policy_fields_unchanged_or_tightened(repo_root, commit, seam=None):
+    with _ps6_seam(seam):
+        return workflow_state.assert_gate_policy_fields_unchanged_or_tightened(Path(repo_root), commit)
+
+
+def ps6_record_gate_policy_adoption(state, policy, confirmation, now, lowered, seam=None):
+    with _ps6_seam(seam):
+        return workflow_state.record_gate_policy_adoption(
+            state, policy=policy, confirmation=confirmation, now=now, lowered=lowered)
+
+
+def ps6_reopen_work_item(state, work_item_id, cause, fact, now, repo_root, seam=None):
+    with _ps6_seam(seam):
+        return workflow_state.reopen_work_item(
+            state, work_item_id, cause=cause, fact=fact, now=now, repo_root=Path(repo_root))
+
+
+def ps6_reopen_for_stored_fact(repo_root, state, work_item_id, now, seam=None):
+    with _ps6_seam(seam):
+        result = workflow_state.reopen_for_stored_fact(Path(repo_root), state, work_item_id, now=now)
+    return list(result)

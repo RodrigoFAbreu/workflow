@@ -1,0 +1,27 @@
+{
+  "id": "ps-assert-finding-dispositions-recorded-ledger-empty-list-falsy-passes",
+  "kind": "function",
+  "description": "ledger-empty-list-falsy-passes",
+  "function": {
+    "python": "parity_wrappers.ps6_assert_finding_dispositions_recorded",
+    "rust_op": "pure_state.assert_finding_dispositions_recorded",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_items": {
+        "wi": {
+          "optional_findings": []
+        }
+      }
+    },
+    "wi"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

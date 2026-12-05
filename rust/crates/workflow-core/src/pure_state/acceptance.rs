@@ -40,12 +40,7 @@ pub fn py_dict_of(x: &Value) -> Result<Map<String, Value>, WorkflowError> {
                     element,
                     Value::Array(_) | Value::String(_) | Value::Object(_)
                 ) {
-                    return Err(builtin(
-                        "TypeError",
-                        format!(
-                            "cannot convert dictionary update sequence element #{i} to a sequence"
-                        ),
-                    ));
+                    return Err(builtin("TypeError", "object is not iterable"));
                 }
                 let pair = py_iter(&element)?;
                 if pair.len() != 2 {
@@ -123,7 +118,9 @@ pub fn acceptance_satisfied_by_trailer(record: &Value) -> Result<String, Workflo
     let head = match digest {
         Value::String(s) => s.chars().take(12).collect::<String>(),
         Value::Array(a) => py_repr_value(&Value::Array(a.iter().take(12).cloned().collect())),
-        Value::Object(_) => return Err(builtin("TypeError", "unhashable type: 'slice'")),
+        Value::Object(_) => {
+            return Err(builtin("KeyError", "slice(None, 12, None)"));
+        }
         other => {
             return Err(builtin(
                 "TypeError",

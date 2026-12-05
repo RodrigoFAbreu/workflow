@@ -1,0 +1,24 @@
+{
+  "id": "ps-gate-status-cause-non-str-kept",
+  "kind": "function",
+  "description": "cause-non-str-kept",
+  "function": {
+    "python": "workflow_state._gate_status",
+    "rust_op": "pure_state._gate_status",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    false,
+    [
+      "a",
+      1
+    ],
+    "inputs-str"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

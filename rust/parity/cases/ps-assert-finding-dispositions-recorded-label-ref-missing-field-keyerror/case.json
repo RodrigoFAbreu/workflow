@@ -1,0 +1,37 @@
+{
+  "id": "ps-assert-finding-dispositions-recorded-label-ref-missing-field-keyerror",
+  "kind": "function",
+  "description": "label-ref-missing-field-keyerror",
+  "function": {
+    "python": "parity_wrappers.ps6_assert_finding_dispositions_recorded",
+    "rust_op": "pure_state.assert_finding_dispositions_recorded",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_items": {
+        "wi": {
+          "optional_findings": {
+            "F-a": {
+              "text": "t",
+              "raised": [
+                {
+                  "stage": "p",
+                  "role": "r"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "wi"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

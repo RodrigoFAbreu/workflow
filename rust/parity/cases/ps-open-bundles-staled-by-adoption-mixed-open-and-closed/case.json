@@ -1,0 +1,34 @@
+{
+  "id": "ps-open-bundles-staled-by-adoption-mixed-open-and-closed",
+  "kind": "function",
+  "description": "mixed-open-and-closed",
+  "function": {
+    "python": "workflow_state.open_bundles_staled_by_adoption",
+    "rust_op": "pure_state.open_bundles_staled_by_adoption",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "a": {
+          "phase": "IMPLEMENTING"
+        },
+        "b": {
+          "phase": "AWAITING_LOCAL_PLAN_REVIEW"
+        },
+        "c": {
+          "phase": "MILESTONE_COMPLETE"
+        },
+        "d": {
+          "phase": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW"
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

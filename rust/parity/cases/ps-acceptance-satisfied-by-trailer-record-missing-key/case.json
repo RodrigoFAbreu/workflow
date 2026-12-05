@@ -1,0 +1,19 @@
+{
+  "id": "ps-acceptance-satisfied-by-trailer-record-missing-key",
+  "kind": "function",
+  "description": "record-missing-key",
+  "function": {
+    "python": "workflow_state.acceptance_satisfied_by_trailer",
+    "rust_op": "pure_state.acceptance_satisfied_by_trailer",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {}
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

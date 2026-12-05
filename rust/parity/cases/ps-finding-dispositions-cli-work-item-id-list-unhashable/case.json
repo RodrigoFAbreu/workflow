@@ -1,0 +1,22 @@
+{
+  "id": "ps-finding-dispositions-cli-work-item-id-list-unhashable",
+  "kind": "function",
+  "description": "work-item-id-list-unhashable",
+  "function": {
+    "python": "parity_wrappers.ps6__finding_dispositions_cli",
+    "rust_op": "pure_state._finding_dispositions_cli",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [
+      "wi"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

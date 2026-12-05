@@ -1,0 +1,33 @@
+{
+  "id": "ps-finding-label-ref-round-big",
+  "kind": "function",
+  "description": "ref-round-big",
+  "function": {
+    "python": "workflow_state._finding_label",
+    "rust_op": "pure_state._finding_label",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "key": "F-a",
+      "text": "a finding",
+      "raised": [
+        {
+          "stage": "plan",
+          "role": "local",
+          "round": 100000000000000000000,
+          "review_content_id": "rc",
+          "verdict": "REVISE",
+          "at": "t"
+        }
+      ],
+      "disposition": null
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

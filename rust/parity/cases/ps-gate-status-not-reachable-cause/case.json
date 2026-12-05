@@ -1,0 +1,25 @@
+{
+  "id": "ps-gate-status-not-reachable-cause",
+  "kind": "function",
+  "description": "not-reachable-cause",
+  "function": {
+    "python": "workflow_state._gate_status",
+    "rust_op": "pure_state._gate_status",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    false,
+    "review_blocked",
+    {
+      "x": [
+        1
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

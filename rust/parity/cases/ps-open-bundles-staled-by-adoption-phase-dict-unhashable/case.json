@@ -1,0 +1,27 @@
+{
+  "id": "ps-open-bundles-staled-by-adoption-phase-dict-unhashable",
+  "kind": "function",
+  "description": "phase-dict-unhashable",
+  "function": {
+    "python": "workflow_state.open_bundles_staled_by_adoption",
+    "rust_op": "pure_state.open_bundles_staled_by_adoption",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "w": {
+          "phase": {
+            "a": 1
+          }
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

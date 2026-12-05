@@ -1,0 +1,29 @@
+{
+  "id": "ps-finding-label-ref-missing-role-keyerror",
+  "kind": "function",
+  "description": "ref-missing-role-keyerror",
+  "function": {
+    "python": "workflow_state._finding_label",
+    "rust_op": "pure_state._finding_label",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "key": "F-a",
+      "text": "a finding",
+      "raised": [
+        {
+          "stage": "s",
+          "round": 1
+        }
+      ],
+      "disposition": null
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

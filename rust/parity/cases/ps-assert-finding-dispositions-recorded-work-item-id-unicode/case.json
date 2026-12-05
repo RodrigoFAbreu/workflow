@@ -1,0 +1,41 @@
+{
+  "id": "ps-assert-finding-dispositions-recorded-work-item-id-unicode",
+  "kind": "function",
+  "description": "work-item-id-unicode",
+  "function": {
+    "python": "parity_wrappers.ps6_assert_finding_dispositions_recorded",
+    "rust_op": "pure_state.assert_finding_dispositions_recorded",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_items": {
+        "wï中": {
+          "optional_findings": {
+            "F-a": {
+              "text": "a finding",
+              "raised": [
+                {
+                  "stage": "plan",
+                  "role": "local",
+                  "round": 1,
+                  "review_content_id": "rc",
+                  "verdict": "REVISE",
+                  "at": "t"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "wï中"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

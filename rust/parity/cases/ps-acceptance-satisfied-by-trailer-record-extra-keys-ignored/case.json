@@ -1,0 +1,22 @@
+{
+  "id": "ps-acceptance-satisfied-by-trailer-record-extra-keys-ignored",
+  "kind": "function",
+  "description": "record-extra-keys-ignored",
+  "function": {
+    "python": "workflow_state.acceptance_satisfied_by_trailer",
+    "rust_op": "pure_state.acceptance_satisfied_by_trailer",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "policy_digest": "abcdefghijklmnop",
+      "x": 1
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

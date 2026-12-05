@@ -1,0 +1,23 @@
+{
+  "id": "ps-gate-status-reachable-true",
+  "kind": "function",
+  "description": "reachable-true",
+  "function": {
+    "python": "workflow_state._gate_status",
+    "rust_op": "pure_state._gate_status",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    true,
+    "cause",
+    {
+      "a": 1
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

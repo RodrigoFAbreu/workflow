@@ -1,0 +1,19 @@
+{
+  "id": "ps-approval-gate-reachable-big",
+  "kind": "function",
+  "description": "big",
+  "function": {
+    "python": "workflow_state.approval_gate_reachable",
+    "rust_op": "pure_state.approval_gate_reachable",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    100000000000000000000
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
