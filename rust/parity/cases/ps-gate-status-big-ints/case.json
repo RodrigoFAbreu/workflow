@@ -1,0 +1,21 @@
+{
+  "id": "ps-gate-status-big-ints",
+  "kind": "function",
+  "description": "big-ints",
+  "function": {
+    "python": "workflow_state._gate_status",
+    "rust_op": "pure_state._gate_status",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    false,
+    100000000000000000000,
+    1000000000000000000000000000000
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

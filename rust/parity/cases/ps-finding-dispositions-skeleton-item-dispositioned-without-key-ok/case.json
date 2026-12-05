@@ -1,0 +1,26 @@
+{
+  "id": "ps-finding-dispositions-skeleton-item-dispositioned-without-key-ok",
+  "kind": "function",
+  "description": "item-dispositioned-without-key-ok",
+  "function": {
+    "python": "workflow_state.finding_dispositions_skeleton",
+    "rust_op": "pure_state.finding_dispositions_skeleton",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "disposition": {
+          "disposition": "fixed"
+        }
+      }
+    ],
+    "wi"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

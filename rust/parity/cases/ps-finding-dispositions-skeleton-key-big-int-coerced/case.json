@@ -1,0 +1,36 @@
+{
+  "id": "ps-finding-dispositions-skeleton-key-big-int-coerced",
+  "kind": "function",
+  "description": "key-big-int-coerced",
+  "function": {
+    "python": "workflow_state.finding_dispositions_skeleton",
+    "rust_op": "pure_state.finding_dispositions_skeleton",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "key": 100000000000000000000,
+        "text": "a finding",
+        "raised": [
+          {
+            "stage": "plan",
+            "role": "local",
+            "round": 1,
+            "review_content_id": "rc",
+            "verdict": "REVISE",
+            "at": "t"
+          }
+        ],
+        "disposition": null
+      }
+    ],
+    "wi"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ps-assert-gate-policy-fields-unchanged-or-tightened-no-repository",
+  "kind": "function",
+  "description": "no-repository",
+  "function": {
+    "python": "parity_wrappers.ps6_assert_gate_policy_fields_unchanged_or_tightened",
+    "rust_op": "pure_state.assert_gate_policy_fields_unchanged_or_tightened",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "abc"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

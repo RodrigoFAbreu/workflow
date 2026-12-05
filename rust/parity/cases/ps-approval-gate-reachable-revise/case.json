@@ -1,0 +1,19 @@
+{
+  "id": "ps-approval-gate-reachable-revise",
+  "kind": "function",
+  "description": "revise",
+  "function": {
+    "python": "workflow_state.approval_gate_reachable",
+    "rust_op": "pure_state.approval_gate_reachable",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "REVISE"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

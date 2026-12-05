@@ -1,0 +1,26 @@
+{
+  "id": "ps-is-technical-review-block-pinned-bundle-unicode",
+  "kind": "function",
+  "description": "bundle-unicode",
+  "function": {
+    "python": "workflow_state.is_technical_review_block_pinned",
+    "rust_op": "pure_state.is_technical_review_block_pinned",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "technical_review_block_pins": [
+        {
+          "bundle_id": "é"
+        }
+      ]
+    },
+    "é"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

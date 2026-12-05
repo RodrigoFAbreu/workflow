@@ -58,9 +58,22 @@
 //!   `incomplete_children`, the route text and `resume_implementation_state`.
 //! * `defaults`: the governing version of a new work item and `default_work_item`.
 //!
+//! Slice 3c-4b adds the acceptance, finding, reopen and gate-reachability helpers step 5g needs
+//! (`docs/PURE_STATE.md`):
+//!
+//! * `gate_reach`: the gate-reachability predicates and `_acceptance_reachability_blocker`.
+//! * `findings`: the finding label, the undispositioned-findings guard, the skeleton and the
+//!   `--finding-dispositions` command.
+//! * `acceptance`: the acceptance satisfaction record and its trailer.
+//! * `adoption`: the four gate-policy adoption helpers.
+//! * `reopen`: `reopen_work_item` and `reopen_for_stored_fact`.
+//! * `gate_policy_seam`: `GatePolicySeam`, the one seam to the Controller lane's gate policy.
+//!
 //! Wrong JSON types reproduce CPython's own exception (`crate::pyfmt::ops`), because these
 //! functions take state, registry and config values an agent can hand-edit (D-011).
 
+pub mod acceptance;
+pub mod adoption;
 pub mod amendment;
 pub mod anchors;
 pub mod approval;
@@ -73,6 +86,9 @@ pub mod confirmation;
 pub mod defaults;
 pub mod dispositions;
 pub mod file_digests;
+pub mod findings;
+pub mod gate_policy_seam;
+pub mod gate_reach;
 pub mod literals;
 pub mod manual_verdict;
 pub mod paths;
@@ -80,6 +96,7 @@ pub mod plan_approval;
 pub mod reconcile;
 pub mod reconciliation;
 pub mod registry;
+pub mod reopen;
 pub mod review_audit;
 pub mod review_bundles;
 pub mod review_counts;

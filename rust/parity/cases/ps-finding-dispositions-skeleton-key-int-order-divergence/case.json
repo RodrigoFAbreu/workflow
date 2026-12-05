@@ -1,0 +1,52 @@
+{
+  "id": "ps-finding-dispositions-skeleton-key-int-order-divergence",
+  "kind": "function",
+  "description": "key-int-order-divergence",
+  "function": {
+    "python": "workflow_state.finding_dispositions_skeleton",
+    "rust_op": "pure_state.finding_dispositions_skeleton",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "key": 10,
+        "text": "a finding",
+        "raised": [
+          {
+            "stage": "plan",
+            "role": "local",
+            "round": 1,
+            "review_content_id": "rc",
+            "verdict": "REVISE",
+            "at": "t"
+          }
+        ],
+        "disposition": null
+      },
+      {
+        "key": 9,
+        "text": "a finding",
+        "raised": [
+          {
+            "stage": "plan",
+            "role": "local",
+            "round": 1,
+            "review_content_id": "rc",
+            "verdict": "REVISE",
+            "at": "t"
+          }
+        ],
+        "disposition": null
+      }
+    ],
+    "wi"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "defect": "DIV-NONSTR-KEYS"
+}

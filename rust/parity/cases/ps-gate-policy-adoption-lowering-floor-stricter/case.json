@@ -1,0 +1,52 @@
+{
+  "id": "ps-gate-policy-adoption-lowering-floor-stricter",
+  "kind": "function",
+  "description": "floor-stricter",
+  "function": {
+    "python": "parity_wrappers.ps6_gate_policy_adoption_lowering",
+    "rust_op": "pure_state.gate_policy_adoption_lowering",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    null,
+    {
+      "policy": {
+        "plan_approval": {
+          "human": true,
+          "require": [
+            "distinct_reviewer_models"
+          ]
+        },
+        "technical_approval": {
+          "human": true,
+          "require": [
+            "distinct_reviewer_models"
+          ]
+        },
+        "acceptance": {
+          "human": true,
+          "require_ci": true,
+          "required_flows": [],
+          "requires_pr_approved": false
+        },
+        "pr_review": {
+          "enabled": true,
+          "reopen_on": [
+            "changes_requested",
+            "checks_failed"
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "human_approval": false
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

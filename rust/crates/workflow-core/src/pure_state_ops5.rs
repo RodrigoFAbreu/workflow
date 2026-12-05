@@ -245,7 +245,7 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
                 c.string(Some(5), "verdict_text")?,
             ))
         }
-        _ => return crate::pure_state_ops4::call(name, c),
+        _ => return crate::pure_state_ops6::call(name, c),
     };
     Ok(Some(frame))
 }

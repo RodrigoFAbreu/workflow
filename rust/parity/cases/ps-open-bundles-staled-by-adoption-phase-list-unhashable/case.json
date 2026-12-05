@@ -1,0 +1,27 @@
+{
+  "id": "ps-open-bundles-staled-by-adoption-phase-list-unhashable",
+  "kind": "function",
+  "description": "phase-list-unhashable",
+  "function": {
+    "python": "workflow_state.open_bundles_staled_by_adoption",
+    "rust_op": "pure_state.open_bundles_staled_by_adoption",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "w": {
+          "phase": [
+            "AWAITING_PLAN_APPROVAL"
+          ]
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

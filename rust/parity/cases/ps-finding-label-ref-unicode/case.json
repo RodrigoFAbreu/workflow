@@ -1,0 +1,33 @@
+{
+  "id": "ps-finding-label-ref-unicode",
+  "kind": "function",
+  "description": "ref-unicode",
+  "function": {
+    "python": "workflow_state._finding_label",
+    "rust_op": "pure_state._finding_label",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "key": "F-a",
+      "text": "a finding",
+      "raised": [
+        {
+          "stage": "é",
+          "role": "中",
+          "round": 1,
+          "review_content_id": "rc",
+          "verdict": "REVISE",
+          "at": "t"
+        }
+      ],
+      "disposition": null
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

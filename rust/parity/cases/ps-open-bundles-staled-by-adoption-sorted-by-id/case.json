@@ -1,0 +1,34 @@
+{
+  "id": "ps-open-bundles-staled-by-adoption-sorted-by-id",
+  "kind": "function",
+  "description": "sorted-by-id",
+  "function": {
+    "python": "workflow_state.open_bundles_staled_by_adoption",
+    "rust_op": "pure_state.open_bundles_staled_by_adoption",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "b": {
+          "phase": "AWAITING_LOCAL_PLAN_REVIEW"
+        },
+        "a": {
+          "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW"
+        },
+        "B": {
+          "phase": "AWAITING_PLAN_APPROVAL"
+        },
+        "a1": {
+          "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

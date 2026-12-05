@@ -1,0 +1,25 @@
+{
+  "id": "ps-technical-approval-gate-reachable-version-1-true",
+  "kind": "function",
+  "description": "version-1-true",
+  "function": {
+    "python": "workflow_state.technical_approval_gate_reachable",
+    "rust_op": "pure_state.technical_approval_gate_reachable",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "latest_round_status": "APPROVE",
+    "protected_path_dirty": false,
+    "head_matches_reviewed_implementation_head": true,
+    "governing_workflow_version": "1",
+    "implementation_review_stages": null,
+    "current_review_content_id": "9999999999999999999999999999999999999999999999999999999999999999",
+    "pinned_block": false
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

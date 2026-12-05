@@ -1,0 +1,30 @@
+{
+  "id": "ps-open-bundles-staled-by-adoption-non-dict-items-skipped",
+  "kind": "function",
+  "description": "non-dict-items-skipped",
+  "function": {
+    "python": "workflow_state.open_bundles_staled_by_adoption",
+    "rust_op": "pure_state.open_bundles_staled_by_adoption",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "a": [],
+        "b": null,
+        "c": "AWAITING_PLAN_APPROVAL",
+        "d": 5,
+        "e": {
+          "phase": "AWAITING_LOCAL_PLAN_REVIEW"
+        },
+        "f": true
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

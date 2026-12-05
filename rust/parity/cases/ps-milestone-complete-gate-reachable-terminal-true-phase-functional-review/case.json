@@ -1,0 +1,20 @@
+{
+  "id": "ps-milestone-complete-gate-reachable-terminal-true-phase-functional-review",
+  "kind": "function",
+  "description": "terminal-true-phase-functional-review",
+  "function": {
+    "python": "workflow_state.milestone_complete_gate_reachable",
+    "rust_op": "pure_state.milestone_complete_gate_reachable",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "phase": "AWAITING_FUNCTIONAL_REVIEW",
+    "is_terminal": true
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

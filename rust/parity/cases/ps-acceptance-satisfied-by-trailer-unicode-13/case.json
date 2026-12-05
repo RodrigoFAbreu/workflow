@@ -1,0 +1,21 @@
+{
+  "id": "ps-acceptance-satisfied-by-trailer-unicode-13",
+  "kind": "function",
+  "description": "unicode-13",
+  "function": {
+    "python": "workflow_state.acceptance_satisfied_by_trailer",
+    "rust_op": "pure_state.acceptance_satisfied_by_trailer",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "policy_digest": "ééééééééééééé"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

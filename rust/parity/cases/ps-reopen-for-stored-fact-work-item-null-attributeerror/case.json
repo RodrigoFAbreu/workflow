@@ -1,0 +1,38 @@
+{
+  "id": "ps-reopen-for-stored-fact-work-item-null-attributeerror",
+  "kind": "function",
+  "description": "work-item-null-attributeerror",
+  "function": {
+    "python": "parity_wrappers.ps6_reopen_for_stored_fact",
+    "rust_op": "pure_state.reopen_for_stored_fact",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_items": {
+        "wi": null
+      }
+    },
+    "wi"
+  ],
+  "kwargs": {
+    "now": "2026-03-04T05:06:07Z",
+    "seam": {
+      "position_of": {
+        "ret": "ahead"
+      },
+      "reopen_candidate": {
+        "ret": {
+          "cause": "content_changed",
+          "key": "[7,\"content_changed\",\"abc\",\"idh\"]"
+        }
+      }
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ps-open-bundles-staled-by-adoption-work-items-empty-string-falsy",
+  "kind": "function",
+  "description": "work-items-empty-string-falsy",
+  "function": {
+    "python": "workflow_state.open_bundles_staled_by_adoption",
+    "rust_op": "pure_state.open_bundles_staled_by_adoption",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": ""
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

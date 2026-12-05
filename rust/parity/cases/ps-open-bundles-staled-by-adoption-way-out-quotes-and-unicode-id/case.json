@@ -1,0 +1,28 @@
+{
+  "id": "ps-open-bundles-staled-by-adoption-way-out-quotes-and-unicode-id",
+  "kind": "function",
+  "description": "way-out-quotes-and-unicode-id",
+  "function": {
+    "python": "workflow_state.open_bundles_staled_by_adoption",
+    "rust_op": "pure_state.open_bundles_staled_by_adoption",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "it's é": {
+          "phase": "AWAITING_LOCAL_PLAN_REVIEW"
+        },
+        "w\"q": {
+          "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW"
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
