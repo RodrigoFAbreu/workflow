@@ -7,12 +7,14 @@ and compare byte for byte. Temporary tool, deleted at cutover. Stdlib only.
     parity.py record-rust <case>  run Rust, write expected-rust/ (divergence cases only)
     parity.py check  <case|dir>   run Rust, diff against expected/
     parity.py both   <case|dir>   run both, diff them against each other
+    parity.py binaries [<dir>]    the {RUST_TARGET}/ binaries the cases run
     parity.py coverage <reports-dir> [<dir>]
                                   the shards' reports cover every case once
 
 record, record-rust, check and both take --shard I/N (a round-robin slice of
-the cases sorted by id), --jobs P (P cases at once) and --report FILE (the
-cases run and their statuses, as JSON).
+the cases sorted by id), --jobs P (P cases at once), --report FILE (the
+cases run and their statuses, as JSON) and --require-rust (only a case with
+"rust": null may SKIP).
 
 See README.md for the case format and the hermetic environment.
 """
@@ -345,6 +347,30 @@ def rust_available(cmd):
         return False
     exe = cmd[0]
     return shutil.which(exe) is not None if os.sep not in exe else os.access(exe, os.X_OK)
+
+
+_BIN_RX = re.compile(r"\{RUST_TARGET\}/([^/\s\"']*)")
+
+
+def rust_argv(case):
+    """The case's Rust command as written in case.json (None: not ported, the
+    one kind of case that may SKIP in CI)."""
+    s = case.spec
+    if case.kind == "cli":
+        return (s.get("argv") or {}).get("rust")
+    return (s.get("function") or {}).get("rust_shim")
+
+
+def referenced_binaries(cases):
+    """The names of the binaries the cases run as {RUST_TARGET}/<name>, sorted."""
+    names = set()
+    for case in cases:
+        for arg in rust_argv(case) or []:
+            for name in _BIN_RX.findall(arg):
+                if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", name):
+                    raise HarnessError("%s: {RUST_TARGET}/%s is not a binary name" % (case.id, name))
+                names.add(name)
+    return sorted(names)
 
 
 def load_register():
@@ -1155,10 +1181,12 @@ def cmd_coverage(args):
     """Every command's shard reports: shards 1..N each once, no case twice, and
     the union equal to the cases of the target. Prints the summed statuses."""
     target = args.target if args.target is not None else str(CASES_DIR)
-    want = [c.id for c in discover(target)]
+    corpus = discover(target)
+    want = [c.id for c in corpus]
     errors = ["case id %s appears %d times under %s" % (cid, n, target)
               for cid, n in sorted(_counts(want).items()) if n > 1]
     want = set(want)
+    ported = {c.id for c in corpus if rust_argv(c) is not None}
     reports = []
     for path in sorted(Path(args.reports).glob("*.json")):
         try:
@@ -1191,7 +1219,12 @@ def cmd_coverage(args):
         dup = sorted(cid for cid, n in seen.items() if n > 1)
         missing = sorted(want - set(seen))
         extra = sorted(set(seen) - want)
-        for what, ids in (("ran more than once", dup), ("never ran", missing), ("is not a case of " + target, extra)):
+        # A SKIP is allowed only for a case with no Rust command ("rust": null):
+        # any other SKIP means the shard lacked a binary (or ran as root).
+        silent = sorted({row[0] for _, r in mine for row in r.get("cases", [])
+                         if len(row) > 1 and row[1] == "SKIP" and row[0] in ported})
+        for what, ids in (("ran more than once", dup), ("never ran", missing), ("is not a case of " + target, extra),
+                          ("with a Rust command were SKIPped (a missing binary?)", silent)):
             if ids:
                 errors.append("%s: %d case(s) %s: %s%s" % (
                     command, len(ids), what, ", ".join(ids[:10]), ", ..." if len(ids) > 10 else ""))
@@ -1202,6 +1235,18 @@ def cmd_coverage(args):
     if not errors:
         print("coverage: every case of %s ran exactly once for %s (%d cases)" % (target, ", ".join(commands), len(want)))
     return 1 if errors else 0
+
+
+def cmd_binaries(args):
+    """Print the Rust binaries the cases run ({RUST_TARGET}/<name>), sorted, one
+    per line; CI builds and installs exactly these. None is an error."""
+    target = args.target if args.target is not None else str(CASES_DIR)
+    names = referenced_binaries(discover(target))
+    if not names:
+        raise HarnessError("no case under %s runs a {RUST_TARGET}/ binary" % target)
+    for name in names:
+        print(name)
+    return 0
 
 
 def _counts(items):
@@ -1224,14 +1269,18 @@ def main(argv=None):
                        help="run only shard I of N (round-robin over the case ids, sorted)")
         p.add_argument("--jobs", type=positive_int, default=1, metavar="P", help="run P cases at once")
         p.add_argument("--report", metavar="FILE", help="write the cases run and their statuses as JSON")
+        p.add_argument("--require-rust", action="store_true",
+                       help='a SKIP of a case with a Rust command is an ERROR (only "rust": null may SKIP)')
+    bp = sub.add_parser("binaries")
+    bp.add_argument("target", nargs="?", help="a directory of cases (default: cases/)")
     cp = sub.add_parser("coverage")
     cp.add_argument("reports", help="a directory of --report files")
     cp.add_argument("target", nargs="?", help="the directory of cases they must cover (default: cases/)")
     cp.add_argument("--commands", default="both,check", help="comma-separated commands to check")
     args = ap.parse_args(argv)
-    if args.command in ("list", "coverage"):
+    if args.command in ("list", "binaries", "coverage"):
         try:
-            return cmd_list(args) if args.command == "list" else cmd_coverage(args)
+            return {"list": cmd_list, "binaries": cmd_binaries, "coverage": cmd_coverage}[args.command](args)
         except HarnessError as exc:
             print("ERROR: %s" % exc, file=sys.stderr)
             return 2
@@ -1245,6 +1294,9 @@ def main(argv=None):
     if args.shard:
         print("shard %d/%d: %d case(s)" % (args.shard + (len(cases),)))
     for case, (status, detail, used, seconds) in run_cases(args.command, cases, args.jobs):
+        if args.require_rust and status == "SKIP" and rust_argv(case) is not None:
+            status, detail = "ERROR", ("SKIP (%s) of a case with a Rust command: with --require-rust only a "
+                                       'case with "rust": null may SKIP' % detail)
         rows.append([case.id, status, round(seconds, 3)])
         counts[status] = counts.get(status, 0) + 1
         for k, v in used.items():

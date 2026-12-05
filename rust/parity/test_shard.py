@@ -90,10 +90,12 @@ class ShardCommandTest(unittest.TestCase):
             self.make(cid)
         self.reports = self.tmp / "reports"
 
-    def make(self, cid, rust_arg="x"):
+    def make(self, cid, rust_arg="x", rust=None):
         d = self.cases / cid
         d.mkdir(parents=True, exist_ok=True)
         argv = {"python": [PY, str(self.tmp / "prog.py"), "x"], "rust": [PY, str(self.tmp / "prog.py"), rust_arg]}
+        if rust is not None:
+            argv["rust"] = rust or None  # [] means "rust": null
         (d / "case.json").write_text(json.dumps({"id": cid, "kind": "cli", "argv": argv}))
         return d
 
@@ -198,6 +200,50 @@ class ShardCommandTest(unittest.TestCase):
         run("record", str(self.cases))
         run("both", str(self.cases), "--report", str(self.reports / "both.json"))
         self.coverage_fails("both: both.json: shard None is not I/N", commands="both")
+
+    def test_binaries_names_every_rust_target_binary(self):
+        self.make("a-0", rust=["sh", "-c", '"$0"', "{RUST_TARGET}/zeta-shim"])
+        self.make("a-1", rust=["{RUST_TARGET}/alpha", "--op"])
+        self.make("a-2", rust=[])
+        code, stdout, _ = run("binaries", str(self.cases))
+        self.assertEqual(code, 0)
+        self.assertEqual(stdout.splitlines(), ["alpha", "zeta-shim"])
+        self.make("a-2", rust=["{RUST_TARGET}/../escape"])
+        code, _, stderr = run("binaries", str(self.cases))
+        self.assertEqual(code, 2)
+        self.assertIn("a-2: {RUST_TARGET}/.. is not a binary name", stderr)
+
+    def test_binaries_fails_when_no_case_runs_one(self):
+        code, _, stderr = run("binaries", str(self.cases))
+        self.assertEqual(code, 2)
+        self.assertIn("no case under", stderr)
+
+    def test_require_rust_refuses_a_skip_of_a_ported_case(self):
+        run("record", str(self.cases))
+        self.make("a-0", rust=[str(self.tmp / "no-such-binary")])  # ported, binary absent
+        self.make("a-1", rust=[])                                   # "rust": null
+        code, stdout, _ = run("check", str(self.cases))
+        self.assertEqual(code, 0, stdout)
+        self.assertIn("SKIP     a-0: rust-missing", stdout)
+        self.assertIn("SKIP     a-1: rust-missing", stdout)
+        code, stdout, _ = run("check", str(self.cases), "--require-rust", "--report", str(self.tmp / "r.json"))
+        self.assertEqual(code, 1, stdout)
+        self.assertIn('ERROR    a-0: SKIP (rust-missing) of a case with a Rust command', stdout)
+        self.assertIn("SKIP     a-1: rust-missing", stdout)
+        report = json.loads((self.tmp / "r.json").read_text())
+        self.assertEqual(report["summary"], {"ERROR": 1, "SKIP": 1, "PASS": 5})
+
+    def test_coverage_fails_on_a_skip_of_a_ported_case(self):
+        run("record", str(self.cases))
+        self.make("a-1", rust=[])
+        self.shard_runs(2)
+        code, stdout, stderr = run("coverage", str(self.reports), str(self.cases))
+        self.assertEqual(code, 0, stdout + stderr)  # the "rust": null case may SKIP
+        self.assertIn("1 SKIP", stdout)
+        self.make("a-0", rust=[str(self.tmp / "no-such-binary")])
+        self.shard_runs(2)  # without --require-rust, so the shards exit 0
+        self.coverage_fails("both: 1 case(s) with a Rust command were SKIPped (a missing binary?): a-0",
+                            "check: 1 case(s) with a Rust command were SKIPped (a missing binary?): a-0")
 
     def test_shard_argument_errors(self):
         for bad in ("0/2", "3/2", "x"):

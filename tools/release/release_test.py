@@ -3160,12 +3160,14 @@ class RustWorkflowTest(unittest.TestCase):
         self.assertNotIn("parity.py both", self.job("checks"))
         self.assertNotIn("parity.py check", self.job("checks"))
 
-    def test_the_shim_is_built_once_and_handed_to_the_shards(self):
+    def test_the_binaries_are_built_once_and_handed_to_the_shards(self):
         job = self.job("parity-shim")
-        self.assertEqual(self.text.count("--bin workflow-core-parity-shim"), 1)
-        self.assertIn("          cargo build --locked -p workflow-core --bin "
-                      "workflow-core-parity-shim\n"
-                      "          test -x target/debug/workflow-core-parity-shim\n", job)
+        # The binaries come from the cases (`parity.py binaries`): none is named here.
+        self.assertNotIn("workflow-core-parity-shim\n", self.text.split("\njobs:\n", 1)[1])
+        self.assertIn('          python-version: "3.14.10"\n', job)
+        build = _step_script(job, "Build the parity binaries")
+        self.assertIn('list="$(python3 parity/parity.py binaries parity/cases)"\n', build)
+        self.assertIn('cargo build --locked "${args[@]}"\n', build)
         # Its own cache, keyed like the checks' on OS, toolchain, lock and sources.
         self.assertIn("            ~/.cargo/registry\n            ~/.cargo/git\n"
                       "            rust/target\n", job)
@@ -3178,17 +3180,60 @@ class RustWorkflowTest(unittest.TestCase):
                       "            rust-shim-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml') }}-\n",
                       job)
         self.assertIn("      - uses: actions/upload-artifact@v4\n        with:\n"
-                      "          name: parity-shim\n"
-                      "          path: rust/target/debug/workflow-core-parity-shim\n"
+                      "          name: parity-binaries\n"
+                      "          path: ${{ runner.temp }}/parity-binaries/\n"
                       "          if-no-files-found: error\n", job)
         shards = self.job("parity")
-        # Downloaded where the harness looks by default (rust/target/debug), made executable
-        # again, and required: without it every case would SKIP.
+        # Downloaded where the harness looks by default (rust/target/debug); each made
+        # executable again and required: without one its cases would SKIP.
         self.assertIn("      - uses: actions/download-artifact@v4\n        with:\n"
-                      "          name: parity-shim\n          path: rust/target/debug\n", shards)
-        self.assertIn("          chmod +x rust/target/debug/workflow-core-parity-shim\n"
-                      "          test -x rust/target/debug/workflow-core-parity-shim\n", shards)
+                      "          name: parity-binaries\n          path: rust/target/debug\n", shards)
+        install = _step_script(shards, "Install the parity binaries")
+        self.assertIn('list="$(python3 rust/parity/parity.py binaries rust/parity/cases)"\n', install)
         self.assertNotIn("PARITY_RUST_TARGET", self.text)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            bin_dir = tmp / "bin"
+            bin_dir.mkdir()
+            # A stand-in parity.py lister: $NAMES, or failure when it is "fail".
+            (bin_dir / "python3").write_text(
+                '#!/bin/bash\n[ "$NAMES" != fail ] || exit 2\nprintf "%s\\n" $NAMES\n')
+            # A stand-in cargo: records its arguments and "builds" each --bin.
+            (bin_dir / "cargo").write_text(
+                '#!/bin/bash\necho "$*" > "$CARGO_LOG"\nmkdir -p target/debug\n'
+                'while [ $# -gt 0 ]; do\n  if [ "$1" = --bin ]; then shift\n'
+                '    printf x > "target/debug/$1"; chmod +x "target/debug/$1"; fi\n  shift\ndone\n')
+            for tool in ("python3", "cargo"):
+                (bin_dir / tool).chmod(0o755)
+
+            def step(script, names, cwd):
+                cwd.mkdir(parents=True, exist_ok=True)
+                return subprocess.run(
+                    ["bash", "-eo", "pipefail", "-c", script], cwd=cwd, capture_output=True,
+                    text=True, env=dict(os.environ, PATH=f"{bin_dir}:{os.environ['PATH']}",
+                                        NAMES=names, RUNNER_TEMP=str(tmp / "runner"),
+                                        CARGO_LOG=str(tmp / "cargo.log")))
+
+            proc = step(build, "alpha workflow-core-parity-shim", tmp / "build")
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            self.assertEqual((tmp / "cargo.log").read_text(),
+                             "build --locked --bin alpha --bin workflow-core-parity-shim\n")
+            self.assertEqual(sorted(p.name for p in (tmp / "runner/parity-binaries").iterdir()),
+                             ["alpha", "workflow-core-parity-shim"])
+            # The lister failing (no binary at all) fails the build before cargo runs.
+            (tmp / "cargo.log").unlink()
+            self.assertNotEqual(step(build, "fail", tmp / "build2").returncode, 0)
+            self.assertFalse((tmp / "cargo.log").exists())
+            # The shard installs every listed binary, and refuses a missing one.
+            debug = tmp / "shard/rust/target/debug"
+            debug.mkdir(parents=True)
+            for name in ("alpha", "workflow-core-parity-shim"):
+                (debug / name).write_text("x")
+            proc = step(install, "alpha workflow-core-parity-shim", tmp / "shard")
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            self.assertTrue(os.access(debug / "alpha", os.X_OK))
+            self.assertNotEqual(step(install, "alpha beta", tmp / "shard").returncode, 0)
+            self.assertNotEqual(step(install, "fail", tmp / "shard").returncode, 0)
 
     def test_the_shards(self):
         job = self.job("parity")
@@ -3204,7 +3249,8 @@ class RustWorkflowTest(unittest.TestCase):
         script = _step_script(job, "Parity shard")
         self.assertIn('python3 rust/parity/parity.py "$command" rust/parity/cases '
                       '--shard "$SHARD/$SHARDS" \\\n'
-                      '    --jobs "$(nproc)" --report "$reports/$command-$SHARD.json" || status=1\n',
+                      '    --jobs "$(nproc)" --require-rust --report "$reports/$command-$SHARD.json" '
+                      '|| status=1\n',
                       script)
         self.assertNotIn("|| true", script)
         # Run the step with a stand-in python3: `both` and `check` both run, in that order, on
@@ -3227,7 +3273,7 @@ class RustWorkflowTest(unittest.TestCase):
                     self.assertEqual([c.split()[1] for c in calls], ["both", "check"])
                     for call, command in zip(calls, ("both", "check")):
                         self.assertRegex(call, rf"^rust/parity/parity.py {command} rust/parity/cases "
-                                               rf"--shard 2/3 --jobs \d+ --report "
+                                               rf"--shard 2/3 --jobs \d+ --require-rust --report "
                                                rf"{re.escape(tmp)}/parity-reports/{command}-2.json$")
 
     def test_the_verdict_checks_the_shards_covered_the_corpus(self):

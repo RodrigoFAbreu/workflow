@@ -19,10 +19,11 @@
 #                 affected_crates.py and the parity harness's own tests
 #                 (rust/parity/test_*.py). It runs side by side with the parity
 #                 jobs, not before them.
-#   parity-shim   only when a crate is affected: builds the parity shim
-#                 (workflow-core-parity-shim, a debug build in target/debug,
-#                 where the harness looks by default) once, and hands it to the
-#                 shards as the artifact `parity-shim`.
+#   parity-shim   only when a crate is affected: builds, once, every binary
+#                 the parity cases run (`parity.py binaries`; today only
+#                 workflow-core-parity-shim), a debug build in target/debug
+#                 where the harness looks by default, and hands them to the
+#                 shards as the artifact `parity-binaries`.
 #   parity        only when a crate is affected, after `parity-shim`: the parity
 #                 corpus (rust/parity/cases) split over the matrix's N shards,
 #                 N being the length of its `shard` list. Each shard runs
@@ -30,7 +31,9 @@
 #                 round-robin over the sorted case ids), one case per CPU at
 #                 once (`--jobs`), and uploads its reports (the cases it ran and
 #                 their statuses) as `parity-report-<I>`. It needs Python
-#                 3.14.10, git and the shim, no toolchain.
+#                 3.14.10, git and the binaries, no toolchain. Only a case
+#                 with no Rust command ("rust": null) may SKIP
+#                 (`--require-rust`).
 #   supply-chain  only when a crate is affected, and after `checks` (one job
 #                 fewer at once: docs/RELEASING.md, "GitHub Actions layout"):
 #                 `cargo deny check` and `cargo audit`, both pinned.
@@ -41,8 +44,9 @@
 #                 shards ran, it then downloads their reports and fails unless,
 #                 for `both` and for `check`, shards 1..N each reported once and
 #                 their cases are exactly `parity.py list --names`, none missing
-#                 and none twice (`parity.py coverage`). A job added here is
-#                 added to `verdict`.
+#                 and none twice, and no case with a Rust command SKIPped
+#                 (`parity.py coverage`). A job added here is added to
+#                 `verdict`.
 #
 # Sets no concurrency of its own: ci.yml's group covers it.
 name: Rust
@@ -118,11 +122,9 @@ jobs:
     needs: [changes]
     if: needs.changes.outputs.any == 'true'
     runs-on: ubuntu-latest
-    # The parity harness runs `both` and `check` over the whole corpus (about
-    # 11,000 cases by step 2c-alpha); on a hosted runner that passed 30 minutes,
-    # so the job was cancelled before it could finish. Sharding the harness is
-    # the follow-up; this limit only has to cover the current corpus.
-    timeout-minutes: 60
+    # The parity corpus runs in `parity`, not here: about 2 minutes with a warm
+    # cache, longer with a cold one.
+    timeout-minutes: 30
     defaults:
       run:
         shell: bash
@@ -185,9 +187,13 @@ jobs:
         working-directory: rust
     steps:
       - uses: actions/checkout@v4
+      # For `parity.py binaries`, which names the binaries to build.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14.10"
       - name: Install the pinned toolchain
         run: rustup toolchain install --profile minimal
-      # Its own key: this job builds one binary, not the whole workspace.
+      # Its own key: this job builds the parity binaries, not the whole workspace.
       - uses: actions/cache@v4
         with:
           path: |
@@ -198,15 +204,25 @@ jobs:
           restore-keys: |
             rust-shim-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml') }}-${{ hashFiles('rust/Cargo.lock') }}-
             rust-shim-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml') }}-
-      # A debug build in target/debug: the harness's default {RUST_TARGET}.
-      - name: Build the parity shim
+      # Every binary a case runs as {RUST_TARGET}/<name> (`parity.py binaries`,
+      # which fails when there is none), as a debug build in target/debug: the
+      # harness's default {RUST_TARGET}. A new [[bin]] needs no edit here.
+      - name: Build the parity binaries
         run: |
-          cargo build --locked -p workflow-core --bin workflow-core-parity-shim
-          test -x target/debug/workflow-core-parity-shim
+          list="$(python3 parity/parity.py binaries parity/cases)"
+          mapfile -t bins <<< "$list"
+          args=()
+          for bin in "${bins[@]}"; do args+=(--bin "$bin"); done
+          cargo build --locked "${args[@]}"
+          mkdir -p "$RUNNER_TEMP/parity-binaries"
+          for bin in "${bins[@]}"; do
+            test -x "target/debug/$bin"
+            cp "target/debug/$bin" "$RUNNER_TEMP/parity-binaries/"
+          done
       - uses: actions/upload-artifact@v4
         with:
-          name: parity-shim
-          path: rust/target/debug/workflow-core-parity-shim
+          name: parity-binaries
+          path: ${{ runner.temp }}/parity-binaries/
           if-no-files-found: error
           retention-days: 1
 
@@ -214,7 +230,7 @@ jobs:
     needs: [changes, parity-shim]
     if: needs.changes.outputs.any == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     # N shards, N = the length of `shard`. Every shard runs to its end, so one
     # run reports the whole corpus; any failed shard fails `parity`.
     strategy:
@@ -229,14 +245,18 @@ jobs:
           python-version: "3.14.10"
       - uses: actions/download-artifact@v4
         with:
-          name: parity-shim
+          name: parity-binaries
           path: rust/target/debug
-      # An artifact does not keep the executable bit. Without the shim every
-      # case would SKIP (rust-missing), so the shard refuses to start.
-      - name: Install the parity shim
+      # An artifact does not keep the executable bit. Without a binary its
+      # cases would SKIP (rust-missing), so the shard refuses to start; the run
+      # itself also refuses such a SKIP (`--require-rust`).
+      - name: Install the parity binaries
         run: |
-          chmod +x rust/target/debug/workflow-core-parity-shim
-          test -x rust/target/debug/workflow-core-parity-shim
+          list="$(python3 rust/parity/parity.py binaries rust/parity/cases)"
+          for bin in $list; do
+            chmod +x "rust/target/debug/$bin"
+            test -x "rust/target/debug/$bin"
+          done
       # `both` compares live Python with the live Rust shim and never reads the
       # recorded expected/ outputs; `check` compares the shim with them (and
       # divergence cases' expected-rust/), so it catches a recorded output that
@@ -252,7 +272,7 @@ jobs:
           status=0
           for command in both check; do
             python3 rust/parity/parity.py "$command" rust/parity/cases --shard "$SHARD/$SHARDS" \
-              --jobs "$(nproc)" --report "$reports/$command-$SHARD.json" || status=1
+              --jobs "$(nproc)" --require-rust --report "$reports/$command-$SHARD.json" || status=1
           done
           exit "$status"
       - uses: actions/upload-artifact@v4

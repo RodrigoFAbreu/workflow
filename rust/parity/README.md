@@ -14,12 +14,13 @@ python3 rust/parity/parity.py record <case|dir>   # run Python, write expected/
 python3 rust/parity/parity.py record-rust <case>  # divergence cases only: run Rust, write expected-rust/
 python3 rust/parity/parity.py check  <case|dir>   # run Rust, diff against expected/
 python3 rust/parity/parity.py both   <case|dir>   # run both, diff against each other
+python3 rust/parity/parity.py binaries [<dir>]   # the {RUST_TARGET}/ binaries the cases run
 python3 rust/parity/parity.py coverage <reports-dir> [<dir>]   # shards ran every case once (see Sharding)
 python3 -m unittest discover -s rust/parity -p 'test_*.py'   # the harness self-tests
 ```
 
 `record`, `record-rust`, `check` and `both` also take `--shard I/N`,
-`--jobs P` and `--report FILE` (see Sharding); `--jobs "$(nproc)"` is the
+`--jobs P`, `--report FILE` and `--require-rust` (see Sharding); `--jobs "$(nproc)"` is the
 quick way to run the whole corpus locally.
 
 `<case|dir>` is a case directory, a bare id under `cases/`, or a directory
@@ -41,7 +42,14 @@ CI (`.github/workflows/rust.yml`) splits the corpus over parallel jobs:
 - `--shard I/N` runs shard I of N: the cases sorted by id, every N-th one
   starting at the I-th (round-robin, because cost clusters by id prefix: a
   family of cases shares one fixture). It depends only on the set of ids, so
-  the N shards are disjoint and together are every case.
+  the N shards are disjoint and together are every case. Measured on the
+  11,179 cases of step 2c-alpha, the summed per-case seconds of the two
+  shards differ by 0.5% for `both` and 1.3% for `check` (contiguous halves
+  would differ by 5% and 160%); a longest-first split by recorded durations
+  would gain nothing, so there is no weights file.
+- `--require-rust` makes a SKIP of a case that has a Rust command an ERROR:
+  only a case with `"rust": null` (not ported yet) may SKIP, so a shard that
+  lacks a binary fails instead of passing with SKIPs.
 - `--jobs P` runs P cases at once, in worker processes that share the run's
   private temp root; the output and the report keep the order of the cases.
 - `--report FILE` writes JSON: the command, the target, the shard, each case
@@ -50,12 +58,17 @@ CI (`.github/workflows/rust.yml`) splits the corpus over parallel jobs:
   directory and, for each of `both` and `check` (`--commands`), fails unless
   shards 1..N each reported once with exit 0 and the cases they ran are
   exactly the cases under `<dir>` (`list <dir> --names`): none missing, none
-  twice, none foreign. It prints the summed statuses.
+  twice, none foreign, and none with a Rust command SKIPped. It prints the
+  summed statuses.
+- `binaries [<dir>]` prints the binaries the cases run as
+  `{RUST_TARGET}/<name>`, one per line (an error when there is none).
 
-Each CI shard runs `both` and then `check` on its slice with `--jobs $(nproc)`
-and uploads its two reports; `verdict` downloads all of them and runs
-`coverage`. The number of shards is the length of the `parity` job's matrix
-list.
+CI's `parity-shim` job builds exactly the binaries `binaries` names and hands
+them to the shards as one artifact, so a case that runs a new `[[bin]]` needs
+no workflow edit. Each CI shard installs them, runs `both` and then `check` on
+its slice with `--jobs $(nproc) --require-rust` and uploads its two reports;
+`verdict` downloads all of them and runs `coverage`. The number of shards is
+the length of the `parity` job's matrix list.
 
 ## Case format
 
