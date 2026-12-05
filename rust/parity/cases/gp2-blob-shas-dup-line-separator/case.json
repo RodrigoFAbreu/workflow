@@ -1,0 +1,44 @@
+{
+  "id": "gp2-blob-shas-dup-line-separator",
+  "kind": "function",
+  "description": "gp2-blob-shas-dup-line-separator",
+  "function": {
+    "python": "parity_wrappers.gp2_blob_shas",
+    "rust_op": "gate_policy._blob_shas",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [
+      "{{sha:c0}}",
+      "{{sha:c1}}",
+      "{{sha:c0}}"
+    ],
+    "p blob x y"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "a"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "b": "b"
+        },
+        "message": "c1\n"
+      }
+    ]
+  }
+}

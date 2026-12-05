@@ -57,7 +57,7 @@ environment and flags of each against the real Python.
 
 | Module | Call | Shape |
 |---|---|---|
-| `workflow_gate_policy.py:432-433` `_git` | `git <args>`, cwd `Path` | bytes, optional `input`, optional `check`, no `OSError` wrapping |
+| `workflow_gate_policy.py:432-433` `_git` | `git <args>`, cwd `Path` | bytes, optional `input`, optional `check`, no `OSError` wrapping (ported in slice GP-2, below) |
 | `workflow_protocol.py:339` `head_commit` | `git rev-parse --verify --quiet HEAD^{commit}` | text, no check |
 | `workflow_protocol.py:1664` `_worktree_blob` | `git hash-object -- <path>` | text, no check |
 | `workflow_retention.py:159` `_tracked_counts`, `:1091` `_git_tracked` | `git ls-files -z -- .ai-review[/<id>]` | bytes, no check, `OSError` converted to `RetentionError` |
@@ -597,3 +597,151 @@ underscore, reached through the end of the 5d dispatch). The Python wrappers are
   `git5e-rv-resolve-ownership-committed-state-not-utf8`), and `amendment_seq` is converted to an index
   only where Python compares it (cases `git5e-rv-open-liveness-seq-str-no-worktrees`,
   `git5e-rv-lagging-open-seq-null`).
+
+## Gate policy (GP-2): the history, provenance and effective-policy half of `workflow_gate_policy`
+
+Reference: `scripts/workflow_gate_policy.py` (Workflow 2.29.18, line numbers below). Rust:
+`src/gate_policy_history.rs` (the functions), `src/gate_policy_history_ops.rs` (shim ops
+`gate_policy.<function>`, reached through the end of the GP-1 dispatch); Python wrappers `gp2_*`
+in `rust/parity/adapters/parity_wrappers.py`; cases `rust/parity/cases/gp2-*`. Slice GP-1 (the pure
+half, `docs/PURE_STATE.md`, "Gate policy (GP-1)") is reused, not copied: the record validators,
+`resolve_policy`, `stricter`, `loosened_fields`, `tightened_fields`, `policy_digest`, the two byte
+parsers, the resolved-form helpers and `adoption_lowering`; `_field_stricter` became `pub`.
+
+- **Ported (30):** `clear_caches` (425), `_git` (432), `_git_text` (436), `head_commit` (440),
+  `_blob_shas` (445), `_prefetch_blobs` (458), `_blob` (477), `_load_gp` (496), `_gp_fields` (508),
+  `_History` (517: `__init__`, `gp`, `first_parent_gp`, `other_parents`, `policy_blob`), `_history`
+  (561), `_adoption_digests_held` (571), `_introduces_adoption` (585), `_commit_trailer` (624),
+  `_check_adoption_change` (634), `_merge_bases` (659), `_check_floor_change` (666),
+  `_range_for_floor` (722), `adoption_merge_cause` (735), `verify_gate_policy_provenance` (769),
+  `assert_gate_policy_fields_unchanged_or_tightened` (806), `gate_lowering_event` (843),
+  `read_policy_file` (879), `working_file_differs_from_head` (898), `observed_file_versions` (931),
+  `_committed_gp` (961), `_virtual_floor` (965), `effective_policy` (989),
+  `record_gate_policy_floor` (1053), `verify_check` (1106). GP-3 (`is_ancestor`, `_require_head`,
+  `evaluate_gate`) will call `git`, `head_commit` and `effective_policy` from here.
+- **Callers.** `workflow_protocol.op_verify` calls `verify_check`. In `workflow_state`:
+  `assert_gate_policy_fields_unchanged_or_tightened` (its own wrapper, reached from
+  `verify_plan_approval_commit`, and the two commit validators `validate_gate_policy_adoption_commit`
+  and `validate_gate_policy_floor_commit`); `commit_gate_policy_floor` (`record_gate_policy_floor`
+  twice, then `clear_caches`); `commit_pending_gate_policy_floor` (`verify_gate_policy_provenance`,
+  `_history`, `_committed_gp`, `_virtual_floor`, `clear_caches`); `gate_policy_adoption_preview`
+  (`read_policy_file`, `working_file_differs_from_head`, `effective_policy(ignore_file=True)`,
+  `head_commit`); `adopt_gate_policy` (`clear_caches`); and `effective_policy` from
+  `review_stage_gate_context`, `assert_human_acceptance_pr_approved`, `reopen_work_item`,
+  `reopen_for_stored_fact` and `begin_pr_review`.
+
+### The git calls
+
+Every call is `_git`: `subprocess.run(["git", *args], cwd=repo_root, input=input,
+capture_output=True, check=check)`, which is `git::subprocess_run` with `argv = ["git", ...]`,
+`cwd = (repo_root, CwdRepr::Path)`, `GitEnv::Inherit`, bytes mode, `input` passed through (none
+leaves stdin inherited) and `check` as given. Nothing is hardened: no `--no-replace-objects`, no
+`GIT_NO_REPLACE_OBJECTS`, no `-c` option, because the Python adds none. A failed checked call is
+`CalledProcessError` with the whole argv (`git` included) and bytes output; a missing `repo_root`
+is `FileNotFoundError: [Errno 2] No such file or directory: PosixPath('<repo_root>')`.
+
+| Python | argv after `git` | stdin | check | output use |
+|---|---|---|---|---|
+| `head_commit` | `rev-parse --verify --quiet <str(rev)>^{commit}` | inherited | no | rc 0: strict `.decode().strip()`, else `None` |
+| `_History.__init__` (`_git_text`) | `rev-list --first-parent --parents <head>` | inherited | yes | `.decode("utf-8", "replace").strip()`, `splitlines`, `split` |
+| `_blob_shas` | `cat-file --batch-check` | `<commit>:<path>\n` per commit | yes | strict decode, `splitlines`, `<id> blob <size>` or `None` |
+| `_prefetch_blobs` | `cat-file --batch` | `<id>\n` per sorted uncached id | yes | `<id> blob <size>\n<bytes>\n` frames; another header is `GatePolicyError` |
+| `_blob` | `cat-file blob <id>` | inherited | yes | raw bytes |
+| `first_parent_gp`, `_check_floor_change`, `_merge_bases` (a commit off the first-parent chain) | `rev-list --parents -n1 <commit>` | inherited | yes | `_git_text`, `split()[1:]` (or `[1]`) |
+| `_commit_trailer` | `log -1 --format=%B <commit>` | inherited | yes | raw bytes |
+| `_commit_trailer` | `interpret-trailers --parse` | the message bytes | yes | strict decode, `splitlines`, `partition(":")` |
+| `_merge_bases` | `merge-base --all <first parent> <other>` | inherited | no | rc 0 or 1: strict decode, `split()`; else `[]` |
+| `working_file_differs_from_head` | `rev-parse --verify --quiet HEAD:docs/ai-workflow/GATE_POLICY.json` | inherited | no | rc 0: the id (a tree id for a directory) |
+| `working_file_differs_from_head` | `hash-object -- docs/ai-workflow/GATE_POLICY.json` | inherited | yes | strict decode, strip |
+
+The two `--batch-check` processes of a history read `WORKFLOW_STATE.json` then `GATE_POLICY.json`;
+the state blobs are then read in `cat-file --batch` processes of at most 256 sorted ids
+(`_load_gp`'s `chunk`), and the policy blobs in one more. `tests/gate_policy_history_calls.rs`
+builds a history (an introducing adoption, a chained adoption on a side branch with its trailer, a
+merge, several committed policy files, a working-tree file) and runs the same sequence against the
+live Python with `subprocess.run` recorded and against a recording `GitRunner`: two
+`effective_policy` calls (the second one, `ignore_file=True`, hits every cache), `verify_check`,
+`assert_gate_policy_fields_unchanged_or_tightened` on `HEAD` and on the side branch,
+`record_gate_policy_floor`, `working_file_differs_from_head`, `gate_lowering_event` at another head,
+`clear_caches()`, and all of it again. The argv, the stdin and the order of every git call are equal,
+so every cache hit and miss is the Python's.
+
+### The caches
+
+Python keeps three module dicts until `clear_caches()`: `_BLOB_CACHE[(str(repo_root), id)]` (raw
+blobs), `_GP_CACHE[(str(repo_root), id)]` (the parsed `(adoption, floor)` of a state blob) and
+`_HISTORY_CACHE[(str(repo_root), head)]` (`{"history": _History, "provenance": ...}`). The port has
+one `GpCache` holding the same three maps, owned by the caller and passed in a `Gp { git, cache }`
+context; its lifetime is the owner's, and `GpCache::clear` is `clear_caches` (it empties all
+three; `gp2-clear-caches-*` compare the sizes after a call, after the clear and after a second call
+with the Python's). Each `_History` (`Rc<History>`) keeps its own `extra` map of commits read off the
+first-parent chain. `_load_gp` pops each raw state blob once parsed, before the parse, so a parse
+failure leaves neither entry; a policy blob that is also a state blob is fetched again later, as in
+the Python. `read_policy_file` and `working_file_differs_from_head` read the working tree every time,
+in the Python and here: no working-tree read is cached.
+
+The entries are content-addressed: a blob id, and the history of one commit id. A cache hit
+therefore answers what a miss answers, errors included, because the one call that is never cached
+(`head_commit`, at the start of every `_history`) is also the first that can fail.
+`tests/gate_policy_history_calls.rs` checks a cold, a warm (by every other public function), and a
+cleared cache against each other, and the `*-twice` cases run a call twice in one process on both
+sides. `GatePolicy` (the `ReviewGatePolicy` and `GatePolicyChecks` implementation) holds the
+caller's `&dyn GitRunner` and makes a fresh `GpCache` for each `effective_policy` call: by content
+addressing that answers what the Python's process-wide cache answers.
+
+### Typed parameters and the D-011 domain
+
+- `state` (every function that takes it) and `now` are `&Value`: `(state or {}).get(...)` by
+  truthiness, then `AttributeError: '<type>' object has no attribute 'get'` for a truthy non-dict;
+  `record_gate_policy_floor`'s own `state.get` raises for any non-dict once a floor is computed
+  (`None`, `[]`, `0`, `""`, `False` included). `record_gate_policy_floor` answers `Option<Value>`:
+  `None` is Python's "the same object" (`commit_gate_policy_floor` tests it with `is`).
+- `head` and `commit` are `&Value`. Every producer in the Workflow passes a `str` (a commit id from
+  `_head_sha`, from `discover_plan_approval_commit` or from a command the agent runs, such as
+  `assert_gate_policy_fields_unchanged_or_tightened(repo_root, <commit>)` in
+  `milestone-implement.md`, `resume-implementation.md`, `request-plan-amendment.md` and
+  `retire-legacy-work-item.md`), but the agent writes that call, so the value is formatted at the
+  Python's point with Python's `str()` (`f"{rev}^{{commit}}"`: `5` becomes `5^{commit}` and git
+  answers) and quoted with `repr()` in `GatePolicyError: <repr> names no commit`; `head or "HEAD"`
+  is a truthiness test (`""`, `0`, `False`, `[]` mean `HEAD`). A NUL in the text is subprocess's
+  `ValueError: embedded null byte` (cases `gp2-assert-fields-chained-commit-*`,
+  `gp2-head-commit-*`, `gp2-*-head-*`). No value read from a state file or a trailer reaches an argv:
+  the history's commit ids come from `rev-list` and `merge-base`.
+- Every record read from a state blob is a decoded `Value` read through the `py_*` accessors, so a
+  wrong type fails where the Python fails: `list(parent_adoption.get("history", []))` of an `int`,
+  `bool` or `None` (`TypeError: '<type>' object is not iterable`; a `str` or `dict` is iterated),
+  `adoption.get("sha256") in <other parent's history>` (`py_in`: the `str`, dict-key and
+  not-a-container `TypeError`s of CPython 3.14), `!=` between records with Python's `==` (`True ==
+  1`, so `gp2-*-true-equals-one` see no change), the label of `gate_lowering_event` (`list` only),
+  and the `KeyError: 'sha256'` of a lowering event read without the provenance.
+- `repo_root` is a `&Path` (`Path(repo_root)`, normalised as pathlib spells it); the private
+  functions take the git output they get from the history as `&str`.
+
+### Out of the domain
+
+- **Mutable history under one cache.** A replace ref (`refs/replace/*`), a graft or a change of a
+  shallow boundary made inside one process after a history is cached changes what `rev-list` and
+  `merge-base` answer for the same commit id; the Python's cache (and this one) keeps the old answer
+  until `clear_caches()`. Neither side runs `git` with `--no-replace-objects` here.
+- **Commit messages that are not UTF-8.** `git commit` and `commit-tree` rewrite such a message, so
+  `_commit_trailer`'s `UnicodeDecodeError` needs a commit written with `hash-object --literally`;
+  the cases `gp2-commit-trailer-not-utf8`, `gp2-*-trailer-not-utf8` do that and both sides raise it.
+  Every other decoded git output (`rev-parse`, `rev-list`, `--batch-check`, `merge-base`,
+  `hash-object`) is hexadecimal ids or an echo of them.
+- **Floats and lone surrogates** in a state blob or a policy file are read by Python and refused by
+  the Rust reader (`DIV-FLOAT`, `DIV-LONE-SURROGATE`, cases `gp2-*-pinned-divergence`).
+
+### Statements no public entry point reaches
+
+Every one of the 421 statement lines of the 30 functions (as `co_lines()` lists them, header lines of
+compound statements included) runs in the case set. Some of them only run because the private
+functions are called directly (`gp2_history_call`, `gp2_prefetch_blobs`, ...):
+- the `rev-list --parents -n1` fallbacks of `first_parent_gp`, `_check_floor_change` and
+  `_merge_bases`: every public caller passes a commit of the first-parent chain;
+- `_prefetch_blobs`' `GatePolicyError`: the public callers prefetch only ids `--batch-check` just
+  reported as blobs, so a header that is not `blob` needs the object to vanish between the two
+  processes (a race; the direct cases remove the loose object or pass a tree or commit id);
+- `_merge_bases`' `IndexError` on a root commit (a merge always has a first parent).
+`assert_gate_policy_fields_unchanged_or_tightened`'s `_history(repo_root, sha)` answering `None`
+right after `head_commit` resolved `sha` (Rust: `AttributeError: 'NoneType' object has no attribute
+'gp'`) needs the commit to vanish in between: race-only, no case.

@@ -1,0 +1,37 @@
+{
+  "id": "gp2-blob-shas-path-line-separator",
+  "kind": "function",
+  "description": "gp2-blob-shas-path-line-separator",
+  "function": {
+    "python": "parity_wrappers.gp2_blob_shas",
+    "rust_op": "gate_policy._blob_shas",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [
+      "{{sha:c0}}"
+    ],
+    "p blob q r"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "a",
+          "s": "s",
+          "d/x": "x"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

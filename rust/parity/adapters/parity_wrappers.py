@@ -2543,11 +2543,15 @@ def _gp2_setup(steps):
             raise ValueError("unknown setup step %r" % (step,))
 
 
-def _gp2_outcome(call, twice):
+def _gp2_outcome(call, twice, between=None):
+    """`call()`, or with `twice` both outcomes of two calls with the `between` steps run after the
+    first (removing a git object there shows what the second call reads from the caches)."""
     if not twice:
         return call()
     out = []
-    for _ in range(2):
+    for n in range(2):
+        if n:
+            _gp2_setup(between)
         try:
             out.append({"result": call()})
         except Exception as exc:  # noqa: BLE001
@@ -2584,15 +2588,15 @@ def gp2_blob_shas(repo_root, commits, path, setup=None):
     return gate_policy._blob_shas(Path(repo_root), commits, Path(path))
 
 
-def gp2_prefetch_blobs(repo_root, shas, twice=False, setup=None):
+def gp2_prefetch_blobs(repo_root, shas, twice=False, setup=None, between=None):
     _gp2_setup(setup)
     return _gp2_outcome(lambda: [gate_policy._prefetch_blobs(Path(repo_root), shas), _gp2_blobs(repo_root)][1],
                         twice)
 
 
-def gp2_blob(repo_root, sha, twice=False, setup=None):
+def gp2_blob(repo_root, sha, twice=False, setup=None, between=None):
     _gp2_setup(setup)
-    return _gp2_outcome(lambda: gate_policy._blob(Path(repo_root), sha).decode("latin-1"), twice)
+    return _gp2_outcome(lambda: gate_policy._blob(Path(repo_root), sha).decode("latin-1"), twice, between)
 
 
 def gp2_load_gp(repo_root, shas, chunk=None, setup=None):
@@ -2604,9 +2608,9 @@ def gp2_load_gp(repo_root, shas, chunk=None, setup=None):
             "blobs": sorted(_gp2_blobs(repo_root))}
 
 
-def gp2_gp_fields(repo_root, blob_sha, twice=False, setup=None):
+def gp2_gp_fields(repo_root, blob_sha, twice=False, setup=None, between=None):
     _gp2_setup(setup)
-    return _gp2_outcome(lambda: list(gate_policy._gp_fields(Path(repo_root), blob_sha)), twice)
+    return _gp2_outcome(lambda: list(gate_policy._gp_fields(Path(repo_root), blob_sha)), twice, between)
 
 
 def gp2_history(repo_root, head=None, setup=None):
@@ -2619,7 +2623,7 @@ def gp2_history(repo_root, head=None, setup=None):
             "blobs": sorted(_gp2_blobs(repo_root))}
 
 
-def gp2_history_call(repo_root, call, args=(), head=None, twice=False, setup=None):
+def gp2_history_call(repo_root, call, args=(), head=None, twice=False, setup=None, between=None):
     """`call` on the history of `head`: a `_History` method or a module function taking it."""
     _gp2_setup(setup)
     root = Path(repo_root)
@@ -2645,7 +2649,7 @@ def gp2_history_call(repo_root, call, args=(), head=None, twice=False, setup=Non
             return [floor, observed]
         raise ValueError("unknown call %r" % (call,))
 
-    return _gp2_outcome(run, twice)
+    return _gp2_outcome(run, twice, between)
 
 
 def gp2_commit_trailer(repo_root, commit, key, setup=None):
@@ -2653,25 +2657,25 @@ def gp2_commit_trailer(repo_root, commit, key, setup=None):
     return gate_policy._commit_trailer(Path(repo_root), commit, key)
 
 
-def gp2_adoption_merge_cause(repo_root, head=None, twice=False, setup=None):
+def gp2_adoption_merge_cause(repo_root, head=None, twice=False, setup=None, between=None):
     _gp2_setup(setup)
-    return _gp2_outcome(lambda: gate_policy.adoption_merge_cause(Path(repo_root), head), twice)
+    return _gp2_outcome(lambda: gate_policy.adoption_merge_cause(Path(repo_root), head), twice, between)
 
 
-def gp2_verify_gate_policy_provenance(repo_root, head=None, twice=False, setup=None):
+def gp2_verify_gate_policy_provenance(repo_root, head=None, twice=False, setup=None, between=None):
     _gp2_setup(setup)
-    return _gp2_outcome(lambda: gate_policy.verify_gate_policy_provenance(Path(repo_root), head), twice)
+    return _gp2_outcome(lambda: gate_policy.verify_gate_policy_provenance(Path(repo_root), head), twice, between)
 
 
-def gp2_assert_gate_policy_fields_unchanged_or_tightened(repo_root, commit, twice=False, setup=None):
+def gp2_assert_gate_policy_fields_unchanged_or_tightened(repo_root, commit, twice=False, setup=None, between=None):
     _gp2_setup(setup)
     return _gp2_outcome(
-        lambda: gate_policy.assert_gate_policy_fields_unchanged_or_tightened(Path(repo_root), commit), twice)
+        lambda: gate_policy.assert_gate_policy_fields_unchanged_or_tightened(Path(repo_root), commit), twice, between)
 
 
-def gp2_gate_lowering_event(repo_root, state=None, head=None, twice=False, setup=None):
+def gp2_gate_lowering_event(repo_root, state=None, head=None, twice=False, setup=None, between=None):
     _gp2_setup(setup)
-    return _gp2_outcome(lambda: gate_policy.gate_lowering_event(Path(repo_root), state, head), twice)
+    return _gp2_outcome(lambda: gate_policy.gate_lowering_event(Path(repo_root), state, head), twice, between)
 
 
 def gp2_read_policy_file(repo_root, setup=None):
@@ -2684,25 +2688,25 @@ def gp2_working_file_differs_from_head(repo_root, setup=None):
     return gate_policy.working_file_differs_from_head(Path(repo_root))
 
 
-def gp2_effective_policy(repo_root, state=None, ignore_file=False, twice=False, setup=None):
+def gp2_effective_policy(repo_root, state=None, ignore_file=False, twice=False, setup=None, between=None):
     _gp2_setup(setup)
     return _gp2_outcome(
-        lambda: gate_policy.effective_policy(Path(repo_root), state, ignore_file=ignore_file), twice)
+        lambda: gate_policy.effective_policy(Path(repo_root), state, ignore_file=ignore_file), twice, between)
 
 
-def gp2_record_gate_policy_floor(repo_root, state, now, twice=False, setup=None):
+def gp2_record_gate_policy_floor(repo_root, state, now, twice=False, setup=None, between=None):
     _gp2_setup(setup)
 
     def run():
         result = gate_policy.record_gate_policy_floor(Path(repo_root), state, now)
         return {"same": result is state, "state": result}
 
-    return _gp2_outcome(run, twice)
+    return _gp2_outcome(run, twice, between)
 
 
-def gp2_verify_check(repo_root, state=None, twice=False, setup=None):
+def gp2_verify_check(repo_root, state=None, twice=False, setup=None, between=None):
     _gp2_setup(setup)
-    return _gp2_outcome(lambda: list(gate_policy.verify_check(Path(repo_root), state)), twice)
+    return _gp2_outcome(lambda: list(gate_policy.verify_check(Path(repo_root), state)), twice, between)
 
 
 def gp2_clear_caches(repo_root, setup=None):

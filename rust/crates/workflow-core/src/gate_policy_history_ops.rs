@@ -39,13 +39,20 @@ fn frame(r: R<Value>) -> Frame {
     }
 }
 
-/// `_gp2_outcome(call, twice)`.
-fn outcome(twice: bool, mut call: impl FnMut() -> R<Value>) -> R<Value> {
+/// `_gp2_outcome(call, twice, between)`: with `twice`, the `between` steps run after the first call.
+fn outcome(
+    twice: bool,
+    between: Option<&Value>,
+    mut call: impl FnMut() -> R<Value>,
+) -> Result<R<Value>, BadArgs> {
     if !twice {
-        return call();
+        return Ok(call());
     }
     let mut out = Vec::new();
-    for _ in 0..2 {
+    for n in 0..2 {
+        if n == 1 {
+            run_steps(between)?;
+        }
         let mut m = Map::new();
         match call() {
             Ok(v) => m.insert("result".into(), v),
@@ -53,7 +60,7 @@ fn outcome(twice: bool, mut call: impl FnMut() -> R<Value>) -> R<Value> {
         };
         out.push(Value::Object(m));
     }
-    Ok(Value::Array(out))
+    Ok(Ok(Value::Array(out)))
 }
 
 fn bytes_of(v: &Value) -> Result<Vec<u8>, BadArgs> {
@@ -65,8 +72,8 @@ fn bytes_of(v: &Value) -> Result<Vec<u8>, BadArgs> {
 }
 
 /// `_gp2_setup(steps)`.
-fn setup(c: &Call<'_>) -> Result<(), BadArgs> {
-    let steps = match c.get(None, "setup") {
+fn run_steps(steps: Option<&Value>) -> Result<(), BadArgs> {
+    let steps = match steps {
         None | Some(Value::Null) => return Ok(()),
         Some(Value::Array(s)) => s,
         Some(_) => return Err("setup must be a list".into()),
@@ -327,7 +334,8 @@ pub(crate) fn call(name: &str, c: &Call<'_>) -> Result<Option<Frame>, BadArgs> {
     // `Path(repo_root)`.
     let root: PathBuf = py_normalize(Path::new(root_text));
     let root = root.as_path();
-    setup(c)?;
+    run_steps(c.get(None, "setup"))?;
+    let between = c.get(None, "between");
     let git = SystemGit::default();
     let cache = GpCache::new();
     let cx = Gp::new(&git as &dyn GitRunner, &cache);
@@ -369,14 +377,16 @@ pub(crate) fn call(name: &str, c: &Call<'_>) -> Result<Option<Frame>, BadArgs> {
         }
         "_prefetch_blobs" => {
             let shas = opt_strs(c.value(Some(1), "shas")?, "shas")?;
-            outcome(twice, || {
+            outcome(twice, between, || {
                 h::prefetch_blobs(cx, root, shas.iter().map(Option::as_deref))?;
                 Ok(blobs_json(&cache, root))
-            })
+            })?
         }
         "_blob" => {
             let sha = c.string(Some(1), "sha")?.to_owned();
-            outcome(twice, || h::blob(cx, root, &sha).map(|b| latin1(&b)))
+            outcome(twice, between, || {
+                h::blob(cx, root, &sha).map(|b| latin1(&b))
+            })?
         }
         "_load_gp" => {
             let shas = opt_strs(c.value(Some(1), "shas")?, "shas")?;
@@ -419,7 +429,9 @@ pub(crate) fn call(name: &str, c: &Call<'_>) -> Result<Option<Frame>, BadArgs> {
                 Value::String(s) => Some(s.clone()),
                 _ => return Err("blob_sha must be a string or null".into()),
             };
-            outcome(twice, || h::gp_fields(cx, root, blob.as_deref()).map(pair))
+            outcome(twice, between, || {
+                h::gp_fields(cx, root, blob.as_deref()).map(pair)
+            })?
         }
         "_history" => h::history(cx, root, kw("head")).map(|hist| match hist {
             None => Value::Null,
@@ -472,13 +484,15 @@ pub(crate) fn call(name: &str, c: &Call<'_>) -> Result<Option<Frame>, BadArgs> {
                 Ok(hist) => {
                     let hist = hist.as_ref();
                     let mut bad = None;
-                    let r = outcome(twice, || match history_call(cx, root, hist, &call, args) {
-                        Ok(r) => r,
-                        Err(b) => {
-                            bad = Some(b);
-                            Ok(Value::Null)
+                    let r = outcome(twice, between, || {
+                        match history_call(cx, root, hist, &call, args) {
+                            Ok(r) => r,
+                            Err(b) => {
+                                bad = Some(b);
+                                Ok(Value::Null)
+                            }
                         }
-                    });
+                    })?;
                     if let Some(b) = bad {
                         return Err(b);
                     }
@@ -491,18 +505,22 @@ pub(crate) fn call(name: &str, c: &Call<'_>) -> Result<Option<Frame>, BadArgs> {
             let key = c.string(Some(2), "key")?;
             h::commit_trailer(cx, root, commit, key).map(opt_string)
         }
-        "adoption_merge_cause" => outcome(twice, || h::adoption_merge_cause(cx, root, kw("head"))),
-        "verify_gate_policy_provenance" => outcome(twice, || {
+        "adoption_merge_cause" => outcome(twice, between, || {
+            h::adoption_merge_cause(cx, root, kw("head"))
+        })?,
+        "verify_gate_policy_provenance" => outcome(twice, between, || {
             h::verify_gate_policy_provenance(cx, root, kw("head"))
-        }),
+        })?,
         "assert_gate_policy_fields_unchanged_or_tightened" => {
             let commit = c.value(Some(1), "commit")?;
-            outcome(twice, || {
+            outcome(twice, between, || {
                 h::assert_gate_policy_fields_unchanged_or_tightened(cx, root, commit)
                     .map(|()| Value::Null)
-            })
+            })?
         }
-        "gate_lowering_event" => outcome(twice, || h::gate_lowering_event(cx, root, kw("head"))),
+        "gate_lowering_event" => outcome(twice, between, || {
+            h::gate_lowering_event(cx, root, kw("head"))
+        })?,
         "read_policy_file" => h::read_policy_file(root),
         "working_file_differs_from_head" => {
             h::working_file_differs_from_head(cx, root).map(Value::Bool)
@@ -510,24 +528,26 @@ pub(crate) fn call(name: &str, c: &Call<'_>) -> Result<Option<Frame>, BadArgs> {
         "effective_policy" => {
             let state = kw("state");
             let ignore = c.get(None, "ignore_file").is_some_and(py_truthy);
-            outcome(twice, || h::effective_policy(cx, root, state, ignore))
+            outcome(twice, between, || {
+                h::effective_policy(cx, root, state, ignore)
+            })?
         }
         "record_gate_policy_floor" => {
             let state = c.value(Some(1), "state")?;
             let now = c.value(Some(2), "now")?;
-            outcome(twice, || {
+            outcome(twice, between, || {
                 h::record_gate_policy_floor(cx, root, state, now).map(|r| {
                     let mut m = Map::new();
                     m.insert("same".into(), Value::Bool(r.is_none()));
                     m.insert("state".into(), r.unwrap_or_else(|| state.clone()));
                     Value::Object(m)
                 })
-            })
+            })?
         }
-        "verify_check" => outcome(twice, || {
+        "verify_check" => outcome(twice, between, || {
             h::verify_check(cx, root, kw("state"))
                 .map(|(s, d)| Value::Array(vec![Value::String(s), Value::String(d)]))
-        }),
+        })?,
         "clear_caches" => (|| {
             let sizes = |cache: &GpCache| {
                 let (b, g, x) = cache.sizes();

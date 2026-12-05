@@ -1,0 +1,60 @@
+{
+  "id": "gp2-effective-policy-file-versions-twice-blob-removed",
+  "kind": "function",
+  "description": "gp2-effective-policy-file-versions-twice-blob-removed",
+  "function": {
+    "python": "parity_wrappers.gp2_effective_policy",
+    "rust_op": "gate_policy.effective_policy",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "twice": true,
+    "between": [
+      {
+        "remove": ".git/objects/72/42952358ddefa728ca751f6b175572bdc6bff1"
+      }
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {}\n}\n",
+          "docs/ai-workflow/GATE_POLICY.json": "{\n  \"gates\": {\n    \"acceptance\": {\n      \"require_ci\": true,\n      \"required_flows\": [],\n      \"requires_pr_approved\": false\n    },\n    \"plan_approval\": {\n      \"require\": [\n        \"distinct_reviewer_models\"\n      ]\n    },\n    \"technical_approval\": {\n      \"human\": true,\n      \"require\": [\n        \"distinct_reviewer_models\"\n      ]\n    }\n  },\n  \"human_approval\": false,\n  \"pr_review\": {\n    \"enabled\": true,\n    \"reopen_on\": [\n      \"changes_requested\",\n      \"checks_failed\"\n    ]\n  },\n  \"schema_version\": 1\n}\n"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "docs/ai-workflow/GATE_POLICY.json": "{not json"
+        },
+        "message": "c1\n"
+      },
+      {
+        "id": "c2",
+        "files": {
+          "docs/ai-workflow/GATE_POLICY.json": "{\n  \"gates\": {\n    \"acceptance\": {\n      \"require_ci\": true,\n      \"required_flows\": [\n        \"smoke\"\n      ],\n      \"requires_pr_approved\": false\n    },\n    \"plan_approval\": {\n      \"require\": [\n        \"distinct_reviewer_models\"\n      ]\n    },\n    \"technical_approval\": {\n      \"require\": [\n        \"distinct_reviewer_models\"\n      ]\n    }\n  },\n  \"human_approval\": false,\n  \"pr_review\": {\n    \"enabled\": true,\n    \"reopen_on\": [\n      \"changes_requested\",\n      \"checks_failed\"\n    ]\n  },\n  \"schema_version\": 1\n}\n"
+        },
+        "message": "c2\n"
+      },
+      {
+        "id": "c3",
+        "files": {
+          "docs/ai-workflow/GATE_POLICY.json": "{\n  \"gates\": {\n    \"acceptance\": {\n      \"require_ci\": true,\n      \"required_flows\": [],\n      \"requires_pr_approved\": false\n    },\n    \"plan_approval\": {\n      \"require\": [\n        \"distinct_reviewer_models\"\n      ]\n    },\n    \"technical_approval\": {\n      \"human\": true,\n      \"require\": [\n        \"distinct_reviewer_models\"\n      ]\n    }\n  },\n  \"human_approval\": false,\n  \"pr_review\": {\n    \"enabled\": true,\n    \"reopen_on\": [\n      \"changes_requested\",\n      \"checks_failed\"\n    ]\n  },\n  \"schema_version\": 1\n}\n"
+        },
+        "message": "c3\n"
+      }
+    ]
+  }
+}

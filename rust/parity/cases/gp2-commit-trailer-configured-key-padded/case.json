@@ -1,0 +1,43 @@
+{
+  "id": "gp2-commit-trailer-configured-key-padded",
+  "kind": "function",
+  "description": "gp2-commit-trailer-configured-key-padded",
+  "function": {
+    "python": "parity_wrappers.gp2_commit_trailer",
+    "rust_op": "gate_policy._commit_trailer",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "HEAD",
+    "Workflow-Gate-Policy-Adoption"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "git": [
+          "config",
+          "trailer.wgpa.key",
+          "Workflow-Gate-Policy-Adoption  "
+        ]
+      }
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "a"
+        },
+        "message": "s\n\nwgpa: abc\n"
+      }
+    ]
+  }
+}

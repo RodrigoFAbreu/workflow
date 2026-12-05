@@ -1,0 +1,36 @@
+{
+  "id": "gp2-prefetch-blobs-name-blob-word-four",
+  "kind": "function",
+  "description": "gp2-prefetch-blobs-name-blob-word-four",
+  "function": {
+    "python": "parity_wrappers.gp2_prefetch_blobs",
+    "rust_op": "gate_policy._prefetch_blobs",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [
+      "HEAD:x blob y"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "a",
+          "s": "s",
+          "d/x": "x"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

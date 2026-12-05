@@ -1,0 +1,21 @@
+{
+  "id": "gp2-blob-shas-empty-not-a-repo",
+  "kind": "function",
+  "description": "gp2-blob-shas-empty-not-a-repo",
+  "function": {
+    "python": "parity_wrappers.gp2_blob_shas",
+    "rust_op": "gate_policy._blob_shas",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [],
+    "docs/ai-workflow/WORKFLOW_STATE.json"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
