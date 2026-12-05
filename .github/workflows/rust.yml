@@ -16,16 +16,33 @@
 #                 (rust/rust-toolchain.toml), `cargo fmt --all --check`,
 #                 `cargo clippy --workspace --all-targets --locked -D warnings`,
 #                 `cargo test --locked` for the affected crates, the tests of
-#                 affected_crates.py and, once rust/parity/parity.py exists, the
-#                 parity harness.
+#                 affected_crates.py and the parity harness's own tests
+#                 (rust/parity/test_*.py). It runs side by side with the parity
+#                 jobs, not before them.
+#   parity-shim   only when a crate is affected: builds the parity shim
+#                 (workflow-core-parity-shim, a debug build in target/debug,
+#                 where the harness looks by default) once, and hands it to the
+#                 shards as the artifact `parity-shim`.
+#   parity        only when a crate is affected, after `parity-shim`: the parity
+#                 corpus (rust/parity/cases) split over the matrix's N shards,
+#                 N being the length of its `shard` list. Each shard runs
+#                 `both` and then `check` on its slice (`--shard I/N`,
+#                 round-robin over the sorted case ids), one case per CPU at
+#                 once (`--jobs`), and uploads its reports (the cases it ran and
+#                 their statuses) as `parity-report-<I>`. It needs Python
+#                 3.14.10, git and the shim, no toolchain.
 #   supply-chain  only when a crate is affected, and after `checks` (one job
 #                 fewer at once: docs/RELEASING.md, "GitHub Actions layout"):
 #                 `cargo deny check` and `cargo audit`, both pinned.
-#   verdict       fails unless `changes` succeeded and `checks` and
-#                 `supply-chain` each succeeded or were skipped because
-#                 `changes` succeeded and reported no affected crate: it fails
-#                 closed on any other result. A job added here is added to
-#                 `verdict`.
+#   verdict       fails unless `changes` succeeded and `checks`, `parity-shim`,
+#                 `parity` (every shard) and `supply-chain` each succeeded or
+#                 were skipped because `changes` succeeded and reported no
+#                 affected crate: it fails closed on any other result. When the
+#                 shards ran, it then downloads their reports and fails unless,
+#                 for `both` and for `check`, shards 1..N each reported once and
+#                 their cases are exactly `parity.py list --names`, none missing
+#                 and none twice (`parity.py coverage`). A job added here is
+#                 added to `verdict`.
 #
 # Sets no concurrency of its own: ci.yml's group covers it.
 name: Rust
@@ -148,24 +165,99 @@ jobs:
       - name: affected_crates.py tests
         working-directory: .
         run: python3 rust/ci/affected_crates_test.py
-      # The parity harness of the port (rust/parity/), once it exists in the
-      # checkout. A nonzero exit fails the job; the harness reports its own SKIPs.
-      # `both` compares live Python with the live Rust shim and never reads the
-      # recorded expected/ outputs; `check` compares the live Rust shim with them
-      # (and divergence cases' expected-rust/), so it catches a recorded output
-      # that drifted from its committed inputs. It runs under the same condition
-      # as `both` (a Rust change can stale a recording without touching
-      # rust/parity/) and reuses the shim built above: about 30 s.
-      - name: Parity harness
+      # The parity harness's own tests, once; the corpus runs in `parity`.
+      - name: Parity harness tests
         working-directory: .
+        run: python3 -m unittest discover -s rust/parity -p 'test_*.py'
+
+  parity-shim:
+    needs: [changes]
+    if: needs.changes.outputs.any == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the pinned toolchain
+        run: rustup toolchain install --profile minimal
+      # Its own key: this job builds one binary, not the whole workspace.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            rust/target
+          key: rust-shim-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml') }}-${{ hashFiles('rust/Cargo.lock') }}-${{ hashFiles('rust/**/*.rs', 'rust/**/Cargo.toml') }}
+          restore-keys: |
+            rust-shim-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml') }}-${{ hashFiles('rust/Cargo.lock') }}-
+            rust-shim-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml') }}-
+      # A debug build in target/debug: the harness's default {RUST_TARGET}.
+      - name: Build the parity shim
         run: |
-          if [ -f rust/parity/parity.py ]; then
-            python3 -m unittest discover -s rust/parity -p 'test_*.py'
-            python3 rust/parity/parity.py both rust/parity/cases
-            python3 rust/parity/parity.py check rust/parity/cases
-          else
-            echo "rust/parity/parity.py does not exist: no parity harness yet"
-          fi
+          cargo build --locked -p workflow-core --bin workflow-core-parity-shim
+          test -x target/debug/workflow-core-parity-shim
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parity-shim
+          path: rust/target/debug/workflow-core-parity-shim
+          if-no-files-found: error
+          retention-days: 1
+
+  parity:
+    needs: [changes, parity-shim]
+    if: needs.changes.outputs.any == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # N shards, N = the length of `shard`. Every shard runs to its end, so one
+    # run reports the whole corpus; any failed shard fails `parity`.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      # The parity cases were recorded with this Python (docs/rust-port/DECISIONS.md, D-016).
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14.10"
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-shim
+          path: rust/target/debug
+      # An artifact does not keep the executable bit. Without the shim every
+      # case would SKIP (rust-missing), so the shard refuses to start.
+      - name: Install the parity shim
+        run: |
+          chmod +x rust/target/debug/workflow-core-parity-shim
+          test -x rust/target/debug/workflow-core-parity-shim
+      # `both` compares live Python with the live Rust shim and never reads the
+      # recorded expected/ outputs; `check` compares the shim with them (and
+      # divergence cases' expected-rust/), so it catches a recorded output that
+      # drifted from its committed inputs. Both run whatever the first found;
+      # a FAIL or ERROR in either fails the shard. Each harness process keeps
+      # its own private temp root.
+      - name: Parity shard
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ strategy.job-total }}
+        run: |
+          reports="$RUNNER_TEMP/parity-reports"
+          status=0
+          for command in both check; do
+            python3 rust/parity/parity.py "$command" rust/parity/cases --shard "$SHARD/$SHARDS" \
+              --jobs "$(nproc)" --report "$reports/$command-$SHARD.json" || status=1
+          done
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parity-report-${{ matrix.shard }}
+          path: ${{ runner.temp }}/parity-reports/
+          if-no-files-found: error
+          retention-days: 7
 
   supply-chain:
     needs: [changes, checks]
@@ -202,28 +294,32 @@ jobs:
         run: cargo audit
 
   verdict:
-    needs: [changes, checks, supply-chain]
+    needs: [changes, checks, parity-shim, parity, supply-chain]
     # Always, so a failed, skipped or cancelled job fails this workflow rather
     # than skipping it.
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      # `changes` must succeed. `checks` and `supply-chain` must succeed too, or
-      # be skipped because `changes` itself succeeded and reported no affected
-      # crate: any other result fails this job.
+      # `changes` must succeed. `checks`, `parity-shim`, `parity` (a matrix job
+      # succeeds only when every shard does) and `supply-chain` must succeed
+      # too, or be skipped because `changes` itself succeeded and reported no
+      # affected crate: any other result fails this job.
       - name: Require every job
         env:
           CHANGES: ${{ needs.changes.result }}
           ANY: ${{ needs.changes.outputs.any }}
           CHECKS: ${{ needs.checks.result }}
+          PARITY_SHIM: ${{ needs.parity-shim.result }}
+          PARITY: ${{ needs.parity.result }}
           SUPPLY_CHAIN: ${{ needs.supply-chain.result }}
         run: |
           status=0
           if [ "$CHANGES" != success ]; then echo "::error::the changes job concluded $CHANGES"; status=1; fi
           none=0
           if [ "$CHANGES" = success ] && [ "$ANY" = false ]; then none=1; fi
-          for pair in "checks=$CHECKS" "supply-chain=$SUPPLY_CHAIN"; do
+          for pair in "checks=$CHECKS" "parity-shim=$PARITY_SHIM" "parity=$PARITY" \
+                      "supply-chain=$SUPPLY_CHAIN"; do
             job="${pair%%=*}" result="${pair#*=}"
             if [ "$result" = success ]; then continue; fi
             if [ "$result" = skipped ] && [ "$none" -eq 1 ]; then
@@ -233,3 +329,21 @@ jobs:
             echo "::error::the $job job concluded $result"; status=1
           done
           exit "$status"
+      # Once the shards ran (the step above passed, so every one succeeded): for
+      # `both` and for `check`, shards 1..N each reported once, and the cases
+      # they ran are exactly the corpus, none missing and none twice.
+      - uses: actions/checkout@v4
+        if: needs.parity.result == 'success'
+      - uses: actions/setup-python@v5
+        if: needs.parity.result == 'success'
+        with:
+          python-version: "3.14.10"
+      - uses: actions/download-artifact@v4
+        if: needs.parity.result == 'success'
+        with:
+          pattern: parity-report-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/parity-reports
+      - name: Every parity case ran exactly once
+        if: needs.parity.result == 'success'
+        run: python3 rust/parity/parity.py coverage "$RUNNER_TEMP/parity-reports" rust/parity/cases

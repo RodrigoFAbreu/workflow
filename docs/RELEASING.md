@@ -123,7 +123,7 @@ Four repository-owned workflows, plus `PR title` and the managed
 | file | name | role |
 | --- | --- | --- |
 | `ci.yml` | `CI` | the entry point: every pull request, `main` push and `workflow_dispatch` (with the input `dry-run`). Its jobs are `changes` (decides the `python` and `rust` flags), `tests` (calls `tests.yml`, when `python`), `rust` (calls `rust.yml`, when `rust`), `freeze-guard` (pull requests only), `aggregate` (the required check) and `build-and-publish` (calls `build-and-publish.yml`, only on `main` for a push or a dispatch, after `aggregate`) |
-| `rust.yml` | `Rust` | the checks of the Cargo workspace in `rust/`: `changes` (which crates are affected, `rust/ci/affected_crates.py`), `checks` (pinned toolchain from `rust/rust-toolchain.toml`, fmt, clippy, tests, the parity harness once `rust/parity/parity.py` exists), `supply-chain` (`cargo deny`, `cargo audit`) and `verdict`. Reusable (`workflow_call`, input `all`) and runnable by itself (`workflow_dispatch`) |
+| `rust.yml` | `Rust` | the checks of the Cargo workspace in `rust/`: `changes` (which crates are affected, `rust/ci/affected_crates.py`), `checks` (pinned toolchain from `rust/rust-toolchain.toml`, fmt, clippy, tests, the parity harness's own tests), `parity-shim` (builds the parity shim once, as an artifact), `parity` (the parity corpus, a matrix of shard jobs running side by side with `checks`), `supply-chain` (`cargo deny`, `cargo audit`) and `verdict` (which also proves the shards ran every parity case exactly once). Reusable (`workflow_call`, input `all`) and runnable by itself (`workflow_dispatch`) |
 | `tests.yml` | `Tests` | tests and checks only: every check of the release source and of the installation ("What CI checks" below). Reusable (`workflow_call`) and runnable by itself (`workflow_dispatch`, which runs everything and reports no required check) |
 | `build-and-publish.yml` | `Build and publish` | building and publishing only: the release gate and the release job ("The release job" below). Reusable and runnable by itself on `main` (`workflow_dispatch`), both with the inputs `validated` (set only by `ci.yml`) and `dry-run` |
 | `pr-title.yml` | `PR title` | the required `Conventional Commit title` check |
@@ -187,14 +187,20 @@ cancelled by its next push, and every other run is per event and commit and
 never cancelled (a called workflow with its caller's group would deadlock).
 Publications are serialized by the release job's own group.
 
-One `CI` run starts at most six jobs at once, the six runners per repository
-allowed: `tests`' `checks`, `docs-tests`, `release-source-conformance` and
-`update-fixture` (the last two wait for `changes`), `freeze-guard` and one job of
-`rust` (`rust / supply-chain` waits for `rust / checks` to stay within six);
-`verdict`, `aggregate` and the two `build-and-publish` jobs each wait for the
-previous one. No job has
-a matrix; the conformance suites' shards are processes inside their job.
-`release_test.py` computes this from the `needs:` graph and fails above six.
+One `CI` run starts at most eight jobs at once: `tests`' `checks`, `docs-tests`,
+`release-source-conformance` and `update-fixture` (the last two wait for
+`changes`), `freeze-guard`, and three jobs of `rust`: `rust / checks` and the two
+parity shards, which run side by side (`rust / supply-chain` waits for
+`rust / checks`, the shards for `rust / parity-shim`); `verdict`, `aggregate`
+and the two `build-and-publish` jobs each wait for the previous one. The owner
+decision of 2026-11-17 allowed six runners per repository; the parity shards
+(about 10,000 cases, more than one runner can check within the 20-minute pull
+request budget) take it to eight when Python and Rust both change, as on every
+`main` push. A pull request that changes only `rust/` skips `tests` and runs at
+most four. The parity shards are the only matrix; the conformance suites'
+shards, and the parity cases inside each parity shard (`--jobs`), are
+processes inside their job. `release_test.py` computes this from the `needs:`
+graph, counting each matrix leg as a runner, and fails above eight.
 
 Shared workflows from `RodrigoFAbreu/action-workflows` are used only where their
 semantics are exactly this repository's:

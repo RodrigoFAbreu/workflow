@@ -9,13 +9,18 @@ both implementations as subprocesses.
 ## Commands
 
 ```
-python3 rust/parity/parity.py list
+python3 rust/parity/parity.py list [<dir>] [--names]
 python3 rust/parity/parity.py record <case|dir>   # run Python, write expected/
 python3 rust/parity/parity.py record-rust <case>  # divergence cases only: run Rust, write expected-rust/
 python3 rust/parity/parity.py check  <case|dir>   # run Rust, diff against expected/
 python3 rust/parity/parity.py both   <case|dir>   # run both, diff against each other
+python3 rust/parity/parity.py coverage <reports-dir> [<dir>]   # shards ran every case once (see Sharding)
 python3 -m unittest discover -s rust/parity -p 'test_*.py'   # the harness self-tests
 ```
+
+`record`, `record-rust`, `check` and `both` also take `--shard I/N`,
+`--jobs P` and `--report FILE` (see Sharding); `--jobs "$(nproc)"` is the
+quick way to run the whole corpus locally.
 
 `<case|dir>` is a case directory, a bare id under `cases/`, or a directory
 holding cases (searched recursively). Statuses: `PASS`, `FAIL`, `SKIP`
@@ -28,6 +33,29 @@ nondeterministic case is caught at record time.
 A mismatch report shows, for each of stdout, stderr, exit code and files, the
 first differing byte (offset, lengths, surrounding bytes) and a unified diff
 when both sides are UTF-8 text.
+
+## Sharding
+
+CI (`.github/workflows/rust.yml`) splits the corpus over parallel jobs:
+
+- `--shard I/N` runs shard I of N: the cases sorted by id, every N-th one
+  starting at the I-th (round-robin, because cost clusters by id prefix: a
+  family of cases shares one fixture). It depends only on the set of ids, so
+  the N shards are disjoint and together are every case.
+- `--jobs P` runs P cases at once, in worker processes that share the run's
+  private temp root; the output and the report keep the order of the cases.
+- `--report FILE` writes JSON: the command, the target, the shard, each case
+  run with its status and seconds, the summary and the exit code.
+- `coverage <reports-dir> [<dir>]` reads every `*.json` report in the
+  directory and, for each of `both` and `check` (`--commands`), fails unless
+  shards 1..N each reported once with exit 0 and the cases they ran are
+  exactly the cases under `<dir>` (`list <dir> --names`): none missing, none
+  twice, none foreign. It prints the summed statuses.
+
+Each CI shard runs `both` and then `check` on its slice with `--jobs $(nproc)`
+and uploads its two reports; `verdict` downloads all of them and runs
+`coverage`. The number of shards is the length of the `parity` job's matrix
+list.
 
 ## Case format
 
