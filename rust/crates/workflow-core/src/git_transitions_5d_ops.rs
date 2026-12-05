@@ -581,7 +581,7 @@ fn dispatch_inner(
                 .map(|()| Value::Null),
             )
         }
-        _ => return crate::state_io_ops::dispatch(op, args, kwargs),
+        _ => return crate::git_transitions_5e_ops::dispatch(op, args, kwargs),
     };
     Ok(Some(f))
 }

@@ -1,0 +1,51 @@
+{
+  "id": "git5e-open-witness-liveness-requester-registered-by-git-dir-only",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5e_open_witness_liveness",
+    "rust_op": "git.open_witness_liveness",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "@witness",
+    "@probe"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{claims}/{token:w1}.amendment.json",
+        "text": "{\"schema_version\": 1, \"work_item_id\": \"w1\", \"amendment_seq\": 1, \"status\": \"OPEN\", \"amendment_base_commit\": null, \"requester_worktree_root\": \"/gone\", \"requester_worktree_git_dir\": \"{common}\", \"requester_branch\": \"main\", \"state_revision\": 1, \"requested_at\": \"2026-01-01T00:00:00Z\", \"request_projection_sha256\": \"55aac55411d2e31bdbdc06b286f059d09bc2a7a0cf4f4df8f5f856988c8215a8\", \"resolved_at_plan_revision\": null, \"resolved_commit\": null, \"resolution_projection_sha256\": null, \"resolution_reservation\": null, \"previous\": {\"schema_version\": 1, \"work_item_id\": \"w1\", \"amendment_seq\": 0, \"status\": \"NONE\", \"amendment_base_commit\": null, \"requester_worktree_root\": null, \"requester_worktree_git_dir\": null, \"requester_branch\": null, \"state_revision\": null, \"requested_at\": null, \"request_projection_sha256\": null, \"resolved_at_plan_revision\": null, \"resolved_commit\": null, \"resolution_projection_sha256\": null, \"resolution_reservation\": null, \"previous\": null}}"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {},\n      \"current_checkpoint_id\": null,\n      \"state_revision\": 1,\n      \"amendment_history\": [],\n      \"amendment_base_commit\": null\n    }\n  }\n}\n",
+          ".workflow-manager/installation.json": "{\n  \"workflow_version\": \"2.29.18\"\n}\n",
+          "a.txt": "a"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "unstaged": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {},\n      \"current_checkpoint_id\": null,\n      \"state_revision\": 1,\n      \"amendment_history\": [\n        {\n          \"requested_at\": \"2026-01-01T00:00:00Z\",\n          \"reason\": \"r1\",\n          \"resolved_at_plan_revision\": null\n        }\n      ],\n      \"amendment_base_commit\": null\n    }\n  }\n}\n"
+    }
+  }
+}

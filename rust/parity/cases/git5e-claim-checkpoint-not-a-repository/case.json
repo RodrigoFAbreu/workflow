@@ -1,0 +1,22 @@
+{
+  "id": "git5e-claim-checkpoint-not-a-repository",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5e_claim_checkpoint",
+    "rust_op": "git.claim_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "/nonexistent-dir-for-5e",
+    "w1",
+    "cp1",
+    "2026-01-01T00:00:00Z"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
