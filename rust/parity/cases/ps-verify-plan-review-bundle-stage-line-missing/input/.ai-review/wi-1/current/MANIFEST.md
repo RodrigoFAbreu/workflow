@@ -1,6 +1,0 @@
-# Review bundle manifest
-
-work_item_id: wi-1
-plan_revision: 2
-bundle_id: 3b89ffb198ff54140774a46e63fb85a5b7ffb5a8d1fcc0ac63211cea3923ca76
-review_content_id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
