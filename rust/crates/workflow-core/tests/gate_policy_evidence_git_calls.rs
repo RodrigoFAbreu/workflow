@@ -398,7 +398,11 @@ fn rust_sequence(root: &Path, py: &Value) -> Value {
     step(&mut out, "aic-current", aic(item, "implementation"));
     let mut no_id = item.clone();
     no_id["technical_approval"] = json!({"status": "CURRENT"});
-    step(&mut out, "aic-no-approved-id", aic(&no_id, "implementation"));
+    step(
+        &mut out,
+        "aic-no-approved-id",
+        aic(&no_id, "implementation"),
+    );
     let mut bare = item.clone();
     bare.as_object_mut().unwrap().shift_remove("work_item_type");
     bare.as_object_mut().unwrap().shift_remove("work_item_id");
