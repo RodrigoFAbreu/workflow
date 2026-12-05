@@ -1,0 +1,19 @@
+{
+  "id": "gp-reviewer-family-unicode-16-a7ce",
+  "kind": "function",
+  "description": "reviewer_family: U+A7CE has no lowercase in Unicode 16 (Rust's std has Unicode 18) (Manager review of #303)",
+  "function": {
+    "python": "workflow_gate_policy.reviewer_family",
+    "rust_op": "gate_policy.reviewer_family",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "꟎"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
