@@ -9,6 +9,7 @@ use serde_json::{Map, Value};
 use super::raise;
 use crate::constants as c;
 use crate::errors::WorkflowError;
+use crate::fingerprint_manifest::is_hex_lower;
 use crate::pyfmt::ops::{py_contains_str, py_get, py_items, py_iter, py_key, Hashing};
 use crate::pyfmt::{
     py_eq, py_repr_list, py_repr_value, py_str_value, py_strip, py_truthy, py_type_name,
@@ -33,19 +34,9 @@ pub(crate) fn is_dict_with_keys(value: &Value, names: &[&str]) -> bool {
     matches!(value, Value::Object(d) if keys_are(d, names))
 }
 
-fn lower_hex(s: &str) -> bool {
-    s.bytes()
-        .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
-}
-
-/// `re.fullmatch(r"[0-9a-f]{n}", s)`.
-pub(crate) fn hex_fullmatch(s: &str, n: usize) -> bool {
-    s.len() == n && lower_hex(s)
-}
-
 /// `re.match(r"^[0-9a-f]{n}$", s)`: `$` also accepts one trailing newline.
 pub(crate) fn hex_match_dollar(s: &str, n: usize) -> bool {
-    hex_fullmatch(s.strip_suffix('\n').unwrap_or(s), n)
+    is_hex_lower(s.strip_suffix('\n').unwrap_or(s), n)
 }
 
 /// `isinstance(value, int) and not isinstance(value, bool)`.

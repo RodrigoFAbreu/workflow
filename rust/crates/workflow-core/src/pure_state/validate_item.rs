@@ -7,7 +7,7 @@ use serde_json::{Map, Value};
 use super::raise;
 use super::validate_gate::GatePolicyChecks;
 use super::validate_leaf::{
-    get, hex_fullmatch, hex_match_dollar, in_frozenset, is_dict_with_keys, is_plain_int, keys_are,
+    get, hex_match_dollar, in_frozenset, is_dict_with_keys, is_plain_int, keys_are,
     normalize_implementation_review_stages, normalize_plan_review_stages, repr_sorted,
     validate_approval_record, validate_ledger_entry_audit, validate_work_item_kind,
 };
@@ -18,6 +18,7 @@ use crate::constants as c;
 use crate::errors::WorkflowError;
 use crate::fingerprint::{validate_work_item_id, validate_work_item_type};
 use crate::fingerprint_constants::FEEDBACK_LAYOUT_VALUES;
+use crate::fingerprint_manifest::is_hex_lower;
 use crate::pyfmt::ops::{py_contains_str, py_get, py_items, py_subscript, PySet};
 use crate::pyfmt::{py_eq, py_repr_list, py_repr_value, py_str_value};
 
@@ -306,7 +307,7 @@ pub fn validate_consumed_plan_review_content_ids(
         Value::Array(entries) => {
             let ids: Option<Vec<&str>> = entries
                 .iter()
-                .map(|e| e.as_str().filter(|s| hex_fullmatch(s, 64)))
+                .map(|e| e.as_str().filter(|s| is_hex_lower(s, 64)))
                 .collect();
             // `value != sorted(set(value))`: strictly increasing
             ids.is_some_and(|ids| ids.windows(2).all(|w| w[0] < w[1]))
