@@ -1,0 +1,33 @@
+{
+  "id": "git5c-authorize-identity-gap-not-a-repository-lock-fails",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_authorize_identity_reference_gap",
+    "rust_op": "git.authorize_identity_reference_gap",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    null,
+    "2026-05-06T07:08:09Z",
+    {
+      "derive": true
+    },
+    {
+      "route": "undecidable",
+      "work_item_id": "w1",
+      "checkpoint_id": null,
+      "state_rel_path": "docs/ai-workflow/WORKFLOW_STATE.json",
+      "examined_commits": 0,
+      "reference_unresolvable": true,
+      "undecidable_commits": []
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

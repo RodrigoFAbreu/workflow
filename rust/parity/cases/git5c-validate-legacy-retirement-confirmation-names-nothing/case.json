@@ -1,0 +1,40 @@
+{
+  "id": "git5c-validate-legacy-retirement-confirmation-names-nothing",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_validate_legacy_retirement_commit",
+    "rust_op": "git.validate_legacy_retirement_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:t}}",
+    "w1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1",
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"LEGACY_READY\",\n      \"current_checkpoint_id\": \"cp1\",\n      \"state_revision\": 5,\n      \"last_transition\": \"a\"\n    }\n  }\n}\n"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "t",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"MILESTONE_COMPLETE\",\n      \"current_checkpoint_id\": null,\n      \"state_revision\": 6,\n      \"last_transition\": \"b\"\n    }\n  }\n}\n"
+        },
+        "message": "retire\n\nRetirement-Confirmation: \n\nWorkflow-Legacy-Retirement: w1\nWorkflow-Work-Item: w1\n"
+      }
+    ]
+  }
+}

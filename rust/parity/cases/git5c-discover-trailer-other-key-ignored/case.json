@@ -1,0 +1,42 @@
+{
+  "id": "git5c-discover-trailer-other-key-ignored",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_discover_trailer_commits",
+    "rust_op": "git.discover_trailer_commits",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "Workflow-Checkpoint",
+    "WI1",
+    "{{sha:c0}}",
+    "HEAD",
+    "AmbiguousApprovalTrailerError"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "a",
+        "files": {
+          "f0": "x0"
+        },
+        "message": "a\n\nWorkflow-Work-Item: WI1\nWorkflow-Plan-Approval: X\n"
+      }
+    ]
+  }
+}

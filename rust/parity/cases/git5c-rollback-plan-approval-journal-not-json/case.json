@@ -1,0 +1,40 @@
+{
+  "id": "git5c-rollback-plan-approval-journal-not-json",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_rollback_plan_approval_transaction",
+    "rust_op": "git.rollback_plan_approval_transaction",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "tok"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": ".ai-review/runtime/PLAN_APPROVAL_JOURNAL.json",
+        "text": "{oops"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1",
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"AWAITING_PLAN_APPROVAL\"\n    }\n  }\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

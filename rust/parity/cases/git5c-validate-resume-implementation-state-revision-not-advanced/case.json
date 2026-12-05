@@ -1,0 +1,40 @@
+{
+  "id": "git5c-validate-resume-implementation-state-revision-not-advanced",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_validate_resume_implementation_commit",
+    "rust_op": "git.validate_resume_implementation_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:t}}",
+    "w1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1",
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"AWAITING_FUNCTIONAL_REVIEW\",\n      \"technical_approval\": {\n        \"status\": \"APPROVED\",\n        \"approved_review_content_id\": \"rc\"\n      },\n      \"state_revision\": 7,\n      \"last_transition\": \"a\"\n    }\n  }\n}\n"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "t",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"technical_approval\": {\n        \"status\": \"STALE\",\n        \"approved_review_content_id\": \"rc\"\n      },\n      \"state_revision\": 7,\n      \"last_transition\": \"b\"\n    }\n  }\n}\n"
+        },
+        "message": "resume\n\nResume-Confirmation: I confirm resumption of w1\n\nWorkflow-Work-Item: w1\n"
+      }
+    ]
+  }
+}

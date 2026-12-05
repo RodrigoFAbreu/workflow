@@ -1,0 +1,57 @@
+{
+  "id": "git5c-authorize-identity-gap-now-decidably-absent-refused",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_authorize_identity_reference_gap",
+    "rust_op": "git.authorize_identity_reference_gap",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    null,
+    "2026-05-06T07:08:09Z",
+    {
+      "derive": true
+    },
+    {
+      "route": "undecidable",
+      "work_item_id": "w1",
+      "checkpoint_id": null,
+      "state_rel_path": "docs/ai-workflow/WORKFLOW_STATE.json",
+      "examined_commits": 1,
+      "reference_unresolvable": false,
+      "undecidable_commits": [
+        {
+          "commit": "cccccccccccccccccccccccccccccccccccccccc",
+          "failure_class": "state document unparseable"
+        }
+      ]
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "s1",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w9\": {}\n  }\n}\n"
+        },
+        "message": "s1\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "git5c-discover-bundle-generation-supersedes-an-unrelated-commit-ambiguous",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_discover_bundle_generation_record_commits",
+    "rust_op": "git.discover_bundle_generation_record_commits",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "WI1",
+    "{{sha:c0}}"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "a",
+        "files": {
+          "f0": "x0"
+        },
+        "message": "a\n\nWorkflow-Work-Item: WI1\nWorkflow-Bundle-Generation-Record: WI1/1\n"
+      },
+      {
+        "id": "b",
+        "files": {
+          "f1": "x1"
+        },
+        "message": "b\n\nWorkflow-Work-Item: WI1\nWorkflow-Bundle-Generation-Record: WI1/1\nWorkflow-Supersedes: d709934a67bede399e5ef38dd5b68f9a7a36b6ac\n"
+      }
+    ]
+  }
+}
