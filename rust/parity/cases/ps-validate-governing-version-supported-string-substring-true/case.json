@@ -1,0 +1,22 @@
+{
+  "id": "ps-validate-governing-version-supported-string-substring-true",
+  "kind": "function",
+  "description": "supported-string-substring-true",
+  "function": {
+    "python": "workflow_state.validate_governing_version",
+    "rust_op": "pure_state.validate_governing_version",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "2.",
+    {
+      "supported_versions": "2.1 2.2"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

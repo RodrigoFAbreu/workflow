@@ -1,0 +1,26 @@
+{
+  "id": "ps-validate-governing-version-version-unhashable-in-list-ok-no-hash",
+  "kind": "function",
+  "description": "version-unhashable-in-list-ok-no-hash",
+  "function": {
+    "python": "workflow_state.validate_governing_version",
+    "rust_op": "pure_state.validate_governing_version",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      1
+    ],
+    {
+      "supported_versions": [
+        "x"
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

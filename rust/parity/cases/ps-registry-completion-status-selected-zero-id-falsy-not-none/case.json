@@ -1,0 +1,30 @@
+{
+  "id": "ps-registry-completion-status-selected-zero-id-falsy-not-none",
+  "kind": "function",
+  "description": "selected-zero-id-falsy-not-none",
+  "function": {
+    "python": "workflow_state.registry_completion_status",
+    "rust_op": "pure_state.registry_completion_status",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": {}
+    },
+    {
+      "work_item_id": "wi-1",
+      "plan_revision": 2,
+      "checkpoints": [
+        {
+          "id": 0
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

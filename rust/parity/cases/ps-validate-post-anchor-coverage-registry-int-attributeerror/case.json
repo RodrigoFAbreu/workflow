@@ -1,0 +1,20 @@
+{
+  "id": "ps-validate-post-anchor-coverage-registry-int-attributeerror",
+  "kind": "function",
+  "description": "registry-int-attributeerror",
+  "function": {
+    "python": "workflow_state.validate_post_anchor_coverage",
+    "rust_op": "pure_state.validate_post_anchor_coverage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "<!-- CP1 -->a<!-- /CP1 --><!-- CP2 -->b<!-- /CP2 --><!-- CP4B -->c<!-- /CP4B -->",
+    0
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

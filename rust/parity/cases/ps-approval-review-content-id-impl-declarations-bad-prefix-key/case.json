@@ -1,0 +1,38 @@
+{
+  "id": "ps-approval-review-content-id-impl-declarations-bad-prefix-key",
+  "kind": "function",
+  "description": "impl-declarations-bad-prefix-key",
+  "function": {
+    "python": "parity_wrappers.ps4_approval_review_content_id",
+    "rust_op": "pure_state.approval_review_content_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "implementation",
+    "{{sha:c0}}",
+    "process",
+    "wi",
+    "docs/ai-workflow/registry/wi-artifacts.json",
+    "{{sha:c0}}"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "b\n",
+          "docs/ai-workflow/registry/wi-artifacts.json": "{\n  \"implementation_stage\": {\n    \"protected_paths\": {},\n    \"protected_prefixes\": {\n      \"src\": \"no-slash\"\n    },\n    \"excluded_paths\": {},\n    \"excluded_prefixes\": {}\n  }\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "checkout": "main"
+  }
+}

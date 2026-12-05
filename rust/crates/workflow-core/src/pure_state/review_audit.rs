@@ -9,12 +9,13 @@ use std::path::Path;
 
 use serde_json::{Map, Value};
 
+use super::review_stages::stage_ledger_entries;
 use super::validate_leaf::get;
 use crate::errors::WorkflowError;
 use crate::feedback::parse_feedback_reviewer_model;
 use crate::pyfmt::digest::sha256_hex;
-use crate::pyfmt::ops::{py_contains_str, py_subscript};
-use crate::pyfmt::py_repr_str;
+use crate::pyfmt::ops::{py_contains_str, py_get, py_subscript};
+use crate::pyfmt::{py_repr_str, py_truthy};
 
 // TODO(gate_policy.rs, D-015): replace with the Controller lane's gate_policy table.
 /// `workflow_gate_policy.STAGE_GATE` (line 1195).
@@ -24,7 +25,7 @@ pub const STAGE_GATE: &[(&str, &str)] = &[
 ];
 
 // TODO(gate_policy.rs, D-015): implement this trait in gate_policy.rs and drop NotPorted.
-/// The two `workflow_gate_policy` functions `review_stage_gate_context` calls.
+/// The three `workflow_gate_policy` functions the review-stage helpers call.
 pub trait ReviewGatePolicy {
     /// `gate_policy.effective_policy(repo_root, state)`.
     fn effective_policy(&self, repo_root: &Path, state: &Value) -> Result<Value, WorkflowError>;
@@ -35,6 +36,10 @@ pub trait ReviewGatePolicy {
         gate_id: &str,
         governing_version: &Value,
     ) -> Result<String, WorkflowError>;
+    /// `gate_policy.reviewer_family(value)` (line 1198): the vendor family of a declared
+    /// `Reviewer model:` (the value trimmed and lowercased, up to the first `/`, `:` or space),
+    /// `None` for anything that is not a non-empty `str`.
+    fn reviewer_family(&self, value: &Value) -> Result<Option<String>, WorkflowError>;
 }
 
 // TODO(gate_policy.rs, D-015): remove once gate_policy.rs implements ReviewGatePolicy.
@@ -60,6 +65,14 @@ impl ReviewGatePolicy for NotPorted {
         Err(WorkflowError::builtin(
             "NotImplementedError",
             "workflow_gate_policy.gate_mode is not ported (D-015: the Controller lane's module)",
+        ))
+    }
+
+    fn reviewer_family(&self, _value: &Value) -> Result<Option<String>, WorkflowError> {
+        Err(WorkflowError::builtin(
+            "NotImplementedError",
+            "workflow_gate_policy.reviewer_family is not ported (D-015: the Controller lane's \
+             module)",
         ))
     }
 }
@@ -157,6 +170,74 @@ pub fn review_stage_audit(
         }
     }
     Ok(Some(Value::Object(audit)))
+}
+
+/// `assert_ingest_reviewer_model_admissible(repo_root, state, work_item_id, *, stage, verdict,
+/// verdict_text)` (line 21419): `D-GP-Ingest`'s refusal, raised before any write. An `APPROVE`
+/// ingest for a stage whose gate is automatic and whose effective `require` lists
+/// `distinct_reviewer_models` must declare a `Reviewer model:` line whose family differs from the
+/// family recorded for the stage's local review; anything else (a `REVISE` or `BLOCK`, a human
+/// gate) is admitted. The refusal is `DistinctReviewerModelsRequiredError`.
+pub fn assert_ingest_reviewer_model_admissible(
+    policy: &dyn ReviewGatePolicy,
+    repo_root: &Path,
+    state: &Value,
+    work_item_id: &str,
+    stage: &str,
+    verdict: &str,
+    verdict_text: &str,
+) -> Result<(), WorkflowError> {
+    if verdict != "APPROVE" {
+        return Ok(());
+    }
+    if !review_stage_gate_context(policy, repo_root, state, work_item_id, stage)?.requires_distinct
+    {
+        return Ok(());
+    }
+    let gate_id = STAGE_GATE
+        .iter()
+        .find(|(s, _)| *s == stage)
+        .map(|(_, g)| *g)
+        .ok_or_else(|| WorkflowError::builtin("KeyError", py_repr_str(stage)))?;
+    let declared = parse_feedback_reviewer_model(verdict_text);
+    let declared_value = declared.clone().map_or(Value::Null, Value::String);
+    let family = policy.reviewer_family(&declared_value)?;
+    let remedies = format!(
+        "Remedies: (1) re-submit the same verdict with a `Reviewer model: <vendor>/<model>` line \
+         of a second declared family; (2) turn the {gate_id} gate human (set \"human_approval\": \
+         true for it in docs/ai-workflow/GATE_POLICY.json), which takes effect immediately, and \
+         re-submit the same verdict, which is then admitted with no line. Nothing was written"
+    );
+    let refuse = |detail: String| {
+        WorkflowError::new(
+            "DistinctReviewerModelsRequiredError",
+            format!(
+                "{work_item_id}: the {gate_id} gate is automatic and requires distinct reviewer \
+                 models, but {detail}. {remedies}"
+            ),
+        )
+    };
+    let Some(family) = family else {
+        return Err(refuse(format!(
+            "the {stage}-stage verdict states no `Reviewer model:` header line"
+        )));
+    };
+    let (local, _manual) = stage_ledger_entries(
+        py_subscript(py_subscript(state, "work_items")?, work_item_id)?,
+        stage,
+    )?;
+    let empty = Value::Object(Map::new());
+    let local = if py_truthy(&local) { &local } else { &empty };
+    let recorded = py_get(local, "reviewer_model")?.unwrap_or(&Value::Null);
+    if policy.reviewer_family(recorded)?.as_deref() == Some(family.as_str()) {
+        return Err(refuse(format!(
+            "the verdict declares the family {} ({}), equal to the family already recorded for \
+             the other stage",
+            py_repr_str(&family),
+            py_repr_str(declared.as_deref().unwrap_or(""))
+        )));
+    }
+    Ok(())
 }
 
 #[cfg(test)]

@@ -4,7 +4,7 @@ use serde_json::Value;
 
 use crate::errors::WorkflowError;
 use crate::pyfmt::ops::{py_get, py_items, py_iter, py_key, py_subscript, Hashing, PyKey};
-use crate::pyfmt::{py_repr_value, py_str_value};
+use crate::pyfmt::py_repr_value;
 
 use std::collections::HashSet;
 
@@ -90,14 +90,14 @@ pub fn select_next_checkpoint(
         }
     }
     let id = py_subscript(blocked, "id")?;
-    Err(WorkflowError::no_checkpoint_ready(
+    Err(WorkflowError::no_checkpoint_ready_with_id(
         format!(
             "no checkpoint is currently selectable: {} is the first incomplete entry in \
              registry order, blocked on incomplete dependencies {}",
             py_repr_value(id),
             py_repr_value(&Value::Array(unmet))
         ),
-        py_str_value(id),
+        id.clone(),
     ))
 }
 

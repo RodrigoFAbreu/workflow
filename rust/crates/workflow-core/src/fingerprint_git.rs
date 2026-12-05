@@ -820,10 +820,29 @@ pub fn compute_review_content_id_plan_stage_at_commit_for_work_item(
     commit: &str,
     base: Option<&str>,
 ) -> R<(String, Value)> {
+    let base = base.map(|b| Value::String(b.to_owned()));
+    compute_review_content_id_plan_stage_at_commit_for_work_item_base(
+        git,
+        repo_root,
+        work_item_id,
+        commit,
+        base.as_ref(),
+    )
+}
+
+/// The same with `base` any decoded value (`approval_review_content_id` passes the work item's
+/// declared `base_commit`): `None` and JSON `null` both fall back to the metadata's own base.
+pub fn compute_review_content_id_plan_stage_at_commit_for_work_item_base(
+    git: &dyn GitRunner,
+    repo_root: &Path,
+    work_item_id: &str,
+    commit: &str,
+    base: Option<&Value>,
+) -> R<(String, Value)> {
     let metadata = resolve_plan_stage_metadata(git, repo_root, work_item_id, Some(commit))?;
     let base_to_use = match base {
-        Some(b) => Value::String(b.to_owned()),
-        None => metadata.base_commit.clone(),
+        Some(b) if !b.is_null() => b.clone(),
+        _ => metadata.base_commit.clone(),
     };
     compute_review_content_id_plan_stage_at_commit(
         git,

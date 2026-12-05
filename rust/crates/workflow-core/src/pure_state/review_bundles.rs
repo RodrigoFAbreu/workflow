@@ -7,13 +7,14 @@
 //! ported fingerprint IO; none of them runs git itself. Two computations they need are not ported
 //! and are taken through [`ReviewContentSource`] (the worktree plan-stage content id of
 //! `workflow_fingerprint.py` and `approval_review_content_id(stage="implementation")`).
-//! [`WorktreeContent`] answers the first from the port (step 2c-gamma); the second stays
-//! `NotImplementedError` until step 3c-4 ports it.
+//! [`WorktreeContent`] answers the first from the port (step 2c-gamma) and the second from
+//! `approval::approval_review_content_id` (slice 3c-4a).
 
 use std::path::{Path, PathBuf};
 
 use serde_json::{Map, Value};
 
+use super::approval::approval_review_content_id;
 use super::review_stages::{
     not_plan_stage_message, plan_review_binding_record, plan_review_bundle_id_advisory,
     plan_review_remedy_withdraw, require_v2_1_plan_review,
@@ -42,9 +43,7 @@ use crate::wferr::Error;
 
 type R<T> = Result<T, Error>;
 
-/// The two review-content computations the bundle verifiers call and no earlier step ported.
-// TODO(step 3c-4, `approval_review_content_id`): implement `implementation_stage_id` in
-// `WorktreeContent` and drop `NotPorted`.
+/// The two review-content computations the bundle verifiers call.
 pub trait ReviewContentSource {
     /// `fingerprint.compute_review_content_id_plan_stage_for_work_item(repo_root, id)[0]`: the
     /// worktree's plan-stage `review_content_id`. `AbsentProtectedPathError` and
@@ -63,36 +62,12 @@ pub trait ReviewContentSource {
     ) -> R<String>;
 }
 
-/// The stand-in until the computations are ported: `NotImplementedError` naming the function.
-#[derive(Debug, Default, Clone, Copy)]
-pub struct NotPorted;
-
-impl ReviewContentSource for NotPorted {
-    fn plan_stage_worktree_id(&self, _repo_root: &Path, _work_item_id: &str) -> R<String> {
-        Err(Error::builtin(
-            "NotImplementedError",
-            "workflow_fingerprint.compute_review_content_id_plan_stage_for_work_item is not ported",
-        ))
-    }
-
-    fn implementation_stage_id(
-        &self,
-        _repo_root: &Path,
-        _base_commit: &Value,
-        _work_item_type: &Value,
-        _work_item_id: &str,
-        _artifacts_path: &str,
-    ) -> R<String> {
-        Err(Error::builtin(
-            "NotImplementedError",
-            "workflow_state.approval_review_content_id is not ported",
-        ))
-    }
-}
-
 /// The real source over `git`: the plan-stage id is
 /// `compute_review_content_id_plan_stage_for_work_item(repo_root, work_item_id)[0]` (no base
-/// override, as both callers pass none); the implementation-stage id is not ported yet.
+/// override, as both callers pass none); the implementation-stage id is
+/// `approval_review_content_id(repo_root, stage="implementation", base_commit=..,
+/// work_item_type=.., work_item_id=.., head="HEAD", artifacts_path=..)`, as
+/// `verify_implementation_review_bundle` calls it.
 #[derive(Clone, Copy)]
 pub struct WorktreeContent<'a> {
     pub git: &'a dyn GitRunner,
@@ -112,11 +87,14 @@ impl ReviewContentSource for WorktreeContent<'_> {
         work_item_id: &str,
         artifacts_path: &str,
     ) -> R<String> {
-        NotPorted.implementation_stage_id(
+        approval_review_content_id(
+            self.git,
             repo_root,
+            &Value::from("implementation"),
             base_commit,
             work_item_type,
-            work_item_id,
+            &Value::String(work_item_id.to_owned()),
+            "HEAD",
             artifacts_path,
         )
     }
@@ -864,18 +842,6 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_stand_in_answers_not_implemented() {
-        let e = NotPorted
-            .plan_stage_worktree_id(Path::new("."), "wi-1")
-            .unwrap_err();
-        assert_eq!(e.class_name(), "NotImplementedError");
-        let e = NotPorted
-            .implementation_stage_id(Path::new("."), &Value::Null, &Value::Null, "wi-1", "a")
-            .unwrap_err();
-        assert_eq!(e.class_name(), "NotImplementedError");
-    }
-
-    #[test]
     fn the_worktree_source_answers_the_ported_plan_stage_id() {
         // No state file under the root: the port's own refusal comes back, the same one a
         // direct call gives, and never the stand-in's NotImplementedError.
@@ -889,9 +855,10 @@ mod tests {
         assert_ne!(via.class_name(), "NotImplementedError");
         assert_eq!(via.class_name(), direct.class_name());
         assert_eq!(format!("{via:?}"), format!("{direct:?}"));
+        // the implementation-stage id is the port's too: its declarations file is read first
         let e = WorktreeContent { git: &git }
             .implementation_stage_id(&root, &Value::Null, &Value::Null, "wi-1", "a")
             .unwrap_err();
-        assert_eq!(e.class_name(), "NotImplementedError");
+        assert_ne!(e.class_name(), "NotImplementedError");
     }
 }
