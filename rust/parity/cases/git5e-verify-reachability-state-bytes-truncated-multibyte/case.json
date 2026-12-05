@@ -1,0 +1,37 @@
+{
+  "id": "git5e-verify-reachability-state-bytes-truncated-multibyte",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5e_verify_checkpoint_reachability_conformance",
+    "rust_op": "git.verify_checkpoint_reachability_conformance",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c0}}",
+    "w1"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": {
+            "base64": "eyJhIjogIuKC"
+          },
+          ".workflow-manager/installation.json": "{\n  \"workflow_version\": \"2.29.18\"\n}\n",
+          "a.txt": "a"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

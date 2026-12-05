@@ -457,3 +457,143 @@ already in Rust.
   `SystemTempRoot` and removed them at the end of the test, so a failed assertion (the flaky
   `the_staged_inode_lock_refuses_with_the_named_class`) left `wc-plan-guard-*` behind in `/tmp`,
   which is a RAM file system here. They use the `TestDir` drop guard now.
+
+## Step 5e: the claim, takeover, release and ownership transitions and the amendment-witness lifecycle
+
+Four modules port the 28 functions of slice 5e (each doc comment names its Python line, Workflow
+2.29.18): `src/git_transitions_5e.rs` (the reconciliation table, the ledger coverage and the
+checkpoint-reachability conformance, `--write-findings-record`), `src/git_transitions_5e_lifecycle.rs`
+(the witness lifecycle), `src/git_transitions_5e_claims.rs` (the claim, takeover, release and ownership
+functions) and `src/git_transitions_5e_ops.rs` (the shim ops `git.<function>` without the leading
+underscore, reached through the end of the 5d dispatch). The Python wrappers are `g5e_*` and the cases
+`rust/parity/cases/git5e-*`.
+
+- **Ported:** `parse_reconciliation_table`, `_pre_flight_wfo_ledger_coverage`,
+  `_write_findings_record_cli`, `_resolving_commits_trailers`, `_open_witness_liveness`,
+  `_resolution_visible_anywhere`, `_bootstrap_derivable_entries`,
+  `verify_checkpoint_reachability_conformance`, `_lagging_checks`, `verify_wfo_ledger_coverage`,
+  `assert_amendment_resolution_held`, `_bootstrap_amendment_witness`, `release_amendment_resolution`,
+  `_take_over_claim_window`, `recover_abandoned_destructive_guard`, `_evaluate_lifecycle`,
+  `_clear_witness`, `release_checkpoint_start`, `_enforce_claim_lifecycle`,
+  `reserve_amendment_resolution`, `advance_amendment_witness`, `clear_amendment_witness`,
+  `clear_amendment_resolution`, `claim_checkpoint`, `release_checkpoint_start_confirmed`, `adopt_claim`,
+  `take_over_claim` and `resolve_checkpoint_ownership`. Nothing is held back: no function of the slice
+  needs the gate-policy or forge modules, an unported fingerprint function, the parser, or the open
+  pull requests 3c-3 (#292) and 2c-gamma.
+- **Reused, not ported twice:** every 3c helper the slice needs is on main (`entry`, `history`,
+  `shows_resolved`, `journal_tokens`, `pinned_resolution`, `resolved_witness_from`, `none_witness`,
+  `witness_template`, both projections and clear literals, `unrecorded_local_amendment`, the three
+  authorization literals, `claim_reference`, `validate_checkpoint_start_release_confirmation`, the
+  reconciliation parsers and evidence readers, `select_next_checkpoint`, `path_marker`,
+  `state_file_digest`, `finding_dispositions_record_path`, `write_finding_dispositions_record`,
+  `item_view`, `worktree_item_view`, `journal_holds_token`, `plain_command_state`); the 5a to 5d
+  functions (`committed_item_view`, `scan_views`, `reservation_liveness`, `probe_worktrees`,
+  `find_probed_worktree`, `rev_sha`, `symbolic_head_branch`, `read_amendment_witness`,
+  `publish_amendment_witness`, `rollback_witness`, `claim_or_refuse`, `classify_checkpoint_start`,
+  `observe_checkpoint_start_release`, `acquire_guard`, `release_guard`, `owner_mutation`,
+  `release_checkpoint`, `takeover_evidence`, `observe_claim`, `establish_or_repair_identity`,
+  `lifecycle_lock`, `guard_mutation_lock`, `verify_dirty_resume_safety`,
+  `checkpoint_origination_provable`, `attach_ownership_evidence`, `highest_missing_test_item`,
+  `reconciliation_evidence_ids_at_commit`, `materialize_pinned_worktree_at_commit`,
+  `run_named_test_in_scratch`, `load_and_run_named_test`) and the 3d primitives (`state_lock`,
+  `state_transaction`, `publish_claim_replacing`, `assert_not_symlink`, `guard_lock_is_ours`). The only
+  addition to shared code is `in_fixed_tmp` of the 5c ops becoming `pub(crate)`.
+- **Locks and windows are closures.** `with lifecycle_lock(...)`, `with state_lock(...)` and
+  `state_transaction(...)` take the body as a closure. The 3d primitives take bodies that return a
+  `WorkflowError`; an error of the git seam raised inside such a body is set aside while the primitive
+  unwinds and returned unchanged afterwards (`Stash` in `git_transitions_5e_claims.rs`; unit test
+  `a_git_error_set_aside_by_a_primitive_comes_back_unchanged`). `take_over_claim`'s and
+  `recover_abandoned_destructive_guard`'s guarded windows release the guard on every exit, and an error
+  of the release replaces the body's, as a `finally` does.
+- **Hand-written JSON (D-011).** Everything an agent or a file can feed stays a decoded `serde_json::Value`
+  read through the `py_*` accessors, so a wrong shape raises Python's exact `AttributeError`,
+  `KeyError` or `TypeError` and Python succeeds where it succeeds: the state, registry, mapping,
+  ledger-status and WF8c evidence documents (and `registry_path` or `mapping_path` of any truthy type),
+  the plan-approval journal of the three reservation functions, the witness and the probe of the
+  single-function ops, the takeover evidence (any JSON value, dict-like access with `.get`), the work
+  item of `resolve_checkpoint_ownership`, the claim fields `takeover_count` and `previous_owner_tokens`
+  (`+ 1` and `list(...)` of any type, including the `str`, `dict`, `bool` and `None` cases), the
+  `state_revision` of `release_checkpoint_start`'s restore (`+ 1`: the `TypeError` texts of `str`,
+  `list`, `None` and `dict`, a `bool` as 0 or 1, arbitrary-precision integers), the `journal_tokens`
+  argument of `release_amendment_resolution` (`set(...)` of any iterable) and the amendment entries'
+  `amendment_base_commit` (a list or a dict makes the `(seq, digest, base)` tuple unhashable:
+  `TypeError: cannot use 'tuple' as a set element (unhashable type: 'list')`, also for the `in`
+  test). `verify_wfo_ledger_coverage` keys its ledger by the first object stored (`True` and `1` are
+  one key and `True` prints as `True`).
+- **Typed parameters traced to their Python producers.**
+  - `work_item_id` is `&str` in the functions whose first use of the id is a path builder (the
+    path builders call `.encode()`, and the shim raises the `AttributeError` for another type; cases
+    `*-work-item-id-int*`). Where Python refuses or returns before any path builder, the id is a
+    `&Value` converted at the point where Python would `.encode()`: `adopt_claim`,
+    `verify_checkpoint_reachability_conformance`, `take_over_claim`,
+    `recover_abandoned_destructive_guard` (an int id with evidence given reaches the literal checks
+    and quotes `5`), `assert_amendment_resolution_held`, `reserve_amendment_resolution` and
+    `advance_amendment_witness` (no pinned amendment: the proof, `None` or `{}` comes back), and
+    `release_checkpoint_start_confirmed` (the classify refusal before the release). An `int` or
+    `null` id finds nothing in the state, a list id is the unhashable `TypeError` (cases
+    `git5e-rv-*-int-id-*`).
+  - `checkpoint_id`, `now`, `commit`, `head`, `seq` (a loop index of the bootstrap), `side`, `step`:
+    command-line values, constants or library values; `&str` / `i64`. `side` outside the four sides is
+    the `ValueError` of `_evaluate_lifecycle`. A witness `amendment_seq` is read as `seq >= 1`: a
+    validated witness holds a non-negative `int`, beyond `i64` is beyond every history.
+  - `holder_owner_token` and `authorized_lease_id` of the takeover and recovery windows are `str | None`
+    (the claim's `owner_token` the evidence quotes, the guard's `lease_id`): an `int` in the evidence
+    would be written into the guard body unchanged by Python and is named out of the domain here
+    (`TypeError`; the evidence is built by `takeover_evidence`, never typed by hand).
+  - `confirmed_claim_ref` is the first characters of a claim's `owner_token` (`str | None`);
+    `user_authorization` and `guard_release_authorization` are `Value` (anything that is not the
+    literal refuses); `user_confirmation` is a `Value` (a non-`str` is refused as the Python does).
+  - the owner token of a claim is `validate_claim`'s `str`; `checkpoint_id` of a claim is a `str`, and
+    both are read as such (a `TypeError` outside the domain otherwise).
+  - the probe and the item views are built by `_probe_worktrees` and `_item_view`, so `path` and
+    `realpath` are `str` and the history entries are objects; they keep their typed shape.
+- **Order that is observable.** `_evaluate_lifecycle` reads the work item's committed view once per
+  iteration of its eight-step loop; the order of `visible` entries, of `unreadable` reasons (deduplicated
+  while extending) and of the `matching` scan (all digests computed, first match wins) follows Python.
+  `_bootstrap_amendment_witness` sorts the resolved heads by path and the working-tree holders by
+  `(head holds the entry, path)`, tests `if _entry(view, k)` by truthiness (an empty entry object is
+  falsy) and ends in `StopIteration` when every entry at the last seq is empty. The git call order of
+  `claim_checkpoint`, `_evaluate_lifecycle` and `release_checkpoint` was recorded from Python with
+  `subprocess.run` patched (`tests/data/git_5e_calls.json`) and is pinned by
+  `tests/git_transitions_5e_calls.rs`.
+- **`--write-findings-record` prints.** `_write_findings_record_cli` answers `{"code", "stdout"}`: the
+  failure body is `json.dumps(body, sort_keys=True)` (default separators, `ensure_ascii`), the success
+  body the `indent=2` form; a lone surrogate in a message cannot be held by a Rust `String` (outside the
+  domain).
+- **DIV sites.** No new `DIV-HASH-SEED-ORDER` site: every set of `str` is only measured, tested for
+  membership or passed through `sorted()`. `DIV-FLOAT` applies as everywhere (a float in a ledger or a
+  state is refused by the reader; the cases avoid floats).
+- **Races no case can reach (5 of 784 statements).** `release_checkpoint_start`: the restore mutator
+  finding the entry gone (6541), the claim or guard changed between the restore and the unlink (6562) and
+  the unlink failing (6569); `recover_abandoned_destructive_guard`: the claim changing between the
+  fresh evidence and the observation under the guard (7635); `_open_witness_liveness`: the requester
+  state becoming unreadable between two reads (8532).
+- **Cases.** 867 `git5e-*` cases in the full set (committed first, so the dropped ones stay recoverable
+  in the history), 774 after the trim of 93: a case is dropped when another case has the same set of
+  Python arcs and the same output (run paths and ids masked), unless its name marks a boundary value or
+  a byte shape (`*-bytes-*`: NUL-led, zero-filled, UTF-16 with either byte-order mark, UTF-8 BOM, empty,
+  whitespace-only, truncated multibyte, not UTF-8; `-null`, `-empty`, `-zero`, `-bool*`, `-huge`,
+  `-unhashable`, `-unicode`, `-crlf`; the seven quoting variants of the work item id: single, double and
+  both quotes, newline, backslash, BMP and astral Unicode). The count is above the 600 target because 126
+  byte-shape and 63 quoting cases are kept whole. Python statement coverage of the 28 functions (line and
+  arc trace of the Python side of every case, header lines of compound statements counted): 779 of 784
+  statements and 1655 arcs with the full set, and the same 779 and 1655 after the trim. 98 targeted Rust
+  mutants (operators, boundaries, type checks, order, sides, evidence and journal shapes) were run against
+  the full set: 96 are killed, and the kept set kills the same 96 (no mutant is killed only by a dropped
+  case). The two survivors are equivalent mutants: `index == seq` to `index <= seq` right after an
+  `index < seq` test, and the empty-string filter of the evidence map (which never holds an empty id).
+  The first clause of `recorded_status` is killed by `git5e-rv-lagging-null-status-seq2` (a null status
+  with seq 2).
+- **Unit tests.** `tests/git_transitions_5e_calls.rs` pins the git call order of `claim_checkpoint`
+  (fresh and repeated), `_evaluate_lifecycle` (witness absent and present) and `release_checkpoint`
+  against the sequences recorded from Python, and the history walk of `_resolving_commits_trailers`
+  against a scripted git; the modules' own tests cover the Python-exact helpers (`+ 1` of any JSON
+  type, the unhashable tuple, dict displays, the set-aside git error, the findings command's JSON).
+- **Known difference after the review.** `Stash::raise` keeps the set-aside git error when the
+  unwinding of a 3d primitive itself fails after the body failed, where Python's second error would
+  replace it. No realistic trigger (the unwinding is an `flock` release and a close); tracked as a
+  `rust-post-port` issue, no code change. An error of the git seam that `_attach_ownership_evidence`
+  annotates travels with its evidence as `Error::Carried` (case
+  `git5e-rv-resolve-ownership-committed-state-not-utf8`), and `amendment_seq` is converted to an index
+  only where Python compares it (cases `git5e-rv-open-liveness-seq-str-no-worktrees`,
+  `git5e-rv-lagging-open-seq-null`).

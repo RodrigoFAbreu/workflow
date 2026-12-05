@@ -1,0 +1,40 @@
+{
+  "id": "git5e-verify-wfo-ledger-coverage-companion-bytes-utf16le-bom",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5e_verify_wfo_ledger_coverage",
+    "rust_op": "git.verify_wfo_ledger_coverage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c0}}"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {},\n      \"current_checkpoint_id\": null,\n      \"state_revision\": 1,\n      \"amendment_history\": [],\n      \"amendment_base_commit\": null\n    }\n  }\n}\n",
+          ".workflow-manager/installation.json": "{\n  \"workflow_version\": \"2.29.18\"\n}\n",
+          "a.txt": "a",
+          "docs/ai-workflow/WORKFLOW_V2_PLAN.md": "# Plan\n\n### Reconciliation table\n\n| Items | Topic | Status | Owner | Evidence / rationale |\n|---|---|---|---|---|\n| 1 | T | IMPLEMENTED | WF8b | e |\n\n",
+          "docs/ai-workflow/registry/workflow-v2-1-core-ledger-status.json": "{\n  \"entries\": [\n    {\n      \"item\": 1,\n      \"status\": \"IMPLEMENTED\",\n      \"owner_checkpoint\": \"WF8b\",\n      \"evidence\": \"test_ev.T.test_ok\"\n    }\n  ]\n}\n",
+          "docs/ai-workflow/registry/workflow-v2-1-core-wf8c-evidence.json": {
+            "base64": "//57AH0A"
+          },
+          "scripts/test_ev.py": "import unittest\n\nclass T(unittest.TestCase):\n    def test_ok(self):\n        pass\n    def test_bad(self):\n        self.fail('nope')\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}
