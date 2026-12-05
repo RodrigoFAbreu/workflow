@@ -186,6 +186,36 @@ pub fn py_contains_str(x: &Value, needle: &str) -> Result<bool, WorkflowError> {
     }
 }
 
+/// `needle in x` for any decoded `needle`: a dict holds keys (the needle is hashed first), a list
+/// elements (compared with `==`, nothing hashed), a `str` substrings (the needle must be a `str`);
+/// anything else is `TypeError: argument of type '...' is not a container or iterable`.
+pub fn py_contains(x: &Value, needle: &Value) -> Result<bool, WorkflowError> {
+    match x {
+        Value::Object(o) => {
+            let key = py_key(needle, Hashing::DictKey)?;
+            Ok(matches!(key, PyKey::Str(s) if o.contains_key(&s)))
+        }
+        Value::Array(a) => Ok(a.iter().any(|v| py_eq(v, needle))),
+        Value::String(s) => match needle {
+            Value::String(n) => Ok(s.contains(n.as_str())),
+            other => Err(builtin(
+                "TypeError",
+                format!(
+                    "'in <string>' requires string as left operand, not {}",
+                    py_type_name(other)
+                ),
+            )),
+        },
+        other => Err(builtin(
+            "TypeError",
+            format!(
+                "argument of type '{}' is not a container or iterable",
+                py_type_name(other)
+            ),
+        )),
+    }
+}
+
 /// A Python `dict` of decoded JSON values (`dict(x)` of a hand-edited document): insertion order
 /// kept, a key that is already there (`1` and `True` are one key) keeps its first spelling and
 /// takes the last value. Held behind `MappingProxyType` by the loaders; only read afterwards.
@@ -223,6 +253,12 @@ impl<V> PyDict<V> {
             }
         }
         Ok(())
+    }
+
+    /// `d.get(key)`: the value, `None` when absent; an unhashable key is `TypeError`.
+    pub fn get(&self, key: &Value) -> Result<Option<&V>, WorkflowError> {
+        let k = py_key(key, Hashing::DictKey)?;
+        Ok(self.index.get(&k).map(|&at| &self.entries[at].1))
     }
 
     /// The `(key, value)` pairs in insertion order.

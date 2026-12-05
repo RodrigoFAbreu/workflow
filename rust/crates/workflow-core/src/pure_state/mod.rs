@@ -50,16 +50,22 @@
 //! functions take state, registry and config values an agent can hand-edit (D-011).
 
 pub mod amendment;
+pub mod anchors;
+pub mod approval;
 pub mod authorization;
 pub mod bundle_generation;
 pub mod checkpoint;
+pub mod completion;
 pub mod config;
 pub mod confirmation;
+pub mod defaults;
 pub mod dispositions;
 pub mod file_digests;
 pub mod literals;
 pub mod manual_verdict;
 pub mod paths;
+pub mod plan_approval;
+pub mod reconcile;
 pub mod reconciliation;
 pub mod registry;
 pub mod review_audit;
