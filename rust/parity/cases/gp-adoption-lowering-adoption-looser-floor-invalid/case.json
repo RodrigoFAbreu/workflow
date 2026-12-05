@@ -1,0 +1,37 @@
+{
+  "id": "gp-adoption-lowering-adoption-looser-floor-invalid",
+  "kind": "function",
+  "description": "adoption_lowering: adoption-looser-floor-invalid",
+  "function": {
+    "python": "workflow_gate_policy.adoption_lowering",
+    "rust_op": "gate_policy.adoption_lowering",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "policy": {
+        "gates": {
+          "plan_approval": {
+            "require": []
+          }
+        }
+      }
+    },
+    {
+      "policy": 1
+    },
+    {
+      "gates": {
+        "plan_approval": {
+          "require": []
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

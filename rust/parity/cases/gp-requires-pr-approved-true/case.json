@@ -1,0 +1,25 @@
+{
+  "id": "gp-requires-pr-approved-true",
+  "kind": "function",
+  "description": "requires_pr_approved: true",
+  "function": {
+    "python": "workflow_gate_policy.requires_pr_approved",
+    "rust_op": "gate_policy.requires_pr_approved",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "policy": {
+        "acceptance": {
+          "requires_pr_approved": true
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -7,7 +7,9 @@
 //! The seams are canned from a `seam` argument: `plan_id` and `impl_id` are the two review-content
 //! computations ([`ReviewContentSource`]), `effective` and `mode` the gate policy
 //! ([`ReviewGatePolicy`]). A value is the string a computation answers or `{"raise": [class,
-//! message]}`; a seam the case does not give answers `NotImplementedError`.
+//! message]}`; a seam the case does not give answers `NotImplementedError`, except `mode`: without
+//! it the native `gate_mode` answers (slice GP-1), as the Python wrapper leaves the real one in.
+//! `reviewer_family` is never canned: the native one answers, against the real Python function.
 
 use std::path::Path;
 
@@ -15,6 +17,7 @@ use serde_json::Value;
 
 use crate::errors::{is_workflow_class, WorkflowError};
 use crate::fingerprint_ops::Frame;
+use crate::gate_policy::GatePolicy;
 use crate::git::SystemGit;
 use crate::ids::SequenceIds;
 use crate::pure_state::manual_verdict as mv;
@@ -193,29 +196,23 @@ impl ReviewGatePolicy for CannedPolicy {
         self.effective.answer("effective")
     }
 
+    /// The canned `mode`, else the native `gate_mode` (slice GP-1).
     fn gate_mode(
         &self,
-        _effective: &Value,
-        _gate_id: &str,
-        _governing_version: &Value,
+        effective: &Value,
+        gate_id: &str,
+        governing_version: &Value,
     ) -> Result<String, WorkflowError> {
-        self.mode.text("mode")
+        match self.mode {
+            Canned::Absent => GatePolicy.gate_mode(effective, gate_id, governing_version),
+            _ => self.mode.text("mode"),
+        }
     }
 
-    /// `workflow_gate_policy.reviewer_family` (line 1198), as the Controller lane will port it:
-    /// the declared model trimmed and lowercased, up to its first `/`, `:` or space; `None` for
-    /// anything but a non-empty `str`. The parity wrappers leave the real function in place, so a
-    /// case shows this copy against it.
+    /// The native `reviewer_family` (slice GP-1): no case cans it, and the Python wrapper leaves
+    /// the real function in place.
     fn reviewer_family(&self, value: &Value) -> Result<Option<String>, WorkflowError> {
-        let Value::String(text) = value else {
-            return Ok(None);
-        };
-        let normalized = crate::pyfmt::py_lower(crate::pyfmt::py_strip(text));
-        if normalized.is_empty() {
-            return Ok(None);
-        }
-        let family = normalized.split(['/', ':', ' ']).next().unwrap_or("");
-        Ok((!family.is_empty()).then(|| family.to_owned()))
+        GatePolicy.reviewer_family(value)
     }
 }
 

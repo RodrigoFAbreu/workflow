@@ -1,0 +1,24 @@
+{
+  "id": "gp-distinct-reviewer-models-same",
+  "kind": "function",
+  "description": "distinct_reviewer_models: same",
+  "function": {
+    "python": "workflow_gate_policy.distinct_reviewer_models",
+    "rust_op": "gate_policy.distinct_reviewer_models",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "reviewer_model": "Anthropic/a"
+    },
+    {
+      "reviewer_model": "anthropic:b"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

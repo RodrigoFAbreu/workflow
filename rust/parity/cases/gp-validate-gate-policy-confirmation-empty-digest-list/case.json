@@ -1,0 +1,35 @@
+{
+  "id": "gp-validate-gate-policy-confirmation-empty-digest-list",
+  "kind": "function",
+  "description": "validate_gate_policy_confirmation: empty-digest-list",
+  "function": {
+    "python": "workflow_gate_policy.validate_gate_policy_confirmation",
+    "rust_op": "gate_policy.validate_gate_policy_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "",
+    [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h",
+      "i",
+      "j",
+      "k",
+      "l",
+      "m",
+      "n"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

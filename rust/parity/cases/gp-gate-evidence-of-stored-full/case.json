@@ -1,0 +1,29 @@
+{
+  "id": "gp-gate-evidence-of-stored-full",
+  "kind": "function",
+  "description": "gate_evidence_of: stored-full",
+  "function": {
+    "python": "workflow_gate_policy.gate_evidence_of",
+    "rust_op": "gate_policy.gate_evidence_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "gate_evidence": {
+        "functional": {
+          "a": 1
+        },
+        "pr": null,
+        "pr_reported": 2,
+        "pr_keys": [],
+        "other": 3
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -310,8 +310,8 @@ pub fn validate_state(
 
 #[cfg(test)]
 mod tests {
-    use super::super::validate_gate::NotPorted;
     use super::*;
+    use crate::gate_policy::GatePolicy;
     use crate::git::{FakeGit, GitOutput};
     use crate::testdir::TestDir;
 
@@ -320,7 +320,7 @@ mod tests {
     }
 
     fn run(state: &Value, registry: Option<&Value>) -> String {
-        match validate_state(state, registry, None, &FakeGit::new(), &NotPorted) {
+        match validate_state(state, registry, None, &FakeGit::new(), &GatePolicy) {
             Ok(()) => "ok".to_string(),
             Err(e) => format!("{}: {}", e.class_name(), e.message()),
         }
@@ -356,15 +356,17 @@ mod tests {
     }
 
     #[test]
-    fn gate_evidence_reaches_the_not_ported_gate_policy_check() {
-        // TODO(gate_policy.rs, D-015): pins the gap; replace when the trait is implemented.
+    fn gate_evidence_reaches_the_native_gate_policy_check() {
         let mut a = item("a");
         a["gate_evidence"] = json!({});
         let s = json!({"schema_version": 1, "work_items": {"a": a}});
+        assert_eq!(run(&s, None), "ok");
+        let mut a = item("a");
+        a["gate_evidence"] = json!({"x": 1});
+        let s = json!({"schema_version": 1, "work_items": {"a": a}});
         assert_eq!(
             run(&s, None),
-            "NotImplementedError: workflow_gate_policy.gate_evidence_errors is not ported \
-             (D-015: the Controller lane's module)"
+            "InvalidGateEvidenceError: work_items['a']: gate_evidence key 'x' is unknown"
         );
     }
 
@@ -417,11 +419,11 @@ mod tests {
         let s = json!({"schema_version": 1, "work_items": {"a": a}});
         let git = FakeGit::new();
         git.push(Ok(GitOutput::ok(b"docs/r.json\n")));
-        assert!(validate_state(&s, None, Some(&dir), &git, &NotPorted).is_ok());
+        assert!(validate_state(&s, None, Some(&dir), &git, &GatePolicy).is_ok());
         // an untracked file: `git ls-files --error-unmatch` fails
         let git = FakeGit::new();
         git.push(Ok(GitOutput::failed(1, b"error")));
-        let e = validate_state(&s, None, Some(&dir), &git, &NotPorted).unwrap_err();
+        let e = validate_state(&s, None, Some(&dir), &git, &GatePolicy).unwrap_err();
         assert_eq!(
             e.class_name(),
             "MissingRegistryForPlanRevisionMirrorCheckError"
@@ -432,7 +434,7 @@ mod tests {
         // a non-string path is the grammar's `startswith`
         let mut bad = s.clone();
         bad["work_items"]["a"]["registry_path"] = json!(5);
-        let e = validate_state(&bad, None, Some(&dir), &FakeGit::new(), &NotPorted).unwrap_err();
+        let e = validate_state(&bad, None, Some(&dir), &FakeGit::new(), &GatePolicy).unwrap_err();
         assert_eq!(
             format!("{}: {}", e.class_name(), e.message()),
             "AttributeError: 'int' object has no attribute 'startswith'"

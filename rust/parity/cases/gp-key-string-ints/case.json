@@ -1,0 +1,24 @@
+{
+  "id": "gp-key-string-ints",
+  "kind": "function",
+  "description": "key_string: ints",
+  "function": {
+    "python": "parity_wrappers.gp_key_string",
+    "rust_op": "gate_policy.key_string",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      1,
+      "content_changed",
+      "h",
+      null
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,21 @@
+{
+  "id": "gp-adoption-merge-notice-missing-commit",
+  "kind": "function",
+  "description": "adoption_merge_notice: missing-commit",
+  "function": {
+    "python": "workflow_gate_policy.adoption_merge_notice",
+    "rust_op": "gate_policy.adoption_merge_notice",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "sha256": "a"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

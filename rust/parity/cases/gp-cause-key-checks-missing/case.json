@@ -1,0 +1,41 @@
+{
+  "id": "gp-cause-key-checks-missing",
+  "kind": "function",
+  "description": "cause_key: checks-missing",
+  "function": {
+    "python": "workflow_gate_policy.cause_key",
+    "rust_op": "gate_policy.cause_key",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "checks_failed",
+    {
+      "pr": {
+        "number": 7
+      },
+      "state": "open",
+      "head": "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+      "review_decision": "APPROVED",
+      "reviewed_head": "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+      "review_id": 11,
+      "findings": [],
+      "identity_at_head": "I",
+      "observed_at": "t",
+      "fact_id": "f",
+      "ingest_seq": 2,
+      "provenance": {
+        "source": "workflow_gh",
+        "gh_path": "/usr/bin/gh",
+        "gh_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "repository": "o/r",
+      "queried_commit": "q"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

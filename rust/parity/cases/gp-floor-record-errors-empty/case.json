@@ -1,0 +1,19 @@
+{
+  "id": "gp-floor-record-errors-empty",
+  "kind": "function",
+  "description": "floor_record_errors: empty",
+  "function": {
+    "python": "workflow_gate_policy.floor_record_errors",
+    "rust_op": "gate_policy.floor_record_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {}
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

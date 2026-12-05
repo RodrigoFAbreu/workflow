@@ -1,0 +1,21 @@
+{
+  "id": "gp-ledger-entry-sha256-controls",
+  "kind": "function",
+  "description": "ledger_entry_sha256: controls",
+  "function": {
+    "python": "workflow_gate_policy.ledger_entry_sha256",
+    "rust_op": "gate_policy.ledger_entry_sha256",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "t": "\t\n\r\u0000\u001f\"\\"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

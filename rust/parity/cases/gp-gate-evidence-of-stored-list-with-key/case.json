@@ -1,0 +1,24 @@
+{
+  "id": "gp-gate-evidence-of-stored-list-with-key",
+  "kind": "function",
+  "description": "gate_evidence_of: stored-list-with-key",
+  "function": {
+    "python": "workflow_gate_policy.gate_evidence_of",
+    "rust_op": "gate_policy.gate_evidence_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "gate_evidence": [
+        "pr",
+        "x"
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

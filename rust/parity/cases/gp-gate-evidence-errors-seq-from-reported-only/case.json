@@ -1,0 +1,30 @@
+{
+  "id": "gp-gate-evidence-errors-seq-from-reported-only",
+  "kind": "function",
+  "description": "gate_evidence_errors: seq-from-reported-only",
+  "function": {
+    "python": "workflow_gate_policy.gate_evidence_errors",
+    "rust_op": "gate_policy.gate_evidence_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "functional": {},
+      "pr": null,
+      "pr_reported": {
+        "ingest_seq": 5
+      },
+      "pr_keys": {
+        "reopened_for": [],
+        "applied": [],
+        "ingest_seq": 4
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

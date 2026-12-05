@@ -1,0 +1,22 @@
+{
+  "id": "gp-canonical-bytes-multibyte",
+  "kind": "function",
+  "description": "canonical_bytes: multibyte",
+  "function": {
+    "python": "workflow_gate_policy.canonical_bytes",
+    "rust_op": "gate_policy.canonical_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "é": "✓",
+      "a": "é😀"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

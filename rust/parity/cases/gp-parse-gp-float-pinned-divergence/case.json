@@ -1,0 +1,20 @@
+{
+  "id": "gp-parse-gp-float-pinned-divergence",
+  "kind": "function",
+  "description": "_parse_gp: a float in a state blob",
+  "function": {
+    "python": "parity_wrappers.gp_parse_gp",
+    "rust_op": "gate_policy._parse_gp",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"gate_policy_floor\": 1.5}"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "defect": "DIV-FLOAT"
+}

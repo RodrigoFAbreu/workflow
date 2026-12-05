@@ -1,0 +1,21 @@
+{
+  "id": "gp-unreferenced-runs-work-items-one",
+  "kind": "function",
+  "description": "unreferenced_runs: work-items-one",
+  "function": {
+    "python": "workflow_gate_policy.unreferenced_runs",
+    "rust_op": "gate_policy.unreferenced_runs",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": 1
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

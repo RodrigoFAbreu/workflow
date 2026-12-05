@@ -1,0 +1,19 @@
+{
+  "id": "gp-policy-errors-policy-neg",
+  "kind": "function",
+  "description": "policy_errors: policy-neg",
+  "function": {
+    "python": "workflow_gate_policy.policy_errors",
+    "rust_op": "gate_policy.policy_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    -1
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

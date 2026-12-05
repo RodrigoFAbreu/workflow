@@ -1,0 +1,31 @@
+{
+  "id": "gp-policy-digest-key-order",
+  "kind": "function",
+  "description": "policy_digest: key-order",
+  "function": {
+    "python": "workflow_gate_policy.policy_digest",
+    "rust_op": "gate_policy.policy_digest",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "b": 1,
+      "a": {
+        "d": 2,
+        "c": [
+          3,
+          {
+            "z": 0,
+            "y": 1
+          }
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,30 @@
+{
+  "id": "gp-effective-floor-of-floor-bad-adoption",
+  "kind": "function",
+  "description": "_effective_floor_of: floor-bad-adoption",
+  "function": {
+    "python": "workflow_gate_policy._effective_floor_of",
+    "rust_op": "gate_policy._effective_floor_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "policy": {
+        "gates": {
+          "plan_approval": {
+            "require": []
+          }
+        }
+      }
+    },
+    {
+      "policy": {}
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,25 @@
+{
+  "id": "gp-gate-mode-human-missing",
+  "kind": "function",
+  "description": "gate_mode: human-missing",
+  "function": {
+    "python": "workflow_gate_policy.gate_mode",
+    "rust_op": "gate_policy.gate_mode",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "policy": {
+        "plan_approval": {}
+      }
+    },
+    "plan_approval",
+    "2.2"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

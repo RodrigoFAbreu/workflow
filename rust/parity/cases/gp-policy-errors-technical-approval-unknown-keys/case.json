@@ -1,0 +1,29 @@
+{
+  "id": "gp-policy-errors-technical-approval-unknown-keys",
+  "kind": "function",
+  "description": "policy_errors: technical_approval-unknown-keys",
+  "function": {
+    "python": "workflow_gate_policy.policy_errors",
+    "rust_op": "gate_policy.policy_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "gates": {
+        "technical_approval": {
+          "zk": 1,
+          "ak": 2,
+          "require_ci": 3,
+          "require": 4,
+          "human": 5
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

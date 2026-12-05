@@ -1,0 +1,64 @@
+{
+  "id": "ps-review-stage-audit-gp1-native-mode-human",
+  "kind": "function",
+  "description": "e2e_review_stage_audit: native-mode-human",
+  "function": {
+    "python": "parity_wrappers.ps3_review_stage_audit",
+    "rust_op": "pure_state.review_stage_audit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "active_work_item_id": null,
+      "work_items": {
+        "wi-1": {
+          "work_item_id": "wi-1",
+          "governing_workflow_version": "2.2"
+        }
+      }
+    },
+    "wi-1",
+    "implementation",
+    "Status: APPROVE\nReviewer model: anthropic/claude\n",
+    "run-1",
+    {
+      "effective": {
+        "policy": {
+          "plan_approval": {
+            "human": true,
+            "require": [
+              "distinct_reviewer_models"
+            ]
+          },
+          "technical_approval": {
+            "human": true,
+            "require": [
+              "distinct_reviewer_models"
+            ]
+          },
+          "acceptance": {
+            "human": true,
+            "require_ci": true,
+            "required_flows": [],
+            "requires_pr_approved": false
+          },
+          "pr_review": {
+            "enabled": true,
+            "reopen_on": [
+              "changes_requested",
+              "checks_failed"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

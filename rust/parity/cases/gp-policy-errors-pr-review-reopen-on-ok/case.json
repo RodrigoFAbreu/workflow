@@ -1,0 +1,26 @@
+{
+  "id": "gp-policy-errors-pr-review-reopen-on-ok",
+  "kind": "function",
+  "description": "policy_errors: pr-review-reopen-on-ok",
+  "function": {
+    "python": "workflow_gate_policy.policy_errors",
+    "rust_op": "gate_policy.policy_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "pr_review": {
+        "reopen_on": [
+          "checks_failed",
+          "changes_requested"
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

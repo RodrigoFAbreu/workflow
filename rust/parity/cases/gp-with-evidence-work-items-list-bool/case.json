@@ -1,0 +1,32 @@
+{
+  "id": "gp-with-evidence-work-items-list-bool",
+  "kind": "function",
+  "description": "_with_evidence: work-items-list-bool",
+  "function": {
+    "python": "workflow_gate_policy._with_evidence",
+    "rust_op": "gate_policy._with_evidence",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": [
+        {
+          "a": 1
+        },
+        {
+          "b": 2
+        }
+      ]
+    },
+    true,
+    {
+      "pr": null
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

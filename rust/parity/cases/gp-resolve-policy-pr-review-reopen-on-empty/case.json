@@ -1,0 +1,23 @@
+{
+  "id": "gp-resolve-policy-pr-review-reopen-on-empty",
+  "kind": "function",
+  "description": "resolve_policy: pr-review-reopen-on-empty",
+  "function": {
+    "python": "workflow_gate_policy.resolve_policy",
+    "rust_op": "gate_policy.resolve_policy",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "pr_review": {
+        "reopen_on": []
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

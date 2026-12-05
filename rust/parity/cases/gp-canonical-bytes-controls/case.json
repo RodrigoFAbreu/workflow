@@ -1,0 +1,21 @@
+{
+  "id": "gp-canonical-bytes-controls",
+  "kind": "function",
+  "description": "canonical_bytes: controls",
+  "function": {
+    "python": "workflow_gate_policy.canonical_bytes",
+    "rust_op": "gate_policy.canonical_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "t": "\t\n\r\u0000\u001f\"\\"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

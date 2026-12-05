@@ -4,16 +4,15 @@
 //! `validate_state` (`ps_validate_state` in `rust/parity/adapters/parity_wrappers.py`) turns its
 //! `repo_root` string into a `Path`.
 //!
-//! The gate-policy checks `validate_state` can call are the [`NotPorted`] stand-in: an input
-//! that reaches one answers `NotImplementedError` and no case does.
+//! The gate-policy checks `validate_state` can call are the native [`GatePolicy`] (slice GP-1).
 
 use std::path::Path;
 
 use serde_json::Value;
 
 use crate::fingerprint_ops::Frame;
+use crate::gate_policy::GatePolicy;
 use crate::git::SystemGit;
-use crate::pure_state::validate_gate::NotPorted;
 use crate::pure_state::validate_item as item;
 use crate::pure_state::validate_leaf as leaf;
 use crate::pure_state::validate_ledgers as ledgers;
@@ -38,7 +37,7 @@ fn key_frame(key: Value) -> Frame {
 /// Run the op `pure_state.<name>` of this slice; `Ok(None)` when `name` is not one of them.
 pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
     let (a0, a1) = (Some(0), Some(1));
-    let gate = NotPorted;
+    let gate = GatePolicy;
     let frame = match name {
         "validate_work_item_kind" => null_frame(leaf::validate_work_item_kind(
             c.value(a0, "work_item_kind")?,

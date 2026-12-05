@@ -1,0 +1,24 @@
+{
+  "id": "gp-distinct-reviewer-models-multibyte",
+  "kind": "function",
+  "description": "distinct_reviewer_models: multibyte",
+  "function": {
+    "python": "workflow_gate_policy.distinct_reviewer_models",
+    "rust_op": "gate_policy.distinct_reviewer_models",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "reviewer_model": "Éa"
+    },
+    {
+      "reviewer_model": "éa"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

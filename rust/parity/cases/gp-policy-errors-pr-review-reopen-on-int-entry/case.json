@@ -1,0 +1,25 @@
+{
+  "id": "gp-policy-errors-pr-review-reopen-on-int-entry",
+  "kind": "function",
+  "description": "policy_errors: pr-review-reopen-on-int-entry",
+  "function": {
+    "python": "workflow_gate_policy.policy_errors",
+    "rust_op": "gate_policy.policy_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "pr_review": {
+        "reopen_on": [
+          0
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

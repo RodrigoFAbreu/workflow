@@ -1,0 +1,46 @@
+{
+  "id": "gp-ledger-entry-sha256-default",
+  "kind": "function",
+  "description": "ledger_entry_sha256: default",
+  "function": {
+    "python": "workflow_gate_policy.ledger_entry_sha256",
+    "rust_op": "gate_policy.ledger_entry_sha256",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "human_approval": false,
+      "gates": {
+        "plan_approval": {
+          "require": [
+            "distinct_reviewer_models"
+          ]
+        },
+        "technical_approval": {
+          "require": [
+            "distinct_reviewer_models"
+          ]
+        },
+        "acceptance": {
+          "require_ci": true,
+          "requires_pr_approved": false,
+          "required_flows": []
+        }
+      },
+      "pr_review": {
+        "enabled": true,
+        "reopen_on": [
+          "changes_requested",
+          "checks_failed"
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
