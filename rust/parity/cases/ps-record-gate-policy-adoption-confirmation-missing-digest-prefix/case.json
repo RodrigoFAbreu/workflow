@@ -1,0 +1,27 @@
+{
+  "id": "ps-record-gate-policy-adoption-confirmation-missing-digest-prefix",
+  "kind": "function",
+  "description": "confirmation-missing-digest-prefix",
+  "function": {
+    "python": "parity_wrappers.ps6_record_gate_policy_adoption",
+    "rust_op": "pure_state.record_gate_policy_adoption",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {}
+  ],
+  "kwargs": {
+    "policy": {
+      "schema_version": 1,
+      "human_approval": false
+    },
+    "confirmation": "gate_policy",
+    "now": "2026-03-04T05:06:07Z",
+    "lowered": []
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

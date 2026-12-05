@@ -1,0 +1,29 @@
+{
+  "id": "ps-open-bundles-staled-by-adoption-extra-item-keys-ignored",
+  "kind": "function",
+  "description": "extra-item-keys-ignored",
+  "function": {
+    "python": "workflow_state.open_bundles_staled_by_adoption",
+    "rust_op": "pure_state.open_bundles_staled_by_adoption",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "a": {
+          "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+          "work_item_id": "other",
+          "x": [
+            1
+          ]
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

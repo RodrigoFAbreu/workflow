@@ -1,0 +1,37 @@
+{
+  "id": "ps-finding-label-ref-fields-list-dict",
+  "kind": "function",
+  "description": "ref-fields-list-dict",
+  "function": {
+    "python": "workflow_state._finding_label",
+    "rust_op": "pure_state._finding_label",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "key": "F-a",
+      "text": "a finding",
+      "raised": [
+        {
+          "stage": [
+            "a"
+          ],
+          "role": {
+            "b": 1
+          },
+          "round": [
+            1,
+            "x"
+          ]
+        }
+      ],
+      "disposition": null
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

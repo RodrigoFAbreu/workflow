@@ -1,0 +1,20 @@
+{
+  "id": "ps-is-technical-review-block-pinned-pins-absent",
+  "kind": "function",
+  "description": "pins-absent",
+  "function": {
+    "python": "workflow_state.is_technical_review_block_pinned",
+    "rust_op": "pure_state.is_technical_review_block_pinned",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {},
+    "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ps-acceptance-satisfied-by-trailer-exactly-12",
+  "kind": "function",
+  "description": "exactly-12",
+  "function": {
+    "python": "workflow_state.acceptance_satisfied_by_trailer",
+    "rust_op": "pure_state.acceptance_satisfied_by_trailer",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "policy_digest": "0123456789ab"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

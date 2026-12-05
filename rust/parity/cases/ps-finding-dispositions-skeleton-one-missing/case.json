@@ -1,0 +1,36 @@
+{
+  "id": "ps-finding-dispositions-skeleton-one-missing",
+  "kind": "function",
+  "description": "one-missing",
+  "function": {
+    "python": "workflow_state.finding_dispositions_skeleton",
+    "rust_op": "pure_state.finding_dispositions_skeleton",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "key": "F-a",
+        "text": "a finding",
+        "raised": [
+          {
+            "stage": "plan",
+            "role": "local",
+            "round": 1,
+            "review_content_id": "rc",
+            "verdict": "REVISE",
+            "at": "t"
+          }
+        ],
+        "disposition": null
+      }
+    ],
+    "wi"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
