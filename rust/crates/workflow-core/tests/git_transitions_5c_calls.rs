@@ -52,6 +52,11 @@ fn real_git(dir: &Path, args: &[&str]) -> String {
 fn state_repo(name: &str, before: &str, after: &str, message: &str) -> std::path::PathBuf {
     let dir = scratch(name);
     real_git(&dir, &["init", "-q", "-b", "main"]);
+    // A repository-local identity, so a commit made through the ported code (SystemGit) also
+    // works on a runner with no global git identity.
+    real_git(&dir, &["config", "user.name", "t"]);
+    real_git(&dir, &["config", "user.email", "t@example.org"]);
+    real_git(&dir, &["config", "commit.gpgsign", "false"]);
     let state = dir.join("docs/ai-workflow/WORKFLOW_STATE.json");
     std::fs::create_dir_all(state.parent().unwrap()).unwrap();
     std::fs::write(&state, before).unwrap();
