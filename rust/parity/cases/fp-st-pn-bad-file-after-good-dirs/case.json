@@ -1,0 +1,18 @@
+{
+  "id": "fp-st-pn-bad-file-after-good-dirs",
+  "kind": "function",
+  "description": "pn-bad-file-after-good-dirs",
+  "function": {
+    "python": "parity_wrappers.fp_pin_files",
+    "rust_op": "fingerprint._pin_files",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".pin"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

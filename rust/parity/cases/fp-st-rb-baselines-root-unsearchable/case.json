@@ -1,0 +1,23 @@
+{
+  "id": "fp-st-rb-baselines-root-unsearchable",
+  "kind": "function",
+  "description": "rb-baselines-root-unsearchable",
+  "function": {
+    "python": "parity_wrappers.fp_remove_stage_baseline",
+    "rust_op": "fingerprint.remove_stage_baseline",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "MANUAL_EXTERNAL_PLAN_REVIEW"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    ".ai-review/wi/review-baselines": "0o000"
+  }
+}

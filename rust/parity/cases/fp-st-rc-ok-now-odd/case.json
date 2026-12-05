@@ -1,0 +1,39 @@
+{
+  "id": "fp-st-rc-ok-now-odd",
+  "kind": "function",
+  "description": "rc-ok-now-odd",
+  "function": {
+    "python": "parity_wrappers.fp_record_stage_baseline",
+    "rust_op": "fingerprint.record_stage_baseline",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "implementation",
+    "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW",
+    "APPROVE",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    null,
+    2,
+    null,
+    {
+      "protected_paths": [
+        "a"
+      ],
+      "protected_prefixes": [
+        "p/"
+      ],
+      "excluded_paths": {},
+      "excluded_prefixes": {}
+    },
+    "APPROVE\n",
+    "",
+    7
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

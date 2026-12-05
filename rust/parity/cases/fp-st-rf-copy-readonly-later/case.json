@@ -1,0 +1,31 @@
+{
+  "id": "fp-st-rf-copy-readonly-later",
+  "kind": "function",
+  "description": "rf-copy-readonly-later",
+  "function": {
+    "python": "parity_wrappers.fp_refresh_files_copy_from_pin",
+    "rust_op": "fingerprint.refresh_files_copy_from_pin",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".pin",
+    "bd",
+    {
+      "plan_path": "docs/plan.md",
+      "plan_revision": 3,
+      "protected_paths": [
+        "docs/plan.md",
+        "docs/a.md",
+        "docs/b.md"
+      ]
+    }
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "bd/files/docs/b.md": "0o444"
+  }
+}

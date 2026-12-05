@@ -1,0 +1,24 @@
+{
+  "id": "fp-st-pn-fifo-inside",
+  "kind": "function",
+  "description": "pn-fifo-inside",
+  "function": {
+    "python": "parity_wrappers.fp_after_mkfifo",
+    "rust_op": "fingerprint.after_mkfifo",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      ".pin/fifo"
+    ],
+    "_pin_files",
+    [
+      ".pin"
+    ]
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

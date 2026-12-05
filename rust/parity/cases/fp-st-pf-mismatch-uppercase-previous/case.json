@@ -1,0 +1,20 @@
+{
+  "id": "fp-st-pf-mismatch-uppercase-previous",
+  "kind": "function",
+  "description": "pf-mismatch-uppercase-previous",
+  "function": {
+    "python": "parity_wrappers.fp_previous_findings_text",
+    "rust_op": "fingerprint._previous_findings_text",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

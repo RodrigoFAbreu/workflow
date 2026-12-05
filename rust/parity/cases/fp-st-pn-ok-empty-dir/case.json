@@ -1,0 +1,24 @@
+{
+  "id": "fp-st-pn-ok-empty-dir",
+  "kind": "function",
+  "description": "pn-ok-empty-dir",
+  "function": {
+    "python": "parity_wrappers.fp_after_mkdir",
+    "rust_op": "fingerprint.after_mkdir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      ".pin"
+    ],
+    "_pin_files",
+    [
+      ".pin"
+    ]
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

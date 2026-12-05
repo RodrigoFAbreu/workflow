@@ -1,0 +1,23 @@
+{
+  "id": "fp-st-rb-only-big-match",
+  "kind": "function",
+  "description": "rb-only-big-match",
+  "function": {
+    "python": "parity_wrappers.fp_remove_stage_baseline",
+    "rust_op": "fingerprint.remove_stage_baseline",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "MANUAL_EXTERNAL_PLAN_REVIEW"
+  ],
+  "kwargs": {
+    "only_state_revision": 1000000000000000000000000000000
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

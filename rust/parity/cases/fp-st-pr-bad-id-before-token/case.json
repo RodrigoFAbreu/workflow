@@ -1,0 +1,20 @@
+{
+  "id": "fp-st-pr-bad-id-before-token",
+  "kind": "function",
+  "description": "pr-bad-id-before-token",
+  "function": {
+    "python": "parity_wrappers.fp_promote_plan_stage_staging",
+    "rust_op": "fingerprint._promote_plan_stage_staging",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "Bad",
+    "x"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

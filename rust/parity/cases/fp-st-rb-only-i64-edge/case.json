@@ -1,0 +1,23 @@
+{
+  "id": "fp-st-rb-only-i64-edge",
+  "kind": "function",
+  "description": "rb-only-i64-edge",
+  "function": {
+    "python": "parity_wrappers.fp_remove_stage_baseline",
+    "rust_op": "fingerprint.remove_stage_baseline",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "MANUAL_EXTERNAL_PLAN_REVIEW"
+  ],
+  "kwargs": {
+    "only_state_revision": 9223372036854775807
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

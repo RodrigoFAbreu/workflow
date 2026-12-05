@@ -1,0 +1,20 @@
+{
+  "id": "fp-st-pr-bad-state-untouched",
+  "kind": "function",
+  "description": "pr-bad-state-untouched",
+  "function": {
+    "python": "parity_wrappers.fp_promote_plan_stage_staging",
+    "rust_op": "fingerprint._promote_plan_stage_staging",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "nothex"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

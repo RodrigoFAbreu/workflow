@@ -1,0 +1,26 @@
+{
+  "id": "fp-st-sd-source-is-fifo-in-current",
+  "kind": "function",
+  "description": "sd-source-is-fifo-in-current",
+  "function": {
+    "python": "parity_wrappers.fp_after_mkfifo",
+    "rust_op": "fingerprint.after_mkfifo",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      ".ai-review/wi/current/IMPLEMENTATION_SUMMARY.md"
+    ],
+    "seed_plan_review_inputs",
+    [
+      ".",
+      "wi",
+      "bd"
+    ]
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

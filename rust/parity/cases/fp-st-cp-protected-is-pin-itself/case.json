@@ -1,0 +1,26 @@
+{
+  "id": "fp-st-cp-protected-is-pin-itself",
+  "kind": "function",
+  "description": "cp-protected-is-pin-itself",
+  "function": {
+    "python": "parity_wrappers.fp_capture_plan_stage_pin",
+    "rust_op": "fingerprint.capture_plan_stage_pin",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    {
+      "plan_path": "docs/plan.md",
+      "plan_revision": 3,
+      "protected_paths": [
+        ".ai-review/wi/.pin/stale"
+      ]
+    }
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

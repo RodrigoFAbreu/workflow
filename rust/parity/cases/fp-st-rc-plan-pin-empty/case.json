@@ -1,0 +1,42 @@
+{
+  "id": "fp-st-rc-plan-pin-empty",
+  "kind": "function",
+  "description": "rc-plan-pin-empty",
+  "function": {
+    "python": "parity_wrappers.fp_after_mkdir",
+    "rust_op": "fingerprint.after_mkdir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      ".ai-review/wi/.pin"
+    ],
+    "record_stage_baseline",
+    [
+      ".",
+      "wi",
+      "plan",
+      "MANUAL_EXTERNAL_PLAN_REVIEW",
+      "APPROVE",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      null,
+      2,
+      null,
+      {
+        "protected_paths": [
+          "docs/plan.md"
+        ],
+        "excluded_paths": {},
+        "excluded_prefixes": {}
+      },
+      "APPROVE\n",
+      "2026-01-01T00:00:00Z",
+      7
+    ]
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

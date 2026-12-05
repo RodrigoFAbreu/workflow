@@ -610,7 +610,101 @@ def fp_after_mkfifo(fifos, func, args):
         return globals()["fp_" + func.lstrip("_")](*args)
     finally:
         for f in fifos:  # the harness reads every file it snapshots: a pipe would block it
-            os.unlink(f)
+            try:
+                os.unlink(f)
+            except FileNotFoundError:  # the function under test removed it itself
+                pass
+
+
+# --- workflow_fingerprint plan-stage pin, staging and stage baselines (port step 2b-ii) -------
+# Paths are strings relative to the case's working directory; a `Path` result becomes `str`.
+# `metadata` is `{"plan_path", "plan_revision", "protected_paths"}`, the three fields the
+# functions read of a `PlanStageMetadata`; the wrapper builds the named tuple.
+
+
+def _plan_metadata(metadata):
+    return fp.PlanStageMetadata(
+        work_item_id="wi", work_item_type="milestone", plan_path=metadata["plan_path"],
+        registry_path="registry.json", mapping_path="mapping.json", base_commit="0" * 40,
+        plan_revision=metadata["plan_revision"], protected_paths=frozenset(metadata["protected_paths"]),
+        excluded_paths={}, excluded_prefixes={},
+    )
+
+
+def _counter_uuid():
+    """`uuid.uuid4().hex` is the counter 1, 2, ... as 32 hex digits (D-005); the Rust side is `SequenceIds`."""
+    counter = iter(range(1, 1 << 30))
+    fp.uuid = types.SimpleNamespace(uuid4=lambda: types.SimpleNamespace(hex="%032x" % next(counter)))
+
+
+def fp_capture_plan_stage_pin(repo_root, work_item_id, metadata, pin_dir=None):
+    return str(fp.capture_plan_stage_pin(
+        Path(repo_root), work_item_id, _plan_metadata(metadata),
+        pin_dir=None if pin_dir is None else Path(pin_dir),
+    ))
+
+
+def fp_derive_plan_stage_document(pin_dir, bundle_dir, metadata):
+    return fp.derive_plan_stage_document(Path(pin_dir), Path(bundle_dir), _plan_metadata(metadata))
+
+
+def fp_refresh_files_copy_from_pin(pin_dir, bundle_dir, metadata):
+    return fp.refresh_files_copy_from_pin(Path(pin_dir), Path(bundle_dir), _plan_metadata(metadata))
+
+
+def fp_assert_plan_stage_document_matches_pin(pin_dir, bundle_dir, metadata, archive_extracted_root):
+    return fp.assert_plan_stage_document_matches_pin(
+        Path(pin_dir), Path(bundle_dir), _plan_metadata(metadata), Path(archive_extracted_root),
+    )
+
+
+def fp_remove_leftover_plan_stage_staging(repo_root, work_item_id):
+    return fp.remove_leftover_plan_stage_staging(Path(repo_root), work_item_id)
+
+
+def fp_discard_plan_stage_staging(repo_root, work_item_id, token):
+    return fp.discard_plan_stage_staging(Path(repo_root), work_item_id, token)
+
+
+def fp_seed_plan_review_inputs(repo_root, work_item_id, bundle_dir):
+    return fp.seed_plan_review_inputs(Path(repo_root), work_item_id, Path(bundle_dir))
+
+
+def fp_promote_plan_stage_staging(repo_root, work_item_id, token):
+    return fp._promote_plan_stage_staging(Path(repo_root), work_item_id, token)
+
+
+def fp_remove_stage_baseline(repo_root, work_item_id, role, only_state_revision=None):
+    return fp.remove_stage_baseline(
+        Path(repo_root), work_item_id, role, only_state_revision=only_state_revision,
+    )
+
+
+def fp_read_stage_baseline_state_revision(role_dir):
+    return fp._read_stage_baseline_state_revision(Path(role_dir))
+
+
+def fp_record_stage_baseline(
+    repo_root, work_item_id, stage, role, verdict, review_content_id, bundle_id, revision,
+    reviewed_implementation_head, classification, verdict_text, now, state_revision,
+):
+    _counter_uuid()
+    return fp.record_stage_baseline(
+        Path(repo_root), work_item_id, stage=stage, role=role, verdict=verdict,
+        review_content_id=review_content_id, bundle_id=bundle_id, revision=revision,
+        reviewed_implementation_head=reviewed_implementation_head, classification=classification,
+        verdict_text=verdict_text, now=now, state_revision=state_revision,
+    )
+
+
+def fp_previous_findings_text(repo_root, work_item_id, previous_id):
+    return fp._previous_findings_text(Path(repo_root), work_item_id, previous_id)
+
+
+def fp_pin_files(pin_dir):
+    """The dict as `[[rel, str(entry)], ...]`, sorted: the walk order is the file system's listing
+    order, which a recorded output must not depend on (a differential covers the order)."""
+    return sorted([rel, str(entry)] for rel, entry in fp._pin_files(Path(pin_dir)).items())
 
 
 # --- workflow_state git and IO transitions (port step 5b) ---------------------

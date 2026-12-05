@@ -1,0 +1,23 @@
+{
+  "id": "fp-st-sd-dest-readonly-file-stub",
+  "kind": "function",
+  "description": "sd-dest-readonly-file-stub",
+  "function": {
+    "python": "parity_wrappers.fp_seed_plan_review_inputs",
+    "rust_op": "fingerprint.seed_plan_review_inputs",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "bd"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "bd/REVIEW_REQUEST.md": "0o444"
+  }
+}

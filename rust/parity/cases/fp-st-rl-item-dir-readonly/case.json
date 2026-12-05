@@ -1,0 +1,22 @@
+{
+  "id": "fp-st-rl-item-dir-readonly",
+  "kind": "function",
+  "description": "rl-item-dir-readonly",
+  "function": {
+    "python": "parity_wrappers.fp_remove_leftover_plan_stage_staging",
+    "rust_op": "fingerprint.remove_leftover_plan_stage_staging",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    ".ai-review/wi": "0o555"
+  }
+}
