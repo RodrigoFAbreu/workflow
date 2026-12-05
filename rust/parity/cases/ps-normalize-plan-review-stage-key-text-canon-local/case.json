@@ -1,0 +1,19 @@
+{
+  "id": "ps-normalize-plan-review-stage-key-text-canon-local",
+  "kind": "function",
+  "description": "text-canon-local",
+  "function": {
+    "python": "workflow_state._normalize_plan_review_stage_key",
+    "rust_op": "pure_state._normalize_plan_review_stage_key",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "LOCAL_MODEL_PLAN_REVIEW"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

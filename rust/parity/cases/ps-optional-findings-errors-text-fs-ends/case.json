@@ -1,0 +1,34 @@
+{
+  "id": "ps-optional-findings-errors-text-fs-ends",
+  "kind": "function",
+  "description": "text-fs-ends",
+  "function": {
+    "python": "workflow_state.optional_findings_errors",
+    "rust_op": "pure_state.optional_findings_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "F-bed5e392601e": {
+        "digest": "bed5e392601e6296c9800e208a735a6ff286025b8c4367e29fdd98d4473959c3",
+        "text": "\u001ctext\u001f",
+        "raised": [
+          {
+            "stage": "plan",
+            "role": "local",
+            "round": 1,
+            "review_content_id": "r",
+            "verdict": "APPROVE",
+            "at": "t"
+          }
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

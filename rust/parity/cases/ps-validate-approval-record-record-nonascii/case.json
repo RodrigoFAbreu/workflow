@@ -1,0 +1,21 @@
+{
+  "id": "ps-validate-approval-record-record-nonascii",
+  "kind": "function",
+  "description": "record-nonascii",
+  "function": {
+    "python": "workflow_state.validate_approval_record",
+    "rust_op": "pure_state.validate_approval_record",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "é✓"
+  ],
+  "kwargs": {
+    "stage": "plan"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

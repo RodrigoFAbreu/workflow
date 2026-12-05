@@ -1,0 +1,65 @@
+{
+  "id": "ps-validate-state-repo-json-float-revision",
+  "kind": "function",
+  "description": "repo-json-float-revision",
+  "function": {
+    "python": "parity_wrappers.ps_validate_state",
+    "rust_op": "pure_state.validate_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "active_work_item_id": null,
+      "work_items": {
+        "wi-1": {
+          "work_item_id": "wi-1",
+          "work_item_type": "process",
+          "work_item_kind": "process",
+          "phase": "IMPLEMENTING",
+          "feedback_layout": "scoped",
+          "governing_workflow_version": "2.2",
+          "plan_revision": 1,
+          "plan_path": null,
+          "registry_path": "docs/r.json",
+          "mapping_path": null,
+          "parent_work_item_id": null,
+          "checkpoints": {
+            "CP1": {
+              "status": "COMPLETE",
+              "depends_on": []
+            },
+            "CP2": {
+              "status": "IN_PROGRESS"
+            }
+          },
+          "plan_review_stages": null,
+          "implementation_review_stages": null,
+          "technical_review_block_pins": null,
+          "plan_approval": null,
+          "technical_approval": null
+        }
+      }
+    },
+    null,
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/r.json": "{\"work_item_id\": \"wi-1\", \"plan_revision\": 1.5}"
+        },
+        "message": "c0\n"
+      }
+    ]
+  },
+  "defect": "DIV-FLOAT"
+}

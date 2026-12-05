@@ -1,0 +1,25 @@
+{
+  "id": "ps-validate-state-item-nonascii",
+  "kind": "function",
+  "description": "item-nonascii",
+  "function": {
+    "python": "parity_wrappers.ps_validate_state",
+    "rust_op": "pure_state.validate_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "active_work_item_id": null,
+      "work_items": {
+        "wi-1": "é✓"
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

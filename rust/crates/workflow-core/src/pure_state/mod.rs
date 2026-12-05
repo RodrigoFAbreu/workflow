@@ -26,6 +26,16 @@
 //! * `dispositions`: the Optional-finding dispositions file, report and record.
 //! * `file_digests`: `_state_file_digest` and `_path_marker`.
 //!
+//! Slice 3b adds `validate_state` and its closure (`docs/PURE_STATE.md`, "Slice 3b"):
+//!
+//! * `validate_leaf`: the work-item kind, the review-stage ledgers' key normalisation, the
+//!   approval record and the ledger-entry audit.
+//! * `validate_ledgers`: `acceptance_satisfaction_errors`, `optional_findings_errors`,
+//!   `reopenings_errors`.
+//! * `validate_item`: `_validate_work_item` and the per-item shape checks it runs.
+//! * `validate_state`: `validate_state` itself (the one that reaches the file system and git).
+//! * `validate_gate`: the seam to the Controller lane's `workflow_gate_policy` (D-015).
+//!
 //! Wrong JSON types reproduce CPython's own exception (`crate::pyfmt::ops`), because these
 //! functions take state, registry and config values an agent can hand-edit (D-011).
 
@@ -41,6 +51,11 @@ pub mod literals;
 pub mod paths;
 pub mod reconciliation;
 pub mod registry;
+pub mod validate_gate;
+pub mod validate_item;
+pub mod validate_leaf;
+pub mod validate_ledgers;
+pub mod validate_state;
 pub mod verifier;
 pub mod views;
 
