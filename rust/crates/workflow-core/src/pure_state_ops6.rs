@@ -4,13 +4,13 @@
 //! (`ps6_*` in `rust/parity/adapters/parity_wrappers.py`) turn a `repo_root` string into a `Path`
 //! and patch the gate-policy seam in.
 //!
-//! The gate policy is canned from a `seam` argument: an object whose key is a
-//! `workflow_gate_policy` function name and whose value is `{"ret": <answer>}` or
-//! `{"raise": [class, text]}`. `policy_digest` answers its first call from `policy_digest` and a
-//! later one from `policy_digest_resolved` (the one it falls back to is `policy_digest`).
-//! `is_retired_legacy_item` cannot raise (GP-1's native signature); it answers `false` when it is
-//! not canned. The Python side of an `EvidenceRefusedError` takes its `code` from the text before
-//! the first `: `.
+//! The 11 `workflow_gate_policy` functions slice GP-1 ported run natively on both sides. Only the
+//! four git-reading calls of [`crate::pure_state::gate_policy_seam::GatePolicySeam`]
+//! (`assert_gate_policy_fields_unchanged_or_tightened`, `effective_policy`, `reopen_candidate`,
+//! `position_of`) are canned, from a `seam` argument: an object whose key is the function name
+//! and whose value is `{"ret": <answer>}` or `{"raise": [class, text]}` (optionally with
+//! `expect` or `ret_by_arg`). The Python side of an `EvidenceRefusedError` takes its `code` from
+//! the text before the first `: `.
 
 use std::path::Path;
 

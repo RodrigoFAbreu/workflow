@@ -2,9 +2,10 @@
 //! `assert_gate_policy_fields_unchanged_or_tightened`, `record_gate_policy_adoption` and
 //! `open_bundles_staled_by_adoption`.
 //!
-//! The first two are full delegations to `workflow_gate_policy` and the third calls six of its
-//! functions, all through [`GatePolicySeam`] (D-015). `open_bundles_staled_by_adoption` makes no
-//! gate-policy call.
+//! `gate_policy_adoption_lowering` and `record_gate_policy_adoption` call slice GP-1's native
+//! `gate_policy` functions directly. `assert_gate_policy_fields_unchanged_or_tightened` reads the
+//! repository's history and goes through [`GatePolicySeam`] until slice GP-2 (D-015).
+//! `open_bundles_staled_by_adoption` makes no gate-policy call.
 
 use std::path::Path;
 

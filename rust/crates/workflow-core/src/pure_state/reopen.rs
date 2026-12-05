@@ -1,8 +1,9 @@
 //! The pull-request reopening of slice 3c-4b: `reopen_work_item` and `reopen_for_stored_fact`.
 //!
-//! The gate policy (`workflow_gate_policy`: the effective policy, the evidence of a work item, the
-//! reopen candidate, the anchor position and the cause keys) belongs to the Controller lane
-//! (D-015) and is taken through [`GatePolicySeam`]. A refusal is `EvidenceRefusedError(code,
+//! The evidence of a work item, the cause keys, `pr_key_actionable` and `is_retired_legacy_item`
+//! are slice GP-1's native `gate_policy_evidence` functions. The effective policy (slice GP-2),
+//! the reopen candidate and the anchor position (slice GP-3) read the repository and go through
+//! [`GatePolicySeam`] until those slices land (D-015). A refusal is `EvidenceRefusedError(code,
 //! message)`; `reopen_for_stored_fact` turns one into the `refused` code of its outcome.
 
 use std::path::Path;

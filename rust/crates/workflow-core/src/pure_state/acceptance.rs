@@ -64,7 +64,9 @@ pub fn py_dict_of(x: &Value) -> Result<Map<String, Value>, WorkflowError> {
 }
 
 /// `build_acceptance_satisfaction(evaluation, *, now)` (line 21678). `workflow_release` is
-/// `workflow_protocol.WORKFLOW_RELEASE`.
+/// `workflow_protocol.WORKFLOW_RELEASE`, which changes with every release.
+// TODO(step 5g, apply_acceptance_satisfaction): pass the release constant of the protocol port
+// (`workflow_protocol.WORKFLOW_RELEASE`), never a hard-coded version.
 pub fn build_acceptance_satisfaction(
     evaluation: &Value,
     now: &Value,
