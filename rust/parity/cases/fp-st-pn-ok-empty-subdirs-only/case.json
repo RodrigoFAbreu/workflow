@@ -1,0 +1,25 @@
+{
+  "id": "fp-st-pn-ok-empty-subdirs-only",
+  "kind": "function",
+  "description": "pn-ok-empty-subdirs-only",
+  "function": {
+    "python": "parity_wrappers.fp_after_mkdir",
+    "rust_op": "fingerprint.after_mkdir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      ".pin/a/b",
+      ".pin/c"
+    ],
+    "_pin_files",
+    [
+      ".pin"
+    ]
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

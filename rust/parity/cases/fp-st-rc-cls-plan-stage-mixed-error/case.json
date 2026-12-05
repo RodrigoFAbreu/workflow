@@ -1,0 +1,47 @@
+{
+  "id": "fp-st-rc-cls-plan-stage-mixed-error",
+  "kind": "function",
+  "description": "rc-cls-plan-stage-mixed-error",
+  "function": {
+    "python": "parity_wrappers.fp_record_stage_baseline",
+    "rust_op": "fingerprint.record_stage_baseline",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "plan",
+    "MANUAL_EXTERNAL_PLAN_REVIEW",
+    "APPROVE",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    null,
+    2,
+    null,
+    {
+      "protected_paths": [
+        "docs/plan.md"
+      ],
+      "excluded_paths": {
+        "__pydict__": [
+          [
+            2,
+            "a"
+          ],
+          [
+            "b",
+            "b"
+          ]
+        ]
+      },
+      "excluded_prefixes": {}
+    },
+    "APPROVE\n",
+    "2026-01-01T00:00:00Z",
+    7
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

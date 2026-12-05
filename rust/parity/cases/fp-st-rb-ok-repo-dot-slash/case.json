@@ -1,0 +1,20 @@
+{
+  "id": "fp-st-rb-ok-repo-dot-slash",
+  "kind": "function",
+  "description": "rb-ok-repo-dot-slash",
+  "function": {
+    "python": "parity_wrappers.fp_remove_stage_baseline",
+    "rust_op": "fingerprint.remove_stage_baseline",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "./r/",
+    "wi",
+    "MANUAL_EXTERNAL_PLAN_REVIEW"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,23 @@
+{
+  "id": "fp-st-sd-bundle-readonly-dest-exists",
+  "kind": "function",
+  "description": "sd-bundle-readonly-dest-exists",
+  "function": {
+    "python": "parity_wrappers.fp_seed_plan_review_inputs",
+    "rust_op": "fingerprint.seed_plan_review_inputs",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "bd"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "bd": "0o555"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "fp-st-pr-ok-live-amendment-dangling-link-unlinked",
+  "kind": "function",
+  "description": "pr-ok-live-amendment-dangling-link-unlinked",
+  "function": {
+    "python": "parity_wrappers.fp_promote_plan_stage_staging",
+    "rust_op": "fingerprint._promote_plan_stage_staging",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "0123456789abcdef0123456789abcdef"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

@@ -363,6 +363,15 @@ pub fn decode_text_mode(bytes: &[u8]) -> Result<String, Utf8DecodeError> {
         .replace('\r', "\n"))
 }
 
+/// `bytes.decode("utf-8", errors="replace")` then universal newlines (`open(..., errors="replace")`
+/// in text mode): each maximal invalid subpart is one U+FFFD (CPython's decoder and
+/// `String::from_utf8_lossy` follow the same recommended practice, checked by a differential).
+pub fn decode_text_mode_replace(bytes: &[u8]) -> String {
+    String::from_utf8_lossy(bytes)
+        .replace("\r\n", "\n")
+        .replace('\r', "\n")
+}
+
 /// `re` `\s` (and `str.isspace()`) for a `str` character.
 pub fn is_space(c: char) -> bool {
     c.is_whitespace() || ('\u{1c}'..='\u{1f}').contains(&c)
@@ -508,7 +517,42 @@ pub fn py_split_ws(s: &str) -> Vec<&str> {
 
 #[cfg(test)]
 mod tests {
+
     use super::*;
+
+    /// Expected texts generated with CPython 3.14: `bytes.decode("utf-8", "replace")` then the
+    /// universal-newline translation of text mode.
+    #[test]
+    fn the_replace_decoder_follows_cpython() {
+        let cases: [(&[u8], &str); 20] = [
+            (b"a\xffb", "a\u{fffd}b"),
+            (b"\xf0\x9f", "\u{fffd}"),
+            (b"\xf0\x9fb", "\u{fffd}b"),
+            (b"\xe2\x82c", "\u{fffd}c"),
+            (b"\xed\xa0\x80", "\u{fffd}\u{fffd}\u{fffd}"),
+            (b"\xc0\xaf", "\u{fffd}\u{fffd}"),
+            (b"\xf4\x90\x80\x80", "\u{fffd}\u{fffd}\u{fffd}\u{fffd}"),
+            (b"\xe2\x82", "\u{fffd}"),
+            (b"\x80\x80", "\u{fffd}\u{fffd}"),
+            (b"\xf0\x9f\x98", "\u{fffd}"),
+            (b"ok\r\nx\ry\n", "ok\nx\ny\n"),
+            (b"\xc3", "\u{fffd}"),
+            (b"\xc3(", "\u{fffd}("),
+            (b"\xe0\x80\x80", "\u{fffd}\u{fffd}\u{fffd}"),
+            (
+                b"\xf8\x88\x80\x80\x80",
+                "\u{fffd}\u{fffd}\u{fffd}\u{fffd}\u{fffd}",
+            ),
+            (b"\xef\xbf\xbe", "\u{fffe}"),
+            (b"\xed\xbf\xbf", "\u{fffd}\u{fffd}\u{fffd}"),
+            (b"\xf0\x80\x80\x80", "\u{fffd}\u{fffd}\u{fffd}\u{fffd}"),
+            (b"\xe1\x80", "\u{fffd}"),
+            (b"\xe1\x80\xe1\x80\x80", "\u{fffd}\u{1000}"),
+        ];
+        for (bytes, want) in cases {
+            assert_eq!(decode_text_mode_replace(bytes), want, "{bytes:?}");
+        }
+    }
 
     #[test]
     fn int_of_digits_error_cuts_the_repr_at_200_characters_without_a_closing_quote() {

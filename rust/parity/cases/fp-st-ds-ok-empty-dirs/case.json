@@ -1,0 +1,27 @@
+{
+  "id": "fp-st-ds-ok-empty-dirs",
+  "kind": "function",
+  "description": "ds-ok-empty-dirs",
+  "function": {
+    "python": "parity_wrappers.fp_after_mkdir",
+    "rust_op": "fingerprint.after_mkdir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      ".ai-review/wi/current.staging-0123456789abcdef0123456789abcdef",
+      ".ai-review/wi/.pin.staging-0123456789abcdef0123456789abcdef/sub"
+    ],
+    "discard_plan_stage_staging",
+    [
+      ".",
+      "wi",
+      "0123456789abcdef0123456789abcdef"
+    ]
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

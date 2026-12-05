@@ -1,0 +1,45 @@
+{
+  "id": "fp-st-rc-staging-name-taken-empty-dir-readonly",
+  "kind": "function",
+  "description": "rc-staging-name-taken-empty-dir-readonly",
+  "function": {
+    "python": "parity_wrappers.fp_after_mkdir",
+    "rust_op": "fingerprint.after_mkdir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      ".ai-review/wi/review-baselines/.MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW.staging-00000000000000000000000000000001"
+    ],
+    "record_stage_baseline",
+    [
+      ".",
+      "wi",
+      "implementation",
+      "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW",
+      "APPROVE",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      null,
+      2,
+      null,
+      {
+        "protected_paths": [
+          "a"
+        ],
+        "protected_prefixes": [
+          "p/"
+        ],
+        "excluded_paths": {},
+        "excluded_prefixes": {}
+      },
+      "APPROVE\n",
+      "2026-01-01T00:00:00Z",
+      7
+    ]
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

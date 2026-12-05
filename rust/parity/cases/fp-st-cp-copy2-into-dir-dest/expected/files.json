@@ -1,0 +1,61 @@
+{
+  "deleted": [],
+  "entries": {
+    "elsewhere": {
+      "type": "dir"
+    },
+    "elsewhere/b": {
+      "type": "dir"
+    },
+    "elsewhere/b/c": {
+      "exec": false,
+      "sha256": "0c8653a66c2c7d43b33898e59f48d3a80f3f2f5adced3392bb422a0098efdd68",
+      "type": "file"
+    },
+    "elsewhere/sub": {
+      "type": "dir"
+    },
+    "elsewhere/sub/keep": {
+      "exec": false,
+      "sha256": "8254c329a92850f6d539dd376f4816ee2764517da5e0235514af433164480d7a",
+      "type": "file"
+    },
+    "r": {
+      "type": "dir"
+    },
+    "r/.ai-review": {
+      "type": "dir"
+    },
+    "r/.ai-review/wi": {
+      "type": "dir"
+    },
+    "r/.ai-review/wi/.pin": {
+      "type": "dir"
+    },
+    "r/.ai-review/wi/.pin/A": {
+      "type": "dir"
+    },
+    "r/.ai-review/wi/.pin/b": {
+      "type": "dir"
+    },
+    "r/.ai-review/wi/.pin/b/b": {
+      "exec": false,
+      "sha256": "4bc3e34fd89cf111a70c74be254d8a8afdb6e6d0db11a6340845ffba508635ed",
+      "type": "file"
+    },
+    "r/.ai-review/wi/.pin/b/c": {
+      "exec": false,
+      "sha256": "0c8653a66c2c7d43b33898e59f48d3a80f3f2f5adced3392bb422a0098efdd68",
+      "type": "file"
+    },
+    "r/A": {
+      "target": "../elsewhere/sub",
+      "type": "symlink"
+    },
+    "r/b": {
+      "exec": false,
+      "sha256": "4bc3e34fd89cf111a70c74be254d8a8afdb6e6d0db11a6340845ffba508635ed",
+      "type": "file"
+    }
+  }
+}

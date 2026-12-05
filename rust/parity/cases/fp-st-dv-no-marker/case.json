@@ -1,0 +1,26 @@
+{
+  "id": "fp-st-dv-no-marker",
+  "kind": "function",
+  "description": "dv-no-marker",
+  "function": {
+    "python": "parity_wrappers.fp_derive_plan_stage_document",
+    "rust_op": "fingerprint.derive_plan_stage_document",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".pin",
+    "bd",
+    {
+      "plan_path": "docs/plan.md",
+      "plan_revision": 3,
+      "protected_paths": [
+        "docs/plan.md"
+      ]
+    }
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

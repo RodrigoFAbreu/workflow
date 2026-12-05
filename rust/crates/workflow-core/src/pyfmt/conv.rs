@@ -51,6 +51,20 @@ impl PyInt {
         }
     }
 
+    /// The `int` of a machine integer.
+    pub fn from_i64(n: i64) -> Self {
+        PyInt {
+            neg: n < 0,
+            digits: n.unsigned_abs().to_string(),
+        }
+    }
+
+    /// The JSON number of this `int` (any size: numbers keep their literal text, D-008).
+    pub fn to_value(&self) -> Value {
+        let text = format!("{}{}", if self.neg { "-" } else { "" }, self.digits);
+        serde_json::from_str(&text).expect("an integer literal is JSON")
+    }
+
     /// The `int` of a decoded JSON number or bool; `None` for any other value.
     pub fn from_value(v: &Value) -> Option<Self> {
         py_int(v).map(|(neg, digits)| PyInt { neg, digits })

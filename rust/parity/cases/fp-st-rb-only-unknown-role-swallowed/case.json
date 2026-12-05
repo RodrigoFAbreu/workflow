@@ -1,0 +1,23 @@
+{
+  "id": "fp-st-rb-only-unknown-role-swallowed",
+  "kind": "function",
+  "description": "rb-only-unknown-role-swallowed",
+  "function": {
+    "python": "parity_wrappers.fp_remove_stage_baseline",
+    "rust_op": "fingerprint.remove_stage_baseline",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "nope"
+  ],
+  "kwargs": {
+    "only_state_revision": 7
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

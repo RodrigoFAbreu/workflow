@@ -1,0 +1,44 @@
+{
+  "id": "fp-st-rc-cls-error-in-nested-dict",
+  "kind": "function",
+  "description": "rc-cls-error-in-nested-dict",
+  "function": {
+    "python": "parity_wrappers.fp_record_stage_baseline",
+    "rust_op": "fingerprint.record_stage_baseline",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "implementation",
+    "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW",
+    "APPROVE",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    null,
+    2,
+    null,
+    {
+      "excluded_prefixes": {
+        "__pydict__": [
+          [
+            "x",
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "protected_paths": []
+    },
+    "APPROVE\n",
+    "2026-01-01T00:00:00Z",
+    7
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

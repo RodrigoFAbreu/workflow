@@ -1,0 +1,27 @@
+{
+  "id": "fp-st-rb-fifo-is-role-dir-only-revision",
+  "kind": "function",
+  "description": "rb-fifo-is-role-dir-only-revision",
+  "function": {
+    "python": "parity_wrappers.fp_after_mkfifo",
+    "rust_op": "fingerprint.after_mkfifo",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      ".ai-review/wi/review-baselines/MANUAL_EXTERNAL_PLAN_REVIEW"
+    ],
+    "remove_stage_baseline",
+    [
+      ".",
+      "wi",
+      "MANUAL_EXTERNAL_PLAN_REVIEW",
+      7
+    ]
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}
