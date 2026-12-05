@@ -1,0 +1,115 @@
+{
+  "id": "fg-wimc-large",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg_compute_review_content_manifest_implementation_stage_worktree",
+    "rust_op": "git.compute_review_content_manifest_implementation_stage_worktree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c0}}",
+    {
+      "src/a.py": "code",
+      "build.sh": "build",
+      "src/gone.py": "removed"
+    },
+    {
+      "src/": "code",
+      "tests/": "tests"
+    },
+    {
+      "docs/x.md": "doc",
+      "notes.txt": "n"
+    },
+    {
+      "docs/": "docs",
+      ".ai-review/": "bundles",
+      "gen/": "generated"
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n",
+          "src/a.py": "a0\n",
+          "src/gone.py": "g\n",
+          "docs/x.md": "x\n",
+          "build.sh": "b\n",
+          "tests/t.py": "t\n",
+          "notes.txt": "n\n"
+        },
+        "message": "c0\n",
+        "tag": "v0"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "src/f00.py": "x\n",
+          "src/f01.py": "x\n",
+          "src/f02.py": "x\n",
+          "src/f03.py": "x\n",
+          "src/f04.py": "x\n",
+          "src/f05.py": "x\n",
+          "src/f06.py": "x\n",
+          "src/f07.py": "x\n",
+          "src/f08.py": "x\n",
+          "src/f09.py": "x\n",
+          "src/f10.py": "x\n",
+          "src/f11.py": "x\n",
+          "src/f12.py": "x\n",
+          "src/f13.py": "x\n",
+          "src/f14.py": "x\n",
+          "src/f15.py": "x\n",
+          "src/f16.py": "x\n",
+          "src/f17.py": "x\n",
+          "src/f18.py": "x\n",
+          "src/f19.py": "x\n",
+          "src/f20.py": "x\n",
+          "src/f21.py": "x\n",
+          "src/f22.py": "x\n",
+          "src/f23.py": "x\n",
+          "src/f24.py": "x\n",
+          "src/f25.py": "x\n",
+          "src/f26.py": "x\n",
+          "src/f27.py": "x\n",
+          "src/f28.py": "x\n",
+          "src/f29.py": "x\n",
+          "src/f30.py": "x\n",
+          "src/f31.py": "x\n",
+          "src/f32.py": "x\n",
+          "src/f33.py": "x\n",
+          "src/f34.py": "x\n",
+          "src/f35.py": "x\n",
+          "src/f36.py": "x\n",
+          "src/f37.py": "x\n",
+          "src/f38.py": "x\n",
+          "src/f39.py": "x\n"
+        },
+        "message": "c1\n"
+      }
+    ],
+    "checkout": "main",
+    "untracked": {
+      "tests/u00.py": "u\n",
+      "tests/u01.py": "u\n",
+      "tests/u02.py": "u\n",
+      "tests/u03.py": "u\n",
+      "tests/u04.py": "u\n",
+      "tests/u05.py": "u\n",
+      "tests/u06.py": "u\n",
+      "tests/u07.py": "u\n",
+      "tests/u08.py": "u\n",
+      "tests/u09.py": "u\n"
+    }
+  }
+}

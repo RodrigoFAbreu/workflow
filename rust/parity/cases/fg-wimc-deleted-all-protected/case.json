@@ -1,0 +1,68 @@
+{
+  "id": "fg-wimc-deleted-all-protected",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg_compute_review_content_manifest_implementation_stage_worktree",
+    "rust_op": "git.compute_review_content_manifest_implementation_stage_worktree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c0}}",
+    {
+      "src/a.py": "code",
+      "build.sh": "build",
+      "src/gone.py": "removed"
+    },
+    {
+      "src/": "code",
+      "tests/": "tests"
+    },
+    {
+      "docs/x.md": "doc",
+      "notes.txt": "n"
+    },
+    {
+      "docs/": "docs",
+      ".ai-review/": "bundles",
+      "gen/": "generated"
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n",
+          "src/a.py": "a0\n",
+          "src/gone.py": "g\n",
+          "docs/x.md": "x\n",
+          "build.sh": "b\n",
+          "tests/t.py": "t\n",
+          "notes.txt": "n\n"
+        },
+        "message": "c0\n",
+        "tag": "v0"
+      },
+      {
+        "id": "c1",
+        "files": {},
+        "message": "c1\n"
+      }
+    ],
+    "checkout": "main",
+    "deleted": [
+      "src/a.py",
+      "src/gone.py",
+      "build.sh",
+      "tests/t.py"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+#exception
+UnclassifiedPathError: zz-last is not classified by the plan stage of the artifact declaration of the work item being worked, docs/ai-workflow/registry/<work_item_id>-artifacts.json (the work item is not known where this path was classified, so <work_item_id> stands for its id).
+Add the path to plan_stage of that file as excluded, an exact path in excluded_paths or a directory prefix in excluded_prefixes (it is protected only if it is one of the plan's own documents; a deliverable is excluded here and protected at the implementation stage).
+At PLANNING, REVISING_PLAN, AMENDING_PLAN, AWAITING_LOCAL_PLAN_REVIEW, AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW or AWAITING_PLAN_APPROVAL, whether or not an amendment is open: edit the file and run /milestone-plan again.
+At IMPLEMENTING or SELF_REVIEWING_IMPLEMENTATION the plan is approved and the edit needs a new plan revision: the user runs /request-plan-amendment, then /milestone-plan, plan review and the plan approval (/approve-review plan, or /satisfy-gate when the plan gate is automatic); at any other phase of a two-stage item neither command is admitted, so tell the user.
+See REVIEW_PROTOCOL.md, "Repairing an artifact declaration after an approval".

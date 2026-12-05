@@ -1,0 +1,140 @@
+{
+  "id": "fg-wiid-many-keys-sorted",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg_compute_review_content_id_implementation_stage",
+    "rust_op": "git.compute_review_content_id_implementation_stage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c0}}",
+    "process",
+    "wi",
+    {
+      "src/a.py": "code",
+      "build.sh": "build",
+      "src/gone.py": "removed",
+      "src/p00.py": "p",
+      "src/p01.py": "p",
+      "src/p02.py": "p",
+      "src/p03.py": "p",
+      "src/p04.py": "p",
+      "src/p05.py": "p",
+      "src/p06.py": "p",
+      "src/p07.py": "p",
+      "src/p08.py": "p",
+      "src/p09.py": "p",
+      "src/p10.py": "p",
+      "src/p11.py": "p",
+      "src/p12.py": "p",
+      "src/p13.py": "p",
+      "src/p14.py": "p",
+      "src/p15.py": "p",
+      "src/p16.py": "p",
+      "src/p17.py": "p",
+      "src/p18.py": "p",
+      "src/p19.py": "p",
+      "src/p20.py": "p",
+      "src/p21.py": "p",
+      "src/p22.py": "p",
+      "src/p23.py": "p",
+      "src/p24.py": "p",
+      "src/p25.py": "p",
+      "src/p26.py": "p",
+      "src/p27.py": "p",
+      "src/p28.py": "p",
+      "src/p29.py": "p",
+      "src/p30.py": "p",
+      "src/p31.py": "p",
+      "src/p32.py": "p",
+      "src/p33.py": "p",
+      "src/p34.py": "p",
+      "src/p35.py": "p",
+      "src/p36.py": "p",
+      "src/p37.py": "p",
+      "src/p38.py": "p",
+      "src/p39.py": "p",
+      "src/p40.py": "p",
+      "src/p41.py": "p",
+      "src/p42.py": "p",
+      "src/p43.py": "p",
+      "src/p44.py": "p",
+      "src/p45.py": "p",
+      "src/p46.py": "p",
+      "src/p47.py": "p",
+      "src/p48.py": "p",
+      "src/p49.py": "p",
+      "src/p50.py": "p",
+      "src/p51.py": "p",
+      "src/p52.py": "p",
+      "src/p53.py": "p",
+      "src/p54.py": "p",
+      "src/p55.py": "p",
+      "src/p56.py": "p",
+      "src/p57.py": "p",
+      "src/p58.py": "p",
+      "src/p59.py": "p",
+      "src/p60.py": "p",
+      "src/p61.py": "p",
+      "src/p62.py": "p",
+      "src/p63.py": "p",
+      "src/p64.py": "p",
+      "src/p65.py": "p",
+      "src/p66.py": "p",
+      "src/p67.py": "p",
+      "src/p68.py": "p",
+      "src/p69.py": "p"
+    },
+    {
+      "src/": "code",
+      "tests/": "tests"
+    },
+    {
+      "docs/x.md": "doc",
+      "notes.txt": "n"
+    },
+    {
+      "docs/": "docs",
+      ".ai-review/": "bundles",
+      "gen/": "generated"
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n",
+          "src/a.py": "a0\n",
+          "src/gone.py": "g\n",
+          "docs/x.md": "x\n",
+          "build.sh": "b\n",
+          "tests/t.py": "t\n",
+          "notes.txt": "n\n"
+        },
+        "message": "c0\n",
+        "tag": "v0"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "src/a.py": "a1\n",
+          "src/new.py": "n\n",
+          "docs/x.md": "x1\n",
+          "tests/t.py": "t1\n",
+          "build.sh": null
+        },
+        "message": "c1\n"
+      }
+    ],
+    "checkout": "main"
+  }
+}

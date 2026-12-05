@@ -1,0 +1,32 @@
+{
+  "id": "fg-wman-not-a-repo",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg_compute_review_content_manifest_plan_stage_worktree",
+    "rust_op": "git.compute_review_content_manifest_plan_stage_worktree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [
+      "a.txt"
+    ]
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": {
+          "path": "a.txt",
+          "text": "plain\n"
+        }
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {}
+}
