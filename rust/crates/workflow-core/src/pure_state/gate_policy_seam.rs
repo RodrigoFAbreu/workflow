@@ -55,12 +55,11 @@ pub trait GatePolicySeam {
 
     /// `gate_policy.validate_gate_policy_confirmation(text, digest)` (line 318):
     /// `GatePolicyConfirmationRejectedError` unless `text` holds `gate_policy` and the first 12
-    /// hex characters of `digest`. `text` is whatever the caller passed (`confirmation`), so it
-    /// is a `Value`; `digest` is a `str` this slice just computed.
+    /// hex characters of `digest`. Both are `Value`, as in GP-1's native signature.
     fn validate_gate_policy_confirmation(
         &self,
         text: &Value,
-        digest: &str,
+        digest: &Value,
     ) -> Result<(), WorkflowError>;
 
     /// `gate_policy.adoption_record_errors(record)` (line 341): the shape problems of a
@@ -106,7 +105,7 @@ pub trait GatePolicySeam {
     fn gate_evidence_of(&self, work_item: &Value) -> Result<Value, WorkflowError>;
 
     /// `gate_policy.is_retired_legacy_item(work_item)` (line 1364).
-    fn is_retired_legacy_item(&self, work_item: &Value) -> Result<bool, WorkflowError>;
+    fn is_retired_legacy_item(&self, work_item: &Value) -> bool;
 
     /// `gate_policy.pr_key_actionable(policy, fact, cause)` (line 1697).
     fn pr_key_actionable(
@@ -127,12 +126,16 @@ pub trait GatePolicySeam {
         identity_at_head: &Value,
     ) -> Result<Value, WorkflowError>;
 
-    /// `gate_policy.evidential_causes(position, fact)` (line 1679): a JSON list of causes.
-    fn evidential_causes(&self, position: &Value, fact: &Value) -> Result<Value, WorkflowError>;
+    /// `gate_policy.evidential_causes(position, fact)` (line 1679): the causes, in order.
+    fn evidential_causes(
+        &self,
+        position: &Value,
+        fact: &Value,
+    ) -> Result<Vec<String>, WorkflowError>;
 
     /// `gate_policy.cause_key(cause, fact)` (line 1664): the semantic key of a cause, a str or
     /// `null`.
-    fn cause_key(&self, cause: &Value, fact: &Value) -> Result<Value, WorkflowError>;
+    fn cause_key(&self, cause: &Value, fact: &Value) -> Result<Option<String>, WorkflowError>;
 
     // ---- the acceptance group
 
@@ -168,7 +171,7 @@ impl GatePolicySeam for NotPorted {
     fn validate_gate_policy_confirmation(
         &self,
         _text: &Value,
-        _digest: &str,
+        _digest: &Value,
     ) -> Result<(), WorkflowError> {
         Err(not_ported("validate_gate_policy_confirmation"))
     }
@@ -207,8 +210,8 @@ impl GatePolicySeam for NotPorted {
     fn gate_evidence_of(&self, _work_item: &Value) -> Result<Value, WorkflowError> {
         Err(not_ported("gate_evidence_of"))
     }
-    fn is_retired_legacy_item(&self, _work_item: &Value) -> Result<bool, WorkflowError> {
-        Err(not_ported("is_retired_legacy_item"))
+    fn is_retired_legacy_item(&self, _work_item: &Value) -> bool {
+        panic!("workflow_gate_policy.is_retired_legacy_item is not ported (D-015: the Controller lane's module)")
     }
     fn pr_key_actionable(
         &self,
@@ -228,10 +231,14 @@ impl GatePolicySeam for NotPorted {
     ) -> Result<Value, WorkflowError> {
         Err(not_ported("position_of"))
     }
-    fn evidential_causes(&self, _position: &Value, _fact: &Value) -> Result<Value, WorkflowError> {
+    fn evidential_causes(
+        &self,
+        _position: &Value,
+        _fact: &Value,
+    ) -> Result<Vec<String>, WorkflowError> {
         Err(not_ported("evidential_causes"))
     }
-    fn cause_key(&self, _cause: &Value, _fact: &Value) -> Result<Value, WorkflowError> {
+    fn cause_key(&self, _cause: &Value, _fact: &Value) -> Result<Option<String>, WorkflowError> {
         Err(not_ported("cause_key"))
     }
     fn acceptance_trust(&self) -> Result<Value, WorkflowError> {

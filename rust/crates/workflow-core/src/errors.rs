@@ -310,6 +310,18 @@ impl WorkflowError {
         Self::coded("FloorRecoveryRefusedError", code.into(), detail.into())
     }
 
+    /// `workflow_gate_policy.EvidenceRefusedError(code, message)`: the text is
+    /// `f"{code}: {message}"` and `code` is an attribute.
+    pub fn evidence_refused(code: impl Into<String>, message: impl AsRef<str>) -> Self {
+        let code = code.into();
+        let text = format!("{code}: {}", message.as_ref());
+        Self::build(
+            "EvidenceRefusedError",
+            text,
+            vec![("code", Attr::Str(code))],
+        )
+    }
+
     fn coded(class: &str, code: String, detail: String) -> Self {
         Self::build(class, detail, vec![("code", Attr::Str(code))])
     }
