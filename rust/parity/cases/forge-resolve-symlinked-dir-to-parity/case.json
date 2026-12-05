@@ -1,0 +1,49 @@
+{
+  "id": "forge-resolve-symlinked-dir-to-parity",
+  "kind": "function",
+  "description": "resolve-symlinked-dir-to-parity",
+  "function": {
+    "python": "parity_wrappers.forge_resolve_gh",
+    "rust_op": "forge.resolve_gh",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "gitlink": "{HOME}/gitbin"
+      },
+      {
+        "symlink": "{HOME}/ghdir",
+        "to": "{PARITY}/fixtures/forge"
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/ghdir",
+        "{HOME}/gitbin"
+      ]
+    },
+    "parity": "{PARITY}"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "expand_parity": true,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README": "x\n"
+        },
+        "message": "init\n"
+      }
+    ]
+  }
+}

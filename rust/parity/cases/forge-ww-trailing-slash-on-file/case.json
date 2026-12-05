@@ -1,0 +1,30 @@
+{
+  "id": "forge-ww-trailing-slash-on-file",
+  "kind": "function",
+  "description": "ww-trailing-slash-on-file",
+  "function": {
+    "python": "parity_wrappers.forge_world_writable",
+    "rust_op": "forge.world_writable",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "f/"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "f",
+        "text": "x"
+      },
+      {
+        "chmod": "f",
+        "mode": 420
+      }
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

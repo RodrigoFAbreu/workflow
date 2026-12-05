@@ -1,0 +1,31 @@
+{
+  "id": "forge-checks-rerun-groups",
+  "kind": "function",
+  "description": "checks-rerun-groups",
+  "function": {
+    "python": "parity_wrappers.forge_checks",
+    "rust_op": "forge.checks",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "name": "a",
+        "conclusion": "FAILURE",
+        "startedAt": "2026-01-01T00:00:00Z",
+        "completedAt": "2026-01-01T00:01:00Z"
+      },
+      {
+        "name": "a",
+        "conclusion": "SUCCESS",
+        "startedAt": "2026-01-01T00:02:00Z"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

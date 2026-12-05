@@ -1,0 +1,22 @@
+{
+  "id": "forge-check-state-conclusion-skipped",
+  "kind": "function",
+  "description": "check-state-conclusion-skipped",
+  "function": {
+    "python": "parity_wrappers.forge_check_state",
+    "rust_op": "forge.check_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "conclusion": "SKIPPED",
+      "status": "COMPLETED"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

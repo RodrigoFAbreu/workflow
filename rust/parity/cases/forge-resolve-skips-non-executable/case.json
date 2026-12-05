@@ -1,0 +1,54 @@
+{
+  "id": "forge-resolve-skips-non-executable",
+  "kind": "function",
+  "description": "resolve-skips-non-executable",
+  "function": {
+    "python": "parity_wrappers.forge_resolve_gh",
+    "rust_op": "forge.resolve_gh",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "gitlink": "{HOME}/gitbin"
+      },
+      {
+        "write": "{HOME}/a/gh",
+        "text": ""
+      },
+      {
+        "chmod": "{HOME}/a/gh",
+        "mode": 420
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/a",
+        "{PARITY}/fixtures/forge",
+        "{HOME}/gitbin"
+      ]
+    },
+    "parity": "{PARITY}"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "expand_parity": true,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README": "x\n"
+        },
+        "message": "init\n"
+      }
+    ]
+  }
+}

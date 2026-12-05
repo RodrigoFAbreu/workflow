@@ -1,0 +1,30 @@
+{
+  "id": "forge-ww-file-002-only",
+  "kind": "function",
+  "description": "ww-file-002-only",
+  "function": {
+    "python": "parity_wrappers.forge_world_writable",
+    "rust_op": "forge.world_writable",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "f"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "f",
+        "text": "x"
+      },
+      {
+        "chmod": "f",
+        "mode": 2
+      }
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

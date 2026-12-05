@@ -1,0 +1,51 @@
+{
+  "id": "forge-resolve-in-repo",
+  "kind": "function",
+  "description": "resolve-in-repo",
+  "function": {
+    "python": "parity_wrappers.forge_resolve_gh",
+    "rust_op": "forge.resolve_gh",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "gitlink": "{HOME}/gitbin"
+      },
+      {
+        "write": "bin/gh",
+        "text": ""
+      },
+      {
+        "chmod": "bin/gh",
+        "mode": 493
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{CWD}/bin",
+        "{HOME}/gitbin"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README": "x\n"
+        },
+        "message": "init\n"
+      }
+    ]
+  }
+}

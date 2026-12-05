@@ -1,0 +1,25 @@
+{
+  "id": "forge-origin-git-missing",
+  "kind": "function",
+  "description": "origin-git-missing",
+  "function": {
+    "python": "parity_wrappers.forge_origin_repository",
+    "rust_op": "forge.origin_repository",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "env": {
+      "PATH": [
+        "{HOME}/none"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

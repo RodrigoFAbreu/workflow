@@ -1,0 +1,46 @@
+{
+  "id": "forge-worktrees-repo-root-symlink",
+  "kind": "function",
+  "description": "worktrees-repo-root-symlink",
+  "function": {
+    "python": "parity_wrappers.forge_worktree_roots",
+    "rust_op": "forge.worktree_roots",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "{HOME}/link"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "gitlink": "{HOME}/gitbin"
+      },
+      {
+        "symlink": "{HOME}/link",
+        "to": "{CWD}"
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/gitbin"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README": "x\n"
+        },
+        "message": "init\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "forge-derive-checks-failing",
+  "kind": "function",
+  "description": "derive-checks-failing",
+  "function": {
+    "python": "parity_wrappers.forge_derive",
+    "rust_op": "forge.derive",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "number": 7,
+      "url": "https://github.com/o/n/pull/7",
+      "state": "OPEN",
+      "headRefOid": "0123456789abcdef0123456789abcdef01234567",
+      "reviewDecision": "",
+      "reviews": [],
+      "statusCheckRollup": [
+        {
+          "name": "t",
+          "conclusion": "FAILURE"
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

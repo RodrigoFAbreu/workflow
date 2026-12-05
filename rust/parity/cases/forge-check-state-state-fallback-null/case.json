@@ -1,0 +1,22 @@
+{
+  "id": "forge-check-state-state-fallback-null",
+  "kind": "function",
+  "description": "check-state-state-fallback-null",
+  "function": {
+    "python": "parity_wrappers.forge_check_state",
+    "rust_op": "forge.check_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "conclusion": null,
+      "state": "ACTION_REQUIRED"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

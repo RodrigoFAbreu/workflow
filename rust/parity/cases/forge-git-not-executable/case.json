@@ -1,0 +1,38 @@
+{
+  "id": "forge-git-not-executable",
+  "kind": "function",
+  "description": "git-not-executable",
+  "function": {
+    "python": "parity_wrappers.forge_git",
+    "rust_op": "forge.git",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [
+      "status"
+    ]
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{HOME}/fakegit/git",
+        "text": "#!/bin/sh\n"
+      },
+      {
+        "chmod": "{HOME}/fakegit/git",
+        "mode": 420
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/fakegit"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

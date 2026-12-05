@@ -1,0 +1,19 @@
+{
+  "id": "forge-check-time-after-last",
+  "kind": "function",
+  "description": "check-time-after-last",
+  "function": {
+    "python": "parity_wrappers.forge_check_time",
+    "rust_op": "forge.check_time",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "9999-12-31T23:59:59.999999-00:00:00.000001"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

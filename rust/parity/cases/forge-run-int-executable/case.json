@@ -1,0 +1,32 @@
+{
+  "id": "forge-run-int-executable",
+  "kind": "function",
+  "description": "run-int-executable",
+  "function": {
+    "python": "parity_wrappers.forge_default_run",
+    "rust_op": "forge.default_run",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      7,
+      "x"
+    ],
+    30
+  ],
+  "kwargs": {
+    "setup": [],
+    "env": {
+      "PATH": [
+        "{PARITY}/fixtures/forge"
+      ]
+    },
+    "parity": "{PARITY}"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "expand_parity": true
+}

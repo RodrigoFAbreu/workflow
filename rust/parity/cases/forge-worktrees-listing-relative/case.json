@@ -1,0 +1,35 @@
+{
+  "id": "forge-worktrees-listing-relative",
+  "kind": "function",
+  "description": "worktrees-listing-relative",
+  "function": {
+    "python": "parity_wrappers.forge_worktree_roots",
+    "rust_op": "forge.worktree_roots",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{HOME}/fakegit/git",
+        "text": "#!/bin/sh\ncase \"$1\" in\nworktree)\nprintf '\\167\\157\\162\\153\\164\\162\\145\\145\\040\\162\\145\\154\\057\\144\\151\\162\\012\\167\\157\\162\\153\\164\\162\\145\\145\\040\\012\\167\\157\\162\\153\\164\\162\\145\\145\\012'\n:\nexit 0;;\nesac\n:\n:\nexit 0\n"
+      },
+      {
+        "chmod": "{HOME}/fakegit/git",
+        "mode": 493
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/fakegit"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

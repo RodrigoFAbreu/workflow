@@ -72,7 +72,7 @@ fn bytes_of(v: &Value) -> Result<Vec<u8>, BadArgs> {
 }
 
 /// `_gp2_setup(steps)`.
-fn run_steps(steps: Option<&Value>) -> Result<(), BadArgs> {
+pub(crate) fn run_steps(steps: Option<&Value>) -> Result<(), BadArgs> {
     let steps = match steps {
         None | Some(Value::Null) => return Ok(()),
         Some(Value::Array(s)) => s,

@@ -1,0 +1,45 @@
+{
+  "id": "forge-run-bare-name-eacces-then-found",
+  "kind": "function",
+  "description": "run-bare-name-eacces-then-found",
+  "function": {
+    "python": "parity_wrappers.forge_default_run",
+    "rust_op": "forge.default_run",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "gh"
+    ],
+    30
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{HOME}/x/gh",
+        "text": "#!/bin/sh\n"
+      },
+      {
+        "chmod": "{HOME}/x/gh",
+        "mode": 420
+      },
+      {
+        "write": ".fake-gh",
+        "text": "printf '%s\\n' \"$@\" > .gh-argv\nprintf '\\163\\145\\143\\157\\156\\144\\012'\nexit 0\n"
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/x",
+        "{PARITY}/fixtures/forge"
+      ]
+    },
+    "parity": "{PARITY}"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "expand_parity": true
+}

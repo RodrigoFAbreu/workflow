@@ -1,0 +1,20 @@
+{
+  "id": "forge-under-root",
+  "kind": "function",
+  "description": "under-root",
+  "function": {
+    "python": "parity_wrappers.forge_under",
+    "rust_op": "forge.under",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "/a",
+    "/"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

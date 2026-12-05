@@ -1,0 +1,21 @@
+{
+  "id": "forge-check-state-conclusion-expected",
+  "kind": "function",
+  "description": "check-state-conclusion-expected",
+  "function": {
+    "python": "parity_wrappers.forge_check_state",
+    "rust_op": "forge.check_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "state": "expected"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

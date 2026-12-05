@@ -1,0 +1,22 @@
+{
+  "id": "forge-check-state-status-padded",
+  "kind": "function",
+  "description": "check-state-status-padded",
+  "function": {
+    "python": "parity_wrappers.forge_check_state",
+    "rust_op": "forge.check_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "conclusion": "SUCCESS",
+      "status": " COMPLETED"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

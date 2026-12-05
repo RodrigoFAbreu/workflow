@@ -1,0 +1,22 @@
+{
+  "id": "forge-check-identity-true-name",
+  "kind": "function",
+  "description": "check-identity-true-name",
+  "function": {
+    "python": "parity_wrappers.forge_check_identity",
+    "rust_op": "forge.check_identity",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "name": true,
+      "workflowName": false
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

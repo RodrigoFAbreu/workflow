@@ -1,0 +1,21 @@
+{
+  "id": "forge-check-state-conclusion-failure",
+  "kind": "function",
+  "description": "check-state-conclusion-failure",
+  "function": {
+    "python": "parity_wrappers.forge_check_state",
+    "rust_op": "forge.check_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "conclusion": "Failure"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

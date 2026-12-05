@@ -1,0 +1,32 @@
+{
+  "id": "forge-derive-changes-requested-no-body",
+  "kind": "function",
+  "description": "derive-changes-requested-no-body",
+  "function": {
+    "python": "parity_wrappers.forge_derive",
+    "rust_op": "forge.derive",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "number": 7,
+      "url": "https://github.com/o/n/pull/7",
+      "state": "OPEN",
+      "headRefOid": "0123456789abcdef0123456789abcdef01234567",
+      "reviewDecision": "CHANGES_REQUESTED",
+      "reviews": [
+        {
+          "state": "CHANGES_REQUESTED",
+          "id": 3
+        }
+      ],
+      "statusCheckRollup": []
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

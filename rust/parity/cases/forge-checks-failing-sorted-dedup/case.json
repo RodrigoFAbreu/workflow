@@ -1,0 +1,42 @@
+{
+  "id": "forge-checks-failing-sorted-dedup",
+  "kind": "function",
+  "description": "checks-failing-sorted-dedup",
+  "function": {
+    "python": "parity_wrappers.forge_checks",
+    "rust_op": "forge.checks",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "name": "z",
+        "conclusion": "FAILURE"
+      },
+      {
+        "name": "a",
+        "workflowName": "W1",
+        "conclusion": "FAILURE"
+      },
+      {
+        "name": "a",
+        "workflowName": "W2",
+        "conclusion": "ERROR"
+      },
+      {
+        "context": "m",
+        "state": "FAILURE"
+      },
+      {
+        "name": "ok",
+        "conclusion": "SUCCESS"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,19 @@
+{
+  "id": "forge-check-time-z-only",
+  "kind": "function",
+  "description": "check-time-z-only",
+  "function": {
+    "python": "parity_wrappers.forge_check_time",
+    "rust_op": "forge.check_time",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

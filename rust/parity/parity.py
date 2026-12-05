@@ -87,6 +87,9 @@ class Case:
         self.chmod = parse_chmod(self.id, s.get("chmod", {}))
         self.repo = parse_repo(self.id, s.get("repo"))
         check_placeholders(self.id, s, self.repo)
+        self.expand_parity = s.get("expand_parity", False)
+        if self.expand_parity not in (True, False) or (self.expand_parity and self.kind != "function"):
+            raise HarnessError("%s: expand_parity must be true or false, and true only in a function case" % self.id)
         if self.expected_rust.exists() and not self.divergence:
             raise HarnessError("%s: expected-rust/ exists but the case does not name a divergence id "
                                "(reproduce cases and plain cases have no expected-rust/)" % self.id)
@@ -113,6 +116,8 @@ class Case:
         fn = s.get("function", {})
         body = {"args": substitute_shas(s.get("args", []), shas),
                 "kwargs": substitute_shas(s.get("kwargs", {}), shas)}
+        if self.expand_parity:
+            body = expand_parity(body)
         if side == "python":
             argv = [expand("{PYTHON}"), str(HERE / "adapters" / "py_call.py"),
                     "--path", str(REPO / "scripts"), "--path", str(HERE / "adapters"), fn["python"]]
@@ -237,6 +242,18 @@ def substitute_shas(obj, shas):
         return [substitute_shas(x, shas) for x in obj]
     if isinstance(obj, dict):
         return {k: substitute_shas(v, shas) for k, v in obj.items()}
+    return obj
+
+
+def expand_parity(obj):
+    """Replace `{PARITY}` (this directory, absolute) inside every string of obj: the args and
+    kwargs of a function case that sets `expand_parity`. Other cases keep the text as it is."""
+    if isinstance(obj, str):
+        return obj.replace("{PARITY}", str(HERE))
+    if isinstance(obj, list):
+        return [expand_parity(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: expand_parity(v) for k, v in obj.items()}
     return obj
 
 

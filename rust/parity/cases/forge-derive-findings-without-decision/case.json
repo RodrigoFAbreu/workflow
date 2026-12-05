@@ -1,0 +1,36 @@
+{
+  "id": "forge-derive-findings-without-decision",
+  "kind": "function",
+  "description": "derive-findings-without-decision",
+  "function": {
+    "python": "parity_wrappers.forge_derive",
+    "rust_op": "forge.derive",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "number": 7,
+      "url": "https://github.com/o/n/pull/7",
+      "state": "OPEN",
+      "headRefOid": "0123456789abcdef0123456789abcdef01234567",
+      "reviewDecision": "",
+      "reviews": [
+        {
+          "id": "R2",
+          "state": "CHANGES_REQUESTED",
+          "body": "fix it",
+          "commit": {
+            "oid": "0123456789abcdef0123456789abcdef01234567"
+          }
+        }
+      ],
+      "statusCheckRollup": []
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

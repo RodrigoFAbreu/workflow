@@ -1,0 +1,29 @@
+{
+  "id": "forge-checks-int-name-merge",
+  "kind": "function",
+  "description": "checks-int-name-merge",
+  "function": {
+    "python": "parity_wrappers.forge_checks",
+    "rust_op": "forge.checks",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "name": 1,
+        "conclusion": "FAILURE"
+      },
+      {
+        "name": "1",
+        "conclusion": "SUCCESS",
+        "startedAt": "2026-01-01T00:00:00Z"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

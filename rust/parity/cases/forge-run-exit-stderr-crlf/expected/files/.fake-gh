@@ -1,0 +1,3 @@
+printf '%s\n' "$@" > .gh-argv
+printf '\141\015\012\142\015' >&2
+exit 3

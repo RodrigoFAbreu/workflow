@@ -1,0 +1,29 @@
+{
+  "id": "forge-ww-dir-777",
+  "kind": "function",
+  "description": "ww-dir-777",
+  "function": {
+    "python": "parity_wrappers.forge_world_writable",
+    "rust_op": "forge.world_writable",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "d"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "mkdir": "d"
+      },
+      {
+        "chmod": "d",
+        "mode": 511
+      }
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

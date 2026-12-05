@@ -99,6 +99,7 @@ cases/<id>/
 | `repo` | optional git fixture built in the cwd before every run, see Repo fixtures |
 | `chmod` | optional `{relative path: "0o000"}` map, see Permission cases |
 | `timeout` | seconds, default 120 |
+| `expand_parity` | function cases only, default false: `{PARITY}` inside the strings of `args` and `kwargs` becomes this directory's absolute path (see Forge cases); without it the text stays literal |
 
 Placeholders in argv: `{PYTHON}` (the running interpreter), `{WF}` (this
 repository, the Python Workflow tree), `{PARITY}` (this directory),
@@ -242,6 +243,28 @@ difference there FAILs.
   category: for a Python traceback the last line, otherwise the first line, up
   to the first `:`, with any module prefix dropped (`ValueError`, `KeyError`);
   the rest is ignored.
+
+## Forge cases (`forge-*`)
+
+The forge slice (`workflow_forge.py`, `docs/FORGE.md` in `workflow-core`) runs `git` and `gh`.
+No case may reach GitHub or the network, and none does:
+
+- The `forge_*` wrappers (Python) and the `forge.*` ops (Rust) set `PATH` themselves from the
+  case's `env.PATH` list before the call, and refuse a call that runs git or gh without one. The
+  entries are case-controlled directories only: `{PARITY}/fixtures/forge` (the committed fake
+  `gh`), `{HOME}/...` (a `gitlink` step puts a `git` symlink there; fake `git` scripts live
+  there too), `{CWD}/...` or relative ones. `test_forge_guard.py` checks every case for this.
+- `fixtures/forge/gh` is a `#!/bin/sh` fake that runs the `.fake-gh` behaviour file the case
+  wrote into its working directory (fixed bytes via octal `printf`, an exit status) and
+  refuses with exit 97 when there is none. The harness environment carries no `GH_*` or
+  `GITHUB_*` variable.
+- A `gh` that passes `resolve_gh` legitimately must lie outside every temporary directory,
+  and every side runs under the harness's temporary root, so the only such place is this
+  checkout: those cases set `expand_parity` and name `{PARITY}/fixtures/forge`. The checkout
+  itself must therefore not be under `/tmp`, `/var/tmp`, `/dev/shm` or `$TMPDIR`.
+- Results are answered as `{"result": ...}` or `{"raised": "Class: message"}`, with the real
+  paths of `{PARITY}`, `HOME` and the working directory written `<PARITY>`, `<HOME>` and
+  `<CWD>`, so no machine path is recorded.
 
 ## Function cases
 

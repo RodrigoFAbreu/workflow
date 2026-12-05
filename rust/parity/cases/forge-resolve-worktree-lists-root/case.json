@@ -1,0 +1,38 @@
+{
+  "id": "forge-resolve-worktree-lists-root",
+  "kind": "function",
+  "description": "resolve-worktree-lists-root",
+  "function": {
+    "python": "parity_wrappers.forge_resolve_gh",
+    "rust_op": "forge.resolve_gh",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{HOME}/fakegit/git",
+        "text": "#!/bin/sh\ncase \"$1\" in\nworktree)\nprintf '\\167\\157\\162\\153\\164\\162\\145\\145\\040\\057\\012'\n:\nexit 0;;\nesac\n:\n:\nexit 0\n"
+      },
+      {
+        "chmod": "{HOME}/fakegit/git",
+        "mode": 493
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{PARITY}/fixtures/forge",
+        "{HOME}/fakegit"
+      ]
+    },
+    "parity": "{PARITY}"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "expand_parity": true
+}

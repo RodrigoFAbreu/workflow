@@ -1,0 +1,23 @@
+{
+  "id": "forge-temp-roots-tmpdir-parity",
+  "kind": "function",
+  "description": "temp-roots-tmpdir-parity",
+  "function": {
+    "python": "parity_wrappers.forge_temp_roots",
+    "rust_op": "forge.temp_roots",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "env": {
+      "TMPDIR": "{PARITY}/fixtures"
+    },
+    "parity": "{PARITY}"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "expand_parity": true
+}

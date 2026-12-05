@@ -1,0 +1,21 @@
+{
+  "id": "forge-check-state-big-int-conclusion",
+  "kind": "function",
+  "description": "check-state-big-int-conclusion",
+  "function": {
+    "python": "parity_wrappers.forge_check_state",
+    "rust_op": "forge.check_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "conclusion": 123456789012345678901234567890
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

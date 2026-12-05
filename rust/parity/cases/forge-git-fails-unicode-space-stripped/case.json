@@ -1,0 +1,39 @@
+{
+  "id": "forge-git-fails-unicode-space-stripped",
+  "kind": "function",
+  "description": "git-fails-unicode-space-stripped",
+  "function": {
+    "python": "parity_wrappers.forge_git",
+    "rust_op": "forge.git",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [
+      "status",
+      "--short"
+    ]
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{HOME}/fakegit/git",
+        "text": "#!/bin/sh\ncase \"$1\" in\nesac\n:\nprintf '\\343\\200\\200\\034\\142\\157\\157\\155\\342\\200\\250\\302\\205' >&2\nexit 1\n"
+      },
+      {
+        "chmod": "{HOME}/fakegit/git",
+        "mode": 493
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/fakegit"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

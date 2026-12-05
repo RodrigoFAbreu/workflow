@@ -1,0 +1,20 @@
+{
+  "id": "forge-under-sibling-prefix",
+  "kind": "function",
+  "description": "under-sibling-prefix",
+  "function": {
+    "python": "parity_wrappers.forge_under",
+    "rust_op": "forge.under",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "/a/bc",
+    "/a/b"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

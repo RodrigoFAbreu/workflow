@@ -1,5 +1,8 @@
 //! Shared code of the Rust port of the Workflow tooling.
 
+#![deny(unsafe_code)]
+#![deny(clippy::undocumented_unsafe_blocks)]
+
 pub mod claims_io;
 pub mod clock;
 pub(crate) mod entropy;
@@ -13,6 +16,9 @@ pub mod fingerprint_manifest;
 pub mod fingerprint_ops;
 pub mod fingerprint_staging;
 pub mod fingerprint_worktree;
+pub mod forge;
+pub mod forge_ops;
+pub mod forge_time;
 pub mod gate_policy;
 pub mod gate_policy_evidence;
 pub mod gate_policy_history;
@@ -51,6 +57,8 @@ pub mod pytables;
 pub mod state_io;
 pub mod state_io_ops;
 pub mod state_reader;
+#[allow(unsafe_code)]
+pub mod sys_access;
 pub mod temp;
 #[cfg(test)]
 pub(crate) mod testdir;

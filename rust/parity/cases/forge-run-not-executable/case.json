@@ -1,0 +1,40 @@
+{
+  "id": "forge-run-not-executable",
+  "kind": "function",
+  "description": "run-not-executable",
+  "function": {
+    "python": "parity_wrappers.forge_default_run",
+    "rust_op": "forge.default_run",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "{HOME}/x/gh"
+    ],
+    30
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{HOME}/x/gh",
+        "text": "#!/bin/sh\n"
+      },
+      {
+        "chmod": "{HOME}/x/gh",
+        "mode": 420
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{PARITY}/fixtures/forge"
+      ]
+    },
+    "parity": "{PARITY}"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "expand_parity": true
+}

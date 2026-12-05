@@ -1,0 +1,30 @@
+{
+  "id": "forge-temp-roots-tmpdir-symlink",
+  "kind": "function",
+  "description": "temp-roots-tmpdir-symlink",
+  "function": {
+    "python": "parity_wrappers.forge_temp_roots",
+    "rust_op": "forge.temp_roots",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "setup": [
+      {
+        "mkdir": "{HOME}/real"
+      },
+      {
+        "symlink": "{HOME}/link",
+        "to": "{HOME}/real"
+      }
+    ],
+    "env": {
+      "TMPDIR": "{HOME}/link"
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,20 @@
+{
+  "id": "forge-gh-argv-default-path",
+  "kind": "function",
+  "description": "gh-argv-default-path",
+  "function": {
+    "python": "parity_wrappers.forge_gh_argv",
+    "rust_op": "forge.gh_argv",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "o/n",
+    "0123456789abcdef0123456789abcdef01234567"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,4 @@
+printf '%s\n' "$@" > .gh-argv
+printf '\342\202'
+printf '\145\162\162' >&2
+exit 1
