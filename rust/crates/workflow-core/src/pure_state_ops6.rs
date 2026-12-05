@@ -14,7 +14,7 @@
 
 use std::path::Path;
 
-use serde_json::{Map, Value};
+use serde_json::Value;
 
 use crate::errors::WorkflowError;
 use crate::fingerprint_ops::Frame;
@@ -28,101 +28,100 @@ fn string_list(list: Vec<String>) -> Value {
     strings_json(list)
 }
 
-/// The canned answers of `workflow_gate_policy` for one case.
+/// The canned answers of `workflow_gate_policy` for one case. It mirrors `_ps6_answer` of the
+/// Python wrapper, including what it does with a malformed case, so a bad case is the same
+/// exception on both sides (and never a panic).
 pub(crate) struct CannedSeam {
-    map: Map<String, Value>,
+    /// `seam or {}` when it is a dict, else the value that has no `.get`.
+    seam: Value,
+}
+
+fn malformed(key: &str) -> WorkflowError {
+    WorkflowError::builtin("ValueError", format!("seam {key}: malformed spec"))
 }
 
 impl CannedSeam {
     pub(crate) fn of(seam: Option<&Value>) -> Result<Self, BadArgs> {
-        let map = match seam {
-            None | Some(Value::Null) => Map::new(),
-            Some(Value::Object(o)) => o.clone(),
-            Some(_) => return Err("argument seam must be an object or null".to_string()),
+        Ok(CannedSeam {
+            seam: seam.cloned().unwrap_or(Value::Null),
+        })
+    }
+
+    /// `_ps6_answer(seam, key, what, args)`.
+    fn answer_args(&self, key: &str, args: &[&Value]) -> Result<Value, WorkflowError> {
+        let spec = match &self.seam {
+            Value::Object(o) => o.get(key),
+            other if !crate::pyfmt::py_truthy(other) => None,
+            other => {
+                return Err(WorkflowError::builtin(
+                    "AttributeError",
+                    format!(
+                        "'{}' object has no attribute 'get'",
+                        crate::pyfmt::py_type_name(other)
+                    ),
+                ))
+            }
         };
-        for (name, spec) in &map {
-            let ok = matches!(spec, Value::Object(o)
-            if o.keys().all(|k| matches!(k.as_str(), "ret" | "raise" | "expect" | "ret_by_arg"))
-                && (o.contains_key("ret") || o.contains_key("ret_by_arg")
-                    || o.get("raise").is_some_and(|r| {
-                        matches!(r.as_array().map(Vec::as_slice),
-                            Some([Value::String(_), Value::String(_)]))
-                    })));
-            if !ok {
-                return Err(format!(
-                    "seam {name}: needs {{ret}}, {{ret_by_arg}} or {{raise: [class, text]}}, with an optional expect"
+        let spec = match spec {
+            None | Some(Value::Null) => {
+                return Err(WorkflowError::builtin(
+                    "NotImplementedError",
+                    format!("{key} is not canned by this case"),
+                ))
+            }
+            Some(Value::Object(o)) => o,
+            Some(_) => return Err(malformed(key)),
+        };
+        let raise = match spec.get("raise") {
+            None => None,
+            Some(Value::Array(r)) => match r.as_slice() {
+                [Value::String(class), Value::String(text)] => {
+                    Some((class.as_str(), text.as_str()))
+                }
+                _ => return Err(malformed(key)),
+            },
+            Some(_) => return Err(malformed(key)),
+        };
+        if spec.get("ret_by_arg").is_some_and(|r| !r.is_object()) {
+            return Err(malformed(key));
+        }
+        if let Some(expect) = spec.get("expect") {
+            let same = matches!(expect, Value::Array(e)
+                if e.len() == args.len() && e.iter().zip(args).all(|(x, a)| crate::pyfmt::py_eq(x, a)));
+            if !same {
+                return Err(WorkflowError::builtin(
+                    "NotImplementedError",
+                    format!("{key}: unexpected arguments"),
                 ));
             }
         }
-        Ok(CannedSeam { map })
-    }
-
-    fn answer_of(&self, key: &str, what: &str) -> Result<Value, WorkflowError> {
-        let Some(Value::Object(spec)) = self.map.get(key) else {
-            return Err(WorkflowError::builtin(
-                "NotImplementedError",
-                format!("{what} is not canned by this case"),
-            ));
-        };
-        if let Some(Value::Array(raise)) = spec.get("raise") {
-            let (Some(class), Some(text)) = (raise[0].as_str(), raise[1].as_str()) else {
-                unreachable!("validated in of()")
-            };
+        if let Some(Value::Object(by_arg)) = spec.get("ret_by_arg") {
+            let text = crate::json::compact_sorted_bytes(&Value::Array(
+                args.iter().map(|a| (*a).clone()).collect(),
+            ))
+            .ok()
+            .and_then(|b| String::from_utf8(b).ok());
+            return text.and_then(|t| by_arg.get(&t).cloned()).ok_or_else(|| {
+                WorkflowError::builtin(
+                    "NotImplementedError",
+                    format!("{key}: no answer for the arguments"),
+                )
+            });
+        }
+        if let Some((class, text)) = raise {
             return Err(if class == "EvidenceRefusedError" {
-                let (code, rest) = text.split_once(": ").unwrap_or((text, ""));
-                WorkflowError::evidence_refused(code, rest)
+                let code = text.split_once(": ").map_or(text, |(c, _)| c);
+                WorkflowError::evidence_refused_text(code, text)
             } else if crate::errors::is_workflow_class(class) {
                 WorkflowError::new(class, text)
             } else {
                 WorkflowError::builtin(
-                    "NotImplementedError",
-                    format!("{what}: {class} is not a workflow exception class"),
+                    "ValueError",
+                    format!("seam {key}: {class} is not a workflow exception class"),
                 )
             });
         }
-        Ok(spec["ret"].clone())
-    }
-
-    /// `answer` for a call whose arguments the case pins: `expect` lists the arguments (without
-    /// `repo_root`) and `ret_by_arg` maps the compact sorted JSON of the arguments to the answer.
-    fn answer_args(&self, name: &str, args: &[&Value]) -> Result<Value, WorkflowError> {
-        self.answer_args_of(name, name, args)
-    }
-
-    fn answer_args_of(
-        &self,
-        key: &str,
-        name: &str,
-        args: &[&Value],
-    ) -> Result<Value, WorkflowError> {
-        if let Some(Value::Object(spec)) = self.map.get(key) {
-            if let Some(Value::Array(expect)) = spec.get("expect") {
-                let same =
-                    expect.len() == args.len() && expect.iter().zip(args).all(|(e, a)| e == *a);
-                if !same {
-                    return Err(WorkflowError::builtin(
-                        "NotImplementedError",
-                        format!("{name}: unexpected arguments"),
-                    ));
-                }
-            }
-            if let Some(Value::Object(by_arg)) = spec.get("ret_by_arg") {
-                let key = String::from_utf8(
-                    crate::json::compact_sorted_bytes(&Value::Array(
-                        args.iter().map(|a| (*a).clone()).collect(),
-                    ))
-                    .expect("a frame value holds no float"),
-                )
-                .expect("UTF-8");
-                return by_arg.get(&key).cloned().ok_or_else(|| {
-                    WorkflowError::builtin(
-                        "NotImplementedError",
-                        format!("{name}: no answer for the arguments"),
-                    )
-                });
-            }
-        }
-        self.answer_of(key, name)
+        Ok(spec.get("ret").cloned().unwrap_or(Value::Null))
     }
 }
 

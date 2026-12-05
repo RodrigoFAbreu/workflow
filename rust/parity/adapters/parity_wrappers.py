@@ -2497,11 +2497,12 @@ def ps4_assert_ingest_reviewer_model_admissible(repo_root, state, work_item_id, 
 _GP_SEAM_NAMES = ("assert_gate_policy_fields_unchanged_or_tightened", "effective_policy", "reopen_candidate", "position_of")
 
 
-def _ps6_exception(spec):
+def _ps6_exception(key, name, text):
     """The exception of a canned `{"raise": [class, text]}`: `str(exc)` is `text` (an
     `EvidenceRefusedError` takes its `code` from the text before the first ': ')."""
-    name, text = spec["raise"]
-    cls = getattr(workflow_state, name, None) or getattr(workflow_state.gate_policy, name)
+    cls = getattr(workflow_state, name, None) or getattr(workflow_state.gate_policy, name, None)
+    if not (isinstance(cls, type) and issubclass(cls, BaseException)):
+        return ValueError("seam %s: %s is not a workflow exception class" % (key, name))
     exc = cls.__new__(cls)
     Exception.__init__(exc, text)
     if name == "EvidenceRefusedError":
@@ -2509,24 +2510,34 @@ def _ps6_exception(spec):
     return exc
 
 
-def _ps6_answer(seam, key, what=None, args=None):
-    """The canned answer of `key`. `expect` pins the positional arguments (without `repo_root`),
-    `ret_by_arg` maps the compact sorted JSON of the arguments to the answer."""
+def _ps6_answer(seam, key, args):
+    """The canned answer of `key`. A spec is `{"ret": v}` (a missing `ret` is `None`),
+    `{"raise": [class, text]}` or `{"ret_by_arg": {...}}`, with an optional `expect` pinning the
+    positional arguments (without `repo_root`; a non-list `expect` never matches) and `ret_by_arg`
+    mapping the compact sorted JSON of the arguments to the answer. A malformed spec is
+    `ValueError: seam <key>: malformed spec`."""
     spec = (seam or {}).get(key)
-    what = what or key
     if spec is None:
-        raise NotImplementedError("%s is not canned by this case" % what)
-    if args is not None:
-        if "expect" in spec and json.loads(json.dumps(args)) != spec["expect"]:
-            raise NotImplementedError("%s: unexpected arguments" % what)
-        if "ret_by_arg" in spec:
-            text = json.dumps(args, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
-            if text not in spec["ret_by_arg"]:
-                raise NotImplementedError("%s: no answer for the arguments" % what)
-            return copy.deepcopy(spec["ret_by_arg"][text])
+        raise NotImplementedError("%s is not canned by this case" % key)
+    if not isinstance(spec, dict):
+        raise ValueError("seam %s: malformed spec" % key)
+    if "raise" in spec and not (isinstance(spec["raise"], list) and len(spec["raise"]) == 2
+                                and all(isinstance(x, str) for x in spec["raise"])):
+        raise ValueError("seam %s: malformed spec" % key)
+    if "ret_by_arg" in spec and not isinstance(spec["ret_by_arg"], dict):
+        raise ValueError("seam %s: malformed spec" % key)
+    if "expect" in spec:
+        expect = spec["expect"]
+        if not isinstance(expect, list) or json.loads(json.dumps(args)) != expect:
+            raise NotImplementedError("%s: unexpected arguments" % key)
+    if "ret_by_arg" in spec:
+        text = json.dumps(args, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+        if text not in spec["ret_by_arg"]:
+            raise NotImplementedError("%s: no answer for the arguments" % key)
+        return copy.deepcopy(spec["ret_by_arg"][text])
     if "raise" in spec:
-        raise _ps6_exception(spec)
-    return copy.deepcopy(spec["ret"])
+        raise _ps6_exception(key, *spec["raise"])
+    return copy.deepcopy(spec.get("ret"))
 
 
 @contextlib.contextmanager
@@ -2539,7 +2550,7 @@ def _ps6_seam(seam):
 
     def rooted(name):
         return lambda repo_root, *a, **kw: _ps6_answer(
-            seam, name, args=list(a) + ([kw["identity_at_head"]] if "identity_at_head" in kw else []))
+            seam, name, list(a) + ([kw["identity_at_head"]] if "identity_at_head" in kw else []))
 
     for n in _GP_SEAM_NAMES:
         setattr(gp, n, rooted(n))

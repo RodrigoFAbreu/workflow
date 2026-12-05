@@ -322,6 +322,16 @@ impl WorkflowError {
         )
     }
 
+    /// An `EvidenceRefusedError` whose `str()` is exactly `text` and whose `code` is `code`
+    /// (the parity shim's canned refusal, built without `__init__`).
+    pub fn evidence_refused_text(code: impl Into<String>, text: impl Into<String>) -> Self {
+        Self::build(
+            "EvidenceRefusedError",
+            text.into(),
+            vec![("code", Attr::Str(code.into()))],
+        )
+    }
+
     fn coded(class: &str, code: String, detail: String) -> Self {
         Self::build(class, detail, vec![("code", Attr::Str(code))])
     }
