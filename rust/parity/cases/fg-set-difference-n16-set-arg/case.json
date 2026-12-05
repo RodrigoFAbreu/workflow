@@ -1,0 +1,40 @@
+{
+  "id": "fg-set-difference-n16-set-arg",
+  "kind": "function",
+  "description": "list(frozenset(src) - frozenset(excluded)) when the source holds a str that is removed: the strategy and table size are CPython's, only collisions with the str's slot would depend on the seed (checked under PYTHONHASHSEED 0..7)",
+  "function": {
+    "python": "parity_wrappers.fg_set_difference",
+    "rust_op": "git.set_difference",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "a",
+      null,
+      2,
+      true,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    [
+      "a",
+      "zz"
+    ]
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

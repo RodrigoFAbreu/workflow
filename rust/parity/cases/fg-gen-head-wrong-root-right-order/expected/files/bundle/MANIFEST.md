@@ -1,0 +1,2 @@
+generation_head: dddddddddddddddddddddddddddddddddddddddd
+worktree_root: /x

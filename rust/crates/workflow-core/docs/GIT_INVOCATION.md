@@ -76,6 +76,8 @@ are out of scope for the git seam.
 | missing `git` | `FileNotFoundError` | `[Errno 2] No such file or directory: 'git'` |
 | missing cwd, cwd not a directory, cwd without search permission | `FileNotFoundError` / `NotADirectoryError` / `PermissionError` | `[Errno N] <strerror>: PosixPath('<cwd>')` when Python passed a `Path`, `'<cwd>'` when it passed a `str` (`_git_probe`); a chdir failure blames the cwd, an exec failure blames `'git'` |
 | undecodable text-mode output | `UnicodeDecodeError` | `'utf-8' codec can't decode byte 0xff in position 2: invalid start byte` (and the `bytes ... position A-B` / `unexpected end of data` forms) |
+| a NUL in an argument, in the working directory or in an environment name or value (any `subprocess.run`, before the fork; `GitError::Value`, checked in `execute`, so before the runner runs) | `ValueError` | `embedded null byte` |
+| an environment name containing `=` (checked before the NUL tests; the seam's own `env_set` names never have one) | `ValueError` | `illegal environment variable name` |
 | `_pinned_git_diff` failure | `RuntimeError` | `git diff failed (<rc>): <stderr>` |
 | `timeout=` elapsed | `subprocess.TimeoutExpired` | `Command '<repr(list)>' timed out after N seconds` (`N` is `str(timeout)`: `30`, `0.5`, `30.0`) |
 

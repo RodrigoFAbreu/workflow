@@ -1,0 +1,22 @@
+{
+  "id": "fg-changed-not-a-repo",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg_changed_tracked_paths_between",
+    "rust_op": "git.changed_tracked_paths_between",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "v0",
+    "main"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {}
+}

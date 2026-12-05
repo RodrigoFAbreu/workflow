@@ -1,0 +1,45 @@
+{
+  "id": "fg-icls-large",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg_load_implementation_stage_classification",
+    "rust_op": "git.load_implementation_stage_classification",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "docs/ai-workflow/registry/wi-artifacts.json"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n",
+          "src/app.txt": "app\n"
+        },
+        "message": "c0\n",
+        "tag": "v0"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "docs/plan.md": "# Plan (Revision 3)\n\nbody\n",
+          "docs/registry.json": "{\n  \"work_item_id\": \"wi\",\n  \"plan_revision\": 3\n}\n",
+          "docs/mapping.json": "{\n  \"work_item_id\": \"wi\"\n}\n",
+          "docs/ai-workflow/registry/wi-artifacts.json": "{\n  \"work_item_id\": \"wi\",\n  \"schema_version\": 2,\n  \"plan_stage\": {\n    \"protected_paths\": [\n      \"docs/plan.md\",\n      \"docs/registry.json\",\n      \"docs/mapping.json\"\n    ],\n    \"excluded_paths\": {\n      \"docs/ai-workflow/WORKFLOW_STATE.json\": \"state\",\n      \"docs/other.md\": \"other\"\n    },\n    \"excluded_prefixes\": {\n      \"docs/ai-workflow/registry/\": \"declarations\",\n      \"app/\": \"product\"\n    }\n  },\n  \"implementation_stage\": {\n    \"protected_paths\": {\n      \"p0\": \"x\",\n      \"p1\": \"x\",\n      \"p2\": \"x\",\n      \"p3\": \"x\",\n      \"p4\": \"x\",\n      \"p5\": \"x\",\n      \"p6\": \"x\",\n      \"p7\": \"x\",\n      \"p8\": \"x\",\n      \"p9\": \"x\",\n      \"p10\": \"x\",\n      \"p11\": \"x\",\n      \"p12\": \"x\",\n      \"p13\": \"x\",\n      \"p14\": \"x\",\n      \"p15\": \"x\",\n      \"p16\": \"x\",\n      \"p17\": \"x\",\n      \"p18\": \"x\",\n      \"p19\": \"x\",\n      \"p20\": \"x\",\n      \"p21\": \"x\",\n      \"p22\": \"x\",\n      \"p23\": \"x\",\n      \"p24\": \"x\",\n      \"p25\": \"x\",\n      \"p26\": \"x\",\n      \"p27\": \"x\",\n      \"p28\": \"x\",\n      \"p29\": \"x\",\n      \"p30\": \"x\",\n      \"p31\": \"x\",\n      \"p32\": \"x\",\n      \"p33\": \"x\",\n      \"p34\": \"x\",\n      \"p35\": \"x\",\n      \"p36\": \"x\",\n      \"p37\": \"x\",\n      \"p38\": \"x\",\n      \"p39\": \"x\",\n      \"p40\": \"x\",\n      \"p41\": \"x\",\n      \"p42\": \"x\",\n      \"p43\": \"x\",\n      \"p44\": \"x\",\n      \"p45\": \"x\",\n      \"p46\": \"x\",\n      \"p47\": \"x\",\n      \"p48\": \"x\",\n      \"p49\": \"x\",\n      \"p50\": \"x\",\n      \"p51\": \"x\",\n      \"p52\": \"x\",\n      \"p53\": \"x\",\n      \"p54\": \"x\",\n      \"p55\": \"x\",\n      \"p56\": \"x\",\n      \"p57\": \"x\",\n      \"p58\": \"x\",\n      \"p59\": \"x\",\n      \"p60\": \"x\",\n      \"p61\": \"x\",\n      \"p62\": \"x\",\n      \"p63\": \"x\",\n      \"p64\": \"x\",\n      \"p65\": \"x\",\n      \"p66\": \"x\",\n      \"p67\": \"x\",\n      \"p68\": \"x\",\n      \"p69\": \"x\"\n    },\n    \"protected_prefixes\": {\n      \"src/\": \"code\"\n    },\n    \"excluded_paths\": {\n      \"docs/x.md\": \"doc\"\n    },\n    \"excluded_prefixes\": {\n      \"docs/\": \"docs\"\n    }\n  }\n}\n",
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"active_work_item_id\": \"wi\",\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_id\": \"wi\",\n      \"work_item_type\": \"process\",\n      \"plan_path\": \"docs/plan.md\",\n      \"registry_path\": \"docs/registry.json\",\n      \"mapping_path\": \"docs/mapping.json\",\n      \"base_commit\": \"v0\"\n    }\n  }\n}\n"
+        },
+        "message": "c1\n"
+      }
+    ],
+    "checkout": "main"
+  }
+}

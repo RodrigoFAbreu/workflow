@@ -410,6 +410,10 @@ pub enum GitError {
     Decode(Utf8DecodeError),
     /// `RuntimeError` with the message text `_pinned_git_diff` builds.
     Runtime(String),
+    /// `ValueError` that `subprocess` raises before it starts anything: `embedded null byte`
+    /// (a NUL in an argument, the working directory or an environment name or value) and
+    /// `illegal environment variable name` (a name with `=`).
+    Value(&'static str),
 }
 
 impl GitError {
@@ -421,6 +425,7 @@ impl GitError {
             GitError::Spawn(e) => e.class_name(),
             GitError::Decode(_) => "UnicodeDecodeError",
             GitError::Runtime(_) => "RuntimeError",
+            GitError::Value(_) => "ValueError",
         }
     }
 }
@@ -457,6 +462,7 @@ impl std::fmt::Display for GitError {
             GitError::Spawn(e) => e.fmt(f),
             GitError::Decode(e) => e.fmt(f),
             GitError::Runtime(m) => f.write_str(m),
+            GitError::Value(m) => f.write_str(m),
         }
     }
 }
@@ -520,6 +526,7 @@ fn execute(
     check: bool,
     error_cmd: Vec<String>,
 ) -> Result<Completed, GitError> {
+    precheck(cmd)?;
     let out = match git.run(cmd) {
         Ok(o) => o,
         Err(RunFailure::Spawn(e)) => return Err(GitError::Spawn(e)),
@@ -551,6 +558,27 @@ fn execute(
         stdout,
         stderr,
     })
+}
+
+/// What `subprocess.run` refuses before it runs anything (`_execute_child`, CPython 3.14): an
+/// environment name with `=` (`illegal environment variable name`, checked first), then a NUL in
+/// the environment, in any argument or in the working directory (`embedded null byte`). The
+/// environment the seam builds is the inherited one (no NUL possible) plus `env_set`.
+fn precheck(cmd: &GitCommand) -> Result<(), GitError> {
+    if cmd.env_set.iter().any(|(k, _)| k.contains('=')) {
+        return Err(GitError::Value("illegal environment variable name"));
+    }
+    let nul = |s: &str| s.contains('\0');
+    let bad = cmd.env_set.iter().any(|(k, v)| nul(k) || nul(v))
+        || cmd.args.iter().any(|a| nul(a))
+        || cmd
+            .cwd
+            .as_ref()
+            .is_some_and(|c| c.as_os_str().as_encoded_bytes().contains(&0));
+    if bad {
+        return Err(GitError::Value("embedded null byte"));
+    }
+    Ok(())
 }
 
 fn command(
@@ -749,6 +777,40 @@ mod tests {
 
     fn cwd() -> PathBuf {
         PathBuf::from("/repo")
+    }
+
+    #[test]
+    fn a_nul_or_an_equals_is_refused_before_anything_runs() {
+        // CPython 3.14.10: ValueError texts of subprocess.run, raised before the fork
+        let g = FakeGit::new();
+        let e = probe(&g, &cwd(), &["show", "a\0b"]).unwrap_err();
+        assert_eq!(e.class_name(), "ValueError");
+        assert_eq!(e.to_string(), "embedded null byte");
+        let e = probe(&g, Path::new("/re\0po"), &["show"]).unwrap_err();
+        assert_eq!(e.to_string(), "embedded null byte");
+        let mut cmd = command(
+            vec!["x".into()],
+            &cwd(),
+            CwdRepr::Path,
+            GitEnv::Inherit,
+            None,
+        );
+        cmd.env_set.push(("A=B".into(), "1".into()));
+        cmd.args.push("\0".into());
+        assert_eq!(
+            execute(&g, &cmd, true, true, vec![])
+                .unwrap_err()
+                .to_string(),
+            "illegal environment variable name"
+        );
+        cmd.env_set = vec![("A".into(), "1\0".into())];
+        assert_eq!(
+            execute(&g, &cmd, true, true, vec![])
+                .unwrap_err()
+                .to_string(),
+            "embedded null byte"
+        );
+        assert!(g.calls().is_empty());
     }
 
     #[test]

@@ -47,6 +47,31 @@ fn text_call(
 /// `resolve_base(repo_root, base)` (workflow_fingerprint.py:741): the full
 /// 40-character commit id of any spelling of a base.
 pub fn resolve_base(git: &dyn GitRunner, repo_root: &Path, base: &str) -> Result<String, Error> {
+    resolve_base_shown(git, repo_root, base, &py_repr_str(base))
+}
+
+/// `resolve_base(repo_root, base)` for a base that is any decoded JSON value (the declared
+/// `base_commit` of a work item): the argument is `f"{base}^{{commit}}"` and the messages show
+/// `repr(base)`.
+pub fn resolve_base_value(
+    git: &dyn GitRunner,
+    repo_root: &Path,
+    base: &serde_json::Value,
+) -> Result<String, Error> {
+    resolve_base_shown(
+        git,
+        repo_root,
+        &crate::pyfmt::py_str_value(base),
+        &crate::pyfmt::py_repr_value(base),
+    )
+}
+
+fn resolve_base_shown(
+    git: &dyn GitRunner,
+    repo_root: &Path,
+    base: &str,
+    shown: &str,
+) -> Result<String, Error> {
     let out = match text_call(
         git,
         repo_root,
@@ -63,10 +88,7 @@ pub fn resolve_base(git: &dyn GitRunner, repo_root: &Path, base: &str) -> Result
         Err(e) if e.is_called_process() => {
             return Err(Error::workflow(
                 "AmbiguousBaseError",
-                format!(
-                    "base {} does not resolve to exactly one commit",
-                    py_repr_str(base)
-                ),
+                format!("base {shown} does not resolve to exactly one commit"),
             ))
         }
         Err(e) => return Err(e),
@@ -76,8 +98,7 @@ pub fn resolve_base(git: &dyn GitRunner, repo_root: &Path, base: &str) -> Result
         return Err(Error::workflow(
             "AmbiguousBaseError",
             format!(
-                "base {} resolved to unexpected value: {}",
-                py_repr_str(base),
+                "base {shown} resolved to unexpected value: {}",
                 py_repr_str(resolved)
             ),
         ));
@@ -197,45 +218,16 @@ pub fn validate_repo_relative_path_grammar(field_name: &str, value: &str) -> Res
     Ok(())
 }
 
-/// `_validate_repo_relative_file(repo_root, field_name, value)` (workflow_fingerprint.py:938),
-/// the worktree half: no symlink at any component, an existing regular file,
-/// resolving inside the repository root.
+/// `_validate_repo_relative_file(repo_root, field_name, value)` (workflow_fingerprint.py:938):
+/// the one port, [`crate::fingerprint_io::validate_repo_relative_file`] (`Path.resolve()` is
+/// `os.path.realpath`, so a link loop or a dangling link resolves as Python resolves it).
 fn validate_repo_relative_file(
     repo_root: &Path,
     field_name: &str,
     value: &str,
 ) -> Result<(), Error> {
-    validate_repo_relative_path_grammar(field_name, value)?;
-    let shown = py_repr_str(value);
-    let root = repo_root.to_string_lossy().into_owned();
-    let canonical_root = resolve(Path::new(&root));
-    let mut current = root.clone();
-    for part in value.split('/') {
-        current = py_path_join(&current, part);
-        if std::fs::symlink_metadata(&current).is_ok_and(|m| m.file_type().is_symlink()) {
-            return Err(invalid_path(format!(
-                "{field_name} {shown} names a symlink"
-            )));
-        }
-    }
-    let full = py_path_join(&root, value);
-    if !std::fs::metadata(&full).is_ok_and(|m| m.is_file()) {
-        return Err(invalid_path(format!(
-            "{field_name} {shown} does not exist as a regular file"
-        )));
-    }
-    let resolved = resolve(Path::new(&full));
-    if resolved != canonical_root && !resolved.starts_with(&canonical_root) {
-        return Err(invalid_path(format!(
-            "{field_name} {shown} resolves outside the repository root"
-        )));
-    }
+    crate::fingerprint_io::validate_repo_relative_file(repo_root, field_name, value)?;
     Ok(())
-}
-
-/// `Path.resolve()` of a path that exists.
-fn resolve(p: &Path) -> std::path::PathBuf {
-    std::fs::canonicalize(p).unwrap_or_else(|_| p.to_path_buf())
 }
 
 /// `_validate_plan_stage_metadata_path(repo_root, field_name, value, at_commit)`

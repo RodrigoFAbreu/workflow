@@ -1,0 +1,23 @@
+{
+  "id": "fg-gen-strict-wins-before-git",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg_assert_local_generation_matches",
+    "rust_op": "git.assert_local_generation_matches",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "m.md"
+  ],
+  "kwargs": {
+    "require_metadata": true
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "repo": {}
+}
