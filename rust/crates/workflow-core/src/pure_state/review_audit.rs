@@ -158,3 +158,20 @@ pub fn review_stage_audit(
     }
     Ok(Some(Value::Object(audit)))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_stand_in_answers_not_implemented() {
+        let e = NotPorted
+            .effective_policy(Path::new("."), &Value::Null)
+            .unwrap_err();
+        assert_eq!(e.class(), "NotImplementedError");
+        let e = NotPorted
+            .gate_mode(&Value::Null, "plan_approval", &Value::Null)
+            .unwrap_err();
+        assert_eq!(e.class(), "NotImplementedError");
+    }
+}

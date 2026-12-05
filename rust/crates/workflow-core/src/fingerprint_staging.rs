@@ -642,7 +642,8 @@ pub struct StageBaseline<'a> {
     pub bundle_id: Option<&'a str>,
     /// The revision as the caller passed it (an `int`, any JSON value is written as given).
     pub revision: &'a Value,
-    pub reviewed_implementation_head: Option<&'a str>,
+    /// `null` for none; any other JSON value is written as given (a hand-edited state).
+    pub reviewed_implementation_head: &'a Value,
     pub classification: &'a Cls,
     pub verdict_text: &'a str,
     pub now: &'a str,
@@ -744,7 +745,7 @@ fn record_inner(
         ("revision", Cls::Json(b.revision.clone())),
         (
             "reviewed_implementation_head",
-            Cls::Json(opt(b.reviewed_implementation_head)),
+            Cls::Json(b.reviewed_implementation_head.clone()),
         ),
         ("classification", b.classification.clone()),
         ("recorded_at", Cls::Json(b.now.into())),
@@ -1007,7 +1008,7 @@ mod tests {
             review_content_id: &"a".repeat(64),
             bundle_id: None,
             revision: &revision,
-            reviewed_implementation_head: None,
+            reviewed_implementation_head: &Value::Null,
             classification: &classification,
             verdict_text: "ok\n",
             now: "2026-01-01T00:00:00Z",
@@ -1153,7 +1154,7 @@ mod tests {
             review_content_id: "a",
             bundle_id: None,
             revision: &revision,
-            reviewed_implementation_head: None,
+            reviewed_implementation_head: &Value::Null,
             classification: &classification,
             verdict_text: "v",
             now: "n",

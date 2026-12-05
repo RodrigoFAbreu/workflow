@@ -348,6 +348,16 @@ pub fn two_stage_manual_verdict_guards(
         current_bundle_id = str_field(&verified, "bundle_id")?.to_owned();
     }
     let reviewed = py_subscript(fields, "reviewed_bundle_id")?;
+    if !matches!(reviewed, Value::Null | Value::String(_)) {
+        return Err(builtin(
+            "NotImplementedError",
+            format!(
+                "fields['reviewed_bundle_id'] must be a str or null, not {}",
+                py_type_name(reviewed)
+            ),
+        )
+        .into());
+    }
     let advisory = join_advisories(&[
         bound_advisory,
         manual_verdict_bundle_advisory(reviewed.as_str(), &current_bundle_id),
@@ -368,7 +378,7 @@ pub fn two_stage_manual_verdict_guards(
 /// revision (and head) the baseline records.
 struct BaselineInputs {
     revision: Value,
-    head: Option<String>,
+    head: Value,
     classification: Cls,
 }
 
@@ -406,7 +416,7 @@ fn baseline_inputs(
         ])?;
         return Ok(BaselineInputs {
             revision: metadata.plan_revision,
-            head: None,
+            head: Value::Null,
             classification,
         });
     }
@@ -444,19 +454,7 @@ fn baseline_inputs(
             dict_of(&sets.excluded_prefixes)?,
         ),
     ])?;
-    let head = match head {
-        Value::Null => None,
-        Value::String(s) => Some(s.clone()),
-        other => {
-            return Err(Error::builtin(
-                "NotImplementedError",
-                format!(
-                    "reviewed_implementation_head must be a str or null, not {}",
-                    py_type_name(other)
-                ),
-            ))
-        }
-    };
+    let head = head.clone();
     Ok(BaselineInputs {
         revision,
         head,
@@ -531,7 +529,7 @@ pub fn record_manual_stage_baseline(
             review_content_id: req.review_content_id,
             bundle_id: req.bundle_id,
             revision: &inputs.revision,
-            reviewed_implementation_head: inputs.head.as_deref(),
+            reviewed_implementation_head: &inputs.head,
             classification: &inputs.classification,
             verdict_text: req.verdict_text,
             now: req.now,
@@ -572,5 +570,24 @@ mod tests {
         assert!(!is_positive_integer("7\n\n"));
         assert!(!is_positive_integer(""));
         assert!(!is_positive_integer("\n"));
+    }
+
+    #[test]
+    fn the_parsed_verdict_lists_its_fields_in_python_order() {
+        let v = parse_manual_verdict("Status: APPROVE\nRound: 2\n");
+        let k: Vec<&str> = v.as_object().unwrap().keys().map(String::as_str).collect();
+        assert_eq!(
+            k,
+            [
+                "status",
+                "reviewed_bundle_id",
+                "reviewed_base_commit",
+                "work_item",
+                "reviewer_role",
+                "review_content_id",
+                "reviewer_model",
+                "round"
+            ]
+        );
     }
 }

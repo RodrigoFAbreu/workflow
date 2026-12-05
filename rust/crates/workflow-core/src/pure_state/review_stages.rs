@@ -299,39 +299,46 @@ pub fn consumed_plan_review_content_ids(work_item: &Value) -> Result<Vec<String>
 
 /// `_write_consumed_plan_review_binding(work_item, *, review_content_id, plan_revision, now)`
 /// (line 17276): the in-place `CONSUMED` write every transition that takes content out of review
-/// uses. A null id writes the fail-closed legacy marker. Also the sole writer of
+/// uses. A null id writes the fail-closed legacy marker; the id is the raw, hand-editable value
+/// a caller read (`request_plan_amendment` passes `plan_approval.get("approved_review_content_id")`),
+/// so an `int` is kept and written, a list or dict is `TypeError` (unhashable). Mixed `str` and
+/// `int` ids sort in CPython's set order for the `TypeError` of the pair (`DIV-HASH-SEED-ORDER`). Also the sole writer of
 /// `consumed_plan_review_content_ids`: the id the slot held and the new one are added to the
 /// durable history first, and an empty history leaves the key absent.
 pub fn write_consumed_plan_review_binding(
     work_item: &mut Value,
-    review_content_id: Option<&str>,
+    review_content_id: &Value,
     plan_revision: &Value,
     now: &str,
 ) -> Result<(), WorkflowError> {
-    let mut history = consumed_plan_review_content_ids(work_item)?;
-    if let Some(id) = review_content_id {
-        history.push(id.to_owned());
-        history.sort();
-        history.dedup();
+    let mut set = crate::pyfmt::ops::PySet::new();
+    for id in consumed_plan_review_content_ids(work_item)? {
+        set.add(&Value::String(id))?;
     }
+    if !review_content_id.is_null() {
+        // `history.add(id)`: an unhashable id is `TypeError`; an `int` is kept as it is
+        set.add(review_content_id)?;
+    }
+    let history = if set.is_empty() {
+        Vec::new()
+    } else {
+        crate::pyfmt::ops::py_sorted(set.items())?
+    };
     let map = work_item
         .as_object_mut()
         .expect("the history read above needs an object");
     if !history.is_empty() {
         map.insert(
             c::CONSUMED_PLAN_REVIEW_CONTENT_IDS_KEY.to_owned(),
-            Value::Array(history.into_iter().map(Value::String).collect()),
+            Value::Array(history),
         );
     }
     let mut consumed = Map::new();
-    consumed.insert(
-        "review_content_id".to_owned(),
-        review_content_id.map_or(Value::Null, |id| Value::String(id.to_owned())),
-    );
+    consumed.insert("review_content_id".to_owned(), review_content_id.clone());
     consumed.insert("plan_revision".to_owned(), plan_revision.clone());
     consumed.insert(
         "legacy".to_owned(),
-        Value::Bool(review_content_id.is_none()),
+        Value::Bool(review_content_id.is_null()),
     );
     let mut record = Map::new();
     record.insert(
@@ -751,7 +758,7 @@ pub fn record_manual_plan_review(
             let revision = get(work_item, "plan_revision")?.clone();
             write_consumed_plan_review_binding(
                 work_item,
-                Some(r.current_review_content_id),
+                &Value::String(r.current_review_content_id.to_owned()),
                 &revision,
                 r.now,
             )?;
@@ -950,5 +957,53 @@ mod tests {
             "plan_review_binding": {"consumed": {"review_content_id": "0".repeat(64)}}});
         let ids = consumed_plan_review_content_ids(&wi).unwrap();
         assert_eq!(ids, vec!["0".repeat(64), CID.to_owned()]);
+    }
+
+    #[test]
+    fn an_absent_state_revision_is_appended_before_last_transition() {
+        let mut it = item();
+        it.as_object_mut().unwrap().remove("state_revision");
+        let state = json!({"work_items": {"wi-1": it}});
+        let new = record_manual_plan_review(&state, "wi-1", &review("APPROVE", None)).unwrap();
+        let k = keys(&new["work_items"]["wi-1"]);
+        assert_eq!(k[k.len() - 2..], ["state_revision", "last_transition"]);
+        assert_eq!(new["work_items"]["wi-1"]["state_revision"], 2);
+    }
+
+    #[test]
+    fn the_manual_slot_keeps_its_position_when_it_is_not_the_last_key() {
+        let mut it = item();
+        it["plan_review_stages"] = json!({
+            "MANUAL_EXTERNAL_PLAN_REVIEW": null,
+            "review_content_id": CID,
+            "LOCAL_MODEL_PLAN_REVIEW": {"bundle_id": "b", "verdict": "APPROVE", "round": 1,
+                "completed_at": "t"}
+        });
+        let state = json!({"work_items": {"wi-1": it}});
+        let new = record_manual_plan_review(&state, "wi-1", &review("APPROVE", None)).unwrap();
+        assert_eq!(
+            keys(&new["work_items"]["wi-1"]["plan_review_stages"]),
+            [
+                "MANUAL_EXTERNAL_PLAN_REVIEW",
+                "review_content_id",
+                "LOCAL_MODEL_PLAN_REVIEW"
+            ]
+        );
+    }
+
+    #[test]
+    fn the_publication_status_lists_row_status_remedy_before_the_extras() {
+        use super::super::review_bundles::{plan_review_publication_status, NotPorted, ReviewIo};
+        let mut it = item();
+        it["phase"] = json!("IMPLEMENTING");
+        let state = json!({"work_items": {"wi-1": it}});
+        let io = ReviewIo {
+            content: &NotPorted,
+            temp: &crate::temp::SystemTempRoot,
+        };
+        let status =
+            plan_review_publication_status(std::path::Path::new("."), &state, "wi-1", &io).unwrap();
+        let k: Vec<&str> = status.fields.keys().map(String::as_str).collect();
+        assert_eq!(k, ["work_item_id", "phase", "row", "status", "remedy"]);
     }
 }

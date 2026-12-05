@@ -40,7 +40,8 @@ use crate::wferr::Error;
 type R<T> = Result<T, Error>;
 
 /// The two review-content computations the bundle verifiers call and no earlier step ported.
-// TODO(step 5g): implement this trait over the ported fingerprint functions and drop `NotPorted`.
+// TODO(step 2c-gamma, the worktree plan-stage id; step 3c-4, `approval_review_content_id`): implement
+// this trait over the ported fingerprint functions and drop `NotPorted`.
 pub trait ReviewContentSource {
     /// `fingerprint.compute_review_content_id_plan_stage_for_work_item(repo_root, id)[0]`: the
     /// worktree's plan-stage `review_content_id`. `AbsentProtectedPathError` and
@@ -821,4 +822,21 @@ pub fn assert_plan_review_bundle_bound(
         "PlanReviewBundleUnverifiedError"
     };
     Err(wf(class, message))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_stand_in_answers_not_implemented() {
+        let e = NotPorted
+            .plan_stage_worktree_id(Path::new("."), "wi-1")
+            .unwrap_err();
+        assert_eq!(e.class_name(), "NotImplementedError");
+        let e = NotPorted
+            .implementation_stage_id(Path::new("."), &Value::Null, &Value::Null, "wi-1", "a")
+            .unwrap_err();
+        assert_eq!(e.class_name(), "NotImplementedError");
+    }
 }

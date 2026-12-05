@@ -202,6 +202,11 @@ fn status_value(status: &bundles::PublicationStatus) -> Value {
     Value::Object(status.fields.clone())
 }
 
+/// `Path("")` is `.`: an empty `repo_root` must not become an empty working directory.
+fn root_of(text: &str) -> &Path {
+    Path::new(if text.is_empty() { "." } else { text })
+}
+
 /// Run the op `pure_state.<name>`; `Ok(None)` when `name` is not one of this slice's ops.
 pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
     let (a0, a1, a2, a3) = (Some(0), Some(1), Some(2), Some(3));
@@ -295,7 +300,7 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
             outcome(
                 stages::write_consumed_plan_review_binding(
                     &mut work_item,
-                    opt_string(c, a1, "review_content_id")?,
+                    c.value(a1, "review_content_id")?,
                     c.value(a2, "plan_revision")?,
                     c.string(a3, "now")?,
                 ),
@@ -394,7 +399,7 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
             outcome(
                 audit::review_stage_gate_context(
                     &policy,
-                    Path::new(c.string(a0, "repo_root")?),
+                    root_of(c.string(a0, "repo_root")?),
                     c.value(a1, "state")?,
                     c.string(a2, "work_item_id")?,
                     c.string(a3, "stage")?,
@@ -407,7 +412,7 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
             outcome(
                 audit::review_stage_audit(
                     &policy,
-                    Path::new(c.string(a0, "repo_root")?),
+                    root_of(c.string(a0, "repo_root")?),
                     c.value(a1, "state")?,
                     c.string(a2, "work_item_id")?,
                     c.string(a3, "stage")?,
@@ -420,7 +425,7 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
         // --- review_bundles and the guards that call them
         "read_review_feedback" => error_outcome(
             bundles::read_review_feedback(
-                Path::new(c.string(a0, "repo_root")?),
+                root_of(c.string(a0, "repo_root")?),
                 c.string(a1, "work_item_id")?,
             ),
             opt_str_frame,
@@ -434,7 +439,7 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
             };
             error_outcome(
                 bundles::compute_fresh_plan_review_content_id(
-                    Path::new(c.string(a0, "repo_root")?),
+                    root_of(c.string(a0, "repo_root")?),
                     c.string(a1, "work_item_id")?,
                     &io,
                 ),
@@ -449,7 +454,7 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
                 temp: &temp,
             };
             let (root, id) = (
-                Path::new(c.string(a0, "repo_root")?),
+                root_of(c.string(a0, "repo_root")?),
                 c.string(a1, "work_item_id")?,
             );
             let state = optional(c, a2, "state");
@@ -469,7 +474,7 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
             };
             error_outcome(
                 bundles::plan_review_publication_status(
-                    Path::new(c.string(a0, "repo_root")?),
+                    root_of(c.string(a0, "repo_root")?),
                     c.value(a1, "state")?,
                     c.string(a2, "work_item_id")?,
                     &io,
@@ -486,7 +491,7 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
             };
             error_outcome(
                 bundles::assert_plan_review_bundle_bound(
-                    Path::new(c.string(a0, "repo_root")?),
+                    root_of(c.string(a0, "repo_root")?),
                     c.string(a1, "work_item_id")?,
                     optional(c, a2, "state"),
                     &io,
@@ -505,7 +510,7 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
             error_outcome(
                 mv::two_stage_manual_verdict_guards(
                     &mv::GuardEnv { git: &git, io: &io },
-                    Path::new(c.string(a0, "repo_root")?),
+                    root_of(c.string(a0, "repo_root")?),
                     c.value(a1, "state")?,
                     c.string(a2, "work_item_id")?,
                     c.string(a3, "stage")?,
@@ -532,7 +537,7 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
                     &git,
                     &ids,
                     &mut std::io::stderr(),
-                    Path::new(c.string(a0, "repo_root")?),
+                    root_of(c.string(a0, "repo_root")?),
                     c.string(a1, "work_item_id")?,
                     c.value(a2, "new_state")?,
                     &request,
