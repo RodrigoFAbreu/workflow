@@ -1,0 +1,31 @@
+{
+  "id": "gp2-gate-lowering-event-record-no-sha",
+  "kind": "function",
+  "description": "gp2-gate-lowering-event-record-no-sha",
+  "function": {
+    "python": "parity_wrappers.gp2_gate_lowering_event",
+    "rust_op": "gate_policy.gate_lowering_event",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"gate_policy_adoption\": {\"adopted_at\": \"2026-01-01T00:00:00Z\", \"confirmation\": \"gate_policy ec72a6f43f0d\", \"policy\": {\"schema_version\": 1, \"human_approval\": false, \"gates\": {\"plan_approval\": {\"require\": []}, \"technical_approval\": {\"require\": []}, \"acceptance\": {\"require_ci\": true, \"requires_pr_approved\": false, \"required_flows\": []}}, \"pr_review\": {\"enabled\": true, \"reopen_on\": [\"changes_requested\", \"checks_failed\"]}}, \"history\": []}}"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

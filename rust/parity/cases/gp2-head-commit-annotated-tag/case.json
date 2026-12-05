@@ -1,0 +1,45 @@
+{
+  "id": "gp2-head-commit-annotated-tag",
+  "kind": "function",
+  "description": "gp2-head-commit-annotated-tag",
+  "function": {
+    "python": "parity_wrappers.gp2_head_commit",
+    "rust_op": "gate_policy.head_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "rev": "at",
+    "setup": [
+      {
+        "git": [
+          "tag",
+          "-a",
+          "-m",
+          "t",
+          "at",
+          "HEAD"
+        ]
+      }
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "a"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

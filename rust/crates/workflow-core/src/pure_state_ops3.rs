@@ -37,7 +37,8 @@ fn key_frame(key: Value) -> Frame {
 /// Run the op `pure_state.<name>` of this slice; `Ok(None)` when `name` is not one of them.
 pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
     let (a0, a1) = (Some(0), Some(1));
-    let gate = GatePolicy;
+    let system = crate::git::SystemGit::default();
+    let gate = GatePolicy::new(&system);
     let frame = match name {
         "validate_work_item_kind" => null_frame(leaf::validate_work_item_kind(
             c.value(a0, "work_item_kind")?,

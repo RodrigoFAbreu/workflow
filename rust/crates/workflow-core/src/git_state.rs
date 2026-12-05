@@ -17,6 +17,7 @@ use std::path::Path;
 
 use serde_json::{Map, Value};
 
+use crate::gate_policy_constants::{GATE_EVIDENCE_KEY, GATE_EVIDENCE_KEYS};
 use crate::git::{
     hardened_run, probe, run_bytes, run_text, run_unchecked, subprocess_run, Captured, CwdRepr,
     GitEnv, GitOutput, GitRunner, SubprocessCall,
@@ -37,10 +38,6 @@ pub const FALLBACK_STATE_BLOB_MODE: &str = "100644";
 
 /// `CHECKPOINT_STATUSES` (workflow_state.py:237).
 pub const CHECKPOINT_STATUSES: [&str; 3] = ["IN_PROGRESS", "COMPLETE", "NEEDS_REVALIDATION"];
-
-/// `GATE_EVIDENCE_KEY` / `GATE_EVIDENCE_KEYS` (workflow_gate_policy.py:1354-1355).
-const GATE_EVIDENCE_KEY: &str = "gate_evidence";
-const GATE_EVIDENCE_KEYS: [&str; 4] = ["functional", "pr", "pr_reported", "pr_keys"];
 
 /// `GATE_POLICY_ADOPTION_SCOPE` and `GATE_POLICY_FLOOR_SCOPE` are tuples of top-level keys; a
 /// work-item scope is an id.

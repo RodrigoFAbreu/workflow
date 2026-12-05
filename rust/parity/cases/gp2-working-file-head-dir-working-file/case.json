@@ -1,0 +1,32 @@
+{
+  "id": "gp2-working-file-head-dir-working-file",
+  "kind": "function",
+  "description": "gp2-working-file-head-dir-working-file",
+  "function": {
+    "python": "parity_wrappers.gp2_working_file_differs_from_head",
+    "rust_op": "gate_policy.working_file_differs_from_head",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {}\n}\n",
+          "docs/ai-workflow/GATE_POLICY.json/x": "x"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

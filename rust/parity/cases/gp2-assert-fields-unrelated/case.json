@@ -1,0 +1,41 @@
+{
+  "id": "gp2-assert-fields-unrelated",
+  "kind": "function",
+  "description": "gp2-assert-fields-unrelated",
+  "function": {
+    "python": "parity_wrappers.gp2_assert_gate_policy_fields_unchanged_or_tightened",
+    "rust_op": "gate_policy.assert_gate_policy_fields_unchanged_or_tightened",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "HEAD"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "o1",
+        "files": {
+          "o": "o"
+        },
+        "message": "o1\n",
+        "branch": "other"
+      },
+      {
+        "id": "mg",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {}\n}\n"
+        },
+        "message": "mg\n",
+        "branch": "main"
+      }
+    ]
+  }
+}

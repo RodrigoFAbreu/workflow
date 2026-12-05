@@ -1,0 +1,31 @@
+{
+  "id": "gp2-effective-policy-nostate",
+  "kind": "function",
+  "description": "gp2-effective-policy-nostate",
+  "function": {
+    "python": "parity_wrappers.gp2_effective_policy",
+    "rust_op": "gate_policy.effective_policy",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a.txt": "a"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

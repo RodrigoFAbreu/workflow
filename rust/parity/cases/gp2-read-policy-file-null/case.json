@@ -1,0 +1,34 @@
+{
+  "id": "gp2-read-policy-file-null",
+  "kind": "function",
+  "description": "gp2-read-policy-file-null",
+  "function": {
+    "python": "parity_wrappers.gp2_read_policy_file",
+    "rust_op": "gate_policy.read_policy_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {}\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "untracked": {
+      "docs/ai-workflow/GATE_POLICY.json": "null"
+    }
+  }
+}

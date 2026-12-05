@@ -320,7 +320,13 @@ mod tests {
     }
 
     fn run(state: &Value, registry: Option<&Value>) -> String {
-        match validate_state(state, registry, None, &FakeGit::new(), &GatePolicy) {
+        match validate_state(
+            state,
+            registry,
+            None,
+            &FakeGit::new(),
+            &GatePolicy::new(&FakeGit::new()),
+        ) {
             Ok(()) => "ok".to_string(),
             Err(e) => format!("{}: {}", e.class_name(), e.message()),
         }
@@ -419,11 +425,25 @@ mod tests {
         let s = json!({"schema_version": 1, "work_items": {"a": a}});
         let git = FakeGit::new();
         git.push(Ok(GitOutput::ok(b"docs/r.json\n")));
-        assert!(validate_state(&s, None, Some(&dir), &git, &GatePolicy).is_ok());
+        assert!(validate_state(
+            &s,
+            None,
+            Some(&dir),
+            &git,
+            &GatePolicy::new(&FakeGit::new())
+        )
+        .is_ok());
         // an untracked file: `git ls-files --error-unmatch` fails
         let git = FakeGit::new();
         git.push(Ok(GitOutput::failed(1, b"error")));
-        let e = validate_state(&s, None, Some(&dir), &git, &GatePolicy).unwrap_err();
+        let e = validate_state(
+            &s,
+            None,
+            Some(&dir),
+            &git,
+            &GatePolicy::new(&FakeGit::new()),
+        )
+        .unwrap_err();
         assert_eq!(
             e.class_name(),
             "MissingRegistryForPlanRevisionMirrorCheckError"
@@ -434,7 +454,14 @@ mod tests {
         // a non-string path is the grammar's `startswith`
         let mut bad = s.clone();
         bad["work_items"]["a"]["registry_path"] = json!(5);
-        let e = validate_state(&bad, None, Some(&dir), &FakeGit::new(), &GatePolicy).unwrap_err();
+        let e = validate_state(
+            &bad,
+            None,
+            Some(&dir),
+            &FakeGit::new(),
+            &GatePolicy::new(&FakeGit::new()),
+        )
+        .unwrap_err();
         assert_eq!(
             format!("{}: {}", e.class_name(), e.message()),
             "AttributeError: 'int' object has no attribute 'startswith'"

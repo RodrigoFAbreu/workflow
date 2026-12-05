@@ -1,0 +1,26 @@
+{
+  "id": "gp2-effective-policy-nohead-file-flows",
+  "kind": "function",
+  "description": "gp2-effective-policy-nohead-file-flows",
+  "function": {
+    "python": "parity_wrappers.gp2_effective_policy",
+    "rust_op": "gate_policy.effective_policy",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [],
+    "untracked": {
+      "docs/ai-workflow/GATE_POLICY.json": "{\n  \"gates\": {\n    \"acceptance\": {\n      \"require_ci\": true,\n      \"required_flows\": [\n        \"smoke\"\n      ],\n      \"requires_pr_approved\": false\n    },\n    \"plan_approval\": {\n      \"require\": [\n        \"distinct_reviewer_models\"\n      ]\n    },\n    \"technical_approval\": {\n      \"require\": [\n        \"distinct_reviewer_models\"\n      ]\n    }\n  },\n  \"human_approval\": false,\n  \"pr_review\": {\n    \"enabled\": true,\n    \"reopen_on\": [\n      \"changes_requested\",\n      \"checks_failed\"\n    ]\n  },\n  \"schema_version\": 1\n}\n"
+    }
+  }
+}

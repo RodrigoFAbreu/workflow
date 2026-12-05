@@ -1,0 +1,28 @@
+{
+  "id": "gp2-verify-check-nohead-file-not-utf8",
+  "kind": "function",
+  "description": "gp2-verify-check-nohead-file-not-utf8",
+  "function": {
+    "python": "parity_wrappers.gp2_verify_check",
+    "rust_op": "gate_policy.verify_check",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [],
+    "untracked": {
+      "docs/ai-workflow/GATE_POLICY.json": {
+        "base64": "//4="
+      }
+    }
+  }
+}

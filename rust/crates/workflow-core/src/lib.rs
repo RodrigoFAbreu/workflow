@@ -15,6 +15,8 @@ pub mod fingerprint_staging;
 pub mod fingerprint_worktree;
 pub mod gate_policy;
 pub mod gate_policy_evidence;
+pub mod gate_policy_history;
+pub mod gate_policy_history_ops;
 pub mod gate_policy_ops;
 pub mod git;
 pub mod git_fingerprint;

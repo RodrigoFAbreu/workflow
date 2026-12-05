@@ -1,0 +1,41 @@
+{
+  "gate_policy_adoption": {
+    "sha256": {
+      "a": 1
+    }
+  },
+  "gate_policy_floor": {
+    "digest": "87f21ab7735e02f13fe573120f0775a3b216a671b4425d20af3139dce1080b59",
+    "observed": [],
+    "policy": {
+      "acceptance": {
+        "human": true,
+        "require_ci": true,
+        "required_flows": [],
+        "requires_pr_approved": false
+      },
+      "plan_approval": {
+        "human": true,
+        "require": [
+          "distinct_reviewer_models"
+        ]
+      },
+      "pr_review": {
+        "enabled": true,
+        "reopen_on": [
+          "changes_requested",
+          "checks_failed"
+        ]
+      },
+      "technical_approval": {
+        "human": true,
+        "require": [
+          "distinct_reviewer_models"
+        ]
+      }
+    },
+    "recorded_at": "2026-01-01T00:00:00Z"
+  },
+  "schema_version": 1,
+  "work_items": {}
+}

@@ -1,0 +1,43 @@
+{
+  "id": "gp2-prefetch-blobs-twice-object-removed",
+  "kind": "function",
+  "description": "gp2-prefetch-blobs-twice-object-removed",
+  "function": {
+    "python": "parity_wrappers.gp2_prefetch_blobs",
+    "rust_op": "gate_policy._prefetch_blobs",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [
+      "2e65efe2a145dda7ee51d1741299f848e5bf752e"
+    ]
+  ],
+  "kwargs": {
+    "twice": true,
+    "between": [
+      {
+        "remove": ".git/objects/2e/65efe2a145dda7ee51d1741299f848e5bf752e"
+      }
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "a",
+          "s": "s",
+          "d/x": "x"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

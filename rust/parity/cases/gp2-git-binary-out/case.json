@@ -1,0 +1,38 @@
+{
+  "id": "gp2-git-binary-out",
+  "kind": "function",
+  "description": "gp2-git-binary-out",
+  "function": {
+    "python": "parity_wrappers.gp2_git",
+    "rust_op": "gate_policy._git",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [
+      "cat-file",
+      "blob",
+      "HEAD:bin"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "bin": {
+            "base64": "AP8NCg=="
+          }
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

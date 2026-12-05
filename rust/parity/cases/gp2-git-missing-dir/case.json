@@ -1,0 +1,22 @@
+{
+  "id": "gp2-git-missing-dir",
+  "kind": "function",
+  "description": "gp2-git-missing-dir",
+  "function": {
+    "python": "parity_wrappers.gp2_git",
+    "rust_op": "gate_policy._git",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "missing-dir",
+    [
+      "status"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,33 @@
+{
+  "id": "gp2-record-floor-plain-state-str",
+  "kind": "function",
+  "description": "gp2-record-floor-plain-state-str",
+  "function": {
+    "python": "parity_wrappers.gp2_record_gate_policy_floor",
+    "rust_op": "gate_policy.record_gate_policy_floor",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "s",
+    "2026-02-02T00:00:00Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {}\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

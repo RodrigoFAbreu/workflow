@@ -1,0 +1,24 @@
+{
+  "gates": {
+    "acceptance": {
+      "require_ci": true,
+      "required_flows": [],
+      "requires_pr_approved": false
+    },
+    "plan_approval": {
+      "require": []
+    },
+    "technical_approval": {
+      "require": []
+    }
+  },
+  "human_approval": false,
+  "pr_review": {
+    "enabled": true,
+    "reopen_on": [
+      "changes_requested",
+      "checks_failed"
+    ]
+  },
+  "schema_version": 1
+}

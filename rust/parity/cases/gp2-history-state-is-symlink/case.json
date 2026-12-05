@@ -1,0 +1,59 @@
+{
+  "id": "gp2-history-state-is-symlink",
+  "kind": "function",
+  "description": "gp2-history-state-is-symlink",
+  "function": {
+    "python": "parity_wrappers.gp2_history",
+    "rust_op": "gate_policy._history",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "git": [
+          "rm",
+          "-q",
+          "docs/ai-workflow/WORKFLOW_STATE.json"
+        ]
+      },
+      {
+        "symlink": "docs/ai-workflow/WORKFLOW_STATE.json",
+        "to": "target"
+      },
+      {
+        "git": [
+          "add",
+          "docs/ai-workflow/WORKFLOW_STATE.json"
+        ]
+      },
+      {
+        "git": [
+          "commit",
+          "-q",
+          "-m",
+          "link"
+        ]
+      }
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {}\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}
