@@ -246,7 +246,7 @@ Each name was grepped (and its de-underscored form) in `workflow-core` first. Al
 | Python (line) | Rust | Notes |
 |---|---|---|
 | `checkpoint_id_supports_anchor` (4558), `parse_checkpoint_anchor_spans` (4579), `checkpoint_content_hash` (4651) | `anchors::*` | `_CHECKPOINT_ANCHOR_RE` is matched by hand over code points (`\s`, `\d` are the `str` classes); spans are code-point offsets; `\Z` of the shape test is exact; a non-`str` id is `TypeError` (shape) or hashed (`spans.get`) |
-| `validate_post_anchor_coverage` (4666), `_assert_post_registry_well_formed` (4705) | `anchors::*` | wrong-typed registries raise CPython's own exceptions (`in` of any container through `pyfmt::ops::py_contains[_str]`) |
+| `validate_post_anchor_coverage` (4666), `_assert_post_registry_well_formed` (4705) | `anchors::*` | wrong-typed registries raise CPython's own exceptions (`in` of any container through `pyfmt::ops::py_in` / `py_contains_str`) |
 | `reconcile_checkpoints_after_amendment` (5017) | `reconcile::*` | ids are any hashable (`PyDict`: `True` and `1` are one key); the outcome keys are `json.dumps`-coerced; `list.pop(k, None)` of a list map is `TypeError: pop expected at most 1 argument, got 2` |
 | `apply_plan_approval` (14704) | `plan_approval::apply_plan_approval` | a modified copy; `amendment_history[-1]` of any truthy value (`KeyError: -1`, `AttributeError`, `TypeError`); `state_revision + 1` through `review_stages::py_plus_one` |
 | `approval_review_content_id` (2423) | `approval::approval_review_content_id` | `&Value` stage, base, type and id; implementation order: declarations, id, type, base; completes `WorktreeContent::implementation_stage_id` |
@@ -254,7 +254,7 @@ Each name was grepped (and its de-underscored form) in `workflow-core` first. Al
 | `incomplete_children` (11369), `registry_completion_status` (11382) | `completion::*` | an id of `None` reads as terminal; `NoCheckpointReadyError.checkpoint_id` keeps the raw id (`errors::no_checkpoint_ready_with_id`, `Attr::Json`) |
 | `resolve_own_registry_completion_status` (11413), `_load_authoritative_registry_or_none` (11454), `_assert_registry_covered_by_current_plan_approval` (11531) | `completion::*` | file reads and git (`validate_plan_stage_metadata_path`, `hash-object`) through the seam; the registry is read through `pyjson::loads` |
 | `_incomplete_own_checkpoints_route` (13689), `resume_implementation_state` (19113) | `completion::*` | |
-| `validate_governing_version` (10377), `assert_default_admits_new_work_item` (10410), `default_work_item` (11072) | `defaults::*` | `in` of any container (`py_contains`); the new item keeps the state file's 27-key order |
+| `validate_governing_version` (10377), `assert_default_admits_new_work_item` (10410), `default_work_item` (11072) | `defaults::*` | `in` of any container (`py_in(needle, container)`); the new item keeps the state file's 27-key order |
 | `_sha256_canonical` (11678), `_witness_without_previous` (8267), `_release_start_next_step` (14866) | `amendment::{sha256_canonical, witness_without_previous, release_start_next_step}` | `json.dumps` with the default `ensure_ascii=True` (`dumps_compact_sorted`) |
 | `assert_ingest_reviewer_model_admissible` (21419) | `review_audit::assert_ingest_reviewer_model_admissible` | gate-policy seam (below) |
 

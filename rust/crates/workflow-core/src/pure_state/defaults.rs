@@ -12,7 +12,7 @@ use super::validate_leaf::{in_frozenset, validate_work_item_kind};
 use crate::constants as c;
 use crate::errors::WorkflowError;
 use crate::fingerprint::{validate_work_item_id, validate_work_item_type};
-use crate::pyfmt::ops::{py_contains, py_get, py_subscript};
+use crate::pyfmt::ops::{py_get, py_in, py_subscript};
 use crate::pyfmt::py_repr_value;
 
 /// `validate_governing_version(governing_workflow_version, config)` (line 10377): the version is
@@ -24,7 +24,7 @@ pub fn validate_governing_version(
 ) -> Result<(), WorkflowError> {
     let empty = Value::Array(Vec::new());
     let supported = py_get(config, "supported_versions")?.unwrap_or(&empty);
-    if !py_contains(supported, governing_workflow_version)? {
+    if !py_in(governing_workflow_version, supported)? {
         return Err(raise(
             "UnsupportedGoverningVersionError",
             format!(

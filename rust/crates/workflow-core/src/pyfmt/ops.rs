@@ -186,10 +186,12 @@ pub fn py_contains_str(x: &Value, needle: &str) -> Result<bool, WorkflowError> {
     }
 }
 
-/// `needle in x` for any decoded `needle`: a dict holds keys (the needle is hashed first), a list
-/// elements (compared with `==`, nothing hashed), a `str` substrings (the needle must be a `str`);
-/// anything else is `TypeError: argument of type '...' is not a container or iterable`.
-pub fn py_contains(x: &Value, needle: &Value) -> Result<bool, WorkflowError> {
+/// Python's `needle in container` for any decoded `needle`, arguments in the operator's order: a dict
+/// holds keys (the needle is hashed first), a list elements (compared with `==`, nothing hashed), a
+/// `str` substrings (the needle must be a `str`); anything else is
+/// `TypeError: argument of type '...' is not a container or iterable` (CPython 3.14 text).
+pub fn py_in(needle: &Value, container: &Value) -> Result<bool, WorkflowError> {
+    let x = container;
     match x {
         Value::Object(o) => {
             let key = py_key(needle, Hashing::DictKey)?;
@@ -666,6 +668,16 @@ mod tests {
     #[test]
     fn contains_str_follows_the_operand_type() {
         let v = |s: &str| serde_json::from_str::<Value>(s).unwrap();
+        // `py_in(needle, container)`: the operator's order; swapping it must change the answer.
+        assert!(py_in(&v(r#""k""#), &v(r#"{"k": "v"}"#)).unwrap());
+        assert!(!py_in(&v(r#""v""#), &v(r#"{"k": "v"}"#)).unwrap());
+        assert!(py_in(&v("1"), &v("[true]")).unwrap());
+        assert!(py_in(&v(r#""ab""#), &v(r#""xaby""#)).unwrap());
+        assert!(!py_in(&v(r#""xaby""#), &v(r#""ab""#)).unwrap());
+        assert_eq!(
+            py_in(&v("1"), &v("5")).unwrap_err().to_string(),
+            py_in(&v(r#""k""#), &v("5")).unwrap_err().to_string()
+        );
         assert!(py_contains_str(&v(r#"{"k": null}"#), "k").unwrap());
         assert!(py_contains_str(&v(r#"["k", 1]"#), "k").unwrap());
         assert!(py_contains_str(&v(r#""has k inside""#), "k").unwrap());
