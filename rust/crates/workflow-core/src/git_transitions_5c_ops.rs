@@ -154,7 +154,7 @@ fn scrub(value: Value, root: &str) -> Value {
 }
 
 /// `_g5c_in_fixed_tmp`: `call` with a private root; answers `{result|raised, tmp}`.
-fn in_fixed_tmp(
+pub(crate) fn in_fixed_tmp(
     call: impl FnOnce(&dyn TempRoot) -> Result<Value, Error>,
 ) -> Result<Frame, BadRequest> {
     let root = SystemTempRoot

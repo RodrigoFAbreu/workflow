@@ -1,0 +1,42 @@
+{
+  "id": "git5e-assert-amendment-resolution-held-id-astral",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5e_assert_amendment_resolution_held",
+    "rust_op": "git.assert_amendment_resolution_held",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w\ud83d\ude00",
+    {
+      "work_item_id": "w\ud83d\ude00",
+      "owner_token": "jt1",
+      "pre_procedure_state_b64": "ewogICJ3b3JrX2l0ZW1zIjogewogICAgIndcdWQ4M2RcdWRlMDAiOiB7CiAgICAgICJwaGFzZSI6ICJJTVBMRU1FTlRJTkciLAogICAgICAiY2hlY2twb2ludHMiOiB7fSwKICAgICAgImN1cnJlbnRfY2hlY2twb2ludF9pZCI6IG51bGwsCiAgICAgICJzdGF0ZV9yZXZpc2lvbiI6IDEsCiAgICAgICJhbWVuZG1lbnRfaGlzdG9yeSI6IFsKICAgICAgICB7CiAgICAgICAgICAicmVxdWVzdGVkX2F0IjogIjIwMjYtMDEtMDFUMDA6MDA6MDBaIiwKICAgICAgICAgICJyZWFzb24iOiAicjEiLAogICAgICAgICAgInJlc29sdmVkX2F0X3BsYW5fcmV2aXNpb24iOiBudWxsCiAgICAgICAgfQogICAgICBdLAogICAgICAiYW1lbmRtZW50X2Jhc2VfY29tbWl0IjogbnVsbAogICAgfQogIH0KfQo=",
+      "expected_post_state_b64": "ewogICJ3b3JrX2l0ZW1zIjogewogICAgIndcdWQ4M2RcdWRlMDAiOiB7CiAgICAgICJwaGFzZSI6ICJJTVBMRU1FTlRJTkciLAogICAgICAiY2hlY2twb2ludHMiOiB7fSwKICAgICAgImN1cnJlbnRfY2hlY2twb2ludF9pZCI6IG51bGwsCiAgICAgICJzdGF0ZV9yZXZpc2lvbiI6IDEsCiAgICAgICJhbWVuZG1lbnRfaGlzdG9yeSI6IFsKICAgICAgICB7CiAgICAgICAgICAicmVxdWVzdGVkX2F0IjogIjIwMjYtMDEtMDFUMDA6MDA6MDBaIiwKICAgICAgICAgICJyZWFzb24iOiAicjEiLAogICAgICAgICAgInJlc29sdmVkX2F0X3BsYW5fcmV2aXNpb24iOiAzLAogICAgICAgICAgInJlY29uY2lsaWF0aW9uX291dGNvbWUiOiAib2siLAogICAgICAgICAgInJlc29sdmVkX3Jldmlld19jb250ZW50X2lkIjogInJjMSIKICAgICAgICB9CiAgICAgIF0sCiAgICAgICJhbWVuZG1lbnRfYmFzZV9jb21taXQiOiBudWxsCiAgICB9CiAgfQp9Cg==",
+      "expected_review_content_id": "rcX",
+      "pre_procedure_head": "h0"
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w\\ud83d\\ude00\": {\n      \"phase\": \"PLANNING\",\n      \"checkpoints\": {},\n      \"current_checkpoint_id\": null,\n      \"state_revision\": 1,\n      \"amendment_history\": [],\n      \"amendment_base_commit\": null\n    }\n  }\n}\n",
+          ".workflow-manager/installation.json": "{\n  \"workflow_version\": \"2.29.18\"\n}\n",
+          "a.txt": "a"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}
