@@ -169,7 +169,10 @@ fn trailer_search_calls_log_then_each_commit_then_the_first_parent_chain() {
         ["log", "--first-parent", "--format=%H", "HEAD"]
     );
     assert_eq!(calls.len(), 6);
-    assert_eq!(calls[0].cwd.as_deref(), Some(Path::new(ROOT)));
+    assert_eq!(
+        calls[0].cwd.as_deref().map(Path::as_os_str),
+        Some(std::ffi::OsStr::new(ROOT))
+    );
 }
 
 #[test]
@@ -206,7 +209,10 @@ fn pinned_checkout_check_pins_the_hooks_path_and_uses_the_hardened_reads() {
     assert!(calls[0]
         .env_set
         .contains(&("GIT_NO_REPLACE_OBJECTS".to_owned(), "1".to_owned())));
-    assert_eq!(calls[0].cwd.as_deref(), Some(dir.as_path()));
+    assert_eq!(
+        calls[0].cwd.as_deref().map(Path::as_os_str),
+        Some(dir.as_os_str())
+    );
     std::fs::remove_dir_all(&dir).unwrap();
 }
 
@@ -251,7 +257,10 @@ fn materialize_clones_with_a_throwaway_hooks_path_then_checks_out_under_the_pinn
         argv(&calls[0]),
         want.iter().map(String::as_str).collect::<Vec<_>>()
     );
-    assert_eq!(calls[0].cwd.as_deref(), Some(source.as_path()));
+    assert_eq!(
+        calls[0].cwd.as_deref().map(Path::as_os_str),
+        Some(source.as_os_str())
+    );
     assert_eq!(
         argv(&calls[1]),
         [

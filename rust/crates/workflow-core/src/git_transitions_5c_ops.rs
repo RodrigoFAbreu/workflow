@@ -719,13 +719,18 @@ pub fn dispatch(
                 }
                 (other, _) => other,
             };
-            let held_after = match id {
-                Some(id) if name == "lifecycle_lock" => {
-                    Value::Bool(b::lifecycle_lock_held(&git, root(0)?, id).unwrap_or(false))
-                }
-                _ => Value::Null,
-            };
             frame(result, |()| {
+                // Only a completed lock reports the held-after probe (its git calls belong to
+                // the success path, as in the Python wrapper).
+                let held_after = match id {
+                    Some(id) if name == "lifecycle_lock" => Value::Bool(
+                        root(0)
+                            .ok()
+                            .and_then(|r| b::lifecycle_lock_held(&git, r, id).ok())
+                            .unwrap_or(false),
+                    ),
+                    _ => Value::Null,
+                };
                 let mut m = vec![
                     ("inside", inside.borrow().clone()),
                     ("after", held_value()),
