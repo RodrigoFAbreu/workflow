@@ -684,6 +684,17 @@ def fp_read_stage_baseline_state_revision(role_dir):
     return fp._read_stage_baseline_state_revision(Path(role_dir))
 
 
+def _py_classification(value):
+    """`{"__pydict__": [[key, value], ...]}` becomes a `dict` with those keys (int, bool, None, str)."""
+    if isinstance(value, list):
+        return [_py_classification(v) for v in value]
+    if isinstance(value, dict):
+        if list(value) == ["__pydict__"]:
+            return dict((k, _py_classification(v)) for k, v in value["__pydict__"])
+        return {k: _py_classification(v) for k, v in value.items()}
+    return value
+
+
 def fp_record_stage_baseline(
     repo_root, work_item_id, stage, role, verdict, review_content_id, bundle_id, revision,
     reviewed_implementation_head, classification, verdict_text, now, state_revision,
@@ -692,7 +703,7 @@ def fp_record_stage_baseline(
     return fp.record_stage_baseline(
         Path(repo_root), work_item_id, stage=stage, role=role, verdict=verdict,
         review_content_id=review_content_id, bundle_id=bundle_id, revision=revision,
-        reviewed_implementation_head=reviewed_implementation_head, classification=classification,
+        reviewed_implementation_head=reviewed_implementation_head, classification=_py_classification(classification),
         verdict_text=verdict_text, now=now, state_revision=state_revision,
     )
 

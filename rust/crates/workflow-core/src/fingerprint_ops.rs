@@ -854,6 +854,35 @@ fn manifest_call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
     Ok(Some(frame))
 }
 
+/// The `classification` argument of `record_stage_baseline`: JSON, where `{"__pydict__": [[key,
+/// value], ...]}` stands for a `dict` whose keys are not all `str` (the wrapper builds it).
+fn cls_of(v: &Value) -> Result<crate::fingerprint_staging::Cls, BadArgs> {
+    use crate::fingerprint_staging::Cls;
+    Ok(match v {
+        Value::Array(items) => Cls::List(items.iter().map(cls_of).collect::<Result<_, _>>()?),
+        Value::Object(o) if o.len() == 1 && o.contains_key("__pydict__") => {
+            let pairs = o["__pydict__"]
+                .as_array()
+                .ok_or("__pydict__ must be a list")?;
+            let pairs = pairs
+                .iter()
+                .map(|p| match p.as_array().map(Vec::as_slice) {
+                    Some([k, v]) => Ok((k.clone(), cls_of(v)?)),
+                    _ => Err("__pydict__ holds a non-pair".to_owned()),
+                })
+                .collect::<Result<Vec<_>, BadArgs>>()?;
+            Cls::dict(pairs).map_err(|e| e.to_string())?
+        }
+        Value::Object(o) => Cls::dict(
+            o.iter()
+                .map(|(k, v)| Ok((Value::String(k.clone()), cls_of(v)?)))
+                .collect::<Result<Vec<_>, BadArgs>>()?,
+        )
+        .map_err(|e| e.to_string())?,
+        scalar => Cls::Json(scalar.clone()),
+    })
+}
+
 /// The `metadata` argument of the plan-stage wrappers: `{"plan_path", "plan_revision",
 /// "protected_paths"}` (the wrapper builds the `PlanStageMetadata` from it).
 struct StageMetadata {
@@ -1037,6 +1066,7 @@ fn staging_call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
             let arg = |i: usize, n: &str| c.value(Some(i), n);
             let state_revision = crate::pyfmt::conv::PyInt::from_value(arg(12, "state_revision")?)
                 .ok_or("argument state_revision must be an int")?;
+            let classification = cls_of(arg(9, "classification")?)?;
             let baseline = st::StageBaseline {
                 stage: c.string(Some(2), "stage")?,
                 role: c.string(Some(3), "role")?,
@@ -1046,7 +1076,7 @@ fn staging_call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
                 revision: arg(7, "revision")?,
                 reviewed_implementation_head: c
                     .opt_string(Some(8), "reviewed_implementation_head")?,
-                classification: arg(9, "classification")?,
+                classification: &classification,
                 verdict_text: c.string(Some(10), "verdict_text")?,
                 now: c.string(Some(11), "now")?,
                 state_revision: &state_revision,

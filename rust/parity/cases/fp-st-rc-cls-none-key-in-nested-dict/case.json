@@ -1,0 +1,42 @@
+{
+  "id": "fp-st-rc-cls-none-key-in-nested-dict",
+  "kind": "function",
+  "description": "rc-cls-none-key-in-nested-dict",
+  "function": {
+    "python": "parity_wrappers.fp_record_stage_baseline",
+    "rust_op": "fingerprint.record_stage_baseline",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "implementation",
+    "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW",
+    "APPROVE",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    null,
+    2,
+    null,
+    {
+      "excluded_paths": {
+        "__pydict__": [
+          [
+            null,
+            "n"
+          ]
+        ]
+      },
+      "protected_paths": [
+        "a"
+      ]
+    },
+    "APPROVE\n",
+    "2026-01-01T00:00:00Z",
+    7
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

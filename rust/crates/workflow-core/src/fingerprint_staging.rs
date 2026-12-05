@@ -15,7 +15,7 @@ use std::os::unix::ffi::OsStrExt;
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 
-use serde_json::{Map, Value};
+use serde_json::Value;
 
 use crate::errors::WorkflowError;
 use crate::fingerprint::{owner_executable, validate_staging_token, validate_work_item_id};
@@ -24,6 +24,7 @@ use crate::fingerprint_io::resolve_feedback_dir;
 use crate::fingerprint_manifest::assert_stage_completeness;
 use crate::ids::IdSource;
 use crate::pyfmt::conv::PyInt;
+use crate::pyfmt::ops::{py_key, py_sort_by_key, Hashing, PyKey};
 use crate::pyfmt::os::{
     exception_repr, mkdir_parents, mkdir_parents_exist_ok, mkdir_plain, oserror, oserror_repr,
     path_text, py_exists, py_is_dir, py_is_file, py_is_symlink, py_join, py_name, py_normalize,
@@ -544,6 +545,98 @@ pub fn read_stage_baseline_state_revision(role_dir: &Path) -> Option<PyInt> {
     }
 }
 
+/// A value of the `classification` argument: JSON, or a `dict` whose keys are decoded JSON
+/// scalars of any type (a hand-edited declaration can type a key `1`, `true` or `null`),
+/// `json.dumps(..., sort_keys=True)`-able exactly as Python does it.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Cls {
+    Json(Value),
+    List(Vec<Cls>),
+    /// `dict(pairs)`: a repeated key (`True` and `1` are one) keeps the first position and
+    /// the last value; the key object is the first one's.
+    Dict(Vec<(Value, Cls)>),
+}
+
+impl Cls {
+    /// A dict from `(key, value)` pairs as `dict(pairs)` builds it; an unhashable key is the
+    /// `TypeError` of the construction.
+    pub fn dict(pairs: Vec<(Value, Cls)>) -> Fallible<Cls> {
+        let mut out: Vec<(Value, Cls)> = Vec::new();
+        let mut index: std::collections::HashMap<PyKey, usize> = std::collections::HashMap::new();
+        for (key, value) in pairs {
+            let k = py_key(&key, Hashing::DictKey)?;
+            match index.get(&k) {
+                Some(&at) => out[at].1 = value,
+                None => {
+                    index.insert(k, out.len());
+                    out.push((key, value));
+                }
+            }
+        }
+        Ok(Cls::Dict(out))
+    }
+}
+
+/// `json.dumps` of a dict key that is not a `str`: `1` is `"1"`, `True` is `"true"`, `None` is
+/// `"null"`; as the quoted, ASCII-escaped text.
+fn dumps_key(key: &Value) -> Fallible<Vec<u8>> {
+    let text = match key {
+        Value::String(s) => s.clone(),
+        Value::Null => "null".to_owned(),
+        Value::Bool(true) => "true".to_owned(),
+        Value::Bool(false) => "false".to_owned(),
+        Value::Number(_) => {
+            let (neg, digits) = crate::pyfmt::py_int(key).expect("an integer key");
+            format!("{}{digits}", if neg { "-" } else { "" })
+        }
+        other => {
+            return Err(WorkflowError::builtin(
+                "TypeError",
+                format!(
+                    "keys must be str, int, float, bool or None, not {}",
+                    crate::pyfmt::py_type_name(other)
+                ),
+            ))
+        }
+    };
+    crate::fingerprint::canonical_json(&Value::String(text)).map_err(|e| value_error(e.to_string()))
+}
+
+/// `json.dumps(value, sort_keys=True, separators=(",", ":"))`: a dict's items are sorted by their
+/// original keys (mixed types are Python's `TypeError`), then the keys are written as text.
+fn dumps_cls(value: &Cls) -> Fallible<Vec<u8>> {
+    match value {
+        Cls::Json(v) => {
+            crate::fingerprint::canonical_json(v).map_err(|e| value_error(e.to_string()))
+        }
+        Cls::List(items) => {
+            let mut out = vec![b'['];
+            for (i, item) in items.iter().enumerate() {
+                if i > 0 {
+                    out.push(b',');
+                }
+                out.extend(dumps_cls(item)?);
+            }
+            out.push(b']');
+            Ok(out)
+        }
+        Cls::Dict(pairs) => {
+            let keyed: Vec<(Value, &Cls)> = pairs.iter().map(|(k, v)| (k.clone(), v)).collect();
+            let mut out = vec![b'{'];
+            for (i, (key, v)) in py_sort_by_key(keyed)?.into_iter().enumerate() {
+                if i > 0 {
+                    out.push(b',');
+                }
+                out.extend(dumps_key(&key)?);
+                out.push(b':');
+                out.extend(dumps_cls(v)?);
+            }
+            out.push(b'}');
+            Ok(out)
+        }
+    }
+}
+
 /// The arguments of `record_stage_baseline` after the repository and the work item.
 #[derive(Debug, Clone, Copy)]
 pub struct StageBaseline<'a> {
@@ -555,7 +648,7 @@ pub struct StageBaseline<'a> {
     /// The revision as the caller passed it (an `int`, any JSON value is written as given).
     pub revision: &'a Value,
     pub reviewed_implementation_head: Option<&'a str>,
-    pub classification: &'a Value,
+    pub classification: &'a Cls,
     pub verdict_text: &'a str,
     pub now: &'a str,
     pub state_revision: &'a PyInt,
@@ -645,23 +738,35 @@ fn record_inner(
     *staging = Some(staged.clone());
     mkdir_plain(&staged)?;
     let opt = |s: Option<&str>| s.map_or(Value::Null, |s| Value::String(s.to_owned()));
-    let mut record = Map::new();
-    record.insert("schema_version".into(), Value::from(1));
-    record.insert("state_revision".into(), b.state_revision.to_value());
-    record.insert("work_item_id".into(), work_item_id.into());
-    record.insert("role".into(), b.role.into());
-    record.insert("verdict".into(), b.verdict.into());
-    record.insert("review_content_id".into(), b.review_content_id.into());
-    record.insert("bundle_id".into(), opt(b.bundle_id));
-    record.insert("revision".into(), b.revision.clone());
-    record.insert(
-        "reviewed_implementation_head".into(),
-        opt(b.reviewed_implementation_head),
-    );
-    record.insert("classification".into(), b.classification.clone());
-    record.insert("recorded_at".into(), b.now.into());
-    let mut body = crate::fingerprint::canonical_json(&Value::Object(record))
-        .map_err(|e| value_error(e.to_string()))?;
+    let mut record: Vec<(&str, Cls)> = vec![
+        ("schema_version", Cls::Json(Value::from(1))),
+        ("state_revision", Cls::Json(b.state_revision.to_value())),
+        ("work_item_id", Cls::Json(work_item_id.into())),
+        ("role", Cls::Json(b.role.into())),
+        ("verdict", Cls::Json(b.verdict.into())),
+        ("review_content_id", Cls::Json(b.review_content_id.into())),
+        ("bundle_id", Cls::Json(opt(b.bundle_id))),
+        ("revision", Cls::Json(b.revision.clone())),
+        (
+            "reviewed_implementation_head",
+            Cls::Json(opt(b.reviewed_implementation_head)),
+        ),
+        ("classification", b.classification.clone()),
+        ("recorded_at", Cls::Json(b.now.into())),
+    ];
+    // `json.dumps(record, sort_keys=True)`: the keys of the record are all `str`
+    record.sort_by(|x, y| x.0.cmp(y.0));
+    let mut body = Vec::new();
+    body.push(b'{');
+    for (i, (key, value)) in record.iter().enumerate() {
+        if i > 0 {
+            body.push(b',');
+        }
+        body.extend(dumps_key(&Value::String((*key).to_owned()))?);
+        body.push(b':');
+        body.extend(dumps_cls(value)?);
+    }
+    body.push(b'}');
     body.push(b'\n');
     write_bytes(&py_join(&staged, Path::new("BASELINE.json")), &body)?;
     crate::pyfmt::os::write_text(&py_join(&staged, Path::new("VERDICT.md")), b.verdict_text)?;
@@ -898,8 +1003,9 @@ mod tests {
     #[test]
     fn a_baseline_of_a_higher_revision_is_left_alone_and_a_failure_warns() {
         let root = scratch("baseline");
-        let classification =
-            json!({"protected_paths": ["p"], "excluded_paths": [], "excluded_prefixes": []});
+        let classification = Cls::Json(
+            json!({"protected_paths": ["p"], "excluded_paths": [], "excluded_prefixes": []}),
+        );
         let revision = json!(2);
         let state = PyInt::from_i64(7);
         let base = StageBaseline {
@@ -940,6 +1046,54 @@ mod tests {
         );
         assert!(!dir.exists(), "the failure path removes the role's record");
         let _ = fs::remove_dir_all(&root);
+    }
+
+    /// Expected texts generated with CPython 3.14: `json.dumps(d, sort_keys=True, separators=(",", ":"))`.
+    #[test]
+    fn dict_keys_sort_by_their_own_type_and_print_as_text() {
+        let d = |pairs: Vec<(Value, Value)>| {
+            Cls::dict(pairs.into_iter().map(|(k, v)| (k, Cls::Json(v))).collect()).unwrap()
+        };
+        let ok = |c: &Cls| String::from_utf8(dumps_cls(c).unwrap()).unwrap();
+        assert_eq!(
+            ok(&d(vec![(json!(10), json!(1)), (json!(9), json!(2))])),
+            r#"{"9":2,"10":1}"#
+        );
+        assert_eq!(
+            ok(&d(vec![
+                (json!(true), json!("t")),
+                (json!(false), json!("f")),
+                (json!(2), json!(0))
+            ])),
+            r#"{"false":"f","true":"t","2":0}"#
+        );
+        // True and 1 are one key: the first key object, the last value
+        assert_eq!(
+            ok(&d(vec![(json!(1), json!("a")), (json!(true), json!("b"))])),
+            r#"{"1":"b"}"#
+        );
+        assert_eq!(
+            ok(&d(vec![(json!(false), json!("a")), (json!(0), json!("b"))])),
+            r#"{"false":"b"}"#
+        );
+        assert_eq!(ok(&d(vec![(json!(null), json!(1))])), r#"{"null":1}"#);
+        for (a, b, text) in [
+            (json!(1), json!("x"), "'str' and 'int'"),
+            (json!(null), json!("x"), "'str' and 'NoneType'"),
+            (json!(null), json!(1), "'int' and 'NoneType'"),
+        ] {
+            let e = dumps_cls(&d(vec![(a, json!(0)), (b, json!(0))])).unwrap_err();
+            assert_eq!(e.class(), "TypeError");
+            assert_eq!(
+                e.message(),
+                format!("'<' not supported between instances of {text}")
+            );
+        }
+        let e = Cls::dict(vec![(json!([1]), Cls::Json(json!(0)))]).unwrap_err();
+        assert_eq!(
+            e.message(),
+            "cannot use 'list' as a dict key (unhashable type: 'list')"
+        );
     }
 
     #[test]
