@@ -72,6 +72,7 @@ pub mod confirmation;
 pub mod defaults;
 pub mod dispositions;
 pub mod file_digests;
+pub mod gate_policy_seam;
 pub mod literals;
 pub mod manual_verdict;
 pub mod paths;
