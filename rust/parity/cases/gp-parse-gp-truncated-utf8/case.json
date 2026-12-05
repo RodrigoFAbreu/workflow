@@ -1,0 +1,19 @@
+{
+  "id": "gp-parse-gp-truncated-utf8",
+  "kind": "function",
+  "description": "_parse_gp: truncated-utf8",
+  "function": {
+    "python": "parity_wrappers.gp_parse_gp",
+    "rust_op": "gate_policy._parse_gp",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"gate_policy_floor\": \"Ã\"}"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

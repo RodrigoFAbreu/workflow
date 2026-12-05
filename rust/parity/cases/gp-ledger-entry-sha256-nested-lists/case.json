@@ -1,0 +1,26 @@
+{
+  "id": "gp-ledger-entry-sha256-nested-lists",
+  "kind": "function",
+  "description": "ledger_entry_sha256: nested-lists",
+  "function": {
+    "python": "workflow_gate_policy.ledger_entry_sha256",
+    "rust_op": "gate_policy.ledger_entry_sha256",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        []
+      ],
+      [
+        {}
+      ]
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

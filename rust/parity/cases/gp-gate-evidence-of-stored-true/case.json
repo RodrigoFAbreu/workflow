@@ -1,0 +1,21 @@
+{
+  "id": "gp-gate-evidence-of-stored-true",
+  "kind": "function",
+  "description": "gate_evidence_of: stored-true",
+  "function": {
+    "python": "workflow_gate_policy.gate_evidence_of",
+    "rust_op": "gate_policy.gate_evidence_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "gate_evidence": true
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

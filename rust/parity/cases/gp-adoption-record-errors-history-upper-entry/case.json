@@ -1,0 +1,30 @@
+{
+  "id": "gp-adoption-record-errors-history-upper-entry",
+  "kind": "function",
+  "description": "adoption_record_errors: history-upper-entry",
+  "function": {
+    "python": "workflow_gate_policy.adoption_record_errors",
+    "rust_op": "gate_policy.adoption_record_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "sha256": "f5b32ba65d146f425c17b3a194c684acf6c08bc9fd2c373c2465c45d4f433b2c",
+      "adopted_at": "2026-12-05T00:00:00Z",
+      "confirmation": "gate_policy f5b32ba65d14",
+      "policy": {
+        "schema_version": 1,
+        "human_approval": true
+      },
+      "history": [
+        "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

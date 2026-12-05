@@ -1,0 +1,22 @@
+{
+  "id": "gp-resolve-policy-all-human",
+  "kind": "function",
+  "description": "resolve_policy: all-human",
+  "function": {
+    "python": "workflow_gate_policy.resolve_policy",
+    "rust_op": "gate_policy.resolve_policy",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "human_approval": true
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

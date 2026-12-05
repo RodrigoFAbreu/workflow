@@ -1,0 +1,25 @@
+{
+  "id": "gp-is-retired-legacy-item-version-2-1",
+  "kind": "function",
+  "description": "is_retired_legacy_item: version-2-1",
+  "function": {
+    "python": "workflow_gate_policy.is_retired_legacy_item",
+    "rust_op": "gate_policy.is_retired_legacy_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "phase": "MILESTONE_COMPLETE",
+      "governing_workflow_version": "2.1",
+      "technical_approval": {
+        "basis": "LEGACY_V1"
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

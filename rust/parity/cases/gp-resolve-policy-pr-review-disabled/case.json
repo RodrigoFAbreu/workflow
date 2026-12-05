@@ -1,0 +1,23 @@
+{
+  "id": "gp-resolve-policy-pr-review-disabled",
+  "kind": "function",
+  "description": "resolve_policy: pr-review-disabled",
+  "function": {
+    "python": "workflow_gate_policy.resolve_policy",
+    "rust_op": "gate_policy.resolve_policy",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "pr_review": {
+        "enabled": false
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

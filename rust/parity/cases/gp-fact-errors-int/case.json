@@ -1,0 +1,21 @@
+{
+  "id": "gp-fact-errors-int",
+  "kind": "function",
+  "description": "_fact_errors: int",
+  "function": {
+    "python": "workflow_gate_policy._fact_errors",
+    "rust_op": "gate_policy._fact_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "lab",
+    3,
+    "x"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

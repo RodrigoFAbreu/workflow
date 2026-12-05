@@ -1,0 +1,27 @@
+{
+  "id": "gp-adoption-lowering-lower-require",
+  "kind": "function",
+  "description": "adoption_lowering: lower-require",
+  "function": {
+    "python": "workflow_gate_policy.adoption_lowering",
+    "rust_op": "gate_policy.adoption_lowering",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    null,
+    null,
+    {
+      "gates": {
+        "plan_approval": {
+          "require": []
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,19 @@
+{
+  "id": "gp-parse-policy-bytes-trailing",
+  "kind": "function",
+  "description": "_parse_policy_bytes: trailing",
+  "function": {
+    "python": "parity_wrappers.gp_parse_policy_bytes",
+    "rust_op": "gate_policy._parse_policy_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "{} x"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

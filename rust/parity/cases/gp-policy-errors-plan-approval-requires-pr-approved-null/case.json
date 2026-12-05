@@ -1,0 +1,25 @@
+{
+  "id": "gp-policy-errors-plan-approval-requires-pr-approved-null",
+  "kind": "function",
+  "description": "policy_errors: plan_approval-requires_pr_approved-null",
+  "function": {
+    "python": "workflow_gate_policy.policy_errors",
+    "rust_op": "gate_policy.policy_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "gates": {
+        "plan_approval": {
+          "requires_pr_approved": null
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

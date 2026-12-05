@@ -1,0 +1,50 @@
+{
+  "id": "gp-resolve-policy-full-valid",
+  "kind": "function",
+  "description": "resolve_policy: full-valid",
+  "function": {
+    "python": "workflow_gate_policy.resolve_policy",
+    "rust_op": "gate_policy.resolve_policy",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "human_approval": false,
+      "gates": {
+        "plan_approval": {
+          "human": true,
+          "require": []
+        },
+        "technical_approval": {
+          "human": false,
+          "require": [
+            "distinct_reviewer_models"
+          ]
+        },
+        "acceptance": {
+          "human": true,
+          "require_ci": false,
+          "requires_pr_approved": true,
+          "required_flows": [
+            "z",
+            "a\n",
+            "m"
+          ]
+        }
+      },
+      "pr_review": {
+        "enabled": false,
+        "reopen_on": [
+          "checks_failed"
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

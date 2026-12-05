@@ -1,0 +1,22 @@
+{
+  "id": "gp-distinct-reviewer-models-manual-true",
+  "kind": "function",
+  "description": "distinct_reviewer_models: manual-true",
+  "function": {
+    "python": "workflow_gate_policy.distinct_reviewer_models",
+    "rust_op": "gate_policy.distinct_reviewer_models",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "reviewer_model": "a"
+    },
+    true
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

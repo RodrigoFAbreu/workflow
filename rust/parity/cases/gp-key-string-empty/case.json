@@ -1,0 +1,19 @@
+{
+  "id": "gp-key-string-empty",
+  "kind": "function",
+  "description": "key_string: empty",
+  "function": {
+    "python": "parity_wrappers.gp_key_string",
+    "rust_op": "gate_policy.key_string",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    []
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

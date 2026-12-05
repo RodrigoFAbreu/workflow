@@ -1,0 +1,76 @@
+{
+  "id": "gp-tightened-fields-set-leaf-bool-int",
+  "kind": "function",
+  "description": "tightened_fields: set-leaf-bool-int",
+  "function": {
+    "python": "workflow_gate_policy.tightened_fields",
+    "rust_op": "gate_policy.tightened_fields",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "plan_approval": {
+        "human": false,
+        "require": [
+          "distinct_reviewer_models"
+        ]
+      },
+      "technical_approval": {
+        "human": false,
+        "require": [
+          "distinct_reviewer_models"
+        ]
+      },
+      "acceptance": {
+        "human": false,
+        "require_ci": true,
+        "required_flows": [
+          true,
+          1,
+          0
+        ],
+        "requires_pr_approved": false
+      },
+      "pr_review": {
+        "enabled": true,
+        "reopen_on": [
+          "changes_requested",
+          "checks_failed"
+        ]
+      }
+    },
+    {
+      "plan_approval": {
+        "human": false,
+        "require": [
+          "distinct_reviewer_models"
+        ]
+      },
+      "technical_approval": {
+        "human": false,
+        "require": [
+          "distinct_reviewer_models"
+        ]
+      },
+      "acceptance": {
+        "human": false,
+        "require_ci": true,
+        "required_flows": [],
+        "requires_pr_approved": false
+      },
+      "pr_review": {
+        "enabled": true,
+        "reopen_on": [
+          "changes_requested",
+          "checks_failed"
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

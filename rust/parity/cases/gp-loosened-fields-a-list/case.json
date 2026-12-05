@@ -1,0 +1,48 @@
+{
+  "id": "gp-loosened-fields-a-list",
+  "kind": "function",
+  "description": "loosened_fields: a-list",
+  "function": {
+    "python": "workflow_gate_policy.loosened_fields",
+    "rust_op": "gate_policy.loosened_fields",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      1
+    ],
+    {
+      "plan_approval": {
+        "human": false,
+        "require": [
+          "distinct_reviewer_models"
+        ]
+      },
+      "technical_approval": {
+        "human": false,
+        "require": [
+          "distinct_reviewer_models"
+        ]
+      },
+      "acceptance": {
+        "human": false,
+        "require_ci": true,
+        "required_flows": [],
+        "requires_pr_approved": false
+      },
+      "pr_review": {
+        "enabled": true,
+        "reopen_on": [
+          "changes_requested",
+          "checks_failed"
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

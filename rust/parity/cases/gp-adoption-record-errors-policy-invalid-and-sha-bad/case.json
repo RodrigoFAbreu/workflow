@@ -1,0 +1,29 @@
+{
+  "id": "gp-adoption-record-errors-policy-invalid-and-sha-bad",
+  "kind": "function",
+  "description": "adoption_record_errors: policy-invalid-and-sha-bad",
+  "function": {
+    "python": "workflow_gate_policy.adoption_record_errors",
+    "rust_op": "gate_policy.adoption_record_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "sha256": "x",
+      "adopted_at": "2026-12-05T00:00:00Z",
+      "confirmation": "gate_policy f5b32ba65d14",
+      "policy": [
+        1
+      ],
+      "history": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

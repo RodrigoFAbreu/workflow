@@ -1,0 +1,19 @@
+{
+  "id": "gp-parse-policy-bytes-valid-default",
+  "kind": "function",
+  "description": "_parse_policy_bytes: valid-default",
+  "function": {
+    "python": "parity_wrappers.gp_parse_policy_bytes",
+    "rust_op": "gate_policy._parse_policy_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"schema_version\": 1, \"human_approval\": false, \"gates\": {\"plan_approval\": {\"require\": [\"distinct_reviewer_models\"]}, \"technical_approval\": {\"require\": [\"distinct_reviewer_models\"]}, \"acceptance\": {\"require_ci\": true, \"requires_pr_approved\": false, \"required_flows\": []}}, \"pr_review\": {\"enabled\": true, \"reopen_on\": [\"changes_requested\", \"checks_failed\"]}}"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

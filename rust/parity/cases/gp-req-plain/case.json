@@ -1,0 +1,21 @@
+{
+  "id": "gp-req-plain",
+  "kind": "function",
+  "description": "_req: plain",
+  "function": {
+    "python": "workflow_gate_policy._req",
+    "rust_op": "gate_policy._req",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "x",
+    true,
+    "d"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

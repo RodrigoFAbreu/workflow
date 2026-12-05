@@ -1,0 +1,21 @@
+{
+  "id": "ps-validate-gate-policy-state-fields-gp1-native-adoption-list",
+  "kind": "function",
+  "description": "e2e_gate_policy_state_fields: native-adoption-list",
+  "function": {
+    "python": "workflow_state._validate_gate_policy_state_fields",
+    "rust_op": "pure_state._validate_gate_policy_state_fields",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "gate_policy_adoption": []
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

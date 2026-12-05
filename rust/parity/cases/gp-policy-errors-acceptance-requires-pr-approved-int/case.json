@@ -1,0 +1,25 @@
+{
+  "id": "gp-policy-errors-acceptance-requires-pr-approved-int",
+  "kind": "function",
+  "description": "policy_errors: acceptance-requires_pr_approved-int",
+  "function": {
+    "python": "workflow_gate_policy.policy_errors",
+    "rust_op": "gate_policy.policy_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "gates": {
+        "acceptance": {
+          "requires_pr_approved": 1
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

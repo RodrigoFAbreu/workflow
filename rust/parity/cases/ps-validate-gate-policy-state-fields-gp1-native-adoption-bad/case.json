@@ -1,0 +1,32 @@
+{
+  "id": "ps-validate-gate-policy-state-fields-gp1-native-adoption-bad",
+  "kind": "function",
+  "description": "e2e_gate_policy_state_fields: native-adoption-bad",
+  "function": {
+    "python": "workflow_state._validate_gate_policy_state_fields",
+    "rust_op": "pure_state._validate_gate_policy_state_fields",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "gate_policy_adoption": {
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "adopted_at": "2026-12-05T00:00:00Z",
+        "confirmation": "gate_policy f5b32ba65d14",
+        "policy": {
+          "schema_version": 1,
+          "human_approval": true
+        },
+        "history": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

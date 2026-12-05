@@ -1,0 +1,28 @@
+{
+  "id": "gp-gate-evidence-errors-empty-evidence",
+  "kind": "function",
+  "description": "gate_evidence_errors: empty-evidence",
+  "function": {
+    "python": "workflow_gate_policy.gate_evidence_errors",
+    "rust_op": "gate_policy.gate_evidence_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "functional": {},
+      "pr": null,
+      "pr_reported": null,
+      "pr_keys": {
+        "reopened_for": [],
+        "applied": [],
+        "ingest_seq": 0
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

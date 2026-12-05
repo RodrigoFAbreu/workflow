@@ -1,0 +1,50 @@
+{
+  "id": "gp-pr-key-actionable-provenance-null",
+  "kind": "function",
+  "description": "pr_key_actionable: provenance-null",
+  "function": {
+    "python": "workflow_gate_policy.pr_key_actionable",
+    "rust_op": "gate_policy.pr_key_actionable",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "pr_review": {
+        "enabled": true,
+        "reopen_on": [
+          "changes_requested",
+          "checks_failed"
+        ]
+      }
+    },
+    {
+      "pr": {
+        "number": 7
+      },
+      "state": "open",
+      "head": "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+      "review_decision": "APPROVED",
+      "reviewed_head": "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+      "checks": {
+        "state": "success",
+        "failing": []
+      },
+      "review_id": 11,
+      "findings": [],
+      "identity_at_head": "I",
+      "observed_at": "t",
+      "fact_id": "f",
+      "ingest_seq": 2,
+      "provenance": null,
+      "repository": "o/r",
+      "queried_commit": "q"
+    },
+    "x"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

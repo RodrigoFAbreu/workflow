@@ -1,0 +1,19 @@
+{
+  "id": "gp-parse-gp-bom",
+  "kind": "function",
+  "description": "_parse_gp: bom",
+  "function": {
+    "python": "parity_wrappers.gp_parse_gp",
+    "rust_op": "gate_policy._parse_gp",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "ï»¿{\"gate_policy_floor\": 1}"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,24 @@
+{
+  "id": "gp-policy-errors-unknown-top-keys",
+  "kind": "function",
+  "description": "policy_errors: unknown-top-keys",
+  "function": {
+    "python": "workflow_gate_policy.policy_errors",
+    "rust_op": "gate_policy.policy_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "zeta": 1,
+      "alpha": 2,
+      "Beta": 3,
+      "é": 4
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

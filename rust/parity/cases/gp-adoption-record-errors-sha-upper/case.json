@@ -1,0 +1,30 @@
+{
+  "id": "gp-adoption-record-errors-sha-upper",
+  "kind": "function",
+  "description": "adoption_record_errors: sha-upper",
+  "function": {
+    "python": "workflow_gate_policy.adoption_record_errors",
+    "rust_op": "gate_policy.adoption_record_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "sha256": "F5B32BA65D146F425C17B3A194C684ACF6C08BC9FD2C373C2465C45D4F433B2C",
+      "adopted_at": "2026-12-05T00:00:00Z",
+      "confirmation": "gate_policy f5b32ba65d14",
+      "policy": {
+        "schema_version": 1,
+        "human_approval": true
+      },
+      "history": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

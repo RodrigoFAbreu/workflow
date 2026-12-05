@@ -1,0 +1,39 @@
+{
+  "id": "gp-resolved-errors-missing-section",
+  "kind": "function",
+  "description": "resolved_errors: missing-section",
+  "function": {
+    "python": "workflow_gate_policy.resolved_errors",
+    "rust_op": "gate_policy.resolved_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "plan_approval": {
+        "human": false,
+        "require": [
+          "distinct_reviewer_models"
+        ]
+      },
+      "technical_approval": {
+        "human": false,
+        "require": [
+          "distinct_reviewer_models"
+        ]
+      },
+      "pr_review": {
+        "enabled": true,
+        "reopen_on": [
+          "changes_requested",
+          "checks_failed"
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

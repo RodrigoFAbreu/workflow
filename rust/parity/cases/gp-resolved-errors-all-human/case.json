@@ -1,0 +1,45 @@
+{
+  "id": "gp-resolved-errors-all-human",
+  "kind": "function",
+  "description": "resolved_errors: all-human",
+  "function": {
+    "python": "workflow_gate_policy.resolved_errors",
+    "rust_op": "gate_policy.resolved_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "plan_approval": {
+        "human": true,
+        "require": [
+          "distinct_reviewer_models"
+        ]
+      },
+      "technical_approval": {
+        "human": true,
+        "require": [
+          "distinct_reviewer_models"
+        ]
+      },
+      "acceptance": {
+        "human": true,
+        "require_ci": true,
+        "required_flows": [],
+        "requires_pr_approved": false
+      },
+      "pr_review": {
+        "enabled": true,
+        "reopen_on": [
+          "changes_requested",
+          "checks_failed"
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

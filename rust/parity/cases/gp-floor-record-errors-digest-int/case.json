@@ -1,0 +1,50 @@
+{
+  "id": "gp-floor-record-errors-digest-int",
+  "kind": "function",
+  "description": "floor_record_errors: digest-int",
+  "function": {
+    "python": "workflow_gate_policy.floor_record_errors",
+    "rust_op": "gate_policy.floor_record_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "policy": {
+        "plan_approval": {
+          "human": false,
+          "require": [
+            "distinct_reviewer_models"
+          ]
+        },
+        "technical_approval": {
+          "human": false,
+          "require": [
+            "distinct_reviewer_models"
+          ]
+        },
+        "acceptance": {
+          "human": false,
+          "require_ci": true,
+          "required_flows": [],
+          "requires_pr_approved": false
+        },
+        "pr_review": {
+          "enabled": true,
+          "reopen_on": [
+            "changes_requested",
+            "checks_failed"
+          ]
+        }
+      },
+      "digest": 1,
+      "recorded_at": "2026-12-05T00:00:00Z",
+      "observed": []
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

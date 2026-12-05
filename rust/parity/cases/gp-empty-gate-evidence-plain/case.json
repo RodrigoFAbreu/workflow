@@ -1,0 +1,17 @@
+{
+  "id": "gp-empty-gate-evidence-plain",
+  "kind": "function",
+  "description": "empty_gate_evidence: plain",
+  "function": {
+    "python": "workflow_gate_policy.empty_gate_evidence",
+    "rust_op": "gate_policy.empty_gate_evidence",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,23 @@
+{
+  "id": "gp-key-string-bool",
+  "kind": "function",
+  "description": "key_string: bool",
+  "function": {
+    "python": "parity_wrappers.gp_key_string",
+    "rust_op": "gate_policy.key_string",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      true,
+      false,
+      null
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

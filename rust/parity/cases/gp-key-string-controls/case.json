@@ -1,0 +1,21 @@
+{
+  "id": "gp-key-string-controls",
+  "kind": "function",
+  "description": "key_string: controls",
+  "function": {
+    "python": "parity_wrappers.gp_key_string",
+    "rust_op": "gate_policy.key_string",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "\t\n\u0000\"\\"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

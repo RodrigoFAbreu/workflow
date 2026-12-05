@@ -1,0 +1,20 @@
+{
+  "id": "gp-validate-gate-policy-confirmation-ok",
+  "kind": "function",
+  "description": "validate_gate_policy_confirmation: ok",
+  "function": {
+    "python": "workflow_gate_policy.validate_gate_policy_confirmation",
+    "rust_op": "gate_policy.validate_gate_policy_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "gate_policy e65bd47f03eb",
+    "e65bd47f03eb897d021b9eeba372c6030061b0f455b3fa7f856119f8c1715a85"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

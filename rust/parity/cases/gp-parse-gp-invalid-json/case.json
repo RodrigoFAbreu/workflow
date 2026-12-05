@@ -1,0 +1,19 @@
+{
+  "id": "gp-parse-gp-invalid-json",
+  "kind": "function",
+  "description": "_parse_gp: invalid-json",
+  "function": {
+    "python": "parity_wrappers.gp_parse_gp",
+    "rust_op": "gate_policy._parse_gp",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"gate_policy_adoption\": }"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

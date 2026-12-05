@@ -1,0 +1,19 @@
+{
+  "id": "gp-next-seq-keys-missing",
+  "kind": "function",
+  "description": "_next_seq: keys-missing",
+  "function": {
+    "python": "parity_wrappers.gp_next_seq",
+    "rust_op": "gate_policy._next_seq",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {}
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

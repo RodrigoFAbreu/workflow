@@ -1,0 +1,20 @@
+{
+  "id": "gp-parse-gp-lone-surrogate-pinned-divergence",
+  "kind": "function",
+  "description": "_parse_gp: a lone surrogate escape in a state blob",
+  "function": {
+    "python": "parity_wrappers.gp_parse_gp",
+    "rust_op": "gate_policy._parse_gp",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"gate_policy_floor\": \"\\ud800\"}"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "defect": "DIV-LONE-SURROGATE"
+}

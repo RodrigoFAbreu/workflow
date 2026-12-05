@@ -1,0 +1,21 @@
+{
+  "id": "gp-reviewer-family-list",
+  "kind": "function",
+  "description": "reviewer_family: list",
+  "function": {
+    "python": "workflow_gate_policy.reviewer_family",
+    "rust_op": "gate_policy.reviewer_family",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "a"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

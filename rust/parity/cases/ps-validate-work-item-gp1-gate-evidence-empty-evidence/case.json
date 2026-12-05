@@ -1,0 +1,41 @@
+{
+  "id": "ps-validate-work-item-gp1-gate-evidence-empty-evidence",
+  "kind": "function",
+  "description": "e2e_validate_work_item: gate-evidence-empty-evidence",
+  "function": {
+    "python": "workflow_state._validate_work_item",
+    "rust_op": "pure_state._validate_work_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi-1",
+    {
+      "work_item_id": "wi-1",
+      "work_item_type": "process",
+      "work_item_kind": "process",
+      "phase": "IMPLEMENTING",
+      "feedback_layout": "scoped",
+      "governing_workflow_version": "2.2",
+      "plan_revision": 1,
+      "plan_path": null,
+      "registry_path": null,
+      "mapping_path": null,
+      "gate_evidence": {
+        "functional": {},
+        "pr": null,
+        "pr_reported": null,
+        "pr_keys": {
+          "reopened_for": [],
+          "applied": [],
+          "ingest_seq": 0
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,19 @@
+{
+  "id": "gp-adoption-record-errors-record-one",
+  "kind": "function",
+  "description": "adoption_record_errors: record-one",
+  "function": {
+    "python": "workflow_gate_policy.adoption_record_errors",
+    "rust_op": "gate_policy.adoption_record_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    1
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,56 @@
+{
+  "id": "gp-effective-floor-of-floor-wins",
+  "kind": "function",
+  "description": "_effective_floor_of: floor-wins",
+  "function": {
+    "python": "workflow_gate_policy._effective_floor_of",
+    "rust_op": "gate_policy._effective_floor_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "policy": {
+        "gates": {
+          "plan_approval": {
+            "require": []
+          }
+        }
+      }
+    },
+    {
+      "policy": {
+        "plan_approval": {
+          "human": true,
+          "require": [
+            "distinct_reviewer_models"
+          ]
+        },
+        "technical_approval": {
+          "human": true,
+          "require": [
+            "distinct_reviewer_models"
+          ]
+        },
+        "acceptance": {
+          "human": true,
+          "require_ci": true,
+          "required_flows": [],
+          "requires_pr_approved": false
+        },
+        "pr_review": {
+          "enabled": true,
+          "reopen_on": [
+            "changes_requested",
+            "checks_failed"
+          ]
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

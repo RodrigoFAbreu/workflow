@@ -1,0 +1,21 @@
+{
+  "id": "gp-next-seq-keys-list",
+  "kind": "function",
+  "description": "_next_seq: keys-list",
+  "function": {
+    "python": "parity_wrappers.gp_next_seq",
+    "rust_op": "gate_policy._next_seq",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "pr_keys": []
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,25 @@
+{
+  "id": "gp-gate-mode-gate-str",
+  "kind": "function",
+  "description": "gate_mode: gate-str",
+  "function": {
+    "python": "workflow_gate_policy.gate_mode",
+    "rust_op": "gate_policy.gate_mode",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "policy": {
+        "plan_approval": "x"
+      }
+    },
+    "plan_approval",
+    "2.2"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

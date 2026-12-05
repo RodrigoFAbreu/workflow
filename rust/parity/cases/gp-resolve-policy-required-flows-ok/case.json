@@ -1,0 +1,29 @@
+{
+  "id": "gp-resolve-policy-required-flows-ok",
+  "kind": "function",
+  "description": "resolve_policy: required-flows-ok",
+  "function": {
+    "python": "workflow_gate_policy.resolve_policy",
+    "rust_op": "gate_policy.resolve_policy",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "gates": {
+        "acceptance": {
+          "required_flows": [
+            "a",
+            "b-c_d",
+            "0"
+          ]
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

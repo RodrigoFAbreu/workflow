@@ -1,0 +1,21 @@
+{
+  "id": "gp-adoption-merge-notice-list",
+  "kind": "function",
+  "description": "adoption_merge_notice: list",
+  "function": {
+    "python": "workflow_gate_policy.adoption_merge_notice",
+    "rust_op": "gate_policy.adoption_merge_notice",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "sha256"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

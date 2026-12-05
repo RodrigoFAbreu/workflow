@@ -1,0 +1,22 @@
+{
+  "id": "gp-distinct-reviewer-models-local-missing",
+  "kind": "function",
+  "description": "distinct_reviewer_models: local-missing",
+  "function": {
+    "python": "workflow_gate_policy.distinct_reviewer_models",
+    "rust_op": "gate_policy.distinct_reviewer_models",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    null,
+    {
+      "reviewer_model": "openai/x"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

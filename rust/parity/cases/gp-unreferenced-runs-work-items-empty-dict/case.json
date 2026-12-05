@@ -1,0 +1,21 @@
+{
+  "id": "gp-unreferenced-runs-work-items-empty-dict",
+  "kind": "function",
+  "description": "unreferenced_runs: work-items-empty-dict",
+  "function": {
+    "python": "workflow_gate_policy.unreferenced_runs",
+    "rust_op": "gate_policy.unreferenced_runs",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {}
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

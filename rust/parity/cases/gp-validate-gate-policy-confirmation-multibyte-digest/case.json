@@ -1,0 +1,20 @@
+{
+  "id": "gp-validate-gate-policy-confirmation-multibyte-digest",
+  "kind": "function",
+  "description": "validate_gate_policy_confirmation: multibyte-digest",
+  "function": {
+    "python": "workflow_gate_policy.validate_gate_policy_confirmation",
+    "rust_op": "gate_policy.validate_gate_policy_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "gate_policy ééééééééééééx",
+    "éééééééééééééé"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

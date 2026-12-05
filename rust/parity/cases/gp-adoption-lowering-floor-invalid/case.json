@@ -1,0 +1,27 @@
+{
+  "id": "gp-adoption-lowering-floor-invalid",
+  "kind": "function",
+  "description": "adoption_lowering: floor-invalid",
+  "function": {
+    "python": "workflow_gate_policy.adoption_lowering",
+    "rust_op": "gate_policy.adoption_lowering",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    null,
+    {
+      "policy": {}
+    },
+    {
+      "pr_review": {
+        "enabled": false
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
