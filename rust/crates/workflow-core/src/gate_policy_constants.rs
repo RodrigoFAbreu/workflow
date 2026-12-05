@@ -142,17 +142,17 @@ pub const _FORGE_BLOCK_FIELDS: &[&str] = &["source", "query", "repository", "que
 /// `workflow_gate_policy.py` line 1383 (tuple).
 pub const _FACT_FIELDS: &[&str] = &["pr", "state", "head", "review_decision", "reviewed_head", "checks", "review_id", "findings"];
 
-/// `workflow_gate_policy.py` line 1769 (tuple).
+/// `workflow_gate_policy.py` line 1772 (tuple).
 pub const INVALIDATION_RULES: Lit = Lit::Seq(&[Lit::Map(&[(Lit::Str("id"), Lit::Str("merged")), (Lit::Str("stays"), Lit::Seq(&[Lit::Str("plan_approval"), Lit::Str("technical_approval"), Lit::Str("functional")])), (Lit::Str("stale"), Lit::Seq(&[])), (Lit::Str("effect"), Lit::Str("recorded; a reopen is refused (pr_merged)"))]), Lit::Map(&[(Lit::Str("id"), Lit::Str("closed")), (Lit::Str("stays"), Lit::Seq(&[Lit::Str("plan_approval"), Lit::Str("technical_approval"), Lit::Str("functional")])), (Lit::Str("stale"), Lit::Seq(&[])), (Lit::Str("effect"), Lit::Str("recorded; requires_pr_approved blocks (pr_closed)"))]), Lit::Map(&[(Lit::Str("id"), Lit::Str("ahead")), (Lit::Str("stays"), Lit::Seq(&[Lit::Str("plan_approval")])), (Lit::Str("stale"), Lit::Seq(&[Lit::Str("functional"), Lit::Str("pr_facts")])), (Lit::Str("effect"), Lit::Str("cause content_changed; technical review and full functional validation repeat"))]), Lit::Map(&[(Lit::Str("id"), Lit::Str("behind")), (Lit::Str("stays"), Lit::Seq(&[Lit::Str("plan_approval"), Lit::Str("technical_approval"), Lit::Str("functional")])), (Lit::Str("stale"), Lit::Seq(&[Lit::Str("pr_fact")])), (Lit::Str("effect"), Lit::Str("recorded only; not actionable; automatic acceptance blocked until a fact for the current head"))]), Lit::Map(&[(Lit::Str("id"), Lit::Str("changes_requested")), (Lit::Str("stays"), Lit::Seq(&[Lit::Str("plan_approval"), Lit::Str("technical_approval"), Lit::Str("functional")])), (Lit::Str("stale"), Lit::Seq(&[])), (Lit::Str("effect"), Lit::Str("cause changes_requested"))]), Lit::Map(&[(Lit::Str("id"), Lit::Str("checks_failed")), (Lit::Str("stays"), Lit::Seq(&[Lit::Str("plan_approval"), Lit::Str("technical_approval"), Lit::Str("functional")])), (Lit::Str("stale"), Lit::Seq(&[])), (Lit::Str("effect"), Lit::Str("cause checks_failed"))]), Lit::Map(&[(Lit::Str("id"), Lit::Str("approved")), (Lit::Str("stays"), Lit::Seq(&[Lit::Str("plan_approval"), Lit::Str("technical_approval"), Lit::Str("functional")])), (Lit::Str("stale"), Lit::Seq(&[])), (Lit::Str("effect"), Lit::Str("recorded; satisfies pr_approved when the head is current"))]), Lit::Map(&[(Lit::Str("id"), Lit::Str("head_changed_same_identity")), (Lit::Str("stays"), Lit::Seq(&[Lit::Str("plan_approval"), Lit::Str("technical_approval"), Lit::Str("functional")])), (Lit::Str("stale"), Lit::Seq(&[Lit::Str("pr_facts")])), (Lit::Str("effect"), Lit::Str("none; new facts are awaited"))])]);
 
-/// `workflow_gate_policy.py` line 1834 (tuple).
+/// `workflow_gate_policy.py` line 1837 (tuple).
 pub const ACCEPTANCE_REQUIREMENT_IDS: &[&str] = &["checkpoints_complete", "technical_approval_current", "functional_flows_passed", "pr_fact_current", "no_standing_pr_objection", "ci_green", "pr_approved"];
 
-/// `workflow_gate_policy.py` line 1839 (str).
+/// `workflow_gate_policy.py` line 1842 (str).
 pub const OBTAINABLE_FUNCTIONAL: &str = "functional_evidence";
 
-/// `workflow_gate_policy.py` line 1840 (str).
+/// `workflow_gate_policy.py` line 1843 (str).
 pub const OBTAINABLE_PR: &str = "pr_review_result";
 
-/// `workflow_gate_policy.py` line 1841 (dict, insertion order).
+/// `workflow_gate_policy.py` line 1844 (dict, insertion order).
 pub const ACCEPTANCE_TRUST: Lit = Lit::Map(&[(Lit::Str("review_verdicts"), Lit::Str("orchestrator")), (Lit::Str("functional_evidence"), Lit::Str("orchestrator")), (Lit::Str("pr_fact"), Lit::Str("workflow_gh"))]);
