@@ -546,6 +546,12 @@ pub fn dispatch(
                 |(digest, projection)| json(Value::Array(vec![digest.into(), projection])),
             )
         }
+        // `list(frozenset(src) - frozenset(excluded))`: the order CPython 3.14 iterates a set difference
+        "set_difference" => {
+            let src = tri!(set_arg(&a, 0, "src")?);
+            let excluded = tri!(set_arg(&a, 1, "excluded")?);
+            json(Value::Array(src.difference(&excluded)))
+        }
         "current_worktree_root_and_head" => {
             let root = Path::new(a.string(0, "repo_root")?);
             run_setup(&a, root)?;

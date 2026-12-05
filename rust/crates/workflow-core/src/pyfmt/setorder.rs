@@ -107,6 +107,20 @@ impl Table {
         }
     }
 
+    /// A member whose slot is unknown (a str): counted, not placed. Growth is the same as `add`'s.
+    fn add_phantom(&mut self) {
+        self.fill += 1;
+        self.used += 1;
+        if self.fill * 5 >= self.mask() * 3 {
+            let minused = if self.used > 50000 {
+                self.used * 2
+            } else {
+                self.used * 4
+            };
+            self.resize(minused);
+        }
+    }
+
     /// `set_insert_clean` into a table known to hold no equal key.
     fn insert_clean(slots: &mut [Slot], hash: i64, key: PyKey, value: Value) {
         let mask = slots.len() - 1;
@@ -276,20 +290,23 @@ impl OrderedSet {
         };
         let has_str = items.iter().any(|v| matches!(v, Value::String(_)));
         let mut document: Vec<(PyKey, Value)> = Vec::new();
-        if !has_str && dict && (table.fill + items.len()) * 5 >= table.mask() * 3 {
+        if dict && (table.fill + items.len()) * 5 >= table.mask() * 3 {
             table.resize((table.used + items.len()) * 2);
         }
         for v in items {
             let Ok(key) = super::ops::py_key(v, super::ops::Hashing::SetElement) else {
                 continue;
             };
-            if !document.iter().any(|(k, _)| *k == key) {
-                document.push((key.clone(), v.clone()));
+            if document.iter().any(|(k, _)| *k == key) {
+                continue;
             }
-            if !has_str {
-                if let Some(hash) = py_hash(v) {
-                    table.add(hash, key, v.clone());
-                }
+            document.push((key.clone(), v.clone()));
+            if v.is_string() {
+                // a str's slot follows the hash seed: it counts toward `fill`, `used` and so the
+                // table size, and occupies no slot (DIV-HASH-SEED-ORDER: only collisions)
+                table.add_phantom();
+            } else if let Some(hash) = py_hash(v) {
+                table.add(hash, key, v.clone());
             }
         }
         OrderedSet {
@@ -329,21 +346,34 @@ impl OrderedSet {
     pub fn difference_single(&self, excluded: &Value) -> Vec<Value> {
         let key = super::ops::py_key(excluded, super::ops::Hashing::SetElement).ok();
         if self.has_str {
-            return self.survivors(|k| key.as_ref() != Some(k));
+            return self.survivors(1, |k| key.as_ref() != Some(k));
         }
         difference_of(&self.table, 1, |k| key.as_ref() == Some(k))
     }
 
     /// The members of a str-holding set that `keep` keeps, in iteration order. While a str
     /// survives its real slot follows the hash seed: document order (DIV-HASH-SEED-ORDER). When
-    /// none survives, CPython's difference is a table of the survivors alone, whose slot order
-    /// is seed-independent (the str only shifted collisions in the source): the survivors are
-    /// inserted in document order into a fresh table and listed in its slot order.
-    fn survivors(&self, keep: impl Fn(&PyKey) -> bool) -> Vec<Value> {
+    /// none survives, the order is CPython's `set_difference` on a source whose str members are
+    /// phantoms (counted, not placed): its two strategies, with the table size the real one gets;
+    /// only slot collisions with a str's slot depend on the seed (DIV-HASH-SEED-ORDER).
+    fn survivors(&self, other_len: usize, keep: impl Fn(&PyKey) -> bool) -> Vec<Value> {
         let kept: Vec<&(PyKey, Value)> = self.document.iter().filter(|(k, _)| keep(k)).collect();
         if kept.iter().any(|(_, v)| v.is_string()) {
             return kept.into_iter().map(|(_, v)| v.clone()).collect();
         }
+        if (self.table.used >> 2) > other_len {
+            // `set_copy_and_difference`: a copy of the source table (sized by the whole source,
+            // the str included), then the removed members discarded
+            let mut result = self.table.copy();
+            for (k, v) in self.document.iter().filter(|(k, _)| !keep(k)) {
+                match py_hash(v) {
+                    Some(hash) => result.discard(hash, k),
+                    None => result.used -= 1,
+                }
+            }
+            return result.entries().into_iter().map(|(_, _, v)| v).collect();
+        }
+        // otherwise a new set of the survivors, added in the source's iteration order
         let mut table = Table::new();
         for (k, v) in &kept {
             if let Some(hash) = py_hash(v) {
@@ -390,7 +420,7 @@ impl OrderedSet {
             }
         }
         if self.has_str {
-            return self.survivors(|k| !keys.contains(k));
+            return self.survivors(distinct.len(), |k| !keys.contains(k));
         }
         difference_of(&self.table, distinct.len(), |k| keys.contains(k))
     }
@@ -398,7 +428,7 @@ impl OrderedSet {
     /// `self - other` as the elements in iteration order.
     pub fn difference(&self, other: &OrderedSet) -> Vec<Value> {
         if self.has_str {
-            return self.survivors(|k| !other.document.iter().any(|(d, _)| d == k));
+            return self.survivors(other.len(), |k| !other.document.iter().any(|(d, _)| d == k));
         }
         difference_of(&self.table, other.len(), |k| {
             other.document.iter().any(|(d, _)| d == k)
@@ -500,6 +530,26 @@ mod tests {
             set.difference_values(&items(&serde_json::json!([2]))),
             items(&serde_json::json!(["a", null, true]))
         );
+    }
+
+    #[test]
+    fn the_copy_strategy_keeps_the_table_size_of_the_whole_source() {
+        // CPython 3.14.10, every seed: list(frozenset(['a', None, 2, True] + list(range(3, 15))) - {'a'})
+        // is [True, 2, 3, ..., 14, None]: the source has 16 members, 16 >> 2 > 1, so the result is a
+        // copy of a 32-slot table, not a fresh 16-slot one
+        let mut v = vec![
+            serde_json::json!("a"),
+            Value::Null,
+            serde_json::json!(2),
+            serde_json::json!(true),
+        ];
+        v.extend((3..15).map(|i| serde_json::json!(i)));
+        let set = OrderedSet::new(SetSource::Iterable(&v));
+        let got = set.difference_values(&[serde_json::json!("a")]);
+        let mut want = vec![serde_json::json!(true)];
+        want.extend((2..15).map(|i| serde_json::json!(i)));
+        want.push(Value::Null);
+        assert_eq!(got, want);
     }
 
     #[test]

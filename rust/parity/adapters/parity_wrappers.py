@@ -776,6 +776,11 @@ def fg_compute_review_content_id_plan_stage_at_commit_for_work_item(
         Path(repo_root), work_item_id, commit, base=base)
 
 
+def fg_set_difference(src, excluded):
+    """The order CPython iterates `frozenset(src) - frozenset(excluded)` in."""
+    return list(frozenset(src) - frozenset(excluded))
+
+
 def fg_current_worktree_root_and_head(repo_root, setup=None):
     _fg_setup(repo_root, setup)
     return list(fp.current_worktree_root_and_head(Path(repo_root)))
