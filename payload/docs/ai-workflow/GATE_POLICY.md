@@ -354,6 +354,21 @@ Who is believed, stated plainly.
   it is recorded, can only trigger the Workflow's own query, and never decides
   a pull-request state, a reopening, completion or acceptance. It never
   satisfies `pr_fact_current`, `ci_green` or `pr_approved`.
+- **A pull-request review counts only when its author has write access**,
+  the same reviewers GitHub's review decision counts: the repository owner,
+  or a collaborator on a user-owned repository. The Workflow learns the
+  owner's type from a second fixed query, `gh repo view <owner>/<name> --json
+  isInOrganization`, run with the same `gh` and timeout; when it fails or
+  answers anything but that one key with `true` or `false`, the type is
+  unknown and only the owner's reviews count, and the fact is still stored. A
+  review the Workflow cannot attribute (no author, or an author association
+  other than those) does not count, and neither does any review of a pull
+  request listing 100 or more, the page cap of the reviews `gh pr list`
+  returns. A review that does not count never sets the fact's reviewed head,
+  review id or `findings`; the review decision stays as GitHub reports it. An
+  orchestrator's reported fact counts only the owner's reviews. The stored
+  fact records the owner-type query (`owner_argv`, `owner_type`,
+  `owner_raw_sha256`); a fact stored by an earlier release keeps validating.
 - **A gate that cannot decide blocks.** When `gh` is not installed or not
   authenticated (`forge_unavailable`), times out, prints something unexpected,
   names another repository, finds more than one open pull request, a full page
