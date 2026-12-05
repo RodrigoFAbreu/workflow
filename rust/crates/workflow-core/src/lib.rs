@@ -12,6 +12,7 @@ pub mod fingerprint_io;
 pub mod fingerprint_manifest;
 pub mod fingerprint_ops;
 pub mod fingerprint_staging;
+pub mod fingerprint_worktree;
 pub mod git;
 pub mod git_fingerprint;
 pub mod git_state;

@@ -1,0 +1,50 @@
+{
+  "id": "fg-wman-basic",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg_compute_review_content_manifest_plan_stage_worktree",
+    "rust_op": "git.compute_review_content_manifest_plan_stage_worktree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [
+      "README.md",
+      "src/a.txt"
+    ]
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n",
+          "a.txt": "a\n",
+          "sub/b.txt": "b\n",
+          "src/b.txt": "b\n",
+          "src/a.txt": "a\n",
+          "sp ace.txt": "s\n",
+          "docs/é.md": "e\n",
+          "q\"uote.txt": "q\n",
+          "empty.txt": "",
+          "bin.dat": {
+            "base64": "AAEC/w=="
+          },
+          "a*b": "g\n",
+          "crlf.txt": "a\r\nb\r\n",
+          "run.sh": "#!/bin/sh\n"
+        },
+        "message": "c0\n",
+        "tag": "v0"
+      }
+    ],
+    "checkout": "main"
+  }
+}
