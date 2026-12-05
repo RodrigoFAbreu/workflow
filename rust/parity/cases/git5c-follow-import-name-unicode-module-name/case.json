@@ -1,0 +1,35 @@
+{
+  "id": "git5c-follow-import-name-unicode-module-name",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_follow_import_name",
+    "rust_op": "git.follow_import_name",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c0}}",
+    "scripts",
+    "m\u00f3dulo",
+    [],
+    []
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "scripts/m\u00f3dulo.py": "x"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

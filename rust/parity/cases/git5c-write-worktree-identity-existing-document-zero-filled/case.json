@@ -1,0 +1,40 @@
+{
+  "id": "git5c-write-worktree-identity-existing-document-zero-filled",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_write_worktree_identity",
+    "rust_op": "git.write_worktree_identity",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "2026-03-04T05:06:07Z"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": ".ai-review/runtime/WORKTREE_IDENTITY.json",
+        "b64": "AAAAAAAAAAAAAAAA"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

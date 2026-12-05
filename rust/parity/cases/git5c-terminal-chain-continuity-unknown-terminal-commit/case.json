@@ -1,0 +1,40 @@
+{
+  "id": "git5c-terminal-chain-continuity-unknown-terminal-commit",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_assert_generation_record_terminal_chain_continuity",
+    "rust_op": "git.assert_generation_record_terminal_chain_continuity",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "nosuch",
+    null
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "t",
+        "files": {
+          "noise": "n"
+        },
+        "message": "record\n\nWorkflow-Bundle-Generation-Record: w1/1\nWorkflow-Work-Item: w1\n"
+      }
+    ]
+  }
+}

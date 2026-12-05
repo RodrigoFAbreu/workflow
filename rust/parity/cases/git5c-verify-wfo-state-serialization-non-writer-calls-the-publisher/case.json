@@ -1,0 +1,40 @@
+{
+  "id": "git5c-verify-wfo-state-serialization-non-writer-calls-the-publisher",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_verify_wfo_state_serialization",
+    "rust_op": "git.verify_wfo_state_serialization",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c1}}"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "scripts/workflow_state.py": "# state_writer: \"publisher\"\ndef state_lock(x):\n    pass\ndef state_transaction(x):\n    pass\n",
+          ".claude/commands/w1.md": "state_writer: true\nthe procedure names state_transaction\n",
+          "scripts/h.sh": "# state_writer: false\nstate_transaction(x)\n"
+        },
+        "message": "surface\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "git5c-reconciliation-evidence-ids-non-string-evidence-ignored",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_reconciliation_evidence_ids_at_commit",
+    "rust_op": "git.reconciliation_evidence_ids_at_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c1}}",
+    "w1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "docs/ai-workflow/registry/w1-ledger-status.json": "{\n  \"entries\": [\n    {\n      \"item\": 1,\n      \"evidence\": 5\n    },\n    {\n      \"item\": 2,\n      \"evidence\": [\n        \"x\"\n      ]\n    }\n  ]\n}\n"
+        },
+        "message": "evidence\n"
+      }
+    ]
+  }
+}

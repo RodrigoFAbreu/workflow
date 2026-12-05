@@ -1,0 +1,33 @@
+{
+  "id": "git5c-load-config-valid-config-returned",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_load_config",
+    "rust_op": "git.load_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "untracked": {
+      "docs/ai-workflow/WORKFLOW_CONFIG.json": "{\n  \"schema_version\": 1,\n  \"default_workflow_version\": \"2.2\",\n  \"supported_versions\": [\n    \"1\",\n    \"2.1\",\n    \"2.2\"\n  ]\n}\n"
+    }
+  }
+}

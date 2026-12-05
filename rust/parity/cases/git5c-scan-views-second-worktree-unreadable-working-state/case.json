@@ -1,0 +1,61 @@
+{
+  "id": "git5c-scan-views-second-worktree-unreadable-working-state",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_scan_views",
+    "rust_op": "git.scan_views",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "worktrees": [
+        {
+          "path": "../wt1",
+          "realpath": "y"
+        }
+      ]
+    },
+    "w1"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "git": [
+          "worktree",
+          "add",
+          "-q",
+          "-b",
+          "wt1",
+          "../wt1",
+          "HEAD"
+        ]
+      },
+      {
+        "write": "../wt1/docs/ai-workflow/WORKFLOW_STATE.json",
+        "text": "{oops"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1",
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"amendment_history\": [\n        {\n          \"seq\": 1\n        }\n      ],\n      \"state_revision\": 1\n    }\n  }\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "unstaged": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"amendment_history\": [\n        {\n          \"seq\": 1\n        },\n        {\n          \"seq\": 2\n        }\n      ],\n      \"state_revision\": 2\n    }\n  }\n}\n"
+    }
+  }
+}

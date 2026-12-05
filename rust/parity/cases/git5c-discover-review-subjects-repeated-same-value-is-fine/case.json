@@ -1,0 +1,51 @@
+{
+  "id": "git5c-discover-review-subjects-repeated-same-value-is-fine",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_discover_review_subject_declarations",
+    "rust_op": "git.discover_review_subject_declarations",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c1}}"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          ".claude/commands/accept-milestone.md": "review-subject: none\n",
+          ".claude/commands/apply-functional-review.md": "review-subject: none\n",
+          ".claude/commands/apply-implementation-review.md": "review-subject: none\nreview-subject: none\n",
+          ".claude/commands/apply-plan-review.md": "review-subject: none\n",
+          ".claude/commands/approve-review.md": "review-subject: none\n",
+          ".claude/commands/bootstrap-workflow-v2.md": "review-subject: none\n",
+          ".claude/commands/milestone-implement.md": "review-subject: none\n",
+          ".claude/commands/milestone-plan.md": "review-subject: none\n",
+          ".claude/commands/prepare-functional-review.md": "review-subject: none\n",
+          ".claude/commands/prepare-review.md": "review-subject: none\n",
+          ".claude/commands/record-manual-plan-review.md": "review-subject: none\n",
+          ".claude/commands/review-functional.md": "review-subject: none\n",
+          ".claude/commands/review-implementation.md": "review-subject: none\n",
+          ".claude/commands/review-plan.md": "review-subject: none\n"
+        },
+        "message": "roster\n"
+      }
+    ]
+  }
+}

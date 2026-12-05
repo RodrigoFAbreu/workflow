@@ -1,0 +1,48 @@
+{
+  "id": "git5c-execute-verifier-isolated-unknown-blob-is-a-git-failure",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_execute_verifier_isolated",
+    "rust_op": "git.execute_verifier_isolated",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c1}}",
+    [
+      {
+        "path": "scripts/workflow_state.py",
+        "blob": "0000000000000000000000000000000000000000"
+      }
+    ],
+    "verify_demo"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "scripts/workflow_state.py": "import os\nHELPER = None\ntry:\n    import helper\n    HELPER = helper.VALUE\nexcept ImportError:\n    pass\n\n\ndef verify_demo(repo_root, commit):\n    return {\"status\": \"PASS\", \"detail\": \"ok\", \"root\": repo_root, \"commit\": commit, \"helper\": HELPER,\n            \"env\": sorted(os.environ)}\n\n\ndef verify_wfo_state_serialization(repo_root, commit):\n    return {\"status\": \"PASS\", \"detail\": \"state ok\", \"failing_assertions\": []}\n\n\ndef verify_wfo_ledger_coverage(repo_root, commit):\n    raise RuntimeError(\"ledger boom\")\n\n\ndef noisy(repo_root, commit):\n    print(\"noise before\")\n    return {\"status\": \"PASS\", \"n\": 1}\n\n\ndef returns_list(repo_root, commit):\n    return [1, 2]\n\n\ndef returns_error(repo_root, commit):\n    return {\"status\": \"ERROR\", \"detail\": \"reported error\"}\n\n\ndef exits(repo_root, commit):\n    import sys\n    sys.exit(0)\n\n\ndef reads_extra(repo_root, commit):\n    return {\"extra\": os.environ.get(\"X_EXTRA\"), \"keys\": sorted(os.environ)}\n",
+          "scripts/helper.py": "VALUE = 'from helper'\n",
+          "scripts/pkg/__init__.py": "X = 1\n",
+          "scripts/pkg/m.py": "Y = 2\n"
+        },
+        "message": "scripts\n"
+      }
+    ]
+  }
+}

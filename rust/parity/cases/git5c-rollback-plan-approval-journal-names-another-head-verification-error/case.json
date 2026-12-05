@@ -1,0 +1,40 @@
+{
+  "id": "git5c-rollback-plan-approval-journal-names-another-head-verification-error",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_rollback_plan_approval_transaction",
+    "rust_op": "git.rollback_plan_approval_transaction",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "tok"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": ".ai-review/runtime/PLAN_APPROVAL_JOURNAL.json",
+        "text": "{\"schema_version\": 3, \"owner_token\": \"tok\", \"quiescence_authorization\": \"q\", \"work_item_id\": \"w1\", \"stage\": \"plan\", \"repo_root\": \"r\", \"git_common_dir\": \"g\", \"worktree_root\": \"w\", \"pre_procedure_head\": \"abc123\", \"pre_procedure_state_b64\": \"\", \"pre_procedure_state_sha256\": \"x\", \"base_commit\": \"{{sha:c0}}\", \"expected_bundle_id\": \"b\", \"expected_review_content_id\": \"rc1\", \"user_confirmation\": \"u\", \"approval_now\": \"n\", \"expected_post_state_b64\": \"\", \"expected_post_state_sha256\": \"y\", \"created_at\": \"t\", \"applicable_paths\": [], \"removal_paths\": [], \"fifth_member_applies\": false, \"takeover_count\": 0, \"previous_owner_tokens\": []}"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1",
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"AWAITING_PLAN_APPROVAL\"\n    }\n  }\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

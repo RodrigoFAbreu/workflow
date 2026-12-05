@@ -1,0 +1,32 @@
+{
+  "id": "git5c-commit-pending-review-entry-working-state-absent",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_commit_pending_applying_review_feedback_entry",
+    "rust_op": "git.commit_pending_applying_review_feedback_entry",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1",
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"AWAITING_LOCAL_IMPLEMENTATION_REVIEW\",\n      \"governing_workflow_version\": \"2.2\",\n      \"state_revision\": 3,\n      \"review_round_counts\": {\n        \"local\": 1\n      }\n    }\n  }\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}
