@@ -38,6 +38,7 @@ use crate::git_fingerprint::{
     hash_object, path_exists_at_source, read_bytes_at_source, resolve_base_value, snapshot_commit,
     validate_plan_stage_metadata_path,
 };
+use crate::git_transitions::nul_set;
 use crate::pyfmt::digest::sha256_hex;
 use crate::pyfmt::ops::{py_contains_str, py_get, py_sorted, py_subscript, PyDict};
 use crate::pyfmt::os::{
@@ -698,14 +699,7 @@ pub fn changed_tracked_paths_between(
         repo_root,
         GitEnv::Inherit,
     )?;
-    let mut names: Vec<String> = out
-        .split('\0')
-        .filter(|p| !p.is_empty())
-        .map(str::to_owned)
-        .collect();
-    names.sort();
-    names.dedup();
-    Ok(names)
+    Ok(nul_set(&out).into_iter().collect())
 }
 
 /// `assert_all_changed_paths_classified_commit(repo_root, base_full, commit, protected,
@@ -850,14 +844,6 @@ pub fn compute_review_content_id_plan_stage_at_commit_for_work_item(
 // ---------------------------------------------------------------------------------------------
 // The implementation-stage review content
 // ---------------------------------------------------------------------------------------------
-
-/// The names of a NUL-separated git listing, as the set of `{p for p in out.split("\x00") if p}`.
-fn nul_set(out: &str) -> BTreeSet<String> {
-    out.split('\0')
-        .filter(|p| !p.is_empty())
-        .map(str::to_owned)
-        .collect()
-}
 
 /// `_untracked_paths(repo_root)` (workflow_fingerprint.py:772): `git ls-files --others
 /// --exclude-standard -z`; a set (its callers sort it, and `BTreeSet` order is `sorted()`'s).

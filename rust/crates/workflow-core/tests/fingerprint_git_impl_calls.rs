@@ -277,3 +277,21 @@ fn the_id_validates_before_any_git_call_and_names_the_work_item_in_an_unclassifi
         e.message()
     );
 }
+
+#[test]
+fn the_work_item_id_is_validated_before_the_type() {
+    // workflow_fingerprint.py:2072: validate_work_item_id, then validate_work_item_type
+    let git = FakeGit::new();
+    let e = fg::compute_review_content_id_implementation_stage_at_commit(
+        &git,
+        Path::new(ROOT),
+        &json!("v0"),
+        &json!("HEAD"),
+        "weird",
+        "BAD ID",
+        &class(),
+    )
+    .unwrap_err();
+    assert_eq!(e.class_name(), "InvalidWorkItemIdError");
+    assert!(git.calls().is_empty());
+}

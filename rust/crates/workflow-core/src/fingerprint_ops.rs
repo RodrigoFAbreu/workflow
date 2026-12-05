@@ -198,13 +198,13 @@ fn changes_section(v: &Value) -> Result<ChangesSection, BadArgs> {
 }
 
 /// The `Mapping[str, str]` an op argument names, as the dict the Rust function takes.
-fn dict_of(pairs: &[(String, String)]) -> crate::pyfmt::ops::PyDict {
+fn dict_of(pairs: &[(String, String)]) -> Result<crate::pyfmt::ops::PyDict, BadArgs> {
     let mut d = crate::pyfmt::ops::PyDict::new();
     for (k, v) in pairs {
         d.insert(&Value::String(k.clone()), Value::String(v.clone()))
-            .expect("a str key is hashable");
+            .map_err(|e| e.to_string())?;
     }
-    d
+    Ok(d)
 }
 
 fn pairs_of(call: &Call, name: &str) -> Result<Vec<(String, String)>, BadArgs> {
@@ -360,10 +360,10 @@ pub fn call(
         "render_manifest_md_implementation_stage" => outcome(
             fp::render_manifest_md_implementation_stage(
                 c.string(None, "review_content_id")?,
-                &dict_of(&pairs_of(&c, "protected_paths")?),
-                &dict_of(&pairs_of(&c, "protected_prefixes")?),
-                &dict_of(&pairs_of(&c, "excluded_paths")?),
-                &dict_of(&pairs_of(&c, "excluded_prefixes")?),
+                &dict_of(&pairs_of(&c, "protected_paths")?)?,
+                &dict_of(&pairs_of(&c, "protected_prefixes")?)?,
+                &dict_of(&pairs_of(&c, "excluded_paths")?)?,
+                &dict_of(&pairs_of(&c, "excluded_prefixes")?)?,
                 &manifest_fields(&c)?,
             ),
             str_frame,
