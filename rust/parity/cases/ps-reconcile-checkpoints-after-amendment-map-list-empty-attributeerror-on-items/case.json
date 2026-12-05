@@ -1,0 +1,31 @@
+{
+  "id": "ps-reconcile-checkpoints-after-amendment-map-list-empty-attributeerror-on-items",
+  "kind": "function",
+  "description": "map-list-empty-attributeerror-on-items",
+  "function": {
+    "python": "workflow_state.reconcile_checkpoints_after_amendment",
+    "rust_op": "pure_state.reconcile_checkpoints_after_amendment",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1",
+      "plan_revision": 2,
+      "checkpoints": []
+    },
+    {
+      "work_item_id": "wi-1",
+      "plan_revision": 2,
+      "checkpoints": []
+    },
+    "",
+    "",
+    []
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

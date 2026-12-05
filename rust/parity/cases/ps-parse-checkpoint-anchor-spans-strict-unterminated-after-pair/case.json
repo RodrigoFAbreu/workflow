@@ -1,0 +1,19 @@
+{
+  "id": "ps-parse-checkpoint-anchor-spans-strict-unterminated-after-pair",
+  "kind": "function",
+  "description": "strict-unterminated-after-pair",
+  "function": {
+    "python": "workflow_state.parse_checkpoint_anchor_spans",
+    "rust_op": "pure_state.parse_checkpoint_anchor_spans",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "<!-- CP3 -->a<!-- /CP3 --><!-- CP3 -->b"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,24 @@
+{
+  "id": "ps-incomplete-own-checkpoints-route-phase-list-str-format",
+  "kind": "function",
+  "description": "phase-list-str-format",
+  "function": {
+    "python": "workflow_state._incomplete_own_checkpoints_route",
+    "rust_op": "pure_state._incomplete_own_checkpoints_route",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "phase": [
+        "a"
+      ],
+      "governing_workflow_version": "2.2"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

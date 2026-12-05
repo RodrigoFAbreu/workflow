@@ -1,0 +1,23 @@
+{
+  "id": "ps-sha256-canonical-unicode-key-sorted",
+  "kind": "function",
+  "description": "unicode-key-sorted",
+  "function": {
+    "python": "workflow_state._sha256_canonical",
+    "rust_op": "pure_state._sha256_canonical",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "é": 1,
+      "z": 2,
+      "a": 3
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

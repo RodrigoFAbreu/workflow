@@ -1,0 +1,43 @@
+{
+  "id": "ps-reconcile-checkpoints-after-amendment-map-unicode-key",
+  "kind": "function",
+  "description": "map-unicode-key",
+  "function": {
+    "python": "workflow_state.reconcile_checkpoints_after_amendment",
+    "rust_op": "pure_state.reconcile_checkpoints_after_amendment",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1",
+      "plan_revision": 2,
+      "checkpoints": [
+        {
+          "id": "CP١"
+        }
+      ]
+    },
+    {
+      "work_item_id": "wi-1",
+      "plan_revision": 2,
+      "checkpoints": [
+        {
+          "id": "CP١"
+        }
+      ]
+    },
+    "<!-- CP١ -->a<!-- /CP١ -->",
+    "<!-- CP١ -->b<!-- /CP١ -->",
+    {
+      "CP١": {
+        "status": "COMPLETE"
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

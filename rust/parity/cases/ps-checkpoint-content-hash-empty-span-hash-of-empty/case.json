@@ -1,0 +1,20 @@
+{
+  "id": "ps-checkpoint-content-hash-empty-span-hash-of-empty",
+  "kind": "function",
+  "description": "empty-span-hash-of-empty",
+  "function": {
+    "python": "workflow_state.checkpoint_content_hash",
+    "rust_op": "pure_state.checkpoint_content_hash",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "<!-- CP1 --><!-- /CP1 -->",
+    "CP1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

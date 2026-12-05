@@ -1,0 +1,19 @@
+{
+  "id": "ps-parse-checkpoint-anchor-spans-two-ids-nested",
+  "kind": "function",
+  "description": "two-ids-nested",
+  "function": {
+    "python": "workflow_state.parse_checkpoint_anchor_spans",
+    "rust_op": "pure_state.parse_checkpoint_anchor_spans",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "<!-- CP1 -->a<!-- CP2 -->b<!-- /CP2 -->c<!-- /CP1 -->"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

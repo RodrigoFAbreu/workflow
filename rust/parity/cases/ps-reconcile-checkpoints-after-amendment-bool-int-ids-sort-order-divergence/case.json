@@ -1,0 +1,35 @@
+{
+  "id": "ps-reconcile-checkpoints-after-amendment-bool-int-ids-sort-order-divergence",
+  "kind": "function",
+  "description": "ps-reconcile-checkpoints-after-amendment-bool-int-ids-sort-order-divergence",
+  "function": {
+    "python": "workflow_state.reconcile_checkpoints_after_amendment",
+    "rust_op": "pure_state.reconcile_checkpoints_after_amendment",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": [
+        {
+          "id": 2
+        },
+        {
+          "id": true
+        }
+      ]
+    },
+    {
+      "checkpoints": []
+    },
+    "",
+    "",
+    {}
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "defect": "DIV-NONSTR-ID-KEYS"
+}

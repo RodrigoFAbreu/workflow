@@ -1,0 +1,22 @@
+{
+  "id": "ps-incomplete-own-checkpoints-route-implementing",
+  "kind": "function",
+  "description": "implementing",
+  "function": {
+    "python": "workflow_state._incomplete_own_checkpoints_route",
+    "rust_op": "pure_state._incomplete_own_checkpoints_route",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "phase": "IMPLEMENTING",
+      "governing_workflow_version": "2.2"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

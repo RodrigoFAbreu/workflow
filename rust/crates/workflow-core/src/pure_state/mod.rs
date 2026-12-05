@@ -46,20 +46,37 @@
 //! * `review_audit`: the gate context and audit of a ledger entry (the gate policy is a seam).
 //! * `manual_verdict`: the ingest row, the verdict parser, the guards and the stage baseline.
 //!
+//! Slice 3c-4a adds the approval, registry, checkpoint and anchor helpers step 5g needs
+//! (`docs/PURE_STATE.md`):
+//!
+//! * `anchors`: the checkpoint anchor tags, their content hash and the post-side validation.
+//! * `reconcile`: `reconcile_checkpoints_after_amendment`.
+//! * `plan_approval`: `apply_plan_approval`.
+//! * `approval`: `approval_review_content_id` and the two commit-source approval checks.
+//! * `completion`: the registry completion status, its authoritative load and coverage check,
+//!   `incomplete_children`, the route text and `resume_implementation_state`.
+//! * `defaults`: the governing version of a new work item and `default_work_item`.
+//!
 //! Wrong JSON types reproduce CPython's own exception (`crate::pyfmt::ops`), because these
 //! functions take state, registry and config values an agent can hand-edit (D-011).
 
 pub mod amendment;
+pub mod anchors;
+pub mod approval;
 pub mod authorization;
 pub mod bundle_generation;
 pub mod checkpoint;
+pub mod completion;
 pub mod config;
 pub mod confirmation;
+pub mod defaults;
 pub mod dispositions;
 pub mod file_digests;
 pub mod literals;
 pub mod manual_verdict;
 pub mod paths;
+pub mod plan_approval;
+pub mod reconcile;
 pub mod reconciliation;
 pub mod registry;
 pub mod review_audit;

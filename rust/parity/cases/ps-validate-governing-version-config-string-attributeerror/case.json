@@ -1,0 +1,20 @@
+{
+  "id": "ps-validate-governing-version-config-string-attributeerror",
+  "kind": "function",
+  "description": "config-string-attributeerror",
+  "function": {
+    "python": "workflow_state.validate_governing_version",
+    "rust_op": "pure_state.validate_governing_version",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "x",
+    "supported_versions"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

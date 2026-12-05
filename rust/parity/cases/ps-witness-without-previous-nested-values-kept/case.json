@@ -1,0 +1,24 @@
+{
+  "id": "ps-witness-without-previous-nested-values-kept",
+  "kind": "function",
+  "description": "nested-values-kept",
+  "function": {
+    "python": "workflow_state._witness_without_previous",
+    "rust_op": "pure_state._witness_without_previous",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "a": {
+        "previous": 1
+      },
+      "previous": 2
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

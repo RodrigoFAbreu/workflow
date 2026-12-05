@@ -1,0 +1,24 @@
+{
+  "id": "ps-validate-governing-version-version-unicode-unsupported",
+  "kind": "function",
+  "description": "version-unicode-unsupported",
+  "function": {
+    "python": "workflow_state.validate_governing_version",
+    "rust_op": "pure_state.validate_governing_version",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "é中",
+    {
+      "supported_versions": [
+        "2.2"
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

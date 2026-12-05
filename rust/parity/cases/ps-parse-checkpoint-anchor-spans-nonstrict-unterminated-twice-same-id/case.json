@@ -1,0 +1,21 @@
+{
+  "id": "ps-parse-checkpoint-anchor-spans-nonstrict-unterminated-twice-same-id",
+  "kind": "function",
+  "description": "nonstrict-unterminated-twice-same-id",
+  "function": {
+    "python": "workflow_state.parse_checkpoint_anchor_spans",
+    "rust_op": "pure_state.parse_checkpoint_anchor_spans",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "<!-- CP1 --><!-- CP1 --><!-- CP2 -->k<!-- /CP2 -->"
+  ],
+  "kwargs": {
+    "strict": false
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

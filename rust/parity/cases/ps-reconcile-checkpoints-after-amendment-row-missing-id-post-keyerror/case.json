@@ -1,0 +1,33 @@
+{
+  "id": "ps-reconcile-checkpoints-after-amendment-row-missing-id-post-keyerror",
+  "kind": "function",
+  "description": "row-missing-id-post-keyerror",
+  "function": {
+    "python": "workflow_state.reconcile_checkpoints_after_amendment",
+    "rust_op": "pure_state.reconcile_checkpoints_after_amendment",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1",
+      "plan_revision": 2,
+      "checkpoints": []
+    },
+    {
+      "checkpoints": [
+        {
+          "name": "x"
+        }
+      ]
+    },
+    "",
+    "",
+    {}
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

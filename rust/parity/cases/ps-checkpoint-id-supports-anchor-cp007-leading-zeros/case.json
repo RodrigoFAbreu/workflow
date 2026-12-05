@@ -1,0 +1,19 @@
+{
+  "id": "ps-checkpoint-id-supports-anchor-cp007-leading-zeros",
+  "kind": "function",
+  "description": "cp007-leading-zeros",
+  "function": {
+    "python": "workflow_state.checkpoint_id_supports_anchor",
+    "rust_op": "pure_state.checkpoint_id_supports_anchor",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "CP007"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

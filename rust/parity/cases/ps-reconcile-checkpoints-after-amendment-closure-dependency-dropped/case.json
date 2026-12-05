@@ -1,0 +1,55 @@
+{
+  "id": "ps-reconcile-checkpoints-after-amendment-closure-dependency-dropped",
+  "kind": "function",
+  "description": "closure-dependency-dropped",
+  "function": {
+    "python": "workflow_state.reconcile_checkpoints_after_amendment",
+    "rust_op": "pure_state.reconcile_checkpoints_after_amendment",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1",
+      "plan_revision": 2,
+      "checkpoints": [
+        {
+          "id": "CP1"
+        },
+        {
+          "id": "CP2",
+          "depends_on": [
+            "CP1"
+          ]
+        }
+      ]
+    },
+    {
+      "work_item_id": "wi-1",
+      "plan_revision": 2,
+      "checkpoints": [
+        {
+          "id": "CP2",
+          "depends_on": [
+            "CP1"
+          ]
+        }
+      ]
+    },
+    "<!-- CP1 -->a<!-- /CP1 --><!-- CP2 -->b<!-- /CP2 -->",
+    "<!-- CP2 -->b<!-- /CP2 -->",
+    {
+      "CP1": {
+        "status": "COMPLETE"
+      },
+      "CP2": {
+        "status": "COMPLETE"
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
