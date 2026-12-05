@@ -1,0 +1,33 @@
+{
+  "work_item_id": "wi",
+  "schema_version": 2,
+  "plan_stage": {
+    "protected_paths": []
+  },
+  "implementation_stage": {
+    "protected_paths": [
+      [
+        null,
+        "x"
+      ],
+      [
+        1,
+        "y"
+      ]
+    ],
+    "protected_prefixes": {
+      "src/": "code",
+      "tests/": "tests"
+    },
+    "excluded_paths": {
+      "docs/x.md": "doc",
+      "notes.txt": "n",
+      "docs/ai-workflow/registry/wi-artifacts.json": "decl"
+    },
+    "excluded_prefixes": {
+      "docs/": "docs",
+      ".ai-review/": "bundles",
+      "gen/": "generated"
+    }
+  }
+}

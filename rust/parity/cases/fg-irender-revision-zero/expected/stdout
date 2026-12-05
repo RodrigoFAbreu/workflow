@@ -1,0 +1,24 @@
+#str
+# Bundle Manifest
+
+stage: implementation
+review_content_id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+implementation_revision: 0
+
+## Protected paths
+- `build.sh` — build
+- `src/a.py` — code
+- `src/gone.py` — removed
+
+## Protected prefixes (directories)
+- `src/` — code
+- `tests/` — tests
+
+## Excluded paths (exact match)
+- `docs/x.md` — doc
+- `notes.txt` — n
+
+## Excluded prefixes (directories)
+- `.ai-review/` — bundles
+- `docs/` — docs
+- `gen/` — generated

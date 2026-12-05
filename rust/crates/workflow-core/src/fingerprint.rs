@@ -16,6 +16,7 @@ use crate::errors::{Attr, WorkflowError};
 use crate::fingerprint_constants as c;
 use crate::json::compact_sorted_ascii_bytes;
 use crate::pyfmt::digest::sha256_hex;
+use crate::pyfmt::ops::{py_sort_by_key, PyDict};
 use crate::pyfmt::{
     is_space, posix_join, py_eq, py_int, py_repr_value, py_str_value, py_type_name,
 };
@@ -573,15 +574,42 @@ pub fn render_manifest_md(
     lines.join("\n") + "\n"
 }
 
-/// `render_manifest_md_implementation_stage(...)`.
+/// One section of `render_manifest_md_implementation_stage`: `(none)` for an empty mapping, else
+/// `sorted(mapping.items())` as `- \`{path}\` -- {reason}` (an f-string: `str()` of the key and the
+/// value). The keys are unique (`1` and `True` are one), so the sort compares keys only, and a
+/// mixed-type pair raises the `TypeError` of `<`; a key or value that is not a `str` is printed as
+/// Python prints it.
+fn push_dict_section(lines: &mut Vec<String>, mapping: &PyDict) -> Fallible<()> {
+    if mapping.is_empty() {
+        lines.push("(none)".to_string());
+        return Ok(());
+    }
+    let keyed = mapping
+        .items()
+        .iter()
+        .map(|(k, v)| (k.clone(), v.clone()))
+        .collect();
+    for (path, reason) in py_sort_by_key(keyed)? {
+        lines.push(format!(
+            "- `{}` \u{2014} {}",
+            py_str_value(&path),
+            py_str_value(&reason)
+        ));
+    }
+    Ok(())
+}
+
+/// `render_manifest_md_implementation_stage(...)`: the four mappings are what
+/// `load_implementation_stage_classification` returns, so a path or justification need not be a
+/// `str` (a hand-edited declaration can type a key `1` or a value `null`).
 pub fn render_manifest_md_implementation_stage(
     review_content_id: &str,
-    protected_paths: &Pairs,
-    protected_prefixes: &Pairs,
-    excluded_paths: &Pairs,
-    excluded_prefixes: &Pairs,
+    protected_paths: &PyDict,
+    protected_prefixes: &PyDict,
+    excluded_paths: &PyDict,
+    excluded_prefixes: &PyDict,
     f: &ManifestFields,
-) -> String {
+) -> Fallible<String> {
     let mut lines: Vec<String> = ["# Bundle Manifest", "", "stage: implementation"]
         .map(String::from)
         .to_vec();
@@ -602,7 +630,7 @@ pub fn render_manifest_md_implementation_stage(
     );
     push_field(&mut lines, "worktree_root", &f.worktree_root);
     push_field(&mut lines, "generation_head", &f.generation_head);
-    for (heading, pairs) in [
+    for (heading, mapping) in [
         ("## Protected paths", protected_paths),
         ("## Protected prefixes (directories)", protected_prefixes),
         ("## Excluded paths (exact match)", excluded_paths),
@@ -610,9 +638,9 @@ pub fn render_manifest_md_implementation_stage(
     ] {
         lines.push(String::new());
         lines.push(heading.to_string());
-        push_pair_section(&mut lines, pairs, true);
+        push_dict_section(&mut lines, mapping)?;
     }
-    lines.join("\n") + "\n"
+    Ok(lines.join("\n") + "\n")
 }
 
 /// `_split_lines_preserve_trailing(content)`: split on `\n` only, noting a trailing newline.

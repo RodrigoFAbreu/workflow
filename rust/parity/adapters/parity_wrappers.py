@@ -883,6 +883,65 @@ def fg_compute_review_content_id_plan_stage_at_commit_for_work_item(
         Path(repo_root), work_item_id, commit, base=base)
 
 
+def fg_changed_tracked_paths(repo_root, base_full, setup=None):
+    _fg_setup(repo_root, setup)
+    return sorted(fp._changed_tracked_paths(Path(repo_root), base_full))
+
+
+def fg_untracked_paths(repo_root, setup=None):
+    _fg_setup(repo_root, setup)
+    return sorted(fp._untracked_paths(Path(repo_root)))
+
+
+def _fg_maps(*maps):
+    """`MappingProxyType(dict(x))` of each, in order (what `load_implementation_stage_classification` builds)."""
+    return [_Proxy(dict(m)) for m in maps]
+
+
+def fg_implementation_stage_protected_changed_paths(
+        repo_root, base_full, protected_paths, protected_prefixes, excluded_paths, excluded_prefixes, setup=None):
+    _fg_setup(repo_root, setup)
+    return fp._implementation_stage_protected_changed_paths(
+        Path(repo_root), base_full,
+        *_fg_maps(protected_paths, protected_prefixes, excluded_paths, excluded_prefixes))
+
+
+def fg_compute_review_content_manifest_implementation_stage_commit(
+        repo_root, base_full, commit, protected_paths, protected_prefixes, excluded_paths, excluded_prefixes,
+        setup=None):
+    _fg_setup(repo_root, setup)
+    return fp.compute_review_content_manifest_implementation_stage_commit(
+        Path(repo_root), base_full, commit,
+        *_fg_maps(protected_paths, protected_prefixes, excluded_paths, excluded_prefixes))
+
+
+def fg_compute_review_content_id_implementation_stage_at_commit(
+        repo_root, base, commit, work_item_type, work_item_id,
+        protected_paths, protected_prefixes, excluded_paths, excluded_prefixes, setup=None):
+    _fg_setup(repo_root, setup)
+    return fp.compute_review_content_id_implementation_stage_at_commit(
+        Path(repo_root), base, commit, work_item_type, work_item_id,
+        *_fg_maps(protected_paths, protected_prefixes, excluded_paths, excluded_prefixes))
+
+
+def fg_compute_review_content_id_implementation_stage_at_commit_for_declaration(
+        repo_root, artifacts_path, base, commit, work_item_type, work_item_id, setup=None):
+    """`workflow_state.approval_review_content_id(stage="implementation")`: load, then compute."""
+    _fg_setup(repo_root, setup)
+    sets = fp.load_implementation_stage_classification(Path(repo_root), Path(artifacts_path))
+    return fp.compute_review_content_id_implementation_stage_at_commit(
+        Path(repo_root), base, commit, work_item_type, work_item_id, *sets)
+
+
+def fg_render_manifest_md_implementation_stage(
+        review_content_id, protected_paths, protected_prefixes, excluded_paths, excluded_prefixes, **fields):
+    return fp.render_manifest_md_implementation_stage(
+        review_content_id=review_content_id,
+        **dict(zip(("protected_paths", "protected_prefixes", "excluded_paths", "excluded_prefixes"),
+                   _fg_maps(protected_paths, protected_prefixes, excluded_paths, excluded_prefixes))),
+        **fields)
+
+
 def fg_set_difference(src, excluded):
     """The order CPython iterates `frozenset(src) - frozenset(excluded)` in."""
     return list(frozenset(src) - frozenset(excluded))
