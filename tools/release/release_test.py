@@ -2469,7 +2469,8 @@ def _step(text: str, name: str) -> str:
 
 def _expression(expr: str, context: dict):
     """Evaluate a GitHub Actions expression built only of context names (`github.ref`,
-    `inputs.dry-run`; a missing one is null), string and boolean literals, `==`, `!=`, `!`,
+    `inputs.dry-run`, `needs.<job>.result`; a missing one is null), `always()`, string and
+    boolean literals, `==`, `!=`, `!`,
     `&&`, `||` and parentheses: every `if:` and `with:` expression of ci.yml and the gate.
     `&&` and `||` return an operand, as in Actions. Anything else is refused."""
     out = []
@@ -2484,11 +2485,14 @@ def _expression(expr: str, context: dict):
             out.append(token)
         elif token in ("true", "false"):
             out.append(token.title())
-        elif re.fullmatch(r"(github|inputs)\.[\w.-]+", token):
+        elif token == "always":
+            out.append("_always")
+        elif re.fullmatch(r"(github|inputs|needs)\.[\w.-]+", token):
             out.append(f"_c.get({token!r})")
         else:
             raise ValueError(f"unsupported token {token!r} in {expr!r}")
-    return eval("".join(out), {"__builtins__": {}, "_c": context})  # noqa: S307
+    return eval("".join(out), {"__builtins__": {}, "_c": context,  # noqa: S307
+                               "_always": lambda: True})
 
 
 def _job_needs(section: str) -> list[str]:
@@ -2837,7 +2841,8 @@ class CIWorkflowTest(unittest.TestCase):
         self.assertEqual(job, (
             "\n  build-and-publish:\n"
             "    needs: [aggregate]\n"
-            "    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || "
+            "    if: always() && needs.aggregate.result == 'success' && "
+            "github.ref == 'refs/heads/main' && (github.event_name == 'push' || "
             "github.event_name == 'workflow_dispatch')\n"
             "    permissions:\n"
             "      contents: write\n"
@@ -2846,9 +2851,13 @@ class CIWorkflowTest(unittest.TestCase):
             "    with:\n"
             "      validated: true\n"
             "      dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}\n"))
-        # The implicit success(): a failed, skipped or cancelled `aggregate` skips it.
-        for status in ("always()", "failure()", "cancelled()", "!cancelled()"):
+        # `always()` with `aggregate`'s own result named explicitly: the implicit success()
+        # would also look at `freeze-guard`, skipped by design on a push, and skip publishing on
+        # every `main` push (as it did from the Rust CI setup, #235, until 2.29.18). A failed,
+        # skipped or cancelled `aggregate` still never publishes (the evaluation test below).
+        for status in ("failure()", "cancelled()", "!cancelled()", "success()"):
             self.assertNotIn(status, job)
+        self.assertIn("always() && needs.aggregate.result == 'success' && ", job)
 
     def test_only_a_push_or_a_dispatch_on_main_publishes(self):
         condition = re.search(r"\n    if: (.*)\n", self.job("build-and-publish")).group(1)
@@ -2856,11 +2865,14 @@ class CIWorkflowTest(unittest.TestCase):
                       "schedule", "workflow_run", "workflow_call", ""):
             for ref in ("refs/heads/main", "refs/heads/feature", "refs/pull/1/merge",
                         "refs/tags/v2.6.0", "refs/heads/main-2", ""):
-                with self.subTest(event=event, ref=ref):
-                    self.assertEqual(
-                        bool(_expression(condition, {"github.event_name": event,
-                                                     "github.ref": ref})),
-                        ref == "refs/heads/main" and event in ("push", "workflow_dispatch"))
+                for aggregate in ("success", "failure", "cancelled", "skipped", None):
+                    with self.subTest(event=event, ref=ref, aggregate=aggregate):
+                        self.assertEqual(
+                            bool(_expression(condition, {"github.event_name": event,
+                                                         "github.ref": ref,
+                                                         "needs.aggregate.result": aggregate})),
+                            aggregate == "success" and ref == "refs/heads/main"
+                            and event in ("push", "workflow_dispatch"))
 
     def test_a_ci_dispatch_passes_its_dry_run_and_nothing_else_does(self):
         expression = re.search(r"\n      dry-run: \$\{\{ (.*) \}\}\n",

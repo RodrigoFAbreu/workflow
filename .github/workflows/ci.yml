@@ -224,12 +224,17 @@ jobs:
           exit "$status"
 
   # On `main` only, a push or a dispatch of this workflow, once `aggregate`
-  # succeeded in this run (the implicit success()). A pull request, another
-  # branch or a red run never publishes. `dry-run` is false unless a dispatch
-  # sets it.
+  # succeeded in this run. A pull request, another branch or a red run never
+  # publishes. `dry-run` is false unless a dispatch sets it.
+  # The condition names `needs.aggregate.result` explicitly under `always()`:
+  # the implicit success() looks at every job upstream, and `freeze-guard` is
+  # skipped by design on a push, so the implicit form skipped this job on every
+  # `main` push from the Rust CI setup (#235) on and nothing was published.
+  # `aggregate` itself already fails closed on any failed, cancelled or wrongly
+  # skipped job, so its own result is the one gate.
   build-and-publish:
     needs: [aggregate]
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: always() && needs.aggregate.result == 'success' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     permissions:
       contents: write
       actions: read
