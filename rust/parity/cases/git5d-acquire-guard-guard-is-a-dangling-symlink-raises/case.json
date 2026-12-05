@@ -1,0 +1,51 @@
+{
+  "id": "git5d-acquire-guard-guard-is-a-dangling-symlink-raises",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_acquire_guard",
+    "rust_op": "git.acquire_guard",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    {
+      "holder_owner_token": "tok1",
+      "checkpoint_id": "cp1",
+      "step": "1f-start",
+      "step_class": "ordinary",
+      "now": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "symlink": "{claims}/{token:w1}.lease",
+        "to": "/no/such"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "c0"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

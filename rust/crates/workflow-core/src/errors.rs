@@ -111,12 +111,16 @@ impl WorkflowError {
         }
     }
 
-    fn build(class: &str, message: String, attrs: Vec<(&'static str, Attr)>) -> Self {
+    fn build(class: &str, message: String, mut attrs: Vec<(&'static str, Attr)>) -> Self {
         let class = EXCEPTION_CLASSES
             .iter()
             .find(|(n, _, _)| *n == class)
             .map(|(n, _, _)| *n)
             .unwrap_or_else(|| panic!("{class} is not a workflow_state.py exception class"));
+        // `LifecycleRefusalError.__init__` always sets `self.evidence = evidence or {}`.
+        if is_a(class, "LifecycleRefusalError") && !attrs.iter().any(|(n, _)| *n == "evidence") {
+            attrs.push(("evidence", Attr::Json(Value::Object(Map::new()))));
+        }
         WorkflowError {
             class,
             message,

@@ -1,0 +1,42 @@
+{
+  "id": "git5d-release-guard-lease-is-a-list",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_release_guard",
+    "rust_op": "git.release_guard",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    [
+      1
+    ]
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{claims}/{token:w1}.lease",
+        "text": "{\"lease_id\": \"11111111111111111111111111111111\", \"holder_owner_token\": \"tok1\", \"holder_worktree_git_dir\": \"{top}/.git\", \"work_item_id\": \"w1\", \"checkpoint_id\": \"cp1\", \"step\": \"1f\", \"step_class\": \"ordinary\", \"acquired_at\": \"2026-01-01T00:00:00Z\"}"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "c0"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

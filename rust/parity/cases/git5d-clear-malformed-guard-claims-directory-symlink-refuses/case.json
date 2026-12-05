@@ -1,0 +1,48 @@
+{
+  "id": "git5d-clear-malformed-guard-claims-directory-symlink-refuses",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_clear_malformed_guard",
+    "rust_op": "git.clear_malformed_guard",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "x"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "mkdir": "elsewhere"
+      },
+      {
+        "symlink": "{claims}",
+        "to": "{top}/elsewhere"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "c0"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

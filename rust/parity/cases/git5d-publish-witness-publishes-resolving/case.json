@@ -1,0 +1,54 @@
+{
+  "id": "git5d-publish-witness-publishes-resolving",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_publish_amendment_witness",
+    "rust_op": "git.publish_amendment_witness",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    {
+      "schema_version": 1,
+      "work_item_id": "w1",
+      "status": "RESOLVING",
+      "amendment_seq": 1,
+      "request_projection_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "resolution_reservation": {
+        "journal_owner_token": "x",
+        "resolver_worktree_root": "x",
+        "resolver_worktree_git_dir": "x",
+        "pre_procedure_head": "x",
+        "approved_review_content_id": "x",
+        "resolution_projection_sha256": "x",
+        "reserved_at": "x",
+        "resolver_branch": null
+      },
+      "previous": {
+        "schema_version": 1,
+        "work_item_id": "w1",
+        "status": "NONE",
+        "amendment_seq": 0
+      }
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "c0"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

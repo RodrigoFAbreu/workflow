@@ -1,0 +1,55 @@
+{
+  "id": "git5d-acquire-guard-quoting-other-worktree",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_acquire_guard",
+    "rust_op": "git.acquire_guard",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w'1\"x\\\u00e9",
+    {
+      "holder_owner_token": "t'k\"\n\t\\\u2028\u00e9",
+      "checkpoint_id": "cp1",
+      "step": "1f-start",
+      "step_class": "ordinary",
+      "now": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{claims}/{token:w'1\"x\\\u00e9}.json",
+        "text": "{\"schema_version\": 3, \"work_item_id\": \"w'1\\\"x\\\\\\u00e9\", \"checkpoint_id\": \"cp1\", \"repo_root\": \"{top}\", \"git_common_dir\": \"{common}\", \"worktree_root\": \"{top}\", \"worktree_git_dir\": \"{top}/.git\", \"claimed_at\": \"2026-01-01T00:00:00Z\", \"owner_token\": \"t'k\\\"\\n\\t\\\\\\u2028\\u00e9\"}"
+      },
+      {
+        "write": "{claims}/{token:w'1\"x\\\u00e9}.lease",
+        "text": "{\"lease_id\": \"99999999999999999999999999999999\", \"holder_owner_token\": \"t'k\\\"\\n\\t\\\\\\u2028\\u00e9\", \"holder_worktree_git_dir\": \"/g'\\\"\\n\", \"work_item_id\": \"w'1\\\"x\\\\\\u00e9\", \"checkpoint_id\": \"cp1\", \"step\": \"s'\\\"\", \"step_class\": \"ordinary\", \"acquired_at\": \"2026-01-01T00:00:00Z\"}"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "c0"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

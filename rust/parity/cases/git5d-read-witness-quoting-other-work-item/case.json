@@ -1,0 +1,44 @@
+{
+  "id": "git5d-read-witness-quoting-other-work-item",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_read_amendment_witness",
+    "rust_op": "git.read_amendment_witness",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w'1\"x\\\u00e9"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{claims}/{token:w'1\"x\\\u00e9}.amendment.json",
+        "text": "{\"schema_version\": 1, \"work_item_id\": \"o'\\\"\\n\", \"status\": \"NONE\", \"amendment_seq\": 0}"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "c0"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}
