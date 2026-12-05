@@ -822,8 +822,11 @@ fn makedirs(name: &[u8]) -> Result<(), WorkflowError> {
     }
 }
 
-/// `Python's RecursionError` is raised where its stack runs out; the guard stops the port at a
-/// depth no archive with a finite chain needs (`DIV-TAR-SUBSET`).
+/// Python raises `RecursionError` when the fallback recursion passes its recursion limit: at the
+/// default limit a finite chain of link members succeeds up to about 496 levels (two frames per
+/// level). The port stops at 200 nested extractions with the same class and text, so a finite
+/// chain of 201 to about 496 links succeeds in Python and raises here (`DIV-TAR-SUBSET`); `tar
+/// -czf` never writes such chains.
 const MAX_DEPTH: usize = 200;
 
 struct Extraction<'a> {
