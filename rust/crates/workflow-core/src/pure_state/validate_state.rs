@@ -29,7 +29,7 @@ fn raise(class: &str, message: String) -> Error {
 
 /// The `str` of a work item's registry path as `value.startswith("/")` reads it: any other type
 /// is the `AttributeError` of the first method the grammar check calls.
-fn registry_path_text(value: &Value) -> Result<&str, Error> {
+pub(crate) fn registry_path_text(value: &Value) -> Result<&str, Error> {
     value.as_str().ok_or_else(|| {
         Error::builtin(
             "AttributeError",

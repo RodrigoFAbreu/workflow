@@ -1,0 +1,28 @@
+{
+  "id": "ps-validate-post-anchor-coverage-shape-error-before-coverage-same-entry",
+  "kind": "function",
+  "description": "shape-error-before-coverage-same-entry",
+  "function": {
+    "python": "workflow_state.validate_post_anchor_coverage",
+    "rust_op": "pure_state.validate_post_anchor_coverage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "",
+    {
+      "work_item_id": "wi-1",
+      "plan_revision": 2,
+      "checkpoints": [
+        {
+          "id": "bad"
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

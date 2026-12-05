@@ -1,0 +1,22 @@
+{
+  "id": "ps-incomplete-children-work-items-empty-dict",
+  "kind": "function",
+  "description": "work-items-empty-dict",
+  "function": {
+    "python": "workflow_state.incomplete_children",
+    "rust_op": "pure_state.incomplete_children",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {}
+    },
+    "parent"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

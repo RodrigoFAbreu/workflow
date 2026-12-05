@@ -1,0 +1,26 @@
+{
+  "id": "ps-witness-without-previous-typical",
+  "kind": "function",
+  "description": "typical",
+  "function": {
+    "python": "workflow_state._witness_without_previous",
+    "rust_op": "pure_state._witness_without_previous",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "state": "NONE",
+      "previous": {
+        "state": "X"
+      },
+      "at": "t"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

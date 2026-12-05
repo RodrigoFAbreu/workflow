@@ -1,0 +1,19 @@
+{
+  "id": "ps-parse-checkpoint-anchor-spans-strict-unterminated",
+  "kind": "function",
+  "description": "strict-unterminated",
+  "function": {
+    "python": "workflow_state.parse_checkpoint_anchor_spans",
+    "rust_op": "pure_state.parse_checkpoint_anchor_spans",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "<!-- CP3 -->never closed"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

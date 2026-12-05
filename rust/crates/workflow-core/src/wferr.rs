@@ -16,6 +16,9 @@ pub enum Error {
     Git(GitError),
     /// A named workflow exception or a Python builtin, from slice 3a's exception model.
     Workflow(WorkflowError),
+    /// An error of the git seam that `_attach_ownership_evidence` annotated: the exception keeps
+    /// its class and text, the scratch [`WorkflowError`] carries the attributes set on it.
+    Carried(Box<Error>, Box<WorkflowError>),
 }
 
 impl Error {
@@ -33,6 +36,7 @@ impl Error {
     pub fn class_name(&self) -> &str {
         match self {
             Error::Git(e) => e.class_name(),
+            Error::Carried(inner, _) => inner.class_name(),
             Error::Workflow(e) => e.class(),
         }
     }
@@ -41,13 +45,17 @@ impl Error {
     pub fn message(&self) -> String {
         match self {
             Error::Git(e) => e.to_string(),
+            Error::Carried(inner, _) => inner.message(),
             Error::Workflow(e) => e.message().to_owned(),
         }
     }
 
     /// True for `CalledProcessError`, the class the callers' `except` clauses catch.
     pub fn is_called_process(&self) -> bool {
-        matches!(self, Error::Git(GitError::CalledProcess { .. }))
+        match self {
+            Error::Carried(inner, _) => inner.is_called_process(),
+            other => matches!(other, Error::Git(GitError::CalledProcess { .. })),
+        }
     }
 }
 

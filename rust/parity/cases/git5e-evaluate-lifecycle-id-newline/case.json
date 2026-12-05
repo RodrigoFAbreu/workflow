@@ -1,0 +1,42 @@
+{
+  "id": "git5e-evaluate-lifecycle-id-newline",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5e_evaluate_lifecycle",
+    "rust_op": "git.evaluate_lifecycle",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w\n1",
+    "claim"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{claims}/{token:w\n1}.amendment.json",
+        "text": "{\"schema_version\": 1, \"work_item_id\": \"w\\n1\", \"amendment_seq\": 1, \"status\": \"RESOLVED\", \"amendment_base_commit\": null, \"requester_worktree_root\": null, \"requester_worktree_git_dir\": null, \"requester_branch\": null, \"state_revision\": 1, \"requested_at\": \"2026-01-01T00:00:00Z\", \"request_projection_sha256\": \"55aac55411d2e31bdbdc06b286f059d09bc2a7a0cf4f4df8f5f856988c8215a8\", \"resolved_at_plan_revision\": 3, \"resolved_commit\": \"abc\", \"resolution_projection_sha256\": \"a1db7140c46adef3b79047340020c9b2163671a196635c5025d2727ee7ca62cf\", \"resolution_reservation\": null, \"previous\": null}"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w\\n1\": {\n      \"phase\": \"PLANNING\",\n      \"checkpoints\": {},\n      \"current_checkpoint_id\": null,\n      \"state_revision\": 1,\n      \"amendment_history\": [],\n      \"amendment_base_commit\": null\n    }\n  }\n}\n",
+          ".workflow-manager/installation.json": "{\n  \"workflow_version\": \"2.29.18\"\n}\n",
+          "a.txt": "a"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

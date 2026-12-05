@@ -1,0 +1,22 @@
+{
+  "id": "ps-validate-post-anchor-coverage-checkpoints-zero-falsy-not-iterable",
+  "kind": "function",
+  "description": "checkpoints-zero-falsy-not-iterable",
+  "function": {
+    "python": "workflow_state.validate_post_anchor_coverage",
+    "rust_op": "pure_state.validate_post_anchor_coverage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "<!-- CP1 -->a<!-- /CP1 --><!-- CP2 -->b<!-- /CP2 --><!-- CP4B -->c<!-- /CP4B -->",
+    {
+      "checkpoints": 0
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

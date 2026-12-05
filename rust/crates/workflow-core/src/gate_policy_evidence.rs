@@ -52,8 +52,6 @@ fn get_or_null(x: &Value, key: &str) -> R<Value> {
 // verify, gates, reviewer families
 // ---------------------------------------------------------------------------------------------
 
-const LEDGER_KEYS: [&str; 2] = ["plan_review_stages", "implementation_review_stages"];
-
 /// `unreferenced_runs(state)` (line 1087): `<work item>/<stage>` of every review-stage ledger
 /// entry that carries `verdict_sha256` but a null `run_ref`.
 pub fn unreferenced_runs(state: &Value) -> R<Vec<String>> {
@@ -66,7 +64,7 @@ pub fn unreferenced_runs(state: &Value) -> R<Vec<String>> {
         let Value::Object(work_item) = work_item else {
             continue;
         };
-        for key in LEDGER_KEYS {
+        for &key in c::_LEDGER_KEYS {
             let Some(Value::Object(ledger)) = work_item.get(key) else {
                 continue;
             };

@@ -1,0 +1,70 @@
+{
+  "id": "ps-reconcile-checkpoints-after-amendment-content-changed-not-complete-left-as-is",
+  "kind": "function",
+  "description": "content-changed-not-complete-left-as-is",
+  "function": {
+    "python": "workflow_state.reconcile_checkpoints_after_amendment",
+    "rust_op": "pure_state.reconcile_checkpoints_after_amendment",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1",
+      "plan_revision": 2,
+      "checkpoints": [
+        {
+          "id": "CP1"
+        },
+        {
+          "id": "CP2",
+          "depends_on": [
+            "CP1"
+          ]
+        },
+        {
+          "id": "CP3",
+          "depends_on": [
+            "CP2"
+          ]
+        }
+      ]
+    },
+    {
+      "work_item_id": "wi-1",
+      "plan_revision": 2,
+      "checkpoints": [
+        {
+          "id": "CP1"
+        },
+        {
+          "id": "CP2",
+          "depends_on": [
+            "CP1"
+          ]
+        },
+        {
+          "id": "CP3",
+          "depends_on": [
+            "CP2"
+          ]
+        }
+      ]
+    },
+    "<!-- CP1 -->one<!-- /CP1 --><!-- CP2 -->two<!-- /CP2 --><!-- CP3 -->three<!-- /CP3 -->",
+    "<!-- CP1 -->ONE<!-- /CP1 --><!-- CP2 -->two<!-- /CP2 --><!-- CP3 -->three<!-- /CP3 -->",
+    {
+      "CP1": {
+        "status": "IN_PROGRESS"
+      },
+      "CP2": {
+        "status": "NEEDS_REVALIDATION"
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

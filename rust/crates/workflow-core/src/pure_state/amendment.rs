@@ -14,7 +14,8 @@ use crate::constants::{
 use crate::errors::WorkflowError;
 use crate::json::compact_sorted_bytes;
 use crate::pyfmt::conv::{py_b64decode, PyInt};
-use crate::pyfmt::ops::{py_get, py_iter, py_key, py_sort_by_key, py_subscript, Hashing};
+use crate::pyfmt::dumps::dumps_compact_sorted;
+use crate::pyfmt::ops::{py_get, py_items, py_iter, py_key, py_sort_by_key, py_subscript, Hashing};
 use crate::pyfmt::{py_eq, py_str_value, py_type_name};
 
 fn unreadable(message: impl Into<String>) -> WorkflowError {
@@ -406,6 +407,56 @@ pub fn amendment_resolution_clear_literal(work_item_id: &Value, witness_sha256: 
     )
 }
 
+/// `_sha256_canonical(obj)` (line 11678): the SHA-256 of `json.dumps(obj, sort_keys=True,
+/// separators=(",", ":"))`, which writes with the default `ensure_ascii=True` (so it is not
+/// [`canonical_json_bytes`]); nesting over 127 levels is the writer's refusal (`DIV-NESTING`).
+pub fn sha256_canonical(obj: &Value) -> Result<String, WorkflowError> {
+    Ok(sha256_hex(dumps_compact_sorted(obj)?.as_bytes()))
+}
+
+/// `_witness_without_previous(witness)` (line 8267): the witness with its `previous` key replaced
+/// by `None` and moved last (`{k: v ... if k != "previous"} | {"previous": None}`).
+pub fn witness_without_previous(witness: &Value) -> Result<Value, WorkflowError> {
+    let mut out = Map::new();
+    for (key, value) in py_items(witness)? {
+        if key != "previous" {
+            out.insert(key.clone(), value.clone());
+        }
+    }
+    out.insert("previous".to_owned(), Value::Null);
+    Ok(Value::Object(out))
+}
+
+/// `_release_start_next_step(work_item_id, checkpoint_id, *, entry_may_be_unclaimed=False)`
+/// (line 14866): the next step the amendment refusals name (`D-Amendment-Message`). It is the step
+/// for a start that was never committed; `entry_may_be_unclaimed` adds the two refusals the raise
+/// site cannot see (an `IN_PROGRESS` entry nothing claims, and a claim held by another
+/// worktree). Both arguments are formatted with `str()`.
+pub fn release_start_next_step(
+    work_item_id: &Value,
+    checkpoint_id: &Value,
+    entry_may_be_unclaimed: bool,
+) -> String {
+    let (work_item_id, checkpoint_id) = (py_str_value(work_item_id), py_str_value(checkpoint_id));
+    let mut step = format!(
+        "If the checkpoint's own approved plan forbids completing it and its start was never \
+         committed, stop its owner session and run the user-only /release-checkpoint-start \
+         {work_item_id} {checkpoint_id} from the worktree that holds the claim"
+    );
+    if entry_may_be_unclaimed {
+        step.push_str(&format!(
+            ". The release refuses an IN_PROGRESS entry that nothing claims; \
+             /milestone-implement {work_item_id} (step 1c) adopts such an entry only when \
+             current_checkpoint_id names it, so with that pointer absent or naming another \
+             checkpoint, adoption is not offered and the entry is not releasable until state and \
+             claim agree. Run from the worktree that holds the work item's claim: if that claim \
+             is for another checkpoint, the release of this one refuses with the claim's \
+             checkpoint named; release that checkpoint instead"
+        ));
+    }
+    step
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -500,5 +551,56 @@ mod tests {
                 .frame_text(),
             "TypeError: Value after * must be an iterable, not NoneType"
         );
+    }
+}
+
+#[cfg(test)]
+mod tests_3c4a {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn the_canonical_digest_escapes_non_ascii_unlike_the_json_bytes() {
+        let v = json!({"b": "\u{e9}", "a": [1, null]});
+        assert_eq!(
+            sha256_canonical(&v).unwrap(),
+            sha256_hex(b"{\"a\":[1,null],\"b\":\"\\u00e9\"}")
+        );
+        assert_ne!(
+            sha256_canonical(&v).unwrap(),
+            sha256_hex(&canonical_json_bytes(&v).unwrap())
+        );
+    }
+
+    #[test]
+    fn previous_moves_last_and_is_nulled() {
+        let w = json!({"previous": {"x": 1}, "a": 1, "b": 2});
+        let out = witness_without_previous(&w).unwrap();
+        let keys: Vec<&str> = out
+            .as_object()
+            .unwrap()
+            .keys()
+            .map(String::as_str)
+            .collect();
+        assert_eq!(keys, ["a", "b", "previous"]);
+        assert_eq!(out["previous"], Value::Null);
+        assert_eq!(
+            witness_without_previous(&json!([]))
+                .unwrap_err()
+                .frame_text(),
+            "AttributeError: 'list' object has no attribute 'items'"
+        );
+    }
+
+    #[test]
+    fn the_release_step_names_both_ids_and_the_unclaimed_case() {
+        let (w, c) = (json!("wi"), json!(7));
+        let plain = release_start_next_step(&w, &c, false);
+        assert!(plain
+            .ends_with("/release-checkpoint-start wi 7 from the worktree that holds the claim"));
+        let long = release_start_next_step(&w, &c, true);
+        assert!(long.starts_with(&plain));
+        assert!(long.contains("/milestone-implement wi (step 1c) adopts"));
+        assert!(long.ends_with("release that checkpoint instead"));
     }
 }

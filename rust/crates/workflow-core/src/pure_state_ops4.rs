@@ -9,6 +9,7 @@
 //! ([`ReviewGatePolicy`]). A value is the string a computation answers or `{"raise": [class,
 //! message]}`; a seam the case does not give answers `NotImplementedError`, except `mode`: without
 //! it the native `gate_mode` answers (slice GP-1), as the Python wrapper leaves the real one in.
+//! `reviewer_family` is never canned: the native one answers, against the real Python function.
 
 use std::path::Path;
 
@@ -31,25 +32,25 @@ use crate::temp::SystemTempRoot;
 use crate::wferr::Error;
 
 /// What `py_call` answers for a value: a `str` is a `#str` frame, anything else compact JSON.
-fn value_frame(v: &Value) -> Frame {
+pub(crate) fn value_frame(v: &Value) -> Frame {
     match v {
         Value::String(s) => str_frame(s.clone()),
         other => json_frame(other),
     }
 }
 
-fn opt_str_frame(s: Option<String>) -> Frame {
+pub(crate) fn opt_str_frame(s: Option<String>) -> Frame {
     s.map_or_else(|| json_frame(&Value::Null), str_frame)
 }
 
-fn error_frame(e: &Error) -> Frame {
+pub(crate) fn error_frame(e: &Error) -> Frame {
     Frame {
         tag: "exception",
         payload: format!("{}: {}", e.class_name(), e.message()).into_bytes(),
     }
 }
 
-fn error_outcome<T>(r: Result<T, Error>, ok: impl FnOnce(T) -> Frame) -> Frame {
+pub(crate) fn error_outcome<T>(r: Result<T, Error>, ok: impl FnOnce(T) -> Frame) -> Frame {
     match r {
         Ok(v) => ok(v),
         Err(e) => error_frame(&e),
@@ -57,11 +58,11 @@ fn error_outcome<T>(r: Result<T, Error>, ok: impl FnOnce(T) -> Frame) -> Frame {
 }
 
 /// `None` for an absent or `null` argument.
-fn optional<'a>(c: &Call<'a>, index: Option<usize>, name: &str) -> Option<&'a Value> {
+pub(crate) fn optional<'a>(c: &Call<'a>, index: Option<usize>, name: &str) -> Option<&'a Value> {
     c.get(index, name).filter(|v| !v.is_null())
 }
 
-fn opt_string<'a>(
+pub(crate) fn opt_string<'a>(
     c: &Call<'a>,
     index: Option<usize>,
     name: &str,
@@ -73,7 +74,12 @@ fn opt_string<'a>(
     }
 }
 
-fn flag(c: &Call, index: Option<usize>, name: &str, default: bool) -> Result<bool, BadArgs> {
+pub(crate) fn flag(
+    c: &Call,
+    index: Option<usize>,
+    name: &str,
+    default: bool,
+) -> Result<bool, BadArgs> {
     match c.get(index, name) {
         None => Ok(default),
         Some(Value::Bool(b)) => Ok(*b),
@@ -83,13 +89,13 @@ fn flag(c: &Call, index: Option<usize>, name: &str, default: bool) -> Result<boo
 
 /// A canned answer of a seam.
 #[derive(Clone)]
-enum Canned {
+pub(crate) enum Canned {
     Absent,
     Ok(Value),
     Raise(String, String),
 }
 
-fn canned(seam: Option<&Value>, key: &str) -> Result<Canned, BadArgs> {
+pub(crate) fn canned(seam: Option<&Value>, key: &str) -> Result<Canned, BadArgs> {
     // an absent key and a `null` are both "not canned" (the wrapper tests `spec is None`)
     let Some(value) = seam.and_then(|s| s.get(key)).filter(|v| !v.is_null()) else {
         return Ok(Canned::Absent);
@@ -171,13 +177,13 @@ impl ReviewContentSource for CannedContent {
     }
 }
 
-struct CannedPolicy {
-    effective: Canned,
-    mode: Canned,
+pub(crate) struct CannedPolicy {
+    pub(crate) effective: Canned,
+    pub(crate) mode: Canned,
 }
 
 impl CannedPolicy {
-    fn of(seam: Option<&Value>) -> Result<Self, BadArgs> {
+    pub(crate) fn of(seam: Option<&Value>) -> Result<Self, BadArgs> {
         Ok(CannedPolicy {
             effective: canned(seam, "effective")?,
             mode: canned(seam, "mode")?,
@@ -202,6 +208,12 @@ impl ReviewGatePolicy for CannedPolicy {
             _ => self.mode.text("mode"),
         }
     }
+
+    /// The native `reviewer_family` (slice GP-1): no case cans it, and the Python wrapper leaves
+    /// the real function in place.
+    fn reviewer_family(&self, value: &Value) -> Result<Option<String>, WorkflowError> {
+        GatePolicy.reviewer_family(value)
+    }
 }
 
 fn status_value(status: &bundles::PublicationStatus) -> Value {
@@ -209,7 +221,7 @@ fn status_value(status: &bundles::PublicationStatus) -> Value {
 }
 
 /// `Path("")` is `.`: an empty `repo_root` must not become an empty working directory.
-fn root_of(text: &str) -> &Path {
+pub(crate) fn root_of(text: &str) -> &Path {
     Path::new(if text.is_empty() { "." } else { text })
 }
 

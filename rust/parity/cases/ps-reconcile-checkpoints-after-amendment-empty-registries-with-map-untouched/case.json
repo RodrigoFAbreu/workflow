@@ -1,0 +1,44 @@
+{
+  "id": "ps-reconcile-checkpoints-after-amendment-empty-registries-with-map-untouched",
+  "kind": "function",
+  "description": "empty-registries-with-map-untouched",
+  "function": {
+    "python": "workflow_state.reconcile_checkpoints_after_amendment",
+    "rust_op": "pure_state.reconcile_checkpoints_after_amendment",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1",
+      "plan_revision": 2,
+      "checkpoints": []
+    },
+    {
+      "work_item_id": "wi-1",
+      "plan_revision": 2,
+      "checkpoints": []
+    },
+    "",
+    "",
+    {
+      "CP1": {
+        "status": "COMPLETE",
+        "n": 1
+      },
+      "CP2": {
+        "status": "COMPLETE",
+        "n": 2
+      },
+      "CP3": {
+        "status": "COMPLETE",
+        "n": 3
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,67 @@
+{
+  "id": "git5e-lagging-checks-lagging-version-missing-prints-none",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5e_lagging_checks",
+    "rust_op": "git.lagging_checks",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    null,
+    "@probe"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "git": [
+          "worktree",
+          "add",
+          "../wt2",
+          "-b",
+          "b2"
+        ]
+      },
+      {
+        "git": [
+          "-C",
+          "../wt2",
+          "rm",
+          "-q",
+          ".workflow-manager/installation.json"
+        ]
+      },
+      {
+        "git": [
+          "-C",
+          "../wt2",
+          "commit",
+          "-q",
+          "-m",
+          "x"
+        ]
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {},\n      \"current_checkpoint_id\": null,\n      \"state_revision\": 1,\n      \"amendment_history\": [],\n      \"amendment_base_commit\": null\n    }\n  }\n}\n",
+          ".workflow-manager/installation.json": "{\n  \"workflow_version\": \"2.29.18\"\n}\n",
+          "a.txt": "a"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

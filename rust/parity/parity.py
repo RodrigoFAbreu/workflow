@@ -2,21 +2,31 @@
 """Parity harness: run the Python Workflow and its Rust port on the same case
 and compare byte for byte. Temporary tool, deleted at cutover. Stdlib only.
 
-    parity.py list
+    parity.py list [<dir>] [--names]
     parity.py scrub-meta <dir>    strip absolute paths from recorded meta.json files
     parity.py record <case|dir>   run Python, write expected/
     parity.py record-rust <case>  run Rust, write expected-rust/ (divergence cases only)
     parity.py check  <case|dir>   run Rust, diff against expected/
     parity.py both   <case|dir>   run both, diff them against each other
+    parity.py binaries [<dir>]    the {RUST_TARGET}/ binaries the cases run
+    parity.py coverage <reports-dir> [<dir>]
+                                  the shards' reports cover every case once
+
+record, record-rust, check and both take --shard I/N (a round-robin slice of
+the cases sorted by id), --jobs P (P cases at once), --report FILE (the
+cases run and their statuses, as JSON) and --require-rust (only a case with
+"rust": null may SKIP).
 
 See README.md for the case format and the hermetic environment.
 """
 import argparse
 import base64
 import atexit
+import concurrent.futures
 import difflib
 import hashlib
 import json
+import multiprocessing
 import os
 import re
 import shutil
@@ -24,6 +34,7 @@ import subprocess
 import sys
 import sysconfig
 import tempfile
+import time
 import tomllib
 from pathlib import Path
 
@@ -337,6 +348,30 @@ def rust_available(cmd):
         return False
     exe = cmd[0]
     return shutil.which(exe) is not None if os.sep not in exe else os.access(exe, os.X_OK)
+
+
+_BIN_RX = re.compile(r"\{RUST_TARGET\}/([^/\s\"']*)")
+
+
+def rust_argv(case):
+    """The case's Rust command as written in case.json (None: not ported, the
+    one kind of case that may SKIP in CI)."""
+    s = case.spec
+    if case.kind == "cli":
+        return (s.get("argv") or {}).get("rust")
+    return (s.get("function") or {}).get("rust_shim")
+
+
+def referenced_binaries(cases):
+    """The names of the binaries the cases run as {RUST_TARGET}/<name>, sorted."""
+    names = set()
+    for case in cases:
+        for arg in rust_argv(case) or []:
+            for name in _BIN_RX.findall(arg):
+                if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", name):
+                    raise HarnessError("%s: {RUST_TARGET}/%s is not a binary name" % (case.id, name))
+                names.add(name)
+    return sorted(names)
 
 
 def load_register():
@@ -1088,8 +1123,16 @@ def cmd_record_rust(case):
     return "RECORDED", "expected-rust/ written; differences from the Python side:\n" + "\n".join(problems), {}
 
 
-def cmd_list(_args):
-    for c in discover(str(CASES_DIR)) if CASES_DIR.is_dir() else []:
+def cmd_list(args):
+    if args.target is not None:
+        cases = discover(args.target)
+    else:
+        cases = discover(str(CASES_DIR)) if CASES_DIR.is_dir() else []
+    if args.names:
+        for cid in sorted(c.id for c in cases):
+            print(cid)
+        return 0
+    for c in cases:
         cmd = c.command("rust")
         rust = "rust-ready" if rust_available(cmd[0] if cmd else None) else "rust-missing"
         rec = "recorded" if (c.expected / "exit_code").is_file() else "unrecorded"
@@ -1098,35 +1141,204 @@ def cmd_list(_args):
     return 0
 
 
+COMMANDS = {"record": cmd_record, "record-rust": cmd_record_rust, "check": cmd_check, "both": cmd_both}
+
+
+# ------------------------------------------------------------------ sharding
+# CI splits a run over several jobs (`--shard I/N`) and several processes per
+# job (`--jobs P`). Each job writes a `--report`; `coverage` then proves the
+# shards ran every case exactly once.
+
+def parse_shard(text):
+    """'I/N' -> (I, N), 1 <= I <= N."""
+    m = re.fullmatch(r"([1-9]\d*)/([1-9]\d*)", text or "")
+    if not m or int(m.group(1)) > int(m.group(2)):
+        raise argparse.ArgumentTypeError("%r is not a shard: use I/N with 1 <= I <= N, e.g. 2/4" % text)
+    return int(m.group(1)), int(m.group(2))
+
+
+def positive_int(text):
+    if not re.fullmatch(r"[1-9]\d*", text or ""):
+        raise argparse.ArgumentTypeError("%r is not a positive integer" % text)
+    return int(text)
+
+
+def select_shard(cases, shard):
+    """Shard I of N: every N-th case, starting at the I-th, of the cases sorted
+    by id. Round-robin rather than contiguous ranges, because cost clusters by
+    id prefix (a family of cases shares one fixture); it depends only on the
+    set of ids, so every shard of one checkout selects the same way, and the N
+    shards are disjoint and cover every case."""
+    if shard is None:
+        return list(cases)
+    i, n = shard
+    return sorted(cases, key=lambda c: c.id)[i - 1::n]
+
+
+def run_case(command, case):
+    """(status, detail, normalizer counts, seconds) of one case."""
+    start = time.monotonic()
+    try:
+        status, detail, used = COMMANDS[command](case)
+    except HarnessError as exc:
+        status, detail, used = "ERROR", str(exc), {}
+    return status, detail, used, time.monotonic() - start
+
+
+def _pool_init(root):
+    # A worker shares the parent's private run root: the parent removes it at
+    # exit (a pool worker never runs atexit handlers).
+    global _RUN_ROOT
+    _RUN_ROOT = Path(root)
+
+
+def run_cases(command, cases, jobs):
+    """Yield (case, result) in the order of `cases`, `jobs` at once."""
+    if jobs <= 1 or len(cases) <= 1:
+        for case in cases:
+            yield case, run_case(command, case)
+        return
+    root = run_root()
+    with concurrent.futures.ProcessPoolExecutor(
+            max_workers=jobs, mp_context=multiprocessing.get_context("fork"),
+            initializer=_pool_init, initargs=(str(root),)) as pool:
+        yield from zip(cases, pool.map(run_case, [command] * len(cases), cases))
+
+
+def write_report(path, command, target, shard, rows, counts, code, seconds):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    report = {"command": command, "target": target,
+              "shard": "%d/%d" % shard if shard else None,
+              "cases": rows, "summary": counts, "exit_code": code, "seconds": round(seconds, 3)}
+    path.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n", "utf-8")
+
+
+def cmd_coverage(args):
+    """Every command's shard reports: shards 1..N each once, no case twice, and
+    the union equal to the cases of the target. Prints the summed statuses."""
+    target = args.target if args.target is not None else str(CASES_DIR)
+    corpus = discover(target)
+    want = [c.id for c in corpus]
+    errors = ["case id %s appears %d times under %s" % (cid, n, target)
+              for cid, n in sorted(_counts(want).items()) if n > 1]
+    want = set(want)
+    ported = {c.id for c in corpus if rust_argv(c) is not None}
+    reports = []
+    for path in sorted(Path(args.reports).glob("*.json")):
+        try:
+            reports.append((path.name, json.loads(path.read_text("utf-8"))))
+        except (OSError, ValueError) as exc:
+            errors.append("%s: unreadable report: %s" % (path.name, exc))
+    commands = [c for c in args.commands.split(",") if c]
+    for command in commands:
+        mine = [(name, r) for name, r in reports if r.get("command") == command]
+        if not mine:
+            errors.append("%s: no report" % command)
+            continue
+        shards, totals = [], {}
+        for name, r in mine:
+            try:
+                shards.append(parse_shard(r.get("shard")))
+            except argparse.ArgumentTypeError:
+                errors.append("%s: %s: shard %r is not I/N" % (command, name, r.get("shard")))
+            if r.get("exit_code") != 0:
+                errors.append("%s: %s: the shard exited %r" % (command, name, r.get("exit_code")))
+            for k, v in (r.get("summary") or {}).items():
+                totals[k] = totals.get(k, 0) + v
+        sizes = sorted({n for _, n in shards})
+        if len(sizes) > 1:
+            errors.append("%s: the reports disagree on the shard count: %s" % (command, sizes))
+        elif sizes and sorted(i for i, _ in shards) != list(range(1, sizes[0] + 1)):
+            errors.append("%s: shards %s, expected each of 1..%d once" % (
+                command, sorted(i for i, _ in shards), sizes[0]))
+        seen = _counts(row[0] for _, r in mine for row in r.get("cases", []))
+        dup = sorted(cid for cid, n in seen.items() if n > 1)
+        missing = sorted(want - set(seen))
+        extra = sorted(set(seen) - want)
+        # A SKIP is allowed only for a case with no Rust command ("rust": null):
+        # any other SKIP means the shard lacked a binary (or ran as root).
+        silent = sorted({row[0] for _, r in mine for row in r.get("cases", [])
+                         if len(row) > 1 and row[1] == "SKIP" and row[0] in ported})
+        for what, ids in (("ran more than once", dup), ("never ran", missing), ("is not a case of " + target, extra),
+                          ("with a Rust command were SKIPped (a missing binary?)", silent)):
+            if ids:
+                errors.append("%s: %d case(s) %s: %s%s" % (
+                    command, len(ids), what, ", ".join(ids[:10]), ", ..." if len(ids) > 10 else ""))
+        print("coverage %s: %d case(s) in %d shard(s); summary: %s" % (
+            command, sum(seen.values()), len(mine), ", ".join("%d %s" % (v, k) for k, v in sorted(totals.items()))))
+    for e in errors:
+        print("ERROR: coverage %s" % e, file=sys.stderr)
+    if not errors:
+        print("coverage: every case of %s ran exactly once for %s (%d cases)" % (target, ", ".join(commands), len(want)))
+    return 1 if errors else 0
+
+
+def cmd_binaries(args):
+    """Print the Rust binaries the cases run ({RUST_TARGET}/<name>), sorted, one
+    per line; CI builds and installs exactly these. None is an error."""
+    target = args.target if args.target is not None else str(CASES_DIR)
+    names = referenced_binaries(discover(target))
+    if not names:
+        raise HarnessError("no case under %s runs a {RUST_TARGET}/ binary" % target)
+    for name in names:
+        print(name)
+    return 0
+
+
+def _counts(items):
+    out = {}
+    for x in items:
+        out[x] = out.get(x, 0) + 1
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="parity.py", description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="command", required=True)
-    sub.add_parser("list")
+    lp = sub.add_parser("list")
+    lp.add_argument("target", nargs="?", help="a directory of cases (default: cases/)")
+    lp.add_argument("--names", action="store_true", help="print only the case ids, sorted")
+    for name in COMMANDS:
+        p = sub.add_parser(name)
+        p.add_argument("target")
+        p.add_argument("--shard", type=parse_shard, metavar="I/N",
+                       help="run only shard I of N (round-robin over the case ids, sorted)")
+        p.add_argument("--jobs", type=positive_int, default=1, metavar="P", help="run P cases at once")
+        p.add_argument("--report", metavar="FILE", help="write the cases run and their statuses as JSON")
+        p.add_argument("--require-rust", action="store_true",
+                       help='a SKIP of a case with a Rust command is an ERROR (only "rust": null may SKIP)')
     sub.add_parser("scrub-meta").add_argument("target")
-    for name in ("record", "record-rust", "check", "both"):
-        sub.add_parser(name).add_argument("target")
+    bp = sub.add_parser("binaries")
+    bp.add_argument("target", nargs="?", help="a directory of cases (default: cases/)")
+    cp = sub.add_parser("coverage")
+    cp.add_argument("reports", help="a directory of --report files")
+    cp.add_argument("target", nargs="?", help="the directory of cases they must cover (default: cases/)")
+    cp.add_argument("--commands", default="both,check", help="comma-separated commands to check")
     args = ap.parse_args(argv)
     if args.command == "scrub-meta":
         print("scrubbed %d meta.json file(s)" % cmd_scrub_meta(args.target))
         return 0
-    if args.command == "list":
+    if args.command in ("list", "binaries", "coverage"):
         try:
-            return cmd_list(args)
+            return {"list": cmd_list, "binaries": cmd_binaries, "coverage": cmd_coverage}[args.command](args)
         except HarnessError as exc:
             print("ERROR: %s" % exc, file=sys.stderr)
             return 2
-    fn = {"record": cmd_record, "record-rust": cmd_record_rust, "check": cmd_check, "both": cmd_both}[args.command]
-    bad, counts, norms = False, {}, {}
+    bad, counts, norms, rows = False, {}, {}, []
+    started = time.monotonic()
     try:
-        cases = discover(args.target)
+        cases = select_shard(discover(args.target), args.shard)
     except HarnessError as exc:
         print("ERROR: %s" % exc, file=sys.stderr)
         return 2
-    for case in cases:
-        try:
-            status, detail, used = fn(case)
-        except HarnessError as exc:
-            status, detail, used = "ERROR", str(exc), {}
+    if args.shard:
+        print("shard %d/%d: %d case(s)" % (args.shard + (len(cases),)))
+    for case, (status, detail, used, seconds) in run_cases(args.command, cases, args.jobs):
+        if args.require_rust and status == "SKIP" and rust_argv(case) is not None:
+            status, detail = "ERROR", ("SKIP (%s) of a case with a Rust command: with --require-rust only a "
+                                       'case with "rust": null may SKIP' % detail)
+        rows.append([case.id, status, round(seconds, 3)])
         counts[status] = counts.get(status, 0) + 1
         for k, v in used.items():
             norms[k] = norms.get(k, 0) + v
@@ -1140,7 +1352,11 @@ def main(argv=None):
         print("diverged: %d case(s) differ from Python on purpose (a divergence is never a pass)" % counts["DIVERGED"])
     if norms:
         print("normalizer uses: " + ", ".join("%s=%d" % kv for kv in sorted(norms.items())))
-    return 1 if bad else 0
+    code = 1 if bad else 0
+    if args.report:
+        write_report(args.report, args.command, args.target, args.shard, rows, counts, code,
+                     time.monotonic() - started)
+    return code
 
 
 if __name__ == "__main__":

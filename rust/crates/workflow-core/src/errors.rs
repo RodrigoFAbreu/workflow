@@ -192,6 +192,16 @@ impl WorkflowError {
         )
     }
 
+    /// `NoCheckpointReadyError(message, checkpoint_id=<any registry id>)`: the structured attribute
+    /// keeps the id as the registry wrote it (an `int` stays an `int`).
+    pub fn no_checkpoint_ready_with_id(message: impl Into<String>, checkpoint_id: Value) -> Self {
+        Self::build(
+            "NoCheckpointReadyError",
+            message.into(),
+            vec![("checkpoint_id", Attr::Json(checkpoint_id))],
+        )
+    }
+
     /// `IncompleteCheckpointsForSelfReviewError(message, outstanding_checkpoint_id=None)`.
     pub fn incomplete_checkpoints_for_self_review(
         message: impl Into<String>,

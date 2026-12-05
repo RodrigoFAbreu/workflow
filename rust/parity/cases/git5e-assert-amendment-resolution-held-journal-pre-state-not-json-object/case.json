@@ -1,0 +1,42 @@
+{
+  "id": "git5e-assert-amendment-resolution-held-journal-pre-state-not-json-object",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5e_assert_amendment_resolution_held",
+    "rust_op": "git.assert_amendment_resolution_held",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    {
+      "work_item_id": "w1",
+      "owner_token": "jt1",
+      "pre_procedure_state_b64": "WzFd",
+      "expected_post_state_b64": "ewogICJ3b3JrX2l0ZW1zIjogewogICAgIncxIjogewogICAgICAicGhhc2UiOiAiSU1QTEVNRU5USU5HIiwKICAgICAgImNoZWNrcG9pbnRzIjoge30sCiAgICAgICJjdXJyZW50X2NoZWNrcG9pbnRfaWQiOiBudWxsLAogICAgICAic3RhdGVfcmV2aXNpb24iOiAxLAogICAgICAiYW1lbmRtZW50X2hpc3RvcnkiOiBbCiAgICAgICAgewogICAgICAgICAgInJlcXVlc3RlZF9hdCI6ICIyMDI2LTAxLTAxVDAwOjAwOjAwWiIsCiAgICAgICAgICAicmVhc29uIjogInIxIiwKICAgICAgICAgICJyZXNvbHZlZF9hdF9wbGFuX3JldmlzaW9uIjogMywKICAgICAgICAgICJyZWNvbmNpbGlhdGlvbl9vdXRjb21lIjogIm9rIiwKICAgICAgICAgICJyZXNvbHZlZF9yZXZpZXdfY29udGVudF9pZCI6ICJyYzEiCiAgICAgICAgfQogICAgICBdLAogICAgICAiYW1lbmRtZW50X2Jhc2VfY29tbWl0IjogbnVsbAogICAgfQogIH0KfQo=",
+      "expected_review_content_id": "rcX",
+      "pre_procedure_head": "h0"
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {},\n      \"current_checkpoint_id\": null,\n      \"state_revision\": 1,\n      \"amendment_history\": [],\n      \"amendment_base_commit\": null\n    }\n  }\n}\n",
+          ".workflow-manager/installation.json": "{\n  \"workflow_version\": \"2.29.18\"\n}\n",
+          "a.txt": "a"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

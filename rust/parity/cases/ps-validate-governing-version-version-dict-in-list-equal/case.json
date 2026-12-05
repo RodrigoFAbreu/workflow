@@ -1,0 +1,28 @@
+{
+  "id": "ps-validate-governing-version-version-dict-in-list-equal",
+  "kind": "function",
+  "description": "version-dict-in-list-equal",
+  "function": {
+    "python": "workflow_state.validate_governing_version",
+    "rust_op": "pure_state.validate_governing_version",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "a": 1
+    },
+    {
+      "supported_versions": [
+        {
+          "a": 1
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

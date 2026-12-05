@@ -940,9 +940,9 @@ pub fn adoption_merge_notice(cause: &Value) -> R<String> {
 // the native seams
 // ---------------------------------------------------------------------------------------------
 
-/// The native `workflow_gate_policy`: the three record validators `validate_state` calls and
-/// `gate_mode`. `effective_policy` reads the repository's history and file (slice GP-2) and is
-/// still `NotImplementedError`.
+/// The native `workflow_gate_policy`: the three record validators `validate_state` calls,
+/// `gate_mode` and `reviewer_family`. `effective_policy` reads the repository's history and file
+/// (slice GP-2) and is still `NotImplementedError`.
 #[derive(Debug, Default, Clone, Copy)]
 pub struct GatePolicy;
 
@@ -973,6 +973,10 @@ impl ReviewGatePolicy for GatePolicy {
             &Value::String(gate_id.to_owned()),
             governing_version,
         )
+    }
+
+    fn reviewer_family(&self, value: &Value) -> R<Option<String>> {
+        Ok(crate::gate_policy_evidence::reviewer_family(value))
     }
 }
 

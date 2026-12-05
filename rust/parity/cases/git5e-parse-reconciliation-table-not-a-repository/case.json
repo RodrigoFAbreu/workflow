@@ -1,0 +1,20 @@
+{
+  "id": "git5e-parse-reconciliation-table-not-a-repository",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5e_parse_reconciliation_table",
+    "rust_op": "git.parse_reconciliation_table",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "/nonexistent-dir-for-5e",
+    "abc"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

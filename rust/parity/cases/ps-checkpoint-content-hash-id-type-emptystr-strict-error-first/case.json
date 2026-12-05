@@ -1,0 +1,22 @@
+{
+  "id": "ps-checkpoint-content-hash-id-type-emptystr-strict-error-first",
+  "kind": "function",
+  "description": "id-type-emptystr-strict-error-first",
+  "function": {
+    "python": "workflow_state.checkpoint_content_hash",
+    "rust_op": "pure_state.checkpoint_content_hash",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "<!-- CP1 -->",
+    ""
+  ],
+  "kwargs": {
+    "strict": true
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
