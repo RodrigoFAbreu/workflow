@@ -59,11 +59,11 @@ const STATE_REL: &str = "docs/ai-workflow/WORKFLOW_STATE.json";
 
 pub type R<T> = Result<T, Error>;
 
-fn wf(class: &str, message: impl Into<String>) -> Error {
+pub(crate) fn wf(class: &str, message: impl Into<String>) -> Error {
     Error::workflow(class, message)
 }
 
-fn builtin(class: &'static str, message: impl Into<String>) -> Error {
+pub(crate) fn builtin(class: &'static str, message: impl Into<String>) -> Error {
     Error::builtin(class, message)
 }
 
@@ -339,7 +339,7 @@ pub struct PlanStageMetadata {
     pub excluded_prefixes: PyDict,
 }
 
-fn valid_id(work_item_id: &str) -> R<()> {
+pub(crate) fn valid_id(work_item_id: &str) -> R<()> {
     Ok(validate_work_item_id(&Value::String(
         work_item_id.to_owned(),
     ))?)
@@ -875,7 +875,7 @@ pub fn changed_tracked_paths(
 
 /// The paths of `changed` (already in `sorted()` order) that classify `protected` under the
 /// implementation-stage rules; the first path neither side names is `UnclassifiedPathError`.
-fn protected_among(
+pub(crate) fn protected_among(
     changed: impl IntoIterator<Item = String>,
     class: &ImplementationClassification,
 ) -> R<Vec<String>> {
