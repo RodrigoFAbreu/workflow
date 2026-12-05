@@ -1,0 +1,22 @@
+{
+  "id": "ps-ledger-entry-audit-empty-dict",
+  "kind": "function",
+  "description": "audit-empty-dict",
+  "function": {
+    "python": "workflow_state._ledger_entry",
+    "rust_op": "pure_state._ledger_entry",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    2,
+    "2026-03-04T05:06:07Z",
+    {}
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ps-is-count-neg",
+  "kind": "function",
+  "description": "neg",
+  "function": {
+    "python": "workflow_state._is_count",
+    "rust_op": "pure_state._is_count",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    -1
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

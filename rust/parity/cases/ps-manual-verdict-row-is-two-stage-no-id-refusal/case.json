@@ -1,0 +1,24 @@
+{
+  "id": "ps-manual-verdict-row-is-two-stage-no-id-refusal",
+  "kind": "function",
+  "description": "no-id-refusal",
+  "function": {
+    "python": "workflow_state._manual_verdict_row_is_two_stage",
+    "rust_op": "pure_state._manual_verdict_row_is_two_stage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "governing_workflow_version": "9"
+    }
+  ],
+  "kwargs": {
+    "stage": "plan",
+    "two_stage_only": false
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

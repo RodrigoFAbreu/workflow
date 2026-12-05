@@ -1,0 +1,24 @@
+{
+  "id": "ps-select-manual-verdict-row-implementation-one-no-id-wrong-phase",
+  "kind": "function",
+  "description": "implementation-one-no-id-wrong-phase",
+  "function": {
+    "python": "workflow_state.select_manual_verdict_row",
+    "rust_op": "pure_state.select_manual_verdict_row",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "governing_workflow_version": "2.1",
+      "phase": "Q"
+    }
+  ],
+  "kwargs": {
+    "stage": "implementation"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

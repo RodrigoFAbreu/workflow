@@ -1089,8 +1089,16 @@ fn staging_call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
                 review_content_id: c.string(Some(5), "review_content_id")?,
                 bundle_id: c.opt_string(Some(6), "bundle_id")?,
                 revision: arg(7, "revision")?,
-                reviewed_implementation_head: c
-                    .opt_string(Some(8), "reviewed_implementation_head")?,
+                reviewed_implementation_head: match c.get(Some(8), "reviewed_implementation_head") {
+                    None => &Value::Null,
+                    Some(Value::String(s)) => &Value::String(s.clone()),
+                    Some(Value::Null) => &Value::Null,
+                    Some(_) => {
+                        return Err(
+                            "argument reviewed_implementation_head must be a string or null".into(),
+                        )
+                    }
+                },
                 classification: &classification,
                 verdict_text: c.string(Some(10), "verdict_text")?,
                 now: c.string(Some(11), "now")?,

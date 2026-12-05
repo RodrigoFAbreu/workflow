@@ -1,0 +1,23 @@
+{
+  "id": "ps-validate-manual-plan-review-preconditions-not-dict-null",
+  "kind": "function",
+  "description": "not-dict-null",
+  "function": {
+    "python": "workflow_state.validate_manual_plan_review_preconditions",
+    "rust_op": "pure_state.validate_manual_plan_review_preconditions",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    null
+  ],
+  "kwargs": {
+    "current_review_content_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "feedback_role": "MANUAL_EXTERNAL_PLAN_REVIEW",
+    "feedback_review_content_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

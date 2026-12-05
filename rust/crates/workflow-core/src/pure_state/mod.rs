@@ -36,6 +36,16 @@
 //! * `validate_state`: `validate_state` itself (the one that reaches the file system and git).
 //! * `validate_gate`: the seam to the Controller lane's `workflow_gate_policy` (D-015).
 //!
+//! Slice 3c-3 adds the review-round and manual-verdict helpers step 5g needs
+//! (`docs/PURE_STATE.md`):
+//!
+//! * `review_counts`: the review-round counters and the ledger entry.
+//! * `review_stages`: the two-stage ledgers' preconditions and manual writers, the
+//!   `plan_review_binding` record and the plan-stage phase allow-list.
+//! * `review_bundles`: the bundle verifiers, the publication status and the binding check.
+//! * `review_audit`: the gate context and audit of a ledger entry (the gate policy is a seam).
+//! * `manual_verdict`: the ingest row, the verdict parser, the guards and the stage baseline.
+//!
 //! Wrong JSON types reproduce CPython's own exception (`crate::pyfmt::ops`), because these
 //! functions take state, registry and config values an agent can hand-edit (D-011).
 
@@ -48,9 +58,14 @@ pub mod confirmation;
 pub mod dispositions;
 pub mod file_digests;
 pub mod literals;
+pub mod manual_verdict;
 pub mod paths;
 pub mod reconciliation;
 pub mod registry;
+pub mod review_audit;
+pub mod review_bundles;
+pub mod review_counts;
+pub mod review_stages;
 pub mod validate_gate;
 pub mod validate_item;
 pub mod validate_leaf;

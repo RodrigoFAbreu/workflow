@@ -1,0 +1,43 @@
+{
+  "id": "ps-validate-manual-implementation-review-preconditions-local-null",
+  "kind": "function",
+  "description": "local-null",
+  "function": {
+    "python": "workflow_state.validate_manual_implementation_review_preconditions",
+    "rust_op": "pure_state.validate_manual_implementation_review_preconditions",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1",
+      "work_item_type": "process",
+      "governing_workflow_version": "2.2",
+      "phase": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW",
+      "state_revision": 5,
+      "implementation_review_stages": {
+        "review_content_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "LOCAL_MODEL_IMPLEMENTATION_REVIEW": null
+      },
+      "review_round_counts": {
+        "plan": {
+          "local": 1,
+          "external": 1
+        },
+        "implementation": {
+          "local": 1,
+          "external": 0
+        }
+      }
+    }
+  ],
+  "kwargs": {
+    "current_review_content_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "feedback_role": "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW",
+    "feedback_review_content_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

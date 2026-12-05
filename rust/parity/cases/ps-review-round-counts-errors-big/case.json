@@ -1,0 +1,25 @@
+{
+  "id": "ps-review-round-counts-errors-big",
+  "kind": "function",
+  "description": "big",
+  "function": {
+    "python": "workflow_state.review_round_counts_errors",
+    "rust_op": "pure_state.review_round_counts_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "plan": {
+        "local": 1000000000000000000000000000000,
+        "external": 1000000000000000000000000000000
+      },
+      "implementation": null
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ps-select-manual-verdict-row-plan-two-list-phase",
+  "kind": "function",
+  "description": "plan-two-list-phase",
+  "function": {
+    "python": "workflow_state.select_manual_verdict_row",
+    "rust_op": "pure_state.select_manual_verdict_row",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1",
+      "governing_workflow_version": "2.1",
+      "phase": [
+        1
+      ]
+    }
+  ],
+  "kwargs": {
+    "stage": "plan"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
