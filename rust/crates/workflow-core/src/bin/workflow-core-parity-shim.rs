@@ -7,6 +7,7 @@ use std::process::ExitCode;
 use serde_json::Value;
 
 use workflow_core::fingerprint_ops;
+use workflow_core::gate_policy_ops;
 use workflow_core::json::{canonical_state_bytes, compact_sorted_bytes, parse_state, JsonError};
 use workflow_core::parity_ops::{dispatch, json_frame_bytes, Frame};
 use workflow_core::pure_state_ops;
@@ -59,6 +60,29 @@ fn main() -> ExitCode {
         return match fingerprint_ops::call(op, &args, &kwargs) {
             Ok(Some(f)) => frame(f.tag, &f.payload),
             Ok(None) => unreachable!("the prefix matched"),
+            Err(message) => {
+                eprintln!("workflow-core-parity-shim: {op}: {message}");
+                ExitCode::from(2)
+            }
+        };
+    }
+    if op.starts_with("gate_policy.") {
+        let args = request
+            .get("args")
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default();
+        let kwargs = request
+            .get("kwargs")
+            .and_then(Value::as_object)
+            .cloned()
+            .unwrap_or_default();
+        return match gate_policy_ops::call(op, &args, &kwargs) {
+            Ok(Some(f)) => frame(f.tag, &f.payload),
+            Ok(None) => {
+                eprintln!("workflow-core-parity-shim: unknown op {op:?}");
+                ExitCode::from(2)
+            }
             Err(message) => {
                 eprintln!("workflow-core-parity-shim: {op}: {message}");
                 ExitCode::from(2)

@@ -484,6 +484,58 @@ pub fn py_int_plus_one(neg: bool, digits: &str) -> (bool, String) {
     }
 }
 
+/// `needle in container` for any decoded JSON values: a list compares with `==`, a dict hashes
+/// the needle as a dict key (an unhashable one is `TypeError`), a `str` needs a `str` needle
+/// (`TypeError: 'in <string>' requires string as left operand, not int`), and any other
+/// container is `TypeError: argument of type '...' is not a container or iterable`.
+pub fn py_contains(needle: &Value, container: &Value) -> Result<bool, WorkflowError> {
+    match container {
+        Value::Array(a) => Ok(a.iter().any(|v| py_eq(needle, v))),
+        Value::Object(o) => Ok(match py_key(needle, Hashing::DictKey)? {
+            PyKey::Str(s) => o.contains_key(&s),
+            _ => false,
+        }),
+        Value::String(s) => match needle {
+            Value::String(n) => Ok(s.contains(n.as_str())),
+            other => Err(builtin(
+                "TypeError",
+                format!(
+                    "'in <string>' requires string as left operand, not {}",
+                    py_type_name(other)
+                ),
+            )),
+        },
+        other => Err(builtin(
+            "TypeError",
+            format!(
+                "argument of type '{}' is not a container or iterable",
+                py_type_name(other)
+            ),
+        )),
+    }
+}
+
+/// `a > b` for decoded JSON values: `b < a` with the `TypeError` of the pair that cannot be
+/// ordered reworded as CPython words a `>` (the operator, and the two types in `a`, `b` order;
+/// a list compares its first unequal elements with the same operator).
+pub fn py_gt(a: &Value, b: &Value) -> Result<bool, WorkflowError> {
+    py_lt(b, a).map_err(|e| {
+        let text = e.message();
+        let prefix = "'<' not supported between instances of '";
+        match text
+            .strip_prefix(prefix)
+            .and_then(|rest| rest.strip_suffix('\''))
+            .and_then(|rest| rest.split_once("' and '"))
+        {
+            Some((first, second)) => builtin(
+                "TypeError",
+                format!("'>' not supported between instances of '{second}' and '{first}'"),
+            ),
+            None => e,
+        }
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
