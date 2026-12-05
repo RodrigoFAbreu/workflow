@@ -1,0 +1,20 @@
+{
+  "id": "ps-check-manual-stage-bundle-id-advisory-true-vs-one",
+  "kind": "function",
+  "description": "true-vs-one",
+  "function": {
+    "python": "workflow_state.check_manual_stage_bundle_id_advisory",
+    "rust_op": "pure_state.check_manual_stage_bundle_id_advisory",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    true,
+    1
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

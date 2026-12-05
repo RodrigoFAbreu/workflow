@@ -1,0 +1,28 @@
+{
+  "id": "ps-compute-fresh-plan-review-content-id-other-error",
+  "kind": "function",
+  "description": "other-error",
+  "function": {
+    "python": "parity_wrappers.ps3_compute_fresh_plan_review_content_id",
+    "rust_op": "pure_state.compute_fresh_plan_review_content_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi-1",
+    {
+      "plan_id": {
+        "raise": [
+          "UnknownWorkItemError",
+          "wi-1"
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

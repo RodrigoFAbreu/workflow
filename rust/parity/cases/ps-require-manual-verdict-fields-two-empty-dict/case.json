@@ -1,0 +1,21 @@
+{
+  "id": "ps-require-manual-verdict-fields-two-empty-dict",
+  "kind": "function",
+  "description": "two-empty-dict",
+  "function": {
+    "python": "workflow_state.require_manual_verdict_fields",
+    "rust_op": "pure_state.require_manual_verdict_fields",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {}
+  ],
+  "kwargs": {
+    "two_stage": true
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

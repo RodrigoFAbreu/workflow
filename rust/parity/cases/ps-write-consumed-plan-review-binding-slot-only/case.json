@@ -1,0 +1,35 @@
+{
+  "id": "ps-write-consumed-plan-review-binding-slot-only",
+  "kind": "function",
+  "description": "slot-only",
+  "function": {
+    "python": "parity_wrappers.ps3_write_consumed_plan_review_binding",
+    "rust_op": "pure_state._write_consumed_plan_review_binding",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1",
+      "plan_review_binding": {
+        "status": "CONSUMED",
+        "at": "2026-03-04T05:06:07Z",
+        "consumed": {
+          "review_content_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "plan_revision": 1,
+          "legacy": false
+        },
+        "published": null,
+        "bound": null
+      }
+    },
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    2,
+    "2026-03-04T05:06:07Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,24 @@
+{
+  "id": "ps-assert-plan-review-bundle-bound-state-file-absent",
+  "kind": "function",
+  "description": "state-file-absent",
+  "function": {
+    "python": "parity_wrappers.ps3_assert_plan_review_bundle_bound",
+    "rust_op": "pure_state.assert_plan_review_bundle_bound",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi-1",
+    null,
+    {
+      "plan_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

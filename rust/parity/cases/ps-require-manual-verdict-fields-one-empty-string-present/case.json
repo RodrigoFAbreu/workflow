@@ -1,0 +1,30 @@
+{
+  "id": "ps-require-manual-verdict-fields-one-empty-string-present",
+  "kind": "function",
+  "description": "one-empty-string-present",
+  "function": {
+    "python": "workflow_state.require_manual_verdict_fields",
+    "rust_op": "pure_state.require_manual_verdict_fields",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "status": "",
+      "reviewed_bundle_id": "",
+      "reviewed_base_commit": "",
+      "work_item": "",
+      "reviewer_role": "",
+      "review_content_id": "",
+      "reviewer_model": null,
+      "round": null
+    }
+  ],
+  "kwargs": {
+    "two_stage": false
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
