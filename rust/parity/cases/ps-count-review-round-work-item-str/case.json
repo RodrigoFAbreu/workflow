@@ -1,0 +1,21 @@
+{
+  "id": "ps-count-review-round-work-item-str",
+  "kind": "function",
+  "description": "work-item-str",
+  "function": {
+    "python": "parity_wrappers.ps3_count_review_round",
+    "rust_op": "pure_state._count_review_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "x",
+    "plan",
+    "local"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

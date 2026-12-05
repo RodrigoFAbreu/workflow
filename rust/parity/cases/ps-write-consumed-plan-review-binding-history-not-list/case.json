@@ -1,0 +1,25 @@
+{
+  "id": "ps-write-consumed-plan-review-binding-history-not-list",
+  "kind": "function",
+  "description": "history-not-list",
+  "function": {
+    "python": "parity_wrappers.ps3_write_consumed_plan_review_binding",
+    "rust_op": "pure_state._write_consumed_plan_review_binding",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1",
+      "consumed_plan_review_content_ids": "x"
+    },
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    2,
+    "2026-03-04T05:06:07Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

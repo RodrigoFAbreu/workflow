@@ -1,0 +1,30 @@
+{
+  "id": "ps-require-manual-verdict-fields-one-missing-all",
+  "kind": "function",
+  "description": "one-missing-all",
+  "function": {
+    "python": "workflow_state.require_manual_verdict_fields",
+    "rust_op": "pure_state.require_manual_verdict_fields",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "status": null,
+      "reviewed_bundle_id": null,
+      "reviewed_base_commit": null,
+      "work_item": null,
+      "reviewer_role": null,
+      "review_content_id": null,
+      "reviewer_model": null,
+      "round": null
+    }
+  ],
+  "kwargs": {
+    "two_stage": false
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

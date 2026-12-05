@@ -1,0 +1,20 @@
+{
+  "id": "ps-plan-review-binding-record-not-dict",
+  "kind": "function",
+  "description": "not-dict",
+  "function": {
+    "python": "workflow_state._plan_review_binding_record",
+    "rust_op": "pure_state._plan_review_binding_record",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [],
+    "wi-1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

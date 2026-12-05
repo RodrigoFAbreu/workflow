@@ -1,0 +1,25 @@
+{
+  "id": "ps-stage-ledger-entries-implementation-truthy-list",
+  "kind": "function",
+  "description": "implementation-truthy-list",
+  "function": {
+    "python": "workflow_state._stage_ledger_entries",
+    "rust_op": "pure_state._stage_ledger_entries",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1",
+      "implementation_review_stages": [
+        1
+      ]
+    },
+    "implementation"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

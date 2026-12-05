@@ -1,0 +1,22 @@
+{
+  "id": "ps-require-v2-1-plan-review-dict",
+  "kind": "function",
+  "description": "dict",
+  "function": {
+    "python": "workflow_state._require_v2_1_plan_review",
+    "rust_op": "pure_state._require_v2_1_plan_review",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1",
+      "governing_workflow_version": {}
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

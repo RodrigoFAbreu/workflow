@@ -1,0 +1,24 @@
+{
+  "id": "ps-verify-implementation-review-bundle-ok-state-from-worktree",
+  "kind": "function",
+  "description": "ok-state-from-worktree",
+  "function": {
+    "python": "parity_wrappers.ps3_verify_implementation_review_bundle",
+    "rust_op": "pure_state.verify_implementation_review_bundle",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi-1",
+    null,
+    {
+      "impl_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

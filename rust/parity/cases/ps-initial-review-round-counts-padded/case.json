@@ -1,0 +1,19 @@
+{
+  "id": "ps-initial-review-round-counts-padded",
+  "kind": "function",
+  "description": "padded",
+  "function": {
+    "python": "workflow_state.initial_review_round_counts",
+    "rust_op": "pure_state.initial_review_round_counts",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "2.2 "
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

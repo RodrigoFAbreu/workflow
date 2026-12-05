@@ -1,0 +1,19 @@
+{
+  "id": "ps-is-count-negbig",
+  "kind": "function",
+  "description": "negbig",
+  "function": {
+    "python": "workflow_state._is_count",
+    "rust_op": "pure_state._is_count",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    -1000000000000000000000000000000
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

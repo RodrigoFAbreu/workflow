@@ -1,0 +1,23 @@
+{
+  "id": "ps-local-approval-round-implementation-ledger-list",
+  "kind": "function",
+  "description": "implementation-ledger-list",
+  "function": {
+    "python": "workflow_state._local_approval_round",
+    "rust_op": "pure_state._local_approval_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1",
+      "implementation_review_stages": []
+    },
+    "implementation"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

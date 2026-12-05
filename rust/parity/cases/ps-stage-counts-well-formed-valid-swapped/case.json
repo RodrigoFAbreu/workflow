@@ -1,0 +1,22 @@
+{
+  "id": "ps-stage-counts-well-formed-valid-swapped",
+  "kind": "function",
+  "description": "valid-swapped",
+  "function": {
+    "python": "workflow_state._stage_counts_well_formed",
+    "rust_op": "pure_state._stage_counts_well_formed",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "external": 2,
+      "local": 1
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ps-read-review-feedback-flat-empty",
+  "kind": "function",
+  "description": "flat-empty",
+  "function": {
+    "python": "parity_wrappers.ps3_read_review_feedback",
+    "rust_op": "pure_state.read_review_feedback",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi-1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

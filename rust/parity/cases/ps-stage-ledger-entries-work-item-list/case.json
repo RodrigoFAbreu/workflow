@@ -1,0 +1,20 @@
+{
+  "id": "ps-stage-ledger-entries-work-item-list",
+  "kind": "function",
+  "description": "work-item-list",
+  "function": {
+    "python": "workflow_state._stage_ledger_entries",
+    "rust_op": "pure_state._stage_ledger_entries",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [],
+    "plan"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ps-parse-manual-verdict-round-after-heading-before-field",
+  "kind": "function",
+  "description": "round-after-heading-before-field",
+  "function": {
+    "python": "workflow_state.parse_manual_verdict",
+    "rust_op": "pure_state.parse_manual_verdict",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "# F\n\n## Pre\n\nRound: 5\n\nStatus: APPROVE\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

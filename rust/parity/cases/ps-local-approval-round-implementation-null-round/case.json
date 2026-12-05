@@ -1,0 +1,30 @@
+{
+  "id": "ps-local-approval-round-implementation-null-round",
+  "kind": "function",
+  "description": "implementation-null-round",
+  "function": {
+    "python": "workflow_state._local_approval_round",
+    "rust_op": "pure_state._local_approval_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1",
+      "implementation_review_stages": {
+        "LOCAL_MODEL_IMPLEMENTATION_REVIEW": {
+          "bundle_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "verdict": "APPROVE",
+          "round": null,
+          "completed_at": "2026-03-04T05:06:07Z"
+        }
+      }
+    },
+    "implementation"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

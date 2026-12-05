@@ -155,3 +155,68 @@ pub fn ledger_entry(
     }
     Ok(Value::Object(entry))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    fn keys(v: &Value) -> Vec<&str> {
+        v.as_object().unwrap().keys().map(String::as_str).collect()
+    }
+
+    #[test]
+    fn ledger_entry_keeps_python_key_order() {
+        let audit = json!({"reviewer_model": "m", "run_ref": "r", "verdict_sha256": "s"});
+        let entry = ledger_entry(&json!("b"), &json!(1), "t", Some(&audit)).unwrap();
+        assert_eq!(
+            keys(&entry),
+            [
+                "bundle_id",
+                "verdict",
+                "round",
+                "completed_at",
+                "verdict_sha256",
+                "run_ref",
+                "reviewer_model"
+            ]
+        );
+        let human = ledger_entry(&json!("b"), &json!(1), "t", None).unwrap();
+        assert_eq!(
+            keys(&human),
+            ["bundle_id", "verdict", "round", "completed_at"]
+        );
+    }
+
+    #[test]
+    fn initial_counts_order_is_plan_then_implementation() {
+        let v = initial_review_round_counts(&json!("2.2")).unwrap();
+        assert_eq!(keys(&v), ["plan", "implementation"]);
+        assert_eq!(keys(&v["plan"]), ["local", "external"]);
+    }
+
+    #[test]
+    fn count_increments_in_place_and_keeps_the_other_keys() {
+        let mut wi = json!({"a": 1, "review_round_counts": {"plan": {"local": 1, "external": 2},
+            "implementation": null}, "z": 2});
+        count_review_round(&mut wi, "plan", "external").unwrap();
+        assert_eq!(
+            wi["review_round_counts"]["plan"],
+            json!({"local": 1, "external": 3})
+        );
+        assert_eq!(keys(&wi), ["a", "review_round_counts", "z"]);
+        count_review_round(&mut wi, "implementation", "local").unwrap();
+        assert_eq!(wi["review_round_counts"]["implementation"], Value::Null);
+    }
+
+    #[test]
+    fn a_big_count_is_incremented_without_overflow() {
+        let mut wi = json!({"review_round_counts": {"plan": {"local": 18446744073709551615u64,
+            "external": 0}, "implementation": null}});
+        count_review_round(&mut wi, "plan", "local").unwrap();
+        assert_eq!(
+            wi["review_round_counts"]["plan"]["local"].to_string(),
+            "18446744073709551616"
+        );
+    }
+}

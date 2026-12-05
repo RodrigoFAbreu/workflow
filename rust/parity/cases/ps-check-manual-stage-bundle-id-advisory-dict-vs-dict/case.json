@@ -1,0 +1,24 @@
+{
+  "id": "ps-check-manual-stage-bundle-id-advisory-dict-vs-dict",
+  "kind": "function",
+  "description": "dict-vs-dict",
+  "function": {
+    "python": "workflow_state.check_manual_stage_bundle_id_advisory",
+    "rust_op": "pure_state.check_manual_stage_bundle_id_advisory",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "a": 1
+    },
+    {
+      "a": true
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

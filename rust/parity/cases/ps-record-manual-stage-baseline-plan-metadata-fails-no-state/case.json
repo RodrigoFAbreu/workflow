@@ -1,0 +1,49 @@
+{
+  "id": "ps-record-manual-stage-baseline-plan-metadata-fails-no-state",
+  "kind": "function",
+  "description": "plan-metadata-fails-no-state",
+  "function": {
+    "python": "parity_wrappers.ps3_record_manual_stage_baseline",
+    "rust_op": "pure_state._record_manual_stage_baseline",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    {
+      "work_items": {
+        "wi": {
+          "work_item_id": "wi",
+          "work_item_type": "process",
+          "state_revision": 7,
+          "implementation_revision": 2,
+          "reviewed_implementation_head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    },
+    "plan",
+    "APPROVE",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "Status: APPROVE\n",
+    "2026-03-04T05:06:07Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true,
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "x\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "checkout": "main"
+  }
+}

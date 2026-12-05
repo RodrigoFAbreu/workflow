@@ -827,3 +827,128 @@ pub fn record_manual_implementation_review(
     validate_implementation_review_stages(work_item)?;
     Ok(new_state)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    const CID: &str = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+
+    fn keys(v: &Value) -> Vec<&str> {
+        v.as_object().unwrap().keys().map(String::as_str).collect()
+    }
+
+    fn item() -> Value {
+        json!({
+            "work_item_id": "wi-1", "governing_workflow_version": "2.2",
+            "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "plan_revision": 2, "state_revision": 5,
+            "plan_review_stages": {"review_content_id": CID,
+                "LOCAL_MODEL_PLAN_REVIEW": {"bundle_id": "b", "verdict": "APPROVE", "round": 1,
+                    "completed_at": "t"},
+                "MANUAL_EXTERNAL_PLAN_REVIEW": null},
+            "review_round_counts": {"plan": {"local": 1, "external": 0}, "implementation": null}
+        })
+    }
+
+    fn review<'a>(verdict: &'a str, text: Option<&'a str>) -> ManualReview<'a> {
+        ManualReview {
+            verdict,
+            bundle_id: &Value::Null,
+            round: &Value::Null,
+            now: "now",
+            current_review_content_id: CID,
+            feedback_role: "MANUAL_EXTERNAL_PLAN_REVIEW",
+            feedback_review_content_id: CID,
+            audit: None,
+            verdict_text: text,
+        }
+    }
+
+    #[test]
+    fn approve_replaces_the_manual_slot_in_place_and_appends_new_keys() {
+        let state = json!({"work_items": {"wi-1": item()}});
+        let new = record_manual_plan_review(&state, "wi-1", &review("APPROVE", None)).unwrap();
+        let wi = &new["work_items"]["wi-1"];
+        assert_eq!(wi["phase"], "AWAITING_PLAN_APPROVAL");
+        assert_eq!(
+            keys(&wi["plan_review_stages"]),
+            [
+                "review_content_id",
+                "LOCAL_MODEL_PLAN_REVIEW",
+                "MANUAL_EXTERNAL_PLAN_REVIEW"
+            ]
+        );
+        assert_eq!(
+            keys(wi)[..6],
+            [
+                "work_item_id",
+                "governing_workflow_version",
+                "phase",
+                "plan_revision",
+                "state_revision",
+                "plan_review_stages"
+            ]
+        );
+        assert_eq!(*keys(wi).last().unwrap(), "last_transition");
+        assert_eq!(wi["state_revision"], 6);
+        assert_eq!(wi["review_round_counts"]["plan"]["external"], 1);
+        // the input is untouched
+        assert_eq!(state["work_items"]["wi-1"], item());
+    }
+
+    #[test]
+    fn revise_appends_the_history_and_the_binding_after_the_existing_keys() {
+        let state = json!({"work_items": {"wi-1": item()}});
+        let new = record_manual_plan_review(&state, "wi-1", &review("REVISE", None)).unwrap();
+        let wi = &new["work_items"]["wi-1"];
+        let k = keys(wi);
+        let at = |name: &str| k.iter().position(|x| *x == name).unwrap();
+        assert!(at("consumed_plan_review_content_ids") < at("plan_review_binding"));
+        assert!(at("review_round_counts") < at("consumed_plan_review_content_ids"));
+        assert_eq!(wi["consumed_plan_review_content_ids"], json!([CID]));
+        assert_eq!(wi["plan_review_binding"]["consumed"]["plan_revision"], 2);
+        assert_eq!(
+            keys(&wi["plan_review_binding"]),
+            ["status", "at", "consumed", "published", "bound"]
+        );
+    }
+
+    #[test]
+    fn block_returns_the_state_unchanged() {
+        let state = json!({"work_items": {"wi-1": item()}});
+        let new = record_manual_plan_review(&state, "wi-1", &review("BLOCK", Some("x"))).unwrap();
+        assert_eq!(new, state);
+    }
+
+    #[test]
+    fn the_optional_findings_ledger_is_appended_once_per_identical_reference() {
+        let text = "Status: APPROVE\n\n## Optional findings\n\n- Tidy x.\n";
+        let state = json!({"work_items": {"wi-1": item()}});
+        let once =
+            record_manual_plan_review(&state, "wi-1", &review("APPROVE", Some(text))).unwrap();
+        let ledger = &once["work_items"]["wi-1"]["optional_findings"];
+        let entry = ledger.as_object().unwrap().values().next().unwrap();
+        assert_eq!(entry["raised"].as_array().unwrap().len(), 1);
+        assert_eq!(keys(entry), ["digest", "text", "raised"]);
+        assert_eq!(
+            keys(&entry["raised"][0]),
+            [
+                "stage",
+                "role",
+                "round",
+                "review_content_id",
+                "verdict",
+                "at"
+            ]
+        );
+    }
+
+    #[test]
+    fn the_consumed_history_is_the_sorted_union_of_the_list_and_the_slot() {
+        let wi = json!({"work_item_id": "w", "consumed_plan_review_content_ids": [CID],
+            "plan_review_binding": {"consumed": {"review_content_id": "0".repeat(64)}}});
+        let ids = consumed_plan_review_content_ids(&wi).unwrap();
+        assert_eq!(ids, vec!["0".repeat(64), CID.to_owned()]);
+    }
+}

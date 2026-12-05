@@ -1,0 +1,22 @@
+{
+  "id": "ps-manual-verdict-row-is-two-stage-not-dict-bad-stage",
+  "kind": "function",
+  "description": "not-dict-bad-stage",
+  "function": {
+    "python": "workflow_state._manual_verdict_row_is_two_stage",
+    "rust_op": "pure_state._manual_verdict_row_is_two_stage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    null
+  ],
+  "kwargs": {
+    "stage": "zz",
+    "two_stage_only": false
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

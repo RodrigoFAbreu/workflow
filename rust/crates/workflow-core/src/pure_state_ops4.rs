@@ -92,12 +92,14 @@ fn canned(seam: Option<&Value>, key: &str) -> Result<Canned, BadArgs> {
         return Ok(Canned::Absent);
     };
     match value {
-        Value::Object(o) => match o.get("raise").and_then(Value::as_array).map(Vec::as_slice) {
-            Some([Value::String(class), Value::String(message)]) => {
-                Ok(Canned::Raise(class.clone(), message.clone()))
+        Value::Object(o) if o.len() == 1 && o.contains_key("raise") => {
+            match o["raise"].as_array().map(Vec::as_slice) {
+                Some([Value::String(class), Value::String(message)]) => {
+                    Ok(Canned::Raise(class.clone(), message.clone()))
+                }
+                _ => Err(format!("seam {key}: raise needs [class, message]")),
             }
-            _ => Err(format!("seam {key}: raise needs [class, message]")),
-        },
+        }
         other => Ok(Canned::Ok(other.clone())),
     }
 }
@@ -292,9 +294,9 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
             outcome(
                 stages::write_consumed_plan_review_binding(
                     &mut work_item,
-                    opt_string(c, None, "review_content_id")?,
-                    c.value(None, "plan_revision")?,
-                    c.string(None, "now")?,
+                    opt_string(c, a1, "review_content_id")?,
+                    c.value(a2, "plan_revision")?,
+                    c.string(a3, "now")?,
                 ),
                 |()| json_frame(&work_item),
             )

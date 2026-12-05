@@ -1,0 +1,22 @@
+{
+  "id": "ps-stage-counts-well-formed-big",
+  "kind": "function",
+  "description": "big",
+  "function": {
+    "python": "workflow_state._stage_counts_well_formed",
+    "rust_op": "pure_state._stage_counts_well_formed",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "local": 1000000000000000000000000000000,
+      "external": 0
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ps-select-manual-verdict-row-impl-v1-two-stage-phase",
+  "kind": "function",
+  "description": "impl-v1-two-stage-phase",
+  "function": {
+    "python": "workflow_state.select_manual_verdict_row",
+    "rust_op": "pure_state.select_manual_verdict_row",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1",
+      "governing_workflow_version": "1",
+      "phase": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW"
+    }
+  ],
+  "kwargs": {
+    "stage": "implementation"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

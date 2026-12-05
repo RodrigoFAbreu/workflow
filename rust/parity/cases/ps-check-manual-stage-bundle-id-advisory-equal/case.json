@@ -1,0 +1,20 @@
+{
+  "id": "ps-check-manual-stage-bundle-id-advisory-equal",
+  "kind": "function",
+  "description": "equal",
+  "function": {
+    "python": "workflow_state.check_manual_stage_bundle_id_advisory",
+    "rust_op": "pure_state.check_manual_stage_bundle_id_advisory",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,33 @@
+{
+  "id": "ps-count-review-round-plan-external",
+  "kind": "function",
+  "description": "plan-external",
+  "function": {
+    "python": "parity_wrappers.ps3_count_review_round",
+    "rust_op": "pure_state._count_review_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1",
+      "review_round_counts": {
+        "plan": {
+          "local": 1,
+          "external": 2
+        },
+        "implementation": {
+          "local": 3,
+          "external": 4
+        }
+      }
+    },
+    "plan",
+    "external"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

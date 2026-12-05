@@ -1,0 +1,21 @@
+{
+  "id": "ps-require-manual-verdict-fields-two-null",
+  "kind": "function",
+  "description": "two-null",
+  "function": {
+    "python": "workflow_state.require_manual_verdict_fields",
+    "rust_op": "pure_state.require_manual_verdict_fields",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    null
+  ],
+  "kwargs": {
+    "two_stage": true
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

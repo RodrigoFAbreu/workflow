@@ -1,0 +1,22 @@
+{
+  "id": "ps-require-v2-1-plan-review-id-null",
+  "kind": "function",
+  "description": "id-null",
+  "function": {
+    "python": "workflow_state._require_v2_1_plan_review",
+    "rust_op": "pure_state._require_v2_1_plan_review",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": null,
+      "governing_workflow_version": "9"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

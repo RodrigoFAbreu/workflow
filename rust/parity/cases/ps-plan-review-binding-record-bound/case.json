@@ -1,0 +1,33 @@
+{
+  "id": "ps-plan-review-binding-record-bound",
+  "kind": "function",
+  "description": "bound",
+  "function": {
+    "python": "workflow_state._plan_review_binding_record",
+    "rust_op": "pure_state._plan_review_binding_record",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1",
+      "plan_review_binding": {
+        "status": "BOUND",
+        "at": "2026-03-04T05:06:07Z",
+        "consumed": null,
+        "published": null,
+        "bound": {
+          "review_content_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "bundle_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "plan_revision": 2
+        }
+      }
+    },
+    "wi-1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

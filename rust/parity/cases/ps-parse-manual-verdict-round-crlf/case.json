@@ -1,0 +1,19 @@
+{
+  "id": "ps-parse-manual-verdict-round-crlf",
+  "kind": "function",
+  "description": "round-crlf",
+  "function": {
+    "python": "workflow_state.parse_manual_verdict",
+    "rust_op": "pure_state.parse_manual_verdict",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "# Feedback\r\n\r\nStatus: APPROVE\r\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\r\nReviewed review_content_id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\r\nWork item: wi-1\r\nReviewed bundle ID: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\r\nRound: 6\r\n## Summary\r\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -542,3 +542,35 @@ pub fn record_manual_stage_baseline(
     );
     Ok(written.then_some(state_revision))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_round_line_is_the_first_line_that_starts_with_round() {
+        assert_eq!(round_line("a\nRound:\t 12 \t\nRound: 3"), Some("12"));
+        assert_eq!(round_line("Round:"), Some(""));
+        assert_eq!(round_line("  Round: 3\nround: 4"), None);
+        // `^` follows a newline only: a carriage return does not start a line
+        assert_eq!(round_line("x\rRound: 3"), None);
+        assert_eq!(round_line("Round: 8\r"), Some("8\r"));
+    }
+
+    #[test]
+    fn advisories_are_joined_without_the_empty_ones() {
+        let a = |s: &str| Some(s.to_owned());
+        assert_eq!(join_advisories(&[a("x"), None, a(""), a("y")]), a("x; y"));
+        assert_eq!(join_advisories(&[None, a("")]), None);
+    }
+
+    #[test]
+    fn a_positive_integer_may_end_in_one_newline() {
+        assert!(is_positive_integer("7"));
+        assert!(is_positive_integer("7\n"));
+        assert!(!is_positive_integer("07"));
+        assert!(!is_positive_integer("7\n\n"));
+        assert!(!is_positive_integer(""));
+        assert!(!is_positive_integer("\n"));
+    }
+}

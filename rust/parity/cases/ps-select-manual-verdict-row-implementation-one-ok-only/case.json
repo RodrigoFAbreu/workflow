@@ -1,0 +1,26 @@
+{
+  "id": "ps-select-manual-verdict-row-implementation-one-ok-only",
+  "kind": "function",
+  "description": "implementation-one-ok-only",
+  "function": {
+    "python": "workflow_state.select_manual_verdict_row",
+    "rust_op": "pure_state.select_manual_verdict_row",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1",
+      "governing_workflow_version": "2.1",
+      "phase": "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW"
+    }
+  ],
+  "kwargs": {
+    "stage": "implementation",
+    "two_stage_only": true
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

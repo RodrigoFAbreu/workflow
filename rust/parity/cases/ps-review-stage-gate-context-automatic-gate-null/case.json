@@ -1,0 +1,39 @@
+{
+  "id": "ps-review-stage-gate-context-automatic-gate-null",
+  "kind": "function",
+  "description": "automatic-gate-null",
+  "function": {
+    "python": "parity_wrappers.ps3_review_stage_gate_context",
+    "rust_op": "pure_state.review_stage_gate_context",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "active_work_item_id": null,
+      "work_items": {
+        "wi-1": {
+          "work_item_id": "wi-1",
+          "governing_workflow_version": "2.2"
+        }
+      }
+    },
+    "wi-1",
+    "plan",
+    {
+      "effective": {
+        "policy": {
+          "plan_approval": null
+        }
+      },
+      "mode": "automatic"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

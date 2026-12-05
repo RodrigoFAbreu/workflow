@@ -1,0 +1,26 @@
+{
+  "id": "ps-verify-plan-review-bundle-state-item-absent",
+  "kind": "function",
+  "description": "state-item-absent",
+  "function": {
+    "python": "parity_wrappers.ps3_verify_plan_review_bundle",
+    "rust_op": "pure_state.verify_plan_review_bundle",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi-1",
+    {
+      "work_items": {}
+    },
+    {
+      "plan_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

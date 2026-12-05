@@ -1,0 +1,26 @@
+{
+  "id": "ps-assert-plan-stage-non-ready-phase-unknown-phase",
+  "kind": "function",
+  "description": "unknown-phase",
+  "function": {
+    "python": "workflow_state.assert_plan_stage_non_ready_phase",
+    "rust_op": "pure_state.assert_plan_stage_non_ready_phase",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1",
+      "governing_workflow_version": "2.2",
+      "phase": "NOPE"
+    },
+    "wi-1"
+  ],
+  "kwargs": {
+    "action": "publish"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
