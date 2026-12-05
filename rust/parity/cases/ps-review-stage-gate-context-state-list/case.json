@@ -1,0 +1,41 @@
+{
+  "id": "ps-review-stage-gate-context-state-list",
+  "kind": "function",
+  "description": "state-list",
+  "function": {
+    "python": "parity_wrappers.ps3_review_stage_gate_context",
+    "rust_op": "pure_state.review_stage_gate_context",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [],
+    "wi-1",
+    "plan",
+    {
+      "effective": {
+        "policy": {
+          "plan_approval": {
+            "human": false,
+            "require": [
+              "distinct_reviewer_models"
+            ]
+          },
+          "technical_approval": {
+            "human": false,
+            "require": [
+              "distinct_reviewer_models"
+            ]
+          }
+        }
+      },
+      "mode": "automatic"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

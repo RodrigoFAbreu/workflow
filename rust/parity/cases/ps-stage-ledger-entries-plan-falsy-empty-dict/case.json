@@ -1,0 +1,23 @@
+{
+  "id": "ps-stage-ledger-entries-plan-falsy-empty-dict",
+  "kind": "function",
+  "description": "plan-falsy-empty-dict",
+  "function": {
+    "python": "workflow_state._stage_ledger_entries",
+    "rust_op": "pure_state._stage_ledger_entries",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1",
+      "plan_review_stages": {}
+    },
+    "plan"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,23 @@
+{
+  "id": "ps-join-advisories-skip-empty",
+  "kind": "function",
+  "description": "skip-empty",
+  "function": {
+    "python": "parity_wrappers.ps3_join_advisories",
+    "rust_op": "pure_state._join_advisories",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "",
+      "a",
+      ""
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

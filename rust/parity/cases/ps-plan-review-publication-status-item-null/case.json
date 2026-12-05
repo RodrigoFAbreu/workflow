@@ -1,0 +1,28 @@
+{
+  "id": "ps-plan-review-publication-status-item-null",
+  "kind": "function",
+  "description": "item-null",
+  "function": {
+    "python": "parity_wrappers.ps3_plan_review_publication_status",
+    "rust_op": "pure_state.plan_review_publication_status",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_items": {
+        "wi-1": null
+      }
+    },
+    "wi-1",
+    {
+      "plan_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

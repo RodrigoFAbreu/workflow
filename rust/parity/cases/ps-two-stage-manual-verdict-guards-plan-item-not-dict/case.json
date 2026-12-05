@@ -1,0 +1,52 @@
+{
+  "id": "ps-two-stage-manual-verdict-guards-plan-item-not-dict",
+  "kind": "function",
+  "description": "plan-item-not-dict",
+  "function": {
+    "python": "parity_wrappers.ps3_two_stage_manual_verdict_guards",
+    "rust_op": "pure_state._two_stage_manual_verdict_guards",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_items": {
+        "wi-1": []
+      }
+    },
+    "wi-1",
+    "plan",
+    "# Review feedback\n\nStatus: APPROVE\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewed review_content_id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nWork item: wi-1\nReviewed bundle ID: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\n\n## Summary\n\nok\n",
+    {
+      "status": "APPROVE",
+      "reviewed_bundle_id": "dbbc191ebb756735918e028e74ccf34b8b79203084cc22fa745d365532750c98",
+      "reviewed_base_commit": null,
+      "work_item": "wi-1",
+      "reviewer_role": "MANUAL_EXTERNAL_PLAN_REVIEW",
+      "review_content_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "reviewer_model": null,
+      "round": null
+    },
+    {
+      "plan_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true,
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "checkout": "main"
+  }
+}

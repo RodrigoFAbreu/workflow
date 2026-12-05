@@ -1,0 +1,21 @@
+{
+  "id": "ps-select-manual-verdict-row-not-dict",
+  "kind": "function",
+  "description": "not-dict",
+  "function": {
+    "python": "workflow_state.select_manual_verdict_row",
+    "rust_op": "pure_state.select_manual_verdict_row",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    null
+  ],
+  "kwargs": {
+    "stage": "plan"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

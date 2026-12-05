@@ -1,0 +1,25 @@
+{
+  "id": "ps-ledger-entry-unicode",
+  "kind": "function",
+  "description": "unicode",
+  "function": {
+    "python": "workflow_state._ledger_entry",
+    "rust_op": "pure_state._ledger_entry",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    1,
+    "2026-é中😀",
+    {
+      "verdict_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "run_ref": "réf中"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

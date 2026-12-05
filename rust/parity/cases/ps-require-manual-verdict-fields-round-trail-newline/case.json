@@ -1,0 +1,30 @@
+{
+  "id": "ps-require-manual-verdict-fields-round-trail-newline",
+  "kind": "function",
+  "description": "round-trail-newline",
+  "function": {
+    "python": "workflow_state.require_manual_verdict_fields",
+    "rust_op": "pure_state.require_manual_verdict_fields",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "status": "APPROVE",
+      "reviewed_bundle_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "reviewed_base_commit": "ffffffffffffffffffffffffffffffffffffffff",
+      "work_item": "wi-1",
+      "reviewer_role": "MANUAL_EXTERNAL_PLAN_REVIEW",
+      "review_content_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "reviewer_model": null,
+      "round": "5\n"
+    }
+  ],
+  "kwargs": {
+    "two_stage": true
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
