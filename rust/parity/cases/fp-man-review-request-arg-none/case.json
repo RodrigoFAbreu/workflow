@@ -1,0 +1,19 @@
+{
+  "id": "fp-man-review-request-arg-none",
+  "kind": "function",
+  "description": "review_content_id None",
+  "function": {
+    "python": "parity_wrappers.fp_assert_review_request_states_review_content_id",
+    "rust_op": "fingerprint.assert_review_request_states_review_content_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bd",
+    null
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

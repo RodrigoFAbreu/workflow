@@ -1,0 +1,19 @@
+{
+  "id": "fp-man-archived-rv-deflate-distance-into-previous-member",
+  "kind": "function",
+  "description": "a match at the start of the second member: invalid distance too far back (the window is per member)",
+  "function": {
+    "python": "parity_wrappers.fp_compute_archived_bundle_id",
+    "rust_op": "fingerprint.compute_archived_bundle_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "arc.tar.gz",
+    ".scr-tmp"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

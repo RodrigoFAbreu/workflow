@@ -1,0 +1,18 @@
+{
+  "id": "fp-man-plan-fields-bom-stage",
+  "kind": "function",
+  "description": "a BOM before the stage line",
+  "function": {
+    "python": "parity_wrappers.fp_read_plan_stage_manifest_fields",
+    "rust_op": "fingerprint.read_plan_stage_manifest_fields",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bd/MANIFEST.md"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

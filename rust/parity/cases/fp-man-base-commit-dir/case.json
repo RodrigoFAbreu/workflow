@@ -1,0 +1,18 @@
+{
+  "id": "fp-man-base-commit-dir",
+  "kind": "function",
+  "description": "a directory",
+  "function": {
+    "python": "parity_wrappers.fp_read_plan_stage_manifest_base_commit",
+    "rust_op": "fingerprint.read_plan_stage_manifest_base_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bd"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

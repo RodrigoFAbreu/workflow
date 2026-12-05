@@ -1,0 +1,24 @@
+{
+  "id": "fp-man-bundle-id-fifo",
+  "kind": "function",
+  "description": "a FIFO is refused",
+  "function": {
+    "python": "parity_wrappers.fp_after_mkfifo",
+    "rust_op": "fingerprint.after_mkfifo",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "bd/pipe"
+    ],
+    "compute_bundle_id",
+    [
+      "bd"
+    ]
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

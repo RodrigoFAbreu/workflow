@@ -1,0 +1,18 @@
+{
+  "id": "fp-man-bundle-id-manifest-id-indented",
+  "kind": "function",
+  "description": "indented: real content",
+  "function": {
+    "python": "parity_wrappers.fp_compute_bundle_id",
+    "rust_op": "fingerprint.compute_bundle_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bd"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

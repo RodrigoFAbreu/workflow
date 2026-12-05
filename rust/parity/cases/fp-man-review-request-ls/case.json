@@ -1,0 +1,19 @@
+{
+  "id": "fp-man-review-request-ls",
+  "kind": "function",
+  "description": "U+2028 is not a line start for re",
+  "function": {
+    "python": "parity_wrappers.fp_assert_review_request_states_review_content_id",
+    "rust_op": "fingerprint.assert_review_request_states_review_content_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bd",
+    "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

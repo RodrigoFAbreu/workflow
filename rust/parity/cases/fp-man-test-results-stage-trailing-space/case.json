@@ -1,0 +1,20 @@
+{
+  "id": "fp-man-test-results-stage-trailing-space",
+  "kind": "function",
+  "description": "a trailing space fails the $",
+  "function": {
+    "python": "parity_wrappers.fp_assert_test_results_consistent_with_plan_review_request",
+    "rust_op": "fingerprint.assert_test_results_consistent_with_plan_review_request",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bd",
+    3,
+    "0123456789abcdef0123456789abcdef01234567"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}
