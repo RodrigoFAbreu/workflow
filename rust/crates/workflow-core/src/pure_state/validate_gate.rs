@@ -13,16 +13,20 @@ use serde_json::Value;
 
 use crate::errors::WorkflowError;
 
+// TODO(gate_policy.rs, D-015): replace with the Controller lane's gate_policy table.
 /// `workflow_gate_policy.SOURCE_WORKFLOW_GH` (line 1357). The Controller lane's table of
 /// that module replaces this copy when it lands.
 pub const SOURCE_WORKFLOW_GH: &str = "workflow_gh";
 
+// TODO(gate_policy.rs, D-015): replace with the Controller lane's gate_policy table.
 /// `workflow_gate_policy.CAUSES` (line 1359), a tuple.
 pub const CAUSES: &[&str] = &["content_changed", "changes_requested", "checks_failed"];
 
+// TODO(gate_policy.rs, D-015): replace with the Controller lane's gate_policy table.
 /// `workflow_gate_policy.REOPENABLE_PHASES` (line 1361), a `frozenset`.
 pub const REOPENABLE_PHASES: &[&str] = &["AWAITING_FUNCTIONAL_REVIEW", "MILESTONE_COMPLETE"];
 
+// TODO(gate_policy.rs, D-015): implement this trait in gate_policy.rs and drop NotPorted.
 /// The three `workflow_gate_policy` validators `validate_state` calls. Each returns the list
 /// of problems (empty when valid) or the exception the Python function raises.
 pub trait GatePolicyChecks {
@@ -34,6 +38,7 @@ pub trait GatePolicyChecks {
     fn floor_record_errors(&self, record: &Value) -> Result<Vec<String>, WorkflowError>;
 }
 
+// TODO(gate_policy.rs, D-015): remove once gate_policy.rs implements GatePolicyChecks.
 /// The stand-in until `workflow_gate_policy` is ported: every call is
 /// `NotImplementedError` naming the function.
 #[derive(Debug, Default, Clone, Copy)]

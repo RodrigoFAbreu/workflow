@@ -356,6 +356,19 @@ mod tests {
     }
 
     #[test]
+    fn gate_evidence_reaches_the_not_ported_gate_policy_check() {
+        // TODO(gate_policy.rs, D-015): pins the gap; replace when the trait is implemented.
+        let mut a = item("a");
+        a["gate_evidence"] = json!({});
+        let s = json!({"schema_version": 1, "work_items": {"a": a}});
+        assert_eq!(
+            run(&s, None),
+            "NotImplementedError: workflow_gate_policy.gate_evidence_errors is not ported \
+             (D-015: the Controller lane's module)"
+        );
+    }
+
+    #[test]
     fn a_path_claimed_twice_names_both_items() {
         let mut a = item("a");
         let mut b = item("b");
