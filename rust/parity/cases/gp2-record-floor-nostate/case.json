@@ -1,0 +1,36 @@
+{
+  "id": "gp2-record-floor-nostate",
+  "kind": "function",
+  "description": "gp2-record-floor-nostate",
+  "function": {
+    "python": "parity_wrappers.gp2_record_gate_policy_floor",
+    "rust_op": "gate_policy.record_gate_policy_floor",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "work_items": {}
+    },
+    "2026-02-02T00:00:00Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a.txt": "a"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

@@ -3,9 +3,9 @@
 //!
 //! The effective policy, the gate's mode and the reviewer family are taken through
 //! [`ReviewGatePolicy`] (D-015), as slice 3b took the gate-evidence checks.
-//! [`crate::gate_policy::GatePolicy`] (slice GP-1) is the native implementation: `gate_mode` and
-//! `reviewer_family` are ported, `effective_policy` reads the repository's history and is slice
-//! GP-2.
+//! [`crate::gate_policy::GatePolicy`] is the native implementation: `gate_mode` and
+//! `reviewer_family` (slice GP-1), and `effective_policy` (slice GP-2), which reads the
+//! repository's history through the git runner the policy holds.
 
 use std::path::Path;
 
@@ -208,10 +208,10 @@ mod tests {
             Ok(self.0.clone())
         }
         fn gate_mode(&self, e: &Value, g: &str, v: &Value) -> Result<String, WorkflowError> {
-            GatePolicy.gate_mode(e, g, v)
+            crate::gate_policy_evidence::gate_mode(e, &Value::String(g.to_owned()), v)
         }
         fn reviewer_family(&self, v: &Value) -> Result<Option<String>, WorkflowError> {
-            GatePolicy.reviewer_family(v)
+            Ok(crate::gate_policy_evidence::reviewer_family(v))
         }
     }
 
@@ -220,11 +220,19 @@ mod tests {
     }
 
     #[test]
-    fn the_native_policy_answers_gate_mode_and_refuses_the_effective_policy() {
-        let e =
-            review_stage_gate_context(&GatePolicy, Path::new("."), &state("2.2"), "wi-1", "plan")
-                .unwrap_err();
-        assert_eq!(e.class(), "NotImplementedError");
+    fn the_native_policy_answers_gate_mode_and_the_effective_policy() {
+        use crate::git::{FakeGit, GitOutput};
+        // A directory without commits: every `head_commit` answers 1, the default applies.
+        let fake = FakeGit::new();
+        for _ in 0..4 {
+            fake.push(Ok(GitOutput::failed(1, b"")));
+        }
+        let dir = crate::testdir::TestDir::new("gp2-audit");
+        let ctx =
+            review_stage_gate_context(&GatePolicy::new(&fake), &dir, &state("2.2"), "wi-1", "plan")
+                .unwrap();
+        assert_eq!(ctx.gate, "plan_approval");
+        assert!(ctx.automatic && ctx.requires_distinct);
         let effective = json!({"policy": crate::gate_policy::default_resolved()});
         let ctx = review_stage_gate_context(
             &Effective(effective.clone()),

@@ -1,0 +1,38 @@
+{
+  "id": "gp2-effective-policy-dangling-symlink",
+  "kind": "function",
+  "description": "gp2-effective-policy-dangling-symlink",
+  "function": {
+    "python": "parity_wrappers.gp2_effective_policy",
+    "rust_op": "gate_policy.effective_policy",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "symlink": "docs/ai-workflow/GATE_POLICY.json",
+        "to": "missing.json"
+      }
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {}\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

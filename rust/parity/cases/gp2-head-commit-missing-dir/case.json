@@ -1,0 +1,19 @@
+{
+  "id": "gp2-head-commit-missing-dir",
+  "kind": "function",
+  "description": "gp2-head-commit-missing-dir",
+  "function": {
+    "python": "parity_wrappers.gp2_head_commit",
+    "rust_op": "gate_policy.head_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "missing-dir"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

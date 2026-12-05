@@ -1,0 +1,59 @@
+{
+  "id": "gp2-verify-check-merge-cause-strict",
+  "kind": "function",
+  "description": "gp2-verify-check-merge-cause-strict",
+  "function": {
+    "python": "parity_wrappers.gp2_verify_check",
+    "rust_op": "gate_policy.verify_check",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "base",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {}\n}\n",
+          "docs/ai-workflow/GATE_POLICY.json": "{\n  \"gates\": {\n    \"acceptance\": {\n      \"require_ci\": true,\n      \"required_flows\": [],\n      \"requires_pr_approved\": false\n    },\n    \"plan_approval\": {\n      \"require\": [\n        \"distinct_reviewer_models\"\n      ]\n    },\n    \"technical_approval\": {\n      \"require\": [\n        \"distinct_reviewer_models\"\n      ]\n    }\n  },\n  \"human_approval\": true,\n  \"pr_review\": {\n    \"enabled\": true,\n    \"reopen_on\": [\n      \"changes_requested\",\n      \"checks_failed\"\n    ]\n  },\n  \"schema_version\": 1\n}\n"
+        },
+        "message": "base\n"
+      },
+      {
+        "id": "s1",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"gate_policy_adoption\": {\n    \"adopted_at\": \"2026-01-01T00:00:00Z\",\n    \"confirmation\": \"gate_policy e65bd47f03eb\",\n    \"history\": [],\n    \"policy\": {\n      \"gates\": {\n        \"acceptance\": {\n          \"require_ci\": true,\n          \"required_flows\": [],\n          \"requires_pr_approved\": false\n        },\n        \"plan_approval\": {\n          \"require\": [\n            \"distinct_reviewer_models\"\n          ]\n        },\n        \"technical_approval\": {\n          \"require\": [\n            \"distinct_reviewer_models\"\n          ]\n        }\n      },\n      \"human_approval\": false,\n      \"pr_review\": {\n        \"enabled\": true,\n        \"reopen_on\": [\n          \"changes_requested\",\n          \"checks_failed\"\n        ]\n      },\n      \"schema_version\": 1\n    },\n    \"sha256\": \"e65bd47f03eb897d021b9eeba372c6030061b0f455b3fa7f856119f8c1715a85\"\n  },\n  \"gate_policy_floor\": {\n    \"digest\": \"bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3\",\n    \"observed\": [],\n    \"policy\": {\n      \"acceptance\": {\n        \"human\": false,\n        \"require_ci\": true,\n        \"required_flows\": [],\n        \"requires_pr_approved\": false\n      },\n      \"plan_approval\": {\n        \"human\": false,\n        \"require\": [\n          \"distinct_reviewer_models\"\n        ]\n      },\n      \"pr_review\": {\n        \"enabled\": true,\n        \"reopen_on\": [\n          \"changes_requested\",\n          \"checks_failed\"\n        ]\n      },\n      \"technical_approval\": {\n        \"human\": false,\n        \"require\": [\n          \"distinct_reviewer_models\"\n        ]\n      }\n    },\n    \"recorded_at\": \"2026-01-01T00:00:00Z\"\n  },\n  \"schema_version\": 1,\n  \"work_items\": {}\n}\n",
+          "docs/ai-workflow/GATE_POLICY.json": "{\n  \"gates\": {\n    \"acceptance\": {\n      \"require_ci\": true,\n      \"required_flows\": [],\n      \"requires_pr_approved\": false\n    },\n    \"plan_approval\": {\n      \"require\": [\n        \"distinct_reviewer_models\"\n      ]\n    },\n    \"technical_approval\": {\n      \"require\": [\n        \"distinct_reviewer_models\"\n      ]\n    }\n  },\n  \"human_approval\": false,\n  \"pr_review\": {\n    \"enabled\": true,\n    \"reopen_on\": [\n      \"changes_requested\",\n      \"checks_failed\"\n    ]\n  },\n  \"schema_version\": 1\n}\n"
+        },
+        "message": "s1\n",
+        "branch": "side"
+      },
+      {
+        "id": "m1",
+        "files": {
+          "m.txt": "m"
+        },
+        "message": "m1\n",
+        "branch": "main"
+      },
+      {
+        "id": "mg",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"gate_policy_adoption\": {\n    \"adopted_at\": \"2026-01-01T00:00:00Z\",\n    \"confirmation\": \"gate_policy e65bd47f03eb\",\n    \"history\": [],\n    \"policy\": {\n      \"gates\": {\n        \"acceptance\": {\n          \"require_ci\": true,\n          \"required_flows\": [],\n          \"requires_pr_approved\": false\n        },\n        \"plan_approval\": {\n          \"require\": [\n            \"distinct_reviewer_models\"\n          ]\n        },\n        \"technical_approval\": {\n          \"require\": [\n            \"distinct_reviewer_models\"\n          ]\n        }\n      },\n      \"human_approval\": false,\n      \"pr_review\": {\n        \"enabled\": true,\n        \"reopen_on\": [\n          \"changes_requested\",\n          \"checks_failed\"\n        ]\n      },\n      \"schema_version\": 1\n    },\n    \"sha256\": \"e65bd47f03eb897d021b9eeba372c6030061b0f455b3fa7f856119f8c1715a85\"\n  },\n  \"gate_policy_floor\": {\n    \"digest\": \"bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3\",\n    \"observed\": [],\n    \"policy\": {\n      \"acceptance\": {\n        \"human\": false,\n        \"require_ci\": true,\n        \"required_flows\": [],\n        \"requires_pr_approved\": false\n      },\n      \"plan_approval\": {\n        \"human\": false,\n        \"require\": [\n          \"distinct_reviewer_models\"\n        ]\n      },\n      \"pr_review\": {\n        \"enabled\": true,\n        \"reopen_on\": [\n          \"changes_requested\",\n          \"checks_failed\"\n        ]\n      },\n      \"technical_approval\": {\n        \"human\": false,\n        \"require\": [\n          \"distinct_reviewer_models\"\n        ]\n      }\n    },\n    \"recorded_at\": \"2026-01-01T00:00:00Z\"\n  },\n  \"schema_version\": 1,\n  \"work_items\": {}\n}\n"
+        },
+        "message": "mg\n",
+        "parents": [
+          "s1"
+        ]
+      }
+    ]
+  }
+}

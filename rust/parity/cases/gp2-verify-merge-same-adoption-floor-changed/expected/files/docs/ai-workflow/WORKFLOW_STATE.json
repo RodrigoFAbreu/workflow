@@ -1,0 +1,72 @@
+{
+  "gate_policy_adoption": {
+    "adopted_at": "2026-01-01T00:00:00Z",
+    "confirmation": "gate_policy 1bc6d40eca75",
+    "history": [],
+    "policy": {
+      "gates": {
+        "acceptance": {
+          "require_ci": true,
+          "required_flows": [],
+          "requires_pr_approved": false
+        },
+        "plan_approval": {
+          "require": [
+            "distinct_reviewer_models"
+          ]
+        },
+        "technical_approval": {
+          "require": [
+            "distinct_reviewer_models"
+          ]
+        }
+      },
+      "human_approval": true,
+      "pr_review": {
+        "enabled": true,
+        "reopen_on": [
+          "changes_requested",
+          "checks_failed"
+        ]
+      },
+      "schema_version": 1
+    },
+    "sha256": "1bc6d40eca75fa90f6c5c85a561b3c6cba0d8b34d4487414b8fefb2de8f88466"
+  },
+  "gate_policy_floor": {
+    "digest": "8fd2aaf6e3e99eafb5515ebe200d303bd2a1ccde50b77eedce064ea5d09d1f47",
+    "observed": [],
+    "policy": {
+      "acceptance": {
+        "human": false,
+        "require_ci": true,
+        "required_flows": [
+          "smoke"
+        ],
+        "requires_pr_approved": false
+      },
+      "plan_approval": {
+        "human": false,
+        "require": [
+          "distinct_reviewer_models"
+        ]
+      },
+      "pr_review": {
+        "enabled": true,
+        "reopen_on": [
+          "changes_requested",
+          "checks_failed"
+        ]
+      },
+      "technical_approval": {
+        "human": false,
+        "require": [
+          "distinct_reviewer_models"
+        ]
+      }
+    },
+    "recorded_at": "2026-01-01T00:00:00Z"
+  },
+  "schema_version": 1,
+  "work_items": {}
+}

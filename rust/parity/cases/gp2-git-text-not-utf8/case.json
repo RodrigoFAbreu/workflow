@@ -1,0 +1,38 @@
+{
+  "id": "gp2-git-text-not-utf8",
+  "kind": "function",
+  "description": "gp2-git-text-not-utf8",
+  "function": {
+    "python": "parity_wrappers.gp2_git_text",
+    "rust_op": "gate_policy._git_text",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [
+      "cat-file",
+      "blob",
+      "HEAD:bin"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "bin": {
+            "base64": "IGH/YsMgCg=="
+          }
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

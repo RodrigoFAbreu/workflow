@@ -1,0 +1,22 @@
+{
+  "id": "gp2-prefetch-blobs-empty-not-a-repo",
+  "kind": "function",
+  "description": "gp2-prefetch-blobs-empty-not-a-repo",
+  "function": {
+    "python": "parity_wrappers.gp2_prefetch_blobs",
+    "rust_op": "gate_policy._prefetch_blobs",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [
+      null
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

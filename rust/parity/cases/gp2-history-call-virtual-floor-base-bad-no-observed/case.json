@@ -1,0 +1,39 @@
+{
+  "id": "gp2-history-call-virtual-floor-base-bad-no-observed",
+  "kind": "function",
+  "description": "gp2-history-call-virtual-floor-base-bad-no-observed",
+  "function": {
+    "python": "parity_wrappers.gp2_history_call",
+    "rust_op": "gate_policy._History",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "_virtual_floor",
+    [
+      {},
+      {
+        "x": 1
+      },
+      true
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {}\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

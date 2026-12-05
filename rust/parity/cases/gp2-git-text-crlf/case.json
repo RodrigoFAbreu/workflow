@@ -1,0 +1,36 @@
+{
+  "id": "gp2-git-text-crlf",
+  "kind": "function",
+  "description": "gp2-git-text-crlf",
+  "function": {
+    "python": "parity_wrappers.gp2_git_text",
+    "rust_op": "gate_policy._git_text",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [
+      "cat-file",
+      "blob",
+      "HEAD:crlf"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "crlf": "a\r\nb\r\n "
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

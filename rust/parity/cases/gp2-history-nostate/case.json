@@ -1,0 +1,31 @@
+{
+  "id": "gp2-history-nostate",
+  "kind": "function",
+  "description": "gp2-history-nostate",
+  "function": {
+    "python": "parity_wrappers.gp2_history",
+    "rust_op": "gate_policy._history",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a.txt": "a"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

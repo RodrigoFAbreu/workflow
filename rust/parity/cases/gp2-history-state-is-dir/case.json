@@ -1,0 +1,31 @@
+{
+  "id": "gp2-history-state-is-dir",
+  "kind": "function",
+  "description": "gp2-history-state-is-dir",
+  "function": {
+    "python": "parity_wrappers.gp2_history",
+    "rust_op": "gate_policy._history",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json/x": "x"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

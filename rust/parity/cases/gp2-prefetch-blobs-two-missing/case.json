@@ -1,0 +1,37 @@
+{
+  "id": "gp2-prefetch-blobs-two-missing",
+  "kind": "function",
+  "description": "gp2-prefetch-blobs-two-missing",
+  "function": {
+    "python": "parity_wrappers.gp2_prefetch_blobs",
+    "rust_op": "gate_policy._prefetch_blobs",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [
+      "ffffffffffffffffffffffffffffffffffffffff",
+      "0000000000000000000000000000000000000000"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "a",
+          "s": "s",
+          "d/x": "x"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

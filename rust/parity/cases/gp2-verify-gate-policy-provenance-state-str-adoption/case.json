@@ -1,0 +1,38 @@
+{
+  "id": "gp2-verify-gate-policy-provenance-state-str-adoption",
+  "kind": "function",
+  "description": "gp2-verify-gate-policy-provenance-state-str-adoption",
+  "function": {
+    "python": "parity_wrappers.gp2_verify_gate_policy_provenance",
+    "rust_op": "gate_policy.verify_gate_policy_provenance",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"gate_policy_adoption\": \"x\"}"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "x": "x"
+        },
+        "message": "c1\n"
+      }
+    ]
+  }
+}

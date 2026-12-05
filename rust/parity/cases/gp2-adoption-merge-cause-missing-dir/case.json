@@ -1,0 +1,31 @@
+{
+  "id": "gp2-adoption-merge-cause-missing-dir",
+  "kind": "function",
+  "description": "gp2-adoption-merge-cause-missing-dir",
+  "function": {
+    "python": "parity_wrappers.gp2_adoption_merge_cause",
+    "rust_op": "gate_policy.adoption_merge_cause",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "missing-dir"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {}\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}
