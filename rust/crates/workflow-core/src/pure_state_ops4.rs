@@ -88,7 +88,8 @@ enum Canned {
 }
 
 fn canned(seam: Option<&Value>, key: &str) -> Result<Canned, BadArgs> {
-    let Some(value) = seam.and_then(|s| s.get(key)) else {
+    // an absent key and a `null` are both "not canned" (the wrapper tests `spec is None`)
+    let Some(value) = seam.and_then(|s| s.get(key)).filter(|v| !v.is_null()) else {
         return Ok(Canned::Absent);
     };
     match value {
@@ -301,6 +302,10 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
                 |()| json_frame(&work_item),
             )
         }
+        "_consumed_plan_review_content_ids" => outcome(
+            stages::consumed_plan_review_content_ids(c.value(a0, "work_item")?),
+            |ids| json_frame(&strings_json(ids)),
+        ),
         "validate_manual_plan_review_preconditions" => {
             null_frame(stages::validate_manual_plan_review_preconditions(
                 c.value(a0, "work_item")?,
