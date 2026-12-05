@@ -205,7 +205,12 @@ pub fn call(
             ),
             |b| json_frame(&Value::Bool(b)),
         ),
-        _ => return crate::gate_policy_history_ops::call(name, &c),
+        _ => {
+            return match crate::gate_policy_history_ops::call(name, &c)? {
+                Some(f) => Ok(Some(f)),
+                None => crate::gate_policy_evidence_git_ops::call(name, &c),
+            }
+        }
     };
     Ok(Some(frame))
 }

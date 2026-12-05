@@ -2547,11 +2547,20 @@ def _ps6_answer(seam, key, args):
     return copy.deepcopy(spec.get("ret"))
 
 
+#: The default of the `seam` argument: a case without one runs the real (native since GP-3)
+#: `reopen_candidate` and `position_of`; an explicit `seam`, `null` included, is canned.
+_PS6_NATIVE = object()
+
+
 @contextlib.contextmanager
 def _ps6_seam(seam):
-    """Patches the two `workflow_gate_policy` functions that are not native in the port yet
-    (GP-3: `reopen_candidate`, `position_of`). Everything else (GP-1, GP-2) runs for real on
-    both sides."""
+    """Patches `workflow_gate_policy.reopen_candidate` and `position_of` with the case's canned
+    answers (they test the reopen logic in isolation); with no `seam` argument nothing is patched
+    and both run for real (native in the port since GP-3). Everything else (GP-1, GP-2) always
+    runs for real on both sides."""
+    if seam is _PS6_NATIVE:
+        yield
+        return
     gp = workflow_state.gate_policy
     saved = {n: getattr(gp, n) for n in _GP_SEAM_NAMES}
 
@@ -2606,13 +2615,13 @@ def ps6_record_gate_policy_adoption(state, policy, confirmation, now, lowered):
         state, policy=policy, confirmation=confirmation, now=now, lowered=lowered)
 
 
-def ps6_reopen_work_item(state, work_item_id, cause, fact, now, repo_root, seam=None):
+def ps6_reopen_work_item(state, work_item_id, cause, fact, now, repo_root, seam=_PS6_NATIVE):
     with _ps6_seam(seam):
         return workflow_state.reopen_work_item(
             state, work_item_id, cause=cause, fact=fact, now=now, repo_root=Path(repo_root))
 
 
-def ps6_reopen_for_stored_fact(repo_root, state, work_item_id, now, seam=None):
+def ps6_reopen_for_stored_fact(repo_root, state, work_item_id, now, seam=_PS6_NATIVE):
     with _ps6_seam(seam):
         result = workflow_state.reopen_for_stored_fact(Path(repo_root), state, work_item_id, now=now)
     return list(result)
@@ -2631,7 +2640,7 @@ def ps6_key_order_of_record_gate_policy_adoption(state, policy, confirmation, no
     return _ps6_order(ps6_record_gate_policy_adoption(state, policy, confirmation, now, lowered))
 
 
-def ps6_key_order_of_reopen_work_item(state, work_item_id, cause, fact, now, repo_root, seam=None):
+def ps6_key_order_of_reopen_work_item(state, work_item_id, cause, fact, now, repo_root, seam=_PS6_NATIVE):
     return _ps6_order(ps6_reopen_work_item(state, work_item_id, cause, fact, now, repo_root, seam))
 
 
@@ -2867,6 +2876,123 @@ def gp2_clear_caches(repo_root, setup=None):
     cleared = sizes()
     second = gate_policy.effective_policy(Path(repo_root))
     return {"filled": filled, "cleared": cleared, "again": sizes(), "same": first == second}
+
+
+# --- workflow_gate_policy, the evidence half (port slice GP-3) --------------------------------
+# Every wrapper runs `setup` (GP-2's steps) in the case's cwd, then the call with `Path(repo_root)`.
+# A `(new_state, result)` answer is a list. `evaluate_gate` and
+# `assert_acceptance_evidence_current` answer the two `workflow_state` gate-status functions the port
+# does not have yet (slices 5f/5g) from `gate_status` ({"<function>": <status>}); a function the case
+# does not can raises `NotImplementedError`, so the real one never runs.
+
+
+@contextlib.contextmanager
+def _gp3_gate_status(gate_status):
+    names = ("plan_approval_gate_status", "technical_approval_gate_status")
+    saved = {n: getattr(workflow_state, n) for n in names}
+
+    def canned(name):
+        def answer(repo_root, state, work_item_id):
+            if gate_status is None or name not in gate_status:
+                raise NotImplementedError("%s is not canned by this case" % name)
+            return copy.deepcopy(gate_status[name])
+        return answer
+
+    for n in names:
+        setattr(workflow_state, n, canned(n))
+    try:
+        yield
+    finally:
+        for n, v in saved.items():
+            setattr(workflow_state, n, v)
+
+
+def gp3_identity_at(repo_root, work_item_id, work_item, head, setup=None):
+    _gp2_setup(setup)
+    return gate_policy.identity_at(Path(repo_root), work_item_id, work_item, head)
+
+
+def gp3_anchor_of(repo_root, work_item_id, work_item, setup=None):
+    _gp2_setup(setup)
+    return gate_policy.anchor_of(Path(repo_root), work_item_id, work_item)
+
+
+def gp3_is_ancestor(repo_root, ancestor, descendant, setup=None):
+    _gp2_setup(setup)
+    return gate_policy.is_ancestor(Path(repo_root), ancestor, descendant)
+
+
+def gp3_position_of(repo_root, work_item_id, work_item, head, identity_at_head=None, anchor=None, setup=None):
+    _gp2_setup(setup)
+    return gate_policy.position_of(Path(repo_root), work_item_id, work_item, head,
+                                   identity_at_head=identity_at_head, anchor=anchor)
+
+
+def gp3_current_at_anchor(repo_root, work_item_id, work_item, head, identity_at_head=None, anchor=None,
+                          setup=None):
+    _gp2_setup(setup)
+    return gate_policy.current_at_anchor(Path(repo_root), work_item_id, work_item, head,
+                                         identity_at_head=identity_at_head, anchor=anchor)
+
+
+def gp3_require_head(repo_root, head, prefix, setup=None):
+    _gp2_setup(setup)
+    return gate_policy._require_head(Path(repo_root), head, prefix)
+
+
+def gp3_ingest_functional_evidence(repo_root, state, work_item_id, record, now, setup=None):
+    _gp2_setup(setup)
+    return list(gate_policy.ingest_functional_evidence(Path(repo_root), state, work_item_id, record, now=now))
+
+
+def gp3_functional_record_current(repo_root, work_item_id, work_item, record, anchor=None, setup=None):
+    _gp2_setup(setup)
+    return gate_policy.functional_record_current(Path(repo_root), work_item_id, work_item, record, anchor=anchor)
+
+
+def gp3_ingest_pr_facts(repo_root, state, work_item_id, payload, now, repository=None, setup=None):
+    _gp2_setup(setup)
+    return list(gate_policy.ingest_pr_facts(Path(repo_root), state, work_item_id, payload, now=now,
+                                            repository=repository))
+
+
+def gp3_store_workflow_pr_fact(repo_root, state, work_item_id, query, now, run_ref=None, setup=None):
+    _gp2_setup(setup)
+    return list(gate_policy.store_workflow_pr_fact(Path(repo_root), state, work_item_id, query, now=now,
+                                                   run_ref=run_ref))
+
+
+def gp3_actionable_pr_keys(repo_root, state, work_item_id, policy, setup=None):
+    _gp2_setup(setup)
+    return gate_policy.actionable_pr_keys(Path(repo_root), state, work_item_id, policy)
+
+
+def gp3_reopen_candidate(repo_root, state, work_item_id, policy, setup=None):
+    _gp2_setup(setup)
+    return gate_policy.reopen_candidate(Path(repo_root), state, work_item_id, policy)
+
+
+def gp3_apply_invalidation(repo_root, state, work_item_id, fact, previous=None, setup=None):
+    _gp2_setup(setup)
+    result = gate_policy.apply_invalidation(Path(repo_root), state, work_item_id, fact, previous=previous)
+    return {k: list(v) if isinstance(v, tuple) else v for k, v in result.items()}
+
+
+def gp3_evaluate_gate(repo_root, state, work_item_id, gate_id, gate_status=None, setup=None):
+    _gp2_setup(setup)
+    with _gp3_gate_status(gate_status):
+        return gate_policy.evaluate_gate(Path(repo_root), state, work_item_id, gate_id)
+
+
+def gp3_assert_acceptance_evidence_current(repo_root, state, work_item_id, gate_status=None, setup=None):
+    _gp2_setup(setup)
+    with _gp3_gate_status(gate_status):
+        return gate_policy.assert_acceptance_evidence_current(Path(repo_root), state, work_item_id)
+
+
+def gp3_pr_approved_requirements(repo_root, state, work_item_id, setup=None):
+    _gp2_setup(setup)
+    return gate_policy.pr_approved_requirements(Path(repo_root), state, work_item_id)
 
 
 # --- workflow_forge (slice FG) ------------------------------------------------

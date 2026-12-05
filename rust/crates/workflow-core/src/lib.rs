@@ -20,6 +20,8 @@ pub mod forge;
 pub mod forge_ops;
 pub mod gate_policy;
 pub mod gate_policy_evidence;
+pub mod gate_policy_evidence_git;
+pub mod gate_policy_evidence_git_ops;
 pub mod gate_policy_history;
 pub mod gate_policy_history_ops;
 pub mod gate_policy_ops;

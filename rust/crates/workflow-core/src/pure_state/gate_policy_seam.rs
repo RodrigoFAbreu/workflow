@@ -1,26 +1,24 @@
-//! The seam to the part of the Controller lane's `workflow_gate_policy` that is not native yet
-//! (D-015), for the acceptance, reopen and gate-policy-adoption helpers of slice 3c-4b.
+//! The seam to the two `workflow_gate_policy` functions the acceptance, reopen and
+//! gate-policy-adoption helpers of slice 3c-4b call through a trait (D-015): `reopen_candidate`
+//! and `position_of`.
 //!
-//! GP-1 (`gate_policy`, `gate_policy_evidence`, `gate_policy_constants`) and GP-2
-//! (`gate_policy_history`) made every function but two native, and the helpers call them
-//! directly. Two are not ported: `reopen_candidate` and `position_of` (GP-3). [`GatePolicySeam`]
-//! has one method for each, with the Python argument names and order, `&Value` wherever Python
-//! takes JSON, `&Path` for `repo_root`. Every method returns the `workflow_gate_policy` exception
-//! as a [`WorkflowError`] of the Python class. [`NotPorted`] is the production stand-in
-//! (`NotImplementedError` naming the function); the shim takes canned answers from a `seam`
-//! argument.
+//! Slice GP-3 made both native: [`crate::gate_policy_evidence_git::NativeGatePolicy`] implements
+//! [`GatePolicySeam`] over the caller's git and caches, and the `NotPorted` stand-in is gone. The
+//! trait stays so that the parity shim's `CannedSeam` can still answer the two calls of the
+//! 3c-4b cases that test the reopen logic in isolation. Every method takes the Python argument
+//! names and order, `&Value` wherever Python takes JSON and `&Path` for `repo_root`, and returns
+//! the Python exception as a [`crate::wferr::Error`] (the native `position_of` reaches git).
 
 use std::path::Path;
 
 use serde_json::Value;
 
-use crate::errors::WorkflowError;
+use crate::wferr::Error;
 
-// TODO(gate_policy.rs, D-015): implement this trait in gate_policy.rs (GP-3) and drop NotPorted.
-/// The `workflow_gate_policy` functions the 3c-4b helpers call that are not native yet. Line
-/// numbers are those of `scripts/workflow_gate_policy.py` (Workflow 2.29.18).
+/// The `workflow_gate_policy` functions the 3c-4b helpers call. Line numbers are those of
+/// `scripts/workflow_gate_policy.py` (Workflow 2.29.18).
 pub trait GatePolicySeam {
-    /// `gate_policy.reopen_candidate(repo_root, state, work_item_id, policy)` (line 1729, GP-3):
+    /// `gate_policy.reopen_candidate(repo_root, state, work_item_id, policy)` (line 1729):
     /// the first actionable unapplied `{cause, key}`, or JSON `null`.
     fn reopen_candidate(
         &self,
@@ -28,10 +26,10 @@ pub trait GatePolicySeam {
         state: &Value,
         work_item_id: &Value,
         policy: &Value,
-    ) -> Result<Value, WorkflowError>;
+    ) -> Result<Value, Error>;
 
     /// `gate_policy.position_of(repo_root, work_item_id, work_item, head,
-    /// identity_at_head=...)` (line 1506, GP-3; reaches git): `equal`, `ahead`, `behind` or `null`.
+    /// identity_at_head=...)` (line 1506; reaches git): `equal`, `ahead`, `behind` or `null`.
     fn position_of(
         &self,
         repo_root: &Path,
@@ -39,39 +37,5 @@ pub trait GatePolicySeam {
         work_item: &Value,
         head: &Value,
         identity_at_head: &Value,
-    ) -> Result<Value, WorkflowError>;
-}
-
-// TODO(gate_policy.rs, D-015): remove once gate_policy.rs implements GatePolicySeam.
-/// The stand-in until GP-2 and GP-3 land: every call is `NotImplementedError` naming the function.
-#[derive(Debug, Default, Clone, Copy)]
-pub struct NotPorted;
-
-fn not_ported(name: &str) -> WorkflowError {
-    WorkflowError::builtin(
-        "NotImplementedError",
-        format!("workflow_gate_policy.{name} is not ported (D-015: the Controller lane's module)"),
-    )
-}
-
-impl GatePolicySeam for NotPorted {
-    fn reopen_candidate(
-        &self,
-        _repo_root: &Path,
-        _state: &Value,
-        _work_item_id: &Value,
-        _policy: &Value,
-    ) -> Result<Value, WorkflowError> {
-        Err(not_ported("reopen_candidate"))
-    }
-    fn position_of(
-        &self,
-        _repo_root: &Path,
-        _work_item_id: &Value,
-        _work_item: &Value,
-        _head: &Value,
-        _identity_at_head: &Value,
-    ) -> Result<Value, WorkflowError> {
-        Err(not_ported("position_of"))
-    }
+    ) -> Result<Value, Error>;
 }
