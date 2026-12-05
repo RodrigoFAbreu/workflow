@@ -1,0 +1,19 @@
+{
+  "id": "forge-owner-raw-whitespace",
+  "kind": "function",
+  "description": "owner-raw-whitespace",
+  "function": {
+    "python": "parity_wrappers.forge_parse_owner_raw",
+    "rust_op": "forge.parse_owner_raw",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    " \n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

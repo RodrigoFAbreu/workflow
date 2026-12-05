@@ -3149,23 +3149,38 @@ def forge_checks(rollup):
     return _fg_call("checks", lambda x: forge._checks(rollup))
 
 
-def forge_derive(record):
-    return _fg_call("derive", lambda x: forge._derive(record))
+def forge_derive(record, owner_type=None):
+    return _fg_call("derive", lambda x: forge._derive(record, owner_type))
 
 
-def forge_parse_forge_raw(raw, repository, queried_commit):
-    return _fg_call("parse_forge_raw", lambda x: forge.parse_forge_raw(raw, repository, queried_commit))
+def forge_parse_forge_raw(raw, repository, queried_commit, owner_type=None):
+    return _fg_call("parse_forge_raw", lambda x: forge.parse_forge_raw(raw, repository, queried_commit, owner_type))
+
+
+def forge_owner_argv(repository, *gh_path):
+    return _fg_call("owner_argv", lambda x: forge.owner_argv(repository, *gh_path))
+
+
+def forge_parse_owner_raw(raw):
+    return _fg_call("parse_owner_raw", lambda x: forge.parse_owner_raw(raw))
 
 
 def forge_query_forge_pr_facts(repo_root, queried_commit, run=None, resolve=None, setup=None, env=None,
                                parity=None):
     """`run`: null for `_default_run`, or {"stdout": str} for a canned run that also reports the argv
-    and timeout it was given; `resolve`: null for `resolve_gh`, or the {path, sha256} to answer."""
+    and timeout it was given. The first call answers `stdout`; a later one (the owner-type query)
+    raises `ForgeUnavailableError(owner_fails)` when that is given, else answers `owner_stdout`
+    when given, else `stdout`. `resolve`: null for `resolve_gh`, or the {path, sha256} to answer."""
     seen = []
 
     def canned(argv, timeout):
+        first = not seen
         seen.append({"argv": list(argv), "timeout": timeout})
-        return run["stdout"]
+        if first:
+            return run["stdout"]
+        if "owner_fails" in run:
+            raise forge.ForgeUnavailableError(run["owner_fails"])
+        return run.get("owner_stdout", run["stdout"])
 
     def call(x):
         kwargs = {}
