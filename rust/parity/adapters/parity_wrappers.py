@@ -2501,9 +2501,10 @@ def _ps6_exception(key, name, text):
     """The exception of a canned `{"raise": [class, text]}`: `str(exc)` is `text` (an
     `EvidenceRefusedError` takes its `code` from the text before the first ': ')."""
     # The modules of the Rust shim's class table (`errors::is_workflow_class`): workflow_state's own
-    # namespace and its bases in workflow_fingerprint and workflow_gate_policy.
+    # namespace and the classes of workflow_fingerprint, workflow_gate_policy and workflow_forge.
     cls = None
-    for module in (workflow_state, workflow_state.gate_policy, workflow_state.fingerprint):
+    for module in (workflow_state, workflow_state.gate_policy, workflow_state.fingerprint,
+                   workflow_state.gate_policy.forge):
         cls = getattr(module, name, None)
         if cls is not None:
             break
