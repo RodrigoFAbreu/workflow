@@ -147,6 +147,27 @@ fn prefix_arg(
     Ok(d)
 }
 
+/// The four mappings of an implementation-stage call starting at argument `first`
+/// (`protected_paths`, `protected_prefixes`, `excluded_paths`, `excluded_prefixes`), each built by
+/// `dict(x)` in that order; the prefix keys must be strings (see [`prefix_arg`]).
+fn impl_class_arg(
+    a: &Args<'_>,
+    first: usize,
+) -> Result<Result<fg::ImplementationClassification, WorkflowError>, BadRequest> {
+    let protected_paths = dict_arg(a, first, "protected_paths")?;
+    let protected_prefixes = prefix_arg(a, first + 1, "protected_prefixes")?;
+    let excluded_paths = dict_arg(a, first + 2, "excluded_paths")?;
+    let excluded_prefixes = prefix_arg(a, first + 3, "excluded_prefixes")?;
+    Ok((|| {
+        Ok(fg::ImplementationClassification {
+            protected_paths: protected_paths?,
+            protected_prefixes: protected_prefixes?,
+            excluded_paths: excluded_paths?,
+            excluded_prefixes: excluded_prefixes?,
+        })
+    })())
+}
+
 macro_rules! tri {
     ($r:expr) => {
         match $r {
@@ -544,6 +565,132 @@ pub fn dispatch(
                     a.optional_string(3, "base")?,
                 ),
                 |(digest, projection)| json(Value::Array(vec![digest.into(), projection])),
+            )
+        }
+        "changed_tracked_paths" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            frame(
+                fg::changed_tracked_paths(&git, root, a.string(1, "base_full")?),
+                |p| json(strs(p)),
+            )
+        }
+        "untracked_paths" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            frame(fg::untracked_paths(&git, root), |p| json(strs(p)))
+        }
+        "implementation_stage_protected_changed_paths" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            let class = tri!(impl_class_arg(&a, 2)?);
+            frame(
+                fg::implementation_stage_protected_changed_paths(
+                    &git,
+                    root,
+                    a.string(1, "base_full")?,
+                    &class,
+                ),
+                |p| json(strs(p)),
+            )
+        }
+        "compute_review_content_manifest_implementation_stage_commit" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            let class = tri!(impl_class_arg(&a, 3)?);
+            frame(
+                fg::compute_review_content_manifest_implementation_stage_commit(
+                    &git,
+                    root,
+                    a.string(1, "base_full")?,
+                    a.string(2, "commit")?,
+                    &class,
+                ),
+                |m| json(Value::Array(m)),
+            )
+        }
+        "compute_review_content_id_implementation_stage_at_commit" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            // a Python caller builds the four mappings before the call, so their errors come first;
+            // then `validate_work_item_id` and `validate_work_item_type`, the function's own first calls
+            let class = tri!(impl_class_arg(&a, 5)?);
+            tri!(crate::fingerprint::validate_work_item_id(
+                a.raw(4, "work_item_id")?
+            ));
+            tri!(crate::fingerprint::validate_work_item_type(
+                a.raw(3, "work_item_type")?
+            ));
+            frame(
+                fg::compute_review_content_id_implementation_stage_at_commit(
+                    &git,
+                    root,
+                    a.raw(1, "base")?,
+                    a.raw(2, "commit")?,
+                    a.string(3, "work_item_type")?,
+                    a.string(4, "work_item_id")?,
+                    &class,
+                ),
+                |(digest, projection)| json(Value::Array(vec![digest.into(), projection])),
+            )
+        }
+        // what `workflow_state.approval_review_content_id(stage="implementation")` runs: the worktree's
+        // declaration is loaded, then the commit-source id is computed over what it returned
+        "compute_review_content_id_implementation_stage_at_commit_for_declaration" => {
+            let root = Path::new(a.string(0, "repo_root")?);
+            run_setup(&a, root)?;
+            let class = tri!(fg::load_implementation_stage_classification(
+                &git,
+                root,
+                a.string(1, "artifacts_path")?,
+                None,
+            ));
+            frame(
+                fg::compute_review_content_id_implementation_stage_at_commit(
+                    &git,
+                    root,
+                    a.raw(2, "base")?,
+                    a.raw(3, "commit")?,
+                    a.string(4, "work_item_type")?,
+                    a.string(5, "work_item_id")?,
+                    &class,
+                ),
+                |(digest, projection)| json(Value::Array(vec![digest.into(), projection])),
+            )
+        }
+        // the manifest text from the four mappings of a declaration (`dict(x)` of each argument)
+        "render_manifest_md_implementation_stage" => {
+            let fields = |name: &str| -> Result<Option<String>, BadRequest> {
+                Ok(a.opt(KW, name)
+                    .filter(|v| !v.is_null())
+                    .map(crate::pyfmt::py_str_value))
+            };
+            let f = crate::fingerprint::ManifestFields {
+                bundle_id: fields("bundle_id")?,
+                work_item_id: fields("work_item_id")?,
+                work_item_type: fields("work_item_type")?,
+                plan_revision: None,
+                base_commit: fields("base_commit")?,
+                reviewed_implementation_head: fields("reviewed_implementation_head")?,
+                implementation_revision: fields("implementation_revision")?,
+                worktree_root: fields("worktree_root")?,
+                generation_head: fields("generation_head")?,
+            };
+            let paths = tri!(dict_arg(&a, 1, "protected_paths")?);
+            let prefixes = tri!(dict_arg(&a, 2, "protected_prefixes")?);
+            let excluded = tri!(dict_arg(&a, 3, "excluded_paths")?);
+            let excluded_prefixes = tri!(dict_arg(&a, 4, "excluded_prefixes")?);
+            frame::<String>(
+                crate::fingerprint::render_manifest_md_implementation_stage(
+                    a.string(0, "review_content_id")?,
+                    &paths,
+                    &prefixes,
+                    &excluded,
+                    &excluded_prefixes,
+                    &f,
+                )
+                .map_err(Error::from),
+                Frame::Str,
             )
         }
         // `list(frozenset(src) - frozenset(excluded))`: the order CPython 3.14 iterates a set difference

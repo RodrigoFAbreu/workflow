@@ -189,19 +189,31 @@ pub fn py_contains_str(x: &Value, needle: &str) -> Result<bool, WorkflowError> {
 /// A Python `dict` of decoded JSON values (`dict(x)` of a hand-edited document): insertion order
 /// kept, a key that is already there (`1` and `True` are one key) keeps its first spelling and
 /// takes the last value. Held behind `MappingProxyType` by the loaders; only read afterwards.
-#[derive(Debug, Default, Clone, PartialEq)]
-pub struct PyDict {
-    entries: Vec<(Value, Value)>,
+///
+/// `V` is the value type: a decoded JSON value, or (`PyDict<Cls>` of the stage baseline) a nested
+/// structure whose dicts keep this one's key rules.
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyDict<V = Value> {
+    entries: Vec<(Value, V)>,
     index: std::collections::HashMap<PyKey, usize>,
 }
 
-impl PyDict {
+impl<V> Default for PyDict<V> {
+    fn default() -> Self {
+        PyDict {
+            entries: Vec::new(),
+            index: std::collections::HashMap::new(),
+        }
+    }
+}
+
+impl<V> PyDict<V> {
     pub fn new() -> Self {
         Self::default()
     }
 
     /// `d[key] = value`: an unhashable key is `TypeError`.
-    pub fn insert(&mut self, key: &Value, value: Value) -> Result<(), WorkflowError> {
+    pub fn insert(&mut self, key: &Value, value: V) -> Result<(), WorkflowError> {
         let k = py_key(key, Hashing::DictKey)?;
         match self.index.get(&k) {
             Some(&at) => self.entries[at].1 = value,
@@ -213,6 +225,34 @@ impl PyDict {
         Ok(())
     }
 
+    /// The `(key, value)` pairs in insertion order.
+    pub fn items(&self) -> &[(Value, V)] {
+        &self.entries
+    }
+
+    pub fn len(&self) -> usize {
+        self.entries.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.entries.is_empty()
+    }
+
+    /// The keys in insertion order.
+    pub fn keys(&self) -> Vec<Value> {
+        self.entries.iter().map(|(k, _)| k.clone()).collect()
+    }
+
+    /// The `str` keys, in insertion order: what `path in mapping` can ever match.
+    pub fn str_keys(&self) -> Vec<&str> {
+        self.entries
+            .iter()
+            .filter_map(|(k, _)| k.as_str())
+            .collect()
+    }
+}
+
+impl PyDict<Value> {
     /// `dict(x)`: a dict is copied; any other value is read as an iterable of two-element
     /// iterables (a list of pairs, a list of two-character strings, a list of two-key dicts), so
     /// every wrong shape raises CPython 3.14's own `TypeError` or `ValueError`.
@@ -241,32 +281,6 @@ impl PyDict {
             out.insert(&pair[0], pair[1].clone())?;
         }
         Ok(out)
-    }
-
-    /// The `(key, value)` pairs in insertion order.
-    pub fn items(&self) -> &[(Value, Value)] {
-        &self.entries
-    }
-
-    pub fn len(&self) -> usize {
-        self.entries.len()
-    }
-
-    pub fn is_empty(&self) -> bool {
-        self.entries.is_empty()
-    }
-
-    /// The keys in insertion order.
-    pub fn keys(&self) -> Vec<Value> {
-        self.entries.iter().map(|(k, _)| k.clone()).collect()
-    }
-
-    /// The `str` keys, in insertion order: what `path in mapping` can ever match.
-    pub fn str_keys(&self) -> Vec<&str> {
-        self.entries
-            .iter()
-            .filter_map(|(k, _)| k.as_str())
-            .collect()
     }
 }
 

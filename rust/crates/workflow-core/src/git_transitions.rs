@@ -94,7 +94,7 @@ pub(crate) fn nonempty_lines(text: &str) -> Vec<String> {
 }
 
 /// `{p for p in text.split("\x00") if p}`.
-fn nul_set(text: &str) -> BTreeSet<String> {
+pub(crate) fn nul_set(text: &str) -> BTreeSet<String> {
     text.split('\0')
         .filter(|p| !p.is_empty())
         .map(str::to_owned)
