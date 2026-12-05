@@ -34,7 +34,8 @@
 //!   `reopenings_errors`.
 //! * `validate_item`: `_validate_work_item` and the per-item shape checks it runs.
 //! * `validate_state`: `validate_state` itself (the one that reaches the file system and git).
-//! * `validate_gate`: the seam to the Controller lane's `workflow_gate_policy` (D-015).
+//! * `validate_gate`: the seam to `workflow_gate_policy` (D-015); `crate::gate_policy::GatePolicy`
+//!   implements it (slice GP-1).
 //!
 //! Slice 3c-3 adds the review-round and manual-verdict helpers step 5g needs
 //! (`docs/PURE_STATE.md`):
