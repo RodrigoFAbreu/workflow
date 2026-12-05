@@ -1,0 +1,39 @@
+{
+  "id": "git5c-resolve-claim-valid-claim-pretty-printed",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_resolve_claim",
+    "rust_op": "git.resolve_claim",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{claims}/{token:w1}.json",
+        "text": "{\n  \"schema_version\": 3,\n  \"work_item_id\": \"w1\",\n  \"checkpoint_id\": \"cp1\",\n  \"repo_root\": \"/r\",\n  \"git_common_dir\": \"/r/.git\",\n  \"worktree_root\": \"/r\",\n  \"worktree_git_dir\": \"/r/.git\",\n  \"claimed_at\": \"2026-01-01T00:00:00Z\",\n  \"owner_token\": \"tok\"\n}\n"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

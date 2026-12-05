@@ -1,0 +1,39 @@
+{
+  "id": "git5c-discover-functional-checklist-work-item-id-int",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_discover_functional_checklist_commits",
+    "rust_op": "git.discover_functional_checklist_commits",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    1,
+    "{{sha:c0}}"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "a",
+        "files": {
+          "f0": "x0"
+        },
+        "message": "a\n\nWorkflow-Work-Item: WI1\nWorkflow-Functional-Checklist: WI1/1/abc\n"
+      }
+    ]
+  }
+}

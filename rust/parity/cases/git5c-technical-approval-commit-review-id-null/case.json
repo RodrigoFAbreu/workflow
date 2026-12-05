@@ -1,0 +1,47 @@
+{
+  "id": "git5c-technical-approval-commit-review-id-null",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_discover_technical_approval_commit",
+    "rust_op": "git.discover_technical_approval_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "WI1",
+    null,
+    "{{sha:c0}}"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "a",
+        "files": {
+          "f0": "x0"
+        },
+        "message": "a\n\nWorkflow-Work-Item: WI1\nWorkflow-Technical-Approval: RC1\n"
+      },
+      {
+        "id": "b",
+        "files": {
+          "f1": "x1"
+        },
+        "message": "b\n\nWorkflow-Work-Item: WI1\nWorkflow-Technical-Approval: RC2\n"
+      }
+    ]
+  }
+}

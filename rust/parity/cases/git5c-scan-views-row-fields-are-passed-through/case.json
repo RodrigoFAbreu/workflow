@@ -1,0 +1,48 @@
+{
+  "id": "git5c-scan-views-row-fields-are-passed-through",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_scan_views",
+    "rust_op": "git.scan_views",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "worktrees": [
+        {
+          "path": ".",
+          "extra": [
+            1,
+            {
+              "a": null
+            }
+          ],
+          "version": "2.2"
+        }
+      ]
+    },
+    "w1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1",
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"amendment_history\": [\n        {\n          \"seq\": 1\n        }\n      ],\n      \"state_revision\": 1\n    }\n  }\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "unstaged": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"amendment_history\": [\n        {\n          \"seq\": 1\n        },\n        {\n          \"seq\": 2\n        }\n      ],\n      \"state_revision\": 2\n    }\n  }\n}\n"
+    }
+  }
+}

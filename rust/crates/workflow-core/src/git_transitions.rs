@@ -984,7 +984,7 @@ struct DriverRun {
 
 /// `tempfile.mkdtemp(prefix=...)` through the seam; the error names the directory
 /// CPython tried (random, so only the shape is reproduced).
-fn make_driver_dir(temp: &dyn TempRoot, prefix: &str) -> R<PathBuf> {
+pub(crate) fn make_driver_dir(temp: &dyn TempRoot, prefix: &str) -> R<PathBuf> {
     temp.make_dir(prefix).map_err(|e| {
         let root = temp.root().unwrap_or_else(|_| PathBuf::from("."));
         let tried = root.join(format!("{prefix}XXXXXXXX"));

@@ -1,0 +1,65 @@
+{
+  "id": "git5c-verify-pinned-worktree-unknown-commit-refused-by-git",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_verify_pinned_worktree_clean",
+    "rust_op": "git.verify_pinned_worktree_clean",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "scratch",
+    "0123456789abcdef0123456789abcdef01234567"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "git": [
+          "clone",
+          "-q",
+          "--no-checkout",
+          ".",
+          "scratch"
+        ]
+      },
+      {
+        "git": [
+          "-C",
+          "scratch",
+          "checkout",
+          "-q",
+          "--detach",
+          "{{sha:c0}}"
+        ]
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a.txt": "alpha\n",
+          "d/b.txt": "beta\n",
+          "d/e/c.txt": "gamma\n"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "a.txt": "alpha2\n",
+          "n.txt": "new\n"
+        },
+        "message": "c1\n"
+      }
+    ],
+    "checkout": "main"
+  }
+}

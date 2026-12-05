@@ -1,0 +1,46 @@
+{
+  "id": "git5c-verify-checkpoint-completions-work-item-id-null",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_verify_checkpoint_completions",
+    "rust_op": "git.verify_checkpoint_completions",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_item_id": null,
+      "checkpoints": {
+        "CP1": {
+          "status": "COMPLETE"
+        }
+      }
+    },
+    "{{sha:c0}}"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "a",
+        "files": {
+          "x": "1"
+        },
+        "message": "a\n\nWorkflow-Work-Item: WI1\nWorkflow-Checkpoint: CP1\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "git5c-discover-approval-not-a-repository-directory",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_discover_approval_commits",
+    "rust_op": "git.discover_approval_commits",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "nowhere",
+    "Workflow-Plan-Approval",
+    "WI1",
+    "abc"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

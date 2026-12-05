@@ -924,7 +924,11 @@ fn scope_outside_equal(head: &Value, working: &Value, scope: &Scope) -> Result<b
 }
 
 /// `_scoped_state_from(head, working, scope)` (workflow_state.py:20969).
-fn scoped_state_from(head: &Value, working: &Value, scope: &Scope) -> Result<Value, Error> {
+pub(crate) fn scoped_state_from(
+    head: &Value,
+    working: &Value,
+    scope: &Scope,
+) -> Result<Value, Error> {
     let (Value::Object(h), Value::Object(w)) = (head, working) else {
         unreachable!("checked by scope_outside_equal")
     };

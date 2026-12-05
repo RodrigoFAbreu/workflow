@@ -58,11 +58,15 @@ fn after_state(git: &SystemGit, root: &Path) -> Result<Value, crate::wferr::Erro
 }
 
 /// A list of strings argument as owned strings.
-fn owned_strings(a: &Args<'_>, i: usize, name: &str) -> Result<Vec<String>, BadRequest> {
+pub(crate) fn owned_strings(a: &Args<'_>, i: usize, name: &str) -> Result<Vec<String>, BadRequest> {
     Ok(a.strings(i, name)?.into_iter().map(str::to_owned).collect())
 }
 
-fn string_map(a: &Args<'_>, i: usize, name: &str) -> Result<Vec<(String, String)>, BadRequest> {
+pub(crate) fn string_map(
+    a: &Args<'_>,
+    i: usize,
+    name: &str,
+) -> Result<Vec<(String, String)>, BadRequest> {
     match a.opt(i, name) {
         None | Some(Value::Null) => Ok(Vec::new()),
         Some(Value::Object(m)) => m

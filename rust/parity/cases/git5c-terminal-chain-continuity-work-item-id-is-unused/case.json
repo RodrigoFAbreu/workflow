@@ -1,0 +1,47 @@
+{
+  "id": "git5c-terminal-chain-continuity-work-item-id-is-unused",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_assert_generation_record_terminal_chain_continuity",
+    "rust_op": "git.assert_generation_record_terminal_chain_continuity",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "anything",
+    "{{sha:t}}",
+    null
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "p",
+        "files": {
+          "p": "1"
+        },
+        "message": "record\n\nWorkflow-Bundle-Generation-Record: w1/1\nWorkflow-Work-Item: w1\n"
+      },
+      {
+        "id": "t",
+        "files": {
+          "t": "1"
+        },
+        "message": "record\n\nWorkflow-Bundle-Generation-Record: w1/1\nWorkflow-Work-Item: w1\n"
+      }
+    ]
+  }
+}
