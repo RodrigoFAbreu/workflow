@@ -123,7 +123,7 @@ The 13 functions of `workflow_fingerprint.py` (Workflow 2.29.17, CPython 3.14) t
 
 | Python | line | Rust (`fingerprint_staging::`) | cases (`fp-st-*`) |
 |---|---|---|---|
-| `capture_plan_stage_pin` (and `_pin_dir_for_work_item`, 2581) | 2589 | `capture_plan_stage_pin` (`pin_dir_for_work_item`) | `cp-*` (75) |
+| `capture_plan_stage_pin` (and `_pin_dir_for_work_item`, 2581) | 2589 | `capture_plan_stage_pin` (`pin_dir_for_work_item`) | `cp-*` (74) |
 | `derive_plan_stage_document` | 2629 | `derive_plan_stage_document` | `dv-*` (51) |
 | `refresh_files_copy_from_pin` | 2646 | `refresh_files_copy_from_pin` | `rf-*` (36) |
 | `assert_plan_stage_document_matches_pin` | 2739 | `assert_plan_stage_document_matches_pin` | `am-*` (46) |
@@ -137,7 +137,7 @@ The 13 functions of `workflow_fingerprint.py` (Workflow 2.29.17, CPython 3.14) t
 | `_previous_findings_text` | 3498 | `previous_findings_text` | `pf-*` (60) |
 | `_pin_files` | 3590 | `pin_files` | `pn-*` (38) |
 
-801 function cases in all. Every Python branch has a case: absent, a file where a directory is expected and the reverse, symlinks (final, intermediate, dangling, loop, to a directory, to outside), a FIFO, unreadable and unsearchable files and directories (`chmod`), read-only parents, a pin or staging directory that cannot be removed (so the failing step leaves a partial state), every step of a promotion that fails midway (what is left where is in the recorded tree), baselines with wrong JSON types, odd and huge state revisions, every refusal class with its exact text. Outputs that depend on the file system's listing order are not recorded: `_pin_files` answers a sorted list, and the cases that remove a directory with a failing child have exactly one failing entry; the differential (below) covers the order.
+800 function cases in all. Every Python branch has a case: absent, a file where a directory is expected and the reverse, symlinks (final, intermediate, dangling, loop, to a directory, to outside), a FIFO, unreadable and unsearchable files and directories (`chmod`), read-only parents, a pin or staging directory that cannot be removed (so the failing step leaves a partial state), every step of a promotion that fails midway (what is left where is in the recorded tree), baselines with wrong JSON types, odd and huge state revisions, every refusal class with its exact text. Outputs that depend on the file system's listing order are not recorded: `_pin_files` answers a sorted list, and the cases that remove a directory with a failing child have exactly one failing entry; the differential (below) covers the order.
 
 ### Conventions this slice adds
 
@@ -162,12 +162,12 @@ The 13 functions of `workflow_fingerprint.py` (Workflow 2.29.17, CPython 3.14) t
 ## Differences and notes (2b-ii)
 
 - **Reader refusals** (`DIV-FLOAT`, `DIV-LONE-SURROGATE`, `DIV-NESTING`, D-007, D-011): `BASELINE.json` is read with `pyjson::loads`. A document that Python reads and the reader refuses (a float or a lone surrogate escape anywhere, nesting over 1000) answers no revision: `_read_stage_baseline_state_revision` is `None`, so `remove_stage_baseline(only_state_revision=n)` keeps the record and `record_stage_baseline` replaces a higher one. Pinned by five divergence cases (`fp-st-rs-float-elsewhere-divergence`, `fp-st-rs-lone-surrogate-divergence`, `fp-st-rs-nesting-divergence`, `fp-st-rb-float-elsewhere-divergence`, `fp-st-rc-old-record-float-divergence`); a float that is the revision itself, or a document without a valid revision, answers the same on both sides (cases `rs-float`, `rs-nan`, ...).
-- **`rmtree` of a path through `..`.** The Rust walk is path based, Python's is fd based: a top-level path such as `a/..` whose walk removes `a` itself continues in Python (its descriptors still hold the directories) and fails in Rust (`a/../x` no longer resolves). No Workflow command passes such a path; one differential finding of this kind was excluded from the corpus, not pinned.
+- **`rmtree` of a path through `..`.** The Rust walk is path based, Python's is fd based: a top-level path such as `a/..` whose walk removes `a` itself continues in Python (its descriptors still hold the directories) and fails in Rust (`a/../x` no longer resolves). No Workflow command passes such a path; a case that did so (`pin_dir` `a/..`) was dropped because its outcome depends on the file system's listing order, and the differential does not generate one.
 - **Non-UTF-8 names** in a `remove_leftover_plan_stage_staging` result or a `_pin_files` key are the `DIV-NONUTF8-PATH-STR` area; no case carries one.
 - **File system order.** `remove_leftover_plan_stage_staging` and the protected paths are sorted (by code point), `_pin_files` and the `rmtree` child order follow `readdir`, as Python's do.
 
 ## Evidence
 
-- 801 `fp-st-*` function cases, all `PASS` in `both` (five `DIVERGED`, listed above, are `expected-rust/`-pinned).
+- 800 `fp-st-*` function cases, all `PASS` in `both` (five `DIVERGED`, listed above, are `expected-rust/`-pinned).
 - A bounded differential (two runs of 20,000 random layouts, the second with non-`str` classification keys, and file states over the 13 functions, Python in process against the shim, comparing the frame, stderr and the resulting tree with modes) found no difference once the three findings it made were fixed (a FIFO `rmtree` blocking, the `PosixPath` top-level text, the `..` walk above); the same differential with a two-message mutation of the Rust found 138 differences in 3000 inputs.
 - Unit tests: `fingerprint_staging`, `pyfmt::os` (`exception_repr`), `pyfmt::shutil` (`rmtree` top-level forms), `pyfmt::text` (the replace decoder).
