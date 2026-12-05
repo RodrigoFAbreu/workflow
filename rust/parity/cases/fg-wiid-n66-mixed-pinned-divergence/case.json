@@ -1,0 +1,337 @@
+{
+  "id": "fg-wiid-n66-mixed-pinned-divergence",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg_compute_review_content_id_implementation_stage",
+    "rust_op": "git.compute_review_content_id_implementation_stage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c0}}",
+    "process",
+    "wi",
+    [
+      [
+        2,
+        "k"
+      ],
+      [
+        3,
+        "k"
+      ],
+      [
+        4,
+        "k"
+      ],
+      [
+        5,
+        "k"
+      ],
+      [
+        6,
+        "k"
+      ],
+      [
+        7,
+        "k"
+      ],
+      [
+        8,
+        "k"
+      ],
+      [
+        9,
+        "k"
+      ],
+      [
+        10,
+        "k"
+      ],
+      [
+        11,
+        "k"
+      ],
+      [
+        12,
+        "k"
+      ],
+      [
+        13,
+        "k"
+      ],
+      [
+        14,
+        "k"
+      ],
+      [
+        15,
+        "k"
+      ],
+      [
+        16,
+        "k"
+      ],
+      [
+        17,
+        "k"
+      ],
+      [
+        18,
+        "k"
+      ],
+      [
+        19,
+        "k"
+      ],
+      [
+        20,
+        "k"
+      ],
+      [
+        21,
+        "k"
+      ],
+      [
+        22,
+        "k"
+      ],
+      [
+        23,
+        "k"
+      ],
+      [
+        24,
+        "k"
+      ],
+      [
+        25,
+        "k"
+      ],
+      [
+        26,
+        "k"
+      ],
+      [
+        27,
+        "k"
+      ],
+      [
+        28,
+        "k"
+      ],
+      [
+        29,
+        "k"
+      ],
+      [
+        30,
+        "k"
+      ],
+      [
+        31,
+        "k"
+      ],
+      [
+        32,
+        "k"
+      ],
+      [
+        33,
+        "k"
+      ],
+      [
+        null,
+        "k"
+      ],
+      [
+        34,
+        "k"
+      ],
+      [
+        35,
+        "k"
+      ],
+      [
+        36,
+        "k"
+      ],
+      [
+        37,
+        "k"
+      ],
+      [
+        38,
+        "k"
+      ],
+      [
+        39,
+        "k"
+      ],
+      [
+        40,
+        "k"
+      ],
+      [
+        41,
+        "k"
+      ],
+      [
+        42,
+        "k"
+      ],
+      [
+        43,
+        "k"
+      ],
+      [
+        44,
+        "k"
+      ],
+      [
+        45,
+        "k"
+      ],
+      [
+        46,
+        "k"
+      ],
+      [
+        47,
+        "k"
+      ],
+      [
+        48,
+        "k"
+      ],
+      [
+        49,
+        "k"
+      ],
+      [
+        50,
+        "k"
+      ],
+      [
+        51,
+        "k"
+      ],
+      [
+        52,
+        "k"
+      ],
+      [
+        53,
+        "k"
+      ],
+      [
+        54,
+        "k"
+      ],
+      [
+        55,
+        "k"
+      ],
+      [
+        56,
+        "k"
+      ],
+      [
+        57,
+        "k"
+      ],
+      [
+        58,
+        "k"
+      ],
+      [
+        59,
+        "k"
+      ],
+      [
+        60,
+        "k"
+      ],
+      [
+        61,
+        "k"
+      ],
+      [
+        62,
+        "k"
+      ],
+      [
+        63,
+        "k"
+      ],
+      [
+        64,
+        "k"
+      ],
+      [
+        65,
+        "k"
+      ],
+      [
+        true,
+        "k"
+      ],
+      [
+        "s",
+        "k"
+      ]
+    ],
+    {
+      "src/": "code",
+      "tests/": "tests"
+    },
+    {
+      "docs/x.md": "doc",
+      "notes.txt": "n",
+      "build.sh": "b"
+    },
+    {
+      "docs/": "docs",
+      ".ai-review/": "bundles",
+      "gen/": "generated"
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n",
+          "src/a.py": "a0\n",
+          "src/gone.py": "g\n",
+          "docs/x.md": "x\n",
+          "build.sh": "b\n",
+          "tests/t.py": "t\n",
+          "notes.txt": "n\n"
+        },
+        "message": "c0\n",
+        "tag": "v0"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "src/a.py": "a1\n",
+          "src/new.py": "n\n",
+          "docs/x.md": "x1\n",
+          "tests/t.py": "t1\n",
+          "build.sh": null
+        },
+        "message": "c1\n"
+      }
+    ],
+    "checkout": "main"
+  },
+  "defect": "DIV-LIST-SORT-GALLOP"
+}

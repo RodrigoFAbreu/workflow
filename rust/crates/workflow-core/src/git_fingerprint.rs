@@ -7,8 +7,8 @@ use std::path::Path;
 use serde_json::{Map, Value};
 
 use crate::git::{
-    pinned_git_diff as seam_pinned_git_diff, run_unchecked, subprocess_run, Captured, CwdRepr,
-    GitEnv, GitRunner, SubprocessCall,
+    pinned_git_diff as seam_pinned_git_diff, run_unchecked, run_with_input, subprocess_run,
+    Captured, CwdRepr, GitEnv, GitRunner, SubprocessCall,
 };
 use crate::pyfmt::py_path_join;
 use crate::pyfmt::{py_repr_str, py_strip};
@@ -115,6 +115,22 @@ pub fn hash_object(git: &dyn GitRunner, repo_root: &Path, rel_path: &str) -> Res
         &["git", "hash-object", "--", rel_path],
         GitEnv::Inherit,
         true,
+    )?;
+    Ok(py_strip(&out).to_owned())
+}
+
+/// `_hash_blob_bytes(repo_root, data)` (workflow_fingerprint.py:766): `git hash-object --stdin -t
+/// blob` run in `repo_root` with `data` on stdin (bytes mode, stdout strictly decoded), stripped.
+pub fn hash_blob_bytes(
+    git: &dyn GitRunner,
+    repo_root: &Path,
+    data: &[u8],
+) -> Result<String, Error> {
+    let out = run_with_input(
+        git,
+        &["git", "hash-object", "--stdin", "-t", "blob"],
+        repo_root,
+        data,
     )?;
     Ok(py_strip(&out).to_owned())
 }

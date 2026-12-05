@@ -1,0 +1,65 @@
+{
+  "id": "fg-wimc-odd-names",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg_compute_review_content_manifest_implementation_stage_worktree",
+    "rust_op": "git.compute_review_content_manifest_implementation_stage_worktree",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c0}}",
+    {},
+    {
+      "a b/": "p",
+      "é": "u"
+    },
+    {},
+    {
+      "x": "e",
+      "-": "d",
+      "[": "g",
+      ":": "c"
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n",
+          "src/a.py": "a0\n",
+          "src/gone.py": "g\n",
+          "docs/x.md": "x\n",
+          "build.sh": "b\n",
+          "tests/t.py": "t\n",
+          "notes.txt": "n\n"
+        },
+        "message": "c0\n",
+        "tag": "v0"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "a b/c.txt": "s\n",
+          "éa.txt": "e\n"
+        },
+        "message": "c1\n"
+      }
+    ],
+    "checkout": "main",
+    "untracked": {
+      "x\ny": "nl\n",
+      "-dash": "d\n",
+      "[g]": "g\n",
+      ":x": "c\n"
+    }
+  }
+}

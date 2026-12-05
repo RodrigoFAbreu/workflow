@@ -740,30 +740,58 @@ def _fg_git(repo_root, *args, env=None, stdin=None):
     return done.stdout.decode().strip()
 
 
+def _fg_bytes(spec, key):
+    """A step's text as bytes: `<key>_latin1` (one byte per character, for what UTF-8 cannot carry) or `<key>`."""
+    if key + "_latin1" in spec:
+        return spec[key + "_latin1"].encode("latin-1")
+    return spec[key].encode()
+
+
 def _fg_setup(repo_root, setup):
     """Steps run before the call, by the same rules in the Rust op. `tree_commit`: `from`'s tree plus
     `entries` ({path, mode, text|sha} or {path, remove}), committed on top of `from`, `ref` pointed at
     it (plumbing, a private index, fixed dates). `symlink`: a link at `path` (relative to the working
     directory) replacing whatever is there. `write`: a file at `path` whose text may name `{root}` (the
-    worktree root) and `{head}` (the current HEAD)."""
+    worktree root) and `{head}` (the current HEAD). `git`: `git <args>` in the repository (a `config`, say).
+    `chmod`: `os.chmod(path, mode)` with an octal text. `rm`: remove a file, link or directory tree. `mkdir`: `os.makedirs(path, exist_ok=True)`. `mkfifo`: `os.mkfifo(path)`. `write` and `symlink` take `text_latin1` /
+    `target_latin1` (one byte per character) for bytes that are not UTF-8."""
     for step in setup or []:
         if "symlink" in step:
             spec = step["symlink"]
             os.makedirs(os.path.dirname(spec["path"]) or ".", exist_ok=True)
             if os.path.lexists(spec["path"]):
                 os.unlink(spec["path"])
-            os.symlink(spec["target"], spec["path"])
+            os.symlink(_fg_bytes(spec, "target"), spec["path"])
             continue
         if "write" in step:
             spec = step["write"]
-            text = spec["text"]
-            if "{root}" in text:
-                text = text.replace("{root}", _fg_git(repo_root, "rev-parse", "--show-toplevel"))
-            if "{head}" in text:
-                text = text.replace("{head}", _fg_git(repo_root, "rev-parse", "HEAD"))
+            text = _fg_bytes(spec, "text")
+            if b"{root}" in text:
+                text = text.replace(b"{root}", _fg_git(repo_root, "rev-parse", "--show-toplevel").encode())
+            if b"{head}" in text:
+                text = text.replace(b"{head}", _fg_git(repo_root, "rev-parse", "HEAD").encode())
             os.makedirs(os.path.dirname(spec["path"]) or ".", exist_ok=True)
             with open(spec["path"], "wb") as handle:
-                handle.write(text.encode())
+                handle.write(text)
+            continue
+        if "git" in step:
+            _fg_git(repo_root, *step["git"])
+            continue
+        if "chmod" in step:
+            os.chmod(step["chmod"]["path"], int(step["chmod"]["mode"], 8))
+            continue
+        if "rm" in step:
+            if os.path.isdir(step["rm"]["path"]) and not os.path.islink(step["rm"]["path"]):
+                shutil.rmtree(step["rm"]["path"])
+            elif os.path.lexists(step["rm"]["path"]):
+                os.unlink(step["rm"]["path"])
+            continue
+        if "mkdir" in step:
+            os.makedirs(step["mkdir"]["path"], exist_ok=True)
+            continue
+        if "mkfifo" in step:
+            os.makedirs(os.path.dirname(step["mkfifo"]["path"]) or ".", exist_ok=True)
+            os.mkfifo(step["mkfifo"]["path"])
             continue
         spec = step["tree_commit"]
         index = os.path.join(repo_root, ".git", "parity-setup-index")
@@ -931,6 +959,60 @@ def fg_compute_review_content_id_implementation_stage_at_commit_for_declaration(
     sets = fp.load_implementation_stage_classification(Path(repo_root), Path(artifacts_path))
     return fp.compute_review_content_id_implementation_stage_at_commit(
         Path(repo_root), base, commit, work_item_type, work_item_id, *sets)
+
+
+def fg_snapshot_worktree(repo_root, rel_path, setup=None):
+    _fg_setup(repo_root, setup)
+    return fp._snapshot_worktree(Path(repo_root), rel_path)
+
+
+def fg_hash_blob_bytes(repo_root, data_latin1, setup=None):
+    _fg_setup(repo_root, setup)
+    return fp._hash_blob_bytes(Path(repo_root), data_latin1.encode("latin-1"))
+
+
+def fg_assert_all_changed_paths_classified_worktree(
+        repo_root, base_full, protected, excluded_paths, excluded_prefixes, setup=None):
+    _fg_setup(repo_root, setup)
+    return fp.assert_all_changed_paths_classified_worktree(
+        Path(repo_root), base_full, frozenset(protected),
+        _Proxy(dict(excluded_paths)), _Proxy(dict(excluded_prefixes)))
+
+
+def fg_compute_review_content_manifest_plan_stage_worktree(repo_root, protected, setup=None):
+    _fg_setup(repo_root, setup)
+    return fp.compute_review_content_manifest_plan_stage_worktree(Path(repo_root), frozenset(protected))
+
+
+def fg_compute_review_content_id_plan_stage(
+        repo_root, base, work_item_type, work_item_id, plan_revision,
+        protected, excluded_paths, excluded_prefixes, setup=None):
+    _fg_setup(repo_root, setup)
+    return fp.compute_review_content_id_plan_stage(
+        Path(repo_root), base, work_item_type, work_item_id, plan_revision,
+        frozenset(protected), _Proxy(dict(excluded_paths)), _Proxy(dict(excluded_prefixes)))
+
+
+def fg_compute_review_content_id_plan_stage_for_work_item(repo_root, work_item_id, base=None, setup=None):
+    _fg_setup(repo_root, setup)
+    return fp.compute_review_content_id_plan_stage_for_work_item(Path(repo_root), work_item_id, base=base)
+
+
+def fg_compute_review_content_manifest_implementation_stage_worktree(
+        repo_root, base_full, protected_paths, protected_prefixes, excluded_paths, excluded_prefixes, setup=None):
+    _fg_setup(repo_root, setup)
+    return fp.compute_review_content_manifest_implementation_stage_worktree(
+        Path(repo_root), base_full,
+        *_fg_maps(protected_paths, protected_prefixes, excluded_paths, excluded_prefixes))
+
+
+def fg_compute_review_content_id_implementation_stage(
+        repo_root, base, work_item_type, work_item_id,
+        protected_paths, protected_prefixes, excluded_paths, excluded_prefixes, setup=None):
+    _fg_setup(repo_root, setup)
+    return fp.compute_review_content_id_implementation_stage(
+        Path(repo_root), base, work_item_type, work_item_id,
+        *_fg_maps(protected_paths, protected_prefixes, excluded_paths, excluded_prefixes))
 
 
 def fg_render_manifest_md_implementation_stage(
