@@ -1,0 +1,28 @@
+{
+  "deleted": [],
+  "entries": {
+    ".pin": {
+      "type": "dir"
+    },
+    ".pin/a": {
+      "type": "dir"
+    },
+    ".pin/a/d": {
+      "target": "../../real",
+      "type": "symlink"
+    },
+    ".pin/a/f": {
+      "exec": false,
+      "sha256": "252f10c83610ebca1a059c0bae8255eba2f95be4d1d7bcfa89d7248a82d9f111",
+      "type": "file"
+    },
+    "real": {
+      "type": "dir"
+    },
+    "real/x": {
+      "exec": false,
+      "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "type": "file"
+    }
+  }
+}

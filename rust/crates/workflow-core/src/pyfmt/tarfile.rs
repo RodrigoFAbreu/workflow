@@ -1173,14 +1173,11 @@ mod tests {
         out
     }
 
-    fn scratch(tag: &str) -> PathBuf {
-        let d = std::env::temp_dir().join(format!("wc-tar-{tag}-{}", std::process::id()));
-        let _ = fs::remove_dir_all(&d);
-        fs::create_dir_all(&d).unwrap();
-        d
+    fn scratch(tag: &str) -> crate::testdir::TestDir {
+        crate::testdir::TestDir::new(&format!("tar-{tag}"))
     }
 
-    fn extract(tag: &str, archive: &[u8]) -> (PathBuf, Result<(), WorkflowError>) {
+    fn extract(tag: &str, archive: &[u8]) -> (crate::testdir::TestDir, Result<(), WorkflowError>) {
         let d = scratch(tag);
         fs::write(d.join("a.tgz"), archive).unwrap();
         fs::create_dir(d.join("out")).unwrap();

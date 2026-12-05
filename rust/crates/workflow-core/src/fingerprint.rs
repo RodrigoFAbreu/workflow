@@ -207,6 +207,19 @@ fn is_staging_token(t: &str) -> bool {
             .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
 }
 
+/// The first two lines of `plan_stage_staging_paths`: the work item id, then `token` (any value:
+/// a string of 32 lowercase hex digits, `$` allowing one trailing newline); the token as a string.
+pub fn validate_staging_token<'a>(work_item_id: &str, token: &'a Value) -> Fallible<&'a str> {
+    valid_id(work_item_id)?;
+    match token.as_str() {
+        Some(t) if is_staging_token(dollar_end(t)) => Ok(t),
+        _ => Err(err(
+            "InvalidStagingTokenError",
+            format!("invalid plan-stage staging token {}", py_repr_value(token)),
+        )),
+    }
+}
+
 /// `plan_stage_staging_paths(repo_root, work_item_id, token)`: the six paths of one staged
 /// plan-stage generation (`repo_root` joined as a `Path`), keyed by name.
 pub fn plan_stage_staging_paths(
@@ -214,16 +227,7 @@ pub fn plan_stage_staging_paths(
     work_item_id: &str,
     token: &Value,
 ) -> Fallible<BTreeMap<&'static str, String>> {
-    valid_id(work_item_id)?;
-    let token = match token.as_str() {
-        Some(t) if is_staging_token(dollar_end(t)) => t,
-        _ => {
-            return Err(err(
-                "InvalidStagingTokenError",
-                format!("invalid plan-stage staging token {}", py_repr_value(token)),
-            ))
-        }
-    };
+    let token = validate_staging_token(work_item_id, token)?;
     let item_root = posix_join(repo_root, &[".ai-review", work_item_id]);
     let staging_root = posix_join(&item_root, &[&format!("current.staging-{token}")]);
     let at = |base: &str, leaf: &str| posix_join(base, &[leaf]);

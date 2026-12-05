@@ -1,0 +1,30 @@
+{
+  "id": "fp-st-cp-unreadable-leaves-partial-pin",
+  "kind": "function",
+  "description": "cp-unreadable-leaves-partial-pin",
+  "function": {
+    "python": "parity_wrappers.fp_capture_plan_stage_pin",
+    "rust_op": "fingerprint.capture_plan_stage_pin",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    {
+      "plan_path": "docs/plan.md",
+      "plan_revision": 3,
+      "protected_paths": [
+        "docs/mapping.json",
+        "docs/plan.md"
+      ]
+    }
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "docs/plan.md": "0o000"
+  }
+}

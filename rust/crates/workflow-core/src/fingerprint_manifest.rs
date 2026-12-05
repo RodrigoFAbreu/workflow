@@ -517,11 +517,8 @@ mod tests {
     use std::fs;
     use std::path::PathBuf;
 
-    fn scratch(tag: &str) -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("wc-fpman-{tag}-{}", std::process::id()));
-        let _ = fs::remove_dir_all(&dir);
-        fs::create_dir_all(&dir).unwrap();
-        dir
+    fn scratch(tag: &str) -> crate::testdir::TestDir {
+        crate::testdir::TestDir::new(&format!("fpman-{tag}"))
     }
 
     fn put(root: &Path, rel: &str, text: &str) -> PathBuf {

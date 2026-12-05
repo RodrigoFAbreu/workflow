@@ -1,0 +1,20 @@
+{
+  "id": "fp-st-pr-bad-token-uppercase",
+  "kind": "function",
+  "description": "pr-bad-token-uppercase",
+  "function": {
+    "python": "parity_wrappers.fp_promote_plan_stage_staging",
+    "rust_op": "fingerprint._promote_plan_stage_staging",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "0123456789ABCDEF0123456789ABCDEF"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "fp-st-rc-plan-pin-unreadable-file-removes-old-record",
+  "kind": "function",
+  "description": "rc-plan-pin-unreadable-file-removes-old-record",
+  "function": {
+    "python": "parity_wrappers.fp_record_stage_baseline",
+    "rust_op": "fingerprint.record_stage_baseline",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "plan",
+    "MANUAL_EXTERNAL_PLAN_REVIEW",
+    "APPROVE",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    null,
+    2,
+    null,
+    {
+      "protected_paths": [
+        "docs/plan.md"
+      ],
+      "excluded_paths": {},
+      "excluded_prefixes": {}
+    },
+    "APPROVE\n",
+    "2026-01-01T00:00:00Z",
+    7
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    ".ai-review/wi/.pin/only": "0o000"
+  }
+}

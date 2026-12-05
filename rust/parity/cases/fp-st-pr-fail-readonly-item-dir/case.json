@@ -1,0 +1,23 @@
+{
+  "id": "fp-st-pr-fail-readonly-item-dir",
+  "kind": "function",
+  "description": "pr-fail-readonly-item-dir",
+  "function": {
+    "python": "parity_wrappers.fp_promote_plan_stage_staging",
+    "rust_op": "fingerprint._promote_plan_stage_staging",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "0123456789abcdef0123456789abcdef"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    ".ai-review/wi": "0o555"
+  }
+}

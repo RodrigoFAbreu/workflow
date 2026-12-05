@@ -1,0 +1,20 @@
+{
+  "id": "fp-st-rb-role-lowercase",
+  "kind": "function",
+  "description": "rb-role-lowercase",
+  "function": {
+    "python": "parity_wrappers.fp_remove_stage_baseline",
+    "rust_op": "fingerprint.remove_stage_baseline",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "manual_external_plan_review"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

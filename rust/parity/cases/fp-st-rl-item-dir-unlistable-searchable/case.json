@@ -1,0 +1,22 @@
+{
+  "id": "fp-st-rl-item-dir-unlistable-searchable",
+  "kind": "function",
+  "description": "rl-item-dir-unlistable-searchable",
+  "function": {
+    "python": "parity_wrappers.fp_remove_leftover_plan_stage_staging",
+    "rust_op": "fingerprint.remove_leftover_plan_stage_staging",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    ".ai-review/wi": "0o311"
+  }
+}

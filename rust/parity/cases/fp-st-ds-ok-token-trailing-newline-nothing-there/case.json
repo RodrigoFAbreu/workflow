@@ -1,0 +1,20 @@
+{
+  "id": "fp-st-ds-ok-token-trailing-newline-nothing-there",
+  "kind": "function",
+  "description": "ds-ok-token-trailing-newline-nothing-there",
+  "function": {
+    "python": "parity_wrappers.fp_discard_plan_stage_staging",
+    "rust_op": "fingerprint.discard_plan_stage_staging",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "0123456789abcdef0123456789abcdef\n"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,32 @@
+{
+  "id": "fp-st-cp-absent-no-repo-files",
+  "kind": "function",
+  "description": "cp-absent-no-repo-files",
+  "function": {
+    "python": "parity_wrappers.fp_after_mkdir",
+    "rust_op": "fingerprint.after_mkdir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "repo-empty"
+    ],
+    "capture_plan_stage_pin",
+    [
+      ".",
+      "wi",
+      {
+        "plan_path": "docs/plan.md",
+        "plan_revision": 3,
+        "protected_paths": [
+          "docs/plan.md"
+        ]
+      }
+    ]
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

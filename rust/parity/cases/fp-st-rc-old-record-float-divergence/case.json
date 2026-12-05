@@ -1,0 +1,33 @@
+{
+  "id": "fp-st-rc-old-record-float-divergence",
+  "kind": "function",
+  "description": "DIV-FLOAT: Python reads the float and keeps the higher record (False), the Rust reader refuses the document, sees no revision and replaces it",
+  "function": {
+    "python": "parity_wrappers.fp_record_stage_baseline",
+    "rust_op": "fingerprint.record_stage_baseline",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "implementation",
+    "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW",
+    "APPROVE",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    null,
+    2,
+    null,
+    {
+      "a": 1
+    },
+    "t\n",
+    "now",
+    7
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "defect": "DIV-FLOAT"
+}

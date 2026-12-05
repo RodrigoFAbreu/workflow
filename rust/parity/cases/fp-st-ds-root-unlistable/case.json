@@ -1,0 +1,23 @@
+{
+  "id": "fp-st-ds-root-unlistable",
+  "kind": "function",
+  "description": "ds-root-unlistable",
+  "function": {
+    "python": "parity_wrappers.fp_discard_plan_stage_staging",
+    "rust_op": "fingerprint.discard_plan_stage_staging",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "0123456789abcdef0123456789abcdef"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    ".ai-review/wi/current.staging-0123456789abcdef0123456789abcdef": "0o000"
+  }
+}

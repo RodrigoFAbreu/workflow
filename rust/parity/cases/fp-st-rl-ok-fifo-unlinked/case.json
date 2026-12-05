@@ -1,0 +1,25 @@
+{
+  "id": "fp-st-rl-ok-fifo-unlinked",
+  "kind": "function",
+  "description": "rl-ok-fifo-unlinked",
+  "function": {
+    "python": "parity_wrappers.fp_after_mkfifo",
+    "rust_op": "fingerprint.after_mkfifo",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      ".ai-review/wi/current.old-fifo"
+    ],
+    "remove_leftover_plan_stage_staging",
+    [
+      ".",
+      "wi"
+    ]
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}
