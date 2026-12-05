@@ -1,0 +1,71 @@
+{
+  "id": "gp2-commit-trailer-not-utf8",
+  "kind": "function",
+  "description": "gp2-commit-trailer-not-utf8",
+  "function": {
+    "python": "parity_wrappers.gp2_commit_trailer",
+    "rust_op": "gate_policy._commit_trailer",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "HEAD",
+    "Workflow-Gate-Policy-Adoption"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "git": [
+          "rm",
+          "-q",
+          "-r",
+          "--cached",
+          "."
+        ]
+      },
+      {
+        "git": [
+          "write-tree"
+        ]
+      },
+      {
+        "write": "obj.bin",
+        "b64": "dHJlZSA0YjgyNWRjNjQyY2I2ZWI5YTA2MGU1NGJmOGQ2OTI4OGZiZWU0OTA0CmF1dGhvciBBIDxhQGV4YW1wbGUuY29tPiA5NDY2ODQ4MDAgKzAwMDAKY29tbWl0dGVyIEEgPGFAZXhhbXBsZS5jb20+IDk0NjY4NDgwMCArMDAwMAoKcwoKV29ya2Zsb3ctR2F0ZS1Qb2xpY3ktQWRvcHRpb246IP/+Cg=="
+      },
+      {
+        "git": [
+          "hash-object",
+          "-t",
+          "commit",
+          "-w",
+          "--literally",
+          "obj.bin"
+        ]
+      },
+      {
+        "git": [
+          "update-ref",
+          "HEAD",
+          "bc4aabf985184ae7c9abb2ce45703046732aa0fa"
+        ]
+      }
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "a"
+        },
+        "message": "s\n"
+      }
+    ]
+  }
+}

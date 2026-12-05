@@ -1,0 +1,33 @@
+{
+  "id": "gp2-effective-policy-plain-state-int",
+  "kind": "function",
+  "description": "gp2-effective-policy-plain-state-int",
+  "function": {
+    "python": "parity_wrappers.gp2_effective_policy",
+    "rust_op": "gate_policy.effective_policy",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "state": 5
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {}\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

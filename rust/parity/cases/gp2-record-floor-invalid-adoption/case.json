@@ -1,0 +1,36 @@
+{
+  "id": "gp2-record-floor-invalid-adoption",
+  "kind": "function",
+  "description": "gp2-record-floor-invalid-adoption",
+  "function": {
+    "python": "parity_wrappers.gp2_record_gate_policy_floor",
+    "rust_op": "gate_policy.record_gate_policy_floor",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "work_items": {}
+    },
+    "2026-02-02T00:00:00Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"gate_policy_adoption\": {\n    \"adopted_at\": \"2026-01-01T00:00:00Z\",\n    \"confirmation\": \"gate_policy 1bc6d40eca75\",\n    \"history\": [],\n    \"policy\": {\n      \"gates\": {\n        \"acceptance\": {\n          \"require_ci\": true,\n          \"required_flows\": [],\n          \"requires_pr_approved\": false\n        },\n        \"plan_approval\": {\n          \"require\": [\n            \"distinct_reviewer_models\"\n          ]\n        },\n        \"technical_approval\": {\n          \"require\": [\n            \"distinct_reviewer_models\"\n          ]\n        }\n      },\n      \"human_approval\": true,\n      \"pr_review\": {\n        \"enabled\": true,\n        \"reopen_on\": [\n          \"changes_requested\",\n          \"checks_failed\"\n        ]\n      },\n      \"schema_version\": 1\n    },\n    \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\"\n  },\n  \"schema_version\": 1,\n  \"work_items\": {}\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

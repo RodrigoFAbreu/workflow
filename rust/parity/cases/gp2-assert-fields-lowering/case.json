@@ -1,0 +1,32 @@
+{
+  "id": "gp2-assert-fields-lowering",
+  "kind": "function",
+  "description": "gp2-assert-fields-lowering",
+  "function": {
+    "python": "parity_wrappers.gp2_assert_gate_policy_fields_unchanged_or_tightened",
+    "rust_op": "gate_policy.assert_gate_policy_fields_unchanged_or_tightened",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "HEAD"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"gate_policy_adoption\": {\n    \"adopted_at\": \"2026-01-01T00:00:00Z\",\n    \"confirmation\": \"gate_policy ec72a6f43f0d\",\n    \"history\": [],\n    \"lowered\": [\n      \"plan_approval.require\",\n      \"technical_approval.require\"\n    ],\n    \"policy\": {\n      \"gates\": {\n        \"acceptance\": {\n          \"require_ci\": true,\n          \"required_flows\": [],\n          \"requires_pr_approved\": false\n        },\n        \"plan_approval\": {\n          \"require\": []\n        },\n        \"technical_approval\": {\n          \"require\": []\n        }\n      },\n      \"human_approval\": false,\n      \"pr_review\": {\n        \"enabled\": true,\n        \"reopen_on\": [\n          \"changes_requested\",\n          \"checks_failed\"\n        ]\n      },\n      \"schema_version\": 1\n    },\n    \"sha256\": \"ec72a6f43f0d9cfd4db7b6519307484c629900e848ed67bb7433cd23e590c067\"\n  },\n  \"gate_policy_floor\": {\n    \"digest\": \"9868fe3a2c517e06edb6c559b43fb233e43a16f1b1614b5e375e03a25728e0b0\",\n    \"observed\": [],\n    \"policy\": {\n      \"acceptance\": {\n        \"human\": false,\n        \"require_ci\": true,\n        \"required_flows\": [],\n        \"requires_pr_approved\": false\n      },\n      \"plan_approval\": {\n        \"human\": false,\n        \"require\": []\n      },\n      \"pr_review\": {\n        \"enabled\": true,\n        \"reopen_on\": [\n          \"changes_requested\",\n          \"checks_failed\"\n        ]\n      },\n      \"technical_approval\": {\n        \"human\": false,\n        \"require\": []\n      }\n    },\n    \"recorded_at\": \"2026-01-01T00:00:00Z\"\n  },\n  \"schema_version\": 1,\n  \"work_items\": {}\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

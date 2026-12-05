@@ -1,0 +1,37 @@
+{
+  "id": "gp2-verify-check-unreadable",
+  "kind": "function",
+  "description": "gp2-verify-check-unreadable",
+  "function": {
+    "python": "parity_wrappers.gp2_verify_check",
+    "rust_op": "gate_policy.verify_check",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {}\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "untracked": {
+      "docs/ai-workflow/GATE_POLICY.json": "{\n  \"gates\": {\n    \"acceptance\": {\n      \"require_ci\": true,\n      \"required_flows\": [],\n      \"requires_pr_approved\": false\n    },\n    \"plan_approval\": {\n      \"require\": [\n        \"distinct_reviewer_models\"\n      ]\n    },\n    \"technical_approval\": {\n      \"require\": [\n        \"distinct_reviewer_models\"\n      ]\n    }\n  },\n  \"human_approval\": true,\n  \"pr_review\": {\n    \"enabled\": true,\n    \"reopen_on\": [\n      \"changes_requested\",\n      \"checks_failed\"\n    ]\n  },\n  \"schema_version\": 1\n}\n"
+    }
+  },
+  "chmod": {
+    "docs/ai-workflow/GATE_POLICY.json": "0o000"
+  }
+}

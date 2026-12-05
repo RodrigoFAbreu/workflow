@@ -17,7 +17,6 @@ use serde_json::Value;
 
 use crate::errors::{is_workflow_class, WorkflowError};
 use crate::fingerprint_ops::Frame;
-use crate::gate_policy::GatePolicy;
 use crate::git::SystemGit;
 use crate::ids::SequenceIds;
 use crate::pure_state::manual_verdict as mv;
@@ -204,7 +203,11 @@ impl ReviewGatePolicy for CannedPolicy {
         governing_version: &Value,
     ) -> Result<String, WorkflowError> {
         match self.mode {
-            Canned::Absent => GatePolicy.gate_mode(effective, gate_id, governing_version),
+            Canned::Absent => crate::gate_policy_evidence::gate_mode(
+                effective,
+                &Value::String(gate_id.to_owned()),
+                governing_version,
+            ),
             _ => self.mode.text("mode"),
         }
     }
@@ -212,7 +215,7 @@ impl ReviewGatePolicy for CannedPolicy {
     /// The native `reviewer_family` (slice GP-1): no case cans it, and the Python wrapper leaves
     /// the real function in place.
     fn reviewer_family(&self, value: &Value) -> Result<Option<String>, WorkflowError> {
-        GatePolicy.reviewer_family(value)
+        Ok(crate::gate_policy_evidence::reviewer_family(value))
     }
 }
 

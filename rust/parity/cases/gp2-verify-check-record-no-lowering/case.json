@@ -1,0 +1,31 @@
+{
+  "id": "gp2-verify-check-record-no-lowering",
+  "kind": "function",
+  "description": "gp2-verify-check-record-no-lowering",
+  "function": {
+    "python": "parity_wrappers.gp2_verify_check",
+    "rust_op": "gate_policy.verify_check",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"gate_policy_adoption\": {\"sha256\": \"1bc6d40eca75fa90f6c5c85a561b3c6cba0d8b34d4487414b8fefb2de8f88466\", \"adopted_at\": \"2026-01-01T00:00:00Z\", \"confirmation\": \"gate_policy 1bc6d40eca75\", \"policy\": {\"schema_version\": 1, \"human_approval\": true, \"gates\": {\"plan_approval\": {\"require\": [\"distinct_reviewer_models\"]}, \"technical_approval\": {\"require\": [\"distinct_reviewer_models\"]}, \"acceptance\": {\"require_ci\": true, \"requires_pr_approved\": false, \"required_flows\": []}}, \"pr_review\": {\"enabled\": true, \"reopen_on\": [\"changes_requested\", \"checks_failed\"]}}, \"history\": []}}"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

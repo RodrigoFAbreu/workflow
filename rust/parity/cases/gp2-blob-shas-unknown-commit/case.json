@@ -1,0 +1,44 @@
+{
+  "id": "gp2-blob-shas-unknown-commit",
+  "kind": "function",
+  "description": "gp2-blob-shas-unknown-commit",
+  "function": {
+    "python": "parity_wrappers.gp2_blob_shas",
+    "rust_op": "gate_policy._blob_shas",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [
+      "nope"
+    ],
+    "docs/ai-workflow/WORKFLOW_STATE.json"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "s",
+          "dir/x": "x",
+          "ln": "t"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": null
+        },
+        "message": "c1\n"
+      }
+    ]
+  }
+}

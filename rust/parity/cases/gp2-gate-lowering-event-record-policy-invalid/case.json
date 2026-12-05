@@ -1,0 +1,31 @@
+{
+  "id": "gp2-gate-lowering-event-record-policy-invalid",
+  "kind": "function",
+  "description": "gp2-gate-lowering-event-record-policy-invalid",
+  "function": {
+    "python": "parity_wrappers.gp2_gate_lowering_event",
+    "rust_op": "gate_policy.gate_lowering_event",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"gate_policy_adoption\": {\"sha256\": \"ec72a6f43f0d9cfd4db7b6519307484c629900e848ed67bb7433cd23e590c067\", \"adopted_at\": \"2026-01-01T00:00:00Z\", \"confirmation\": \"gate_policy ec72a6f43f0d\", \"policy\": {\"x\": 1}, \"history\": []}}"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "gp2-effective-policy-nohead-file-bom",
+  "kind": "function",
+  "description": "gp2-effective-policy-nohead-file-bom",
+  "function": {
+    "python": "parity_wrappers.gp2_effective_policy",
+    "rust_op": "gate_policy.effective_policy",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [],
+    "untracked": {
+      "docs/ai-workflow/GATE_POLICY.json": {
+        "base64": "77u/e30="
+      }
+    }
+  }
+}

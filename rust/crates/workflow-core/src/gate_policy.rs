@@ -3,8 +3,7 @@
 //! comparison, the adoption confirmation, the shape of the two state records, the
 //! resolved-form helpers the provenance checks share, the adoption's lowering and the two byte
 //! parsers. Nothing here runs git, reads a file or reads the clock; the history, the
-//! provenance and the effective policy are slice GP-2 (`docs/PURE_STATE.md`, "Gate policy
-//! (GP-1)").
+//! provenance and the effective policy are slice GP-2 ([`crate::gate_policy_history`]).
 //!
 //! Every argument an agent or a person can write (a policy file, a state record) is a decoded
 //! JSON value, and a wrong type raises CPython 3.14's own exception (D-011). The gates and the
@@ -19,6 +18,8 @@ use serde_json::{Map, Value};
 
 use crate::errors::WorkflowError;
 use crate::gate_policy_constants as c;
+use crate::gate_policy_history::{self as hist, Gp, GpCache};
+use crate::git::GitRunner;
 use crate::json::compact_sorted_bytes;
 use crate::pure_state::review_audit::ReviewGatePolicy;
 use crate::pure_state::validate_gate::GatePolicyChecks;
@@ -499,7 +500,7 @@ pub fn policy_digest(policy: &Value) -> R<String> {
 // ---------------------------------------------------------------------------------------------
 
 /// `_field_stricter(kind, a, b)` (line 278).
-fn field_stricter(kind: Kind, a: &Value, b: &Value) -> R<Value> {
+pub fn field_stricter(kind: Kind, a: &Value, b: &Value) -> R<Value> {
     match kind {
         Kind::Bool => Ok(Value::Bool(py_truthy(a) || py_truthy(b))),
         Kind::Set => {
@@ -940,13 +941,22 @@ pub fn adoption_merge_notice(cause: &Value) -> R<String> {
 // the native seams
 // ---------------------------------------------------------------------------------------------
 
-/// The native `workflow_gate_policy`: the three record validators `validate_state` calls,
-/// `gate_mode` and `reviewer_family`. `effective_policy` reads the repository's history and file
-/// (slice GP-2) and is still `NotImplementedError`.
-#[derive(Debug, Default, Clone, Copy)]
-pub struct GatePolicy;
+/// The native `workflow_gate_policy` behind the two seams: the three record validators
+/// `validate_state` calls, `gate_mode`, `reviewer_family` and (slice GP-2) `effective_policy`, which
+/// reads the repository through the caller's git runner with a fresh [`GpCache`] per call (the
+/// Python's process-wide caches are content-addressed, so a fresh one answers the same).
+#[derive(Clone, Copy)]
+pub struct GatePolicy<'g> {
+    pub git: &'g dyn GitRunner,
+}
 
-impl GatePolicyChecks for GatePolicy {
+impl<'g> GatePolicy<'g> {
+    pub fn new(git: &'g dyn GitRunner) -> Self {
+        GatePolicy { git }
+    }
+}
+
+impl GatePolicyChecks for GatePolicy<'_> {
     fn gate_evidence_errors(&self, evidence: &Value) -> R<Vec<String>> {
         Ok(crate::gate_policy_evidence::gate_evidence_errors(evidence))
     }
@@ -958,13 +968,12 @@ impl GatePolicyChecks for GatePolicy {
     }
 }
 
-impl ReviewGatePolicy for GatePolicy {
-    // TODO(gate_policy.rs GP-2): port effective_policy (history, provenance, the working file).
-    fn effective_policy(&self, _repo_root: &Path, _state: &Value) -> R<Value> {
-        Err(builtin(
-            "NotImplementedError",
-            "workflow_gate_policy.effective_policy is not ported (slice GP-2)",
-        ))
+impl ReviewGatePolicy for GatePolicy<'_> {
+    /// `effective_policy(repo_root, state)` (line 989), slice GP-2.
+    fn effective_policy(&self, repo_root: &Path, state: &Value) -> R<Value> {
+        let cache = GpCache::new();
+        hist::effective_policy(Gp::new(self.git, &cache), repo_root, state, false)
+            .map_err(hist::into_workflow_error)
     }
 
     fn gate_mode(&self, effective: &Value, gate_id: &str, governing_version: &Value) -> R<String> {
@@ -1067,17 +1076,30 @@ mod tests {
     }
 
     #[test]
-    fn the_native_seam_answers_gate_mode_and_refuses_effective_policy() {
+    fn the_native_seam_answers_gate_mode_and_runs_effective_policy_through_its_runner() {
+        use crate::git::{FakeGit, GitOutput};
         let effective = json!({"policy": {"plan_approval": {"human": false}}});
+        let fake = FakeGit::new();
         assert_eq!(
-            GatePolicy
+            GatePolicy::new(&fake)
                 .gate_mode(&effective, "plan_approval", &json!("2.2"))
                 .unwrap(),
             "automatic"
         );
-        let e = GatePolicy
-            .effective_policy(Path::new("."), &Value::Null)
-            .unwrap_err();
-        assert_eq!(e.class(), "NotImplementedError");
+        // No HEAD: every `head_commit` answers 1, so the default applies.
+        for _ in 0..4 {
+            fake.push(Ok(GitOutput::failed(1, b"")));
+        }
+        let dir = crate::testdir::TestDir::new("gp2-seam");
+        let report = GatePolicy::new(&fake)
+            .effective_policy(&dir, &Value::Null)
+            .unwrap();
+        assert_eq!(report["source"], json!("default"));
+        assert_eq!(report["policy"], default_resolved());
+        let calls = fake.calls();
+        assert_eq!(calls.len(), 4);
+        assert!(calls.iter().all(|c| c.args
+            == ["rev-parse", "--verify", "--quiet", "HEAD^{commit}"]
+            && c.cwd.as_deref() == Some(&*dir)));
     }
 }

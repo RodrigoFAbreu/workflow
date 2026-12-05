@@ -1,0 +1,23 @@
+{
+  "id": "gp2-gate-lowering-event-nohead",
+  "kind": "function",
+  "description": "gp2-gate-lowering-event-nohead",
+  "function": {
+    "python": "parity_wrappers.gp2_gate_lowering_event",
+    "rust_op": "gate_policy.gate_lowering_event",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": []
+  }
+}

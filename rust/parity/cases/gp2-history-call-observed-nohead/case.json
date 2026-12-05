@@ -1,0 +1,27 @@
+{
+  "id": "gp2-history-call-observed-nohead",
+  "kind": "function",
+  "description": "gp2-history-call-observed-nohead",
+  "function": {
+    "python": "parity_wrappers.gp2_history_call",
+    "rust_op": "gate_policy._History",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "observed_file_versions",
+    [
+      true
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": []
+  }
+}

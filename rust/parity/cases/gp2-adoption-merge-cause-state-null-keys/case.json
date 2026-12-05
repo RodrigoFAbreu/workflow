@@ -1,0 +1,38 @@
+{
+  "id": "gp2-adoption-merge-cause-state-null-keys",
+  "kind": "function",
+  "description": "gp2-adoption-merge-cause-state-null-keys",
+  "function": {
+    "python": "parity_wrappers.gp2_adoption_merge_cause",
+    "rust_op": "gate_policy.adoption_merge_cause",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"gate_policy_adoption\": null, \"gate_policy_floor\": null}"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "x": "x"
+        },
+        "message": "c1\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "gp2-verify-check-not-a-repo",
+  "kind": "function",
+  "description": "gp2-verify-check-not-a-repo",
+  "function": {
+    "python": "parity_wrappers.gp2_verify_check",
+    "rust_op": "gate_policy.verify_check",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

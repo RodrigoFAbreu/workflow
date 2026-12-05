@@ -1,0 +1,24 @@
+{
+  "id": "gp2-assert-fields-nohead",
+  "kind": "function",
+  "description": "gp2-assert-fields-nohead",
+  "function": {
+    "python": "parity_wrappers.gp2_assert_gate_policy_fields_unchanged_or_tightened",
+    "rust_op": "gate_policy.assert_gate_policy_fields_unchanged_or_tightened",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "HEAD"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": []
+  }
+}

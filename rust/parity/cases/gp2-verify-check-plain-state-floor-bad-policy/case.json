@@ -1,0 +1,42 @@
+{
+  "id": "gp2-verify-check-plain-state-floor-bad-policy",
+  "kind": "function",
+  "description": "gp2-verify-check-plain-state-floor-bad-policy",
+  "function": {
+    "python": "parity_wrappers.gp2_verify_check",
+    "rust_op": "gate_policy.verify_check",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "state": {
+      "gate_policy_floor": {
+        "policy": {
+          "x": 1
+        },
+        "digest": "87f21ab7735e02f13fe573120f0775a3b216a671b4425d20af3139dce1080b59",
+        "recorded_at": "2026-01-01T00:00:00Z",
+        "observed": []
+      }
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {}\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

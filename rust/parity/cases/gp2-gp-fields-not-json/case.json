@@ -1,0 +1,34 @@
+{
+  "id": "gp2-gp-fields-not-json",
+  "kind": "function",
+  "description": "gp2-gp-fields-not-json",
+  "function": {
+    "python": "parity_wrappers.gp2_gp_fields",
+    "rust_op": "gate_policy._gp_fields",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "e03726501f9509eab8cf0b6ee3f68d31f84a1490"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "f": {
+            "base64": "e2dhdGVfcG9saWN5Xw=="
+          }
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

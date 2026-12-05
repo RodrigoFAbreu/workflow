@@ -1,0 +1,40 @@
+{
+  "id": "gp2-gate-lowering-event-unrelated",
+  "kind": "function",
+  "description": "gp2-gate-lowering-event-unrelated",
+  "function": {
+    "python": "parity_wrappers.gp2_gate_lowering_event",
+    "rust_op": "gate_policy.gate_lowering_event",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "o1",
+        "files": {
+          "o": "o"
+        },
+        "message": "o1\n",
+        "branch": "other"
+      },
+      {
+        "id": "mg",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {}\n}\n"
+        },
+        "message": "mg\n",
+        "branch": "main"
+      }
+    ]
+  }
+}

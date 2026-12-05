@@ -1,0 +1,58 @@
+{
+  "id": "gp2-assert-fields-merge-in-commit-mg",
+  "kind": "function",
+  "description": "gp2-assert-fields-merge-in-commit-mg",
+  "function": {
+    "python": "parity_wrappers.gp2_assert_gate_policy_fields_unchanged_or_tightened",
+    "rust_op": "gate_policy.assert_gate_policy_fields_unchanged_or_tightened",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:mg}}"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "base",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {}\n}\n"
+        },
+        "message": "base\n"
+      },
+      {
+        "id": "s1",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"gate_policy_adoption\": {\n    \"adopted_at\": \"2026-01-01T00:00:00Z\",\n    \"confirmation\": \"gate_policy 1bc6d40eca75\",\n    \"history\": [],\n    \"policy\": {\n      \"gates\": {\n        \"acceptance\": {\n          \"require_ci\": true,\n          \"required_flows\": [],\n          \"requires_pr_approved\": false\n        },\n        \"plan_approval\": {\n          \"require\": [\n            \"distinct_reviewer_models\"\n          ]\n        },\n        \"technical_approval\": {\n          \"require\": [\n            \"distinct_reviewer_models\"\n          ]\n        }\n      },\n      \"human_approval\": true,\n      \"pr_review\": {\n        \"enabled\": true,\n        \"reopen_on\": [\n          \"changes_requested\",\n          \"checks_failed\"\n        ]\n      },\n      \"schema_version\": 1\n    },\n    \"sha256\": \"1bc6d40eca75fa90f6c5c85a561b3c6cba0d8b34d4487414b8fefb2de8f88466\"\n  },\n  \"gate_policy_floor\": {\n    \"digest\": \"87f21ab7735e02f13fe573120f0775a3b216a671b4425d20af3139dce1080b59\",\n    \"observed\": [],\n    \"policy\": {\n      \"acceptance\": {\n        \"human\": true,\n        \"require_ci\": true,\n        \"required_flows\": [],\n        \"requires_pr_approved\": false\n      },\n      \"plan_approval\": {\n        \"human\": true,\n        \"require\": [\n          \"distinct_reviewer_models\"\n        ]\n      },\n      \"pr_review\": {\n        \"enabled\": true,\n        \"reopen_on\": [\n          \"changes_requested\",\n          \"checks_failed\"\n        ]\n      },\n      \"technical_approval\": {\n        \"human\": true,\n        \"require\": [\n          \"distinct_reviewer_models\"\n        ]\n      }\n    },\n    \"recorded_at\": \"2026-01-01T00:00:00Z\"\n  },\n  \"schema_version\": 1,\n  \"work_items\": {}\n}\n"
+        },
+        "message": "s1\n",
+        "branch": "side"
+      },
+      {
+        "id": "m1",
+        "files": {
+          "m.txt": "m"
+        },
+        "message": "m1\n",
+        "branch": "main"
+      },
+      {
+        "id": "mg",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"gate_policy_adoption\": {\n    \"adopted_at\": \"2026-01-01T00:00:00Z\",\n    \"confirmation\": \"gate_policy 1bc6d40eca75\",\n    \"history\": [],\n    \"policy\": {\n      \"gates\": {\n        \"acceptance\": {\n          \"require_ci\": true,\n          \"required_flows\": [],\n          \"requires_pr_approved\": false\n        },\n        \"plan_approval\": {\n          \"require\": [\n            \"distinct_reviewer_models\"\n          ]\n        },\n        \"technical_approval\": {\n          \"require\": [\n            \"distinct_reviewer_models\"\n          ]\n        }\n      },\n      \"human_approval\": true,\n      \"pr_review\": {\n        \"enabled\": true,\n        \"reopen_on\": [\n          \"changes_requested\",\n          \"checks_failed\"\n        ]\n      },\n      \"schema_version\": 1\n    },\n    \"sha256\": \"1bc6d40eca75fa90f6c5c85a561b3c6cba0d8b34d4487414b8fefb2de8f88466\"\n  },\n  \"gate_policy_floor\": {\n    \"digest\": \"87f21ab7735e02f13fe573120f0775a3b216a671b4425d20af3139dce1080b59\",\n    \"observed\": [],\n    \"policy\": {\n      \"acceptance\": {\n        \"human\": true,\n        \"require_ci\": true,\n        \"required_flows\": [],\n        \"requires_pr_approved\": false\n      },\n      \"plan_approval\": {\n        \"human\": true,\n        \"require\": [\n          \"distinct_reviewer_models\"\n        ]\n      },\n      \"pr_review\": {\n        \"enabled\": true,\n        \"reopen_on\": [\n          \"changes_requested\",\n          \"checks_failed\"\n        ]\n      },\n      \"technical_approval\": {\n        \"human\": true,\n        \"require\": [\n          \"distinct_reviewer_models\"\n        ]\n      }\n    },\n    \"recorded_at\": \"2026-01-01T00:00:00Z\"\n  },\n  \"schema_version\": 1,\n  \"work_items\": {}\n}\n"
+        },
+        "message": "mg\n",
+        "parents": [
+          "s1"
+        ]
+      }
+    ]
+  }
+}
