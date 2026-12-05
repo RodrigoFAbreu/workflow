@@ -1,0 +1,45 @@
+{
+  "id": "git5c-execute-verifier-isolated-entry-module-raises-at-import",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_execute_verifier_isolated",
+    "rust_op": "git.execute_verifier_isolated",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c1}}",
+    [
+      {
+        "path": "scripts/workflow_state.py",
+        "blob": "299abe157b441e5d0bd0eb33d0d9ed39936c7487"
+      }
+    ],
+    "verify_demo"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "scripts/workflow_state.py": "raise ValueError('at import')\n"
+        },
+        "message": "s\n"
+      }
+    ]
+  }
+}

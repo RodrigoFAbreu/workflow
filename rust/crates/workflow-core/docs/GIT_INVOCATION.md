@@ -235,3 +235,86 @@ Python wrappers are `g5b_*`, and the cases are `rust/parity/cases/git5b-*`.
   hand-edited work item (a list holding a str and an int); the `TypeError` operand order follows the
   string-hash seed in Python, document order in Rust. Unit test
   `technical_commit_field_diff_with_mixed_key_types_is_ordered_by_document_position`; no case.
+
+## Step 5c: the history discovery, the verifier checkout and the claim, lock and identity functions
+
+`src/git_transitions_5c.rs` (discovery, validators, pinned checkout, isolated verifier, review-entry
+commit) and `src/git_transitions_5c_claims.rs` (claims, the three locks, the identity document, the
+identity-reference gap, `load_config`, the plan-approval rollback) port 39 of the slice's 40
+functions; the shim ops are `git.<function>` without the leading underscore
+(`src/git_transitions_5c_ops.rs`, reached through the end of the 5b dispatch), the Python wrappers
+are `g5c_*`, and the cases are `rust/parity/cases/git5c-*`. Each doc comment names its Python line.
+
+- **Held back:** `_static_import_closure` (workflow_state.py:13194) calls `ast.parse` and
+  `ast.walk` over the verifier sources, a Python source parser with CPython's `SyntaxError` text
+  that no slice ports. Its callee `_follow_import_name` is ported (`follow_import_name`).
+- **Nothing was ported twice.** The 3c helpers (`parse_state_writer_declarations`,
+  `build_verifier_driver`, `validate_claim`, `plain_command_state`, `item_view`, `default_config`,
+  `bundle_generation_*`, the literals, `require_state_revision_step`, ...), the 3d primitives
+  (`read_claim_bytes`, `publish_worktree_identity`, `read_identity_gap_authorization`,
+  `PrimitiveHeld`, the plan-approval guard and journal readers) and the 5a/5b functions
+  (`ls_tree_at_commit`, `materialize_census`, `run_verifier_driver`, `scan_identity_reference`,
+  `claim_path`, ...) are called, not copied. Two visibility changes only: `scoped_state_from` and
+  `make_driver_dir` are `pub(crate)`.
+- **Locks are closures.** `guard_mutation_lock` (primitive 6), `lifecycle_lock` (9) and
+  `identity_gap_lock` (4) take the body as a closure and release the primitive and the descriptor
+  on every exit, as the `with` statement does; the identity-document lock (3) is the same
+  helper. The lifecycle lock refuses (`LifecycleLockOrderError`) before any git call while any
+  primitive is held.
+- **Scratch directories and temp files** come from the `TempRoot` seam. The wrappers of the
+  functions that make them (`_materialize_pinned_worktree_at_commit`,
+  `_execute_verifier_isolated`, `replay_completion_obligation`) give Python a private root whose
+  names are the counter `00000001`, ... (they patch `tempfile._get_candidate_names` as the 5b
+  wrapper of `_publish_guard` does) and the Rust ops use `FixedRootTemp` on a root of their own;
+  both show the root as `<TMP>` in an error text and answer what is left in it.
+- **Hand-written JSON (D-011).** What a file or a state can feed stays a `serde_json::Value`: the
+  work item of `verify_checkpoint_completions`, the work item id of the four `discover_*` searches
+  and of `verify_checkpoint_completions` (a `null` id matches the commits that lack the
+  `Workflow-Work-Item` trailer, as Python's `None != None` does), the review content id of the two
+  single-commit lookups (`dict.get` of an unhashable value is a `TypeError`), the census, the
+  recorded verdict, the obligation id, the evidence mapping, the witness and the probe. The
+  committed states are read through `read_json_at_commit_or_empty` and the `py_get`/`py_subscript`/
+  `py_iter` helpers, so a list, `null` or string where a dict belongs raises Python's exact text,
+  and succeeds where Python does (`.get` on a missing key). `value in <frozenset>` of the
+  generation-record and review-entry phases is `in_str_set`: an unhashable phase is the
+  `TypeError` of CPython.
+- **Typed parameters traced to their Python producers.**
+  - `work_item_id` of `resolve_claim`, `observe_claim` and the three locks: a CLI argument or a
+    state key; `claim_path` and the lock path builders call `.encode()`, so the shim raises the
+    `AttributeError` for another type (cases `*-int-attribute-error`).
+  - `work_item_id` of the three commit validators, `_assert_generation_record_terminal_chain_continuity`,
+    `commit_pending_applying_review_feedback_entry` and `rollback_plan_approval_transaction` (the
+    journal's validated `work_item_id`): a state key or a validated journal string, `&str`; the
+    shim refuses another type as a bad request (no production caller, `str` JSON keys).
+  - `owner_token` of the rollback: a command-line value compared with the journal's validated
+    string.
+  - `now` of the identity writers and of `authorize_identity_reference_gap`: `_utc_now_stamp()`,
+    always a `str`.
+  - `evidence` of `authorize_identity_reference_gap` and `_establish_or_repair_identity`: the
+    `.evidence` of the library's own `IdentityReferenceUndecidableError` and the output of
+    `local_identity_observation`; a `Value`, so a wrong-typed one raises Python's error (cases
+    `evidence-is-a-list-attribute-error`, `local-identity-is-a-string-attribute-error`), except its
+    `state_rel_path`, which the scan always sets to a `str` and a non-`str` is outside the domain.
+  - `user_authorization`: a command-line `str` or `None`; any value compares unequal and refuses.
+  - `gap_oid` of `mark_identity_reference_gap_consumed`: a digest the caller read from a record;
+    a `Value` whose `.encode()` fails inside the identity-gap lock, as in Python.
+  - `probe` worktree rows of `_scan_views` and `_reservation_liveness`: built by
+    `_probe_worktrees` (`path` is a `str`); a non-`str` path is outside the domain and the port
+    refuses it with a named `TypeError`. The rest of the probe and the witness stay `Value`s.
+  - `attribution` of the review-entry commit: command-line strings, `&[String]`.
+  - `repo_root` of `verify_wfo_state_serialization` is `str | Path`; the wrapper passes the `str`.
+- **Case setup.** The 5b `setup` steps gained `chmod` (`{"chmod": path, "mode": "0o755"}`), used
+  to flip the executable bit in a pinned-checkout case. The identity document, claim and
+  authorization files are written by `setup` steps under `.git` (which the snapshot leaves out)
+  and the writing ops answer what is left there. Cases whose output carries the case's own path
+  declare `tmp-paths`, including the identity document file it wrote.
+- **Python behaviours added to the shared helpers:** none; the ports use `pyfmt`, `pure_state`
+  and `pyjson` as they are.
+- **`DIV-HASH-SEED-ORDER`.** `validate_legacy_retirement_commit` and
+  `validate_resume_implementation_commit` sort the field diff of a hand-edited work item (a list
+  holding a str and an int) before they read the item as a dict; the `TypeError` operand order
+  follows the string-hash seed in Python, document order in Rust. Unit test
+  `legacy_and_resume_field_diffs_with_mixed_key_types_are_ordered_by_document_position`; no case.
+  `validate_bundle_generation_record_commit` reads the item with `.get` first, so the same input is
+  a plain `AttributeError` there (unit test
+  `bundle_record_validation_reads_the_item_as_a_dict_before_it_sorts_a_field_diff`).

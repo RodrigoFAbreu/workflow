@@ -1,0 +1,72 @@
+{
+  "id": "git5c-discover-trailer-both-off-first-parent-none-remains",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_discover_trailer_commits",
+    "rust_op": "git.discover_trailer_commits",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "Workflow-Checkpoint",
+    "WI1",
+    "{{sha:c0}}",
+    "HEAD",
+    "AmbiguousApprovalTrailerError"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "s1",
+        "files": {
+          "s1": "1"
+        },
+        "message": "s1\n\nWorkflow-Work-Item: WI1\nWorkflow-Checkpoint: CP1\n",
+        "branch": "side1"
+      },
+      {
+        "id": "s2",
+        "files": {
+          "s2": "1"
+        },
+        "message": "s2\n\nWorkflow-Work-Item: WI1\nWorkflow-Checkpoint: CP1\n",
+        "branch": "side2"
+      },
+      {
+        "id": "mn",
+        "files": {
+          "m": "1"
+        },
+        "message": "main\n",
+        "branch": "main"
+      },
+      {
+        "id": "mg",
+        "files": {
+          "g": "1"
+        },
+        "message": "octopus\n",
+        "branch": "main",
+        "parents": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "checkout": "main"
+  }
+}

@@ -984,7 +984,7 @@ struct DriverRun {
 
 /// `tempfile.mkdtemp(prefix=...)` through the seam; the error names the directory
 /// CPython tried (random, so only the shape is reproduced).
-fn make_driver_dir(temp: &dyn TempRoot, prefix: &str) -> R<PathBuf> {
+pub(crate) fn make_driver_dir(temp: &dyn TempRoot, prefix: &str) -> R<PathBuf> {
     temp.make_dir(prefix).map_err(|e| {
         let root = temp.root().unwrap_or_else(|_| PathBuf::from("."));
         let tried = root.join(format!("{prefix}XXXXXXXX"));
@@ -1368,7 +1368,18 @@ pub(crate) fn work_item_field_diff_set(
     let after_items = get_or_empty(&after, "work_items")?;
     let before_item = get_or_empty(&before_items, work_item_id)?;
     let after_item = get_or_empty(&after_items, work_item_id)?;
-    differing_keys(&before_item, &after_item, true, None)
+    let out = differing_keys(&before_item, &after_item, true, None)?;
+    Ok(reinsert_filtered(out))
+}
+
+/// Python filters into a NEW set (`{k for k in keys if ...}`); its slot order, not the
+/// union's, is what `sorted(...)` walks when the keys hold no str (a str keeps document
+/// order, DIV-HASH-SEED-ORDER).
+fn reinsert_filtered(out: Vec<Value>) -> Vec<Value> {
+    if out.iter().any(|k| matches!(k, Value::String(_))) {
+        return out;
+    }
+    OrderedSet::new(SetSource::Iterable(&out)).order()
 }
 
 /// `.items()` of a state that must be a dict, minus `work_items`.
@@ -1589,4 +1600,43 @@ pub fn system_python_program() -> PathBuf {
         }
     }
     PathBuf::from("python3")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn filtered_keys_take_the_new_sets_slot_order() {
+        // 2**70 collides with None, False, True in the union's slots; the comprehension's
+        // fresh set reorders them (workflow_state.py:15536).
+        let big: Value = serde_json::from_str("1180591620717411303424").unwrap();
+        let out = vec![
+            big.clone(),
+            json!(null),
+            json!(false),
+            json!(true),
+            json!(5),
+            json!(-1),
+        ];
+        let got = reinsert_filtered(out);
+        assert_eq!(
+            got,
+            vec![
+                big,
+                json!(false),
+                json!(null),
+                json!(true),
+                json!(5),
+                json!(-1)
+            ]
+        );
+    }
+
+    #[test]
+    fn a_str_key_keeps_document_order() {
+        let out = vec![json!("b"), json!(null), json!(false)];
+        assert_eq!(reinsert_filtered(out.clone()), out);
+    }
 }

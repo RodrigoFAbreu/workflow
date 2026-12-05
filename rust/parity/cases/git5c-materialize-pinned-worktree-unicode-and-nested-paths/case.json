@@ -1,0 +1,33 @@
+{
+  "id": "git5c-materialize-pinned-worktree-unicode-and-nested-paths",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_materialize_pinned_worktree_at_commit",
+    "rust_op": "git.materialize_pinned_worktree_at_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c0}}"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "\u00e9/\u00fc \u00f1.txt": "x",
+          "a b/c": "y",
+          "q'\".md": "z"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

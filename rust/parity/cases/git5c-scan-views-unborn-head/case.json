@@ -1,0 +1,33 @@
+{
+  "id": "git5c-scan-views-unborn-head",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_scan_views",
+    "rust_op": "git.scan_views",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "worktrees": [
+        {
+          "path": ".",
+          "realpath": "x"
+        }
+      ]
+    },
+    "w1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [],
+    "untracked": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"state_revision\": 1\n    }\n  }\n}\n"
+    }
+  }
+}

@@ -22,26 +22,26 @@ use crate::parity_ops::{bad, frame, null, Args, BadRequest, Frame};
 use crate::state_io::{held_primitives, note_primitive_acquired};
 use crate::wferr::Error;
 
-const KW: usize = usize::MAX;
+pub(crate) const KW: usize = usize::MAX;
 
 fn strings_value<I: IntoIterator<Item = String>>(items: I) -> Value {
     Value::Array(items.into_iter().map(Value::String).collect())
 }
 
-fn path_frame(p: std::path::PathBuf) -> Frame {
+pub(crate) fn path_frame(p: std::path::PathBuf) -> Frame {
     Frame::Str(crate::pyfmt::os::path_text(&p))
 }
 
-fn bool_frame(b: bool) -> Frame {
+pub(crate) fn bool_frame(b: bool) -> Frame {
     Frame::Json(Value::Bool(b))
 }
 
-fn value_frame(v: Value) -> Frame {
+pub(crate) fn value_frame(v: Value) -> Frame {
     Frame::Json(v)
 }
 
 /// `frame`, except that a refusal carrying `.evidence` answers `{"raised", "evidence"}`.
-fn evidence_frame<T>(r: Result<T, Error>, ok: impl FnOnce(T) -> Frame) -> Frame {
+pub(crate) fn evidence_frame<T>(r: Result<T, Error>, ok: impl FnOnce(T) -> Frame) -> Frame {
     if let Err(Error::Workflow(w)) = &r {
         if let Some(Attr::Json(evidence)) = w.attr("evidence") {
             let mut m = Map::new();
@@ -53,7 +53,7 @@ fn evidence_frame<T>(r: Result<T, Error>, ok: impl FnOnce(T) -> Frame) -> Frame 
     frame(r, ok)
 }
 
-fn exception_frame(e: Error) -> Frame {
+pub(crate) fn exception_frame(e: Error) -> Frame {
     frame::<()>(Err(e), null)
 }
 
@@ -92,7 +92,7 @@ fn top_dir() -> Result<String, BadRequest> {
     Ok(real.to_string_lossy().into_owned())
 }
 
-fn claims_dir_of(repo_root: &str) -> String {
+pub(crate) fn claims_dir_of(repo_root: &str) -> String {
     Path::new(repo_root)
         .join(".git")
         .join(CLAIMS_RELDIR)
@@ -101,7 +101,11 @@ fn claims_dir_of(repo_root: &str) -> String {
 }
 
 /// `{claims}`, `{top}`, `{common}`, `{token:ID}` and `{lifecycle:ID}` of the wrappers.
-fn expand(git: &dyn GitRunner, text: &str, repo_root: &str) -> Result<String, BadRequest> {
+pub(crate) fn expand(
+    git: &dyn GitRunner,
+    text: &str,
+    repo_root: &str,
+) -> Result<String, BadRequest> {
     let top = top_dir()?;
     let mut text = text
         .replace("{claims}", &claims_dir_of(repo_root))
@@ -128,7 +132,11 @@ fn expand(git: &dyn GitRunner, text: &str, repo_root: &str) -> Result<String, Ba
     Ok(text)
 }
 
-fn subst(git: &dyn GitRunner, value: &Value, repo_root: &str) -> Result<Value, BadRequest> {
+pub(crate) fn subst(
+    git: &dyn GitRunner,
+    value: &Value,
+    repo_root: &str,
+) -> Result<Value, BadRequest> {
     Ok(match value {
         Value::String(s) => Value::String(expand(git, s, repo_root)?),
         Value::Array(items) => Value::Array(
@@ -174,11 +182,15 @@ fn make_parent(path: &Path) -> Result<(), BadRequest> {
     }
 }
 
-fn run_setup(git: &dyn GitRunner, a: &Args<'_>, repo_root: &str) -> Result<(), BadRequest> {
+pub(crate) fn run_setup(
+    git: &dyn GitRunner,
+    a: &Args<'_>,
+    repo_root: &str,
+) -> Result<(), BadRequest> {
     run_steps(git, a, repo_root, "setup")
 }
 
-fn run_steps(
+pub(crate) fn run_steps(
     git: &dyn GitRunner,
     a: &Args<'_>,
     repo_root: &str,
@@ -224,6 +236,16 @@ fn run_steps(
             let path = text(path)?;
             std::fs::remove_file(&path)
                 .map_err(|e| BadRequest(format!("setup: remove {path}: {e}")))?;
+        } else if let Some(path) = step.get("chmod") {
+            use std::os::unix::fs::PermissionsExt;
+            let path = text(path)?;
+            let mode = step
+                .get("mode")
+                .and_then(Value::as_str)
+                .and_then(|m| u32::from_str_radix(m.trim_start_matches("0o"), 8).ok())
+                .ok_or_else(|| BadRequest(format!("{}: chmod needs an octal mode", a.op)))?;
+            std::fs::set_permissions(&path, std::fs::Permissions::from_mode(mode))
+                .map_err(|e| BadRequest(format!("setup: chmod {path}: {e}")))?;
         } else if let Some(Value::Array(argv)) = step.get("git") {
             let argv: Vec<&str> = argv.iter().filter_map(Value::as_str).collect();
             let done = std::process::Command::new("git")
@@ -246,7 +268,7 @@ fn run_steps(
     Ok(())
 }
 
-fn claims_listing(repo_root: &str) -> Value {
+pub(crate) fn claims_listing(repo_root: &str) -> Value {
     let dir = claims_dir_of(repo_root);
     let mut out = Map::new();
     if let Ok(read) = std::fs::read_dir(&dir) {
@@ -275,7 +297,7 @@ fn claims_listing(repo_root: &str) -> Value {
     Value::Object(out)
 }
 
-fn probe_frame(repo_root: &str, result: Result<(), Error>) -> Frame {
+pub(crate) fn probe_frame(repo_root: &str, result: Result<(), Error>) -> Frame {
     frame(result, |()| {
         let mut m = Map::new();
         m.insert("result".into(), Value::Null);
@@ -702,7 +724,7 @@ pub fn dispatch(
             run_steps(&git, &a, root_str(0)?, "teardown")?;
             frame(done, bool_frame)
         }
-        _ => return crate::state_io_ops::dispatch(op, args, kwargs),
+        _ => return crate::git_transitions_5c_ops::dispatch(op, args, kwargs),
     };
     Ok(Some(f))
 }

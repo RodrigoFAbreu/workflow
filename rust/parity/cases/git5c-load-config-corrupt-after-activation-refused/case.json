@@ -1,0 +1,40 @@
+{
+  "id": "git5c-load-config-corrupt-after-activation-refused",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_load_config",
+    "rust_op": "git.load_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "act",
+        "files": {
+          "act": "1"
+        },
+        "message": "activate\n\nWorkflow-Activation: 2.2\n"
+      }
+    ],
+    "untracked": {
+      "docs/ai-workflow/WORKFLOW_CONFIG.json": "{oops"
+    }
+  }
+}

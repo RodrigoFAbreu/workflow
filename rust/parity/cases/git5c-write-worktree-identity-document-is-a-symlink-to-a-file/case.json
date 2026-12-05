@@ -1,0 +1,53 @@
+{
+  "id": "git5c-write-worktree-identity-document-is-a-symlink-to-a-file",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_write_worktree_identity",
+    "rust_op": "git.write_worktree_identity",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "2026-03-04T05:06:07Z"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": ".ai-review/runtime/real.json",
+        "text": "{\"repo_root\": \"/r\", \"git_common_dir\": \"/r/.git\", \"worktree_root\": \"/r\", \"generated_at\": \"t0\", \"expected_dirty_paths_by_work_item\": {\"w9\": [{\"path\": \"p\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\"}]}}"
+      },
+      {
+        "symlink": ".ai-review/runtime/WORKTREE_IDENTITY.json",
+        "to": "real.json"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    },
+    {
+      "name": "tmp-paths",
+      "where": "file:.ai-review/runtime/WORKTREE_IDENTITY.json:re:.*"
+    }
+  ],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

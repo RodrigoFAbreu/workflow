@@ -1,0 +1,56 @@
+{
+  "id": "git5c-establish-or-repair-identity-repair-keeps-only-the-repaired-item",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_establish_or_repair_identity",
+    "rust_op": "git.establish_or_repair_identity",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w\u00e9",
+    "2026-03-04T05:06:07Z",
+    {
+      "local_identity": {
+        "state": "undecidable",
+        "identity_observation_id": "935aaf3a54c0648c74df48a8025f20086019843f5b9fbffe5540b9cba0edcc97"
+      }
+    },
+    "takeover"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": ".ai-review/runtime/WORKTREE_IDENTITY.json",
+        "text": "{oops"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    },
+    {
+      "name": "tmp-paths",
+      "where": "file:.ai-review/runtime/WORKTREE_IDENTITY.json:re:.*"
+    }
+  ],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

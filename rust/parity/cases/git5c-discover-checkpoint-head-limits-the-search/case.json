@@ -1,0 +1,47 @@
+{
+  "id": "git5c-discover-checkpoint-head-limits-the-search",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_discover_checkpoint_commits",
+    "rust_op": "git.discover_checkpoint_commits",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "WI1",
+    "{{sha:c0}}",
+    "{{sha:a}}"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "a",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"WI1\": {\n      \"checkpoints\": {\n        \"CP1\": {\n          \"status\": \"COMPLETE\"\n        }\n      }\n    }\n  }\n}\n"
+        },
+        "message": "a\n\nWorkflow-Work-Item: WI1\nWorkflow-Checkpoint: CP1\n"
+      },
+      {
+        "id": "b",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"WI1\": {\n      \"checkpoints\": {\n        \"CP2\": {\n          \"status\": \"COMPLETE\"\n        }\n      }\n    }\n  }\n}\n"
+        },
+        "message": "b\n\nWorkflow-Work-Item: WI1\nWorkflow-Checkpoint: CP2\n"
+      }
+    ]
+  }
+}

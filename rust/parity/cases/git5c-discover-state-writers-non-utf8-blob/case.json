@@ -1,0 +1,42 @@
+{
+  "id": "git5c-discover-state-writers-non-utf8-blob",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_discover_state_writers",
+    "rust_op": "git.discover_state_writers",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c1}}"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "scripts/workflow_state.py": "# state_writer: \"publisher\"\ndef state_lock(x):\n    pass\ndef state_transaction(x):\n    pass\n",
+          ".claude/commands/w1.md": "state_writer: true\nthe procedure names state_transaction\n",
+          ".claude/commands/bin.md": {
+            "base64": "/w=="
+          }
+        },
+        "message": "surface\n"
+      }
+    ]
+  }
+}

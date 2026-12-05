@@ -1,0 +1,43 @@
+{
+  "id": "git5c-materialize-pinned-worktree-source-directory-missing",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_materialize_pinned_worktree_at_commit",
+    "rust_op": "git.materialize_pinned_worktree_at_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "nowhere",
+    "{{sha:c1}}"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a.txt": "alpha\n",
+          "d/b.txt": "beta\n",
+          "d/e/c.txt": "gamma\n"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "a.txt": "alpha2\n",
+          "n.txt": "new\n",
+          "d/b.txt": null
+        },
+        "message": "c1\n",
+        "tag": "v1"
+      }
+    ]
+  }
+}

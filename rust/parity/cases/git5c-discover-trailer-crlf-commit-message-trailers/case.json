@@ -1,0 +1,52 @@
+{
+  "id": "git5c-discover-trailer-crlf-commit-message-trailers",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_discover_trailer_commits",
+    "rust_op": "git.discover_trailer_commits",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "Workflow-Checkpoint",
+    "WI1",
+    "{{sha:c0}}",
+    "HEAD",
+    "AmbiguousApprovalTrailerError"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "msg.txt",
+        "b64": "Y3JsZiBzdWJqZWN0DQoNCldvcmtmbG93LUNoZWNrcG9pbnQ6IENQMQ0KV29ya2Zsb3ctV29yay1JdGVtOiBXSTENCg=="
+      },
+      {
+        "git": [
+          "commit",
+          "--allow-empty",
+          "-q",
+          "-F",
+          "msg.txt"
+        ]
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

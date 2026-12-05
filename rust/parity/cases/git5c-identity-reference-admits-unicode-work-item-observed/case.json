@@ -1,0 +1,39 @@
+{
+  "id": "git5c-identity-reference-admits-unicode-work-item-observed",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5c_identity_reference_admits",
+    "rust_op": "git.identity_reference_admits",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w\u00e9",
+    null
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "s",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w\\u00e9\": {}\n  }\n}\n"
+        },
+        "message": "s\n"
+      }
+    ]
+  }
+}
