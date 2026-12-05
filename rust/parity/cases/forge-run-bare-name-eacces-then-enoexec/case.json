@@ -1,0 +1,47 @@
+{
+  "id": "forge-run-bare-name-eacces-then-enoexec",
+  "kind": "function",
+  "description": "run-bare-name-eacces-then-enoexec",
+  "function": {
+    "python": "parity_wrappers.forge_default_run",
+    "rust_op": "forge.default_run",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "gh"
+    ],
+    30
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{HOME}/x/gh",
+        "text": "#!/bin/sh\n"
+      },
+      {
+        "chmod": "{HOME}/x/gh",
+        "mode": 420
+      },
+      {
+        "write": "{HOME}/y/gh",
+        "text": "garbage\n"
+      },
+      {
+        "chmod": "{HOME}/y/gh",
+        "mode": 493
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/x",
+        "{HOME}/y"
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

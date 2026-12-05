@@ -16,7 +16,7 @@
 
 use std::ffi::OsString;
 use std::io::Read;
-use std::os::unix::ffi::{OsStrExt, OsStringExt};
+use std::os::unix::ffi::OsStrExt;
 use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
@@ -25,8 +25,8 @@ use std::time::{Duration, Instant};
 use serde_json::{json, Map, Value};
 
 use crate::errors::WorkflowError;
-use crate::forge_time::{fromisoformat, Parsed, FIRST_INSTANT, LAST_INSTANT};
 use crate::git::{self, CwdRepr, GitEnv, GitError, GitRunner, SubprocessCall, Timeout};
+use crate::pyfmt::datetime::{fromisoformat, Parsed, FIRST_INSTANT, LAST_INSTANT};
 use crate::pyfmt::ops::{py_gt, py_sorted, PySet};
 use crate::pyfmt::os::{oserror_class, path_text, py_realpath, strerror};
 use crate::pyfmt::{
@@ -59,7 +59,7 @@ const FAILED_CONCLUSIONS: &[&str] = &[
 const PENDING_STATUSES: &[&str] = &["QUEUED", "IN_PROGRESS", "WAITING", "PENDING", "REQUESTED"];
 const DECISIONS: &[&str] = &["APPROVED", "CHANGES_REQUESTED", "REVIEW_REQUIRED"];
 /// `os.confstr("CS_PATH")` of glibc on Linux: what `shutil.which` searches when `PATH` is unset.
-pub const CS_PATH: &str = "/bin:/usr/bin";
+pub use crate::pyfmt::shutil::CS_PATH;
 
 fn forge(class: &str, message: impl Into<String>) -> Error {
     Error::workflow(class, message)
@@ -382,45 +382,10 @@ pub fn worktree_roots(f: &Forge, repo_root: &Path) -> R<Vec<PathBuf>> {
     Ok(roots)
 }
 
-/// `os.path.join(dir, cmd)` for a relative `cmd`.
-fn join_cmd(dir: &[u8], cmd: &str) -> Vec<u8> {
-    let mut out = dir.to_vec();
-    if !out.is_empty() && !out.ends_with(b"/") {
-        out.push(b'/');
-    }
-    out.extend_from_slice(cmd.as_bytes());
-    out
-}
-
-/// `shutil.which(cmd)` (CPython 3.14) for a `cmd` without a `/`: the first `<dir>/<cmd>` along
-/// `PATH` (unset: `CS_PATH`, glibc's `os.confstr("CS_PATH")`; empty: none) that exists, passes
-/// `os.access(F_OK | X_OK)` and is not a directory (both followed through symlinks). Each
-/// directory spelling is tried once; an empty entry is the working directory (`cmd` itself).
+/// `shutil.which(cmd)` with `PATH` read through the [`Environ`] seam
+/// ([`crate::pyfmt::shutil::which`]).
 pub fn which(environ: &dyn Environ, cmd: &str) -> R<Option<OsString>> {
-    let path = environ
-        .get("PATH")
-        .unwrap_or_else(|| OsString::from(CS_PATH));
-    if path.is_empty() {
-        return Ok(None);
-    }
-    let mut seen: Vec<&[u8]> = Vec::new();
-    for dir in path.as_bytes().split(|b| *b == b':') {
-        if seen.contains(&dir) {
-            continue;
-        }
-        seen.push(dir);
-        let name = OsString::from_vec(join_cmd(dir, cmd));
-        let candidate = Path::new(&name);
-        // `os.path.exists`: an environment value holds no NUL, so only an `OSError` is left,
-        // which is `False`.
-        let Ok(meta) = std::fs::metadata(candidate) else {
-            continue;
-        };
-        if crate::sys_access::executable(candidate)? && !meta.is_dir() {
-            return Ok(Some(name));
-        }
-    }
-    Ok(None)
+    Ok(crate::pyfmt::shutil::which(environ.get("PATH"), cmd)?)
 }
 
 /// `shutil.which("gh")`.
@@ -599,16 +564,14 @@ impl DefaultRun {
         let mut last = 2;
         let mut child = None;
         for candidate in &candidates {
-            // A relative candidate without a slash is executed in the working directory
-            // (`execv` does not search), so it gets an explicit `./`.
-            let program = if candidate.contains(&b'/') {
-                candidate.clone()
-            } else {
-                let mut p = b"./".to_vec();
-                p.extend_from_slice(candidate);
-                p
-            };
-            match spawn(&program, exe, &args[1..]) {
+            // A candidate without a slash comes from an empty `PATH` entry: Python's `execv`
+            // runs it relative to the working directory under that very name (a script sees
+            // it as `$0`). The standard library's `PATH` lookup (glibc's `posix_spawnp`) does
+            // the same at that entry; the entries before it fail again exactly as they did
+            // here, and those after it are the remaining candidates of this loop, so the
+            // outcome is the same. It relies on `environ` being the process environment,
+            // which it is for `DefaultRun`.
+            match spawn(candidate, exe, &args[1..]) {
                 Ok(c) => {
                     child = Some(c);
                     break;

@@ -1,0 +1,55 @@
+{
+  "id": "forge-resolve-first-on-path-wins",
+  "kind": "function",
+  "description": "resolve-first-on-path-wins",
+  "function": {
+    "python": "parity_wrappers.forge_resolve_gh",
+    "rust_op": "forge.resolve_gh",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "gitlink": "{HOME}/gitbin"
+      },
+      {
+        "write": "{HOME}/a/gh",
+        "text": ""
+      },
+      {
+        "chmod": "{HOME}/a/gh",
+        "mode": 493
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/a",
+        "{PARITY}/fixtures/forge",
+        "{HOME}/gitbin"
+      ],
+      "TMPDIR": "{HOME}"
+    },
+    "parity": "{PARITY}"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "expand_parity": true,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README": "x\n"
+        },
+        "message": "init\n"
+      }
+    ]
+  }
+}

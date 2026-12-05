@@ -1,0 +1,60 @@
+{
+  "id": "forge-resolve-skips-symlink-to-directory",
+  "kind": "function",
+  "description": "resolve-skips-symlink-to-directory",
+  "function": {
+    "python": "parity_wrappers.forge_resolve_gh",
+    "rust_op": "forge.resolve_gh",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "gitlink": "{HOME}/gitbin"
+      },
+      {
+        "mkdir": "{HOME}/d"
+      },
+      {
+        "chmod": "{HOME}/d",
+        "mode": 493
+      },
+      {
+        "mkdir": "{HOME}/a"
+      },
+      {
+        "symlink": "{HOME}/a/gh",
+        "to": "{HOME}/d"
+      }
+    ],
+    "env": {
+      "PATH": [
+        "{HOME}/a",
+        "{PARITY}/fixtures/forge",
+        "{HOME}/gitbin"
+      ]
+    },
+    "parity": "{PARITY}"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "expand_parity": true,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README": "x\n"
+        },
+        "message": "init\n"
+      }
+    ]
+  }
+}

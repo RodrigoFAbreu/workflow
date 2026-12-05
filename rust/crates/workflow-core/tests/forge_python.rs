@@ -1,5 +1,5 @@
 //! The forge slice's Python behaviours against the real Python 3.14:
-//! - `forge_time::fromisoformat` (and `forge::check_time`) against `datetime.fromisoformat` over a
+//! - `pyfmt::datetime::fromisoformat` (and `forge::check_time`) against `datetime.fromisoformat` over a
 //!   generated corpus (the documented forms, their boundaries, and random strings over the
 //!   characters the C parser treats specially);
 //! - `py_upper` against `str.upper()` for every code point;
@@ -13,7 +13,7 @@ use std::process::{Command, Stdio};
 
 use serde_json::Value;
 use workflow_core::forge::{check_time, CS_PATH};
-use workflow_core::forge_time::{fromisoformat, Parsed};
+use workflow_core::pyfmt::datetime::{fromisoformat, Parsed};
 
 fn skip(reason: &str) {
     assert!(

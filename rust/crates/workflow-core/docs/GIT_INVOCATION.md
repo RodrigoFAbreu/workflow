@@ -61,12 +61,12 @@ environment and flags of each against the real Python.
 | `workflow_protocol.py:339` `head_commit` | `git rev-parse --verify --quiet HEAD^{commit}` | text, no check |
 | `workflow_protocol.py:1664` `_worktree_blob` | `git hash-object -- <path>` | text, no check |
 | `workflow_retention.py:159` `_tracked_counts`, `:1091` `_git_tracked` | `git ls-files -z -- .ai-review[/<id>]` | bytes, no check, `OSError` converted to `RetentionError` |
-| `workflow_forge.py:82` `_git` | `git <args>` | text, no check, `OSError` becomes `ForgeUnavailableError` |
+| `workflow_forge.py:82` `_git` | `git <args>`, cwd `Path` | text, no check, `OSError` becomes `ForgeUnavailableError` (ported as `forge::git_text`, see [Forge (gh)](#forge-gh)) |
 | `workflow_backlog.py:1347` `_default_root` | `git rev-parse --show-toplevel`, no cwd | text, no check, `timeout=30`, `OSError`/`SubprocessError` swallowed |
 | `workflow_backlog.py:931` | `tempfile.mkstemp(dir=path.parent, prefix=".backlog-")` | covered by `TempRoot::make_file` |
 
 `workflow_forge.py:156` and `workflow_backlog.py:1051` run non-git programs and
-are out of scope for the git seam.
+are out of scope for the git seam; the first has its own `GhRunner` seam (below).
 
 ## Exceptions and texts (mirrored in `GitError`)
 
@@ -847,3 +847,13 @@ right after `head_commit` resolved `sha` (Rust: `AttributeError: 'NoneType' obje
 - **Gate.** See the pull request: `cargo fmt --check`, `clippy -D warnings`, `cargo test --workspace`,
   parity `both` and `check` on `rust/parity/cases` (also with `TMPDIR` set to a long path), and the
   harness self-tests.
+
+## Forge (gh)
+
+`workflow_forge.py` is ported in `src/forge.rs`; [FORGE.md](FORGE.md) is its full reference: the
+fixed `gh pr list` argv, the `resolve_gh` rules in their order, the `GhRunner` seam (`DefaultRun`
+mirrors `_default_run`'s spawn, timeout, decoding and error texts), the `fromisoformat` forms
+`_check_time` accepts, and the out-of-domain notes. Its one git call, `_git`, uses this seam as
+the table above says (`git <args>`, cwd a `Path`, inherited environment, text mode, no `check`);
+`resolve_gh` runs `git worktree list --porcelain` and `origin_repository` runs
+`git remote get-url origin` through it.

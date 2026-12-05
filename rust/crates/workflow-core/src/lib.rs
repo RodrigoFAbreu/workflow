@@ -18,7 +18,6 @@ pub mod fingerprint_staging;
 pub mod fingerprint_worktree;
 pub mod forge;
 pub mod forge_ops;
-pub mod forge_time;
 pub mod gate_policy;
 pub mod gate_policy_evidence;
 pub mod gate_policy_history;
