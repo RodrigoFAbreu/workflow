@@ -1,0 +1,2 @@
+worktree_root: /elsewhere
+generation_head: d3a61768728e069489b0325364143eb13535f0ce

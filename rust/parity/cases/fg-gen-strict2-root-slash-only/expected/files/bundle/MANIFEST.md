@@ -1,0 +1,2 @@
+worktree_root: /
+generation_head: ffffffffffffffffffffffffffffffffffffffff

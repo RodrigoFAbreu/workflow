@@ -1,0 +1,22 @@
+{
+  "id": "fg-head-no-commits",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg_current_worktree_root_and_head",
+    "rust_op": "git.current_worktree_root_and_head",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": []
+  }
+}

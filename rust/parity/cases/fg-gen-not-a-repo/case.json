@@ -1,0 +1,21 @@
+{
+  "id": "fg-gen-not-a-repo",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg_assert_local_generation_matches",
+    "rust_op": "git.assert_local_generation_matches",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "m.md"
+  ],
+  "kwargs": {},
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "repo": {}
+}
