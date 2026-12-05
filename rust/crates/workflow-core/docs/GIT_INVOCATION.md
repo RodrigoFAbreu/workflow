@@ -415,12 +415,36 @@ already in Rust.
   op returns (the "another process holds the guard" case of `guard_holder_is_running`,
   `acquire_guard` and `observe_checkpoint_start_release`). The writing ops answer
   `{"result", "claims", "held"}` (the claims directory and the held primitives afterwards).
-- **Cases.** 393 `git5d-*` cases, one per distinct (statements run, recorded output with run-specific
+- **Cases.** 416 `git5d-*` cases (393 plus the cross-review additions: three pinned divergences of
+  `write_registry_and_mapping`, fourteen mutation killers, two history cases, one witness case and
+  three order cases), one per distinct (statements run, recorded output with run-specific
   paths, ids and type names masked). Python statement coverage of the 23 functions (line trace of
   the Python side of every case, header lines of compound statements counted): 281 of 287 statements
   with the 523 cases first written and 281 of 287 after trimming; the six never run are races
   (a guard published between two reads, an `OSError` of the guard window that needs a permission
   failure) covered by unit tests or unreachable without a second process.
+- **Order of the git call and the `.encode()` of a non-`str` id.** In `acquire_guard` Python runs
+  `_worktree_git_dir` (a git call) and the `step_class` check before the path builders reach
+  `work_item_id.encode()`, so an id that is not a `str` fails with the git error (a missing
+  repository, `FileNotFoundError`) or the unknown-`step_class` refusal first, and with the
+  `AttributeError` only when both pass. The shim ops `acquire_guard` and `owner_mutation` run
+  `guard_preamble` (the same two steps, which `acquire_guard` itself calls) before they report the
+  `AttributeError` (cases `git5d-acquire-guard-work-item-int-in-a-missing-directory-fails-the-git-call-first`,
+  `...-with-unknown-step-class-refuses-first`, `git5d-owner-mutation-work-item-int-in-a-missing-directory-fails-the-git-call-first`).
+  The other ops reach `.encode()` first (the path builders hash the id before they call
+  `claims_dir`), as before.
+- **The witness writers report the claims directory.** The claims directory lies under `.git`, which
+  the case snapshot does not hold, so the cleanup of the temp file of a failed replace was not
+  observable. `g5d_publish_amendment_witness` and `g5d_rollback_witness` (and their Rust ops) answer
+  an error as `{"raised", "claims"}` (plus `"evidence"` for a refusal that carries it), where `claims`
+  is the sorted listing of the claims directory (`git5d-publish-witness-witness-path-is-a-directory-fails-the-replace`
+  shows that no `.amendment-*.tmp` is left).
+- **Unit tests that need harness hooks.** The release of the guard replacing the result or the error
+  of the window (`an_error_of_the_guard_release_replaces_the_result_of_the_window`), the holder lock
+  that `release_guard` closes when the guard is already gone (`release_guard_closes_the_holder_lock_of_the_lease`)
+  and the null work item id of `id_matches` (`a_null_work_item_id_equals_an_absent_trailer_only`).
+  The held-primitive registry is process-wide, so the tests name their own lease rather than asking
+  whether any `5` is held.
 - **Git call order** was recorded from Python (`subprocess.run` patched) for `acquire_guard` (fresh,
   own leftover, other worktree, own takeover guard), `assert_claim_owner`, `release_checkpoint`,
   `takeover_evidence`, `_current_owner_token`, `guard_holder_is_running` and `_claim_or_refuse` and is

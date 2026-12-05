@@ -713,6 +713,27 @@ fn opt_value(v: Option<&str>) -> Value {
     v.map_or(Value::Null, str_value)
 }
 
+/// The `step_class` check of `acquire_guard`.
+fn guard_step_class(step_class: &str) -> R<()> {
+    if !GUARD_STEP_CLASSES.contains(&step_class) {
+        return Err(unavailable(format!(
+            "unknown guard step_class {}",
+            py_repr_str(step_class)
+        )));
+    }
+    Ok(())
+}
+
+/// What `acquire_guard` does before it reaches the work item id (`.encode()` in the path
+/// builders): the git call of `_worktree_git_dir` (answered), then the `step_class` check.
+/// The shim runs it for a `work_item_id` that is not a `str`, so the git calls and the first
+/// error come in Python's order (`GIT_INVOCATION.md`, "Step 5d").
+pub fn guard_preamble(git: &dyn GitRunner, repo_root: &Path, step_class: &str) -> R<String> {
+    let git_dir = t::worktree_git_dir(git, repo_root)?;
+    guard_step_class(step_class)?;
+    Ok(git_dir)
+}
+
 /// `acquire_guard(repo_root, work_item_id, *, holder_owner_token, checkpoint_id, step,
 /// step_class, now, role="owner", authorized_lease_id=None)` (workflow_state.py:6799): one
 /// acquisition attempt, no retry loop, no timeout, no wall clock. Returns the guard body (the
@@ -726,7 +747,7 @@ pub fn acquire_guard(
     request: &GuardRequest<'_>,
 ) -> R<Value> {
     let lease_id = ids.next_hex();
-    let git_dir = t::worktree_git_dir(git, repo_root)?;
+    let git_dir = guard_preamble(git, repo_root, request.step_class)?;
     let body = object(vec![
         ("lease_id", Value::String(lease_id)),
         ("holder_owner_token", opt_value(request.holder_owner_token)),
@@ -737,12 +758,6 @@ pub fn acquire_guard(
         ("step_class", str_value(request.step_class)),
         ("acquired_at", str_value(request.now)),
     ]);
-    if !GUARD_STEP_CLASSES.contains(&request.step_class) {
-        return Err(unavailable(format!(
-            "unknown guard step_class {}",
-            py_repr_str(request.step_class)
-        )));
-    }
     c::guard_mutation_lock(git, repo_root, work_item_id, || {
         acquire_guard_locked(git, temp, repo_root, work_item_id, &body, request)
     })
@@ -1812,7 +1827,9 @@ mod tests {
         .unwrap();
         assert_eq!(seen, "tok1");
         assert!(!guard_file.exists());
+        let lease = std::cell::RefCell::new(String::new());
         let e = owner_mutation::<()>(&git, &temp, &ids, &root, "w1", "tok1", &window, |_| {
+            *lease.borrow_mut() = lease_id_of(&guard_file);
             Err(Error::builtin("RuntimeError", "boom"))
         })
         .unwrap_err();
@@ -1821,9 +1838,112 @@ mod tests {
             ("RuntimeError", "boom")
         );
         assert!(!guard_file.exists());
-        assert!(crate::state_io::held_primitives()
+        assert!(!primitive_5_held(&lease.borrow()));
+    }
+
+    /// The `lease_id` of the guard file; the held-primitive registry is process-wide, so a
+    /// test names its own lease rather than asking whether any `5` is held.
+    fn lease_id_of(guard_file: &Path) -> String {
+        let body: Value = serde_json::from_slice(&std::fs::read(guard_file).unwrap()).unwrap();
+        body["lease_id"].as_str().unwrap().to_owned()
+    }
+
+    fn primitive_5_held(lease_id: &str) -> bool {
+        crate::state_io::held_primitives()
             .iter()
-            .all(|(p, _)| p != "5"));
+            .any(|(p, id)| p == "5" && id == lease_id)
+    }
+
+    fn is_root() -> bool {
+        use std::os::unix::fs::MetadataExt;
+        std::fs::metadata("/proc/self")
+            .map(|m| m.uid())
+            .unwrap_or(0)
+            == 0
+    }
+
+    #[test]
+    fn an_error_of_the_guard_release_replaces_the_result_of_the_window() {
+        use std::os::unix::fs::PermissionsExt;
+        if is_root() {
+            return; // root ignores directory permissions
+        }
+        let (dir, claim_file, guard_file, _git_dir) = repo_with_claim("5d-owner-release-error");
+        let root = std::fs::canonicalize(&dir).unwrap();
+        let claims = claim_file.parent().unwrap().to_owned();
+        let git = SystemGit::default();
+        let temp = FixedRootTemp::new(".");
+        let ids = SequenceIds::starting_after(0x5d50);
+        let window = OwnerWindow {
+            checkpoint_id: Some("cp1"),
+            step: "s",
+            step_class: "ordinary",
+            now: "n",
+        };
+        // The body leaves the claims directory unwritable, so the guard cannot be unlinked:
+        // `finally: release_guard(...)` raises, and that error replaces both a result and the
+        // body's own error.
+        let lease = std::cell::RefCell::new(String::new());
+        let lock = |ok: bool| {
+            let claims = claims.clone();
+            let guard_file = guard_file.clone();
+            let lease = &lease;
+            move |_: &Value| -> R<()> {
+                *lease.borrow_mut() = lease_id_of(&guard_file);
+                std::fs::set_permissions(&claims, std::fs::Permissions::from_mode(0o555)).unwrap();
+                if ok {
+                    Ok(())
+                } else {
+                    Err(Error::builtin("RuntimeError", "boom"))
+                }
+            }
+        };
+        let after_ok = owner_mutation(&git, &temp, &ids, &root, "w1", "tok1", &window, lock(true));
+        std::fs::set_permissions(&claims, std::fs::Permissions::from_mode(0o755)).unwrap();
+        assert_eq!(after_ok.unwrap_err().class_name(), "PermissionError");
+        assert!(guard_file.exists(), "the guard could not be unlinked");
+        std::fs::remove_file(&guard_file).unwrap();
+        let after_err =
+            owner_mutation(&git, &temp, &ids, &root, "w1", "tok1", &window, lock(false));
+        std::fs::set_permissions(&claims, std::fs::Permissions::from_mode(0o755)).unwrap();
+        assert_eq!(after_err.unwrap_err().class_name(), "PermissionError");
+        assert!(!primitive_5_held(&lease.borrow()));
+    }
+
+    #[test]
+    fn release_guard_closes_the_holder_lock_of_the_lease() {
+        let (dir, _claim, guard_file, _git_dir) = repo_with_claim("5d-release-forgets-lock");
+        let root = std::fs::canonicalize(&dir).unwrap();
+        let git = SystemGit::default();
+        let temp = FixedRootTemp::new(".");
+        let ids = SequenceIds::starting_after(0x5d60);
+        let lease = acquire_guard(&git, &temp, &ids, &root, "w1", &request()).unwrap();
+        let id = lease["lease_id"].as_str().unwrap().to_owned();
+        assert!(crate::state_io::guard_lock_is_ours(&id));
+        release_guard(&git, &root, "w1", &lease).unwrap();
+        assert!(!guard_file.exists());
+        assert!(!crate::state_io::guard_lock_is_ours(&id));
+        // The guard is gone before the release (removed by another session): the compare and
+        // delete finds nothing and drops nothing, so the `finally:` of `release_guard` is what
+        // closes the holder lock and forgets the primitive.
+        let ids = SequenceIds::starting_after(0x5d70);
+        let lease = acquire_guard(&git, &temp, &ids, &root, "w1", &request()).unwrap();
+        let id = lease["lease_id"].as_str().unwrap().to_owned();
+        std::fs::remove_file(&guard_file).unwrap();
+        assert!(crate::state_io::guard_lock_is_ours(&id));
+        release_guard(&git, &root, "w1", &lease).unwrap();
+        assert!(!crate::state_io::guard_lock_is_ours(&id));
+        assert!(!primitive_5_held(&id));
+    }
+
+    #[test]
+    fn a_null_work_item_id_equals_an_absent_trailer_only() {
+        assert!(id_matches(None, &Value::Null));
+        assert!(!id_matches(Some("w1"), &Value::Null));
+        assert!(id_matches(Some("w1"), &json!("w1")));
+        assert!(!id_matches(None, &json!("w1")));
+        assert!(!id_matches(Some("5"), &json!(5)));
+        assert!(!id_matches(None, &json!(false)));
     }
 
     #[test]

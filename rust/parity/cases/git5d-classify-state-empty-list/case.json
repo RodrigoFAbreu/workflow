@@ -1,0 +1,32 @@
+{
+  "id": "git5d-classify-state-empty-list",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_classify_checkpoint_start",
+    "rust_op": "git.classify_checkpoint_start",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "cp1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "[]"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

@@ -15,6 +15,7 @@ use std::sync::Mutex;
 
 use serde_json::{Map, Value};
 
+use crate::errors::Attr;
 use crate::git::{GitRunner, SystemGit};
 use crate::git_transitions_5b as b;
 use crate::git_transitions_5b::PathClasses;
@@ -58,15 +59,28 @@ fn probe_value(root: &str, result: Result<Value, Error>) -> Frame {
     })
 }
 
-/// `probe_value`, except that a refusal carrying `.evidence` answers `{"raised", "evidence"}`.
-fn probe_evidence(root: &str, result: Result<Value, Error>) -> Frame {
-    evidence_frame(result, |v| {
-        Frame::Json(object(vec![
-            ("result", v),
-            ("claims", claims_listing(root)),
-            ("held", held_value()),
-        ]))
-    })
+/// `probe_value`, except that an error answers `{"raised", "claims"}`, and `"evidence"` when it
+/// carries any: the claims directory lies under `.git`, so the listing is what shows whether the
+/// temp file of a failed replace was removed (the wrapper `_witness_frame` builds the same frame).
+fn probe_witness(root: &str, result: Result<Value, Error>) -> Frame {
+    match result {
+        Ok(v) => probe_value(root, Ok(v)),
+        Err(e) => {
+            let mut m = Map::new();
+            m.insert("raised".into(), Value::String(frame_text_of(&e)));
+            m.insert("claims".into(), claims_listing(root));
+            if let Error::Workflow(w) = &e {
+                if let Some(Attr::Json(evidence)) = w.attr("evidence") {
+                    m.insert("evidence".into(), evidence.clone());
+                }
+            }
+            Frame::Json(Value::Object(m))
+        }
+    }
+}
+
+fn frame_text_of(e: &Error) -> String {
+    format!("{}: {}", e.class_name(), e.message())
 }
 
 /// A setup step this module adds to the 5b ones. `Ok(false)` is an unknown step.
@@ -176,6 +190,22 @@ macro_rules! wid {
             Err(e) => return Ok(Some(exception_frame(e))),
         }
     };
+}
+
+/// The `work_item_id` of `acquire_guard` and `owner_mutation`: Python runs `_worktree_git_dir`
+/// (a git call) and the `step_class` check before the path builders' `.encode()`, so for an id
+/// that is not a `str` the answer is the first error of that order.
+fn guard_wid<'a>(
+    git: &dyn GitRunner,
+    a: &Args<'a>,
+    i: usize,
+    root: &Path,
+    step_class: &str,
+) -> Result<Result<&'a str, Error>, BadRequest> {
+    Ok(match b::encode_arg(id_arg(a, i)?) {
+        Ok(s) => Ok(s),
+        Err(e) => d::guard_preamble(git, root, step_class).and(Err(e)),
+    })
 }
 
 /// Masks the named keys of the result with `<id>` (the observation ids of records that hold the
@@ -420,7 +450,10 @@ fn dispatch_inner(
         }
         "publish_amendment_witness" | "rollback_witness" => {
             run_setup(&git, &a, root_str(0)?)?;
-            let id = wid!(a, 1);
+            let id = match b::encode_arg(id_arg(&a, 1)?) {
+                Ok(s) => s,
+                Err(e) => return Ok(Some(probe_witness(root_str(0)?, Err(e)))),
+            };
             let witness = subst(&git, a.raw(2, "witness")?, root_str(0)?)?;
             let locked = !matches!(a.opt(KW, "locked"), Some(Value::Bool(false)));
             let temp = fixed();
@@ -437,12 +470,15 @@ fn dispatch_inner(
             } else {
                 work()
             };
-            probe_evidence(root_str(0)?, result)
+            probe_witness(root_str(0)?, result)
         }
         "acquire_guard" => {
             run_setup(&git, &a, root_str(0)?)?;
-            let id = wid!(a, 1);
             let request = request_of(&a, 2)?;
+            let id = match guard_wid(&git, &a, 1, root(0)?, request.step_class)? {
+                Ok(s) => s,
+                Err(e) => return Ok(Some(exception_frame(e))),
+            };
             probe_value(
                 root_str(0)?,
                 d::acquire_guard(&git, &fixed(), &ids, root(0)?, id, &request),
@@ -459,7 +495,8 @@ fn dispatch_inner(
         }
         "owner_mutation" => {
             run_setup(&git, &a, root_str(0)?)?;
-            let id = match b::encode_arg(id_arg(&a, 1)?) {
+            let step_class = text(5, "step_class")?;
+            let id = match guard_wid(&git, &a, 1, root(0)?, step_class)? {
                 Ok(s) => s,
                 // The wrapper reports every exception inside its report.
                 Err(e) => {

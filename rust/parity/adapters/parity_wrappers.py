@@ -1831,6 +1831,20 @@ def g5d_release_guard_path(repo_root, work_item_id, lease_id, setup=None):
     return _probing(repo_root, True, ws._release_guard_path(Path(repo_root), work_item_id, lease_id))
 
 
+def _witness_frame(repo_root, call):
+    """`_probing` of the call; a refusal or an error answers `{"raised", "claims"}` (and `"evidence"`
+    when it has one): the claims directory lies under `.git`, so the listing is what shows that the
+    temp file of a failed replace was removed (the Rust op builds the same frame)."""
+    try:
+        return _probing(repo_root, True, call())
+    except Exception as exc:  # noqa: BLE001
+        out = {"raised": "%s: %s" % (type(exc).__name__, exc), "claims": _claims_listing(repo_root)}
+        evidence = getattr(exc, "evidence", None)
+        if evidence is not None:
+            out["evidence"] = evidence
+        return out
+
+
 def g5d_publish_amendment_witness(repo_root, work_item_id, witness, locked=True, setup=None):
     _g5c_fixed_temp()
     _setup(repo_root, setup)
@@ -1840,7 +1854,7 @@ def g5d_publish_amendment_witness(repo_root, work_item_id, witness, locked=True,
             with ws.lifecycle_lock(Path(repo_root), work_item_id):
                 return ws._publish_amendment_witness(Path(repo_root), work_item_id, _subst(witness, repo_root))
         return ws._publish_amendment_witness(Path(repo_root), work_item_id, _subst(witness, repo_root))
-    return _evidence(lambda: _probing(repo_root, True, call()))
+    return _witness_frame(repo_root, call)
 
 
 def g5d_rollback_witness(repo_root, work_item_id, witness, locked=True, setup=None):
@@ -1852,7 +1866,7 @@ def g5d_rollback_witness(repo_root, work_item_id, witness, locked=True, setup=No
             with ws.lifecycle_lock(Path(repo_root), work_item_id):
                 return ws._rollback_witness(Path(repo_root), work_item_id, _subst(witness, repo_root), {})
         return ws._rollback_witness(Path(repo_root), work_item_id, _subst(witness, repo_root), {})
-    return _evidence(lambda: _probing(repo_root, True, call()))
+    return _witness_frame(repo_root, call)
 
 
 def g5d_acquire_guard(repo_root, work_item_id, request, setup=None):
