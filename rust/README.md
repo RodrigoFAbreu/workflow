@@ -18,4 +18,6 @@ CI: `.github/workflows/rust.yml`, called by `ci.yml`'s `rust` job when
 anything under `rust/` changes. `ci/affected_crates.py` picks the crates that
 changed plus their dependents (everything when a workspace file changes);
 the workflow runs `cargo fmt`, `cargo clippy` and `cargo test` for them, then
-`cargo deny` and `cargo audit`. Locally: `cd rust && cargo test --locked`.
+`cargo deny` and `cargo audit`; side by side, it builds the parity shim once and
+runs the parity corpus split over parallel shard jobs (`parity/README.md`,
+"Sharding"). Locally: `cd rust && cargo test --locked`.
