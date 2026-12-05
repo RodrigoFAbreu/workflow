@@ -1,0 +1,24 @@
+{
+  "id": "ps-gate-policy-adoption-lowering-unicode-policy-key",
+  "kind": "function",
+  "description": "unicode-policy-key",
+  "function": {
+    "python": "parity_wrappers.ps6_gate_policy_adoption_lowering",
+    "rust_op": "pure_state.gate_policy_adoption_lowering",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    null,
+    null,
+    {
+      "schema_version": 1,
+      "é": 1
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

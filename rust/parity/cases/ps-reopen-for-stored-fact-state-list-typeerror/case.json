@@ -23,56 +23,21 @@
             "pr_review": {
               "enabled": true,
               "reopen_on": [
-                "content_changed"
+                "content_changed",
+                "changes_requested",
+                "checks_failed"
               ]
             }
           }
         }
       },
-      "pr_key_actionable": {
-        "ret": true
-      },
       "position_of": {
         "ret": "ahead"
-      },
-      "evidential_causes": {
-        "ret": [
-          "content_changed"
-        ]
-      },
-      "cause_key": {
-        "ret": "content_changed:7:abc"
-      },
-      "gate_evidence_of": {
-        "ret": {
-          "functional": {},
-          "pr": {
-            "provenance": {
-              "source": "workflow_gh"
-            },
-            "state": "open",
-            "head": "abc",
-            "identity_at_head": "idh",
-            "pr": {
-              "number": 7
-            },
-            "fact_id": "fact-1"
-          },
-          "pr_reported": null,
-          "pr_keys": {
-            "reopened_for": [],
-            "applied": [],
-            "ingest_seq": 0
-          }
-        }
-      },
-      "is_retired_legacy_item": {
-        "ret": false
       },
       "reopen_candidate": {
         "ret": {
           "cause": "content_changed",
-          "key": "content_changed:7:abc"
+          "key": "[7,\"content_changed\",\"abc\",\"idh\"]"
         }
       }
     }

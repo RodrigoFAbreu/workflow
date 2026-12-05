@@ -39,7 +39,15 @@
       "pr": {
         "number": 7
       },
-      "fact_id": "fact-1"
+      "fact_id": "fact-1",
+      "review_decision": "NONE",
+      "reviewed_head": null,
+      "review_id": null,
+      "checks": {
+        "state": "success",
+        "failing": []
+      },
+      "findings": []
     },
     "now": "2026-03-04T05:06:07Z",
     "repo_root": ".",
@@ -50,38 +58,16 @@
             "pr_review": {
               "enabled": true,
               "reopen_on": [
-                "content_changed"
+                "content_changed",
+                "changes_requested",
+                "checks_failed"
               ]
             }
           }
         }
       },
-      "pr_key_actionable": {
-        "ret": true
-      },
       "position_of": {
         "ret": null
-      },
-      "evidential_causes": {
-        "ret": []
-      },
-      "cause_key": {
-        "ret": "content_changed:7:abc"
-      },
-      "gate_evidence_of": {
-        "ret": {
-          "functional": {},
-          "pr": null,
-          "pr_reported": null,
-          "pr_keys": {
-            "reopened_for": [],
-            "applied": [],
-            "ingest_seq": 0
-          }
-        }
-      },
-      "is_retired_legacy_item": {
-        "ret": false
       }
     }
   },

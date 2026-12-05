@@ -1,0 +1,27 @@
+{
+  "id": "ps-record-gate-policy-adoption-now-int-invalid-record",
+  "kind": "function",
+  "description": "now-int-invalid-record",
+  "function": {
+    "python": "parity_wrappers.ps6_record_gate_policy_adoption",
+    "rust_op": "pure_state.record_gate_policy_adoption",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {}
+  ],
+  "kwargs": {
+    "policy": {
+      "schema_version": 1,
+      "human_approval": false
+    },
+    "confirmation": "gate_policy 1b76de4f95ab",
+    "now": 5,
+    "lowered": []
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

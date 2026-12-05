@@ -1,2 +1,2 @@
-#json
-[["gate_policy_floor",[["policy",[["resolved",true]]],["digest","1111111111111111111111111111111111111111111111111111111111111111"],["recorded_at","2026-03-04T05:06:07Z"],["observed",["1111111111111111111111111111111111111111111111111111111111111111"]]]],["k",1],["gate_policy_adoption",[["sha256","1111111111111111111111111111111111111111111111111111111111111111"],["adopted_at","2026-03-04T05:06:07Z"],["confirmation","c"],["policy",[["schema_version",1],["human_approval",false]]],["history",["2222222222222222222222222222222222222222222222222222222222222222"]],["lowered",["a"]]]]]
+#exception
+InvalidGatePolicyAdoptionError: gate_policy_adoption.lowered must be distinct fields among ['plan_approval.human', 'plan_approval.require', 'technical_approval.human', 'technical_approval.require', 'acceptance.human', 'acceptance.require_ci', 'acceptance.requires_pr_approved', 'acceptance.required_flows', 'pr_review.enabled', 'pr_review.reopen_on'], in that order
