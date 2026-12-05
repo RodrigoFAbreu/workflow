@@ -749,7 +749,8 @@ right after `head_commit` resolved `sha` (Rust: `AttributeError: 'NoneType' obje
 ### Cases, coverage and mutants
 
 - **Cases.** 1147 `gp2-*` cases in the full set (committed first, in two commits of this branch, so
-  the dropped ones stay recoverable), 859 after the trim of 288. A case is kept when it is the first
+  the dropped ones stay recoverable), 859 after the trim of 288, 858 since one case whose output was
+  git-version-dependent was dropped. A case is kept when it is the first
   (by id) of its group (rust op and `_History` call, `twice`, exact recorded stdout, set of Python
   arcs), when its name marks a boundary value (`-null`, `-empty`, `-zero`, `-false`, `-true`, `-int`,
   `-bool`, `-list-empty`, `-str-empty`, `-unicode`, `-nul`, `-not-utf8`, `-bom`, `-utf16`, `-dup`,
@@ -784,8 +785,7 @@ right after `head_commit` resolved `sha` (Rust: `AttributeError: 'NoneType' obje
       `str`, so the same argument holds.
     - `_merge_bases` accepting only status 0, or any status: `git merge-base --all A B` writes ids to
       stdout only when it exits 0; every exit 1 path (no merge base) prints nothing, and the 128
-      (`die`) and 129 (usage) paths write to stderr. So `[]` comes back either way. (`-h` exits 0 and
-      prints the usage on stdout in Git 2.56: case `gp2-history-call-merge-bases-option-other`.)
+      (`die`) and 129 (usage) paths write to stderr. So `[]` comes back either way.
     - `adoption_merge_cause` testing `len(parents) > 0` for `> 1`: a single-parent commit has no other
       parent, so `_adoption_digests_held` is empty and `_introduces_adoption` is true, and `None` comes
       back either way; a root commit fails both tests.
