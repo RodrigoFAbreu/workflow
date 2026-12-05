@@ -1,0 +1,44 @@
+{
+  "id": "ps-build-acceptance-satisfaction-requirement-bool-and-int-key-divergence",
+  "kind": "function",
+  "description": "requirement-bool-and-int-key-divergence",
+  "function": {
+    "python": "parity_wrappers.ps6_build_acceptance_satisfaction",
+    "rust_op": "pure_state.build_acceptance_satisfaction",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "policy_digest": "d",
+      "source": "s",
+      "digests": {
+        "file": "f",
+        "adopted": null,
+        "floor": "fl"
+      },
+      "requirements": [
+        [
+          [
+            true,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "evidence": {}
+    }
+  ],
+  "kwargs": {
+    "now": "n",
+    "workflow_release": "r"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "defect": "DIV-NONSTR-KEYS"
+}
