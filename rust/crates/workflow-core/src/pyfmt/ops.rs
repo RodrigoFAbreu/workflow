@@ -169,6 +169,107 @@ impl PySet {
     }
 }
 
+/// `needle in x` for a `str` needle: a dict holds keys, a list elements, a `str` substrings;
+/// anything else is `TypeError: argument of type '...' is not a container or iterable`.
+pub fn py_contains_str(x: &Value, needle: &str) -> Result<bool, WorkflowError> {
+    match x {
+        Value::Object(o) => Ok(o.contains_key(needle)),
+        Value::Array(a) => Ok(a.iter().any(|v| v.as_str() == Some(needle))),
+        Value::String(s) => Ok(s.contains(needle)),
+        other => Err(builtin(
+            "TypeError",
+            format!(
+                "argument of type '{}' is not a container or iterable",
+                py_type_name(other)
+            ),
+        )),
+    }
+}
+
+/// A Python `dict` of decoded JSON values (`dict(x)` of a hand-edited document): insertion order
+/// kept, a key that is already there (`1` and `True` are one key) keeps its first spelling and
+/// takes the last value. Held behind `MappingProxyType` by the loaders; only read afterwards.
+#[derive(Debug, Default, Clone, PartialEq)]
+pub struct PyDict {
+    entries: Vec<(Value, Value)>,
+    index: std::collections::HashMap<PyKey, usize>,
+}
+
+impl PyDict {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// `d[key] = value`: an unhashable key is `TypeError`.
+    pub fn insert(&mut self, key: &Value, value: Value) -> Result<(), WorkflowError> {
+        let k = py_key(key, Hashing::DictKey)?;
+        match self.index.get(&k) {
+            Some(&at) => self.entries[at].1 = value,
+            None => {
+                self.index.insert(k, self.entries.len());
+                self.entries.push((key.clone(), value));
+            }
+        }
+        Ok(())
+    }
+
+    /// `dict(x)`: a dict is copied; any other value is read as an iterable of two-element
+    /// iterables (a list of pairs, a list of two-character strings, a list of two-key dicts), so
+    /// every wrong shape raises CPython 3.14's own `TypeError` or `ValueError`.
+    pub fn of(x: &Value) -> Result<Self, WorkflowError> {
+        let mut out = Self::new();
+        if let Value::Object(o) = x {
+            for (k, v) in o {
+                out.insert(&Value::String(k.clone()), v.clone())?;
+            }
+            return Ok(out);
+        }
+        for (n, item) in py_iter(x)?.iter().enumerate() {
+            let pair = match item {
+                Value::Array(_) | Value::String(_) | Value::Object(_) => py_iter(item)?,
+                _ => return Err(builtin("TypeError", "object is not iterable")),
+            };
+            if pair.len() != 2 {
+                return Err(builtin(
+                    "ValueError",
+                    format!(
+                        "dictionary update sequence element #{n} has length {}; 2 is required",
+                        pair.len()
+                    ),
+                ));
+            }
+            out.insert(&pair[0], pair[1].clone())?;
+        }
+        Ok(out)
+    }
+
+    /// The `(key, value)` pairs in insertion order.
+    pub fn items(&self) -> &[(Value, Value)] {
+        &self.entries
+    }
+
+    pub fn len(&self) -> usize {
+        self.entries.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.entries.is_empty()
+    }
+
+    /// The keys in insertion order.
+    pub fn keys(&self) -> Vec<Value> {
+        self.entries.iter().map(|(k, _)| k.clone()).collect()
+    }
+
+    /// The `str` keys, in insertion order: what `path in mapping` can ever match.
+    pub fn str_keys(&self) -> Vec<&str> {
+        self.entries
+            .iter()
+            .filter_map(|(k, _)| k.as_str())
+            .collect()
+    }
+}
+
 fn unsupported_lt(a: &Value, b: &Value) -> WorkflowError {
     builtin(
         "TypeError",
@@ -455,5 +556,77 @@ mod tests {
         assert_eq!(py_int_plus_one(true, "1"), (false, "0".into()));
         assert_eq!(py_int_plus_one(true, "100"), (true, "99".into()));
         assert_eq!(py_int_plus_one(false, "0"), (false, "1".into()));
+    }
+
+    fn dict_of(text: &str) -> Result<PyDict, String> {
+        PyDict::of(&serde_json::from_str::<Value>(text).unwrap())
+            .map_err(|e| format!("{}: {}", e.class(), e.message()))
+    }
+
+    #[test]
+    fn dict_of_reads_every_shape_the_way_cpython_3_14_does() {
+        // checked against CPython 3.14.10
+        let keys = |text: &str| dict_of(text).map(|d| serde_json::to_string(&d.keys()).unwrap());
+        assert_eq!(keys(r#"{"a": 1}"#).unwrap(), r#"["a"]"#);
+        assert_eq!(keys(r#"[["a", "b"], ["c", "d"]]"#).unwrap(), r#"["a","c"]"#);
+        assert_eq!(keys(r#"["ab", "cd"]"#).unwrap(), r#"["a","c"]"#);
+        assert_eq!(keys(r#"[{"x": 1, "y": 2}]"#).unwrap(), r#"["x"]"#);
+        assert_eq!(keys(r#"[[1, 2], [true, 3]]"#).unwrap(), "[1]");
+        assert_eq!(
+            dict_of(r#"[[1, 2], [true, 3]]"#).unwrap().items()[0].1,
+            serde_json::json!(3)
+        );
+        assert_eq!(keys(r#"[[null, 1]]"#).unwrap(), "[null]");
+        assert_eq!(keys("[]").unwrap(), "[]");
+        assert_eq!(keys(r#""""#).unwrap(), "[]");
+        assert_eq!(
+            keys(r#"[["a", "b", "c"]]"#).unwrap_err(),
+            "ValueError: dictionary update sequence element #0 has length 3; 2 is required"
+        );
+        assert_eq!(
+            keys(r#"[["a", "b"], ["c"]]"#).unwrap_err(),
+            "ValueError: dictionary update sequence element #1 has length 1; 2 is required"
+        );
+        assert_eq!(
+            keys(r#""ab""#).unwrap_err(),
+            "ValueError: dictionary update sequence element #0 has length 1; 2 is required"
+        );
+        assert_eq!(
+            keys("[5]").unwrap_err(),
+            "TypeError: object is not iterable"
+        );
+        assert_eq!(
+            keys("[null]").unwrap_err(),
+            "TypeError: object is not iterable"
+        );
+        assert_eq!(
+            keys("5").unwrap_err(),
+            "TypeError: 'int' object is not iterable"
+        );
+        assert_eq!(
+            keys("null").unwrap_err(),
+            "TypeError: 'NoneType' object is not iterable"
+        );
+        assert_eq!(
+            keys(r#"[[[1], "x"]]"#).unwrap_err(),
+            "TypeError: cannot use 'list' as a dict key (unhashable type: 'list')"
+        );
+    }
+
+    #[test]
+    fn contains_str_follows_the_operand_type() {
+        let v = |s: &str| serde_json::from_str::<Value>(s).unwrap();
+        assert!(py_contains_str(&v(r#"{"k": null}"#), "k").unwrap());
+        assert!(py_contains_str(&v(r#"["k", 1]"#), "k").unwrap());
+        assert!(py_contains_str(&v(r#""has k inside""#), "k").unwrap());
+        assert!(!py_contains_str(&v("[]"), "k").unwrap());
+        assert_eq!(
+            py_contains_str(&v("null"), "k").unwrap_err().message(),
+            "argument of type 'NoneType' is not a container or iterable"
+        );
+        assert_eq!(
+            py_contains_str(&v("true"), "k").unwrap_err().message(),
+            "argument of type 'bool' is not a container or iterable"
+        );
     }
 }

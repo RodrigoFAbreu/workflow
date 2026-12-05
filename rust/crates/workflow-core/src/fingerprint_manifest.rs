@@ -65,7 +65,7 @@ fn lines(text: &str) -> impl Iterator<Item = &str> {
     text.split('\n')
 }
 
-fn is_hex_lower(s: &str, n: usize) -> bool {
+pub(crate) fn is_hex_lower(s: &str, n: usize) -> bool {
     s.len() == n
         && s.bytes()
             .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
@@ -126,7 +126,7 @@ pub fn read_manifest_generation_metadata(
 // ---- stage documents -----------------------------------------------------------------------
 
 /// `PLAN_TITLE_REVISION_RE.search(content)`: the digits of the first `(Revision N)`.
-fn plan_title_revision(content: &str) -> Option<&str> {
+pub(crate) fn plan_title_revision(content: &str) -> Option<&str> {
     const OPEN: &str = "(Revision ";
     content.match_indices(OPEN).find_map(|(i, _)| {
         let rest = &content[i + OPEN.len()..];
