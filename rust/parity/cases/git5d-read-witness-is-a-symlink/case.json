@@ -1,0 +1,44 @@
+{
+  "id": "git5d-read-witness-is-a-symlink",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_read_amendment_witness",
+    "rust_op": "git.read_amendment_witness",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "symlink": "{claims}/{token:w1}.amendment.json",
+        "to": "/no/such"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "c0"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

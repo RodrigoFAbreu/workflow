@@ -1,0 +1,45 @@
+{
+  "id": "git5d-rollback-witness-previous-is-a-list-of-triples",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_rollback_witness",
+    "rust_op": "git.rollback_witness",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    {
+      "schema_version": 1,
+      "work_item_id": "w1",
+      "status": "OPEN",
+      "amendment_seq": 1,
+      "request_projection_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": [
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "c0"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

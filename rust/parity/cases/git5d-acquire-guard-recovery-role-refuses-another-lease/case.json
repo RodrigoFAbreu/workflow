@@ -1,0 +1,52 @@
+{
+  "id": "git5d-acquire-guard-recovery-role-refuses-another-lease",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_acquire_guard",
+    "rust_op": "git.acquire_guard",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    {
+      "holder_owner_token": "tok1",
+      "checkpoint_id": "cp1",
+      "step": "1f-start",
+      "step_class": "ordinary",
+      "now": "2026-01-01T00:00:00Z",
+      "role": "recovery",
+      "authorized_lease_id": "11111111111111111111111111111111"
+    }
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{claims}/{token:w1}.json",
+        "text": "{torn"
+      },
+      {
+        "write": "{claims}/{token:w1}.lease",
+        "text": "{\"lease_id\": \"33333333333333333333333333333333\", \"holder_owner_token\": \"tok7\", \"holder_worktree_git_dir\": \"{top}/.git\", \"work_item_id\": \"w1\", \"checkpoint_id\": \"cp1\", \"step\": \"1f\", \"step_class\": \"ordinary\", \"acquired_at\": \"2026-01-01T00:00:00Z\"}"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "c0"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

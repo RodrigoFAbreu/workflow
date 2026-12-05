@@ -1,0 +1,51 @@
+{
+  "id": "git5d-acquire-guard-torn-claim-wrong-typed-held-fields-refuses",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_acquire_guard",
+    "rust_op": "git.acquire_guard",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    {
+      "holder_owner_token": "tok1",
+      "checkpoint_id": "cp1",
+      "step": "1f-start",
+      "step_class": "ordinary",
+      "now": "2026-01-01T00:00:00Z",
+      "role": "weird"
+    }
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{claims}/{token:w1}.json",
+        "text": "{torn"
+      },
+      {
+        "write": "{claims}/{token:w1}.lease",
+        "text": "{\"lease_id\": \"11111111111111111111111111111111\", \"step\": 5, \"step_class\": null, \"holder_owner_token\": 5}"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "c0"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

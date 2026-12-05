@@ -1,0 +1,44 @@
+{
+  "id": "git5d-rollback-witness-work-item-int-attribute-error",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_rollback_witness",
+    "rust_op": "git.rollback_witness",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    5,
+    {
+      "schema_version": 1,
+      "work_item_id": "w1",
+      "status": "OPEN",
+      "amendment_seq": 1,
+      "request_projection_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": {
+        "schema_version": 1,
+        "work_item_id": "w1",
+        "status": "NONE",
+        "amendment_seq": 0
+      }
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "c0"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

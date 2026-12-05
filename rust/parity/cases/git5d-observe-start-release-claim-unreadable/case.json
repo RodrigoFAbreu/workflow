@@ -1,0 +1,45 @@
+{
+  "id": "git5d-observe-start-release-claim-unreadable",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_observe_checkpoint_start_release",
+    "rust_op": "git.observe_checkpoint_start_release",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "cp1"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "{claims}/{token:w1}.json",
+        "text": "["
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"w1\": {\n      \"checkpoints\": {\n        \"cp2\": {\n          \"status\": \"NEEDS_REVALIDATION\"\n        }\n      }\n    }\n  }\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

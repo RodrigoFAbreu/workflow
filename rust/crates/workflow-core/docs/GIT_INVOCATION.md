@@ -318,3 +318,118 @@ are `g5c_*`, and the cases are `rust/parity/cases/git5c-*`. Each doc comment nam
   `validate_bundle_generation_record_commit` reads the item with `.get` first, so the same input is
   a plain `AttributeError` there (unit test
   `bundle_record_validation_reads_the_item_as_a_dict_before_it_sorts_a_field_diff`).
+
+## Step 5d: the generation-record, claim, guard, witness and registry transitions
+
+`src/git_transitions_5d.rs` ports the 23 functions of slice 5d (each doc comment names its Python
+line, Workflow 2.29.18); the shim ops are `git.<function>` without the leading underscore
+(`src/git_transitions_5d_ops.rs`, reached through the end of the 5c dispatch), the Python wrappers
+are `g5d_*`, and the cases are `rust/parity/cases/git5d-*`. Nothing is held back: every callee was
+already in Rust.
+
+- **Ported:** `discover_current_bundle_generation_record_commit`, `_classify_generation_record_interval`,
+  `_other_revision_found_suffix`, `discover_current_functional_checklist_evidence`,
+  `classify_plan_approval_outcome`, `_claim_or_refuse`, `_classify_checkpoint_start`,
+  `_current_owner_token`, `clear_malformed_guard`, `guard_holder_is_running`, `assert_claim_owner`,
+  `takeover_evidence`, `read_amendment_witness`, `write_registry_and_mapping`,
+  `observe_checkpoint_start_release`, `_acquire_guard_locked`, `_release_guard_path`,
+  `_publish_amendment_witness`, `acquire_guard`, `release_guard`, `_rollback_witness`,
+  `owner_mutation` and `release_checkpoint`.
+- **Nothing was ported twice.** The history lookups (`discover_*_commits`,
+  `validate_bundle_generation_record_commit`, `assert_generation_record_terminal_chain_continuity`),
+  the claim and guard readers and writers of 5b and 5c (`resolve_claim`, `observe_claim`,
+  `read_guard`, `publish_guard`, `release_guard_path_locked`, `guard_mutation_lock`,
+  `lifecycle_lock`, `identity_reference_admits`, `registered_worktrees`, `claim_is_this_worktree`,
+  the path builders), the 3d primitives (`read_claim_bytes`, `observation_id`,
+  `describe_unreadable_record`, `guard_observation_id`, `assert_not_symlink`, `loads_raw`, the
+  holder-lock registry, `guard_held_by_another_process`, `live_holder_message`) and the 3c helpers
+  (`bundle_generation_record_role`, `claim_reference`, both authorization literals,
+  `validate_witness`, the two registry validators) are called. `_primitive_held` is the
+  `PrimitiveHeld` guard of `state_io.rs`; `_validate_claim` is `pure_state::views::validate_claim`
+  (through `resolve_claim`). The one helper added to the shared code is `pyfmt::dumps::dumps_indent2`
+  (`json.dumps(value, indent=2)`, insertion order, `ensure_ascii`), which the registry writer needs.
+- **Shared-code fix.** `WorkflowError` now gives every `LifecycleRefusalError` subclass the
+  `evidence = {}` attribute `LifecycleRefusalError.__init__` always sets (a refusal built without
+  evidence, like `LifecycleLockOrderError` of 5c, had none, so a wrapper that reports `.evidence`
+  answered a bare exception frame). Cases `git5d-publish-witness-lifecycle-lock-refused-*`.
+- **Locks and windows are closures.** `owner_mutation` is `acquire_guard`, `assert_claim_owner`
+  under the guard, the body, then `release_guard` on every exit; an error of the release replaces
+  the body's, as a `finally` does. `release_checkpoint` converts an `OSError` of the whole window
+  (including the guard's acquisition and release) into `CheckpointOwnershipUnavailableError`
+  (`cannot release ... ({exc})`); the unit test makes the claims directory unwritable and skips
+  as root.
+- **Randomness and temp names.** `acquire_guard` draws the lease id (`secrets.token_hex(16)`) from the
+  `IdSource` before its first git call, as the body dict does (unit test). `_publish_guard`'s and the
+  witness writer's temp files come from the `TempRoot`; the cases use the counter names
+  (`00000001`, ...) on both sides and declare `uuid-hex` where a lease id is printed. Observation ids
+  of records that hold the run's own paths are masked by the `mask` argument of the
+  `takeover_evidence` wrapper and op (the same key names on both sides).
+- **Hand-written JSON (D-011).** What a file or a state can feed stays a `serde_json::Value`: the
+  claims, guards and witnesses read from the claims directory, the journal of
+  `classify_plan_approval_outcome`, the record of `_claim_or_refuse`, the witness of
+  `_publish_amendment_witness` and `_rollback_witness`, the lease of `release_guard`, the body of
+  `_acquire_guard_locked`, the registry and mapping of `write_registry_and_mapping` and the
+  registry file it reads (any shape: a list, `null`, a dict of `checkpoints`, an element without
+  `id`, an unhashable id, bytes that are not UTF-8, NUL-led, UTF-16 or zero-filled), so Python's
+  exact `TypeError`, `AttributeError`, `KeyError` or `JSONDecodeError` is raised, and Python's
+  success where it succeeds (`dict([["schema_version", 1], ...])` of a `previous` that is a list of
+  pairs, a registry whose `checkpoints` key is absent). `_rollback_witness` builds
+  `dict(witness["previous"])` with the shared `PyDict::of`; a pair list that gives a key that is not
+  a `str` fails the schema check as Python does, and one that would pass it with such a key is named
+  out of the domain (a `TypeError`).
+- **Typed parameters traced to their Python producers.**
+  - `work_item_id` of the claim, guard and witness functions: a CLI argument or a state key, so
+    `&str`; the path builders call `.encode()` and the shim raises the `AttributeError` for another
+    type (cases `*-work-item-int-attribute-error`). `_classify_checkpoint_start` and
+    `observe_checkpoint_start_release` reach `state.get(id)` first, so they take a `Value`: an `int`
+    or `null` id finds no entry (`CheckpointNotInProgressLocallyError` naming `5`), a list id is the
+    `unhashable` `TypeError` (cases `*-work-item-int-has-no-entry`, `*-work-item-list-is-unhashable`);
+    an entry found means the id was a `str`.
+  - `work_item_id` and `implementation_revision` of the history lookups
+    (`discover_current_*`, `_other_revision_found_suffix`, `_classify_generation_record_interval`):
+    state values that only reach f-strings and trailer comparisons, so `Value` (`None`, `True`, a
+    list format as Python's `str()` does; a `null` id matches the commits without the work-item
+    trailer). `_classify_generation_record_interval` hands the id to
+    `validate_bundle_generation_record_commit` only for a commit whose trailer equals it, which for
+    a non-`str` id is the `null` id and a commit without the work-item trailer: named out of the
+    domain (a `TypeError`), since 5c's validator takes `&str`.
+  - `base_commit`, `head`, `commit`, `checkpoint_id`, `now`, `step`, `step_class`, `role`:
+    command-line values, state values the callers have validated, git output or library constants;
+    `&str`, as in 5c. `classify_plan_approval_outcome` formats `journal["base_commit"]` as the
+    f-string does (a validated journal holds only strings).
+  - `owner_token` of `assert_claim_owner`, `owner_mutation` and `release_checkpoint`: the
+    `--owner-token` argument or the `owner_token` of a claim `validate_claim` accepted (a `str`);
+    `holder_owner_token` of `acquire_guard` is `str | None` (`Option<&str>`),
+    `authorized_lease_id` the `lease_id` the authorization quoted or `None`. `user_authorization` of
+    `clear_malformed_guard` is a `Value`: any non-`str` compares unequal and refuses.
+  - the classification of the interval walk: `fingerprint.load_implementation_stage_classification`
+    returns validated mappings, passed as key lists exactly as in 5b (`PathClasses`).
+  - the registry of `write_registry_and_mapping` comes from `generate_registry` (which validates
+    `work_item_id` with `validate_work_item_id`); a registry whose `work_item_id` or whose new
+    checkpoint id is not a `str` reaches the origination scan, which takes `&str` (5b): named out of
+    the domain (a `TypeError`), no case.
+- **Case setup.** Two setup steps were added to the 5b ones, run by the same rules in the wrapper
+  and in the op: `{"publish_guard": body, "work_item_id": id}` publishes a guard body through
+  `_publish_guard`, so this process holds its lock and the primitive `5`; `{"hold_flock": path}`
+  starts a child Python process that holds an exclusive `flock` on the file until the wrapper or
+  op returns (the "another process holds the guard" case of `guard_holder_is_running`,
+  `acquire_guard` and `observe_checkpoint_start_release`). The writing ops answer
+  `{"result", "claims", "held"}` (the claims directory and the held primitives afterwards).
+- **Cases.** 393 `git5d-*` cases, one per distinct (statements run, recorded output with run-specific
+  paths, ids and type names masked). Python statement coverage of the 23 functions (line trace of
+  the Python side of every case, header lines of compound statements counted): 281 of 287 statements
+  with the 523 cases first written and 281 of 287 after trimming; the six never run are races
+  (a guard published between two reads, an `OSError` of the guard window that needs a permission
+  failure) covered by unit tests or unreachable without a second process.
+- **Git call order** was recorded from Python (`subprocess.run` patched) for `acquire_guard` (fresh,
+  own leftover, other worktree, own takeover guard), `assert_claim_owner`, `release_checkpoint`,
+  `takeover_evidence`, `_current_owner_token`, `guard_holder_is_running` and `_claim_or_refuse` and is
+  pinned by the unit tests of `git_transitions_5d.rs` (`top`/`common` pairs of the claims directory,
+  `abs` of `_worktree_git_dir`); the history functions' call order is pinned with a scripted runner.
+- **`DIV-HASH-SEED-ORDER`.** No new site. `write_registry_and_mapping` reaches the registered site of
+  `validate_registry_mapping_coverage` (the `sorted()` of the unowned ids): unit test
+  `registry_with_unowned_ids_of_mixed_types_is_ordered_by_document_position`.
+- **Hygiene.** The unit tests of `plan_guard.rs` (slice 3d) made their scratch directories with
+  `SystemTempRoot` and removed them at the end of the test, so a failed assertion (the flaky
+  `the_staged_inode_lock_refuses_with_the_named_class`) left `wc-plan-guard-*` behind in `/tmp`,
+  which is a RAM file system here. They use the `TestDir` drop guard now.

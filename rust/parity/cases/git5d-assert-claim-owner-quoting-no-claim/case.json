@@ -1,0 +1,32 @@
+{
+  "id": "git5d-assert-claim-owner-quoting-no-claim",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_assert_claim_owner",
+    "rust_op": "git.assert_claim_owner",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w'1\"x\\\u00e9",
+    "t'k\"\n\t\\\u2028\u00e9"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "c0"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

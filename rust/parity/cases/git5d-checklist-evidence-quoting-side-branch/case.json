@@ -1,0 +1,61 @@
+{
+  "id": "git5d-checklist-evidence-quoting-side-branch",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_discover_current_functional_checklist_evidence",
+    "rust_op": "git.discover_current_functional_checklist_evidence",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w'1\"x\\\u00e9",
+    "{{sha:c0}}",
+    "HEAD",
+    2
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "c0"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "s1",
+        "files": {
+          "s1.txt": "s1"
+        },
+        "message": "e\n\nWorkflow-Work-Item: w'1\"x\\\u00e9\nWorkflow-Functional-Checklist: w'1\"x\\\u00e9/2/b'\"x\n",
+        "branch": "side"
+      },
+      {
+        "id": "m1",
+        "files": {
+          "m1.txt": "m1"
+        },
+        "message": "m1\n",
+        "branch": "main"
+      },
+      {
+        "id": "mg",
+        "files": {
+          "mg.txt": "m"
+        },
+        "message": "merge\n",
+        "parents": [
+          "s1"
+        ]
+      }
+    ],
+    "checkout": "main"
+  }
+}

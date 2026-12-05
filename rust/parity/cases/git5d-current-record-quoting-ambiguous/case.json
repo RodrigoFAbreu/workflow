@@ -1,0 +1,48 @@
+{
+  "id": "git5d-current-record-quoting-ambiguous",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_discover_current_bundle_generation_record_commit",
+    "rust_op": "git.discover_current_bundle_generation_record_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w'1\"x\\\u00e9",
+    "{{sha:c0}}",
+    "HEAD",
+    2
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "c0"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "c1.txt": "c1"
+        },
+        "message": "r\n\nWorkflow-Work-Item: w'1\"x\\\u00e9\nWorkflow-Bundle-Generation-Record: w'1\"x\\\u00e9/2\n"
+      },
+      {
+        "id": "c2",
+        "files": {
+          "c2.txt": "c2"
+        },
+        "message": "r\n\nWorkflow-Work-Item: w'1\"x\\\u00e9\nWorkflow-Bundle-Generation-Record: w'1\"x\\\u00e9/2\n"
+      }
+    ]
+  }
+}
