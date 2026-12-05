@@ -335,17 +335,19 @@ impl OrderedSet {
         if !has_str {
             table.merge(&other.table);
         } else {
-            // with a str on either side the merge order follows the seed; keep every non-str
-            // member in the table (and count each new str) so a later difference that leaves no
-            // str still finds all its survivors (DIV-HASH-SEED-ORDER covers the collisions)
+            // set_merge with a str on either side: presize once from the other table's size (its
+            // strs counted), then add the other table's non-str members in its slot order and
+            // count each new str; only collisions with a str's seed-dependent slot stay
+            // DIV-HASH-SEED-ORDER
+            if other.table.used > 0 && (table.fill + other.table.used) * 5 >= table.mask() * 3 {
+                table.resize((table.used + other.table.used) * 2);
+            }
+            for (hash, k, v) in other.table.entries() {
+                table.add(hash, k, v);
+            }
             for (k, v) in &other.document {
-                if self.document.iter().any(|(d, _)| d == k) {
-                    continue;
-                }
-                if v.is_string() {
+                if v.is_string() && !self.document.iter().any(|(d, _)| d == k) {
                     table.add_phantom();
-                } else if let Some(hash) = py_hash(v) {
-                    table.add(hash, k.clone(), v.clone());
                 }
             }
         }
@@ -616,6 +618,30 @@ mod tests {
         );
         assert!(
             strs.contains(&serde_json::json!("a")) && !strs.contains(&serde_json::json!(["a"]))
+        );
+    }
+
+    #[test]
+    fn a_str_holding_union_is_presized_and_merged_in_slot_order() {
+        // CPython 3.14.10, identical at PYTHONHASHSEED 0..7: [96, 48]
+        let a = items(&serde_json::json!([
+            -819343, 254438, true, true, null, 290838, 96, 80, 48, 192, "h", 24, 16, false, null
+        ]));
+        let b = items(&serde_json::json!([
+            -2, true, -32033, "i", false, false, 16, null, null, "q", 192, 32, true, false, "b",
+            null, 888836, null
+        ]));
+        let e = items(&serde_json::json!([
+            "h", "i", "q", "b", true, 16, 32, false, false, 254438, null, true, 290838, 24, -32033,
+            16, 192, false, -2, -819343, 888836, false, null, 80, 619, 628, 530, 605, 529, 612,
+            682
+        ]));
+        let union = OrderedSet::new(SetSource::Iterable(&a))
+            .union(&OrderedSet::new(SetSource::Iterable(&b)));
+        let excluded = OrderedSet::new(SetSource::Iterable(&e));
+        assert_eq!(
+            union.difference(&excluded),
+            items(&serde_json::json!([96, 48]))
         );
     }
 }
