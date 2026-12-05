@@ -2500,7 +2500,13 @@ _GP_SEAM_NAMES = ("reopen_candidate", "position_of")
 def _ps6_exception(key, name, text):
     """The exception of a canned `{"raise": [class, text]}`: `str(exc)` is `text` (an
     `EvidenceRefusedError` takes its `code` from the text before the first ': ')."""
-    cls = getattr(workflow_state, name, None) or getattr(workflow_state.gate_policy, name, None)
+    # The modules of the Rust shim's class table (`errors::is_workflow_class`): workflow_state's own
+    # namespace and its bases in workflow_fingerprint and workflow_gate_policy.
+    cls = None
+    for module in (workflow_state, workflow_state.gate_policy, workflow_state.fingerprint):
+        cls = getattr(module, name, None)
+        if cls is not None:
+            break
     if not (isinstance(cls, type) and issubclass(cls, BaseException)):
         return ValueError("seam %s: %s is not a workflow exception class" % (key, name))
     exc = cls.__new__(cls)
