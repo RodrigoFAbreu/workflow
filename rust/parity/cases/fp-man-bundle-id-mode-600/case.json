@@ -1,0 +1,21 @@
+{
+  "id": "fp-man-bundle-id-mode-600",
+  "kind": "function",
+  "description": "0600",
+  "function": {
+    "python": "parity_wrappers.fp_compute_bundle_id",
+    "rust_op": "fingerprint.compute_bundle_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bd"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "bd/f": "0o600"
+  }
+}

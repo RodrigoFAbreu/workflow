@@ -1,0 +1,24 @@
+{
+  "id": "fp-man-archived-sym-named-dot",
+  "kind": "function",
+  "description": "a symlink named .: refused",
+  "function": {
+    "python": "parity_wrappers.fp_compute_archived_bundle_id",
+    "rust_op": "fingerprint.compute_archived_bundle_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "arc.tar.gz",
+    ".scr-tmp"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:destination"
+    }
+  ]
+}

@@ -570,6 +570,33 @@ fn io_call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
                 .ok_or("argument args must be a list")?;
             return call(&format!("fingerprint.{inner}"), inner_args, c.kwargs);
         }
+        // wrapper: creates the named pipes (git cannot hold one), then runs the named op
+        "after_mkfifo" => {
+            for fifo in c.keys(a0, "fifos")? {
+                if let Some(parent) = std::path::Path::new(fifo).parent() {
+                    std::fs::create_dir_all(parent)
+                        .map_err(|e| format!("cannot create {parent:?}: {e}"))?;
+                }
+                let status = std::process::Command::new("mkfifo")
+                    .arg(fifo)
+                    .status()
+                    .map_err(|e| format!("cannot run mkfifo: {e}"))?;
+                if !status.success() {
+                    return Err(format!("mkfifo {fifo} failed"));
+                }
+            }
+            let inner = c.string(a1, "func")?;
+            let inner_args = c
+                .value(Some(2), "args")?
+                .as_array()
+                .ok_or("argument args must be a list")?;
+            let frame = call(&format!("fingerprint.{inner}"), inner_args, c.kwargs);
+            // the harness reads every file it snapshots: a pipe would block it
+            for fifo in c.keys(a0, "fifos")? {
+                let _ = std::fs::remove_file(fifo);
+            }
+            return frame;
+        }
         "literal_pathspec_env" => {
             let extra = c
                 .value(a0, "extra")?
@@ -719,6 +746,109 @@ fn io_call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
             id,
             null_frame(io::clear_rejected_marker_if_present(root()?, id))
         ),
+        _ => return manifest_call(name, c),
+    };
+    Ok(Some(frame))
+}
+
+/// The `fingerprint_manifest` ops (step 2b-iii): the arguments of the Python wrappers `fp_*` in
+/// `rust/parity/adapters/parity_wrappers.py`; paths are relative to the case's working directory.
+fn manifest_call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
+    use crate::fingerprint_manifest as m;
+    use std::path::Path;
+    let (a0, a1, a2) = (Some(0), Some(1), Some(2));
+    let path = |index: Option<usize>, arg: &str| -> Result<&Path, BadArgs> {
+        Ok(Path::new(c.string(index, arg)?))
+    };
+    let pairs = |p: Vec<(String, String)>| {
+        Value::Object(p.into_iter().map(|(k, v)| (k, Value::String(v))).collect())
+    };
+    let frame = match name {
+        "read_manifest_generation_metadata" => outcome(
+            m::read_manifest_generation_metadata(path(a0, "manifest_path")?),
+            |f| {
+                json_frame(&Value::Object(
+                    f.into_iter()
+                        .map(|(k, v)| (k.to_owned(), Value::String(v)))
+                        .collect(),
+                ))
+            },
+        ),
+        "assert_stage_completeness" => null_frame(m::assert_stage_completeness(
+            path(a0, "bundle_dir")?,
+            c.value(a1, "stage")?,
+            c.get(a2, "plan_revision"),
+            c.get(Some(3), "implementation_revision"),
+        )),
+        "assert_test_results_consistent_with_plan_review_request" => {
+            null_frame(m::assert_test_results_consistent_with_plan_review_request(
+                path(a0, "bundle_dir")?,
+                c.value(a1, "plan_revision")?,
+                c.value(a2, "generation_head")?,
+            ))
+        }
+        // wrapper: the override travels as a Latin-1 string; answers `[digest, entries]`
+        "compute_bundle_id" => {
+            let over = c
+                .opt_string(a1, "manifest_content_override")?
+                .map(latin1)
+                .transpose()?;
+            outcome(
+                m::compute_bundle_id(path(a0, "bundle_dir")?, over.as_deref()),
+                |(digest, entries)| json_frame(&json!([digest, entries])),
+            )
+        }
+        "_read_manifest_binding_fields" => outcome(
+            m::read_manifest_binding_fields(path(a0, "manifest_path")?),
+            |(id, base)| json_frame(&json!({"work_item_id": id, "base_commit": base})),
+        ),
+        "_assert_manifest_binding_agrees" => null_frame(m::assert_manifest_binding_agrees(
+            path(a0, "manifest_path")?,
+            c.value(a1, "work_item_id")?,
+            c.value(a2, "base_commit")?,
+        )),
+        "read_manifest_identifiers" => outcome(
+            m::read_manifest_identifiers(path(a0, "manifest_path")?),
+            |p| json_frame(&pairs(p)),
+        ),
+        "read_plan_stage_manifest_fields" => outcome(
+            m::read_plan_stage_manifest_fields(path(a0, "manifest_path")?),
+            |v| json_frame(&v),
+        ),
+        "read_plan_stage_manifest_base_commit" => outcome(
+            m::read_plan_stage_manifest_base_commit(path(a0, "manifest_path")?),
+            opt_str_frame,
+        ),
+        // wrapper: the frozenset is answered as a sorted list (its order follows the hash seed)
+        "read_plan_stage_manifest_protected_paths" => outcome(
+            m::read_plan_stage_manifest_protected_paths(path(a0, "manifest_path")?),
+            |p| {
+                json_frame(&p.map_or(Value::Null, |mut v| {
+                    v.sort();
+                    json!(v)
+                }))
+            },
+        ),
+        // wrapper: scratch directories go under `tmp_root` (created, removed again), named
+        // `tmp00000001`, `tmp00000002`, ... (D-005)
+        "compute_archived_bundle_id" => {
+            let root = std::path::PathBuf::from(c.string(a1, "tmp_root")?);
+            std::fs::create_dir_all(&root).map_err(|e| format!("cannot create tmp_root: {e}"))?;
+            let abs = crate::temp::py_abspath(&root).map_err(|e| e.to_string())?;
+            let temp = crate::temp::FixedRootTemp::new(abs);
+            let frame = outcome(
+                m::compute_archived_bundle_id(path(a0, "archive_path")?, &temp),
+                str_frame,
+            );
+            let _ = std::fs::remove_dir(&root);
+            frame
+        }
+        "assert_review_request_states_review_content_id" => {
+            null_frame(m::assert_review_request_states_review_content_id(
+                path(a0, "bundle_dir")?,
+                c.value(a1, "review_content_id")?,
+            ))
+        }
         _ => return Ok(None),
     };
     Ok(Some(frame))

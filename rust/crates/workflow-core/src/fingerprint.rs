@@ -11,11 +11,11 @@
 use std::collections::BTreeMap;
 
 use serde_json::Value;
-use sha2::{Digest, Sha256};
 
 use crate::errors::{Attr, WorkflowError};
 use crate::fingerprint_constants as c;
 use crate::json::compact_sorted_ascii_bytes;
+use crate::pyfmt::digest::sha256_hex;
 use crate::pyfmt::{
     is_space, posix_join, py_eq, py_int, py_repr_value, py_str_value, py_type_name,
 };
@@ -735,48 +735,43 @@ pub struct BundleFile {
     pub content: Vec<u8>,
 }
 
-fn sha256_hex(bytes: &[u8]) -> String {
-    Sha256::digest(bytes)
-        .iter()
-        .map(|b| format!("{b:02x}"))
-        .collect()
+/// One file of `compute_bundle_id`'s walk, after it was read: the `{"mode", "sha256"}` entry of
+/// `content` (already replaced by the manifest override when the caller uses one for
+/// `MANIFEST.md`), with `CHANGED_FILES.txt`'s header normalised, `MANIFEST.md`'s own `bundle_id`
+/// line stripped and any other file's `bundle_id` line refused, in the Python order.
+pub fn bundle_entry(rel: &str, executable: bool, mut content: Vec<u8>) -> Fallible<Value> {
+    if rel == "CHANGED_FILES.txt" {
+        content = normalize_changed_files_header(&content)?;
+    }
+    if rel == c::MANIFEST_FILENAME {
+        content = strip_manifest_self_reference(&content)?;
+    } else {
+        reject_foreign_bundle_id_field(rel, &content)?;
+    }
+    Ok(entry_value(executable, &content))
 }
 
-/// The in-memory core of `compute_bundle_id(bundle_dir, manifest_content_override=...)`: the
-/// digest and the `{rel: {"mode", "sha256"}}` entries of `files` (in the order the caller walked
-/// them), without touching a file system. The Python walk is `sorted(p.rglob("*"))`, which orders
-/// `Path` objects by path parts: the 2b walker must feed files sorted by parts (`a/b` before `a-b`),
-/// not by the joined string; the order decides which error is raised first.
-pub fn bundle_id_from_files(
-    files: &[BundleFile],
+fn entry_value(executable: bool, content: &[u8]) -> Value {
+    serde_json::json!({
+        "mode": if executable { "100755" } else { "100644" },
+        "sha256": sha256_hex(content),
+    })
+}
+
+/// The closing steps of `compute_bundle_id`: a `MANIFEST.md` that exists only as the override is
+/// represented from the override alone, a missing required file refuses, and the digest is the
+/// sha256 of the canonical JSON of `entries`.
+pub fn finish_bundle_id(
+    mut entries: BTreeMap<String, Value>,
     manifest_content_override: Option<&[u8]>,
 ) -> Fallible<(String, Value)> {
-    let mut entries: BTreeMap<String, Value> = BTreeMap::new();
-    let entry = |executable: bool, content: &[u8]| {
-        serde_json::json!({
-            "mode": if executable { "100755" } else { "100644" },
-            "sha256": sha256_hex(content),
-        })
-    };
-    for file in files {
-        let mut content = match (file.rel.as_str(), manifest_content_override) {
-            (c::MANIFEST_FILENAME, Some(over)) => over.to_vec(),
-            _ => file.content.clone(),
-        };
-        if file.rel == "CHANGED_FILES.txt" {
-            content = normalize_changed_files_header(&content)?;
-        }
-        if file.rel == c::MANIFEST_FILENAME {
-            content = strip_manifest_self_reference(&content)?;
-        } else {
-            reject_foreign_bundle_id_field(&file.rel, &content)?;
-        }
-        entries.insert(file.rel.clone(), entry(file.executable, &content));
-    }
     if let Some(over) = manifest_content_override {
         if !entries.contains_key(c::MANIFEST_FILENAME) {
             let stripped = strip_manifest_self_reference(over)?;
-            entries.insert(c::MANIFEST_FILENAME.to_string(), entry(false, &stripped));
+            entries.insert(
+                c::MANIFEST_FILENAME.to_string(),
+                entry_value(false, &stripped),
+            );
         }
     }
     let missing: Vec<String> = c::REQUIRED_BUNDLE_FILES
@@ -795,6 +790,30 @@ pub fn bundle_id_from_files(
         sha256_hex(&canonical_json(&value).expect("bundle entries hold only strings")),
         value,
     ))
+}
+
+/// The in-memory core of `compute_bundle_id(bundle_dir, manifest_content_override=...)`: the
+/// digest and the `{rel: {"mode", "sha256"}}` entries of `files` (in the order the caller walked
+/// them), without touching a file system. The Python walk is `sorted(p.rglob("*"))`, which orders
+/// `Path` objects by path parts: the walker must feed files sorted by parts (`a/b` before `a-b`),
+/// not by the joined string; the order decides which error is raised first. The walker with the
+/// file system is `fingerprint_manifest::compute_bundle_id` (step 2b-iii).
+pub fn bundle_id_from_files(
+    files: &[BundleFile],
+    manifest_content_override: Option<&[u8]>,
+) -> Fallible<(String, Value)> {
+    let mut entries: BTreeMap<String, Value> = BTreeMap::new();
+    for file in files {
+        let content = match (file.rel.as_str(), manifest_content_override) {
+            (c::MANIFEST_FILENAME, Some(over)) => over.to_vec(),
+            _ => file.content.clone(),
+        };
+        entries.insert(
+            file.rel.clone(),
+            bundle_entry(&file.rel, file.executable, content)?,
+        );
+    }
+    finish_bundle_id(entries, manifest_content_override)
 }
 
 /// One section of `CHANGES_SINCE_REVIEW.md`: a reason (the stage has no basis) or a basis.

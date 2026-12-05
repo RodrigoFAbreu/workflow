@@ -1,0 +1,22 @@
+{
+  "id": "fp-man-stage-plan-fullwidth-digits",
+  "kind": "function",
+  "description": "fullwidth digits, mismatch shows the raw text",
+  "function": {
+    "python": "parity_wrappers.fp_assert_stage_completeness",
+    "rust_op": "fingerprint.assert_stage_completeness",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bd",
+    "plan"
+  ],
+  "kwargs": {
+    "plan_revision": 5
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

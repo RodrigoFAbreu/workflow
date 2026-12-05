@@ -1,0 +1,7 @@
+#exception
+ReadError: file could not be opened successfully:
+- method gz: ReadError('empty file')
+- method bz2: ReadError('not a bzip2 file')
+- method xz: ReadError('not an lzma file')
+- method zst: ReadError('not a zstd file')
+- method tar: ReadError('truncated header')

@@ -1,0 +1,7 @@
+#exception
+ReadError: file could not be opened successfully:
+- method gz: ReadError('not a gzip file')
+- method bz2: ReadError('not a bzip2 file')
+- method xz: ReadError('empty file')
+- method zst: ReadError('not a zstd file')
+- method tar: ReadError('bad checksum')

@@ -1,0 +1,21 @@
+{
+  "id": "fp-man-bundle-id-error-then-unreadable",
+  "kind": "function",
+  "description": "the foreign id is found before the unreadable file is reached",
+  "function": {
+    "python": "parity_wrappers.fp_compute_bundle_id",
+    "rust_op": "fingerprint.compute_bundle_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bd"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "bd/b": "0o000"
+  }
+}

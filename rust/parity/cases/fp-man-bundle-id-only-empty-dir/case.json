@@ -1,0 +1,24 @@
+{
+  "id": "fp-man-bundle-id-only-empty-dir",
+  "kind": "function",
+  "description": "an empty bundle directory: missing manifest",
+  "function": {
+    "python": "parity_wrappers.fp_after_mkdir",
+    "rust_op": "fingerprint.after_mkdir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "bd"
+    ],
+    "compute_bundle_id",
+    [
+      "bd"
+    ]
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

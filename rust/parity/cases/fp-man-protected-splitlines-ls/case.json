@@ -1,0 +1,18 @@
+{
+  "id": "fp-man-protected-splitlines-ls",
+  "kind": "function",
+  "description": "splitlines breaks at U+2028",
+  "function": {
+    "python": "parity_wrappers.fp_read_plan_stage_manifest_protected_paths",
+    "rust_op": "fingerprint.read_plan_stage_manifest_protected_paths",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bd/MANIFEST.md"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

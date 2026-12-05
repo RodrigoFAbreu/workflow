@@ -1,0 +1,21 @@
+{
+  "id": "fp-man-bundle-id-override-order-2",
+  "kind": "function",
+  "description": "MANIFEST.md sorts before z: the manifest error first",
+  "function": {
+    "python": "parity_wrappers.fp_compute_bundle_id",
+    "rust_op": "fingerprint.compute_bundle_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bd"
+  ],
+  "kwargs": {
+    "manifest_content_override": "bundle_id: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\nbundle_id: fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210\n"
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

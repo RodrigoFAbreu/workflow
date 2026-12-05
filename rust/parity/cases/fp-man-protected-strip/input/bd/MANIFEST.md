@@ -1,0 +1,3 @@
+## Protected paths
+-   spaced  
+-	tabbed	

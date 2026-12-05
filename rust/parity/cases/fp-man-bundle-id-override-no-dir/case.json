@@ -1,0 +1,21 @@
+{
+  "id": "fp-man-bundle-id-override-no-dir",
+  "kind": "function",
+  "description": "no directory at all",
+  "function": {
+    "python": "parity_wrappers.fp_compute_bundle_id",
+    "rust_op": "fingerprint.compute_bundle_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "nope"
+  ],
+  "kwargs": {
+    "manifest_content_override": "# m\n"
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
