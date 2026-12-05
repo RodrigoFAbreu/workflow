@@ -29,6 +29,7 @@ pub mod plan_guard;
 pub mod pure_state;
 pub mod pure_state_ops;
 pub mod pure_state_ops2;
+pub mod pure_state_ops3;
 pub mod pyconst;
 pub mod pyfmt;
 pub mod pyjson;

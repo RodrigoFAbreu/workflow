@@ -1624,3 +1624,12 @@ def g5c_identity_reference_admits(repo_root, work_item_id, checkpoint_id=None, s
             user_authorization=literal, evidence=ev)
     return _evidence(lambda: ws.identity_reference_admits(
         Path(repo_root), work_item_id, checkpoint_id, state_rel_path=state_rel_path))
+
+
+# --- validate_state and its closure (port slice 3b) -----------------------------------------
+# `repo_root` travels as `str`; every wrapper only converts and calls the real function.
+
+
+def ps_validate_state(state, registry=None, repo_root=None):
+    return workflow_state.validate_state(
+        state, registry=registry, repo_root=None if repo_root is None else Path(repo_root))
