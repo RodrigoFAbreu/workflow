@@ -1,0 +1,23 @@
+{
+  "id": "ps-validate-approval-record-record-dict",
+  "kind": "function",
+  "description": "record-dict",
+  "function": {
+    "python": "workflow_state.validate_approval_record",
+    "rust_op": "pure_state.validate_approval_record",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "a": 1
+    }
+  ],
+  "kwargs": {
+    "stage": "plan"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

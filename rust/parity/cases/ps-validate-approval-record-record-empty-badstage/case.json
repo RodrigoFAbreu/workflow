@@ -1,0 +1,21 @@
+{
+  "id": "ps-validate-approval-record-record-empty-badstage",
+  "kind": "function",
+  "description": "record-empty-badstage",
+  "function": {
+    "python": "workflow_state.validate_approval_record",
+    "rust_op": "pure_state.validate_approval_record",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ""
+  ],
+  "kwargs": {
+    "stage": "nope"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

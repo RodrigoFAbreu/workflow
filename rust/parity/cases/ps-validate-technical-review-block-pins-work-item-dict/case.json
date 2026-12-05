@@ -1,0 +1,21 @@
+{
+  "id": "ps-validate-technical-review-block-pins-work-item-dict",
+  "kind": "function",
+  "description": "work-item-dict",
+  "function": {
+    "python": "workflow_state._validate_technical_review_block_pins",
+    "rust_op": "pure_state._validate_technical_review_block_pins",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "a": 1
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

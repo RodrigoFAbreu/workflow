@@ -1,0 +1,54 @@
+{
+  "id": "ps-validate-implementation-review-stages-id-value-list-bad-version",
+  "kind": "function",
+  "description": "id-value-list-bad-version",
+  "function": {
+    "python": "workflow_state._validate_implementation_review_stages",
+    "rust_op": "pure_state._validate_implementation_review_stages",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": [
+        "a"
+      ],
+      "work_item_type": "process",
+      "work_item_kind": "process",
+      "phase": "IMPLEMENTING",
+      "feedback_layout": "scoped",
+      "governing_workflow_version": "9",
+      "plan_revision": 1,
+      "plan_path": null,
+      "registry_path": null,
+      "mapping_path": null,
+      "parent_work_item_id": null,
+      "checkpoints": {
+        "CP1": {
+          "status": "COMPLETE",
+          "depends_on": []
+        },
+        "CP2": {
+          "status": "IN_PROGRESS"
+        }
+      },
+      "plan_review_stages": null,
+      "implementation_review_stages": {
+        "LOCAL_MODEL_IMPLEMENTATION_REVIEW": {
+          "bundle_id": "b1",
+          "verdict": "APPROVE",
+          "round": 1,
+          "completed_at": "t"
+        }
+      },
+      "technical_review_block_pins": null,
+      "plan_approval": null,
+      "technical_approval": null
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

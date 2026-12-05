@@ -1,0 +1,21 @@
+{
+  "id": "ps-validate-state-work-items-missing",
+  "kind": "function",
+  "description": "work-items-missing",
+  "function": {
+    "python": "parity_wrappers.ps_validate_state",
+    "rust_op": "pure_state.validate_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

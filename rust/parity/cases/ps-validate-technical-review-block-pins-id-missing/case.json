@@ -1,0 +1,21 @@
+{
+  "id": "ps-validate-technical-review-block-pins-id-missing",
+  "kind": "function",
+  "description": "id-missing",
+  "function": {
+    "python": "workflow_state._validate_technical_review_block_pins",
+    "rust_op": "pure_state._validate_technical_review_block_pins",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "technical_review_block_pins": "x"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

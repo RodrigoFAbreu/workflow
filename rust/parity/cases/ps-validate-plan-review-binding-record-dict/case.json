@@ -1,0 +1,24 @@
+{
+  "id": "ps-validate-plan-review-binding-record-dict",
+  "kind": "function",
+  "description": "record-dict",
+  "function": {
+    "python": "workflow_state._validate_plan_review_binding",
+    "rust_op": "pure_state._validate_plan_review_binding",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi-1",
+    {
+      "plan_review_binding": {
+        "a": 1
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ps-validate-plan-review-binding-bound-consumed-list",
+  "kind": "function",
+  "description": "bound-consumed-list",
+  "function": {
+    "python": "workflow_state._validate_plan_review_binding",
+    "rust_op": "pure_state._validate_plan_review_binding",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi-1",
+    {
+      "plan_review_binding": {
+        "status": "BOUND",
+        "at": "t",
+        "consumed": [
+          1
+        ],
+        "published": null,
+        "bound": {
+          "review_content_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "bundle_id": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210",
+          "plan_revision": 3
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

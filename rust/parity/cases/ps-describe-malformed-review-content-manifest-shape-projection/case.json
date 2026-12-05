@@ -1,0 +1,26 @@
+{
+  "id": "ps-describe-malformed-review-content-manifest-shape-projection",
+  "kind": "function",
+  "description": "projection",
+  "function": {
+    "python": "workflow_state._describe_malformed_review_content_manifest_shape",
+    "rust_op": "pure_state._describe_malformed_review_content_manifest_shape",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "review_content_manifest": [
+        {
+          "path": "a"
+        }
+      ],
+      "review_content_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ps-validate-ledger-entry-audit-entry-neg",
+  "kind": "function",
+  "description": "entry-neg",
+  "function": {
+    "python": "workflow_state._validate_ledger_entry_audit",
+    "rust_op": "pure_state._validate_ledger_entry_audit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "lab",
+    -3
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

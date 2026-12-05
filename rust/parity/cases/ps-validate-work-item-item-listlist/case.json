@@ -1,0 +1,24 @@
+{
+  "id": "ps-validate-work-item-item-listlist",
+  "kind": "function",
+  "description": "item-listlist",
+  "function": {
+    "python": "workflow_state._validate_work_item",
+    "rust_op": "pure_state._validate_work_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi-1",
+    [
+      [
+        1
+      ]
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

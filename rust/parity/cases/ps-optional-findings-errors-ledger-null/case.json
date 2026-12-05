@@ -1,0 +1,19 @@
+{
+  "id": "ps-optional-findings-errors-ledger-null",
+  "kind": "function",
+  "description": "ledger-null",
+  "function": {
+    "python": "workflow_state.optional_findings_errors",
+    "rust_op": "pure_state.optional_findings_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    null
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

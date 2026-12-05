@@ -1,0 +1,61 @@
+{
+  "id": "ps-validate-work-item-sub-tech-approval-ok",
+  "kind": "function",
+  "description": "sub-tech-approval-ok",
+  "function": {
+    "python": "workflow_state._validate_work_item",
+    "rust_op": "pure_state._validate_work_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi-1",
+    {
+      "work_item_id": "wi-1",
+      "work_item_type": "process",
+      "work_item_kind": "process",
+      "phase": "IMPLEMENTING",
+      "feedback_layout": "scoped",
+      "governing_workflow_version": "2.2",
+      "plan_revision": 1,
+      "plan_path": null,
+      "registry_path": null,
+      "mapping_path": null,
+      "parent_work_item_id": null,
+      "checkpoints": {
+        "CP1": {
+          "status": "COMPLETE",
+          "depends_on": []
+        },
+        "CP2": {
+          "status": "IN_PROGRESS"
+        }
+      },
+      "plan_review_stages": null,
+      "implementation_review_stages": null,
+      "technical_review_block_pins": null,
+      "plan_approval": null,
+      "technical_approval": {
+        "status": "CURRENT",
+        "basis": "EXTERNAL_APPROVE",
+        "reviewed_bundle_id": "b1",
+        "approved_review_content_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "review_content_manifest": [
+          {
+            "path": "a.txt"
+          }
+        ],
+        "reviewed_content_commit": "c",
+        "legacy_evidence": null,
+        "user_confirmation": "approved",
+        "waived_guarantees": [],
+        "recorded_at": "2026-01-01T00:00:00Z"
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

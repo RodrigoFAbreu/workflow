@@ -1,0 +1,21 @@
+{
+  "id": "ps-validate-approval-record-record-int-badstage",
+  "kind": "function",
+  "description": "record-int-badstage",
+  "function": {
+    "python": "workflow_state.validate_approval_record",
+    "rust_op": "pure_state.validate_approval_record",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    5
+  ],
+  "kwargs": {
+    "stage": "nope"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

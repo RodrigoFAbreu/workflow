@@ -1,0 +1,20 @@
+{
+  "id": "ps-validate-plan-review-binding-work-item-neg",
+  "kind": "function",
+  "description": "work-item-neg",
+  "function": {
+    "python": "workflow_state._validate_plan_review_binding",
+    "rust_op": "pure_state._validate_plan_review_binding",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi-1",
+    -3
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

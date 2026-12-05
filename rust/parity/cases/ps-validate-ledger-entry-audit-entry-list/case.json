@@ -1,0 +1,22 @@
+{
+  "id": "ps-validate-ledger-entry-audit-entry-list",
+  "kind": "function",
+  "description": "entry-list",
+  "function": {
+    "python": "workflow_state._validate_ledger_entry_audit",
+    "rust_op": "pure_state._validate_ledger_entry_audit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "lab",
+    [
+      1
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

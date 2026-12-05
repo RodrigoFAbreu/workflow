@@ -1,0 +1,27 @@
+{
+  "id": "ps-describe-malformed-review-content-manifest-shape-ok-entries",
+  "kind": "function",
+  "description": "ok-entries",
+  "function": {
+    "python": "workflow_state._describe_malformed_review_content_manifest_shape",
+    "rust_op": "pure_state._describe_malformed_review_content_manifest_shape",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "path": "a"
+      },
+      {
+        "path": 1,
+        "x": 2
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

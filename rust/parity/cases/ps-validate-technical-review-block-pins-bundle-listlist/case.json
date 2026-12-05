@@ -1,0 +1,55 @@
+{
+  "id": "ps-validate-technical-review-block-pins-bundle-listlist",
+  "kind": "function",
+  "description": "bundle-listlist",
+  "function": {
+    "python": "workflow_state._validate_technical_review_block_pins",
+    "rust_op": "pure_state._validate_technical_review_block_pins",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1",
+      "work_item_type": "process",
+      "work_item_kind": "process",
+      "phase": "IMPLEMENTING",
+      "feedback_layout": "scoped",
+      "governing_workflow_version": "2.2",
+      "plan_revision": 1,
+      "plan_path": null,
+      "registry_path": null,
+      "mapping_path": null,
+      "parent_work_item_id": null,
+      "checkpoints": {
+        "CP1": {
+          "status": "COMPLETE",
+          "depends_on": []
+        },
+        "CP2": {
+          "status": "IN_PROGRESS"
+        }
+      },
+      "plan_review_stages": null,
+      "implementation_review_stages": null,
+      "technical_review_block_pins": [
+        {
+          "bundle_id": [
+            [
+              1
+            ]
+          ],
+          "review_content_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "recorded_at": "t"
+        }
+      ],
+      "plan_approval": null,
+      "technical_approval": null
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

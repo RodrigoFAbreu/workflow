@@ -1,0 +1,31 @@
+{
+  "id": "ps-validate-plan-review-binding-case-published-id-newline",
+  "kind": "function",
+  "description": "case-published-id-newline",
+  "function": {
+    "python": "workflow_state._validate_plan_review_binding",
+    "rust_op": "pure_state._validate_plan_review_binding",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi-1",
+    {
+      "plan_review_binding": {
+        "status": "PUBLISHED",
+        "at": "t",
+        "consumed": null,
+        "published": {
+          "review_content_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\n",
+          "plan_revision": 1
+        },
+        "bound": null
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

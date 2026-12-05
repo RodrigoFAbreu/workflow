@@ -1,0 +1,19 @@
+{
+  "id": "ps-optional-findings-errors-ledger-int",
+  "kind": "function",
+  "description": "ledger-int",
+  "function": {
+    "python": "workflow_state.optional_findings_errors",
+    "rust_op": "pure_state.optional_findings_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    5
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

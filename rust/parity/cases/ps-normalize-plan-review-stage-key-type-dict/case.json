@@ -1,0 +1,21 @@
+{
+  "id": "ps-normalize-plan-review-stage-key-type-dict",
+  "kind": "function",
+  "description": "type-dict",
+  "function": {
+    "python": "workflow_state._normalize_plan_review_stage_key",
+    "rust_op": "pure_state._normalize_plan_review_stage_key",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "a": 1
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

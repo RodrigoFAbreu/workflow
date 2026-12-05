@@ -1,0 +1,29 @@
+{
+  "id": "ps-reopenings-errors-entry-emptylist",
+  "kind": "function",
+  "description": "entry-emptylist",
+  "function": {
+    "python": "workflow_state.reopenings_errors",
+    "rust_op": "pure_state.reopenings_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      []
+    ],
+    {
+      "pr_keys": {
+        "reopened_for": [
+          "k1",
+          "k2"
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

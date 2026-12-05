@@ -1,0 +1,21 @@
+{
+  "id": "ps-validate-gate-policy-state-fields-state-list",
+  "kind": "function",
+  "description": "state-list",
+  "function": {
+    "python": "workflow_state._validate_gate_policy_state_fields",
+    "rust_op": "pure_state._validate_gate_policy_state_fields",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      1
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

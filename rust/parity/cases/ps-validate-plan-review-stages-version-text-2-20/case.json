@@ -1,0 +1,52 @@
+{
+  "id": "ps-validate-plan-review-stages-version-text-2-20",
+  "kind": "function",
+  "description": "version-text-2-20",
+  "function": {
+    "python": "workflow_state._validate_plan_review_stages",
+    "rust_op": "pure_state._validate_plan_review_stages",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1",
+      "work_item_type": "process",
+      "work_item_kind": "process",
+      "phase": "IMPLEMENTING",
+      "feedback_layout": "scoped",
+      "governing_workflow_version": "2.20",
+      "plan_revision": 1,
+      "plan_path": null,
+      "registry_path": null,
+      "mapping_path": null,
+      "parent_work_item_id": null,
+      "checkpoints": {
+        "CP1": {
+          "status": "COMPLETE",
+          "depends_on": []
+        },
+        "CP2": {
+          "status": "IN_PROGRESS"
+        }
+      },
+      "plan_review_stages": {
+        "LOCAL_MODEL_PLAN_REVIEW": {
+          "bundle_id": "b1",
+          "verdict": "APPROVE",
+          "round": 1,
+          "completed_at": "t"
+        }
+      },
+      "implementation_review_stages": null,
+      "technical_review_block_pins": null,
+      "plan_approval": null,
+      "technical_approval": null
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

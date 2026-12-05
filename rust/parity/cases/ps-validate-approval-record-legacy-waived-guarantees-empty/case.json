@@ -1,0 +1,34 @@
+{
+  "id": "ps-validate-approval-record-legacy-waived-guarantees-empty",
+  "kind": "function",
+  "description": "legacy-waived-guarantees-empty",
+  "function": {
+    "python": "workflow_state.validate_approval_record",
+    "rust_op": "pure_state.validate_approval_record",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "status": "CURRENT",
+      "basis": "LEGACY_V1",
+      "reviewed_bundle_id": null,
+      "approved_review_content_id": null,
+      "review_content_manifest": null,
+      "reviewed_content_commit": null,
+      "legacy_evidence": {
+        "note": "x"
+      },
+      "user_confirmation": "approved",
+      "waived_guarantees": "",
+      "recorded_at": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "kwargs": {
+    "stage": "plan"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ps-validate-policy-satisfied-confirmation-nested-digest",
+  "kind": "function",
+  "description": "nested-digest",
+  "function": {
+    "python": "workflow_state.validate_policy_satisfied_confirmation",
+    "rust_op": "pure_state.validate_policy_satisfied_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "x",
+    [
+      1,
+      "a",
+      null,
+      true
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

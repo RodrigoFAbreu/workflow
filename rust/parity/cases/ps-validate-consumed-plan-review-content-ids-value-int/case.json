@@ -1,0 +1,22 @@
+{
+  "id": "ps-validate-consumed-plan-review-content-ids-value-int",
+  "kind": "function",
+  "description": "value-int",
+  "function": {
+    "python": "workflow_state._validate_consumed_plan_review_content_ids",
+    "rust_op": "pure_state._validate_consumed_plan_review_content_ids",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi-1",
+    {
+      "consumed_plan_review_content_ids": 5
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

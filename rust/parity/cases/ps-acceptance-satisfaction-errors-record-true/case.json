@@ -1,0 +1,19 @@
+{
+  "id": "ps-acceptance-satisfaction-errors-record-true",
+  "kind": "function",
+  "description": "record-true",
+  "function": {
+    "python": "workflow_state.acceptance_satisfaction_errors",
+    "rust_op": "pure_state.acceptance_satisfaction_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    true
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

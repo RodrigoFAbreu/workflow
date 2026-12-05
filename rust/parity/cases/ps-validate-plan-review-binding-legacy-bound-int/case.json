@@ -1,0 +1,32 @@
+{
+  "id": "ps-validate-plan-review-binding-legacy-bound-int",
+  "kind": "function",
+  "description": "legacy-bound-int",
+  "function": {
+    "python": "workflow_state._validate_plan_review_binding",
+    "rust_op": "pure_state._validate_plan_review_binding",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi-1",
+    {
+      "plan_review_binding": {
+        "status": "CONSUMED",
+        "at": "t",
+        "consumed": {
+          "review_content_id": null,
+          "plan_revision": 2,
+          "legacy": true
+        },
+        "published": null,
+        "bound": 5
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

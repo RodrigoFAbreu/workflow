@@ -1,0 +1,34 @@
+{
+  "id": "ps-optional-findings-errors-e-digest-str",
+  "kind": "function",
+  "description": "e-digest-str",
+  "function": {
+    "python": "workflow_state.optional_findings_errors",
+    "rust_op": "pure_state.optional_findings_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "F-0306a0b1a9bc": {
+        "digest": "x",
+        "text": "a finding",
+        "raised": [
+          {
+            "stage": "plan",
+            "role": "local",
+            "round": 1,
+            "review_content_id": "r",
+            "verdict": "APPROVE",
+            "at": "t"
+          }
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
