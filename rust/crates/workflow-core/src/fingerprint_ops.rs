@@ -849,6 +849,258 @@ fn manifest_call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
                 c.value(a1, "review_content_id")?,
             ))
         }
+        _ => return staging_call(name, c),
+    };
+    Ok(Some(frame))
+}
+
+/// The `metadata` argument of the plan-stage wrappers: `{"plan_path", "plan_revision",
+/// "protected_paths"}` (the wrapper builds the `PlanStageMetadata` from it).
+struct StageMetadata {
+    plan_path: String,
+    plan_revision: Value,
+    protected_paths: Vec<String>,
+}
+
+impl StageMetadata {
+    fn of(call: &Call, index: Option<usize>) -> Result<Self, BadArgs> {
+        let m = call
+            .value(index, "metadata")?
+            .as_object()
+            .ok_or("argument metadata must be an object")?;
+        Ok(StageMetadata {
+            plan_path: m
+                .get("plan_path")
+                .and_then(Value::as_str)
+                .ok_or("metadata.plan_path must be a string")?
+                .to_owned(),
+            plan_revision: m
+                .get("plan_revision")
+                .cloned()
+                .ok_or("metadata lacks plan_revision")?,
+            protected_paths: m
+                .get("protected_paths")
+                .and_then(Value::as_array)
+                .ok_or("metadata.protected_paths must be a list")?
+                .iter()
+                .map(|v| {
+                    v.as_str()
+                        .map(str::to_owned)
+                        .ok_or("metadata.protected_paths holds a non-string")
+                })
+                .collect::<Result<_, _>>()?,
+        })
+    }
+
+    fn fields(&self) -> crate::fingerprint_staging::PlanStageFields<'_> {
+        crate::fingerprint_staging::PlanStageFields {
+            plan_path: &self.plan_path,
+            plan_revision: &self.plan_revision,
+            protected_paths: &self.protected_paths,
+        }
+    }
+}
+
+/// The `fingerprint_staging` ops (step 2b-ii): the arguments of the Python wrappers `fp_*` in
+/// `rust/parity/adapters/parity_wrappers.py`; paths are relative to the case's working directory.
+fn staging_call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
+    use crate::fingerprint_staging as st;
+    use std::path::Path;
+    let (a0, a1, a2) = (Some(0), Some(1), Some(2));
+    let path = |index: Option<usize>, arg: &str| -> Result<&Path, BadArgs> {
+        Ok(Path::new(c.string(index, arg)?))
+    };
+    // A non-string work item id fails in the function's first step, whichever function it is.
+    macro_rules! with_id {
+        ($id:ident, $body:expr) => {{
+            let v = c.value(a1, "work_item_id")?;
+            match v.as_str() {
+                Some($id) => $body,
+                None => null_frame(fp::validate_work_item_id(v)),
+            }
+        }};
+    }
+    // The token travels as any value: a non-string or malformed one is the id check's then the token's refusal.
+    macro_rules! with_token {
+        ($id:ident, $token:ident, $body:expr) => {{
+            let v = c.value(a1, "work_item_id")?;
+            let t = c.value(a2, "token")?;
+            match v.as_str() {
+                None => null_frame(fp::validate_work_item_id(v)),
+                Some($id) => match fp::validate_staging_token($id, t) {
+                    Err(e) => null_frame(Err(e)),
+                    Ok($token) => $body,
+                },
+            }
+        }};
+    }
+    let opt_str = |v: Option<&Value>| -> Result<Option<String>, BadArgs> {
+        match v {
+            None | Some(Value::Null) => Ok(None),
+            Some(Value::String(s)) => Ok(Some(s.clone())),
+            Some(_) => Err("argument must be a string or null".to_owned()),
+        }
+    };
+    let frame = match name {
+        "capture_plan_stage_pin" => {
+            let meta = StageMetadata::of(c, a2)?;
+            let pin_dir = opt_str(c.get(Some(3), "pin_dir"))?;
+            path_frame(st::capture_plan_stage_pin(
+                path(a0, "repo_root")?,
+                c.string(a1, "work_item_id")?,
+                &meta.fields(),
+                pin_dir.as_deref().map(Path::new),
+            ))
+        }
+        "derive_plan_stage_document" => {
+            let meta = StageMetadata::of(c, a2)?;
+            null_frame(st::derive_plan_stage_document(
+                path(a0, "pin_dir")?,
+                path(a1, "bundle_dir")?,
+                &meta.fields(),
+            ))
+        }
+        "refresh_files_copy_from_pin" => {
+            let meta = StageMetadata::of(c, a2)?;
+            null_frame(st::refresh_files_copy_from_pin(
+                path(a0, "pin_dir")?,
+                path(a1, "bundle_dir")?,
+                &meta.fields(),
+            ))
+        }
+        "assert_plan_stage_document_matches_pin" => {
+            let meta = StageMetadata::of(c, a2)?;
+            null_frame(st::assert_plan_stage_document_matches_pin(
+                path(a0, "pin_dir")?,
+                path(a1, "bundle_dir")?,
+                &meta.fields(),
+                path(Some(3), "archive_extracted_root")?,
+            ))
+        }
+        "remove_leftover_plan_stage_staging" => with_id!(
+            id,
+            outcome(
+                st::remove_leftover_plan_stage_staging(path(a0, "repo_root")?, id),
+                |names| json_frame(&json!(names))
+            )
+        ),
+        "discard_plan_stage_staging" => with_token!(
+            id,
+            token,
+            null_frame(st::discard_plan_stage_staging(
+                path(a0, "repo_root")?,
+                id,
+                token
+            ))
+        ),
+        "_promote_plan_stage_staging" => with_token!(
+            id,
+            token,
+            null_frame(st::promote_plan_stage_staging(
+                path(a0, "repo_root")?,
+                id,
+                token
+            ))
+        ),
+        "seed_plan_review_inputs" => with_id!(
+            id,
+            outcome(
+                st::seed_plan_review_inputs(path(a0, "repo_root")?, id, path(a2, "bundle_dir")?),
+                |sources| json_frame(&Value::Object(
+                    sources.into_iter().map(|(k, v)| (k, json!(v))).collect()
+                ))
+            )
+        ),
+        // wrapper: `only_state_revision` is an int or None; answers None
+        "remove_stage_baseline" => {
+            let only = match c.get(Some(3), "only_state_revision") {
+                None | Some(Value::Null) => None,
+                Some(v) => Some(
+                    crate::pyfmt::conv::PyInt::from_value(v)
+                        .ok_or("argument only_state_revision must be an int or null")?,
+                ),
+            };
+            st::remove_stage_baseline(
+                path(a0, "repo_root")?,
+                c.string(a1, "work_item_id")?,
+                c.string(a2, "role")?,
+                only.as_ref(),
+            );
+            json_frame(&Value::Null)
+        }
+        "_read_stage_baseline_state_revision" => json_frame(
+            &st::read_stage_baseline_state_revision(path(a0, "role_dir")?)
+                .map_or(Value::Null, |n| n.to_value()),
+        ),
+        // wrapper: `uuid.uuid4().hex` is the counter 1, 2, ... (D-005); the warning goes to stderr
+        "record_stage_baseline" => {
+            let arg = |i: usize, n: &str| c.value(Some(i), n);
+            let state_revision = crate::pyfmt::conv::PyInt::from_value(arg(12, "state_revision")?)
+                .ok_or("argument state_revision must be an int")?;
+            let baseline = st::StageBaseline {
+                stage: c.string(Some(2), "stage")?,
+                role: c.string(Some(3), "role")?,
+                verdict: c.string(Some(4), "verdict")?,
+                review_content_id: c.string(Some(5), "review_content_id")?,
+                bundle_id: c.opt_string(Some(6), "bundle_id")?,
+                revision: arg(7, "revision")?,
+                reviewed_implementation_head: c
+                    .opt_string(Some(8), "reviewed_implementation_head")?,
+                classification: arg(9, "classification")?,
+                verdict_text: c.string(Some(10), "verdict_text")?,
+                now: c.string(Some(11), "now")?,
+                state_revision: &state_revision,
+            };
+            // A non-string id fails the first step (`validate_work_item_id`): one warning, `False`.
+            let id_value = c.value(a1, "work_item_id")?;
+            let recorded = match id_value.as_str() {
+                Some(id) => st::record_stage_baseline(
+                    path(a0, "repo_root")?,
+                    id,
+                    &baseline,
+                    &crate::ids::SequenceIds::new(),
+                    &mut std::io::stderr(),
+                ),
+                None => {
+                    if let Err(e) = fp::validate_work_item_id(id_value) {
+                        eprintln!(
+                            "warning: stage baseline not recorded ({}: {})",
+                            e.class(),
+                            e.message()
+                        );
+                    }
+                    false
+                }
+            };
+            json_frame(&json!(recorded))
+        }
+        // a non-string id is refused by `resolve_feedback_dir`, after the `None` shortcut
+        "_previous_findings_text" => {
+            let previous = c.opt_string(a2, "previous_id")?;
+            let id_value = c.value(a1, "work_item_id")?;
+            match (id_value.as_str(), previous) {
+                (Some(id), previous) => outcome(
+                    st::previous_findings_text(path(a0, "repo_root")?, id, previous),
+                    str_frame,
+                ),
+                (None, None) => str_frame(crate::fingerprint_constants::_CHANGES_NOT_AVAILABLE),
+                (None, Some(_)) => null_frame(fp::validate_work_item_id(id_value)),
+            }
+        }
+        // wrapper: answers `[[rel, str(entry)], ...]` sorted (the walk order is the file system's)
+        "_pin_files" => outcome(st::pin_files(path(a0, "pin_dir")?), |files| {
+            let mut pairs: Vec<[String; 2]> = files
+                .iter()
+                .map(|f| {
+                    [
+                        crate::pyfmt::os::path_text(&f.rel),
+                        crate::pyfmt::os::path_text(&f.source),
+                    ]
+                })
+                .collect();
+            pairs.sort();
+            json_frame(&json!(pairs))
+        }),
         _ => return Ok(None),
     };
     Ok(Some(frame))
