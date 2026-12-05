@@ -18,6 +18,7 @@ use workflow_core::forge::{Forge, SystemEnviron};
 use workflow_core::gate_policy_evidence_git::{self as g, ReviewGateStatusSeam};
 use workflow_core::gate_policy_history::{Gp, GpCache};
 use workflow_core::git::{GitCommand, GitOutput, GitRunner, RunFailure, SystemGit};
+use workflow_core::pure_state::approval::approval_is_current;
 use workflow_core::temp::SystemTempRoot;
 use workflow_core::wferr::Error;
 
@@ -130,7 +131,7 @@ fn fixture(dir: &Path) -> Value {
     git(dir, &["checkout", "-q", "main"]);
     write(
         dir,
-        ".ai-review/wi/REVIEW_FEEDBACK.md",
+        ".ai-review/wi/feedback/REVIEW_FEEDBACK.md",
         &format!("Status: APPROVE\nReviewed bundle ID: {}\n", "1".repeat(64)),
     );
     json!({"c0": c0, "c1": c1, "t1": t1, "c2": c2, "c3": c3, "c4": c4})
@@ -204,6 +205,14 @@ step("acceptance", lambda: g.evaluate_gate(root, state, "wi", "acceptance"))
 step("technical", lambda: g.evaluate_gate(root, state, "wi", "technical_approval"))
 step("assert", lambda: g.assert_acceptance_evidence_current(root, state, "wi"))
 step("approved", lambda: g.pr_approved_requirements(root, state, "wi"))
+step("invalidation-none", lambda: {k: list(v) if isinstance(v, tuple) else v for k, v in g.apply_invalidation(root, state, "wi", None).items()})
+step("human", lambda: g.evaluate_gate(root, {"work_items": {"wi": {**item, "governing_workflow_version": "1"}}}, "wi", "plan_approval"))
+aic = lambda wi, stage="implementation": workflow_state.approval_is_current(root, wi, stage=stage, base_commit=sha["c0"])
+step("aic-current", lambda: aic(item))
+step("aic-no-approved-id", lambda: aic({**item, "technical_approval": {"status": "CURRENT"}}))
+step("aic-no-type-no-id", lambda: aic({k: v for k, v in item.items() if k not in ("work_item_type", "work_item_id")}))
+step("aic-plan-absent", lambda: aic(item, "plan"))
+step("aic-stale", lambda: aic({**item, "technical_approval": {**item["technical_approval"], "status": "STALE"}}))
 print(json.dumps({"ident": ident, "item": item, "record": record, "query": query, "payload": payload,
                   "policy": policy, "status": status, "steps": out}, indent=2, ensure_ascii=False))
 "#;
@@ -364,6 +373,40 @@ fn rust_sequence(root: &Path, py: &Value) -> Value {
         "approved",
         g::pr_approved_requirements(cx, root, &state, &wi).map(Value::Array),
     );
+    step(
+        &mut out,
+        "invalidation-none",
+        g::apply_invalidation(cx, root, &state, &wi, &Value::Null, &Value::Null),
+    );
+    let mut v1 = item.clone();
+    v1["governing_workflow_version"] = json!("1");
+    step(
+        &mut out,
+        "human",
+        g::evaluate_gate(
+            cx,
+            &status,
+            root,
+            &json!({"work_items": {"wi": v1}}),
+            &wi,
+            &json!("plan_approval"),
+        ),
+    );
+    let aic = |wi: &Value, stage: &str| {
+        approval_is_current(&rec, root, wi, &json!(stage), &sha("c0"), "HEAD").map(Value::Bool)
+    };
+    step(&mut out, "aic-current", aic(item, "implementation"));
+    let mut no_id = item.clone();
+    no_id["technical_approval"] = json!({"status": "CURRENT"});
+    step(&mut out, "aic-no-approved-id", aic(&no_id, "implementation"));
+    let mut bare = item.clone();
+    bare.as_object_mut().unwrap().shift_remove("work_item_type");
+    bare.as_object_mut().unwrap().shift_remove("work_item_id");
+    step(&mut out, "aic-no-type-no-id", aic(&bare, "implementation"));
+    step(&mut out, "aic-plan-absent", aic(item, "plan"));
+    let mut stale = item.clone();
+    stale["technical_approval"]["status"] = json!("STALE");
+    step(&mut out, "aic-stale", aic(&stale, "implementation"));
     Value::Array(out)
 }
 

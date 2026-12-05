@@ -46,15 +46,15 @@
     },
     "setup": [
       {
-        "write": ".ai-review/wi/REVIEW_FEEDBACK.md",
+        "write": ".ai-review/wi/feedback/REVIEW_FEEDBACK.md",
         "text": "Status: APPROVE\nReviewed bundle ID: 1111111111111111111111111111111111111111111111111111111111111111\n\n## Findings\n"
       },
       {
-        "write": ".ai-review/wi/current/plan/MANIFEST.md",
+        "write": ".ai-review/wi/current/MANIFEST.md",
         "text": "m\n"
       },
       {
-        "symlink": ".ai-review/wi/current/plan/x",
+        "symlink": ".ai-review/wi/current/x",
         "to": "MANIFEST.md"
       }
     ]
