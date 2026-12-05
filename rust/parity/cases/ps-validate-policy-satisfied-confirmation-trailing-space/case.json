@@ -1,0 +1,20 @@
+{
+  "id": "ps-validate-policy-satisfied-confirmation-trailing-space",
+  "kind": "function",
+  "description": "trailing-space",
+  "function": {
+    "python": "workflow_state.validate_policy_satisfied_confirmation",
+    "rust_op": "pure_state.validate_policy_satisfied_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "policy:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef ",
+    "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

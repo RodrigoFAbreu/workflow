@@ -1,0 +1,22 @@
+{
+  "id": "ps-validate-plan-review-binding-work-item-list-with-key",
+  "kind": "function",
+  "description": "work-item-list-with-key",
+  "function": {
+    "python": "workflow_state._validate_plan_review_binding",
+    "rust_op": "pure_state._validate_plan_review_binding",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi-1",
+    [
+      "plan_review_binding"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ps-normalize-plan-review-stages-combo-legacy-both",
+  "kind": "function",
+  "description": "combo-legacy-both",
+  "function": {
+    "python": "workflow_state.normalize_plan_review_stages",
+    "rust_op": "pure_state.normalize_plan_review_stages",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "local_model_plan_review": {
+        "v": 1,
+        "w": [
+          1,
+          2
+        ]
+      },
+      "manual_external_plan_review": {
+        "v": true,
+        "w": [
+          true,
+          2
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

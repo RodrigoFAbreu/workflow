@@ -1,0 +1,19 @@
+{
+  "id": "ps-validate-implementation-review-stages-work-item-true",
+  "kind": "function",
+  "description": "work-item-true",
+  "function": {
+    "python": "workflow_state._validate_implementation_review_stages",
+    "rust_op": "pure_state._validate_implementation_review_stages",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    true
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

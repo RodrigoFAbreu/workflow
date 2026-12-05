@@ -1,0 +1,20 @@
+{
+  "id": "ps-validate-policy-satisfied-confirmation-both-quotes",
+  "kind": "function",
+  "description": "both-quotes",
+  "function": {
+    "python": "workflow_state.validate_policy_satisfied_confirmation",
+    "rust_op": "pure_state.validate_policy_satisfied_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "x",
+    "a'b\"c"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

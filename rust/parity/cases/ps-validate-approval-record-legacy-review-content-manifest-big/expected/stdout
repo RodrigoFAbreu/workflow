@@ -1,0 +1,2 @@
+#exception
+InvalidApprovalRecordError: review_content_manifest must be a flat list of {'path': ...} entries -- got a int. This is the exact shape workflow_fingerprint.compute_review_content_id_*'s own returned projection['review_content_manifest'] holds -- pass that field's value, never the whole projection object it lives inside of
