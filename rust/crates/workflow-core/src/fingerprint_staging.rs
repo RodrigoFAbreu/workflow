@@ -24,7 +24,7 @@ use crate::fingerprint_io::resolve_feedback_dir;
 use crate::fingerprint_manifest::assert_stage_completeness;
 use crate::ids::IdSource;
 use crate::pyfmt::conv::PyInt;
-use crate::pyfmt::ops::{py_key, py_sort_by_key, Hashing, PyKey};
+use crate::pyfmt::ops::{py_sort_by_key, PyDict};
 use crate::pyfmt::os::{
     exception_repr, mkdir_parents, mkdir_parents_exist_ok, mkdir_plain, oserror, oserror_repr,
     path_text, py_exists, py_is_dir, py_is_file, py_is_symlink, py_join, py_name, py_normalize,
@@ -547,34 +547,23 @@ pub fn read_stage_baseline_state_revision(role_dir: &Path) -> Option<PyInt> {
 
 /// A value of the `classification` argument: JSON, or a `dict` whose keys are decoded JSON
 /// scalars of any type (a hand-edited declaration can type a key `1`, `true` or `null`),
-/// `json.dumps(..., sort_keys=True)`-able exactly as Python does it.
-///
-/// Temporary stand-in for `pyfmt::ops::PyDict` of PR #261 (the `dict(x)` construction with its
-/// exact errors): when that lands, `Dict` should hold a `PyDict` and `Cls::dict` go.
+/// `json.dumps(..., sort_keys=True)`-able exactly as Python does it. A dict is a
+/// [`PyDict`] of nested values: `dict(pairs)` keeps the first key's spelling and the last value
+/// (`True` and `1` are one key) and refuses an unhashable key with Python's `TypeError`.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Cls {
     Json(Value),
     List(Vec<Cls>),
-    /// `dict(pairs)`: a repeated key (`True` and `1` are one) keeps the first position and
-    /// the last value; the key object is the first one's.
-    Dict(Vec<(Value, Cls)>),
+    Dict(PyDict<Cls>),
 }
 
 impl Cls {
     /// A dict from `(key, value)` pairs as `dict(pairs)` builds it; an unhashable key is the
     /// `TypeError` of the construction.
     pub fn dict(pairs: Vec<(Value, Cls)>) -> Fallible<Cls> {
-        let mut out: Vec<(Value, Cls)> = Vec::new();
-        let mut index: std::collections::HashMap<PyKey, usize> = std::collections::HashMap::new();
+        let mut out = PyDict::new();
         for (key, value) in pairs {
-            let k = py_key(&key, Hashing::DictKey)?;
-            match index.get(&k) {
-                Some(&at) => out[at].1 = value,
-                None => {
-                    index.insert(k, out.len());
-                    out.push((key, value));
-                }
-            }
+            out.insert(&key, value)?;
         }
         Ok(Cls::Dict(out))
     }
@@ -626,7 +615,8 @@ fn dumps_cls(value: &Cls) -> Fallible<Vec<u8>> {
             Ok(out)
         }
         Cls::Dict(pairs) => {
-            let keyed: Vec<(Value, &Cls)> = pairs.iter().map(|(k, v)| (k.clone(), v)).collect();
+            let keyed: Vec<(Value, &Cls)> =
+                pairs.items().iter().map(|(k, v)| (k.clone(), v)).collect();
             let mut out = vec![b'{'];
             for (i, (key, v)) in py_sort_by_key(keyed)?.into_iter().enumerate() {
                 if i > 0 {
@@ -652,7 +642,8 @@ pub struct StageBaseline<'a> {
     pub bundle_id: Option<&'a str>,
     /// The revision as the caller passed it (an `int`, any JSON value is written as given).
     pub revision: &'a Value,
-    pub reviewed_implementation_head: Option<&'a str>,
+    /// `null` for none; any other JSON value is written as given (a hand-edited state).
+    pub reviewed_implementation_head: &'a Value,
     pub classification: &'a Cls,
     pub verdict_text: &'a str,
     pub now: &'a str,
@@ -754,7 +745,7 @@ fn record_inner(
         ("revision", Cls::Json(b.revision.clone())),
         (
             "reviewed_implementation_head",
-            Cls::Json(opt(b.reviewed_implementation_head)),
+            Cls::Json(b.reviewed_implementation_head.clone()),
         ),
         ("classification", b.classification.clone()),
         ("recorded_at", Cls::Json(b.now.into())),
@@ -1017,7 +1008,7 @@ mod tests {
             review_content_id: &"a".repeat(64),
             bundle_id: None,
             revision: &revision,
-            reviewed_implementation_head: None,
+            reviewed_implementation_head: &Value::Null,
             classification: &classification,
             verdict_text: "ok\n",
             now: "2026-01-01T00:00:00Z",
@@ -1163,7 +1154,7 @@ mod tests {
             review_content_id: "a",
             bundle_id: None,
             revision: &revision,
-            reviewed_implementation_head: None,
+            reviewed_implementation_head: &Value::Null,
             classification: &classification,
             verdict_text: "v",
             now: "n",

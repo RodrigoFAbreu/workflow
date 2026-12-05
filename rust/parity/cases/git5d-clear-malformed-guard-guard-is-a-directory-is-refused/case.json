@@ -1,0 +1,44 @@
+{
+  "id": "git5d-clear-malformed-guard-guard-is-a-directory-is-refused",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_clear_malformed_guard",
+    "rust_op": "git.clear_malformed_guard",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "clear malformed checkpoint guard w1 observation 3b04e9832a0e48054ac600d00625062ed30b0d592b3d1ec2e1453f2dbd82c0cf"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "mkdir": "{claims}/{token:w1}.lease"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "c0"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

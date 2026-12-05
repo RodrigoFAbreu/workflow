@@ -1,0 +1,24 @@
+{
+  "id": "ps-select-manual-verdict-row-plan-one-no-id-wrong-phase",
+  "kind": "function",
+  "description": "plan-one-no-id-wrong-phase",
+  "function": {
+    "python": "workflow_state.select_manual_verdict_row",
+    "rust_op": "pure_state.select_manual_verdict_row",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "governing_workflow_version": "1",
+      "phase": "Q"
+    }
+  ],
+  "kwargs": {
+    "stage": "plan"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

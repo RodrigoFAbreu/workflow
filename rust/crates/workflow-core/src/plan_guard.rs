@@ -864,13 +864,14 @@ pub fn replace_plan_approval_journal(
 mod tests {
     use super::*;
     use crate::ids::SequenceIds;
-    use crate::temp::{FixedRootTemp, SystemTempRoot};
+    use crate::temp::FixedRootTemp;
+    use crate::testdir::TestDir;
     use serde_json::json;
 
-    fn scratch(tag: &str) -> PathBuf {
-        SystemTempRoot
-            .make_dir(&format!("wc-plan-guard-{tag}-"))
-            .unwrap()
+    /// A scratch directory that goes away with the test, a failed assertion included
+    /// (`/tmp` is a RAM file system).
+    fn scratch(tag: &str) -> TestDir {
+        TestDir::new(&format!("plan-guard-{tag}"))
     }
 
     fn journal(owner: &str) -> Value {
@@ -910,7 +911,7 @@ mod tests {
     #[test]
     fn acquire_publishes_a_held_guard_and_release_removes_it() {
         let root = scratch("acq");
-        let temp = FixedRootTemp::new(&root);
+        let temp = FixedRootTemp::new(&*root);
         let ids = crate::ids::FixedId::new("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa01");
         let args = AcquireArgs::new("tok", "step-5-declaration-pin", "2026-01-01T00:00:00Z");
         let lease = acquire_plan_approval_guard(&root, &args, &ids, &temp).unwrap();
@@ -928,7 +929,6 @@ mod tests {
         release_plan_approval_guard(&root, &lease, Path::new(PLAN_APPROVAL_GUARD_PATH)).unwrap();
         assert!(!guard.exists());
         assert!(!held_has("1", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa01"));
-        std::fs::remove_dir_all(&root).unwrap();
     }
 
     fn held_has(p: &str, id: &str) -> bool {
@@ -940,7 +940,7 @@ mod tests {
     #[test]
     fn a_second_session_with_another_token_is_refused_and_a_superseded_guard_is_reclaimed() {
         let root = scratch("held");
-        let temp = FixedRootTemp::new(&root);
+        let temp = FixedRootTemp::new(&*root);
         let ids = SequenceIds::starting_after(0x100);
         write_journal(&root, "owner-a");
         let a = acquire_plan_approval_guard(
@@ -974,13 +974,12 @@ mod tests {
         assert_ne!(c["lease_id"], a["lease_id"]);
         release_plan_approval_guard(&root, &c, Path::new(PLAN_APPROVAL_GUARD_PATH)).unwrap();
         release_plan_approval_guard(&root, &a, Path::new(PLAN_APPROVAL_GUARD_PATH)).unwrap();
-        std::fs::remove_dir_all(&root).unwrap();
     }
 
     #[test]
     fn guarded_mutation_advances_progress_only_on_success() {
         let root = scratch("window");
-        let temp = FixedRootTemp::new(&root);
+        let temp = FixedRootTemp::new(&*root);
         let ids = SequenceIds::starting_after(0x200);
         write_journal(&root, "o");
         let win = |owner, step, now| GuardedWindow::new(owner, step, now);
@@ -1011,13 +1010,12 @@ mod tests {
         let w = win("other", "takeover", "t4");
         let e = plan_approval_guarded_mutation(&root, &w, &ids, &temp, |_| Ok(())).unwrap_err();
         assert_eq!(e.class(), "PlanApprovalOwnershipError");
-        std::fs::remove_dir_all(&root).unwrap();
     }
 
     #[test]
     fn journal_replacement_is_atomic() {
         let root = scratch("journal");
-        let temp = FixedRootTemp::new(&root);
+        let temp = FixedRootTemp::new(&*root);
         write_journal(&root, "old");
         let jp = Path::new(PLAN_APPROVAL_JOURNAL_PATH);
         replace_plan_approval_journal(&root, &journal("new"), jp, &temp).unwrap();
@@ -1028,7 +1026,6 @@ mod tests {
             .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
             .collect();
         assert_eq!(names, vec!["PLAN_APPROVAL_JOURNAL.json".to_string()]);
-        std::fs::remove_dir_all(&root).unwrap();
     }
 
     #[test]
@@ -1066,7 +1063,6 @@ mod tests {
             released,
             "the lock is still held 2 s after the holder closed it"
         );
-        std::fs::remove_dir_all(&root).unwrap();
     }
 
     #[test]
@@ -1078,6 +1074,5 @@ mod tests {
             e.message(),
             "releasing the plan-approval mutation guard requires the exact lease_id being released, got None"
         );
-        std::fs::remove_dir_all(&root).unwrap();
     }
 }

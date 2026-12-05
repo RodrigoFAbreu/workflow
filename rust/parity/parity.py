@@ -3,6 +3,7 @@
 and compare byte for byte. Temporary tool, deleted at cutover. Stdlib only.
 
     parity.py list [<dir>] [--names]
+    parity.py scrub-meta <dir>    strip absolute paths from recorded meta.json files
     parity.py record <case|dir>   run Python, write expected/
     parity.py record-rust <case>  run Rust, write expected-rust/ (divergence cases only)
     parity.py check  <case|dir>   run Rust, diff against expected/
@@ -861,12 +862,42 @@ def exception_category(stderr):
 
 # -------------------------------------------------------------- expected I/O
 
+_UNRECORDED = "<unrecorded>"  # never occurs in output, so a normalizer using it matches nothing
+
+
+def scrubbed_meta(meta):
+    """meta.json content without machine-specific absolute paths: the old
+    "repo" key is dropped (recorded outputs hold no repo path), and "root" is
+    kept only when it is a system temp path (/tmp/...), which the tmp-paths
+    normalizer needs to find in the recorded output."""
+    out = {k: v for k, v in meta.items() if k != "repo"}
+    root = out.get("root")
+    if root is not None and not str(root).startswith("/tmp/"):
+        del out["root"]
+    return out
+
+
+def cmd_scrub_meta(target):
+    """Rewrite every meta.json under target to the scrubbed form. Returns the
+    number of files changed."""
+    changed = 0
+    for f in sorted(Path(target).rglob("meta.json")):
+        if f.parent.name not in ("expected", "expected-rust"):
+            continue
+        old = json.loads(f.read_text())
+        new = scrubbed_meta(old)
+        if new != old:
+            f.write_text(json.dumps(new, indent=None, sort_keys=False) + "\n")
+            changed += 1
+    return changed
+
+
 def write_expected(case, res, exp=None):
     exp = exp or case.expected
     if exp.exists():
         shutil.rmtree(exp)
     (exp / "files").mkdir(parents=True)
-    meta = {"root": res["root"], "repo": res["repo"]}
+    meta = scrubbed_meta({"root": res["root"]})
     if res.get("git"):
         meta.update(res["git"])  # commits (id -> sha), tags, heads, head
     (exp / "meta.json").write_text(json.dumps(meta, indent=None, sort_keys=False) + "\n")
@@ -896,9 +927,15 @@ def read_expected(case, exp=None):
         if e["type"] == "file" and not e.get("unreadable"):
             e["data"] = (exp / "files" / rel).read_bytes()
         files[rel] = e
+    # meta.json may still hold an old absolute "repo" (and a non-temp "root")
+    # from before the scrub; both are ignored (root -> a non-matching value)
+    meta = json.loads((exp / "meta.json").read_text())
+    root = meta.get("root")
+    meta["root"] = root if isinstance(root, str) and root.startswith("/tmp/") else _UNRECORDED
+    meta["repo"] = str(REPO)  # the tree this run is in; a committed output holds no repo path
     return {"stdout": (exp / "stdout").read_bytes(), "stderr": (exp / "stderr").read_bytes(),
             "exit_code": int((exp / "exit_code").read_text()), "files": files, "deleted": man["deleted"],
-            **json.loads((exp / "meta.json").read_text())}
+            **meta}
 
 
 # ----------------------------------------------------------------- comparing
@@ -1271,6 +1308,7 @@ def main(argv=None):
         p.add_argument("--report", metavar="FILE", help="write the cases run and their statuses as JSON")
         p.add_argument("--require-rust", action="store_true",
                        help='a SKIP of a case with a Rust command is an ERROR (only "rust": null may SKIP)')
+    sub.add_parser("scrub-meta").add_argument("target")
     bp = sub.add_parser("binaries")
     bp.add_argument("target", nargs="?", help="a directory of cases (default: cases/)")
     cp = sub.add_parser("coverage")
@@ -1278,6 +1316,9 @@ def main(argv=None):
     cp.add_argument("target", nargs="?", help="the directory of cases they must cover (default: cases/)")
     cp.add_argument("--commands", default="both,check", help="comma-separated commands to check")
     args = ap.parse_args(argv)
+    if args.command == "scrub-meta":
+        print("scrubbed %d meta.json file(s)" % cmd_scrub_meta(args.target))
+        return 0
     if args.command in ("list", "binaries", "coverage"):
         try:
             return {"list": cmd_list, "binaries": cmd_binaries, "coverage": cmd_coverage}[args.command](args)

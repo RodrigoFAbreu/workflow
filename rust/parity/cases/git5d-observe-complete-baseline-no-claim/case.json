@@ -1,0 +1,32 @@
+{
+  "id": "git5d-observe-complete-baseline-no-claim",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_observe_checkpoint_start_release",
+    "rust_op": "git.observe_checkpoint_start_release",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "w1",
+    "cp1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"schema_version\": 1, \"work_items\": {\"w1\": {\"checkpoints\": {\"cp1\": {\"status\": \"COMPLETE\"}}}}}"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

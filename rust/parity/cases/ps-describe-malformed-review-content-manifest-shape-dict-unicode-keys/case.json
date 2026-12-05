@@ -1,0 +1,23 @@
+{
+  "id": "ps-describe-malformed-review-content-manifest-shape-dict-unicode-keys",
+  "kind": "function",
+  "description": "dict-unicode-keys",
+  "function": {
+    "python": "workflow_state._describe_malformed_review_content_manifest_shape",
+    "rust_op": "pure_state._describe_malformed_review_content_manifest_shape",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "é": 1,
+      "z": 2,
+      "日本": 3
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

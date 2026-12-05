@@ -1,0 +1,19 @@
+{
+  "id": "ps-parse-manual-verdict-round-big",
+  "kind": "function",
+  "description": "round-big",
+  "function": {
+    "python": "workflow_state.parse_manual_verdict",
+    "rust_op": "pure_state.parse_manual_verdict",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "# Feedback\n\nStatus: APPROVE\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewed review_content_id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nWork item: wi-1\nReviewed bundle ID: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\nRound: 1000000000000000000000000000000\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

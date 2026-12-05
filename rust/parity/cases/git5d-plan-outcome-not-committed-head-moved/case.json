@@ -1,0 +1,50 @@
+{
+  "id": "git5d-plan-outcome-not-committed-head-moved",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_classify_plan_approval_outcome",
+    "rust_op": "git.classify_plan_approval_outcome",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_item_id": "w1",
+      "expected_review_content_id": "rc1",
+      "base_commit": "{{sha:c0}}",
+      "pre_procedure_head": "{{sha:c1}}"
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "c0"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "c1.txt": "c1"
+        },
+        "message": "c1\n"
+      },
+      {
+        "id": "c2",
+        "files": {
+          "c2.txt": "c2"
+        },
+        "message": "c2\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ps-consumed-plan-review-content-ids-list-null",
+  "kind": "function",
+  "description": "list-null",
+  "function": {
+    "python": "workflow_state._consumed_plan_review_content_ids",
+    "rust_op": "pure_state._consumed_plan_review_content_ids",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1",
+      "consumed_plan_review_content_ids": null
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

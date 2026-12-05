@@ -16,6 +16,7 @@ python3 rust/parity/parity.py check  <case|dir>   # run Rust, diff against expec
 python3 rust/parity/parity.py both   <case|dir>   # run both, diff against each other
 python3 rust/parity/parity.py binaries [<dir>]   # the {RUST_TARGET}/ binaries the cases run
 python3 rust/parity/parity.py coverage <reports-dir> [<dir>]   # shards ran every case once (see Sharding)
+python3 rust/parity/parity.py scrub-meta <dir>    # strip absolute paths from recorded meta.json files
 python3 -m unittest discover -s rust/parity -p 'test_*.py'   # the harness self-tests
 ```
 
@@ -210,7 +211,7 @@ A closed set of named normalizers; each use in `case.json` is
 | `uuid-hex` | 32 lowercase hex digits |
 | `pid` | a decimal process id |
 | `tmp-paths` | the run's temp root, replaced by `<ROOT>` |
-| `abs-repo-root` | the absolute repository root, replaced by `<REPO>` |
+| `abs-repo-root` | the absolute repository root of the current tree, replaced by `<REPO>` (a recording does not store it, so committed outputs must not contain it) |
 | `py-stdlib-path` | the stdlib directory prefix, `.../lib/python3.N`, replaced by `<stdlib>`; the rest of the path, the line number and the source line stay compared. Line-regex locations only |
 | `git-binary-payload` | the base85 payload block of a `GIT binary patch` hunk (after its `literal N`/`delta N` header, up to the blank line), collapsed to one `<zlib-payload>` line; the header stays. Line-regex locations only |
 | `py-runtime-exception` | see below |
@@ -228,7 +229,7 @@ difference there FAILs.
   and the reverse. `git-binary-payload` hides only the zlib-build-dependent
   bytes (zlib-ng versus stock zlib). See D-016 in `docs/rust-port/DECISIONS.md`.
 - Expected outputs are stored raw, exactly as Python produced them
-  (`expected/meta.json` keeps the temp root and repo root of the recording run).
+  (`expected/meta.json` keeps the temp root of the recording run when it is under `/tmp/`, and never a repository path or another machine-specific absolute path; an old `repo` key in a recorded meta.json is ignored, and `parity.py scrub-meta <dir>` strips it).
   Normalization is applied to both sides only inside the compare, and the
   report counts uses per normalizer, per case and in total.
 - A declared location that matches nothing is a FAIL (`stale normalizer`), and

@@ -1,0 +1,32 @@
+{
+  "id": "git5d-classify-checkpoint-start-work-item-null-has-no-entry",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_classify_checkpoint_start",
+    "rust_op": "git.classify_checkpoint_start",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    null,
+    "cp1"
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"w1\": {\n      \"checkpoints\": {}\n    }\n  }\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

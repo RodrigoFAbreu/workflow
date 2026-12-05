@@ -368,7 +368,7 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
             ),
             |paths| json_frame(&strings_json(paths.iter().map(|p| path_text(p)))),
         ),
-        _ => return Ok(None),
+        _ => return crate::pure_state_ops4::call(name, c),
     };
     Ok(Some(frame))
 }

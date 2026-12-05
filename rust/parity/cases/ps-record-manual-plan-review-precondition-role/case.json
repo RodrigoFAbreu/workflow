@@ -1,0 +1,61 @@
+{
+  "id": "ps-record-manual-plan-review-precondition-role",
+  "kind": "function",
+  "description": "precondition-role",
+  "function": {
+    "python": "workflow_state.record_manual_plan_review",
+    "rust_op": "pure_state.record_manual_plan_review",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "active_work_item_id": null,
+      "work_items": {
+        "wi-1": {
+          "work_item_id": "wi-1",
+          "work_item_type": "process",
+          "governing_workflow_version": "2.2",
+          "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW",
+          "plan_revision": 2,
+          "state_revision": 5,
+          "plan_review_stages": {
+            "review_content_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "LOCAL_MODEL_PLAN_REVIEW": {
+              "bundle_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "verdict": "APPROVE",
+              "round": 1,
+              "completed_at": "2026-03-04T05:06:07Z"
+            },
+            "MANUAL_EXTERNAL_PLAN_REVIEW": null
+          },
+          "review_round_counts": {
+            "plan": {
+              "local": 1,
+              "external": 0
+            },
+            "implementation": {
+              "local": 0,
+              "external": 0
+            }
+          }
+        }
+      }
+    },
+    "wi-1"
+  ],
+  "kwargs": {
+    "verdict": "APPROVE",
+    "bundle_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "round": 1,
+    "now": "2026-03-04T05:06:07Z",
+    "current_review_content_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "feedback_role": "LOCAL_MODEL_PLAN_REVIEW",
+    "feedback_review_content_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

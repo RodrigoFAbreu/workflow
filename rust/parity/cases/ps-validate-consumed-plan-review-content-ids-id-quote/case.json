@@ -1,0 +1,25 @@
+{
+  "id": "ps-validate-consumed-plan-review-content-ids-id-quote",
+  "kind": "function",
+  "description": "id-quote",
+  "function": {
+    "python": "workflow_state._validate_consumed_plan_review_content_ids",
+    "rust_op": "pure_state._validate_consumed_plan_review_content_ids",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "it's",
+    {
+      "consumed_plan_review_content_ids": [
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

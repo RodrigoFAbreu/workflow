@@ -1,0 +1,30 @@
+{
+  "id": "ps-normalize-plan-review-stages-combo-unicode-key",
+  "kind": "function",
+  "description": "combo-unicode-key",
+  "function": {
+    "python": "workflow_state.normalize_plan_review_stages",
+    "rust_op": "pure_state.normalize_plan_review_stages",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "é✓": {
+        "a": "é"
+      },
+      "local_model_plan_review": {
+        "v": 1,
+        "w": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

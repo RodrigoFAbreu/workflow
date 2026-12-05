@@ -1,0 +1,27 @@
+{
+  "id": "ps-validate-technical-review-block-pins-id-missing-valid",
+  "kind": "function",
+  "description": "id-missing-valid",
+  "function": {
+    "python": "workflow_state._validate_technical_review_block_pins",
+    "rust_op": "pure_state._validate_technical_review_block_pins",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "technical_review_block_pins": [
+        {
+          "bundle_id": "b1",
+          "review_content_id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "recorded_at": "t"
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

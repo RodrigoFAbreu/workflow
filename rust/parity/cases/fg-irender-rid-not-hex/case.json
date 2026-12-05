@@ -1,0 +1,37 @@
+{
+  "id": "fg-irender-rid-not-hex",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg_render_manifest_md_implementation_stage",
+    "rust_op": "git.render_manifest_md_implementation_stage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "not hex\nat all",
+    {
+      "src/a.py": "code",
+      "build.sh": "build",
+      "src/gone.py": "removed"
+    },
+    {
+      "src/": "code",
+      "tests/": "tests"
+    },
+    {
+      "docs/x.md": "doc",
+      "notes.txt": "n"
+    },
+    {
+      "docs/": "docs",
+      ".ai-review/": "bundles",
+      "gen/": "generated"
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,24 @@
+{
+  "id": "ps-consumed-plan-review-content-ids-unicode-id-refusal",
+  "kind": "function",
+  "description": "unicode-id-refusal",
+  "function": {
+    "python": "workflow_state._consumed_plan_review_content_ids",
+    "rust_op": "pure_state._consumed_plan_review_content_ids",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wï",
+      "consumed_plan_review_content_ids": [
+        "é"
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

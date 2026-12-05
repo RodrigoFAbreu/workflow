@@ -197,6 +197,16 @@ fn changes_section(v: &Value) -> Result<ChangesSection, BadArgs> {
     })
 }
 
+/// The `Mapping[str, str]` an op argument names, as the dict the Rust function takes.
+fn dict_of(pairs: &[(String, String)]) -> Result<crate::pyfmt::ops::PyDict, BadArgs> {
+    let mut d = crate::pyfmt::ops::PyDict::new();
+    for (k, v) in pairs {
+        d.insert(&Value::String(k.clone()), Value::String(v.clone()))
+            .map_err(|e| e.to_string())?;
+    }
+    Ok(d)
+}
+
 fn pairs_of(call: &Call, name: &str) -> Result<Vec<(String, String)>, BadArgs> {
     call.pairs(name)
 }
@@ -347,16 +357,17 @@ pub fn call(
             &pairs_of(&c, "excluded_prefixes")?,
             &manifest_fields(&c)?,
         )),
-        "render_manifest_md_implementation_stage" => {
-            str_frame(fp::render_manifest_md_implementation_stage(
+        "render_manifest_md_implementation_stage" => outcome(
+            fp::render_manifest_md_implementation_stage(
                 c.string(None, "review_content_id")?,
-                &pairs_of(&c, "protected_paths")?,
-                &pairs_of(&c, "protected_prefixes")?,
-                &pairs_of(&c, "excluded_paths")?,
-                &pairs_of(&c, "excluded_prefixes")?,
+                &dict_of(&pairs_of(&c, "protected_paths")?)?,
+                &dict_of(&pairs_of(&c, "protected_prefixes")?)?,
+                &dict_of(&pairs_of(&c, "excluded_paths")?)?,
+                &dict_of(&pairs_of(&c, "excluded_prefixes")?)?,
                 &manifest_fields(&c)?,
-            ))
-        }
+            ),
+            str_frame,
+        ),
         // bytes helpers (wrappers pass Latin-1 strings)
         "_split_lines_preserve_trailing" => {
             let bytes = c.bytes(a0, "content")?;
@@ -1078,8 +1089,16 @@ fn staging_call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
                 review_content_id: c.string(Some(5), "review_content_id")?,
                 bundle_id: c.opt_string(Some(6), "bundle_id")?,
                 revision: arg(7, "revision")?,
-                reviewed_implementation_head: c
-                    .opt_string(Some(8), "reviewed_implementation_head")?,
+                reviewed_implementation_head: match c.get(Some(8), "reviewed_implementation_head") {
+                    None => &Value::Null,
+                    Some(Value::String(s)) => &Value::String(s.clone()),
+                    Some(Value::Null) => &Value::Null,
+                    Some(_) => {
+                        return Err(
+                            "argument reviewed_implementation_head must be a string or null".into(),
+                        )
+                    }
+                },
                 classification: &classification,
                 verdict_text: c.string(Some(10), "verdict_text")?,
                 now: c.string(Some(11), "now")?,

@@ -883,6 +883,65 @@ def fg_compute_review_content_id_plan_stage_at_commit_for_work_item(
         Path(repo_root), work_item_id, commit, base=base)
 
 
+def fg_changed_tracked_paths(repo_root, base_full, setup=None):
+    _fg_setup(repo_root, setup)
+    return sorted(fp._changed_tracked_paths(Path(repo_root), base_full))
+
+
+def fg_untracked_paths(repo_root, setup=None):
+    _fg_setup(repo_root, setup)
+    return sorted(fp._untracked_paths(Path(repo_root)))
+
+
+def _fg_maps(*maps):
+    """`MappingProxyType(dict(x))` of each, in order (what `load_implementation_stage_classification` builds)."""
+    return [_Proxy(dict(m)) for m in maps]
+
+
+def fg_implementation_stage_protected_changed_paths(
+        repo_root, base_full, protected_paths, protected_prefixes, excluded_paths, excluded_prefixes, setup=None):
+    _fg_setup(repo_root, setup)
+    return fp._implementation_stage_protected_changed_paths(
+        Path(repo_root), base_full,
+        *_fg_maps(protected_paths, protected_prefixes, excluded_paths, excluded_prefixes))
+
+
+def fg_compute_review_content_manifest_implementation_stage_commit(
+        repo_root, base_full, commit, protected_paths, protected_prefixes, excluded_paths, excluded_prefixes,
+        setup=None):
+    _fg_setup(repo_root, setup)
+    return fp.compute_review_content_manifest_implementation_stage_commit(
+        Path(repo_root), base_full, commit,
+        *_fg_maps(protected_paths, protected_prefixes, excluded_paths, excluded_prefixes))
+
+
+def fg_compute_review_content_id_implementation_stage_at_commit(
+        repo_root, base, commit, work_item_type, work_item_id,
+        protected_paths, protected_prefixes, excluded_paths, excluded_prefixes, setup=None):
+    _fg_setup(repo_root, setup)
+    return fp.compute_review_content_id_implementation_stage_at_commit(
+        Path(repo_root), base, commit, work_item_type, work_item_id,
+        *_fg_maps(protected_paths, protected_prefixes, excluded_paths, excluded_prefixes))
+
+
+def fg_compute_review_content_id_implementation_stage_at_commit_for_declaration(
+        repo_root, artifacts_path, base, commit, work_item_type, work_item_id, setup=None):
+    """`workflow_state.approval_review_content_id(stage="implementation")`: load, then compute."""
+    _fg_setup(repo_root, setup)
+    sets = fp.load_implementation_stage_classification(Path(repo_root), Path(artifacts_path))
+    return fp.compute_review_content_id_implementation_stage_at_commit(
+        Path(repo_root), base, commit, work_item_type, work_item_id, *sets)
+
+
+def fg_render_manifest_md_implementation_stage(
+        review_content_id, protected_paths, protected_prefixes, excluded_paths, excluded_prefixes, **fields):
+    return fp.render_manifest_md_implementation_stage(
+        review_content_id=review_content_id,
+        **dict(zip(("protected_paths", "protected_prefixes", "excluded_paths", "excluded_prefixes"),
+                   _fg_maps(protected_paths, protected_prefixes, excluded_paths, excluded_prefixes))),
+        **fields)
+
+
 def fg_set_difference(src, excluded):
     """The order CPython iterates `frozenset(src) - frozenset(excluded)` in."""
     return list(frozenset(src) - frozenset(excluded))
@@ -978,6 +1037,10 @@ def _setup(repo_root, steps):
             subprocess.run(["git", *step["git"]], check=True, capture_output=True)
         elif "note_primitive" in step:
             ws._note_primitive_acquired(step["note_primitive"][0], _expand(step["note_primitive"][1], repo_root))
+        elif "publish_guard" in step:
+            ws._publish_guard(Path(repo_root), step["work_item_id"], _subst(step["publish_guard"], repo_root))
+        elif "hold_flock" in step:
+            _g5d_hold_flock(_expand(step["hold_flock"], repo_root))
         else:
             raise ValueError("unknown setup step %r" % (step,))
 
@@ -1624,3 +1687,357 @@ def g5c_identity_reference_admits(repo_root, work_item_id, checkpoint_id=None, s
             user_authorization=literal, evidence=ev)
     return _evidence(lambda: ws.identity_reference_admits(
         Path(repo_root), work_item_id, checkpoint_id, state_rel_path=state_rel_path))
+
+
+# --- workflow_state git transitions (port step 5d) ----------------------------
+# `publish_guard` and `hold_flock` are setup steps (see `_setup`): the first publishes a guard
+# body so this process holds its lock, the second starts a child process holding an exclusive
+# flock on a file until the wrapper exits.
+
+import atexit as _atexit  # noqa: E402
+import sys as _sys  # noqa: E402
+
+_G5D_CHILDREN = []
+_G5D_HOLD = ("import fcntl,sys,time\nf=open(sys.argv[1],'rb')\nfcntl.flock(f,fcntl.LOCK_EX)\n"
+             "print('ready',flush=True)\ntime.sleep(120)")
+
+
+def _g5d_reap():
+    for child in _G5D_CHILDREN:
+        child.kill()
+        child.wait()
+
+
+_atexit.register(_g5d_reap)
+
+
+def _g5d_hold_flock(path):
+    child = _subprocess.Popen([_sys.executable, "-I", "-c", _G5D_HOLD, path], stdin=_subprocess.DEVNULL,
+                              stdout=_subprocess.PIPE, stderr=_subprocess.DEVNULL)
+    child.stdout.readline()
+    _G5D_CHILDREN.append(child)
+
+
+def _g5d_mask(value, names):
+    if isinstance(value, dict):
+        return {k: ("<id>" if k in names and isinstance(v, str) else _g5d_mask(v, names)) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_g5d_mask(v, names) for v in value]
+    return value
+
+
+def _g5d_request(request):
+    return {"holder_owner_token": request.get("holder_owner_token"), "checkpoint_id": request.get("checkpoint_id"),
+            "step": request["step"], "step_class": request["step_class"], "now": request["now"],
+            "role": request.get("role") or "owner", "authorized_lease_id": request.get("authorized_lease_id")}
+
+
+def g5d_discover_current_bundle_generation_record_commit(repo_root, work_item_id, base_commit, head,
+                                                         implementation_revision):
+    return ws.discover_current_bundle_generation_record_commit(
+        Path(repo_root), work_item_id, base_commit, head, implementation_revision)
+
+
+def g5d_classify_generation_record_interval(repo_root, work_item_id, implementation_revision,
+                                            chronological_commits, classification):
+    classes = tuple({k: "" for k in classification[name]} for name in (
+        "protected_paths", "protected_prefixes", "excluded_paths", "excluded_prefixes"))
+    return ws._classify_generation_record_interval(
+        Path(repo_root), work_item_id, implementation_revision, chronological_commits, classes)
+
+
+def g5d_other_revision_found_suffix(repo_root, work_item_id, base_commit, head, implementation_revision):
+    return ws._other_revision_found_suffix(Path(repo_root), work_item_id, base_commit, head, implementation_revision)
+
+
+def g5d_discover_current_functional_checklist_evidence(repo_root, work_item_id, base_commit, head,
+                                                       implementation_revision):
+    return ws.discover_current_functional_checklist_evidence(
+        Path(repo_root), work_item_id, base_commit, head, implementation_revision)
+
+
+def g5d_classify_plan_approval_outcome(repo_root, journal):
+    return ws.classify_plan_approval_outcome(Path(repo_root), journal)
+
+
+def g5d_claim_or_refuse(repo_root, work_item_id, record, setup=None):
+    _g5c_fixed_temp()
+    _setup(repo_root, setup)
+    return _probing(repo_root, True, ws._claim_or_refuse(Path(repo_root), work_item_id, _subst(record, repo_root)))
+
+
+def g5d_classify_checkpoint_start(repo_root, work_item_id, checkpoint_id, state=None, setup=None):
+    _setup(repo_root, setup)
+    return list(ws._classify_checkpoint_start(Path(repo_root), work_item_id, checkpoint_id, state))
+
+
+def g5d_observe_checkpoint_start_release(repo_root, work_item_id, checkpoint_id, setup=None):
+    _setup(repo_root, setup)
+    return ws.observe_checkpoint_start_release(Path(repo_root), work_item_id, checkpoint_id)
+
+
+def g5d_current_owner_token(repo_root, work_item_id, setup=None):
+    _setup(repo_root, setup)
+    return list(ws._current_owner_token(Path(repo_root), work_item_id))
+
+
+def g5d_clear_malformed_guard(repo_root, work_item_id, user_authorization, setup=None):
+    _setup(repo_root, setup)
+    return _probing(repo_root, True, ws.clear_malformed_guard(
+        Path(repo_root), work_item_id, user_authorization=user_authorization))
+
+
+def g5d_guard_holder_is_running(repo_root, work_item_id, setup=None):
+    _setup(repo_root, setup)
+    return ws.guard_holder_is_running(Path(repo_root), work_item_id)
+
+
+def g5d_assert_claim_owner(repo_root, work_item_id, owner_token, setup=None):
+    _setup(repo_root, setup)
+    return ws.assert_claim_owner(Path(repo_root), work_item_id, owner_token)
+
+
+def g5d_takeover_evidence(repo_root, work_item_id, mask=None, setup=None):
+    _setup(repo_root, setup)
+    return _g5d_mask(ws.takeover_evidence(Path(repo_root), work_item_id), set(mask or ()))
+
+
+def g5d_read_amendment_witness(repo_root, work_item_id, setup=None):
+    _setup(repo_root, setup)
+    return _evidence(lambda: ws.read_amendment_witness(Path(repo_root), work_item_id))
+
+
+def g5d_write_registry_and_mapping(repo_root, registry_path, mapping_path, registry, mapping, setup=None):
+    _setup(repo_root, setup)
+    return ws.write_registry_and_mapping(Path(repo_root), Path(registry_path), Path(mapping_path), registry, mapping)
+
+
+def g5d_acquire_guard_locked(repo_root, work_item_id, body, request, setup=None):
+    _g5c_fixed_temp()
+    _setup(repo_root, setup)
+    request = _g5d_request(request)
+
+    def call():
+        with ws.guard_mutation_lock(Path(repo_root), work_item_id):
+            return ws._acquire_guard_locked(
+                Path(repo_root), work_item_id, body=_subst(body, repo_root),
+                holder_owner_token=request["holder_owner_token"], role=request["role"],
+                authorized_lease_id=request["authorized_lease_id"])
+    return _probing(repo_root, True, call())
+
+
+def g5d_release_guard_path(repo_root, work_item_id, lease_id, setup=None):
+    _setup(repo_root, setup)
+    return _probing(repo_root, True, ws._release_guard_path(Path(repo_root), work_item_id, lease_id))
+
+
+def _witness_frame(repo_root, call):
+    """`_probing` of the call; a refusal or an error answers `{"raised", "claims"}` (and `"evidence"`
+    when it has one): the claims directory lies under `.git`, so the listing is what shows that the
+    temp file of a failed replace was removed (the Rust op builds the same frame)."""
+    try:
+        return _probing(repo_root, True, call())
+    except Exception as exc:  # noqa: BLE001
+        out = {"raised": "%s: %s" % (type(exc).__name__, exc), "claims": _claims_listing(repo_root)}
+        evidence = getattr(exc, "evidence", None)
+        if evidence is not None:
+            out["evidence"] = evidence
+        return out
+
+
+def g5d_publish_amendment_witness(repo_root, work_item_id, witness, locked=True, setup=None):
+    _g5c_fixed_temp()
+    _setup(repo_root, setup)
+
+    def call():
+        if locked:
+            with ws.lifecycle_lock(Path(repo_root), work_item_id):
+                return ws._publish_amendment_witness(Path(repo_root), work_item_id, _subst(witness, repo_root))
+        return ws._publish_amendment_witness(Path(repo_root), work_item_id, _subst(witness, repo_root))
+    return _witness_frame(repo_root, call)
+
+
+def g5d_rollback_witness(repo_root, work_item_id, witness, locked=True, setup=None):
+    _g5c_fixed_temp()
+    _setup(repo_root, setup)
+
+    def call():
+        if locked:
+            with ws.lifecycle_lock(Path(repo_root), work_item_id):
+                return ws._rollback_witness(Path(repo_root), work_item_id, _subst(witness, repo_root), {})
+        return ws._rollback_witness(Path(repo_root), work_item_id, _subst(witness, repo_root), {})
+    return _witness_frame(repo_root, call)
+
+
+def g5d_acquire_guard(repo_root, work_item_id, request, setup=None):
+    _g5c_fixed_temp()
+    _setup(repo_root, setup)
+    request = _g5d_request(request)
+    return _probing(repo_root, True, ws.acquire_guard(
+        Path(repo_root), work_item_id, holder_owner_token=request["holder_owner_token"],
+        checkpoint_id=request["checkpoint_id"], step=request["step"], step_class=request["step_class"],
+        now=request["now"], role=request["role"], authorized_lease_id=request["authorized_lease_id"]))
+
+
+def g5d_release_guard(repo_root, work_item_id, lease, setup=None):
+    _setup(repo_root, setup)
+    return _probing(repo_root, True, ws.release_guard(Path(repo_root), work_item_id, _subst(lease, repo_root)))
+
+
+def g5d_owner_mutation(repo_root, work_item_id, owner_token, checkpoint_id, step, step_class, now,
+                       body=None, setup=None):
+    _g5c_fixed_temp()
+    _setup(repo_root, setup)
+    inside, raised = None, None
+    try:
+        with ws.owner_mutation(Path(repo_root), work_item_id, owner_token, checkpoint_id=checkpoint_id,
+                               step=step, step_class=step_class, now=now) as claim:
+            inside = {"claim": claim, "held": [list(h) for h in ws.held_primitives()],
+                      "claims": _claims_listing(repo_root)}
+            if body and body.get("raise"):
+                raise RuntimeError(body["raise"])
+    except Exception as exc:  # noqa: BLE001
+        raised = "%s: %s" % (type(exc).__name__, exc)
+    report = {"inside": inside, "after": [list(h) for h in ws.held_primitives()],
+              "claims": _claims_listing(repo_root)}
+    if raised is not None:
+        report["raised"] = raised
+    return report
+
+
+def g5d_release_checkpoint(repo_root, work_item_id, checkpoint_id, owner_token, now=None, setup=None):
+    _g5c_fixed_temp()
+    _setup(repo_root, setup)
+    kwargs = {} if now is None else {"now": now}
+    return _probing(repo_root, True, ws.release_checkpoint(
+        Path(repo_root), work_item_id, checkpoint_id, owner_token=owner_token, **kwargs))
+
+
+# --- validate_state and its closure (port slice 3b) -----------------------------------------
+# `repo_root` travels as `str`; every wrapper only converts and calls the real function.
+
+
+def ps_validate_state(state, registry=None, repo_root=None):
+    return workflow_state.validate_state(
+        state, registry=registry, repo_root=None if repo_root is None else Path(repo_root))
+
+
+# --- review-round and manual-verdict helpers of workflow_state (port slice 3c-3) -------------
+# `repo_root` travels as `str`. The two review-content computations that no earlier step ported
+# (`fingerprint.compute_review_content_id_plan_stage_for_work_item` and
+# `approval_review_content_id`) and the gate policy (`gate_policy.effective_policy`,
+# `gate_policy.gate_mode`, the Controller lane's module) are canned from a `seam` object:
+# `plan_id`, `impl_id`, `effective`, `mode` are each the value the call answers or
+# `{"raise": [class, message]}`. An in-place writer answers the work item it changed.
+import contextlib  # noqa: E402
+
+
+def _seam_exception(spec):
+    name, message = spec["raise"]
+    cls = getattr(workflow_state, name, None) or getattr(fp, name, None) or getattr(workflow_state.gate_policy, name)
+    return cls(message)
+
+
+def _seam_call(seam, key):
+    spec = (seam or {}).get(key)
+    if spec is None:
+        raise NotImplementedError("%s is not canned by this case" % key)
+    if isinstance(spec, dict) and "raise" in spec:
+        raise _seam_exception(spec)
+    return spec
+
+
+@contextlib.contextmanager
+def _ps3_seam(seam):
+    saved = (
+        fp.compute_review_content_id_plan_stage_for_work_item,
+        workflow_state.approval_review_content_id,
+        workflow_state.gate_policy.effective_policy,
+        workflow_state.gate_policy.gate_mode,
+    )
+    fp.compute_review_content_id_plan_stage_for_work_item = (
+        lambda repo_root, work_item_id, **kw: (_seam_call(seam, "plan_id"), {}))
+    workflow_state.approval_review_content_id = lambda *a, **kw: _seam_call(seam, "impl_id")
+    workflow_state.gate_policy.effective_policy = lambda *a, **kw: _seam_call(seam, "effective")
+    workflow_state.gate_policy.gate_mode = lambda *a, **kw: _seam_call(seam, "mode")
+    try:
+        yield
+    finally:
+        (fp.compute_review_content_id_plan_stage_for_work_item,
+         workflow_state.approval_review_content_id,
+         workflow_state.gate_policy.effective_policy,
+         workflow_state.gate_policy.gate_mode) = saved
+
+
+def ps3_count_review_round(work_item, stage, role):
+    workflow_state._count_review_round(work_item, stage, role)
+    return work_item
+
+
+def ps3_write_consumed_plan_review_binding(work_item, review_content_id, plan_revision, now):
+    workflow_state._write_consumed_plan_review_binding(
+        work_item, review_content_id=review_content_id, plan_revision=plan_revision, now=now)
+    return work_item
+
+
+def ps3_join_advisories(advisories):
+    return workflow_state._join_advisories(*advisories)
+
+
+def ps3_review_stage_gate_context(repo_root, state, work_item_id, stage, seam):
+    with _ps3_seam(seam):
+        return workflow_state.review_stage_gate_context(Path(repo_root), state, work_item_id, stage)
+
+
+def ps3_review_stage_audit(repo_root, state, work_item_id, stage, verdict_text, run_ref, seam):
+    with _ps3_seam(seam):
+        return workflow_state.review_stage_audit(
+            Path(repo_root), state, work_item_id, stage, verdict_text, run_ref=run_ref)
+
+
+def ps3_read_review_feedback(repo_root, work_item_id):
+    return workflow_state.read_review_feedback(Path(repo_root), work_item_id)
+
+
+def ps3_compute_fresh_plan_review_content_id(repo_root, work_item_id, seam):
+    with _ps3_seam(seam):
+        return workflow_state.compute_fresh_plan_review_content_id(Path(repo_root), work_item_id)
+
+
+def ps3_verify_plan_review_bundle(repo_root, work_item_id, state, seam):
+    with _ps3_seam(seam):
+        return workflow_state.verify_plan_review_bundle(Path(repo_root), work_item_id, state=state)
+
+
+def ps3_verify_implementation_review_bundle(repo_root, work_item_id, state, seam):
+    with _ps3_seam(seam):
+        return workflow_state.verify_implementation_review_bundle(Path(repo_root), work_item_id, state=state)
+
+
+def ps3_plan_review_publication_status(repo_root, state, work_item_id, seam):
+    """The dict, with the private `_error` exception as `[class, message]` (or `null`)."""
+    with _ps3_seam(seam):
+        status = workflow_state.plan_review_publication_status(Path(repo_root), state, work_item_id)
+    if "_error" in status:
+        exc = status["_error"]
+        status["_error"] = None if exc is None else [type(exc).__name__, str(exc)]
+    return status
+
+
+def ps3_assert_plan_review_bundle_bound(repo_root, work_item_id, state, seam):
+    with _ps3_seam(seam):
+        return workflow_state.assert_plan_review_bundle_bound(Path(repo_root), work_item_id, state=state)
+
+
+def ps3_two_stage_manual_verdict_guards(repo_root, state, work_item_id, stage, verdict_text, fields, seam):
+    with _ps3_seam(seam):
+        return workflow_state._two_stage_manual_verdict_guards(
+            Path(repo_root), state, work_item_id, stage=stage, verdict_text=verdict_text, fields=fields)
+
+
+def ps3_record_manual_stage_baseline(repo_root, work_item_id, new_state, stage, status, review_content_id,
+                                     bundle_id, verdict_text, now):
+    _counter_uuid()
+    return workflow_state._record_manual_stage_baseline(
+        Path(repo_root), work_item_id, new_state, stage=stage, status=status,
+        review_content_id=review_content_id, bundle_id=bundle_id, verdict_text=verdict_text, now=now)

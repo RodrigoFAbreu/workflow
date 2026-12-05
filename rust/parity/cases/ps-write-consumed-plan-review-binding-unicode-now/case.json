@@ -1,0 +1,24 @@
+{
+  "id": "ps-write-consumed-plan-review-binding-unicode-now",
+  "kind": "function",
+  "description": "unicode-now",
+  "function": {
+    "python": "parity_wrappers.ps3_write_consumed_plan_review_binding",
+    "rust_op": "pure_state._write_consumed_plan_review_binding",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi-1"
+    },
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    2,
+    "é中"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

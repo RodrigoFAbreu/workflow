@@ -1,0 +1,19 @@
+{
+  "id": "ps-validate-technical-review-block-pins-work-item-nonascii",
+  "kind": "function",
+  "description": "work-item-nonascii",
+  "function": {
+    "python": "workflow_state._validate_technical_review_block_pins",
+    "rust_op": "pure_state._validate_technical_review_block_pins",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "é✓"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

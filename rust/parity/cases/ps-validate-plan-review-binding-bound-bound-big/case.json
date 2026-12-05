@@ -1,0 +1,28 @@
+{
+  "id": "ps-validate-plan-review-binding-bound-bound-big",
+  "kind": "function",
+  "description": "bound-bound-big",
+  "function": {
+    "python": "workflow_state._validate_plan_review_binding",
+    "rust_op": "pure_state._validate_plan_review_binding",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi-1",
+    {
+      "plan_review_binding": {
+        "status": "BOUND",
+        "at": "t",
+        "consumed": null,
+        "published": null,
+        "bound": 1000000000000000000000000000000
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

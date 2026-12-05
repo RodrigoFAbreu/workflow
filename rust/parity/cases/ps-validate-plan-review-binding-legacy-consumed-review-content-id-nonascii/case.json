@@ -1,0 +1,32 @@
+{
+  "id": "ps-validate-plan-review-binding-legacy-consumed-review-content-id-nonascii",
+  "kind": "function",
+  "description": "legacy-consumed-review-content-id-nonascii",
+  "function": {
+    "python": "workflow_state._validate_plan_review_binding",
+    "rust_op": "pure_state._validate_plan_review_binding",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi-1",
+    {
+      "plan_review_binding": {
+        "status": "CONSUMED",
+        "at": "t",
+        "consumed": {
+          "review_content_id": "é✓",
+          "plan_revision": 2,
+          "legacy": true
+        },
+        "published": null,
+        "bound": null
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -261,7 +261,7 @@ pub(crate) fn run_steps(
                 return bad(format!("{}: note_primitive is [primitive, identity]", a.op));
             };
             note_primitive_acquired(primitive, &text(identity)?);
-        } else {
+        } else if !crate::git_transitions_5d_ops::extra_step(git, a, repo_root, step)? {
             return bad(format!("{}: unknown setup step", a.op));
         }
     }

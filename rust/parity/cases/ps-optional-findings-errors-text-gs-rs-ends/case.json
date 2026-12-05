@@ -1,0 +1,34 @@
+{
+  "id": "ps-optional-findings-errors-text-gs-rs-ends",
+  "kind": "function",
+  "description": "text-gs-rs-ends",
+  "function": {
+    "python": "workflow_state.optional_findings_errors",
+    "rust_op": "pure_state.optional_findings_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "F-baa7b0ccc441": {
+        "digest": "baa7b0ccc441937fcf79e5a2d461f047408a8b10328314db7363c3fc9dd2df9b",
+        "text": "\u001d x \u001e",
+        "raised": [
+          {
+            "stage": "plan",
+            "role": "local",
+            "round": 1,
+            "review_content_id": "r",
+            "verdict": "APPROVE",
+            "at": "t"
+          }
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

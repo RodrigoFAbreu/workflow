@@ -26,6 +26,26 @@
 //! * `dispositions`: the Optional-finding dispositions file, report and record.
 //! * `file_digests`: `_state_file_digest` and `_path_marker`.
 //!
+//! Slice 3b adds `validate_state` and its closure (`docs/PURE_STATE.md`, "Slice 3b"):
+//!
+//! * `validate_leaf`: the work-item kind, the review-stage ledgers' key normalisation, the
+//!   approval record and the ledger-entry audit.
+//! * `validate_ledgers`: `acceptance_satisfaction_errors`, `optional_findings_errors`,
+//!   `reopenings_errors`.
+//! * `validate_item`: `_validate_work_item` and the per-item shape checks it runs.
+//! * `validate_state`: `validate_state` itself (the one that reaches the file system and git).
+//! * `validate_gate`: the seam to the Controller lane's `workflow_gate_policy` (D-015).
+//!
+//! Slice 3c-3 adds the review-round and manual-verdict helpers step 5g needs
+//! (`docs/PURE_STATE.md`):
+//!
+//! * `review_counts`: the review-round counters and the ledger entry.
+//! * `review_stages`: the two-stage ledgers' preconditions and manual writers, the
+//!   `plan_review_binding` record and the plan-stage phase allow-list.
+//! * `review_bundles`: the bundle verifiers, the publication status and the binding check.
+//! * `review_audit`: the gate context and audit of a ledger entry (the gate policy is a seam).
+//! * `manual_verdict`: the ingest row, the verdict parser, the guards and the stage baseline.
+//!
 //! Wrong JSON types reproduce CPython's own exception (`crate::pyfmt::ops`), because these
 //! functions take state, registry and config values an agent can hand-edit (D-011).
 
@@ -38,9 +58,19 @@ pub mod confirmation;
 pub mod dispositions;
 pub mod file_digests;
 pub mod literals;
+pub mod manual_verdict;
 pub mod paths;
 pub mod reconciliation;
 pub mod registry;
+pub mod review_audit;
+pub mod review_bundles;
+pub mod review_counts;
+pub mod review_stages;
+pub mod validate_gate;
+pub mod validate_item;
+pub mod validate_leaf;
+pub mod validate_ledgers;
+pub mod validate_state;
 pub mod verifier;
 pub mod views;
 

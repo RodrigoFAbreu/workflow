@@ -1,0 +1,63 @@
+{
+  "id": "git5d-write-registry-not-a-repository-new-ids",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.g5d_write_registry_and_mapping",
+    "rust_op": "git.write_registry_and_mapping",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "nowhere",
+    "docs/ai-workflow/registry/w1.json",
+    "docs/ai-workflow/requirements/w1.json",
+    {
+      "schema_version": 1,
+      "work_item_id": "w1",
+      "plan_revision": 1,
+      "checkpoints": [
+        {
+          "id": "cp1",
+          "name": "n cp1",
+          "depends_on": []
+        },
+        {
+          "id": "cp2",
+          "name": "n cp2",
+          "depends_on": [
+            "cp1"
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": 1,
+      "work_item_id": "w1",
+      "requirements": {
+        "R1": {
+          "checkpoint_ids": [
+            "cp1",
+            "cp2"
+          ]
+        }
+      }
+    }
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "c0.txt": "c0"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}
