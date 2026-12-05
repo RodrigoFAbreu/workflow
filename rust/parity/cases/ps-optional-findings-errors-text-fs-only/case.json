@@ -1,0 +1,34 @@
+{
+  "id": "ps-optional-findings-errors-text-fs-only",
+  "kind": "function",
+  "description": "text-fs-only",
+  "function": {
+    "python": "workflow_state.optional_findings_errors",
+    "rust_op": "pure_state.optional_findings_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "F-0b88077a5d93": {
+        "digest": "0b88077a5d93f6b2bbb955f75571c8f65f4027e61078fef7fa1032bf2bc62327",
+        "text": "\u001c\u001d\u001e\u001f",
+        "raised": [
+          {
+            "stage": "plan",
+            "role": "local",
+            "round": 1,
+            "review_content_id": "r",
+            "verdict": "APPROVE",
+            "at": "t"
+          }
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

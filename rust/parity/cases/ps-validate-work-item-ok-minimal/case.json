@@ -1,0 +1,24 @@
+{
+  "id": "ps-validate-work-item-ok-minimal",
+  "kind": "function",
+  "description": "ok-minimal",
+  "function": {
+    "python": "workflow_state._validate_work_item",
+    "rust_op": "pure_state._validate_work_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "a",
+    {
+      "work_item_id": "a",
+      "work_item_type": "product",
+      "phase": "PLANNING"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ps-validate-gate-policy-state-fields-str-with-floor",
+  "kind": "function",
+  "description": "str-with-floor",
+  "function": {
+    "python": "workflow_state._validate_gate_policy_state_fields",
+    "rust_op": "pure_state._validate_gate_policy_state_fields",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "xx gate_policy_floor"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

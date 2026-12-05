@@ -1,0 +1,19 @@
+{
+  "id": "ps-validate-work-item-kind-type-neg",
+  "kind": "function",
+  "description": "type-neg",
+  "function": {
+    "python": "workflow_state.validate_work_item_kind",
+    "rust_op": "pure_state.validate_work_item_kind",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    -3
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

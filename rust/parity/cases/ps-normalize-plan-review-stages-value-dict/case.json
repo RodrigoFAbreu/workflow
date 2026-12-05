@@ -1,0 +1,26 @@
+{
+  "id": "ps-normalize-plan-review-stages-value-dict",
+  "kind": "function",
+  "description": "value-dict",
+  "function": {
+    "python": "workflow_state.normalize_plan_review_stages",
+    "rust_op": "pure_state.normalize_plan_review_stages",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "LOCAL_MODEL_PLAN_REVIEW": {
+        "a": 1
+      },
+      "local_model_plan_review": {
+        "a": 1
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

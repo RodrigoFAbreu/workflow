@@ -1,0 +1,22 @@
+{
+  "id": "ps-validate-work-item-type-missing-and-others",
+  "kind": "function",
+  "description": "type-missing-and-others",
+  "function": {
+    "python": "workflow_state._validate_work_item",
+    "rust_op": "pure_state._validate_work_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi-1",
+    {
+      "work_item_id": "wi-1"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

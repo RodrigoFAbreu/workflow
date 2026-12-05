@@ -1,0 +1,21 @@
+{
+  "id": "ps-validate-gate-policy-state-fields-list-with-adoption",
+  "kind": "function",
+  "description": "list-with-adoption",
+  "function": {
+    "python": "workflow_state._validate_gate_policy_state_fields",
+    "rust_op": "pure_state._validate_gate_policy_state_fields",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "gate_policy_adoption"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

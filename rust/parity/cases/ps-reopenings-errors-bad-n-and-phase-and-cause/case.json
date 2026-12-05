@@ -1,0 +1,38 @@
+{
+  "id": "ps-reopenings-errors-bad-n-and-phase-and-cause",
+  "kind": "function",
+  "description": "bad-n-and-phase-and-cause",
+  "function": {
+    "python": "workflow_state.reopenings_errors",
+    "rust_op": "pure_state.reopenings_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "n": 9,
+        "at": "",
+        "from_phase": "x",
+        "cause": "y",
+        "pr_number": "x",
+        "pr_head": "z",
+        "fact_id": "q",
+        "key": "no"
+      }
+    ],
+    {
+      "pr_keys": {
+        "reopened_for": [
+          "k1",
+          "k2"
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

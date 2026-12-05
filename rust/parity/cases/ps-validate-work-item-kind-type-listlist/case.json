@@ -1,0 +1,23 @@
+{
+  "id": "ps-validate-work-item-kind-type-listlist",
+  "kind": "function",
+  "description": "type-listlist",
+  "function": {
+    "python": "workflow_state.validate_work_item_kind",
+    "rust_op": "pure_state.validate_work_item_kind",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        1
+      ]
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

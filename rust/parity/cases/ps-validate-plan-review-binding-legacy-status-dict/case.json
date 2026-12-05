@@ -1,0 +1,34 @@
+{
+  "id": "ps-validate-plan-review-binding-legacy-status-dict",
+  "kind": "function",
+  "description": "legacy-status-dict",
+  "function": {
+    "python": "workflow_state._validate_plan_review_binding",
+    "rust_op": "pure_state._validate_plan_review_binding",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi-1",
+    {
+      "plan_review_binding": {
+        "status": {
+          "a": 1
+        },
+        "at": "t",
+        "consumed": {
+          "review_content_id": null,
+          "plan_revision": 2,
+          "legacy": true
+        },
+        "published": null,
+        "bound": null
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

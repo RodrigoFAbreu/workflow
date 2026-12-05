@@ -1911,3 +1911,12 @@ def g5d_release_checkpoint(repo_root, work_item_id, checkpoint_id, owner_token, 
     kwargs = {} if now is None else {"now": now}
     return _probing(repo_root, True, ws.release_checkpoint(
         Path(repo_root), work_item_id, checkpoint_id, owner_token=owner_token, **kwargs))
+
+
+# --- validate_state and its closure (port slice 3b) -----------------------------------------
+# `repo_root` travels as `str`; every wrapper only converts and calls the real function.
+
+
+def ps_validate_state(state, registry=None, repo_root=None):
+    return workflow_state.validate_state(
+        state, registry=registry, repo_root=None if repo_root is None else Path(repo_root))

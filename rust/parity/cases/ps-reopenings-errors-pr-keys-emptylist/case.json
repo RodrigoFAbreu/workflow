@@ -1,0 +1,33 @@
+{
+  "id": "ps-reopenings-errors-pr-keys-emptylist",
+  "kind": "function",
+  "description": "pr-keys-emptylist",
+  "function": {
+    "python": "workflow_state.reopenings_errors",
+    "rust_op": "pure_state.reopenings_errors",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "n": 1,
+        "at": "t",
+        "from_phase": "AWAITING_FUNCTIONAL_REVIEW",
+        "cause": "checks_failed",
+        "pr_number": 3,
+        "pr_head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "fact_id": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210",
+        "key": "k1"
+      }
+    ],
+    {
+      "pr_keys": []
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
