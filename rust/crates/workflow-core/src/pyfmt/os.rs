@@ -693,6 +693,12 @@ pub fn read_text(path: &Path) -> Result<String, ReadTextFail> {
 /// `Path.write_text(text)`: the file is created `0o666` (less the umask) or
 /// truncated, symlinks followed. An `open` error names the path, a `write` error does not.
 pub fn write_text(path: &Path, text: &str) -> Result<(), WorkflowError> {
+    write_bytes(path, text.as_bytes())
+}
+
+/// `Path.write_bytes(data)`: `open(path, "wb")` (created `0o666` less the umask, truncated,
+/// symlinks followed), then `write`. An `open` error names the path, a `write` error does not.
+pub fn write_bytes(path: &Path, data: &[u8]) -> Result<(), WorkflowError> {
     use std::io::Write;
     use std::os::unix::fs::OpenOptionsExt;
     let mut file = fs::OpenOptions::new()
@@ -702,12 +708,117 @@ pub fn write_text(path: &Path, text: &str) -> Result<(), WorkflowError> {
         .mode(0o666)
         .open(py_normalize(path))
         .map_err(|e| oserror(&e, Some(path), None))?;
-    file.write_all(text.as_bytes())
-        .map_err(|e| oserror(&e, None, None))
+    file.write_all(data).map_err(|e| oserror(&e, None, None))
+}
+
+/// `Path.mkdir()` (no `parents`, no `exist_ok`): `os.mkdir(path, 0o777)`.
+pub fn mkdir_plain(path: &Path) -> Result<(), WorkflowError> {
+    mkdir_inner(&py_normalize(path), false, false)
+}
+
+/// `Path.mkdir(parents=True)` (no `exist_ok`).
+pub fn mkdir_parents(path: &Path) -> Result<(), WorkflowError> {
+    mkdir_inner(&py_normalize(path), true, false)
+}
+
+/// `Path.read_text(errors="replace")`: undecodable bytes become U+FFFD (one per maximal
+/// invalid subpart), then universal newlines. Only the `open`/`read` `OSError` can fail.
+pub fn read_text_replace(path: &Path) -> Result<String, ReadFail> {
+    let bytes = read_bytes(path)?;
+    Ok(crate::pyfmt::decode_text_mode_replace(&bytes))
+}
+
+/// One `os.walk` step (top-down, `followlinks=False`) over `dir`: the names `scandir` lists,
+/// split by `DirEntry.is_dir()` (a symlink to a directory is a directory name, never
+/// descended into) in listing order. `None` when the directory cannot be scanned: `os.walk`
+/// ignores that (`onerror=None`) and goes on.
+pub fn walk_scan(dir: &Path) -> Option<(Vec<std::ffi::OsString>, Vec<std::ffi::OsString>)> {
+    let entries = fs::read_dir(py_normalize(dir)).ok()?;
+    let (mut dirs, mut files) = (Vec::new(), Vec::new());
+    for entry in entries.flatten() {
+        let is_dir = match entry.file_type() {
+            Ok(t) if t.is_dir() => true,
+            Ok(t) if t.is_symlink() => fs::metadata(entry.path())
+                .map(|m| m.is_dir())
+                .unwrap_or(false),
+            _ => false,
+        };
+        if is_dir {
+            dirs.push(entry.file_name());
+        } else {
+            files.push(entry.file_name());
+        }
+    }
+    Some((dirs, files))
+}
+
+/// `repr(exc)` of an `OSError` that only its class and `str()` survive of (a
+/// [`WorkflowError`] from an `os` or `shutil` call): `Class(errno, 'strerror')` for an error
+/// with an errno (the filenames are not in the repr), `Class('message')` for one without
+/// (`shutil.Error`'s list, `SameFileError`), and the `OSError` `shutil.rmtree` makes for a
+/// symbolic link (`str` `[Errno None] None: 'path'`, `args` the one message).
+pub fn exception_repr(e: &WorkflowError) -> String {
+    let class = e.class();
+    let message = e.message();
+    if let Some(rest) = message.strip_prefix("[Errno ") {
+        if let Some((num, tail)) = rest.split_once("] ") {
+            if num == "None" {
+                return format!(
+                    "{class}({})",
+                    crate::pyfmt::py_repr_str("Cannot call rmtree on a symbolic link")
+                );
+            }
+            if let Ok(errno) = num.parse::<i64>() {
+                let strerror = tail.split(": ").next().unwrap_or(tail);
+                return format!("{class}({errno}, {})", crate::pyfmt::py_repr_str(strerror));
+            }
+        }
+    }
+    if class == "Error" {
+        // `shutil.Error(errors)`: the one argument is the list, its `str` is the message
+        return format!("{class}({message})");
+    }
+    format!("{class}({})", crate::pyfmt::py_repr_str(message))
 }
 
 #[cfg(test)]
 mod tests {
+
+    #[test]
+    fn the_repr_of_an_os_error_drops_its_filenames() {
+        let e = oserror(
+            &io::Error::from_raw_os_error(2),
+            Some(Path::new("a")),
+            Some(Path::new("b")),
+        );
+        assert_eq!(
+            exception_repr(&e),
+            "FileNotFoundError(2, 'No such file or directory')"
+        );
+        let e = oserror(
+            &io::Error::from_raw_os_error(39),
+            Some(Path::new("a")),
+            None,
+        );
+        assert_eq!(exception_repr(&e), "OSError(39, 'Directory not empty')");
+        let e = oserror(&io::Error::from_raw_os_error(13), None, None);
+        assert_eq!(
+            exception_repr(&e),
+            "PermissionError(13, 'Permission denied')"
+        );
+        let link = WorkflowError::builtin("OSError", "[Errno None] None: 'p'");
+        assert_eq!(
+            exception_repr(&link),
+            "OSError('Cannot call rmtree on a symbolic link')"
+        );
+        let collected = WorkflowError::stdlib("Error", "[('a', 'b', 'why')]");
+        assert_eq!(exception_repr(&collected), "Error([('a', 'b', 'why')])");
+        let same = WorkflowError::stdlib("SameFileError", "'a' and 'b' are the same file");
+        assert_eq!(
+            exception_repr(&same),
+            "SameFileError(\"'a' and 'b' are the same file\")"
+        );
+    }
     use super::*;
 
     /// `Path` equality compares components (`//a/b == /a/b`), so path text is compared as bytes.
