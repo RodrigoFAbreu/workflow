@@ -35,6 +35,8 @@ pub mod state_io;
 pub mod state_io_ops;
 pub mod state_reader;
 pub mod temp;
+#[cfg(test)]
+pub(crate) mod testdir;
 pub mod trailers;
 pub mod wferr;
 

@@ -121,19 +121,46 @@ fn copystat(src: &Path, dst: &Path) -> Result<(), WorkflowError> {
         .map_err(|e| oserror(&e, Some(dst), None))
 }
 
-/// `shutil.copy2(src, dst)` for a regular file: a destination that is a directory
-/// (`os.path.isdir`, links followed) receives the file under the source's own name.
+/// `shutil.copy2(src, dst)` for a regular file, both `pathlib.Path` as the plan-stage functions
+/// pass them: a destination that is a directory (`os.path.isdir`, links followed) receives the
+/// file under the source's name (`os.path.join`, a `str`), then `copyfile` and `copystat`.
 pub fn copy2(src: &Path, dst: &Path) -> Result<(), WorkflowError> {
+    copy2_with(src, dst, true)
+}
+
+/// `shutil.copy2` with `str` arguments (`copytree` and `shutil.move` of `str` paths).
+fn copy2_str(src: &Path, dst: &Path) -> Result<(), WorkflowError> {
+    copy2_with(src, dst, false)
+}
+
+fn copy2_with(src: &Path, dst: &Path, path_objects: bool) -> Result<(), WorkflowError> {
     if py_is_dir(dst) {
         let (_, name) = crate::pyfmt::posixpath::split(py_normalize(src).as_os_str().as_bytes());
         let inside = py_join(dst, Path::new(std::ffi::OsStr::from_bytes(&name)));
-        return copy_file_and_stat(src, &inside);
+        // the joined destination is a `str`, the source stays what the caller passed
+        return copy_file_and_stat(src, &inside, path_objects, false);
     }
-    copy_file_and_stat(src, dst)
+    copy_file_and_stat(src, dst, path_objects, path_objects)
+}
+
+/// `repr` of a `Path` object or of the `str` of a path.
+fn operand_repr(path: &Path, path_object: bool) -> String {
+    if path_object {
+        path_object_repr(path)
+    } else {
+        py_repr_str(&crate::pyfmt::os::path_text(path))
+    }
 }
 
 /// `shutil.copyfile` then `copystat`: the body of `copy2` once the destination is a file path.
-fn copy_file_and_stat(src: &Path, dst: &Path) -> Result<(), WorkflowError> {
+/// `src_object` and `dst_object` say whether each operand is a `Path` object (for the repr in
+/// `SameFileError`) or a `str`.
+fn copy_file_and_stat(
+    src: &Path,
+    dst: &Path,
+    src_object: bool,
+    dst_object: bool,
+) -> Result<(), WorkflowError> {
     let special = |p: &Path| {
         fs::metadata(p)
             .map(|m| m.file_type().is_fifo())
@@ -144,8 +171,8 @@ fn copy_file_and_stat(src: &Path, dst: &Path) -> Result<(), WorkflowError> {
             "SameFileError",
             format!(
                 "{} and {} are the same file",
-                py_repr_str(&crate::pyfmt::os::path_text(src)),
-                py_repr_str(&crate::pyfmt::os::path_text(dst))
+                operand_repr(src, src_object),
+                operand_repr(dst, dst_object)
             ),
         ));
     }
@@ -205,7 +232,7 @@ fn copytree(src: &Path, dst: &Path) -> Result<(), CopyFail> {
             } else if kind.is_dir() {
                 copytree(&srcname, &dstname)
             } else {
-                copy2(&srcname, &dstname).map_err(CopyFail::from)
+                copy2_str(&srcname, &dstname).map_err(CopyFail::from)
             }
         })();
         match outcome {
@@ -401,7 +428,7 @@ pub fn move_path(src: &Path, dst: &Path) -> Result<Option<PathBuf>, WorkflowErro
         copytree(src, &real_dst).map_err(CopyFail::into_error)?;
         rmtree_str(src)?;
     } else {
-        copy2(src, &real_dst)?;
+        copy2_str(src, &real_dst)?;
         fs::remove_file(src).map_err(|e| oserror(&e, Some(src), None))?;
     }
     Ok(Some(real_dst))
@@ -618,6 +645,33 @@ mod tests {
         assert_eq!(
             text.message(),
             format!("[Errno 13] Permission denied: '{}'", shown.display())
+        );
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_same_file_error_shows_path_objects_and_strs_as_python_does() {
+        let dir = scratch("samefile");
+        fs::write(dir.join("f"), "x").unwrap();
+        let f = dir.join("f");
+        let shown = f.display().to_string();
+        // texts generated with CPython 3.14: Path/Path, Path with a directory (the joined
+        // destination is a str), str/str
+        let both = copy2(&f, &f).unwrap_err();
+        assert_eq!(both.class(), "SameFileError");
+        assert_eq!(
+            both.message(),
+            format!("PosixPath('{shown}') and PosixPath('{shown}') are the same file")
+        );
+        let mixed = copy2(&f, &dir).unwrap_err();
+        assert_eq!(
+            mixed.message(),
+            format!("PosixPath('{shown}') and '{shown}' are the same file")
+        );
+        let strs = copy2_str(&f, &f).unwrap_err();
+        assert_eq!(
+            strs.message(),
+            format!("'{shown}' and '{shown}' are the same file")
         );
         let _ = fs::remove_dir_all(&dir);
     }

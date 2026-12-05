@@ -518,6 +518,8 @@ pub fn py_split_ws(s: &str) -> Vec<&str> {
 #[cfg(test)]
 mod tests {
 
+    use super::*;
+
     /// Expected texts generated with CPython 3.14: `bytes.decode("utf-8", "replace")` then the
     /// universal-newline translation of text mode.
     #[test]
@@ -551,7 +553,6 @@ mod tests {
             assert_eq!(decode_text_mode_replace(bytes), want, "{bytes:?}");
         }
     }
-    use super::*;
 
     #[test]
     fn int_of_digits_error_cuts_the_repr_at_200_characters_without_a_closing_quote() {

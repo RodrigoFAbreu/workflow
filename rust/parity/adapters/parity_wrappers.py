@@ -440,6 +440,7 @@ def ps_write_finding_dispositions_record(repo_root, state, work_item_id):
 # directory; a `Path` result becomes `str`.
 
 import os  # noqa: E402
+import stat  # noqa: E402
 import types  # noqa: E402
 
 
@@ -610,9 +611,10 @@ def fp_after_mkfifo(fifos, func, args):
         return globals()["fp_" + func.lstrip("_")](*args)
     finally:
         for f in fifos:  # the harness reads every file it snapshots: a pipe would block it
-            try:
-                os.unlink(f)
-            except FileNotFoundError:  # the function under test removed it itself
+            try:  # unlink only a pipe: the function under test may have replaced it, or removed it
+                if stat.S_ISFIFO(os.lstat(f).st_mode):
+                    os.unlink(f)
+            except FileNotFoundError:
                 pass
 
 

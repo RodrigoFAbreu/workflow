@@ -78,7 +78,7 @@ cases = []
 [[defect]]
 id = "DIV-COPYTREE-METADATA"
 kind = "divergence"
-description = "In the rename-failed fallback of shutil.move (a read-only parent or source directory), the Rust copytree does not copy the access and modification times of a copied symlink itself (std has no no-follow utime and the port has no libc) and does not copy extended attributes (D-007, D-009). The harness cannot observe either: files.json records neither times nor xattrs. Both are irrelevant for bundle files."
+description = "In the rename-failed fallback of shutil.move (a read-only parent or source directory), the Rust copytree does not copy the access and modification times of a copied symlink itself (std has no no-follow utime and the port has no libc) and does not copy extended attributes (D-007, D-009). The harness cannot observe either: files.json records neither times nor xattrs. Both are irrelevant for bundle files. Step 2b-ii: the same holds for shutil.copy2 (copyfile, then copystat) at the two pin-copy sites, capture_plan_stage_pin (fingerprint_staging.rs, the copy of each protected path into the pin) and record_stage_baseline (the copy of the pin into the baseline record): CPython's copystat also runs _copyxattr (user.* extended attributes, ACLs), so a pinned or baseline-copied file loses an xattr the source carried; the content, the permission bits and the access and modification times are copied. Nothing the Workflow reads depends on it, and the harness snapshot cannot observe it."
 link = ""
 cases = []
 

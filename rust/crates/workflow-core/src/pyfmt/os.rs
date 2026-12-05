@@ -326,6 +326,7 @@ pub fn mkdir_parents_exist_ok(path: &Path) -> Result<(), WorkflowError> {
 }
 
 fn mkdir_inner(path: &Path, parents: bool, exist_ok: bool) -> Result<(), WorkflowError> {
+    crate::pyfmt::conv::refuse_nul_path(path, Some("mkdir"))?;
     match fs::create_dir(path) {
         Ok(()) => Ok(()),
         Err(e) if is_not_found(&e) => {
@@ -403,6 +404,10 @@ impl ReadFail {
 
     /// The exception, class and text.
     pub fn exception(&self, path: &Path) -> WorkflowError {
+        // `open()` refuses a NUL before any system call: `ValueError`, not an `OSError`
+        if let Err(e) = crate::pyfmt::conv::refuse_nul_path(path, None) {
+            return e;
+        }
         let errno = self.err.raw_os_error().unwrap_or(0);
         WorkflowError::builtin(oserror_class(errno), self.text(path))
     }
@@ -700,6 +705,7 @@ pub fn write_text(path: &Path, text: &str) -> Result<(), WorkflowError> {
 /// symlinks followed), then `write`. An `open` error names the path, a `write` error does not.
 pub fn write_bytes(path: &Path, data: &[u8]) -> Result<(), WorkflowError> {
     use std::io::Write;
+    crate::pyfmt::conv::refuse_nul_path(path, None)?;
     use std::os::unix::fs::OpenOptionsExt;
     let mut file = fs::OpenOptions::new()
         .write(true)
@@ -784,6 +790,8 @@ pub fn exception_repr(e: &WorkflowError) -> String {
 #[cfg(test)]
 mod tests {
 
+    use super::*;
+
     #[test]
     fn the_repr_of_an_os_error_drops_its_filenames() {
         let e = oserror(
@@ -819,7 +827,6 @@ mod tests {
             "SameFileError(\"'a' and 'b' are the same file\")"
         );
     }
-    use super::*;
 
     /// `Path` equality compares components (`//a/b == /a/b`), so path text is compared as bytes.
     fn same(path: PathBuf, want: &str) {

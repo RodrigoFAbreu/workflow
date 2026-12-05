@@ -593,7 +593,11 @@ fn io_call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
             let frame = call(&format!("fingerprint.{inner}"), inner_args, c.kwargs);
             // the harness reads every file it snapshots: a pipe would block it
             for fifo in c.keys(a0, "fifos")? {
-                let _ = std::fs::remove_file(fifo);
+                // unlink only a pipe: the function may have replaced it (a directory stays)
+                use std::os::unix::fs::FileTypeExt;
+                if std::fs::symlink_metadata(fifo).is_ok_and(|m| m.file_type().is_fifo()) {
+                    let _ = std::fs::remove_file(fifo);
+                }
             }
             return frame;
         }

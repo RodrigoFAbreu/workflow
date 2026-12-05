@@ -548,6 +548,9 @@ pub fn read_stage_baseline_state_revision(role_dir: &Path) -> Option<PyInt> {
 /// A value of the `classification` argument: JSON, or a `dict` whose keys are decoded JSON
 /// scalars of any type (a hand-edited declaration can type a key `1`, `true` or `null`),
 /// `json.dumps(..., sort_keys=True)`-able exactly as Python does it.
+///
+/// Temporary stand-in for `pyfmt::ops::PyDict` of PR #261 (the `dict(x)` construction with its
+/// exact errors): when that lands, `Dict` should hold a `PyDict` and `Cls::dict` go.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Cls {
     Json(Value),
@@ -586,7 +589,9 @@ fn dumps_key(key: &Value) -> Fallible<Vec<u8>> {
         Value::Bool(true) => "true".to_owned(),
         Value::Bool(false) => "false".to_owned(),
         Value::Number(_) => {
-            let (neg, digits) = crate::pyfmt::py_int(key).expect("an integer key");
+            let (neg, digits) = crate::pyfmt::py_int(key).ok_or_else(|| {
+                WorkflowError::builtin("TypeError", "keys must be str, int, float, bool or None")
+            })?;
             format!("{}{digits}", if neg { "-" } else { "" })
         }
         other => {
@@ -878,11 +883,8 @@ mod tests {
     use crate::ids::SequenceIds;
     use serde_json::json;
 
-    fn scratch(tag: &str) -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("wc-fpst-{tag}-{}", std::process::id()));
-        let _ = fs::remove_dir_all(&dir);
-        fs::create_dir_all(&dir).unwrap();
-        dir
+    fn scratch(tag: &str) -> crate::testdir::TestDir {
+        crate::testdir::TestDir::new(&format!("fpst-{tag}"))
     }
 
     fn put(root: &Path, rel: &str, text: &str) {
@@ -1094,6 +1096,99 @@ mod tests {
             e.message(),
             "cannot use 'list' as a dict key (unhashable type: 'list')"
         );
+    }
+
+    /// The process umask, from `/proc/self/status` (`None` where there is none).
+    fn umask() -> Option<u32> {
+        let status = fs::read_to_string("/proc/self/status").ok()?;
+        let line = status.lines().find_map(|l| l.strip_prefix("Umask:"))?;
+        u32::from_str_radix(line.trim(), 8).ok()
+    }
+
+    fn mode_of(path: &Path) -> u32 {
+        fs::metadata(path).unwrap().permissions().mode() & 0o7777
+    }
+
+    /// The harness snapshot pins only the executable bit: the permission bits these functions
+    /// set are pinned here (created files `0o666`, directories `0o777`, both less the umask;
+    /// copies keep the source's bits; seeded inputs are `0o755` or `0o644`).
+    #[test]
+    fn the_modes_these_functions_set() {
+        let Some(mask) = umask() else { return };
+        let (file, dir) = (0o666 & !mask, 0o777 & !mask);
+        let root = scratch("modes");
+        put(&root, "docs/plan.md", "# Plan (Revision 3)\n");
+        fs::set_permissions(root.join("docs/plan.md"), fs::Permissions::from_mode(0o640)).unwrap();
+        put(&root, "docs/other.md", "o");
+        fs::set_permissions(
+            root.join("docs/other.md"),
+            fs::Permissions::from_mode(0o750),
+        )
+        .unwrap();
+        let paths = vec!["docs/plan.md".to_owned(), "docs/other.md".to_owned()];
+        let rev = json!(3);
+        let md = fields(&paths, &rev);
+        let pin = capture_plan_stage_pin(&root, "wi", &md, None).unwrap();
+        assert_eq!(mode_of(&pin), dir);
+        assert_eq!(mode_of(&pin.join("docs")), dir);
+        assert_eq!(
+            mode_of(&pin.join("docs/plan.md")),
+            0o640,
+            "copystat keeps the source bits"
+        );
+        assert_eq!(mode_of(&pin.join("docs/other.md")), 0o750);
+        // derive: PLAN.md is created with the umask mode
+        fs::create_dir_all(root.join("bd")).unwrap();
+        derive_plan_stage_document(&pin, &root.join("bd"), &md).unwrap();
+        assert_eq!(mode_of(&root.join("bd/PLAN.md")), file);
+        // seed: a plain source is 0o644, an owner-executable one 0o755, a stub keeps the umask mode
+        put(&root, ".ai-review/wi/plan-inputs/REVIEW_REQUEST.md", "r");
+        put(&root, ".ai-review/wi/plan-inputs/TEST_RESULTS.md", "t");
+        fs::set_permissions(
+            root.join(".ai-review/wi/plan-inputs/TEST_RESULTS.md"),
+            fs::Permissions::from_mode(0o700),
+        )
+        .unwrap();
+        seed_plan_review_inputs(&root, "wi", &root.join("bd")).unwrap();
+        assert_eq!(mode_of(&root.join("bd/REVIEW_REQUEST.md")), 0o644);
+        assert_eq!(mode_of(&root.join("bd/TEST_RESULTS.md")), 0o755);
+        assert_eq!(mode_of(&root.join("bd/CONTEXT_FILES.txt")), file);
+        // record: the role directory, its files and the copied pin
+        let classification = Cls::Json(json!({}));
+        let (revision, state) = (json!(1), PyInt::from_i64(1));
+        let base = StageBaseline {
+            stage: "plan",
+            role: "MANUAL_EXTERNAL_PLAN_REVIEW",
+            verdict: "APPROVE",
+            review_content_id: "a",
+            bundle_id: None,
+            revision: &revision,
+            reviewed_implementation_head: None,
+            classification: &classification,
+            verdict_text: "v",
+            now: "n",
+            state_revision: &state,
+        };
+        let mut warn = Vec::new();
+        assert!(
+            record_stage_baseline(
+                &root,
+                "wi",
+                &base,
+                &crate::ids::SequenceIds::new(),
+                &mut warn
+            ),
+            "{}",
+            String::from_utf8_lossy(&warn)
+        );
+        let rd = root.join(".ai-review/wi/review-baselines/MANUAL_EXTERNAL_PLAN_REVIEW");
+        assert_eq!(mode_of(&rd), dir);
+        assert_eq!(mode_of(&rd.join("BASELINE.json")), file);
+        assert_eq!(mode_of(&rd.join("VERDICT.md")), file);
+        assert_eq!(mode_of(&rd.join("pin")), dir);
+        assert_eq!(mode_of(&rd.join("pin/docs/plan.md")), 0o640);
+        assert_eq!(mode_of(&root.join(".ai-review/wi/review-baselines")), dir);
+        let _ = fs::remove_dir_all(&root);
     }
 
     #[test]
