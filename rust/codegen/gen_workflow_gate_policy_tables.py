@@ -40,8 +40,10 @@ def tree():
 def generate():
     emitted, _ = g.constants(tree())
     out = [HEADER, "use crate::pyconst::{Lit, PyRegex};\n"]
-    for name, (v, line) in emitted.items():
-        out.append("\n/// `workflow_gate_policy.py` line %d (%s).\n" % (line, g.kind_of(v)))
+    # No source line numbers: an unrelated edit of the module must not make the file stale. The
+    # constant's name identifies it.
+    for name, (v, _line) in emitted.items():
+        out.append("\n/// `workflow_gate_policy.%s` (%s).\n" % (name, g.kind_of(v)))
         if isinstance(v, g.OSet) or g.has_set(v):
             out.append("/// A Python set: its iteration order is hash-seeded, so callers must not depend on the\n"
                        "/// order of these elements (source order is kept only to keep the file stable).\n")
