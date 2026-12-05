@@ -372,13 +372,7 @@ fn symlink_step(spec: &Map<String, Value>) -> Result<(), BadRequest> {
 /// or `<key>` (UTF-8).
 fn step_bytes(spec: &Map<String, Value>, key: &str) -> Result<Vec<u8>, BadRequest> {
     match spec.get(&format!("{key}_latin1")).and_then(Value::as_str) {
-        Some(text) => text
-            .chars()
-            .map(|c| {
-                u8::try_from(u32::from(c))
-                    .map_err(|_| BadRequest(format!("setup: {key}_latin1 holds {c:?}")))
-            })
-            .collect(),
+        Some(text) => latin1_bytes(text, &format!("setup: {key}_latin1")),
         None => Ok(step_text(spec, key)?.as_bytes().to_vec()),
     }
 }
@@ -963,10 +957,15 @@ pub fn dispatch(
 
 /// A byte string carried as text whose every character is one byte (`str.encode("latin-1")`).
 fn latin1_arg(text: &str) -> Result<Vec<u8>, BadRequest> {
+    latin1_bytes(text, "data_latin1")
+}
+
+/// One byte per character (U+0000..=U+00FF); `what` names the field in the refusal.
+fn latin1_bytes(text: &str, what: &str) -> Result<Vec<u8>, BadRequest> {
     text.chars()
         .map(|c| {
             u8::try_from(u32::from(c))
-                .map_err(|_| BadRequest(format!("data_latin1 holds {c:?}, not a byte")))
+                .map_err(|_| BadRequest(format!("{what} holds {c:?}, not a byte")))
         })
         .collect()
 }
