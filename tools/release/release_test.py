@@ -2506,9 +2506,11 @@ def _job_needs(section: str) -> list[str]:
 def _ci_job_graph() -> dict[str, set[str]]:
     """Every runner job one `CI` run can start, each mapped to all the jobs it waits for: ci.yml's
     own jobs and, for a job that calls a local workflow, that workflow's jobs as
-    `<caller job> / <called job>` (each also waiting for its caller's needs). A job that needs a
-    calling job waits for every job of the called workflow. A job calling a shared workflow is one
-    runner: python-tests.yml's single `python` job."""
+    `<caller job> / <called job>` (each also waiting for its caller's needs). A called job with a
+    matrix is one runner per leg, `<caller job> / <called job> (<value>)`, and a job that needs it
+    waits for every leg. A job that needs a calling job waits for every job of the called
+    workflow. A job calling a shared workflow is one runner: python-tests.yml's single `python`
+    job."""
     ci = CI_YML.read_text()
     direct: dict[str, set[str]] = {}
     members: dict[str, list[str]] = {}
@@ -2521,10 +2523,14 @@ def _ci_job_graph() -> dict[str, set[str]]:
             direct[job] = set(needs)
             continue
         text = (WORKFLOWS / called.group(1)).read_text()
-        members[job] = [f"{job} / {inner}" for inner in _job_ids(text)]
+        members[job] = []
         for inner in _job_ids(text):
-            inner_needs = _job_needs(_job_section(text, inner))
-            direct[f"{job} / {inner}"] = {f"{job} / {n}" for n in inner_needs} | set(needs)
+            inner_section = _job_section(text, inner)
+            legs = [f"{job} / {inner} ({value})" for value in _matrix_values(inner_section)]
+            members[f"{job} / {inner}"] = legs or [f"{job} / {inner}"]
+            members[job] += members[f"{job} / {inner}"]
+            for node in members[f"{job} / {inner}"]:
+                direct[node] = {f"{job} / {n}" for n in _job_needs(inner_section)} | set(needs)
     expanded = {node: {m for need in needs for m in members.get(need, [need])}
                 for node, needs in direct.items()}
 
@@ -2539,21 +2545,42 @@ def _ci_job_graph() -> dict[str, set[str]]:
     return {node: ancestors(node) for node in expanded}
 
 
+def _matrix_values(section: str) -> list[str]:
+    """The values of a job's one-key `matrix:` list, e.g. `shard: [1, 2]` (none: [])."""
+    match = re.search(r"\n    strategy:\n(?:      [\w-]+: .*\n)*      matrix:\n"
+                      r"        [\w-]+: \[(.*)\]\n", section + "\n")
+    return match.group(1).split(", ") if match else []
+
+
 def _widest_concurrent_jobs(graph: dict[str, set[str]]) -> list[str]:
     """The largest set of jobs none of which waits for another: the most runners that can be
-    busy at once in one run (each job is one runner; no matrix)."""
+    busy at once in one run (each job, or matrix leg, is one runner). An exact search: each
+    job is either in the set, which drops every job ordered with it, or not."""
     nodes = sorted(graph)
-    best: list[str] = []
-    for mask in range(1, 1 << len(nodes)):
-        chosen = [n for i, n in enumerate(nodes) if mask >> i & 1]
-        if len(chosen) > len(best) and not any(a in graph[b] for a in chosen for b in chosen):
-            best = chosen
-    return best
+    bit = {n: 1 << i for i, n in enumerate(nodes)}
+    ordered = {n: sum(bit[m] for m in nodes if m in graph[n] or n in graph[m]) for n in nodes}
+    best = [0]
+
+    def grow(chosen: int, free: int) -> None:
+        if chosen.bit_count() + free.bit_count() <= best[0].bit_count():
+            return
+        if not free:
+            best[0] = chosen
+            return
+        node = nodes[(free & -free).bit_length() - 1]
+        grow(chosen | bit[node], free & ~bit[node] & ~ordered[node])
+        grow(chosen, free & ~bit[node])
+
+    grow(0, (1 << len(nodes)) - 1)
+    return [n for n in nodes if best[0] & bit[n]]
 
 
-#: The most jobs one `CI` run may run at once (owner decision 2026-11-17: six runners per
-#: repository, counted over CI's own jobs).
-MAX_CONCURRENT_CI_JOBS = 6
+#: The most jobs one `CI` run may run at once, counted over CI's own jobs and each matrix leg.
+#: The owner decision of 2026-11-17 set six runners per repository; rust.yml's two parity
+#: shards, which run side by side with `rust / checks` to keep pull request CI within its
+#: 20 minutes, raise the widest fan-out (Python and Rust both changed) to eight
+#: (docs/RELEASING.md, "GitHub Actions layout").
+MAX_CONCURRENT_CI_JOBS = 8
 
 
 class CIWorkflowTest(unittest.TestCase):
@@ -2894,17 +2921,25 @@ class CIWorkflowTest(unittest.TestCase):
         self.assertEqual(found, [("ci.yml", "      validated: true")])
         self.assertIn("      validated: true\n", self.job("build-and-publish"))
 
-    def test_no_ci_run_starts_more_than_six_jobs_at_once(self):
-        """The widest fan-out of one `CI` run (owner decision 2026-11-17): every job of ci.yml
-        and of the workflows it calls, ordered by `needs:`, is one runner (no matrix), and the
-        largest set that can run at once is `tests`' four independent jobs, `rust / checks` and
-        `freeze-guard` (`rust / supply-chain` waits for `rust / checks` to stay within six)."""
-        for path in (CI_YML, TESTS_YML, RUST_YML, BUILD_AND_PUBLISH_YML):
+    def test_no_ci_run_starts_more_jobs_at_once_than_allowed(self):
+        """The widest fan-out of one `CI` run (MAX_CONCURRENT_CI_JOBS): every job of ci.yml and
+        of the workflows it calls, ordered by `needs:`, is one runner, and so is each leg of the
+        one matrix, rust.yml's parity shards. The largest set that can run at once is `tests`'
+        four independent jobs, `freeze-guard`, `rust / checks` and every parity shard (they
+        run side by side; `rust / supply-chain` waits for `rust / checks`, and the shards for
+        `rust / parity-shim`)."""
+        for path in (CI_YML, TESTS_YML, BUILD_AND_PUBLISH_YML):
             self.assertNotRegex(path.read_text(), r"(?m)^\s+(strategy|matrix|max-parallel):",
                                 path.name)
+        rust = RUST_YML.read_text()
+        self.assertEqual([j for j in _job_ids(rust) if "\n    strategy:\n" in _job_section(rust, j)],
+                         ["parity"])
+        shards = [f"rust / parity ({v})" for v in _matrix_values(_job_section(rust, "parity"))]
+        self.assertTrue(shards)
         graph = _ci_job_graph()
         self.assertEqual(sorted(graph), sorted([
-            "changes", "freeze-guard", "rust / changes", "rust / checks", "rust / supply-chain",
+            "changes", "freeze-guard", "rust / changes", "rust / checks", "rust / parity-shim",
+            *shards, "rust / supply-chain",
             "rust / verdict", "tests / changes", "tests / checks", "tests / docs-tests",
             "tests / release-source-conformance", "tests / update-fixture", "tests / verdict",
             "aggregate", "build-and-publish / gate", "build-and-publish / release"]))
@@ -2914,17 +2949,27 @@ class CIWorkflowTest(unittest.TestCase):
         self.assertEqual(graph["freeze-guard"], set())
         self.assertEqual(graph["rust / supply-chain"],
                          {"changes", "rust / changes", "rust / checks"})
+        for shard in shards:
+            self.assertEqual(graph[shard], {"changes", "rust / changes", "rust / parity-shim"})
+        self.assertEqual(graph["rust / verdict"],
+                         {n for n in graph if n.startswith("rust / ") and n != "rust / verdict"}
+                         | {"changes"})
         self.assertEqual(graph["build-and-publish / release"],
                          graph["build-and-publish / gate"] | {"build-and-publish / gate"})
         widest = _widest_concurrent_jobs(graph)
-        # Six at most; the sixth is `rust / changes` or `rust / checks` (one waits for the
-        # other, so the rust workflow adds one runner at a time).
-        self.assertEqual(len(widest), 6)
-        self.assertEqual(sorted(set(widest) - {"rust / changes", "rust / checks"}),
-                         ["freeze-guard", "tests / checks", "tests / docs-tests",
-                          "tests / release-source-conformance", "tests / update-fixture"])
-        self.assertEqual(len(set(widest) & {"rust / changes", "rust / checks"}), 1)
+        expected = ["freeze-guard", "tests / checks", "tests / docs-tests",
+                    "tests / release-source-conformance", "tests / update-fixture",
+                    "rust / checks", *shards]
+        self.assertFalse([(a, b) for a in expected for b in expected if a in graph[b]])
+        self.assertEqual(len(widest), len(expected))
+        self.assertEqual(len(widest), 6 + len(shards))
         self.assertLessEqual(len(widest), MAX_CONCURRENT_CI_JOBS)
+
+    def test_the_graph_counts_each_matrix_leg(self):
+        section = ("\n  parity:\n    needs: [changes, parity-shim]\n    strategy:\n"
+                   "      fail-fast: false\n      matrix:\n        shard: [1, 2, 3]\n    steps:\n")
+        self.assertEqual(_matrix_values(section), ["1", "2", "3"])
+        self.assertEqual(_matrix_values("\n  checks:\n    needs: [changes]\n"), [])
         # The docs tests are one runner: the shared python-tests.yml has a single job.
         self.assertIn("    uses: RodrigoFAbreu/action-workflows/.github/workflows/"
                       "python-tests.yml@main\n", _job_section(TESTS_YML.read_text(), "docs-tests"))
@@ -3007,9 +3052,11 @@ class RustWorkflowTest(unittest.TestCase):
 
     def test_checks_run_the_reference_python(self):
         # The parity cases and the regenerated Python tables were recorded with
-        # CPython 3.14.10: the checks job must run exactly that version, not the
+        # CPython 3.14.10: the jobs that run them (the checks, the parity shards and
+        # the verdict's coverage check) must run exactly that version, not the
         # runner's (docs/rust-port/DECISIONS.md, D-016).
-        self.assertIn('          python-version: "3.14.10"\n', self.job("checks"))
+        for name in ("checks", "parity", "verdict"):
+            self.assertIn('          python-version: "3.14.10"\n', self.job(name), name)
 
     def test_triggers_permissions_and_no_concurrency(self):
         self.assertIn("name: Rust\n", self.text)
@@ -3030,17 +3077,29 @@ class RustWorkflowTest(unittest.TestCase):
         self.assertNotRegex(self.text, r"(?m)^\s*(concurrency|permissions):\s*\n\s+(contents|actions|"
                                        r"packages|id-token): write")
         self.assertNotRegex(self.text, r"(?m)^concurrency:")
-        self.assertNotRegex(self.text, r"(?m)^\s+(strategy|matrix|max-parallel):")
+        # The one matrix is the parity shards'.
+        for name in _job_ids(self.text):
+            if name != "parity":
+                self.assertNotRegex(self.job(name), r"(?m)^\s+(strategy|matrix|max-parallel):",
+                                    name)
         self.assertIn("defaults:\n  run:\n    shell: bash\n", self.text)
 
-    def test_four_jobs(self):
-        self.assertEqual(_job_ids(self.text), ["changes", "checks", "supply-chain", "verdict"])
+    def test_six_jobs(self):
+        self.assertEqual(_job_ids(self.text), ["changes", "checks", "parity-shim", "parity",
+                                               "supply-chain", "verdict"])
         self.assertEqual(_job_needs(self.job("changes")), [])
         self.assertEqual(_job_needs(self.job("checks")), ["changes"])
+        self.assertEqual(_job_needs(self.job("parity-shim")), ["changes"])
+        self.assertEqual(_job_needs(self.job("parity")), ["changes", "parity-shim"])
         self.assertEqual(_job_needs(self.job("supply-chain")), ["changes", "checks"])
+        # Every other job is in `verdict`'s needs: none escapes it.
         self.assertEqual(_job_needs(self.job("verdict")),
-                         ["changes", "checks", "supply-chain"])
-        for name in ("checks", "supply-chain"):
+                         ["changes", "checks", "parity-shim", "parity", "supply-chain"])
+        self.assertEqual(sorted(_job_needs(self.job("verdict"))),
+                         sorted(j for j in _job_ids(self.text) if j != "verdict"))
+        # The whole group (the checks, the shim, the shards, supply-chain) runs, or skips, on
+        # the same condition.
+        for name in ("checks", "parity-shim", "parity", "supply-chain"):
             self.assertIn("\n    if: needs.changes.outputs.any == 'true'\n", self.job(name))
         self.assertIn("\n    if: always()\n", self.job("verdict"))
 
@@ -3060,10 +3119,13 @@ class RustWorkflowTest(unittest.TestCase):
         # No version of Rust is written in the workflow: `rustup toolchain install` reads the file.
         self.assertNotIn(pinned["channel"], self.text)
         self.assertNotRegex(self.text, r"(?m)^\s+(toolchain|rust-version):")
-        for name in ("checks", "supply-chain"):
+        for name in ("checks", "parity-shim", "supply-chain"):
             job = self.job(name)
             self.assertIn("        working-directory: rust\n", job)
             self.assertIn("rustup toolchain install --profile minimal\n", job)
+        # The shards need no toolchain: Python, git and the shim's artifact.
+        self.assertNotIn("rustup", self.job("parity"))
+        self.assertNotIn("cargo ", self.job("parity"))
 
     def test_checks_steps(self):
         job = self.job("checks")
@@ -3089,15 +3151,152 @@ class RustWorkflowTest(unittest.TestCase):
         self.assertNotIn("$PACKAGES\n", test.replace('<<< "$PACKAGES"', ""))
         self.assertIn("run: python3 rust/ci/affected_crates_test.py\n", job)
 
-    def test_the_parity_harness_runs_only_when_it_exists(self):
-        script = _step_script(self.job("checks"), "Parity harness")
-        self.assertIn("if [ -f rust/parity/parity.py ]; then\n", script)
-        self.assertIn("python3 -m unittest discover -s rust/parity -p 'test_*.py'\n", script)
-        self.assertIn("python3 rust/parity/parity.py both rust/parity/cases\n", script)
+    def test_the_harness_tests_run_once_in_checks(self):
+        tests = "run: python3 -m unittest discover -s rust/parity -p 'test_*.py'\n"
+        self.assertIn("      - name: Parity harness tests\n        working-directory: .\n"
+                      "        " + tests, self.job("checks"))
+        self.assertEqual(self.text.count("unittest discover -s rust/parity"), 1)
+        # The corpus itself runs only in the shards.
+        self.assertNotIn("parity.py both", self.job("checks"))
+        self.assertNotIn("parity.py check", self.job("checks"))
+
+    def test_the_binaries_are_built_once_and_handed_to_the_shards(self):
+        job = self.job("parity-shim")
+        # The binaries come from the cases (`parity.py binaries`): none is named here.
+        self.assertNotIn("workflow-core-parity-shim\n", self.text.split("\njobs:\n", 1)[1])
+        self.assertIn('          python-version: "3.14.10"\n', job)
+        build = _step_script(job, "Build the parity binaries")
+        self.assertIn('list="$(python3 parity/parity.py binaries parity/cases)"\n', build)
+        self.assertIn('cargo build --locked "${args[@]}"\n', build)
+        # Its own cache, keyed like the checks' on OS, toolchain, lock and sources.
+        self.assertIn("            ~/.cargo/registry\n            ~/.cargo/git\n"
+                      "            rust/target\n", job)
+        self.assertIn("key: rust-shim-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml') }}"
+                      "-${{ hashFiles('rust/Cargo.lock') }}"
+                      "-${{ hashFiles('rust/**/*.rs', 'rust/**/Cargo.toml') }}\n", job)
+        self.assertIn("          restore-keys: |\n"
+                      "            rust-shim-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml') }}"
+                      "-${{ hashFiles('rust/Cargo.lock') }}-\n"
+                      "            rust-shim-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml') }}-\n",
+                      job)
+        self.assertIn("      - uses: actions/upload-artifact@v4\n        with:\n"
+                      "          name: parity-binaries\n"
+                      "          path: ${{ runner.temp }}/parity-binaries/\n"
+                      "          if-no-files-found: error\n", job)
+        shards = self.job("parity")
+        # Downloaded where the harness looks by default (rust/target/debug); each made
+        # executable again and required: without one its cases would SKIP.
+        self.assertIn("      - uses: actions/download-artifact@v4\n        with:\n"
+                      "          name: parity-binaries\n          path: rust/target/debug\n", shards)
+        install = _step_script(shards, "Install the parity binaries")
+        self.assertIn('list="$(python3 rust/parity/parity.py binaries rust/parity/cases)"\n', install)
+        self.assertNotIn("PARITY_RUST_TARGET", self.text)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            bin_dir = tmp / "bin"
+            bin_dir.mkdir()
+            # A stand-in parity.py lister: $NAMES, or failure when it is "fail".
+            (bin_dir / "python3").write_text(
+                '#!/bin/bash\n[ "$NAMES" != fail ] || exit 2\nprintf "%s\\n" $NAMES\n')
+            # A stand-in cargo: records its arguments and "builds" each --bin.
+            (bin_dir / "cargo").write_text(
+                '#!/bin/bash\necho "$*" > "$CARGO_LOG"\nmkdir -p target/debug\n'
+                'while [ $# -gt 0 ]; do\n  if [ "$1" = --bin ]; then shift\n'
+                '    printf x > "target/debug/$1"; chmod +x "target/debug/$1"; fi\n  shift\ndone\n')
+            for tool in ("python3", "cargo"):
+                (bin_dir / tool).chmod(0o755)
+
+            def step(script, names, cwd):
+                cwd.mkdir(parents=True, exist_ok=True)
+                return subprocess.run(
+                    ["bash", "-eo", "pipefail", "-c", script], cwd=cwd, capture_output=True,
+                    text=True, env=dict(os.environ, PATH=f"{bin_dir}:{os.environ['PATH']}",
+                                        NAMES=names, RUNNER_TEMP=str(tmp / "runner"),
+                                        CARGO_LOG=str(tmp / "cargo.log")))
+
+            proc = step(build, "alpha workflow-core-parity-shim", tmp / "build")
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            self.assertEqual((tmp / "cargo.log").read_text(),
+                             "build --locked --bin alpha --bin workflow-core-parity-shim\n")
+            self.assertEqual(sorted(p.name for p in (tmp / "runner/parity-binaries").iterdir()),
+                             ["alpha", "workflow-core-parity-shim"])
+            # The lister failing (no binary at all) fails the build before cargo runs.
+            (tmp / "cargo.log").unlink()
+            self.assertNotEqual(step(build, "fail", tmp / "build2").returncode, 0)
+            self.assertFalse((tmp / "cargo.log").exists())
+            # The shard installs every listed binary, and refuses a missing one.
+            debug = tmp / "shard/rust/target/debug"
+            debug.mkdir(parents=True)
+            for name in ("alpha", "workflow-core-parity-shim"):
+                (debug / name).write_text("x")
+            proc = step(install, "alpha workflow-core-parity-shim", tmp / "shard")
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            self.assertTrue(os.access(debug / "alpha", os.X_OK))
+            self.assertNotEqual(step(install, "alpha beta", tmp / "shard").returncode, 0)
+            self.assertNotEqual(step(install, "fail", tmp / "shard").returncode, 0)
+
+    def test_the_shards(self):
+        job = self.job("parity")
+        self.assertIn("\n    strategy:\n      fail-fast: false\n      matrix:\n        shard: [", job)
+        shards = _matrix_values(job)
+        self.assertEqual(shards, [str(i) for i in range(1, len(shards) + 1)])
+        self.assertIn("          SHARD: ${{ matrix.shard }}\n"
+                      "          SHARDS: ${{ strategy.job-total }}\n", job)
+        self.assertIn("      - uses: actions/upload-artifact@v4\n        if: always()\n        with:\n"
+                      "          name: parity-report-${{ matrix.shard }}\n"
+                      "          path: ${{ runner.temp }}/parity-reports/\n"
+                      "          if-no-files-found: error\n", job)
+        script = _step_script(job, "Parity shard")
+        self.assertIn('python3 rust/parity/parity.py "$command" rust/parity/cases '
+                      '--shard "$SHARD/$SHARDS" \\\n'
+                      '    --jobs "$(nproc)" --require-rust --report "$reports/$command-$SHARD.json" '
+                      '|| status=1\n',
+                      script)
         self.assertNotIn("|| true", script)
-        run = subprocess.run(["bash", "-eo", "pipefail", "-c", script], cwd=tempfile.gettempdir(),
-                             capture_output=True, text=True)
-        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        # Run the step with a stand-in python3: `both` and `check` both run, in that order, on
+        # this shard's slice, and a failure of either fails the step.
+        with tempfile.TemporaryDirectory() as tmp:
+            bin_dir = Path(tmp) / "bin"
+            bin_dir.mkdir()
+            (bin_dir / "python3").write_text(
+                '#!/bin/bash\necho "$*" >> "$LOG"\n[ "$2" != "$FAIL" ]\n')
+            (bin_dir / "python3").chmod(0o755)
+            for fail, code in (("", 0), ("both", 1), ("check", 1)):
+                with self.subTest(fail=fail):
+                    log = Path(tmp) / f"log-{fail}"
+                    proc = subprocess.run(
+                        ["bash", "-eo", "pipefail", "-c", script], capture_output=True, text=True,
+                        env=dict(os.environ, PATH=f"{bin_dir}:{os.environ['PATH']}", LOG=str(log),
+                                 FAIL=fail, SHARD="2", SHARDS="3", RUNNER_TEMP=tmp))
+                    self.assertEqual(proc.returncode, code, proc.stdout + proc.stderr)
+                    calls = log.read_text().splitlines()
+                    self.assertEqual([c.split()[1] for c in calls], ["both", "check"])
+                    for call, command in zip(calls, ("both", "check")):
+                        self.assertRegex(call, rf"^rust/parity/parity.py {command} rust/parity/cases "
+                                               rf"--shard 2/3 --jobs \d+ --require-rust --report "
+                                               rf"{re.escape(tmp)}/parity-reports/{command}-2.json$")
+
+    def test_the_verdict_checks_the_shards_covered_the_corpus(self):
+        job = self.job("verdict")
+        # The coverage steps run exactly when the shards ran: `Require every job` passed and
+        # `parity` succeeded. Each of them carries that condition.
+        steps = job.split("\n      - ")[1:]
+        self.assertTrue(steps[0].startswith("name: Require every job\n"))
+        for step in steps[1:]:
+            self.assertIn("\n        if: needs.parity.result == 'success'\n", "\n" + step + "\n")
+        self.assertEqual(len(steps), 5)
+        self.assertIn("      - uses: actions/download-artifact@v4\n"
+                      "        if: needs.parity.result == 'success'\n        with:\n"
+                      "          pattern: parity-report-*\n          merge-multiple: true\n"
+                      "          path: ${{ runner.temp }}/parity-reports\n", job)
+        self.assertIn("      - name: Every parity case ran exactly once\n"
+                      "        if: needs.parity.result == 'success'\n"
+                      '        run: python3 rust/parity/parity.py coverage "$RUNNER_TEMP/parity-reports" '
+                      "rust/parity/cases\n", job)
+        condition = "needs.parity.result == 'success'"
+        for result, runs in (("success", True), ("skipped", False), ("failure", False),
+                             ("cancelled", False)):
+            self.assertIs(_expression(condition, {"needs.parity.result": result}), runs)
 
     def test_supply_chain_pins_both_tools(self):
         self.assertRegex(self.text, r'(?m)^  CARGO_DENY_VERSION: "\d+\.\d+\.\d+"$')
@@ -3139,36 +3338,53 @@ class RustWorkflowTest(unittest.TestCase):
         self.assertIn('split("\\0")', script)
         self.assertNotIn("splitlines", script)
 
-    def verdict(self, changes="success", any_="true", checks="success", supply="success"):
+    def verdict(self, changes="success", any_="true", checks="success", shim="success",
+                parity="success", supply="success"):
         body = _step_script(self.job("verdict"), "Require every job")
         return subprocess.run(["bash", "-eo", "pipefail", "-c", body],
                               env=dict(os.environ, CHANGES=changes, ANY=any_, CHECKS=checks,
-                                       SUPPLY_CHAIN=supply),
+                                       PARITY_SHIM=shim, PARITY=parity, SUPPLY_CHAIN=supply),
                               capture_output=True, text=True)
 
+    NOTHING_AFFECTED = {"any_": "false", "checks": "skipped", "shim": "skipped",
+                        "parity": "skipped", "supply": "skipped"}
+
     def test_verdict_passes_only_on_success_or_a_skip_because_nothing_is_affected(self):
-        for kwargs in ({}, {"any_": "false", "checks": "skipped", "supply": "skipped"}):
+        for kwargs in ({}, self.NOTHING_AFFECTED):
             with self.subTest(**kwargs):
                 proc = self.verdict(**kwargs)
                 self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
                 self.assertNotIn("::error", proc.stdout)
 
     def test_verdict_fails_closed(self):
-        for kwargs in (
-                {"changes": "failure"}, {"changes": "cancelled"}, {"changes": "skipped"},
-                {"changes": "failure", "any_": "false", "checks": "skipped",
-                 "supply": "skipped"},
-                {"checks": "failure"}, {"checks": "cancelled"}, {"checks": "skipped"},
-                {"checks": "skipped", "any_": ""}, {"supply": "failure"},
-                {"supply": "cancelled"}, {"supply": "skipped"},
-                {"any_": "false", "checks": "failure", "supply": "skipped"},
-                {"any_": "false", "checks": "skipped", "supply": "failure"},
-                {"changes": "cancelled", "any_": "false", "checks": "skipped",
-                 "supply": "skipped"}):
+        cases = [
+            {"changes": "failure"}, {"changes": "cancelled"}, {"changes": "skipped"},
+            {**self.NOTHING_AFFECTED, "changes": "failure"},
+            {**self.NOTHING_AFFECTED, "changes": "cancelled"},
+            {"checks": "skipped", "any_": ""}]
+        for job in ("checks", "shim", "parity", "supply"):
+            for result in ("failure", "cancelled", "skipped"):
+                # Affected crates: every job must succeed.
+                cases.append({job: result})
+                # Nothing affected: each job must have skipped, not failed or been cancelled.
+                if result != "skipped":
+                    cases.append({**self.NOTHING_AFFECTED, job: result})
+        # A failed shim build skips the shards: still a failure.
+        cases.append({"shim": "failure", "parity": "skipped"})
+        for kwargs in cases:
             with self.subTest(**kwargs):
                 proc = self.verdict(**kwargs)
                 self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
                 self.assertIn("::error::", proc.stdout)
+
+    def test_verdict_names_each_rejected_job(self):
+        proc = self.verdict(checks="failure", shim="success", parity="cancelled",
+                            supply="skipped")
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn("::error::the checks job concluded failure", proc.stdout)
+        self.assertIn("::error::the parity job concluded cancelled", proc.stdout)
+        self.assertIn("::error::the supply-chain job concluded skipped", proc.stdout)
+        self.assertNotIn("parity-shim job", proc.stdout)
 
 
 class BuildAndPublishWorkflowTest(unittest.TestCase):

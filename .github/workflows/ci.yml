@@ -18,7 +18,9 @@
 #   rust               calls rust.yml (`Rust`): fmt, clippy, tests, cargo-deny
 #                      and cargo-audit of the Cargo workspace in rust/, for the
 #                      affected crates on a pull request and for every crate
-#                      otherwise (`all`). Runs only when `rust` is true.
+#                      otherwise (`all`), and the parity corpus split over
+#                      parallel shard jobs (its `verdict` proves every case ran
+#                      exactly once). Runs only when `rust` is true.
 #   freeze-guard       pull requests only: fails when the pull request changes
 #                      the frozen Python release source (payload/, scripts/,
 #                      .claude/, templates/, fixtures/, manifest.json, and the
