@@ -273,7 +273,7 @@ pub fn plan_review_binding_record(
     Ok(get(work_item, "plan_review_binding")?.clone())
 }
 
-/// `_consumed_plan_review_content_ids(work_item)` (line 17250): the union of the durable list and
+/// `_consumed_plan_review_content_ids(work_item)` (line 17239): the union of the durable list and
 /// the slot's non-null `consumed.review_content_id`, sorted.
 pub fn consumed_plan_review_content_ids(work_item: &Value) -> Result<Vec<String>, WorkflowError> {
     validate_consumed_plan_review_content_ids(get(work_item, "work_item_id")?, work_item)?;
@@ -399,7 +399,7 @@ fn reference_present(
     Ok(false)
 }
 
-/// `merge_optional_findings(work_item, findings, ref)` (line 16525): merges a verdict's Optional
+/// `merge_optional_findings(work_item, findings, ref)` (line 16505): merges a verdict's Optional
 /// findings into `work_item["optional_findings"]` in place. A finding already recorded gains one
 /// reference unless an identical `(stage, role, round, review_content_id, verdict)` reference is
 /// present; an empty list writes nothing, not even the key.
@@ -447,7 +447,7 @@ pub struct OptionalFindingContext<'a> {
 }
 
 /// `_record_optional_findings(work_item, verdict_text, *, verdict, stage, role, round,
-/// review_content_id, now)` (line 16547): only an `APPROVE` or `REVISE` verdict with a text.
+/// review_content_id, now)` (line 16522): only an `APPROVE` or `REVISE` verdict with a text.
 pub fn record_optional_findings(
     work_item: &mut Value,
     verdict_text: Option<&str>,

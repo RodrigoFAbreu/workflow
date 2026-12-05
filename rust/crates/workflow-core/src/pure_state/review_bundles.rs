@@ -380,7 +380,7 @@ pub fn verify_implementation_review_bundle(
     Ok(Value::Object(out))
 }
 
-/// `_registry_plan_revision_or_none(repo_root, work_item, work_item_id)` (line 17586): the
+/// `_registry_plan_revision_or_none(repo_root, work_item, work_item_id)` (line 17607): the
 /// registry's own `plan_revision`, or `None` when the item declares no registry or its file does
 /// not exist yet. A present but unreadable or malformed registry refuses.
 fn registry_plan_revision_or_none(
