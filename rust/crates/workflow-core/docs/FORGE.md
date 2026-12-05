@@ -199,6 +199,39 @@ fake in `rust/parity/fixtures/forge` cannot be made world-writable or unreadable
 The parity cases reach every other statement of the module: 156 of the 157 executable
 statement lines. The one missing line is that world-writable `raise`.
 
+## Mutation testing
+
+135 hand-written mutants of `forge.rs`, `pyfmt/datetime.rs` and `pyfmt::shutil::which` were run
+against the parity cases: 125 are killed by the full set and by the kept set alike. The 10
+survivors are equivalent over the whole input domain:
+
+1. `split_once('/')` against `rsplit_once('/')` in `repository_matches`. With one `/` both
+   splits are the same. With two or more, one side always holds a `/`, which is not a
+   repository character, so both refuse.
+2. Dropping the empty-owner test of `remote_repo`. Its one caller (`origin_repository`) passes
+   the result to `repository_matches`, which refuses an empty owner.
+3. Dropping the final-`\n` alternative of `remote_repo`'s tail. The URL is `str.strip()`ped
+   first, so it never ends with `\n`.
+4. Dropping `remote_repo`'s stop at a `/` in the name. A longer name would hold a `/`, which
+   `repository_matches` refuses, so the error is the same.
+5. Hashing the found path rather than the resolved one in `resolve_gh`. `which` has
+   `stat`ed the found path, so every component exists and is searchable. `realpath` then
+   resolves it to the same file `open` follows: symlinks before `..`, and no loop is
+   possible.
+6. Not turning a final `Z` into `+00:00` in `check_time`. CPython 3.14's parser takes `Z`
+   itself. The rewrite only lengthens the text, and `+00:00` parses either as the same UTC
+   offset or (as the separator) as a naive time, where `Z` fails; both are `None`.
+   1,500,000 random `...Z` strings agree under Python.
+7. Dropping the one-entry shortcut of `standing_state`. One entry is its own unique latest
+   run with no other run to check, so `states[0]` is the answer either way.
+8. `>=` for `>` in `first_max`. Ties are equal values (the same state string, or the same
+   instant), so the value returned is the same.
+9. `commit is not null` for `commit` truthy in `derive`. The only falsy dict is `{}`, whose
+   `oid` is null; any other falsy value is not a dict, so `reviewed_head` is null either way.
+10. Counting bytes rather than code points against the 7-character minimum of `fromisoformat`.
+   Every accepted string starts with at least 7 ASCII bytes (`YYYYWww`), which are 7
+   characters, so a string under 7 characters fails the date parse anyway.
+
 ## No network
 
 The parity cases never reach GitHub. They put only case-controlled directories on `PATH`.
