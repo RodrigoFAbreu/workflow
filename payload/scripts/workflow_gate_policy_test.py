@@ -2854,6 +2854,15 @@ from unittest import mock
 import workflow_forge as forge
 
 FAKE_GH = {"path": "/usr/local/bin/gh", "sha256": "a" * 64}
+#: A review by the repository owner, the one author whose review always counts.
+BY_OWNER = {"author": {"login": "o"}, "authorAssociation": "OWNER"}
+#: What `gh repo view <owner>/<name> --json isInOrganization` prints for a user-owned repository.
+OWNER_ANSWER = '{"isInOrganization":false}\n'
+
+
+def is_owner_query(argv) -> bool:
+    """The owner-type query that follows each pull-request query (`forge.owner_argv`)."""
+    return list(argv[1:3]) == ["repo", "view"]
 PROTECTED = h.BUNDLE_ITEM_IMPLEMENTATION_PATH
 
 
@@ -2875,11 +2884,11 @@ def pr_record(head: str, *, number: int = 7, state: str = "OPEN", decision: str 
 
 
 def changes_requested(head: str, review_id: str = "R1", body: str = "please fix x") -> list:
-    return [{"id": review_id, "state": "CHANGES_REQUESTED", "body": body, "commit": {"oid": head}}]
+    return [{"id": review_id, **BY_OWNER, "state": "CHANGES_REQUESTED", "body": body, "commit": {"oid": head}}]
 
 
 def approved(head: str, review_id: str = "R2") -> list:
-    return [{"id": review_id, "state": "APPROVED", "body": "", "commit": {"oid": head}}]
+    return [{"id": review_id, **BY_OWNER, "state": "APPROVED", "body": "", "commit": {"oid": head}}]
 
 
 def reported_payload(records, queried: str, *, repository: str = "o/r", run_ref: str | None = "run-9") -> dict:
@@ -2939,13 +2948,16 @@ class EvidenceRepo:
         return ws.record_pr_fact(self.root, WI, reported_payload(records, queried or self.anchor, **kw), now=now())
 
     def query(self, records, *, queried: str | None = None) -> dict:
-        calls = []
+        calls, owner_calls = [], []
 
         def run(argv, timeout):
+            if is_owner_query(argv):
+                owner_calls.append((argv, timeout))
+                return OWNER_ANSWER
             calls.append((argv, timeout))
             return records if isinstance(records, str) else json.dumps(records)
 
-        self.calls = calls
+        self.calls, self.owner_calls = calls, owner_calls
         return ws.query_and_store_pr_fact(self.root, WI, now=now(), run=run, resolve=lambda root: dict(FAKE_GH))
 
     def set_state(self, **item_fields) -> None:
@@ -2978,7 +2990,7 @@ class TestForgeParser(unittest.TestCase):
 
     def test_a_decision_on_an_earlier_head_is_reported_as_github_gives_it(self):
         raw = json.dumps([pr_record(self.HEAD, decision="APPROVED",
-                                    reviews=[{"id": "R1", "state": "APPROVED", "body": "", "commit": {"oid": "d" * 40}}])])
+                                    reviews=[{"id": "R1", **BY_OWNER, "state": "APPROVED", "body": "", "commit": {"oid": "d" * 40}}])])
         fact = forge.parse_forge_raw(raw, "o/r", self.HEAD)
         self.assertEqual((fact["review_decision"], fact["reviewed_head"]), ("APPROVED", "d" * 40))
         raw = json.dumps([pr_record(self.HEAD, decision="CHANGES_REQUESTED", reviews=changes_requested("d" * 40, "R1", "fix"))])
@@ -2987,8 +2999,8 @@ class TestForgeParser(unittest.TestCase):
                          ("CHANGES_REQUESTED", "d" * 40, "fix"))
 
     def test_a_later_comment_on_the_head_does_not_make_an_earlier_approval_current(self):
-        reviews = ([{"id": "R1", "state": "APPROVED", "body": "", "commit": {"oid": "d" * 40}}]
-                   + [{"id": "R2", "state": "COMMENTED", "body": "nit", "commit": {"oid": self.HEAD}}])
+        reviews = ([{"id": "R1", **BY_OWNER, "state": "APPROVED", "body": "", "commit": {"oid": "d" * 40}}]
+                   + [{"id": "R2", **BY_OWNER, "state": "COMMENTED", "body": "nit", "commit": {"oid": self.HEAD}}])
         fact = forge.parse_forge_raw(json.dumps([pr_record(self.HEAD, decision="APPROVED", reviews=reviews)]),
                                      "o/r", self.HEAD)
         self.assertEqual((fact["review_decision"], fact["reviewed_head"], fact["review_id"]),
@@ -2996,8 +3008,8 @@ class TestForgeParser(unittest.TestCase):
 
     def test_the_changes_request_keys_on_its_own_review_not_a_later_one(self):
         reviews = (changes_requested(self.HEAD, "R1", "fix x")
-                   + [{"id": "R2", "state": "COMMENTED", "body": "ping", "commit": {"oid": self.HEAD}},
-                      {"id": "R3", "state": "APPROVED", "body": "", "commit": {"oid": self.HEAD}}])
+                   + [{"id": "R2", **BY_OWNER, "state": "COMMENTED", "body": "ping", "commit": {"oid": self.HEAD}},
+                      {"id": "R3", **BY_OWNER, "state": "APPROVED", "body": "", "commit": {"oid": self.HEAD}}])
         record = pr_record(self.HEAD, decision="CHANGES_REQUESTED", reviews=reviews)
         fact = forge.parse_forge_raw(json.dumps([record]), "o/r", self.HEAD)
         self.assertEqual((fact["review_decision"], fact["reviewed_head"], fact["review_id"], fact["findings"]),
@@ -3044,6 +3056,174 @@ class TestForgeParser(unittest.TestCase):
         raw = json.dumps([pr_record(self.HEAD, number=3, state="CLOSED"), pr_record(self.HEAD, number=5, state="MERGED")])
         fact = forge.parse_forge_raw(raw, "o/r", self.HEAD)
         self.assertEqual((fact["state"], fact["pr"]["number"]), ("merged", 5))
+
+
+def review(review_id: str, state: str, oid: str, *, body: str = "", login="o", association="OWNER") -> dict:
+    """One `reviews` entry; `login` or `association` None leaves that field out."""
+    entry = {"id": review_id, "state": state, "body": body, "commit": {"oid": oid}}
+    if login is not None:
+        entry["author"] = {"login": login}
+    if association is not None:
+        entry["authorAssociation"] = association
+    return entry
+
+
+class TestForgeReviewAuthors(unittest.TestCase):
+    """A pull-request review counts only when its author has write access, the
+    same reviewers GitHub's review decision counts: the repository owner, and
+    a collaborator of a user-owned repository. A review that does not count
+    never sets review_id, reviewed_head or findings; `review_decision` stays
+    as GitHub reports it."""
+    HEAD = "c" * 40
+    OLD = "d" * 40
+
+    def fact(self, decision: str, reviews: list, owner_type=None) -> dict:
+        raw = json.dumps([pr_record(self.HEAD, decision=decision, reviews=reviews)])
+        return forge.parse_forge_raw(raw, "o/r", self.HEAD, owner_type)
+
+    def review_fields(self, fact: dict) -> tuple:
+        return fact["review_decision"], fact["reviewed_head"], fact["review_id"], fact["findings"]
+
+    def test_an_outsider_approval_after_an_owner_approval_of_an_older_head_is_not_current(self):
+        reviews = [review("R1", "APPROVED", self.OLD),
+                   review("R2", "APPROVED", self.HEAD, login="x", association="NONE")]
+        for owner_type in (None, "User", "Organization"):
+            fact = self.fact("APPROVED", reviews, owner_type)
+            self.assertEqual(self.review_fields(fact), ("APPROVED", self.OLD, "R1", None), owner_type)
+            self.assertNotEqual(fact["reviewed_head"], fact["head"])
+
+    def test_an_outsider_changes_request_after_an_owner_request_neither_keys_nor_supplies_findings(self):
+        reviews = [review("R1", "CHANGES_REQUESTED", self.OLD, body="owner: fix x"),
+                   review("R2", "CHANGES_REQUESTED", self.HEAD, body="outsider text", login="x",
+                          association="CONTRIBUTOR")]
+        for owner_type in (None, "User", "Organization"):
+            fact = self.fact("CHANGES_REQUESTED", reviews, owner_type)
+            self.assertEqual(self.review_fields(fact), ("CHANGES_REQUESTED", self.OLD, "R1", "owner: fix x"))
+            self.assertNotIn("changes_requested", g.evidential_causes("equal", fact))
+
+    def test_reviews_that_do_not_count_leave_every_review_field_null(self):
+        outsiders = [review("R1", "CHANGES_REQUESTED", self.HEAD, body="outsider text", login="x",
+                            association="FIRST_TIME_CONTRIBUTOR"),
+                     review("R2", "APPROVED", self.HEAD, login="y", association="NONE")]
+        for decision in ("CHANGES_REQUESTED", "APPROVED", "REVIEW_REQUIRED", ""):
+            fact = self.fact(decision, outsiders)
+            self.assertEqual(self.review_fields(fact)[1:], (None, None, None), decision)
+            self.assertEqual(fact["review_decision"], decision or None)
+        self.assertEqual(g.evidential_causes("equal", self.fact("CHANGES_REQUESTED", outsiders)), [])
+
+    def test_an_owner_review_still_counts(self):
+        fact = self.fact("CHANGES_REQUESTED", [review("R1", "CHANGES_REQUESTED", self.HEAD, body="fix y")])
+        self.assertEqual(self.review_fields(fact), ("CHANGES_REQUESTED", self.HEAD, "R1", "fix y"))
+        self.assertIn("changes_requested", g.evidential_causes("equal", fact))
+        fact = self.fact("APPROVED", [review("R2", "APPROVED", self.HEAD)])
+        self.assertEqual(self.review_fields(fact), ("APPROVED", self.HEAD, "R2", None))
+
+    def test_a_collaborator_counts_only_on_a_user_owned_repository(self):
+        reviews = [review("R1", "APPROVED", self.OLD),
+                   review("R2", "APPROVED", self.HEAD, login="c", association="COLLABORATOR")]
+        self.assertEqual(self.fact("APPROVED", reviews, "User")["reviewed_head"], self.HEAD)
+        for owner_type in (None, "Organization", "user", 7, ["User"]):
+            self.assertEqual(self.fact("APPROVED", reviews, owner_type)["reviewed_head"], self.OLD, owner_type)
+        members = [review("R3", "CHANGES_REQUESTED", self.HEAD, body="m", login="m", association="MEMBER")]
+        self.assertEqual(self.review_fields(self.fact("CHANGES_REQUESTED", members, "Organization"))[1:],
+                         (None, None, None))
+
+    def test_an_unknown_or_missing_author_fails_closed(self):
+        unattributable = [
+            review("R1", "CHANGES_REQUESTED", self.HEAD, body="b", login=None),
+            review("R2", "CHANGES_REQUESTED", self.HEAD, body="b", association=None),
+            review("R3", "CHANGES_REQUESTED", self.HEAD, body="b", login=""),
+            review("R4", "CHANGES_REQUESTED", self.HEAD, body="b", login=7),
+            dict(review("R5", "CHANGES_REQUESTED", self.HEAD, body="b"), author=None),
+            dict(review("R6", "CHANGES_REQUESTED", self.HEAD, body="b"), author="o"),
+            review("R7", "CHANGES_REQUESTED", self.HEAD, body="b", association="owner"),
+            review("R8", "CHANGES_REQUESTED", self.HEAD, body="b", association=["OWNER"]),
+        ] + [review(f"R{n}", "CHANGES_REQUESTED", self.HEAD, body="b", association=association)
+             for n, association in enumerate(("CONTRIBUTOR", "FIRST_TIME_CONTRIBUTOR", "FIRST_TIMER", "NONE",
+                                               "MANNEQUIN", "SOMETHING_NEW"), start=9)]
+        for entry in unattributable:
+            for owner_type in (None, "User"):
+                fact = self.fact("CHANGES_REQUESTED", [entry], owner_type)
+                self.assertEqual(self.review_fields(fact)[1:], (None, None, None), (entry, owner_type))
+        fact = self.fact("APPROVED", [review("R1", "APPROVED", self.OLD), "not a review", None])
+        self.assertEqual((fact["reviewed_head"], fact["review_id"]), (self.OLD, "R1"))
+
+    def test_a_full_review_page_counts_no_review(self):
+        page = [review(f"R{n}", "COMMENTED", self.OLD) for n in range(forge.FORGE_REVIEW_PAGE_LIMIT - 1)]
+        page.append(review("RX", "APPROVED", self.HEAD))
+        self.assertEqual(len(page), 100)
+        self.assertEqual(self.review_fields(self.fact("APPROVED", page))[1:], (None, None, None))
+        fact = self.fact("APPROVED", page[1:])
+        self.assertEqual((fact["reviewed_head"], fact["review_id"]), (self.HEAD, "RX"))
+
+    def test_the_owner_type_answer_is_parsed_strictly(self):
+        self.assertEqual(forge.owner_argv("o/r", "/abs/gh"),
+                         ["/abs/gh", "repo", "view", "o/r", "--json", "isInOrganization"])
+        self.assertEqual(forge.parse_owner_raw('{"isInOrganization":false}\n'), "User")
+        self.assertEqual(forge.parse_owner_raw('{"isInOrganization": true}'), "Organization")
+        for raw in ('{"isInOrganization": null}', '{"isInOrganization": "false"}', '{"isInOrganization": 0}',
+                    '{"isInOrganization": false, "x": 1}', '{}', '[false]', 'false', '', 'not json', None, 7,
+                    '[' * 5000):
+            self.assertIsNone(forge.parse_owner_raw(raw), raw)
+
+    def query(self, ev, records, owner):
+        """`owner`: the owner-type query's stdout, or an exception it raises."""
+        calls = []
+
+        def run(argv, timeout):
+            calls.append((argv, timeout))
+            if argv[1:3] == ["repo", "view"]:
+                if isinstance(owner, Exception):
+                    raise owner
+                return owner
+            return json.dumps(records)
+
+        ws.query_and_store_pr_fact(ev.root, WI, now=now(), run=run, resolve=lambda root: dict(FAKE_GH))
+        return calls, ev.evidence()["pr"]
+
+    def test_the_query_records_the_owner_type_and_counts_a_user_repository_collaborator(self):
+        reviews = [review("R1", "CHANGES_REQUESTED", "d" * 40, body="owner"),
+                   review("R2", "CHANGES_REQUESTED", None, body="collaborator", login="c",
+                          association="COLLABORATOR")]
+        with EvidenceRepo() as ev:
+            reviews[1]["commit"]["oid"] = ev.anchor
+            raw = '{"isInOrganization":false}\n'
+            calls, fact = self.query(ev, [pr_record(ev.anchor, decision="CHANGES_REQUESTED", reviews=reviews)], raw)
+            self.assertEqual(calls[1], (forge.owner_argv("o/r", FAKE_GH["path"]), 30))
+            provenance = fact["provenance"]
+            self.assertEqual((provenance["owner_argv"], provenance["owner_type"], provenance["owner_raw_sha256"]),
+                             (forge.owner_argv("o/r", FAKE_GH["path"]), "User",
+                              hashlib.sha256(raw.encode()).hexdigest()))
+            self.assertEqual((fact["reviewed_head"], fact["review_id"], fact["findings"]),
+                             (ev.anchor, "R2", "collaborator"))
+            self.assertEqual(g.gate_evidence_errors(ev.evidence()), [])
+
+    def test_a_failed_owner_query_stores_the_fact_with_owner_only_attribution(self):
+        reviews = [review("R1", "APPROVED", None),
+                   review("R2", "APPROVED", None, login="c", association="COLLABORATOR")]
+        for owner in (forge.ForgeUnavailableError("gh exited 1: boom"), forge.ForgeUnavailableError("gh timed out"),
+                      '{"isInOrganization": false, "extra": 1}', "not json"):
+            with EvidenceRepo() as ev:
+                reviews[0]["commit"]["oid"] = "d" * 40
+                reviews[1]["commit"]["oid"] = ev.anchor
+                calls, fact = self.query(ev, [pr_record(ev.anchor, decision="APPROVED", reviews=reviews,
+                                                        checks="failure")], owner)
+                self.assertEqual(len(calls), 2)
+                provenance = fact["provenance"]
+                self.assertIsNone(provenance["owner_type"], owner)
+                self.assertEqual(provenance["owner_raw_sha256"] is None, isinstance(owner, Exception))
+                self.assertEqual((fact["state"], fact["head"], fact["review_decision"], fact["checks"]["state"]),
+                                 ("open", ev.anchor, "APPROVED", "failure"))
+                self.assertEqual((fact["reviewed_head"], fact["review_id"]), ("d" * 40, "R1"))
+
+    def test_a_reported_fact_counts_only_the_owner(self):
+        with EvidenceRepo() as ev:
+            reviews = [review("R1", "CHANGES_REQUESTED", ev.anchor, body="collaborator", login="c",
+                              association="COLLABORATOR")]
+            ev.report([pr_record(ev.anchor, decision="CHANGES_REQUESTED", reviews=reviews)])
+            fact = ev.evidence()["pr_reported"]
+            self.assertEqual((fact["review_decision"], fact["reviewed_head"], fact["review_id"], fact["findings"]),
+                             ("CHANGES_REQUESTED", None, None, None))
 
 
 class TestResolveGh(unittest.TestCase):
@@ -3126,9 +3306,11 @@ class TestWorkflowQuery(unittest.TestCase):
             ev.query([pr_record(ev.anchor)])
             argv, timeout = ev.calls[0]
             self.assertEqual(argv, forge.gh_argv("o/r", ev.anchor, FAKE_GH["path"]))
+            self.assertEqual(ev.owner_calls, [(forge.owner_argv("o/r", FAKE_GH["path"]), 30)])
             self.assertTrue(os.path.isabs(argv[0]))
             self.assertEqual(timeout, 30)
             fact = ev.evidence()["pr"]
+            self.assertEqual(fact["provenance"]["owner_type"], "User")
             self.assertEqual(fact["provenance"]["source"], "workflow_gh")
             self.assertEqual((fact["provenance"]["gh_path"], fact["provenance"]["gh_sha256"]),
                              (FAKE_GH["path"], FAKE_GH["sha256"]))
@@ -3317,7 +3499,7 @@ class TestReportedPullRequestFacts(unittest.TestCase):
     def test_a_reported_fact_is_tighten_only_and_read_by_no_decision(self):
         with EvidenceRepo() as ev:
             ev.report([pr_record(ev.anchor, decision="APPROVED",
-                                 reviews=[{"id": "R1", "state": "APPROVED", "body": "", "commit": {"oid": ev.anchor}}])])
+                                 reviews=[{"id": "R1", **BY_OWNER, "state": "APPROVED", "body": "", "commit": {"oid": ev.anchor}}])])
             fact = ev.evidence()["pr_reported"]
             for cause in g.CAUSES:
                 self.assertFalse(g.pr_key_actionable(ev.policy, fact, cause))
@@ -3519,7 +3701,7 @@ class TestInvalidationTable(unittest.TestCase):
             rows["changes_requested"] = self.rule(ev, decision="CHANGES_REQUESTED", reviews=changes_requested(ev.anchor))
             rows["checks_failed"] = self.rule(ev, checks="failure")
             rows["approved"] = self.rule(ev, decision="APPROVED", reviews=[
-                {"id": "R1", "state": "APPROVED", "body": "", "commit": {"oid": ev.anchor}}])
+                {"id": "R1", **BY_OWNER, "state": "APPROVED", "body": "", "commit": {"oid": ev.anchor}}])
             rows["same"] = self.rule(ev, head=ev.excluded_commit())
             rows["ahead"] = self.rule(ev, head=ev.protected_commit("new content"))
             self.assertEqual({k: v["rule"] for k, v in rows.items()},
@@ -4289,6 +4471,8 @@ class ReopenRepo(AcceptanceRepo):
         self.calls = []
 
         def run(argv, timeout):
+            if is_owner_query(argv):
+                return OWNER_ANSWER
             self.calls.append(argv)
             return body
 
@@ -5915,6 +6099,8 @@ class TestSatisfyAcceptanceCommand(unittest.TestCase):
         body = json.dumps(records if records is not None else [pr_record(ev.anchor)])
 
         def run(argv, timeout):
+            if is_owner_query(argv):
+                return OWNER_ANSWER
             queries.append(argv)
             if raises is not None:
                 raise raises
@@ -5939,7 +6125,8 @@ class TestSatisfyAcceptanceCommand(unittest.TestCase):
         g.clear_caches()
         body = json.dumps(records if records is not None else [pr_record(ev.anchor)])
         try:
-            result = ws.satisfy_acceptance_gate(copy_root, WI, now=now_value, run=lambda a, t: body,
+            result = ws.satisfy_acceptance_gate(copy_root, WI, now=now_value,
+                                                run=lambda a, t: OWNER_ANSWER if is_owner_query(a) else body,
                                                 resolve=lambda r: dict(FAKE_GH))
         except Exception as exc:  # noqa: BLE001
             return None, exc, copy_root
