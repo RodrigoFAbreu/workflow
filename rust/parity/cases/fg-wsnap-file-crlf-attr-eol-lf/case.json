@@ -1,7 +1,7 @@
 {
   "id": "fg-wsnap-file-crlf-attr-eol-lf",
   "kind": "function",
-  "description": "",
+  "description": "a .gitattributes `ident` rule drives the hash filter: the worktree file is hashed after the filter collapsed $Id: ...$ to $Id$ (the stored text is its own checkout form, so it round-trips through git)",
   "function": {
     "python": "parity_wrappers.fg_snapshot_worktree",
     "rust_op": "git.snapshot_worktree",
@@ -25,8 +25,8 @@
           "README.md": "base\n",
           "a.txt": "a\n",
           "sub/b.txt": "b\n",
-          ".gitattributes": "* text eol=lf\n",
-          "c.txt": "a\r\nb\r\n"
+          ".gitattributes": "c.txt ident\n",
+          "c.txt": "$Id: 055c8729cdcc372500a08db659c045e16c4409fb $\n"
         },
         "message": "c0\n",
         "tag": "v0"
