@@ -1,0 +1,26 @@
+{
+  "id": "fp-st-pr-ok-old-pin-empty-dir-replaced",
+  "kind": "function",
+  "description": "pr-ok-old-pin-empty-dir-replaced",
+  "function": {
+    "python": "parity_wrappers.fp_after_mkdir",
+    "rust_op": "fingerprint.after_mkdir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      ".ai-review/wi/.pin.old-0123456789abcdef0123456789abcdef"
+    ],
+    "_promote_plan_stage_staging",
+    [
+      ".",
+      "wi",
+      "0123456789abcdef0123456789abcdef"
+    ]
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

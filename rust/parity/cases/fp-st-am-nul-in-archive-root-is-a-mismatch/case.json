@@ -1,0 +1,29 @@
+{
+  "id": "fp-st-am-nul-in-archive-root-is-a-mismatch",
+  "kind": "function",
+  "description": "am-nul-in-archive-root-is-a-mismatch",
+  "function": {
+    "python": "parity_wrappers.fp_assert_plan_stage_document_matches_pin",
+    "rust_op": "fingerprint.assert_plan_stage_document_matches_pin",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".pin",
+    "bd",
+    {
+      "plan_path": "docs/plan.md",
+      "plan_revision": 3,
+      "protected_paths": [
+        "docs/plan.md",
+        "docs/registry.json",
+        "docs/mapping.json"
+      ]
+    },
+    "a\u0000r"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

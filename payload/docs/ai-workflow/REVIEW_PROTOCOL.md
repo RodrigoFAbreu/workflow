@@ -558,8 +558,15 @@ This is **portability vs. local staleness, split by consumer**:
 - **CONTEXT_FILES.txt** — one repo-relative path per line, no comments. Only
   the files a reviewer genuinely needs beyond the diff itself (e.g. the ADR
   a decision follows, the domain glossary entry a rule depends on). The
-  script copies every listed file into `files/` verbatim. Keep this short —
-  it is not a dump of the whole `docs/` tree. Never list a path under
+  script copies each listed file into `files/` verbatim, but only a
+  normalized repository-relative path (no leading `/` or `~`, no `.`, `..`
+  or empty component) outside any `.git` directory that names a regular
+  file, not a symlink, which Git tracks and whose real path lies inside the
+  repository; any other listed path is skipped with a `warning:` line naming
+  the rule it broke, and the bundle is still generated. A file this list
+  cannot name (an untracked or ignored file such as `.env`, a key outside the
+  repository, `.git/config`) never reaches the bundle through it. Keep this
+  short — it is not a dump of the whole `docs/` tree. Never list a path under
   `.ai-review/source/` (source-proposal material, not review content).
 
 **One prohibition, across every author-written file** (`GPT-R9-001`,
@@ -652,7 +659,11 @@ still classify `.workflow-manager/` itself.
   decision.
 - It does not include build outputs, `.gradle/`, APKs, generated binaries,
   secrets, or the full repository — only files that are part of the diff or
-  explicitly listed as context.
+  explicitly listed as context. A changed path that is a symlink, or sits
+  under a symlinked directory, is copied by its target's content only when
+  that target is a file Git lists inside the repository and outside `.git`;
+  otherwise it is skipped with a `warning:` line. `files/` never holds a
+  symlink.
 - It does not commit anything or touch git state beyond reading it.
 
 ### Repairing an artifact declaration after an approval

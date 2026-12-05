@@ -1,0 +1,23 @@
+{
+  "id": "fp-st-rb-role-dir-unlistable",
+  "kind": "function",
+  "description": "rb-role-dir-unlistable",
+  "function": {
+    "python": "parity_wrappers.fp_remove_stage_baseline",
+    "rust_op": "fingerprint.remove_stage_baseline",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "MANUAL_EXTERNAL_PLAN_REVIEW"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    ".ai-review/wi/review-baselines/MANUAL_EXTERNAL_PLAN_REVIEW": "0o000"
+  }
+}

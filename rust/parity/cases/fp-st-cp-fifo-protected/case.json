@@ -1,0 +1,33 @@
+{
+  "id": "fp-st-cp-fifo-protected",
+  "kind": "function",
+  "description": "cp-fifo-protected",
+  "function": {
+    "python": "parity_wrappers.fp_after_mkfifo",
+    "rust_op": "fingerprint.after_mkfifo",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "fifo"
+    ],
+    "capture_plan_stage_pin",
+    [
+      ".",
+      "wi",
+      {
+        "plan_path": "docs/plan.md",
+        "plan_revision": 3,
+        "protected_paths": [
+          "a",
+          "fifo"
+        ]
+      }
+    ]
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

@@ -11,6 +11,7 @@ pub mod fingerprint_git_ops;
 pub mod fingerprint_io;
 pub mod fingerprint_manifest;
 pub mod fingerprint_ops;
+pub mod fingerprint_staging;
 pub mod git;
 pub mod git_fingerprint;
 pub mod git_state;
@@ -36,6 +37,8 @@ pub mod state_io;
 pub mod state_io_ops;
 pub mod state_reader;
 pub mod temp;
+#[cfg(test)]
+pub(crate) mod testdir;
 pub mod trailers;
 pub mod wferr;
 

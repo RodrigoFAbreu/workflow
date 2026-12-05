@@ -1,0 +1,26 @@
+{
+  "id": "fp-st-rl-ok-empty-dir-entries",
+  "kind": "function",
+  "description": "rl-ok-empty-dir-entries",
+  "function": {
+    "python": "parity_wrappers.fp_after_mkdir",
+    "rust_op": "fingerprint.after_mkdir",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      ".ai-review/wi/current.old-e",
+      ".ai-review/wi/.pin.old-e/sub"
+    ],
+    "remove_leftover_plan_stage_staging",
+    [
+      ".",
+      "wi"
+    ]
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

@@ -1,6 +1,6 @@
-# Fingerprint file IO (steps 2b-i and 2b-iii)
+# Fingerprint file IO (steps 2b-i, 2b-ii and 2b-iii)
 
-Two slices of `workflow_fingerprint.py`'s file IO that reaches no git: step 2b-i (bundle and feedback layout, markers, relocation, withdrawal; the first part of this page) and step 2b-iii (manifest readers and checks, the bundle identifiers; the last part, "Step 2b-iii").
+Three slices of `workflow_fingerprint.py`'s file IO that reaches no git: step 2b-i (bundle and feedback layout, markers, relocation, withdrawal; the first part of this page), step 2b-ii (the plan-stage pin and staging, the stage baselines; "Step 2b-ii") and step 2b-iii (manifest readers and checks, the bundle identifiers; the last part, "Step 2b-iii").
 
 ## Step 2b-i: bundle and feedback layout, markers, relocation, withdrawal
 
@@ -65,7 +65,7 @@ No new divergence. The register's entries apply as everywhere the state is read 
 ## Evidence
 
 - 379 `fp-io-*` function cases (363 for the layout, markers, relocation and withdrawal, 16 more for UTF-16/32 and zero-filled state files) and 15 `git-hash-object-path-*` cases, all `PASS` in `both`; one divergence case, `git-checkpoint-entry-bytes-utf32-le-nobom-surrogate` (`DIV-LONE-SURROGATE`). A full `parity.py both rust/parity/cases`: 15 DIVERGED, 1830 PASS, 2 SKIP, 0 FAIL (before this step: 12 DIVERGED, 1426 PASS, 2 SKIP, 0 FAIL).
-- A bounded differential (20,000 random layouts and file states over the 16 functions, Python in process against the shim, comparing the frame and the resulting tree with modes) found no difference; the same differential with a one-word mutation of a message found it in 14 of 3000 inputs.
+- A bounded differential (two runs of 20,000 random layouts, the second with non-`str` classification keys, and file states over the 16 functions, Python in process against the shim, comparing the frame and the resulting tree with modes) found no difference; the same differential with a one-word mutation of a message found it in 14 of 3000 inputs.
 - Unit tests: `pyfmt::os`, `pyfmt::shutil` (the fallback, `rmtree` including the errno-less `OSError` of a symlink, `_basename`, the error aggregation) and `fingerprint_io`. Path assertions that pin text compare `as_os_str()` bytes, because `Path ==` ignores `//`.
 - `py_realpath` returns the `FileNotFoundError` of `os.getcwd()` for a relative path when the working directory is gone (no case: a harness run cannot delete its own cwd).
 
@@ -116,3 +116,62 @@ Python's `tarfile.open(path)` (mode `r:*`) tries gzip, bzip2, lzma, zstd and the
 - `_validate_...`/`unreachable`: nothing new. The `DIV-LONE-SURROGATE`, `DIV-FLOAT` and `DIV-NESTING` entries apply to JSON only and no function of this slice reads JSON.
 - **Stdlib exception classes** a case can show: `ReadError`, `BadGzipFile`, `EOFError`, `error` (`zlib.error`), `OutsideDestinationError`, `SpecialFileError`, `AbsoluteLinkError`, `LinkOutsideDestinationError`, `LinkFallbackError`, `KeyError` and the `OSError` family with Python's `[Errno N]` texts (the file name is the raw `os.path.join` text, not the `pathlib` one).
 - `pyfmt/os.rs`'s `py_realpath` is unchanged for its callers; `py_realpath_allow_missing` shares its body (`realpath_impl`).
+
+## Step 2b-ii: the plan-stage pin and staging, the stage baselines
+
+The 13 functions of `workflow_fingerprint.py` (Workflow 2.29.17, CPython 3.14) that pin the plan-stage protected paths, derive and check `PLAN.md` from the pin, stage and promote a plan-stage generation, and record, read and remove the manual-review baselines, none of which reaches git. Rust: `src/fingerprint_staging.rs` (the functions), `src/pyfmt/os.rs`, `src/pyfmt/shutil.rs` and `src/pyfmt/text.rs` (the Python behaviours they use), `src/fingerprint_ops.rs` (the shim ops, `fingerprint.<function>`, `staging_call`), `rust/parity/adapters/parity_wrappers.py` (the `fp_*` wrappers). The Controller lane's slice 5g calls `remove_stage_baseline` directly (and `record_stage_baseline`).
+
+| Python | line | Rust (`fingerprint_staging::`) | cases (`fp-st-*`) |
+|---|---|---|---|
+| `capture_plan_stage_pin` (and `_pin_dir_for_work_item`, 2581) | 2589 | `capture_plan_stage_pin` (`pin_dir_for_work_item`) | `cp-*` (82) |
+| `derive_plan_stage_document` | 2629 | `derive_plan_stage_document` | `dv-*` (54) |
+| `refresh_files_copy_from_pin` | 2646 | `refresh_files_copy_from_pin` | `rf-*` (38) |
+| `assert_plan_stage_document_matches_pin` | 2739 | `assert_plan_stage_document_matches_pin` | `am-*` (49) |
+| `remove_leftover_plan_stage_staging` | 3066 | `remove_leftover_plan_stage_staging` | `rl-*` (39) |
+| `discard_plan_stage_staging` | 3087 | `discard_plan_stage_staging` | `ds-*` (41) |
+| `seed_plan_review_inputs` | 3097 | `seed_plan_review_inputs` | `sd-*` (66) |
+| `_promote_plan_stage_staging` | 3125 | `promote_plan_stage_staging` | `pr-*` (76) |
+| `remove_stage_baseline` | 3294 | `remove_stage_baseline` | `rb-*` (59) |
+| `_read_stage_baseline_state_revision` | 3316 | `read_stage_baseline_state_revision` | `rs-*` (70) |
+| `record_stage_baseline` | 3325 | `record_stage_baseline` | `rc-*` (150) |
+| `_previous_findings_text` | 3498 | `previous_findings_text` | `pf-*` (60) |
+| `_pin_files` | 3590 | `pin_files` | `pn-*` (38) |
+
+822 function cases in all. Every Python branch has a case: absent, a file where a directory is expected and the reverse, symlinks (final, intermediate, dangling, loop, to a directory, to outside), a FIFO, unreadable and unsearchable files and directories (`chmod`), read-only parents, a pin or staging directory that cannot be removed (so the failing step leaves a partial state), every step of a promotion that fails midway (what is left where is in the recorded tree), baselines with wrong JSON types, odd and huge state revisions, every refusal class with its exact text. Outputs that depend on the file system's listing order are not recorded: `_pin_files` answers a sorted list, and the cases that remove a directory with a failing child have exactly one failing entry; the differential (below) covers the order.
+
+### Conventions this slice adds
+
+- **`PlanStageMetadata`** is not ported here (it is step 2c's `resolve_plan_stage_metadata`): the functions take [`PlanStageFields`] (`plan_path`, `plan_revision` as the decoded value, `protected_paths` as a slice that every use sorts by code point and de-duplicates, like `sorted(frozenset)`). 2c converts its own struct.
+- **`shutil.rmtree` and what it names.** The walk reports a failure with `err.filename = path` of the step it failed in; for the top-level directory that is the argument itself. A `pathlib.Path` argument therefore shows as `PosixPath('...')` (`rmtree`, the form every function of this slice calls), a `str` argument as `'...'` (`rmtree_str`, what `shutil.move` of the `str(...)` arguments of the bundle relocation reaches); the paths below the top are always `str`. Before this step the helper had only the `str` form (the relocation's); a `Path` caller was a latent mismatch no case reached. A symbolic link is `OSError('Cannot call rmtree on a symbolic link')` (`repr`, no errno). The top-level open is `O_NONBLOCK`, as CPython's, so a FIFO is `NotADirectoryError` and not a hang.
+- **`shutil.copy2` and extended attributes** (register entry `DIV-COPYTREE-METADATA`, extended to the pin path): `copystat` also copies user extended attributes and ACLs (`_copyxattr`); the port does not (no `libc`), so a file pinned by `capture_plan_stage_pin` or copied by `record_stage_baseline` loses an xattr the source had. Content, permission bits and times are copied; nothing the Workflow reads depends on it and the harness cannot observe it.
+- **`SameFileError` text.** `copy2` names its operands with `repr`: `Path` callers (`copy2`, the plan-stage functions) give `PosixPath('x') and PosixPath('x')`, `str` callers (`copy2_str`, `copytree`/`move`) `'x' and 'x'`, and a directory destination the mixed form (the joined destination is a `str`). Reachable through a hand-edited absolute protected path (`tmp_pin_dir / "/etc/passwd"` is the source itself); cases `cp-samefile-absolute-*`.
+- **NUL in a path.** `Path.read_bytes`, `write_bytes` and `open` refuse with `ValueError: embedded null byte`, `Path.mkdir` with `ValueError: mkdir: embedded null character in path` (`refuse_nul_path`, in `read_bytes`' `ReadFail::exception`, `write_bytes` and `mkdir`); the `is_*`/`exists` predicates swallow it (`False`). Cases `*-nul-in-*`.
+- **`shutil.copy2`** is public (`pyfmt::shutil::copy2`): a destination that is a directory receives the file under the source's name (`os.path.join(dst, basename(src))`), then `copyfile` and `copystat` (the existing body).
+- **`repr(OSError)` of a `WorkflowError`.** `PlanStagePromotionError` shows `{exc!r}`: `exception_repr` rebuilds `Class(errno, 'strerror')` (no filenames), `Class('message')` without an errno, and `Error(<list>)` for `shutil.Error`.
+- **`Path.mkdir`** without `exist_ok` and `Path.write_bytes`, `Path.read_text(errors="replace")` (`mkdir_plain`, `mkdir_parents`, `write_bytes`, `read_text_replace`, `decode_text_mode_replace`: U+FFFD per maximal invalid subpart, as `String::from_utf8_lossy` does, then universal newlines; checked against CPython on twenty tricky byte strings), and the `os.walk` step (`walk_scan`: `DirEntry.is_dir()` splits the names, a link to a directory is a directory name that is never entered, a directory that cannot be listed is skipped silently).
+- **Staging tokens.** `plan_stage_staging_paths` validates the work item id, then the token (32 lowercase hex digits, `$` allowing one trailing newline); `validate_staging_token` is that check, shared. The functions take the token as `&str` after the shim ops have run it, so a non-string or malformed token is the `InvalidStagingTokenError` of the call and an id that is not a string is `validate_work_item_id`'s.
+- **`record_stage_baseline`** takes the `uuid.uuid4().hex` seam (`IdSource`, D-005; the shim and the Python wrapper use the counter) and a writer for the `warning:` line it prints on stderr; it returns whether it recorded. `staging` is set before `mkdir`, so a staging directory that already exists is removed by the `finally` (reproduced, case `rc-staging-name-taken-dir`).
+- **`classification` keys.** `record_stage_baseline` writes `json.dumps(record, sort_keys=True)` of a mapping that may come from a hand-edited declaration, so its keys can be `int`, `bool` or `None`. `Cls` (`Json`, `List`, `Dict`) carries such a dict: `Cls::dict` is `dict(pairs)` (`pyfmt::ops::py_key`: `True` and `1`, `False` and `0` are one key, which keeps the first position, the first key object and the last value; an unhashable key is the `TypeError` of the construction), `dumps_cls` sorts the items by the original keys with `ops::py_sort_by_key` (mixed types are Python's `TypeError: '<' not supported between instances of ...`, in the order CPython names them) and only then writes the keys as text (`1` is `"1"`, `True` `"true"`, `None` `"null"`), so `{10: .., 9: ..}` prints `9` before `10`. Built against main's `pyfmt::ops` (`PyDict` is in PR #261, not on main yet; a `Vec` of pairs plus `py_key` stands in). 29 cases (`rc-cls-*`) cover each key-type mix; the shim carries such a dict as `{"__pydict__": [[key, value], ...]}`.
+- **Typed scalars of `record_stage_baseline`.** Its scalar arguments (`stage`, `role`, `verdict`, `review_content_id`, `bundle_id`, `reviewed_implementation_head`, `verdict_text`, `now`, `state_revision`) are typed in Rust; Python accepts any type (a wrong one warns and returns `False`, a `bool` `state_revision` is written as `true`, and so on). The only caller, `_record_manual_stage_baseline` (`workflow_state.py:18642`), passes `str` and `int`; the hand-editable inputs (`revision` as any JSON value, `classification` with keys of any type) are handled exactly.
+- **`state_revision`** is a Python `int`: `PyInt` (`from_i64`, `to_value`), compared as an integer, so `10**30` and `True == 1` behave as Python's. A `bool`, a string, a float or `null` is no revision.
+
+### Python oddities reproduced
+
+- `capture_plan_stage_pin` writes next to the pin (`<name>.tmp`), removes a stale `.tmp` first and the old pin after the copy; a failure other than an absent path leaves the partial `.tmp` behind; a `..` in a protected path is not collapsed by pathlib (the file is read at the real path and written at the spelled one).
+- `seed_plan_review_inputs` writes a stub without touching the mode of an existing destination, and chmods a copied file to `0o755`/`0o644` through a destination symlink (the link's target changes mode).
+- `_promote_plan_stage_staging` renames `current/` aside before the staged one is renamed in, so a missing staged bundle leaves the live `current/` as `current.old-<token>`; a symlink to a directory left as `current.old-<token>` is `is_dir()`, so the last step's `rmtree` refuses it (`OSError('Cannot call rmtree on a symbolic link')`).
+- `record_stage_baseline` returns `False` without a warning when the record on disk has a higher revision, and when it fails it removes the role's record (the old one is gone).
+- `remove_stage_baseline` and `_read_stage_baseline_state_revision` swallow everything; a `rmtree` that fails midway leaves what it had removed.
+
+## Differences and notes (2b-ii)
+
+- **Reader refusals** (`DIV-FLOAT`, `DIV-LONE-SURROGATE`, `DIV-NESTING`, D-007, D-011): `BASELINE.json` is read with `pyjson::loads`. A document that Python reads and the reader refuses (a float or a lone surrogate escape anywhere, nesting over 1000) answers no revision: `_read_stage_baseline_state_revision` is `None`, so `remove_stage_baseline(only_state_revision=n)` keeps the record and `record_stage_baseline` replaces a higher one. Pinned by five divergence cases (`fp-st-rs-float-elsewhere-divergence`, `fp-st-rs-lone-surrogate-divergence`, `fp-st-rs-nesting-divergence`, `fp-st-rb-float-elsewhere-divergence`, `fp-st-rc-old-record-float-divergence`); a float that is the revision itself, or a document without a valid revision, answers the same on both sides (cases `rs-float`, `rs-nan`, ...).
+- **`rmtree` of a path through `..`.** The Rust walk is path based, Python's is fd based: a top-level path such as `a/..` whose walk removes `a` itself continues in Python (its descriptors still hold the directories) and fails in Rust (`a/../x` no longer resolves). No Workflow command passes such a path; a case that did so (`pin_dir` `a/..`) was dropped because its outcome depends on the file system's listing order, and the differential does not generate one.
+- **Non-UTF-8 names** in a `remove_leftover_plan_stage_staging` result or a `_pin_files` key are the `DIV-NONUTF8-PATH-STR` area; no case carries one.
+- **File system order.** `remove_leftover_plan_stage_staging` and the protected paths are sorted (by code point), `_pin_files` and the `rmtree` child order follow `readdir`, as Python's do.
+
+## Evidence
+
+- 822 `fp-st-*` function cases, all `PASS` in `both` (five `DIVERGED`, listed above, are `expected-rust/`-pinned).
+- A bounded differential (two runs of 20,000 random layouts, the second with non-`str` classification keys, and file states over the 13 functions, Python in process against the shim, comparing the frame, stderr and the resulting tree with modes) found no difference once the three findings it made were fixed (a FIFO `rmtree` blocking, the `PosixPath` top-level text, the `..` walk above); the same differential with a two-message mutation of the Rust found 138 differences in 3000 inputs.
+- Unit tests: `fingerprint_staging`, `pyfmt::os` (`exception_repr`), `pyfmt::shutil` (`rmtree` top-level forms), `pyfmt::text` (the replace decoder).

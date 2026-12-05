@@ -1,0 +1,20 @@
+{
+  "id": "fp-st-pf-mismatch-empty-previous",
+  "kind": "function",
+  "description": "pf-mismatch-empty-previous",
+  "function": {
+    "python": "parity_wrappers.fp_previous_findings_text",
+    "rust_op": "fingerprint._previous_findings_text",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    ""
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

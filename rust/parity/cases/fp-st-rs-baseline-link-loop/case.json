@@ -1,0 +1,18 @@
+{
+  "id": "fp-st-rs-baseline-link-loop",
+  "kind": "function",
+  "description": "rs-baseline-link-loop",
+  "function": {
+    "python": "parity_wrappers.fp_read_stage_baseline_state_revision",
+    "rust_op": "fingerprint._read_stage_baseline_state_revision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "rd"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

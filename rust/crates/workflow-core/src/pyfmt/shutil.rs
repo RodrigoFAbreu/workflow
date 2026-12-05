@@ -121,8 +121,46 @@ fn copystat(src: &Path, dst: &Path) -> Result<(), WorkflowError> {
         .map_err(|e| oserror(&e, Some(dst), None))
 }
 
-/// `shutil.copy2(src, dst)` for a regular file whose destination is not a directory.
-fn copy2(src: &Path, dst: &Path) -> Result<(), WorkflowError> {
+/// `shutil.copy2(src, dst)` for a regular file, both `pathlib.Path` as the plan-stage functions
+/// pass them: a destination that is a directory (`os.path.isdir`, links followed) receives the
+/// file under the source's name (`os.path.join`, a `str`), then `copyfile` and `copystat`.
+pub fn copy2(src: &Path, dst: &Path) -> Result<(), WorkflowError> {
+    copy2_with(src, dst, true)
+}
+
+/// `shutil.copy2` with `str` arguments (`copytree` and `shutil.move` of `str` paths).
+fn copy2_str(src: &Path, dst: &Path) -> Result<(), WorkflowError> {
+    copy2_with(src, dst, false)
+}
+
+fn copy2_with(src: &Path, dst: &Path, path_objects: bool) -> Result<(), WorkflowError> {
+    if py_is_dir(dst) {
+        let (_, name) = crate::pyfmt::posixpath::split(py_normalize(src).as_os_str().as_bytes());
+        let inside = py_join(dst, Path::new(std::ffi::OsStr::from_bytes(&name)));
+        // the joined destination is a `str`, the source stays what the caller passed
+        return copy_file_and_stat(src, &inside, path_objects, false);
+    }
+    copy_file_and_stat(src, dst, path_objects, path_objects)
+}
+
+/// `repr` of a `Path` object or of the `str` of a path.
+fn operand_repr(path: &Path, path_object: bool) -> String {
+    if path_object {
+        path_object_repr(path)
+    } else {
+        py_repr_str(&crate::pyfmt::os::path_text(path))
+    }
+}
+
+/// `shutil.copyfile` then `copystat`: the body of `copy2` once the destination is a file path.
+/// `src_object` and `dst_object` say whether each operand is a `Path` object (for the repr in
+/// `SameFileError`) or a `str`.
+fn copy_file_and_stat(
+    src: &Path,
+    dst: &Path,
+    src_object: bool,
+    dst_object: bool,
+) -> Result<(), WorkflowError> {
     let special = |p: &Path| {
         fs::metadata(p)
             .map(|m| m.file_type().is_fifo())
@@ -133,8 +171,8 @@ fn copy2(src: &Path, dst: &Path) -> Result<(), WorkflowError> {
             "SameFileError",
             format!(
                 "{} and {} are the same file",
-                py_repr_str(&crate::pyfmt::os::path_text(src)),
-                py_repr_str(&crate::pyfmt::os::path_text(dst))
+                operand_repr(src, src_object),
+                operand_repr(dst, dst_object)
             ),
         ));
     }
@@ -194,7 +232,7 @@ fn copytree(src: &Path, dst: &Path) -> Result<(), CopyFail> {
             } else if kind.is_dir() {
                 copytree(&srcname, &dstname)
             } else {
-                copy2(&srcname, &dstname).map_err(CopyFail::from)
+                copy2_str(&srcname, &dstname).map_err(CopyFail::from)
             }
         })();
         match outcome {
@@ -227,39 +265,105 @@ fn copytree(src: &Path, dst: &Path) -> Result<(), CopyFail> {
     }
 }
 
-/// `shutil.rmtree(path)` (errors raised): CPython's fd-based walk. A directory is
-/// emptied (files first, then each subdirectory in reverse listing order) and then
-/// removed; the first failure raises with the path of the item it failed on.
+/// `shutil.rmtree(path)` (errors raised) with `path` a `pathlib.Path`, as the plan-stage
+/// functions call it: CPython's fd-based walk. A directory is emptied (files first, then each
+/// subdirectory in reverse listing order) and then removed; the first failure raises with the
+/// path of the step it failed in (`err.filename = path`). The top-level path is the `Path`
+/// object, so an error that names it shows `PosixPath('...')`; the paths below it are `str`
+/// (`os.path.join`).
 pub fn rmtree(path: &Path) -> Result<(), WorkflowError> {
+    rmtree_with(path, true)
+}
+
+/// `shutil.rmtree(path)` with `path` a `str`: the same walk, the top-level path shown as `'...'`
+/// (what `shutil.move` of the `str` arguments the bundle relocation passes reaches).
+pub fn rmtree_str(path: &Path) -> Result<(), WorkflowError> {
+    rmtree_with(path, false)
+}
+
+fn rmtree_with(path: &Path, path_object: bool) -> Result<(), WorkflowError> {
     let path = py_normalize(path);
-    let meta = fs::symlink_metadata(&path).map_err(|e| oserror(&e, Some(&path), None))?;
+    let top = |e: &io::Error| {
+        if path_object {
+            oserror_path_object(e, &path)
+        } else {
+            oserror(e, Some(&path), None)
+        }
+    };
+    let shown = |p: &Path| {
+        if path_object {
+            path_object_repr(p)
+        } else {
+            py_repr_str(&crate::pyfmt::os::path_text(p))
+        }
+    };
+    let meta = fs::symlink_metadata(&path).map_err(|e| top(&e))?;
     if !meta.is_dir() {
         // `os.open(name, O_RDONLY | O_NONBLOCK)` of a link or file, then the `samestat` check.
-        return match fs::File::open(&path) {
-            Err(e) => Err(oserror(&e, Some(&path), None)),
+        // (`O_NONBLOCK` is 0o4000 on Linux; without it opening a FIFO with no writer blocks.)
+        return match fs::OpenOptions::new()
+            .read(true)
+            .custom_flags(0o4000)
+            .open(&path)
+        {
+            Err(e) => Err(top(&e)),
             // `OSError("Cannot call rmtree on a symbolic link")` with `err.filename = path`: no errno.
             Ok(_) if meta.file_type().is_symlink() => Err(WorkflowError::builtin(
                 "OSError",
-                format!(
-                    "[Errno None] None: {}",
-                    py_repr_str(&crate::pyfmt::os::path_text(&path))
-                ),
+                format!("[Errno None] None: {}", shown(&path)),
             )),
             Ok(_) => Err(WorkflowError::builtin(
                 "NotADirectoryError",
-                format!(
-                    "[Errno 20] Not a directory: {}",
-                    py_repr_str(&crate::pyfmt::os::path_text(&path))
-                ),
+                format!("[Errno 20] Not a directory: {}", shown(&path)),
             )),
         };
     }
-    rmtree_dir(&path)
+    rmtree_dir(
+        &path,
+        if path_object {
+            Top::PathObject
+        } else {
+            Top::Str
+        },
+    )
 }
 
-fn rmtree_dir(dir: &Path) -> Result<(), WorkflowError> {
+/// How the top-level directory of a walk is named in an error.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Top {
+    PathObject,
+    Str,
+    Below,
+}
+
+/// `repr(Path(...))` of a path as pathlib spells it.
+fn path_object_repr(path: &Path) -> String {
+    format!("PosixPath({})", crate::state_reader::py_repr_path(path))
+}
+
+/// The `OSError` of a failed step whose `err.filename` is the `Path` object `path`.
+fn oserror_path_object(err: &io::Error, path: &Path) -> WorkflowError {
+    let errno = err.raw_os_error().unwrap_or(0);
+    WorkflowError::builtin(
+        crate::pyfmt::os::oserror_class(errno),
+        format!(
+            "[Errno {errno}] {}: {}",
+            crate::pyfmt::os::strerror(errno),
+            path_object_repr(path)
+        ),
+    )
+}
+
+fn rmtree_dir(dir: &Path, top: Top) -> Result<(), WorkflowError> {
+    let named = |e: &io::Error| {
+        if top == Top::PathObject {
+            oserror_path_object(e, dir)
+        } else {
+            oserror(e, Some(dir), None)
+        }
+    };
     let entries = fs::read_dir(dir)
-        .map_err(|e| oserror(&e, Some(dir), None))?
+        .map_err(|e| named(&e))?
         .flatten()
         .collect::<Vec<_>>();
     let mut subdirs: Vec<PathBuf> = Vec::new();
@@ -273,16 +377,13 @@ fn rmtree_dir(dir: &Path) -> Result<(), WorkflowError> {
             Ok(()) => {}
             Err(e) if e.raw_os_error() == Some(2) => {}
             // The directory's step catches the error and names the directory (`err.filename = path`).
-            Err(e) => return Err(oserror(&e, Some(dir), None)),
+            Err(e) => return Err(named(&e)),
         }
     }
     for sub in subdirs.into_iter().rev() {
-        rmtree_dir(&sub)?;
+        rmtree_dir(&sub, Top::Below)?;
     }
-    match fs::remove_dir(dir) {
-        Ok(()) => Ok(()),
-        Err(e) => Err(oserror(&e, Some(dir), None)),
-    }
+    fs::remove_dir(dir).map_err(|e| named(&e))
 }
 
 /// `shutil.move(src, dst)`; the destination it moved to.
@@ -325,9 +426,9 @@ pub fn move_path(src: &Path, dst: &Path) -> Result<Option<PathBuf>, WorkflowErro
             )));
         }
         copytree(src, &real_dst).map_err(CopyFail::into_error)?;
-        rmtree(src)?;
+        rmtree_str(src)?;
     } else {
-        copy2(src, &real_dst)?;
+        copy2_str(src, &real_dst)?;
         fs::remove_file(src).map_err(|e| oserror(&e, Some(src), None))?;
     }
     Ok(Some(real_dst))
@@ -513,9 +614,65 @@ mod tests {
         assert_eq!(e.class(), "OSError");
         assert_eq!(
             e.message(),
-            format!("[Errno None] None: '{}'", dir.join("l").display())
+            format!(
+                "[Errno None] None: PosixPath('{}')",
+                dir.join("l").display()
+            )
         );
         assert!(dir.join("t").is_dir());
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn the_top_level_path_shows_as_a_path_object_or_a_str() {
+        let dir = scratch("rmtop");
+        if !enforced(&dir) {
+            return;
+        }
+        fs::create_dir_all(dir.join("p/t")).unwrap();
+        fs::set_permissions(dir.join("p"), fs::Permissions::from_mode(0o555)).unwrap();
+        let object = rmtree(&dir.join("p/t")).unwrap_err();
+        let text = rmtree_str(&dir.join("p/t")).unwrap_err();
+        fs::set_permissions(dir.join("p"), fs::Permissions::from_mode(0o755)).unwrap();
+        let shown = dir.join("p/t");
+        assert_eq!(
+            object.message(),
+            format!(
+                "[Errno 13] Permission denied: PosixPath('{}')",
+                shown.display()
+            )
+        );
+        assert_eq!(
+            text.message(),
+            format!("[Errno 13] Permission denied: '{}'", shown.display())
+        );
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_same_file_error_shows_path_objects_and_strs_as_python_does() {
+        let dir = scratch("samefile");
+        fs::write(dir.join("f"), "x").unwrap();
+        let f = dir.join("f");
+        let shown = f.display().to_string();
+        // texts generated with CPython 3.14: Path/Path, Path with a directory (the joined
+        // destination is a str), str/str
+        let both = copy2(&f, &f).unwrap_err();
+        assert_eq!(both.class(), "SameFileError");
+        assert_eq!(
+            both.message(),
+            format!("PosixPath('{shown}') and PosixPath('{shown}') are the same file")
+        );
+        let mixed = copy2(&f, &dir).unwrap_err();
+        assert_eq!(
+            mixed.message(),
+            format!("PosixPath('{shown}') and '{shown}' are the same file")
+        );
+        let strs = copy2_str(&f, &f).unwrap_err();
+        assert_eq!(
+            strs.message(),
+            format!("'{shown}' and '{shown}' are the same file")
+        );
         let _ = fs::remove_dir_all(&dir);
     }
 

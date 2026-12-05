@@ -1,0 +1,33 @@
+{
+  "id": "fp-st-rc-ok-classification-big-int-and-unicode-keys",
+  "kind": "function",
+  "description": "rc-ok-classification-big-int-and-unicode-keys",
+  "function": {
+    "python": "parity_wrappers.fp_record_stage_baseline",
+    "rust_op": "fingerprint.record_stage_baseline",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "implementation",
+    "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW",
+    "APPROVE",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    null,
+    2,
+    null,
+    {
+      "\u00e9": 1000000000000000000000000000000,
+      "a\u0000b": "\u2028"
+    },
+    "APPROVE\n",
+    "2026-01-01T00:00:00Z",
+    7
+  ],
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

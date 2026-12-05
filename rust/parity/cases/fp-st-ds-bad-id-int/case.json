@@ -1,0 +1,20 @@
+{
+  "id": "fp-st-ds-bad-id-int",
+  "kind": "function",
+  "description": "ds-bad-id-int",
+  "function": {
+    "python": "parity_wrappers.fp_discard_plan_stage_staging",
+    "rust_op": "fingerprint.discard_plan_stage_staging",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    5,
+    "0123456789abcdef0123456789abcdef"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

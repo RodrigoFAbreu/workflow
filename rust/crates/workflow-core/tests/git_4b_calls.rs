@@ -12,6 +12,15 @@ use workflow_core::git_fingerprint as fp;
 use workflow_core::git_state as st;
 use workflow_core::trailers::commit_trailers;
 
+/// Removes a scratch directory when dropped, a failed assertion included (`/tmp` is RAM).
+struct Remove(std::path::PathBuf);
+
+impl Drop for Remove {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
+}
+
 fn ok(s: &str) -> Result<GitOutput, workflow_core::git::RunFailure> {
     Ok(GitOutput::ok(s.as_bytes()))
 }
@@ -299,6 +308,7 @@ fn stage_scoped_state_calls_in_the_python_order() {
     // workflow_state.py:21003-21040, with a worktree state file in a scratch root
     use workflow_core::temp::{SystemTempRoot, TempRoot};
     let root = SystemTempRoot.make_dir("wf-4b-scoped-").unwrap();
+    let _cleanup = Remove(root.clone());
     let dir = root.join("docs/ai-workflow");
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(

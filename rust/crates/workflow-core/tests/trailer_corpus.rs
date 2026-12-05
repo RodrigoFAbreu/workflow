@@ -16,6 +16,15 @@ use workflow_core::git::{CwdRepr, GitCommand, GitRunner, SystemGit};
 use workflow_core::temp::{SystemTempRoot, TempRoot};
 use workflow_core::trailers::commit_trailers;
 
+/// Removes a scratch directory when dropped, a failed assertion included (`/tmp` is RAM).
+struct Remove(std::path::PathBuf);
+
+impl Drop for Remove {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
+}
+
 const DEFAULT_CORPUS: &str =
     "/home/rodrigo/.local/share/rust-migration/baseline/controller-trailers/trailers.jsonl";
 
@@ -87,6 +96,7 @@ fn rust_trailers_equal_the_recorded_python_result_for_every_record() {
         std::env::set_var(k, v);
     }
     let repo = SystemTempRoot.make_dir("wf-trailer-corpus-").unwrap();
+    let _cleanup = Remove(repo.clone());
     git(&repo, &["init", "-q"], None);
     let tree = String::from_utf8(git(&repo, &["mktree"], Some(b"")))
         .unwrap()
