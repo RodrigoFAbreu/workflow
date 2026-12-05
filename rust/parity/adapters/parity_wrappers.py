@@ -2838,8 +2838,12 @@ def forge_world_writable(path, setup=None, parity=None):
 
 
 def forge_temp_roots(setup=None, env=None, parity=None):
-    """`_temp_roots()` iterates a set of str (hash order, DIV-HASH-SEED-ORDER): answered sorted."""
-    return _fg_call("temp_roots", lambda x: sorted(str(p) for p in forge._temp_roots()), setup, env, parity)
+    """`_temp_roots()` iterates a set of str (hash order, DIV-HASH-SEED-ORDER): answered sorted,
+    after the paths are written with their tokens (so the order does not depend on where the run is)."""
+    out = _fg_call("temp_roots", lambda x: [str(p) for p in forge._temp_roots()], setup, env, parity)
+    if "result" in out:
+        out["result"] = sorted(out["result"])
+    return out
 
 
 def forge_worktree_roots(repo_root, setup=None, env=None, parity=None):

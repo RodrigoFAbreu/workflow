@@ -171,7 +171,14 @@ fn fg_call(
     if let Some(extra) = extra {
         out.extend(extra());
     }
-    Ok(Some(json_frame(&rel(Value::Object(out), &pairs))))
+    let mut out = rel(Value::Object(out), &pairs);
+    if op == "temp_roots" {
+        // answered sorted after the tokens replace the real paths (DIV-HASH-SEED-ORDER)
+        if let Some(Value::Array(items)) = out.get_mut("result") {
+            items.sort_by(|a, b| a.as_str().cmp(&b.as_str()));
+        }
+    }
+    Ok(Some(json_frame(&out)))
 }
 
 fn path_of(v: &Value, what: &str) -> Result<PathBuf, BadArgs> {
@@ -293,21 +300,7 @@ pub fn call(
                 None,
             )
         }
-        "temp_roots" => fg_call(
-            &c,
-            name,
-            |_| {
-                Ok(fg::temp_roots(&f).map(|roots| {
-                    let mut texts: Vec<String> = roots
-                        .iter()
-                        .map(|p| crate::pyfmt::os::path_text(p))
-                        .collect();
-                    texts.sort();
-                    json!(texts)
-                }))
-            },
-            None,
-        ),
+        "temp_roots" => fg_call(&c, name, |_| Ok(fg::temp_roots(&f).map(path_list)), None),
         "worktree_roots" => {
             let root = a(0, "repo_root")?;
             fg_call(
