@@ -521,12 +521,17 @@ underscore, reached through the end of the 5d dispatch). The Python wrappers are
   test). `verify_wfo_ledger_coverage` keys its ledger by the first object stored (`True` and `1` are
   one key and `True` prints as `True`).
 - **Typed parameters traced to their Python producers.**
-  - `work_item_id` is `&str` in the lifecycle, claim and release functions: a command-line argument or a
-    state key; the path builders call `.encode()` and the shim raises the `AttributeError` for another
-    type (cases `*-work-item-id-int*`). `adopt_claim` and `verify_checkpoint_reachability_conformance`
-    reach `state.get(id)` first, so they take a `Value`: an `int` or `null` id finds nothing (the
-    `CheckpointNotInProgressLocallyError` naming `5`, or the `FAIL` report), a list id is the
-    unhashable `TypeError`.
+  - `work_item_id` is `&str` in the functions whose first use of the id is a path builder (the
+    path builders call `.encode()`, and the shim raises the `AttributeError` for another type; cases
+    `*-work-item-id-int*`). Where Python refuses or returns before any path builder, the id is a
+    `&Value` converted at the point where Python would `.encode()`: `adopt_claim`,
+    `verify_checkpoint_reachability_conformance`, `take_over_claim`,
+    `recover_abandoned_destructive_guard` (an int id with evidence given reaches the literal checks
+    and quotes `5`), `assert_amendment_resolution_held`, `reserve_amendment_resolution` and
+    `advance_amendment_witness` (no pinned amendment: the proof, `None` or `{}` comes back), and
+    `release_checkpoint_start_confirmed` (the classify refusal before the release). An `int` or
+    `null` id finds nothing in the state, a list id is the unhashable `TypeError` (cases
+    `git5e-rv-*-int-id-*`).
   - `checkpoint_id`, `now`, `commit`, `head`, `seq` (a loop index of the bootstrap), `side`, `step`:
     command-line values, constants or library values; `&str` / `i64`. `side` outside the four sides is
     the `ValueError` of `_evaluate_lifecycle`. A witness `amendment_seq` is read as `seq >= 1`: a
@@ -574,12 +579,21 @@ underscore, reached through the end of the 5d dispatch). The Python wrappers are
   arc trace of the Python side of every case, header lines of compound statements counted): 779 of 784
   statements and 1655 arcs with the full set, and the same 779 and 1655 after the trim. 98 targeted Rust
   mutants (operators, boundaries, type checks, order, sides, evidence and journal shapes) were run against
-  the full set: 95 are killed, and the kept set kills the same 95 (no mutant is killed only by a dropped
-  case). The three survivors are equivalent mutants: `index == seq` to `index <= seq` right after an
-  `index < seq` test, the first clause of `recorded_status` (a `NONE` witness always has seq 0), and the
-  empty-string filter of the evidence map (which never holds an empty id).
+  the full set: 96 are killed, and the kept set kills the same 96 (no mutant is killed only by a dropped
+  case). The two survivors are equivalent mutants: `index == seq` to `index <= seq` right after an
+  `index < seq` test, and the empty-string filter of the evidence map (which never holds an empty id).
+  The first clause of `recorded_status` is killed by `git5e-rv-lagging-null-status-seq2` (a null status
+  with seq 2).
 - **Unit tests.** `tests/git_transitions_5e_calls.rs` pins the git call order of `claim_checkpoint`
   (fresh and repeated), `_evaluate_lifecycle` (witness absent and present) and `release_checkpoint`
   against the sequences recorded from Python, and the history walk of `_resolving_commits_trailers`
   against a scripted git; the modules' own tests cover the Python-exact helpers (`+ 1` of any JSON
   type, the unhashable tuple, dict displays, the set-aside git error, the findings command's JSON).
+- **Known difference after the review.** `Stash::raise` keeps the set-aside git error when the
+  unwinding of a 3d primitive itself fails after the body failed, where Python's second error would
+  replace it. No realistic trigger (the unwinding is an `flock` release and a close); tracked as a
+  `rust-post-port` issue, no code change. An error of the git seam that `_attach_ownership_evidence`
+  annotates travels with its evidence as `Error::Carried` (case
+  `git5e-rv-resolve-ownership-committed-state-not-utf8`), and `amendment_seq` is converted to an index
+  only where Python compares it (cases `git5e-rv-open-liveness-seq-str-no-worktrees`,
+  `git5e-rv-lagging-open-seq-null`).

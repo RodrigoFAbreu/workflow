@@ -132,12 +132,14 @@ fn evidence_arg(
     a: &Args<'_>,
     i: usize,
     root: &str,
-    id: &str,
+    id: &Value,
 ) -> Result<Result<Option<Value>, Error>, BadRequest> {
     let mut evidence = match a.opt(i, "evidence") {
         None | Some(Value::Null) => return Ok(Ok(None)),
         Some(Value::String(s)) if s == "@evidence" => {
-            match d::takeover_evidence(git, Path::new(root), id) {
+            match b::encode_arg(id)
+                .and_then(|text| d::takeover_evidence(git, Path::new(root), text))
+            {
                 Ok(v) => v,
                 Err(e) => return Ok(Err(e)),
             }
@@ -162,7 +164,7 @@ fn evidence_arg(
 /// A `"@literal:KIND"` marker, or the value itself.
 fn literal_arg(
     v: Option<&Value>,
-    id: &str,
+    id: &Value,
     cid: &str,
     evidence: Option<&Value>,
 ) -> Result<Value, BadRequest> {
@@ -175,11 +177,11 @@ fn literal_arg(
     };
     let evidence = evidence.ok_or_else(|| BadRequest("@literal needs evidence".into()))?;
     let made = match kind {
-        "takeover" => takeover_authorization_literal(&lc::sv(id), evidence, &lc::sv(cid)),
+        "takeover" => takeover_authorization_literal(id, evidence, &lc::sv(cid)),
         "guard-release" => guard_release_authorization_literal(
             py_subscript(evidence, "guard").map_err(|e| BadRequest(e.to_string()))?,
         ),
-        "recovery" => abandoned_guard_recovery_authorization_literal(&lc::sv(id), evidence),
+        "recovery" => abandoned_guard_recovery_authorization_literal(id, evidence),
         other => return bad(format!("unknown literal marker {other}")),
     };
     Ok(Value::String(made.map_err(|e| BadRequest(e.to_string()))?))
@@ -429,7 +431,7 @@ pub fn dispatch(
         "assert_amendment_resolution_held" => {
             let r = root_str(0)?;
             run_setup(&git, &a, r)?;
-            let id = wid!(a, 1, r);
+            let id = a.raw(1, "work_item_id")?;
             let journal = subst(&git, a.raw(2, "journal")?, r)?;
             wframe(
                 r,
@@ -439,7 +441,7 @@ pub fn dispatch(
         "reserve_amendment_resolution" => {
             let r = root_str(0)?;
             run_setup(&git, &a, r)?;
-            let id = wid!(a, 1, r);
+            let id = a.raw(1, "work_item_id")?;
             let journal = subst(&git, a.raw(2, "journal")?, r)?;
             let tmp = fixed();
             wframe(
@@ -458,7 +460,7 @@ pub fn dispatch(
         "advance_amendment_witness" => {
             let r = root_str(0)?;
             run_setup(&git, &a, r)?;
-            let id = wid!(a, 1, r);
+            let id = a.raw(1, "work_item_id")?;
             let journal = match a.opt(2, "journal") {
                 None | Some(Value::Null) => None,
                 Some(v) => Some(subst(&git, v, r)?),
@@ -601,7 +603,7 @@ pub fn dispatch(
         "release_checkpoint_start_confirmed" => {
             let r = root_str(0)?;
             run_setup(&git, &a, r)?;
-            let id = wid!(a, 1, r);
+            let id = a.raw(1, "work_item_id")?;
             let tmp = fixed();
             wframe(
                 r,
@@ -620,7 +622,7 @@ pub fn dispatch(
         "take_over_claim" | "take_over_claim_window" | "recover_abandoned_destructive_guard" => {
             let r = root_str(0)?;
             run_setup(&git, &a, r)?;
-            let id = wid!(a, 1, r);
+            let id = a.raw(1, "work_item_id")?;
             let cid = text(2, "checkpoint_id")?;
             let now = text(3, "now")?;
             let tmp = fixed();
@@ -640,6 +642,8 @@ pub fn dispatch(
             );
             let result = match name {
                 "take_over_claim_window" => {
+                    let id = tri!(Ok(b::encode_arg(id).map(|s| s.to_owned())), r);
+                    let id = id.as_str();
                     let observed = subst(&git, a.raw(5, "observed_oid")?, r)?;
                     let guard = subst(&git, a.raw(6, "guard")?, r)?;
                     cl::take_over_claim_window(

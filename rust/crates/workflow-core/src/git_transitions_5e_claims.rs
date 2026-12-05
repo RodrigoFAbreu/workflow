@@ -538,20 +538,20 @@ pub fn release_checkpoint_start_confirmed(
     temp: &dyn TempRoot,
     ids: &dyn IdSource,
     repo_root: &Path,
-    work_item_id: &str,
+    work_item_id: &Value,
     checkpoint_id: &str,
     user_confirmation: &Value,
     now: &str,
 ) -> R<Value> {
     let observed =
-        d::observe_checkpoint_start_release(git, repo_root, &sv(work_item_id), checkpoint_id)?;
+        d::observe_checkpoint_start_release(git, repo_root, work_item_id, checkpoint_id)?;
     if py_eq(py_subscript(&observed, "kind")?, &sv("released")) {
         return Ok(observed);
     }
     let claim_ref = py_subscript(&observed, "claim_ref")?.clone();
     validate_checkpoint_start_release_confirmation(
         user_confirmation,
-        &sv(work_item_id),
+        work_item_id,
         &sv(checkpoint_id),
         &claim_ref,
     )?;
@@ -572,7 +572,7 @@ pub fn release_checkpoint_start_confirmed(
         temp,
         ids,
         repo_root,
-        work_item_id,
+        b::encode_arg(work_item_id)?,
         checkpoint_id,
         now,
         Some(&confirmed),
@@ -608,7 +608,7 @@ pub fn take_over_claim(
     temp: &dyn TempRoot,
     ids: &dyn IdSource,
     repo_root: &Path,
-    work_item_id: &str,
+    wid_value: &Value,
     checkpoint_id: &str,
     now: &str,
     user_authorization: &Value,
@@ -619,11 +619,11 @@ pub fn take_over_claim(
     let evidence = match evidence {
         Some(e) => e,
         None => {
-            gathered = d::takeover_evidence(git, repo_root, work_item_id)?;
+            gathered = d::takeover_evidence(git, repo_root, b::encode_arg(wid_value)?)?;
             &gathered
         }
     };
-    let expected = takeover_authorization_literal(&sv(work_item_id), evidence, &sv(checkpoint_id))?;
+    let expected = takeover_authorization_literal(wid_value, evidence, &sv(checkpoint_id))?;
     if !py_eq(user_authorization, &sv(&expected)) {
         return Err(takeover_refused(format!(
             "explicit takeover requires the literal authorization {} derived from the evidence \
@@ -652,6 +652,8 @@ pub fn take_over_claim(
         }
     }
 
+    // `.encode()` of the path builders: the first use of the id that is not a `str`
+    let work_item_id = b::encode_arg(wid_value)?;
     let path = b::claim_path(git, repo_root, work_item_id)?;
     let replaceable = match py_get(evidence, "claim_replaceable")? {
         Some(v) => py_truthy(v),
@@ -829,7 +831,7 @@ pub fn recover_abandoned_destructive_guard(
     temp: &dyn TempRoot,
     ids: &dyn IdSource,
     repo_root: &Path,
-    work_item_id: &str,
+    wid_value: &Value,
     checkpoint_id: &str,
     now: &str,
     user_authorization: &Value,
@@ -839,11 +841,11 @@ pub fn recover_abandoned_destructive_guard(
     let evidence = match evidence {
         Some(e) => e,
         None => {
-            gathered = d::takeover_evidence(git, repo_root, work_item_id)?;
+            gathered = d::takeover_evidence(git, repo_root, b::encode_arg(wid_value)?)?;
             &gathered
         }
     };
-    let wid_repr = py_repr_str(work_item_id);
+    let wid_repr = py_repr_value(wid_value);
     let guard = get_v(evidence, "guard")?;
     if !get_v(evidence, "guard_error")?.is_null() || guard.is_null() {
         let shown = {
@@ -954,7 +956,7 @@ pub fn recover_abandoned_destructive_guard(
             repr_get(evidence, "holder_current_path")?
         )));
     }
-    let expected = abandoned_guard_recovery_authorization_literal(&sv(work_item_id), evidence)?;
+    let expected = abandoned_guard_recovery_authorization_literal(wid_value, evidence)?;
     if !py_eq(user_authorization, &sv(&expected)) {
         return Err(takeover_refused(format!(
             "recovering an abandoned destructive guard requires the literal authorization {}, \
@@ -965,6 +967,7 @@ pub fn recover_abandoned_destructive_guard(
     }
 
     let observed_oid = get_v(evidence, "claim_observation_id")?;
+    let work_item_id = b::encode_arg(wid_value)?;
     let path = b::claim_path(git, repo_root, work_item_id)?;
     if !claim_undecidable {
         assert_not_symlink(&path, "claim record")?;
@@ -1307,7 +1310,7 @@ pub fn resolve_checkpoint_ownership(
         }
         Err(other) => {
             // `except Exception` takes the git seam's errors too: the evidence is attached to a
-            // scratch exception (its calls can still fail and replace the original).
+            // scratch exception that travels with the error (its calls can still fail and replace it).
             let mut scratch = WorkflowError::builtin("Exception", other.message());
             b::attach_ownership_evidence(
                 git,
@@ -1316,7 +1319,7 @@ pub fn resolve_checkpoint_ownership(
                 &sv(work_item_id),
                 claim.as_ref(),
             )?;
-            Err(other)
+            Err(Error::Carried(Box::new(other), Box::new(scratch)))
         }
     }
 }
@@ -1340,6 +1343,10 @@ fn str_of(v: &Value) -> R<String> {
 pub fn ownership_evidence_of(e: &Error) -> Option<Value> {
     match e {
         Error::Workflow(w) => match w.attr("ownership_evidence") {
+            Some(Attr::Json(v)) => Some(v.clone()),
+            _ => None,
+        },
+        Error::Carried(_, w) => match w.attr("ownership_evidence") {
             Some(Attr::Json(v)) => Some(v.clone()),
             _ => None,
         },
@@ -1446,5 +1453,20 @@ mod tests {
         );
         assert_eq!(shown["worktree_git_dir"], json!(null));
         assert_eq!(shown["holder_registered"], json!(false));
+    }
+
+    #[test]
+    fn a_carried_git_error_keeps_its_class_text_and_evidence() {
+        let mut scratch = WorkflowError::builtin("Exception", "x");
+        scratch.set_attr("ownership_evidence", Attr::Json(json!({"escape": "e"})));
+        let inner = Error::builtin("UnicodeDecodeError", "boom");
+        let carried = Error::Carried(Box::new(inner.clone()), Box::new(scratch));
+        assert_eq!(carried.class_name(), "UnicodeDecodeError");
+        assert_eq!(carried.message(), "boom");
+        assert_eq!(
+            ownership_evidence_of(&carried),
+            Some(json!({"escape": "e"}))
+        );
+        assert_eq!(ownership_evidence_of(&inner), None);
     }
 }

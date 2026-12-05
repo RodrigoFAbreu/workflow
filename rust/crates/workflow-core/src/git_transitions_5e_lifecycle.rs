@@ -644,7 +644,7 @@ pub fn open_witness_liveness(
     let digest = py_subscript(witness, "request_projection_sha256")?.clone();
     let branch = get_v(witness, "requester_branch")?;
     let mut unreadable: Vec<String> = Vec::new();
-    let seq = seq_of(&seq_value)?;
+
     let seq_text = py_str_value(&seq_value);
     if !branch.is_null() {
         let refname = format!("refs/heads/{}", py_str_value(&branch));
@@ -658,7 +658,7 @@ pub fn open_witness_liveness(
                 }
                 Err(e) => return Err(e),
             };
-            if entry(tip_view.as_ref(), seq).is_some() {
+            if entry(tip_view.as_ref(), seq_of(&seq_value)?).is_some() {
                 return Ok((
                     "live".into(),
                     format!(
@@ -685,7 +685,7 @@ pub fn open_witness_liveness(
                 }
                 Err(e) => return Err(e),
             };
-            if let Some(e) = entry(view.as_ref(), seq) {
+            if let Some(e) = entry(view.as_ref(), seq_of(&seq_value)?) {
                 if py_eq(&sv(&amendment_request_projection_sha256(e)?), &digest) {
                     return Ok((
                         "live".into(),
@@ -744,11 +744,11 @@ pub fn open_witness_liveness(
     }
     let holds = (|| -> R<bool> {
         let working = working_view(&requester_path, work_item_id)?;
-        if entry(working.as_ref(), seq).is_some() {
+        if entry(working.as_ref(), seq_of(&seq_value)?).is_some() {
             return Ok(true);
         }
         let head = committed_view(git, Path::new(&requester_path), "HEAD", work_item_id)?;
-        Ok(entry(head.as_ref(), seq).is_some())
+        Ok(entry(head.as_ref(), seq_of(&seq_value)?).is_some())
     })();
     match holds {
         Ok(true) => Ok((
@@ -781,7 +781,7 @@ pub fn resolution_visible_anywhere(
     witness: &Value,
     probe: &Value,
 ) -> R<(Vec<Visible>, Vec<String>)> {
-    let seq = seq_of(py_subscript(witness, "amendment_seq")?)?;
+    let seq_value = py_subscript(witness, "amendment_seq")?.clone();
     let mut found: Vec<Visible> = Vec::new();
     let mut unreadable: Vec<String> = Vec::new();
     for worktree in py_iter(py_subscript(probe, "worktrees")?)? {
@@ -795,8 +795,8 @@ pub fn resolution_visible_anywhere(
             }
             Err(e) => return Err(e),
         };
-        if shows_resolved(view.as_ref(), seq)? {
-            let e = entry(view.as_ref(), seq)
+        if shows_resolved(view.as_ref(), seq_of(&seq_value)?)? {
+            let e = entry(view.as_ref(), seq_of(&seq_value)?)
                 .expect("a resolved entry exists")
                 .clone();
             found.push((format!("worktree {path} HEAD"), e, sha));
@@ -825,8 +825,8 @@ pub fn resolution_visible_anywhere(
             },
             None => None,
         };
-        if shows_resolved(view.as_ref(), seq)? {
-            let e = entry(view.as_ref(), seq)
+        if shows_resolved(view.as_ref(), seq_of(&seq_value)?)? {
+            let e = entry(view.as_ref(), seq_of(&seq_value)?)
                 .expect("a resolved entry exists")
                 .clone();
             found.push((format!("refs/heads/{name} tip"), e, tip));
@@ -930,7 +930,17 @@ pub fn lagging_checks(
                 }
                 let mut recorded = false;
                 if recorded_status {
-                    let seq = seq_of(&seq_value)?;
+                    // `index < seq`: the operator is the first to meet a seq that is no int
+                    let seq = seq_of(&seq_value).map_err(|e| match &seq_value {
+                        Value::Bool(_) | Value::Number(_) => e,
+                        other => Error::builtin(
+                            "TypeError",
+                            format!(
+                                "'<' not supported between instances of 'int' and '{}'",
+                                py_type_name(other)
+                            ),
+                        ),
+                    })?;
                     if index < seq {
                         recorded = true;
                     } else if index == seq {
@@ -1600,7 +1610,7 @@ pub fn reserve_amendment_resolution(
     git: &dyn GitRunner,
     temp: &dyn TempRoot,
     repo_root: &Path,
-    work_item_id: &str,
+    work_item_id_value: &Value,
     journal: &Value,
     now: &str,
 ) -> R<Option<Value>> {
@@ -1608,6 +1618,7 @@ pub fn reserve_amendment_resolution(
         return Ok(None);
     };
     let seq = seq as i64;
+    let work_item_id = b::encode_arg(work_item_id_value)?;
     c::lifecycle_lock(git, repo_root, work_item_id, || {
         let (witness, _probe) = evaluate_lifecycle(
             git,
@@ -1752,12 +1763,12 @@ pub fn reserve_amendment_resolution(
 pub fn assert_amendment_resolution_held(
     git: &dyn GitRunner,
     repo_root: &Path,
-    work_item_id: &str,
+    work_item_id_value: &Value,
     journal: &Value,
 ) -> R<Value> {
     let pinned = pinned_resolution(journal)?;
     let mut proof = obj(vec![
-        ("work_item_id", sv(work_item_id)),
+        ("work_item_id", work_item_id_value.clone()),
         ("owner_token", py_subscript(journal, "owner_token")?.clone()),
         ("seq", Value::Null),
         ("resolution_projection_sha256", Value::Null),
@@ -1765,6 +1776,8 @@ pub fn assert_amendment_resolution_held(
     let Some((seq, _entry_n, digest)) = pinned else {
         return Ok(proof);
     };
+    // `.encode()` of the path builders: the first use of the id that is not a `str`
+    let work_item_id = b::encode_arg(work_item_id_value)?;
     let witness = c::lifecycle_lock(git, repo_root, work_item_id, || {
         d::read_amendment_witness(git, repo_root, work_item_id)
     })?;
@@ -1809,7 +1822,7 @@ pub fn advance_amendment_witness(
     git: &dyn GitRunner,
     temp: &dyn TempRoot,
     repo_root: &Path,
-    work_item_id: &str,
+    work_item_id_value: &Value,
     journal: Option<&Value>,
     commit: Option<&str>,
 ) -> R<Value> {
@@ -1820,6 +1833,7 @@ pub fn advance_amendment_witness(
     if journal.is_some() && pinned.is_none() {
         return Ok(Value::Object(Map::new()));
     }
+    let work_item_id = b::encode_arg(work_item_id_value)?;
     c::lifecycle_lock(git, repo_root, work_item_id, || {
         let (witness, _probe) = evaluate_lifecycle(
             git,
