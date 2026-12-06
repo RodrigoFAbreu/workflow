@@ -196,8 +196,13 @@ impl SpawnError {
 }
 
 impl std::fmt::Display for SpawnError {
-    /// `subprocess` raises `child_exception_type(errno, os.strerror(errno), filename)`, so the
-    /// text is `os.strerror`'s for every errno (glibc's wording, as CPython shows it).
+    /// `subprocess` raises `child_exception_type(errno, os.strerror(errno), filename)` for an
+    /// error the child reports (a failing `chdir` or `exec`), so the text is `os.strerror`'s for
+    /// every errno (glibc's wording, as CPython shows it). An error CPython raises in the parent
+    /// (`os.pipe`'s `EMFILE`/`ENFILE`, the fork's `EAGAIN`/`ENOMEM`) carries no filename, while
+    /// this text always names one: `Command::spawn` does not say which side failed, and the errno
+    /// alone does not either (`execve` can fail with each of them). Registered as
+    /// `DIV-SPAWN-PARENT-FILENAME` in `rust/parity/defects.toml`.
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(
             f,
@@ -964,8 +969,10 @@ mod tests {
         assert_eq!(e.class_name(), "FileNotFoundError");
     }
 
-    /// Every errno `subprocess` and `os` can raise while spawning gets CPython's class and
-    /// `os.strerror` text (`str(OSError(n, os.strerror(n), 'git'))`, CPython 3.14 on Linux).
+    /// Every errno of a failing child `exec` gets CPython's class and `os.strerror` text
+    /// (`str(OSError(n, os.strerror(n), 'git'))`, CPython 3.14 on Linux). The class and the
+    /// strerror also hold for the errors CPython raises in the parent (11, 12, 23, 24), but there
+    /// CPython shows no `: 'git'`: that suffix is `DIV-SPAWN-PARENT-FILENAME`, not parity.
     #[test]
     fn spawn_errors_have_cpython_class_and_strerror() {
         let cases: &[(i32, &str, &str)] = &[
