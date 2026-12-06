@@ -132,3 +132,30 @@ The shim ops are `protocol.<function>` (`src/protocol_ops.rs`, dispatched from
 since a `Row` is not JSON. `op_describe` is a function case; its output holds
 `workflow_release`, so the three `describe` cases are re-recorded in every
 installation pull request, like the other release-bound outputs.
+
+### Evidence of slice P1
+
+- **Cases.** 539 function cases (`protocol-p1-*`): `phase` 50, `edge` 111, `render`
+  129, `covers` 60, `remedy` 186, `describe` 3. The full pre-trim set was 1065 (commit
+  "record the full pre-trim parity case set"); the trim keeps every boundary-value case
+  (null, bool, int, big int, empty, multibyte, control characters, trailing whitespace,
+  list, dict), at most three ordinary cases per output template, every case a branch arc
+  needs and every case a mutant needs.
+- **Arcs.** A `sys.monitoring` tracer (branch directions, line hits, raise sites by
+  exception class and message template, and the `json.dumps` sort error) over the Python
+  functions and the three row lambdas finds 98 arcs in the full set; the kept set covers
+  the same 98.
+- **Mutants.** 58 Rust mutants of `protocol_lookup.rs` and `protocol_ops.rs` (inverted and
+  swapped conditions, `&&`/`||`, hash order, short-circuit order, falsy handling, `True` vs
+  `1`, error text, case-insensitive matching, a dropped hash check, argument order). The
+  full set kills 57 and the kept set the same 57: no mutant is killed only by a dropped
+  case. The survivor reads `arguments` as a third positional argument, which Python
+  refuses with an arity `TypeError`; arity errors of the shim ops are outside the parity
+  domain (every case is called as Python's signature allows).
+- **Differential fuzz.** 20,000 random inputs per family (`phase`, `edge`, `render`,
+  `covers`, `remedy`, `describe`), seed 20261206, Python in process against the Rust shim:
+  0 mismatches. The inputs mix real vocabulary with mutated strings, `None`, bools, big
+  ints, empty and multibyte text, lists and dicts; `render_action` arguments are dicts,
+  pair lists and malformed pairs.
+- **Outside the domain.** `render_action` arguments with several keys of which one is
+  not a `str` (`DIV-NONSTR-KEYS`: ordering and collisions); floats; lone surrogates.
