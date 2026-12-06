@@ -3203,7 +3203,9 @@ def forge_query_forge_pr_facts(repo_root, queried_commit, run=None, resolve=None
 # {"result": ...} or {"raised": "Class: message"} plus the exception's `evidence` and `errors`;
 # with `observe` the index (`git ls-files -s`) and HEAD afterwards. Temp names are the fixed
 # ones of 5c. The forge transitions take a canned `run` (as `forge_query_forge_pr_facts`) and a
-# canned `resolve` ({path, sha256}); both are required, so no case can reach a real `gh`.
+# canned `resolve` ({path, sha256}); both are required, so no case can reach a real `gh`. With
+# `PARITY_KEY_ORDER` set (a case `env`), the result is answered as its
+# `json.dumps(indent=2)` text, so the case pins the dicts' key order.
 
 def _g5f_git_text(repo_root, *args):
     done = _subprocess.run(["git", *args], cwd=repo_root, capture_output=True)
@@ -3224,6 +3226,8 @@ def _g5f_frame(repo_root, call, setup=None, observe=False, extra=None):
         errors = getattr(exc, "errors", None)
         if isinstance(errors, list):
             out["errors"] = errors
+    if "result" in out and os.environ.get("PARITY_KEY_ORDER"):
+        out["result"] = json.dumps(out["result"], indent=2)
     if observe:
         out["index"] = _g5f_git_text(repo_root, "ls-files", "-s")
         head = _g5f_git_text(repo_root, "rev-parse", "--verify", "-q", "HEAD")
