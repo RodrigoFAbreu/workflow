@@ -127,6 +127,6 @@ cases = []
 [[defect]]
 id = "DIV-NONUTF8-ARGV"
 kind = "divergence"
-description = "Slice 5g-3b, the command line of workflow_state.py (workflow-core-state-cli): an argument that is not UTF-8 is refused before the parse with exit status 2 and a message naming this entry. Python decodes it with surrogateescape and runs the command with a str holding lone surrogates (json.dumps then writes them as \\udcXX escapes), which a Rust String cannot hold. Outside the parity domain under D-007: the Workflow's commands pass work item ids, which validate_work_item_id restricts to ASCII; one case pins the refusal (D-009)."
+description = "Slice 5g-3b, the command line of workflow_state.py (workflow-core-state-cli): an argument that is not UTF-8 is refused before the parse with exit status 2 and a message naming this entry. Rust refuses every argument before parsing, so `-h` plus a non-UTF-8 argument exits 2, where Python prints help and exits 0. Python decodes it with surrogateescape and runs the command with a str holding lone surrogates (json.dumps then writes them as \\udcXX escapes), which a Rust String cannot hold. Outside the parity domain under D-007: the Workflow's commands pass work item ids, which validate_work_item_id restricts to ASCII; the one case runs outside a repository, so Python answers CalledProcessError (no repository) before the id matters, and it pins the Rust refusal (D-009)."
 link = ""
 cases = ["git5g3-cli-nonutf8-argv-divergence"]

@@ -95,6 +95,8 @@ fn main() -> ExitCode {
         clock: &SystemClock,
         io: &io,
     };
+    // `current_dir().ok()` maps every getcwd failure to the FileNotFoundError text; on Linux only
+    // ENOENT (a removed working directory) is practical, so the one text is the right one.
     let cwd = std::env::current_dir().ok();
     emit(&plan_review_publication_status_cli(
         &seams,

@@ -790,7 +790,8 @@ impl CliOutcome {
     /// stderr. The frames are not reproduced (the parity cases compare a traceback by its
     /// exception class, `py-runtime-exception`); the last line is the exception's own
     /// (`module.Class: message`, the class qualified as the interpreter prints it: bare for a
-    /// builtin, `__main__.` for a class of `workflow_state.py` run as the script).
+    /// builtin and for a class of `workflow_state.py` run as the script, since `traceback`
+    /// omits the module for `__main__` and `builtins`).
     pub fn traceback(e: &Error) -> Self {
         let class = e.class_name();
         let module = crate::exception_table::EXCEPTION_CLASSES
@@ -799,8 +800,7 @@ impl CliOutcome {
             .find(|(name, _, _)| *name == class)
             .map(|(_, _, module)| *module);
         let qualified = match module {
-            Some("workflow_state") => format!("__main__.{class}"),
-            Some("builtins") | None => class.to_string(),
+            Some("workflow_state") | Some("builtins") | None => class.to_string(),
             Some(m) => format!("{m}.{class}"),
         };
         let message = e.message();
@@ -1203,7 +1203,7 @@ mod tests {
         let e = Error::workflow("PlanReviewBundleUnverifiedError", "m");
         assert!(CliOutcome::traceback(&e)
             .stderr
-            .ends_with("\n__main__.PlanReviewBundleUnverifiedError: m\n"));
+            .ends_with("\nPlanReviewBundleUnverifiedError: m\n"));
         let e = Error::builtin("KeyError", "'wi'");
         let t = CliOutcome::traceback(&e);
         assert_eq!(t.status, 1);
