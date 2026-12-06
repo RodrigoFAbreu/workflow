@@ -1,5 +1,5 @@
 //! Slice GP-2: the git calls of the history half of `workflow_gate_policy` (argv, stdin and
-//! order), compared with the live Python (`payload/scripts/workflow_gate_policy.py` with
+//! order), compared with the live Python (`scripts/workflow_gate_policy.py` with
 //! `subprocess.run` recorded) over one sequence of calls that shares the module caches: two
 //! `effective_policy` calls (the second one all cache hits), `verify_check`,
 //! `assert_gate_policy_fields_unchanged_or_tightened`, `clear_caches()` and the calls again.
@@ -102,7 +102,7 @@ a1 = adoption(human, [])
 a2 = adoption(tech, [a1["sha256"]])
 print(json.dumps({"a1": a1, "a2": a2, "f1": floor(human), "f2": floor(tech), "human": human, "tech": tech}))
 "#;
-    let scripts = wf_root().join("payload/scripts");
+    let scripts = wf_root().join("scripts");
     let out = Command::new("python3")
         .env("PYTHONDONTWRITEBYTECODE", "1")
         .args(["-c", code])
@@ -239,9 +239,9 @@ fn rust_sequence(root: &Path) -> Value {
 
 #[test]
 fn the_git_calls_and_the_cache_hits_are_the_python_ones() {
-    let scripts = wf_root().join("payload/scripts");
+    let scripts = wf_root().join("scripts");
     if !scripts.join("workflow_gate_policy.py").exists() {
-        eprintln!("SKIP: payload/scripts/workflow_gate_policy.py not found");
+        eprintln!("SKIP: scripts/workflow_gate_policy.py not found");
         return;
     }
     let Some(r) = records() else {
@@ -372,7 +372,7 @@ print(json.dumps(out, indent=2, ensure_ascii=False))
 /// failing provenance.
 #[test]
 fn every_built_dict_keeps_the_python_key_order() {
-    let scripts = wf_root().join("payload/scripts");
+    let scripts = wf_root().join("scripts");
     let Some(r) = records() else {
         eprintln!("SKIP: python3 not runnable");
         return;

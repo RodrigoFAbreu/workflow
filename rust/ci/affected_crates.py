@@ -15,7 +15,7 @@ Any changed path under `rust/` that is inside no crate directory and is not
 `.github/workflows/rust.yml`.
 
 Outside `rust/`, a path in `EXTERNAL_INPUTS` (the Python Workflow trees the Rust
-tests and the parity harness read: `payload/scripts/` and `scripts/`) affects the
+tests, the generators and the parity harness read: the installed `scripts/`) affects the
 crates it names, as if their directory had changed, and so their path dependents
 too. Any crate affected runs the whole parity corpus in CI
 (`.github/workflows/rust.yml`), so a change to the installed `scripts/` always
@@ -44,13 +44,11 @@ IGNORED_DIRS = ("rust/docs/",)
 #: (affected_crates_test.py checks that), and a crate named here must exist (`affected`
 #: refuses an unknown one, so a rename cannot silently select nothing).
 EXTERNAL_INPUTS: dict[str, tuple[str, ...]] = {
-    # rust/codegen's generators read the release source's Python (`--write`, `--verify`), and
-    # workflow-core's table tests (python_tables.rs, fingerprint_tables.rs,
+    # The installed Python, the one tree all Rust reads: rust/codegen's generators (`--write`,
+    # `--verify`) and workflow-core's table tests (python_tables.rs, fingerprint_tables.rs,
     # gate_policy_tables.rs) regenerate from it and compare with the committed tables;
-    # gate_policy_history_calls.rs runs it.
-    "payload/scripts/": ("workflow-core",),
-    # The installed Python: workflow-core's cross-language tests (forge_*.rs,
-    # git_python_equivalence.rs, state_io_cross_language.rs, gate_policy_evidence_git_calls.rs)
+    # the cross-language tests (forge_*.rs, git_python_equivalence.rs,
+    # state_io_cross_language.rs, gate_policy_evidence_git_calls.rs, gate_policy_history_calls.rs)
     # run it, and so do the parity harness's Python side ({WF}/scripts) and its own tests.
     "scripts/": ("workflow-core",),
 }

@@ -2687,9 +2687,10 @@ class CIWorkflowTest(unittest.TestCase):
                 ([".github/workflows/rust.yml"], "true", "true"),
                 ([".github/workflows/ci.yml"], "true", "true"),
                 ([".github/workflows/tests.yml"], "true", "false"),
-                # The Python inputs of the Rust tests and the parity harness (#315 changed
-                # only payload/scripts/ and main's Rust table test then failed).
-                (["payload/scripts/workflow_gate_policy.py"], "true", "true"),
+                # The Python input of the Rust tests, generators and parity harness is the
+                # installed scripts/; the release source payload/scripts/ reaches Rust only
+                # through the install PR.
+                (["payload/scripts/workflow_gate_policy.py"], "true", "false"),
                 (["scripts/workflow_forge.py"], "true", "true"),
                 # The Rust state round trip reads a committed snapshot, not the live file.
                 (["docs/ai-workflow/WORKFLOW_STATE.json"], "true", "false"),
