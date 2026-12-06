@@ -1,0 +1,37 @@
+{
+  "id": "git5h-acq-fresh-key-order",
+  "kind": "function",
+  "description": "acq-fresh (key order)",
+  "function": {
+    "python": "parity_wrappers.g5h_acquire_plan_approval_guard_locked",
+    "rust_op": "git.acquire_plan_approval_guard_locked",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "tok",
+    "step-5-declaration-pin"
+  ],
+  "kwargs": {
+    "setup": []
+  },
+  "cwd_tree": false,
+  "env": {
+    "PARITY_KEY_ORDER": "1"
+  },
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

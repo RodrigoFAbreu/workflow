@@ -1,0 +1,48 @@
+{
+  "id": "git5h-acq-runtime-readonly",
+  "kind": "function",
+  "description": "acq-runtime-readonly",
+  "function": {
+    "python": "parity_wrappers.g5h_acquire_plan_approval_guard_locked",
+    "rust_op": "git.acquire_plan_approval_guard_locked",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "tok",
+    "step-5-declaration-pin"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "mkdir": ".ai-review/runtime"
+      },
+      {
+        "chmod": ".ai-review/runtime",
+        "mode": "0o555"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "git5h-mat-custom-state-path",
+  "kind": "function",
+  "description": "mat-custom-state-path",
+  "function": {
+    "python": "parity_wrappers.g5h_classify_plan_approval_materialize_target",
+    "rust_op": "git.classify_plan_approval_materialize_target",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    {
+      "work_items": {
+        "wi": {
+          "phase": "PLAN_REVIEW",
+          "n": 1
+        },
+        "other": {
+          "phase": "X"
+        }
+      }
+    },
+    {
+      "work_items": {
+        "wi": {
+          "phase": "IMPLEMENTING",
+          "n": 2
+        },
+        "other": {
+          "phase": "X"
+        }
+      }
+    }
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "s/state.json",
+        "text": "{\n  \"work_items\": {\n    \"other\": {\n      \"phase\": \"X\"\n    },\n    \"wi\": {\n      \"n\": 1,\n      \"phase\": \"PLAN_REVIEW\"\n    }\n  }\n}\n"
+      }
+    ],
+    "state_path": "s/state.json"
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

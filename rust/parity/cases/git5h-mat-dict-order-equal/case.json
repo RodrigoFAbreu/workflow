@@ -1,0 +1,40 @@
+{
+  "id": "git5h-mat-dict-order-equal",
+  "kind": "function",
+  "description": "mat-dict-order-equal",
+  "function": {
+    "python": "parity_wrappers.g5h_classify_plan_approval_materialize_target",
+    "rust_op": "git.classify_plan_approval_materialize_target",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    {
+      "work_items": {
+        "wi": {
+          "a": 2,
+          "b": 1
+        }
+      }
+    },
+    {
+      "work_items": {
+        "wi": {}
+      }
+    }
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "docs/ai-workflow/WORKFLOW_STATE.json",
+        "text": "{\n  \"work_items\": {\n    \"wi\": {\n      \"a\": 2,\n      \"b\": 1\n    }\n  }\n}\n"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,28 @@
+{
+  "id": "git5h-lit-owner-missing",
+  "kind": "function",
+  "description": "lit-owner-missing",
+  "function": {
+    "python": "parity_wrappers.g5h_plan_approval_takeover_authorization_literal",
+    "rust_op": "git.plan_approval_takeover_authorization_literal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "journal": {
+        "work_item_id": "wi"
+      },
+      "progress": {
+        "step_seq": 3
+      },
+      "guard": null,
+      "outcome": "NOT_COMMITTED"
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

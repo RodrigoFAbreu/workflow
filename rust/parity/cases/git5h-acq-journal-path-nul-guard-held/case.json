@@ -1,0 +1,46 @@
+{
+  "id": "git5h-acq-journal-path-nul-guard-held",
+  "kind": "function",
+  "description": "acq-journal-path-nul-guard-held",
+  "function": {
+    "python": "parity_wrappers.g5h_acquire_plan_approval_guard_locked",
+    "rust_op": "git.acquire_plan_approval_guard_locked",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "tok",
+    "step-5-declaration-pin"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "j/j.json",
+        "text": "{\n  \"applicable_paths\": [],\n  \"approval_now\": \"2026-01-01T00:00:00Z\",\n  \"base_commit\": \"{{sha:c0}}\",\n  \"created_at\": \"2026-01-01T00:00:00Z\",\n  \"expected_bundle_id\": \"b1\",\n  \"expected_post_state_b64\": \"\",\n  \"expected_post_state_sha256\": \"1111111111111111111111111111111111111111111111111111111111111111\",\n  \"expected_review_content_id\": \"rc1\",\n  \"fifth_member_applies\": false,\n  \"git_common_dir\": \".git\",\n  \"owner_token\": \"tok\",\n  \"pre_procedure_head\": \"{{sha:c0}}\",\n  \"pre_procedure_state_b64\": \"\",\n  \"pre_procedure_state_sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\",\n  \"previous_owner_tokens\": [],\n  \"quiescence_authorization\": \"q\",\n  \"repo_root\": \".\",\n  \"schema_version\": 3,\n  \"stage\": \"plan\",\n  \"takeover_count\": 0,\n  \"user_confirmation\": \"u\",\n  \"work_item_id\": \"wi\",\n  \"worktree_root\": \".\"\n}\n"
+      },
+      {
+        "write": "g/g.lease",
+        "text": "{\n  \"acquired_at\": \"2026-01-01T00:00:02Z\",\n  \"holder_owner_token\": \"old\",\n  \"lease_id\": \"g1\",\n  \"stage\": \"plan\",\n  \"step\": \"step-5-declaration-pin\",\n  \"step_class\": \"ordinary\"\n}\n"
+      }
+    ],
+    "guard_path": "g/g.lease",
+    "journal_path": "j\u0000.json"
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

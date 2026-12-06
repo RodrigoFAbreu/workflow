@@ -120,6 +120,24 @@ pub(crate) fn drop_guard_lock(lease_id: Option<&str>) {
     }
 }
 
+/// `sorted(_guard_holder_locks)`: the lease ids whose holder lock this process keeps.
+pub fn guard_lock_ids() -> Vec<String> {
+    let mut ids: Vec<String> = registry().guard_locks.keys().cloned().collect();
+    ids.sort();
+    ids
+}
+
+/// `_forget_inherited_guard_locks()` (line 1834): closes every holder-lock descriptor in the
+/// table and forgets the table; cannot fail. Python registers it with
+/// `os.register_at_fork(after_in_child=...)`, where closing the child's duplicate leaves the
+/// parent's lock held. Rust code does not `fork` (every descriptor is `O_CLOEXEC`), so nothing
+/// registers it; called in the owning process it closes the only descriptor of each lock and so
+/// releases it, exactly as the Python call does there.
+pub fn forget_inherited_guard_locks() {
+    let inherited: Vec<File> = registry().guard_locks.drain().map(|(_, f)| f).collect();
+    drop(inherited);
+}
+
 // ---------------------------------------------------------------------------
 // Shared file helpers.
 // ---------------------------------------------------------------------------
@@ -197,8 +215,18 @@ pub(crate) fn replace(src: &Path, dst: &Path) -> Result<(), WorkflowError> {
     std::fs::rename(src, dst).map_err(|e| oserror(&e, Some(src), Some(dst)))
 }
 
-/// `os.link(src, dst)`: the error names both paths.
+/// `os.link(src, dst)`: the error names both paths. A NUL in either path is the path
+/// converter's `ValueError` (`link: embedded null character in src` / `dst`) before any system
+/// call; the source is converted first (CPython 3.14).
 pub(crate) fn link(src: &Path, dst: &Path) -> Result<(), WorkflowError> {
+    for (path, name) in [(src, "src"), (dst, "dst")] {
+        if path.as_os_str().as_encoded_bytes().contains(&0) {
+            return Err(WorkflowError::builtin(
+                "ValueError",
+                format!("link: embedded null character in {name}"),
+            ));
+        }
+    }
     std::fs::hard_link(src, dst).map_err(|e| oserror(&e, Some(src), Some(dst)))
 }
 

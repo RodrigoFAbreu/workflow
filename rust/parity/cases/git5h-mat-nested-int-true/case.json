@@ -1,0 +1,45 @@
+{
+  "id": "git5h-mat-nested-int-true",
+  "kind": "function",
+  "description": "mat-nested-int-true",
+  "function": {
+    "python": "parity_wrappers.g5h_classify_plan_approval_materialize_target",
+    "rust_op": "git.classify_plan_approval_materialize_target",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    {
+      "work_items": {
+        "wi": {
+          "a": [
+            true
+          ]
+        }
+      }
+    },
+    {
+      "work_items": {
+        "wi": {
+          "a": [
+            2
+          ]
+        }
+      }
+    }
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "docs/ai-workflow/WORKFLOW_STATE.json",
+        "text": "{\n  \"work_items\": {\n    \"wi\": {\n      \"a\": [\n        1\n      ]\n    }\n  }\n}\n"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

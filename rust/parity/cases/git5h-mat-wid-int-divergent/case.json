@@ -1,0 +1,37 @@
+{
+  "id": "git5h-mat-wid-int-divergent",
+  "kind": "function",
+  "description": "mat-wid-int-divergent",
+  "function": {
+    "python": "parity_wrappers.g5h_classify_plan_approval_materialize_target",
+    "rust_op": "git.classify_plan_approval_materialize_target",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    1,
+    {
+      "work_items": {
+        "x": 1
+      }
+    },
+    {
+      "work_items": {
+        "x": 2
+      }
+    }
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "docs/ai-workflow/WORKFLOW_STATE.json",
+        "text": "{\n  \"work_items\": {\n    \"wi\": 1\n  }\n}\n"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
