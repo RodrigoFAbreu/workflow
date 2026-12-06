@@ -3712,9 +3712,10 @@ def g5h_acquire_plan_approval_guard_locked(repo_root, holder_owner_token, step, 
                                            authorized_lease_id=None, now="2026-01-02T03:04:05Z",
                                            guard_path=None, journal_path=None, setup=None, publish=None):
     def call():
+        # `acquire_plan_approval_guard`'s order: classify the step, then mint the lease.
+        step_class = ws.plan_approval_step_class(step)
         body = {"lease_id": ws.secrets.token_hex(16), "holder_owner_token": holder_owner_token,
-                "stage": "plan", "step": step, "step_class": ws.plan_approval_step_class(step),
-                "acquired_at": now}
+                "stage": "plan", "step": step, "step_class": step_class, "acquired_at": now}
         paths = {"guard_path": ws.PLAN_APPROVAL_GUARD_PATH, "journal_path": ws.PLAN_APPROVAL_JOURNAL_PATH}
         paths.update(_g5h_paths(journal_path, guard_path))
         return ws._acquire_plan_approval_guard_locked(
