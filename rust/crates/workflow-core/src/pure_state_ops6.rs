@@ -18,12 +18,14 @@ use serde_json::Value;
 
 use crate::errors::WorkflowError;
 use crate::fingerprint_ops::Frame;
+use crate::gate_policy_evidence_git::NativeGatePolicy;
 use crate::gate_policy_history::{Gp, GpCache};
 use crate::git::{GitRunner, SystemGit};
 use crate::pure_state::gate_policy_seam::GatePolicySeam;
 use crate::pure_state::{acceptance, adoption, findings, gate_reach, reopen};
 use crate::pure_state_ops::{json_frame, null_frame, outcome, strings_json, BadArgs, Call};
 use crate::pure_state_ops4::{error_outcome, root_of, value_frame};
+use crate::wferr::Error;
 
 fn string_list(list: Vec<String>) -> Value {
     strings_json(list)
@@ -133,8 +135,8 @@ impl GatePolicySeam for CannedSeam {
         state: &Value,
         work_item_id: &Value,
         policy: &Value,
-    ) -> Result<Value, WorkflowError> {
-        self.answer_args("reopen_candidate", &[state, work_item_id, policy])
+    ) -> Result<Value, Error> {
+        Ok(self.answer_args("reopen_candidate", &[state, work_item_id, policy])?)
     }
     fn position_of(
         &self,
@@ -143,11 +145,45 @@ impl GatePolicySeam for CannedSeam {
         work_item: &Value,
         head: &Value,
         identity_at_head: &Value,
-    ) -> Result<Value, WorkflowError> {
-        self.answer_args(
+    ) -> Result<Value, Error> {
+        Ok(self.answer_args(
             "position_of",
             &[work_item_id, work_item, head, identity_at_head],
-        )
+        )?)
+    }
+}
+
+/// The seam of one call: the case's canned answers, or the native GP-3 functions.
+fn seam_of<'a>(canned: &'a Option<CannedSeam>, cx: Gp<'a>) -> Box<dyn GatePolicySeam + 'a> {
+    match canned {
+        Some(c) => Box::new(CannedSeamRef(c)),
+        None => Box::new(NativeGatePolicy { cx }),
+    }
+}
+
+struct CannedSeamRef<'a>(&'a CannedSeam);
+
+impl GatePolicySeam for CannedSeamRef<'_> {
+    fn reopen_candidate(
+        &self,
+        repo_root: &Path,
+        state: &Value,
+        work_item_id: &Value,
+        policy: &Value,
+    ) -> Result<Value, Error> {
+        self.0
+            .reopen_candidate(repo_root, state, work_item_id, policy)
+    }
+    fn position_of(
+        &self,
+        repo_root: &Path,
+        work_item_id: &Value,
+        work_item: &Value,
+        head: &Value,
+        identity_at_head: &Value,
+    ) -> Result<Value, Error> {
+        self.0
+            .position_of(repo_root, work_item_id, work_item, head, identity_at_head)
     }
 }
 
@@ -168,7 +204,12 @@ fn key_order(value: &Value) -> Value {
 /// Run the op `pure_state.<name>`; `Ok(None)` when `name` is not one of this slice's ops.
 pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
     let (a0, a1, a2) = (Some(0), Some(1), Some(2));
-    let seam = |index: Option<usize>| CannedSeam::of(c.get(index, "seam"));
+    // A case without a `seam` argument runs the native GP-3 functions (the Python wrapper's
+    // sentinel default); an explicit `seam`, `null` included, is canned.
+    let canned = match c.get(None, "seam") {
+        Some(spec) => Some(CannedSeam::of(Some(spec))?),
+        None => None,
+    };
     let frame = match name {
         "milestone_complete_gate_reachable" => {
             value_frame(&gate_reach::milestone_complete_gate_reachable(
@@ -298,10 +339,11 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
         "key_order_of_reopen_work_item" => {
             let (git, cache) = (SystemGit::default(), GpCache::new());
             let cx = Gp::new(&git as &dyn GitRunner, &cache);
+            let seam = seam_of(&canned, cx);
             error_outcome(
                 reopen::reopen_work_item(
                     cx,
-                    &seam(None)?,
+                    &*seam,
                     c.value(a0, "state")?,
                     c.value(a1, "work_item_id")?,
                     c.value(None, "cause")?,
@@ -319,10 +361,11 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
         "reopen_work_item" => {
             let (git, cache) = (SystemGit::default(), GpCache::new());
             let cx = Gp::new(&git as &dyn GitRunner, &cache);
+            let seam = seam_of(&canned, cx);
             error_outcome(
                 reopen::reopen_work_item(
                     cx,
-                    &seam(None)?,
+                    &*seam,
                     c.value(a0, "state")?,
                     c.value(a1, "work_item_id")?,
                     c.value(None, "cause")?,
@@ -336,10 +379,11 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
         "reopen_for_stored_fact" => {
             let (git, cache) = (SystemGit::default(), GpCache::new());
             let cx = Gp::new(&git as &dyn GitRunner, &cache);
+            let seam = seam_of(&canned, cx);
             error_outcome(
                 reopen::reopen_for_stored_fact(
                     cx,
-                    &seam(None)?,
+                    &*seam,
                     root_of(c.string(a0, "repo_root")?),
                     c.value(a1, "state")?,
                     c.value(a2, "work_item_id")?,

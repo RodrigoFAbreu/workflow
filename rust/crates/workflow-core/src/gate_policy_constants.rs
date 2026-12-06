@@ -4,155 +4,155 @@
 
 use crate::pyconst::{Lit, PyRegex};
 
-/// `workflow_gate_policy.py` line 34 (Path).
+/// `workflow_gate_policy.POLICY_PATH` (Path).
 pub const POLICY_PATH: &str = "docs/ai-workflow/GATE_POLICY.json";
 
-/// `workflow_gate_policy.py` line 35 (Path).
+/// `workflow_gate_policy.STATE_PATH` (Path).
 pub const STATE_PATH: &str = "docs/ai-workflow/WORKFLOW_STATE.json";
 
-/// `workflow_gate_policy.py` line 36 (int).
+/// `workflow_gate_policy.SCHEMA_VERSION` (int).
 pub const SCHEMA_VERSION: i64 = 1;
 
-/// `workflow_gate_policy.py` line 38 (tuple).
+/// `workflow_gate_policy.GATE_IDS` (tuple).
 pub const GATE_IDS: &[&str] = &["plan_approval", "technical_approval", "acceptance"];
 
-/// `workflow_gate_policy.py` line 39 (frozenset/set, source order).
+/// `workflow_gate_policy.REQUIRE_VALUES` (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const REQUIRE_VALUES: &[&str] = &["distinct_reviewer_models"];
 
-/// `workflow_gate_policy.py` line 40 (frozenset/set, source order).
+/// `workflow_gate_policy.REOPEN_CAUSES` (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const REOPEN_CAUSES: &[&str] = &["changes_requested", "checks_failed"];
 
-/// `workflow_gate_policy.py` line 41 (Regex).
+/// `workflow_gate_policy.FLOW_ID_RE` (Regex).
 pub const FLOW_ID_RE: PyRegex = PyRegex { pattern: "^[a-z0-9][a-z0-9_-]{0,63}$", flags: "" };
 
-/// `workflow_gate_policy.py` line 42 (str).
+/// `workflow_gate_policy.CONFIRMATION_LITERAL` (str).
 pub const CONFIRMATION_LITERAL: &str = "gate_policy";
 
-/// `workflow_gate_policy.py` line 43 (int).
+/// `workflow_gate_policy.CONFIRMATION_DIGEST_CHARS` (int).
 pub const CONFIRMATION_DIGEST_CHARS: i64 = 12;
 
-/// `workflow_gate_policy.py` line 45 (str).
+/// `workflow_gate_policy.ADOPTION_KEY` (str).
 pub const ADOPTION_KEY: &str = "gate_policy_adoption";
 
-/// `workflow_gate_policy.py` line 46 (str).
+/// `workflow_gate_policy.FLOOR_KEY` (str).
 pub const FLOOR_KEY: &str = "gate_policy_floor";
 
-/// `workflow_gate_policy.py` line 47 (str).
+/// `workflow_gate_policy.ADOPTION_TRAILER` (str).
 pub const ADOPTION_TRAILER: &str = "Workflow-Gate-Policy-Adoption";
 
-/// `workflow_gate_policy.py` line 48 (str).
+/// `workflow_gate_policy.FLOOR_TRAILER` (str).
 pub const FLOOR_TRAILER: &str = "Workflow-Gate-Policy-Floor";
 
-/// `workflow_gate_policy.py` line 51 (tuple).
+/// `workflow_gate_policy.SOURCES` (tuple).
 pub const SOURCES: &[&str] = &["default", "adopted", "file_tightened", "file_loosening_ignored", "floor", "invalid", "provenance_failed"];
 
-/// `workflow_gate_policy.py` line 56 (dict, insertion order).
+/// `workflow_gate_policy._GATE_KEYS` (dict, insertion order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const _GATE_KEYS: Lit = Lit::Map(&[(Lit::Str("plan_approval"), Lit::Seq(&[Lit::Str("human"), Lit::Str("require")])), (Lit::Str("technical_approval"), Lit::Seq(&[Lit::Str("human"), Lit::Str("require")])), (Lit::Str("acceptance"), Lit::Seq(&[Lit::Str("human"), Lit::Str("require_ci"), Lit::Str("requires_pr_approved"), Lit::Str("required_flows")]))]);
 
-/// `workflow_gate_policy.py` line 61 (frozenset/set, source order).
+/// `workflow_gate_policy._TOP_KEYS` (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const _TOP_KEYS: &[&str] = &["schema_version", "human_approval", "gates", "pr_review"];
 
-/// `workflow_gate_policy.py` line 62 (frozenset/set, source order).
+/// `workflow_gate_policy._PR_REVIEW_KEYS` (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const _PR_REVIEW_KEYS: &[&str] = &["enabled", "reopen_on"];
 
-/// `workflow_gate_policy.py` line 99 (dict, insertion order).
+/// `workflow_gate_policy.DEFAULT_POLICY` (dict, insertion order).
 pub const DEFAULT_POLICY: Lit = Lit::Map(&[(Lit::Str("schema_version"), Lit::Int(1)), (Lit::Str("human_approval"), Lit::Bool(false)), (Lit::Str("gates"), Lit::Map(&[(Lit::Str("plan_approval"), Lit::Map(&[(Lit::Str("require"), Lit::Seq(&[Lit::Str("distinct_reviewer_models")]))])), (Lit::Str("technical_approval"), Lit::Map(&[(Lit::Str("require"), Lit::Seq(&[Lit::Str("distinct_reviewer_models")]))])), (Lit::Str("acceptance"), Lit::Map(&[(Lit::Str("require_ci"), Lit::Bool(true)), (Lit::Str("requires_pr_approved"), Lit::Bool(false)), (Lit::Str("required_flows"), Lit::Seq(&[]))]))])), (Lit::Str("pr_review"), Lit::Map(&[(Lit::Str("enabled"), Lit::Bool(true)), (Lit::Str("reopen_on"), Lit::Seq(&[Lit::Str("changes_requested"), Lit::Str("checks_failed")]))]))]);
 
-/// `workflow_gate_policy.py` line 112 (tuple).
+/// `workflow_gate_policy.FIELDS` (tuple).
 pub const FIELDS: Lit = Lit::Seq(&[Lit::Seq(&[Lit::Str("plan_approval"), Lit::Str("human"), Lit::Str("bool")]), Lit::Seq(&[Lit::Str("plan_approval"), Lit::Str("require"), Lit::Str("set")]), Lit::Seq(&[Lit::Str("technical_approval"), Lit::Str("human"), Lit::Str("bool")]), Lit::Seq(&[Lit::Str("technical_approval"), Lit::Str("require"), Lit::Str("set")]), Lit::Seq(&[Lit::Str("acceptance"), Lit::Str("human"), Lit::Str("bool")]), Lit::Seq(&[Lit::Str("acceptance"), Lit::Str("require_ci"), Lit::Str("bool")]), Lit::Seq(&[Lit::Str("acceptance"), Lit::Str("requires_pr_approved"), Lit::Str("bool")]), Lit::Seq(&[Lit::Str("acceptance"), Lit::Str("required_flows"), Lit::Str("set")]), Lit::Seq(&[Lit::Str("pr_review"), Lit::Str("enabled"), Lit::Str("bool")]), Lit::Seq(&[Lit::Str("pr_review"), Lit::Str("reopen_on"), Lit::Str("set")])]);
 
-/// `workflow_gate_policy.py` line 231 (dict, insertion order).
+/// `workflow_gate_policy.ALL_HUMAN_POLICY` (dict, insertion order).
 pub const ALL_HUMAN_POLICY: Lit = Lit::Map(&[(Lit::Str("schema_version"), Lit::Int(1)), (Lit::Str("human_approval"), Lit::Bool(true))]);
 
-/// `workflow_gate_policy.py` line 420 (dict, insertion order).
+/// `workflow_gate_policy._BLOB_CACHE` (dict, insertion order).
 pub const _BLOB_CACHE: Lit = Lit::Map(&[]);
 
-/// `workflow_gate_policy.py` line 421 (dict, insertion order).
+/// `workflow_gate_policy._GP_CACHE` (dict, insertion order).
 pub const _GP_CACHE: Lit = Lit::Map(&[]);
 
-/// `workflow_gate_policy.py` line 422 (dict, insertion order).
+/// `workflow_gate_policy._HISTORY_CACHE` (dict, insertion order).
 pub const _HISTORY_CACHE: Lit = Lit::Map(&[]);
 
-/// `workflow_gate_policy.py` line 1084 (tuple).
+/// `workflow_gate_policy._LEDGER_KEYS` (tuple).
 pub const _LEDGER_KEYS: &[&str] = &["plan_review_stages", "implementation_review_stages"];
 
-/// `workflow_gate_policy.py` line 1177 (dict, insertion order).
+/// `workflow_gate_policy._ALWAYS_HUMAN` (dict, insertion order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const _ALWAYS_HUMAN: Lit = Lit::Map(&[(Lit::Str("plan_approval"), Lit::Seq(&[Lit::Str("1")])), (Lit::Str("technical_approval"), Lit::Seq(&[Lit::Str("1"), Lit::Str("2.1")])), (Lit::Str("acceptance"), Lit::Seq(&[]))]);
 
-/// `workflow_gate_policy.py` line 1194 (Regex).
+/// `workflow_gate_policy._FAMILY_SPLIT_RE` (Regex).
 pub const _FAMILY_SPLIT_RE: PyRegex = PyRegex { pattern: "[/: ]", flags: "" };
 
-/// `workflow_gate_policy.py` line 1195 (dict, insertion order).
+/// `workflow_gate_policy.STAGE_GATE` (dict, insertion order).
 pub const STAGE_GATE: Lit = Lit::Map(&[(Lit::Str("plan"), Lit::Str("plan_approval")), (Lit::Str("implementation"), Lit::Str("technical_approval"))]);
 
-/// `workflow_gate_policy.py` line 1354 (str).
+/// `workflow_gate_policy.GATE_EVIDENCE_KEY` (str).
 pub const GATE_EVIDENCE_KEY: &str = "gate_evidence";
 
-/// `workflow_gate_policy.py` line 1355 (frozenset/set, source order).
+/// `workflow_gate_policy.GATE_EVIDENCE_KEYS` (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const GATE_EVIDENCE_KEYS: &[&str] = &["functional", "pr", "pr_reported", "pr_keys"];
 
-/// `workflow_gate_policy.py` line 1356 (frozenset/set, source order).
+/// `workflow_gate_policy.PR_KEYS_FIELDS` (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const PR_KEYS_FIELDS: &[&str] = &["reopened_for", "applied", "ingest_seq"];
 
-/// `workflow_gate_policy.py` line 1357 (str).
+/// `workflow_gate_policy.SOURCE_WORKFLOW_GH` (str).
 pub const SOURCE_WORKFLOW_GH: &str = "workflow_gh";
 
-/// `workflow_gate_policy.py` line 1358 (str).
+/// `workflow_gate_policy.SOURCE_ORCHESTRATOR_FORGE` (str).
 pub const SOURCE_ORCHESTRATOR_FORGE: &str = "orchestrator_forge";
 
-/// `workflow_gate_policy.py` line 1359 (tuple).
+/// `workflow_gate_policy.CAUSES` (tuple).
 pub const CAUSES: &[&str] = &["content_changed", "changes_requested", "checks_failed"];
 
-/// `workflow_gate_policy.py` line 1361 (frozenset/set, source order).
+/// `workflow_gate_policy.REOPENABLE_PHASES` (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const REOPENABLE_PHASES: &[&str] = &["AWAITING_FUNCTIONAL_REVIEW", "MILESTONE_COMPLETE"];
 
-/// `workflow_gate_policy.py` line 1377 (Regex).
+/// `workflow_gate_policy._COMMIT_RE` (Regex).
 pub const _COMMIT_RE: PyRegex = PyRegex { pattern: "^[0-9a-f]{40}$", flags: "" };
 
-/// `workflow_gate_policy.py` line 1378 (Regex).
+/// `workflow_gate_policy._SHA256_RE` (Regex).
 pub const _SHA256_RE: PyRegex = PyRegex { pattern: "^[0-9a-f]{64}$", flags: "" };
 
-/// `workflow_gate_policy.py` line 1379 (tuple).
+/// `workflow_gate_policy._FUNCTIONAL_STATUSES` (tuple).
 pub const _FUNCTIONAL_STATUSES: &[&str] = &["passed", "failed"];
 
-/// `workflow_gate_policy.py` line 1380 (tuple).
+/// `workflow_gate_policy._FUNCTIONAL_FIELDS` (tuple).
 pub const _FUNCTIONAL_FIELDS: &[&str] = &["flow_id", "status", "head", "ran_at", "summary", "log_digest", "run_ref", "reporter"];
 
-/// `workflow_gate_policy.py` line 1381 (tuple).
+/// `workflow_gate_policy._FORGE_BLOCK_FIELDS` (tuple).
 pub const _FORGE_BLOCK_FIELDS: &[&str] = &["source", "query", "repository", "queried_commit", "fetched_at", "fetched_by", "raw", "raw_sha256"];
 
-/// `workflow_gate_policy.py` line 1383 (tuple).
+/// `workflow_gate_policy._FACT_FIELDS` (tuple).
 pub const _FACT_FIELDS: &[&str] = &["pr", "state", "head", "review_decision", "reviewed_head", "checks", "review_id", "findings"];
 
-/// `workflow_gate_policy.py` line 1772 (tuple).
+/// `workflow_gate_policy.INVALIDATION_RULES` (tuple).
 pub const INVALIDATION_RULES: Lit = Lit::Seq(&[Lit::Map(&[(Lit::Str("id"), Lit::Str("merged")), (Lit::Str("stays"), Lit::Seq(&[Lit::Str("plan_approval"), Lit::Str("technical_approval"), Lit::Str("functional")])), (Lit::Str("stale"), Lit::Seq(&[])), (Lit::Str("effect"), Lit::Str("recorded; a reopen is refused (pr_merged)"))]), Lit::Map(&[(Lit::Str("id"), Lit::Str("closed")), (Lit::Str("stays"), Lit::Seq(&[Lit::Str("plan_approval"), Lit::Str("technical_approval"), Lit::Str("functional")])), (Lit::Str("stale"), Lit::Seq(&[])), (Lit::Str("effect"), Lit::Str("recorded; requires_pr_approved blocks (pr_closed)"))]), Lit::Map(&[(Lit::Str("id"), Lit::Str("ahead")), (Lit::Str("stays"), Lit::Seq(&[Lit::Str("plan_approval")])), (Lit::Str("stale"), Lit::Seq(&[Lit::Str("functional"), Lit::Str("pr_facts")])), (Lit::Str("effect"), Lit::Str("cause content_changed; technical review and full functional validation repeat"))]), Lit::Map(&[(Lit::Str("id"), Lit::Str("behind")), (Lit::Str("stays"), Lit::Seq(&[Lit::Str("plan_approval"), Lit::Str("technical_approval"), Lit::Str("functional")])), (Lit::Str("stale"), Lit::Seq(&[Lit::Str("pr_fact")])), (Lit::Str("effect"), Lit::Str("recorded only; not actionable; automatic acceptance blocked until a fact for the current head"))]), Lit::Map(&[(Lit::Str("id"), Lit::Str("changes_requested")), (Lit::Str("stays"), Lit::Seq(&[Lit::Str("plan_approval"), Lit::Str("technical_approval"), Lit::Str("functional")])), (Lit::Str("stale"), Lit::Seq(&[])), (Lit::Str("effect"), Lit::Str("cause changes_requested"))]), Lit::Map(&[(Lit::Str("id"), Lit::Str("checks_failed")), (Lit::Str("stays"), Lit::Seq(&[Lit::Str("plan_approval"), Lit::Str("technical_approval"), Lit::Str("functional")])), (Lit::Str("stale"), Lit::Seq(&[])), (Lit::Str("effect"), Lit::Str("cause checks_failed"))]), Lit::Map(&[(Lit::Str("id"), Lit::Str("approved")), (Lit::Str("stays"), Lit::Seq(&[Lit::Str("plan_approval"), Lit::Str("technical_approval"), Lit::Str("functional")])), (Lit::Str("stale"), Lit::Seq(&[])), (Lit::Str("effect"), Lit::Str("recorded; satisfies pr_approved when the head is current"))]), Lit::Map(&[(Lit::Str("id"), Lit::Str("head_changed_same_identity")), (Lit::Str("stays"), Lit::Seq(&[Lit::Str("plan_approval"), Lit::Str("technical_approval"), Lit::Str("functional")])), (Lit::Str("stale"), Lit::Seq(&[Lit::Str("pr_facts")])), (Lit::Str("effect"), Lit::Str("none; new facts are awaited"))])]);
 
-/// `workflow_gate_policy.py` line 1837 (tuple).
+/// `workflow_gate_policy.ACCEPTANCE_REQUIREMENT_IDS` (tuple).
 pub const ACCEPTANCE_REQUIREMENT_IDS: &[&str] = &["checkpoints_complete", "technical_approval_current", "functional_flows_passed", "pr_fact_current", "no_standing_pr_objection", "ci_green", "pr_approved"];
 
-/// `workflow_gate_policy.py` line 1842 (str).
+/// `workflow_gate_policy.OBTAINABLE_FUNCTIONAL` (str).
 pub const OBTAINABLE_FUNCTIONAL: &str = "functional_evidence";
 
-/// `workflow_gate_policy.py` line 1843 (str).
+/// `workflow_gate_policy.OBTAINABLE_PR` (str).
 pub const OBTAINABLE_PR: &str = "pr_review_result";
 
-/// `workflow_gate_policy.py` line 1844 (dict, insertion order).
+/// `workflow_gate_policy.ACCEPTANCE_TRUST` (dict, insertion order).
 pub const ACCEPTANCE_TRUST: Lit = Lit::Map(&[(Lit::Str("review_verdicts"), Lit::Str("orchestrator")), (Lit::Str("functional_evidence"), Lit::Str("orchestrator")), (Lit::Str("pr_fact"), Lit::Str("workflow_gh"))]);

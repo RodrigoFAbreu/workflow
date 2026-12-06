@@ -618,7 +618,7 @@ parsers, the resolved-form helpers and `adoption_lowering`; `_field_stricter` be
   `read_policy_file` (879), `working_file_differs_from_head` (898), `observed_file_versions` (931),
   `_committed_gp` (961), `_virtual_floor` (965), `effective_policy` (989),
   `record_gate_policy_floor` (1053), `verify_check` (1106). GP-3 (`is_ancestor`, `_require_head`,
-  `evaluate_gate`) will call `git`, `head_commit` and `effective_policy` from here.
+  `evaluate_gate`) calls `git`, `head_commit` and `effective_policy` from here (below).
 - **Callers.** `workflow_protocol.op_verify` calls `verify_check`. In `workflow_state`:
   `assert_gate_policy_fields_unchanged_or_tightened` (its own wrapper, reached from
   `verify_plan_approval_commit`, and the two commit validators `validate_gate_policy_adoption_commit`
@@ -847,6 +847,231 @@ right after `head_commit` resolved `sha` (Rust: `AttributeError: 'NoneType' obje
 - **Gate.** See the pull request: `cargo fmt --check`, `clippy -D warnings`, `cargo test --workspace`,
   parity `both` and `check` on `rust/parity/cases` (also with `TMPDIR` set to a long path), and the
   harness self-tests.
+
+## Gate policy (GP-3): the evidence half of `workflow_gate_policy`
+
+Reference: `scripts/workflow_gate_policy.py` (Workflow 2.29.18, line numbers below), the installed
+copy the parity harness runs. Rust: `src/gate_policy_evidence_git.rs` (the functions),
+`src/gate_policy_evidence_git_ops.rs` (shim ops `gate_policy.<function>`, reached after GP-1's and
+GP-2's); Python wrappers `gp3_*` in `rust/parity/adapters/parity_wrappers.py`; cases
+`rust/parity/cases/gp3-*` and `ps-*-native*`. GP-1 (`docs/PURE_STATE.md`, "Gate policy (GP-1)") and
+GP-2 (above) are reused, not copied: `_work_item`, `_with_evidence`, `_next_seq`, `gate_evidence_of`,
+`cause_key`, `evidential_causes`, `pr_key_actionable`, `gate_mode`, `_review_gate_requirements`,
+`canonical_bytes`, the two regexes, and GP-2's `git`, `head_commit` and `effective_policy`.
+
+- **Ported (23):** `_review_gate_inputs` (1234), `evaluate_gate` (1301), `identity_at` (1475),
+  `anchor_of` (1487), `is_ancestor` (1502), `position_of` (1506), `current_at_anchor` (1520),
+  `_require_head` (1526), `ingest_functional_evidence` (1556), `functional_record_current` (1582),
+  `_build_fact` (1591), `_check_fact_head` (1603), `ingest_pr_facts` (1608),
+  `store_workflow_pr_fact` (1641), `actionable_pr_keys` (1711), `reopen_candidate` (1729),
+  `apply_invalidation` (1789), `_acceptance_registry_requirement` (1853), `_acceptance_functional`
+  (1865), `_acceptance_pr` (1901), `_evaluate_acceptance` (1968),
+  `assert_acceptance_evidence_current` (2016), `pr_approved_requirements` (2037). The two exception
+  classes, `EvidenceRefusedError` (`WorkflowError::evidence_refused`, attribute `code`) and
+  `AcceptanceEvidenceNotCurrentError`, were already in the exception table; `INVALIDATION_RULES`,
+  `ACCEPTANCE_REQUIREMENT_IDS` and the `OBTAINABLE_*` names come from the generated
+  `gate_policy_constants.rs`.
+- **Also ported, from `workflow_state.py`:** `approval_is_current` (2472), in
+  `pure_state/approval.rs`, which `_evaluate_acceptance` calls; its dependencies were all native.
+- **Not ported, behind a seam:** `workflow_state.plan_approval_gate_status` (14185) and
+  `technical_approval_gate_status` (14257), which `_review_gate_inputs` calls for a plan or
+  technical gate in `automatic` mode. They need `plan_approval_gate_reachable` and
+  `implementation_provenance_interval_reachable` (`verify_implementation_provenance_interval`),
+  which slices 5f/5g of the Controller lane port. `ReviewGateStatusSeam` has one method for each;
+  `GateStatusNotPorted` (marker `TODO(5f/5g)`) answers `NotImplementedError:
+  workflow_state.<function> is not ported (slices 5f/5g)`, and 5f/5g replace it with the native
+  functions. The shim answers both from a case's `gate_status` argument, and the Python wrapper
+  patches the two `workflow_state` functions with the same answers (a function the case does not can
+  is `NotImplementedError: <function> is not canned by this case` on both sides), so everything
+  else in `evaluate_gate` runs for real.
+- **No clock, no ids.** Every function takes `now` as an argument; none reads a clock or makes an
+  id, so no `Clock` or `IdSource` seam is involved.
+- **Callers.** `workflow_protocol` calls none of these functions. In `workflow_state` (all
+  step-5 functions not ported yet, except the two 3c-4b reopen helpers): `evaluate_gate` from the
+  acceptance blocker's evaluation, `build_policy_approval_record` and
+  `assert_policy_still_satisfied`; `ingest_functional_evidence` from `record_functional_evidence`;
+  `ingest_pr_facts` from `record_pr_fact`; `anchor_of` and `store_workflow_pr_fact` from
+  `query_and_store_pr_fact`, `satisfy_acceptance_gate` and `begin_pr_review`;
+  `assert_acceptance_evidence_current` from `satisfy_acceptance_gate`'s preflight;
+  `pr_approved_requirements` from `assert_human_acceptance_pr_approved`; `actionable_pr_keys` from
+  `begin_pr_review`; `position_of` from `reopen_work_item` and `reopen_candidate` from
+  `reopen_for_stored_fact` (slice 3c-4b, now native, below). `apply_invalidation`,
+  `current_at_anchor` and `functional_record_current` have no caller outside the tests.
+
+### The git calls
+
+| Python | how | argv after `git` | check |
+|---|---|---|---|
+| `is_ancestor` | `_git` (GP-2's `git`) | `merge-base --is-ancestor <ancestor> <descendant>` | no; status 0 |
+| `_require_head` | GP-2's `head_commit`, then `is_ancestor` | `rev-parse --verify --quiet <head>^{commit}`, then `merge-base --is-ancestor <head> HEAD` | no |
+| `identity_at` | `approval_review_content_id`'s implementation branch | the fingerprint functions' calls (`ls-tree`, `rev-parse`, `diff`, ...), unchanged | as there |
+| `ingest_pr_facts` | `forge.origin_repository` (only with a falsy `repository`) | `remote get-url origin`, text mode | no |
+| `evaluate_gate` | GP-2's `effective_policy` | GP-2's calls | as there |
+
+`is_ancestor` passes both values into the argv exactly as the Python does, unvalidated. A value that is not a `str` is `subprocess`'s `TypeError: expected str,
+bytes or os.PathLike object, not <type>` and a NUL its `ValueError: embedded null byte`, checked item
+by item in argv order (the ancestor first), as `_posixsubprocess` converts them; both come before
+any `cwd` failure. A stored fact's `head`, a recorded `reviewed_content_commit` or a
+`reviewed_implementation_head` reaches it when `identity_at_head` is truthy (no identity is
+recomputed first), so every type is in the domain (cases `gp3-is-ancestor-*`,
+`gp3-position-of-anchor-commit-*`, `gp3-position-of-identity-given-head-*`).
+`tests/gate_policy_evidence_git_calls.rs` runs one sequence of 25 calls (18 public calls of this slice, a human gate, a fact-less invalidation and five `approval_is_current` calls) on one repository
+against the live Python (`subprocess.run` recorded) and against a recording `GitRunner`, and compares
+the answers and the argv and stdin of every git call, fingerprint calls included, byte for byte.
+
+No `gh` runs in this slice: `store_workflow_pr_fact` takes the dict `query_forge_pr_facts` already
+returned, and `ingest_pr_facts` parses the orchestrator's copy of the output with the forge slice's
+`parse_forge_raw`. The `ingest_pr_facts` cases that read `origin` add it with a `setup` step; none
+reaches the network.
+
+### The identity and the approval (shared code of slice 3c-4a)
+
+`identity_at` is `workflow_state.approval_review_content_id(stage="implementation", ...)`. The Rust
+`approval_review_content_id` takes `head: &str`, but `identity_at`'s `head` is any value (a stored
+functional record's `head`, read under `_acceptance_functional`'s catch-all, or a
+`reviewed_implementation_head`). `pure_state/approval.rs` therefore splits its implementation branch
+into `implementation_review_content_id(..., head: &Value, ...)`; `approval_review_content_id` keeps
+its signature and calls it with the `str` head, so its outputs do not change (the 78 cases of
+`ps-approval-review-content-id-*` and `ps-verify-post-approval-manifest-match-*` pass with `both`
+and `check` before and after, and the unit tests of `WorktreeContent::implementation_stage_id`
+pass). A non-`str` head is formatted with `str()` into `rev-parse` and quoted with `repr()` in
+`AmbiguousBaseError: base <repr> does not resolve to exactly one commit`, as in the Python
+(`gp3-identity-at-head-int`, `-null`, `-list`; a NUL is `ValueError`, `-nul`). The keyword arguments
+are evaluated in Python's order: `base_commit`, `work_item_type`, then the artifacts path.
+`approval_is_current` is new in the same file; `artifacts_path_text` became `pub(crate)`.
+
+### The reopen seam (slice 3c-4b)
+
+`GatePolicySeam` (`pure_state/gate_policy_seam.rs`) keeps its two methods, now returning
+`wferr::Error` because the native `position_of` reaches git; `NativeGatePolicy { cx }` implements
+them with `reopen_candidate` and `position_of`, and `NotPorted` is gone. The change is mechanical:
+`reopen_work_item` and `reopen_for_stored_fact` already returned `wferr::Error`, the canned seam's
+`WorkflowError` converts into `Error::Workflow` unchanged, so an `EvidenceRefusedError` keeps its
+class and its `code` attribute and `reopen_for_stored_fact` still turns it into the `refused` code
+of its outcome. The shim's `CannedSeam` stays for the 163 canned 3c-4b cases, which test the reopen
+logic in isolation; a case without a `seam` argument now runs the native functions on both sides
+(the Python wrapper's default is a sentinel, not `None`), and an explicit `"seam": null` still means
+"not canned" (`NotImplementedError: reopen_candidate is not canned by this case`, case
+`ps-reopen-for-stored-fact-seam-null-not-canned`). The 163 canned cases pass with `both` and `check`
+before and after the change, the `*refused*` ones included; 15 new `ps-*-native*` cases run the
+reopen helpers end to end on a real repository.
+
+### Typed parameters and the D-011 domain
+
+- `state`, `work_item`, `record`, `payload`, `query`, `fact`, `previous`, `policy`, `anchor`,
+  `identity_at_head`, `head`, `now`, `run_ref` and `repository` are `&Value`: every value an agent or
+  a stored state can hold reaches Python's own failure at Python's point, in Python's order
+  (`KeyError` of a missing key, `TypeError` of a list or `str` subscripted with a `str`,
+  `AttributeError` of `.get` on a non-dict, `x[k] = v` on a list, `str`, `None` or `int`, `a > b`
+  between an `int` and a `str`, `in` on an `int`, the `subprocess` argv errors above). Python's
+  truthiness is kept where the Python tests it (`anchor or anchor_of(...)`,
+  `identity_at_head or identity_at(...)`, `repository or origin_repository(...)`, `if head`,
+  `bool(previous and ...)`), and `is None` where it tests that (`fact is None`,
+  `derived["head"] is not None`, `bundle_id is None`).
+- `work_item_id` is `&Value` everywhere a public function takes it. `_review_gate_inputs` is private
+  and reached only from `evaluate_gate`, which has already found the id as a key of a dict, so it
+  takes the `str`.
+- `_require_head`'s `prefix` is `&str` (the Python only formats it; its callers pass literals).
+- `_COMMIT_RE.match` accepts one trailing `\n` (`$`), so a head `<40 hex>\n` passes the regex and is
+  refused by `head_commit(...) != head` (`gp3-require-head-trailing-newline`).
+- The three catch-alls (`_acceptance_registry_requirement`'s `except Exception as exc` with
+  `str(exc)` in the detail, `_acceptance_functional`'s identity, `_evaluate_acceptance`'s
+  `approval_is_current`, `_review_gate_inputs`' plan bundle id) catch every Rust error the same way.
+
+### Key order
+
+Every dict the slice builds keeps the Python's insertion order: the stored functional record
+(`_FUNCTIONAL_FIELDS`, then `identity`, `recorded_at`), a fact (the derived keys, then
+`identity_at_head`, `observed_at`, `ingest_seq`, `repository`, `queried_commit`, `provenance`,
+`fact_id`; a key `derived` already had keeps its place), both provenance blocks, the ingest results,
+`apply_invalidation`'s report, a requirement (`id, met, detail`), the acceptance evidence, and
+`evaluate_gate`'s result (`gate, mode, source, policy_digest, satisfiable, obtainable, digests`, then
+`requirements`, `bundle_id`, `evidence`, or the acceptance keys, `satisfiable` and `obtainable`
+keeping their places). An existing flow id keeps its position in `gate_evidence.functional`.
+`tests/gate_policy_evidence_git_calls.rs` compares them byte for byte with the live Python's
+`json.dumps(indent=2, ensure_ascii=False)`; the parity frames sort keys, so the cases cannot.
+
+### Out of the domain
+
+- `_acceptance_functional` sorts `set(required_flows) - set(current)`. The policy is a validated
+  resolved form, so `required_flows` holds flow-id `str`s only; a mix of types, whose `TypeError`
+  text would follow the set's hash order, cannot reach it.
+- Floats and lone surrogates in a state or payload are refused by the Rust reader (`DIV-FLOAT`,
+  `DIV-LONE-SURROGATE`); no case holds one.
+
+### Statements no public entry point reaches, and races
+
+None. Every statement line of the 23 functions and of `approval_is_current` runs through a public
+entry point, and no statement depends on a race.
+
+### Cases, coverage and mutants
+
+- **Cases.** 434 in the full set, committed before the trim in two commits of this branch (404,
+  then 30 more that the first mutation run asked for, with the plan and technical gate cases
+  re-recorded once their feedback file moved to the scoped `.ai-review/<id>/feedback/` path): 418
+  `gp3-*` and 16 `ps-*-native*` / `ps-*-seam-null-*`. The trim kept 379 (363 `gp3-*`, all 16
+  `ps-*`), and one `is_ancestor` case was dropped afterwards because its result depended on the git
+  installation, so 378 remain (362 `gp3-*`). The trim kept: the first case (by id) of each group (rust op, exact recorded stdout, set of Python
+  arcs), cases whose name marks a boundary value (`-null`, `-int`, `-true`, `-list`, `-empty`,
+  `-unicode`, `-nul`, `-trailing-newline`, `-two-newlines`, `-64`, `-65`, `-upper`, `-short`,
+  `-long`, `-str`, `-dict`, `-big`, `-unhashable`, `-equals-one`) at most three per
+  op and output, and 13 cases kept only because they alone kill a mutant. Every case builds the
+  same seven-commit repository (`main`: c0, c1 with the artifact declarations, c2 with a protected
+  change, c3 with an excluded one; `twin` off c1 with c2's tree; `ahead` off c3 with another
+  protected change; three cases add an adopting commit on `main`), so `equal`, `ahead`, `behind`
+  and "equal but not descending" are all real.
+- **Coverage.** A line and arc tracer (`sys.settrace`) over the Python side of every case: all 341
+  statement lines of the 23 functions and `approval_is_current` run, and 560 line-to-line arcs are
+  reached; the same 341 and 560 with the full set and with the kept set.
+- **Mutants.** 189 hand-written mutants of `gate_policy_evidence_git.rs`, `approval_is_current` and
+  the shim's seam choice: argument and check order, `py_truthy` against `is None`, Python's `==`
+  against `serde_json`'s, the regex and its `$`, the argv of `merge-base` (swapped, extended,
+  checked), the refusal codes and texts, `repr` against `str`, the key orders,
+  the fact digest's excluded keys, slots and provenance, the cause and invalidation tables' order,
+  the acceptance requirements, `obtainable` and `satisfiable_after_query`, the plan-bundle fallback,
+  the ledger, the human gate.
+  - 164 are killed by the full set, and the kept set kills the same 164.
+  - 18 are killed only by `tests/gate_policy_evidence_git_calls.rs`: 15 key orders the frames cannot
+    show, one that changes only the argv of `merge-base` (the test pins every argv), and
+    `approval_is_current`'s two (its key order of evaluation, and `KeyError` against
+    `False` for a record without `approved_review_content_id`), which `_evaluate_acceptance`'s
+    catch-all hides from every case.
+  - 7 are equivalent over the whole input domain:
+    - `anchor_of` reading `technical_approval` with `serde_json`'s `get` (which answers `None` on a
+      non-dict) instead of `py_get`: for a dict both read the same; for any other `work_item` the
+      next line's `work_item.get("reviewed_implementation_head")` raises the same `AttributeError`
+      on the same object that the Python's first `.get` raises.
+    - `_build_fact` testing `head is not None` for `if head`: `_build_fact` is private and runs only
+      after `_check_fact_head`, which lets through `None` or a head `_require_head` accepted, a
+      40-hex `str`, which is truthy.
+    - `ingest_pr_facts` storing `block["repository"]` for `repository`: the two are `==`-equal (checked
+      just before). For two `str`s that means the same text; any other type reaches
+      `parse_forge_raw`'s `_REPOSITORY_RE.match`, which raises before `_build_fact`.
+    - `_acceptance_functional` comparing the identity with `serde_json`'s `==`: the identity is a `str`
+      or `None`, and for those Python's `==` against any value is structural equality.
+    - `_evaluate_acceptance` returning `obtainable` before `pending_query`: it is private, and
+      `evaluate_gate` merges its keys into a result that already holds `obtainable`, whose position
+      therefore does not move.
+    - `assert_acceptance_evidence_current` raising only when the gate is not `satisfiable`: a `human`
+      gate is never `satisfiable` (`evaluate_gate` returns before any requirement can be met).
+    - `pr_approved_requirements` passing `require_ci=True`: `ci_green` is filtered out, and the only
+      value it reads, `fact["checks"]["state"]`, has already been read by the objection test or its
+      detail, so no new failure can appear.
+  - The first run had 50 survivors, besides 2 mutants that did not compile and 5 whose pattern did
+    not match after `rustfmt` (all rewritten). 17 were the key orders above. The others led to the 30
+    cases of the second full-set commit: an absent repository (`_require_head` with a regex the
+    head fails or passes, so the call to git shows), check-order pairs (an unknown item and a
+    missing forge block, a missing base and a broken `gate_evidence`, a missing `repository` and a
+    broken `pr_keys`), a falsy `identity_at_head` and an anchor without `commit`, a closed fact
+    ahead or behind, changes requested with failed checks, a stored identity that disagrees with
+    the recomputed one, a status other than `passed`/`failed`, a string PR number, pending checks
+    ahead and off the anchor's line, an undecided review the policy does not require, a plan bundle
+    under a technical gate, and an adopted policy without `require_ci`. They also showed that the
+    first plan and technical gate cases wrote `REVIEW_FEEDBACK.md` where the scoped layout does not
+    look; those cases were re-recorded with the file at `.ai-review/wi/feedback/`.
+- **Gate.** See the pull request: `cargo fmt --check`, `clippy --workspace --all-targets -D
+  warnings`, `cargo test --workspace`, parity `both` and `check` on `rust/parity/cases` (also with
+  `TMPDIR` set to a long path under the worktree), and the harness self-tests.
 
 ## Forge (gh)
 

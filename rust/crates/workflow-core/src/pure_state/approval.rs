@@ -75,27 +75,92 @@ pub fn approval_review_content_id(
             )?;
             Ok(digest)
         }
-        Some("implementation") => {
-            let class =
-                load_implementation_stage_classification(git, repo_root, artifacts_path, None)?;
-            validate_work_item_id(work_item_id)?;
-            validate_work_item_type(work_item_type)?;
-            let (digest, _) = compute_review_content_id_implementation_stage_at_commit(
-                git,
-                repo_root,
-                base_commit,
-                &Value::String(head.to_owned()),
-                work_item_type.as_str().expect("validated"),
-                work_item_id.as_str().expect("validated"),
-                &class,
-            )?;
-            Ok(digest)
-        }
+        Some("implementation") => implementation_review_content_id(
+            git,
+            repo_root,
+            base_commit,
+            work_item_type,
+            work_item_id,
+            &Value::String(head.to_owned()),
+            artifacts_path,
+        ),
         _ => Err(wf(
             "InvalidApprovalRecordError",
             format!("unknown approval stage: {}", py_repr_value(stage)),
         )),
     }
+}
+
+/// The `stage="implementation"` branch of [`approval_review_content_id`] with `head` as decoded
+/// (slice GP-3's `identity_at` passes a stored fact's or record's `head`, any JSON value): the
+/// declarations at `artifacts_path` are read first, then the id and the type are validated, then
+/// `head` is formatted with `str()` into `rev-parse` (its `repr()` in the refusal).
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn implementation_review_content_id(
+    git: &dyn GitRunner,
+    repo_root: &Path,
+    base_commit: &Value,
+    work_item_type: &Value,
+    work_item_id: &Value,
+    head: &Value,
+    artifacts_path: &str,
+) -> R<String> {
+    let class = load_implementation_stage_classification(git, repo_root, artifacts_path, None)?;
+    validate_work_item_id(work_item_id)?;
+    validate_work_item_type(work_item_type)?;
+    let (digest, _) = compute_review_content_id_implementation_stage_at_commit(
+        git,
+        repo_root,
+        base_commit,
+        head,
+        work_item_type.as_str().expect("validated"),
+        work_item_id.as_str().expect("validated"),
+        &class,
+    )?;
+    Ok(digest)
+}
+
+/// `approval_is_current(repo_root, work_item, *, stage, base_commit, head="HEAD")` (line 2472):
+/// the record of `stage` (`plan_approval` for `plan`, `technical_approval` otherwise) is
+/// `CURRENT` and the `review_content_id` recomputed at `head` is its
+/// `approved_review_content_id`. `False` without a record or with another status. The keyword
+/// arguments of the recomputation are evaluated in Python's order (`work_item_type`,
+/// `work_item_id`, then the artifacts path). Ported with slice GP-3, whose acceptance evaluation
+/// calls it.
+pub fn approval_is_current(
+    git: &dyn GitRunner,
+    repo_root: &Path,
+    work_item: &Value,
+    stage: &Value,
+    base_commit: &Value,
+    head: &str,
+) -> R<bool> {
+    let record_field = if stage.as_str() == Some("plan") {
+        "plan_approval"
+    } else {
+        "technical_approval"
+    };
+    let record = get(work_item, record_field)?;
+    if record.is_null() || get(record, "status")?.as_str() != Some("CURRENT") {
+        return Ok(false);
+    }
+    let work_item_type = py_subscript(work_item, "work_item_type")?;
+    let work_item_id = py_subscript(work_item, "work_item_id")?;
+    let artifacts_path = artifacts_path_text(work_item_id)?;
+    let current = approval_review_content_id(
+        git,
+        repo_root,
+        stage,
+        base_commit,
+        work_item_type,
+        work_item_id,
+        head,
+        &artifacts_path,
+    )?;
+    Ok(py_eq(
+        &Value::String(current),
+        py_subscript(record, "approved_review_content_id")?,
+    ))
 }
 
 /// `verify_post_approval_manifest_match(repo_root, work_item, *, stage, base_commit, commit,
@@ -193,7 +258,7 @@ pub fn verify_post_approval_manifest_match(
 }
 
 /// `fingerprint.artifacts_path_for_work_item(work_item_id)` of any decoded id.
-fn artifacts_path_text(work_item_id: &Value) -> R<String> {
+pub(crate) fn artifacts_path_text(work_item_id: &Value) -> R<String> {
     Ok(artifacts_path_for_work_item(id_text(work_item_id)?)?)
 }
 
