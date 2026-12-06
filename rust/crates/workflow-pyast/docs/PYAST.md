@@ -156,8 +156,10 @@ pinning unit tests in `tests/depth.rs`:
 - `DIV-PYAST-CSTACK`: CPython's C-stack check in every rule function
   (`_Py_ReachedRecursionLimitWithMargin`). The port models it as never reached.
 - `DIV-PYAST-AST-DEPTH`: CPython's `RecursionError` for a deep AST after
-  parsing (`Stack overflow (used N kB) during compilation` or `... during  ast
-  construction`). The port accepts any AST depth.
+  parsing (`Stack overflow (used N kB) during compilation`, or
+  `Stack overflow (used N kB)during  ast construction` with no space before
+  `during` and two after it, as CPython 3.14.10 spells it). The port accepts
+  any AST depth.
 
 Measured with the reference interpreter under D-013 with
 `tools/depth_probe.py`: each probe a child process with `prlimit --stack` (the default 8 MB, and one smaller value, 1 MB),
@@ -171,9 +173,9 @@ inside a `MemoryMax=5G` scope, never an unlimited stack.
 | `x if y else` repeated | MemoryError at 5970 | MemoryError at 5970 |
 | `lambda:` / `2**` repeated | MemoryError at 2985 | MemoryError at 2985 |
 | `elif` clauses | MemoryError at 5966 | MemoryError at 5966 |
-| `a+b+...` operands | OK to 20000 | RecursionError at 5694 (5683 in another run) |
-| `a()()...` calls | OK to 20000 | RecursionError at 5707 |
-| `a.b.b...` attributes | OK to 20000 | RecursionError at 15667 |
+| `a+b+...` operands | OK to 20000 | RecursionError at 5683 to 5694 (by run) |
+| `a()()...` calls | OK to 20000 | RecursionError at 5690 to 5710 (by run) |
+| `a.b.b...` attributes | OK to 20000 | RecursionError at 15625 to 15667 (by run) |
 
 So the C-stack check is not reached before `MAXSTACK` at 1 MB or more, and the
 AST-depth limit lies above 20,000 levels at 8 MB. The `RecursionError` edge is
