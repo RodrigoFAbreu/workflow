@@ -201,9 +201,13 @@ fn path_list(paths: Vec<PathBuf>) -> Value {
     )
 }
 
-/// The canned `run` of `forge_query_forge_pr_facts`: answers `stdout`, records each call.
+/// The canned `run` of `forge_query_forge_pr_facts`: answers `stdout` to the first call and,
+/// to every later one, `ForgeUnavailableError(owner_fails)` when that is given, else
+/// `owner_stdout` when given, else `stdout`; records each call.
 struct Canned {
     stdout: String,
+    owner_stdout: Option<String>,
+    owner_fails: Option<String>,
     seen: RefCell<Vec<Value>>,
 }
 
@@ -213,10 +217,20 @@ impl GhRunner for Canned {
             Timeout::Int(n) => json!(n),
             Timeout::Float(f) => json!(f),
         };
+        let first = self.seen.borrow().is_empty();
         self.seen
             .borrow_mut()
             .push(json!({"argv": argv, "timeout": timeout}));
-        Ok(self.stdout.clone())
+        if first {
+            return Ok(self.stdout.clone());
+        }
+        if let Some(message) = &self.owner_fails {
+            return Err(Error::workflow("ForgeUnavailableError", message.clone()));
+        }
+        Ok(self
+            .owner_stdout
+            .clone()
+            .unwrap_or_else(|| self.stdout.clone()))
     }
 }
 
@@ -396,14 +410,39 @@ pub fn call(
         }
         "derive" => {
             let r = object_of(a(0, "record")?, "record")?;
-            fg_call(&c, name, |_| Ok(fg::derive(r)), None)
+            let owner = c.get(Some(1), "owner_type").unwrap_or(&Value::Null);
+            fg_call(&c, name, |_| Ok(fg::derive(r, owner)), None)
         }
         "parse_forge_raw" => {
             let (raw, repo, commit) = (a(0, "raw")?, a(1, "repository")?, a(2, "queried_commit")?);
+            let owner = c.get(Some(3), "owner_type").unwrap_or(&Value::Null);
             fg_call(
                 &c,
                 name,
-                |_| Ok(fg::parse_forge_raw(raw, repo, commit)),
+                |_| Ok(fg::parse_forge_raw(raw, repo, commit, owner)),
+                None,
+            )
+        }
+        "owner_argv" => {
+            let repo = a(0, "repository")?;
+            let gh = args.get(1).cloned().unwrap_or_else(|| json!("gh"));
+            fg_call(
+                &c,
+                name,
+                |_| Ok(Ok(Value::Array(fg::owner_argv(repo, &gh)))),
+                None,
+            )
+        }
+        "parse_owner_raw" => {
+            let raw = a(0, "raw")?;
+            fg_call(
+                &c,
+                name,
+                |_| {
+                    Ok(Ok(
+                        fg::parse_owner_raw(raw).map_or(Value::Null, |t| json!(t))
+                    ))
+                },
                 None,
             )
         }
@@ -411,14 +450,21 @@ pub fn call(
             let (root, commit) = (a(0, "repo_root")?, a(1, "queried_commit")?);
             let canned = match c.kwargs.get("run") {
                 None | Some(Value::Null) => None,
-                Some(Value::Object(m)) => Some(Canned {
-                    stdout: m
-                        .get("stdout")
-                        .and_then(Value::as_str)
-                        .ok_or("run.stdout must be a string")?
-                        .to_owned(),
-                    seen: RefCell::new(Vec::new()),
-                }),
+                Some(Value::Object(m)) => {
+                    let text = |key: &str| -> Result<Option<String>, BadArgs> {
+                        match m.get(key) {
+                            None => Ok(None),
+                            Some(Value::String(s)) => Ok(Some(s.clone())),
+                            Some(_) => Err(format!("run.{key} must be a string")),
+                        }
+                    };
+                    Some(Canned {
+                        stdout: text("stdout")?.ok_or("run.stdout must be a string")?,
+                        owner_stdout: text("owner_stdout")?,
+                        owner_fails: text("owner_fails")?,
+                        seen: RefCell::new(Vec::new()),
+                    })
+                }
                 Some(_) => return Err("run must be an object or null".into()),
             };
             let resolve = c.kwargs.get("resolve").filter(|v| !v.is_null()).cloned();

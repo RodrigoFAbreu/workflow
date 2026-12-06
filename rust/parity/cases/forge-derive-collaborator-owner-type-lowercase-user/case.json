@@ -1,0 +1,57 @@
+{
+  "id": "forge-derive-collaborator-owner-type-lowercase-user",
+  "kind": "function",
+  "description": "derive-collaborator-owner-type-lowercase-user",
+  "function": {
+    "python": "parity_wrappers.forge_derive",
+    "rust_op": "forge.derive",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "number": 7,
+      "url": "https://github.com/o/n/pull/7",
+      "state": "OPEN",
+      "headRefOid": "0123456789abcdef0123456789abcdef01234567",
+      "reviewDecision": "APPROVED",
+      "reviews": [
+        {
+          "id": "R1",
+          "author": {
+            "login": "o"
+          },
+          "authorAssociation": "OWNER",
+          "state": "APPROVED",
+          "commit": {
+            "oid": "fedcba9876543210fedcba9876543210fedcba98"
+          }
+        },
+        {
+          "id": "R2",
+          "author": {
+            "login": "c"
+          },
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "commit": {
+            "oid": "0123456789abcdef0123456789abcdef01234567"
+          }
+        }
+      ],
+      "statusCheckRollup": [
+        {
+          "name": "t",
+          "conclusion": "SUCCESS"
+        }
+      ]
+    }
+  ],
+  "kwargs": {
+    "owner_type": "user"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

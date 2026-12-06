@@ -168,7 +168,9 @@ record = {"flow_id": "f1", "status": "passed", "head": sha["c3"], "ran_at": "t1"
 facts = {"pr": {"number": 7, "url": "u"}, "state": "open", "head": sha["c3"], "review_decision": "CHANGES_REQUESTED",
          "reviewed_head": sha["c3"], "checks": {"state": "success", "failing": []}, "review_id": "R1", "findings": None}
 query = {"facts": facts, "raw": "[]", "raw_sha256": "0" * 64, "repository": "o/r", "queried_commit": sha["c2"],
-         "gh_path": "/usr/bin/gh", "gh_sha256": "a" * 64}
+         "gh_path": "/usr/bin/gh", "gh_sha256": "a" * 64,
+         "owner_argv": ["/usr/bin/gh", "repo", "view", "o/r", "--json", "isInOrganization"],
+         "owner_type": "User", "owner_raw_sha256": "b" * 64}
 raw = json.dumps([{"number": 8, "url": "u8", "state": "OPEN", "headRefOid": sha["c3"], "reviewDecision": "CHANGES_REQUESTED",
                    "reviews": [{"id": "R2", "state": "CHANGES_REQUESTED", "commit": {"oid": sha["c3"]}, "body": "fix"}],
                    "statusCheckRollup": []}])

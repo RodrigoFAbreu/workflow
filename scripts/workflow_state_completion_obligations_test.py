@@ -8722,9 +8722,12 @@ class RetentionTestPins(unittest.TestCase):
     # -- #113 point 5b: `build_report` without a `run` ------------------------
 
     def test_p2_build_report_without_run_uses_the_forge_default_runner(self):
-        queries = []
+        queries, owner_queries = [], []
 
         def default_runner(argv, timeout):
+            if list(argv[1:3]) == ["repo", "view"]:  # the owner-type query that follows each one
+                owner_queries.append(argv)
+                return '{"isInOrganization":false}\n'
             queries.append(argv)
             return _rr_raw("merged")
         with _RR(_rr_many(6)) as rr:
@@ -8733,7 +8736,7 @@ class RetentionTestPins(unittest.TestCase):
             with unittest.mock.patch.dict(kwdefaults, {"run": default_runner}):
                 report = wr.build_report(rr.root, archive_root=rr.archive_root, ttl_days=30, now=_RR_NOW,
                                          resolve=rr.resolve)
-            self.assertEqual(len(queries), 6)
+            self.assertEqual((len(queries), len(owner_queries)), (6, 6))
             self.assertEqual(rr.queried, [])
             self.assertEqual(report["not_finished"], [])
             self.assertEqual(len(report["finished"]) + len(report["kept_recent"]), 6)

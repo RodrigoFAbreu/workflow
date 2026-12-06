@@ -41,11 +41,14 @@ type R<T> = Result<T, Error>;
 
 /// `FORGE_PR_LIST_LIMIT` (line 29).
 pub const FORGE_PR_LIST_LIMIT: usize = 200;
-/// `FORGE_QUERY_NAME` (line 30).
+/// `FORGE_REVIEW_PAGE_LIMIT` (line 32): `gh pr list` returns at most the first 100 reviews of
+/// a pull request, so a record holding 100 or more may omit the newest.
+pub const FORGE_REVIEW_PAGE_LIMIT: usize = 100;
+/// `FORGE_QUERY_NAME` (line 33).
 pub const FORGE_QUERY_NAME: &str = "pr-list-v1";
-/// `FORGE_TIMEOUT_SECONDS` (line 31).
+/// `FORGE_TIMEOUT_SECONDS` (line 34).
 pub const FORGE_TIMEOUT_SECONDS: u64 = 30;
-/// `_JSON_FIELDS` (line 32).
+/// `_JSON_FIELDS` (line 35).
 pub const JSON_FIELDS: &str =
     "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup";
 const FAILED_CONCLUSIONS: &[&str] = &[
@@ -58,6 +61,10 @@ const FAILED_CONCLUSIONS: &[&str] = &[
 ];
 const PENDING_STATUSES: &[&str] = &["QUEUED", "IN_PROGRESS", "WAITING", "PENDING", "REQUESTED"];
 const DECISIONS: &[&str] = &["APPROVED", "CHANGES_REQUESTED", "REVIEW_REQUIRED"];
+/// `_COUNTED_ASSOCIATIONS["User"]`: the review authors that count on a user-owned repository.
+const USER_REPO_ASSOCIATIONS: &[&str] = &["OWNER", "COLLABORATOR", "MEMBER"];
+/// `_OWNER_ONLY`: the review authors that count on any other or an unknown owner type.
+const OWNER_ONLY: &[&str] = &["OWNER"];
 /// `os.confstr("CS_PATH")` of glibc on Linux: what `shutil.which` searches when `PATH` is unset.
 pub use crate::pyfmt::shutil::CS_PATH;
 
@@ -146,7 +153,7 @@ fn repo_char(c: char) -> bool {
     c.is_ascii_alphanumeric() || matches!(c, '_' | '.' | '-')
 }
 
-/// `_REPOSITORY_RE.match(text)` (line 33): `^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$`.
+/// `_REPOSITORY_RE.match(text)` (line 36): `^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$`.
 pub fn repository_matches(text: &str) -> bool {
     let body = without_final_newline(text);
     match body.split_once('/') {
@@ -160,13 +167,13 @@ pub fn repository_matches(text: &str) -> bool {
     }
 }
 
-/// `_COMMIT_RE.match(text)` (line 34): `^[0-9a-f]{40}$`.
+/// `_COMMIT_RE.match(text)` (line 37): `^[0-9a-f]{40}$`.
 pub fn commit_matches(text: &str) -> bool {
     let body = without_final_newline(text);
     body.len() == 40 && body.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
 }
 
-/// `_REMOTE_RE.match(url).group("repo")` (line 35):
+/// `_REMOTE_RE.match(url).group("repo")` (line 38):
 /// `^(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)(?P<repo>[^/]+/[^/]+?)(?:\.git)?/?$`.
 /// The three prefixes differ in their first character, so at most one applies; the owner is
 /// everything up to the first `/`, and the lazy name is the shortest one after which only
@@ -210,7 +217,7 @@ pub fn remote_repo(url: &str) -> Option<String> {
 
 // ------------------------------------------------------------------ git
 
-/// `gh_argv(repository, queried_commit, gh_path="gh")` (line 74): the one fixed query.
+/// `gh_argv(repository, queried_commit, gh_path="gh")` (line 84): the one fixed query.
 pub fn gh_argv(repository: &Value, queried_commit: &Value, gh_path: &Value) -> Vec<Value> {
     let s = |t: &str| Value::String(t.to_owned());
     vec![
@@ -230,7 +237,41 @@ pub fn gh_argv(repository: &Value, queried_commit: &Value, gh_path: &Value) -> V
     ]
 }
 
-/// `_git(repo_root, *args)` (line 80): `subprocess.run(["git", *args], cwd=repo_root,
+/// `owner_argv(repository, gh_path="gh")` (line 90): the fixed query for the repository
+/// owner's type.
+pub fn owner_argv(repository: &Value, gh_path: &Value) -> Vec<Value> {
+    let s = |t: &str| Value::String(t.to_owned());
+    vec![
+        gh_path.clone(),
+        s("repo"),
+        s("view"),
+        repository.clone(),
+        s("--json"),
+        s("isInOrganization"),
+    ]
+}
+
+/// `parse_owner_raw(raw)` (line 95): `User` or `Organization` from a JSON object with exactly
+/// the one key `isInOrganization` holding a bool; anything else (a non-`str`, text that is not
+/// JSON, any other document) is `None`.
+pub fn parse_owner_raw(raw: &Value) -> Option<&'static str> {
+    let Value::String(text) = raw else {
+        return None;
+    };
+    let Ok(Value::Object(document)) = loads(text) else {
+        return None;
+    };
+    if document.len() != 1 {
+        return None;
+    }
+    match document.get("isInOrganization") {
+        Some(Value::Bool(true)) => Some("Organization"),
+        Some(Value::Bool(false)) => Some("User"),
+        _ => None,
+    }
+}
+
+/// `_git(repo_root, *args)` (line 113): `subprocess.run(["git", *args], cwd=repo_root,
 /// capture_output=True, text=True)`. An `OSError` is `ForgeUnavailableError("git could not
 /// run: ...")`, a nonzero status `ForgeUnavailableError("git <args> failed: <stderr>")`; a
 /// `UnicodeDecodeError` or a `ValueError` (a NUL) propagates as it is.
@@ -272,7 +313,7 @@ pub fn git_text(f: &Forge, repo_root: &Path, args: &[&str]) -> R<String> {
     Ok(text(done.stdout))
 }
 
-/// `origin_repository(repo_root)` (line 90): `<owner>/<name>` of `origin`, a `github.com`
+/// `origin_repository(repo_root)` (line 123): `<owner>/<name>` of `origin`, a `github.com`
 /// repository.
 pub fn origin_repository(f: &Forge, repo_root: &Path) -> R<String> {
     let out = git_text(f, repo_root, &["remote", "get-url", "origin"])?;
@@ -288,7 +329,7 @@ pub fn origin_repository(f: &Forge, repo_root: &Path) -> R<String> {
 
 // ------------------------------------------------------------------ resolve_gh
 
-/// `_under(path, parent)` (line 99): `path.relative_to(parent)` succeeds, i.e. `parent == path`
+/// `_under(path, parent)` (line 132): `path.relative_to(parent)` succeeds, i.e. `parent == path`
 /// or `parent in path.parents`, compared lexically by component. Both are real paths here.
 pub fn under(path: &Path, parent: &Path) -> bool {
     let (a, ap) = pure_parts(path);
@@ -313,7 +354,7 @@ fn pure_parts(path: &Path) -> (&'static str, Vec<&[u8]>) {
     (anchor, parts)
 }
 
-/// `_world_writable(path)` (line 107): the `o+w` bit of `path.stat()` (symlinks followed); an
+/// `_world_writable(path)` (line 140): the `o+w` bit of `path.stat()` (symlinks followed); an
 /// `OSError` counts as world-writable.
 pub fn world_writable(path: &Path) -> R<bool> {
     use std::os::unix::fs::PermissionsExt;
@@ -335,7 +376,7 @@ fn realpath_of(text: &std::ffi::OsStr) -> R<PathBuf> {
     Ok(py_realpath(Path::new(text))?)
 }
 
-/// `_temp_roots()` (line 114): the real paths of `tempfile.gettempdir()`, `$TMPDIR` (or
+/// `_temp_roots()` (line 147): the real paths of `tempfile.gettempdir()`, `$TMPDIR` (or
 /// `/tmp`), `/tmp`, `/var/tmp` and `/dev/shm`. Python builds a set (iteration order does not
 /// matter: the caller only asks whether any root holds the path); this keeps the first
 /// occurrence of each in the order above.
@@ -364,7 +405,7 @@ pub fn temp_roots(f: &Forge) -> R<Vec<PathBuf>> {
     texts.iter().map(|t| realpath_of(t)).collect()
 }
 
-/// `_worktree_roots(repo_root)` (line 119): the real path of `repo_root`, then of every
+/// `_worktree_roots(repo_root)` (line 152): the real path of `repo_root`, then of every
 /// `worktree <path>` line of `git worktree list --porcelain` (split with `str.splitlines()`);
 /// a `ForgeError` from git leaves only the first.
 pub fn worktree_roots(f: &Forge, repo_root: &Path) -> R<Vec<PathBuf>> {
@@ -393,7 +434,7 @@ pub fn which_gh(environ: &dyn Environ) -> R<Option<OsString>> {
     which(environ, "gh")
 }
 
-/// `resolve_gh(repo_root)` (line 131): `{path, sha256}` of the first `gh` on `PATH`, symlinks
+/// `resolve_gh(repo_root)` (line 164): `{path, sha256}` of the first `gh` on `PATH`, symlinks
 /// resolved. Not found is `forge_unavailable`; a resolved executable inside the repository or
 /// a worktree, then inside a temporary directory, then a world-writable executable or
 /// directory, is `forge_undecidable`. The executable is never run here.
@@ -434,7 +475,7 @@ pub fn resolve_gh(f: &Forge, repo_root: &Path) -> R<GhLocation> {
 
 // ------------------------------------------------------------------ _default_run
 
-/// `_default_run(argv, timeout)` (line 154): `subprocess.run(argv, capture_output=True,
+/// `_default_run(argv, timeout)` (line 187): `subprocess.run(argv, capture_output=True,
 /// text=True, timeout=timeout, shell=False)`. A timeout is `gh timed out after {timeout}s`, an
 /// `OSError` `gh could not run: <exc>`, a nonzero status `gh exited N: <stderr stripped, first
 /// 300 characters>`; a `TypeError`/`ValueError` from the argument conversion and a
@@ -704,7 +745,7 @@ fn str_or(values: &[&Value], last: &str) -> String {
         .unwrap_or_else(|| last.to_owned())
 }
 
-/// `_check_state(entry)` (line 166): `failure`, `pending` or `success` for one rollup entry.
+/// `_check_state(entry)` (line 199): `failure`, `pending` or `success` for one rollup entry.
 pub fn check_state(entry: &Map<String, Value>) -> &'static str {
     let conclusion = py_upper(&str_or(
         &[get(entry, "conclusion"), get(entry, "state")],
@@ -735,7 +776,7 @@ fn state_rank(state: &str) -> u8 {
     }
 }
 
-/// `_check_time(value)` (line 184): the UTC instant of a timezone-aware ISO time strictly
+/// `_check_time(value)` (line 217): the UTC instant of a timezone-aware ISO time strictly
 /// after year 1's first instant and not after 9999-12-31T23:59:59.999999Z, else `None`
 /// (missing, not text, unparseable, naive or out of range). A final `Z` becomes `+00:00`.
 pub fn check_time(value: &Value) -> Option<i128> {
@@ -770,7 +811,7 @@ impl Identity {
     }
 }
 
-/// `_check_identity(entry)` (line 199).
+/// `_check_identity(entry)` (line 232).
 pub fn check_identity(entry: &Map<String, Value>) -> Identity {
     if py_truthy(get(entry, "name")) || !py_truthy(get(entry, "context")) {
         return Identity::Check(
@@ -792,7 +833,7 @@ fn first_max<T: Copy, K: PartialOrd>(items: &[T], key: impl Fn(T) -> K) -> T {
     best
 }
 
-/// `_standing_state(group)` (line 205): the state of the latest run when every other run had
+/// `_standing_state(group)` (line 238): the state of the latest run when every other run had
 /// completed before it started (a re-run), otherwise the worst state of the group.
 pub fn standing_state(group: &[&Map<String, Value>]) -> &'static str {
     let states: Vec<&'static str> = group.iter().map(|e| check_state(e)).collect();
@@ -825,7 +866,7 @@ pub fn standing_state(group: &[&Map<String, Value>]) -> &'static str {
     states[index]
 }
 
-/// `_checks(rollup)` (line 228): `{state, failing}` over the standing state of each check.
+/// `_checks(rollup)` (line 261): `{state, failing}` over the standing state of each check.
 pub fn checks(rollup: &Value) -> R<Value> {
     let entries: &[Value] = match rollup {
         Value::Array(a) => a,
@@ -867,8 +908,40 @@ fn is_int_not_bool(v: &Value) -> bool {
     matches!(v, Value::Number(_))
 }
 
-/// `_derive(record)` (line 255): the fact of one pull request record.
-pub fn derive(record: &Map<String, Value>) -> R<Value> {
+/// `_counted_reviews(reviews, owner_type)` (line 288): the reviews whose author has write
+/// access, the same reviewers GitHub's review decision counts. The owner always; on a
+/// user-owned repository (`owner_type` the string `User`) its collaborators too. A review that
+/// is not an object, or whose `author.login` is not a non-empty string, or whose
+/// `authorAssociation` is not a counted string, does not count; a full review page has none.
+pub fn counted_reviews<'v>(
+    reviews: &'v [Value],
+    owner_type: &Value,
+) -> Vec<&'v Map<String, Value>> {
+    if reviews.len() >= FORGE_REVIEW_PAGE_LIMIT {
+        return Vec::new();
+    }
+    let allowed = if owner_type.as_str() == Some("User") {
+        USER_REPO_ASSOCIATIONS
+    } else {
+        OWNER_ONLY
+    };
+    reviews
+        .iter()
+        .filter_map(Value::as_object)
+        .filter(|review| {
+            let login = match get(review, "author") {
+                Value::Object(author) => get(author, "login").as_str(),
+                _ => None,
+            };
+            let association = get(review, "authorAssociation").as_str();
+            matches!(login, Some(l) if !l.is_empty())
+                && matches!(association, Some(a) if allowed.contains(&a))
+        })
+        .collect()
+}
+
+/// `_derive(record, owner_type=None)` (line 311): the fact of one pull request record.
+pub fn derive(record: &Map<String, Value>, owner_type: &Value) -> R<Value> {
     let state = match py_str_value(get(record, "state")).as_str() {
         "OPEN" => Some("open"),
         "CLOSED" => Some("closed"),
@@ -896,17 +969,15 @@ pub fn derive(record: &Map<String, Value>) -> R<Value> {
             _ => return Err(unparseable("reviews is not a list")),
         }
     };
-    let state_is = |r: &Value, want: &Value| -> bool {
-        match r {
-            Value::Object(m) => crate::pyfmt::py_eq(get(m, "state"), want),
-            _ => false,
-        }
+    let counted = counted_reviews(reviews, owner_type);
+    let state_is = |r: &Map<String, Value>, want: &Value| -> bool {
+        crate::pyfmt::py_eq(get(r, "state"), want)
     };
     let changes = Value::String("CHANGES_REQUESTED".into());
-    let requested: Vec<&Value> = reviews.iter().filter(|r| state_is(r, &changes)).collect();
-    let findings = requested
-        .last()
-        .map(|r| get(r.as_object().expect("a dict"), "body").clone())
+    let findings = counted
+        .iter()
+        .rfind(|r| state_is(r, &changes))
+        .map(|r| get(r, "body").clone())
         .unwrap_or(Value::Null);
     let decision_value = get(record, "reviewDecision");
     let decision = if py_truthy(decision_value) {
@@ -924,10 +995,14 @@ pub fn derive(record: &Map<String, Value>) -> R<Value> {
             )));
         }
     }
-    let carrying: Vec<&Value> = reviews.iter().filter(|r| state_is(r, &decision)).collect();
-    let latest = carrying.last().copied().or(reviews.last());
+    // A review that does not count never sets review_id, reviewed_head or findings.
+    let latest = counted
+        .iter()
+        .rfind(|r| state_is(r, &decision))
+        .or(counted.last())
+        .copied();
     let (mut reviewed_head, mut review_id) = (Value::Null, Value::Null);
-    if let Some(Value::Object(latest)) = latest {
+    if let Some(latest) = latest {
         let commit = get(latest, "commit");
         if py_truthy(commit) {
             if let Value::Object(c) = commit {
@@ -957,7 +1032,7 @@ pub fn derive(record: &Map<String, Value>) -> R<Value> {
     Ok(Value::Object(out))
 }
 
-/// `NO_PULL_REQUEST` (line 291): the fact when no pull request carries the commit.
+/// `NO_PULL_REQUEST` (line 350): the fact when no pull request carries the commit.
 pub fn no_pull_request() -> Value {
     json!({"pr": null, "state": "none", "head": null, "review_decision": null, "reviewed_head": null,
            "checks": {"state": "pending", "failing": []}, "review_id": null, "findings": null})
@@ -1005,9 +1080,15 @@ fn load_records(raw: &Value) -> R<Value> {
     }
 }
 
-/// `parse_forge_raw(raw, repository, queried_commit)` (line 295): the fact derived from the
-/// verbatim stdout of the fixed query.
-pub fn parse_forge_raw(raw: &Value, repository: &Value, queried_commit: &Value) -> R<Value> {
+/// `parse_forge_raw(raw, repository, queried_commit, owner_type=None)` (line 354): the fact
+/// derived from the verbatim stdout of the fixed query; `owner_type` decides whose reviews
+/// count (`counted_reviews`).
+pub fn parse_forge_raw(
+    raw: &Value,
+    repository: &Value,
+    queried_commit: &Value,
+    owner_type: &Value,
+) -> R<Value> {
     if !repository_matches(&match_text(repository)?) {
         return Err(forge(
             "ForgeRepositoryMismatchError",
@@ -1052,7 +1133,7 @@ pub fn parse_forge_raw(raw: &Value, repository: &Value, queried_commit: &Value) 
         )));
     }
     if let Some(record) = opened.first() {
-        return derive(record);
+        return derive(record, owner_type);
     }
     if records.is_empty() {
         return Ok(no_pull_request());
@@ -1071,12 +1152,14 @@ pub fn parse_forge_raw(raw: &Value, repository: &Value, queried_commit: &Value) 
             best = r;
         }
     }
-    derive(best)
+    derive(best, owner_type)
 }
 
 /// `query_forge_pr_facts(repo_root, queried_commit, *, run=_default_run, resolve=None)`
-/// (line 329): runs the fixed query and returns `{facts, raw, raw_sha256, repository,
-/// queried_commit, gh_path, gh_sha256}`. Writes nothing.
+/// (line 389): runs the fixed query, then the owner-type query, and returns `{facts, raw,
+/// raw_sha256, repository, queried_commit, gh_path, gh_sha256, owner_argv, owner_type,
+/// owner_raw_sha256}`. A `ForgeError` or a `ValueError` (stdout that is not UTF-8) of the
+/// owner-type query never fails the query: the owner type is then unknown. Writes nothing.
 pub fn query_forge_pr_facts(
     f: &Forge,
     repo_root: &Path,
@@ -1095,10 +1178,31 @@ pub fn query_forge_pr_facts(
         &Value::String(gh.path.clone()),
     );
     let raw = run.run(&argv, Timeout::Int(FORGE_TIMEOUT_SECONDS))?;
+    let owner_query = owner_argv(&json!(repository), &json!(gh.path));
+    let owner_raw = match run.run(&owner_query, Timeout::Int(FORGE_TIMEOUT_SECONDS)) {
+        Ok(text) => Some(text),
+        Err(e)
+            if is_forge_error(&e)
+                || matches!(e.class_name(), "ValueError" | "UnicodeDecodeError") =>
+        {
+            None
+        }
+        Err(e) => return Err(e),
+    };
+    let owner_type = match &owner_raw {
+        Some(text) => {
+            parse_owner_raw(&Value::String(text.clone())).map_or(Value::Null, |t| json!(t))
+        }
+        None => Value::Null,
+    };
+    let owner_raw_sha256 = owner_raw.as_ref().map_or(Value::Null, |text| {
+        json!(crate::pyfmt::digest::sha256_hex(text.as_bytes()))
+    });
     let facts = parse_forge_raw(
         &Value::String(raw.clone()),
         &json!(repository),
         queried_commit,
+        &owner_type,
     )?;
     let mut out = Map::new();
     out.insert("facts".into(), facts);
@@ -1111,6 +1215,9 @@ pub fn query_forge_pr_facts(
     out.insert("queried_commit".into(), queried_commit.clone());
     out.insert("gh_path".into(), json!(gh.path));
     out.insert("gh_sha256".into(), json!(gh.sha256));
+    out.insert("owner_argv".into(), Value::Array(owner_query));
+    out.insert("owner_type".into(), owner_type);
+    out.insert("owner_raw_sha256".into(), owner_raw_sha256);
     let mut ordered = Map::new();
     for key in [
         "facts",
@@ -1120,6 +1227,9 @@ pub fn query_forge_pr_facts(
         "queried_commit",
         "gh_path",
         "gh_sha256",
+        "owner_argv",
+        "owner_type",
+        "owner_raw_sha256",
     ] {
         ordered.insert(key.into(), out.remove(key).expect("inserted"));
     }

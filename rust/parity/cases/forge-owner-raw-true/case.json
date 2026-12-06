@@ -1,0 +1,19 @@
+{
+  "id": "forge-owner-raw-true",
+  "kind": "function",
+  "description": "owner-raw-true",
+  "function": {
+    "python": "parity_wrappers.forge_parse_owner_raw",
+    "rust_op": "forge.parse_owner_raw",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"isInOrganization\": true}"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

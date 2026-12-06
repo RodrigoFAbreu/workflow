@@ -310,12 +310,12 @@ The constants come from the new generator `rust/codegen/gen_workflow_gate_policy
 | `gate_mode` (1184) | `gate_policy_evidence::gate_mode` | `ReviewGatePolicy::gate_mode`; the version is hashed (`in frozenset`) |
 | `reviewer_family` (1198), `distinct_reviewer_models` (1212) | `gate_policy_evidence::*` | `str.strip().lower()` through `py_strip`/`py_lower` (final sigma, `İ`) |
 | `ledger_entry_sha256` (1227) | `gate_policy_evidence::ledger_entry_sha256` | |
-| `_review_gate_requirements` (1269), `_req` (1849), `requires_pr_approved` (2031) | `gate_policy_evidence::{review_gate_requirements, req, requires_pr_approved}` | pure over the inputs `_review_gate_inputs` (GP-3) gathers |
+| `_review_gate_requirements` (1269), `_req` (1852), `requires_pr_approved` (2034) | `gate_policy_evidence::{review_gate_requirements, req, requires_pr_approved}` | pure over the inputs `_review_gate_inputs` (GP-3) gathers |
 | `is_retired_legacy_item` (1364), `empty_gate_evidence` (1394), `gate_evidence_of` (1399) | `gate_policy_evidence::*` | |
 | `_fact_errors` (1408), `gate_evidence_errors` (1436) | `gate_policy_evidence::{fact_errors, gate_evidence_errors}` | `GatePolicyChecks` |
 | `key_string` (1468) | `gate_policy_evidence::key_string` | `json::compact_bytes`: insertion order, no `sort_keys` |
 | `_work_item` (1536), `_with_evidence` (1543), `_next_seq` (1549) | `gate_policy_evidence::{work_item, with_evidence, next_seq}` | `x[k] = v` and `x += 1` with CPython's texts |
-| `cause_key` (1664), `evidential_causes` (1679), `pr_key_actionable` (1697), `_fact_signature` (1742), `pr_query_trigger` (1747) | `gate_policy_evidence::*` | `a > b` through `py_gt` (`'>' not supported ...`), `x in y` through `pyfmt::ops::py_in` (needle first, shared with #304) |
+| `cause_key` (1667), `evidential_causes` (1682), `pr_key_actionable` (1700), `_fact_signature` (1745), `pr_query_trigger` (1750) | `gate_policy_evidence::*` | `a > b` through `py_gt` (`'>' not supported ...`), `x in y` through `pyfmt::ops::py_in` (needle first, shared with #304) |
 
 The exception constructors `WorkflowError::{invalid_gate_policy, gate_policy_fields_changed}` reproduce the two classes with their own `__init__` (`errors`, `failures`); the second is raised by GP-2's `assert_gate_policy_fields_unchanged_or_tightened` and is unit-tested only.
 

@@ -863,10 +863,10 @@ GP-2 (above) are reused, not copied: `_work_item`, `_with_evidence`, `_next_seq`
   `anchor_of` (1487), `is_ancestor` (1502), `position_of` (1506), `current_at_anchor` (1520),
   `_require_head` (1526), `ingest_functional_evidence` (1556), `functional_record_current` (1582),
   `_build_fact` (1591), `_check_fact_head` (1603), `ingest_pr_facts` (1608),
-  `store_workflow_pr_fact` (1641), `actionable_pr_keys` (1711), `reopen_candidate` (1729),
-  `apply_invalidation` (1789), `_acceptance_registry_requirement` (1853), `_acceptance_functional`
-  (1865), `_acceptance_pr` (1901), `_evaluate_acceptance` (1968),
-  `assert_acceptance_evidence_current` (2016), `pr_approved_requirements` (2037). The two exception
+  `store_workflow_pr_fact` (1641), `actionable_pr_keys` (1714), `reopen_candidate` (1732),
+  `apply_invalidation` (1792), `_acceptance_registry_requirement` (1856), `_acceptance_functional`
+  (1865), `_acceptance_pr` (1904), `_evaluate_acceptance` (1971),
+  `assert_acceptance_evidence_current` (2019), `pr_approved_requirements` (2040). The two exception
   classes, `EvidenceRefusedError` (`WorkflowError::evidence_refused`, attribute `code`) and
   `AcceptanceEvidenceNotCurrentError`, were already in the exception table; `INVALIDATION_RULES`,
   `ACCEPTANCE_REQUIREMENT_IDS` and the `OBTAINABLE_*` names come from the generated
@@ -920,8 +920,10 @@ against the live Python (`subprocess.run` recorded) and against a recording `Git
 the answers and the argv and stdin of every git call, fingerprint calls included, byte for byte.
 
 No `gh` runs in this slice: `store_workflow_pr_fact` takes the dict `query_forge_pr_facts` already
-returned, and `ingest_pr_facts` parses the orchestrator's copy of the output with the forge slice's
-`parse_forge_raw`. The `ingest_pr_facts` cases that read `origin` add it with a `setup` step; none
+returned (its provenance also records `owner_argv`, `owner_type` and `owner_raw_sha256` from
+it, each `query.get(...)`, so a missing key is `null`), and `ingest_pr_facts` parses the
+orchestrator's copy of the output with the forge slice's `parse_forge_raw`, with no owner type
+(only the owner's reviews count). The `ingest_pr_facts` cases that read `origin` add it with a `setup` step; none
 reaches the network.
 
 ### The identity and the approval (shared code of slice 3c-4a)
