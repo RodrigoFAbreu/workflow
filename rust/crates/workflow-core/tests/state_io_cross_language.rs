@@ -195,10 +195,10 @@ fn journal(root: &Path, owner: &str) {
 #[test]
 fn rust_sees_the_holder_lock_of_a_live_python_guard_and_a_crashed_one_holds_nothing() {
     let root = scratch("guard-py");
-    journal(&root, "own1");
+    journal(&root, "0000000000000000000000000000a001");
     let mut py = Py::spawn(
         &root,
-        "lease = ws.acquire_plan_approval_guard(ROOT, holder_owner_token='own1', step='step-5-declaration-pin', now='t')\nprint(lease['lease_id'], flush=True)\nsys.stdin.readline()\n",
+        "lease = ws.acquire_plan_approval_guard(ROOT, holder_owner_token='0000000000000000000000000000a001', step='step-5-declaration-pin', now='t')\nprint(lease['lease_id'], flush=True)\nsys.stdin.readline()\n",
     );
     let lease_id = py
         .lines
@@ -211,7 +211,11 @@ fn rust_sees_the_holder_lock_of_a_live_python_guard_and_a_crashed_one_holds_noth
     let temp = FixedRootTemp::new(&root);
     let e = acquire_plan_approval_guard(
         &root,
-        &AcquireArgs::new("own1", "step-5-declaration-pin", "t2"),
+        &AcquireArgs::new(
+            "0000000000000000000000000000a001",
+            "step-5-declaration-pin",
+            "t2",
+        ),
         &SequenceIds::starting_after(0x1000),
         &temp,
     )
@@ -225,7 +229,11 @@ fn rust_sees_the_holder_lock_of_a_live_python_guard_and_a_crashed_one_holds_noth
     // The leftover guard is now this owner's own and is reclaimed.
     let lease = acquire_plan_approval_guard(
         &root,
-        &AcquireArgs::new("own1", "step-5-declaration-pin", "t3"),
+        &AcquireArgs::new(
+            "0000000000000000000000000000a001",
+            "step-5-declaration-pin",
+            "t3",
+        ),
         &SequenceIds::starting_after(0x2100),
         &temp,
     )
@@ -242,11 +250,15 @@ fn rust_sees_the_holder_lock_of_a_live_python_guard_and_a_crashed_one_holds_noth
 #[test]
 fn python_sees_the_holder_lock_of_a_live_rust_guard() {
     let root = scratch("guard-rust");
-    journal(&root, "own1");
+    journal(&root, "0000000000000000000000000000a001");
     let temp = FixedRootTemp::new(&root);
     let lease = acquire_plan_approval_guard(
         &root,
-        &AcquireArgs::new("own1", "step-5-declaration-pin", "t"),
+        &AcquireArgs::new(
+            "0000000000000000000000000000a001",
+            "step-5-declaration-pin",
+            "t",
+        ),
         &SequenceIds::starting_after(0x3000),
         &temp,
     )
@@ -254,7 +266,7 @@ fn python_sees_the_holder_lock_of_a_live_rust_guard() {
     let lease_id = lease["lease_id"].as_str().unwrap().to_owned();
     let mut py = Py::spawn(
         &root,
-        "g = ROOT / '.ai-review/runtime/PLAN_APPROVAL_MUTATION.lease'\nprint(ws._guard_held_by_another_process(g, 'not-ours'), flush=True)\ntry:\n    ws.acquire_plan_approval_guard(ROOT, holder_owner_token='own1', step='step-5-declaration-pin', now='t')\nexcept ws.PlanApprovalGuardHeldError as exc:\n    print('HELD-ERROR', flush=True)\n",
+        "g = ROOT / '.ai-review/runtime/PLAN_APPROVAL_MUTATION.lease'\nprint(ws._guard_held_by_another_process(g, 'not-ours'), flush=True)\ntry:\n    ws.acquire_plan_approval_guard(ROOT, holder_owner_token='0000000000000000000000000000a001', step='step-5-declaration-pin', now='t')\nexcept ws.PlanApprovalGuardHeldError as exc:\n    print('HELD-ERROR', flush=True)\n",
     );
     py.expect("True");
     py.expect("HELD-ERROR");

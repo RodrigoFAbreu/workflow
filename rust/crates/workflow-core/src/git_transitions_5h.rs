@@ -31,7 +31,7 @@ use crate::plan_guard::{
     plan_approval_guard_release_authorization_literal, read_plan_approval_guard,
     read_plan_approval_journal, read_plan_approval_owner_progress,
     read_plan_approval_owner_progress_value, release_plan_approval_guard,
-    replace_plan_approval_journal, AcquireValues,
+    replace_plan_approval_journal, require_plan_approval_owner_token, AcquireValues,
 };
 use crate::pure_state::paths::plan_approval_journal_path;
 use crate::pyfmt::digest::sha256_hex;
@@ -263,6 +263,12 @@ pub fn take_over_plan_approval_transaction(
             "no plan-approval transaction is open -- nothing to take over",
         ));
     }
+    // Workflow 2.29.20: the observed token names the claim file and the progress record read
+    // below, so only the minted shape is accepted, before any file is touched.
+    require_plan_approval_owner_token(
+        &get_or_null(evidence, "owner_token")?,
+        "the takeover evidence",
+    )?;
     let journal_work_item_id = py_subscript(py_subscript(evidence, "journal")?, "work_item_id")?;
     if !py_eq(journal_work_item_id, &sv(a.work_item_id)) {
         let shown = py_repr_value(journal_work_item_id);
@@ -484,12 +490,14 @@ mod tests {
     use crate::testdir::TestDir;
 
     const GUARD_LEASE: &str = "g1";
+    /// The observed owner token: the minted shape, 32 lowercase hexadecimal characters.
+    const TOK: &str = "00000000000000000000000000005a00";
 
     fn journal() -> Value {
         json!({"applicable_paths": [], "approval_now": "t", "base_commit": "c0",
                "created_at": "t", "expected_bundle_id": "b1", "expected_post_state_b64": "",
                "expected_post_state_sha256": "1".repeat(64), "expected_review_content_id": "rc1",
-               "fifth_member_applies": false, "git_common_dir": ".git", "owner_token": "tok",
+               "fifth_member_applies": false, "git_common_dir": ".git", "owner_token": TOK,
                "pre_procedure_head": "c0", "pre_procedure_state_b64": "",
                "pre_procedure_state_sha256": "0".repeat(64), "previous_owner_tokens": [],
                "quiescence_authorization": "q", "repo_root": ".", "schema_version": 3,
@@ -498,7 +506,7 @@ mod tests {
     }
 
     fn guard_body(lease: &str) -> Value {
-        json!({"acquired_at": "t", "holder_owner_token": "tok", "lease_id": lease,
+        json!({"acquired_at": "t", "holder_owner_token": TOK, "lease_id": lease,
                "stage": "plan", "step": "step-5-declaration-pin", "step_class": "ordinary"})
     }
 
@@ -516,7 +524,7 @@ mod tests {
             &journal(),
         );
         write(guard_path, &guard_body(lease));
-        json!({"journal": journal(), "owner_token": "tok", "progress": null,
+        json!({"journal": journal(), "owner_token": TOK, "progress": null,
                "guard": guard_body(lease), "outcome": "x"})
     }
 
@@ -629,11 +637,71 @@ mod tests {
         assert_eq!(token, format!("{:032x}", 0x5a01_0002u128));
         let seen = seen.into_inner().unwrap();
         assert_eq!(seen["step"], json!("takeover"));
-        assert_eq!(seen["holder_owner_token"], json!("tok"));
+        assert_eq!(seen["holder_owner_token"], json!(TOK));
         assert_eq!(seen["step_class"], json!("ordinary"));
         assert_eq!(seen["lease_id"], json!(format!("{:032x}", 0x5a01_0001u128)));
         // the takeover released its own guard
         assert!(!dir.join(guard_path).exists());
+    }
+
+    /// Workflow 2.29.20: evidence whose owner token has another shape (a slash, a parent-directory
+    /// part, a NUL, a non-hexadecimal character, upper case, the wrong length, not a string) is
+    /// refused with `PlanApprovalJournalUnavailableError` before any file changes.
+    #[test]
+    fn evidence_with_an_owner_token_of_another_shape_is_refused_before_any_file_changes() {
+        let dir = TestDir::new("5h-tk-shape");
+        let guard_path = Path::new(crate::constants::PLAN_APPROVAL_GUARD_PATH);
+        let evidence = open_transaction(&dir, guard_path, "5h-tk-shape-g1");
+        let runtime = dir.join(".ai-review/runtime");
+        let listing = || {
+            let mut names: Vec<(String, Vec<u8>)> = std::fs::read_dir(&runtime)
+                .unwrap()
+                .map(|e| {
+                    let e = e.unwrap();
+                    (
+                        e.file_name().to_string_lossy().into_owned(),
+                        std::fs::read(e.path()).unwrap(),
+                    )
+                })
+                .collect();
+            names.sort();
+            names
+        };
+        let before = listing();
+        let shapes = [
+            json!(format!("ab/{}", "0".repeat(29))),
+            json!(".."),
+            json!(format!("../{}", "0".repeat(29))),
+            json!(format!("{}\u{0}", "0".repeat(31))),
+            json!("g".repeat(32)),
+            json!("A".repeat(32)),
+            json!("0".repeat(31)),
+            json!("0".repeat(33)),
+            json!(7),
+            Value::Null,
+        ];
+        for token in shapes {
+            let mut shown = evidence.clone();
+            shown["owner_token"] = token.clone();
+            let ids = SequenceIds::starting_after(0x5a04_0000);
+            let e =
+                take_over(&ids, &FixedRootTemp::new(&*dir), &dir, &shown, guard_path).unwrap_err();
+            assert_eq!(
+                e.class_name(),
+                "PlanApprovalJournalUnavailableError",
+                "{token}"
+            );
+            assert_eq!(
+                e.message(),
+                format!(
+                    "the takeover evidence carries an owner_token {} that is not 32 lowercase \
+                     hexadecimal characters, the only shape the Workflow mints -- refusing to \
+                     use it",
+                    py_repr_value(&token)
+                )
+            );
+            assert_eq!(listing(), before, "{token}");
+        }
     }
 
     /// Another session publishes a guard between the reclamation's release and the second
@@ -665,7 +733,7 @@ mod tests {
         let on_disk =
             std::fs::read_to_string(dir.join(crate::constants::PLAN_APPROVAL_JOURNAL_PATH))
                 .unwrap();
-        assert!(on_disk.contains("\"owner_token\": \"tok\""));
+        assert!(on_disk.contains(&format!("\"owner_token\": \"{TOK}\"")));
     }
 
     /// The takeover's release runs in its `finally`: a release that fails replaces the

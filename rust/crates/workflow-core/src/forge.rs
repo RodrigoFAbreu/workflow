@@ -995,12 +995,16 @@ pub fn derive(record: &Map<String, Value>, owner_type: &Value) -> R<Value> {
             )));
         }
     }
-    // A review that does not count never sets review_id, reviewed_head or findings.
-    let latest = counted
-        .iter()
-        .rfind(|r| state_is(r, &decision))
-        .or(counted.last())
-        .copied();
+    // Only the latest counted review whose state is the decision sets
+    // review_id and reviewed_head; with no such review (no decision,
+    // REVIEW_REQUIRED, or a decision no counted review carries) both stay
+    // null. A review that does not count never sets review_id, reviewed_head
+    // or findings.
+    let latest = if decision.is_null() {
+        None
+    } else {
+        counted.iter().rfind(|r| state_is(r, &decision)).copied()
+    };
     let (mut reviewed_head, mut review_id) = (Value::Null, Value::Null);
     if let Some(latest) = latest {
         let commit = get(latest, "commit");
@@ -1234,4 +1238,121 @@ pub fn query_forge_pr_facts(
         ordered.insert(key.into(), out.remove(key).expect("inserted"));
     }
     Ok(Value::Object(ordered))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const HEAD: &str = "cccccccccccccccccccccccccccccccccccccccc";
+    const OLD: &str = "dddddddddddddddddddddddddddddddddddddddd";
+
+    fn review(id: &str, state: &str, oid: &str, body: &str, association: &str) -> Value {
+        json!({"id": id, "state": state, "body": body, "commit": {"oid": oid},
+               "author": {"login": "o"}, "authorAssociation": association})
+    }
+
+    /// `(review_decision, reviewed_head, review_id, findings)` of the fact `derive` answers.
+    fn fields(
+        decision: &str,
+        reviews: Vec<Value>,
+        owner_type: &Value,
+    ) -> (Value, Value, Value, Value) {
+        let record = json!({"number": 7, "url": "https://github.com/o/r/pull/7", "state": "OPEN",
+                            "headRefOid": HEAD, "reviewDecision": decision, "reviews": reviews,
+                            "statusCheckRollup": []});
+        let fact = derive(record.as_object().unwrap(), owner_type).unwrap();
+        (
+            fact["review_decision"].clone(),
+            fact["reviewed_head"].clone(),
+            fact["review_id"].clone(),
+            fact["findings"].clone(),
+        )
+    }
+
+    /// Workflow 2.29.20: an owner's comment at the head does not carry a decision that comes from
+    /// a review that does not count.
+    #[test]
+    fn an_owner_comment_at_the_head_does_not_carry_an_uncounted_approval() {
+        let org = json!("Organization");
+        for decision in ["APPROVED", "CHANGES_REQUESTED"] {
+            for owner_type in [Value::Null, org.clone()] {
+                let reviews = vec![
+                    review("R1", "APPROVED", OLD, "", "MEMBER"),
+                    review("R2", "COMMENTED", HEAD, "", "OWNER"),
+                ];
+                assert_eq!(
+                    fields(decision, reviews, &owner_type),
+                    (json!(decision), Value::Null, Value::Null, Value::Null)
+                );
+            }
+        }
+        let reviews = vec![
+            review("R1", "APPROVED", OLD, "", "OWNER"),
+            review("R2", "COMMENTED", HEAD, "", "OWNER"),
+        ];
+        assert_eq!(
+            fields("APPROVED", reviews, &org),
+            (json!("APPROVED"), json!(OLD), json!("R1"), Value::Null)
+        );
+    }
+
+    #[test]
+    fn the_latest_counted_review_in_the_decision_state_sets_the_review_fields() {
+        let org = json!("Organization");
+        let reviews = vec![
+            review("R1", "APPROVED", OLD, "", "OWNER"),
+            review("R2", "COMMENTED", HEAD, "", "OWNER"),
+            review("R3", "APPROVED", HEAD, "", "OWNER"),
+            review("R4", "COMMENTED", HEAD, "", "OWNER"),
+        ];
+        assert_eq!(
+            fields("APPROVED", reviews, &org),
+            (json!("APPROVED"), json!(HEAD), json!("R3"), Value::Null)
+        );
+        let reviews = vec![
+            review("R1", "CHANGES_REQUESTED", OLD, "old", "OWNER"),
+            review("R2", "APPROVED", HEAD, "", "OWNER"),
+            review("R3", "CHANGES_REQUESTED", HEAD, "fix z", "OWNER"),
+            review("R4", "COMMENTED", HEAD, "", "OWNER"),
+        ];
+        assert_eq!(
+            fields("CHANGES_REQUESTED", reviews, &org),
+            (
+                json!("CHANGES_REQUESTED"),
+                json!(HEAD),
+                json!("R3"),
+                json!("fix z")
+            )
+        );
+    }
+
+    #[test]
+    fn no_counted_review_in_the_decision_state_leaves_the_review_fields_null() {
+        let org = json!("Organization");
+        let counted = || {
+            vec![
+                review("R1", "COMMENTED", HEAD, "", "OWNER"),
+                review("R2", "DISMISSED", HEAD, "", "OWNER"),
+                review("R3", "APPROVED", HEAD, "", "OWNER"),
+            ]
+        };
+        for (decision, shown) in [
+            ("CHANGES_REQUESTED", json!("CHANGES_REQUESTED")),
+            ("REVIEW_REQUIRED", json!("REVIEW_REQUIRED")),
+            ("", Value::Null),
+        ] {
+            assert_eq!(
+                fields(decision, counted(), &org),
+                (shown, Value::Null, Value::Null, Value::Null)
+            );
+        }
+        let mut two = counted();
+        two.pop();
+        assert_eq!(
+            fields("APPROVED", two, &org),
+            (json!("APPROVED"), Value::Null, Value::Null, Value::Null)
+        );
+        assert_eq!(fields("APPROVED", vec![], &org).1, Value::Null);
+    }
 }

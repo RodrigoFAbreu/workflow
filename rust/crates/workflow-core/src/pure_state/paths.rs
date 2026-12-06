@@ -44,7 +44,7 @@ pub fn close_plan_approval_owner_progress(
     repo_root: &Path,
     owner_token: &str,
 ) -> Result<(), WorkflowError> {
-    unlink_missing_ok(&plan_approval_owner_progress_path(repo_root, owner_token))
+    unlink_missing_ok(&plan_approval_owner_progress_path(repo_root, owner_token)?)
 }
 
 fn registry_artifact(work_item_id: &Value, suffix: &str) -> Result<PathBuf, WorkflowError> {
