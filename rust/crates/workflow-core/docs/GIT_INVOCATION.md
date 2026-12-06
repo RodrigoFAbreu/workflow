@@ -1005,7 +1005,9 @@ GP-2 (above) are reused, not copied: `_work_item`, `_with_evidence`, `_next_seq`
   instead (cases `git5f-native-*`).
 - **No clock, no ids.** Every function takes `now` as an argument; none reads a clock or makes an
   id, so no `Clock` or `IdSource` seam is involved.
-- **Callers.** `workflow_protocol` calls none of these functions. In `workflow_state` (all
+- **Callers.** `workflow_protocol` calls three of them through its call table (`_fn`):
+  `evaluate_gate` (rows 14a, 14b, 28a, 28b and 38e to 38i), `actionable_pr_keys` (row 38d) and
+  `pr_approved_requirements` (row 38g). In `workflow_state` (all
   step-5 functions not ported yet, except the two 3c-4b reopen helpers): `evaluate_gate` from the
   acceptance blocker's evaluation, `build_policy_approval_record` and
   `assert_policy_still_satisfied`; `ingest_functional_evidence` from `record_functional_evidence`;
