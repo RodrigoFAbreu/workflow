@@ -27,6 +27,7 @@ class AffectedCratesTest(unittest.TestCase):
         self.assertEqual(DEPS["workflow-core"], set())
         for name in ("workflow", "workflow-manager", "workflow-controller"):
             self.assertEqual(DEPS[name], {"workflow-core"})
+        self.assertEqual(DEPS["workflow-pyast"], set())
         self.assertEqual(DIRS["workflow-core"], "rust/crates/workflow-core")
 
     def test_a_leaf_crate_alone(self):
@@ -34,7 +35,13 @@ class AffectedCratesTest(unittest.TestCase):
                          {"crates": ["workflow-manager"], "all": False})
 
     def test_core_pulls_in_its_dependents(self):
-        self.assertEqual(self.run_for("rust/crates/workflow-core/src/lib.rs")["crates"], ALL)
+        self.assertEqual(self.run_for("rust/crates/workflow-core/src/lib.rs")["crates"],
+                         ["workflow", "workflow-controller", "workflow-core", "workflow-manager"])
+
+    def test_pyast_alone(self):
+        # workflow-pyast depends on nothing and nothing depends on it yet (D-017).
+        self.assertEqual(self.run_for("rust/crates/workflow-pyast/src/lexer.rs"),
+                         {"crates": ["workflow-pyast"], "all": False})
 
     def test_a_workspace_file_means_all(self):
         for path in ("rust/Cargo.toml", "rust/Cargo.lock", "rust/rust-toolchain.toml",

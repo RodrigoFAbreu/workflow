@@ -1,0 +1,896 @@
+S _
+S case
+S match
+S type
+T file 1000
+T interactive 1001
+T eval 1002
+T func_type 1003
+T statements 1004
+T statement 1005
+T single_compound_stmt 1006
+T statement_newline 1007
+T simple_stmts 1008
+T simple_stmt 1009
+T compound_stmt 1010
+T assignment 1011
+T annotated_rhs 1012
+T augassign 1013
+T return_stmt 1014
+T raise_stmt 1015
+T pass_stmt 1016
+T break_stmt 1017
+T continue_stmt 1018
+T global_stmt 1019
+T nonlocal_stmt 1020
+T del_stmt 1021
+T yield_stmt 1022
+T assert_stmt 1023
+T import_stmt 1024
+T import_name 1025
+T import_from 1026
+T import_from_targets 1027
+T import_from_as_names 1028
+T import_from_as_name 1029
+T dotted_as_names 1030
+T dotted_as_name 1031
+T block 1033
+T decorators 1034
+T class_def 1035
+T class_def_raw 1036
+T function_def 1037
+T function_def_raw 1038
+T params 1039
+T parameters 1040
+T slash_no_default 1041
+T slash_with_default 1042
+T star_etc 1043
+T kwds 1044
+T param_no_default 1045
+T param_no_default_star_annotation 1046
+T param_with_default 1047
+T param_maybe_default 1048
+T param 1049
+T param_star_annotation 1050
+T annotation 1051
+T star_annotation 1052
+T default 1053
+T if_stmt 1054
+T elif_stmt 1055
+T else_block 1056
+T while_stmt 1057
+T for_stmt 1058
+T with_stmt 1059
+T with_item 1060
+T try_stmt 1061
+T except_block 1062
+T except_star_block 1063
+T finally_block 1064
+T match_stmt 1065
+T subject_expr 1066
+T case_block 1067
+T guard 1068
+T patterns 1069
+T pattern 1070
+T as_pattern 1071
+T or_pattern 1072
+T closed_pattern 1073
+T literal_pattern 1074
+T literal_expr 1075
+T complex_number 1076
+T signed_number 1077
+T signed_real_number 1078
+T real_number 1079
+T imaginary_number 1080
+T capture_pattern 1081
+T pattern_capture_target 1082
+T wildcard_pattern 1083
+T value_pattern 1084
+T group_pattern 1087
+T sequence_pattern 1088
+T open_sequence_pattern 1089
+T maybe_sequence_pattern 1090
+T maybe_star_pattern 1091
+T star_pattern 1092
+T mapping_pattern 1093
+T items_pattern 1094
+T key_value_pattern 1095
+T double_star_pattern 1096
+T class_pattern 1097
+T positional_patterns 1098
+T keyword_patterns 1099
+T keyword_pattern 1100
+T type_alias 1101
+T type_params 1102
+T type_param_seq 1103
+T type_param 1104
+T type_param_bound 1105
+T type_param_default 1106
+T type_param_starred_default 1107
+T expressions 1108
+T expression 1109
+T yield_expr 1110
+T star_expressions 1111
+T star_expression 1112
+T star_named_expressions 1113
+T star_named_expression 1114
+T assignment_expression 1115
+T named_expression 1116
+T disjunction 1117
+T conjunction 1118
+T inversion 1119
+T comparison 1120
+T compare_op_bitwise_or_pair 1121
+T eq_bitwise_or 1122
+T noteq_bitwise_or 1123
+T lte_bitwise_or 1124
+T lt_bitwise_or 1125
+T gte_bitwise_or 1126
+T gt_bitwise_or 1127
+T notin_bitwise_or 1128
+T in_bitwise_or 1129
+T isnot_bitwise_or 1130
+T is_bitwise_or 1131
+T factor 1138
+T power 1139
+T await_primary 1140
+T slices 1142
+T slice 1143
+T atom 1144
+T group 1145
+T lambdef 1146
+T lambda_params 1147
+T lambda_parameters 1148
+T lambda_slash_no_default 1149
+T lambda_slash_with_default 1150
+T lambda_star_etc 1151
+T lambda_kwds 1152
+T lambda_param_no_default 1153
+T lambda_param_with_default 1154
+T lambda_param_maybe_default 1155
+T lambda_param 1156
+T fstring_middle 1157
+T fstring_replacement_field 1158
+T fstring_conversion 1159
+T fstring_full_format_spec 1160
+T fstring_format_spec 1161
+T fstring 1162
+T tstring_format_spec_replacement_field 1163
+T tstring_format_spec 1164
+T tstring_full_format_spec 1165
+T tstring_replacement_field 1166
+T tstring_middle 1167
+T tstring 1168
+T string 1169
+T strings 1170
+T list 1171
+T tuple 1172
+T set 1173
+T dict 1174
+T double_starred_kvpairs 1175
+T double_starred_kvpair 1176
+T kvpair 1177
+T for_if_clauses 1178
+T for_if_clause 1179
+T listcomp 1180
+T setcomp 1181
+T genexp 1182
+T dictcomp 1183
+T arguments 1184
+T args 1185
+T kwargs 1186
+T starred_expression 1187
+T kwarg_or_starred 1188
+T kwarg_or_double_starred 1189
+T star_targets 1190
+T star_targets_list_seq 1191
+T star_targets_tuple_seq 1192
+T star_target 1193
+T target_with_star_atom 1194
+T star_atom 1195
+T single_target 1196
+T single_subscript_attribute_target 1197
+T t_lookahead 1199
+T del_targets 1200
+T del_target 1201
+T del_t_atom 1202
+T type_expressions 1203
+T func_type_comment 1204
+T invalid_arguments 1205
+T invalid_kwarg 1206
+T expression_without_invalid 1207
+T invalid_legacy_expression 1208
+T invalid_type_param 1209
+T invalid_expression 1210
+T invalid_named_expression 1211
+T invalid_assignment 1212
+T invalid_ann_assign_target 1213
+T invalid_del_stmt 1214
+T invalid_block 1215
+T invalid_comprehension 1216
+T invalid_dict_comprehension 1217
+T invalid_parameters 1218
+T invalid_default 1219
+T invalid_star_etc 1220
+T invalid_kwds 1221
+T invalid_parameters_helper 1222
+T invalid_lambda_parameters 1223
+T invalid_lambda_parameters_helper 1224
+T invalid_lambda_star_etc 1225
+T invalid_lambda_kwds 1226
+T invalid_double_type_comments 1227
+T invalid_with_item 1228
+T invalid_for_if_clause 1229
+T invalid_for_target 1230
+T invalid_group 1231
+T invalid_import 1232
+T invalid_dotted_as_name 1233
+T invalid_import_from_as_name 1234
+T invalid_import_from_targets 1235
+T invalid_with_stmt 1236
+T invalid_with_stmt_indent 1237
+T invalid_try_stmt 1238
+T invalid_except_stmt 1239
+T invalid_except_star_stmt 1240
+T invalid_finally_stmt 1241
+T invalid_except_stmt_indent 1242
+T invalid_except_star_stmt_indent 1243
+T invalid_match_stmt 1244
+T invalid_case_block 1245
+T invalid_as_pattern 1246
+T invalid_class_pattern 1247
+T invalid_class_argument_pattern 1248
+T invalid_if_stmt 1249
+T invalid_elif_stmt 1250
+T invalid_else_stmt 1251
+T invalid_while_stmt 1252
+T invalid_for_stmt 1253
+T invalid_def_raw 1254
+T invalid_class_def_raw 1255
+T invalid_double_starred_kvpairs 1256
+T invalid_kvpair 1257
+T invalid_starred_expression_unpacking 1258
+T invalid_starred_expression 1259
+T invalid_fstring_replacement_field 1260
+T invalid_fstring_conversion_character 1261
+T invalid_tstring_replacement_field 1262
+T invalid_tstring_conversion_character 1263
+T invalid_string_tstring_concat 1264
+T invalid_arithmetic 1265
+T invalid_factor 1266
+T invalid_type_params 1267
+T invalid_noteq 1268
+T _loop0_1 1269
+T _loop1_2 1270
+T _loop0_3 1271
+T _gather_4 1272
+T _tmp_5 1273
+T _tmp_6 1274
+T _tmp_7 1275
+T _tmp_8 1276
+T _tmp_9 1277
+T _tmp_10 1278
+T _tmp_11 1279
+T _loop1_12 1280
+T _tmp_13 1281
+T _loop0_14 1282
+T _gather_15 1283
+T _tmp_16 1284
+T _tmp_17 1285
+T _loop0_18 1286
+T _loop1_19 1287
+T _loop0_20 1288
+T _gather_21 1289
+T _tmp_22 1290
+T _loop0_23 1291
+T _gather_24 1292
+T _loop1_25 1293
+T _tmp_26 1294
+T _tmp_27 1295
+T _loop0_28 1296
+T _loop0_29 1297
+T _loop1_30 1298
+T _loop1_31 1299
+T _loop0_32 1300
+T _loop1_33 1301
+T _loop0_34 1302
+T _gather_35 1303
+T _tmp_36 1304
+T _loop1_37 1305
+T _loop1_38 1306
+T _loop1_39 1307
+T _loop0_40 1308
+T _gather_41 1309
+T _tmp_42 1310
+T _tmp_43 1311
+T _tmp_44 1312
+T _loop0_45 1313
+T _gather_46 1314
+T _loop0_47 1315
+T _gather_48 1316
+T _tmp_49 1317
+T _loop0_50 1318
+T _gather_51 1319
+T _loop0_52 1320
+T _gather_53 1321
+T _loop0_54 1322
+T _gather_55 1323
+T _loop1_56 1324
+T _loop1_57 1325
+T _loop0_58 1326
+T _gather_59 1327
+T _loop1_60 1328
+T _loop1_61 1329
+T _loop1_62 1330
+T _tmp_63 1331
+T _loop0_64 1332
+T _gather_65 1333
+T _tmp_66 1334
+T _tmp_67 1335
+T _tmp_68 1336
+T _tmp_69 1337
+T _tmp_70 1338
+T _loop0_71 1339
+T _loop0_72 1340
+T _loop1_73 1341
+T _loop1_74 1342
+T _loop0_75 1343
+T _loop1_76 1344
+T _loop0_77 1345
+T _loop0_78 1346
+T _loop0_79 1347
+T _loop0_80 1348
+T _loop1_81 1349
+T _loop1_82 1350
+T _tmp_83 1351
+T _loop0_84 1352
+T _gather_85 1353
+T _loop1_86 1354
+T _loop0_87 1355
+T _tmp_88 1356
+T _loop0_89 1357
+T _gather_90 1358
+T _tmp_91 1359
+T _loop0_92 1360
+T _gather_93 1361
+T _loop0_94 1362
+T _gather_95 1363
+T _loop0_96 1364
+T _loop0_97 1365
+T _gather_98 1366
+T _loop1_99 1367
+T _tmp_100 1368
+T _loop0_101 1369
+T _gather_102 1370
+T _loop0_103 1371
+T _gather_104 1372
+T _tmp_105 1373
+T _tmp_106 1374
+T _loop0_107 1375
+T _gather_108 1376
+T _tmp_109 1377
+T _tmp_110 1378
+T _tmp_111 1379
+T _tmp_112 1380
+T _tmp_113 1381
+T _loop1_114 1382
+T _tmp_115 1383
+T _tmp_116 1384
+T _tmp_117 1385
+T _tmp_118 1386
+T _tmp_119 1387
+T _loop0_120 1388
+T _loop0_121 1389
+T _tmp_122 1390
+T _tmp_123 1391
+T _tmp_124 1392
+T _tmp_125 1393
+T _tmp_126 1394
+T _tmp_127 1395
+T _tmp_128 1396
+T _tmp_129 1397
+T _tmp_130 1398
+T _loop0_131 1399
+T _gather_132 1400
+T _tmp_133 1401
+T _tmp_134 1402
+T _tmp_135 1403
+T _tmp_136 1404
+T _loop0_137 1405
+T _gather_138 1406
+T _tmp_139 1407
+T _loop0_140 1408
+T _gather_141 1409
+T _loop0_142 1410
+T _gather_143 1411
+T _tmp_144 1412
+T _loop0_145 1413
+T _tmp_146 1414
+T _tmp_147 1415
+T _tmp_148 1416
+T _tmp_149 1417
+T _tmp_150 1418
+T _tmp_151 1419
+T _tmp_152 1420
+T _tmp_153 1421
+T _tmp_154 1422
+T _tmp_155 1423
+T _tmp_156 1424
+T _tmp_157 1425
+T _tmp_158 1426
+T _tmp_159 1427
+T _tmp_160 1428
+T _tmp_161 1429
+T _tmp_162 1430
+T _tmp_163 1431
+T _tmp_164 1432
+T _tmp_165 1433
+T _tmp_166 1434
+T _tmp_167 1435
+T _tmp_168 1436
+T _tmp_169 1437
+T _tmp_170 1438
+T _tmp_171 1439
+T _loop0_172 1440
+T _tmp_173 1441
+T _tmp_174 1442
+T _tmp_175 1443
+T _tmp_176 1444
+T _tmp_177 1445
+R file: statements? $
+R interactive: statement_newline
+R eval: expressions NEWLINE* $
+R func_type: '(' type_expressions? ')' '->' expression NEWLINE* $
+R statements: statement+
+R statement: compound_stmt | simple_stmts
+R single_compound_stmt: compound_stmt
+R statement_newline: single_compound_stmt NEWLINE | simple_stmts | NEWLINE | $
+R simple_stmts: simple_stmt !';' NEWLINE | ';'.simple_stmt+ ';'? NEWLINE
+R simple_stmt: | assignment | &"type" type_alias | star_expressions | &'return' return_stmt | &('import' | 'from') import_stmt | &'raise' raise_stmt | &'pass' pass_stmt | &'del' del_stmt | &'yield' yield_stmt | &'assert' assert_stmt | &'break' break_stmt | &'continue' continue_stmt | &'global' global_stmt | &'nonlocal' nonlocal_stmt
+R compound_stmt: | &('def' | '@' | 'async') function_def | &'if' if_stmt | &('class' | '@') class_def | &('with' | 'async') with_stmt | &('for' | 'async') for_stmt | &'try' try_stmt | &'while' while_stmt | match_stmt
+R assignment: | NAME ':' expression ['=' annotated_rhs] | ('(' single_target ')' | single_subscript_attribute_target) ':' expression ['=' annotated_rhs] | ((star_targets '='))+ annotated_rhs !'=' TYPE_COMMENT? | single_target augassign ~ annotated_rhs | invalid_assignment
+R annotated_rhs: yield_expr | star_expressions
+R augassign: | '+=' | '-=' | '*=' | '@=' | '/=' | '%=' | '&=' | '|=' | '^=' | '<<=' | '>>=' | '**=' | '//='
+R return_stmt: 'return' star_expressions?
+R raise_stmt: 'raise' expression ['from' expression] | 'raise'
+R pass_stmt: 'pass'
+R break_stmt: 'break'
+R continue_stmt: 'continue'
+R global_stmt: 'global' ','.NAME+
+R nonlocal_stmt: 'nonlocal' ','.NAME+
+R del_stmt: 'del' del_targets &(';' | NEWLINE) | invalid_del_stmt
+R yield_stmt: yield_expr
+R assert_stmt: 'assert' expression [',' expression]
+R import_stmt: invalid_import | import_name | import_from
+R import_name: 'import' dotted_as_names
+R import_from: | 'from' (('.' | '...'))* dotted_name 'import' import_from_targets | 'from' (('.' | '...'))+ 'import' import_from_targets
+R import_from_targets: | '(' import_from_as_names ','? ')' | import_from_as_names !',' | '*' | invalid_import_from_targets
+R import_from_as_names: ','.import_from_as_name+
+R import_from_as_name: invalid_import_from_as_name | NAME ['as' NAME]
+R dotted_as_names: ','.dotted_as_name+
+R dotted_as_name: invalid_dotted_as_name | dotted_name ['as' NAME]
+L dotted_name
+R dotted_name: dotted_name '.' NAME | NAME
+R block: NEWLINE INDENT statements DEDENT | simple_stmts | invalid_block
+R decorators: (('@' named_expression NEWLINE))+
+R class_def: decorators class_def_raw | class_def_raw
+R class_def_raw: | invalid_class_def_raw | 'class' NAME type_params? ['(' arguments? ')'] ':' block
+R function_def: decorators function_def_raw | function_def_raw
+R function_def_raw: | invalid_def_raw | 'def' NAME type_params? '(' params? ')' ['->' expression] ':' func_type_comment? block | 'async' 'def' NAME type_params? '(' params? ')' ['->' expression] ':' func_type_comment? block
+R params: invalid_parameters | parameters
+R parameters: | slash_no_default param_no_default* param_with_default* star_etc? | slash_with_default param_with_default* star_etc? | param_no_default+ param_with_default* star_etc? | param_with_default+ star_etc? | star_etc
+R slash_no_default: param_no_default+ '/' ',' | param_no_default+ '/' &')'
+R slash_with_default: | param_no_default* param_with_default+ '/' ',' | param_no_default* param_with_default+ '/' &')'
+R star_etc: | invalid_star_etc | '*' param_no_default param_maybe_default* kwds? | '*' param_no_default_star_annotation param_maybe_default* kwds? | '*' ',' param_maybe_default+ kwds? | kwds
+R kwds: invalid_kwds | '**' param_no_default
+R param_no_default: param ',' TYPE_COMMENT? | param TYPE_COMMENT? &')'
+R param_no_default_star_annotation: | param_star_annotation ',' TYPE_COMMENT? | param_star_annotation TYPE_COMMENT? &')'
+R param_with_default: param default ',' TYPE_COMMENT? | param default TYPE_COMMENT? &')'
+R param_maybe_default: | param default? ',' TYPE_COMMENT? | param default? TYPE_COMMENT? &')'
+R param: NAME annotation?
+R param_star_annotation: NAME star_annotation
+R annotation: ':' expression
+R star_annotation: ':' star_expression
+R default: '=' expression | invalid_default
+R if_stmt: | invalid_if_stmt | 'if' named_expression ':' block elif_stmt | 'if' named_expression ':' block else_block?
+R elif_stmt: | invalid_elif_stmt | 'elif' named_expression ':' block elif_stmt | 'elif' named_expression ':' block else_block?
+R else_block: invalid_else_stmt | 'else' &&':' block
+R while_stmt: invalid_while_stmt | 'while' named_expression ':' block else_block?
+R for_stmt: | invalid_for_stmt | 'for' star_targets 'in' ~ star_expressions ':' TYPE_COMMENT? block else_block? | 'async' 'for' star_targets 'in' ~ star_expressions ':' TYPE_COMMENT? block else_block? | invalid_for_target
+R with_stmt: | invalid_with_stmt_indent | 'with' '(' ','.with_item+ ','? ')' ':' TYPE_COMMENT? block | 'with' ','.with_item+ ':' TYPE_COMMENT? block | 'async' 'with' '(' ','.with_item+ ','? ')' ':' block | 'async' 'with' ','.with_item+ ':' TYPE_COMMENT? block | invalid_with_stmt
+R with_item: | expression 'as' star_target &(',' | ')' | ':') | invalid_with_item | expression
+R try_stmt: | invalid_try_stmt | 'try' &&':' block finally_block | 'try' &&':' block except_block+ else_block? finally_block? | 'try' &&':' block except_star_block+ else_block? finally_block?
+R except_block: | invalid_except_stmt_indent | 'except' expression ':' block | 'except' expression 'as' NAME ':' block | 'except' expressions ':' block | 'except' ':' block | invalid_except_stmt
+R except_star_block: | invalid_except_star_stmt_indent | 'except' '*' expression ':' block | 'except' '*' expression 'as' NAME ':' block | 'except' '*' expressions ':' block | invalid_except_star_stmt
+R finally_block: invalid_finally_stmt | 'finally' &&':' block
+R match_stmt: | "match" subject_expr ':' NEWLINE INDENT case_block+ DEDENT | invalid_match_stmt
+R subject_expr: star_named_expression ',' star_named_expressions? | named_expression
+R case_block: invalid_case_block | "case" patterns guard? ':' block
+R guard: 'if' named_expression
+R patterns: open_sequence_pattern | pattern
+R pattern: as_pattern | or_pattern
+R as_pattern: or_pattern 'as' pattern_capture_target | invalid_as_pattern
+R or_pattern: '|'.closed_pattern+
+R closed_pattern: | literal_pattern | capture_pattern | wildcard_pattern | value_pattern | group_pattern | sequence_pattern | mapping_pattern | class_pattern
+R literal_pattern: | signed_number !('+' | '-') | complex_number | strings | 'None' | 'True' | 'False'
+R literal_expr: | signed_number !('+' | '-') | complex_number | &(STRING | FSTRING_START | TSTRING_START) strings | 'None' | 'True' | 'False'
+R complex_number: | signed_real_number '+' imaginary_number | signed_real_number '-' imaginary_number
+R signed_number: NUMBER | '-' NUMBER
+R signed_real_number: real_number | '-' real_number
+R real_number: NUMBER
+R imaginary_number: NUMBER
+R capture_pattern: pattern_capture_target
+R pattern_capture_target: !"_" NAME !('.' | '(' | '=')
+R wildcard_pattern: "_"
+R value_pattern: attr !('.' | '(' | '=')
+L attr
+R attr: name_or_attr '.' NAME
+L name_or_attr
+R name_or_attr: attr | NAME
+R group_pattern: '(' pattern ')'
+R sequence_pattern: '[' maybe_sequence_pattern? ']' | '(' open_sequence_pattern? ')'
+R open_sequence_pattern: maybe_star_pattern ',' maybe_sequence_pattern?
+R maybe_sequence_pattern: ','.maybe_star_pattern+ ','?
+R maybe_star_pattern: star_pattern | pattern
+R star_pattern: '*' pattern_capture_target | '*' wildcard_pattern
+R mapping_pattern: | '{' '}' | '{' double_star_pattern ','? '}' | '{' items_pattern ',' double_star_pattern ','? '}' | '{' items_pattern ','? '}'
+R items_pattern: ','.key_value_pattern+
+R key_value_pattern: (literal_expr | attr) ':' pattern
+R double_star_pattern: '**' pattern_capture_target
+R class_pattern: | name_or_attr '(' ')' | name_or_attr '(' positional_patterns ','? ')' | name_or_attr '(' keyword_patterns ','? ')' | name_or_attr '(' positional_patterns ',' keyword_patterns ','? ')' | invalid_class_pattern
+R positional_patterns: ','.pattern+
+R keyword_patterns: ','.keyword_pattern+
+R keyword_pattern: NAME '=' pattern
+R type_alias: "type" NAME type_params? '=' expression
+R type_params: invalid_type_params | '[' type_param_seq ']'
+R type_param_seq: ','.type_param+ ','?
+R type_param: | NAME type_param_bound? type_param_default? | invalid_type_param | '*' NAME type_param_starred_default? | '**' NAME type_param_default?
+R type_param_bound: ':' expression
+R type_param_default: '=' expression
+R type_param_starred_default: '=' star_expression
+R expressions: expression ((',' expression))+ ','? | expression ',' | expression
+R expression: | invalid_expression | invalid_legacy_expression | disjunction 'if' disjunction 'else' expression | disjunction | lambdef
+R yield_expr: 'yield' 'from' expression | 'yield' star_expressions?
+R star_expressions: | star_expression ((',' star_expression))+ ','? | star_expression ',' | star_expression
+R star_expression: '*' bitwise_or | expression
+R star_named_expressions: ','.star_named_expression+ ','?
+R star_named_expression: '*' bitwise_or | named_expression
+R assignment_expression: NAME ':=' ~ expression
+R named_expression: assignment_expression | invalid_named_expression | expression !':='
+R disjunction: conjunction (('or' conjunction))+ | conjunction
+R conjunction: inversion (('and' inversion))+ | inversion
+R inversion: 'not' inversion | comparison
+R comparison: bitwise_or compare_op_bitwise_or_pair+ | bitwise_or
+R compare_op_bitwise_or_pair: | eq_bitwise_or | noteq_bitwise_or | lte_bitwise_or | invalid_noteq | lt_bitwise_or | gte_bitwise_or | gt_bitwise_or | notin_bitwise_or | in_bitwise_or | isnot_bitwise_or | is_bitwise_or
+R eq_bitwise_or: '==' bitwise_or
+R noteq_bitwise_or: ('!=') bitwise_or
+R lte_bitwise_or: '<=' bitwise_or
+R lt_bitwise_or: '<' bitwise_or
+R gte_bitwise_or: '>=' bitwise_or
+R gt_bitwise_or: '>' bitwise_or
+R notin_bitwise_or: 'not' 'in' bitwise_or
+R in_bitwise_or: 'in' bitwise_or
+R isnot_bitwise_or: 'is' 'not' bitwise_or
+R is_bitwise_or: 'is' bitwise_or
+L bitwise_or
+R bitwise_or: bitwise_or '|' bitwise_xor | bitwise_xor
+L bitwise_xor
+R bitwise_xor: bitwise_xor '^' bitwise_and | bitwise_and
+L bitwise_and
+R bitwise_and: bitwise_and '&' shift_expr | shift_expr
+L shift_expr
+R shift_expr: shift_expr '<<' sum | shift_expr '>>' sum | invalid_arithmetic | sum
+L sum
+R sum: sum '+' term | sum '-' term | term
+L term
+R term: | term '*' factor | term '/' factor | term '//' factor | term '%' factor | term '@' factor | invalid_factor | factor
+R factor: '+' factor | '-' factor | '~' factor | power
+R power: await_primary '**' factor | await_primary
+R await_primary: 'await' primary | primary
+L primary
+R primary: | primary '.' NAME | primary genexp | primary '(' arguments? ')' | primary '[' slices ']' | atom
+R slices: slice !',' | ','.(slice | starred_expression)+ ','?
+R slice: expression? ':' expression? [':' expression?] | named_expression
+R atom: | NAME | 'True' | 'False' | 'None' | &(STRING | FSTRING_START | TSTRING_START) strings | NUMBER | &'(' (tuple | group | genexp) | &'[' (list | listcomp) | &'{' (dict | set | dictcomp | setcomp) | '...'
+R group: '(' (yield_expr | named_expression) ')' | invalid_group
+R lambdef: 'lambda' lambda_params? ':' expression
+R lambda_params: invalid_lambda_parameters | lambda_parameters
+R lambda_parameters: | lambda_slash_no_default lambda_param_no_default* lambda_param_with_default* lambda_star_etc? | lambda_slash_with_default lambda_param_with_default* lambda_star_etc? | lambda_param_no_default+ lambda_param_with_default* lambda_star_etc? | lambda_param_with_default+ lambda_star_etc? | lambda_star_etc
+R lambda_slash_no_default: | lambda_param_no_default+ '/' ',' | lambda_param_no_default+ '/' &':'
+R lambda_slash_with_default: | lambda_param_no_default* lambda_param_with_default+ '/' ',' | lambda_param_no_default* lambda_param_with_default+ '/' &':'
+R lambda_star_etc: | invalid_lambda_star_etc | '*' lambda_param_no_default lambda_param_maybe_default* lambda_kwds? | '*' ',' lambda_param_maybe_default+ lambda_kwds? | lambda_kwds
+R lambda_kwds: invalid_lambda_kwds | '**' lambda_param_no_default
+R lambda_param_no_default: lambda_param ',' | lambda_param &':'
+R lambda_param_with_default: lambda_param default ',' | lambda_param default &':'
+R lambda_param_maybe_default: lambda_param default? ',' | lambda_param default? &':'
+R lambda_param: NAME
+R fstring_middle: fstring_replacement_field | FSTRING_MIDDLE
+R fstring_replacement_field: | '{' annotated_rhs '='? fstring_conversion? fstring_full_format_spec? '}' | invalid_fstring_replacement_field
+R fstring_conversion: "!" NAME
+R fstring_full_format_spec: ':' fstring_format_spec*
+R fstring_format_spec: FSTRING_MIDDLE | fstring_replacement_field
+R fstring: FSTRING_START fstring_middle* FSTRING_END
+R tstring_format_spec_replacement_field: | '{' annotated_rhs '='? fstring_conversion? tstring_full_format_spec? '}' | invalid_tstring_replacement_field
+R tstring_format_spec: TSTRING_MIDDLE | tstring_format_spec_replacement_field
+R tstring_full_format_spec: ':' tstring_format_spec*
+R tstring_replacement_field: | '{' annotated_rhs '='? fstring_conversion? tstring_full_format_spec? '}' | invalid_tstring_replacement_field
+R tstring_middle: tstring_replacement_field | TSTRING_MIDDLE
+R tstring: TSTRING_START tstring_middle* TSTRING_END
+R string: STRING
+R strings: invalid_string_tstring_concat | ((fstring | string))+ | tstring+
+R list: '[' star_named_expressions? ']'
+R tuple: '(' [star_named_expression ',' star_named_expressions?] ')'
+R set: '{' star_named_expressions '}'
+R dict: '{' double_starred_kvpairs? '}' | '{' invalid_double_starred_kvpairs '}'
+R double_starred_kvpairs: ','.double_starred_kvpair+ ','?
+R double_starred_kvpair: '**' bitwise_or | kvpair
+R kvpair: expression ':' expression
+R for_if_clauses: for_if_clause+
+R for_if_clause: | 'async' 'for' star_targets 'in' ~ disjunction (('if' disjunction))* | 'for' star_targets 'in' ~ disjunction (('if' disjunction))* | invalid_for_if_clause | invalid_for_target
+R listcomp: '[' named_expression for_if_clauses ']' | invalid_comprehension
+R setcomp: '{' named_expression for_if_clauses '}' | invalid_comprehension
+R genexp: | '(' (assignment_expression | expression !':=') for_if_clauses ')' | invalid_comprehension
+R dictcomp: '{' kvpair for_if_clauses '}' | invalid_dict_comprehension
+R arguments: args ','? &')' | invalid_arguments
+R args: | ','.(starred_expression | (assignment_expression | expression !':=') !'=')+ [',' kwargs] | kwargs
+R kwargs: | ','.kwarg_or_starred+ ',' ','.kwarg_or_double_starred+ | ','.kwarg_or_starred+ | ','.kwarg_or_double_starred+
+R starred_expression: | invalid_starred_expression_unpacking | '*' expression | invalid_starred_expression
+R kwarg_or_starred: invalid_kwarg | NAME '=' expression | starred_expression
+R kwarg_or_double_starred: invalid_kwarg | NAME '=' expression | '**' expression
+R star_targets: star_target !',' | star_target ((',' star_target))* ','?
+R star_targets_list_seq: ','.star_target+ ','?
+R star_targets_tuple_seq: star_target ((',' star_target))+ ','? | star_target ','
+R star_target: '*' (!'*' star_target) | target_with_star_atom
+R target_with_star_atom: | t_primary '.' NAME !t_lookahead | t_primary '[' slices ']' !t_lookahead | star_atom
+R star_atom: | NAME | '(' target_with_star_atom ')' | '(' star_targets_tuple_seq? ')' | '[' star_targets_list_seq? ']'
+R single_target: single_subscript_attribute_target | NAME | '(' single_target ')'
+R single_subscript_attribute_target: | t_primary '.' NAME !t_lookahead | t_primary '[' slices ']' !t_lookahead
+L t_primary
+R t_primary: | t_primary '.' NAME &t_lookahead | t_primary '[' slices ']' &t_lookahead | t_primary genexp &t_lookahead | t_primary '(' arguments? ')' &t_lookahead | atom &t_lookahead
+R t_lookahead: '(' | '[' | '.'
+R del_targets: ','.del_target+ ','?
+R del_target: | t_primary '.' NAME !t_lookahead | t_primary '[' slices ']' !t_lookahead | del_t_atom
+R del_t_atom: NAME | '(' del_target ')' | '(' del_targets? ')' | '[' del_targets? ']'
+R type_expressions: | ','.expression+ ',' '*' expression ',' '**' expression | ','.expression+ ',' '*' expression | ','.expression+ ',' '**' expression | '*' expression ',' '**' expression | '*' expression | '**' expression | ','.expression+
+R func_type_comment: | NEWLINE TYPE_COMMENT &(NEWLINE INDENT) | invalid_double_type_comments | TYPE_COMMENT
+R invalid_arguments: | ((','.(starred_expression | (assignment_expression | expression !':=') !'=')+ ',' kwargs) | kwargs) ',' ','.(starred_expression !'=')+ | expression for_if_clauses ',' [args | expression for_if_clauses] | NAME '=' expression for_if_clauses | [(args ',')] NAME '=' &(',' | ')') | args for_if_clauses | args ',' expression for_if_clauses | args ',' args
+R invalid_kwarg: | ('True' | 'False' | 'None') '=' | NAME '=' expression for_if_clauses | !(NAME '=') expression '=' | '**' expression '=' expression
+R expression_without_invalid: | disjunction 'if' disjunction 'else' expression | disjunction | lambdef
+R invalid_legacy_expression: NAME !'(' star_expressions
+R invalid_type_param: '*' NAME ':' expression | '**' NAME ':' expression
+R invalid_expression: | STRING ((!STRING expression_without_invalid))+ STRING | !(NAME STRING | SOFT_KEYWORD) disjunction expression_without_invalid | disjunction 'if' disjunction !('else' | ':') | disjunction 'if' disjunction 'else' !expression | (pass_stmt | break_stmt | continue_stmt) 'if' disjunction 'else' simple_stmt | 'lambda' lambda_params? ':' &FSTRING_MIDDLE | 'lambda' lambda_params? ':' &TSTRING_MIDDLE
+R invalid_named_expression: | expression ':=' expression | NAME '=' bitwise_or !('=' | ':=') | !(list | tuple | genexp | 'True' | 'None' | 'False') bitwise_or '=' bitwise_or !('=' | ':=')
+R invalid_assignment: | invalid_ann_assign_target ':' expression | star_named_expression ',' star_named_expressions* ':' expression | expression ':' expression | ((star_targets '='))* star_expressions '=' | ((star_targets '='))* yield_expr '=' | star_expressions augassign annotated_rhs
+R invalid_ann_assign_target: list | tuple | '(' invalid_ann_assign_target ')'
+R invalid_del_stmt: 'del' star_expressions
+R invalid_block: NEWLINE !INDENT
+R invalid_comprehension: | ('[' | '(' | '{') starred_expression for_if_clauses | ('[' | '{') star_named_expression ',' star_named_expressions for_if_clauses | ('[' | '{') star_named_expression ',' for_if_clauses
+R invalid_dict_comprehension: '{' '**' bitwise_or for_if_clauses '}'
+R invalid_parameters: | "/" ',' | (slash_no_default | slash_with_default) param_maybe_default* '/' | slash_no_default? param_no_default* invalid_parameters_helper param_no_default | param_no_default* '(' param_no_default+ ','? ')' | [(slash_no_default | slash_with_default)] param_maybe_default* '*' (',' | param_no_default) param_maybe_default* '/' | param_maybe_default+ '/' '*'
+R invalid_default: '=' &(')' | ',')
+R invalid_star_etc: | '*' (')' | ',' (')' | '**')) | '*' ',' TYPE_COMMENT | '*' param '=' | '*' (param_no_default | ',') param_maybe_default* '*' (param_no_default | ',')
+R invalid_kwds: '**' param '=' | '**' param ',' param | '**' param ',' ('*' | '**' | '/')
+R invalid_parameters_helper: slash_with_default | param_with_default+
+R invalid_lambda_parameters: | "/" ',' | (lambda_slash_no_default | lambda_slash_with_default) lambda_param_maybe_default* '/' | lambda_slash_no_default? lambda_param_no_default* invalid_lambda_parameters_helper lambda_param_no_default | lambda_param_no_default* '(' ','.lambda_param+ ','? ')' | [(lambda_slash_no_default | lambda_slash_with_default)] lambda_param_maybe_default* '*' (',' | lambda_param_no_default) lambda_param_maybe_default* '/' | lambda_param_maybe_default+ '/' '*'
+R invalid_lambda_parameters_helper: | lambda_slash_with_default | lambda_param_with_default+
+R invalid_lambda_star_etc: | '*' (':' | ',' (':' | '**')) | '*' lambda_param '=' | '*' (lambda_param_no_default | ',') lambda_param_maybe_default* '*' (lambda_param_no_default | ',')
+R invalid_lambda_kwds: | '**' lambda_param '=' | '**' lambda_param ',' lambda_param | '**' lambda_param ',' ('*' | '**' | '/')
+R invalid_double_type_comments: TYPE_COMMENT NEWLINE TYPE_COMMENT NEWLINE INDENT
+R invalid_with_item: expression 'as' expression &(',' | ')' | ':')
+R invalid_for_if_clause: 'async'? 'for' (bitwise_or ((',' bitwise_or))* ','?) !'in'
+R invalid_for_target: 'async'? 'for' star_expressions
+R invalid_group: '(' starred_expression ')' | '(' '**' expression ')'
+R invalid_import: 'import' ','.dotted_name+ 'from' dotted_name | 'import' NEWLINE
+R invalid_dotted_as_name: dotted_name 'as' !(NAME (',' | ')' | ';' | NEWLINE)) expression
+R invalid_import_from_as_name: NAME 'as' !(NAME (',' | ')' | ';' | NEWLINE)) expression
+R invalid_import_from_targets: import_from_as_names ',' NEWLINE | NEWLINE
+R invalid_with_stmt: | 'async'? 'with' ','.(expression ['as' star_target])+ NEWLINE | 'async'? 'with' '(' ','.(expressions ['as' star_target])+ ','? ')' NEWLINE
+R invalid_with_stmt_indent: | 'async'? 'with' ','.(expression ['as' star_target])+ ':' NEWLINE !INDENT | 'async'? 'with' '(' ','.(expressions ['as' star_target])+ ','? ')' ':' NEWLINE !INDENT
+R invalid_try_stmt: | 'try' ':' NEWLINE !INDENT | 'try' ':' block !('except' | 'finally') | 'try' ':' block* except_block+ 'except' '*' expression ['as' NAME] ':' | 'try' ':' block* except_star_block+ 'except' [expression ['as' NAME]] ':'
+R invalid_except_stmt: | 'except' expression ',' expressions 'as' NAME ':' | 'except' expression ['as' NAME] NEWLINE | 'except' NEWLINE | 'except' expression 'as' expression ':' block
+R invalid_except_star_stmt: | 'except' '*' expression ',' expressions 'as' NAME ':' | 'except' '*' expression ['as' NAME] NEWLINE | 'except' '*' (NEWLINE | ':') | 'except' '*' expression 'as' expression ':' block
+R invalid_finally_stmt: 'finally' ':' NEWLINE !INDENT
+R invalid_except_stmt_indent: | 'except' expression ['as' NAME] ':' NEWLINE !INDENT | 'except' ':' NEWLINE !INDENT
+R invalid_except_star_stmt_indent: | 'except' '*' expression ['as' NAME] ':' NEWLINE !INDENT
+R invalid_match_stmt: | "match" subject_expr NEWLINE | "match" subject_expr ':' NEWLINE !INDENT
+R invalid_case_block: | "case" patterns guard? NEWLINE | "case" patterns guard? ':' NEWLINE !INDENT
+R invalid_as_pattern: or_pattern 'as' "_" | or_pattern 'as' expression
+R invalid_class_pattern: name_or_attr '(' invalid_class_argument_pattern
+R invalid_class_argument_pattern: | [positional_patterns ','] keyword_patterns ',' positional_patterns
+R invalid_if_stmt: | 'if' named_expression NEWLINE | 'if' named_expression ':' NEWLINE !INDENT
+R invalid_elif_stmt: | 'elif' named_expression NEWLINE | 'elif' named_expression ':' NEWLINE !INDENT
+R invalid_else_stmt: 'else' ':' NEWLINE !INDENT | 'else' ':' block 'elif'
+R invalid_while_stmt: | 'while' named_expression NEWLINE | 'while' named_expression ':' NEWLINE !INDENT
+R invalid_for_stmt: | 'async'? 'for' star_targets 'in' star_expressions NEWLINE | 'async'? 'for' star_targets 'in' star_expressions ':' NEWLINE !INDENT
+R invalid_def_raw: | 'async'? 'def' NAME type_params? '(' params? ')' ['->' expression] ':' NEWLINE !INDENT | 'async'? 'def' NAME type_params? &&'(' params? ')' ['->' expression] &&':' func_type_comment? block
+R invalid_class_def_raw: | 'class' NAME type_params? ['(' arguments? ')'] NEWLINE | 'class' NAME type_params? ['(' arguments? ')'] ':' NEWLINE !INDENT
+R invalid_double_starred_kvpairs: | ','.double_starred_kvpair+ ',' invalid_kvpair | expression ':' '*' bitwise_or | expression ':' &('}' | ',')
+R invalid_kvpair: | expression !(':') | expression ':' '*' bitwise_or | expression ':' &('}' | ',')
+R invalid_starred_expression_unpacking: '*' expression '=' expression
+R invalid_starred_expression: '*'
+R invalid_fstring_replacement_field: | '{' '=' | '{' '!' | '{' ':' | '{' '}' | '{' !annotated_rhs | '{' annotated_rhs !('=' | '!' | ':' | '}') | '{' annotated_rhs '=' !('!' | ':' | '}') | '{' annotated_rhs '='? invalid_fstring_conversion_character | '{' annotated_rhs '='? ['!' NAME] !(':' | '}') | '{' annotated_rhs '='? ['!' NAME] ':' fstring_format_spec* !'}' | '{' annotated_rhs '='? ['!' NAME] !'}'
+R invalid_fstring_conversion_character: '!' &(':' | '}') | '!' !NAME
+R invalid_tstring_replacement_field: | '{' '=' | '{' '!' | '{' ':' | '{' '}' | '{' !annotated_rhs | '{' annotated_rhs !('=' | '!' | ':' | '}') | '{' annotated_rhs '=' !('!' | ':' | '}') | '{' annotated_rhs '='? invalid_tstring_conversion_character | '{' annotated_rhs '='? ['!' NAME] !(':' | '}') | '{' annotated_rhs '='? ['!' NAME] ':' fstring_format_spec* !'}' | '{' annotated_rhs '='? ['!' NAME] !'}'
+R invalid_tstring_conversion_character: '!' &(':' | '}') | '!' !NAME
+R invalid_string_tstring_concat: | ((fstring | string))+ tstring | tstring+ (fstring | string)
+R invalid_arithmetic: sum ('+' | '-' | '*' | '/' | '%' | '//' | '@') 'not' inversion
+R invalid_factor: ('+' | '-' | '~') 'not' factor
+R invalid_type_params: '[' ']'
+R invalid_noteq: '<' '>'
+R _loop0_1: NEWLINE
+R _loop1_2: statement
+R _loop0_3: ';' simple_stmt
+R _gather_4: simple_stmt _loop0_3
+R _tmp_5: 'import' | 'from'
+R _tmp_6: 'def' | '@' | 'async'
+R _tmp_7: 'class' | '@'
+R _tmp_8: 'with' | 'async'
+R _tmp_9: 'for' | 'async'
+R _tmp_10: '=' annotated_rhs
+R _tmp_11: '(' single_target ')' | single_subscript_attribute_target
+R _loop1_12: (star_targets '=')
+R _tmp_13: 'from' expression
+R _loop0_14: ',' NAME
+R _gather_15: NAME _loop0_14
+R _tmp_16: ';' | NEWLINE
+R _tmp_17: ',' expression
+R _loop0_18: ('.' | '...')
+R _loop1_19: ('.' | '...')
+R _loop0_20: ',' import_from_as_name
+R _gather_21: import_from_as_name _loop0_20
+R _tmp_22: 'as' NAME
+R _loop0_23: ',' dotted_as_name
+R _gather_24: dotted_as_name _loop0_23
+R _loop1_25: ('@' named_expression NEWLINE)
+R _tmp_26: '(' arguments? ')'
+R _tmp_27: '->' expression
+R _loop0_28: param_no_default
+R _loop0_29: param_with_default
+R _loop1_30: param_no_default
+R _loop1_31: param_with_default
+R _loop0_32: param_maybe_default
+R _loop1_33: param_maybe_default
+R _loop0_34: ',' with_item
+R _gather_35: with_item _loop0_34
+R _tmp_36: ',' | ')' | ':'
+R _loop1_37: except_block
+R _loop1_38: except_star_block
+R _loop1_39: case_block
+R _loop0_40: '|' closed_pattern
+R _gather_41: closed_pattern _loop0_40
+R _tmp_42: '+' | '-'
+R _tmp_43: STRING | FSTRING_START | TSTRING_START
+R _tmp_44: '.' | '(' | '='
+R _loop0_45: ',' maybe_star_pattern
+R _gather_46: maybe_star_pattern _loop0_45
+R _loop0_47: ',' key_value_pattern
+R _gather_48: key_value_pattern _loop0_47
+R _tmp_49: literal_expr | attr
+R _loop0_50: ',' pattern
+R _gather_51: pattern _loop0_50
+R _loop0_52: ',' keyword_pattern
+R _gather_53: keyword_pattern _loop0_52
+R _loop0_54: ',' type_param
+R _gather_55: type_param _loop0_54
+R _loop1_56: (',' expression)
+R _loop1_57: (',' star_expression)
+R _loop0_58: ',' star_named_expression
+R _gather_59: star_named_expression _loop0_58
+R _loop1_60: ('or' conjunction)
+R _loop1_61: ('and' inversion)
+R _loop1_62: compare_op_bitwise_or_pair
+R _tmp_63: '!='
+R _loop0_64: ',' (slice | starred_expression)
+R _gather_65: (slice | starred_expression) _loop0_64
+R _tmp_66: ':' expression?
+R _tmp_67: tuple | group | genexp
+R _tmp_68: list | listcomp
+R _tmp_69: dict | set | dictcomp | setcomp
+R _tmp_70: yield_expr | named_expression
+R _loop0_71: lambda_param_no_default
+R _loop0_72: lambda_param_with_default
+R _loop1_73: lambda_param_no_default
+R _loop1_74: lambda_param_with_default
+R _loop0_75: lambda_param_maybe_default
+R _loop1_76: lambda_param_maybe_default
+R _loop0_77: fstring_format_spec
+R _loop0_78: fstring_middle
+R _loop0_79: tstring_format_spec
+R _loop0_80: tstring_middle
+R _loop1_81: (fstring | string)
+R _loop1_82: tstring
+R _tmp_83: star_named_expression ',' star_named_expressions?
+R _loop0_84: ',' double_starred_kvpair
+R _gather_85: double_starred_kvpair _loop0_84
+R _loop1_86: for_if_clause
+R _loop0_87: ('if' disjunction)
+R _tmp_88: assignment_expression | expression !':='
+R _loop0_89: ',' (starred_expression | (assignment_expression | expression !':=') !'=')
+R _gather_90: | (starred_expression | (assignment_expression | expression !':=') !'=') _loop0_89
+R _tmp_91: ',' kwargs
+R _loop0_92: ',' kwarg_or_starred
+R _gather_93: kwarg_or_starred _loop0_92
+R _loop0_94: ',' kwarg_or_double_starred
+R _gather_95: kwarg_or_double_starred _loop0_94
+R _loop0_96: (',' star_target)
+R _loop0_97: ',' star_target
+R _gather_98: star_target _loop0_97
+R _loop1_99: (',' star_target)
+R _tmp_100: !'*' star_target
+R _loop0_101: ',' del_target
+R _gather_102: del_target _loop0_101
+R _loop0_103: ',' expression
+R _gather_104: expression _loop0_103
+R _tmp_105: NEWLINE INDENT
+R _tmp_106: | (','.(starred_expression | (assignment_expression | expression !':=') !'=')+ ',' kwargs) | kwargs
+R _loop0_107: ',' (starred_expression !'=')
+R _gather_108: (starred_expression !'=') _loop0_107
+R _tmp_109: args | expression for_if_clauses
+R _tmp_110: args ','
+R _tmp_111: ',' | ')'
+R _tmp_112: 'True' | 'False' | 'None'
+R _tmp_113: NAME '='
+R _loop1_114: (!STRING expression_without_invalid)
+R _tmp_115: NAME STRING | SOFT_KEYWORD
+R _tmp_116: 'else' | ':'
+R _tmp_117: pass_stmt | break_stmt | continue_stmt
+R _tmp_118: '=' | ':='
+R _tmp_119: list | tuple | genexp | 'True' | 'None' | 'False'
+R _loop0_120: star_named_expressions
+R _loop0_121: (star_targets '=')
+R _tmp_122: '[' | '(' | '{'
+R _tmp_123: '[' | '{'
+R _tmp_124: slash_no_default | slash_with_default
+R _tmp_125: ',' | param_no_default
+R _tmp_126: ')' | ','
+R _tmp_127: ')' | ',' (')' | '**')
+R _tmp_128: param_no_default | ','
+R _tmp_129: '*' | '**' | '/'
+R _tmp_130: lambda_slash_no_default | lambda_slash_with_default
+R _loop0_131: ',' lambda_param
+R _gather_132: lambda_param _loop0_131
+R _tmp_133: ',' | lambda_param_no_default
+R _tmp_134: ':' | ',' (':' | '**')
+R _tmp_135: lambda_param_no_default | ','
+R _tmp_136: bitwise_or ((',' bitwise_or))* ','?
+R _loop0_137: ',' dotted_name
+R _gather_138: dotted_name _loop0_137
+R _tmp_139: NAME (',' | ')' | ';' | NEWLINE)
+R _loop0_140: ',' (expression ['as' star_target])
+R _gather_141: (expression ['as' star_target]) _loop0_140
+R _loop0_142: ',' (expressions ['as' star_target])
+R _gather_143: (expressions ['as' star_target]) _loop0_142
+R _tmp_144: 'except' | 'finally'
+R _loop0_145: block
+R _tmp_146: expression ['as' NAME]
+R _tmp_147: NEWLINE | ':'
+R _tmp_148: positional_patterns ','
+R _tmp_149: '}' | ','
+R _tmp_150: '=' | '!' | ':' | '}'
+R _tmp_151: '!' | ':' | '}'
+R _tmp_152: '!' NAME
+R _tmp_153: ':' | '}'
+R _tmp_154: fstring | string
+R _tmp_155: '+' | '-' | '*' | '/' | '%' | '//' | '@'
+R _tmp_156: '+' | '-' | '~'
+R _tmp_157: star_targets '='
+R _tmp_158: '.' | '...'
+R _tmp_159: '@' named_expression NEWLINE
+R _tmp_160: ',' star_expression
+R _tmp_161: 'or' conjunction
+R _tmp_162: 'and' inversion
+R _tmp_163: slice | starred_expression
+R _tmp_164: 'if' disjunction
+R _tmp_165: starred_expression | (assignment_expression | expression !':=') !'='
+R _tmp_166: ',' star_target
+R _tmp_167: | ','.(starred_expression | (assignment_expression | expression !':=') !'=')+ ',' kwargs
+R _tmp_168: starred_expression !'='
+R _tmp_169: !STRING expression_without_invalid
+R _tmp_170: ')' | '**'
+R _tmp_171: ':' | '**'
+R _loop0_172: (',' bitwise_or)
+R _tmp_173: ',' | ')' | ';' | NEWLINE
+R _tmp_174: expression ['as' star_target]
+R _tmp_175: expressions ['as' star_target]
+R _tmp_176: ',' bitwise_or
+R _tmp_177: 'as' star_target

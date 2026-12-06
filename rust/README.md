@@ -9,6 +9,9 @@ Crates, under `crates/`:
 - `workflow`: the `workflow` binary.
 - `workflow-manager`: the `workflow-manager` binary.
 - `workflow-controller`: the `workflow-controller` binary.
+- `workflow-pyast`: a port of CPython 3.14.10's tokenizer and parser for
+  `ast.parse` (D-017), standard library only, with PSF-derived code
+  (`crates/workflow-pyast/NOTICE`, `crates/workflow-pyast/docs/PYAST.md`).
 
 The toolchain is pinned in `rust-toolchain.toml`; the external dependencies are
 `serde_json` (D-008) and `sha2` (the digests of `workflow_fingerprint`), and

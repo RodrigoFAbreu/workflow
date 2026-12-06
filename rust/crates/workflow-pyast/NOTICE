@@ -1,0 +1,43 @@
+workflow-pyast: a port of CPython 3.14.10's tokenizer and parser to Rust.
+
+This crate contains code and data derived from CPython, Copyright (c) 2001
+Python Software Foundation; All Rights Reserved. They are used under the
+PYTHON SOFTWARE FOUNDATION LICENSE VERSION 2, whose full text, with the
+history of the software and the other licenses it carries, is in LICENSE-PSF
+(a copy of CPython's LICENSE file). Decision D-017 of the Rust port approves
+this use with attribution.
+
+Reference: CPython tag v3.14.10, commit b703b2c5e704341d61e367b9b940b77ed11dded0.
+
+Copied unchanged (pinned by SHA-256 in grammar/PINS.sha256):
+
+  grammar/python.gram   from Grammar/python.gram
+  grammar/Tokens        from Grammar/Tokens
+  grammar/Python.asdl   from Parser/Python.asdl
+
+Derived files:
+
+  grammar/parser_c_rules.txt
+      the keyword tables, rule numbers and rule comments of Parser/parser.c,
+      extracted by tools/extract_parser_c_manifest.py (pinned too)
+  src/lexer.rs
+      a translation of Parser/lexer/lexer.c, Parser/lexer/state.c,
+      Parser/lexer/buffer.c, Parser/tokenizer/helpers.c and
+      Parser/tokenizer/utf8_tokenizer.c
+  src/errors.rs
+      SyntaxError.__str__ and its my_basename helper (Objects/exceptions.c)
+  src/unicode.rs
+      _PyUnicode_ScanIdentifier (Objects/unicodeobject.c) and the character
+      name lookup of Modules/unicodedata.c, as their behaviour is observed
+  src/generated/tokens.rs
+      generated from grammar/Tokens as Tools/build/generate_token.py
+      generates Parser/token.c
+  src/generated/unicode_tables.rs, src/generated/unicode_norm.bin,
+  src/generated/unicode_names.bin
+      generated from the Unicode 16.0.0 data of CPython 3.14's unicodedata
+      module by rust/codegen/gen_pyast_tables.py
+  grammar/name_aliases.txt
+      the Unicode name aliases CPython 3.14's unicodedata.lookup accepts
+
+The Unicode character data itself is Copyright (c) Unicode, Inc., under the
+Unicode License v3 (https://www.unicode.org/license.txt).
