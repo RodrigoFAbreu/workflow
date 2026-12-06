@@ -510,7 +510,7 @@ SPAN = {
     "url-dash": "a-b.c+d://x", "url-underscore": "a_b://x", "url-space-first": " https://x", "url-in-name": "dir/http://x", "url-empty-scheme-rest": "x://",
     "version": "1.2.3", "version-short": "1.0", "version-big": "10.20.30.40", "version-dots": "...", "version-digit": "7", "version-trailing-dot": "1.", "version-leading-dot": ".5", "version-v": "v1.2",
     "version-unicode-digit": "\u0661.\u0662", "version-mixed-digit": "1.\u0662", "version-mixed-digit2": "\u06611.2", "version-fullwidth": "\uff11.\uff12", "version-with-letter": "1.2a", "version-dotdot": "1..2", "version-neg": "-1.2",
-    "ann-line": "a.py:12", "ann-range": "a.py:12-30", "ann-gh": "a.py#L12", "ann-gh-range": "a.py#L12-L30", "ann-gh-range-bare": "a.py#L12-30", "ann-two": "a.py:1:2", "ann-two-range": "a.py:1-2:3-4",
+    "ann-line": "a.py:12", "ann-range": "a.py:12-30", "ann-gh": "a.py#L12", "ann-gh-range": "a.py#L12-L30", "ann-gh-range-bare": "a.py#L12-30", "ann-gh-range-short": "a.py#L12-3", "ann-gh-range-one": "a.py#L1-2", "ann-two": "a.py:1:2", "ann-two-range": "a.py:1-2:3-4",
     "ann-mixed": "a.py:12#L3", "ann-mixed2": "a.py#L3:12", "ann-colon-only": "a.py:", "ann-colon-letters": "a.py:ab", "ann-dash-only": "a.py:12-", "ann-range-letters": "a.py:12-x",
     "ann-gh-no-digit": "a.py#L", "ann-gh-lower": "a.py#l12", "ann-gh-range-L-nodigit": "a.py#L1-L", "ann-gh-range-LL": "a.py#L1-LL2", "ann-hash-only": "a.py#12", "ann-unicode-digits": "a.py:\u0661\u0662",
     "ann-unicode-range": "a.py:\u0661-\u0662", "ann-fullwidth": "a.py:\uff11\uff12", "ann-only": ":12", "ann-only-gh": "#L12", "ann-only-range": ":1-2", "ann-in-middle": "a:12/b.py", "ann-trailing-space": "a.py:12 ",

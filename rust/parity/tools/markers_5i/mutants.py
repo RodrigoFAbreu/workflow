@@ -255,6 +255,7 @@ M = [
  ("ops-historical-pair-order", OP, "Some([a, b]) => Ok((int_arg(a)?, int_arg(b)?)),", "Some([a, b]) => Ok((int_arg(b)?, int_arg(a)?)),"),
 ]
 EQUIVALENT = {
+ "path-empty-text-kept": "the empty text passes every test and reaches the final empty-path test, which answers None",
  "line-big-digits-wider": "no text has 10^18 characters: a 19-digit magnitude parses or not, and either way clamps to the end (positive) or to 0 (negative)",
  "hist-implicit-explicit-only": "`unit_state` answers `HISTORICAL` only with `explicit` true",
  "hist-own-start-fallback": "`line_offsets` holds `lines + 1` entries and `start_line < lines`, so `get(start_line + 1)` is always `Some`",
