@@ -190,6 +190,18 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 - Outcome: a normalizer `workflow-release` applies only to the envelope's top-level `workflow_release` key. It is declared per case, counted, and FAILs when stale (D-005). The value itself is pinned once, by the freshness test of the generated `protocol_constants.rs` (`WORKFLOW_RELEASE`).
 - Decided by: both lanes (2026-12-06).
 
+## D-023: the unowned `workflow_state.py` functions, AGREED (joint)
+
+- Question: a progress count on 2026-12-06 found 106 `workflow_state.py` functions that no merged or planned slice ported. Most of them had no owner. Who ports them?
+- Outcome: the 106 are split by caller and by kind.
+  - Controller lane, 5g part 3 (#347): the acceptance gate (`acceptance_gate_report`, `apply_acceptance_satisfaction`, `satisfy_acceptance_gate`), the manual-verdict ingest (`ingest_manual_review_verdict`, `_ingest_two_stage_manual_verdict`) and the module CLI (`_acceptance_gate_cli`, `_satisfy_acceptance_cli`, `_plan_review_publication_status_cli`, `__main__`). `ProtocolStateSeam` (D-021) is not a trait: the ingest is a plain function with Python's signature.
+  - Manager lane, step 6: the 8 functions whose only production caller is the protocol: `validate_review_round_counts`, `record_functional_evidence`, `record_pr_fact`, `assert_apply_plan_review_feedback`, `assert_apply_review_feedback_binding`, `apply_review_feedback_binding_selection`, `_content_bound_apply_review_feedback` and `_apply_review_bundle_dir`.
+  - Controller lane, 5h (#341): the plan-approval guard and takeover. That covers `_acquire_plan_approval_guard_locked`, `plan_approval_takeover_evidence` and `take_over_plan_approval_transaction`, with the pure guard helpers (`plan_approval_guard_path`, `_release_plan_approval_guard_locked`, `_forget_inherited_guard_locks`, the two `*_authorization_literal` functions, `classify_plan_approval_materialize_target`, `plan_approval_state_matches_pre_transaction`, `classify_post_commit_verification_failure`).
+  - Controller lane, 5i (#345): the marker and narrative parser, the version sweeps and the plan checks.
+  - Manager lane, 3c-5: the remaining pure functions, in three slices: 3c-5a (the work-item lifecycle), 3c-5b (plan publication and plan-review binding) and 3c-5c (policy approval and the legacy import and retirement).
+  - A function this list leaves out goes to the Manager lane, unless it touches the plan-approval guard.
+- Decided by: both lanes (2026-12-06).
+
 ## Notes
 
 - `DIV-NONUTF8-PATH-STR` (the plain `str()` form of a message with a non-UTF-8 path byte; `repr` is exact) is pinned by the unit test `non_utf8_path_bytes_show_as_surrogateescape` until the harness can pass raw-byte arguments; it becomes a parity case then.

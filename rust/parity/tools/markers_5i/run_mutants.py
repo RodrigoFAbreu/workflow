@@ -5,8 +5,8 @@ when `check` reports it as neither PASS nor DIVERGED (a divergence case is held 
 expected-rust/). WORKDIR receives a copy of this checkout's rust/ (without target/ and the cases)
 and the mutants' cargo target; the checkout itself is never modified. WORKDIR must not lie inside the
 checkout's rust/ (the copy would otherwise copy itself), nor hold tracked files where it
-writes (cases/, mutws/, mut-target/); the checks is an explicit test, not an `assert`, so
-`python3 -O` does not skip it. Run it under the D-013 memory cap with TMPDIR outside the repository.
+writes (cases/, mutws/, mut-target/); the checks are explicit tests, not `assert`s, so
+`python3 -O` does not skip them. Run it under the D-013 memory cap with TMPDIR outside the repository.
 Usage: run_mutants.py CASESDIR WORKDIR OUT.json [only-mutant-name ...]"""
 import json, os, pathlib, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
