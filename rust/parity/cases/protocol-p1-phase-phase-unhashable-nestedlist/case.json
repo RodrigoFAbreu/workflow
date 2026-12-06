@@ -1,0 +1,25 @@
+{
+  "id": "protocol-p1-phase-phase-unhashable-nestedlist",
+  "kind": "function",
+  "description": "phase-unhashable-nestedlist",
+  "function": {
+    "python": "workflow_protocol.phase_legal_for_version",
+    "rust_op": "protocol.phase_legal_for_version",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "a",
+        "b"
+      ]
+    ],
+    "1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

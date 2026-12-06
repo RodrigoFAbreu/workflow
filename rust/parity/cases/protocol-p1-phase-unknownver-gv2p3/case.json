@@ -1,0 +1,20 @@
+{
+  "id": "protocol-p1-phase-unknownver-gv2p3",
+  "kind": "function",
+  "description": "unknownver-gv2p3",
+  "function": {
+    "python": "workflow_protocol.phase_legal_for_version",
+    "rust_op": "protocol.phase_legal_for_version",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "REVISING_PLAN",
+    "2.3"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

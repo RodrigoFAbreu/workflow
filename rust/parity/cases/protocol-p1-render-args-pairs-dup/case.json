@@ -1,0 +1,31 @@
+{
+  "id": "protocol-p1-render-args-pairs-dup",
+  "kind": "function",
+  "description": "args-pairs-dup",
+  "function": {
+    "python": "workflow_protocol.render_action",
+    "rust_op": "protocol.render_action",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "implementation.checkpoint",
+    "wi-1"
+  ],
+  "kwargs": {
+    "arguments": [
+      [
+        "k",
+        1
+      ],
+      [
+        "k",
+        2
+      ]
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

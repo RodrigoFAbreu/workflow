@@ -1,0 +1,21 @@
+{
+  "id": "protocol-p1-covers-unknown-row-no-such",
+  "kind": "function",
+  "description": "unknown-row-no-such",
+  "function": {
+    "python": "parity_wrappers.protocol_row_covers",
+    "rust_op": "protocol.row_covers",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "no-such",
+    "PLANNING",
+    "2.2"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

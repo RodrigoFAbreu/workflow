@@ -13,9 +13,12 @@ writes `protocol_constants.rs` for `workflow-core`. Usage:
 A Rust test regenerates the file with `--print` and compares it with the committed one.
 Python standard library only.
 
-Only module constants the AST evaluator can evaluate as literals are emitted. The others are
-built by calls (`_action_spec`, `_c`, `_edge`, `Row`, `sorted`) or by comprehensions; they are
-listed in the header of the generated file with the evaluator's reason.
+Only module constants the AST evaluator can evaluate as literals are emitted here. The others
+are built by calls (`_action_spec`, `_c`, `_edge`, `Row`, `sorted`) or by comprehensions; slice P1
+generates most of them from a live import of the module (`gen_workflow_protocol_catalogue.py`,
+`protocol_catalogue.rs`). The header of the generated file names each constant that is still not
+emitted by either generator, with its reason class only (`call`, `comprehension`, `name`,
+`attribute`): the evaluator's expression text would make the file stale whenever its wording changes.
 
 Reads the installed `scripts/`, the tree the parity harness runs (rust/parity/README.md,
 "Which Python tree").
@@ -41,6 +44,27 @@ g.MODULE_ALIASES.update({
 SOURCE = g.REPO / "scripts" / "workflow_protocol.py"
 OUT = g.OUT / "protocol_constants.rs"
 
+#: The constants `gen_workflow_protocol_catalogue.py` emits (or derives: `ROWS_BY_ID` is the lookup
+#: of `ROW_IDS` and `CATALOGUE`). The constants evaluator cannot evaluate them.
+CATALOGUE_GENERATED = frozenset({
+    "EXTERNAL_RESULT_KINDS", "ACTIONS", "ACTION_IDS", "ARTIFACT_KINDS", "CONDITION_CALLS", "CATALOGUE",
+    "ROW_IDS", "ROWS_BY_ID", "EDGES", "AUTOMATIC_ACTION_IDS", "AUTOMATIC_EMISSIONS",
+    "_NOT_APPLICABLE_INGEST_REFUSALS", "OPERATIONS",
+})
+REASON_CLASSES = {
+    "call": "call", "name": "name", "attribute": "attribute",
+    "GeneratorExp": "comprehension", "DictComp": "comprehension", "ListComp": "comprehension",
+    "SetComp": "comprehension",
+}
+
+
+def reason_class(why):
+    """The class of an evaluator reason: its first word, mapped (never its expression text)."""
+    word = why.split(" ", 1)[0]
+    if word not in REASON_CLASSES:
+        raise SystemExit("unclassified evaluator reason for the header: %r" % why)
+    return REASON_CLASSES[word]
+
 
 def tree():
     return ast.parse(SOURCE.read_text(encoding="utf-8"))
@@ -53,11 +77,12 @@ def generate():
         "// scripts/workflow_protocol.py. Do not edit; regenerate with\n"
         "// `python3 rust/codegen/gen_workflow_protocol_tables.py --write`.\n"
         "//\n"
-        "// Module constants not emitted here (built by calls or comprehensions; later slices\n"
-        "// generate or hand-write them):\n"
+        "// Module constants emitted by neither generator, with the class of the expression that\n"
+        "// builds them (built by calls or names; hand-written where used):\n"
     ]
     for name, why in skipped:
-        out.append("//   %s: %s\n" % (name, why))
+        if name not in CATALOGUE_GENERATED:
+            out.append("//   %s: %s\n" % (name, reason_class(why)))
     body = []
     # No source line numbers: an unrelated edit of the module must not make the file stale.
     for name, (v, _line) in emitted.items():
