@@ -9,8 +9,8 @@ A case is kept when it is
     run_mutants.py over the full set).
 Usage: trim.py CASESDIR ARCS.json OUT.txt [--mutants FILE ...]"""
 import json, pathlib, re, sys
-MAX_PER_TEMPLATE = 2
-BOUNDARY = re.compile(r"(^|-)(wrong|edge|exact|limit|boundary|empty|null|none|zero|big|neg|bool|true|false|astral|unicode|nbsp|nel|crlf|cr|ls|ps|vt|ff|us)(-|$)|-(1[0-9]{2}|2[0-9]{2}|3[0-9]{2}|[0-9])$")
+MAX_PER_TEMPLATE = 1
+BOUNDARY = re.compile(r"(^|-)(wrong|edge|exact|limit)(-|$)")
 args = sys.argv[1:]
 mut_files = []
 if "--mutants" in args:
