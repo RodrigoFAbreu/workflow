@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-historical-spans-wrong-zero",
+  "kind": "function",
+  "description": "wrong-zero",
+  "function": {
+    "python": "workflow_state._historical_spans",
+    "rust_op": "pure_state._historical_spans",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    0
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

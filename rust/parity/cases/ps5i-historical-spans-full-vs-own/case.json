@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-historical-spans-full-vs-own",
+  "kind": "function",
+  "description": "full-vs-own",
+  "function": {
+    "python": "workflow_state._historical_spans",
+    "rust_op": "pure_state._historical_spans",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "# T\n\nt\n\n## A\n\na\n\n### A1\n\na1\n\n## B\n\nb\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

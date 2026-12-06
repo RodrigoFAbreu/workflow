@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-render-marker-both-quotes",
+  "kind": "function",
+  "description": "both-quotes",
+  "function": {
+    "python": "workflow_state.render_marker",
+    "rust_op": "pure_state.render_marker",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "it's \"x\""
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-document-level-unit-deep-nesting",
+  "kind": "function",
+  "description": "deep-nesting",
+  "function": {
+    "python": "parity_wrappers.ps7_document_level_unit",
+    "rust_op": "pure_state.document_level_unit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "# 1\n## 2\n### 3\n#### 4\n##### 5\n###### 6\n# 7\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

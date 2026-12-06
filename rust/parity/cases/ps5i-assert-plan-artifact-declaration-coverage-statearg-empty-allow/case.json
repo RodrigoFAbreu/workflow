@@ -1,0 +1,47 @@
+{
+  "id": "ps5i-assert-plan-artifact-declaration-coverage-statearg-empty-allow",
+  "kind": "function",
+  "description": "statearg-empty-allow",
+  "function": {
+    "python": "parity_wrappers.ps7_assert_plan_artifact_declaration_coverage",
+    "rust_op": "pure_state.assert_plan_artifact_declaration_coverage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi"
+  ],
+  "kwargs": {
+    "state": {},
+    "allow_bound_regeneration": true
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n"
+        },
+        "message": "c0\n",
+        "tag": "v0"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "docs/plan.md": "# Plan (Revision 3)\n\n<!-- CP1 -->\n**Files:** `src/a.py`, `docs/plan.md`\n<!-- /CP1 -->\n<!-- CP2 -->\n**Files:** `src/lib/b.py`\n<!-- /CP2 -->\n",
+          "docs/registry.json": "{\n  \"work_item_id\": \"wi\",\n  \"plan_revision\": 3,\n  \"checkpoints\": [\n    {\n      \"id\": \"CP1\"\n    },\n    {\n      \"id\": \"CP2\"\n    }\n  ]\n}\n",
+          "docs/mapping.json": "{\"work_item_id\": \"wi\"}\n",
+          "docs/ai-workflow/registry/wi-artifacts.json": "{\n  \"work_item_id\": \"wi\",\n  \"schema_version\": 2,\n  \"plan_stage\": {\n    \"protected_paths\": [\n      \"docs/plan.md\",\n      \"docs/registry.json\",\n      \"docs/mapping.json\"\n    ],\n    \"excluded_paths\": {\n      \"docs/ai-workflow/WORKFLOW_STATE.json\": \"state\"\n    },\n    \"excluded_prefixes\": {\n      \"docs/ai-workflow/registry/\": \"declarations\"\n    }\n  },\n  \"implementation_stage\": {\n    \"protected_paths\": {\n      \"src/a.py\": \"code\"\n    },\n    \"protected_prefixes\": {\n      \"src/lib/\": \"code\"\n    },\n    \"excluded_paths\": {\n      \"docs/x.md\": \"doc\"\n    },\n    \"excluded_prefixes\": {\n      \"build/\": \"out\"\n    }\n  }\n}\n",
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"active_work_item_id\": \"wi\",\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_id\": \"wi\",\n      \"work_item_type\": \"process\",\n      \"plan_path\": \"docs/plan.md\",\n      \"registry_path\": \"docs/registry.json\",\n      \"mapping_path\": \"docs/mapping.json\",\n      \"base_commit\": \"v0\",\n      \"governing_workflow_version\": \"2.2\",\n      \"phase\": \"PLANNING\"\n    }\n  }\n}\n"
+        },
+        "message": "c1\n"
+      }
+    ],
+    "checkout": "main"
+  }
+}

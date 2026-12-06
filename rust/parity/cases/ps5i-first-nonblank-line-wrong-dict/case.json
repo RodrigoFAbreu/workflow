@@ -1,0 +1,21 @@
+{
+  "id": "ps5i-first-nonblank-line-wrong-dict",
+  "kind": "function",
+  "description": "wrong-dict",
+  "function": {
+    "python": "workflow_state._first_nonblank_line",
+    "rust_op": "pure_state._first_nonblank_line",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "a": 1
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

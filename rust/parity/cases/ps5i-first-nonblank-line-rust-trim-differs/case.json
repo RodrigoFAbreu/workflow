@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-first-nonblank-line-rust-trim-differs",
+  "kind": "function",
+  "description": "rust-trim-differs",
+  "function": {
+    "python": "workflow_state._first_nonblank_line",
+    "rust_op": "pure_state._first_nonblank_line",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "\u001f \n\t\u001f\nq"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

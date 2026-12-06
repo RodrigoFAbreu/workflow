@@ -138,7 +138,7 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
                 },
             }
         }
-        _ => return Ok(None),
+        _ => return crate::pure_state_ops7::call(name, c),
     };
     Ok(Some(frame))
 }

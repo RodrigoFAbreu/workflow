@@ -70,7 +70,7 @@ fn extra_cases(lo: u32) -> &'static [u32] {
 }
 
 /// One literal pattern character against one text character under `re.IGNORECASE`.
-fn literal_matches(pattern: char, text: char) -> bool {
+pub(crate) fn literal_matches(pattern: char, text: char) -> bool {
     let lo = sre_lower(pattern) as u32;
     let t = sre_lower(text) as u32;
     t == lo || extra_cases(lo).contains(&t)

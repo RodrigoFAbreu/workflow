@@ -1,0 +1,21 @@
+{
+  "id": "ps5i-sweep-applying-review-feedback-version-claims-clean",
+  "kind": "function",
+  "description": "clean",
+  "function": {
+    "python": "parity_wrappers.ps7_sweep_applying_review_feedback_version_claims",
+    "rust_op": "pure_state.sweep_applying_review_feedback_version_claims",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "a.md": "x"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

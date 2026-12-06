@@ -1,0 +1,22 @@
+{
+  "id": "ps5i-check-marker-presence-plan-sections-wrong-text-int",
+  "kind": "function",
+  "description": "wrong-text-int",
+  "function": {
+    "python": "workflow_state.check_marker_presence_plan_sections",
+    "rust_op": "pure_state.check_marker_presence_plan_sections",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    5,
+    [
+      "### D-Alpha"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

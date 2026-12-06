@@ -1,0 +1,24 @@
+{
+  "id": "ps5i-key-order-of-find-named-top-level-units-overlap",
+  "kind": "function",
+  "description": "overlap",
+  "function": {
+    "python": "parity_wrappers.ps7_key_order_of_find_named_top_level_units",
+    "rust_op": "pure_state.key_order_of_find_named_top_level_units",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "# T\n\n### D-Alpha\n\n<!-- review-material-lifecycle: CURRENT -->\n\nx\n\n### D-Beta\n\ny\n\n## D-Alpha duplicate\n\nz\n\n### D-Gamma\n\n<!-- review-material-lifecycle: HISTORICAL -->\n\n#### D-Gamma child\n\nq\n\n### É word\n",
+    [
+      "D-Gamma",
+      "D-Gamma child",
+      "D-G"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

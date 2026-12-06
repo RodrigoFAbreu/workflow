@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-historical-spans-h7-then-h1",
+  "kind": "function",
+  "description": "h7-then-h1",
+  "function": {
+    "python": "workflow_state._historical_spans",
+    "rust_op": "pure_state._historical_spans",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "####### no\n# yes\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

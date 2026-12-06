@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-first-nonblank-line-crlf",
+  "kind": "function",
+  "description": "crlf",
+  "function": {
+    "python": "workflow_state._first_nonblank_line",
+    "rust_op": "pure_state._first_nonblank_line",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "\r\n\r\nx\r\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

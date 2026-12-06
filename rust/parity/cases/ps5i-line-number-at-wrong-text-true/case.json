@@ -1,0 +1,20 @@
+{
+  "id": "ps5i-line-number-at-wrong-text-true",
+  "kind": "function",
+  "description": "wrong-text-true",
+  "function": {
+    "python": "workflow_state._line_number_at",
+    "rust_op": "pure_state._line_number_at",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    true,
+    true
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
