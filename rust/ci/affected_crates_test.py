@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import affected_crates as ac  # noqa: E402
@@ -53,8 +54,62 @@ class AffectedCratesTest(unittest.TestCase):
 
     def test_nothing_under_rust_means_empty(self):
         self.assertEqual(self.run_for("docs/README.md", "payload/x", ".github/workflows/ci.yml",
-                                      "rust/README.md", "rust/.gitignore", "rust/docs/a.md"),
+                                      "rust/README.md", "rust/.gitignore", "rust/docs/a.md",
+                                      "payload/docs/a.md", "payload/scripts", "scripts",
+                                      "scripts.md", "docs/scripts/x.py", "templates/x",
+                                      "manifest.json", ".claude/commands/x.md",
+                                      "docs/ai-workflow/WORKFLOW_CONFIG.json",
+                                      "docs/ai-workflow/WORKFLOW_STATE.json",
+                                      "docs/ai-workflow/WORKFLOW_STATE.json.bak"),
                          {"crates": [], "all": False})
+
+    def test_the_python_trees_the_rust_tests_read_select_their_readers(self):
+        # The installed scripts/ is the one tree the Rust tests, generators and harness read:
+        # workflow-core's gate_policy_tables test regenerates from it and must run (and with it
+        # every crate that depends on workflow-core, and the parity corpus). The release source
+        # payload/scripts/ is read by nothing under rust/, so it selects nothing.
+        # workflow-core and every crate that depends on it, directly or not; a crate that
+        # does not depend on workflow-core (workflow-pyast, until it is wired in) is untouched.
+        readers = {"workflow-core"}
+        while True:
+            more = {name for name, deps in DEPS.items() if deps & readers} - readers
+            if not more:
+                break
+            readers |= more
+        expected = {"crates": sorted(readers), "all": False}
+        for path in ("scripts/workflow_gate_policy.py", "scripts/sub/x.py",
+                     "scripts/workflow_forge.py", "scripts/prepare-ai-review.sh"):
+            with self.subTest(path=path):
+                result = self.run_for(path)
+                self.assertIn("workflow-core", result["crates"])
+                self.assertEqual(result, expected)
+        self.assertEqual(self.run_for("payload/x", "scripts/x.py", "docs/a.md"), expected)
+        self.assertEqual(self.run_for("payload/scripts/workflow_gate_policy.py"),
+                         {"crates": [], "all": False})
+
+    def test_every_crate_that_reads_outside_rust_is_mapped(self):
+        """A crate whose sources reach out of `rust/` (`../../..` from the crate directory) is
+        named in EXTERNAL_INPUTS, and every crate named there exists."""
+        readers = {c for crates in ac.EXTERNAL_INPUTS.values() for c in crates}
+        self.assertLessEqual(readers, set(DEPS))
+        reaching = set()
+        for name, directory in DIRS.items():
+            for source in sorted((ROOT / directory).rglob("*.rs")):
+                if "../../.." in source.read_text(encoding="utf-8", errors="replace"):
+                    reaching.add(name)
+                    break
+        self.assertIn("workflow-core", reaching)
+        self.assertLessEqual(reaching, readers)
+        # The state file is read from a committed snapshot under rust/, never live, so a state
+        # commit needs no Rust run (json_golden.rs).
+        for directory in DIRS.values():
+            for source in sorted((ROOT / directory).rglob("*.rs")):
+                self.assertNotIn("../../../docs/", source.read_text(encoding="utf-8",
+                                                                     errors="replace"), source)
+        self.assertTrue((ROOT / DIRS["workflow-core"] / "tests/data/WORKFLOW_STATE.snapshot.json")
+                        .is_file())
+        for key in ac.EXTERNAL_INPUTS:
+            self.assertFalse(key.startswith("rust/"), key)
 
     def test_transitive_dependents(self):
         deps = {"a": set(), "b": {"a"}, "c": {"b"}, "d": set()}
@@ -138,6 +193,32 @@ class ScratchWorkspaceTest(unittest.TestCase):
         self.assertTrue(ac.affected(changed, self.deps, self.dirs)["all"])
         self.assertEqual(ac.affected(["rust/crates/solo/é.rs"], self.deps, self.dirs),
                          {"crates": ["solo"], "all": False})
+
+    def test_an_unknown_reader_is_refused(self):
+        # The real mapping names workflow-core, which this scratch workspace lacks.
+        with self.assertRaisesRegex(ValueError, "workflow-core"):
+            ac.affected(["scripts/x.py"], self.deps, self.dirs)
+        self.assertEqual(ac.affected(["payload/x"], self.deps, self.dirs),
+                         {"crates": [], "all": False})
+
+    def test_a_mapped_input_selects_its_reader_and_dependents_over_a_real_diff(self):
+        mapping = {"payload/scripts/": ("base",), "scripts/": ("solo",),
+                   "docs/state.json": ("core",)}
+        with mock.patch.dict(ac.EXTERNAL_INPUTS, mapping, clear=True):
+            self.write("payload/scripts/workflow_state.py", "x")
+            self.assertEqual(ac.affected(self.changed(), self.deps, self.dirs),
+                             {"crates": ["app", "base"], "all": False})
+            # A rename out of a mapped tree still counts it.
+            git(self.root, "mv", "payload/scripts/workflow_state.py", "notes.py")
+            self.assertEqual(ac.affected(self.changed(), self.deps, self.dirs),
+                             {"crates": ["app", "base"], "all": False})
+            self.write("scripts/x.py", "x")
+            self.write("docs/state.json", "{}")
+            self.assertEqual(ac.affected(self.changed(), self.deps, self.dirs),
+                             {"crates": ["core", "solo"], "all": False})
+            self.write("docs/state.json.bak", "{}")
+            self.assertEqual(ac.affected(self.changed(), self.deps, self.dirs),
+                             {"crates": [], "all": False})
 
     def test_the_cli_reads_a_range(self):
         self.write("rust/crates/base/src/new.rs", "")

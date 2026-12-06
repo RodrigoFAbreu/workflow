@@ -333,6 +333,38 @@ shows up as exactly that ERROR.
 Registered divergences: `DIV-LONE-SURROGATE`, `DIV-FLOAT`, `DIV-NESTING`,
 `DIV-NONUTF8-PATH-STR` (`DIV-CORRUPT-STATE` and `DIV-STATE-NOT-UTF8` were retired by D-011).
 
+## Which Python tree
+
+This repository holds two copies of the Python Workflow (`docs/RELEASING.md`):
+the release source, `payload/scripts/`, and this repository's own
+installation, `scripts/`, which changes only when a published release is
+installed. Everything Rust reads is the installed `scripts/`: this harness
+(`{WF}/scripts` in the cases, the adapters, `parity.py both`,
+`test_forge_guard.py`), the generators in `rust/codegen/` and the
+`workflow-core` tests that rerun them and compare with the committed tables
+(`python_tables.rs`, `fingerprint_tables.rs`, `gate_policy_tables.rs`), and the
+cross-language tests that run the Python (`forge_calls.rs`, `forge_python.rs`,
+`git_python_equivalence.rs`, `state_io_cross_language.rs`,
+`gate_policy_evidence_git_calls.rs`, `gate_policy_history_calls.rs`). Nothing
+under `rust/` reads `payload/`.
+
+`parity.py check` reads no Python: it compares Rust with the outputs recorded
+from `scripts/` when each case was recorded. `json_golden.rs` round-trips a
+committed snapshot of `docs/ai-workflow/WORKFLOW_STATE.json`
+(`tests/data/WORKFLOW_STATE.snapshot.json`), never the live file. A pull
+request that changes `scripts/` runs the Rust checks and the whole corpus
+(`rust/ci/affected_crates.py`, `EXTERNAL_INPUTS`; the `changes` job of `ci.yml`).
+
+A change to the Python Workflow reaches Rust only through the install pull
+request that copies a published release into `scripts/`. A release-source
+change (`payload/scripts/`) leaves the Rust job and every table untouched. The
+install pull request carries everything the new `scripts/` need: the regenerated
+tables (rerun each generator with `--write`), the port of any behaviour change
+and the re-recorded `expected/` outputs of the cases it changes
+(`parity.py record`), as #319 carried the Rust forge port and the re-recorded
+`forge-*` cases with the 2.29.19 installation. Without them `both`, `check`
+and the cross-language tests fail against the new Python.
+
 ## Plugging in a Rust crate
 
 1. Build the binaries into `rust/target/debug` (or set `PARITY_RUST_TARGET`).

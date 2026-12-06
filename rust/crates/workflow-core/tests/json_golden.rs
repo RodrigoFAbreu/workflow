@@ -200,16 +200,14 @@ fn compact_writer_matches_python_dumps() {
 
 #[test]
 fn the_repository_state_file_round_trips_exactly() {
+    // A byte-for-byte copy of docs/ai-workflow/WORKFLOW_STATE.json, never the live file, so a
+    // state commit does not need the Rust checks; refresh it deliberately when the state shape
+    // changes.
     let path = format!(
-        "{}/../../../docs/ai-workflow/WORKFLOW_STATE.json",
+        "{}/tests/data/WORKFLOW_STATE.snapshot.json",
         env!("CARGO_MANIFEST_DIR")
     );
-    let bytes = match std::fs::read(&path) {
-        Ok(b) => b,
-        // A checkout without the Workflow docs (a clean target): nothing to check.
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return,
-        Err(e) => panic!("{path}: {e}"),
-    };
+    let bytes = std::fs::read(&path).unwrap_or_else(|e| panic!("{path}: {e}"));
     let value = parse_state(&bytes).unwrap();
     assert_eq!(canonical_state_bytes(&value).unwrap(), bytes);
 }

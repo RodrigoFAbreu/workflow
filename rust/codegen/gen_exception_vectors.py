@@ -7,6 +7,9 @@ plus the real ancestry (`__mro__`, up to BaseException) of every exception class
 is JSON on stdout; the committed copy is
 rust/crates/workflow-core/tests/exception_vectors.json and a Rust test
 regenerates and compares it. Python standard library only.
+
+Reads the installed `scripts/`, the tree the parity harness runs (rust/parity/README.md,
+"Which Python tree").
 """
 import json
 import pathlib
@@ -14,7 +17,7 @@ import sys
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(REPO / "payload" / "scripts"))
+sys.path.insert(0, str(REPO / "scripts"))
 import workflow_state as ws  # noqa: E402
 
 TRICKY = 'line one\nline "two" \\ back\té 中 \U0001f600 {braces} %s'

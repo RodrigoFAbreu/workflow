@@ -125,12 +125,15 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 - Question: D-001 kept the ruleset unchanged, so `workflow-conformance` stayed a required check. It is the workflow `workflow-manager` installs, with no path filter: it runs the full frozen Python conformance suites (14 to 20 minutes) on every pull request, Rust-only ones included, and became the last check every Rust pull request waits for (8 to 10 minutes after `aggregate`). It cannot be path-filtered here: editing the managed file fails `workflow-manager verify`, and a Workflow Manager change is frozen during the port.
 - Outcome: `workflow-conformance` is removed from the required checks of the ruleset `main` for the duration of the port; it keeps running on every pull request and `main` push as an advisory check. Python changes stay covered by the required `aggregate`: `tests.yml`'s `release-source-conformance` runs the same nine suites on the release source whenever it changes, and `checks` runs `workflow-manager verify`. It is added back to the required checks at cutover, and for a `severe-hotfix` pull request (the owner re-applies the ruleset with it before that pull request merges, and removes it again afterwards); a `severe-hotfix` pull request also waits for a green `workflow-conformance` run whether or not it is required yet. No managed-file change can merge on the advisory check alone: `ci.yml`'s `changes` answers `python` for any file outside `rust/` and `docs/rust-port/` (and for a push, a dispatch or an undecidable diff), so `tests` must succeed, and its `checks` job fails `workflow-manager verify .` for any installed file that differs from its release. D-001 is superseded in this one point.
 - Decided by: the owner (2026-12-04), on the Controller lane's recommendation; the Manager lane informed.
+- Practice for `severe-hotfix` pull requests (owner informed): instead of re-applying the ruleset, the orchestrator merges with auto-merge off, by `gh pr merge --squash --match-head-commit <sha>`, only when the newest run of each of `aggregate`, `Conventional Commit title` and `workflow-conformance` is a success on that exact head. The ruleset stayed unchanged. Merged this way: #306 (head 6bb034b30), #315 (head e69c2824b) and #319 (head e8e1248f8). #279, the first severe hotfix, used the ruleset route.
 
 ## D-015: owners of the gate-policy and forge modules, AGREED (joint)
 
 - Question: the step-5 inventory (the Controller lane's 216 git- and IO-reaching transitions, slices 5a to 5g) found two Python modules no step names: `workflow_gate_policy.py` (105 definitions; 21 step-5 functions use 39 of its symbols) and `workflow_forge.py` (24 definitions, the only caller of `gh`; 6 step-5 functions use it). Who ports them?
 - Facts: `validate_state` has no production caller, so 3b gates only slice 5g (19 functions); 5a and 5b need nothing from the Manager lane; 5c, 5d and 5e need named 3c helpers (28, 13 and 53), which the Manager lane ports in that order, before 2b-ii, 2b-iii and 2c (what 5f needs) and 3b with the rest of 3c (for 5g).
 - Outcome: the Controller lane ports both, in the order slices 5f and 5g need them: `workflow_gate_policy.py` as `gate_policy.rs`, and `workflow_forge.py` as `forge.rs` behind a `GhRunner` seam that mirrors `GitRunner` (tests use a fake `gh` on `PATH`, as the Python tests do). Every JSON read in them goes through `pyjson`/`state_reader` (D-011), and generic Python-exact helpers go in `pyfmt` (D-012).
+- Order (Controller lane, agreed 2026-12-05): 5d, 5e, then `gate_policy.rs` (validation subset first, then the git-history and evidence slices), `forge.rs`, `pyast` (D-017), 5f, 5g.
+- Status: done. `gate_policy.rs` landed in three slices (GP-1 #303, GP-2 #307, GP-3 #317) and `forge.rs` in #312; the Manager lane's seams (`GatePolicyChecks`, `ReviewGatePolicy`, `GatePolicySeam`) are native. Only `plan_approval_gate_status` and `technical_approval_gate_status` stay behind a `ReviewGateStatusSeam` until 5f/5g.
 - Decided by: both lanes.
 
 ## Dependency log
@@ -143,6 +146,37 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 - Context: the `check` CI step (it compares the Rust shim with the recorded `expected/`) found recorded output that depends on the recording machine: stdlib paths in unittest tracebacks (`/usr/lib/python3.14/...` locally, `/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/...` on CI), and the zlib-compressed base85 payload of `git diff --binary` (zlib-ng locally, stock zlib on CI; the `literal N` header is identical).
 - Outcome: two new normalizers, declared per case as D-005 requires. `py-stdlib-path` replaces only the path prefix up to and including `lib/python3.N` with `<stdlib>`; the file name inside the stdlib, the line number and the source line stay compared. `git-binary-payload` keeps the `literal N`/`delta N` header and collapses the payload block to `<zlib-payload>`. Both work on line-regex locations, are counted, and FAIL when stale. Expected outputs stay raw.
 - CI runs the parity harness on CPython 3.14.10, the version both lanes record with (D-002 addendum's CPython 3.14 made concrete); stdlib traceback frames then match apart from the prefix. Widening the normalization to line numbers would need a new joint decision.
+
+## D-017: Python's parser ported to Rust (`workflow-pyast`), DECIDED (owner)
+
+- Question: `_static_import_closure` (slice 5g) calls `ast.parse` on repository Python files and acts on the exact accept/reject outcome, on `str(SyntaxError)` and on the `ast.walk` order. Should the port call `python3`, leave this outside parity, or port the parser?
+- Outcome: port it. A separate std-only crate `workflow-pyast`, with no dependencies and no `unsafe`, holds a faithful port of CPython 3.14.10's C tokenizer and a PEG parser generated from `Grammar/python.gram` by `rust/codegen/gen_pyast_parser.py`. The generated parser is committed and kept fresh by a test. Exact limits: MAXLEVEL 200, MAXINDENT 100, MAXSTACK 6000. It is verified differentially against CPython 3.14.10. The work comes in four pull requests: A tokenizer (#318), B parser (#322), C error pass and limits, D parity ops.
+- PSF-licensed derived code is approved with attribution (`LICENSE-PSF`, `NOTICE`). The Unicode tables carry `LICENSE-UNICODE`.
+- Decided by: the owner (2026-12-05), including the download of the CPython 3.14.10 sources as a read-only reference; the crate dependency `workflow-core -> workflow-pyast` was agreed by both lanes.
+
+## D-018: post-port issues, AGREED (joint, process; requested by the owner)
+
+- Question: the port reproduces Python bug for bug (D-007, D-011), and Rust allows better solutions. Where do the improvements and the problems the port exposes go?
+- Outcome: each lane files GitHub issues in this repository as it finds them: labels `rust-post-port` plus `kind: improvement` or `kind: issue`, titled `post-port: <short>`, with sections Context, Proposal, Acceptance (the capabilities kept and how that is verified), Origin and Why deferred. They are worked after cutover. Security-relevant findings are not filed publicly until the owner decides how to record them.
+- Decided by: both lanes (2026-12-05), on the owner's request.
+
+## D-019: the Python reference version moves with severe hotfixes, AGREED (joint)
+
+- Question: D-002 froze the reference at Workflow 2.29.17. What happens when an owner-approved severe hotfix changes the frozen release source?
+- Outcome: the reference is the Workflow release installed in this repository's `scripts/`, which the parity harness runs. It moved to 2.29.18 (#279, review-bundle copy rules) and to 2.29.19 (#315, pull-request review attribution). The Rust port of a hotfix lands in the pull request that installs the release (#319), so parity never compares Rust with a release that is not installed. Since #325, the table generators and their staleness tests read the installed `scripts/` too, so every Rust test follows the same Python tree (rust/parity/README.md, 'Which Python tree').
+- Decided by: both lanes.
+
+## D-020: one audited `unsafe` call, AGREED (joint; owner informed)
+
+- Question: `shutil.which` calls `os.access(path, X_OK)`. Matching it exactly, with root semantics, ACLs and noexec mounts, needs `access(2)`. Emulating it from mode bits is inexact.
+- Outcome: one `extern "C"` call to `access(2)` in `workflow-core/src/sys_access.rs`.
+  - It uses the real uid, as `effective_ids=False` does, and treats `== 0` as success, ignoring errno.
+  - `X_OK` is a Linux-only constant, so another target fails to compile.
+  - The path's `CString` is built first, so an interior NUL gives Python's error before any call.
+  - Every crate root denies `unsafe_code` and `clippy::undocumented_unsafe_blocks`, and only that module allows it, so no other `unsafe` can appear silently.
+  - Unit tests cover an executable file, a non-executable file, a directory, a missing path, a NUL path and symlinks.
+  - If the owner objects, the fallback is the mode-bit emulation with a divergence entry.
+- Decided by: both lanes (2026-12-05); the owner informed.
 
 ## Notes
 

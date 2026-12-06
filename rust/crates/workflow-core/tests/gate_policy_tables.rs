@@ -1,5 +1,5 @@
 //! Port slice GP-1: `src/gate_policy_constants.rs` against the frozen Python
-//! (`payload/scripts/workflow_gate_policy.py`). Skipped with a message when the Python source
+//! (`scripts/workflow_gate_policy.py`). Skipped with a message when the Python source
 //! or `python3` is absent.
 
 use std::path::PathBuf;
@@ -14,11 +14,8 @@ fn repo() -> PathBuf {
 
 fn generate(arg: &str) -> Option<(bool, Vec<u8>)> {
     let root = repo();
-    if !root
-        .join("payload/scripts/workflow_gate_policy.py")
-        .exists()
-    {
-        eprintln!("skipped: payload/scripts/workflow_gate_policy.py not found");
+    if !root.join("scripts/workflow_gate_policy.py").exists() {
+        eprintln!("skipped: scripts/workflow_gate_policy.py not found");
         return None;
     }
     match Command::new("python3")
