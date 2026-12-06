@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-parse-markdown-units-sibling-markers",
+  "kind": "function",
+  "description": "sibling-markers",
+  "function": {
+    "python": "parity_wrappers.ps7_parse_markdown_units",
+    "rust_op": "pure_state.parse_markdown_units",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "## A\n\n<!-- review-material-lifecycle: CURRENT -->\n\n## B\n\n<!-- review-material-lifecycle: HISTORICAL -->\n\n## C\n\nplain\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

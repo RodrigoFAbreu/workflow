@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-parse-markdown-units-title-marker-late",
+  "kind": "function",
+  "description": "title-marker-late",
+  "function": {
+    "python": "parity_wrappers.ps7_parse_markdown_units",
+    "rust_op": "pure_state.parse_markdown_units",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "# Title\n\nIntro line.\n\n<!-- review-material-lifecycle: CURRENT -->\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

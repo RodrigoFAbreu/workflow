@@ -1,0 +1,20 @@
+{
+  "id": "ps5i-check-narrative-content-levels-skip-5",
+  "kind": "function",
+  "description": "levels-skip-5",
+  "function": {
+    "python": "parity_wrappers.ps7_check_narrative_content",
+    "rust_op": "pure_state.check_narrative_content",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "# A\n### C\n## B\n#### D\n##### E\n###### F\n",
+    5
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

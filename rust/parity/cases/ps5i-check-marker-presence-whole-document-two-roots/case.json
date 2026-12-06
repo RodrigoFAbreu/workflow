@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-check-marker-presence-whole-document-two-roots",
+  "kind": "function",
+  "description": "two-roots",
+  "function": {
+    "python": "workflow_state.check_marker_presence_whole_document",
+    "rust_op": "pure_state.check_marker_presence_whole_document",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "# A\n\ntext\n\n# B\n\n<!-- review-material-lifecycle: CURRENT -->\ntext\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

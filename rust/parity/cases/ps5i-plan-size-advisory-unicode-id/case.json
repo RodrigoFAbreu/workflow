@@ -1,0 +1,28 @@
+{
+  "id": "ps5i-plan-size-advisory-unicode-id",
+  "kind": "function",
+  "description": "unicode-id",
+  "function": {
+    "python": "workflow_state.plan_size_advisory",
+    "rust_op": "pure_state.plan_size_advisory",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": [
+        {
+          "id": "CP١"
+        },
+        {
+          "id": "É"
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

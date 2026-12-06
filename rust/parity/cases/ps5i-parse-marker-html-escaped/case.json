@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-parse-marker-html-escaped",
+  "kind": "function",
+  "description": "html-escaped",
+  "function": {
+    "python": "workflow_state.parse_marker",
+    "rust_op": "pure_state.parse_marker",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "&lt;!-- review-material-lifecycle: CURRENT --&gt;"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

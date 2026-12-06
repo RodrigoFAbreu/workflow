@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-document-level-unit-preamble-only-subs",
+  "kind": "function",
+  "description": "preamble-only-subs",
+  "function": {
+    "python": "parity_wrappers.ps7_document_level_unit",
+    "rust_op": "pure_state.document_level_unit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "preamble line\n\n## A\n\n<!-- review-material-lifecycle: CURRENT -->\n\n## B\n\nb\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

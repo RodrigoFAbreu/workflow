@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-plan-named-paths-anchor-lower",
+  "kind": "function",
+  "description": "anchor-lower",
+  "function": {
+    "python": "workflow_state.plan_named_paths",
+    "rust_op": "pure_state.plan_named_paths",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "<!-- cp1 -->\n**Files:** `a.py`\n<!-- /cp1 -->\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-historical-spans-title-no-nl",
+  "kind": "function",
+  "description": "title-no-nl",
+  "function": {
+    "python": "workflow_state._historical_spans",
+    "rust_op": "pure_state._historical_spans",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "# Title"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

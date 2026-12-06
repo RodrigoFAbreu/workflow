@@ -1,0 +1,20 @@
+{
+  "id": "ps5i-find-governing-version-occurrences-ctx-pr-underscore",
+  "kind": "function",
+  "description": "ctx-pr-underscore",
+  "function": {
+    "python": "parity_wrappers.ps7_find_governing_version_occurrences",
+    "rust_op": "pure_state.find_governing_version_occurrences",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "doc.md",
+    "plan_review lists \"1\" and \"2.1\" as versions."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

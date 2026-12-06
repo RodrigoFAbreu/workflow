@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-plan-named-paths-span-ends-at-line-break",
+  "kind": "function",
+  "description": "span-ends-at-line-break",
+  "function": {
+    "python": "workflow_state.plan_named_paths",
+    "rust_op": "pure_state.plan_named_paths",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "<!-- CP1 -->**Files:** `a.py`\n<!-- /CP1 -->"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

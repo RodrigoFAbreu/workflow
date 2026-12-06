@@ -1,0 +1,20 @@
+{
+  "id": "ps5i-check-narrative-content-hash-vt-doc",
+  "kind": "function",
+  "description": "hash-vt-doc",
+  "function": {
+    "python": "parity_wrappers.ps7_check_narrative_content",
+    "rust_op": "pure_state.check_narrative_content",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "#\u000bVT\n",
+    "doc"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

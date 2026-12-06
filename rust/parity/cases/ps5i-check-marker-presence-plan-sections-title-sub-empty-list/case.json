@@ -1,0 +1,20 @@
+{
+  "id": "ps5i-check-marker-presence-plan-sections-title-sub-empty-list",
+  "kind": "function",
+  "description": "title-sub-empty-list",
+  "function": {
+    "python": "workflow_state.check_marker_presence_plan_sections",
+    "rust_op": "pure_state.check_marker_presence_plan_sections",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "# T\n\n<!-- review-material-lifecycle: CURRENT -->\n\nintro\n\n## S1\n\nbody\n\n## S2\n\n<!-- review-material-lifecycle: HISTORICAL -->\n\nold\n",
+    []
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-historical-spans-title-marker-hist",
+  "kind": "function",
+  "description": "title-marker-hist",
+  "function": {
+    "python": "workflow_state._historical_spans",
+    "rust_op": "pure_state._historical_spans",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "# Title\n\n<!-- review-material-lifecycle: HISTORICAL -->\n\nIntro.\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

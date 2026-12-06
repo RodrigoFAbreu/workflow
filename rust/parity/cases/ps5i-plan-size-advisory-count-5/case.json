@@ -1,0 +1,37 @@
+{
+  "id": "ps5i-plan-size-advisory-count-5",
+  "kind": "function",
+  "description": "count-5",
+  "function": {
+    "python": "workflow_state.plan_size_advisory",
+    "rust_op": "pure_state.plan_size_advisory",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": [
+        {
+          "id": "CP0"
+        },
+        {
+          "id": "CP1"
+        },
+        {
+          "id": "CP2"
+        },
+        {
+          "id": "CP3"
+        },
+        {
+          "id": "CP4"
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

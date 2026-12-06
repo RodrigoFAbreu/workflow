@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-parse-marker-current",
+  "kind": "function",
+  "description": "current",
+  "function": {
+    "python": "workflow_state.parse_marker",
+    "rust_op": "pure_state.parse_marker",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "<!-- review-material-lifecycle: CURRENT -->"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ps5i-line-number-at-nel",
+  "kind": "function",
+  "description": "nel",
+  "function": {
+    "python": "workflow_state._line_number_at",
+    "rust_op": "pure_state._line_number_at",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "ab\nc",
+    4
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ps5i-check-marker-presence-plan-sections-names-doc-bare",
+  "kind": "function",
+  "description": "names-doc-bare",
+  "function": {
+    "python": "workflow_state.check_marker_presence_plan_sections",
+    "rust_op": "pure_state.check_marker_presence_plan_sections",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "# T\n\n### D-Alpha\n\n<!-- review-material-lifecycle: CURRENT -->\n\nx\n\n### D-Beta\n\ny\n\n## D-Alpha duplicate\n\nz\n\n### D-Gamma\n\n<!-- review-material-lifecycle: HISTORICAL -->\n\n#### D-Gamma child\n\nq\n\n### É word\n",
+    [
+      "D-Beta"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

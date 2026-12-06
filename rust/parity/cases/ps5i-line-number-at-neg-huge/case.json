@@ -1,0 +1,20 @@
+{
+  "id": "ps5i-line-number-at-neg-huge",
+  "kind": "function",
+  "description": "neg-huge",
+  "function": {
+    "python": "workflow_state._line_number_at",
+    "rust_op": "pure_state._line_number_at",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "a\nb\nc",
+    -100
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

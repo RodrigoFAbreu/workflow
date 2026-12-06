@@ -1,0 +1,20 @@
+{
+  "id": "ps5i-check-narrative-content-marker-two-in-first-doc",
+  "kind": "function",
+  "description": "marker-two-in-first-doc",
+  "function": {
+    "python": "parity_wrappers.ps7_check_narrative_content",
+    "rust_op": "pure_state.check_narrative_content",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "## S\n<!-- review-material-lifecycle: CURRENT --><!-- review-material-lifecycle: HISTORICAL -->\n",
+    "doc"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

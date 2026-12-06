@@ -1,0 +1,20 @@
+{
+  "id": "ps5i-find-applying-review-feedback-version-claims-cue-noref-v-only-nbsp",
+  "kind": "function",
+  "description": "cue-noref-v-only-nbsp",
+  "function": {
+    "python": "parity_wrappers.ps7_find_applying_review_feedback_version_claims",
+    "rust_op": "pure_state.find_applying_review_feedback_version_claims",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "doc.md",
+    "A claim: \"1\" / \"2.1\" only, about nothing."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

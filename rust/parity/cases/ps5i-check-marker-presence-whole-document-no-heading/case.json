@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-check-marker-presence-whole-document-no-heading",
+  "kind": "function",
+  "description": "no-heading",
+  "function": {
+    "python": "workflow_state.check_marker_presence_whole_document",
+    "rust_op": "pure_state.check_marker_presence_whole_document",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "just prose\nmore prose\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

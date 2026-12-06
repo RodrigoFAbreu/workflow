@@ -1,0 +1,22 @@
+{
+  "id": "ps5i-plan-files-advisory-anchored-null",
+  "kind": "function",
+  "description": "anchored-null",
+  "function": {
+    "python": "workflow_state.plan_files_advisory",
+    "rust_op": "pure_state.plan_files_advisory",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "<!-- CP1 -->\n**Files:** `a.py`\n<!-- /CP1 -->\n<!-- CP2 -->\n**Files:** `b.py`, `a.py`\n<!-- /CP2 -->\n",
+    {
+      "checkpoints": null
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

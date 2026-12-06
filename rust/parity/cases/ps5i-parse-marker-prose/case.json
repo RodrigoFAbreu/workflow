@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-parse-marker-prose",
+  "kind": "function",
+  "description": "prose",
+  "function": {
+    "python": "workflow_state.parse_marker",
+    "rust_op": "pure_state.parse_marker",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "no marker in this text at all"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

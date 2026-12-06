@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-first-nonblank-line-no-trailing-nl",
+  "kind": "function",
+  "description": "no-trailing-nl",
+  "function": {
+    "python": "workflow_state._first_nonblank_line",
+    "rust_op": "pure_state._first_nonblank_line",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "x"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

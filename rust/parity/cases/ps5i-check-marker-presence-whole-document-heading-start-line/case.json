@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-check-marker-presence-whole-document-heading-start-line",
+  "kind": "function",
+  "description": "heading-start-line",
+  "function": {
+    "python": "workflow_state.check_marker_presence_whole_document",
+    "rust_op": "pure_state.check_marker_presence_whole_document",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "text\n\n\n## A\n\nx\n\n## B\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

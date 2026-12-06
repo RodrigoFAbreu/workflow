@@ -1,0 +1,20 @@
+{
+  "id": "ps5i-line-number-at-newline-before-offset",
+  "kind": "function",
+  "description": "newline-before-offset",
+  "function": {
+    "python": "workflow_state._line_number_at",
+    "rust_op": "pure_state._line_number_at",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "a\nb",
+    2
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-parse-marker-historically",
+  "kind": "function",
+  "description": "historically",
+  "function": {
+    "python": "workflow_state.parse_marker",
+    "rust_op": "pure_state.parse_marker",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "<!-- review-material-lifecycle: HISTORICALLY -->"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

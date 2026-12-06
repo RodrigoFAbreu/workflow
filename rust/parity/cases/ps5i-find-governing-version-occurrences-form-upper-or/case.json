@@ -1,0 +1,20 @@
+{
+  "id": "ps5i-find-governing-version-occurrences-form-upper-or",
+  "kind": "function",
+  "description": "form-upper-or",
+  "function": {
+    "python": "parity_wrappers.ps7_find_governing_version_occurrences",
+    "rust_op": "pure_state.find_governing_version_occurrences",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "doc.md",
+    "See the the plan review protocol text: \"1\" OR \"2.1\" is listed."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

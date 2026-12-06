@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-document-level-unit-setext",
+  "kind": "function",
+  "description": "setext",
+  "function": {
+    "python": "parity_wrappers.ps7_document_level_unit",
+    "rust_op": "pure_state.document_level_unit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "Title\n=====\n\ntext\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

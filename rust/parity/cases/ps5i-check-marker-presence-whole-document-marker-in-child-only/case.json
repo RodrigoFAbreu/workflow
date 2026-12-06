@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-check-marker-presence-whole-document-marker-in-child-only",
+  "kind": "function",
+  "description": "marker-in-child-only",
+  "function": {
+    "python": "workflow_state.check_marker_presence_whole_document",
+    "rust_op": "pure_state.check_marker_presence_whole_document",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "## P\n\ntext\n\n### C\n\n<!-- review-material-lifecycle: HISTORICAL -->\n\nold\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

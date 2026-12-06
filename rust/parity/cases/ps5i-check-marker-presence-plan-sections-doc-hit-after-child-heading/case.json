@@ -1,0 +1,24 @@
+{
+  "id": "ps5i-check-marker-presence-plan-sections-doc-hit-after-child-heading",
+  "kind": "function",
+  "description": "doc-hit-after-child-heading",
+  "function": {
+    "python": "workflow_state.check_marker_presence_plan_sections",
+    "rust_op": "pure_state.check_marker_presence_plan_sections",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "### D-X\n\n<!-- review-material-lifecycle: CURRENT -->\n\nclean\n\n#### c\n\nclean\n\n### D-Z\n\nrevised revision 1 finding\n",
+    [
+      "### D-X",
+      "### D-Y",
+      "### D-Z"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
