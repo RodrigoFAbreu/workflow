@@ -747,8 +747,8 @@ and the cases `rust/parity/cases/git5g2-*`. Part 1 (#334) is independent of this
 - **Shared-code edits.** `git_transitions::verify_committed_plan_approval_state_blob_value` and
   `verify_committed_blob_sha256_value` take the pinned sha256 as a decoded value (a journal's
   `expected_post_state_sha256` and `fifth_member_sha256`): Python's `!=` (only an equal `str`
-  matches) and `str()` in the message; the `&str` functions call them, so their outputs do not
-  change. `git_transitions_5f_ops::g5f_frame` became `pub(crate)` and the 5f dispatch falls
+  matches, through the new `pinned_sha256_differs`) and `str()` in the message; the `&str`
+  functions call them, so their outputs do not change. `git_transitions_5f_ops::g5f_frame` became `pub(crate)` and the 5f dispatch falls
   through to the 5g-2 ops.
 - **Git calls.** `rev-parse HEAD` through `_run` (the journal's `pre_procedure_head`, the
   amendment's `HEAD`) and `commit -q -m "chore: adopt gate policy <digest_prefix>" -m
@@ -789,51 +789,55 @@ and the cases `rust/parity/cases/git5g2-*`. Part 1 (#334) is independent of this
   files snapshot of every case compares the written state and journal byte for byte.
 - **The transaction's witness.** The `request_plan_amendment_transaction` frame adds the
   amendment witness file after the call (it lives under `.git`, which the files snapshot leaves
-  out), so a rollback is compared: `git5g2-rpat-publish-fails-rolls-back` (the state directory
-  made read-only) restores the bootstrap `NONE` witness on both sides.
-- **Statements no case reaches (1 of 166).** `request_plan_amendment_transaction`'s `entry = {}`
-  after `LifecycleStateUnreadableError` (workflow_state.py:9001): the working state must be
-  readable by the transaction's own load and its item and history usable by
-  `request_plan_amendment`, yet unreadable to `_worktree_item_view` after the publish failed. A
-  non-object history entry under a witness whose sequence matches gets there, but the lifecycle
-  evaluation refuses every such fixture the cases tried first (a `RESOLVED` witness whose
-  resolution is not on `HEAD`); a UTF-8 byte-order mark is refused by the transaction's own load.
-  The branch is ported as the Python wrote it and is not claimed unreachable.
-- **`is_ancestor` after discovery.** The approval commit comes from `git log <base>..<head>`, so it
-  is always an ancestor of `head`; the `not _is_ancestor` half of the refusal is kept, and its
-  mutant is equivalent (below).
-- **Cases.** 306 `git5g2-*` cases in the full set (committed first, so the dropped ones stay
-  recoverable in the history), 286 after the trim of 20: a case is dropped when another case has
-  the same set of Python arcs and the same output (run paths and ids masked), unless its name
-  marks a boundary value or a byte shape (the 5f list), it is the base of a `-key-order` twin, or it
-  is the only case that kills a mutant (3 cases). The set holds 12 `*-key-order` twins. Python
-  coverage of the seven functions (line and arc trace of the Python side of every case, nested
-  functions included): 165 of 166 statements and 452 arcs with the full set, and the same 165 and
-  452 after the trim (the one is above).
+  out), read as `Path.read_text()` reads it on both sides (strict UTF-8, universal newlines, a
+  failed read raised out of the frame), so a rollback is compared:
+  `git5g2-rpat-publish-fails-rolls-back` (the state directory made read-only) restores the
+  bootstrap `NONE` witness on both sides, and `git5g2-x-unreadable-int` (a working history `[5]`
+  under a matching `RESOLVED` witness, the state directory read-only) leaves the `OPEN` seq-2
+  witness in place: the working view is unreadable after the failed publish, so `entry = {}`
+  (workflow_state.py:9001) and no rollback.
+- **The ancestor test after discovery is live.** `base_commit` is formatted into `git log
+  <base>..<head>`, so a `base_commit` of `side.` makes the symmetric range `side...<head>`, which
+  can discover an approval commit that exists only on `side`; `_is_ancestor` then refuses it
+  (`git5g2-z-rpa-approval-not-ancestor-symmetric-range`).
+- **Cases.** 306 `git5g2-*` cases in the first full set, trimmed to 286; the cross-review of #336
+  added 69 (committed whole first), trimmed to 61, so 347 cases are committed. A case is dropped
+  when another case has the same set of Python arcs and the same output (run paths and ids
+  masked), unless its name marks a boundary value or a byte shape (the 5f list), it is the base of
+  a `-key-order` twin, or it is the only case that kills a mutant (3 cases); the second trim
+  touched only the added cases. The set holds 12 `*-key-order` twins. Python coverage of the
+  seven functions (line and arc trace of the Python side of every case, nested functions
+  included): 166 of 166 statements and 459 arcs with the full set, and the same after the trim.
 - **Mutants.** 144 hand-written Rust mutants (operators, type checks, evaluation order, refusal
   classes and texts, key order, seams); the 3 that did not compile were replaced by compiling
-  variants. The full set kills 129, the kept set the same 129; 2 more (`len()` of a `str` in bytes
-  and of a dict as 0) are killed only by the unit tests of `git_transitions_5g2.rs`. Of the 13
-  left, 11 are equivalent over the whole domain: the committed state read as a list or any other
-  non-dict (both answer `None`); `tuple()` before the path-set check (the callee builds the same
-  set from any iterable and raises the same `TypeError` for a non-iterable); setting
-  `active_work_item_id` to the equal id it already holds; a non-dict existing entry taking the
-  creation branch (its `.get("phase")` raised before); the ancestor test after discovery (`git log
-  base..head` lists only ancestors of `head`); a `None` approval commit counted reachable (the
-  `let`-`else` refuses it anyway); the evidence's `witness_seq` taken from the expected previous
-  sequence (a validated `NONE` witness has sequence 0: `_validate_witness` enforces it);
-  the witness's `requested_at` taken from `now` (`request_plan_amendment` writes `now` there);
-  a trailing space in the adoption subject (`git commit -m` strips trailing whitespace); and, in
-  the absence of a concurrent writer or an I/O fault, the second `git show` of the verification
-  propagating its `CalledProcessError` (the first one of the same `commit:path` succeeded in the
-  same call) and dropping the journal's directory `fsync`. Two survive and are not equivalent:
-  comparing the pinned sha256 by its `str()` (a kill needs a state blob whose sha256 is 64
-  decimal digits, pinned as an `int`), and ignoring a failed witness rollback (a kill needs the
-  rollback write to fail after the state publish failed; the harness cannot make the claims
-  directory under `.git` read-only).
+  variants. The full set kills 131, the kept set the same 131; 5 more are killed only by unit
+  tests: `len()` of a `str` in bytes and of a dict as 0 (`git_transitions_5g2.rs`), comparing the
+  pinned sha256 by its `str()` (`git_transitions::pinned_sha256_differs`, an `int` of 64 ones
+  against the `str` of 64 ones; no case can reach it, it needs a state blob whose sha256 is 64
+  decimal digits), the second `git show` of the verification propagating its
+  `CalledProcessError` (not killable by cases: it needs the object store to change between the two
+  reads of the same `commit:path`, outside D-007; `tests/git_transitions_5g2_calls.rs` scripts a
+  `FakeGit` whose second `show` fails and pins the `({exc})` text), and ignoring a failed witness
+  rollback (both the state publish and the rollback stage temp files beside their targets, and a
+  case cannot fail one directory and not the other in the right order; the same test file runs
+  the `rpat-publish-fails-rolls-back` fixture with a `TempRoot` that refuses the state's temp with
+  `EACCES` and every later one with `ENOSPC`, and asserts the rollback's `ENOSPC` replaces the
+  publish's `EACCES`). The other 8 are equivalent over the whole domain: the committed state read
+  as a list or any other non-dict (both answer `None`); `tuple()` before the path-set check (the
+  callee builds the same set from any iterable and raises the same `TypeError` for a
+  non-iterable); setting `active_work_item_id` to the equal id it already holds; a non-dict
+  existing entry taking the creation branch (its `.get("phase")` raised before); a `None`
+  approval commit counted reachable (the `let`-`else` refuses it anyway); the evidence's
+  `witness_seq` taken from the expected previous sequence (a validated `NONE` witness has sequence
+  0: `_validate_witness` enforces it); the witness's `requested_at` taken from `now`
+  (`request_plan_amendment` writes `now` there); and a trailing space in the adoption subject
+  (`git commit -m` strips trailing whitespace). Dropping the journal's directory `fsync` is not
+  equivalent: with the parent at `0o300` the temp file and the link succeed and
+  `os.open(parent, O_RDONLY)` refuses (`git5g2-y-journal-parent-no-read`).
 - **Unit tests.** `git_transitions_5g2.rs` pins the base64 encoder, `len()` and the `setdefault` /
   item-assignment helpers (their key order against Python's `json.dumps(indent=2)` text and their
-  refusal texts).
+  refusal texts); `git_transitions.rs` the pinned-sha256 predicate; `tests/git_transitions_5g2_calls.rs`
+  the two failures above.
 - **DIV sites.** No new site: no set of `str` is iterated in hash order (the journal's sets are
   membership only, `sorted()` everywhere else); floats and lone surrogates stay outside the domain
   (`DIV-FLOAT`, `DIV-LONE-SURROGATE`).
