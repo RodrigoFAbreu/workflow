@@ -1,0 +1,27 @@
+{
+  "id": "ps5j-build-activated-config-plain-plain-21",
+  "kind": "function",
+  "description": "plain-21",
+  "function": {
+    "python": "workflow_state.build_activated_config",
+    "rust_op": "pure_state.build_activated_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "default_workflow_version": "1",
+      "supported_versions": [
+        "1",
+        "2.1"
+      ]
+    },
+    "2.1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

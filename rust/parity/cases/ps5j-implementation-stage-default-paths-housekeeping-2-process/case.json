@@ -1,0 +1,23 @@
+{
+  "id": "ps5j-implementation-stage-default-paths-housekeeping-2-process",
+  "kind": "function",
+  "description": "paths-housekeeping-2-process",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered__implementation_stage_default",
+    "rust_op": "pure_state.ordered__implementation_stage_default",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "process",
+    "docs/ai-workflow/registry/wi-artifacts.json",
+    "README.md",
+    "docs/PROJECT_BRIEF.md",
+    "docs/TECHNICAL_DECISIONS.md"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

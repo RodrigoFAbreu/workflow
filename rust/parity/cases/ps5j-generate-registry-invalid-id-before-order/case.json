@@ -1,0 +1,28 @@
+{
+  "id": "ps5j-generate-registry-invalid-id-before-order",
+  "kind": "function",
+  "description": "invalid-id-before-order",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_generate_registry",
+    "rust_op": "pure_state.ordered_generate_registry",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "Bad",
+    1,
+    [
+      {
+        "id": "B",
+        "depends_on": [
+          "A"
+        ]
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

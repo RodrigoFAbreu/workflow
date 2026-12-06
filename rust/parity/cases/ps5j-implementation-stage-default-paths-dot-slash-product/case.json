@@ -1,0 +1,23 @@
+{
+  "id": "ps5j-implementation-stage-default-paths-dot-slash-product",
+  "kind": "function",
+  "description": "paths-dot-slash-product",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered__implementation_stage_default",
+    "rust_op": "pure_state.ordered__implementation_stage_default",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "product",
+    "docs/ai-workflow/registry/wi-artifacts.json",
+    "./p",
+    "p",
+    "../p"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,23 @@
+{
+  "id": "ps5j-implementation-stage-default-paths-plan-protected-registry-product",
+  "kind": "function",
+  "description": "paths-plan-protected-registry-product",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered__implementation_stage_default",
+    "rust_op": "pure_state.ordered__implementation_stage_default",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "product",
+    "docs/ai-workflow/registry/wi-artifacts.json",
+    "p",
+    "docs/ai-workflow/registry/workflow-v2-1-core-registry.json",
+    "docs/ai-workflow/requirements/workflow-v2-1-core-mapping.json"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

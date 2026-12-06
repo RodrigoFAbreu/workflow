@@ -1,0 +1,26 @@
+#str
+{
+  "plan_stage": {
+    "excluded_prefixes": {
+      "a/": "1",
+      "docs/items/": "the declared backlog's item pages (`detail` is always under this prefix) -- repository territory a consumer edits, never this item's own deliverable (workflow-2.17.0 D-Classify)"
+    },
+    "excluded_paths": {
+      "a": "1",
+      "docs/backlog.yaml": "the repository's declared backlog file or its generated roadmap page -- repository territory that acceptance edits (workflow-2.17.0 D-Classify), never this item's own deliverable",
+      "docs/ROADMAP.md": "the repository's declared backlog file or its generated roadmap page -- repository territory that acceptance edits (workflow-2.17.0 D-Classify), never this item's own deliverable"
+    },
+    "protected_paths": []
+  },
+  "implementation_stage": {
+    "excluded_prefixes": {
+      "b/": "2",
+      "docs/items/": "the declared backlog's item pages (`detail` is always under this prefix) -- repository territory a consumer edits, never this item's own deliverable (workflow-2.17.0 D-Classify)"
+    },
+    "excluded_paths": {
+      "b": "2",
+      "docs/backlog.yaml": "the repository's declared backlog file or its generated roadmap page -- repository territory that acceptance edits (workflow-2.17.0 D-Classify), never this item's own deliverable",
+      "docs/ROADMAP.md": "the repository's declared backlog file or its generated roadmap page -- repository territory that acceptance edits (workflow-2.17.0 D-Classify), never this item's own deliverable"
+    }
+  }
+}

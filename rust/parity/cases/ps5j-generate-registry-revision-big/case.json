@@ -1,0 +1,25 @@
+{
+  "id": "ps5j-generate-registry-revision-big",
+  "kind": "function",
+  "description": "revision-big",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_generate_registry",
+    "rust_op": "pure_state.ordered_generate_registry",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    1000000000000000000000000000000,
+    [
+      {
+        "id": "A"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ps5j-build-rolled-back-config-unicode-keys-to-22",
+  "kind": "function",
+  "description": "unicode-keys-to-22",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_build_rolled_back_config",
+    "rust_op": "pure_state.ordered_build_rolled_back_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "é": 1,
+      "default_workflow_version": "1",
+      "😀": [
+        true
+      ],
+      "supported_versions": [
+        "1"
+      ]
+    },
+    "2.2"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

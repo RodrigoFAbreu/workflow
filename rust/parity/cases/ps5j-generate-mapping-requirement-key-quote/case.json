@@ -1,0 +1,41 @@
+{
+  "id": "ps5j-generate-mapping-requirement-key-quote",
+  "kind": "function",
+  "description": "requirement-key-quote",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_generate_mapping",
+    "rust_op": "pure_state.ordered_generate_mapping",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    {
+      "it's": {
+        "checkpoint_ids": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  ],
+  "kwargs": {
+    "registry": {
+      "checkpoints": [
+        {
+          "id": "A"
+        },
+        {
+          "id": "B",
+          "depends_on": [
+            "A"
+          ]
+        }
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

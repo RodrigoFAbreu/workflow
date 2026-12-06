@@ -1,0 +1,31 @@
+{
+  "id": "ps5j-generate-registry-checkpoints-unicode-ids",
+  "kind": "function",
+  "description": "checkpoints-unicode-ids",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_generate_registry",
+    "rust_op": "pure_state.ordered_generate_registry",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    3,
+    [
+      {
+        "id": "É"
+      },
+      {
+        "id": "😀",
+        "depends_on": [
+          "É"
+        ]
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

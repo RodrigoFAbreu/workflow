@@ -1,0 +1,24 @@
+{
+  "id": "ps5j-build-activated-config-default-version-default-big",
+  "kind": "function",
+  "description": "default-version-default-big",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_build_activated_config",
+    "rust_op": "pure_state.ordered_build_activated_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "default_workflow_version": 1000000000000000000000000000000,
+      "supported_versions": [
+        "1"
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

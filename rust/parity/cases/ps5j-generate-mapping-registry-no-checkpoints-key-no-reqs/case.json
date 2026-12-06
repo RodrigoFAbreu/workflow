@@ -1,0 +1,22 @@
+{
+  "id": "ps5j-generate-mapping-registry-no-checkpoints-key-no-reqs",
+  "kind": "function",
+  "description": "registry-no-checkpoints-key-no-reqs",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_generate_mapping",
+    "rust_op": "pure_state.ordered_generate_mapping",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    {}
+  ],
+  "kwargs": {
+    "registry": {}
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

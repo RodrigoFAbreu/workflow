@@ -1,0 +1,24 @@
+{
+  "id": "ps5j-generate-artifacts-declarations-paths-prefix-like-product",
+  "kind": "function",
+  "description": "paths-prefix-like-product",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_generate_artifacts_declarations",
+    "rust_op": "pure_state.ordered_generate_artifacts_declarations",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    "scripts/x.py",
+    ".claude/commands/c.md",
+    "app/Main.kt"
+  ],
+  "kwargs": {
+    "work_item_type": "product"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

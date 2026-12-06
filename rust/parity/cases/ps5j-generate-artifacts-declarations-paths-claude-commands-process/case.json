@@ -1,0 +1,24 @@
+{
+  "id": "ps5j-generate-artifacts-declarations-paths-claude-commands-process",
+  "kind": "function",
+  "description": "paths-claude-commands-process",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_generate_artifacts_declarations",
+    "rust_op": "pure_state.ordered_generate_artifacts_declarations",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    ".claude/commands/",
+    "scripts/",
+    "docs/ai-workflow/dry-run/"
+  ],
+  "kwargs": {
+    "work_item_type": "process"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

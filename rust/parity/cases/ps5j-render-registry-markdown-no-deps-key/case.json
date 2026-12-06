@@ -1,0 +1,28 @@
+{
+  "id": "ps5j-render-registry-markdown-no-deps-key",
+  "kind": "function",
+  "description": "no-deps-key",
+  "function": {
+    "python": "workflow_state.render_registry_markdown",
+    "rust_op": "pure_state.render_registry_markdown",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": [
+        {
+          "id": "A",
+          "name": "n",
+          "complexity": "S",
+          "session_target": "1"
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

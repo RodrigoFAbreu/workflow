@@ -1,0 +1,27 @@
+{
+  "id": "ps5j-generate-registry-revision-dict",
+  "kind": "function",
+  "description": "revision-dict",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_generate_registry",
+    "rust_op": "pure_state.ordered_generate_registry",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    {
+      "a": 1
+    },
+    [
+      {
+        "id": "A"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

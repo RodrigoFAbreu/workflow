@@ -1,0 +1,25 @@
+{
+  "id": "ps5j-generate-registry-kwargs",
+  "kind": "function",
+  "description": "kwargs",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_generate_registry",
+    "rust_op": "pure_state.ordered_generate_registry",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "work_item_id": "wi",
+    "plan_revision": 2,
+    "checkpoints": [
+      {
+        "id": "A"
+      }
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

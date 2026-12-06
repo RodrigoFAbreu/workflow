@@ -1,0 +1,29 @@
+{
+  "id": "ps5j-build-activated-config-unicode-keys-to-21",
+  "kind": "function",
+  "description": "unicode-keys-to-21",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_build_activated_config",
+    "rust_op": "pure_state.ordered_build_activated_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "é": 1,
+      "default_workflow_version": "1",
+      "😀": [
+        true
+      ],
+      "supported_versions": [
+        "1"
+      ]
+    },
+    "2.1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

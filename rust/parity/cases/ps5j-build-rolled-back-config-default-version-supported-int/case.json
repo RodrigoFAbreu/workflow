@@ -1,0 +1,22 @@
+{
+  "id": "ps5j-build-rolled-back-config-default-version-supported-int",
+  "kind": "function",
+  "description": "default-version-supported-int",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_build_rolled_back_config",
+    "rust_op": "pure_state.ordered_build_rolled_back_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "default_workflow_version": "1",
+      "supported_versions": 5
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

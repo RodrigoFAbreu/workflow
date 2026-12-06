@@ -1,0 +1,24 @@
+{
+  "id": "ps5j-generate-artifacts-declarations-paths-housekeeping-2-process",
+  "kind": "function",
+  "description": "paths-housekeeping-2-process",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_generate_artifacts_declarations",
+    "rust_op": "pure_state.ordered_generate_artifacts_declarations",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    "README.md",
+    "docs/PROJECT_BRIEF.md",
+    "docs/TECHNICAL_DECISIONS.md"
+  ],
+  "kwargs": {
+    "work_item_type": "process"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

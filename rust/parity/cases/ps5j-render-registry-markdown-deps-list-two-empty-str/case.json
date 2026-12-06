@@ -1,0 +1,32 @@
+{
+  "id": "ps5j-render-registry-markdown-deps-list-two-empty-str",
+  "kind": "function",
+  "description": "deps-list-two-empty-str",
+  "function": {
+    "python": "workflow_state.render_registry_markdown",
+    "rust_op": "pure_state.render_registry_markdown",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": [
+        {
+          "id": "A",
+          "name": "n",
+          "depends_on": [
+            "",
+            ""
+          ],
+          "complexity": "S",
+          "session_target": "1"
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,31 @@
+{
+  "id": "ps5j-generate-registry-checkpoints-none-id",
+  "kind": "function",
+  "description": "checkpoints-none-id",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_generate_registry",
+    "rust_op": "pure_state.ordered_generate_registry",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    3,
+    [
+      {
+        "id": null
+      },
+      {
+        "id": "B",
+        "depends_on": [
+          null
+        ]
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

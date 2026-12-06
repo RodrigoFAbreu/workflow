@@ -1,0 +1,25 @@
+{
+  "id": "ps5j-build-activated-config-target-int-at-itself",
+  "kind": "function",
+  "description": "target-int-at-itself",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_build_activated_config",
+    "rust_op": "pure_state.ordered_build_activated_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "default_workflow_version": 21,
+      "supported_versions": [
+        "1"
+      ]
+    },
+    21
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,23 @@
+{
+  "id": "ps5j-implementation-stage-default-own-product-build-process",
+  "kind": "function",
+  "description": "own-product-build-process",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered__implementation_stage_default",
+    "rust_op": "pure_state.ordered__implementation_stage_default",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "process",
+    "build.gradle.kts",
+    "docs/plan.md",
+    "docs/registry.json",
+    "docs/mapping.json"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

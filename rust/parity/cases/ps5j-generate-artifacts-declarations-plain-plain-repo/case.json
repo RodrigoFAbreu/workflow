@@ -1,0 +1,25 @@
+{
+  "id": "ps5j-generate-artifacts-declarations-plain-plain-repo",
+  "kind": "function",
+  "description": "plain-repo",
+  "function": {
+    "python": "workflow_state.generate_artifacts_declarations",
+    "rust_op": "pure_state.generate_artifacts_declarations",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    "docs/plan.md",
+    "docs/registry.json",
+    "docs/mapping.json"
+  ],
+  "kwargs": {
+    "work_item_type": "process",
+    "repo_root": "."
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

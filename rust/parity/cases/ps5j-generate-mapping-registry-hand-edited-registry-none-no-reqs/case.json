@@ -1,0 +1,22 @@
+{
+  "id": "ps5j-generate-mapping-registry-hand-edited-registry-none-no-reqs",
+  "kind": "function",
+  "description": "registry-hand-edited-registry-none-no-reqs",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_generate_mapping",
+    "rust_op": "pure_state.ordered_generate_mapping",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    {}
+  ],
+  "kwargs": {
+    "registry": null
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
