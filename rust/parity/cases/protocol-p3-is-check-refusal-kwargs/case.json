@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p3-is-check-refusal-kwargs",
+  "kind": "function",
+  "description": "kwargs",
+  "function": {
+    "python": "parity_wrappers.protocol_is_check_refusal",
+    "rust_op": "protocol._is_check_refusal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "exc": {
+      "class": "ValueError",
+      "message": "v"
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

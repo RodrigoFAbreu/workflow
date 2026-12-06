@@ -1,0 +1,35 @@
+{
+  "id": "protocol-p3-default-version-check-default-22",
+  "kind": "function",
+  "description": "default-22",
+  "function": {
+    "python": "parity_wrappers.protocol_default_version_check",
+    "rust_op": "protocol._default_version_check",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "default_workflow_version": "2.2",
+      "supported_versions": [
+        "1",
+        "2.1",
+        "2.2"
+      ]
+    },
+    [
+      {
+        "id": "config_valid",
+        "status": "pass",
+        "detail": "x"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

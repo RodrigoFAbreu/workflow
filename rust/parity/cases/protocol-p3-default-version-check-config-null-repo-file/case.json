@@ -1,0 +1,41 @@
+{
+  "id": "protocol-p3-default-version-check-config-null-repo-file",
+  "kind": "function",
+  "description": "config-null-repo-file",
+  "function": {
+    "python": "parity_wrappers.protocol_default_version_check",
+    "rust_op": "protocol._default_version_check",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    null,
+    [
+      {
+        "id": "config_valid",
+        "status": "pass",
+        "detail": "x"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "commit\n",
+        "files": {
+          "f-base": "base\n"
+        }
+      }
+    ],
+    "untracked": {
+      "docs/ai-workflow/WORKFLOW_CONFIG.json": "{\n  \"schema_version\": 1,\n  \"default_workflow_version\": \"2.1\",\n  \"supported_versions\": [\n    \"1\",\n    \"2.1\"\n  ]\n}\n"
+    }
+  }
+}

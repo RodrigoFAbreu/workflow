@@ -1,0 +1,25 @@
+{
+  "id": "protocol-p3-is-check-refusal-protocol-error",
+  "kind": "function",
+  "description": "protocol-error",
+  "function": {
+    "python": "parity_wrappers.protocol_is_check_refusal",
+    "rust_op": "protocol._is_check_refusal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "protocol_error": {
+        "code": "state_unreadable",
+        "message": "no",
+        "native": null
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

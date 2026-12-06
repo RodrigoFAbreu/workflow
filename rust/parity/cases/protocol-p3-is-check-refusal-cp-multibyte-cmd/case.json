@@ -1,0 +1,29 @@
+{
+  "id": "protocol-p3-is-check-refusal-cp-multibyte-cmd",
+  "kind": "function",
+  "description": "cp-multibyte-cmd",
+  "function": {
+    "python": "parity_wrappers.protocol_is_check_refusal",
+    "rust_op": "protocol._is_check_refusal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "called_process": {
+        "returncode": 1,
+        "cmd": [
+          "git",
+          "log",
+          "é２..HEAD"
+        ],
+        "stderr": "é"
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

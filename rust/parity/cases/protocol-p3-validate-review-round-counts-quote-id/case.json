@@ -1,0 +1,25 @@
+{
+  "id": "protocol-p3-validate-review-round-counts-quote-id",
+  "kind": "function",
+  "description": "quote-id",
+  "function": {
+    "python": "workflow_state.validate_review_round_counts",
+    "rust_op": "protocol.validate_review_round_counts",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "it's": {
+          "review_round_counts": []
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

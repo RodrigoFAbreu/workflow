@@ -1,0 +1,53 @@
+{
+  "id": "protocol-p3-prove-id-null-committed-items-null",
+  "kind": "function",
+  "description": "id-null-committed-items-null",
+  "function": {
+    "python": "parity_wrappers.protocol_prove_checkpoint_completions",
+    "rust_op": "protocol.prove_checkpoint_completions",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": null,
+      "checkpoints": {
+        "CP1": {
+          "status": "COMPLETE"
+        }
+      }
+    },
+    ".",
+    "{{sha:base}}"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "commit\n",
+        "files": {
+          "f-base": "base\n"
+        }
+      },
+      {
+        "id": "n1",
+        "message": "commit\n\nWorkflow-Checkpoint: CP1\n",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": null\n}\n"
+        }
+      },
+      {
+        "id": "n2",
+        "message": "commit\n\nWorkflow-Checkpoint: CP1\n",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": null\n}\n"
+        }
+      }
+    ]
+  }
+}

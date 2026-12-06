@@ -1,0 +1,19 @@
+{
+  "id": "protocol-p3-op-verify-no-repo-config-21",
+  "kind": "function",
+  "description": "no-repo-config-21",
+  "function": {
+    "python": "parity_wrappers.protocol_op_verify",
+    "rust_op": "protocol.op_verify",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

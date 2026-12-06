@@ -1,0 +1,37 @@
+{
+  "id": "protocol-p3-default-version-check-skip-other-ids",
+  "kind": "function",
+  "description": "skip-other-ids",
+  "function": {
+    "python": "parity_wrappers.protocol_default_version_check",
+    "rust_op": "protocol._default_version_check",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "default_workflow_version": "2.1",
+      "supported_versions": [
+        "1",
+        "2.1"
+      ]
+    },
+    [
+      {
+        "id": "state_valid",
+        "status": "pass"
+      },
+      {
+        "id": "gate_policy",
+        "status": "pass"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

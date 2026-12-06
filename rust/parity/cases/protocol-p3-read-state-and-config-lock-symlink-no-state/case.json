@@ -1,0 +1,19 @@
+{
+  "id": "protocol-p3-read-state-and-config-lock-symlink-no-state",
+  "kind": "function",
+  "description": "lock-symlink-no-state",
+  "function": {
+    "python": "parity_wrappers.protocol_read_state_and_config",
+    "rust_op": "protocol.read_state_and_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}
