@@ -25,7 +25,7 @@ class AffectedCratesTest(unittest.TestCase):
         return ac.affected(list(paths), DEPS, DIRS)
 
     def test_the_real_workspace_graph(self):
-        self.assertEqual(DEPS["workflow-core"], set())
+        self.assertEqual(DEPS["workflow-core"], {"workflow-pyast"})
         for name in ("workflow", "workflow-manager", "workflow-controller"):
             self.assertEqual(DEPS[name], {"workflow-core"})
         self.assertEqual(DEPS["workflow-pyast"], set())
@@ -39,10 +39,9 @@ class AffectedCratesTest(unittest.TestCase):
         self.assertEqual(self.run_for("rust/crates/workflow-core/src/lib.rs")["crates"],
                          ["workflow", "workflow-controller", "workflow-core", "workflow-manager"])
 
-    def test_pyast_alone(self):
-        # workflow-pyast depends on nothing and nothing depends on it yet (D-017).
-        self.assertEqual(self.run_for("rust/crates/workflow-pyast/src/lexer.rs"),
-                         {"crates": ["workflow-pyast"], "all": False})
+    def test_pyast_pulls_in_core_and_its_dependents(self):
+        # workflow-core depends on workflow-pyast (the pyast parity ops, D-017).
+        self.assertEqual(self.run_for("rust/crates/workflow-pyast/src/lexer.rs")["crates"], ALL)
 
     def test_a_workspace_file_means_all(self):
         for path in ("rust/Cargo.toml", "rust/Cargo.lock", "rust/rust-toolchain.toml",
@@ -69,7 +68,7 @@ class AffectedCratesTest(unittest.TestCase):
         # every crate that depends on workflow-core, and the parity corpus). The release source
         # payload/scripts/ is read by nothing under rust/, so it selects nothing.
         # workflow-core and every crate that depends on it, directly or not; a crate that
-        # does not depend on workflow-core (workflow-pyast, until it is wired in) is untouched.
+        # does not depend on workflow-core (workflow-pyast) is untouched.
         readers = {"workflow-core"}
         while True:
             more = {name for name, deps in DEPS.items() if deps & readers} - readers

@@ -18,7 +18,7 @@ that interpreter: it is the differential oracle of every test below.
 | A | tokenizer, token tables, Unicode data, token-level differential harness | done |
 | B | generated PEG parser (generator under `rust/codegen/`), AST and `walk`, the parser runtime | done |
 | C | error-pass verification (`invalid_*` messages, `pegen_errors.c` locations), limits, fuzzers | planned |
-| D | parity shim ops `pyast.parse` / `pyast.walk`, cases | planned |
+| D | parity shim ops `pyast.parse` / `pyast.walk`, cases | done |
 
 ## Layout
 
@@ -139,6 +139,38 @@ dropping the AST never recurse.
 The second pass and the error helpers are ported, and today 56 of the 15,784
 rejected sources of the full corpus differ from CPython; `parse_python.rs`
 reports them without failing.
+
+## Parity ops
+
+`workflow-core` depends on this crate for the parity shim
+(`workflow-core-parity-shim`, `src/pyast_ops.rs`); the Python side is
+`pyast_parse` and `pyast_walk` in `rust/parity/adapters/parity_wrappers.py`,
+which run `ast.parse(source, filename=...)` as `_static_import_closure` does,
+under `warnings.catch_warnings(record=True)` with the filter `"always"`.
+
+- `pyast.parse(source, filename)` answers `{ok, error, warnings, walk,
+  payloads}`: `error` is `{class, str, lineno}` for a `SyntaxError` or
+  subclass (else `null`), `warnings` every warning as `[category, lineno,
+  message]` in emission order, `walk` the class names `ast.walk` visits in
+  order, and `payloads` what the closure reads, in walk order: `["Import",
+  [names]]`, `["ImportFrom", module, level]`, `["Call", "Attribute" | "Name" |
+  <class>, attr | id | null]`. Any other exception (`MemoryError` at the depth
+  limit, `ValueError`, `UnicodeDecodeError`) is the exception frame.
+- `pyast.walk(source, filename)` answers `[[class, detail]]` for every node
+  `ast.walk` visits (a name, an attribute, an alias, a module and level, a
+  def's name, an argument name, a constant's type); the parse's exception is
+  the exception frame.
+
+`SyntaxError.text` and `.offset` are not answered: CPython reads the error line
+from the file named `filename` when that file exists on disk, the port from the
+source, and the closure uses only `str(exc)` (with the class and line, all an
+error answers). No divergence entry is needed for fields nothing observes.
+
+The cases are `rust/parity/cases/pyast-*`, written by
+`tools/gen_parity_cases.py` (absolute, relative and dynamic imports, the first
+hit in breadth-first order, syntax errors, warnings, NUL, a BOM, the digit
+limit, the `MAXSTACK` `MemoryError` frame, `ValueError`, `UnicodeDecodeError`,
+a real Workflow file, and seeded mutants).
 
 ## Unicode data
 
