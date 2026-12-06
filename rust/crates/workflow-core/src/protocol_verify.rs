@@ -762,6 +762,30 @@ mod tests {
     }
 
     #[test]
+    fn the_state_read_shares_the_lock_and_never_creates_it() {
+        use std::sync::mpsc;
+        use std::time::Duration;
+        let root = crate::testdir::TestDir::new("p3-shared-lock");
+        std::fs::create_dir_all(root.join("docs/ai-workflow")).unwrap();
+        std::fs::write(root.join(c::DEFAULT_STATE_PATH), "{}").unwrap();
+        // absent: read without a lock, and the lock is not created
+        assert!(read_state_and_config(&root).is_ok());
+        assert!(!root.join(c::STATE_LOCK_PATH).exists());
+        // a reader holding LOCK_SH does not block a second reader (an exclusive lock would)
+        std::fs::create_dir_all(root.join(".ai-review/runtime")).unwrap();
+        std::fs::write(root.join(c::STATE_LOCK_PATH), "").unwrap();
+        let holder = std::fs::File::open(root.join(c::STATE_LOCK_PATH)).unwrap();
+        holder.lock_shared().unwrap();
+        let (tx, rx) = mpsc::channel();
+        let path = root.to_path_buf();
+        std::thread::spawn(move || {
+            let _ = tx.send(read_state_and_config(&path).is_ok());
+        });
+        assert_eq!(rx.recv_timeout(Duration::from_secs(10)), Ok(true));
+        drop(holder);
+    }
+
+    #[test]
     fn start_descendant_without_a_start_runs_no_git() {
         let git = FakeGit::new();
         let starts = json!({"a": "s"});
