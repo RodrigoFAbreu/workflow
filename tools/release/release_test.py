@@ -2474,7 +2474,7 @@ def _expression(expr: str, context: dict):
     `&&`, `||` and parentheses: every `if:` and `with:` expression of ci.yml and the gate.
     `&&` and `||` return an operand, as in Actions. Anything else is refused."""
     out = []
-    for token in re.findall(r"'[^']*'|&&|\|\||==|!=|!|\(|\)|[A-Za-z_][\w.-]*|\S", expr):
+    for token in re.findall(r"'[^']*'|&&|\|\||==|!=|!|\(|\)|[A-Za-z_][\w.-]*|\d+|\S", expr):
         if token == "&&":
             out.append(" and ")
         elif token == "||":
@@ -2485,6 +2485,8 @@ def _expression(expr: str, context: dict):
             out.append(token)
         elif token in ("true", "false"):
             out.append(token.title())
+        elif token.isdigit():
+            out.append(token)
         elif token == "always":
             out.append("_always")
         elif re.fullmatch(r"(github|inputs|needs)\.[\w.-]+", token):
@@ -3413,35 +3415,97 @@ class RustWorkflowTest(unittest.TestCase):
                       "          name: parity-report-${{ matrix.shard }}\n"
                       "          path: ${{ runner.temp }}/parity-reports/\n"
                       "          if-no-files-found: error\n", job)
+        self.assertIn("          FULL: ${{ needs.changes.outputs.parity-full }}\n", job)
+        # Two commits, for `parity.py changed HEAD^1 HEAD` on a pull request's merge ref.
+        self.assertIn("      - uses: actions/checkout@v4\n        with:\n          fetch-depth: 2\n", job)
         script = _step_script(job, "Parity shard")
         self.assertIn('python3 rust/parity/parity.py "$command" rust/parity/cases '
-                      '--shard "$SHARD/$SHARDS" \\\n'
+                      '--shard "$SHARD/$SHARDS" "${selection[@]}" \\\n'
                       '    --jobs "$(nproc)" --require-rust --report "$reports/$command-$SHARD.json" '
                       '|| status=1\n',
                       script)
+        self.assertIn('echo "parity.py $command: $((SECONDS - start)) s"\n', script)
         self.assertNotIn("|| true", script)
         # Run the step with a stand-in python3: `both` and `check` both run, in that order, on
-        # this shard's slice, and a failure of either fails the step.
+        # this shard's slice, and a failure of either fails the step. `both` runs every case
+        # unless FULL is exactly false; then `changed` selects its cases first, and a failure
+        # to select fails the step before anything runs.
         with tempfile.TemporaryDirectory() as tmp:
             bin_dir = Path(tmp) / "bin"
             bin_dir.mkdir()
             (bin_dir / "python3").write_text(
                 '#!/bin/bash\necho "$*" >> "$LOG"\n[ "$2" != "$FAIL" ]\n')
             (bin_dir / "python3").chmod(0o755)
-            for fail, code in (("", 0), ("both", 1), ("check", 1)):
-                with self.subTest(fail=fail):
-                    log = Path(tmp) / f"log-{fail}"
+            selected = f"--cases-from {re.escape(tmp)}/live-cases.txt "
+            for full, fail, code in (("true", "", 0), ("", "", 0), ("true", "both", 1),
+                                     ("true", "check", 1), ("false", "", 0), ("false", "both", 1),
+                                     ("false", "check", 1), ("false", "changed", 1)):
+                with self.subTest(full=full, fail=fail):
+                    log = Path(tmp) / f"log-{full}-{fail}"
                     proc = subprocess.run(
                         ["bash", "-eo", "pipefail", "-c", script], capture_output=True, text=True,
                         env=dict(os.environ, PATH=f"{bin_dir}:{os.environ['PATH']}", LOG=str(log),
-                                 FAIL=fail, SHARD="2", SHARDS="3", RUNNER_TEMP=tmp))
+                                 FAIL=fail, FULL=full, SHARD="2", SHARDS="3", RUNNER_TEMP=tmp))
                     self.assertEqual(proc.returncode, code, proc.stdout + proc.stderr)
                     calls = log.read_text().splitlines()
+                    if full == "false":
+                        self.assertEqual(calls[0], "rust/parity/parity.py changed HEAD^1 HEAD "
+                                                   f"rust/parity/cases --out {tmp}/live-cases.txt")
+                        calls = calls[1:]
+                        if fail == "changed":
+                            self.assertEqual(calls, [])
+                            continue
                     self.assertEqual([c.split()[1] for c in calls], ["both", "check"])
                     for call, command in zip(calls, ("both", "check")):
+                        subset = selected if command == "both" and full == "false" else ""
                         self.assertRegex(call, rf"^rust/parity/parity.py {command} rust/parity/cases "
-                                               rf"--shard 2/3 --jobs \d+ --require-rust --report "
+                                               rf"--shard 2/3 {subset}--jobs \d+ --require-rust --report "
                                                rf"{re.escape(tmp)}/parity-reports/{command}-2.json$")
+                        self.assertIn(f"parity.py {command}: ", proc.stdout)
+
+    def test_the_shards_timeout_follows_what_both_runs(self):
+        expression = "needs.changes.outputs.parity-full == 'false' && 30 || 60"
+        self.assertIn("\n    timeout-minutes: ${{ " + expression + " }}\n", self.job("parity"))
+        # 60 minutes unless `both` runs on a subset, whatever else `changes` reported.
+        for full, minutes in (("false", 30), ("true", 60), (None, 60), ("", 60)):
+            self.assertEqual(_expression(expression, {"needs.changes.outputs.parity-full": full}),
+                             minutes)
+
+    def test_changes_decides_whether_both_runs_every_case(self):
+        job = self.job("changes")
+        self.assertIn("      parity-full: ${{ steps.parity.outputs.parity-full }}\n", job)
+        script = _step_script(job, "Decide which parity cases run live")
+        with tempfile.TemporaryDirectory() as tmp:
+            bin_dir = Path(tmp) / "bin"
+            bin_dir.mkdir()
+            # A stand-in parity.py `changed`: prints $SCOPE, or fails when it is "fail".
+            (bin_dir / "python3").write_text(
+                '#!/bin/bash\necho "$*" >> "$LOG"\n[ "$SCOPE" != fail ] || exit 2\necho "$SCOPE"\n')
+            (bin_dir / "python3").chmod(0o755)
+            for event, all_, scope, full, asks in (
+                    ("pull_request", "false", "changed", "false", True),
+                    ("pull_request", "", "changed", "false", True),
+                    ("pull_request", "false", "all", "true", True),
+                    ("pull_request", "false", "fail", "true", True),
+                    ("pull_request", "true", "changed", "true", False),
+                    ("push", "true", "changed", "true", False),
+                    ("schedule", "", "changed", "true", False),
+                    ("workflow_dispatch", "false", "changed", "true", False)):
+                with self.subTest(event=event, all=all_, scope=scope):
+                    log, output = Path(tmp) / "log", Path(tmp) / "output"
+                    for path in (log, output):
+                        path.write_text("")
+                    proc = subprocess.run(
+                        ["bash", "-eo", "pipefail", "-c", script], capture_output=True, text=True,
+                        env=dict(os.environ, PATH=f"{bin_dir}:{os.environ['PATH']}", LOG=str(log),
+                                 SCOPE=scope, EVENT_NAME=event, ALL=all_, RUNNER_TEMP=tmp,
+                                 GITHUB_OUTPUT=str(output)))
+                    self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+                    self.assertEqual(output.read_text(), f"parity-full={full}\n")
+                    self.assertEqual(log.read_text(),
+                                     "rust/parity/parity.py changed HEAD^1 HEAD rust/parity/cases "
+                                     f"--out {tmp}/live-cases.txt\n" if asks else "")
+                    self.assertEqual("::warning::" in proc.stdout, scope == "fail" and asks)
 
     def test_the_verdict_checks_the_shards_covered_the_corpus(self):
         job = self.job("verdict")
@@ -3456,10 +3520,41 @@ class RustWorkflowTest(unittest.TestCase):
                       "        if: needs.parity.result == 'success'\n        with:\n"
                       "          pattern: parity-report-*\n          merge-multiple: true\n"
                       "          path: ${{ runner.temp }}/parity-reports\n", job)
+        self.assertIn("      - uses: actions/checkout@v4\n"
+                      "        if: needs.parity.result == 'success'\n        with:\n"
+                      "          fetch-depth: 2\n", job)
         self.assertIn("      - name: Every parity case ran exactly once\n"
-                      "        if: needs.parity.result == 'success'\n"
-                      '        run: python3 rust/parity/parity.py coverage "$RUNNER_TEMP/parity-reports" '
-                      "rust/parity/cases\n", job)
+                      "        if: needs.parity.result == 'success'\n        env:\n"
+                      "          FULL: ${{ needs.changes.outputs.parity-full }}\n", job)
+        script = _step_script(job, "Every parity case ran exactly once")
+        # Every case for both commands unless `both` ran on a subset; then `check` over every
+        # case and `both` over the cases `changed` selects, recomputed here. Either coverage
+        # failing fails the step.
+        with tempfile.TemporaryDirectory() as tmp:
+            bin_dir = Path(tmp) / "bin"
+            bin_dir.mkdir()
+            (bin_dir / "python3").write_text(
+                '#!/bin/bash\necho "$*" >> "$LOG"\n'
+                'case "$*" in *"$FAIL"*) [ -z "$FAIL" ] || exit 1;; esac\n')
+            (bin_dir / "python3").chmod(0o755)
+            reports = f"{tmp}/parity-reports"
+            whole = [f"rust/parity/parity.py coverage {reports} rust/parity/cases"]
+            subset = [f"rust/parity/parity.py changed HEAD^1 HEAD rust/parity/cases --out {tmp}/live-cases.txt",
+                      f"rust/parity/parity.py coverage {reports} rust/parity/cases --commands check",
+                      f"rust/parity/parity.py coverage {reports} rust/parity/cases --commands both "
+                      f"--cases-from {tmp}/live-cases.txt"]
+            for full, fail, code, calls in (
+                    ("true", "", 0, whole), ("", "", 0, whole), ("true", "coverage", 1, whole),
+                    ("false", "", 0, subset), ("false", "changed", 1, subset[:1]),
+                    ("false", "check", 1, subset), ("false", "both", 1, subset)):
+                with self.subTest(full=full, fail=fail):
+                    log = Path(tmp) / f"log-{full}-{fail}"
+                    proc = subprocess.run(
+                        ["bash", "-eo", "pipefail", "-c", script], capture_output=True, text=True,
+                        env=dict(os.environ, PATH=f"{bin_dir}:{os.environ['PATH']}", LOG=str(log),
+                                 FAIL=fail, FULL=full, RUNNER_TEMP=tmp))
+                    self.assertEqual(proc.returncode, code, proc.stdout + proc.stderr)
+                    self.assertEqual(log.read_text().splitlines(), calls)
         condition = "needs.parity.result == 'success'"
         for result, runs in (("success", True), ("skipped", False), ("failure", False),
                              ("cancelled", False)):

@@ -15,13 +15,14 @@ python3 rust/parity/parity.py record-rust <case>  # divergence cases only: run R
 python3 rust/parity/parity.py check  <case|dir>   # run Rust, diff against expected/
 python3 rust/parity/parity.py both   <case|dir>   # run both, diff against each other
 python3 rust/parity/parity.py binaries [<dir>]   # the {RUST_TARGET}/ binaries the cases run
-python3 rust/parity/parity.py coverage <reports-dir> [<dir>]   # shards ran every case once (see Sharding)
+python3 rust/parity/parity.py coverage <reports-dir> [<dir>] [--cases-from FILE]   # shards ran every case once (see Sharding)
+python3 rust/parity/parity.py changed <base> <head> [<dir>] --out FILE   # the cases `both` must run for a change (see Sharding)
 python3 rust/parity/parity.py scrub-meta <dir>    # strip absolute paths from recorded meta.json files
 python3 -m unittest discover -s rust/parity -p 'test_*.py'   # the harness self-tests
 ```
 
 `record`, `record-rust`, `check` and `both` also take `--shard I/N`,
-`--jobs P`, `--report FILE` and `--require-rust` (see Sharding); `--jobs "$(nproc)"` is the
+`--jobs P`, `--report FILE`, `--require-rust` and `--cases-from FILE` (see Sharding); `--jobs "$(nproc)"` is the
 quick way to run the whole corpus locally.
 
 `<case|dir>` is a case directory, a bare id under `cases/`, or a directory
@@ -55,21 +56,101 @@ CI (`.github/workflows/rust.yml`) splits the corpus over parallel jobs:
   private temp root; the output and the report keep the order of the cases.
 - `--report FILE` writes JSON: the command, the target, the shard, each case
   run with its status and seconds, the summary and the exit code.
+- `--cases-from FILE` runs only the cases of the target whose ids FILE lists,
+  one per line (blank lines ignored), before `--shard` splits them; an id that
+  is not a case of the target is an error (exit 2). An empty FILE runs no case.
 - `coverage <reports-dir> [<dir>]` reads every `*.json` report in the
   directory and, for each of `both` and `check` (`--commands`), fails unless
   shards 1..N each reported once with exit 0 and the cases they ran are
-  exactly the cases under `<dir>` (`list <dir> --names`): none missing, none
+  exactly the cases under `<dir>` (`list <dir> --names`), or with
+  `--cases-from FILE` exactly the listed ones: none missing, none
   twice, none foreign, and none with a Rust command SKIPped. It prints the
   summed statuses.
 - `binaries [<dir>]` prints the binaries the cases run as
   `{RUST_TARGET}/<name>`, one per line (an error when there is none).
+- `changed <base> <head> [<dir>] --out FILE` writes to FILE the ids of the
+  cases `both` must run for the change from revision `<base>` to `<head>`
+  (below), prints `all` (every case) or `changed` (a subset), and the reasons
+  on stderr. It reads only those two revisions, never the work tree.
 
 CI's `parity-shim` job builds exactly the binaries `binaries` names and hands
 them to the shards as one artifact, so a case that runs a new `[[bin]]` needs
 no workflow edit. Each CI shard installs them, runs `both` and then `check` on
-its slice with `--jobs $(nproc) --require-rust` and uploads its two reports;
-`verdict` downloads all of them and runs `coverage`. The number of shards is
-the length of the `parity` job's matrix list.
+its slice with `--jobs $(nproc) --require-rust`, prints how long each took, and
+uploads its two reports; `verdict` downloads all of them and runs `coverage`.
+The number of shards is the length of the `parity` job's matrix list.
+
+### Pull requests: `check` everywhere, `both` where the change reaches
+
+`check` (Rust against the recorded outputs) takes about 1.5 minutes a shard
+over the whole corpus; `both` (live Python against live Rust) took 17 to 28
+minutes a shard over the 19,840 cases of December 2026, beyond the 20-minute
+pull request budget, and more shards would break the eight-runner cap
+(docs/RELEASING.md). So on a pull request `check` runs every case, while `both`
+runs every case only when the change reaches what the live Python side runs;
+otherwise only the cases the change can affect. Every `main` push, dispatch
+and schedule runs `both` over every case (60-minute shards; 30 on a subset).
+
+Why that is safe: each `expected/` output was produced by the live Python when
+its case was recorded (`record` runs it twice and refuses a difference). A
+recording can then go stale only if the case changes (it runs live, so a
+hand-edited recording never passes on `check` alone) or if what the Python
+side runs changes (that runs every case live, or every case the change can
+reach). A drift neither catches (a new runner image's `git`, say) fails the
+next `main` run, which runs everything live.
+
+`changed` (`EVERY_CASE_INPUTS` and `select_changed` in `parity.py`) selects,
+for the change HEAD^1..HEAD of the pull request's merge ref:
+
+- every case whose directory holds a changed file: `case.json`, `expected/`,
+  `expected-rust/`, `input/`, anything. A deleted case is dropped.
+- every case a changed `defects.toml` entry lists, before or after the change
+  (an entry added, removed or edited). A change to anything in the register
+  but its `[[defect]]` entries, or an id listed twice, selects every case.
+- for a changed wrapper module `adapters/<m>.py` (not `py_call.py`): when the
+  change only appends (below), the function cases whose `function.python`
+  calls a name it appends; otherwise every function case importing `<m>`.
+  `py_call.py` loads a wrapper module only for a case that names it, and
+  nothing in `scripts/` or the cases imports one. A new module selects its own
+  cases, unless it shadows a standard library module or one of `scripts/`.
+- every case, for a change to `scripts/` (the installed Python the cases run),
+  `.github/workflows/rust.yml` (the Python version and the shard commands),
+  `rust/crates/workflow-pyast/tools/gen_parity_cases.py` (writes the `pyast-*`
+  cases), a file under `cases/` that belongs to no case (`_sio/runner.py`,
+  `.gitignore`), and anything else in this directory (`parity.py`,
+  `adapters/py_call.py`, a deleted or non-module adapters file, `fixtures/`, a
+  new file) except `README.md`, the `test_*.py` self-tests and `tools/` (the
+  slice analysis tools read the recordings and never write them).
+- nothing for anything else. Notably `rust/codegen/`: the generators write
+  Rust tables only, never a recording; `check`, the table-freshness tests and
+  the Rust tests cover those tables, and a generator change that alters a
+  recording shows up as that case's changed files.
+
+"Only appends" (`appended_names`) compares the module's top-level statements
+before and after, by their source lines: every old statement must still be
+there, unchanged and in the same order, and each new one must be a def or
+class whose creation runs no code (no decorator, no default or annotation
+that calls anything, no class keyword or metaclass, a class body of inert
+defs, literals and docstrings), or an `import x` / `from x import y` of a
+module the old version already imports or of a quiet standard library module.
+Any other new statement (an assignment, a module-level patch such as
+`ws.foo = bar`, an expression, an `if`, `try`, `with` or `for`) does not
+qualify. Each name a new statement binds must be new to the whole old module:
+not bound, read, used as an attribute or as a string anywhere in it, and not
+under a prefix the old module looks up through `globals()` (`globals()["fp_" + n]`
+makes every new `fp_*` name reachable). An old module that reaches names any
+other dynamic way (`eval`, `vars()`, `sys.modules`, a module `__getattr__`, ...)
+admits nothing. A case can then reach only code the old module had, unchanged,
+and the new name it calls, so only the cases calling a new name can change.
+Replayed over the 40 `main` commits before this rule, most slice-porting pull
+requests only append wrappers and select a few hundred cases. A slice can keep
+its wrappers appendable by putting module constants and seams inside its
+functions, or in a new wrapper module of its own.
+
+The shards and the verdict each recompute the selection from the same two
+revisions, so `coverage --cases-from` checks the shards ran exactly it. The
+selection runs the pull request's own `parity.py`; `main` re-runs everything
+whatever it selected.
 
 ## Case format
 
