@@ -163,7 +163,7 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 ## D-019: the Python reference version moves with severe hotfixes, AGREED (joint)
 
 - Question: D-002 froze the reference at Workflow 2.29.17. What happens when an owner-approved severe hotfix changes the frozen release source?
-- Outcome: the reference is the Workflow release installed in this repository's `scripts/`, which the parity harness runs. It moved to 2.29.18 (#279, review-bundle copy rules) and to 2.29.19 (#315, pull-request review attribution). The Rust port of a hotfix lands in the pull request that installs the release (#319), so parity never compares Rust with a release that is not installed.
+- Outcome: the reference is the Workflow release installed in this repository's `scripts/`, which the parity harness runs. It moved to 2.29.18 (#279, review-bundle copy rules) and to 2.29.19 (#315, pull-request review attribution). The Rust port of a hotfix lands in the pull request that installs the release (#319), so parity never compares Rust with a release that is not installed. Since #325, the table generators and their staleness tests read the installed `scripts/` too, so every Rust test follows the same Python tree (rust/parity/README.md, 'Which Python tree').
 - Decided by: both lanes.
 
 ## D-020: one audited `unsafe` call, AGREED (joint; owner informed)
