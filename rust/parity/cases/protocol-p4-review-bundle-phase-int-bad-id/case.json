@@ -1,0 +1,23 @@
+{
+  "id": "protocol-p4-review-bundle-phase-int-bad-id",
+  "kind": "function",
+  "description": "phase-int-bad-id",
+  "function": {
+    "python": "parity_wrappers.protocol_review_bundle",
+    "rust_op": "protocol._review_bundle",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    7,
+    {
+      "phase": 1
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

@@ -1,0 +1,23 @@
+{
+  "id": "protocol-p4-review-bundle-root-missing",
+  "kind": "function",
+  "description": "root-missing",
+  "function": {
+    "python": "parity_wrappers.protocol_review_bundle",
+    "rust_op": "protocol._review_bundle",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "missing",
+    "wi",
+    {
+      "phase": "IMPLEMENTING"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

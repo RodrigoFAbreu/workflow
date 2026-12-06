@@ -1,0 +1,21 @@
+{
+  "id": "protocol-p4-op-resolve-artifact-work-item-zero",
+  "kind": "function",
+  "description": "work-item-zero",
+  "function": {
+    "python": "parity_wrappers.protocol_op_resolve_artifact",
+    "rust_op": "protocol.op_resolve_artifact",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    0,
+    "review_feedback"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

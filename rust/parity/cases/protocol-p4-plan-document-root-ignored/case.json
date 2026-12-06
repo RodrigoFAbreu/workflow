@@ -1,0 +1,23 @@
+{
+  "id": "protocol-p4-plan-document-root-ignored",
+  "kind": "function",
+  "description": "root-ignored",
+  "function": {
+    "python": "parity_wrappers.protocol_plan_document",
+    "rust_op": "protocol._plan_document",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "missing",
+    "wi",
+    {
+      "plan_path": "p.md"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,21 @@
+{
+  "id": "protocol-p4-op-resolve-artifact-kwargs-kind-first",
+  "kind": "function",
+  "description": "kwargs-kind-first",
+  "function": {
+    "python": "parity_wrappers.protocol_op_resolve_artifact",
+    "rust_op": "protocol.op_resolve_artifact",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "kind": "bogus",
+    "work_item": "wi",
+    "repo_root": "."
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

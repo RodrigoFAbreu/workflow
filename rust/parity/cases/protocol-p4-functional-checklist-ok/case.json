@@ -1,0 +1,21 @@
+{
+  "id": "protocol-p4-functional-checklist-ok",
+  "kind": "function",
+  "description": "ok",
+  "function": {
+    "python": "parity_wrappers.protocol_functional_checklist",
+    "rust_op": "protocol._functional_checklist",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    {}
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
