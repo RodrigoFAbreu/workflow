@@ -215,8 +215,18 @@ pub(crate) fn replace(src: &Path, dst: &Path) -> Result<(), WorkflowError> {
     std::fs::rename(src, dst).map_err(|e| oserror(&e, Some(src), Some(dst)))
 }
 
-/// `os.link(src, dst)`: the error names both paths.
+/// `os.link(src, dst)`: the error names both paths. A NUL in either path is the path
+/// converter's `ValueError` (`link: embedded null character in src` / `dst`) before any system
+/// call; the source is converted first (CPython 3.14).
 pub(crate) fn link(src: &Path, dst: &Path) -> Result<(), WorkflowError> {
+    for (path, name) in [(src, "src"), (dst, "dst")] {
+        if path.as_os_str().as_encoded_bytes().contains(&0) {
+            return Err(WorkflowError::builtin(
+                "ValueError",
+                format!("link: embedded null character in {name}"),
+            ));
+        }
+    }
     std::fs::hard_link(src, dst).map_err(|e| oserror(&e, Some(src), Some(dst)))
 }
 

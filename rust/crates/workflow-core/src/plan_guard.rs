@@ -71,7 +71,12 @@ fn read_file_json(
     let raw = match read_bytes(full) {
         Ok(r) => r,
         Err(f) if f.at_open && f.err.raw_os_error() == Some(2) => return Ok(None),
-        Err(f) => return Err(WorkflowError::new(err_class, read_msg(&f.text(full)))),
+        Err(f) => {
+            // `read_bytes()` refuses a NUL with `ValueError` before any system call, so
+            // the reader's `except OSError` never wraps it (CPython 3.14).
+            crate::pyfmt::conv::refuse_nul_path(full, None)?;
+            return Err(WorkflowError::new(err_class, read_msg(&f.text(full))));
+        }
     };
     match loads_raw(&raw) {
         Ok(v) => Ok(Some(v)),

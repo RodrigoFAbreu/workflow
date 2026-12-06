@@ -223,20 +223,6 @@ pub struct TakeoverArgs<'a> {
     pub guard_path: &'a Path,
 }
 
-/// `os.link(src, dst)`: a NUL in either path is the path converter's `ValueError` (`link:
-/// embedded null character in src` / `dst`) before any system call; the source is converted first.
-fn link_checked(src: &Path, dst: &Path) -> Result<(), WorkflowError> {
-    for (path, name) in [(src, "src"), (dst, "dst")] {
-        if path.as_os_str().as_encoded_bytes().contains(&0) {
-            return Err(WorkflowError::builtin(
-                "ValueError",
-                format!("link: embedded null character in {name}"),
-            ));
-        }
-    }
-    link(src, dst)
-}
-
 /// `take_over_plan_approval_transaction(repo_root, *, work_item_id, now, user_authorization,
 /// evidence, guard_release_authorization, journal_path, guard_path)` (line 4047): the explicit
 /// ownership transfer. Returns the fresh owner token.
@@ -329,7 +315,7 @@ pub fn take_over_plan_approval_transaction(
             py_str_value(&observed_token)
         )),
     );
-    match link_checked(&full_journal_path, &claim_path) {
+    match link(&full_journal_path, &claim_path) {
         Ok(()) => {}
         Err(e) if e.class() == "FileExistsError" => {
             let current = read_plan_approval_journal(repo_root, a.journal_path)?;
@@ -346,7 +332,7 @@ pub fn take_over_plan_approval_transaction(
             // A prior attempt of this epoch died before rotating: it mutated nothing, so the
             // dead claim is cleared and the link retried exactly once.
             unlink_missing_ok(&claim_path)?;
-            match link_checked(&full_journal_path, &claim_path) {
+            match link(&full_journal_path, &claim_path) {
                 Ok(()) => {}
                 Err(e) if e.class() == "FileExistsError" => {
                     return Err(in_progress(
@@ -474,10 +460,10 @@ mod tests {
     /// `os.link("a\0", "b\0")`: the source is converted first (CPython 3.14's texts).
     #[test]
     fn link_names_the_argument_holding_a_nul() {
-        let e = link_checked(Path::new("a\0b"), Path::new("c\0d")).unwrap_err();
+        let e = link(Path::new("a\0b"), Path::new("c\0d")).unwrap_err();
         assert_eq!(e.class(), "ValueError");
         assert_eq!(e.message(), "link: embedded null character in src");
-        let e = link_checked(Path::new("a"), Path::new("c\0d")).unwrap_err();
+        let e = link(Path::new("a"), Path::new("c\0d")).unwrap_err();
         assert_eq!(e.message(), "link: embedded null character in dst");
     }
 }
