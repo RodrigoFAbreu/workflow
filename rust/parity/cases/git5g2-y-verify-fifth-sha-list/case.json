@@ -1,0 +1,72 @@
+{
+  "id": "git5g2-y-verify-fifth-sha-list",
+  "kind": "function",
+  "description": "git5g2-y-verify-fifth-sha-list",
+  "function": {
+    "python": "parity_wrappers.g5g2_verify_plan_approval_commit",
+    "rust_op": "git.verify_plan_approval_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 3,
+      "work_item_id": "wi",
+      "base_commit": "v0",
+      "expected_review_content_id": "6a0778a883923b390fc4469fdce171531de8b860da707e68579182f9802b4f2a",
+      "expected_post_state_sha256": "c19ba5245e6f85eff4b8b86974359e1cf645c6ccc452f3d767b236b042b1900c",
+      "applicable_paths": [
+        "docs/ai-workflow/WORKFLOW_STATE.json",
+        "docs/plan.md",
+        "docs/registry.json",
+        "docs/mapping.json",
+        "docs/ai-workflow/registry/wi-artifacts.json"
+      ],
+      "removal_paths": [],
+      "fifth_member_applies": true,
+      "fifth_member_sha256": [
+        "a",
+        1
+      ]
+    },
+    "{{sha:c2}}"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n",
+          "src/a.py": "a0\n"
+        },
+        "message": "c0\n",
+        "tag": "v0"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "docs/plan.md": "# Plan (Revision 3)\n\nbody\n",
+          "docs/registry.json": "{\n  \"work_item_id\": \"wi\",\n  \"plan_revision\": 3,\n  \"checkpoints\": [\n    {\n      \"id\": \"CP1\"\n    },\n    {\n      \"id\": \"CP2\",\n      \"depends_on\": [\n        \"CP1\"\n      ]\n    }\n  ]\n}\n",
+          "docs/mapping.json": "{\n  \"work_item_id\": \"wi\"\n}\n",
+          "docs/ai-workflow/registry/wi-artifacts.json": "{\n  \"work_item_id\": \"wi\",\n  \"schema_version\": 2,\n  \"plan_stage\": {\n    \"protected_paths\": [\n      \"docs/plan.md\",\n      \"docs/registry.json\",\n      \"docs/mapping.json\"\n    ],\n    \"excluded_paths\": {\n      \"docs/ai-workflow/WORKFLOW_STATE.json\": \"state\"\n    },\n    \"excluded_prefixes\": {\n      \"docs/ai-workflow/registry/\": \"declarations\"\n    }\n  },\n  \"implementation_stage\": {\n    \"protected_paths\": {\n      \"src/a.py\": \"code\"\n    },\n    \"protected_prefixes\": {\n      \"src/\": \"code\"\n    },\n    \"excluded_paths\": {},\n    \"excluded_prefixes\": {\n      \"docs/\": \"docs\"\n    }\n  }\n}\n"
+        },
+        "message": "c1\n"
+      },
+      {
+        "id": "c2",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_id\": \"wi\",\n      \"work_item_type\": \"process\",\n      \"governing_workflow_version\": \"2.2\",\n      \"phase\": \"IMPLEMENTING\",\n      \"plan_path\": \"docs/plan.md\",\n      \"registry_path\": \"docs/registry.json\",\n      \"mapping_path\": \"docs/mapping.json\",\n      \"base_commit\": \"v0\",\n      \"plan_approval\": {\n        \"status\": \"CURRENT\",\n        \"approved_review_content_id\": \"6a0778a883923b390fc4469fdce171531de8b860da707e68579182f9802b4f2a\",\n        \"review_content_manifest\": [\n          {\n            \"path\": \"docs/mapping.json\",\n            \"exists\": true,\n            \"mode\": \"100644\",\n            \"blob\": \"991a06324806feb736251c8b30d22c84c987d5fe\"\n          },\n          {\n            \"path\": \"docs/plan.md\",\n            \"exists\": true,\n            \"mode\": \"100644\",\n            \"blob\": \"fd34ce0a71736f5d4283c393e4791568139e635f\"\n          },\n          {\n            \"path\": \"docs/registry.json\",\n            \"exists\": true,\n            \"mode\": \"100644\",\n            \"blob\": \"72c02bdff01c4c62bd9c85bd048e2d5c28bff2bc\"\n          }\n        ]\n      }\n    }\n  }\n}\n"
+        },
+        "message": "approve\n\nWorkflow-Plan-Approval: 1010c9a7c518727be6a3f4d8ad6d5bb7ab86646bbffdcd71850db816538c90bf\nWorkflow-Work-Item: wi\n"
+      }
+    ],
+    "checkout": "main"
+  }
+}

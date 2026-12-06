@@ -43,6 +43,8 @@ pub mod git_transitions_5e_ops;
 pub mod git_transitions_5f;
 pub mod git_transitions_5f_ops;
 pub mod git_transitions_5f_policy;
+pub mod git_transitions_5g2;
+pub mod git_transitions_5g2_ops;
 pub mod git_transitions_ops;
 pub mod ids;
 pub mod json;

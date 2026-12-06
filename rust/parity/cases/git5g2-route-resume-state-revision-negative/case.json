@@ -1,0 +1,54 @@
+{
+  "id": "git5g2-route-resume-state-revision-negative",
+  "kind": "function",
+  "description": "route-resume-state-revision-negative",
+  "function": {
+    "python": "parity_wrappers.g5g2_route_work_item",
+    "rust_op": "git.route_work_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "active_work_item_id": null,
+      "work_items": {
+        "wi": {
+          "work_item_id": "wi",
+          "work_item_type": "process",
+          "work_item_kind": "process",
+          "governing_workflow_version": "2.2",
+          "phase": "PLANNING",
+          "plan_path": "docs/plan.md",
+          "registry_path": "docs/registry.json",
+          "mapping_path": null,
+          "base_commit": null,
+          "plan_revision": 1,
+          "state_revision": -1,
+          "last_transition": "t0"
+        }
+      }
+    },
+    {
+      "default_workflow_version": "2.2",
+      "supported_versions": [
+        "1",
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "work_item_id": "wi",
+      "work_item_type": "process",
+      "work_item_kind": "process",
+      "plan_path": "docs/plan.md",
+      "registry_path": "docs/registry.json",
+      "plan_revision": 1,
+      "now": "2026-05-06T07:08:09Z"
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
