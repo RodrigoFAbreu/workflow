@@ -19954,7 +19954,7 @@ class TestPlanApprovalClosureUnits(unittest.TestCase):
         journal.update({
             "schema_version": ws.PLAN_APPROVAL_JOURNAL_SCHEMA_VERSION,
             "applicable_paths": ["a.md"], "fifth_member_applies": False,
-            "takeover_count": 0, "previous_owner_tokens": [],
+            "takeover_count": 0, "previous_owner_tokens": [], "owner_token": "0" * 32,
         })
         journal.update(overrides)
         return journal

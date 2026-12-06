@@ -3144,6 +3144,34 @@ def rollback_plan_approval_write(
 PLAN_APPROVAL_JOURNAL_PATH = Path(".ai-review/runtime/PLAN_APPROVAL_JOURNAL.json")
 PLAN_APPROVAL_JOURNAL_SCHEMA_VERSION = 3
 
+#: The bytes of randomness in a plan-approval `owner_token`: the journal's
+#: opening and a takeover's rotation mint it as `secrets.token_hex` of this
+#: many bytes, so a token is exactly twice as many lowercase hexadecimal
+#: characters. A token names the takeover's claim file and the owner's
+#: progress record, so only that exact shape is accepted
+#: (`plan_approval_owner_token_ok`).
+PLAN_APPROVAL_OWNER_TOKEN_BYTES = 16
+_PLAN_APPROVAL_OWNER_TOKEN_RE = re.compile(r"[0-9a-f]{%d}" % (2 * PLAN_APPROVAL_OWNER_TOKEN_BYTES))
+
+
+def plan_approval_owner_token_ok(token: object) -> bool:
+    """Whether `token` has the exact shape the Workflow mints for a
+    plan-approval `owner_token`: a `str` of 32 lowercase hexadecimal
+    characters, nothing else."""
+    return isinstance(token, str) and _PLAN_APPROVAL_OWNER_TOKEN_RE.fullmatch(token) is not None
+
+
+def _require_plan_approval_owner_token(token: object, source: str) -> str:
+    """`token` when it has the minted shape; otherwise
+    `PlanApprovalJournalUnavailableError` naming `source`. Called before a
+    token is used in any file name."""
+    if not plan_approval_owner_token_ok(token):
+        raise PlanApprovalJournalUnavailableError(
+            f"{source} carries an owner_token {token!r} that is not "
+            f"{2 * PLAN_APPROVAL_OWNER_TOKEN_BYTES} lowercase hexadecimal characters, the only shape "
+            f"the Workflow mints -- refusing to use it")
+    return token
+
 PLAN_APPROVAL_OUTCOME_COMMITTED = "COMMITTED"
 PLAN_APPROVAL_OUTCOME_NOT_COMMITTED = "NOT_COMMITTED"
 PLAN_APPROVAL_OUTCOME_AMBIGUOUS = "AMBIGUOUS"
@@ -3287,7 +3315,7 @@ def open_plan_approval_journal(
     expected_post_state_bytes = _serialize_state(expected_post_state)
     journal = {
         "schema_version": PLAN_APPROVAL_JOURNAL_SCHEMA_VERSION,
-        "owner_token": secrets.token_hex(16),
+        "owner_token": secrets.token_hex(PLAN_APPROVAL_OWNER_TOKEN_BYTES),
         "takeover_count": 0,
         "previous_owner_tokens": [],
         "quiescence_authorization": quiescence_authorization,
@@ -3353,7 +3381,9 @@ def read_plan_approval_journal(repo_root: Path, path: Path = PLAN_APPROVAL_JOURN
     """Reads and validates the journal, or returns `None` if none is
     open. Fails closed (`PlanApprovalJournalUnavailableError`) on any
     unreadable, unparseable, or malformed record -- an undecidable
-    journal must never be mistaken for "no transaction in progress"."""
+    journal must never be mistaken for "no transaction in progress".
+    The `owner_token` must have the minted shape
+    (`plan_approval_owner_token_ok`), since it names files."""
     full_path = plan_approval_journal_path(repo_root, path)
     try:
         raw = full_path.read_bytes()
@@ -3394,6 +3424,7 @@ def read_plan_approval_journal(repo_root: Path, path: Path = PLAN_APPROVAL_JOURN
         missing.append("previous_owner_tokens")
     if missing:
         raise PlanApprovalJournalUnavailableError(f"{full_path} is missing/malformed fields {missing}")
+    _require_plan_approval_owner_token(journal["owner_token"], str(full_path))
     return journal
 
 
@@ -3903,6 +3934,10 @@ def release_plan_approval_guard(
 
 
 def plan_approval_owner_progress_path(repo_root: Path, owner_token: str) -> Path:
+    """The owner's progress record, named by its token; a token without the
+    minted shape is refused (`PlanApprovalJournalUnavailableError`) before
+    any path is built from it."""
+    _require_plan_approval_owner_token(owner_token, "the owner progress record's caller")
     return repo_root / f".ai-review/runtime/PLAN_APPROVAL_OWNER.{owner_token}.json"
 
 
@@ -4100,6 +4135,9 @@ def take_over_plan_approval_transaction(
         raise NoPlanApprovalTransactionError(
             "no plan-approval transaction is open -- nothing to take over"
         )
+    # The observed token names the claim file and the progress record read
+    # below: only the minted shape is accepted, before any file is touched.
+    _require_plan_approval_owner_token(evidence.get("owner_token"), "the takeover evidence")
     journal_work_item_id = evidence["journal"]["work_item_id"]
     if journal_work_item_id != work_item_id:
         raise PlanApprovalTakeoverWorkItemMismatchError(
@@ -4177,7 +4215,7 @@ def take_over_plan_approval_transaction(
                 "takeover -- refusing, having mutated nothing; present fresh evidence and "
                 "obtain a fresh authorization"
             )
-        new_token = secrets.token_hex(16)
+        new_token = secrets.token_hex(PLAN_APPROVAL_OWNER_TOKEN_BYTES)
         rotated = dict(current_journal)
         rotated["owner_token"] = new_token
         rotated["takeover_count"] = current_journal["takeover_count"] + 1
