@@ -406,8 +406,9 @@ pub enum GitError {
     Timeout { cmd: Vec<String>, timeout: Timeout },
     /// `FileNotFoundError` / `NotADirectoryError` / `PermissionError` / `OSError`.
     Spawn(SpawnError),
-    /// `UnicodeDecodeError` from a `text=True` call.
-    Decode(Utf8DecodeError),
+    /// `UnicodeDecodeError` from a `text=True` call, with the undecoded bytes (the exception's
+    /// `object`, which its `repr` shows).
+    Decode(Utf8DecodeError, Vec<u8>),
     /// `RuntimeError` with the message text `_pinned_git_diff` builds.
     Runtime(String),
     /// `ValueError` that `subprocess` raises before it starts anything: `embedded null byte`
@@ -423,7 +424,7 @@ impl GitError {
             GitError::CalledProcess { .. } => "CalledProcessError",
             GitError::Timeout { .. } => "TimeoutExpired",
             GitError::Spawn(e) => e.class_name(),
-            GitError::Decode(_) => "UnicodeDecodeError",
+            GitError::Decode(..) => "UnicodeDecodeError",
             GitError::Runtime(_) => "RuntimeError",
             GitError::Value(_) => "ValueError",
         }
@@ -460,7 +461,7 @@ impl std::fmt::Display for GitError {
                 timeout.py_str()
             ),
             GitError::Spawn(e) => e.fmt(f),
-            GitError::Decode(e) => e.fmt(f),
+            GitError::Decode(e, _) => e.fmt(f),
             GitError::Runtime(m) => f.write_str(m),
             GitError::Value(m) => f.write_str(m),
         }
@@ -539,8 +540,10 @@ fn execute(
     };
     // `communicate()` decodes stdout, then stderr, before `check_returncode`.
     let (stdout, stderr) = if text {
-        let o = decode_text_mode(&out.stdout).map_err(GitError::Decode)?;
-        let e = decode_text_mode(&out.stderr).map_err(GitError::Decode)?;
+        let o =
+            decode_text_mode(&out.stdout).map_err(|e| GitError::Decode(e, out.stdout.clone()))?;
+        let e =
+            decode_text_mode(&out.stderr).map_err(|e| GitError::Decode(e, out.stderr.clone()))?;
         (Captured::Text(o), Captured::Text(e))
     } else {
         (Captured::Bytes(out.stdout), Captured::Bytes(out.stderr))
@@ -694,7 +697,7 @@ pub fn run_with_input(
         Some(input),
     );
     let bytes = execute(git, &cmd, false, true, owned(argv)).map(into_bytes)?;
-    decode_utf8_strict(&bytes).map_err(GitError::Decode)
+    decode_utf8_strict(&bytes).map_err(|e| GitError::Decode(e, bytes.clone()))
 }
 
 /// `_run_bytes` / `subprocess.run(..., check=True, capture_output=True)`

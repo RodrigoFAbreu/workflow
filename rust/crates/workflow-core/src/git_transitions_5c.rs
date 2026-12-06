@@ -1721,7 +1721,7 @@ pub fn replay_completion_obligation(
 }
 
 /// `COMPLETION_OBLIGATION_CONFORMANCE.get(obligation_id)`.
-fn conformance_of(id: &str) -> Option<&'static str> {
+pub(crate) fn conformance_of(id: &str) -> Option<&'static str> {
     use crate::pyconst::Lit;
     let Lit::Map(entries) = COMPLETION_OBLIGATION_CONFORMANCE else {
         return None;

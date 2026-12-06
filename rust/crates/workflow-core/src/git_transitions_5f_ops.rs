@@ -478,7 +478,7 @@ pub fn dispatch(
             );
             frame(".", out.map(Value::Bool), false)
         }
-        _ => return crate::state_io_ops::dispatch(op, args, kwargs),
+        _ => return crate::git_transitions_5g_ops::dispatch(op, args, kwargs),
     };
     Ok(Some(fr))
 }
