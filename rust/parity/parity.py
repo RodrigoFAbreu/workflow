@@ -9,17 +9,22 @@ and compare byte for byte. Temporary tool, deleted at cutover. Stdlib only.
     parity.py check  <case|dir>   run Rust, diff against expected/
     parity.py both   <case|dir>   run both, diff them against each other
     parity.py binaries [<dir>]    the {RUST_TARGET}/ binaries the cases run
-    parity.py coverage <reports-dir> [<dir>]
-                                  the shards' reports cover every case once
+    parity.py coverage <reports-dir> [<dir>] [--cases-from FILE]
+                                  the shards' reports cover every case (or every
+                                  listed one) once
+    parity.py changed <base> <head> [<dir>] --out FILE
+                                  the cases `both` must run for a change: every
+                                  case, or the changed ones (README.md, Sharding)
 
 record, record-rust, check and both take --shard I/N (a round-robin slice of
 the cases sorted by id), --jobs P (P cases at once), --report FILE (the
-cases run and their statuses, as JSON) and --require-rust (only a case with
-"rust": null may SKIP).
+cases run and their statuses, as JSON), --require-rust (only a case with
+"rust": null may SKIP) and --cases-from FILE (only the listed cases).
 
 See README.md for the case format and the hermetic environment.
 """
 import argparse
+import ast
 import base64
 import atexit
 import concurrent.futures
@@ -1240,6 +1245,15 @@ def cmd_coverage(args):
     errors = ["case id %s appears %d times under %s" % (cid, n, target)
               for cid, n in sorted(_counts(want).items()) if n > 1]
     want = set(want)
+    scope = "a case of " + target
+    if args.cases_from is not None:
+        listed = read_cases_from(args.cases_from)
+        unknown = sorted(listed - want)
+        if unknown:
+            errors.append("--cases-from %s: %d id(s) are not cases of %s: %s%s" % (
+                args.cases_from, len(unknown), target, ", ".join(unknown[:10]), ", ..." if len(unknown) > 10 else ""))
+        want = listed & want
+        scope = "a case listed in " + args.cases_from
     ported = {c.id for c in corpus if rust_argv(c) is not None}
     reports = []
     for path in sorted(Path(args.reports).glob("*.json")):
@@ -1277,7 +1291,7 @@ def cmd_coverage(args):
         # any other SKIP means the shard lacked a binary (or ran as root).
         silent = sorted({row[0] for _, r in mine for row in r.get("cases", [])
                          if len(row) > 1 and row[1] == "SKIP" and row[0] in ported})
-        for what, ids in (("ran more than once", dup), ("never ran", missing), ("is not a case of " + target, extra),
+        for what, ids in (("ran more than once", dup), ("never ran", missing), ("is not " + scope, extra),
                           ("with a Rust command were SKIPped (a missing binary?)", silent)):
             if ids:
                 errors.append("%s: %d case(s) %s: %s%s" % (
@@ -1287,7 +1301,8 @@ def cmd_coverage(args):
     for e in errors:
         print("ERROR: coverage %s" % e, file=sys.stderr)
     if not errors:
-        print("coverage: every case of %s ran exactly once for %s (%d cases)" % (target, ", ".join(commands), len(want)))
+        print("coverage: every %s ran exactly once for %s (%d cases)" % (
+            scope[2:], ", ".join(commands), len(want)))
     return 1 if errors else 0
 
 
@@ -1301,6 +1316,465 @@ def cmd_binaries(args):
     for name in names:
         print(name)
     return 0
+
+
+# ------------------------------------------------------- changed-case selection
+# A pull request runs `check` over the whole corpus but `both` (the live Python)
+# only over the cases it adds or changes, unless it changes something the live
+# Python side or the harness reads, which runs `both` over every case. `main`
+# always runs `both` over every case (README.md, "Sharding").
+
+#: Paths, relative to the repository root, whose change runs `both` over every case:
+#: a key ending in `/` is a directory prefix, any other an exact path. The harness's
+#: own directory (the parent of the cases directory) is handled in `select_changed`:
+#: every path in it runs every case except the cases' own files, defects.toml's
+#: entries, adapters/ modules (`adapter_selection`) and HARNESS_INERT.
+EVERY_CASE_INPUTS = (
+    "scripts/",                            # the installed Python the live side runs ({WF}/scripts)
+    "rust/crates/workflow-pyast/tools/gen_parity_cases.py",  # writes the pyast-* cases
+    ".github/workflows/rust.yml",          # the Python version, the runner and the shard commands
+)
+#: Inside the harness directory, the files that cannot change any result: they run
+#: `both` over no case. `tools/` holds analysis tools (branch arcs, fuzzing, mutants)
+#: that read the recordings and never write them.
+HARNESS_INERT = ("README.md", "tools/")
+HARNESS_INERT_RX = re.compile(r"test_[^/]*\.py")
+
+
+def _git_out(repo, *args):
+    proc = subprocess.run(["git", "-C", str(repo), "-c", "core.quotePath=false", *args],
+                          capture_output=True, stdin=subprocess.DEVNULL)
+    if proc.returncode != 0:
+        raise HarnessError("git %s failed: %s" % (" ".join(args), proc.stderr.decode("utf-8", "replace").strip()))
+    return proc.stdout
+
+
+def _case_dirs_at(repo, rev, cases_rel):
+    """The repository-relative directories holding a case.json at `rev`."""
+    out = _git_out(repo, "ls-tree", "-r", "-z", "--name-only", rev, "--", cases_rel + "/")
+    return {p.rsplit("/", 1)[0] for p in out.decode("utf-8", "surrogateescape").split("\0")
+            if p.endswith("/case.json")}
+
+
+def _exists_at(repo, rev, path):
+    return subprocess.run(["git", "-C", str(repo), "cat-file", "-e", "%s:%s" % (rev, path)],
+                          capture_output=True, stdin=subprocess.DEVNULL).returncode == 0
+
+
+def _text_at(repo, rev, path):
+    """A file's text at `rev`, None when it is absent there."""
+    if not _exists_at(repo, rev, path):
+        return None
+    try:
+        return _git_out(repo, "show", "%s:%s" % (rev, path)).decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise HarnessError("%s at %s is not UTF-8: %s" % (path, rev, exc))
+
+
+def _defects_at(repo, rev, path):
+    """The register at `rev` as {top-level key: value}, {} when the file is absent there."""
+    if not _exists_at(repo, rev, path):
+        return {}
+    try:
+        return tomllib.loads(_git_out(repo, "show", "%s:%s" % (rev, path)).decode("utf-8"))
+    except (UnicodeDecodeError, ValueError) as exc:
+        raise HarnessError("%s at %s: %s" % (path, rev, exc))
+
+
+def _changed_defect_cases(base, head):
+    """(case ids, entry ids) of the register entries that differ between two parsed
+    registers (added, removed or edited), or None when anything but the `defect`
+    entries differs, or an entry id is not unique."""
+    if {k: v for k, v in base.items() if k != "defect"} != {k: v for k, v in head.items() if k != "defect"}:
+        return None
+    sides = []
+    for reg in (base, head):
+        by_id = {}
+        for entry in reg.get("defect", []):
+            if not isinstance(entry, dict) or entry.get("id") in by_id:
+                return None
+            by_id[entry.get("id")] = entry
+        sides.append(by_id)
+    entries = sorted((i for i in set(sides[0]) | set(sides[1]) if sides[0].get(i) != sides[1].get(i)), key=str)
+    cases = set()
+    for i in entries:
+        for side in sides:
+            listed = (side.get(i) or {}).get("cases", [])
+            cases |= {c for c in listed if isinstance(c, str)} if isinstance(listed, list) else set()
+    return cases, entries
+
+
+def _wrapper_modules_at(repo, rev, head_dirs):
+    """{module: {name: case ids}} of the function cases at `rev`: the top-level
+    module their Python side imports and the name they call in it
+    (`function.python`'s first and second dotted parts)."""
+    names = sorted(head_dirs)
+    proc = subprocess.run(["git", "-C", str(repo), "cat-file", "--batch"],
+                          input="".join("%s:%s/case.json\n" % (rev, d) for d in names).encode("utf-8"),
+                          capture_output=True)
+    if proc.returncode != 0:
+        raise HarnessError("git cat-file --batch failed: %s" % proc.stderr.decode("utf-8", "replace").strip())
+    out, pos, modules = proc.stdout, 0, {}
+    for d in names:
+        end = out.index(b"\n", pos)
+        header = out[pos:end].split()
+        if len(header) != 3:
+            raise HarnessError("%s/case.json at %s: %s" % (d, rev, out[pos:end].decode("utf-8", "replace")))
+        size = int(header[2])
+        body, pos = out[end + 1:end + 1 + size], end + 1 + size + 1
+        try:
+            spec = json.loads(body.decode("utf-8"))
+        except ValueError as exc:
+            raise HarnessError("%s/case.json at %s: %s" % (d, rev, exc))
+        fn = spec.get("function") if isinstance(spec, dict) and spec.get("kind") == "function" else None
+        python = fn.get("python") if isinstance(fn, dict) else None
+        if isinstance(python, str) and python:
+            parts = python.split(".") + [""]
+            modules.setdefault(parts[0], {}).setdefault(parts[1], set()).add(d.rsplit("/", 1)[-1])
+    return modules
+
+
+#: Calls that reach names no source spells out: anywhere in a wrapper module they make
+#: any appended name reachable, so the change counts for every case of the module.
+_DYNAMIC_CALLS = {"eval", "exec", "compile", "__import__"}
+#: The same with no argument: the calling scope's names (at module level, the module's).
+_SCOPE_CALLS = {"vars", "dir", "locals"}
+#: Attributes through which a module reaches itself or another scope's globals.
+_DYNAMIC_ATTRS = {"modules", "f_globals", "import_module", "getmodule", "getmembers"}
+
+
+def _dynamic_uses(tree, module):
+    """How a module may reach its own names without spelling them (sorted list)."""
+    found = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+            if node.func.id in _DYNAMIC_CALLS or (node.func.id in _SCOPE_CALLS and not node.args):
+                found.add(node.func.id + "()")
+        elif isinstance(node, ast.Attribute) and node.attr in _DYNAMIC_ATTRS:
+            found.add("." + node.attr)
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name in ("__getattr__", "__dir__"):
+            found.add(node.name)
+        elif isinstance(node, ast.alias) and node.name.split(".")[0] in (module, "importlib"):
+            found.add("import " + node.name)
+        elif isinstance(node, ast.ImportFrom) and (node.module or "").split(".")[0] in (module, "importlib"):
+            found.add("from %s import" % node.module)
+    return sorted(found)
+
+
+#: Standard library modules whose import does something visible (prints, starts a UI,
+#: reconfigures the interpreter): never admitted as an appended import.
+_LOUD_IMPORTS = {"this", "antigravity", "__hello__", "__phello__", "idlelib", "turtle",
+                 "turtledemo", "tkinter", "readline", "rlcompleter", "site", "sitecustomize",
+                 "usercustomize", "__main__"}
+#: Expression nodes a new def's defaults or annotations, or a new class's bases, may hold:
+#: evaluated at import, they run no code of their own.
+_INERT_NODES = (ast.Constant, ast.Name, ast.Load, ast.Attribute, ast.Tuple, ast.List, ast.Set,
+                ast.Dict, ast.UnaryOp, ast.USub, ast.UAdd, ast.Not, ast.Subscript, ast.BinOp,
+                ast.BitOr)
+
+
+def _segment(lines, node):
+    """The whole source lines of a top-level statement, decorators included."""
+    first = min([d.lineno for d in getattr(node, "decorator_list", [])] + [node.lineno])
+    return "".join(lines[first - 1:node.end_lineno])
+
+
+def _identifiers(tree):
+    """Every identifier and string constant of a module, at any depth: the names it
+    binds (defs, classes, imports, assignments, `global`, parameters) and the names
+    it reads, by name, attribute or string (getattr(m, "x"), globals()["x"])."""
+    out = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name):
+            out.add(node.id)
+        elif isinstance(node, ast.Attribute):
+            out.add(node.attr)
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            out.add(node.name)
+        elif isinstance(node, ast.alias):
+            out.update({node.name.split(".")[0], node.asname or node.name.split(".")[0]})
+        elif isinstance(node, (ast.Global, ast.Nonlocal)):
+            out.update(node.names)
+        elif isinstance(node, ast.arg):
+            out.add(node.arg)
+        elif isinstance(node, ast.Constant) and isinstance(node.value, str):
+            out.add(node.value)
+    return out
+
+
+def _globals_prefixes(tree):
+    """The constant prefixes of the keys looked up through globals(): `globals()["x"]`
+    gives "x", `globals()["fp_" + n]` and `globals().get("fp_" + n)` give "fp_". None
+    when globals() is used any other way (the name looked up is then unknowable)."""
+    calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
+             and n.func.id == "globals"]
+    if not calls:
+        return set()
+    parents = {child: node for node in ast.walk(tree) for child in ast.iter_child_nodes(node)}
+    prefixes = set()
+    for call in calls:
+        user = parents.get(call)
+        if isinstance(user, ast.Subscript) and user.value is call:
+            key = user.slice
+        elif (isinstance(user, ast.Attribute) and user.attr == "get" and isinstance(parents.get(user), ast.Call)
+              and parents[user].args):
+            key = parents[user].args[0]
+        else:
+            return None
+        if isinstance(key, ast.BinOp) and isinstance(key.op, ast.Add):
+            key = key.left
+        if not (isinstance(key, ast.Constant) and isinstance(key.value, str)):
+            return None
+        prefixes.add(key.value)
+    return prefixes
+
+
+def _inert(node, extra=()):
+    return node is None or all(isinstance(n, _INERT_NODES + tuple(extra)) for n in ast.walk(node))
+
+
+def _inert_def(node, class_body=False):
+    """A def whose creation runs no code: no decorator (a method may use staticmethod,
+    classmethod or property), inert defaults and annotations."""
+    for d in node.decorator_list:
+        if not (class_body and isinstance(d, ast.Name) and d.id in ("staticmethod", "classmethod", "property")):
+            return False
+    a = node.args
+    exprs = a.defaults + [d for d in a.kw_defaults if d is not None] + [node.returns] + [
+        x.annotation for x in a.posonlyargs + a.args + a.kwonlyargs + [a.vararg, a.kwarg] if x is not None]
+    return all(_inert(e) for e in exprs) and not getattr(node, "type_params", None)
+
+
+def _inert_class(node):
+    """A class whose creation runs no code: no decorator, keyword or metaclass, inert
+    bases, and a body of docstrings, inert defs and literal-valued assignments."""
+    if node.decorator_list or node.keywords or getattr(node, "type_params", None) \
+            or not all(_inert(b) for b in node.bases):
+        return False
+    for stmt in node.body:
+        if isinstance(stmt, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            if not _inert_def(stmt, class_body=True):
+                return False
+        elif isinstance(stmt, ast.Pass) or (isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Constant)):
+            continue
+        elif isinstance(stmt, ast.Assign) and all(isinstance(t, ast.Name) for t in stmt.targets):
+            try:
+                ast.literal_eval(stmt.value)
+            except ValueError:
+                return False
+        else:
+            return False
+    return True
+
+
+def appended_names(base_src, head_src, module):
+    """(names, why): the top-level names a change to a wrapper module only ADDS, or
+    (None, why) when the change may alter what the module's existing code does.
+
+    Append-only means: every top-level statement of the base is in the head, with the
+    same source lines and in the same order, and every other head statement is a new
+    def or class whose creation runs no code (`_inert_def`, `_inert_class`), or an
+    `import x` / `from x import y` of a module the base already imports or of a quiet
+    standard library module. Each name a new statement binds must be new to the whole
+    base module: not bound, read, used as an attribute or a string anywhere in it (so
+    no existing code can reach it, even through getattr), and not starting with a
+    prefix the base looks up through globals(). A base that reaches names any other
+    dynamic way (`_dynamic_uses`: vars(), sys.modules, eval, ...) admits nothing. A case can then reach
+    only code the base already had, which is unchanged, or the new name it calls."""
+    try:
+        base, head = ast.parse(base_src), ast.parse(head_src)
+    except (SyntaxError, ValueError) as exc:
+        return None, "does not parse: %s" % exc
+    base_lines, head_lines = base_src.splitlines(True), head_src.splitlines(True)
+    known = _identifiers(base)
+    dynamic = sorted(set(_dynamic_uses(base, module)) | set(_dynamic_uses(head, module)))
+    if dynamic:
+        return None, "reaches module names dynamically (%s)" % ", ".join(dynamic)
+    prefixes = _globals_prefixes(base)
+    if prefixes is None or _globals_prefixes(head) != prefixes:
+        return None, "looks names up through globals() in a way that cannot be bounded"
+    imported = {a.name for n in ast.walk(base) if isinstance(n, ast.Import) for a in n.names} | {
+        n.module for n in ast.walk(base) if isinstance(n, ast.ImportFrom) and n.level == 0}
+    old = [_segment(base_lines, n) for n in base.body]
+    i, names = 0, []
+    for node in head.body:
+        if i < len(old) and _segment(head_lines, node) == old[i]:
+            i += 1
+            continue
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            if not _inert_def(node):
+                return None, "new def %s runs code when it is created (a decorator, a default)" % node.name
+            bound = [node.name]
+        elif isinstance(node, ast.ClassDef):
+            if not _inert_class(node):
+                return None, "new class %s runs code when it is created" % node.name
+            bound = [node.name]
+        elif isinstance(node, (ast.Import, ast.ImportFrom)):
+            module = [a.name for a in node.names] if isinstance(node, ast.Import) else [node.module]
+            if (isinstance(node, ast.ImportFrom) and (node.level or any(a.name == "*" for a in node.names))) \
+                    or not all(m in imported or (m.split(".")[0] in sys.stdlib_module_names
+                                                 and m.split(".")[0] not in _LOUD_IMPORTS) for m in module):
+                return None, "new import (line %d) may run a module's code for the first time" % node.lineno
+            bound = [a.asname or a.name.split(".")[0] for a in node.names]
+        else:
+            return None, "new or changed top-level %s at line %d" % (type(node).__name__, node.lineno)
+        for name in bound:
+            if name in known or name in names or any(name.startswith(p) for p in prefixes):
+                return None, "new %s shadows or is reachable from existing code" % name
+        names.extend(bound)
+    if i != len(old):
+        return None, "an existing top-level statement changed, moved or went (base line %d)" % base.body[i].lineno
+    return set(names), "appends %s" % (", ".join(names) or "nothing")
+
+
+def adapter_selection(path_rest, base_src, head_src, modules, script_names):
+    """(cases, why): the cases a change to `adapters/<path_rest>` can affect, None
+    for every case. `base_src`/`head_src` are its text at each side (None: absent).
+    py_call.py and the adapters directory itself run in every function case's
+    process (sys.path), so only a module of its own, `<m>.py`, narrows: py_call
+    imports it only for a case whose `function.python` names it. A deleted file,
+    anything but a top-level .py file, and a module that could shadow another (a
+    standard library module or one of scripts/) affect every case. A new module
+    affects its own cases. A changed module affects its cases calling a name it
+    appends (`appended_names`) when the change only appends, and otherwise all
+    its cases."""
+    if "/" in path_rest or not path_rest.endswith(".py") or path_rest == "py_call.py" or head_src is None:
+        return None, "runs in every function case"
+    module = path_rest[:-3]
+    if module in sys.stdlib_module_names or module in script_names:
+        return None, "a module that shadows %s" % module
+    mine = modules.get(module, {})
+    every_of_module = set().union(*mine.values()) if mine else set()
+    if base_src is None:
+        return every_of_module, "a new module"
+    names, why = appended_names(base_src, head_src, module)
+    if names is None:
+        return every_of_module, "every case of the module: %s" % why
+    return set().union(set(), *(mine.get(n, set()) for n in names)), why
+
+
+def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapters=None):
+    """The cases `both` must run for a change to `paths` (repository-relative):
+    (every, reasons, ids). `every` is True when a path the live Python side or the
+    harness reads changed; otherwise `ids` are the cases whose directory holds a
+    changed file (case.json, expected/, expected-rust/, input/, anything) and the
+    cases a changed defects.toml entry lists, that still exist at the head.
+    `defects` is (base register, head register) when defects.toml changed;
+    `adapters` maps a changed adapters/ path to (cases, why) from
+    `adapter_selection`; a path it lacks, or maps to (None, why), affects every case."""
+    harness = cases_rel.rsplit("/", 1)[0] + "/" if "/" in cases_rel else ""
+    defects_rel = harness + "defects.toml"
+    adapters = adapters or {}
+    every, ids, from_defects, by_entry, from_adapters = [], set(), set(), [], {}
+    case_of = {d: d.rsplit("/", 1)[-1] for d in head_dirs}
+    for path in paths:
+        if any(path.startswith(k) if k.endswith("/") else path == k for k in EVERY_CASE_INPUTS):
+            every.append(path)
+            continue
+        if path.startswith(cases_rel + "/"):
+            parent = path.rsplit("/", 1)[0]
+            while parent != cases_rel and parent not in head_dirs and parent not in base_dirs:
+                parent = parent.rsplit("/", 1)[0]
+            if parent in head_dirs:
+                ids.add(case_of[parent])
+            elif parent == cases_rel:
+                every.append(path)  # not a case's file: a helper the cases share (_sio/), .gitignore
+            # else: a file of a case the change deletes: nothing to run
+            continue
+        if path == defects_rel:
+            changed = _changed_defect_cases(*defects) if defects else None
+            if changed is None:
+                every.append(path)
+            else:
+                from_defects |= changed[0] & set(case_of.values())
+                by_entry.extend(changed[1])
+            continue
+        if path.startswith(harness + "adapters/") and (adapters.get(path) or (None,))[0] is not None:
+            from_adapters[path] = (adapters[path][0] & set(case_of.values()), adapters[path][1])
+            continue
+        if path.startswith(harness + "adapters/"):
+            every.append("%s (%s)" % (path, (adapters.get(path) or (None, "unknown"))[1]))
+            continue
+        if harness and path.startswith(harness):
+            rest = path[len(harness):]
+            if not (rest in HARNESS_INERT or any(rest.startswith(k) for k in HARNESS_INERT if k.endswith("/"))
+                    or HARNESS_INERT_RX.fullmatch(rest)):
+                every.append(path)  # parity.py, adapters/, fixtures/, anything new
+    if every:
+        return True, ["%s changes what every case runs" % p for p in every], sorted(case_of.values())
+    reasons = ["%d case(s) whose own files changed" % len(ids)]
+    if by_entry:
+        reasons.append("%d case(s) listed by the changed defects.toml entries %s" % (
+            len(from_defects), ", ".join(map(str, by_entry))))
+    for path, (chosen, why) in sorted(from_adapters.items()):
+        reasons.append("%d function case(s) for %s (%s)" % (len(chosen), path, why))
+    return False, reasons, sorted(ids | from_defects | set().union(set(), *(c for c, _ in from_adapters.values())))
+
+
+def changed_cases(target, base, head):
+    """(every, reasons, ids, corpus size): `select_changed` for the change from the
+    revision `base` to `head` of the git work tree holding the cases directory
+    `target`, every input read from those two revisions (never the work tree)."""
+    target = Path(target).resolve()
+    if not target.is_dir():
+        raise HarnessError("no such directory: %s" % target)
+    repo = Path(_git_out(target, "rev-parse", "--show-toplevel").decode("utf-8").strip()).resolve()
+    cases_rel = target.relative_to(repo).as_posix()
+    if cases_rel == ".":
+        raise HarnessError("%s is the repository root, not a directory of cases" % target)
+    paths = [p for p in _git_out(repo, "diff", "-z", "--name-only", "--no-renames", base, head)
+             .decode("utf-8", "surrogateescape").split("\0") if p]
+    head_dirs = _case_dirs_at(repo, head, cases_rel)
+    base_dirs = _case_dirs_at(repo, base, cases_rel)
+    harness = cases_rel.rsplit("/", 1)[0] + "/" if "/" in cases_rel else ""
+    defects = None
+    if harness + "defects.toml" in paths:
+        defects = (_defects_at(repo, base, harness + "defects.toml"), _defects_at(repo, head, harness + "defects.toml"))
+    adapters, changed_adapters = {}, [p for p in paths if p.startswith(harness + "adapters/")]
+    if changed_adapters:
+        modules = _wrapper_modules_at(repo, head, head_dirs)
+        scripts = _git_out(repo, "ls-tree", "-z", "--name-only", head, "--", "scripts/")
+        script_names = {Path(p).name.split(".")[0] for p in scripts.decode("utf-8", "surrogateescape").split("\0") if p}
+        for p in changed_adapters:
+            adapters[p] = adapter_selection(p[len(harness + "adapters/"):], _text_at(repo, base, p),
+                                            _text_at(repo, head, p), modules, script_names)
+    every, reasons, ids = select_changed(paths, cases_rel, head_dirs, base_dirs, defects, adapters)
+    return every, reasons, ids, len(head_dirs)
+
+
+def cmd_changed(args):
+    """Write the ids of the cases `both` must run for the change BASE..HEAD to
+    --out, one per line, and print `all` or `changed`; the reasons go to stderr."""
+    every, reasons, ids, total = changed_cases(args.target if args.target is not None else CASES_DIR,
+                                               args.base, args.head)
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("".join(i + "\n" for i in ids), "utf-8")
+    shown = reasons[:10] + (["... %d more" % (len(reasons) - 10)] if len(reasons) > 10 else [])
+    print("changed %s..%s: `both` runs %s%s" % (
+        args.base, args.head,
+        ("every case (%d)" % len(ids)) if every else ("%d of %d case(s)" % (len(ids), total)),
+        "".join("\n  " + r for r in shown)), file=sys.stderr)
+    print("all" if every else "changed")
+    return 0
+
+
+def read_cases_from(path):
+    """The case ids listed in FILE, one per line (blank lines ignored)."""
+    try:
+        text = Path(path).read_text("utf-8")
+    except OSError as exc:
+        raise HarnessError("--cases-from %s: %s" % (path, exc))
+    return {line.strip() for line in text.splitlines() if line.strip()}
+
+
+def select_listed(cases, listed, path, target):
+    """The cases whose id is listed; a listed id that is not a case is an error."""
+    unknown = sorted(listed - {c.id for c in cases})
+    if unknown:
+        raise HarnessError("--cases-from %s: %d id(s) are not cases of %s: %s%s" % (
+            path, len(unknown), target, ", ".join(unknown[:10]), ", ..." if len(unknown) > 10 else ""))
+    return [c for c in cases if c.id in listed]
 
 
 def _counts(items):
@@ -1325,6 +1799,9 @@ def main(argv=None):
         p.add_argument("--report", metavar="FILE", help="write the cases run and their statuses as JSON")
         p.add_argument("--require-rust", action="store_true",
                        help='a SKIP of a case with a Rust command is an ERROR (only "rust": null may SKIP)')
+        p.add_argument("--cases-from", metavar="FILE",
+                       help="run only the cases of the target listed in FILE, one id per line "
+                            "(before --shard; an id that is not a case is an error)")
     sub.add_parser("scrub-meta").add_argument("target")
     bp = sub.add_parser("binaries")
     bp.add_argument("target", nargs="?", help="a directory of cases (default: cases/)")
@@ -1332,20 +1809,32 @@ def main(argv=None):
     cp.add_argument("reports", help="a directory of --report files")
     cp.add_argument("target", nargs="?", help="the directory of cases they must cover (default: cases/)")
     cp.add_argument("--commands", default="both,check", help="comma-separated commands to check")
+    cp.add_argument("--cases-from", metavar="FILE",
+                    help="the cases the reports must cover are those listed in FILE, not every case")
+    gp = sub.add_parser("changed")
+    gp.add_argument("base", help="the base revision (on a pull request's merge ref, HEAD^1)")
+    gp.add_argument("head", help="the head revision")
+    gp.add_argument("target", nargs="?", help="the directory of cases, in a git work tree (default: cases/)")
+    gp.add_argument("--out", required=True, metavar="FILE", help="where to write the selected case ids")
     args = ap.parse_args(argv)
     if args.command == "scrub-meta":
         print("scrubbed %d meta.json file(s)" % cmd_scrub_meta(args.target))
         return 0
-    if args.command in ("list", "binaries", "coverage"):
+    if args.command in ("list", "binaries", "coverage", "changed"):
         try:
-            return {"list": cmd_list, "binaries": cmd_binaries, "coverage": cmd_coverage}[args.command](args)
+            return {"list": cmd_list, "binaries": cmd_binaries, "coverage": cmd_coverage,
+                    "changed": cmd_changed}[args.command](args)
         except HarnessError as exc:
             print("ERROR: %s" % exc, file=sys.stderr)
             return 2
     bad, counts, norms, rows = False, {}, {}, []
     started = time.monotonic()
     try:
-        cases = select_shard(discover(args.target), args.shard)
+        cases = discover(args.target)
+        if args.cases_from is not None:
+            cases = select_listed(cases, read_cases_from(args.cases_from), args.cases_from, args.target)
+            print("--cases-from %s: %d case(s)" % (args.cases_from, len(cases)))
+        cases = select_shard(cases, args.shard)
     except HarnessError as exc:
         print("ERROR: %s" % exc, file=sys.stderr)
         return 2
