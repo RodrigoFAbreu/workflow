@@ -672,9 +672,9 @@ reached through the end of the 5e dispatch). The Python wrappers are `g5f_*` and
   `now` are command-line or library values (`&str`). `_ingest_feedback_only_verdict`'s
   `work_item_id` is `&str`: it is private and its only caller (`ingest_manual_review_verdict`, 5g)
   has resolved it.
-- **Key order.** Every dict keeps the Python's insertion order. The parity frames sort keys, so 26
+- **Key order.** Every dict keeps the Python's insertion order. The parity frames sort keys, so 28
   `*-key-order` cases run a twin of a selected case with `PARITY_KEY_ORDER` set: both sides answer
-  the result as its `json.dumps(indent=2)` text (entry status, plan dict, promoted state, ingest
+  the result and an exception's evidence as their `json.dumps(indent=2)` text (entry status, plan dict, promoted state, ingest
   result, outcome, adoption preview, stored fact, requirements, review outcomes, both gate wrappers'
   `inputs`). The state files the transactions write are compared byte for byte by the files
   snapshot of every case.
@@ -689,7 +689,32 @@ reached through the end of the 5e dispatch). The Python wrappers are `g5f_*` and
   join); and its `return None` after staging (21237), which needs the staged state to equal `HEAD`'s
   although its floor differs from the committed one (a concurrent writer between the two reads, a
   race).
-- **Cases.** {{CASES}}
+- **Cases.** 743 `git5f-*` cases in the full set (committed first, so the dropped ones stay
+  recoverable in the history), 642 after the trim of 101: a case is dropped when another case has the
+  same set of Python arcs and the same output (run paths and ids masked), unless its name marks a
+  boundary value or a byte shape (`-null`, `-empty`, `-zero`, `-int`, `-list`, `-dict`, `-str`,
+  `-true`, `-false`, `-huge`, `-big`, `-negative`, `-nul`, `-unicode`, `-quote(s)`, `-newline`, `-tab`,
+  `-backslash`, `-colon`, `-glob`, `-dot`, `-dash`, `-symlink`, `-literal`, `-bytes-*`, `-utf8`,
+  `-utf16`, `-utf32`, `-bom`, `-crlf`, `-unhashable`), is a `-key-order` or `-native` case, or is the
+  only case that kills a mutant (8 cases). The set holds 16 `git5f-native-*` twins of GP-3 cases
+  and 28 `*-key-order` twins. Python coverage of the 28 functions (line and arc trace of the Python
+  side of every case, nested functions included, header lines of compound statements counted): 698 of
+  701 statements and 1098 arcs with the full set, and the same 698 and 1098 after the trim (the three
+  are above). 166 hand-written Rust mutants (operators, boundaries, type checks, order, refusal
+  classes, key order, git environment): 4 did not compile and were replaced by compiling variants;
+  of the 162, the full set kills 157 and the kept set kills the same 157; `snap-literal-env`
+  (`GitEnv::Inherit` for the snapshot's `ls-tree`) is invisible to the parity harness, which cannot
+  set `GIT_*` variables, and is killed by `tests/git_transitions_5f_calls.rs`. The other four are
+  equivalent over the whole domain: a non-`CalledProcessError` failure of the snapshot's `cat-file
+  -p` (its argv is a hex id git itself printed, in the directory the `ls-tree` just ran in, so only a
+  race can make it fail otherwise); `implementing_entry_status`'s ancestor test (the approval commit
+  comes from `git log base..head`, so it is an ancestor of `head`); `commit_pending_gate_policy_floor`
+  reading a non-dict working state's floor as `None` through the failed `.get` (the Python's
+  `isinstance` gives the same `None`); and `gate_policy_adoption_preview`'s `head_commit` test
+  (without a `HEAD` commit the file always differs from `HEAD`, which refused just before).
+- **Unit tests.** `tests/git_transitions_5f_calls.rs` pins the argv and the removed pathspec
+  variables of the snapshot's and the staging's git calls; `tests/git_transitions_5f_pure.rs` the
+  plan predicate's matrix, the plan dict's field order and the staging-mode refusal.
 - **DIV sites.** No new site: no set of `str` is iterated in hash order (the frozenset tests are
   membership only, `sorted()` everywhere else); floats and lone surrogates stay outside the domain
   (`DIV-FLOAT`, `DIV-LONE-SURROGATE`).
