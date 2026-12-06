@@ -137,9 +137,11 @@ Four repository-owned workflows, plus `PR title` and the managed
 only `rust/` and `docs/rust-port/`; `rust` is true when it changes `rust/`,
 `rust.yml` or `ci.yml`, or a Python input the Rust tests or the parity harness
 read: `payload/scripts/` (the generators in `rust/codegen/` and the table tests
-that regenerate from it), `scripts/` (the installed Python the parity harness
-and the cross-language tests run) or `docs/ai-workflow/WORKFLOW_STATE.json` (a
-round-trip test). A push, a dispatch and a decision that cannot be
+that regenerate from it) or `scripts/` (the installed Python the parity harness
+and the cross-language tests run). The Rust round-trip test of this
+repository's state file reads a committed snapshot under `rust/`, not the live
+`docs/ai-workflow/WORKFLOW_STATE.json`, so a state commit runs no Rust checks.
+A push, a dispatch and a decision that cannot be
 computed answer yes to both. `rust.yml` also runs weekly (`schedule`, every crate), so a new advisory
 fails `supply-chain` without a change. It checks only the affected crates on a
 pull request (the changed ones and their path dependents, read from `cargo metadata`;

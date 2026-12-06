@@ -1,8 +1,7 @@
 # The checks of the Rust workspace in rust/ (rust/README.md). ci.yml calls it
 # (`workflow_call`, its `rust` job) when a pull request changes rust/, this file,
-# ci.yml or a Python input the Rust tests read (payload/scripts/, scripts/,
-# docs/ai-workflow/WORKFLOW_STATE.json), and on every `main` push and dispatch
-# with `all: true`; it also runs
+# ci.yml or a Python input the Rust tests read (payload/scripts/, scripts/),
+# and on every `main` push and dispatch with `all: true`; it also runs
 # by itself (`workflow_dispatch`, which checks every crate) and weekly
 # (`schedule`, every crate, so a new advisory fails `supply-chain` without a
 # change). Checks only: it never publishes.
@@ -13,8 +12,8 @@
 #                 to a workspace file (Cargo.toml, Cargo.lock,
 #                 rust-toolchain.toml, deny.toml, rust/ci/, rust/parity/, this file) or `all`
 #                 means every crate. A change to a Python input a crate's
-#                 tests read (EXTERNAL_INPUTS: payload/scripts/, scripts/,
-#                 docs/ai-workflow/WORKFLOW_STATE.json) affects that crate,
+#                 tests read (EXTERNAL_INPUTS: payload/scripts/, scripts/)
+#                 affects that crate,
 #                 workflow-core, and its dependents, so the parity corpus
 #                 runs too (rust/parity/README.md, "Which Python tree").
 #                 On a pull request's merge ref the change is HEAD^1..HEAD.

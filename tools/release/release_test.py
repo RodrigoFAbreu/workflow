@@ -2691,7 +2691,8 @@ class CIWorkflowTest(unittest.TestCase):
                 # only payload/scripts/ and main's Rust table test then failed).
                 (["payload/scripts/workflow_gate_policy.py"], "true", "true"),
                 (["scripts/workflow_forge.py"], "true", "true"),
-                (["docs/ai-workflow/WORKFLOW_STATE.json"], "true", "true"),
+                # The Rust state round trip reads a committed snapshot, not the live file.
+                (["docs/ai-workflow/WORKFLOW_STATE.json"], "true", "false"),
                 (["payload/docs/a.md", "templates/t", "manifest.json"], "true", "false"),
                 (["docs/ai-workflow/WORKFLOW_CONFIG.json", "docs/scripts/x"], "true", "false")):
             with self.subTest(files=files):

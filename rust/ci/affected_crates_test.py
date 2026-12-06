@@ -52,6 +52,7 @@ class AffectedCratesTest(unittest.TestCase):
                                       "scripts.md", "docs/scripts/x.py", "templates/x",
                                       "manifest.json", ".claude/commands/x.md",
                                       "docs/ai-workflow/WORKFLOW_CONFIG.json",
+                                      "docs/ai-workflow/WORKFLOW_STATE.json",
                                       "docs/ai-workflow/WORKFLOW_STATE.json.bak"),
                          {"crates": [], "all": False})
 
@@ -61,8 +62,7 @@ class AffectedCratesTest(unittest.TestCase):
         # crate that depends on workflow-core, and the parity corpus).
         for path in ("payload/scripts/workflow_gate_policy.py",
                      "payload/scripts/sub/x.py",
-                     "scripts/workflow_forge.py", "scripts/prepare-ai-review.sh",
-                     "docs/ai-workflow/WORKFLOW_STATE.json"):
+                     "scripts/workflow_forge.py", "scripts/prepare-ai-review.sh"):
             with self.subTest(path=path):
                 result = self.run_for(path)
                 self.assertIn("workflow-core", result["crates"])
@@ -83,6 +83,14 @@ class AffectedCratesTest(unittest.TestCase):
                     break
         self.assertIn("workflow-core", reaching)
         self.assertLessEqual(reaching, readers)
+        # The state file is read from a committed snapshot under rust/, never live, so a state
+        # commit needs no Rust run (json_golden.rs).
+        for directory in DIRS.values():
+            for source in sorted((ROOT / directory).rglob("*.rs")):
+                self.assertNotIn("../../../docs/", source.read_text(encoding="utf-8",
+                                                                     errors="replace"), source)
+        self.assertTrue((ROOT / DIRS["workflow-core"] / "tests/data/WORKFLOW_STATE.snapshot.json")
+                        .is_file())
         for key in ac.EXTERNAL_INPUTS:
             self.assertFalse(key.startswith("rust/"), key)
 

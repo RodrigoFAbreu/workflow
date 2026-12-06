@@ -15,11 +15,11 @@ Any changed path under `rust/` that is inside no crate directory and is not
 `.github/workflows/rust.yml`.
 
 Outside `rust/`, a path in `EXTERNAL_INPUTS` (the Python Workflow trees the Rust
-tests and the parity harness read: `payload/scripts/`, `scripts/` and
-`docs/ai-workflow/WORKFLOW_STATE.json`) affects the crates it names, as if their
-directory had changed, and so their path dependents too. Any crate affected runs
-the whole parity corpus in CI (`.github/workflows/rust.yml`), so a change to the
-installed `scripts/` always runs it. Nothing else: no crate.
+tests and the parity harness read: `payload/scripts/` and `scripts/`) affects the
+crates it names, as if their directory had changed, and so their path dependents
+too. Any crate affected runs the whole parity corpus in CI
+(`.github/workflows/rust.yml`), so a change to the installed `scripts/` always
+runs it. Nothing else: no crate.
 
 The changed files are listed NUL-separated, unquoted and without rename
 detection (a rename is a delete plus an add), so no path escapes a rule.
@@ -53,8 +53,6 @@ EXTERNAL_INPUTS: dict[str, tuple[str, ...]] = {
     # git_python_equivalence.rs, state_io_cross_language.rs, gate_policy_evidence_git_calls.rs)
     # run it, and so do the parity harness's Python side ({WF}/scripts) and its own tests.
     "scripts/": ("workflow-core",),
-    # json_golden.rs round-trips this repository's own state file through the Rust writer.
-    "docs/ai-workflow/WORKFLOW_STATE.json": ("workflow-core",),
 }
 
 

@@ -346,9 +346,10 @@ installed. The Rust side reads both:
 | `scripts/` | this harness (`{WF}/scripts` in the cases, the adapters, `parity.py both`, `test_forge_guard.py`), and the `workflow-core` cross-language tests `forge_calls.rs`, `forge_python.rs`, `git_python_equivalence.rs`, `state_io_cross_language.rs` and `gate_policy_evidence_git_calls.rs` |
 
 `parity.py check` reads neither: it compares Rust with the outputs recorded
-from `scripts/` when each case was recorded. `json_golden.rs` also reads
-`docs/ai-workflow/WORKFLOW_STATE.json`. A pull request that changes any of
-these runs the Rust checks and the whole corpus (`rust/ci/affected_crates.py`,
+from `scripts/` when each case was recorded. `json_golden.rs` round-trips a
+committed snapshot of `docs/ai-workflow/WORKFLOW_STATE.json`
+(`tests/data/WORKFLOW_STATE.snapshot.json`), never the live file. A pull
+request that changes either tree runs the Rust checks and the whole corpus (`rust/ci/affected_crates.py`,
 `EXTERNAL_INPUTS`).
 
 A change to the Python Workflow reaches the two trees in two pull requests:

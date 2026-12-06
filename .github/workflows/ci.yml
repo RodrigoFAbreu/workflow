@@ -9,14 +9,12 @@
 #                      `rust` is true when a pull request changes rust/,
 #                      rust.yml or this file, or a Python input the Rust tests
 #                      or the parity harness read: payload/scripts/ (the
-#                      generators in rust/codegen/ and the table tests),
-#                      scripts/ (the installed Python the parity harness and
-#                      the cross-language tests run) or
-#                      docs/ai-workflow/WORKFLOW_STATE.json (a round-trip
-#                      test); rust/ci/affected_crates.py's EXTERNAL_INPUTS
-#                      lists them and selects the crates. A push, a dispatch
-#                      and any decision that cannot be computed answer yes to
-#                      both.
+#                      generators in rust/codegen/ and the table tests)
+#                      or scripts/ (the installed Python the parity harness
+#                      and the cross-language tests run);
+#                      rust/ci/affected_crates.py's EXTERNAL_INPUTS lists them
+#                      and selects the crates. A push, a dispatch and any
+#                      decision that cannot be computed answer yes to both.
 #   tests              calls tests.yml (`Tests`): every check of the release
 #                      source and of this repository's installation
 #                      (`changes`, `checks`, `docs-tests`,
@@ -139,7 +137,7 @@ jobs:
                 # parity harness read (rust/ci/affected_crates.py, EXTERNAL_INPUTS).
                 case "$file" in
                   rust/*|.github/workflows/rust.yml|.github/workflows/ci.yml) rust=true ;;
-                  payload/scripts/*|scripts/*|docs/ai-workflow/WORKFLOW_STATE.json) rust=true ;;
+                  payload/scripts/*|scripts/*) rust=true ;;
                 esac
               done < "$list"
             else
