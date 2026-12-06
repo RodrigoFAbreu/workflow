@@ -399,13 +399,14 @@ than the highest published version, that version's tag is an ancestor of
 skipped, even if a red push run was merged). Two competing runs resolve the same `V`, `C_V` and bytes; the second
 finds `V` published. Then:
 
-- `state=pending`, dry run or not: the workflows check. `gh release create`
-  creates the tag `vV` at `C_V`, and GitHub refuses that tag to the job's
-  token when `.github/workflows/` at `C_V` differs from the checked-out tip's
-  (see "A tag the release job cannot create" below). The job compares the two
-  (`git diff --quiet <C_V> HEAD -- .github/workflows/`) before building and
-  fails at once, naming the differing files and that section; equal
-  workflows, the usual case where `C_V` is the run's own commit, pass;
+- `state=pending`, dry run or not: the workflows comparison. `gh release
+  create` creates the tag `vV` at `C_V`, and GitHub has refused that tag to
+  the job's token when `.github/workflows/` at `C_V` differed from the
+  checked-out tip's (see "A tag the release job cannot create" below). The job
+  compares the two (`git diff --quiet <C_V> HEAD -- .github/workflows/`)
+  before building; a difference is a warning naming the differing files and
+  that section, and the publication is still attempted. Equal workflows, the
+  usual case where `C_V` is the run's own commit, say nothing;
 - `release.py build --commit <C_V>` (refusing unless it builds version `V`);
 - `state=pending`: the pinned Manager's `package verify`, and a
   `--release-dir` bootstrap and verify of a scratch repository; then
@@ -478,9 +479,10 @@ it turns `main`'s run red, and the remedy is to re-run the publication, below.
   same run (a red `aggregate`, a failed or wrongly skipped
   `build-and-publish`), fix it forward if it was CI's, then re-run the
   publication (below). A dispatch of `CI` ends with the same check.
-- **The workflows check fails** ("vV would be tagged at C_V, whose
-  .github/workflows/ differs ..."): see "A tag the release job cannot create"
-  below. Re-running does not help.
+- **`Publish` fails with "publishing vV at C_V failed: ... Re-running does
+  not help"** (after a workflows warning, or on HTTP 403): see "A tag the
+  release job cannot create" below. The message also says whether the failed
+  call left a release or a tag behind.
 - **A failed run inside or after `gh release create`**: see the next two
   sections. `next-release` names which one applies.
 
@@ -505,15 +507,24 @@ publication called by `CI` is the `build-and-publish` job of that `CI` run
 
 ### A tag the release job cannot create
 
-The release job's token (`GITHUB_TOKEN`) cannot be given the `workflows`
-permission, and GitHub refuses it a tag at a commit whose `.github/workflows/`
-differs from the tip's: `gh release create` then fails with "HTTP 403:
-Resource not accessible by integration", after the build. That happens when a
-pull request changing `.github/workflows/` merges after the version bump and
-before `vV` is published, so that `C_V` (the bump) and the tip carry
-different workflows; 2.29.18 hit it, because #283, the fix that let it
-publish, changed `ci.yml`. The release job now refuses before building, with
-the cause, and every re-run refuses the same way.
+2.29.18's publication failed in `gh release create`, on its first call
+(creating the release, so nothing was left behind), with "HTTP 403: Resource
+not accessible by integration". Its `C_V` and the checked-out tip carried
+different `.github/workflows/`: #283, the fix that let it publish, had changed
+`ci.yml` after the version bump. 2.29.19's publication, at a `C_V` whose
+workflows equalled the tip's, succeeded. Our diagnosis is that the release
+job's token (`GITHUB_TOKEN`, which cannot be given the `workflows`
+permission) may not create a tag at a commit whose `.github/workflows/`
+differs from the tip's. It rests on those two data points only; GitHub does
+not document it.
+
+So the release job does not refuse on it. It compares `.github/workflows/` at
+`C_V` and at the tip before building and, when they differ, warns, naming the
+files and this section, and still attempts the publication. If
+`gh release create` then fails, after that warning or with HTTP 403, `Publish`
+fails with this explanation, and reports whether the failed call left a
+release or the tag behind (a residue is removed first, as in "Recovering from
+a failed publication"). Re-runs fail the same way.
 
 Avoid it: merge no `.github/workflows/` change while a version is pending,
 unless that change is what the publication needs. When it happens, the owner
@@ -522,7 +533,7 @@ workflows), from the package `CI` built and verified, and the release job
 reads it back:
 
 1. download the `package` artifact (uploaded by `tests / checks`) of the
-   `CI` run whose release job refused: it was built from that run's commit,
+   `CI` run whose publication failed: it was built from that run's commit,
    whose release source equals `C_V`'s (`next-release` requires it), and
    verified there by the pinned Manager. Check it:
 

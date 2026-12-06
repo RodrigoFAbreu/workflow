@@ -3685,21 +3685,8 @@ class BuildAndPublishWorkflowTest(unittest.TestCase):
         self.assertIn("aggregate", _job_ids(CI_YML.read_text()))
 
 
-    def test_a_pending_release_refuses_early_when_the_target_workflows_differ(self):
-        """2.29.18: `gh release create` tagging `C_V` failed with HTTP 403 after the build,
-        because `.github/workflows/` at `C_V` differed from the tip's. The release job now
-        compares them right after `next-release`, before building, dry run or not."""
-        job = _job_section(self.text, "release") + "\n"
-        name = "Require the workflows at the target to equal the tip's"
-        step = _step(job, name)
-        self.assertIn("        if: steps.decide.outputs.state == 'pending'\n", step)
-        self.assertNotIn("dry-run", step)
-        names = re.findall(r"(?m)^      - name: (.*)$", job)
-        self.assertEqual(names.index(name), names.index("Decide what to release") + 1)
-        self.assertLess(names.index(name), names.index("Build the package"))
-        script = _step_script(job, name)
-        self.assertIn('git diff --quiet "$TARGET" HEAD -- .github/workflows/ || status=$?',
-                      script)
+    def workflows_repo(self):
+        """A scratch repository whose first commit is `C_V`; `commit(files)` adds a commit."""
         tmp = Path(tempfile.mkdtemp(prefix="publish-workflows-"))
         self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
         git = ["git", "-C", str(tmp), "-c", "user.name=t", "-c", "user.email=t@t"]
@@ -3714,41 +3701,163 @@ class BuildAndPublishWorkflowTest(unittest.TestCase):
             return subprocess.run([*git, "rev-parse", "HEAD"], check=True, capture_output=True,
                                   text=True).stdout.strip()
 
+        return tmp, commit
+
+    def test_the_workflows_comparison_warns_and_never_refuses(self):
+        """2.29.18: `gh release create` tagging `C_V` failed with HTTP 403 when
+        `.github/workflows/` at `C_V` differed from the tip's. Right after `next-release`,
+        before building, dry run or not, the release job compares them: equal says nothing, a
+        difference warns (naming the files) and the publication is still attempted."""
+        job = _job_section(self.text, "release") + "\n"
+        name = "Compare the workflows at the target with the tip's"
+        step = _step(job, name)
+        self.assertIn("        id: workflows\n", step)
+        self.assertIn("        if: steps.decide.outputs.state == 'pending'\n", step)
+        self.assertNotIn("dry-run", step)
+        names = re.findall(r"(?m)^      - name: (.*)$", job)
+        self.assertEqual(names.index(name), names.index("Decide what to release") + 1)
+        self.assertLess(names.index(name), names.index("Build the package"))
+        self.assertIn("          WORKFLOWS_DIFFER: ${{ steps.workflows.outputs.differ }}\n",
+                      _step(job, "Publish"))
+        script = _step_script(job, name)
+        tmp, commit = self.workflows_repo()
+
         def run(target):
-            return subprocess.run(["bash", "-eo", "pipefail", "-c", script], cwd=tmp,
+            out = tmp / "github-output"
+            out.write_text("")
+            proc = subprocess.run(["bash", "-eo", "pipefail", "-c", script], cwd=tmp,
                                   capture_output=True, text=True,
-                                  env=dict(os.environ, VERSION="2.9.0", TARGET=target))
+                                  env=dict(os.environ, VERSION="2.9.0", TARGET=target,
+                                           GITHUB_OUTPUT=str(out)))
+            return proc.returncode, proc.stdout + proc.stderr, out.read_text()
 
         c_v = commit({"manifest.json": "1", ".github/workflows/ci.yml": "a\n",
                       ".github/other.yml": "x\n"})
-        # The usual case: the target is the tip itself.
-        proc = run(c_v)
-        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        # Later commits that leave .github/workflows/ alone (docs, rust/, .github/ elsewhere).
-        commit({"docs/a.md": "x", ".github/other.yml": "y\n"})
-        proc = run(c_v)
-        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        self.assertNotIn("::error", proc.stdout)
-        # A workflow changed, added or removed after the target: refused, naming each.
+        # Equal workflows (the target is the tip itself, or later commits leave
+        # .github/workflows/ alone): no warning.
+        for files in ({}, {"docs/a.md": "x", ".github/other.yml": "y\n"}):
+            with self.subTest(files=files):
+                if files:
+                    commit(files)
+                code, out, output = run(c_v)
+                self.assertEqual((code, output), (0, "differ=false\n"), out)
+                self.assertNotIn("::warning", out)
+                self.assertNotIn("::error", out)
+        # A workflow changed, added or removed after the target: a warning, never a refusal.
         tip = commit({".github/workflows/ci.yml": "b\n", ".github/workflows/new.yml": "n\n"})
-        proc = run(c_v)
-        self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
-        self.assertIn(f"::error::v2.9.0 would be tagged at {c_v}, whose .github/workflows/ "
+        code, out, output = run(c_v)
+        self.assertEqual((code, output), (0, "differ=true\n"), out)
+        self.assertIn(f"::warning::v2.9.0 will be tagged at {c_v}, whose .github/workflows/ "
                       f"differs from main's tip {tip} (.github/workflows/ci.yml "
-                      ".github/workflows/new.yml ).", proc.stdout)
-        self.assertIn("(HTTP 403)", proc.stdout)
-        self.assertIn('(docs/RELEASING.md, "A tag the release job cannot create")', proc.stdout)
-        # Restoring the target's workflows passes again.
+                      ".github/workflows/new.yml ).", out)
+        self.assertIn("the publication is attempted anyway", out)
+        self.assertIn('(docs/RELEASING.md, "A tag the release job cannot create")', out)
+        self.assertNotIn("::error", out)
+        # Restoring the target's workflows says nothing again.
         (tmp / ".github/workflows/new.yml").unlink()
         commit({".github/workflows/ci.yml": "a\n"})
-        self.assertEqual(run(c_v).returncode, 0)
+        self.assertEqual(run(c_v)[2], "differ=false\n")
         # A target git cannot resolve is no answer.
-        proc = run("0" * 40)
-        self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
-        self.assertIn("::error::could not compare .github/workflows/ between", proc.stdout)
+        code, out, output = run("0" * 40)
+        self.assertEqual((code, output), (1, ""), out)
+        self.assertIn("::error::could not compare .github/workflows/ between", out)
         # The section it names exists.
         self.assertIn("\n### A tag the release job cannot create\n",
                       (REPO_ROOT / "docs" / "RELEASING.md").read_text())
+
+    def publish(self, create="ok", differ="false", release="404", tag="404"):
+        """Run the `Publish` step against a stand-in `gh`: `release create` succeeds (`ok`) or
+        fails printing `create` to stderr; `release view` and the tag lookup answer `found`,
+        `404` or `error`. The checked-out tip is `HEAD` of a one-commit repository."""
+        tmp, commit = self.workflows_repo()
+        tip = commit({"a": "x"})
+        bin_dir = tmp / "bin"
+        bin_dir.mkdir()
+        (bin_dir / "gh").write_text(r"""#!/usr/bin/env bash
+echo "$*" >> "$GH_LOG"
+answer() {
+  case "$1" in
+    found) echo '{}' ;;
+    404) echo "$2" >&2; exit 1 ;;
+    *) echo "gh: Server Error (HTTP 502)" >&2; exit 1 ;;
+  esac
+}
+case "$1 $2" in
+  "release create")
+    if [ "$GH_CREATE" = ok ]; then echo "https://github.com/owner/workflow/releases/tag/$3"; exit 0; fi
+    echo "$GH_CREATE" >&2; exit 1 ;;
+  "release view") answer "$GH_RELEASE" "release not found" ;;
+  "api repos/owner/workflow/git/ref/tags/"*) answer "$GH_TAG" "gh: Not Found (HTTP 404)" ;;
+  *) exit 9 ;;
+esac
+""")
+        (bin_dir / "gh").chmod(0o755)
+        script = _step_script(_job_section(self.text, "release") + "\n", "Publish")
+        proc = subprocess.run(
+            ["bash", "-eo", "pipefail", "-c", script], cwd=tmp, capture_output=True, text=True,
+            env=dict(os.environ, PATH=f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
+                     GH_LOG=str(tmp / "gh.log"), GH_CREATE=create, GH_RELEASE=release,
+                     GH_TAG=tag, GITHUB_REPOSITORY="owner/workflow", RUNNER_TEMP=str(tmp),
+                     VERSION="2.9.0", TARGET="C", WORKFLOWS_DIFFER=differ))
+        calls = (tmp / "gh.log").read_text().splitlines()
+        return proc.returncode, proc.stdout + proc.stderr, calls, tip
+
+    FORBIDDEN = "HTTP 403: Resource not accessible by integration (https://api.github.com/repos/owner/workflow/releases)"
+
+    def test_publish_succeeds_whatever_the_comparison_said(self):
+        for differ in ("false", "true"):
+            with self.subTest(differ=differ):
+                code, out, calls, _ = self.publish(differ=differ)
+                self.assertEqual(code, 0, out)
+                self.assertNotIn("::error", out)
+                self.assertEqual(len(calls), 1)
+                self.assertTrue(calls[0].startswith("release create v2.9.0 --target C "))
+
+    def test_publish_explains_a_refusal_after_differing_workflows_or_a_403(self):
+        for differ, create, cause in (
+                ("true", self.FORBIDDEN, "C's .github/workflows/ differs from main's tip"),
+                ("true", "some other failure", "C's .github/workflows/ differs from main's tip"),
+                ("false", self.FORBIDDEN, "GitHub refused this job's token (HTTP 403) although "
+                                          ".github/workflows/ is the same at C and the tip"),
+                ("false", "Resource not accessible by integration",
+                 "GitHub refused this job's token (HTTP 403) although")):
+            with self.subTest(differ=differ, create=create):
+                code, out, calls, tip = self.publish(create=create, differ=differ)
+                self.assertEqual(code, 1, out)
+                self.assertIn(create, out)
+                self.assertIn(f"::error::publishing v2.9.0 at C failed: {cause}", out)
+                if differ == "true":
+                    self.assertIn(f"main's tip {tip}, and GitHub likely refuses", out)
+                self.assertIn('Re-running does not help: the owner publishes it with their own '
+                              'login (docs/RELEASING.md, "A tag the release job cannot create").',
+                              out)
+                self.assertIn("It left nothing behind: no release and no tag v2.9.0.", out)
+                # It only reads what the failed call left.
+                self.assertEqual([c.split()[:2] for c in calls],
+                                 [["release", "create"], ["release", "view"],
+                                  ["api", "repos/owner/workflow/git/ref/tags/v2.9.0"]])
+
+    def test_publish_reports_what_a_refused_call_left_behind(self):
+        for release, tag, expected in (
+                ("found", "404", "It left a residue (release v2.9.0: found, tag v2.9.0: absent)"),
+                ("404", "found", "It left a residue (release v2.9.0: absent, tag v2.9.0: found)"),
+                ("found", "found", "It left a residue (release v2.9.0: found, tag v2.9.0: found)"),
+                ("error", "404", "could not be read"), ("404", "error", "could not be read")):
+            with self.subTest(release=release, tag=tag):
+                code, out, _, _ = self.publish(create=self.FORBIDDEN, differ="true",
+                                               release=release, tag=tag)
+                self.assertEqual(code, 1, out)
+                self.assertIn(expected, out)
+                self.assertIn('"Recovering from a failed publication"', out)
+                self.assertNotIn("It left nothing behind", out)
+
+    def test_publish_fails_plainly_on_any_other_failure(self):
+        code, out, calls, _ = self.publish(create="HTTP 502: Bad Gateway", differ="false")
+        self.assertEqual(code, 1, out)
+        self.assertIn("HTTP 502: Bad Gateway", out)
+        self.assertNotIn("::error::publishing", out)
+        self.assertNotIn("A tag the release job cannot create", out)
+        self.assertEqual(len(calls), 1)
 
 
 class BuildAndPublishGateTest(unittest.TestCase):
