@@ -43,9 +43,9 @@ use crate::temp::TempRoot;
 struct Registry {
     /// `_state_lock_held` (line 1771): the lock paths this process holds.
     state_locks: HashSet<String>,
-    /// `_held_primitives` (line 1788): `(primitive, identity)` of every lock-order primitive held.
+    /// `_held_primitives` (line 1784): `(primitive, identity)` of every lock-order primitive held.
     primitives: Vec<(String, String)>,
-    /// `_guard_holder_locks` (line 1818): lease id to the descriptor holding the guard inode's lock.
+    /// `_guard_holder_locks` (line 1821): lease id to the descriptor holding the guard inode's lock.
     guard_locks: HashMap<String, File>,
 }
 
@@ -55,14 +55,14 @@ fn registry() -> MutexGuard<'static, Registry> {
     REGISTRY.lock().unwrap_or_else(|e| e.into_inner())
 }
 
-/// `_note_primitive_acquired` (line 1791).
+/// `_note_primitive_acquired` (line 1787).
 pub(crate) fn note_primitive_acquired(primitive: &str, identity: &str) {
     registry()
         .primitives
         .push((primitive.to_owned(), identity.to_owned()));
 }
 
-/// `_note_primitive_released` (line 1795): removes the first match, silently.
+/// `_note_primitive_released` (line 1791): removes the first match, silently.
 pub(crate) fn note_primitive_released(primitive: &str, identity: &str) {
     let mut r = registry();
     if let Some(i) = r
@@ -111,7 +111,7 @@ pub(crate) fn keep_guard_lock(lease_id: &str, file: File) {
     registry().guard_locks.insert(lease_id.to_owned(), file);
 }
 
-/// `_drop_guard_lock(lease_id)` (line 1822): closes this process's holder lock, idempotently.
+/// `_drop_guard_lock(lease_id)` (line 1824): closes this process's holder lock, idempotently.
 /// Closing the descriptor releases the lock; `LOCK_UN` is never called (it would also release the parent's).
 pub(crate) fn drop_guard_lock(lease_id: Option<&str>) {
     if let Some(id) = lease_id {
@@ -345,7 +345,7 @@ pub fn state_lock<T>(
 // _serialize_state, _publish_state_file (lines 1936, 1966).
 // ---------------------------------------------------------------------------
 
-/// `_serialize_state(state)` (line 1936): `json.dumps(state, indent=2,
+/// `_serialize_state(state)` (line 1934): `json.dumps(state, indent=2,
 /// ensure_ascii=False) + "\n"` as UTF-8, through the D-008 canonical writer.
 pub fn serialize_state(state: &Value) -> Result<Vec<u8>, WorkflowError> {
     canonical_state_bytes(state).map_err(|e| WorkflowError::builtin("ValueError", e.to_string()))
@@ -486,7 +486,7 @@ fn pin_elements(pins: &Value) -> Result<Vec<Value>, WorkflowError> {
 }
 
 /// `_assert_technical_review_block_pins_monotonic(previous_state, new_state)`
-/// (line 1990): every pin of the pre-state stays, field-identical, and at most
+/// (line 1986): every pin of the pre-state stays, field-identical, and at most
 /// one pin is appended per write.
 ///
 /// Python iterates `set(prev) | set(new)` of work item ids, whose order depends on

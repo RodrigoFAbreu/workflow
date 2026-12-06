@@ -865,7 +865,7 @@ GP-2 (above) are reused, not copied: `_work_item`, `_with_evidence`, `_next_seq`
   `_build_fact` (1591), `_check_fact_head` (1603), `ingest_pr_facts` (1608),
   `store_workflow_pr_fact` (1641), `actionable_pr_keys` (1714), `reopen_candidate` (1732),
   `apply_invalidation` (1792), `_acceptance_registry_requirement` (1856), `_acceptance_functional`
-  (1865), `_acceptance_pr` (1904), `_evaluate_acceptance` (1971),
+  (1868), `_acceptance_pr` (1904), `_evaluate_acceptance` (1971),
   `assert_acceptance_evidence_current` (2019), `pr_approved_requirements` (2040). The two exception
   classes, `EvidenceRefusedError` (`WorkflowError::evidence_refused`, attribute `code`) and
   `AcceptanceEvidenceNotCurrentError`, were already in the exception table; `INVALIDATION_RULES`,

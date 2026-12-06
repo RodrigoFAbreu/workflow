@@ -47,7 +47,7 @@ fn lit(v: &str) -> Value {
 // The readers (slice 3c, private here).
 // ---------------------------------------------------------------------------
 
-/// `plan_approval_step_class(step)` (line 3622).
+/// `plan_approval_step_class(step)` (line 3626).
 /// Shared with slice 3c; do not port again.
 pub fn plan_approval_step_class(step: &str) -> Result<&'static str, WorkflowError> {
     if PLAN_APPROVAL_DESTRUCTIVE_STEPS.contains(&step) {
@@ -82,7 +82,7 @@ fn read_file_json(
     }
 }
 
-/// `read_plan_approval_guard(repo_root, path)` (line 3636): the guard body, `None`
+/// `read_plan_approval_guard(repo_root, path)` (line 3638): the guard body, `None`
 /// when not held; an undecidable guard fails closed.
 /// Shared with slice 3c; do not port again.
 pub fn read_plan_approval_guard(
@@ -612,7 +612,7 @@ fn acquire_locked(
     }
 }
 
-/// `_release_plan_approval_guard_locked(repo_root, lease_id, path)` (line 3860):
+/// `_release_plan_approval_guard_locked(repo_root, lease_id, path)` (line 3872):
 /// compare-and-delete on `lease_id`. The caller holds the guard-mutation lock.
 /// Shared with slice 3c; do not port again.
 pub fn release_locked(
