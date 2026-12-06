@@ -29,10 +29,14 @@ generator evaluates it for every pair the row covers (`remedy_by_pair`) so the R
 A Rust test regenerates the file with `--print` and compares it with the committed one. Python
 standard library only. Reads the installed `scripts/` (rust/parity/README.md, "Which Python tree").
 """
+import ast
+import hashlib
 import importlib
 import importlib.util
+import inspect
 import json
 import pathlib
+import string
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -57,10 +61,44 @@ EMITS = {
 }
 
 
+#: The keys and attributes the emitter reads (or deliberately leaves out), per object kind.
+#: `--verify` holds every live object's full key set to these, so a key or an attribute a new
+#: Workflow release adds fails it instead of being dropped from the generated file in silence.
+HANDLED_KEYS = {
+    "ACTIONS spec": {"command", "invocation", "role", "fresh_session", "independent_of", "user_only"},
+    "EDGES entry": {"edges", "proof", "allowed_results"},
+    "EDGES edge": {"from", "to", "versions"},
+    "CONDITION_CALLS call": {"function", "kind", "classes"},
+    # `phases` and `versions` are folded into `pairs`; `predicate` is code (later slices).
+    "Row attributes": {"row_id", "no_item", "phases", "versions", "pairs", "disposition", "action_id",
+                       "predicate", "unconditional", "remedy_commands", "refusing_commands"},
+}
+
+
 def live():
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(SCRIPTS))
     return importlib.import_module("workflow_protocol")
+
+
+def lambda_source(p, fn):
+    """The exact source text of a row's remedy lambda: the `ast.Lambda` node of the module file
+    that starts on the lambda's first line (exactly one there, or this fails)."""
+    path = pathlib.Path(inspect.getsourcefile(p))
+    source = path.read_text(encoding="utf-8")
+    line = fn.__code__.co_firstlineno
+    nodes = [n for n in ast.walk(ast.parse(source)) if isinstance(n, ast.Lambda) and n.lineno == line]
+    if len(nodes) != 1:
+        raise SystemExit("expected one lambda on line %d of %s, found %d" % (line, path.name, len(nodes)))
+    return ast.get_source_segment(source, nodes[0])
+
+
+def remedy_fingerprints(p):
+    """`(row id, sha256 of the lambda's source text)` for every row whose remedy is a lambda, in
+    catalogue order: the hand-written copies in `protocol_lookup.rs` pin the same digests, so a
+    changed lambda fails the freshness test, then the pin, until the Rust copy is rewritten."""
+    return [[row.row_id, hashlib.sha256(lambda_source(p, row.remedy_commands).encode("utf-8")).hexdigest()]
+            for row in p.CATALOGUE if callable(row.remedy_commands)]
 
 
 def collect(p):
@@ -105,6 +143,7 @@ def collect(p):
         "operation_names": list(p.OPERATIONS),
         "artifact_kind_names": list(p.ARTIFACT_KINDS),
         "not_applicable_ingest_refusals": [cls.__name__ for cls in p._NOT_APPLICABLE_INGEST_REFUSALS],
+        "callable_remedy_fingerprints": remedy_fingerprints(p),
     }
 
 
@@ -262,6 +301,12 @@ def render(m):
       "pub const ARTIFACT_KIND_NAMES: &[&str] = %s;\n" % strs(m["artifact_kind_names"]))
     w("\n/// The class names of `workflow_protocol._NOT_APPLICABLE_INGEST_REFUSALS` (tuple of classes).\n"
       "pub const NOT_APPLICABLE_INGEST_REFUSALS: &[&str] = %s;\n" % strs(m["not_applicable_ingest_refusals"]))
+    w("\n/// `(row id, sha256 of the source text of its remedy lambda)` for the rows whose\n"
+      "/// `remedy_commands` is a lambda; `protocol_lookup::CALLABLE_REMEDY_PINS` pins the same.\n")
+    w("pub const CALLABLE_REMEDY_FINGERPRINTS: &[(&str, &str)] = &[\n")
+    for row_id, digest in m["callable_remedy_fingerprints"]:
+        w("    (%s, %s),\n" % (s(row_id), s(digest)))
+    w("];\n")
     return "".join(o)
 
 
@@ -293,7 +338,20 @@ def live_json(p):
         "operation_names": list(p.OPERATIONS),
         "artifact_kind_names": list(p.ARTIFACT_KINDS),
         "not_applicable_ingest_refusals": [cls.__name__ for cls in p._NOT_APPLICABLE_INGEST_REFUSALS],
+        "callable_remedy_fingerprints": remedy_fingerprints(p),
     }
+
+
+def template_only_id(text):
+    """`text.format(id=...)` is `text.replace("{id}", ...)` in Rust: true when the only
+    replacement field is a bare `{id}` (no spec, no conversion) and no `{{`/`}}` escape occurs."""
+    if "{{" in text or "}}" in text:
+        return False
+    try:
+        fields = list(string.Formatter().parse(text))
+    except ValueError:
+        return False
+    return all(name in (None, "id") and not spec and conv is None for _, name, spec, conv in fields)
 
 
 def verify():
@@ -304,6 +362,19 @@ def verify():
         if not ok:
             bad.append(what)
 
+    # Every key and attribute of the live objects is one the emitter handles (none is dropped).
+    def keys(what, objects):
+        for got in {frozenset(o) for o in objects}:
+            check("%s keys %s" % (what, sorted(got ^ HANDLED_KEYS[what])), got == HANDLED_KEYS[what])
+    keys("ACTIONS spec", p.ACTIONS.values())
+    keys("EDGES entry", p.EDGES.values())
+    keys("EDGES edge", [e for v in p.EDGES.values() for e in v["edges"]])
+    keys("CONDITION_CALLS call", [call for calls in p.CONDITION_CALLS.values() for call in calls])
+    keys("Row attributes", [vars(row) for row in p.CATALOGUE])
+    # Every invocation template is one the Rust `.replace("{id}", ..)` renders as `str.format`.
+    for action_id, spec in p.ACTIONS.items():
+        if spec["invocation"] is not None:
+            check("invocation template of %s" % action_id, template_only_id(spec["invocation"]))
     m = collect(p)
     # The sizes the Phase 0 note recorded: a change is a decision for a reader, not noise.
     check("30 actions", len(m["actions"]) == 30)

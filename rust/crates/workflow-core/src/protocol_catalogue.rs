@@ -1715,3 +1715,11 @@ pub const ARTIFACT_KIND_NAMES: &[&str] = &["review_feedback", "functional_review
 
 /// The class names of `workflow_protocol._NOT_APPLICABLE_INGEST_REFUSALS` (tuple of classes).
 pub const NOT_APPLICABLE_INGEST_REFUSALS: &[&str] = &["WrongPhaseForPlanReviewStageError", "WrongPhaseForImplementationReviewStageError", "WrongGoverningVersionForPlanReviewStageError", "WrongGoverningVersionForImplementationReviewStageError", "DuplicateManualStageIngestionError", "DuplicateManualImplementationStageIngestionError"];
+
+/// `(row id, sha256 of the source text of its remedy lambda)` for the rows whose
+/// `remedy_commands` is a lambda; `protocol_lookup::CALLABLE_REMEDY_PINS` pins the same.
+pub const CALLABLE_REMEDY_FINGERPRINTS: &[(&str, &str)] = &[
+    ("5", "dd1405f527c2969dede5dfb3ee81e5c628f19231e95e26a35fb1090cd251c7eb"),
+    ("6", "a81877617010b91ad7beeb25f6d07a23d60745fc3bc39b14c35719b92209bb6a"),
+    ("6a", "45d5393ef82173bc78212822be7d1daf039bae24bee5cc972a85f153f085e4c4"),
+];

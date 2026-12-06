@@ -30,6 +30,7 @@ fn generate(arg: &str) -> Option<(bool, Vec<u8>)> {
     }
     match Command::new("python3")
         .env("PYTHONDONTWRITEBYTECODE", "1")
+        .env("PYTHONHASHSEED", "0")
         .arg(root.join("rust/codegen/gen_workflow_protocol_catalogue.py"))
         .arg(arg)
         .output()
@@ -147,6 +148,10 @@ fn compiled() -> Value {
         "operation_names": cat::OPERATION_NAMES,
         "artifact_kind_names": cat::ARTIFACT_KIND_NAMES,
         "not_applicable_ingest_refusals": cat::NOT_APPLICABLE_INGEST_REFUSALS,
+        "callable_remedy_fingerprints": cat::CALLABLE_REMEDY_FINGERPRINTS
+            .iter()
+            .map(|(row, digest)| json!([row, digest]))
+            .collect::<Vec<_>>(),
     })
 }
 
@@ -191,15 +196,55 @@ fn callable_remedies_equal_the_evaluated_ones() {
     assert_eq!(checked, 12 + 27 + 3);
 }
 
-/// `Row.covers` accepts exactly the generated pairs, and no static row has an evaluated table.
+/// The hand-written lambdas were written against the Python lambdas the generator fingerprints.
+#[test]
+fn callable_remedy_pins_equal_the_generated_fingerprints() {
+    assert_eq!(
+        lookup::CALLABLE_REMEDY_PINS,
+        cat::CALLABLE_REMEDY_FINGERPRINTS,
+        "a remedy lambda of workflow_protocol.py changed: rewrite its copy in \
+         protocol_lookup::callable_remedy, then update CALLABLE_REMEDY_PINS"
+    );
+    let callable: Vec<&str> = cat::CATALOGUE
+        .iter()
+        .filter(|r| r.remedy == cat::Remedy::Callable)
+        .map(|r| r.row_id)
+        .collect();
+    let pinned: Vec<&str> = lookup::CALLABLE_REMEDY_PINS.iter().map(|p| p.0).collect();
+    assert_eq!(callable, pinned);
+}
+
+/// `Row.covers` accepts exactly the generated pairs and rejects every other pair of the phases
+/// and versions any row names (both orders), and no static row has an evaluated table.
 #[test]
 fn covers_accepts_exactly_the_pairs() {
+    let mut names: Vec<&str> = cat::CATALOGUE
+        .iter()
+        .flat_map(|r| r.pairs.iter().flat_map(|(p, v)| [*p, *v]))
+        .collect();
+    names.sort_unstable();
+    names.dedup();
+    let mut rejected = 0;
     for row in cat::CATALOGUE {
         for (phase, version) in row.pairs {
             assert!(lookup::row_covers(row, &json!(phase), &json!(version)).unwrap());
+        }
+        for first in &names {
+            for second in &names {
+                if row.pairs.contains(&(*first, *second)) {
+                    continue;
+                }
+                assert!(
+                    !lookup::row_covers(row, &json!(first), &json!(second)).unwrap(),
+                    "row {} covers ({first}, {second})",
+                    row.row_id
+                );
+                rejected += 1;
+            }
         }
         if matches!(row.remedy, cat::Remedy::Static(_)) {
             assert!(row.remedy_by_pair.is_empty(), "row {}", row.row_id);
         }
     }
+    assert!(rejected > 0);
 }
