@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "work_items": {
+    "wi": {
+      "work_item_id": "wi",
+      "work_item_type": "process",
+      "base_commit": "741aa7cbe1057a6f5d4b151c28d8d1c0816f11dc",
+      "phase": "AWAITING_FUNCTIONAL_REVIEW",
+      "governing_workflow_version": "2.2",
+      "registry_path": null,
+      "technical_approval": {
+        "status": "CURRENT",
+        "basis": "POLICY_SATISFIED",
+        "reviewed_content_commit": "07dd1658d679697350556109775d849350f0677b",
+        "approved_review_content_id": "41753dc18c3ac6a06bca005d73401611769e56d8553ec519746566c0a2eb32a1",
+        "recorded_at": "2026-01-01T00:00:00Z"
+      },
+      "gate_evidence": {
+        "functional": {},
+        "pr": {
+          "pr": null,
+          "state": "none",
+          "head": null,
+          "review_decision": null,
+          "reviewed_head": null,
+          "checks": {
+            "state": "pending",
+            "failing": []
+          },
+          "review_id": null,
+          "findings": null,
+          "identity_at_head": null,
+          "observed_at": "2026-02-02T00:00:00Z",
+          "ingest_seq": 1,
+          "repository": "o/n",
+          "queried_commit": "07dd1658d679697350556109775d849350f0677b",
+          "provenance": {
+            "source": "workflow_gh",
+            "fetched_by": {
+              "name": "workflow-gh",
+              "version": "pr-list-v1"
+            },
+            "fetched_at": "2026-02-02T00:00:00Z",
+            "raw_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "run_ref": null,
+            "gh_path": "/canned/gh",
+            "gh_sha256": "abababababababababababababababababababababababababababababababab",
+            "owner_argv": [
+              "/canned/gh",
+              "repo",
+              "view",
+              "o/n",
+              "--json",
+              "isInOrganization"
+            ],
+            "owner_type": "User",
+            "owner_raw_sha256": "2e3ece538abfb76d23915a59e3bc9c91a4b582cb4eec30657aea731401a5f4b4"
+          },
+          "fact_id": "54b2505be171071c47af1f1a51c56f258e33c5694616f40e8b63a92f696192fb"
+        },
+        "pr_reported": null,
+        "pr_keys": {
+          "reopened_for": [],
+          "applied": [],
+          "ingest_seq": 1
+        }
+      }
+    }
+  }
+}

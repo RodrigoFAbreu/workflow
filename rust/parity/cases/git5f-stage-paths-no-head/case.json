@@ -1,0 +1,35 @@
+{
+  "id": "git5f-stage-paths-no-head",
+  "kind": "function",
+  "description": "stage-paths-no-head",
+  "function": {
+    "python": "parity_wrappers.g5f_stage_plan_approval_commit_paths",
+    "rust_op": "git.stage_plan_approval_commit_paths",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [
+      "a.md"
+    ]
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "git": [
+          "init",
+          "-q"
+        ]
+      },
+      {
+        "write": "a.md",
+        "text": "a"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

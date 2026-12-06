@@ -60,7 +60,7 @@ fn manifest_entry(path: Value, snapshot: Value) -> Value {
 /// `os.readlink(path).encode()`: `os.readlink` returns the target as a `str` decoded with
 /// `surrogateescape`, and the strict UTF-8 `encode()` refuses a byte that was not UTF-8: the error
 /// names the first run of such bytes by code point position.
-fn encode_link_target(target: &[u8]) -> R<Vec<u8>> {
+pub(crate) fn encode_link_target(target: &[u8]) -> R<Vec<u8>> {
     let units = str_units(target);
     let escaped = |u: u32| (0xdc80..=0xdcff).contains(&u);
     let Some(start) = units.iter().position(|u| escaped(*u)) else {

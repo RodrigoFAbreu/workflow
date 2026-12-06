@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "work_items": {
+    "wi": {
+      "work_item_id": "wi",
+      "work_item_type": "process",
+      "base_commit": "741aa7cbe1057a6f5d4b151c28d8d1c0816f11dc",
+      "phase": "AWAITING_FUNCTIONAL_REVIEW",
+      "governing_workflow_version": "2.2",
+      "registry_path": null,
+      "technical_approval": {
+        "status": "CURRENT",
+        "basis": "POLICY_SATISFIED",
+        "reviewed_content_commit": "07dd1658d679697350556109775d849350f0677b",
+        "approved_review_content_id": "41753dc18c3ac6a06bca005d73401611769e56d8553ec519746566c0a2eb32a1",
+        "recorded_at": "2026-01-01T00:00:00Z"
+      },
+      "gate_evidence": {
+        "functional": {},
+        "pr": {
+          "pr": {
+            "number": 8,
+            "url": "https://github.com/o/n/pull/8"
+          },
+          "state": "open",
+          "head": "89df866f9e8411e61079faafb287d75906bc2846",
+          "review_decision": "CHANGES_REQUESTED",
+          "reviewed_head": "89df866f9e8411e61079faafb287d75906bc2846",
+          "checks": {
+            "state": "success",
+            "failing": []
+          },
+          "review_id": "R1",
+          "findings": "other",
+          "identity_at_head": "41753dc18c3ac6a06bca005d73401611769e56d8553ec519746566c0a2eb32a1",
+          "observed_at": "2026-02-02T00:00:00Z",
+          "ingest_seq": 2,
+          "repository": "o/n",
+          "queried_commit": "07dd1658d679697350556109775d849350f0677b",
+          "provenance": {
+            "source": "workflow_gh",
+            "fetched_by": {
+              "name": "workflow-gh",
+              "version": "pr-list-v1"
+            },
+            "fetched_at": "2026-02-02T00:00:00Z",
+            "raw_sha256": "aeaeb3d05eb6948d51290d13ac5210af52b82da68ed0f273022167c458aca1db",
+            "run_ref": null,
+            "gh_path": "/canned/gh",
+            "gh_sha256": "abababababababababababababababababababababababababababababababab",
+            "owner_argv": [
+              "/canned/gh",
+              "repo",
+              "view",
+              "o/n",
+              "--json",
+              "isInOrganization"
+            ],
+            "owner_type": "User",
+            "owner_raw_sha256": "2e3ece538abfb76d23915a59e3bc9c91a4b582cb4eec30657aea731401a5f4b4"
+          },
+          "fact_id": "1a8d6aec6a161f2cb29a30afed9c76195f8ed993414427f9ea8fba904a38780f"
+        },
+        "pr_reported": {
+          "pr": {
+            "number": 7,
+            "url": "https://github.com/o/n/pull/7"
+          },
+          "state": "open",
+          "head": "89df866f9e8411e61079faafb287d75906bc2846",
+          "review_decision": "CHANGES_REQUESTED",
+          "reviewed_head": "89df866f9e8411e61079faafb287d75906bc2846",
+          "checks": {
+            "state": "success",
+            "failing": []
+          },
+          "review_id": "R0",
+          "findings": "fix x",
+          "identity_at_head": "41753dc18c3ac6a06bca005d73401611769e56d8553ec519746566c0a2eb32a1",
+          "observed_at": "2026-02-01T00:00:00Z",
+          "ingest_seq": 2,
+          "repository": "o/n",
+          "queried_commit": "07dd1658d679697350556109775d849350f0677b",
+          "provenance": {
+            "source": "workflow_gh",
+            "fetched_by": {
+              "name": "workflow-gh",
+              "version": "pr-list-v1"
+            },
+            "fetched_at": "2026-02-01T00:00:00Z",
+            "raw_sha256": "4de21a62b011ecfce918d4877595b2af67785c4e40a96ce98f3b1639cf9c6751",
+            "run_ref": null,
+            "gh_path": "/canned/gh",
+            "gh_sha256": "abababababababababababababababababababababababababababababababab",
+            "owner_argv": [
+              "/canned/gh",
+              "repo",
+              "view",
+              "o/n",
+              "--json",
+              "isInOrganization"
+            ],
+            "owner_type": "User",
+            "owner_raw_sha256": "2e3ece538abfb76d23915a59e3bc9c91a4b582cb4eec30657aea731401a5f4b4"
+          },
+          "fact_id": "1a694aaa5cffd82ddab7ec9d452770c14c144c1a435f759079afa9d36db8782f"
+        },
+        "pr_keys": {
+          "reopened_for": [
+            "[8,\"changes_requested\",\"89df866f9e8411e61079faafb287d75906bc2846\",\"89df866f9e8411e61079faafb287d75906bc2846\",\"R1\"]"
+          ],
+          "applied": [],
+          "ingest_seq": 2
+        }
+      },
+      "reopenings": [
+        {
+          "n": 1,
+          "at": "2026-02-02T00:00:00Z",
+          "from_phase": "AWAITING_FUNCTIONAL_REVIEW",
+          "cause": "changes_requested",
+          "pr_number": 8,
+          "pr_head": "89df866f9e8411e61079faafb287d75906bc2846",
+          "fact_id": "1a8d6aec6a161f2cb29a30afed9c76195f8ed993414427f9ea8fba904a38780f",
+          "key": "[8,\"changes_requested\",\"89df866f9e8411e61079faafb287d75906bc2846\",\"89df866f9e8411e61079faafb287d75906bc2846\",\"R1\"]"
+        }
+      ],
+      "state_revision": 2,
+      "last_transition": "2026-02-02T00:00:00Z"
+    }
+  }
+}

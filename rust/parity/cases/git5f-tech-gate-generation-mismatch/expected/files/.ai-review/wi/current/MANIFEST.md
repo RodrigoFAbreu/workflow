@@ -1,0 +1,4 @@
+# Bundle
+
+work_item_id: wi
+generation_head: 0000000000000000000000000000000000000000

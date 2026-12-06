@@ -1,0 +1,38 @@
+{
+  "gate_policy_floor": {
+    "policy": {
+      "plan_approval": {
+        "human": false,
+        "require": [
+          "distinct_reviewer_models"
+        ]
+      },
+      "technical_approval": {
+        "human": false,
+        "require": [
+          "distinct_reviewer_models"
+        ]
+      },
+      "acceptance": {
+        "human": false,
+        "require_ci": true,
+        "requires_pr_approved": false,
+        "required_flows": [
+          "smoke"
+        ]
+      },
+      "pr_review": {
+        "enabled": true,
+        "reopen_on": [
+          "changes_requested",
+          "checks_failed"
+        ]
+      }
+    },
+    "digest": "8fd2aaf6e3e99eafb5515ebe200d303bd2a1ccde50b77eedce064ea5d09d1f47",
+    "recorded_at": "2026-02-02T00:00:00Z",
+    "observed": [
+      "0bf5afeb7ec76d03efa285eb84108ff4b93bbaa213c5c0a888c371b4f74d5cc3"
+    ]
+  }
+}
