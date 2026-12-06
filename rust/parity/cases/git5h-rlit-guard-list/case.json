@@ -1,0 +1,28 @@
+{
+  "id": "git5h-rlit-guard-list",
+  "kind": "function",
+  "description": "rlit-guard-list",
+  "function": {
+    "python": "parity_wrappers.g5h_plan_approval_guard_release_authorization_literal",
+    "rust_op": "git.plan_approval_guard_release_authorization_literal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "lease_id": "g1",
+        "holder_owner_token": "tok",
+        "stage": "plan",
+        "step": "step-5-declaration-pin",
+        "step_class": "ordinary",
+        "acquired_at": "2026-01-01T00:00:02Z"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

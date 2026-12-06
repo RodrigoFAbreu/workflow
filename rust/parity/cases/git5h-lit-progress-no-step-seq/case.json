@@ -1,0 +1,29 @@
+{
+  "id": "git5h-lit-progress-no-step-seq",
+  "kind": "function",
+  "description": "lit-progress-no-step-seq",
+  "function": {
+    "python": "parity_wrappers.g5h_plan_approval_takeover_authorization_literal",
+    "rust_op": "git.plan_approval_takeover_authorization_literal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "journal": {
+        "work_item_id": "wi"
+      },
+      "owner_token": "tok",
+      "progress": {
+        "a": 1
+      },
+      "guard": null,
+      "outcome": "NOT_COMMITTED"
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

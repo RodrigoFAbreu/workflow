@@ -1,0 +1,48 @@
+{
+  "id": "git5h-ev-published-guard",
+  "kind": "function",
+  "description": "ev-published-guard",
+  "function": {
+    "python": "parity_wrappers.g5h_plan_approval_takeover_evidence",
+    "rust_op": "git.plan_approval_takeover_evidence",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": ".ai-review/runtime/PLAN_APPROVAL_JOURNAL.json",
+        "text": "{\n  \"applicable_paths\": [],\n  \"approval_now\": \"2026-01-01T00:00:00Z\",\n  \"base_commit\": \"{{sha:c0}}\",\n  \"created_at\": \"2026-01-01T00:00:00Z\",\n  \"expected_bundle_id\": \"b1\",\n  \"expected_post_state_b64\": \"\",\n  \"expected_post_state_sha256\": \"1111111111111111111111111111111111111111111111111111111111111111\",\n  \"expected_review_content_id\": \"rc1\",\n  \"fifth_member_applies\": false,\n  \"git_common_dir\": \".git\",\n  \"owner_token\": \"tok\",\n  \"pre_procedure_head\": \"{{sha:c0}}\",\n  \"pre_procedure_state_b64\": \"\",\n  \"pre_procedure_state_sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\",\n  \"previous_owner_tokens\": [],\n  \"quiescence_authorization\": \"q\",\n  \"repo_root\": \".\",\n  \"schema_version\": 3,\n  \"stage\": \"plan\",\n  \"takeover_count\": 0,\n  \"user_confirmation\": \"u\",\n  \"work_item_id\": \"wi\",\n  \"worktree_root\": \".\"\n}\n"
+      }
+    ],
+    "publish": [
+      {
+        "lease_id": "p1",
+        "holder_owner_token": "tok",
+        "stage": "plan",
+        "step": "step-5-declaration-pin",
+        "step_class": "ordinary",
+        "acquired_at": "2026-01-01T00:00:02Z"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

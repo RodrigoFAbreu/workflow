@@ -1,0 +1,44 @@
+{
+  "id": "git5h-mat-state-absent",
+  "kind": "function",
+  "description": "mat-state-absent",
+  "function": {
+    "python": "parity_wrappers.g5h_classify_plan_approval_materialize_target",
+    "rust_op": "git.classify_plan_approval_materialize_target",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    {
+      "work_items": {
+        "wi": {
+          "phase": "PLAN_REVIEW",
+          "n": 1
+        },
+        "other": {
+          "phase": "X"
+        }
+      }
+    },
+    {
+      "work_items": {
+        "wi": {
+          "phase": "IMPLEMENTING",
+          "n": 2
+        },
+        "other": {
+          "phase": "X"
+        }
+      }
+    }
+  ],
+  "kwargs": {
+    "setup": []
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
