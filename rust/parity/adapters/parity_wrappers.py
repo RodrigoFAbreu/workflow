@@ -3954,6 +3954,7 @@ def g5h_take_over_plan_approval_transaction(repo_root, work_item_id, now, user_a
             evidence=value, guard_release_authorization=release, **paths))
     return _g5h_frame(repo_root, call, setup, publish)
 
+
 # --- slice 5i: the marker and narrative parser, the sweeps and the early plan checks ------------
 # A `MarkdownUnit` and a sweep finding are objects, not JSON: the wrappers answer them as dicts
 # (a unit with its children nested), and the unit functions take the document text and a `which`
