@@ -434,3 +434,50 @@ fn rotate_under_guard(
     replace_plan_approval_journal(repo_root, &rotated, a.journal_path, temp)?;
     Ok(new_token)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::git::{GitError, SpawnError};
+
+    #[test]
+    fn a_git_seam_error_is_record_or_input_and_the_five_classes_are_tree_content() {
+        let spawn = Error::Git(GitError::Spawn(SpawnError {
+            errno: 2,
+            filename_repr: "'git'".into(),
+        }));
+        assert_eq!(
+            classify_post_commit_verification_failure(&spawn),
+            POST_COMMIT_FAILURE_RECORD_OR_INPUT
+        );
+        for class in [
+            "CommittedStateBlobMismatchError",
+            "CommittedBlobMismatchError",
+            "CommittedProtectedContentMismatchError",
+            "PostApprovalManifestMismatchError",
+            "AbsentProtectedPathError",
+        ] {
+            assert_eq!(
+                classify_post_commit_verification_failure(&Error::workflow(class, "x")),
+                POST_COMMIT_FAILURE_TREE_CONTENT
+            );
+        }
+        assert_eq!(
+            classify_post_commit_verification_failure(&Error::workflow(
+                "CommittedPathSetMismatchError",
+                "x"
+            )),
+            POST_COMMIT_FAILURE_RECORD_OR_INPUT
+        );
+    }
+
+    /// `os.link("a\0", "b\0")`: the source is converted first (CPython 3.14's texts).
+    #[test]
+    fn link_names_the_argument_holding_a_nul() {
+        let e = link_checked(Path::new("a\0b"), Path::new("c\0d")).unwrap_err();
+        assert_eq!(e.class(), "ValueError");
+        assert_eq!(e.message(), "link: embedded null character in src");
+        let e = link_checked(Path::new("a"), Path::new("c\0d")).unwrap_err();
+        assert_eq!(e.message(), "link: embedded null character in dst");
+    }
+}
