@@ -2,23 +2,10 @@
 // scripts/workflow_protocol.py. Do not edit; regenerate with
 // `python3 rust/codegen/gen_workflow_protocol_tables.py --write`.
 //
-// Module constants not emitted here (built by calls or comprehensions; later slices
-// generate or hand-write them):
-//   EXTERNAL_RESULT_KINDS: call sorted
-//   ACTIONS: call _action_spec
-//   ACTION_IDS: call sorted
-//   ARTIFACT_KINDS: call _feedback_file
-//   CONDITION_CALLS: call _c
-//   _CONDITION_FUNCTION_MODULES: name workflow_state
-//   _FUNCTIONAL_ALTERNATIVES: call _alt
-//   CATALOGUE: call Row
-//   ROW_IDS: GeneratorExp (row.row_id for row in CATALOGUE)
-//   ROWS_BY_ID: DictComp {row.row_id: row for row in CATALOGUE}
-//   EDGES: call _edge
-//   AUTOMATIC_ACTION_IDS: call sorted
-//   AUTOMATIC_EMISSIONS: GeneratorExp ((row.action_id, phase, version) for row in CATALOGUE if row
-//   _NOT_APPLICABLE_INGEST_REFUSALS: attribute workflow_state.WrongPhaseForPlanReviewStageError
-//   OPERATIONS: name op_describe
+// Module constants emitted by neither generator, with the class of the expression that
+// builds them (built by calls or names; hand-written where used):
+//   _CONDITION_FUNCTION_MODULES: name
+//   _FUNCTIONAL_ALTERNATIVES: call
 
 use crate::pyconst::Lit;
 
