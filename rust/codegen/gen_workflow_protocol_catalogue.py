@@ -344,8 +344,13 @@ def live_json(p):
 
 def template_only_id(text):
     """`text.format(id=...)` is `text.replace("{id}", ...)` in Rust: true when the only
-    replacement field is a bare `{id}` (no spec, no conversion) and no `{{`/`}}` escape occurs."""
+    replacement field is a bare `{id}` (no spec, no conversion) and no `{{`/`}}` escape occurs.
+    Every brace must belong to a literal `{id}`: `{id:}` (an empty spec, which `Formatter.parse`
+    reports as `""`, so the field check alone accepts it) is formatted by Python but left
+    literal by the Rust `.replace`."""
     if "{{" in text or "}}" in text:
+        return False
+    if not text.count("{") == text.count("}") == text.count("{id}"):
         return False
     try:
         fields = list(string.Formatter().parse(text))

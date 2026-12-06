@@ -90,7 +90,7 @@ set of every `ACTIONS` spec, `EDGES` entry and edge, `CONDITION_CALLS` call and
 the attributes of every `Row` equal the sets the emitter handles, so a key or
 attribute a new release adds fails instead of being dropped in silence; every
 `invocation` is a template whose only field is a bare `{id}` with no `{{`/`}}`
-escape, since the Rust renders `str.format` with `.replace("{id}", ..)`; the
+escape and no other brace (`{id:}` is refused), since the Rust renders `str.format` with `.replace("{id}", ..)`; the
 sizes of the Phase 0 note, `covers` for every pair, `AUTOMATIC_EMISSIONS` recomputed from the
 rows, `ROW_IDS` equals the keys of `ROWS_BY_ID`, the two generators agree on
 which constants the catalogue file covers, the committed file equals the live
@@ -206,7 +206,9 @@ outside the repository; nothing they write is committed.
   `scripts/` to WORKDIR, applies each mutant of `mutants.py` there in turn, rebuilds the
   shim and records which `protocol-p1-*` cases each one kills (a divergence case is held
   to `expected-rust/`); a mutant with an empty list survives (60 of 61 killed). Run it
-  on the pre-trim set as well: no mutant may be killed only by a dropped case.
+  on the pre-trim set as well: no mutant may be killed only by a dropped case. WORKDIR must
+  lie outside the checkout (the copy would otherwise contain itself): the script refuses one
+  inside it with an explicit exit, not an `assert`, so the check holds under `python3 -O` too.
 - `fuzz.py FAMILY N SEED` (FAMILY `phase`, `edge`, `render`, `covers`, `remedy`,
   `describe`; N at most 20,000; seed 20261206 above) needs the debug shim
   (`cargo build`) and prints the mismatch count; wrap it in `timeout`.
