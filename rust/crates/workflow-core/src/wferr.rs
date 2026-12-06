@@ -5,7 +5,7 @@
 //! The exceptions are slice 3a's [`WorkflowError`] (named classes and builtins).
 
 use crate::errors::WorkflowError;
-use crate::git::GitError;
+use crate::git::{Captured, GitError};
 use crate::pyfmt::{py_repr_list, py_repr_str, Utf8DecodeError};
 use crate::pyjson::LoadsError;
 
@@ -62,7 +62,8 @@ impl Error {
 impl Error {
     /// `repr(exc)` (`BaseException.__repr__`: the class name and the `repr` of `args`), for the
     /// classes the ported functions raise (step 5g, `{exc!r}` in `_resolve_one_obligation`):
-    /// `CalledProcessError(rc, [cmd])` and `TimeoutExpired([cmd], timeout)` (their `args` are
+    /// `CalledProcessError(rc, [cmd])` (`check=True`), `CalledProcessError(rc, [args], stdout,
+    /// stderr)` (`_hardened_run*`, which pass the outputs positionally) and `TimeoutExpired([cmd], timeout)` (their `args` are
     /// the positional arguments `subprocess.run` passes), an `OSError` from a failed spawn as
     /// `Class(errno, 'strerror')` (the filename is not in `args`), `UnicodeDecodeError('utf-8',
     /// b'<the undecoded output>', start, end, 'reason')`, `KeyError(<key repr>)` (its `str` is
@@ -73,8 +74,24 @@ impl Error {
         match self {
             Error::Carried(inner, _) => inner.py_repr(),
             Error::Git(GitError::CalledProcess {
-                returncode, cmd, ..
-            }) => format!("CalledProcessError({returncode}, {})", py_repr_list(cmd)),
+                returncode,
+                cmd,
+                stdout,
+                stderr,
+                positional_output,
+            }) => {
+                let mut args = format!("{returncode}, {}", py_repr_list(cmd));
+                if *positional_output {
+                    for out in [stdout, stderr] {
+                        args.push_str(", ");
+                        args.push_str(&match out {
+                            Captured::Text(t) => py_repr_str(t),
+                            Captured::Bytes(b) => crate::pyfmt::py_repr_bytes(b),
+                        });
+                    }
+                }
+                format!("CalledProcessError({args})")
+            }
             Error::Git(GitError::Timeout { cmd, timeout }) => {
                 format!(
                     "TimeoutExpired({}, {})",
@@ -200,6 +217,7 @@ mod tests {
                     cmd: cmd(&["git", "rev-parse", "it's"]),
                     stdout: Captured::Text("o".into()),
                     stderr: Captured::Text("e".into()),
+                    positional_output: false,
                 }),
                 r#"CalledProcessError(128, ['git', 'rev-parse', "it's"])"#,
             ),
@@ -268,6 +286,36 @@ mod tests {
         for (e, want) in cases {
             assert_eq!(e.py_repr(), want);
         }
+        let hardened = |stdout: Captured, stderr: Captured, args: &[&str]| {
+            Error::Git(
+                GitError::CalledProcess {
+                    returncode: 128,
+                    cmd: cmd(args),
+                    stdout,
+                    stderr,
+                    positional_output: false,
+                }
+                .raised_positionally(),
+            )
+        };
+        assert_eq!(
+            hardened(
+                Captured::Text(String::new()),
+                Captured::Text("fatal: bad\n".into()),
+                &["show", "x:y"]
+            )
+            .py_repr(),
+            r"CalledProcessError(128, ['show', 'x:y'], '', 'fatal: bad\n')"
+        );
+        assert_eq!(
+            hardened(
+                Captured::Bytes(Vec::new()),
+                Captured::Bytes(b"fatal: it's\n".to_vec()),
+                &["cat-file", "blob", "x"]
+            )
+            .py_repr(),
+            r#"CalledProcessError(128, ['cat-file', 'blob', 'x'], b'', b"fatal: it's\n")"#
+        );
         let ids: [(serde_json::Value, &str); 5] = [
             (json!(5), "InvalidWorkItemIdError(5)"),
             (json!(null), "InvalidWorkItemIdError(None)"),
