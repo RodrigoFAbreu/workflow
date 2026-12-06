@@ -109,10 +109,17 @@ for the change HEAD^1..HEAD of the pull request's merge ref:
   but its `[[defect]]` entries, or an id listed twice, selects every case.
 - for a changed wrapper module `adapters/<m>.py` (not `py_call.py`): when the
   change only appends (below), the function cases whose `function.python`
-  calls a name it appends; otherwise every function case importing `<m>`.
-  `py_call.py` loads a wrapper module only for a case that names it, and
-  nothing in `scripts/` or the cases imports one. A new module selects its own
-  cases, unless it shadows a standard library module or one of `scripts/`.
+  calls a name it appends, plus one canary case of `<m>` (any case importing
+  it, so an append that breaks the module's import still fails a case);
+  otherwise every function case importing `<m>`. `py_call.py` loads a wrapper
+  module only for a case that names it, and nothing in `scripts/` or the cases
+  imports one. A new module selects its own cases, unless it shadows a standard
+  library module or one of `scripts/`. Either way, when another adapters module
+  imports `<m>` (`import pw_common` in `parity_wrappers.py`), directly or
+  through a third one, every case of each such module is selected too; an
+  adapters module that may import another without naming it (a relative import,
+  `importlib`, `__import__`, `eval`, `sys.modules`), or that does not parse,
+  selects every case.
 - every case, for a change to `scripts/` (the installed Python the cases run),
   `.github/workflows/rust.yml` (the Python version and the shard commands),
   `rust/crates/workflow-pyast/tools/gen_parity_cases.py` (writes the `pyast-*`
@@ -127,12 +134,16 @@ for the change HEAD^1..HEAD of the pull request's merge ref:
   recording shows up as that case's changed files.
 
 "Only appends" (`appended_names`) compares the module's top-level statements
-before and after, by their source lines: every old statement must still be
-there, unchanged and in the same order, and each new one must be a def or
-class whose creation runs no code (no decorator, no default or annotation
-that calls anything, no class keyword or metaclass, a class body of inert
-defs, literals and docstrings), or an `import x` / `from x import y` of a
-module the old version already imports or of a quiet standard library module.
+before and after, by their source lines (split on newlines only, as `ast`
+numbers them) and their AST: every old statement must still be there,
+unchanged and in the same order, and each new one must be a def or class
+whose creation runs no code (no decorator, every default a constant or a
+tuple of constants, no annotation that calls anything, no class keyword or
+metaclass, a class body of such defs, literals and docstrings), or an
+`import x` / `from x import y` of a module the old version already imports
+(never `__future__`, which changes how the whole module compiles). What can
+still break the module's import (a base class or an annotation naming an
+unbound name, a `from x import y` of a missing `y`) fails the canary case.
 Any other new statement (an assignment, a module-level patch such as
 `ws.foo = bar`, an expression, an `if`, `try`, `with` or `for`) does not
 qualify. Each name a new statement binds must be new to the whole old module:
@@ -149,6 +160,12 @@ functions, or in a new wrapper module of its own.
 
 The shards and the verdict each recompute the selection from the same two
 revisions, so `coverage --cases-from` checks the shards ran exactly it. The
+`changes` job runs `parity.py changed` under Python 3.12, the shards and the
+verdict under 3.14.10, and only theirs is the selection that runs; the
+`changes` job's answer sets only the shards' mode and timeout. It fails closed:
+a module 3.12 cannot parse is not an append, and a `changed` that fails runs
+every case. (A new adapters module named after a standard library module that
+only 3.14 has would get the 30-minute timeout while the shards run everything.) The
 selection runs the pull request's own `parity.py`; `main` re-runs everything
 whatever it selected.
 

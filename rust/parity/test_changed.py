@@ -1,5 +1,6 @@
 """`changed`, `--cases-from` and `coverage --cases-from`: on a pull request CI runs
 `both` only over the cases the change can affect (README.md, "Sharding")."""
+import ast
 import contextlib
 import io
 import json
@@ -52,7 +53,7 @@ class AppendedNamesTest(unittest.TestCase):
         return parity.appended_names(base, head, "parity_wrappers")[0]
 
     def test_a_pure_appended_def_is_the_only_name(self):
-        self.assertEqual(self.names(BASE + "\n\ndef wrap_b(x, y=1, *, z=(1, 'a'), w=json.dumps):\n    return x\n"),
+        self.assertEqual(self.names(BASE + "\n\ndef wrap_b(x, y=1, *, z=(1, 'a'), w=None):\n    return x\n"),
                          {"wrap_b"})
         self.assertEqual(self.names(BASE + "\n\nasync def wrap_c():\n    pass\n"), {"wrap_c"})
 
@@ -62,7 +63,6 @@ class AppendedNamesTest(unittest.TestCase):
 
     def test_a_new_import_of_a_fresh_name_is_admitted(self):
         self.assertEqual(self.names(BASE + "import json as _json  # noqa: E402\n"), {"_json"})
-        self.assertEqual(self.names(BASE + "import hashlib  # noqa: E402\n"), {"hashlib"})
         self.assertEqual(self.names(BASE + "from workflow_state import load as _load\n"), {"_load"})
 
     def test_an_inert_class_is_admitted(self):
@@ -94,7 +94,7 @@ class AppendedNamesTest(unittest.TestCase):
         self.assert_falls_back(BASE + "\nws.foo = wrap_a\n", "new or changed top-level Assign")
 
     def test_an_import_rebinding_an_existing_name_falls_back(self):
-        self.assert_falls_back(BASE + "import os as json\n", "json shadows")
+        self.assert_falls_back(BASE + "import workflow_state as json\n", "json shadows")
         self.assert_falls_back(BASE + "from workflow_state import load as wrap_a\n", "wrap_a shadows")
 
     def test_a_new_def_with_a_call_decorator_falls_back(self):
@@ -152,6 +152,36 @@ class AppendedNamesTest(unittest.TestCase):
             with self.subTest(stmt=stmt):
                 self.assert_falls_back(BASE + stmt, "new import")
 
+    def test_a_future_import_falls_back(self):  # S3: it changes how the whole module compiles
+        base = "from __future__ import annotations\n" + BASE
+        for b in (BASE, base):
+            with self.subTest(base=b[:20]):
+                self.assert_falls_back(b + "from __future__ import annotations\n", "new import", base=b)
+
+    def test_an_append_that_may_break_the_import_falls_back(self):  # S4
+        for stmt in ("def zz(y=zz_undefined):\n    pass\n", "def zz(y=json.dumps):\n    pass\n",
+                     "def zz(*, y=-1):\n    pass\n", "def zz(y=(1, zz_undefined)):\n    pass\n",
+                     "class Zz:\n    def m(self, y=zz_undefined):\n        pass\n"):
+            with self.subTest(stmt=stmt):
+                self.assert_falls_back(BASE + "\n\n" + stmt, "when it is created")
+        for stmt in ("import msvcrt\n", "import hashlib\n", "from os import path as _p\n"):
+            with self.subTest(stmt=stmt):
+                self.assert_falls_back(BASE + stmt, "new import")
+
+    def test_lines_split_on_newlines_only(self):  # B2
+        # \x0c, \x1c and U+2028 inside a statement: str.splitlines() would break there
+        # and shift every later statement off its ast line numbers.
+        base = '_S = "a\x0cb\x1cc\u2028d"  # \x85\n' + BASE
+        self.assertEqual(self.names(base + "\n\ndef wrap_t():\n    pass\n", base=base), {"wrap_t"})
+        self.assert_falls_back(base.replace("def fp_one(x):\n    return x", "def fp_one(x):\n    return -x"),
+                               "fp_one", base=base)
+        # The same lines but a different AST is a change too.
+        self.assertEqual(parity._segment(["x = 1"], ast.parse("x = 1").body[0])[1],
+                         ast.dump(ast.parse("x = 1").body[0], include_attributes=False))
+        cr = BASE.replace("\n", "\r")
+        self.assertEqual(self.names(cr + "\rdef wrap_t():\r    pass\r", base=cr), {"wrap_t"})
+        self.assert_falls_back(cr.replace("return x\r", "return -x\r"), "fp_one", base=cr)
+
     def test_a_base_or_head_that_does_not_parse_falls_back(self):
         self.assert_falls_back(BASE + "def (:\n", "does not parse")
 
@@ -160,13 +190,36 @@ class AdapterSelectionTest(unittest.TestCase):
     MODULES = {"parity_wrappers": {"wrap_a": {"c-a"}, "wrap_b": {"c-b1", "c-b2"}, "fp_dispatch": {"c-fp"}},
                "other_wrappers": {"f": {"c-o"}}}
 
-    def select(self, rest, base, head):
-        return parity.adapter_selection(rest, base, head, self.MODULES, {"workflow_state"})[0]
+    def select(self, rest, base, head, imports=()):
+        return parity.adapter_selection(rest, base, head, self.MODULES, {"workflow_state"}, imports)[0]
 
-    def test_an_append_selects_only_the_cases_calling_the_new_name(self):
+    def test_an_append_selects_the_cases_calling_the_new_name_and_a_canary(self):
+        # "c-a" is the canary (S4): one case of the module, so an append that breaks
+        # the module's import fails somewhere.
         self.assertEqual(self.select("parity_wrappers.py", BASE, BASE + "\n\ndef wrap_b():\n    pass\n"),
-                         {"c-b1", "c-b2"})
-        self.assertEqual(self.select("parity_wrappers.py", BASE, BASE + "\n\ndef unused():\n    pass\n"), set())
+                         {"c-a", "c-b1", "c-b2"})
+        self.assertEqual(self.select("parity_wrappers.py", BASE, BASE + "\n\ndef unused():\n    pass\n"), {"c-a"})
+        self.assertEqual(self.select("pw_common.py", "def h():\n    pass\n",
+                                     "def h():\n    pass\n\n\ndef g():\n    pass\n"), set())
+
+    def test_a_module_another_imports_selects_the_importers_cases(self):  # B1
+        imports = {"parity_wrappers": {"json", "pw_common"}, "other_wrappers": {"parity_wrappers"},
+                   "pw_common": {"os"}}
+        old, new = "def h():\n    return 1\n", "def h():\n    return 2\n"
+        every = {"c-a", "c-b1", "c-b2", "c-fp", "c-o"}
+        self.assertEqual(self.select("pw_common.py", old, new, imports), every)
+        self.assertEqual(self.select("pw_common.py", None, new, imports), every)
+        self.assertEqual(self.select("pw_common.py", old, old + "\n\ndef g():\n    pass\n", imports), every)
+        self.assertEqual(self.select("other_wrappers.py", "", "def f():\n    pass\n", imports), {"c-o"})
+        # An import that cannot be followed affects every case.
+        self.assertIsNone(self.select("pw_common.py", old, new, None))
+        for src in ("import importlib\n", "m = __import__('pw_common')\n", "from . import pw_common\n",
+                    "import sys\nm = sys.modules['pw_common']\n", "def (:\n"):
+            with self.subTest(src=src):
+                self.assertIsNone(parity.adapter_imports({"parity_wrappers": src}))
+        self.assertEqual(parity.adapter_imports({"parity_wrappers": "import pw_common.x as y\nfrom json import dumps\n"
+                                                                    "def f():\n    import os\n"}),
+                         {"parity_wrappers": {"pw_common", "json", "os"}})
 
     def test_any_other_change_selects_every_case_of_the_module(self):
         self.assertEqual(self.select("parity_wrappers.py", BASE, BASE + "\nws.x = 1\n"), {"c-a", "c-b1", "c-b2", "c-fp"})
@@ -309,8 +362,8 @@ class ChangedCommandTest(unittest.TestCase):
         self.commit("change")
         scope, ids, stderr = self.changed()
         self.assertEqual(scope, "changed")
-        self.assertEqual(ids, ["a-1", "a-2", "b-2", "c-new", "f-2"])
-        self.assertIn("5 of 7 case(s)", stderr)
+        self.assertEqual(ids, ["a-1", "a-2", "b-2", "c-new", "f-1", "f-2"])  # f-1: the canary
+        self.assertIn("6 of 7 case(s)", stderr)
 
     def test_a_deleted_case_is_dropped_and_scripts_select_every_case(self):
         subprocess.run(["rm", "-r", str(self.cases / "b-1")], check=True)
@@ -328,6 +381,19 @@ class ChangedCommandTest(unittest.TestCase):
             f.write("\nws.patched = 1\n")
         self.commit("patch")
         self.assertEqual(self.changed()[:2], ("changed", ["f-1", "f-2"]))
+
+    def test_a_helper_module_selects_the_cases_of_its_importers(self):  # B1
+        adapters = self.repo / "rust/parity/adapters"
+        (adapters / "pw_common.py").write_text("def helper(x):\n    return x\n")
+        (adapters / "parity_wrappers.py").write_text(
+            "import pw_common\n" + BASE + "\n\ndef wrap_new(x):\n    return pw_common.helper(x)\n")
+        self.commit("add pw_common")
+        self.assertEqual(self.changed()[:2], ("changed", ["f-1", "f-2"]))
+        (adapters / "pw_common.py").write_text("def helper(x):\n    return [x]\n")
+        self.commit("edit the helper")
+        scope, ids, stderr = self.changed()
+        self.assertEqual((scope, ids), ("changed", ["f-1", "f-2"]))
+        self.assertIn("parity_wrappers, which import(s) it", stderr)
 
     def test_an_unknown_revision_is_an_error(self):
         code, _, stderr = run("changed", "nope", "HEAD", str(self.cases), "--out", str(Path(self._tmp.name) / "x"))

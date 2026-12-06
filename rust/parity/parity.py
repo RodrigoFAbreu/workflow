@@ -1462,7 +1462,8 @@ def _dynamic_uses(tree, module):
 
 
 #: Standard library modules whose import does something visible (prints, starts a UI,
-#: reconfigures the interpreter): never admitted as an appended import.
+#: reconfigures the interpreter): never admitted as an appended import, even when the
+#: base already imports it (inside a function, say).
 _LOUD_IMPORTS = {"this", "antigravity", "__hello__", "__phello__", "idlelib", "turtle",
                  "turtledemo", "tkinter", "readline", "rlcompleter", "site", "sitecustomize",
                  "usercustomize", "__main__"}
@@ -1473,10 +1474,18 @@ _INERT_NODES = (ast.Constant, ast.Name, ast.Load, ast.Attribute, ast.Tuple, ast.
                 ast.BitOr)
 
 
+def _source_lines(src):
+    """A module's lines as `ast` numbers them: split on newlines only ("\\n", "\\r\\n",
+    "\\r"), never on the other characters str.splitlines() breaks at (\\x0c, \\x85,
+    U+2028, ...), which may sit inside a string or a comment."""
+    return src.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+
+
 def _segment(lines, node):
-    """The whole source lines of a top-level statement, decorators included."""
+    """The whole source lines of a top-level statement, decorators included, and its
+    AST (positions left out): two statements match only when both are equal."""
     first = min([d.lineno for d in getattr(node, "decorator_list", [])] + [node.lineno])
-    return "".join(lines[first - 1:node.end_lineno])
+    return "\n".join(lines[first - 1:node.end_lineno]), ast.dump(node, include_attributes=False)
 
 
 def _identifiers(tree):
@@ -1533,14 +1542,24 @@ def _inert(node, extra=()):
     return node is None or all(isinstance(n, _INERT_NODES + tuple(extra)) for n in ast.walk(node))
 
 
+def _constant_default(node):
+    """A default that cannot fail when the def is created: a constant, or a tuple of
+    constants (a name, even a module's attribute, may be unbound)."""
+    return isinstance(node, ast.Constant) or (
+        isinstance(node, ast.Tuple) and all(isinstance(e, ast.Constant) for e in node.elts))
+
+
 def _inert_def(node, class_body=False):
     """A def whose creation runs no code: no decorator (a method may use staticmethod,
-    classmethod or property), inert defaults and annotations."""
+    classmethod or property), constant defaults (`_constant_default`), inert
+    annotations."""
     for d in node.decorator_list:
         if not (class_body and isinstance(d, ast.Name) and d.id in ("staticmethod", "classmethod", "property")):
             return False
     a = node.args
-    exprs = a.defaults + [d for d in a.kw_defaults if d is not None] + [node.returns] + [
+    if not all(_constant_default(d) for d in a.defaults + [d for d in a.kw_defaults if d is not None]):
+        return False
+    exprs = [node.returns] + [
         x.annotation for x in a.posonlyargs + a.args + a.kwonlyargs + [a.vararg, a.kwarg] if x is not None]
     return all(_inert(e) for e in exprs) and not getattr(node, "type_params", None)
 
@@ -1572,10 +1591,10 @@ def appended_names(base_src, head_src, module):
     (None, why) when the change may alter what the module's existing code does.
 
     Append-only means: every top-level statement of the base is in the head, with the
-    same source lines and in the same order, and every other head statement is a new
-    def or class whose creation runs no code (`_inert_def`, `_inert_class`), or an
-    `import x` / `from x import y` of a module the base already imports or of a quiet
-    standard library module. Each name a new statement binds must be new to the whole
+    same source lines and AST and in the same order, and every other head statement is
+    a new def or class whose creation runs no code (`_inert_def`, `_inert_class`), or
+    an `import x` / `from x import y` of a module the base already imports (never
+    `__future__`, which changes how the whole module compiles). Each name a new statement binds must be new to the whole
     base module: not bound, read, used as an attribute or a string anywhere in it (so
     no existing code can reach it, even through getattr), and not starting with a
     prefix the base looks up through globals(). A base that reaches names any other
@@ -1585,7 +1604,7 @@ def appended_names(base_src, head_src, module):
         base, head = ast.parse(base_src), ast.parse(head_src)
     except (SyntaxError, ValueError) as exc:
         return None, "does not parse: %s" % exc
-    base_lines, head_lines = base_src.splitlines(True), head_src.splitlines(True)
+    base_lines, head_lines = _source_lines(base_src), _source_lines(head_src)
     known = _identifiers(base)
     dynamic = sorted(set(_dynamic_uses(base, module)) | set(_dynamic_uses(head, module)))
     if dynamic:
@@ -1612,8 +1631,8 @@ def appended_names(base_src, head_src, module):
         elif isinstance(node, (ast.Import, ast.ImportFrom)):
             module = [a.name for a in node.names] if isinstance(node, ast.Import) else [node.module]
             if (isinstance(node, ast.ImportFrom) and (node.level or any(a.name == "*" for a in node.names))) \
-                    or not all(m in imported or (m.split(".")[0] in sys.stdlib_module_names
-                                                 and m.split(".")[0] not in _LOUD_IMPORTS) for m in module):
+                    or not all(m in imported and m.split(".")[0] not in _LOUD_IMPORTS | {"__future__"}
+                               for m in module):
                 return None, "new import (line %d) may run a module's code for the first time" % node.lineno
             bound = [a.asname or a.name.split(".")[0] for a in node.names]
         else:
@@ -1627,30 +1646,88 @@ def appended_names(base_src, head_src, module):
     return set(names), "appends %s" % (", ".join(names) or "nothing")
 
 
-def adapter_selection(path_rest, base_src, head_src, modules, script_names):
+#: Calls and imports through which an adapters module may import another without an
+#: import statement naming it.
+_IMPORTING_NAMES = {"__import__", "eval", "exec", "compile", "import_module", "modules"}
+
+
+def adapter_imports(sources):
+    """{module: the top-level module names it imports, at any depth} for the adapters
+    modules `sources` ({module: text}), or None when one of them does not parse or may
+    import a module without naming it (a relative import, importlib, __import__,
+    eval, sys.modules)."""
+    graph = {}
+    for module, src in sources.items():
+        try:
+            tree = ast.parse(src)
+        except (SyntaxError, ValueError):
+            return None
+        names = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                names |= {a.name.split(".")[0] for a in node.names}
+            elif isinstance(node, ast.ImportFrom):
+                if node.level:
+                    return None
+                names.add(node.module.split(".")[0])
+            elif (isinstance(node, ast.Name) and node.id in _IMPORTING_NAMES) or (
+                    isinstance(node, ast.Attribute) and node.attr in _IMPORTING_NAMES):
+                return None
+        if "importlib" in names:
+            return None
+        graph[module] = names
+    return graph
+
+
+def _importers(module, imports):
+    """The adapters modules that import `module`, directly or through one another."""
+    found, todo = set(), [module]
+    while todo:
+        m = todo.pop()
+        for k, names in sorted(imports.items()):
+            if m in names and k != module and k not in found:
+                found.add(k)
+                todo.append(k)
+    return found
+
+
+def adapter_selection(path_rest, base_src, head_src, modules, script_names, imports=()):
     """(cases, why): the cases a change to `adapters/<path_rest>` can affect, None
     for every case. `base_src`/`head_src` are its text at each side (None: absent).
+    `imports` is `adapter_imports` of the adapters modules at the head ({} when
+    none imports another; None, unknowable, affects every case).
     py_call.py and the adapters directory itself run in every function case's
     process (sys.path), so only a module of its own, `<m>.py`, narrows: py_call
     imports it only for a case whose `function.python` names it. A deleted file,
     anything but a top-level .py file, and a module that could shadow another (a
     standard library module or one of scripts/) affect every case. A new module
     affects its own cases. A changed module affects its cases calling a name it
-    appends (`appended_names`) when the change only appends, and otherwise all
-    its cases."""
+    appends (`appended_names`) plus one canary case of the module (the append must
+    not break the module's import) when the change only appends, and otherwise all
+    its cases. Either way it also affects every case of each adapters module that
+    imports it, directly or through another."""
     if "/" in path_rest or not path_rest.endswith(".py") or path_rest == "py_call.py" or head_src is None:
         return None, "runs in every function case"
     module = path_rest[:-3]
     if module in sys.stdlib_module_names or module in script_names:
         return None, "a module that shadows %s" % module
-    mine = modules.get(module, {})
-    every_of_module = set().union(*mine.values()) if mine else set()
+    if imports is None:
+        return None, "an adapters module imports another in a way that cannot be followed"
+    imports = dict(imports)
+    def every_of(m):
+        return set().union(set(), *modules.get(m, {}).values())
+    every_of_module = every_of(module)
+    via = sorted(_importers(module, imports))
+    of_importers = set().union(set(), *(every_of(m) for m in via))
+    also = "; every case of %s, which import(s) it" % ", ".join(via) if via else ""
     if base_src is None:
-        return every_of_module, "a new module"
+        return every_of_module | of_importers, "a new module" + also
     names, why = appended_names(base_src, head_src, module)
     if names is None:
-        return every_of_module, "every case of the module: %s" % why
-    return set().union(set(), *(mine.get(n, set()) for n in names)), why
+        return every_of_module | of_importers, "every case of the module: %s%s" % (why, also)
+    canary = {min(every_of_module)} if every_of_module else set()
+    return set().union(canary, of_importers, *(modules.get(module, {}).get(n, set()) for n in names)), \
+        "%s, plus a canary case%s" % (why, also)
 
 
 def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapters=None):
@@ -1735,9 +1812,14 @@ def changed_cases(target, base, head):
         modules = _wrapper_modules_at(repo, head, head_dirs)
         scripts = _git_out(repo, "ls-tree", "-z", "--name-only", head, "--", "scripts/")
         script_names = {Path(p).name.split(".")[0] for p in scripts.decode("utf-8", "surrogateescape").split("\0") if p}
+        listed = _git_out(repo, "ls-tree", "-z", "--name-only", head, "--", harness + "adapters/")
+        imports = adapter_imports({
+            Path(p).name[:-3]: _text_at(repo, head, p)
+            for p in listed.decode("utf-8", "surrogateescape").split("\0")
+            if p.endswith(".py") and Path(p).name != "py_call.py"})
         for p in changed_adapters:
             adapters[p] = adapter_selection(p[len(harness + "adapters/"):], _text_at(repo, base, p),
-                                            _text_at(repo, head, p), modules, script_names)
+                                            _text_at(repo, head, p), modules, script_names, imports)
     every, reasons, ids = select_changed(paths, cases_rel, head_dirs, base_dirs, defects, adapters)
     return every, reasons, ids, len(head_dirs)
 
