@@ -1,0 +1,10 @@
+[package]
+name = "workflow-pyast"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "Port of CPython 3.14.10's tokenizer and parser (ast.parse), standard library only"
+license-file = "LICENSE-PSF"
+
+# No dependencies, by decision D-017.
+[dependencies]
