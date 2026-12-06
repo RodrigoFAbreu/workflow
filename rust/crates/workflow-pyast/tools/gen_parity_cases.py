@@ -13,7 +13,7 @@ The hand-written cases cover what `_static_import_closure` acts on: absolute,
 relative and dynamic imports, the first hit in ast.walk's breadth-first order,
 syntax errors (str(exc)), SyntaxWarnings, NUL, a BOM, the int digit limit, the
 MAXSTACK MemoryError frame, the ValueError and UnicodeDecodeError ast.parse can
-raise. Seeded character mutants of a few of them follow, and a real
+raise; every failure is answered as data. Seeded character mutants of a few of them follow, and a real
 Workflow file per --real path (relative to the repository root). The case
 files are a pure function of the arguments. Python standard library only.
 """
@@ -108,7 +108,7 @@ MUTANT_BASES = ["bfs-first-hit-order", "bfs-try-blocks", "import-absolute", "dyn
                 "match-and-type-params", "warnings-then-error"]
 
 
-def case(cid: str, op: str, source: str) -> dict:
+def case(cid: str, op: str, source: str, filename: str = FILENAME) -> dict:
     return {
         "id": cid,
         "kind": "function",
@@ -118,7 +118,7 @@ def case(cid: str, op: str, source: str) -> dict:
             "rust_op": op,
             "rust_shim": ["{RUST_TARGET}/workflow-core-parity-shim"],
         },
-        "args": [source, FILENAME],
+        "args": [source, filename],
         "kwargs": {},
         "env": {},
         "normalize": [],
@@ -152,6 +152,9 @@ def main(argv: list[str]) -> int:
         write(case(f"pyast-parse-{name}", "pyast.parse", src))
     for name, src in WALK.items():
         write(case(f"pyast-{name}", "pyast.walk", src))
+    # The closure passes repository-relative paths; a warning carries it as given.
+    write(case("pyast-parse-warnings-repo-relative-filename", "pyast.parse", PARSE["warnings-then-error"],
+               "scripts/workflow_state.py"))
     rng = random.Random(seed)
     for k in range(n_mutants):
         base = PARSE[MUTANT_BASES[k % len(MUTANT_BASES)]]

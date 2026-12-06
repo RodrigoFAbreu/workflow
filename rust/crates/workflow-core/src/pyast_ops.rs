@@ -4,10 +4,15 @@
 //! as `_static_import_closure` calls it.
 //!
 //! `pyast.parse` answers `{ok, error: {class, str, lineno} | null, warnings:
-//! [[category, lineno, message]], walk: [class names in ast.walk order],
-//! payloads: [what the closure reads of Import, ImportFrom and Call nodes]}`.
-//! A `SyntaxError` (or subclass) is data; any other exception (`MemoryError` at
-//! the depth limit, `ValueError`, `UnicodeDecodeError`) is an exception frame.
+//! [[category, filename, lineno, message]], walk: [class names in ast.walk
+//! order], payloads: [what the closure reads of Import, ImportFrom and Call
+//! nodes]}`. Every failure is data: a `SyntaxError` (or subclass) and any other
+//! exception (`MemoryError` at the depth limit, `ValueError`,
+//! `UnicodeDecodeError`; their `lineno` is null), since the latter pass through
+//! the closure's `except SyntaxError` and their class and text are what the
+//! caller then reports. A warning's filename is the one given to the parse
+//! (`Warning::format` builds the line `showwarning` prints before the source
+//! line it reads from disk).
 //! `SyntaxError.text` and `.offset` are not answered: CPython reads the error
 //! line from the file named `filename` when one exists, the port from the
 //! source, and the closure uses only `str(exc)`.
@@ -132,20 +137,23 @@ pub fn call(
                     }
                     (&p.warnings, true, Value::Null, walk, payloads)
                 }
-                Err(f) => match &f.err {
-                    PyErr::Syntax(e) => (
+                Err(f) => {
+                    let lineno = match &f.err {
+                        PyErr::Syntax(e) => json!(e.lineno),
+                        _ => Value::Null,
+                    };
+                    (
                         &f.warnings,
                         false,
-                        json!({"class": e.class.name(), "str": e.to_string(), "lineno": e.lineno}),
+                        json!({"class": f.err.class_name(), "str": f.err.to_string(), "lineno": lineno}),
                         Vec::new(),
                         Vec::new(),
-                    ),
-                    other => return Ok(Some(exception_frame(other))),
-                },
+                    )
+                }
             };
             let warnings: Vec<Value> = warnings
                 .iter()
-                .map(|w| json!([w.category.name(), w.lineno, w.message]))
+                .map(|w| json!([w.category.name(), filename, w.lineno, w.message]))
                 .collect();
             Ok(Some(json_frame(&json!({
                 "ok": ok,

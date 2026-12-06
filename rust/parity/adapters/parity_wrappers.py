@@ -3197,11 +3197,13 @@ def forge_query_forge_pr_facts(repo_root, queried_commit, run=None, resolve=None
 # --- workflow-pyast (D-017): ast.parse as _static_import_closure calls it ------
 # `ast.parse(text, filename=path)` under the warnings filter "always" with the
 # warnings recorded (the closure's process prints every SyntaxWarning: the
-# filter's registry is NULL, so each parse warns again). SyntaxError and its
-# subclasses are answered as data, with `str(exc)` (all the closure uses);
+# filter's registry is NULL, so each parse warns again). Every failure is
+# answered as data, `{class, str, lineno}`: a SyntaxError or subclass (the
+# closure turns it into its refusal with `str(exc)`) and any other exception
+# (MemoryError at the depth limit, ValueError, UnicodeDecodeError, which pass
+# through the closure's `except SyntaxError`; lineno is null for them).
 # `.text` and `.offset` are not answered: CPython reads them from the file at
-# `filename` when one exists. Any other exception (MemoryError at the depth
-# limit, ValueError, UnicodeDecodeError) propagates as an exception frame.
+# `filename` when one exists, and nothing the closure does uses them.
 
 import ast as _ast  # noqa: E402
 import warnings as _warnings  # noqa: E402
@@ -3212,10 +3214,11 @@ def _pyast_tree(source, filename):
         _warnings.simplefilter("always")
         try:
             tree, error = _ast.parse(source, filename=filename), None
-        except SyntaxError as exc:
+        except Exception as exc:  # noqa: BLE001 - every failure is answered
             tree = None
-            error = {"class": type(exc).__name__, "str": str(exc), "lineno": exc.lineno}
-    warnings_ = [[w.category.__name__, w.lineno, str(w.message)] for w in caught]
+            lineno = exc.lineno if isinstance(exc, SyntaxError) else None
+            error = {"class": type(exc).__name__, "str": str(exc), "lineno": lineno}
+    warnings_ = [[w.category.__name__, w.filename, w.lineno, str(w.message)] for w in caught]
     return tree, error, warnings_
 
 
@@ -3236,7 +3239,7 @@ def _pyast_closure_payload(node):
 
 
 def pyast_parse(source, filename):
-    """{ok, error: {class, str, lineno} | null, warnings: [[category, lineno, message]],
+    """{ok, error: {class, str, lineno} | null, warnings: [[category, filename, lineno, message]],
     walk: [class names in ast.walk order], payloads: [closure payloads in walk order]}."""
     tree, error, warnings_ = _pyast_tree(source, filename)
     walk, payloads = [], []
