@@ -1,0 +1,21 @@
+{
+  "id": "protocol-p2-evidence-input-lone-surrogate-top-level-string-divergence",
+  "kind": "function",
+  "description": "a top-level string holding a lone surrogate: Python's not-str refusal, the Rust reader's surrogate refusal",
+  "function": {
+    "python": "parity_wrappers.protocol_evidence_input",
+    "rust_op": "protocol._evidence_input",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "functional_evidence",
+    "\"\\ud800\""
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "defect": "DIV-LONE-SURROGATE"
+}

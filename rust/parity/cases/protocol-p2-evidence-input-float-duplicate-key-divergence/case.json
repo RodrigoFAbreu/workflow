@@ -1,0 +1,21 @@
+{
+  "id": "protocol-p2-evidence-input-float-duplicate-key-divergence",
+  "kind": "function",
+  "description": "a float shadowed by a duplicate key (last wins): Python returns {a: 1}, the Rust reader refuses the float",
+  "function": {
+    "python": "parity_wrappers.protocol_evidence_input",
+    "rust_op": "protocol._evidence_input",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "functional_evidence",
+    "{\"a\": 1.5, \"a\": 1}"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "defect": "DIV-FLOAT"
+}
