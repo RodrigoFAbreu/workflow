@@ -1,11 +1,11 @@
 //! The Rust `ast.parse` against CPython 3.14.10's over the corpus
 //! `tools/oracle.py ast` writes: for every source CPython accepts, the warnings
 //! and every node `ast.walk` visits (class, byte location, every non-node field)
-//! must be identical. Rejected sources are compared too and counted; their
-//! messages and locations are the error pass's (PR C) and do not fail this
-//! test yet. The default run is a bounded seeded sample; `PYAST_FULL=1` adds the
-//! full corpus (see `tokenizer_python.rs` for the variables). Skipped without
-//! the reference interpreter (and a failure when CI is "true").
+//! must be identical; for every source it rejects, the exception (class,
+//! message, line, offset, end line, end offset) and the warnings before it.
+//! The default run is a bounded seeded sample; `PYAST_FULL=1` adds the full
+//! corpus (see `tokenizer_python.rs` for the variables). Skipped without the
+//! reference interpreter (and a failure when CI is "true").
 
 mod common;
 
@@ -33,7 +33,8 @@ fn parse_matches_cpython() {
         let mut failures = Vec::new();
         for case in &cases {
             let src = case.source.clone();
-            let got = match std::panic::catch_unwind(move || ast_events(&src, false)) {
+            let werror = case.name.starts_with("werror:");
+            let got = match std::panic::catch_unwind(move || ast_events(&src, werror)) {
                 Ok(g) => g,
                 Err(_) => {
                     failures.push(format!(
@@ -50,13 +51,13 @@ fn parse_matches_cpython() {
                 .any(|l| l.starts_with("E ") || l.starts_with("X "));
             if python_rejects {
                 rejected += 1;
-                if got != case.expected {
+            } else {
+                accepted += 1;
+            }
+            if got != case.expected {
+                if python_rejects {
                     reject_diff += 1;
                 }
-                continue;
-            }
-            accepted += 1;
-            if got != case.expected {
                 let (e, g): (Vec<&str>, Vec<&str>) =
                     (case.expected.lines().collect(), got.lines().collect());
                 let i = e
@@ -76,16 +77,16 @@ fn parse_matches_cpython() {
         (accepted, rejected, reject_diff, failures)
     });
     let (accepted, rejected, reject_diff, failures) = report;
-    for f in failures.iter().take(15) {
+    let show: usize = std::env::var("PYAST_SHOW")
+        .ok()
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(15);
+    for f in failures.iter().take(show) {
         eprintln!("{f}");
     }
     eprintln!(
-        "{accepted} accepted sources ({} differ); {rejected} rejected sources ({reject_diff} differ, not gated before PR C)",
+        "{accepted} accepted and {rejected} rejected sources; {} differ ({reject_diff} of them rejected)",
         failures.len()
     );
-    assert!(
-        failures.is_empty(),
-        "{} accepted sources differ",
-        failures.len()
-    );
+    assert!(failures.is_empty(), "{} sources differ", failures.len());
 }
