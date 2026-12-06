@@ -3,22 +3,24 @@
 //! `warnings.formatwarning` builds, then the source line `linecache.getline` reads from the file
 //! **on disk** (not from the parsed text), stripped, after two spaces.
 //!
-//! [`Linecache`] is `linecache.getlines` for the files a Workflow process reads: a cache keyed by
-//! the file name for the life of the process (the first successful read wins, a failed read is
-//! not cached), the name resolved against an explicit working directory (Python's `os.stat` is
-//! relative to the process's), and the file read as `tokenize.open` reads it: the UTF-8 BOM and
-//! the PEP 263 cookie of the first two lines (`detect_encoding`), strict decoding, universal
-//! newlines, `readlines()`.
+//! [`Linecache`] is `linecache.getlines` for the files a Workflow process reads: a cache for the
+//! life of the process (the first successful read wins, a failed read is not cached), keyed by
+//! the path the name resolves to against an explicit working directory (Python's `os.stat` is
+//! relative to the process's one working directory, and its key is the name), and the file read
+//! as `tokenize.open` reads it: the UTF-8 BOM and the PEP 263 cookie of the first two lines
+//! (`detect_encoding`; a cookie name resolved as `_get_normal_name` and `codecs.lookup` resolve
+//! it, through the generated `linecache_codecs` table), strict decoding, universal newlines,
+//! `readlines()`.
 //!
 //! The domain (`DIV-LINECACHE-ENV` in `rust/parity/defects.toml`): a relative name absent from
 //! the working directory reads no line (Python then searches `sys.path`, whose first entry in
 //! production is the installed `scripts/` directory, so for the closure's repository-relative
 //! `scripts/x.py` a hit needs a `scripts/scripts/x.py` there); no archive importer is
-//! consulted; a cookie outside the `utf-8` and `latin-1` families is an unknown encoding (no
-//! line; Python decodes with the codec when its registry knows the name); and a path that is
-//! neither a regular file nor a directory (a FIFO, a device) is not opened (no line; Python
-//! would open it, and block on a FIFO). `PYTHONWARNINGS` and `-W` are not read: every warning
-//! prints, as under Python's default filters.
+//! consulted; a cookie naming a codec other than `utf-8` and `iso8859-1` reads no line (Python
+//! decodes with that codec); and a path that is neither a regular file nor a directory (a FIFO,
+//! a device) is not opened (no line; Python would open it, and block on a FIFO).
+//! `PYTHONWARNINGS` and `-W` are not read: every warning prints, as under Python's default
+//! filters.
 
 use std::collections::HashMap;
 use std::io::Write;
@@ -32,7 +34,7 @@ use crate::pyfmt::py_strip;
 /// `linecache.cache` for one process.
 #[derive(Debug, Default)]
 pub struct Linecache {
-    cache: Mutex<HashMap<String, Vec<String>>>,
+    cache: Mutex<HashMap<PathBuf, Vec<String>>>,
 }
 
 impl Linecache {
@@ -48,14 +50,21 @@ impl Linecache {
     }
 
     /// `linecache.getlines(filename)`, `filename` resolved against `cwd`.
+    ///
+    /// Python's cache is keyed by the name, against the one working directory of the process;
+    /// this one is keyed by the path the name resolves to, so two working directories never
+    /// share an entry.
     pub fn getlines(&self, cwd: &Path, filename: &str) -> Vec<String> {
+        let Some(full) = resolve(cwd, filename) else {
+            return Vec::new();
+        };
         let mut cache = self.cache.lock().unwrap_or_else(|p| p.into_inner());
-        if let Some(lines) = cache.get(filename) {
+        if let Some(lines) = cache.get(&full) {
             return lines.clone();
         }
-        match read_lines(cwd, filename) {
+        match read_lines(&full) {
             Some(lines) => {
-                cache.insert(filename.to_owned(), lines.clone());
+                cache.insert(full, lines.clone());
                 lines
             }
             None => Vec::new(),
@@ -72,8 +81,8 @@ impl Linecache {
     }
 }
 
-/// `updatecache(filename)` without its `sys.path`, lazy-loader and archive branches.
-fn read_lines(cwd: &Path, filename: &str) -> Option<Vec<String>> {
+/// The path `os.stat(filename)` looks at, or `None` for a name `updatecache` never reads.
+fn resolve(cwd: &Path, filename: &str) -> Option<PathBuf> {
     if filename.is_empty() || (filename.starts_with('<') && filename.ends_with('>')) {
         // `_source_unavailable`, and a `<frozen ...>` name without `module_globals`
         return None;
@@ -82,19 +91,23 @@ fn read_lines(cwd: &Path, filename: &str) -> Option<Vec<String>> {
         return None;
     }
     let path = Path::new(filename);
-    let full: PathBuf = if path.is_absolute() {
+    Some(if path.is_absolute() {
         path.to_path_buf()
     } else {
         cwd.join(path)
-    };
+    })
+}
+
+/// `updatecache(filename)` without its `sys.path`, lazy-loader and archive branches.
+fn read_lines(full: &Path) -> Option<Vec<String>> {
     // `os.stat` follows symbolic links; a failure on a relative name would search `sys.path`
     // (out of the domain: no line).
-    let meta = std::fs::metadata(&full).ok()?;
+    let meta = std::fs::metadata(full).ok()?;
     if !meta.is_file() {
         // a directory fails to open (`IsADirectoryError`); a FIFO or a device is not opened
         return None;
     }
-    let bytes = std::fs::read(&full).ok()?;
+    let bytes = std::fs::read(full).ok()?;
     let text = decode_source(&bytes)?;
     let mut lines: Vec<String> = Vec::new();
     let mut current = String::new();
@@ -117,10 +130,12 @@ fn read_lines(cwd: &Path, filename: &str) -> Option<Vec<String>> {
     Some(lines)
 }
 
-/// The two encodings of the domain.
+/// The two codecs of the domain.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Encoding {
+pub(crate) enum Encoding {
+    /// `utf-8`.
     Utf8,
+    /// `iso8859-1` (latin-1).
     Latin1,
 }
 
@@ -204,14 +219,15 @@ impl TrimBlank for [u8] {
     }
 }
 
-/// `find_cookie(line)`: `Ok(None)` without a cookie, `Ok(Some(enc))` with one of the domain,
-/// `None` (a `SyntaxError`) for an unknown encoding or a BOM with a non-UTF-8 cookie.
+/// `find_cookie(line)`: `Some(None)` without a cookie, `Some(Some(enc))` with one of the
+/// domain, `None` (a `SyntaxError`) for an unknown encoding or a BOM with a cookie whose normal
+/// name is not exactly `utf-8` (`utf8`, the same codec, is refused too: the test compares names).
 fn find_cookie(line: &[u8], bom: bool) -> Option<Option<Encoding>> {
     let Some(name) = cookie_name(line) else {
         return Some(None);
     };
-    let enc = normal_name(name)?;
-    if bom && enc != Encoding::Utf8 {
+    let (enc, exactly_utf_8) = normal_name(name)?;
+    if bom && !exactly_utf_8 {
         return None;
     }
     Some(Some(enc))
@@ -248,9 +264,9 @@ fn cookie_name(line: &[u8]) -> Option<&[u8]> {
     None
 }
 
-/// `_get_normal_name` restricted to the domain: the `utf-8` and the `latin-1` families; any
-/// other name is an unknown encoding here.
-fn normal_name(name: &[u8]) -> Option<Encoding> {
+/// `_get_normal_name(name)` then `codecs.lookup`: the codec, and whether the normal name is
+/// exactly `utf-8`; `None` for a name that resolves to no codec or to one outside the domain.
+fn normal_name(name: &[u8]) -> Option<(Encoding, bool)> {
     let head: String = name
         .iter()
         .take(12)
@@ -258,13 +274,43 @@ fn normal_name(name: &[u8]) -> Option<Encoding> {
         .map(|c| if c == '_' { '-' } else { c })
         .collect();
     if head == "utf-8" || head.starts_with("utf-8-") {
-        return Some(Encoding::Utf8);
+        return Some((Encoding::Utf8, true));
     }
     let latin = ["latin-1", "iso-8859-1", "iso-latin-1"];
     if latin.contains(&head.as_str()) || latin.iter().any(|l| head.starts_with(&format!("{l}-"))) {
-        return Some(Encoding::Latin1);
+        return Some((Encoding::Latin1, false));
     }
-    None
+    // the name is left as it is; `codecs.lookup` reads it
+    lookup(name).map(|enc| (enc, false))
+}
+
+/// `codecs.lookup(name)` restricted to the two codecs (`crate::linecache_codecs`): the name
+/// lowercased, then `encodings.normalize_encoding` (every run of characters other than ASCII
+/// letters, digits and `.` becomes one `_` between kept characters), then an alias key or a
+/// module name of `encodings`; a normalized name with `.` resolves only through the alias key
+/// it gives with its `.` replaced by `_`.
+pub(crate) fn lookup(name: &[u8]) -> Option<Encoding> {
+    let mut norm = String::new();
+    let mut punct = false;
+    for &b in name {
+        let c = char::from(b.to_ascii_lowercase());
+        if c.is_ascii_alphanumeric() || c == '.' {
+            if punct && !norm.is_empty() {
+                norm.push('_');
+            }
+            norm.push(c);
+            punct = false;
+        } else {
+            punct = true;
+        }
+    }
+    let find = |table: &[(&str, Encoding)], key: &str| {
+        table.iter().find(|(n, _)| *n == key).map(|(_, e)| *e)
+    };
+    if norm.contains('.') {
+        return find(crate::linecache_codecs::ALIAS_KEYS, &norm.replace('.', "_"));
+    }
+    find(crate::linecache_codecs::NAMES, &norm)
 }
 
 /// What `showwarning` writes for one warning: `formatwarning`'s line, then, when the line
@@ -368,12 +414,13 @@ mod tests {
         );
     }
 
-    /// `DIV-LINECACHE-ENV` (c): only the `utf-8` and `latin-1` families of `_get_normal_name`
-    /// decode; any other cookie, one Python's codec registry knows included, reads no line.
+    /// `DIV-LINECACHE-ENV` (c): only the codecs `utf-8` and `iso8859-1` decode, under any name
+    /// `codecs.lookup` resolves to them; any other codec, one Python's registry knows included,
+    /// reads no line.
     #[test]
-    fn a_cookie_outside_the_two_families_reads_no_line() {
+    fn a_cookie_outside_the_two_codecs_reads_no_line() {
         let dir = TestDir::new("linecache-cookie");
-        for (i, cookie) in ["cp1252", "utf8", "ascii", "latin1", "UTF-16", "bogus"]
+        for (i, cookie) in ["cp1252", "ascii", "UTF-16", "iso-8859-15", "bogus", "utf.8"]
             .iter()
             .enumerate()
         {
@@ -385,6 +432,29 @@ mod tests {
             );
             assert_eq!(line(&dir, &name, 2), "", "{cookie}");
         }
+        for (i, cookie) in [
+            "utf8",
+            "U8",
+            "cp65001",
+            "latin1",
+            "L1",
+            "8859",
+            "iso.8859.1",
+        ]
+        .iter()
+        .enumerate()
+        {
+            let name = format!("h{i}.py");
+            write(
+                &dir,
+                &name,
+                format!("# coding: {cookie}\nsecond\n").as_bytes(),
+            );
+            assert_eq!(line(&dir, &name, 2), "second\n", "{cookie}");
+        }
+        // the BOM test compares the normal name with `utf-8`: `utf8` is refused
+        write(&dir, "bomutf8.py", b"\xef\xbb\xbf# coding: utf8\nx\n");
+        assert_eq!(line(&dir, "bomutf8.py", 2), "");
         let cases: [(&[u8], &str); 6] = [
             (b"# coding: latin-1\nx \xe9\n", "x \u{e9}\n"),
             (b"# coding=ISO_8859_1-x\nx \xe9\n", "x \u{e9}\n"),
@@ -424,13 +494,114 @@ mod tests {
         assert_eq!(cache.getline(&dir, "a.py", 1), "one\n");
         std::fs::remove_file(dir.join("a.py")).unwrap();
         assert_eq!(cache.getline(&dir, "a.py", 1), "one\n");
-        // the key is the name: another working directory does not change the answer
+        // the key is the resolved path: the same name under another directory is another entry
         let other = TestDir::new("linecache-cache-other");
-        assert_eq!(cache.getline(&other, "a.py", 1), "one\n");
+        assert_eq!(cache.getline(&other, "a.py", 1), "");
         write(&dir, "bad.py", b"\xff\n");
         assert_eq!(cache.getline(&dir, "bad.py", 1), "");
         write(&dir, "bad.py", b"fixed\n");
         assert_eq!(cache.getline(&dir, "bad.py", 1), "fixed\n");
+    }
+
+    /// The key is the resolved path: two working directories with the same relative name keep
+    /// apart (Python's process has one working directory, so its name key is the same thing).
+    #[test]
+    fn two_working_directories_do_not_share_an_entry() {
+        let one = TestDir::new("linecache-key-one");
+        let two = TestDir::new("linecache-key-two");
+        write(&one, "scripts/x.py", b"from one\n");
+        write(&two, "scripts/x.py", b"from two\n");
+        let cache = Linecache::new();
+        assert_eq!(cache.getline(&one, "scripts/x.py", 1), "from one\n");
+        assert_eq!(cache.getline(&two, "scripts/x.py", 1), "from two\n");
+        assert_eq!(cache.getline(&one, "scripts/x.py", 1), "from one\n");
+    }
+
+    /// `_get_normal_name` then `codecs.lookup` (`normal_name`) against live Python, for every
+    /// generated name and its spelling variants and for names near them.
+    #[test]
+    fn cookie_names_resolve_as_python_resolves_them() {
+        let mut names: Vec<String> = Vec::new();
+        for (n, _) in crate::linecache_codecs::NAMES {
+            names.push((*n).to_owned());
+            names.push(n.to_ascii_uppercase());
+            names.push(n.replace('_', "-"));
+            names.push(n.replace('_', "."));
+            names.push(format!("-{n}-"));
+            names.push(format!("{n}.x"));
+            names.push(format!("{n}x"));
+            names.push(format!("x{n}"));
+            names.push(n.replace('_', "--"));
+        }
+        for n in [
+            "utf-8",
+            "UTF-8",
+            "utf_8",
+            "utf-8-unix",
+            "utf-8-sig",
+            "utf_8_sig",
+            "utf8-sig",
+            "utf-8x",
+            "latin-1",
+            "LATIN_1",
+            "latin-1-x",
+            "iso-8859-1",
+            "iso-8859-15",
+            "iso-latin-1",
+            "iso-latin-1-z",
+            "iso8859-15",
+            "cp1252",
+            "ascii",
+            "us-ascii",
+            "ansi_x3.4_1968",
+            "ansi.x3.4.1968",
+            "utf.8",
+            "u.8",
+            "iso.8859.1",
+            "a",
+            "x.y",
+            "utf-16",
+            "mbcs",
+            "dbcs",
+            "unicode-1-1-utf-7",
+            "latin1.x",
+            "8859-1",
+            "iso8859",
+            "123456789012-utf-8",
+        ] {
+            names.push(n.to_owned());
+        }
+        let script = "import sys, codecs, tokenize\n\
+            fam = {'utf-8': 'Utf8', 'iso8859-1': 'Latin1'}\n\
+            for n in sys.stdin.read().split():\n\
+            \x20   m = tokenize._get_normal_name(n)\n\
+            \x20   try:\n\
+            \x20       f = fam.get(codecs.lookup(m).name)\n\
+            \x20   except LookupError:\n\
+            \x20       f = None\n\
+            \x20   print(n, f if f is None else '%s %s' % (f, m == 'utf-8'))\n";
+        let Ok(mut child) = std::process::Command::new("python3")
+            .args(["-I", "-c", script])
+            .stdin(std::process::Stdio::piped())
+            .stdout(std::process::Stdio::piped())
+            .spawn()
+        else {
+            eprintln!("skipped: python3 not runnable");
+            return;
+        };
+        std::io::Write::write_all(child.stdin.as_mut().unwrap(), names.join("\n").as_bytes())
+            .unwrap();
+        drop(child.stdin.take());
+        let out = child.wait_with_output().unwrap();
+        let text = String::from_utf8(out.stdout).unwrap();
+        assert_eq!(text.lines().count(), names.len());
+        for (line, name) in text.lines().zip(&names) {
+            let got = match normal_name(name.as_bytes()) {
+                None => "None".to_owned(),
+                Some((e, exact)) => format!("{e:?} {}", if exact { "True" } else { "False" }),
+            };
+            assert_eq!(line, format!("{name} {got}"), "{name}");
+        }
     }
 
     /// `DIV-LINECACHE-ENV` (e): a FIFO is stat-ed, never opened, so the lookup cannot block.

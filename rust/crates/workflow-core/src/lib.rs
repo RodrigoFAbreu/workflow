@@ -49,6 +49,7 @@ pub mod git_transitions_ops;
 pub mod ids;
 pub mod json;
 pub mod linecache;
+pub(crate) mod linecache_codecs;
 pub mod parity_ops;
 pub mod plan_guard;
 pub mod protocol_lookup;
