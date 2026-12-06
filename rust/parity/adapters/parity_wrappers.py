@@ -3453,12 +3453,19 @@ def _g5g_verdicts(verdicts):
 
 
 def _g5g_tmp(repo_root, setup, call):
-    """`_g5c_in_fixed_tmp` after the setup steps; with `PARITY_KEY_ORDER` the result is its
+    """`_g5c_in_fixed_tmp` after the setup steps; an exception with a `code` attribute is answered
+    as the result `{raised, code}`; with `PARITY_KEY_ORDER` the result is its
     `json.dumps(indent=2)` text."""
     _setup(repo_root, setup)
 
     def ordered():
-        out = call()
+        try:
+            out = call()
+        except Exception as exc:  # noqa: BLE001
+            code = getattr(exc, "code", None)
+            if code is None:
+                raise
+            out = {"raised": "%s: %s" % (type(exc).__name__, exc), "code": code}
         return json.dumps(out, indent=2) if os.environ.get("PARITY_KEY_ORDER") else out
     return _g5c_in_fixed_tmp(ordered)
 

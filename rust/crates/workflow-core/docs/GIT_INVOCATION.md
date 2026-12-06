@@ -247,7 +247,8 @@ are `g5c_*`, and the cases are `rust/parity/cases/git5c-*`. Each doc comment nam
 
 - **Held back:** `_static_import_closure` (workflow_state.py:13194) calls `ast.parse` and
   `ast.walk` over the verifier sources, a Python source parser with CPython's `SyntaxError` text
-  that no slice ports. Its callee `_follow_import_name` is ported (`follow_import_name`).
+  that no slice ported then (it is ported in step 5g, part 1, over `workflow-pyast`). Its callee
+  `_follow_import_name` is ported (`follow_import_name`).
 - **Nothing was ported twice.** The 3c helpers (`parse_state_writer_declarations`,
   `build_verifier_driver`, `validate_claim`, `plain_command_state`, `item_view`, `default_config`,
   `bundle_generation_*`, the literals, `require_state_revision_step`, ...), the 3d primitives

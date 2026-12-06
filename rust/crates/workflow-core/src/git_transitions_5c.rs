@@ -7,9 +7,8 @@
 //! directories through the [`TempRoot`] seam, and the interpreter of the isolated verifier
 //! through the same [`GitRunner`] seam as slice 5a's drivers.
 //!
-//! Held back, with the missing callee: `_static_import_closure` (workflow_state.py:13194) calls
-//! `ast.parse` and `ast.walk`, a Python source parser (with CPython's `SyntaxError` text) that
-//! no slice ports.
+//! `_static_import_closure` (workflow_state.py:13194), held back here for its parser, is ported
+//! in step 5g over `workflow_pyast` ([`crate::git_transitions_5g::static_import_closure`]).
 //!
 //! Parameters that Python reads off a hand-written document stay `serde_json` [`Value`]s, so a
 //! wrong type raises Python's own `TypeError`, `AttributeError` or `KeyError` (D-011): the work

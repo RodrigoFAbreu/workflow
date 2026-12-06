@@ -7,7 +7,8 @@
 //! frame of a private temp root (the isolated verifier's scratch directories). The interpreter
 //! of the isolated verifier is the first `python3` of `PATH`, as in 5c. The closure's warnings
 //! go to stderr through [`StderrWarnings`] with the process's working directory, as the default
-//! `showwarning` of the Python side. With `PARITY_KEY_ORDER` set a result is its
+//! `showwarning` of the Python side. An exception with a `code` attribute is answered as the
+//! result `{raised, code}`. With `PARITY_KEY_ORDER` set a result is its
 //! `json.dumps(indent=2)` text.
 
 use std::path::Path;
@@ -38,6 +39,24 @@ fn verdicts(list: Vec<(Value, ObligationVerdict)>) -> Value {
             .map(|(oid, v)| json!([oid, v.as_dict()]))
             .collect(),
     )
+}
+
+/// `_g5g_tmp`'s answer for an exception with a `code` attribute: the result `{raised, code}`.
+fn coded(e: Error) -> Result<Value, Error> {
+    let code = match &e {
+        Error::Workflow(w) => match w.attr("code") {
+            Some(crate::errors::Attr::Str(c)) => Some(c.clone()),
+            _ => None,
+        },
+        _ => None,
+    };
+    match code {
+        Some(code) => Ok(json!({
+            "raised": format!("{}: {}", e.class_name(), e.message()),
+            "code": code,
+        })),
+        None => Err(e),
+    }
 }
 
 /// The 5f frame (`_g5f_frame` without observation).
@@ -81,6 +100,7 @@ pub fn dispatch(
                 temp,
                 warn: &warn,
             })
+            .or_else(coded)
             .map(key_order)
         })
     };
