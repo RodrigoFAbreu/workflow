@@ -50,7 +50,7 @@ const NOT_READABLE_SUFFIX: &str =
 // Reading (lines 5959-6073).
 // ---------------------------------------------------------------------------
 
-/// `_assert_not_symlink(path, what)` (line 5959): the claims directory and the
+/// `_assert_not_symlink(path, what)` (line 5958): the claims directory and the
 /// record must be real objects.
 /// Shared with slice 3c; do not port again.
 pub fn assert_not_symlink(path: &Path, what: &str) -> Result<(), WorkflowError> {
@@ -169,7 +169,7 @@ pub fn describe_unreadable_record(path: &Path) -> Option<Value> {
     }
 }
 
-/// `observation_id(raw)` (line 6082): the sha256 of the exact bytes, or `"absent"`.
+/// `observation_id(raw)` (line 6081): the sha256 of the exact bytes, or `"absent"`.
 /// Shared with slice 3c; do not port again.
 pub fn observation_id(raw: Option<&[u8]>) -> String {
     match raw {
