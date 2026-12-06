@@ -18,7 +18,7 @@ that interpreter: it is the differential oracle of every test below.
 | A | tokenizer, token tables, Unicode data, token-level differential harness | done |
 | B | generated PEG parser (generator under `rust/codegen/`), AST and `walk`, the parser runtime | done |
 | C | error-pass parity, the `__future__` check, the stack-dependent limits and their divergence entries, fuzzers | done |
-| D | parity shim ops `pyast.parse` / `pyast.walk`, cases | planned |
+| D | parity shim ops `pyast.parse` / `pyast.walk`, cases | done |
 
 ## Layout
 
@@ -156,8 +156,10 @@ pinning unit tests in `tests/depth.rs`:
 - `DIV-PYAST-CSTACK`: CPython's C-stack check in every rule function
   (`_Py_ReachedRecursionLimitWithMargin`). The port models it as never reached.
 - `DIV-PYAST-AST-DEPTH`: CPython's `RecursionError` for a deep AST after
-  parsing (`Stack overflow (used N kB) during compilation` or `... during  ast
-  construction`). The port accepts any AST depth.
+  parsing (`Stack overflow (used N kB) during compilation`, or
+  `Stack overflow (used N kB)during  ast construction` with no space before
+  `during` and two after it, as CPython 3.14.10 spells it). The port accepts
+  any AST depth.
 
 Measured with the reference interpreter under D-013 with
 `tools/depth_probe.py`: each probe a child process with `prlimit --stack` (the default 8 MB, and one smaller value, 1 MB),
@@ -171,9 +173,9 @@ inside a `MemoryMax=5G` scope, never an unlimited stack.
 | `x if y else` repeated | MemoryError at 5970 | MemoryError at 5970 |
 | `lambda:` / `2**` repeated | MemoryError at 2985 | MemoryError at 2985 |
 | `elif` clauses | MemoryError at 5966 | MemoryError at 5966 |
-| `a+b+...` operands | OK to 20000 | RecursionError at 5694 (5683 in another run) |
-| `a()()...` calls | OK to 20000 | RecursionError at 5707 |
-| `a.b.b...` attributes | OK to 20000 | RecursionError at 15667 |
+| `a+b+...` operands | OK to 20000 | RecursionError at 5683 to 5694 (by run) |
+| `a()()...` calls | OK to 20000 | RecursionError at 5690 to 5710 (by run) |
+| `a.b.b...` attributes | OK to 20000 | RecursionError at 15625 to 15667 (by run) |
 
 So the C-stack check is not reached before `MAXSTACK` at 1 MB or more, and the
 AST-depth limit lies above 20,000 levels at 8 MB. The `RecursionError` edge is
@@ -187,6 +189,81 @@ deepest parse reaches 291 nested rule calls and the deepest AST 33 levels
 with the stack of the process that runs it: 8 MB on the lanes' machines
 (`ulimit -s` 8192, the Linux default) and 16 MB on GitHub's ubuntu runners;
 `tests/depth.rs` asserts at least 8 MB when `CI` is `true`.
+
+## Parity ops
+
+`workflow-core` depends on this crate for the parity shim
+(`workflow-core-parity-shim`, `src/pyast_ops.rs`); the Python side is
+`pyast_parse` and `pyast_walk` in `rust/parity/adapters/parity_wrappers.py`,
+which run `ast.parse(source, filename=...)` as `_static_import_closure` does,
+under `warnings.catch_warnings(record=True)` with the filter `"always"`.
+
+- `pyast.parse(source, filename)` answers `{ok, error, warnings, walk,
+  payloads}`: `error` is `{class, str, lineno}` for every failure, a
+  `SyntaxError` or subclass (which the closure refuses with `str(exc)`) and any
+  other exception (`MemoryError` at the depth limit, `ValueError`,
+  `UnicodeDecodeError`, which pass through the closure's `except SyntaxError`;
+  `lineno` is `null` for them), else `null`; `warnings` every warning as
+  `[category, filename, lineno, message]` in emission order, the filename as
+  given to the parse; `walk` the class names `ast.walk` visits in order; and
+  `payloads` what the closure reads, in walk order: `["Import", [names]]`,
+  `["ImportFrom", module, level]`, `["Call", "Attribute" | "Name" | <class>,
+  attr | id | null]`.
+- `pyast.walk(source, filename)` answers `[[class, detail]]` for every node
+  `ast.walk` visits (a name, an attribute, an alias, a module and level, a
+  def's name, an argument name, a constant's type); the parse's exception is
+  the exception frame.
+
+`SyntaxError.text` and `.offset` are not answered: CPython reads the error line
+from the file named `filename` when that file exists on disk, the port from the
+source, and the closure uses only `str(exc)` (with the class and line, all an
+error answers). No divergence entry is needed for fields nothing observes.
+
+The closure's process prints each warning through the default `showwarning`:
+`{filename}:{lineno}: {category}: {message}` (`Warning::format`, checked
+against `warnings.formatwarning` by `tests/warning_format.rs`), then the source
+line `linecache` reads from the file on disk (relative to the working
+directory, then `sys.path`), not from the parsed text; that last part belongs
+to the caller (slice 5g).
+
+The cases are `rust/parity/cases/pyast-*`, written by
+`tools/gen_parity_cases.py` (absolute, relative and dynamic imports, the first
+hit in breadth-first order, syntax errors, warnings, NUL, a BOM, the digit
+limit, the `MAXSTACK` `MemoryError` frame, `ValueError`, `UnicodeDecodeError`,
+a real Workflow file, and seeded mutants).
+
+**Case budget.** The full set, `--mutants 40` (105 cases), is committed whole
+first (05cce86eb, after 3610cc927 in the first output format); the kept set
+trims the seeded mutants to two per base source: 77 cases, 12 of them mutants.
+Both sets pass `both` and `check`. Over both sets, a line tracer over the
+wrappers (`_pyast_tree`, `_pyast_closure_payload`, `pyast_parse`,
+`_pyast_detail`, `pyast_walk`) and `Lib/ast.py` reaches the same 73 lines and
+113 line-to-line arcs (77 of them in the wrappers). 42 hand-written mutants of
+`src/pyast_ops.rs` and `Warning::format`: the shape of the exception frame,
+`ident` and `int`, each closure payload (the Import names, the ImportFrom
+module and level, the call's function kind and name), each detail of
+`pyast.walk`, the simple nodes, the `lineno` of a `SyntaxError` and of the other
+failures, the error's class and text, a failure answered as a frame, the
+warnings' filename, order, line, category and count, the warnings of a failed
+parse, `ok`, the payloads, the walk op's failure, the filename argument, and
+the format's newline and field order.
+
+- 38 are killed by the full set, and the kept set kills the same 38.
+- 2 (`Warning::format` without its newline, or with category and message
+  swapped) are killed only by `tests/warning_format.rs`: the ops do not print
+  warnings.
+- 2 are equivalent over the ops' whole input domain:
+  - every warning answered as `SyntaxWarning`: the port's three warning sites
+    (`lexer.rs`, `strings.rs`) emit only `SyntaxWarning`, and CPython's one
+    `DeprecationWarning` (`warn_invalid_escape_sequence` in
+    `Parser/string_parser.c`) needs `feature_version` below 12, which the ops
+    never pass (`Options::default()`, the closure's default);
+  - a `Constant` without a value answered as `null` instead of `"NoneType"`:
+    the only value-less `Constant` is the debug text of a `{expr=}` field
+    (`wrap_debug`) when the token after the `=` has no metadata, and the lexer
+    sets `in_debug` at that top-level `=`, so the `!`, `:` or `}` that ends the
+    expression is read with `ftstring_expr`, which answers `Some` whenever
+    `in_debug` is set.
 
 ## Unicode data
 

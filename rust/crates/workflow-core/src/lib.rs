@@ -52,6 +52,7 @@ pub mod pure_state_ops3;
 pub mod pure_state_ops4;
 pub mod pure_state_ops5;
 pub mod pure_state_ops6;
+pub mod pyast_ops;
 pub mod pyconst;
 pub mod pyfmt;
 pub mod pyjson;

@@ -146,6 +146,22 @@ pub struct Warning {
     pub lineno: i64,
 }
 
+impl Warning {
+    /// `warnings.formatwarning(message, category, filename, lineno, line="")`:
+    /// `{filename}:{lineno}: {category}: {message}\n`, the text the default
+    /// `showwarning` writes to stderr before the source line it reads with
+    /// `linecache` (from disk, not from the parsed text), which the caller adds.
+    /// `filename` is the one given to the parse.
+    pub fn format(&self, filename: &str) -> String {
+        format!(
+            "{filename}:{}: {}: {}\n",
+            self.lineno,
+            self.category.name(),
+            self.message
+        )
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
