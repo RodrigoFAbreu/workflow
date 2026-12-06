@@ -77,7 +77,8 @@ into its `SyntaxError` as `_Pypegen_tokenizer_error` does.
 
 Warnings are data: `Lexer::warnings` holds each `SyntaxWarning` in emission
 order with its message and line. `ast.parse` prints them through the warnings
-module; printing is the caller's job (slice 5g). With
+module; printing is the caller's job (slice 5g: `workflow-core`'s
+`linecache.rs`). With
 `Lexer::warnings_as_errors` set, a warning becomes the `SyntaxError` CPython
 raises under a `-W error` filter.
 
@@ -228,7 +229,8 @@ The closure's process prints each warning through the default `showwarning`:
 against `warnings.formatwarning` by `tests/warning_format.rs`), then the source
 line `linecache` reads from the file on disk (relative to the working
 directory, then `sys.path`), not from the parsed text; that last part belongs
-to the caller (slice 5g).
+to the caller (slice 5g: `ShowWarning` and `Linecache` in `workflow-core`'s
+`linecache.rs`, whose domain is the register entry `DIV-LINECACHE-ENV`).
 
 The cases are `rust/parity/cases/pyast-*`, written by
 `tools/gen_parity_cases.py` (absolute, relative and dynamic imports, the first

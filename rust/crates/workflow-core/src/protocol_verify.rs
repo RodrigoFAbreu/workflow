@@ -727,6 +727,7 @@ mod tests {
             cmd: vec!["git".into(), "log".into()],
             stdout: Captured::Text(String::new()),
             stderr,
+            positional_output: false,
         }))
     }
 

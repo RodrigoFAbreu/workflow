@@ -211,7 +211,7 @@ pub(crate) fn git_text(cx: Gp<'_>, repo_root: &Path, args: &[&str]) -> R<String>
 
 /// `bytes.decode()` (strict UTF-8).
 fn decode(bytes: &[u8]) -> R<String> {
-    decode_utf8_strict(bytes).map_err(|e| Error::Git(GitError::Decode(e)))
+    decode_utf8_strict(bytes).map_err(|e| Error::Git(GitError::Decode(e, bytes.to_vec())))
 }
 
 /// `head_commit(repo_root, rev="HEAD")` (line 440): the commit `rev` names (`rev^{commit}`,

@@ -1,0 +1,43 @@
+{
+  "id": "git5g-closure-dynamic-after-import",
+  "kind": "function",
+  "description": "closure-dynamic-after-import",
+  "function": {
+    "python": "parity_wrappers.g5g_static_import_closure",
+    "rust_op": "git.static_import_closure",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c1}}",
+    "scripts/workflow_state.py",
+    "scripts"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "scripts/workflow_state.py": "import a\nexec('1')\n",
+          "scripts/a.py": "import b\n",
+          "scripts/b.py": ""
+        },
+        "message": "c1\n"
+      }
+    ],
+    "checkout": "main"
+  }
+}

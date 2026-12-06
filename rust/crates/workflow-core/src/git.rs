@@ -401,13 +401,18 @@ pub enum GitError {
         cmd: Vec<String>,
         stdout: Captured,
         stderr: Captured,
+        /// True when Python raised it with the output and the error output as positional
+        /// arguments (`_hardened_run*`: `CalledProcessError(rc, args, stdout, stderr)`), so they
+        /// are in `args` and in `repr(exc)`; false for `check=True`, which passes them by keyword.
+        positional_output: bool,
     },
     /// `subprocess.TimeoutExpired`.
     Timeout { cmd: Vec<String>, timeout: Timeout },
     /// `FileNotFoundError` / `NotADirectoryError` / `PermissionError` / `OSError`.
     Spawn(SpawnError),
-    /// `UnicodeDecodeError` from a `text=True` call.
-    Decode(Utf8DecodeError),
+    /// `UnicodeDecodeError` from a `text=True` call, with the undecoded bytes (the exception's
+    /// `object`, which its `repr` shows).
+    Decode(Utf8DecodeError, Vec<u8>),
     /// `RuntimeError` with the message text `_pinned_git_diff` builds.
     Runtime(String),
     /// `ValueError` that `subprocess` raises before it starts anything: `embedded null byte`
@@ -417,13 +422,33 @@ pub enum GitError {
 }
 
 impl GitError {
+    /// The error `_hardened_run*` raises: its output and error output are positional arguments.
+    pub fn raised_positionally(self) -> Self {
+        match self {
+            GitError::CalledProcess {
+                returncode,
+                cmd,
+                stdout,
+                stderr,
+                ..
+            } => GitError::CalledProcess {
+                returncode,
+                cmd,
+                stdout,
+                stderr,
+                positional_output: true,
+            },
+            other => other,
+        }
+    }
+
     /// The Python class name (`type(exc).__name__`).
     pub fn class_name(&self) -> &'static str {
         match self {
             GitError::CalledProcess { .. } => "CalledProcessError",
             GitError::Timeout { .. } => "TimeoutExpired",
             GitError::Spawn(e) => e.class_name(),
-            GitError::Decode(_) => "UnicodeDecodeError",
+            GitError::Decode(..) => "UnicodeDecodeError",
             GitError::Runtime(_) => "RuntimeError",
             GitError::Value(_) => "ValueError",
         }
@@ -460,7 +485,7 @@ impl std::fmt::Display for GitError {
                 timeout.py_str()
             ),
             GitError::Spawn(e) => e.fmt(f),
-            GitError::Decode(e) => e.fmt(f),
+            GitError::Decode(e, _) => e.fmt(f),
             GitError::Runtime(m) => f.write_str(m),
             GitError::Value(m) => f.write_str(m),
         }
@@ -539,8 +564,10 @@ fn execute(
     };
     // `communicate()` decodes stdout, then stderr, before `check_returncode`.
     let (stdout, stderr) = if text {
-        let o = decode_text_mode(&out.stdout).map_err(GitError::Decode)?;
-        let e = decode_text_mode(&out.stderr).map_err(GitError::Decode)?;
+        let o =
+            decode_text_mode(&out.stdout).map_err(|e| GitError::Decode(e, out.stdout.clone()))?;
+        let e =
+            decode_text_mode(&out.stderr).map_err(|e| GitError::Decode(e, out.stderr.clone()))?;
         (Captured::Text(o), Captured::Text(e))
     } else {
         (Captured::Bytes(out.stdout), Captured::Bytes(out.stderr))
@@ -551,6 +578,7 @@ fn execute(
             cmd: error_cmd,
             stdout,
             stderr,
+            positional_output: false,
         });
     }
     Ok(Completed {
@@ -648,7 +676,9 @@ pub fn hardened_run(git: &dyn GitRunner, args: &[&str], cwd: &Path) -> Result<St
     let mut full = vec!["--no-replace-objects".to_string()];
     full.extend(owned(args));
     let cmd = command(full, cwd, CwdRepr::Path, GitEnv::NoReplaceObjects, None);
-    execute(git, &cmd, true, true, owned(args)).map(into_text)
+    execute(git, &cmd, true, true, owned(args))
+        .map(into_text)
+        .map_err(GitError::raised_positionally)
 }
 
 /// `_hardened_run_bytes(args, cwd)` (workflow_state.py:11667): as
@@ -661,7 +691,9 @@ pub fn hardened_run_bytes(
     let mut full = vec!["--no-replace-objects".to_string()];
     full.extend(owned(args));
     let cmd = command(full, cwd, CwdRepr::Path, GitEnv::NoReplaceObjects, None);
-    execute(git, &cmd, false, true, owned(args)).map(into_bytes)
+    execute(git, &cmd, false, true, owned(args))
+        .map(into_bytes)
+        .map_err(GitError::raised_positionally)
 }
 
 /// The `_run` helpers (workflow_state.py:1702, workflow_fingerprint.py:730
@@ -694,7 +726,7 @@ pub fn run_with_input(
         Some(input),
     );
     let bytes = execute(git, &cmd, false, true, owned(argv)).map(into_bytes)?;
-    decode_utf8_strict(&bytes).map_err(GitError::Decode)
+    decode_utf8_strict(&bytes).map_err(|e| GitError::Decode(e, bytes.clone()))
 }
 
 /// `_run_bytes` / `subprocess.run(..., check=True, capture_output=True)`
@@ -844,6 +876,31 @@ mod tests {
         g.push(Ok(GitOutput::failed(128, b"fatal\n")));
         let e = hardened_run(&g, &["cat-file", "blob", "abc"], &cwd()).unwrap_err();
         assert_eq!(e.class_name(), "CalledProcessError");
+        assert!(matches!(
+            e,
+            GitError::CalledProcess {
+                positional_output: true,
+                ..
+            }
+        ));
+        g.push(Ok(GitOutput::failed(128, b"fatal\n")));
+        let b = hardened_run_bytes(&g, &["cat-file", "blob", "abc"], &cwd()).unwrap_err();
+        assert!(matches!(
+            b,
+            GitError::CalledProcess {
+                positional_output: true,
+                ..
+            }
+        ));
+        g.push(Ok(GitOutput::failed(128, b"fatal\n")));
+        let r = run_text(&g, &["git", "show", "x"], &cwd(), GitEnv::Inherit).unwrap_err();
+        assert!(matches!(
+            r,
+            GitError::CalledProcess {
+                positional_output: false,
+                ..
+            }
+        ));
         assert_eq!(
             e.to_string(),
             "Command '['cat-file', 'blob', 'abc']' returned non-zero exit status 128."
@@ -924,6 +981,7 @@ mod tests {
             cmd: vec!["x".into()],
             stdout: Captured::Bytes(vec![]),
             stderr: Captured::Bytes(vec![]),
+            positional_output: false,
         };
         assert_eq!(
             e.to_string(),
@@ -934,6 +992,7 @@ mod tests {
             cmd: vec![],
             stdout: Captured::Bytes(vec![]),
             stderr: Captured::Bytes(vec![]),
+            positional_output: false,
         };
         assert_eq!(e.to_string(), "Command '[]' died with unknown signal 60.");
         let e = GitError::CalledProcess {
@@ -941,6 +1000,7 @@ mod tests {
             cmd: vec![],
             stdout: Captured::Bytes(vec![]),
             stderr: Captured::Bytes(vec![]),
+            positional_output: false,
         };
         assert_eq!(
             e.to_string(),
