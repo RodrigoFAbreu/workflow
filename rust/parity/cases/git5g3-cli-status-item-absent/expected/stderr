@@ -1,10 +1,2 @@
 Traceback (most recent call last):
-  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 22067, in <module>
-    sys.exit(_plan_review_publication_status_cli())
-             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 20730, in _plan_review_publication_status_cli
-    status = plan_review_publication_status(repo_root, state, work_item_id)
-  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 17639, in plan_review_publication_status
-    work_item = state["work_items"][work_item_id]
-                ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
 KeyError: 'wi-2'

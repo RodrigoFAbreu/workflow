@@ -1,19 +1,2 @@
 Traceback (most recent call last):
-  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 22067, in <module>
-    sys.exit(_plan_review_publication_status_cli())
-             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 20730, in _plan_review_publication_status_cli
-    status = plan_review_publication_status(repo_root, state, work_item_id)
-  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 17715, in plan_review_publication_status
-    registry_revision = _registry_plan_revision_or_none(repo_root, work_item, work_item_id)
-  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 17617, in _registry_plan_revision_or_none
-    registry = _load_json(full_path)
-  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 1718, in _load_json
-    text = path.read_text()
-  File "/usr/lib/python3.14/pathlib/__init__.py", line 787, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
-         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/pathlib/__init__.py", line 771, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-IsADirectoryError: [Errno 21] Is a directory: '/tmp/parity-iw0h__m1/side-l73afclr/cwd'
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/parity-fnx79ugv/side-ots5uwnd/cwd'

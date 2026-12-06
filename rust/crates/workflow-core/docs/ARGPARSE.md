@@ -129,7 +129,7 @@ arguments added after `add_subparsers` (they panic), `exit_on_error=False`, `par
   uses the identity otherwise). The message line of an error stays plain. `decolor` removes the
   codes in `ANSIColors`' class order, where CPython iterates a `set` in string-hash order; the
   order matters only for a text in which removing one code joins another
-  (`\x1b[\x1b[0m1m`), and the Workflow parsers' texts hold no escape character. 1,326
+  (`\x1b[\x1b[0m1m`), and the Workflow parsers' texts hold no escape character. 1,360
   colour probes (recorded with `PYTHON_COLORS=1`, cross-checked against real runs of the script
   under `PYTHON_COLORS=1` and `FORCE_COLOR=1`) pin it, with progs that hold escape codes
   coloured and plain.

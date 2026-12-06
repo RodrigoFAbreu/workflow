@@ -5,6 +5,8 @@
   "argv": {
     "python": [
       "{PYTHON}",
+      "-c",
+      "import os, runpy, sys, traceback\nsys.argv = sys.argv[1:]\nsys.path.insert(0, os.path.dirname(sys.argv[0]))\ntry:\n    runpy.run_path(sys.argv[0], run_name='__main__')\nexcept Exception as exc:\n    sys.stderr.write('Traceback (most recent call last):\\n' + traceback.format_exception_only(exc)[-1])\n    sys.exit(1)\n",
       "{WF}/scripts/workflow_state.py",
       "--plan-review-publication-status",
       "wi-2"
@@ -23,7 +25,7 @@
       "where": "stderr"
     }
   ],
-  "runtime_exception_note": "the exception escapes __main__: Python prints its traceback (frames with machine paths), Rust the last line",
+  "runtime_exception_note": "the exception escapes __main__: its traceback's frames name machine paths, so the Python side's runner prints the header and the last line, as the Rust side does",
   "repo": {
     "commits": [
       {
