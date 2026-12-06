@@ -3544,6 +3544,8 @@ def pyast_walk(source, filename):
 # An exception argument is a JSON spec: null, {"class", "message"} (a Workflow or builtin
 # class), {"called_process": {"returncode", "cmd"}}, {"protocol_error": {"code", "message",
 # "native"}} or {"attach": <spec>, "attrs": {name: value}} (attributes set on it).
+# Slice P3: a called_process spec may carry "stdout"/"stderr": a str (text mode) or
+# {"bytes": <Latin-1 string>} (bytes mode); absent is None.
 
 import builtins as _builtins  # noqa: E402
 import datetime as _datetime  # noqa: E402
@@ -3566,6 +3568,14 @@ def _protocol_call(func, *args):
         return _protocol_error_view(exc)
 
 
+def _captured_of(spec):
+    """A `CalledProcessError`'s `stdout`/`stderr` (slice P3): `None`, a `str` (text mode) or
+    `{"bytes": <Latin-1 string>}` (bytes mode)."""
+    if isinstance(spec, dict):
+        return spec["bytes"].encode("latin-1")
+    return spec
+
+
 def _exception_of(spec):
     if spec is None:
         return None
@@ -3574,7 +3584,8 @@ def _exception_of(spec):
         return protocol.ProtocolError(p["code"], p["message"], _exception_of(p.get("native")))
     if "called_process" in spec:
         cp = spec["called_process"]
-        return _subprocess.CalledProcessError(cp["returncode"], cp["cmd"])
+        return _subprocess.CalledProcessError(cp["returncode"], cp["cmd"], _captured_of(cp.get("stdout")),
+                                              _captured_of(cp.get("stderr")))
     if "attach" in spec:
         exc = _exception_of(spec["attach"])
         for name, value in spec["attrs"].items():
@@ -3642,3 +3653,42 @@ def protocol_utc_now(epoch_seconds):
         return protocol._utc_now()
     finally:
         protocol.datetime = saved
+
+
+# --- workflow_protocol (port step 6, slice P3) -------------------------------
+# The state read and `verify`. Every `repo_root` is `Path(repo_root)`; a raised ProtocolError is
+# its JSON view, as in slice P2.
+
+import argparse as _argparse  # noqa: E402
+
+
+def protocol_read_state_and_config(repo_root):
+    return _protocol_call(lambda root: list(protocol.read_state_and_config(root)), Path(repo_root))
+
+
+def protocol_load_valid_state(repo_root):
+    return _protocol_call(protocol.load_valid_state, Path(repo_root))
+
+
+def protocol_default_version_check(repo_root, config, checks):
+    return protocol._default_version_check(Path(repo_root), config, checks)
+
+
+def protocol_refusal_detail(exc):
+    return protocol._refusal_detail(_exception_of(exc))
+
+
+def protocol_is_check_refusal(exc):
+    return protocol._is_check_refusal(_exception_of(exc))
+
+
+def protocol_checkpoint_start_descendant(repo_root, commit, checkpoint_id, starts):
+    return protocol._checkpoint_start_descendant(Path(repo_root), commit, checkpoint_id, starts)
+
+
+def protocol_prove_checkpoint_completions(work_item, repo_root, base_commit, only=None):
+    return protocol.prove_checkpoint_completions(work_item, Path(repo_root), base_commit, only)
+
+
+def protocol_op_verify(repo_root):
+    return protocol.op_verify(Path(repo_root), _argparse.Namespace())

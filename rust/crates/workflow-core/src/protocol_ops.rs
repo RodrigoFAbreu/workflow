@@ -12,6 +12,8 @@
 //! `ProtocolError`'s `native`) is a JSON spec: `null`, `{"class", "message"}` (a Workflow or
 //! builtin class), `{"called_process": {"returncode", "cmd"}}`, `{"protocol_error": {"code",
 //! "message", "native"}}` or `{"attach": <spec>, "attrs": {name: value}}` (attributes set on it).
+//! Slice P3 adds the optional `stdout`/`stderr` of a `called_process` spec: a string (text mode)
+//! or `{"bytes": <Latin-1 string>}` (bytes mode); absent is `None`.
 
 use std::path::Path;
 
@@ -24,6 +26,8 @@ use crate::fingerprint_ops::Frame;
 use crate::git::{Captured, GitError, SystemGit};
 use crate::protocol_helpers::{self as helpers, ProtocolError, Raised};
 use crate::protocol_lookup as lookup;
+use crate::protocol_verify as verify;
+use crate::pure_state::review_counts::validate_review_round_counts;
 use crate::pure_state_ops::{json_frame, outcome, str_frame, BadArgs, Call};
 use crate::pyfmt::{py_path_str, py_str_value};
 use crate::wferr::{attach, Error};
@@ -130,6 +134,26 @@ fn spec_str<'a>(spec: &'a Value, key: &str) -> Result<&'a str, BadArgs> {
         .ok_or_else(|| format!("exception spec needs a string {key}"))
 }
 
+/// A `CalledProcessError`'s `stdout`/`stderr` in a spec: absent or `null` (`None`, which the
+/// readers treat as `""`), a string (text mode) or `{"bytes": <Latin-1 string>}` (bytes mode).
+fn captured_of(spec: Option<&Value>) -> Result<Captured, BadArgs> {
+    match spec {
+        None | Some(Value::Null) => Ok(Captured::Text(String::new())),
+        Some(Value::String(text)) => Ok(Captured::Text(text.clone())),
+        Some(Value::Object(o)) => {
+            let text = o
+                .get("bytes")
+                .and_then(Value::as_str)
+                .ok_or("a bytes capture needs a bytes string")?;
+            text.chars()
+                .map(|c| u8::try_from(c as u32).map_err(|_| "a bytes capture is Latin-1".into()))
+                .collect::<Result<Vec<u8>, BadArgs>>()
+                .map(Captured::Bytes)
+        }
+        Some(_) => Err("a capture is null, a string or {\"bytes\": ...}".into()),
+    }
+}
+
 /// The exception a spec names (see the module doc); `None` for `null`.
 fn exception_of(spec: &Value) -> Result<Option<Raised>, BadArgs> {
     if spec.is_null() {
@@ -164,8 +188,8 @@ fn exception_of(spec: &Value) -> Result<Option<Raised>, BadArgs> {
         return Ok(Some(Raised::Native(Error::Git(GitError::CalledProcess {
             returncode,
             cmd,
-            stdout: Captured::Text(String::new()),
-            stderr: Captured::Text(String::new()),
+            stdout: captured_of(cp.get("stdout"))?,
+            stderr: captured_of(cp.get("stderr"))?,
         }))));
     }
     if let Some(inner) = spec.get("attach") {
@@ -297,6 +321,98 @@ fn call_p2(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
                 .as_i64()
                 .ok_or("epoch_seconds must be an integer")?;
             str_frame(helpers::utc_now(&FixedClock(secs)))
+        }
+        _ => return call_p3(name, c),
+    };
+    Ok(Some(frame))
+}
+
+/// Slice P3's ops (`protocol_verify`, and `validate_review_round_counts` of `workflow_state`).
+/// The wrappers pass `Path(repo_root)` for every `repo_root`; `op_verify`'s `args` is unused.
+fn call_p3(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
+    let (a0, a1, a2, a3) = (Some(0), Some(1), Some(2), Some(3));
+    let git = SystemGit::default();
+    let root_at = |i, key| c.string(i, key).map(py_path_str);
+    let native = |r: Result<Value, Error>| raised_outcome(r.map_err(Raised::from), value_frame);
+    let frame = match name {
+        "read_state_and_config" => {
+            let root = root_at(a0, "repo_root")?;
+            raised_outcome(
+                verify::read_state_and_config(Path::new(&root)),
+                |(s, cfg)| json_frame(&Value::Array(vec![s, cfg.unwrap_or(Value::Null)])),
+            )
+        }
+        "load_valid_state" => {
+            let root = root_at(a0, "repo_root")?;
+            raised_outcome(
+                verify::load_valid_state(&git, Path::new(&root)),
+                value_frame,
+            )
+        }
+        "_check" => json_frame(&verify::check_value(
+            c.value(a0, "check_id")?.clone(),
+            c.value(a1, "status")?.clone(),
+            c.value(a2, "detail")?.clone(),
+        )),
+        "_default_version_check" => {
+            let root = root_at(a0, "repo_root")?;
+            let config = c.value(a1, "config")?;
+            let config = (!config.is_null()).then_some(config);
+            native(verify::default_version_check(
+                &git,
+                Path::new(&root),
+                config,
+                c.value(a2, "checks")?,
+            ))
+        }
+        "_refusal_detail" => match exception_of(c.value(a0, "exc")?)? {
+            None => str_frame("NoneType: None"),
+            Some(exc) => str_frame(verify::refusal_detail(&exc)),
+        },
+        "_is_check_refusal" => {
+            let exc = exception_of(c.value(a0, "exc")?)?;
+            json_frame(&json!(exc.as_ref().is_some_and(verify::is_check_refusal)))
+        }
+        "_checkpoint_start_descendant" => {
+            let root = root_at(a0, "repo_root")?;
+            let starts = c.value(a3, "starts")?;
+            if let Some(o) = starts.as_object() {
+                if o.values().any(|v| !v.is_string() && !v.is_null()) {
+                    return Err("starts maps checkpoint ids to str start commits".into());
+                }
+            }
+            native(
+                verify::checkpoint_start_descendant(
+                    &git,
+                    Path::new(&root),
+                    c.string(a1, "commit")?,
+                    c.value(a2, "checkpoint_id")?,
+                    starts,
+                )
+                .map(Value::Bool),
+            )
+        }
+        "prove_checkpoint_completions" => {
+            let root = root_at(a1, "repo_root")?;
+            native(
+                verify::prove_checkpoint_completions(
+                    &git,
+                    c.value(a0, "work_item")?,
+                    Path::new(&root),
+                    c.string(a2, "base_commit")?,
+                    c.get(a3, "only").unwrap_or(&Value::Null),
+                )
+                .map(|()| Value::Null),
+            )
+        }
+        "validate_review_round_counts" => {
+            outcome(validate_review_round_counts(c.value(a0, "state")?), |()| {
+                json_frame(&Value::Null)
+            })
+        }
+        "op_verify" => {
+            let root = root_at(a0, "repo_root")?;
+            native(verify::op_verify(&git, Path::new(&root)))
         }
         _ => return Ok(None),
     };

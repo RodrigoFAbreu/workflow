@@ -1,6 +1,7 @@
 //! The review-round counters and the ledger entry of the review-stage writers (slice 3c-3):
 //! `initial_review_round_counts`, the shape checks of a `review_round_counts` value, the in-place
-//! `_count_review_round` and `_ledger_entry`.
+//! `_count_review_round` and `_ledger_entry`; and `validate_review_round_counts`, whose only
+//! caller is the protocol's `verify` (ported with step 6, slice P3).
 //!
 //! Every function takes the decoded JSON values Python takes (a hand-edited state, D-011), so a
 //! wrong type is CPython's own exception.
@@ -11,8 +12,8 @@ use super::validate_leaf::{in_frozenset, is_plain_int, keys_are};
 use crate::constants as c;
 use crate::errors::WorkflowError;
 use crate::pyfmt::conv::PyInt;
-use crate::pyfmt::ops::{py_get, py_subscript};
-use crate::pyfmt::{py_int, py_repr_str, py_type_name};
+use crate::pyfmt::ops::{py_get, py_items, py_subscript};
+use crate::pyfmt::{py_int, py_repr_str, py_truthy, py_type_name};
 
 fn zero_pair() -> Value {
     let mut pair = Map::new();
@@ -89,6 +90,39 @@ pub fn review_round_counts_errors(value: &Value) -> Vec<String> {
         }
     }
     problems
+}
+
+/// `validate_review_round_counts(state)` (line 16583): `review_round_counts_errors` of every work
+/// item (an object) that carries the key; the first item with a problem is
+/// `InvalidReviewRoundCountsError` naming it and every problem. `state.get("work_items") or {}`:
+/// every falsy value is no work item, any other non-object the `.items()` `AttributeError`.
+/// Not part of `validate_state`: only `verify` reports a malformed counter.
+pub fn validate_review_round_counts(state: &Value) -> Result<(), WorkflowError> {
+    let empty = Value::Object(Map::new());
+    let work_items = match py_get(state, "work_items")? {
+        Some(v) if py_truthy(v) => v,
+        _ => &empty,
+    };
+    for (work_item_id, work_item) in py_items(work_items)? {
+        let Some(counts) = work_item
+            .as_object()
+            .and_then(|o| o.get(c::REVIEW_ROUND_COUNTS_KEY))
+        else {
+            continue;
+        };
+        let problems = review_round_counts_errors(counts);
+        if !problems.is_empty() {
+            return Err(WorkflowError::new(
+                "InvalidReviewRoundCountsError",
+                format!(
+                    "work_items[{}]: {}",
+                    py_repr_str(work_item_id),
+                    problems.join("; ")
+                ),
+            ));
+        }
+    }
+    Ok(())
 }
 
 /// `_count_review_round(work_item, stage, role)` (line 16595): counts one recorded verdict of
