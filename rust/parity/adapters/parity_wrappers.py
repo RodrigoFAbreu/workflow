@@ -3454,6 +3454,67 @@ def g5f_plan_approval_gate_reachable(latest_round_status, governing_workflow_ver
         plan_review_stages=plan_review_stages, current_review_content_id=current_review_content_id))
 
 
+# --- step 5g, part 1: the verifier closure and the completion obligations -------
+# The closure's parse prints its SyntaxWarnings through the default showwarning (stderr, the
+# source line read from disk by linecache); no wrapper filters warnings.
+
+
+def _g5g_verdict(verdict):
+    return {k: list(v) if isinstance(v, tuple) else v for k, v in verdict._asdict().items()}
+
+
+def _g5g_verdicts(verdicts):
+    return [[oid, _g5g_verdict(v)] for oid, v in verdicts.items()]
+
+
+def _g5g_tmp(repo_root, setup, call):
+    """`_g5c_in_fixed_tmp` after the setup steps; an exception with a `code` attribute is answered
+    as the result `{raised, code}`; with `PARITY_KEY_ORDER` the result is its
+    `json.dumps(indent=2)` text."""
+    _setup(repo_root, setup)
+
+    def ordered():
+        try:
+            out = call()
+        except Exception as exc:  # noqa: BLE001
+            code = getattr(exc, "code", None)
+            if code is None:
+                raise
+            out = {"raised": "%s: %s" % (type(exc).__name__, exc), "code": code}
+        return json.dumps(out, indent=2) if os.environ.get("PARITY_KEY_ORDER") else out
+    return _g5c_in_fixed_tmp(ordered)
+
+
+def g5g_static_import_closure(repo_root, commit, entry_path, source_root, setup=None):
+    return _g5f_frame(repo_root, lambda: ws._static_import_closure(
+        Path(repo_root), commit, entry_path, source_root), setup)
+
+
+def g5g_resolve_one_obligation(repo_root, work_item, obligation_id, commit, setup=None):
+    return _g5g_tmp(repo_root, setup, lambda: _g5g_verdict(ws._resolve_one_obligation(
+        Path(repo_root), work_item, obligation_id, commit)))
+
+
+def g5g_resolve_completion_obligations(repo_root, work_item, expected_commit=None, setup=None):
+    return _g5g_tmp(repo_root, setup, lambda: _g5g_verdicts(ws.resolve_completion_obligations(
+        Path(repo_root), work_item, expected_commit=expected_commit)))
+
+
+def g5g_completion_obligations_satisfied(repo_root, work_item, setup=None):
+    return _g5g_tmp(repo_root, setup, lambda: list(ws.completion_obligations_satisfied(
+        Path(repo_root), work_item)))
+
+
+def g5g_work_item_completion_status(repo_root, work_item, setup=None):
+    return _g5g_tmp(repo_root, setup, lambda: list(ws.work_item_completion_status(
+        Path(repo_root), work_item)))
+
+
+def g5g_complete_work_item(state, work_item_id, now, repo_root=".", setup=None):
+    return _g5g_tmp(repo_root, setup, lambda: ws.complete_work_item(
+        state, work_item_id, now, repo_root=Path(repo_root)))
+
+
 # --- workflow-pyast (D-017): ast.parse as _static_import_closure calls it ------
 # `ast.parse(text, filename=path)` under the warnings filter "always" with the
 # warnings recorded (the closure's process prints every SyntaxWarning: the

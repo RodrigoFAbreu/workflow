@@ -1,0 +1,47 @@
+{
+  "id": "git5g-closure-warn-disk-iso-8859-15-cookie-divergence",
+  "kind": "function",
+  "description": "closure-warn-disk-iso-8859-15-cookie-divergence",
+  "function": {
+    "python": "parity_wrappers.g5g_static_import_closure",
+    "rust_op": "git.static_import_closure",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c1}}",
+    "scripts/workflow_state.py",
+    "scripts"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "scripts/workflow_state.py": "a = 1\nb = \"\\d\"\n"
+        },
+        "message": "c1\n"
+      }
+    ],
+    "checkout": "main",
+    "unstaged": {
+      "scripts/workflow_state.py": {
+        "base64": "IyBjb2Rpbmc6IGlzby04ODU5LTE1CnNlYyCkCg=="
+      }
+    }
+  },
+  "defect": "DIV-LINECACHE-ENV"
+}

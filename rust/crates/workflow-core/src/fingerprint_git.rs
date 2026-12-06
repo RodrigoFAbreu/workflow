@@ -74,9 +74,28 @@ fn posix(text: &str) -> String {
 
 /// `json.loads(bytes)`.
 fn loads_value(bytes: &[u8]) -> R<Value> {
+    // the exception's `object` is what `bytes.decode` got: the text after a UTF-8 BOM, the
+    // whole input for the UTF-16/32 codecs
+    let args = |codec: &str, object: &[u8], start: usize, end: usize, reason: &str| {
+        format!(
+            "{}, {}, {start}, {end}, {}",
+            crate::pyfmt::py_repr_str(codec),
+            crate::pyfmt::py_repr_bytes(object),
+            crate::pyfmt::py_repr_str(reason)
+        )
+    };
     loads_bytes(bytes).map_err(|e| match e {
-        LoadsBytesError::Unicode(e) => builtin("UnicodeDecodeError", e.to_string()),
-        LoadsBytesError::Codec(e) => builtin("UnicodeDecodeError", e.to_string()),
+        LoadsBytesError::Unicode(e) => {
+            let object = bytes.strip_prefix(b"\xef\xbb\xbf").unwrap_or(bytes);
+            Error::Workflow(
+                crate::errors::WorkflowError::builtin("UnicodeDecodeError", e.to_string())
+                    .with_args_repr(args("utf-8", object, e.start, e.end, e.reason)),
+            )
+        }
+        LoadsBytesError::Codec(e) => Error::Workflow(
+            crate::errors::WorkflowError::builtin("UnicodeDecodeError", e.to_string())
+                .with_args_repr(args(e.codec, bytes, e.start, e.end, e.reason)),
+        ),
         LoadsBytesError::Loads(e) => e.into(),
     })
 }
