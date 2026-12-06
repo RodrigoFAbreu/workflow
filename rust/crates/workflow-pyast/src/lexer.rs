@@ -286,7 +286,16 @@ pub struct Lexer {
 impl Lexer {
     /// `_PyTokenizer_FromUTF8(str, exec_input=1, preserve_crlf=0)` with
     /// `tok->filename` set.
+    ///
+    /// The caller must refuse a source holding a NUL byte first: `compile()` (and
+    /// so `ast.parse`) raises `SyntaxError: source code string cannot contain null
+    /// bytes` before it creates the tokenizer. Given one anyway, the text ends at
+    /// the NUL, as the C string would.
     pub fn new(source: &str, filename: &str) -> Lexer {
+        debug_assert!(
+            !source.as_bytes().contains(&0),
+            "refuse NUL before tokenizing"
+        );
         let src = translate_newlines(source.as_bytes());
         Lexer {
             src,
@@ -1770,7 +1779,7 @@ mod tests {
         assert_eq!(translate_newlines(b"a\r\nb\rc"), b"a\nb\nc\n");
         assert_eq!(translate_newlines(b""), b"");
         assert_eq!(translate_newlines(b"a\r"), b"a\n");
-        assert_eq!(translate_newlines(b"a\0b"), b"a\n");
+        assert_eq!(translate_newlines(b"a\0b"), b"a\n"); // a C string ends at NUL
     }
 
     #[test]

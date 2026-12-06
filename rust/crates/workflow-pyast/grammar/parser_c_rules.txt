@@ -1,3 +1,38 @@
+K 2 if 682
+K 2 as 680
+K 2 in 695
+K 2 or 588
+K 2 is 596
+K 3 del 625
+K 3 def 699
+K 3 for 694
+K 3 try 656
+K 3 and 589
+K 3 not 703
+K 4 from 633
+K 4 pass 526
+K 4 with 647
+K 4 elif 687
+K 4 else 686
+K 4 None 623
+K 4 True 622
+K 5 raise 525
+K 5 yield 587
+K 5 break 527
+K 5 async 698
+K 5 class 701
+K 5 while 689
+K 5 False 624
+K 5 await 597
+K 6 return 522
+K 6 import 634
+K 6 assert 532
+K 6 global 529
+K 6 except 677
+K 6 lambda 621
+K 7 finally 673
+K 8 continue 528
+K 8 nonlocal 530
 S _
 S case
 S match
@@ -34,6 +69,7 @@ T import_from_as_names 1028
 T import_from_as_name 1029
 T dotted_as_names 1030
 T dotted_as_name 1031
+T dotted_name 1032
 T block 1033
 T decorators 1034
 T class_def 1035
@@ -86,6 +122,8 @@ T capture_pattern 1081
 T pattern_capture_target 1082
 T wildcard_pattern 1083
 T value_pattern 1084
+T attr 1085
+T name_or_attr 1086
 T group_pattern 1087
 T sequence_pattern 1088
 T open_sequence_pattern 1089
@@ -131,9 +169,16 @@ T notin_bitwise_or 1128
 T in_bitwise_or 1129
 T isnot_bitwise_or 1130
 T is_bitwise_or 1131
+T bitwise_or 1132
+T bitwise_xor 1133
+T bitwise_and 1134
+T shift_expr 1135
+T sum 1136
+T term 1137
 T factor 1138
 T power 1139
 T await_primary 1140
+T primary 1141
 T slices 1142
 T slice 1143
 T atom 1144
@@ -190,6 +235,7 @@ T target_with_star_atom 1194
 T star_atom 1195
 T single_target 1196
 T single_subscript_attribute_target 1197
+T t_primary 1198
 T t_lookahead 1199
 T del_targets 1200
 T del_target 1201

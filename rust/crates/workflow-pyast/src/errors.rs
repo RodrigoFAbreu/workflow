@@ -48,7 +48,8 @@ pub struct SyntaxError {
 }
 
 /// `os.path.basename`-like helper of `SyntaxError.__str__` (`my_basename`):
-/// the text after the last `/`.
+/// the text after the last `/`. CPython splits at `SEP`, which is `/` on the
+/// POSIX systems the port targets.
 fn my_basename(name: &str) -> &str {
     match name.rfind('/') {
         Some(i) => &name[i + 1..],

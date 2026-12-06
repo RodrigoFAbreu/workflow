@@ -39,5 +39,10 @@ Derived files:
   grammar/name_aliases.txt
       the Unicode name aliases CPython 3.14's unicodedata.lookup accepts
 
-The Unicode character data itself is Copyright (c) Unicode, Inc., under the
-Unicode License v3 (https://www.unicode.org/license.txt).
+Unicode data: src/generated/unicode_tables.rs, src/generated/unicode_norm.bin,
+src/generated/unicode_names.bin and grammar/name_aliases.txt are derived from
+the Unicode Character Database (Unicode 16.0.0, as CPython 3.14's unicodedata
+module carries it), Copyright (c) Unicode, Inc. They are distributed under the
+Unicode License v3, whose copyright and permission notice is in
+LICENSE-UNICODE (a copy of the text shipped as LICENSE-UNICODE by the
+unicode-ident crate).

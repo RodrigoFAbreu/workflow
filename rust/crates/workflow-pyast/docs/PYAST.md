@@ -5,7 +5,8 @@ A port of CPython 3.14.10's parser front end: `ast.parse(source, filename)` for 
 `workflow_state.py`'s `_static_import_closure` needs it, and decision D-017 makes
 it a port, not a call to `python3`. The crate is standard library only, has no
 dependencies and contains no `unsafe` code. Its code and data are derived from
-CPython under the PSF license (`LICENSE-PSF`, `NOTICE`).
+CPython under the PSF license (`LICENSE-PSF`, `NOTICE`); the Unicode tables are
+under the Unicode License v3 (`LICENSE-UNICODE`).
 
 The reference is CPython tag v3.14.10 (b703b2c). The local `python3` must be
 that interpreter: it is the differential oracle of every test below.
@@ -36,8 +37,10 @@ that interpreter: it is the differential oracle of every test below.
 `Lexer::new(source, filename)` is `_PyTokenizer_FromUTF8(str, exec_input=1,
 preserve_crlf=0)`, which is what `compile()` uses for a `str` (the
 `PyCF_IGNORE_COOKIE` path: no coding-cookie or BOM handling, the text is
-already Unicode). `next_token()` is `_PyTokenizer_Get`. The input is newline
-translated first (`\r\n` and `\r` become `\n`, a final newline is added), and
+already Unicode). The caller refuses a source holding a NUL byte first, as
+`compile()` does (`source code string cannot contain null bytes`).
+`next_token()` is `_PyTokenizer_Get`. The input is newline translated first
+(`\r\n` and `\r` become `\n`, a final newline is added), and
 token offsets index that translated text (`Lexer::source`).
 
 The state machine is a line-by-line transcription of `lexer.c`, with byte

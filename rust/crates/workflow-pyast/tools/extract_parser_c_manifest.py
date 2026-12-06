@@ -29,17 +29,15 @@ def main(path: str) -> int:
     kw = re.search(r"static KeywordToken \*reserved_keywords\[\] = \{(.*?)\n\};", text, re.S)
     if not kw:
         raise SystemExit("reserved_keywords not found")
-    length = 0
-    for block in re.findall(r"\(KeywordToken\[\]\) \{(.*?)\}\s*,?\n", kw.group(1) + "\n", re.S):
+    for length, block in enumerate(kw.group(1).split("(KeywordToken[])")[1:]):
         for word, number in re.findall(r'\{"([^"]+)", (\d+)\}', block):
             out.append(f"K {length} {word} {number}")
-        length += 1
     soft = re.search(r"static char \*soft_keywords\[\] = \{(.*?)\};", text, re.S)
     if not soft:
         raise SystemExit("soft_keywords not found")
     for word in re.findall(r'"([^"]+)"', soft.group(1)):
         out.append(f"S {word}")
-    for rule, number in re.findall(r"^#define (\w+)_type (\d+)$", text, re.M):
+    for rule, number in re.findall(r"^#define (\w+)_type (\d+)(?:  // Left-recursive)?$", text, re.M):
         out.append(f"T {rule} {number}")
     lines = text.split("\n")
     for i, line in enumerate(lines):
