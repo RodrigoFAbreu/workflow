@@ -53,7 +53,10 @@ impl Error {
 
     /// `getattr(exc, name, None)` for an attribute the port sets or a class defines: a
     /// [`WorkflowError`]'s own, or for a carried error the scratch's first and then the inner
-    /// error's. A git-seam error has none.
+    /// error's. A bare git-seam error ([`Error::Git`]) answers `None` for every name: the
+    /// attributes Python's `CalledProcessError` and `OSError` carry (`returncode`, `cmd`,
+    /// `stdout`, `stderr`, `errno`, `filename`, ...) are the [`GitError`] value's own fields,
+    /// read from it directly, not through this lookup.
     pub fn attr(&self, name: &str) -> Option<&Attr> {
         match self {
             Error::Workflow(e) => e.attr(name),
@@ -76,6 +79,12 @@ impl Error {
 /// [`WorkflowError`] takes the attribute itself; a carried error takes it on its scratch; any other
 /// error (the git seam's) is wrapped as [`Error::Carried`] with a new scratch, so its class, text
 /// and `Display` stay the inner error's and [`Error::attr`] reads the attribute.
+///
+/// Outside the contract: an attribute that feeds the exception's own `str()` in Python
+/// (`returncode` or `cmd` of a `CalledProcessError`, `args`, `errno`, `strerror` or `filename` of
+/// an `OSError`). Python's text changes with it; here the attribute lands on the scratch and the
+/// text stays the inner error's. The port attaches only attributes no `str()` reads (`binding`,
+/// `bundle_id`, the ownership evidence).
 pub fn attach(err: Error, name: &'static str, value: Attr) -> Error {
     match err {
         Error::Workflow(mut e) => {
