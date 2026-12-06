@@ -11,7 +11,7 @@ use serde_json::{json, Map, Value};
 use crate::errors::WorkflowError;
 use crate::feedback::{self, OptionalFinding};
 use crate::fingerprint::{self as fp, BundleFile, ChangesSection, ManifestFields};
-use crate::json::compact_sorted_bytes;
+use crate::json::{compact_sorted_bytes, JsonError};
 
 /// One harness frame: `#<tag>\n<payload>`.
 pub struct Frame {
@@ -19,11 +19,35 @@ pub struct Frame {
     pub payload: Vec<u8>,
 }
 
-fn json_frame(v: &Value) -> Frame {
-    Frame {
-        tag: "json",
-        payload: compact_sorted_bytes(v).expect("a frame value holds no float"),
+/// The exception frame text of a refusal of the harness's JSON reader or writer: Python's class
+/// name where one exists (`ValueError` for an integer past CPython's digit limit), else
+/// `JsonError`.
+pub fn json_error_frame_text(err: &JsonError) -> String {
+    let class = match err {
+        JsonError::IntegerTooLarge(_) | JsonError::IntegerTooLargeToWrite => "ValueError",
+        _ => "JsonError",
+    };
+    format!("{class}: {err}")
+}
+
+/// The `#json` frame of `v`. A value the compact writer refuses (nested deeper than 127 levels,
+/// `NestingTooDeep`, D-008; an integer past the digit limit) is answered as the writer's
+/// exception frame (`JsonError: the state nests deeper than 127 levels, refused`), never a panic.
+pub fn json_frame_or_refusal(v: &Value) -> Frame {
+    match compact_sorted_bytes(v) {
+        Ok(payload) => Frame {
+            tag: "json",
+            payload,
+        },
+        Err(e) => Frame {
+            tag: "exception",
+            payload: json_error_frame_text(&e).into_bytes(),
+        },
     }
+}
+
+fn json_frame(v: &Value) -> Frame {
+    json_frame_or_refusal(v)
 }
 
 fn str_frame(s: impl Into<String>) -> Frame {
@@ -1157,4 +1181,27 @@ fn staging_call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
         _ => return Ok(None),
     };
     Ok(Some(frame))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::json_frame_or_refusal;
+    use serde_json::{json, Value};
+
+    fn nested(levels: usize) -> Value {
+        (1..levels).fold(json!([]), |v, _| Value::Array(vec![v]))
+    }
+
+    #[test]
+    fn a_frame_value_past_the_nesting_limit_is_the_writers_refusal() {
+        let ok = json_frame_or_refusal(&nested(127));
+        assert_eq!(ok.tag, "json");
+        assert_eq!(ok.payload.len(), 2 * 127);
+        let refused = json_frame_or_refusal(&nested(128));
+        assert_eq!(refused.tag, "exception");
+        assert_eq!(
+            refused.payload,
+            b"JsonError: the state nests deeper than 127 levels, refused"
+        );
+    }
 }

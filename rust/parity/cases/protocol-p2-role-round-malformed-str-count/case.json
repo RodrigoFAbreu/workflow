@@ -1,0 +1,29 @@
+{
+  "id": "protocol-p2-role-round-malformed-str-count",
+  "kind": "function",
+  "description": "malformed-str-count",
+  "function": {
+    "python": "workflow_protocol._role_round",
+    "rust_op": "protocol._role_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "review_round_counts": {
+        "plan": {
+          "local": "1",
+          "external": 0
+        },
+        "implementation": null
+      }
+    },
+    "plan",
+    "local"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

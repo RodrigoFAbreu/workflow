@@ -1,0 +1,21 @@
+{
+  "id": "protocol-p2-role-round-work-item-str",
+  "kind": "function",
+  "description": "work-item-str",
+  "function": {
+    "python": "workflow_protocol._role_round",
+    "rust_op": "protocol._role_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "s",
+    "plan",
+    "local"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

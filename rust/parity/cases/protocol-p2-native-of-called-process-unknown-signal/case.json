@@ -1,0 +1,24 @@
+{
+  "id": "protocol-p2-native-of-called-process-unknown-signal",
+  "kind": "function",
+  "description": "called-process-unknown-signal",
+  "function": {
+    "python": "parity_wrappers.protocol_native_of",
+    "rust_op": "protocol.native_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "called_process": {
+        "returncode": -99,
+        "cmd": []
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

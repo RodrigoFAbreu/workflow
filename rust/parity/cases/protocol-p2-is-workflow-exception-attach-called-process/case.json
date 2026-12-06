@@ -1,0 +1,36 @@
+{
+  "id": "protocol-p2-is-workflow-exception-attach-called-process",
+  "kind": "function",
+  "description": "attach-called-process",
+  "function": {
+    "python": "parity_wrappers.protocol_is_workflow_exception",
+    "rust_op": "protocol.is_workflow_exception",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "attach": {
+        "called_process": {
+          "returncode": 1,
+          "cmd": [
+            "git",
+            "rev-parse",
+            "HEAD"
+          ]
+        }
+      },
+      "attrs": {
+        "binding": {
+          "status": "BOUND"
+        },
+        "bundle_id": null
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

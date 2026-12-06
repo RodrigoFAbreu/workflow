@@ -1,0 +1,44 @@
+{
+  "id": "protocol-p2-review-round-full",
+  "kind": "function",
+  "description": "full",
+  "function": {
+    "python": "workflow_protocol._review_round",
+    "rust_op": "protocol._review_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "plan_review_binding": {
+        "status": "BOUND",
+        "consumed": {
+          "review_content_id": "b",
+          "plan_revision": 2
+        }
+      },
+      "consumed_plan_review_content_ids": [
+        "a",
+        "b"
+      ],
+      "implementation_revision": 3,
+      "review_round_counts": {
+        "plan": {
+          "local": 2,
+          "external": 1
+        },
+        "implementation": {
+          "local": 0,
+          "external": 0
+        }
+      }
+    },
+    "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+    "2.2"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,20 @@
+{
+  "id": "protocol-p2-current-review-stage-awaiting-manual-external-implementation-review",
+  "kind": "function",
+  "description": "awaiting-manual-external-implementation-review",
+  "function": {
+    "python": "workflow_protocol._current_review_stage",
+    "rust_op": "protocol._current_review_stage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW",
+    "2.2"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

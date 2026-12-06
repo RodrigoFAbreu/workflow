@@ -1,0 +1,21 @@
+{
+  "id": "protocol-p2-invalid-request-message-dict",
+  "kind": "function",
+  "description": "message-dict",
+  "function": {
+    "python": "parity_wrappers.protocol_invalid_request",
+    "rust_op": "protocol._invalid_request",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "a": null
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

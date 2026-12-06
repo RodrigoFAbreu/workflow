@@ -1,0 +1,20 @@
+{
+  "id": "protocol-p2-evidence-input-object-neg-zero",
+  "kind": "function",
+  "description": "object-neg-zero",
+  "function": {
+    "python": "parity_wrappers.protocol_evidence_input",
+    "rust_op": "protocol._evidence_input",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "functional_evidence",
+    "{\"z\": -0}"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

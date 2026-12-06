@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p2-work-item-of-int-work-items",
+  "kind": "function",
+  "description": "int-work-items",
+  "function": {
+    "python": "parity_wrappers.protocol_work_item_of",
+    "rust_op": "protocol.work_item_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": 1
+    },
+    "a"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

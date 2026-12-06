@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p2-native-of-builtin-value",
+  "kind": "function",
+  "description": "builtin-value",
+  "function": {
+    "python": "parity_wrappers.protocol_native_of",
+    "rust_op": "protocol.native_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "class": "ValueError",
+      "message": "v"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

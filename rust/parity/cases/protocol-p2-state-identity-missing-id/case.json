@@ -1,0 +1,24 @@
+{
+  "id": "protocol-p2-state-identity-missing-id",
+  "kind": "function",
+  "description": "missing-id",
+  "function": {
+    "python": "workflow_protocol.state_identity",
+    "rust_op": "protocol.state_identity",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "b",
+    {
+      "work_items": {
+        "a": {}
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,28 @@
+{
+  "id": "protocol-p2-native-of-protocol-error-native",
+  "kind": "function",
+  "description": "protocol-error-native",
+  "function": {
+    "python": "parity_wrappers.protocol_native_of",
+    "rust_op": "protocol.native_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "protocol_error": {
+        "code": "state_invalid",
+        "message": "bad",
+        "native": {
+          "class": "CorruptJsonError",
+          "message": "bad"
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
