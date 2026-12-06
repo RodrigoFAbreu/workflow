@@ -1,0 +1,22 @@
+{
+  "id": "git5g3-cli-nonutf8-argv-divergence",
+  "kind": "cli",
+  "description": "an argument that is not UTF-8 (byte 0xff): Python holds it surrogate-escaped, Rust refuses it (DIV-NONUTF8-ARGV)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_state.py",
+      "--acceptance-gate",
+      "w\udcff"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-state-cli",
+      "--acceptance-gate",
+      "w\udcff"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "defect": "DIV-NONUTF8-ARGV"
+}

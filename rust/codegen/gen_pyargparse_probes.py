@@ -19,8 +19,10 @@ The Rust test (`tests/pyargparse_probes.rs`) builds each parser from its spec wi
 Domain (rust/crates/workflow-core/docs/ARGPARSE.md): stdout is not a terminal (the in-process
 probes run with `os.get_terminal_size` failing, as it does on a pipe; `--verify` and the
 generation itself cross-check a set of real `python3 scripts/workflow_state.py` runs with stdout
-on a pipe), no colour (`FORCE_COLOR` and `PYTHON_COLORS` are removed from the environment), no
-gettext catalogue.
+on a pipe), no gettext catalogue. The colour variables are removed from the environment, so a
+probe is plain unless it is a colour probe (`"colour": true`): those run with `PYTHON_COLORS=1`,
+which `_colorize.can_colorize()` answers before it looks at stdout, and the cross-check runs the
+real script with `PYTHON_COLORS=1` and with `FORCE_COLOR=1` as well.
 
   gen_pyargparse_probes.py --write    rewrite tests/data/pyargparse_probes.json
   gen_pyargparse_probes.py --print    print it
@@ -244,11 +246,13 @@ def enc(v):
     raise AssertionError(f"unexpected value {v!r}")
 
 
-def run(parser, call, argv, columns, prog=None):
+def run(parser, call, argv, columns, prog=None, colour=False):
     if columns is None:
         os.environ.pop("COLUMNS", None)
     else:
         os.environ["COLUMNS"] = columns
+    if colour:
+        os.environ["PYTHON_COLORS"] = "1"
     if prog is not None:
         parser.prog = prog
     out, err = io.StringIO(), io.StringIO()
@@ -265,6 +269,7 @@ def run(parser, call, argv, columns, prog=None):
         return {"raised": str(exc)}
     finally:
         os.environ.pop("COLUMNS", None)
+        os.environ.pop("PYTHON_COLORS", None)
     assert out.getvalue() == "" and err.getvalue() == ""
     result = {"namespace": [[k, enc(v)] for k, v in vars(ns).items()]}
     if extras is not None:
@@ -402,13 +407,15 @@ PROGS = [STATE_PROG, "x", "", "a-very-long-program-name-that-goes-on-and-on-fore
 def probes(parsers):
     out = []
 
-    def add(name, call, argv, columns=None, prog=None):
-        outcome = run(parsers[name], call, argv, columns, prog)
+    def add(name, call, argv, columns=None, prog=None, colour=False):
+        outcome = run(parsers[name], call, argv, columns, prog, colour)
         probe = {"parser": name, "call": call, "argv": argv, "outcome": outcome}
         if columns is not None:
             probe["columns"] = columns
         if prog is not None:
             probe["prog"] = prog
+        if colour:
+            probe["colour"] = True
         if name == "protocol":  # Python's own `_operation_hint(argv)` over the same argv
             probe["hint"] = wp._operation_hint(argv)
         out.append(probe)
@@ -455,6 +462,33 @@ def probes(parsers):
     for width in range(1, 121, 7):
         add("syn_noabbrev", "args", ["--bogus"], str(width))
         add("syn_exit", "args", [], str(width))
+
+    # Colour (`PYTHON_COLORS=1`): the usage and help of every parser that prints them, over the
+    # widths, the progs and the error and help paths.
+    for argv in STATE_HAND:
+        add("state", "args", argv, prog=STATE_PROG, colour=True)
+    for argv in random_argvs(STATE_POOL, 200, 6, max_len=4):
+        add("state", "args", argv, rng.choice(COLUMN_VALUES[:1] + ["80", "40", "120", "1", "60"]),
+            STATE_PROG, colour=True)
+    for prog in PROGS + ["\x1b[0m", "p\x1b[1;35mq", "p\x1b[104mq\x1b[1;33m"]:
+        for width in range(1, 201, 1 if prog == STATE_PROG else 10):
+            add("state", "args", [], str(width), prog, colour=True)
+        for width in [*range(1, 121), *range(121, 201, 4)] if prog == STATE_PROG else range(1, 201, 15):
+            add("state", "args", ["-h"], str(width), prog, colour=True)
+    for columns in COLUMN_VALUES:
+        add("state", "args", ["-h"], columns, STATE_PROG, colour=True)
+    for name in ("syn_exit", "syn_long"):
+        for width in range(1, 201, 3):
+            add(name, "args", ["-h"], str(width), colour=True)
+    for width in range(1, 121, 7):
+        add("syn_noabbrev", "args", ["--bogus"], str(width), colour=True)
+        add("syn_exit", "args", [], str(width), colour=True)
+    for name, pool in SYN_POOLS.items():
+        for argv in random_argvs(pool, 100, 20 + len(name)):
+            add(name, "args", argv, rng.choice(["80", "30", "200", "5"]), colour=True)
+    for prog in ["\x1b[0m", "p\x1b[1;35mq"]:  # an escape in prog: the plain lengths count it
+        for width in range(1, 61, 3):
+            add("state", "args", [], str(width), prog)
     return out
 
 
@@ -532,18 +566,21 @@ CROSS_ARGVS = [["-h"], [], ["--bogus"], ["--acceptance-gate"], ["--acc", "a", "-
 
 def cross_check(parsers):
     failures = []
-    for columns in COLUMN_VALUES:
-        for argv in CROSS_ARGVS:
-            env = {k: v for k, v in os.environ.items()}
-            env.pop("COLUMNS", None)
-            if columns is not None:
-                env["COLUMNS"] = columns
-            proc = subprocess.run([sys.executable, str(SCRIPTS / "workflow_state.py"), *argv],
-                                  capture_output=True, text=True, env=env, stdin=subprocess.DEVNULL)
-            real = {"exit": proc.returncode, "stdout": proc.stdout, "stderr": proc.stderr}
-            mine = run(parsers["state"], "args", argv, columns, STATE_PROG)
-            if real != mine:
-                failures.append((columns, argv, real, mine))
+    for colour in (None, "PYTHON_COLORS", "FORCE_COLOR"):
+        for columns in COLUMN_VALUES:
+            for argv in CROSS_ARGVS:
+                env = {k: v for k, v in os.environ.items()}
+                env.pop("COLUMNS", None)
+                if columns is not None:
+                    env["COLUMNS"] = columns
+                if colour is not None:
+                    env[colour] = "1"
+                proc = subprocess.run([sys.executable, str(SCRIPTS / "workflow_state.py"), *argv],
+                                      capture_output=True, text=True, env=env, stdin=subprocess.DEVNULL)
+                real = {"exit": proc.returncode, "stdout": proc.stdout, "stderr": proc.stderr}
+                mine = run(parsers["state"], "args", argv, columns, STATE_PROG, colour is not None)
+                if real != mine:
+                    failures.append((colour, columns, argv, real, mine))
     return failures
 
 

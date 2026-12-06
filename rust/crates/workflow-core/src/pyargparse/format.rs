@@ -1,9 +1,11 @@
 //! `argparse.HelpFormatter` of CPython 3.14 for the parsers [`super::ArgumentParser`] can
-//! format (optionals only, no colour): `format_usage` and `format_help`.
+//! format (optionals only): `format_usage` and `format_help`, plain or coloured with
+//! `_colorize`'s default `Argparse` theme.
 //!
 //! CPython builds the help from deferred section items; the only state they share is
 //! `_action_max_length`, which every `add_argument` raises before anything is formatted, so this
-//! port computes it first and then formats the items in order. All lengths are code points.
+//! port computes it first and then formats the items in order. All lengths are code points, of
+//! the text without its colour codes (`_decolor`).
 
 use super::textwrap;
 use super::{Action, ArgumentParser, Kind};
@@ -16,6 +18,107 @@ const MAX_HELP_POSITION: i64 = 24;
 
 fn len(s: &str) -> i64 {
     s.chars().count() as i64
+}
+
+/// `_colorize.theme.argparse`: the default theme's `Argparse` section, or every field empty
+/// (`get_theme(force_no_color=True)`).
+struct Theme {
+    usage: &'static str,
+    prog: &'static str,
+    heading: &'static str,
+    summary_long_option: &'static str,
+    summary_short_option: &'static str,
+    summary_label: &'static str,
+    long_option: &'static str,
+    short_option: &'static str,
+    label: &'static str,
+    reset: &'static str,
+}
+
+const COLOURED: Theme = Theme {
+    usage: "\x1b[1;34m",
+    prog: "\x1b[1;35m",
+    heading: "\x1b[1;34m",
+    summary_long_option: "\x1b[36m",
+    summary_short_option: "\x1b[32m",
+    summary_label: "\x1b[33m",
+    long_option: "\x1b[1;36m",
+    short_option: "\x1b[1;32m",
+    label: "\x1b[1;33m",
+    reset: "\x1b[0m",
+};
+
+const PLAIN: Theme = Theme {
+    usage: "",
+    prog: "",
+    heading: "",
+    summary_long_option: "",
+    summary_short_option: "",
+    summary_label: "",
+    long_option: "",
+    short_option: "",
+    label: "",
+    reset: "",
+};
+
+/// `_colorize.ColorCodes`: every attribute of `ANSIColors`, in its class order.
+const COLOR_CODES: &[&str] = &[
+    "\x1b[0m",
+    "\x1b[30m",
+    "\x1b[34m",
+    "\x1b[36m",
+    "\x1b[32m",
+    "\x1b[90m",
+    "\x1b[35m",
+    "\x1b[31m",
+    "\x1b[37m",
+    "\x1b[33m",
+    "\x1b[1m",
+    "\x1b[1;30m",
+    "\x1b[1;34m",
+    "\x1b[1;36m",
+    "\x1b[1;32m",
+    "\x1b[1;35m",
+    "\x1b[1;31m",
+    "\x1b[1;37m",
+    "\x1b[1;33m",
+    "\x1b[94m",
+    "\x1b[96m",
+    "\x1b[92m",
+    "\x1b[95m",
+    "\x1b[91m",
+    "\x1b[97m",
+    "\x1b[93m",
+    "\x1b[40m",
+    "\x1b[44m",
+    "\x1b[46m",
+    "\x1b[42m",
+    "\x1b[45m",
+    "\x1b[41m",
+    "\x1b[47m",
+    "\x1b[43m",
+    "\x1b[100m",
+    "\x1b[104m",
+    "\x1b[106m",
+    "\x1b[102m",
+    "\x1b[105m",
+    "\x1b[101m",
+    "\x1b[107m",
+    "\x1b[103m",
+];
+
+/// `_colorize.decolor(text)`: every colour code removed, one code after the other. Python
+/// iterates a `set`, whose order follows the string hash; the order matters only for a text in
+/// which removing one code joins the pieces of another (`\x1b[\x1b[0m1m`), and no text the
+/// Workflow parsers format holds an escape character.
+fn decolor(text: &str) -> String {
+    let mut out = text.to_string();
+    for code in COLOR_CODES {
+        if out.contains(code) {
+            out = out.replace(code, "");
+        }
+    }
+    out
 }
 
 fn spaces(n: i64) -> String {
@@ -45,6 +148,7 @@ pub(super) struct Formatter<'a> {
     parser: &'a ArgumentParser,
     width: i64,
     max_help_position: i64,
+    theme: &'static Theme,
 }
 
 impl<'a> Formatter<'a> {
@@ -55,6 +159,7 @@ impl<'a> Formatter<'a> {
             parser,
             width,
             max_help_position: MAX_HELP_POSITION.min((width - 20).max(INDENT_INCREMENT * 2)),
+            theme: if parser.colorize { &COLOURED } else { &PLAIN },
         }
     }
 
@@ -66,12 +171,44 @@ impl<'a> Formatter<'a> {
         }
     }
 
-    /// `_format_action_invocation` of an optional.
-    fn invocation(action: &Action) -> String {
-        let names = action.option_strings.join(", ");
+    /// `self._decolor(text)`: [`decolor`] when colouring, else the identity (`_identity`).
+    fn decolor(&self, text: &str) -> String {
+        if self.parser.colorize {
+            decolor(text)
+        } else {
+            text.to_string()
+        }
+    }
+
+    /// `len(self._decolor(text))`.
+    fn dlen(&self, text: &str) -> i64 {
+        len(&self.decolor(text))
+    }
+
+    /// `_is_long_option`: more than two characters.
+    fn is_long(s: &str) -> bool {
+        len(s) > 2
+    }
+
+    /// `_format_action_invocation` of an optional, coloured with the theme.
+    fn invocation(&self, action: &Action) -> String {
+        let t = self.theme;
+        let names = action
+            .option_strings
+            .iter()
+            .map(|s| {
+                let colour = if Self::is_long(s) {
+                    t.long_option
+                } else {
+                    t.short_option
+                };
+                format!("{colour}{s}{}", t.reset)
+            })
+            .collect::<Vec<_>>()
+            .join(", ");
         match action.kind {
             Kind::Help => names,
-            Kind::Store => format!("{names} {}", Self::metavar(action)),
+            Kind::Store => format!("{names} {}{}{}", t.label, Self::metavar(action), t.reset),
         }
     }
 
@@ -99,6 +236,7 @@ impl<'a> Formatter<'a> {
                 None => optionals.push((None, vec![i])),
             }
         }
+        let t = self.theme;
         let mut parts: Vec<String> = Vec::new();
         for (required, group) in optionals {
             let start = parts.len();
@@ -107,9 +245,19 @@ impl<'a> Formatter<'a> {
             for &i in &group {
                 let action = &actions[i];
                 let option_string = &action.option_strings[0];
+                let colour = if Self::is_long(option_string) {
+                    t.summary_long_option
+                } else {
+                    t.summary_short_option
+                };
                 let mut part = match action.kind {
-                    Kind::Help => option_string.clone(),
-                    Kind::Store => format!("{option_string} {}", Self::metavar(action)),
+                    Kind::Help => format!("{colour}{option_string}{}", t.reset),
+                    Kind::Store => format!(
+                        "{colour}{option_string} {}{}{}",
+                        t.summary_label,
+                        Self::metavar(action),
+                        t.reset
+                    ),
                 };
                 if !(action.required || required || in_group) {
                     part = format!("[{part}]");
@@ -130,10 +278,14 @@ impl<'a> Formatter<'a> {
 
     /// `_format_usage(None, actions, groups, None)`: `usage: ...` and a blank line.
     fn usage(&self) -> String {
+        let t = self.theme;
         let prefix = "usage: ";
         let prog = self.parser.prog.as_str();
         if self.parser.actions.is_empty() {
-            return format!("{prefix}{prog}\n\n");
+            return format!(
+                "{}{prefix}{}{}{prog}{}\n\n",
+                t.usage, t.reset, t.prog, t.reset
+            );
         }
         let parts = self.usage_parts();
         let usage = std::iter::once(prog)
@@ -142,8 +294,16 @@ impl<'a> Formatter<'a> {
             .collect::<Vec<_>>()
             .join(" ");
         let text_width = self.width; // `self._width - self._current_indent`, at indent 0
-        if len(prefix) + len(&usage) <= text_width {
-            return format!("{prefix}{usage}\n\n");
+                                     // `usage.removeprefix(prog)`, then the coloured `prog` in front.
+        let finish = |usage: &str| -> String {
+            let rest = usage.strip_prefix(prog).unwrap_or(usage);
+            format!(
+                "{}{prefix}{}{}{prog}{}{rest}\n\n",
+                t.usage, t.reset, t.prog, t.reset
+            )
+        };
+        if len(prefix) + self.dlen(&usage) <= text_width {
+            return finish(&usage);
         }
         // Every part is an optional's (`pos_start == len(parts)`): `pos_parts` is empty.
         let get_lines = |parts: &[&str], indent: &str, prefix: Option<&str>| -> Vec<String> {
@@ -155,7 +315,7 @@ impl<'a> Formatter<'a> {
                 None => indent_length - 1,
             };
             for &part in parts {
-                let part_len = len(part);
+                let part_len = self.dlen(part);
                 if line_len + 1 + part_len > text_width && !line.is_empty() {
                     lines.push(format!("{indent}{}", line.join(" ")));
                     line.clear();
@@ -173,7 +333,7 @@ impl<'a> Formatter<'a> {
             lines
         };
         let opt_parts: Vec<&str> = parts.iter().map(String::as_str).collect();
-        let prog_len = len(prog);
+        let prog_len = self.dlen(prog);
         // `len(prefix) + prog_len <= 0.75 * text_width`, exact in integers.
         let lines = if 4 * (len(prefix) + prog_len) <= 3 * text_width {
             let indent = spaces(len(prefix) + prog_len + 1);
@@ -192,9 +352,7 @@ impl<'a> Formatter<'a> {
             all.extend(get_lines(&opt_parts, &indent, None));
             all
         };
-        // `usage.removeprefix(prog)` then `prog + usage`: the identity, as `usage` starts with
-        // `prog` on both branches.
-        format!("{prefix}{}\n\n", lines.join("\n"))
+        finish(&lines.join("\n"))
     }
 
     /// `_format_text` at indent 0 (the description).
@@ -211,14 +369,16 @@ impl<'a> Formatter<'a> {
         let help_position = (action_max_length + 2).min(self.max_help_position);
         let help_width = (self.width - help_position).max(11);
         let action_width = help_position - current_indent - 2;
-        let invocation = Self::invocation(action);
+        let invocation = self.invocation(action);
+        let plain = self.decolor(&invocation);
         let help = action.help.as_deref().filter(|h| !h.is_empty());
         let mut indent_first = 0;
         let header = if help.is_none() {
             format!("{}{invocation}\n", spaces(current_indent))
-        } else if len(&invocation) <= action_width {
-            let pad = spaces(action_width - len(&invocation));
-            format!("{}{invocation}{pad}  ", spaces(current_indent))
+        } else if len(&plain) <= action_width {
+            // `'%*s%-*s  '` over the plain header, then `.replace(plain, coloured)`.
+            let pad = spaces(action_width - len(&plain));
+            format!("{}{plain}{pad}  ", spaces(current_indent)).replace(&plain, &invocation)
         } else {
             indent_first = help_position;
             format!("{}{invocation}\n", spaces(current_indent))
@@ -257,7 +417,7 @@ impl<'a> Formatter<'a> {
             .parser
             .actions
             .iter()
-            .map(|a| len(&Self::invocation(a)) + section_indent)
+            .map(|a| self.dlen(&self.invocation(a)) + section_indent)
             .max()
             .unwrap_or(0);
         let mut help = self.usage();
@@ -271,7 +431,8 @@ impl<'a> Formatter<'a> {
             .map(|a| self.action(a, section_indent, action_max_length))
             .collect();
         if !items.is_empty() {
-            help.push_str(&format!("\noptions:\n{items}\n"));
+            let t = self.theme;
+            help.push_str(&format!("\n{}options:{}\n{items}\n", t.heading, t.reset));
         }
         finish(help)
     }
