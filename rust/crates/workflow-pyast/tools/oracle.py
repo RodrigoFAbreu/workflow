@@ -2,6 +2,7 @@
 """Differential oracle for the workflow-pyast crate: CPython 3.14 itself.
 
 Usage: oracle.py tokens [--full] [--seed N]
+       oracle.py ast [--full] [--seed N]
        oracle.py unicode [--seed N]
 
 Writes a corpus of sources with what the reference C tokenizer makes of each,
@@ -33,6 +34,21 @@ The corpus:
              every str constant of its test_syntax, test_exceptions, test_fstring,
              test_grammar, test_string_literals, test_eof, test_tokenize, ... modules
   mutants    seeded deletions, insertions and swaps applied to the above
+
+`ast` writes the same corpus with what `ast.parse(source, FILENAME)` makes of
+each source (FILENAME does not exist, so no error text is read from a file):
+
+    W <category> <line> <hex of the message>        a warning, in emission order
+    N <node line>                                   each node ast.walk visits, in order
+    E <class> <line> <offset> <end line> <end offset> <hex of the message>
+    X <class> <hex of str(exc)>                      an exception other than SyntaxError
+
+A node line is the class name, its location `l,c,el,ec` (byte columns) when the
+class has location attributes, and `field=value` for every field that is not an
+AST node: `~` None, `T`/`F` booleans, `E` Ellipsis, `n<int>`, `s<hex of UTF-8>` a
+str (surrogates kept), `b<hex>` bytes, `[...]` a list (`N` for a node), and for a
+Constant's number value `i<hex(int)>`, `f<float.hex()>` or `c<float.hex()>` of the
+imaginary part.
 
 `unicode` writes one line per check, for `tests/unicode_python.rs`:
 
@@ -100,6 +116,31 @@ SNIPPETS = [
     "(" * 199 + ")" * 199 + "\n", "(" * 200 + ")" * 200 + "\n", "(" * 201 + "\n",
     "f'" + "{f'" * 148 + "x" + "'}" * 148 + "'\n", "f'" + "{f'" * 149 + "x" + "'}" * 149 + "'\n",
     "f'{x:{y:{z}}}'\n", "f'{x:{y:{z:{w}}}}'\n",
+    # Parser-level cases (`ast` mode).
+    "from . import x\n", "from .. import y\n", "from ...a.b import c as d\n", "import a.b as c, d\n",
+    "__import__('x')\n", "importlib.import_module('x')\n", "exec('x')\n", "eval('1')\n",
+    "print 'x'\n", "exec 'x'\n", "f'{x=}'\n", "f'{x = !r:>10}'\n", "f'{x=:{y}}'\n", "t'{x=}'\n",
+    "t'{x!r:{y}} {z=}'\n", "f'{x:{y}}{{}}{z!s}'\n", "f'''{\nx\n=}'''\n", "f'''{x=\\\n}'''\n",
+    "\ufb01le = 1\nimport \ufb01le\n", "\U0001d40done = 1\n", "x = " + "1" * 5000 + "\n",
+    "x = 0x" + "f" * 5000 + "\n", "x = " + "1" * 4300 + "\n", "b'a' 'b'\n", "u'a' 'b' f'c{d}'\n",
+    "'a' u'b'\n", "b'\\x4'\n", "'\\N{BULLET}\\N{bullet}'\n", "'\\777' b'\\400'\n",
+    "f'{x:\\N{NOPE}}'\n", "f'{x:\\x4}'\n", "f'a\\x4{x}'\n",
+    "match x:\n case [1, *r] if r: pass\n case {'k': v, **kw}: pass\n"
+    " case C(a, b=c) | D(): pass\n case -1+2j | 1.5 | None | True | 'a' 'b': pass\n case _: pass\n",
+    "type A[T: int = str, *Ts = (), **P = [int]] = list[T]\n",
+    "def f[T](x: T, /, y=1, *a, z, **k) -> T: ...\n", "class C[T](B, metaclass=M): pass\n",
+    "async def f():\n async with a as b, c: pass\n async for x in y: await z\n"
+    " return [i async for i in j]\n",
+    "@d1\n@d2(x)\ndef f(): pass\n", "lambda a, /, b=2, *c, d, **e: a\n", "global a, b\nnonlocal c\n",
+    "try:\n pass\nexcept* (A, B) as e:\n pass\nelse:\n pass\nfinally:\n pass\n",
+    "try:\n pass\nexcept A, B:\n pass\n", "del a, b[0], c.d\n", "a: int = 1\n(b): int\nc.d: int\n",
+    "x += 1; y @= 2\n", "with (a as b, c as d,): pass\n", "assert x, 'm'\nraise E from F\n",
+    "x = yield\n", "x = *a, *b\n", "f(**{'a': 1}, *b)\n", "f(a for a in b)\n", "f(a, b for b in c)\n",
+    "a if b else c\n", "not a and b or c\n", "a < b <= c != d is not e not in f\n", "x[1:2, ::3]\n",
+    "{**a, 'b': 1}\n", "{1, 2}\n{}\n[]\n()\n", "(x := 1)\n", "x = 1 <> 2\n",
+    "from __future__ import barry_as_FLUFL\nx = 1 <> 2\n", "f'{x!z}'\n", "f'{x:{'\n",
+    "x = 'a' 'b' \\\n 'c'\n", "if x:\n\n  # c\n  pass\n", "\n\n\n", "# only a comment",
+    "x = '\\d'\ny = 1if 1 else 2\n", "def f():\n    '''doc \\q'''\n    return f'{a!r}\\{'\n",
 ]
 
 MUTATION_ALPHABET = list("()[]{}'\"\\#:!=;,.+-*/%@<>|&^~ \t\nfFtTrRbBuU0123456789_xoje") + [
@@ -229,6 +270,75 @@ def string_constants(lib: str) -> list[tuple[str, str]]:
     return out
 
 
+FILENAME = "/nonexistent/pyast-oracle/source.py"
+MODE = "tokens"
+
+
+def enc_val(v) -> str:
+    if v is None:
+        return "~"
+    if v is True:
+        return "T"
+    if v is False:
+        return "F"
+    if v is Ellipsis:
+        return "E"
+    if isinstance(v, int):
+        return f"n{v}"
+    if isinstance(v, str):
+        return "s" + hx(v)
+    if isinstance(v, bytes):
+        return "b" + v.hex()
+    raise TypeError(f"unexpected field value {v!r}")
+
+
+def enc_const(v) -> str:
+    if v is None or v is Ellipsis or isinstance(v, bool):
+        return enc_val(v)
+    if isinstance(v, int):
+        return "i" + hex(v)
+    if isinstance(v, float):
+        return "f" + v.hex()
+    if isinstance(v, complex):
+        return "c" + v.imag.hex()
+    return enc_val(v)
+
+
+def node_line(node) -> str:
+    cls = type(node).__name__
+    parts = [cls]
+    if node._attributes:
+        parts.append(f"{node.lineno},{node.col_offset},{node.end_lineno},{node.end_col_offset}")
+    for f in node._fields:
+        v = getattr(node, f, None)
+        if isinstance(v, ast.AST):
+            continue
+        if isinstance(v, list):
+            parts.append(f + "=[" + ",".join("N" if isinstance(x, ast.AST) else enc_val(x) for x in v) + "]")
+        elif cls in ("Constant", "MatchSingleton") and f == "value":
+            parts.append(f + "=" + enc_const(v))
+        else:
+            parts.append(f + "=" + enc_val(v))
+    return " ".join(parts)
+
+
+def parse_events(src: str) -> str:
+    out = []
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        try:
+            tree = ast.parse(src, filename=FILENAME)
+            result = [f"N {node_line(n)}" for n in ast.walk(tree)]
+        except SyntaxError as e:
+            result = [f"E {type(e).__name__} {e.lineno} {e.offset} {e.end_lineno} {e.end_offset} {hx(e.msg)}"]
+        except (ValueError, MemoryError, SystemError, OverflowError, RecursionError) as e:
+            result = [f"X {type(e).__name__} {hx(str(e))}"]
+    for w in caught:
+        out.append(f"W {w.category.__name__} {w.lineno} {hx(str(w.message))}")
+    out += result
+    return "".join(x + "\n" for x in out)
+
+
 def mutate(rng: random.Random, src: str) -> str:
     s = src
     for _ in range(rng.randint(1, 3)):
@@ -251,6 +361,9 @@ def mutate(rng: random.Random, src: str) -> str:
 
 
 def emit(name: str, src: str) -> None:
+    if MODE == "ast":
+        emit_one(name, src, parse_events(src))
+        return
     if not translate(src):
         # The readline-driven TokenizerIter yields nothing for an empty source, where
         # the string tokenizer compile() uses returns ENDMARKER; the Rust unit tests
@@ -353,9 +466,11 @@ def main(argv: list[str]) -> int:
     if argv and argv[0] == "unicode":
         seed = int(argv[argv.index("--seed") + 1]) if "--seed" in argv else 0
         return unicode_main(seed)
-    if not argv or argv[0] != "tokens":
+    if not argv or argv[0] not in ("tokens", "ast"):
         print(__doc__, file=sys.stderr)
         return 2
+    global MODE
+    MODE = argv[0]
     full = "--full" in argv
     seed = 0
     if "--seed" in argv:

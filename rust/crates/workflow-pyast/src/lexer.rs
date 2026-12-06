@@ -354,6 +354,21 @@ impl Lexer {
         self.mode_index
     }
 
+    /// `tok->inp`: the end of the line read so far.
+    pub(crate) fn inp(&self) -> usize {
+        self.inp
+    }
+
+    /// `TOK_GET_STRING_PREFIX(tok)`: `t` inside a t-string, else `f`.
+    pub fn string_prefix(&self) -> char {
+        self.modes[self.mode_index].string_prefix()
+    }
+
+    /// `TOK_GET_MODE(tok)->raw` when inside an f-string or t-string.
+    pub fn current_mode_raw(&self) -> Option<bool> {
+        (self.mode_index > 0).then(|| self.modes[self.mode_index].raw)
+    }
+
     /// `(parenstack, parenlinenostack, parencolstack)` of an open bracket level.
     pub fn paren(&self, level: usize) -> (u8, i32, i32) {
         (

@@ -103,6 +103,55 @@ fn rust_events(source: &str, warnings_as_errors: bool) -> String {
     }
 }
 
+/// The bracket level of every token and the innermost open bracket of the
+/// stack (`Lexer::paren`, which the parser's "was never closed" error reads),
+/// against the brackets of the reference token stream: after each bracket
+/// token, the level is the number of unclosed openers and the stack top is the
+/// innermost one (its character, line and byte column).
+fn bracket_state_mismatch(source: &str, expected: &str) -> Option<String> {
+    use workflow_pyast::generated::tokens::{LBRACE, LPAR, LSQB, RBRACE, RPAR, RSQB};
+    let mut lx = Lexer::new(source, "<string>");
+    let src = lx.source().to_vec();
+    let mut line_starts = vec![0];
+    line_starts.extend(
+        src.iter()
+            .enumerate()
+            .filter(|(_, &b)| b == b'\n')
+            .map(|(i, _)| i + 1),
+    );
+    let mut stack: Vec<(u8, i32, i32)> = Vec::new();
+    for line in expected.lines() {
+        let parts: Vec<&str> = line.split(' ').collect();
+        if parts[0] != "T" {
+            continue;
+        }
+        let ty: i32 = parts[1].parse().ok()?;
+        let lineno: i32 = parts[2].parse().ok()?;
+        let char_col: usize = parts[3].parse().ok()?;
+        let t = lx.next_token();
+        if [LPAR, LSQB, LBRACE].contains(&ty) {
+            let start = line_starts[(lineno - 1) as usize];
+            let text = String::from_utf8_lossy(&src[start..]).into_owned();
+            let byte_col: usize = text.chars().take(char_col).map(char::len_utf8).sum();
+            stack.push((src[start + byte_col], lineno, byte_col as i32));
+        } else if [RPAR, RSQB, RBRACE].contains(&ty) {
+            stack.pop();
+        }
+        if t.level as usize != stack.len() {
+            return Some(format!("{line}: level {} want {}", t.level, stack.len()));
+        }
+        if let Some(&top) = stack.last() {
+            if lx.paren(stack.len() - 1) != top {
+                return Some(format!(
+                    "{line}: paren {:?} want {top:?}",
+                    lx.paren(stack.len() - 1)
+                ));
+            }
+        }
+    }
+    None
+}
+
 #[test]
 fn lexer_matches_the_c_tokenizer() {
     if !reference_python() {
@@ -121,6 +170,9 @@ fn lexer_matches_the_c_tokenizer() {
     for case in &cases {
         let got = rust_events(&case.source, case.name.starts_with("werror:"));
         if got != case.expected {
+            failures.push(case);
+        } else if let Some(m) = bracket_state_mismatch(&case.source, &case.expected) {
+            eprintln!("BRACKETS {}: {m}", case.name);
             failures.push(case);
         }
     }

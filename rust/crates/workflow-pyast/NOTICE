@@ -26,6 +26,27 @@ Derived files:
       Parser/tokenizer/utf8_tokenizer.c
   src/errors.rs
       SyntaxError.__str__ and its my_basename helper (Objects/exceptions.c)
+  src/pegen.rs
+      a translation of Parser/pegen.c and of the error raising of
+      Parser/pegen_errors.c
+  src/run.rs
+      _PyPegen_run_parser and _Pypegen_set_syntax_error (Parser/pegen.c,
+      Parser/pegen_errors.c)
+  src/actions.rs
+      a translation of Parser/action_helpers.c and of the action macros of
+      Parser/pegen.h
+  src/strings.rs
+      a translation of Parser/string_parser.c, with the escape decoders of
+      Objects/unicodeobject.c and Objects/bytesobject.c as their behaviour
+      is observed
+  src/generated/parser.rs
+      generated from grammar/python.gram (its rules and C actions) by
+      rust/codegen/gen_pyast_parser.py, mirroring Parser/parser.c
+  src/generated/ast.rs
+      generated from grammar/Python.asdl by rust/codegen/gen_pyast_parser.py
+  rust/codegen/pyast_grammar.py, rust/codegen/pyast_actions.py
+      rebuild the naming, numbering and template decisions of CPython's
+      Tools/peg_generator from the generated Parser/parser.c
   src/unicode.rs
       _PyUnicode_ScanIdentifier (Objects/unicodeobject.c) and the character
       name lookup of Modules/unicodedata.c, as their behaviour is observed
