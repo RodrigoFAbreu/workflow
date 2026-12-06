@@ -1,0 +1,21 @@
+{
+  "id": "git5g3-cli-satisfy-not-a-repository",
+  "kind": "cli",
+  "description": "cli-satisfy-not-a-repository",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_state.py",
+      "--satisfy-acceptance",
+      "wi"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-state-cli",
+      "--satisfy-acceptance",
+      "wi"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

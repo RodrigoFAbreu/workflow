@@ -123,3 +123,10 @@ kind = "divergence"
 description = "An OSError raised while starting git in the parent process, before the child runs (os.pipe's EMFILE 'Too many open files' or ENFILE, the fork's EAGAIN or ENOMEM), carries no filename in CPython 3.14: str(exc) is '[Errno 24] Too many open files' and exc.filename is None (checked with RLIMIT_NOFILE 5 and RLIMIT_NPROC 0). The Rust runner (git.rs, SystemGit::run and spawn_error) always appends the filename, \"[Errno 24] Too many open files: 'git'\", because std::process::Command::spawn does not say whether the parent or the child failed and execve can fail with each of these errnos too. The class and the strerror text are CPython's for every errno. Exhausting descriptors or processes is the machine's state, not an input the Workflow produces, so this is outside the parity domain (D-007). No case: a parity run cannot exhaust them deterministically; the unit test spawn_errors_have_cpython_class_and_strerror pins Rust's text."
 link = ""
 cases = []
+
+[[defect]]
+id = "DIV-NONUTF8-ARGV"
+kind = "divergence"
+description = "Slice 5g-3b, the command line of workflow_state.py (workflow-core-state-cli): an argument that is not UTF-8 is refused before the parse with exit status 2 and a message naming this entry. Rust refuses every argument before parsing, so `-h` plus a non-UTF-8 argument exits 2, where Python prints help and exits 0. Python decodes it with surrogateescape and runs the command with a str holding lone surrogates (json.dumps then writes them as \\udcXX escapes), which a Rust String cannot hold. Outside the parity domain under D-007: the Workflow's commands pass work item ids, which validate_work_item_id restricts to ASCII; the one case runs outside a repository, so Python answers CalledProcessError (no repository) before the id matters, and it pins the Rust refusal (D-009)."
+link = ""
+cases = ["git5g3-cli-nonutf8-argv-divergence"]

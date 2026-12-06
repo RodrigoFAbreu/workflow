@@ -91,7 +91,7 @@ fn get_or(x: &Value, key: &str, default: Value) -> R<Value> {
 }
 
 /// `x.setdefault(key, default)` of a value that must be a dict: the stored value.
-fn setdefault<'a>(x: &'a mut Value, key: &str, default: Value) -> R<&'a mut Value> {
+pub(crate) fn setdefault<'a>(x: &'a mut Value, key: &str, default: Value) -> R<&'a mut Value> {
     match x {
         Value::Object(m) => Ok(m.entry(key.to_owned()).or_insert(default)),
         other => Err(builtin(
@@ -106,7 +106,7 @@ fn setdefault<'a>(x: &'a mut Value, key: &str, default: Value) -> R<&'a mut Valu
 
 /// `x[key] = value` for a `str` key: a dict stores it (an existing key keeps its place), a list
 /// refuses the `str` index, any other value does not support item assignment.
-fn set_item(x: &mut Value, key: &str, value: Value) -> R<()> {
+pub(crate) fn set_item(x: &mut Value, key: &str, value: Value) -> R<()> {
     match x {
         Value::Object(m) => {
             m.insert(key.to_owned(), value);
@@ -127,7 +127,7 @@ fn set_item(x: &mut Value, key: &str, value: Value) -> R<()> {
 }
 
 /// `x[key]` for a `str` key, mutable (the read side of `x[key][...] = ...`).
-fn subscript_mut<'a>(x: &'a mut Value, key: &str) -> R<&'a mut Value> {
+pub(crate) fn subscript_mut<'a>(x: &'a mut Value, key: &str) -> R<&'a mut Value> {
     py_subscript(x, key)?;
     Ok(x.get_mut(key).expect("the subscript succeeded on a dict"))
 }

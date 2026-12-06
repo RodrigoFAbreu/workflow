@@ -143,7 +143,7 @@ pub fn dispatch(
     kwargs: &Map<String, Value>,
 ) -> Result<Option<Frame>, BadRequest> {
     let Some(name) = op.strip_prefix("git.") else {
-        return crate::state_io_ops::dispatch(op, args, kwargs);
+        return crate::git_transitions_5g3_ops::dispatch(op, args, kwargs);
     };
     let git = SystemGit::default();
     let a = Args { op, args, kwargs };
@@ -361,7 +361,7 @@ pub fn dispatch(
             };
             g5f_frame(&git, r, out.map(Value::String), false, Some(state_extra()))
         }
-        _ => return crate::state_io_ops::dispatch(op, args, kwargs),
+        _ => return crate::git_transitions_5g3_ops::dispatch(op, args, kwargs),
     };
     Ok(Some(fr))
 }

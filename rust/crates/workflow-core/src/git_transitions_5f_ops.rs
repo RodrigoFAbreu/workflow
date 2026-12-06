@@ -100,9 +100,9 @@ pub(crate) fn g5f_frame(
 /// The canned `run` of the forge ops (the wrappers' `_g5f_forge`): `fails` refuses the first
 /// call, `stdout` answers it; a later call (the owner-type query) refuses with `owner_fails`,
 /// else answers `owner_stdout`, else `stdout`. Every call is recorded.
-struct Canned {
-    spec: Map<String, Value>,
-    seen: RefCell<Vec<Value>>,
+pub(crate) struct Canned {
+    pub(crate) spec: Map<String, Value>,
+    pub(crate) seen: RefCell<Vec<Value>>,
 }
 
 impl GhRunner for Canned {

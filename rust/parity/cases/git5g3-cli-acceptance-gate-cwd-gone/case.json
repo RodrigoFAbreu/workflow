@@ -1,0 +1,29 @@
+{
+  "id": "git5g3-cli-acceptance-gate-cwd-gone",
+  "kind": "cli",
+  "description": "cli-acceptance-gate-cwd-gone",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "mkdir gone && cd gone && rmdir ../gone && exec \"$@\"",
+      "sh",
+      "{PYTHON}",
+      "{WF}/scripts/workflow_state.py",
+      "--acceptance-gate",
+      "wi"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "mkdir gone && cd gone && rmdir ../gone && exec \"$@\"",
+      "sh",
+      "{RUST_TARGET}/workflow-core-state-cli",
+      "--acceptance-gate",
+      "wi"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

@@ -3955,6 +3955,86 @@ def g5h_take_over_plan_approval_transaction(repo_root, work_item_id, now, user_a
     return _g5h_frame(repo_root, call, setup, publish)
 
 
+# --- workflow_state step 5g, part 3 ----------------------------------------------------------
+# The acceptance gate report and act, the manual verdict ingest and the two acceptance commands
+# (`git5g3-*` cases), answered as `_g5f_frame` frames. The acceptance act takes `_g5f_forge`'s
+# canned `run` and `resolve` (both required: no case reaches a real `gh`) and adds the recorded
+# `runs`. The ingest's content ids are canned by `seam` (`plan_id`, `impl_id`, as `_ps3_seam`
+# cans them) when the case gives one, else computed; the baseline's `uuid4().hex` is a counter.
+# The commands answer `{"code", "stdout"}` with `_utc_now_stamp` fixed at 2026-03-04T05:06:07Z.
+# Every constant stays inside the functions (append-only section).
+
+def g5g3_acceptance_gate_report(repo_root, state, work_item_id, setup=None):
+    return _g5f_frame(repo_root, lambda: ws.acceptance_gate_report(Path(repo_root), state, work_item_id), setup)
+
+
+def g5g3_apply_acceptance_satisfaction(state, work_item_id, now, repo_root=".", setup=None):
+    return _g5f_frame(repo_root, lambda: ws.apply_acceptance_satisfaction(
+        state, work_item_id, now, repo_root=Path(repo_root)), setup)
+
+
+def g5g3_satisfy_acceptance_gate(repo_root, work_item_id, now, run_ref=None, run=None, resolve=None, setup=None):
+    kwargs, extra = _g5f_forge(run, resolve)
+    return _g5f_frame(repo_root, lambda: ws.satisfy_acceptance_gate(
+        Path(repo_root), work_item_id, now=now, run_ref=run_ref, **kwargs), setup, extra=extra)
+
+
+def g5g3_ingest_manual_review_verdict(repo_root, work_item_id, stage, verdict_text, now, two_stage_only=False,
+                                      run_ref=None, seam=None, setup=None, direct=False):
+    """`direct`: call `_ingest_two_stage_manual_verdict` itself, with the parsed verdict."""
+    def call():
+        _counter_uuid()
+        saved = (fp.compute_review_content_id_plan_stage_for_work_item, ws.approval_review_content_id)
+        if seam is not None:
+            fp.compute_review_content_id_plan_stage_for_work_item = (
+                lambda repo_root, work_item_id, **kw: (_seam_call(seam, "plan_id"), {}))
+            ws.approval_review_content_id = lambda *a, **kw: _seam_call(seam, "impl_id")
+        try:
+            if direct:
+                return ws._ingest_two_stage_manual_verdict(
+                    Path(repo_root), work_item_id, stage=stage, verdict_text=verdict_text,
+                    parsed=ws.parse_manual_verdict(verdict_text), now=now, two_stage_only=two_stage_only,
+                    run_ref=run_ref)
+            return ws.ingest_manual_review_verdict(
+                Path(repo_root), work_item_id, stage=stage, verdict_text=verdict_text, now=now,
+                two_stage_only=two_stage_only, run_ref=run_ref)
+        finally:
+            fp.compute_review_content_id_plan_stage_for_work_item, ws.approval_review_content_id = saved
+    return _g5f_frame(repo_root, call, setup)
+
+
+def g5g3_ingest_two_stage_manual_verdict(repo_root, work_item_id, stage, verdict_text, now, two_stage_only=False,
+                                         run_ref=None, seam=None, setup=None):
+    return g5g3_ingest_manual_review_verdict(repo_root, work_item_id, stage, verdict_text, now,
+                                             two_stage_only=two_stage_only, run_ref=run_ref, seam=seam,
+                                             setup=setup, direct=True)
+
+
+def _g5g3_command(call):
+    import contextlib
+    import io
+
+    buffer = io.StringIO()
+    saved = ws._utc_now_stamp
+    ws._utc_now_stamp = lambda: "2026-03-04T05:06:07Z"
+    try:
+        with contextlib.redirect_stdout(buffer):
+            code = call()
+    finally:
+        ws._utc_now_stamp = saved
+    return {"code": code, "stdout": buffer.getvalue()}
+
+
+def g5g3_acceptance_gate_cli(work_item_id, setup=None):
+    return _g5f_frame(".", lambda: _g5g3_command(lambda: ws._acceptance_gate_cli(work_item_id)), setup)
+
+
+def g5g3_satisfy_acceptance_cli(work_item_id, now=None, run=None, resolve=None, setup=None):
+    kwargs, extra = _g5f_forge(run, resolve)
+    seams = {} if now is None else {"now": lambda: now}
+    return _g5f_frame(".", lambda: _g5g3_command(
+        lambda: ws._satisfy_acceptance_cli(work_item_id, **seams, **kwargs)), setup, extra=extra)
+
 # --- slice 5i: the marker and narrative parser, the sweeps and the early plan checks ------------
 # A `MarkdownUnit` and a sweep finding are objects, not JSON: the wrappers answer them as dicts
 # (a unit with its children nested), and the unit functions take the document text and a `which`

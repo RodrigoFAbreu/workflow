@@ -1,0 +1,19 @@
+{
+  "id": "git5g3-cli-explicit-help-value",
+  "kind": "cli",
+  "description": "cli-explicit-help-value",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_state.py",
+      "--help=x"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-state-cli",
+      "--help=x"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

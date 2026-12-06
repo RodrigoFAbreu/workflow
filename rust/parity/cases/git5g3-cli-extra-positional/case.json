@@ -1,0 +1,23 @@
+{
+  "id": "git5g3-cli-extra-positional",
+  "kind": "cli",
+  "description": "cli-extra-positional",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_state.py",
+      "--acceptance-gate",
+      "a",
+      "extra"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-state-cli",
+      "--acceptance-gate",
+      "a",
+      "extra"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
