@@ -764,23 +764,31 @@ ported in 5c.
   directory; `RecordedWarnings` keeps the text for unit tests. Python prints every warning of
   every parse (the default filters, `PyErr_WarnExplicitObject` with no registry), so a closure
   resolved for two obligations prints its warnings twice.
-- **`linecache`.** `Linecache` is keyed by the file name for the life of the process (a read is
-  cached; a failure is not, as `updatecache` caches only lines it read). A name is resolved against
-  the working directory given (absolute names as they are); `""`, `<...>` and `<frozen ...>` read
+- **`linecache`.** `Linecache` keeps a read for the life of the process (a failure is not kept, as
+  `updatecache` caches only lines it read), keyed by the path the name resolves to against the
+  working directory given (absolute names as they are; Python keys by the name, against the one
+  working directory of its process); `""`, `<...>` and `<frozen ...>` read
   nothing, a NUL in the name reads nothing (`os.stat`'s `ValueError`), a directory reads nothing
   (`IsADirectoryError`). The file is read as `tokenize.open` reads it: a UTF-8 BOM, the PEP 263
   cookie of the first line, or of the second when the first is blank or a comment (`cookie_re`,
-  `blank_re`, `_get_normal_name`), the NUL check and the decode check of `detect_encoding`, then a
+  `blank_re`, `_get_normal_name`, then `codecs.lookup`'s lowercasing, `normalize_encoding` and the
+  alias and module names of `encodings` that resolve to `utf-8` or `iso8859-1`, generated into
+  `src/linecache_codecs.rs` by `rust/codegen/gen_linecache_codecs.py` and checked by
+  `tests/linecache_codecs.rs`; the BOM test compares the normal name with `utf-8`, so `utf8`
+  after a BOM reads nothing), the NUL check and the decode check of `detect_encoding`, then a
   strict decode with universal newlines (`\r\n` and `\r` become `\n`; `readlines()` splits only on
   `\n`, so U+2028 stays inside a line), an empty file is `['\n']` and a last line gets its `\n`.
   Its domain is the register entry `DIV-LINECACHE-ENV`: no `sys.path` search (in production
   `sys.path[0]` is the installed `scripts/`, and the closure's names are repository-relative
-  `scripts/x.py`, so a hit there needs a `scripts/scripts/x.py`), no archive importer, only the
-  `utf-8` and `latin-1` cookie families, no `PYTHONWARNINGS`/`-W` filter (none is set by any
+  `scripts/x.py`, so a hit there needs a `scripts/scripts/x.py`), no archive importer, a cookie
+  naming another codec reads nothing (repository content: `git5g-closure-warn-disk-iso-8859-15-
+  cookie-divergence` pins it), no `PYTHONWARNINGS`/`-W` filter (none is set by any
   Workflow command), and a FIFO or device is never opened.
 - **`repr(exc)`.** `_resolve_one_obligation` reports any failure of the identity recomputation as
   `{exc!r}`. `wferr::Error::py_repr` gives `BaseException.__repr__` for the classes that reach it:
-  `CalledProcessError(rc, [cmd])`, `TimeoutExpired([cmd], timeout)`, a spawn `OSError` as
+  `CalledProcessError(rc, [cmd])` for `check=True` and `CalledProcessError(rc, [args], stdout,
+  stderr)` for `_hardened_run*`, which pass the outputs positionally (`GitError::CalledProcess`'s
+  `positional_output`, set by `hardened_run` and `hardened_run_bytes`), `TimeoutExpired([cmd], timeout)`, a spawn `OSError` as
   `Class(errno, 'strerror')`, `UnicodeDecodeError('utf-8', b'<object>', start, end, 'reason')`,
   `KeyError(<key repr>)`, `JSONDecodeError('...')` and `Class('message')` for the rest. Exceptions
   raised with other arguments carry them as `WorkflowError::with_args_repr`:
@@ -788,7 +796,8 @@ ported in 5c.
   itself), and the decode errors of `json.loads(bytes)` (the object is the text after a UTF-8 BOM).
   Each class is pinned against live Python by `wferr`'s unit test.
 - **Shared-code edits.** `GitError::Decode` keeps the undecoded bytes (`Decode(error, object)`;
-  the six construction and match sites); `WorkflowError::with_args_repr` and `ARGS_REPR`;
+  the six construction and match sites); `GitError::CalledProcess` has `positional_output`
+  (`GitError::raised_positionally`); `WorkflowError::with_args_repr` and `ARGS_REPR`;
   `fingerprint::validate_work_item_id`/`validate_work_item_type` and `fingerprint_git`'s
   `json.loads(bytes)` attach their arguments; `pyast_ops::closure_payload`,
   `gate_policy_evidence_git::argv_item` and `git_transitions_5c::conformance_of` became
@@ -854,6 +863,9 @@ ported in 5c.
   whole domain: `_resolve_one_obligation`'s `_is_ancestor` test, since the approval commit comes
   from `git log base..commit` and so is an ancestor of `commit` (the same as 5f's
   `implementing_entry_status`).
+  After the cross-review, 12 cases were added (the cookie aliases `utf8`, `U8`, `cp65001`,
+  `latin1`, `L1`, `8859`, `CP819`, `iso.8859.1`, `utf.8`, `utf8-`, a BOM before `utf8`, and the
+  `DIV-LINECACHE-ENV` divergence case): 306 cases in all.
 - **Unit tests.** `linecache.rs` (the `DIV-LINECACHE-ENV` pins: a file only under
   `scripts/scripts/` is not read, cookies outside the two families, the process-lifetime cache
   and an uncached failure, a FIFO that is never opened, names Python never reads, `tokenize.open`'s
