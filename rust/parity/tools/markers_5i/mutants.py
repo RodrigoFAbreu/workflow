@@ -94,7 +94,7 @@ M = [
  ("mark-historical", MK, 'Value::String("CURRENT".to_owned())', 'Value::String("HISTORICAL".to_owned())'),
  ("mark-ties-reversed", MK, "std::cmp::Reverse(insertions[k])", "std::cmp::Reverse((insertions[k], k))"),
  # --- marker_sweeps.rs
- ("line-list-message", SW, '"list.count() takes exactly one argument (3 given)"', '"list.count() takes exactly one argument (2 given)"'),
+ ("line-list-message", SW, '"TypeError",\n            "list.count() takes exactly one argument (3 given)",', '"TypeError",\n            "list.count() takes exactly one argument (2 given)",'),
  ("line-none-zero", SW, "Value::Null => cs.len(),", "Value::Null => 0,"),
  ("line-bool-end", SW, "Value::Bool(b) => usize::from(*b).min(cs.len()),", "Value::Bool(_) => cs.len(),"),
  ("line-negative-off-by-one", SW, "cs.len().saturating_sub(magnitude)", "cs.len().saturating_sub(magnitude + 1)"),
