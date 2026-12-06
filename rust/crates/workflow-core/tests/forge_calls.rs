@@ -258,11 +258,26 @@ fn query_with_canned_seams_runs_no_gh() {
         forge::query_forge_pr_facts(&f, Path::new("/r"), &commit, &canned, Some(&fixed)).unwrap();
     assert_eq!(out["facts"]["state"], "none");
     assert_eq!(out["gh_path"], "/fake/gh");
+    // "[]" is not the owner-type answer: the owner type is unknown, the query still answers
+    assert_eq!(out["owner_type"], Value::Null);
+    assert_eq!(
+        out["owner_argv"],
+        json!([
+            "/fake/gh",
+            "repo",
+            "view",
+            "o/n",
+            "--json",
+            "isInOrganization"
+        ])
+    );
     let calls = canned.0.borrow();
-    assert_eq!(calls.len(), 1);
+    assert_eq!(calls.len(), 2);
     assert_eq!(calls[0].0[0], "/fake/gh");
     assert_eq!(calls[0].0[4], "o/n");
     assert_eq!(calls[0].1, Timeout::Int(30));
+    assert_eq!(Value::Array(calls[1].0.clone()), out["owner_argv"]);
+    assert_eq!(calls[1].1, Timeout::Int(30));
     // only `git remote get-url origin` ran; resolve_gh was replaced
     assert_eq!(git.calls().len(), 1);
     assert_eq!(git.calls()[0].args, ["remote", "get-url", "origin"]);

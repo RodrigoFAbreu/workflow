@@ -1,6 +1,6 @@
 # Forge (gh)
 
-`src/forge.rs` ports `scripts/workflow_forge.py` (Workflow 2.29.17): the Workflow's one
+`src/forge.rs` ports `scripts/workflow_forge.py` (Workflow 2.29.19): the Workflow's one
 fixed GitHub query and the single parser of its output. Two generic Python behaviours it needs
 live in `pyfmt` (D-012): `pyfmt/datetime.rs` ports `datetime.fromisoformat`, and
 `pyfmt::shutil::which` ports `shutil.which`. `src/forge_ops.rs` holds the shim
@@ -9,23 +9,26 @@ names its Python original and line. The git call is also listed in `GIT_INVOCATI
 
 | Python | Rust |
 |---|---|
-| `gh_argv` (74) | `forge::gh_argv` |
-| `_git` (80) | `forge::git_text` |
-| `origin_repository` (90) | `forge::origin_repository` |
-| `_under` (99) | `forge::under` |
-| `_world_writable` (107) | `forge::world_writable` |
-| `_temp_roots` (114) | `forge::temp_roots` |
-| `_worktree_roots` (119) | `forge::worktree_roots` |
-| `resolve_gh` (131), `shutil.which` | `forge::resolve_gh`, `pyfmt::shutil::which` (through `forge::which`) |
-| `_default_run` (154) | `forge::DefaultRun` (`GhRunner`) |
-| `_check_state` (166) | `forge::check_state` |
-| `_check_time` (184) | `forge::check_time` over `pyfmt::datetime::fromisoformat` |
-| `_check_identity` (199) | `forge::check_identity` |
-| `_standing_state` (205) | `forge::standing_state` |
-| `_checks` (228) | `forge::checks` |
-| `_derive` (255) | `forge::derive` |
-| `parse_forge_raw` (295) | `forge::parse_forge_raw` |
-| `query_forge_pr_facts` (329) | `forge::query_forge_pr_facts` |
+| `gh_argv` (84) | `forge::gh_argv` |
+| `owner_argv` (90) | `forge::owner_argv` |
+| `parse_owner_raw` (95) | `forge::parse_owner_raw` |
+| `_git` (113) | `forge::git_text` |
+| `origin_repository` (123) | `forge::origin_repository` |
+| `_under` (132) | `forge::under` |
+| `_world_writable` (140) | `forge::world_writable` |
+| `_temp_roots` (147) | `forge::temp_roots` |
+| `_worktree_roots` (152) | `forge::worktree_roots` |
+| `resolve_gh` (164), `shutil.which` | `forge::resolve_gh`, `pyfmt::shutil::which` (through `forge::which`) |
+| `_default_run` (187) | `forge::DefaultRun` (`GhRunner`) |
+| `_check_state` (199) | `forge::check_state` |
+| `_check_time` (217) | `forge::check_time` over `pyfmt::datetime::fromisoformat` |
+| `_check_identity` (232) | `forge::check_identity` |
+| `_standing_state` (238) | `forge::standing_state` |
+| `_checks` (261) | `forge::checks` |
+| `_counted_reviews` (288) | `forge::counted_reviews` |
+| `_derive` (311) | `forge::derive` |
+| `parse_forge_raw` (354) | `forge::parse_forge_raw` |
+| `query_forge_pr_facts` (389) | `forge::query_forge_pr_facts` |
 
 The seven exception classes (`ForgeError` and its six subclasses, each with its `code`) are in
 the generated exception table (`exception_table.rs`): `gen_workflow_state_tables.py` follows
@@ -43,6 +46,20 @@ No shell. The timeout is 30 seconds. `--limit 200` is explicit, and a full page 
 records) is `forge_undecidable`. `<owner>/<name>` comes from `git remote get-url origin`,
 which must be a `github.com` remote (`https://github.com/`, `git@github.com:` or
 `ssh://git@github.com/`, an optional `.git` and `/`).
+
+After it, `query_forge_pr_facts` runs a second fixed query with the same `gh`, no shell and
+the same timeout, for the repository owner's type:
+
+```
+<resolved gh> repo view <owner>/<name> --json isInOrganization
+```
+
+`parse_owner_raw` reads its stdout: a JSON object with exactly the one key `isInOrganization`
+holding `false` is `User`, holding `true` is `Organization`; anything else is `None`
+(unknown). A `ForgeError` or a `ValueError` of this query (a nonzero exit, a timeout, stdout
+that is not UTF-8) never fails the query: the owner type is then `None`. The answer adds
+`owner_argv`, `owner_type` and `owner_raw_sha256` (null when the query failed) after
+`gh_sha256`.
 
 ## The seams
 
@@ -121,8 +138,8 @@ The checks run in Python's order, and the messages are Python's:
 
 ## The parser
 
-`parse_forge_raw(raw, repository, queried_commit)` takes `&Value` arguments, because callers
-pass reported JSON. It reproduces Python's behaviour for any JSON value, in this order:
+`parse_forge_raw(raw, repository, queried_commit, owner_type=None)` takes `&Value` arguments,
+because callers pass reported JSON. It reproduces Python's behaviour for any JSON value, in this order:
 
 1. The regular expressions run on `value or ""`. A truthy non-`str` is a `TypeError`. A
    falsy value fails the match, and the message shows its `repr`: `None`, `False`, `0`,
@@ -137,9 +154,19 @@ pass reported JSON. It reproduces Python's behaviour for any JSON value, in this
 `_derive` reads `str()` of the state, the 40-hex head and an `int` number that is not a
 `bool`. Its `reviews` are the record's value, or `[]` when falsy. The decision is
 `reviewDecision or None`, checked against the set of the three decisions, so a list or a dict
-is the `TypeError` of an unhashable set element. The carrying review is the last review whose
-`state == decision` (with `None`, a missing or null state carries), else the last review.
-`checks` is evaluated last.
+is the `TypeError` of an unhashable set element.
+
+Only counted reviews (`_counted_reviews`) are read: a pull-request review counts only when
+its author has write access, the same reviewers GitHub's review decision counts. A review
+counts when it is an object whose `author` is an object with a non-empty `str` `login` and
+whose `authorAssociation` is `OWNER`, or, when `owner_type` is the string `User`,
+`COLLABORATOR` or `MEMBER`. Any other review (a missing or unknown author or association) does
+not count, and a record with 100 or more reviews (a full page of `gh`'s review list, which may
+omit the newest) has none that count. The findings are the `body` of the last counted
+`CHANGES_REQUESTED` review. The carrying review is the last counted review whose
+`state == decision` (with `None`, a missing or null state carries), else the last counted
+review, else none: a review that does not count never sets `review_id`, `reviewed_head` or
+`findings`. `review_decision` stays as GitHub reports it. `checks` is evaluated last.
 
 `_check_state` uppercases with Python's full `str.upper()` (Unicode 16.0 tables in
 `pytables.rs`, `py_upper`): `faılure` (dotless ı) is a failure, and `ſtale` (long s) is

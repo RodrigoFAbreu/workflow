@@ -264,7 +264,7 @@ pub fn review_gate_requirements(inputs: &Value, require: &Value) -> R<Vec<Value>
     Ok(requirements)
 }
 
-/// `_req(requirement_id, met, detail)` (line 1849).
+/// `_req(requirement_id, met, detail)` (line 1852).
 pub fn req(requirement_id: &Value, met: &Value, detail: &Value) -> Value {
     let mut m = Map::new();
     m.insert("id".to_owned(), requirement_id.clone());
@@ -273,7 +273,7 @@ pub fn req(requirement_id: &Value, met: &Value, detail: &Value) -> Value {
     Value::Object(m)
 }
 
-/// `requires_pr_approved(effective)` (line 2031).
+/// `requires_pr_approved(effective)` (line 2034).
 pub fn requires_pr_approved(effective: &Value) -> R<bool> {
     Ok(py_truthy(py_subscript(
         py_subscript(py_subscript(effective, "policy")?, "acceptance")?,
@@ -616,7 +616,7 @@ fn pr_number(fact: &Value) -> R<Value> {
     get_or_null(&or_empty(py_get(fact, "pr")?), "number")
 }
 
-/// `cause_key(cause, fact)` (line 1664): the semantic key of `cause` for `fact`, `None` without a
+/// `cause_key(cause, fact)` (line 1667): the semantic key of `cause` for `fact`, `None` without a
 /// pull-request number.
 pub fn cause_key(cause: &Value, fact: &Value) -> R<Option<String>> {
     let number = pr_number(fact)?;
@@ -656,7 +656,7 @@ pub fn cause_key(cause: &Value, fact: &Value) -> R<Option<String>> {
     key_string(&parts).map(Some)
 }
 
-/// `evidential_causes(position, fact)` (line 1679): the causes a fact evidences at `position`.
+/// `evidential_causes(position, fact)` (line 1682): the causes a fact evidences at `position`.
 pub fn evidential_causes(position: &Value, fact: &Value) -> R<Vec<String>> {
     if position.is_null() || is_str(&get_or_null(fact, "state")?, "none") {
         return Ok(Vec::new());
@@ -685,7 +685,7 @@ pub fn evidential_causes(position: &Value, fact: &Value) -> R<Vec<String>> {
     Ok(causes)
 }
 
-/// `pr_key_actionable(policy, fact, cause)` (line 1697): the one shared reopen predicate.
+/// `pr_key_actionable(policy, fact, cause)` (line 1700): the one shared reopen predicate.
 pub fn pr_key_actionable(policy: &Value, fact: &Value, cause: &Value) -> R<bool> {
     if !fact.is_object() {
         return Ok(false);
@@ -712,7 +712,7 @@ pub fn pr_key_actionable(policy: &Value, fact: &Value, cause: &Value) -> R<bool>
     })
 }
 
-/// `_fact_signature(fact)` (line 1742), the tuple as a list.
+/// `_fact_signature(fact)` (line 1745), the tuple as a list.
 pub fn fact_signature(fact: &Value) -> R<Value> {
     let number = pr_number(fact)?;
     let state = py_subscript(fact, "state")?.clone();
@@ -734,7 +734,7 @@ pub fn fact_signature(fact: &Value) -> R<Value> {
     ]))
 }
 
-/// `pr_query_trigger(state, work_item_id, policy)` (line 1747): whether the Workflow's own query
+/// `pr_query_trigger(state, work_item_id, policy)` (line 1750): whether the Workflow's own query
 /// must run first.
 pub fn pr_query_trigger(state: &Value, work_item_id: &Value, policy: &Value) -> R<bool> {
     if !py_truthy(py_subscript(py_subscript(policy, "pr_review")?, "enabled")?) {

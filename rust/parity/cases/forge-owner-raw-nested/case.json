@@ -1,0 +1,19 @@
+{
+  "id": "forge-owner-raw-nested",
+  "kind": "function",
+  "description": "owner-raw-nested",
+  "function": {
+    "python": "parity_wrappers.forge_parse_owner_raw",
+    "rust_op": "forge.parse_owner_raw",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"isInOrganization\": {\"value\": false}}"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

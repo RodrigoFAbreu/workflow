@@ -621,7 +621,8 @@ pub fn ingest_pr_facts(
             ),
         ));
     }
-    let derived = forge::parse_forge_raw(raw, &repository, &block["queried_commit"])?;
+    // An orchestrator's fact carries no owner type: only the owner's reviews count in it.
+    let derived = forge::parse_forge_raw(raw, &repository, &block["queried_commit"], &Value::Null)?;
     check_fact_head(cx, repo_root, &derived)?;
     let mut evidence = ev::gate_evidence_of(&work_item)?;
     let provenance = obj(vec![
@@ -684,6 +685,9 @@ pub fn store_workflow_pr_fact(
         ("run_ref", run_ref.clone()),
         ("gh_path", py_subscript(query, "gh_path")?.clone()),
         ("gh_sha256", py_subscript(query, "gh_sha256")?.clone()),
+        ("owner_argv", get(query, "owner_argv")?),
+        ("owner_type", get(query, "owner_type")?),
+        ("owner_raw_sha256", get(query, "owner_raw_sha256")?),
     ]);
     let repository = py_subscript(query, "repository")?;
     let queried_commit = py_subscript(query, "queried_commit")?;
@@ -711,7 +715,7 @@ pub fn store_workflow_pr_fact(
 // the cause table over the stored fact
 // ---------------------------------------------------------------------------------------------
 
-/// `actionable_pr_keys(repo_root, state, work_item_id, policy)` (line 1711): `[{cause, key}]` of
+/// `actionable_pr_keys(repo_root, state, work_item_id, policy)` (line 1714): `[{cause, key}]` of
 /// the stored `workflow_gh` fact that are evidentially and policy-actionable and not applied.
 pub fn actionable_pr_keys(
     cx: Gp<'_>,
@@ -750,7 +754,7 @@ pub fn actionable_pr_keys(
     Ok(result)
 }
 
-/// `reopen_candidate(repo_root, state, work_item_id, policy)` (line 1729): the first actionable,
+/// `reopen_candidate(repo_root, state, work_item_id, policy)` (line 1732): the first actionable,
 /// unapplied `{cause, key}` not yet in `reopened_for`, or `None`.
 pub fn reopen_candidate(
     cx: Gp<'_>,
@@ -769,7 +773,7 @@ pub fn reopen_candidate(
     Ok(None)
 }
 
-/// `apply_invalidation(repo_root, state, work_item_id, fact, *, previous=None)` (line 1789):
+/// `apply_invalidation(repo_root, state, work_item_id, fact, *, previous=None)` (line 1792):
 /// `{rule, stays, stale, effect, causes, position}` of the stale-evidence table (tuples as
 /// lists).
 pub fn apply_invalidation(
@@ -865,7 +869,7 @@ fn exc_text(e: &Error) -> String {
     e.message()
 }
 
-/// `_acceptance_registry_requirement(repo_root, work_item)` (line 1853): any exception of the
+/// `_acceptance_registry_requirement(repo_root, work_item)` (line 1856): any exception of the
 /// registry resolution is an unmet requirement naming it.
 fn acceptance_registry_requirement(cx: Gp<'_>, repo_root: &Path, work_item: &Value) -> Value {
     match crate::pure_state::completion::resolve_own_registry_completion_status(
@@ -897,7 +901,7 @@ fn strings_repr(items: &[String]) -> String {
 }
 
 /// `_acceptance_functional(repo_root, work_item_id, work_item, anchor, required_flows)` (line
-/// 1865): `(requirement, obtainable, inputs)`; a record counts only when the identity
+/// 1868): `(requirement, obtainable, inputs)`; a record counts only when the identity
 /// recomputed at its `head` is the anchor's.
 fn acceptance_functional(
     cx: Gp<'_>,
@@ -1037,7 +1041,7 @@ struct PrPart {
 }
 
 /// `_acceptance_pr(repo_root, work_item_id, work_item, anchor, *, require_ci,
-/// requires_pr_approved)` (line 1901).
+/// requires_pr_approved)` (line 1904).
 fn acceptance_pr(
     cx: Gp<'_>,
     repo_root: &Path,
@@ -1227,7 +1231,7 @@ fn acceptance_pr(
     })
 }
 
-/// `_evaluate_acceptance(repo_root, state, work_item_id, work_item, effective)` (line 1968): the
+/// `_evaluate_acceptance(repo_root, state, work_item_id, work_item, effective)` (line 1971): the
 /// keys `evaluate_gate` merges, in the Python's order.
 fn evaluate_acceptance(
     cx: Gp<'_>,
@@ -1538,7 +1542,7 @@ pub fn evaluate_gate(
     Ok(Value::Object(result))
 }
 
-/// `assert_acceptance_evidence_current(repo_root, state, work_item_id)` (line 2016): the
+/// `assert_acceptance_evidence_current(repo_root, state, work_item_id)` (line 2019): the
 /// evaluation when the acceptance gate is `automatic` and `satisfiable`, else
 /// `AcceptanceEvidenceNotCurrentError` naming every unmet requirement.
 pub fn assert_acceptance_evidence_current(
@@ -1578,7 +1582,7 @@ pub fn assert_acceptance_evidence_current(
     Ok(evaluation)
 }
 
-/// `pr_approved_requirements(repo_root, state, work_item_id)` (line 2037): `pr_fact_current` and
+/// `pr_approved_requirements(repo_root, state, work_item_id)` (line 2040): `pr_fact_current` and
 /// `pr_approved` on the stored `workflow_gh` fact, unmet ones included.
 pub fn pr_approved_requirements(
     cx: Gp<'_>,
