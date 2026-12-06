@@ -3718,3 +3718,74 @@ def protocol_utc_now(epoch_seconds):
         return protocol._utc_now()
     finally:
         protocol.datetime = saved
+
+
+# --- workflow_state step 5g, part 2 ------------------------------------------------------------
+# The plan-approval commit verification and journal, the routing, the amendment request, the
+# resumption and the gate-policy adoption (`git5g2-*` cases), answered as `_g5f_frame` frames.
+# The journal's owner token is `secrets.token_hex(16)` drawn from a counter (the shim's
+# `SequenceIds`: `000...01`, `000...02`, ...). `locked` (default true) holds the lifecycle lock
+# around `request_plan_amendment`, as its one caller does.
+
+class _G5g2Tokens:
+    def __init__(self):
+        self.count = 0
+
+    def token_hex(self, nbytes=None):
+        self.count += 1
+        return "%032x" % self.count
+
+
+def g5g2_verify_plan_approval_commit(repo_root, journal, commit, state_path=None, setup=None):
+    return _g5f_frame(repo_root, lambda: ws.verify_plan_approval_commit(
+        Path(repo_root), journal, commit, **_g5f_state_path(state_path)), setup)
+
+
+def g5g2_open_plan_approval_journal(repo_root, kwargs, setup=None):
+    def call():
+        kw = dict(kwargs)
+        for key in ("applicable_paths", "removal_paths"):
+            if key in kw:
+                kw[key] = tuple(kw[key])
+        if "path" in kw:
+            kw["path"] = Path(kw["path"])
+        saved = ws.secrets
+        ws.secrets = _G5g2Tokens()
+        try:
+            return ws.open_plan_approval_journal(Path(repo_root), **kw)
+        finally:
+            ws.secrets = saved
+    return _g5f_frame(repo_root, call, setup)
+
+
+def g5g2_route_work_item(state, config, kwargs, repo_root=None, setup=None):
+    extra = {} if repo_root is None else {"repo_root": Path(repo_root)}
+    return _g5f_frame(repo_root or ".", lambda: ws.route_work_item(state, config, **kwargs, **extra),
+                      setup)
+
+
+def g5g2_request_plan_amendment(repo_root, state, work_item_id, reason, now, locked=True, setup=None):
+    return _g5f_frame(repo_root, lambda: _g5e_locked(
+        repo_root, work_item_id, locked, lambda: ws.request_plan_amendment(
+            state, work_item_id, reason, repo_root=Path(repo_root), now=now)), setup)
+
+
+def _g5g2_witness(repo_root, work_item_id):
+    path = ws.amendment_witness_path(Path(repo_root), work_item_id)
+    return {"witness": path.read_text() if path.exists() else None}
+
+
+def g5g2_request_plan_amendment_transaction(repo_root, work_item_id, reason, now, setup=None):
+    return _g5f_frame(repo_root, lambda: ws.request_plan_amendment_transaction(
+        Path(repo_root), work_item_id, reason, now=now), setup,
+        extra=lambda: _g5g2_witness(repo_root, work_item_id))
+
+
+def g5g2_resume_implementation(repo_root, work_item_id, now, user_confirmation, setup=None):
+    return _g5f_frame(repo_root, lambda: ws.resume_implementation(
+        Path(repo_root), work_item_id, now, user_confirmation), setup)
+
+
+def g5g2_adopt_gate_policy(repo_root, confirmation, now, setup=None):
+    return _g5f_frame(repo_root, lambda: ws.adopt_gate_policy(
+        Path(repo_root), confirmation=confirmation, now=now), setup, observe=True)

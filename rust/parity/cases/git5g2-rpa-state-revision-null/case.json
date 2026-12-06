@@ -1,0 +1,77 @@
+{
+  "id": "git5g2-rpa-state-revision-null",
+  "kind": "function",
+  "description": "rpa-state-revision-null",
+  "function": {
+    "python": "parity_wrappers.g5g2_request_plan_amendment",
+    "rust_op": "git.request_plan_amendment",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "active_work_item_id": "wi",
+      "work_items": {
+        "wi": {
+          "work_item_id": "wi",
+          "work_item_type": "process",
+          "governing_workflow_version": "2.2",
+          "phase": "IMPLEMENTING",
+          "plan_path": "docs/plan.md",
+          "registry_path": "docs/registry.json",
+          "base_commit": "v0",
+          "plan_revision": 3,
+          "plan_approval": {
+            "status": "CURRENT",
+            "approved_review_content_id": "1010c9a7c518727be6a3f4d8ad6d5bb7ab86646bbffdcd71850db816538c90bf",
+            "basis": "EXTERNAL_APPROVE"
+          },
+          "checkpoints": {
+            "CP1": {
+              "status": "COMPLETE"
+            }
+          },
+          "current_checkpoint_id": null,
+          "amendment_history": [],
+          "state_revision": null,
+          "last_transition": "t0"
+        }
+      }
+    },
+    "wi",
+    "needs a change",
+    "2026-06-07T08:09:10Z"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n",
+          "docs/plan.md": "# Plan (Revision 3)\n\nbody\n",
+          "docs/registry.json": "{\n  \"work_item_id\": \"wi\",\n  \"plan_revision\": 3,\n  \"checkpoints\": [\n    {\n      \"id\": \"CP1\"\n    },\n    {\n      \"id\": \"CP2\",\n      \"depends_on\": [\n        \"CP1\"\n      ]\n    }\n  ]\n}\n",
+          "docs/mapping.json": "{\n  \"work_item_id\": \"wi\"\n}\n",
+          ".workflow-manager/installation.json": "{\n  \"workflow_version\": \"2.29.19\"\n}\n"
+        },
+        "message": "c0\n",
+        "tag": "v0"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"active_work_item_id\": \"wi\",\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_id\": \"wi\",\n      \"work_item_type\": \"process\",\n      \"governing_workflow_version\": \"2.2\",\n      \"phase\": \"IMPLEMENTING\",\n      \"plan_path\": \"docs/plan.md\",\n      \"registry_path\": \"docs/registry.json\",\n      \"base_commit\": \"v0\",\n      \"plan_revision\": 3,\n      \"plan_approval\": {\n        \"status\": \"CURRENT\",\n        \"approved_review_content_id\": \"1010c9a7c518727be6a3f4d8ad6d5bb7ab86646bbffdcd71850db816538c90bf\",\n        \"basis\": \"EXTERNAL_APPROVE\"\n      },\n      \"checkpoints\": {\n        \"CP1\": {\n          \"status\": \"COMPLETE\"\n        }\n      },\n      \"current_checkpoint_id\": null,\n      \"amendment_history\": [],\n      \"state_revision\": 4,\n      \"last_transition\": \"t0\"\n    }\n  }\n}\n"
+        },
+        "message": "approve\n\nWorkflow-Plan-Approval: 1010c9a7c518727be6a3f4d8ad6d5bb7ab86646bbffdcd71850db816538c90bf\nWorkflow-Work-Item: wi\n"
+      }
+    ],
+    "checkout": "main"
+  }
+}
