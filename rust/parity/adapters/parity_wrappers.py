@@ -3661,6 +3661,13 @@ def _exception_of(spec):
                                               stderr=_captured_of(cp.get("stderr")))
     if "attach" in spec:
         exc = _exception_of(spec["attach"])
+        if isinstance(exc, _subprocess.CalledProcessError):
+            # setattr would replace what the spec built; Rust keeps the attribute aside (Carried).
+            refused = ("returncode", "cmd", "output", "stdout", "stderr")
+            for name in spec["attrs"]:
+                if name in refused:
+                    raise LookupError("attribute " + name + " of a called_process is outside the "
+                                      "exception-spec domain of the parity wrappers")
         for name, value in spec["attrs"].items():
             setattr(exc, name, value)
         return exc

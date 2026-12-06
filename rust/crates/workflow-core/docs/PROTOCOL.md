@@ -273,7 +273,12 @@ where JSON carries its arguments and result (`state_identity`, `_plan_review_rou
   are not in the modules the Python wrapper searches. Both wrappers refuse these 13 alike, an
   exception frame `LookupError: exception class <name> is outside the exception-spec domain of the
   parity wrappers` (a `CalledProcessError` is built with `called_process`), and an unknown class is
-  `LookupError: unknown exception class <name>` on both;
+  `LookupError: unknown exception class <name>` on both. An `attach` over a `called_process`
+  (also through nested `attach`) may not name `returncode`, `cmd`, `output`, `stdout` or
+  `stderr`: Python's `setattr` replaces what the spec built, Rust's `Error::Carried` keeps the
+  attribute aside. Both wrappers refuse alike, `LookupError: attribute <name> of a called_process
+  is outside the exception-spec domain of the parity wrappers` (cases `*-attach-cp-refused-*`, one
+  per name, in `protocol-p2-native-of` and `protocol-p3-refusal-detail`);
 - `head_commit` and `basis` take `Path(repo_root)` (the shim applies `str(PurePosixPath(...))`);
 - `_utc_now` runs with the module's `datetime` replaced by one whose `now()` answers the case's
   epoch second; Rust uses `FixedClock`.
@@ -463,9 +468,9 @@ into a check result first), so the `b'...'` form is pinned through `_refusal_det
 
 ### Evidence of slice P3
 
-- **Cases.** 411 function cases: `op-verify` 100, `read-state-and-config` 65, `prove` 52,
-  `validate-review-round-counts` 43, `default-version-check` 42, `refusal-detail` 41,
-  `is-check-refusal` 26, `start-descendant` 22, `load-valid-state` 14, `check` 6; 405 PASS and 6
+- **Cases.** 417 function cases: `op-verify` 101, `read-state-and-config` 65, `prove` 52,
+  `validate-review-round-counts` 43, `default-version-check` 42, `refusal-detail` 46,
+  `is-check-refusal` 26, `start-descendant` 22, `load-valid-state` 14, `check` 6; 411 PASS and 6
   DIVERGED. The full pre-trim set was 479 (commits "record the full pre-trim parity case set of
   slice P3" and "add 16 cases to the full slice P3 set"). The trim keeps every boundary-value case
   (null, bool, 0, negative and big ints, empty, multibyte, control-character and space-padded
@@ -481,11 +486,13 @@ into a check result first), so the `b'...'` form is pinned through `_refusal_det
   (the lock's open flags and lock mode, the error mappings and their `native`, falsy handling,
   type checks, hashing skipped, `&&`/`||`, check and evaluation order, short-circuits, the
   `checks[:4]` boundary, separators, `repr` vs `str`, bytes vs text), run with `parity.py check`.
-  The full set kills 68 and the kept set the same 68. The four survivors are unobservable through
-  a case: the lock taken exclusive instead of shared (no case holds a concurrent lock; the unit
-  test `the_state_read_shares_the_lock_and_never_creates_it` covers it); the active item's phase
-  compared without hashing (the checkpoint check hashes the same phase next, with the same
-  `TypeError`); `protocol_ready` over checks 1-3 instead of 1-4 (`active_item_resolvable` fails only
+  The full set kills 69 and the kept set the same 69 (`ov-active-phase-unhashed` is killed by
+  `protocol-p3-op-verify-active-list-earlier-dict`: a state whose item `a` has a dict phase and
+  whose active item `b` a list phase, where `validate_state` refuses and Python then raises the
+  `TypeError` for `list` at the active check, not the one for `dict` at item `a`). The three
+  survivors are unobservable through a case: the lock taken exclusive instead of shared (no case
+  holds a concurrent lock; the unit test `the_state_read_shares_the_lock_and_never_creates_it`
+  covers it); `protocol_ready` over checks 1-3 instead of 1-4 (`active_item_resolvable` fails only
   where `validate_state` has already refused or raised); a refusal raised by the gate policy's
   `verify_check` propagated instead of failing the check (`effective_policy` turns every failure
   of a buildable repository into a result; only a damaged object store raises).
@@ -515,9 +522,11 @@ Run each under the D-013 memory cap with `TMPDIR` and every output outside the r
   pre-trim set from the commit "add 16 cases to the full slice P3 set" into a directory of its own
   and compare.
 - `run_mutants.py rust/parity/cases WORKDIR OUT.json [mutant ...]` copies `rust/`, `scripts/` and
-  the `protocol-p3-*` cases to WORKDIR (outside the checkout), applies each mutant of `mutants.py`
+  the `protocol-p3-*` cases to WORKDIR (outside the checkout: it refuses a WORKDIR inside it,
+  checked with `sys.exit`, so `python3 -O` does not drop it; from a clone, name a directory beside
+  the clone or under the run's scratch, never one under the clone), applies each mutant of `mutants.py`
   in turn, rebuilds the shim and runs `parity.py check` on the copied cases; a mutant with an empty
-  list survives (68 of 72 killed). Run it on the pre-trim set as well.
+  list survives (69 of 72 killed). Run it on the pre-trim set as well.
 - `fuzz.py FAMILY N SEED` (FAMILY `detail`, `counts`, `check`, `read`, `prove`, `verify`; N at most
   20,000; seed 20261206 above) needs the debug shim and prints the mismatch count; wrap it in
   `timeout`.

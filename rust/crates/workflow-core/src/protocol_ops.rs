@@ -257,6 +257,18 @@ fn exception_of(spec: &Value) -> Result<Option<Raised>, SpecError> {
             .get("attrs")
             .and_then(Value::as_object)
             .ok_or("attach needs an attrs object")?;
+        if e.is_called_process() {
+            // Python's `setattr` would replace what the spec built; here an attribute is kept
+            // aside, so both wrappers refuse alike (see the spec domain above).
+            if let Some(name) = attrs
+                .keys()
+                .find(|n| ["returncode", "cmd", "output", "stdout", "stderr"].contains(&n.as_str()))
+            {
+                return Err(SpecError::Refused(format!(
+                    "attribute {name} of a called_process is outside the exception-spec domain of the parity wrappers"
+                )));
+            }
+        }
         for (name, value) in attrs {
             // A shim process is short-lived: the attribute names live as long as it does.
             let name: &'static str = Box::leak(name.clone().into_boxed_str());
