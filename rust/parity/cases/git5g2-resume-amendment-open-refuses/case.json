@@ -1,0 +1,45 @@
+{
+  "id": "git5g2-resume-amendment-open-refuses",
+  "kind": "function",
+  "description": "resume-amendment-open-refuses",
+  "function": {
+    "python": "parity_wrappers.g5g2_resume_implementation",
+    "rust_op": "git.resume_implementation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "2026-03-04T05:06:07Z",
+    "resumption of wi"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    }
+  ],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n",
+          "docs/plan.md": "# Plan (Revision 3)\n\nbody\n",
+          "docs/registry.json": "{\n  \"work_item_id\": \"wi\",\n  \"plan_revision\": 3,\n  \"checkpoints\": [\n    {\n      \"id\": \"CP1\"\n    },\n    {\n      \"id\": \"CP2\",\n      \"depends_on\": [\n        \"CP1\"\n      ]\n    }\n  ]\n}\n",
+          "docs/mapping.json": "{\n  \"work_item_id\": \"wi\"\n}\n",
+          ".workflow-manager/installation.json": "{\n  \"workflow_version\": \"2.29.19\"\n}\n",
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_id\": \"wi\",\n      \"work_item_type\": \"process\",\n      \"governing_workflow_version\": \"2.2\",\n      \"phase\": \"AWAITING_FUNCTIONAL_REVIEW\",\n      \"registry_path\": \"docs/registry.json\",\n      \"plan_approval\": {\n        \"status\": \"CURRENT\",\n        \"basis\": \"EXTERNAL_APPROVE\",\n        \"review_content_manifest\": [\n          {\n            \"path\": \"docs/plan.md\",\n            \"exists\": true,\n            \"mode\": \"100644\",\n            \"blob\": \"fd34ce0a71736f5d4283c393e4791568139e635f\"\n          },\n          {\n            \"path\": \"docs/registry.json\",\n            \"exists\": true,\n            \"mode\": \"100644\",\n            \"blob\": \"72c02bdff01c4c62bd9c85bd048e2d5c28bff2bc\"\n          },\n          {\n            \"path\": \"docs/mapping.json\",\n            \"exists\": true,\n            \"mode\": \"100644\",\n            \"blob\": \"991a06324806feb736251c8b30d22c84c987d5fe\"\n          }\n        ]\n      },\n      \"technical_approval\": {\n        \"status\": \"CURRENT\",\n        \"basis\": \"EXTERNAL_APPROVE\"\n      },\n      \"checkpoints\": {\n        \"CP1\": {\n          \"status\": \"COMPLETE\"\n        }\n      },\n      \"amendment_history\": [\n        {\n          \"amendment_id\": \"0\",\n          \"requested_at\": \"t1\",\n          \"reason\": \"a\",\n          \"resolved_at_plan_revision\": null\n        }\n      ],\n      \"state_revision\": 4,\n      \"last_transition\": \"t0\"\n    }\n  }\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "checkout": "main"
+  }
+}

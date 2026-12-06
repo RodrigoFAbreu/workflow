@@ -1,0 +1,39 @@
+{
+  "id": "git5g2-route-id-null",
+  "kind": "function",
+  "description": "route-id-null",
+  "function": {
+    "python": "parity_wrappers.g5g2_route_work_item",
+    "rust_op": "git.route_work_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "work_items": {}
+    },
+    {
+      "default_workflow_version": "2.2",
+      "supported_versions": [
+        "1",
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "work_item_id": null,
+      "work_item_type": "process",
+      "work_item_kind": "process",
+      "plan_path": "docs/plan.md",
+      "registry_path": "docs/registry.json",
+      "plan_revision": 1,
+      "now": "2026-05-06T07:08:09Z"
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
