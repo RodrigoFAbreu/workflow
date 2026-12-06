@@ -282,7 +282,7 @@ fn sorted_strs(items: &[&str]) -> Value {
 /// `op_describe(repo_root, args)`: the `describe` operation's result. Neither argument is read.
 pub fn op_describe() -> Value {
     let Lit::Seq(items) = k::SUPPORTED_PROTOCOL_MAJORS else {
-        unreachable!("SUPPORTED_PROTOCOL_MAJORS is a frozenset")
+        unreachable!("SUPPORTED_PROTOCOL_MAJORS is a tuple")
     };
     let mut majors: Vec<i64> = items
         .iter()

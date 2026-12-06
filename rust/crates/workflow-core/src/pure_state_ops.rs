@@ -9,19 +9,17 @@ use std::path::Path;
 use serde_json::{json, Map, Value};
 
 use crate::errors::{is_workflow_class, WorkflowError};
-use crate::fingerprint_ops::Frame;
-use crate::json::compact_sorted_bytes;
+use crate::fingerprint_ops::{json_frame_or_refusal, Frame};
 use crate::pure_state::{
     bundle_generation as bg, config, confirmation, literals, paths, registry, verifier, views,
 };
 
 pub(crate) type BadArgs = String;
 
+/// The `#json` frame of `v`, or the writer's exception frame for a value it refuses (see
+/// [`crate::fingerprint_ops::json_frame_or_refusal`]).
 pub(crate) fn json_frame(v: &Value) -> Frame {
-    Frame {
-        tag: "json",
-        payload: compact_sorted_bytes(v).expect("a frame value holds no float"),
-    }
+    json_frame_or_refusal(v)
 }
 
 pub(crate) fn str_frame(s: impl Into<String>) -> Frame {

@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p2-native-of-spec-refused-key-error",
+  "kind": "function",
+  "description": "a KeyError spec: both wrappers refuse the class alike (N2)",
+  "function": {
+    "python": "parity_wrappers.protocol_native_of",
+    "rust_op": "protocol.native_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "class": "KeyError",
+      "message": "x"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

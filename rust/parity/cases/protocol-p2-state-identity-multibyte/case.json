@@ -1,0 +1,28 @@
+{
+  "id": "protocol-p2-state-identity-multibyte",
+  "kind": "function",
+  "description": "multibyte",
+  "function": {
+    "python": "workflow_protocol.state_identity",
+    "rust_op": "protocol.state_identity",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "é２",
+    {
+      "schema_version": 1,
+      "work_items": {
+        "é２": {
+          "t": "é😀 ",
+          "c": "\u0000\u001f\"\\"
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,29 @@
+{
+  "id": "protocol-p2-work-item-of-id-dict",
+  "kind": "function",
+  "description": "id-dict",
+  "function": {
+    "python": "parity_wrappers.protocol_work_item_of",
+    "rust_op": "protocol.work_item_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "a": {
+          "phase": "PLANNING",
+          "n": 1
+        }
+      }
+    },
+    {
+      "a": 1
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -533,12 +533,14 @@ pub fn origination_reference_commits(
             cmd,
             stdout,
             stderr,
+            positional_output,
         }) => {
             let exc = GitError::CalledProcess {
                 returncode,
                 cmd,
                 stdout,
                 stderr,
+                positional_output,
             };
             let mut evidence = Map::new();
             evidence.insert(

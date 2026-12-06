@@ -1,0 +1,41 @@
+{
+  "id": "protocol-p2-basis-no-repo",
+  "kind": "function",
+  "description": "no-repo",
+  "function": {
+    "python": "parity_wrappers.protocol_basis",
+    "rust_op": "protocol.basis",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 3,
+      "work_items": {
+        "wi-1": {
+          "phase": "IMPLEMENTING",
+          "state_revision": 4,
+          "checkpoints": {
+            "cp-2": {
+              "status": "COMPLETE"
+            },
+            "cp-10": {
+              "status": "PENDING"
+            },
+            "cp-1": {
+              "status": "IN_PROGRESS",
+              "x": 1
+            }
+          }
+        }
+      }
+    },
+    "wi-1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

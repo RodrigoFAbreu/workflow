@@ -1,0 +1,19 @@
+{
+  "id": "protocol-p2-utc-now-now-ish",
+  "kind": "function",
+  "description": "now-ish",
+  "function": {
+    "python": "parity_wrappers.protocol_utc_now",
+    "rust_op": "protocol._utc_now",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    1796515200
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -247,7 +247,8 @@ are `g5c_*`, and the cases are `rust/parity/cases/git5c-*`. Each doc comment nam
 
 - **Held back:** `_static_import_closure` (workflow_state.py:13194) calls `ast.parse` and
   `ast.walk` over the verifier sources, a Python source parser with CPython's `SyntaxError` text
-  that no slice ports. Its callee `_follow_import_name` is ported (`follow_import_name`).
+  that no slice ported then (it is ported in step 5g, part 1, over `workflow-pyast`). Its callee
+  `_follow_import_name` is ported (`follow_import_name`).
 - **Nothing was ported twice.** The 3c helpers (`parse_state_writer_declarations`,
   `build_verifier_driver`, `validate_claim`, `plain_command_state`, `item_view`, `default_config`,
   `bundle_generation_*`, the literals, `require_state_revision_step`, ...), the 3d primitives
@@ -732,6 +733,144 @@ reached through the end of the 5e dispatch). The Python wrappers are `g5f_*` and
 - **DIV sites.** No new site: no set of `str` is iterated in hash order (the frozenset tests are
   membership only, `sorted()` everywhere else); floats and lone surrogates stay outside the domain
   (`DIV-FLOAT`, `DIV-LONE-SURROGATE`).
+
+## Step 5g, part 1: the verifier closure and the completion obligations
+
+Two modules port the six functions of slice 5g's first part (each doc comment names its Python line,
+Workflow 2.29.19): `src/git_transitions_5g.rs` (`_static_import_closure`, `_resolve_one_obligation`,
+`resolve_completion_obligations`, `completion_obligations_satisfied`, `work_item_completion_status`,
+`complete_work_item` and the `ObligationVerdict` named tuple) and `src/linecache.rs` (the
+`warnings.showwarning` of the closure's parse and the `linecache` it reads the source line with).
+`src/git_transitions_5g_ops.rs` holds the shim ops `git.<function>` (reached through the end of
+the 5f dispatch); the Python wrappers are `g5g_*` and the cases `rust/parity/cases/git5g-*`.
+The verifier helpers the closure and the obligation call (`_follow_import_name`,
+`_execute_verifier_isolated`, `discover_state_writers`, `_run_verifier_driver`) were already
+ported in 5c.
+
+- **The parse.** `_static_import_closure` parses each blob with `workflow_pyast::parse(text,
+  path)` (D-017) and walks the AST in `ast.walk` order with `pyast_ops::closure_payload`, the
+  payload the `pyast.parse` op answers. A `SyntaxError` (or subclass) is
+  `VerifierClosureUnresolvableError` with its `str()`; any other failure of the parse (the
+  `MAXSTACK` `MemoryError` "Parser stack overflowed - Python source too complex to parse")
+  passes through, as Python's `except SyntaxError` lets it, and reaches the caller with its class
+  and text. The text is the strict UTF-8, newline-translated output of `git show` (the 4a
+  `hardened_run`), so a non-UTF-8 blob is `UnicodeDecodeError` before any parse. A deep AST is
+  `DIV-PYAST-AST-DEPTH` (no case).
+- **Warnings.** Every `SyntaxWarning` of a parse (a failed one included) is shown, in emission
+  order, before the parse's result is used, through the `ShowWarning` seam: `Warning::format`'s
+  line, then two spaces and the line `linecache.getline(path, lineno)` answers, stripped with
+  `str.strip()` (`py_strip`), when it is not empty (a blank line prints as two spaces).
+  `StderrWarnings` writes to stderr with the process's `Linecache` and an explicit working
+  directory; `RecordedWarnings` keeps the text for unit tests. Python prints every warning of
+  every parse (the default filters, `PyErr_WarnExplicitObject` with no registry), so a closure
+  resolved for two obligations prints its warnings twice.
+- **`linecache`.** `Linecache` keeps a read for the life of the process (a failure is not kept, as
+  `updatecache` caches only lines it read), keyed by the path the name resolves to against the
+  working directory given (absolute names as they are; Python keys by the name, against the one
+  working directory of its process); `""`, `<...>` and `<frozen ...>` read
+  nothing, a NUL in the name reads nothing (`os.stat`'s `ValueError`), a directory reads nothing
+  (`IsADirectoryError`). The file is read as `tokenize.open` reads it: a UTF-8 BOM, the PEP 263
+  cookie of the first line, or of the second when the first is blank or a comment (`cookie_re`,
+  `blank_re`, `_get_normal_name`, then `codecs.lookup`'s lowercasing, `normalize_encoding` and the
+  alias and module names of `encodings` that resolve to `utf-8` or `iso8859-1`, generated into
+  `src/linecache_codecs.rs` by `rust/codegen/gen_linecache_codecs.py` and checked by
+  `tests/linecache_codecs.rs`; the BOM test compares the normal name with `utf-8`, so `utf8`
+  after a BOM reads nothing), the NUL check and the decode check of `detect_encoding`, then a
+  strict decode with universal newlines (`\r\n` and `\r` become `\n`; `readlines()` splits only on
+  `\n`, so U+2028 stays inside a line), an empty file is `['\n']` and a last line gets its `\n`.
+  Its domain is the register entry `DIV-LINECACHE-ENV`: no `sys.path` search (in production
+  `sys.path[0]` is the installed `scripts/`, and the closure's names are repository-relative
+  `scripts/x.py`, so a hit there needs a `scripts/scripts/x.py`), no archive importer, a cookie
+  naming another codec reads nothing (repository content: `git5g-closure-warn-disk-iso-8859-15-
+  cookie-divergence` pins it), no `PYTHONWARNINGS`/`-W` filter (none is set by any
+  Workflow command), and a FIFO or device is never opened.
+- **`repr(exc)`.** `_resolve_one_obligation` reports any failure of the identity recomputation as
+  `{exc!r}`. `wferr::Error::py_repr` gives `BaseException.__repr__` for the classes that reach it:
+  `CalledProcessError(rc, [cmd])` for `check=True` and `CalledProcessError(rc, [args], stdout,
+  stderr)` for `_hardened_run*`, which pass the outputs positionally (`GitError::CalledProcess`'s
+  `positional_output`, set by `hardened_run` and `hardened_run_bytes`), `TimeoutExpired([cmd], timeout)`, a spawn `OSError` as
+  `Class(errno, 'strerror')`, `UnicodeDecodeError('utf-8', b'<object>', start, end, 'reason')`,
+  `KeyError(<key repr>)`, `JSONDecodeError('...')` and `Class('message')` for the rest. Exceptions
+  raised with other arguments carry them as `WorkflowError::with_args_repr`:
+  `InvalidWorkItemIdError(5)`, `InvalidWorkItemTypeError(3)` (the validators raise with the value
+  itself), and the decode errors of `json.loads(bytes)` (the object is the text after a UTF-8 BOM).
+  Each class is pinned against live Python by `wferr`'s unit test.
+- **Shared-code edits.** `GitError::Decode` keeps the undecoded bytes (`Decode(error, object)`;
+  the six construction and match sites); `GitError::CalledProcess` has `positional_output`
+  (`GitError::raised_positionally`); `WorkflowError::with_args_repr` and `ARGS_REPR`;
+  `fingerprint::validate_work_item_id`/`validate_work_item_type` and `fingerprint_git`'s
+  `json.loads(bytes)` attach their arguments; `pyast_ops::closure_payload`,
+  `gate_policy_evidence_git::argv_item` and `git_transitions_5c::conformance_of` became
+  `pub(crate)`.
+- **Git calls.** Through the 4a seam with the Python's argv: `cat-file -e <commit>:<path>` and
+  `--no-replace-objects show <commit>:<path>` (closure), `--no-replace-objects cat-file blob
+  <approval>:docs/ai-workflow/WORKFLOW_STATE.json` (a `CalledProcessError` and a `JSONDecodeError`
+  are `VERIFIER_UNAPPROVED`; a decode error propagates), `rev-parse HEAD`
+  (`resolve_completion_obligations`; a `CalledProcessError` is `UNRESOLVABLE` for every id), and
+  the 4b/5c helpers' (`ls-tree`, `merge-base --is-ancestor`, `log base..head`, `hash-object`). The
+  isolated verifier runs the first `python3` of `PATH` as 5c's does.
+- **Seams.** `ObligationSeams { git, python, temp, warn }` travels down from
+  `complete_work_item`. No clock and no id: `now` is the caller's.
+- **Typed parameters and D-011.** The work item, the state and an obligation id are decoded
+  values: `work_item["work_item_id"]` is Python's subscript (`KeyError`, the list/str
+  `TypeError`), an unhashable id is the `dict.get` `TypeError`, the committed state's `.get`
+  chain is Python's (`AttributeError` on a non-dict, `(x or {})` for a falsy owner), the live
+  and durable records compare with `py_eq` (`True == 1`, a missing field equals `null`),
+  `{entry.get("path"): entry}` hashes each path (`TypeError` for a list) and the last entry of a
+  path wins, the verifier's `failing_assertions` go through `tuple()` (`py_iter`: a str's
+  characters, a dict's keys, `TypeError` for an int or `None`), and the registry's ids are hashed
+  as they are added to the set, then `sorted()` over CPython's set order (`setorder`, int/bool/
+  `None` emulated exactly; ids mixing a `str` with a non-`str` are a `DIV-HASH-SEED-ORDER` site).
+  A `base_commit` reaching the census's `ls-tree` goes through `argv_item`. `complete_work_item`'s
+  `work_item_id` and `now` and the `commit` of `_resolve_one_obligation` are `&str` (a command line
+  value and a `rev-parse` answer). A non-`str` obligation id is a dict key held as its
+  `json.dumps` text in `completion_obligations_accepted` (`DIV-NONSTR-KEYS`); it never reaches
+  the record, since such an id is never bound to a conformance and so never `PASS`.
+- **Key order.** `ObligationVerdict::as_dict` is the named tuple's field order, pinned against
+  `json.dumps(indent=2, ensure_ascii=False)` of live Python by a unit test; `complete_work_item`
+  sets the existing keys in place and appends `completion_obligations_accepted`. 10 `*-key-order`
+  twins run selected cases with `PARITY_KEY_ORDER`.
+- **Statements no input reaches (1 of 152).** `_resolve_one_obligation`'s
+  `verifier dependency ... absent at` refusal (13562): every closure path was checked with
+  `cat-file -e` before it was queued (the entry by the closure, a module by
+  `_follow_import_name`), so `ls-tree` finds it; a path that is a tree at the commit passes
+  `cat-file -e` but its `git show` text (`tree <rev>:<path>` and the names) never parses, so the
+  closure refuses it first.
+- **Timing.** The closure over the real Workflow scripts (`workflow_state.py` and the five modules
+  it imports, 1.6 MB) takes 0.59 s with a release build and 1.07 s with a debug build, against
+  0.40 s for Python (interpreter start and the import of `workflow_state` included). No case
+  commits those files (1.6 MB of fixture).
+- **Cases.** 328 `git5g-*` cases in the full set (committed first, so the dropped
+  ones stay recoverable in the history), 294 after the trim of 34: a case is dropped when another
+  case has the same set of Python arcs and the same output (ids masked), unless its name marks a
+  boundary value or a byte shape (the 5f list plus `-cr`, `-non-utf8`, `-isspace`, `-unreadable`),
+  is a `-key-order` twin, or is the only case that kills a mutant (6 cases). The kept set: 84
+  closure cases (36 of them warning cases: the line on disk present, absent, a directory, a
+  symlink, unreadable, shorter, blank, whitespace only, with CR, CRLF, U+2028, a BOM, latin-1 and
+  utf-8 cookies on the first or the second line, an unknown cookie, NUL bytes, undecodable bytes,
+  a warning before a refusal), 124 `_resolve_one_obligation` cases, 35
+  `resolve_completion_obligations`, 8 `completion_obligations_satisfied`, 8
+  `work_item_completion_status` and 35 `complete_work_item` cases. The obligation fixtures follow
+  `_ObligationFixture` of `workflow_state_completion_obligations_test.py` (a stub
+  `scripts/workflow_state.py` whose `verify_wfo_*` the isolated verifier really runs). Python
+  coverage of the six functions (line and arc trace of the Python side of every case, nested code
+  included): 151 of 152 statements and 326 arcs with the full set, the same after the trim (the
+  one statement is above). 139 hand-written Rust mutants (operators, boundaries, type checks,
+  order, refusal classes, texts, key order, `linecache`'s reading and caching, `py_repr`), all
+  compiling: the full set kills 131 and the kept set the same 131; 7 are killed only by the unit
+  tests (`linecache`'s name, FIFO and cache rules and the final newline, which `str.strip()`
+  removes before printing, and two `py_repr` shapes no case reaches); one is equivalent over the
+  whole domain: `_resolve_one_obligation`'s `_is_ancestor` test, since the approval commit comes
+  from `git log base..commit` and so is an ancestor of `commit` (the same as 5f's
+  `implementing_entry_status`).
+  After the cross-review, 12 cases were added (the cookie aliases `utf8`, `U8`, `cp65001`,
+  `latin1`, `L1`, `8859`, `CP819`, `iso.8859.1`, `utf.8`, `utf8-`, a BOM before `utf8`, and the
+  `DIV-LINECACHE-ENV` divergence case): 306 cases in all.
+- **Unit tests.** `linecache.rs` (the `DIV-LINECACHE-ENV` pins: a file only under
+  `scripts/scripts/` is not read, cookies outside the two families, the process-lifetime cache
+  and an uncached failure, a FIFO that is never opened, names Python never reads, `tokenize.open`'s
+  line handling, the warning text), `git_transitions_5g.rs` (the verdict's field order, the key
+  text of a non-`str` id) and `wferr.rs` (`py_repr` per class against live Python).
 
 ## Step 5g, part 2: the plan-approval commit and journal, the routing, the amendment request, the resumption and the adoption
 

@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p2-native-of-newline-message",
+  "kind": "function",
+  "description": "newline-message",
+  "function": {
+    "python": "parity_wrappers.protocol_native_of",
+    "rust_op": "protocol.native_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "class": "ValueError",
+      "message": "a\nb\u0000c"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

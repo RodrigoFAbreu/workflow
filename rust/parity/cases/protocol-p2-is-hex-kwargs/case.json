@@ -1,0 +1,20 @@
+{
+  "id": "protocol-p2-is-hex-kwargs",
+  "kind": "function",
+  "description": "kwargs",
+  "function": {
+    "python": "workflow_protocol._is_hex",
+    "rust_op": "protocol._is_hex",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "value": "0123456789abcdef0123456789abcdef01234567",
+    "length": 40
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

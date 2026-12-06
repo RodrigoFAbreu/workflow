@@ -1,0 +1,24 @@
+{
+  "id": "protocol-p2-review-round-implementation-str",
+  "kind": "function",
+  "description": "implementation-str",
+  "function": {
+    "python": "workflow_protocol._review_round",
+    "rust_op": "protocol._review_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "implementation_revision": "3",
+      "review_round_counts": null
+    },
+    null,
+    null
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
