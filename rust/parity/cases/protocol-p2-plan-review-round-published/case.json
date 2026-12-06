@@ -1,0 +1,23 @@
+{
+  "id": "protocol-p2-plan-review-round-published",
+  "kind": "function",
+  "description": "published",
+  "function": {
+    "python": "workflow_protocol._plan_review_round",
+    "rust_op": "protocol._plan_review_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "plan_review_binding": {
+        "status": "PUBLISHED"
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

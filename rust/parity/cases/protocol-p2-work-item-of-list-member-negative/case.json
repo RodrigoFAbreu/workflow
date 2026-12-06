@@ -1,0 +1,25 @@
+{
+  "id": "protocol-p2-work-item-of-list-member-negative",
+  "kind": "function",
+  "description": "list-member-negative",
+  "function": {
+    "python": "parity_wrappers.protocol_work_item_of",
+    "rust_op": "protocol.work_item_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": [
+        -1,
+        "x"
+      ]
+    },
+    -1
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

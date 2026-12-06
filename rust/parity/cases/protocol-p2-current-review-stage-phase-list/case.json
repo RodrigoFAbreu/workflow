@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p2-current-review-stage-phase-list",
+  "kind": "function",
+  "description": "phase-list",
+  "function": {
+    "python": "workflow_protocol._current_review_stage",
+    "rust_op": "protocol._current_review_stage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "AWAITING_LOCAL_PLAN_REVIEW"
+    ],
+    "1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

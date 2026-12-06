@@ -1,0 +1,29 @@
+{
+  "id": "protocol-p2-role-round-kwargs",
+  "kind": "function",
+  "description": "kwargs",
+  "function": {
+    "python": "workflow_protocol._role_round",
+    "rust_op": "protocol._role_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "work_item": {
+      "review_round_counts": {
+        "plan": {
+          "local": 1,
+          "external": 2
+        },
+        "implementation": null
+      }
+    },
+    "stage": "plan",
+    "role": "external"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

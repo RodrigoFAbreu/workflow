@@ -1,0 +1,27 @@
+{
+  "id": "protocol-p2-basis-checkpoints-true",
+  "kind": "function",
+  "description": "checkpoints-true",
+  "function": {
+    "python": "parity_wrappers.protocol_basis",
+    "rust_op": "protocol.basis",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_items": {
+        "a": {
+          "checkpoints": true
+        }
+      }
+    },
+    "a"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

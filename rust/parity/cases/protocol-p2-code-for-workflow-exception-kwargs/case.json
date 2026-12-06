@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p2-code-for-workflow-exception-kwargs",
+  "kind": "function",
+  "description": "kwargs",
+  "function": {
+    "python": "parity_wrappers.protocol_code_for_workflow_exception",
+    "rust_op": "protocol.code_for_workflow_exception",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "exc": {
+      "class": "UnknownFeedbackLayoutError",
+      "message": "layout?"
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

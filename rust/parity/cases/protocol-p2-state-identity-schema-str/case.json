@@ -1,0 +1,45 @@
+{
+  "id": "protocol-p2-state-identity-schema-str",
+  "kind": "function",
+  "description": "schema-str",
+  "function": {
+    "python": "workflow_protocol.state_identity",
+    "rust_op": "protocol.state_identity",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi-1",
+    {
+      "schema_version": "3",
+      "work_items": {
+        "wi-1": {
+          "phase": "IMPLEMENTING",
+          "state_revision": 7,
+          "checkpoints": {
+            "cp-2": {
+              "status": "COMPLETE"
+            },
+            "cp-1": {
+              "status": "PENDING"
+            }
+          },
+          "z": [
+            3,
+            2,
+            1
+          ],
+          "a": {
+            "y": 1,
+            "b": null
+          }
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

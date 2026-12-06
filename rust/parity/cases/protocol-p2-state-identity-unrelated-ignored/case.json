@@ -1,0 +1,52 @@
+{
+  "id": "protocol-p2-state-identity-unrelated-ignored",
+  "kind": "function",
+  "description": "unrelated-ignored",
+  "function": {
+    "python": "workflow_protocol.state_identity",
+    "rust_op": "protocol.state_identity",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi-1",
+    {
+      "schema_version": 3,
+      "active_work_item_id": "x",
+      "work_items": {
+        "wi-1": {
+          "phase": "IMPLEMENTING",
+          "state_revision": 7,
+          "checkpoints": {
+            "cp-2": {
+              "status": "COMPLETE"
+            },
+            "cp-1": {
+              "status": "PENDING"
+            }
+          },
+          "z": [
+            3,
+            2,
+            1
+          ],
+          "a": {
+            "y": 1,
+            "b": null
+          }
+        },
+        "x": {
+          "p": 1
+        }
+      },
+      "other": [
+        1
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

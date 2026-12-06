@@ -1,0 +1,32 @@
+{
+  "id": "protocol-p2-role-round-both-stages",
+  "kind": "function",
+  "description": "both-stages",
+  "function": {
+    "python": "workflow_protocol._role_round",
+    "rust_op": "protocol._role_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "review_round_counts": {
+        "plan": {
+          "local": 0,
+          "external": 0
+        },
+        "implementation": {
+          "external": 1000000000000000000000000000000,
+          "local": 3
+        }
+      }
+    },
+    "implementation",
+    "external"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

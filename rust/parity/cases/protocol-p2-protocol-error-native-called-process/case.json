@@ -1,0 +1,30 @@
+{
+  "id": "protocol-p2-protocol-error-native-called-process",
+  "kind": "function",
+  "description": "native-called-process",
+  "function": {
+    "python": "parity_wrappers.protocol_protocol_error",
+    "rust_op": "protocol.ProtocolError",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "refused",
+    "x",
+    {
+      "called_process": {
+        "returncode": 1,
+        "cmd": [
+          "git",
+          "rev-parse",
+          "HEAD"
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

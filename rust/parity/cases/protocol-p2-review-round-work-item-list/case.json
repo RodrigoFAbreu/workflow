@@ -1,0 +1,21 @@
+{
+  "id": "protocol-p2-review-round-work-item-list",
+  "kind": "function",
+  "description": "work-item-list",
+  "function": {
+    "python": "workflow_protocol._review_round",
+    "rust_op": "protocol._review_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [],
+    "AWAITING_LOCAL_PLAN_REVIEW",
+    "2.2"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
