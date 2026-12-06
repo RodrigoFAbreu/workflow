@@ -1,7 +1,0 @@
-# Review bundle manifest
-
-stage: implementation
-work_item_id: wi-1
-bundle_id: 8210602309e2861452b2ce0c981e70c1ac128a74c428d63ad5c53cfc89df6789
-review_content_id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-generation_head: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
