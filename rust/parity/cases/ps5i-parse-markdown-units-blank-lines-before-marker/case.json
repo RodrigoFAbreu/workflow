@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-parse-markdown-units-blank-lines-before-marker",
+  "kind": "function",
+  "description": "blank-lines-before-marker",
+  "function": {
+    "python": "parity_wrappers.ps7_parse_markdown_units",
+    "rust_op": "pure_state.parse_markdown_units",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "## S\n\n\n\n<!-- review-material-lifecycle: CURRENT -->\n\nx\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

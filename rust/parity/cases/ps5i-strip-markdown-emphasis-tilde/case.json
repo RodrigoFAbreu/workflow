@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-strip-markdown-emphasis-tilde",
+  "kind": "function",
+  "description": "tilde",
+  "function": {
+    "python": "workflow_state._strip_markdown_emphasis",
+    "rust_op": "pure_state._strip_markdown_emphasis",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "~~strike~~ ~code~"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

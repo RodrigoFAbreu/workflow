@@ -1,0 +1,20 @@
+{
+  "id": "ps5i-find-governing-version-occurrences-wrong-text-allowlisted-int",
+  "kind": "function",
+  "description": "wrong-text-allowlisted-int",
+  "function": {
+    "python": "parity_wrappers.ps7_find_governing_version_occurrences",
+    "rust_op": "pure_state.find_governing_version_occurrences",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "WORKFLOW_V2_AUDIT.md",
+    5
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

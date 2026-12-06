@@ -1,0 +1,22 @@
+{
+  "id": "ps5i-check-marker-presence-plan-sections-names-same-start-d-alpha",
+  "kind": "function",
+  "description": "names-same-start-d-alpha",
+  "function": {
+    "python": "workflow_state.check_marker_presence_plan_sections",
+    "rust_op": "pure_state.check_marker_presence_plan_sections",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "### D-Gamma child\n\nx\n\n### D-Gamma\n\ny\n",
+    [
+      "### D-Alpha"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

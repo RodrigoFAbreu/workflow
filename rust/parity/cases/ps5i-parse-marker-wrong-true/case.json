@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-parse-marker-wrong-true",
+  "kind": "function",
+  "description": "wrong-true",
+  "function": {
+    "python": "workflow_state.parse_marker",
+    "rust_op": "pure_state.parse_marker",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    true
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

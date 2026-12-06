@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-strip-markdown-emphasis-underscore",
+  "kind": "function",
+  "description": "underscore",
+  "function": {
+    "python": "workflow_state._strip_markdown_emphasis",
+    "rust_op": "pure_state._strip_markdown_emphasis",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "snake_case_name and __dunder__"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

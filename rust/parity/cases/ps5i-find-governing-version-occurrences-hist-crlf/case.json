@@ -1,0 +1,20 @@
+{
+  "id": "ps5i-find-governing-version-occurrences-hist-crlf",
+  "kind": "function",
+  "description": "hist-crlf",
+  "function": {
+    "python": "parity_wrappers.ps7_find_governing_version_occurrences",
+    "rust_op": "pure_state.find_governing_version_occurrences",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "doc.md",
+    "## Old\r\n<!-- review-material-lifecycle: HISTORICAL -->\r\n\r\nplan review \"1\", \"2.1\"\r\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

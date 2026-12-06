@@ -1,0 +1,24 @@
+{
+  "id": "ps5i-find-governing-version-occurrences-allowlist-custom-defaults",
+  "kind": "function",
+  "description": "allowlist-custom-defaults",
+  "function": {
+    "python": "parity_wrappers.ps7_find_governing_version_occurrences",
+    "rust_op": "pure_state.find_governing_version_occurrences",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "doc.md",
+    "plan review \"1\", \"2.1\""
+  ],
+  "kwargs": {
+    "allowlist_whole_document": [
+      "WORKFLOW_V2_AUDIT.md"
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

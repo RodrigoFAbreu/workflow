@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-first-nonblank-line-tab-indent",
+  "kind": "function",
+  "description": "tab-indent",
+  "function": {
+    "python": "workflow_state._first_nonblank_line",
+    "rust_op": "pure_state._first_nonblank_line",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "\tx\ny"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

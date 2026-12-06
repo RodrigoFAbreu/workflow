@@ -1,0 +1,22 @@
+{
+  "id": "ps5i-plan-files-advisory-none-empty-list",
+  "kind": "function",
+  "description": "none-empty-list",
+  "function": {
+    "python": "workflow_state.plan_files_advisory",
+    "rust_op": "pure_state.plan_files_advisory",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "",
+    {
+      "checkpoints": []
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
