@@ -251,11 +251,30 @@ fn nothing_staged(git: &dyn GitRunner, repo_root: &Path) -> R<bool> {
     Ok(crate::pyfmt::py_strip(&out).is_empty())
 }
 
+/// `str(value[:12])` as the f-string formats it: a `str` or a list is sliced, a dict is the
+/// `KeyError` of the slice key, any other value is not subscriptable.
+fn slice12(value: &Value) -> R<String> {
+    match value {
+        Value::String(s) => Ok(prefix(s, 12)),
+        Value::Array(items) => Ok(py_str_value(&Value::Array(
+            items.iter().take(12).cloned().collect(),
+        ))),
+        Value::Object(_) => Err(Error::builtin("KeyError", "slice(None, 12, None)")),
+        other => Err(Error::builtin(
+            "TypeError",
+            format!(
+                "'{}' object is not subscriptable",
+                crate::pyfmt::py_type_name(other)
+            ),
+        )),
+    }
+}
+
 /// The floor commit itself, its validation and `clear_caches()`.
 fn commit_floor(cx: Gp<'_>, repo_root: &Path, floor: &Value) -> R<String> {
-    let digest = py_str_value(py_subscript(floor, "digest")?);
-    let subject = format!("chore: record gate policy floor {}", prefix(&digest, 12));
-    let trailer = format!("{GATE_POLICY_FLOOR_TRAILER}: {digest}");
+    let digest = py_subscript(floor, "digest")?;
+    let subject = format!("chore: record gate policy floor {}", slice12(digest)?);
+    let trailer = format!("{GATE_POLICY_FLOOR_TRAILER}: {}", py_str_value(digest));
     run_text(
         cx.git,
         &["git", "commit", "-q", "-m", &subject, "-m", &trailer],
@@ -1234,4 +1253,37 @@ impl ReviewGateStatusSeam for NativeReviewGateStatus<'_> {
 pub fn with_gp<T>(git: &dyn GitRunner, f: impl FnOnce(Gp<'_>) -> T) -> T {
     let cache = GpCache::new();
     f(Gp::new(git, &cache))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn the_subject_digest_is_python_s_slice() {
+        assert_eq!(slice12(&json!("0123456789abcdef")).unwrap(), "0123456789ab");
+        assert_eq!(slice12(&json!("é")).unwrap(), "é");
+        assert_eq!(
+            slice12(&json!([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13])).unwrap(),
+            "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]"
+        );
+        for (v, class, text) in [
+            (json!(5), "TypeError", "'int' object is not subscriptable"),
+            (
+                json!(null),
+                "TypeError",
+                "'NoneType' object is not subscriptable",
+            ),
+            (
+                json!(true),
+                "TypeError",
+                "'bool' object is not subscriptable",
+            ),
+            (json!({"a": 1}), "KeyError", "slice(None, 12, None)"),
+        ] {
+            let e = slice12(&v).unwrap_err();
+            assert_eq!((e.class_name(), e.message().as_str()), (class, text));
+        }
+    }
 }
