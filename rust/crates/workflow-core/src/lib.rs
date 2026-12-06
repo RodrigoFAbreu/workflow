@@ -79,6 +79,9 @@ pub mod fingerprint_constants;
 /// Generated from `workflow_gate_policy.py` by `rust/codegen/gen_workflow_gate_policy_tables.py`.
 #[rustfmt::skip]
 pub mod gate_policy_constants;
+/// Generated from `workflow_protocol.py` by `rust/codegen/gen_workflow_protocol_tables.py`.
+#[rustfmt::skip]
+pub mod protocol_constants;
 
 /// The line every binary prints for `--version`: `<crate name> <version>`.
 pub fn version_line(name: &str, version: &str) -> String {

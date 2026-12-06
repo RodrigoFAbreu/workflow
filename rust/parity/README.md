@@ -342,7 +342,7 @@ installed. Everything Rust reads is the installed `scripts/`: this harness
 (`{WF}/scripts` in the cases, the adapters, `parity.py both`,
 `test_forge_guard.py`), the generators in `rust/codegen/` and the
 `workflow-core` tests that rerun them and compare with the committed tables
-(`python_tables.rs`, `fingerprint_tables.rs`, `gate_policy_tables.rs`), and the
+(`python_tables.rs`, `fingerprint_tables.rs`, `gate_policy_tables.rs`, `protocol_tables.rs`), and the
 cross-language tests that run the Python (`forge_calls.rs`, `forge_python.rs`,
 `git_python_equivalence.rs`, `state_io_cross_language.rs`,
 `gate_policy_evidence_git_calls.rs`, `gate_policy_history_calls.rs`). Nothing
