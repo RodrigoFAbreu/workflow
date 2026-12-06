@@ -1,0 +1,31 @@
+{
+  "id": "git5h-mat-pre-list-post-str",
+  "kind": "function",
+  "description": "mat-pre-list-post-str",
+  "function": {
+    "python": "parity_wrappers.g5h_classify_plan_approval_materialize_target",
+    "rust_op": "git.classify_plan_approval_materialize_target",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    [
+      1
+    ],
+    "x"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "docs/ai-workflow/WORKFLOW_STATE.json",
+        "text": "{\n  \"work_items\": {\n    \"other\": {\n      \"phase\": \"X\"\n    },\n    \"wi\": {\n      \"n\": 1,\n      \"phase\": \"PLAN_REVIEW\"\n    }\n  }\n}\n"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

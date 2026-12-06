@@ -1,0 +1,50 @@
+{
+  "id": "git5h-tk-nul-both",
+  "kind": "function",
+  "description": "tk-nul-both",
+  "function": {
+    "python": "parity_wrappers.g5h_take_over_plan_approval_transaction",
+    "rust_op": "git.take_over_plan_approval_transaction",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "2026-02-03T04:05:06Z",
+    "take over wi plan-approval transaction owner a\u0000b step_seq none"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": ".ai-review/runtime/PLAN_APPROVAL_JOURNAL.json",
+        "text": "{\n  \"applicable_paths\": [],\n  \"approval_now\": \"2026-01-01T00:00:00Z\",\n  \"base_commit\": \"{{sha:c0}}\",\n  \"created_at\": \"2026-01-01T00:00:00Z\",\n  \"expected_bundle_id\": \"b1\",\n  \"expected_post_state_b64\": \"\",\n  \"expected_post_state_sha256\": \"1111111111111111111111111111111111111111111111111111111111111111\",\n  \"expected_review_content_id\": \"rc1\",\n  \"fifth_member_applies\": false,\n  \"git_common_dir\": \".git\",\n  \"owner_token\": \"tok\",\n  \"pre_procedure_head\": \"{{sha:c0}}\",\n  \"pre_procedure_state_b64\": \"\",\n  \"pre_procedure_state_sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\",\n  \"previous_owner_tokens\": [],\n  \"quiescence_authorization\": \"q\",\n  \"repo_root\": \".\",\n  \"schema_version\": 3,\n  \"stage\": \"plan\",\n  \"takeover_count\": 0,\n  \"user_confirmation\": \"u\",\n  \"work_item_id\": \"wi\",\n  \"worktree_root\": \".\"\n}\n"
+      }
+    ],
+    "journal_path": "j\u0000.json",
+    "evidence": {
+      "journal": {
+        "work_item_id": "wi"
+      },
+      "owner_token": "a\u0000b",
+      "progress": null,
+      "guard": null
+    }
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}
