@@ -1,0 +1,25 @@
+{
+  "id": "git5g3-cli-two-of-the-group",
+  "kind": "cli",
+  "description": "cli-two-of-the-group",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_state.py",
+      "--acceptance-gate",
+      "a",
+      "--finding-dispositions",
+      "b"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-state-cli",
+      "--acceptance-gate",
+      "a",
+      "--finding-dispositions",
+      "b"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

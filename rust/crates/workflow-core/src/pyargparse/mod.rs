@@ -155,6 +155,9 @@ pub struct ArgumentParser {
     allow_abbrev: bool,
     raise_errors: bool,
     is_subparser: bool,
+    /// Whether the formatter colours (`color and _colorize.can_colorize()`, decided by the
+    /// caller: [`ArgumentParser::colorize`]).
+    colorize: bool,
     /// `_actions` in order (the help action first when `add_help`).
     actions: Vec<Action>,
     groups: Vec<Group>,
@@ -213,8 +216,9 @@ impl FormatEnv {
 }
 
 /// `_colorize.can_colorize(file=sys.stdout)` (CPython 3.14, not under `-E`): whether
-/// `argparse` would colour its help and usage. The emulation never colours; a caller names a
-/// refusal when this is true. `env` reads one environment variable.
+/// `argparse` colours its help and usage (the formatter's `_set_color` asks it with no file, so
+/// stdout decides, also for the usage an error prints on stderr). `env` reads one environment
+/// variable; pass the answer to [`ArgumentParser::colorize`].
 pub fn would_colorize(env: &dyn Fn(&str) -> Option<String>, stdout_is_tty: bool) -> bool {
     match env("PYTHON_COLORS").as_deref() {
         Some("0") => return false,
@@ -231,6 +235,15 @@ pub fn would_colorize(env: &dyn Fn(&str) -> Option<String>, stdout_is_tty: bool)
         return false;
     }
     stdout_is_tty
+}
+
+/// [`would_colorize`] for this process: its environment (a value that is not UTF-8 is read
+/// lossily, which keeps its emptiness and never equals `0`, `1` or `dumb`) and whether its
+/// stdout is a terminal (`os.isatty(sys.stdout.fileno())`).
+pub fn can_colorize_stdout() -> bool {
+    use std::io::IsTerminal;
+    let env = |k: &str| std::env::var_os(k).map(|v| v.to_string_lossy().into_owned());
+    would_colorize(&env, std::io::stdout().is_terminal())
 }
 
 /// An `argparse.Namespace`: the attributes in the order `vars()` lists them.
@@ -338,6 +351,7 @@ impl ArgumentParser {
             allow_abbrev: true,
             raise_errors: false,
             is_subparser: false,
+            colorize: false,
             actions: Vec::new(),
             groups: Vec::new(),
             subparsers: None,
@@ -405,6 +419,22 @@ impl ArgumentParser {
     /// printing the usage and exiting.
     pub fn raise_on_error(mut self) -> Self {
         self.raise_errors = true;
+        self
+    }
+
+    /// Whether the help and usage are coloured: Python's `color=True` (the 3.14 default) and
+    /// `_colorize.can_colorize()` at formatting time, which reads the environment and asks
+    /// whether stdout is a terminal (for the usage of an error on stderr too). The caller
+    /// decides it once, with [`can_colorize_stdout`] for its own process or [`would_colorize`];
+    /// the default is `false`, the plain text. The theme is `_colorize`'s default `Argparse`
+    /// section.
+    pub fn colorize(mut self, on: bool) -> Self {
+        self.colorize = on;
+        if let Some(sub) = self.subparsers.as_mut() {
+            for (_, child) in &mut sub.parsers {
+                child.colorize = on;
+            }
+        }
         self
     }
 
@@ -527,6 +557,7 @@ impl ArgumentParser {
         );
         let mut child = ArgumentParser::new(prog).add_help(false).raise_on_error();
         child.is_subparser = true;
+        child.colorize = self.colorize;
         sub.parsers.push((name, child));
         &mut sub.parsers.last_mut().expect("just pushed").1
     }

@@ -1,0 +1,23 @@
+{
+  "id": "git5g3-cli-double-dash",
+  "kind": "cli",
+  "description": "cli-double-dash",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_state.py",
+      "--",
+      "--acceptance-gate",
+      "a"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-state-cli",
+      "--",
+      "--acceptance-gate",
+      "a"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

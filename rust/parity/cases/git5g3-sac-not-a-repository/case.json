@@ -1,0 +1,28 @@
+{
+  "id": "git5g3-sac-not-a-repository",
+  "kind": "function",
+  "description": "sac-not-a-repository",
+  "function": {
+    "python": "parity_wrappers.g5g3_satisfy_acceptance_cli",
+    "rust_op": "git.satisfy_acceptance_cli",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi"
+  ],
+  "kwargs": {
+    "run": {
+      "stdout": "[]",
+      "owner_stdout": "{\"isInOrganization\":false}\n"
+    },
+    "resolve": {
+      "path": "/canned/gh",
+      "sha256": "abababababababababababababababababababababababababababababababab"
+    }
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
