@@ -1,0 +1,19 @@
+{
+  "id": "protocol-p2-utc-now-leap-day",
+  "kind": "function",
+  "description": "leap-day",
+  "function": {
+    "python": "parity_wrappers.protocol_utc_now",
+    "rust_op": "protocol._utc_now",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    951782400
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

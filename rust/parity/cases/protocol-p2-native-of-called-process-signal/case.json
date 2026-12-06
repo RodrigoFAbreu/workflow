@@ -1,0 +1,27 @@
+{
+  "id": "protocol-p2-native-of-called-process-signal",
+  "kind": "function",
+  "description": "called-process-signal",
+  "function": {
+    "python": "parity_wrappers.protocol_native_of",
+    "rust_op": "protocol.native_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "called_process": {
+        "returncode": -9,
+        "cmd": [
+          "git",
+          "x"
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

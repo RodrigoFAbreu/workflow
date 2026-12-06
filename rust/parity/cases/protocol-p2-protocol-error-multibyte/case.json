@@ -1,0 +1,20 @@
+{
+  "id": "protocol-p2-protocol-error-multibyte",
+  "kind": "function",
+  "description": "multibyte",
+  "function": {
+    "python": "parity_wrappers.protocol_protocol_error",
+    "rust_op": "protocol.ProtocolError",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "state_invalid",
+    "é２ 😀 'q' \"d\""
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

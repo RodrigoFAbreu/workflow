@@ -1,0 +1,107 @@
+{
+  "id": "git5g-all-registry-empty-object",
+  "kind": "function",
+  "description": "all-registry-empty-object",
+  "function": {
+    "python": "parity_wrappers.g5g_resolve_completion_obligations",
+    "rust_op": "git.resolve_completion_obligations",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_item_type": "process",
+      "work_item_kind": "process",
+      "work_item_id": "wi",
+      "base_commit": "c70cfc202d5b3c3ebae58e32aa7f4af1a479c343",
+      "registry_path": "docs/ai-workflow/registry/wi-registry.json",
+      "technical_approval": {
+        "status": "CURRENT",
+        "basis": "EXTERNAL_APPROVE",
+        "approved_review_content_id": "62f691168865cb8c5b8b39d069729871604480bec13f3811a844ac7784ad3499",
+        "review_content_manifest": [
+          {
+            "path": "docs/ai-workflow/registry/wi-artifacts.json",
+            "mode": "100644",
+            "blob": "7bc4f14863f49bc98d9010e242fb5841d9086aa9"
+          },
+          {
+            "path": "scripts/workflow_state.py",
+            "mode": "100644",
+            "blob": "a44ec8b35e0e01262f49d875f96a6c698f7baa81"
+          },
+          {
+            "path": "scripts/workflow_fingerprint.py",
+            "mode": "100644",
+            "blob": "bb85e676373eba70a83060e6d167382ad4869cb1"
+          }
+        ],
+        "reviewed_content_commit": "7abf4579ee058c6e45f0674c800b25386e76a91e",
+        "reviewed_bundle_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "user_confirmation": "confirmed",
+        "legacy_evidence": null,
+        "waived_guarantees": []
+      },
+      "plan_approval": {
+        "status": "CURRENT",
+        "basis": "EXTERNAL_APPROVE",
+        "reviewed_bundle_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "approved_review_content_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "review_content_manifest": [
+          {
+            "path": "docs/ai-workflow/registry/wi-registry.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "9e26dfeeb6e641a33dae4961196235bdb965b21b"
+          }
+        ],
+        "reviewed_content_commit": null,
+        "legacy_evidence": null,
+        "waived_guarantees": [],
+        "user_confirmation": "confirmed",
+        "recorded_at": "t"
+      }
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "files": {
+          "README.md": "base\n"
+        },
+        "message": "base\n"
+      },
+      {
+        "id": "seed",
+        "files": {
+          "docs/ai-workflow/registry/wi-registry.json": "{}",
+          "docs/ai-workflow/registry/wi-artifacts.json": "{\"schema_version\": 2, \"work_item_id\": \"wi\", \"implementation_stage\": {\"protected_paths\": {\"docs/ai-workflow/registry/wi-artifacts.json\": \"self\", \"scripts/workflow_state.py\": \"verifier entry\", \"scripts/workflow_fingerprint.py\": \"verifier dependency\"}, \"protected_prefixes\": {}, \"excluded_paths\": {}, \"excluded_prefixes\": {\"docs/\": \"plan-stage-governed\"}}}",
+          "scripts/workflow_fingerprint.py": "# state_writer: false\nX = 1\n"
+        },
+        "message": "seed\n"
+      },
+      {
+        "id": "verifier",
+        "files": {
+          "scripts/workflow_state.py": "# state_writer: \"publisher\"\nimport workflow_fingerprint  # noqa: F401\n\n\ndef state_lock(repo_root):\n    pass\n\n\ndef state_transaction(repo_root, mutator):\n    pass\n\n\ndef verify_wfo_state_serialization(repo_root, commit):\n    return {'status': 'PASS', 'detail': 'ok', 'failing_assertions': []}\n\n\ndef verify_wfo_ledger_coverage(repo_root, commit):\n    return {'status': 'PASS', 'detail': 'ok', 'failing_assertions': []}\n"
+        },
+        "message": "seed verifier stub\n"
+      },
+      {
+        "id": "approve",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"schema_version\": 1, \"active_work_item_id\": \"wi\", \"work_items\": {\"wi\": {\"work_item_id\": \"wi\", \"base_commit\": \"c70cfc202d5b3c3ebae58e32aa7f4af1a479c343\", \"technical_approval\": {\"status\": \"CURRENT\", \"basis\": \"EXTERNAL_APPROVE\", \"approved_review_content_id\": \"62f691168865cb8c5b8b39d069729871604480bec13f3811a844ac7784ad3499\", \"review_content_manifest\": [{\"path\": \"docs/ai-workflow/registry/wi-artifacts.json\", \"mode\": \"100644\", \"blob\": \"7bc4f14863f49bc98d9010e242fb5841d9086aa9\"}, {\"path\": \"scripts/workflow_state.py\", \"mode\": \"100644\", \"blob\": \"a44ec8b35e0e01262f49d875f96a6c698f7baa81\"}, {\"path\": \"scripts/workflow_fingerprint.py\", \"mode\": \"100644\", \"blob\": \"bb85e676373eba70a83060e6d167382ad4869cb1\"}], \"reviewed_content_commit\": \"7abf4579ee058c6e45f0674c800b25386e76a91e\", \"reviewed_bundle_id\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"user_confirmation\": \"confirmed\", \"legacy_evidence\": null, \"waived_guarantees\": []}}}}"
+        },
+        "message": "approve\n\nWorkflow-Technical-Approval: 62f691168865cb8c5b8b39d069729871604480bec13f3811a844ac7784ad3499\nWorkflow-Work-Item: wi\n"
+      }
+    ],
+    "checkout": "main"
+  }
+}

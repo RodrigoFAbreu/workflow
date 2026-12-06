@@ -1,0 +1,19 @@
+{
+  "id": "protocol-p2-check-result-kind-multibyte",
+  "kind": "function",
+  "description": "multibyte",
+  "function": {
+    "python": "parity_wrappers.protocol_check_result_kind",
+    "rust_op": "protocol._check_result_kind",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "é😀"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -33,11 +33,10 @@ fn frame(tag: &str, payload: &[u8]) -> ExitCode {
 
 /// The exception frame text: Python's class name where one exists, else `JsonError`.
 fn exception(err: &JsonError) -> ExitCode {
-    let class = match err {
-        JsonError::IntegerTooLarge(_) | JsonError::IntegerTooLargeToWrite => "ValueError",
-        _ => "JsonError",
-    };
-    frame("exception", format!("{class}: {err}").as_bytes())
+    frame(
+        "exception",
+        fingerprint_ops::json_error_frame_text(err).as_bytes(),
+    )
 }
 
 fn main() -> ExitCode {

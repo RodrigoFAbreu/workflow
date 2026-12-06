@@ -3454,6 +3454,67 @@ def g5f_plan_approval_gate_reachable(latest_round_status, governing_workflow_ver
         plan_review_stages=plan_review_stages, current_review_content_id=current_review_content_id))
 
 
+# --- step 5g, part 1: the verifier closure and the completion obligations -------
+# The closure's parse prints its SyntaxWarnings through the default showwarning (stderr, the
+# source line read from disk by linecache); no wrapper filters warnings.
+
+
+def _g5g_verdict(verdict):
+    return {k: list(v) if isinstance(v, tuple) else v for k, v in verdict._asdict().items()}
+
+
+def _g5g_verdicts(verdicts):
+    return [[oid, _g5g_verdict(v)] for oid, v in verdicts.items()]
+
+
+def _g5g_tmp(repo_root, setup, call):
+    """`_g5c_in_fixed_tmp` after the setup steps; an exception with a `code` attribute is answered
+    as the result `{raised, code}`; with `PARITY_KEY_ORDER` the result is its
+    `json.dumps(indent=2)` text."""
+    _setup(repo_root, setup)
+
+    def ordered():
+        try:
+            out = call()
+        except Exception as exc:  # noqa: BLE001
+            code = getattr(exc, "code", None)
+            if code is None:
+                raise
+            out = {"raised": "%s: %s" % (type(exc).__name__, exc), "code": code}
+        return json.dumps(out, indent=2) if os.environ.get("PARITY_KEY_ORDER") else out
+    return _g5c_in_fixed_tmp(ordered)
+
+
+def g5g_static_import_closure(repo_root, commit, entry_path, source_root, setup=None):
+    return _g5f_frame(repo_root, lambda: ws._static_import_closure(
+        Path(repo_root), commit, entry_path, source_root), setup)
+
+
+def g5g_resolve_one_obligation(repo_root, work_item, obligation_id, commit, setup=None):
+    return _g5g_tmp(repo_root, setup, lambda: _g5g_verdict(ws._resolve_one_obligation(
+        Path(repo_root), work_item, obligation_id, commit)))
+
+
+def g5g_resolve_completion_obligations(repo_root, work_item, expected_commit=None, setup=None):
+    return _g5g_tmp(repo_root, setup, lambda: _g5g_verdicts(ws.resolve_completion_obligations(
+        Path(repo_root), work_item, expected_commit=expected_commit)))
+
+
+def g5g_completion_obligations_satisfied(repo_root, work_item, setup=None):
+    return _g5g_tmp(repo_root, setup, lambda: list(ws.completion_obligations_satisfied(
+        Path(repo_root), work_item)))
+
+
+def g5g_work_item_completion_status(repo_root, work_item, setup=None):
+    return _g5g_tmp(repo_root, setup, lambda: list(ws.work_item_completion_status(
+        Path(repo_root), work_item)))
+
+
+def g5g_complete_work_item(state, work_item_id, now, repo_root=".", setup=None):
+    return _g5g_tmp(repo_root, setup, lambda: ws.complete_work_item(
+        state, work_item_id, now, repo_root=Path(repo_root)))
+
+
 # --- workflow-pyast (D-017): ast.parse as _static_import_closure calls it ------
 # `ast.parse(text, filename=path)` under the warnings filter "always" with the
 # warnings recorded (the closure's process prints every SyntaxWarning: the
@@ -3537,6 +3598,126 @@ def pyast_walk(source, filename):
         _warnings.simplefilter("ignore")
         tree = _ast.parse(source, filename=filename)
     return [[type(n).__name__, _pyast_detail(n)] for n in _ast.walk(tree)]
+
+
+# --- workflow_protocol (port step 6, slice P2) -------------------------------
+# A raised ProtocolError is answered as its JSON view, so its code and native are compared too.
+# An exception argument is a JSON spec: null, {"class", "message"} (a Workflow or builtin
+# class), {"called_process": {"returncode", "cmd"}}, {"protocol_error": {"code", "message",
+# "native"}} or {"attach": <spec>, "attrs": {name: value}} (attributes set on it).
+
+import builtins as _builtins  # noqa: E402
+import datetime as _datetime  # noqa: E402
+import subprocess as _subprocess  # noqa: E402
+import types as _types  # noqa: E402
+
+import workflow_forge as _forge  # noqa: E402
+import workflow_gate_policy as _gate_policy  # noqa: E402
+
+
+def _protocol_error_view(exc):
+    return {"ProtocolError": {"code": exc.code, "message": exc.message,
+                              "native": protocol.native_of(exc.native), "str": str(exc)}}
+
+
+def _protocol_call(func, *args):
+    try:
+        return func(*args)
+    except protocol.ProtocolError as exc:
+        return _protocol_error_view(exc)
+
+
+# Builtin classes the two wrappers cannot build alike (str() of a KeyError is the repr of its
+# argument, the Unicode errors' and the SyntaxError family's str() read attributes __new__ leaves
+# unset, BaseExceptionGroup needs two arguments, the subprocess/json classes are not in the
+# modules searched below): refused on both sides with the same LookupError (protocol_ops.rs).
+_SPEC_REFUSED_CLASSES = frozenset({
+    "KeyError", "UnicodeDecodeError", "UnicodeEncodeError", "UnicodeTranslateError",
+    "SyntaxError", "IndentationError", "TabError", "_IncompleteInputError",
+    "BaseExceptionGroup", "SubprocessError", "CalledProcessError", "TimeoutExpired",
+    "JSONDecodeError",
+})
+
+
+def _exception_of(spec):
+    if spec is None:
+        return None
+    if "protocol_error" in spec:
+        p = spec["protocol_error"]
+        return protocol.ProtocolError(p["code"], p["message"], _exception_of(p.get("native")))
+    if "called_process" in spec:
+        cp = spec["called_process"]
+        return _subprocess.CalledProcessError(cp["returncode"], cp["cmd"])
+    if "attach" in spec:
+        exc = _exception_of(spec["attach"])
+        for name, value in spec["attrs"].items():
+            setattr(exc, name, value)
+        return exc
+    if spec["class"] in _SPEC_REFUSED_CLASSES:
+        raise LookupError("exception class " + spec["class"]
+                          + " is outside the exception-spec domain of the parity wrappers")
+    for module in (ws, fp, _gate_policy, _forge, _builtins):
+        cls = getattr(module, spec["class"], None)
+        if isinstance(cls, type) and issubclass(cls, BaseException):
+            exc = cls.__new__(cls)
+            exc.args = (spec["message"],)
+            return exc
+    raise LookupError("unknown exception class " + spec["class"])
+
+
+def protocol_protocol_error(code, message, native=None):
+    return _protocol_error_view(protocol.ProtocolError(code, message, _exception_of(native)))
+
+
+def protocol_native_of(exc):
+    return protocol.native_of(_exception_of(exc))
+
+
+def protocol_is_workflow_exception(exc):
+    return protocol.is_workflow_exception(_exception_of(exc))
+
+
+def protocol_code_for_workflow_exception(exc):
+    return protocol.code_for_workflow_exception(_exception_of(exc))
+
+
+def protocol_work_item_of(state, work_item_id):
+    return _protocol_call(protocol.work_item_of, state, work_item_id)
+
+
+def protocol_head_commit(repo_root):
+    return protocol.head_commit(Path(repo_root))
+
+
+def protocol_basis(repo_root, state, work_item_id):
+    return protocol.basis(Path(repo_root), state, work_item_id)
+
+
+def protocol_invalid_request(message):
+    return _protocol_error_view(protocol._invalid_request(message))
+
+
+def protocol_check_result_kind(kind):
+    return _protocol_call(protocol._check_result_kind, kind)
+
+
+def protocol_evidence_input(kind, text):
+    return _protocol_call(protocol._evidence_input, kind, text)
+
+
+def protocol_utc_now(epoch_seconds):
+    """`_utc_now()` with the module's clock fixed at `epoch_seconds` (UTC)."""
+    class _Fixed(_datetime.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return _datetime.datetime.fromtimestamp(epoch_seconds, tz)
+
+    saved = protocol.datetime
+    protocol.datetime = _types.SimpleNamespace(datetime=_Fixed, timezone=_datetime.timezone)
+    try:
+        return protocol._utc_now()
+    finally:
+        protocol.datetime = saved
 
 
 # --- workflow_state step 5g, part 2 ------------------------------------------------------------

@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p2-current-review-stage-external-impl-gv-dict",
+  "kind": "function",
+  "description": "external-impl-gv-dict",
+  "function": {
+    "python": "workflow_protocol._current_review_stage",
+    "rust_op": "protocol._current_review_stage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW",
+    {
+      "2.2": 1
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

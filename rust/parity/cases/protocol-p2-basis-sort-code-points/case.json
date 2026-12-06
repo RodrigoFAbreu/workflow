@@ -1,0 +1,58 @@
+{
+  "id": "protocol-p2-basis-sort-code-points",
+  "kind": "function",
+  "description": "sort-code-points",
+  "function": {
+    "python": "parity_wrappers.protocol_basis",
+    "rust_op": "protocol.basis",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_items": {
+        "a": {
+          "checkpoints": {
+            "b": {
+              "status": "1"
+            },
+            "a": {
+              "status": "2"
+            },
+            "é": {
+              "status": "3"
+            },
+            "Z": {
+              "status": "4"
+            },
+            "aa": {
+              "status": "5"
+            },
+            "": {
+              "status": "6"
+            },
+            "😀": {
+              "status": "7"
+            },
+            "￿": {
+              "status": "8"
+            },
+            "10": {
+              "status": "9"
+            },
+            "9": {
+              "status": "10"
+            }
+          }
+        }
+      }
+    },
+    "a"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

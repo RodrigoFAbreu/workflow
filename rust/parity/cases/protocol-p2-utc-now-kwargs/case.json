@@ -1,0 +1,19 @@
+{
+  "id": "protocol-p2-utc-now-kwargs",
+  "kind": "function",
+  "description": "kwargs",
+  "function": {
+    "python": "parity_wrappers.protocol_utc_now",
+    "rust_op": "protocol._utc_now",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "epoch_seconds": 1234567890
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

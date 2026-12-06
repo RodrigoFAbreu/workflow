@@ -1,0 +1,42 @@
+{
+  "id": "git5g-closure-walrus-match",
+  "kind": "function",
+  "description": "closure-walrus-match",
+  "function": {
+    "python": "parity_wrappers.g5g_static_import_closure",
+    "rust_op": "git.static_import_closure",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c1}}",
+    "scripts/workflow_state.py",
+    "scripts"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "scripts/workflow_state.py": "match x:\n    case 1:\n        import a\n(y := 2)\nasync def g():\n    await h()\n",
+          "scripts/a.py": ""
+        },
+        "message": "c1\n"
+      }
+    ],
+    "checkout": "main"
+  }
+}

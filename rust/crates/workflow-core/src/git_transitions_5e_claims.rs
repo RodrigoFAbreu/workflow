@@ -1412,6 +1412,7 @@ mod tests {
             cmd: vec!["git".into(), "x".into()],
             stdout: crate::git::Captured::Bytes(Vec::new()),
             stderr: crate::git::Captured::Bytes(Vec::new()),
+            positional_output: false,
         });
         let lowered = stash.lower(git_error.clone());
         assert_eq!(lowered.class(), "RuntimeError");

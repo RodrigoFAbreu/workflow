@@ -149,7 +149,12 @@ every crate when any file under `rust/` outside a crate, `README.md`,
 `.gitignore` and `docs/` changes; for one of those Python inputs, the crates
 whose tests read it, listed in `rust/ci/affected_crates.py`'s `EXTERNAL_INPUTS`,
 and their dependents) and every crate otherwise; any affected crate runs the
-whole parity corpus. Its `verdict` fails closed
+parity corpus: `check` (Rust against the recorded outputs) over every case,
+and `both` (live Python against live Rust) over every case too, except on a
+pull request that leaves what the live Python side runs alone, where `both`
+runs only the cases the change can affect (`rust/parity/README.md`, "Pull
+requests: `check` everywhere, `both` where the change reaches"); every `main`
+push runs both over every case. Its `verdict` fails closed
 (a skip counts only when `changes` succeeded and reported no affected crate).
 PR #315 is why the Python inputs count: it changed only
 `payload/scripts/workflow_gate_policy.py`, its Rust job was skipped, and
@@ -214,9 +219,12 @@ parity shards, which run side by side (`rust / supply-chain` waits for
 the two `build-and-publish` jobs and `release-published` each wait for the
 previous one. The owner
 decision of 2026-11-17 allowed six runners per repository; the parity shards
-(about 11,000 cases, more than one runner can check within the 20-minute pull
+(about 11,000 cases then, more than one runner can check within the 20-minute pull
 request budget) take it to eight when Python and Rust both change, as on every
-`main` push. A pull request that changes only `rust/` skips `tests` and runs at
+`main` push. The corpus has since outgrown two shards for the live `both`
+comparison (about 20,000 cases, 20 to 30 minutes a shard); rather than more
+shards, a pull request runs `both` only on the cases it can affect and `main`
+gets 60-minute shards (`rust/parity/README.md`, "Sharding"). A pull request that changes only `rust/` skips `tests` and runs at
 most four. The parity shards are the only matrix; the conformance suites'
 shards, and the parity cases inside each parity shard (`--jobs`), are
 processes inside their job. `release_test.py` computes this from the `needs:`

@@ -1,0 +1,42 @@
+{
+  "id": "git5g-closure-source-root-empty",
+  "kind": "function",
+  "description": "closure-source-root-empty",
+  "function": {
+    "python": "parity_wrappers.g5g_static_import_closure",
+    "rust_op": "git.static_import_closure",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c1}}",
+    "e.py",
+    ""
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "e.py": "import a\n",
+          "a.py": ""
+        },
+        "message": "c1\n"
+      }
+    ],
+    "checkout": "main"
+  }
+}

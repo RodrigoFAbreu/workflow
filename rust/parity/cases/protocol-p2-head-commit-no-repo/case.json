@@ -1,0 +1,19 @@
+{
+  "id": "protocol-p2-head-commit-no-repo",
+  "kind": "function",
+  "description": "no-repo",
+  "function": {
+    "python": "parity_wrappers.protocol_head_commit",
+    "rust_op": "protocol.head_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,25 @@
+{
+  "id": "protocol-p2-plan-review-round-listed-unhashable-no-record",
+  "kind": "function",
+  "description": "listed-unhashable-no-record",
+  "function": {
+    "python": "workflow_protocol._plan_review_round",
+    "rust_op": "protocol._plan_review_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "consumed_plan_review_content_ids": [
+        [
+          1
+        ]
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

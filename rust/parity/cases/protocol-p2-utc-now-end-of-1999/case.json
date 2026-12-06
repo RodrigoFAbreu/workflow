@@ -1,0 +1,19 @@
+{
+  "id": "protocol-p2-utc-now-end-of-1999",
+  "kind": "function",
+  "description": "end-of-1999",
+  "function": {
+    "python": "parity_wrappers.protocol_utc_now",
+    "rust_op": "protocol._utc_now",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    946684799
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
