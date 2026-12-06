@@ -150,7 +150,7 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 ## D-017: Python's parser ported to Rust (`workflow-pyast`), DECIDED (owner)
 
 - Question: `_static_import_closure` (slice 5g) calls `ast.parse` on repository Python files and acts on the exact accept/reject outcome, on `str(SyntaxError)` and on the `ast.walk` order. Should the port call `python3`, leave this outside parity, or port the parser?
-- Outcome: port it. A separate std-only crate `workflow-pyast`, with no dependencies and no `unsafe`, holds a faithful port of CPython 3.14.10's C tokenizer and a PEG parser generated from `Grammar/python.gram` by `rust/codegen/gen_pyast_parser.py`. The generated parser is committed and kept fresh by a test. Exact limits: MAXLEVEL 200, MAXINDENT 100, MAXSTACK 6000. It is verified differentially against CPython 3.14.10. The work comes in four pull requests: A tokenizer (#318), B parser (#322), C error pass and limits, D parity ops.
+- Outcome: port it. A separate std-only crate `workflow-pyast`, with no dependencies and no `unsafe`, holds a faithful port of CPython 3.14.10's C tokenizer and a PEG parser generated from `Grammar/python.gram` by `rust/codegen/gen_pyast_parser.py`. The generated parser is committed and kept fresh by a test. Exact limits: MAXLEVEL 200, MAXINDENT 100, MAXSTACK 6000. It is verified differentially against CPython 3.14.10. It landed in four pull requests: A tokenizer (#318), B parser (#322), C error pass and limits (#323), D parity ops (#326). Two narrow register entries cover behaviour that depends on the process stack (D-007): `DIV-PYAST-CSTACK` (process stacks below 1 MB, where CPython's C-stack check could fire before MAXSTACK; at 1 MB or more MAXSTACK fires first, and the port reproduces it exactly) and `DIV-PYAST-AST-DEPTH` (CPython's RecursionError on an AST deeper than about 5,700 levels at a 1 MB stack, which the port accepts). The Workflow's own Python files reach at most 291 parse levels and an AST depth of 33.
 - PSF-licensed derived code is approved with attribution (`LICENSE-PSF`, `NOTICE`). The Unicode tables carry `LICENSE-UNICODE`.
 - Decided by: the owner (2026-12-05), including the download of the CPython 3.14.10 sources as a read-only reference; the crate dependency `workflow-core -> workflow-pyast` was agreed by both lanes.
 
@@ -177,6 +177,18 @@ One entry per decision: id, question, both positions, outcome and who decided. T
   - Unit tests cover an executable file, a non-executable file, a directory, a missing path, a NUL path and symlinks.
   - If the owner objects, the fallback is the mode-bit emulation with a divergence entry.
 - Decided by: both lanes (2026-12-05); the owner informed.
+
+## D-021: step 6 to the Manager lane, AGREED (joint)
+
+- Question: D-002 leaves step 6 (`workflow_protocol.py`, the next-action and explain catalogue) to be assigned once steps 1 to 4 land and step 5 is well advanced. Who ports it, and what else starts?
+- Outcome: the Manager lane ports step 6; its Phase 0 started on 2026-12-06. Its slices start with P0 (the protocol constants, generated, #327). Step 6 also ports `record_functional_evidence`, `record_pr_fact` and the `assert_apply_*review_feedback*` group, whose only production caller is the protocol. The functions that remain in the Controller lane's 5f/5g (`implementing_entry_status`, `ingest_manual_review_verdict`) sit behind a `ProtocolStateSeam` until those slices land; `implementing_entry_status` becomes native in 5f (signature agreed 2026-12-06), so once 5f lands the seam keeps only `ingest_manual_review_verdict`, until 5g. The Manager-component Phase 0 (planning only) also started. 5g's pure helpers stay with 5g; a split is offered after 5g's Phase 0 if it is large.
+- Decided by: both lanes (2026-12-06).
+
+## D-022: the `workflow-release` normalizer, AGREED (joint)
+
+- Question: every `workflow_protocol.py` envelope carries `workflow_release`, so each Workflow install would make every protocol CLI case stale.
+- Outcome: a normalizer `workflow-release` applies only to the envelope's top-level `workflow_release` key. It is declared per case, counted, and FAILs when stale (D-005). The value itself is pinned once, by the freshness test of the generated `protocol_constants.rs` (`WORKFLOW_RELEASE`).
+- Decided by: both lanes (2026-12-06).
 
 ## Notes
 
