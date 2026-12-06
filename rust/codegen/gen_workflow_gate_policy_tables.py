@@ -12,6 +12,10 @@ payload/scripts/workflow_gate_policy.py and writes `gate_policy_constants.rs` fo
 
 A Rust test regenerates the file with `--print` and compares it with the committed one.
 Python standard library only.
+
+Reads the release source (`payload/scripts/`), not the installed `scripts/` the
+parity harness runs: between a payload change and its installation the two
+differ (rust/parity/README.md, "Which Python tree").
 """
 import ast
 import importlib.util

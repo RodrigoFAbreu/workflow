@@ -43,13 +43,21 @@
 #                    Intact, there is nothing to release; anything else fails
 #                    the run, naming what differs and the supersession
 #                    procedure. A published release is never repaired.
-#   state=pending    build `C_V`, verify it with the pinned Workflow Manager,
-#                    publish `vV` at `C_V` and read it back.
+#   state=pending    refuse at once when `.github/workflows/` differs
+#                    between `C_V` and the checked-out tip (GitHub refuses
+#                    this token the tag `vV` at `C_V` then, HTTP 403:
+#                    docs/RELEASING.md, "A tag the release job cannot
+#                    create"); build `C_V`, verify it with the pinned Workflow
+#                    Manager, publish `vV` at `C_V` and read it back.
 #
 # A draft or a tag without a published release is the residue of a failed
 # publication: `next-release` refuses on it, naming the recovery
 # (docs/RELEASING.md). This job never deletes, edits or re-uploads a release,
 # never creates or pushes a tag itself, and never changes the manifest.
+#
+# CI's `release-published` job, after this workflow, fails a `main` run whose
+# manifest version is still unpublished, unless this workflow succeeded and the
+# run was a dry run or its gate deferred to a newer tip (ci.yml).
 #
 # No workflow-level concurrency: a called workflow whose group equals its
 # caller's deadlocks, and the `release` job serializes every publication in
@@ -210,6 +218,33 @@ jobs:
         env:
           TRIGGER: ${{ needs.gate.outputs.sha }}
         run: python3 tools/release/release.py next-release --trigger "$TRIGGER" --releases "$RUNNER_TEMP/releases.json" | tee -a "$GITHUB_OUTPUT"
+      # state=pending, dry run or not: `gh release create` tags `C_V`, and
+      # GitHub refuses (HTTP 403, "Resource not accessible by integration")
+      # to let this job's token create a tag at a commit whose
+      # .github/workflows/ differs from the checked-out tip's, as 2.29.18 found
+      # after the build. Refuse before building, naming the cause and the
+      # owner's remedy (docs/RELEASING.md, "A tag the release job cannot
+      # create"). Equal workflows (the usual case: `C_V` is this run's own
+      # commit) pass at once.
+      - name: Require the workflows at the target to equal the tip's
+        if: steps.decide.outputs.state == 'pending'
+        env:
+          VERSION: ${{ steps.decide.outputs.version }}
+          TARGET: ${{ steps.decide.outputs.target }}
+        run: |
+          status=0
+          git diff --quiet "$TARGET" HEAD -- .github/workflows/ || status=$?
+          if [ "$status" -eq 0 ]; then
+            echo ".github/workflows/ is the same at $TARGET and $(git rev-parse HEAD)"
+            exit 0
+          fi
+          if [ "$status" -ne 1 ]; then
+            echo "::error::could not compare .github/workflows/ between $TARGET and HEAD (git diff exit $status)"
+            exit 1
+          fi
+          changed="$(git -c core.quotePath=false diff --name-only "$TARGET" HEAD -- .github/workflows/ | tr '\n' ' ')"
+          echo "::error::v$VERSION would be tagged at $TARGET, whose .github/workflows/ differs from main's tip $(git rev-parse HEAD) ($changed). GitHub refuses that tag to this job's token (HTTP 403), so this run cannot publish v$VERSION. The owner publishes it with their own login (docs/RELEASING.md, \"A tag the release job cannot create\")."
+          exit 1
       - name: Build the package
         env:
           VERSION: ${{ steps.decide.outputs.version }}

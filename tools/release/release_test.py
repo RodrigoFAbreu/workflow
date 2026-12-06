@@ -2620,9 +2620,10 @@ class CIWorkflowTest(unittest.TestCase):
         self.assertIn("defaults:\n  run:\n    shell: bash\n", self.text)
         self.assertNotIn("workflow-ci", self.text)
 
-    def test_six_jobs(self):
+    def test_seven_jobs(self):
         self.assertEqual(_job_ids(self.text), ["changes", "tests", "rust", "freeze-guard",
-                                               "aggregate", "build-and-publish"])
+                                               "aggregate", "build-and-publish",
+                                               "release-published"])
 
     def test_tests_calls_the_tests_workflow_only_when_python_changed(self):
         self.assertEqual(self.job("tests"),
@@ -2685,7 +2686,14 @@ class CIWorkflowTest(unittest.TestCase):
                 (["rust/Cargo.toml", "payload/x"], "true", "true"),
                 ([".github/workflows/rust.yml"], "true", "true"),
                 ([".github/workflows/ci.yml"], "true", "true"),
-                ([".github/workflows/tests.yml"], "true", "false")):
+                ([".github/workflows/tests.yml"], "true", "false"),
+                # The Python inputs of the Rust tests and the parity harness (#315 changed
+                # only payload/scripts/ and main's Rust table test then failed).
+                (["payload/scripts/workflow_gate_policy.py"], "true", "true"),
+                (["scripts/workflow_forge.py"], "true", "true"),
+                (["docs/ai-workflow/WORKFLOW_STATE.json"], "true", "true"),
+                (["payload/docs/a.md", "templates/t", "manifest.json"], "true", "false"),
+                (["docs/ai-workflow/WORKFLOW_CONFIG.json", "docs/scripts/x"], "true", "false")):
             with self.subTest(files=files):
                 self.assertEqual(self.decide("pull_request", files),
                                  {"python": python, "rust": rust})
@@ -2701,6 +2709,8 @@ class CIWorkflowTest(unittest.TestCase):
                          {"python": "true", "rust": "false"})
         self.assertEqual(self.decide("pull_request", [], moves=[("rust/x", "docs/rust-port/x")]),
                          {"python": "false", "rust": "true"})
+        self.assertEqual(self.decide("pull_request", [], moves=[("scripts/a.py", "docs_a.py")]),
+                         {"python": "true", "rust": "true"})
         # Unquoted and NUL-separated: a quoted non-ASCII path cannot hide behind the quotes.
         self.assertEqual(self.decide("pull_request", ["payload/\u00e9.txt"]),
                          {"python": "true", "rust": "false"})
@@ -2912,6 +2922,157 @@ class CIWorkflowTest(unittest.TestCase):
                 value = _expression(expression, {"github.event_name": event, **inputs})
                 self.assertIs(value, expected)
 
+    def test_release_published_runs_after_build_and_publish_on_main_only(self):
+        job = self.job("release-published")
+        self.assertIn("\n    needs: [aggregate, build-and-publish]\n", job)
+        self.assertIn("\n    timeout-minutes: 5\n", job)
+        self.assertEqual(_write_permission_lines(job), [])
+        self.assertNotIn("permissions:", job)
+        for env in ("GH_TOKEN: ${{ github.token }}", "RUN_SHA: ${{ github.sha }}",
+                    "DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}",
+                    "AGGREGATE: ${{ needs.aggregate.result }}",
+                    "BUILD_AND_PUBLISH: ${{ needs.build-and-publish.result }}"):
+            self.assertIn(f"          {env}\n", job)
+        # Never on a pull request, so never part of the required `aggregate`.
+        self.assertNotIn("release-published", self.job("aggregate"))
+        condition = re.search(r"\n    if: (.*)\n", job).group(1)
+        self.assertTrue(condition.startswith("always() && "))
+        for event in ("push", "workflow_dispatch", "pull_request", "schedule", ""):
+            for ref in ("refs/heads/main", "refs/heads/feature", "refs/pull/1/merge", ""):
+                for result in ("success", "failure", "cancelled", "skipped", None):
+                    with self.subTest(event=event, ref=ref, result=result):
+                        # Whatever `aggregate` and `build-and-publish` concluded: a skipped
+                        # publication is exactly what it must catch.
+                        self.assertEqual(
+                            bool(_expression(condition, {
+                                "github.event_name": event, "github.ref": ref,
+                                "needs.aggregate.result": result,
+                                "needs.build-and-publish.result": result})),
+                            ref == "refs/heads/main" and event in ("push", "workflow_dispatch"))
+        dry_run = re.search(r"\n          DRY_RUN: \$\{\{ (.*) \}\}\n", job).group(1)
+        for event, inputs, expected in (
+                ("workflow_dispatch", {"inputs.dry-run": True}, True),
+                ("workflow_dispatch", {"inputs.dry-run": False}, False),
+                ("push", {}, False), ("push", {"inputs.dry-run": True}, False)):
+            with self.subTest(event=event, inputs=inputs):
+                self.assertIs(_expression(dry_run, {"github.event_name": event, **inputs}),
+                              expected)
+
+    def published(self, release="false", tag="refs/tags/v2.9.0", tip="T", version="2.9.0",
+                  build="success", aggregate="success", dry_run="false", manifest=None):
+        """Run `release-published`'s step against a stand-in `gh`: `release` is the release's
+        `.draft` (`404`: none, `error`: an API failure), `tag` the tag's `.ref` (likewise),
+        `tip` main's tip (`error`: an API failure). The run's commit is `T`."""
+        tmp = Path(tempfile.mkdtemp(prefix="ci-published-"))
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        (tmp / "manifest.json").write_text(
+            manifest if manifest is not None else json.dumps({"workflow_version": version}))
+        bin_dir = tmp / "bin"
+        bin_dir.mkdir()
+        (bin_dir / "gh").write_text(r"""#!/usr/bin/env bash
+echo "$*" >> "$GH_LOG"
+[ "$1" = api ] || exit 9
+answer() {
+  case "$1" in
+    404) echo "gh: Not Found (HTTP 404)" >&2; exit 1 ;;
+    error) echo "gh: Server Error (HTTP 502)" >&2; exit 1 ;;
+    *) echo "$1" ;;
+  esac
+}
+case "$2" in
+  repos/owner/workflow/releases/tags/v*) answer "$GH_RELEASE" ;;
+  repos/owner/workflow/git/ref/tags/v*) answer "$GH_TAG" ;;
+  repos/owner/workflow/commits/main) answer "$GH_TIP" ;;
+  *) exit 9 ;;
+esac
+""")
+        (bin_dir / "gh").chmod(0o755)
+        body = _step_script(self.job("release-published"),
+                            "Require the manifest's version to be published")
+        proc = subprocess.run(
+            ["bash", "-eo", "pipefail", "-c", body], cwd=tmp, capture_output=True, text=True,
+            env=dict(os.environ, PATH=f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
+                     GH_LOG=str(tmp / "gh.log"), GH_RELEASE=release, GH_TAG=tag, GH_TIP=tip,
+                     GITHUB_REPOSITORY="owner/workflow", RUN_SHA="T", DRY_RUN=dry_run,
+                     AGGREGATE=aggregate, BUILD_AND_PUBLISH=build))
+        calls = (tmp / "gh.log").read_text().splitlines() if (tmp / "gh.log").exists() else []
+        return proc.returncode, proc.stdout + proc.stderr, calls
+
+    def test_release_published_passes_on_a_published_version(self):
+        # Whatever build-and-publish concluded: a failure there fails the run by itself.
+        for build in ("success", "failure", "skipped", "cancelled"):
+            with self.subTest(build=build):
+                code, out, calls = self.published(build=build)
+                self.assertEqual(code, 0, out)
+                self.assertIn("::notice::v2.9.0, the version main's manifest names at T, "
+                              "is published", out)
+                self.assertEqual(calls, [
+                    "api repos/owner/workflow/releases/tags/v2.9.0 --jq .draft",
+                    "api repos/owner/workflow/git/ref/tags/v2.9.0 --jq .ref"])
+
+    def test_release_published_fails_when_nothing_published_the_version(self):
+        # #283: `build-and-publish` skipped on a green `aggregate` left main green and the
+        # version unpublished. A draft, or a tag without a release, is not a publication.
+        unpublished = ({"release": "404"}, {"release": "true"},
+                       {"release": "false", "tag": "404"})
+        for state in unpublished:
+            for build, aggregate in (("skipped", "success"), ("failure", "success"),
+                                     ("cancelled", "success"), ("skipped", "failure"),
+                                     ("success", "success")):
+                with self.subTest(**state, build=build, aggregate=aggregate):
+                    # `success` here: main is still at this commit, so it was this run's to
+                    # publish.
+                    code, out, _ = self.published(**state, build=build, aggregate=aggregate)
+                    self.assertEqual(code, 1, out)
+                    self.assertIn(f"::error::v2.9.0, the version main's manifest names at T, is "
+                                  f"not published, and build-and-publish concluded '{build}' "
+                                  f"(aggregate '{aggregate}')", out)
+                    self.assertIn('"When something goes wrong"', out)
+
+    def test_release_published_defers_only_a_successful_run_main_moved_past(self):
+        code, out, calls = self.published(release="404", tip="M")
+        self.assertEqual(code, 0, out)
+        self.assertIn("::notice::v2.9.0 is not published yet: main moved from T to M", out)
+        self.assertEqual(calls[-1], "api repos/owner/workflow/commits/main --jq .sha")
+        # A skipped or failed publication is never a deferral, even when main moved.
+        for build in ("skipped", "failure", "cancelled", ""):
+            with self.subTest(build=build):
+                code, out, calls = self.published(release="404", tip="M", build=build)
+                self.assertEqual(code, 1, out)
+                self.assertNotIn("commits/main", " ".join(calls))
+        for tip in ("error", ""):
+            with self.subTest(tip=tip):
+                code, out, _ = self.published(release="404", tip=tip)
+                self.assertEqual(code, 1, out)
+
+    def test_release_published_lets_only_a_successful_dry_run_pass_unpublished(self):
+        code, out, calls = self.published(release="404", dry_run="true")
+        self.assertEqual(code, 0, out)
+        self.assertIn("::notice::dry run: v2.9.0 is not published", out)
+        self.assertEqual(len(calls), 1)
+        for build in ("skipped", "failure"):
+            with self.subTest(build=build):
+                self.assertEqual(self.published(release="404", dry_run="true",
+                                                build=build)[0], 1)
+        # A dry run of a published version passes as any run does.
+        self.assertEqual(self.published(dry_run="true")[0], 0)
+
+    def test_release_published_fails_closed_without_an_answer(self):
+        for kwargs, message in (
+                ({"release": "error"}, "could not tell whether v2.9.0 is published"),
+                ({"release": "null"}, "could not tell whether v2.9.0 is published"),
+                ({"tag": "error"}, "could not tell whether v2.9.0 is published"),
+                ({"tag": "refs/tags/v2.9.0.1"}, "could not tell whether v2.9.0 is published"),
+                ({"manifest": "{}"}, "manifest.json names no workflow_version at T"),
+                ({"manifest": "not json"}, "manifest.json names no workflow_version at T"),
+                ({"version": "2.9"}, "manifest.json names a malformed workflow_version '2.9'"),
+                ({"version": "2.9.0 x"}, "manifest.json names a malformed workflow_version")):
+            for build in ("success", "skipped"):
+                with self.subTest(**kwargs, build=build):
+                    code, out, _ = self.published(**kwargs, build=build, dry_run="true")
+                    self.assertEqual(code, 1, out)
+                    self.assertIn(f"::error::{message}", out)
+
     def test_only_ci_yml_claims_validated(self):
         """`validated: true` is passed in exactly one place: ci.yml's `build-and-publish` job,
         which runs only after its own `aggregate`."""
@@ -2942,7 +3103,11 @@ class CIWorkflowTest(unittest.TestCase):
             *shards, "rust / supply-chain",
             "rust / verdict", "tests / changes", "tests / checks", "tests / docs-tests",
             "tests / release-source-conformance", "tests / update-fixture", "tests / verdict",
-            "aggregate", "build-and-publish / gate", "build-and-publish / release"]))
+            "aggregate", "build-and-publish / gate", "build-and-publish / release",
+            "release-published"]))
+        self.assertEqual(graph["release-published"],
+                         graph["build-and-publish / release"]
+                         | {"build-and-publish / gate", "build-and-publish / release"})
         self.assertEqual(graph["aggregate"],
                          {n for n in graph if n.startswith(("tests / ", "rust / "))}
                          | {"changes", "freeze-guard"})
@@ -3517,6 +3682,72 @@ class BuildAndPublishWorkflowTest(unittest.TestCase):
         self.assertIn('select(.name == "aggregate" and .conclusion == "success")', script)
         # The job it names is ci.yml's required check.
         self.assertIn("aggregate", _job_ids(CI_YML.read_text()))
+
+
+    def test_a_pending_release_refuses_early_when_the_target_workflows_differ(self):
+        """2.29.18: `gh release create` tagging `C_V` failed with HTTP 403 after the build,
+        because `.github/workflows/` at `C_V` differed from the tip's. The release job now
+        compares them right after `next-release`, before building, dry run or not."""
+        job = _job_section(self.text, "release") + "\n"
+        name = "Require the workflows at the target to equal the tip's"
+        step = _step(job, name)
+        self.assertIn("        if: steps.decide.outputs.state == 'pending'\n", step)
+        self.assertNotIn("dry-run", step)
+        names = re.findall(r"(?m)^      - name: (.*)$", job)
+        self.assertEqual(names.index(name), names.index("Decide what to release") + 1)
+        self.assertLess(names.index(name), names.index("Build the package"))
+        script = _step_script(job, name)
+        self.assertIn('git diff --quiet "$TARGET" HEAD -- .github/workflows/ || status=$?',
+                      script)
+        tmp = Path(tempfile.mkdtemp(prefix="publish-workflows-"))
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        git = ["git", "-C", str(tmp), "-c", "user.name=t", "-c", "user.email=t@t"]
+        subprocess.run([*git[:3], "init", "-q"], check=True)
+
+        def commit(files):
+            for rel, text in files.items():
+                (tmp / rel).parent.mkdir(parents=True, exist_ok=True)
+                (tmp / rel).write_text(text)
+            subprocess.run([*git, "add", "-A"], check=True)
+            subprocess.run([*git, "commit", "-qm", "c", "--allow-empty"], check=True)
+            return subprocess.run([*git, "rev-parse", "HEAD"], check=True, capture_output=True,
+                                  text=True).stdout.strip()
+
+        def run(target):
+            return subprocess.run(["bash", "-eo", "pipefail", "-c", script], cwd=tmp,
+                                  capture_output=True, text=True,
+                                  env=dict(os.environ, VERSION="2.9.0", TARGET=target))
+
+        c_v = commit({"manifest.json": "1", ".github/workflows/ci.yml": "a\n",
+                      ".github/other.yml": "x\n"})
+        # The usual case: the target is the tip itself.
+        proc = run(c_v)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        # Later commits that leave .github/workflows/ alone (docs, rust/, .github/ elsewhere).
+        commit({"docs/a.md": "x", ".github/other.yml": "y\n"})
+        proc = run(c_v)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertNotIn("::error", proc.stdout)
+        # A workflow changed, added or removed after the target: refused, naming each.
+        tip = commit({".github/workflows/ci.yml": "b\n", ".github/workflows/new.yml": "n\n"})
+        proc = run(c_v)
+        self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
+        self.assertIn(f"::error::v2.9.0 would be tagged at {c_v}, whose .github/workflows/ "
+                      f"differs from main's tip {tip} (.github/workflows/ci.yml "
+                      ".github/workflows/new.yml ).", proc.stdout)
+        self.assertIn("(HTTP 403)", proc.stdout)
+        self.assertIn('(docs/RELEASING.md, "A tag the release job cannot create")', proc.stdout)
+        # Restoring the target's workflows passes again.
+        (tmp / ".github/workflows/new.yml").unlink()
+        commit({".github/workflows/ci.yml": "a\n"})
+        self.assertEqual(run(c_v).returncode, 0)
+        # A target git cannot resolve is no answer.
+        proc = run("0" * 40)
+        self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
+        self.assertIn("::error::could not compare .github/workflows/ between", proc.stdout)
+        # The section it names exists.
+        self.assertIn("\n### A tag the release job cannot create\n",
+                      (REPO_ROOT / "docs" / "RELEASING.md").read_text())
 
 
 class BuildAndPublishGateTest(unittest.TestCase):

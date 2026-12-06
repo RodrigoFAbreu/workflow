@@ -7,8 +7,16 @@
 #                      pull request changes only rust/ and docs/rust-port/ (the
 #                      Python tests and checks have nothing to say about those);
 #                      `rust` is true when a pull request changes rust/,
-#                      rust.yml or this file. A push, a dispatch and any
-#                      decision that cannot be computed answer yes to both.
+#                      rust.yml or this file, or a Python input the Rust tests
+#                      or the parity harness read: payload/scripts/ (the
+#                      generators in rust/codegen/ and the table tests),
+#                      scripts/ (the installed Python the parity harness and
+#                      the cross-language tests run) or
+#                      docs/ai-workflow/WORKFLOW_STATE.json (a round-trip
+#                      test); rust/ci/affected_crates.py's EXTERNAL_INPUTS
+#                      lists them and selects the crates. A push, a dispatch
+#                      and any decision that cannot be computed answer yes to
+#                      both.
 #   tests              calls tests.yml (`Tests`): every check of the release
 #                      source and of this repository's installation
 #                      (`changes`, `checks`, `docs-tests`,
@@ -51,6 +59,15 @@
 #                      never publishes. build-and-publish.yml also runs by
 #                      itself (`workflow_dispatch`, with a `dry-run` input),
 #                      under its own gate: it needs a green `CI` push run.
+#   release-published  only on `main`, on a push or a dispatch, after
+#                      `build-and-publish` whatever it concluded: fails the run
+#                      unless the version this commit's manifest names is
+#                      published (a non-draft release and its tag, read through
+#                      the API). Unpublished passes only when
+#                      `build-and-publish` succeeded and the run was a dry run,
+#                      or `main` has moved past this commit (its gate deferred;
+#                      the tip's run checks again). Not part of `aggregate`: it
+#                      never runs on a pull request.
 #
 # Only this file sets the workflow-level concurrency (a called workflow whose
 # group equals its caller's deadlocks). A pull request keeps its per-ref group,
@@ -118,8 +135,11 @@ jobs:
                   rust/*|docs/rust-port/*) ;;
                   *) python=true ;;
                 esac
+                # Besides rust/ and the two workflows: the Python trees the Rust tests and the
+                # parity harness read (rust/ci/affected_crates.py, EXTERNAL_INPUTS).
                 case "$file" in
                   rust/*|.github/workflows/rust.yml|.github/workflows/ci.yml) rust=true ;;
+                  payload/scripts/*|scripts/*|docs/ai-workflow/WORKFLOW_STATE.json) rust=true ;;
                 esac
               done < "$list"
             else
@@ -244,3 +264,86 @@ jobs:
     with:
       validated: true
       dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}
+
+  # On `main` only, a push or a dispatch of this workflow, after
+  # `build-and-publish` whatever its result: the run fails unless the version
+  # this commit's manifest names is published (a non-draft release `vV` and
+  # the tag `vV`). Before it, a `build-and-publish` skipped by mistake left
+  # every `main` run from #235 to #283 green, and 2.29.18 unpublished. It
+  # passes without `vV` only
+  # when `build-and-publish` succeeded and either this is a dry run (nothing
+  # was meant to be created) or `main` has moved past this commit (its gate
+  # deferred, and the tip's own run publishes and runs this check). An answer
+  # the API cannot give fails. Not part of `aggregate`: it never runs on a
+  # pull request. It waits for `build-and-publish`, whose release job waits
+  # in the `workflow-release` group, so this run's own publication has ended
+  # when it reads.
+  release-published:
+    needs: [aggregate, build-and-publish]
+    if: always() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require the manifest's version to be published
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_SHA: ${{ github.sha }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}
+          AGGREGATE: ${{ needs.aggregate.result }}
+          BUILD_AND_PUBLISH: ${{ needs.build-and-publish.result }}
+        run: |
+          if ! version="$(python3 -c 'import json; print(json.load(open("manifest.json"))["workflow_version"])')"; then
+            echo "::error::manifest.json names no workflow_version at $RUN_SHA"
+            exit 1
+          fi
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::manifest.json names a malformed workflow_version '$version' at $RUN_SHA"
+            exit 1
+          fi
+          tag="v$version"
+          err="$(mktemp)"
+          # published, or unpublished on a 404; any other answer is no answer.
+          if draft="$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq .draft 2>"$err")"; then
+            if [ "$draft" = false ]; then
+              if ref="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq .ref 2>"$err")"; then
+                [ "$ref" = "refs/tags/$tag" ] && state=published || state=unknown
+              elif grep -q 'HTTP 404' "$err"; then
+                state=unpublished
+              else
+                state=unknown
+              fi
+            elif [ "$draft" = true ]; then
+              state=unpublished
+            else
+              state=unknown
+            fi
+          elif grep -q 'HTTP 404' "$err"; then
+            state=unpublished
+          else
+            state=unknown
+          fi
+          if [ "$state" = unknown ]; then
+            echo "::error::could not tell whether $tag is published: $(tr '\n' ' ' < "$err")"
+            exit 1
+          fi
+          if [ "$state" = published ]; then
+            echo "::notice::$tag, the version main's manifest names at $RUN_SHA, is published"
+            exit 0
+          fi
+          if [ "$BUILD_AND_PUBLISH" = success ] && [ "$DRY_RUN" = true ]; then
+            echo "::notice::dry run: $tag is not published, and this run was not meant to publish it"
+            exit 0
+          fi
+          if [ "$BUILD_AND_PUBLISH" = success ]; then
+            if ! tip="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha 2>"$err")"; then
+              echo "::error::$tag is not published, and main's tip could not be read: $(tr '\n' ' ' < "$err")"
+              exit 1
+            fi
+            if [ -n "$tip" ] && [ "$tip" != "$RUN_SHA" ]; then
+              echo "::notice::$tag is not published yet: main moved from $RUN_SHA to $tip, whose own CI run publishes it and runs this check"
+              exit 0
+            fi
+          fi
+          echo "::error::$tag, the version main's manifest names at $RUN_SHA, is not published, and build-and-publish concluded '$BUILD_AND_PUBLISH' (aggregate '$AGGREGATE'). Nothing published it: re-run the publication (docs/RELEASING.md, \"When something goes wrong\")"
+          exit 1

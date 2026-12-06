@@ -56,6 +56,10 @@ manifest at build time.
      package from the **introducing commit** `C_V` (the oldest first-parent commit
      whose manifest names `V` and whose parent's does not), verifies it with
      the pinned Workflow Manager, publishes `vV` at `C_V` and reads it back.
+5. The same run's `release-published` job then fails the run unless `vV` is
+   published, or the run was a dry run, or `main` has moved past it (see
+   "When nothing is released"): a version bump never leaves `main` green and
+   unpublished.
 
 **Published** means a non-draft GitHub release `vV` exists *and* the tag `vV`
 exists. A tag alone, or a draft with or without its tag, is not a
@@ -122,7 +126,7 @@ Four repository-owned workflows, plus `PR title` and the managed
 
 | file | name | role |
 | --- | --- | --- |
-| `ci.yml` | `CI` | the entry point: every pull request, `main` push and `workflow_dispatch` (with the input `dry-run`). Its jobs are `changes` (decides the `python` and `rust` flags), `tests` (calls `tests.yml`, when `python`), `rust` (calls `rust.yml`, when `rust`), `freeze-guard` (pull requests only), `aggregate` (the required check) and `build-and-publish` (calls `build-and-publish.yml`, only on `main` for a push or a dispatch, after `aggregate`) |
+| `ci.yml` | `CI` | the entry point: every pull request, `main` push and `workflow_dispatch` (with the input `dry-run`). Its jobs are `changes` (decides the `python` and `rust` flags), `tests` (calls `tests.yml`, when `python`), `rust` (calls `rust.yml`, when `rust`), `freeze-guard` (pull requests only), `aggregate` (the required check), `build-and-publish` (calls `build-and-publish.yml`, only on `main` for a push or a dispatch, after `aggregate`) and `release-published` (only on `main` for a push or a dispatch, after `build-and-publish`: fails the run unless the manifest's version is published) |
 | `rust.yml` | `Rust` | the checks of the Cargo workspace in `rust/`: `changes` (which crates are affected, `rust/ci/affected_crates.py`), `checks` (pinned toolchain from `rust/rust-toolchain.toml`, fmt, clippy, tests, the parity harness's own tests), `parity-shim` (builds the binaries the parity cases run once, as an artifact), `parity` (the parity corpus, a matrix of shard jobs running side by side with `checks`), `supply-chain` (`cargo deny`, `cargo audit`) and `verdict` (which also proves the shards ran every parity case exactly once). Reusable (`workflow_call`, input `all`) and runnable by itself (`workflow_dispatch`) |
 | `tests.yml` | `Tests` | tests and checks only: every check of the release source and of the installation ("What CI checks" below). Reusable (`workflow_call`) and runnable by itself (`workflow_dispatch`, which runs everything and reports no required check) |
 | `build-and-publish.yml` | `Build and publish` | building and publishing only: the release gate and the release job ("The release job" below). Reusable and runnable by itself on `main` (`workflow_dispatch`), both with the inputs `validated` (set only by `ci.yml`) and `dry-run` |
@@ -131,13 +135,26 @@ Four repository-owned workflows, plus `PR title` and the managed
 
 `changes` answers two booleans. `python` is true unless a pull request changes
 only `rust/` and `docs/rust-port/`; `rust` is true when it changes `rust/`,
-`rust.yml` or `ci.yml`. A push, a dispatch and a decision that cannot be
+`rust.yml` or `ci.yml`, or a Python input the Rust tests or the parity harness
+read: `payload/scripts/` (the generators in `rust/codegen/` and the table tests
+that regenerate from it), `scripts/` (the installed Python the parity harness
+and the cross-language tests run) or `docs/ai-workflow/WORKFLOW_STATE.json` (a
+round-trip test). A push, a dispatch and a decision that cannot be
 computed answer yes to both. `rust.yml` also runs weekly (`schedule`, every crate), so a new advisory
 fails `supply-chain` without a change. It checks only the affected crates on a
 pull request (the changed ones and their path dependents, read from `cargo metadata`;
 every crate when any file under `rust/` outside a crate, `README.md`,
-`.gitignore` and `docs/` changes) and every crate otherwise; its `verdict` fails closed
+`.gitignore` and `docs/` changes; for one of those Python inputs, the crates
+whose tests read it, listed in `rust/ci/affected_crates.py`'s `EXTERNAL_INPUTS`,
+and their dependents) and every crate otherwise; any affected crate runs the
+whole parity corpus. Its `verdict` fails closed
 (a skip counts only when `changes` succeeded and reported no affected crate).
+PR #315 is why the Python inputs count: it changed only
+`payload/scripts/workflow_gate_policy.py`, its Rust job was skipped, and
+`main` then failed the table test that regenerates `gate_policy_constants.rs`
+from that file. Which Rust test reads which Python tree, and what is red or
+green between a payload change and its installation, is in
+`rust/parity/README.md`, "Which Python tree".
 
 `freeze-guard` fails a pull request that changes the frozen Python release
 source: `payload/`, `scripts/`, `.claude/`, `templates/`, `fixtures/`,
@@ -191,8 +208,9 @@ One `CI` run starts at most eight jobs at once: `tests`' `checks`, `docs-tests`,
 `release-source-conformance` and `update-fixture` (the last two wait for
 `changes`), `freeze-guard`, and three jobs of `rust`: `rust / checks` and the two
 parity shards, which run side by side (`rust / supply-chain` waits for
-`rust / checks`, the shards for `rust / parity-shim`); `verdict`, `aggregate`
-and the two `build-and-publish` jobs each wait for the previous one. The owner
+`rust / checks`, the shards for `rust / parity-shim`); `verdict`, `aggregate`,
+the two `build-and-publish` jobs and `release-published` each wait for the
+previous one. The owner
 decision of 2026-11-17 allowed six runners per repository; the parity shards
 (about 11,000 cases, more than one runner can check within the 20-minute pull
 request budget) take it to eight when Python and Rust both change, as on every
@@ -379,6 +397,13 @@ than the highest published version, that version's tag is an ancestor of
 skipped, even if a red push run was merged). Two competing runs resolve the same `V`, `C_V` and bytes; the second
 finds `V` published. Then:
 
+- `state=pending`, dry run or not: the workflows check. `gh release create`
+  creates the tag `vV` at `C_V`, and GitHub refuses that tag to the job's
+  token when `.github/workflows/` at `C_V` differs from the checked-out tip's
+  (see "A tag the release job cannot create" below). The job compares the two
+  (`git diff --quiet <C_V> HEAD -- .github/workflows/`) before building and
+  fails at once, naming the differing files and that section; equal
+  workflows, the usual case where `C_V` is the run's own commit, pass;
 - `release.py build --commit <C_V>` (refusing unless it builds version `V`);
 - `state=pending`: the pinned Manager's `package verify`, and a
   `--release-dir` bootstrap and verify of a scratch repository; then
@@ -421,6 +446,19 @@ procedures below.
 published release refuses, and a published release that does not read back
 fails the run, so neither is ever mistaken for "nothing to release".
 
+Nor is a release job that never ran. `CI`'s `release-published` job runs on
+every `main` push and dispatch after `build-and-publish`, whatever that job
+concluded, reads `V` from the run's own commit and asks the API whether `vV`
+is published (a non-draft release and the tag). It fails the run unless it
+is, with two exceptions, each only when `build-and-publish` succeeded: a dry
+run (nothing was meant to be created), and a commit `main` has moved past (the
+gate deferred; the tip's own run publishes and runs the same check). A
+skipped, failed or cancelled `build-and-publish` is never an exception, and an
+API answer it cannot read fails. Before it, a `build-and-publish` skipped on
+every `main` push from #235 to #283 left the runs green and 2.29.18
+unpublished. It is not part of `aggregate` (it never runs on a pull request):
+it turns `main`'s run red, and the remedy is to re-run the publication, below.
+
 ### When something goes wrong
 
 - **Red `main`: fix forward.** A red push run releases nothing. Fix it in a
@@ -433,6 +471,14 @@ fails the run, so neither is ever mistaken for "nothing to release".
   re-run the failed jobs of that `CI` run.
   If the failure was the tooling's, fix it first in a `ci:` pull request; its
   merge's push run validates it and publishes again.
+- **`release-published` fails** ("vV ... is not published, and
+  build-and-publish concluded ..."): nothing published `V`. Find why in the
+  same run (a red `aggregate`, a failed or wrongly skipped
+  `build-and-publish`), fix it forward if it was CI's, then re-run the
+  publication (below). A dispatch of `CI` ends with the same check.
+- **The workflows check fails** ("vV would be tagged at C_V, whose
+  .github/workflows/ differs ..."): see "A tag the release job cannot create"
+  below. Re-running does not help.
 - **A failed run inside or after `gh release create`**: see the next two
   sections. `next-release` names which one applies.
 
@@ -454,6 +500,50 @@ gh run list --workflow build-and-publish.yml --limit 5
 publication called by `CI` is the `build-and-publish` job of that `CI` run
 (`gh run list --workflow ci.yml --branch main --event push`, or
 `--event workflow_dispatch`).
+
+### A tag the release job cannot create
+
+The release job's token (`GITHUB_TOKEN`) cannot be given the `workflows`
+permission, and GitHub refuses it a tag at a commit whose `.github/workflows/`
+differs from the tip's: `gh release create` then fails with "HTTP 403:
+Resource not accessible by integration", after the build. That happens when a
+pull request changing `.github/workflows/` merges after the version bump and
+before `vV` is published, so that `C_V` (the bump) and the tip carry
+different workflows; 2.29.18 hit it, because #283, the fix that let it
+publish, changed `ci.yml`. The release job now refuses before building, with
+the cause, and every re-run refuses the same way.
+
+Avoid it: merge no `.github/workflows/` change while a version is pending,
+unless that change is what the publication needs. When it happens, the owner
+publishes `vV` at `C_V` with their own login (a token that may change
+workflows), from the package `CI` built and verified, and the release job
+reads it back:
+
+1. download the `package` artifact (uploaded by `tests / checks`) of the
+   `CI` run whose release job refused: it was built from that run's commit,
+   whose release source equals `C_V`'s (`next-release` requires it), and
+   verified there by the pinned Manager. Check it:
+
+   ```bash
+   gh run download <run-id> --repo RodrigoFAbreu/workflow --name package --dir <dir>
+   (cd <dir> && sha256sum -c SHA256SUMS)
+   ```
+
+2. publish it exactly as the release job would:
+
+   ```bash
+   gh release create "v$V" --repo RodrigoFAbreu/workflow --target "$C_V" \
+     --title "Workflow $V" --notes "Workflow release $V." --latest \
+     <dir>/workflow-$V.tar.gz <dir>/workflow-$V.manifest.json <dir>/SHA256SUMS
+   ```
+
+3. re-run the publication (`gh workflow run ci.yml --ref main`): `next-release`
+   finds `V` published, and the read-back compares every asset with a fresh
+   build from `C_V` and the tag with `C_V`, as for any release. A read-back
+   failure is handled as in "Superseding an incomplete published release".
+
+A failure inside step 2 leaves the residue "Recovering from a failed
+publication" handles.
 
 ## Recovering from a failed publication
 
