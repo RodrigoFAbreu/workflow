@@ -1,0 +1,20 @@
+{
+  "id": "pyast-parse-mutant-0-038",
+  "kind": "function",
+  "description": "ast.parse via the pyast.parse op (workflow-pyast, D-017)",
+  "function": {
+    "python": "parity_wrappers.pyast_parse",
+    "rust_op": "pyast.parse",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "import a.b as c, d\nfurom e.f import g, h as i\n",
+    "pkg/mod.py"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -6,8 +6,9 @@ recorded with `python3 rust/parity/parity.py record rust/parity/cases/pyast-...`
 Usage: gen_parity_cases.py [--mutants N] [--seed S] [--real PATH ...]
 
 The committed set is `--mutants 12 --seed 0 --real scripts/workflow_forge.py`
-(75 cases): a first commit held 40 mutants, then the set was trimmed to two
-mutants per base source.
+(76 cases): a first commit held 40 mutants (`--mutants 40`, 104 cases with
+today's hand-written ones), then the set was trimmed to two mutants per base
+source (see PYAST.md, "Parity ops", for the coverage and mutant runs).
 
 The hand-written cases cover what `_static_import_closure` acts on: absolute,
 relative and dynamic imports, the first hit in ast.walk's breadth-first order,
@@ -99,6 +100,7 @@ WALK = {
     "walk-bfs-first-hit-order": PARSE["bfs-first-hit-order"],
     "walk-defs-aliases-constants": ("from a import b as c\nclass K(B, metaclass=M):\n"
                                     "    def m(self, x=1.5, *a, y=None, **k):\n        return ..., b'z', 2j\n"),
+    "walk-async-def-attribute": "async def g(a):\n    x = -a + b\n    return await m.attr(k=f'{a=}')\n",
     "walk-syntax-error": "x = (\n",
     "walk-maxstack-memoryerror": PARSE["maxstack-5969-memoryerror"],
     "walk-nul-byte": PARSE["nul-byte"],
