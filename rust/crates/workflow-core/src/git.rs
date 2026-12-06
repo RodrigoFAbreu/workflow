@@ -185,27 +185,27 @@ impl SpawnError {
     pub const ENOENT: i32 = 2;
     pub const EACCES: i32 = 13;
     pub const ENOTDIR: i32 = 20;
+    pub const ENAMETOOLONG: i32 = 36;
 
-    /// The Python class for the errno (`OSError` maps these to subclasses).
+    /// The Python class for the errno: `OSError(errno, ...)` picks the subclass CPython maps it to
+    /// (`FileNotFoundError`, `PermissionError`, `NotADirectoryError`, `BlockingIOError`, ...), and
+    /// plain `OSError` for any other errno (`ENAMETOOLONG`, `ELOOP`, `ENOEXEC`, `E2BIG`, ...).
     pub fn class_name(&self) -> &'static str {
-        match self.errno {
-            Self::ENOENT => "FileNotFoundError",
-            Self::EACCES => "PermissionError",
-            Self::ENOTDIR => "NotADirectoryError",
-            _ => "OSError",
-        }
+        crate::pyfmt::os::oserror_class(self.errno)
     }
 }
 
 impl std::fmt::Display for SpawnError {
+    /// `subprocess` raises `child_exception_type(errno, os.strerror(errno), filename)`, so the
+    /// text is `os.strerror`'s for every errno (glibc's wording, as CPython shows it).
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        let text = match self.errno {
-            Self::ENOENT => "No such file or directory",
-            Self::EACCES => "Permission denied",
-            Self::ENOTDIR => "Not a directory",
-            _ => "Unknown error",
-        };
-        write!(f, "[Errno {}] {}: {}", self.errno, text, self.filename_repr)
+        write!(
+            f,
+            "[Errno {}] {}: {}",
+            self.errno,
+            crate::pyfmt::os::strerror(self.errno),
+            self.filename_repr
+        )
     }
 }
 
@@ -962,6 +962,66 @@ mod tests {
             "[Errno 2] No such file or directory: PosixPath('/definitely/not/here')"
         );
         assert_eq!(e.class_name(), "FileNotFoundError");
+    }
+
+    /// Every errno `subprocess` and `os` can raise while spawning gets CPython's class and
+    /// `os.strerror` text (`str(OSError(n, os.strerror(n), 'git'))`, CPython 3.14 on Linux).
+    #[test]
+    fn spawn_errors_have_cpython_class_and_strerror() {
+        let cases: &[(i32, &str, &str)] = &[
+            (1, "PermissionError", "Operation not permitted"),
+            (2, "FileNotFoundError", "No such file or directory"),
+            (5, "OSError", "Input/output error"),
+            (7, "OSError", "Argument list too long"),
+            (8, "OSError", "Exec format error"),
+            (11, "BlockingIOError", "Resource temporarily unavailable"),
+            (12, "OSError", "Cannot allocate memory"),
+            (13, "PermissionError", "Permission denied"),
+            (20, "NotADirectoryError", "Not a directory"),
+            (21, "IsADirectoryError", "Is a directory"),
+            (22, "OSError", "Invalid argument"),
+            (23, "OSError", "Too many open files in system"),
+            (24, "OSError", "Too many open files"),
+            (26, "OSError", "Text file busy"),
+            (36, "OSError", "File name too long"),
+            (40, "OSError", "Too many levels of symbolic links"),
+            (80, "OSError", "Accessing a corrupted shared library"),
+        ];
+        for (errno, class, text) in cases {
+            let e = SpawnError {
+                errno: *errno,
+                filename_repr: "'git'".into(),
+            };
+            assert_eq!(e.class_name(), *class, "errno {errno}");
+            assert_eq!(e.to_string(), format!("[Errno {errno}] {text}: 'git'"));
+        }
+    }
+
+    /// `subprocess.run([...], cwd=<name over 255 bytes>)` raises
+    /// `OSError: [Errno 36] File name too long: '<cwd>'`; a symlink loop is errno 40.
+    #[test]
+    fn spawn_errors_for_a_long_or_looping_cwd() {
+        let long = format!("/{}", "a".repeat(300));
+        let e = probe(&SystemGit::default(), Path::new(&long), &["status"]).unwrap_err();
+        assert_eq!(e.class_name(), "OSError");
+        assert_eq!(
+            e.to_string(),
+            format!("[Errno 36] File name too long: '{long}'")
+        );
+        let dir = crate::testdir::TestDir::new("git-spawn-loop");
+        let a = dir.join("loopA");
+        let b = dir.join("loopB");
+        std::os::unix::fs::symlink(&b, &a).unwrap();
+        std::os::unix::fs::symlink(&a, &b).unwrap();
+        let e = probe(&SystemGit::default(), &a, &["status"]).unwrap_err();
+        assert_eq!(e.class_name(), "OSError");
+        assert_eq!(
+            e.to_string(),
+            format!(
+                "[Errno 40] Too many levels of symbolic links: '{}'",
+                a.display()
+            )
+        );
     }
 
     #[test]

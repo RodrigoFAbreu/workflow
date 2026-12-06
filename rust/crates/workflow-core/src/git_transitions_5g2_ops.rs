@@ -225,7 +225,7 @@ pub fn dispatch(
             );
             g5f_frame(&git, r, out.map(Value::String), true, None)
         }
-        _ => return crate::state_io_ops::dispatch(op, args, kwargs),
+        _ => return crate::git_transitions_5h_ops::dispatch(op, args, kwargs),
     };
     Ok(Some(fr))
 }

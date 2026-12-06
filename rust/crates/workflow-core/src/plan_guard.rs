@@ -82,6 +82,11 @@ fn read_file_json(
     }
 }
 
+/// `plan_approval_guard_path(repo_root, path)` (line 3634): `repo_root / path`.
+pub fn plan_approval_guard_path(repo_root: &Path, path: &Path) -> PathBuf {
+    py_join(repo_root, path)
+}
+
 /// `read_plan_approval_guard(repo_root, path)` (line 3638): the guard body, `None`
 /// when not held; an undecidable guard fails closed.
 /// Shared with slice 3c; do not port again.
@@ -89,7 +94,7 @@ pub fn read_plan_approval_guard(
     repo_root: &Path,
     path: &Path,
 ) -> Result<Option<Value>, WorkflowError> {
-    let full = py_join(repo_root, path);
+    let full = plan_approval_guard_path(repo_root, path);
     let shown = path_text(&full);
     let data = read_file_json(
         &full,
@@ -220,7 +225,18 @@ pub fn read_plan_approval_owner_progress(
     repo_root: &Path,
     owner_token: &str,
 ) -> Result<Option<Value>, WorkflowError> {
-    let full = plan_approval_owner_progress_path(repo_root, owner_token);
+    read_plan_approval_owner_progress_value(repo_root, &lit(owner_token))
+}
+
+/// [`read_plan_approval_owner_progress`] for an `owner_token` that is a decoded value (a
+/// takeover's observed token, read from the evidence): the path embeds `str(owner_token)` and the
+/// record's own token is compared with Python's `!=`.
+pub fn read_plan_approval_owner_progress_value(
+    repo_root: &Path,
+    owner_token: &Value,
+) -> Result<Option<Value>, WorkflowError> {
+    let full =
+        plan_approval_owner_progress_path(repo_root, &crate::pyfmt::py_str_value(owner_token));
     let shown = path_text(&full);
     let data = read_file_json(
         &full,
@@ -230,7 +246,10 @@ pub fn read_plan_approval_owner_progress(
     )?;
     let Some(data) = data else { return Ok(None) };
     let ok = data.is_object()
-        && get_is(&data, "owner_token", owner_token)
+        && py_eq(
+            get(&data, "owner_token").unwrap_or(&Value::Null),
+            owner_token,
+        )
         && matches!(get(&data, "step"), Some(Value::String(_)))
         && is_py_int(get(&data, "step_seq"))
         && matches!(get(&data, "updated_at"), Some(Value::String(_)));
@@ -242,15 +261,20 @@ pub fn read_plan_approval_owner_progress(
     Ok(Some(data))
 }
 
-/// `plan_approval_guard_release_authorization_literal(guard)` (line 4042).
-/// Shared with slice 3c; do not port again.
-pub fn release_authorization_literal(guard: &Value) -> String {
-    format!(
+/// `plan_approval_guard_release_authorization_literal(guard)` (line 4042): `guard.get(...)` of
+/// each field, formatted with `str()`; a `guard` that is not a dict is the `AttributeError` of
+/// the first `.get`.
+/// Shared with slices 3c and 5h; do not port again.
+pub fn plan_approval_guard_release_authorization_literal(
+    guard: &Value,
+) -> Result<String, WorkflowError> {
+    crate::pyfmt::ops::py_get(guard, "lease_id")?;
+    Ok(format!(
         "release plan-approval guard {} step {} class {}",
         str_of(guard, "lease_id"),
         str_of(guard, "step"),
         str_of(guard, "step_class")
-    )
+    ))
 }
 
 /// `f"{value}"` of `guard.get(key)`: `None` for a missing key, the string itself for a string.
@@ -373,7 +397,7 @@ pub fn publish_plan_approval_guard(
     path: &Path,
     temp: &dyn TempRoot,
 ) -> Result<(), WorkflowError> {
-    let full = py_join(repo_root, path);
+    let full = plan_approval_guard_path(repo_root, path);
     let parent = py_parent(&full);
     mkdir_parents_exist_ok(&parent)?;
     let payload = format!("{}\n", dumps_indent2_sorted(body)?);
@@ -453,6 +477,21 @@ impl<'a> AcquireArgs<'a> {
     }
 }
 
+/// [`AcquireArgs`] with the holder's owner token and the authorized lease as decoded values: a
+/// takeover passes the token and the lease id it read from the evidence, which Python carries
+/// into the guard body and compares with `==` whatever their type.
+pub struct AcquireValues<'a> {
+    pub holder_owner_token: &'a Value,
+    pub step: &'a str,
+    pub now: &'a str,
+    /// `"owner"` or `"takeover"`.
+    pub role: &'a str,
+    /// `None` (or a JSON `null`) is Python's `None`.
+    pub authorized_lease_id: Option<&'a Value>,
+    pub guard_path: &'a Path,
+    pub journal_path: &'a Path,
+}
+
 /// `acquire_plan_approval_guard(repo_root, ...)` (line 3707): one acquisition
 /// attempt, no retry loop. The step must be classified first
 /// (`PlanApprovalGuardUnavailableError`), the lease id is minted next, then the
@@ -463,17 +502,38 @@ pub fn acquire_plan_approval_guard(
     ids: &dyn IdSource,
     temp: &dyn TempRoot,
 ) -> Result<Value, WorkflowError> {
+    let holder = lit(args.holder_owner_token);
+    let authorized = args.authorized_lease_id.map(lit);
+    let values = AcquireValues {
+        holder_owner_token: &holder,
+        step: args.step,
+        now: args.now,
+        role: args.role,
+        authorized_lease_id: authorized.as_ref(),
+        guard_path: args.guard_path,
+        journal_path: args.journal_path,
+    };
+    acquire_plan_approval_guard_values(repo_root, &values, ids, temp)
+}
+
+/// [`acquire_plan_approval_guard`] with decoded values ([`AcquireValues`]).
+pub fn acquire_plan_approval_guard_values(
+    repo_root: &Path,
+    args: &AcquireValues<'_>,
+    ids: &dyn IdSource,
+    temp: &dyn TempRoot,
+) -> Result<Value, WorkflowError> {
     let step_class = plan_approval_step_class(args.step)?;
     let mut body = Map::new();
     body.insert("lease_id".into(), lit(&ids.next_hex()));
-    body.insert("holder_owner_token".into(), lit(args.holder_owner_token));
+    body.insert("holder_owner_token".into(), args.holder_owner_token.clone());
     body.insert("stage".into(), lit("plan"));
     body.insert("step".into(), lit(args.step));
     body.insert("step_class".into(), lit(step_class));
     body.insert("acquired_at".into(), lit(args.now));
     let body = Value::Object(body);
     plan_approval_guard_lock(repo_root, Path::new(PLAN_APPROVAL_GUARD_LOCK_PATH), || {
-        acquire_locked(repo_root, &body, args, temp)
+        acquire_plan_approval_guard_locked(repo_root, &body, args, temp)
     })
 }
 
@@ -481,19 +541,21 @@ fn is_exists(e: &WorkflowError) -> bool {
     e.class() == "FileExistsError"
 }
 
-fn takeover_hint(held: &Value) -> String {
-    format!(
+fn takeover_hint(held: &Value) -> Result<String, WorkflowError> {
+    Ok(format!(
         "`workflow_state.plan_approval_takeover_evidence`, then `workflow_state.take_over_plan_approval_transaction` with the takeover literal and the guard-release literal {}",
-        crate::pyfmt::py_repr_str(&release_authorization_literal(held))
-    )
+        crate::pyfmt::py_repr_str(&plan_approval_guard_release_authorization_literal(held)?)
+    ))
 }
 
-/// `_acquire_plan_approval_guard_locked` (line 3768), the decision table, run
-/// under the guard-mutation lock.
-fn acquire_locked(
+/// `_acquire_plan_approval_guard_locked(repo_root, *, body, holder_owner_token, role,
+/// authorized_lease_id, guard_path, journal_path)` (line 3768), the decision table. The caller
+/// holds the guard-mutation lock (`_plan_approval_guard_lock`); `body` is the guard body
+/// `acquire_plan_approval_guard` built (a dict whose `lease_id` is a `str`).
+pub fn acquire_plan_approval_guard_locked(
     repo_root: &Path,
     body: &Value,
-    args: &AcquireArgs<'_>,
+    args: &AcquireValues<'_>,
     temp: &dyn TempRoot,
 ) -> Result<Value, WorkflowError> {
     match publish_plan_approval_guard(repo_root, body, args.guard_path, temp) {
@@ -510,29 +572,27 @@ fn acquire_locked(
     let current_owner_token: Option<Value> = current_journal
         .as_ref()
         .and_then(|j| get(j, "owner_token").cloned());
-    let guard_file = py_join(repo_root, args.guard_path);
-    let held_holder = get(&held, "holder_owner_token");
-    let held_holder_eq_current = match (&current_owner_token, held_holder) {
-        (None, None) | (None, Some(Value::Null)) => true,
-        (Some(c), Some(h)) => py_eq(c, h),
-        _ => false,
-    };
+    let guard_file = plan_approval_guard_path(repo_root, args.guard_path);
+    // `held.get("holder_owner_token")`: a missing key is `None`
+    let held_holder = get(&held, "holder_owner_token").unwrap_or(&Value::Null);
+    let held_holder_eq_current = py_eq(
+        held_holder,
+        current_owner_token.as_ref().unwrap_or(&Value::Null),
+    );
+    let held_by_this_token = py_eq(held_holder, args.holder_owner_token);
     let mut reclaim = false;
     if !held_holder_eq_current {
         reclaim = true; // superseded epoch
-    } else if args.role == "owner"
-        && get_is(&held, "step", "takeover")
-        && get_is(&held, "holder_owner_token", args.holder_owner_token)
-    {
+    } else if args.role == "owner" && get_is(&held, "step", "takeover") && held_by_this_token {
         return Err(WorkflowError::new(
             "PlanApprovalGuardHeldError",
             format!(
                 "the plan-approval mutation guard (lease {}) is a takeover's, and it carries this session's own owner token: a takeover of this transaction is in progress, or was left by one that died before it rotated the journal, so this session must not enter its own window. Let a running takeover finish (this session's next owner assertion then refuses); to clear a leftover one, re-run it: {}",
                 repr_get(&held, "lease_id"),
-                takeover_hint(&held)
+                takeover_hint(&held)?
             ),
         ));
-    } else if args.role == "owner" && get_is(&held, "holder_owner_token", args.holder_owner_token) {
+    } else if args.role == "owner" && held_by_this_token {
         let lease = str_of(&held, "lease_id");
         if guard_held_by_another_process(
             &guard_file,
@@ -557,8 +617,9 @@ fn acquire_locked(
                 ),
             ));
         }
-        let authorized = args.authorized_lease_id;
-        if authorized.is_some_and(|a| get_is(&held, "lease_id", a)) {
+        let authorized = args.authorized_lease_id.filter(|a| !a.is_null());
+        let held_lease = get(&held, "lease_id").unwrap_or(&Value::Null);
+        if authorized.is_some_and(|a| py_eq(a, held_lease)) {
             reclaim = true; // the authorized break, exactly as quoted
         } else {
             return Err(WorkflowError::new(
@@ -567,9 +628,7 @@ fn acquire_locked(
                     "the mutation guard is held (lease {}, step {}) and does not match the authorized lease {} -- the owner is live; refusing to break it",
                     repr_get(&held, "lease_id"),
                     repr_get(&held, "step"),
-                    authorized
-                        .map(crate::pyfmt::py_repr_str)
-                        .unwrap_or_else(|| "None".into())
+                    authorized.map_or_else(|| "None".into(), py_repr_json)
                 ),
             ));
         }
@@ -578,7 +637,7 @@ fn acquire_locked(
         let next_step = if get_is(&held, "step", "takeover") {
             format!(
                 "that guard is a takeover's: let a running takeover finish, or, if it died, re-run it: {}",
-                takeover_hint(&held)
+                takeover_hint(&held)?
             )
         } else if get_is(&held, "step_class", DESTRUCTIVE) {
             format!(
@@ -588,7 +647,7 @@ fn acquire_locked(
         } else {
             format!(
                 "let the owning session finish, or, if that session is gone, take the transaction over: {}; then run this again",
-                takeover_hint(&held)
+                takeover_hint(&held)?
             )
         };
         return Err(WorkflowError::new(
@@ -629,7 +688,7 @@ pub fn release_locked(
             )))
         }
     };
-    let full = py_join(repo_root, path);
+    let full = plan_approval_guard_path(repo_root, path);
     let held = match read_plan_approval_guard(repo_root, path) {
         Ok(h) => h,
         Err(e) if e.class() == "PlanApprovalGuardUnavailableError" => return Ok(()),

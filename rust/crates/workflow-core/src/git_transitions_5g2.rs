@@ -160,7 +160,7 @@ fn append(x: &mut Value, item: Value) -> R<()> {
 }
 
 /// `dict.get(key)` of a decoded key (the key is hashed first; only a `str` can be stored).
-fn get_by(container: &Value, key: &Value) -> R<Value> {
+pub(crate) fn get_by(container: &Value, key: &Value) -> R<Value> {
     py_get(container, "")?;
     py_key(key, Hashing::DictKey)?;
     Ok(match key {
