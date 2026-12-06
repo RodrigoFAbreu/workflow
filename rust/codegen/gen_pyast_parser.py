@@ -185,9 +185,20 @@ class Emitter:
     def items(self, alt: g.Alt, ind: int, fail: str) -> list[str]:
         """Emit the item chain; returns the binding variables (in order)."""
         bindings = []
+        used: set[str] = set()
         for i, item in enumerate(alt.items):
             node = item.item
-            var = f"v_{item.name}" if item.name else f"i{i}"
+            if item.name:
+                # pegen renames a repeated name `a` to `a_1`, `a_2`, ...; the action
+                # keeps meaning the first one.
+                name, k = item.name, 0
+                while name in used:
+                    k += 1
+                    name = f"{item.name}_{k}"
+                used.add(name)
+                var = f"v_{name}"
+            else:
+                var = f"i{i}"
             if isinstance(node, g.Cut):
                 self.emit("cut = true;", ind)
                 continue
@@ -416,7 +427,21 @@ class Emitter:
                 self.emit("// Left-recursive")
             for c in comment:
                 self.emit(f"// {c}")
-            if rule.is_loop():
+            if name.endswith("without_invalid"):
+                # pegen runs these rules with call_invalid_rules off, restoring it
+                # on every exit: a wrapper that is not a rule function (the depth
+                # count is unchanged).
+                self.emit(f"fn r_{name}(p: &mut Parser) -> R {{")
+                self.emit("let prev = p.call_invalid_rules;", 1)
+                self.emit("p.call_invalid_rules = false;", 1)
+                self.emit(f"let res = r_{name}_inner(p);", 1)
+                self.emit("p.call_invalid_rules = prev;", 1)
+                self.emit("res", 1)
+                self.emit("}")
+                self.emit()
+                assert not (rule.is_loop() or rule.leader or rule.memo)
+                self.body(rule, f"r_{name}_inner", memo=False)
+            elif rule.is_loop():
                 self.loop_rule(rule)
             elif rule.leader:
                 self.leader(rule)

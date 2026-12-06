@@ -151,6 +151,9 @@ pub struct Parser {
     pub int_max_str_digits: i64,
     /// The node `_PyPegen_dummy_name` returns.
     pub dummy: NodeId,
+    /// The deepest rule-call depth reached (`p->level`'s peak), for measuring how
+    /// far inputs are from `MAXSTACK`.
+    pub peak_level: i32,
 }
 
 fn ascii_eq(a: &[u8], b: &str) -> bool {
@@ -187,6 +190,7 @@ impl Parser {
             last_stmt_location: Loc::default(),
             int_max_str_digits: opts.int_max_str_digits,
             dummy,
+            peak_level: 0,
         }
     }
 
@@ -520,6 +524,7 @@ impl Parser {
     pub fn level_up(&mut self) {
         let hit = self.level == MAXSTACK;
         self.level += 1;
+        self.peak_level = self.peak_level.max(self.level);
         if hit {
             self.stack_overflow();
         }

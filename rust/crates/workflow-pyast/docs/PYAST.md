@@ -17,7 +17,7 @@ that interpreter: it is the differential oracle of every test below.
 |---|---|---|
 | A | tokenizer, token tables, Unicode data, token-level differential harness | done |
 | B | generated PEG parser (generator under `rust/codegen/`), AST and `walk`, the parser runtime | done |
-| C | error-pass verification (`invalid_*` messages, `pegen_errors.c` locations), limits, fuzzers | planned |
+| C | error-pass parity, the `__future__` check, the stack-dependent limits and their divergence entries, fuzzers | done |
 | D | parity shim ops `pyast.parse` / `pyast.walk`, cases | done |
 
 ## Layout
@@ -37,6 +37,7 @@ that interpreter: it is the differential oracle of every test below.
 | `grammar/` | vendored CPython inputs, `PINS.sha256`, the alias list |
 | `tools/oracle.py` | the differential oracle (CPython itself) |
 | `tools/extract_parser_c_manifest.py` | one-off: `grammar/parser_c_rules.txt` from `Parser/parser.c` |
+| `examples/pyast_dump.rs`, `examples/pyast_depths.rs` | what `ast.walk` visits; the peak rule depth and AST depth of files |
 
 ## The tokenizer
 
@@ -71,7 +72,7 @@ without NUL; `compile()` refuses NUL before tokenizing).
 Errors follow CPython: either an exception in `Lexer::err` (a `SyntaxError`
 with CPython's message, line, character offsets and text) and `Done::Error`,
 or a status in `Lexer::done` with no exception (`Eof` inside brackets,
-`Dedent`, `TabSpace`, `TooDeep`, `LineCont`), which the parser (PR B/C) turns
+`Dedent`, `TabSpace`, `TooDeep`, `LineCont`), which the parser turns
 into its `SyntaxError` as `_Pypegen_tokenizer_error` does.
 
 Warnings are data: `Lexer::warnings` holds each `SyntaxWarning` in emission
@@ -125,20 +126,67 @@ structs of `pegen.h`), with `None` for `NULL`. Nodes live in an arena
 represent 'None' constant` included); string constants keep code points, so a
 lone surrogate from `"\ud800"` survives.
 
+**Errors.** Rejected sources raise what CPython raises, message and location
+included: the tokenizer's errors, the specialized messages of the `invalid_*`
+rules in the second pass, the generic `invalid syntax` at the furthest token of
+the first pass, the `'(' was never closed` check of the rest of the source, and
+the `__future__` check `compile()` applies to the AST even for `ast.parse`
+(`future feature X is not defined`, `not a chance`; Python/future.c). Two
+details of pegen that matter here: a rule whose name ends in `without_invalid`
+runs with `call_invalid_rules` off, and a repeated item name in an alternative
+(`a='if' a=named_expression`) keeps meaning the first item.
+
+`SyntaxError.text`, and through it `offset`, can differ: for an error, CPython
+reads the error line from the file named `filename` when that file exists on
+disk (`_PyErr_ProgramDecodedTextObject`), even though the source came as a
+string; the port takes the line from the source. `str()` of the error (message,
+file name, line) is never affected. The comparisons use a file name that does
+not exist.
+
 **Depth.** `MAXSTACK` is 6000 rule calls, giving `MemoryError: Parser stack
 overflowed - Python source too complex to parse` at exactly CPython's depths
-(`tests/depth.rs`). CPython also stops on its C-stack check
-(`_Py_ReachedRecursionLimitWithMargin`); at the default 8 MB stack it is never
-reached before `MAXSTACK`, and the port models it as never reached (PR C
-measures and registers it). The parse runs on a thread of its own with
+(`tests/depth.rs`). The parse runs on a thread of its own with
 `PARSE_STACK_BYTES` (256 MB, reserved lazily) of stack: the deepest input
 `MAXSTACK` admits needs under 16 MB in an unoptimized build. Walking and
-dropping the AST never recurse.
+dropping the AST never recurse. Two of CPython's limits depend on the process
+stack and are not reproduced; each has a divergence entry in
+`rust/parity/defects.toml`, citing D-007, with the measurements below and
+pinning unit tests in `tests/depth.rs`:
 
-**Not yet compared** (PR C): the messages and locations of rejected sources.
-The second pass and the error helpers are ported, and today 56 of the 15,784
-rejected sources of the full corpus differ from CPython; `parse_python.rs`
-reports them without failing.
+- `DIV-PYAST-CSTACK`: CPython's C-stack check in every rule function
+  (`_Py_ReachedRecursionLimitWithMargin`). The port models it as never reached.
+- `DIV-PYAST-AST-DEPTH`: CPython's `RecursionError` for a deep AST after
+  parsing (`Stack overflow (used N kB) during compilation` or `... during  ast
+  construction`). The port accepts any AST depth.
+
+Measured with the reference interpreter under D-013 with
+`tools/depth_probe.py`: each probe a child process with `prlimit --stack` (the default 8 MB, and one smaller value, 1 MB),
+a bisection over 1..20000 levels, sources of at most 200 KB, a 120 s timeout,
+inside a `MemoryMax=5G` scope, never an unlimited stack.
+
+| Shape | 8 MB | 1 MB |
+|---|---|---|
+| `-` repeated (unary minus) | MemoryError at 5969 | MemoryError at 5969 |
+| `not` repeated | MemoryError at 5970 | MemoryError at 5970 |
+| `x if y else` repeated | MemoryError at 5970 | MemoryError at 5970 |
+| `lambda:` / `2**` repeated | MemoryError at 2985 | MemoryError at 2985 |
+| `elif` clauses | MemoryError at 5966 | MemoryError at 5966 |
+| `a+b+...` operands | OK to 20000 | RecursionError at 5694 (5683 in another run) |
+| `a()()...` calls | OK to 20000 | RecursionError at 5707 |
+| `a.b.b...` attributes | OK to 20000 | RecursionError at 15667 |
+
+So the C-stack check is not reached before `MAXSTACK` at 1 MB or more, and the
+AST-depth limit lies above 20,000 levels at 8 MB. The `RecursionError` edge is
+not even stable on one machine: it moves by a few levels from run to run with
+the stack the process already uses. The inputs that matter
+(D-007) are the Python files `_static_import_closure` parses: over the tracked
+`.py` files of RodrigoFAbreu/workflow (f95fc83fe, 3,053 files),
+workflow-manager (a03233e, 107) and workflow-controller (0b68f61, 298), the
+deepest parse reaches 291 nested rule calls and the deepest AST 33 levels
+(`examples/pyast_depths.rs` measures both). The parity harness runs Python
+with the stack of the process that runs it: 8 MB on the lanes' machines
+(`ulimit -s` 8192, the Linux default) and 16 MB on GitHub's ubuntu runners;
+`tests/depth.rs` asserts at least 8 MB when `CI` is `true`.
 
 ## Parity ops
 
@@ -223,11 +271,13 @@ exits 1 when a generated file or a vendored file's SHA-256 pin differs.
   `end_lineno`, `end_col_offset`) and every field that is not a node
   (identifiers, ints, string and bytes constants exactly, number constants
   by value: `hex()` of an int, `float.hex()` of a float or of an imaginary part;
-  `None`s, list shapes). Same corpus as below; the default run is
-  about 700 accepted and 1,100 rejected sources.
-- `tests/depth.rs`: the `MAXSTACK` edges against CPython's, and a 20,000-deep
-  `BinOp` chain walked without recursion.
-
+  `None`s, list shapes); for every source CPython rejects, the exception
+  (class, message, line, offset, end line, end offset) and the warnings before
+  it. Each source that warns runs once more under `-W error`. The default run
+  is about 1,270 accepted and 2,300 rejected sources.
+- `tests/depth.rs`: the `MAXSTACK` edges against CPython's, deep ASTs walked
+  and dropped without recursion, the pinning tests of `DIV-PYAST-CSTACK` and
+  `DIV-PYAST-AST-DEPTH`, and the stack CI runs Python with (at least 8 MB).
 - `tests/generated_fresh.rs`: `gen_pyast_tables.py --check`,
   `gen_pyast_parser.py --check` (which includes the `parser.c` structure), and
   every AST kind's `_fields` and `_attributes` against the `ast` module.
@@ -241,10 +291,16 @@ exits 1 when a generated file or a vendored file's SHA-256 pin differs.
   text and line and column span, every warning, and the error (class, message,
   line, offsets) or tokenizer status; and, after each token, the bracket level
   and the innermost open bracket of the stack (`Lexer::paren`) against the
-  brackets of the reference stream. The default corpus is bounded and seeded:
-  hand-written edge cases, 120 files of the interpreter's standard library and
-  1,500 mutants (deletions, insertions and swaps), each source that warns once
-  more under `-W error`; about 1,800 cases in under a second.
+  brackets of the reference stream.
+
+Both differential tests share a bounded, seeded corpus (`tools/oracle.py`):
+hand-written edge cases (including error-pass regressions), 120 files of the
+interpreter's standard library, 1,500 character mutants (deletions, insertions,
+swaps), 800 token mutants (a token deleted, inserted or swapped, on
+`Lib/tokenize` spans), 400 programs generated from `grammar/python.gram` (random
+alternatives, bounded depth, the `invalid_*` rules and lookaheads left out, the
+NEWLINE/INDENT/DEDENT layout rebuilt) and 400 token mutants of those; about
+3,600 sources, a few seconds in a debug build.
 
 These tests skip (with a message) when `python3` is not exactly CPython 3.14.10
 with Unicode 16.0.0, and fail instead of skipping when `CI` is `true`.
@@ -260,13 +316,14 @@ PYAST_CORPUS_DIRS=<dir>:<dir> PYAST_SEED=0 \
 It adds every standard-library file, every `.py` file under `PYAST_CPYTHON_LIB`
 and `PYAST_CORPUS_DIRS`, the string constants of CPython's syntax tests
 (`test_syntax`, `test_exceptions`, `test_fstring`, `test_grammar`, ...), and
-20,000 mutants of the seed `PYAST_SEED`.
+for the seed `PYAST_SEED` 20,000 character mutants, 10,000 token mutants, 5,000
+generated programs and 5,000 mutants of those.
 
 The two differences between the oracle and the tokenizer `compile()` runs are
 handled in the oracle: `TokenizerIter` reads lines through `readline`, so the
 oracle splits lines at `\n` only (as the C tokenizer does, unlike
 `str.splitlines`), and it yields no token at all for an empty source, so empty
-sources are left to the unit tests and, from PR B, to the `ast.parse`
-comparison. `TokenizerIter` reports columns from the token's text, so the Rust
-side of the comparison does too; the C token's own column fields reach the
-comparison through the AST positions in PR B.
+sources are left to the unit tests and the `ast.parse` comparison.
+`TokenizerIter` reports columns from the token's text, so the Rust side of the
+comparison does too; the C token's own column fields reach the comparison
+through the AST positions and error offsets.
