@@ -1171,7 +1171,7 @@ mod tests {
         let v = json!({"b": [1, {"y": null, "x": "é"}], "a": true, "c": {}, "d": []});
         assert_eq!(
             dumps_sorted_default(&v).unwrap(),
-            r#"{"a": true, "b": [1, {"x": "é", "y": null}], "c": {}, "d": []}"#
+            r#"{"a": true, "b": [1, {"x": "\u00e9", "y": null}], "c": {}, "d": []}"#
         );
     }
 
