@@ -316,13 +316,39 @@ pub fn verify_committed_blob_sha256(
     rel_path: &str,
     expected_sha256: &str,
 ) -> R<()> {
+    verify_committed_blob_sha256_value(
+        git,
+        repo_root,
+        commit,
+        rel_path,
+        &Value::String(expected_sha256.to_owned()),
+    )
+}
+
+/// `actual != expected` of a computed sha256 (a `str`) and a pinned one decoded from JSON: only an
+/// equal `str` matches, whatever `str()` of another type would print.
+pub(crate) fn pinned_sha256_differs(expected: &Value, actual: &str) -> bool {
+    expected.as_str() != Some(actual)
+}
+
+/// [`verify_committed_blob_sha256`] with the pinned sha256 as a decoded value (a journal's
+/// `fifth_member_sha256`): compared with Python's `!=` (only an equal `str` matches) and
+/// formatted with `str()`.
+pub fn verify_committed_blob_sha256_value(
+    git: &dyn GitRunner,
+    repo_root: &Path,
+    commit: &str,
+    rel_path: &str,
+    expected_sha256: &Value,
+) -> R<()> {
     let actual = sha256_hex(&read_committed_bytes(git, repo_root, commit, rel_path)?);
-    if actual != expected_sha256 {
+    if pinned_sha256_differs(expected_sha256, &actual) {
         return Err(Error::workflow(
             "CommittedBlobMismatchError",
             format!(
                 "{rel_path} at {commit}: committed blob sha256 {actual} does not \
-                 match the sha256 {expected_sha256} pinned before staging"
+                 match the sha256 {} pinned before staging",
+                py_str_value(expected_sha256)
             ),
         ));
     }
@@ -362,13 +388,32 @@ pub fn verify_committed_plan_approval_state_blob(
     expected_sha256: &str,
     state_path: &str,
 ) -> R<()> {
+    verify_committed_plan_approval_state_blob_value(
+        git,
+        repo_root,
+        commit,
+        &Value::String(expected_sha256.to_owned()),
+        state_path,
+    )
+}
+
+/// [`verify_committed_plan_approval_state_blob`] with the pinned sha256 as a decoded value (a
+/// journal's `expected_post_state_sha256`): compared with Python's `!=`, formatted with `str()`.
+pub fn verify_committed_plan_approval_state_blob_value(
+    git: &dyn GitRunner,
+    repo_root: &Path,
+    commit: &str,
+    expected_sha256: &Value,
+    state_path: &str,
+) -> R<()> {
     let actual = sha256_hex(&read_committed_bytes(git, repo_root, commit, state_path)?);
-    if actual != expected_sha256 {
+    if pinned_sha256_differs(expected_sha256, &actual) {
         return Err(Error::workflow(
             "CommittedStateBlobMismatchError",
             format!(
                 "{state_path} at {commit}: committed blob sha256 {actual} does not match \
-                 the sha256 {expected_sha256} pinned in the plan-approval journal"
+                 the sha256 {} pinned in the plan-approval journal",
+                py_str_value(expected_sha256)
             ),
         ));
     }
@@ -1606,6 +1651,18 @@ pub fn system_python_program() -> PathBuf {
 
 #[cfg(test)]
 mod tests {
+
+    #[test]
+    fn a_pinned_sha256_matches_only_an_equal_str() {
+        let ones = "1".repeat(64);
+        let as_int: Value = serde_json::from_str(&ones).unwrap();
+        assert!(super::pinned_sha256_differs(&as_int, &ones));
+        assert!(!super::pinned_sha256_differs(
+            &Value::String(ones.clone()),
+            &ones
+        ));
+        assert!(super::pinned_sha256_differs(&Value::Null, "None"));
+    }
     use super::*;
     use serde_json::json;
 

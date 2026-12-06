@@ -83,7 +83,7 @@ pub fn dispatch(
     kwargs: &Map<String, Value>,
 ) -> Result<Option<Frame>, BadRequest> {
     let Some(name) = op.strip_prefix("git.") else {
-        return crate::state_io_ops::dispatch(op, args, kwargs);
+        return crate::git_transitions_5g2_ops::dispatch(op, args, kwargs);
     };
     let git = SystemGit::default();
     let python = SystemGit::with_program(t::system_python_program());
@@ -173,7 +173,7 @@ pub fn dispatch(
                 g::complete_work_item(s, state, id, now, Path::new(r))
             })?
         }
-        _ => return crate::state_io_ops::dispatch(op, args, kwargs),
+        _ => return crate::git_transitions_5g2_ops::dispatch(op, args, kwargs),
     };
     Ok(Some(fr))
 }

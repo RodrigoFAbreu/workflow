@@ -1,0 +1,27 @@
+{
+  "id": "git5h-lit-progress-int",
+  "kind": "function",
+  "description": "lit-progress-int",
+  "function": {
+    "python": "parity_wrappers.g5h_plan_approval_takeover_authorization_literal",
+    "rust_op": "git.plan_approval_takeover_authorization_literal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "journal": {
+        "work_item_id": "wi"
+      },
+      "owner_token": "tok",
+      "progress": 5,
+      "guard": null,
+      "outcome": "NOT_COMMITTED"
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

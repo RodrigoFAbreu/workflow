@@ -1,0 +1,44 @@
+{
+  "id": "git5h-acq-torn-journal",
+  "kind": "function",
+  "description": "acq-torn-journal",
+  "function": {
+    "python": "parity_wrappers.g5h_acquire_plan_approval_guard_locked",
+    "rust_op": "git.acquire_plan_approval_guard_locked",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "tok",
+    "step-5-declaration-pin"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": ".ai-review/runtime/PLAN_APPROVAL_JOURNAL.json",
+        "text": "{"
+      },
+      {
+        "write": ".ai-review/runtime/PLAN_APPROVAL_MUTATION.lease",
+        "text": "{\n  \"acquired_at\": \"2026-01-01T00:00:02Z\",\n  \"holder_owner_token\": \"tok\",\n  \"lease_id\": \"g1\",\n  \"stage\": \"plan\",\n  \"step\": \"step-5-declaration-pin\",\n  \"step_class\": \"ordinary\"\n}\n"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

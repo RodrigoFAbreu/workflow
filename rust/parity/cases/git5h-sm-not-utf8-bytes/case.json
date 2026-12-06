@@ -1,0 +1,27 @@
+{
+  "id": "git5h-sm-not-utf8-bytes",
+  "kind": "function",
+  "description": "sm-not-utf8-bytes",
+  "function": {
+    "python": "parity_wrappers.g5h_plan_approval_state_matches_pre_transaction",
+    "rust_op": "git.plan_approval_state_matches_pre_transaction",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "ea5dbf9596d187e9500f23e9a680109475341cf4e81f7e043f7d97152c10772f"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "docs/ai-workflow/WORKFLOW_STATE.json",
+        "b64": "/wA="
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

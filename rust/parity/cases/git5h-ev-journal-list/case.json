@@ -1,0 +1,38 @@
+{
+  "id": "git5h-ev-journal-list",
+  "kind": "function",
+  "description": "ev-journal-list",
+  "function": {
+    "python": "parity_wrappers.g5h_plan_approval_takeover_evidence",
+    "rust_op": "git.plan_approval_takeover_evidence",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": ".ai-review/runtime/PLAN_APPROVAL_JOURNAL.json",
+        "text": "[]"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "git5h-mat-wid-unicode",
+  "kind": "function",
+  "description": "mat-wid-unicode",
+  "function": {
+    "python": "parity_wrappers.g5h_classify_plan_approval_materialize_target",
+    "rust_op": "git.classify_plan_approval_materialize_target",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wï",
+    {
+      "work_items": {
+        "wï": 1
+      }
+    },
+    {
+      "work_items": {
+        "wï": 3
+      }
+    }
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "docs/ai-workflow/WORKFLOW_STATE.json",
+        "text": "{\n  \"work_items\": {\n    \"w\\u00ef\": 2\n  }\n}\n"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

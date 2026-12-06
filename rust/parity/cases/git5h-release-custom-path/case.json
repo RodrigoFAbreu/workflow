@@ -1,0 +1,28 @@
+{
+  "id": "git5h-release-custom-path",
+  "kind": "function",
+  "description": "release-custom-path",
+  "function": {
+    "python": "parity_wrappers.g5h_release_plan_approval_guard_locked",
+    "rust_op": "git.release_plan_approval_guard_locked",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "g1"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "x/g.lease",
+        "text": "{\n  \"acquired_at\": \"2026-01-01T00:00:02Z\",\n  \"holder_owner_token\": \"tok\",\n  \"lease_id\": \"g1\",\n  \"stage\": \"plan\",\n  \"step\": \"step-5-declaration-pin\",\n  \"step_class\": \"ordinary\"\n}\n"
+      }
+    ],
+    "path": "x/g.lease"
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

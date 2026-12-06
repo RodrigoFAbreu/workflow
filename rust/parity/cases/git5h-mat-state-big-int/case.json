@@ -1,0 +1,37 @@
+{
+  "id": "git5h-mat-state-big-int",
+  "kind": "function",
+  "description": "mat-state-big-int",
+  "function": {
+    "python": "parity_wrappers.g5h_classify_plan_approval_materialize_target",
+    "rust_op": "git.classify_plan_approval_materialize_target",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    {
+      "work_items": {
+        "wi": 1180591620717411303424
+      }
+    },
+    {
+      "work_items": {
+        "wi": 0
+      }
+    }
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "docs/ai-workflow/WORKFLOW_STATE.json",
+        "text": "{\n  \"work_items\": {\n    \"wi\": 1180591620717411303424\n  }\n}\n"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

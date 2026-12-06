@@ -174,6 +174,8 @@ fn io_error(err: &std::io::Error, filename: Option<String>) -> WorkflowError {
 
 /// `_load_json(path)`: `Ok(None)` for an absent file or JSON `null`.
 pub fn load_json(path: &Path) -> Result<Option<Value>, WorkflowError> {
+    // `read_text()` refuses a NUL with `ValueError: embedded null byte` before opening.
+    crate::pyfmt::conv::refuse_nul_path(path, None)?;
     // pathlib opens the normalised path (`state.json/` reads the file, an empty path is `.`).
     let opened = PathBuf::from(std::ffi::OsString::from_vec(py_path_bytes(path)));
     let mut file = match std::fs::File::open(&opened) {

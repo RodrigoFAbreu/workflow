@@ -1,0 +1,26 @@
+{
+  "id": "git5h-sm-dir",
+  "kind": "function",
+  "description": "sm-dir",
+  "function": {
+    "python": "parity_wrappers.g5h_plan_approval_state_matches_pre_transaction",
+    "rust_op": "git.plan_approval_state_matches_pre_transaction",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "mkdir": "docs/ai-workflow/WORKFLOW_STATE.json"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

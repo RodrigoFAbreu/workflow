@@ -42,7 +42,7 @@ fn git_text(git: &dyn GitRunner, root: &str, args: &[&str]) -> Option<String> {
 }
 
 /// `_g5f_frame`: the result or the failure, then the observation.
-fn g5f_frame(
+pub(crate) fn g5f_frame(
     git: &dyn GitRunner,
     root: &str,
     result: Result<Value, Error>,
