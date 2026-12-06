@@ -155,6 +155,22 @@ pub struct BindingFields {
     pub work_item: Option<String>,
 }
 
+impl BindingFields {
+    /// The dict `parse_review_feedback_binding_fields` returns, in its key order.
+    pub fn to_value(&self) -> Value {
+        let opt = |s: &Option<String>| s.clone().map_or(Value::Null, Value::String);
+        let mut m = serde_json::Map::new();
+        m.insert("status".into(), opt(&self.status));
+        m.insert("reviewed_bundle_id".into(), opt(&self.reviewed_bundle_id));
+        m.insert(
+            "reviewed_base_commit".into(),
+            opt(&self.reviewed_base_commit),
+        );
+        m.insert("work_item".into(), opt(&self.work_item));
+        Value::Object(m)
+    }
+}
+
 pub fn parse_review_feedback_binding_fields(content: &str) -> BindingFields {
     BindingFields {
         status: match_status(content),
@@ -637,6 +653,22 @@ pub fn assert_feedback_matches_bundle(
     base_commit: &str,
     work_item_id: &str,
 ) -> Fallible<()> {
+    assert_feedback_matches_bundle_value(
+        feedback_fields,
+        bundle_id,
+        &Value::String(base_commit.to_string()),
+        work_item_id,
+    )
+}
+
+/// [`assert_feedback_matches_bundle`] with `base_commit` as decoded (a work item's
+/// `base_commit`, any JSON value): compared with Python's `!=`, quoted with `repr()`.
+pub fn assert_feedback_matches_bundle_value(
+    feedback_fields: &Value,
+    bundle_id: &str,
+    base_commit: &Value,
+    work_item_id: &str,
+) -> Fallible<()> {
     let get = |k: &str| feedback_fields.get(k).filter(|v| !v.is_null());
     for key in ["reviewed_bundle_id", "reviewed_base_commit", "work_item"] {
         if get(key).is_none() {
@@ -644,9 +676,9 @@ pub fn assert_feedback_matches_bundle(
         }
     }
     let shown = |k: &str| py_repr_value(get(k).unwrap_or(&Value::Null));
-    let differs = |k: &str, want: &str| get(k) != Some(&Value::String(want.to_string()));
+    let differs = |k: &str, want: &Value| !get(k).is_some_and(|v| crate::pyfmt::py_eq(v, want));
     let mismatch = |m: String| Err(err("FeedbackBundleMismatchError", m));
-    if differs("reviewed_bundle_id", bundle_id) {
+    if differs("reviewed_bundle_id", &Value::String(bundle_id.to_string())) {
         return mismatch(format!(
             "feedback reviewed bundle_id {}, current bundle_id is {}",
             shown("reviewed_bundle_id"),
@@ -657,10 +689,10 @@ pub fn assert_feedback_matches_bundle(
         return mismatch(format!(
             "feedback reviewed base commit {}, current base commit is {}",
             shown("reviewed_base_commit"),
-            py_repr_str(base_commit)
+            py_repr_value(base_commit)
         ));
     }
-    if differs("work_item", work_item_id) {
+    if differs("work_item", &Value::String(work_item_id.to_string())) {
         return mismatch(format!(
             "feedback names work item {}, expected {}",
             shown("work_item"),

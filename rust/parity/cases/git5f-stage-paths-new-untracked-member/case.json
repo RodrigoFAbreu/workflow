@@ -1,0 +1,40 @@
+{
+  "id": "git5f-stage-paths-new-untracked-member",
+  "kind": "function",
+  "description": "stage-paths-new-untracked-member",
+  "function": {
+    "python": "parity_wrappers.g5f_stage_plan_approval_commit_paths",
+    "rust_op": "git.stage_plan_approval_commit_paths",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [
+      "n.md"
+    ]
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a.md": "a\n",
+          "b.md": "b\n",
+          "d/x.md": "x\n",
+          "*.md": "s\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "untracked": {
+      "n.md": "n\n"
+    }
+  }
+}

@@ -7,8 +7,8 @@
 //! Git runs through GP-2's [`Gp`] context (`_git` exactly as the Python makes it, the caller's
 //! caches for `effective_policy`); the identity is `workflow_state.approval_review_content_id`'s
 //! implementation branch (slice 3c-4a), recomputed at a commit through the fingerprint functions.
-//! `ingest_pr_facts` reads `origin` through the [`Forge`] seam. Two `workflow_state` functions
-//! `evaluate_gate` reads are not ported yet and go through [`ReviewGateStatusSeam`]. No clock is
+//! `ingest_pr_facts` reads `origin` through the [`Forge`] seam. The two `workflow_state` gate
+//! wrappers `evaluate_gate` reads go through [`ReviewGateStatusSeam`] (native since slice 5f). No clock is
 //! read and no id is made: `now` is an argument everywhere.
 //!
 //! Every value read from the state, a record, a payload or a fact is a decoded JSON value, and a
@@ -104,9 +104,10 @@ fn req(id: &str, met: bool, detail: String) -> Value {
 // ---------------------------------------------------------------------------------------------
 
 /// The two `workflow_state` functions `_review_gate_inputs` reads (a plan or technical gate in
-/// `automatic` mode) that are not native yet: they need `plan_approval_gate_reachable` and
-/// `implementation_provenance_interval_reachable`, which slices 5f/5g of the Controller lane
-/// port. Each returns `{reachable, cause, inputs}` as Python does.
+/// `automatic` mode). The production implementation is
+/// [`crate::git_transitions_5f_policy::NativeReviewGateStatus`] (slice 5f); the parity shim's
+/// `CannedStatus` answers them from a case. Each returns `{reachable, cause, inputs}` as Python
+/// does.
 pub trait ReviewGateStatusSeam {
     /// `workflow_state.plan_approval_gate_status(repo_root, state, work_item_id)` (line 14185).
     fn plan_approval_gate_status(
@@ -124,29 +125,6 @@ pub trait ReviewGateStatusSeam {
         state: &Value,
         work_item_id: &Value,
     ) -> R<Value>;
-}
-
-// TODO(5f/5g): slices 5f/5g port `plan_approval_gate_status` and `technical_approval_gate_status`
-// natively; this stand-in goes then.
-/// The production stand-in until slices 5f/5g land: every call is `NotImplementedError` naming
-/// the function.
-#[derive(Debug, Default, Clone, Copy)]
-pub struct GateStatusNotPorted;
-
-fn not_ported(name: &str) -> Error {
-    builtin(
-        "NotImplementedError",
-        format!("workflow_state.{name} is not ported (slices 5f/5g)"),
-    )
-}
-
-impl ReviewGateStatusSeam for GateStatusNotPorted {
-    fn plan_approval_gate_status(&self, _: &Path, _: &Value, _: &Value) -> R<Value> {
-        Err(not_ported("plan_approval_gate_status"))
-    }
-    fn technical_approval_gate_status(&self, _: &Path, _: &Value, _: &Value) -> R<Value> {
-        Err(not_ported("technical_approval_gate_status"))
-    }
 }
 
 /// The native [`GatePolicySeam`] of slice 3c-4b's reopen helpers: [`reopen_candidate`] and
