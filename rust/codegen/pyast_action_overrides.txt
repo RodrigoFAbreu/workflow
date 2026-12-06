@@ -1,0 +1,4 @@
+# Hand-written Rust for grammar actions that rust/codegen/pyast_actions.py
+# cannot translate. Each entry is a line "=== <the C action, whitespace
+# collapsed>" followed by the Rust expression (an `R`). gen_pyast_parser.py
+# fails on an untranslatable action without an entry and on an unused entry.
