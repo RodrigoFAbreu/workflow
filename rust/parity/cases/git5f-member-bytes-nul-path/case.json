@@ -1,0 +1,32 @@
+{
+  "id": "git5f-member-bytes-nul-path",
+  "kind": "function",
+  "description": "member-bytes-nul-path",
+  "function": {
+    "python": "parity_wrappers.g5f_plan_approval_member_bytes",
+    "rust_op": "git.plan_approval_member_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "a\u0000"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a.md": "a\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

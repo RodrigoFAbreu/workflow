@@ -2888,6 +2888,10 @@ def gp2_clear_caches(repo_root, setup=None):
 
 @contextlib.contextmanager
 def _gp3_gate_status(gate_status):
+    """Cans the two gate wrappers from `gate_status`; `"@native"` runs the real ones (slice 5f)."""
+    if gate_status == "@native":
+        yield
+        return
     names = ("plan_approval_gate_status", "technical_approval_gate_status")
     saved = {n: getattr(workflow_state, n) for n in names}
 
@@ -3207,6 +3211,247 @@ def protocol_row_covers(row_id, phase, version):
 
 def protocol_remedy_commands_for(row_id, phase, version):
     return protocol.ROWS_BY_ID[row_id].remedy_commands_for(phase, version)
+
+
+# --- workflow_state step 5f ---------------------------------------------------
+# Every `g5f_*` wrapper runs the optional `setup` steps (`_setup`), then answers
+# {"result": ...} or {"raised": "Class: message"} plus the exception's `evidence` and `errors`;
+# with `observe` the index (`git ls-files -s`) and HEAD afterwards. Temp names are the fixed
+# ones of 5c. The forge transitions take a canned `run` (as `forge_query_forge_pr_facts`) and a
+# canned `resolve` ({path, sha256}); both are required, so no case can reach a real `gh`. With
+# `PARITY_KEY_ORDER` set (a case `env`), the result is answered as its
+# `json.dumps(indent=2)` text, so the case pins the dicts' key order.
+
+def _g5f_git_text(repo_root, *args):
+    done = _subprocess.run(["git", *args], cwd=repo_root, capture_output=True)
+    return done.stdout.decode("utf-8", "replace") if done.returncode == 0 else None
+
+
+def _g5f_frame(repo_root, call, setup=None, observe=False, extra=None):
+    _g5c_fixed_temp()
+    _setup(repo_root, setup)
+    out = {}
+    try:
+        out["result"] = call()
+    except Exception as exc:  # noqa: BLE001
+        out["raised"] = "%s: %s" % (type(exc).__name__, exc)
+        evidence = getattr(exc, "evidence", None)
+        if evidence is not None:
+            out["evidence"] = evidence
+        errors = getattr(exc, "errors", None)
+        if isinstance(errors, list):
+            out["errors"] = errors
+    if os.environ.get("PARITY_KEY_ORDER"):
+        for key in ("result", "evidence"):
+            if key in out:
+                out[key] = json.dumps(out[key], indent=2)
+    if observe:
+        out["index"] = _g5f_git_text(repo_root, "ls-files", "-s")
+        head = _g5f_git_text(repo_root, "rev-parse", "--verify", "-q", "HEAD")
+        out["head"] = head.strip() if head else None
+    if extra is not None:
+        out.update(extra())
+    return out
+
+
+def _g5f_plan(plan):
+    if plan is None:
+        return None
+    return {k: list(v) if isinstance(v, tuple) else v for k, v in plan._asdict().items()}
+
+
+def _g5f_state_path(state_path):
+    return {} if state_path is None else {"state_path": Path(state_path)}
+
+
+def g5f_load_pre_amendment_snapshot(repo_root, work_item_id, plan_path, registry_path, entry, setup=None):
+    return _g5f_frame(repo_root, lambda: list(ws.load_pre_amendment_snapshot(
+        Path(repo_root), work_item_id, plan_path, registry_path, entry)), setup)
+
+
+def g5f_prove_plan_approval_index_closure(repo_root, journal, setup=None):
+    return _g5f_frame(repo_root, lambda: ws.prove_plan_approval_index_closure(Path(repo_root), journal),
+                      setup, observe=True)
+
+
+def g5f_stage_plan_approval_commit_paths(repo_root, paths, setup=None):
+    return _g5f_frame(repo_root, lambda: ws.stage_plan_approval_commit_paths(Path(repo_root), tuple(paths)),
+                      setup, observe=True)
+
+
+def g5f_plan_approval_member_bytes(repo_root, path, setup=None):
+    def call():
+        got = ws._plan_approval_member_bytes(Path(repo_root) / path)
+        return None if got is None else got.decode("latin-1")
+    return _g5f_frame(repo_root, call, setup)
+
+
+def g5f_assert_plan_approval_members_fresh(repo_root, work_item_id, plan, setup=None):
+    def call():
+        if plan == "@live":
+            p = fp.resolve_plan_stage_approval_commit_paths(Path(repo_root), work_item_id, ws.DEFAULT_STATE_PATH)
+        else:
+            p = fp.PlanApprovalCommitPlan(**{k: tuple(v) if isinstance(v, list) else v for k, v in plan.items()})
+        return ws.assert_plan_approval_members_fresh(Path(repo_root), work_item_id, p)
+    return _g5f_frame(repo_root, call, setup)
+
+
+def g5f_resolve_fresh_plan_approval_members(repo_root, work_item_id, state_path=None, setup=None):
+    return _g5f_frame(repo_root, lambda: _g5f_plan(ws.resolve_fresh_plan_approval_members(
+        Path(repo_root), work_item_id, **_g5f_state_path(state_path))), setup)
+
+
+def g5f_assert_plan_approval_member_set_unchanged(repo_root, journal, state_path=None, setup=None):
+    return _g5f_frame(repo_root, lambda: _g5f_plan(ws.assert_plan_approval_member_set_unchanged(
+        Path(repo_root), journal, **_g5f_state_path(state_path))), setup)
+
+
+def g5f_stage_plan_approval_members(repo_root, journal, mode, resolution_held=None, setup=None):
+    return _g5f_frame(repo_root, lambda: ws.stage_plan_approval_members(
+        Path(repo_root), journal, mode=mode, resolution_held=resolution_held), setup, observe=True)
+
+
+def g5f_implementing_entry_status(repo_root, work_item, base_commit, head="HEAD", setup=None):
+    return _g5f_frame(repo_root, lambda: ws.implementing_entry_status(
+        Path(repo_root), work_item, base_commit, head), setup)
+
+
+def g5f_implementing_entry_reachable(repo_root, work_item, base_commit, head="HEAD", setup=None):
+    return _g5f_frame(repo_root, lambda: ws.implementing_entry_reachable(
+        Path(repo_root), work_item, base_commit, head), setup)
+
+
+def g5f_verify_implementation_provenance_interval(repo_root, work_item, base_commit, head="HEAD", setup=None):
+    return _g5f_frame(repo_root, lambda: ws.verify_implementation_provenance_interval(
+        Path(repo_root), work_item, base_commit, head), setup)
+
+
+def g5f_implementation_provenance_interval_reachable(repo_root, work_item, base_commit, head="HEAD",
+                                                     setup=None):
+    return _g5f_frame(repo_root, lambda: ws.implementation_provenance_interval_reachable(
+        Path(repo_root), work_item, base_commit, head), setup)
+
+
+def g5f_resolve_bundle_generation_outcome(repo_root, work_item, base_commit, head, setup=None):
+    return _g5f_frame(repo_root, lambda: list(ws.resolve_bundle_generation_outcome(
+        Path(repo_root), work_item, base_commit=base_commit, head=head)), setup)
+
+
+def g5f_verify_implementation_provenance_recovery(repo_root, work_item, base_commit, head="HEAD", setup=None):
+    return _g5f_frame(repo_root, lambda: ws.verify_implementation_provenance_recovery(
+        Path(repo_root), work_item, base_commit=base_commit, head=head), setup)
+
+
+def g5f_promote_legacy_work_item(state, repo_root, work_item_id, required_active_milestone_substring,
+                                 artifacts_path, now, setup=None):
+    return _g5f_frame(repo_root, lambda: ws.promote_legacy_work_item(
+        state, Path(repo_root), work_item_id=work_item_id,
+        required_active_milestone_substring=required_active_milestone_substring,
+        artifacts_path=Path(artifacts_path), now=now), setup)
+
+
+def g5f_ingest_feedback_only_verdict(repo_root, work_item_id, stage, verdict_text, parsed, setup=None):
+    return _g5f_frame(repo_root, lambda: ws._ingest_feedback_only_verdict(
+        Path(repo_root), work_item_id, stage=stage, verdict_text=verdict_text, parsed=parsed), setup)
+
+
+def g5f_validate_gate_policy_adoption_commit(repo_root, commit, setup=None):
+    return _g5f_frame(repo_root, lambda: ws.validate_gate_policy_adoption_commit(Path(repo_root), commit), setup)
+
+
+def g5f_validate_gate_policy_floor_commit(repo_root, commit, setup=None):
+    return _g5f_frame(repo_root, lambda: ws.validate_gate_policy_floor_commit(Path(repo_root), commit), setup)
+
+
+def g5f_commit_gate_policy_floor(repo_root, now, setup=None):
+    return _g5f_frame(repo_root, lambda: ws.commit_gate_policy_floor(Path(repo_root), now=now), setup,
+                      observe=True)
+
+
+def g5f_commit_pending_gate_policy_floor(repo_root, setup=None):
+    return _g5f_frame(repo_root, lambda: ws.commit_pending_gate_policy_floor(Path(repo_root)), setup,
+                      observe=True)
+
+
+def g5f_gate_policy_adoption_preview(repo_root, setup=None):
+    return _g5f_frame(repo_root, lambda: ws.gate_policy_adoption_preview(Path(repo_root)), setup)
+
+
+def _g5f_forge(run, resolve):
+    if run is None or resolve is None:
+        raise ValueError("a g5f forge case cans both run and resolve")
+    seen = []
+
+    def canned(argv, timeout):
+        first = not seen
+        seen.append({"argv": list(argv), "timeout": timeout})
+        if first:
+            if "fails" in run:
+                raise forge.ForgeUnavailableError(run["fails"])
+            return run["stdout"]
+        if "owner_fails" in run:
+            raise forge.ForgeUnavailableError(run["owner_fails"])
+        return run.get("owner_stdout", run["stdout"])
+
+    return {"run": canned, "resolve": lambda root: dict(resolve)}, (lambda: {"runs": seen})
+
+
+def g5f_query_and_store_pr_fact(repo_root, work_item_id, now, run_ref=None, run=None, resolve=None, setup=None):
+    kwargs, extra = _g5f_forge(run, resolve)
+    return _g5f_frame(repo_root, lambda: ws.query_and_store_pr_fact(
+        Path(repo_root), work_item_id, now=now, run_ref=run_ref, **kwargs), setup, extra=extra)
+
+
+def g5f_assert_human_acceptance_pr_approved(repo_root, work_item_id, now, run_ref=None, run=None, resolve=None,
+                                            setup=None):
+    kwargs, extra = _g5f_forge(run, resolve)
+    return _g5f_frame(repo_root, lambda: ws.assert_human_acceptance_pr_approved(
+        Path(repo_root), work_item_id, now=now, run_ref=run_ref, **kwargs), setup, extra=extra)
+
+
+def g5f_begin_pr_review(repo_root, work_item_id, now, run_ref=None, run=None, resolve=None, setup=None):
+    kwargs, extra = _g5f_forge(run, resolve)
+    return _g5f_frame(repo_root, lambda: ws.begin_pr_review(
+        Path(repo_root), work_item_id, now=now, run_ref=run_ref, **kwargs), setup, extra=extra)
+
+
+G5F_CLOCK = "2026-02-03T04:05:06Z"
+
+
+def g5f_commit_gate_policy_floor_cli(work_item_id, now=None, setup=None):
+    """`now` null: the Workflow reads its clock, `_utc_now_stamp`, fixed at `G5F_CLOCK` here (the
+    Rust side runs a `FixedClock` at the same instant)."""
+    import contextlib
+    import io
+
+    def call():
+        buffer = io.StringIO()
+        saved = ws._utc_now_stamp
+        ws._utc_now_stamp = lambda: G5F_CLOCK
+        try:
+            with contextlib.redirect_stdout(buffer):
+                kwargs = {} if now is None else {"now": lambda: now}
+                code = ws._commit_gate_policy_floor_cli(work_item_id, **kwargs)
+        finally:
+            ws._utc_now_stamp = saved
+        return {"code": code, "stdout": buffer.getvalue()}
+    return _g5f_frame(".", call, setup, observe=True)
+
+
+def g5f_plan_approval_gate_status(repo_root, state, work_item_id, setup=None):
+    return _g5f_frame(repo_root, lambda: ws.plan_approval_gate_status(Path(repo_root), state, work_item_id), setup)
+
+
+def g5f_technical_approval_gate_status(repo_root, state, work_item_id, setup=None):
+    return _g5f_frame(repo_root, lambda: ws.technical_approval_gate_status(Path(repo_root), state, work_item_id),
+                      setup)
+
+
+def g5f_plan_approval_gate_reachable(latest_round_status, governing_workflow_version, plan_review_stages,
+                                     current_review_content_id):
+    return _g5f_frame(".", lambda: ws.plan_approval_gate_reachable(
+        latest_round_status=latest_round_status, governing_workflow_version=governing_workflow_version,
+        plan_review_stages=plan_review_stages, current_review_content_id=current_review_content_id))
 
 
 # --- workflow-pyast (D-017): ast.parse as _static_import_closure calls it ------

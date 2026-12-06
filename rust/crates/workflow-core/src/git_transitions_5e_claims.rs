@@ -73,7 +73,7 @@ fn takeover_refused(msg: String) -> Error {
 pub struct Stash(RefCell<Option<Error>>);
 
 impl Stash {
-    fn lower(&self, e: Error) -> WorkflowError {
+    pub(crate) fn lower(&self, e: Error) -> WorkflowError {
         match e {
             Error::Workflow(w) => w,
             git => {
@@ -83,13 +83,13 @@ impl Stash {
         }
     }
 
-    fn raise(&self, w: WorkflowError) -> Error {
+    pub(crate) fn raise(&self, w: WorkflowError) -> Error {
         self.0.borrow_mut().take().unwrap_or(Error::Workflow(w))
     }
 }
 
 /// `with state_lock(repo_root): body()`.
-fn with_state_lock<T>(repo_root: &Path, body: impl FnOnce() -> R<T>) -> R<T> {
+pub(crate) fn with_state_lock<T>(repo_root: &Path, body: impl FnOnce() -> R<T>) -> R<T> {
     let stash = Stash::default();
     state_lock(repo_root, Path::new(STATE_LOCK_PATH), || {
         body().map_err(|e| stash.lower(e))

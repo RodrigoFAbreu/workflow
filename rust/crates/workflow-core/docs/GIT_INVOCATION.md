@@ -598,6 +598,141 @@ underscore, reached through the end of the 5d dispatch). The Python wrappers are
   only where Python compares it (cases `git5e-rv-open-liveness-seq-str-no-worktrees`,
   `git5e-rv-lagging-open-seq-null`).
 
+## Step 5f: the plan-approval members, the provenance interval, the gate-policy commits, the pull-request transitions and the gate wrappers
+
+Three modules port the 27 functions of slice 5f (each doc comment names its Python line, Workflow
+2.29.19): `src/git_transitions_5f.rs` (the pre-amendment snapshot, the plan-approval members, the
+`IMPLEMENTING` entry condition, the implementation-provenance interval, outcome and recovery, the
+legacy promotion and the feedback-only manual verdict), `src/git_transitions_5f_policy.rs` (the two
+gate-policy commit validators, the floor commits, the adoption preview, the three pull-request
+transitions, `--commit-gate-policy-floor` and the two review-gate wrappers) and
+`src/git_transitions_5f_ops.rs` (the shim ops `git.<function>` without the leading underscore,
+reached through the end of the 5e dispatch). The Python wrappers are `g5f_*` and the cases
+`rust/parity/cases/git5f-*`.
+
+- **Ported:** `load_pre_amendment_snapshot`, `prove_plan_approval_index_closure`,
+  `stage_plan_approval_commit_paths`, `promote_legacy_work_item`, `_plan_approval_member_bytes`
+  (a 3c helper, ported here because only 5f calls it), `assert_plan_approval_members_fresh`,
+  `resolve_fresh_plan_approval_members`, `assert_plan_approval_member_set_unchanged`,
+  `implementing_entry_status`, `implementing_entry_reachable`, `_ingest_feedback_only_verdict`,
+  `verify_implementation_provenance_interval`, `resolve_bundle_generation_outcome`,
+  `stage_plan_approval_members`, `implementation_provenance_interval_reachable`,
+  `verify_implementation_provenance_recovery`, `validate_gate_policy_adoption_commit`,
+  `validate_gate_policy_floor_commit`, `commit_pending_gate_policy_floor`,
+  `gate_policy_adoption_preview`, `query_and_store_pr_fact`, `begin_pr_review`,
+  `assert_human_acceptance_pr_approved`, `commit_gate_policy_floor`, `_commit_gate_policy_floor_cli`,
+  and, for GP-3's `ReviewGateStatusSeam`, `plan_approval_gate_status`,
+  `technical_approval_gate_status` and the pure `plan_approval_gate_reachable`. `record_functional_evidence`
+  and `record_pr_fact` are the protocol lane's (step 6); `_record_gate_evidence` was already ported
+  (`claims_io::record_gate_evidence`) and `query_and_store_pr_fact` runs through it.
+- **The seam is native.** `NativeReviewGateStatus { git, temp }` implements `ReviewGateStatusSeam`
+  with the two wrappers; the stand-in `GateStatusNotPorted` and both `TODO(5f/5g)` markers are gone.
+  The 16 GP-3 `evaluate_gate` / `assert_acceptance_evidence_current` cases that can the two wrappers
+  keep their canned answers (they test the evaluation in isolation) and pass unchanged; 16
+  `git5f-native-*` twins run the same fixtures with `"gate_status": "@native"`.
+- **`implementing_entry_status` for the protocol lane** is `pub fn implementing_entry_status(git:
+  &dyn GitRunner, repo_root: &Path, work_item: &Value, base_commit: &Value, head: &str) -> Result<Value,
+  wferr::Error>` (Python's signature with the git seam first); `base_commit` is formatted with
+  `str()` into the `base..head` range exactly as the Python's f-string does.
+- **Shared-code edits.** `_plan_approval_member_bytes` (3c) is new in `git_transitions_5f.rs`;
+  `git_state::verify_staged_blob_sha256_value` and `feedback::assert_feedback_matches_bundle_value`
+  take the pinned sha256 and the work item's `base_commit` as decoded values (compared with Python's
+  `!=`, quoted with `str()`/`repr()`), and the `&str` functions call them, so their outputs do not
+  change; `BindingFields::to_value` builds the dict `parse_review_feedback_binding_fields` returns;
+  `fingerprint_worktree::encode_link_target` and the 5e `with_state_lock` / `Stash` methods became
+  `pub(crate)`; the GP-3 shim op runs the native seam for `"@native"`, and the 5e dispatch falls
+  through to the 5f ops.
+- **Git calls.** Every call goes through the 4a seam with the Python's argv and environment:
+  `--literal-pathspecs ls-tree <commit> -- <path>` and `cat-file -p <blob>` (snapshot; a
+  `CalledProcessError` is wrapped, any other failure propagates), `write-tree` (closure),
+  `--literal-pathspecs add -- <present...>` and `--literal-pathspecs rm --cached -q --ignore-unmatch --
+  <absent...>` with `literal_pathspec_env()` (staging), `cat-file blob <id>` (freshness), `rev-parse
+  <head>` (interval, recovery), `diff --cached --name-only` and `commit -q -m "chore: record gate
+  policy floor <digest[:12]>" -m "Workflow-Gate-Policy-Floor: <digest>"` (floor commits); the rest
+  is the 5a-5e, fingerprint and GP-2/GP-3 functions'. The gate-policy caches are one `GpCache` per
+  call, cleared where the Python calls `clear_caches()`. `gh` runs only through
+  `forge::query_forge_pr_facts` with the caller's `GhRunner` and resolver (`run=`, `resolve=`); every
+  forge case cans both, so no case spawns `gh`.
+- **Seams.** Clock: `--commit-gate-policy-floor` without `now` reads the `Clock` (the cases fix it at
+  `2026-02-03T04:05:06Z` on both sides: the wrapper patches `_utc_now_stamp`, the shim runs a
+  `FixedClock`). Temp: the state transactions and the feedback write stage through the `TempRoot`.
+  No id is made.
+- **Typed parameters and D-011.** Every value read from a state, a journal, an amendment entry, a
+  plan, a feedback field set, a fact or a forge answer is a decoded `Value`, converted at the
+  Python's point: `repo_root / path` refuses a non-`str` member (`TypeError: unsupported operand
+  type(s) for /`), a non-`str` revision in an argv is the `TypeError` of `os.fsencode`
+  (`reviewed_implementation_head`, `reviewed_content_commit`, `pre_amendment_approval_commit`, a
+  removal path), a NUL is `ValueError: embedded null byte`, a work-item id reaching a fingerprint
+  resolver is validated first (`InvalidWorkItemIdError`), `base_commit` and `implementation_revision`
+  are formatted with `str()`, phases and governing versions tested against a frozenset are hashed
+  (`cannot use 'list' as a set element`), dict lookups by a decoded id are Python's (`KeyError: 5`,
+  the unhashable `TypeError`), `state_revision + 1` follows Python for every JSON type, and `sorted()`
+  of a journal's lists is Python's (the mixed-type `TypeError`). `head`, `mode`, `stage`,
+  `required_active_milestone_substring`, `artifacts_path`, `state_path` and the floor command's
+  `now` are command-line or library values (`&str`). `_ingest_feedback_only_verdict`'s
+  `work_item_id` is `&str`: it is private and its only caller (`ingest_manual_review_verdict`, 5g)
+  has resolved it.
+- **Key order.** Every dict keeps the Python's insertion order. The parity frames sort keys, so 28
+  `*-key-order` cases run a twin of a selected case with `PARITY_KEY_ORDER` set: both sides answer
+  the result and an exception's evidence as their `json.dumps(indent=2)` text (entry status, plan dict, promoted state, ingest
+  result, outcome, adoption preview, stored fact, requirements, review outcomes, both gate wrappers'
+  `inputs`). The state files the transactions write are compared byte for byte by the files
+  snapshot of every case.
+- **`begin_pr_review`'s `next(...)`.** `chosen = fresh[0] if trigger or stored_key is None else
+  next(c for c in fresh if c["key"] == stored_key["key"])` is `fresh[0]` in the port: the branch before
+  it returned unless `fresh[0]["key"] == stored_key["key"]`, so the generator's first match is
+  `fresh[0]` and `StopIteration` cannot arise.
+- **Statements no public input reaches (3 of 701).** `commit_pending_gate_policy_floor`'s
+  `floor_looser_than_head` refusal (21230-21231, one statement): it runs only when the working
+  floor equals the virtual floor, and the virtual floor is `stricter(_effective_floor_of(adoption,
+  committed), ...)`, so `stricter(effective, floor) == floor` always holds (`stricter` is a field-wise
+  join); and its `return None` after staging (21237), which needs the staged state to equal `HEAD`'s
+  although its floor differs from the committed one (a concurrent writer between the two reads, a
+  race).
+- **Cases.** 743 `git5f-*` cases in the full set (committed first, so the dropped ones stay
+  recoverable in the history), 642 after the trim of 101: a case is dropped when another case has the
+  same set of Python arcs and the same output (run paths and ids masked), unless its name marks a
+  boundary value or a byte shape (`-null`, `-empty`, `-zero`, `-int`, `-list`, `-dict`, `-str`,
+  `-true`, `-false`, `-huge`, `-big`, `-negative`, `-nul`, `-unicode`, `-quote(s)`, `-newline`, `-tab`,
+  `-backslash`, `-colon`, `-glob`, `-dot`, `-dash`, `-symlink`, `-literal`, `-bytes-*`, `-utf8`,
+  `-utf16`, `-utf32`, `-bom`, `-crlf`, `-unhashable`), is a `-key-order` or `-native` case, or is the
+  only case that kills a mutant (8 cases). The cross-review of #332 restored
+  `git5f-native-eg-tech-status-no-cause` (the trim had dropped it) and added four regression cases
+  (`git5f-promote-items-list-id-int`, `-neg`, `-true`: a list of work items indexed by an `int` id,
+  which the Python writes back through the same list; `git5f-floor-commit-working-floor-removed`,
+  below), so 647 cases are committed. The set holds 16 `git5f-native-*` twins of GP-3 cases and
+  28 `*-key-order` twins. Python coverage of the 28 functions (line and arc trace of the Python
+  side of every case, nested functions included, header lines of compound statements counted): 698 of
+  701 statements and 1098 arcs with the full set, and the same 698 and 1098 after the trim (the three
+  are above). 166 hand-written Rust mutants (operators, boundaries, type checks, order, refusal
+  classes, key order, git environment): 4 did not compile and were replaced by compiling variants;
+  of the 162, the full set kills 157 and the kept set kills the same 157; `snap-literal-env`
+  (`GitEnv::Inherit` for the snapshot's `ls-tree`) is invisible to the parity harness, which cannot
+  set `GIT_*` variables, and is killed by `tests/git_transitions_5f_calls.rs`. The other four are
+  equivalent over the whole domain: a non-`CalledProcessError` failure of the snapshot's `cat-file
+  -p` (its argv is a hex id git itself printed, in the directory the `ls-tree` just ran in, so only a
+  race can make it fail otherwise); `implementing_entry_status`'s ancestor test (the approval commit
+  comes from `git log base..head`, so it is an ancestor of `head`); `commit_pending_gate_policy_floor`
+  reading a non-dict working state's floor as `None` through the failed `.get` (the Python's
+  `isinstance` gives the same `None`); and `gate_policy_adoption_preview`'s `head_commit` test
+  (without a `HEAD` commit the file always differs from `HEAD`, which refused just before).
+- **A refused floor commit stays on HEAD (as in the Python).** With the working state's
+  `gate_policy_floor` key removed, `record_gate_policy_floor` re-adds the committed record as the last
+  key, the reordered file stages, the commit is made, and `validate_gate_policy_floor_commit` refuses
+  it (`state diff changes []`), leaving HEAD moved. Workflow 2.29.19 does the same on a canonical
+  `HEAD` state; the port reproduces it (`git5f-floor-commit-working-floor-removed`) and #333 tracks
+  the fix after cutover.
+- **Write-back of the promoted item.** `promote_legacy_work_item` writes the new fields through the
+  path the read took (`py_getitem`: a dict by a `str` key, a list by an `int` index, negative from
+  the end), never assuming a dict; the subject of a floor commit slices the digest as
+  `floor['digest'][:12]` does (a list sliced, a dict `KeyError`, any other non-`str` `TypeError`).
+- **Unit tests.** `tests/git_transitions_5f_calls.rs` pins the argv and the removed pathspec
+  variables of the snapshot's and the staging's git calls; `tests/git_transitions_5f_pure.rs` the
+  plan predicate's matrix, the plan dict's field order and the staging-mode refusal.
+- **DIV sites.** No new site: no set of `str` is iterated in hash order (the frozenset tests are
+  membership only, `sorted()` everywhere else); floats and lone surrogates stay outside the domain
+  (`DIV-FLOAT`, `DIV-LONE-SURROGATE`).
+
 ## Gate policy (GP-2): the history, provenance and effective-policy half of `workflow_gate_policy`
 
 Reference: `scripts/workflow_gate_policy.py` (Workflow 2.29.18, line numbers below). Rust:
@@ -873,17 +1008,15 @@ GP-2 (above) are reused, not copied: `_work_item`, `_with_evidence`, `_next_seq`
   `gate_policy_constants.rs`.
 - **Also ported, from `workflow_state.py`:** `approval_is_current` (2472), in
   `pure_state/approval.rs`, which `_evaluate_acceptance` calls; its dependencies were all native.
-- **Not ported, behind a seam:** `workflow_state.plan_approval_gate_status` (14185) and
-  `technical_approval_gate_status` (14257), which `_review_gate_inputs` calls for a plan or
-  technical gate in `automatic` mode. They need `plan_approval_gate_reachable` and
-  `implementation_provenance_interval_reachable` (`verify_implementation_provenance_interval`),
-  which slices 5f/5g of the Controller lane port. `ReviewGateStatusSeam` has one method for each;
-  `GateStatusNotPorted` (marker `TODO(5f/5g)`) answers `NotImplementedError:
-  workflow_state.<function> is not ported (slices 5f/5g)`, and 5f/5g replace it with the native
-  functions. The shim answers both from a case's `gate_status` argument, and the Python wrapper
-  patches the two `workflow_state` functions with the same answers (a function the case does not can
-  is `NotImplementedError: <function> is not canned by this case` on both sides), so everything
-  else in `evaluate_gate` runs for real.
+- **Behind a seam, native since slice 5f:** `workflow_state.plan_approval_gate_status` (14185)
+  and `technical_approval_gate_status` (14257), which `_review_gate_inputs` calls for a plan or
+  technical gate in `automatic` mode. `ReviewGateStatusSeam` has one method for each; its production
+  implementation is `git_transitions_5f_policy::NativeReviewGateStatus` ("Step 5f" above). The shim
+  answers both from a case's `gate_status` argument, and the Python wrapper patches the two
+  `workflow_state` functions with the same answers (a function the case does not can is
+  `NotImplementedError: <function> is not canned by this case` on both sides), so the evaluation
+  logic is tested in isolation; `"gate_status": "@native"` runs the native seam on both sides
+  instead (cases `git5f-native-*`).
 - **No clock, no ids.** Every function takes `now` as an argument; none reads a clock or makes an
   id, so no `Clock` or `IdSource` seam is involved.
 - **Callers.** `workflow_protocol` calls three of them through its call table (`_fn`):
