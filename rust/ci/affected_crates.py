@@ -46,7 +46,8 @@ IGNORED_DIRS = ("rust/docs/",)
 EXTERNAL_INPUTS: dict[str, tuple[str, ...]] = {
     # The installed Python, the one tree all Rust reads: rust/codegen's generators (`--write`,
     # `--verify`) and workflow-core's table tests (python_tables.rs, fingerprint_tables.rs,
-    # gate_policy_tables.rs) regenerate from it and compare with the committed tables;
+    # gate_policy_tables.rs, pyargparse_probes.rs) regenerate from it and compare with the
+    # committed tables or data;
     # the cross-language tests (forge_*.rs, git_python_equivalence.rs,
     # state_io_cross_language.rs, gate_policy_evidence_git_calls.rs, gate_policy_history_calls.rs)
     # run it, and so do the parity harness's Python side ({WF}/scripts) and its own tests.

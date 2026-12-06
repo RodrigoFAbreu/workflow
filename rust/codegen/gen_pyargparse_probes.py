@@ -1,0 +1,606 @@
+#!/usr/bin/env python3
+"""Record the probe set of `workflow_core::pyargparse` (slice 5g-3a) from live CPython 3.14.
+
+`pyargparse` emulates CPython 3.14's `argparse` for the two Workflow CLIs that use it:
+`workflow_state.py`'s `__main__` (`_plan_review_publication_status_cli`) and `workflow_protocol.py`
+(`_global_parser`, `_parser`, `_Parser`). This generator captures the REAL parser objects (the
+state parser by intercepting `parse_args` inside the CLI function, the protocol parsers by calling
+their builders), reads each one into a JSON spec by introspection (asserting it uses only the
+features the emulation supports), runs a broad argv set through the real objects and records
+every outcome: the namespace and extras, or stdout, stderr and the exit status, or the message of
+the `_ArgumentError` that the protocol's `error()` override raises. Synthetic parsers built with
+the same `argparse` cover the general features neither CLI exercises with every value (short
+options, `required=True` options, non-required groups, `allow_abbrev=False`, Unicode and hyphen
+text in the help formatter); `textwrap` and `_colorize.can_colorize` get probes of their own.
+
+The Rust test (`tests/pyargparse_probes.rs`) builds each parser from its spec with the
+`pyargparse` builder and compares every probe byte for byte.
+
+Domain (rust/crates/workflow-core/docs/ARGPARSE.md): stdout is not a terminal (the in-process
+probes run with `os.get_terminal_size` failing, as it does on a pipe; `--verify` and the
+generation itself cross-check a set of real `python3 scripts/workflow_state.py` runs with stdout
+on a pipe), no colour (`FORCE_COLOR` and `PYTHON_COLORS` are removed from the environment), no
+gettext catalogue.
+
+  gen_pyargparse_probes.py --write    rewrite tests/data/pyargparse_probes.json
+  gen_pyargparse_probes.py --print    print it
+  gen_pyargparse_probes.py --verify   the subprocess cross-check alone
+
+Python standard library only; CPython 3.14 required. Reads the installed `scripts/`.
+"""
+import argparse
+import contextlib
+import io
+import json
+import os
+import pathlib
+import random
+import subprocess
+import sys
+import textwrap
+
+HERE = pathlib.Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+SCRIPTS = REPO / "scripts"
+OUT = REPO / "rust" / "crates" / "workflow-core" / "tests" / "data" / "pyargparse_probes.json"
+
+for _name in ("FORCE_COLOR", "PYTHON_COLORS", "NO_COLOR", "TERM", "COLUMNS", "LINES"):
+    os.environ.pop(_name, None)
+sys.path.insert(0, str(SCRIPTS))
+import workflow_protocol as wp  # noqa: E402
+import workflow_state as ws  # noqa: E402
+
+STATE_PROG = "workflow_state.py"
+
+
+def _no_terminal(fd=None):
+    raise OSError("not a terminal (the pyargparse domain)")
+
+
+os.get_terminal_size = _no_terminal
+
+
+# ---------------------------------------------------------------------------
+# The real parsers
+# ---------------------------------------------------------------------------
+
+class _Captured(Exception):
+    pass
+
+
+def state_parser():
+    """The parser `_plan_review_publication_status_cli` builds, captured at its `parse_args`."""
+    original = argparse.ArgumentParser.parse_args
+
+    def grab(self, args=None, namespace=None):
+        raise _Captured(self)
+
+    argparse.ArgumentParser.parse_args = grab
+    try:
+        ws._plan_review_publication_status_cli([])
+    except _Captured as exc:
+        parser = exc.args[0]
+        # `prog` is `basename(sys.argv[0])`: the script's name when the CLI runs as one.
+        parser.prog = STATE_PROG
+        return parser
+    finally:
+        argparse.ArgumentParser.parse_args = original
+    raise AssertionError("the state CLI never called parse_args")
+
+
+# ---------------------------------------------------------------------------
+# Spec by introspection
+# ---------------------------------------------------------------------------
+
+def _type_name(t):
+    if t is None:
+        return "str"
+    if t is int:
+        return "int"
+    if t is pathlib.Path:
+        return "path"
+    raise AssertionError(f"unsupported type {t!r}")
+
+
+def spec_of(p, *, sub=False):
+    """The JSON spec of parser `p`, asserting every attribute outside the supported set."""
+    assert type(p) in (argparse.ArgumentParser, wp._Parser), type(p)
+    assert p.formatter_class is argparse.HelpFormatter
+    assert p.prefix_chars == "-" and p.fromfile_prefix_chars is None
+    assert p.argument_default is None and p.conflict_handler == "error"
+    assert p.usage is None and p.epilog is None
+    assert p.exit_on_error is True and p.suggest_on_error is False and p.color is True
+    assert p._defaults == {}
+    assert [g.title for g in p._action_groups] == ["positional arguments", "options"]
+    assert all(g.description is None for g in p._action_groups)
+    assert p.description is None or "%(prog)" not in p.description
+    groups = p._mutually_exclusive_groups
+    arguments = []
+    subparsers = None
+    actions = list(p._actions)
+    if p.add_help:
+        h = actions.pop(0)
+        assert type(h) is argparse._HelpAction and h.option_strings == ["-h", "--help"]
+        assert h.help == "show this help message and exit"
+        assert not any(h in g._group_actions for g in groups)
+    for a in actions:
+        assert not a.deprecated
+        if isinstance(a, argparse._SubParsersAction):
+            assert subparsers is None and a is p._actions[-1]
+            assert a in p._positionals._group_actions
+            assert a.option_strings == [] and a.metavar is None and a.help is None
+            assert a._choices_actions == [] and a._deprecated == set()
+            assert a._parser_class is type(p)
+            parsers = []
+            seen = set()
+            for name, child in a._name_parser_map.items():
+                assert id(child) not in seen  # no aliases
+                seen.add(id(child))
+                parsers.append([name, spec_of(child, sub=True)])
+            subparsers = {"dest": a.dest, "required": a.required, "parsers": parsers}
+            continue
+        assert type(a) is argparse._StoreAction, type(a)
+        assert a.option_strings, "positionals other than subparsers are unsupported"
+        assert a in p._optionals._group_actions
+        assert a.nargs is None and a.const is None and a.default is None and a.choices is None
+        assert a.help is None or "%" not in a.help
+        inferred = next((s for s in a.option_strings if s.startswith("--")), a.option_strings[0])
+        assert a.dest == inferred.lstrip("-").replace("-", "_"), "an explicit dest is unsupported"
+        member = [i for i, g in enumerate(groups) if a in g._group_actions]
+        arguments.append({
+            "option_strings": a.option_strings, "type": _type_name(a.type), "required": a.required,
+            "metavar": a.metavar, "help": a.help, "group": member[0] if member else None,
+        })
+    if subparsers is not None:
+        assert not p.add_help and type(p) is wp._Parser, "a parser with subparsers must raise"
+    return {
+        "prog": p.prog, "mode": "raise" if type(p) is wp._Parser else "exit",
+        "description": p.description, "add_help": p.add_help, "allow_abbrev": p.allow_abbrev,
+        "groups": [{"required": g.required} for g in groups], "arguments": arguments,
+        "subparsers": subparsers,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Synthetic parsers
+# ---------------------------------------------------------------------------
+
+TEXT_MIX = (
+    "Look, goof-ball -- use the -b option! e-mail x-ray a-b-c well--known --long-option-name "
+    "---triple -x ab--cd A-1 1-a éa-bc ﬁ-ab ١-٢ ab-١c naïve-café "
+    "über--schön a—b supercalifragilisticexpialidocious-antidisestablishmentarianism-"
+    "pneumonoultramicroscopicsilicovolcanoconiosis 'quoted'--x .--y x!--z  nbsp  "
+    "tab\there\nnewline\r\n\x0bvt\x0cff  emsp 　ideo \x1c fs -- end. x_y-z_w a--_b "
+    "\U0001d400\U0001d401-\U0001d402\U0001d403 ab-cd-ef-gh -a-b- --- - a- -a"
+)
+TEXT_LONG_WORDS = (
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-bbbbbbbbbbbbbbbbbbbbb "
+    "c-------------------------------------------------d ------------------------------------- "
+    "xy-zw-qr-st-uv-wx-yz-ab-cd-ef-gh-ij-kl-mn-op-qr-st-uv-wx-yz-ab-cd-ef-gh-ij-kl-mn-op short"
+)
+
+
+def synthetic():
+    out = {}
+    p = argparse.ArgumentParser(prog="syn", description=TEXT_MIX)
+    p.add_argument("-v", "--value", help=TEXT_LONG_WORDS)
+    p.add_argument("--count", type=int, required=True, metavar="N", help="how many é-léments")
+    p.add_argument("--path", type=pathlib.Path)
+    p.add_argument("-k", metavar="K", help="a short-only option")
+    g = p.add_mutually_exclusive_group()
+    g.add_argument("--alpha", help="b")
+    g.add_argument("--beta", type=int)
+    solo = p.add_mutually_exclusive_group(required=True)
+    solo.add_argument("--solo")
+    p.add_argument("--x-y-z")
+    p.add_argument("-long", metavar="L")
+    out["syn_exit"] = p
+
+    p = argparse.ArgumentParser(prog="na", add_help=False, allow_abbrev=False)
+    p.add_argument("--alpha")
+    p.add_argument("--alpine")
+    p.add_argument("-a")
+    p.add_argument("--b")
+    p.add_argument("-c", type=int)
+    p.add_argument("-abc")
+    out["syn_noabbrev"] = p
+
+    p = argparse.ArgumentParser(prog="lw", description=TEXT_LONG_WORDS)
+    p.add_argument("--o", help=" \u2003 ")
+    p.add_argument("--a-very-long-option-name-indeed", metavar="SOME_VERY_LONG_METAVAR",
+                   help=TEXT_MIX)
+    p.add_argument("--\u00e9-\u00df")
+    out["syn_long"] = p
+
+    p = wp._Parser(prog="r", allow_abbrev=False)
+    p.add_argument("--opt")
+    p.add_argument("-n", type=int)
+    p.add_argument("-5", metavar="FIVE")
+    sub = p.add_subparsers(dest="cmd")
+    q = sub.add_parser("go")
+    q.add_argument("--fast-mode")
+    q.add_argument("--fast-lane", required=True)
+    q.add_argument("-z")
+    sub.add_parser("stop")
+    out["syn_raise"] = p
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Running a probe
+# ---------------------------------------------------------------------------
+
+def enc(v):
+    if v is None:
+        return None
+    if isinstance(v, bool):
+        raise AssertionError("bool value")
+    if isinstance(v, int):
+        return {"int": str(v)}
+    if isinstance(v, str):
+        return {"str": v}
+    if isinstance(v, pathlib.PurePath):
+        return {"path": str(v)}
+    raise AssertionError(f"unexpected value {v!r}")
+
+
+def run(parser, call, argv, columns, prog=None):
+    if columns is None:
+        os.environ.pop("COLUMNS", None)
+    else:
+        os.environ["COLUMNS"] = columns
+    if prog is not None:
+        parser.prog = prog
+    out, err = io.StringIO(), io.StringIO()
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            if call == "known":
+                ns, extras = parser.parse_known_args(argv)
+            else:
+                ns, extras = parser.parse_args(argv), None
+    except SystemExit as exc:
+        return {"exit": exc.code, "stdout": out.getvalue(), "stderr": err.getvalue()}
+    except wp._ArgumentError as exc:
+        assert out.getvalue() == "" and err.getvalue() == ""
+        return {"raised": str(exc)}
+    finally:
+        os.environ.pop("COLUMNS", None)
+    assert out.getvalue() == "" and err.getvalue() == ""
+    result = {"namespace": [[k, enc(v)] for k, v in vars(ns).items()]}
+    if extras is not None:
+        result["extras"] = extras
+    return result
+
+
+# ---------------------------------------------------------------------------
+# The argv sets
+# ---------------------------------------------------------------------------
+
+OPS = ["describe", "verify", "resolve-artifact", "next-action", "reconcile", "record-external-result"]
+
+PROTOCOL_HAND = [
+    [], ["bogus"], ["--protocol-major", "x", "describe"], ["describe", "--protocol-major", "2"],
+    ["describe", "--protocol-major", "1"], ["--protocol", "1", "describe"],
+    ["next-action", "--work", "a"], ["next-action", "--expect", "x"],
+    ["--protocol-major", "١", "describe"], ["--protocol-major", "1_0", "describe"],
+    ["-h"], ["-h", "describe"], ["describe", "-h"], ["--help"], ["--help", "describe"],
+    ["describe", "--help"], ["next-action", "-h", "--work-item", "a"], ["--h"], ["-help"],
+    ["describe", "extra"], ["describe", "--", "x"], ["--", "describe"], ["--", "--", "describe"],
+    ["next-action", "--work-item"], ["next-action", "--work-item", "a", "--work-item", "b"],
+    ["resolve-artifact"], ["resolve-artifact", "--work-item", "a"], ["resolve-artifact", "--kind", "k"],
+    ["resolve-artifact", "--work-item", "a", "--kind", "k"], ["resolve-artifact", "--w=a", "--k=b"],
+    ["--repo-root", "/nonexistent", "describe"], ["--repo-root=/x", "verify"], ["--repo-root=", "verify"],
+    ["reconcile", "--decision", "/nonexistent"], ["reconcile"], ["reconcile", "--d", "f", "--w", "a"],
+    ["record-external-result", "--work-item", "a", "--kind", "k", "--input", "f"],
+    ["record-external-result", "--work-item", "a", "--kind", "k", "--input", "f", "--run-ref", "r"],
+    ["record-external-result", "--work-item", "a", "--kind", "k", "--input", "f", "--r", "r"],
+    ["record-external-result", "--in", "f", "--k", "k", "--wo", "a", "--run", "r"],
+    ["--repo-root", "describe", "verify", "--bogus"], ["--protocol-major", "-1", "describe"],
+    ["--protocol-major", "-١", "describe"], ["--protocol-major=-1", "describe"],
+    ["--protocol-major", " 1 ", "describe"], ["--protocol-major", "1" * 4301, "describe"],
+    ["--protocol-major", "²", "describe"], ["--protocol-major", "", "describe"],
+    ["--protocol-major", "+1", "describe"], ["--protocol-major", "0x1", "describe"],
+    ["--protocol-major", "1__0", "describe"], ["--protocol-major", "1", "--protocol-major", "2", "describe"],
+    ["--=x", "describe"], ["--protocol-major"], ["describe", "--protocol-major"],
+    ["--work-item", "a", "describe"], ["--bogus", "describe", "x"], ["describe", "x", "--bogus"],
+    ["-x", "describe"], ["-1", "describe"], ["describe", "-1"], ["a b", "describe"], ["-a b", "describe"],
+    ["-.5", "describe"], ["-.x", "describe"], ["-", "describe"], ["", "describe"], ["describe", ""],
+    ["DESCRIBE"], ["descr"], ["describe", "verify"], ["next-action", "--work-item=a=b"],
+    ["next-action", "--work-item="], ["next-action", "--work-item", "--expect-state-identity", "x"],
+    ["next-action", "--work-item", "-1"], ["next-action", "--work-item", "-x"],
+    ["next-action", "--work-item", "--"], ["next-action", "--", "--work-item", "a"],
+    ["next-action", "--expect-state-identity=", "--work-item=b"], ["next-action", "---work-item", "a"],
+    ["next-action", "-work-item", "a"], ["next-action", "--work-item", "a b"],
+    ["--repo-root", "x", "--protocol-major", "1", "next-action", "--work-item", "a"],
+    ["next-action", "--work-item", "a", "--repo-root", "x"], ["--repo", "x", "--proto", "1", "verify"],
+    ["--re", "x", "verify"], ["--r", "x", "verify"], ["--p", "1", "verify"], ["--", "x"],
+    ["--protocol-major", "--repo-root", "x"], ["--repo-root", "--protocol-major", "1", "verify"],
+    ["verify", "--=x"], ["reconcile", "--decision"], ["reconcile", "--decision=f", "--work-item=w"],
+    ["١"], ["describe", "١"], ["--repo-root", "rép", "verify"], ["--repo-root", "a//b/./", "verify"],
+]
+
+PROTOCOL_POOL = [
+    "describe", "verify", "resolve-artifact", "next-action", "reconcile", "record-external-result",
+    "bogus", "--work-item", "--work", "--w", "--wo", "a", "--", "-h", "--help", "--protocol-major",
+    "--protocol", "--p", "--pro", "1", "x", "-1", "--repo-root", "--repo", "--r", "--repo-root=/x",
+    "--protocol-major=1", "--protocol-major=", "--kind", "--k", "-x", "--expect", "--e",
+    "--expect-state-identity", "--decision", "--d", "--input", "--in", "--run-ref", "--run", "=",
+    "-", "", "١", "1_0", " 1 ", "-١", "--work-item=a", "--work-item=", "-p", "-p1", "--=x",
+    "---", "--work-item=a=b", "a b", "-a b", "-.5", "2", "-w", "--bogus", "-hx", "--h", "1'", "x\ny",
+    "'\"",
+]
+
+STATE_OPTIONS = [
+    "--plan-review-publication-status", "--finding-dispositions", "--acceptance-gate",
+    "--satisfy-acceptance", "--write-findings-record", "--commit-gate-policy-floor",
+]
+
+STATE_HAND = [
+    [], ["-h"], ["--help"], ["--he"], ["--h"], ["-hx"], ["-h=x"], ["--help=x"], ["--h=x"], ["-h", "-h"],
+    ["--acceptance-gate"], ["--acceptance-gate", "-h"], ["-h", "--acceptance-gate"],
+    ["--acceptance-gate", "a", "-h"], ["--bogus", "-h"], ["--acceptance-gate", "a"],
+    ["--acceptance-gate=a"], ["--acceptance-gate="], ["--acceptance-gate", ""],
+    ["--acc", "a"], ["--a", "a"], ["--p", "a"], ["--f", "a"], ["--s", "a"], ["--w", "a"], ["--c", "a"],
+    ["--commit-gate", "a"], ["--plan-review-publication-status", "a", "--acceptance-gate", "b"],
+    ["--acceptance-gate", "a", "--acceptance-gate", "b"], ["--acceptance-gate", "a", "extra"],
+    ["--acceptance-gate", "a", "--bogus"], ["--acceptance-gate", "a", "--", "x"], ["--", "--acceptance-gate", "a"],
+    ["--acceptance-gate", "-1"], ["--acceptance-gate", "-x"], ["--acceptance-gate", "--"],
+    ["--acceptance-gate", "a b"], ["--acceptance-gate", "-a b"], ["--=x"], ["--", "-h"], ["-"],
+    ["--satisfy-acceptance", "é", "--fin", "x"], ["--write", "w"], ["--write-findings-record=w=v"],
+    ["x"], ["-x"], ["--plan-review-publication-status", "١"], ["--plan=", "-h"], ["-hh"], ["-h-"],
+    ["--plan-review-publication-statusx", "a"], ["--acceptance-gate", "a", "--finding-dispositions"],
+    ["-hh=x"], ["-hh-"], ["-hhx"], ["-hh="], ["-h="], ["--help="],
+] + [[o, "id"] for o in STATE_OPTIONS]
+
+STATE_POOL = STATE_OPTIONS + [
+    "--plan", "--p", "--f", "--a", "--acc", "--s", "--sat", "--w", "--c", "--commit-gate", "--h", "--he",
+    "--help", "-h", "-hx", "-h=x", "--help=x", "a", "", "-x", "-1", "--", "--=x", "--acceptance-gate=a",
+    "--acceptance-gate=", "x y", "--fin=a", "--p=a", "١", "id", "--bogus", "-",
+]
+
+SYN_POOLS = {
+    "syn_exit": ["-v", "--value", "--val", "--v", "-vx", "-v=x", "--count", "--co", "--c", "1", "x",
+                 "١", "--path", "--pa", "a//b/", "-k", "-kx", "-k=y", "--alpha", "--al", "--a",
+                 "--beta", "--b", "-1", "--solo", "--so", "--s", "--x-y-z", "--x", "--", "",
+                 "--count=2", "--beta=1_0", "-vk", "-lo", "-long", "-lon=3", "-l", "-longx"],
+    "syn_noabbrev": ["--alpha", "--alp", "--alpine", "-a", "-ax", "-a=x", "--b", "--b=1", "-c", "-c1",
+                     "-c=1", "-cx", "1", "x", "-1", "--", "-ca", "--a", "--alpha=z", "-ab", "-abc", "-ab=1", "-abc=1", "-abcd"],
+    "syn_raise": ["--opt", "--op", "-n", "-n1", "-n=x", "1", "x", "go", "stop", "--fast-mode",
+                  "--fast-lane", "--fast", "--fast-l", "-z", "-zq", "--", "-h", "-1", "--opt=go", "-5", "-5x",
+                  "-6", "-.5", "-5=1"],
+}
+
+
+SYN_HAND = {
+    "syn_exit": [
+        ["--count", "3", "--solo", "s"], ["--count=-2", "--solo=", "--path", "a//b/./c", "-k", "kk"],
+        ["--count", "1", "--solo", "s", "--alpha", "a", "--beta", "2"],
+        ["--count", "1", "--solo", "s", "--beta", "\u0662", "-v", "v", "--x-y-z", "z", "-long", "l"],
+        ["--count", "1", "--solo", "s", "-kv"], ["--count", "1", "--solo", "s", "-vk=1"],
+        ["--count", "1", "--solo", "s", "--path", ""], ["--count", "1", "--solo", "s", "-lo", "x"],
+        ["--count", "x"], ["--solo", "s"], ["--count", "1"], ["--count", "1", "--alpha", "a"],
+    ],
+    "syn_noabbrev": [["--alpha", "a", "--alpine", "b", "-a", "c", "--b", "d", "-c", "4", "-abc", "e"], ["-ab"],
+                     ["-c-1"], ["-c", "-1"], ["-ab=", "-a="], ["--alp", "x"], ["-abx"], []],
+    "syn_raise": [["go", "--fast-lane", "l"], ["--opt", "o", "-n", "3", "-5", "5", "stop"], ["-5", "-6"],
+                  ["-n", "-6"], ["-n=-6", "go", "--fast-lane=x", "--fast-mode", "m", "-z", "q"],
+                  ["go", "--fast", "x"], ["go"], ["stop", "go"], [], ["-n", "x"], ["--opt"]],
+}
+
+
+def random_argvs(pool, count, seed, max_len=5):
+    rng = random.Random(seed)
+    return [[rng.choice(pool) for _ in range(rng.randint(0, max_len))] for _ in range(count)]
+
+
+COLUMN_VALUES = [None, "", "abc", "0", "-3", " 4_0 ", "٤٠", "1", "2", "11", "12",
+                 "99999999999999999999999999", "+60", "7.5"]
+PROGS = [STATE_PROG, "x", "", "a-very-long-program-name-that-goes-on-and-on-forever-and-ever.py",
+         "prog with spaces", "wörk·prog"]
+
+
+def probes(parsers):
+    out = []
+
+    def add(name, call, argv, columns=None, prog=None):
+        outcome = run(parsers[name], call, argv, columns, prog)
+        probe = {"parser": name, "call": call, "argv": argv, "outcome": outcome}
+        if columns is not None:
+            probe["columns"] = columns
+        if prog is not None:
+            probe["prog"] = prog
+        if name == "protocol":  # Python's own `_operation_hint(argv)` over the same argv
+            probe["hint"] = wp._operation_hint(argv)
+        out.append(probe)
+
+    # The protocol: pass 1 (`parse_known_args` of the global parser) and pass 2 (`parse_args`
+    # of the full parser) over the same argv, as `run` does.
+    for argv in PROTOCOL_HAND + random_argvs(PROTOCOL_POOL, 1500, 1):
+        add("protocol_global", "known", argv)
+        add("protocol", "args", argv)
+    for argv in random_argvs(PROTOCOL_POOL, 200, 2):
+        add("protocol", "known", argv)
+        add("protocol_global", "args", argv)
+
+    # The state CLI: errors and help print usage, so the width and prog vary.
+    rng = random.Random(3)
+    for argv in STATE_HAND:
+        add("state", "args", argv, prog=STATE_PROG)
+    for argv in random_argvs(STATE_POOL, 800, 4, max_len=4):
+        add("state", "args", argv, rng.choice(COLUMN_VALUES[:1] + ["80", "40", "120", "1", "60"]),
+            STATE_PROG)
+    for argv in random_argvs(STATE_POOL, 100, 5, max_len=4):
+        add("state", "known", argv, prog=STATE_PROG)
+    for prog in PROGS:
+        for width in range(1, 201) if prog == STATE_PROG else range(1, 201, 10):
+            add("state", "args", [], str(width), prog)
+        help_widths = [*range(1, 121), *range(121, 201, 4)] if prog == STATE_PROG else range(1, 201, 15)
+        for width in help_widths:
+            add("state", "args", ["-h"], str(width), prog)
+    for columns in COLUMN_VALUES:
+        add("state", "args", ["-h"], columns, STATE_PROG)
+        add("state", "args", [], columns, STATE_PROG)
+
+    # The synthetic parsers.
+    for name, argvs in SYN_HAND.items():
+        for argv in argvs:
+            add(name, "args", argv)
+            add(name, "known", argv)
+    for name, pool in SYN_POOLS.items():
+        for i, argv in enumerate(random_argvs(pool, 600, 10 + len(name))):
+            add(name, "known" if i % 3 == 0 else "args", argv, rng.choice(["80", "30", "200", "5"]))
+    for name in ("syn_exit", "syn_long"):
+        for width in range(1, 201, 3):
+            add(name, "args", ["-h"], str(width))
+    for width in range(1, 121, 7):
+        add("syn_noabbrev", "args", ["--bogus"], str(width))
+        add("syn_exit", "args", [], str(width))
+    return out
+
+
+# ---------------------------------------------------------------------------
+# textwrap and can_colorize
+# ---------------------------------------------------------------------------
+
+def textwrap_probes():
+    rng = random.Random(7)
+    alphabet = ["a", "b", "c", "-", "--", " ", " ", " ", "é", "1", "١", ".", "!", '"', "'",
+                "x", "_", " ", "—", "?", ",", "&", "\U0001d400", "\x1c", "ab", " "]
+    texts = [TEXT_MIX, TEXT_LONG_WORDS, "", " ", "a", "-", "--", "---a", "a-", "a--b", " a b ", "\x1c",
+             "ab-c-de-f-gh i-j-k xy-z-w-v-u ab-c--d e-fg-h-i"]
+    for _ in range(80):
+        texts.append("".join(rng.choice(alphabet) for _ in range(rng.randint(1, 120))))
+    out = []
+    for i, text in enumerate(texts):
+        widths = sorted({1, 2, 3, 4, 5, 6, 8, 11, 13, 20, 40, 79, rng.randint(1, 60)}) if i < 13 else \
+            sorted(rng.sample(range(1, 50), 6))
+        for width in widths:
+            indent = rng.choice(["", "", "  ", "      "])
+            if len(indent) >= width:  # textwrap never ends when no column is left after the indent
+                indent = ""
+            lines = textwrap.wrap(text, width, initial_indent=indent, subsequent_indent=indent)
+            out.append({"text": text, "width": width, "indent": indent, "lines": lines})
+    return out
+
+
+def colour_probes():
+    import _colorize
+    master, slave = os.openpty()
+    rd, wr = os.pipe()
+
+    class F:
+        def __init__(self, fd):
+            self.fd = fd
+
+        def fileno(self):
+            return self.fd
+
+    out = []
+    saved = {k: os.environ.get(k) for k in ("PYTHON_COLORS", "NO_COLOR", "FORCE_COLOR", "TERM")}
+    try:
+        for pc in (None, "0", "1", "2", ""):
+            for nc in (None, "", "1"):
+                for fc in (None, "", "1", "0"):
+                    for term in (None, "dumb", "xterm", ""):
+                        env = {"PYTHON_COLORS": pc, "NO_COLOR": nc, "FORCE_COLOR": fc, "TERM": term}
+                        for k, v in env.items():
+                            if v is None:
+                                os.environ.pop(k, None)
+                            else:
+                                os.environ[k] = v
+                        for tty in (False, True):
+                            got = _colorize.can_colorize(file=F(slave if tty else wr))
+                            out.append({"env": {k: v for k, v in env.items() if v is not None},
+                                        "tty": tty, "colorize": got})
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+        for fd in (master, slave, rd, wr):
+            os.close(fd)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# The subprocess cross-check: real CLI runs with stdout on a pipe
+# ---------------------------------------------------------------------------
+
+CROSS_ARGVS = [["-h"], [], ["--bogus"], ["--acceptance-gate"], ["--acc", "a", "--plan", "b"], ["-h=x"]]
+
+
+def cross_check(parsers):
+    failures = []
+    for columns in COLUMN_VALUES:
+        for argv in CROSS_ARGVS:
+            env = {k: v for k, v in os.environ.items()}
+            env.pop("COLUMNS", None)
+            if columns is not None:
+                env["COLUMNS"] = columns
+            proc = subprocess.run([sys.executable, str(SCRIPTS / "workflow_state.py"), *argv],
+                                  capture_output=True, text=True, env=env, stdin=subprocess.DEVNULL)
+            real = {"exit": proc.returncode, "stdout": proc.stdout, "stderr": proc.stderr}
+            mine = run(parsers["state"], "args", argv, columns, STATE_PROG)
+            if real != mine:
+                failures.append((columns, argv, real, mine))
+    return failures
+
+
+def build():
+    assert sys.version_info[:2] == (3, 14), sys.version
+    parsers = {"state": state_parser(), "protocol_global": wp._global_parser(), "protocol": wp._parser()}
+    parsers.update(synthetic())
+    specs = {name: spec_of(p) for name, p in parsers.items()}
+    sub_action = next(a for a in parsers["protocol"]._actions
+                      if isinstance(a, argparse._SubParsersAction))
+    operations = list(wp.OPERATIONS)
+    assert operations == list(sub_action.choices), (operations, list(sub_action.choices))
+    failures = cross_check(parsers)
+    if failures:
+        for f in failures[:5]:
+            print("cross-check mismatch:", repr(f), file=sys.stderr)
+        raise SystemExit("the in-process probes disagree with real CLI runs")
+    doc = {
+        "python": "%d.%d.%d" % sys.version_info[:3],
+        "operations": operations,
+        "parsers": specs,
+        "probes": probes(parsers),
+        "textwrap": textwrap_probes(),
+        "colorize": colour_probes(),
+    }
+    lines = ["{"]
+    keys = list(doc)
+    for n, key in enumerate(keys):
+        value = doc[key]
+        tail = "," if n + 1 < len(keys) else ""
+        if isinstance(value, list):
+            lines.append(f"{json.dumps(key)}: [")
+            for i, item in enumerate(value):
+                lines.append(json.dumps(item, sort_keys=True) + ("," if i + 1 < len(value) else ""))
+            lines.append("]" + tail)
+        else:
+            lines.append(f"{json.dumps(key)}: {json.dumps(value, sort_keys=True)}{tail}")
+    lines.append("}")
+    return "\n".join(lines) + "\n"
+
+
+def main(argv):
+    if argv == ["--write"]:
+        OUT.write_text(build(), encoding="utf-8")
+        return 0
+    if argv == ["--print"]:
+        sys.stdout.write(build())
+        return 0
+    if argv == ["--verify"]:
+        parsers = {"state": state_parser()}
+        failures = cross_check(parsers)
+        for f in failures:
+            print("cross-check mismatch:", repr(f))
+        return 1 if failures else 0
+    print(__doc__, file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
