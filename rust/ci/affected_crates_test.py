@@ -64,9 +64,10 @@ class AffectedCratesTest(unittest.TestCase):
                          {"crates": [], "all": False})
 
     def test_the_python_trees_the_rust_tests_read_select_their_readers(self):
-        # PR #315 changed only payload/scripts/workflow_gate_policy.py: workflow-core's
-        # gate_policy_tables test, which regenerates from it, must run (and with it every
-        # crate that depends on workflow-core, and the parity corpus).
+        # The installed scripts/ is the one tree the Rust tests, generators and harness read:
+        # workflow-core's gate_policy_tables test regenerates from it and must run (and with it
+        # every crate that depends on workflow-core, and the parity corpus). The release source
+        # payload/scripts/ is read by nothing under rust/, so it selects nothing.
         # workflow-core and every crate that depends on it, directly or not; a crate that
         # does not depend on workflow-core (workflow-pyast, until it is wired in) is untouched.
         readers = {"workflow-core"}
@@ -76,14 +77,15 @@ class AffectedCratesTest(unittest.TestCase):
                 break
             readers |= more
         expected = {"crates": sorted(readers), "all": False}
-        for path in ("payload/scripts/workflow_gate_policy.py",
-                     "payload/scripts/sub/x.py",
+        for path in ("scripts/workflow_gate_policy.py", "scripts/sub/x.py",
                      "scripts/workflow_forge.py", "scripts/prepare-ai-review.sh"):
             with self.subTest(path=path):
                 result = self.run_for(path)
                 self.assertIn("workflow-core", result["crates"])
                 self.assertEqual(result, expected)
         self.assertEqual(self.run_for("payload/x", "scripts/x.py", "docs/a.md"), expected)
+        self.assertEqual(self.run_for("payload/scripts/workflow_gate_policy.py"),
+                         {"crates": [], "all": False})
 
     def test_every_crate_that_reads_outside_rust_is_mapped(self):
         """A crate whose sources reach out of `rust/` (`../../..` from the crate directory) is

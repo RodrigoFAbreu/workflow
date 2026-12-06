@@ -1,5 +1,5 @@
 //! Port slice 3a: the generated tables, the exception model and the constants
-//! against the frozen Python (`payload/scripts/workflow_state.py`).
+//! against the frozen Python (`scripts/workflow_state.py`).
 //!
 //! Regenerate-and-compare tests run the committed generators with `python3`;
 //! they are skipped (with a message) only when the Python source or `python3`
@@ -24,8 +24,8 @@ fn repo() -> PathBuf {
 /// Run a generator; `None` (skip) when there is no Python source or no python3.
 fn generate(script: &str, args: &[&str]) -> Option<(bool, Vec<u8>)> {
     let root = repo();
-    if !root.join("payload/scripts/workflow_state.py").exists() {
-        eprintln!("skipped: payload/scripts/workflow_state.py not found");
+    if !root.join("scripts/workflow_state.py").exists() {
+        eprintln!("skipped: scripts/workflow_state.py not found");
         return None;
     }
     let out = match Command::new("python3")

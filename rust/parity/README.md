@@ -338,49 +338,32 @@ Registered divergences: `DIV-LONE-SURROGATE`, `DIV-FLOAT`, `DIV-NESTING`,
 This repository holds two copies of the Python Workflow (`docs/RELEASING.md`):
 the release source, `payload/scripts/`, and this repository's own
 installation, `scripts/`, which changes only when a published release is
-installed. The Rust side reads both:
+installed. Everything Rust reads is the installed `scripts/`: this harness
+(`{WF}/scripts` in the cases, the adapters, `parity.py both`,
+`test_forge_guard.py`), the generators in `rust/codegen/` and the
+`workflow-core` tests that rerun them and compare with the committed tables
+(`python_tables.rs`, `fingerprint_tables.rs`, `gate_policy_tables.rs`), and the
+cross-language tests that run the Python (`forge_calls.rs`, `forge_python.rs`,
+`git_python_equivalence.rs`, `state_io_cross_language.rs`,
+`gate_policy_evidence_git_calls.rs`, `gate_policy_history_calls.rs`). Nothing
+under `rust/` reads `payload/`.
 
-| tree | read by |
-| --- | --- |
-| `payload/scripts/` | the generators in `rust/codegen/` (`gen_workflow_state_tables.py`, `gen_workflow_fingerprint_tables.py`, `gen_workflow_gate_policy_tables.py`, `gen_exception_vectors.py`), and the `workflow-core` tests that rerun them and compare with the committed tables (`python_tables.rs`, `fingerprint_tables.rs`, `gate_policy_tables.rs`); `gate_policy_history_calls.rs` also runs it |
-| `scripts/` | this harness (`{WF}/scripts` in the cases, the adapters, `parity.py both`, `test_forge_guard.py`), and the `workflow-core` cross-language tests `forge_calls.rs`, `forge_python.rs`, `git_python_equivalence.rs`, `state_io_cross_language.rs` and `gate_policy_evidence_git_calls.rs` |
-
-`parity.py check` reads neither: it compares Rust with the outputs recorded
+`parity.py check` reads no Python: it compares Rust with the outputs recorded
 from `scripts/` when each case was recorded. `json_golden.rs` round-trips a
 committed snapshot of `docs/ai-workflow/WORKFLOW_STATE.json`
 (`tests/data/WORKFLOW_STATE.snapshot.json`), never the live file. A pull
-request that changes either tree runs the Rust checks and the whole corpus (`rust/ci/affected_crates.py`,
-`EXTERNAL_INPUTS`).
+request that changes `scripts/` runs the Rust checks and the whole corpus
+(`rust/ci/affected_crates.py`, `EXTERNAL_INPUTS`; the `changes` job of `ci.yml`).
 
-A change to the Python Workflow reaches the two trees in two pull requests:
-the release-source change (`payload/scripts/`, frozen, so a `severe-hotfix`
-pull request during the port) and, once that release is published, the
-installation (`scripts/`). Between the two merges the trees differ, and:
-
-- **The release-source pull request** must leave the generated tables equal
-  to what the generators now produce from `payload/scripts/`: if the change
-  moves anything a generator emits (a constant, an exception class, a comment
-  it copies), it reruns the generator with `--write` and commits the result.
-  #315 did not, its Rust job did not run, and `main` failed
-  `gate_policy_tables` until #316 regenerated the table. Everything that reads
-  `scripts/` (the corpus, `check` and `both`, and the cross-language tests)
-  still runs the old installed Python against unchanged Rust, and stays green.
-  The Rust port of a behaviour change cannot ride in this pull request: `both`
-  and the cross-language tests would compare it with the old `scripts/` and
-  fail.
-- **The installation pull request** carries every Rust change the new
-  `scripts/` need: the port of the behaviour change and the re-recorded
-  `expected/` outputs of the cases it changes (`parity.py record`), as #319
-  carried the Rust forge port and the re-recorded `forge-*` cases with the
-  2.29.19 installation. Without them `both`, `check` and the cross-language
-  tests fail against the new Python.
-
-One case this layout does not resolve: a release-source change that alters
-the value of a constant the generators port, where a parity case or a
-cross-language test observes that value. Regenerated, the table matches the
-new `payload/scripts/` while the corpus still runs the old `scripts/`; left
-alone, the table tests fail. Either way something is red until the
-installation, so raise it with the lanes before merging such a change.
+A change to the Python Workflow reaches Rust only through the install pull
+request that copies a published release into `scripts/`. A release-source
+change (`payload/scripts/`) leaves the Rust job and every table untouched. The
+install pull request carries everything the new `scripts/` need: the regenerated
+tables (rerun each generator with `--write`), the port of any behaviour change
+and the re-recorded `expected/` outputs of the cases it changes
+(`parity.py record`), as #319 carried the Rust forge port and the re-recorded
+`forge-*` cases with the 2.29.19 installation. Without them `both`, `check`
+and the cross-language tests fail against the new Python.
 
 ## Plugging in a Rust crate
 
