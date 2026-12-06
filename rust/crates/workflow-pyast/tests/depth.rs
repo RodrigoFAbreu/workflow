@@ -85,12 +85,19 @@ fn soft_stack_limit() -> Option<String> {
 }
 
 #[test]
-fn ci_runs_with_the_default_eight_mb_stack() {
-    // The divergence entries state the stack the harness and CI run Python
-    // with: the Linux default of 8 MB. Checked where it matters, in CI.
+fn ci_runs_python_with_at_least_eight_mb_of_stack() {
+    // The divergence entries rest on measurements at 8 MB and 1 MB: the harness
+    // and CI must run Python with at least 8 MB of stack (the lanes' machines
+    // have the Linux default of 8 MB, GitHub's ubuntu runners 16 MB). Checked
+    // where it matters, in CI.
     let limit = soft_stack_limit();
     eprintln!("soft stack limit: {limit:?}");
     if std::env::var("CI").as_deref() == Ok("true") {
-        assert_eq!(limit.as_deref(), Some("8388608"));
+        let ok = match limit.as_deref() {
+            Some("unlimited") => true,
+            Some(n) => n.parse::<u64>().is_ok_and(|n| n >= 8 << 20),
+            None => false,
+        };
+        assert!(ok, "the stack limit is {limit:?}, under 8 MB");
     }
 }

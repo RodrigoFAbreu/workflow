@@ -183,9 +183,10 @@ the stack the process already uses. The inputs that matter
 `.py` files of RodrigoFAbreu/workflow (f95fc83fe, 3,053 files),
 workflow-manager (a03233e, 107) and workflow-controller (0b68f61, 298), the
 deepest parse reaches 291 nested rule calls and the deepest AST 33 levels
-(`examples/pyast_depths.rs` measures both). The parity harness and CI run
-Python with the default 8 MB stack (`ulimit -s` 8192, the Linux default;
-`tests/depth.rs` asserts it when `CI` is `true`).
+(`examples/pyast_depths.rs` measures both). The parity harness runs Python
+with the stack of the process that runs it: 8 MB on the lanes' machines
+(`ulimit -s` 8192, the Linux default) and 16 MB on GitHub's ubuntu runners;
+`tests/depth.rs` asserts at least 8 MB when `CI` is `true`.
 
 ## Unicode data
 
@@ -234,7 +235,7 @@ exits 1 when a generated file or a vendored file's SHA-256 pin differs.
   is about 1,270 accepted and 2,300 rejected sources.
 - `tests/depth.rs`: the `MAXSTACK` edges against CPython's, deep ASTs walked
   and dropped without recursion, the pinning tests of `DIV-PYAST-CSTACK` and
-  `DIV-PYAST-AST-DEPTH`, and the 8 MB stack CI runs with.
+  `DIV-PYAST-AST-DEPTH`, and the stack CI runs Python with (at least 8 MB).
 - `tests/generated_fresh.rs`: `gen_pyast_tables.py --check`,
   `gen_pyast_parser.py --check` (which includes the `parser.c` structure), and
   every AST kind's `_fields` and `_attributes` against the `ast` module.
