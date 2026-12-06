@@ -177,11 +177,27 @@ pub fn dispatch(
             let wid = a.string(1, "work_item_id")?;
             let path = crate::git_transitions_5b::amendment_witness_path(&git, Path::new(r), wid)
                 .map_err(|e| BadRequest(e.message()))?;
+            // `path.read_text() if path.exists() else None`; a failed read raises out of the frame
+            let witness = if crate::pyfmt::os::py_exists(&path) {
+                match crate::pyfmt::os::read_text(&path) {
+                    Ok(text) => Value::String(text),
+                    Err(crate::pyfmt::os::ReadTextFail::Decode(e)) => {
+                        return Ok(Some(Frame::Exception(format!("UnicodeDecodeError: {e}"))))
+                    }
+                    Err(crate::pyfmt::os::ReadTextFail::Os(fail)) => {
+                        let w = fail.exception(&path);
+                        return Ok(Some(Frame::Exception(format!(
+                            "{}: {}",
+                            w.class(),
+                            w.message()
+                        ))));
+                    }
+                }
+            } else {
+                Value::Null
+            };
             let mut extra = Map::new();
-            extra.insert(
-                "witness".into(),
-                std::fs::read_to_string(&path).map_or(Value::Null, Value::String),
-            );
+            extra.insert("witness".into(), witness);
             g5f_frame(&git, r, out, false, Some(extra))
         }
         "resume_implementation" => {

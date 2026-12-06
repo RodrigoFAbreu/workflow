@@ -325,6 +325,12 @@ pub fn verify_committed_blob_sha256(
     )
 }
 
+/// `actual != expected` of a computed sha256 (a `str`) and a pinned one decoded from JSON: only an
+/// equal `str` matches, whatever `str()` of another type would print.
+pub(crate) fn pinned_sha256_differs(expected: &Value, actual: &str) -> bool {
+    expected.as_str() != Some(actual)
+}
+
 /// [`verify_committed_blob_sha256`] with the pinned sha256 as a decoded value (a journal's
 /// `fifth_member_sha256`): compared with Python's `!=` (only an equal `str` matches) and
 /// formatted with `str()`.
@@ -336,7 +342,7 @@ pub fn verify_committed_blob_sha256_value(
     expected_sha256: &Value,
 ) -> R<()> {
     let actual = sha256_hex(&read_committed_bytes(git, repo_root, commit, rel_path)?);
-    if expected_sha256.as_str() != Some(actual.as_str()) {
+    if pinned_sha256_differs(expected_sha256, &actual) {
         return Err(Error::workflow(
             "CommittedBlobMismatchError",
             format!(
@@ -401,7 +407,7 @@ pub fn verify_committed_plan_approval_state_blob_value(
     state_path: &str,
 ) -> R<()> {
     let actual = sha256_hex(&read_committed_bytes(git, repo_root, commit, state_path)?);
-    if expected_sha256.as_str() != Some(actual.as_str()) {
+    if pinned_sha256_differs(expected_sha256, &actual) {
         return Err(Error::workflow(
             "CommittedStateBlobMismatchError",
             format!(
@@ -1643,6 +1649,18 @@ pub fn system_python_program() -> PathBuf {
 
 #[cfg(test)]
 mod tests {
+
+    #[test]
+    fn a_pinned_sha256_matches_only_an_equal_str() {
+        let ones = "1".repeat(64);
+        let as_int: Value = serde_json::from_str(&ones).unwrap();
+        assert!(super::pinned_sha256_differs(&as_int, &ones));
+        assert!(!super::pinned_sha256_differs(
+            &Value::String(ones.clone()),
+            &ones
+        ));
+        assert!(super::pinned_sha256_differs(&Value::Null, "None"));
+    }
     use super::*;
     use serde_json::json;
 
