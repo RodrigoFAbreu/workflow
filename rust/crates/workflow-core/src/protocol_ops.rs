@@ -130,8 +130,64 @@ fn spec_str<'a>(spec: &'a Value, key: &str) -> Result<&'a str, BadArgs> {
         .ok_or_else(|| format!("exception spec needs a string {key}"))
 }
 
+/// The builtin classes a `{"class", "message"}` spec refuses on both sides: the two wrappers
+/// cannot build them alike (`str()` of a `KeyError` is the `repr` of its argument, the Unicode
+/// errors' and the `SyntaxError` family's `str()` read attributes `__new__` leaves unset,
+/// `BaseExceptionGroup` needs two arguments, and the `subprocess`/`json` classes are not in the
+/// Python wrapper's modules). Both answer `LookupError` with the same text.
+const SPEC_REFUSED_CLASSES: &[&str] = &[
+    "KeyError",
+    "UnicodeDecodeError",
+    "UnicodeEncodeError",
+    "UnicodeTranslateError",
+    "SyntaxError",
+    "IndentationError",
+    "TabError",
+    "_IncompleteInputError",
+    "BaseExceptionGroup",
+    "SubprocessError",
+    "CalledProcessError",
+    "TimeoutExpired",
+    "JSONDecodeError",
+];
+
+/// Why a spec builds no exception: a malformed request (the shim exits 2), or a class both
+/// wrappers refuse alike (an exception frame `LookupError: ...`).
+enum SpecError {
+    Bad(BadArgs),
+    Refused(String),
+}
+
+impl From<String> for SpecError {
+    fn from(m: String) -> Self {
+        SpecError::Bad(m)
+    }
+}
+
+impl From<&str> for SpecError {
+    fn from(m: &str) -> Self {
+        SpecError::Bad(m.to_owned())
+    }
+}
+
+/// [`exception_of`] for an op: a refused class answers the op with its `LookupError` frame.
+macro_rules! spec_arg {
+    ($spec:expr) => {
+        match exception_of($spec) {
+            Ok(exc) => exc,
+            Err(SpecError::Bad(m)) => return Err(m),
+            Err(SpecError::Refused(m)) => {
+                return Ok(Some(Frame {
+                    tag: "exception",
+                    payload: format!("LookupError: {m}").into_bytes(),
+                }))
+            }
+        }
+    };
+}
+
 /// The exception a spec names (see the module doc); `None` for `null`.
-fn exception_of(spec: &Value) -> Result<Option<Raised>, BadArgs> {
+fn exception_of(spec: &Value) -> Result<Option<Raised>, SpecError> {
     if spec.is_null() {
         return Ok(None);
     }
@@ -185,6 +241,11 @@ fn exception_of(spec: &Value) -> Result<Option<Raised>, BadArgs> {
     }
     let class = spec_str(spec, "class")?;
     let message = spec_str(spec, "message")?;
+    if SPEC_REFUSED_CLASSES.contains(&class) {
+        return Err(SpecError::Refused(format!(
+            "exception class {class} is outside the exception-spec domain of the parity wrappers"
+        )));
+    }
     if is_workflow_class(class) {
         return Ok(Some(Raised::Native(Error::workflow(class, message))));
     }
@@ -192,7 +253,7 @@ fn exception_of(spec: &Value) -> Result<Option<Raised>, BadArgs> {
         .iter()
         .find(|(n, _, _)| *n == class)
         .map(|(n, _, _)| *n)
-        .ok_or_else(|| format!("unknown exception class {class}"))?;
+        .ok_or_else(|| SpecError::Refused(format!("unknown exception class {class}")))?;
     Ok(Some(Raised::Native(Error::builtin(builtin, message))))
 }
 
@@ -204,7 +265,7 @@ fn call_p2(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
     let root = |i| c.string(i, "repo_root").map(py_path_str);
     let frame = match name {
         "ProtocolError" => {
-            let native = match exception_of(c.get(a2, "native").unwrap_or(&Value::Null))? {
+            let native = match spec_arg!(c.get(a2, "native").unwrap_or(&Value::Null)) {
                 None => None,
                 Some(Raised::Native(e)) => Some(e),
                 Some(Raised::Protocol(_)) => {
@@ -215,18 +276,18 @@ fn call_p2(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
             json_frame(&protocol_error_view(&e))
         }
         "native_of" => {
-            let exc = exception_of(c.value(a0, "exc")?)?;
+            let exc = spec_arg!(c.value(a0, "exc")?);
             json_frame(&helpers::native_of_raised(exc.as_ref()))
         }
         "is_workflow_exception" => {
-            let exc = exception_of(c.value(a0, "exc")?)?;
+            let exc = spec_arg!(c.value(a0, "exc")?);
             // `None` is not an `Exception`.
             json_frame(&json!(exc
                 .as_ref()
                 .is_some_and(helpers::is_workflow_exception)))
         }
         "code_for_workflow_exception" => {
-            let exc = exception_of(c.value(a0, "exc")?)?;
+            let exc = spec_arg!(c.value(a0, "exc")?);
             let class = exc.as_ref().map_or("NoneType", Raised::class_name);
             str_frame(helpers::code_for_workflow_exception(class))
         }
