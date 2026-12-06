@@ -5,6 +5,10 @@ recorded with `python3 rust/parity/parity.py record rust/parity/cases/pyast-...`
 
 Usage: gen_parity_cases.py [--mutants N] [--seed S] [--real PATH ...]
 
+The committed set is `--mutants 12 --seed 0 --real scripts/workflow_forge.py`
+(75 cases): a first commit held 40 mutants, then the set was trimmed to two
+mutants per base source.
+
 The hand-written cases cover what `_static_import_closure` acts on: absolute,
 relative and dynamic imports, the first hit in ast.walk's breadth-first order,
 syntax errors (str(exc)), SyntaxWarnings, NUL, a BOM, the int digit limit, the
