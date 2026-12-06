@@ -1,0 +1,41 @@
+{
+  "id": "git5g-closure-not-dynamic",
+  "kind": "function",
+  "description": "closure-not-dynamic",
+  "function": {
+    "python": "parity_wrappers.g5g_static_import_closure",
+    "rust_op": "git.static_import_closure",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "{{sha:c1}}",
+    "scripts/workflow_state.py",
+    "scripts"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "scripts/workflow_state.py": "print(1)\nimport_module('a')\nobj.exec()\nobj.eval()\ngetattr(m, 'import_module')\nf()()\nexec_ = 1\n(lambda: 1)()\n"
+        },
+        "message": "c1\n"
+      }
+    ],
+    "checkout": "main"
+  }
+}

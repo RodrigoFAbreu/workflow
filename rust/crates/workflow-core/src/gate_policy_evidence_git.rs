@@ -227,7 +227,7 @@ pub fn anchor_of(
 
 /// The text `subprocess` makes of one argv item: a `str` without NUL. Anything else is CPython's
 /// `TypeError` (`os.fsencode`), a NUL its `ValueError`; items are converted in argv order.
-fn argv_item(value: &Value) -> R<&str> {
+pub(crate) fn argv_item(value: &Value) -> R<&str> {
     match value {
         Value::String(t) if t.contains('\0') => Err(builtin("ValueError", "embedded null byte")),
         Value::String(t) => Ok(t),

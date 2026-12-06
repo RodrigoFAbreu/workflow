@@ -222,6 +222,7 @@ fn exception_of(spec: &Value) -> Result<Option<Raised>, SpecError> {
             cmd,
             stdout: Captured::Text(String::new()),
             stderr: Captured::Text(String::new()),
+            positional_output: false,
         }))));
     }
     if let Some(inner) = spec.get("attach") {
