@@ -33,7 +33,10 @@ The corpus:
   strings    with --full and PYAST_CPYTHON_LIB set to a CPython `Lib` directory:
              every str constant of its test_syntax, test_exceptions, test_fstring,
              test_grammar, test_string_literals, test_eof, test_tokenize, ... modules
-  mutants    seeded deletions, insertions and swaps applied to the above
+  mutants    seeded character deletions, insertions and swaps applied to the above
+  tokmut     seeded token deletions, insertions and swaps (Lib/tokenize spans)
+  grammar    seeded random programs expanded from grammar/python.gram
+  grammut    token mutations of those programs
 
 `ast` writes the same corpus with what `ast.parse(source, FILENAME)` makes of
 each source (FILENAME does not exist, so no error text is read from a file):
@@ -68,10 +71,12 @@ Python standard library only; run it with `python3 -I`.
 from __future__ import annotations
 
 import ast
+import io
 import os
 import random
 import sys
 import sysconfig
+import tokenize as pytokenize
 import unicodedata
 import warnings
 
@@ -141,6 +146,11 @@ SNIPPETS = [
     "from __future__ import barry_as_FLUFL\nx = 1 <> 2\n", "f'{x!z}'\n", "f'{x:{'\n",
     "x = 'a' 'b' \\\n 'c'\n", "if x:\n\n  # c\n  pass\n", "\n\n\n", "# only a comment",
     "x = '\\d'\ny = 1if 1 else 2\n", "def f():\n    '''doc \\q'''\n    return f'{a!r}\\{'\n",
+    # Error-pass regressions: `__future__` features (Python/future.c), the
+    # `*_without_invalid` rules, a repeated item name (`a='if' a=...`).
+    "from __future__ import braces\n", "from __future__ import nope\n",
+    "'doc'\nfrom __future__ import annotations, nope as n\n", "from __future__ import " + "\u00e9" * 60 + "\n",
+    "a b (c d)\n", "d f(*): pass\n", "if (\n    a\n):\nb\n", "while (\n a\n):\nb\n",
 ]
 
 MUTATION_ALPHABET = list("()[]{}'\"\\#:!=;,.+-*/%@<>|&^~ \t\nfFtTrRbBuU0123456789_xoje") + [
@@ -322,10 +332,10 @@ def node_line(node) -> str:
     return " ".join(parts)
 
 
-def parse_events(src: str) -> str:
+def parse_events(src: str, warnings_as_errors: bool = False) -> str:
     out = []
     with warnings.catch_warnings(record=True) as caught:
-        warnings.simplefilter("always")
+        warnings.simplefilter("error" if warnings_as_errors else "always")
         try:
             tree = ast.parse(src, filename=FILENAME)
             result = [f"N {node_line(n)}" for n in ast.walk(tree)]
@@ -360,9 +370,183 @@ def mutate(rng: random.Random, src: str) -> str:
     return s
 
 
+TOKEN_POOL = ["(", ")", "[", "]", "{", "}", ":", ",", ";", ".", "=", "==", ":=", "->", "*", "**", "@",
+               "+", "-", "~", "not", "and", "or", "if", "else", "for", "in", "is", "lambda", "yield",
+               "await", "async", "def", "class", "return", "import", "from", "as", "with", "try",
+               "except", "finally", "match", "case", "type", "x", "y", "_", "1", "2.5", "3j", "'s'",
+               "f'{x}'", "t'{y}'", "b'b'", "...", "\\\n", "\n", "\n    ", "#c\n", "!", "<>", "$"]
+
+
+def token_spans(src: str) -> list[tuple[int, int]]:
+    """Character spans of the tokens Lib/tokenize finds (up to its first error)."""
+    starts = [0]
+    for line in src.splitlines(keepends=True):
+        starts.append(starts[-1] + len(line))
+    spans = []
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        try:
+            for t in pytokenize.generate_tokens(io.StringIO(src).readline):
+                if t.type in (pytokenize.ENDMARKER, pytokenize.DEDENT, pytokenize.INDENT) or not t.string:
+                    continue
+                (sl, sc), (el, ec) = t.start, t.end
+                if sl - 1 < len(starts) and el - 1 < len(starts):
+                    spans.append((starts[sl - 1] + sc, starts[el - 1] + ec))
+        except (pytokenize.TokenError, SyntaxError, IndentationError):
+            pass
+    return spans
+
+
+def mutate_tokens(rng: random.Random, src: str) -> str:
+    """Token-level mutation: delete a token, insert one, or swap two adjacent ones."""
+    s = src
+    for _ in range(rng.randint(1, 3)):
+        spans = token_spans(s)
+        if len(spans) < 2:
+            return s + rng.choice(TOKEN_POOL)
+        op = rng.randrange(3)
+        k = rng.randrange(len(spans) - 1)
+        a, b = spans[k], spans[k + 1]
+        if op == 0:
+            s = s[:a[0]] + s[a[1]:]
+        elif op == 1:
+            s = s[:a[1]] + " " + rng.choice(TOKEN_POOL) + " " + s[a[1]:]
+        else:
+            s = s[:a[0]] + s[b[0]:b[1]] + s[a[1]:b[0]] + s[a[0]:a[1]] + s[b[1]:]
+    return s
+
+
+class GrammarFuzzer:
+    """Random programs expanded from grammar/python.gram (the port's copy of
+    CPython's grammar): alternatives chosen at random, bounded by depth, the
+    `invalid_*` rules and lookaheads left out, tokens laid out with the
+    NEWLINE/INDENT/DEDENT structure the grammar asks for."""
+
+    NAMES = ["a", "b", "x", "y", "f", "print", "match", "case", "type", "_", "été"]
+    NUMBERS = ["0", "1", "42", "1.5", "0x1f", "0o7", "0b1", "1_000", "1e5", "2j"]
+    STRINGS = ["'s'", '"t"', "b'b'", "r'\\d'", "'''x'''", "u'u'", "'\\n'", "'é'"]
+
+    def __init__(self, rng: random.Random):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "codegen"))
+        import pyast_grammar as g
+        self.g = g
+        text = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "grammar", "python.gram"),
+                    encoding="utf-8").read()
+        self.rules = g.parse_grammar(text).rules
+        self.rng = rng
+        self.cost = self.min_costs()
+
+    def alts(self, rule):
+        return [a for a in rule.rhs.alts if "invalid_" not in str(a)]
+
+    def node_cost(self, node, cost) -> int:
+        g = self.g
+        if isinstance(node, g.NamedItem):
+            return self.node_cost(node.item, cost)
+        if isinstance(node, (g.Opt, g.Repeat0, g.PositiveLookahead, g.NegativeLookahead, g.Cut)) \
+                and not isinstance(node, g.Gather):
+            return 0
+        if isinstance(node, (g.Repeat1, g.Forced)):
+            return self.node_cost(node.node, cost)
+        if isinstance(node, g.Gather):
+            return self.node_cost(node.node, cost)
+        if isinstance(node, (g.Group, g.Rhs)):
+            rhs = node.rhs if isinstance(node, g.Group) else node
+            return min(sum(self.node_cost(i, cost) for i in a.items) for a in rhs.alts)
+        if isinstance(node, g.NameLeaf) and node.value in self.rules:
+            return cost[node.value]
+        return 1
+
+    def min_costs(self) -> dict:
+        cost = {n: 10 ** 9 for n in self.rules}
+        for _ in range(60):
+            for n, r in self.rules.items():
+                alts = self.alts(r) or r.rhs.alts
+                cost[n] = min(cost[n], min(1 + sum(self.node_cost(i, cost) for i in a.items) for a in alts))
+        return cost
+
+    def expand(self, node, depth: int, out: list):
+        g = self.g
+        rng = self.rng
+        if len(out) > 400:
+            return
+        if isinstance(node, g.NamedItem):
+            return self.expand(node.item, depth, out)
+        if isinstance(node, (g.PositiveLookahead, g.NegativeLookahead, g.Cut)):
+            return
+        if isinstance(node, g.Forced):
+            return self.expand(node.node, depth, out)
+        if isinstance(node, g.Opt):
+            if depth < 12 and rng.random() < 0.5:
+                self.expand(node.node, depth + 1, out)
+            return
+        if isinstance(node, g.Gather):
+            for i in range(1 if depth >= 12 else rng.randint(1, 3)):
+                if i:
+                    self.expand(node.separator, depth + 1, out)
+                self.expand(node.node, depth + 1, out)
+            return
+        if isinstance(node, (g.Repeat0, g.Repeat1)):
+            lo = 1 if isinstance(node, g.Repeat1) else 0
+            for _ in range(lo if depth >= 12 else rng.randint(lo, 2)):
+                self.expand(node.node, depth + 1, out)
+            return
+        if isinstance(node, (g.Group, g.Rhs)):
+            rhs = node.rhs if isinstance(node, g.Group) else node
+            alt = rng.choice(rhs.alts) if depth < 12 else min(
+                rhs.alts, key=lambda a: sum(self.node_cost(i, self.cost) for i in a.items))
+            for item in alt.items:
+                self.expand(item, depth + 1, out)
+            return
+        if isinstance(node, g.StringLeaf):
+            out.append(ast.literal_eval(node.value))
+            return
+        name = node.value
+        if name in self.rules:
+            rule = self.rules[name]
+            alts = self.alts(rule) or rule.rhs.alts
+            alt = rng.choice(alts) if depth < 16 else min(
+                alts, key=lambda a: sum(self.node_cost(i, self.cost) for i in a.items))
+            for item in alt.items:
+                self.expand(item, depth + 1, out)
+            return
+        out.append({"NAME": lambda: rng.choice(self.NAMES), "NUMBER": lambda: rng.choice(self.NUMBERS),
+                    "STRING": lambda: rng.choice(self.STRINGS), "SOFT_KEYWORD": lambda: rng.choice(
+                        ["match", "case", "type", "_"]), "FSTRING_START": lambda: "f'",
+                    "FSTRING_MIDDLE": lambda: "m", "FSTRING_END": lambda: "'", "TSTRING_START": lambda: "t'",
+                    "TSTRING_MIDDLE": lambda: "m", "TSTRING_END": lambda: "'"}.get(name, lambda: f"<{name}>")())
+
+    def program(self) -> str:
+        out: list = []
+        self.expand(self.g.NameLeaf("file"), 0, out)
+        text, indent, at_bol = [], 0, True
+        for tok in out:
+            if tok == "<NEWLINE>":
+                text.append("\n")
+                at_bol = True
+            elif tok == "<INDENT>":
+                indent += 1
+            elif tok == "<DEDENT>":
+                indent = max(0, indent - 1)
+            elif tok in ("<ENDMARKER>", "<TYPE_COMMENT>"):
+                continue
+            else:
+                if at_bol:
+                    text.append("    " * indent)
+                    at_bol = False
+                else:
+                    text.append(" ")
+                text.append(tok)
+        return "".join(text)
+
+
 def emit(name: str, src: str) -> None:
     if MODE == "ast":
-        emit_one(name, src, parse_events(src))
+        text = parse_events(src)
+        emit_one(name, src, text)
+        if "\nW " in "\n" + text:
+            # The same source under a `-W error` filter.
+            emit_one("werror:" + name, src, parse_events(src, warnings_as_errors=True))
         return
     if not translate(src):
         # The readline-driven TokenizerIter yields nothing for an empty source, where
@@ -500,6 +684,15 @@ def main(argv: list[str]) -> int:
     n_mutants = 20000 if full else 1500
     for i in range(n_mutants):
         cases.append((f"mutant:{seed}:{i}", mutate(rng, rng.choice(bases))))
+    small = [b for b in bases if len(b) < 2000]
+    for i in range(10000 if full else 800):
+        cases.append((f"tokmut:{seed}:{i}", mutate_tokens(rng, rng.choice(small))))
+    fuzzer = GrammarFuzzer(rng)
+    programs = [fuzzer.program() for _ in range(5000 if full else 400)]
+    for i, prog in enumerate(programs):
+        cases.append((f"grammar:{seed}:{i}", prog))
+    for i in range(5000 if full else 400):
+        cases.append((f"grammut:{seed}:{i}", mutate_tokens(rng, rng.choice(programs))))
     for name, src in cases:
         emit(name, src)
     return 0

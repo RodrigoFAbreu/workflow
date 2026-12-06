@@ -11384,6 +11384,14 @@ fn r_invalid_kwarg(p: &mut Parser) -> R {
 //     | disjunction
 //     | lambdef
 fn r_expression_without_invalid(p: &mut Parser) -> R {
+    let prev = p.call_invalid_rules;
+    p.call_invalid_rules = false;
+    let res = r_expression_without_invalid_inner(p);
+    p.call_invalid_rules = prev;
+    res
+}
+
+fn r_expression_without_invalid_inner(p: &mut Parser) -> R {
     p.level_up();
     if p.error_indicator { bail!(p); }
     let mark = p.mark;
@@ -14024,8 +14032,8 @@ fn r_invalid_if_stmt(p: &mut Parser) -> R {
             'alt: {
                 let v_a: R = p.expect_token(682);
                 if v_a.is_none() { break 'alt; }
-                let v_a: R = r_named_expression(p);
-                if v_a.is_none() { break 'alt; }
+                let v_a_1: R = r_named_expression(p);
+                if v_a_1.is_none() { break 'alt; }
                 let i2: R = p.expect_token(COLON);
                 if i2.is_none() { break 'alt; }
                 let i3: R = p.expect_token(NEWLINE);
