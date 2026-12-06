@@ -79,6 +79,12 @@ pub enum PyErr {
     Memory(String),
     /// `OverflowError(msg)`.
     Overflow(String),
+    /// `ValueError(msg)`.
+    Value(String),
+    /// `SystemError(msg)`.
+    System(String),
+    /// `UnicodeDecodeError`, by its `str()`.
+    UnicodeDecode(String),
 }
 
 impl PyErr {
@@ -88,6 +94,9 @@ impl PyErr {
             PyErr::Syntax(e) => e.class.name(),
             PyErr::Memory(_) => "MemoryError",
             PyErr::Overflow(_) => "OverflowError",
+            PyErr::Value(_) => "ValueError",
+            PyErr::System(_) => "SystemError",
+            PyErr::UnicodeDecode(_) => "UnicodeDecodeError",
         }
     }
 }
@@ -97,7 +106,11 @@ impl fmt::Display for PyErr {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             PyErr::Syntax(e) => e.fmt(f),
-            PyErr::Memory(m) | PyErr::Overflow(m) => f.write_str(m),
+            PyErr::Memory(m)
+            | PyErr::Overflow(m)
+            | PyErr::Value(m)
+            | PyErr::System(m)
+            | PyErr::UnicodeDecode(m) => f.write_str(m),
         }
     }
 }
