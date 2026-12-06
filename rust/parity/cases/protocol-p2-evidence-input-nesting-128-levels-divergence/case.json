@@ -1,0 +1,21 @@
+{
+  "id": "protocol-p2-evidence-input-nesting-128-levels-divergence",
+  "kind": "function",
+  "description": "an object nested 128 levels: Python's frame holds it, the shim's frame writer refuses it (D-008)",
+  "function": {
+    "python": "parity_wrappers.protocol_evidence_input",
+    "rust_op": "protocol._evidence_input",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "functional_evidence",
+    "{\"a\": [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "defect": "DIV-NESTING"
+}

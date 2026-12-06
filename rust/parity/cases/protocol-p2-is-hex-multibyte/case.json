@@ -1,0 +1,20 @@
+{
+  "id": "protocol-p2-is-hex-multibyte",
+  "kind": "function",
+  "description": "multibyte",
+  "function": {
+    "python": "workflow_protocol._is_hex",
+    "rust_op": "protocol._is_hex",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+    64
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

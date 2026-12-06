@@ -1,0 +1,20 @@
+{
+  "id": "protocol-p2-evidence-input-object-duplicate-key",
+  "kind": "function",
+  "description": "object-duplicate-key",
+  "function": {
+    "python": "parity_wrappers.protocol_evidence_input",
+    "rust_op": "protocol._evidence_input",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "functional_evidence",
+    "{\"a\": 1, \"b\": 2, \"a\": 3}"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

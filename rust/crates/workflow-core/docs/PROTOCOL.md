@@ -203,10 +203,194 @@ outside the repository; nothing they write is committed.
   commit "record the full pre-trim parity case set" into a directory of its own) and
   compare the two arc sets.
 - `run_mutants.py rust/parity/cases WORKDIR OUT.json [mutant ...]` copies `rust/` and
-  `scripts/` to WORKDIR, applies each mutant of `mutants.py` there in turn, rebuilds the
+  `scripts/` to WORKDIR (outside the checkout, which would otherwise copy itself; an explicit
+  test refuses one inside it, not an `assert`, so `python3 -O` does not skip it), applies each mutant of `mutants.py` there in turn, rebuilds the
   shim and records which `protocol-p1-*` cases each one kills (a divergence case is held
   to `expected-rust/`); a mutant with an empty list survives (60 of 61 killed). Run it
   on the pre-trim set as well: no mutant may be killed only by a dropped case.
 - `fuzz.py FAMILY N SEED` (FAMILY `phase`, `edge`, `render`, `covers`, `remedy`,
   `describe`; N at most 20,000; seed 20261206 above) needs the debug shim
   (`cargo build`) and prints the mismatch count; wrap it in `timeout`.
+
+## Slice P2: the pure helpers and the exception domain
+
+`src/protocol_helpers.rs`, hand-written. Arguments are decoded JSON values (a hand-edited state
+or input file, D-011); a value of the wrong type is CPython 3.14's own exception through
+`pyfmt::ops` (`py_get`, `py_in`, `py_items`, `py_lt`, `PySet`) and `pyfmt::conv::py_getitem`.
+
+| Python | Rust | notes |
+|---|---|---|
+| `ProtocolError` | `ProtocolError { code, message, native }`, `Raised` | `str(exc)` is the message; `native` is a `wferr::Error`. `Raised` is what a protocol function raises: a `ProtocolError` or any other exception (`Error`) |
+| `is_workflow_exception` | `is_workflow_exception(&Raised)`, `is_workflow_error(&Error)` | exactly the classes of `exception_table.rs` (their modules are the four the Python names; a test holds every table row to it); a carried error is its inner error's class; `Error::Git` and builtins never; a `ProtocolError` never |
+| `code_for_workflow_exception` | `code_for_workflow_exception(class_name)` | `WORKFLOW_EXCEPTION_CODES` (P0) by `type(exc).__name__`, else `refused` |
+| `native_of` | `native_of`, `native_of_raised`, `native_of_error` | `None` or `{exception, message}` |
+| `work_item_of` | `work_item_of(state, id)` | `state.get("work_items") or {}` (every falsy value is `{}`), `in` then `[]` on whatever the state holds (a list is searched with `==` and then indexed, a `str` by substring); a miss is `ProtocolError("unknown_work_item", ...)` with the `repr` of the id |
+| `state_identity` | `state_identity(id, state)` | SHA-256 of `_canonical_json_bytes` (reused: `pure_state::amendment::canonical_json_bytes`) |
+| `head_commit` | `head_commit(&dyn GitRunner, repo_root)` | `git rev-parse --verify --quiet HEAD^{commit}` through `git::subprocess_run`: inherited environment, no hardening flag, text mode, no `check`, `cwd` printed as `PosixPath(...)` in a spawn error; the stripped stdout on exit 0, else `None` |
+| `basis` | `basis(git, repo_root, state, id)` | the dict display's evaluation order (`state_revision`, `state_identity`, `phase`, the head, then the checkpoints), so a bad work item raises before git runs and a bad `checkpoints` after it |
+| `_plan_review_round` | `plan_review_round` | `set(listed)` (a list or dict element is the set-element `TypeError`; `1` and `True` are one element), `revision` an `int` and not a `bool` |
+| `_current_review_stage` | `current_review_stage` | `==` only: a value of any type is simply no stage |
+| `_role_round` | `role_round` | `review_round_counts_errors` reused (slice 3c-3); a stage or role outside a valid value's keys is `KeyError` |
+| `_review_round` | `review_round` | the seven fields in display order |
+| `_is_hex` | `is_hex(value, length)` | `len(value) == length` is Python's `==` (`True` is the length 1); the character test reuses `fingerprint_manifest::is_hex_lower` |
+| `_invalid_request` | `invalid_request(&str)` | the shim passes `str()` of the message (the f-string) |
+| `_check_result_kind` | `check_result_kind` | `RESERVED_RESULT_KINDS` is an empty tuple in 2.29.19 (`==`, nothing hashed: the branch is unreachable and kept); then the kind is hashed as a key of `EXTERNAL_RESULT_KIND_STAGES` |
+| `_evidence_input` | `evidence_input(kind, text)` | `pyjson::loads`; every reader error is a `ValueError` and becomes `invalid_request`; a non-`str` text is `json.loads`'s `TypeError` |
+| `_utc_now` | `utc_now(&dyn Clock)` | the `Clock` seam; cases fix the clock on both sides |
+
+`wferr` gains `attach(err, name, value)` and `Error::attr(name)` (agreed with the Controller lane):
+`exc.name = value` on any error. A `WorkflowError` takes the attribute itself, a carried error on
+its scratch, and any other error (the git seam's) is wrapped as `Error::Carried(inner, scratch)`,
+whose class, message and `Display` stay the inner error's; `attr` reads the scratch first, then the
+inner error. Step 5e's `_attach_ownership_evidence` path keeps its own construction unchanged; the
+binding cluster of P5b (`binding`, `bundle_id`) will use `attach`. An attribute that feeds the
+exception's own `str()` in Python (`returncode`, `cmd`, `args`, `errno`, `strerror`, `filename`) is
+outside `attach`'s contract: Python's text changes, the carried error keeps the inner error's.
+
+Only `head_commit` (and `basis` through it) reaches git; nothing here reads or writes a file.
+
+### Parity
+
+Shim ops `protocol.<function>` (`protocol.ProtocolError`, `protocol.native_of`, ...,
+`protocol._utc_now`) in `src/protocol_ops.rs`. The Python side calls the module function directly
+where JSON carries its arguments and result (`state_identity`, `_plan_review_round`,
+`_current_review_stage`, `_role_round`, `_review_round`, `_is_hex`) and otherwise a
+`protocol_*` wrapper of `parity_wrappers.py`:
+
+- a raised `ProtocolError` (and the one `_invalid_request` returns) is answered as the JSON view
+  `{"ProtocolError": {"code", "message", "native", "str"}}`, so the code and `native` are compared;
+- an exception argument is a JSON spec: `null`, `{"class", "message"}` (a Workflow class of the
+  table or a builtin, built without `__init__` so `str()` is the message),
+  `{"called_process": {"returncode", "cmd"}}`, `{"protocol_error": {...}}` or
+  `{"attach": <spec>, "attrs": {...}}` (attributes set on it; Rust uses `attach`). Of the 72
+  builtins of `BUILTIN_EXCEPTION_CLASSES`, 59 build alike on both sides. The other 13 cannot:
+  `str()` of a `KeyError` is the `repr` of its argument, the `str()` of `UnicodeDecodeError`,
+  `UnicodeEncodeError`, `UnicodeTranslateError`, `SyntaxError`, `IndentationError`, `TabError` and
+  `_IncompleteInputError` reads attributes `__new__` leaves unset, `BaseExceptionGroup` needs two
+  arguments, and `SubprocessError`, `CalledProcessError`, `TimeoutExpired` and `JSONDecodeError`
+  are not in the modules the Python wrapper searches. Both wrappers refuse these 13 alike, an
+  exception frame `LookupError: exception class <name> is outside the exception-spec domain of the
+  parity wrappers` (a `CalledProcessError` is built with `called_process`), and an unknown class is
+  `LookupError: unknown exception class <name>` on both;
+- `head_commit` and `basis` take `Path(repo_root)` (the shim applies `str(PurePosixPath(...))`);
+- `_utc_now` runs with the module's `datetime` replaced by one whose `now()` answers the case's
+  epoch second; Rust uses `FixedClock`.
+
+Cases `protocol-p2-<function>-*`, function cases with `py_call`; the `head_commit` and `basis`
+cases that need a repository use the harness `repo` fixture (deterministic SHAs), the others run
+in the run's empty working directory (git finds no repository: `GIT_CEILING_DIRECTORIES`).
+
+### Divergences
+
+- `DIV-FLOAT` (two cases): `_evidence_input` on `1.5` (Python: `... not float`) and on
+  `{"summary": 1.5}` (Python returns the object); the Rust reader refuses the float, which this
+  function maps to `invalid_request` with the reader's text.
+- `DIV-FLOAT`, two more cases: a top-level `NaN` (like `Infinity`, `-Infinity` and `1E400`:
+  Python's `not float`) and `{"a": 1.5, "a": 1}` (the duplicate key wins, Python returns
+  `{"a": 1}`; like `{"a": 1e999999999}`, which Python reads as `inf` and returns); Rust is the
+  reader's float refusal as `invalid_request` in every case.
+- `DIV-LONE-SURROGATE` (two cases): an object holding `"\ud800"`; Python returns it (the frame then
+  fails to encode it), the Rust reader refuses it the same way; and a top-level `"\ud800"`
+  (Python's `not str`; a top-level list holding one is Python's `not list`).
+- `DIV-NESTING` (five cases), three sites. `state_identity` (and `basis` through it): the hashed
+  document sits one level above the work item, so a work item nested 127 levels is hashed by
+  Python and refused by the canonical writer (`ValueError: the state nests deeper than 127
+  levels, refused`); 126 levels is hashed by both (a PASS case). `_evidence_input` past 1000
+  levels: Python returns the object (or refuses a top-level list as `not list`), the Rust
+  reader's `ReadNestingTooDeep` is `invalid_request` (an object and a top-level list). A result
+  nested 128 to 1000 levels (`_evidence_input`'s object, `work_item_of`'s item): both functions
+  return it and the shim's frame writer refuses it, the exception frame `JsonError: the state
+  nests deeper than 127 levels, refused` where Python's frame holds the value (one case each);
+  127 levels is framed by both (a PASS case). The shim's two `#json` frame writers
+  (`pure_state_ops::json_frame`, which every `protocol.*` op uses, and `fingerprint_ops`') used to
+  panic there (exit 101); they now answer the writer's refusal as that exception frame
+  (`fingerprint_ops::json_frame_or_refusal`, the same text the shim's other JSON paths write).
+
+The `_evidence_input` cases are inputs of `record-external-result` that the Controller writes;
+whether a float can reach `functional_evidence.summary` is Phase 0 question 8c. The state the
+other `DIV-NESTING` sites read is hand-edited (D-011).
+
+### Evidence of slice P2
+
+- **Cases.** 408 function cases (`protocol-p2-*`): `native-of` 31, `work-item-of` 44,
+  `plan-review-round` 48, `current-review-stage` 32, `role-round` 31, `basis` 31,
+  `state-identity` 29, `is-hex` 25, `evidence-input` 38, `code-for-workflow-exception` 17,
+  `is-workflow-exception` 16, `check-result-kind` 16, `head-commit` 12, `invalid-request` 11,
+  `protocol-error` 10, `utc-now` 9, `review-round` 8; 405 PASS and 3 DIVERGED. The full pre-trim
+  set was 466 (commits "record the full pre-trim parity case set of slice P2" and "add three
+  cases to the full slice P2 set"). The trim keeps every boundary-value case (null, bool, 0,
+  negative and big ints, empty, multibyte, control-character and space-padded strings, empty
+  containers, a wrong-type argument), every divergence case, at most three ordinary cases per
+  (function, exact output), and every case an arc or a mutant needs. The review added 15 cases
+  (commit "pin the slice P2 review's cases"): 423 now, `native-of` 32, `work-item-of` 45,
+  `plan-review-round` 51, `current-review-stage` 32, `role-round` 31, `basis` 32,
+  `state-identity` 31, `is-hex` 25, `evidence-input` 45, the others unchanged; 412 PASS and 11
+  DIVERGED (`DIV-FLOAT` 4, `DIV-LONE-SURROGATE` 2, `DIV-NESTING` 5).
+- **Arcs.** A `sys.monitoring` tracer (branch directions, line hits, raise sites by exception
+  class and message template, and the result's `json.dumps`) over the 17 Python functions, each
+  case run in its own working directory with its `input/` tree and `repo` fixture: 263 arcs in the
+  full set, the same 263 in the kept set and in the current set.
+- **Mutants.** 66 Rust mutants (67 since the review) of `protocol_helpers.rs`, `protocol_ops.rs` and `wferr.rs`
+  (dropped and inverted conditions, `&&`/`||`, falsy handling, `True` vs `1`, `bool` revisions,
+  `>=` vs `>`, check and evaluation order, hashing skipped, error texts and codes, `repr` vs
+  JSON text, the path normalisation of `repo_root`), run with `parity.py check`. The full set
+  kills 58 and the kept set the same 58. The review showed two of the 8 survivors killable by
+  ordinary PASS cases: a lenient `state_revision` read in `basis` (a work item that is a list
+  nested 127 levels: `.get` refuses the list before `state_identity`'s writer would, and the
+  mutant reaches the writer) and a non-`str` slot id added to the history (`[]`, `{}`, `[1]`:
+  `None` on both sides, the mutant the set-element `TypeError`). The four cases that kill them
+  are in; the review's own variant of the first (`basis-revision-swallowed`, the `AttributeError`
+  swallowed) is mutant 67. The current set kills 61 of the 67. The 6 survivors are unobservable
+  in the domain: the order of `basis.checkpoints` (three mutants; every output, the shim frame
+  and the protocol envelope alike, is written with sorted keys); `head_commit` before
+  `state_identity` (only a work item `state_identity`'s writer refuses, `DIV-NESTING`, tells the
+  two apart, and there the error order is the port's own, with no Python run to hold it to: a
+  repository error of Python's comes after its hash succeeds); a carried error whose inner error
+  is a Workflow exception (`attach` never builds one; a unit test covers the branch); a prefix
+  match of the `WORKFLOW_EXCEPTION_CODES` names (no class of either table is a prefix of
+  another's name).
+- **Differential fuzz.** 20,000 random inputs per family (`exc`: the three classifiers over all
+  274 Workflow classes, 59 builtins (all 72 since the review, the 13 refused alike included:
+  rerun with seed 20261206, 0 mismatches over 20,000 inputs, 814 of them refusals),
+  `CalledProcessError`s, `ProtocolError`s and attached
+  attributes; `item`: `work_item_of`, `state_identity`; `basis`: with a repository, a directory
+  outside one, a missing path and a file as `repo_root`; `round`: the four review-round
+  functions; `request`: `_is_hex`, `_invalid_request`, `_check_result_kind`, `_evidence_input`
+  on mutated JSON texts, `_utc_now` over years 1000 to 9999), seed 20261206, Python in process
+  against the Rust shim: 0 mismatches, except 3 `_evidence_input` texts holding a lone-surrogate
+  escape (`DIV-LONE-SURROGATE`, now pinned); a second `request` run that skips the registered
+  divergences (seed 20261207) has 0.
+- **Outside the domain.** Floats and lone surrogates in an evidence input (pinned above); nesting
+  past 127 levels (`DIV-NESTING`, its three sites pinned above); `_utc_now` before the year 1000 (Python 3.14 pads `%Y` to four
+  digits, `clock::format_utc_stamp` does not; the real clock never gets there); a
+  `ProtocolError` built with a code or message that is not a `str` (the module only builds it
+  from literals).
+
+### Rerunning the evidence of slice P2
+
+The tools are in `rust/parity/tools/protocol_p2/` and read this checkout's installed `scripts/`.
+Run each under the D-013 memory cap (`systemd-run --user --scope -q -p MemoryMax=5G -p
+MemorySwapMax=1G --`, `CARGO_BUILD_JOBS=4`) with `TMPDIR` and every output outside the repository;
+nothing they write is committed.
+
+- `arcs.py rust/parity/cases OUT.json` traces the `protocol-p2-*` cases (each in its own
+  working directory under `TMPDIR`, with its `input/` tree and `repo` fixture) and prints the
+  number of distinct arcs (263). Run it on the pre-trim set too (check it out from the commit
+  "add three cases to the full slice P2 set" into a directory of its own) and compare.
+- `run_mutants.py rust/parity/cases WORKDIR OUT.json [mutant ...]` copies `rust/` to WORKDIR
+  (outside the checkout: the script refuses one inside it, with an explicit test that `python3
+  -O` does not skip), applies each mutant of `mutants.py` there in turn, rebuilds the shim and
+  runs `parity.py check` on a copy of the `protocol-p2-*` cases (a divergence case is held to
+  `expected-rust/`); a mutant with an empty list survives (61 of 67 killed). Run it on the
+  pre-trim set as well: no mutant may be killed only by a dropped case.
+- `fuzz.py FAMILY N SEED` (FAMILY `exc`, `item`, `basis`, `round`, `request`; N at most 20,000;
+  seed 20261206 above) needs the debug shim (`cargo build`, or `PARITY_RUST_TARGET`) and prints
+  the mismatch count and the outcome kinds; wrap it in `timeout`.
+
+### Open items for later slices
+
+- **P5b.** `gate_policy_history::into_workflow_error` (the Controller lane's module) maps
+  `Error::Carried(inner, _)` to the inner error alone, so the scratch, and every attribute
+  `attach` set on it, is dropped on that path. The binding cluster of P5b attaches `binding` and
+  `bundle_id` with `attach`; an error that crosses `into_workflow_error` after that loses them.
+  P5b must keep the scratch (or not cross that function) where a caller reads the attributes.

@@ -1,0 +1,38 @@
+{
+  "id": "protocol-p2-protocol-error-native-carried",
+  "kind": "function",
+  "description": "native-carried",
+  "function": {
+    "python": "parity_wrappers.protocol_protocol_error",
+    "rust_op": "protocol.ProtocolError",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "refused",
+    "x",
+    {
+      "attach": {
+        "called_process": {
+          "returncode": 1,
+          "cmd": [
+            "git",
+            "rev-parse",
+            "HEAD"
+          ]
+        }
+      },
+      "attrs": {
+        "binding": {
+          "status": "BOUND"
+        },
+        "bundle_id": null
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

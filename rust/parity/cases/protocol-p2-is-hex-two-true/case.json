@@ -1,0 +1,20 @@
+{
+  "id": "protocol-p2-is-hex-two-true",
+  "kind": "function",
+  "description": "two-true",
+  "function": {
+    "python": "workflow_protocol._is_hex",
+    "rust_op": "protocol._is_hex",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "ab",
+    true
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

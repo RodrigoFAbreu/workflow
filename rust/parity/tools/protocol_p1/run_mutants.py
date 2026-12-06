@@ -12,7 +12,8 @@ import mutants
 WT = pathlib.Path(__file__).resolve().parents[4]
 cases_dir = pathlib.Path(sys.argv[1]); work = pathlib.Path(sys.argv[2]).resolve(); out = sys.argv[3]
 only = set(sys.argv[4:])
-assert WT not in work.parents and work != WT, "WORKDIR must be outside the checkout"
+if WT in work.parents or work == WT:  # an explicit test: `python3 -O` would skip an assert
+    sys.exit("run_mutants.py: WORKDIR must be outside the checkout (the copy would copy itself)")
 WS = work / "mutws"
 TARGET = work / "mut-target"
 

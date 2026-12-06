@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p2-native-of-forge-root",
+  "kind": "function",
+  "description": "forge-root",
+  "function": {
+    "python": "parity_wrappers.protocol_native_of",
+    "rust_op": "protocol.native_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "class": "ForgeError",
+      "message": "forge"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

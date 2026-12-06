@@ -1,0 +1,21 @@
+{
+  "id": "protocol-p2-basis-state-list",
+  "kind": "function",
+  "description": "state-list",
+  "function": {
+    "python": "parity_wrappers.protocol_basis",
+    "rust_op": "protocol.basis",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    [],
+    "a"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

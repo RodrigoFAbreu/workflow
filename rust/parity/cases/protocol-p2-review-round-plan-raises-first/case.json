@@ -1,0 +1,34 @@
+{
+  "id": "protocol-p2-review-round-plan-raises-first",
+  "kind": "function",
+  "description": "plan-raises-first",
+  "function": {
+    "python": "workflow_protocol._review_round",
+    "rust_op": "protocol._review_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "consumed_plan_review_content_ids": [
+        [
+          1
+        ]
+      ],
+      "review_round_counts": {
+        "plan": {
+          "local": 1,
+          "external": 1
+        },
+        "implementation": null
+      }
+    },
+    "PLANNING",
+    "1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

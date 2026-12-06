@@ -48,6 +48,7 @@ pub mod ids;
 pub mod json;
 pub mod parity_ops;
 pub mod plan_guard;
+pub mod protocol_helpers;
 pub mod protocol_lookup;
 pub mod protocol_ops;
 pub mod pure_state;

@@ -1,0 +1,28 @@
+{
+  "id": "protocol-p2-state-identity-schema-neg-zero",
+  "kind": "function",
+  "description": "schema-neg-zero",
+  "function": {
+    "python": "workflow_protocol.state_identity",
+    "rust_op": "protocol.state_identity",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi-1",
+    {
+      "schema_version": 0,
+      "work_items": {
+        "wi-1": {
+          "n": 0,
+          "m": -1
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

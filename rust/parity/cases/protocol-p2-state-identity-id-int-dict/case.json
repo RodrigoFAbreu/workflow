@@ -1,0 +1,24 @@
+{
+  "id": "protocol-p2-state-identity-id-int-dict",
+  "kind": "function",
+  "description": "id-int-dict",
+  "function": {
+    "python": "workflow_protocol.state_identity",
+    "rust_op": "protocol.state_identity",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    1,
+    {
+      "work_items": {
+        "1": {}
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
