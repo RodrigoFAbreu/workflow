@@ -67,15 +67,23 @@ class AffectedCratesTest(unittest.TestCase):
         # PR #315 changed only payload/scripts/workflow_gate_policy.py: workflow-core's
         # gate_policy_tables test, which regenerates from it, must run (and with it every
         # crate that depends on workflow-core, and the parity corpus).
+        # workflow-core and every crate that depends on it, directly or not; a crate that
+        # does not depend on workflow-core (workflow-pyast, until it is wired in) is untouched.
+        readers = {"workflow-core"}
+        while True:
+            more = {name for name, deps in DEPS.items() if deps & readers} - readers
+            if not more:
+                break
+            readers |= more
+        expected = {"crates": sorted(readers), "all": False}
         for path in ("payload/scripts/workflow_gate_policy.py",
                      "payload/scripts/sub/x.py",
                      "scripts/workflow_forge.py", "scripts/prepare-ai-review.sh"):
             with self.subTest(path=path):
                 result = self.run_for(path)
                 self.assertIn("workflow-core", result["crates"])
-                self.assertEqual(result, {"crates": ALL, "all": False})
-        self.assertEqual(self.run_for("payload/x", "scripts/x.py", "docs/a.md"),
-                         {"crates": ALL, "all": False})
+                self.assertEqual(result, expected)
+        self.assertEqual(self.run_for("payload/x", "scripts/x.py", "docs/a.md"), expected)
 
     def test_every_crate_that_reads_outside_rust_is_mapped(self):
         """A crate whose sources reach out of `rust/` (`../../..` from the crate directory) is
