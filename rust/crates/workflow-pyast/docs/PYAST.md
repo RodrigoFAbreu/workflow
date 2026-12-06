@@ -232,6 +232,39 @@ hit in breadth-first order, syntax errors, warnings, NUL, a BOM, the digit
 limit, the `MAXSTACK` `MemoryError` frame, `ValueError`, `UnicodeDecodeError`,
 a real Workflow file, and seeded mutants).
 
+**Case budget.** The full set, `--mutants 40` (105 cases), is committed whole
+first (05cce86eb, after 3610cc927 in the first output format); the kept set
+trims the seeded mutants to two per base source: 77 cases, 12 of them mutants.
+Both sets pass `both` and `check`. Over both sets, a line tracer over the
+wrappers (`_pyast_tree`, `_pyast_closure_payload`, `pyast_parse`,
+`_pyast_detail`, `pyast_walk`) and `Lib/ast.py` reaches the same 73 lines and
+113 line-to-line arcs (77 of them in the wrappers). 42 hand-written mutants of
+`src/pyast_ops.rs` and `Warning::format`: the shape of the exception frame,
+`ident` and `int`, each closure payload (the Import names, the ImportFrom
+module and level, the call's function kind and name), each detail of
+`pyast.walk`, the simple nodes, the `lineno` of a `SyntaxError` and of the other
+failures, the error's class and text, a failure answered as a frame, the
+warnings' filename, order, line, category and count, the warnings of a failed
+parse, `ok`, the payloads, the walk op's failure, the filename argument, and
+the format's newline and field order.
+
+- 38 are killed by the full set, and the kept set kills the same 38.
+- 2 (`Warning::format` without its newline, or with category and message
+  swapped) are killed only by `tests/warning_format.rs`: the ops do not print
+  warnings.
+- 2 are equivalent over the ops' whole input domain:
+  - every warning answered as `SyntaxWarning`: the port's three warning sites
+    (`lexer.rs`, `strings.rs`) emit only `SyntaxWarning`, and CPython's one
+    `DeprecationWarning` (`warn_invalid_escape_sequence` in
+    `Parser/string_parser.c`) needs `feature_version` below 12, which the ops
+    never pass (`Options::default()`, the closure's default);
+  - a `Constant` without a value answered as `null` instead of `"NoneType"`:
+    the only value-less `Constant` is the debug text of a `{expr=}` field
+    (`wrap_debug`) when the token after the `=` has no metadata, and the lexer
+    sets `in_debug` at that top-level `=`, so the `!`, `:` or `}` that ends the
+    expression is read with `ftstring_expr`, which answers `Some` whenever
+    `in_debug` is set.
+
 ## Unicode data
 
 `rust/codegen/gen_pyast_tables.py` generates everything in `src/generated/`
