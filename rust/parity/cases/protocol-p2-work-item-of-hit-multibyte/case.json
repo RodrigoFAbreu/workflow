@@ -1,0 +1,27 @@
+{
+  "id": "protocol-p2-work-item-of-hit-multibyte",
+  "kind": "function",
+  "description": "hit-multibyte",
+  "function": {
+    "python": "parity_wrappers.protocol_work_item_of",
+    "rust_op": "protocol.work_item_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "é２": {
+          "phase": "PLANNING",
+          "n": 1
+        }
+      }
+    },
+    "é２"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

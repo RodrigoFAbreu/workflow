@@ -1,0 +1,24 @@
+{
+  "id": "protocol-p2-plan-review-round-consumed-str",
+  "kind": "function",
+  "description": "consumed-str",
+  "function": {
+    "python": "workflow_protocol._plan_review_round",
+    "rust_op": "protocol._plan_review_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "plan_review_binding": {
+        "status": "BOUND",
+        "consumed": "a"
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

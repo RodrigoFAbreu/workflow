@@ -1,0 +1,32 @@
+{
+  "id": "protocol-p2-plan-review-round-revision-plus-one-boundary",
+  "kind": "function",
+  "description": "revision-plus-one-boundary",
+  "function": {
+    "python": "workflow_protocol._plan_review_round",
+    "rust_op": "protocol._plan_review_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "plan_review_binding": {
+        "status": "BOUND",
+        "consumed": {
+          "review_content_id": "c",
+          "plan_revision": 4
+        }
+      },
+      "consumed_plan_review_content_ids": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

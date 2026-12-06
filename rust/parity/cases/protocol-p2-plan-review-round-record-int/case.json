@@ -1,0 +1,21 @@
+{
+  "id": "protocol-p2-plan-review-round-record-int",
+  "kind": "function",
+  "description": "record-int",
+  "function": {
+    "python": "workflow_protocol._plan_review_round",
+    "rust_op": "protocol._plan_review_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "plan_review_binding": 1
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

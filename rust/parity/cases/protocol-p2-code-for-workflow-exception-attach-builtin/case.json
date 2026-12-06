@@ -1,0 +1,27 @@
+{
+  "id": "protocol-p2-code-for-workflow-exception-attach-builtin",
+  "kind": "function",
+  "description": "attach-builtin",
+  "function": {
+    "python": "parity_wrappers.protocol_code_for_workflow_exception",
+    "rust_op": "protocol.code_for_workflow_exception",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "attach": {
+        "class": "ValueError",
+        "message": "v"
+      },
+      "attrs": {
+        "bundle_id": "b"
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

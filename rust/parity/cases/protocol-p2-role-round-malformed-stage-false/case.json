@@ -1,0 +1,26 @@
+{
+  "id": "protocol-p2-role-round-malformed-stage-false",
+  "kind": "function",
+  "description": "malformed-stage-false",
+  "function": {
+    "python": "workflow_protocol._role_round",
+    "rust_op": "protocol._role_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "review_round_counts": {
+        "plan": false,
+        "implementation": null
+      }
+    },
+    "plan",
+    "local"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

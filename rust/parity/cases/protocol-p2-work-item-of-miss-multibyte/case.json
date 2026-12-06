@@ -1,0 +1,27 @@
+{
+  "id": "protocol-p2-work-item-of-miss-multibyte",
+  "kind": "function",
+  "description": "miss-multibyte",
+  "function": {
+    "python": "parity_wrappers.protocol_work_item_of",
+    "rust_op": "protocol.work_item_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "a": {
+          "phase": "PLANNING",
+          "n": 1
+        }
+      }
+    },
+    "é😀"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

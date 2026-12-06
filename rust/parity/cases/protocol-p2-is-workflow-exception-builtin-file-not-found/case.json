@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p2-is-workflow-exception-builtin-file-not-found",
+  "kind": "function",
+  "description": "builtin-file-not-found",
+  "function": {
+    "python": "parity_wrappers.protocol_is_workflow_exception",
+    "rust_op": "protocol.is_workflow_exception",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "class": "FileNotFoundError",
+      "message": "[Errno 2] No such file or directory: 'x'"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,23 @@
+{
+  "id": "protocol-p2-plan-review-round-kwargs",
+  "kind": "function",
+  "description": "kwargs",
+  "function": {
+    "python": "workflow_protocol._plan_review_round",
+    "rust_op": "protocol._plan_review_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "work_item": {
+      "plan_review_binding": {
+        "status": "PUBLISHED"
+      }
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

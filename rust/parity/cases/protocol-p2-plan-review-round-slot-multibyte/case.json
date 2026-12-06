@@ -1,0 +1,31 @@
+{
+  "id": "protocol-p2-plan-review-round-slot-multibyte",
+  "kind": "function",
+  "description": "slot-multibyte",
+  "function": {
+    "python": "workflow_protocol._plan_review_round",
+    "rust_op": "protocol._plan_review_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "plan_review_binding": {
+        "status": "BOUND",
+        "consumed": {
+          "review_content_id": "😀",
+          "plan_revision": 2
+        }
+      },
+      "consumed_plan_review_content_ids": [
+        "é",
+        "😀"
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

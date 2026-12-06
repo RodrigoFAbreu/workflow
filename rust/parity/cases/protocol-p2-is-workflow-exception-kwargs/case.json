@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p2-is-workflow-exception-kwargs",
+  "kind": "function",
+  "description": "kwargs",
+  "function": {
+    "python": "parity_wrappers.protocol_is_workflow_exception",
+    "rust_op": "protocol.is_workflow_exception",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "exc": {
+      "class": "CorruptJsonError",
+      "message": "WORKFLOW_STATE.json: bad"
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

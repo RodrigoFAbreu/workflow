@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p2-is-workflow-exception-state-lifecycle-subclass",
+  "kind": "function",
+  "description": "state-lifecycle-subclass",
+  "function": {
+    "python": "parity_wrappers.protocol_is_workflow_exception",
+    "rust_op": "protocol.is_workflow_exception",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "class": "UnknownPhaseError",
+      "message": "phase 'X' is unknown"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

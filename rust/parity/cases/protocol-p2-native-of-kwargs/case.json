@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p2-native-of-kwargs",
+  "kind": "function",
+  "description": "kwargs",
+  "function": {
+    "python": "parity_wrappers.protocol_native_of",
+    "rust_op": "protocol.native_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "exc": {
+      "class": "ValueError",
+      "message": "v"
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

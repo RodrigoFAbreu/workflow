@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p2-native-of-forge-unparseable",
+  "kind": "function",
+  "description": "forge-unparseable",
+  "function": {
+    "python": "parity_wrappers.protocol_native_of",
+    "rust_op": "protocol.native_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "class": "ForgeUnparseableError",
+      "message": "gh said 'x'"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

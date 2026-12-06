@@ -1,0 +1,25 @@
+{
+  "id": "protocol-p2-work-item-of-list-member-int",
+  "kind": "function",
+  "description": "list-member-int",
+  "function": {
+    "python": "parity_wrappers.protocol_work_item_of",
+    "rust_op": "protocol.work_item_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": [
+        0,
+        5
+      ]
+    },
+    0
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

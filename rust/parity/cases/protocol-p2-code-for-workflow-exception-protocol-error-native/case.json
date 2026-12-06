@@ -1,0 +1,28 @@
+{
+  "id": "protocol-p2-code-for-workflow-exception-protocol-error-native",
+  "kind": "function",
+  "description": "protocol-error-native",
+  "function": {
+    "python": "parity_wrappers.protocol_code_for_workflow_exception",
+    "rust_op": "protocol.code_for_workflow_exception",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "protocol_error": {
+        "code": "state_invalid",
+        "message": "bad",
+        "native": {
+          "class": "CorruptJsonError",
+          "message": "bad"
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

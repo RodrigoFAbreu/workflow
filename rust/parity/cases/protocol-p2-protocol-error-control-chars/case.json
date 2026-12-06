@@ -1,0 +1,20 @@
+{
+  "id": "protocol-p2-protocol-error-control-chars",
+  "kind": "function",
+  "description": "control-chars",
+  "function": {
+    "python": "parity_wrappers.protocol_protocol_error",
+    "rust_op": "protocol.ProtocolError",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "internal_error",
+    "a\nb\tc\u0000"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

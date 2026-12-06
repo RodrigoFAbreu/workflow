@@ -1,0 +1,20 @@
+{
+  "id": "protocol-p2-evidence-input-object-unicode-escape",
+  "kind": "function",
+  "description": "object-unicode-escape",
+  "function": {
+    "python": "parity_wrappers.protocol_evidence_input",
+    "rust_op": "protocol._evidence_input",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "functional_evidence",
+    "{\"t\": \"\\u00e9\\ud83d\\ude00\\n\"}"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
