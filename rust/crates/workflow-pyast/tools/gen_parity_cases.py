@@ -6,7 +6,7 @@ recorded with `python3 rust/parity/parity.py record rust/parity/cases/pyast-...`
 Usage: gen_parity_cases.py [--mutants N] [--seed S] [--real PATH ...]
 
 The committed set is `--mutants 12 --seed 0 --real scripts/workflow_forge.py`
-(76 cases): a first commit held 40 mutants (`--mutants 40`, 104 cases with
+(77 cases): a first commit held 40 mutants (`--mutants 40`, 105 cases with
 today's hand-written ones), then the set was trimmed to two mutants per base
 source (see PYAST.md, "Parity ops", for the coverage and mutant runs).
 
