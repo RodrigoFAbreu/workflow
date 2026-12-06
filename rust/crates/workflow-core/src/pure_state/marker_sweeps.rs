@@ -413,3 +413,91 @@ pub fn sweep_applying_review_feedback_version_claims(
     }
     Ok(findings)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    // Expected values below were produced by the installed `workflow_state.py` on CPython 3.14.
+
+    #[test]
+    fn line_numbers_clamp_like_a_slice() {
+        let text = json!("a\nb\nc");
+        assert_eq!(line_number_at(&text, &json!(3)).unwrap(), 2);
+        assert_eq!(line_number_at(&text, &json!(null)).unwrap(), 3);
+        assert_eq!(line_number_at(&text, &json!(-1)).unwrap(), 3);
+        assert_eq!(line_number_at(&text, &json!(-100)).unwrap(), 1);
+        assert_eq!(line_number_at(&text, &json!(true)).unwrap(), 1);
+        assert_eq!(
+            line_number_at(&text, &json!("x")).unwrap_err().message(),
+            "slice indices must be integers or None or have an __index__ method"
+        );
+        assert_eq!(
+            line_number_at(&json!(["a"]), &json!(1))
+                .unwrap_err()
+                .message(),
+            "list.count() takes exactly one argument (3 given)"
+        );
+    }
+
+    #[test]
+    fn a_governing_version_list_needs_a_plan_review_context() {
+        let found = find_governing_version_occurrences(
+            &json!("d.md"),
+            &json!("plan review \"1\", \"2.1\" only"),
+            &default_allowlist(),
+        )
+        .unwrap();
+        assert_eq!(found.len(), 1);
+        assert_eq!(found[0].form, "exhaustive_enumeration");
+        assert_eq!(found[0].line, 1);
+        let none = |t: &str| {
+            find_governing_version_occurrences(&json!("d.md"), &json!(t), &default_allowlist())
+                .unwrap()
+                .is_empty()
+        };
+        assert!(none("the list \"1\", \"2.1\" appears here"));
+        assert!(none("plan review is not \"1\", \"2.1\" scoped"));
+        assert!(none("plan review: \"1\" andy \"2.1\""));
+        let audit = find_governing_version_occurrences(
+            &json!("docs/WORKFLOW_V2_AUDIT.md"),
+            &json!(null),
+            &default_allowlist(),
+        );
+        assert!(audit.unwrap().is_empty());
+    }
+
+    #[test]
+    fn a_historical_unit_exempts_its_heading_and_own_text() {
+        let hist = "<!-- review-material-lifecycle: HISTORICAL -->";
+        let text = format!("## Old\n{hist}\n\nplan review \"1\", \"2.1\"\n### Child\n\nx\n");
+        assert_eq!(historical_spans(&text), vec![(0, 78)]);
+        let found =
+            find_governing_version_occurrences(&json!("d.md"), &json!(text), &default_allowlist());
+        assert!(found.unwrap().is_empty());
+    }
+
+    #[test]
+    fn version_claims_need_the_reference_and_no_qualifier() {
+        let claim = |t: &str| {
+            find_applying_review_feedback_version_claims(&json!("d.md"), &json!(t))
+                .unwrap()
+                .len()
+        };
+        assert_eq!(claim("`enter_applying_review_feedback` for it at all"), 1);
+        assert_eq!(claim("for it at all"), 0);
+        assert_eq!(
+            claim("enter_applying_review_feedback for it at all (terminal)"),
+            0
+        );
+        assert_eq!(
+            claim("makes **no** `enter_applying_review_feedback` call"),
+            1
+        );
+        assert_eq!(
+            strip_markdown_emphasis(&json!("*a*`b`_c_")).unwrap(),
+            "ab_c_"
+        );
+    }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-find-forbidden-narrative-revision-after-word-char",
+  "kind": "function",
+  "description": "revision-after-word-char",
+  "function": {
+    "python": "workflow_state.find_forbidden_narrative",
+    "rust_op": "pure_state.find_forbidden_narrative",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "revised xrevision 3 finding"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

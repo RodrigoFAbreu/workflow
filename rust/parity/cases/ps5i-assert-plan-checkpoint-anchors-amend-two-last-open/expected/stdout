@@ -1,2 +1,2 @@
 #exception
-PlanRevisionMismatchError: docs/plan.md title has no '(Revision N)' marker: '<!-- CP1 -->'
+AmendmentAnchorCoverageError: wi plan revision 3 (amendment open): CP2 has no well-formed anchor pair in the plan document being approved -- every registry checkpoint id must have at least one -- give every registry checkpoint an id of the shape `CP<digits>[A-Z]?` and a well-formed `<!-- CPn -->` ... `<!-- /CPn -->` pair around its section of the plan document, then run the command again

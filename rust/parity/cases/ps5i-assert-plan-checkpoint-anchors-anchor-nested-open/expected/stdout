@@ -1,2 +1,2 @@
 #exception
-PlanRevisionMismatchError: docs/plan.md title has no '(Revision N)' marker: '<!-- CP1 -->'
+AmendmentAnchorMalformedError: wi plan revision 3: CP1: nested <!-- CP1 --> tag (an earlier span for this id is still open) -- give every registry checkpoint an id of the shape `CP<digits>[A-Z]?` and a well-formed `<!-- CPn -->` ... `<!-- /CPn -->` pair around its section of the plan document, then run the command again

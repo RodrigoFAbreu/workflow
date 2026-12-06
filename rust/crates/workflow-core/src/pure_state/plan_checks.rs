@@ -522,3 +522,85 @@ pub fn plan_size_advisory(registry: &Value) -> Result<Option<String>, WorkflowEr
          slowly -- consider splitting it into several milestones, each a release"
     )))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    // Expected values below were produced by the installed `workflow_state.py` on CPython 3.14.
+
+    #[test]
+    fn a_span_is_a_path_unless_the_notation_exempts_it() {
+        let path = |s: &str| files_paragraph_path(s);
+        assert_eq!(path("a.py#L3-L9").as_deref(), Some("a.py"));
+        assert_eq!(path("a.py:1:2").as_deref(), Some("a.py:1"));
+        assert_eq!(path("./././x").as_deref(), Some("x"));
+        assert_eq!(path("a.py:12-30").as_deref(), Some("a.py"));
+        for exempt in [
+            "..",
+            "https://x",
+            "1.2.3",
+            "*.py",
+            "a b",
+            "/etc",
+            "~/x",
+            "",
+            "./",
+        ] {
+            assert_eq!(path(exempt), None, "{exempt:?}");
+        }
+        assert_eq!(path(".").as_deref(), Some("."));
+    }
+
+    #[test]
+    fn named_paths_follow_the_files_paragraph() {
+        let plan =
+            "<!-- CP1 -->\n**Files:** `a.py:12`, `./b.py`, `https://x`, `1.2.3`\n<!-- /CP1 -->";
+        assert_eq!(
+            plan_named_paths(plan).unwrap(),
+            vec![("CP1".to_owned(), vec!["a.py".to_owned(), "b.py".to_owned()])]
+        );
+        assert_eq!(
+            plan_files_advisory(
+                "<!-- CP1 -->x<!-- /CP1 -->",
+                &json!({"checkpoints": [{"id": "CP1"}, {"id": "CP2"}]})
+            )
+            .unwrap()
+            .as_deref(),
+            Some(
+                "warning: CP1 names no files, so its paths are not checked\n\
+                 warning: CP2 names no files, so its paths are not checked"
+            )
+        );
+    }
+
+    #[test]
+    fn the_size_advisory_warns_above_six() {
+        assert_eq!(
+            plan_size_advisory(&json!({"checkpoints": [1, 2, 3, 4, 5, 6]})).unwrap(),
+            None
+        );
+        assert!(
+            plan_size_advisory(&json!({"checkpoints": [1, 2, 3, 4, 5, 6, 7]}))
+                .unwrap()
+                .unwrap()
+                .starts_with("warning: this plan has 7 checkpoints, above the soft limit of 6;")
+        );
+        assert_eq!(
+            plan_size_advisory(&json!({"checkpoints": 5}))
+                .unwrap_err()
+                .message(),
+            "object of type 'int' has no len()"
+        );
+    }
+
+    #[test]
+    fn the_suffix_is_pathlibs() {
+        assert_eq!(py_suffix("a.md"), ".md");
+        assert_eq!(py_suffix(".md"), "");
+        assert_eq!(py_suffix("a."), "");
+        assert_eq!(py_suffix("a.b.md"), ".md");
+        assert_eq!(py_suffix("noext"), "");
+    }
+}

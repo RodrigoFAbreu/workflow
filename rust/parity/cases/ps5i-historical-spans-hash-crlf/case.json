@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-historical-spans-hash-crlf",
+  "kind": "function",
+  "description": "hash-crlf",
+  "function": {
+    "python": "workflow_state._historical_spans",
+    "rust_op": "pure_state._historical_spans",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "#\r\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

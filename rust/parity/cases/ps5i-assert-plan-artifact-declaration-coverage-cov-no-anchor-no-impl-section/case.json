@@ -1,0 +1,44 @@
+{
+  "id": "ps5i-assert-plan-artifact-declaration-coverage-cov-no-anchor-no-impl-section",
+  "kind": "function",
+  "description": "cov-no-anchor-no-impl-section",
+  "function": {
+    "python": "parity_wrappers.ps7_assert_plan_artifact_declaration_coverage",
+    "rust_op": "pure_state.assert_plan_artifact_declaration_coverage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n"
+        },
+        "message": "c0\n",
+        "tag": "v0"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "docs/plan.md": "# Plan (Revision 3)\n\ntext\n",
+          "docs/registry.json": "{\n  \"work_item_id\": \"wi\",\n  \"plan_revision\": 3,\n  \"checkpoints\": [\n    {\n      \"id\": \"CP1\"\n    }\n  ]\n}\n",
+          "docs/mapping.json": "{\"work_item_id\": \"wi\"}\n",
+          "docs/ai-workflow/registry/wi-artifacts.json": "{\"work_item_id\": \"wi\", \"schema_version\": 2, \"plan_stage\": {\"protected_paths\": [\"docs/plan.md\", \"docs/registry.json\", \"docs/mapping.json\"], \"excluded_paths\": {}, \"excluded_prefixes\": {}}}",
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"active_work_item_id\": \"wi\",\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_id\": \"wi\",\n      \"work_item_type\": \"process\",\n      \"plan_path\": \"docs/plan.md\",\n      \"registry_path\": \"docs/registry.json\",\n      \"mapping_path\": \"docs/mapping.json\",\n      \"base_commit\": \"v0\",\n      \"governing_workflow_version\": \"2.2\",\n      \"phase\": \"PLANNING\"\n    }\n  }\n}\n"
+        },
+        "message": "c1\n"
+      }
+    ],
+    "checkout": "main"
+  }
+}

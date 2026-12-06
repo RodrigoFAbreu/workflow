@@ -111,6 +111,7 @@ D = {
     "levels-skip": "# A\n### C\n## B\n#### D\n##### E\n###### F\n", "deep-nesting": "# 1\n## 2\n### 3\n#### 4\n##### 5\n###### 6\n# 7\n",
     "h7": "####### seven\n", "h6": "###### six\n", "h7-then-h1": "####### no\n# yes\n", "hash-only": "#\n", "hash-space": "# \n",
     "hash-space-no-nl": "# ", "hash-tab": "#\tTabbed\n", "hash-nbsp": "#\u00a0Nbsp\n", "no-space": "#NoSpace\n",
+    "hash-crlf": "#\r\n", "hash-cr": "#\r", "hash-lf-lf": "#\n\n", "hash-crlf-title": "#\r\n# T\r\n", "hash-then-cr-heading": "# A\r# B\r\n",
     "hash-vt": "#\x0bVT\n", "hash-ff": "#\x0cFF title\n", "hash-1f": "#\x1fUS title\n", "hash-ideographic": "#\u3000Wide\n",
     "hash-zero-width": "#\u200bZW\n", "hash-ls": "#\u2028LS title\n", "hash-then-ls-heading": "# A\u2028# B\n",
     "heading-trailing-space": "#  Spaced heading  \n", "heading-trailing-nbsp": "# Heading\u00a0\u00a0\n", "heading-inner-hashes": "# a # b ##\n",
@@ -151,7 +152,7 @@ FIRST = {
     "ws-line-then-text": "   \nline two\n", "cr": "\rtext\r", "crlf": "\r\n\r\nx\r\n", "vt": "\x0b\x0bx\x0b", "ff": "\x0c\x0cx",
     "fs-gs-rs": "\x1c\x1d\x1e x \x1e", "nel": "\x85\x85x", "ls-ps": "\u2028\u2029x\u2028", "1f-is-space": "\x1fx\n", "tab-indent": "\tx\ny",
     "marker-first": CUR + "\nrest", "unicode": "\n É２ \n", "zwsp-line": "\u200b\nx", "ideographic-space-line": "\u3000\nx", "no-trailing-nl": "x",
-    "keeps-indent": "   x   \ny", "text-only-nel": "a\x85b", "long": "\n" * 50 + "x",
+    "keeps-indent": "   x   \ny", "us-only-line": "\x1f\x1f\nx", "us-then-text": "\x1f\n\x1f\n  x\n", "rust-trim-differs": "\x1f \n\t\x1f\nq", "text-only-nel": "a\x85b", "long": "\n" * 50 + "x",
 }
 for label, text in FIRST.items():
     add("_first_nonblank_line", label, [text])
@@ -227,6 +228,28 @@ for label, text in {
     "prose-no-hit": "Revision history: revision 3 lists finding F-1 and nothing was changed.",
 }.items():
     NARR[label] = text
+
+# exact gap lengths: `[^.\n]{0,120}` between the verb and `revision`, `[^.\n]{0,160}` between the number and `finding`
+for g in (1, 2, 3, 100, 118, 119, 120, 121, 122):
+    NARR[f"gap1-{g}"] = "revised" + " " + "a" * (g - 2) + " " + "revision 3 finding" if g >= 2 else "revised revision 3 finding"
+for g in (1, 2, 3, 100, 158, 159, 160, 161, 162):
+    NARR[f"gap2-{g}"] = "revised revision 3" + (" " + "b" * (g - 2) + " " if g >= 2 else " ") + "finding"
+NARR["greedy-order-revision"] = "revised revision 1 finding " + "x " * 40 + "revision 2 " + "y " * 55 + "finding"
+NARR["greedy-order-finding"] = "revised revision 1 finding and finding and finding"
+NARR["revision-after-word-char"] = "revised xrevision 3 finding"
+NARR["revision-after-underscore"] = "revised _revision 3 finding"
+NARR["revision-after-digit"] = "revised 2revision 3 finding"
+NARR["revision-after-unicode-letter"] = "revised \u00e9revision 3 finding"
+NARR["revision-after-dot-gap"] = "revised .revision 3 finding"
+NARR["finding-after-word-char"] = "revised revision 3 xfinding"
+NARR["finding-after-underscore"] = "revised revision 3 _finding"
+NARR["finding-after-hyphen"] = "revised revision 3 -finding"
+NARR["gap1-newline-at-edge"] = "revised\n" + "a" * 5 + " revision 3 finding"
+NARR["gap1-dot-at-edge"] = "revised." + "a" * 5 + " revision 3 finding"
+NARR["gap2-newline-at-edge"] = "revised revision 3\n finding"
+NARR["gap2-dot-at-edge"] = "revised revision 3. finding"
+NARR["gap2-astral-160"] = "revised revision 3 " + "\U0001F600" * 158 + " finding"
+NARR["gap2-astral-161"] = "revised revision 3 " + "\U0001F600" * 159 + " finding"
 for label, text in NARR.items():
     add("find_forbidden_narrative", label, [text])
 for label, v in WRONG:
@@ -358,6 +381,10 @@ for nlabel, pre in NEG.items():
 for k in (36, 37, 38, 39, 40, 41, 42):
     GOV[f"neg-edge-{k}"] = "x" * 20 + "plan review " + "not" + "z" * (k - 3) + '"1", "2.1"'
     GOV[f"neg-edge-word-{k}"] = "plan review " + "y" * 5 + " " * (k - 4) + "not " + '"1", "2.1"'
+for k in (37, 38):
+    GOV[f"neg-slice-{k}"] = "plan review." + "not" + " " * k + '"1", "2.1"'
+GOV["neg-independentence"] = f'The {PR}: independentence from "1", "2.1" here.'
+GOV["neg-independent-ly"] = f'The {PR}: independently from "1", "2.1" here.'
 # the plan-review context at exact distances (window = start - 200 .. end + 200)
 for k in (190, 195, 198, 199, 200, 201, 202, 205):
     GOV[f"ctx-before-{k}"] = "plan review" + "." * (k - 11) + '"1", "2.1"'
@@ -482,7 +509,7 @@ SPAN = {
     "url": "https://example.com/x", "url-scheme-plus": "git+ssh://host/x", "url-digit-start": "1http://x", "url-no-slashes": "mailto:a@b", "url-one-slash": "http:/x", "url-ftp-upper": "FTP://x",
     "url-dash": "a-b.c+d://x", "url-underscore": "a_b://x", "url-space-first": " https://x", "url-in-name": "dir/http://x", "url-empty-scheme-rest": "x://",
     "version": "1.2.3", "version-short": "1.0", "version-big": "10.20.30.40", "version-dots": "...", "version-digit": "7", "version-trailing-dot": "1.", "version-leading-dot": ".5", "version-v": "v1.2",
-    "version-unicode-digit": "\u0661.\u0662", "version-fullwidth": "\uff11.\uff12", "version-with-letter": "1.2a", "version-dotdot": "1..2", "version-neg": "-1.2",
+    "version-unicode-digit": "\u0661.\u0662", "version-mixed-digit": "1.\u0662", "version-mixed-digit2": "\u06611.2", "version-fullwidth": "\uff11.\uff12", "version-with-letter": "1.2a", "version-dotdot": "1..2", "version-neg": "-1.2",
     "ann-line": "a.py:12", "ann-range": "a.py:12-30", "ann-gh": "a.py#L12", "ann-gh-range": "a.py#L12-L30", "ann-gh-range-bare": "a.py#L12-30", "ann-two": "a.py:1:2", "ann-two-range": "a.py:1-2:3-4",
     "ann-mixed": "a.py:12#L3", "ann-mixed2": "a.py#L3:12", "ann-colon-only": "a.py:", "ann-colon-letters": "a.py:ab", "ann-dash-only": "a.py:12-", "ann-range-letters": "a.py:12-x",
     "ann-gh-no-digit": "a.py#L", "ann-gh-lower": "a.py#l12", "ann-gh-range-L-nodigit": "a.py#L1-L", "ann-gh-range-LL": "a.py#L1-LL2", "ann-hash-only": "a.py#12", "ann-unicode-digits": "a.py:\u0661\u0662",
@@ -490,7 +517,7 @@ SPAN = {
     "ann-leading-space": " a.py:12", "ann-space-before": "a.py :12", "ann-triple": "a.py:1-2-3", "ann-huge": "a.py:" + "9" * 50, "ann-gh-L-range-L": "a.py#L1-L2", "ann-zero": "a.py:0", "ann-colon-colon": "a.py::12",
     "ann-name-digit": "f2.py:2", "ann-then-dot": "a.py:12.", "ann-semicolon": "a.py;12", "ann-windows": "C:\\x\\y", "ann-windows-colon": "C:/x/y", "ann-windows-digit": "1:2",
     "empty": "", "space": " ", "spaces-both": "  a.py  ", "inner-space": "a b.py", "tab": "a\tb", "nbsp": "a\u00a0b", "nbsp-edge": "\u00a0a.py\u00a0", "ideographic": "a\u3000b", "nl": "a\nb", "cr": "a\rb", "ls": "a\u2028b",
-    "us": "a\x1fb", "fs": "a\x1cb", "zwsp": "a\u200bb", "zwnj": "a\u200cb",
+    "us": "a\x1fb", "us-edge": "\x1fa.py\x1f", "us-edge-left": "\x1fa.py", "nel-edge": "\x85a.py\x85", "nbsp-edge2": "\u00a0\u2003a.py", "ann-after-strip": " a.py:12 ", "fs": "a\x1cb", "zwsp": "a\u200bb", "zwnj": "a\u200cb",
     "glob-star": "src/*.py", "glob-q": "a?.py", "bracket": "a[1].py", "bracket-close": "a].py", "brace": "a{b,c}.py", "brace-close": "a}.py", "lt": "<name>", "gt": "a>b", "paren": "f(x)", "paren-close": "f)", "ellipsis": "a\u2026b",
     "ellipsis-only": "\u2026", "dots-three": "...", "dots-three-path": ".../x", "ellipsis-ascii-path": "a/.../b", "star-md": "**bold**", "bang": "a!b.py", "hash-mid": "a#b.py", "pct": "a%20b", "at": "a@b",
     "dollar": "$HOME/x", "caret": "a^b", "plus": "a+b.py", "eq": "a=b", "comma": "a,b", "semi": "a;b", "colon-mid": "a:b.py", "pipe": "a|b", "amp": "a&b", "quote": "a'b", "dquote": 'a"b', "backslash": "a\\b", "tilde-mid": "a~b",
@@ -564,6 +591,7 @@ for rlabel, reg in REGS.items():
         if plabel != "anchored" and rlabel not in ("two-mixed", "one-ok", "empty-list", "one-missing"):
             continue
         add("plan_files_advisory", f"{plabel}-{rlabel}", [plan, reg])
+add("plan_files_advisory", "anchor-without-files", [PLANS["cp-without-files"], {"checkpoints": [{"id": "CP1"}, {"id": "CP2"}]}])
 for label, v in [("none", None), ("int", 5), ("list", [1]), ("str", "x"), ("true", True), ("empty-list", [])]:
     add("plan_files_advisory", "wrong-registry-" + label, [PLANS["two-cps"], v])
     add("plan_size_advisory", "wrong-registry-" + label, [v])
@@ -667,9 +695,12 @@ for label, text in {"empty-obj": "{}\n", "list": "[]\n", "null": "null\n", "int"
                     "work-items-str": '{"work_items": "x"}\n', "work-items-int": '{"work_items": 5}\n', "work-items-empty-str": '{"work_items": ""}\n', "bad-json": "{not json\n",
                     "list-nonempty": "[1]\n", "str": '"x"\n', "true": "true\n", "zero": "0\n", "empty-file": ""}.items():
     all3("statefile-" + label, repo(state_text=text))
+for label in ("two-stage-bound", "two-stage-published"):
+    pass
 # `state` argument (only the gate reads it)
 STATE_ARGS = {
-    "two-stage-bound": {"work_items": {"wi": item(phase="AWAITING_LOCAL_PLAN_REVIEW", plan_review_binding={"status": "BOUND", "review_content_id": "a" * 64, "bundle_id": "b", "plan_revision": 1})}},
+    "two-stage-bound": {"work_items": {"wi": item(phase="AWAITING_LOCAL_PLAN_REVIEW", plan_review_binding={"status": "BOUND", "at": "t", "consumed": None, "published": None, "bound": {"review_content_id": "a" * 64, "bundle_id": "b" * 64, "plan_revision": 1}})}},
+    "two-stage-published": {"work_items": {"wi": item(phase="AWAITING_PLAN_APPROVAL", plan_review_binding={"status": "PUBLISHED", "at": "t", "consumed": None, "published": {"review_content_id": "a" * 64, "plan_revision": 1}, "bound": None})}},
     "one-item": {"work_items": {"wi": item(governing_workflow_version="1")}}, "empty": {}, "work-items-empty": {"work_items": {}}, "list": [], "none-items": {"work_items": None},
     "unknown": {"work_items": {"x": {}}}, "item-null": {"work_items": {"wi": None}}, "gv-list": {"work_items": {"wi": {"governing_workflow_version": []}}},
     "phase-list": {"work_items": {"wi": {"governing_workflow_version": "2.2", "phase": []}}}, "phase-dict": {"work_items": {"wi": {"governing_workflow_version": "2.2", "phase": {}}}},
@@ -678,6 +709,9 @@ STATE_ARGS = {
 for label, st in STATE_ARGS.items():
     for allow in (False, True):
         all3(f"statearg-{label}-{'allow' if allow else 'plain'}", repo(), {"state": st, "allow_bound_regeneration": allow})
+for label in ("two-stage-bound", "two-stage-published"):
+    all3(f"statearg-{label}-default-flag", repo(), {"state": STATE_ARGS[label]})
+    add("_plan_early_check_work_item", f"{label}-default-flag", [".", "wi"], {"state": STATE_ARGS[label]}, repo=repo())
 for fn in ("_plan_early_check_work_item",):
     for label, st in STATE_ARGS.items():
         for allow in (False, True):
@@ -691,11 +725,16 @@ for fn in ("_plan_early_check_work_item",):
     add(fn, "loaded-float", [".", "wi"], repo=repo(state_text='{"work_items": {"wi": {"governing_workflow_version": "2.2", "x": 1.5}}}\n'))
 # bound regeneration
 READY = ("AWAITING_LOCAL_PLAN_REVIEW", "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "AWAITING_PLAN_APPROVAL")
+H64 = "a" * 64
+B64 = "b" * 64
 BINDINGS = {
-    "bound": {"status": "BOUND", "review_content_id": "a" * 64, "bundle_id": "bundle-1", "plan_revision": 1},
-    "published": {"status": "PUBLISHED", "bundle_id": "bundle-1", "plan_revision": 1},
-    "bound-extra-key": {"status": "BOUND", "review_content_id": "a" * 64, "bundle_id": "b", "plan_revision": 1, "x": 1},
-    "bad-status": {"status": "NOPE"}, "no-status": {}, "null": None, "list": [], "str": "BOUND", "int": 5, "bound-missing-keys": {"status": "BOUND"},
+    "bound": {"status": "BOUND", "at": "t", "consumed": None, "published": None, "bound": {"review_content_id": H64, "bundle_id": B64, "plan_revision": 1}},
+    "published": {"status": "PUBLISHED", "at": "t", "consumed": None, "published": {"review_content_id": H64, "plan_revision": 1}, "bound": None},
+    "consumed": {"status": "CONSUMED", "at": "t", "consumed": {"legacy": False, "review_content_id": H64, "plan_revision": 1}, "published": None, "bound": None},
+    "bound-no-fact": {"status": "BOUND", "at": "t", "consumed": None, "published": None, "bound": None},
+    "bound-bad-fact": {"status": "BOUND", "at": "t", "consumed": None, "published": None, "bound": {"review_content_id": "x", "bundle_id": B64, "plan_revision": 1}},
+    "short-shape": {"status": "BOUND", "review_content_id": H64, "bundle_id": "b", "plan_revision": 1},
+    "bad-status": {"status": "NOPE"}, "no-status": {}, "null": None, "list": [], "str": "BOUND", "int": 5,
 }
 for phase in (*READY, "PLANNING", "IMPLEMENTING", None, [], {}):
     for blabel, binding in BINDINGS.items():
@@ -709,6 +748,7 @@ for phase in (*READY, "PLANNING", "IMPLEMENTING", None, [], {}):
 all3("bind-no-field-allow", repo(item_over={"phase": "AWAITING_PLAN_APPROVAL"}), {"allow_bound_regeneration": True})
 
 # anchors
+PIN = lambda plan, reg, base="pin": {f"{base}/docs/plan.md": plan, f"{base}/docs/registry.json": reg if isinstance(reg, str) else json.dumps(reg)}
 CP_REG = lambda *ids, **kw: {"work_item_id": "wi", "plan_revision": 3, "checkpoints": [{"id": i} for i in ids], **kw}
 ANCH = {
     "missing-cp2": (anchored(1, "x"), CP_REG("CP1", "CP2")), "extra-anchor-ok": (anchored(1, "x") + anchored(2, "y") + anchored(3, "z"), CP_REG("CP1", "CP2")),
@@ -730,18 +770,19 @@ ANCH = {
     "rev-quote": (anchored(1, "x"), {"work_item_id": "wi", "plan_revision": "it's", "checkpoints": [{"id": "CP2"}]}), "ok-many": (anchored(1, "a") + anchored(2, "b") + anchored(3, "c"), CP_REG("CP1", "CP2", "CP3")),
     "ok-order": (anchored(2, "a") + anchored(1, "b"), CP_REG("CP1", "CP2")), "duplicate-ids-registry": (anchored(1, "a"), CP_REG("CP1", "CP1")), "unicode-text": ("é\U0001F600\n" + anchored(1, "x"), CP_REG("CP1")),
 }
+TITLE = "# Plan (Revision 3)\n\n"
 for label, (plan, reg) in ANCH.items():
-    all3("anchor-" + label, repo(plan=plan, registry=reg))
+    all3("anchor-" + label, repo(plan=TITLE + plan, registry=reg))
+    all3("anchor-pin-" + label, repo(extra_files=PIN(plan, reg)), {"pin_dir": "pin"})
 for label, hist in {
     "open": [{"resolved_at_plan_revision": None}], "closed": [{"resolved_at_plan_revision": 2}], "open-missing-key": [{}], "closed-zero": [{"resolved_at_plan_revision": 0}], "two-last-open": [{"resolved_at_plan_revision": 1}, {"resolved_at_plan_revision": None}],
     "two-last-closed": [{"resolved_at_plan_revision": None}, {"resolved_at_plan_revision": 3}], "empty": [], "null": None, "str": "abc", "dict": {"a": 1}, "int": 5, "true": True, "empty-str": "", "empty-dict": {},
     "last-null": [None], "last-str": ["x"], "last-int": [5], "last-list": [[1]], "last-false": [{"resolved_at_plan_revision": False}], "dict-keyerror": {"x": 1},
 }.items():
-    all3("amend-" + label, repo(plan=anchored(1, "x"), registry=CP_REG("CP1", "CP2"), item_over={"amendment_history": hist}), fns=("assert_plan_checkpoint_anchors",))
+    all3("amend-" + label, repo(plan=TITLE + anchored(1, "x"), registry=CP_REG("CP1", "CP2"), item_over={"amendment_history": hist}), fns=("assert_plan_checkpoint_anchors",))
     all3("amend-ok-" + label, repo(item_over={"amendment_history": hist}), fns=("assert_plan_checkpoint_anchors",))
 
 # pin_dir
-PIN = lambda plan, reg, base="pin": {f"{base}/docs/plan.md": plan, f"{base}/docs/registry.json": reg if isinstance(reg, str) else json.dumps(reg)}
 for label, (plan, reg) in {
     "ok": (GOOD_PLAN, GOOD_REG), "missing-anchor": (anchored(1, "x"), GOOD_REG), "registry-list": (GOOD_PLAN, []), "registry-str": (GOOD_PLAN, '"x"'), "registry-null": (GOOD_PLAN, "null"),
     "registry-int": (GOOD_PLAN, "5"), "registry-bad-json": (GOOD_PLAN, "{not json"), "registry-empty": (GOOD_PLAN, ""), "registry-obj-no-rev": (GOOD_PLAN, {"checkpoints": [{"id": "CP9"}]}),
@@ -792,6 +833,9 @@ for label, pth in {
     plan = SW_PLAN_TXT(GVBAD)
     all3("sweep-" + label, repo(plan=plan, plan_path=pth, extra_files={}, artifacts=artifacts_doc(plan_protected=(pth, "docs/registry.json", "docs/mapping.json"))),
          fns=("assert_plan_governing_version_sweep",))
+for label, plan in {"clean": SW_PLAN_TXT("nothing\n"), "negated": SW_PLAN_TXT('plan review is not "1", "2.1" scoped\n'), "historical": SW_PLAN_TXT(f"## Old\n{HIST}\n\n{GVBAD}")}.items():
+    all3("sweep-docs-dir-" + label, repo(plan=plan, plan_path="docs/ai-workflow/PLAN.md", artifacts=artifacts_doc(plan_protected=("docs/ai-workflow/PLAN.md", "docs/registry.json", "docs/mapping.json"))), fns=("assert_plan_governing_version_sweep",))
+all3("sweep-docs-dir-two-findings", repo(plan=SW_CASES["two-findings"], plan_path="docs/ai-workflow/PLAN.md", artifacts=artifacts_doc(plan_protected=("docs/ai-workflow/PLAN.md", "docs/registry.json", "docs/mapping.json"))), fns=("assert_plan_governing_version_sweep",))
 all3("sweep-registry-bad-after-finding", repo(plan=SW_PLAN_TXT(GVBAD), extra_files=PIN(SW_PLAN_TXT(GVBAD), "{bad")), {"pin_dir": "pin"}, fns=("assert_plan_governing_version_sweep",))
 all3("sweep-pin-plan-path-md", repo(plan_path="docs/ai-workflow/PLAN.md", plan=GOOD_PLAN, artifacts=artifacts_doc(plan_protected=("docs/ai-workflow/PLAN.md", "docs/registry.json", "docs/mapping.json")),
                                     extra_files={"pin/docs/ai-workflow/PLAN.md": SW_PLAN_TXT(GVBAD), "pin/docs/registry.json": json.dumps(GOOD_REG)}), {"pin_dir": "pin"}, fns=("assert_plan_governing_version_sweep",))
@@ -835,6 +879,9 @@ for label, art in {
         all3("cov-decl-" + label, repo(no_artifacts=True, **kw), fns=("assert_plan_artifact_declaration_coverage",))
     else:
         all3("cov-decl-" + label, repo(artifacts=art, **kw), fns=("assert_plan_artifact_declaration_coverage",))
+_NOIMPL = json.dumps({"work_item_id": "wi", "schema_version": 2, "plan_stage": {"protected_paths": ["docs/plan.md", "docs/registry.json", "docs/mapping.json"], "excluded_paths": {}, "excluded_prefixes": {}}})
+all3("cov-anchor-without-files-no-impl-section", repo(artifacts=_NOIMPL, plan=cov_plan("prose"), registry=CP_REG("CP1")), fns=("assert_plan_artifact_declaration_coverage",))
+all3("cov-no-anchor-no-impl-section", repo(artifacts=_NOIMPL, plan="# Plan (Revision 3)\n\ntext\n", registry=CP_REG("CP1")), fns=("assert_plan_artifact_declaration_coverage",))
 all3("cov-no-files-no-declaration-read", repo(no_artifacts=True, plan=cov_plan("prose"), registry=CP_REG("CP1")), fns=("assert_plan_artifact_declaration_coverage",))
 all3("cov-pin-plan", repo(extra_files={"pin/docs/plan.md": cov_plan("**Files:** `zz.py`"), "pin/docs/registry.json": json.dumps(CP_REG("CP1"))}), {"pin_dir": "pin"}, fns=("assert_plan_artifact_declaration_coverage",))
 all3("cov-pin-no-registry-needed", repo(extra_files={"pin/docs/plan.md": cov_plan("**Files:** `src/a.py`")}), {"pin_dir": "pin"}, fns=("assert_plan_artifact_declaration_coverage",))
@@ -849,10 +896,11 @@ def main():
     out = pathlib.Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("ps5i-*"):
-        shutil.rmtree(old)
+        if old.name not in CASES:
+            shutil.rmtree(old)
     for cid, case in CASES.items():
         d = out / cid
-        d.mkdir()
+        d.mkdir(exist_ok=True)
         (d / "case.json").write_text(json.dumps(case, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(len(CASES), "cases")
 

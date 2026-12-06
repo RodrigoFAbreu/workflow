@@ -420,3 +420,87 @@ pub fn mark_missing_units_current(
     }
     Ok(lines.concat())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    const CUR: &str = "<!-- review-material-lifecycle: CURRENT -->";
+    const HIST: &str = "<!-- review-material-lifecycle: HISTORICAL -->";
+
+    // Expected values below were produced by the installed `workflow_state.py` on CPython 3.14.
+
+    #[test]
+    fn render_and_parse_round_trip() {
+        assert_eq!(render_marker(&json!("CURRENT")).unwrap(), CUR);
+        let err = render_marker(&json!("WEIRD")).unwrap_err();
+        assert_eq!(
+            err.message(),
+            "render_marker: state must be one of ('CURRENT', 'HISTORICAL'), got 'WEIRD'"
+        );
+        assert_eq!(parse_marker(HIST), Some("HISTORICAL"));
+        assert_eq!(
+            parse_marker("<!--\t review-material-lifecycle:\u{a0}HISTORICAL\u{3000}-->"),
+            Some("HISTORICAL")
+        );
+        assert_eq!(parse_marker(&format!("{CUR}{HIST}")), None);
+        assert_eq!(
+            parse_marker("<!-- review-material-lifecycle: HISTORICALLY -->"),
+            None
+        );
+    }
+
+    #[test]
+    fn units_nest_by_heading_level() {
+        let text = format!("# T\n\n{CUR}\n\n## A\n\n{HIST}\n\nold\n\n### A1\n\nx\n");
+        let units = parse_markdown_units(&text);
+        assert_eq!(units.len(), 3);
+        assert_eq!(units[1].own_text, format!("\n{HIST}\n\nold\n\n"));
+        assert_eq!(units[1].start_line, 4);
+        assert_eq!(units[1].children.len(), 1);
+        assert_eq!(unit_state(&units[1]), ("HISTORICAL", true));
+        assert_eq!(unit_state(&units[2]), ("CURRENT", false));
+        let doc = document_level_unit(&text);
+        assert_eq!(doc.own_text, format!("\n{CUR}\n\n"));
+        assert_eq!(doc.children.len(), 1);
+        assert!(check_marker_presence_whole_document(&text));
+    }
+
+    #[test]
+    fn headings_follow_the_re_pattern() {
+        assert_eq!(heading_of("#\u{b}").map(|h| h.0), Some(1));
+        assert!(heading_of("#\n").is_none());
+        assert!(heading_of("####### seven").is_none());
+        assert_eq!(heading_of("###### six").map(|h| h.0), Some(6));
+        assert!(heading_of("#NoSpace").is_none());
+    }
+
+    #[test]
+    fn narrative_pattern_reads_unicode_case_folding() {
+        let text = "Revised at revision 3 for finding F. added   revision 12 FINDING";
+        assert_eq!(
+            find_forbidden_narrative(text),
+            vec![
+                "Revised at revision 3 for finding".to_owned(),
+                "added   revision 12 FINDING".to_owned()
+            ]
+        );
+        // KELVIN SIGN folds to `k`, the dotless i to `i`; a digit run needs a word boundary
+        assert!(find_forbidden_narrative("revised revision 5 f\u{131}nding").len() == 1);
+        assert!(find_forbidden_narrative("revised revision 5a finding").is_empty());
+    }
+
+    #[test]
+    fn the_marking_pass_inserts_after_the_heading() {
+        let names = json!(["### D-A", "### D-B"]);
+        let marked = mark_missing_units_current("### D-A\n\nx\n### D-B\ny", &names).unwrap();
+        assert_eq!(
+            marked,
+            format!("### D-A\n\n{CUR}\n\nx\n### D-B\n\n{CUR}\ny")
+        );
+        assert_eq!(mark_missing_units_current(&marked, &names).unwrap(), marked);
+        let err = find_named_top_level_units(&[], &json!([5])).unwrap_err();
+        assert_eq!(err.message(), "'int' object has no attribute 'lstrip'");
+    }
+}
