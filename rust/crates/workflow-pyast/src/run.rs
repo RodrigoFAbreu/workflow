@@ -1,4 +1,5 @@
-//! `ast.parse(source, filename)`: `compile()`'s checks before parsing,
+//! `ast.parse(source, filename)`: `compile()`'s checks before parsing and of
+//! the `__future__` imports after it,
 //! `_PyPegen_run_parser` (the first pass and, on failure, the second pass with
 //! the `invalid_*` rules) and `_Pypegen_set_syntax_error` with its tokenize-to-the-end check.
 
@@ -17,6 +18,8 @@ pub struct Parsed {
     pub root: NodeId,
     /// The warnings emitted, in order.
     pub warnings: Vec<Warning>,
+    /// The deepest rule-call depth the parse reached (`MAXSTACK` is the limit).
+    pub peak_rule_depth: i32,
 }
 
 /// A failed parse: the exception `ast.parse` raises, and the warnings emitted
@@ -100,6 +103,93 @@ fn set_syntax_error(p: &mut Parser, last_token: usize) {
     tokenize_full_source_to_check_for_errors(p);
 }
 
+/// The `__future__` features CPython 3.14 knows (Python/future.c).
+const FUTURE_FEATURES: [&str; 10] = [
+    "nested_scopes",
+    "generators",
+    "division",
+    "absolute_import",
+    "with_statement",
+    "print_function",
+    "unicode_literals",
+    "barry_as_FLUFL",
+    "generator_stop",
+    "annotations",
+];
+
+/// `future_parse` and `future_check_features` (Python/future.c), which
+/// `compile()` runs on the AST even for `ast.parse`: the leading
+/// `from __future__ import ...` statements (after an optional docstring) must
+/// name known features.
+fn check_future(ast: &Ast, root: NodeId, filename: &str) -> Option<PyErr> {
+    use crate::ast::{Const, Kind, F};
+    let Some(F::Seq(body)) = ast.field(root, "body") else {
+        return None;
+    };
+    let stmts: Vec<NodeId> = body
+        .iter()
+        .filter_map(|f| match f {
+            F::Node(id) => Some(*id),
+            _ => None,
+        })
+        .collect();
+    let mut i = 0;
+    if let Some(&first) = stmts.first() {
+        if ast.node(first).kind == Kind::Expr {
+            if let Some(F::Node(v)) = ast.field(first, "value") {
+                if ast.node(*v).kind == Kind::Constant
+                    && matches!(ast.field(*v, "value"), Some(F::Const(Const::Str(_))))
+                {
+                    i = 1;
+                }
+            }
+        }
+    }
+    for &s in &stmts[i..] {
+        let n = ast.node(s);
+        if n.kind != Kind::ImportFrom || !matches!(ast.field(s, "level"), Some(F::Int(0))) {
+            return None;
+        }
+        if !matches!(ast.field(s, "module"), Some(F::Ident(m)) if &**m == "__future__") {
+            return None;
+        }
+        let Some(F::Seq(names)) = ast.field(s, "names") else {
+            continue;
+        };
+        for alias in names {
+            let F::Node(a) = alias else { continue };
+            let Some(F::Ident(feature)) = ast.field(*a, "name") else {
+                continue;
+            };
+            if FUTURE_FEATURES.contains(&&**feature) {
+                continue;
+            }
+            let msg = if &**feature == "braces" {
+                "not a chance".to_owned()
+            } else {
+                // `%.100s`: at most 100 bytes, an incomplete last character dropped.
+                let b = &feature.as_bytes()[..feature.len().min(100)];
+                let name = std::str::from_utf8(b).unwrap_or_else(|e| {
+                    std::str::from_utf8(&b[..e.valid_up_to()]).unwrap_or_default()
+                });
+                format!("future feature {name} is not defined")
+            };
+            let l = ast.node(*a).loc;
+            return Some(PyErr::Syntax(SyntaxError {
+                class: SyntaxErrorClass::SyntaxError,
+                msg,
+                filename: Some(filename.to_owned()),
+                lineno: Some(i64::from(l.lineno)),
+                offset: Some(i64::from(l.col_offset) + 1),
+                text: None,
+                end_lineno: Some(i64::from(l.end_lineno)),
+                end_offset: Some(i64::from(l.end_col_offset) + 1),
+            }));
+        }
+    }
+    None
+}
+
 /// `reset_parser_state_for_error_pass`.
 fn reset_for_error_pass(p: &mut Parser) {
     p.last_stmt_location = Default::default();
@@ -163,11 +253,19 @@ pub fn parse_here(source: &str, filename: &str, opts: Options) -> Result<Parsed,
     let mut p = Parser::new(source, filename, opts);
     let root = run_parser(&mut p);
     let warnings = std::mem::take(&mut p.lx.warnings);
+    if let Some(root) = root {
+        if p.lx.err.is_none() {
+            if let Some(err) = check_future(&p.ast, root, filename) {
+                return Err(Box::new(Failure { err, warnings }));
+            }
+        }
+    }
     match (root, p.lx.err.take()) {
         (Some(root), None) => Ok(Parsed {
             ast: std::mem::take(&mut p.ast),
             root,
             warnings,
+            peak_rule_depth: p.peak_level,
         }),
         (_, Some(err)) => Err(Box::new(Failure { err, warnings })),
         (None, None) => Err(Box::new(Failure {
