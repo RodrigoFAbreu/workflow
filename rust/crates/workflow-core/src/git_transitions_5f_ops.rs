@@ -8,8 +8,8 @@
 //! index (`git ls-files -s`) and `HEAD` afterwards (`observe`). Temp names come from a
 //! `FixedRootTemp`. The forge ops take a canned `run` and a canned `resolve`; both are required,
 //! so no case reaches a real `gh`. The floor command's clock is a `FixedClock` at the wrappers'
-//! `G5F_CLOCK`. With `PARITY_KEY_ORDER` set the result is its `json.dumps(indent=2)` text (the
-//! cases that pin the key order of the dicts the functions build).
+//! `G5F_CLOCK`. With `PARITY_KEY_ORDER` set the result and the exception's evidence are their
+//! `json.dumps(indent=2)` text (the cases that pin the key order of the dicts the functions build).
 
 use std::cell::RefCell;
 use std::path::Path;
@@ -65,7 +65,14 @@ fn g5f_frame(
             );
             if let Error::Workflow(w) = &e {
                 if let Some(Attr::Json(evidence)) = w.attr("evidence") {
-                    m.insert("evidence".into(), evidence.clone());
+                    let shown = if std::env::var_os("PARITY_KEY_ORDER").is_some() {
+                        Value::String(
+                            crate::pyfmt::dumps::dumps_indent2(evidence).unwrap_or_default(),
+                        )
+                    } else {
+                        evidence.clone()
+                    };
+                    m.insert("evidence".into(), shown);
                 }
                 if let Some(Attr::StrList(errors)) = w.attr("errors") {
                     m.insert("errors".into(), json!(errors));

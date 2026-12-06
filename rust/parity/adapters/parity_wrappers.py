@@ -3226,8 +3226,10 @@ def _g5f_frame(repo_root, call, setup=None, observe=False, extra=None):
         errors = getattr(exc, "errors", None)
         if isinstance(errors, list):
             out["errors"] = errors
-    if "result" in out and os.environ.get("PARITY_KEY_ORDER"):
-        out["result"] = json.dumps(out["result"], indent=2)
+    if os.environ.get("PARITY_KEY_ORDER"):
+        for key in ("result", "evidence"):
+            if key in out:
+                out[key] = json.dumps(out[key], indent=2)
     if observe:
         out["index"] = _g5f_git_text(repo_root, "ls-files", "-s")
         head = _g5f_git_text(repo_root, "rev-parse", "--verify", "-q", "HEAD")
