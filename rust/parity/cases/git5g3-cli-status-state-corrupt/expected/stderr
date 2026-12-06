@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 1722, in _load_json
+    return json.loads(text)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 2 column 1 (char 2)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 22067, in <module>
+    sys.exit(_plan_review_publication_status_cli())
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 20728, in _plan_review_publication_status_cli
+    state = _load_json(repo_root / DEFAULT_STATE_PATH)
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 1724, in _load_json
+    raise CorruptJsonError(f"{path}: {exc}") from exc
+CorruptJsonError: /tmp/parity-t_l7n_na/side-awr3euzj/cwd/docs/ai-workflow/WORKFLOW_STATE.json: Expecting property name enclosed in double quotes: line 2 column 1 (char 2)

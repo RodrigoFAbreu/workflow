@@ -1,0 +1,21 @@
+{
+  "id": "git5g3-cli-value-looks-like-option",
+  "kind": "cli",
+  "description": "cli-value-looks-like-option",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_state.py",
+      "--acceptance-gate",
+      "-x"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-state-cli",
+      "--acceptance-gate",
+      "-x"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

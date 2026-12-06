@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 22067, in <module>
+    sys.exit(_plan_review_publication_status_cli())
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 20730, in _plan_review_publication_status_cli
+    status = plan_review_publication_status(repo_root, state, work_item_id)
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 17642, in plan_review_publication_status
+    record = _plan_review_binding_record(work_item, work_item_id)
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 17186, in _plan_review_binding_record
+    _validate_plan_review_binding(work_item_id, work_item)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 17147, in _validate_plan_review_binding
+    raise _bad(f"must be an object with exactly the keys {sorted(PLAN_REVIEW_BINDING_KEYS)}")
+InvalidPlanReviewBindingError: work_items['wi-1'].plan_review_binding must be an object with exactly the keys ['at', 'bound', 'consumed', 'published', 'status']: None

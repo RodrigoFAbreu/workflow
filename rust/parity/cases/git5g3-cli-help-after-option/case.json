@@ -1,0 +1,23 @@
+{
+  "id": "git5g3-cli-help-after-option",
+  "kind": "cli",
+  "description": "cli-help-after-option",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_state.py",
+      "--acceptance-gate",
+      "wi",
+      "-h"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-state-cli",
+      "--acceptance-gate",
+      "wi",
+      "-h"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

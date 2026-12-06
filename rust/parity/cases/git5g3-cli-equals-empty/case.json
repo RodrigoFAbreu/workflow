@@ -1,0 +1,25 @@
+{
+  "id": "git5g3-cli-equals-empty",
+  "kind": "cli",
+  "description": "cli-equals-empty",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_state.py",
+      "--plan="
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-state-cli",
+      "--plan="
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "py-runtime-exception",
+      "where": "stderr"
+    }
+  ],
+  "runtime_exception_note": "the exception escapes __main__: Python prints its traceback (frames with machine paths), Rust the last line"
+}

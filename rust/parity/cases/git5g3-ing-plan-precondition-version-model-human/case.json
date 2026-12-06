@@ -1,0 +1,49 @@
+{
+  "id": "git5g3-ing-plan-precondition-version-model-human",
+  "kind": "function",
+  "description": "ing-plan-precondition-version-model-human",
+  "function": {
+    "python": "parity_wrappers.g5g3_ingest_manual_review_verdict",
+    "rust_op": "git.ingest_manual_review_verdict",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi-1",
+    "plan",
+    "# Review feedback\n\nStatus: APPROVE\nReviewer model: gpt-5\nReviewer role: MANUAL_EXTERNAL_PLAN_REVIEW\nReviewed review_content_id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nWork item: wi-1\nReviewed bundle ID: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\n\n## Summary\n\nok\n",
+    "2026-03-04T05:06:07Z"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "docs/ai-workflow/WORKFLOW_STATE.json",
+        "text": "{\n  \"schema_version\": 1,\n  \"active_work_item_id\": null,\n  \"work_items\": {\n    \"wi-1\": {\n      \"work_item_id\": \"wi-1\",\n      \"work_item_type\": \"process\",\n      \"governing_workflow_version\": \"1\",\n      \"phase\": \"AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW\",\n      \"plan_revision\": 2,\n      \"state_revision\": 5,\n      \"plan_review_stages\": {\n        \"review_content_id\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n        \"LOCAL_MODEL_PLAN_REVIEW\": {\n          \"bundle_id\": \"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\n          \"verdict\": \"APPROVE\",\n          \"round\": 1,\n          \"completed_at\": \"2026-03-04T05:06:07Z\"\n        },\n        \"MANUAL_EXTERNAL_PLAN_REVIEW\": null\n      },\n      \"review_round_counts\": {\n        \"plan\": {\n          \"local\": 1,\n          \"external\": 0\n        },\n        \"implementation\": {\n          \"local\": 0,\n          \"external\": 0\n        }\n      },\n      \"current_bundle_id\": null,\n      \"plan_review_binding\": {\n        \"status\": \"BOUND\",\n        \"at\": \"2026-03-04T05:06:07Z\",\n        \"consumed\": null,\n        \"published\": null,\n        \"bound\": {\n          \"review_content_id\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n          \"bundle_id\": \"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\n          \"plan_revision\": 2\n        }\n      }\n    }\n  }\n}\n"
+      },
+      {
+        "write": "docs/ai-workflow/GATE_POLICY.json",
+        "text": "{\n  \"schema_version\": 1,\n  \"human_approval\": true,\n  \"gates\": {\n    \"plan_approval\": {\n      \"require\": [\n        \"distinct_reviewer_models\"\n      ]\n    },\n    \"technical_approval\": {\n      \"require\": [\n        \"distinct_reviewer_models\"\n      ]\n    },\n    \"acceptance\": {\n      \"require_ci\": true,\n      \"requires_pr_approved\": false,\n      \"required_flows\": []\n    }\n  },\n  \"pr_review\": {\n    \"enabled\": true,\n    \"reopen_on\": [\n      \"changes_requested\",\n      \"checks_failed\"\n    ]\n  }\n}\n"
+      }
+    ],
+    "seam": {
+      "plan_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "checkout": "main"
+  }
+}

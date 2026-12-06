@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 22067, in <module>
+    sys.exit(_plan_review_publication_status_cli())
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 20726, in _plan_review_publication_status_cli
+    repo_root = Path(_run(["git", "rev-parse", "--show-toplevel"], cwd=Path.cwd()).strip())
+                                                                       ~~~~~~~~^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 927, in cwd
+    cwd = os.getcwd()
+FileNotFoundError: [Errno 2] No such file or directory

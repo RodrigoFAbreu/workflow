@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 22067, in <module>
+    sys.exit(_plan_review_publication_status_cli())
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 20726, in _plan_review_publication_status_cli
+    repo_root = Path(_run(["git", "rev-parse", "--show-toplevel"], cwd=Path.cwd()).strip())
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 1703, in _run
+    result = subprocess.run(args, cwd=cwd, check=True, capture_output=True, text=True, env=env)
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', 'rev-parse', '--show-toplevel']' returned non-zero exit status 128.

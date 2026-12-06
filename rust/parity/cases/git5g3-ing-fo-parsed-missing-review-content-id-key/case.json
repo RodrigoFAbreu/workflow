@@ -1,0 +1,46 @@
+{
+  "id": "git5g3-ing-fo-parsed-missing-review-content-id-key",
+  "kind": "function",
+  "description": "ing-fo-parsed-missing-review-content-id-key",
+  "function": {
+    "python": "parity_wrappers.g5g3_ingest_manual_review_verdict",
+    "rust_op": "git.ingest_manual_review_verdict",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "plan",
+    "# Review feedback\n\nStatus: APPROVE\nReviewed bundle ID: 8732a075c7f7bfffa940251beea6379495f6a81eb9c1236fc3274e200bfd02e0\nReviewed base commit: {{sha:c0}}\nWork item: wi\n",
+    "2026-03-04T05:06:07Z"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "docs/ai-workflow/WORKFLOW_STATE.json",
+        "text": "{\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_id\": \"wi\",\n      \"phase\": \"AWAITING_EXTERNAL_PLAN_REVIEW\",\n      \"governing_workflow_version\": \"1\",\n      \"base_commit\": \"{{sha:c0}}\"\n    }\n  }\n}\n"
+      },
+      {
+        "write": ".ai-review/wi/current/MANIFEST.md",
+        "text": "# Bundle\n\nwork_item_id: wi\n"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "r\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

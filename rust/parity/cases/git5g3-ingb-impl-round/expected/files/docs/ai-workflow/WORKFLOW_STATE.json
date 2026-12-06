@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "active_work_item_id": null,
+  "work_items": {
+    "wi-1": {
+      "work_item_id": "wi-1",
+      "work_item_type": "process",
+      "governing_workflow_version": "2.2",
+      "phase": "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW",
+      "state_revision": 6,
+      "implementation_review_stages": {
+        "review_content_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "LOCAL_MODEL_IMPLEMENTATION_REVIEW": {
+          "bundle_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "verdict": "APPROVE",
+          "round": 1,
+          "completed_at": "2026-03-04T05:06:07Z"
+        },
+        "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW": {
+          "bundle_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "verdict": "APPROVE",
+          "round": 4,
+          "completed_at": "2026-03-04T05:06:07Z"
+        }
+      },
+      "review_round_counts": {
+        "plan": {
+          "local": 1,
+          "external": 1
+        },
+        "implementation": {
+          "local": 1,
+          "external": 1
+        }
+      },
+      "base_commit": "ffffffffffffffffffffffffffffffffffffffff",
+      "implementation_revision": 2,
+      "reviewed_implementation_head": "ab24dab53e7d838ef90ded99a1f597d5e566b27b",
+      "last_transition": "2026-03-04T05:06:07Z"
+    }
+  }
+}

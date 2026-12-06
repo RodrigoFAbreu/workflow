@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 22067, in <module>
+    sys.exit(_plan_review_publication_status_cli())
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 20730, in _plan_review_publication_status_cli
+    status = plan_review_publication_status(repo_root, state, work_item_id)
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 17656, in plan_review_publication_status
+    binding = verify_plan_review_bundle(repo_root, work_item_id, state=state)
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 17552, in verify_plan_review_bundle
+    bundle_rel = fingerprint.resolve_bundle_dir(repo_root, work_item_id, stage="plan")
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_fingerprint.py", line 2191, in resolve_bundle_dir
+    validate_work_item_id(work_item_id)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_fingerprint.py", line 694, in validate_work_item_id
+    raise InvalidWorkItemIdError(work_item_id)
+workflow_fingerprint.InvalidWorkItemIdError: Bad Id

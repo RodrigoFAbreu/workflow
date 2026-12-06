@@ -1,0 +1,29 @@
+{
+  "id": "git5g3-cli-findings-record-cwd-gone",
+  "kind": "cli",
+  "description": "cli-findings-record-cwd-gone",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "mkdir gone && cd gone && rmdir ../gone && exec \"$@\"",
+      "sh",
+      "{PYTHON}",
+      "{WF}/scripts/workflow_state.py",
+      "--write-findings-record",
+      "wi"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "mkdir gone && cd gone && rmdir ../gone && exec \"$@\"",
+      "sh",
+      "{RUST_TARGET}/workflow-core-state-cli",
+      "--write-findings-record",
+      "wi"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

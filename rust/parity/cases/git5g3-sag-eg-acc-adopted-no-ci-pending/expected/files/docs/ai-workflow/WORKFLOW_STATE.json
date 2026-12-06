@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "work_items": {
+    "wi": {
+      "work_item_id": "wi",
+      "work_item_type": "process",
+      "base_commit": "741aa7cbe1057a6f5d4b151c28d8d1c0816f11dc",
+      "phase": "AWAITING_FUNCTIONAL_REVIEW",
+      "governing_workflow_version": "2.2",
+      "registry_path": null,
+      "technical_approval": {
+        "status": "CURRENT",
+        "basis": "POLICY_SATISFIED",
+        "reviewed_content_commit": "07dd1658d679697350556109775d849350f0677b",
+        "approved_review_content_id": "41753dc18c3ac6a06bca005d73401611769e56d8553ec519746566c0a2eb32a1",
+        "recorded_at": "2026-01-01T00:00:00Z"
+      },
+      "gate_evidence": {
+        "functional": {},
+        "pr": {
+          "pr": {
+            "number": 7,
+            "url": "https://github.com/o/n/pull/7"
+          },
+          "state": "open",
+          "head": "5074aa21b19e2af5155526abcb4d9ff48baf7ee4",
+          "review_decision": "APPROVED",
+          "reviewed_head": "5074aa21b19e2af5155526abcb4d9ff48baf7ee4",
+          "checks": {
+            "state": "success",
+            "failing": []
+          },
+          "review_id": "R1",
+          "findings": null,
+          "identity_at_head": "41753dc18c3ac6a06bca005d73401611769e56d8553ec519746566c0a2eb32a1",
+          "observed_at": "2026-03-04T05:06:07Z",
+          "ingest_seq": 1,
+          "repository": "o/n",
+          "queried_commit": "07dd1658d679697350556109775d849350f0677b",
+          "provenance": {
+            "source": "workflow_gh",
+            "fetched_by": {
+              "name": "workflow-gh",
+              "version": "pr-list-v1"
+            },
+            "fetched_at": "2026-03-04T05:06:07Z",
+            "raw_sha256": "ab295e40aecb522facfb33ff5c01263c4ac63628c1b9da7167ab5c64abf9f849",
+            "run_ref": null,
+            "gh_path": "/canned/gh",
+            "gh_sha256": "abababababababababababababababababababababababababababababababab",
+            "owner_argv": [
+              "/canned/gh",
+              "repo",
+              "view",
+              "o/n",
+              "--json",
+              "isInOrganization"
+            ],
+            "owner_type": "User",
+            "owner_raw_sha256": "2e3ece538abfb76d23915a59e3bc9c91a4b582cb4eec30657aea731401a5f4b4"
+          },
+          "fact_id": "3e4dfb5d868e946d12ba9369bc1962224a47173bb71cc5e1a28a37cd612fadd5"
+        },
+        "pr_reported": null,
+        "pr_keys": {
+          "reopened_for": [],
+          "applied": [],
+          "ingest_seq": 1
+        }
+      }
+    }
+  }
+}

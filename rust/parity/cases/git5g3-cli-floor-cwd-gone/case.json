@@ -1,0 +1,29 @@
+{
+  "id": "git5g3-cli-floor-cwd-gone",
+  "kind": "cli",
+  "description": "cli-floor-cwd-gone",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "mkdir gone && cd gone && rmdir ../gone && exec \"$@\"",
+      "sh",
+      "{PYTHON}",
+      "{WF}/scripts/workflow_state.py",
+      "--commit-gate-policy-floor",
+      "wi"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "mkdir gone && cd gone && rmdir ../gone && exec \"$@\"",
+      "sh",
+      "{RUST_TARGET}/workflow-core-state-cli",
+      "--commit-gate-policy-floor",
+      "wi"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

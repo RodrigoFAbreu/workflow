@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 22067, in <module>
+    sys.exit(_plan_review_publication_status_cli())
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 20730, in _plan_review_publication_status_cli
+    status = plan_review_publication_status(repo_root, state, work_item_id)
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 17656, in plan_review_publication_status
+    binding = verify_plan_review_bundle(repo_root, work_item_id, state=state)
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_state.py", line 17592, in verify_plan_review_bundle
+    fresh_digest, _ = fingerprint.compute_review_content_id_plan_stage_for_work_item(repo_root, work_item_id)
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_fingerprint.py", line 1778, in compute_review_content_id_plan_stage_for_work_item
+    metadata = resolve_plan_stage_metadata(repo_root, work_item_id)
+  File "/home/rodrigo/Workspace/rust-port/workflow-5g3b/scripts/workflow_fingerprint.py", line 1091, in resolve_plan_stage_metadata
+    raise MissingPlanStageMetadataError(f"{work_item_id}.{field_name} is null")
+workflow_fingerprint.MissingPlanStageMetadataError: wi-1.plan_path is null

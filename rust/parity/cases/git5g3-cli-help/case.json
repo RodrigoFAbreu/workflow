@@ -1,0 +1,19 @@
+{
+  "id": "git5g3-cli-help",
+  "kind": "cli",
+  "description": "cli-help",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_state.py",
+      "-h"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-state-cli",
+      "-h"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

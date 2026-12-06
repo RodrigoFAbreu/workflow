@@ -1,0 +1,21 @@
+{
+  "id": "git5g3-cli-acceptance-gate-not-a-repository",
+  "kind": "cli",
+  "description": "cli-acceptance-gate-not-a-repository",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_state.py",
+      "--acceptance-gate",
+      "wi"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-state-cli",
+      "--acceptance-gate",
+      "wi"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

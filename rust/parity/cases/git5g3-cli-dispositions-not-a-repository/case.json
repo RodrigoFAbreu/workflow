@@ -1,0 +1,21 @@
+{
+  "id": "git5g3-cli-dispositions-not-a-repository",
+  "kind": "cli",
+  "description": "cli-dispositions-not-a-repository",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_state.py",
+      "--finding-dispositions",
+      "wi"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-state-cli",
+      "--finding-dispositions",
+      "wi"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

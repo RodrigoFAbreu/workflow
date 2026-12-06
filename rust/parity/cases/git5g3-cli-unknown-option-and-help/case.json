@@ -1,0 +1,21 @@
+{
+  "id": "git5g3-cli-unknown-option-and-help",
+  "kind": "cli",
+  "description": "cli-unknown-option-and-help",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_state.py",
+      "--bogus",
+      "-h"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-state-cli",
+      "--bogus",
+      "-h"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

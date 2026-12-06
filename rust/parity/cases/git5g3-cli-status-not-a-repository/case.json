@@ -1,0 +1,27 @@
+{
+  "id": "git5g3-cli-status-not-a-repository",
+  "kind": "cli",
+  "description": "cli-status-not-a-repository",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_state.py",
+      "--plan-review-publication-status",
+      "wi"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-state-cli",
+      "--plan-review-publication-status",
+      "wi"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "py-runtime-exception",
+      "where": "stderr"
+    }
+  ],
+  "runtime_exception_note": "the exception escapes __main__: Python prints its traceback (frames with machine paths), Rust the last line"
+}
