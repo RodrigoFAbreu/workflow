@@ -1,0 +1,28 @@
+{
+  "id": "protocol-p2-basis-id-int-list",
+  "kind": "function",
+  "description": "id-int-list",
+  "function": {
+    "python": "parity_wrappers.protocol_basis",
+    "rust_op": "protocol.basis",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "work_items": [
+        {
+          "phase": "P"
+        }
+      ]
+    },
+    0
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

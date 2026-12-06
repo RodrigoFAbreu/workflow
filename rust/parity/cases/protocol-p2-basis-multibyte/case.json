@@ -1,0 +1,32 @@
+{
+  "id": "protocol-p2-basis-multibyte",
+  "kind": "function",
+  "description": "multibyte",
+  "function": {
+    "python": "parity_wrappers.protocol_basis",
+    "rust_op": "protocol.basis",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_items": {
+        "é": {
+          "phase": "é２",
+          "checkpoints": {
+            "é": {
+              "status": "😀"
+            }
+          }
+        }
+      }
+    },
+    "é"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,23 @@
+{
+  "id": "protocol-p2-review-round-implementation-types",
+  "kind": "function",
+  "description": "implementation-types",
+  "function": {
+    "python": "workflow_protocol._review_round",
+    "rust_op": "protocol._review_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "implementation_revision": 1000000000000000000000000000000
+    },
+    "AWAITING_EXTERNAL_PLAN_REVIEW",
+    "1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

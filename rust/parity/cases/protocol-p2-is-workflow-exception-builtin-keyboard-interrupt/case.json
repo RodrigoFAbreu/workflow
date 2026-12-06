@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p2-is-workflow-exception-builtin-keyboard-interrupt",
+  "kind": "function",
+  "description": "builtin-keyboard-interrupt",
+  "function": {
+    "python": "parity_wrappers.protocol_is_workflow_exception",
+    "rust_op": "protocol.is_workflow_exception",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "class": "KeyboardInterrupt",
+      "message": ""
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

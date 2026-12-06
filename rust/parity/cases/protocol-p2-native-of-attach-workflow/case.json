@@ -1,0 +1,27 @@
+{
+  "id": "protocol-p2-native-of-attach-workflow",
+  "kind": "function",
+  "description": "attach-workflow",
+  "function": {
+    "python": "parity_wrappers.protocol_native_of",
+    "rust_op": "protocol.native_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "attach": {
+        "class": "InvalidWorkItemIdError",
+        "message": "id"
+      },
+      "attrs": {
+        "binding": null
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

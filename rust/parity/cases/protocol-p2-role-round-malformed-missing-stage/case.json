@@ -1,0 +1,28 @@
+{
+  "id": "protocol-p2-role-round-malformed-missing-stage",
+  "kind": "function",
+  "description": "malformed-missing-stage",
+  "function": {
+    "python": "workflow_protocol._role_round",
+    "rust_op": "protocol._role_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "review_round_counts": {
+        "plan": {
+          "local": 1,
+          "external": 1
+        }
+      }
+    },
+    "plan",
+    "local"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

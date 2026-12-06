@@ -1,0 +1,39 @@
+{
+  "id": "protocol-p2-head-commit-branch",
+  "kind": "function",
+  "description": "branch",
+  "function": {
+    "python": "parity_wrappers.protocol_head_commit",
+    "rust_op": "protocol.head_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "commits": [
+      {
+        "id": "c1",
+        "files": {
+          "a.txt": "a\n"
+        },
+        "message": "one\n"
+      },
+      {
+        "id": "c2",
+        "files": {
+          "a.txt": "b\n"
+        },
+        "message": "two\n",
+        "branch": "feat"
+      }
+    ],
+    "checkout": "main"
+  }
+}

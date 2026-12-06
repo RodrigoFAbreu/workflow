@@ -1,0 +1,21 @@
+{
+  "id": "protocol-p2-evidence-input-nan-top-level-divergence",
+  "kind": "function",
+  "description": "a top-level NaN: Python's not-float refusal, the Rust reader's float refusal",
+  "function": {
+    "python": "parity_wrappers.protocol_evidence_input",
+    "rust_op": "protocol._evidence_input",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "functional_evidence",
+    "NaN"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "defect": "DIV-FLOAT"
+}

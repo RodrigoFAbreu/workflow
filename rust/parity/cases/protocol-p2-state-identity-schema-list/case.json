@@ -1,0 +1,31 @@
+{
+  "id": "protocol-p2-state-identity-schema-list",
+  "kind": "function",
+  "description": "schema-list",
+  "function": {
+    "python": "workflow_protocol.state_identity",
+    "rust_op": "protocol.state_identity",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi-1",
+    {
+      "schema_version": [
+        1,
+        {
+          "b": 2,
+          "a": 1
+        }
+      ],
+      "work_items": {
+        "wi-1": {}
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

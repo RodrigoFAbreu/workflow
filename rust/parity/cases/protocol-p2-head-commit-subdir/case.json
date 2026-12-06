@@ -1,0 +1,30 @@
+{
+  "id": "protocol-p2-head-commit-subdir",
+  "kind": "function",
+  "description": "subdir",
+  "function": {
+    "python": "parity_wrappers.protocol_head_commit",
+    "rust_op": "protocol.head_commit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "sub/dir"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "commits": [
+      {
+        "id": "c1",
+        "files": {
+          "sub/dir/a.txt": "a\n"
+        },
+        "message": "one\n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "protocol-p2-plan-review-round-consumed-null-published",
+  "kind": "function",
+  "description": "consumed-null-published",
+  "function": {
+    "python": "workflow_protocol._plan_review_round",
+    "rust_op": "protocol._plan_review_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "plan_review_binding": {
+        "status": "PUBLISHED",
+        "consumed": null
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

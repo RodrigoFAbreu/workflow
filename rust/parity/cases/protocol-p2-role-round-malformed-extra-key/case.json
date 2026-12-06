@@ -1,0 +1,27 @@
+{
+  "id": "protocol-p2-role-round-malformed-extra-key",
+  "kind": "function",
+  "description": "malformed-extra-key",
+  "function": {
+    "python": "workflow_protocol._role_round",
+    "rust_op": "protocol._role_round",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "review_round_counts": {
+        "plan": null,
+        "implementation": null,
+        "x": null
+      }
+    },
+    "plan",
+    "local"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

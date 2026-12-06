@@ -1,0 +1,19 @@
+{
+  "id": "protocol-p2-invalid-request-message-true",
+  "kind": "function",
+  "description": "message-true",
+  "function": {
+    "python": "parity_wrappers.protocol_invalid_request",
+    "rust_op": "protocol._invalid_request",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    true
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

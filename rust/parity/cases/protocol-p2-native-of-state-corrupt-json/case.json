@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p2-native-of-state-corrupt-json",
+  "kind": "function",
+  "description": "state-corrupt-json",
+  "function": {
+    "python": "parity_wrappers.protocol_native_of",
+    "rust_op": "protocol.native_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "class": "CorruptJsonError",
+      "message": "WORKFLOW_STATE.json: bad"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

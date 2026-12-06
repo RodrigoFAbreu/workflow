@@ -17,7 +17,23 @@
 #                 workflow-core, and its dependents, so the parity corpus
 #                 runs too (rust/parity/README.md, "Which Python tree").
 #                 On a pull request's merge ref the change is HEAD^1..HEAD.
-#   checks        only when a crate is affected: the pinned toolchain
+#                 It also reports `parity-full`: false only on a pull request
+#                 whose change leaves what the live Python side runs alone
+#                 (`parity.py changed` printed `changed`, not `all`).
+#
+#                 Why a pull request may run `both` on a subset: each recorded
+#                 expected/ output was produced by the live Python when its
+#                 case was recorded. A pull request runs live every case whose
+#                 files it adds or changes (a hand-edited recording included),
+#                 every case a changed defects.toml entry lists, and the
+#                 function cases that call what it appends to a wrapper module.
+#                 Any other change to what the live Python reads (scripts/, the
+#                 harness, py_call.py, a wrapper change that is not a pure
+#                 append, this file) runs every case live. Every `main` push
+#                 runs every case live, so a drift that slips through (a new
+#                 runner image's git, say) fails the next `main` run.
+#                 rust/parity/README.md, "Sharding", has the exact rules.
+#   checks       only when a crate is affected: the pinned toolchain
 #                 (rust/rust-toolchain.toml), `cargo fmt --all --check`,
 #                 `cargo clippy --workspace --all-targets --locked -D warnings`,
 #                 `cargo test --locked` for the affected crates, the tests of
@@ -34,11 +50,19 @@
 #                 N being the length of its `shard` list. Each shard runs
 #                 `both` and then `check` on its slice (`--shard I/N`,
 #                 round-robin over the sorted case ids), one case per CPU at
-#                 once (`--jobs`), and uploads its reports (the cases it ran and
-#                 their statuses) as `parity-report-<I>`. It needs Python
-#                 3.14.10, git and the binaries, no toolchain. Only a case
-#                 with no Rust command ("rust": null) may SKIP
-#                 (`--require-rust`).
+#                 once (`--jobs`), prints how long each took, and uploads its
+#                 reports (the cases it ran and their statuses) as
+#                 `parity-report-<I>`. `check` (Rust against the recorded
+#                 outputs, about 2 minutes a shard) always runs every case.
+#                 `both` (live Python against live Rust, 20 to 30 minutes a
+#                 shard over every case) runs every case unless `changes`
+#                 reported `parity-full: false`; then only the cases the pull
+#                 request can affect (`parity.py changed HEAD^1 HEAD`, then
+#                 `--cases-from`). It needs Python 3.14.10, git and the
+#                 binaries, no toolchain. Only a case with no Rust command
+#                 ("rust": null) may SKIP (`--require-rust`). 60 minutes when
+#                 `both` runs every case, 30 otherwise: a longer timeout rather
+#                 than more shards, which would break the eight-runner cap.
 #   supply-chain  only when a crate is affected, and after `checks` (one job
 #                 fewer at once: docs/RELEASING.md, "GitHub Actions layout"):
 #                 `cargo deny check` and `cargo audit`, both pinned.
@@ -48,10 +72,11 @@
 #                 affected crate: it fails closed on any other result. When the
 #                 shards ran, it then downloads their reports and fails unless,
 #                 for `both` and for `check`, shards 1..N each reported once and
-#                 their cases are exactly `parity.py list --names`, none missing
-#                 and none twice, and no case with a Rust command SKIPped
-#                 (`parity.py coverage`). A job added here is added to
-#                 `verdict`.
+#                 their cases are exactly `parity.py list --names` (for a
+#                 subset `both`, exactly the cases `parity.py changed` selects,
+#                 recomputed here), none missing and none twice, and no case
+#                 with a Rust command SKIPped (`parity.py coverage`). A job
+#                 added here is added to `verdict`.
 #
 # Sets no concurrency of its own: ci.yml's group covers it.
 name: Rust
@@ -94,6 +119,7 @@ jobs:
       any: ${{ steps.decide.outputs.any }}
       all: ${{ steps.decide.outputs.all }}
       packages: ${{ steps.decide.outputs.packages }}
+      parity-full: ${{ steps.parity.outputs.parity-full }}
     steps:
       # Two commits: on a pull request's merge ref, HEAD and its first parent, the base tip.
       - uses: actions/checkout@v4
@@ -122,6 +148,25 @@ jobs:
           print("all=" + ("true" if data["all"] else "false"))
           print("packages=" + " ".join("-p " + c for c in data["crates"]))
           PY
+      # Whether `both` runs every parity case: always but on a pull request, and there
+      # when `parity.py changed` says so or cannot tell. It sets the shards' mode and
+      # timeout only; the shards and the verdict compute the cases themselves.
+      - name: Decide which parity cases run live
+        id: parity
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          ALL: ${{ inputs.all }}
+        run: |
+          full=true
+          if [ "$ALL" != true ] && [ "$EVENT_NAME" = pull_request ]; then
+            if scope="$(python3 rust/parity/parity.py changed HEAD^1 HEAD rust/parity/cases \
+                --out "$RUNNER_TEMP/live-cases.txt")"; then
+              if [ "$scope" = changed ]; then full=false; fi
+            else
+              echo "::warning::the cases the change affects could not be computed; every parity case runs live"
+            fi
+          fi
+          echo "parity-full=$full" | tee -a "$GITHUB_OUTPUT"
 
   checks:
     needs: [changes]
@@ -235,7 +280,9 @@ jobs:
     needs: [changes, parity-shim]
     if: needs.changes.outputs.any == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # `both` over every case: 20 to 30 minutes a shard at 19,840 cases. A subset
+    # `both` and `check`: a few minutes.
+    timeout-minutes: ${{ needs.changes.outputs.parity-full == 'false' && 30 || 60 }}
     # N shards, N = the length of `shard`. Every shard runs to its end, so one
     # run reports the whole corpus; any failed shard fails `parity`.
     strategy:
@@ -243,7 +290,10 @@ jobs:
       matrix:
         shard: [1, 2]
     steps:
+      # Two commits: on a pull request's merge ref, `parity.py changed HEAD^1 HEAD`.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       # The parity cases were recorded with this Python (docs/rust-port/DECISIONS.md, D-016).
       - uses: actions/setup-python@v5
         with:
@@ -267,17 +317,28 @@ jobs:
       # divergence cases' expected-rust/), so it catches a recorded output that
       # drifted from its committed inputs. Both run whatever the first found;
       # a FAIL or ERROR in either fails the shard. Each harness process keeps
-      # its own private temp root.
+      # its own private temp root. `both` runs every case unless `changes` said
+      # `parity-full: false`; then only the cases the pull request can affect.
       - name: Parity shard
         env:
           SHARD: ${{ matrix.shard }}
           SHARDS: ${{ strategy.job-total }}
+          FULL: ${{ needs.changes.outputs.parity-full }}
         run: |
           reports="$RUNNER_TEMP/parity-reports"
+          live=()
+          if [ "$FULL" = false ]; then
+            python3 rust/parity/parity.py changed HEAD^1 HEAD rust/parity/cases --out "$RUNNER_TEMP/live-cases.txt"
+            live=(--cases-from "$RUNNER_TEMP/live-cases.txt")
+          fi
           status=0
           for command in both check; do
-            python3 rust/parity/parity.py "$command" rust/parity/cases --shard "$SHARD/$SHARDS" \
+            selection=()
+            if [ "$command" = both ]; then selection=("${live[@]}"); fi
+            start="$SECONDS"
+            python3 rust/parity/parity.py "$command" rust/parity/cases --shard "$SHARD/$SHARDS" "${selection[@]}" \
               --jobs "$(nproc)" --require-rust --report "$reports/$command-$SHARD.json" || status=1
+            echo "parity.py $command: $((SECONDS - start)) s"
           done
           exit "$status"
       - uses: actions/upload-artifact@v4
@@ -360,9 +421,12 @@ jobs:
           exit "$status"
       # Once the shards ran (the step above passed, so every one succeeded): for
       # `both` and for `check`, shards 1..N each reported once, and the cases
-      # they ran are exactly the corpus, none missing and none twice.
+      # they ran are exactly the corpus (for a subset `both`, exactly the cases
+      # `parity.py changed` selects, recomputed here), none missing and none twice.
       - uses: actions/checkout@v4
         if: needs.parity.result == 'success'
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         if: needs.parity.result == 'success'
         with:
@@ -375,4 +439,17 @@ jobs:
           path: ${{ runner.temp }}/parity-reports
       - name: Every parity case ran exactly once
         if: needs.parity.result == 'success'
-        run: python3 rust/parity/parity.py coverage "$RUNNER_TEMP/parity-reports" rust/parity/cases
+        env:
+          FULL: ${{ needs.changes.outputs.parity-full }}
+        run: |
+          reports="$RUNNER_TEMP/parity-reports"
+          if [ "$FULL" != false ]; then
+            python3 rust/parity/parity.py coverage "$reports" rust/parity/cases
+            exit
+          fi
+          python3 rust/parity/parity.py changed HEAD^1 HEAD rust/parity/cases --out "$RUNNER_TEMP/live-cases.txt"
+          status=0
+          python3 rust/parity/parity.py coverage "$reports" rust/parity/cases --commands check || status=1
+          python3 rust/parity/parity.py coverage "$reports" rust/parity/cases --commands both \
+            --cases-from "$RUNNER_TEMP/live-cases.txt" || status=1
+          exit "$status"

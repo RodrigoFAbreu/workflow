@@ -1,0 +1,20 @@
+{
+  "id": "protocol-p2-is-hex-length-big",
+  "kind": "function",
+  "description": "length-big",
+  "function": {
+    "python": "workflow_protocol._is_hex",
+    "rust_op": "protocol._is_hex",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    1000000000000000000000000000000
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

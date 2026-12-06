@@ -1,0 +1,21 @@
+{
+  "id": "protocol-p2-check-result-kind-dict",
+  "kind": "function",
+  "description": "dict",
+  "function": {
+    "python": "parity_wrappers.protocol_check_result_kind",
+    "rust_op": "protocol._check_result_kind",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "functional_evidence": 1
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

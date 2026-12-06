@@ -1,0 +1,28 @@
+{
+  "id": "protocol-p2-work-item-of-hit-second",
+  "kind": "function",
+  "description": "hit-second",
+  "function": {
+    "python": "parity_wrappers.protocol_work_item_of",
+    "rust_op": "protocol.work_item_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "a": {},
+        "b": {
+          "phase": "PLANNING",
+          "n": 1
+        }
+      }
+    },
+    "b"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

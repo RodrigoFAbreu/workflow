@@ -1,0 +1,20 @@
+{
+  "id": "protocol-p2-evidence-input-invalid-empty",
+  "kind": "function",
+  "description": "invalid-empty",
+  "function": {
+    "python": "parity_wrappers.protocol_evidence_input",
+    "rust_op": "protocol._evidence_input",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "pr_review_result",
+    ""
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

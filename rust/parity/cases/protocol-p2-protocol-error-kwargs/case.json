@@ -1,0 +1,24 @@
+{
+  "id": "protocol-p2-protocol-error-kwargs",
+  "kind": "function",
+  "description": "kwargs",
+  "function": {
+    "python": "parity_wrappers.protocol_protocol_error",
+    "rust_op": "protocol.ProtocolError",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "code": "refused",
+    "message": "m",
+    "native": {
+      "class": "ForgeError",
+      "message": "forge"
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
