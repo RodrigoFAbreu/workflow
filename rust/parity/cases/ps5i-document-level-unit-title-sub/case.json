@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-document-level-unit-title-sub",
+  "kind": "function",
+  "description": "title-sub",
+  "function": {
+    "python": "parity_wrappers.ps7_document_level_unit",
+    "rust_op": "pure_state.document_level_unit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "# T\n\n<!-- review-material-lifecycle: CURRENT -->\n\nintro\n\n## S1\n\nbody\n\n## S2\n\n<!-- review-material-lifecycle: HISTORICAL -->\n\nold\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

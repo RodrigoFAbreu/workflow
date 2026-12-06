@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-files-paragraph-path-url-in-name",
+  "kind": "function",
+  "description": "url-in-name",
+  "function": {
+    "python": "workflow_state._files_paragraph_path",
+    "rust_op": "pure_state._files_paragraph_path",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "dir/http://x"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

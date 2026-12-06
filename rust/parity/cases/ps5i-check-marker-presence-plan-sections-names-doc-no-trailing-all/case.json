@@ -1,0 +1,25 @@
+{
+  "id": "ps5i-check-marker-presence-plan-sections-names-doc-no-trailing-all",
+  "kind": "function",
+  "description": "names-doc-no-trailing-all",
+  "function": {
+    "python": "workflow_state.check_marker_presence_plan_sections",
+    "rust_op": "pure_state.check_marker_presence_plan_sections",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "### D-Alpha\n### D-Beta",
+    [
+      "### D-Alpha",
+      "### D-Beta",
+      "### D-Gamma",
+      "### D-Nope"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,23 @@
+{
+  "id": "ps5i-mark-missing-units-current-same-unit-two-names",
+  "kind": "function",
+  "description": "same-unit-two-names",
+  "function": {
+    "python": "workflow_state.mark_missing_units_current",
+    "rust_op": "pure_state.mark_missing_units_current",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "### D-Gamma child\n\nx\n",
+    [
+      "D-Gamma",
+      "D-Gamma child"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-parse-markdown-units-heading-cr",
+  "kind": "function",
+  "description": "heading-cr",
+  "function": {
+    "python": "parity_wrappers.ps7_parse_markdown_units",
+    "rust_op": "pure_state.parse_markdown_units",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "# Title\r\rtext\r## Sub\rmore\r"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ps5i-find-named-top-level-units-doc-multi-root-lvl2-all",
+  "kind": "function",
+  "description": "doc-multi-root-lvl2-all",
+  "function": {
+    "python": "parity_wrappers.ps7_find_named_top_level_units",
+    "rust_op": "pure_state.find_named_top_level_units",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "## One\n\n<!-- review-material-lifecycle: CURRENT -->\n\n## Two\n\n<!-- review-material-lifecycle: HISTORICAL -->\n\n### Child\n\nx\n",
+    [
+      "### D-Alpha",
+      "### D-Beta",
+      "### D-Gamma",
+      "### D-Nope"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

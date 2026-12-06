@@ -1,0 +1,24 @@
+{
+  "id": "ps5i-check-marker-presence-plan-sections-doc-nested-explicit-then-implicit",
+  "kind": "function",
+  "description": "doc-nested-explicit-then-implicit",
+  "function": {
+    "python": "workflow_state.check_marker_presence_plan_sections",
+    "rust_op": "pure_state.check_marker_presence_plan_sections",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "### D-X\n\n<!-- review-material-lifecycle: CURRENT -->\n\n#### a\n\n<!-- review-material-lifecycle: CURRENT -->\n\nclean\n\n#### b\n\nAdded revision 1 finding.\n",
+    [
+      "### D-X",
+      "### D-Y",
+      "### D-Z"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -69,6 +69,17 @@
 //! * `reopen`: `reopen_work_item` and `reopen_for_stored_fact`.
 //! * `gate_policy_seam`: `GatePolicySeam`, the one seam to the Controller lane's gate policy.
 //!
+//! Slice 5i adds the marker and narrative parser and the early plan checks of `workflow_state.py`
+//! (`docs/PURE_STATE.md`):
+//!
+//! * `markers`: the review-material-lifecycle marker, the heading-delimited `MarkdownUnit`, its
+//!   classification, the marker-presence checks, the narrative-content check and the marking pass.
+//! * `marker_sweeps`: the governing-version enumeration sweep and the
+//!   `enter_applying_review_feedback` version-claim sweep, with the historical spans they exempt.
+//! * `plan_checks`: the work-item gate of the early plan checks, the anchor, governing-version
+//!   and artifact-declaration assertions, the Files paragraph's named paths and the two advisories.
+//! * `rescan`: the pieces of `re` those patterns are matched with by hand, over code points.
+//!
 //! Wrong JSON types reproduce CPython's own exception (`crate::pyfmt::ops`), because these
 //! functions take state, registry and config values an agent can hand-edit (D-011).
 
@@ -91,12 +102,16 @@ pub mod gate_policy_seam;
 pub mod gate_reach;
 pub mod literals;
 pub mod manual_verdict;
+pub mod marker_sweeps;
+pub mod markers;
 pub mod paths;
 pub mod plan_approval;
+pub mod plan_checks;
 pub mod reconcile;
 pub mod reconciliation;
 pub mod registry;
 pub mod reopen;
+pub mod rescan;
 pub mod review_audit;
 pub mod review_bundles;
 pub mod review_counts;

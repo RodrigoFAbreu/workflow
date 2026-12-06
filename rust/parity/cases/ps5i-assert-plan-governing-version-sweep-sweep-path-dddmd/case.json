@@ -1,0 +1,44 @@
+{
+  "id": "ps5i-assert-plan-governing-version-sweep-sweep-path-dddmd",
+  "kind": "function",
+  "description": "sweep-path-dddmd",
+  "function": {
+    "python": "parity_wrappers.ps7_assert_plan_governing_version_sweep",
+    "rust_op": "pure_state.assert_plan_governing_version_sweep",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n"
+        },
+        "message": "c0\n",
+        "tag": "v0"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "docs/registry.json": "{\n  \"work_item_id\": \"wi\",\n  \"plan_revision\": 3,\n  \"checkpoints\": [\n    {\n      \"id\": \"CP1\"\n    },\n    {\n      \"id\": \"CP2\"\n    }\n  ]\n}\n",
+          "docs/mapping.json": "{\"work_item_id\": \"wi\"}\n",
+          "docs/ai-workflow/registry/wi-artifacts.json": "{\"work_item_id\": \"wi\", \"schema_version\": 2, \"plan_stage\": {\"protected_paths\": [\"docs/ai-workflow/...md\", \"docs/registry.json\", \"docs/mapping.json\"], \"excluded_paths\": {\"docs/ai-workflow/WORKFLOW_STATE.json\": \"state\"}, \"excluded_prefixes\": {\"docs/ai-workflow/registry/\": \"declarations\"}}, \"implementation_stage\": {\"protected_paths\": {\"src/a.py\": \"code\"}, \"protected_prefixes\": {\"src/lib/\": \"code\"}, \"excluded_paths\": {\"docs/x.md\": \"doc\"}, \"excluded_prefixes\": {\"build/\": \"out\"}}}",
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"active_work_item_id\": \"wi\", \"work_items\": {\"wi\": {\"work_item_id\": \"wi\", \"work_item_type\": \"process\", \"plan_path\": \"docs/ai-workflow/...md\", \"registry_path\": \"docs/registry.json\", \"mapping_path\": \"docs/mapping.json\", \"base_commit\": \"v0\", \"governing_workflow_version\": \"2.2\", \"phase\": \"PLANNING\"}}}",
+          "docs/ai-workflow/...md": "# Plan (Revision 3)\n\n<!-- CP1 -->\n**Files:** `src/a.py`\n<!-- /CP1 -->\nThe plan review applies to \"1\", \"2.1\" only.\n"
+        },
+        "message": "c1\n"
+      }
+    ],
+    "checkout": "main"
+  }
+}

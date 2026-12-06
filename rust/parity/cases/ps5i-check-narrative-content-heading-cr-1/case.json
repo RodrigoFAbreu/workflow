@@ -1,0 +1,20 @@
+{
+  "id": "ps5i-check-narrative-content-heading-cr-1",
+  "kind": "function",
+  "description": "heading-cr-1",
+  "function": {
+    "python": "parity_wrappers.ps7_check_narrative_content",
+    "rust_op": "pure_state.check_narrative_content",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "# Title\r\rtext\r## Sub\rmore\r",
+    1
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

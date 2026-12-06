@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-check-marker-presence-whole-document-d-plan",
+  "kind": "function",
+  "description": "d-plan",
+  "function": {
+    "python": "workflow_state.check_marker_presence_whole_document",
+    "rust_op": "pure_state.check_marker_presence_whole_document",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "# Plan\n\n### D-Alpha\n\n<!-- review-material-lifecycle: CURRENT -->\n\nalpha\n\n### D-Beta\n\nbeta\n\n### D-Gamma\n\n<!-- review-material-lifecycle: HISTORICAL -->\n\ngamma\n\n#### D-Gamma child\n\nc\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

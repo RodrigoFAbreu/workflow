@@ -1,0 +1,20 @@
+{
+  "id": "ps5i-check-narrative-content-deep-nesting-doc",
+  "kind": "function",
+  "description": "deep-nesting-doc",
+  "function": {
+    "python": "parity_wrappers.ps7_check_narrative_content",
+    "rust_op": "pure_state.check_narrative_content",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "# 1\n## 2\n### 3\n#### 4\n##### 5\n###### 6\n# 7\n",
+    "doc"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

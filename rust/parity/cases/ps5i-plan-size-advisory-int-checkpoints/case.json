@@ -1,0 +1,21 @@
+{
+  "id": "ps5i-plan-size-advisory-int-checkpoints",
+  "kind": "function",
+  "description": "int-checkpoints",
+  "function": {
+    "python": "workflow_state.plan_size_advisory",
+    "rust_op": "pure_state.plan_size_advisory",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": 5
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

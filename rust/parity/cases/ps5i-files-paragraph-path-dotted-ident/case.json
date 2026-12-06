@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-files-paragraph-path-dotted-ident",
+  "kind": "function",
+  "description": "dotted-ident",
+  "function": {
+    "python": "workflow_state._files_paragraph_path",
+    "rust_op": "pure_state._files_paragraph_path",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "workflow_state.parse_marker"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

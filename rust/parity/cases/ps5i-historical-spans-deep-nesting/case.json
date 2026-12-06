@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-historical-spans-deep-nesting",
+  "kind": "function",
+  "description": "deep-nesting",
+  "function": {
+    "python": "workflow_state._historical_spans",
+    "rust_op": "pure_state._historical_spans",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "# 1\n## 2\n### 3\n#### 4\n##### 5\n###### 6\n# 7\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

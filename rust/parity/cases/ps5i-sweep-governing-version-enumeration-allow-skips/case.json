@@ -1,0 +1,22 @@
+{
+  "id": "ps5i-sweep-governing-version-enumeration-allow-skips",
+  "kind": "function",
+  "description": "allow-skips",
+  "function": {
+    "python": "parity_wrappers.ps7_sweep_governing_version_enumeration",
+    "rust_op": "pure_state.sweep_governing_version_enumeration",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "WORKFLOW_V2_3_PLAN.md": "plan review \"1\", \"2.1\"",
+      "c.md": "plan review \"1\", \"2.1\""
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

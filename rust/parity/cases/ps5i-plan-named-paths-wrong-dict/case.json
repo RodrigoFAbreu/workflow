@@ -1,0 +1,21 @@
+{
+  "id": "ps5i-plan-named-paths-wrong-dict",
+  "kind": "function",
+  "description": "wrong-dict",
+  "function": {
+    "python": "workflow_state.plan_named_paths",
+    "rust_op": "pure_state.plan_named_paths",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "a": 1
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
