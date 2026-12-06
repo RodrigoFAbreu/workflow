@@ -2,8 +2,9 @@
 //! 3.14 (`tests/data/pyargparse_probes.json`, written by `rust/codegen/gen_pyargparse_probes.py`
 //! from the REAL parser objects of `scripts/workflow_state.py` and `scripts/workflow_protocol.py`
 //! plus synthetic parsers). Every probe compares byte for byte: the namespace and extras, or
-//! stdout, stderr and the exit status, or the message the `error()` override raises. The
-//! `textwrap` and `can_colorize` probes check the two helpers on their own.
+//! stdout, stderr and the exit status, or the message the `error()` override raises; a colour
+//! probe (`"colour": true`, recorded under `PYTHON_COLORS=1`) builds its parser with
+//! `.colorize(true)`. The `textwrap` and `can_colorize` probes check the two helpers on their own.
 //!
 //! `probe_set_is_the_generated_one` regenerates the file and compares it with the committed
 //! one; it skips with a message without CPython 3.14 (a failure when CI is "true").
@@ -144,7 +145,7 @@ fn every_probe_matches_cpython() {
     for (n, probe) in probes.iter().enumerate() {
         let spec = &specs[s(&probe["parser"])];
         let prog = probe["prog"].as_str().unwrap_or_else(|| s(&spec["prog"]));
-        let parser = build(spec, prog);
+        let parser = build(spec, prog).colorize(probe["colour"] == true);
         let argv: Vec<String> = probe["argv"]
             .as_array()
             .unwrap()
@@ -166,8 +167,8 @@ fn every_probe_matches_cpython() {
         let got = outcome(&parser, s(&probe["call"]), &argv, &env);
         if got != probe["outcome"] {
             failures.push(format!(
-                "probe {n} {}: {argv:?} columns {:?} prog {prog:?}\n  want {}\n  got  {}",
-                probe["parser"], env.columns, probe["outcome"], got
+                "probe {n} {}: {argv:?} columns {:?} prog {prog:?} colour {}\n  want {}\n  got  {}",
+                probe["parser"], env.columns, probe["colour"], probe["outcome"], got
             ));
         }
     }

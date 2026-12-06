@@ -46,7 +46,8 @@ match p.parse_args(&argv, &FormatEnv::from_process()) {
   `ArgValue::{Str, Int(PyInt), Path(raw)}` (`str(Path(raw))` is `pyfmt::py_path_str(raw)`).
 - `format_usage` and `format_help`; `operation_hint(argv, parser)`, the protocol's
   `_operation_hint` (the first argv token equal to a subcommand name, even an option's value);
-  `would_colorize(env, stdout_is_tty)`, `_colorize.can_colorize` (below).
+  `would_colorize(env, stdout_is_tty)`, `_colorize.can_colorize` (below), and
+  `can_colorize_stdout()` for the process; `.colorize(bool)` on the parser (below).
 
 ## Supported features
 
@@ -114,15 +115,31 @@ arguments added after `add_subparsers` (they panic), `exit_on_error=False`, `par
 
 ## Domain (environment)
 
-- **Colour.** 3.14 defaults `color=True` and colours the usage and help when
-  `_colorize.can_colorize()` holds for `sys.stdout`: `PYTHON_COLORS=0`/`1` decides, else a
-  non-empty `NO_COLOR` turns it off, a non-empty `FORCE_COLOR` on, `TERM=dumb` off, else
-  stdout is a terminal. The emulation never colours. `would_colorize` ports the check
-  (checked against `can_colorize` over 480 environments) so a caller can name the refusal.
+- **Colour (slice 5g-3b).** 3.14 defaults `color=True`, and each formatter asks
+  `_colorize.can_colorize()` with no file, so `sys.stdout` decides, also for the usage an
+  error prints on stderr: `PYTHON_COLORS=0`/`1` decides, else a non-empty `NO_COLOR` turns it
+  off, a non-empty `FORCE_COLOR` on, `TERM=dumb` off, else stdout is a terminal.
+  `would_colorize` ports the check (checked against `can_colorize` over 480 environments) and
+  `can_colorize_stdout()` applies it to the process (its environment, read lossily, and
+  `IsTerminal` of stdout). `ArgumentParser::colorize(bool)` takes the answer (default `false`,
+  so existing callers stay plain): the usage and help then carry the default theme's
+  `Argparse` codes exactly where CPython puts them (`usage:`, `prog`, each usage part's option
+  and metavar, the `options:` heading, each invocation's option strings and metavar), and every
+  width is measured on the text without its codes (`_decolor`, only when colouring, as CPython
+  uses the identity otherwise). The message line of an error stays plain. `decolor` removes the
+  codes in `ANSIColors`' class order, where CPython iterates a `set` in string-hash order; the
+  order matters only for a text in which removing one code joins another
+  (`\x1b[\x1b[0m1m`), and the Workflow parsers' texts hold no escape character. 1,326
+  colour probes (recorded with `PYTHON_COLORS=1`, cross-checked against real runs of the script
+  under `PYTHON_COLORS=1` and `FORCE_COLOR=1`) pin it, with progs that hold escape codes
+  coloured and plain.
 - **Width.** `HelpFormatter` takes `shutil.get_terminal_size().columns - 2`. `COLUMNS` is
   read with `int()` (Unicode digits, underscores, blanks); a missing, invalid, zero or
   negative value queries the terminal of stdout. The domain is stdout not a terminal, so that
-  falls back to 80. `FormatEnv::from_process()` reads `COLUMNS` (non-UTF-8 is invalid);
+  falls back to 80. On a terminal (with `COLUMNS` unset) CPython uses the terminal's width,
+  which needs `ioctl(TIOCGWINSZ)`; the emulation has no `unsafe` call for it (D-020) and keeps
+  80, so a coloured help on a terminal can wrap differently (out of the parity domain: no
+  case runs on a terminal; a `rust-post-port` issue tracks it). `FormatEnv::from_process()` reads `COLUMNS` (non-UTF-8 is invalid);
   values past 10**15 behave as 10**15, which changes nothing, as every text the formatter
   measures is far shorter.
 - **`suggest_on_error`** defaults to `False` in 3.14: no "maybe you meant".
