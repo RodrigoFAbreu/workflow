@@ -696,8 +696,12 @@ reached through the end of the 5e dispatch). The Python wrappers are `g5f_*` and
   `-true`, `-false`, `-huge`, `-big`, `-negative`, `-nul`, `-unicode`, `-quote(s)`, `-newline`, `-tab`,
   `-backslash`, `-colon`, `-glob`, `-dot`, `-dash`, `-symlink`, `-literal`, `-bytes-*`, `-utf8`,
   `-utf16`, `-utf32`, `-bom`, `-crlf`, `-unhashable`), is a `-key-order` or `-native` case, or is the
-  only case that kills a mutant (8 cases). The set holds 16 `git5f-native-*` twins of GP-3 cases
-  and 28 `*-key-order` twins. Python coverage of the 28 functions (line and arc trace of the Python
+  only case that kills a mutant (8 cases). The cross-review of #332 restored
+  `git5f-native-eg-tech-status-no-cause` (the trim had dropped it) and added four regression cases
+  (`git5f-promote-items-list-id-int`, `-neg`, `-true`: a list of work items indexed by an `int` id,
+  which the Python writes back through the same list; `git5f-floor-commit-working-floor-removed`,
+  below), so 647 cases are committed. The set holds 16 `git5f-native-*` twins of GP-3 cases and
+  28 `*-key-order` twins. Python coverage of the 28 functions (line and arc trace of the Python
   side of every case, nested functions included, header lines of compound statements counted): 698 of
   701 statements and 1098 arcs with the full set, and the same 698 and 1098 after the trim (the three
   are above). 166 hand-written Rust mutants (operators, boundaries, type checks, order, refusal
@@ -712,6 +716,16 @@ reached through the end of the 5e dispatch). The Python wrappers are `g5f_*` and
   reading a non-dict working state's floor as `None` through the failed `.get` (the Python's
   `isinstance` gives the same `None`); and `gate_policy_adoption_preview`'s `head_commit` test
   (without a `HEAD` commit the file always differs from `HEAD`, which refused just before).
+- **A refused floor commit stays on HEAD (as in the Python).** With the working state's
+  `gate_policy_floor` key removed, `record_gate_policy_floor` re-adds the committed record as the last
+  key, the reordered file stages, the commit is made, and `validate_gate_policy_floor_commit` refuses
+  it (`state diff changes []`), leaving HEAD moved. Workflow 2.29.19 does the same on a canonical
+  `HEAD` state; the port reproduces it (`git5f-floor-commit-working-floor-removed`) and #333 tracks
+  the fix after cutover.
+- **Write-back of the promoted item.** `promote_legacy_work_item` writes the new fields through the
+  path the read took (`py_getitem`: a dict by a `str` key, a list by an `int` index, negative from
+  the end), never assuming a dict; the subject of a floor commit slices the digest as
+  `floor['digest'][:12]` does (a list sliced, a dict `KeyError`, any other non-`str` `TypeError`).
 - **Unit tests.** `tests/git_transitions_5f_calls.rs` pins the argv and the removed pathspec
   variables of the snapshot's and the staging's git calls; `tests/git_transitions_5f_pure.rs` the
   plan predicate's matrix, the plan dict's field order and the staging-mode refusal.

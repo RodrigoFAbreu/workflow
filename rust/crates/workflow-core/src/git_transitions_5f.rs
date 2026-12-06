@@ -1019,6 +1019,26 @@ pub fn verify_implementation_provenance_recovery(
 // the legacy promotion
 // ---------------------------------------------------------------------------------------------
 
+/// `container[key]` for an assignment through it, on the path [`py_getitem`] read: a dict by a
+/// `str` key, a list by an `int` (or `bool`) index, negative from the end. `None` when that path
+/// does not exist (the read before it already raised Python's error for every such input).
+fn item_mut<'a>(container: &'a mut Value, key: &Value) -> Option<&'a mut Value> {
+    match container {
+        Value::Object(m) => m.get_mut(key.as_str()?),
+        Value::Array(items) => {
+            let index = match key {
+                Value::Bool(b) => i64::from(*b),
+                Value::Number(n) => n.as_i64()?,
+                _ => return None,
+            };
+            let len = i64::try_from(items.len()).ok()?;
+            let at = if index < 0 { index + len } else { index };
+            items.get_mut(usize::try_from(at).ok()?)
+        }
+        _ => None,
+    }
+}
+
 /// `promote_legacy_work_item(state, repo_root, work_item_id=..., required_active_milestone_substring=...,
 /// artifacts_path=..., now=...)` (workflow_state.py:18844): a `LEGACY_READY` entry whose branch
 /// reconciles and whose legacy technical approval is still current becomes the active
@@ -1079,27 +1099,28 @@ pub fn promote_legacy_work_item(
         ));
     }
     let mut new_state = state.clone();
-    let key = work_item_id
-        .as_str()
-        .expect("found as a key of a decoded dict")
-        .to_owned();
-    if let Value::Object(top) = &mut new_state {
-        top.insert("active_work_item_id".into(), work_item_id.clone());
-        let item = top
-            .get_mut("work_items")
-            .and_then(Value::as_object_mut)
-            .and_then(|m| m.get_mut(&key))
-            .and_then(Value::as_object_mut)
-            .expect("the item read above");
-        item.insert("governing_workflow_version".into(), sv("2.1"));
-        item.insert("phase".into(), sv("AWAITING_FUNCTIONAL_REVIEW"));
-        let revision = item
-            .get("state_revision")
-            .cloned()
-            .unwrap_or_else(|| Value::from(1));
-        item.insert("state_revision".into(), plus_one(&revision)?);
-        item.insert("last_transition".into(), now.clone());
-    }
+    let not_found = || {
+        Error::builtin(
+            "RuntimeError",
+            "the promoted work item vanished from the copied state",
+        )
+    };
+    let Value::Object(top) = &mut new_state else {
+        return Err(not_found());
+    };
+    top.insert("active_work_item_id".into(), work_item_id.clone());
+    let items = top.get_mut("work_items").ok_or_else(not_found)?;
+    let item = item_mut(items, work_item_id)
+        .and_then(Value::as_object_mut)
+        .ok_or_else(not_found)?;
+    item.insert("governing_workflow_version".into(), sv("2.1"));
+    item.insert("phase".into(), sv("AWAITING_FUNCTIONAL_REVIEW"));
+    let revision = item
+        .get("state_revision")
+        .cloned()
+        .unwrap_or_else(|| Value::from(1));
+    item.insert("state_revision".into(), plus_one(&revision)?);
+    item.insert("last_transition".into(), now.clone());
     Ok(new_state)
 }
 
@@ -1199,4 +1220,24 @@ pub fn ingest_feedback_only_verdict(
         ("advisory", Value::Null),
         ("feedback_written", Value::Bool(written)),
     ]))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn an_item_is_written_back_on_the_path_python_read() {
+        let mut d = json!({"wi": {"a": 1}});
+        assert_eq!(item_mut(&mut d, &json!("wi")), Some(&mut json!({"a": 1})));
+        assert_eq!(item_mut(&mut d, &json!(5)), None);
+        let mut l = json!([{"a": 0}, {"a": 1}]);
+        assert_eq!(item_mut(&mut l, &json!(0)).unwrap()["a"], 0);
+        assert_eq!(item_mut(&mut l, &json!(-1)).unwrap()["a"], 1);
+        assert_eq!(item_mut(&mut l, &json!(true)).unwrap()["a"], 1);
+        assert_eq!(item_mut(&mut l, &json!(-3)), None);
+        assert_eq!(item_mut(&mut l, &json!(2)), None);
+        assert_eq!(item_mut(&mut l, &json!("0")), None);
+    }
 }
