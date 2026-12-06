@@ -1,0 +1,26 @@
+{
+  "id": "protocol-p1-covers-phase-unhashable-nestedlist",
+  "kind": "function",
+  "description": "phase-unhashable-nestedlist",
+  "function": {
+    "python": "parity_wrappers.protocol_row_covers",
+    "rust_op": "protocol.row_covers",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "5",
+    [
+      [
+        "a",
+        "b"
+      ]
+    ],
+    "2.2"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

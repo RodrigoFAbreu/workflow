@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p1-edge-action-negzero",
+  "kind": "function",
+  "description": "action-negzero",
+  "function": {
+    "python": "workflow_protocol.edge_is_legal",
+    "rust_op": "protocol.edge_is_legal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    0,
+    null,
+    null,
+    "2.2"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

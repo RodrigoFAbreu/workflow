@@ -1,0 +1,31 @@
+{
+  "id": "protocol-p1-render-args-mixed-keys-sort-typeerror",
+  "kind": "function",
+  "description": "args-mixed-keys-sort-typeerror",
+  "function": {
+    "python": "workflow_protocol.render_action",
+    "rust_op": "protocol.render_action",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "implementation.checkpoint",
+    "wi-1"
+  ],
+  "kwargs": {
+    "arguments": [
+      [
+        1,
+        "y"
+      ],
+      [
+        "a",
+        2
+      ]
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p1-edge-nonetarget-other-source",
+  "kind": "function",
+  "description": "nonetarget-other-source",
+  "function": {
+    "python": "workflow_protocol.edge_is_legal",
+    "rust_op": "protocol.edge_is_legal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "plan.author",
+    "PLANNING",
+    null,
+    "2.2"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

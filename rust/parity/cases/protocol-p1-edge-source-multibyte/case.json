@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p1-edge-source-multibyte",
+  "kind": "function",
+  "description": "source-multibyte",
+  "function": {
+    "python": "workflow_protocol.edge_is_legal",
+    "rust_op": "protocol.edge_is_legal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "plan.author",
+    "é２.２",
+    "AWAITING_LOCAL_PLAN_REVIEW",
+    "2.1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,20 @@
+{
+  "id": "protocol-p1-render-id-reviewpresolve-block",
+  "kind": "function",
+  "description": "id-reviewpresolve-block",
+  "function": {
+    "python": "workflow_protocol.render_action",
+    "rust_op": "protocol.render_action",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "review.resolve_block",
+    "wi-1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

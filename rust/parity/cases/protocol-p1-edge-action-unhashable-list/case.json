@@ -1,0 +1,24 @@
+{
+  "id": "protocol-p1-edge-action-unhashable-list",
+  "kind": "function",
+  "description": "action-unhashable-list",
+  "function": {
+    "python": "workflow_protocol.edge_is_legal",
+    "rust_op": "protocol.edge_is_legal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "x"
+    ],
+    null,
+    null,
+    "2.2"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

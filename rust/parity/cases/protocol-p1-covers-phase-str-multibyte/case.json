@@ -1,0 +1,21 @@
+{
+  "id": "protocol-p1-covers-phase-str-multibyte",
+  "kind": "function",
+  "description": "phase-str-multibyte",
+  "function": {
+    "python": "parity_wrappers.protocol_row_covers",
+    "rust_op": "protocol.row_covers",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "5",
+    "é２.２",
+    "2.2"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
