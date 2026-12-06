@@ -21,6 +21,10 @@ Usage:
 A Rust test (`tables::tests`) regenerates both with `--print` and compares them
 to the committed files, so a change to workflow_state.py that is not mirrored
 fails the Rust tests. Python standard library only.
+
+Reads the release source (`payload/scripts/`), not the installed `scripts/` the
+parity harness runs: between a payload change and its installation the two
+differ (rust/parity/README.md, "Which Python tree").
 """
 import ast
 import pathlib
