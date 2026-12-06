@@ -1,0 +1,28 @@
+{
+  "id": "git5f-interval-not-a-repository",
+  "kind": "function",
+  "description": "interval-not-a-repository",
+  "function": {
+    "python": "parity_wrappers.g5f_verify_implementation_provenance_interval",
+    "rust_op": "git.verify_implementation_provenance_interval",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_item_id": "wi",
+      "reviewed_implementation_head": "abc",
+      "implementation_revision": 1,
+      "work_item_type": "process",
+      "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+      "governing_workflow_version": "2.2"
+    },
+    "base"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

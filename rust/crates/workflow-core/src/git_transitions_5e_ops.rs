@@ -720,7 +720,7 @@ pub fn dispatch(
                 .map(|(outcome, cid, token)| Value::Array(vec![lc::sv(outcome), cid, token])),
             )
         }
-        _ => return crate::state_io_ops::dispatch(op, args, kwargs),
+        _ => return crate::git_transitions_5f_ops::dispatch(op, args, kwargs),
     };
     Ok(Some(f))
 }

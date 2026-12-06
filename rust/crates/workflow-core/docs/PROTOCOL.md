@@ -76,18 +76,33 @@ A tuple is emitted (`Remedy::Static`). A lambda is code: the three rows that
 have one (5, 6 and 6a) are `Remedy::Callable`, written by hand in
 `protocol_lookup::callable_remedy`, and the generator EVALUATES the real lambda
 at every pair the row covers (`remedy_by_pair`, 12 + 27 + 3 values), so a test
-holds the hand-written copy to the real one.
+holds the hand-written copy to the real one. Those values cover only the pairs
+the row covers, so the generator also emits `CALLABLE_REMEDY_FINGERPRINTS`, the
+sha256 of each lambda's exact source text (its `ast.Lambda` node in the module
+file); `protocol_lookup::CALLABLE_REMEDY_PINS` pins the digests the hand-written
+copies were written against. A changed lambda fails the freshness test, and
+after `--write` the pin test, until its copy is rewritten and its pin updated.
 
 Checks, in `tests/protocol_catalogue.rs`: the committed file equals `--print`
 (freshness: a new Workflow release that changes the tables fails it until
-`--write` runs in the install pull request); `--verify` passes (the sizes of the
-Phase 0 note, `covers` for every pair, `AUTOMATIC_EMISSIONS` recomputed from the
+`--write` runs in the install pull request); `--verify` passes (the full key
+set of every `ACTIONS` spec, `EDGES` entry and edge, `CONDITION_CALLS` call and
+the attributes of every `Row` equal the sets the emitter handles, so a key or
+attribute a new release adds fails instead of being dropped in silence; every
+`invocation` is a template whose only field is a bare `{id}` with no `{{`/`}}`
+escape, since the Rust renders `str.format` with `.replace("{id}", ..)`; the
+sizes of the Phase 0 note, `covers` for every pair, `AUTOMATIC_EMISSIONS` recomputed from the
 rows, `ROW_IDS` equals the keys of `ROWS_BY_ID`, the two generators agree on
 which constants the catalogue file covers, the committed file equals the live
 module); and the COMPILED tables equal `--json`, which reads the module objects
 directly and not through the emitter, so an emitter that renders a table wrongly
 fails there. `callable_remedies_equal_the_evaluated_ones` is the hand-written
-lambdas against `remedy_by_pair`.
+lambdas against `remedy_by_pair`, `callable_remedy_pins_equal_the_generated_fingerprints`
+the pins against the fingerprints, and `covers_accepts_exactly_the_pairs` holds
+`row_covers` to every pair of the row and to the rejection of every other pair
+of the names the catalogue uses (swapped pairs included). The generator runs
+with `PYTHONHASHSEED=0`; its output does not depend on the seed (frozensets are
+sorted before they are written).
 
 ### Hand-written: `src/protocol_lookup.rs`
 
@@ -118,10 +133,18 @@ Already ported and reused: `pyfmt::ops::{py_key, PyDict, py_sort_by_key}`,
 
 `render_action` result keys: a key of `arguments` that is not a `str` is held as
 its `json.dumps` text, the form `DIV-NONSTR-KEYS` already describes (D-007,
-D-011): `1` as `"1"`, `None` as `"null"`, `True` as `"true"`. The predicates
-only pass dicts with `str` keys, so no real decision reaches it; the cases pin
-the single-key forms, which agree, and none pins an order or a collision that the
-register entry says differs.
+D-011): `1` as `"1"`, `None` as `"null"`, `True` as `"true"`. No real decision
+reaches it: the four call sites pass no arguments, the predicates' `str`-keyed
+dicts, or the `arguments` of a decision read from JSON (`str` keys only); the
+register entry's part (c) names them. The ordinary cases pin the forms that
+agree: single non-`str` keys, several int keys whose numeric order is their text
+order (`protocol-p1-render-args-int-keys-ordered-by-text`), the `True`/`1`
+collision (`-true-and-1-keys`) and the sort `TypeError` of mixed int and `str`
+keys (`-mixed-keys-sort-typeerror`). The one form that differs, int keys whose
+numeric order is not their text order (`10` and `9`: the harness frame orders
+Python's by value and the port's by text), is the divergence case
+`protocol-p1-render-args-int-keys-10-9-order-divergence` (`DIV-NONSTR-KEYS`,
+recorded on both sides).
 
 ### Parity
 
@@ -135,8 +158,11 @@ installation pull request, like the other release-bound outputs.
 
 ### Evidence of slice P1
 
-- **Cases.** 539 function cases (`protocol-p1-*`): `phase` 50, `edge` 111, `render`
-  129, `covers` 60, `remedy` 186, `describe` 3. The full pre-trim set was 1065 (commit
+- **Cases.** 549 function cases (`protocol-p1-*`): `phase` 50, `edge` 117, `render`
+  130, `covers` 63, `remedy` 186, `describe` 3; 539 after the trim plus 10 from the
+  Controller lane's cross-review (three falsy sources of `plan.start`, three swapped
+  pairs, three versions with surrounding whitespace on a real edge, and the
+  `DIV-NONSTR-KEYS` divergence case). The full pre-trim set was 1065 (commit
   "record the full pre-trim parity case set"); the trim keeps every boundary-value case
   (null, bool, int, big int, empty, multibyte, control characters, trailing whitespace,
   list, dict), at most three ordinary cases per output template, every case a branch arc
@@ -144,21 +170,46 @@ installation pull request, like the other release-bound outputs.
 - **Arcs.** A `sys.monitoring` tracer (branch directions, line hits, raise sites by
   exception class and message template, and the `json.dumps` sort error) over the Python
   functions and the three row lambdas finds 98 arcs in the full set; the kept set covers
-  the same 98.
+  the same 98, and so does the current set.
 - **Mutants.** 58 Rust mutants of `protocol_lookup.rs` and `protocol_ops.rs` (inverted and
   swapped conditions, `&&`/`||`, hash order, short-circuit order, falsy handling, `True` vs
   `1`, error text, case-insensitive matching, a dropped hash check, argument order). The
   full set kills 57 and the kept set the same 57: no mutant is killed only by a dropped
   case. The survivor reads `arguments` as a third positional argument, which Python
   refuses with an arity `TypeError`; arity errors of the shim ops are outside the parity
-  domain (every case is called as Python's signature allows).
+  domain (every case is called as Python's signature allows). The cross-review added three
+  mutants neither set killed (`same-phase-none-falsy`: a falsy source taken for "no item";
+  `covers-swapped-pair`: `(version, phase)` accepted; `edge-version-trimmed`: the version
+  compared after a trim); the ten added cases kill all three, and the current set kills 60
+  of the 61 (the same survivor).
 - **Differential fuzz.** 20,000 random inputs per family (`phase`, `edge`, `render`,
   `covers`, `remedy`, `describe`), seed 20261206, Python in process against the Rust shim:
   0 mismatches. The inputs mix real vocabulary with mutated strings, `None`, bools, big
   ints, empty and multibyte text, lists and dicts; `render_action` arguments are dicts,
   pair lists and malformed pairs.
-- **Outside the domain.** `render_action` arguments with several keys of which one is
-  not a `str` (`DIV-NONSTR-KEYS`: ordering and collisions); floats; lone surrogates.
+- **Outside the domain.** `render_action` arguments with several non-`str` keys whose
+  harness-frame order differs (`DIV-NONSTR-KEYS`, pinned by its divergence case; the fuzzer
+  does not generate them); floats; lone surrogates.
+
+### Rerunning the evidence
+
+The tools are in `rust/parity/tools/protocol_p1/` and read this checkout's installed
+`scripts/`. Run each under the D-013 memory cap (`systemd-run --user --scope -q -p
+MemoryMax=5G -p MemorySwapMax=1G --`, `CARGO_BUILD_JOBS=4`) with `TMPDIR` and every output
+outside the repository; nothing they write is committed.
+
+- `arcs.py rust/parity/cases OUT.json` traces the `protocol-p1-*` cases and prints the
+  number of distinct arcs (98). Run it on the pre-trim set too (check it out from the
+  commit "record the full pre-trim parity case set" into a directory of its own) and
+  compare the two arc sets.
+- `run_mutants.py rust/parity/cases WORKDIR OUT.json [mutant ...]` copies `rust/` and
+  `scripts/` to WORKDIR, applies each mutant of `mutants.py` there in turn, rebuilds the
+  shim and records which `protocol-p1-*` cases each one kills (a divergence case is held
+  to `expected-rust/`); a mutant with an empty list survives (60 of 61 killed). Run it
+  on the pre-trim set as well: no mutant may be killed only by a dropped case.
+- `fuzz.py FAMILY N SEED` (FAMILY `phase`, `edge`, `render`, `covers`, `remedy`,
+  `describe`; N at most 20,000; seed 20261206 above) needs the debug shim
+  (`cargo build`) and prints the mismatch count; wrap it in `timeout`.
 
 ## Slice P2: the pure helpers and the exception domain
 

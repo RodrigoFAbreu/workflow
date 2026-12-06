@@ -139,6 +139,22 @@ pub fn verify_staged_blob_sha256(
     rel_path: &str,
     expected_sha256: &str,
 ) -> Result<(), Error> {
+    verify_staged_blob_sha256_value(
+        git,
+        repo_root,
+        rel_path,
+        &serde_json::Value::String(expected_sha256.to_owned()),
+    )
+}
+
+/// [`verify_staged_blob_sha256`] with the pinned sha256 as decoded (a journal's
+/// `fifth_member_sha256`, any JSON value): compared with Python's `!=`, formatted with `str()`.
+pub fn verify_staged_blob_sha256_value(
+    git: &dyn GitRunner,
+    repo_root: &Path,
+    rel_path: &str,
+    expected_sha256: &serde_json::Value,
+) -> Result<(), Error> {
     let content = run_bytes(
         git,
         &["git", "show", &format!(":0:{rel_path}")],
@@ -147,12 +163,13 @@ pub fn verify_staged_blob_sha256(
         None,
     )?;
     let actual = sha256_hex(&content);
-    if actual != expected_sha256 {
+    if !crate::pyfmt::py_eq(&serde_json::Value::String(actual.clone()), expected_sha256) {
         return Err(Error::workflow(
             "StagedBlobMismatchError",
             format!(
                 "{rel_path}: staged blob sha256 {actual} does not match the sha256 \
-                 {expected_sha256} pinned before staging"
+                 {} pinned before staging",
+                crate::pyfmt::py_str_value(expected_sha256)
             ),
         ));
     }

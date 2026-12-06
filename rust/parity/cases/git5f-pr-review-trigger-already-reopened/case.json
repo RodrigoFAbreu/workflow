@@ -1,0 +1,101 @@
+{
+  "id": "git5f-pr-review-trigger-already-reopened",
+  "kind": "function",
+  "description": "pr-review-trigger-already-reopened",
+  "function": {
+    "python": "parity_wrappers.g5f_begin_pr_review",
+    "rust_op": "git.begin_pr_review",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "2026-02-02T00:00:00Z"
+  ],
+  "kwargs": {
+    "run": {
+      "stdout": "[{\"number\": 7, \"url\": \"https://github.com/o/n/pull/7\", \"state\": \"OPEN\", \"headRefOid\": \"{{sha:HEAD}}\", \"reviewDecision\": \"CHANGES_REQUESTED\", \"reviews\": [{\"id\": \"R1\", \"author\": {\"login\": \"o\"}, \"authorAssociation\": \"OWNER\", \"state\": \"CHANGES_REQUESTED\", \"body\": \"fix x\", \"commit\": {\"oid\": \"{{sha:HEAD}}\"}}], \"statusCheckRollup\": [{\"name\": \"t\", \"conclusion\": \"SUCCESS\"}]}]",
+      "owner_stdout": "{\"isInOrganization\":false}\n"
+    },
+    "resolve": {
+      "path": "/canned/gh",
+      "sha256": "abababababababababababababababababababababababababababababababab"
+    },
+    "setup": [
+      {
+        "git": [
+          "remote",
+          "add",
+          "origin",
+          "https://github.com/o/n.git"
+        ]
+      },
+      {
+        "write": "docs/ai-workflow/WORKFLOW_STATE.json",
+        "text": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_id\": \"wi\",\n      \"work_item_type\": \"process\",\n      \"base_commit\": \"741aa7cbe1057a6f5d4b151c28d8d1c0816f11dc\",\n      \"phase\": \"AWAITING_FUNCTIONAL_REVIEW\",\n      \"governing_workflow_version\": \"2.2\",\n      \"registry_path\": null,\n      \"technical_approval\": {\n        \"status\": \"CURRENT\",\n        \"basis\": \"POLICY_SATISFIED\",\n        \"reviewed_content_commit\": \"07dd1658d679697350556109775d849350f0677b\",\n        \"approved_review_content_id\": \"41753dc18c3ac6a06bca005d73401611769e56d8553ec519746566c0a2eb32a1\",\n        \"recorded_at\": \"2026-01-01T00:00:00Z\"\n      },\n      \"gate_evidence\": {\n        \"functional\": {},\n        \"pr\": null,\n        \"pr_reported\": {\n          \"pr\": {\n            \"number\": 7,\n            \"url\": \"https://github.com/o/n/pull/7\"\n          },\n          \"state\": \"open\",\n          \"head\": \"89df866f9e8411e61079faafb287d75906bc2846\",\n          \"review_decision\": \"CHANGES_REQUESTED\",\n          \"reviewed_head\": \"89df866f9e8411e61079faafb287d75906bc2846\",\n          \"checks\": {\n            \"state\": \"success\",\n            \"failing\": []\n          },\n          \"review_id\": \"R1\",\n          \"findings\": \"fix x\",\n          \"identity_at_head\": \"41753dc18c3ac6a06bca005d73401611769e56d8553ec519746566c0a2eb32a1\",\n          \"observed_at\": \"2026-02-01T00:00:00Z\",\n          \"ingest_seq\": 1,\n          \"repository\": \"o/n\",\n          \"queried_commit\": \"07dd1658d679697350556109775d849350f0677b\",\n          \"provenance\": {\n            \"source\": \"workflow_gh\",\n            \"fetched_by\": {\n              \"name\": \"workflow-gh\",\n              \"version\": \"pr-list-v1\"\n            },\n            \"fetched_at\": \"2026-02-01T00:00:00Z\",\n            \"raw_sha256\": \"4de21a62b011ecfce918d4877595b2af67785c4e40a96ce98f3b1639cf9c6751\",\n            \"run_ref\": null,\n            \"gh_path\": \"/canned/gh\",\n            \"gh_sha256\": \"abababababababababababababababababababababababababababababababab\",\n            \"owner_argv\": [\n              \"/canned/gh\",\n              \"repo\",\n              \"view\",\n              \"o/n\",\n              \"--json\",\n              \"isInOrganization\"\n            ],\n            \"owner_type\": \"User\",\n            \"owner_raw_sha256\": \"2e3ece538abfb76d23915a59e3bc9c91a4b582cb4eec30657aea731401a5f4b4\"\n          },\n          \"fact_id\": \"1a694aaa5cffd82ddab7ec9d452770c14c144c1a435f759079afa9d36db8782f\"\n        },\n        \"pr_keys\": {\n          \"reopened_for\": [\n            \"[7,\\\"changes_requested\\\",\\\"89df866f9e8411e61079faafb287d75906bc2846\\\",\\\"89df866f9e8411e61079faafb287d75906bc2846\\\",\\\"R1\\\"]\"\n          ],\n          \"applied\": [],\n          \"ingest_seq\": 1\n        }\n      },\n      \"reopenings\": [\n        {\n          \"n\": 1,\n          \"at\": \"2026-02-01T00:00:00Z\",\n          \"from_phase\": \"AWAITING_FUNCTIONAL_REVIEW\",\n          \"cause\": \"changes_requested\",\n          \"pr_number\": 7,\n          \"pr_head\": \"89df866f9e8411e61079faafb287d75906bc2846\",\n          \"fact_id\": \"1a694aaa5cffd82ddab7ec9d452770c14c144c1a435f759079afa9d36db8782f\",\n          \"key\": \"[7,\\\"changes_requested\\\",\\\"89df866f9e8411e61079faafb287d75906bc2846\\\",\\\"89df866f9e8411e61079faafb287d75906bc2846\\\",\\\"R1\\\"]\"\n        }\n      ],\n      \"state_revision\": 2,\n      \"last_transition\": \"2026-02-01T00:00:00Z\"\n    }\n  }\n}\n"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n",
+          "src/a.py": "a0\n",
+          "docs/x.md": "x\n"
+        },
+        "message": "c0\n",
+        "tag": "v0"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "docs/plan.md": "# Plan (Revision 3)\n\nbody\n",
+          "docs/registry.json": "{\n  \"work_item_id\": \"wi\",\n  \"plan_revision\": 3,\n  \"checkpoints\": [\n    {\n      \"id\": \"CP1\"\n    },\n    {\n      \"id\": \"CP2\",\n      \"depends_on\": [\n        \"CP1\"\n      ]\n    }\n  ]\n}\n",
+          "docs/mapping.json": "{\n  \"work_item_id\": \"wi\"\n}\n",
+          "docs/ai-workflow/registry/wi-artifacts.json": "{\n  \"work_item_id\": \"wi\",\n  \"schema_version\": 2,\n  \"plan_stage\": {\n    \"protected_paths\": [\n      \"docs/plan.md\",\n      \"docs/registry.json\",\n      \"docs/mapping.json\"\n    ],\n    \"excluded_paths\": {\n      \"docs/ai-workflow/WORKFLOW_STATE.json\": \"state\",\n      \"docs/other.md\": \"other\"\n    },\n    \"excluded_prefixes\": {\n      \"docs/ai-workflow/registry/\": \"declarations\",\n      \"app/\": \"product\"\n    }\n  },\n  \"implementation_stage\": {\n    \"protected_paths\": {\n      \"src/a.py\": \"code\"\n    },\n    \"protected_prefixes\": {\n      \"src/\": \"code\",\n      \"tests/\": \"tests\"\n    },\n    \"excluded_paths\": {\n      \"docs/x.md\": \"doc\"\n    },\n    \"excluded_prefixes\": {\n      \"docs/\": \"docs\",\n      \".ai-review/\": \"bundles\"\n    }\n  }\n}\n",
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {}\n}\n"
+        },
+        "message": "c1\n"
+      },
+      {
+        "id": "t1",
+        "files": {
+          "src/a.py": "a1\n"
+        },
+        "message": "t1\n",
+        "branch": "twin"
+      },
+      {
+        "id": "c2",
+        "files": {
+          "src/a.py": "a1\n"
+        },
+        "message": "c2\n",
+        "branch": "main"
+      },
+      {
+        "id": "c3",
+        "files": {
+          "docs/x.md": "x3\n"
+        },
+        "message": "c3\n"
+      },
+      {
+        "id": "c4",
+        "files": {
+          "src/a.py": "a4\n"
+        },
+        "message": "c4\n",
+        "branch": "ahead"
+      }
+    ],
+    "checkout": "main"
+  }
+}

@@ -480,26 +480,3 @@ fn the_answers_their_key_order_and_the_git_calls_are_the_python_ones() {
         answer("keys")
     );
 }
-
-#[test]
-fn the_gate_status_stand_in_names_the_function() {
-    let seam = g::GateStatusNotPorted;
-    let root = Path::new(".");
-    for (name, r) in [
-        (
-            "plan_approval_gate_status",
-            seam.plan_approval_gate_status(root, &Value::Null, &Value::Null),
-        ),
-        (
-            "technical_approval_gate_status",
-            seam.technical_approval_gate_status(root, &Value::Null, &Value::Null),
-        ),
-    ] {
-        let e = r.unwrap_err();
-        assert_eq!(e.class_name(), "NotImplementedError");
-        assert_eq!(
-            e.message(),
-            format!("workflow_state.{name} is not ported (slices 5f/5g)")
-        );
-    }
-}

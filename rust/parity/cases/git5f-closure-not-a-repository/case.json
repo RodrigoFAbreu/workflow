@@ -1,0 +1,24 @@
+{
+  "id": "git5f-closure-not-a-repository",
+  "kind": "function",
+  "description": "closure-not-a-repository",
+  "function": {
+    "python": "parity_wrappers.g5f_prove_plan_approval_index_closure",
+    "rust_op": "git.prove_plan_approval_index_closure",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_item_id": "wi",
+      "expected_review_content_id": "60c795c75a17374755cecbf8d28cd8868b1dd67ae0c0ff78660bacbe0b32a1d8",
+      "base_commit": null
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

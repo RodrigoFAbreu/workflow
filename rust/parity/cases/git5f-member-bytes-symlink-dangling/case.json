@@ -1,0 +1,39 @@
+{
+  "id": "git5f-member-bytes-symlink-dangling",
+  "kind": "function",
+  "description": "member-bytes-symlink-dangling",
+  "function": {
+    "python": "parity_wrappers.g5f_plan_approval_member_bytes",
+    "rust_op": "git.plan_approval_member_bytes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "l"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "symlink": "l",
+        "to": "nowhere/é"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a.md": "a\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

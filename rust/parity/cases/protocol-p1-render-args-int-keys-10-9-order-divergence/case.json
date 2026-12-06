@@ -1,0 +1,32 @@
+{
+  "id": "protocol-p1-render-args-int-keys-10-9-order-divergence",
+  "kind": "function",
+  "description": "args-int-keys-10-9-order-divergence",
+  "function": {
+    "python": "workflow_protocol.render_action",
+    "rust_op": "protocol.render_action",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "implementation.checkpoint",
+    null
+  ],
+  "kwargs": {
+    "arguments": [
+      [
+        10,
+        "a"
+      ],
+      [
+        9,
+        "b"
+      ]
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "defect": "DIV-NONSTR-KEYS"
+}

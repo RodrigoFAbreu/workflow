@@ -1,0 +1,30 @@
+{
+  "id": "git5f-plan-reachable-current-differs",
+  "kind": "function",
+  "description": "plan-reachable-current-differs",
+  "function": {
+    "python": "parity_wrappers.g5f_plan_approval_gate_reachable",
+    "rust_op": "git.plan_approval_gate_reachable",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "APPROVE",
+    "2.2",
+    {
+      "review_content_id": "rc",
+      "LOCAL_MODEL_PLAN_REVIEW": {
+        "verdict": "APPROVE"
+      },
+      "MANUAL_EXTERNAL_PLAN_REVIEW": {
+        "verdict": "APPROVE"
+      }
+    },
+    "other"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

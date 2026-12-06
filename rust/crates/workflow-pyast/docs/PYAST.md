@@ -213,6 +213,10 @@ under `warnings.catch_warnings(record=True)` with the filter `"always"`.
   `ast.walk` visits (a name, an attribute, an alias, a module and level, a
   def's name, an argument name, a constant's type); the parse's exception is
   the exception frame.
+- A lone surrogate in the source text is outside the ops' domain: Python's
+  side answers `UnicodeEncodeError`, while the shim's request reader refuses
+  the input first (D-006). Production never reaches it, since
+  `_hardened_run` decodes git's output as strict UTF-8.
 
 `SyntaxError.text` and `.offset` are not answered: CPython reads the error line
 from the file named `filename` when that file exists on disk, the port from the

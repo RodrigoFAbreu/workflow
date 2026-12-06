@@ -202,6 +202,25 @@ pub fn row_covers(row: &RowMeta, phase: &Value, version: &Value) -> Result<bool,
     })
 }
 
+/// The sha256 of the source text of each Python lambda `callable_remedy` copies, as it was when
+/// the copy was written. The generated `CALLABLE_REMEDY_FINGERPRINTS` must equal these (test
+/// `callable_remedy_pins_equal_the_generated_fingerprints`): a changed lambda fails there until
+/// its copy below is rewritten and its digest updated here.
+pub const CALLABLE_REMEDY_PINS: &[(&str, &str)] = &[
+    (
+        "5",
+        "dd1405f527c2969dede5dfb3ee81e5c628f19231e95e26a35fb1090cd251c7eb",
+    ),
+    (
+        "6",
+        "a81877617010b91ad7beeb25f6d07a23d60745fc3bc39b14c35719b92209bb6a",
+    ),
+    (
+        "6a",
+        "45d5393ef82173bc78212822be7d1daf039bae24bee5cc972a85f153f085e4c4",
+    ),
+];
+
 /// The lambdas of the catalogue rows whose `remedy_commands` is callable (rows 5, 6 and 6a);
 /// `remedy_by_pair` in the generated table holds their value at every pair the row covers.
 fn callable_remedy(
@@ -262,16 +281,16 @@ fn sorted_strs(items: &[&str]) -> Value {
 
 /// `op_describe(repo_root, args)`: the `describe` operation's result. Neither argument is read.
 pub fn op_describe() -> Value {
-    let mut majors: Vec<i64> = vec![k::PROTOCOL_MAJOR];
-    if let Lit::Seq(items) = k::SUPPORTED_PROTOCOL_MAJORS {
-        majors = items
-            .iter()
-            .map(|m| match m {
-                Lit::Int(n) => *n,
-                _ => unreachable!("the supported majors are int"),
-            })
-            .collect();
-    }
+    let Lit::Seq(items) = k::SUPPORTED_PROTOCOL_MAJORS else {
+        unreachable!("SUPPORTED_PROTOCOL_MAJORS is a frozenset")
+    };
+    let mut majors: Vec<i64> = items
+        .iter()
+        .map(|m| match m {
+            Lit::Int(n) => *n,
+            _ => unreachable!("the supported majors are int"),
+        })
+        .collect();
     majors.sort_unstable();
     json!({
         "workflow_release": k::WORKFLOW_RELEASE,
