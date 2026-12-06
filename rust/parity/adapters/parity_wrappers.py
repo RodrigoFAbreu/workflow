@@ -3568,6 +3568,18 @@ def _protocol_call(func, *args):
         return _protocol_error_view(exc)
 
 
+# Builtin classes the two wrappers cannot build alike (str() of a KeyError is the repr of its
+# argument, the Unicode errors' and the SyntaxError family's str() read attributes __new__ leaves
+# unset, BaseExceptionGroup needs two arguments, the subprocess/json classes are not in the
+# modules searched below): refused on both sides with the same LookupError (protocol_ops.rs).
+_SPEC_REFUSED_CLASSES = frozenset({
+    "KeyError", "UnicodeDecodeError", "UnicodeEncodeError", "UnicodeTranslateError",
+    "SyntaxError", "IndentationError", "TabError", "_IncompleteInputError",
+    "BaseExceptionGroup", "SubprocessError", "CalledProcessError", "TimeoutExpired",
+    "JSONDecodeError",
+})
+
+
 def _captured_of(spec):
     """A `CalledProcessError`'s `stdout`/`stderr` (slice P3): `None`, a `str` (text mode) or
     `{"bytes": <Latin-1 string>}` (bytes mode)."""
@@ -3591,6 +3603,9 @@ def _exception_of(spec):
         for name, value in spec["attrs"].items():
             setattr(exc, name, value)
         return exc
+    if spec["class"] in _SPEC_REFUSED_CLASSES:
+        raise LookupError("exception class " + spec["class"]
+                          + " is outside the exception-spec domain of the parity wrappers")
     for module in (ws, fp, _gate_policy, _forge, _builtins):
         cls = getattr(module, spec["class"], None)
         if isinstance(cls, type) and issubclass(cls, BaseException):
