@@ -47,7 +47,8 @@ A node line is the class name, its location `l,c,el,ec` (byte columns) when the
 class has location attributes, and `field=value` for every field that is not an
 AST node: `~` None, `T`/`F` booleans, `E` Ellipsis, `n<int>`, `s<hex of UTF-8>` a
 str (surrogates kept), `b<hex>` bytes, `[...]` a list (`N` for a node), and for a
-Constant's value `i`, `f` or `c` for a number.
+Constant's number value `i<hex(int)>`, `f<float.hex()>` or `c<float.hex()>` of the
+imaginary part.
 
 `unicode` writes one line per check, for `tests/unicode_python.rs`:
 
@@ -295,11 +296,11 @@ def enc_const(v) -> str:
     if v is None or v is Ellipsis or isinstance(v, bool):
         return enc_val(v)
     if isinstance(v, int):
-        return "i"
+        return "i" + hex(v)
     if isinstance(v, float):
-        return "f"
+        return "f" + v.hex()
     if isinstance(v, complex):
-        return "c"
+        return "c" + v.imag.hex()
     return enc_val(v)
 
 

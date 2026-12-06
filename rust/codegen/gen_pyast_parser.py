@@ -19,7 +19,8 @@ pyast_grammar.py rebuilds the parts that decide names and numbers, and this
 script refuses to write anything unless the structure it computes is exactly
 grammar/parser_c_rules.txt. The C actions are translated by pyast_actions.py;
 an action it cannot translate needs an entry in pyast_action_overrides.txt (a
-missing or unused entry is an error).
+missing or unused entry is an error), and every helper the translated actions
+call must be a `pub fn` or `pub const` of src/actions.rs.
 
 Usage:
   gen_pyast_parser.py --write    rewrite the outputs
@@ -31,6 +32,7 @@ from __future__ import annotations
 
 import ast as pyast
 import pathlib
+import re
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -420,6 +422,12 @@ class Emitter:
                 self.leader(rule)
             else:
                 self.body(rule, f"r_{name}", memo=rule.memo)
+        text = "\n".join(self.out)
+        known = set(re.findall(r"^pub (?:fn|const) (\w+)", (ROOT / "src" / "actions.rs").read_text(encoding="utf-8"),
+                               re.M))
+        missing = sorted(set(re.findall(r"\bact::(\w+)", text)) - known)
+        if missing:
+            raise SystemExit(f"generated code calls helpers src/actions.rs does not define: {missing}")
         unused = set(self.overrides) - self.used_overrides
         if unused:
             raise SystemExit(f"{OVERRIDES.name}: entries for actions the grammar no longer has: {sorted(unused)}")

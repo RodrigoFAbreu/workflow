@@ -109,6 +109,57 @@ pub fn full() -> bool {
 /// reads no error text from a file).
 pub const FILENAME: &str = "/nonexistent/pyast-oracle/source.py";
 
+/// Python's `hex(int(literal))` for an int literal (underscores removed).
+fn int_hex(lit: &str) -> String {
+    let lower = lit.to_ascii_lowercase();
+    let (base, digits) = match lower.get(..2) {
+        Some("0x") => (16, &lower[2..]),
+        Some("0o") => (8, &lower[2..]),
+        Some("0b") => (2, &lower[2..]),
+        _ => (10, &lower[..]),
+    };
+    let mut limbs: Vec<u32> = vec![0]; // little-endian base 2^32
+    for c in digits.chars() {
+        let mut carry = u64::from(c.to_digit(base).expect("digit"));
+        for limb in &mut limbs {
+            let v = u64::from(*limb) * u64::from(base) + carry;
+            *limb = v as u32;
+            carry = v >> 32;
+        }
+        if carry > 0 {
+            limbs.push(carry as u32);
+        }
+    }
+    while limbs.len() > 1 && limbs[limbs.len() - 1] == 0 {
+        limbs.pop();
+    }
+    let mut out = format!("{:x}", limbs[limbs.len() - 1]);
+    for limb in limbs.iter().rev().skip(1) {
+        out += &format!("{limb:08x}");
+    }
+    format!("0x{out}")
+}
+
+/// Python's `float(literal).hex()`.
+fn float_hex(lit: &str) -> String {
+    let x: f64 = lit.parse().expect("float literal");
+    if x.is_infinite() {
+        return "inf".to_owned();
+    }
+    let bits = x.to_bits();
+    let exp = ((bits >> 52) & 0x7FF) as i64;
+    let mant = bits & ((1 << 52) - 1);
+    if exp == 0 && mant == 0 {
+        return "0x0.0p+0".to_owned();
+    }
+    let (lead, e) = if exp == 0 {
+        (0, -1022)
+    } else {
+        (1, exp - 1023)
+    };
+    format!("0x{lead}.{mant:013x}p{e:+}")
+}
+
 fn enc_str(b: &[u8]) -> String {
     format!("s{}", hex(b))
 }
@@ -134,9 +185,9 @@ fn enc_field(f: &workflow_pyast::ast::F, constant: bool) -> String {
             Const::True => "T".to_owned(),
             Const::False => "F".to_owned(),
             Const::Ellipsis => "E".to_owned(),
-            Const::Int(_) if constant => "i".to_owned(),
-            Const::Float(_) if constant => "f".to_owned(),
-            Const::Complex(_) if constant => "c".to_owned(),
+            Const::Int(t) if constant => format!("i{}", int_hex(t)),
+            Const::Float(t) if constant => format!("f{}", float_hex(t)),
+            Const::Complex(t) if constant => format!("c{}", float_hex(&t[..t.len() - 1])),
             Const::Int(_) | Const::Float(_) | Const::Complex(_) => "?".to_owned(),
             Const::Str(s) => enc_str(&s.to_utf8_surrogatepass()),
             Const::Bytes(b) => format!("b{}", hex(b)),

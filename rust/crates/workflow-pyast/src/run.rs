@@ -135,7 +135,15 @@ fn run_parser(p: &mut Parser) -> Option<NodeId> {
     }
 }
 
-/// Parse on the current thread (the caller provides the stack; see [`parse`]).
+/// Parse on the current thread.
+///
+/// **The caller provides the stack.** The deepest input `MAXSTACK` admits
+/// needs about 12-16 MB of stack in an unoptimized build (and more than the
+/// 2 MB of a default spawned thread in an optimized one); on a smaller stack
+/// such an input aborts the process. Use [`parse`], which runs on a thread with
+/// [`PARSE_STACK_BYTES`], unless the caller already runs on such a thread (the
+/// differential tests do, to parse many sources on one thread).
+#[doc(hidden)]
 pub fn parse_here(source: &str, filename: &str, opts: Options) -> Result<Parsed, Box<Failure>> {
     if source.as_bytes().contains(&0) {
         return Err(Box::new(Failure {
@@ -176,13 +184,57 @@ pub const PARSE_STACK_BYTES: usize = 256 << 20;
 /// `ast.parse(source, filename)` with Python's default configuration given by
 /// `opts`. Runs on a thread of its own with [`PARSE_STACK_BYTES`] of stack, so
 /// the deepest input the depth limit admits never overflows the Rust stack.
+///
+/// When the system refuses the thread (an address-space limit below its
+/// stack, too many threads), the result is a `MemoryError` failure, not a panic.
 pub fn parse(source: &str, filename: &str, opts: Options) -> Result<Parsed, Box<Failure>> {
+    parse_with_stack(source, filename, opts, PARSE_STACK_BYTES)
+}
+
+/// [`parse`] with a given stack size for the parse thread.
+fn parse_with_stack(
+    source: &str,
+    filename: &str,
+    opts: Options,
+    stack_bytes: usize,
+) -> Result<Parsed, Box<Failure>> {
     let (source, filename) = (source.to_owned(), filename.to_owned());
-    std::thread::Builder::new()
+    let spawned = std::thread::Builder::new()
         .name("pyast-parse".to_owned())
-        .stack_size(PARSE_STACK_BYTES)
-        .spawn(move || parse_here(&source, &filename, opts))
-        .expect("spawn the parse thread")
-        .join()
-        .unwrap_or_else(|e| std::panic::resume_unwind(e))
+        .stack_size(stack_bytes)
+        .spawn(move || parse_here(&source, &filename, opts));
+    match spawned {
+        Ok(handle) => handle
+            .join()
+            .unwrap_or_else(|e| std::panic::resume_unwind(e)),
+        Err(e) => Err(Box::new(Failure {
+            err: PyErr::Memory(format!(
+                "cannot start the parser thread with a {stack_bytes}-byte stack: {e}"
+            )),
+            warnings: Vec::new(),
+        })),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_refused_parse_thread_is_a_memory_error() {
+        // No system maps a 2^60-byte stack, so the spawn fails the way it does
+        // under a tight address-space limit.
+        let r = parse_with_stack("x = 1\n", "x.py", Options::default(), 1 << 60);
+        let f = r.err().expect("the spawn fails");
+        assert_eq!(f.err.class_name(), "MemoryError");
+        assert!(f
+            .err
+            .to_string()
+            .starts_with("cannot start the parser thread"));
+    }
+
+    #[test]
+    fn parse_works_on_its_thread() {
+        assert!(parse("x = 1\n", "x.py", Options::default()).is_ok());
+    }
 }

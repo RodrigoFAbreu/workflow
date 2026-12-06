@@ -92,6 +92,8 @@ subclasses, `MemoryError` for the depth limit, `ValueError`,
 `UnicodeDecodeError`, ...), and in both cases the warnings in emission order.
 `Options` carries what `ast.parse` takes from the interpreter's configuration:
 `int_max_str_digits` (4300) and `warnings_as_errors` (a `-W error` filter).
+`parse` runs on a thread of its own; when the system refuses that thread, the
+failure is a `MemoryError` naming it, not a panic.
 
 **Generation.** `rust/codegen/gen_pyast_parser.py` writes `generated/parser.rs`
 from `grammar/python.gram`: one Rust function per rule function of CPython's
@@ -177,8 +179,9 @@ exits 1 when a generated file or a vendored file's SHA-256 pin differs.
   for every source CPython accepts, the warnings and every node `ast.walk`
   visits, in order: its class, its byte location (`lineno`, `col_offset`,
   `end_lineno`, `end_col_offset`) and every field that is not a node
-  (identifiers, ints, string and bytes constants exactly, the type of number
-  constants, `None`s, list shapes). Same corpus as below; the default run is
+  (identifiers, ints, string and bytes constants exactly, number constants
+  by value: `hex()` of an int, `float.hex()` of a float or of an imaginary part;
+  `None`s, list shapes). Same corpus as below; the default run is
   about 700 accepted and 1,100 rejected sources.
 - `tests/depth.rs`: the `MAXSTACK` edges against CPython's, and a 20,000-deep
   `BinOp` chain walked without recursion.
