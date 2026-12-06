@@ -1,0 +1,19 @@
+{
+  "id": "git5f-floor-cli-not-a-repository",
+  "kind": "function",
+  "description": "floor-cli-not-a-repository",
+  "function": {
+    "python": "parity_wrappers.g5f_commit_gate_policy_floor_cli",
+    "rust_op": "git.commit_gate_policy_floor_cli",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

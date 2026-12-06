@@ -1,0 +1,24 @@
+{
+  "id": "git5f-plan-reachable-stages-list",
+  "kind": "function",
+  "description": "plan-reachable-stages-list",
+  "function": {
+    "python": "parity_wrappers.g5f_plan_approval_gate_reachable",
+    "rust_op": "git.plan_approval_gate_reachable",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "APPROVE",
+    "2.2",
+    [
+      1
+    ],
+    "rc"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

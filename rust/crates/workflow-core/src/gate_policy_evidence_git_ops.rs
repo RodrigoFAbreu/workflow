@@ -5,7 +5,8 @@
 //! [`GpCache`]. `evaluate_gate` and `assert_acceptance_evidence_current` answer the two
 //! `workflow_state` gate-status functions from a `gate_status` argument
 //! (`{"<function>": <status>}`; a missing one is `NotImplementedError: <function> is not canned by
-//! this case`), as the Python wrapper patches them. A two-element answer `[new_state, result]` is
+//! this case`), as the Python wrapper patches them; `"@native"` runs the native seam of slice 5f
+//! ([`crate::git_transitions_5f_policy::NativeReviewGateStatus`]) on both sides. A two-element answer `[new_state, result]` is
 //! a list.
 
 use std::path::{Path, PathBuf};
@@ -99,7 +100,16 @@ pub(crate) fn call(name: &str, c: &Call<'_>) -> Result<Option<Frame>, BadArgs> {
     let cx = Gp::new(&git as &dyn GitRunner, &cache);
     let null = Value::Null;
     let kw = |k: &str| c.get(None, k).unwrap_or(&null);
-    let status = CannedStatus(c.get(None, "gate_status"));
+    let canned = CannedStatus(c.get(None, "gate_status"));
+    let temp = crate::temp::FixedRootTemp::new(".");
+    let native = crate::git_transitions_5f_policy::NativeReviewGateStatus {
+        git: &git,
+        temp: &temp,
+    };
+    let status: &dyn g::ReviewGateStatusSeam = match c.get(None, "gate_status") {
+        Some(Value::String(s)) if s == "@native" => &native,
+        _ => &canned,
+    };
     let result: R<Value> = match name {
         "identity_at" => g::identity_at(
             cx,
@@ -217,7 +227,7 @@ pub(crate) fn call(name: &str, c: &Call<'_>) -> Result<Option<Frame>, BadArgs> {
         ),
         "evaluate_gate" => g::evaluate_gate(
             cx,
-            &status,
+            status,
             root,
             c.value(a1, "state")?,
             c.value(a2, "work_item_id")?,
@@ -225,7 +235,7 @@ pub(crate) fn call(name: &str, c: &Call<'_>) -> Result<Option<Frame>, BadArgs> {
         ),
         "assert_acceptance_evidence_current" => g::assert_acceptance_evidence_current(
             cx,
-            &status,
+            status,
             root,
             c.value(a1, "state")?,
             c.value(a2, "work_item_id")?,
