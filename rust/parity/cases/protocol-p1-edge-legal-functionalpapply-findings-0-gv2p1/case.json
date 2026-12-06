@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p1-edge-legal-functionalpapply-findings-0-gv2p1",
+  "kind": "function",
+  "description": "legal-functionalpapply-findings-0-gv2p1",
+  "function": {
+    "python": "workflow_protocol.edge_is_legal",
+    "rust_op": "protocol.edge_is_legal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "functional.apply_findings",
+    "AWAITING_FUNCTIONAL_REVIEW",
+    "AWAITING_FUNCTIONAL_REVIEW",
+    "2.1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

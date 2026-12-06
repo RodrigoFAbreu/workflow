@@ -1,0 +1,20 @@
+{
+  "id": "protocol-p1-render-id-implementationpapply-review",
+  "kind": "function",
+  "description": "id-implementationpapply-review",
+  "function": {
+    "python": "workflow_protocol.render_action",
+    "rust_op": "protocol.render_action",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "implementation.apply_review",
+    "wi-1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

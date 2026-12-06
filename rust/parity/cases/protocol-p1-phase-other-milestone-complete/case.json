@@ -1,0 +1,20 @@
+{
+  "id": "protocol-p1-phase-other-milestone-complete",
+  "kind": "function",
+  "description": "other-milestone-complete",
+  "function": {
+    "python": "workflow_protocol.phase_legal_for_version",
+    "rust_op": "protocol.phase_legal_for_version",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "MILESTONE_COMPLETE",
+    "1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

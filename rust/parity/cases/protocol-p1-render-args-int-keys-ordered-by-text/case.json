@@ -1,0 +1,31 @@
+{
+  "id": "protocol-p1-render-args-int-keys-ordered-by-text",
+  "kind": "function",
+  "description": "args-int-keys-ordered-by-text",
+  "function": {
+    "python": "workflow_protocol.render_action",
+    "rust_op": "protocol.render_action",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "implementation.checkpoint",
+    null
+  ],
+  "kwargs": {
+    "arguments": [
+      [
+        1,
+        "a"
+      ],
+      [
+        2,
+        "b"
+      ]
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

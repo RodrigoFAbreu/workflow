@@ -1,0 +1,25 @@
+{
+  "id": "protocol-p1-render-args-dict-multibyte",
+  "kind": "function",
+  "description": "args-dict-multibyte",
+  "function": {
+    "python": "workflow_protocol.render_action",
+    "rust_op": "protocol.render_action",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "implementation.checkpoint",
+    "wi-é"
+  ],
+  "kwargs": {
+    "arguments": {
+      "é": "ü",
+      "a": "😀"
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

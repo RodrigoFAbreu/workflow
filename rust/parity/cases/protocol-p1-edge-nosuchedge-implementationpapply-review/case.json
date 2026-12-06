@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p1-edge-nosuchedge-implementationpapply-review",
+  "kind": "function",
+  "description": "nosuchedge-implementationpapply-review",
+  "function": {
+    "python": "workflow_protocol.edge_is_legal",
+    "rust_op": "protocol.edge_is_legal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "implementation.apply_review",
+    "NO_PHASE",
+    "NO_PHASE",
+    "2.2"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

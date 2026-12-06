@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p1-render-action-unhashable-dict",
+  "kind": "function",
+  "description": "action-unhashable-dict",
+  "function": {
+    "python": "workflow_protocol.render_action",
+    "rust_op": "protocol.render_action",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "a": 1
+    },
+    "wi-1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

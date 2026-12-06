@@ -1,0 +1,25 @@
+{
+  "id": "protocol-p1-render-args-list-of-ints",
+  "kind": "function",
+  "description": "args-list-of-ints",
+  "function": {
+    "python": "workflow_protocol.render_action",
+    "rust_op": "protocol.render_action",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "implementation.checkpoint",
+    "wi-1"
+  ],
+  "kwargs": {
+    "arguments": [
+      1,
+      2
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

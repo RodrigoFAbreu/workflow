@@ -1,0 +1,23 @@
+{
+  "id": "protocol-p1-render-kwargs-only",
+  "kind": "function",
+  "description": "kwargs-only",
+  "function": {
+    "python": "workflow_protocol.render_action",
+    "rust_op": "protocol.render_action",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "action_id": "implementation.checkpoint",
+    "work_item_id": "wi-1",
+    "arguments": {
+      "a": 1
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

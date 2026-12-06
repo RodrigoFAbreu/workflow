@@ -1,0 +1,27 @@
+{
+  "id": "protocol-p1-render-args-pair-dict-two-keys",
+  "kind": "function",
+  "description": "args-pair-dict-two-keys",
+  "function": {
+    "python": "workflow_protocol.render_action",
+    "rust_op": "protocol.render_action",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "implementation.checkpoint",
+    "wi-1"
+  ],
+  "kwargs": {
+    "arguments": [
+      {
+        "a": 1,
+        "b": 2
+      }
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

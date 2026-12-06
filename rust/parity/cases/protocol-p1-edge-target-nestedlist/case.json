@@ -1,0 +1,27 @@
+{
+  "id": "protocol-p1-edge-target-nestedlist",
+  "kind": "function",
+  "description": "target-nestedlist",
+  "function": {
+    "python": "workflow_protocol.edge_is_legal",
+    "rust_op": "protocol.edge_is_legal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "plan.author",
+    "PLANNING",
+    [
+      [
+        "a",
+        "b"
+      ]
+    ],
+    "2.1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

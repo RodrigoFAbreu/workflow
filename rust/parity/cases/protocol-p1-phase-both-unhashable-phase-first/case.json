@@ -1,0 +1,24 @@
+{
+  "id": "protocol-p1-phase-both-unhashable-phase-first",
+  "kind": "function",
+  "description": "both-unhashable-phase-first",
+  "function": {
+    "python": "workflow_protocol.phase_legal_for_version",
+    "rust_op": "protocol.phase_legal_for_version",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "a"
+    ],
+    {
+      "b": 1
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

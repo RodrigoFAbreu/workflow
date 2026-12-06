@@ -1,0 +1,25 @@
+{
+  "id": "protocol-p1-covers-both-unhashable-dict-first",
+  "kind": "function",
+  "description": "both-unhashable-dict-first",
+  "function": {
+    "python": "parity_wrappers.protocol_row_covers",
+    "rust_op": "protocol.row_covers",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "5",
+    {
+      "b": 1
+    },
+    [
+      "a"
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

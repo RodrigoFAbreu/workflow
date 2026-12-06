@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p1-edge-legal-implementationpcheckpoint-1-gv2p2",
+  "kind": "function",
+  "description": "legal-implementationpcheckpoint-1-gv2p2",
+  "function": {
+    "python": "workflow_protocol.edge_is_legal",
+    "rust_op": "protocol.edge_is_legal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "implementation.checkpoint",
+    "IMPLEMENTING",
+    "SELF_REVIEWING_IMPLEMENTATION",
+    "2.2"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

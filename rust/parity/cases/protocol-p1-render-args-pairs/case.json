@@ -1,0 +1,31 @@
+{
+  "id": "protocol-p1-render-args-pairs",
+  "kind": "function",
+  "description": "args-pairs",
+  "function": {
+    "python": "workflow_protocol.render_action",
+    "rust_op": "protocol.render_action",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "implementation.checkpoint",
+    "wi-1"
+  ],
+  "kwargs": {
+    "arguments": [
+      [
+        "k",
+        "v"
+      ],
+      [
+        "a",
+        1
+      ]
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

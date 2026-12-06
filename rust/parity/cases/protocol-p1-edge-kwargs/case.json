@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p1-edge-kwargs",
+  "kind": "function",
+  "description": "kwargs",
+  "function": {
+    "python": "workflow_protocol.edge_is_legal",
+    "rust_op": "protocol.edge_is_legal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "action_id": "plan.start",
+    "source": null,
+    "target": "PLANNING",
+    "version": "2.2"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

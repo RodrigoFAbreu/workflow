@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p1-edge-legal-prpapply-review-0-gv1",
+  "kind": "function",
+  "description": "legal-prpapply-review-0-gv1",
+  "function": {
+    "python": "workflow_protocol.edge_is_legal",
+    "rust_op": "protocol.edge_is_legal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "pr.apply_review",
+    "AWAITING_FUNCTIONAL_REVIEW",
+    "AWAITING_FUNCTIONAL_REVIEW",
+    "1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

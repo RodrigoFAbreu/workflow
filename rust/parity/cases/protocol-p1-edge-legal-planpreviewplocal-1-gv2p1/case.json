@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p1-edge-legal-planpreviewplocal-1-gv2p1",
+  "kind": "function",
+  "description": "legal-planpreviewplocal-1-gv2p1",
+  "function": {
+    "python": "workflow_protocol.edge_is_legal",
+    "rust_op": "protocol.edge_is_legal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "plan.review.local",
+    "AWAITING_LOCAL_PLAN_REVIEW",
+    "REVISING_PLAN",
+    "2.1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

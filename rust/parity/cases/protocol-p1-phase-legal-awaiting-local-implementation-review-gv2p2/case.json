@@ -1,0 +1,20 @@
+{
+  "id": "protocol-p1-phase-legal-awaiting-local-implementation-review-gv2p2",
+  "kind": "function",
+  "description": "legal-awaiting-local-implementation-review-gv2p2",
+  "function": {
+    "python": "workflow_protocol.phase_legal_for_version",
+    "rust_op": "protocol.phase_legal_for_version",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+    "2.2"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

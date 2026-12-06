@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p1-edge-wrongver-planpauthor-4-gv2p1",
+  "kind": "function",
+  "description": "wrongver-planpauthor-4-gv2p1",
+  "function": {
+    "python": "workflow_protocol.edge_is_legal",
+    "rust_op": "protocol.edge_is_legal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "plan.author",
+    "AMENDING_PLAN",
+    "AWAITING_EXTERNAL_PLAN_REVIEW",
+    "2.1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
