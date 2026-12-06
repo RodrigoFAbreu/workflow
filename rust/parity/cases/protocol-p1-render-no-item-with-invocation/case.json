@@ -1,0 +1,20 @@
+{
+  "id": "protocol-p1-render-no-item-with-invocation",
+  "kind": "function",
+  "description": "no-item-with-invocation",
+  "function": {
+    "python": "workflow_protocol.render_action",
+    "rust_op": "protocol.render_action",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "plan.author",
+    null
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

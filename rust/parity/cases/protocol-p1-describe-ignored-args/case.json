@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p1-describe-ignored-args",
+  "kind": "function",
+  "description": "ignored-args",
+  "function": {
+    "python": "workflow_protocol.op_describe",
+    "rust_op": "protocol.op_describe",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "/no/such",
+    {
+      "x": 1
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

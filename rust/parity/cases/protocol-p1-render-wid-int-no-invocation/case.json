@@ -1,0 +1,20 @@
+{
+  "id": "protocol-p1-render-wid-int-no-invocation",
+  "kind": "function",
+  "description": "wid-int-no-invocation",
+  "function": {
+    "python": "workflow_protocol.render_action",
+    "rust_op": "protocol.render_action",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "plan.review.external",
+    5
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

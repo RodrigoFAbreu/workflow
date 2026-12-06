@@ -1,0 +1,21 @@
+{
+  "id": "protocol-p1-covers-row-true",
+  "kind": "function",
+  "description": "row-true",
+  "function": {
+    "python": "parity_wrappers.protocol_row_covers",
+    "rust_op": "protocol.row_covers",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    true,
+    "PLANNING",
+    "2.2"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

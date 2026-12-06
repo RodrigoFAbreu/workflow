@@ -50,6 +50,8 @@ pub mod ids;
 pub mod json;
 pub mod parity_ops;
 pub mod plan_guard;
+pub mod protocol_lookup;
+pub mod protocol_ops;
 pub mod pure_state;
 pub mod pure_state_ops;
 pub mod pure_state_ops2;
@@ -88,6 +90,10 @@ pub mod gate_policy_constants;
 /// Generated from `workflow_protocol.py` by `rust/codegen/gen_workflow_protocol_tables.py`.
 #[rustfmt::skip]
 pub mod protocol_constants;
+/// Generated from the live module `workflow_protocol.py` by
+/// `rust/codegen/gen_workflow_protocol_catalogue.py`.
+#[rustfmt::skip]
+pub mod protocol_catalogue;
 
 /// The line every binary prints for `--version`: `<crate name> <version>`.
 pub fn version_line(name: &str, version: &str) -> String {

@@ -1,0 +1,20 @@
+{
+  "id": "protocol-p1-render-unknown-planpapprove-x00",
+  "kind": "function",
+  "description": "unknown-planpapprove-x00",
+  "function": {
+    "python": "workflow_protocol.render_action",
+    "rust_op": "protocol.render_action",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "plan.approve\u0000",
+    "wi-1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,29 @@
+{
+  "id": "protocol-p1-render-wid-nested",
+  "kind": "function",
+  "description": "wid-nested",
+  "function": {
+    "python": "workflow_protocol.render_action",
+    "rust_op": "protocol.render_action",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "plan.author",
+    {
+      "b": [
+        1,
+        null,
+        true
+      ],
+      "a": {
+        "z": "é"
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

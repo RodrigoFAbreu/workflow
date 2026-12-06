@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p1-edge-action-known-but-not-edges",
+  "kind": "function",
+  "description": "action-known-but-not-edges",
+  "function": {
+    "python": "workflow_protocol.edge_is_legal",
+    "rust_op": "protocol.edge_is_legal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "plan.approve",
+    null,
+    null,
+    "2.2"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

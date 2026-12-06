@@ -1,0 +1,25 @@
+{
+  "id": "protocol-p1-remedy-static-ignores-unhashable",
+  "kind": "function",
+  "description": "static-ignores-unhashable",
+  "function": {
+    "python": "parity_wrappers.protocol_remedy_commands_for",
+    "rust_op": "protocol.remedy_commands_for",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "10",
+    [
+      "a"
+    ],
+    {
+      "b": 1
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,20 @@
+{
+  "id": "protocol-p1-render-id-prpreviewpexternal",
+  "kind": "function",
+  "description": "id-prpreviewpexternal",
+  "function": {
+    "python": "workflow_protocol.render_action",
+    "rust_op": "protocol.render_action",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "pr.review.external",
+    "wi-1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

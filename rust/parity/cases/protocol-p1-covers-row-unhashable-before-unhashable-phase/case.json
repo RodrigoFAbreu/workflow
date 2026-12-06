@@ -1,0 +1,25 @@
+{
+  "id": "protocol-p1-covers-row-unhashable-before-unhashable-phase",
+  "kind": "function",
+  "description": "row-unhashable-before-unhashable-phase",
+  "function": {
+    "python": "parity_wrappers.protocol_row_covers",
+    "rust_op": "protocol.row_covers",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "r"
+    ],
+    [
+      "a"
+    ],
+    "2.2"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
