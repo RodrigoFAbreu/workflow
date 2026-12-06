@@ -155,7 +155,11 @@ fn handle_long_word(
 /// `_wrap_chunks` can loop for ever on an emptied chunk); the help formatter only calls it with
 /// no indent or with a width of at least 11 past it.
 pub fn wrap(text: &str, width: i64, initial_indent: &str, subsequent_indent: &str) -> Vec<String> {
-    debug_assert!(width > 0);
+    assert!(
+        width > initial_indent.chars().count() as i64
+            && width > subsequent_indent.chars().count() as i64,
+        "textwrap::wrap needs a width past both indents"
+    );
     let mut chunks = split(&munge(text));
     chunks.reverse();
     let mut lines: Vec<String> = Vec::new();

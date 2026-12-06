@@ -154,6 +154,15 @@ fn every_probe_matches_cpython() {
         let env = FormatEnv {
             columns: probe["columns"].as_str().map(String::from),
         };
+        if s(&probe["parser"]) == "protocol" {
+            let hint = pyargparse::operation_hint(&argv, &parser);
+            if hint != probe["hint"].as_str() {
+                failures.push(format!(
+                    "probe {n}: operation_hint({argv:?}) = {hint:?}, want {}",
+                    probe["hint"]
+                ));
+            }
+        }
         let got = outcome(&parser, s(&probe["call"]), &argv, &env);
         if got != probe["outcome"] {
             failures.push(format!(
@@ -210,6 +219,9 @@ fn would_colorize_matches_cpython() {
 fn operation_hint_is_the_first_subcommand_token() {
     let d = data();
     let p = build(&d["parsers"]["protocol"], "workflow_protocol.py");
+    // Python's `list(OPERATIONS)` equals its subparser names (asserted by the generator).
+    let ops: Vec<&str> = d["operations"].as_array().unwrap().iter().map(s).collect();
+    assert_eq!(p.subcommand_names(), ops);
     let argv = |v: &[&str]| v.iter().map(|t| t.to_string()).collect::<Vec<_>>();
     let a = argv(&["--repo-root", "describe", "verify", "--bogus"]);
     assert_eq!(pyargparse::operation_hint(&a, &p), Some("describe"));
@@ -217,13 +229,11 @@ fn operation_hint_is_the_first_subcommand_token() {
 }
 
 fn python_314() -> bool {
+    let want = s(&data()["python"]).to_string();
     Command::new("python3")
-        .args([
-            "-c",
-            "import sys; sys.exit(0 if sys.version_info[:2]==(3,14) else 1)",
-        ])
-        .status()
-        .map(|st| st.success())
+        .args(["-c", "import sys; print('%d.%d.%d' % sys.version_info[:3])"])
+        .output()
+        .map(|o| String::from_utf8_lossy(&o.stdout).trim() == want)
         .unwrap_or(false)
 }
 
@@ -235,7 +245,7 @@ fn probe_set_is_the_generated_one() {
             std::env::var("CI").as_deref() != Ok("true"),
             "CI is true but python3 3.14 or scripts/ is missing"
         );
-        eprintln!("SKIP: python3 is not 3.14 or scripts/ is absent");
+        eprintln!("SKIP: python3 is not the fixture's exact version or scripts/ is absent");
         return;
     }
     let out = Command::new("python3")

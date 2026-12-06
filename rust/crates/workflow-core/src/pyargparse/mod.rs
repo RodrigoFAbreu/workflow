@@ -134,7 +134,9 @@ struct Group {
     required: bool,
 }
 
-/// A mutually exclusive group of a parser (`add_mutually_exclusive_group`).
+/// A mutually exclusive group of a parser (`add_mutually_exclusive_group`). It belongs to the
+/// parser that returned it; passing it to another parser is a caller error (it panics when the
+/// index is unknown there, and otherwise silently picks that parser's group).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct GroupId(usize);
 
@@ -509,7 +511,9 @@ impl ArgumentParser {
     }
 
     /// `subparsers.add_parser(name)`: a raising parser with no help action (`_Parser`'s
-    /// `add_help=False`). Its `prog` is never printed.
+    /// `add_help=False`). Its `prog` is never printed. It returns a `&mut` into this parser's
+    /// subparser table, so the child is built in place and the borrow must end before the
+    /// parent is used again.
     pub fn add_parser(&mut self, name: impl Into<String>) -> &mut ArgumentParser {
         let name = name.into();
         let prog = format!("{} {name}", self.prog);

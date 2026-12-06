@@ -409,6 +409,8 @@ def probes(parsers):
             probe["columns"] = columns
         if prog is not None:
             probe["prog"] = prog
+        if name == "protocol":  # Python's own `_operation_hint(argv)` over the same argv
+            probe["hint"] = wp._operation_hint(argv)
         out.append(probe)
 
     # The protocol: pass 1 (`parse_known_args` of the global parser) and pass 2 (`parse_args`
@@ -550,6 +552,10 @@ def build():
     parsers = {"state": state_parser(), "protocol_global": wp._global_parser(), "protocol": wp._parser()}
     parsers.update(synthetic())
     specs = {name: spec_of(p) for name, p in parsers.items()}
+    sub_action = next(a for a in parsers["protocol"]._actions
+                      if isinstance(a, argparse._SubParsersAction))
+    operations = list(wp.OPERATIONS)
+    assert operations == list(sub_action.choices), (operations, list(sub_action.choices))
     failures = cross_check(parsers)
     if failures:
         for f in failures[:5]:
@@ -557,6 +563,7 @@ def build():
         raise SystemExit("the in-process probes disagree with real CLI runs")
     doc = {
         "python": "%d.%d.%d" % sys.version_info[:3],
+        "operations": operations,
         "parsers": specs,
         "probes": probes(parsers),
         "textwrap": textwrap_probes(),

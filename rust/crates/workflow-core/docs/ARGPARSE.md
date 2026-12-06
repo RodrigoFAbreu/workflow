@@ -39,7 +39,9 @@ match p.parse_args(&argv, &FormatEnv::from_process()) {
   `.help(..)`; `add_argument`, `add_mutually_exclusive_group(required)` and
   `add_group_argument`.
 - `add_subparsers(dest, required)` and `add_parser(name) -> &mut ArgumentParser` (a raising
-  parser without a help action, as the protocol's `parser_class=_Parser` makes).
+  parser without a help action, as the protocol's `parser_class=_Parser` makes). `add_parser`
+  returns a `&mut` into the parent, so end that borrow before using the parent again. A
+  `GroupId` belongs to the parser that returned it; do not pass it to another parser.
 - `parse_args` and `parse_known_args`; `Namespace::get/has/items` (`vars()` order);
   `ArgValue::{Str, Int(PyInt), Path(raw)}` (`str(Path(raw))` is `pyfmt::py_path_str(raw)`).
 - `format_usage` and `format_help`; `operation_hint(argv, parser)`, the protocol's
@@ -108,7 +110,7 @@ other than `None` (and the help action's 0, the subparsers' `PARSER`); explicit 
 `%` in help (its expansion) and `%(prog)` in the description; `usage=`, `epilog=`,
 `parents=`, other formatter classes, `prefix_chars`, `fromfile_prefix_chars`,
 `argument_default`, `conflict_handler='resolve'` (a conflicting option string panics),
-`exit_on_error=False`, `parse_intermixed_args`, `deprecated=`, argument groups with titles.
+arguments added after `add_subparsers` (they panic), `exit_on_error=False`, `parse_intermixed_args`, `deprecated=`, argument groups with titles.
 
 ## Domain (environment)
 
