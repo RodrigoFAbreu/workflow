@@ -244,11 +244,13 @@ pub fn assert_plan_governing_version_sweep(
     ))
 }
 
-/// `PurePath.suffix` of a final name.
+/// `PurePath.suffix` of a final name: in 3.14, `posixpath.splitext(name)[1]`, which skips the
+/// name's leading dots (`"..md"` and `"...md"` have no suffix) and keeps a trailing lone dot
+/// (`"a."` has the suffix `"."`).
 fn py_suffix(name: &str) -> String {
     let cs: Vec<char> = name.chars().collect();
     match cs.iter().rposition(|c| *c == '.') {
-        Some(i) if 0 < i && i + 1 < cs.len() => cs[i..].iter().collect(),
+        Some(i) if cs[..i].iter().any(|c| *c != '.') => cs[i..].iter().collect(),
         _ => String::new(),
     }
 }
@@ -599,8 +601,14 @@ mod tests {
     fn the_suffix_is_pathlibs() {
         assert_eq!(py_suffix("a.md"), ".md");
         assert_eq!(py_suffix(".md"), "");
-        assert_eq!(py_suffix("a."), "");
+        assert_eq!(py_suffix("a."), ".");
         assert_eq!(py_suffix("a.b.md"), ".md");
         assert_eq!(py_suffix("noext"), "");
+        assert_eq!(py_suffix("..md"), "");
+        assert_eq!(py_suffix("...md"), "");
+        assert_eq!(py_suffix(".a.md"), ".md");
+        assert_eq!(py_suffix("a..md"), ".md");
+        assert_eq!(py_suffix(".."), "");
+        assert_eq!(py_suffix("."), "");
     }
 }

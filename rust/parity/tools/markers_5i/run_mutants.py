@@ -4,7 +4,8 @@
 when `check` reports it as neither PASS nor DIVERGED (a divergence case is held to its
 expected-rust/). WORKDIR receives a copy of this checkout's rust/ (without target/ and the cases)
 and the mutants' cargo target; the checkout itself is never modified. WORKDIR must not lie inside the
-checkout's rust/ (the copy would otherwise copy itself); the check is an explicit test, not an `assert`, so
+checkout's rust/ (the copy would otherwise copy itself), nor hold tracked files where it
+writes (cases/, mutws/, mut-target/); the checks is an explicit test, not an `assert`, so
 `python3 -O` does not skip it. Run it under the D-013 memory cap with TMPDIR outside the repository.
 Usage: run_mutants.py CASESDIR WORKDIR OUT.json [only-mutant-name ...]"""
 import json, os, pathlib, shutil, subprocess, sys
@@ -18,6 +19,9 @@ out = sys.argv[3]
 only = set(sys.argv[4:])
 if work == REPO / "rust" or REPO / "rust" in work.parents or work in (REPO, *REPO.parents):
     sys.exit("run_mutants.py: WORKDIR must not be inside rust/ (the copy would copy itself), nor hold the checkout")
+if subprocess.run(["git", "-C", str(REPO), "ls-files", "--", str(work / "cases"), str(work / "mutws"),
+                   str(work / "mut-target")], capture_output=True, text=True, check=True).stdout:
+    sys.exit("run_mutants.py: WORKDIR holds tracked files in cases/, mutws/ or mut-target/, which this run replaces")
 WS = work / "mutws"
 TARGET = work / "mut-target"
 CASES = work / "cases"

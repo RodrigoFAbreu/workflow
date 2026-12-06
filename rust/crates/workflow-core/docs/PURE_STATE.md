@@ -412,7 +412,7 @@ Reference: `scripts/workflow_state.py` of Workflow 2.29.19 on CPython 3.14 (D-00
 
 ## Verification
 
-Cases: 1,210 `ps5i-*` function cases (5 `DIV-FLOAT` pins). The full set was committed before the trim: 3,009 cases (commit "record the full pre-trim parity case set of slice 5i"), then 238 more for the first mutant survivors, 3,247 in all; the trim keeps every divergence, wrong-type and limit case, the first case of each (function, Python arc set, output template) group and the first killer of every mutant the kept set would otherwise lose, and two cases restored because only a dropped case killed a mutant. A `sys.monitoring` tracer (`arcs.py`: branch directions, lines, raise sites by class and message template, and the `json.dumps` outcome) over the 29 Python functions shows 817 arcs in the full set and the same 817 in the kept set. Every executed line of the 33 functions is hit except the unreachable `return None` of `parse_marker` (the nested `walk` of `check_narrative_content` is not traced; the narrative document cases run it).
+Cases: 1,212 `ps5i-*` function cases (5 `DIV-FLOAT` pins; the Manager lane's review of #345 added the two `sweep-path-ddmd`/`-dddmd` cases, where 3.14's `PurePath.suffix` skips a name's leading dots, killing `sweep-suffix-lead-dots`). The full set was committed before the trim: 3,009 cases (commit "record the full pre-trim parity case set of slice 5i"), then 238 more for the first mutant survivors, 3,247 in all; the trim keeps every divergence, wrong-type and limit case, the first case of each (function, Python arc set, output template) group and the first killer of every mutant the kept set would otherwise lose, and two cases restored because only a dropped case killed a mutant. A `sys.monitoring` tracer (`arcs.py`: branch directions, lines, raise sites by class and message template, and the `json.dumps` outcome) over the 29 Python functions shows 817 arcs in the full set and the same 817 in the kept set. Every executed line of the 33 functions is hit except the unreachable `return None` of `parse_marker` (the nested `walk` of `check_narrative_content` is not traced; the narrative document cases run it).
 
 Mutants: 240 hand-written Rust mutants (`mutants.py`: boundaries and limits of every pattern, greedy order, case folding, Unicode versus ASCII classes, falsy handling, check order, messages, windows) run with `parity.py check` on the full set and on the kept set. The kept set kills 219; the 21 survivors are equivalent mutants, each proven below (`prove_equivalent.py` for those that range over the code points or over short strings).
 
@@ -436,7 +436,7 @@ Mutants: 240 hand-written Rust mutants (`mutants.py`: boundaries and limits of e
 | `ctx-const-exact-case` | `TWO_STAGE_PLAN_REVIEW_VERSIONS` holds `PLAN_REVIEW`, which the first branch matches in either case |
 | `annotation-rightmost` | at most one start matches through the end of the span (checked over all short strings) |
 | `sweep-path-unnormalised` | the plan-stage path grammar already refuses `.`, `..` and empty components, so `plan_path` is normal |
-| `sweep-suffix-end` | a trailing dot gives suffix `.` instead of the empty suffix, and neither equals `.md` |
+| `sweep-suffix-end` | a trailing dot gives the empty suffix instead of `.`, and neither equals `.md` |
 | `cov-plan-error-other` | `classify_path` raises only `UnclassifiedPathError` |
 | `rescan-slice-clamp` | every call passes a start no greater than the text length |
 
