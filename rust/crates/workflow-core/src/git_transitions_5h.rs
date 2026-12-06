@@ -466,4 +466,250 @@ mod tests {
         let e = link(Path::new("a"), Path::new("c\0d")).unwrap_err();
         assert_eq!(e.message(), "link: embedded null character in dst");
     }
+
+    // ---- The seams the takeover calls while it holds its guard (S1). Each test follows the
+    // Python of Workflow 2.29.19 with the same hook (`secrets.token_hex` or `tempfile.mkstemp`),
+    // checked against CPython 3.14.
+
+    use std::fs::File;
+    use std::io;
+    use std::path::PathBuf;
+    use std::sync::Mutex;
+
+    use serde_json::json;
+
+    use crate::git::FakeGit;
+    use crate::ids::SequenceIds;
+    use crate::temp::FixedRootTemp;
+    use crate::testdir::TestDir;
+
+    const GUARD_LEASE: &str = "g1";
+
+    fn journal() -> Value {
+        json!({"applicable_paths": [], "approval_now": "t", "base_commit": "c0",
+               "created_at": "t", "expected_bundle_id": "b1", "expected_post_state_b64": "",
+               "expected_post_state_sha256": "1".repeat(64), "expected_review_content_id": "rc1",
+               "fifth_member_applies": false, "git_common_dir": ".git", "owner_token": "tok",
+               "pre_procedure_head": "c0", "pre_procedure_state_b64": "",
+               "pre_procedure_state_sha256": "0".repeat(64), "previous_owner_tokens": [],
+               "quiescence_authorization": "q", "repo_root": ".", "schema_version": 3,
+               "stage": "plan", "takeover_count": 0, "user_confirmation": "u",
+               "work_item_id": "wi", "worktree_root": "."})
+    }
+
+    fn guard_body(lease: &str) -> Value {
+        json!({"acquired_at": "t", "holder_owner_token": "tok", "lease_id": lease,
+               "stage": "plan", "step": "step-5-declaration-pin", "step_class": "ordinary"})
+    }
+
+    /// The journal at its default path and a guard (another session's, lease `lease`) at
+    /// `guard_path`; answers the evidence a user was shown for them.
+    fn open_transaction(root: &Path, guard_path: &Path, lease: &str) -> Value {
+        let write = |rel: &Path, v: &Value| {
+            let full = root.join(rel);
+            std::fs::create_dir_all(full.parent().unwrap()).unwrap();
+            let text = crate::pyfmt::dumps::dumps_indent2_sorted(v).unwrap();
+            std::fs::write(full, format!("{text}\n")).unwrap();
+        };
+        write(
+            Path::new(crate::constants::PLAN_APPROVAL_JOURNAL_PATH),
+            &journal(),
+        );
+        write(guard_path, &guard_body(lease));
+        json!({"journal": journal(), "owner_token": "tok", "progress": null,
+               "guard": guard_body(lease), "outcome": "x"})
+    }
+
+    fn take_over(
+        ids: &dyn IdSource,
+        temp: &dyn TempRoot,
+        root: &Path,
+        evidence: &Value,
+        guard_path: &Path,
+    ) -> R<String> {
+        let user = sv(&plan_approval_takeover_authorization_literal(evidence).unwrap());
+        let release =
+            sv(&plan_approval_guard_release_authorization_literal(&evidence["guard"]).unwrap());
+        take_over_plan_approval_transaction(
+            &FakeGit::new(),
+            ids,
+            temp,
+            root,
+            &TakeoverArgs {
+                work_item_id: "wi",
+                now: "n",
+                user_authorization: &user,
+                evidence: Some(evidence),
+                guard_release_authorization: &release,
+                journal_path: Path::new(crate::constants::PLAN_APPROVAL_JOURNAL_PATH),
+                guard_path,
+            },
+        )
+    }
+
+    /// Counter ids that run `hook(n)` before answering the n-th one (1: the lease, 2: the
+    /// rotated owner token).
+    struct HookedIds<F: Fn(u32)> {
+        ids: SequenceIds,
+        calls: Mutex<u32>,
+        hook: F,
+    }
+
+    impl<F: Fn(u32)> IdSource for HookedIds<F> {
+        fn next_hex(&self) -> String {
+            let n = {
+                let mut c = self.calls.lock().unwrap();
+                *c += 1;
+                *c
+            };
+            (self.hook)(n);
+            self.ids.next_hex()
+        }
+    }
+
+    /// `FixedRootTemp` that runs `hook(n)` before the n-th guard staging file.
+    struct HookedTemp<F: Fn(u32)> {
+        temp: FixedRootTemp,
+        guard_stagings: Mutex<u32>,
+        hook: F,
+    }
+
+    impl<F: Fn(u32)> TempRoot for HookedTemp<F> {
+        fn root(&self) -> io::Result<PathBuf> {
+            self.temp.root()
+        }
+        fn make_dir(&self, prefix: &str) -> io::Result<PathBuf> {
+            self.temp.make_dir(prefix)
+        }
+        fn make_file(
+            &self,
+            dir: Option<&Path>,
+            prefix: &str,
+            suffix: &str,
+        ) -> io::Result<(PathBuf, File)> {
+            if prefix == ".plan-approval-guard-" {
+                let n = {
+                    let mut c = self.guard_stagings.lock().unwrap();
+                    *c += 1;
+                    *c
+                };
+                (self.hook)(n);
+            }
+            self.temp.make_file(dir, prefix, suffix)
+        }
+    }
+
+    /// While the takeover rotates the journal, its own guard is published with
+    /// `step == "takeover"` and the observed owner token as the holder (Python: the guard read
+    /// when `secrets.token_hex` mints the new token).
+    #[test]
+    fn the_takeover_guard_names_the_takeover_step_and_the_observed_token() {
+        let dir = TestDir::new("5h-tk-step");
+        let guard_path = Path::new(crate::constants::PLAN_APPROVAL_GUARD_PATH);
+        let evidence = open_transaction(&dir, guard_path, "5h-tk-step-g1");
+        let seen = Mutex::new(Value::Null);
+        let ids = HookedIds {
+            ids: SequenceIds::starting_after(0x5a01_0000),
+            calls: Mutex::new(0),
+            hook: |n| {
+                if n == 2 {
+                    let text = std::fs::read_to_string(dir.join(guard_path)).unwrap();
+                    *seen.lock().unwrap() = serde_json::from_str(&text).unwrap();
+                }
+            },
+        };
+        let token = take_over(
+            &ids,
+            &FixedRootTemp::new(&*dir),
+            &dir,
+            &evidence,
+            guard_path,
+        )
+        .unwrap();
+        assert_eq!(token, format!("{:032x}", 0x5a01_0002u128));
+        let seen = seen.into_inner().unwrap();
+        assert_eq!(seen["step"], json!("takeover"));
+        assert_eq!(seen["holder_owner_token"], json!("tok"));
+        assert_eq!(seen["step_class"], json!("ordinary"));
+        assert_eq!(seen["lease_id"], json!(format!("{:032x}", 0x5a01_0001u128)));
+        // the takeover released its own guard
+        assert!(!dir.join(guard_path).exists());
+    }
+
+    /// Another session publishes a guard between the reclamation's release and the second
+    /// publication: `os.link` meets `FileExistsError` and the acquisition refuses with
+    /// `PlanApprovalGuardHeldError` (line 3865).
+    #[test]
+    fn a_guard_published_during_reclamation_refuses_the_takeover() {
+        let dir = TestDir::new("5h-acq-reacquired");
+        let guard_path = Path::new(crate::constants::PLAN_APPROVAL_GUARD_PATH);
+        let evidence = open_transaction(&dir, guard_path, GUARD_LEASE);
+        let temp = HookedTemp {
+            temp: FixedRootTemp::new(&*dir),
+            guard_stagings: Mutex::new(0),
+            hook: |n| {
+                if n == 2 {
+                    std::fs::write(dir.join(guard_path), "{}").unwrap();
+                }
+            },
+        };
+        let ids = SequenceIds::starting_after(0x5a02_0000);
+        let e = take_over(&ids, &temp, &dir, &evidence, guard_path).unwrap_err();
+        assert_eq!(e.class_name(), "PlanApprovalGuardHeldError");
+        assert_eq!(
+            e.message(),
+            "the plan-approval mutation guard was re-acquired by another session during \
+             reclamation -- refusing, having mutated nothing"
+        );
+        // the claim was linked, the journal was not rotated
+        let on_disk =
+            std::fs::read_to_string(dir.join(crate::constants::PLAN_APPROVAL_JOURNAL_PATH))
+                .unwrap();
+        assert!(on_disk.contains("\"owner_token\": \"tok\""));
+    }
+
+    /// The takeover's release runs in its `finally`: a release that fails replaces the
+    /// takeover's answer (`PermissionError` from the guard's `unlink` once its directory is
+    /// read-only).
+    #[test]
+    fn a_failing_release_replaces_the_takeover_answer() {
+        let uid_zero = std::fs::read_to_string("/proc/self/status")
+            .unwrap_or_default()
+            .lines()
+            .any(|l| l.starts_with("Uid:") && l.split_whitespace().nth(1) == Some("0"));
+        if uid_zero {
+            return; // root ignores the directory's mode
+        }
+        let dir = TestDir::new("5h-tk-release");
+        let guard_path = Path::new("g/g.lease");
+        let evidence = open_transaction(&dir, guard_path, "5h-tk-release-g1");
+        let ids = HookedIds {
+            ids: SequenceIds::starting_after(0x5a03_0000),
+            calls: Mutex::new(0),
+            hook: |n| {
+                if n == 2 {
+                    use std::os::unix::fs::PermissionsExt;
+                    std::fs::set_permissions(dir.join("g"), std::fs::Permissions::from_mode(0o555))
+                        .unwrap();
+                }
+            },
+        };
+        let e = take_over(
+            &ids,
+            &FixedRootTemp::new(&*dir),
+            &dir,
+            &evidence,
+            guard_path,
+        )
+        .unwrap_err();
+        // TestDir restores the modes before it removes the directory
+        assert_eq!(e.class_name(), "PermissionError");
+        assert_eq!(
+            e.message(),
+            format!(
+                "[Errno 13] Permission denied: {}",
+                py_repr_str(&dir.join(guard_path).to_string_lossy())
+            )
+        );
+    }
 }
