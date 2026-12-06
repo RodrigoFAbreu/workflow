@@ -470,7 +470,7 @@ def probes(parsers):
     for argv in random_argvs(STATE_POOL, 200, 6, max_len=4):
         add("state", "args", argv, rng.choice(COLUMN_VALUES[:1] + ["80", "40", "120", "1", "60"]),
             STATE_PROG, colour=True)
-    for prog in PROGS + ["\x1b[0m", "p\x1b[1;35mq"]:
+    for prog in PROGS + ["\x1b[0m", "p\x1b[1;35mq", "p\x1b[104mq\x1b[1;33m"]:
         for width in range(1, 201, 1 if prog == STATE_PROG else 10):
             add("state", "args", [], str(width), prog, colour=True)
         for width in [*range(1, 121), *range(121, 201, 4)] if prog == STATE_PROG else range(1, 201, 15):
