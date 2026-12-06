@@ -139,7 +139,7 @@ arguments added after `add_subparsers` (they panic), `exit_on_error=False`, `par
   falls back to 80. On a terminal (with `COLUMNS` unset) CPython uses the terminal's width,
   which needs `ioctl(TIOCGWINSZ)`; the emulation has no `unsafe` call for it (D-020) and keeps
   80, so a coloured help on a terminal can wrap differently (out of the parity domain: no
-  case runs on a terminal; a `rust-post-port` issue tracks it). `FormatEnv::from_process()` reads `COLUMNS` (non-UTF-8 is invalid);
+  case runs on a terminal; issue #346 tracks it). `FormatEnv::from_process()` reads `COLUMNS` (non-UTF-8 is invalid);
   values past 10**15 behave as 10**15, which changes nothing, as every text the formatter
   measures is far shorter.
 - **`suggest_on_error`** defaults to `False` in 3.14: no "maybe you meant".
