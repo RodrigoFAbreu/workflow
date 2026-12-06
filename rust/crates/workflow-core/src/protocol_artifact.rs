@@ -248,4 +248,73 @@ mod tests {
         let e = review_bundle(Path::new("."), &json!(7), &json!({"phase": []})).unwrap_err();
         assert_eq!(e.class_name(), "TypeError");
     }
+
+    /// A state file with one item (`wi`, phase IMPLEMENTING, the given `plan_path`) in a scratch
+    /// repository root.
+    fn repo_with_item(tag: &str, plan_path: &str) -> crate::testdir::TestDir {
+        let root = crate::testdir::TestDir::new(tag);
+        std::fs::create_dir_all(root.join("docs/ai-workflow")).unwrap();
+        let state = json!({"schema_version": 1, "active_work_item_id": null, "work_items": {"wi": {
+            "work_item_type": "process", "work_item_kind": "process", "work_item_id": "wi",
+            "parent_work_item_id": null, "governing_workflow_version": "1", "phase": "IMPLEMENTING",
+            "checkpoints": {}, "plan_review_stages": null, "plan_revision": 1, "state_revision": 1,
+            "plan_path": plan_path}}});
+        std::fs::write(root.join(c::DEFAULT_STATE_PATH), state.to_string()).unwrap();
+        root
+    }
+
+    fn no_head() -> crate::git::FakeGit {
+        use crate::git::{FakeGit, GitOutput};
+        let git = FakeGit::new();
+        git.push(Ok(GitOutput {
+            status: 128,
+            stdout: Vec::new(),
+            stderr: Vec::new(),
+        }));
+        git
+    }
+
+    #[test]
+    fn the_result_has_the_four_keys_and_the_path_text_of_pathlib() {
+        let root = repo_with_item("p4-op", "docs//plan.md/");
+        std::fs::write(root.join("docs/plan.md"), "x").unwrap();
+        let got =
+            op_resolve_artifact(&no_head(), &root, &json!("plan_document"), &json!("wi")).unwrap();
+        assert_eq!(got["kind"], "plan_document");
+        assert_eq!(got["path"].as_str().unwrap().as_bytes(), b"docs/plan.md");
+        assert_eq!(got["exists"], true);
+        assert_eq!(got["basis"]["head"], Value::Null);
+        assert_eq!(got["basis"]["work_item_id"], "wi");
+    }
+
+    #[test]
+    fn exists_follows_links_and_is_false_for_an_absent_or_dangling_path() {
+        let root = repo_with_item("p4-exists", "link.md");
+        let kind = json!("plan_document");
+        let got = |root: &Path| {
+            op_resolve_artifact(&no_head(), root, &kind, &json!("wi")).unwrap()["exists"].clone()
+        };
+        assert_eq!(got(&root), false);
+        std::os::unix::fs::symlink("nowhere", root.join("link.md")).unwrap();
+        assert_eq!(got(&root), false);
+        std::fs::write(root.join("real.md"), "x").unwrap();
+        std::fs::remove_file(root.join("link.md")).unwrap();
+        std::os::unix::fs::symlink("real.md", root.join("link.md")).unwrap();
+        assert_eq!(got(&root), true);
+    }
+
+    #[test]
+    fn an_unknown_kind_is_refused_before_the_state_is_read() {
+        let git = crate::git::FakeGit::new();
+        let e = op_resolve_artifact(&git, Path::new("missing"), &json!("bogus"), &json!("wi"))
+            .unwrap_err();
+        assert_eq!(e.class_name(), "ProtocolError");
+        assert!(e.message().starts_with(
+            "unknown artifact kind 'bogus'; expected one of ['functional_checklist', "
+        ));
+        let e =
+            op_resolve_artifact(&git, Path::new("missing"), &json!([1]), &json!("wi")).unwrap_err();
+        assert_eq!(e.class_name(), "TypeError");
+        assert!(git.calls().is_empty());
+    }
 }
