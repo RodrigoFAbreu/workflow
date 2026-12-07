@@ -905,6 +905,29 @@ bound_case("id-int-list-items-not-ready", work_item=bitem(wid=0),
 bound_case("id-int-list-items-phase-absent", work_item=bitem(wid=0),
            state=json.dumps({"work_items": [{"work_item_id": 0}]}))
 
+# ============================================================== added for the first mutant survivors
+# the revision step runs before the ledger check: a bad revision and a bad audit name the revision
+record("approve-audit-bad-digest-revision-str", audit={"verdict_sha256": "F" * 64, "run_ref": "r"},
+       it=item(state_revision="3"))
+# list membership of a non-str id: an `int` is not the `str` of its digits
+notc("slot-id-str-five-rcid-int", it=item(plan_review_binding={"consumed": {"review_content_id": "5"}}), rcid=5)
+# a truthy `legacy` that is not `True`, at or below the marker
+notc("given-consumed-legacy-one-at-marker", rec={"consumed": {"legacy": 1, "plan_revision": 9}}, rev=3)
+notc("given-consumed-legacy-str-at-marker", rec={"consumed": {"legacy": "x", "plan_revision": 9}}, rev=3)
+# `True <= 1`: Python orders a bool as the int it is
+notc("legacy-marker-one-revision-true", rec=published(cons={"review_content_id": None, "plan_revision": 1,
+                                                            "legacy": True}), rev=True)
+# two `str` revisions order, and the refusal prints them with `str()`
+notc("given-revision-str-pair", rec={"consumed": {"legacy": True, "plan_revision": "2"}}, rev="1")
+# a ready item whose record is not BOUND has no `bound` fact to compare, even with a null binding id
+bind("ready-local-consumed-binding-id-null", it=item(phase=LOCAL, plan_review_binding=consumed()),
+     binding=dict(BINDING, review_content_id=None))
+bind("ready-local-published-binding-id-null", it=item(phase=LOCAL, plan_review_binding=published()),
+     binding=dict(BINDING, review_content_id=None))
+# a bound id of digits only and the `int` of those digits are not equal
+bind("ready-local-bound-near-int-digits", it=item(phase=LOCAL, plan_review_binding=bound(rcid="1" * 64)),
+     binding=dict(BINDING, review_content_id=int("1" * 64)))
+
 
 def main():
     out = pathlib.Path(sys.argv[1])
