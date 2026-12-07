@@ -1,0 +1,36 @@
+{
+  "id": "protocol-p8-root-sub-dot-probe",
+  "kind": "cli",
+  "description": "root-sub-dot-probe",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "--repo-root",
+      "sub/.",
+      "resolve-artifact",
+      "--work-item",
+      "wi",
+      "--kind",
+      "functional_checklist"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "--repo-root",
+      "sub/.",
+      "resolve-artifact",
+      "--work-item",
+      "wi",
+      "--kind",
+      "functional_checklist"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

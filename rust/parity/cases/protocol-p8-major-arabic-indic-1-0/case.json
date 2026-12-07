@@ -1,0 +1,36 @@
+{
+  "id": "protocol-p8-major-arabic-indic-1-0",
+  "kind": "cli",
+  "description": "major-arabic-indic-1-0",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "--protocol-major",
+      "١٠",
+      "resolve-artifact",
+      "--work-item",
+      "wi",
+      "--kind",
+      "functional_checklist"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "--protocol-major",
+      "١٠",
+      "resolve-artifact",
+      "--work-item",
+      "wi",
+      "--kind",
+      "functional_checklist"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

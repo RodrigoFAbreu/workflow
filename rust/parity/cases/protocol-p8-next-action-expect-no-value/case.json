@@ -1,0 +1,26 @@
+{
+  "id": "protocol-p8-next-action-expect-no-value",
+  "kind": "cli",
+  "description": "next-action-expect-no-value",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "next-action",
+      "--expect-state-identity"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "next-action",
+      "--expect-state-identity"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

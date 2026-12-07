@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p8-t-empty",
+  "kind": "cli",
+  "description": "t-empty",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

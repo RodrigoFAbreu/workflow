@@ -1,0 +1,40 @@
+{
+  "id": "protocol-p8-major-before-and-after-operation",
+  "kind": "cli",
+  "description": "major-before-and-after-operation",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "--protocol-major",
+      "1",
+      "resolve-artifact",
+      "--work-item",
+      "wi",
+      "--kind",
+      "functional_checklist",
+      "--protocol-major",
+      "2"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "--protocol-major",
+      "1",
+      "resolve-artifact",
+      "--work-item",
+      "wi",
+      "--kind",
+      "functional_checklist",
+      "--protocol-major",
+      "2"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

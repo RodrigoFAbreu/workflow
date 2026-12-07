@@ -1,0 +1,56 @@
+{
+  "id": "protocol-p8-e2e-verify-bad-schema-checkpoint-entry-str-raises",
+  "kind": "cli",
+  "description": "protocol-p3 case protocol-p3-op-verify-bad-schema-checkpoint-entry-str-raises through the CLI",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "-c",
+      "import os, runpy, sys, traceback\nsys.argv = sys.argv[1:]\nsys.path.insert(0, os.path.dirname(sys.argv[0]))\ndef print_exc(limit=None, file=None, chain=True):\n    (file or sys.stderr).write('Traceback (most recent call last):\\n' + traceback.format_exception_only(sys.exception())[-1])\ntraceback.print_exc = print_exc\nrunpy.run_path(sys.argv[0], run_name='__main__')\n",
+      "{WF}/scripts/workflow_protocol.py",
+      "--repo-root",
+      ".",
+      "verify"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "--repo-root",
+      ".",
+      "verify"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    },
+    {
+      "name": "py-runtime-exception",
+      "where": "stderr"
+    }
+  ],
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "commit\n",
+        "files": {
+          "f-base": "base\n"
+        }
+      },
+      {
+        "id": "cp1",
+        "message": "commit\n\nWorkflow-Checkpoint: CP1\nWorkflow-Work-Item: wi\n",
+        "files": {
+          "f-cp1": "cp1\n"
+        }
+      }
+    ],
+    "untracked": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 99,\n  \"active_work_item_id\": null,\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_id\": \"wi\",\n      \"base_commit\": \"54561d4e3b6fae884286358f1874da26c4cea83f\",\n      \"checkpoints\": {\n        \"CP1\": {\n          \"status\": \"COMPLETE\"\n        },\n        \"CP2\": \"x\"\n      }\n    }\n  }\n}\n"
+    }
+  },
+  "runtime_exception_note": "an internal_error: traceback.print_exc() writes the traceback, whose frames name machine paths; the Rust side prints the header and the exception's own line (D-005)"
+}

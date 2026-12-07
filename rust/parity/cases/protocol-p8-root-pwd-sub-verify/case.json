@@ -1,0 +1,30 @@
+{
+  "id": "protocol-p8-root-pwd-sub-verify",
+  "kind": "cli",
+  "description": "root-pwd-sub-verify",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "exec \"$@\" --repo-root \"$PWD/sub\" verify",
+      "sh",
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "exec \"$@\" --repo-root \"$PWD/sub\" verify",
+      "sh",
+      "{RUST_TARGET}/workflow-core-protocol-cli"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

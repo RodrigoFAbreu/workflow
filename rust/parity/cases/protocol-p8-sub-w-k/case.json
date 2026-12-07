@@ -1,0 +1,32 @@
+{
+  "id": "protocol-p8-sub-w-k",
+  "kind": "cli",
+  "description": "sub-w-k",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "resolve-artifact",
+      "--w",
+      "wi",
+      "--k",
+      "functional_checklist"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "resolve-artifact",
+      "--w",
+      "wi",
+      "--k",
+      "functional_checklist"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

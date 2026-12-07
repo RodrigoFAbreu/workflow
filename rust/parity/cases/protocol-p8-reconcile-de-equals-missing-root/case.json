@@ -1,0 +1,38 @@
+{
+  "id": "protocol-p8-reconcile-de-equals-missing-root",
+  "kind": "cli",
+  "description": "reconcile-de-equals-missing-root",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "--repo-root",
+      "missing",
+      "reconcile",
+      "--de=x",
+      "--w",
+      "a"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "--repo-root",
+      "missing",
+      "reconcile",
+      "--de=x",
+      "--w",
+      "a"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    },
+    {
+      "name": "tmp-paths",
+      "where": "stdout:$.error.message"
+    }
+  ]
+}

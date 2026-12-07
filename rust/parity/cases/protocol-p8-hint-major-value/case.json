@@ -1,0 +1,28 @@
+{
+  "id": "protocol-p8-hint-major-value",
+  "kind": "cli",
+  "description": "hint-major-value",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "--protocol-major",
+      "verify",
+      "describe"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "--protocol-major",
+      "verify",
+      "describe"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

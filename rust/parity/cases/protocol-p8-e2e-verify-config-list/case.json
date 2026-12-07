@@ -1,0 +1,28 @@
+{
+  "id": "protocol-p8-e2e-verify-config-list",
+  "kind": "cli",
+  "description": "protocol-p3 case protocol-p3-op-verify-config-list through the CLI",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "--repo-root",
+      ".",
+      "verify"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "--repo-root",
+      ".",
+      "verify"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

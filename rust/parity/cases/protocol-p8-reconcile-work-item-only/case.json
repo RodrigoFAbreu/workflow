@@ -1,0 +1,28 @@
+{
+  "id": "protocol-p8-reconcile-work-item-only",
+  "kind": "cli",
+  "description": "reconcile-work-item-only",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "reconcile",
+      "--work-item",
+      "a"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "reconcile",
+      "--work-item",
+      "a"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

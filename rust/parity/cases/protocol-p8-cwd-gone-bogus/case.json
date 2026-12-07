@@ -1,0 +1,32 @@
+{
+  "id": "protocol-p8-cwd-gone-bogus",
+  "kind": "cli",
+  "description": "cwd-gone-bogus",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "mkdir gone && cd gone && rmdir ../gone && exec \"$@\"",
+      "sh",
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "bogus"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "mkdir gone && cd gone && rmdir ../gone && exec \"$@\"",
+      "sh",
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "bogus"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

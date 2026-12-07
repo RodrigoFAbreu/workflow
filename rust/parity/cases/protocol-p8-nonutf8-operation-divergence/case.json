@@ -1,0 +1,25 @@
+{
+  "id": "protocol-p8-nonutf8-operation-divergence",
+  "kind": "cli",
+  "description": "nonutf8-operation-divergence",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "\udcff"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "\udcff"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ],
+  "defect": "DIV-NONUTF8-ARGV"
+}

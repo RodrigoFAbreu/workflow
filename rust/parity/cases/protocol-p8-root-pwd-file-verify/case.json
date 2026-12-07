@@ -1,0 +1,34 @@
+{
+  "id": "protocol-p8-root-pwd-file-verify",
+  "kind": "cli",
+  "description": "root-pwd-file-verify",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "exec \"$@\" --repo-root \"$PWD/f\" verify",
+      "sh",
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "exec \"$@\" --repo-root \"$PWD/f\" verify",
+      "sh",
+      "{RUST_TARGET}/workflow-core-protocol-cli"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    },
+    {
+      "name": "tmp-paths",
+      "where": "stdout:$.error.message"
+    }
+  ]
+}

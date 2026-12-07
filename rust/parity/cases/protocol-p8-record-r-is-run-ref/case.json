@@ -1,0 +1,48 @@
+{
+  "id": "protocol-p8-record-r-is-run-ref",
+  "kind": "cli",
+  "description": "record-r-is-run-ref",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "--repo-root",
+      "missing",
+      "record-external-result",
+      "--work-item",
+      "a",
+      "--kind",
+      "b",
+      "--input",
+      "c",
+      "--r",
+      "x"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "--repo-root",
+      "missing",
+      "record-external-result",
+      "--work-item",
+      "a",
+      "--kind",
+      "b",
+      "--input",
+      "c",
+      "--r",
+      "x"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    },
+    {
+      "name": "tmp-paths",
+      "where": "stdout:$.error.message"
+    }
+  ]
+}

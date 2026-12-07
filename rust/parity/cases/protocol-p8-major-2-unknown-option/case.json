@@ -1,0 +1,30 @@
+{
+  "id": "protocol-p8-major-2-unknown-option",
+  "kind": "cli",
+  "description": "major-2-unknown-option",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "--protocol-major",
+      "2",
+      "describe",
+      "--bogus"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "--protocol-major",
+      "2",
+      "describe",
+      "--bogus"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}
