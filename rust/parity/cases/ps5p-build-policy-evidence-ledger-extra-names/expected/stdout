@@ -1,0 +1,42 @@
+#str
+{
+  "policy_digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+  "policy_source": "default",
+  "file_digest": null,
+  "adopted_digest": null,
+  "adopted_at": null,
+  "requirements": [
+    {
+      "id": "gate_reachable",
+      "met": true,
+      "detail": "the approval gate is reachable"
+    },
+    {
+      "id": "distinct_reviewer_models",
+      "met": true,
+      "detail": "families 'a' and 'b' differ"
+    }
+  ],
+  "inputs": {
+    "review_content_id": "c",
+    "ledger": {
+      "\u00e9": {
+        "bundle_id": null,
+        "verdict": 1,
+        "round": null,
+        "verdict_sha256": null,
+        "ledger_entry_sha256": "cf3ca8676fe5f1a3da5d0453a56a186724187c6af2989abf8478fd954b1f3863",
+        "run_ref": null,
+        "reviewer_model": null
+      },
+      "": null
+    },
+    "gate_status_digest": "g"
+  },
+  "floor_digest": null,
+  "trust": {
+    "review_verdicts": "orchestrator"
+  },
+  "evaluated_at": "2026-12-07T00:00:00Z",
+  "workflow_release": "2.29.21"
+}

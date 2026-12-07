@@ -1,0 +1,66 @@
+{
+  "id": "ps5p-build-policy-evidence-falsy-adoption-none-not-adopted",
+  "kind": "function",
+  "description": "falsy-adoption-none-not-adopted",
+  "function": {
+    "python": "parity_wrappers.ps14_build_policy_evidence",
+    "rust_op": "pure_state.build_policy_evidence",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "gate_policy_adoption": null
+    },
+    {
+      "gate": "plan_approval",
+      "mode": "automatic",
+      "source": "default",
+      "policy_digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+      "satisfiable": true,
+      "obtainable": [],
+      "digests": {
+        "file": null,
+        "adopted": null,
+        "floor": null
+      },
+      "requirements": [
+        {
+          "id": "gate_reachable",
+          "met": true,
+          "detail": "the approval gate is reachable"
+        },
+        {
+          "id": "distinct_reviewer_models",
+          "met": true,
+          "detail": "families 'a' and 'b' differ"
+        }
+      ],
+      "bundle_id": "1111111111111111111111111111111111111111111111111111111111111111",
+      "evidence": {
+        "review_content_id": "a8a1f1e163991235f90b5b8cd554c9fb0c411adfa24be205fe6b67748887a455",
+        "bundle_id": "1111111111111111111111111111111111111111111111111111111111111111",
+        "gate_status_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "ledger": {
+          "local": {
+            "bundle_id": "b",
+            "verdict": "APPROVE",
+            "round": 2,
+            "verdict_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "run_ref": "r",
+            "reviewer_model": "anthropic/x"
+          },
+          "manual": null
+        }
+      }
+    }
+  ],
+  "kwargs": {
+    "now": "2026-12-07T00:00:00Z"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

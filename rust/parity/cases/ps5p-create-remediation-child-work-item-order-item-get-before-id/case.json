@@ -1,0 +1,44 @@
+{
+  "id": "ps5p-create-remediation-child-work-item-order-item-get-before-id",
+  "kind": "function",
+  "description": "order-item-get-before-id",
+  "function": {
+    "python": "parity_wrappers.ps14_create_remediation_child_work_item",
+    "rust_op": "pure_state.create_remediation_child_work_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "work_items": {
+        "ppppppppppppppppppppppppppppppppppppppppppppppppppp": {
+          "work_item_id": "p",
+          "work_item_type": "product",
+          "work_item_kind": "product",
+          "phase": "AWAITING_FUNCTIONAL_REVIEW"
+        },
+        "c": 5
+      }
+    },
+    {
+      "default_workflow_version": "2.2",
+      "supported_versions": [
+        "1",
+        "2.1",
+        "2.2"
+      ]
+    }
+  ],
+  "kwargs": {
+    "parent_work_item_id": "ppppppppppppppppppppppppppppppppppppppppppppppppppp",
+    "plan_path": "docs/p-rem.md",
+    "registry_path": "docs/p-rem.json",
+    "base_commit": "abc123",
+    "now": "2026-12-07T00:00:00Z"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,33 @@
+{
+  "id": "ps5o-recover-version-external-falsy-none",
+  "kind": "function",
+  "description": "version-external-falsy-none",
+  "function": {
+    "python": "parity_wrappers.ps13_apply_implementation_provenance_recovery",
+    "rust_op": "pure_state.apply_implementation_provenance_recovery",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "work_item_id": "w",
+          "governing_workflow_version": null,
+          "phase": "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW",
+          "state_revision": 3,
+          "reviewed_implementation_head": "h",
+          "implementation_revision": 2
+        }
+      }
+    },
+    "w",
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

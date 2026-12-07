@@ -1,0 +1,31 @@
+{
+  "id": "ps5o-local-member-revise-missing-item",
+  "kind": "function",
+  "description": "member-revise-missing-item",
+  "function": {
+    "python": "parity_wrappers.ps13_record_local_implementation_review",
+    "rust_op": "pure_state.record_local_implementation_review",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "other": {}
+      }
+    },
+    "w"
+  ],
+  "kwargs": {
+    "verdict": "REVISE",
+    "bundle_id": "b1",
+    "review_content_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "round": 1,
+    "now": "2026-12-07T00:00:00Z"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

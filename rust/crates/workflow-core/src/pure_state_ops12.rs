@@ -1,8 +1,8 @@
 //! The parity-harness operations of slice 5n (the local plan-review recording and the plan-review
 //! bundle binding of `workflow_state.py`): the `pure_state.<function>` ops of
-//! `workflow-core-parity-shim`, dispatched from `pure_state_ops11`, the end of the chain. Arguments
-//! and frames follow the earlier slices; the Python wrappers are the `ps12_*` functions of
-//! `rust/parity/adapters/parity_wrappers.py`.
+//! `workflow-core-parity-shim`, dispatched from `pure_state_ops11`; any other name is handed on to
+//! `pure_state_ops13`. Arguments and frames follow the earlier slices; the Python wrappers are the
+//! `ps12_*` functions of `rust/parity/adapters/parity_wrappers.py`.
 //!
 //! A returned state is answered as `json.dumps(state, indent=2)`, so a case sees the key order
 //! Python built. `record_local_plan_review`, `ensure_plan_review_binding_marker` and
@@ -47,7 +47,7 @@ fn same_frame(result: Result<Cow<'_, Value>, Error>) -> Frame {
     }
 }
 
-/// Run the op `pure_state.<name>` of this slice; `Ok(None)` when `name` is not one of them. The
+/// Run the op `pure_state.<name>` of this slice, or hand it on to `pure_state_ops13`. The
 /// name arrives unstripped: an `ordered_` prefix is not an alias of these ops.
 pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
     let (a0, a1, a2, a3, a4) = (Some(0), Some(1), Some(2), Some(3), Some(4));
@@ -166,7 +166,7 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
                 opt_str_frame,
             )
         }
-        _ => return Ok(None),
+        _ => return crate::pure_state_ops13::call(name, c),
     };
     Ok(Some(frame))
 }

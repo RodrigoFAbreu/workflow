@@ -1,0 +1,38 @@
+{
+  "id": "ps5p-gate-satisfied-by-trailer-wrong-digest-list-13",
+  "kind": "function",
+  "description": "wrong-digest-list-13",
+  "function": {
+    "python": "parity_wrappers.ps14_gate_satisfied_by_trailer",
+    "rust_op": "pure_state.gate_satisfied_by_trailer",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "status": "CURRENT",
+      "policy_evidence": {
+        "policy_digest": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

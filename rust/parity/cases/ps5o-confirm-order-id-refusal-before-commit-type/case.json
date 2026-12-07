@@ -1,0 +1,22 @@
+{
+  "id": "ps5o-confirm-order-id-refusal-before-commit-type",
+  "kind": "function",
+  "description": "order-id-refusal-before-commit-type",
+  "function": {
+    "python": "parity_wrappers.ps13_validate_implementation_provenance_recovery_confirmation",
+    "rust_op": "pure_state.validate_implementation_provenance_recovery_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "nothing"
+  ],
+  "kwargs": {
+    "work_item_id": "milestone-8",
+    "superseded_commit": 5
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
