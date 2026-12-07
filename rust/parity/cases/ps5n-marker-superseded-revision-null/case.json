@@ -1,0 +1,40 @@
+{
+  "id": "ps5n-marker-superseded-revision-null",
+  "kind": "function",
+  "description": "superseded-revision-null",
+  "function": {
+    "python": "parity_wrappers.ps12_ensure_plan_review_binding_marker",
+    "rust_op": "pure_state.ensure_plan_review_binding_marker",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "work_item_id": "w",
+          "governing_workflow_version": "2.2",
+          "phase": "AMENDING_PLAN",
+          "plan_revision": 3,
+          "state_revision": 5,
+          "amendment_history": [
+            {
+              "superseded_plan_approval": {
+                "approved_review_content_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              },
+              "superseded_plan_revision": null
+            }
+          ]
+        }
+      }
+    },
+    "w",
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

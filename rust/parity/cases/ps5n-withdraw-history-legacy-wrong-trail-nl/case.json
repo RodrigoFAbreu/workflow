@@ -1,0 +1,35 @@
+{
+  "id": "ps5n-withdraw-history-legacy-wrong-trail-nl",
+  "kind": "function",
+  "description": "history-legacy-wrong-trail-nl",
+  "function": {
+    "python": "parity_wrappers.ps12_withdraw_plan_review",
+    "rust_op": "pure_state.withdraw_plan_review",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "work_item_id": "w",
+          "governing_workflow_version": "2.2",
+          "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+          "plan_revision": 3,
+          "state_revision": 5,
+          "consumed_plan_review_content_ids": [
+            "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n"
+          ]
+        }
+      }
+    },
+    "w",
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

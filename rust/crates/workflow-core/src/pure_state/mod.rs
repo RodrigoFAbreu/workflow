@@ -106,6 +106,14 @@
 //!   `resolve_policy_approval_basis`, `record_technical_review_block_pin`,
 //!   `apply_technical_approval` and `mark_technical_approval_stale`.
 //!
+//! Slice 5n adds the local plan-review recording and the bundle binding (`docs/PURE_STATE.md`):
+//!
+//! * `plan_review_binding`: `validate_local_plan_review_preconditions` (and its repo-aware
+//!   `_bound` wrapper), `record_local_plan_review`, the retired
+//!   `transition_to_awaiting_local_plan_review`, `assert_plan_review_entry_phase`,
+//!   `_plan_review_binding_for_write`, `_assert_not_consumed`, `ensure_plan_review_binding_marker`,
+//!   `bind_plan_review_bundle`, `withdraw_plan_review` and `assert_plan_review_withdrawal_allowed`.
+//!
 //! Wrong JSON types reproduce CPython's own exception (`crate::pyfmt::ops`), because these
 //! functions take state, registry and config values an agent can hand-edit (D-011).
 
@@ -139,6 +147,7 @@ pub mod markers;
 pub mod paths;
 pub mod plan_approval;
 pub mod plan_checks;
+pub mod plan_review_binding;
 pub mod reconcile;
 pub mod reconciliation;
 pub mod registry;

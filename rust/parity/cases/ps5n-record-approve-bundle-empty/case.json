@@ -1,0 +1,37 @@
+{
+  "id": "ps5n-record-approve-bundle-empty",
+  "kind": "function",
+  "description": "approve-bundle-empty",
+  "function": {
+    "python": "parity_wrappers.ps12_record_local_plan_review",
+    "rust_op": "pure_state.record_local_plan_review",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "work_item_id": "w",
+          "governing_workflow_version": "2.2",
+          "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+          "plan_revision": 3,
+          "state_revision": 5
+        }
+      }
+    },
+    "w"
+  ],
+  "kwargs": {
+    "verdict": "APPROVE",
+    "bundle_id": "",
+    "review_content_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "round": 1,
+    "now": "2026-12-07T00:00:00Z"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
