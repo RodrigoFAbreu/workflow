@@ -6,6 +6,7 @@ D = "rust/crates/workflow-core/src/"
 PP = D + "pure_state/plan_publication.rs"
 PRB = D + "pure_state/plan_review_binding.rs"
 OP = D + "pure_state_ops15.rs"
+RS = D + "pure_state/review_stages.rs"
 PREFIX_CASES = {"term": ["ps5q-publish-"], "ver": ["ps5q-publish-"], "v1": ["ps5q-publish-"]}
 
 
@@ -50,6 +51,13 @@ BIND_BOUND = "    binding.insert(\"bound\".to_owned(), Value::Null);\n"
 BIND_AT = "    binding.insert(\"at\".to_owned(), Value::from(now));\n"
 BUMP_TS = "    set_item(new_work_item, \"plan_review_binding\", Value::Object(binding))?;\n    bump(new_work_item, now)?;"
 BUMP_V1 = "    set_item(new_work_item, \"phase\", Value::from(ONE_TARGET_PHASE))?;\n    bump(new_work_item, now)?;"
+PH = "get(work_item, \"phase\")?"
+
+
+def idm(expr):
+    return "        .is_some_and(|id| " + expr + ")\n"
+
+
 COERCE = "match plan_revision { Value::Bool(b) => Value::from(u8::from(*b)), v => v.clone() }"
 M = [
  # --- publish_plan_revision: the terminal check
@@ -193,4 +201,45 @@ M = [
  ("op-two-stage-routes-publish", OP, "\"_publish_plan_revision_two_stage\" => same_frame(pp::publish_plan_revision_two_stage(",
   "\"_publish_plan_revision_two_stage\" => same_frame(pp::publish_plan_revision("),
  ("op-publish-ordered-alias", OP, "        \"publish_plan_revision\" => {", "        \"publish_plan_revision\" | \"ordered_publish_plan_revision\" => {"),
+ # --- near misses a port that adds a normalisation would accept: the terminal phase and the plan-stage
+ # phases with the separator swapped or dropped, a lone CR, another line boundary, a look-alike letter
+ # or one letter's case; the versions with a prefix, a sign, a zero pad, a patch part, a fullwidth stop
+ # or a CR; the review content id with another line boundary, a quote, a `0x` prefix, an invisible
+ # character, an underscore or 65 digits and a newline; Python equality between falsy values at the
+ # `"1"` idempotence test and at the two-stage one. (`ts-noop-mirror-falsy-equal` changes no output:
+ # a shape-checked record holds a plain integer revision of at least 1, so the mirror cannot be falsy
+ # where the two-stage test reaches it.)
+ ("term-separator", PP, TERM, TERM[:-2] + " || " + PH + ".as_str().is_some_and(|p| p.replace(['-', ' '], \"_\") == \"MILESTONE_COMPLETE\") {"),
+ ("v1-noop-falsy-equal", PP, V1_NOOP, V1_NOOP.replace("py_eq(get(work_item, \"plan_revision\")?, plan_revision)",
+    "(py_eq(get(work_item, \"plan_revision\")?, plan_revision) || (!crate::pyfmt::py_truthy(get(work_item, \"plan_revision\")?) && !crate::pyfmt::py_truthy(plan_revision)))")),
+ ("ts-id-line-boundary", PP, ID, idm("hex_match_dollar(id.strip_suffix(['\\x0b', '\\x0c', '\\x1c', '\\x1d', '\\x1e', '\\u{85}', '\\u{2028}', '\\u{2029}']).unwrap_or(id), 64)")),
+ ("ts-id-quoted", PP, ID, idm("hex_match_dollar(id.trim_matches(['\\'', '\"']), 64)")),
+ ("ts-id-0x", PP, ID, idm("hex_match_dollar(id.strip_prefix(\"0x\").unwrap_or(id), 64)")),
+ ("ver-one-v-prefix", PP, ONE, "    if governing_version.as_str().map(|v| v.strip_prefix('v').unwrap_or(v)) != Some(\"1\") {"),
+ ("ver-one-plus", PP, ONE, "    if governing_version.as_str().map(|v| v.strip_prefix('+').unwrap_or(v)) != Some(\"1\") {"),
+ ("ver-two-leading-zero", PP, TWO, TWO[:-2] + " || governing_version.as_str().is_some_and(|v| matches!(v.trim_start_matches('0'), \"2.1\" | \"2.2\")) {"),
+ ("ver-two-patch-zero", PP, TWO, TWO[:-2] + " || governing_version.as_str().is_some_and(|v| matches!(v.strip_suffix(\".0\"), Some(\"2.1\" | \"2.2\"))) {"),
+ ("ver-two-fullwidth-stop", PP, TWO, TWO[:-2] + " || governing_version.as_str().is_some_and(|v| matches!(v.replace('．', \".\").as_str(), \"2.1\" | \"2.2\")) {"),
+ ("ver-two-cr", PP, TWO, TWO[:-2] + " || governing_version.as_str().is_some_and(|v| matches!(v.strip_suffix('\\r'), Some(\"2.1\" | \"2.2\"))) {"),
+ ("term-no-underscore", PP, TERM, TERM[:-2] + " || " + PH + ".as_str() == Some(\"MILESTONECOMPLETE\") {"),
+ ("term-cr", PP, TERM, TERM[:-2] + " || " + PH + ".as_str().is_some_and(|p| p.strip_suffix('\\r') == Some(\"MILESTONE_COMPLETE\")) {"),
+ ("term-homoglyph", PP, TERM, TERM[:-2] + " || " + PH + ".as_str().is_some_and(|p| p.replace('Ｍ', \"M\").replace('О', \"O\") == \"MILESTONE_COMPLETE\") {"),
+ ("term-one-char-case", PP, TERM, TERM[:-2] + " || " + PH + ".as_str() == Some(\"MILESTONE_COMPLETe\") || " + PH + ".as_str() == Some(\"Milestone_Complete\") {"),
+ ("ts-id-invisible", PP, ID, idm("hex_match_dollar(&id.replace(['\\u{feff}', '\\u{200b}'], \"\"), 64)")),
+ ("ts-id-underscore", PP, ID, idm("hex_match_dollar(&id.replace('_', \"\"), 64)")),
+ ("ts-id-0x-upper", PP, ID, idm("hex_match_dollar(id.strip_prefix(\"0X\").or(id.strip_prefix(\"0x\")).unwrap_or(id), 64)")),
+ ("ts-id-64-of-65-nl", PP, ID, idm("(hex_match_dollar(id, 64) || id.strip_suffix('\\n').is_some_and(|s| hex_match_dollar(s, 65)))")),
+ ("ts-noop-mirror-falsy-equal", PP, TS_NOOP_MIRROR, "    if (py_eq(get(work_item, \"plan_revision\")?, plan_revision) || (!crate::pyfmt::py_truthy(get(work_item, \"plan_revision\")?) && !crate::pyfmt::py_truthy(plan_revision)))\n        && !record.is_null()\n"),
+ ("v1-noop-zero-false-differ", PP, V1_NOOP, V1_NOOP.replace("    if py_eq(", "    if !(plan_revision.is_boolean() && get(work_item, \"plan_revision\")?.is_number() && !crate::pyfmt::py_truthy(plan_revision)) && py_eq(")),
+ ("v1-noop-nested-bool-strict", PP, V1_NOOP, V1_NOOP.replace("    if py_eq(", "    if !(plan_revision.is_array() && get(work_item, \"plan_revision\")? != plan_revision) && py_eq(")),
+ ("rs-nonready-separator", RS, "    if in_frozenset(phase, c::PLAN_REVIEW_NON_READY_PHASES)? {",
+    "    if in_frozenset(phase, c::PLAN_REVIEW_NON_READY_PHASES)? || phase.as_str().is_some_and(|p| matches!(p.replace(['-', ' '], \"_\").as_str(), \"REVISING_PLAN\" | \"AMENDING_PLAN\")) {"),
+ ("rs-nonready-cr", RS, "    if in_frozenset(phase, c::PLAN_REVIEW_NON_READY_PHASES)? {",
+    "    if in_frozenset(phase, c::PLAN_REVIEW_NON_READY_PHASES)? || phase.as_str().is_some_and(|p| matches!(p.strip_suffix('\\r'), Some(\"PLANNING\" | \"REVISING_PLAN\" | \"AMENDING_PLAN\"))) {"),
+ ("rs-nonready-line-boundary", RS, "    if in_frozenset(phase, c::PLAN_REVIEW_NON_READY_PHASES)? {",
+    "    if in_frozenset(phase, c::PLAN_REVIEW_NON_READY_PHASES)? || phase.as_str().is_some_and(|p| matches!(p.strip_suffix(['\\x0b', '\\u{85}', '\\u{2028}']), Some(\"PLANNING\" | \"REVISING_PLAN\" | \"AMENDING_PLAN\"))) {"),
+ ("rs-nonready-homoglyph", RS, "    if in_frozenset(phase, c::PLAN_REVIEW_NON_READY_PHASES)? {",
+    "    if in_frozenset(phase, c::PLAN_REVIEW_NON_READY_PHASES)? || phase.as_str().is_some_and(|p| matches!(p.replace('Р', \"P\").replace('Е', \"E\").replace('А', \"A\").as_str(), \"PLANNING\" | \"REVISING_PLAN\" | \"AMENDING_PLAN\")) {"),
+ ("v1-noop-phase-separator", PP, V1_NOOP, V1_NOOP.replace("?.as_str() == Some(ONE_TARGET_PHASE)", "?.as_str().map(|p| p.replace(['-', ' '], \"_\")).as_deref() == Some(ONE_TARGET_PHASE)")),
+ ("v1-noop-phase-cr", PP, V1_NOOP, V1_NOOP.replace("?.as_str() == Some(ONE_TARGET_PHASE)", "?.as_str().map(|p| p.strip_suffix('\\r').unwrap_or(p)) == Some(ONE_TARGET_PHASE)")),
 ]

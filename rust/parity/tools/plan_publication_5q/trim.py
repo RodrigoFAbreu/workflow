@@ -13,6 +13,11 @@ A case is kept, by rule, when
     times), `absent` (a missing key or keyword), `hit` and `miss` (the consumed history, the
     legacy marker and the idempotence test each way), `noop` (the idempotent publication) or
     `deep`/`deepcopy` (a depth either side of the writer's and the copy's limits), or
+  * it belongs to a whole family (`WHOLE_FAMILIES`): the `record-*` cases (each record kind at each
+    plan-stage phase, on both functions and the `"1"` branch) and the `grid-*` rows of the three
+    plan-stage phases (`PLANNING`, `REVISING_PLAN`, `AMENDING_PLAN`), where the record is read and
+    the phase and the record decide the outcome; the grid rows at every other phase are refused
+    before the record is read (or never read it) and are kept only as the first of their group, or
   * it is the first case (by id) of its (function, Python arc set, output template) group, a
     template being the output with every string body and every digit run blanked (the state a
     `{same, state}` frame carries decoded first, so its `null`, `true`, `false` and numbers are
@@ -24,7 +29,7 @@ Usage: trim.py CASESDIR ARCS.json OUT.txt [--prune] [--mutants FILE ...]"""
 import json, pathlib, re, shutil, sys
 MAX_PER_TEMPLATE = 1
 VALUE_LEVEL = re.compile(r"(^|-)(member|nonmember|near|falsy|standin|wrong|order|edge|absent|hit|miss|noop|deep|deepcopy)(-|$)")
-WHOLE_FAMILIES = ()
+WHOLE_FAMILIES = re.compile(r"^ps5q-(publish|twostage)-(record-|grid-v\d+-(planning|revising-plan|amending-plan)-)")
 args = sys.argv[1:]
 mut_files = []
 prune = "--prune" in args
@@ -66,7 +71,7 @@ for d in sorted(cases_dir.glob("ps5q-*")):
     label = cid.split("-", 2)[2]
     out = (d / "expected" / "stdout").read_bytes().decode("utf-8", "replace")
     fn = c["function"]["rust_op"]
-    if c.get("defect") or VALUE_LEVEL.search(label) or cid.startswith(WHOLE_FAMILIES):
+    if c.get("defect") or VALUE_LEVEL.search(label) or WHOLE_FAMILIES.match(cid):
         kept.add(cid)
     key = (fn, c.get("defect"), tuple(arcs.get(cid, [])), template(out))
     groups.setdefault(key, []).append(cid)
