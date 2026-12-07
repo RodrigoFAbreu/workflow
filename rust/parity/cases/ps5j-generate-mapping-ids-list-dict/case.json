@@ -1,0 +1,42 @@
+{
+  "id": "ps5j-generate-mapping-ids-list-dict",
+  "kind": "function",
+  "description": "ids-list-dict",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_generate_mapping",
+    "rust_op": "pure_state.ordered_generate_mapping",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    {
+      "R1": {
+        "checkpoint_ids": [
+          {
+            "a": 1
+          }
+        ]
+      }
+    }
+  ],
+  "kwargs": {
+    "registry": {
+      "checkpoints": [
+        {
+          "id": "A"
+        },
+        {
+          "id": "B",
+          "depends_on": [
+            "A"
+          ]
+        }
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

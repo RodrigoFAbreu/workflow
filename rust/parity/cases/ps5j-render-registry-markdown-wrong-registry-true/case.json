@@ -1,0 +1,19 @@
+{
+  "id": "ps5j-render-registry-markdown-wrong-registry-true",
+  "kind": "function",
+  "description": "wrong-registry-true",
+  "function": {
+    "python": "workflow_state.render_registry_markdown",
+    "rust_op": "pure_state.render_registry_markdown",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    true
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

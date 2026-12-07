@@ -1,0 +1,28 @@
+{
+  "id": "ps5j-render-registry-markdown-quote-values",
+  "kind": "function",
+  "description": "quote-values",
+  "function": {
+    "python": "workflow_state.render_registry_markdown",
+    "rust_op": "pure_state.render_registry_markdown",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": [
+        {
+          "id": "it's",
+          "name": "say \"hi\"",
+          "complexity": "it's \"x\"",
+          "session_target": "a\\b"
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

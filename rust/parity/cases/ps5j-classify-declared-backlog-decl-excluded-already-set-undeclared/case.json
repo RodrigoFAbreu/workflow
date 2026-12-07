@@ -1,0 +1,41 @@
+{
+  "id": "ps5j-classify-declared-backlog-decl-excluded-already-set-undeclared",
+  "kind": "function",
+  "description": "decl-excluded-already-set-undeclared",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered__classify_declared_backlog",
+    "rust_op": "pure_state.ordered__classify_declared_backlog",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "plan_stage": {
+        "protected_paths": [],
+        "excluded_paths": {
+          "docs/backlog.yaml": "kept",
+          "docs/ROADMAP.md": "kept2"
+        },
+        "excluded_prefixes": {
+          "docs/items/": "kept3"
+        }
+      },
+      "implementation_stage": {
+        "protected_paths": {},
+        "protected_prefixes": {},
+        "excluded_paths": {
+          "docs/backlog.yaml": "kept"
+        },
+        "excluded_prefixes": {
+          "docs/items/": "kept4"
+        }
+      }
+    },
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

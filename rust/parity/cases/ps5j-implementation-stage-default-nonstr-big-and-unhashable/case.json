@@ -1,0 +1,25 @@
+{
+  "id": "ps5j-implementation-stage-default-nonstr-big-and-unhashable",
+  "kind": "function",
+  "description": "nonstr-big-and-unhashable",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered__implementation_stage_default",
+    "rust_op": "pure_state.ordered__implementation_stage_default",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "process",
+    1000000000000000000000000000000,
+    [
+      "a"
+    ],
+    "r",
+    "m"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
