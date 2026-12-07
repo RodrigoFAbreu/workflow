@@ -6587,7 +6587,8 @@ class TakeoverJournalBindingReleaseTest(unittest.TestCase):
         posture = block["downgrade_boundary"]["posture"]
         for needle in ("2.29.21", "2.29.20", "the presented evidence to match the live journal",
                        "PlanApprovalTakeoverWorkItemMismatchError", "PlanApprovalTakeoverRefusedError",
-                       "Orchestration Protocol stays 1.5",
+                       "before the takeover claims the transaction, where a refusal mutates nothing",
+                       "type for type", "Orchestration Protocol stays 1.5",
                        "workflow-manager update back to 2.29.20",
                        "restores the older files", "nothing needs undoing",
                        "/release-checkpoint-start", "2.14.0",
@@ -6604,7 +6605,7 @@ class TakeoverJournalBindingReleaseTest(unittest.TestCase):
                           suites["workflow_integration_test.py"],
                           suites["workflow_state_completion_obligations_test.py"],
                           suites["workflow_acceptance_matrix_test.py"]),
-                         (154, 1252, 443, 391, 322, 453))
+                         (154, 1252, 443, 394, 322, 453))
 
     def test_the_history_page_carries_its_last_checked_line(self):
         self.assertIn("Last checked with: Workflow 2.29.21.", self.history)
@@ -6619,9 +6620,9 @@ class TakeoverJournalBindingReleaseTest(unittest.TestCase):
 
     def test_the_release_history_rows_name_the_release_and_the_way_back(self):
         for needle in ("`workflow_state.py`", "`take_over_plan_approval_transaction`",
-                       "the presented evidence to match the live journal",
                        "`PlanApprovalTakeoverWorkItemMismatchError`", "`PlanApprovalTakeoverRefusedError`",
-                       "Orchestration Protocol 1.5", "2.29.20", "restores the older files",
+                       "before the takeover claims the transaction, where a refusal mutates nothing",
+                       "type for type", "gains five tests", "Orchestration Protocol 1.5", "2.29.20", "restores the older files",
                        "nothing needs undoing", "v2.29.21"):
             self.assertIn(needle, self.row())
         self.assertNotIn("closes #", self.row())

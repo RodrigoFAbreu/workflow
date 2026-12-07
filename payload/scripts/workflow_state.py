@@ -4113,6 +4113,13 @@ def take_over_plan_approval_transaction(
        its `lease_id`/`step`/`step_class` is required too, and a
        `"destructive"` guard is refused outright -- no wording of an
        authorization changes that.
+    2a. **Bind, before touching anything** -- when a fresh read of the
+       journal still carries the observed `owner_token`, step 4's two
+       binding checks (work item, then the journal field for field) run
+       against it here, before the claim and the guard, so a presentation
+       that does not match the live journal is refused having mutated
+       nothing. A journal of another epoch, or none, is left to steps 3
+       and 4.
     3. **Claim, exclusively** -- `os.link` the journal onto
        `PLAN_APPROVAL_JOURNAL.claim.<T>`, scoping this attempt to the one
        observed epoch; a live concurrent takeover of the same epoch
@@ -4127,9 +4134,15 @@ def take_over_plan_approval_transaction(
        owner is live: refuse, mutate nothing. The live journal must also
        belong to the caller's `work_item_id`
        (`PlanApprovalTakeoverWorkItemMismatchError`, naming both) and
-       equal the presented evidence's journal, field for field
+       equal the presented evidence's journal, field for field, compared
+       by canonical serialization so that types count
        (`PlanApprovalTakeoverRefusedError`): the takeover acts only on the
-       journal the evidence presented.
+       journal the evidence presented. These two are the authoritative
+       binding checks; they refuse here only when the journal changed
+       after step 2a, and such a refusal leaves the journal unchanged,
+       leaves this attempt's claim until the next takeover of the epoch
+       clears it, and leaves an observed guard whose release was
+       authorized released.
     5. **Rotate, still under the guard** -- every journal field carried
        over byte-identically except `owner_token` (fresh), `takeover_count`
        (incremented), `previous_owner_tokens` (`T` appended).
@@ -4177,6 +4190,15 @@ def take_over_plan_approval_transaction(
             )
 
     T = evidence["owner_token"]
+    # Step 2a: the binding checks of step 4, against a fresh read, before
+    # the claim and the guard -- a presentation that does not match the
+    # live journal of this epoch is refused here, having changed nothing.
+    # A journal of another epoch (or none) is left to steps 3 and 4.
+    pre_journal = read_plan_approval_journal(repo_root, journal_path)
+    if pre_journal is not None and pre_journal.get("owner_token") == T:
+        _refuse_unless_takeover_evidence_is_live(
+            pre_journal, evidence, work_item_id, "refusing, having mutated nothing",
+        )
     full_journal_path = plan_approval_journal_path(repo_root, journal_path)
     claim_path = full_journal_path.parent / f"PLAN_APPROVAL_JOURNAL.claim.{T}"
     try:
@@ -4220,19 +4242,12 @@ def take_over_plan_approval_transaction(
                 "takeover -- refusing, having mutated nothing; present fresh evidence and "
                 "obtain a fresh authorization"
             )
-        live_work_item_id = current_journal["work_item_id"]
-        if live_work_item_id != work_item_id:
-            raise PlanApprovalTakeoverWorkItemMismatchError(
-                f"the live plan-approval journal belongs to work item {live_work_item_id!r}, "
-                f"but this invocation resolved {work_item_id!r} as its target -- the takeover "
-                f"requires the presented evidence to match the live journal, including its "
-                f"work item; refusing, having mutated nothing"
-            )
-        if current_journal != evidence["journal"]:
-            raise PlanApprovalTakeoverRefusedError(
-                "the presented evidence's journal does not match the live journal -- refusing, "
-                "having mutated nothing; present fresh evidence and obtain a fresh authorization"
-            )
+        _refuse_unless_takeover_evidence_is_live(
+            current_journal, evidence, work_item_id,
+            "refusing; the journal is unchanged, this attempt's claim on the epoch stays "
+            "until the next takeover of it, and an observed guard whose release was "
+            "authorized stays released",
+        )
         new_token = secrets.token_hex(PLAN_APPROVAL_OWNER_TOKEN_BYTES)
         rotated = dict(current_journal)
         rotated["owner_token"] = new_token
@@ -4242,6 +4257,40 @@ def take_over_plan_approval_transaction(
         return new_token
     finally:
         release_plan_approval_guard(repo_root, lease, guard_path)
+
+
+def _plan_approval_journal_canonical(journal) -> bytes | None:
+    """The canonical serialization (`_canonical_json_bytes`) the takeover
+    compares journals by: type-strict (`0`, `False` and `0.0` differ) and independent of key
+    order. `None` when the value has no JSON serialization."""
+    try:
+        return _canonical_json_bytes(journal)
+    except (TypeError, ValueError):
+        return None
+
+
+def _refuse_unless_takeover_evidence_is_live(
+    live_journal: dict, evidence: dict, work_item_id: str, refusal: str,
+) -> None:
+    """The takeover's binding checks (steps 2a and 4): the live journal
+    must belong to the invoking `work_item_id`, and the presented
+    evidence's journal must equal it field for field, compared by
+    canonical serialization. `refusal` states what the refusal leaves."""
+    live_work_item_id = live_journal["work_item_id"]
+    if live_work_item_id != work_item_id:
+        raise PlanApprovalTakeoverWorkItemMismatchError(
+            f"the live plan-approval journal belongs to work item {live_work_item_id!r}, "
+            f"but this invocation resolved {work_item_id!r} as its target -- the takeover "
+            f"requires the presented evidence to match the live journal, including its "
+            f"work item; {refusal}; re-run the command targeting {live_work_item_id!r} "
+            f"with fresh evidence if that transaction is the one that should be resumed"
+        )
+    live_bytes = _plan_approval_journal_canonical(live_journal)
+    if live_bytes is None or live_bytes != _plan_approval_journal_canonical(evidence["journal"]):
+        raise PlanApprovalTakeoverRefusedError(
+            f"the presented evidence's journal does not match the live journal -- {refusal}; "
+            f"present fresh evidence and obtain a fresh authorization"
+        )
 
 
 def _replace_plan_approval_journal(
