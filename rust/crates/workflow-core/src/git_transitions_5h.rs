@@ -26,6 +26,7 @@ use crate::git_transitions_5d::classify_plan_approval_outcome;
 use crate::git_transitions_5e_claims::plus_one;
 use crate::git_transitions_5g2::get_by;
 use crate::ids::IdSource;
+use crate::json::compact_sorted_bytes;
 use crate::plan_guard::{
     acquire_plan_approval_guard_values, plan_approval_guard_path,
     plan_approval_guard_release_authorization_literal, read_plan_approval_guard,
@@ -124,7 +125,7 @@ fn entry_of(state: &Value, work_item_id: &Value) -> R<Value> {
 }
 
 /// `classify_plan_approval_materialize_target(repo_root, work_item_id, pre_state, post_state, *,
-/// state_path)` (line 4518): compares only `work_items[work_item_id]` of the current working
+/// state_path)` (line 4567): compares only `work_items[work_item_id]` of the current working
 /// state (`_load_json(repo_root / state_path) or {}`), of `pre_state` and of `post_state`, read in
 /// that order: `NOOP` when the current entry equals the post entry, `WRITE` when it equals the pre
 /// entry, else `PlanApprovalMaterializeDivergentEntryError`.
@@ -161,7 +162,7 @@ pub fn classify_plan_approval_materialize_target(
 }
 
 /// `plan_approval_state_matches_pre_transaction(repo_root, expected_pre_procedure_state_sha256,
-/// *, state_path)` (line 4567): the sha256 hex digest of `(repo_root / state_path).read_bytes()`
+/// *, state_path)` (line 4616): the sha256 hex digest of `(repo_root / state_path).read_bytes()`
 /// `==` the expected value (only an equal `str` matches); a failed read raises its `OSError`.
 pub fn plan_approval_state_matches_pre_transaction(
     repo_root: &Path,
@@ -231,7 +232,9 @@ pub struct TakeoverArgs<'a> {
 /// 2. the journal's `work_item_id` must equal the resolved one
 ///    (`PlanApprovalTakeoverWorkItemMismatchError`)
 /// 3. the authorization must be the takeover literal; an observed guard must not be destructive
-///    and needs the guard-release literal too (`PlanApprovalTakeoverRefusedError`)
+///    and needs the guard-release literal too (`PlanApprovalTakeoverRefusedError`); then, when a
+///    fresh read of the journal still carries `T`, the two binding checks of step 6 run against it
+///    before anything is touched (Workflow 2.29.21)
 /// 4. `os.link` the journal onto `PLAN_APPROVAL_JOURNAL.claim.<T>` (`T = evidence["owner_token"]`);
 ///    a claim left by a dead attempt of the same epoch is cleared once and the link retried;
 ///    otherwise `PlanApprovalTakeoverInProgressError`
@@ -239,8 +242,9 @@ pub struct TakeoverArgs<'a> {
 ///    authorized one)
 /// 6. under the guard, re-read the journal and `T`'s progress: an owner token or a
 ///    `step_seq`/`updated_at` that moved refuses; a live journal of another work item
-///    (`PlanApprovalTakeoverWorkItemMismatchError`) or one that is not the presented evidence's
-///    journal (`PlanApprovalTakeoverRefusedError`) refuses (Workflow 2.29.21); else rotate the
+///    (`PlanApprovalTakeoverWorkItemMismatchError`) or one whose canonical serialization is not
+///    the presented evidence's journal's (`PlanApprovalTakeoverRefusedError`) refuses (Workflow
+///    2.29.21); else rotate the
 ///    journal (fresh token, `takeover_count + 1`, `T` appended to `previous_owner_tokens`)
 /// 7. release the guard on every exit (a failing release replaces the outcome)
 pub fn take_over_plan_approval_transaction(
@@ -315,6 +319,18 @@ pub fn take_over_plan_approval_transaction(
     }
 
     let observed_token = py_subscript(evidence, "owner_token")?.clone();
+    // Workflow 2.29.21, step 2a: the binding checks against a fresh read, before the claim and the
+    // guard, when the live journal is still of the observed epoch.
+    if let Some(pre_journal) = read_plan_approval_journal(repo_root, a.journal_path)? {
+        if py_eq(&get_or_null(&pre_journal, "owner_token")?, &observed_token) {
+            refuse_unless_takeover_evidence_is_live(
+                &pre_journal,
+                evidence,
+                a.work_item_id,
+                "refusing, having mutated nothing",
+            )?;
+        }
+    }
     let full_journal_path = plan_approval_journal_path(repo_root, a.journal_path);
     let claim_path = py_join(
         &py_parent(&full_journal_path),
@@ -379,6 +395,49 @@ pub fn take_over_plan_approval_transaction(
     outcome
 }
 
+/// `_plan_approval_journal_canonical(journal)`: `_canonical_json_bytes`, `None` when the value has
+/// no serialization (Python's `TypeError`/`ValueError`).
+fn plan_approval_journal_canonical(journal: &Value) -> Option<Vec<u8>> {
+    compact_sorted_bytes(journal).ok()
+}
+
+/// `_refuse_unless_takeover_evidence_is_live(live_journal, evidence, work_item_id, refusal)`
+/// (Workflow 2.29.21): the live journal must belong to the invoking work item
+/// (`PlanApprovalTakeoverWorkItemMismatchError`) and the presented evidence's journal must equal
+/// it by canonical serialization, so types count and key order does not
+/// (`PlanApprovalTakeoverRefusedError`). `refusal` states what the refusal leaves.
+fn refuse_unless_takeover_evidence_is_live(
+    live_journal: &Value,
+    evidence: &Value,
+    work_item_id: &str,
+    refusal: &str,
+) -> R<()> {
+    let live_work_item_id = py_subscript(live_journal, "work_item_id")?;
+    if !py_eq(live_work_item_id, &sv(work_item_id)) {
+        let shown = py_repr_value(live_work_item_id);
+        return Err(Error::workflow(
+            "PlanApprovalTakeoverWorkItemMismatchError",
+            format!(
+                "the live plan-approval journal belongs to work item {shown}, but this invocation \
+                 resolved {} as its target -- the takeover requires the presented evidence to \
+                 match the live journal, including its work item; {refusal}; re-run the command \
+                 targeting {shown} with fresh evidence if that transaction is the one that should \
+                 be resumed",
+                py_repr_str(work_item_id)
+            ),
+        ));
+    }
+    let live_bytes = plan_approval_journal_canonical(live_journal);
+    let presented = plan_approval_journal_canonical(py_subscript(evidence, "journal")?);
+    if live_bytes.is_none() || live_bytes != presented {
+        return Err(refused(format!(
+            "the presented evidence's journal does not match the live journal -- {refusal}; \
+             present fresh evidence and obtain a fresh authorization"
+        )));
+    }
+    Ok(())
+}
+
 /// The `try` body of the takeover, run while its guard is held.
 fn rotate_under_guard(
     ids: &dyn IdSource,
@@ -415,29 +474,14 @@ fn rotate_under_guard(
                 .to_owned(),
         ));
     };
-    // Workflow 2.29.21: the takeover requires the presented evidence to match the live journal,
-    // including its work item.
-    let live_work_item_id = py_subscript(&current_journal, "work_item_id")?;
-    if !py_eq(live_work_item_id, &sv(a.work_item_id)) {
-        return Err(Error::workflow(
-            "PlanApprovalTakeoverWorkItemMismatchError",
-            format!(
-                "the live plan-approval journal belongs to work item {}, but this invocation \
-                 resolved {} as its target -- the takeover requires the presented evidence to \
-                 match the live journal, including its work item; refusing, having mutated \
-                 nothing",
-                py_repr_value(live_work_item_id),
-                py_repr_str(a.work_item_id)
-            ),
-        ));
-    }
-    if !py_eq(&current_journal, py_subscript(evidence, "journal")?) {
-        return Err(refused(
-            "the presented evidence's journal does not match the live journal -- refusing, \
-             having mutated nothing; present fresh evidence and obtain a fresh authorization"
-                .to_owned(),
-        ));
-    }
+    // Workflow 2.29.21: the authoritative binding checks, under the guard.
+    refuse_unless_takeover_evidence_is_live(
+        &current_journal,
+        evidence,
+        a.work_item_id,
+        "refusing; the journal is unchanged, this attempt's claim on the epoch stays until the \
+         next takeover of it, and an observed guard whose release was authorized stays released",
+    )?;
     let new_token = ids.next_hex();
     let mut rotated = current_journal.clone();
     let takeover_count = plus_one(py_subscript(&current_journal, "takeover_count")?)?;

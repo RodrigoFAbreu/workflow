@@ -944,7 +944,7 @@ pub fn plan_approval_guarded_mutation<T>(
     result
 }
 
-/// `_replace_plan_approval_journal(repo_root, journal, path)` (line 4247): the
+/// `_replace_plan_approval_journal(repo_root, journal, path)` (line 4296): the
 /// takeover's journal rotation. Crash safety: the journal is touched only by the
 /// `rename`, then the directory is synced so the rename itself is durable.
 ///
