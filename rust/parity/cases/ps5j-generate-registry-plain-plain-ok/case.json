@@ -1,0 +1,38 @@
+{
+  "id": "ps5j-generate-registry-plain-plain-ok",
+  "kind": "function",
+  "description": "plain-ok",
+  "function": {
+    "python": "workflow_state.generate_registry",
+    "rust_op": "pure_state.generate_registry",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    1,
+    [
+      {
+        "id": "A"
+      },
+      {
+        "id": "B",
+        "depends_on": [
+          "A"
+        ]
+      },
+      {
+        "id": "C",
+        "depends_on": [
+          "B",
+          "A"
+        ]
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ps5j-render-registry-markdown-bad-key-case",
+  "kind": "function",
+  "description": "bad-key-case",
+  "function": {
+    "python": "workflow_state.render_registry_markdown",
+    "rust_op": "pure_state.render_registry_markdown",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "Checkpoints": []
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

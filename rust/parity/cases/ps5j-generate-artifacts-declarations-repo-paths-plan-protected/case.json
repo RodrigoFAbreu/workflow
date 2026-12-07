@@ -1,0 +1,25 @@
+{
+  "id": "ps5j-generate-artifacts-declarations-repo-paths-plan-protected",
+  "kind": "function",
+  "description": "repo-paths-plan-protected",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_generate_artifacts_declarations",
+    "rust_op": "pure_state.ordered_generate_artifacts_declarations",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    "docs/TECHNICAL_DECISIONS.md",
+    "docs/r",
+    "docs/m"
+  ],
+  "kwargs": {
+    "work_item_type": "process",
+    "repo_root": "."
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

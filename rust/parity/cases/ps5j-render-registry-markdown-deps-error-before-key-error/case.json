@@ -1,0 +1,26 @@
+{
+  "id": "ps5j-render-registry-markdown-deps-error-before-key-error",
+  "kind": "function",
+  "description": "deps-error-before-key-error",
+  "function": {
+    "python": "workflow_state.render_registry_markdown",
+    "rust_op": "pure_state.render_registry_markdown",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": [
+        {
+          "id": "A",
+          "depends_on": 5
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

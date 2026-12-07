@@ -1,0 +1,31 @@
+{
+  "id": "ps5j-generate-mapping-registry-int-ids-no-reqs",
+  "kind": "function",
+  "description": "registry-int-ids-no-reqs",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_generate_mapping",
+    "rust_op": "pure_state.ordered_generate_mapping",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    {}
+  ],
+  "kwargs": {
+    "registry": {
+      "checkpoints": [
+        {
+          "id": 2
+        },
+        {
+          "id": 1
+        }
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

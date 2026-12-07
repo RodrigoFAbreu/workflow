@@ -1,0 +1,139 @@
+{
+  "id": "ps5j-generate-registry-checkpoints-long-chain",
+  "kind": "function",
+  "description": "checkpoints-long-chain",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_generate_registry",
+    "rust_op": "pure_state.ordered_generate_registry",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    3,
+    [
+      {
+        "id": "C0"
+      },
+      {
+        "id": "C1",
+        "depends_on": [
+          "C0"
+        ]
+      },
+      {
+        "id": "C2",
+        "depends_on": [
+          "C1"
+        ]
+      },
+      {
+        "id": "C3",
+        "depends_on": [
+          "C2"
+        ]
+      },
+      {
+        "id": "C4",
+        "depends_on": [
+          "C3"
+        ]
+      },
+      {
+        "id": "C5",
+        "depends_on": [
+          "C4"
+        ]
+      },
+      {
+        "id": "C6",
+        "depends_on": [
+          "C5"
+        ]
+      },
+      {
+        "id": "C7",
+        "depends_on": [
+          "C6"
+        ]
+      },
+      {
+        "id": "C8",
+        "depends_on": [
+          "C7"
+        ]
+      },
+      {
+        "id": "C9",
+        "depends_on": [
+          "C8"
+        ]
+      },
+      {
+        "id": "C10",
+        "depends_on": [
+          "C9"
+        ]
+      },
+      {
+        "id": "C11",
+        "depends_on": [
+          "C10"
+        ]
+      },
+      {
+        "id": "C12",
+        "depends_on": [
+          "C11"
+        ]
+      },
+      {
+        "id": "C13",
+        "depends_on": [
+          "C12"
+        ]
+      },
+      {
+        "id": "C14",
+        "depends_on": [
+          "C13"
+        ]
+      },
+      {
+        "id": "C15",
+        "depends_on": [
+          "C14"
+        ]
+      },
+      {
+        "id": "C16",
+        "depends_on": [
+          "C15"
+        ]
+      },
+      {
+        "id": "C17",
+        "depends_on": [
+          "C16"
+        ]
+      },
+      {
+        "id": "C18",
+        "depends_on": [
+          "C17"
+        ]
+      },
+      {
+        "id": "C19",
+        "depends_on": [
+          "C18"
+        ]
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

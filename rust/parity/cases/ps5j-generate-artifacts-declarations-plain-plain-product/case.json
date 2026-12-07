@@ -1,0 +1,24 @@
+{
+  "id": "ps5j-generate-artifacts-declarations-plain-plain-product",
+  "kind": "function",
+  "description": "plain-product",
+  "function": {
+    "python": "workflow_state.generate_artifacts_declarations",
+    "rust_op": "pure_state.generate_artifacts_declarations",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    "build.gradle.kts",
+    "settings.gradle.kts",
+    "gradle.properties"
+  ],
+  "kwargs": {
+    "work_item_type": "product"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
