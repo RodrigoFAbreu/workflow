@@ -1,6 +1,6 @@
 //! The parity-harness operations of slice 5m (the approval basis and the technical-approval
 //! transitions of `workflow_state.py`): the `pure_state.<function>` ops of
-//! `workflow-core-parity-shim`, dispatched from `pure_state_ops9`. Arguments and frames follow the
+//! `workflow-core-parity-shim`, dispatched from `pure_state_ops10`. Arguments and frames follow the
 //! earlier slices; the Python wrappers are the `ps11_*` functions of
 //! `rust/parity/adapters/parity_wrappers.py`.
 //!

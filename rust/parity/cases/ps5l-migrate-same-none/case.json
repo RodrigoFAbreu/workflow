@@ -1,0 +1,30 @@
+{
+  "id": "ps5l-migrate-same-none",
+  "kind": "function",
+  "description": "same-none",
+  "function": {
+    "python": "parity_wrappers.ps10_migrate_plan_review_stage_keys",
+    "rust_op": "pure_state.migrate_plan_review_stage_keys",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "phase": "PLANNING",
+          "plan_review_stages": {
+            "local_model_plan_review": null,
+            "LOCAL_MODEL_PLAN_REVIEW": null
+          }
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
