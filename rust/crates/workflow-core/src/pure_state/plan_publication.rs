@@ -36,7 +36,7 @@ fn item_of<'a>(state: &'a Value, work_item_id: &str) -> Result<&'a Value, Workfl
 }
 
 /// `publish_plan_revision(state, work_item_id, plan_revision, now, *, review_content_id=None)`
-/// (line 11281). In order: a terminal phase (`frozenset` membership: an unhashable phase is
+/// (line 11348). In order: a terminal phase (`frozenset` membership: an unhashable phase is
 /// `TypeError`) is `TerminalPlanRevisionPublicationError`; a `TWO_STAGE_PLAN_REVIEW_VERSIONS`
 /// version (`frozenset`) goes to [`publish_plan_revision_two_stage`]; a version other than the
 /// exact `str` `"1"` is `UnsupportedGoverningVersionError`. For `"1"`, a mirror `==` the
@@ -99,7 +99,7 @@ pub fn publish_plan_revision<'s>(
 }
 
 /// `_publish_plan_revision_two_stage(state, work_item_id, plan_revision, now, *,
-/// review_content_id)` (line 11368). In order: the plan-stage allow-list
+/// review_content_id)` (line 11435). In order: the plan-stage allow-list
 /// (`assert_plan_stage_non_ready_phase` with the action `publish a plan revision`); the id must
 /// be a `str` matching `^[0-9a-f]{64}$` with `re.match` (`$` also matches before one final
 /// `"\n"`), else `TypeError` with its repr; the record (`_plan_review_binding_for_write`) and
