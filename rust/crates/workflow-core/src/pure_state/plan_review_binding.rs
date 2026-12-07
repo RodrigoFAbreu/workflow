@@ -117,7 +117,7 @@ fn py_last(x: &Value) -> Result<Value, WorkflowError> {
 // ---------------------------------------------------------------------------------------------
 // /review-plan
 
-/// `validate_local_plan_review_preconditions(work_item)` (line 16422): the item is
+/// `validate_local_plan_review_preconditions(work_item)` (line 16460): the item is
 /// `"2.1"`/`"2.2"`-governed and at `AWAITING_LOCAL_PLAN_REVIEW`. At a non-ready phase the refusal
 /// names the command that makes the item reviewable: `/apply-plan-review` at `REVISING_PLAN`
 /// unless the record is `PUBLISHED`, else `/milestone-plan`.
@@ -166,7 +166,7 @@ pub struct LocalReview<'a> {
 }
 
 /// `record_local_plan_review(state, work_item_id, *, verdict, bundle_id, review_content_id,
-/// round, now, audit=None, verdict_text=None)` (line 16822): `/review-plan`'s sole state write.
+/// round, now, audit=None, verdict_text=None)` (line 16860): `/review-plan`'s sole state write.
 /// `APPROVE` starts a fresh ledger for `review_content_id` and moves to
 /// `AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW`; `REVISE` moves to `REVISING_PLAN` and writes the
 /// `CONSUMED` record from `review_content_id` and the mirror; `BLOCK` validates and answers the
@@ -233,7 +233,7 @@ pub fn record_local_plan_review<'s>(
     Ok(Cow::Owned(new_state))
 }
 
-/// `transition_to_awaiting_local_plan_review(state, work_item_id, now)` (line 17006): retired
+/// `transition_to_awaiting_local_plan_review(state, work_item_id, now)` (line 17044): retired
 /// since workflow-2.6.0; always `PlanReviewWriterRetiredError`, writing nothing.
 pub fn transition_to_awaiting_local_plan_review(
     _state: &Value,
@@ -251,7 +251,7 @@ pub fn transition_to_awaiting_local_plan_review(
     ))
 }
 
-/// `_plan_review_remedy_rerun(command, work_item_id)` (line 17071).
+/// `_plan_review_remedy_rerun(command, work_item_id)` (line 17109).
 pub fn plan_review_remedy_rerun(command: &str, work_item_id: &str) -> String {
     format!(
         "re-run {command} {work_item_id} with the explicit work-item id: its entry resumes at \
@@ -260,7 +260,7 @@ pub fn plan_review_remedy_rerun(command: &str, work_item_id: &str) -> String {
     )
 }
 
-/// `assert_plan_review_entry_phase(work_item, work_item_id, *, command)` (line 17110): for a
+/// `assert_plan_review_entry_phase(work_item, work_item_id, *, command)` (line 17148): for a
 /// `TWO_STAGE_PLAN_REVIEW_VERSIONS` item the phase must be ready or non-ready, else
 /// `PlanReviewPhaseNotPlanStageError` for the action `run <command>`.
 pub fn assert_plan_review_entry_phase(
@@ -287,7 +287,7 @@ pub fn assert_plan_review_entry_phase(
 // ---------------------------------------------------------------------------------------------
 // the record the non-ready writers act on
 
-/// `_plan_review_binding_for_write(work_item, work_item_id)` (line 17190): the shape-checked
+/// `_plan_review_binding_for_write(work_item, work_item_id)` (line 17228): the shape-checked
 /// record, `null` for Python's `None` (no record at a phase other than `REVISING_PLAN` and
 /// `AMENDING_PLAN`). No record at one of those two is `LegacyPlanReviewBindingUnknownError`; a
 /// `BOUND` record is `PlanReviewBindingInconsistentError`.
@@ -330,7 +330,7 @@ pub(crate) fn plan_review_binding_for_write(
 }
 
 /// `_assert_not_consumed(work_item, record, work_item_id, review_content_id, plan_revision)`
-/// (line 17255): `review_content_id` must not be in the item's consumed history
+/// (line 17293): `review_content_id` must not be in the item's consumed history
 /// (`review_content_id in _consumed_plan_review_content_ids(work_item)`, list membership: only an
 /// equal `str` is in it), and for a legacy marker in `record` (`null` is Python's `None`)
 /// `plan_revision` must exceed the marker's (`plan_revision <= consumed["plan_revision"]`
@@ -386,7 +386,7 @@ pub(crate) fn assert_not_consumed(
     Ok(())
 }
 
-/// `_plan_amendment_is_open(work_item)` (line 17305): `amendment_history`'s last entry (`[-1]`
+/// `_plan_amendment_is_open(work_item)` (line 17343): `amendment_history`'s last entry (`[-1]`
 /// of the truthy value) has a `resolved_at_plan_revision` that is absent or `null`.
 pub fn plan_amendment_is_open(work_item: &Value) -> Result<bool, WorkflowError> {
     let history = get(work_item, "amendment_history")?;
@@ -396,7 +396,7 @@ pub fn plan_amendment_is_open(work_item: &Value) -> Result<bool, WorkflowError> 
     Ok(get(&py_last(history)?, "resolved_at_plan_revision")?.is_null())
 }
 
-/// `ensure_plan_review_binding_marker(state, work_item_id, now)` (line 17312): at
+/// `ensure_plan_review_binding_marker(state, work_item_id, now)` (line 17350): at
 /// `REVISING_PLAN`/`AMENDING_PLAN` with no record, writes the `CONSUMED` record: from the open
 /// amendment's `superseded_plan_approval.approved_review_content_id` (a `str`) and
 /// `superseded_plan_revision` (an `int`, `bool` included) at `AMENDING_PLAN`, else the legacy
@@ -434,6 +434,8 @@ pub fn ensure_plan_review_binding_marker<'s>(
         };
         let approved_id = get(superseded, "approved_review_content_id")?;
         let superseded_revision = get(&entry, "superseded_plan_revision")?;
+        // `isinstance(x, int)` (a `bool` included) is a JSON number here only because the state
+        // reader refuses a float (DIV-FLOAT): every number that reaches this point is an int.
         if approved_id.is_string()
             && matches!(superseded_revision, Value::Number(_) | Value::Bool(_))
         {
@@ -451,7 +453,7 @@ pub fn ensure_plan_review_binding_marker<'s>(
 // ---------------------------------------------------------------------------------------------
 // the bind and the withdrawal
 
-/// `bind_plan_review_bundle(state, work_item_id, *, binding, now)` (line 17355): the sole writer
+/// `bind_plan_review_bundle(state, work_item_id, *, binding, now)` (line 17393): the sole writer
 /// of `AWAITING_LOCAL_PLAN_REVIEW`. In order: the version; `binding` must be a dict with exactly
 /// the keys `review_content_id`, `bundle_id`, `plan_revision` (`TypeError`); at a ready phase
 /// only an `AWAITING_LOCAL_PLAN_REVIEW` item `BOUND` to an equal `review_content_id` answers the
@@ -565,7 +567,7 @@ pub fn bind_plan_review_bundle<'s>(
     Ok(Cow::Owned(new_state))
 }
 
-/// `withdraw_plan_review(state, work_item_id, now)` (line 17441): from a ready phase to
+/// `withdraw_plan_review(state, work_item_id, now)` (line 17479): from a ready phase to
 /// `AMENDING_PLAN` (an open amendment) or `REVISING_PLAN`, writing `CONSUMED` from a `BOUND`
 /// record's `bound` when `isinstance(bound.get("review_content_id"), str)` (the record is read
 /// with `isinstance` and `.get`), else the legacy marker at the mirror. A non-ready phase is
@@ -623,7 +625,7 @@ pub fn withdraw_plan_review(
 }
 
 /// `assert_plan_review_withdrawal_allowed(repo_root, work_item_id, *, explicit_id)` (line
-/// 17492): a withdrawal needs the id given explicitly
+/// 17530): a withdrawal needs the id given explicitly
 /// (`PlanReviewWithdrawalNeedsExplicitIdError`), and an open plan-approval journal naming this
 /// item (`journal.get("work_item_id") == work_item_id`) is `PlanApprovalInProgressError`; an
 /// unreadable journal is `PlanApprovalJournalUnavailableError`.
@@ -662,7 +664,8 @@ pub fn assert_plan_review_withdrawal_allowed(
 /// `x[key]` for a key that is not a `str`, as Python indexes the decoded `work_items`: a dict
 /// holds only `str` keys (an unhashable key is `TypeError`, a hashable one `KeyError`), a list and
 /// a `str` take an `int` (`bool` included, negative from the end), anything else is not
-/// subscriptable.
+/// subscriptable. A JSON number is taken as Python's `int` (`isinstance(key, int)`), which holds
+/// because the reader refuses a float (DIV-FLOAT).
 fn subscript_non_str(x: &Value, key: &Value) -> Result<Value, WorkflowError> {
     let index = |len: usize, what: &str| -> Result<usize, WorkflowError> {
         let Some(k) = key.as_i64().or_else(|| key.as_bool().map(i64::from)) else {
@@ -710,7 +713,7 @@ fn subscript_non_str(x: &Value, key: &Value) -> Result<Value, WorkflowError> {
     }
 }
 
-/// `validate_local_plan_review_preconditions_bound(repo_root, work_item)` (line 17797): the
+/// `validate_local_plan_review_preconditions_bound(repo_root, work_item)` (line 17835): the
 /// version and phase check, then `assert_plan_review_bundle_bound(repo_root,
 /// work_item["work_item_id"])` against the worktree's state file, whose advisory it answers.
 /// A `work_item_id` that is not a `str` is looked up in that file's `work_items` as Python does;
