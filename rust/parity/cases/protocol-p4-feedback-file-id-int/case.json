@@ -1,0 +1,24 @@
+{
+  "id": "protocol-p4-feedback-file-id-int",
+  "kind": "function",
+  "description": "id-int",
+  "function": {
+    "python": "parity_wrappers.protocol_feedback_file",
+    "rust_op": "protocol._feedback_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "REVIEW_FEEDBACK.md",
+    ".",
+    7,
+    {
+      "phase": "IMPLEMENTING"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

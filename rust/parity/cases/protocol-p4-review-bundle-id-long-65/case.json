@@ -1,0 +1,23 @@
+{
+  "id": "protocol-p4-review-bundle-id-long-65",
+  "kind": "function",
+  "description": "id-long-65",
+  "function": {
+    "python": "parity_wrappers.protocol_review_bundle",
+    "rust_op": "protocol._review_bundle",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    {
+      "phase": "IMPLEMENTING"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

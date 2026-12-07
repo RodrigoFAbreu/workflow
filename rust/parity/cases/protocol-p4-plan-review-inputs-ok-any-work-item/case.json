@@ -1,0 +1,24 @@
+{
+  "id": "protocol-p4-plan-review-inputs-ok-any-work-item",
+  "kind": "function",
+  "description": "ok-any-work-item",
+  "function": {
+    "python": "parity_wrappers.protocol_plan_review_inputs",
+    "rust_op": "protocol._plan_review_inputs",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    [
+      1,
+      2
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

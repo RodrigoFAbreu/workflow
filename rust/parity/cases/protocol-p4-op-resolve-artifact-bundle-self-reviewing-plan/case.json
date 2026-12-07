@@ -1,0 +1,21 @@
+{
+  "id": "protocol-p4-op-resolve-artifact-bundle-self-reviewing-plan",
+  "kind": "function",
+  "description": "bundle-self-reviewing-plan",
+  "function": {
+    "python": "parity_wrappers.protocol_op_resolve_artifact",
+    "rust_op": "protocol.op_resolve_artifact",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "review_bundle"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

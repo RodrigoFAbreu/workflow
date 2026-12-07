@@ -1,0 +1,21 @@
+{
+  "id": "protocol-p4-plan-document-work-item-empty-str",
+  "kind": "function",
+  "description": "work-item-empty-str",
+  "function": {
+    "python": "parity_wrappers.protocol_plan_document",
+    "rust_op": "protocol._plan_document",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    ""
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

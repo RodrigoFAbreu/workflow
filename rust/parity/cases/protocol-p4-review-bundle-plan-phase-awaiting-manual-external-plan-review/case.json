@@ -1,0 +1,23 @@
+{
+  "id": "protocol-p4-review-bundle-plan-phase-awaiting-manual-external-plan-review",
+  "kind": "function",
+  "description": "plan-phase-awaiting-manual-external-plan-review",
+  "function": {
+    "python": "parity_wrappers.protocol_review_bundle",
+    "rust_op": "protocol._review_bundle",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    {
+      "phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

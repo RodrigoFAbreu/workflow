@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p4-feedback-file-work-item-ignored-none",
+  "kind": "function",
+  "description": "work-item-ignored-none",
+  "function": {
+    "python": "parity_wrappers.protocol_feedback_file",
+    "rust_op": "protocol._feedback_file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "REVIEW_FEEDBACK.md",
+    ".",
+    "wi",
+    null
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}
