@@ -64,15 +64,34 @@ READY = ["AWAITING_LOCAL_PLAN_REVIEW", "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "
 TERMINAL = ["MILESTONE_COMPLETE"]
 
 
+CYRILLIC = {"A": "\u0410", "E": "\u0415", "O": "\u041e", "P": "\u0420", "C": "\u0421", "M": "\u041c", "T": "\u0422"}
+# The line boundaries `str.splitlines` knows besides `\n`, `\r` and `\r\n`; Python's `$` honours only a
+# final `\n`, so a trailing one of these is a different value.
+BOUNDARIES = [("vt", "\x0b"), ("ff", "\x0c"), ("fs", "\x1c"), ("gs", "\x1d"), ("rs", "\x1e"), ("nel", "\x85"),
+              ("ls", "\u2028"), ("ps", "\u2029")]
+
+
 def near(s):
     """Near misses of the member `s`: one case change, a space before or after, a leading
-    newline, a trailing newline, tab and CRLF, a trailing NUL, a trailing no-break space, a prefix,
-    a suffix and an extension."""
+    newline, a trailing newline, tab, CR, CRLF and each other line boundary, a trailing NUL, a
+    trailing no-break space, a prefix, a suffix and an extension; and, where `s` has a separator or
+    a letter that has a look-alike, the separator swapped (`-`, space) or dropped, one letter
+    replaced by its Cyrillic look-alike or its fullwidth form, and one letter's case changed."""
     out = []
-    for label, v in [("case", s.lower() if s != s.lower() else s.upper()), ("lead-space", " " + s),
-                     ("trail-space", s + " "), ("lead-nl", "\n" + s), ("trail-nl", s + "\n"),
-                     ("trail-tab", s + "\t"), ("trail-crlf", s + "\r\n"), ("nul", s + "\x00"),
-                     ("nbsp", s + "\xa0"), ("prefix", s[:-1]), ("suffix", s[1:]), ("extended", s + "X")]:
+    cand = [("case", s.lower() if s != s.lower() else s.upper()), ("lead-space", " " + s),
+            ("trail-space", s + " "), ("lead-nl", "\n" + s), ("trail-nl", s + "\n"),
+            ("trail-tab", s + "\t"), ("trail-crlf", s + "\r\n"), ("trail-cr", s + "\r"), ("nul", s + "\x00"),
+            ("nbsp", s + "\xa0")]
+    cand += [("trail-" + name, s + ch) for name, ch in BOUNDARIES]
+    cand += [("prefix", s[:-1]), ("suffix", s[1:]), ("extended", s + "X")]
+    if "_" in s:
+        cand += [("dash-separator", s.replace("_", "-")), ("space-separator", s.replace("_", " ")),
+                 ("no-separator", s.replace("_", ""))]
+    i = next((i for i, ch in enumerate(s) if ch in CYRILLIC), None)
+    if i is not None:
+        cand.append(("cyrillic-letter", s[:i] + CYRILLIC[s[i]] + s[i + 1:]))
+    cand += [("fullwidth-letter", chr(ord(s[0]) + 0xFEE0) + s[1:]), ("one-letter-case", s[:-1] + s[-1].lower())]
+    for label, v in cand:
         if v != s and v not in [x for _, x in out]:
             out.append((label, v))
     return out
@@ -204,9 +223,11 @@ for phase, vers in [("MILESTONE_COMPLETE", ("1", "2.2")), ("PLANNING", ("2.2",))
     for ver in vers:
         v = {"1": "v1", "2.2": "v22"}[ver]
         for label, x in near(phase):
-            pub("near-phase-%s-%s-%s" % (v, slug(phase), label), it=item(x, ver=ver))
+            # the record the real phase needs, so a near miss taken for the phase would go on to publish
+            rec = default_record(phase)
+            pub("near-phase-%s-%s-%s" % (v, slug(phase), label), it=item(x, ver=ver, record=rec))
             if ver == "2.2":
-                pub("near-phase-%s-%s-%s" % (v, slug(phase), label), it=item(x, ver=ver), fn=T)
+                pub("near-phase-%s-%s-%s" % (v, slug(phase), label), it=item(x, ver=ver, record=rec), fn=T)
 # a "1" item at the target phase with the same mirror is a no-op; near misses of the phase are not
 for label, x in near("AWAITING_EXTERNAL_PLAN_REVIEW"):
     pub("near-noop-v1-phase-" + label, it=item(x, ver="1", rev=2))
@@ -234,7 +255,15 @@ VERSIONS = [("member-1", "1"), ("member-21", "2.1"), ("member-22", "2.2"),
             ("standin-int-1", 1), ("standin-true", True), ("standin-int-22", 22), ("standin-int-2", 2),
             ("falsy-none", None), ("absent", "@absent"), ("falsy-empty", ""), ("falsy-zero", 0),
             ("falsy-false", False), ("wrong-list", ["2.2"]), ("wrong-list-1", ["1"]), ("wrong-dict", {"2.2": 1}),
-            ("falsy-empty-list", []), ("falsy-empty-dict", {})]
+            ("falsy-empty-list", []), ("falsy-empty-dict", {}),
+            # a prefix, a sign, a zero pad, a patch part, a line boundary other than `\n`, a fullwidth
+            # or Arabic-Indic digit, a fullwidth stop or a middle dot, an upper-case `V`
+            ("near-v1", "v1"), ("near-plus-1", "+1"), ("near-1-cr", "1\r"), ("near-1-vt", "1\x0b"),
+            ("near-1-ls", "1\u2028"), ("near-1-fullwidth", "\uff11"), ("near-1-arabic", "\u0661"),
+            ("near-022", "02.2"), ("near-021", "02.1"), ("near-plus-22", "+2.2"), ("near-22-patch-zero", "2.2.0"),
+            ("near-21-patch-zero", "2.1.0"), ("near-22-fullwidth-stop", "2\uff0e2"), ("near-22-middle-dot", "2\u00b72"),
+            ("near-22-cr", "2.2\r"), ("near-21-cr", "2.1\r"), ("near-22-vt", "2.2\x0b"), ("near-22-ls", "2.2\u2028"),
+            ("near-22-upper-v", "V2.2")]
 for label, ver in VERSIONS:
     pub("version-" + label, it=item(ver=ver))
     pub("version-%s-ready" % label, it=item("AWAITING_LOCAL_PLAN_REVIEW", ver=ver))
@@ -259,6 +288,14 @@ CONTENT_IDS = [("member-c", CID), ("member-every-digit", LOW), ("member-digits",
                ("near-fullwidth-c", "ｃ" + "c" * 63), ("near-superscript", "²" + "c" * 63),
                ("near-dash-separator", "c" * 32 + "-" + "c" * 31), ("near-colon-separator", "c" * 32 + ":" + "c" * 31),
                ("near-bytes-repr", "b'" + "c" * 61 + "'"), ("near-128", "c" * 128),
+               ("near-trail-vt", CID + "\x0b"), ("near-trail-ff", CID + "\x0c"), ("near-trail-fs", CID + "\x1c"),
+               ("near-trail-gs", CID + "\x1d"), ("near-trail-rs", CID + "\x1e"), ("near-trail-nel", CID + "\x85"),
+               ("near-trail-ls", CID + "\u2028"), ("near-trail-ps", CID + "\u2029"),
+               ("near-prefix-0x-64", "0x" + CID), ("near-prefix-0x-upper-64", "0X" + CID),
+               ("near-single-quoted", "'" + CID + "'"), ("near-double-quoted", '"' + CID + '"'),
+               ("near-bom", "\ufeff" + CID), ("near-zero-width-space", "c" * 32 + "\u200b" + "c" * 32),
+               ("near-underscore-separator", "c" * 32 + "_" + "c" * 32), ("near-65-trail-nl", "c" * 65 + "\n"),
+               ("near-trail-nl-cr", CID + "\n\r"),
                ("falsy-none", None), ("falsy-empty", ""), ("falsy-zero", 0), ("falsy-false", False),
                ("falsy-empty-list", []), ("falsy-empty-dict", {}),
                ("standin-true", True), ("standin-int", int("1" * 64)), ("standin-int-small", 1),
@@ -434,7 +471,26 @@ for label, mirror, phase, r in [("noop-v1-same", 2, "AWAITING_EXTERNAL_PLAN_REVI
                                 ("miss-noop-v1-standin-true-vs-2", 2, "AWAITING_EXTERNAL_PLAN_REVIEW", True),
                                 ("miss-noop-v1-other-phase", 2, "PLANNING", 2),
                                 ("miss-noop-v1-implementing", 2, "IMPLEMENTING", 2),
-                                ("miss-noop-v1-absent-phase", 2, "@absent", 2)]:
+                                ("miss-noop-v1-absent-phase", 2, "@absent", 2),
+                                # Python `==` between falsy values of different types: a mirror and a
+                                # revision that are both falsy but unequal publish; `0 == False`,
+                                # `[1] == [True]` and `{"a": 1} == {"a": True}` are no-ops; `"1" != 1`
+                                ("miss-noop-v1-falsy-absent-mirror-zero-arg", "@absent", "AWAITING_EXTERNAL_PLAN_REVIEW", 0),
+                                ("miss-noop-v1-falsy-absent-mirror-false-arg", "@absent", "AWAITING_EXTERNAL_PLAN_REVIEW", False),
+                                ("miss-noop-v1-falsy-absent-mirror-empty-str-arg", "@absent", "AWAITING_EXTERNAL_PLAN_REVIEW", ""),
+                                ("miss-noop-v1-falsy-null-mirror-empty-list-arg", None, "AWAITING_EXTERNAL_PLAN_REVIEW", []),
+                                ("miss-noop-v1-falsy-zero-mirror-null-arg", 0, "AWAITING_EXTERNAL_PLAN_REVIEW", None),
+                                ("miss-noop-v1-falsy-false-mirror-null-arg", False, "AWAITING_EXTERNAL_PLAN_REVIEW", None),
+                                ("miss-noop-v1-falsy-empty-str-mirror-zero-arg", "", "AWAITING_EXTERNAL_PLAN_REVIEW", 0),
+                                ("miss-noop-v1-falsy-empty-list-mirror-empty-dict-arg", [], "AWAITING_EXTERNAL_PLAN_REVIEW", {}),
+                                ("noop-v1-standin-false-arg-zero-mirror", 0, "AWAITING_EXTERNAL_PLAN_REVIEW", False),
+                                ("noop-v1-standin-zero-arg-false-mirror", False, "AWAITING_EXTERNAL_PLAN_REVIEW", 0),
+                                ("noop-v1-standin-list-true-vs-one", [1], "AWAITING_EXTERNAL_PLAN_REVIEW", [True]),
+                                ("noop-v1-standin-dict-true-vs-one", {"a": 1}, "AWAITING_EXTERNAL_PLAN_REVIEW", {"a": True}),
+                                ("noop-v1-falsy-empty-str-both", "", "AWAITING_EXTERNAL_PLAN_REVIEW", ""),
+                                ("noop-v1-falsy-empty-list-both", [], "AWAITING_EXTERNAL_PLAN_REVIEW", []),
+                                ("miss-noop-v1-list-order", [1, 2], "AWAITING_EXTERNAL_PLAN_REVIEW", [2, 1]),
+                                ("miss-noop-v1-standin-str-one-vs-one", "1", "AWAITING_EXTERNAL_PLAN_REVIEW", 1)]:
     pub(label, it=item(phase, ver="1", rev=mirror), rev=r)
 pub("noop-v1-skips-revision-step", it=item("AWAITING_EXTERNAL_PLAN_REVIEW", ver="1", rev=2, sr="x"), rev=2)
 
