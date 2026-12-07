@@ -669,3 +669,176 @@ each under the D-013 memory cap with `TMPDIR` and every output outside the repos
   on the full set as well: no mutant may be killed only by a dropped case.
 - `fuzz.py FAMILY N SEED` (FAMILY `resolvers`, `op`; N at most 20,000; seed 20261206 above) needs the
   debug shim and prints the mismatch count; wrap it in `timeout`.
+
+## Slice P8: the command line
+
+`src/protocol_cli.rs` and the binary `src/bin/workflow-core-protocol-cli.rs`, hand-written: the
+front end of `python3 scripts/workflow_protocol.py [--repo-root P] [--protocol-major N] <operation>
+...`. The binary takes the same argv as the script, so a CLI case differs between the sides only in
+`argv[0]`. `main` writes one envelope line on stdout and exits 0, 1, 2 or 3; stderr is empty except
+after an `internal_error`.
+
+| Python | Rust | notes |
+|---|---|---|
+| `_ArgumentError`, `_Parser` | `pyargparse::ArgumentParser::raise_on_error()` with `add_help(false)` | `error(message)` raises: `ParseError::Raised(message)`, never printed, no usage formatted (`ARGPARSE.md`, "Raise mode contract") |
+| `_global_parser` | `global_parser()` | `--repo-root` (`type=Path`: the raw argument, `str(Path(raw))` is `py_path_str`) and `--protocol-major` (`type=int`: `py_int_from_str`, so Unicode digits, underscores, blanks and the 4300-digit limit are `int()`'s) |
+| `_parser` | `parser()` | the global parser plus `add_subparsers(dest="operation", required=True)` and the six subparsers in `OPERATIONS` order with their options, `required=` as in the Python |
+| `envelope` | `envelope(operation, Ok(result) / Err(error))` | `protocol`, `workflow_release`, `operation` (`null` for none), `ok`, then `result` or `error = {code, message, retryable: ERROR_CODES[code], native: native_of(error.native)}` |
+| `exit_code_for` | `exit_code_for(code)` | 2 `invalid_request`, 1 `internal_error`, 3 any other code |
+| `_operation_hint` | `operation_hint(argv, &parser())` (`pyargparse::operation_hint`) | the first argv token equal to an operation name, even an option's value (`--repo-root describe`) |
+| `run` | `run(seams, argv, cwd) -> (envelope, status, stderr)` | the hint; pass 1 `global_parser().parse_known_args` (so `--protocol-major` after the operation, and `--r`/`--p` prefixes anywhere, are seen); the major check (`protocol major N is not supported; supported: [1]`, `str(int)` of the parsed value); pass 2 `parser().parse_args`; `operation = args.operation`; `(args.repo_root or Path.cwd()).resolve()`; `is_dir()` else `--repo-root <resolved> is not a directory`; the operation. A `ProtocolError` keeps its code; a Workflow exception (`is_workflow_error`) becomes `ProtocolError(code_for_workflow_exception(exc), str(exc), exc)`; anything else is `internal_error` with `"<Class>: <message>"` and the traceback on stderr |
+| `main` | `main(seams, argv, cwd) -> CliOutcome` | `json.dumps(body, sort_keys=True, ensure_ascii=False) + "\n"`: `pyfmt::dumps::dumps_default_sorted` (new, below) |
+| `traceback.print_exc()` | `traceback_text(exc)` | `Traceback (most recent call last):` and the exception's own line (the class, module-qualified unless a builtin, `: message` unless empty); the frames are not reproduced (`py-runtime-exception`, D-005) |
+
+The repository root: `Path(raw)` is never falsy, so `--repo-root ""` is `.`, the working directory;
+a relative root is joined to the working directory and resolved with `pyfmt::os::py_realpath`
+(CPython 3.14's non-strict `os.path.realpath`: a missing component, a dangling link and a loop are
+kept as they are, `..` applies to the resolved prefix, `f/..` past a file is the parent); the
+message names the resolved absolute path (`/nonexistent/` is `/nonexistent`). The binary passes
+`std::env::current_dir().ok()`: a removed working directory makes `Path.cwd()`, and the resolution
+of a relative root, the `FileNotFoundError` of `os.getcwd()` (an `internal_error`); an absolute
+root still works.
+
+The operations: `describe` (`op_describe`, slice P1), `verify` (`op_verify`, P3) and
+`resolve-artifact` (`op_resolve_artifact`, P4, with the two option values as `str`). `next-action`,
+`reconcile` and `record-external-result` parse completely (their required options, abbreviations,
+repeats and errors are this slice's); past a successful parse and the root check the answer is the
+`internal_error` of `NotImplementedError: workflow_protocol.op_<name> is not ported (step 6, slice
+P5/P6/P7)`, exit 1, never an answer that could pass for Python's. The cases that reach that point
+are `"rust": null` (SKIP as `rust-missing`, like the seed case `protocol-verify-fixture` was); the
+slice that ports the operation wires it in `dispatch` and gives them a Rust command.
+
+New shared code: `json::default_sorted_bytes` (the D-008 writer with the item and key separators
+as a parameter: `write_compact_with` now calls `write_separated` with `(",", ":")`, unchanged
+output) and `pyfmt::dumps::dumps_default_sorted` over it, with unit tests (sorting, empty
+containers, non-ASCII kept, controls escaped, a float refused). `pyargparse` is unchanged: its
+protocol support (slice 5g-3a) already covers both parsers, which `tests/pyargparse_probes.rs`
+checks against the real `_global_parser()` and `_parser()`. No visibility changed in any module.
+
+The harness: the `workflow-release` normalizer of D-022 (`parity.py`, its self-test in
+`test_normalize.py`, the README table), accepted only at `stdout:$.workflow_release`. Every P8 case
+declares it, so an installation changes no P8 recording except the `describe` successes, whose
+`result.workflow_release` stays compared (D-022) and is re-recorded with P1's `describe` cases. The
+seed case `protocol-verify-fixture` now runs the binary too.
+
+What reaches IO or git: the root's `realpath` (`lstat`, `readlink`, `getcwd`) and `is_dir`, then the
+operation's own (P3, P4). Nothing writes.
+
+### Parity
+
+Cases `protocol-p8-*`, CLI cases: `{PYTHON} {WF}/scripts/workflow_protocol.py ARGV` against
+`{RUST_TARGET}/workflow-core-protocol-cli ARGV`. Three families:
+
+- the grammar (`protocol-p8-<name>`): every row of PHASE0's argv table (`t-*`, with a missing-root
+  twin for each row that reaches an unported operation), the `--protocol-major` values (`major-*`:
+  ASCII, Arabic-Indic, Extended Arabic-Indic, Devanagari, fullwidth and mathematical digits,
+  superscript, circled and Roman numerals, NBSP, em and ideographic spaces, signs, underscores, a
+  4300- and a 4301-digit number, `=` forms, a missing value, repeats, the option after the
+  operation), the option spellings (`spell-*`: every prefix, case, underscore, single and triple
+  dash), the ambiguous `--=x` in each parser, the subparser options (`sub-*`, `kind-*`), the
+  unported operations' parse (`next-action-*`, `reconcile-*`, `record-*`), `--` and `-`, the
+  operation names and their near misses (`op-*`), the operation hint (`hint-*`), 36 repository
+  roots (`root-*`: relative, absolute, `$PWD`-absolute, trailing and doubled slashes, a file, `f/..`,
+  `missing/../sub`, links to a directory and a file, dangling, a loop, a 300-character name,
+  `/dev/null`, `/proc/self/cwd/sub`), the working directory removed (`cwd-gone-*`, through
+  `sh -c`), and the arguments that are not UTF-8 (`nonutf8-*-divergence`);
+- `protocol-p8-e2e-verify-*`: each `protocol-p3-op-verify-*` case as `--repo-root ROOT verify`;
+- `protocol-p8-e2e-resolve-*`: each `protocol-p4-op-resolve-artifact-*` case with `str` arguments as
+  `--repo-root=ROOT resolve-artifact --work-item=ID --kind=KIND` (the `=` forms carry ids that
+  start with `-`).
+
+Normalizers: `workflow-release` on every case; `tmp-paths` at each envelope location that holds the
+run's temporary root (a resolved root in a message, an absolute path in a check's detail); for an
+`internal_error`, `py-runtime-exception` at stderr, with the Python side run through a `-c` runner
+that executes the script as `__main__` with `traceback.print_exc` printing only the header and the
+exception's own line (the frames name the checkout and the stdlib; `test_meta` refuses machine
+paths in recordings). `tools/protocol_p8/finalize.py` derives all three from a run of each side.
+
+### Divergences
+
+- `DIV-NONUTF8-ARGV` (three cases, the existing entry of slice 5g-3b): an argument that is not
+  UTF-8. The check is the binary's own (`refuse_non_utf8`, before the parse; the state CLI keeps
+  its own) and the refusal is an envelope: `invalid_request`, exit 2, a message naming the entry,
+  `operation` the hint over the UTF-8 arguments. Python parses the surrogate-escaped `str`
+  (`protocol-p8-nonutf8-operation-divergence`: an invalid choice; `-major-`: an invalid int value;
+  `-work-item-`: an unreadable state). A message that holds the argument raw (a missing
+  `--repo-root`, an unrecognized argument) makes Python write it as its original bytes, so that
+  stdout is not UTF-8; the three cases are those whose Python envelope is UTF-8, so the
+  `workflow-release` normalizer applies to both sides.
+
+### Evidence of slice P8
+
+- **Cases.** 344 CLI cases: the grammar 310 (`major` 70, `root` 49, `sub` 37, `spell` 30, `t` 23,
+  `op` 15, `cwd-gone` 11, `hint` 11, `record` 10, `describe` 7, `reconcile` 7, `ambiguous` 7,
+  `next-action` 6, `kind` 6, `dashdash` 4, `nonutf8` 3 and 14 others), `e2e-resolve` 24 and
+  `e2e-verify` 10; 334 PASS, 3 DIVERGED and 7 SKIP (`rust-missing`: `t-abbrev-work`,
+  `t-abbrev-expect`, `t-repeat-work-item`, `t-reconcile-decision-nonexistent`, `next-action-ok`,
+  `reconcile-ok`, `record-ok`, which reach an operation not ported yet; each `t-*` row among them has
+  a `-missing-root` twin that runs). The full pre-trim set is 582 (commit "record the full pre-trim
+  parity case set of slice P8"): the grammar 347, `e2e-verify` 99, `e2e-resolve` 136. `trim.py`
+  keeps every grammar case except the `root-*-verify` twins (every row of PHASE0's table, every
+  major value and spelling, every value-level near miss: case, blanks, Unicode digits, signs,
+  underscores, a dash or `=` in a value), every `root-*-probe` case and the four `root-*-verify`
+  twins whose output template differs from their probe's, and of the end-to-end cases one per
+  (family, P8 arc set, envelope template: exit status, `ok`, code, native class, traceback class);
+  no case was needed afterwards for an arc or a mutant. Eight kept cases name the release outside
+  the envelope's key (`result.workflow_release` of the `describe` successes: `describe`,
+  `describe-major-1`, `describe-no-tree`, `describe-repo-root-slash`, `cwd-gone-root-slash`,
+  `t-abbrev-protocol`, `t-dashdash-describe`, `t-major-arabic-indic-one`) and are re-recorded in
+  every installation pull request, with P1's `describe` cases.
+- **Arcs.** A `sys.monitoring` tracer (branch directions, line hits, raise sites by exception class
+  and message template) over the nine P8 functions and every function of the stdlib `argparse`
+  they drive, each case run in process as the harness builds it, with its stdout checked against the
+  recording (0 differences): 1,276 arcs (273 P8, 1,003 `argparse`) in the full set, the same 1,276 in
+  the kept set.
+- **Mutants.** 84 Rust mutants of `protocol_cli.rs`, the binary and the new writer (each option's
+  type, requiredness, name and order in both parsers, `allow_abbrev`, the subparsers' `required` and
+  `dest`; pass 1 as `parse_args`, skipped, or run after pass 2, pass 2 as `parse_known_args`, the
+  error code of a parse error; the major check skipped, sign-blind, too lenient, its text and code;
+  the hint: last token, none, not updated after the parse, trimmed, case-insensitive, from the global
+  parser; the root: no `realpath`, the raw argument, `exists` for `is_dir`, the check skipped, the
+  message's form, the root ignored, `""` as `/`, a removed working directory taken as `/`, a
+  resolution error as `invalid_request`; the dispatch, the Workflow-exception mapping, its code and
+  `native`, a `ProtocolError` as internal, the internal message and `native`, the traceback empty,
+  wrong or headerless; the envelope's `ok`, `operation`, `version`, `retryable`, `native`, `result`
+  key and message; each exit code; the newline; the writer's separators, ASCII escaping and key
+  order; the binary's lossy argv and working directory; the non-UTF-8 refusal's operation, status
+  and text), run with `parity.py check`. The full set kills 81 and the kept set the same 81. The
+  three survivors are equivalent: `Path(raw)` not normalised before `realpath` (which normalises),
+  a traceback without its header line (`py-runtime-exception` compares the exception's class
+  either way, D-005), and `exit_code_for("internal_error")` (unreachable in both: `run` returns
+  `EXIT_INTERNAL` itself, and no `ProtocolError` carries that code).
+- **Differential fuzz.** 20,000 random argument vectors, seed 20261206, Python's `run` in process
+  against the binary, in one working directory with a valid state (also under `sub/`), a file and
+  four links, outside any repository: 0 mismatches (envelope line, exit status, traceback class);
+  406 inputs reached an operation not ported yet and were skipped. No argument holds a NUL (argv
+  cannot) or a lone surrogate (`DIV-NONUTF8-ARGV`).
+- **Python test classes.** `TestEnvelope` and `TestDescribe` are mirrored by the cases (the one
+  line on stdout and its key order, the protocol identity, unsupported majors before anything is
+  read, every bad-argument form as exit 2, a missing root, the internal error and its exit 1,
+  `describe` reading no state). `TestNeverWrites`, `TestUnawareConsumer` and
+  `TestUnaware1_1Consumer` need `next-action` and `reconcile`: they move to slices P5 and P6.
+- **Outside the domain.** A working directory whose path is not UTF-8 (Python's message would hold
+  surrogates; the port reads it lossily); a stdout that cannot be written; an envelope the writer
+  refuses (a float, nesting past D-008's limit: the operations' readers refuse both first).
+
+### Rerunning the evidence of slice P8
+
+The tools are in `rust/parity/tools/protocol_p8/` and read this checkout's installed `scripts/`. Run
+each under the D-013 memory cap with every output outside the repository; record with `TMPDIR`
+unset, so the recordings keep a `/tmp` root.
+
+- `gen_cases.py WT rust/parity/cases OUTDIR` writes the full set (582 cases; it reads the P3 and P4
+  cases it translates from the corpus, so run it on the commit that recorded the full set),
+  `finalize.py OUTDIR` adds the normalizers and the `rust-missing` marks, then `parity.py record
+  OUTDIR` and `parity.py record-rust` on the three `*-divergence` cases; `trim.py CASESDIR ARCS.json
+  MUT.json OUT.json` writes the ids to keep.
+- `arcs.py CASESDIR OUT.json` traces the `protocol-p8-*` cases (1,276 arcs) and checks each in-process
+  stdout against its recording.
+- `run_mutants.py CASESDIR WORKDIR OUT.json [mutant ...]` copies `rust/` and `scripts/` and the
+  `protocol-p8-*` cases to WORKDIR (outside the checkout, refused otherwise), applies each mutant of
+  `mutants.py` in turn, rebuilds the binary and runs `parity.py check`; OUT.json is rewritten after
+  each mutant and a rerun resumes it. A SKIP is never a kill. 81 of 84 killed; run it on the full set
+  as well.
+- `fuzz.py N SEED` (N 20,000, seed 20261206 above) needs the debug binary and prints the mismatch
+  and skip counts; wrap it in `timeout`.
