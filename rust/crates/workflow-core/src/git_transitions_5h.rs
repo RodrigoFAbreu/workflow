@@ -1,6 +1,6 @@
 //! Step 5h of the port: the plan-approval takeover evidence and the takeover itself, the two
 //! takeover literals, the materialisation and freshness checks of `/approve-review plan` step 8b
-//! and the post-commit failure classification (`workflow_state.py` of Workflow 2.29.21, line
+//! and the post-commit failure classification (`workflow_state.py` of Workflow 2.29.22, line
 //! numbers per function). The guard pieces they build on (`_acquire_plan_approval_guard_locked`,
 //! `_release_plan_approval_guard_locked`, `plan_approval_guard_path`, the release literal, the
 //! readers) live in [`crate::plan_guard`] (slice 3d), and `_forget_inherited_guard_locks` in
@@ -24,6 +24,7 @@ use crate::errors::{is_a, WorkflowError};
 use crate::git::GitRunner;
 use crate::git_transitions_5d::classify_plan_approval_outcome;
 use crate::git_transitions_5e_claims::plus_one;
+use crate::git_transitions_5f::lexists;
 use crate::git_transitions_5g2::get_by;
 use crate::ids::IdSource;
 use crate::json::compact_sorted_bytes;
@@ -31,8 +32,9 @@ use crate::plan_guard::{
     acquire_plan_approval_guard_values, plan_approval_guard_path,
     plan_approval_guard_release_authorization_literal, read_plan_approval_guard,
     read_plan_approval_journal, read_plan_approval_owner_progress,
-    read_plan_approval_owner_progress_value, release_plan_approval_guard,
-    replace_plan_approval_journal, require_plan_approval_owner_token, AcquireValues,
+    read_plan_approval_owner_progress_value, refuse_unless_takeover_may_break_plan_approval_guard,
+    release_plan_approval_guard, replace_plan_approval_journal, require_plan_approval_owner_token,
+    AcquireValues,
 };
 use crate::pure_state::paths::plan_approval_journal_path;
 use crate::pyfmt::digest::sha256_hex;
@@ -78,7 +80,7 @@ fn get_or_null(x: &Value, key: &str) -> Result<Value, WorkflowError> {
 // The pure helpers.
 // ---------------------------------------------------------------------------
 
-/// `plan_approval_takeover_authorization_literal(evidence)` (line 4059): names the journal's
+/// `plan_approval_takeover_authorization_literal(evidence)` (line 4070): names the journal's
 /// `work_item_id`, the observed `owner_token` and the observed `step_seq` (`none` without a
 /// truthy progress record), each formatted with `str()`.
 pub fn plan_approval_takeover_authorization_literal(
@@ -125,7 +127,7 @@ fn entry_of(state: &Value, work_item_id: &Value) -> R<Value> {
 }
 
 /// `classify_plan_approval_materialize_target(repo_root, work_item_id, pre_state, post_state, *,
-/// state_path)` (line 4567): compares only `work_items[work_item_id]` of the current working
+/// state_path)` (line 4631): compares only `work_items[work_item_id]` of the current working
 /// state (`_load_json(repo_root / state_path) or {}`), of `pre_state` and of `post_state`, read in
 /// that order: `NOOP` when the current entry equals the post entry, `WRITE` when it equals the pre
 /// entry, else `PlanApprovalMaterializeDivergentEntryError`.
@@ -162,7 +164,7 @@ pub fn classify_plan_approval_materialize_target(
 }
 
 /// `plan_approval_state_matches_pre_transaction(repo_root, expected_pre_procedure_state_sha256,
-/// *, state_path)` (line 4616): the sha256 hex digest of `(repo_root / state_path).read_bytes()`
+/// *, state_path)` (line 4680): the sha256 hex digest of `(repo_root / state_path).read_bytes()`
 /// `==` the expected value (only an equal `str` matches); a failed read raises its `OSError`.
 pub fn plan_approval_state_matches_pre_transaction(
     repo_root: &Path,
@@ -179,7 +181,7 @@ pub fn plan_approval_state_matches_pre_transaction(
 // The evidence and the takeover.
 // ---------------------------------------------------------------------------
 
-/// `plan_approval_takeover_evidence(repo_root, journal_path, guard_path)` (line 4041): the
+/// `plan_approval_takeover_evidence(repo_root, journal_path, guard_path)` (line 4052): the
 /// journal, its owner token, that owner's progress record, the guard and the transaction's
 /// outcome, gathered without mutating anything; every value `None` when no journal is open.
 /// Key order: `journal`, `owner_token`, `progress`, `guard`, `outcome`.
@@ -225,27 +227,29 @@ pub struct TakeoverArgs<'a> {
 }
 
 /// `take_over_plan_approval_transaction(repo_root, *, work_item_id, now, user_authorization,
-/// evidence, guard_release_authorization, journal_path, guard_path)` (line 4082): the explicit
+/// evidence, guard_release_authorization, journal_path, guard_path)` (line 4093): the explicit
 /// ownership transfer. Returns the fresh owner token.
 ///
 /// 1. gather the evidence when none is given; no journal is `NoPlanApprovalTransactionError`
 /// 2. the journal's `work_item_id` must equal the resolved one
 ///    (`PlanApprovalTakeoverWorkItemMismatchError`)
 /// 3. the authorization must be the takeover literal; an observed guard must not be destructive
-///    and needs the guard-release literal too (`PlanApprovalTakeoverRefusedError`); then, when a
-///    fresh read of the journal still carries `T`, the two binding checks of step 6 run against it
-///    before anything is touched (Workflow 2.29.21)
+///    and needs the guard-release literal too (`PlanApprovalTakeoverRefusedError`); then, whatever
+///    owner token the evidence carries, the evidence is checked against a fresh read of the live
+///    journal, progress record and guard before anything is touched
+///    (`refuse_unless_takeover_evidence_is_current`, Workflow 2.29.22)
 /// 4. `os.link` the journal onto `PLAN_APPROVAL_JOURNAL.claim.<T>` (`T = evidence["owner_token"]`);
 ///    a claim left by a dead attempt of the same epoch is cleared once and the link retried;
 ///    otherwise `PlanApprovalTakeoverInProgressError`
 /// 5. acquire the guard (`step="takeover"`, `role="takeover"`, the observed guard's lease as the
 ///    authorized one)
-/// 6. under the guard, re-read the journal and `T`'s progress: an owner token or a
-///    `step_seq`/`updated_at` that moved refuses; a live journal of another work item
-///    (`PlanApprovalTakeoverWorkItemMismatchError`) or one whose canonical serialization is not
-///    the presented evidence's journal's (`PlanApprovalTakeoverRefusedError`) refuses (Workflow
-///    2.29.21); else rotate the
-///    journal (fresh token, `takeover_count + 1`, `T` appended to `previous_owner_tokens`)
+/// 6. under the guard, the authoritative checks: re-read the journal and, for a journal of the
+///    observed epoch, `T`'s progress; an owner token or a `step_seq`/`updated_at` that moved
+///    refuses; a live journal of another work item (`PlanApprovalTakeoverWorkItemMismatchError`)
+///    or one whose canonical serialization is not the presented evidence's journal's
+///    (`PlanApprovalTakeoverRefusedError`) refuses; each refusal here ends with what it leaves
+///    (`TAKEOVER_REFUSED_UNDER_GUARD`); else rotate the journal (fresh token,
+///    `takeover_count + 1`, `T` appended to `previous_owner_tokens`)
 /// 7. release the guard on every exit (a failing release replaces the outcome)
 pub fn take_over_plan_approval_transaction(
     git: &dyn GitRunner,
@@ -319,18 +323,6 @@ pub fn take_over_plan_approval_transaction(
     }
 
     let observed_token = py_subscript(evidence, "owner_token")?.clone();
-    // Workflow 2.29.21, step 2a: the binding checks against a fresh read, before the claim and the
-    // guard, when the live journal is still of the observed epoch.
-    if let Some(pre_journal) = read_plan_approval_journal(repo_root, a.journal_path)? {
-        if py_eq(&get_or_null(&pre_journal, "owner_token")?, &observed_token) {
-            refuse_unless_takeover_evidence_is_live(
-                &pre_journal,
-                evidence,
-                a.work_item_id,
-                "refusing, having mutated nothing",
-            )?;
-        }
-    }
     let full_journal_path = plan_approval_journal_path(repo_root, a.journal_path);
     let claim_path = py_join(
         &py_parent(&full_journal_path),
@@ -339,6 +331,22 @@ pub fn take_over_plan_approval_transaction(
             py_str_value(&observed_token)
         )),
     );
+    // `guard.get("lease_id") if guard else None`: by now a non-`None` guard is a dict, so this
+    // cannot raise and may be read before the claim
+    let authorized = if py_truthy(&guard) {
+        Some(get_or_null(&guard, "lease_id")?)
+    } else {
+        None
+    };
+    // Workflow 2.29.22, step 2a: the presented evidence against a fresh read of the live state,
+    // whatever owner token it carries, before the claim and the guard.
+    refuse_unless_takeover_evidence_is_current(
+        repo_root,
+        a,
+        evidence,
+        &observed_token,
+        &claim_path,
+    )?;
     match link(&full_journal_path, &claim_path) {
         Ok(()) => {}
         Err(e) if e.class() == "FileExistsError" => {
@@ -370,12 +378,6 @@ pub fn take_over_plan_approval_transaction(
         Err(e) => return Err(e.into()),
     }
 
-    // `guard.get("lease_id") if guard else None`: a non-`None` guard is a dict by now
-    let authorized = if py_truthy(&guard) {
-        Some(get_or_null(&guard, "lease_id")?)
-    } else {
-        None
-    };
     let lease = acquire_plan_approval_guard_values(
         repo_root,
         &AcquireValues {
@@ -438,6 +440,95 @@ fn refuse_unless_takeover_evidence_is_live(
     Ok(())
 }
 
+/// `_TAKEOVER_REFUSED_UNDER_GUARD` (line 4272): what a takeover refusal under the guard leaves.
+const TAKEOVER_REFUSED_UNDER_GUARD: &str = "refusing; the journal is unchanged, this attempt's \
+     claim on the epoch stays until the next takeover of it, and an observed guard whose release \
+     was authorized stays released";
+
+/// The refusal of a presentation whose epoch or progress record is not the live one, before the
+/// claim.
+const TAKEOVER_CHANGED_BEFORE_CLAIM: &str = "the transaction changed between the evidence the \
+     user authorized and this takeover -- refusing, having mutated nothing; present fresh \
+     evidence and obtain a fresh authorization";
+
+/// `_plan_approval_takeover_progress_unchanged(current, observed)` (line 4278): the owner
+/// progress record still has the `step_seq` and `updated_at` the evidence observed
+/// (`(x or {}).get(...)` of each, compared with `==`, `and` short-circuiting).
+fn plan_approval_takeover_progress_unchanged(current: Option<Value>, observed: Value) -> R<bool> {
+    let current = or_empty(current.unwrap_or(NULL));
+    let observed = or_empty(observed);
+    Ok(py_eq(
+        &get_or_null(&current, "step_seq")?,
+        &get_or_null(&observed, "step_seq")?,
+    ) && py_eq(
+        &get_or_null(&current, "updated_at")?,
+        &get_or_null(&observed, "updated_at")?,
+    ))
+}
+
+/// `_refuse_unless_takeover_evidence_is_current(repo_root, evidence, work_item_id, claim_path,
+/// journal_path, guard_path)` (line 4285, Workflow 2.29.22): the takeover's step 2a, the presented
+/// evidence against a fresh read of the live journal, progress record and guard, before the claim
+/// and the guard, whatever owner token the evidence carries. Every refusal here mutates nothing:
+///
+/// 1. no live journal, or one of another owner token: `PlanApprovalTakeoverRefusedError`, or
+///    `PlanApprovalTakeoverInProgressError` when a live journal exists and the claim of the
+///    observed epoch is already on disk (`os.path.lexists`)
+/// 2. the two binding checks (`refuse_unless_takeover_evidence_is_live`)
+/// 3. the progress record's `step_seq`/`updated_at` must be the observed ones
+/// 4. a guard on disk held under the observed owner token must be one the authorization may break
+///    (`refuse_unless_takeover_may_break_plan_approval_guard`, the guard acquisition's rule)
+fn refuse_unless_takeover_evidence_is_current(
+    repo_root: &Path,
+    a: &TakeoverArgs<'_>,
+    evidence: &Value,
+    observed_token: &Value,
+    claim_path: &Path,
+) -> R<()> {
+    let live_journal = read_plan_approval_journal(repo_root, a.journal_path)?;
+    let live_journal = match live_journal {
+        Some(journal) if py_eq(&get_or_null(&journal, "owner_token")?, observed_token) => journal,
+        other => {
+            if other.is_some() && lexists(claim_path) {
+                return Err(in_progress(
+                    "another session is already taking over this same plan-approval \
+                     transaction epoch, or the transaction has already moved on",
+                ));
+            }
+            return Err(refused(TAKEOVER_CHANGED_BEFORE_CLAIM.to_owned()));
+        }
+    };
+    refuse_unless_takeover_evidence_is_live(
+        &live_journal,
+        evidence,
+        a.work_item_id,
+        "refusing, having mutated nothing",
+    )?;
+    if !plan_approval_takeover_progress_unchanged(
+        read_plan_approval_owner_progress_value(repo_root, observed_token)?,
+        get_or_null(evidence, "progress")?,
+    )? {
+        return Err(refused(TAKEOVER_CHANGED_BEFORE_CLAIM.to_owned()));
+    }
+    if let Some(held) = read_plan_approval_guard(repo_root, a.guard_path)? {
+        if py_eq(&get_or_null(&held, "holder_owner_token")?, observed_token) {
+            let observed_guard = get_or_null(evidence, "guard")?;
+            let authorized = if py_truthy(&observed_guard) {
+                Some(get_or_null(&observed_guard, "lease_id")?)
+            } else {
+                None
+            };
+            refuse_unless_takeover_may_break_plan_approval_guard(
+                repo_root,
+                &held,
+                authorized.as_ref(),
+                a.guard_path,
+            )?;
+        }
+    }
+    Ok(())
+}
+
 /// The `try` body of the takeover, run while its guard is held.
 fn rotate_under_guard(
     ids: &dyn IdSource,
@@ -448,39 +539,33 @@ fn rotate_under_guard(
     observed_token: &Value,
 ) -> R<String> {
     let current_journal = read_plan_approval_journal(repo_root, a.journal_path)?;
-    let current_progress = read_plan_approval_owner_progress_value(repo_root, observed_token)?;
-    let observed_progress = get_or_null(evidence, "progress")?;
-    let changed = match &current_journal {
-        None => true,
-        Some(journal) => {
-            !py_eq(&get_or_null(journal, "owner_token")?, observed_token) || {
-                let current = or_empty(current_progress.unwrap_or(NULL));
-                let observed = or_empty(observed_progress);
-                !py_eq(
-                    &get_or_null(&current, "step_seq")?,
-                    &get_or_null(&observed, "step_seq")?,
-                ) || !py_eq(
-                    &get_or_null(&current, "updated_at")?,
-                    &get_or_null(&observed, "updated_at")?,
-                )
-            }
+    // `current_journal is None or current_journal.get("owner_token") != T or not
+    // _plan_approval_takeover_progress_unchanged(...)`: the progress record is read only for a
+    // journal of the observed epoch
+    let current_journal = match current_journal {
+        Some(journal)
+            if py_eq(&get_or_null(&journal, "owner_token")?, observed_token)
+                && plan_approval_takeover_progress_unchanged(
+                    read_plan_approval_owner_progress_value(repo_root, observed_token)?,
+                    get_or_null(evidence, "progress")?,
+                )? =>
+        {
+            journal
+        }
+        _ => {
+            return Err(refused(format!(
+                "the transaction changed between the evidence the user authorized and this \
+                 takeover -- {TAKEOVER_REFUSED_UNDER_GUARD}; present fresh evidence and obtain a \
+                 fresh authorization"
+            )))
         }
     };
-    let Some(current_journal) = current_journal.filter(|_| !changed) else {
-        return Err(refused(
-            "the transaction changed between the evidence the user authorized and this takeover \
-             -- refusing, having mutated nothing; present fresh evidence and obtain a fresh \
-             authorization"
-                .to_owned(),
-        ));
-    };
-    // Workflow 2.29.21: the authoritative binding checks, under the guard.
+    // the authoritative checks, under the guard
     refuse_unless_takeover_evidence_is_live(
         &current_journal,
         evidence,
         a.work_item_id,
-        "refusing; the journal is unchanged, this attempt's claim on the epoch stays until the \
-         next takeover of it, and an observed guard whose release was authorized stays released",
+        TAKEOVER_REFUSED_UNDER_GUARD,
     )?;
     let new_token = ids.next_hex();
     let mut rotated = current_journal.clone();
@@ -543,7 +628,7 @@ mod tests {
     }
 
     // ---- The seams the takeover calls while it holds its guard (S1). Each test follows the
-    // Python of Workflow 2.29.20 with the same hook (`secrets.token_hex` or `tempfile.mkstemp`),
+    // Python of Workflow 2.29.22 with the same hook (`secrets.token_hex` or `tempfile.mkstemp`),
     // checked against CPython 3.14.
 
     use std::fs::File;
@@ -775,7 +860,7 @@ mod tests {
 
     /// Another session publishes a guard between the reclamation's release and the second
     /// publication: `os.link` meets `FileExistsError` and the acquisition refuses with
-    /// `PlanApprovalGuardHeldError` (line 3896).
+    /// `PlanApprovalGuardHeldError` (line 3884).
     #[test]
     fn a_guard_published_during_reclamation_refuses_the_takeover() {
         let dir = TestDir::new("5h-acq-reacquired");
@@ -848,5 +933,104 @@ mod tests {
                 py_repr_str(&dir.join(guard_path).to_string_lossy())
             )
         );
+    }
+
+    /// Workflow 2.29.22, step 6: the checks under the takeover's guard are the authoritative ones.
+    /// A journal or progress record changed after the check before the claim (here when the lease
+    /// id is minted, before the guard is published, the owner token kept) is refused there, with
+    /// the text that says what that refusal leaves: the journal not rotated, the claim on the epoch
+    /// kept, and the guard (the observed one, whose release was authorized) gone. Checked against
+    /// the Python of Workflow 2.29.22 with the same hook on `secrets.token_hex`.
+    #[test]
+    fn the_checks_under_the_guard_refuse_a_change_made_after_the_first_check() {
+        const LEAVES: &str = "refusing; the journal is unchanged, this attempt's claim on the \
+             epoch stays until the next takeover of it, and an observed guard whose release was \
+             authorized stays released";
+        let progress = || {
+            json!({"owner_token": TOK, "step": "step-5-declaration-pin", "step_seq": 1,
+                   "updated_at": "t8"})
+        };
+        let with = |key: &str, value: Value| {
+            let mut j = journal();
+            j[key] = value;
+            j
+        };
+        let cases = [
+            (
+                "work item",
+                with("work_item_id", json!("wOther")),
+                "PlanApprovalTakeoverWorkItemMismatchError",
+                format!(
+                    "the live plan-approval journal belongs to work item 'wOther', but this \
+                     invocation resolved 'wi' as its target -- the takeover requires the \
+                     presented evidence to match the live journal, including its work item; \
+                     {LEAVES}; re-run the command targeting 'wOther' with fresh evidence if that \
+                     transaction is the one that should be resumed"
+                ),
+            ),
+            (
+                "journal field",
+                with("expected_bundle_id", json!("b2")),
+                "PlanApprovalTakeoverRefusedError",
+                format!(
+                    "the presented evidence's journal does not match the live journal -- \
+                     {LEAVES}; present fresh evidence and obtain a fresh authorization"
+                ),
+            ),
+            (
+                "progress",
+                Value::Null,
+                "PlanApprovalTakeoverRefusedError",
+                format!(
+                    "the transaction changed between the evidence the user authorized and this \
+                     takeover -- {LEAVES}; present fresh evidence and obtain a fresh authorization"
+                ),
+            ),
+        ];
+        for (name, rewritten, class, text) in cases {
+            let dir = TestDir::new("5h-tk-under-guard");
+            let guard_path = Path::new(crate::constants::PLAN_APPROVAL_GUARD_PATH);
+            let evidence = open_transaction(&dir, guard_path, GUARD_LEASE);
+            let runtime = dir.join(".ai-review/runtime");
+            let replace = |file: &str, v: &Value| {
+                let staged = runtime.join("rewrite.tmp");
+                let body = crate::pyfmt::dumps::dumps_indent2_sorted(v).unwrap();
+                std::fs::write(&staged, format!("{body}\n")).unwrap();
+                std::fs::rename(&staged, runtime.join(file)).unwrap();
+            };
+            let ids = HookedIds {
+                ids: SequenceIds::starting_after(0x5a05_0000),
+                calls: Mutex::new(0),
+                hook: |n| {
+                    if n == 1 {
+                        if rewritten.is_null() {
+                            replace(&format!("PLAN_APPROVAL_OWNER.{TOK}.json"), &progress());
+                        } else {
+                            replace("PLAN_APPROVAL_JOURNAL.json", &rewritten);
+                        }
+                    }
+                },
+            };
+            let e = take_over(
+                &ids,
+                &FixedRootTemp::new(&*dir),
+                &dir,
+                &evidence,
+                guard_path,
+            )
+            .unwrap_err();
+            assert_eq!(e.class_name(), class, "{name}");
+            assert_eq!(e.message(), text, "{name}");
+            let live: Value = serde_json::from_slice(
+                &std::fs::read(dir.join(crate::constants::PLAN_APPROVAL_JOURNAL_PATH)).unwrap(),
+            )
+            .unwrap();
+            assert_eq!(live["owner_token"], json!(TOK), "{name}");
+            assert_eq!(live["takeover_count"], json!(0), "{name}");
+            assert!(runtime
+                .join(format!("PLAN_APPROVAL_JOURNAL.claim.{TOK}"))
+                .exists());
+            assert!(!dir.join(guard_path).exists(), "{name}");
+        }
     }
 }
