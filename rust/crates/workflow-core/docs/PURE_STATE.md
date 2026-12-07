@@ -1,4 +1,4 @@
-# Pure state helpers (slices 3c-1, 3c-2, 3c-3, 3c-4a, GP-1, 3c-4b and 5i)
+# Pure state helpers (slices 3c-1, 3c-2, 3c-3, 3c-4a, GP-1, 3c-4b, 5i and 5j)
 
 Slice 3c-1 is the first half of this page (34 functions); slice 3c-2 (38 more, for step 5e) is the section "Slice 3c-2"; slice 3c-3 (36 functions of the review-round, manual-verdict and review-stage group, for step 5g) is the section "Slice 3c-3". Slice 3c-4a is the section "Slice 3c-4a". The pure half of `workflow_gate_policy.py` (slice GP-1, 46 functions) is the section "Gate policy (GP-1)"; slice 3c-4b is the last section, "Slice 3c-4b".
 

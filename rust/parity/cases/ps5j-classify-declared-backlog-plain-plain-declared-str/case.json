@@ -1,0 +1,20 @@
+{
+  "id": "ps5j-classify-declared-backlog-plain-plain-declared-str",
+  "kind": "function",
+  "description": "plain-declared-str",
+  "function": {
+    "python": "workflow_state._classify_declared_backlog",
+    "rust_op": "pure_state._classify_declared_backlog",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "ab",
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

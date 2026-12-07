@@ -350,6 +350,26 @@ mod tests {
     }
 
     #[test]
+    fn item_pages_are_looked_for_only_when_a_probed_path_is_under_the_prefix() {
+        // `_classify_declared_backlog` always probes `docs/items/x.md`, so the parity cases cannot
+        // reach the other branch; Python's other caller (`check_declaration_conflict`) can
+        let declaration = json!({"plan_stage": {
+            "protected_paths": ["docs/items/a.md"], "protected_prefixes": ["docs/items/sub/"]}});
+        let outside = vec!["docs/backlog.yaml".to_owned()];
+        assert!(protected_conflicts(&outside, &declaration)
+            .unwrap()
+            .is_empty());
+        let inside = vec![REPRESENTATIVE_ITEM_PAGE.to_owned()];
+        assert_eq!(
+            protected_conflicts(&inside, &declaration).unwrap(),
+            vec![
+                ("plan_stage".to_owned(), "docs/items/a.md".to_owned()),
+                ("plan_stage".to_owned(), "docs/items/sub/".to_owned()),
+            ]
+        );
+    }
+
+    #[test]
     fn conflicts_name_the_protected_declared_paths() {
         let declaration = json!({
             "plan_stage": {"protected_paths": ["docs/backlog.yaml"]},
@@ -365,6 +385,11 @@ mod tests {
             "the declared backlog paths are protected by the work item's artifact declaration: \
              `docs/backlog.yaml` (plan stage), `docs/backlog.yaml` (implementation stage), \
              `docs/items/x.md` (implementation stage)"
+        );
+        // the code of the `BacklogError` is an attribute, which no parity frame shows
+        assert_eq!(
+            conflict_error(&found).attr("code"),
+            Some(&crate::errors::Attr::Str("declaration_conflict".to_owned()))
         );
         let bad = json!({"plan_stage": {"protected_prefixes": [1]}});
         assert_eq!(

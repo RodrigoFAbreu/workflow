@@ -4,7 +4,7 @@ generators and the artifact-declaration template of `workflow_state.py`) into CA
 and, for the cases that read a working tree, its `input/`; `parity.py record` writes `expected/`.
 Deterministic: the same inputs give byte-identical cases. It reads the installed `scripts/` for the
 generated declarations used as fixtures and nothing else.
-Usage: gen_cases.py CASESDIR"""
+Usage: gen_cases.py CASESDIR [PINS_FILE]   (PINS_FILE: `<case id> <register id>` per line, for register_pins.py)"""
 import itertools, json, pathlib, shutil, sys
 
 REPO = pathlib.Path(__file__).resolve().parents[4]
@@ -132,6 +132,21 @@ for ver in ("build_activated_config", "build_rolled_back_config"):
 for tlabel, target in (("21", "2.1"), ("22", "2.2")):
     add("build_activated_config", "plain-" + tlabel, [CONFIGS["default"], target], ordered=False)
     add("build_rolled_back_config", "plain-" + tlabel, [{"default_workflow_version": target}, target], ordered=False)
+def nested(levels):
+    """A config whose `extra` value makes the result `levels` containers deep (the config itself is one)."""
+    value = []
+    for _ in range(levels - 2):
+        value = [value]
+    return {"default_workflow_version": "1", "supported_versions": ["1"], "extra": value}
+
+
+for levels in (127, 128, 200):
+    for ver in ("build_activated_config", "build_rolled_back_config"):
+        config = nested(levels)
+        if ver == "build_rolled_back_config":
+            config["default_workflow_version"] = "2.1"
+        for ordered in (True, False):
+            add(ver, "nesting-%d%s" % (levels, "" if ordered else "-frame"), [config], ordered=ordered, defect="DIV-NESTING" if levels > (128 if ordered else 127) else None)
 add("build_activated_config", "plain-error", [{}, "9"], ordered=False)
 add("build_rolled_back_config", "plain-error", [{}, "2.1"], ordered=False)
 
@@ -191,6 +206,9 @@ MD = {
     "missing-session": {"checkpoints": [{"id": "A", "name": "n", "complexity": "S"}]},
     "missing-all": {"checkpoints": [{}]},
     "missing-two-first-reported": {"checkpoints": [{"id": "A", "session_target": "1"}]},
+    "missing-complexity-and-session": {"checkpoints": [{"id": "A", "name": "n"}]},
+    "missing-name-and-session": {"checkpoints": [{"id": "A", "complexity": "S"}]},
+    "missing-id-and-name": {"checkpoints": [{"complexity": "S", "session_target": "1"}]},
     "second-entry-bad": {"checkpoints": [cp("A"), {"id": "B"}]},
     "first-entry-str": {"checkpoints": ["ab", cp("A")]},
     "entry-list": {"checkpoints": [[]]},
@@ -573,7 +591,6 @@ DECLS = {
     "protected-paths-false": decl(plan_stage={"protected_paths": False}),
     "protected-paths-zero": decl(plan_stage={"protected_paths": 0}),
     "protected-paths-unhashable": decl(plan_stage={"protected_paths": [[]]}),
-    "protected-paths-int-member": decl(plan_stage={"protected_paths": [1, "docs/backlog.yaml"]}),
     "protected-paths-int-only": decl(plan_stage={"protected_paths": [1]}),
     "protected-paths-int-only-items": decl(plan_stage={"protected_paths": [1]}, implementation_stage={"protected_paths": {"docs/items/a": 1}}),
     "protected-paths-none-member": decl(plan_stage={"protected_paths": [None]}),
@@ -593,6 +610,10 @@ DECLS = {
     "protected-prefixes-empty-str": decl(implementation_stage={"protected_prefixes": ""}),
     "protected-prefixes-empty-prefix-member": decl(implementation_stage={"protected_prefixes": [""]}),
     "protected-prefixes-int-with-items": decl(implementation_stage={"protected_prefixes": [1]}, plan_stage={"protected_paths": []}),
+    "protects-all-probed-with-int-prefix": decl(plan_stage={"protected_paths": ["docs/backlog.yaml", "docs/ROADMAP.md", "docs/items/x.md"], "protected_prefixes": [1]}),
+    "protects-all-probed-with-str-prefix": decl(plan_stage={"protected_paths": ["docs/backlog.yaml", "docs/ROADMAP.md", "docs/items/x.md"], "protected_prefixes": ["zz/", "docs/items/q/"]}),
+    "unhashable-paths-and-int-prefixes": decl(plan_stage={"protected_paths": [[]], "protected_prefixes": 5}),
+    "int-paths-and-unhashable-prefixes": decl(plan_stage={"protected_paths": 5, "protected_prefixes": [[]]}),
     "plan-half-null": {"plan_stage": None, "implementation_stage": MIN["implementation_stage"]},
     "plan-half-list": {"plan_stage": [], "implementation_stage": MIN["implementation_stage"]},
     "plan-half-list-truthy": {"plan_stage": ["x"], "implementation_stage": MIN["implementation_stage"]},
@@ -644,8 +665,12 @@ for label, declarations in {"minimal": MIN, "generated": GENERATED, "list": []}.
     classify("blocked-import-undeclared-" + label, declarations, files={"x": "y"}, block_import=True)
 classify("blocked-import-bad-root", MIN, root=None, block_import=True)
 classify("blocked-import-false", MIN, files={CFG: config(file="docs/backlog.yaml")}, block_import=False)
+classify("blocked-import-null", MIN, files={CFG: config(file="docs/backlog.yaml")}, block_import=None)
 add("_classify_declared_backlog", "plain-classified", [MIN, "."], files={CFG: config(file="docs/backlog.yaml")}, ordered=False)
 add("_classify_declared_backlog", "plain-unchanged", [MIN, "."], files={"x": "y"}, ordered=False)
+for label, declarations in (("str", "ab"), ("empty-str", ""), ("none", None), ("list", [1]), ("int", 5)):
+    add("_classify_declared_backlog", "plain-unchanged-" + label, [declarations, "."], files={"x": "y"}, ordered=False)
+    add("_classify_declared_backlog", "plain-declared-" + label, [declarations, "."], files={CFG: config(file="docs/backlog.yaml")}, ordered=False)
 add("_classify_declared_backlog", "plain-conflict", [DECLS["both-protect"], "."], files={CFG: config(file="docs/backlog.yaml")}, ordered=False)
 add("_classify_declared_backlog", "plain-blocked", [MIN, "."], {"block_import": True}, files={CFG: config(file="docs/backlog.yaml")}, ordered=False)
 # the template with a repository
@@ -667,6 +692,7 @@ INPUTS[cid] = {CFG: config(file="docs/backlog.yaml")}
 CASES[cid]["cwd_tree"] = True
 cid = declare("repo-blocked-import-bad-id-first", wid="Bad", repo_root=".", block_import=True)
 cid = declare("repo-blocked-import-no-root", block_import=True)
+cid = declare("repo-blocked-import-root-none", repo_root=None, block_import=True)
 for label, paths in (("plan-protected", PATH_SETS["plan-protected"]), ("own-declarations", PATH_SETS["own-declarations"]), ("backlog-paths", ("docs/backlog.yaml", "docs/ROADMAP.md", "docs/items/a.md"))):
     cid = declare("repo-paths-" + label, paths=paths, repo_root=".")
     INPUTS[cid] = {CFG: config(file="docs/backlog.yaml")}
@@ -714,7 +740,7 @@ def main():
             else:
                 with open(path, "w", encoding="utf-8", newline="") as handle:
                     handle.write(content)
-    pathlib.Path(out / ".ps5j-pins").write_text("\n".join(f"{c} {d}" for c, d in sorted(DEFECTS.items())) + "\n")
+    pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else out / ".ps5j-pins").write_text("\n".join(f"{c} {d}" for c, d in sorted(DEFECTS.items())) + "\n")
     print(len(CASES), "cases,", len(DEFECTS), "pins declared up front")
 
 

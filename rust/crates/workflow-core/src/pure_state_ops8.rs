@@ -16,7 +16,8 @@ use serde_json::Value;
 use crate::errors::WorkflowError;
 use crate::fingerprint_ops::Frame;
 use crate::pure_state::{declarations as decl, generators as generate};
-use crate::pure_state_ops::{json_frame, outcome, str_frame, BadArgs, Call};
+use crate::pure_state_ops::{outcome, str_frame, BadArgs, Call};
+use crate::pure_state_ops4::value_frame;
 use crate::pyfmt::dumps::dumps_indent2;
 
 /// The text of the `ImportError` Python raises for a module that `sys.modules` maps to `None`.
@@ -26,7 +27,7 @@ fn answer(ordered: bool, result: Result<Value, WorkflowError>) -> Frame {
     if ordered {
         outcome(result.and_then(|v| dumps_indent2(&v)), str_frame)
     } else {
-        outcome(result, |v| json_frame(&v))
+        outcome(result, |v| value_frame(&v))
     }
 }
 
