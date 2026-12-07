@@ -1,4 +1,4 @@
-# Pure state helpers (slices 3c-1, 3c-2, 3c-3, 3c-4a, GP-1, 3c-4b, 5i, 5j and 5k)
+# Pure state helpers (slices 3c-1, 3c-2, 3c-3, 3c-4a, GP-1, 3c-4b, 5i, 5j, 5k and 5m)
 
 Slice 3c-1 is the first half of this page (34 functions); slice 3c-2 (38 more, for step 5e) is the section "Slice 3c-2"; slice 3c-3 (36 functions of the review-round, manual-verdict and review-stage group, for step 5g) is the section "Slice 3c-3". Slice 3c-4a is the section "Slice 3c-4a". The pure half of `workflow_gate_policy.py` (slice GP-1, 46 functions) is the section "Gate policy (GP-1)"; slice 3c-4b is the last section, "Slice 3c-4b".
 
@@ -566,3 +566,60 @@ Mutants: 98 hand-written Rust mutants (`mutants.py`: the revision step and its d
 Differential fuzz against CPython 3.14 (`fuzz.py`, in-process Python against the shim, 20,000 inputs per family, seed 20261207; families start, complete, enter, held: 80,000 inputs): 0 mismatches. The state and registry families draw work items with shuffled keys, statuses, revisions, dependencies and obligation lists, each value mistyped at a rate; the held family draws nested scripts of holds, notes, releases and raises.
 
 `parity.py both` over the slice: 450 PASS, 8 DIVERGED; `check` over the whole corpus, after the merge of main (slice 5j) and the review fixes: 24,126 PASS, 139 DIVERGED, 2 SKIP (`backlog-help` and `protocol-verify-fixture`, `rust-missing`, not this slice); `coverage` over the slice's `both` and `check` reports: every case ran exactly once.
+
+# Slice 5m: the approval basis and the technical-approval transitions
+
+Reference: `scripts/workflow_state.py` of Workflow 2.29.19 on CPython 3.14 (D-002). Six functions: `validate_user_confirmation` (line 14347), `resolve_approval_basis` (14417), `resolve_policy_approval_basis` (14485), `record_technical_review_block_pin` (14668), `apply_technical_approval` (14843) and `mark_technical_approval_stale` (15111). Every helper they call was already ported: `validate_approval_record` (`validate_leaf`), `is_technical_review_block_pinned` (`gate_reach`), the revision step (`review_stages::py_plus_one`) and the dict writes of slice 5g; `build_approval_record` is not called by any of them. Rust: `src/pure_state/approval_basis.rs`. Shim ops in `src/pure_state_ops11.rs` (prefix `pure_state.`, chained from `pure_state_ops9`), Python wrappers `ps11_*` in `rust/parity/adapters/parity_wrappers.py`, cases `ps5m-<function>-*`, tools in `rust/parity/tools/approval_5m/`.
+
+## Inventory
+
+| Python (line) | Rust | Notes |
+|---|---|---|
+| `validate_user_confirmation` (14347) | `approval_basis::validate_user_confirmation` | the three arguments are any decoded value; see "What a confirmation must say" |
+| `resolve_approval_basis` (14417) | `approval_basis::{resolve_approval_basis, ApprovalBasisInputs}` | keyword-only in Python, a struct here; every argument is any decoded value, `pinned_block` defaults to `False` |
+| `resolve_policy_approval_basis` (14485) | `approval_basis::resolve_policy_approval_basis` | the stage is a dict key (an unhashable one is that `TypeError`); the pins are read lazily, the unmet requirements eagerly |
+| `record_technical_review_block_pin` (14668) | `approval_basis::record_technical_review_block_pin` | a repeat pin answers the input itself (`Cow::Borrowed`), as Python returns the same object |
+| `apply_technical_approval` (14843) | `approval_basis::apply_technical_approval` | the record is validated before the state is read |
+| `mark_technical_approval_stale` (15111) | `approval_basis::mark_technical_approval_stale` | an absent and a `null` record are the same refusal |
+
+## What a confirmation must say
+
+This is the second control of the user-only guard (D2), and the port keeps it exactly as weak as Python's. In order:
+
+1. The stage must be one of `plan`, `implementation`, `acceptance`, compared as the exact `str` (no case folding, no trimming): anything else is `InvalidApprovalRecordError: unknown approval stage: <repr>`, an unhashable stage the `frozenset` `TypeError` (`cannot use 'list' as a set element ...`). This runs before the text is looked at, so a bad stage with an empty text is the stage error.
+2. A falsy text of any type (`None`, `""`, `0`, `False`, `[]`, `{}`) and a `str` that `str.strip()` empties (Python's whitespace: the ASCII whitespace, `\x1c` to `\x1f`, `\x85`, `\xa0` and the Unicode spaces, `pyfmt::py_strip`) are `UserConfirmationRejectedError: user_confirmation is empty -- must name work_item_id <repr> and stage <repr> explicitly`. A zero-width space, a BOM, `᠎` or `\x00` is not whitespace, so such a text is not empty and fails the id test instead. A truthy text that is not a `str` is `AttributeError: '<type>' object has no attribute 'strip'`.
+3. The work item id must occur in the text as a substring (`work_item_id in text`, code-point exact, case-sensitive, no normalisation): `milestone-80`, `xmilestone-8x` and `implementationmilestone-8` all name `milestone-8`, the empty id is in every text, and `MILESTONE-8`, a lookalike hyphen or letter, a zero-width or soft hyphen inside the id, or the other Unicode normal form are not it. A non-`str` id is `TypeError: 'in <string>' requires string as left operand, not <type>`. The refusal is `... does not name work_item_id <repr>: <repr of text>`.
+4. The stage must occur in the text as a substring in the same way, anywhere (before the id, inside the id, inside another word: `implementations`, `reimplementationed`, `legacy-plan` for `plan`); the refusal is `... does not name stage <repr>: <repr of text>`.
+
+The two refusals are checked id first, so a text missing both names the id. The id and the stage may be the same characters (`plan` and `plan`). Rust's `str::contains` on UTF-8 matches exactly the code-point substrings of Python's `in` (UTF-8 is self-synchronising, and a lone surrogate cannot reach a Rust `String`, `DIV-LONE-SURROGATE`).
+
+`resolve_approval_basis` decides in this order: a truthy `pinned_block` (any truthy value, not only `True`) is `BlockCannotApproveError` naming `<str(id)>/<str(stage)>` and the current bundle's repr, before anything else is read, even a bad stage or a missing confirmation; then a status equal to the exact `str` `"BLOCK"` (not `block`, not `" BLOCK"`, not `["BLOCK"]`) is the other `BlockCannotApproveError`; then `user_confirmation or ""` is validated as above for every basis; then `EXTERNAL_APPROVE` when the status is exactly `"APPROVE"`, the feedback bundle id is not `None` and it is `==` the current one (Python equality: `1 == True`, equal lists and dicts in any key order, `"" == ""`), else `USER_OVERRIDE`. `resolve_policy_approval_basis`: the stage selects the gate (`plan` -> `plan_approval`, `implementation` -> `technical_approval`; `acceptance` is refused), the work item is subscripted for both stages, an implementation-stage pin whose `bundle_id` equals (`==`, so two missing bundle ids match as `None == None`) the evaluation's is `BlockCannotApproveError`, then an evaluation of another gate, then one whose `mode` is not exactly `"automatic"` or whose `satisfiable` is falsy, is `GateNotSatisfiableError`; only then `POLICY_SATISFIED`.
+
+## What reaches IO
+
+Nothing: the six functions read and write only the decoded values they are given.
+
+## Differences and notes
+
+- **Arguments**: the work item id of the four state functions, the pin's bundle and content ids and the time come from the commands and are `str`; the ops refuse another type as a bad request. Everything else is any decoded value and raises CPython's exception at the same point (D-011).
+- **`DIV-NESTING`**: a work item nested 128 to 1000 levels is returned by the three transitions in both and refused by the Rust writer when the shim dumps it (pinned at 200 levels, `ps5m-{pin,apply,stale}-pin-deep`). At 600 levels Python's `copy.deepcopy` raises `RecursionError` where Rust returns the state for the writer to refuse (`ps5m-*-pin-deepcopy-600`). A repeat pin makes no copy, so Python dumps the 600-level state it returns and the Rust writer refuses it (`ps5m-pin-pin-already-pinned-deep-600`). Every refusal raised before the copy (an invalid record, no record to stale, a malformed pin list) agrees at 600 levels; `resolve_policy_approval_basis` copies nothing and agrees too.
+- **Frames**: a returned state is `json.dumps(state, indent=2)`, so the key order Python built is compared (an existing `technical_approval`, `phase` or `status` keeps its place, a new key goes last). `record_technical_review_block_pin` answers `{same, state}`, `same` being `result is state`.
+- **`apply_technical_approval`** stores the record object itself in the new state in Python (not a copy); nothing can observe the sharing through the returned value.
+
+## Tools
+
+`rust/parity/tools/approval_5m/`, as in slice 5k: `gen_cases.py` writes the cases and a pins file for `register_pins.py`; `arcs.py` traces the Python arcs per case; `mutants.py` holds the mutants and `run_mutants.py` runs them; `trim.py` picks the kept set (it also keeps every `validate_user_confirmation` case); `fuzz.py` is the differential fuzz.
+
+## Verification
+
+Cases: 667 `ps5m-*` function cases (`confirm` 191, `basis` 67, `policy` 200, `pin` 71, `apply` 74, `stale` 64; 7 `DIV-NESTING` pins). The full set of 817 was committed first (commit "record the full pre-trim parity case set of slice 5m"), then 7 more for the first mutant survivors (an id with a leading or trailing space, the plan stage on a broken state, a malformed pin read before a malformed evaluation), 824 in all. The trim keeps every wrong-type and boundary case, the whole adversarial confirmation set (near misses of the id and the stage, case variants, whitespace of every kind and characters that are not whitespace, Unicode lookalikes, normal forms and ligatures, other ids and stages, the id inside a longer id, wrong types), the first case of each (function, Python arc set, output template) group and the first killer of every mutant (10 restored). A `sys.monitoring` tracer (`arcs.py`) over the six functions shows 295 arcs in the full set and the same 295 in the kept set; every line is hit and every branch goes both ways.
+
+Mutants: 105 hand-written Rust mutants (`mutants.py`: the stage check and its order, case folding, trimming and token matching of the id and the stage, `strip` against Rust's and ASCII trimming, the falsy test, the order and texts of every refusal, the pin and `BLOCK` order and truthiness, the `or ""`, strict against Python equality of the bundle ids, the `None` test, the gate map, the lazy pins and the eager requirements, the read order of a pin and the evaluation, `setdefault`, the pin's key order, the revision step, the phase and status texts, the record check's order, and two in the ops). On the full set of 817, 100 of 105 were killed; the 7 added cases kill three more, and one survivor was a mutant that changed nothing and was rewritten (`confirm-stage-check-after-text` now raises the empty refusal before the stage check, and is killed). Every mutant was rerun against the kept set, which kills 104 of the 105; the one survivor is equivalent:
+
+| mutant | why it changes no output |
+|---|---|
+| `basis-confirmation-not-or-empty` | it passes a falsy non-`None` confirmation (`False`, `0`, `[]`, `{}`) to `validate_user_confirmation` instead of `""`; that function refuses every falsy text with the same empty refusal, whose message names only the id and the stage, never the text |
+
+Differential fuzz against CPython 3.14 (`fuzz.py`, in-process Python against the shim, 20,000 inputs per family, seed 20261207; families confirm, basis, policy, transitions: 80,000 inputs): 0 mismatches. The confirm family assembles texts from the id, the stage, near misses (case, lookalikes, dropped, doubled and inserted characters, random code points), 21 whitespace and 19 non-whitespace characters, other ids and stages, with wrong types at a rate (20,000: 8,450 accepted, 8,219 `UserConfirmationRejectedError`, 1,984 `InvalidApprovalRecordError`, 1,033 `TypeError`, 314 `AttributeError`); the basis family draws statuses, bundle ids, pins and confirmations the same way (388 `EXTERNAL_APPROVE`, 5,311 `USER_OVERRIDE`, 4,837 `BlockCannotApproveError`); the policy and transitions families draw states, pins, evaluations and records with each value mistyped at a rate.
+
+`parity.py both` over the slice: 660 PASS, 7 DIVERGED, and `check` the same; CHECK_ALL `coverage`: every case ran exactly once.
