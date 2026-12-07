@@ -153,8 +153,9 @@ The shim ops are `protocol.<function>` (`src/protocol_ops.rs`, dispatched from
 `protocol_row_covers` and `protocol_remedy_commands_for` of
 `rust/parity/adapters/parity_wrappers.py` (`ROWS_BY_ID[row_id].<method>(..)`),
 since a `Row` is not JSON. `op_describe` is a function case; its output holds
-`workflow_release`, so the three `describe` cases are re-recorded in every
-installation pull request, like the other release-bound outputs.
+`workflow_release`; the three `describe` cases declare the `workflow-release` normalizer at
+`stdout:$.workflow_release` (D-022, read through the `#json` line of a function case's output), so an
+installation re-records none of them.
 
 ### Evidence of slice P1
 
@@ -704,9 +705,13 @@ The operations: `describe` (`op_describe`, slice P1), `verify` (`op_verify`, P3)
 `reconcile` and `record-external-result` parse completely (their required options, abbreviations,
 repeats and errors are this slice's); past a successful parse and the root check the answer is the
 `internal_error` of `NotImplementedError: workflow_protocol.op_<name> is not ported (step 6, slice
-P5/P6/P7)`, exit 1, never an answer that could pass for Python's. The cases that reach that point
-are `"rust": null` (SKIP as `rust-missing`, like the seed case `protocol-verify-fixture` was); the
-slice that ports the operation wires it in `dispatch` and gives them a Rust command.
+P5/P6/P7)`, exit 1, never an answer that could pass for Python's. The operations not ported yet are
+`next-action` (slice P5), `reconcile` (P6) and `record-external-result` (P7). The cases that reach
+that point are `"rust": null` (SKIP as `rust-missing`, like the seed case `protocol-verify-fixture`
+was): `t-abbrev-work`, `t-abbrev-expect`, `t-repeat-work-item` and `next-action-ok` (P5),
+`t-reconcile-decision-nonexistent` and `reconcile-ok` (P6), `record-ok` (P7). Each of those slices
+wires its operation in `dispatch` (removing the stub), gives its cases a Rust command (removing their
+SKIPs), and runs them with `--require-rust` so that a case left at `"rust": null` is an error.
 
 New shared code: `json::default_sorted_bytes` (the D-008 writer with the item and key separators
 as a parameter: `write_compact_with` now calls `write_separated` with `(",", ":")`, unchanged
@@ -716,10 +721,11 @@ protocol support (slice 5g-3a) already covers both parsers, which `tests/pyargpa
 checks against the real `_global_parser()` and `_parser()`. No visibility changed in any module.
 
 The harness: the `workflow-release` normalizer of D-022 (`parity.py`, its self-test in
-`test_normalize.py`, the README table), accepted only at `stdout:$.workflow_release`. Every P8 case
-declares it, so an installation changes no P8 recording except the `describe` successes, whose
-`result.workflow_release` stays compared (D-022) and is re-recorded with P1's `describe` cases. The
-seed case `protocol-verify-fixture` now runs the binary too.
+`test_normalize.py`, the README table), accepted at exactly two paths, `stdout:$.workflow_release` and
+`stdout:$.result.workflow_release` (the release `describe` names in its own result), and refused at any
+other, with ASCII digits only in the value (`١.٢.٣` is not a release). Every P8 case declares the first,
+and the eight `describe` successes the second as well, so an installation re-records no P8 recording and
+none of P1's three `describe` cases. The seed case `protocol-verify-fixture` now runs the binary too.
 
 What reaches IO or git: the root's `realpath` (`lstat`, `readlink`, `getcwd`) and `is_dir`, then the
 operation's own (P3, P4). Nothing writes.
@@ -730,7 +736,10 @@ Cases `protocol-p8-*`, CLI cases: `{PYTHON} {WF}/scripts/workflow_protocol.py AR
 `{RUST_TARGET}/workflow-core-protocol-cli ARGV`. Three families:
 
 - the grammar (`protocol-p8-<name>`): every row of PHASE0's argv table (`t-*`, with a missing-root
-  twin for each row that reaches an unported operation), the `--protocol-major` values (`major-*`:
+  twin for each row that reaches an unported operation), the value-level near misses (29 cases in
+  `tools/protocol_p8/value_level.py`: the blanks `int()` skips or refuses, a sign after a blank,
+  `repr`'s quotes, backslash and printable set, `-.5` as a value, an `=` inside or in front of a value,
+  `-=x`), the `--protocol-major` values (`major-*`:
   ASCII, Arabic-Indic, Extended Arabic-Indic, Devanagari, fullwidth and mathematical digits,
   superscript, circled and Roman numerals, NBSP, em and ideographic spaces, signs, underscores, a
   4300- and a 4301-digit number, `=` forms, a missing value, repeats, the option after the
@@ -768,30 +777,33 @@ paths in recordings). `tools/protocol_p8/finalize.py` derives all three from a r
 
 ### Evidence of slice P8
 
-- **Cases.** 344 CLI cases: the grammar 310 (`major` 70, `root` 49, `sub` 37, `spell` 30, `t` 23,
-  `op` 15, `cwd-gone` 11, `hint` 11, `record` 10, `describe` 7, `reconcile` 7, `ambiguous` 7,
-  `next-action` 6, `kind` 6, `dashdash` 4, `nonutf8` 3 and 14 others), `e2e-resolve` 24 and
-  `e2e-verify` 10; 334 PASS, 3 DIVERGED and 7 SKIP (`rust-missing`: `t-abbrev-work`,
-  `t-abbrev-expect`, `t-repeat-work-item`, `t-reconcile-decision-nonexistent`, `next-action-ok`,
-  `reconcile-ok`, `record-ok`, which reach an operation not ported yet; each `t-*` row among them has
-  a `-missing-root` twin that runs). The full pre-trim set is 582 (commit "record the full pre-trim
-  parity case set of slice P8"): the grammar 347, `e2e-verify` 99, `e2e-resolve` 136. `trim.py`
-  keeps every grammar case except the `root-*-verify` twins (every row of PHASE0's table, every
-  major value and spelling, every value-level near miss: case, blanks, Unicode digits, signs,
-  underscores, a dash or `=` in a value), every `root-*-probe` case and the four `root-*-verify`
-  twins whose output template differs from their probe's, and of the end-to-end cases one per
-  (family, P8 arc set, envelope template: exit status, `ok`, code, native class, traceback class);
-  no case was needed afterwards for an arc or a mutant. Eight kept cases name the release outside
-  the envelope's key (`result.workflow_release` of the `describe` successes: `describe`,
-  `describe-major-1`, `describe-no-tree`, `describe-repo-root-slash`, `cwd-gone-root-slash`,
-  `t-abbrev-protocol`, `t-dashdash-describe`, `t-major-arabic-indic-one`) and are re-recorded in
-  every installation pull request, with P1's `describe` cases.
+- **Cases.** 373 CLI cases: the grammar 339 (`major` 92, `root` 52, `sub` 37, `spell` 30, `t` 23,
+  `op` 15, `cwd-gone` 11, `hint` 11, `record` 10, `ambiguous` 10, `describe` 7, `reconcile` 7,
+  `next-action` 6, `kind` 6, `dashdash` 4, `nonutf8` 3 and 15 others), `e2e-resolve` 24 and
+  `e2e-verify` 10; 363 PASS, 3 DIVERGED and 7 SKIP (`rust-missing`, listed above, which reach an
+  operation not ported yet; each `t-*` row among them has a `-missing-root` twin that runs). The
+  full pre-trim set is 611: the 582 of commit "record the full pre-trim parity case set of slice
+  P8" (the grammar 347, `e2e-verify` 99, `e2e-resolve` 136) and the 29 value-level cases, all kept.
+  `trim.py` keeps, by name, the 29 value-level cases (`value_level.ROWS`) and the 13 grammar cases
+  that are the only kept case to kill some mutant (`value_level.SOLE_KILLERS`: `major-ideographic-space-1`,
+  `major-nbsp-1-nbsp`, `major-tab-1-newline`, `major-minus-0`, `major-1-double-underscore-0`,
+  `major-1-underscore`, `major-underscore-1`, `major-digits-4300`, `major-minus-arabic-indic-1`,
+  `dashdash-dashdash-describe`, `major-11`, `sub-kind-space`, `op-prefix`; they must not be trimmed);
+  then every grammar case except the `root-*-verify` twins (every row of PHASE0's table, every major
+  value and spelling, every value-level near miss: case, blanks, Unicode digits, signs, underscores, a
+  dash or `=` in a value), every `root-*-probe` case and the four `root-*-verify` twins whose output
+  template differs from their probe's, and of the end-to-end cases one per (family, P8 arc set,
+  envelope template: exit status, `ok`, code, native class, traceback class). After the first trim
+  no case was needed for an arc; the value-level cases were added later, for 27 value-level mutants
+  that the 84 structural ones do not reach (below). The eight `describe` successes name the release
+  in `result.workflow_release` and declare the normalizer there as well (D-022), as P1's three
+  `describe` cases do at their top-level key: an installation re-records none of them.
 - **Arcs.** A `sys.monitoring` tracer (branch directions, line hits, raise sites by exception class
   and message template) over the nine P8 functions and every function of the stdlib `argparse`
   they drive, each case run in process as the harness builds it, with its stdout checked against the
-  recording (0 differences): 1,276 arcs (273 P8, 1,003 `argparse`) in the full set, the same 1,276 in
-  the kept set.
-- **Mutants.** 84 Rust mutants of `protocol_cli.rs`, the binary and the new writer (each option's
+  recording (0 differences): 1,324 arcs (288 P8, 1,036 `argparse`) in the full set, the same 1,324 in
+  the kept set (the value-level cases add 48 over the 1,276 of the first trim).
+- **Mutants.** 111 Rust mutants: 84 structural ones of `protocol_cli.rs`, the binary and the new writer (each option's
   type, requiredness, name and order in both parsers, `allow_abbrev`, the subparsers' `required` and
   `dest`; pass 1 as `parse_args`, skipped, or run after pass 2, pass 2 as `parse_known_args`, the
   error code of a parse error; the major check skipped, sign-blind, too lenient, its text and code;
@@ -803,11 +815,21 @@ paths in recordings). `tools/protocol_p8/finalize.py` derives all three from a r
   wrong or headerless; the envelope's `ok`, `operation`, `version`, `retryable`, `native`, `result`
   key and message; each exit code; the newline; the writer's separators, ASCII escaping and key
   order; the binary's lossy argv and working directory; the non-UTF-8 refusal's operation, status
-  and text), run with `parity.py check`. The full set kills 81 and the kept set the same 81. The
+  and text), and 27 value-level ones (`val-*`) of the helpers the CLI drives: the ASCII blanks of
+  `int()` (vertical tab, form feed, carriage return, a sign after a blank, any other non-ASCII
+  character as a blank), the Unicode blanks (each of U+0085, U+2028, U+2029, U+1680, U+2000, U+200A,
+  U+202F and U+205F dropped; U+200B, U+180E and U+FEFF added), `repr` (`\x` against `\u`, upper-case
+  hex, a short `\U`, the quote choice, the backslash, everything non-ASCII printable), `-.5` and
+  `-.٥` as options, `partition` at the last `=`, the single-dash abbreviation branch off, and a root
+  whose leading `=` is stripped. Run with `parity.py check`. The full set kills 108 and the kept set
+  the same 108, including all 27 value-level ones, each by the cases of `value_level.py`. The
   three survivors are equivalent: `Path(raw)` not normalised before `realpath` (which normalises),
   a traceback without its header line (`py-runtime-exception` compares the exception's class
   either way, D-005), and `exit_code_for("internal_error")` (unreachable in both: `run` returns
-  `EXIT_INTERNAL` itself, and no `ProtocolError` carries that code).
+  `EXIT_INTERNAL` itself, and no `ProtocolError` carries that code). A further value-level mutant, the
+  single-dash cluster branch of argparse's `_parse_optional` switched off, is equivalent and not in
+  the list: neither parser has a short option or a help action, so a `-xyz` that reaches the branch is
+  an unrecognized argument either way.
 - **Differential fuzz.** 20,000 random argument vectors, seed 20261206, Python's `run` in process
   against the binary, in one working directory with a valid state (also under `sub/`), a file and
   four links, outside any repository: 0 mismatches (envelope line, exit status, traceback class);
@@ -828,17 +850,18 @@ The tools are in `rust/parity/tools/protocol_p8/` and read this checkout's insta
 each under the D-013 memory cap with every output outside the repository; record with `TMPDIR`
 unset, so the recordings keep a `/tmp` root.
 
-- `gen_cases.py WT rust/parity/cases OUTDIR` writes the full set (582 cases; it reads the P3 and P4
+- `gen_cases.py WT rust/parity/cases OUTDIR` writes the full set (611 cases, the 29 value-level ones
+  from `value_level.py` among them; it reads the P3 and P4
   cases it translates from the corpus, so run it on the commit that recorded the full set),
   `finalize.py OUTDIR` adds the normalizers and the `rust-missing` marks, then `parity.py record
   OUTDIR` and `parity.py record-rust` on the three `*-divergence` cases; `trim.py CASESDIR ARCS.json
   MUT.json OUT.json` writes the ids to keep.
-- `arcs.py CASESDIR OUT.json` traces the `protocol-p8-*` cases (1,276 arcs) and checks each in-process
+- `arcs.py CASESDIR OUT.json` traces the `protocol-p8-*` cases (1,324 arcs) and checks each in-process
   stdout against its recording.
 - `run_mutants.py CASESDIR WORKDIR OUT.json [mutant ...]` copies `rust/` and `scripts/` and the
   `protocol-p8-*` cases to WORKDIR (outside the checkout, refused otherwise), applies each mutant of
   `mutants.py` in turn, rebuilds the binary and runs `parity.py check`; OUT.json is rewritten after
-  each mutant and a rerun resumes it. A SKIP is never a kill. 81 of 84 killed; run it on the full set
+  each mutant and a rerun resumes it. A SKIP is never a kill. 108 of 111 killed; run it on the full set
   as well.
 - `fuzz.py N SEED` (N 20,000, seed 20261206 above) needs the debug binary and prints the mismatch
   and skip counts; wrap it in `timeout`.
