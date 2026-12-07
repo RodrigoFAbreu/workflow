@@ -3463,13 +3463,12 @@ class RustWorkflowTest(unittest.TestCase):
                                                rf"{re.escape(tmp)}/parity-reports/{command}-2.json$")
                         self.assertIn(f"parity.py {command}: ", proc.stdout)
 
-    def test_the_shards_timeout_follows_what_both_runs(self):
-        expression = "needs.changes.outputs.parity-full == 'false' && 30 || 60"
-        self.assertIn("\n    timeout-minutes: ${{ " + expression + " }}\n", self.job("parity"))
-        # 60 minutes unless `both` runs on a subset, whatever else `changes` reported.
-        for full, minutes in (("false", 30), ("true", 60), (None, 60), ("", 60)):
-            self.assertEqual(_expression(expression, {"needs.changes.outputs.parity-full": full}),
-                             minutes)
+    def test_the_shards_timeout_is_60_minutes_in_both_modes(self):
+        # A large slice's subset reached 30 minutes, so `both` gets 60 whether it runs
+        # every case or a subset (more shards would break the eight-runner cap).
+        job = self.job("parity")
+        self.assertIn("\n    timeout-minutes: 60\n", job)
+        self.assertNotIn("parity-full == 'false' &&", job)
 
     def test_changes_decides_whether_both_runs_every_case(self):
         job = self.job("changes")

@@ -1,0 +1,45 @@
+{
+  "id": "ps5m-apply-record-key-order",
+  "kind": "function",
+  "description": "record-key-order",
+  "function": {
+    "python": "parity_wrappers.ps11_apply_technical_approval",
+    "rust_op": "pure_state.apply_technical_approval",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "phase": "AWAITING_TECHNICAL_APPROVAL",
+          "state_revision": 3
+        }
+      }
+    },
+    "w",
+    {
+      "waived_guarantees": [],
+      "recorded_at": "t",
+      "user_confirmation": "approve w implementation",
+      "reviewed_content_commit": "abc",
+      "review_content_manifest": [
+        {
+          "path": "a.py"
+        }
+      ],
+      "approved_review_content_id": "c1",
+      "reviewed_bundle_id": "b1",
+      "stage": "implementation",
+      "basis": "EXTERNAL_APPROVE",
+      "status": "CURRENT"
+    },
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

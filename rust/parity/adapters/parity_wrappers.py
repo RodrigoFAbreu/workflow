@@ -4313,6 +4313,58 @@ def ps9_enter_self_reviewing_implementation(state, work_item_id, registry, now):
     return {"same": new_state is state, "state": _ps9_json.dumps(new_state, indent=2)}
 
 
+# --- slice 5l: the legacy work items and the stage-key migration (ps10_*) --------------------------
+import json as _ps10_json  # noqa: E402
+
+
+def ps10_import_legacy_work_item(state, *, work_item_id, plan_path, registry_path, base_commit,
+                                 reviewed_content_commit, approved_review_content_id, legacy_evidence,
+                                 user_confirmation, now):
+    return _ps10_json.dumps(ws.import_legacy_work_item(
+        state, work_item_id=work_item_id, plan_path=plan_path, registry_path=registry_path,
+        base_commit=base_commit, reviewed_content_commit=reviewed_content_commit,
+        approved_review_content_id=approved_review_content_id, legacy_evidence=legacy_evidence,
+        user_confirmation=user_confirmation, now=now), indent=2)
+
+
+def ps10_retire_legacy_work_item(state, work_item_id, now, user_confirmation):
+    return _ps10_json.dumps(ws.retire_legacy_work_item(state, work_item_id, now, user_confirmation), indent=2)
+
+
+def ps10_migrate_plan_review_stage_keys(state):
+    return _ps10_json.dumps(ws.migrate_plan_review_stage_keys(state), indent=2)
+
+
+# --- slice 5m: the approval basis and the technical-approval transitions (ps11_*) ----------------
+import json as _ps11_json  # noqa: E402
+
+
+def ps11_validate_user_confirmation(text, *, work_item_id, stage):
+    return ws.validate_user_confirmation(text, work_item_id=work_item_id, stage=stage)
+
+
+def ps11_resolve_approval_basis(**kwargs):
+    return ws.resolve_approval_basis(**kwargs)
+
+
+def ps11_resolve_policy_approval_basis(state, work_item_id, stage, evaluation):
+    return ws.resolve_policy_approval_basis(state, work_item_id, stage, evaluation)
+
+
+def ps11_record_technical_review_block_pin(state, work_item_id, *, bundle_id, review_content_id, now):
+    new_state = ws.record_technical_review_block_pin(
+        state, work_item_id, bundle_id=bundle_id, review_content_id=review_content_id, now=now)
+    return {"same": new_state is state, "state": _ps11_json.dumps(new_state, indent=2)}
+
+
+def ps11_apply_technical_approval(state, work_item_id, record, now):
+    return _ps11_json.dumps(ws.apply_technical_approval(state, work_item_id, record, now), indent=2)
+
+
+def ps11_mark_technical_approval_stale(state, work_item_id, now):
+    return _ps11_json.dumps(ws.mark_technical_approval_stale(state, work_item_id, now), indent=2)
+
+
 # --- workflow_protocol (port step 6, slice P4) -------------------------------
 # `resolve-artifact`. The five resolvers answer `path.as_posix()` (or None); `_feedback_file(name)`
 # is a closure, so its name travels as an argument. `repo_root` is `Path(repo_root)`; a raised

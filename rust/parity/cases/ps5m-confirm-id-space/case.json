@@ -1,0 +1,22 @@
+{
+  "id": "ps5m-confirm-id-space",
+  "kind": "function",
+  "description": "id-space",
+  "function": {
+    "python": "parity_wrappers.ps11_validate_user_confirmation",
+    "rust_op": "pure_state.validate_user_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "a b plan"
+  ],
+  "kwargs": {
+    "work_item_id": "a b",
+    "stage": "plan"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

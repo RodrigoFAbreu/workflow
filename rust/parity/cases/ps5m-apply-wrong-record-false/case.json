@@ -1,0 +1,30 @@
+{
+  "id": "ps5m-apply-wrong-record-false",
+  "kind": "function",
+  "description": "wrong-record-false",
+  "function": {
+    "python": "parity_wrappers.ps11_apply_technical_approval",
+    "rust_op": "pure_state.apply_technical_approval",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "phase": "AWAITING_TECHNICAL_APPROVAL",
+          "state_revision": 3
+        }
+      }
+    },
+    "w",
+    false,
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

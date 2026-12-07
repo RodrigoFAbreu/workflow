@@ -3156,6 +3156,40 @@ class TestForgeReviewAuthors(unittest.TestCase):
         fact = self.fact("APPROVED", page[1:])
         self.assertEqual((fact["reviewed_head"], fact["review_id"]), (self.HEAD, "RX"))
 
+    def test_an_owner_comment_at_the_head_does_not_carry_an_uncounted_approval(self):
+        reviews = [review("R1", "APPROVED", self.OLD, login="m", association="MEMBER"),
+                   review("R2", "COMMENTED", self.HEAD)]
+        for decision in ("APPROVED", "CHANGES_REQUESTED"):
+            for owner_type in (None, "Organization"):
+                fact = self.fact(decision, reviews, owner_type)
+                self.assertEqual(self.review_fields(fact), (decision, None, None, None), (decision, owner_type))
+                self.assertNotEqual(fact["reviewed_head"], fact["head"])
+                self.assertEqual(g.evidential_causes("equal", fact), [])
+        reviews = [review("R1", "APPROVED", self.OLD), review("R2", "COMMENTED", self.HEAD)]
+        fact = self.fact("APPROVED", reviews, "Organization")
+        self.assertEqual(self.review_fields(fact), ("APPROVED", self.OLD, "R1", None))
+
+    def test_the_latest_counted_review_in_the_decision_state_sets_the_review_fields(self):
+        reviews = [review("R1", "APPROVED", self.OLD), review("R2", "COMMENTED", self.HEAD),
+                   review("R3", "APPROVED", self.HEAD), review("R4", "COMMENTED", self.HEAD)]
+        fact = self.fact("APPROVED", reviews, "Organization")
+        self.assertEqual(self.review_fields(fact), ("APPROVED", self.HEAD, "R3", None))
+        reviews = [review("R1", "CHANGES_REQUESTED", self.OLD, body="old"), review("R2", "APPROVED", self.HEAD),
+                   review("R3", "CHANGES_REQUESTED", self.HEAD, body="fix z"), review("R4", "COMMENTED", self.HEAD)]
+        fact = self.fact("CHANGES_REQUESTED", reviews, "Organization")
+        self.assertEqual(self.review_fields(fact), ("CHANGES_REQUESTED", self.HEAD, "R3", "fix z"))
+        self.assertIn("changes_requested", g.evidential_causes("equal", fact))
+
+    def test_no_counted_review_in_the_decision_state_leaves_the_review_fields_null(self):
+        counted = [review("R1", "COMMENTED", self.HEAD), review("R2", "DISMISSED", self.HEAD),
+                   review("R3", "APPROVED", self.HEAD)]
+        for decision in ("CHANGES_REQUESTED", "REVIEW_REQUIRED", ""):
+            fact = self.fact(decision, counted, "Organization")
+            self.assertEqual(self.review_fields(fact), (decision or None, None, None, None), decision)
+        fact = self.fact("APPROVED", counted[:2], "Organization")
+        self.assertEqual(self.review_fields(fact), ("APPROVED", None, None, None))
+        self.assertEqual(self.fact("APPROVED", [], "Organization")["reviewed_head"], None)
+
     def test_the_owner_type_answer_is_parsed_strictly(self):
         self.assertEqual(forge.owner_argv("o/r", "/abs/gh"),
                          ["/abs/gh", "repo", "view", "o/r", "--json", "isInOrganization"])

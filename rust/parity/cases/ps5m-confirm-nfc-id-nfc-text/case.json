@@ -1,0 +1,22 @@
+{
+  "id": "ps5m-confirm-nfc-id-nfc-text",
+  "kind": "function",
+  "description": "nfc-id-nfc-text",
+  "function": {
+    "python": "parity_wrappers.ps11_validate_user_confirmation",
+    "rust_op": "pure_state.validate_user_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "café plan"
+  ],
+  "kwargs": {
+    "work_item_id": "café",
+    "stage": "plan"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

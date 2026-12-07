@@ -1,0 +1,24 @@
+{
+  "id": "ps5l-retire-confirmation-bad-state-dict",
+  "kind": "function",
+  "description": "confirmation-bad-state-dict",
+  "function": {
+    "python": "parity_wrappers.ps10_retire_legacy_work_item",
+    "rust_op": "pure_state.retire_legacy_work_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    5,
+    "old",
+    "2026-12-07",
+    {
+      "a": 1
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

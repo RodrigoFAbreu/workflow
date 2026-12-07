@@ -1,0 +1,29 @@
+{
+  "id": "ps5m-policy-wrong-work-items-empty-dict",
+  "kind": "function",
+  "description": "wrong-work-items-empty-dict",
+  "function": {
+    "python": "parity_wrappers.ps11_resolve_policy_approval_basis",
+    "rust_op": "pure_state.resolve_policy_approval_basis",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {}
+    },
+    "w",
+    "implementation",
+    {
+      "gate": "technical_approval",
+      "mode": "automatic",
+      "satisfiable": true,
+      "bundle_id": "b1"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

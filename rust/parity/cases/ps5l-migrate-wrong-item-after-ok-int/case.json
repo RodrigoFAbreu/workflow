@@ -1,0 +1,30 @@
+{
+  "id": "ps5l-migrate-wrong-item-after-ok-int",
+  "kind": "function",
+  "description": "wrong-item-after-ok-int",
+  "function": {
+    "python": "parity_wrappers.ps10_migrate_plan_review_stage_keys",
+    "rust_op": "pure_state.migrate_plan_review_stage_keys",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "a": {
+          "phase": "PLANNING",
+          "plan_review_stages": {
+            "local_model_plan_review": 1
+          }
+        },
+        "w": 5
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

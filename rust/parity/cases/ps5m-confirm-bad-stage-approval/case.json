@@ -1,0 +1,22 @@
+{
+  "id": "ps5m-confirm-bad-stage-approval",
+  "kind": "function",
+  "description": "bad-stage-approval",
+  "function": {
+    "python": "parity_wrappers.ps11_validate_user_confirmation",
+    "rust_op": "pure_state.validate_user_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "milestone-8 implementation plan"
+  ],
+  "kwargs": {
+    "work_item_id": "milestone-8",
+    "stage": "approval"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
