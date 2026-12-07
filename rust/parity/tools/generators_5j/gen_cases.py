@@ -58,10 +58,6 @@ def add(fn, label, args=(), kwargs=None, ordered=True, files=None, chmod=None, d
     return cid
 
 
-def wrong(label, v):
-    return label, v
-
-
 WRONG = [("none", None), ("int", 5), ("true", True), ("false", False), ("str", "abc"), ("list", ["a"]),
          ("dict", {"a": 1}), ("zero", 0), ("empty-list", []), ("empty-dict", {}), ("empty-str", "")]
 
