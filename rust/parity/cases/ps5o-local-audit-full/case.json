@@ -1,0 +1,51 @@
+{
+  "id": "ps5o-local-audit-full",
+  "kind": "function",
+  "description": "audit-full",
+  "function": {
+    "python": "parity_wrappers.ps13_record_local_implementation_review",
+    "rust_op": "pure_state.record_local_implementation_review",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "work_item_id": "w",
+          "governing_workflow_version": "2.2",
+          "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+          "state_revision": 3,
+          "review_round_counts": {
+            "plan": {
+              "local": 1,
+              "external": 1
+            },
+            "implementation": {
+              "local": 0,
+              "external": 0
+            }
+          }
+        }
+      }
+    },
+    "w"
+  ],
+  "kwargs": {
+    "verdict": "APPROVE",
+    "bundle_id": "b1",
+    "review_content_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "round": 1,
+    "now": "2026-12-07T00:00:00Z",
+    "audit": {
+      "verdict_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "run_ref": "run-1",
+      "reviewer_model": "model-x"
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

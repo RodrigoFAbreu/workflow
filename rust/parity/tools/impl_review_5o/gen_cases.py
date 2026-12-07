@@ -59,12 +59,14 @@ KNOWN_PHASES = sorted([
 
 
 def near(s):
-    """Near misses of the member `s`: one case change, a space before or after, a trailing
-    newline, a trailing NUL, a trailing no-break space, a prefix, a suffix and an extension."""
+    """Near misses of the member `s`: one case change, a space before or after, a leading
+    newline, a trailing newline, tab and CRLF, a trailing NUL, a trailing no-break space, a prefix,
+    a suffix and an extension."""
     out = []
     for label, v in [("case", s.lower() if s != s.lower() else s.upper()), ("lead-space", " " + s),
-                     ("trail-space", s + " "), ("trail-nl", s + "\n"), ("nul", s + "\x00"), ("nbsp", s + "\xa0"),
-                     ("prefix", s[:-1]), ("suffix", s[1:]), ("extended", s + "X")]:
+                     ("trail-space", s + " "), ("lead-nl", "\n" + s), ("trail-nl", s + "\n"),
+                     ("trail-tab", s + "\t"), ("trail-crlf", s + "\r\n"), ("nul", s + "\x00"),
+                     ("nbsp", s + "\xa0"), ("prefix", s[:-1]), ("suffix", s[1:]), ("extended", s + "X")]:
         if v != s and v not in [x for _, x in out]:
             out.append((label, v))
     return out
@@ -76,13 +78,28 @@ STANDIN = [("true", True), ("one", 1), ("int", 5), ("negative", -1), ("str-one",
            ("dict", {"a": 1})]
 WRONG = [("none", None), ("int", 5), ("true", True), ("false", False), ("zero", 0), ("str", "abc"),
          ("empty-str", ""), ("list", ["a"]), ("empty-list", []), ("dict", {"a": 1}), ("empty-dict", {})]
-REVISIONS = [("absent", None), ("one", 1), ("seven", 7), ("falsy-zero", 0), ("negative", -1),
+REVISIONS = [("absent", None), ("one", 1), ("seven", 7), ("falsy-zero", 0), ("edge-negative", -1),
              ("standin-true", True), ("falsy-false", False), ("edge-big", 10 ** 30), ("edge-int64-max", 2 ** 63 - 1),
              ("edge-uint64-max", 2 ** 64 - 1), ("wrong-null", "@null"), ("wrong-str", "3"),
              ("wrong-empty-str", ""), ("wrong-list", [1]), ("wrong-empty-list", []), ("wrong-dict", {"a": 1}),
              ("wrong-empty-dict", {})]
+# Padded and invisible-suffixed spellings of a version, by the member's label stem.
+def version_near(stem, member):
+    return [("near-space-" + stem, " " + member), ("near-%s-nul" % stem, member + "\x00"),
+            ("near-%s-nbsp" % stem, member + "\xa0"), ("near-%s-lead-nl" % stem, "\n" + member),
+            ("near-%s-trail-tab" % stem, member + "\t"), ("near-%s-trail-crlf" % stem, member + "\r\n")]
+
+
+def merged(labelled, extra):
+    """`labelled` followed by the pairs of `extra` whose label is not in it."""
+    have = {label for label, _ in labelled}
+    return list(labelled) + [(label, v) for label, v in extra if label not in have]
+
+
 NOW = "2026-12-07T00:00:00Z"
 SHA = "0123456789abcdef0123456789abcdef01234567"
+# The time a writer stores in `last_transition` (and `completed_at`): as it came.
+STORED_NOW = [("falsy-empty", ""), ("edge-padded", " " + NOW + "\n")]
 CID = "c" * 64
 
 
@@ -162,11 +179,12 @@ for label, v in FALSY + STANDIN + [("absent", "@absent"), ("list-member", ["SELF
     bundle("wrong-phase-" + label, item=phase_item("X", phase=v), stage="implementation")
     bundle("wrong-phase-post-fix-" + label, item=phase_item("X", phase=v), stage="post-fix")
 # the IMPLEMENTING exception: the stage, the phase and the version must all match
-for label, ver in [("member-1", "1"), ("near-1-space", "1 "), ("near-space-1", " 1"), ("near-1-nl", "1\n"),
+for label, ver in merged([("member-1", "1"), ("near-1-space", "1 "), ("near-space-1", " 1"), ("near-1-nl", "1\n"),
                    ("near-1-0", "1.0"), ("near-01", "01"), ("near-11", "11"), ("nonmember-2-1", "2.1"),
                    ("nonmember-2-2", "2.2"), ("standin-int-1", 1), ("standin-true", True), ("falsy-none", None),
                    ("falsy-absent", "@absent"), ("falsy-empty", ""), ("falsy-zero", 0), ("falsy-false", False),
-                   ("wrong-list", ["1"]), ("wrong-dict", {"1": 1})]:
+                   ("wrong-list", ["1"]), ("wrong-dict", {"1": 1})],
+                         version_near("1", "1")):
     bundle("implementing-version-" + label,
            item=phase_item("IMPLEMENTING", governing_workflow_version=ver), stage="implementation")
     bundle("implementing-post-fix-version-" + label,
@@ -225,17 +243,20 @@ bundle("functional-ta-stale-same-content", stage="post-fix", outcome="same_conte
 bundle("functional-ta-not-checked-at-applying", stage="post-fix",
        item=phase_item("APPLYING_REVIEW_FEEDBACK", technical_approval={"status": "CURRENT"}))
 # the target phase by version
-for label, ver in [("member-2-2", "2.2"), ("near-2-2-space", "2.2 "), ("near-2-2-nl", "2.2\n"), ("near-2-20", "2.20"),
+for label, ver in merged([("member-2-2", "2.2"), ("near-2-2-space", "2.2 "), ("near-2-2-nl", "2.2\n"), ("near-2-20", "2.20"),
                    ("near-2", "2"), ("near-22", "22"), ("nonmember-2-1", "2.1"), ("nonmember-1", "1"),
                    ("nonmember-2-3", "2.3"), ("standin-int-22", 22), ("standin-true", True), ("falsy-none", None),
                    ("falsy-absent", "@absent"), ("falsy-empty", ""), ("falsy-zero", 0), ("wrong-list", ["2.2"]),
-                   ("wrong-dict", {"2.2": 1})]:
+                   ("wrong-dict", {"2.2": 1})], version_near("2-2", "2.2")):
     bundle("target-version-" + label, item=phase_item("SELF_REVIEWING_IMPLEMENTATION", governing_workflow_version=ver))
     bundle("target-post-fix-version-" + label, stage="post-fix", outcome="same_content",
            item=phase_item("APPLYING_REVIEW_FEEDBACK", governing_workflow_version=ver))
 # the head: stored as it came on an ordinary outcome, unused on a same-content one
-for label, head in [("sha", SHA), ("empty", ""), ("none", None), ("int", 7), ("true", True), ("list", [SHA]),
-                    ("dict", {"h": 1}), ("unicode", "é\U0001f600"), ("quote", "it's \"x\""), ("nl", "a\nb")]:
+for label, head in [("sha", SHA), ("falsy-empty-str", ""), ("falsy-none", None), ("falsy-zero", 0),
+                    ("falsy-false", False), ("falsy-empty-list", []), ("falsy-empty-dict", {}),
+                    ("wrong-int", 7), ("standin-true", True), ("wrong-list", [SHA]), ("wrong-dict", {"h": 1}),
+                    ("edge-unicode", "é\U0001f600"), ("edge-quote", "it's \"x\""), ("edge-nl", "a\nb"),
+                    ("edge-padded", "\t " + SHA + " \n"), ("edge-upper", SHA.upper())]:
     bundle("head-" + label, head=head)
     bundle("head-same-content-" + label, head=head, outcome="same_content")
 # implementation_revision: `(get(...) or 0) + 1`
@@ -268,7 +289,8 @@ bundle("unicode-id", state=st(phase_item("SELF_REVIEWING_IMPLEMENTATION"), wid="
 bundle("quote-id", state=st(phase_item("PLANNING"), wid="it's"), wid="it's")
 bundle("other-items-untouched", state=st(phase_item("SELF_REVIEWING_IMPLEMENTATION"),
                                          extra={"v": {"phase": "SELF_REVIEWING_IMPLEMENTATION"}}))
-bundle("now-empty", now="")
+for label, n in STORED_NOW:
+    bundle("now-" + label, now=n)
 bundle("deep-allowed", item=phase_item("SELF_REVIEWING_IMPLEMENTATION", deep=nested(120)))
 bundle("deep-head-allowed", head=nested(120))
 bundle("pin-deep", item=phase_item("SELF_REVIEWING_IMPLEMENTATION", deep=nested(200)), defect="DIV-NESTING")
@@ -292,6 +314,8 @@ def enter(label, item=None, state=None, wid="w", now=NOW, **kw):
 
 
 enter("external-review")
+for label, n in STORED_NOW:
+    enter("now-" + label, now=n)
 for phase in KNOWN_PHASES:
     kind = "member" if phase == "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW" else "nonmember"
     enter("%s-%s" % (kind, slug(phase)), item={"phase": phase, "state_revision": 1})
@@ -329,6 +353,16 @@ V = "validate_implementation_provenance_recovery_confirmation"
 WID = "milestone-8"
 
 
+INSIDE = [("zwsp", "\u200b"), ("nul", "\x00"), ("newline", "\n"), ("soft-hyphen", "\xad")]
+ARG_PADS = [("lead-space", " ", True), ("lead-nl", "\n", True), ("trail-space", " ", False),
+            ("trail-nl", "\n", False), ("trail-tab", "\t", False), ("trail-crlf", "\r\n", False),
+            ("trail-nul", "\x00", False), ("trail-nbsp", "\xa0", False)]
+# Every character `str.isspace()` accepts (CPython 3.14), and invisible characters it does not.
+PY_SPACE = [0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x85, 0xa0, 0x1680] \
+    + list(range(0x2000, 0x200b)) + [0x2028, 0x2029, 0x202f, 0x205f, 0x3000]
+NOT_SPACE = [0x08, 0x1b, 0x7f, 0xad, 0x34f, 0x61c, 0x115f, 0x200c, 0x200d, 0x200e, 0x2060, 0xe0020, 0xffa0]
+
+
 def conf(label, text, wid=WID, commit=SHA, **kw):
     add(V, label, [text], {"work_item_id": wid, "superseded_commit": commit}, **kw)
 
@@ -353,17 +387,28 @@ conf("sentence", "Yes: recover milestone-8; the superseded commit is %s." % SHA)
 # near misses of the id
 for label, v in near(WID) + [("other-number", "milestone-9"), ("en-dash", "milestone–8"),
                              ("cyrillic-i", "mіlestone-8"), ("fullwidth-digit", "milestone-８"),
-                             ("zwsp-inside", "mile​stone-8"), ("spaced", "milestone - 8")]:
+                             ("zwsp-inside", "mile\u200bstone-8"), ("spaced", "milestone - 8"),
+                             ("newline-inside", "milestone-\n8"), ("nul-inside", "mile\x00stone-8"),
+                             ("soft-hyphen-inside", "mile\xadstone-8")]:
     conf("near-id-" + label, v + " " + SHA)
+conf("near-id-unicode-case", "\xc9 " + SHA, wid="\xe9")
+conf("near-id-unicode-case-mixed", "\xc9T\xc9 " + SHA, wid="\xe9t\xe9")
+conf("near-id-arg-long-prefix", WID + "a " + SHA, wid=WID + "abc")
+conf("near-commit-unicode-case", WID + " \xc9", commit="\xe9")
 # near misses of the commit: abbreviated, case, one digit changed, spaces inside
-for label, v in near(SHA) + [("short-7", SHA[:7]), ("short-12", SHA[:12]), ("one-digit", SHA[:-1] + "8"),
-                             ("spaced", SHA[:20] + " " + SHA[20:]), ("hyphenated", SHA[:20] + "-" + SHA[20:])]:
+for label, v in (near(SHA) + [("short-7", SHA[:7]), ("short-12", SHA[:12]), ("one-digit", SHA[:-1] + "8"),
+                             ("spaced", SHA[:20] + " " + SHA[20:]), ("hyphenated", SHA[:20] + "-" + SHA[20:]),
+                             ("cyrillic-a", SHA.replace("a", "\u0430")), ("cyrillic-c", SHA.replace("c", "\u0441")),
+                             ("cyrillic-e", SHA.replace("e", "\u0435")),
+                             ("fullwidth-digit", SHA.replace("0", "\uff10", 1))]
+                + [(label + "-inside", SHA[:20] + ch + SHA[20:]) for label, ch in INSIDE]):
     conf("near-commit-" + label, WID + " " + v)
+conf("near-commit-dash-lookalike", WID + " " + SHA[:20] + "\u2013" + SHA[20:], commit=SHA[:20] + "-" + SHA[20:])
 # a padded id or commit argument: the text holds only the unpadded one (the first mutant survivors)
-conf("near-id-arg-lead-space", WID + " " + SHA, wid=" " + WID)
-conf("near-id-arg-trail-nl", SHA + " " + WID, wid=WID + "\n")
-conf("near-commit-arg-lead-space", SHA + " " + WID, commit=" " + SHA)
-conf("near-commit-arg-trail-space", WID + " " + SHA, commit=SHA + " ")
+for label, pad, lead in ARG_PADS:
+    conf("near-id-arg-" + label, (WID + " " + SHA) if lead else (SHA + " " + WID), wid=(pad + WID) if lead else (WID + pad))
+    conf("near-commit-arg-" + label, (SHA + " " + WID) if lead else (WID + " " + SHA),
+         commit=(pad + SHA) if lead else (SHA + pad))
 conf("id-only", WID)
 conf("commit-only", SHA)
 conf("neither", "yes")
@@ -371,13 +416,19 @@ conf("generic-yes", "yes, go ahead")
 # the empty refusal: falsy texts of every type, and texts `str.strip()` empties
 for label, v in FALSY:
     conf("falsy-text-" + label, v)
-for label, v in [("space", " "), ("tab", "\t"), ("newline", "\n"), ("crlf", "\r\n"), ("vt-ff", "\x0b\x0c"),
+BLANK_TEXTS = [("space", " "), ("tab", "\t"), ("newline", "\n"), ("crlf", "\r\n"), ("vt-ff", "\x0b\x0c"),
                  ("fs-us", "\x1c\x1d\x1e\x1f"), ("nel", "\x85"), ("nbsp", "\xa0"), ("ideographic", "　"),
-                 ("em-space", " "), ("line-sep", " "), ("mixed", " \t\n\xa0　 ")]:
+                 ("em-space", " "), ("line-sep", " "), ("mixed", " \t\n\xa0　 ")]
+for label, v in BLANK_TEXTS:
     conf("blank-text-" + label, v)
+for cp in PY_SPACE:  # each of the 29 characters alone (those the named texts above are not)
+    if chr(cp) not in [v for _, v in BLANK_TEXTS]:
+        conf("blank-text-u%04x" % cp, chr(cp))
 for label, v in [("zwsp", "​"), ("bom", "﻿"), ("mongolian-vs", "᠎"), ("nul", "\x00"),
                  ("braille-blank", "⠀"), ("hangul-filler", "ㅤ")]:
     conf("not-blank-text-" + label, v)
+for cp in NOT_SPACE:
+    conf("not-blank-text-u%04x" % cp, chr(cp))
 for label, v in STANDIN + [("list-of-both", [WID, SHA]), ("dict-of-both", {WID: SHA})]:
     conf("wrong-text-" + label, v)
 # the id and the commit of other types
@@ -430,6 +481,8 @@ def recover(label, item=None, state=None, wid="w", now=NOW, **kw):
 
 
 recover("external-review")
+for label, n in STORED_NOW:
+    recover("now-" + label, now=n)
 for ver, legal in RECOVERED.items():
     for phase in KNOWN_PHASES:
         kind = "member" if phase in legal else "nonmember"
@@ -437,10 +490,10 @@ for ver, legal in RECOVERED.items():
 for phase in RECOVERED["2.2"]:
     for label, v in near(phase):
         recover("near-phase-%s-%s" % (slug(phase), label), item=rec_item(v, "2.2"))
-for label, ver in [("near-2-2-space", "2.2 "), ("near-2-2-nl", "2.2\n"), ("near-2-20", "2.20"), ("near-22", "22"),
+for label, ver in merged([("near-2-2-space", "2.2 "), ("near-2-2-nl", "2.2\n"), ("near-2-20", "2.20"), ("near-22", "22"),
                    ("nonmember-1", "1"), ("nonmember-2-3", "2.3"), ("standin-int-22", 22), ("standin-true", True),
                    ("falsy-none", None), ("falsy-absent", "@absent"), ("falsy-empty", ""), ("falsy-zero", 0),
-                   ("wrong-list", ["2.2"]), ("wrong-dict", {"2.2": 1})]:
+                   ("wrong-list", ["2.2"]), ("wrong-dict", {"2.2": 1})], version_near("2-2", "2.2")):
     recover("version-local-" + label, item=rec_item("AWAITING_LOCAL_IMPLEMENTATION_REVIEW", ver))
     recover("version-external-" + label, item=rec_item("AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW", ver))
 for label, v in FALSY + STANDIN + [("absent", "@absent"), ("list-member", ["AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW"]),
@@ -495,12 +548,13 @@ for label, v in near("AWAITING_LOCAL_IMPLEMENTATION_REVIEW"):
 for label, v in FALSY + STANDIN + [("absent", "@absent"), ("list-member", ["AWAITING_LOCAL_IMPLEMENTATION_REVIEW"]),
                                    ("dict-member", {"AWAITING_LOCAL_IMPLEMENTATION_REVIEW": 1})]:
     precond("wrong-phase-" + label, loc_item(v))
-VERSIONS = [("member-2-2", "2.2"), ("near-2-2-space", "2.2 "), ("near-space-2-2", " 2.2"), ("near-2-2-nl", "2.2\n"),
+VERSIONS = merged([("member-2-2", "2.2"), ("near-2-2-space", "2.2 "), ("near-space-2-2", " 2.2"), ("near-2-2-nl", "2.2\n"),
             ("near-2-2-nul", "2.2\x00"), ("near-2-20", "2.20"), ("near-2", "2"), ("near-22", "22"),
             ("near-2-2-0", "2.2.0"), ("nonmember-1", "1"), ("nonmember-2-1", "2.1"), ("nonmember-2-3", "2.3"),
             ("standin-int-22", 22), ("standin-true", True), ("falsy-none", None), ("falsy-absent", "@absent"),
             ("falsy-empty", ""), ("falsy-zero", 0), ("falsy-false", False), ("wrong-list", ["2.2"]),
-            ("wrong-dict", {"2.2": 1}), ("wrong-empty-list", []), ("wrong-empty-dict", {})]
+            ("wrong-dict", {"2.2": 1}), ("wrong-empty-list", []), ("wrong-empty-dict", {})],
+                   version_near("2-2", "2.2"))
 for label, ver in VERSIONS:
     precond("version-" + label, loc_item(ver=ver))
     precond("version-wrong-phase-" + label, loc_item("PLANNING", ver=ver))
@@ -583,15 +637,25 @@ for label, wid in [("absent", "@absent"), ("int", 5), ("list", ["w"]), ("quote",
     local("item-id-phase-" + label, item=loc_item("PLANNING", wid=wid))
     local("item-id-accepted-" + label, item=loc_item(wid=wid))
 # the APPROVE ledger: the entry's values and the audit
-for label, b in [("none", None), ("empty", ""), ("int", 7), ("list", ["b"]), ("dict", {"b": 1}), ("quote", "it's")]:
+for label, b in [("falsy-none", None), ("falsy-empty-str", ""), ("falsy-zero", 0), ("falsy-false", False),
+                 ("falsy-empty-list", []), ("falsy-empty-dict", {}), ("wrong-int", 7), ("wrong-list", ["b"]),
+                 ("wrong-dict", {"b": 1}), ("edge-quote", "it's"), ("edge-padded", " b1 \n"), ("edge-upper", "B1")]:
     local("bundle-id-" + label, bundle_id=b)
-for label, r in [("none", None), ("zero", 0), ("false", False), ("true", True), ("big", 10 ** 30), ("str", "1"),
-                 ("list", [1]), ("negative", -1)]:
+for label, r in [("falsy-none", None), ("falsy-zero", 0), ("falsy-false", False), ("falsy-empty-str", ""),
+                 ("falsy-empty-list", []), ("standin-true", True), ("edge-big", 10 ** 30), ("wrong-str", "1"),
+                 ("wrong-list", [1]), ("edge-negative", -1)]:
     local("round-" + label, rnd=r)
     local("round-findings-" + label, rnd=r, verdict_text=FINDINGS)
     local("round-revise-findings-" + label, rnd=r, verdict="REVISE", verdict_text=FINDINGS)
-for label, rc in [("empty", ""), ("short", "c"), ("quote", "it's"), ("upper", "C" * 64)]:
+for label, rc in [("falsy-empty", ""), ("edge-short", "c"), ("edge-quote", "it's"), ("edge-upper", "C" * 64),
+                  ("edge-padded", " " + CID + " ")]:
     local("review-content-id-" + label, rcid=rc)
+    local("review-content-id-findings-" + label, rcid=rc, verdict_text=FINDINGS)
+    local("review-content-id-revise-findings-" + label, rcid=rc, verdict="REVISE", verdict_text=FINDINGS)
+for label, n in STORED_NOW:
+    local("now-" + label, now=n)
+    local("now-findings-" + label, now=n, verdict_text=FINDINGS)
+    local("now-revise-findings-" + label, now=n, verdict="REVISE", verdict_text=FINDINGS)
 for label, a in [("null", None), ("full", dict(AUDIT)), ("no-model", without(AUDIT, "reviewer_model")),
                  ("model-null", dict(AUDIT, reviewer_model=None)), ("run-ref-null", dict(AUDIT, run_ref=None)),
                  ("run-ref-absent", without(AUDIT, "run_ref")), ("extra-key", dict(AUDIT, x=1)),
@@ -602,10 +666,10 @@ for label, a in [("null", None), ("full", dict(AUDIT)), ("no-model", without(AUD
                  ("wrong-run-ref-int", dict(AUDIT, run_ref=5)), ("wrong-run-ref-empty", dict(AUDIT, run_ref="")),
                  ("wrong-model-empty", dict(AUDIT, reviewer_model="")), ("wrong-model-blank", dict(AUDIT, reviewer_model=" \n")),
                  ("wrong-model-int", dict(AUDIT, reviewer_model=5)), ("wrong-model-false", dict(AUDIT, reviewer_model=False)),
-                 ("wrong-empty-dict", {}), ("wrong-list", [1]), ("wrong-str", "x"), ("wrong-int", 5),
+                 ("wrong-empty-dict", {}), ("wrong-empty-str", ""), ("wrong-list", [1]), ("wrong-str", "x"), ("wrong-int", 5),
                  ("wrong-true", True), ("wrong-empty-list", []), ("wrong-false", False), ("wrong-zero", 0)]:
     local("audit-" + label, audit=a)
-    if label in ("full", "wrong-str", "wrong-sha-absent"):
+    if label in ("full", "wrong-str", "wrong-sha-absent", "wrong-empty-str"):
         local("audit-revise-" + label, verdict="REVISE", audit=a)
         local("audit-block-" + label, verdict="BLOCK", audit=a)
 # the existing ledger: replaced on APPROVE (in place), kept and validated on REVISE, ignored on BLOCK
@@ -627,7 +691,7 @@ local("ledger-in-place", item={"implementation_review_stages": None, "work_item_
 for label, counts in [("absent", "@absent"), ("null", None), ("zeroes", {"plan": None, "implementation": {"local": 0, "external": 0}}),
                       ("big", {"plan": None, "implementation": {"local": 2 ** 64 - 1, "external": 3}}),
                       ("bool-count", {"plan": None, "implementation": {"local": True, "external": 0}}),
-                      ("negative", {"plan": None, "implementation": {"local": -1, "external": 0}}),
+                      ("edge-negative", {"plan": None, "implementation": {"local": -1, "external": 0}}),
                       ("extra-stage", {"plan": None, "implementation": {"local": 0, "external": 0}, "x": 1}),
                       ("missing-plan", {"implementation": {"local": 0, "external": 0}}),
                       ("extra-role", {"plan": None, "implementation": {"local": 0, "external": 0, "x": 0}}),
@@ -642,6 +706,8 @@ for label, text in [("none", None), ("empty", ""), ("no-section", "## Findings\n
     local("findings-" + label, verdict_text=text)
     local("findings-revise-" + label, verdict="REVISE", verdict_text=text)
     local("findings-block-" + label, verdict="BLOCK", verdict_text=text)
+local("findings-edge-indented-heading", verdict_text="  ## Optional findings\n- a\n")
+local("findings-edge-trailing-blank", verdict_text="## Optional findings\n- a\n   more\n\n  ")
 local("findings-existing-merge", verdict_text=FINDINGS, item=loc_item(optional_findings={}))
 local("findings-wrong-existing-list", verdict_text=FINDINGS, item=loc_item(optional_findings=[1]))
 for label, rev in REVISIONS:
