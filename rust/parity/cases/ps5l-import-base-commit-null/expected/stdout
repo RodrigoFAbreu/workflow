@@ -1,0 +1,57 @@
+#str
+{
+  "schema_version": 2,
+  "work_items": {
+    "a": {
+      "phase": "IMPLEMENTING",
+      "state_revision": 3
+    },
+    "legacy-1": {
+      "work_item_type": "product",
+      "work_item_kind": "product",
+      "work_item_id": "legacy-1",
+      "parent_work_item_id": null,
+      "plan_path": "docs/plan.md",
+      "registry_path": "docs/registry.json",
+      "mapping_path": null,
+      "governing_workflow_version": "1",
+      "phase": "LEGACY_READY",
+      "plan_revision": 1,
+      "implementation_revision": null,
+      "functional_review_round": null,
+      "base_commit": null,
+      "reviewed_implementation_head": null,
+      "current_checkpoint_id": null,
+      "last_completed_checkpoint_id": null,
+      "checkpoints": {},
+      "current_bundle_id": null,
+      "plan_approval": null,
+      "technical_approval": {
+        "status": "CURRENT",
+        "basis": "LEGACY_V1",
+        "reviewed_bundle_id": null,
+        "approved_review_content_id": "rcid-1",
+        "review_content_manifest": null,
+        "reviewed_content_commit": "def456",
+        "legacy_evidence": "evidence",
+        "user_confirmation": "I confirm the legacy import",
+        "waived_guarantees": [
+          "no_bundle_id",
+          "no_telemetry"
+        ],
+        "recorded_at": "2026-12-07T00:00:00Z"
+      },
+      "technical_review_block_pins": [],
+      "plan_review_stages": null,
+      "functional_acceptance_status": null,
+      "blocking_decisions": [],
+      "review_round_counts": {
+        "plan": null,
+        "implementation": null
+      },
+      "state_revision": 1,
+      "last_transition": "2026-12-07T00:00:00Z"
+    }
+  },
+  "active_work_item_id": "a"
+}

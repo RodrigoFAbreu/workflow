@@ -160,6 +160,9 @@ mod tests {
             "ordered_transition_checkpoint_in_progress",
             "ordered_complete_checkpoint",
             "ordered_enter_self_reviewing_implementation",
+            "ordered_migrate_plan_review_stage_keys",
+            "ordered_retire_legacy_work_item",
+            "ordered_import_legacy_work_item",
             "no_such_op",
         ] {
             let full = format!("pure_state.{op}");

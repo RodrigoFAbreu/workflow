@@ -1,0 +1,21 @@
+{
+  "id": "ps5l-migrate-work-items-null",
+  "kind": "function",
+  "description": "work-items-null",
+  "function": {
+    "python": "parity_wrappers.ps10_migrate_plan_review_stage_keys",
+    "rust_op": "pure_state.migrate_plan_review_stage_keys",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": null
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

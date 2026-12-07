@@ -1,0 +1,29 @@
+{
+  "id": "ps5l-migrate-wrong-phase-unhashable-null-stages-dict",
+  "kind": "function",
+  "description": "wrong-phase-unhashable-null-stages-dict",
+  "function": {
+    "python": "parity_wrappers.ps10_migrate_plan_review_stage_keys",
+    "rust_op": "pure_state.migrate_plan_review_stage_keys",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "phase": {
+            "a": 1
+          },
+          "plan_review_stages": null
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

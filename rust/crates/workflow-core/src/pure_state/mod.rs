@@ -95,6 +95,11 @@
 //! * `checkpoint_transitions`: a checkpoint's start and completion (with the `WFR-69` pre-flight
 //!   table) and `enter_self_reviewing_implementation`.
 //!
+//! Slice 5l adds the legacy work items and the stage-key migration (`docs/PURE_STATE.md`):
+//!
+//! * `legacy_items`: `import_legacy_work_item`, `retire_legacy_work_item`,
+//!   `migrate_plan_review_stage_keys` and `build_approval_record`.
+//!
 //! Wrong JSON types reproduce CPython's own exception (`crate::pyfmt::ops`), because these
 //! functions take state, registry and config values an agent can hand-edit (D-011).
 
@@ -119,6 +124,7 @@ pub mod findings;
 pub mod gate_policy_seam;
 pub mod gate_reach;
 pub mod generators;
+pub mod legacy_items;
 pub mod literals;
 pub mod manual_verdict;
 pub mod marker_sweeps;
