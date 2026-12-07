@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p3-op-verify-record-parent-unsearchable",
+  "kind": "function",
+  "description": "record-parent-unsearchable",
+  "function": {
+    "python": "parity_wrappers.protocol_op_verify",
+    "rust_op": "protocol.op_verify",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true,
+  "chmod": {
+    ".workflow-manager": "0o000"
+  }
+}

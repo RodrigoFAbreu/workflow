@@ -1,0 +1,27 @@
+{
+  "id": "protocol-p3-default-version-check-config-null-no-repo",
+  "kind": "function",
+  "description": "config-null-no-repo",
+  "function": {
+    "python": "parity_wrappers.protocol_default_version_check",
+    "rust_op": "protocol._default_version_check",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    null,
+    [
+      {
+        "id": "config_valid",
+        "status": "pass",
+        "detail": "x"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

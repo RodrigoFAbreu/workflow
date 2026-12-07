@@ -3605,6 +3605,8 @@ def pyast_walk(source, filename):
 # An exception argument is a JSON spec: null, {"class", "message"} (a Workflow or builtin
 # class), {"called_process": {"returncode", "cmd"}}, {"protocol_error": {"code", "message",
 # "native"}} or {"attach": <spec>, "attrs": {name: value}} (attributes set on it).
+# Slice P3: a called_process spec may carry "stdout"/"stderr": a str (text mode) or
+# {"bytes": <Latin-1 string>} (bytes mode); absent is None.
 
 import builtins as _builtins  # noqa: E402
 import datetime as _datetime  # noqa: E402
@@ -3639,6 +3641,14 @@ _SPEC_REFUSED_CLASSES = frozenset({
 })
 
 
+def _captured_of(spec):
+    """A `CalledProcessError`'s `stdout`/`stderr` (slice P3): `None`, a `str` (text mode) or
+    `{"bytes": <Latin-1 string>}` (bytes mode)."""
+    if isinstance(spec, dict):
+        return spec["bytes"].encode("latin-1")
+    return spec
+
+
 def _exception_of(spec):
     if spec is None:
         return None
@@ -3647,9 +3657,17 @@ def _exception_of(spec):
         return protocol.ProtocolError(p["code"], p["message"], _exception_of(p.get("native")))
     if "called_process" in spec:
         cp = spec["called_process"]
-        return _subprocess.CalledProcessError(cp["returncode"], cp["cmd"])
+        return _subprocess.CalledProcessError(cp["returncode"], cp["cmd"], output=_captured_of(cp.get("stdout")),
+                                              stderr=_captured_of(cp.get("stderr")))
     if "attach" in spec:
         exc = _exception_of(spec["attach"])
+        if isinstance(exc, _subprocess.CalledProcessError):
+            # setattr would replace what the spec built; Rust keeps the attribute aside (Carried).
+            refused = ("returncode", "cmd", "output", "stdout", "stderr")
+            for name in spec["attrs"]:
+                if name in refused:
+                    raise LookupError("attribute " + name + " of a called_process is outside the "
+                                      "exception-spec domain of the parity wrappers")
         for name, value in spec["attrs"].items():
             setattr(exc, name, value)
         return exc
@@ -3718,6 +3736,45 @@ def protocol_utc_now(epoch_seconds):
         return protocol._utc_now()
     finally:
         protocol.datetime = saved
+
+
+# --- workflow_protocol (port step 6, slice P3) -------------------------------
+# The state read and `verify`. Every `repo_root` is `Path(repo_root)`; a raised ProtocolError is
+# its JSON view, as in slice P2.
+
+import argparse as _argparse  # noqa: E402
+
+
+def protocol_read_state_and_config(repo_root):
+    return _protocol_call(lambda root: list(protocol.read_state_and_config(root)), Path(repo_root))
+
+
+def protocol_load_valid_state(repo_root):
+    return _protocol_call(protocol.load_valid_state, Path(repo_root))
+
+
+def protocol_default_version_check(repo_root, config, checks):
+    return protocol._default_version_check(Path(repo_root), config, checks)
+
+
+def protocol_refusal_detail(exc):
+    return protocol._refusal_detail(_exception_of(exc))
+
+
+def protocol_is_check_refusal(exc):
+    return protocol._is_check_refusal(_exception_of(exc))
+
+
+def protocol_checkpoint_start_descendant(repo_root, commit, checkpoint_id, starts):
+    return protocol._checkpoint_start_descendant(Path(repo_root), commit, checkpoint_id, starts)
+
+
+def protocol_prove_checkpoint_completions(work_item, repo_root, base_commit, only=None):
+    return protocol.prove_checkpoint_completions(work_item, Path(repo_root), base_commit, only)
+
+
+def protocol_op_verify(repo_root):
+    return protocol.op_verify(Path(repo_root), _argparse.Namespace())
 
 
 # --- workflow_state step 5g, part 2 ------------------------------------------------------------
@@ -4200,3 +4257,57 @@ def ps8_ordered_generate_artifacts_declarations(work_item_id, plan_path, registr
     return _ps8_ordered(ps8_generate_artifacts_declarations(
         work_item_id, plan_path, registry_path, mapping_path,
         work_item_type=work_item_type, repo_root=repo_root, block_import=block_import))
+
+
+# --- slice 5k: the checkpoint transitions (ps9_*) ------------------------------------------------
+import json as _ps9_json  # noqa: E402
+
+
+def _ps9_held():
+    return [list(h) for h in ws.held_primitives()]
+
+
+def ps9__primitive_held(steps):
+    """Runs `steps` against the process's held-set (`pure_state_ops9.rs` names the step kinds);
+    answers `{log, raised, after}`."""
+    log = []
+
+    def run(steps):
+        for step in steps:
+            if "note" in step:
+                ws._note_primitive_acquired(*step["note"])
+            elif "drop" in step:
+                ws._note_primitive_released(*step["drop"])
+            elif "with" in step:
+                with ws._primitive_held(*step["with"]):
+                    run(step.get("body", []))
+            elif "raise" in step:
+                raise RuntimeError(step["raise"])
+            elif "snap" in step:
+                log.append(_ps9_held())
+
+    try:
+        run(steps)
+        raised = None
+    except RuntimeError as exc:
+        raised = str(exc)
+    return {"log": log, "raised": raised, "after": _ps9_held()}
+
+
+def ps9_transition_checkpoint_in_progress(state, work_item_id, checkpoint_id, start_commit, now):
+    return _ps9_json.dumps(
+        ws.transition_checkpoint_in_progress(state, work_item_id, checkpoint_id, start_commit, now), indent=2)
+
+
+def ps9_complete_checkpoint(state, work_item_id, checkpoint_id, registry, now, repo_root="."):
+    return _g5c_in_fixed_tmp(lambda: _ps9_json.dumps(ws.complete_checkpoint(
+        state, work_item_id, checkpoint_id, registry, now, repo_root=Path(repo_root)), indent=2))
+
+
+def ps9_enter_self_reviewing_implementation(state, work_item_id, registry, now):
+    try:
+        new_state = ws.enter_self_reviewing_implementation(state, work_item_id, registry, now)
+    except ws.IncompleteCheckpointsForSelfReviewError as exc:
+        return {"raised": "%s: %s" % (type(exc).__name__, exc),
+                "outstanding_checkpoint_id": exc.outstanding_checkpoint_id}
+    return {"same": new_state is state, "state": _ps9_json.dumps(new_state, indent=2)}

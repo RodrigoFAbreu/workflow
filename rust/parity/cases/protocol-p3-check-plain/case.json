@@ -1,0 +1,21 @@
+{
+  "id": "protocol-p3-check-plain",
+  "kind": "function",
+  "description": "plain",
+  "function": {
+    "python": "workflow_protocol._check",
+    "rust_op": "protocol._check",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "state_valid",
+    "pass",
+    "fine"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

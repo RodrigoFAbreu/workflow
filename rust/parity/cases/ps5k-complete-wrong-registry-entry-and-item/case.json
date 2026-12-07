@@ -1,0 +1,34 @@
+{
+  "id": "ps5k-complete-wrong-registry-entry-and-item",
+  "kind": "function",
+  "description": "wrong-registry-entry-and-item",
+  "function": {
+    "python": "parity_wrappers.ps9_complete_checkpoint",
+    "rust_op": "pure_state.complete_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": null
+      }
+    },
+    "w",
+    "C1",
+    {
+      "checkpoints": [
+        {
+          "name": "C1"
+        }
+      ]
+    },
+    "n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

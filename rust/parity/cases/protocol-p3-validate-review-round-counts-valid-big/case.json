@@ -1,0 +1,34 @@
+{
+  "id": "protocol-p3-validate-review-round-counts-valid-big",
+  "kind": "function",
+  "description": "valid-big",
+  "function": {
+    "python": "workflow_state.validate_review_round_counts",
+    "rust_op": "protocol.validate_review_round_counts",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "wi": {
+          "review_round_counts": {
+            "plan": {
+              "local": 1000000000000000000000000000000,
+              "external": 0
+            },
+            "implementation": {
+              "local": 0,
+              "external": 0
+            }
+          }
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

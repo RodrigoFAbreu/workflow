@@ -1,0 +1,41 @@
+{
+  "id": "ps5k-complete-already-complete",
+  "kind": "function",
+  "description": "already-complete",
+  "function": {
+    "python": "parity_wrappers.ps9_complete_checkpoint",
+    "rust_op": "pure_state.complete_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "phase": "SELF_REVIEWING_IMPLEMENTATION",
+          "checkpoints": {
+            "C1": {
+              "status": "COMPLETE"
+            }
+          }
+        }
+      }
+    },
+    "w",
+    "C1",
+    {
+      "checkpoints": [
+        {
+          "id": "C1"
+        }
+      ]
+    },
+    "n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
