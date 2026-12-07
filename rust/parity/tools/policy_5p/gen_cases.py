@@ -791,7 +791,7 @@ for stage in ("plan", "implementation"):
         still("member-always-human-%s-%s" % (gv.replace(".", "-"), stage), stage=stage, state=s, steps=setup(s))
 still("unmet-and-digest-changed", rec={"policy_evidence": {"policy_digest": "x"}},
       gstatus=gate_status("plan", reachable=False, cause="c"))
-still("unmet-record-not-read", rec=5, gstatus=gate_status("plan", reachable=False, cause="c"))
+still("order-record-read-after-unmet", rec=5, gstatus=gate_status("plan", reachable=False, cause="c"))
 still("unmet-many", gstatus=gate_status("plan", reachable=False, cause="c"), steps=setup(git_state("plan"), feedback=None))
 still("nonmember-stage-acceptance", stage="acceptance")
 still("nonmember-stage-empty", stage="")
