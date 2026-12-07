@@ -1,0 +1,35 @@
+{
+  "id": "ps5n-marker-bad-record-missing-keys",
+  "kind": "function",
+  "description": "bad-record-missing-keys",
+  "function": {
+    "python": "parity_wrappers.ps12_ensure_plan_review_binding_marker",
+    "rust_op": "pure_state.ensure_plan_review_binding_marker",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "work_item_id": "w",
+          "governing_workflow_version": "2.2",
+          "phase": "REVISING_PLAN",
+          "plan_revision": 3,
+          "state_revision": 5,
+          "plan_review_binding": {
+            "status": "BOUND"
+          }
+        }
+      }
+    },
+    "w",
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

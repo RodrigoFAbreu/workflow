@@ -1,0 +1,23 @@
+{
+  "id": "ps5p-build-policy-evidence-order-adoption-before-evaluation",
+  "kind": "function",
+  "description": "order-adoption-before-evaluation",
+  "function": {
+    "python": "parity_wrappers.ps14_build_policy_evidence",
+    "rust_op": "pure_state.build_policy_evidence",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    5,
+    5
+  ],
+  "kwargs": {
+    "now": "2026-12-07T00:00:00Z"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

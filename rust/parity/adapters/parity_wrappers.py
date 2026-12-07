@@ -4403,3 +4403,155 @@ def protocol_op_resolve_artifact(repo_root, work_item, kind):
 
 def protocol_artifact_kinds():
     return list(protocol.ARTIFACT_KINDS)
+
+
+# --- slice 5n: the local plan-review recording and the plan-review bundle binding (ps12_*) -------
+import json as _ps12_json  # noqa: E402
+
+
+def _ps12_same(new_state, state):
+    return {"same": new_state is state, "state": _ps12_json.dumps(new_state, indent=2)}
+
+
+def ps12_validate_local_plan_review_preconditions(work_item):
+    return ws.validate_local_plan_review_preconditions(work_item)
+
+
+def ps12_record_local_plan_review(state, work_item_id, *, verdict, bundle_id, review_content_id, round, now,
+                                  audit=None, verdict_text=None):
+    return _ps12_same(ws.record_local_plan_review(
+        state, work_item_id, verdict=verdict, bundle_id=bundle_id, review_content_id=review_content_id,
+        round=round, now=now, audit=audit, verdict_text=verdict_text), state)
+
+
+def ps12_transition_to_awaiting_local_plan_review(state, work_item_id, now):
+    return ws.transition_to_awaiting_local_plan_review(state, work_item_id, now)
+
+
+def ps12__plan_review_remedy_rerun(command, work_item_id):
+    return ws._plan_review_remedy_rerun(command, work_item_id)
+
+
+def ps12_assert_plan_review_entry_phase(work_item, work_item_id, *, command):
+    return ws.assert_plan_review_entry_phase(work_item, work_item_id, command=command)
+
+
+def ps12__plan_review_binding_for_write(work_item, work_item_id):
+    return ws._plan_review_binding_for_write(work_item, work_item_id)
+
+
+def ps12__assert_not_consumed(work_item, record, work_item_id, review_content_id, plan_revision):
+    return ws._assert_not_consumed(work_item, record, work_item_id, review_content_id, plan_revision)
+
+
+def ps12__plan_amendment_is_open(work_item):
+    return ws._plan_amendment_is_open(work_item)
+
+
+def ps12_ensure_plan_review_binding_marker(state, work_item_id, now):
+    return _ps12_same(ws.ensure_plan_review_binding_marker(state, work_item_id, now), state)
+
+
+def ps12_bind_plan_review_bundle(state, work_item_id, *, binding, now):
+    return _ps12_same(ws.bind_plan_review_bundle(state, work_item_id, binding=binding, now=now), state)
+
+
+def ps12_withdraw_plan_review(state, work_item_id, now):
+    return _ps12_json.dumps(ws.withdraw_plan_review(state, work_item_id, now), indent=2)
+
+
+def ps12_assert_plan_review_withdrawal_allowed(repo_root, work_item_id, *, explicit_id):
+    return ws.assert_plan_review_withdrawal_allowed(Path(repo_root), work_item_id, explicit_id=explicit_id)
+
+
+def ps12_validate_local_plan_review_preconditions_bound(repo_root, work_item, seam):
+    with _ps3_seam(seam):
+        return ws.validate_local_plan_review_preconditions_bound(Path(repo_root), work_item)
+
+
+# --- slice 5o: the implementation-review recording and the provenance recovery (ps13_*) ----------
+def ps13_record_bundle_generation(state, work_item_id, **kwargs):
+    import json
+    return json.dumps(ws.record_bundle_generation(state, work_item_id, **kwargs), indent=2)
+
+
+def ps13_enter_applying_review_feedback(state, work_item_id, now):
+    import json
+    return json.dumps(ws.enter_applying_review_feedback(state, work_item_id, now), indent=2)
+
+
+def ps13_validate_implementation_provenance_recovery_confirmation(text, *, work_item_id, superseded_commit):
+    return ws.validate_implementation_provenance_recovery_confirmation(
+        text, work_item_id=work_item_id, superseded_commit=superseded_commit)
+
+
+def ps13_apply_implementation_provenance_recovery(state, work_item_id, now):
+    import json
+    return json.dumps(ws.apply_implementation_provenance_recovery(state, work_item_id, now), indent=2)
+
+
+def ps13_validate_local_implementation_review_preconditions(work_item):
+    return ws.validate_local_implementation_review_preconditions(work_item)
+
+
+def ps13_record_local_implementation_review(state, work_item_id, **kwargs):
+    import json
+    new_state = ws.record_local_implementation_review(state, work_item_id, **kwargs)
+    return {"same": new_state is state, "state": json.dumps(new_state, indent=2)}
+
+
+# --- slice 5p: the policy evidence and approval records (ps14_*) --------------------------------
+# A dict is answered as its `json.dumps(indent=2)` text (the key order Python built). The
+# `local_review_audit` seam cans the effective policy as `ps3_review_stage_audit` does; `"@native"`
+# runs `setup` and the real policy read. The two repository functions run `setup`, then the call
+# with the gate-status functions canned from `gate_status` as `gp3_evaluate_gate` does.
+import json as _ps14_json  # noqa: E402
+
+
+def ps14_local_review_audit(repo_root, state, work_item_id, stage, *, feedback_text, feedback_path, seam=None,
+                            setup=None):
+    if seam == "@native":
+        _gp2_setup(setup)
+        return ws.local_review_audit(Path(repo_root), state, work_item_id, stage, feedback_text=feedback_text,
+                                     feedback_path=feedback_path)
+    with _ps3_seam(seam):
+        return ws.local_review_audit(Path(repo_root), state, work_item_id, stage, feedback_text=feedback_text,
+                                     feedback_path=feedback_path)
+
+
+def ps14_policy_ledger_inputs(entry):
+    return _ps14_json.dumps(ws._policy_ledger_inputs(entry), indent=2)
+
+
+def ps14_build_policy_evidence(repo_root, state, evaluation, *, now):
+    return _ps14_json.dumps(ws.build_policy_evidence(Path(repo_root), state, evaluation, now=now), indent=2)
+
+
+def ps14_gate_satisfied_by_trailer(record):
+    return ws.gate_satisfied_by_trailer(record)
+
+
+def ps14_build_policy_approval_record(repo_root, state, work_item_id, stage, *, now, gate_status=None, setup=None):
+    _gp2_setup(setup)
+    with _gp3_gate_status(gate_status):
+        return _ps14_json.dumps(ws.build_policy_approval_record(Path(repo_root), state, work_item_id, stage,
+                                                                now=now), indent=2)
+
+
+def ps14_assert_policy_still_satisfied(repo_root, state, work_item_id, stage, record, gate_status=None, setup=None):
+    _gp2_setup(setup)
+    with _gp3_gate_status(gate_status):
+        return ws.assert_policy_still_satisfied(Path(repo_root), state, work_item_id, stage, record)
+
+
+def ps14_create_remediation_child_work_item(state, config, *, parent_work_item_id, plan_path, registry_path,
+                                            base_commit, now):
+    new_state, child_id = ws.create_remediation_child_work_item(
+        state, config, parent_work_item_id=parent_work_item_id, plan_path=plan_path,
+        registry_path=registry_path, base_commit=base_commit, now=now)
+    return {"child_id": child_id, "state": _ps14_json.dumps(new_state, indent=2)}
+
+
+def ps14_mark_pr_key_applied(state, work_item_id, key, now):
+    new_state = ws.mark_pr_key_applied(state, work_item_id, key, now)
+    return {"same": new_state is state, "state": _ps14_json.dumps(new_state, indent=2)}

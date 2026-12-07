@@ -1,0 +1,40 @@
+{
+  "id": "ps5p-mark-pr-key-applied-falsy-now-empty",
+  "kind": "function",
+  "description": "falsy-now-empty",
+  "function": {
+    "python": "parity_wrappers.ps14_mark_pr_key_applied",
+    "rust_op": "pure_state.mark_pr_key_applied",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "gate_evidence": {
+            "functional": {},
+            "pr": null,
+            "pr_reported": null,
+            "pr_keys": {
+              "reopened_for": [
+                "changes_requested:R1"
+              ],
+              "applied": [],
+              "ingest_seq": 1
+            }
+          }
+        }
+      }
+    },
+    "w",
+    "changes_requested:R1",
+    ""
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

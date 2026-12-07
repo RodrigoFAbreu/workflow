@@ -1,0 +1,30 @@
+{
+  "id": "ps5n-entry-version-wrong-empty-any-phase",
+  "kind": "function",
+  "description": "version-wrong-empty-any-phase",
+  "function": {
+    "python": "parity_wrappers.ps12_assert_plan_review_entry_phase",
+    "rust_op": "pure_state.assert_plan_review_entry_phase",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "w",
+      "governing_workflow_version": "",
+      "phase": [
+        "x"
+      ],
+      "plan_revision": 3,
+      "state_revision": 5
+    },
+    "w"
+  ],
+  "kwargs": {
+    "command": "/milestone-plan"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

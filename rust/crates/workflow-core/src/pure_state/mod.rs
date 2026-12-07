@@ -106,6 +106,30 @@
 //!   `resolve_policy_approval_basis`, `record_technical_review_block_pin`,
 //!   `apply_technical_approval` and `mark_technical_approval_stale`.
 //!
+//! Slice 5n adds the local plan-review recording and the bundle binding (`docs/PURE_STATE.md`):
+//!
+//! * `plan_review_binding`: `validate_local_plan_review_preconditions` (and its repo-aware
+//!   `_bound` wrapper), `record_local_plan_review`, the retired
+//!   `transition_to_awaiting_local_plan_review`, `assert_plan_review_entry_phase`,
+//!   `_plan_review_binding_for_write`, `_assert_not_consumed`, `ensure_plan_review_binding_marker`,
+//!   `bind_plan_review_bundle`, `withdraw_plan_review` and `assert_plan_review_withdrawal_allowed`.
+//!
+//! Slice 5o adds the implementation-review recording and the provenance recovery
+//! (`docs/PURE_STATE.md`):
+//!
+//! * `impl_review_recording`: `record_bundle_generation`, `enter_applying_review_feedback`,
+//!   `validate_implementation_provenance_recovery_confirmation`,
+//!   `apply_implementation_provenance_recovery`,
+//!   `validate_local_implementation_review_preconditions` and
+//!   `record_local_implementation_review`.
+//!
+//! Slice 5p adds the policy evidence and approval records (`docs/PURE_STATE.md`):
+//!
+//! * `policy_records`: `local_review_audit`, `_policy_ledger_inputs`, `build_policy_evidence`,
+//!   `gate_satisfied_by_trailer`, `create_remediation_child_work_item` and
+//!   `mark_pr_key_applied`. The two that read the repository, `build_policy_approval_record` and
+//!   `assert_policy_still_satisfied`, are `crate::policy_records_git`.
+//!
 //! Wrong JSON types reproduce CPython's own exception (`crate::pyfmt::ops`), because these
 //! functions take state, registry and config values an agent can hand-edit (D-011).
 
@@ -131,6 +155,7 @@ pub mod findings;
 pub mod gate_policy_seam;
 pub mod gate_reach;
 pub mod generators;
+pub mod impl_review_recording;
 pub mod legacy_items;
 pub mod literals;
 pub mod manual_verdict;
@@ -139,6 +164,8 @@ pub mod markers;
 pub mod paths;
 pub mod plan_approval;
 pub mod plan_checks;
+pub mod plan_review_binding;
+pub mod policy_records;
 pub mod reconcile;
 pub mod reconciliation;
 pub mod registry;

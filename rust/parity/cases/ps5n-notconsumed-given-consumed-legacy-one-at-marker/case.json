@@ -1,0 +1,34 @@
+{
+  "id": "ps5n-notconsumed-given-consumed-legacy-one-at-marker",
+  "kind": "function",
+  "description": "given-consumed-legacy-one-at-marker",
+  "function": {
+    "python": "parity_wrappers.ps12__assert_not_consumed",
+    "rust_op": "pure_state._assert_not_consumed",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "w",
+      "governing_workflow_version": "2.2",
+      "phase": "REVISING_PLAN",
+      "plan_revision": 3,
+      "state_revision": 5
+    },
+    {
+      "consumed": {
+        "legacy": 1,
+        "plan_revision": 9
+      }
+    },
+    "w",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    3
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,43 @@
+{
+  "id": "ps5n-bound-id-int-dict-items",
+  "kind": "function",
+  "description": "id-int-dict-items",
+  "function": {
+    "python": "parity_wrappers.ps12_validate_local_plan_review_preconditions_bound",
+    "rust_op": "pure_state.validate_local_plan_review_preconditions_bound",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_item_id": 5,
+      "work_item_type": "process",
+      "governing_workflow_version": "2.2",
+      "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+      "plan_revision": 2,
+      "state_revision": 5,
+      "registry_path": "docs/registry.json",
+      "current_bundle_id": "dbbc191ebb756735918e028e74ccf34b8b79203084cc22fa745d365532750c98",
+      "plan_review_binding": {
+        "status": "BOUND",
+        "at": "t2",
+        "consumed": null,
+        "published": null,
+        "bound": {
+          "review_content_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "bundle_id": "dbbc191ebb756735918e028e74ccf34b8b79203084cc22fa745d365532750c98",
+          "plan_revision": 2
+        }
+      }
+    },
+    {
+      "plan_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

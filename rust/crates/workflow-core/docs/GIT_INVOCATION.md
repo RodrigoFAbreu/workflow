@@ -1358,7 +1358,9 @@ GP-2 (above) are reused, not copied: `_work_item`, `_with_evidence`, `_next_seq`
   `pr_approved_requirements` (row 38g). In `workflow_state` (all
   step-5 functions not ported yet, except the two 3c-4b reopen helpers): `evaluate_gate` from the
   acceptance blocker's evaluation, `build_policy_approval_record` and
-  `assert_policy_still_satisfied`; `ingest_functional_evidence` from `record_functional_evidence`;
+  `assert_policy_still_satisfied` (both ported by slice 5p, `src/policy_records_git.rs`, which
+  calls this slice's `evaluate_gate` with the caller's `Gp` context and gate-status seam;
+  `docs/PURE_STATE.md`, "Slice 5p"); `ingest_functional_evidence` from `record_functional_evidence`;
   `ingest_pr_facts` from `record_pr_fact`; `anchor_of` and `store_workflow_pr_fact` from
   `query_and_store_pr_fact`, `satisfy_acceptance_gate` and `begin_pr_review`;
   `assert_acceptance_evidence_current` from `satisfy_acceptance_gate`'s preflight;

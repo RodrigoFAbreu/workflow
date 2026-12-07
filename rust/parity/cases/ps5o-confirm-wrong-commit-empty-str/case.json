@@ -1,0 +1,22 @@
+{
+  "id": "ps5o-confirm-wrong-commit-empty-str",
+  "kind": "function",
+  "description": "wrong-commit-empty-str",
+  "function": {
+    "python": "parity_wrappers.ps13_validate_implementation_provenance_recovery_confirmation",
+    "rust_op": "pure_state.validate_implementation_provenance_recovery_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "milestone-8 0123456789abcdef0123456789abcdef01234567"
+  ],
+  "kwargs": {
+    "work_item_id": "milestone-8",
+    "superseded_commit": ""
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

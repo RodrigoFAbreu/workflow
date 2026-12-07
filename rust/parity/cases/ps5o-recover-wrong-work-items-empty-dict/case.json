@@ -1,0 +1,23 @@
+{
+  "id": "ps5o-recover-wrong-work-items-empty-dict",
+  "kind": "function",
+  "description": "wrong-work-items-empty-dict",
+  "function": {
+    "python": "parity_wrappers.ps13_apply_implementation_provenance_recovery",
+    "rust_op": "pure_state.apply_implementation_provenance_recovery",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {}
+    },
+    "w",
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

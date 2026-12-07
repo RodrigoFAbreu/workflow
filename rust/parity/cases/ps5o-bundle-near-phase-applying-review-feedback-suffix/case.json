@@ -1,0 +1,34 @@
+{
+  "id": "ps5o-bundle-near-phase-applying-review-feedback-suffix",
+  "kind": "function",
+  "description": "near-phase-applying-review-feedback-suffix",
+  "function": {
+    "python": "parity_wrappers.ps13_record_bundle_generation",
+    "rust_op": "pure_state.record_bundle_generation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "work_item_id": "w",
+          "governing_workflow_version": "1",
+          "phase": "PPLYING_REVIEW_FEEDBACK",
+          "state_revision": 3
+        }
+      }
+    },
+    "w"
+  ],
+  "kwargs": {
+    "stage": "post-fix",
+    "head": "h1",
+    "now": "2026-12-07T00:00:00Z"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

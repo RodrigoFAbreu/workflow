@@ -1,0 +1,19 @@
+{
+  "id": "ps5p-policy-ledger-inputs-falsy-false",
+  "kind": "function",
+  "description": "falsy-false",
+  "function": {
+    "python": "parity_wrappers.ps14_policy_ledger_inputs",
+    "rust_op": "pure_state.policy_ledger_inputs",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    false
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

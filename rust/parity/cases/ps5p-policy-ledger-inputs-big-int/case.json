@@ -1,0 +1,21 @@
+{
+  "id": "ps5p-policy-ledger-inputs-big-int",
+  "kind": "function",
+  "description": "big-int",
+  "function": {
+    "python": "parity_wrappers.ps14_policy_ledger_inputs",
+    "rust_op": "pure_state.policy_ledger_inputs",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "round": 1000000000000000000000000000000
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ps5p-policy-ledger-inputs-values-wrong-types",
+  "kind": "function",
+  "description": "values-wrong-types",
+  "function": {
+    "python": "parity_wrappers.ps14_policy_ledger_inputs",
+    "rust_op": "pure_state.policy_ledger_inputs",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "bundle_id": 1,
+      "verdict": null,
+      "round": "2",
+      "verdict_sha256": [],
+      "run_ref": {
+        "a": 1
+      },
+      "reviewer_model": true
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

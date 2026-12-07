@@ -1,0 +1,30 @@
+{
+  "id": "ps5o-enter-now-edge-padded",
+  "kind": "function",
+  "description": "now-edge-padded",
+  "function": {
+    "python": "parity_wrappers.ps13_enter_applying_review_feedback",
+    "rust_op": "pure_state.enter_applying_review_feedback",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "work_item_id": "w",
+          "phase": "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW",
+          "state_revision": 3
+        }
+      }
+    },
+    "w",
+    " 2026-12-07T00:00:00Z\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

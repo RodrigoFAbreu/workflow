@@ -1,0 +1,46 @@
+{
+  "id": "ps5o-local-member-block-unicode",
+  "kind": "function",
+  "description": "member-block-unicode",
+  "function": {
+    "python": "parity_wrappers.ps13_record_local_implementation_review",
+    "rust_op": "pure_state.record_local_implementation_review",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "été": {
+          "work_item_id": "été",
+          "governing_workflow_version": "2.2",
+          "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+          "state_revision": 3,
+          "review_round_counts": {
+            "plan": {
+              "local": 1,
+              "external": 1
+            },
+            "implementation": {
+              "local": 0,
+              "external": 0
+            }
+          }
+        }
+      }
+    },
+    "été"
+  ],
+  "kwargs": {
+    "verdict": "BLOCK",
+    "bundle_id": "b😀",
+    "review_content_id": "ééé",
+    "round": 1,
+    "now": "é"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

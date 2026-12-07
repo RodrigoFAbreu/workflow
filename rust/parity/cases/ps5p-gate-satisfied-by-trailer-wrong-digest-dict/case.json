@@ -1,0 +1,26 @@
+{
+  "id": "ps5p-gate-satisfied-by-trailer-wrong-digest-dict",
+  "kind": "function",
+  "description": "wrong-digest-dict",
+  "function": {
+    "python": "parity_wrappers.ps14_gate_satisfied_by_trailer",
+    "rust_op": "pure_state.gate_satisfied_by_trailer",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "status": "CURRENT",
+      "policy_evidence": {
+        "policy_digest": {
+          "a": 1
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

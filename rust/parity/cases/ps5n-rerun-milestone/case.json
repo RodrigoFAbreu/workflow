@@ -1,0 +1,20 @@
+{
+  "id": "ps5n-rerun-milestone",
+  "kind": "function",
+  "description": "milestone",
+  "function": {
+    "python": "parity_wrappers.ps12__plan_review_remedy_rerun",
+    "rust_op": "pure_state._plan_review_remedy_rerun",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "/milestone-plan",
+    "w"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
