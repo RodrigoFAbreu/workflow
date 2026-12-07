@@ -77,3 +77,43 @@ M = [
  ("shim-root-unnormalised", OPS, "        \"op_resolve_artifact\" => {\n            let root = root_at(a0, \"repo_root\")?;", "        \"op_resolve_artifact\" => {\n            let root = c.string(a0, \"repo_root\")?.to_owned();"),
  ("shim-kind-work-item-swapped", OPS, "                    c.value(a2, \"kind\")?,\n                    c.value(a1, \"work_item\")?,", "                    c.value(a1, \"work_item\")?,\n                    c.value(a2, \"kind\")?,"),
 ]
+
+# The phase table of `_review_bundle`: one mutant per member that drops it from the plan stage and one
+# per other phase that adds it, the spellings of a phase (padding, a prefix of a member, a member as
+# the end of a text, a NUL), and the same for the kind check; `exists` on a lexically cleaned path,
+# on a readable file only and not on a link that leaves the root; a `plan_path` of "0" taken as empty;
+# a file name with three leading slashes joined with two.
+PLAN_PHASES = ["AMENDING_PLAN", "AWAITING_EXTERNAL_PLAN_REVIEW", "AWAITING_LOCAL_PLAN_REVIEW",
+               "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "AWAITING_PLAN_APPROVAL", "PLANNING", "REVISING_PLAN",
+               "SELF_REVIEWING_PLAN"]
+OTHER_PHASES = ["APPLYING_REVIEW_FEEDBACK", "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW", "AWAITING_FUNCTIONAL_REVIEW",
+                "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW",
+                "AWAITING_TECHNICAL_APPROVAL", "AWAITING_USER_ACCEPTANCE", "FIXING_FUNCTIONAL_FINDINGS",
+                "IMPLEMENTING", "LEGACY_READY", "MILESTONE_COMPLETE", "SELF_REVIEWING_IMPLEMENTATION"]
+_PH = "PyKey::Str(s) => PLAN_STAGE_PHASES.contains(&s.as_str()),"
+_KIND_BLOCK = ("    let known = match py_key(kind, Hashing::DictKey)? {\n"
+               "        PyKey::Str(s) => ARTIFACT_KIND_NAMES.contains(&s.as_str()),\n")
+_KIND_TEXT = "    let kind_text = kind.as_str().expect(\"a known kind is a str\");"
+_EXISTS = ".is_some_and(|p| py_exists(&py_join(repo_root, p))),"
+M += [("rb-phase-drop-" + p.lower().replace("_", "-"), A, _PH,
+       "PyKey::Str(s) => s != \"%s\" && PLAN_STAGE_PHASES.contains(&s.as_str())," % p) for p in PLAN_PHASES]
+M += [("rb-phase-add-" + p.lower().replace("_", "-"), A, _PH,
+       "PyKey::Str(s) => s == \"%s\" || PLAN_STAGE_PHASES.contains(&s.as_str())," % p) for p in OTHER_PHASES]
+M += [
+ ("rb-phase-trim-start", A, _PH, "PyKey::Str(s) => PLAN_STAGE_PHASES.contains(&s.trim_start()),"),
+ ("rb-phase-prefix-of-member", A, _PH, "PyKey::Str(s) => !s.is_empty() && PLAN_STAGE_PHASES.iter().any(|p| p.starts_with(s.as_str())),"),
+ ("rb-phase-ends-with-member", A, _PH, "PyKey::Str(s) => PLAN_STAGE_PHASES.iter().any(|p| s.ends_with(p)),"),
+ ("rb-phase-cut-at-nul", A, _PH, "PyKey::Str(s) => PLAN_STAGE_PHASES.contains(&s.split('\\0').next().unwrap_or(\"\")),"),
+ ("op-kind-trim-start", A, _KIND_BLOCK + "        _ => false,\n    };\n    if !known {",
+  "    let known = match py_key(kind, Hashing::DictKey)? {\n        PyKey::Str(s) => ARTIFACT_KIND_NAMES.contains(&s.trim_start()),\n        _ => false,\n    };\n    if !known {"),
+ ("op-kind-cut-at-nul", A, _KIND_BLOCK + "        _ => false,\n    };\n    if !known {",
+  "    let known = match py_key(kind, Hashing::DictKey)? {\n        PyKey::Str(s) => ARTIFACT_KIND_NAMES.contains(&s.split('\\0').next().unwrap_or(\"\")),\n        _ => false,\n    };\n    if !known {"),
+ ("fb-name-triple-slash-as-double", A, "    Ok(py_join(&dir, Path::new(name)))",
+  "    let name = if name.starts_with(\"///\") { format!(\"//{}\", name.trim_start_matches('/')) } else { name.to_owned() };\n    Ok(py_join(&dir, Path::new(&name)))"),
+ ("pd-zero-text-is-empty", A, "Some(Value::String(s)) if !s.is_empty() => Some(", "Some(Value::String(s)) if !s.is_empty() && s != \"0\" => Some("),
+ ("op-exists-lexical", A, _EXISTS,
+  ".is_some_and(|p| {\n                    let mut clean = PathBuf::new();\n                    for part in py_join(repo_root, p).components() {\n                        match part {\n                            std::path::Component::ParentDir => {\n                                clean.pop();\n                            }\n                            std::path::Component::CurDir => {}\n                            other => clean.push(other.as_os_str()),\n                        }\n                    }\n                    py_exists(&clean)\n                }),"),
+ ("op-exists-readable-only", A, _EXISTS, ".is_some_and(|p| std::fs::File::open(py_join(repo_root, p)).is_ok()),"),
+ ("op-exists-inside-root-only", A, _EXISTS,
+  ".is_some_and(|p| {\n                    let full = py_join(repo_root, p);\n                    if p.is_absolute() {\n                        return py_exists(&full);\n                    }\n                    match (std::fs::canonicalize(&full), std::fs::canonicalize(repo_root)) {\n                        (Ok(a), Ok(r)) => a.starts_with(&r),\n                        _ => false,\n                    }\n                }),"),
+]
