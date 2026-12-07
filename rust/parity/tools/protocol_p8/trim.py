@@ -3,6 +3,9 @@
 and its mutant kills (run_mutants.py, merged into one {mutant: [case ids]}); writes the sorted ids
 to OUT.json and prints the counts. Rules, in order:
 
+0. by name: every value-level case of value_level.py (`ROWS`), and the grammar cases that are the
+   only kept case to kill some mutant (`SOLE_KILLERS`), so that no later change of the rules below
+   can drop one; the run fails when one is missing from CASESDIR;
 1. every argument-grammar case except the `root-*-verify` twins: they are the table members and
    the value-level near misses (each row of PHASE0's argv table, each `--protocol-major` value:
    Unicode digits, blanks, signs, underscores, big numbers; each spelling of an option, an
@@ -21,6 +24,8 @@ Usage: trim.py CASESDIR ARCS.json MUT.json OUT.json"""
 import json
 import pathlib
 import sys
+
+import value_level
 
 cases_dir, arcs_path, mut_path, out_path = sys.argv[1:5]
 arcs = json.loads(pathlib.Path(arcs_path).read_text())
@@ -57,6 +62,12 @@ def take(cid, reason):
         why[cid] = reason
 
 
+for name, _ in value_level.ROWS:
+    assert P + name in ids, "value-level case %s is not in %s" % (name, cases_dir)
+    take(P + name, "value-level")
+for name in value_level.SOLE_KILLERS:
+    assert P + name in ids, "sole-killer case %s is not in %s" % (name, cases_dir)
+    take(P + name, "sole-killer")
 for cid in ids:
     name = cid[len(P):]
     if name.startswith("e2e-") or (name.startswith("root-") and name.endswith("-verify")):

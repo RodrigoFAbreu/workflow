@@ -7,7 +7,8 @@ the per-case normalizer locations and marks the cases whose operation is not por
 Three families:
 - `protocol-p8-<name>`: the argument grammar (every row of PHASE0's argv table, the major values,
   abbreviations and ambiguity, repeats, `--`, the repository roots, the operation hint, the
-  unported operations' parse, the working directory gone, the arguments that are not UTF-8);
+  unported operations' parse, the working directory gone, the arguments that are not UTF-8, and the
+  value-level near misses of value_level.py);
 - `protocol-p8-e2e-verify-<p3 case>`: every `protocol-p3-op-verify-*` function case of CASESDIR run
   as `--repo-root ROOT verify` (same tree, repository fixture and chmod map);
 - `protocol-p8-e2e-resolve-<p4 case>`: every `protocol-p4-op-resolve-artifact-*` case with `str`
@@ -19,6 +20,8 @@ import json
 import pathlib
 import shutil
 import sys
+
+import value_level
 
 WT = pathlib.Path(sys.argv[1]).resolve()
 CASES = pathlib.Path(sys.argv[2]).resolve()
@@ -34,6 +37,7 @@ STATE = ws.DEFAULT_STATE_PATH.as_posix()
 GOOD = json.dumps(h.base_state(wi=h.base_work_item(state_revision=1)), indent=2) + "\n"
 TREE = {STATE: GOOD, "sub/" + STATE: GOOD, "f": "x\n", "sub/keep": ""}
 PROBE = ["resolve-artifact", "--work-item", "wi", "--kind", "functional_checklist"]
+assert PROBE == value_level.PROBE
 GONE = 'mkdir gone && cd gone && rmdir ../gone && exec "$@"'
 cases = []
 seen = set()
@@ -295,6 +299,11 @@ add("nonutf8-operation-divergence", ["\udcff"], defect="DIV-NONUTF8-ARGV")
 add("nonutf8-major-divergence", ["--protocol-major", "\udcff", "describe"], defect="DIV-NONUTF8-ARGV")
 add("nonutf8-work-item-divergence", [*R, "--work-item", "w\udcff", "--kind", "functional_checklist"],
     tree=None, defect="DIV-NONUTF8-ARGV")
+
+
+# ------------------------------------------------------------------ value-level near misses
+for name, argv in value_level.ROWS:
+    add(name, argv)
 
 
 # ------------------------------------------------------------------ end to end, from P3 and P4

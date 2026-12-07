@@ -1,7 +1,19 @@
 """(name, file, old, new) mutants of the slice P8 Rust sources: the two parsers' grammar, the pass
 order and kind, the major check, the operation hint, the repository root, the exception mapping,
-the envelope, the exit codes, the traceback, the writer and the binary's argv handling."""
+the envelope, the exit codes, the traceback, the writer and the binary's argv handling (84, the
+structural ones), then the 27 `val-*` value-level mutants of the shared helpers the CLI drives
+(`int()`'s blanks and signs, `str.isspace`, `repr`, argparse's negative-number test, `=` partition,
+the single-dash abbreviation branch, a root that starts with `=`), each killed by the cases of
+value_level.py.
+
+A 28th value-level mutant, the single-dash cluster branch of `_parse_optional` switched off
+(`if false && arg_count == 0 && second != Some('-') && !explicit.is_empty()`), is equivalent and
+is not in the list: neither parser has a short option, and neither has a help action, so a
+`-xyz` that reaches the branch is an unrecognized argument either way."""
 C = "rust/crates/workflow-core/src/protocol_cli.rs"
+TX = "rust/crates/workflow-core/src/pyfmt/text.rs"
+CV = "rust/crates/workflow-core/src/pyfmt/conv.rs"
+AP = "rust/crates/workflow-core/src/pyargparse/mod.rs"
 B = "rust/crates/workflow-core/src/bin/workflow-core-protocol-cli.rs"
 J = "rust/crates/workflow-core/src/json.rs"
 M = [
@@ -99,4 +111,32 @@ M = [
  ("nonutf8-operation-null", C, "    let body = envelope(operation_hint(valid, &full), Err(&error));", "    let _ = &full;\n    let body = envelope(None, Err(&error));"),
  ("nonutf8-exit-1", C, '        status: exit_code_for("invalid_request"),', '        status: exit_code_for("internal_error"),'),
  ("nonutf8-display", C, '        format!("argument {raw:?} is not UTF-8 (refused: DIV-NONUTF8-ARGV)"),', '        format!("argument {} is not UTF-8 (refused: DIV-NONUTF8-ARGV)", raw.to_string_lossy()),'),
+ # value-level (the shared helpers; value_level.py)
+ ("val-int-other-nonascii-blank", CV, "                b'?'\n            }\n        })", "                b' '\n            }\n        })"),
+ ("val-int-blank-no-vt", CV, "matches!(b, b' ' | b'\\t' | b'\\n' | 0x0b | 0x0c | b'\\r')", "matches!(b, b' ' | b'\\t' | b'\\n' | 0x0c | b'\\r')"),
+ ("val-int-blank-no-ff", CV, "matches!(b, b' ' | b'\\t' | b'\\n' | 0x0b | 0x0c | b'\\r')", "matches!(b, b' ' | b'\\t' | b'\\n' | 0x0b | b'\\r')"),
+ ("val-int-blank-no-cr", CV, "matches!(b, b' ' | b'\\t' | b'\\n' | 0x0b | 0x0c | b'\\r')", "matches!(b, b' ' | b'\\t' | b'\\n' | 0x0b | 0x0c)"),
+ ("val-int-sign-after-blank-only-no", CV, "    let mut neg = false;\n    if at < ascii.len() && (ascii[at] == b'+' || ascii[at] == b'-') {", "    let mut neg = false;\n    if at == 0 && at < ascii.len() && (ascii[at] == b'+' || ascii[at] == b'-') {"),
+ ("val-neg-dot-dropped", AP, "Some('.') => c.next().is_some_and(is_decimal),", "Some('.') => false,"),
+ ("val-neg-dot-ascii", AP, "Some('.') => c.next().is_some_and(is_decimal),", "Some('.') => c.next().is_some_and(|d| d.is_ascii_digit()),"),
+ ("val-partition-last-eq", AP, "match s.find('=') {", "match s.rfind('=') {"),
+ ("val-abbrev-single-dash-off", AP, '} else if self.allow_abbrev && o.starts_with(prefix) {', '} else if false && self.allow_abbrev && o.starts_with(prefix) {'),
+ ("val-root-dash-value", C, 'Some(raw) => PathBuf::from(py_path_str(raw)),', "Some(raw) => PathBuf::from(py_path_str(raw.strip_prefix('=').unwrap_or(raw))),"),
+ ("val-repr-x-to-u", TX, 'if n <= 0xff {', 'if n < 0x80 {'),
+ ("val-repr-u-upper", TX, '\\u{n:04x}', '\\u{n:04X}'),
+ ("val-repr-astral-short", TX, '\\U{n:08x}', '\\U{n:x}'),
+ ("val-repr-quote-any", TX, 'if text.contains(\'\\\'\') && !text.contains(\'"\') {', "if text.contains('\\'') {"),
+ ("val-repr-all-printable", TX, 'c if printable(c) => out.push(c),', 'c if printable(c) || (c as u32) > 0x7f => out.push(c),'),
+ ("val-space-no-85", TX, "pub fn is_space(c: char) -> bool {\n    c.is_whitespace() || ('\\u{1c}'", "pub fn is_space(c: char) -> bool {\n    (c.is_whitespace() && c != '\\u{85}') || ('\\u{1c}'"),
+ ("val-space-no-2028", TX, "pub fn is_space(c: char) -> bool {\n    c.is_whitespace() || ('\\u{1c}'", "pub fn is_space(c: char) -> bool {\n    (c.is_whitespace() && c != '\\u{2028}') || ('\\u{1c}'"),
+ ("val-space-no-2029", TX, "pub fn is_space(c: char) -> bool {\n    c.is_whitespace() || ('\\u{1c}'", "pub fn is_space(c: char) -> bool {\n    (c.is_whitespace() && c != '\\u{2029}') || ('\\u{1c}'"),
+ ("val-space-no-1680", TX, "pub fn is_space(c: char) -> bool {\n    c.is_whitespace() || ('\\u{1c}'", "pub fn is_space(c: char) -> bool {\n    (c.is_whitespace() && c != '\\u{1680}') || ('\\u{1c}'"),
+ ("val-space-no-202f", TX, "pub fn is_space(c: char) -> bool {\n    c.is_whitespace() || ('\\u{1c}'", "pub fn is_space(c: char) -> bool {\n    (c.is_whitespace() && c != '\\u{202f}') || ('\\u{1c}'"),
+ ("val-space-no-205f", TX, "pub fn is_space(c: char) -> bool {\n    c.is_whitespace() || ('\\u{1c}'", "pub fn is_space(c: char) -> bool {\n    (c.is_whitespace() && c != '\\u{205f}') || ('\\u{1c}'"),
+ ("val-space-no-2000", TX, "pub fn is_space(c: char) -> bool {\n    c.is_whitespace() || ('\\u{1c}'", "pub fn is_space(c: char) -> bool {\n    (c.is_whitespace() && c != '\\u{2000}') || ('\\u{1c}'"),
+ ("val-space-no-200a", TX, "pub fn is_space(c: char) -> bool {\n    c.is_whitespace() || ('\\u{1c}'", "pub fn is_space(c: char) -> bool {\n    (c.is_whitespace() && c != '\\u{200a}') || ('\\u{1c}'"),
+ ("val-space-with-200b", TX, "pub fn is_space(c: char) -> bool {\n    c.is_whitespace() || ('\\u{1c}'", "pub fn is_space(c: char) -> bool {\n    c == '\\u{200b}' || c.is_whitespace() || ('\\u{1c}'"),
+ ("val-space-with-180e", TX, "pub fn is_space(c: char) -> bool {\n    c.is_whitespace() || ('\\u{1c}'", "pub fn is_space(c: char) -> bool {\n    c == '\\u{180e}' || c.is_whitespace() || ('\\u{1c}'"),
+ ("val-space-with-feff", TX, "pub fn is_space(c: char) -> bool {\n    c.is_whitespace() || ('\\u{1c}'", "pub fn is_space(c: char) -> bool {\n    c == '\\u{feff}' || c.is_whitespace() || ('\\u{1c}'"),
+ ("val-repr-no-backslash", TX, '\'\\\\\' => out.push_str("\\\\\\\\"),\n            \'\\n\' =>', "'\\\\' => out.push('\\\\'),\n            '\\n' =>"),
 ]
