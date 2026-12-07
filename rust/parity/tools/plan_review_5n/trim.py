@@ -4,8 +4,8 @@ A case is kept when it is
   * a pinning case (`defect`), or
   * a value-level case: its label names a wrong type, a falsy or boundary value, or a near miss
     (`VALUE_LEVEL`: a trailing or leading space or newline, case, a prefix, `true`/`false`/`zero`/
-    `null`/`empty`, an `int`/`str`/`list`/`dict` stand-in, a big or negative number, a quote or a
-    non-ASCII id, an order or a depth). A tracer sees which way a branch went, not the value that
+    `null`/`empty`, an absent or missing key, a short or non-hex id, an `int`/`str`/`list`/`dict`
+    stand-in, a big or negative number, a quote or a non-ASCII id, an order or a depth). A tracer sees which way a branch went, not the value that
     took it, so these are kept by name; or
   * hand-kept (`KEEP`): the only killers of a mutant among the cases the rules above drop, or
   * one of the first MAX_PER_TEMPLATE cases (by id) of its (function, Python arc set, output
@@ -19,7 +19,7 @@ MAX_PER_TEMPLATE = 1
 VALUE_LEVEL = re.compile(
     r"(^|-)(wrong|near|trail|lead|upper|lower|title|case|prefix|falsy|zero|false|true|null|none|empty|nl"
     r"|space|str|int|list|dict|big|negative|int64|uint64|digits|quote|unicode|order|deep|first|last"
-    r"|before|after|equal|below|above|one)(-|$)")
+    r"|before|after|equal|below|above|one|absent|missing|not-hex|short)(-|$)")
 # The cases that alone kill a mutant the other rules let through (the mutant in the comment).
 KEEP = {
     "ps5n-pre-phase-awaiting-manual-external-plan-review",  # pre-phase-any-ready
