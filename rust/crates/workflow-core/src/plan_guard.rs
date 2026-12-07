@@ -779,7 +779,7 @@ pub fn release_plan_approval_guard(
 }
 
 // ---------------------------------------------------------------------------
-// Owner progress, guarded window (lines 3970, 4010) and journal replacement (4229).
+// Owner progress, guarded window (lines 3970, 4010) and journal replacement (4247).
 // ---------------------------------------------------------------------------
 
 /// `n + 1` for an integer literal beyond `i64`. Digits are carried by hand: a positive literal
@@ -944,7 +944,7 @@ pub fn plan_approval_guarded_mutation<T>(
     result
 }
 
-/// `_replace_plan_approval_journal(repo_root, journal, path)` (line 4229): the
+/// `_replace_plan_approval_journal(repo_root, journal, path)` (line 4247): the
 /// takeover's journal rotation. Crash safety: the journal is touched only by the
 /// `rename`, then the directory is synced so the rename itself is durable.
 ///
