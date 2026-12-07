@@ -106,6 +106,15 @@
 //!   `resolve_policy_approval_basis`, `record_technical_review_block_pin`,
 //!   `apply_technical_approval` and `mark_technical_approval_stale`.
 //!
+//! Slice 5o adds the implementation-review recording and the provenance recovery
+//! (`docs/PURE_STATE.md`):
+//!
+//! * `impl_review_recording`: `record_bundle_generation`, `enter_applying_review_feedback`,
+//!   `validate_implementation_provenance_recovery_confirmation`,
+//!   `apply_implementation_provenance_recovery`,
+//!   `validate_local_implementation_review_preconditions` and
+//!   `record_local_implementation_review`.
+//!
 //! Wrong JSON types reproduce CPython's own exception (`crate::pyfmt::ops`), because these
 //! functions take state, registry and config values an agent can hand-edit (D-011).
 
@@ -131,6 +140,7 @@ pub mod findings;
 pub mod gate_policy_seam;
 pub mod gate_reach;
 pub mod generators;
+pub mod impl_review_recording;
 pub mod legacy_items;
 pub mod literals;
 pub mod manual_verdict;
