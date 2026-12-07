@@ -1,0 +1,26 @@
+{
+  "id": "ps5q-publish-wrong-work-items-empty-str",
+  "kind": "function",
+  "description": "wrong-work-items-empty-str",
+  "function": {
+    "python": "parity_wrappers.ps15_publish_plan_revision",
+    "rust_op": "pure_state.publish_plan_revision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": ""
+    },
+    "w",
+    2,
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {
+    "review_content_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

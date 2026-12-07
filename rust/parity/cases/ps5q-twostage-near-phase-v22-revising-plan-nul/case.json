@@ -1,0 +1,35 @@
+{
+  "id": "ps5q-twostage-near-phase-v22-revising-plan-nul",
+  "kind": "function",
+  "description": "near-phase-v22-revising-plan-nul",
+  "function": {
+    "python": "parity_wrappers.ps15__publish_plan_revision_two_stage",
+    "rust_op": "pure_state._publish_plan_revision_two_stage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "work_item_id": "w",
+          "governing_workflow_version": "2.2",
+          "phase": "REVISING_PLAN\u0000",
+          "plan_revision": 1,
+          "state_revision": 3
+        }
+      }
+    },
+    "w",
+    2,
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {
+    "review_content_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
