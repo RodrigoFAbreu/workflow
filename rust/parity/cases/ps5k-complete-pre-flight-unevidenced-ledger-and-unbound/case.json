@@ -1,0 +1,41 @@
+{
+  "id": "ps5k-complete-pre-flight-unevidenced-ledger-and-unbound",
+  "kind": "function",
+  "description": "pre-flight-unevidenced-ledger-and-unbound",
+  "function": {
+    "python": "parity_wrappers.ps9_complete_checkpoint",
+    "rust_op": "pure_state.complete_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w1": {
+          "phase": "IMPLEMENTING",
+          "checkpoints": {}
+        }
+      }
+    },
+    "w1",
+    "C1",
+    {
+      "checkpoints": [
+        {
+          "id": "C1",
+          "completion_obligations": [
+            "X",
+            "WFO-LEDGER-COVERAGE"
+          ]
+        }
+      ]
+    },
+    "n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

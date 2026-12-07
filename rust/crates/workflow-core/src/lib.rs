@@ -70,6 +70,7 @@ pub mod pure_state_ops5;
 pub mod pure_state_ops6;
 pub mod pure_state_ops7;
 pub mod pure_state_ops8;
+pub mod pure_state_ops9;
 pub mod pyargparse;
 pub mod pyast_ops;
 pub mod pyconst;
