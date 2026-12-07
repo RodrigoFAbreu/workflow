@@ -393,7 +393,7 @@ mod tests {
             json!("implementation")
         )
         .is_ok());
-        // either order, no word boundary, the id inside another id
+        // `work_item_id in text` and `stage in text`, each tested alone, in either order
         assert!(confirm(
             json!("implementationmilestone-80"),
             json!("milestone-8"),

@@ -3,7 +3,8 @@
 transitions of `workflow_state.py`) into CASESDIR: `case.json`; `parity.py record` writes
 `expected/`. Deterministic: the same inputs give byte-identical cases. Reads nothing from the
 repository. The confirmation cases are an adversarial set: near misses, other ids and stages,
-whitespace, case, Unicode lookalikes and normal forms, and the id as a substring.
+whitespace, case, Unicode lookalikes and normal forms, and id and stage variants for `work_item_id in text`
+and `stage in text`.
 Usage: gen_cases.py CASESDIR [PINS_FILE]   (PINS_FILE: `<case id> <register id>` per line)"""
 import json, pathlib, shutil, sys
 
@@ -79,7 +80,7 @@ def conf(label, text, wid="milestone-8", stage="implementation", **kw):
 
 
 ID, STG = "milestone-8", "implementation"
-# accepted shapes
+# texts for which `work_item_id in text` and `stage in text` both hold
 conf("exact", "approve milestone-8 implementation")
 conf("bare-pair", "milestone-8 implementation")
 conf("reversed-order", "implementation milestone-8")
@@ -253,9 +254,10 @@ basis("override-int-str", fb=1, cur="1")
 basis("external-approve-list-equal", fb=["a", 1], cur=["a", True])
 basis("external-approve-dict-equal", fb={"a": 1, "b": 2}, cur={"b": 2, "a": 1})
 basis("override-dict-differs", fb={"a": 1}, cur={"a": 2})
-basis("external-approve-current-none-feedback-set", fb="b1", cur=None)
+basis("override-current-none-feedback-set", fb="b1", cur=None)
 for label, status in [("revise", "REVISE"), ("approve-lower", "approve"), ("approve-title", "Approve"),
                       ("approve-space", "APPROVE "), ("approved", "APPROVED"), ("empty", ""),
+                      ("approve-nl", "APPROVE\n"), ("block-nl", "BLOCK\n"),
                       ("block-lower", "block"), ("block-title", "Block"), ("block-space", " BLOCK"),
                       ("wrong-null", None), ("wrong-int", 1), ("wrong-true", True), ("wrong-list", ["APPROVE"]),
                       ("wrong-list-block", ["BLOCK"]), ("wrong-dict", {"APPROVE": 1})]:
@@ -388,6 +390,11 @@ policy("gate-checked-before-mode", evaluation=ev(gate="x", mode="manual", reqs=N
 for label, mode in [("manual", "manual"), ("upper", "AUTOMATIC"), ("none", None), ("absent", "@absent"),
                     ("int", 1), ("list", ["automatic"]), ("quote", "it's")]:
     policy("mode-" + label, evaluation=ev(mode=mode, reqs=REQS))
+# Near misses of the pin's bundle id, `mode` and `gate`: case and a trailing space.
+policy("pin-case", item={"technical_review_block_pins": [{"bundle_id": "B1"}]})
+policy("pin-trail", item={"technical_review_block_pins": [{"bundle_id": "b1 "}]})
+policy("mode-trail", evaluation=ev(mode="automatic ", reqs=REQS))
+policy("gate-trail", evaluation=ev(gate="technical_approval "))
 for label, sat in [("false", False), ("zero", 0), ("empty", ""), ("none", None), ("absent", "@absent"),
                    ("empty-list", [])]:
     policy("unsatisfiable-" + label, evaluation=ev(satisfiable=sat, reqs=REQS))
