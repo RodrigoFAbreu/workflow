@@ -7,6 +7,7 @@ A case is kept when it is
     `null`/`empty`, an `int`/`str`/`list`/`dict` stand-in, a big or negative number, a quote or a
     non-ASCII id, an order or a depth). A tracer sees which way a branch went, not the value that
     took it, so these are kept by name; or
+  * hand-kept (`KEEP`): the only killers of a mutant among the cases the rules above drop, or
   * one of the first MAX_PER_TEMPLATE cases (by id) of its (function, Python arc set, output
     template) group, a template being the output with every string body and every digit run blanked, or
   * the first killer of a mutant that no other kept case kills (`--mutants FILE...`: the OUT.json of
@@ -19,6 +20,15 @@ VALUE_LEVEL = re.compile(
     r"(^|-)(wrong|near|trail|lead|upper|lower|title|case|prefix|falsy|zero|false|true|null|none|empty|nl"
     r"|space|str|int|list|dict|big|negative|int64|uint64|digits|quote|unicode|order|deep|first|last"
     r"|before|after|equal|below|above|one)(-|$)")
+# The cases that alone kill a mutant the other rules let through (the mutant in the comment).
+KEEP = {
+    "ps5n-pre-phase-awaiting-manual-external-plan-review",  # pre-phase-any-ready
+    "ps5n-record-approve-legacy-ledger-keys",  # rec-approve-ledger-merged
+    "ps5n-record-revise-mirror-absent",  # rec-revise-revision-subscript
+    "ps5n-marker-amending-open-second",  # mk-entry-first
+    "ps5n-bind-ready-local-bound-same-other-bundle",  # bd-noop-bundle-too
+    "ps5n-bind-published-other-revision",  # bd-published-id-only
+}
 args = sys.argv[1:]
 mut_files = []
 if "--mutants" in args:
@@ -41,7 +51,7 @@ for d in sorted(cases_dir.glob("ps5n-*")):
     label = cid.split("-", 2)[2]
     out = (d / "expected" / "stdout").read_bytes().decode("utf-8", "replace")
     fn = c["function"]["rust_op"]
-    if c.get("defect") or VALUE_LEVEL.search(label):
+    if c.get("defect") or VALUE_LEVEL.search(label) or cid in KEEP:
         kept.add(cid)
     key = (fn, c.get("defect"), tuple(arcs.get(cid, [])), template(out))
     groups.setdefault(key, []).append(cid)
