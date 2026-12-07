@@ -1,0 +1,40 @@
+{
+  "id": "ps5k-primitive-held-released-inside",
+  "kind": "function",
+  "description": "released-inside",
+  "function": {
+    "python": "parity_wrappers.ps9__primitive_held",
+    "rust_op": "pure_state._primitive_held",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "with": [
+          "5",
+          "/r/.git/wf/checkpoint-guard"
+        ],
+        "body": [
+          {
+            "drop": [
+              "5",
+              "/r/.git/wf/checkpoint-guard"
+            ]
+          },
+          {
+            "snap": true
+          }
+        ]
+      },
+      {
+        "snap": true
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

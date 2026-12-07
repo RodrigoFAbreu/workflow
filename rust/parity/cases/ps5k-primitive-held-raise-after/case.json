@@ -1,0 +1,36 @@
+{
+  "id": "ps5k-primitive-held-raise-after",
+  "kind": "function",
+  "description": "raise-after",
+  "function": {
+    "python": "parity_wrappers.ps9__primitive_held",
+    "rust_op": "pure_state._primitive_held",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "with": [
+          "5",
+          "/r/.git/wf/checkpoint-guard"
+        ],
+        "body": []
+      },
+      {
+        "note": [
+          "9",
+          "/r/.git/wf/lifecycle.lock"
+        ]
+      },
+      {
+        "raise": "late"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

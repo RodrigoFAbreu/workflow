@@ -1,0 +1,44 @@
+{
+  "id": "ps5k-complete-wrong-registry-entry-first-str",
+  "kind": "function",
+  "description": "wrong-registry-entry-first-str",
+  "function": {
+    "python": "parity_wrappers.ps9_complete_checkpoint",
+    "rust_op": "pure_state.complete_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "phase": "IMPLEMENTING",
+          "current_checkpoint_id": "C1",
+          "checkpoints": {
+            "C1": {
+              "status": "IN_PROGRESS",
+              "start_commit": "s"
+            }
+          }
+        }
+      }
+    },
+    "w",
+    "C1",
+    {
+      "checkpoints": [
+        "abc",
+        {
+          "id": "C1"
+        }
+      ]
+    },
+    "n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

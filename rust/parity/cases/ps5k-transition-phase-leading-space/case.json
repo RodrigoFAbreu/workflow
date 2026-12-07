@@ -1,0 +1,31 @@
+{
+  "id": "ps5k-transition-phase-leading-space",
+  "kind": "function",
+  "description": "phase-leading-space",
+  "function": {
+    "python": "parity_wrappers.ps9_transition_checkpoint_in_progress",
+    "rust_op": "pure_state.transition_checkpoint_in_progress",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "phase": " IMPLEMENTING",
+          "checkpoints": {}
+        }
+      }
+    },
+    "w",
+    "C1",
+    "s",
+    "n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,37 @@
+{
+  "id": "ps5k-enter-wrong-registry-done-none",
+  "kind": "function",
+  "description": "wrong-registry-done-none",
+  "function": {
+    "python": "parity_wrappers.ps9_enter_self_reviewing_implementation",
+    "rust_op": "pure_state.enter_self_reviewing_implementation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "phase": "IMPLEMENTING",
+          "checkpoints": {
+            "C1": {
+              "status": "COMPLETE"
+            },
+            "C2": {
+              "status": "COMPLETE"
+            }
+          }
+        }
+      }
+    },
+    "w",
+    null,
+    "n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,32 @@
+{
+  "id": "ps5k-complete-obligations-before-state-errors",
+  "kind": "function",
+  "description": "obligations-before-state-errors",
+  "function": {
+    "python": "parity_wrappers.ps9_complete_checkpoint",
+    "rust_op": "pure_state.complete_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    null,
+    "w",
+    "C1",
+    {
+      "checkpoints": [
+        {
+          "id": "C1",
+          "completion_obligations": [
+            "X"
+          ]
+        }
+      ]
+    },
+    "n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
