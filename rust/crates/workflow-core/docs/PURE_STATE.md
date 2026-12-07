@@ -445,3 +445,31 @@ Proofs run over the full domain by `prove_equivalent.py`: no code point is both 
 Differential fuzz against CPython 3.14 (`fuzz.py`, in-process Python against the shim, 20,000 inputs per family, seed 20261207; families doc, narrative, gov, arf, plan, span, chars: 140,000 inputs): 0 mismatches. The document families draw headings of every level and spacing, markers, narrative sentences with gaps at the limits, version lists at the window limits, plan anchors and Files paragraphs, and Unicode spaces, line breaks and case-fold characters.
 
 `parity.py check` over the whole corpus: 21,368 PASS, 102 DIVERGED, 2 SKIP (`backlog-help`, `protocol-verify-fixture`, `rust-missing`, not this slice); `both` over the slice: 1,205 PASS, 5 DIVERGED; `coverage` over `both` and `check` reports: every case ran exactly once.
+
+# Slice 5k: the checkpoint transitions
+
+Reference: `scripts/workflow_state.py` of Workflow 2.29.19 on CPython 3.14 (D-002). Four functions: `_primitive_held` (line 1799), `transition_checkpoint_in_progress` (5245), `complete_checkpoint` (5276) and `enter_self_reviewing_implementation` (5352), with the `_PRE_CHECKPOINT_COMPLETION_PRE_FLIGHT` table (12303) that `complete_checkpoint` dispatches on. Rust: `src/pure_state/checkpoint_transitions.rs`; `_primitive_held` was ported with the lock primitives (slice 3d) as `state_io::PrimitiveHeld` and is reused, not copied. Shim ops in `src/pure_state_ops9.rs` (prefix `pure_state.`, chained from `pure_state_ops7`), Python wrappers `ps9_*` in `rust/parity/adapters/parity_wrappers.py`, cases `ps5k-<function>-*`, tools in `rust/parity/tools/checkpoints_5k/`.
+
+## Inventory
+
+| Python (line) | Rust | Notes |
+|---|---|---|
+| `_primitive_held` (1799), with `_note_primitive_acquired` (1787) and `_note_primitive_released` (1791) | `state_io::{PrimitiveHeld, note_primitive_acquired, note_primitive_released}` (slice 3d) | see "Lock state" below |
+| `transition_checkpoint_in_progress` (5245) | `checkpoint_transitions::transition_checkpoint_in_progress` | the phase is a `frozenset` member (an unhashable phase is `TypeError`); `checkpoints[checkpoint_id] = {...}` replaces an entry in its place, on a dict only |
+| `complete_checkpoint` (5276), `_PRE_CHECKPOINT_COMPLETION_PRE_FLIGHT` (12303) | `checkpoint_transitions::{complete_checkpoint, PRE_CHECKPOINT_COMPLETION_PRE_FLIGHT, CompletionPreFlight, SystemPreFlight}` | the registry entry is found lazily (an entry after the match is not read), the id list of the all-complete test eagerly; the obligation dict keeps Python's key identity (`True` and `1` are one key, the first spelling stays); the pre-flight is a seam |
+| `enter_self_reviewing_implementation` (5352) | `checkpoint_transitions::enter_self_reviewing_implementation` | the no-op answers the input itself (`Cow::Borrowed`); `registry_completion_status` is the ported one (slice 3c-4a) |
+
+## Lock state
+
+`_held_primitives` is one process-wide list in Python, not thread-local; the Rust held-set is the `static Mutex` registry of `state_io.rs` that every ported lock (`lifecycle_lock`, the guards, the claims) already records into (`STATE_IO.md`). No second representation is added: `PrimitiveHeld::new` notes the pair when the `with` block is entered, and its `Drop` releases the first equal pair, silently when there is none (the `except ValueError: pass`), on every way out of the block: a normal end, an error propagated with `?` and a panic unwinding, as Python's `finally` does for any exception. Python accepts any objects as the primitive and the identity; every caller passes a primitive literal and a path text, so the Rust guard takes two `str`s and the op refuses anything else as a bad request. The `ps5k-primitive-held-*` cases are the first parity cases of the context manager itself: they run scripts of nested and sequential holds, raises inside and after a hold, a release of the pair inside its own hold (the exit then finds nothing), a release of a pair never held, duplicates (the first match goes) and identities that differ by a prefix or by case, and compare the held-set at each step and after.
+
+## What reaches IO
+
+Only `complete_checkpoint`, and only for a registry entry that declares a truthy `completion_obligations`: `Path(repo_root).resolve()` (`pyfmt::os::py_realpath`, so a NUL in the root is the `ValueError` of `lstat`) and, for `WFO-LEDGER-COVERAGE`, `_pre_flight_wfo_ledger_coverage` (slice 5e: the plan's reconciliation table and the ledger files read from the working tree, each evidence test run by the evidence driver in a temp root). In the module that call is the `CompletionPreFlight` seam, which is called only for an id the table holds; `SystemPreFlight` is the production pre-flight (the 5e function with a `python` runner and a temp root) and the unit tests use a fixed one. Everything else reads and writes only the decoded state and registry.
+
+## Differences and notes
+
+- **Arguments**: the state and the registry are any decoded value (a hand edit), and every wrong type raises CPython's exception at the same point (`pyfmt::ops`, the `set_item`/`setdefault`/`subscript_mut` of slice 5g). The work item id, the checkpoint id, the start commit, the time and `repo_root` come from the commands and are `str`; the ops refuse another type as a bad request.
+- **`DIV-NESTING`**: a state nested deeper than the writer's 127 levels is returned by Python and refused by the Rust writer when the result is dumped (four pins, `ps5k-*-pin-deep*`; the cases that raise before the dump agree).
+- **Frames**: a returned state is `json.dumps(state, indent=2)`, so the key order Python built is compared. `complete_checkpoint` runs in a private temp root like the 5e ops (`{result|raised, tmp}`); `enter_self_reviewing_implementation` answers `{same, state}`, `same` being `result is state`, or `{raised, outstanding_checkpoint_id}` for `IncompleteCheckpointsForSelfReviewError`, whose attribute keeps the registry's id as written (`WorkflowError::incomplete_checkpoints_for_self_review_with_id`; an int stays an int).
+- **Python branch directions that stay one-sided**: the `except ValueError` of `_note_primitive_released` always matches (`list.remove` raises nothing else), and CPython 3.14 guards its inlined `all(...)` of `complete_checkpoint` with a test that `all` is still the builtin.

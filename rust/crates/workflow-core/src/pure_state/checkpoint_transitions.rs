@@ -483,6 +483,30 @@ mod tests {
         );
     }
 
+    /// A pre-flight that answers `[n]` on its n-th call.
+    struct Counting(RefCell<i64>);
+
+    impl CompletionPreFlight for Counting {
+        fn run(&self, _id: &str, _root: &Path, _work_item_id: &str) -> R<Vec<Value>> {
+            *self.0.borrow_mut() += 1;
+            Ok(vec![json!(*self.0.borrow())])
+        }
+    }
+
+    #[test]
+    fn an_equal_obligation_key_keeps_its_first_spelling_and_takes_the_last_value() {
+        let s = state(json!({"phase": "IMPLEMENTING", "checkpoints": {}}));
+        let reg = json!({"checkpoints": [{"id": "C1", "completion_obligations":
+            ["WFO-LEDGER-COVERAGE", "X", "WFO-LEDGER-COVERAGE", 1, true]}]});
+        assert_eq!(
+            text(complete_checkpoint(&s, "w", "C1", &reg, "t", Path::new("."), &Counting(RefCell::new(0)))),
+            "UnsatisfiedCompletionObligationError: 'C1' cannot reach checkpoint-COMPLETE -- WFR-69 \
+             pre-flight found undischarged reconciliation-table item(s) per obligation: \
+             {'WFO-LEDGER-COVERAGE': [2], 'X': ['<no WFR-69 pre-flight bound to this obligation \
+             id>'], 1: ['<no WFR-69 pre-flight bound to this obligation id>']}"
+        );
+    }
+
     #[test]
     fn enter_is_a_no_op_at_the_target_and_refuses_outstanding_work() {
         let reg = json!({"checkpoints": [{"id": "C1"}]});

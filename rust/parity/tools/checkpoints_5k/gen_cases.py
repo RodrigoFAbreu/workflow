@@ -319,6 +319,8 @@ add(C, "pre-flight-missing-root", [W1_STATE, "w1", "C1", SPEC(["WFO-LEDGER-COVER
     files=TREES["superseded-only"], normalize=TMPN)
 add(C, "pre-flight-symlink-root", [W1_STATE, "w1", "C1", SPEC(["WFO-LEDGER-COVERAGE"]), "n"], {"repo_root": "link"},
     files=dict({"real/" + k: v for k, v in TREES["superseded-only"].items()}, link={"symlink": "real"}))
+add(C, "pre-flight-nul-root", [W1_STATE, "w1", "C1", SPEC(["X"]), "n"], {"repo_root": "a\x00b"})
+add(C, "nul-root-no-obligations", [W1_STATE, "w1", "C1", SPEC([]), "n"], {"repo_root": "a\x00b"})
 add(C, "pre-flight-bad-work-item-id", [c_state({"phase": "IMPLEMENTING", "checkpoints": {}}, "../x"), "../x", "C1",
                                        SPEC(["WFO-LEDGER-COVERAGE"]), "n"], files=TREES["unevidenced"])
 add(C, "pre-flight-empty-work-item-id", [c_state({"phase": "IMPLEMENTING", "checkpoints": {}}, ""), "", "C1",
