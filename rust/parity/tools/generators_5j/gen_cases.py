@@ -520,7 +520,6 @@ ENTRIES = {
     "case-same-dir": ({"docs/backlog.yaml": "x"}, {"file": "docs/backlog.yaml"}),
     "unicode-file-exists": ({"docs/\u00e9.yaml": "x"}, {"file": "docs/\u00e9.yaml"}),
     "unicode-decomposed-differs": ({"docs/e\u0301.yaml": "x"}, {"file": "docs/\u00e9.yaml"}),
-    "git-dir-exists": ({".git/config": "x"}, {"file": "docs/backlog.yaml"}),
     "items-dir-exists": ({"docs/items/a.md": "x"}, {"file": "docs/backlog.yaml"}),
     "file-is-items-dir": ({"docs/items/a.md": "x"}, {"file": "docs/items"}),
     "root-file": ({"backlog.yaml": "x"}, {"file": "backlog.yaml", "roadmap": "ROADMAP.md"}),

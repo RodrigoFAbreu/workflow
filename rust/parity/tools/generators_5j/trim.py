@@ -39,6 +39,7 @@ for ids in groups.values():
 killers = {}
 for f in mut_files:
     for name, ids in json.loads(pathlib.Path(f).read_text()).items():
+        ids = [i for i in ids if (cases_dir / i).is_dir()] if isinstance(ids, list) else ids
         if isinstance(ids, list) and ids:
             killers[name] = ids
 restored = 0
