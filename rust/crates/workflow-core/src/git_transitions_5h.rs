@@ -474,7 +474,7 @@ mod tests {
     }
 
     // ---- The seams the takeover calls while it holds its guard (S1). Each test follows the
-    // Python of Workflow 2.29.19 with the same hook (`secrets.token_hex` or `tempfile.mkstemp`),
+    // Python of Workflow 2.29.20 with the same hook (`secrets.token_hex` or `tempfile.mkstemp`),
     // checked against CPython 3.14.
 
     use std::fs::File;

@@ -793,7 +793,7 @@ pub fn check_time(value: &Value) -> Option<i128> {
     }
 }
 
-/// The identity of a check (`_check_identity`, line 199): `("check", workflowName, name)` or
+/// The identity of a check (`_check_identity`, line 232): `("check", workflowName, name)` or
 /// `("context", context)`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Identity {
