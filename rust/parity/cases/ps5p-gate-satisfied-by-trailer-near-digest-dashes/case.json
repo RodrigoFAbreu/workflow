@@ -1,0 +1,24 @@
+{
+  "id": "ps5p-gate-satisfied-by-trailer-near-digest-dashes",
+  "kind": "function",
+  "description": "near-digest-dashes",
+  "function": {
+    "python": "parity_wrappers.ps14_gate_satisfied_by_trailer",
+    "rust_op": "pure_state.gate_satisfied_by_trailer",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "status": "CURRENT",
+      "policy_evidence": {
+        "policy_digest": "bae7-58b4-f4ce-1320"
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

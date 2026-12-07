@@ -123,6 +123,13 @@
 //!   `validate_local_implementation_review_preconditions` and
 //!   `record_local_implementation_review`.
 //!
+//! Slice 5p adds the policy evidence and approval records (`docs/PURE_STATE.md`):
+//!
+//! * `policy_records`: `local_review_audit`, `_policy_ledger_inputs`, `build_policy_evidence`,
+//!   `gate_satisfied_by_trailer`, `create_remediation_child_work_item` and
+//!   `mark_pr_key_applied`. The two that read the repository, `build_policy_approval_record` and
+//!   `assert_policy_still_satisfied`, are `crate::policy_records_git`.
+//!
 //! Wrong JSON types reproduce CPython's own exception (`crate::pyfmt::ops`), because these
 //! functions take state, registry and config values an agent can hand-edit (D-011).
 
@@ -158,6 +165,7 @@ pub mod paths;
 pub mod plan_approval;
 pub mod plan_checks;
 pub mod plan_review_binding;
+pub mod policy_records;
 pub mod reconcile;
 pub mod reconciliation;
 pub mod registry;

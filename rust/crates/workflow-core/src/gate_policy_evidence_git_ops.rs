@@ -38,7 +38,7 @@ fn frame(r: R<Value>) -> Frame {
 }
 
 /// The canned `workflow_state` gate-status functions of one case.
-struct CannedStatus<'a>(Option<&'a Value>);
+pub(crate) struct CannedStatus<'a>(pub(crate) Option<&'a Value>);
 
 impl CannedStatus<'_> {
     fn answer(&self, name: &str) -> R<Value> {

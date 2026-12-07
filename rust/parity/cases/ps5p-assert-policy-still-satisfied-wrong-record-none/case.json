@@ -1,0 +1,158 @@
+{
+  "id": "ps5p-assert-policy-still-satisfied-wrong-record-none",
+  "kind": "function",
+  "description": "wrong-record-none",
+  "function": {
+    "python": "parity_wrappers.ps14_assert_policy_still_satisfied",
+    "rust_op": "pure_state.assert_policy_still_satisfied",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "work_items": {
+        "wi": {
+          "work_item_id": "wi",
+          "work_item_type": "process",
+          "work_item_kind": "process",
+          "base_commit": "89df866f9e8411e61079faafb287d75906bc2846",
+          "phase": "AWAITING_TECHNICAL_APPROVAL",
+          "governing_workflow_version": "2.2",
+          "plan_path": "docs/plan.md",
+          "registry_path": "docs/registry.json",
+          "mapping_path": "docs/mapping.json",
+          "plan_revision": 3,
+          "reviewed_implementation_head": "07dd1658d679697350556109775d849350f0677b",
+          "plan_review_stages": {
+            "LOCAL_MODEL_PLAN_REVIEW": {
+              "verdict": "APPROVE",
+              "bundle_id": "1111111111111111111111111111111111111111111111111111111111111111",
+              "round": 1,
+              "reviewer_model": "anthropic/x",
+              "verdict_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "run_ref": "session:local x"
+            },
+            "MANUAL_EXTERNAL_PLAN_REVIEW": {
+              "verdict": "APPROVE",
+              "bundle_id": "1111111111111111111111111111111111111111111111111111111111111111",
+              "round": 2,
+              "reviewer_model": "openai/z",
+              "verdict_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "run_ref": "session:local x"
+            }
+          },
+          "implementation_review_stages": {
+            "LOCAL_MODEL_IMPLEMENTATION_REVIEW": {
+              "verdict": "APPROVE",
+              "bundle_id": "1111111111111111111111111111111111111111111111111111111111111111",
+              "round": 1,
+              "reviewer_model": "anthropic/x",
+              "verdict_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "run_ref": "session:local x"
+            },
+            "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW": {
+              "verdict": "APPROVE",
+              "bundle_id": "1111111111111111111111111111111111111111111111111111111111111111",
+              "round": 1,
+              "reviewer_model": "openai/y",
+              "verdict_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "run_ref": null
+            }
+          }
+        }
+      }
+    },
+    "wi",
+    "plan",
+    null
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "docs/ai-workflow/registry/wi-artifacts.json",
+        "text": "{\n  \"work_item_id\": \"wi\",\n  \"schema_version\": 2,\n  \"plan_stage\": {\n    \"protected_paths\": [\n      \"docs/plan.md\",\n      \"docs/registry.json\",\n      \"docs/mapping.json\"\n    ],\n    \"excluded_paths\": {\n      \"docs/ai-workflow/WORKFLOW_STATE.json\": \"state\",\n      \"docs/other.md\": \"other\"\n    },\n    \"excluded_prefixes\": {\n      \"docs/ai-workflow/registry/\": \"declarations\",\n      \"app/\": \"product\",\n      \".ai-review/\": \"bundles\"\n    }\n  },\n  \"implementation_stage\": {\n    \"protected_paths\": {\n      \"src/a.py\": \"code\"\n    },\n    \"protected_prefixes\": {\n      \"src/\": \"code\",\n      \"tests/\": \"tests\"\n    },\n    \"excluded_paths\": {\n      \"docs/x.md\": \"doc\"\n    },\n    \"excluded_prefixes\": {\n      \"docs/\": \"docs\",\n      \".ai-review/\": \"bundles\"\n    }\n  }\n}\n"
+      },
+      {
+        "write": ".ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+        "text": "Status: APPROVE\nReviewed bundle ID: 1111111111111111111111111111111111111111111111111111111111111111\n\n## Findings\n"
+      },
+      {
+        "write": "docs/ai-workflow/WORKFLOW_STATE.json",
+        "text": "{\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_id\": \"wi\",\n      \"work_item_type\": \"process\",\n      \"work_item_kind\": \"process\",\n      \"base_commit\": \"89df866f9e8411e61079faafb287d75906bc2846\",\n      \"phase\": \"AWAITING_TECHNICAL_APPROVAL\",\n      \"governing_workflow_version\": \"2.2\",\n      \"plan_path\": \"docs/plan.md\",\n      \"registry_path\": \"docs/registry.json\",\n      \"mapping_path\": \"docs/mapping.json\",\n      \"plan_revision\": 3,\n      \"reviewed_implementation_head\": \"07dd1658d679697350556109775d849350f0677b\",\n      \"plan_review_stages\": {\n        \"LOCAL_MODEL_PLAN_REVIEW\": {\n          \"verdict\": \"APPROVE\",\n          \"bundle_id\": \"1111111111111111111111111111111111111111111111111111111111111111\",\n          \"round\": 1,\n          \"reviewer_model\": \"anthropic/x\",\n          \"verdict_sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\",\n          \"run_ref\": \"session:local x\"\n        },\n        \"MANUAL_EXTERNAL_PLAN_REVIEW\": {\n          \"verdict\": \"APPROVE\",\n          \"bundle_id\": \"1111111111111111111111111111111111111111111111111111111111111111\",\n          \"round\": 2,\n          \"reviewer_model\": \"openai/z\",\n          \"verdict_sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\",\n          \"run_ref\": \"session:local x\"\n        }\n      },\n      \"implementation_review_stages\": {\n        \"LOCAL_MODEL_IMPLEMENTATION_REVIEW\": {\n          \"verdict\": \"APPROVE\",\n          \"bundle_id\": \"1111111111111111111111111111111111111111111111111111111111111111\",\n          \"round\": 1,\n          \"reviewer_model\": \"anthropic/x\",\n          \"verdict_sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\",\n          \"run_ref\": \"session:local x\"\n        },\n        \"MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW\": {\n          \"verdict\": \"APPROVE\",\n          \"bundle_id\": \"1111111111111111111111111111111111111111111111111111111111111111\",\n          \"round\": 1,\n          \"reviewer_model\": \"openai/y\",\n          \"verdict_sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\",\n          \"run_ref\": null\n        }\n      }\n    }\n  }\n}\n"
+      }
+    ],
+    "gate_status": {
+      "plan_approval_gate_status": {
+        "reachable": true,
+        "cause": null,
+        "inputs": {
+          "current_review_content_id": "a8a1f1e163991235f90b5b8cd554c9fb0c411adfa24be205fe6b67748887a455",
+          "bundle_id": "1111111111111111111111111111111111111111111111111111111111111111"
+        }
+      }
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "checkout": "main",
+    "commits": [
+      {
+        "files": {
+          "README.md": "base\n",
+          "docs/x.md": "x\n",
+          "src/a.py": "a0\n"
+        },
+        "id": "c0",
+        "message": "c0\n",
+        "tag": "v0"
+      },
+      {
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"work_items\": {}\n}\n",
+          "docs/ai-workflow/registry/wi-artifacts.json": "{\n  \"work_item_id\": \"wi\",\n  \"schema_version\": 2,\n  \"plan_stage\": {\n    \"protected_paths\": [\n      \"docs/plan.md\",\n      \"docs/registry.json\",\n      \"docs/mapping.json\"\n    ],\n    \"excluded_paths\": {\n      \"docs/ai-workflow/WORKFLOW_STATE.json\": \"state\",\n      \"docs/other.md\": \"other\"\n    },\n    \"excluded_prefixes\": {\n      \"docs/ai-workflow/registry/\": \"declarations\",\n      \"app/\": \"product\"\n    }\n  },\n  \"implementation_stage\": {\n    \"protected_paths\": {\n      \"src/a.py\": \"code\"\n    },\n    \"protected_prefixes\": {\n      \"src/\": \"code\",\n      \"tests/\": \"tests\"\n    },\n    \"excluded_paths\": {\n      \"docs/x.md\": \"doc\"\n    },\n    \"excluded_prefixes\": {\n      \"docs/\": \"docs\",\n      \".ai-review/\": \"bundles\"\n    }\n  }\n}\n",
+          "docs/mapping.json": "{\n  \"work_item_id\": \"wi\"\n}\n",
+          "docs/plan.md": "# Plan (Revision 3)\n\nbody\n",
+          "docs/registry.json": "{\n  \"work_item_id\": \"wi\",\n  \"plan_revision\": 3,\n  \"checkpoints\": [\n    {\n      \"id\": \"CP1\"\n    },\n    {\n      \"id\": \"CP2\",\n      \"depends_on\": [\n        \"CP1\"\n      ]\n    }\n  ]\n}\n"
+        },
+        "id": "c1",
+        "message": "c1\n"
+      },
+      {
+        "branch": "twin",
+        "files": {
+          "src/a.py": "a1\n"
+        },
+        "id": "t1",
+        "message": "t1\n"
+      },
+      {
+        "branch": "main",
+        "files": {
+          "src/a.py": "a1\n"
+        },
+        "id": "c2",
+        "message": "c2\n"
+      },
+      {
+        "files": {
+          "docs/x.md": "x3\n"
+        },
+        "id": "c3",
+        "message": "c3\n"
+      },
+      {
+        "branch": "ahead",
+        "files": {
+          "src/a.py": "a4\n"
+        },
+        "id": "c4",
+        "message": "c4\n"
+      }
+    ]
+  }
+}
