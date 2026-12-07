@@ -1,0 +1,46 @@
+{
+  "id": "ps5q-publish-content-id-revising-near-prefix-0x-64",
+  "kind": "function",
+  "description": "content-id-revising-near-prefix-0x-64",
+  "function": {
+    "python": "parity_wrappers.ps15_publish_plan_revision",
+    "rust_op": "pure_state.publish_plan_revision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "work_item_id": "w",
+          "governing_workflow_version": "2.2",
+          "phase": "REVISING_PLAN",
+          "plan_revision": 1,
+          "state_revision": 3,
+          "plan_review_binding": {
+            "status": "CONSUMED",
+            "at": "t0",
+            "consumed": {
+              "review_content_id": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "plan_revision": 1,
+              "legacy": false
+            },
+            "published": null,
+            "bound": null
+          }
+        }
+      }
+    },
+    "w",
+    2,
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {
+    "review_content_id": "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

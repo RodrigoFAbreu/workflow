@@ -1,0 +1,37 @@
+{
+  "id": "ps5q-publish-key-order-existing",
+  "kind": "function",
+  "description": "key-order-existing",
+  "function": {
+    "python": "parity_wrappers.ps15_publish_plan_revision",
+    "rust_op": "pure_state.publish_plan_revision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "plan_review_binding": null,
+          "last_transition": "old",
+          "state_revision": 2,
+          "z": 1,
+          "plan_revision": 1,
+          "phase": "PLANNING",
+          "governing_workflow_version": "2.2"
+        }
+      }
+    },
+    "w",
+    2,
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {
+    "review_content_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
