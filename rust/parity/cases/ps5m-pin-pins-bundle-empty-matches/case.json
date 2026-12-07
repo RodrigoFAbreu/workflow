@@ -1,0 +1,35 @@
+{
+  "id": "ps5m-pin-pins-bundle-empty-matches",
+  "kind": "function",
+  "description": "pins-bundle-empty-matches",
+  "function": {
+    "python": "parity_wrappers.ps11_record_technical_review_block_pin",
+    "rust_op": "pure_state.record_technical_review_block_pin",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "technical_review_block_pins": [
+            {
+              "bundle_id": ""
+            }
+          ]
+        }
+      }
+    },
+    "w"
+  ],
+  "kwargs": {
+    "bundle_id": "",
+    "review_content_id": "r1",
+    "now": "2026-12-07T00:00:00Z"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ps5m-pin-unicode",
+  "kind": "function",
+  "description": "unicode",
+  "function": {
+    "python": "parity_wrappers.ps11_record_technical_review_block_pin",
+    "rust_op": "pure_state.record_technical_review_block_pin",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {}
+      }
+    },
+    "w"
+  ],
+  "kwargs": {
+    "bundle_id": "é😀",
+    "review_content_id": "it's \"x\"",
+    "now": "été"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

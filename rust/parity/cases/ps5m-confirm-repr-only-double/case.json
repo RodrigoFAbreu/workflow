@@ -1,0 +1,22 @@
+{
+  "id": "ps5m-confirm-repr-only-double",
+  "kind": "function",
+  "description": "repr-only-double",
+  "function": {
+    "python": "parity_wrappers.ps11_validate_user_confirmation",
+    "rust_op": "pure_state.validate_user_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "say \"hi\""
+  ],
+  "kwargs": {
+    "work_item_id": "w",
+    "stage": "plan"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

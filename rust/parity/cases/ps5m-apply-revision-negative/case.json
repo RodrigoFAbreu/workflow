@@ -1,0 +1,45 @@
+{
+  "id": "ps5m-apply-revision-negative",
+  "kind": "function",
+  "description": "revision-negative",
+  "function": {
+    "python": "parity_wrappers.ps11_apply_technical_approval",
+    "rust_op": "pure_state.apply_technical_approval",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "phase": "X",
+          "state_revision": -1
+        }
+      }
+    },
+    "w",
+    {
+      "status": "CURRENT",
+      "basis": "EXTERNAL_APPROVE",
+      "stage": "implementation",
+      "reviewed_bundle_id": "b1",
+      "approved_review_content_id": "c1",
+      "review_content_manifest": [
+        {
+          "path": "a.py"
+        }
+      ],
+      "reviewed_content_commit": "abc",
+      "user_confirmation": "approve w implementation",
+      "recorded_at": "t",
+      "waived_guarantees": []
+    },
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

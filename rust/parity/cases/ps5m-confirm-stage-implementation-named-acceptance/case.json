@@ -1,0 +1,22 @@
+{
+  "id": "ps5m-confirm-stage-implementation-named-acceptance",
+  "kind": "function",
+  "description": "stage-implementation-named-acceptance",
+  "function": {
+    "python": "parity_wrappers.ps11_validate_user_confirmation",
+    "rust_op": "pure_state.validate_user_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "w acceptance"
+  ],
+  "kwargs": {
+    "work_item_id": "w",
+    "stage": "implementation"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

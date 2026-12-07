@@ -1,0 +1,22 @@
+{
+  "id": "ps5m-confirm-id-empty-matches-any",
+  "kind": "function",
+  "description": "id-empty-matches-any",
+  "function": {
+    "python": "parity_wrappers.ps11_validate_user_confirmation",
+    "rust_op": "pure_state.validate_user_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "plan"
+  ],
+  "kwargs": {
+    "work_item_id": "",
+    "stage": "plan"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
