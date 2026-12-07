@@ -1,0 +1,31 @@
+{
+  "id": "protocol-p3-validate-review-round-counts-kwargs",
+  "kind": "function",
+  "description": "kwargs",
+  "function": {
+    "python": "workflow_state.validate_review_round_counts",
+    "rust_op": "protocol.validate_review_round_counts",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "state": {
+      "work_items": {
+        "wi": {
+          "review_round_counts": {
+            "plan": {
+              "local": 0,
+              "external": 1
+            },
+            "implementation": null
+          }
+        }
+      }
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

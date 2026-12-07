@@ -80,6 +80,21 @@
 //!   and artifact-declaration assertions, the Files paragraph's named paths and the two advisories.
 //! * `rescan`: the pieces of `re` those patterns are matched with by hand, over code points.
 //!
+//! Slice 5j adds the config and registry generators of `workflow_state.py` (`docs/PURE_STATE.md`):
+//!
+//! * `generators`: `build_activated_config`, `build_rolled_back_config`, `render_registry_markdown`,
+//!   `generate_registry` and `generate_mapping`.
+//! * `declarations`: the default `<work_item_id>-artifacts.json` template
+//!   (`generate_artifacts_declarations`, `_implementation_stage_default`) and the classification
+//!   of the declared backlog files (`_classify_declared_backlog`).
+//! * `backlog_decl`: the part of `workflow_backlog.py` that classification calls
+//!   (`declared_paths`, `protected_conflicts`, the conflict error).
+//!
+//! Slice 5k adds the checkpoint transitions (`docs/PURE_STATE.md`):
+//!
+//! * `checkpoint_transitions`: a checkpoint's start and completion (with the `WFR-69` pre-flight
+//!   table) and `enter_self_reviewing_implementation`.
+//!
 //! Wrong JSON types reproduce CPython's own exception (`crate::pyfmt::ops`), because these
 //! functions take state, registry and config values an agent can hand-edit (D-011).
 
@@ -89,17 +104,21 @@ pub mod amendment;
 pub mod anchors;
 pub mod approval;
 pub mod authorization;
+pub mod backlog_decl;
 pub mod bundle_generation;
 pub mod checkpoint;
+pub mod checkpoint_transitions;
 pub mod completion;
 pub mod config;
 pub mod confirmation;
+pub mod declarations;
 pub mod defaults;
 pub mod dispositions;
 pub mod file_digests;
 pub mod findings;
 pub mod gate_policy_seam;
 pub mod gate_reach;
+pub mod generators;
 pub mod literals;
 pub mod manual_verdict;
 pub mod marker_sweeps;

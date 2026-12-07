@@ -1,0 +1,44 @@
+{
+  "id": "ps5k-complete-registry-int-id-matches-nothing",
+  "kind": "function",
+  "description": "registry-int-id-matches-nothing",
+  "function": {
+    "python": "parity_wrappers.ps9_complete_checkpoint",
+    "rust_op": "pure_state.complete_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "phase": "IMPLEMENTING",
+          "checkpoints": {
+            "1": {
+              "status": "COMPLETE"
+            }
+          }
+        }
+      }
+    },
+    "w",
+    "C1",
+    {
+      "checkpoints": [
+        {
+          "id": "C1"
+        },
+        {
+          "id": 1
+        }
+      ]
+    },
+    "n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

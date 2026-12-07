@@ -1,0 +1,46 @@
+{
+  "id": "ps5k-complete-wrong-other-entry-int",
+  "kind": "function",
+  "description": "wrong-other-entry-int",
+  "function": {
+    "python": "parity_wrappers.ps9_complete_checkpoint",
+    "rust_op": "pure_state.complete_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "phase": "IMPLEMENTING",
+          "checkpoints": {
+            "C1": 5
+          }
+        }
+      }
+    },
+    "w",
+    "C2",
+    {
+      "work_item_id": "w",
+      "checkpoints": [
+        {
+          "id": "C1"
+        },
+        {
+          "id": "C2",
+          "depends_on": [
+            "C1"
+          ]
+        }
+      ]
+    },
+    "n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

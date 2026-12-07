@@ -1,0 +1,25 @@
+{
+  "id": "ps5j-generate-artifacts-declarations-repo-plan-path-is-the-backlog",
+  "kind": "function",
+  "description": "repo-plan-path-is-the-backlog",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_generate_artifacts_declarations",
+    "rust_op": "pure_state.ordered_generate_artifacts_declarations",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    "docs/backlog.yaml",
+    "docs/r.json",
+    "docs/m.json"
+  ],
+  "kwargs": {
+    "work_item_type": "process",
+    "repo_root": "."
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

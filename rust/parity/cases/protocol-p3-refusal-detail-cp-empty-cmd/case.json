@@ -1,0 +1,24 @@
+{
+  "id": "protocol-p3-refusal-detail-cp-empty-cmd",
+  "kind": "function",
+  "description": "cp-empty-cmd",
+  "function": {
+    "python": "parity_wrappers.protocol_refusal_detail",
+    "rust_op": "protocol._refusal_detail",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "called_process": {
+        "returncode": 1,
+        "cmd": []
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

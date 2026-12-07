@@ -1,0 +1,23 @@
+{
+  "id": "ps5j-generate-artifacts-declarations-kwargs-all",
+  "kind": "function",
+  "description": "kwargs-all",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_generate_artifacts_declarations",
+    "rust_op": "pure_state.ordered_generate_artifacts_declarations",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "work_item_id": "wi",
+    "plan_path": "p",
+    "registry_path": "r",
+    "mapping_path": "m",
+    "work_item_type": "product"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

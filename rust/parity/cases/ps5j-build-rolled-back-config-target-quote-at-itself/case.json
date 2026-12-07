@@ -1,0 +1,25 @@
+{
+  "id": "ps5j-build-rolled-back-config-target-quote-at-itself",
+  "kind": "function",
+  "description": "target-quote-at-itself",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_build_rolled_back_config",
+    "rust_op": "pure_state.ordered_build_rolled_back_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "default_workflow_version": "it's",
+      "supported_versions": [
+        "1"
+      ]
+    },
+    "it's"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

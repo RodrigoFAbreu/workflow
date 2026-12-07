@@ -1,0 +1,88 @@
+"""(name, file, old, new) mutants of the slice P3 Rust sources: boundaries, falsy handling, type
+checks, `&&`/`||`, check order, hashing, error texts and the lock open's flags."""
+PV = "rust/crates/workflow-core/src/protocol_verify.rs"
+RC = "rust/crates/workflow-core/src/pure_state/review_counts.rs"
+OPS = "rust/crates/workflow-core/src/protocol_ops.rs"
+M = [
+ # read_state_and_config
+ ("rsc-no-nofollow", PV, "        .custom_flags(O_NOFOLLOW)\n", ""),
+ ("rsc-creates-lock", PV, "        .read(true)\n        .custom_flags", "        .read(true)\n        .write(true)\n        .create(true)\n        .custom_flags"),
+ ("rsc-missing-lock-refused", PV, "        Err(e) if is_not_found(&e) => None,\n", ""),
+ ("rsc-no-flock-shared", PV, "flock_blocking(f, true)", "flock_blocking(f, false)"),
+ ("rsc-oserror-with-native", PV, "format!(\"cannot read the Workflow state: {}\", e.message()),\n                None,", "format!(\"cannot read the Workflow state: {}\", e.message()),\n                Some(Error::Workflow(e.clone())),"),
+ ("rsc-corrupt-without-native", PV, "ProtocolError::new(\"state_unreadable\", message, Some(Error::Workflow(e))).into()", "ProtocolError::new(\"state_unreadable\", message, None).into()"),
+ ("rsc-corrupt-propagates", PV, "        Err(e) if e.class() == \"CorruptJsonError\" => {", "        Err(e) if e.class() == \"CorruptJsonErrorX\" => {"),
+ ("rsc-oserror-propagates", PV, "        Err(e) if e.is_a(\"OSError\") => {", "        Err(e) if e.class() == \"OSError\" => {"),
+ ("rsc-state-array-only", PV, "    if !state.is_object() {", "    if state.is_array() {"),
+ ("rsc-config-array-only", PV, "config.as_ref().is_some_and(|v| !v.is_object())", "config.as_ref().is_some_and(|v| v.is_array())"),
+ ("rsc-config-message-names-state", PV, "            format!(\"{} is not a JSON object\", c::DEFAULT_CONFIG_PATH),", "            format!(\"{} is not a JSON object\", c::DEFAULT_STATE_PATH),"),
+ ("rsc-config-before-state-check", PV, "    let state = load_json(&state_path)?;\n    let config = load_json(&config_path)?;", "    let config = load_json(&config_path)?;\n    let state = load_json(&state_path)?;"),
+ # load_valid_state
+ ("lvs-builtin-is-invalid", PV, "        Err(e) if is_workflow_error(&e) => {\n            let message = e.message();", "        Err(e) if true => {\n            let message = e.message();"),
+ ("lvs-checks-the-repository", PV, "match validate_state(&state, None, None, git, &GatePolicy::new(git))", "match validate_state(&state, None, Some(repo_root), git, &GatePolicy::new(git))"),
+ # _default_version_check
+ ("dvc-status-ignored", PV, "            && py_eq(py_subscript(&entry, \"status\")?, &s(\"pass\"))\n", ""),
+ ("dvc-status-read-first", PV, "        if py_eq(py_subscript(&entry, \"id\")?, &s(\"config_valid\"))\n            && py_eq(py_subscript(&entry, \"status\")?, &s(\"pass\"))", "        let status_ok = py_eq(py_subscript(&entry, \"status\")?, &s(\"pass\"));\n        if py_eq(py_subscript(&entry, \"id\")?, &s(\"config_valid\")) && status_ok"),
+ ("dvc-no-short-circuit", PV, "            config_valid = true;\n            break;", "            config_valid = true;"),
+ ("dvc-membership-unhashed", PV, "    if in_str_frozenset(&default_version, c::NEW_WORK_RETIRED_VERSIONS)? {", "    if default_version.as_str().is_some_and(|v| c::NEW_WORK_RETIRED_VERSIONS.contains(&v)) {"),
+ ("dvc-pass-str-not-repr", PV, "            \"default_workflow_version {} admits new work items\",\n            py_repr_value(&default_version)", "            \"default_workflow_version {} admits new work items\",\n            py_str_value(&default_version)"),
+ ("dvc-null-config-is-default", PV, "            loaded = load_config(git, repo_root, Path::new(c::DEFAULT_CONFIG_PATH))?;", "            loaded = crate::pure_state::config::default_config();"),
+ # _refusal_detail / _is_check_refusal
+ ("rd-no-git-prefix", PV, "format!(\"git {} failed: {tail}\", cmd.join(\" \"))", "format!(\"{} failed: {tail}\", cmd.join(\" \"))"),
+ ("rd-bytes-as-text", PV, "            Some(py_repr_bytes(&b[start..end]))", "            Some(String::from_utf8_lossy(&b[start..end]).into_owned())"),
+ ("rd-blank-bytes-truthy", PV, "            let start = b.iter().position(|c| !ws(c))?;", "            let start = b.iter().position(|c| !ws(c)).unwrap_or(b.len());"),
+ ("rd-text-ascii-strip", PV, "            let stripped = py_strip(text);", "            let stripped = text.trim_matches(|c: char| c.is_ascii_whitespace());"),
+ ("rd-carried-not-cpe", PV, "        Error::Carried(inner, _) => called_process(inner),\n", ""),
+ ("rd-returncode-abs", PV, "unwrap_or_else(|| returncode.to_string())", "unwrap_or_else(|| returncode.unsigned_abs().to_string())"),
+ ("icr-cpe-not-refusal", PV, "        Raised::Native(e) => is_workflow_error(e) || e.is_called_process(),", "        Raised::Native(e) => is_workflow_error(e),"),
+ ("icr-protocol-error-refusal", PV, "        Raised::Protocol(_) => false,\n        Raised::Native(e) => is_workflow_error(e)", "        Raised::Protocol(_) => true,\n        Raised::Native(e) => is_workflow_error(e)"),
+ ("refusal-cpe-propagates", PV, "fn is_refusal(e: &Error) -> bool {\n    is_workflow_error(e) || e.is_called_process()", "fn is_refusal(e: &Error) -> bool {\n    is_workflow_error(e)"),
+ # _checkpoint_start_descendant
+ ("csd-null-start-not-none", PV, "        None | Some(Value::Null) => return Ok(true),", "        None => return Ok(true),\n        Some(Value::Null) => return Ok(false),"),
+ ("csd-equal-start-accepted", PV, "    Ok(commit != start && is_ancestor(git, repo_root, start, commit)?)", "    Ok(is_ancestor(git, repo_root, start, commit)?)"),
+ ("csd-or", PV, "    Ok(commit != start && is_ancestor(git, repo_root, start, commit)?)", "    Ok(commit != start || is_ancestor(git, repo_root, start, commit)?)"),
+ ("csd-ancestor-swapped", PV, "is_ancestor(git, repo_root, start, commit)?)", "is_ancestor(git, repo_root, commit, start)?)"),
+ ("dict-get-no-hash", PV, "    Ok(match py_key(key, Hashing::DictKey)? {\n        PyKey::Str(text) => d.as_object()", "    Ok(match py_key(key, Hashing::DictKey).unwrap_or(PyKey::Null) {\n        PyKey::Str(text) => d.as_object()"),
+ ("dict-get-no-attribute", PV, "fn dict_get<'a>(d: &'a Value, key: &Value) -> Result<Option<&'a Value>, WorkflowError> {\n    py_get(d, \"\")?;", "fn dict_get<'a>(d: &'a Value, key: &Value) -> Result<Option<&'a Value>, WorkflowError> {"),
+ ("dict-get-set-element-text", PV, "    Ok(match py_key(key, Hashing::DictKey)? {", "    Ok(match py_key(key, Hashing::SetElement)? {"),
+ # prove_checkpoint_completions
+ ("prove-null-only-falsy", PV, "        Some(v) if py_truthy(v) => v.clone(),\n        _ => empty_object(),\n    };\n    let mut starts", "        Some(v) if !v.is_null() => v.clone(),\n        _ => empty_object(),\n    };\n    let mut starts"),
+ ("prove-no-starts", PV, "            starts.insert(checkpoint_id.clone(), s(start));\n", ""),
+ ("prove-verify-or", PV, "                && checkpoint_start_descendant(git, root, commit, &s(checkpoint_id), &starts)?,", "                || checkpoint_start_descendant(git, root, commit, &s(checkpoint_id), &starts)?,"),
+ ("prove-verify-claims-only", PV, "                && checkpoint_start_descendant(git, root, commit, &s(checkpoint_id), &starts)?,", ","),
+ ("prove-only-ignored", PV, "        if !only.is_null() && !py_in(&s(checkpoint_id), only)? {", "        if false && !py_in(&s(checkpoint_id), only)? {"),
+ ("prove-only-null-checked", PV, "        if !only.is_null() && !py_in(&s(checkpoint_id), only)? {", "        if !py_in(&s(checkpoint_id), only)? {"),
+ ("prove-no-descent-check", PV, "        if complete(entry)? {\n            let commit", "        if false {\n            let commit"),
+ ("prove-range-text", PV, "                 {base_commit}..HEAD carries", "                 {base_commit}...HEAD carries"),
+ ("prove-id-repr", PV, "    let id_text = py_str_value(&work_item_id);", "    let id_text = py_repr_value(&work_item_id);"),
+ ("prove-noid-claims", PV, "    dict_get(&items, work_item_id)?;\n    Ok(false)", "    dict_get(&items, work_item_id)?;\n    Ok(true)"),
+ ("prove-noid-no-items-get", PV, "    dict_get(&items, work_item_id)?;\n    Ok(false)", "    Ok(false)"),
+ ("prove-status-truthy", PV, "            Ok(py_eq(\n                py_get(entry, \"status\")?.unwrap_or(&Value::Null),\n                &s(\"COMPLETE\"),\n            ))", "            Ok(py_truthy(py_get(entry, \"status\")?.unwrap_or(&Value::Null)))"),
+ # op_verify
+ ("ov-malformed-active-ok", PV, "                    _ => true,\n                };\n                if terminal {", "                    _ => false,\n                };\n                if terminal {"),
+ ("ov-active-phase-unhashed", PV, "                    Value::Object(_) => in_str_frozenset(\n                        py_get(item, \"phase\")?.unwrap_or(&Value::Null),\n                        c::TERMINAL_PHASES,\n                    )?,", "                    Value::Object(_) => item[\"phase\"].as_str() == Some(\"MILESTONE_COMPLETE\"),"),
+ ("ov-terminal-items-proven", PV, "            if !work_item.is_object()\n                || in_str_frozenset(", "            if !work_item.is_object()\n                && in_str_frozenset("),
+ ("ov-items-unsorted", PV, "        sorted.sort_by(|a, b| a.0.cmp(b.0));\n", ""),
+ ("ov-complete-any-status", PV, "                        .is_some_and(|status| py_eq(status, &s(\"COMPLETE\")))", "                        .is_some()"),
+ ("ov-proven-separator", PV, "                format!(\" ({})\", proven.join(\", \"))", "                format!(\" ({})\", proven.join(\",\"))"),
+ ("ov-failures-separator", PV, "                failures.join(\"; \"),", "                failures.join(\", \"),"),
+ ("ov-record-lstat", PV, "    if std::fs::metadata(&record_path).is_err() {", "    if std::fs::symlink_metadata(&record_path).is_err() {"),
+ ("ov-record-dir-no-filename", PV, "let filename = (e.kind() == std::io::ErrorKind::IsADirectory).then_some(path);", "let filename: Option<&Path> = None;"),
+ ("ov-record-version-str", PV, "                            \"the installation record names {}, these scripts are {}\",\n                            py_repr_value(&version),", "                            \"the installation record names {}, these scripts are {}\",\n                            py_str_value(&version),"),
+ ("ov-ready-five", PV, "    let ready = checks[..4]", "    let ready = checks[..5]"),
+ ("ov-ready-three", PV, "    let ready = checks[..4]", "    let ready = checks[..3]"),
+ ("ov-healthy-counts-advisory", PV, "        k::ADVISORY_VERIFY_CHECKS.contains(&id) || !py_eq(&c[\"status\"], &s(\"fail\"))", "        !py_eq(&c[\"status\"], &s(\"fail\"))"),
+ ("ov-healthy-warn-fails", PV, "        k::ADVISORY_VERIFY_CHECKS.contains(&id) || !py_eq(&c[\"status\"], &s(\"fail\"))", "        k::ADVISORY_VERIFY_CHECKS.contains(&id) || py_eq(&c[\"status\"], &s(\"pass\"))"),
+ ("ov-gate-without-state", PV, "    let state_arg = state.clone().unwrap_or(Value::Null);", "    let state_arg = Value::Null;"),
+ ("ov-no-review-counts", PV, "                .and_then(|()| validate_review_round_counts(st).map_err(Error::Workflow));", ";"),
+ ("ov-config-file-ignored", PV, "            Some(cfg) => validate_config(cfg)\n                .map(|()| \"validate_config accepts the config\")", "            Some(_) => Ok(())\n                .map(|()| \"validate_config accepts the config\")"),
+ ("ov-gate-fail-propagates", PV, "        Err(e) if is_refusal(&e) => (\"fail\".to_owned(), refusal_detail(&e.into())),", "        Err(e) if false => (\"fail\".to_owned(), refusal_detail(&e.into())),"),
+ # validate_review_round_counts
+ ("rrc-null-only-falsy", RC, "    let work_items = match py_get(state, \"work_items\")? {\n        Some(v) if py_truthy(v) => v,", "    let work_items = match py_get(state, \"work_items\")? {\n        Some(v) if !v.is_null() => v,"),
+ ("rrc-join", RC, "                    problems.join(\"; \")", "                    problems.join(\", \")"),
+ ("rrc-id-str", RC, "                    py_repr_str(work_item_id),\n                    problems.join", "                    work_item_id,\n                    problems.join"),
+ ("rrc-last-item-wins", RC, "        if !problems.is_empty() {\n            return Err(WorkflowError::new(", "        if !problems.is_empty() && false {\n            return Err(WorkflowError::new("),
+ # the shim
+ ("ops-bytes-as-text", OPS, "                .map(Captured::Bytes)", "                .map(|b| Captured::Text(String::from_utf8_lossy(&b).into_owned()))"),
+ ("ops-none-detail", OPS, "            None => str_frame(\"NoneType: None\"),", "            None => str_frame(\"None\"),"),
+]

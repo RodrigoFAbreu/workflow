@@ -3605,6 +3605,8 @@ def pyast_walk(source, filename):
 # An exception argument is a JSON spec: null, {"class", "message"} (a Workflow or builtin
 # class), {"called_process": {"returncode", "cmd"}}, {"protocol_error": {"code", "message",
 # "native"}} or {"attach": <spec>, "attrs": {name: value}} (attributes set on it).
+# Slice P3: a called_process spec may carry "stdout"/"stderr": a str (text mode) or
+# {"bytes": <Latin-1 string>} (bytes mode); absent is None.
 
 import builtins as _builtins  # noqa: E402
 import datetime as _datetime  # noqa: E402
@@ -3639,6 +3641,14 @@ _SPEC_REFUSED_CLASSES = frozenset({
 })
 
 
+def _captured_of(spec):
+    """A `CalledProcessError`'s `stdout`/`stderr` (slice P3): `None`, a `str` (text mode) or
+    `{"bytes": <Latin-1 string>}` (bytes mode)."""
+    if isinstance(spec, dict):
+        return spec["bytes"].encode("latin-1")
+    return spec
+
+
 def _exception_of(spec):
     if spec is None:
         return None
@@ -3647,9 +3657,17 @@ def _exception_of(spec):
         return protocol.ProtocolError(p["code"], p["message"], _exception_of(p.get("native")))
     if "called_process" in spec:
         cp = spec["called_process"]
-        return _subprocess.CalledProcessError(cp["returncode"], cp["cmd"])
+        return _subprocess.CalledProcessError(cp["returncode"], cp["cmd"], output=_captured_of(cp.get("stdout")),
+                                              stderr=_captured_of(cp.get("stderr")))
     if "attach" in spec:
         exc = _exception_of(spec["attach"])
+        if isinstance(exc, _subprocess.CalledProcessError):
+            # setattr would replace what the spec built; Rust keeps the attribute aside (Carried).
+            refused = ("returncode", "cmd", "output", "stdout", "stderr")
+            for name in spec["attrs"]:
+                if name in refused:
+                    raise LookupError("attribute " + name + " of a called_process is outside the "
+                                      "exception-spec domain of the parity wrappers")
         for name, value in spec["attrs"].items():
             setattr(exc, name, value)
         return exc
@@ -3718,6 +3736,45 @@ def protocol_utc_now(epoch_seconds):
         return protocol._utc_now()
     finally:
         protocol.datetime = saved
+
+
+# --- workflow_protocol (port step 6, slice P3) -------------------------------
+# The state read and `verify`. Every `repo_root` is `Path(repo_root)`; a raised ProtocolError is
+# its JSON view, as in slice P2.
+
+import argparse as _argparse  # noqa: E402
+
+
+def protocol_read_state_and_config(repo_root):
+    return _protocol_call(lambda root: list(protocol.read_state_and_config(root)), Path(repo_root))
+
+
+def protocol_load_valid_state(repo_root):
+    return _protocol_call(protocol.load_valid_state, Path(repo_root))
+
+
+def protocol_default_version_check(repo_root, config, checks):
+    return protocol._default_version_check(Path(repo_root), config, checks)
+
+
+def protocol_refusal_detail(exc):
+    return protocol._refusal_detail(_exception_of(exc))
+
+
+def protocol_is_check_refusal(exc):
+    return protocol._is_check_refusal(_exception_of(exc))
+
+
+def protocol_checkpoint_start_descendant(repo_root, commit, checkpoint_id, starts):
+    return protocol._checkpoint_start_descendant(Path(repo_root), commit, checkpoint_id, starts)
+
+
+def protocol_prove_checkpoint_completions(work_item, repo_root, base_commit, only=None):
+    return protocol.prove_checkpoint_completions(work_item, Path(repo_root), base_commit, only)
+
+
+def protocol_op_verify(repo_root):
+    return protocol.op_verify(Path(repo_root), _argparse.Namespace())
 
 
 # --- workflow_state step 5g, part 2 ------------------------------------------------------------
@@ -4132,3 +4189,125 @@ def ps7_assert_plan_governing_version_sweep(repo_root, work_item_id, **kwargs):
 def ps7_assert_plan_artifact_declaration_coverage(repo_root, work_item_id, **kwargs):
     return workflow_state.assert_plan_artifact_declaration_coverage(
         Path(repo_root), work_item_id, **_ps7_paths(kwargs))
+
+# --- slice 5j: the config transforms, the registry generators and the artifact-declaration template --
+# `ps8_ordered_*` answer `json.dumps(result, indent=2)` (a `str`): the plain frame sorts the keys, this
+# one shows the order Python built them in. `block_import` makes `import workflow_backlog` fail with
+# the `ImportError` of a module that `sys.modules` maps to `None`.
+def _ps8_ordered(value):
+    import json as _json
+    return _json.dumps(value, indent=2)
+
+
+def _ps8_run(block_import, call):
+    import sys as _sys
+    if not block_import:
+        return call()
+    absent = object()
+    saved = _sys.modules.get("workflow_backlog", absent)
+    _sys.modules["workflow_backlog"] = None
+    try:
+        return call()
+    finally:
+        if saved is absent:
+            del _sys.modules["workflow_backlog"]
+        else:
+            _sys.modules["workflow_backlog"] = saved
+
+
+def ps8_ordered_build_activated_config(config, target_version="2.1"):
+    return _ps8_ordered(workflow_state.build_activated_config(config, target_version))
+
+
+def ps8_ordered_build_rolled_back_config(config, target_version="2.1"):
+    return _ps8_ordered(workflow_state.build_rolled_back_config(config, target_version))
+
+
+def ps8_ordered_generate_registry(work_item_id, plan_revision, checkpoints):
+    return _ps8_ordered(workflow_state.generate_registry(work_item_id, plan_revision, checkpoints))
+
+
+def ps8_ordered_generate_mapping(work_item_id, requirements, *, registry):
+    return _ps8_ordered(workflow_state.generate_mapping(work_item_id, requirements, registry=registry))
+
+
+def ps8_ordered__implementation_stage_default(work_item_type, own_artifacts_path, plan_path,
+                                               registry_path, mapping_path):
+    return _ps8_ordered(workflow_state._implementation_stage_default(
+        work_item_type, own_artifacts_path, plan_path, registry_path, mapping_path))
+
+
+def ps8__classify_declared_backlog(declarations, repo_root, block_import=False):
+    return _ps8_run(block_import, lambda: workflow_state._classify_declared_backlog(declarations, repo_root))
+
+
+def ps8_ordered__classify_declared_backlog(declarations, repo_root, block_import=False):
+    return _ps8_ordered(ps8__classify_declared_backlog(declarations, repo_root, block_import))
+
+
+def ps8_generate_artifacts_declarations(work_item_id, plan_path, registry_path, mapping_path,
+                                        *, work_item_type, repo_root=None, block_import=False):
+    return _ps8_run(block_import, lambda: workflow_state.generate_artifacts_declarations(
+        work_item_id, plan_path, registry_path, mapping_path,
+        work_item_type=work_item_type, repo_root=repo_root))
+
+
+def ps8_ordered_generate_artifacts_declarations(work_item_id, plan_path, registry_path, mapping_path,
+                                                *, work_item_type, repo_root=None, block_import=False):
+    return _ps8_ordered(ps8_generate_artifacts_declarations(
+        work_item_id, plan_path, registry_path, mapping_path,
+        work_item_type=work_item_type, repo_root=repo_root, block_import=block_import))
+
+
+# --- slice 5k: the checkpoint transitions (ps9_*) ------------------------------------------------
+import json as _ps9_json  # noqa: E402
+
+
+def _ps9_held():
+    return [list(h) for h in ws.held_primitives()]
+
+
+def ps9__primitive_held(steps):
+    """Runs `steps` against the process's held-set (`pure_state_ops9.rs` names the step kinds);
+    answers `{log, raised, after}`."""
+    log = []
+
+    def run(steps):
+        for step in steps:
+            if "note" in step:
+                ws._note_primitive_acquired(*step["note"])
+            elif "drop" in step:
+                ws._note_primitive_released(*step["drop"])
+            elif "with" in step:
+                with ws._primitive_held(*step["with"]):
+                    run(step.get("body", []))
+            elif "raise" in step:
+                raise RuntimeError(step["raise"])
+            elif "snap" in step:
+                log.append(_ps9_held())
+
+    try:
+        run(steps)
+        raised = None
+    except RuntimeError as exc:
+        raised = str(exc)
+    return {"log": log, "raised": raised, "after": _ps9_held()}
+
+
+def ps9_transition_checkpoint_in_progress(state, work_item_id, checkpoint_id, start_commit, now):
+    return _ps9_json.dumps(
+        ws.transition_checkpoint_in_progress(state, work_item_id, checkpoint_id, start_commit, now), indent=2)
+
+
+def ps9_complete_checkpoint(state, work_item_id, checkpoint_id, registry, now, repo_root="."):
+    return _g5c_in_fixed_tmp(lambda: _ps9_json.dumps(ws.complete_checkpoint(
+        state, work_item_id, checkpoint_id, registry, now, repo_root=Path(repo_root)), indent=2))
+
+
+def ps9_enter_self_reviewing_implementation(state, work_item_id, registry, now):
+    try:
+        new_state = ws.enter_self_reviewing_implementation(state, work_item_id, registry, now)
+    except ws.IncompleteCheckpointsForSelfReviewError as exc:
+        return {"raised": "%s: %s" % (type(exc).__name__, exc),
+                "outstanding_checkpoint_id": exc.outstanding_checkpoint_id}
+    return {"same": new_state is state, "state": _ps9_json.dumps(new_state, indent=2)}

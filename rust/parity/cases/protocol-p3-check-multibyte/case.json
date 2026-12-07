@@ -1,0 +1,21 @@
+{
+  "id": "protocol-p3-check-multibyte",
+  "kind": "function",
+  "description": "multibyte",
+  "function": {
+    "python": "workflow_protocol._check",
+    "rust_op": "protocol._check",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "é",
+    "warn",
+    "２ 😀"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

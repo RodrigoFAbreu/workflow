@@ -1,0 +1,27 @@
+{
+  "id": "ps5j-build-rolled-back-config-default-dict-to-21",
+  "kind": "function",
+  "description": "default-dict-to-21",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_build_rolled_back_config",
+    "rust_op": "pure_state.ordered_build_rolled_back_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "default_workflow_version": {
+        "a": 1
+      },
+      "supported_versions": [
+        "1"
+      ]
+    },
+    "2.1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

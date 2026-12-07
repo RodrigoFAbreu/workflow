@@ -230,6 +230,22 @@ impl WorkflowError {
         )
     }
 
+    /// `IncompleteCheckpointsForSelfReviewError(message, outstanding_checkpoint_id=<any registry
+    /// id>)`: the attribute keeps the id as the registry wrote it (an `int` stays an `int`).
+    pub fn incomplete_checkpoints_for_self_review_with_id(
+        message: impl Into<String>,
+        outstanding_checkpoint_id: Value,
+    ) -> Self {
+        Self::build(
+            "IncompleteCheckpointsForSelfReviewError",
+            message.into(),
+            vec![(
+                "outstanding_checkpoint_id",
+                Attr::Json(outstanding_checkpoint_id),
+            )],
+        )
+    }
+
     /// `CheckpointOriginationUnprovableError(message, evidence=...)`.
     pub fn checkpoint_origination_unprovable(message: impl Into<String>, evidence: Value) -> Self {
         Self::build(

@@ -1,0 +1,29 @@
+{
+  "id": "protocol-p3-refusal-detail-cp-no-stderr",
+  "kind": "function",
+  "description": "cp-no-stderr",
+  "function": {
+    "python": "parity_wrappers.protocol_refusal_detail",
+    "rust_op": "protocol._refusal_detail",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "called_process": {
+        "returncode": 128,
+        "cmd": [
+          "git",
+          "log",
+          "--format=%H",
+          "x..HEAD"
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

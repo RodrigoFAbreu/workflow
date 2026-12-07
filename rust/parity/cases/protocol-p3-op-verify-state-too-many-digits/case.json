@@ -1,0 +1,19 @@
+{
+  "id": "protocol-p3-op-verify-state-too-many-digits",
+  "kind": "function",
+  "description": "state-too-many-digits",
+  "function": {
+    "python": "parity_wrappers.protocol_op_verify",
+    "rust_op": "protocol.op_verify",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

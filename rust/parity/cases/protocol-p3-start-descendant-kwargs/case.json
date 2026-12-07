@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p3-start-descendant-kwargs",
+  "kind": "function",
+  "description": "kwargs",
+  "function": {
+    "python": "parity_wrappers.protocol_checkpoint_start_descendant",
+    "rust_op": "protocol._checkpoint_start_descendant",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "repo_root": ".",
+    "commit": "c",
+    "checkpoint_id": "CP1",
+    "starts": {}
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

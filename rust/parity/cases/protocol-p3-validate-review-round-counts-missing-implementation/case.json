@@ -1,0 +1,27 @@
+{
+  "id": "protocol-p3-validate-review-round-counts-missing-implementation",
+  "kind": "function",
+  "description": "missing-implementation",
+  "function": {
+    "python": "workflow_state.validate_review_round_counts",
+    "rust_op": "protocol.validate_review_round_counts",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "wi": {
+          "review_round_counts": {
+            "plan": null
+          }
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p3-refusal-detail-invalid-counts",
+  "kind": "function",
+  "description": "invalid-counts",
+  "function": {
+    "python": "parity_wrappers.protocol_refusal_detail",
+    "rust_op": "protocol._refusal_detail",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "class": "InvalidReviewRoundCountsError",
+      "message": "work_items['wi']: x"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ps5k-complete-wrong-registry-and-revision",
+  "kind": "function",
+  "description": "wrong-registry-and-revision",
+  "function": {
+    "python": "parity_wrappers.ps9_complete_checkpoint",
+    "rust_op": "pure_state.complete_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "phase": "IMPLEMENTING",
+          "checkpoints": {},
+          "state_revision": "x"
+        }
+      }
+    },
+    "w",
+    "C1",
+    {
+      "checkpoints": 5
+    },
+    "n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
