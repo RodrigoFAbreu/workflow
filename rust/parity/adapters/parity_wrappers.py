@@ -4170,7 +4170,7 @@ def ps8_ordered_generate_registry(work_item_id, plan_revision, checkpoints):
     return _ps8_ordered(workflow_state.generate_registry(work_item_id, plan_revision, checkpoints))
 
 
-def ps8_ordered_generate_mapping(work_item_id, requirements, registry):
+def ps8_ordered_generate_mapping(work_item_id, requirements, *, registry):
     return _ps8_ordered(workflow_state.generate_mapping(work_item_id, requirements, registry=registry))
 
 
@@ -4189,13 +4189,14 @@ def ps8_ordered__classify_declared_backlog(declarations, repo_root, block_import
 
 
 def ps8_generate_artifacts_declarations(work_item_id, plan_path, registry_path, mapping_path,
-                                        work_item_type, repo_root=None, block_import=False):
+                                        *, work_item_type, repo_root=None, block_import=False):
     return _ps8_run(block_import, lambda: workflow_state.generate_artifacts_declarations(
         work_item_id, plan_path, registry_path, mapping_path,
         work_item_type=work_item_type, repo_root=repo_root))
 
 
 def ps8_ordered_generate_artifacts_declarations(work_item_id, plan_path, registry_path, mapping_path,
-                                                work_item_type, repo_root=None, block_import=False):
+                                                *, work_item_type, repo_root=None, block_import=False):
     return _ps8_ordered(ps8_generate_artifacts_declarations(
-        work_item_id, plan_path, registry_path, mapping_path, work_item_type, repo_root, block_import))
+        work_item_id, plan_path, registry_path, mapping_path,
+        work_item_type=work_item_type, repo_root=repo_root, block_import=block_import))

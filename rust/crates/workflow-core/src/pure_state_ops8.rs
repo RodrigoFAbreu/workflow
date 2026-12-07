@@ -9,7 +9,9 @@
 //!
 //! `repo_root` arrives as a string (a path relative to the case's working tree, or `null`); any
 //! other JSON value is a root `Path()` cannot be built from. `block_import` stands for the
-//! `ImportError` of `import workflow_backlog` (the wrapper blocks the module in `sys.modules`).
+//! `ImportError` of `import workflow_backlog` (the wrapper blocks the module in `sys.modules`): the
+//! Rust functions cannot fail that import, so these ops raise its error themselves, where Python
+//! reaches the import.
 
 use serde_json::Value;
 
@@ -94,27 +96,45 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
         ),
         "_classify_declared_backlog" => {
             let root = c.value(a1, "repo_root")?;
-            answer(
-                ordered,
-                decl::classify_declared_backlog(
-                    c.value(a0, "declarations")?.clone(),
+            let declarations = c.value(a0, "declarations")?.clone();
+            // the import is the function's first step
+            let result = match blocked_import(c)? {
+                Some(exc) => Err(decl::backlog_script_unavailable(exc)),
+                None => decl::classify_declared_backlog(
+                    declarations,
                     root.as_str().map(std::path::Path::new),
-                    blocked_import(c)?,
                 ),
-            )
+            };
+            answer(ordered, result)
         }
-        "generate_artifacts_declarations" => answer(
-            ordered,
-            decl::generate_artifacts_declarations(
-                c.value(a0, "work_item_id")?,
-                c.value(a1, "plan_path")?,
+        "generate_artifacts_declarations" => {
+            let (id, plan) = (c.value(a0, "work_item_id")?, c.value(a1, "plan_path")?);
+            let (registry, mapping) = (
                 c.value(a2, "registry_path")?,
                 c.value(Some(3), "mapping_path")?,
-                c.value(None, "work_item_type")?,
-                c.get(None, "repo_root").filter(|v| !v.is_null()),
-                blocked_import(c)?,
-            ),
-        ),
+            );
+            let work_item_type = c.value(None, "work_item_type")?;
+            let generate = |repo_root| {
+                decl::generate_artifacts_declarations(
+                    id,
+                    plan,
+                    registry,
+                    mapping,
+                    work_item_type,
+                    repo_root,
+                )
+            };
+            let repo_root = c.get(None, "repo_root").filter(|v| !v.is_null());
+            // the import runs last, in `_classify_declared_backlog`, and only for a `repo_root`:
+            // the template is built (or refused) first
+            let result = match (blocked_import(c)?, repo_root) {
+                (Some(exc), Some(_)) => {
+                    generate(None).and_then(|_| Err(decl::backlog_script_unavailable(exc)))
+                }
+                _ => generate(repo_root),
+            };
+            answer(ordered, result)
+        }
         _ => return Ok(None),
     };
     Ok(Some(frame))

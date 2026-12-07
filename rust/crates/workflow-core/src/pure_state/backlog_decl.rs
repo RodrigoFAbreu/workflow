@@ -9,7 +9,24 @@
 //! invalid declaration), so the text of a problem never reaches a caller and only whether there is
 //! one is ported. The single exception is a config the reader refuses and Python reads
 //! (`DIV-FLOAT`, `DIV-LONE-SURROGATE`, `DIV-NESTING`): the refusal is a `ValueError` here.
+//!
+//! This is a partial port, complete only for that one caller. A later port of the rest of
+//! `workflow_backlog.py` (`check_declaration_conflict`, the backlog commands) that reuses it must add
+//! what this module leaves out, because there the text of a problem reaches the user:
+//! - `path_has_problem` answers only whether `path_problem` returns a message, not the message: the
+//!   failing part, `exc.strerror`, and which of "differs in case from the name on disk" and "is a
+//!   symbolic link" applies are not kept.
+//! - `load_declaration` (line 781) is folded into `declared_paths` and checks in another order:
+//!   both type checks run before both path checks, where Python checks `file` fully (type, then
+//!   path) and then `roadmap` (lines 797 to 802). The order is unobservable while the answer is
+//!   only `[]`.
+//! - `conflict_error` builds the `BacklogError` without its `next_step` (lines 855 and 856), which
+//!   no frame of `_classify_declared_backlog` shows.
+//!
+//! When these are added, the check-order and message mutants of `path_has_problem` and
+//! `declared_paths` have to be run again: they are unobservable now.
 
+use std::ffi::OsStr;
 use std::fs;
 use std::os::unix::ffi::OsStrExt;
 use std::path::Path;
@@ -17,8 +34,9 @@ use std::path::Path;
 use serde_json::Value;
 
 use crate::errors::WorkflowError;
-use crate::pyfmt::ops::{py_get, py_iter, PySet};
+use crate::pyfmt::ops::{py_get, py_iter};
 use crate::pyfmt::os::{py_join, py_normalize, read_text};
+use crate::pyfmt::setorder::frozenset_of;
 use crate::pyjson::{loads, LoadsError};
 
 /// `CONFIG_REL`.
@@ -33,6 +51,12 @@ pub const REPRESENTATIVE_ITEM_PAGE: &str = "docs/items/x.md";
 /// `os.lstat(path)` failing with something other than `FileNotFoundError` (`ENOENT`).
 fn lstat_not_found(error: &std::io::Error) -> bool {
     error.raw_os_error() == Some(2)
+}
+
+/// `part in os.listdir(current)` for one listed name: the bytes are equal. A name that is not UTF-8
+/// (`surrogateescape` in Python) never equals a `str` part, and no case folding applies.
+fn is_listed_name(name: &OsStr, part: &str) -> bool {
+    name.as_bytes() == part.as_bytes()
 }
 
 /// `path_problem(repo_root, rel) is not None` for a `str` `rel`: the path is not repository-relative
@@ -69,16 +93,20 @@ pub fn path_has_problem(repo_root: &Path, rel: &str) -> bool {
             Err(e) if lstat_not_found(&e) => return false,
             Err(_) => return true,
         }
-        match fs::read_dir(&current) {
-            Ok(entries) => {
-                let listed = entries
-                    .filter_map(Result::ok)
-                    .any(|e| e.file_name().as_bytes() == part.as_bytes());
-                if !listed {
-                    return true;
-                }
-            }
+        let entries = match fs::read_dir(&current) {
+            Ok(entries) => entries,
             Err(_) => return true,
+        };
+        // `os.listdir` reads every entry: a failed entry must fail the listing
+        let mut listed = false;
+        for entry in entries {
+            let Ok(entry) = entry else {
+                return true;
+            };
+            listed |= is_listed_name(&entry.file_name(), part);
+        }
+        if !listed {
+            return true;
         }
         current = py_join(&current, Path::new(part));
     }
@@ -205,23 +233,26 @@ pub fn protected_conflicts(
             Some(h) if truthy(h) => h,
             _ => &empty,
         };
-        let listed = |key: &str| -> Result<Vec<Value>, WorkflowError> {
+        // `half.get(key) or ()`
+        let listed = |key: &str| -> Result<Value, WorkflowError> {
             match py_get(half, key)? {
-                Some(v) if truthy(v) => py_iter(v),
-                _ => Ok(Vec::new()),
+                Some(v) if truthy(v) => Ok(v.clone()),
+                _ => Ok(Value::Array(Vec::new())),
             }
         };
-        let exact = PySet::of(&listed("protected_paths")?)?;
-        let prefixes = listed("protected_prefixes")?;
+        // `set(...)`: iterated in CPython's slot order when no member is a `str`, else in document
+        // order (DIV-HASH-SEED-ORDER), which decides the operands of `sorted`'s `TypeError`
+        let exact = frozenset_of(&listed("protected_paths")?)?;
+        let prefixes = py_iter(&listed("protected_prefixes")?)?;
         for path in paths {
-            let direct = exact.contains(&Value::String(path.clone()))?;
+            let direct = exact.contains(&Value::String(path.clone()));
             if direct || (!prefixes.is_empty() && starts_with_any(path, &prefixes)?) {
                 found.push((stage.to_owned(), path.clone()));
             }
         }
         if under_pages {
             // an item page can be any file under the prefix, not only the representative one
-            let sorted = crate::pyfmt::ops::py_sorted(exact.items())?;
+            let sorted = crate::pyfmt::ops::py_sorted(&exact.order())?;
             for path in &sorted {
                 if under_detail_prefix(path)? {
                     let pair = (
@@ -350,9 +381,78 @@ mod tests {
     }
 
     #[test]
+    fn a_name_lstat_finds_and_the_listing_lacks_is_a_problem() {
+        // Python's line 430 on a case-sensitive file system: `/proc/<tid>` of a thread that is not
+        // the process's leader exists for `lstat` and is not listed in `/proc`
+        let (tx, rx) = std::sync::mpsc::channel::<String>();
+        let (stop_tx, stop_rx) = std::sync::mpsc::channel::<()>();
+        let handle = std::thread::spawn(move || {
+            let link = fs::read_link("/proc/thread-self").unwrap();
+            let tid = link.file_name().unwrap().to_str().unwrap().to_owned();
+            tx.send(tid).unwrap();
+            let _ = stop_rx.recv();
+        });
+        let tid = rx.recv().unwrap();
+        let pid = std::process::id().to_string();
+        assert_ne!(tid, pid);
+        assert!(fs::symlink_metadata(format!("/proc/{tid}")).is_ok());
+        assert!(path_has_problem(Path::new("/proc"), &tid));
+        assert!(path_has_problem(Path::new("/proc"), &format!("{tid}/comm")));
+        assert!(!path_has_problem(
+            Path::new("/proc"),
+            &format!("{pid}/comm")
+        ));
+        stop_tx.send(()).unwrap();
+        handle.join().unwrap();
+    }
+
+    #[test]
+    fn a_listed_name_matches_only_byte_for_byte() {
+        use std::os::unix::ffi::OsStrExt;
+        assert!(is_listed_name(OsStr::new("Backlog.yaml"), "Backlog.yaml"));
+        assert!(!is_listed_name(OsStr::new("Backlog.yaml"), "backlog.yaml"));
+        assert!(!is_listed_name(OsStr::new("STRASSE"), "straße"));
+        // a name that is not UTF-8 equals no `str`, not even its lossy decoding
+        assert!(!is_listed_name(OsStr::from_bytes(b"a\xff"), "a\u{fffd}"));
+        assert!(!is_listed_name(OsStr::new("ab"), "a"));
+    }
+
+    #[test]
+    fn sorted_protected_paths_follow_the_set_order() {
+        let sorted_error = |members: Value| {
+            let declaration = json!({"plan_stage": {"protected_paths": members}});
+            protected_conflicts(&[REPRESENTATIVE_ITEM_PAGE.to_owned()], &declaration)
+                .unwrap_err()
+                .frame_text()
+        };
+        // no `str`: CPython's slot order, `None` (slot 0) before `1` (slot 1), whatever the order
+        // of the list
+        for members in [json!([1, null]), json!([null, 1])] {
+            assert_eq!(
+                sorted_error(members),
+                "TypeError: '<' not supported between instances of 'int' and 'NoneType'"
+            );
+        }
+        assert_eq!(
+            sorted_error(json!([true, null])),
+            "TypeError: '<' not supported between instances of 'bool' and 'NoneType'"
+        );
+        // a `str` among them: document order (DIV-HASH-SEED-ORDER), so the list's order decides
+        assert_eq!(
+            sorted_error(json!(["docs/items/a.md", 1])),
+            "TypeError: '<' not supported between instances of 'int' and 'str'"
+        );
+        assert_eq!(
+            sorted_error(json!([1, "docs/items/a.md"])),
+            "TypeError: '<' not supported between instances of 'str' and 'int'"
+        );
+    }
+
+    #[test]
     fn item_pages_are_looked_for_only_when_a_probed_path_is_under_the_prefix() {
-        // `_classify_declared_backlog` always probes `docs/items/x.md`, so the parity cases cannot
-        // reach the other branch; Python's other caller (`check_declaration_conflict`) can
+        // both Python callers probe `docs/items/x.md` (`_classify_declared_backlog` and
+        // `check_declaration_conflict`, line 871), so neither reaches the other branch; this test
+        // covers it for the function's own contract
         let declaration = json!({"plan_stage": {
             "protected_paths": ["docs/items/a.md"], "protected_prefixes": ["docs/items/sub/"]}});
         let outside = vec!["docs/backlog.yaml".to_owned()];

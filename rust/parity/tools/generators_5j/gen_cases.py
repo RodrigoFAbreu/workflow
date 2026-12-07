@@ -592,6 +592,9 @@ DECLS = {
     "protected-paths-none-member": decl(plan_stage={"protected_paths": [None]}),
     "protected-paths-two-ints-items": decl(plan_stage={"protected_paths": [2, 1]}),
     "protected-paths-bool-int": decl(plan_stage={"protected_paths": [True, 1]}),
+    # no `str`: `sorted` meets the set in CPython's slot order (`None` first), not the list's
+    "protected-paths-int-none": decl(plan_stage={"protected_paths": [1, None]}),
+    "protected-paths-true-none": decl(plan_stage={"protected_paths": [True, None]}),
     "protected-prefixes-int-member": decl(implementation_stage={"protected_prefixes": [1]}),
     "protected-prefixes-int-after-match": decl(implementation_stage={"protected_prefixes": ["docs/", 1]}),
     "protected-prefixes-int-before-match": decl(implementation_stage={"protected_prefixes": [1, "docs/"]}),

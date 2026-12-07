@@ -247,21 +247,13 @@ fn setdefault_on(value: &mut Value, key: &str, justification: &str) -> Result<()
 /// `declaration_conflict`), then classify the declared `file`, `roadmap` and `docs/items/` as
 /// excluded at both stages. Undeclared or invalid: `declarations` unchanged.
 ///
-/// `import_error` is the text of the `ImportError` that `import workflow_backlog` raised
-/// (`BacklogScriptUnavailableError`, `declaration_invalid`); in the Rust program the code is part
-/// of the crate and the import cannot fail, so the argument only exists for the parity cases.
-/// `repo_root` is `None` for a value `Path()` cannot be built from.
+/// `repo_root` is `None` for a value `Path()` cannot be built from. Python's first step, `import
+/// workflow_backlog`, cannot fail here (the code is part of the crate): see
+/// [`backlog_script_unavailable`].
 pub fn classify_declared_backlog(
     mut declarations: Value,
     repo_root: Option<&Path>,
-    import_error: Option<&str>,
 ) -> Result<Value, WorkflowError> {
-    if let Some(exc) = import_error {
-        return Err(WorkflowError::backlog_script_unavailable(format!(
-            "declaration_invalid: scripts/workflow_backlog.py cannot be imported ({exc}); \
-             restore the script or remove the `backlog` key"
-        )));
-    }
     let paths = declared_paths(repo_root)?;
     if paths.is_empty() {
         return Ok(declarations);
@@ -288,6 +280,17 @@ pub fn classify_declared_backlog(
     Ok(declarations)
 }
 
+/// The `BacklogScriptUnavailableError` (`declaration_invalid`) of `_classify_declared_backlog` when
+/// `import workflow_backlog` fails with the `ImportError` text `exc`. Parity only: in the Rust
+/// program the code is part of the crate and the import cannot fail, so only the parity ops of
+/// `pure_state_ops8` raise it, to reach the Python branch.
+pub fn backlog_script_unavailable(exc: &str) -> WorkflowError {
+    WorkflowError::backlog_script_unavailable(format!(
+        "declaration_invalid: scripts/workflow_backlog.py cannot be imported ({exc}); \
+         restore the script or remove the `backlog` key"
+    ))
+}
+
 /// `generate_artifacts_declarations(work_item_id, plan_path, registry_path, mapping_path, *,
 /// work_item_type, repo_root=None)`. `repo_root` is `None` when the argument is absent or `None`.
 #[allow(clippy::too_many_arguments)]
@@ -298,7 +301,6 @@ pub fn generate_artifacts_declarations(
     mapping_path: &Value,
     work_item_type: &Value,
     repo_root: Option<&Value>,
-    import_error: Option<&str>,
 ) -> Result<Value, WorkflowError> {
     validate_work_item_id(work_item_id)?;
     validate_work_item_type(work_item_type)?;
@@ -389,7 +391,7 @@ pub fn generate_artifacts_declarations(
     });
     if let Some(root) = repo_root {
         let root = root.as_str().map(Path::new);
-        declarations = classify_declared_backlog(declarations, root, import_error)?;
+        declarations = classify_declared_backlog(declarations, root)?;
     }
     Ok(declarations)
 }
@@ -405,7 +407,6 @@ mod tests {
             &json!("docs/registry.json"),
             &json!("docs/mapping.json"),
             &json!(kind),
-            None,
             None,
         )
         .unwrap()
@@ -480,7 +481,6 @@ mod tests {
             &json!("m.json"),
             &json!("process"),
             None,
-            None,
         )
         .unwrap();
         let excluded = d["plan_stage"]["excluded_paths"].as_object().unwrap();
@@ -491,7 +491,7 @@ mod tests {
     #[test]
     fn bad_arguments_are_the_exception_python_raises_first() {
         let call = |id: Value, plan: Value, kind: Value| {
-            generate_artifacts_declarations(&id, &plan, &json!("r"), &json!("m"), &kind, None, None)
+            generate_artifacts_declarations(&id, &plan, &json!("r"), &json!("m"), &kind, None)
                 .unwrap_err()
                 .frame_text()
         };
@@ -530,7 +530,7 @@ mod tests {
             r#"{"backlog": {"file": "docs/backlog.yaml"}}"#,
         )
         .unwrap();
-        let d = classify_declared_backlog(declare("process"), Some(&root), None).unwrap();
+        let d = classify_declared_backlog(declare("process"), Some(&root)).unwrap();
         for stage in ["plan_stage", "implementation_stage"] {
             let half = &d[stage];
             assert_eq!(
@@ -544,11 +544,10 @@ mod tests {
         }
         let mut protecting = declare("process");
         protecting["plan_stage"]["protected_paths"] = json!(["docs/backlog.yaml"]);
-        let e = classify_declared_backlog(protecting, Some(&root), None).unwrap_err();
+        let e = classify_declared_backlog(protecting, Some(&root)).unwrap_err();
         assert_eq!(e.class(), "BacklogError");
-        let blocked = classify_declared_backlog(declare("process"), Some(&root), Some("x"));
         assert_eq!(
-            blocked.unwrap_err().class(),
+            backlog_script_unavailable("x").class(),
             "BacklogScriptUnavailableError"
         );
     }

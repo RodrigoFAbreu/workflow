@@ -9,7 +9,7 @@ register pins (a non-`str` hashable path, a float in a file) are not drawn. Need
 (`cargo build`, or PARITY_RUST_TARGET); reads the installed `scripts/` of this checkout. Prints the
 mismatch count and the outcome kinds; N is at most 20,000; wrap the run in `timeout` and the D-013 cap.
 Usage: [FUZZ_MISTYPE=0.1] fuzz.py FAMILY N SEED   (FAMILY: cfg md reg map decl backlog)"""
-import copy, json, os, pathlib, random, shutil, subprocess, sys, tempfile
+import copy, json, os, pathlib, random, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 REPO = pathlib.Path(__file__).resolve().parents[4]
 sys.path[:0] = [str(REPO / "scripts"), str(REPO / "rust/parity/adapters")]
@@ -208,13 +208,21 @@ bad = 0
 kinds = {}
 
 
+UNORDERABLE = re.compile(rb"#exception\nTypeError: '<' not supported between instances of '(\w+)' and '(\w+)'$")
+
+
+def str_unorderable(frame):
+    m = UNORDERABLE.match(frame)
+    return m is not None and b"str" in m.groups()
+
+
 def report(item, a, b):
     global bad
     kinds[a.split(b"\n", 1)[0].decode()] = kinds.get(a.split(b"\n", 1)[0].decode(), 0) + 1
     # a `sorted()` of a set that mixes `str` with another type raises a TypeError whose operand order
-    # follows the str hash seed (DIV-HASH-SEED-ORDER): only the error class is compared
-    unorderable = b"#exception\nTypeError: '<' not supported between instances of"
-    if a.startswith(unorderable) and b.startswith(unorderable):
+    # follows the str hash seed (DIV-HASH-SEED-ORDER): only the error class is compared, and only
+    # when one operand of both is a `str` (a set without a `str` follows the slot order exactly)
+    if str_unorderable(a) and str_unorderable(b):
         kinds["unorderable"] = kinds.get("unorderable", 0) + 1
     elif a != b:
         bad += 1
