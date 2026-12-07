@@ -1381,8 +1381,39 @@ mod tests {
             .ends_with(&format!("'{}'", d.join("out/d").display())));
     }
 
+    /// The peak (`VmHWM`) is per process, and the other tests of this binary
+    /// run in parallel threads, so the extraction runs alone in a child: the
+    /// test binary run again on just `peak_of_a_stream_child`.
     #[test]
     fn a_stream_is_read_as_far_as_the_reader_goes_and_no_further() {
+        let out = std::process::Command::new(std::env::current_exe().unwrap())
+            .args([
+                "--exact",
+                "pyfmt::tarfile::tests::peak_of_a_stream_child",
+                "--test-threads=1",
+                "--nocapture",
+            ])
+            .env("WORKFLOW_CORE_TARFILE_PEAK_CHILD", "1")
+            .output()
+            .unwrap();
+        let stdout = String::from_utf8_lossy(&out.stdout);
+        assert!(
+            out.status.success(),
+            "child failed: {stdout}{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        // the child must really have run, not been filtered out
+        assert!(
+            stdout.contains("peak-child-ran"),
+            "child did not run: {stdout}"
+        );
+    }
+
+    #[test]
+    fn peak_of_a_stream_child() {
+        if std::env::var_os("WORKFLOW_CORE_TARFILE_PEAK_CHILD").is_none() {
+            return;
+        }
         // 150 MB of zeros after the end-of-archive blocks, in a 146 KB file
         let case = Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("../../parity/cases/fp-man-archived-rv-bomb-trailing-zeros/input/arc.tar.gz");
@@ -1395,6 +1426,7 @@ mod tests {
             .find_map(|l| l.strip_prefix("VmHWM:"))
             .and_then(|v| v.trim().trim_end_matches("kB").trim().parse().ok())
             .unwrap();
+        println!("peak-child-ran {hwm_kb} kB");
         assert!(hwm_kb < 100_000, "peak {hwm_kb} kB");
     }
 
