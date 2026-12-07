@@ -1,0 +1,31 @@
+{
+  "id": "ps5p-build-policy-evidence-wrong-evaluation-zero",
+  "kind": "function",
+  "description": "wrong-evaluation-zero",
+  "function": {
+    "python": "parity_wrappers.ps14_build_policy_evidence",
+    "rust_op": "pure_state.build_policy_evidence",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "work_items": {},
+      "gate_policy_adoption": {
+        "adopted_at": "2026-01-02T00:00:00Z",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "by": "x"
+      }
+    },
+    0
+  ],
+  "kwargs": {
+    "now": "2026-12-07T00:00:00Z"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

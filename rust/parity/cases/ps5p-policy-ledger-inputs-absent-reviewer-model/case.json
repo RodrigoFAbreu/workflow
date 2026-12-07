@@ -1,0 +1,25 @@
+{
+  "id": "ps5p-policy-ledger-inputs-absent-reviewer-model",
+  "kind": "function",
+  "description": "absent-reviewer-model",
+  "function": {
+    "python": "parity_wrappers.ps14_policy_ledger_inputs",
+    "rust_op": "pure_state.policy_ledger_inputs",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "bundle_id": "b",
+      "verdict": "APPROVE",
+      "round": 2,
+      "verdict_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "run_ref": "r"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
