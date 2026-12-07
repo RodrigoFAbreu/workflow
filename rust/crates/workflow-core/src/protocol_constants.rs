@@ -10,7 +10,7 @@
 use crate::pyconst::Lit;
 
 /// `workflow_protocol.WORKFLOW_RELEASE` (str).
-pub const WORKFLOW_RELEASE: &str = "2.29.20";
+pub const WORKFLOW_RELEASE: &str = "2.29.21";
 
 /// `workflow_protocol.PROTOCOL_NAME` (str).
 pub const PROTOCOL_NAME: &str = "workflow-orchestration";
