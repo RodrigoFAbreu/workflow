@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Per-case Python branch arcs (sys.monitoring: branch directions, line hits, raise sites by
-exception class and message template) of the functions slice 5l ports (and `build_approval_record`, `normalize_plan_review_stages`, which they call), plus the json.dumps
+exception class and message template) of the functions slice 5l ports, of `build_approval_record` and of the helpers they call (`NAMES`: the approval record's
+validation, the confirmation checks, `incomplete_children`, `default_work_item`, the ledger normalisation), plus the json.dumps
 outcome of the result, over the `ps5l-*` cases of CASESDIR. Each case runs in its own temp cwd
 (under TMPDIR: set it outside the repository) with its repo fixture, under the harness's hermetic
 git environment. Writes {case id: [arcs]} to OUT.json and prints the number of distinct arcs.
@@ -16,7 +17,9 @@ import parity_wrappers as w
 import parity as harness
 
 NAMES = """import_legacy_work_item retire_legacy_work_item migrate_plan_review_stage_keys build_approval_record
-normalize_plan_review_stages _normalize_plan_review_stage_key""".split()
+normalize_plan_review_stages _normalize_plan_review_stage_key
+validate_approval_record _describe_malformed_review_content_manifest_shape validate_policy_satisfied_confirmation
+validate_user_only_confirmation incomplete_children default_work_item""".split()
 
 
 def codes(code):

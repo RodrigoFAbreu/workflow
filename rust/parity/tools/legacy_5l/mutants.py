@@ -4,10 +4,12 @@ exercise it (a mutant is run against those cases first); `EQUIVALENT` lists the 
 slice document) to change no output over the whole parity domain."""
 D = "rust/crates/workflow-core/src/"
 LI = D + "pure_state/legacy_items.rs"
+VL = D + "pure_state/validate_leaf.rs"
 OP = D + "pure_state_ops10.rs"
 O8 = D + "pure_state_ops8.rs"
 GROUPS = {
     LI: ["import", "retire", "migrate"],
+    VL: ["import"],
     OP: [""],
     O8: [""],
 }
@@ -26,6 +28,11 @@ M = [
  ("rec-waived-reversed", LI, '                .iter()\n                .map(|g| Value::from(*g))', '                .iter()\n                .rev()\n                .map(|g| Value::from(*g))'),
  ("rec-policy-evidence-always", LI, "    if !a.policy_evidence.is_null() {", "    if true {"),
  ("rec-policy-evidence-never", LI, "    if !a.policy_evidence.is_null() {", "    if false {"),
+ ("rec-policy-evidence-true", LI, '        put("policy_evidence", a.policy_evidence.clone());', '        put("policy_evidence", Value::Bool(true));'),
+ ("rec-policy-evidence-before-recorded-at", LI, '    put("recorded_at", a.now.clone());\n    if !a.policy_evidence.is_null() {\n        put("policy_evidence", a.policy_evidence.clone());\n    }',
+  '    if !a.policy_evidence.is_null() {\n        put("policy_evidence", a.policy_evidence.clone());\n    }\n    put("recorded_at", a.now.clone());'),
+ ("rec-bundle-manifest-swapped", LI, '    put("reviewed_bundle_id", a.reviewed_bundle_id.clone());', '    put("reviewed_bundle_id", a.review_content_manifest.clone());'),
+ ("rec-manifest-bundle-swapped", LI, '    put("review_content_manifest", a.review_content_manifest.clone());', '    put("review_content_manifest", a.reviewed_bundle_id.clone());'),
  ("rec-not-validated", LI, "    validate_approval_record(&record, a.stage)?;\n    Ok(record)", "    Ok(record)"),
  ("rec-validated-for-plan", LI, "    validate_approval_record(&record, a.stage)?;", '    validate_approval_record(&record, &Value::from("plan"))?;'),
  # --- import_legacy_work_item
@@ -137,6 +144,10 @@ M = [
   '    for id in &ids {\n        let work_item = subscript_mut(subscript_mut(&mut new_state, "work_items")?, id)?;\n        if !matches!(work_item, Value::Object(_)) {\n            return Err(Error::builtin("AttributeError", "x"));\n        }\n    }\n    for id in ids {\n        let work_item = subscript_mut(subscript_mut(&mut new_state, "work_items")?, &id)?;'),
  ("migrate-stages-before-phase", LI, '        if in_frozenset(\n            py_get(work_item, "phase")?.unwrap_or(&Value::Null),\n            c::TERMINAL_PHASES,\n        )? {\n            continue;\n        }\n        let Some(stages) = py_get(work_item, "plan_review_stages")?.filter(|v| !v.is_null()) else {\n            continue;\n        };',
   '        let Some(stages) = py_get(work_item, "plan_review_stages")?.filter(|v| !v.is_null()) else {\n            continue;\n        };\n        if in_frozenset(\n            py_get(work_item, "phase")?.unwrap_or(&Value::Null),\n            c::TERMINAL_PHASES,\n        )? {\n            continue;\n        }'),
+ # --- the confirmation test of `validate_approval_record` (slice 3b, called by `build_approval_record`)
+ ("val-confirmation-null-or-empty", VL, '    if !py_truthy(get(record, "user_confirmation")?) {', '    if get(record, "user_confirmation")?.is_null() || get(record, "user_confirmation")?.as_str() == Some("") {'),
+ ("val-confirmation-blank-is-empty", VL, '    if !py_truthy(get(record, "user_confirmation")?) {', '    if !py_truthy(get(record, "user_confirmation")?) || get(record, "user_confirmation")?.as_str().is_some_and(|s| s.trim().is_empty()) {'),
+ ("val-confirmation-str-only", VL, '    if !py_truthy(get(record, "user_confirmation")?) {', '    if get(record, "user_confirmation")?.as_str().is_none_or(str::is_empty) {'),
  # --- the ops
  ("op-import-state-index", OP, 'legacy::import_legacy_work_item(c.value(Some(0), "state")?, &args)', 'legacy::import_legacy_work_item(c.value(Some(1), "state")?, &args)'),
  ("op-import-fields-swapped", OP, 'base_commit: c.value(None, "base_commit")?,\n                reviewed_content_commit: c.value(None, "reviewed_content_commit")?,', 'base_commit: c.value(None, "reviewed_content_commit")?,\n                reviewed_content_commit: c.value(None, "base_commit")?,'),
@@ -152,7 +163,11 @@ EQUIVALENT = {
 }
 # Killed by a Rust unit test, not by a parity case: the parity domain cannot reach them.
 UNIT_KILLED = {
- "rec-policy-evidence-never": "`pure_state::legacy_items::tests::the_approval_record_carries_policy_evidence_only_when_given` (`import_legacy_work_item` always passes `policy_evidence=None`)",
+ "rec-policy-evidence-never": "`pure_state::legacy_items::tests::a_policy_satisfied_record_holds_every_field_in_order_with_policy_evidence_last` (`import_legacy_work_item` always passes `policy_evidence=None`)",
+ "rec-policy-evidence-true": "`pure_state::legacy_items::tests::a_policy_satisfied_record_holds_every_field_in_order_with_policy_evidence_last` (same reason)",
+ "rec-policy-evidence-before-recorded-at": "`pure_state::legacy_items::tests::a_policy_satisfied_record_holds_every_field_in_order_with_policy_evidence_last` (the key order of a record with evidence)",
+ "rec-bundle-manifest-swapped": "`pure_state::legacy_items::tests::a_policy_satisfied_record_holds_every_field_in_order_with_policy_evidence_last` (the import passes `None` for both)",
+ "rec-manifest-bundle-swapped": "`pure_state::legacy_items::tests::a_policy_satisfied_record_holds_every_field_in_order_with_policy_evidence_last` (the import passes `None` for both)",
  "op-migrate-ordered": "`pure_state_ops8::tests::ordered_prefix_is_not_an_alias_of_a_later_slice_op`",
  "op8-chain-stripped": "`pure_state_ops8::tests::ordered_prefix_is_not_an_alias_of_a_later_slice_op`",
 }

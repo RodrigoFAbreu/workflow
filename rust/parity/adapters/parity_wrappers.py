@@ -4260,7 +4260,7 @@ def ps9_enter_self_reviewing_implementation(state, work_item_id, registry, now):
 import json as _ps10_json  # noqa: E402
 
 
-def ps10_import_legacy_work_item(state, work_item_id, plan_path, registry_path, base_commit,
+def ps10_import_legacy_work_item(state, *, work_item_id, plan_path, registry_path, base_commit,
                                  reviewed_content_commit, approved_review_content_id, legacy_evidence,
                                  user_confirmation, now):
     return _ps10_json.dumps(ws.import_legacy_work_item(

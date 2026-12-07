@@ -420,7 +420,7 @@ mig("pin-deep-terminal", ms({"w": {"phase": TERM, "deep": nested(200)}}), defect
 mig("pin-deepcopy-600", ms({"w": {"phase": "PLANNING", "plan_review_stages": {LOW_L: nested(600)}}}), defect="DIV-NESTING")
 mig("pin-deepcopy-600-terminal", ms({"w": {"phase": TERM, "deep": nested(600)}}), defect="DIV-NESTING")
 mig("pin-deepcopy-600-ambiguous", ms({"w": AMB}, deep=nested(600)), defect="DIV-NESTING")
-mig("pin-deepcopy-600-wrong-state", {"deep": nested(600), "work_items": 5}, defect="DIV-NESTING")
+mig("pin-deepcopy-600-wrong-work-items", {"deep": nested(600), "work_items": 5}, defect="DIV-NESTING")
 mig("pin-deepcopy-600-list-state", nested(600), defect="DIV-NESTING")
 
 

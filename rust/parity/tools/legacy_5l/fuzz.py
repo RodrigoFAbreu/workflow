@@ -80,18 +80,33 @@ def state(kind, wid):
     return maybe(lambda: s, 0.03)
 
 
+# Confirmations: truthy and falsy values of every JSON type but a float (D-007), blank strings, case-folded text.
+BLANK = [" ", "\t", "\n", " \n ", "\u00a0", "\u2003", "\r\n"]
+NON_STR = [0, 1, -1, 2 ** 70, True, False, None, [], [0], ["x"], [[]], {}, {"a": 1}, {"": ""}]
+FOLDED = ["I CONFIRM", "i confirm", "I Confirm", "\u0131 confirm", "\u0130 confirm", "ſ", "K", "\u212a", "ß", "SS", "ss"]
+IMPORT_CONFIRMATIONS = ["I confirm", "c", ""] + BLANK + NON_STR + FOLDED
+
+
+def retire_confirmation(rid):
+    ok = "retirement of %s" % rid
+    fold = [ok.upper(), ok.title(), ok.replace("i", "\u0131"), ok.replace("i", "\u0130"), ok.replace("s", "\u017f"),
+            ok.replace("k", "\u212a"), ok + " ", " " + ok, ok + "\n", "retirement of %s" % rid.upper(),
+            "retirement of %s" % rid.lower(), "retirement  of %s" % rid]
+    return rnd.choice([ok] * 12 + ["retire %s" % rid, "retirement", ""] + fold + BLANK + NON_STR)
+
+
 def make():
     wid = rnd.choice(IDS)
     if fam == "import":
         kw = {k: maybe(lambda: rnd.choice(["x", "y", None, ""]), 0.15) for k in
               ["plan_path", "registry_path", "base_commit", "reviewed_content_commit", "approved_review_content_id",
                "legacy_evidence", "now"]}
-        kw["user_confirmation"] = maybe(lambda: rnd.choice(["I confirm", "c", "", None]), 0.15)
+        kw["user_confirmation"] = maybe(lambda: rnd.choice(IMPORT_CONFIRMATIONS), 0.15)
         kw["work_item_id"] = maybe(lambda: wid, 0.04)
         return "import_legacy_work_item", [state("import", wid)], kw
     if fam == "retire":
         rid = rnd.choice(["old", "old", "old", "a", "it's", "é"])
-        conf = rnd.choice(["retirement of %s" % rid] * 12 + ["retire %s" % rid, "retirement", "", None])
+        conf = retire_confirmation(rid)
         st = state("retire", rid)
         if isinstance(st, dict) and isinstance(st.get("work_items"), dict) and rnd.random() < 0.8:
             st["work_items"][rid] = {"phase": "LEGACY_READY", "state_revision": maybe(lambda: rnd.choice([1, 5]), 0.1)}
