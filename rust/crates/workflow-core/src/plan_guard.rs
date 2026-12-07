@@ -1,6 +1,6 @@
 //! The plan-approval mutation guard, its serialisation lock, the owner-progress
 //! record and the journal replacement (port slice 3d; `workflow_state.py`
-//! lines 3561-4215). Behaviour and step order are documented per function
+//! lines 3592-4253). Behaviour and step order are documented per function
 //! against the Python line in `docs/STATE_IO.md`.
 //!
 //! The readers the guard needs (`read_plan_approval_guard`,
@@ -78,7 +78,7 @@ pub fn require_plan_approval_owner_token(token: &Value, source: &str) -> Result<
 // The readers (slice 3c, private here).
 // ---------------------------------------------------------------------------
 
-/// `plan_approval_step_class(step)` (line 3626).
+/// `plan_approval_step_class(step)` (line 3657).
 /// Shared with slice 3c; do not port again.
 pub fn plan_approval_step_class(step: &str) -> Result<&'static str, WorkflowError> {
     if PLAN_APPROVAL_DESTRUCTIVE_STEPS.contains(&step) {
@@ -118,12 +118,12 @@ fn read_file_json(
     }
 }
 
-/// `plan_approval_guard_path(repo_root, path)` (line 3634): `repo_root / path`.
+/// `plan_approval_guard_path(repo_root, path)` (line 3665): `repo_root / path`.
 pub fn plan_approval_guard_path(repo_root: &Path, path: &Path) -> PathBuf {
     py_join(repo_root, path)
 }
 
-/// `read_plan_approval_guard(repo_root, path)` (line 3638): the guard body, `None`
+/// `read_plan_approval_guard(repo_root, path)` (line 3669): the guard body, `None`
 /// when not held; an undecidable guard fails closed.
 /// Shared with slice 3c; do not port again.
 pub fn read_plan_approval_guard(
@@ -151,7 +151,7 @@ pub fn read_plan_approval_guard(
     Ok(Some(data))
 }
 
-/// `read_plan_approval_journal(repo_root, path)` (line 3352).
+/// `read_plan_approval_journal(repo_root, path)` (line 3380).
 /// Shared with slice 3c; do not port again.
 pub fn read_plan_approval_journal(
     repo_root: &Path,
@@ -224,7 +224,7 @@ pub fn read_plan_approval_journal(
     Ok(Some(journal))
 }
 
-/// `assert_plan_approval_journal_owner(repo_root, owner_token, path)` (line 3408).
+/// `assert_plan_approval_journal_owner(repo_root, owner_token, path)` (line 3439).
 /// Shared with slice 3c; do not port again.
 pub fn assert_plan_approval_journal_owner(
     repo_root: &Path,
@@ -253,7 +253,7 @@ pub fn assert_plan_approval_journal_owner(
 /// The `source` the owner progress record's token check names.
 const PROGRESS_TOKEN_SOURCE: &str = "the owner progress record's caller";
 
-/// `plan_approval_owner_progress_path(repo_root, owner_token)` (line 3905): a token without the
+/// `plan_approval_owner_progress_path(repo_root, owner_token)` (line 3936): a token without the
 /// minted shape is refused (`PlanApprovalJournalUnavailableError`, Workflow 2.29.20) before any
 /// path is built from it.
 pub fn plan_approval_owner_progress_path(
@@ -269,7 +269,7 @@ pub fn plan_approval_owner_progress_path(
     ))
 }
 
-/// `read_plan_approval_owner_progress(repo_root, owner_token)` (line 3909).
+/// `read_plan_approval_owner_progress(repo_root, owner_token)` (line 3944).
 /// Shared with slice 3c; do not port again.
 pub fn read_plan_approval_owner_progress(
     repo_root: &Path,
@@ -313,7 +313,7 @@ pub fn read_plan_approval_owner_progress_value(
     Ok(Some(data))
 }
 
-/// `plan_approval_guard_release_authorization_literal(guard)` (line 4042): `guard.get(...)` of
+/// `plan_approval_guard_release_authorization_literal(guard)` (line 4077): `guard.get(...)` of
 /// each field, formatted with `str()`; a `guard` that is not a dict is the `AttributeError` of
 /// the first `.get`.
 /// Shared with slices 3c and 5h; do not port again.
@@ -428,10 +428,10 @@ pub fn guard_held_by_another_process(
 }
 
 // ---------------------------------------------------------------------------
-// Publication (line 3661).
+// Publication (line 3692).
 // ---------------------------------------------------------------------------
 
-/// `_publish_plan_approval_guard(repo_root, body, path)` (line 3661). Publishes the
+/// `_publish_plan_approval_guard(repo_root, body, path)` (line 3692). Publishes the
 /// guard body by `os.link` of a fully written, already locked inode, so the guard
 /// either exists complete and held, or not at all.
 ///
@@ -475,7 +475,7 @@ pub fn publish_plan_approval_guard(
     Ok(())
 }
 
-/// `with _plan_approval_guard_lock(repo_root, path): body()` (line 3687): the stable
+/// `with _plan_approval_guard_lock(repo_root, path): body()` (line 3718): the stable
 /// object every guard mutation serialises on. Created once, never unlinked.
 ///
 /// 1. `parent.mkdir(parents=True, exist_ok=True)`
@@ -499,7 +499,7 @@ pub fn plan_approval_guard_lock<T>(
 }
 
 // ---------------------------------------------------------------------------
-// acquire / release (lines 3707, 3768, 3860, 3894).
+// acquire / release (lines 3738, 3799, 3891, 3925).
 // ---------------------------------------------------------------------------
 
 /// The keyword arguments of `acquire_plan_approval_guard`.
@@ -544,7 +544,7 @@ pub struct AcquireValues<'a> {
     pub journal_path: &'a Path,
 }
 
-/// `acquire_plan_approval_guard(repo_root, ...)` (line 3707): one acquisition
+/// `acquire_plan_approval_guard(repo_root, ...)` (line 3738): one acquisition
 /// attempt, no retry loop. The step must be classified first
 /// (`PlanApprovalGuardUnavailableError`), the lease id is minted next, then the
 /// decision runs under the guard-mutation lock. Returns the guard body.
@@ -601,7 +601,7 @@ fn takeover_hint(held: &Value) -> Result<String, WorkflowError> {
 }
 
 /// `_acquire_plan_approval_guard_locked(repo_root, *, body, holder_owner_token, role,
-/// authorized_lease_id, guard_path, journal_path)` (line 3768), the decision table. The caller
+/// authorized_lease_id, guard_path, journal_path)` (line 3799), the decision table. The caller
 /// holds the guard-mutation lock (`_plan_approval_guard_lock`); `body` is the guard body
 /// `acquire_plan_approval_guard` built (a dict whose `lease_id` is a `str`).
 pub fn acquire_plan_approval_guard_locked(
@@ -723,7 +723,7 @@ pub fn acquire_plan_approval_guard_locked(
     }
 }
 
-/// `_release_plan_approval_guard_locked(repo_root, lease_id, path)` (line 3872):
+/// `_release_plan_approval_guard_locked(repo_root, lease_id, path)` (line 3903):
 /// compare-and-delete on `lease_id`. The caller holds the guard-mutation lock.
 /// Shared with slice 3c; do not port again.
 pub fn release_locked(
@@ -756,7 +756,7 @@ pub fn release_locked(
     Ok(())
 }
 
-/// `release_plan_approval_guard(repo_root, lease, path)` (line 3894): under the
+/// `release_plan_approval_guard(repo_root, lease, path)` (line 3925): under the
 /// guard-mutation lock, remove the guard if it still names this lease; then, on
 /// every exit, drop this process's holder lock and forget primitive `"1"`.
 pub fn release_plan_approval_guard(
@@ -777,7 +777,7 @@ pub fn release_plan_approval_guard(
 }
 
 // ---------------------------------------------------------------------------
-// Owner progress, guarded window (lines 3935, 3975) and journal replacement (4191).
+// Owner progress, guarded window (lines 3970, 4010) and journal replacement (4229).
 // ---------------------------------------------------------------------------
 
 /// `n + 1` for an integer literal beyond `i64`. Digits are carried by hand: a positive literal
@@ -835,7 +835,7 @@ fn increment_big(literal: &str) -> Result<Value, WorkflowError> {
         })
 }
 
-/// `_advance_plan_approval_owner_progress(repo_root, owner_token, step, now)` (line 3935).
+/// `_advance_plan_approval_owner_progress(repo_root, owner_token, step, now)` (line 3970).
 /// Written inside the guard after the step's own mutation; atomic temp write and
 /// `os.replace`, same directory.
 ///
@@ -911,7 +911,7 @@ impl<'a> GuardedWindow<'a> {
 }
 
 /// `with plan_approval_guarded_mutation(repo_root, owner_token=..., step=..., now=...) as lease: body(lease)`
-/// (line 3975). The window: acquire the guard (role `owner`), `assert_owner` against
+/// (line 4010). The window: acquire the guard (role `owner`), `assert_owner` against
 /// the journal re-read under the guard, run the body, advance the owner-progress
 /// record, release the guard on every exit. A failing body or assertion leaves the
 /// progress record unadvanced; a release that itself fails replaces any earlier failure.
@@ -942,7 +942,7 @@ pub fn plan_approval_guarded_mutation<T>(
     result
 }
 
-/// `_replace_plan_approval_journal(repo_root, journal, path)` (line 4191): the
+/// `_replace_plan_approval_journal(repo_root, journal, path)` (line 4229): the
 /// takeover's journal rotation. Crash safety: the journal is touched only by the
 /// `rename`, then the directory is synced so the rename itself is durable.
 ///

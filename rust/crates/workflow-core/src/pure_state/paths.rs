@@ -23,23 +23,23 @@ pub fn default_identity_lock_path() -> &'static Path {
     Path::new(WORKTREE_IDENTITY_LOCK_PATH)
 }
 
-/// `plan_approval_journal_path(repo_root, path)` (line 3197): `repo_root / path`.
+/// `plan_approval_journal_path(repo_root, path)` (line 3225): `repo_root / path`.
 pub fn plan_approval_journal_path(repo_root: &Path, path: &Path) -> PathBuf {
     py_join(repo_root, path)
 }
 
-/// `identity_document_lock_path(repo_root, path)` (line 5454): `repo_root / path`.
+/// `identity_document_lock_path(repo_root, path)` (line 5492): `repo_root / path`.
 pub fn identity_document_lock_path(repo_root: &Path, path: &Path) -> PathBuf {
     py_join(repo_root, path)
 }
 
-/// `close_plan_approval_journal(repo_root, path)` (line 3400): delete the journal; an absent
+/// `close_plan_approval_journal(repo_root, path)` (line 3431): delete the journal; an absent
 /// journal is success, any other failure is the `OSError` of `Path.unlink`.
 pub fn close_plan_approval_journal(repo_root: &Path, path: &Path) -> Result<(), WorkflowError> {
     unlink_missing_ok(&plan_approval_journal_path(repo_root, path))
 }
 
-/// `_close_plan_approval_owner_progress(repo_root, owner_token)` (line 3968).
+/// `_close_plan_approval_owner_progress(repo_root, owner_token)` (line 4003).
 pub fn close_plan_approval_owner_progress(
     repo_root: &Path,
     owner_token: &str,
@@ -55,13 +55,13 @@ fn registry_artifact(work_item_id: &Value, suffix: &str) -> Result<PathBuf, Work
     ))))
 }
 
-/// `ledger_status_path_for_work_item(work_item_id)` (line 12153):
+/// `ledger_status_path_for_work_item(work_item_id)` (line 12191):
 /// `docs/ai-workflow/registry/<id>-ledger-status.json` after `validate_work_item_id`.
 pub fn ledger_status_path_for_work_item(work_item_id: &Value) -> Result<PathBuf, WorkflowError> {
     registry_artifact(work_item_id, "-ledger-status.json")
 }
 
-/// `wf8c_evidence_path_for_work_item(work_item_id)` (line 12162):
+/// `wf8c_evidence_path_for_work_item(work_item_id)` (line 12200):
 /// `docs/ai-workflow/registry/<id>-wf8c-evidence.json` after `validate_work_item_id`.
 pub fn wf8c_evidence_path_for_work_item(work_item_id: &Value) -> Result<PathBuf, WorkflowError> {
     registry_artifact(work_item_id, "-wf8c-evidence.json")

@@ -1,6 +1,6 @@
 //! Step 5h of the port: the plan-approval takeover evidence and the takeover itself, the two
 //! takeover literals, the materialisation and freshness checks of `/approve-review plan` step 8b
-//! and the post-commit failure classification (`workflow_state.py` of Workflow 2.29.19, line
+//! and the post-commit failure classification (`workflow_state.py` of Workflow 2.29.20, line
 //! numbers per function). The guard pieces they build on (`_acquire_plan_approval_guard_locked`,
 //! `_release_plan_approval_guard_locked`, `plan_approval_guard_path`, the release literal, the
 //! readers) live in [`crate::plan_guard`] (slice 3d), and `_forget_inherited_guard_locks` in
@@ -77,7 +77,7 @@ fn get_or_null(x: &Value, key: &str) -> Result<Value, WorkflowError> {
 // The pure helpers.
 // ---------------------------------------------------------------------------
 
-/// `plan_approval_takeover_authorization_literal(evidence)` (line 4024): names the journal's
+/// `plan_approval_takeover_authorization_literal(evidence)` (line 4059): names the journal's
 /// `work_item_id`, the observed `owner_token` and the observed `step_seq` (`none` without a
 /// truthy progress record), each formatted with `str()`.
 pub fn plan_approval_takeover_authorization_literal(
@@ -124,7 +124,7 @@ fn entry_of(state: &Value, work_item_id: &Value) -> R<Value> {
 }
 
 /// `classify_plan_approval_materialize_target(repo_root, work_item_id, pre_state, post_state, *,
-/// state_path)` (line 4462): compares only `work_items[work_item_id]` of the current working
+/// state_path)` (line 4500): compares only `work_items[work_item_id]` of the current working
 /// state (`_load_json(repo_root / state_path) or {}`), of `pre_state` and of `post_state`, read in
 /// that order: `NOOP` when the current entry equals the post entry, `WRITE` when it equals the pre
 /// entry, else `PlanApprovalMaterializeDivergentEntryError`.
@@ -161,7 +161,7 @@ pub fn classify_plan_approval_materialize_target(
 }
 
 /// `plan_approval_state_matches_pre_transaction(repo_root, expected_pre_procedure_state_sha256,
-/// *, state_path)` (line 4511): the sha256 hex digest of `(repo_root / state_path).read_bytes()`
+/// *, state_path)` (line 4549): the sha256 hex digest of `(repo_root / state_path).read_bytes()`
 /// `==` the expected value (only an equal `str` matches); a failed read raises its `OSError`.
 pub fn plan_approval_state_matches_pre_transaction(
     repo_root: &Path,
@@ -178,7 +178,7 @@ pub fn plan_approval_state_matches_pre_transaction(
 // The evidence and the takeover.
 // ---------------------------------------------------------------------------
 
-/// `plan_approval_takeover_evidence(repo_root, journal_path, guard_path)` (line 4006): the
+/// `plan_approval_takeover_evidence(repo_root, journal_path, guard_path)` (line 4041): the
 /// journal, its owner token, that owner's progress record, the guard and the transaction's
 /// outcome, gathered without mutating anything; every value `None` when no journal is open.
 /// Key order: `journal`, `owner_token`, `progress`, `guard`, `outcome`.
@@ -224,7 +224,7 @@ pub struct TakeoverArgs<'a> {
 }
 
 /// `take_over_plan_approval_transaction(repo_root, *, work_item_id, now, user_authorization,
-/// evidence, guard_release_authorization, journal_path, guard_path)` (line 4047): the explicit
+/// evidence, guard_release_authorization, journal_path, guard_path)` (line 4082): the explicit
 /// ownership transfer. Returns the fresh owner token.
 ///
 /// 1. gather the evidence when none is given; no journal is `NoPlanApprovalTransactionError`
@@ -706,7 +706,7 @@ mod tests {
 
     /// Another session publishes a guard between the reclamation's release and the second
     /// publication: `os.link` meets `FileExistsError` and the acquisition refuses with
-    /// `PlanApprovalGuardHeldError` (line 3865).
+    /// `PlanApprovalGuardHeldError` (line 3896).
     #[test]
     fn a_guard_published_during_reclamation_refuses_the_takeover() {
         let dir = TestDir::new("5h-acq-reacquired");

@@ -1036,7 +1036,7 @@ pub fn derive(record: &Map<String, Value>, owner_type: &Value) -> R<Value> {
     Ok(Value::Object(out))
 }
 
-/// `NO_PULL_REQUEST` (line 350): the fact when no pull request carries the commit.
+/// `NO_PULL_REQUEST` (line 352): the fact when no pull request carries the commit.
 pub fn no_pull_request() -> Value {
     json!({"pr": null, "state": "none", "head": null, "review_decision": null, "reviewed_head": null,
            "checks": {"state": "pending", "failing": []}, "review_id": null, "findings": null})
@@ -1084,7 +1084,7 @@ fn load_records(raw: &Value) -> R<Value> {
     }
 }
 
-/// `parse_forge_raw(raw, repository, queried_commit, owner_type=None)` (line 354): the fact
+/// `parse_forge_raw(raw, repository, queried_commit, owner_type=None)` (line 356): the fact
 /// derived from the verbatim stdout of the fixed query; `owner_type` decides whose reviews
 /// count (`counted_reviews`).
 pub fn parse_forge_raw(
@@ -1160,7 +1160,7 @@ pub fn parse_forge_raw(
 }
 
 /// `query_forge_pr_facts(repo_root, queried_commit, *, run=_default_run, resolve=None)`
-/// (line 389): runs the fixed query, then the owner-type query, and returns `{facts, raw,
+/// (line 391): runs the fixed query, then the owner-type query, and returns `{facts, raw,
 /// raw_sha256, repository, queried_commit, gh_path, gh_sha256, owner_argv, owner_type,
 /// owner_raw_sha256}`. A `ForgeError` or a `ValueError` (stdout that is not UTF-8) of the
 /// owner-type query never fails the query: the owner type is then unknown. Writes nothing.
