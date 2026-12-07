@@ -1,0 +1,23 @@
+{
+  "id": "ps5n-marker-wrong-work-items-none",
+  "kind": "function",
+  "description": "wrong-work-items-none",
+  "function": {
+    "python": "parity_wrappers.ps12_ensure_plan_review_binding_marker",
+    "rust_op": "pure_state.ensure_plan_review_binding_marker",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": null
+    },
+    "w",
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

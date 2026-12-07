@@ -1,0 +1,32 @@
+{
+  "id": "ps5n-marker-key-order",
+  "kind": "function",
+  "description": "key-order",
+  "function": {
+    "python": "parity_wrappers.ps12_ensure_plan_review_binding_marker",
+    "rust_op": "pure_state.ensure_plan_review_binding_marker",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "z": 1,
+          "phase": "REVISING_PLAN",
+          "last_transition": "o",
+          "governing_workflow_version": "2.2",
+          "state_revision": 1
+        }
+      }
+    },
+    "w",
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

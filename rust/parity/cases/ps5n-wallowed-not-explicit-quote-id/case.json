@@ -1,0 +1,22 @@
+{
+  "id": "ps5n-wallowed-not-explicit-quote-id",
+  "kind": "function",
+  "description": "not-explicit-quote-id",
+  "function": {
+    "python": "parity_wrappers.ps12_assert_plan_review_withdrawal_allowed",
+    "rust_op": "pure_state.assert_plan_review_withdrawal_allowed",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "it's \"x\""
+  ],
+  "kwargs": {
+    "explicit_id": false
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}
