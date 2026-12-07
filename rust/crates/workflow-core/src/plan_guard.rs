@@ -43,6 +43,37 @@ fn lit(v: &str) -> Value {
     Value::String(v.to_owned())
 }
 
+/// `PLAN_APPROVAL_OWNER_TOKEN_BYTES` (Workflow 2.29.20): the bytes of randomness in a
+/// plan-approval `owner_token`, minted as `secrets.token_hex` of this many bytes, so a token is
+/// exactly twice as many lowercase hexadecimal characters.
+pub const PLAN_APPROVAL_OWNER_TOKEN_BYTES: usize = 16;
+
+/// `plan_approval_owner_token_ok(token)` (Workflow 2.29.20): a `str` of exactly 32 lowercase
+/// hexadecimal characters (`re.fullmatch(r"[0-9a-f]{32}", token)`), nothing else.
+pub fn plan_approval_owner_token_ok(token: &Value) -> bool {
+    matches!(token, Value::String(t)
+        if t.len() == 2 * PLAN_APPROVAL_OWNER_TOKEN_BYTES
+            && t.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b)))
+}
+
+/// `_require_plan_approval_owner_token(token, source)` (Workflow 2.29.20): refuses a token without
+/// the minted shape with `PlanApprovalJournalUnavailableError` naming `source`, before the token
+/// is used in any file name.
+pub fn require_plan_approval_owner_token(token: &Value, source: &str) -> Result<(), WorkflowError> {
+    if plan_approval_owner_token_ok(token) {
+        return Ok(());
+    }
+    Err(WorkflowError::new(
+        "PlanApprovalJournalUnavailableError",
+        format!(
+            "{source} carries an owner_token {} that is not {} lowercase hexadecimal characters, \
+             the only shape the Workflow mints -- refusing to use it",
+            py_repr_json(token),
+            2 * PLAN_APPROVAL_OWNER_TOKEN_BYTES
+        ),
+    ))
+}
+
 // ---------------------------------------------------------------------------
 // The readers (slice 3c, private here).
 // ---------------------------------------------------------------------------
@@ -185,6 +216,11 @@ pub fn read_plan_approval_journal(
             ),
         ));
     }
+    // Workflow 2.29.20: the token names files, so only the minted shape is accepted.
+    require_plan_approval_owner_token(
+        get(&journal, "owner_token").unwrap_or(&Value::Null),
+        &shown,
+    )?;
     Ok(Some(journal))
 }
 
@@ -214,14 +250,23 @@ pub fn assert_plan_approval_journal_owner(
     Ok(journal)
 }
 
-/// `plan_approval_owner_progress_path(repo_root, owner_token)` (line 3905).
-pub fn plan_approval_owner_progress_path(repo_root: &Path, owner_token: &str) -> PathBuf {
-    py_join(
+/// The `source` the owner progress record's token check names.
+const PROGRESS_TOKEN_SOURCE: &str = "the owner progress record's caller";
+
+/// `plan_approval_owner_progress_path(repo_root, owner_token)` (line 3905): a token without the
+/// minted shape is refused (`PlanApprovalJournalUnavailableError`, Workflow 2.29.20) before any
+/// path is built from it.
+pub fn plan_approval_owner_progress_path(
+    repo_root: &Path,
+    owner_token: &str,
+) -> Result<PathBuf, WorkflowError> {
+    require_plan_approval_owner_token(&lit(owner_token), PROGRESS_TOKEN_SOURCE)?;
+    Ok(py_join(
         repo_root,
         Path::new(&format!(
             ".ai-review/runtime/PLAN_APPROVAL_OWNER.{owner_token}.json"
         )),
-    )
+    ))
 }
 
 /// `read_plan_approval_owner_progress(repo_root, owner_token)` (line 3909).
@@ -240,8 +285,10 @@ pub fn read_plan_approval_owner_progress_value(
     repo_root: &Path,
     owner_token: &Value,
 ) -> Result<Option<Value>, WorkflowError> {
+    // The path function checks the token itself: a non-`str` value is refused with its own repr.
+    require_plan_approval_owner_token(owner_token, PROGRESS_TOKEN_SOURCE)?;
     let full =
-        plan_approval_owner_progress_path(repo_root, &crate::pyfmt::py_str_value(owner_token));
+        plan_approval_owner_progress_path(repo_root, &crate::pyfmt::py_str_value(owner_token))?;
     let shown = path_text(&full);
     let data = read_file_json(
         &full,
@@ -803,7 +850,7 @@ pub fn advance_plan_approval_owner_progress(
     now: &str,
     temp: &dyn TempRoot,
 ) -> Result<Value, WorkflowError> {
-    let full = plan_approval_owner_progress_path(repo_root, owner_token);
+    let full = plan_approval_owner_progress_path(repo_root, owner_token)?;
     let previous = read_plan_approval_owner_progress(repo_root, owner_token)?;
     let seq = match &previous {
         Some(p) => match get(p, "step_seq") {
@@ -958,6 +1005,108 @@ mod tests {
         std::fs::write(&p, serde_json::to_string(&journal(owner)).unwrap()).unwrap();
     }
 
+    /// Owner tokens of every other shape: a slash, a parent-directory part, a NUL, a
+    /// non-hexadecimal character, upper case, the wrong lengths, surrounding white space.
+    fn unshaped_tokens() -> Vec<String> {
+        vec![
+            format!("ab/{}", "0".repeat(29)),
+            "..".into(),
+            format!("../{}", "0".repeat(29)),
+            format!("{}\u{0}", "0".repeat(31)),
+            "g".repeat(32),
+            "A".repeat(32),
+            "0".repeat(31),
+            "0".repeat(33),
+            String::new(),
+            format!(" {}", "0".repeat(32)),
+            format!("{}\n", "0".repeat(32)),
+        ]
+    }
+
+    #[test]
+    fn only_the_minted_owner_token_shape_is_accepted() {
+        assert!(plan_approval_owner_token_ok(&json!(
+            "0123456789abcdef".repeat(2)
+        )));
+        for token in unshaped_tokens() {
+            assert!(!plan_approval_owner_token_ok(&json!(token)), "{token:?}");
+        }
+        for value in [json!(null), json!(7), json!(["0".repeat(32)])] {
+            assert!(!plan_approval_owner_token_ok(&value), "{value}");
+        }
+    }
+
+    #[test]
+    fn the_journal_reader_refuses_an_owner_token_of_another_shape() {
+        let root = scratch("token-shape");
+        let jp = Path::new(PLAN_APPROVAL_JOURNAL_PATH);
+        for token in unshaped_tokens() {
+            write_journal(&root, &token);
+            let e = read_plan_approval_journal(&root, jp).unwrap_err();
+            assert_eq!(
+                e.class(),
+                "PlanApprovalJournalUnavailableError",
+                "{token:?}"
+            );
+            assert_eq!(
+                e.message(),
+                format!(
+                    "{} carries an owner_token {} that is not 32 lowercase hexadecimal \
+                     characters, the only shape the Workflow mints -- refusing to use it",
+                    path_text(&py_join(&root, jp)),
+                    crate::pyfmt::py_repr_str(&token)
+                )
+            );
+        }
+        write_journal(&root, &"0".repeat(32));
+        assert!(read_plan_approval_journal(&root, jp).unwrap().is_some());
+    }
+
+    #[test]
+    fn the_owner_progress_record_refuses_an_owner_token_of_another_shape() {
+        let root = scratch("progress-shape");
+        let runtime = root.join(".ai-review/runtime");
+        std::fs::create_dir_all(&runtime).unwrap();
+        let temp = FixedRootTemp::new(&*root);
+        for token in unshaped_tokens() {
+            let e = plan_approval_owner_progress_path(&root, &token).unwrap_err();
+            assert_eq!(
+                e.class(),
+                "PlanApprovalJournalUnavailableError",
+                "{token:?}"
+            );
+            assert!(e
+                .message()
+                .starts_with("the owner progress record's caller carries"));
+            assert!(read_plan_approval_owner_progress(&root, &token).is_err());
+            assert!(
+                advance_plan_approval_owner_progress(&root, &token, "takeover", "t", &temp)
+                    .is_err()
+            );
+            assert!(
+                crate::pure_state::paths::close_plan_approval_owner_progress(&root, &token)
+                    .is_err()
+            );
+        }
+        let e = read_plan_approval_owner_progress_value(&root, &json!(7)).unwrap_err();
+        assert!(
+            e.message().contains("an owner_token 7 that"),
+            "{}",
+            e.message()
+        );
+        assert_eq!(std::fs::read_dir(&runtime).unwrap().count(), 0);
+        let token = "f".repeat(32);
+        assert_eq!(
+            plan_approval_owner_progress_path(&root, &token).unwrap(),
+            py_join(
+                &root,
+                Path::new(&format!(
+                    ".ai-review/runtime/PLAN_APPROVAL_OWNER.{token}.json"
+                ))
+            )
+        );
+    }
+
     #[test]
     fn unclassified_step_is_refused() {
         assert_eq!(plan_approval_step_class("takeover").unwrap(), ORDINARY);
@@ -1006,18 +1155,26 @@ mod tests {
         let root = scratch("held");
         let temp = FixedRootTemp::new(&*root);
         let ids = SequenceIds::starting_after(0x100);
-        write_journal(&root, "owner-a");
+        write_journal(&root, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
         let a = acquire_plan_approval_guard(
             &root,
-            &AcquireArgs::new("owner-a", "step-5-declaration-pin", "t"),
+            &AcquireArgs::new(
+                "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "step-5-declaration-pin",
+                "t",
+            ),
             &ids,
             &temp,
         )
         .unwrap();
-        // The journal's owner is "owner-a": a different token is not the holder.
+        // The journal's owner is "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": a different token is not the holder.
         let e = acquire_plan_approval_guard(
             &root,
-            &AcquireArgs::new("owner-b", "step-5-declaration-pin", "t"),
+            &AcquireArgs::new(
+                "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "step-5-declaration-pin",
+                "t",
+            ),
             &ids,
             &temp,
         )
@@ -1026,11 +1183,15 @@ mod tests {
         assert!(e
             .message()
             .contains("this session presents a token that is not the owner's"));
-        // Rotate the journal to owner-c: the guard of owner-a is now a superseded epoch.
-        write_journal(&root, "owner-c");
+        // Rotate the journal to "cc...c": the guard of "aa...a" is now a superseded epoch.
+        write_journal(&root, "cccccccccccccccccccccccccccccccc");
         let c = acquire_plan_approval_guard(
             &root,
-            &AcquireArgs::new("owner-c", "step-5-declaration-pin", "t"),
+            &AcquireArgs::new(
+                "cccccccccccccccccccccccccccccccc",
+                "step-5-declaration-pin",
+                "t",
+            ),
             &ids,
             &temp,
         )
@@ -1045,19 +1206,27 @@ mod tests {
         let root = scratch("window");
         let temp = FixedRootTemp::new(&*root);
         let ids = SequenceIds::starting_after(0x200);
-        write_journal(&root, "o");
+        write_journal(&root, "00000000000000000000000000000000");
         let win = |owner, step, now| GuardedWindow::new(owner, step, now);
         let progress = |root: &Path| {
-            read_plan_approval_owner_progress(root, "o")
+            read_plan_approval_owner_progress(root, "00000000000000000000000000000000")
                 .unwrap()
                 .unwrap()["step_seq"]
                 .clone()
         };
-        let w = win("o", "step-5-declaration-pin", "t1");
+        let w = win(
+            "00000000000000000000000000000000",
+            "step-5-declaration-pin",
+            "t1",
+        );
         let r = plan_approval_guarded_mutation(&root, &w, &ids, &temp, |_| Ok(5));
         assert_eq!(r.unwrap(), 5);
         assert_eq!(progress(&root), 1);
-        let w = win("o", "step-5-declaration-pin", "t2");
+        let w = win(
+            "00000000000000000000000000000000",
+            "step-5-declaration-pin",
+            "t2",
+        );
         let e = plan_approval_guarded_mutation::<()>(&root, &w, &ids, &temp, |_| {
             Err(WorkflowError::new("CorruptJsonError", "body"))
         })
@@ -1068,10 +1237,10 @@ mod tests {
             !root.join(PLAN_APPROVAL_GUARD_PATH).exists(),
             "the guard is released on failure"
         );
-        let w = win("o", "takeover", "t3");
+        let w = win("00000000000000000000000000000000", "takeover", "t3");
         plan_approval_guarded_mutation(&root, &w, &ids, &temp, |_| Ok(())).unwrap();
         assert_eq!(progress(&root), 2);
-        let w = win("other", "takeover", "t4");
+        let w = win("11111111111111111111111111111111", "takeover", "t4");
         let e = plan_approval_guarded_mutation(&root, &w, &ids, &temp, |_| Ok(())).unwrap_err();
         assert_eq!(e.class(), "PlanApprovalOwnershipError");
     }
@@ -1080,11 +1249,17 @@ mod tests {
     fn journal_replacement_is_atomic() {
         let root = scratch("journal");
         let temp = FixedRootTemp::new(&*root);
-        write_journal(&root, "old");
+        write_journal(&root, "dddddddddddddddddddddddddddddddd");
         let jp = Path::new(PLAN_APPROVAL_JOURNAL_PATH);
-        replace_plan_approval_journal(&root, &journal("new"), jp, &temp).unwrap();
+        replace_plan_approval_journal(
+            &root,
+            &journal("eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"),
+            jp,
+            &temp,
+        )
+        .unwrap();
         let j = read_plan_approval_journal(&root, jp).unwrap().unwrap();
-        assert_eq!(j["owner_token"], "new");
+        assert_eq!(j["owner_token"], "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee");
         let names: Vec<_> = std::fs::read_dir(root.join(".ai-review/runtime"))
             .unwrap()
             .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
