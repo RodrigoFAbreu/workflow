@@ -2,6 +2,8 @@
 """Chooses the kept set of the `ps5m-*` cases of CASESDIR and writes its ids, one per line.
 A case is kept when it is
   * a wrong-type or boundary case (its label names `wrong-`, an edge or a limit), or
+  * a `validate_user_confirmation` case (the adversarial confirmation set of the security review:
+    near misses that reach the same arcs are kept, because each is a text a reviewer reads), or
   * one of the first MAX_PER_TEMPLATE cases (by id) of its (function, Python arc set, output
     template) group, a template being the output with every string body and every digit run blanked, or
   * the first killer of a mutant that no other kept case kills (`--mutants FILE...`: the OUT.json of
@@ -30,7 +32,7 @@ for d in sorted(cases_dir.glob("ps5m-*")):
     cid = c["id"]
     out = (d / "expected" / "stdout").read_bytes().decode("utf-8", "replace")
     fn = c["function"]["rust_op"]
-    if BOUNDARY.search(cid[len("ps5m-"):]):
+    if BOUNDARY.search(cid[len("ps5m-"):]) or cid.startswith("ps5m-confirm-"):
         kept.add(cid)
     key = (fn, c.get("defect"), tuple(arcs.get(cid, [])), template(out))
     groups.setdefault(key, []).append(cid)

@@ -185,6 +185,8 @@ conf("id-holds-other-stage", "legacy-plan implementation", wid="legacy-plan", st
 conf("id-holds-stage-text-lacks-it", "x implementation", wid="implementation-x", stage="implementation")
 conf("id-space", "a b plan", wid="a b", stage="plan")
 conf("id-space-only", " plan ", wid=" ", stage="plan")
+conf("id-lead-space-missing", "w plan", wid=" w", stage="plan")
+conf("id-trail-space-missing", "xw\tplan", wid="w ", stage="plan")
 conf("id-newline", "a\nb plan", wid="a\nb", stage="plan")
 conf("id-quotes", "it's \"x\" plan", wid="it's \"x\"", stage="plan")
 conf("id-quote-missing", "its plan", wid="it's", stage="plan")
@@ -329,6 +331,9 @@ policy("plan-ignores-pins", stage="plan", item={"technical_review_block_pins": [
 policy("plan-item-not-dict", stage="plan", item=["x"])
 policy("plan-item-str", stage="plan", item="abc")
 policy("plan-item-none", stage="plan", item=None, state=st(None))
+policy("plan-wrong-item-missing", stage="plan", state=st({}, wid="other"))
+policy("plan-wrong-state-list", stage="plan", state=["w"])
+policy("plan-wrong-work-items-str", stage="plan", state={"work_items": "w"})
 for label, stage in BAD_STAGES + [("acceptance", "acceptance")]:
     policy("bad-stage-" + label, stage=stage)
 policy("bad-stage-before-state", stage="acceptance", state=5)
@@ -369,6 +374,8 @@ policy("pins-list-bundle", item={"technical_review_block_pins": [{"bundle_id": [
        evaluation=ev(bundle=["b", 1]))
 policy("pins-quote-bundle", item={"technical_review_block_pins": [{"bundle_id": "it's"}]},
        evaluation=ev(bundle="it's"))
+policy("pin-entry-read-before-evaluation", item={"technical_review_block_pins": [5]}, evaluation="x")
+policy("pin-entry-read-before-evaluation-list", item={"technical_review_block_pins": [[]]}, evaluation=None)
 policy("pins-match-with-other-gate", item={"technical_review_block_pins": [{"bundle_id": "b1"}]},
        evaluation=ev(gate="plan_approval"))
 policy("pins-match-not-satisfiable", item={"technical_review_block_pins": [{"bundle_id": "b1"}]},
