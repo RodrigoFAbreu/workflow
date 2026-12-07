@@ -1,0 +1,43 @@
+{
+  "id": "ps5m-policy-wrong-requirement-id-list",
+  "kind": "function",
+  "description": "wrong-requirement-id-list",
+  "function": {
+    "python": "parity_wrappers.ps11_resolve_policy_approval_basis",
+    "rust_op": "pure_state.resolve_policy_approval_basis",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "phase": "AWAITING_TECHNICAL_APPROVAL"
+        }
+      }
+    },
+    "w",
+    "implementation",
+    {
+      "gate": "technical_approval",
+      "mode": "manual",
+      "satisfiable": true,
+      "bundle_id": "b1",
+      "requirements": [
+        {
+          "id": [
+            "a"
+          ],
+          "detail": "d",
+          "met": false
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,38 @@
+{
+  "id": "ps5l-import-all-stored-null",
+  "kind": "function",
+  "description": "all-stored-null",
+  "function": {
+    "python": "parity_wrappers.ps10_import_legacy_work_item",
+    "rust_op": "pure_state.import_legacy_work_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "a": {
+          "phase": "IMPLEMENTING",
+          "state_revision": 3
+        }
+      },
+      "active_work_item_id": "a"
+    }
+  ],
+  "kwargs": {
+    "plan_path": null,
+    "registry_path": null,
+    "base_commit": null,
+    "reviewed_content_commit": null,
+    "approved_review_content_id": null,
+    "legacy_evidence": null,
+    "user_confirmation": "I confirm the legacy import",
+    "now": null,
+    "work_item_id": "legacy-1"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

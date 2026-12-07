@@ -1,0 +1,39 @@
+{
+  "id": "ps5m-policy-unmet-met-skips-missing-id",
+  "kind": "function",
+  "description": "unmet-met-skips-missing-id",
+  "function": {
+    "python": "parity_wrappers.ps11_resolve_policy_approval_basis",
+    "rust_op": "pure_state.resolve_policy_approval_basis",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "phase": "AWAITING_TECHNICAL_APPROVAL"
+        }
+      }
+    },
+    "w",
+    "implementation",
+    {
+      "gate": "technical_approval",
+      "mode": "automatic",
+      "satisfiable": false,
+      "bundle_id": "b1",
+      "requirements": [
+        {
+          "met": true
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

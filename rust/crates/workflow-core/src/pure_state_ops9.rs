@@ -1,6 +1,6 @@
 //! The parity-harness operations of slice 5k (the checkpoint transitions of `workflow_state.py`):
 //! the `pure_state.<function>` ops of `workflow-core-parity-shim`, dispatched from
-//! `pure_state_ops8`; any other name is handed on to `pure_state_ops12`. Arguments and frames
+//! `pure_state_ops8`; any other name is handed on to `pure_state_ops10`. Arguments and frames
 //! follow the earlier slices; the Python wrappers are the `ps9_*` functions of
 //! `rust/parity/adapters/parity_wrappers.py`.
 //!
@@ -82,7 +82,7 @@ fn dumped(state: &Value) -> Result<Value, Error> {
     Ok(Value::String(dumps_indent2(state)?))
 }
 
-/// Run the op `pure_state.<name>` of this slice; `Ok(None)` when `name` is not one of them.
+/// Run the op `pure_state.<name>` of this slice, or hand it on to `pure_state_ops10`.
 pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
     let (a0, a1, a2, a3, a4) = (Some(0), Some(1), Some(2), Some(3), Some(4));
     let frame = match name {
@@ -171,7 +171,8 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
                 Err(e) => error_frame(&e),
             }
         }
-        _ => return crate::pure_state_ops12::call(name, c),
+        // `name` is as the dispatcher got it (ops8 passes it on unstripped)
+        _ => return crate::pure_state_ops10::call(name, c),
     };
     Ok(Some(frame))
 }

@@ -1,0 +1,32 @@
+#str
+{
+  "schema_version": 2,
+  "work_items": {
+    "a": {
+      "phase": "PLANNING",
+      "plan_review_stages": {
+        "LOCAL_MODEL_PLAN_REVIEW": 1
+      }
+    },
+    "b": {
+      "phase": "MILESTONE_COMPLETE",
+      "plan_review_stages": {
+        "local_model_plan_review": 2
+      }
+    },
+    "c": {
+      "phase": "IMPLEMENTING",
+      "plan_review_stages": {
+        "MANUAL_EXTERNAL_PLAN_REVIEW": 3,
+        "review_content_id": "r"
+      }
+    },
+    "d": {
+      "phase": "AMENDING_PLAN"
+    },
+    "e": {
+      "phase": "PLANNING",
+      "plan_review_stages": null
+    }
+  }
+}

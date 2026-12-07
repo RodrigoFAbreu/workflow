@@ -1,0 +1,31 @@
+{
+  "id": "ps5l-import-no-work-items-key",
+  "kind": "function",
+  "description": "no-work-items-key",
+  "function": {
+    "python": "parity_wrappers.ps10_import_legacy_work_item",
+    "rust_op": "pure_state.import_legacy_work_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2
+    }
+  ],
+  "kwargs": {
+    "plan_path": "docs/plan.md",
+    "registry_path": "docs/registry.json",
+    "base_commit": "abc123",
+    "reviewed_content_commit": "def456",
+    "approved_review_content_id": "rcid-1",
+    "legacy_evidence": "evidence",
+    "user_confirmation": "I confirm the legacy import",
+    "now": "2026-12-07T00:00:00Z",
+    "work_item_id": "legacy-1"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

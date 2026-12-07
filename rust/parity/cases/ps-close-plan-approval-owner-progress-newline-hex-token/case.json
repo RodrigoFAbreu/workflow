@@ -1,0 +1,20 @@
+{
+  "id": "ps-close-plan-approval-owner-progress-newline-hex-token",
+  "kind": "function",
+  "description": "newline-hex-token",
+  "function": {
+    "python": "parity_wrappers.ps_close_plan_approval_owner_progress",
+    "rust_op": "pure_state._close_plan_approval_owner_progress",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "0123456789abcdef0123456789abcdef\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

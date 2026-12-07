@@ -1,0 +1,28 @@
+{
+  "id": "ps5l-migrate-wrong-phase-unhashable-absent-stages-list",
+  "kind": "function",
+  "description": "wrong-phase-unhashable-absent-stages-list",
+  "function": {
+    "python": "parity_wrappers.ps10_migrate_plan_review_stage_keys",
+    "rust_op": "pure_state.migrate_plan_review_stage_keys",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "phase": [
+            "MILESTONE_COMPLETE"
+          ]
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

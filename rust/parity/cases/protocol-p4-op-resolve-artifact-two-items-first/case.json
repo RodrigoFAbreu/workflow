@@ -1,0 +1,21 @@
+{
+  "id": "protocol-p4-op-resolve-artifact-two-items-first",
+  "kind": "function",
+  "description": "two-items-first",
+  "function": {
+    "python": "parity_wrappers.protocol_op_resolve_artifact",
+    "rust_op": "protocol.op_resolve_artifact",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "a",
+    "plan_document"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

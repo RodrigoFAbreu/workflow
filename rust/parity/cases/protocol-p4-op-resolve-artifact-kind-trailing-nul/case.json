@@ -1,0 +1,21 @@
+{
+  "id": "protocol-p4-op-resolve-artifact-kind-trailing-nul",
+  "kind": "function",
+  "description": "kind-trailing-nul",
+  "function": {
+    "python": "parity_wrappers.protocol_op_resolve_artifact",
+    "rust_op": "protocol.op_resolve_artifact",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "plan_document\u0000"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

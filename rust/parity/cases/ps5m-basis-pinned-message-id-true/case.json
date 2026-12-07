@@ -1,0 +1,25 @@
+{
+  "id": "ps5m-basis-pinned-message-id-true",
+  "kind": "function",
+  "description": "pinned-message-id-true",
+  "function": {
+    "python": "parity_wrappers.ps11_resolve_approval_basis",
+    "rust_op": "pure_state.resolve_approval_basis",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "latest_round_status": "APPROVE",
+    "feedback_bundle_id": "b1",
+    "current_bundle_id": "b1",
+    "user_confirmation": "approve w implementation",
+    "work_item_id": true,
+    "stage": "implementation",
+    "pinned_block": true
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

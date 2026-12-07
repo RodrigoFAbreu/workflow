@@ -1,0 +1,27 @@
+{
+  "id": "ps5l-migrate-terminal-skipped-wrong-stages-zero",
+  "kind": "function",
+  "description": "terminal-skipped-wrong-stages-zero",
+  "function": {
+    "python": "parity_wrappers.ps10_migrate_plan_review_stage_keys",
+    "rust_op": "pure_state.migrate_plan_review_stage_keys",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "phase": "MILESTONE_COMPLETE",
+          "plan_review_stages": 0
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

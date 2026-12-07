@@ -1,0 +1,24 @@
+{
+  "id": "ps5m-pin-wrong-state-int",
+  "kind": "function",
+  "description": "wrong-state-int",
+  "function": {
+    "python": "parity_wrappers.ps11_record_technical_review_block_pin",
+    "rust_op": "pure_state.record_technical_review_block_pin",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    5,
+    "w"
+  ],
+  "kwargs": {
+    "bundle_id": "b1",
+    "review_content_id": "r1",
+    "now": "2026-12-07T00:00:00Z"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ps5l-migrate-several-items",
+  "kind": "function",
+  "description": "several-items",
+  "function": {
+    "python": "parity_wrappers.ps10_migrate_plan_review_stage_keys",
+    "rust_op": "pure_state.migrate_plan_review_stage_keys",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "a": {
+          "phase": "PLANNING",
+          "plan_review_stages": {
+            "local_model_plan_review": 1
+          }
+        },
+        "b": {
+          "phase": "MILESTONE_COMPLETE",
+          "plan_review_stages": {
+            "local_model_plan_review": 2
+          }
+        },
+        "c": {
+          "phase": "IMPLEMENTING",
+          "plan_review_stages": {
+            "manual_external_plan_review": 3,
+            "review_content_id": "r"
+          }
+        },
+        "d": {
+          "phase": "AMENDING_PLAN"
+        },
+        "e": {
+          "phase": "PLANNING",
+          "plan_review_stages": null
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -6180,6 +6180,91 @@ class TestPlanApprovalMutationGuardAndTakeover(unittest.TestCase):
             )
             self.assertEqual(ws.read_plan_approval_journal(repo.root)["owner_token"], new_token)
 
+    # -- the owner token's shape --------------------------------------------
+
+    #: Owner tokens of every other shape: a slash, a parent-directory part, a
+    #: NUL, a non-hexadecimal character, upper case, and the wrong lengths.
+    UNSHAPED_TOKENS = ("ab/" + "0" * 29, "..", "../" + "0" * 29, "0" * 31 + "\x00", "g" * 32, "A" * 32,
+                       "0" * 31, "0" * 33, "", " " + "0" * 32, "0" * 32 + "\n")
+
+    def _runtime_files(self, repo: h.ScratchRepo) -> dict:
+        runtime = ws.plan_approval_journal_path(repo.root).parent
+        return {p.name: p.read_bytes() for p in sorted(runtime.iterdir()) if p.is_file()}
+
+    def test_the_minted_owner_token_shape_is_32_lowercase_hex(self):
+        with h.ScratchRepo() as repo:
+            journal = self._open(repo)
+            self.assertRegex(journal["owner_token"], r"\A[0-9a-f]{32}\Z")
+            self.assertTrue(ws.plan_approval_owner_token_ok(journal["owner_token"]))
+            self.assertTrue(ws.plan_approval_owner_token_ok("0123456789abcdef" * 2))
+            for token in self.UNSHAPED_TOKENS + (None, 7, ["0" * 32], b"0" * 32):
+                self.assertFalse(ws.plan_approval_owner_token_ok(token), repr(token))
+            new_token = ws.take_over_plan_approval_transaction(
+                repo.root, work_item_id="wi", now="t2",
+                user_authorization=ws.plan_approval_takeover_authorization_literal(
+                    ws.plan_approval_takeover_evidence(repo.root)))
+            self.assertTrue(ws.plan_approval_owner_token_ok(new_token))
+
+    def test_the_journal_reader_refuses_an_owner_token_of_another_shape(self):
+        with h.ScratchRepo() as repo:
+            journal = self._open(repo)
+            path = ws.plan_approval_journal_path(repo.root)
+            for token in self.UNSHAPED_TOKENS:
+                with self.subTest(token=token):
+                    path.write_text(json.dumps(dict(journal, owner_token=token)))
+                    with self.assertRaises(ws.PlanApprovalJournalUnavailableError) as ctx:
+                        ws.read_plan_approval_journal(repo.root)
+                    self.assertIn("32 lowercase hexadecimal characters", str(ctx.exception))
+                    with self.assertRaises(ws.PlanApprovalJournalUnavailableError):
+                        ws.plan_approval_takeover_evidence(repo.root)
+                    before = self._runtime_files(repo)
+                    with self.assertRaises(ws.PlanApprovalJournalUnavailableError):
+                        ws.take_over_plan_approval_transaction(
+                            repo.root, work_item_id="wi", now="t2", user_authorization="anything")
+                    self.assertEqual(self._runtime_files(repo), before)
+            path.write_text(json.dumps(journal))
+            self.assertEqual(ws.read_plan_approval_journal(repo.root)["owner_token"], journal["owner_token"])
+
+    def test_a_takeover_refuses_evidence_whose_owner_token_has_another_shape_before_any_file_change(self):
+        with h.ScratchRepo() as repo:
+            self._open(repo)
+            with ws.plan_approval_guarded_mutation(
+                repo.root, owner_token=ws.read_plan_approval_journal(repo.root)["owner_token"],
+                step="step-5-declaration-pin", now="t2",
+            ):
+                pass
+            evidence = ws.plan_approval_takeover_evidence(repo.root)
+            before = self._runtime_files(repo)
+            for token in self.UNSHAPED_TOKENS + (None, 7):
+                with self.subTest(token=token):
+                    shown = dict(evidence, owner_token=token)
+                    with self.assertRaises(ws.PlanApprovalJournalUnavailableError) as ctx:
+                        ws.take_over_plan_approval_transaction(
+                            repo.root, work_item_id="wi", now="t3", evidence=shown,
+                            user_authorization=ws.plan_approval_takeover_authorization_literal(shown))
+                    self.assertIn("the takeover evidence", str(ctx.exception))
+                    self.assertEqual(self._runtime_files(repo), before)
+            new_token = ws.take_over_plan_approval_transaction(
+                repo.root, work_item_id="wi", now="t3", evidence=evidence,
+                user_authorization=ws.plan_approval_takeover_authorization_literal(evidence))
+            self.assertEqual(ws.read_plan_approval_journal(repo.root)["owner_token"], new_token)
+
+    def test_the_owner_progress_record_refuses_an_owner_token_of_another_shape(self):
+        with h.ScratchRepo() as repo:
+            journal = self._open(repo)
+            before = self._runtime_files(repo)
+            for token in self.UNSHAPED_TOKENS:
+                with self.subTest(token=token):
+                    with self.assertRaises(ws.PlanApprovalJournalUnavailableError):
+                        ws.plan_approval_owner_progress_path(repo.root, token)
+                    with self.assertRaises(ws.PlanApprovalJournalUnavailableError):
+                        ws.read_plan_approval_owner_progress(repo.root, token)
+                    with self.assertRaises(ws.PlanApprovalJournalUnavailableError):
+                        ws._close_plan_approval_owner_progress(repo.root, token)
+            self.assertEqual(self._runtime_files(repo), before)
+            self.assertEqual(ws.plan_approval_owner_progress_path(repo.root, journal["owner_token"]).name,
+                             f"PLAN_APPROVAL_OWNER.{journal['owner_token']}.json")
+
     def test_takeover_evidence_reports_absent_transaction(self):
         with h.ScratchRepo() as repo:
             evidence = ws.plan_approval_takeover_evidence(repo.root)

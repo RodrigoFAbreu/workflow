@@ -538,3 +538,134 @@ Run each under the D-013 memory cap with `TMPDIR` and every output outside the r
   `attach` set on it, is dropped on that path. The binding cluster of P5b attaches `binding` and
   `bundle_id` with `attach`; an error that crosses `into_workflow_error` after that loses them.
   P5b must keep the scratch (or not cross that function) where a caller reads the attributes.
+
+## Slice P4: `resolve-artifact`
+
+`src/protocol_artifact.rs`, hand-written. It re-ports no layout rule: the directory resolvers are
+the step-2 ports (`fingerprint_io::{resolve_feedback_dir, resolve_bundle_dir}`,
+`fingerprint::resolve_plan_review_inputs_dir`), the work item and the basis are slice P2's
+(`work_item_of`, `basis`, `head_commit`), the state read is slice P3's (`load_valid_state`). Arguments
+are decoded JSON values (a hand-edited state, D-011); a wrong type is CPython 3.14's own exception.
+
+| Python | Rust | notes |
+|---|---|---|
+| `_feedback_file(name)` | `feedback_file(name, repo_root, id, work_item)` | `resolve_feedback_dir(repo_root, id) / name` (`py_join`: an absolute name replaces the directory, `a//b` and `./x` normalise). The work item is never read. An id that is not a `str` is `InvalidWorkItemIdError` (the fingerprint validator, which Python's `resolve_feedback_layout` reaches first) |
+| `_review_bundle` | `review_bundle(repo_root, id, work_item)` | `work_item.get("phase")` (a work item that is not an object is `AttributeError`), then `phase in PLAN_STAGE_PHASES`: a frozenset, so the phase is hashed (a list or dict is the set-element `TypeError`, before the id is looked at; `1`, `True`, `None` are simply not members). A plan-stage phase resolves `stage="plan"` (always `.ai-review/<id>/current`), any other the compatibility rule (the item's own directory decides: `.ai-review/<id>/current`, else `.ai-review/current`) |
+| `_plan_review_inputs` | `plan_review_inputs(repo_root, id, work_item)` | `.ai-review/<id>/plan-inputs`; nothing else is read |
+| `_plan_document` | `plan_document(repo_root, id, work_item)` | `Path(plan_path)` for a non-empty `str`, else `None` (`""`, `null`, `0`, `False`, a list or a dict are all "no plan"). The path is normalised as pathlib does (`a//b/./c/` is `a/b/c`, `//x` keeps its two slashes, `///x` is `/x`, `.` stays `.`) |
+| `_functional_checklist` | `functional_checklist(..)` | `Path(FUNCTIONAL_CHECKLIST_PATH)`, `docs/ACTIVE_MILESTONE.md`; every argument is ignored |
+| `ARTIFACT_KINDS` | `resolve_kind(kind, ..)` and `ARTIFACT_KIND_NAMES` (slice P1) | the keys (in the table's order) are P1's generated names; the dispatch is a `match` |
+| `op_resolve_artifact` | `op_resolve_artifact(git, repo_root, kind, work_item_id)` | the order is Python's: `args.kind not in ARTIFACT_KINDS` (a dict: the kind is hashed first, so a list or a dict is the dict-key `TypeError`; any other unknown kind is `ProtocolError("invalid_request", "unknown artifact kind <repr>; expected one of <sorted kinds>")`), then `load_valid_state`, `work_item_of`, the resolver, `path.as_posix()`, `exists` and `basis`. `exists` is `(repo_root / path).exists()`: symbolic links are followed, an absolute `plan_path` replaces `repo_root`, and any `OSError` (a dangling link, a loop, `ENOTDIR`, `EACCES`, `ENAMETOOLONG`) or an embedded NUL is `False`. A layout error (`FeedbackLayoutUndecidableError`, `UnknownFeedbackLayoutError`, `InvalidWorkItemIdError`) propagates as the Workflow exception; mapping it with `WORKFLOW_EXCEPTION_CODES` is the CLI envelope's (slice P8) |
+
+Reused, not re-ported: `fingerprint_io::{resolve_feedback_dir, resolve_bundle_dir}`,
+`fingerprint::{resolve_plan_review_inputs_dir, validate_work_item_id}`,
+`protocol_helpers::{work_item_of, basis, ProtocolError, Raised}`, `protocol_verify::load_valid_state`,
+`pyfmt::ops::{py_get, py_key}`, `pyfmt::os::{py_exists, py_join, path_text}`, the generated
+`PLAN_STAGE_PHASES`, `REVIEW_FEEDBACK_FILE`, `FUNCTIONAL_REVIEW_FILE` (P0) and `ARTIFACT_KIND_NAMES`
+(P1). No visibility changed in any module.
+
+What reaches IO or git: `op_resolve_artifact` (the state lock and state read through
+`load_valid_state`, the layout loader's second read of the state, the `is_dir` checks of the bundle
+and feedback rules, the `exists` stat and `head_commit`'s `git rev-parse`); the three resolvers that
+resolve a directory (`_feedback_file`: the state file, the feedback directory; `_review_bundle`: the
+item's directory for a non-plan phase). `_plan_review_inputs`, `_plan_document` and
+`_functional_checklist` touch nothing. Nothing writes.
+
+### Parity
+
+Shim ops `protocol._feedback_file`, `protocol._review_bundle`, `protocol._plan_review_inputs`,
+`protocol._plan_document`, `protocol._functional_checklist`, `protocol.ARTIFACT_KINDS` and
+`protocol.op_resolve_artifact` (`call_p4` of `src/protocol_ops.rs`). The wrappers of
+`parity_wrappers.py` answer a resolver as `path.as_posix()` (or `null`); `_feedback_file(name)` is a
+closure, so its first argument is the name; `op_resolve_artifact` takes `(repo_root, work_item, kind)`
+and builds the `argparse.Namespace`; a raised `ProtocolError` is P2's JSON view. `repo_root` is
+`Path(repo_root)`.
+
+Cases `protocol-p4-<function>-*`, function cases with `py_call`, `repo_root` relative (`.`, a
+subdirectory with and without trailing slashes, a missing one, a file); the trees are `input/`
+(state files, `.ai-review` directories, symbolic links, chmod maps) and the harness `repo` fixture
+for the `head` of the basis.
+
+### Divergences
+
+- `DIV-FLOAT` (two cases): a float in the state (`protocol-p4-op-resolve-artifact-state-float-divergence`,
+  a `schema_version` of `1.0`, which Python reads) and in the layout loader's read of it
+  (`protocol-p4-feedback-file-state-float-divergence`); the Rust readers refuse it (`state_unreadable`
+  through `load_valid_state`, a `ValueError` through the layout loader), the same registered divergence
+  as slice P3's.
+- `DIV-EXISTS-AUTOMOUNT` (no case): Rust's existence probe may trigger an automount of the final
+  component where CPython's does not. `py_exists` (and `py_is_dir`, `py_is_file`) call
+  `std::fs::metadata`, which is `statx(2)` with flags 0, where CPython's `stat(2)` never triggers an
+  automount; `op_resolve_artifact` is the first port to stat a path taken from the state file
+  (`plan_path`). Not reproducible in the harness (an automount point needs a mount unit). Tracked as
+  rust-post-port issue #360; `pyfmt::os::py_exists` carries a `TODO(rust-post-port)`.
+
+### Evidence of slice P4
+
+- **Cases.** 375 function cases: `op-resolve-artifact` 159, `review-bundle` 73, `feedback-file` 66,
+  `plan-document` 46, `plan-review-inputs` 26, `functional-checklist` 4, `artifact-kinds` 1; 373 PASS
+  and 2 DIVERGED. The full pre-trim set is 431 (`gen_cases.py`, then `parity.py record`; its first 416
+  cases are those of commit "add two DIV-FLOAT cases to the full slice P4 set", one of them renamed,
+  plus 15 added in the first fix round): `op-resolve-artifact` 181, `feedback-file` 87,
+  `review-bundle` 79, `plan-document` 53, `plan-review-inputs` 26, `functional-checklist` 4,
+  `artifact-kinds` 1. `trim.py` keeps every boundary-value case (null, bool, 0, negative and big ints,
+  empty, multibyte, control-character and space-padded strings, empty containers, a wrong-type
+  argument; a state file that is empty, not UTF-8, a scalar or empty container or holds a 4300-digit
+  number; every symbolic link and chmod case), every divergence case, every case of three families
+  (the plan phases and the other phases of `_review_bundle`, one case per member of each table, and the
+  spellings of a phase; the spellings of a `_feedback_file` name), because the one-per-output rule
+  below collapses a table's members into one case each way (every plan phase gives
+  `.ai-review/<id>/current`, every other phase `.ai-review/current`), one case per (function, arc set,
+  exact output) and at most three per (function, output template), then every case an arc or a mutant
+  needed (one).
+- **Arcs.** A `sys.monitoring` tracer (branch directions, line hits, raise sites by exception class and
+  message template, the result's `json.dumps`) over the five resolvers, the `_feedback_file` closure and
+  `op_resolve_artifact`: 126 arcs in the full set, the same 126 in the kept set.
+- **Mutants.** 95 Rust mutants of `protocol_artifact.rs` and the slice's shim op (the id validator, the
+  name join: a name with three leading slashes joined with two; the phase test: hashing, trim, case,
+  prefix, a member as the end of a text, a NUL, every plan phase dropped and every other phase of the
+  state machine added one at a time (12), `int`/`null` taken for a plan phase, inverted stage; the
+  `plan_path` falsy rules, a `"0"` taken as empty, and normalisation; the kind dispatch and its swaps;
+  the kind check: hashing, trim at either end, a NUL, case, prefix, empty, error code, order of the
+  sorted list, `repr` vs `str`, separator, check order; `exists`: root ignored, links not followed,
+  files or directories only, readable files only, a path cleaned lexically, a link that leaves the root
+  refused, `None` taken for existing; the basis of the wrong item; the resolver run before the work
+  item), run with `parity.py check`. The full set kills 88 and the kept set the same 88. The seven
+  survivors are equivalent through the frame: `dir.join(name)` or an unnormalised `Path(plan_path)`
+  (every output goes through `path_text`/`py_join`, which normalise), a missing `phase` hashed as
+  `True` (not a member either way), the `.as_posix()` text of an already normalised path, the kind
+  lowercased (a known kind is lower case), `basis` computed before the `exists` stat (neither can fail
+  after `work_item_of` succeeded), and the shim's `repo_root` normalisation (every path built from it
+  is normalised again).
+- **Differential fuzz.** 20,000 random inputs per family, seed 20261206, Python in process against the
+  Rust shim, absolute `repo_root`s under the run's temporary directory: `resolvers` (the five
+  resolvers over generated trees, ids of every type and shape, work items that are objects, lists,
+  `null` and scalars, plan paths including links, a NUL and 300-character names), `op`
+  (`op_resolve_artifact` over generated states with several items, damaged, symlinked and unreadable
+  states, feedback layouts, bundle and feedback directories, plan paths and checklist files, kinds that
+  are known, unknown and of every JSON type, with and without a repository): 0 mismatches in both. No
+  input was skipped: the generators write no float and no lone-surrogate escape.
+- **Outside the domain.** Floats in the state (pinned above) and lone surrogates in the state (pinned by
+  slice P3's case `protocol-p3-read-state-and-config-state-lone-surrogate-divergence`; P4 has none: Python's
+  `op_resolve_artifact` raises `UnicodeEncodeError` for a lone surrogate in `plan_path`, where Rust's
+  state reader refuses the state with `state_unreadable`); a state nested past
+  Python's recursion limit; a `repo_root` that is not a `str` (the CLI passes a `Path`); an `_feedback_file`
+  name that is not a `str` (only the two constants are passed).
+
+### Rerunning the evidence of slice P4
+
+The tools are in `rust/parity/tools/protocol_p4/` and read this checkout's installed `scripts/`. Run
+each under the D-013 memory cap with `TMPDIR` and every output outside the repository.
+
+- `gen_cases.py WT OUTDIR` writes the full set (431 cases) and `parity.py record OUTDIR` records its
+  `expected/`; `trim.py CASESDIR ARCS.json MUT.json OUT.json` writes the ids to keep (its header lists
+  the rules; MUT.json is the merged output of `run_mutants.py` on the full set).
+- `arcs.py rust/parity/cases OUT.json` traces the `protocol-p4-*` cases (126 arcs); trace the full set
+  (`gen_cases.py` output) into a directory of its own and compare.
+- `run_mutants.py rust/parity/cases WORKDIR OUT.json [mutant ...]` copies `rust/` and `scripts/` and the
+  `protocol-p4-*` cases to WORKDIR (outside the checkout: the script refuses one inside it, with an
+  explicit exit), applies each mutant of `mutants.py` in turn, rebuilds the shim and runs
+  `parity.py check` on the copied cases; a mutant with an empty list survives (88 of 95 killed). Run it
+  on the full set as well: no mutant may be killed only by a dropped case.
+- `fuzz.py FAMILY N SEED` (FAMILY `resolvers`, `op`; N at most 20,000; seed 20261206 above) needs the
+  debug shim and prints the mismatch count; wrap it in `timeout`.

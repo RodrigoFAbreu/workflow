@@ -1,0 +1,22 @@
+{
+  "id": "ps5m-confirm-kelvin-sign",
+  "kind": "function",
+  "description": "kelvin-sign",
+  "function": {
+    "python": "parity_wrappers.ps11_validate_user_confirmation",
+    "rust_op": "pure_state.validate_user_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "K-1 plan"
+  ],
+  "kwargs": {
+    "work_item_id": "K-1",
+    "stage": "plan"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,37 @@
+{
+  "id": "ps5m-apply-invalid-record-before-state-missing-bundle",
+  "kind": "function",
+  "description": "invalid-record-before-state-missing-bundle",
+  "function": {
+    "python": "parity_wrappers.ps11_apply_technical_approval",
+    "rust_op": "pure_state.apply_technical_approval",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    5,
+    "w",
+    {
+      "status": "CURRENT",
+      "basis": "EXTERNAL_APPROVE",
+      "stage": "implementation",
+      "reviewed_bundle_id": null,
+      "approved_review_content_id": "c1",
+      "review_content_manifest": [
+        {
+          "path": "a.py"
+        }
+      ],
+      "reviewed_content_commit": "abc",
+      "user_confirmation": "approve w implementation",
+      "recorded_at": "t",
+      "waived_guarantees": []
+    },
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
