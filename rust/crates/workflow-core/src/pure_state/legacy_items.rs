@@ -408,6 +408,78 @@ mod tests {
         );
     }
 
+    #[test]
+    fn a_policy_satisfied_record_holds_every_field_in_order_with_policy_evidence_last() {
+        let digest = "d1g3st";
+        let evidence = json!({
+            "policy_digest": digest, "policy_source": "src", "file_digest": "fd",
+            "adopted_digest": "ad", "adopted_at": "then", "requirements": ["r"],
+            "inputs": {"i": 1}, "floor_digest": "fl", "trust": "t", "evaluated_at": "now",
+            "workflow_release": "2.9"
+        });
+        let (basis, stage) = (
+            Value::from("POLICY_SATISFIED"),
+            Value::from("implementation"),
+        );
+        let confirmation = Value::from(format!("{}{digest}", c::POLICY_CONFIRMATION_PREFIX));
+        let (now, bundle) = (Value::from("2026-12-07T01:02:03Z"), Value::from("bundle-7"));
+        let (content_id, commit) = (Value::from("rcid-9"), Value::from("c0ffee"));
+        let manifest = json!([{"path": "docs/a.md"}, {"path": "docs/b.md"}]);
+        let legacy = Value::from("the evidence");
+        let args = ApprovalArgs {
+            basis: &basis,
+            stage: &stage,
+            user_confirmation: &confirmation,
+            now: &now,
+            reviewed_bundle_id: &bundle,
+            approved_review_content_id: &content_id,
+            review_content_manifest: &manifest,
+            reviewed_content_commit: &commit,
+            legacy_evidence: &legacy,
+            waived_guarantees: &["no_bundle_id", "no_telemetry"],
+            policy_evidence: &evidence,
+        };
+        let record = build_approval_record(&args).unwrap();
+        let keys: Vec<&str> = record
+            .as_object()
+            .unwrap()
+            .keys()
+            .map(String::as_str)
+            .collect();
+        assert_eq!(
+            keys,
+            [
+                "status",
+                "basis",
+                "reviewed_bundle_id",
+                "approved_review_content_id",
+                "review_content_manifest",
+                "reviewed_content_commit",
+                "legacy_evidence",
+                "user_confirmation",
+                "waived_guarantees",
+                "recorded_at",
+                "policy_evidence"
+            ]
+        );
+        assert_eq!(
+            record,
+            json!({
+                "status": "CURRENT",
+                "basis": "POLICY_SATISFIED",
+                "reviewed_bundle_id": "bundle-7",
+                "approved_review_content_id": "rcid-9",
+                "review_content_manifest": [{"path": "docs/a.md"}, {"path": "docs/b.md"}],
+                "reviewed_content_commit": "c0ffee",
+                "legacy_evidence": "the evidence",
+                "user_confirmation": confirmation,
+                "waived_guarantees": ["no_bundle_id", "no_telemetry"],
+                "recorded_at": "2026-12-07T01:02:03Z",
+                "policy_evidence": evidence
+            })
+        );
+    }
+
     fn retiring() -> Value {
         json!({"work_items": {
             "old": {"phase": "LEGACY_READY", "current_checkpoint_id": "C1", "state_revision": 4,
