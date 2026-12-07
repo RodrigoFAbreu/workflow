@@ -1,0 +1,23 @@
+{
+  "id": "ps5n-bound-wrong-item-int",
+  "kind": "function",
+  "description": "wrong-item-int",
+  "function": {
+    "python": "parity_wrappers.ps12_validate_local_plan_review_preconditions_bound",
+    "rust_op": "pure_state.validate_local_plan_review_preconditions_bound",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    5,
+    {
+      "plan_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

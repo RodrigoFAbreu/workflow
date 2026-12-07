@@ -1,0 +1,2 @@
+#exception
+PlanReviewBundleUnverifiedError: 'wi-1''s plan-review bundle (.ai-review/wi-1/current) does not verify: MANIFEST.md's plan_revision 2 is not the state mirror 3 -- a stale-revision bundle (row 4b). Remedy: regenerate the bundle (./scripts/prepare-ai-review.sh <base> plan wi-1); the content is unchanged, so row 2 then matches and the new bundle_id is advisory; or withdraw with /milestone-plan wi-1 (it consumes this content and discards both recorded stages)

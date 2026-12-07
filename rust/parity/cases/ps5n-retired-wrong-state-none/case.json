@@ -1,0 +1,21 @@
+{
+  "id": "ps5n-retired-wrong-state-none",
+  "kind": "function",
+  "description": "wrong-state-none",
+  "function": {
+    "python": "parity_wrappers.ps12_transition_to_awaiting_local_plan_review",
+    "rust_op": "pure_state.transition_to_awaiting_local_plan_review",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    null,
+    "w",
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

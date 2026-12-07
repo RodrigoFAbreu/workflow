@@ -1,0 +1,29 @@
+{
+  "id": "ps5n-bind-wrong-work-items-empty-list",
+  "kind": "function",
+  "description": "wrong-work-items-empty-list",
+  "function": {
+    "python": "parity_wrappers.ps12_bind_plan_review_bundle",
+    "rust_op": "pure_state.bind_plan_review_bundle",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": []
+    },
+    "w"
+  ],
+  "kwargs": {
+    "binding": {
+      "review_content_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bundle_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "plan_revision": 3
+    },
+    "now": "2026-12-07T00:00:00Z"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
