@@ -90,6 +90,11 @@
 //! * `backlog_decl`: the part of `workflow_backlog.py` that classification calls
 //!   (`declared_paths`, `protected_conflicts`, the conflict error).
 //!
+//! Slice 5k adds the checkpoint transitions (`docs/PURE_STATE.md`):
+//!
+//! * `checkpoint_transitions`: a checkpoint's start and completion (with the `WFR-69` pre-flight
+//!   table) and `enter_self_reviewing_implementation`.
+//!
 //! Slice 5l adds the legacy work items and the stage-key migration (`docs/PURE_STATE.md`):
 //!
 //! * `legacy_items`: `import_legacy_work_item`, `retire_legacy_work_item`,
@@ -107,6 +112,7 @@ pub mod authorization;
 pub mod backlog_decl;
 pub mod bundle_generation;
 pub mod checkpoint;
+pub mod checkpoint_transitions;
 pub mod completion;
 pub mod config;
 pub mod confirmation;

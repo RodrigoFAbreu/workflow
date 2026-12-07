@@ -142,7 +142,7 @@ M = [
  ("op-import-fields-swapped", OP, 'base_commit: c.value(None, "base_commit")?,\n                reviewed_content_commit: c.value(None, "reviewed_content_commit")?,', 'base_commit: c.value(None, "reviewed_content_commit")?,\n                reviewed_content_commit: c.value(None, "base_commit")?,'),
  ("op-retire-order", OP, 'c.value(Some(2), "now")?,\n                c.value(Some(3), "user_confirmation")?,', 'c.value(Some(3), "user_confirmation")?,\n                c.value(Some(2), "now")?,'),
  ("op-migrate-ordered", OP, '        "migrate_plan_review_stage_keys" => {', '        "ordered_migrate_plan_review_stage_keys" | "migrate_plan_review_stage_keys" => {'),
- ("op8-chain-stripped", O8, "        _ => return crate::pure_state_ops10::call(full_name, c),", "        _ => return crate::pure_state_ops10::call(name, c),"),
+ ("op8-chain-stripped", O8, "        _ => return crate::pure_state_ops9::call(full_name, c),", "        _ => return crate::pure_state_ops9::call(name, c),"),
 ]
 
 EQUIVALENT = {
