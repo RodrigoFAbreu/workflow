@@ -943,6 +943,7 @@ mod tests {
     /// the Python of Workflow 2.29.22 with the same hook on `secrets.token_hex`.
     #[test]
     fn the_checks_under_the_guard_refuse_a_change_made_after_the_first_check() {
+        const FOREIGN_TOKEN: &str = "cccccccccccccccccccccccccccccccc";
         const LEAVES: &str = "refusing; the journal is unchanged, this attempt's claim on the \
              epoch stays until the next takeover of it, and an observed guard whose release was \
              authorized stays released";
@@ -986,8 +987,27 @@ mod tests {
                      takeover -- {LEAVES}; present fresh evidence and obtain a fresh authorization"
                 ),
             ),
+            (
+                "owner token",
+                with("owner_token", json!(FOREIGN_TOKEN)),
+                "PlanApprovalTakeoverRefusedError",
+                format!(
+                    "the transaction changed between the evidence the user authorized and this \
+                     takeover -- {LEAVES}; present fresh evidence and obtain a fresh authorization"
+                ),
+            ),
+            (
+                "owner token, torn progress record",
+                with("owner_token", json!(FOREIGN_TOKEN)),
+                "PlanApprovalTakeoverRefusedError",
+                format!(
+                    "the transaction changed between the evidence the user authorized and this \
+                     takeover -- {LEAVES}; present fresh evidence and obtain a fresh authorization"
+                ),
+            ),
         ];
         for (name, rewritten, class, text) in cases {
+            let torn_progress = name.ends_with("torn progress record");
             let dir = TestDir::new("5h-tk-under-guard");
             let guard_path = Path::new(crate::constants::PLAN_APPROVAL_GUARD_PATH);
             let evidence = open_transaction(&dir, guard_path, GUARD_LEASE);
@@ -1008,6 +1028,13 @@ mod tests {
                         } else {
                             replace("PLAN_APPROVAL_JOURNAL.json", &rewritten);
                         }
+                        if torn_progress {
+                            std::fs::write(
+                                runtime.join(format!("PLAN_APPROVAL_OWNER.{TOK}.json")),
+                                "{",
+                            )
+                            .unwrap();
+                        }
                     }
                 },
             };
@@ -1025,8 +1052,21 @@ mod tests {
                 &std::fs::read(dir.join(crate::constants::PLAN_APPROVAL_JOURNAL_PATH)).unwrap(),
             )
             .unwrap();
-            assert_eq!(live["owner_token"], json!(TOK), "{name}");
+            let expected_owner = if rewritten["owner_token"].is_null() {
+                json!(TOK)
+            } else {
+                rewritten["owner_token"].clone()
+            };
+            assert_eq!(live["owner_token"], expected_owner, "{name}");
             assert_eq!(live["takeover_count"], json!(0), "{name}");
+            if torn_progress {
+                // the progress record is not read once the journal's owner token differs
+                assert_eq!(
+                    std::fs::read(runtime.join(format!("PLAN_APPROVAL_OWNER.{TOK}.json"))).unwrap(),
+                    b"{",
+                    "{name}"
+                );
+            }
             assert!(runtime
                 .join(format!("PLAN_APPROVAL_JOURNAL.claim.{TOK}"))
                 .exists());
