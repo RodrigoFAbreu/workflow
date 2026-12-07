@@ -1,0 +1,23 @@
+{
+  "id": "ps5m-stale-wrong-work-items-empty-str",
+  "kind": "function",
+  "description": "wrong-work-items-empty-str",
+  "function": {
+    "python": "parity_wrappers.ps11_mark_technical_approval_stale",
+    "rust_op": "pure_state.mark_technical_approval_stale",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": ""
+    },
+    "w",
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

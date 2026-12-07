@@ -50,7 +50,8 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
             let result = legacy::migrate_plan_review_stage_keys(c.value(Some(0), "state")?);
             error_outcome(result.and_then(|s| dumped(&s)), |t| str_frame(&t))
         }
-        _ => return Ok(None),
+        // `name` is as the dispatcher got it (ops9 passes it on unstripped)
+        _ => return crate::pure_state_ops11::call(name, c),
     };
     Ok(Some(frame))
 }

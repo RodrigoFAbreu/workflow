@@ -1,0 +1,32 @@
+{
+  "id": "ps5m-policy-wrong-item-int",
+  "kind": "function",
+  "description": "wrong-item-int",
+  "function": {
+    "python": "parity_wrappers.ps11_resolve_policy_approval_basis",
+    "rust_op": "pure_state.resolve_policy_approval_basis",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": 5
+      }
+    },
+    "w",
+    "implementation",
+    {
+      "gate": "technical_approval",
+      "mode": "automatic",
+      "satisfiable": true,
+      "bundle_id": "b1"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

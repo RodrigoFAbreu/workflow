@@ -1,0 +1,33 @@
+{
+  "id": "ps5m-stale-current",
+  "kind": "function",
+  "description": "current",
+  "function": {
+    "python": "parity_wrappers.ps11_mark_technical_approval_stale",
+    "rust_op": "pure_state.mark_technical_approval_stale",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "phase": "AWAITING_FUNCTIONAL_REVIEW",
+          "technical_approval": {
+            "status": "CURRENT",
+            "basis": "EXTERNAL_APPROVE",
+            "reviewed_bundle_id": "b1"
+          }
+        }
+      }
+    },
+    "w",
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

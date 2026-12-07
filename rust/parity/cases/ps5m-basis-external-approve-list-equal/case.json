@@ -1,0 +1,30 @@
+{
+  "id": "ps5m-basis-external-approve-list-equal",
+  "kind": "function",
+  "description": "external-approve-list-equal",
+  "function": {
+    "python": "parity_wrappers.ps11_resolve_approval_basis",
+    "rust_op": "pure_state.resolve_approval_basis",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "latest_round_status": "APPROVE",
+    "feedback_bundle_id": [
+      "a",
+      1
+    ],
+    "current_bundle_id": [
+      "a",
+      true
+    ],
+    "user_confirmation": "approve w implementation",
+    "work_item_id": "w",
+    "stage": "implementation"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
