@@ -1,0 +1,91 @@
+#str
+{
+  "status": "CURRENT",
+  "basis": "POLICY_SATISFIED",
+  "reviewed_bundle_id": "1111111111111111111111111111111111111111111111111111111111111111",
+  "approved_review_content_id": "a8a1f1e163991235f90b5b8cd554c9fb0c411adfa24be205fe6b67748887a455",
+  "review_content_manifest": [
+    {
+      "path": "docs/mapping.json",
+      "exists": true,
+      "mode": "100644",
+      "blob": "991a06324806feb736251c8b30d22c84c987d5fe"
+    },
+    {
+      "path": "docs/plan.md",
+      "exists": true,
+      "mode": "100644",
+      "blob": "fd34ce0a71736f5d4283c393e4791568139e635f"
+    },
+    {
+      "path": "docs/registry.json",
+      "exists": true,
+      "mode": "100644",
+      "blob": "72c02bdff01c4c62bd9c85bd048e2d5c28bff2bc"
+    }
+  ],
+  "reviewed_content_commit": null,
+  "legacy_evidence": null,
+  "user_confirmation": "policy:bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+  "waived_guarantees": [],
+  "recorded_at": "2026-12-07T00:00:00Z",
+  "policy_evidence": {
+    "policy_digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+    "policy_source": "default",
+    "file_digest": null,
+    "adopted_digest": null,
+    "adopted_at": null,
+    "requirements": [
+      {
+        "id": "gate_reachable",
+        "met": true,
+        "detail": "the approval gate is reachable"
+      },
+      {
+        "id": "verdict_approve_bound",
+        "met": true,
+        "detail": "the latest verdict is APPROVE and names the current bundle"
+      },
+      {
+        "id": "distinct_reviewer_models",
+        "met": true,
+        "detail": "families 'anthropic' and 'openai' differ"
+      },
+      {
+        "id": "review_evidence_audited",
+        "met": true,
+        "detail": "both stages carry the audit keys"
+      }
+    ],
+    "inputs": {
+      "review_content_id": "a8a1f1e163991235f90b5b8cd554c9fb0c411adfa24be205fe6b67748887a455",
+      "ledger": {
+        "local": {
+          "bundle_id": null,
+          "verdict": "APPROVE",
+          "round": 1,
+          "verdict_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "ledger_entry_sha256": "540638ea158ea70a61de201aa6568b20d76fb1f8de287c8194c85d42988b2f05",
+          "run_ref": "session:local x",
+          "reviewer_model": "anthropic/a"
+        },
+        "manual": {
+          "bundle_id": "1111111111111111111111111111111111111111111111111111111111111111",
+          "verdict": "APPROVE",
+          "round": 7,
+          "verdict_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "ledger_entry_sha256": "ed0d0fe4b02a693f6b622d491050132dbed757dd190e69670d028fbcc4274479",
+          "run_ref": "r",
+          "reviewer_model": "openai/b"
+        }
+      },
+      "gate_status_digest": "208019226c6b1f204dc9cf40421b18bfb7dcdd87f3fee052ed0d7e6aa156165f"
+    },
+    "floor_digest": null,
+    "trust": {
+      "review_verdicts": "orchestrator"
+    },
+    "evaluated_at": "2026-12-07T00:00:00Z",
+    "workflow_release": "2.29.20"
+  }
+}

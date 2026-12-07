@@ -201,6 +201,9 @@ One entry per decision: id, question, both positions, outcome and who decided. T
   - Manager lane, 3c-5: the remaining pure functions, in three slices: 3c-5a (the work-item lifecycle), 3c-5b (plan publication and plan-review binding) and 3c-5c (policy approval and the legacy import and retirement).
   - A function this list leaves out goes to the Manager lane, unless it touches the plan-approval guard.
 - Decided by: both lanes (2026-12-06).
+- Amended 2026-12-07 (both lanes): the 3c-5 slices were rebalanced to keep one slice per lane in flight.
+  - Controller lane: 3c-5a and 3c-5c, ported as slice 5l (#356: the legacy work-item import and retirement and the stage-key migration), slice 5m (#358: the approval basis and the technical-approval transitions), slice 5n (#361: the local plan-review recording and the plan-review bundle binding, the recording and binding half of 3c-5b), slice 5o (#364: the implementation-review recording, bundle generation and provenance recovery) and slice 5p (#365: the policy evidence and approval records; it reuses `build_approval_record` from slice 5l). `_primitive_held` is covered by `state_io::PrimitiveHeld`.
+  - Manager lane: the rest of 3c-5b (`publish_plan_revision`, `_publish_plan_revision_two_stage`; slice 5q, in progress), the apply cluster of step 6 (slice P5b), `record_functional_evidence` and `record_pr_fact`, then the rest of step 6.
 
 ## Notes
 

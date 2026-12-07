@@ -253,7 +253,7 @@ fn nothing_staged(git: &dyn GitRunner, repo_root: &Path) -> R<bool> {
 
 /// `str(value[:12])` as the f-string formats it: a `str` or a list is sliced, a dict is the
 /// `KeyError` of the slice key, any other value is not subscriptable.
-fn slice12(value: &Value) -> R<String> {
+pub(crate) fn slice12(value: &Value) -> R<String> {
     match value {
         Value::String(s) => Ok(prefix(s, 12)),
         Value::Array(items) => Ok(py_str_value(&Value::Array(

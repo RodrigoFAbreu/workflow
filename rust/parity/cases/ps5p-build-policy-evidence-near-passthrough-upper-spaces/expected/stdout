@@ -1,0 +1,42 @@
+#str
+{
+  "policy_digest": " BAE758B4F4CE132042F656CA8FF42D47634C2ABAE3B005EFBB3AA2C9513E56A3\n",
+  "policy_source": " Default ",
+  "file_digest": " AA ",
+  "adopted_digest": " BB\n",
+  "adopted_at": "2026-01-02T00:00:00Z",
+  "requirements": [
+    {
+      "id": "gate_reachable",
+      "met": true,
+      "detail": "the approval gate is reachable"
+    },
+    {
+      "id": "distinct_reviewer_models",
+      "met": true,
+      "detail": "families 'a' and 'b' differ"
+    }
+  ],
+  "inputs": {
+    "review_content_id": " A8A1 ",
+    "ledger": {
+      "local": {
+        "bundle_id": "b",
+        "verdict": "APPROVE",
+        "round": 2,
+        "verdict_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "ledger_entry_sha256": "304dda339f76125bb91c24a50052b522cb99cbad7949e269c42e30ff67e28f1a",
+        "run_ref": "r",
+        "reviewer_model": "anthropic/x"
+      },
+      "manual": null
+    },
+    "gate_status_digest": "DDDD\n"
+  },
+  "floor_digest": "\tCC",
+  "trust": {
+    "review_verdicts": "orchestrator"
+  },
+  "evaluated_at": "2026-12-07T00:00:00Z",
+  "workflow_release": "2.29.20"
+}

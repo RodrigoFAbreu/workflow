@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "human_approval": false,
+  "gates": {
+    "plan_approval": {
+      "require": []
+    },
+    "technical_approval": {
+      "require": []
+    },
+    "acceptance": {
+      "require_ci": true,
+      "requires_pr_approved": false,
+      "required_flows": []
+    }
+  },
+  "pr_review": {
+    "enabled": true,
+    "reopen_on": [
+      "changes_requested",
+      "checks_failed"
+    ]
+  }
+}

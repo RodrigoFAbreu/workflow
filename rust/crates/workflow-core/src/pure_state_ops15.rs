@@ -1,6 +1,6 @@
 //! The parity-harness operations of slice 5q (the plan-revision publication of
 //! `workflow_state.py`): the `pure_state.<function>` ops of `workflow-core-parity-shim`,
-//! dispatched from `pure_state_ops13`, the end of the chain, with the unstripped name. The Python
+//! dispatched from `pure_state_ops14`, the end of the chain, with the unstripped name. The Python
 //! wrappers are the `ps15_*` functions of `rust/parity/adapters/parity_wrappers.py`.
 //!
 //! Both ops answer `{same, state}`: `same` is Python's `result is state` (an idempotent
@@ -68,7 +68,7 @@ mod tests {
 
     use crate::pure_state_ops::call;
 
-    /// The ops of slice 5q are reached through ops8 to ops13 with the name unstripped, so they do
+    /// The ops of slice 5q are reached through ops8 to ops14 with the name unstripped, so they do
     /// not answer to `pure_state.ordered_<op>`: the dispatcher refuses those as it refuses any
     /// unknown op.
     #[test]

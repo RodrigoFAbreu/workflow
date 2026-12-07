@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "work_items": {
+    "wi": {
+      "work_item_id": "wi",
+      "work_item_type": "process",
+      "work_item_kind": "process",
+      "base_commit": "741aa7cbe1057a6f5d4b151c28d8d1c0816f11dc",
+      "phase": "AWAITING_TECHNICAL_APPROVAL",
+      "governing_workflow_version": "2.2",
+      "plan_path": "docs/plan.md",
+      "registry_path": "docs/registry.json",
+      "mapping_path": "docs/mapping.json",
+      "plan_revision": 3,
+      "reviewed_implementation_head": "07dd1658d679697350556109775d849350f0677b",
+      "plan_review_stages": {
+        "LOCAL_MODEL_PLAN_REVIEW": {
+          "verdict": "APPROVE",
+          "bundle_id": "1111111111111111111111111111111111111111111111111111111111111111",
+          "round": 1,
+          "reviewer_model": "anthropic/x",
+          "verdict_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "run_ref": "session:local x"
+        },
+        "MANUAL_EXTERNAL_PLAN_REVIEW": {
+          "verdict": "APPROVE",
+          "bundle_id": "1111111111111111111111111111111111111111111111111111111111111111",
+          "round": 2,
+          "reviewer_model": "openai/z",
+          "verdict_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "run_ref": "session:local x"
+        }
+      },
+      "implementation_review_stages": {
+        "LOCAL_MODEL_IMPLEMENTATION_REVIEW": {
+          "verdict": "APPROVE",
+          "bundle_id": "1111111111111111111111111111111111111111111111111111111111111111",
+          "round": 1,
+          "reviewer_model": "anthropic/x",
+          "verdict_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "run_ref": "session:local x"
+        },
+        "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW": {
+          "verdict": "APPROVE",
+          "bundle_id": "1111111111111111111111111111111111111111111111111111111111111111",
+          "round": 1,
+          "reviewer_model": "openai/y",
+          "verdict_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "run_ref": null
+        }
+      }
+    }
+  }
+}

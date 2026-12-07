@@ -1,0 +1,21 @@
+{
+  "id": "ps5p-gate-satisfied-by-trailer-wrong-evidence-zero",
+  "kind": "function",
+  "description": "wrong-evidence-zero",
+  "function": {
+    "python": "parity_wrappers.ps14_gate_satisfied_by_trailer",
+    "rust_op": "pure_state.gate_satisfied_by_trailer",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "policy_evidence": 0
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
