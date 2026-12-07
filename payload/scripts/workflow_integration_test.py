@@ -5999,6 +5999,68 @@ class TestPlanApprovalMutationGuardAndTakeover(unittest.TestCase):
             ws.PlanApprovalTakeoverWorkItemMismatchError, ws.PlanApprovalTakeoverRefusedError,
         ))
 
+    def _presented(self, evidence: dict, **journal_fields) -> tuple[dict, str]:
+        """A copy of `evidence` whose journal carries `journal_fields`,
+        and the literal derived from that copy."""
+        presented = dict(evidence, journal=dict(evidence["journal"], **journal_fields))
+        return presented, ws.plan_approval_takeover_authorization_literal(presented)
+
+    def _assert_nothing_taken_over(self, repo, journal):
+        unchanged = ws.read_plan_approval_journal(repo.root)
+        self.assertEqual(unchanged, journal)
+        self.assertIsNone(ws.read_plan_approval_guard(repo.root))
+
+    def test_takeover_requires_the_live_journal_to_belong_to_the_invoking_work_item(self):
+        """The takeover acts only on the journal the evidence presented:
+        under the guard, the live journal's own `work_item_id` must be the
+        invoking work item, whatever the presented evidence's journal
+        names. Evidence carrying the live owner token but another work
+        item is refused, naming both, and mutates nothing; the live
+        journal's own evidence still takes it over."""
+        with h.ScratchRepo() as repo:
+            journal = self._open(repo, wi="wi")
+            evidence = ws.plan_approval_takeover_evidence(repo.root)
+            presented, literal = self._presented(evidence, work_item_id="other-item")
+            self.assertEqual(presented["owner_token"], journal["owner_token"])
+            with self.assertRaises(ws.PlanApprovalTakeoverWorkItemMismatchError) as ctx:
+                ws.take_over_plan_approval_transaction(
+                    repo.root, work_item_id="other-item", now="t2",
+                    evidence=presented, user_authorization=literal,
+                )
+            message = str(ctx.exception)
+            self.assertIn("the live plan-approval journal belongs to work item 'wi'", message)
+            self.assertIn("'other-item'", message)
+            self._assert_nothing_taken_over(repo, journal)
+            new_token = ws.take_over_plan_approval_transaction(
+                repo.root, work_item_id="wi", now="t3", evidence=evidence,
+                user_authorization=ws.plan_approval_takeover_authorization_literal(evidence),
+            )
+            reread = ws.read_plan_approval_journal(repo.root)
+            self.assertEqual((reread["owner_token"], reread["work_item_id"], reread["takeover_count"]),
+                             (new_token, "wi", 1))
+
+    def test_takeover_requires_the_presented_journal_to_equal_the_live_journal(self):
+        """Same owner token, same work item, same progress: a presented
+        journal that differs from the live journal in any other field is
+        refused with the plain refusal (not the work-item mismatch), and
+        mutates nothing."""
+        with h.ScratchRepo() as repo:
+            journal = self._open(repo, wi="wi")
+            evidence = ws.plan_approval_takeover_evidence(repo.root)
+            for field, value in (("expected_bundle_id", "another-bundle"), ("takeover_count", 1),
+                                 ("extra", None)):
+                with self.subTest(field=field):
+                    presented, literal = self._presented(evidence, **{field: value})
+                    with self.assertRaises(ws.PlanApprovalTakeoverRefusedError) as ctx:
+                        ws.take_over_plan_approval_transaction(
+                            repo.root, work_item_id="wi", now="t2",
+                            evidence=presented, user_authorization=literal,
+                        )
+                    self.assertNotIsInstance(ctx.exception, ws.PlanApprovalTakeoverWorkItemMismatchError)
+                    self.assertIn("the presented evidence's journal does not match the live journal",
+                                  str(ctx.exception))
+                    self._assert_nothing_taken_over(repo, journal)
+
     def test_takeover_requires_the_exact_authorization_literal(self):
         with h.ScratchRepo() as repo:
             self._open(repo)

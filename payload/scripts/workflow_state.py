@@ -4124,7 +4124,12 @@ def take_over_plan_approval_transaction(
     4. **Re-verify under the guard** -- the journal's `owner_token` and
        the progress record's `step_seq`/`updated_at` must be exactly the
        values the authorization quoted; either having advanced proves the
-       owner is live: refuse, mutate nothing.
+       owner is live: refuse, mutate nothing. The live journal must also
+       belong to the caller's `work_item_id`
+       (`PlanApprovalTakeoverWorkItemMismatchError`, naming both) and
+       equal the presented evidence's journal, field for field
+       (`PlanApprovalTakeoverRefusedError`): the takeover acts only on the
+       journal the evidence presented.
     5. **Rotate, still under the guard** -- every journal field carried
        over byte-identically except `owner_token` (fresh), `takeover_count`
        (incremented), `previous_owner_tokens` (`T` appended).
@@ -4214,6 +4219,19 @@ def take_over_plan_approval_transaction(
                 "the transaction changed between the evidence the user authorized and this "
                 "takeover -- refusing, having mutated nothing; present fresh evidence and "
                 "obtain a fresh authorization"
+            )
+        live_work_item_id = current_journal["work_item_id"]
+        if live_work_item_id != work_item_id:
+            raise PlanApprovalTakeoverWorkItemMismatchError(
+                f"the live plan-approval journal belongs to work item {live_work_item_id!r}, "
+                f"but this invocation resolved {work_item_id!r} as its target -- the takeover "
+                f"requires the presented evidence to match the live journal, including its "
+                f"work item; refusing, having mutated nothing"
+            )
+        if current_journal != evidence["journal"]:
+            raise PlanApprovalTakeoverRefusedError(
+                "the presented evidence's journal does not match the live journal -- refusing, "
+                "having mutated nothing; present fresh evidence and obtain a fresh authorization"
             )
         new_token = secrets.token_hex(PLAN_APPROVAL_OWNER_TOKEN_BYTES)
         rotated = dict(current_journal)
