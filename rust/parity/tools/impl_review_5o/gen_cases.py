@@ -359,6 +359,11 @@ for label, v in near(WID) + [("other-number", "milestone-9"), ("en-dash", "miles
 for label, v in near(SHA) + [("short-7", SHA[:7]), ("short-12", SHA[:12]), ("one-digit", SHA[:-1] + "8"),
                              ("spaced", SHA[:20] + " " + SHA[20:]), ("hyphenated", SHA[:20] + "-" + SHA[20:])]:
     conf("near-commit-" + label, WID + " " + v)
+# a padded id or commit argument: the text holds only the unpadded one (the first mutant survivors)
+conf("near-id-arg-lead-space", WID + " " + SHA, wid=" " + WID)
+conf("near-id-arg-trail-nl", SHA + " " + WID, wid=WID + "\n")
+conf("near-commit-arg-lead-space", SHA + " " + WID, commit=" " + SHA)
+conf("near-commit-arg-trail-space", WID + " " + SHA, commit=SHA + " ")
 conf("id-only", WID)
 conf("commit-only", SHA)
 conf("neither", "yes")
