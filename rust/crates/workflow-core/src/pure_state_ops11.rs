@@ -1,6 +1,7 @@
 //! The parity-harness operations of slice 5m (the approval basis and the technical-approval
 //! transitions of `workflow_state.py`): the `pure_state.<function>` ops of
-//! `workflow-core-parity-shim`, dispatched from `pure_state_ops10`. Arguments and frames follow the
+//! `workflow-core-parity-shim`, dispatched from `pure_state_ops10`; an unknown name goes on to
+//! `pure_state_ops14`. Arguments and frames follow the
 //! earlier slices; the Python wrappers are the `ps11_*` functions of
 //! `rust/parity/adapters/parity_wrappers.py`.
 //!
@@ -26,8 +27,9 @@ fn dumped(state: &Value) -> Result<String, Error> {
     Ok(dumps_indent2(state)?)
 }
 
-/// Run the op `pure_state.<name>` of this slice; `Ok(None)` when `name` is not one of them. The
-/// name arrives unstripped: an `ordered_` prefix is not an alias of these ops.
+/// Run the op `pure_state.<name>` of this slice; any other name goes on, unstripped, to
+/// `pure_state_ops14` (slice 5p), the next hop of the chain. The name arrives unstripped: an
+/// `ordered_` prefix is not an alias of these ops.
 pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
     let (a0, a1, a2, a3) = (Some(0), Some(1), Some(2), Some(3));
     let frame = match name {
@@ -98,7 +100,7 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
             .and_then(|s| dumped(&s)),
             str_frame,
         ),
-        _ => return Ok(None),
+        _ => return crate::pure_state_ops14::call(name, c),
     };
     Ok(Some(frame))
 }
