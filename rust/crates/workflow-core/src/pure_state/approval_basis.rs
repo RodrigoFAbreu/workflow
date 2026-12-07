@@ -266,14 +266,14 @@ pub fn resolve_policy_approval_basis(
 }
 
 /// `state["work_items"][work_item_id]`, mutable.
-fn item_mut<'a>(state: &'a mut Value, work_item_id: &str) -> R<&'a mut Value> {
+pub(super) fn item_mut<'a>(state: &'a mut Value, work_item_id: &str) -> R<&'a mut Value> {
     let items = subscript_mut(state, "work_items")?;
     subscript_mut(items, work_item_id)
 }
 
 /// `work_item["state_revision"] = work_item.get("state_revision", 1) + 1` and
 /// `work_item["last_transition"] = now` on a work item already known to be a dict.
-fn bump(work_item: &mut Value, now: &str) -> R<()> {
+pub(super) fn bump(work_item: &mut Value, now: &str) -> R<()> {
     let revision = py_get(work_item, "state_revision")?
         .cloned()
         .unwrap_or(Value::from(1));

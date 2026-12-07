@@ -1,0 +1,22 @@
+{
+  "id": "ps5o-confirm-edge-empty-commit",
+  "kind": "function",
+  "description": "edge-empty-commit",
+  "function": {
+    "python": "parity_wrappers.ps13_validate_implementation_provenance_recovery_confirmation",
+    "rust_op": "pure_state.validate_implementation_provenance_recovery_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "milestone-8"
+  ],
+  "kwargs": {
+    "work_item_id": "milestone-8",
+    "superseded_commit": ""
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ps5o-confirm-order-id-type-before-commit-type",
+  "kind": "function",
+  "description": "order-id-type-before-commit-type",
+  "function": {
+    "python": "parity_wrappers.ps13_validate_implementation_provenance_recovery_confirmation",
+    "rust_op": "pure_state.validate_implementation_provenance_recovery_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "milestone-8"
+  ],
+  "kwargs": {
+    "work_item_id": 5,
+    "superseded_commit": null
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

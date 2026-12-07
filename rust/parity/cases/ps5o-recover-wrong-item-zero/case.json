@@ -1,0 +1,26 @@
+{
+  "id": "ps5o-recover-wrong-item-zero",
+  "kind": "function",
+  "description": "wrong-item-zero",
+  "function": {
+    "python": "parity_wrappers.ps13_apply_implementation_provenance_recovery",
+    "rust_op": "pure_state.apply_implementation_provenance_recovery",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": 0
+      }
+    },
+    "w",
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

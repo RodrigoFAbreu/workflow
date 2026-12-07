@@ -56,7 +56,7 @@ pub(crate) fn py_plus_one(x: &Value) -> Result<Value, WorkflowError> {
 }
 
 /// `work_item['work_item_id']` formatted into an f-string.
-fn item_id_text(work_item: &Value) -> Result<String, WorkflowError> {
+pub(super) fn item_id_text(work_item: &Value) -> Result<String, WorkflowError> {
     Ok(py_str_value(py_subscript(work_item, "work_item_id")?))
 }
 

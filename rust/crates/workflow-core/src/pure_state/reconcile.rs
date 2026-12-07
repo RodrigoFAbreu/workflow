@@ -16,7 +16,7 @@ use crate::pyfmt::ops::{py_get, py_items, py_iter, py_key, py_subscript, Hashing
 use crate::pyfmt::{py_eq, py_type_name};
 
 /// `value.<name>` where `value` is not a dict: the `AttributeError` of a method call.
-fn no_attribute(value: &Value, name: &str) -> WorkflowError {
+pub(super) fn no_attribute(value: &Value, name: &str) -> WorkflowError {
     WorkflowError::builtin(
         "AttributeError",
         format!("'{}' object has no attribute '{name}'", py_type_name(value)),
