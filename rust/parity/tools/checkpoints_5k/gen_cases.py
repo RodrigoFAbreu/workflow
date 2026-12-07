@@ -149,6 +149,9 @@ add(T, "unicode-values", [t_state({"phase": "IMPLEMENTING", "checkpoints": {"é"
 add(T, "deep-allowed", [t_state(dict(BASE, deep=nested(120))), "w", "C1", "s", "n"])
 add(T, "pin-deep", [t_state(dict(BASE, deep=nested(200))), "w", "C1", "s", "n"], defect="DIV-NESTING")
 add(T, "pin-deep-refused-phase", [t_state({"phase": "PLANNING", "deep": nested(200)}), "w", "C1", "s", "n"])
+# `copy.deepcopy` (line 5265) meets the interpreter recursion limit between 400 and 600 levels, before the phase check
+add(T, "pin-deepcopy-refused-phase-600", [t_state({"phase": "PLANNING", "deep": nested(600)}), "w", "C1", "s", "n"], defect="DIV-NESTING")
+add(T, "pin-deepcopy-accepted-phase-600", [t_state(dict(BASE, deep=nested(600))), "w", "C1", "s", "n"], defect="DIV-NESTING")
 
 
 # ======================================================================== complete_checkpoint
@@ -225,6 +228,9 @@ add(C, "wrong-checkpoints-missing", [c_state({"phase": "IMPLEMENTING"}), "w", "C
 add(C, "wrong-registry-missing-checkpoints", [c_state(IMPL), "w", "C1", {"work_item_id": "w"}, "n"])
 add(C, "wrong-registry-entry-missing-id", [c_state(IMPL), "w", "C1", {"checkpoints": [{"name": "C1"}]}, "n"])
 add(C, "wrong-registry-entry-missing-id-after", [c_state(IMPL), "w", "C1", {"checkpoints": [{"id": "C1"}, {"name": "x"}]}, "n"])
+# the id list is built for every entry before `all(...)` runs, so a bad entry after an incomplete id still raises
+add(C, "wrong-registry-entry-after-incomplete-missing-id", [c_state(IMPL), "w", "C1", {"checkpoints": [{"id": "C1"}, {"id": "C2"}, {"noid": 1}]}, "n"])
+add(C, "wrong-registry-entry-after-incomplete-int", [c_state(IMPL), "w", "C1", {"checkpoints": [{"id": "C1"}, {"id": "C2"}, 5]}, "n"])
 add(C, "wrong-registry-entry-and-item", [c_state(None), "w", "C1", {"checkpoints": [{"name": "C1"}]}, "n"])
 add(C, "wrong-registry-and-revision", [c_state({"phase": "IMPLEMENTING", "checkpoints": {}, "state_revision": "x"}),
                                        "w", "C1", {"checkpoints": 5}, "n"])
@@ -242,6 +248,7 @@ add(C, "unicode-values", [c_state({"phase": "IMPLEMENTING", "checkpoints": {"é"
                           "w", "\U0001f600", {"checkpoints": [{"id": "é"}, {"id": "\U0001f600"}]}, "é"])
 add(C, "deep-allowed", [c_state(dict(IMPL, deep=nested(120))), "w", "C1", REG2, "n"])
 add(C, "pin-deep", [c_state(dict(IMPL, deep=nested(200))), "w", "C1", REG2, "n"], defect="DIV-NESTING")
+add(C, "pin-deepcopy-accepted-phase-600", [c_state(dict(IMPL, deep=nested(600))), "w", "C1", REG2, "n"], defect="DIV-NESTING")
 add(C, "pin-deep-registry", [c_state(IMPL), "w", "C1", dict(REG2, deep=nested(200)), "n"])
 
 # completion obligations without a pre-flight bound (no IO)
@@ -382,6 +389,7 @@ add(E, "unicode-values", [c_state({"phase": "IMPLEMENTING", "checkpoints": {"é"
                           "w", {"checkpoints": [{"id": "é"}]}, "\U0001f600"])
 add(E, "deep-allowed", [c_state(dict(DONE, deep=nested(120))), "w", REG2, "n"])
 add(E, "pin-deep", [c_state(dict(DONE, deep=nested(200))), "w", REG2, "n"], defect="DIV-NESTING")
+add(E, "pin-deepcopy-accepted-phase-600", [c_state(dict(DONE, deep=nested(600))), "w", REG2, "n"], defect="DIV-NESTING")
 add(E, "pin-deep-no-op", [c_state({"phase": "SELF_REVIEWING_IMPLEMENTATION", "deep": nested(200)}), "w", REG2, "n"], defect="DIV-NESTING")
 
 

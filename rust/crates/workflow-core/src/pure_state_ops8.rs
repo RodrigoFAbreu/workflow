@@ -49,10 +49,10 @@ fn blocked_import(c: &Call) -> Result<Option<&'static str>, BadArgs> {
 }
 
 /// Run the op `pure_state.<name>` of this slice, or hand it on to `pure_state_ops9`.
-pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
-    let (ordered, name) = match name.strip_prefix("ordered_") {
+pub(crate) fn call(full_name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
+    let (ordered, name) = match full_name.strip_prefix("ordered_") {
         Some(rest) => (true, rest),
-        None => (false, name),
+        None => (false, full_name),
     };
     let (a0, a1, a2) = (Some(0), Some(1), Some(2));
     let frame = match name {
@@ -135,7 +135,36 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
             };
             answer(ordered, result)
         }
-        _ => return crate::pure_state_ops9::call(name, c),
+        // the unstripped name: ops9 strips its own prefix, and a stripped name would answer twice
+        _ => return crate::pure_state_ops9::call(full_name, c),
     };
     Ok(Some(frame))
+}
+
+#[cfg(test)]
+mod tests {
+    use serde_json::{json, Map};
+
+    use crate::pure_state_ops::call;
+
+    /// A name that carries the `ordered_` prefix reaches `pure_state_ops9` unstripped, so the
+    /// ops of slice 5k do not answer to `pure_state.ordered_<op>`: the dispatcher refuses them
+    /// as it refuses any unknown op.
+    #[test]
+    fn ordered_prefix_is_not_an_alias_of_a_later_slice_op() {
+        let kwargs = Map::new();
+        let args = [json!([{"snap": true}])];
+        assert!(call("pure_state._primitive_held", &args, &kwargs).is_ok());
+        for op in [
+            "ordered__primitive_held",
+            "ordered_transition_checkpoint_in_progress",
+            "ordered_complete_checkpoint",
+            "ordered_enter_self_reviewing_implementation",
+            "no_such_op",
+        ] {
+            let full = format!("pure_state.{op}");
+            let err = call(&full, &args, &kwargs).err();
+            assert_eq!(err, Some(format!("unknown op {full}")), "{op}");
+        }
+    }
 }

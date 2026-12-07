@@ -31,6 +31,7 @@ type R<T> = Result<T, Error>;
 
 /// `_PRE_CHECKPOINT_COMPLETION_PRE_FLIGHT` (line 12303): the completion-obligation ids that have
 /// a `WFR-69` pre-flight. Any other id fails closed inside [`complete_checkpoint`].
+/// The key set is checked against the live table by `tests/python_tables.rs`.
 pub const PRE_CHECKPOINT_COMPLETION_PRE_FLIGHT: &[&str] = &["WFO-LEDGER-COVERAGE"];
 
 /// The outstanding entry of an obligation id with no pre-flight bound to it.

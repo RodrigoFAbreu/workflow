@@ -97,6 +97,8 @@ M = [
   '    set_item(\n        work_item,\n        "last_completed_checkpoint_id",\n        Value::from(checkpoint_id),\n    )?;\n    set_item(work_item, "current_checkpoint_id", Value::Null)?;'),
  ("complete-no-bump", CT, "    )?;\n    bump(work_item, now)?;\n    let mut all_ids", "    )?;\n    let mut all_ids"),
  ("complete-ids-lazy", CT, "    for cid in &all_ids {", "    for cid in all_ids.iter().take_while(|_| all_complete) {"),
+ ("complete-ids-merged-loop", CT, '    let mut all_ids = Vec::new();\n    for entry in py_iter(py_subscript(registry, "checkpoints")?)? {\n        all_ids.push(py_subscript(&entry, "id")?.clone());\n    }\n    let mut all_complete = true;\n    for cid in &all_ids {',
+  '    let mut all_complete = true;\n    for entry in py_iter(py_subscript(registry, "checkpoints")?)? {\n        let cid = &py_subscript(&entry, "id")?.clone();'),
  ("complete-ids-skip-bad", CT, '        all_ids.push(py_subscript(&entry, "id")?.clone());', '        if let Ok(id) = py_subscript(&entry, "id") {\n            all_ids.push(id.clone());\n        }'),
  ("complete-registry-get", CT, '    for entry in py_iter(py_subscript(registry, "checkpoints")?)? {', '    for entry in py_iter(super::validate_leaf::get(registry, "checkpoints")?)? {'),
  ("complete-no-short-circuit", CT, "            all_complete = false;\n            break;", "            all_complete = false;"),
