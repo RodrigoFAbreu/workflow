@@ -1,0 +1,23 @@
+{
+  "id": "protocol-p4-plan-document-not-a-path-empty-dict",
+  "kind": "function",
+  "description": "not-a-path-empty-dict",
+  "function": {
+    "python": "parity_wrappers.protocol_plan_document",
+    "rust_op": "protocol._plan_document",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    {
+      "plan_path": {}
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,23 @@
+{
+  "id": "protocol-p4-review-bundle-dir-multibyte-id-invalid",
+  "kind": "function",
+  "description": "dir-multibyte-id-invalid",
+  "function": {
+    "python": "parity_wrappers.protocol_review_bundle",
+    "rust_op": "protocol._review_bundle",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "é",
+    {
+      "phase": "IMPLEMENTING"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

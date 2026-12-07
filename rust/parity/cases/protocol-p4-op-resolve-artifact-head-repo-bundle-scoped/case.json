@@ -1,0 +1,32 @@
+{
+  "id": "protocol-p4-op-resolve-artifact-head-repo-bundle-scoped",
+  "kind": "function",
+  "description": "head-repo-bundle-scoped",
+  "function": {
+    "python": "parity_wrappers.protocol_op_resolve_artifact",
+    "rust_op": "protocol.op_resolve_artifact",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "review_bundle"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "commit\n",
+        "files": {
+          "f-base": "base\n"
+        }
+      }
+    ]
+  }
+}

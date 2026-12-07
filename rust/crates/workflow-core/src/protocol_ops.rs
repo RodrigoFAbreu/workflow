@@ -24,6 +24,8 @@ use crate::errors::{is_workflow_class, Attr};
 use crate::exception_table::BUILTIN_EXCEPTION_CLASSES;
 use crate::fingerprint_ops::Frame;
 use crate::git::{Captured, GitError, SystemGit};
+use crate::protocol_artifact as artifact;
+use crate::protocol_catalogue::ARTIFACT_KIND_NAMES;
 use crate::protocol_helpers::{self as helpers, ProtocolError, Raised};
 use crate::protocol_lookup as lookup;
 use crate::protocol_verify as verify;
@@ -488,6 +490,62 @@ fn call_p3(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
             let root = root_at(a0, "repo_root")?;
             native(verify::op_verify(&git, Path::new(&root)))
         }
+        _ => return call_p4(name, c),
+    };
+    Ok(Some(frame))
+}
+
+/// Slice P4's ops (`protocol_artifact`): the five resolvers answer `path.as_posix()` (or `None`)
+/// through the wrappers of `parity_wrappers.py`, `op_resolve_artifact` its result value and
+/// `ARTIFACT_KINDS` its keys in the table's order.
+fn call_p4(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
+    let (a0, a1, a2, a3) = (Some(0), Some(1), Some(2), Some(3));
+    let git = SystemGit::default();
+    let root_at = |i, key| c.string(i, key).map(py_path_str);
+    let path_frame = |r: Result<Option<std::path::PathBuf>, Raised>| {
+        raised_outcome(r, |p| match p {
+            Some(p) => str_frame(artifact::py_path_str_of(&p)),
+            None => json_frame(&Value::Null),
+        })
+    };
+    let frame = match name {
+        "_feedback_file" => {
+            let file = c.string(a0, "name")?;
+            let root = root_at(a1, "repo_root")?;
+            path_frame(
+                artifact::feedback_file(
+                    file,
+                    Path::new(&root),
+                    c.value(a2, "work_item_id")?,
+                    c.value(a3, "work_item")?,
+                )
+                .map(Some),
+            )
+        }
+        "_review_bundle" | "_plan_review_inputs" | "_plan_document" | "_functional_checklist" => {
+            let root = root_at(a0, "repo_root")?;
+            let (id, item) = (c.value(a1, "work_item_id")?, c.value(a2, "work_item")?);
+            let root = Path::new(&root);
+            path_frame(match name {
+                "_review_bundle" => artifact::review_bundle(root, id, item).map(Some),
+                "_plan_review_inputs" => artifact::plan_review_inputs(root, id, item).map(Some),
+                "_plan_document" => artifact::plan_document(root, id, item),
+                _ => artifact::functional_checklist(root, id, item).map(Some),
+            })
+        }
+        "op_resolve_artifact" => {
+            let root = root_at(a0, "repo_root")?;
+            raised_outcome(
+                artifact::op_resolve_artifact(
+                    &git,
+                    Path::new(&root),
+                    c.value(a2, "kind")?,
+                    c.value(a1, "work_item")?,
+                ),
+                value_frame,
+            )
+        }
+        "ARTIFACT_KINDS" => json_frame(&json!(ARTIFACT_KIND_NAMES)),
         _ => return Ok(None),
     };
     Ok(Some(frame))
