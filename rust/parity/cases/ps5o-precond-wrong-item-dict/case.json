@@ -1,0 +1,21 @@
+{
+  "id": "ps5o-precond-wrong-item-dict",
+  "kind": "function",
+  "description": "wrong-item-dict",
+  "function": {
+    "python": "parity_wrappers.ps13_validate_local_implementation_review_preconditions",
+    "rust_op": "pure_state.validate_local_implementation_review_preconditions",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "a": 1
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

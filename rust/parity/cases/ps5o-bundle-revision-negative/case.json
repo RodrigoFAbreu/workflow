@@ -1,0 +1,34 @@
+{
+  "id": "ps5o-bundle-revision-negative",
+  "kind": "function",
+  "description": "revision-negative",
+  "function": {
+    "python": "parity_wrappers.ps13_record_bundle_generation",
+    "rust_op": "pure_state.record_bundle_generation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "work_item_id": "w",
+          "governing_workflow_version": "2.1",
+          "phase": "SELF_REVIEWING_IMPLEMENTATION",
+          "state_revision": -1
+        }
+      }
+    },
+    "w"
+  ],
+  "kwargs": {
+    "stage": "implementation",
+    "head": "h1",
+    "now": "2026-12-07T00:00:00Z"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

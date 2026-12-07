@@ -1,0 +1,30 @@
+{
+  "id": "ps5o-enter-wrong-phase-list",
+  "kind": "function",
+  "description": "wrong-phase-list",
+  "function": {
+    "python": "parity_wrappers.ps13_enter_applying_review_feedback",
+    "rust_op": "pure_state.enter_applying_review_feedback",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "phase": [
+            "a"
+          ]
+        }
+      }
+    },
+    "w",
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

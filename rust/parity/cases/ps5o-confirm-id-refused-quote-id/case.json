@@ -1,0 +1,22 @@
+{
+  "id": "ps5o-confirm-id-refused-quote-id",
+  "kind": "function",
+  "description": "id-refused-quote-id",
+  "function": {
+    "python": "parity_wrappers.ps13_validate_implementation_provenance_recovery_confirmation",
+    "rust_op": "pure_state.validate_implementation_provenance_recovery_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "0123456789abcdef0123456789abcdef01234567"
+  ],
+  "kwargs": {
+    "work_item_id": "it's \"x\"\n",
+    "superseded_commit": "0123456789abcdef0123456789abcdef01234567"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
