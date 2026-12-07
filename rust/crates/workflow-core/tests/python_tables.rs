@@ -286,8 +286,9 @@ fn spot_checked_constants() {
 
 #[test]
 fn the_skip_list_is_pinned() {
-    // Not ported on purpose: three mutable lock variables, the function-valued dict, and the
-    // three class aliases (the exception table covers those).
+    // Not ported on purpose: three mutable lock variables, the owner-token pattern (built with
+    // `%`; `plan_guard::plan_approval_owner_token_ok` ports its check), the function-valued
+    // dict, and the three class aliases (the exception table covers those).
     let Some((ok, out)) = generate("gen_workflow_state_tables.py", &["--skipped"]) else {
         return;
     };
@@ -303,6 +304,7 @@ fn the_skip_list_is_pinned() {
             "_state_lock_held",
             "_held_primitives",
             "_guard_holder_locks",
+            "_PLAN_APPROVAL_OWNER_TOKEN_RE",
             "_PRE_CHECKPOINT_COMPLETION_PRE_FLIGHT",
             "GatePolicyConfirmationRejectedError",
             "GatePolicyFieldsChangedError",

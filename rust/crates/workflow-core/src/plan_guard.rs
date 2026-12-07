@@ -45,8 +45,10 @@ fn lit(v: &str) -> Value {
 
 /// `PLAN_APPROVAL_OWNER_TOKEN_BYTES` (Workflow 2.29.20): the bytes of randomness in a
 /// plan-approval `owner_token`, minted as `secrets.token_hex` of this many bytes, so a token is
-/// exactly twice as many lowercase hexadecimal characters.
-pub const PLAN_APPROVAL_OWNER_TOKEN_BYTES: usize = 16;
+/// exactly twice as many lowercase hexadecimal characters (the generated
+/// [`crate::constants::PLAN_APPROVAL_OWNER_TOKEN_BYTES`]).
+pub const PLAN_APPROVAL_OWNER_TOKEN_BYTES: usize =
+    crate::constants::PLAN_APPROVAL_OWNER_TOKEN_BYTES as usize;
 
 /// `plan_approval_owner_token_ok(token)` (Workflow 2.29.20): a `str` of exactly 32 lowercase
 /// hexadecimal characters (`re.fullmatch(r"[0-9a-f]{32}", token)`), nothing else.
