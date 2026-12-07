@@ -470,6 +470,9 @@ pub fn py_is_file(path: &Path) -> bool {
 }
 
 /// `Path.exists()` (`os.path.exists`, symlinks followed): any error is `False`.
+// TODO(rust-post-port): DIV-EXISTS-AUTOMOUNT (issue #360): `std::fs::metadata` is `statx(2)` with
+// flags 0, where CPython's `stat(2)` never triggers an automount of the final component; the
+// same holds for `py_is_dir`, `py_is_file` and (to check) `py_is_symlink`.
 pub fn py_exists(path: &Path) -> bool {
     fs::metadata(py_normalize(path)).is_ok()
 }

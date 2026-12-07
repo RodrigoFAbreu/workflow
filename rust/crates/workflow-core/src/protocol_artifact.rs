@@ -104,8 +104,10 @@ pub fn functional_checklist(
     Ok(PathBuf::from(py_path_str(c::FUNCTIONAL_CHECKLIST_PATH)))
 }
 
-/// `ARTIFACT_KINDS[kind](repo_root, work_item_id, work_item)` for a kind of the table.
-pub fn resolve_kind(
+/// `ARTIFACT_KINDS[kind](repo_root, work_item_id, work_item)` for a kind of the table. Only
+/// `op_resolve_artifact` calls it, after the membership test; a name that is not in
+/// `ARTIFACT_KIND_NAMES` is a defect of this module (the unit test below covers every name).
+pub(crate) fn resolve_kind(
     kind: &str,
     repo_root: &Path,
     work_item_id: &Value,
@@ -227,6 +229,15 @@ mod tests {
         assert_eq!(got(json!("")), None);
         assert_eq!(got(json!(1)), None);
         assert_eq!(got(json!(null)), None);
+    }
+
+    #[test]
+    fn every_name_of_the_kind_table_has_a_resolver() {
+        let wi = json!({"plan_path": "p.md"});
+        for name in ARTIFACT_KIND_NAMES {
+            resolve_kind(name, Path::new("."), &json!("wi"), &wi)
+                .unwrap_or_else(|e| panic!("{name}: {}", e.message()));
+        }
     }
 
     #[test]
