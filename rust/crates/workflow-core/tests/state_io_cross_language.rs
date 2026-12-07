@@ -195,10 +195,10 @@ fn journal(root: &Path, owner: &str) {
 #[test]
 fn rust_sees_the_holder_lock_of_a_live_python_guard_and_a_crashed_one_holds_nothing() {
     let root = scratch("guard-py");
-    journal(&root, "own1");
+    journal(&root, "0000000000000000000000000000a001");
     let mut py = Py::spawn(
         &root,
-        "lease = ws.acquire_plan_approval_guard(ROOT, holder_owner_token='own1', step='step-5-declaration-pin', now='t')\nprint(lease['lease_id'], flush=True)\nsys.stdin.readline()\n",
+        "lease = ws.acquire_plan_approval_guard(ROOT, holder_owner_token='0000000000000000000000000000a001', step='step-5-declaration-pin', now='t')\nprint(lease['lease_id'], flush=True)\nsys.stdin.readline()\n",
     );
     let lease_id = py
         .lines
@@ -211,7 +211,11 @@ fn rust_sees_the_holder_lock_of_a_live_python_guard_and_a_crashed_one_holds_noth
     let temp = FixedRootTemp::new(&root);
     let e = acquire_plan_approval_guard(
         &root,
-        &AcquireArgs::new("own1", "step-5-declaration-pin", "t2"),
+        &AcquireArgs::new(
+            "0000000000000000000000000000a001",
+            "step-5-declaration-pin",
+            "t2",
+        ),
         &SequenceIds::starting_after(0x1000),
         &temp,
     )
@@ -225,7 +229,11 @@ fn rust_sees_the_holder_lock_of_a_live_python_guard_and_a_crashed_one_holds_noth
     // The leftover guard is now this owner's own and is reclaimed.
     let lease = acquire_plan_approval_guard(
         &root,
-        &AcquireArgs::new("own1", "step-5-declaration-pin", "t3"),
+        &AcquireArgs::new(
+            "0000000000000000000000000000a001",
+            "step-5-declaration-pin",
+            "t3",
+        ),
         &SequenceIds::starting_after(0x2100),
         &temp,
     )
@@ -242,11 +250,15 @@ fn rust_sees_the_holder_lock_of_a_live_python_guard_and_a_crashed_one_holds_noth
 #[test]
 fn python_sees_the_holder_lock_of_a_live_rust_guard() {
     let root = scratch("guard-rust");
-    journal(&root, "own1");
+    journal(&root, "0000000000000000000000000000a001");
     let temp = FixedRootTemp::new(&root);
     let lease = acquire_plan_approval_guard(
         &root,
-        &AcquireArgs::new("own1", "step-5-declaration-pin", "t"),
+        &AcquireArgs::new(
+            "0000000000000000000000000000a001",
+            "step-5-declaration-pin",
+            "t",
+        ),
         &SequenceIds::starting_after(0x3000),
         &temp,
     )
@@ -254,7 +266,7 @@ fn python_sees_the_holder_lock_of_a_live_rust_guard() {
     let lease_id = lease["lease_id"].as_str().unwrap().to_owned();
     let mut py = Py::spawn(
         &root,
-        "g = ROOT / '.ai-review/runtime/PLAN_APPROVAL_MUTATION.lease'\nprint(ws._guard_held_by_another_process(g, 'not-ours'), flush=True)\ntry:\n    ws.acquire_plan_approval_guard(ROOT, holder_owner_token='own1', step='step-5-declaration-pin', now='t')\nexcept ws.PlanApprovalGuardHeldError as exc:\n    print('HELD-ERROR', flush=True)\n",
+        "g = ROOT / '.ai-review/runtime/PLAN_APPROVAL_MUTATION.lease'\nprint(ws._guard_held_by_another_process(g, 'not-ours'), flush=True)\ntry:\n    ws.acquire_plan_approval_guard(ROOT, holder_owner_token='0000000000000000000000000000a001', step='step-5-declaration-pin', now='t')\nexcept ws.PlanApprovalGuardHeldError as exc:\n    print('HELD-ERROR', flush=True)\n",
     );
     py.expect("True");
     py.expect("HELD-ERROR");
@@ -287,4 +299,86 @@ fn python_sees_the_holder_lock_of_a_live_rust_guard() {
         .expect("release must drop the guard's flock");
     let _ = lease_id;
     std::fs::remove_dir_all(&root).unwrap();
+}
+
+/// `plan_approval_owner_token_ok` against Workflow 2.29.20's own function over the boundary of
+/// the minted shape. The table sits on each boundary a change of the pattern or of the call
+/// would move: the length (31/32/33), the character class (uppercase, `g`, Unicode digits),
+/// the match method (`fullmatch` versus `match`, `match` with `$`, or `search`: a final or a
+/// leading newline, a leading character), white space, the empty string and non-strings.
+#[test]
+fn the_owner_token_shape_check_answers_as_python_does() {
+    use workflow_core::plan_guard::plan_approval_owner_token_ok;
+
+    let hex32 = "0123456789abcdef0123456789abcdef";
+    let hex31 = &hex32[..31];
+    let tokens: Vec<Value> = vec![
+        Value::from(hex32),
+        Value::from("0".repeat(32)),
+        Value::from("f".repeat(32)),
+        Value::from("b703e9d8227626939829fb65b2e03575"),
+        Value::from(hex31),
+        Value::from(format!("{hex32}0")),
+        Value::from("0123456789abcdef".repeat(4)),
+        Value::from(hex32.to_uppercase()),
+        Value::from(format!("{hex31}A")),
+        Value::from(format!("A{hex31}")),
+        Value::from("g".repeat(32)),
+        Value::from(format!("{hex31}g")),
+        Value::from(format!("{hex32}\n")),
+        Value::from(format!("\n{hex32}")),
+        Value::from(format!("{hex31}\n")),
+        Value::from(format!("{hex32}\r\n")),
+        Value::from(format!("{hex32} ")),
+        Value::from(format!(" {hex32}")),
+        Value::from(format!("{hex31} ")),
+        Value::from(format!(" {hex31}")),
+        Value::from(format!("{hex31}\t")),
+        Value::from(format!("x{hex32}")),
+        Value::from(format!("{hex32}x")),
+        Value::from(format!("{hex31}\u{0}")),
+        Value::from("\u{ff10}".repeat(32)),
+        Value::from("\u{0660}".repeat(32)),
+        Value::from("\u{e9}".repeat(16)),
+        Value::from(format!("{hex31}\u{ff41}")),
+        Value::from(""),
+        Value::Null,
+        Value::from(7),
+        Value::from(true),
+        Value::from(false),
+        Value::from(0.5),
+        serde_json::json!([hex32]),
+        serde_json::json!({ "owner_token": hex32 }),
+    ];
+    let program = format!(
+        "import json, sys\nsys.path.insert(0, {scripts:?})\nimport workflow_state as ws\n\
+         print(json.dumps([ws.plan_approval_owner_token_ok(t) for t in json.load(sys.stdin)]))\n",
+        scripts = scripts_dir().to_string_lossy(),
+    );
+    let mut child = Command::new("python3")
+        .arg("-I")
+        .arg("-c")
+        .arg(program)
+        .env("PYTHONDONTWRITEBYTECODE", "1")
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::inherit())
+        .spawn()
+        .expect("python3 is installed");
+    {
+        let mut stdin = child.stdin.take().unwrap();
+        stdin
+            .write_all(serde_json::to_string(&tokens).unwrap().as_bytes())
+            .unwrap();
+    }
+    let out = child.wait_with_output().unwrap();
+    assert!(out.status.success(), "python exited with {}", out.status);
+    let python: Vec<bool> = serde_json::from_slice(&out.stdout).unwrap();
+    let rust: Vec<bool> = tokens.iter().map(plan_approval_owner_token_ok).collect();
+    assert_eq!(python.len(), tokens.len());
+    for ((token, py), rs) in tokens.iter().zip(&python).zip(&rust) {
+        assert_eq!(py, rs, "token {token}: Python says {py}, Rust says {rs}");
+    }
+    // The table holds both answers, so it cannot pass on a constant.
+    assert_eq!(python.iter().filter(|ok| **ok).count(), 4);
 }

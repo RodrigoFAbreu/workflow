@@ -1,6 +1,6 @@
 # Forge (gh)
 
-`src/forge.rs` ports `scripts/workflow_forge.py` (Workflow 2.29.19): the Workflow's one
+`src/forge.rs` ports `scripts/workflow_forge.py` (Workflow 2.29.20): the Workflow's one
 fixed GitHub query and the single parser of its output. Two generic Python behaviours it needs
 live in `pyfmt` (D-012): `pyfmt/datetime.rs` ports `datetime.fromisoformat`, and
 `pyfmt::shutil::which` ports `shutil.which`. `src/forge_ops.rs` holds the shim
@@ -164,9 +164,11 @@ whose `authorAssociation` is `OWNER`, or, when `owner_type` is the string `User`
 not count, and a record with 100 or more reviews (a full page of `gh`'s review list, which may
 omit the newest) has none that count. The findings are the `body` of the last counted
 `CHANGES_REQUESTED` review. The carrying review is the last counted review whose
-`state == decision` (with `None`, a missing or null state carries), else the last counted
-review, else none: a review that does not count never sets `review_id`, `reviewed_head` or
-`findings`. `review_decision` stays as GitHub reports it. `checks` is evaluated last.
+`state == decision`, and only that one: with no decision (a missing or empty
+`reviewDecision`), with `REVIEW_REQUIRED`, or with a decision no counted review carries there
+is no carrying review, so `review_id` and `reviewed_head` stay `None` and the pull request is neither
+approved nor objected to at any head. A review that does not count never sets `review_id`,
+`reviewed_head` or `findings`. `review_decision` stays as GitHub reports it. `checks` is evaluated last.
 
 `_check_state` uppercases with Python's full `str.upper()` (Unicode 16.0 tables in
 `pytables.rs`, `py_upper`): `faılure` (dotless ı) is a failure, and `ſtale` (long s) is
