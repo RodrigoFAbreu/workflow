@@ -381,6 +381,8 @@ mig("key-order-kept", ms({"w": {"z": 1, "plan_review_stages": {LOW_L: 1}, "phase
 mig("other-item-fields-kept", ms({"w": {"phase": "PLANNING", "plan_review_stages": {LOW_L: 1}, "checkpoints": {"C": {}},
                                         "implementation_review_stages": {LOW_L: 1}, "review_round_counts": None}}))
 mig("implementation-stages-not-migrated", ms({"w": {"phase": "PLANNING", "implementation_review_stages": {LOW_L: 1, UP_L: 2}}}))
+for label, v in WRONG:
+    mig("implementation-stages-wrong-" + label, ms({"w": {"phase": "PLANNING", "plan_review_stages": {LOW_L: 1}, "implementation_review_stages": v}}))
 mig("several-items", ms({"a": {"phase": "PLANNING", "plan_review_stages": {LOW_L: 1}}, "b": {"phase": TERM, "plan_review_stages": {LOW_L: 2}},
                          "c": {"phase": "IMPLEMENTING", "plan_review_stages": {LOW_M: 3, "review_content_id": "r"}},
                          "d": {"phase": "AMENDING_PLAN"}, "e": {"phase": "PLANNING", "plan_review_stages": None}}))
