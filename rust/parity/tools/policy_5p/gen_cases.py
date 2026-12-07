@@ -2,11 +2,12 @@
 """Writes the `ps5p-*` function cases of slice 5p (the policy evidence and approval records of
 `workflow_state.py`) into CASESDIR: `case.json`; `parity.py record` writes `expected/`.
 Deterministic: the same inputs give byte-identical cases. Reads `fixture_repo.json` (slice GP-3's
-seven-commit repository) next to this file and nothing else.
+six-commit repository) and `fixture_repo_adopted.json` (its seven-commit variant with the adoption commit) next to this file and nothing else.
 
 Every label names the class of the value it feeds to one decision: `member` / `nonmember` of a
-set or an equality, `near-<how>` (case, a leading or trailing space, a trailing newline, a NUL, a
-prefix or a suffix of a member), `falsy-<value>`, `standin-<value>` (`True` for `1`, an int for a
+set or an equality, `near-<how>` (case, a leading or trailing space or newline, a NUL, a prefix, a
+suffix, the tail, a leading character, a separator lookalike, an inner space, `""`, a one-element
+list), `falsy-<value>`, `standin-<value>` (`True` for `1`, an int for a
 str), `wrong-<type>`, `order-<what>` (which of two faults is raised first), `absent-<what>`,
 `short` / `not-hex`, `deep-<n>`, and `revision-<value>`.
 Usage: gen_cases.py CASESDIR [PINS_FILE]   (PINS_FILE: `<case id> <register id>` per line)"""
@@ -60,11 +61,25 @@ REVISIONS = [("absent", None), ("one", 1), ("seven", 7), ("zero", 0), ("negative
              ("wrong-list", [1]), ("wrong-dict", {"a": 1})]
 
 
-def near(word):
-    """Near misses of `word`: case, spaces, a newline, a NUL, a prefix and a suffix."""
+SEPARATORS = {"-": "dash", "_": "underscore", ":": "colon", ".": "dot", "/": "slash"}
+
+
+def near(word, stand=True):
+    """Near misses of `word`: case, spaces, a newline, a NUL, a prefix and a suffix, the tail (`word[1:]`), a
+    leading character, a leading newline, an inner space, the separators of `word` swapped for lookalikes,
+    `""`, and (`stand`: where any decoded value may stand in for a `str`) a one-element list and the list
+    of its characters."""
     out = [("upper", word.upper()), ("title", word[:1].upper() + word[1:]), ("lead-space", " " + word),
            ("trail-space", word + " "), ("trail-nl", word + "\n"), ("nul", word + "\x00"),
-           ("prefix", word[:-1]), ("suffix", word + "s")]
+           ("prefix", word[:-1]), ("suffix", word + "s"),
+           ("tail", word[1:]), ("lead-char", "0" + word), ("lead-nl", "\n" + word),
+           ("inner-space", word[:len(word) // 2] + " " + word[len(word) // 2:])]
+    sep = next((c for c in word if c in SEPARATORS), None)
+    if sep is not None:
+        out += [("sep-" + name, word.replace(sep, other)) for other, name in SEPARATORS.items() if other != sep]
+    out.append(("empty", ""))
+    if stand:
+        out += [("list-of-one", [word]), ("list-of-chars", list(word))]
     return [(k, v) for k, v in out if v != word]
 
 
@@ -192,7 +207,7 @@ audit("member-plan")
 audit("member-implementation", stage="implementation")
 audit("nonmember-acceptance", stage="acceptance")
 for which in ("plan", "implementation"):
-    for how, v in near(which):
+    for how, v in near(which, stand=False):
         audit("near-stage-%s-%s" % (which, how), stage=v)
 audit("nonmember-stage-empty", stage="")
 audit("member-mode-automatic-canned", seam={"effective": copy.deepcopy(EFFECTIVE), "mode": "automatic"})
@@ -214,7 +229,7 @@ audit("standin-gate-human-str", seam={"effective": {"policy": {"plan_approval": 
 # `"distinct_reviewer_models" in require`
 REQ = "distinct_reviewer_models"
 for label, req in [("member", [REQ]), ("member-with-other", ["x", REQ]), ("nonmember-empty", []),
-                   ("nonmember-other", ["x"])] + [("near-" + h, [v]) for h, v in near(REQ)] + [
+                   ("nonmember-other", ["x"])] + [("near-" + h, [v]) for h, v in near(REQ, stand=False)] + [
                    ("member-str-substring", "a distinct_reviewer_models b"), ("member-str-exact", REQ),
                    ("nonmember-str", "distinct"), ("member-dict-key", {REQ: 1}), ("nonmember-dict", {"x": 1}),
                    ("wrong-int", 5), ("wrong-none", None), ("wrong-true", True), ("standin-list-int", [1])]:
@@ -544,7 +559,7 @@ child("absent-parent", state=items(base={"q": dict(PARENT)}))
 child("absent-work-items", state={"schema_version": 1})
 child("key-order-state", state={"work_items": {"p": dict(PARENT)}, "schema_version": 1, "z": 1})
 child("active-item-untouched", state=dict(items(), active_work_item_id="other"))
-child("paths-unicode", plan_path="é/\U0001f600.md", registry_path="", base_commit="", now="é")
+child("falsy-paths-unicode", plan_path="é/\U0001f600.md", registry_path="", base_commit="", now="é")
 child("revision-not-read", state=items(base={"p": dict(PARENT, state_revision=9)}))
 child("deep-allowed", state=items(("c", {"deep": nested(120)})))
 child("deep-200", state=items(("c", {"deep": nested(200)})), defect="DIV-NESTING")
@@ -577,7 +592,8 @@ applied("member-among-others", item={"gate_evidence": gev(["a", KEY, "b"])})
 applied("nonmember-others", item={"gate_evidence": gev(["a", "b"])})
 for how, v in near(KEY):
     applied("near-" + how, item={"gate_evidence": gev([v])})
-    applied("near-key-" + how, key=v, item={"gate_evidence": gev([KEY])})
+    if isinstance(v, str):
+        applied("near-key-" + how, key=v, item={"gate_evidence": gev([KEY])})
 applied("standin-int-for-str", key="1", item={"gate_evidence": gev([1])})
 applied("standin-true-for-str", key="True", item={"gate_evidence": gev([True])})
 applied("standin-nested-list", item={"gate_evidence": gev([[KEY]])})
@@ -611,9 +627,9 @@ applied("evidence-list-of-keys", item={"gate_evidence": ["pr_keys"]})
 # `GATE_EVIDENCE_KEYS & set(stored)`: each member alone, and near misses of `pr_keys` and `applied`
 for k in ("functional", "pr", "pr_reported", "pr_keys"):
     applied("member-evidence-key-only-" + k.replace("_", "-"), item={"gate_evidence": {k: gev()[k]}})
-for how, v in near("pr_keys"):
+for how, v in near("pr_keys", stand=False):
     applied("near-evidence-key-pr-keys-" + how, item={"gate_evidence": {v: {"applied": [KEY]}}})
-for how, v in near("applied"):
+for how, v in near("applied", stand=False):
     applied("near-applied-key-" + how, item={"gate_evidence": gev(pr_keys={v: [KEY], "applied": []})})
     applied("near-applied-key-only-" + how, item={"gate_evidence": gev(pr_keys={v: []})})
 applied("evidence-str", item={"gate_evidence": "pr_keys"})
@@ -652,7 +668,7 @@ def record(label, stage="plan", state=None, wid="wi", now="2026-12-07T00:00:00Z"
 
 for stage in ("plan", "implementation"):
     record("member-" + stage, stage=stage)
-    for how, v in near(stage):
+    for how, v in near(stage, stand=False):
         record("near-stage-%s-%s" % (stage, how), stage=v, gstatus=gate_status(stage))
     record("native-status-%s" % stage, stage=stage, gstatus="@native")
     # the recomputed id against the one the evaluation names
@@ -773,7 +789,7 @@ def still(label, stage="plan", state=None, wid="wi", rec="@default", gstatus="@d
 for stage in ("plan", "implementation"):
     still("member-" + stage, stage=stage)
     still("native-status-" + stage, stage=stage, gstatus="@native")
-    for how, v in near(stage):
+    for how, v in near(stage, stand=False):
         still("near-stage-%s-%s" % (stage, how), stage=v)
     for how, v in near(DEFAULT_DIGEST) + [("short", DEFAULT_DIGEST[:12]), ("not-hex", "z" * 64)]:
         still("near-digest-%s-%s" % (stage, how), stage=stage,
@@ -811,6 +827,221 @@ still("absent-digest", rec={"policy_evidence": {}})
 still("absent-item", wid="nope")
 still("record-extra-keys-ignored", rec={"policy_evidence": {"policy_digest": DEFAULT_DIGEST, "x": 1}, "y": [1]})
 still("deep-record-600", rec={"policy_evidence": {"policy_digest": DEFAULT_DIGEST}, "deep": nested(600)})
+
+
+# ====================================================================== value-level cases derived from the cases above
+# A case is the copy of one made above with one value changed; `derive` writes it under a label naming that value.
+# What each group pins: a falsy value that must stay what it is (`""` is not `None`), a pass-through value that must
+# reach the record unchanged (case, padding, a one-element list), a name or a key compared exactly, and the
+# repository functions run under an ADOPTED policy (the seven-commit fixture of `fixture_repo_adopted.json`).
+ADOPTED_SPEC = json.loads((HERE / "fixture_repo_adopted.json").read_text())
+ADOPTION_RECORD = {"adopted_at": "2026-01-02T00:00:00Z",
+                   "sha256": "fa35a0f4deb04971dda0f5d4c8c065cea38118d792fa673895e411f3f97c6703", "by": "x"}
+D = DEFAULT_DIGEST
+
+
+def derive(fn, label, base_label, edit, repo=None):
+    case = copy.deepcopy(CASES["ps5p-" + SLUG[fn] + "-" + base_label])
+    assert "defect" not in case, base_label
+    edit(case)
+    cid = add(fn, label, case["args"], case["kwargs"])
+    if repo is not None:
+        CASES[cid]["repo"] = copy.deepcopy(repo)
+    elif "repo" in case:
+        CASES[cid]["repo"] = case["repo"]
+    return cid
+
+
+def arg(i, v):
+    def edit(c):
+        c["args"][i] = v
+    return edit
+
+
+# --- _policy_ledger_inputs: a falsy VALUE of an entry key stays what it is
+for label, v in [("empty-str", ""), ("false", False), ("zero", 0), ("empty-dict", {}), ("empty-list", [])]:
+    derive(L, "falsy-values-" + label, "member-full", arg(0, {k: v for k in FULL}))
+
+# --- build_policy_evidence
+def evaluation(edit_fn):
+    def edit(c):
+        c["kwargs"]["now"] = "2026-12-07T00:00:00Z"
+        edit_fn(c["args"][2])
+    return edit
+
+
+def ledger_names(e):
+    led = e["evidence"]["ledger"]["local"]
+    e["evidence"]["ledger"] = {"Local": led, " manual ": None, "LOCAL": None, "local\n": led}
+
+
+def passthrough_spaces(e):
+    e["policy_digest"] = " " + D.upper() + "\n"
+    e["source"] = " Default "
+    e["digests"] = {"file": " AA ", "adopted": " BB\n", "floor": "\tCC"}
+    e["evidence"]["review_content_id"] = " A8A1 "
+    e["evidence"]["gate_status_digest"] = "DDDD\n"
+
+
+def passthrough(v):
+    def edit(e):
+        e["policy_digest"] = v
+        e["source"] = v
+        e["digests"] = {"file": v, "adopted": v, "floor": v}
+        e["evidence"]["review_content_id"] = v
+        e["evidence"]["gate_status_digest"] = v
+    return edit
+
+
+def met_stand_in(e):
+    e["requirements"] = [{"id": "x", "met": 1, "detail": "d"}, {"id": "y", "met": 0, "detail": ""},
+                         {"id": "z", "met": None, "detail": None}, {"id": "", "met": "", "detail": 0}]
+
+
+derive(E, "near-ledger-names", "now-empty", evaluation(ledger_names))
+derive(E, "near-now-spaces", "now-empty", lambda c: c["kwargs"].update(now=" 2026-12-07T00:00:00Z\n"))
+derive(E, "near-passthrough-upper-spaces", "now-empty", evaluation(passthrough_spaces))
+for label, v in [("empty-str", ""), ("false", False), ("zero", 0), ("empty-list", [])]:
+    derive(E, "falsy-passthrough-" + label, "now-empty", evaluation(passthrough(v)))
+derive(E, "standin-requirement-met-int", "now-empty", evaluation(met_stand_in))
+
+# --- gate_satisfied_by_trailer: the digest's value as a prefix of 12 characters
+def digest(v):
+    def edit(c):
+        c["args"][0]["policy_evidence"]["policy_digest"] = v
+    return edit
+
+
+for label, v in [("lead-space-full", " " + D), ("short-trail-space", "abc "), ("short-lead-tab", "\tabc"),
+                 ("dashes", "bae7-58b4-f4ce-1320"), ("inner-space", "bae7 58b4 f4ce 1320"), ("lead-newline", "\n" + D),
+                 ("tail", D[1:]), ("lead-char", "0" + D), ("list-of-one-str", [D])]:
+    derive(T, ("near-digest-" if not label.startswith("list") else "wrong-digest-") + label, "member", digest(v))
+
+# --- create_remediation_child_work_item
+CHILD_KW = dict(plan_path="docs/p.md", registry_path="docs/r.json", base_commit="0123456789abcdef0123456789abcdef01234567",
+                now="2026-12-07T00:00:00Z")
+
+
+def child_from(label, items=None, parent="p", parent_extra=None, kw=None):
+    def edit(c):
+        c["kwargs"].update(CHILD_KW)
+        wi = {parent: dict(PARENT, work_item_id=parent, **(parent_extra or {}))}
+        wi.update(items or {})
+        c["args"][0] = {"schema_version": 1, "active_work_item_id": parent, "work_items": wi}
+        c["kwargs"]["parent_work_item_id"] = parent
+        c["kwargs"].update(kw or {})
+    derive(R, label, "member-first", edit)
+
+
+def other(field, **x):
+    return dict(PARENT, parent_work_item_id=field, **x)
+
+
+child_from("near-parent-id-tail", {"o1": other("b-c"), "o2": other("xab-c"), "o3": other("-c")}, parent="ab-c")
+child_from("near-parent-id-underscore", {"o1": other("a_b"), "o2": other("a.b"), "o3": other("a b"), "o4": other("ab")},
+           parent="a-b")
+child_from("member-gap-collision", {"p-remediation-2": other("p")})
+child_from("member-child-keyed-otherwise", {"zzz-9": other("p")})
+child_from("member-complete-child-counted", {"p-remediation-1": other("p", phase="MILESTONE_COMPLETE")})
+child_from("near-collision-key-upper", {"P-REMEDIATION-1": dict(PARENT), "p-Remediation-1": dict(PARENT)})
+child_from("near-collision-key-trail-nl", {"p-remediation-1\n": dict(PARENT), " p-remediation-1": dict(PARENT),
+                                           "p-remediation-1 ": dict(PARENT)})
+child_from("near-args-spaces", kw=dict(plan_path=" docs/p.md ", registry_path=" docs/r.json\n", base_commit=" 0123ABCDEF ",
+                                       now=" 2026-12-07T00:00:00Z\n"))
+child_from("falsy-args-empty", kw=dict(plan_path="", registry_path="", base_commit="", now=""))
+for k in ("plan_path", "registry_path", "base_commit", "now"):
+    child_from("falsy-%s-empty" % k.replace("_", "-"), kw={k: ""})
+child_from("member-parent-governing-not-inherited", parent_extra={"governing_workflow_version": "2.1"})
+child_from("member-parent-layout-not-inherited", parent_extra={"feedback_layout": "flat"})
+child_from("member-parent-mapping-not-inherited",
+           parent_extra={"mapping_path": "docs/m.json", "base_commit": "ffff", "plan_revision": 7})
+
+# --- mark_pr_key_applied
+def applied_from(label, lst=None, key=None, rev="@absent", now=None):
+    def edit(c):
+        w = c["args"][0]["work_items"]["w"]
+        w.pop("state_revision", None)
+        if lst is not None:
+            w["gate_evidence"]["pr_keys"]["applied"] = lst
+        if rev != "@absent":
+            w["state_revision"] = rev
+        if key is not None:
+            c["args"][2] = key
+        if now is not None:
+            c["args"][3] = now
+    derive(M, label, "revision-zero", edit)
+
+
+applied_from("near-applied-separators", ["changes_requested/R1", "changes_requested-R1", "changes_requested;R1",
+                                         "changes_requested: R1", "changes_requested::R1"])
+applied_from("member-applied-duplicates-kept", ["b", "a", "a", "b", "a"], key="c")
+applied_from("wrong-revision-empty-str", rev="")
+applied_from("wrong-revision-digit-str", rev="3")
+applied_from("near-now-spaces", now=" 2026-12-07T00:00:00Z\n")
+applied_from("falsy-now-empty", now="")
+
+# --- build_policy_approval_record: the passed-through fields
+for stage in ("implementation", "plan"):
+    for label, v in [("near-now-spaces-%s", " 2026-12-07T00:00:00Z\n"), ("falsy-now-empty-%s", "")]:
+        derive(B, label % stage, "member-" + stage, lambda c, v=v: c["kwargs"].update(now=v))
+IMPL_FIELDS = [("falsy-head-empty-str", "reviewed_implementation_head", ""),
+               ("falsy-head-false", "reviewed_implementation_head", False),
+               ("falsy-head-zero", "reviewed_implementation_head", 0),
+               ("near-head-spaces", "reviewed_implementation_head", " " + C2 + " \n"),
+               ("near-head-upper", "reviewed_implementation_head", C2.upper()),
+               ("near-head-long", "reviewed_implementation_head", C2 + "0"),
+               ("wrong-head-list", "reviewed_implementation_head", [C2]),
+               ("near-base-trail-nl", "base_commit", C0 + "\n"), ("near-base-lead-space", "base_commit", " " + C0),
+               ("near-base-trail-space", "base_commit", C0 + " "), ("near-base-upper", "base_commit", C0.upper()),
+               ("near-base-nul", "base_commit", C0 + "\x00"), ("near-base-abbrev", "base_commit", C0[:12]),
+               ("falsy-base-empty-str", "base_commit", ""),
+               ("near-type-trail-space", "work_item_type", "process "), ("near-type-lead-space", "work_item_type", " process"),
+               ("near-type-trail-nl", "work_item_type", "process\n"), ("near-type-nul", "work_item_type", "process\x00"),
+               ("near-type-prefix", "work_item_type", "proces"), ("falsy-type-empty-str", "work_item_type", "")]
+for label, field, v in IMPL_FIELDS:
+    derive(B, "impl-" + label, "member-implementation",
+           lambda c, field=field, v=v: c["args"][1]["work_items"]["wi"].__setitem__(field, v))
+
+# --- the repository functions when the effective policy moved while the gate stays automatic, and under an ADOPTED policy
+for stage in ("implementation", "plan"):
+    pol = [x for x in CASES["ps5p-%s-member-mode-human-other-gate-%s" % (SLUG[B], stage)]["kwargs"]["setup"]
+           if "GATE_POLICY" in json.dumps(x)]
+    derive(S, "nonmember-digest-other-gate-toggled-" + stage, "member-" + stage,
+           lambda c, pol=pol: c["kwargs"].__setitem__("setup", c["kwargs"].get("setup", []) + pol))
+
+
+def adopt(**over):
+    def edit(c):
+        c["args"][1]["gate_policy_adoption"] = dict(ADOPTION_RECORD, **over)
+    return edit
+
+
+for stage in ("implementation", "plan"):
+    derive(B, "member-adopted-policy-" + stage, "member-" + stage, adopt(), repo=ADOPTED_SPEC)
+
+    def empty_at(c):
+        adopt(adopted_at="")(c)
+        c["args"][1]["work_items"]["wi"]["gate_policy_adoption"] = dict(ADOPTION_RECORD, adopted_at="item")
+    derive(B, "falsy-adopted-at-empty-str-" + stage, "member-" + stage, empty_at, repo=ADOPTED_SPEC)
+    derive(S, "nonmember-digest-policy-adopted-" + stage, "member-" + stage, adopt(), repo=ADOPTED_SPEC)
+
+# --- local_review_audit: the run reference and the verdict text
+for label, v in [("dotslash", "./.ai-review/w/feedback/REVIEW_FEEDBACK.md"),
+                 ("double-slash", ".ai-review//w/feedback/REVIEW_FEEDBACK.md"),
+                 ("trail-nul", ".ai-review/w/feedback/REVIEW_FEEDBACK.md\x00"),
+                 ("upper", ".AI-REVIEW/W/Feedback/REVIEW_FEEDBACK.MD"), ("trail-crlf", "p.md\r\n"),
+                 ("lead-tab", "\tp.md"), ("nbsp", " p.md ")]:
+    derive(A, "run-ref-near-path-" + label, "run-ref-path-nul", lambda c, v=v: c["kwargs"].update(feedback_path=v))
+for label, v in [("bom", "﻿Status: APPROVE\nReviewer model: anthropic/claude-x\n"),
+                 ("decomposed", "Status: APPROVE\nReviewer model: anthropic/claude-é\n"),
+                 ("composed", "Status: APPROVE\nReviewer model: anthropic/claude-é\n"),
+                 ("no-final-newline", "Status: APPROVE\nReviewer model: anthropic/claude-x"),
+                 ("cr-only", "Status: APPROVE\rReviewer model: anthropic/claude-x\r")]:
+    derive(A, "near-text-" + label, "run-ref-path-nul",
+           lambda c, v=v: c["kwargs"].update(feedback_path="p.md", feedback_text=v))
+for label, v in [("lead-space", " w"), ("trail-space", "w "), ("upper", "W"), ("trail-nl", "w\n")]:
+    derive(A, "near-id-" + label, "run-ref-path-nul",
+           lambda c, v=v: (c["kwargs"].update(feedback_path="p.md"), c["args"].__setitem__(2, v)))
 
 
 def main():

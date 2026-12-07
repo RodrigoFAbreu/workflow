@@ -1,0 +1,51 @@
+{
+  "id": "ps5p-local-review-audit-near-text-bom",
+  "kind": "function",
+  "description": "near-text-bom",
+  "function": {
+    "python": "parity_wrappers.ps14_local_review_audit",
+    "rust_op": "pure_state.local_review_audit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "work_item_id": "w",
+          "governing_workflow_version": "2.2"
+        }
+      }
+    },
+    "w",
+    "plan"
+  ],
+  "kwargs": {
+    "feedback_text": "﻿Status: APPROVE\nReviewer model: anthropic/claude-x\n",
+    "feedback_path": "p.md",
+    "seam": {
+      "effective": {
+        "policy": {
+          "plan_approval": {
+            "human": false,
+            "require": [
+              "distinct_reviewer_models"
+            ]
+          },
+          "technical_approval": {
+            "human": false,
+            "require": [
+              "distinct_reviewer_models"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

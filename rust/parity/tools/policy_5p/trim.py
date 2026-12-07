@@ -3,8 +3,10 @@
 made by LABEL (the case id after `ps5p-<function>-`), never by the values a case holds. A case is kept
 when
   * its label names one of the value classes of `LABELS` as a whole hyphen-separated word: `member`,
-    `nonmember`, `near` (case, a leading or trailing space, a trailing newline, a NUL, a prefix or a
-    suffix), `falsy`, `standin`, `wrong`, `order`, `absent`, `short`, `not-hex` or `deep`, or
+    `nonmember`, `near` (case, a leading or trailing space or newline, a NUL, a prefix, a suffix, the
+    tail, a leading character, a separator lookalike, an inner space, a one-element list), `falsy`,
+    `standin`, `wrong`, `order`, `absent`, `short`, `not-hex`, `deep`, or one of the single-value words
+    `empty`, `negative`, `nul`, `crlf` and `backslash`, or
   * it is one of the revision values of `mark_pr_key_applied` in `KEEP_REVISIONS` (the default of
     `work_item.get("state_revision", 1) + 1` against a falsy, boolean or wide integer revision), or
   * it is the first case (by id) of its (function, defect, Python arc set, output template) group, a
@@ -13,12 +15,13 @@ when
     of run_mutants.py over the full set).
 Usage: trim.py CASESDIR ARCS.json OUT.txt [--mutants FILE ...]"""
 import json, pathlib, re, sys
-LABELS = ("member", "nonmember", "near", "falsy", "standin", "wrong", "order", "absent", "short", "not-hex", "deep")
+LABELS = ("member", "nonmember", "near", "falsy", "standin", "wrong", "order", "absent", "short", "not-hex", "deep",
+          "empty", "negative", "nul", "crlf", "backslash")
 LABEL = re.compile(r"(^|-)(%s)(-|$)" % "|".join(re.escape(x) for x in LABELS))
 FUNCTIONS = ("local-review-audit", "policy-ledger-inputs", "build-policy-evidence", "build-policy-approval-record",
              "assert-policy-still-satisfied", "gate-satisfied-by-trailer", "create-remediation-child-work-item",
              "mark-pr-key-applied")
-KEEP_REVISIONS = re.compile(r"^revision-(zero|false|true|big|int64-max|uint64-max)(-already)?$")
+KEEP_REVISIONS = re.compile(r"^revision-(zero|negative|false|true|big|int64-max|uint64-max)(-already)?$")
 args = sys.argv[1:]
 mut_files = []
 if "--mutants" in args:
