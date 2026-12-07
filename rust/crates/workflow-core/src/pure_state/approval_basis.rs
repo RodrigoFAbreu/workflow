@@ -9,10 +9,9 @@
 //! approval record and the evaluation are decoded JSON a hand edit may have broken (D-011). The
 //! work item id, the pin's ids and the time come from the commands and are `str`.
 //!
-//! The confirmation check is a plain substring test, exactly as Python's: the id and the stage
-//! are matched case-sensitively, anywhere in the text, in either order, so `milestone-80` names
-//! `milestone-8` and `implementations` names `implementation`. The stricter token check of the
-//! user-only actions that are not approvals is `confirmation::validate_user_only_confirmation`.
+//! The confirmation check reproduces Python's (`work_item_id in text`, then `stage in text`,
+//! case-sensitive). The token check of the user-only actions that are not approvals is
+//! `confirmation::validate_user_only_confirmation`.
 
 use std::borrow::Cow;
 
