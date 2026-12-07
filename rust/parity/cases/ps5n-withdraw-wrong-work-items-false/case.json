@@ -1,0 +1,23 @@
+{
+  "id": "ps5n-withdraw-wrong-work-items-false",
+  "kind": "function",
+  "description": "wrong-work-items-false",
+  "function": {
+    "python": "parity_wrappers.ps12_withdraw_plan_review",
+    "rust_op": "pure_state.withdraw_plan_review",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": false
+    },
+    "w",
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

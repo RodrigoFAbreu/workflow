@@ -1,0 +1,22 @@
+{
+  "id": "ps5o-confirm-generic-yes",
+  "kind": "function",
+  "description": "generic-yes",
+  "function": {
+    "python": "parity_wrappers.ps13_validate_implementation_provenance_recovery_confirmation",
+    "rust_op": "pure_state.validate_implementation_provenance_recovery_confirmation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "yes, go ahead"
+  ],
+  "kwargs": {
+    "work_item_id": "milestone-8",
+    "superseded_commit": "0123456789abcdef0123456789abcdef01234567"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,6 +1,6 @@
 //! The parity-harness operations of slice 5k (the checkpoint transitions of `workflow_state.py`):
 //! the `pure_state.<function>` ops of `workflow-core-parity-shim`, dispatched from
-//! `pure_state_ops8`; any other name is handed on to `pure_state_ops11`. Arguments and frames
+//! `pure_state_ops8`; any other name is handed on to `pure_state_ops10`. Arguments and frames
 //! follow the earlier slices; the Python wrappers are the `ps9_*` functions of
 //! `rust/parity/adapters/parity_wrappers.py`.
 //!

@@ -1,7 +1,7 @@
 //! The parity-harness operations of slice 5p (the policy evidence and approval records of
 //! `workflow_state.py`): the `pure_state.<function>` ops of `workflow-core-parity-shim`,
-//! dispatched from the end of `pure_state_ops11` with the unstripped name. The Python wrappers are
-//! the `ps14_*` functions of `rust/parity/adapters/parity_wrappers.py`.
+//! dispatched from `pure_state_ops13`, the end of the chain, with the unstripped name. The Python
+//! wrappers are the `ps14_*` functions of `rust/parity/adapters/parity_wrappers.py`.
 //!
 //! `local_review_audit` answers the audit or `null`; its `seam` cans the effective policy (and
 //! the mode) as slice 3c-3's `review_stage_audit` op does, and `"@native"` reads the repository
@@ -200,7 +200,7 @@ mod tests {
 
     use crate::pure_state_ops::call;
 
-    /// The ops of slice 5p are reached through ops8, ops9, ops10 and ops11 with the name
+    /// The ops of slice 5p are reached through ops8 to ops13 with the name
     /// unstripped, so they do not answer to `pure_state.ordered_<op>`: the dispatcher refuses
     /// those as it refuses any unknown op.
     #[test]

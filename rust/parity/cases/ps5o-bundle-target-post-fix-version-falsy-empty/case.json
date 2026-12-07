@@ -1,0 +1,35 @@
+{
+  "id": "ps5o-bundle-target-post-fix-version-falsy-empty",
+  "kind": "function",
+  "description": "target-post-fix-version-falsy-empty",
+  "function": {
+    "python": "parity_wrappers.ps13_record_bundle_generation",
+    "rust_op": "pure_state.record_bundle_generation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "work_item_id": "w",
+          "governing_workflow_version": "",
+          "phase": "APPLYING_REVIEW_FEEDBACK",
+          "state_revision": 3
+        }
+      }
+    },
+    "w"
+  ],
+  "kwargs": {
+    "stage": "post-fix",
+    "head": "h1",
+    "now": "2026-12-07T00:00:00Z",
+    "outcome": "same_content"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
