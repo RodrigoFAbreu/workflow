@@ -1,0 +1,39 @@
+{
+  "id": "ps5l-retire-child-no-parent",
+  "kind": "function",
+  "description": "child-no-parent",
+  "function": {
+    "python": "parity_wrappers.ps10_retire_legacy_work_item",
+    "rust_op": "pure_state.retire_legacy_work_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "old": {
+          "phase": "LEGACY_READY",
+          "current_checkpoint_id": "C1",
+          "state_revision": 4,
+          "last_transition": "then",
+          "technical_approval": {
+            "basis": "LEGACY_V1"
+          }
+        },
+        "kid": {
+          "phase": "PLANNING"
+        }
+      },
+      "active_work_item_id": "other"
+    },
+    "old",
+    "2026-12-07",
+    "retirement of old"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

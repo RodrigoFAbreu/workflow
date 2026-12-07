@@ -1,0 +1,30 @@
+{
+  "id": "ps5l-migrate-conflict-reversed-ints",
+  "kind": "function",
+  "description": "conflict-reversed-ints",
+  "function": {
+    "python": "parity_wrappers.ps10_migrate_plan_review_stage_keys",
+    "rust_op": "pure_state.migrate_plan_review_stage_keys",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "phase": "PLANNING",
+          "plan_review_stages": {
+            "LOCAL_MODEL_PLAN_REVIEW": 1,
+            "local_model_plan_review": 2
+          }
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

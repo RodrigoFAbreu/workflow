@@ -1,0 +1,32 @@
+{
+  "id": "ps5l-migrate-conflict-between-others-first",
+  "kind": "function",
+  "description": "conflict-between-others-first",
+  "function": {
+    "python": "parity_wrappers.ps10_migrate_plan_review_stage_keys",
+    "rust_op": "pure_state.migrate_plan_review_stage_keys",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "phase": "PLANNING",
+          "plan_review_stages": {
+            "manual_external_plan_review": 1,
+            "local_model_plan_review": 5,
+            "LOCAL_MODEL_PLAN_REVIEW": 6,
+            "MANUAL_EXTERNAL_PLAN_REVIEW": 2
+          }
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

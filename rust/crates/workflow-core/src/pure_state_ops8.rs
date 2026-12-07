@@ -48,11 +48,11 @@ fn blocked_import(c: &Call) -> Result<Option<&'static str>, BadArgs> {
     }
 }
 
-/// Run the op `pure_state.<name>` of this slice; `Ok(None)` when `name` is not one of them.
-pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
-    let (ordered, name) = match name.strip_prefix("ordered_") {
+/// Run the op `pure_state.<name>` of this slice, or hand it on to `pure_state_ops10`.
+pub(crate) fn call(full_name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
+    let (ordered, name) = match full_name.strip_prefix("ordered_") {
         Some(rest) => (true, rest),
-        None => (false, name),
+        None => (false, full_name),
     };
     let (a0, a1, a2) = (Some(0), Some(1), Some(2));
     let frame = match name {
@@ -135,7 +135,36 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
             };
             answer(ordered, result)
         }
-        _ => return Ok(None),
+        // the unstripped name: ops10 answers to no `ordered_` alias, and a stripped name would
+        // answer one
+        _ => return crate::pure_state_ops10::call(full_name, c),
     };
     Ok(Some(frame))
+}
+
+#[cfg(test)]
+mod tests {
+    use serde_json::{json, Map};
+
+    use crate::pure_state_ops::call;
+
+    /// A name that carries the `ordered_` prefix reaches `pure_state_ops10` unstripped, so the
+    /// ops of slice 5l do not answer to `pure_state.ordered_<op>`: the dispatcher refuses them as
+    /// it refuses any unknown op.
+    #[test]
+    fn ordered_prefix_is_not_an_alias_of_a_later_slice_op() {
+        let kwargs = Map::new();
+        let args = [json!({"work_items": {}})];
+        assert!(call("pure_state.migrate_plan_review_stage_keys", &args, &kwargs).is_ok());
+        for op in [
+            "ordered_migrate_plan_review_stage_keys",
+            "ordered_retire_legacy_work_item",
+            "ordered_import_legacy_work_item",
+            "no_such_op",
+        ] {
+            let full = format!("pure_state.{op}");
+            let err = call(&full, &args, &kwargs).err();
+            assert_eq!(err, Some(format!("unknown op {full}")), "{op}");
+        }
+    }
 }

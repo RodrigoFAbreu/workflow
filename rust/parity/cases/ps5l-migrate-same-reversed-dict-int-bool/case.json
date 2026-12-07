@@ -1,0 +1,34 @@
+{
+  "id": "ps5l-migrate-same-reversed-dict-int-bool",
+  "kind": "function",
+  "description": "same-reversed-dict-int-bool",
+  "function": {
+    "python": "parity_wrappers.ps10_migrate_plan_review_stage_keys",
+    "rust_op": "pure_state.migrate_plan_review_stage_keys",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "phase": "PLANNING",
+          "plan_review_stages": {
+            "LOCAL_MODEL_PLAN_REVIEW": {
+              "a": 1
+            },
+            "local_model_plan_review": {
+              "a": true
+            }
+          }
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
