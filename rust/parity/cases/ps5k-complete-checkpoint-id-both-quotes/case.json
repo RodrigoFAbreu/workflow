@@ -1,0 +1,37 @@
+{
+  "id": "ps5k-complete-checkpoint-id-both-quotes",
+  "kind": "function",
+  "description": "checkpoint-id-both-quotes",
+  "function": {
+    "python": "parity_wrappers.ps9_complete_checkpoint",
+    "rust_op": "pure_state.complete_checkpoint",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "phase": "IMPLEMENTING",
+          "checkpoints": {}
+        }
+      }
+    },
+    "w",
+    "it's \"x\"",
+    {
+      "checkpoints": [
+        {
+          "id": "it's \"x\""
+        }
+      ]
+    },
+    "n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

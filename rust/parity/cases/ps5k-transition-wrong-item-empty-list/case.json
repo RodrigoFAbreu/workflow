@@ -1,0 +1,28 @@
+{
+  "id": "ps5k-transition-wrong-item-empty-list",
+  "kind": "function",
+  "description": "wrong-item-empty-list",
+  "function": {
+    "python": "parity_wrappers.ps9_transition_checkpoint_in_progress",
+    "rust_op": "pure_state.transition_checkpoint_in_progress",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": []
+      }
+    },
+    "w",
+    "C1",
+    "s",
+    "n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

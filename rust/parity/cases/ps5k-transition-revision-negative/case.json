@@ -1,0 +1,32 @@
+{
+  "id": "ps5k-transition-revision-negative",
+  "kind": "function",
+  "description": "revision-negative",
+  "function": {
+    "python": "parity_wrappers.ps9_transition_checkpoint_in_progress",
+    "rust_op": "pure_state.transition_checkpoint_in_progress",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "phase": "IMPLEMENTING",
+          "checkpoints": {},
+          "state_revision": -1
+        }
+      }
+    },
+    "w",
+    "C1",
+    "abc123",
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

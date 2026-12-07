@@ -80,6 +80,11 @@
 //!   and artifact-declaration assertions, the Files paragraph's named paths and the two advisories.
 //! * `rescan`: the pieces of `re` those patterns are matched with by hand, over code points.
 //!
+//! Slice 5k adds the checkpoint transitions (`docs/PURE_STATE.md`):
+//!
+//! * `checkpoint_transitions`: a checkpoint's start and completion (with the `WFR-69` pre-flight
+//!   table) and `enter_self_reviewing_implementation`.
+//!
 //! Wrong JSON types reproduce CPython's own exception (`crate::pyfmt::ops`), because these
 //! functions take state, registry and config values an agent can hand-edit (D-011).
 
@@ -91,6 +96,7 @@ pub mod approval;
 pub mod authorization;
 pub mod bundle_generation;
 pub mod checkpoint;
+pub mod checkpoint_transitions;
 pub mod completion;
 pub mod config;
 pub mod confirmation;

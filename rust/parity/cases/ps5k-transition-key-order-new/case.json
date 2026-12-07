@@ -1,0 +1,35 @@
+{
+  "id": "ps5k-transition-key-order-new",
+  "kind": "function",
+  "description": "key-order-new",
+  "function": {
+    "python": "parity_wrappers.ps9_transition_checkpoint_in_progress",
+    "rust_op": "pure_state.transition_checkpoint_in_progress",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "z": 1,
+          "phase": "IMPLEMENTING",
+          "a": 2,
+          "checkpoints": {
+            "C9": {}
+          }
+        }
+      }
+    },
+    "w",
+    "C1",
+    "s",
+    "n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

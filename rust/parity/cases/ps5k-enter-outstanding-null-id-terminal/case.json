@@ -1,0 +1,36 @@
+{
+  "id": "ps5k-enter-outstanding-null-id-terminal",
+  "kind": "function",
+  "description": "outstanding-null-id-terminal",
+  "function": {
+    "python": "parity_wrappers.ps9_enter_self_reviewing_implementation",
+    "rust_op": "pure_state.enter_self_reviewing_implementation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "phase": "IMPLEMENTING",
+          "checkpoints": {}
+        }
+      }
+    },
+    "w",
+    {
+      "checkpoints": [
+        {
+          "id": null
+        }
+      ]
+    },
+    "n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
