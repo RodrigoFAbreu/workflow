@@ -3,7 +3,8 @@
 each side through the harness (its hermetic environment, trees, fixtures and chmod maps):
 
 - `workflow-release` at `stdout:$.workflow_release` on every case whose Python stdout is a JSON
-  envelope (D-022);
+  envelope, and at `stdout:$.result.workflow_release` on the ones that carry the release in their
+  result (`describe`) (D-022);
 - `tmp-paths` at every JSON location of the Python envelope whose string holds the run's
   temporary root (the resolved `--repo-root` in a message, a path in a check's detail), by its
   exact path (list indexes included);
@@ -69,6 +70,9 @@ def main(cases_dir):
             stats["no-envelope"] += 1
         if isinstance(body, dict):
             uses.append({"name": "workflow-release", "where": "stdout:$.workflow_release"})
+            result = body.get("result")
+            if isinstance(result, dict) and isinstance(result.get("workflow_release"), str):
+                uses.append({"name": "workflow-release", "where": "stdout:$.result.workflow_release"})
             for p in sorted(set(tuple(x) for x in paths_holding(body, py["root"], []))):
                 uses.append({"name": "tmp-paths", "where": "stdout:$." + ".".join(p)})
                 stats["tmp-paths"] += 1
