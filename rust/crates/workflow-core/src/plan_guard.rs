@@ -1,6 +1,6 @@
 //! The plan-approval mutation guard, its serialisation lock, the owner-progress
 //! record and the journal replacement (port slice 3d; `workflow_state.py`
-//! lines 3592-4384). Behaviour and step order are documented per function
+//! lines 3592-4385). Behaviour and step order are documented per function
 //! against the Python line in `docs/STATE_IO.md`.
 //!
 //! The readers the guard needs (`read_plan_approval_guard`,
@@ -799,7 +799,7 @@ pub fn release_plan_approval_guard(
 }
 
 // ---------------------------------------------------------------------------
-// Owner progress, guarded window (lines 3981, 4021) and journal replacement (4360).
+// Owner progress, guarded window (lines 3981, 4021) and journal replacement (4361).
 // ---------------------------------------------------------------------------
 
 /// `n + 1` for an integer literal beyond `i64`. Digits are carried by hand: a positive literal
@@ -964,7 +964,7 @@ pub fn plan_approval_guarded_mutation<T>(
     result
 }
 
-/// `_replace_plan_approval_journal(repo_root, journal, path)` (line 4360): the
+/// `_replace_plan_approval_journal(repo_root, journal, path)` (line 4361): the
 /// takeover's journal rotation. Crash safety: the journal is touched only by the
 /// `rename`, then the directory is synced so the rename itself is durable.
 ///

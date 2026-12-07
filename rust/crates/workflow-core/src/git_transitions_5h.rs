@@ -127,7 +127,7 @@ fn entry_of(state: &Value, work_item_id: &Value) -> R<Value> {
 }
 
 /// `classify_plan_approval_materialize_target(repo_root, work_item_id, pre_state, post_state, *,
-/// state_path)` (line 4631): compares only `work_items[work_item_id]` of the current working
+/// state_path)` (line 4632): compares only `work_items[work_item_id]` of the current working
 /// state (`_load_json(repo_root / state_path) or {}`), of `pre_state` and of `post_state`, read in
 /// that order: `NOOP` when the current entry equals the post entry, `WRITE` when it equals the pre
 /// entry, else `PlanApprovalMaterializeDivergentEntryError`.
@@ -164,7 +164,7 @@ pub fn classify_plan_approval_materialize_target(
 }
 
 /// `plan_approval_state_matches_pre_transaction(repo_root, expected_pre_procedure_state_sha256,
-/// *, state_path)` (line 4680): the sha256 hex digest of `(repo_root / state_path).read_bytes()`
+/// *, state_path)` (line 4681): the sha256 hex digest of `(repo_root / state_path).read_bytes()`
 /// `==` the expected value (only an equal `str` matches); a failed read raises its `OSError`.
 pub fn plan_approval_state_matches_pre_transaction(
     repo_root: &Path,
@@ -440,7 +440,7 @@ fn refuse_unless_takeover_evidence_is_live(
     Ok(())
 }
 
-/// `_TAKEOVER_REFUSED_UNDER_GUARD` (line 4272): what a takeover refusal under the guard leaves.
+/// `_TAKEOVER_REFUSED_UNDER_GUARD` (line 4273): what a takeover refusal under the guard leaves.
 const TAKEOVER_REFUSED_UNDER_GUARD: &str = "refusing; the journal is unchanged, this attempt's \
      claim on the epoch stays until the next takeover of it, and an observed guard whose release \
      was authorized stays released";
@@ -451,7 +451,7 @@ const TAKEOVER_CHANGED_BEFORE_CLAIM: &str = "the transaction changed between the
      user authorized and this takeover -- refusing, having mutated nothing; present fresh \
      evidence and obtain a fresh authorization";
 
-/// `_plan_approval_takeover_progress_unchanged(current, observed)` (line 4278): the owner
+/// `_plan_approval_takeover_progress_unchanged(current, observed)` (line 4279): the owner
 /// progress record still has the `step_seq` and `updated_at` the evidence observed
 /// (`(x or {}).get(...)` of each, compared with `==`, `and` short-circuiting).
 fn plan_approval_takeover_progress_unchanged(current: Option<Value>, observed: Value) -> R<bool> {
@@ -467,7 +467,7 @@ fn plan_approval_takeover_progress_unchanged(current: Option<Value>, observed: V
 }
 
 /// `_refuse_unless_takeover_evidence_is_current(repo_root, evidence, work_item_id, claim_path,
-/// journal_path, guard_path)` (line 4285, Workflow 2.29.22): the takeover's step 2a, the presented
+/// journal_path, guard_path)` (line 4286, Workflow 2.29.22): the takeover's step 2a, the presented
 /// evidence against a fresh read of the live journal, progress record and guard, before the claim
 /// and the guard, whatever owner token the evidence carries. Every refusal here mutates nothing:
 ///

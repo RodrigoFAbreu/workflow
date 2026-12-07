@@ -97,7 +97,7 @@ fn verify_staged_blob_reads_stage_zero() {
 
 #[test]
 fn pin_runs_diff_ls_tree_hash_object_update_index_in_order() {
-    // workflow_state.py:4510-4527
+    // workflow_state.py:4511-4528
     let git = FakeGit::new();
     git.push(ok("")) // diff --cached: clean
         .push(ok("100755 blob aaaa\tdocs/s.json\n")) // ls-tree
