@@ -63,6 +63,18 @@ PHASE_MISSES = [("lower", "awaiting_local_plan_review"), ("trail-space", "AWAITI
                 ("wrong-int", 1), ("wrong-true", True), ("wrong-false", False),
                 ("wrong-list", ["AWAITING_LOCAL_PLAN_REVIEW"]), ("wrong-empty-list", []),
                 ("wrong-dict", {"phase": "PLANNING"}), ("wrong-empty-dict", {})]
+LOCAL = "AWAITING_LOCAL_PLAN_REVIEW"
+NEAR_KINDS = [("lower", str.lower), ("trail-space", lambda p: p + " "), ("trail-nl", lambda p: p + "\n"),
+              ("lead-space", lambda p: " " + p)]
+
+
+def near_phases(phases):
+    """(label, value) near misses (case, a trailing space or newline, a leading space) of each phase in
+    `phases` that a function tests; those of AWAITING_LOCAL_PLAN_REVIEW are in PHASE_MISSES."""
+    return [("near-%s-%s" % (ph.lower().replace("_", "-"), kind), f(ph))
+            for ph in phases if ph != LOCAL for kind, f in NEAR_KINDS]
+
+
 VERSIONS = [("v21", "2.1"), ("v22", "2.2")]
 BAD_VERSIONS = [("v1", "1"), ("v20", "2.0"), ("v23", "2.3"), ("v22-trail", "2.2 "), ("v220", "2.20"),
                 ("v22-lead", " 2.2"), ("wrong-null", None), ("wrong-absent", "@absent"), ("wrong-int", 22),
@@ -169,7 +181,7 @@ for ph in READY[1:] + NON_READY:
     pre("phase-" + ph.lower().replace("_", "-"), item(phase=ph))
 for label, ph in OTHER_PHASES:
     pre("phase-" + label, item(phase=ph))
-for label, ph in PHASE_MISSES:
+for label, ph in PHASE_MISSES + near_phases(NON_READY):
     pre("phase-" + label, item(phase=ph))
 # the remedy of a non-ready phase: /apply-plan-review only at REVISING_PLAN with no PUBLISHED record
 for ph in NON_READY:
@@ -273,6 +285,8 @@ for label, counts in [("valid", {"plan": {"local": 1, "external": 0}, "implement
 record("revise-mirror-absent", verdict="REVISE", it=item(plan_revision="@absent"))
 record("revise-mirror-null", verdict="REVISE", it=item(plan_revision=None))
 record("revise-mirror-str", verdict="REVISE", it=item(plan_revision="3"))
+for label, rv in [("zero", 0), ("false", False), ("empty-str", ""), ("empty-list", [])]:
+    record("revise-mirror-" + label, verdict="REVISE", it=item(plan_revision=rv))
 record("revise-bound-record", verdict="REVISE", it=item(plan_review_binding=bound(rcid=A)))
 record("revise-bound-record-consumed", verdict="REVISE",
        it=item(plan_review_binding=bound(cons=CONSUMED_B)))
@@ -336,7 +350,7 @@ for ph in READY + NON_READY:
 for label, ph in OTHER_PHASES:
     entry("phase-" + label, item(phase=ph))
     entry("phase-%s-apply" % label, item(phase=ph), command="/apply-plan-review")
-for label, ph in PHASE_MISSES:
+for label, ph in PHASE_MISSES + near_phases(READY + NON_READY):
     entry("phase-" + label, item(phase=ph))
 for vl, v in BAD_VERSIONS:
     entry("version-%s-any-phase" % vl, item(version=v, phase=["x"]))
@@ -365,6 +379,8 @@ for ph in NON_READY + READY:
 for label, ph in OTHER_PHASES + PHASE_MISSES:
     forwrite("none-phase-" + label, item(phase=ph))
     forwrite("bound-phase-" + label, item(phase=ph, plan_review_binding=bound()))
+for label, ph in near_phases(["REVISING_PLAN", "AMENDING_PLAN"]):
+    forwrite("none-phase-" + label, item(phase=ph))
 forwrite("legacy-marker", item(phase="REVISING_PLAN", plan_review_binding=consumed(rcid=None)))
 for label, rec in BAD_RECORDS:
     forwrite("bad-record-" + label, item(phase="REVISING_PLAN", plan_review_binding=rec))
@@ -391,6 +407,8 @@ notc("record-none", rec=None)
 notc("history-has-id", it=with_history(item(), [A]))
 notc("history-has-id-among", it=with_history(item(), [A, B, D]))
 notc("history-other-ids", it=with_history(item(), [B, D]))
+notc("history-has-id-last", it=with_history(item(), [A, B]), rcid=B)
+notc("history-has-id-after-first", it=with_history(item(), [A, B, D]), rcid=B)
 notc("slot-has-id", it=item(plan_review_binding=consumed(rcid=A)))
 notc("slot-other-id", it=item(plan_review_binding=consumed(rcid=B)))
 notc("slot-legacy", it=item(plan_review_binding=consumed(rcid=None)))
@@ -513,7 +531,7 @@ for label, h in [("str", "ab"), ("dict", {"a": 1}), ("int", 5), ("last-int", [5]
     marker("revising-amendment-history-wrong-" + label, it=item(phase="REVISING_PLAN", amendment_history=h))
 for ph in ["PLANNING"] + READY:
     marker("noop-phase-" + ph.lower().replace("_", "-"), it=item(phase=ph))
-for label, ph in OTHER_PHASES + PHASE_MISSES:
+for label, ph in OTHER_PHASES + PHASE_MISSES + near_phases(["REVISING_PLAN", "AMENDING_PLAN"]):
     marker("noop-phase-" + label, it=item(phase=ph))
 for vl, v in VERSIONS:
     marker("version-" + vl, it=item(phase="AMENDING_PLAN", version=v))
@@ -592,7 +610,6 @@ bind("binding-key-order", binding={"plan_revision": 3, "bundle_id": C, "review_c
 for label, bun in [("null", None), ("int", 5), ("list", [C]), ("empty", ""), ("not-hex", "x")]:
     bind("bundle-" + label, binding=dict(BINDING, bundle_id=bun))
 # the ready phases: only a BOUND same-content AWAITING_LOCAL_PLAN_REVIEW is a no-op
-LOCAL = "AWAITING_LOCAL_PLAN_REVIEW"
 bind("ready-local-bound-same", it=item(phase=LOCAL, plan_review_binding=bound()))
 bind("ready-local-bound-same-other-bundle", it=item(phase=LOCAL, plan_review_binding=bound()),
      binding=dict(BINDING, bundle_id=D, plan_revision=9))
@@ -600,7 +617,7 @@ bind("ready-local-bound-same-binding-junk", it=item(phase=LOCAL, plan_review_bin
      binding={"review_content_id": A, "bundle_id": None, "plan_revision": "x"})
 bind("ready-local-bound-other", it=item(phase=LOCAL, plan_review_binding=bound(rcid=B)))
 for label, rc in [("upper", A.upper()), ("trail-nl", A + "\n"), ("trail-space", A + " "), ("prefix", A[:63]),
-                  ("int", 5), ("null", None), ("list", [A])]:
+                  ("lead-space", " " + A), ("lead-nl", "\n" + A), ("int", 5), ("null", None), ("list", [A])]:
     bind("ready-local-bound-near-" + label, it=item(phase=LOCAL, plan_review_binding=bound()),
          binding=dict(BINDING, review_content_id=rc))
 bind("ready-local-no-record", it=item(phase=LOCAL))
@@ -612,7 +629,7 @@ for ph in READY[1:]:
     pl = ph.lower().replace("_", "-")
     bind("ready-bound-same-" + pl, it=item(phase=ph, plan_review_binding=bound()))
     bind("ready-no-record-" + pl, it=item(phase=ph))
-for label, ph in OTHER_PHASES + PHASE_MISSES:
+for label, ph in OTHER_PHASES + PHASE_MISSES + near_phases(READY + NON_READY):
     bind("phase-" + label, it=pit(ph))
 # _plan_review_binding_for_write's refusals and the record shape
 for label, rec in BAD_RECORDS:
@@ -620,6 +637,10 @@ for label, rec in BAD_RECORDS:
 # consumed content never re-binds
 bind("consumed-history", it=with_history(pit(), [A]))
 bind("consumed-history-other", it=with_history(pit(), [B, D]))
+bind("consumed-history-has-id-last", it=with_history(pit(rec=published(rcid=D)), [A, B, D]),
+     binding=dict(BINDING, review_content_id=D))
+# the consumed check reads the binding's id, not the published one
+bind("consumed-binding-id-other-than-published", it=with_history(pit(), [D]), binding=dict(BINDING, review_content_id=D))
 bind("consumed-slot", it=pit(rec=published(cons={"review_content_id": A, "plan_revision": 2, "legacy": False})))
 for label, hist in HISTORIES:
     bind("history-" + label, it=with_history(pit(), hist))
@@ -638,6 +659,9 @@ bind("mirror-other", it=pit(plan_revision=4))
 bind("mirror-absent", it=pit(plan_revision="@absent"))
 bind("mirror-null", it=pit(plan_revision=None))
 bind("mirror-str", it=pit(plan_revision="3"))
+for label, rv in [("zero", 0), ("false", False), ("empty-str", ""), ("empty-list", [])]:
+    bind("mirror-" + label, it=pit(plan_revision=rv))
+bind("binding-revision-str-mirror-str", it=pit(plan_revision="3"), binding=dict(BINDING, plan_revision="3"))
 bind("mirror-true", it=pit(rec=published(rev=1), plan_revision=True), binding=dict(BINDING, plan_revision=1))
 bind("binding-revision-true", it=pit(rec=published(rev=1), plan_revision=1), binding=dict(BINDING, plan_revision=True))
 bind("binding-revision-str", binding=dict(BINDING, plan_revision="3"))
@@ -645,7 +669,8 @@ bind("binding-revision-null", binding=dict(BINDING, plan_revision=None))
 bind("binding-revision-big", it=pit(rec=published(rev=10 ** 30), plan_revision=10 ** 30),
      binding=dict(BINDING, plan_revision=10 ** 30))
 for label, rc in [("upper", A.upper()), ("trail-nl", A + "\n"), ("trail-space", A + " "), ("prefix", A[:63]),
-                  ("int", 5), ("null", None), ("list", [A]), ("empty", "")]:
+                  ("lead-space", " " + A), ("lead-nl", "\n" + A), ("int", 5), ("null", None), ("list", [A]),
+                  ("empty", "")]:
     bind("binding-id-" + label, binding=dict(BINDING, review_content_id=rc))
 bind("binding-id-trail-nl-published", it=pit(rec=published(rcid=A + "\n")), binding=dict(BINDING, review_content_id=A + "\n"))
 bind("binding-id-trail-nl-published-consumed", it=with_history(pit(rec=published(rcid=A + "\n")), [A]),
@@ -691,7 +716,7 @@ for ph in READY:
     withdraw("bound-amending-" + pl, it=item(phase=ph, plan_review_binding=bound(), amendment_history=[{}]))
 for ph in NON_READY:
     withdraw("not-ready-" + ph.lower().replace("_", "-"), it=item(phase=ph, plan_review_binding=consumed()))
-for label, ph in OTHER_PHASES + PHASE_MISSES:
+for label, ph in OTHER_PHASES + PHASE_MISSES + near_phases(READY):
     withdraw("phase-" + label, it=item(phase=ph, plan_review_binding=bound()))
 for vl, v in VERSIONS:
     withdraw("version-" + vl, it=item(version=v, plan_review_binding=bound()))
@@ -703,6 +728,8 @@ withdraw("bound-legacy-carried", it=item(phase=LOCAL, plan_review_binding=bound(
 withdraw("record-consumed", it=item(phase=LOCAL, plan_review_binding=consumed()))
 withdraw("record-published", it=item(phase=LOCAL, plan_review_binding=published()))
 for label, rec in [("status-trail", dict(bound(), status="BOUND ")), ("status-lower", dict(bound(), status="bound")),
+                   ("status-trail-nl", dict(bound(), status="BOUND\n")),
+                   ("status-lead-space", dict(bound(), status=" BOUND")),
                    ("status-missing", {"bound": bound()["bound"]}), ("status-int", dict(bound(), status=1)),
                    ("status-list", dict(bound(), status=["BOUND"])),
                    ("wrong-str", "BOUND"), ("wrong-list", [bound()]), ("wrong-null", None), ("wrong-int", 5),
@@ -763,6 +790,7 @@ withdraw("not-ready-deep-600", it=item(phase="PLANNING", deep=nested(600)))
 # ============================================================== assert_plan_review_withdrawal_allowed
 WA = "assert_plan_review_withdrawal_allowed"
 JOURNAL_PATH = ".ai-review/runtime/PLAN_APPROVAL_JOURNAL.json"
+TOKEN = "0123456789abcdef0123456789abcdef"
 
 
 def journal(wid="w", **over):
@@ -771,8 +799,9 @@ def journal(wid="w", **over):
                           "pre_procedure_state_sha256", "base_commit", "expected_bundle_id",
                           "expected_review_content_id", "user_confirmation", "approval_now",
                           "expected_post_state_b64", "expected_post_state_sha256", "created_at")}
-    j.update(schema_version=3, work_item_id=wid, applicable_paths=[], fifth_member_applies=False, takeover_count=0,
-             previous_owner_tokens=[])
+    # a minted-shape owner token (32 lowercase hex characters), which the journal reader requires
+    j.update(owner_token=TOKEN, schema_version=3, work_item_id=wid, applicable_paths=[],
+             fifth_member_applies=False, takeover_count=0, previous_owner_tokens=[])
     j.update(over)
     return json.dumps(j, indent=2) + "\n"
 
@@ -801,6 +830,8 @@ wallowed("journal-schema-old", files={JOURNAL_PATH: journal(schema_version=2)})
 wallowed("journal-id-int", files={JOURNAL_PATH: journal(5)})
 wallowed("journal-id-null", files={JOURNAL_PATH: journal(None)})
 wallowed("journal-missing-fields", files={JOURNAL_PATH: journal(takeover_count=True)})
+for label, tok in [("not-hex", "x"), ("upper", TOKEN.upper()), ("short", TOKEN[:31]), ("trail-nl", TOKEN + "\n")]:
+    wallowed("journal-token-" + label, files={JOURNAL_PATH: journal(owner_token=tok)})
 wallowed("journal-directory", files={JOURNAL_PATH + "/x": "1"})
 wallowed("journal-dangling-symlink", files={JOURNAL_PATH: {"symlink": "missing.json"}})
 
@@ -902,6 +933,9 @@ bound_case("id-int-null-items", work_item=bitem(wid=0), state=json.dumps({"work_
 bound_case("id-int-no-file", work_item=bitem(wid=0), state=None)
 bound_case("id-int-list-items-not-ready", work_item=bitem(wid=0),
            state=json.dumps({"work_items": [bitem(phase=["x"])]}))
+for label, ph in PHASE_MISSES[:4] + near_phases(READY):
+    bound_case("id-int-list-items-phase-" + label, work_item=bitem(wid=0),
+               state=json.dumps({"work_items": [bitem(phase=ph)]}))
 bound_case("id-int-list-items-phase-absent", work_item=bitem(wid=0),
            state=json.dumps({"work_items": [{"work_item_id": 0}]}))
 

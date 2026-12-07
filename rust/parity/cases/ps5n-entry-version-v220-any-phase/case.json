@@ -1,0 +1,30 @@
+{
+  "id": "ps5n-entry-version-v220-any-phase",
+  "kind": "function",
+  "description": "version-v220-any-phase",
+  "function": {
+    "python": "parity_wrappers.ps12_assert_plan_review_entry_phase",
+    "rust_op": "pure_state.assert_plan_review_entry_phase",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "w",
+      "governing_workflow_version": "2.20",
+      "phase": [
+        "x"
+      ],
+      "plan_revision": 3,
+      "state_revision": 5
+    },
+    "w"
+  ],
+  "kwargs": {
+    "command": "/milestone-plan"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

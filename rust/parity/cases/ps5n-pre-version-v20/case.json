@@ -1,0 +1,25 @@
+{
+  "id": "ps5n-pre-version-v20",
+  "kind": "function",
+  "description": "version-v20",
+  "function": {
+    "python": "parity_wrappers.ps12_validate_local_plan_review_preconditions",
+    "rust_op": "pure_state.validate_local_plan_review_preconditions",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "w",
+      "governing_workflow_version": "2.0",
+      "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+      "plan_revision": 3,
+      "state_revision": 5
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
