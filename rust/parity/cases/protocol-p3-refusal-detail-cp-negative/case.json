@@ -1,0 +1,27 @@
+{
+  "id": "protocol-p3-refusal-detail-cp-negative",
+  "kind": "function",
+  "description": "cp-negative",
+  "function": {
+    "python": "parity_wrappers.protocol_refusal_detail",
+    "rust_op": "protocol._refusal_detail",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "called_process": {
+        "returncode": -9,
+        "cmd": [
+          "git",
+          "x"
+        ]
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

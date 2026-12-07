@@ -1,0 +1,25 @@
+{
+  "id": "protocol-p3-op-verify-empty-repository",
+  "kind": "function",
+  "description": "empty-repository",
+  "function": {
+    "python": "parity_wrappers.protocol_op_verify",
+    "rust_op": "protocol.op_verify",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "commits": [],
+    "untracked": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"active_work_item_id\": null,\n  \"work_items\": {}\n}\n"
+    }
+  }
+}

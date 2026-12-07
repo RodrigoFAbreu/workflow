@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p3-refusal-detail-corrupt-json",
+  "kind": "function",
+  "description": "corrupt-json",
+  "function": {
+    "python": "parity_wrappers.protocol_refusal_detail",
+    "rust_op": "protocol._refusal_detail",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "class": "CorruptJsonError",
+      "message": "docs/ai-workflow/WORKFLOW_STATE.json: bad"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

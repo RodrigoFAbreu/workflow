@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p3-refusal-detail-builtin-oserror",
+  "kind": "function",
+  "description": "builtin-oserror",
+  "function": {
+    "python": "parity_wrappers.protocol_refusal_detail",
+    "rust_op": "protocol._refusal_detail",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "class": "OSError",
+      "message": "[Errno 5] Input/output error"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

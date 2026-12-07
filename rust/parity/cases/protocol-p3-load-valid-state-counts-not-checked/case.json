@@ -1,0 +1,19 @@
+{
+  "id": "protocol-p3-load-valid-state-counts-not-checked",
+  "kind": "function",
+  "description": "counts-not-checked",
+  "function": {
+    "python": "parity_wrappers.protocol_load_valid_state",
+    "rust_op": "protocol.load_valid_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

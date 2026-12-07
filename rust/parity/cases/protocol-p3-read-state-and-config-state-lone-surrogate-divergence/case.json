@@ -1,0 +1,20 @@
+{
+  "id": "protocol-p3-read-state-and-config-state-lone-surrogate-divergence",
+  "kind": "function",
+  "description": "state-lone-surrogate-divergence",
+  "function": {
+    "python": "parity_wrappers.protocol_read_state_and_config",
+    "rust_op": "protocol.read_state_and_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true,
+  "defect": "DIV-LONE-SURROGATE"
+}

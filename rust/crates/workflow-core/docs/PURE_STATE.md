@@ -188,6 +188,7 @@ Each name was grepped (and its de-underscored form) in `workflow-core` before po
 |---|---|---|
 | `initial_review_round_counts` (16537) | `review_counts::initial_review_round_counts` | an unhashable version is `TypeError` (`in` a `frozenset`) |
 | `_is_count` (16554), `_stage_counts_well_formed` (16558), `review_round_counts_errors` (16565) | `review_counts::{is_count, stage_counts_well_formed, review_round_counts_errors}` | `bool` is not a count; the error texts carry `type(value).__name__` |
+| `validate_review_round_counts` (2.29.19: 16583) | `review_counts::validate_review_round_counts` | ported with step 6, slice P3 (`protocol-p3-validate-review-round-counts-*`): its only caller is the protocol's `verify`; `state.get("work_items") or {}`, items that are not objects are skipped, the first item with a problem raises `InvalidReviewRoundCountsError` |
 | `_count_review_round` (16595) | `review_counts::count_review_round` | mutates the work item in place; a well-formed pair only, big counts without overflow |
 | `_ledger_entry` (16469) | `review_counts::ledger_entry` | key order is part of the state bytes (unit-tested); a `None` audit is the 2.7.0 entry |
 | `_require_v2_1_plan_review` (16405), `_require_implementation_review_stage_version` (18118) | `review_stages::require_*` | the plan guard is a `frozenset` membership, the implementation guard an equality |

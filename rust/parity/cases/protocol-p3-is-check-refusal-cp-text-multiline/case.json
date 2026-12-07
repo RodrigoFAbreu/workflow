@@ -1,0 +1,30 @@
+{
+  "id": "protocol-p3-is-check-refusal-cp-text-multiline",
+  "kind": "function",
+  "description": "cp-text-multiline",
+  "function": {
+    "python": "parity_wrappers.protocol_is_check_refusal",
+    "rust_op": "protocol._is_check_refusal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "called_process": {
+        "returncode": 128,
+        "cmd": [
+          "git",
+          "log",
+          "--format=%H",
+          "x..HEAD"
+        ],
+        "stderr": "fatal: ambiguous argument\nUse '--' to separate\n\n"
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

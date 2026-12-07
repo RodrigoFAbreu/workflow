@@ -1,0 +1,28 @@
+{
+  "id": "protocol-p3-prove-no-repo",
+  "kind": "function",
+  "description": "no-repo",
+  "function": {
+    "python": "parity_wrappers.protocol_prove_checkpoint_completions",
+    "rust_op": "protocol.prove_checkpoint_completions",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi",
+      "checkpoints": {
+        "CP1": {
+          "status": "COMPLETE"
+        }
+      }
+    },
+    ".",
+    "x"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
