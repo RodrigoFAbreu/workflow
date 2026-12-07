@@ -1,7 +1,7 @@
 //! The parity-harness operations of slice 5o (the implementation-review recording and the
 //! provenance recovery of `workflow_state.py`): the `pure_state.<function>` ops of
-//! `workflow-core-parity-shim`, dispatched from `pure_state_ops11`. Arguments and frames follow
-//! the earlier slices; the Python wrappers are the `ps13_*` functions of
+//! `workflow-core-parity-shim`, dispatched from `pure_state_ops12`, the end of the chain. Arguments
+//! and frames follow the earlier slices; the Python wrappers are the `ps13_*` functions of
 //! `rust/parity/adapters/parity_wrappers.py`.
 //!
 //! The two checks answer `null`. A returned state is answered as `json.dumps(state, indent=2)`,
@@ -112,7 +112,7 @@ mod tests {
 
     use crate::pure_state_ops::call;
 
-    /// The ops of slice 5o are reached through ops8 to ops11 with the name unstripped, so they do
+    /// The ops of slice 5o are reached through ops8 to ops12 with the name unstripped, so they do
     /// not answer to `pure_state.ordered_<op>`: the dispatcher refuses those as it refuses any
     /// unknown op.
     #[test]

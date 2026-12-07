@@ -1,7 +1,7 @@
 //! The parity-harness operations of slice 5m (the approval basis and the technical-approval
 //! transitions of `workflow_state.py`): the `pure_state.<function>` ops of
 //! `workflow-core-parity-shim`, dispatched from `pure_state_ops10`; any other name is handed on to
-//! `pure_state_ops13`. Arguments and frames follow the earlier slices; the Python wrappers are the
+//! `pure_state_ops12`. Arguments and frames follow the earlier slices; the Python wrappers are the
 //! `ps11_*` functions of `rust/parity/adapters/parity_wrappers.py`.
 //!
 //! `validate_user_confirmation` answers `null`; the two basis decisions answer the basis as a
@@ -26,8 +26,8 @@ fn dumped(state: &Value) -> Result<String, Error> {
     Ok(dumps_indent2(state)?)
 }
 
-/// Run the op `pure_state.<name>` of this slice, or hand it on to `pure_state_ops13`. The
-/// name arrives unstripped: an `ordered_` prefix is not an alias of these ops.
+/// Run the op `pure_state.<name>` of this slice, or hand it on to `pure_state_ops12`. The name
+/// arrives unstripped: an `ordered_` prefix is not an alias of these ops.
 pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
     let (a0, a1, a2, a3) = (Some(0), Some(1), Some(2), Some(3));
     let frame = match name {
@@ -98,7 +98,8 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
             .and_then(|s| dumped(&s)),
             str_frame,
         ),
-        _ => return crate::pure_state_ops13::call(name, c),
+        // `name` is as the dispatcher got it (ops10 passes it on unstripped)
+        _ => return crate::pure_state_ops12::call(name, c),
     };
     Ok(Some(frame))
 }
@@ -109,9 +110,9 @@ mod tests {
 
     use crate::pure_state_ops::call;
 
-    /// The ops of slice 5m are reached through ops8 and ops9 with the name unstripped, so they do
-    /// not answer to `pure_state.ordered_<op>`: the dispatcher refuses those as it refuses any
-    /// unknown op.
+    /// The ops of slice 5m are reached through ops8, ops9 and ops10 with the name unstripped, so
+    /// they do not answer to `pure_state.ordered_<op>`: the dispatcher refuses those as it refuses
+    /// any unknown op.
     #[test]
     fn ordered_prefix_is_not_an_alias_of_a_slice_5m_op() {
         let mut kwargs = Map::new();

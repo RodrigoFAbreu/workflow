@@ -1,0 +1,32 @@
+{
+  "id": "ps5n-notconsumed-wrong-item-zero",
+  "kind": "function",
+  "description": "wrong-item-zero",
+  "function": {
+    "python": "parity_wrappers.ps12__assert_not_consumed",
+    "rust_op": "pure_state._assert_not_consumed",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    0,
+    {
+      "status": "PUBLISHED",
+      "at": "t1",
+      "consumed": null,
+      "published": {
+        "review_content_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_revision": 3
+      },
+      "bound": null
+    },
+    "w",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    3
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

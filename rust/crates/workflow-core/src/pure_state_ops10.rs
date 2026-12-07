@@ -1,7 +1,8 @@
 //! The parity-harness operations of slice 5l (the legacy work items and the stage-key migration of
-//! `workflow_state.py`): the `pure_state.<function>` ops of `workflow-core-parity-shim`,
-//! dispatched from `pure_state_ops9`. Arguments and frames follow the earlier slices; the Python
-//! wrappers are the `ps10_*` functions of `rust/parity/adapters/parity_wrappers.py`.
+//! `workflow_state.py`): the `pure_state.<function>` ops of `workflow-core-parity-shim`, dispatched
+//! from `pure_state_ops9`; any other name is handed on to `pure_state_ops11`. Arguments and frames
+//! follow the earlier slices; the Python wrappers are the `ps10_*` functions of
+//! `rust/parity/adapters/parity_wrappers.py`.
 //!
 //! A returned state is answered as `json.dumps(state, indent=2)`, so a case sees the key order
 //! Python built. Every argument the functions only store arrives as the JSON value it is.
@@ -19,7 +20,7 @@ fn dumped(state: &Value) -> Result<String, Error> {
     Ok(dumps_indent2(state)?)
 }
 
-/// Run the op `pure_state.<name>` of this slice; `Ok(None)` when `name` is not one of them.
+/// Run the op `pure_state.<name>` of this slice, or hand it on to `pure_state_ops11`.
 pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
     let frame = match name {
         "import_legacy_work_item" => {

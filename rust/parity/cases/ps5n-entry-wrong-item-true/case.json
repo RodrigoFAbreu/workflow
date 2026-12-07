@@ -1,0 +1,22 @@
+{
+  "id": "ps5n-entry-wrong-item-true",
+  "kind": "function",
+  "description": "wrong-item-true",
+  "function": {
+    "python": "parity_wrappers.ps12_assert_plan_review_entry_phase",
+    "rust_op": "pure_state.assert_plan_review_entry_phase",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    true,
+    "w"
+  ],
+  "kwargs": {
+    "command": "/milestone-plan"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

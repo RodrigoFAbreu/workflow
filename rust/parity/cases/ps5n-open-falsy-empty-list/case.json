@@ -1,0 +1,26 @@
+{
+  "id": "ps5n-open-falsy-empty-list",
+  "kind": "function",
+  "description": "falsy-empty-list",
+  "function": {
+    "python": "parity_wrappers.ps12__plan_amendment_is_open",
+    "rust_op": "pure_state._plan_amendment_is_open",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "w",
+      "governing_workflow_version": "2.2",
+      "phase": "AMENDING_PLAN",
+      "plan_revision": 3,
+      "state_revision": 5,
+      "amendment_history": []
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
