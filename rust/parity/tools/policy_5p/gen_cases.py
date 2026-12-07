@@ -138,8 +138,8 @@ def status(rcid, bundle=BUNDLE, reachable=True, cause=None):
     return {"reachable": reachable, "cause": cause, "inputs": inputs}
 
 
-def gate_status(stage, rcid=None, **kw):
-    rcid = (PLAN_ID if stage == "plan" else IMPL_ID) if rcid is None else rcid
+def gate_status(stage, rcid="@default", **kw):
+    rcid = (PLAN_ID if stage == "plan" else IMPL_ID) if rcid == "@default" else rcid
     name = "plan_approval_gate_status" if stage == "plan" else "technical_approval_gate_status"
     return {name: status(rcid, **kw)}
 
@@ -230,7 +230,8 @@ for label, text in [("model-declared", VERDICT), ("model-absent", "Status: APPRO
           text=text, seam={"effective": {"policy": {"plan_approval": {"human": False, "require": []}}}})
 # the run reference: `session:local <path>` exactly
 for label, path in [("path-plain", "x"), ("path-empty", ""), ("path-space", "a b"), ("path-unicode", "é/\U0001f600"),
-                    ("path-newline", "a\nb"), ("path-nul", "a\x00b"), ("path-absolute", "/abs/p"),
+                    ("path-newline", "a\nb"), ("near-path-lead-space", " x"), ("near-path-trail-space", "x "),
+                    ("near-path-trail-nl", "x\n"), ("path-nul", "a\x00b"), ("path-absolute", "/abs/p"),
                     ("path-backslash", "a\\b")]:
     audit("run-ref-" + label, path=path)
     audit("run-ref-" + label + "-human", path=path, seam={"effective": copy.deepcopy(EFFECTIVE), "mode": "human"})
@@ -384,6 +385,7 @@ for label, r in [("pairs", [["id", "x"], ["met", True]]), ("two-char-strings", [
                  ("nested-values", {"id": {"x": [1]}, "met": None})]:
     evid("requirement-" + label, evaluation=ev(requirements=[r]))
 evid("requirement-int-key", evaluation=ev(requirements=[[[1, "x"]]]))
+evid("requirement-bool-key", evaluation=ev(requirements=[[[True, "x"], [None, "y"]]]))
 evid("requirement-int-and-str-key", evaluation=ev(requirements=[[[1, "x"], ["1", "y"]]]), defect="DIV-NONSTR-KEYS")
 evid("requirements-dict-keys", evaluation=ev(requirements={"ab": 1}))
 evid("requirements-str", evaluation=ev(requirements="ab"))
@@ -485,8 +487,8 @@ child("absent-parent-field", state=items(("c", {"phase": "X"})))
 # the child id: collisions and the id rule
 child("member-collision", state=items(("p-remediation-2", {"phase": "X"}), ("c", {"parent_work_item_id": "p"})))
 child("nonmember-collision-near", state=items(("p-remediation-1 ", {"phase": "X"})))
-child("child-id-64", parent="p" * 50, state=items(base={"p" * 50: dict(PARENT)}))
-child("child-id-65", parent="p" * 51, state=items(base={"p" * 51: dict(PARENT)}))
+child("member-id-length-64", parent="p" * 50, state=items(base={"p" * 50: dict(PARENT)}))
+child("nonmember-id-length-65", parent="p" * 51, state=items(base={"p" * 51: dict(PARENT)}))
 child("child-id-unicode", parent="é", state=items(base={"é": dict(PARENT)}))
 child("child-id-upper", parent="P", state=items(base={"P": dict(PARENT)}))
 child("child-id-space", parent="p q", state=items(base={"p q": dict(PARENT)}))
@@ -679,16 +681,16 @@ for stage in ("plan", "implementation"):
     record("unmet-unaudited-" + stage, stage=stage, state=unaud, steps=setup(unaud))
     nol = git_state(stage, **{key: {}})
     record("unmet-no-ledger-" + stage, stage=stage, state=nol, steps=setup(nol))
-    record("human-policy-" + stage, stage=stage, steps=setup(git_state(stage), policy=policy_text(human=True)))
-    record("human-gate-" + stage, stage=stage, steps=setup(git_state(stage), policy=policy_text(
+    record("nonmember-mode-human-policy-" + stage, stage=stage, steps=setup(git_state(stage), policy=policy_text(human=True)))
+    record("nonmember-mode-human-gate-" + stage, stage=stage, steps=setup(git_state(stage), policy=policy_text(
         gates_human=["plan_approval" if stage == "plan" else "technical_approval"])))
-    record("human-other-gate-" + stage, stage=stage, steps=setup(git_state(stage), policy=policy_text(
+    record("member-mode-human-other-gate-" + stage, stage=stage, steps=setup(git_state(stage), policy=policy_text(
         gates_human=["technical_approval" if stage == "plan" else "plan_approval"])))
-    record("no-require-policy-" + stage, stage=stage,
+    record("nonmember-require-empty-policy-" + stage, stage=stage,
            steps=setup(git_state(stage), policy=policy_text(plan_require=(), tech_require=())))
     for gv in ("1", "2.1"):
         s = git_state(stage, governing_workflow_version=gv)
-        record("always-human-%s-%s" % (gv.replace(".", "-"), stage), stage=stage, state=s, steps=setup(s))
+        record("member-always-human-%s-%s" % (gv.replace(".", "-"), stage), stage=stage, state=s, steps=setup(s))
     # the bundle id the evaluation answers
     record("bundle-absent-status-" + stage, stage=stage, gstatus=gate_status(stage, bundle="@absent"))
     record("bundle-null-status-" + stage, stage=stage, gstatus=gate_status(stage, bundle=None))
@@ -717,6 +719,12 @@ for label, over in [("absent-base", {"base_commit": "@absent"}), ("absent-type",
                     ("head-unknown", {"reviewed_implementation_head": "f" * 40})]:
     s = git_state("implementation", **over)
     record("impl-" + label, stage="implementation", state=s, steps=setup(s))
+s = git_state("implementation", base_commit="@absent")
+record("impl-order-classification-before-base", stage="implementation", state=s,
+       steps=setup(s, extra=[{"remove": "docs/ai-workflow/registry/wi-artifacts.json"}]))
+record("impl-head-moved-protected", stage="implementation",
+       steps=setup(git_state("implementation"), extra=[{"write": "src/a.py", "text": "a2\n"},
+                                                        {"git": ["commit", "-q", "-m", "moved", "--", "src/a.py"]}]))
 record("impl-artifacts-absent", stage="implementation",
        steps=setup(git_state("implementation"), extra=[{"remove": "docs/ai-workflow/registry/wi-artifacts.json"}]))
 record("plan-state-file-absent", stage="plan",
@@ -772,15 +780,15 @@ for stage in ("plan", "implementation"):
               rec={"policy_evidence": {"policy_digest": v}})
     still("unmet-unreachable-" + stage, stage=stage, gstatus=gate_status(stage, reachable=False, cause="c'x"))
     still("unmet-feedback-absent-" + stage, stage=stage, steps=setup(git_state(stage), feedback=None))
-    still("human-policy-" + stage, stage=stage, steps=setup(git_state(stage), policy=policy_text(human=True)))
-    still("human-gate-" + stage, stage=stage, steps=setup(git_state(stage), policy=policy_text(
+    still("nonmember-mode-human-policy-" + stage, stage=stage, steps=setup(git_state(stage), policy=policy_text(human=True)))
+    still("nonmember-mode-human-gate-" + stage, stage=stage, steps=setup(git_state(stage), policy=policy_text(
         gates_human=["plan_approval" if stage == "plan" else "technical_approval"])))
     still("policy-file-unadopted-" + stage, stage=stage,
           steps=setup(git_state(stage), policy=policy_text(plan_require=(), tech_require=())))
     still("status-not-canned-" + stage, stage=stage, gstatus={})
     for gv in ("1", "2.1"):
         s = git_state(stage, governing_workflow_version=gv)
-        still("always-human-%s-%s" % (gv.replace(".", "-"), stage), stage=stage, state=s, steps=setup(s))
+        still("member-always-human-%s-%s" % (gv.replace(".", "-"), stage), stage=stage, state=s, steps=setup(s))
 still("unmet-and-digest-changed", rec={"policy_evidence": {"policy_digest": "x"}},
       gstatus=gate_status("plan", reachable=False, cause="c"))
 still("unmet-record-not-read", rec=5, gstatus=gate_status("plan", reachable=False, cause="c"))
