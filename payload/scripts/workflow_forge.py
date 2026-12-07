@@ -325,13 +325,15 @@ def _derive(record: dict, owner_type=None) -> dict:
     decision = record.get("reviewDecision") or None
     if decision is not None and decision not in _DECISIONS:
         raise ForgeUnparseableError(f"unknown reviewDecision {decision!r}")
-    # The latest counted review that carries the decision, so a later COMMENTED
-    # review neither makes an approval of an earlier head current nor re-keys a
-    # changes request; with no such review, the latest counted review of any
-    # kind. A review that does not count never sets review_id, reviewed_head
-    # or findings.
-    carrying = [r for r in counted if r.get("state") == decision]
-    latest = carrying[-1] if carrying else (counted[-1] if counted else None)
+    # Only the latest counted review whose state is the decision sets
+    # review_id and reviewed_head, so a later COMMENTED review neither makes an
+    # approval of an earlier head current nor re-keys a changes request. With
+    # no such review (no decision, REVIEW_REQUIRED, or a decision no counted
+    # review carries) both stay null, and the pull request is neither approved
+    # nor objected to at any head. A review that does not count never sets
+    # review_id, reviewed_head or findings.
+    carrying = [r for r in counted if r.get("state") == decision] if decision is not None else []
+    latest = carrying[-1] if carrying else None
     reviewed_head = review_id = None
     if isinstance(latest, dict):
         commit = latest.get("commit") or {}
