@@ -4130,8 +4130,9 @@ def take_over_plan_approval_transaction(
        does not match it is refused having mutated nothing: the live
        journal must exist and carry the presented `owner_token` (else
        `PlanApprovalTakeoverRefusedError`, or
-       `PlanApprovalTakeoverInProgressError` when a claim on the presented
-       epoch is already on disk); step 4's two binding checks (work item,
+       `PlanApprovalTakeoverInProgressError` when a journal carrying
+       another token is open and a claim on the presented epoch is already
+       on disk; with no journal open it is the former); step 4's two binding checks (work item,
        then the journal field for field) and its progress check must
        hold; and a guard of that epoch on disk must be one the
        authorization may break (step 3a's rule: never a `"destructive"`

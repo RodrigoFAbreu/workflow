@@ -6650,7 +6650,7 @@ class TakeoverEvidenceCheckReleaseTest(unittest.TestCase):
                           suites["workflow_integration_test.py"],
                           suites["workflow_state_completion_obligations_test.py"],
                           suites["workflow_acceptance_matrix_test.py"]),
-                         (154, 1252, 443, 398, 322, 453))
+                         (154, 1252, 443, 399, 322, 453))
 
     def test_the_history_page_carries_its_last_checked_line(self):
         self.assertIn("Last checked with: Workflow 2.29.22.", self.history)
@@ -6667,7 +6667,7 @@ class TakeoverEvidenceCheckReleaseTest(unittest.TestCase):
         for needle in ("`workflow_state.py`", "`take_over_plan_approval_transaction`",
                        "whatever owner token it carries", "having mutated nothing",
                        "`PlanApprovalTakeoverRefusedError`", "`PlanApprovalTakeoverInProgressError`",
-                       "gains four tests", "Orchestration Protocol 1.5", "2.29.21", "restores the older files",
+                       "gains five tests", "Orchestration Protocol 1.5", "2.29.21", "restores the older files",
                        "nothing needs undoing", "v2.29.22"):
             self.assertIn(needle, self.row())
         self.assertNotIn("closes #", self.row())
