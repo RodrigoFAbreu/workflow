@@ -567,8 +567,8 @@ pub fn bind_plan_review_bundle<'s>(
 
 /// `withdraw_plan_review(state, work_item_id, now)` (line 17441): from a ready phase to
 /// `AMENDING_PLAN` (an open amendment) or `REVISING_PLAN`, writing `CONSUMED` from a `BOUND`
-/// record's `bound` when its `review_content_id` is a `str` (the record is read, not
-/// shape-checked), else the legacy marker at the mirror. A non-ready phase is
+/// record's `bound` when `isinstance(bound.get("review_content_id"), str)` (the record is read
+/// with `isinstance` and `.get`), else the legacy marker at the mirror. A non-ready phase is
 /// `PlanReviewNotReadyError`.
 pub fn withdraw_plan_review(
     state: &Value,
