@@ -1,0 +1,33 @@
+{
+  "id": "protocol-p3-op-verify-bad-schema-gate-unreferenced-run",
+  "kind": "function",
+  "description": "bad-schema-gate-unreferenced-run",
+  "function": {
+    "python": "parity_wrappers.protocol_op_verify",
+    "rust_op": "protocol.op_verify",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "commit\n",
+        "files": {
+          "f-base": "base\n"
+        }
+      }
+    ],
+    "untracked": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 99,\n  \"active_work_item_id\": null,\n  \"work_items\": {\n    \"wi\": {\n      \"plan_review_stages\": {\n        \"LOCAL_MODEL_PLAN_REVIEW\": {\n          \"bundle_id\": \"b\",\n          \"verdict\": \"APPROVE\",\n          \"round\": 1,\n          \"completed_at\": \"2026-01-01T00:00:00Z\",\n          \"verdict_sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\",\n          \"run_ref\": null\n        }\n      }\n    }\n  }\n}\n"
+    }
+  }
+}

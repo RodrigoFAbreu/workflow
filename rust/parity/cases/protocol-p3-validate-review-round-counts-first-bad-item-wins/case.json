@@ -1,0 +1,37 @@
+{
+  "id": "protocol-p3-validate-review-round-counts-first-bad-item-wins",
+  "kind": "function",
+  "description": "first-bad-item-wins",
+  "function": {
+    "python": "workflow_state.validate_review_round_counts",
+    "rust_op": "protocol.validate_review_round_counts",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": {
+        "a": {
+          "review_round_counts": {
+            "plan": {
+              "local": 0,
+              "external": 1
+            },
+            "implementation": null
+          }
+        },
+        "b": {
+          "review_round_counts": null
+        },
+        "c": {
+          "review_round_counts": []
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

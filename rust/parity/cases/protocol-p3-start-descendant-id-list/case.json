@@ -1,0 +1,26 @@
+{
+  "id": "protocol-p3-start-descendant-id-list",
+  "kind": "function",
+  "description": "id-list",
+  "function": {
+    "python": "parity_wrappers.protocol_checkpoint_start_descendant",
+    "rust_op": "protocol._checkpoint_start_descendant",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "c",
+    [
+      "CP1"
+    ],
+    {
+      "CP1": "s"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

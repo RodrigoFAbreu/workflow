@@ -90,7 +90,7 @@ set of every `ACTIONS` spec, `EDGES` entry and edge, `CONDITION_CALLS` call and
 the attributes of every `Row` equal the sets the emitter handles, so a key or
 attribute a new release adds fails instead of being dropped in silence; every
 `invocation` is a template whose only field is a bare `{id}` with no `{{`/`}}`
-escape, since the Rust renders `str.format` with `.replace("{id}", ..)`; the
+escape and no other brace (`{id:}` is refused), since the Rust renders `str.format` with `.replace("{id}", ..)`; the
 sizes of the Phase 0 note, `covers` for every pair, `AUTOMATIC_EMISSIONS` recomputed from the
 rows, `ROW_IDS` equals the keys of `ROWS_BY_ID`, the two generators agree on
 which constants the catalogue file covers, the committed file equals the live
@@ -207,7 +207,9 @@ outside the repository; nothing they write is committed.
   test refuses one inside it, not an `assert`, so `python3 -O` does not skip it), applies each mutant of `mutants.py` there in turn, rebuilds the
   shim and records which `protocol-p1-*` cases each one kills (a divergence case is held
   to `expected-rust/`); a mutant with an empty list survives (60 of 61 killed). Run it
-  on the pre-trim set as well: no mutant may be killed only by a dropped case.
+  on the pre-trim set as well: no mutant may be killed only by a dropped case. WORKDIR must
+  lie outside the checkout (the copy would otherwise contain itself): the script refuses one
+  inside it with an explicit exit, not an `assert`, so the check holds under `python3 -O` too.
 - `fuzz.py FAMILY N SEED` (FAMILY `phase`, `edge`, `render`, `covers`, `remedy`,
   `describe`; N at most 20,000; seed 20261206 above) needs the debug shim
   (`cargo build`) and prints the mismatch count; wrap it in `timeout`.
@@ -271,7 +273,12 @@ where JSON carries its arguments and result (`state_identity`, `_plan_review_rou
   are not in the modules the Python wrapper searches. Both wrappers refuse these 13 alike, an
   exception frame `LookupError: exception class <name> is outside the exception-spec domain of the
   parity wrappers` (a `CalledProcessError` is built with `called_process`), and an unknown class is
-  `LookupError: unknown exception class <name>` on both;
+  `LookupError: unknown exception class <name>` on both. An `attach` over a `called_process`
+  (also through nested `attach`) may not name `returncode`, `cmd`, `output`, `stdout` or
+  `stderr`: Python's `setattr` replaces what the spec built, Rust's `Error::Carried` keeps the
+  attribute aside. Both wrappers refuse alike, `LookupError: attribute <name> of a called_process
+  is outside the exception-spec domain of the parity wrappers` (cases `*-attach-cp-refused-*`, one
+  per name, in `protocol-p2-native-of` and `protocol-p3-refusal-detail`);
 - `head_commit` and `basis` take `Path(repo_root)` (the shim applies `str(PurePosixPath(...))`);
 - `_utc_now` runs with the module's `datetime` replaced by one whose `now()` answers the case's
   epoch second; Rust uses `FixedClock`.
@@ -386,6 +393,143 @@ nothing they write is committed.
 - `fuzz.py FAMILY N SEED` (FAMILY `exc`, `item`, `basis`, `round`, `request`; N at most 20,000;
   seed 20261206 above) needs the debug shim (`cargo build`, or `PARITY_RUST_TARGET`) and prints
   the mismatch count and the outcome kinds; wrap it in `timeout`.
+
+## Slice P3: the state read and `verify`
+
+`src/protocol_verify.rs`, hand-written, and `validate_review_round_counts` of `workflow_state.py`
+(its only production caller is `verify`), ported beside `review_round_counts_errors` in
+`pure_state::review_counts`. Arguments are decoded JSON values; a wrong type is CPython 3.14's own
+exception through `pyfmt::ops`.
+
+| Python | Rust | notes |
+|---|---|---|
+| `read_state_and_config` | `read_state_and_config(repo_root)` | `os.open(lock, O_RDONLY \| O_NOFOLLOW)`: a missing lock is no lock and is never created, a symbolic link is `ELOOP`; `flock(LOCK_SH)` (`state_io::flock_blocking(file, true)`) around `state_reader::load_json` of the state and then the config; the descriptor closes on every exit. An `OSError` (lock, state or config) is `state_unreadable` with `cannot read the Workflow state: <str(exc)>` and no `native`; a `CorruptJsonError` is `state_unreadable` with its text and `native`; anything else (`UnicodeDecodeError`, the 4300-digit `ValueError`) propagates. Then: a missing (or `null`) state, a state that is not an object, a config that is neither absent nor an object |
+| `load_valid_state` | `load_valid_state(git, repo_root)` | `validate_state(state)` with no registry and no repository checks; a Workflow exception is `state_invalid` with `native`, anything else propagates |
+| `_check` | `check_value(id, status, detail)` | the values as given |
+| `_default_version_check` | `default_version_check(git, repo_root, config, checks)` | `any(c["id"] == "config_valid" and c["status"] == "pass" ...)` with Python subscripts (short-circuit: `status` is read only for a `config_valid` entry); a `None` config is `load_config(repo_root)`'s (git); the default is hashed into `NEW_WORK_RETIRED_VERSIONS` (a list or a dict is the set-element `TypeError`) |
+| `_refusal_detail` | `refusal_detail(&Raised)` | a `CalledProcessError` (also through attached attributes) is `git <' '.join(cmd)> failed: <stderr or returncode>`. Every caller's `cmd` already starts with `git`, so the text reads `git git log ...` (pinned with real git: `config_valid` outside a repository or in one without commits, `checkpoint_completions_provable` with an unknown `base_commit`). `(stderr or "").strip()`: text strips Unicode whitespace, bytes strip ASCII whitespace and print as `b'...'`; a stderr that strips to empty (`b' \n'` too) shows the return code. Anything else is `<Class>: <message>` |
+| `_is_check_refusal` | `is_check_refusal(&Raised)` | a Workflow exception or a `CalledProcessError`; never a `ProtocolError` |
+| `_checkpoint_start_descendant` | `checkpoint_start_descendant(git, repo_root, commit, checkpoint_id, starts)` | `starts.get(checkpoint_id)` (the attribute lookup before the key is hashed); `None` is `True` without git; else `commit != start and _is_ancestor(...)` (`git_state::is_ancestor`) |
+| `prove_checkpoint_completions` | `prove_checkpoint_completions(git, work_item, repo_root, base_commit, only)` | `starts` from the dict entries with a `str` `start_commit`; the native `discover_trailer_commits` with the predicate `_checkpoint_commit_claims_complete AND _checkpoint_start_descendant` (`&&` short-circuits as `and` does); then, per checkpoint (only those `only` names, `py_in`), the two `CheckpointNotReachableError`s. A `None` `work_item_id` matches the commits without a work-item trailer; its predicate reads the committed state's `work_items` and answers `False` (no JSON key is `None`) |
+| `op_verify` | `op_verify(git, repo_root)` | the nine checks in `VERIFY_CHECK_IDS` order; a check fails on a Workflow exception or a `CalledProcessError`, anything else propagates. Items and phases are hashed where the Python hashes them (`in TERMINAL_PHASES`); items are proven in sorted id order; the installation record is `Path.exists()` (through symbolic links, any `OSError` is absent), then `read_text()` and `json.loads` with `OSError`/`ValueError` (`JSONDecodeError`, `UnicodeDecodeError`, the digit limit) as "unreadable"; `gate_policy` is the native `verify_check` with a fresh `GpCache`; `healthy` ignores the two advisory checks. The CLI envelope is slice P8 |
+| `validate_review_round_counts` | `review_counts::validate_review_round_counts(state)` | `state.get("work_items") or {}`; items that are not objects are skipped; the first item with a problem raises `InvalidReviewRoundCountsError` with every problem joined by `; ` |
+
+Reused, not re-ported: `state_reader::load_json`, `state_io::{state_lock_path, flock_blocking}`,
+`pyfmt::os::{py_join, oserror, is_not_found, O_NOFOLLOW}`, `pure_state::validate_state::validate_state`
+with `gate_policy::GatePolicy`, `pure_state::config::validate_config`,
+`git_transitions_5c_claims::load_config`, `git_transitions_5c::discover_trailer_commits`,
+`git_transitions::checkpoint_commit_claims_complete`, `git_state::{is_ancestor,
+read_json_at_commit_or_empty}`, `gate_policy_history::verify_check`,
+`pure_state::review_counts::review_round_counts_errors` and slice P2's `ProtocolError`, `Raised`
+and `is_workflow_error`. No visibility change was needed (`flock_blocking` is already
+`pub(crate)`).
+
+What reaches IO or git: `read_state_and_config` (the lock, the state, the config), and through it
+`load_valid_state`; `_default_version_check` with a `None` config (`load_config`: the config file,
+then `git log` for the activation events); `_checkpoint_start_descendant` (`git merge-base
+--is-ancestor`); `prove_checkpoint_completions` (`git log`, `git interpret-trailers`, `git show` of
+the committed state); `op_verify` (all of these, `validate_state`'s repository checks, the
+installation record and the gate policy's history). Nothing writes.
+
+### Parity
+
+Shim ops `protocol.read_state_and_config`, `protocol.load_valid_state`, `protocol._check`,
+`protocol._default_version_check`, `protocol._refusal_detail`, `protocol._is_check_refusal`,
+`protocol._checkpoint_start_descendant`, `protocol.prove_checkpoint_completions`,
+`protocol.validate_review_round_counts` and `protocol.op_verify` (`src/protocol_ops.rs`). The
+wrappers `protocol_*` of `parity_wrappers.py` pass `Path(repo_root)` (and an empty
+`argparse.Namespace` to `op_verify`); a raised `ProtocolError` is P2's JSON view. A `called_process`
+exception spec may now carry `stdout`/`stderr`: a string (text mode) or `{"bytes": <Latin-1
+string>}` (bytes mode); absent is `None`, as before. `_checkpoint_start_descendant`'s `starts` must
+map ids to `str` (or `null`) starts, the shape its one caller builds.
+
+Cases `protocol-p3-<function>-*`, function cases with `py_call`, `repo_root` relative (`.`, a
+subdirectory, a missing one, a file): the read cases carry `input/` trees (lock files, symbolic
+links, directories in place of files, non-UTF-8 and corrupt JSON) and `chmod` maps; the git cases
+use the harness `repo` fixture with trailer commits and committed states. A state that must name a
+commit (`base_commit`, `start_commit`) holds its fixture's SHA, which the case generator computes by
+building the fixture (the SHAs are deterministic); function arguments use `{{sha:label}}`.
+
+No bytes-mode `CalledProcessError` was found reaching `verify` in the repositories probed (the gate
+policy's checked `_git` calls are bytes-mode, but `effective_policy` turns every failure it can see
+into a check result first), so the `b'...'` form is pinned through `_refusal_detail`'s own cases
+(`protocol-p3-refusal-detail-cp-bytes*`), with real git only for the text form.
+
+### Divergences
+
+- `DIV-FLOAT` (five cases): a float or `NaN` in the state, in the config, or in the installation
+  record (`protocol-p3-read-state-and-config-state-float-divergence`, `-config-float-divergence`,
+  `-state-nan-divergence`, `protocol-p3-op-verify-state-float-divergence`,
+  `-record-float-divergence`). Python reads them (a `schema_version` of `1.0` even passes
+  `validate_state`); the Rust readers refuse them, so the state is `state_unreadable` and the
+  record "unreadable" with the reader's text.
+- `DIV-LONE-SURROGATE` (one case): `"\ud800"` in the state; Python returns it (the frame then cannot
+  encode it), the state reader refuses it.
+
+### Evidence of slice P3
+
+- **Cases.** 417 function cases: `op-verify` 101, `read-state-and-config` 65, `prove` 52,
+  `validate-review-round-counts` 43, `default-version-check` 42, `refusal-detail` 46,
+  `is-check-refusal` 26, `start-descendant` 22, `load-valid-state` 14, `check` 6; 411 PASS and 6
+  DIVERGED. The full pre-trim set was 479 (commits "record the full pre-trim parity case set of
+  slice P3" and "add 16 cases to the full slice P3 set"). The trim keeps every boundary-value case
+  (null, bool, 0, negative and big ints, empty, multibyte, control-character and space-padded
+  strings, empty containers, a wrong-type argument; an input file that is empty, not UTF-8,
+  non-ASCII, a JSON scalar or empty container or a 4300-digit number; every symbolic link and
+  chmod case), every divergence case; of the rest one case per (function, arc set, exact output)
+  and at most three per (function, output template); then every case an arc or a mutant needs.
+- **Arcs.** A `sys.monitoring` tracer (branch directions, line hits, raise sites by exception class
+  and message template, the result's `json.dumps`) over the ten Python functions and every code
+  object nested in them (the verify lambda, the generator expressions), each case built as the
+  harness builds it: 529 arcs in the full set, the same 529 in the kept set.
+- **Mutants.** 72 Rust mutants of `protocol_verify.rs`, `review_counts.rs` and `protocol_ops.rs`
+  (the lock's open flags and lock mode, the error mappings and their `native`, falsy handling,
+  type checks, hashing skipped, `&&`/`||`, check and evaluation order, short-circuits, the
+  `checks[:4]` boundary, separators, `repr` vs `str`, bytes vs text), run with `parity.py check`.
+  The full set kills 69 and the kept set the same 69 (`ov-active-phase-unhashed` is killed by
+  `protocol-p3-op-verify-active-list-earlier-dict`: a state whose item `a` has a dict phase and
+  whose active item `b` a list phase, where `validate_state` refuses and Python then raises the
+  `TypeError` for `list` at the active check, not the one for `dict` at item `a`). The three
+  survivors are unobservable through a case: the lock taken exclusive instead of shared (no case
+  holds a concurrent lock; the unit test `the_state_read_shares_the_lock_and_never_creates_it`
+  covers it); `protocol_ready` over checks 1-3 instead of 1-4 (`active_item_resolvable` fails only
+  where `validate_state` has already refused or raised); a refusal raised by the gate policy's
+  `verify_check` propagated instead of failing the check (`effective_policy` turns every failure
+  of a buildable repository into a result; only a damaged object store raises).
+- **Differential fuzz.** 20,000 random inputs per family, seed 20261206, Python in process against
+  the Rust shim, with absolute `repo_root`s under the run's temporary directory: `detail`
+  (`_refusal_detail`, `_is_check_refusal` over Workflow, builtin, protocol and attached
+  exceptions and `CalledProcessError`s with text and bytes stderr), `counts`
+  (`validate_review_round_counts`), `check` (`_check`, `_default_version_check`), `read`
+  (`read_state_and_config`, `load_valid_state` over generated trees: damaged JSON, scalars, lock
+  files, symbolic links, a file in place of the runtime directory), `prove`
+  (`prove_checkpoint_completions`, `_checkpoint_start_descendant` in one repository with
+  re-completed, sole, side-branch and work-item-less trailer commits), `verify` (`op_verify` over
+  generated states, configs, installation records, gate policies and locks in that repository):
+  0 mismatches in every family. No input was skipped: the generators write no float, no `NaN`
+  and no lone-surrogate escape (the registered divergences, pinned by the cases above).
+- **Outside the domain.** Floats and lone surrogates (pinned above); a state or record nested past
+  Python's recursion limit (Python raises `RecursionError`, the Rust reader has no limit); a
+  `starts` value that is not a `str` (only built from `str` values); `exc.cmd` that is not a list
+  (every caller passes one).
+
+### Rerunning the evidence
+
+The tools are in `rust/parity/tools/protocol_p3/` and read this checkout's installed `scripts/`.
+Run each under the D-013 memory cap with `TMPDIR` and every output outside the repository.
+
+- `arcs.py rust/parity/cases OUT.json` traces the `protocol-p3-*` cases (529 arcs); check out the
+  pre-trim set from the commit "add 16 cases to the full slice P3 set" into a directory of its own
+  and compare.
+- `run_mutants.py rust/parity/cases WORKDIR OUT.json [mutant ...]` copies `rust/`, `scripts/` and
+  the `protocol-p3-*` cases to WORKDIR (outside the checkout: it refuses a WORKDIR inside it,
+  checked with `sys.exit`, so `python3 -O` does not drop it; from a clone, name a directory beside
+  the clone or under the run's scratch, never one under the clone), applies each mutant of `mutants.py`
+  in turn, rebuilds the shim and runs `parity.py check` on the copied cases; a mutant with an empty
+  list survives (69 of 72 killed). Run it on the pre-trim set as well.
+- `fuzz.py FAMILY N SEED` (FAMILY `detail`, `counts`, `check`, `read`, `prove`, `verify`; N at most
+  20,000; seed 20261206 above) needs the debug shim and prints the mismatch count; wrap it in
+  `timeout`.
 
 ### Open items for later slices
 

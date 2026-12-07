@@ -1,0 +1,40 @@
+{
+  "id": "protocol-p3-op-verify-multibyte-items",
+  "kind": "function",
+  "description": "multibyte-items",
+  "function": {
+    "python": "parity_wrappers.protocol_op_verify",
+    "rust_op": "protocol.op_verify",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "commit\n",
+        "files": {
+          "f-base": "base\n"
+        }
+      },
+      {
+        "id": "cp1",
+        "message": "commit\n\nWorkflow-Checkpoint: CPé２\nWorkflow-Work-Item: wié\n",
+        "files": {
+          "f-cp1": "cp1\n"
+        }
+      }
+    ],
+    "untracked": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"active_work_item_id\": null,\n  \"work_items\": {\n    \"wi\\u00e9\": {\n      \"work_item_type\": \"process\",\n      \"work_item_kind\": \"process\",\n      \"work_item_id\": \"wi\\u00e9\",\n      \"parent_work_item_id\": null,\n      \"governing_workflow_version\": \"1\",\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {\n        \"CP\\u00e9\\uff12\": {\n          \"status\": \"COMPLETE\"\n        }\n      },\n      \"plan_review_stages\": null,\n      \"plan_revision\": 1,\n      \"state_revision\": 1,\n      \"base_commit\": \"54561d4e3b6fae884286358f1874da26c4cea83f\"\n    },\n    \"z\": {\n      \"work_item_type\": \"process\",\n      \"work_item_kind\": \"process\",\n      \"work_item_id\": \"z\",\n      \"parent_work_item_id\": null,\n      \"governing_workflow_version\": \"1\",\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {\n        \"Z\": {\n          \"status\": \"COMPLETE\"\n        }\n      },\n      \"plan_review_stages\": null,\n      \"plan_revision\": 1,\n      \"state_revision\": 1,\n      \"base_commit\": \"54561d4e3b6fae884286358f1874da26c4cea83f\"\n    }\n  }\n}\n"
+    }
+  }
+}

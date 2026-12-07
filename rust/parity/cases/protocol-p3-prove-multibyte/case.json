@@ -1,0 +1,46 @@
+{
+  "id": "protocol-p3-prove-multibyte",
+  "kind": "function",
+  "description": "multibyte",
+  "function": {
+    "python": "parity_wrappers.protocol_prove_checkpoint_completions",
+    "rust_op": "protocol.prove_checkpoint_completions",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wié",
+      "checkpoints": {
+        "CPé２": {
+          "status": "COMPLETE"
+        }
+      }
+    },
+    ".",
+    "{{sha:base}}"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "commit\n",
+        "files": {
+          "f-base": "base\n"
+        }
+      },
+      {
+        "id": "cp1",
+        "message": "commit\n\nWorkflow-Checkpoint: CPé２\nWorkflow-Work-Item: wié\n",
+        "files": {
+          "f-cp1": "cp1\n"
+        }
+      }
+    ]
+  }
+}

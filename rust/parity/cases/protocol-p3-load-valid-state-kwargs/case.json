@@ -1,0 +1,19 @@
+{
+  "id": "protocol-p3-load-valid-state-kwargs",
+  "kind": "function",
+  "description": "kwargs",
+  "function": {
+    "python": "parity_wrappers.protocol_load_valid_state",
+    "rust_op": "protocol.load_valid_state",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "repo_root": "."
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

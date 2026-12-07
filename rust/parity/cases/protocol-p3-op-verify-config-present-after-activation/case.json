@@ -1,0 +1,41 @@
+{
+  "id": "protocol-p3-op-verify-config-present-after-activation",
+  "kind": "function",
+  "description": "config-present-after-activation",
+  "function": {
+    "python": "parity_wrappers.protocol_op_verify",
+    "rust_op": "protocol.op_verify",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "commit\n",
+        "files": {
+          "f-base": "base\n"
+        }
+      },
+      {
+        "id": "act",
+        "message": "activate\n\nWorkflow-Activation: 2.2\n",
+        "files": {
+          "f-act": "act\n"
+        }
+      }
+    ],
+    "untracked": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"active_work_item_id\": null,\n  \"work_items\": {}\n}\n",
+      "docs/ai-workflow/WORKFLOW_CONFIG.json": "{\n  \"schema_version\": 1,\n  \"default_workflow_version\": \"2.2\",\n  \"supported_versions\": [\n    \"1\",\n    \"2.1\",\n    \"2.2\"\n  ]\n}\n"
+    }
+  }
+}
