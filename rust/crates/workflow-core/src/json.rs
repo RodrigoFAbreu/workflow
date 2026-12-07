@@ -217,6 +217,18 @@ fn write_compact_with(
     ascii: bool,
     sort: bool,
 ) -> Result<(), JsonError> {
+    write_separated(out, value, depth, ascii, sort, (",", ":"))
+}
+
+/// One line of JSON with the item and key separators `seps` (`json.dumps(separators=...)`).
+fn write_separated(
+    out: &mut String,
+    value: &Value,
+    depth: usize,
+    ascii: bool,
+    sort: bool,
+    seps: (&str, &str),
+) -> Result<(), JsonError> {
     match value {
         Value::Array(_) | Value::Object(_) if depth >= MAX_NESTING => {
             Err(JsonError::NestingTooDeep)?
@@ -225,9 +237,9 @@ fn write_compact_with(
             out.push('[');
             for (i, v) in a.iter().enumerate() {
                 if i > 0 {
-                    out.push(',');
+                    out.push_str(seps.0);
                 }
-                write_compact_with(out, v, depth + 1, ascii, sort)?;
+                write_separated(out, v, depth + 1, ascii, sort, seps)?;
             }
             out.push(']');
         }
@@ -240,11 +252,11 @@ fn write_compact_with(
             out.push('{');
             for (i, (k, v)) in entries.into_iter().enumerate() {
                 if i > 0 {
-                    out.push(',');
+                    out.push_str(seps.0);
                 }
                 write_string_as(out, k, ascii);
-                out.push(':');
-                write_compact_with(out, v, depth + 1, ascii, sort)?;
+                out.push_str(seps.1);
+                write_separated(out, v, depth + 1, ascii, sort, seps)?;
             }
             out.push('}');
         }
@@ -259,6 +271,15 @@ fn write_compact_with(
 pub fn compact_sorted_bytes(value: &Value) -> Result<Vec<u8>, JsonError> {
     let mut out = String::new();
     write_compact(&mut out, value, 0)?;
+    Ok(out.into_bytes())
+}
+
+/// `json.dumps(value, sort_keys=True, ensure_ascii=False)` as UTF-8 bytes, no trailing newline:
+/// Python's DEFAULT separators `", "` and `": "` on one line (`workflow_protocol.main`'s
+/// envelope).
+pub fn default_sorted_bytes(value: &Value) -> Result<Vec<u8>, JsonError> {
+    let mut out = String::new();
+    write_separated(&mut out, value, 0, false, true, (", ", ": "))?;
     Ok(out.into_bytes())
 }
 

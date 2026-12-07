@@ -252,6 +252,26 @@ class EnvironmentNormalizerTest(unittest.TestCase):
         self.assertEqual(out, "GIT binary patch\nliteral 256\n<zlib-payload>\n\nzcmZ is plain text\n")
         self.assertNotEqual(self.norm("git-binary-payload", t.replace("256", "257"))[0], out)
 
+    def test_workflow_release_only_at_the_envelope_key(self):
+        use = {"name": "workflow-release", "where": "stdout:$.workflow_release"}
+        a, ca = self.norm("workflow-release", '{"ok": true, "result": {"workflow_release": "2.29.20"}, "workflow_release": "2.29.20"}',
+                          use["where"])
+        b, cb = self.norm("workflow-release", '{"ok": true, "result": {"workflow_release": "2.29.20"}, "workflow_release": "2.30.0"}',
+                          use["where"])
+        self.assertEqual(a, b)
+        self.assertEqual((ca, cb), ([1], [1]))
+        self.assertEqual(a, '{"ok": true, "result": {"workflow_release": "2.29.20"}, "workflow_release": "<workflow-release>"}')
+        # the same value elsewhere stays compared
+        c, _ = self.norm("workflow-release", '{"result": {"workflow_release": "2.30.0"}, "workflow_release": "2.30.0"}',
+                         use["where"])
+        self.assertNotEqual(a, c)
+        # a value that is not a release is left alone (stale)
+        _, cd = self.norm("workflow-release", '{"workflow_release": "x"}', use["where"])
+        self.assertEqual(cd, [0])
+        for where in ("stdout:$.result.workflow_release", "stdout:re:.", "stderr:re:.", "file:a:$.workflow_release"):
+            with self.assertRaises(parity.HarnessError):
+                parity.parse_use("t", {"name": "workflow-release", "where": where})
+
     def test_line_locations_only(self):
         for name in ("py-stdlib-path", "git-binary-payload"):
             with self.assertRaises(parity.HarnessError):

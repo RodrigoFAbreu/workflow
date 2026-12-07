@@ -635,6 +635,9 @@ _PATTERNS = {
     "utc-now": r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z",
     "uuid-hex": r"(?<![0-9a-fA-F])[0-9a-f]{32}(?![0-9a-fA-F])",
     "pid": r"(?<!\d)\d+(?!\d)",
+    # D-022: the release a `workflow_protocol.py` envelope names; its value is pinned once, by
+    # the freshness test of the generated `protocol_constants.rs`.
+    "workflow-release": r"\d+\.\d+\.\d+",
 }
 
 
@@ -653,7 +656,10 @@ def _stdlib_pattern():
 _PATTERNS["py-stdlib-path"] = _stdlib_pattern()
 _PLACEHOLDER = {"utc-now": "<utc-now>", "uuid-hex": "<uuid-hex>", "pid": "<pid>",
                 "tmp-paths": "<ROOT>", "abs-repo-root": "<REPO>",
-                "py-stdlib-path": "<stdlib>", "git-binary-payload": "<zlib-payload>"}
+                "py-stdlib-path": "<stdlib>", "git-binary-payload": "<zlib-payload>",
+                "workflow-release": "<workflow-release>"}
+# D-022: workflow-release applies only to the envelope's top-level key, nowhere else
+_ONLY_AT = {"workflow-release": "stdout:$.workflow_release"}
 # line-based only: declared with where stdout:re:... / stderr:re:... / file:F:re:...
 _LINE_ONLY = {"py-stdlib-path", "git-binary-payload"}
 # a `GIT binary patch` payload line: base85 length char A-Za-z, then base85 data
@@ -669,6 +675,8 @@ def parse_use(case_id, use):
     name, where = use["name"], use["where"]
     if name not in NORMALIZERS:
         raise HarnessError("%s: unknown normalizer %r" % (case_id, name))
+    if name in _ONLY_AT and where != _ONLY_AT[name]:
+        raise HarnessError("%s: %s must be declared with where %r" % (case_id, name, _ONLY_AT[name]))
     if name == "py-runtime-exception":
         if where != "stderr":
             raise HarnessError('%s: py-runtime-exception must be declared with where "stderr"' % case_id)

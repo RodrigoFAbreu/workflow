@@ -59,6 +59,7 @@ pub(crate) mod linecache_codecs;
 pub mod parity_ops;
 pub mod plan_guard;
 pub mod protocol_artifact;
+pub mod protocol_cli;
 pub mod protocol_helpers;
 pub mod protocol_lookup;
 pub mod protocol_ops;

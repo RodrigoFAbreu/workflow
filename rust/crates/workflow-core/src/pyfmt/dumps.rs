@@ -12,7 +12,7 @@
 use serde_json::{Map, Value};
 
 use crate::errors::WorkflowError;
-use crate::json::{canonical_state_bytes, compact_sorted_bytes, JsonError};
+use crate::json::{canonical_state_bytes, compact_sorted_bytes, default_sorted_bytes, JsonError};
 
 fn sorted(value: &Value) -> Value {
     match value {
@@ -78,6 +78,14 @@ pub fn dumps_compact_sorted(value: &Value) -> Result<String, WorkflowError> {
     ))
 }
 
+/// `json.dumps(value, sort_keys=True, ensure_ascii=False)`: keys sorted, Python's DEFAULT
+/// separators `", "` and `": "`, no indent, no trailing newline (slice P8, the envelope of
+/// `workflow_protocol.main`). A float or a nesting past D-008's limit is the writer's refusal.
+pub fn dumps_default_sorted(value: &Value) -> Result<String, WorkflowError> {
+    let bytes = default_sorted_bytes(value).map_err(refusal)?;
+    Ok(String::from_utf8(bytes).expect("the writer emits UTF-8"))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -100,5 +108,38 @@ mod tests {
             dumps_compact_sorted(&v(r#"{"b":"é","a":[]}"#)).unwrap(),
             "{\"a\":[],\"b\":\"\\u00e9\"}"
         );
+    }
+
+    #[test]
+    fn default_sorted_unicode() {
+        // CPython 3.14: json.dumps(value, sort_keys=True, ensure_ascii=False)
+        let value = v(
+            r#"{"b":[1,{"z":null,"a":"é\u007f😀\n\u0001"}],"a":{},"c":[],"é":true,"Z":-0,"big":123456789012345678901234567890}"#,
+        );
+        assert_eq!(
+            dumps_default_sorted(&value).unwrap(),
+            "{\"Z\": 0, \"a\": {}, \"b\": [1, {\"a\": \"é\u{7f}😀\\n\\u0001\", \"z\": null}], \"big\": 123456789012345678901234567890, \"c\": [], \"é\": true}"
+        );
+    }
+
+    #[test]
+    fn default_sorted_scalars_and_empties() {
+        assert_eq!(dumps_default_sorted(&v("[]")).unwrap(), "[]");
+        assert_eq!(dumps_default_sorted(&v("{}")).unwrap(), "{}");
+        assert_eq!(dumps_default_sorted(&v("null")).unwrap(), "null");
+        assert_eq!(
+            dumps_default_sorted(&v("\"a\\\"b\"")).unwrap(),
+            "\"a\\\"b\""
+        );
+        assert_eq!(
+            dumps_default_sorted(&v(r#"[[], {}, [{}]]"#)).unwrap(),
+            "[[], {}, [{}]]"
+        );
+    }
+
+    #[test]
+    fn default_sorted_refuses_a_float() {
+        assert!(dumps_default_sorted(&v("1.5")).is_err());
+        assert!(dumps_default_sorted(&v(r#"{"a": [1e3]}"#)).is_err());
     }
 }
