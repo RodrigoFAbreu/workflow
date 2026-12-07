@@ -1,0 +1,32 @@
+{
+  "id": "protocol-p3-refusal-detail-cp-bytes-quote",
+  "kind": "function",
+  "description": "cp-bytes-quote",
+  "function": {
+    "python": "parity_wrappers.protocol_refusal_detail",
+    "rust_op": "protocol._refusal_detail",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "called_process": {
+        "returncode": 1,
+        "cmd": [
+          "git",
+          "log",
+          "--format=%H",
+          "x..HEAD"
+        ],
+        "stderr": {
+          "bytes": "it's"
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

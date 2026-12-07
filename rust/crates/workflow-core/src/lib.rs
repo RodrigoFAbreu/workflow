@@ -61,6 +61,7 @@ pub mod plan_guard;
 pub mod protocol_helpers;
 pub mod protocol_lookup;
 pub mod protocol_ops;
+pub mod protocol_verify;
 pub mod pure_state;
 pub mod pure_state_ops;
 pub mod pure_state_ops10;

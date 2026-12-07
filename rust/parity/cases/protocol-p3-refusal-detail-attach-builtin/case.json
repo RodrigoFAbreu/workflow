@@ -1,0 +1,27 @@
+{
+  "id": "protocol-p3-refusal-detail-attach-builtin",
+  "kind": "function",
+  "description": "attach-builtin",
+  "function": {
+    "python": "parity_wrappers.protocol_refusal_detail",
+    "rust_op": "protocol._refusal_detail",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "attach": {
+        "class": "TypeError",
+        "message": "t"
+      },
+      "attrs": {
+        "bundle_id": "b"
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

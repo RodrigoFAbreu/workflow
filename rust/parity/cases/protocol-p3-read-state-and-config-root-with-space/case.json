@@ -1,0 +1,19 @@
+{
+  "id": "protocol-p3-read-state-and-config-root-with-space",
+  "kind": "function",
+  "description": "root-with-space",
+  "function": {
+    "python": "parity_wrappers.protocol_read_state_and_config",
+    "rust_op": "protocol.read_state_and_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "a b"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

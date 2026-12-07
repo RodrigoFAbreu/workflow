@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p3-read-state-and-config-lock-dir-unsearchable",
+  "kind": "function",
+  "description": "lock-dir-unsearchable",
+  "function": {
+    "python": "parity_wrappers.protocol_read_state_and_config",
+    "rust_op": "protocol.read_state_and_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true,
+  "chmod": {
+    ".ai-review/runtime": "0o000"
+  }
+}

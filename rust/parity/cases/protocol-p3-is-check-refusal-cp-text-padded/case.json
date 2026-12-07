@@ -1,0 +1,30 @@
+{
+  "id": "protocol-p3-is-check-refusal-cp-text-padded",
+  "kind": "function",
+  "description": "cp-text-padded",
+  "function": {
+    "python": "parity_wrappers.protocol_is_check_refusal",
+    "rust_op": "protocol._is_check_refusal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "called_process": {
+        "returncode": 1,
+        "cmd": [
+          "git",
+          "log",
+          "--format=%H",
+          "x..HEAD"
+        ],
+        "stderr": "  \t warning \r\n"
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

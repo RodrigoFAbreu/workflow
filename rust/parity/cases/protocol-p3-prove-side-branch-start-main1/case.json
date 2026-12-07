@@ -1,0 +1,66 @@
+{
+  "id": "protocol-p3-prove-side-branch-start-main1",
+  "kind": "function",
+  "description": "side-branch-start-main1",
+  "function": {
+    "python": "parity_wrappers.protocol_prove_checkpoint_completions",
+    "rust_op": "protocol.prove_checkpoint_completions",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_item_id": "wi",
+      "checkpoints": {
+        "CP1": {
+          "status": "COMPLETE",
+          "start_commit": "{{sha:main1}}"
+        }
+      }
+    },
+    ".",
+    "{{sha:base}}"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "commit\n",
+        "files": {
+          "f-base": "base\n"
+        }
+      },
+      {
+        "id": "side1",
+        "message": "commit\n\nWorkflow-Checkpoint: CP1\nWorkflow-Work-Item: wi\n",
+        "files": {
+          "f-side1": "side1\n"
+        },
+        "branch": "side"
+      },
+      {
+        "id": "main1",
+        "message": "commit\n\nWorkflow-Checkpoint: CP1\nWorkflow-Work-Item: wi\n",
+        "files": {
+          "f-main1": "main1\n"
+        },
+        "branch": "main"
+      },
+      {
+        "id": "merge",
+        "message": "merge\n",
+        "files": {
+          "f-merge": "merge\n"
+        },
+        "parents": [
+          "side1"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "protocol-p3-is-check-refusal-cp-bytes-whitespace",
+  "kind": "function",
+  "description": "cp-bytes-whitespace",
+  "function": {
+    "python": "parity_wrappers.protocol_is_check_refusal",
+    "rust_op": "protocol._is_check_refusal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "called_process": {
+        "returncode": 9,
+        "cmd": [
+          "git",
+          "log",
+          "--format=%H",
+          "x..HEAD"
+        ],
+        "stderr": {
+          "bytes": " \n\u000b\f\r\t"
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
