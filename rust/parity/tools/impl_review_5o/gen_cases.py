@@ -7,7 +7,7 @@ repository.
 Labels carry the trim's keep rule (`trim.py`): a label with a `member`, `nonmember`, `near`,
 `falsy`, `standin`, `wrong`, `order` or `edge` token is a value-level case kept whatever its
 output (every member of each tested set each way, the near misses of each member, the falsy
-values and the int/str/bool stand-ins); a `grid` or plain label is kept only as the first case of
+values and the int/str/bool stand-ins, the stored values padded, upper-case or negative); a `grid` or plain label is kept only as the first case of
 its (function, Python arc set, output template) group.
 Usage: gen_cases.py CASESDIR [PINS_FILE]   (PINS_FILE: `<case id> <register id>` per line)"""
 import json, pathlib, shutil, sys
