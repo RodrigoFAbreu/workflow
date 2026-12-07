@@ -146,4 +146,13 @@ M = [
 ]
 
 EQUIVALENT = {
+ "import-base-commit-in-default": "`default_work_item` always writes a `base_commit` key (a `None`), so the later `set_item` replaces its value in the same place; passing the value in the first call ends with the same dict",
+ "retire-active-str-compare": "the id is a `str` once the confirmation passed (`re.escape`), so `py_eq(active, id)` is true exactly when `active` is a `str` with the same text, which is what comparing the two `as_str()` answers says",
+ "retire-children-str-list": "`str()` of a list is its `repr()` (the elements are shown with `repr`), so the f-string of `children` is the repr the port formats",
+}
+# Killed by a Rust unit test, not by a parity case: the parity domain cannot reach them.
+UNIT_KILLED = {
+ "rec-policy-evidence-never": "`pure_state::legacy_items::tests::the_approval_record_carries_policy_evidence_only_when_given` (`import_legacy_work_item` always passes `policy_evidence=None`)",
+ "op-migrate-ordered": "`pure_state_ops8::tests::ordered_prefix_is_not_an_alias_of_a_later_slice_op`",
+ "op8-chain-stripped": "`pure_state_ops8::tests::ordered_prefix_is_not_an_alias_of_a_later_slice_op`",
 }

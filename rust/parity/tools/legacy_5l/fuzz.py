@@ -20,7 +20,7 @@ fam, N, seed = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 assert N <= 20000
 rnd = random.Random(seed)
 
-IDS = ["w", "legacy-1", "old", "a", "it's", 'say "hi"', "é", "A", "", " ", "a\nb", "x" * 64, "x" * 65, "ok\n"]
+IDS = ["w", "legacy-1", "old", "a", "b"] * 6 + ["it's", 'say "hi"', "é", "A", "", " ", "a\nb", "x" * 64, "x" * 65, "ok\n"]
 PHASES = ["LEGACY_READY", "LEGACY_READY", "MILESTONE_COMPLETE", "PLANNING", "IMPLEMENTING", "legacy_ready", "", "LEGACY_READY "]
 LOW, UP = ["local_model_plan_review", "manual_external_plan_review"], ["LOCAL_MODEL_PLAN_REVIEW", "MANUAL_EXTERNAL_PLAN_REVIEW"]
 
@@ -91,7 +91,7 @@ def make():
         return "import_legacy_work_item", [state("import", wid)], kw
     if fam == "retire":
         rid = rnd.choice(["old", "old", "old", "a", "it's", "é"])
-        conf = rnd.choice(["retirement of %s" % rid, "retirement of %s" % rid, "retire %s" % rid, "retirement", "", None])
+        conf = rnd.choice(["retirement of %s" % rid] * 12 + ["retire %s" % rid, "retirement", "", None])
         st = state("retire", rid)
         if isinstance(st, dict) and isinstance(st.get("work_items"), dict) and rnd.random() < 0.8:
             st["work_items"][rid] = {"phase": "LEGACY_READY", "state_revision": maybe(lambda: rnd.choice([1, 5]), 0.1)}
