@@ -123,6 +123,11 @@
 //!   `validate_local_implementation_review_preconditions` and
 //!   `record_local_implementation_review`.
 //!
+//! Slice 5q adds the plan-revision publication (`docs/PURE_STATE.md`):
+//!
+//! * `plan_publication`: `publish_plan_revision` and its two-stage branch
+//!   `_publish_plan_revision_two_stage`.
+//!
 //! Wrong JSON types reproduce CPython's own exception (`crate::pyfmt::ops`), because these
 //! functions take state, registry and config values an agent can hand-edit (D-011).
 
@@ -157,6 +162,7 @@ pub mod markers;
 pub mod paths;
 pub mod plan_approval;
 pub mod plan_checks;
+pub mod plan_publication;
 pub mod plan_review_binding;
 pub mod reconcile;
 pub mod reconciliation;
