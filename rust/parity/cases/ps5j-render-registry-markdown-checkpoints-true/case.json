@@ -1,0 +1,21 @@
+{
+  "id": "ps5j-render-registry-markdown-checkpoints-true",
+  "kind": "function",
+  "description": "checkpoints-true",
+  "function": {
+    "python": "workflow_state.render_registry_markdown",
+    "rust_op": "pure_state.render_registry_markdown",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": true
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

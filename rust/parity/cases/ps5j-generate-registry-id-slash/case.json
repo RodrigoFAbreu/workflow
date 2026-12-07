@@ -1,0 +1,25 @@
+{
+  "id": "ps5j-generate-registry-id-slash",
+  "kind": "function",
+  "description": "id-slash",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_generate_registry",
+    "rust_op": "pure_state.ordered_generate_registry",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "a/b",
+    1,
+    [
+      {
+        "id": "A"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

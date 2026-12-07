@@ -1,0 +1,27 @@
+{
+  "id": "ps5j-render-registry-markdown-missing-session",
+  "kind": "function",
+  "description": "missing-session",
+  "function": {
+    "python": "workflow_state.render_registry_markdown",
+    "rust_op": "pure_state.render_registry_markdown",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": [
+        {
+          "id": "A",
+          "name": "n",
+          "complexity": "S"
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

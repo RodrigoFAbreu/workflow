@@ -1,0 +1,20 @@
+{
+  "id": "ps5j-build-rolled-back-config-wrong-config-true-bad-target",
+  "kind": "function",
+  "description": "wrong-config-true-bad-target",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_build_rolled_back_config",
+    "rust_op": "pure_state.ordered_build_rolled_back_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    true,
+    "3"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

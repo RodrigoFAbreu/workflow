@@ -1,0 +1,127 @@
+{
+  "id": "ps5j-render-registry-markdown-many",
+  "kind": "function",
+  "description": "many",
+  "function": {
+    "python": "workflow_state.render_registry_markdown",
+    "rust_op": "pure_state.render_registry_markdown",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": [
+        {
+          "id": "C0",
+          "name": "n",
+          "complexity": "S",
+          "session_target": "1"
+        },
+        {
+          "id": "C1",
+          "name": "n",
+          "depends_on": [
+            "C0"
+          ],
+          "complexity": "S",
+          "session_target": "1"
+        },
+        {
+          "id": "C2",
+          "name": "n",
+          "depends_on": [
+            "C1"
+          ],
+          "complexity": "S",
+          "session_target": "1"
+        },
+        {
+          "id": "C3",
+          "name": "n",
+          "depends_on": [
+            "C2"
+          ],
+          "complexity": "S",
+          "session_target": "1"
+        },
+        {
+          "id": "C4",
+          "name": "n",
+          "depends_on": [
+            "C3"
+          ],
+          "complexity": "S",
+          "session_target": "1"
+        },
+        {
+          "id": "C5",
+          "name": "n",
+          "depends_on": [
+            "C4"
+          ],
+          "complexity": "S",
+          "session_target": "1"
+        },
+        {
+          "id": "C6",
+          "name": "n",
+          "depends_on": [
+            "C5"
+          ],
+          "complexity": "S",
+          "session_target": "1"
+        },
+        {
+          "id": "C7",
+          "name": "n",
+          "depends_on": [
+            "C6"
+          ],
+          "complexity": "S",
+          "session_target": "1"
+        },
+        {
+          "id": "C8",
+          "name": "n",
+          "depends_on": [
+            "C7"
+          ],
+          "complexity": "S",
+          "session_target": "1"
+        },
+        {
+          "id": "C9",
+          "name": "n",
+          "depends_on": [
+            "C8"
+          ],
+          "complexity": "S",
+          "session_target": "1"
+        },
+        {
+          "id": "C10",
+          "name": "n",
+          "depends_on": [
+            "C9"
+          ],
+          "complexity": "S",
+          "session_target": "1"
+        },
+        {
+          "id": "C11",
+          "name": "n",
+          "depends_on": [
+            "C10"
+          ],
+          "complexity": "S",
+          "session_target": "1"
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

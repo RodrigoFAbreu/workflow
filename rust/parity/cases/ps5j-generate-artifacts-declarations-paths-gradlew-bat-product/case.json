@@ -1,0 +1,24 @@
+{
+  "id": "ps5j-generate-artifacts-declarations-paths-gradlew-bat-product",
+  "kind": "function",
+  "description": "paths-gradlew-bat-product",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_generate_artifacts_declarations",
+    "rust_op": "pure_state.ordered_generate_artifacts_declarations",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    "gradlew.bat",
+    "r",
+    "m"
+  ],
+  "kwargs": {
+    "work_item_type": "product"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

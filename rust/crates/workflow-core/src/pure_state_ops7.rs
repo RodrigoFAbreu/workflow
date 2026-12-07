@@ -301,7 +301,7 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
             };
             error_outcome(result, |()| json_frame(&Value::Null))
         }
-        _ => return crate::pure_state_ops9::call(name, c),
+        _ => return crate::pure_state_ops8::call(name, c),
     };
     Ok(Some(frame))
 }
