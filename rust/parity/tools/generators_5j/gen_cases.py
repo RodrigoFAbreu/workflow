@@ -572,6 +572,7 @@ DECLS = {
     "impl-prefix-docs-item": decl(implementation_stage={"protected_prefixes": {"docs/item": "x"}}),
     "plan-protects-item-page": decl(plan_stage={"protected_paths": ["docs/items/a.md"]}),
     "impl-protects-item-page": decl(implementation_stage={"protected_paths": {"docs/items/a.md": "x", "docs/items/b.md": "y"}}),
+    "plan-protects-item-pages-unsorted": decl(plan_stage={"protected_paths": ["docs/items/b.md", "docs/items/a.md", "docs/items/c.md"]}),
     "impl-protects-items-dir-path": decl(implementation_stage={"protected_paths": {"docs/items/": "x"}}),
     "impl-protects-representative": decl(implementation_stage={"protected_paths": {"docs/items/x.md": "x"}}),
     "plan-protects-representative": decl(plan_stage={"protected_paths": ["docs/items/x.md"]}),
