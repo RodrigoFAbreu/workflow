@@ -129,6 +129,7 @@
 //!   `gate_satisfied_by_trailer`, `create_remediation_child_work_item` and
 //!   `mark_pr_key_applied`. The two that read the repository, `build_policy_approval_record` and
 //!   `assert_policy_still_satisfied`, are `crate::policy_records_git`.
+//!
 //! Slice 5q adds the plan-revision publication (`docs/PURE_STATE.md`):
 //!
 //! * `plan_publication`: `publish_plan_revision` and its two-stage branch
