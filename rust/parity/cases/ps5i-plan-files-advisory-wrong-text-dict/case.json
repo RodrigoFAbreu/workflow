@@ -1,0 +1,24 @@
+{
+  "id": "ps5i-plan-files-advisory-wrong-text-dict",
+  "kind": "function",
+  "description": "wrong-text-dict",
+  "function": {
+    "python": "workflow_state.plan_files_advisory",
+    "rust_op": "pure_state.plan_files_advisory",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "a": 1
+    },
+    {
+      "checkpoints": []
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

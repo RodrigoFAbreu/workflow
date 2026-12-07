@@ -141,13 +141,13 @@ impl Canned {
     }
 }
 
-struct CannedContent {
+pub(crate) struct CannedContent {
     plan: Canned,
     implementation: Canned,
 }
 
 impl CannedContent {
-    fn of(seam: Option<&Value>) -> Result<Self, BadArgs> {
+    pub(crate) fn of(seam: Option<&Value>) -> Result<Self, BadArgs> {
         Ok(CannedContent {
             plan: canned(seam, "plan_id")?,
             implementation: canned(seam, "impl_id")?,

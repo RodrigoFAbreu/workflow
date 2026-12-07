@@ -1,0 +1,31 @@
+{
+  "id": "ps5j-generate-registry-checkpoints-forward-dep",
+  "kind": "function",
+  "description": "checkpoints-forward-dep",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_generate_registry",
+    "rust_op": "pure_state.ordered_generate_registry",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    3,
+    [
+      {
+        "id": "A",
+        "depends_on": [
+          "B"
+        ]
+      },
+      {
+        "id": "B"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

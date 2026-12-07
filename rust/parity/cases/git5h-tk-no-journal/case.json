@@ -1,0 +1,36 @@
+{
+  "id": "git5h-tk-no-journal",
+  "kind": "function",
+  "description": "tk-no-journal",
+  "function": {
+    "python": "parity_wrappers.g5h_take_over_plan_approval_transaction",
+    "rust_op": "git.take_over_plan_approval_transaction",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "2026-02-03T04:05:06Z",
+    "@literal"
+  ],
+  "kwargs": {
+    "setup": []
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

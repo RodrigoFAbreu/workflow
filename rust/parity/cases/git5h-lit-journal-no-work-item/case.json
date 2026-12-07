@@ -1,0 +1,29 @@
+{
+  "id": "git5h-lit-journal-no-work-item",
+  "kind": "function",
+  "description": "lit-journal-no-work-item",
+  "function": {
+    "python": "parity_wrappers.g5h_plan_approval_takeover_authorization_literal",
+    "rust_op": "git.plan_approval_takeover_authorization_literal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "journal": {
+        "x": 1
+      },
+      "owner_token": "tok",
+      "progress": {
+        "step_seq": 3
+      },
+      "guard": null,
+      "outcome": "NOT_COMMITTED"
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

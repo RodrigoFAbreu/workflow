@@ -1,0 +1,28 @@
+{
+  "id": "git5h-sm-custom-path",
+  "kind": "function",
+  "description": "sm-custom-path",
+  "function": {
+    "python": "parity_wrappers.g5h_plan_approval_state_matches_pre_transaction",
+    "rust_op": "git.plan_approval_state_matches_pre_transaction",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "s.json",
+        "text": ""
+      }
+    ],
+    "state_path": "s.json"
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

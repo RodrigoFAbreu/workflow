@@ -1,0 +1,31 @@
+{
+  "id": "ps5j-generate-registry-checkpoints-extra-fields",
+  "kind": "function",
+  "description": "checkpoints-extra-fields",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_generate_registry",
+    "rust_op": "pure_state.ordered_generate_registry",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    3,
+    [
+      {
+        "id": "A",
+        "name": "n",
+        "complexity": "S",
+        "extra": {
+          "z": 1,
+          "a": 2
+        }
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

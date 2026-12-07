@@ -1,0 +1,29 @@
+{
+  "id": "git5h-forget-held-elsewhere",
+  "kind": "function",
+  "description": "forget-held-elsewhere",
+  "function": {
+    "python": "parity_wrappers.g5h_forget_inherited_guard_locks",
+    "rust_op": "git.forget_inherited_guard_locks",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": ".ai-review/runtime/PLAN_APPROVAL_MUTATION.lease",
+        "text": "{\n  \"acquired_at\": \"2026-01-01T00:00:02Z\",\n  \"holder_owner_token\": \"tok\",\n  \"lease_id\": \"g1\",\n  \"stage\": \"plan\",\n  \"step\": \"step-5-declaration-pin\",\n  \"step_class\": \"ordinary\"\n}\n"
+      },
+      {
+        "hold_flock": ".ai-review/runtime/PLAN_APPROVAL_MUTATION.lease"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

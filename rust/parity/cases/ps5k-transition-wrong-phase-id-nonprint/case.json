@@ -1,0 +1,30 @@
+{
+  "id": "ps5k-transition-wrong-phase-id-nonprint",
+  "kind": "function",
+  "description": "wrong-phase-id-nonprint",
+  "function": {
+    "python": "parity_wrappers.ps9_transition_checkpoint_in_progress",
+    "rust_op": "pure_state.transition_checkpoint_in_progress",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        " ": {
+          "phase": "PLANNING"
+        }
+      }
+    },
+    " ",
+    "C1",
+    "s",
+    "n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

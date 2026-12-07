@@ -1,0 +1,31 @@
+{
+  "id": "git5h-release-parent-readonly",
+  "kind": "function",
+  "description": "release-parent-readonly",
+  "function": {
+    "python": "parity_wrappers.g5h_release_plan_approval_guard_locked",
+    "rust_op": "git.release_plan_approval_guard_locked",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "g1"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": ".ai-review/runtime/PLAN_APPROVAL_MUTATION.lease",
+        "text": "{\n  \"acquired_at\": \"2026-01-01T00:00:02Z\",\n  \"holder_owner_token\": \"tok\",\n  \"lease_id\": \"g1\",\n  \"stage\": \"plan\",\n  \"step\": \"step-5-declaration-pin\",\n  \"step_class\": \"ordinary\"\n}\n"
+      },
+      {
+        "chmod": ".ai-review/runtime",
+        "mode": "0o555"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

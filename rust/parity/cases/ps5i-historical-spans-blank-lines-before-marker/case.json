@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-historical-spans-blank-lines-before-marker",
+  "kind": "function",
+  "description": "blank-lines-before-marker",
+  "function": {
+    "python": "workflow_state._historical_spans",
+    "rust_op": "pure_state._historical_spans",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "## S\n\n\n\n<!-- review-material-lifecycle: CURRENT -->\n\nx\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

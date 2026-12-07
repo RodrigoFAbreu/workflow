@@ -1,0 +1,34 @@
+{
+  "id": "ps5j-generate-mapping-id-unicode",
+  "kind": "function",
+  "description": "id-unicode",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_generate_mapping",
+    "rust_op": "pure_state.ordered_generate_mapping",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "é",
+    {
+      "R1": {
+        "checkpoint_ids": [
+          "A"
+        ]
+      }
+    }
+  ],
+  "kwargs": {
+    "registry": {
+      "checkpoints": [
+        {
+          "id": "A"
+        }
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ps5i-plan-files-advisory-anchor-without-files",
+  "kind": "function",
+  "description": "anchor-without-files",
+  "function": {
+    "python": "workflow_state.plan_files_advisory",
+    "rust_op": "pure_state.plan_files_advisory",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "<!-- CP1 -->\nprose only\n<!-- /CP1 -->\n<!-- CP2 -->\n**Files:** `b.py`\n<!-- /CP2 -->\n",
+    {
+      "checkpoints": [
+        {
+          "id": "CP1"
+        },
+        {
+          "id": "CP2"
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

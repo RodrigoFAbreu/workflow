@@ -1,0 +1,20 @@
+{
+  "id": "ps5i-find-governing-version-occurrences-hist-and-current",
+  "kind": "function",
+  "description": "hist-and-current",
+  "function": {
+    "python": "parity_wrappers.ps7_find_governing_version_occurrences",
+    "rust_op": "pure_state.find_governing_version_occurrences",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "doc.md",
+    "## Old\n<!-- review-material-lifecycle: HISTORICAL -->\n\nplan review \"1\", \"2.1\"\n\n## New\n<!-- review-material-lifecycle: CURRENT -->\n\nplan review \"1\", \"2.1\"\n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

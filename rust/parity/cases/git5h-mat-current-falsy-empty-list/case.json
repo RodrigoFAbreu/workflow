@@ -1,0 +1,41 @@
+{
+  "id": "git5h-mat-current-falsy-empty-list",
+  "kind": "function",
+  "description": "mat-current-falsy-empty-list",
+  "function": {
+    "python": "parity_wrappers.g5h_classify_plan_approval_materialize_target",
+    "rust_op": "git.classify_plan_approval_materialize_target",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    {
+      "work_items": {
+        "wi": {
+          "phase": "PLAN_REVIEW",
+          "n": 1
+        },
+        "other": {
+          "phase": "X"
+        }
+      }
+    },
+    {
+      "work_items": {}
+    }
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "docs/ai-workflow/WORKFLOW_STATE.json",
+        "text": "[]\n"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

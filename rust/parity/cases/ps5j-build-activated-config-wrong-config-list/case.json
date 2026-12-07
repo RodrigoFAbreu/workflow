@@ -1,0 +1,22 @@
+{
+  "id": "ps5j-build-activated-config-wrong-config-list",
+  "kind": "function",
+  "description": "wrong-config-list",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_build_activated_config",
+    "rust_op": "pure_state.ordered_build_activated_config",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "a"
+    ],
+    "2.1"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

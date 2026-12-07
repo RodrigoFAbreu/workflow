@@ -1,0 +1,70 @@
+{
+  "id": "git5g2-journal-pre-state-work-items-list",
+  "kind": "function",
+  "description": "journal-pre-state-work-items-list",
+  "function": {
+    "python": "parity_wrappers.g5g2_open_plan_approval_journal",
+    "rust_op": "git.open_plan_approval_journal",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "work_item_id": "wi",
+      "base_commit": "v0",
+      "pre_state": {
+        "work_items": [
+          1
+        ]
+      },
+      "record": {
+        "status": "CURRENT",
+        "basis": "EXTERNAL_APPROVE",
+        "reviewed_content_commit": null,
+        "reviewed_bundle_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "approved_review_content_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "review_content_manifest": [
+          {
+            "path": "docs/plan.md",
+            "exists": true,
+            "mode": "100644",
+            "blob": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+          }
+        ],
+        "user_confirmation": "approve plan wi"
+      },
+      "approval_now": "2026-03-04T05:06:07Z",
+      "expected_bundle_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "expected_review_content_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "applicable_paths": [
+        "docs/ai-workflow/WORKFLOW_STATE.json",
+        "docs/registry.json",
+        "docs/plan.md"
+      ],
+      "fifth_member_applies": false,
+      "fifth_member_sha256": null,
+      "user_confirmation": "approve plan wi",
+      "quiescence_authorization": "q"
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n"
+        },
+        "message": "c0\n",
+        "tag": "v0"
+      }
+    ],
+    "checkout": "main"
+  }
+}

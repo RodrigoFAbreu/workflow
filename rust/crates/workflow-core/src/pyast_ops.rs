@@ -60,7 +60,7 @@ fn node(ast: &Ast, id: NodeId, name: &str) -> Option<NodeId> {
 }
 
 /// What `_static_import_closure` reads of a node, as `_pyast_closure_payload` answers it.
-fn closure_payload(ast: &Ast, id: NodeId) -> Option<Value> {
+pub(crate) fn closure_payload(ast: &Ast, id: NodeId) -> Option<Value> {
     match ast.node(id).kind {
         Kind::Import => {
             let names: Vec<Value> = match ast.field(id, "names") {

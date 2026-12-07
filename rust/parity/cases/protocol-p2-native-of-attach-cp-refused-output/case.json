@@ -1,0 +1,34 @@
+{
+  "id": "protocol-p2-native-of-attach-cp-refused-output",
+  "kind": "function",
+  "description": "attach-cp-refused-output",
+  "function": {
+    "python": "parity_wrappers.protocol_native_of",
+    "rust_op": "protocol.native_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "attach": {
+        "called_process": {
+          "returncode": 1,
+          "cmd": [
+            "git",
+            "rev-parse",
+            "HEAD"
+          ],
+          "stderr": "fatal\n"
+        }
+      },
+      "attrs": {
+        "output": "o"
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

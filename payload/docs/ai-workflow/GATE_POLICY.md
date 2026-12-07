@@ -365,8 +365,16 @@ Who is believed, stated plainly.
   other than those) does not count, and neither does any review of a pull
   request listing 100 or more, the page cap of the reviews `gh pr list`
   returns. A review that does not count never sets the fact's reviewed head,
-  review id or `findings`; the review decision stays as GitHub reports it. An
-  orchestrator's reported fact counts only the owner's reviews. The stored
+  review id or `findings`; the review decision stays as GitHub reports it.
+  Only the latest counted review whose state is the review decision sets the
+  reviewed head and the review id (and, for `CHANGES_REQUESTED`, the
+  `findings`). When no counted review carries the decision (it comes from
+  reviews that do not count, or it is `REVIEW_REQUIRED` or absent), both stay
+  null, whatever another counted review, a comment at the head included,
+  says: the pull request is then not approved at any head and no changes
+  request is a reopening cause, while a `CHANGES_REQUESTED` decision still
+  stands as an objection to acceptance. An orchestrator's reported fact
+  counts only the owner's reviews. The stored
   fact records the owner-type query (`owner_argv`, `owner_type`,
   `owner_raw_sha256`); a fact stored by an earlier release keeps validating.
 - **A gate that cannot decide blocks.** When `gh` is not installed or not

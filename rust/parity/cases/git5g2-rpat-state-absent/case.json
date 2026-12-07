@@ -1,0 +1,39 @@
+{
+  "id": "git5g2-rpat-state-absent",
+  "kind": "function",
+  "description": "rpat-state-absent",
+  "function": {
+    "python": "parity_wrappers.g5g2_request_plan_amendment_transaction",
+    "rust_op": "git.request_plan_amendment_transaction",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "r",
+    "2026-06-07T08:09:10Z"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n",
+          "docs/plan.md": "# Plan (Revision 3)\n\nbody\n",
+          "docs/registry.json": "{\n  \"work_item_id\": \"wi\",\n  \"plan_revision\": 3,\n  \"checkpoints\": [\n    {\n      \"id\": \"CP1\"\n    },\n    {\n      \"id\": \"CP2\",\n      \"depends_on\": [\n        \"CP1\"\n      ]\n    }\n  ]\n}\n",
+          "docs/mapping.json": "{\n  \"work_item_id\": \"wi\"\n}\n",
+          ".workflow-manager/installation.json": "{\n  \"workflow_version\": \"2.29.19\"\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "checkout": "main"
+  }
+}

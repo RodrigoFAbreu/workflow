@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "work_items": {
+    "wi": {
+      "work_item_id": "wi",
+      "work_item_type": "process",
+      "base_commit": "741aa7cbe1057a6f5d4b151c28d8d1c0816f11dc",
+      "phase": "AWAITING_FUNCTIONAL_REVIEW",
+      "governing_workflow_version": "2.2",
+      "registry_path": null,
+      "gate_evidence": {
+        "functional": {
+          "f1": {
+            "flow_id": "f1",
+            "status": "passed",
+            "head": "89df866f9e8411e61079faafb287d75906bc2846",
+            "ran_at": "2026-02-02T00:00:00Z",
+            "summary": {
+              "n": 1
+            },
+            "log_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+            "run_ref": "run-1",
+            "reporter": "tester"
+          }
+        },
+        "pr": {
+          "pr": {
+            "number": 7,
+            "url": "https://github.com/o/r/pull/7"
+          },
+          "state": "open",
+          "head": "89df866f9e8411e61079faafb287d75906bc2846",
+          "review_decision": "APPROVED",
+          "reviewed_head": "89df866f9e8411e61079faafb287d75906bc2846",
+          "checks": {
+            "state": "success",
+            "failing": []
+          },
+          "review_id": "R1",
+          "findings": null,
+          "identity_at_head": "41753dc18c3ac6a06bca005d73401611769e56d8553ec519746566c0a2eb32a1",
+          "observed_at": "2026-02-02T00:00:00Z",
+          "ingest_seq": 1,
+          "repository": "o/r",
+          "queried_commit": "89df866f9e8411e61079faafb287d75906bc2846",
+          "provenance": {
+            "source": "workflow_gh",
+            "gh_path": "/usr/bin/gh",
+            "gh_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "fact_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "pr_reported": null,
+        "pr_keys": {
+          "reopened_for": [],
+          "applied": [],
+          "ingest_seq": 1
+        }
+      }
+    }
+  }
+}

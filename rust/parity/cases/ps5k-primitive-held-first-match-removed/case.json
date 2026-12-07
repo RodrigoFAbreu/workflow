@@ -1,0 +1,55 @@
+{
+  "id": "ps5k-primitive-held-first-match-removed",
+  "kind": "function",
+  "description": "first-match-removed",
+  "function": {
+    "python": "parity_wrappers.ps9__primitive_held",
+    "rust_op": "pure_state._primitive_held",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "note": [
+          "5",
+          "/r/.git/wf/checkpoint-guard"
+        ]
+      },
+      {
+        "note": [
+          "9",
+          "/r/.git/wf/lifecycle.lock"
+        ]
+      },
+      {
+        "note": [
+          "5",
+          "/r/.git/wf/checkpoint-guard"
+        ]
+      },
+      {
+        "with": [
+          "1",
+          "/r/guard"
+        ],
+        "body": [
+          {
+            "drop": [
+              "5",
+              "/r/.git/wf/checkpoint-guard"
+            ]
+          },
+          {
+            "snap": true
+          }
+        ]
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

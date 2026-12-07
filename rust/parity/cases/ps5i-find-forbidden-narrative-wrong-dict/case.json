@@ -1,0 +1,21 @@
+{
+  "id": "ps5i-find-forbidden-narrative-wrong-dict",
+  "kind": "function",
+  "description": "wrong-dict",
+  "function": {
+    "python": "workflow_state.find_forbidden_narrative",
+    "rust_op": "pure_state.find_forbidden_narrative",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "a": 1
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

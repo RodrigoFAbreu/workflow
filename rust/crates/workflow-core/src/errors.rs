@@ -30,6 +30,10 @@ pub enum Attr {
     StrList(Vec<String>),
 }
 
+/// The attribute [`WorkflowError::with_args_repr`] sets: the text between the parentheses of
+/// `repr(exc)`.
+pub const ARGS_REPR: &str = "__args_repr__";
+
 /// A Python exception raised by `workflow_state.py` (or, for the few raw
 /// builtins the reader can surface, a builtin class name; see [`WorkflowError::builtin`]).
 #[derive(Debug, Clone, PartialEq)]
@@ -155,6 +159,14 @@ impl WorkflowError {
     }
 
     /// A structured attribute by name.
+    /// The exception with `repr(exc)`'s argument list given (the `args` Python raised it with,
+    /// when they are not just the message: `InvalidWorkItemIdError(5)`, a decode error's five
+    /// arguments); [`crate::wferr::Error::py_repr`] reads it.
+    pub fn with_args_repr(mut self, args: String) -> Self {
+        self.set_attr(ARGS_REPR, Attr::Str(args));
+        self
+    }
+
     pub fn attr(&self, name: &str) -> Option<&Attr> {
         self.attrs.iter().find(|(n, _)| *n == name).map(|(_, a)| a)
     }
@@ -214,6 +226,22 @@ impl WorkflowError {
             vec![(
                 "outstanding_checkpoint_id",
                 Attr::OptStr(outstanding_checkpoint_id),
+            )],
+        )
+    }
+
+    /// `IncompleteCheckpointsForSelfReviewError(message, outstanding_checkpoint_id=<any registry
+    /// id>)`: the attribute keeps the id as the registry wrote it (an `int` stays an `int`).
+    pub fn incomplete_checkpoints_for_self_review_with_id(
+        message: impl Into<String>,
+        outstanding_checkpoint_id: Value,
+    ) -> Self {
+        Self::build(
+            "IncompleteCheckpointsForSelfReviewError",
+            message.into(),
+            vec![(
+                "outstanding_checkpoint_id",
+                Attr::Json(outstanding_checkpoint_id),
             )],
         )
     }

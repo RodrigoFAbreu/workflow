@@ -1,0 +1,21 @@
+{
+  "id": "ps5i-render-marker-dict",
+  "kind": "function",
+  "description": "dict",
+  "function": {
+    "python": "workflow_state.render_marker",
+    "rust_op": "pure_state.render_marker",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "a": 1
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

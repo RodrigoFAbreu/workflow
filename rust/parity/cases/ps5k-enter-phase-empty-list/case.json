@@ -1,0 +1,43 @@
+{
+  "id": "ps5k-enter-phase-empty-list",
+  "kind": "function",
+  "description": "phase-empty-list",
+  "function": {
+    "python": "parity_wrappers.ps9_enter_self_reviewing_implementation",
+    "rust_op": "pure_state.enter_self_reviewing_implementation",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "phase": [],
+          "checkpoints": {}
+        }
+      }
+    },
+    "w",
+    {
+      "work_item_id": "w",
+      "checkpoints": [
+        {
+          "id": "C1"
+        },
+        {
+          "id": "C2",
+          "depends_on": [
+            "C1"
+          ]
+        }
+      ]
+    },
+    "n"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

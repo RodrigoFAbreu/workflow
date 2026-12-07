@@ -1,0 +1,46 @@
+{
+  "id": "ps5j-generate-mapping-second-req-unknown",
+  "kind": "function",
+  "description": "second-req-unknown",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_generate_mapping",
+    "rust_op": "pure_state.ordered_generate_mapping",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    {
+      "R1": {
+        "checkpoint_ids": [
+          "A",
+          "B"
+        ]
+      },
+      "R2": {
+        "checkpoint_ids": [
+          "Q"
+        ]
+      }
+    }
+  ],
+  "kwargs": {
+    "registry": {
+      "checkpoints": [
+        {
+          "id": "A"
+        },
+        {
+          "id": "B",
+          "depends_on": [
+            "A"
+          ]
+        }
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

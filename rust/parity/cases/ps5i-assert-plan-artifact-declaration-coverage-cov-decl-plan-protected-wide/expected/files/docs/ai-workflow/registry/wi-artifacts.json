@@ -1,0 +1,26 @@
+{
+  "work_item_id": "wi",
+  "schema_version": 2,
+  "plan_stage": {
+    "protected_paths": [
+      "docs/plan.md",
+      "docs/registry.json",
+      "docs/mapping.json",
+      "zz.py"
+    ],
+    "excluded_paths": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "state"
+    },
+    "excluded_prefixes": {
+      "docs/ai-workflow/registry/": "declarations"
+    }
+  },
+  "implementation_stage": {
+    "protected_paths": {
+      "zz.py": "y"
+    },
+    "protected_prefixes": {},
+    "excluded_paths": {},
+    "excluded_prefixes": {}
+  }
+}

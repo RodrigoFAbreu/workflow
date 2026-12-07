@@ -1,0 +1,37 @@
+{
+  "id": "git5h-mat-false-equals-zero-write",
+  "kind": "function",
+  "description": "mat-false-equals-zero-write",
+  "function": {
+    "python": "parity_wrappers.g5h_classify_plan_approval_materialize_target",
+    "rust_op": "git.classify_plan_approval_materialize_target",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    {
+      "work_items": {
+        "wi": 0
+      }
+    },
+    {
+      "work_items": {
+        "wi": 1
+      }
+    }
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": "docs/ai-workflow/WORKFLOW_STATE.json",
+        "text": "{\n  \"work_items\": {\n    \"wi\": false\n  }\n}\n"
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

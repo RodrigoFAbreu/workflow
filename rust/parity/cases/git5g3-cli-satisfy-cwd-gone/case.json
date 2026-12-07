@@ -1,0 +1,29 @@
+{
+  "id": "git5g3-cli-satisfy-cwd-gone",
+  "kind": "cli",
+  "description": "cli-satisfy-cwd-gone",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "mkdir gone && cd gone && rmdir ../gone && exec \"$@\"",
+      "sh",
+      "{PYTHON}",
+      "{WF}/scripts/workflow_state.py",
+      "--satisfy-acceptance",
+      "wi"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "mkdir gone && cd gone && rmdir ../gone && exec \"$@\"",
+      "sh",
+      "{RUST_TARGET}/workflow-core-state-cli",
+      "--satisfy-acceptance",
+      "wi"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

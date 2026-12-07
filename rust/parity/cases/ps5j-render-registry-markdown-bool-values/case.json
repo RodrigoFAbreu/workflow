@@ -1,0 +1,28 @@
+{
+  "id": "ps5j-render-registry-markdown-bool-values",
+  "kind": "function",
+  "description": "bool-values",
+  "function": {
+    "python": "workflow_state.render_registry_markdown",
+    "rust_op": "pure_state.render_registry_markdown",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "checkpoints": [
+        {
+          "id": true,
+          "name": false,
+          "complexity": true,
+          "session_target": false
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

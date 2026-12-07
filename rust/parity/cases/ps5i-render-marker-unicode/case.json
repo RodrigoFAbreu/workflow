@@ -1,0 +1,19 @@
+{
+  "id": "ps5i-render-marker-unicode",
+  "kind": "function",
+  "description": "unicode",
+  "function": {
+    "python": "workflow_state.render_marker",
+    "rust_op": "pure_state.render_marker",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "É２😀"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

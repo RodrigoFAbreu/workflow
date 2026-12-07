@@ -3454,6 +3454,67 @@ def g5f_plan_approval_gate_reachable(latest_round_status, governing_workflow_ver
         plan_review_stages=plan_review_stages, current_review_content_id=current_review_content_id))
 
 
+# --- step 5g, part 1: the verifier closure and the completion obligations -------
+# The closure's parse prints its SyntaxWarnings through the default showwarning (stderr, the
+# source line read from disk by linecache); no wrapper filters warnings.
+
+
+def _g5g_verdict(verdict):
+    return {k: list(v) if isinstance(v, tuple) else v for k, v in verdict._asdict().items()}
+
+
+def _g5g_verdicts(verdicts):
+    return [[oid, _g5g_verdict(v)] for oid, v in verdicts.items()]
+
+
+def _g5g_tmp(repo_root, setup, call):
+    """`_g5c_in_fixed_tmp` after the setup steps; an exception with a `code` attribute is answered
+    as the result `{raised, code}`; with `PARITY_KEY_ORDER` the result is its
+    `json.dumps(indent=2)` text."""
+    _setup(repo_root, setup)
+
+    def ordered():
+        try:
+            out = call()
+        except Exception as exc:  # noqa: BLE001
+            code = getattr(exc, "code", None)
+            if code is None:
+                raise
+            out = {"raised": "%s: %s" % (type(exc).__name__, exc), "code": code}
+        return json.dumps(out, indent=2) if os.environ.get("PARITY_KEY_ORDER") else out
+    return _g5c_in_fixed_tmp(ordered)
+
+
+def g5g_static_import_closure(repo_root, commit, entry_path, source_root, setup=None):
+    return _g5f_frame(repo_root, lambda: ws._static_import_closure(
+        Path(repo_root), commit, entry_path, source_root), setup)
+
+
+def g5g_resolve_one_obligation(repo_root, work_item, obligation_id, commit, setup=None):
+    return _g5g_tmp(repo_root, setup, lambda: _g5g_verdict(ws._resolve_one_obligation(
+        Path(repo_root), work_item, obligation_id, commit)))
+
+
+def g5g_resolve_completion_obligations(repo_root, work_item, expected_commit=None, setup=None):
+    return _g5g_tmp(repo_root, setup, lambda: _g5g_verdicts(ws.resolve_completion_obligations(
+        Path(repo_root), work_item, expected_commit=expected_commit)))
+
+
+def g5g_completion_obligations_satisfied(repo_root, work_item, setup=None):
+    return _g5g_tmp(repo_root, setup, lambda: list(ws.completion_obligations_satisfied(
+        Path(repo_root), work_item)))
+
+
+def g5g_work_item_completion_status(repo_root, work_item, setup=None):
+    return _g5g_tmp(repo_root, setup, lambda: list(ws.work_item_completion_status(
+        Path(repo_root), work_item)))
+
+
+def g5g_complete_work_item(state, work_item_id, now, repo_root=".", setup=None):
+    return _g5g_tmp(repo_root, setup, lambda: ws.complete_work_item(
+        state, work_item_id, now, repo_root=Path(repo_root)))
+
+
 # --- workflow-pyast (D-017): ast.parse as _static_import_closure calls it ------
 # `ast.parse(text, filename=path)` under the warnings filter "always" with the
 # warnings recorded (the closure's process prints every SyntaxWarning: the
@@ -3596,10 +3657,17 @@ def _exception_of(spec):
         return protocol.ProtocolError(p["code"], p["message"], _exception_of(p.get("native")))
     if "called_process" in spec:
         cp = spec["called_process"]
-        return _subprocess.CalledProcessError(cp["returncode"], cp["cmd"], _captured_of(cp.get("stdout")),
-                                              _captured_of(cp.get("stderr")))
+        return _subprocess.CalledProcessError(cp["returncode"], cp["cmd"], output=_captured_of(cp.get("stdout")),
+                                              stderr=_captured_of(cp.get("stderr")))
     if "attach" in spec:
         exc = _exception_of(spec["attach"])
+        if isinstance(exc, _subprocess.CalledProcessError):
+            # setattr would replace what the spec built; Rust keeps the attribute aside (Carried).
+            refused = ("returncode", "cmd", "output", "stdout", "stderr")
+            for name in spec["attrs"]:
+                if name in refused:
+                    raise LookupError("attribute " + name + " of a called_process is outside the "
+                                      "exception-spec domain of the parity wrappers")
         for name, value in spec["attrs"].items():
             setattr(exc, name, value)
         return exc
@@ -3707,6 +3775,542 @@ def protocol_prove_checkpoint_completions(work_item, repo_root, base_commit, onl
 
 def protocol_op_verify(repo_root):
     return protocol.op_verify(Path(repo_root), _argparse.Namespace())
+
+
+# --- workflow_state step 5g, part 2 ------------------------------------------------------------
+# The plan-approval commit verification and journal, the routing, the amendment request, the
+# resumption and the gate-policy adoption (`git5g2-*` cases), answered as `_g5f_frame` frames.
+# The journal's owner token is `secrets.token_hex(16)` drawn from a counter (the shim's
+# `SequenceIds`: `000...01`, `000...02`, ...). `locked` (default true) holds the lifecycle lock
+# around `request_plan_amendment`, as its one caller does.
+
+class _G5g2Tokens:
+    def __init__(self):
+        self.count = 0
+
+    def token_hex(self, nbytes=None):
+        self.count += 1
+        return "%032x" % self.count
+
+
+def g5g2_verify_plan_approval_commit(repo_root, journal, commit, state_path=None, setup=None):
+    return _g5f_frame(repo_root, lambda: ws.verify_plan_approval_commit(
+        Path(repo_root), journal, commit, **_g5f_state_path(state_path)), setup)
+
+
+def g5g2_open_plan_approval_journal(repo_root, kwargs, setup=None):
+    def call():
+        kw = dict(kwargs)
+        for key in ("applicable_paths", "removal_paths"):
+            if key in kw:
+                kw[key] = tuple(kw[key])
+        if "path" in kw:
+            kw["path"] = Path(kw["path"])
+        saved = ws.secrets
+        ws.secrets = _G5g2Tokens()
+        try:
+            return ws.open_plan_approval_journal(Path(repo_root), **kw)
+        finally:
+            ws.secrets = saved
+    return _g5f_frame(repo_root, call, setup)
+
+
+def g5g2_route_work_item(state, config, kwargs, repo_root=None, setup=None):
+    extra = {} if repo_root is None else {"repo_root": Path(repo_root)}
+    return _g5f_frame(repo_root or ".", lambda: ws.route_work_item(state, config, **kwargs, **extra),
+                      setup)
+
+
+def g5g2_request_plan_amendment(repo_root, state, work_item_id, reason, now, locked=True, setup=None):
+    return _g5f_frame(repo_root, lambda: _g5e_locked(
+        repo_root, work_item_id, locked, lambda: ws.request_plan_amendment(
+            state, work_item_id, reason, repo_root=Path(repo_root), now=now)), setup)
+
+
+def _g5g2_witness(repo_root, work_item_id):
+    path = ws.amendment_witness_path(Path(repo_root), work_item_id)
+    return {"witness": path.read_text() if path.exists() else None}
+
+
+def g5g2_request_plan_amendment_transaction(repo_root, work_item_id, reason, now, setup=None):
+    return _g5f_frame(repo_root, lambda: ws.request_plan_amendment_transaction(
+        Path(repo_root), work_item_id, reason, now=now), setup,
+        extra=lambda: _g5g2_witness(repo_root, work_item_id))
+
+
+def g5g2_resume_implementation(repo_root, work_item_id, now, user_confirmation, setup=None):
+    return _g5f_frame(repo_root, lambda: ws.resume_implementation(
+        Path(repo_root), work_item_id, now, user_confirmation), setup)
+
+
+def g5g2_adopt_gate_policy(repo_root, confirmation, now, setup=None):
+    return _g5f_frame(repo_root, lambda: ws.adopt_gate_policy(
+        Path(repo_root), confirmation=confirmation, now=now), setup, observe=True)
+
+
+# --- workflow_state step 5h ------------------------------------------------------------------
+# The plan-approval guard helpers, the takeover evidence and the takeover (`git5h-*` cases),
+# answered as `_g5f_frame` frames plus this process's held primitives (`held`) and holder locks
+# (`ours`). `publish` lists guard bodies published (and held) by this process before the call;
+# lease ids and the rotated owner token are `secrets.token_hex(16)` drawn from a counter (the
+# shim's `SequenceIds`). Every constant stays inside the functions (append-only section).
+
+def _g5h_state():
+    return {"held": [list(h) for h in ws.held_primitives()], "ours": sorted(ws._guard_holder_locks)}
+
+
+def _g5h_frame(repo_root, call, setup=None, publish=None):
+    def run():
+        for body in publish or []:
+            ws._publish_plan_approval_guard(Path(repo_root), _subst(body, repo_root), ws.PLAN_APPROVAL_GUARD_PATH)
+        return call()
+    return _g5f_frame(repo_root, run, setup, extra=_g5h_state)
+
+
+def _g5h_paths(journal_path=None, guard_path=None):
+    out = {}
+    if journal_path is not None:
+        out["journal_path"] = Path(journal_path)
+    if guard_path is not None:
+        out["guard_path"] = Path(guard_path)
+    return out
+
+
+def _g5h_tokens(call):
+    saved = ws.secrets
+    ws.secrets = _G5g2Tokens()
+    try:
+        return call()
+    finally:
+        ws.secrets = saved
+
+
+def g5h_plan_approval_guard_path(repo_root, path=None):
+    kw = {} if path is None else {"path": Path(path)}
+    return str(ws.plan_approval_guard_path(Path(repo_root), **kw))
+
+
+def g5h_release_plan_approval_guard_locked(repo_root, lease_id, path=None, setup=None, publish=None):
+    return _g5h_frame(repo_root, lambda: ws._release_plan_approval_guard_locked(
+        Path(repo_root), lease_id, ws.PLAN_APPROVAL_GUARD_PATH if path is None else Path(path)),
+        setup, publish)
+
+
+def g5h_forget_inherited_guard_locks(repo_root, publish=None, forget=True, probe="other-lease", setup=None):
+    def call():
+        if forget:
+            ws._forget_inherited_guard_locks()
+        guard = ws.plan_approval_guard_path(Path(repo_root))
+        return ws._guard_held_by_another_process(guard, probe, ws.PlanApprovalGuardUnavailableError)
+    return _g5h_frame(repo_root, call, setup, publish)
+
+
+def g5h_plan_approval_takeover_authorization_literal(evidence):
+    return ws.plan_approval_takeover_authorization_literal(evidence)
+
+
+def g5h_plan_approval_guard_release_authorization_literal(guard):
+    return ws.plan_approval_guard_release_authorization_literal(guard)
+
+
+def g5h_classify_plan_approval_materialize_target(repo_root, work_item_id, pre_state, post_state,
+                                                  state_path=None, setup=None):
+    _setup(repo_root, setup)
+    kw = {} if state_path is None else {"state_path": Path(state_path)}
+    return ws.classify_plan_approval_materialize_target(Path(repo_root), work_item_id, pre_state, post_state, **kw)
+
+
+def g5h_plan_approval_state_matches_pre_transaction(repo_root, expected, state_path=None, setup=None):
+    _setup(repo_root, setup)
+    kw = {} if state_path is None else {"state_path": Path(state_path)}
+    return ws.plan_approval_state_matches_pre_transaction(Path(repo_root), expected, **kw)
+
+
+def g5h_classify_post_commit_verification_failure(classes):
+    """`[class name, answer]` for an instance of each named class (`cls.__new__(cls)`: the
+    classification is `isinstance` alone, so no constructor runs)."""
+    import builtins as _builtins
+    import json as _json_mod
+    import subprocess as _subprocess_mod
+    out = []
+    for name in classes:
+        cls = None
+        for space in (ws, ws.fingerprint, gate_policy, forge, _subprocess_mod, _json_mod, _builtins):
+            cls = getattr(space, name, None)
+            if isinstance(cls, type) and issubclass(cls, BaseException):
+                break
+            cls = None
+        if cls is None:
+            raise ValueError("unknown exception class %r" % (name,))
+        out.append([name, ws.classify_post_commit_verification_failure(cls.__new__(cls))])
+    return out
+
+
+def g5h_acquire_plan_approval_guard_locked(repo_root, holder_owner_token, step, role="owner",
+                                           authorized_lease_id=None, now="2026-01-02T03:04:05Z",
+                                           guard_path=None, journal_path=None, setup=None, publish=None):
+    def call():
+        # `acquire_plan_approval_guard`'s order: classify the step, then mint the lease.
+        step_class = ws.plan_approval_step_class(step)
+        body = {"lease_id": ws.secrets.token_hex(16), "holder_owner_token": holder_owner_token,
+                "stage": "plan", "step": step, "step_class": step_class, "acquired_at": now}
+        paths = {"guard_path": ws.PLAN_APPROVAL_GUARD_PATH, "journal_path": ws.PLAN_APPROVAL_JOURNAL_PATH}
+        paths.update(_g5h_paths(journal_path, guard_path))
+        return ws._acquire_plan_approval_guard_locked(
+            Path(repo_root), body=body, holder_owner_token=holder_owner_token, role=role,
+            authorized_lease_id=authorized_lease_id, **paths)
+    return _g5h_frame(repo_root, lambda: _g5h_tokens(call), setup, publish)
+
+
+def g5h_plan_approval_takeover_evidence(repo_root, journal_path=None, guard_path=None, setup=None, publish=None):
+    paths = {}
+    if journal_path is not None:
+        paths["journal_path"] = Path(journal_path)
+    if guard_path is not None:
+        paths["guard_path"] = Path(guard_path)
+    return _g5h_frame(repo_root, lambda: ws.plan_approval_takeover_evidence(Path(repo_root), **paths),
+                      setup, publish)
+
+
+def g5h_take_over_plan_approval_transaction(repo_root, work_item_id, now, user_authorization,
+                                            evidence=None, evidence_set=None, evidence_del=None,
+                                            guard_release_authorization=None, journal_path=None,
+                                            guard_path=None, setup=None, publish=None):
+    """`evidence`: `None` (the function gathers it), `"@evidence"` (gathered here first, then
+    edited by `evidence_set` / `evidence_del`) or a literal value. `"@literal"` as either
+    authorization is the literal derived from that evidence (gathered here when `None`)."""
+    paths = {}
+    if journal_path is not None:
+        paths["journal_path"] = Path(journal_path)
+    if guard_path is not None:
+        paths["guard_path"] = Path(guard_path)
+    evidence_paths = {"journal_path": paths.get("journal_path", ws.PLAN_APPROVAL_JOURNAL_PATH),
+                      "guard_path": paths.get("guard_path", ws.PLAN_APPROVAL_GUARD_PATH)}
+
+    def call():
+        if evidence == "@evidence":
+            value = ws.plan_approval_takeover_evidence(Path(repo_root), **evidence_paths)
+        else:
+            value = _subst(evidence, repo_root)
+        if value is not None:
+            for key, item in (evidence_set or {}).items():
+                value[key] = _subst(item, repo_root)
+            for key in evidence_del or []:
+                value.pop(key, None)
+        seen = value
+        if seen is None and "@literal" in (user_authorization, guard_release_authorization):
+            seen = ws.plan_approval_takeover_evidence(Path(repo_root), **evidence_paths)
+        user = user_authorization
+        if user == "@literal":
+            user = ws.plan_approval_takeover_authorization_literal(seen)
+        release = guard_release_authorization
+        if release == "@literal":
+            release = ws.plan_approval_guard_release_authorization_literal(seen["guard"])
+        return _g5h_tokens(lambda: ws.take_over_plan_approval_transaction(
+            Path(repo_root), work_item_id=work_item_id, now=now, user_authorization=user,
+            evidence=value, guard_release_authorization=release, **paths))
+    return _g5h_frame(repo_root, call, setup, publish)
+
+
+# --- workflow_state step 5g, part 3 ----------------------------------------------------------
+# The acceptance gate report and act, the manual verdict ingest and the two acceptance commands
+# (`git5g3-*` cases), answered as `_g5f_frame` frames. The acceptance act takes `_g5f_forge`'s
+# canned `run` and `resolve` (both required: no case reaches a real `gh`) and adds the recorded
+# `runs`. The ingest's content ids are canned by `seam` (`plan_id`, `impl_id`, as `_ps3_seam`
+# cans them) when the case gives one, else computed; the baseline's `uuid4().hex` is a counter.
+# The commands answer `{"code", "stdout"}` with `_utc_now_stamp` fixed at 2026-03-04T05:06:07Z.
+# Every constant stays inside the functions (append-only section).
+
+def g5g3_acceptance_gate_report(repo_root, state, work_item_id, setup=None):
+    return _g5f_frame(repo_root, lambda: ws.acceptance_gate_report(Path(repo_root), state, work_item_id), setup)
+
+
+def g5g3_apply_acceptance_satisfaction(state, work_item_id, now, repo_root=".", setup=None):
+    return _g5f_frame(repo_root, lambda: ws.apply_acceptance_satisfaction(
+        state, work_item_id, now, repo_root=Path(repo_root)), setup)
+
+
+def g5g3_satisfy_acceptance_gate(repo_root, work_item_id, now, run_ref=None, run=None, resolve=None, setup=None):
+    kwargs, extra = _g5f_forge(run, resolve)
+    return _g5f_frame(repo_root, lambda: ws.satisfy_acceptance_gate(
+        Path(repo_root), work_item_id, now=now, run_ref=run_ref, **kwargs), setup, extra=extra)
+
+
+def g5g3_ingest_manual_review_verdict(repo_root, work_item_id, stage, verdict_text, now, two_stage_only=False,
+                                      run_ref=None, seam=None, setup=None, direct=False):
+    """`direct`: call `_ingest_two_stage_manual_verdict` itself, with the parsed verdict."""
+    def call():
+        _counter_uuid()
+        saved = (fp.compute_review_content_id_plan_stage_for_work_item, ws.approval_review_content_id)
+        if seam is not None:
+            fp.compute_review_content_id_plan_stage_for_work_item = (
+                lambda repo_root, work_item_id, **kw: (_seam_call(seam, "plan_id"), {}))
+            ws.approval_review_content_id = lambda *a, **kw: _seam_call(seam, "impl_id")
+        try:
+            if direct:
+                return ws._ingest_two_stage_manual_verdict(
+                    Path(repo_root), work_item_id, stage=stage, verdict_text=verdict_text,
+                    parsed=ws.parse_manual_verdict(verdict_text), now=now, two_stage_only=two_stage_only,
+                    run_ref=run_ref)
+            return ws.ingest_manual_review_verdict(
+                Path(repo_root), work_item_id, stage=stage, verdict_text=verdict_text, now=now,
+                two_stage_only=two_stage_only, run_ref=run_ref)
+        finally:
+            fp.compute_review_content_id_plan_stage_for_work_item, ws.approval_review_content_id = saved
+    return _g5f_frame(repo_root, call, setup)
+
+
+def g5g3_ingest_two_stage_manual_verdict(repo_root, work_item_id, stage, verdict_text, now, two_stage_only=False,
+                                         run_ref=None, seam=None, setup=None):
+    return g5g3_ingest_manual_review_verdict(repo_root, work_item_id, stage, verdict_text, now,
+                                             two_stage_only=two_stage_only, run_ref=run_ref, seam=seam,
+                                             setup=setup, direct=True)
+
+
+def _g5g3_command(call):
+    import contextlib
+    import io
+
+    buffer = io.StringIO()
+    saved = ws._utc_now_stamp
+    ws._utc_now_stamp = lambda: "2026-03-04T05:06:07Z"
+    try:
+        with contextlib.redirect_stdout(buffer):
+            code = call()
+    finally:
+        ws._utc_now_stamp = saved
+    return {"code": code, "stdout": buffer.getvalue()}
+
+
+def g5g3_acceptance_gate_cli(work_item_id, setup=None):
+    return _g5f_frame(".", lambda: _g5g3_command(lambda: ws._acceptance_gate_cli(work_item_id)), setup)
+
+
+def g5g3_satisfy_acceptance_cli(work_item_id, now=None, run=None, resolve=None, setup=None):
+    kwargs, extra = _g5f_forge(run, resolve)
+    seams = {} if now is None else {"now": lambda: now}
+    return _g5f_frame(".", lambda: _g5g3_command(
+        lambda: ws._satisfy_acceptance_cli(work_item_id, **seams, **kwargs)), setup, extra=extra)
+
+# --- slice 5i: the marker and narrative parser, the sweeps and the early plan checks ------------
+# A `MarkdownUnit` and a sweep finding are objects, not JSON: the wrappers answer them as dicts
+# (a unit with its children nested), and the unit functions take the document text and a `which`
+# (`"doc"` for `document_level_unit`, else the index into `parse_markdown_units`).
+def _ps7_unit_view(unit):
+    return {
+        "level": unit.level, "heading": unit.heading, "own_text": unit.own_text,
+        "full_text": unit.full_text, "start_line": unit.start_line,
+        "children": [_ps7_unit_view(child) for child in unit.children],
+    }
+
+
+def _ps7_unit(text, which):
+    if which == "doc":
+        return workflow_state.document_level_unit(text)
+    return workflow_state.parse_markdown_units(text)[which]
+
+
+def ps7_parse_markdown_units(text):
+    return [_ps7_unit_view(unit) for unit in workflow_state.parse_markdown_units(text)]
+
+
+def ps7_document_level_unit(text):
+    return _ps7_unit_view(workflow_state.document_level_unit(text))
+
+
+def ps7_unit_state(text, which):
+    return list(workflow_state.unit_state(_ps7_unit(text, which)))
+
+
+def ps7_find_named_top_level_units(text, names):
+    found = workflow_state.find_named_top_level_units(workflow_state.parse_markdown_units(text), names)
+    return {name: None if unit is None else _ps7_unit_view(unit) for name, unit in found.items()}
+
+
+def ps7_key_order_of_find_named_top_level_units(text, names):
+    return list(workflow_state.find_named_top_level_units(workflow_state.parse_markdown_units(text), names))
+
+
+def ps7_check_narrative_content(text, which):
+    return workflow_state.check_narrative_content(_ps7_unit(text, which))
+
+
+def _ps7_governing_view(finding):
+    return {"path": finding.path, "offset": finding.offset, "line": finding.line,
+            "form": finding.form, "snippet": finding.snippet}
+
+
+def _ps7_claim_view(finding):
+    return {"path": finding.path, "offset": finding.offset, "line": finding.line, "snippet": finding.snippet}
+
+
+def ps7_find_governing_version_occurrences(path, text, **kwargs):
+    found = workflow_state.find_governing_version_occurrences(path, text, **kwargs)
+    return [_ps7_governing_view(finding) for finding in found]
+
+
+def ps7_sweep_governing_version_enumeration(paths_and_texts):
+    return [_ps7_governing_view(f) for f in workflow_state.sweep_governing_version_enumeration(paths_and_texts)]
+
+
+def ps7_find_applying_review_feedback_version_claims(path, text):
+    return [_ps7_claim_view(f) for f in workflow_state.find_applying_review_feedback_version_claims(path, text)]
+
+
+def ps7_sweep_applying_review_feedback_version_claims(paths_and_texts):
+    return [_ps7_claim_view(f) for f in workflow_state.sweep_applying_review_feedback_version_claims(paths_and_texts)]
+
+
+def ps7_key_order_of_plan_named_paths(plan_text):
+    return list(workflow_state.plan_named_paths(plan_text))
+
+
+def _ps7_paths(kwargs):
+    kwargs = dict(kwargs)
+    if kwargs.get("pin_dir") is not None:
+        kwargs["pin_dir"] = Path(kwargs["pin_dir"])
+    return kwargs
+
+
+def ps7__plan_early_check_work_item(repo_root, work_item_id, **kwargs):
+    return workflow_state._plan_early_check_work_item(
+        Path(repo_root), work_item_id, kwargs.get("state"),
+        allow_bound_regeneration=kwargs.get("allow_bound_regeneration", False))
+
+
+def ps7_assert_plan_checkpoint_anchors(repo_root, work_item_id, **kwargs):
+    return workflow_state.assert_plan_checkpoint_anchors(Path(repo_root), work_item_id, **_ps7_paths(kwargs))
+
+
+def ps7_assert_plan_governing_version_sweep(repo_root, work_item_id, **kwargs):
+    return workflow_state.assert_plan_governing_version_sweep(Path(repo_root), work_item_id, **_ps7_paths(kwargs))
+
+
+def ps7_assert_plan_artifact_declaration_coverage(repo_root, work_item_id, **kwargs):
+    return workflow_state.assert_plan_artifact_declaration_coverage(
+        Path(repo_root), work_item_id, **_ps7_paths(kwargs))
+
+# --- slice 5j: the config transforms, the registry generators and the artifact-declaration template --
+# `ps8_ordered_*` answer `json.dumps(result, indent=2)` (a `str`): the plain frame sorts the keys, this
+# one shows the order Python built them in. `block_import` makes `import workflow_backlog` fail with
+# the `ImportError` of a module that `sys.modules` maps to `None`.
+def _ps8_ordered(value):
+    import json as _json
+    return _json.dumps(value, indent=2)
+
+
+def _ps8_run(block_import, call):
+    import sys as _sys
+    if not block_import:
+        return call()
+    absent = object()
+    saved = _sys.modules.get("workflow_backlog", absent)
+    _sys.modules["workflow_backlog"] = None
+    try:
+        return call()
+    finally:
+        if saved is absent:
+            del _sys.modules["workflow_backlog"]
+        else:
+            _sys.modules["workflow_backlog"] = saved
+
+
+def ps8_ordered_build_activated_config(config, target_version="2.1"):
+    return _ps8_ordered(workflow_state.build_activated_config(config, target_version))
+
+
+def ps8_ordered_build_rolled_back_config(config, target_version="2.1"):
+    return _ps8_ordered(workflow_state.build_rolled_back_config(config, target_version))
+
+
+def ps8_ordered_generate_registry(work_item_id, plan_revision, checkpoints):
+    return _ps8_ordered(workflow_state.generate_registry(work_item_id, plan_revision, checkpoints))
+
+
+def ps8_ordered_generate_mapping(work_item_id, requirements, *, registry):
+    return _ps8_ordered(workflow_state.generate_mapping(work_item_id, requirements, registry=registry))
+
+
+def ps8_ordered__implementation_stage_default(work_item_type, own_artifacts_path, plan_path,
+                                               registry_path, mapping_path):
+    return _ps8_ordered(workflow_state._implementation_stage_default(
+        work_item_type, own_artifacts_path, plan_path, registry_path, mapping_path))
+
+
+def ps8__classify_declared_backlog(declarations, repo_root, block_import=False):
+    return _ps8_run(block_import, lambda: workflow_state._classify_declared_backlog(declarations, repo_root))
+
+
+def ps8_ordered__classify_declared_backlog(declarations, repo_root, block_import=False):
+    return _ps8_ordered(ps8__classify_declared_backlog(declarations, repo_root, block_import))
+
+
+def ps8_generate_artifacts_declarations(work_item_id, plan_path, registry_path, mapping_path,
+                                        *, work_item_type, repo_root=None, block_import=False):
+    return _ps8_run(block_import, lambda: workflow_state.generate_artifacts_declarations(
+        work_item_id, plan_path, registry_path, mapping_path,
+        work_item_type=work_item_type, repo_root=repo_root))
+
+
+def ps8_ordered_generate_artifacts_declarations(work_item_id, plan_path, registry_path, mapping_path,
+                                                *, work_item_type, repo_root=None, block_import=False):
+    return _ps8_ordered(ps8_generate_artifacts_declarations(
+        work_item_id, plan_path, registry_path, mapping_path,
+        work_item_type=work_item_type, repo_root=repo_root, block_import=block_import))
+
+
+# --- slice 5k: the checkpoint transitions (ps9_*) ------------------------------------------------
+import json as _ps9_json  # noqa: E402
+
+
+def _ps9_held():
+    return [list(h) for h in ws.held_primitives()]
+
+
+def ps9__primitive_held(steps):
+    """Runs `steps` against the process's held-set (`pure_state_ops9.rs` names the step kinds);
+    answers `{log, raised, after}`."""
+    log = []
+
+    def run(steps):
+        for step in steps:
+            if "note" in step:
+                ws._note_primitive_acquired(*step["note"])
+            elif "drop" in step:
+                ws._note_primitive_released(*step["drop"])
+            elif "with" in step:
+                with ws._primitive_held(*step["with"]):
+                    run(step.get("body", []))
+            elif "raise" in step:
+                raise RuntimeError(step["raise"])
+            elif "snap" in step:
+                log.append(_ps9_held())
+
+    try:
+        run(steps)
+        raised = None
+    except RuntimeError as exc:
+        raised = str(exc)
+    return {"log": log, "raised": raised, "after": _ps9_held()}
+
+
+def ps9_transition_checkpoint_in_progress(state, work_item_id, checkpoint_id, start_commit, now):
+    return _ps9_json.dumps(
+        ws.transition_checkpoint_in_progress(state, work_item_id, checkpoint_id, start_commit, now), indent=2)
+
+
+def ps9_complete_checkpoint(state, work_item_id, checkpoint_id, registry, now, repo_root="."):
+    return _g5c_in_fixed_tmp(lambda: _ps9_json.dumps(ws.complete_checkpoint(
+        state, work_item_id, checkpoint_id, registry, now, repo_root=Path(repo_root)), indent=2))
+
+
+def ps9_enter_self_reviewing_implementation(state, work_item_id, registry, now):
+    try:
+        new_state = ws.enter_self_reviewing_implementation(state, work_item_id, registry, now)
+    except ws.IncompleteCheckpointsForSelfReviewError as exc:
+        return {"raised": "%s: %s" % (type(exc).__name__, exc),
+                "outstanding_checkpoint_id": exc.outstanding_checkpoint_id}
+    return {"same": new_state is state, "state": _ps9_json.dumps(new_state, indent=2)}
 
 
 # --- workflow_protocol (port step 6, slice P4) -------------------------------

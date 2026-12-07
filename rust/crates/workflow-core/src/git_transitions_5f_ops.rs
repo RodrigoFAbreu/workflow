@@ -42,7 +42,7 @@ fn git_text(git: &dyn GitRunner, root: &str, args: &[&str]) -> Option<String> {
 }
 
 /// `_g5f_frame`: the result or the failure, then the observation.
-fn g5f_frame(
+pub(crate) fn g5f_frame(
     git: &dyn GitRunner,
     root: &str,
     result: Result<Value, Error>,
@@ -100,9 +100,9 @@ fn g5f_frame(
 /// The canned `run` of the forge ops (the wrappers' `_g5f_forge`): `fails` refuses the first
 /// call, `stdout` answers it; a later call (the owner-type query) refuses with `owner_fails`,
 /// else answers `owner_stdout`, else `stdout`. Every call is recorded.
-struct Canned {
-    spec: Map<String, Value>,
-    seen: RefCell<Vec<Value>>,
+pub(crate) struct Canned {
+    pub(crate) spec: Map<String, Value>,
+    pub(crate) seen: RefCell<Vec<Value>>,
 }
 
 impl GhRunner for Canned {
@@ -478,7 +478,7 @@ pub fn dispatch(
             );
             frame(".", out.map(Value::Bool), false)
         }
-        _ => return crate::state_io_ops::dispatch(op, args, kwargs),
+        _ => return crate::git_transitions_5g_ops::dispatch(op, args, kwargs),
     };
     Ok(Some(fr))
 }

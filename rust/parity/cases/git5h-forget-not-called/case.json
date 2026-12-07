@@ -1,0 +1,31 @@
+{
+  "id": "git5h-forget-not-called",
+  "kind": "function",
+  "description": "forget-not-called",
+  "function": {
+    "python": "parity_wrappers.g5h_forget_inherited_guard_locks",
+    "rust_op": "git.forget_inherited_guard_locks",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "publish": [
+      {
+        "lease_id": "p1",
+        "holder_owner_token": "tok",
+        "stage": "plan",
+        "step": "step-5-declaration-pin",
+        "step_class": "ordinary",
+        "acquired_at": "2026-01-01T00:00:02Z"
+      }
+    ],
+    "forget": false
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

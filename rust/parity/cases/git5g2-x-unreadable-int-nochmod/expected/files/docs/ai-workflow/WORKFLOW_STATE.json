@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "active_work_item_id": "wi",
+  "work_items": {
+    "wi": {
+      "work_item_id": "wi",
+      "work_item_type": "process",
+      "governing_workflow_version": "2.2",
+      "phase": "AMENDING_PLAN",
+      "plan_path": "docs/plan.md",
+      "registry_path": "docs/registry.json",
+      "base_commit": "v0",
+      "plan_revision": 3,
+      "plan_approval": {
+        "status": "SUPERSEDED",
+        "approved_review_content_id": "1010c9a7c518727be6a3f4d8ad6d5bb7ab86646bbffdcd71850db816538c90bf",
+        "basis": "EXTERNAL_APPROVE"
+      },
+      "checkpoints": {
+        "CP1": {
+          "status": "COMPLETE"
+        }
+      },
+      "current_checkpoint_id": null,
+      "amendment_history": [
+        5,
+        {
+          "amendment_id": "1",
+          "requested_at": "2026-06-07T08:09:10Z",
+          "requested_from_phase": "IMPLEMENTING",
+          "reason": "r",
+          "superseded_plan_revision": 3,
+          "superseded_plan_approval": {
+            "status": "CURRENT",
+            "approved_review_content_id": "1010c9a7c518727be6a3f4d8ad6d5bb7ab86646bbffdcd71850db816538c90bf",
+            "basis": "EXTERNAL_APPROVE"
+          },
+          "checkpoints_snapshot": {
+            "CP1": {
+              "status": "COMPLETE"
+            }
+          },
+          "pre_amendment_approval_commit": "21d66e136707dd17c48004a4b6bc08a7f159ea0d",
+          "resolved_at_plan_revision": null
+        }
+      ],
+      "state_revision": 5,
+      "last_transition": "2026-06-07T08:09:10Z",
+      "amendment_base_commit": "a452c531b0ad82b96033bc683d71b55029bf1460",
+      "consumed_plan_review_content_ids": [
+        "1010c9a7c518727be6a3f4d8ad6d5bb7ab86646bbffdcd71850db816538c90bf"
+      ],
+      "plan_review_binding": {
+        "status": "CONSUMED",
+        "at": "2026-06-07T08:09:10Z",
+        "consumed": {
+          "review_content_id": "1010c9a7c518727be6a3f4d8ad6d5bb7ab86646bbffdcd71850db816538c90bf",
+          "plan_revision": 3,
+          "legacy": false
+        },
+        "published": null,
+        "bound": null
+      }
+    }
+  }
+}

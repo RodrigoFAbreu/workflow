@@ -1,0 +1,37 @@
+{
+  "id": "ps5k-primitive-held-raise-inside",
+  "kind": "function",
+  "description": "raise-inside",
+  "function": {
+    "python": "parity_wrappers.ps9__primitive_held",
+    "rust_op": "pure_state._primitive_held",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "with": [
+          "5",
+          "/r/.git/wf/checkpoint-guard"
+        ],
+        "body": [
+          {
+            "snap": true
+          },
+          {
+            "raise": "boom"
+          },
+          {
+            "snap": true
+          }
+        ]
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

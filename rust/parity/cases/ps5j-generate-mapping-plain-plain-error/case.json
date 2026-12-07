@@ -1,0 +1,40 @@
+{
+  "id": "ps5j-generate-mapping-plain-plain-error",
+  "kind": "function",
+  "description": "plain-error",
+  "function": {
+    "python": "workflow_state.generate_mapping",
+    "rust_op": "pure_state.generate_mapping",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    {
+      "R1": {
+        "checkpoint_ids": [
+          "A"
+        ]
+      }
+    }
+  ],
+  "kwargs": {
+    "registry": {
+      "checkpoints": [
+        {
+          "id": "A"
+        },
+        {
+          "id": "B",
+          "depends_on": [
+            "A"
+          ]
+        }
+      ]
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

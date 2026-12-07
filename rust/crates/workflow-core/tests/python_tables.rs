@@ -288,6 +288,7 @@ fn spot_checked_constants() {
 fn the_skip_list_is_pinned() {
     // Not ported on purpose: three mutable lock variables, the function-valued dict, and the
     // three class aliases (the exception table covers those).
+    // The pre-flight table holds functions; its key set has its own test below.
     let Some((ok, out)) = generate("gen_workflow_state_tables.py", &["--skipped"]) else {
         return;
     };
@@ -309,6 +310,45 @@ fn the_skip_list_is_pinned() {
             "InvalidGatePolicyError",
         ]
     );
+}
+
+#[test]
+fn the_completion_pre_flight_key_set_is_the_live_one() {
+    // `_PRE_CHECKPOINT_COMPLETION_PRE_FLIGHT` is on the skip list above (its values are
+    // functions); the ids it holds are the key set the Rust table copies by hand.
+    let root = repo();
+    if !root.join("scripts/workflow_state.py").exists() {
+        eprintln!("skipped: scripts/workflow_state.py not found");
+        return;
+    }
+    let out = match Command::new("python3")
+        .env("PYTHONDONTWRITEBYTECODE", "1")
+        .current_dir(&root)
+        .args([
+            "-c",
+            "import json, sys; sys.path.insert(0, 'scripts'); import workflow_state as w; \
+             print(json.dumps(list(w._PRE_CHECKPOINT_COMPLETION_PRE_FLIGHT)))",
+        ])
+        .output()
+    {
+        Ok(o) => o,
+        Err(e) => {
+            eprintln!("skipped: python3 not runnable: {e}");
+            return;
+        }
+    };
+    assert!(
+        out.status.success(),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let live: Vec<String> = serde_json::from_slice(&out.stdout).unwrap();
+    let ported: Vec<String> =
+        workflow_core::pure_state::checkpoint_transitions::PRE_CHECKPOINT_COMPLETION_PRE_FLIGHT
+            .iter()
+            .map(|id| id.to_string())
+            .collect();
+    assert_eq!(ported, live);
 }
 
 #[test]

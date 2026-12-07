@@ -1,0 +1,20 @@
+{
+  "id": "ps5i-find-governing-version-occurrences-ctx-after-cmd-apply-word",
+  "kind": "function",
+  "description": "ctx-after-cmd-apply-word",
+  "function": {
+    "python": "parity_wrappers.ps7_find_governing_version_occurrences",
+    "rust_op": "pure_state.find_governing_version_occurrences",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "doc.md",
+    "Versions \"1\" and \"2.1\" are named by /apply-plan-reviewer."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -156,7 +156,7 @@ pub fn validate_work_item_id(value: &Value) -> Fallible<()> {
     if ok {
         Ok(())
     } else {
-        Err(err("InvalidWorkItemIdError", py_str_value(value)))
+        Err(err("InvalidWorkItemIdError", py_str_value(value)).with_args_repr(py_repr_value(value)))
     }
 }
 
@@ -164,7 +164,8 @@ pub fn validate_work_item_id(value: &Value) -> Fallible<()> {
 pub fn validate_work_item_type(value: &Value) -> Fallible<()> {
     match value.as_str() {
         Some(s) if c::WORK_ITEM_TYPES.contains(&s) => Ok(()),
-        _ => Err(err("InvalidWorkItemTypeError", py_str_value(value))),
+        _ => Err(err("InvalidWorkItemTypeError", py_str_value(value))
+            .with_args_repr(py_repr_value(value))),
     }
 }
 

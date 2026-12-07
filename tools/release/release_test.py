@@ -2474,7 +2474,7 @@ def _expression(expr: str, context: dict):
     `&&`, `||` and parentheses: every `if:` and `with:` expression of ci.yml and the gate.
     `&&` and `||` return an operand, as in Actions. Anything else is refused."""
     out = []
-    for token in re.findall(r"'[^']*'|&&|\|\||==|!=|!|\(|\)|[A-Za-z_][\w.-]*|\S", expr):
+    for token in re.findall(r"'[^']*'|&&|\|\||==|!=|!|\(|\)|[A-Za-z_][\w.-]*|\d+|\S", expr):
         if token == "&&":
             out.append(" and ")
         elif token == "||":
@@ -2485,6 +2485,8 @@ def _expression(expr: str, context: dict):
             out.append(token)
         elif token in ("true", "false"):
             out.append(token.title())
+        elif token.isdigit():
+            out.append(token)
         elif token == "always":
             out.append("_always")
         elif re.fullmatch(r"(github|inputs|needs)\.[\w.-]+", token):
@@ -3413,35 +3415,97 @@ class RustWorkflowTest(unittest.TestCase):
                       "          name: parity-report-${{ matrix.shard }}\n"
                       "          path: ${{ runner.temp }}/parity-reports/\n"
                       "          if-no-files-found: error\n", job)
+        self.assertIn("          FULL: ${{ needs.changes.outputs.parity-full }}\n", job)
+        # Two commits, for `parity.py changed HEAD^1 HEAD` on a pull request's merge ref.
+        self.assertIn("      - uses: actions/checkout@v4\n        with:\n          fetch-depth: 2\n", job)
         script = _step_script(job, "Parity shard")
         self.assertIn('python3 rust/parity/parity.py "$command" rust/parity/cases '
-                      '--shard "$SHARD/$SHARDS" \\\n'
+                      '--shard "$SHARD/$SHARDS" "${selection[@]}" \\\n'
                       '    --jobs "$(nproc)" --require-rust --report "$reports/$command-$SHARD.json" '
                       '|| status=1\n',
                       script)
+        self.assertIn('echo "parity.py $command: $((SECONDS - start)) s"\n', script)
         self.assertNotIn("|| true", script)
         # Run the step with a stand-in python3: `both` and `check` both run, in that order, on
-        # this shard's slice, and a failure of either fails the step.
+        # this shard's slice, and a failure of either fails the step. `both` runs every case
+        # unless FULL is exactly false; then `changed` selects its cases first, and a failure
+        # to select fails the step before anything runs.
         with tempfile.TemporaryDirectory() as tmp:
             bin_dir = Path(tmp) / "bin"
             bin_dir.mkdir()
             (bin_dir / "python3").write_text(
                 '#!/bin/bash\necho "$*" >> "$LOG"\n[ "$2" != "$FAIL" ]\n')
             (bin_dir / "python3").chmod(0o755)
-            for fail, code in (("", 0), ("both", 1), ("check", 1)):
-                with self.subTest(fail=fail):
-                    log = Path(tmp) / f"log-{fail}"
+            selected = f"--cases-from {re.escape(tmp)}/live-cases.txt "
+            for full, fail, code in (("true", "", 0), ("", "", 0), ("true", "both", 1),
+                                     ("true", "check", 1), ("false", "", 0), ("false", "both", 1),
+                                     ("false", "check", 1), ("false", "changed", 1)):
+                with self.subTest(full=full, fail=fail):
+                    log = Path(tmp) / f"log-{full}-{fail}"
                     proc = subprocess.run(
                         ["bash", "-eo", "pipefail", "-c", script], capture_output=True, text=True,
                         env=dict(os.environ, PATH=f"{bin_dir}:{os.environ['PATH']}", LOG=str(log),
-                                 FAIL=fail, SHARD="2", SHARDS="3", RUNNER_TEMP=tmp))
+                                 FAIL=fail, FULL=full, SHARD="2", SHARDS="3", RUNNER_TEMP=tmp))
                     self.assertEqual(proc.returncode, code, proc.stdout + proc.stderr)
                     calls = log.read_text().splitlines()
+                    if full == "false":
+                        self.assertEqual(calls[0], "rust/parity/parity.py changed HEAD^1 HEAD "
+                                                   f"rust/parity/cases --out {tmp}/live-cases.txt")
+                        calls = calls[1:]
+                        if fail == "changed":
+                            self.assertEqual(calls, [])
+                            continue
                     self.assertEqual([c.split()[1] for c in calls], ["both", "check"])
                     for call, command in zip(calls, ("both", "check")):
+                        subset = selected if command == "both" and full == "false" else ""
                         self.assertRegex(call, rf"^rust/parity/parity.py {command} rust/parity/cases "
-                                               rf"--shard 2/3 --jobs \d+ --require-rust --report "
+                                               rf"--shard 2/3 {subset}--jobs \d+ --require-rust --report "
                                                rf"{re.escape(tmp)}/parity-reports/{command}-2.json$")
+                        self.assertIn(f"parity.py {command}: ", proc.stdout)
+
+    def test_the_shards_timeout_follows_what_both_runs(self):
+        expression = "needs.changes.outputs.parity-full == 'false' && 30 || 60"
+        self.assertIn("\n    timeout-minutes: ${{ " + expression + " }}\n", self.job("parity"))
+        # 60 minutes unless `both` runs on a subset, whatever else `changes` reported.
+        for full, minutes in (("false", 30), ("true", 60), (None, 60), ("", 60)):
+            self.assertEqual(_expression(expression, {"needs.changes.outputs.parity-full": full}),
+                             minutes)
+
+    def test_changes_decides_whether_both_runs_every_case(self):
+        job = self.job("changes")
+        self.assertIn("      parity-full: ${{ steps.parity.outputs.parity-full }}\n", job)
+        script = _step_script(job, "Decide which parity cases run live")
+        with tempfile.TemporaryDirectory() as tmp:
+            bin_dir = Path(tmp) / "bin"
+            bin_dir.mkdir()
+            # A stand-in parity.py `changed`: prints $SCOPE, or fails when it is "fail".
+            (bin_dir / "python3").write_text(
+                '#!/bin/bash\necho "$*" >> "$LOG"\n[ "$SCOPE" != fail ] || exit 2\necho "$SCOPE"\n')
+            (bin_dir / "python3").chmod(0o755)
+            for event, all_, scope, full, asks in (
+                    ("pull_request", "false", "changed", "false", True),
+                    ("pull_request", "", "changed", "false", True),
+                    ("pull_request", "false", "all", "true", True),
+                    ("pull_request", "false", "fail", "true", True),
+                    ("pull_request", "true", "changed", "true", False),
+                    ("push", "true", "changed", "true", False),
+                    ("schedule", "", "changed", "true", False),
+                    ("workflow_dispatch", "false", "changed", "true", False)):
+                with self.subTest(event=event, all=all_, scope=scope):
+                    log, output = Path(tmp) / "log", Path(tmp) / "output"
+                    for path in (log, output):
+                        path.write_text("")
+                    proc = subprocess.run(
+                        ["bash", "-eo", "pipefail", "-c", script], capture_output=True, text=True,
+                        env=dict(os.environ, PATH=f"{bin_dir}:{os.environ['PATH']}", LOG=str(log),
+                                 SCOPE=scope, EVENT_NAME=event, ALL=all_, RUNNER_TEMP=tmp,
+                                 GITHUB_OUTPUT=str(output)))
+                    self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+                    self.assertEqual(output.read_text(), f"parity-full={full}\n")
+                    self.assertEqual(log.read_text(),
+                                     "rust/parity/parity.py changed HEAD^1 HEAD rust/parity/cases "
+                                     f"--out {tmp}/live-cases.txt\n" if asks else "")
+                    self.assertEqual("::warning::" in proc.stdout, scope == "fail" and asks)
 
     def test_the_verdict_checks_the_shards_covered_the_corpus(self):
         job = self.job("verdict")
@@ -3456,10 +3520,41 @@ class RustWorkflowTest(unittest.TestCase):
                       "        if: needs.parity.result == 'success'\n        with:\n"
                       "          pattern: parity-report-*\n          merge-multiple: true\n"
                       "          path: ${{ runner.temp }}/parity-reports\n", job)
+        self.assertIn("      - uses: actions/checkout@v4\n"
+                      "        if: needs.parity.result == 'success'\n        with:\n"
+                      "          fetch-depth: 2\n", job)
         self.assertIn("      - name: Every parity case ran exactly once\n"
-                      "        if: needs.parity.result == 'success'\n"
-                      '        run: python3 rust/parity/parity.py coverage "$RUNNER_TEMP/parity-reports" '
-                      "rust/parity/cases\n", job)
+                      "        if: needs.parity.result == 'success'\n        env:\n"
+                      "          FULL: ${{ needs.changes.outputs.parity-full }}\n", job)
+        script = _step_script(job, "Every parity case ran exactly once")
+        # Every case for both commands unless `both` ran on a subset; then `check` over every
+        # case and `both` over the cases `changed` selects, recomputed here. Either coverage
+        # failing fails the step.
+        with tempfile.TemporaryDirectory() as tmp:
+            bin_dir = Path(tmp) / "bin"
+            bin_dir.mkdir()
+            (bin_dir / "python3").write_text(
+                '#!/bin/bash\necho "$*" >> "$LOG"\n'
+                'case "$*" in *"$FAIL"*) [ -z "$FAIL" ] || exit 1;; esac\n')
+            (bin_dir / "python3").chmod(0o755)
+            reports = f"{tmp}/parity-reports"
+            whole = [f"rust/parity/parity.py coverage {reports} rust/parity/cases"]
+            subset = [f"rust/parity/parity.py changed HEAD^1 HEAD rust/parity/cases --out {tmp}/live-cases.txt",
+                      f"rust/parity/parity.py coverage {reports} rust/parity/cases --commands check",
+                      f"rust/parity/parity.py coverage {reports} rust/parity/cases --commands both "
+                      f"--cases-from {tmp}/live-cases.txt"]
+            for full, fail, code, calls in (
+                    ("true", "", 0, whole), ("", "", 0, whole), ("true", "coverage", 1, whole),
+                    ("false", "", 0, subset), ("false", "changed", 1, subset[:1]),
+                    ("false", "check", 1, subset), ("false", "both", 1, subset)):
+                with self.subTest(full=full, fail=fail):
+                    log = Path(tmp) / f"log-{full}-{fail}"
+                    proc = subprocess.run(
+                        ["bash", "-eo", "pipefail", "-c", script], capture_output=True, text=True,
+                        env=dict(os.environ, PATH=f"{bin_dir}:{os.environ['PATH']}", LOG=str(log),
+                                 FAIL=fail, FULL=full, RUNNER_TEMP=tmp))
+                    self.assertEqual(proc.returncode, code, proc.stdout + proc.stderr)
+                    self.assertEqual(log.read_text().splitlines(), calls)
         condition = "needs.parity.result == 'success'"
         for result, runs in (("success", True), ("skipped", False), ("failure", False),
                              ("cancelled", False)):
@@ -4761,7 +4856,7 @@ class RetentionArchiveReleaseTest(unittest.TestCase):
     """Release 2.21.0 (retention-archive): what stays true of it once a later release
     is current -- the unchanged counts, the record sentences and the release-history
     row. The current version, constant, digests, pages' "Last checked with" lines
-    and posture are pinned by the current release's class (2.29.19)."""
+    and posture are pinned by the current release's class (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py",
@@ -4809,7 +4904,7 @@ class RetentionRemovalReleaseTest(unittest.TestCase):
     """Release 2.22.0 (retention-removal): what stays true of it once a later release
     is current -- the counts, the record sentences and the release-history row. The
     current version, constant, digests, pages' "Last checked with" lines and posture
-    are pinned by the current release's class (2.29.19)."""
+    are pinned by the current release's class (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py",
@@ -4904,7 +4999,7 @@ class RetentionPruneReleaseTest(unittest.TestCase):
     """Release 2.24.0 (retention-prune): what stays true of it once a later release
     is current -- the record sentences and the release-history row. The current
     version, constant, counts, digests, pages' "Last checked with" lines and posture
-    are pinned by the current release's class (2.29.19)."""
+    are pinned by the current release's class (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py",
@@ -4941,7 +5036,7 @@ class PruneArchivesCommandReleaseTest(unittest.TestCase):
     """Release 2.25.0 (retention-prune-command): what stays true of it once a later release
     is current -- the added command record, the record sentences and the release-history
     row. The current version, constant, counts, digests, pages' "Last checked with" lines
-    and posture are pinned by the current release's class (2.29.19)."""
+    and posture are pinned by the current release's class (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/COMMAND_FILES.md",
                "docs/ai-workflow/ORCHESTRATION_PROTOCOL.md",
@@ -4986,7 +5081,7 @@ class RetentionLstatErrorsReleaseTest(unittest.TestCase):
     """Release 2.25.1 (retention-lstat-errors): its changed records carry its sentence and
     the release-history row says what it did. The version, the release constant, the counts,
     the digests, the downgrade posture and the pages' "Last checked with" lines are pinned by
-    the current release's class (2.29.19)."""
+    the current release's class (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py",
@@ -5024,7 +5119,7 @@ class RetentionPolishReleaseTest(unittest.TestCase):
     """Release 2.25.2 (retention-polish): its changed records carry its sentence and the
     release-history rows say what it did. The version, the release constant, the counts,
     the digests, the downgrade posture and the "Last checked with" line are pinned by the
-    current release's class (2.29.19)."""
+    current release's class (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/WORKFLOW_V2_1_OPERATOR_REFERENCE.md",
                "scripts/workflow_integration_test.py",
@@ -5068,7 +5163,7 @@ class CiLatestCheckRunReleaseTest(unittest.TestCase):
     """Release 2.25.3 (ci-latest-check-run): its changed records carry its sentence and the
     release-history rows say what it did. The version, the release constant, the counts,
     the digests, the downgrade posture and the "Last checked with" line are pinned by the
-    current release's class (2.29.19)."""
+    current release's class (2.29.20)."""
 
     CHANGED = ("scripts/workflow_forge.py", "scripts/workflow_gate_policy_test.py",
                "docs/ai-workflow/GATE_POLICY.md",
@@ -5107,7 +5202,7 @@ class CheckTimeByValueReleaseTest(unittest.TestCase):
     """Release 2.25.4 (check-time-by-value): its changed records carry its sentence and the
     release-history rows say what it did. The version, the release constant, the counts,
     the digests, the downgrade posture and the "Last checked with" line are pinned by the
-    current release's class (2.29.19)."""
+    current release's class (2.29.20)."""
 
     CHANGED = ("scripts/workflow_forge.py", "scripts/workflow_gate_policy_test.py",
                "docs/ai-workflow/GATE_POLICY.md",
@@ -5146,7 +5241,7 @@ class RetentionErrorPathsReleaseTest(unittest.TestCase):
     """Release 2.25.5 (retention-error-paths): its changed records carry its sentence and the
     release-history rows say what it did. The version, the release constant, the counts,
     the digests, the downgrade posture and the "Last checked with" line of the history are
-    pinned by the current release's class (2.29.19); `docs/exit-codes.md` is pinned by it too."""
+    pinned by the current release's class (2.29.20); `docs/exit-codes.md` is pinned by it too."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py",
@@ -5185,7 +5280,7 @@ class RetentionReportUnreadableReleaseTest(unittest.TestCase):
     """Release 2.25.6 (retention-report-unreadable): its changed records carry its sentence and
     the release-history rows say what it did. The version, the release constant, the counts,
     the digests, the downgrade posture and the "Last checked with" line of the history are
-    pinned by the current release's class (2.29.19); `docs/RETENTION.md` is pinned by it too."""
+    pinned by the current release's class (2.29.20); `docs/RETENTION.md` is pinned by it too."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py",
@@ -5226,7 +5321,7 @@ class UnclassifiedPathMessageReleaseTest(unittest.TestCase):
     """Release 2.25.7 (unclassified-path-message): its changed records carry its sentence and
     the release-history rows say what it did. The version, the release constant, the counts,
     the digests, the downgrade posture and the "Last checked with" line of the history are
-    pinned by the current release's class (2.29.19)."""
+    pinned by the current release's class (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py", "scripts/workflow_fingerprint.py",
@@ -5264,7 +5359,7 @@ class AcceptancePlainCommandReleaseTest(unittest.TestCase):
     """Release 2.26.0 (acceptance-plain-command): its changed records carry its sentence and
     the release-history rows say what it did. The version, the release constant, the counts,
     the digests, the downgrade posture and the "Last checked with" lines are pinned by the
-    current release's class (2.29.19)."""
+    current release's class (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py", "scripts/workflow_gate_policy_test.py",
@@ -5301,7 +5396,7 @@ class AcceptanceCompletionCommandReleaseTest(unittest.TestCase):
     """Release 2.27.0 (acceptance-completion-command): its changed records carry its sentence and
     the release-history rows say what it did. The version, the release constant, the counts,
     the digests, the downgrade posture and the "Last checked with" lines are pinned by the
-    current release's class (2.29.19)."""
+    current release's class (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py", "scripts/workflow_gate_policy_test.py",
@@ -5338,7 +5433,7 @@ class AcceptanceFindingsFloorReleaseTest(unittest.TestCase):
     """Release 2.28.0 (acceptance-findings-floor): its changed records carry its sentence and
     the release-history rows say what it did. The version, the release constant, the counts,
     the digests, the downgrade posture and the "Last checked with" lines are pinned by the
-    current release's class (2.29.19)."""
+    current release's class (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py", "scripts/workflow_gate_policy_test.py",
@@ -5486,7 +5581,7 @@ class PlainCommandMalformedStateReleaseTest(unittest.TestCase):
     """Release 2.29.2 (plain-command-malformed-state): the counts, the digests, the rationale
     sentences, the refusal-row wording of docs/exit-codes.md and the release-history row. The
     version, the release constant, the downgrade posture, the suite counts and the pages' "Last
-    checked with" lines are pinned by the current release's class (2.29.19)."""
+    checked with" lines are pinned by the current release's class (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py", "scripts/workflow_gate_policy_test.py",
@@ -5542,7 +5637,7 @@ class WordingPassPlainCommandsReleaseTest(unittest.TestCase):
     sentences, the corrected wording of the exit-code and common-problems pages, the protocol
     document's constraint and the release-history row. The version, the release constant, the
     downgrade posture, the suite counts and the pages' "Last checked with" lines (the common
-    problems page's excepted) are pinned by the current release's class (2.29.19)."""
+    problems page's excepted) are pinned by the current release's class (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "docs/ai-workflow/REVIEW_PROTOCOL.md",
                "docs/ai-workflow/audit/WORKFLOW_DEFECT_LEDGER.md", "scripts/workflow_protocol.py",
@@ -5722,7 +5817,7 @@ class BundleRevisionSectionsReleaseTest(unittest.TestCase):
     """Release 2.29.6 (bundle-revision-sections): its changed records carry its sentence, the
     protocol document's constraint and the release-history row. The version, the release
     constant, the counts, the digests, the downgrade posture, the suite counts and the history
-    page's "Last checked with" line are pinned by the current release's class (2.29.19)."""
+    page's "Last checked with" line are pinned by the current release's class (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "docs/ai-workflow/REVIEW_PROTOCOL.md",
                ".claude/commands/milestone-implement.md",
@@ -5768,7 +5863,7 @@ class RetentionTestPinsReleaseTest(unittest.TestCase):
     """Release 2.29.7 (retention-test-pins): its changed records carry its sentence, the
     protocol document's constraint and the release-history row. The version, the release
     constant, the counts, the digests, the downgrade posture, the suite counts and the history
-    page's "Last checked with" line are pinned by the current release's class (2.29.19)."""
+    page's "Last checked with" line are pinned by the current release's class (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py",
@@ -5810,7 +5905,7 @@ class CommandWordingPinsReleaseTest(unittest.TestCase):
     """Release 2.29.8 (command-wording-pins): its changed records carry its sentence, the
     protocol document's constraint and the release-history row. The version, the release
     constant, the counts, the digests, the downgrade posture, the suite counts and the history
-    page's "Last checked with" line are pinned by the current release's class (2.29.19)."""
+    page's "Last checked with" line are pinned by the current release's class (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py",
@@ -5857,7 +5952,7 @@ class GatePolicyTestPinsReleaseTest(unittest.TestCase):
     """Release 2.29.9 (gate-policy-test-pins): its changed records carry its sentence, the
     protocol document's constraint and the release-history row. The version, the release
     constant, the counts, the digests, the downgrade posture, the suite counts and the history
-    page's "Last checked with" line are pinned by the current release's class (2.29.19)."""
+    page's "Last checked with" line are pinned by the current release's class (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py",
@@ -5902,7 +5997,7 @@ class RetentionIndexFdCloseReleaseTest(unittest.TestCase):
     """Release 2.29.10 (retention-index-fd-close): its changed records carry its sentence, the
     protocol document's constraint and the release-history row. The version, the release
     constant, the counts, the digests, the downgrade posture, the suite counts and the history
-    page's "Last checked with" line are pinned by the current release's class (2.29.19)."""
+    page's "Last checked with" line are pinned by the current release's class (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py",
@@ -5945,7 +6040,7 @@ class PayloadTestHardeningOneReleaseTest(unittest.TestCase):
     """Release 2.29.11 (payload-test-hardening-1): its changed records carry its sentence, the
     protocol document's constraint and the release-history row. The version, the release
     constant, the counts, the digests, the downgrade posture, the suite counts and the history
-    page's "Last checked with" line are pinned by the current release's class (2.29.19)."""
+    page's "Last checked with" line are pinned by the current release's class (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py", "scripts/workflow_integration_test.py",
@@ -5988,7 +6083,7 @@ class PayloadPolishBatchReleaseTest(unittest.TestCase):
     """Release 2.29.12 (payload-polish-batch): its changed records carry its sentence, the
     protocol document's constraint and the release-history row. The version, the release
     constant, the counts, the digests, the downgrade posture, the suite counts and the history
-    page's "Last checked with" line are pinned by the current release's class (2.29.19)."""
+    page's "Last checked with" line are pinned by the current release's class (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py", "scripts/workflow_state.py",
@@ -6033,7 +6128,7 @@ class PayloadPolishTwoReleaseTest(unittest.TestCase):
     regular-file sentence of the retention page, the roadmap row and the release-history row.
     The version, the release constant, the counts, the digests, the downgrade posture, the
     suite counts, the "Last checked with" lines of the history and retention pages and the
-    protocol list line are pinned by the current release's class (2.29.19)."""
+    protocol list line are pinned by the current release's class (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py", "scripts/workflow_state.py",
@@ -6096,7 +6191,7 @@ class PayloadPolishThreeReleaseTest(unittest.TestCase):
     checked with" line, the roadmap row and the release-history row. The version, the release
     constant, the counts, the digests, the downgrade posture, the suite counts, the history
     page's "Last checked with" line and the protocol list line are pinned by the current
-    release's class (2.29.19)."""
+    release's class (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py", "scripts/workflow_state.py",
@@ -6152,7 +6247,7 @@ class PayloadPolishFourReleaseTest(unittest.TestCase):
     protocol document's constraint, the roadmap row and the release-history row. The version,
     the release constant, the counts, the digests, the downgrade posture, the suite counts, the
     history page's "Last checked with" line and the protocol list line are pinned by the
-    current release's class (2.29.19)."""
+    current release's class (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py",
@@ -6198,7 +6293,7 @@ class PayloadPolishFiveReleaseTest(unittest.TestCase):
     protocol document's constraint, the roadmap row and the release-history row. The version,
     the release constant, the counts, the digests, the downgrade posture, the suite counts, the
     history page's "Last checked with" line and the protocol list line are pinned by the
-    current release's class (2.29.19)."""
+    current release's class (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py", "scripts/workflow_integration_test.py",
@@ -6244,7 +6339,7 @@ class GuardAndNitsReleaseTest(unittest.TestCase):
     protocol document's constraint, the roadmap row and the release-history row. The version,
     the release constant, the counts, the digests, the downgrade posture, the suite counts, the
     history page's "Last checked with" line and the protocol list line are pinned by the
-    current release's class (2.29.19)."""
+    current release's class (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "scripts/workflow_protocol.py",
                "scripts/workflow_protocol_test.py", "scripts/workflow_state_test.py")
@@ -6290,7 +6385,7 @@ class ContextFilesContainmentReleaseTest(unittest.TestCase):
     protocol's copy rules and the release-history row. The version, the release constant, the
     counts, the digests, the downgrade posture, the suite counts, the history page's "Last
     checked with" line and the protocol list line are pinned by the current release's class
-    (2.29.19)."""
+    (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/ORCHESTRATION_PROTOCOL.md", "docs/ai-workflow/REVIEW_PROTOCOL.md",
                "scripts/prepare-ai-review.sh", "scripts/workflow_fingerprint_generalization_test.py",
@@ -6334,10 +6429,11 @@ class ContextFilesContainmentReleaseTest(unittest.TestCase):
 
 
 class ReviewAttributionReleaseTest(unittest.TestCase):
-    """Release 2.29.19 (review-attribution, a severe hotfix outside the roadmap): the version,
-    the release constant, the counts, the digests, the downgrade posture, the suite counts, the
-    "Last checked with" line of the history page, the protocol document's lines, the gate
-    policy guide's rule and the release-history row."""
+    """Release 2.29.19 (review-attribution, a severe hotfix outside the roadmap): its changed
+    records carry its sentence, the protocol document's constraint, the gate policy guide's
+    rule and the release-history row. The version, the release constant, the counts, the
+    digests, the downgrade posture, the suite counts, the history page's "Last checked with"
+    line and the protocol list line are pinned by the current release's class (2.29.20)."""
 
     CHANGED = ("docs/ai-workflow/GATE_POLICY.md", "docs/ai-workflow/ORCHESTRATION_PROTOCOL.md",
                "scripts/workflow_acceptance_matrix_test.py", "scripts/workflow_forge.py",
@@ -6354,8 +6450,58 @@ class ReviewAttributionReleaseTest(unittest.TestCase):
         return next(line for line in self.history.splitlines()
                     if line.startswith(f"| {version} |"))
 
-    def test_the_release_names_2_29_19_and_adds_no_record(self):
-        self.assertEqual(self.manifest["workflow_version"], "2.29.19")
+    def test_every_record_changed_by_the_release_carries_its_sentence(self):
+        for target in self.CHANGED:
+            with self.subTest(target):
+                record = next(r for r in self.manifest["artifacts"] if r["target_path"] == target)
+                self.assertIn(self.SENTENCE, record["rationale"])
+        others = [r["target_path"] for r in self.manifest["artifacts"]
+                  if self.SENTENCE in r["rationale"]]
+        self.assertEqual(sorted(others), sorted(self.CHANGED))
+
+    def test_the_protocol_document_states_the_constraint(self):
+        doc = (REPO_ROOT / "payload/docs/ai-workflow/ORCHESTRATION_PROTOCOL.md").read_text()
+        self.assertIn("Workflow 2.29.19 changes no flag and no protocol operation either, "
+                      "and the protocol stays `1.5`", doc)
+
+    def test_the_gate_policy_guide_states_the_review_rule(self):
+        doc = (REPO_ROOT / "payload/docs/ai-workflow/GATE_POLICY.md").read_text()
+        for needle in ("A pull-request review counts only when its author has write access",
+                       "isInOrganization", "only the owner's reviews count", "`owner_raw_sha256`"):
+            self.assertIn(needle, doc)
+
+    def test_the_release_history_rows_name_the_release_and_the_way_back(self):
+        for needle in ("write access", "`workflow_forge.py`", "isInOrganization", "`GATE_POLICY.md`",
+                       "Orchestration Protocol 1.5", "2.29.18", "restores the older files",
+                       "nothing needs undoing", "v2.29.19"):
+            self.assertIn(needle, self.row())
+        self.assertNotIn("closes #", self.row())
+        self.assertLess(self.history.index("| 2.29.19 |"), self.history.index("| 2.29.18 |"))
+
+
+class ReviewHeadAndTokenChecksReleaseTest(unittest.TestCase):
+    """Release 2.29.20 (review-head-and-token-checks, a severe hotfix outside the roadmap): the
+    version, the release constant, the counts, the digests, the downgrade posture, the suite
+    counts, the "Last checked with" line of the history page, the protocol document's lines,
+    the gate policy guide's rule and the release-history row."""
+
+    CHANGED = ("docs/ai-workflow/GATE_POLICY.md", "docs/ai-workflow/ORCHESTRATION_PROTOCOL.md",
+               "scripts/workflow_forge.py", "scripts/workflow_gate_policy_test.py",
+               "scripts/workflow_integration_test.py", "scripts/workflow_protocol.py",
+               "scripts/workflow_protocol_test.py", "scripts/workflow_state.py",
+               "scripts/workflow_state_test.py")
+    SENTENCE = "review-head-and-token-checks (workflow-2.29.20)"
+
+    def setUp(self):
+        self.manifest = json.loads((REPO_ROOT / "manifest.json").read_text())
+        self.history = (REPO_ROOT / "docs" / "release-history.md").read_text()
+
+    def row(self, version: str = "2.29.20") -> str:
+        return next(line for line in self.history.splitlines()
+                    if line.startswith(f"| {version} |"))
+
+    def test_the_release_names_2_29_20_and_adds_no_record(self):
+        self.assertEqual(self.manifest["workflow_version"], "2.29.20")
         by_category = {}
         for entry in self.manifest["artifacts"]:
             by_category[entry["category"]] = by_category.get(entry["category"], 0) + 1
@@ -6368,7 +6514,7 @@ class ReviewAttributionReleaseTest(unittest.TestCase):
 
     def test_the_release_constant_is_the_manifest_version(self):
         text = (REPO_ROOT / "payload/scripts/workflow_protocol.py").read_text()
-        self.assertIn('WORKFLOW_RELEASE = "2.29.19"', text)
+        self.assertIn('WORKFLOW_RELEASE = "2.29.20"', text)
         self.assertIn('PROTOCOL_VERSION = "1.5"', text)
 
     def test_every_record_changed_by_the_release_carries_its_sentence(self):
@@ -6389,13 +6535,13 @@ class ReviewAttributionReleaseTest(unittest.TestCase):
         block = self.manifest["manager"]
         self.assertEqual(block["min_manager_version"], "1.13.0")
         posture = block["downgrade_boundary"]["posture"]
-        for needle in ("2.29.19", "2.29.18", "write access", "repository owner",
-                       "collaborator on a user-owned repository", "facts stored before keep validating",
+        for needle in ("2.29.20", "2.29.19", "whose state is the review decision", "32 lowercase hexadecimal characters",
+                       "PlanApprovalJournalUnavailableError", "facts stored before keep validating",
                        "Orchestration Protocol stays 1.5",
-                       "workflow-manager update back to 2.29.18",
+                       "workflow-manager update back to 2.29.19",
                        "restores the older files", "nothing needs undoing",
                        "/release-checkpoint-start", "2.14.0",
-                       "The guidance of 2.29.18 and earlier still applies unchanged",
+                       "The guidance of 2.29.19 and earlier still applies unchanged",
                        "The release tooling and the maintainer documents are not part of the installed release."):
             self.assertIn(needle, posture)
         self.assertIsNone(block["downgrade_boundary"]["undetectable"])
@@ -6408,31 +6554,33 @@ class ReviewAttributionReleaseTest(unittest.TestCase):
                           suites["workflow_integration_test.py"],
                           suites["workflow_state_completion_obligations_test.py"],
                           suites["workflow_acceptance_matrix_test.py"]),
-                         (154, 1252, 440, 385, 322, 453))
+                         (154, 1252, 443, 389, 322, 453))
 
     def test_the_history_page_carries_its_last_checked_line(self):
-        self.assertIn("Last checked with: Workflow 2.29.19.", self.history)
+        self.assertIn("Last checked with: Workflow 2.29.20.", self.history)
 
     def test_the_protocol_document_states_the_constraint(self):
         doc = (REPO_ROOT / "payload/docs/ai-workflow/ORCHESTRATION_PROTOCOL.md").read_text()
-        self.assertIn("Workflow 2.29.19 changes no flag and no protocol operation either, "
+        self.assertIn("Workflow 2.29.20 changes no flag and no protocol operation either, "
                       "and the protocol stays `1.5`", doc)
-        self.assertIn("**Workflow 2.29.17**, **Workflow 2.29.18** and **Workflow 2.29.19** (all protocol `1.5`)", doc)
-        self.assertIn('"workflow_release": "2.29.19"', doc)
+        self.assertIn("**Workflow 2.29.18**, **Workflow 2.29.19** and **Workflow 2.29.20** (all protocol `1.5`)", doc)
+        self.assertIn('"workflow_release": "2.29.20"', doc)
 
     def test_the_gate_policy_guide_states_the_review_rule(self):
         doc = (REPO_ROOT / "payload/docs/ai-workflow/GATE_POLICY.md").read_text()
-        for needle in ("A pull-request review counts only when its author has write access",
-                       "isInOrganization", "only the owner's reviews count", "`owner_raw_sha256`"):
+        for needle in ("Only the latest counted review whose state is the review decision sets the",
+                       "When no counted review carries the decision",
+                       "the pull request is then not approved at any head"):
             self.assertIn(needle, doc)
 
     def test_the_release_history_rows_name_the_release_and_the_way_back(self):
-        for needle in ("write access", "`workflow_forge.py`", "isInOrganization", "`GATE_POLICY.md`",
-                       "Orchestration Protocol 1.5", "2.29.18", "restores the older files",
-                       "nothing needs undoing", "v2.29.19"):
+        for needle in ("`workflow_forge.py`", "`reviewDecision`", "`workflow_state.py`",
+                       "32 lowercase hexadecimal characters", "`PlanApprovalJournalUnavailableError`",
+                       "`GATE_POLICY.md`", "Orchestration Protocol 1.5", "2.29.19", "restores the older files",
+                       "nothing needs undoing", "v2.29.20"):
             self.assertIn(needle, self.row())
         self.assertNotIn("closes #", self.row())
-        self.assertLess(self.history.index("| 2.29.19 |"), self.history.index("| 2.29.18 |"))
+        self.assertLess(self.history.index("| 2.29.20 |"), self.history.index("| 2.29.19 |"))
 
 
 class RoadmapRowPinTest(unittest.TestCase):

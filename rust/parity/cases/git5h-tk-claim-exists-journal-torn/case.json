@@ -1,0 +1,53 @@
+{
+  "id": "git5h-tk-claim-exists-journal-torn",
+  "kind": "function",
+  "description": "tk-claim-exists-journal-torn",
+  "function": {
+    "python": "parity_wrappers.g5h_take_over_plan_approval_transaction",
+    "rust_op": "git.take_over_plan_approval_transaction",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "2026-02-03T04:05:06Z",
+    "take over wi plan-approval transaction owner tok step_seq none"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": ".ai-review/runtime/PLAN_APPROVAL_JOURNAL.json",
+        "text": "{"
+      },
+      {
+        "write": ".ai-review/runtime/PLAN_APPROVAL_JOURNAL.claim.tok",
+        "text": "old"
+      }
+    ],
+    "evidence": {
+      "journal": {
+        "work_item_id": "wi"
+      },
+      "owner_token": "tok",
+      "progress": null,
+      "guard": null
+    }
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

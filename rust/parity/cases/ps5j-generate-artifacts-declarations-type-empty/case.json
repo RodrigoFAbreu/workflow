@@ -1,0 +1,24 @@
+{
+  "id": "ps5j-generate-artifacts-declarations-type-empty",
+  "kind": "function",
+  "description": "type-empty",
+  "function": {
+    "python": "parity_wrappers.ps8_ordered_generate_artifacts_declarations",
+    "rust_op": "pure_state.ordered_generate_artifacts_declarations",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    "docs/plan.md",
+    "docs/registry.json",
+    "docs/mapping.json"
+  ],
+  "kwargs": {
+    "work_item_type": ""
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

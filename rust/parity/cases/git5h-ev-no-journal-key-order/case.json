@@ -1,0 +1,35 @@
+{
+  "id": "git5h-ev-no-journal-key-order",
+  "kind": "function",
+  "description": "ev-no-journal (key order)",
+  "function": {
+    "python": "parity_wrappers.g5h_plan_approval_takeover_evidence",
+    "rust_op": "git.plan_approval_takeover_evidence",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "setup": []
+  },
+  "cwd_tree": false,
+  "env": {
+    "PARITY_KEY_ORDER": "1"
+  },
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}
