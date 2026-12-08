@@ -129,4 +129,35 @@ mod tests {
         );
         assert!(row_predicate("7").is_ok());
     }
+
+    /// The slice of a row by D-023 (`docs/rust-port/DECISIONS.md`): P5b-2 is 7a-9, P5c 10-16, P5d
+    /// 16a-21 and 30a-36, P5e 22-30, P5f 37-40.
+    fn d023_slice(row_id: &str) -> &'static str {
+        let digits = row_id.trim_end_matches(|c: char| c.is_ascii_lowercase());
+        let n: u32 = digits.parse().unwrap();
+        let suffixed = digits.len() != row_id.len();
+        match (n, suffixed) {
+            (7, true) | (8..=9, _) => "P5b-2",
+            (10..=15, _) | (16, false) => "P5c",
+            (16, true) | (17..=21, _) | (30, true) | (31..=36, _) => "P5d",
+            (22..=29, _) | (30, false) => "P5e",
+            (37..=40, _) => "P5f",
+            _ => panic!("row {row_id} belongs to no later slice"),
+        }
+    }
+
+    #[test]
+    fn every_pending_row_names_its_slice() {
+        for (id, slice) in PENDING_ROWS {
+            assert_eq!(*slice, d023_slice(id), "row {id}");
+            let Err(e) = row_predicate(id) else {
+                panic!("row {id} is pending")
+            };
+            assert_eq!(e.class_name(), "NotImplementedError");
+            assert_eq!(
+                e.message(),
+                format!("workflow_protocol._row_{id} is not ported (step 6, slice {slice})")
+            );
+        }
+    }
 }

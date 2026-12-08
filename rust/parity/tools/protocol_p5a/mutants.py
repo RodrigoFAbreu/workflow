@@ -2,7 +2,13 @@
 classes and their kinds, `reached`, `in_call`, the catalogue walk and the row order, the refusal
 mapping, `decide`'s checks and their order, the snapshot and the decision. Value-level (`val-*`):
 the phase, `gv`, identity and default-version comparisons relaxed the way a careless port would
-(trimmed, case-folded, prefix, a trailing newline dropped)."""
+(trimmed, case-folded, prefix, a trailing newline dropped).
+
+`B` is the boundary class: mutants the parity cases cannot see, because every case where Python
+decides past a P5a row is `rust-missing` (its Rust side never runs). They are killed by the Rust
+tests instead: `tests/protocol_next_boundary.rs` (every (phase, gv) pair, clean and with a REJECTED
+marker) and `protocol_rows`'s `every_pending_row_names_its_slice`. run_mutants.py runs those tests
+for the `B` mutants (and the parity cases, which kill none of them)."""
 N = "rust/crates/workflow-core/src/protocol_next.rs"
 R = "rust/crates/workflow-core/src/protocol_rows_p5a.rs"
 RT = "rust/crates/workflow-core/src/protocol_rows.rs"
@@ -151,4 +157,36 @@ M = [
     ("row-7-id-repr", R, "            \"{} is at {}\",\n            py_str_value(&ctx.work_item_id_value()),", "            \"{} is at {}\",\n            py_repr_value(&ctx.work_item_id_value()),"),
     ("publication-wrong-id", R, "            let id = ctx.work_item_id.as_deref().unwrap_or_default();\n            plan_review_publication_status(",
      "            let id = ctx.work_item_id.as_deref().unwrap_or_default().trim();\n            plan_review_publication_status("),
+]
+
+B = [
+    # row 6 blocks with no marker at one phase only
+    ("bnd-row-6-matches-at-applying", R,
+     "    let Some(error) = result.error else {\n        return Ok(None);\n    };\n    let text = error.message();",
+     "    let error = match result.error {\n        Some(e) => e,\n"
+     "        None if ctx.phase.as_str() == Some(\"APPLYING_REVIEW_FEEDBACK\") => {\n"
+     "            Error::workflow(\"BundleRejectedError\", \"ok\")\n        }\n        None => return Ok(None),\n    };\n"
+     "    let text = error.message();"),
+    # row 6 blocks whenever its guard passes
+    ("bnd-row-6-matches-when-ok", R,
+     "    let Some(error) = result.error else {\n        return Ok(None);\n    };\n    let text = error.message();",
+     "    let error = result\n        .error\n        .unwrap_or_else(|| Error::workflow(\"BundleRejectedError\", \"ok\"));\n    let text = error.message();"),
+    # a pending row other than 7a answers a made-up match (a decision Python would not give)
+    ("bnd-pending-answers-except-7a", RT,
+     "    Err(Error::builtin(\n        \"NotImplementedError\",",
+     "    fn fake(_: &mut Context<'_>) -> Result<Option<Match>, Stop> {\n"
+     "        Ok(Some(Match::new(\"plan_needs_authoring\", \"fake\", None)))\n    }\n"
+     "    if row_id != \"7a\" {\n        return Ok(fake);\n    }\n    Err(Error::builtin(\n        \"NotImplementedError\","),
+    # a pending row other than 7a is skipped (the walk goes on to the next row)
+    ("bnd-pending-skipped-except-7a", RT,
+     "    Err(Error::builtin(\n        \"NotImplementedError\",",
+     "    fn skip(_: &mut Context<'_>) -> Result<Option<Match>, Stop> {\n        Ok(None)\n    }\n"
+     "    if row_id != \"7a\" {\n        return Ok(skip);\n    }\n    Err(Error::builtin(\n        \"NotImplementedError\","),
+    # every pending row is skipped
+    ("bnd-pending-skipped", RT,
+     "    Err(Error::builtin(\n        \"NotImplementedError\",",
+     "    fn skip(_: &mut Context<'_>) -> Result<Option<Match>, Stop> {\n        Ok(None)\n    }\n"
+     "    if !slice.is_empty() {\n        return Ok(skip);\n    }\n    Err(Error::builtin(\n        \"NotImplementedError\","),
+    # a pending row's slice name
+    ("bnd-pending-slice-name", RT, "    (\"10\", \"P5c\"),", "    (\"10\", \"P5d\"),"),
 ]

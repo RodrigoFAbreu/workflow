@@ -248,8 +248,10 @@ fn every_condition_function_has_a_module() {
     assert_eq!(condition_function_module("load_config "), None);
 }
 
-/// The two guards' `None`: Python goes on to the next row, which is a later slice's at every pair
-/// where rows 5 and 6 come first, so no parity case shows it; the predicates are called directly.
+/// The two guards' `None`: Python goes on to the next row. Row 5's is visible at `PLANNING` and
+/// `AMENDING_PLAN` on "2.1"/"2.2", where row 7 answers; row 6's only past a later slice's row, so
+/// no parity case shows it and the predicates are called directly (`protocol_next_boundary.rs`
+/// pins every pair).
 #[test]
 fn rows_5_and_6_pass_when_their_guards_pass() {
     use workflow_core::protocol_rows::row_predicate;

@@ -6,7 +6,9 @@ it PASS (or DIVERGED, for a divergence case held to its expected-rust/). The cas
 input/ trees, repository fixtures and chmod maps, so they run through the harness, with
 PARITY_RUST_TARGET at the mutated shim. WORKDIR (outside the repository) receives a copy of this
 checkout's rust/ and scripts/, the selected cases and the mutants' cargo target; the checkout
-itself is never modified. Run it under the D-013 memory cap.
+itself is never modified. The boundary mutants (`mutants.B`) also run the Rust tests that pin the
+boundary (`TESTS` below); a failing test counts as a kill `test:<name>`. Run it under the D-013
+memory cap.
 Usage: run_mutants.py CASESDIR WORKDIR OUT.json [only-mutant-name ...]"""
 import json, os, pathlib, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -21,6 +23,8 @@ WS = work / "mutws"
 TARGET = work / "mut-target"
 CASES = work / "cases"
 REPORT = work / "mut-report.json"
+TESTS = {"protocol_next_boundary": ["--test", "protocol_next_boundary"],
+         "protocol_rows": ["--lib", "protocol_rows::"]}
 NEXT_ACTION_P8 = ["protocol-p8-t-abbrev-work", "protocol-p8-t-abbrev-expect", "protocol-p8-t-repeat-work-item",
                   "protocol-p8-next-action-ok"]
 
@@ -42,7 +46,7 @@ env = dict(os.environ, CARGO_TARGET_DIR=str(TARGET), CARGO_BUILD_JOBS="4")
 
 
 def build():
-    for rel in {m[1] for m in mutants.M}:
+    for rel in {m[1] for m in mutants.M + mutants.B}:
         os.utime(WS / rel, None)
     r = subprocess.run(["cargo", "build", "-q", "-p", "workflow-core", "--bin", "workflow-core-parity-shim",
                         "--bin", "workflow-core-protocol-cli"],
@@ -59,14 +63,25 @@ def killed():
                   if (r[1] if isinstance(r, list) else r["status"]) not in ("PASS", "DIVERGED", "SKIP"))
 
 
+def failing_tests():
+    out = []
+    for test, args in TESTS.items():
+        r = subprocess.run(["cargo", "test", "-q", "-p", "workflow-core", *args], cwd=WS / "rust", env=env,
+                           capture_output=True, timeout=3600)
+        if r.returncode != 0:
+            out.append("test:" + test)
+    return out
+
+
 sync()
 ok, err = build()
 assert ok, err
 base = killed()
 print("control: %d cases differ" % len(base), base[:5], flush=True)
 assert not base
+assert not failing_tests()
 results = {}
-for name, rel, old, new in mutants.M:
+for name, rel, old, new, bnd in [m + (False,) for m in mutants.M] + [m + (True,) for m in mutants.B]:
     if only and name not in only:
         continue
     path = WS / rel
@@ -79,7 +94,7 @@ for name, rel, old, new in mutants.M:
             results[name] = {"build_error": err}
             print(name, "BUILD ERROR", err[:300], flush=True)
         else:
-            k = killed()
+            k = killed() + (failing_tests() if bnd else [])
             results[name] = k
             print(name, len(k), flush=True)
     finally:
