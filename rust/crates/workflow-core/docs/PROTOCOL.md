@@ -865,3 +865,113 @@ unset, so the recordings keep a `/tmp` root.
   as well.
 - `fuzz.py N SEED` (N 20,000, seed 20261206 above) needs the debug binary and prints the mismatch
   and skip counts; wrap it in `timeout`.
+
+## Slice P5b-1: the apply-review-feedback binding
+
+`src/pure_state/apply_binding.rs`, hand-written: the five `workflow_state.py` functions whose only
+production caller is the protocol's `_apply_plan_round` and row 35a (D-021, D-023). Reference:
+`scripts/workflow_state.py` of Workflow 2.29.22 (lines below). The work item is decoded JSON a hand edit
+may have broken (D-011): a wrong type is CPython 3.14's own exception at the same point.
+`publication_status` and `stage` are any decoded value; the work item id, the feedback text and
+`repo_root` are `str`. Nothing writes.
+
+| Python | Rust | notes |
+|---|---|---|
+| `assert_apply_plan_review_feedback` (17975) | `assert_apply_plan_review_feedback(work_item, id, feedback_content, publication_status)` | `"bundle"` unless `governing_workflow_version in TWO_STAGE_PLAN_REVIEW_VERSIONS` (a frozenset: the version is hashed, so a list or a dict is the set-element `TypeError`); then the `Status:` (`parse_review_feedback_binding_fields`) must be `REVISE` (`FeedbackStatusNotApplicableError`, a `BLOCK` naming its two routes), then `"bundle"` unless the publication status is `PUBLISHED_UNBOUND` or `EDIT_IN_PROGRESS` (hashed too); then the shape-checked record's `consumed` fact: none is `FeedbackNotForConsumedContentError` naming the record's status with `str()` (`None` with no record), a legacy marker needs the feedback's `Work item:` to be the id, any other its `review_content_id` to equal the consumed one (`py_eq`). `"durable"` |
+| `_apply_review_bundle_dir` (18047) | `apply_review_bundle_dir(repo_root, id, stage)` | `stage == "plan"` (only that `str`) resolves `stage="plan"` (`.ai-review/<id>/current`), anything else the compatibility rule (`resolve_bundle_dir` without a stage) |
+| `apply_review_feedback_binding_selection` (18053) | `apply_review_feedback_binding_selection(..)` | plan stage: a two-stage version (hashed) and a non-legacy `consumed` fact; any other stage: `gv == "2.2"` and the phase `APPLYING_REVIEW_FEEDBACK` (plain `==`, nothing hashed). Then `Status: REVISE` and a stated `review_content_id` (`parse_review_feedback_header`), then a `work_item_id:` line in `repo_root/<bundle dir>/MANIFEST.md`; any miss is `"bundle"`. A read error of the manifest propagates |
+| `assert_apply_review_feedback_binding` (18084) | `assert_apply_review_feedback_binding(..)` | `stage not in ("plan", "implementation")` (a tuple: `==`) is `ValueError` with the stage's `repr`; then the selection; both raise without attributes. Inside Python's `try`, the content branch or the bundle branch (`compute_bundle_id`, then `assert_feedback_matches_bundle_value` with the item's `base_commit` subscripted, `KeyError` when absent); any error raised there gets `binding` (`Attr::Str`) and `bundle_id` (`Attr::OptStr`: the recomputed id once the bundle branch computed it, else `None`, always `None` for the content branch) through `WorkflowError::set_attr` |
+| `_content_bound_apply_review_feedback` (18141) | `content_bound_apply_review_feedback(..)` | Python's order: a present `Work item:` naming another item (`FeedbackBundleMismatchError`); at the plan stage `record["consumed"]["review_content_id"]` (subscripted: no record or no fact is CPython's `TypeError` when the function is reached directly) against the feedback's (`FeedbackContentMismatchError`); `compute_bundle_id`; the manifest's fields; the comparison list built eagerly (the item's `base_commit` is subscripted when the manifest states one, before any comparison), each compared with `py_eq` and refused with `ReviewBundleManifestMismatchError` (`repr` of both values, the stage with `str()`, the shared-flat-directory note on `work_item_id`); the feedback's id against the manifest's (`FeedbackContentMismatchError`); the two advisories joined with `"; "` (`check_manual_stage_bundle_id_advisory` for a differing `Reviewed bundle ID:`; a differing `Reviewed base commit:` subscripts the item's `base_commit` again) |
+
+Reused, not re-ported: `feedback::{parse_review_feedback_binding_fields, parse_review_feedback_header,
+parse_feedback_review_content_id, assert_feedback_matches_bundle_value}`,
+`fingerprint_io::resolve_bundle_dir`, `fingerprint_manifest::{compute_bundle_id,
+read_manifest_binding_fields, read_plan_stage_manifest_fields}`,
+`pure_state::review_stages::{plan_review_binding_record, check_manual_stage_bundle_id_advisory}` (slices
+3c-3 and 5n), `pure_state::validate_leaf::{get, in_frozenset, in_tuple}`, `pyfmt::ops::{py_get,
+py_subscript}`, `pyfmt::os::{py_join, path_text}`, the exception attributes of `errors::{WorkflowError, Attr}`
+(the model `wferr::attach` uses), the constants `TWO_STAGE_PLAN_REVIEW_VERSIONS`,
+`PLAN_REVIEW_DURABLE_FEEDBACK_CHECK_STATUSES`, `APPLY_REVIEW_BINDING_STAGES` and `MANIFEST_FILENAME`,
+and the exception table. No helper was missing; no visibility changed.
+
+What reaches IO: `_apply_review_bundle_dir` (the item directory's `is_dir`), the selection (that, and the
+manifest read), the binding and the content binding (that, the bundle walk and every file of the bundle,
+the manifest read twice). No git, no clock, no writes.
+
+### Parity
+
+Shim ops `pure_state.<function>` for the five functions (`src/pure_state_ops16.rs`, chained from
+`pure_state_ops15`, the end of the chain). The wrappers `p5b1_*` of `parity_wrappers.py` take
+`repo_root` as `Path(repo_root)`, answer `_apply_review_bundle_dir` as `path.as_posix()`, and answer a
+refusal of `assert_apply_review_feedback_binding` as `{raised, binding, bundle_id}`: the exception's
+`"Class: message"` and its two attributes, `"@unset"` for one it does not carry, so an attribute that is
+missing, wrong, or set where Python sets none is seen by the case. The other four raise as usual.
+
+Cases `p5b1-<function slug>-*` (`applyplan`, `dir`, `select`, `binding`, `content`), function cases whose
+trees are `input/` (bundle directories in the scoped and flat layouts, manifests, symbolic links, chmod
+maps) under a `repo` subdirectory (`repo_root` `repo`, and `.`, `repo/`, `./repo`, `repo//`, a missing
+directory, a file and `""` in the `root-*` cases).
+
+### Divergences
+
+None. Outside the domain: a work item id, a feedback text or a `repo_root` that is not a `str` (the
+protocol passes the CLI's `str` and a `Path`; the shim refuses another type), floats in the work item
+(D-007), and a state nested past Python's recursion limit.
+
+### Evidence of slice P5b-1
+
+- **Cases.** 1448 function cases, all PASS: `applyplan` 405, `select` 393, `binding` 302, `content` 247,
+  `dir` 101. The full pre-trim set is 1514 (commit "port the apply-review-feedback binding ..."):
+  `applyplan` 405, `select` 393, `binding` 345, `content` 270, `dir` 101. They are generated by rule
+  (`gen_cases.py`): every version, phase, stage, publication status, feedback status, record fact,
+  manifest header line and item `base_commit` the functions compare as a member, a non-member, its near
+  misses (case, padding, a trailing newline or CR, a prefix, a suffix, separators, Cyrillic and
+  full-width look-alikes), falsy values, stand-ins (`True`, `1`, `"1"`) and wrong types; every record
+  state (absent, `CONSUMED`, `PUBLISHED`, `BOUND`, each with no, a non-legacy and a legacy `consumed`
+  fact, and twenty malformed records); every bundle layout (scoped, flat, none, the item directory a
+  file, a link to a directory, dangling) and bundle state (absent, no manifest, a manifest that is a
+  directory, a link or dangling, unreadable, not UTF-8, CRLF, a stale, absent or upper-case `bundle_id`
+  line, two of them, a foreign `bundle_id:` line in another file, an inner link, a bundle directory that
+  is a file or a link); each refusal of both branches with its attributes. `trim.py` keeps every
+  value-level case (a `member`, `nonmember`, `near`, `falsy`, `standin`, `wrong`, `order`, `edge` or
+  `absent` token in the label), every `grid-*` family whole (the record grid of
+  `assert_apply_plan_review_feedback`, the layout grid of `_apply_review_bundle_dir`, the plan and
+  implementation grids of the selection, the record grid of the direct content binding: rows that differ
+  only by state, not by label) and one case per (function, Python arc set, output template).
+- **Arcs.** A `sys.monitoring` tracer (branch directions, line hits, raise sites by exception class and
+  message template, the result's `json.dumps`) over the five functions, `_plan_review_binding_record`
+  and `check_manual_stage_bundle_id_advisory`: 455 arcs in the full set, the same 455 in the kept set.
+  Every line and every branch direction of the five functions is reached but one: the `except Exception`
+  of `assert_apply_review_feedback_binding` not matching (a `BaseException` outside `Exception`), which no
+  input raises.
+- **Mutants.** 96 Rust mutants of `apply_binding.rs` and the shim op (`mutants.py`): structural (each
+  check dropped, the selection's and the content binding's checks and comparisons one at a time, the
+  comparison order reversed, the publication check moved before the status check, the dispatch
+  swapped, each attribute dropped, fixed or set on the selection's errors, the bundle id not kept, the
+  `"@unset"` view) and value-level (the member sets narrowed and widened, hashing dropped, trim and case
+  folding of the version, phase, stage, consumed id and legacy name, a `None` feedback id taken for a
+  match, `""` for `None` in the attribute and the advisory, `repr` for `str` and back, the join
+  separator, the advisories' order, each exception class swapped, `get` for a `KeyError` subscript, the
+  repository root ignored, read and bundle errors swallowed), run with `parity.py check`. The full set
+  kills all 96 and the kept set the same 96; no survivor.
+- **Differential fuzz.** 20,000 random inputs per family, seed 20261208, Python in process against the
+  Rust shim: `applyplan` (work items, records, feedback texts and publication statuses around every
+  decision point) and `tree` (the four other functions over a generated repository per input, absolute
+  `repo_root`, manifests and bundles coherent with the stage at a rate and perturbed): 0 mismatches in
+  both.
+
+### Rerunning the evidence of slice P5b-1
+
+The tools are in `rust/parity/tools/apply_binding_p5b1/` and read this checkout's installed
+`scripts/`. Run each under the D-013 memory cap with `TMPDIR` and every output outside the repository.
+
+- `gen_cases.py OUTDIR` writes the full set (1514 cases; it calls the installed `compute_bundle_id` to
+  write manifests that state their directory's own id) and `parity.py record OUTDIR` records its
+  `expected/`; `trim.py CASESDIR ARCS.json OUT.txt [--prune]` writes the ids to keep.
+- `arcs.py CASESDIR OUT.json` traces the `p5b1-*` cases (455 arcs; one unreached direction, above);
+  trace the full set into a directory of its own and compare.
+- `run_mutants.py CASESDIR WORKDIR OUT.json [mutant ...]` copies `rust/` and the `p5b1-*` cases to WORKDIR
+  (outside the checkout), applies each mutant of `mutants.py` in turn, rebuilds the shim and runs
+  `parity.py check`; a mutant with an empty list survives (96 of 96 killed on both sets).
+- `fuzz.py FAMILY N SEED` (FAMILY `applyplan`, `tree`; N at most 20,000; seed 20261208 above) needs the
+  debug shim and prints the mismatch count and the outcome kinds; wrap it in `timeout`.
