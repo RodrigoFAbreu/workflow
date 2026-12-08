@@ -72,6 +72,7 @@ pub mod pure_state_ops11;
 pub mod pure_state_ops12;
 pub mod pure_state_ops13;
 pub mod pure_state_ops14;
+pub mod pure_state_ops15;
 pub mod pure_state_ops2;
 pub mod pure_state_ops3;
 pub mod pure_state_ops4;

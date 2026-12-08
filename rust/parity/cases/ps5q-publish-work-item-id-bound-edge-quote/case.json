@@ -1,0 +1,49 @@
+{
+  "id": "ps5q-publish-work-item-id-bound-edge-quote",
+  "kind": "function",
+  "description": "work-item-id-bound-edge-quote",
+  "function": {
+    "python": "parity_wrappers.ps15_publish_plan_revision",
+    "rust_op": "pure_state.publish_plan_revision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "it's \"x\"": {
+          "work_item_id": "it's \"x\"",
+          "governing_workflow_version": "2.2",
+          "phase": "REVISING_PLAN",
+          "plan_revision": 1,
+          "state_revision": 3,
+          "plan_review_binding": {
+            "status": "BOUND",
+            "at": "t0",
+            "consumed": null,
+            "published": {
+              "review_content_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "plan_revision": 1
+            },
+            "bound": {
+              "review_content_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "plan_revision": 1
+            }
+          }
+        }
+      }
+    },
+    "it's \"x\"",
+    2,
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {
+    "review_content_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

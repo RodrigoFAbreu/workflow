@@ -130,6 +130,11 @@
 //!   `mark_pr_key_applied`. The two that read the repository, `build_policy_approval_record` and
 //!   `assert_policy_still_satisfied`, are `crate::policy_records_git`.
 //!
+//! Slice 5q adds the plan-revision publication (`docs/PURE_STATE.md`):
+//!
+//! * `plan_publication`: `publish_plan_revision` and its two-stage branch
+//!   `_publish_plan_revision_two_stage`.
+//!
 //! Wrong JSON types reproduce CPython's own exception (`crate::pyfmt::ops`), because these
 //! functions take state, registry and config values an agent can hand-edit (D-011).
 
@@ -164,6 +169,7 @@ pub mod markers;
 pub mod paths;
 pub mod plan_approval;
 pub mod plan_checks;
+pub mod plan_publication;
 pub mod plan_review_binding;
 pub mod policy_records;
 pub mod reconcile;

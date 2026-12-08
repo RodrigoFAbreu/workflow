@@ -1,0 +1,33 @@
+{
+  "id": "ps5q-publish-absent-content-id-v21",
+  "kind": "function",
+  "description": "absent-content-id-v21",
+  "function": {
+    "python": "parity_wrappers.ps15_publish_plan_revision",
+    "rust_op": "pure_state.publish_plan_revision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "work_item_id": "w",
+          "governing_workflow_version": "2.1",
+          "phase": "PLANNING",
+          "plan_revision": 1,
+          "state_revision": 3
+        }
+      }
+    },
+    "w",
+    2,
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

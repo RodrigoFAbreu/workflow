@@ -1,0 +1,26 @@
+{
+  "id": "ps5q-twostage-wrong-work-items-empty-list",
+  "kind": "function",
+  "description": "wrong-work-items-empty-list",
+  "function": {
+    "python": "parity_wrappers.ps15__publish_plan_revision_two_stage",
+    "rust_op": "pure_state._publish_plan_revision_two_stage",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "work_items": []
+    },
+    "w",
+    2,
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {
+    "review_content_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
