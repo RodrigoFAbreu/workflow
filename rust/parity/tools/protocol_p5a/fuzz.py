@@ -7,18 +7,22 @@ most 20,000. Families:
 - `decide`: random states (one to three items; phases, `gv`s, plan-review binding records, registry
   paths and snapshot fields drawn from the real vocabulary and its near misses), configs, REJECTED
   markers, with or without a repository, random `work_item_id` and `expect_state_identity` (the
-  current identity, a stale one, near misses). An input whose Rust answer is the `NotImplementedError`
-  of a row of a later slice is counted apart; it is a mismatch when Python decided at a row of
-  slice P5a there.
+  current identity, a stale one, near misses).
 - `context`: random `_Context.call` step sequences (rows, declared and undeclared functions, keys,
   values, declared, undeclared and builtin exceptions, `memo_value` probes).
 - `method`: `base_commit`, `registry()`, `regenerate_implementation_command()` over random items and
   registry files.
 
+The oracle is exact: the Python side runs with every row `PENDING_ROWS` lists (read from
+`protocol_rows.rs`) patched to raise the registry's `NotImplementedError`, which is the slice's own
+claim (a P5a decision where a P5a row matches first, else the first unported row's error), so every
+Rust frame must equal that patched Python frame byte for byte. A second check: whenever Rust answers
+JSON, the unpatched Python must give the same frame (Rust never decides where Python would not).
+
 The generators write no float and no lone surrogate (`DIV-FLOAT`, `DIV-LONE-SURROGATE`) and nothing
 deep. Run it under the D-013 memory cap, wrapped in `timeout`.
 Usage: fuzz.py FAMILY N SEED"""
-import json, os, pathlib, random, shutil, subprocess, sys, tempfile
+import json, os, pathlib, random, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 REPO = pathlib.Path(__file__).resolve().parents[4]
 sys.path[:0] = [str(REPO / "scripts"), str(REPO / "rust/parity/adapters"), str(REPO / "rust/parity")]
@@ -36,8 +40,22 @@ rnd = random.Random(seed)
 BIG = 10 ** 30
 STATE = ws.DEFAULT_STATE_PATH.as_posix()
 CONFIG = ws.DEFAULT_CONFIG_PATH.as_posix()
-P5A_ROWS = {"1", "1b", "1a", "2", "3", "4", "5", "6", "6a", "7"}
-NOT_PORTED = b"is not ported (step 6, slice"
+PENDING = dict(re.findall(r'\("([0-9a-z]+)", "(P5[a-z0-9-]+)"\)',
+                         (REPO / "rust/crates/workflow-core/src/protocol_rows.rs").read_text()))
+assert PENDING and set(PENDING) <= set(p.ROWS_BY_ID), sorted(PENDING)
+ORIGINAL = {rid: p.ROWS_BY_ID[rid].predicate for rid in PENDING}
+
+
+def patch_pending(on):
+    """Make each pending row raise the Rust registry's message (on) or restore it (off)."""
+    for rid, slice_ in PENDING.items():
+        if on:
+            def raiser(ctx, rid=rid, slice_=slice_):
+                raise NotImplementedError(f"workflow_protocol._row_{rid} is not ported (step 6, slice {slice_})")
+            p.ROWS_BY_ID[rid].predicate = raiser
+        else:
+            p.ROWS_BY_ID[rid].predicate = ORIGINAL[rid]
+
 
 TMP = pathlib.Path(tempfile.mkdtemp(prefix="fuzz-p5a-"))
 HOME = TMP / "home"
@@ -263,41 +281,33 @@ GEN = {"decide": gen_decide, "context": gen_context, "method": gen_method}[fam]
 bad, kinds, unported = [], {}, 0
 
 
-def p5a_decision(frame):
-    """True when a Python frame is a decision (or a refusal) at a row of slice P5a."""
-    head, _, body = frame.partition(b"\n")
-    if head != b"#json":
-        return False
-    try:
-        v = json.loads(body)
-    except ValueError:
-        return False
-    return isinstance(v, dict) and v.get("row") in P5A_ROWS
-
-
 def flush(batch):
     global unported
     with ThreadPoolExecutor(4) as ex:
         got = list(ex.map(lambda b: rsframe(b[1], b[2], b[3], str(b[4] or TMP / "norepo")), batch))
-    for (fn, op, args, kwargs, root, want), rs in zip(batch, got):
-        if NOT_PORTED in rs and rs.startswith(b"#exception\nNotImplementedError"):
-            unported += 1
-            if p5a_decision(want):
-                bad.append(("unported where Python decided in P5a", op, args, want[:400], rs[:400]))
-            continue
+    for (fn, op, args, kwargs, root, want, want_real), rs in zip(batch, got):
         head = want.split(b"\n", 1)
         key = head[0] + b" " + (head[1][:24].split(b":")[0] if len(head) > 1 else b"")
         kinds[key] = kinds.get(key, 0) + 1
+        if want != want_real:
+            unported += 1
         if rs != want:
-            bad.append((op, args, kwargs, want[:400], rs[:400]))
+            bad.append(("exact", op, args, kwargs, want[:400], rs[:400]))
+        elif rs.startswith(b"#json") and rs != want_real:
+            bad.append(("decided where Python differs", op, args, kwargs, want_real[:400], rs[:400]))
 
 
 try:
     batch = []
     for _ in range(N):
         fn, op, args, kwargs, root = GEN()
-        want = pyframe(fn, args, kwargs)
-        batch.append((fn, op, args, kwargs, root, want))
+        patch_pending(True)
+        try:
+            want = pyframe(fn, args, kwargs)
+        finally:
+            patch_pending(False)
+        want_real = pyframe(fn, args, kwargs)
+        batch.append((fn, op, args, kwargs, root, want, want_real))
         if len(batch) >= 100:
             flush(batch)
             for b in batch:
@@ -310,7 +320,7 @@ try:
 finally:
     harness.restore_permissions(TMP)
     shutil.rmtree(TMP, ignore_errors=True)
-print(fam, "inputs", N, "seed", seed, "unported rows (Rust NotImplementedError, Python past P5a)", unported,
+print(fam, "inputs", N, "seed", seed, "past the boundary (patched Python differs from the real one)", unported,
       "mismatches", len(bad))
 print("outcome kinds:", {k.decode("utf-8", "replace")[:60]: v for k, v in sorted(kinds.items())})
 for b in bad[:5]:
