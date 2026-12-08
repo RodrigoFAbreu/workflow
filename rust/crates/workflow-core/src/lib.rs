@@ -65,6 +65,8 @@ pub mod protocol_cli;
 pub mod protocol_helpers;
 pub mod protocol_lookup;
 pub mod protocol_ops;
+pub mod protocol_record;
+pub mod protocol_record_ops;
 pub mod protocol_verify;
 pub mod pure_state;
 pub mod pure_state_ops;

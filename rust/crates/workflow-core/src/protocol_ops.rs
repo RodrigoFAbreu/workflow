@@ -100,7 +100,7 @@ pub fn call(
 }
 
 /// The JSON view of a `ProtocolError` (the wrappers' `_protocol_error_view`).
-fn protocol_error_view(e: &ProtocolError) -> Value {
+pub(crate) fn protocol_error_view(e: &ProtocolError) -> Value {
     json!({"ProtocolError": {
         "code": e.code,
         "message": e.message,
@@ -497,7 +497,8 @@ fn call_p3(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
 
 /// Slice P4's ops (`protocol_artifact`): the five resolvers answer `path.as_posix()` (or `None`)
 /// through the wrappers of `parity_wrappers.py`, `op_resolve_artifact` its result value and
-/// `ARTIFACT_KINDS` its keys in the table's order.
+/// `ARTIFACT_KINDS` its keys in the table's order. Any other name goes to slice P7's ops
+/// (`protocol_record_ops`).
 fn call_p4(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
     let (a0, a1, a2, a3) = (Some(0), Some(1), Some(2), Some(3));
     let git = SystemGit::default();
@@ -546,7 +547,7 @@ fn call_p4(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
             )
         }
         "ARTIFACT_KINDS" => json_frame(&json!(ARTIFACT_KIND_NAMES)),
-        _ => return Ok(None),
+        _ => return crate::protocol_record_ops::call(name, c),
     };
     Ok(Some(frame))
 }
