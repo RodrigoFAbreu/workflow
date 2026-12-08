@@ -9,11 +9,13 @@
 //! The envelope is written by [`dumps_default_sorted`] (`json.dumps(body, sort_keys=True,
 //! ensure_ascii=False)`) plus a newline.
 //!
-//! Wired operations: `describe` (slice P1), `verify` (P3) and `resolve-artifact` (P4). The
-//! parse of `next-action`, `reconcile` and `record-external-result` is complete; past a
-//! successful parse and the `--repo-root` check their operation is not ported yet, and the
-//! answer is the `internal_error` envelope of a `NotImplementedError` naming the slice that
-//! ports it (never an answer that could pass for Python's).
+//! Wired operations: `describe` (slice P1), `verify` (P3), `resolve-artifact` (P4) and
+//! `next-action` (P5a: a catalogue row not ported yet stops it with a `NotImplementedError`
+//! naming the row's slice, see `protocol_rows`). The parse of `reconcile` and
+//! `record-external-result` is complete; past a successful parse and the `--repo-root` check
+//! their operation is not ported yet, and the answer is the `internal_error` envelope of a
+//! `NotImplementedError` naming the slice that ports it (never an answer that could pass for
+//! Python's).
 
 use std::path::{Path, PathBuf};
 
@@ -27,6 +29,7 @@ use crate::protocol_helpers::{
     code_for_workflow_exception, is_workflow_error, native_of_error, ProtocolError, Raised,
 };
 use crate::protocol_lookup::op_describe;
+use crate::protocol_next::{op_next_action, NextActionEnv};
 use crate::protocol_verify::op_verify;
 use crate::pyargparse::{self, Arg, ArgValue, ArgumentParser, FormatEnv, Namespace, ParseError};
 use crate::pyconst::Lit;
@@ -34,6 +37,7 @@ use crate::pyfmt::conv::PyInt;
 use crate::pyfmt::dumps::dumps_default_sorted;
 use crate::pyfmt::os::{oserror, py_is_dir, py_realpath};
 use crate::pyfmt::py_path_str;
+use crate::temp::SystemTempRoot;
 use crate::wferr::Error;
 
 /// `prog` of both parsers: `os.path.basename(sys.argv[0])` of the script. Never printed (the
@@ -275,7 +279,17 @@ fn dispatch(
             op_resolve_artifact(seams.git, repo_root, &text("kind"), &text("work_item"))
                 .map_err(from_raised)
         }
-        "next-action" => Err(Failure::Internal(not_ported("op_next_action", "P5"))),
+        "next-action" => {
+            let temp = SystemTempRoot;
+            let env = NextActionEnv::new(seams.git, &temp);
+            op_next_action(
+                env,
+                repo_root,
+                &text("work_item"),
+                &text("expect_state_identity"),
+            )
+            .map_err(from_raised)
+        }
         "reconcile" => Err(Failure::Internal(not_ported("op_reconcile", "P6"))),
         "record-external-result" => Err(Failure::Internal(not_ported(
             "op_record_external_result",
@@ -527,7 +541,6 @@ mod tests {
     #[test]
     fn the_unported_operations_fail_loudly() {
         for (op, extra) in [
-            ("next-action", vec![]),
             ("reconcile", vec!["--decision", "d"]),
             (
                 "record-external-result",

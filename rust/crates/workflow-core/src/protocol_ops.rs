@@ -28,10 +28,12 @@ use crate::protocol_artifact as artifact;
 use crate::protocol_catalogue::ARTIFACT_KIND_NAMES;
 use crate::protocol_helpers::{self as helpers, ProtocolError, Raised};
 use crate::protocol_lookup as lookup;
+use crate::protocol_next as next;
 use crate::protocol_verify as verify;
 use crate::pure_state::review_counts::validate_review_round_counts;
 use crate::pure_state_ops::{json_frame, outcome, str_frame, BadArgs, Call};
 use crate::pyfmt::{py_path_str, py_str_value};
+use crate::temp::SystemTempRoot;
 use crate::wferr::{attach, Error};
 
 /// Run the op `protocol.<name>`; `Ok(None)` when the name is not one of this layer's ops.
@@ -546,6 +548,238 @@ fn call_p4(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
             )
         }
         "ARTIFACT_KINDS" => json_frame(&json!(ARTIFACT_KIND_NAMES)),
+        _ => return call_p5a(name, c),
+    };
+    Ok(Some(frame))
+}
+
+/// An optional `str` argument (`null` or absent is `None`); any other type is outside the op's
+/// domain.
+fn opt_str<'a>(c: &Call<'a>, index: Option<usize>, name: &str) -> Result<Option<&'a str>, BadArgs> {
+    match c.get(index, name) {
+        None | Some(Value::Null) => Ok(None),
+        Some(Value::String(s)) => Ok(Some(s)),
+        Some(_) => Err(format!("argument {name} must be a string or null")),
+    }
+}
+
+/// The JSON view of a `_match(...)` dict, as `py_call` writes it (the alternatives' tuples are
+/// lists).
+fn match_view(m: &next::Match) -> Value {
+    json!({
+        "reason": {"code": m.code, "text": m.text, "remedy": m.remedy},
+        "alternatives": m.alternatives.iter().map(|(id, extra)| json!([id, extra])).collect::<Vec<_>>(),
+        "arguments": m.arguments,
+        "satisfied_by": m.satisfied_by,
+        "action_id": m.action_id,
+        "policy": m.policy,
+    })
+}
+
+/// A string the shim keeps for the rest of its short life (an action id given by a case).
+fn leak(s: &str) -> &'static str {
+    Box::leak(s.to_owned().into_boxed_str())
+}
+
+/// One step of `p5a_context_call`: a condition call with a canned answer, or a `memo_value`
+/// probe.
+fn context_step(ctx: &mut next::Context, step: &Value) -> Result<Value, BadArgs> {
+    let key = match step.get("key") {
+        None | Some(Value::Null) => None,
+        Some(Value::String(k)) => Some(k.clone()),
+        Some(_) => return Err("a step key is a string or null".into()),
+    };
+    if let Some(function) = step.get("memo_value") {
+        let function = function.as_str().ok_or("memo_value names a function")?;
+        return Ok(json!({"memo_value": ctx.memo_value(function, key.as_deref())}));
+    }
+    ctx.row_id = match step.get("row") {
+        Some(Value::Null) => None,
+        Some(Value::String(r)) => Some(r.clone()),
+        _ => return Err("a step row is a string or null".into()),
+    };
+    let function = step
+        .get("function")
+        .and_then(Value::as_str)
+        .ok_or("a step names its function")?;
+    let answer = step.get("answer").ok_or("a step has an answer")?;
+    let canned: Result<Value, Error> = match answer.get("raise") {
+        Some(spec) => match exception_of(spec) {
+            Ok(Some(Raised::Native(e))) => Err(e),
+            Ok(_) => return Err("a thunk raises a non-protocol exception".into()),
+            Err(SpecError::Bad(m)) => return Err(m),
+            Err(SpecError::Refused(m)) => return Err(m),
+        },
+        None => Ok(answer.get("value").ok_or("an answer has a value")?.clone()),
+    };
+    let ran = std::cell::Cell::new(0);
+    let outcome = ctx.call(function, key.as_deref(), |_| {
+        ran.set(ran.get() + 1);
+        canned
+    });
+    let mut entry = match outcome {
+        Ok(r) => json!({
+            "ok": r.ok(),
+            "value": r.value,
+            "error": helpers::native_of_error(r.error.as_ref()),
+            "kind": r.kind,
+        }),
+        Err(next::Stop::Refused { row_id, exc }) => json!({"refused": {
+            "row_id": row_id,
+            "native": helpers::native_of_error(Some(&exc)),
+            "str": exc.message(),
+        }}),
+        Err(next::Stop::Raised(e)) => {
+            json!({"raised": format!("{}: {}", e.class_name(), e.message())})
+        }
+    };
+    entry["ran"] = json!(ran.get());
+    Ok(entry)
+}
+
+/// Slice P5a's ops (`protocol_next`, `protocol_rows_p5a`): `decide`, `op_next_action` and
+/// `evaluate_catalogue` over the real seams; `_Context.call` and the `_Context` core accessors
+/// over a context the case describes; `_CONDITION_FUNCTION_MODULES`; `_gate_blocked`.
+fn call_p5a(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
+    let (a0, a1, a2, a3) = (Some(0), Some(1), Some(2), Some(3));
+    let git = SystemGit::default();
+    let temp = SystemTempRoot;
+    let env = next::NextActionEnv::new(&git, &temp);
+    let root_at = |i, key| c.string(i, key).map(py_path_str);
+    let null = Value::Null;
+    let frame = match name {
+        "decide" => {
+            let root = root_at(a0, "repo_root")?;
+            raised_outcome(
+                next::decide(
+                    env,
+                    Path::new(&root),
+                    c.value(a1, "state")?,
+                    c.get(a2, "work_item_id").unwrap_or(&null),
+                    c.get(a3, "expect_state_identity").unwrap_or(&null),
+                ),
+                value_frame,
+            )
+        }
+        "op_next_action" => {
+            let root = root_at(a0, "repo_root")?;
+            let work_item = opt_str(c, a1, "work_item")?.map_or(Value::Null, Value::from);
+            let expect = opt_str(c, a2, "expect_state_identity")?.map_or(Value::Null, Value::from);
+            raised_outcome(
+                next::op_next_action(env, Path::new(&root), &work_item, &expect),
+                value_frame,
+            )
+        }
+        "evaluate_catalogue" => {
+            let root = root_at(a0, "repo_root")?;
+            let state = c.value(a1, "state")?;
+            let id = opt_str(c, a2, "work_item_id")?;
+            raised_outcome(
+                next::evaluate_catalogue(env, Path::new(&root), state, id)
+                    .map(|(decision, ctx)| json!({"decision": decision, "reached": ctx.reached}))
+                    .map_err(Raised::from),
+                value_frame,
+            )
+        }
+        "_Context.call" => {
+            let root = root_at(a0, "repo_root")?;
+            let root = Path::new(&root);
+            let state = c.value(a1, "state")?;
+            let id = opt_str(c, a2, "work_item_id")?;
+            let steps = c.value(a3, "steps")?.as_array().ok_or("steps is a list")?;
+            match next::Context::new(env, root, state, id) {
+                Err(e) => raised_outcome::<Value>(Err(e.into()), value_frame),
+                Ok(mut ctx) => {
+                    let mut out = Vec::new();
+                    for step in steps {
+                        out.push(context_step(&mut ctx, step)?);
+                    }
+                    json_frame(&json!({
+                        "steps": out,
+                        "reached": ctx.reached,
+                        "in_call": ctx.in_call,
+                        "row_id": ctx.row_id,
+                    }))
+                }
+            }
+        }
+        "_Context.method" => {
+            let root = root_at(a0, "repo_root")?;
+            let root = Path::new(&root);
+            let state = c.value(a1, "state")?;
+            let id = opt_str(c, a2, "work_item_id")?;
+            let method = c.string(a3, "method")?;
+            let result = next::Context::new(env, root, state, id).and_then(|ctx| match method {
+                "base_commit" => ctx.base_commit().map_err(Error::Workflow),
+                "registry" => ctx.registry(),
+                "regenerate_implementation_command" => ctx
+                    .regenerate_implementation_command()
+                    .map(Value::String)
+                    .map_err(Error::Workflow),
+                other => Err(Error::builtin(
+                    "AttributeError",
+                    format!("'_Context' object has no attribute '{other}'"),
+                )),
+            });
+            raised_outcome(result.map_err(Raised::from), value_frame)
+        }
+        "_CONDITION_FUNCTION_MODULES" => {
+            let mut out = Map::new();
+            for (_, calls) in crate::protocol_catalogue::CONDITION_CALLS {
+                for call in *calls {
+                    if let Some(module) = next::condition_function_module(call.function) {
+                        out.insert(call.function.to_owned(), json!(module));
+                    }
+                }
+            }
+            json_frame(&Value::Object(out))
+        }
+        "_gate_blocked" => {
+            let gate = c.value(a0, "gate")?;
+            match next::gate_blocked(gate) {
+                Err(e) => raised_outcome::<Value>(Err(e.into()), value_frame),
+                Ok(mut m) => {
+                    if let Some(remedy) = c.get(None, "remedy") {
+                        m.remedy = match remedy {
+                            Value::Null => None,
+                            Value::String(s) => Some(s.clone()),
+                            _ => return Err("remedy is a string or null".into()),
+                        };
+                    }
+                    if let Some(alternatives) = c.get(None, "alternatives") {
+                        let list = alternatives.as_array().ok_or("alternatives is a list")?;
+                        m.alternatives = list
+                            .iter()
+                            .map(|pair| {
+                                let id = pair.get(0).and_then(Value::as_str);
+                                let extra = pair.get(1).and_then(Value::as_object);
+                                match (id, extra) {
+                                    (Some(id), Some(extra)) => Ok((leak(id), extra.clone())),
+                                    _ => Err("an alternative is [action_id, extra]".to_owned()),
+                                }
+                            })
+                            .collect::<Result<_, BadArgs>>()?;
+                    }
+                    match c.get(None, "arguments") {
+                        None | Some(Value::Null) => {}
+                        Some(Value::Object(a)) => m.arguments = a.clone(),
+                        Some(_) => return Err("arguments is a dict or null".into()),
+                    }
+                    if let Some(v) = c.get(None, "satisfied_by") {
+                        m.satisfied_by = v.clone();
+                    }
+                    match c.get(None, "action_id") {
+                        None | Some(Value::Null) => {}
+                        Some(Value::String(a)) => m.action_id = Some(leak(a)),
+                        Some(_) => return Err("action_id is a string or null".into()),
+                    }
+                    if let Some(policy) = c.get(None, "policy") {
+                        m.policy = (!policy.is_null()).then(|| policy.clone());
+                    }
+                    json_frame(&match_view(&m))
+                }
+            }
+        }
         _ => return Ok(None),
     };
     Ok(Some(frame))
