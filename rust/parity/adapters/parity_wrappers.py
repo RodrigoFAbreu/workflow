@@ -4611,14 +4611,19 @@ def ps17_record_pr_fact(repo_root, work_item_id, payload, *, now, repository=Non
 # `_record_evidence`, `record_external_result` and `op_record_external_result` against the real
 # writers, after the case's `setup` steps (as `_gp2_setup`; the git fixtures' `origin`). Only
 # `workflow_protocol._utc_now` is replaced (by the case's `now`); temp names are the fixed ones of 5c
-# (`_g5c_fixed_temp`). The answer is the returned dict's `json.dumps(indent=2)`
-# text (its key order), a raised ProtocolError's JSON view (slice P2) or the exception frame.
+# (`_g5c_fixed_temp`), drawn in a private temp root made for the call (as `_g5c_in_fixed_tmp`), so
+# a concurrent run holding the same fixed name in the shared temp directory cannot move the counter
+# that a pinned name (`.WORKFLOW_STATE.json-00000003.tmp`) shows. The answer is the returned dict's
+# `json.dumps(indent=2)` text (its key order), a raised ProtocolError's JSON view (slice P2) or the
+# exception frame.
 def _p7_call(now, setup, call):
-    _g5c_fixed_temp()
-    _gp2_setup(setup)
+    saved_tempdir = _tempfile.tempdir
+    root = _tempfile.mkdtemp(prefix="p7-tmp-")
+    _g5c_fixed_temp(root)
     saved = protocol._utc_now
-    protocol._utc_now = lambda: now
     try:
+        _gp2_setup(setup)
+        protocol._utc_now = lambda: now
         try:
             result = call()
         except protocol.ProtocolError as exc:
@@ -4626,6 +4631,8 @@ def _p7_call(now, setup, call):
         return json.dumps(result, indent=2)
     finally:
         protocol._utc_now = saved
+        _tempfile.tempdir = saved_tempdir
+        shutil.rmtree(root, ignore_errors=True)
 
 
 def protocol__record_evidence(repo_root, work_item_id, kind, text, run_ref=None, *, now, setup=None):
