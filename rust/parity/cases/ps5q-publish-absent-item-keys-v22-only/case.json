@@ -1,0 +1,31 @@
+{
+  "id": "ps5q-publish-absent-item-keys-v22-only",
+  "kind": "function",
+  "description": "absent-item-keys-v22-only",
+  "function": {
+    "python": "parity_wrappers.ps15_publish_plan_revision",
+    "rust_op": "pure_state.publish_plan_revision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 2,
+      "work_items": {
+        "w": {
+          "governing_workflow_version": "2.2"
+        }
+      }
+    },
+    "w",
+    2,
+    "2026-12-07T00:00:00Z"
+  ],
+  "kwargs": {
+    "review_content_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
