@@ -929,8 +929,14 @@ give. The boundary is therefore the first row in catalogue order that `PENDING_R
 - Stopped at once: `IMPLEMENTING` and `SELF_REVIEWING_IMPLEMENTATION` at `"2.x"` (row 22, P5e),
   `AWAITING_FUNCTIONAL_REVIEW` (row 37, P5f) and `MILESTONE_COMPLETE` (row 38d, P5f).
 
-Rows 5's and 6's `None` (the guard passes) is only observable past a later slice's row, so no parity
-case shows it; `tests/protocol_next.rs` calls the two predicates directly.
+Row 5's `None` (the guard passes) is observable at `PLANNING` and `AMENDING_PLAN` on `"2.1"`/`"2.2"`,
+where row 7 answers next (for example `decide-pair-planning-22`). Row 6's `None` is observable only
+past a later slice's row, so no parity case shows it; `tests/protocol_next.rs` calls the predicates
+directly. `tests/protocol_next_boundary.rs` pins the boundary itself: every one of the 60 pairs, with
+clean guards and with a `REJECTED` marker, answers `row:<id>:<disposition>:<code>` or the exact
+`NotImplementedError` of its first unported row. Its table is the frozen Python's catalogue walk with
+every `PENDING_ROWS` row patched to raise that error; `rust/parity/tools/protocol_p5a/boundary_table.py`
+regenerates it in place (`--check` reports a stale table). Every slice that ports rows reruns it.
 
 ### Extension points for slices P5b-2, P5c, P5d, P5e and P5f
 
@@ -946,6 +952,11 @@ A later slice edits nothing in `protocol_next.rs` or `protocol_rows_p5a.rs`:
    classes, the memo and `reached` apply; a memoized value is a JSON `Value` (a `Path` as its POSIX
    text, a tuple as a list: P5e must memoize `registry_completion_status` with the completeness
    first, which the snapshot reads at index 0, and `select_next_checkpoint` as the id).
+   **P5e checklist:** the snapshot's reads of `registry_completion_status` (its index 0, the
+   `registry_complete` field) and of `select_next_checkpoint` (`next_checkpoint_id`) in
+   `protocol_next.rs`'s `snapshot` are unreachable in P5a, since no P5a row memoizes either value.
+   P5e's cases must reach both and kill a mutant reading index 1 and a mutant answering `null` for
+   the next checkpoint.
 3. **Seams.** `ctx.env.git` and `ctx.env.temp` build every native seam the remaining rows need
    (`WorktreeContent`/`ReviewIo`, `NativeReviewGateStatus { git, temp }`, `with_gp(git, ..)` or a
    `GpCache`). A slice that needs another seam (a canned one for parity) adds a field to
@@ -1010,10 +1021,21 @@ divergence.
   plain-join` (`load_json` normalises the path it opens and prints), `val-member-unhashed` (the rows
   hash only a validated config's default and a phase and `gv` that `decide` has already checked) and
   `row-1-config-unmemoized-key` (no reader looks `load_config` up by key).
+- **Boundary mutants.** The parity cases cannot see a mutant that changes what happens past a P5a
+  row, since every such case is `rust-missing`. `mutants.py`'s class `B` holds six: row 6 blocking
+  with no marker at one phase or at every phase, a pending row (all of them, or every one but 7a)
+  skipped or answering a made-up match, and a pending row naming the wrong slice. Each kills no
+  parity case; `tests/protocol_next_boundary.rs` kills all six and `every_pending_row_names_its_slice`
+  the four pending-row ones.
 - **Differential fuzz.** 20,000 inputs per family, seed 20261206, Python in process against the shim:
   `decide` (random states, configs, markers, ids and identities; 6,127 decisions, 10,699 protocol
   refusals, the rest exceptions; 1,600 inputs stopped at a later slice's row, none where Python decided
   at a P5a row), `context` and `method`: 0 mismatches.
+  The oracle is exact: the Python side runs with every `PENDING_ROWS` row patched to raise the
+  registry's `NotImplementedError`, and every Rust frame must equal that frame byte for byte; when
+  Rust answers JSON, the unpatched Python must give the same frame too. Rerun with it: `decide`
+  20,000 inputs at seed 20261209 (1,576 past the boundary, where the patched Python's
+  `NotImplementedError` is the expected frame) and 4,000 per family at seed 20261208: 0 mismatches.
 - **Python test classes.** `TestNoItemRows`, `TestFixedRows` (its P5a rows), `TestRaisingConditions`'
   mechanism and `TestStaleDecision` are mirrored by the cases; `TestDeclaredCalls`,
   `TestNeverWrites` (its `next-action` half, at rows 3, 6 and 7 and with no item) and
@@ -1033,6 +1055,9 @@ each under the D-013 memory cap with `TMPDIR` and every output outside the repos
 - `run_mutants.py CASESDIR WORKDIR OUT.json [mutant ...]` copies `rust/`, `scripts/`, the
   `protocol-p5a-*` cases and the four P8 `next-action` cases to WORKDIR (outside the checkout, refused
   otherwise), applies each mutant in turn, rebuilds the shim and the CLI and runs `parity.py check`; a
-  SKIP is never a kill. 79 of 84 killed.
+  SKIP is never a kill. 79 of 84 killed. For the class `B` it also runs the boundary tests (a kill
+  `test:<name>`): 6 of 6 killed, by the tests only.
+- `boundary_table.py [--check]` regenerates the table of `tests/protocol_next_boundary.rs` in place
+  (or exits 1 when it is stale); rerun it whenever `PENDING_ROWS` changes.
 - `fuzz.py FAMILY N SEED` (FAMILY `decide`, `context`, `method`; N at most 20,000; seed 20261206)
   needs the debug shim; wrap it in `timeout`.
