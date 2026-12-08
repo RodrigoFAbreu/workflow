@@ -128,8 +128,12 @@ class AppendedNamesTest(unittest.TestCase):
         base = BASE + "\n\ndef w():\n    import sys\n    return sys.modules.get('other_mod')\n"
         names, _ = parity.appended_names(base, base + "\n\ndef wrap_b():\n    pass\n", "parity_wrappers")
         self.assertEqual(names, {"wrap_b"})
-        own = BASE + "\n\ndef w():\n    import sys\n    return sys.modules['parity_wrappers']\n"
-        self.assert_falls_back(own + "\n\ndef wrap_b():\n    pass\n", "dynamically", base=own)
+        for key in ("parity_wrappers", "adapters.parity_wrappers", "parity_wrappers.sub"):
+            with self.subTest(key=key):
+                own = BASE + "\n\ndef w():\n    import sys\n    return sys.modules['%s']\n" % key
+                self.assert_falls_back(own + "\n\ndef wrap_b():\n    pass\n", "dynamically", base=own)
+        via = BASE + "\n\ndef w():\n    import sys\n    return getattr(sys, 'modules')['other_mod']\n"
+        self.assert_falls_back(via + "\n\ndef wrap_b():\n    pass\n", "dynamically", base=via)
 
     def test_a_name_under_a_globals_prefix_falls_back(self):
         self.assert_falls_back(BASE + "\n\ndef fp_two(x):\n    return x\n", "fp_two shadows")
@@ -250,7 +254,9 @@ class AdapterSelectionTest(unittest.TestCase):
                     "import sys\nm = sys.modules\n",
                     "import sys\nfor k in sys.modules:\n    pass\n",
                     "import sys\nsys.modules.pop('x')\n",
-                    "from sys import modules\n"):
+                    "from sys import modules\n",
+                    "import sys\nm = getattr(sys, 'modules')['x']\n",
+                    "import sys\nm = getattr(sys, 'modules', {}).get('x')\n"):
             with self.subTest(src=src):
                 self.assertIsNone(parity.adapter_imports({"parity_wrappers": src}))
 

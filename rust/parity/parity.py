@@ -1451,8 +1451,11 @@ def _dynamic_uses(tree, module):
         if isinstance(node, ast.Attribute) and node.attr == "modules":
             # `sys.modules["other"]` / `.get("other")` reach another module, not this one's names.
             key = _modules_key(node, parents)
-            if key is None or key.split(".")[0] == module:
+            # Any component, not only the first: `adapters.parity_wrappers` is this module too.
+            if key is None or module in key.split("."):
                 found.add(".modules")
+        elif _getattr_modules(node):
+            found.add("getattr(.modules)")
         elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
             if node.func.id in _DYNAMIC_CALLS or (node.func.id in _SCOPE_CALLS and not node.args):
                 found.add(node.func.id + "()")
@@ -1658,6 +1661,13 @@ def appended_names(base_src, head_src, module):
 _IMPORTING_NAMES = {"__import__", "eval", "exec", "compile", "import_module", "modules"}
 
 
+def _getattr_modules(node):
+    """Whether `node` is `getattr(<x>, "modules", ...)`, which reaches `sys.modules`
+    without an `.modules` attribute and so is never followed."""
+    return (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "getattr"
+            and len(node.args) >= 2 and isinstance(node.args[1], ast.Constant) and node.args[1].value == "modules")
+
+
 def _modules_key(node, parents):
     """The constant str key an `<x>.modules` attribute `node` is used with, or None.
 
@@ -1698,6 +1708,8 @@ def adapter_imports(sources):
                 if key is None:
                     return None
                 names.add(key.split(".")[0])
+            elif _getattr_modules(node):
+                return None
             elif isinstance(node, ast.Import):
                 names |= {a.name.split(".")[0] for a in node.names}
             elif isinstance(node, ast.ImportFrom):
