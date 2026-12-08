@@ -63,7 +63,7 @@ pub const FUNCTIONAL_CHECKLIST_PATH: &str = "docs/ACTIVE_MILESTONE.md";
 /// `workflow_state.py` line 279 (Regex).
 pub const _GIT_OBJECT_ID_RE: PyRegex = PyRegex { pattern: "^[0-9a-f]{40}$", flags: "" };
 
-/// `workflow_state.py` line 16571 (Regex).
+/// `workflow_state.py` line 16636 (Regex).
 pub const _SHA256_HEX_RE: PyRegex = PyRegex { pattern: "^[0-9a-f]{64}$", flags: "" };
 
 /// `workflow_state.py` line 285 (frozenset/set, source order).
@@ -186,586 +186,589 @@ pub const PLAN_APPROVAL_DESTRUCTIVE_STEPS: &[&str] = &["step-6.5-commit", "step-
 /// order of these elements (source order is kept only to keep the file stable).
 pub const PLAN_APPROVAL_ORDINARY_STEPS: &[&str] = &["step-5-declaration-pin", "step-5-stage-and-pin", "step-6.1b-state-pin", "step-6.2-stage-ordinary", "step-7b-amend-stage", "takeover"];
 
-/// `workflow_state.py` line 4367 (str).
+/// `workflow_state.py` line 4273 (str).
+pub const _TAKEOVER_REFUSED_UNDER_GUARD: &str = "refusing; the journal is unchanged, this attempt's claim on the epoch stays until the next takeover of it, and an observed guard whose release was authorized stays released";
+
+/// `workflow_state.py` line 4432 (str).
 pub const _FALLBACK_STATE_BLOB_MODE: &str = "100644";
 
-/// `workflow_state.py` line 4563 (str).
+/// `workflow_state.py` line 4628 (str).
 pub const PLAN_APPROVAL_MATERIALIZE_NOOP: &str = "NOOP";
 
-/// `workflow_state.py` line 4564 (str).
+/// `workflow_state.py` line 4629 (str).
 pub const PLAN_APPROVAL_MATERIALIZE_WRITE: &str = "WRITE";
 
-/// `workflow_state.py` line 4648 (Regex).
+/// `workflow_state.py` line 4713 (Regex).
 pub const _CHECKPOINT_ANCHOR_RE: PyRegex = PyRegex { pattern: "<!--\\s*(/?)CP(\\d+[A-Z]?)\\s*-->", flags: "" };
 
-/// `workflow_state.py` line 4660 (Regex).
+/// `workflow_state.py` line 4725 (Regex).
 pub const _ANCHOR_COMPATIBLE_CHECKPOINT_ID_RE: PyRegex = PyRegex { pattern: "^CP\\d+[A-Z]?\\Z", flags: "" };
 
-/// `workflow_state.py` line 4846 (str).
+/// `workflow_state.py` line 4911 (str).
 pub const PLAN_ANCHOR_NEXT_STEP: &str = "give every registry checkpoint an id of the shape `CP<digits>[A-Z]?` and a well-formed `<!-- CPn -->` ... `<!-- /CPn -->` pair around its section of the plan document, then run the command again";
 
-/// `workflow_state.py` line 4852 (tuple).
+/// `workflow_state.py` line 4917 (tuple).
 pub const _PLAN_ANCHOR_ERRORS: &[&str] = &["AmendmentAnchorCoverageError", "AmendmentAnchorMalformedError", "AmendmentCheckpointIdShapeError", "AmendmentPostRegistryMalformedError"];
 
-/// `workflow_state.py` line 4928 (str).
+/// `workflow_state.py` line 4993 (str).
 pub const PLAN_SWEEP_NEXT_STEP: &str = "reword each flagged passage so it names no list of governing versions (say a feedback-only item or a two-stage item), then run the command again";
 
-/// `workflow_state.py` line 4940 (str).
+/// `workflow_state.py` line 5005 (str).
 pub const PLAN_DECLARATION_NEXT_STEP: &str = "add each path, or its directory prefix, to `plan_stage` and/or `implementation_stage` of `docs/ai-workflow/registry/<id>-artifacts.json` (protected for a deliverable, excluded for repository territory); a bare file name is a root-level path, so write every path in full from the repository root; when the span is not a path (a dotted identifier, a function name, a flag), drop its backticks or move it out of the Files paragraph; then run the command again";
 
-/// `workflow_state.py` line 4950 (tuple).
+/// `workflow_state.py` line 5015 (tuple).
 pub const _PLAN_EARLY_CHECK_ERRORS: &[&str] = &["AmendmentAnchorCoverageError", "AmendmentAnchorMalformedError", "AmendmentCheckpointIdShapeError", "AmendmentPostRegistryMalformedError", "PlanGoverningVersionSweepError", "PlanArtifactDeclarationCoverageError"];
 
-/// `workflow_state.py` line 4994 (Regex).
+/// `workflow_state.py` line 5059 (Regex).
 pub const _FILES_PARAGRAPH_RE: PyRegex = PyRegex { pattern: "^(?:- )?\\*\\*Files:\\*\\*", flags: "" };
 
-/// `workflow_state.py` line 4995 (Regex).
+/// `workflow_state.py` line 5060 (Regex).
 pub const _BACKTICK_SPAN_RE: PyRegex = PyRegex { pattern: "`([^`\\n]+)`", flags: "" };
 
-/// `workflow_state.py` line 4996 (Regex).
+/// `workflow_state.py` line 5061 (Regex).
 pub const _NAMED_PATH_ANNOTATION_RE: PyRegex = PyRegex { pattern: "(?::\\d+(?:-\\d+)?|#L\\d+(?:-L?\\d+)?)\\Z", flags: "" };
 
-/// `workflow_state.py` line 4997 (frozenset/set, source order).
+/// `workflow_state.py` line 5062 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const _NAMED_PATH_NON_PATH_CHARS: &[&str] = &["*", "?", "[", "]", "{", "}", "<", ">", "(", ")", "…"];
 
-/// `workflow_state.py` line 4998 (Regex).
+/// `workflow_state.py` line 5063 (Regex).
 pub const _URL_RE: PyRegex = PyRegex { pattern: "^[A-Za-z][A-Za-z0-9+.-]*://", flags: "" };
 
-/// `workflow_state.py` line 4999 (Regex).
+/// `workflow_state.py` line 5064 (Regex).
 pub const _VERSION_STRING_RE: PyRegex = PyRegex { pattern: "^(?=.*\\d)[0-9.]+\\Z", flags: "" };
 
-/// `workflow_state.py` line 5119 (tuple).
+/// `workflow_state.py` line 5184 (tuple).
 pub const _RECONCILIATION_ROW_FIELDS: &[&str] = &["name", "depends_on", "complexity", "session_target"];
 
-/// `workflow_state.py` line 5320 (frozenset/set, source order).
+/// `workflow_state.py` line 5385 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const CHECKPOINT_START_LEGAL_PHASES: &[&str] = &["IMPLEMENTING"];
 
-/// `workflow_state.py` line 5556 (Path).
+/// `workflow_state.py` line 5621 (Path).
 pub const WORKTREE_IDENTITY_LOCK_PATH: &str = ".ai-review/runtime/WORKTREE_IDENTITY.lock";
 
-/// `workflow_state.py` line 5962 (str).
+/// `workflow_state.py` line 6027 (str).
 pub const CLAIMS_RELDIR: &str = "ai-workflow/checkpoint-claims";
 
-/// `workflow_state.py` line 5963 (int).
+/// `workflow_state.py` line 6028 (int).
 pub const CLAIM_SCHEMA_VERSION: i64 = 3;
 
-/// `workflow_state.py` line 5965 (str).
+/// `workflow_state.py` line 6030 (str).
 pub const ORDINARY: &str = "ordinary";
 
-/// `workflow_state.py` line 5966 (str).
+/// `workflow_state.py` line 6031 (str).
 pub const DESTRUCTIVE: &str = "destructive";
 
-/// `workflow_state.py` line 5967 (frozenset/set, source order).
+/// `workflow_state.py` line 6032 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const GUARD_STEP_CLASSES: &[&str] = &["ordinary", "destructive"];
 
-/// `workflow_state.py` line 5969 (str).
+/// `workflow_state.py` line 6034 (str).
 pub const ABSENT_OBSERVATION: &str = "absent";
 
-/// `workflow_state.py` line 5975 (bytes).
+/// `workflow_state.py` line 6040 (bytes).
 pub const UNREADABLE_OBSERVATION_DOMAIN: &[u8] = b"\x75\x6e\x72\x65\x61\x64\x61\x62\x6c\x65\x2d\x63\x68\x65\x63\x6b\x70\x6f\x69\x6e\x74\x2d\x72\x65\x63\x6f\x72\x64\x2d\x76\x31\x00";
 
-/// `workflow_state.py` line 5981 (frozenset/set, source order).
+/// `workflow_state.py` line 6046 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const REPLACEABLE_UNREADABLE_KINDS: &[&str] = &["symlink", "unreadable-file", "not-a-regular-file"];
 
-/// `workflow_state.py` line 6681 (int).
+/// `workflow_state.py` line 6746 (int).
 pub const CLAIM_REF_LENGTH: i64 = 12;
 
-/// `workflow_state.py` line 7814 (int).
+/// `workflow_state.py` line 7879 (int).
 pub const AMENDMENT_WITNESS_SCHEMA_VERSION: i64 = 1;
 
-/// `workflow_state.py` line 7815 (str).
+/// `workflow_state.py` line 7880 (str).
 pub const AMENDMENT_WITNESS_OPEN: &str = "OPEN";
 
-/// `workflow_state.py` line 7816 (str).
+/// `workflow_state.py` line 7881 (str).
 pub const AMENDMENT_WITNESS_RESOLVING: &str = "RESOLVING";
 
-/// `workflow_state.py` line 7817 (str).
+/// `workflow_state.py` line 7882 (str).
 pub const AMENDMENT_WITNESS_RESOLVED: &str = "RESOLVED";
 
-/// `workflow_state.py` line 7818 (str).
+/// `workflow_state.py` line 7883 (str).
 pub const AMENDMENT_WITNESS_NONE: &str = "NONE";
 
-/// `workflow_state.py` line 7819 (frozenset/set, source order).
+/// `workflow_state.py` line 7884 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const AMENDMENT_WITNESS_STATUSES: &[&str] = &["OPEN", "RESOLVING", "RESOLVED", "NONE"];
 
-/// `workflow_state.py` line 7827 (str).
+/// `workflow_state.py` line 7892 (str).
 pub const LIFECYCLE_MIN_RELEASE: &str = "2.6.0";
 
-/// `workflow_state.py` line 7828 (str).
+/// `workflow_state.py` line 7893 (str).
 pub const INSTALLATION_RECORD_PATH: &str = ".workflow-manager/installation.json";
 
-/// `workflow_state.py` line 7833 (frozenset/set, source order).
+/// `workflow_state.py` line 7898 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const AMENDMENT_RESOLUTION_TIME_KEYS: &[&str] = &["resolved_at_plan_revision", "reconciliation_outcome", "resolved_review_content_id"];
 
-/// `workflow_state.py` line 7836 (tuple).
+/// `workflow_state.py` line 7901 (tuple).
 pub const _AMENDMENT_WITNESS_FIELDS: &[&str] = &["schema_version", "work_item_id", "amendment_seq", "status", "amendment_base_commit", "requester_worktree_root", "requester_worktree_git_dir", "requester_branch", "state_revision", "requested_at", "request_projection_sha256", "resolved_at_plan_revision", "resolved_commit", "resolution_projection_sha256", "resolution_reservation", "previous"];
 
-/// `workflow_state.py` line 7843 (tuple).
+/// `workflow_state.py` line 7908 (tuple).
 pub const _RESOLUTION_RESERVATION_STR_FIELDS: &[&str] = &["journal_owner_token", "resolver_worktree_root", "resolver_worktree_git_dir", "pre_procedure_head", "approved_review_content_id", "resolution_projection_sha256", "reserved_at"];
 
-/// `workflow_state.py` line 7849 (str).
+/// `workflow_state.py` line 7914 (str).
 pub const LIFECYCLE_SIDE_CLAIM: &str = "claim";
 
-/// `workflow_state.py` line 7850 (str).
+/// `workflow_state.py` line 7915 (str).
 pub const LIFECYCLE_SIDE_AMENDMENT: &str = "amendment";
 
-/// `workflow_state.py` line 7851 (str).
+/// `workflow_state.py` line 7916 (str).
 pub const LIFECYCLE_SIDE_RESOLUTION: &str = "resolution";
 
-/// `workflow_state.py` line 7852 (str).
+/// `workflow_state.py` line 7917 (str).
 pub const LIFECYCLE_SIDE_ADVANCE: &str = "advance";
 
-/// `workflow_state.py` line 7853 (frozenset/set, source order).
+/// `workflow_state.py` line 7918 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const _LIFECYCLE_SIDES: &[&str] = &["claim", "amendment", "resolution", "advance"];
 
-/// `workflow_state.py` line 7858 (str).
+/// `workflow_state.py` line 7923 (str).
 pub const PLAN_APPROVAL_STAGING_FIRST_COMMIT: &str = "first_commit";
 
-/// `workflow_state.py` line 7859 (str).
+/// `workflow_state.py` line 7924 (str).
 pub const PLAN_APPROVAL_STAGING_AMEND_RECOVERY: &str = "amend_recovery";
 
-/// `workflow_state.py` line 7860 (frozenset/set, source order).
+/// `workflow_state.py` line 7925 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const PLAN_APPROVAL_STAGING_MODES: &[&str] = &["first_commit", "amend_recovery"];
 
-/// `workflow_state.py` line 9453 (str).
+/// `workflow_state.py` line 9518 (str).
 pub const RESUME: &str = "RESUME";
 
-/// `workflow_state.py` line 9454 (str).
+/// `workflow_state.py` line 9519 (str).
 pub const FRESH: &str = "FRESH";
 
-/// `workflow_state.py` line 9455 (str).
+/// `workflow_state.py` line 9520 (str).
 pub const CONTINUE_CLAIM: &str = "CONTINUE_CLAIM";
 
-/// `workflow_state.py` line 9456 (str).
+/// `workflow_state.py` line 9521 (str).
 pub const NO_CHECKPOINT: &str = "NO_CHECKPOINT";
 
-/// `workflow_state.py` line 9457 (frozenset/set, source order).
+/// `workflow_state.py` line 9522 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const CHECKPOINT_OWNERSHIP_OUTCOMES: &[&str] = &["RESUME", "FRESH", "CONTINUE_CLAIM", "NO_CHECKPOINT"];
 
-/// `workflow_state.py` line 9727 (str).
+/// `workflow_state.py` line 9792 (str).
 pub const IDENTITY_GAP_AUTHORIZATIONS_RELDIR: &str = "ai-workflow/identity-gap-authorizations";
 
-/// `workflow_state.py` line 9728 (str).
+/// `workflow_state.py` line 9793 (str).
 pub const IDENTITY_GAP_LOCK_RELPATH: &str = "ai-workflow/identity-gap.lock";
 
-/// `workflow_state.py` line 10276 (dict, insertion order).
+/// `workflow_state.py` line 10341 (dict, insertion order).
 pub const ACTIVATION_ROLLBACK_PREDECESSOR: Lit = Lit::Map(&[(Lit::Str("2.1"), Lit::Str("1")), (Lit::Str("2.2"), Lit::Str("2.1"))]);
 
-/// `workflow_state.py` line 10496 (frozenset/set, source order).
+/// `workflow_state.py` line 10561 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const NEW_WORK_RETIRED_VERSIONS: &[&str] = &["2.1"];
 
-/// `workflow_state.py` line 10498 (str).
+/// `workflow_state.py` line 10563 (str).
 pub const RETIRED_DEFAULT_NEXT_STEP: &str = "Set `default_workflow_version` to \"2.2\" in `docs/ai-workflow/WORKFLOW_CONFIG.json` (with \"2.2\" in `supported_versions`), commit it with the trailer `Workflow-Activation: 2.2`, then run the command again. Existing \"2.1\" work items are not affected.";
 
-/// `workflow_state.py` line 10677 (str).
+/// `workflow_state.py` line 10742 (str).
 pub const _WORKFLOW_MACHINERY_JUSTIFICATION: &str = "written by this workflow's own commands (state/config persistence, the registry/requirements artifacts, the functional-review checklist, the roadmap/milestone archival) -- excluded so the machinery's own bookkeeping writes can never stale this item's approvals";
 
-/// `workflow_state.py` line 10695 (str).
+/// `workflow_state.py` line 10760 (str).
 pub const WORKFLOW_DOCS_PREFIX: &str = "docs/ai-workflow/";
 
-/// `workflow_state.py` line 10697 (str).
+/// `workflow_state.py` line 10762 (str).
 pub const _SIBLING_WORKFLOW_DOCS_JUSTIFICATION: &str = "another work item's own plan-stage content and this workflow's own bookkeeping -- owned, reviewed and bound by whichever item declares it, never this item's own reviewed content. A work item whose deliverable genuinely *is* a workflow design document under this prefix must move that exact path into implementation_stage.protected_paths during SELF_REVIEWING_PLAN, exactly as workflow-v2-1-core-artifacts.json does for MILESTONE_WORKFLOW.md and REVIEW_PROTOCOL.md (salvage audit B7)";
 
-/// `workflow_state.py` line 10707 (str).
+/// `workflow_state.py` line 10772 (str).
 pub const _PLAN_GOVERNED_JUSTIFICATION: &str = "plan-stage-governed content for this or another work item -- reviewed and bound at the plan stage, never an implementation deliverable in its own right";
 
-/// `workflow_state.py` line 10712 (str).
+/// `workflow_state.py` line 10777 (str).
 pub const _SHARED_TERRITORY_JUSTIFICATION: &str = "repository-wide territory neither work_item_type owns exclusively -- agent instructions, CI configuration, the agent-context inventory and the improvement backlog; a concurrent work item of either type may write here, so it is excluded for both rather than protected by one (salvage audit I8). An item whose deliverable genuinely is one of these must move that exact path into implementation_stage.protected_paths during SELF_REVIEWING_PLAN.";
 
-/// `workflow_state.py` line 10722 (str).
+/// `workflow_state.py` line 10787 (str).
 pub const _OTHER_TYPE_JUSTIFICATION: &str = "outside this work item's own deliverable tree -- a concurrent work item of the other work_item_type may write here; excluded so it never stales this item's technical_approval (the implementation-stage counterpart of PRODUCT_SCOPE_JUSTIFICATION's own plan-stage reasoning)";
 
-/// `workflow_state.py` line 10733 (tuple).
+/// `workflow_state.py` line 10798 (tuple).
 pub const _WORKFLOW_MACHINERY_PATHS: &[&str] = &["docs/ai-workflow/WORKFLOW_STATE.json", "docs/ai-workflow/WORKFLOW_CONFIG.json", "docs/ACTIVE_MILESTONE.md", "docs/ROADMAP.md"];
 
-/// `workflow_state.py` line 10740 (tuple).
+/// `workflow_state.py` line 10805 (tuple).
 pub const _WORKFLOW_MACHINERY_PREFIXES: &[&str] = &["docs/ai-workflow/registry/", "docs/ai-workflow/requirements/", "docs/ai-workflow/archive/", "docs/milestones/"];
 
-/// `workflow_state.py` line 10765 (dict, insertion order).
+/// `workflow_state.py` line 10830 (dict, insertion order).
 pub const IMPLEMENTATION_STAGE_DELIVERABLE_PREFIXES: Lit = Lit::Map(&[(Lit::Str("process"), Lit::Map(&[(Lit::Str(".claude/commands/"), Lit::Str("this repository's own workflow command files -- process deliverable")), (Lit::Str("scripts/"), Lit::Str("this repository's own workflow tooling scripts -- process deliverable"))])), (Lit::Str("product"), Lit::Map(&[(Lit::Str("app/"), Lit::Str("application source and its own tests -- product deliverable")), (Lit::Str("gradle/"), Lit::Str("build configuration for the application -- product deliverable")), (Lit::Str("config/"), Lit::Str("static-analysis/build configuration for the application -- product deliverable")), (Lit::Str("docs/adr/"), Lit::Str("architecture decision records for the application -- product design content a product milestone authors and a product technical review binds (salvage audit I8)"))]))]);
 
-/// `workflow_state.py` line 10786 (dict, insertion order).
+/// `workflow_state.py` line 10851 (dict, insertion order).
 pub const IMPLEMENTATION_STAGE_DELIVERABLE_PATHS: Lit = Lit::Map(&[(Lit::Str("process"), Lit::Map(&[])), (Lit::Str("product"), Lit::Map(&[(Lit::Str("build.gradle.kts"), Lit::Str("the application's own root build script -- product deliverable (salvage audit I8)")), (Lit::Str("settings.gradle.kts"), Lit::Str("the application's own Gradle settings -- product deliverable (salvage audit I8)")), (Lit::Str("gradle.properties"), Lit::Str("the application's own Gradle properties -- product deliverable (salvage audit I8)")), (Lit::Str("gradlew"), Lit::Str("the application's own Gradle wrapper entry point -- product deliverable (salvage audit I8)")), (Lit::Str("gradlew.bat"), Lit::Str("the application's own Gradle wrapper entry point -- product deliverable (salvage audit I8)")), (Lit::Str("docs/DOMAIN_GLOSSARY.md"), Lit::Str("the application's own domain terminology and business rules -- product design content a product technical review binds (salvage audit I8)")), (Lit::Str("docs/UX_FLOWS.md"), Lit::Str("the application's own navigation/UI/interaction flows -- product design content a product technical review binds (salvage audit I8)"))]))]);
 
-/// `workflow_state.py` line 10823 (tuple).
+/// `workflow_state.py` line 10888 (tuple).
 pub const _SHARED_REPOSITORY_PREFIXES: &[&str] = &[".github/", "docs/agent-context/", "docs/improvements/"];
 
-/// `workflow_state.py` line 10999 (str).
+/// `workflow_state.py` line 11064 (str).
 pub const _BACKLOG_PATHS_JUSTIFICATION: &str = "the repository's declared backlog file or its generated roadmap page -- repository territory that acceptance edits (workflow-2.17.0 D-Classify), never this item's own deliverable";
 
-/// `workflow_state.py` line 11004 (str).
+/// `workflow_state.py` line 11069 (str).
 pub const _BACKLOG_ITEM_PAGES_JUSTIFICATION: &str = "the declared backlog's item pages (`detail` is always under this prefix) -- repository territory a consumer edits, never this item's own deliverable (workflow-2.17.0 D-Classify)";
 
-/// `workflow_state.py` line 11794 (str).
+/// `workflow_state.py` line 11859 (str).
 pub const VERIFIER_ENTRY: &str = "scripts/workflow_state.py";
 
-/// `workflow_state.py` line 11795 (str).
+/// `workflow_state.py` line 11860 (str).
 pub const VERIFIER_SOURCE_ROOT: &str = "scripts";
 
-/// `workflow_state.py` line 11796 (dict, insertion order).
+/// `workflow_state.py` line 11861 (dict, insertion order).
 pub const COMPLETION_OBLIGATION_CONFORMANCE: Lit = Lit::Map(&[(Lit::Str("WFO-STATE-SERIALIZATION"), Lit::Str("verify_wfo_state_serialization")), (Lit::Str("WFO-LEDGER-COVERAGE"), Lit::Str("verify_wfo_ledger_coverage"))]);
 
-/// `workflow_state.py` line 11800 (Regex).
+/// `workflow_state.py` line 11865 (Regex).
 pub const OBLIGATION_ID_RE: PyRegex = PyRegex { pattern: "^WFO-[A-Z0-9][A-Z0-9-]{0,47}$", flags: "" };
 
-/// `workflow_state.py` line 11808 (tuple).
+/// `workflow_state.py` line 11873 (tuple).
 pub const STATE_WRITER_SURFACE_PREFIXES: &[&str] = &[".claude/commands/", "scripts/"];
 
-/// `workflow_state.py` line 11810 (Regex).
+/// `workflow_state.py` line 11875 (Regex).
 pub const _STATE_WRITER_DECLARATION_RE: PyRegex = PyRegex { pattern: "(?m)^[ \\t]*#{0,2}[ \\t]*state_writer:[ \\t]*(true|false|\"publisher\")[ \\t]*$", flags: "" };
 
-/// `workflow_state.py` line 11936 (Regex).
+/// `workflow_state.py` line 12001 (Regex).
 pub const _DIRECT_WRITE_VIOLATION_RE: PyRegex = PyRegex { pattern: "_publish_state_file|open\\([^)]*WORKFLOW_STATE\\.json[^)]*['\"]w|>{1,2}\\s*\\S*WORKFLOW_STATE\\.json|sed\\s+-i[^\\n]*WORKFLOW_STATE\\.json", flags: "" };
 
-/// `workflow_state.py` line 11946 (Regex).
+/// `workflow_state.py` line 12011 (Regex).
 pub const _NON_WRITER_VIOLATION_RE: PyRegex = PyRegex { pattern: "_publish_state_file|open\\([^)]*WORKFLOW_STATE\\.json[^)]*['\"]w|>{1,2}\\s*\\S*WORKFLOW_STATE\\.json|sed\\s+-i[^\\n]*WORKFLOW_STATE\\.json|state_transaction\\s*\\(", flags: "" };
 
-/// `workflow_state.py` line 12004 (frozenset/set, source order).
+/// `workflow_state.py` line 12069 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const REVIEW_SUBJECT_ROSTER: &[&str] = &[".claude/commands/accept-milestone.md", ".claude/commands/apply-functional-review.md", ".claude/commands/apply-implementation-review.md", ".claude/commands/apply-plan-review.md", ".claude/commands/approve-review.md", ".claude/commands/bootstrap-workflow-v2.md", ".claude/commands/milestone-implement.md", ".claude/commands/milestone-plan.md", ".claude/commands/prepare-functional-review.md", ".claude/commands/prepare-review.md", ".claude/commands/record-manual-plan-review.md", ".claude/commands/review-functional.md", ".claude/commands/review-implementation.md", ".claude/commands/review-plan.md"];
 
-/// `workflow_state.py` line 12030 (Regex).
+/// `workflow_state.py` line 12095 (Regex).
 pub const _REVIEW_SUBJECT_DECLARATION_RE: PyRegex = PyRegex { pattern: "(?m)^[ \\t]*review-subject:[ \\t]*(bundle|verdict|none)[ \\t]*$", flags: "" };
 
-/// `workflow_state.py` line 12098 (str).
+/// `workflow_state.py` line 12163 (str).
 pub const RECONCILIATION_TABLE_HEADING: &str = "### Reconciliation table";
 
-/// `workflow_state.py` line 12099 (str).
+/// `workflow_state.py` line 12164 (str).
 pub const RECONCILIATION_TABLE_HEADER_ROW: &str = "| Items | Topic | Status | Owner | Evidence / rationale |";
 
-/// `workflow_state.py` line 12100 (tuple).
+/// `workflow_state.py` line 12165 (tuple).
 pub const _RECONCILIATION_STATUS_TOKENS: &[&str] = &["IMPLEMENTED", "ABSENT", "PARTIAL", "SUPERSEDED"];
 
-/// `workflow_state.py` line 12101 (Regex).
+/// `workflow_state.py` line 12166 (Regex).
 pub const _RECONCILIATION_STATUS_RE: PyRegex = PyRegex { pattern: "[A-Z]+", flags: "" };
 
-/// `workflow_state.py` line 12413 (str).
+/// `workflow_state.py` line 12478 (str).
 pub const CHECKPOINT_REACHABILITY_MISSING_TESTS_HEADING: &str = "## Missing tests";
 
-/// `workflow_state.py` line 12414 (Regex).
+/// `workflow_state.py` line 12479 (Regex).
 pub const _MISSING_TEST_ITEM_RE: PyRegex = PyRegex { pattern: "^(\\d+)\\. ", flags: "" };
 
-/// `workflow_state.py` line 12692 (str).
+/// `workflow_state.py` line 12757 (str).
 pub const LEDGER_COVERAGE_WORK_ITEM_ID: &str = "workflow-v2-1-core";
 
-/// `workflow_state.py` line 13517 (tuple).
+/// `workflow_state.py` line 13582 (tuple).
 pub const _TECHNICAL_APPROVAL_AUTHORITY_FIELDS: &[&str] = &["status", "basis", "approved_review_content_id", "review_content_manifest", "reviewed_content_commit", "reviewed_bundle_id", "user_confirmation", "legacy_evidence", "waived_guarantees"];
 
-/// `workflow_state.py` line 14254 (tuple).
+/// `workflow_state.py` line 14319 (tuple).
 pub const PLAN_APPROVAL_GATE_CAUSES: &[&str] = &["bundle_generation_mismatch", "plan_review_bundle_unbound", "bundle_unverified", "no_review_round", "review_blocked", "review_ledger_stale"];
 
-/// `workflow_state.py` line 14264 (tuple).
+/// `workflow_state.py` line 14329 (tuple).
 pub const TECHNICAL_APPROVAL_GATE_CAUSES: &[&str] = &["bundle_generation_mismatch", "bundle_unverified", "review_block_pinned", "no_review_round", "review_blocked", "protected_path_dirty", "implementation_provenance_stale", "review_ledger_stale"];
 
-/// `workflow_state.py` line 14481 (frozenset/set, source order).
+/// `workflow_state.py` line 14546 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const USER_ONLY_ACTION_STAGES: &[&str] = &["retirement", "resumption"];
 
-/// `workflow_state.py` line 14483 (str).
+/// `workflow_state.py` line 14548 (str).
 pub const _ID_ALPHABET: &str = "A-Za-z0-9_-";
 
-/// `workflow_state.py` line 14573 (tuple).
+/// `workflow_state.py` line 14638 (tuple).
 pub const POLICY_EVIDENCE_KEYS: &[&str] = &["policy_digest", "policy_source", "file_digest", "adopted_digest", "adopted_at", "requirements", "inputs", "floor_digest", "trust", "evaluated_at", "workflow_release"];
 
-/// `workflow_state.py` line 14577 (str).
+/// `workflow_state.py` line 14642 (str).
 pub const POLICY_CONFIRMATION_PREFIX: &str = "policy:";
 
-/// `workflow_state.py` line 14968 (frozenset/set, source order).
+/// `workflow_state.py` line 15033 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const _AMENDMENT_REQUEST_ALLOWED_PHASES: &[&str] = &["IMPLEMENTING", "SELF_REVIEWING_IMPLEMENTATION"];
 
-/// `workflow_state.py` line 15457 (frozenset/set, source order).
+/// `workflow_state.py` line 15522 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const ORDINARY_BUNDLE_GENERATION_RECORD_FIELDS: &[&str] = &["phase", "reviewed_implementation_head", "implementation_revision", "state_revision", "last_transition", "implementation_review_stages", "gate_evidence", "reopenings", "optional_findings", "review_round_counts"];
 
-/// `workflow_state.py` line 15490 (frozenset/set, source order).
+/// `workflow_state.py` line 15555 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const RECOVERED_BUNDLE_GENERATION_RECORD_FIELDS: &[&str] = &["phase", "state_revision", "last_transition", "implementation_review_stages", "gate_evidence", "reopenings", "optional_findings", "review_round_counts"];
 
-/// `workflow_state.py` line 15515 (frozenset/set, source order).
+/// `workflow_state.py` line 15580 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const REVIEW_STAGE_WRITE_COMMIT_FIELDS: &[&str] = &["phase", "state_revision", "last_transition", "implementation_review_stages", "gate_evidence", "reopenings", "optional_findings", "review_round_counts"];
 
-/// `workflow_state.py` line 15524 (frozenset/set, source order).
+/// `workflow_state.py` line 15589 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const RECOVERED_BUNDLE_GENERATION_RECORD_LEGAL_SOURCE_PHASES: &[&str] = &["SELF_REVIEWING_IMPLEMENTATION", "APPLYING_REVIEW_FEEDBACK", "AWAITING_FUNCTIONAL_REVIEW", "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW", "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW"];
 
-/// `workflow_state.py` line 15682 (frozenset/set, source order).
+/// `workflow_state.py` line 15747 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const TECHNICAL_APPROVAL_COMMIT_FIELDS: &[&str] = &["technical_approval", "phase", "state_revision", "last_transition", "implementation_review_stages", "gate_evidence", "reopenings", "optional_findings", "review_round_counts"];
 
-/// `workflow_state.py` line 16552 (int).
+/// `workflow_state.py` line 16617 (int).
 pub const PLAN_CHECKPOINT_SOFT_LIMIT: i64 = 6;
 
-/// `workflow_state.py` line 16570 (tuple).
+/// `workflow_state.py` line 16635 (tuple).
 pub const LEDGER_AUDIT_KEYS: &[&str] = &["verdict_sha256", "run_ref", "reviewer_model"];
 
-/// `workflow_state.py` line 16604 (tuple).
+/// `workflow_state.py` line 16669 (tuple).
 pub const OPTIONAL_FINDING_STAGES: &[&str] = &["plan", "implementation"];
 
-/// `workflow_state.py` line 16605 (tuple).
+/// `workflow_state.py` line 16670 (tuple).
 pub const OPTIONAL_FINDING_VERDICTS: &[&str] = &["APPROVE", "REVISE"];
 
-/// `workflow_state.py` line 16606 (Regex).
+/// `workflow_state.py` line 16671 (Regex).
 pub const _OPTIONAL_FINDING_KEY_RE: PyRegex = PyRegex { pattern: "^F-[0-9a-f]{12}$", flags: "" };
 
-/// `workflow_state.py` line 16607 (frozenset/set, source order).
+/// `workflow_state.py` line 16672 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const _OPTIONAL_FINDING_REF_FIELDS: &[&str] = &["stage", "role", "round", "review_content_id", "verdict", "at"];
 
-/// `workflow_state.py` line 16637 (str).
+/// `workflow_state.py` line 16702 (str).
 pub const REVIEW_ROUND_COUNTS_KEY: &str = "review_round_counts";
 
-/// `workflow_state.py` line 16638 (tuple).
+/// `workflow_state.py` line 16703 (tuple).
 pub const _REVIEW_ROUND_COUNTS_STAGES: &[&str] = &["plan", "implementation"];
 
-/// `workflow_state.py` line 16639 (tuple).
+/// `workflow_state.py` line 16704 (tuple).
 pub const _REVIEW_ROUND_COUNTS_ROLES: &[&str] = &["local", "external"];
 
-/// `workflow_state.py` line 16762 (tuple).
+/// `workflow_state.py` line 16827 (tuple).
 pub const FINDING_DISPOSITIONS: &[&str] = &["fixed", "dropped", "follow-up"];
 
-/// `workflow_state.py` line 16763 (int).
+/// `workflow_state.py` line 16828 (int).
 pub const FINDING_DISPOSITIONS_SCHEMA_VERSION: i64 = 1;
 
-/// `workflow_state.py` line 16764 (Regex).
+/// `workflow_state.py` line 16829 (Regex).
 pub const _FINDING_LINK_RE: PyRegex = PyRegex { pattern: "^(https://\\S+|[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+#[0-9]+)$", flags: "" };
 
-/// `workflow_state.py` line 16842 (int).
+/// `workflow_state.py` line 16907 (int).
 pub const FINDING_LABEL_LIMIT: i64 = 240;
 
-/// `workflow_state.py` line 17142 (frozenset/set, source order).
+/// `workflow_state.py` line 17207 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const PLAN_REVIEW_BINDING_KEYS: &[&str] = &["status", "at", "consumed", "published", "bound"];
 
-/// `workflow_state.py` line 17143 (frozenset/set, source order).
+/// `workflow_state.py` line 17208 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const _PLAN_REVIEW_BINDING_CONSUMED_KEYS: &[&str] = &["review_content_id", "plan_revision", "legacy"];
 
-/// `workflow_state.py` line 17144 (frozenset/set, source order).
+/// `workflow_state.py` line 17209 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const _PLAN_REVIEW_BINDING_PUBLISHED_KEYS: &[&str] = &["review_content_id", "plan_revision"];
 
-/// `workflow_state.py` line 17145 (frozenset/set, source order).
+/// `workflow_state.py` line 17210 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const _PLAN_REVIEW_BINDING_BOUND_KEYS: &[&str] = &["review_content_id", "bundle_id", "plan_revision"];
 
-/// `workflow_state.py` line 17149 (str).
+/// `workflow_state.py` line 17214 (str).
 pub const CONSUMED_PLAN_REVIEW_CONTENT_IDS_KEY: &str = "consumed_plan_review_content_ids";
 
-/// `workflow_state.py` line 17153 (str).
+/// `workflow_state.py` line 17218 (str).
 pub const PLAN_REVIEW_STATUS_NOT_PLAN_STAGE: &str = "NOT_PLAN_STAGE";
 
-/// `workflow_state.py` line 17154 (str).
+/// `workflow_state.py` line 17219 (str).
 pub const PLAN_REVIEW_STATUS_BOUND: &str = "BOUND";
 
-/// `workflow_state.py` line 17155 (str).
+/// `workflow_state.py` line 17220 (str).
 pub const PLAN_REVIEW_STATUS_CONTENT_DRIFTED: &str = "CONTENT_DRIFTED";
 
-/// `workflow_state.py` line 17156 (str).
+/// `workflow_state.py` line 17221 (str).
 pub const PLAN_REVIEW_STATUS_BUNDLE_UNVERIFIED: &str = "BUNDLE_UNVERIFIED";
 
-/// `workflow_state.py` line 17157 (str).
+/// `workflow_state.py` line 17222 (str).
 pub const PLAN_REVIEW_STATUS_LEGACY_UNVERIFIED: &str = "LEGACY_UNVERIFIED";
 
-/// `workflow_state.py` line 17158 (str).
+/// `workflow_state.py` line 17223 (str).
 pub const PLAN_REVIEW_STATUS_LEGACY_UNMARKED: &str = "LEGACY_UNMARKED";
 
-/// `workflow_state.py` line 17159 (str).
+/// `workflow_state.py` line 17224 (str).
 pub const PLAN_REVIEW_STATUS_NEEDS_EDIT: &str = "NEEDS_EDIT";
 
-/// `workflow_state.py` line 17160 (str).
+/// `workflow_state.py` line 17225 (str).
 pub const PLAN_REVIEW_STATUS_NEEDS_REVISION: &str = "NEEDS_REVISION";
 
-/// `workflow_state.py` line 17161 (str).
+/// `workflow_state.py` line 17226 (str).
 pub const PLAN_REVIEW_STATUS_PUBLISHED_UNBOUND: &str = "PUBLISHED_UNBOUND";
 
-/// `workflow_state.py` line 17162 (str).
+/// `workflow_state.py` line 17227 (str).
 pub const PLAN_REVIEW_STATUS_EDIT_IN_PROGRESS: &str = "EDIT_IN_PROGRESS";
 
-/// `workflow_state.py` line 17167 (frozenset/set, source order).
+/// `workflow_state.py` line 17232 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const PLAN_REVIEW_DURABLE_FEEDBACK_CHECK_STATUSES: &[&str] = &["PUBLISHED_UNBOUND", "EDIT_IN_PROGRESS"];
 
-/// `workflow_state.py` line 17979 (tuple).
+/// `workflow_state.py` line 18044 (tuple).
 pub const APPLY_REVIEW_BINDING_STAGES: &[&str] = &["plan", "implementation"];
 
-/// `workflow_state.py` line 18443 (tuple).
+/// `workflow_state.py` line 18508 (tuple).
 pub const MANUAL_VERDICT_STAGES: &[&str] = &["plan", "implementation"];
 
-/// `workflow_state.py` line 18445 (Regex).
+/// `workflow_state.py` line 18510 (Regex).
 pub const _MANUAL_VERDICT_ROUND_RE: PyRegex = PyRegex { pattern: "^Round:[ \\t]*(.*?)[ \\t]*$", flags: "re.MULTILINE" };
 
-/// `workflow_state.py` line 18446 (Regex).
+/// `workflow_state.py` line 18511 (Regex).
 pub const _POSITIVE_INTEGER_RE: PyRegex = PyRegex { pattern: "^[1-9][0-9]*$", flags: "" };
 
-/// `workflow_state.py` line 18450 (str).
+/// `workflow_state.py` line 18515 (str).
 pub const ABSENT_REVIEWED_BUNDLE_ID_ADVISORY: &str = "Reviewed bundle ID: absent";
 
-/// `workflow_state.py` line 18474 (dict, insertion order).
+/// `workflow_state.py` line 18539 (dict, insertion order).
 pub const _MANUAL_VERDICT_ROW_PHASES: Lit = Lit::Map(&[(Lit::Seq(&[Lit::Str("plan"), Lit::Bool(true)]), Lit::Str("AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW")), (Lit::Seq(&[Lit::Str("plan"), Lit::Bool(false)]), Lit::Str("AWAITING_EXTERNAL_PLAN_REVIEW")), (Lit::Seq(&[Lit::Str("implementation"), Lit::Bool(true)]), Lit::Str("AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW")), (Lit::Seq(&[Lit::Str("implementation"), Lit::Bool(false)]), Lit::Str("AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW"))]);
 
-/// `workflow_state.py` line 18706 (dict, insertion order).
+/// `workflow_state.py` line 18771 (dict, insertion order).
 pub const _STAGE_BASELINE_ROLES: Lit = Lit::Map(&[(Lit::Str("plan"), Lit::Str("MANUAL_EXTERNAL_PLAN_REVIEW")), (Lit::Str("implementation"), Lit::Str("MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW"))]);
 
-/// `workflow_state.py` line 19057 (str).
+/// `workflow_state.py` line 19122 (str).
 pub const LEGACY_RETIREMENT_TRAILER: &str = "Workflow-Legacy-Retirement";
 
-/// `workflow_state.py` line 19058 (str).
+/// `workflow_state.py` line 19123 (str).
 pub const LEGACY_RETIREMENT_CONFIRMATION_PREFIX: &str = "Retirement-Confirmation:";
 
-/// `workflow_state.py` line 19060 (frozenset/set, source order).
+/// `workflow_state.py` line 19125 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const LEGACY_RETIREMENT_FIELDS: &[&str] = &["phase", "current_checkpoint_id", "state_revision", "last_transition"];
 
-/// `workflow_state.py` line 19211 (str).
+/// `workflow_state.py` line 19276 (str).
 pub const RESUME_CONFIRMATION_PREFIX: &str = "Resume-Confirmation:";
 
-/// `workflow_state.py` line 19213 (frozenset/set, source order).
+/// `workflow_state.py` line 19278 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const RESUME_IMPLEMENTATION_FIELDS: &[&str] = &["phase", "technical_approval", "state_revision", "last_transition"];
 
-/// `workflow_state.py` line 19811 (tuple).
+/// `workflow_state.py` line 19876 (tuple).
 pub const REVIEW_MATERIAL_LIFECYCLE_STATES: &[&str] = &["CURRENT", "HISTORICAL"];
 
-/// `workflow_state.py` line 19813 (Regex).
+/// `workflow_state.py` line 19878 (Regex).
 pub const _REVIEW_MATERIAL_LIFECYCLE_MARKER_RE: PyRegex = PyRegex { pattern: "<!--\\s*review-material-lifecycle:\\s*(CURRENT|HISTORICAL)\\s*-->", flags: "" };
 
-/// `workflow_state.py` line 19866 (Regex).
+/// `workflow_state.py` line 19931 (Regex).
 pub const _MARKDOWN_HEADING_RE: PyRegex = PyRegex { pattern: "^(#{1,6})\\s+(.*)$", flags: "" };
 
-/// `workflow_state.py` line 20048 (Regex).
+/// `workflow_state.py` line 20113 (Regex).
 pub const _FORBIDDEN_NARRATIVE_RE: PyRegex = PyRegex { pattern: "\\b(?:corrected|revised|narrowed|widened|reassigned|added)\\b[^.\\n]{0,120}\\brevision\\s+\\d+\\b[^.\\n]{0,160}\\bfinding\\b", flags: "re.IGNORECASE" };
 
-/// `workflow_state.py` line 20127 (Regex).
+/// `workflow_state.py` line 20192 (Regex).
 pub const _EXHAUSTIVE_ENUMERATION_RE: PyRegex = PyRegex { pattern: "\"1\"\\s*(?:,|/|\\band\\b|\\bor\\b)\\s*\"2\\.1\"|\"2\\.1\"\\s*(?:,|/|\\band\\b|\\bor\\b)\\s*\"1\"", flags: "" };
 
-/// `workflow_state.py` line 20130 (Regex).
+/// `workflow_state.py` line 20195 (Regex).
 pub const _BARE_21_SCOPED_RE: PyRegex = PyRegex { pattern: "(?:only[\\s-]+`?\"2\\.1\"`?|`?\"2\\.1\"`?[\\s-]+only|scoped entirely to\\s+`?\"2\\.1\"`?)", flags: "re.IGNORECASE" };
 
-/// `workflow_state.py` line 20134 (Regex).
+/// `workflow_state.py` line 20199 (Regex).
 pub const _NEGATION_CUE_RE: PyRegex = PyRegex { pattern: "\\bnot\\b|\\bnever\\b|\\bindependent(?:ly|ence)?\\b", flags: "re.IGNORECASE" };
 
-/// `workflow_state.py` line 20135 (int).
+/// `workflow_state.py` line 20200 (int).
 pub const _CONTEXT_WINDOW: i64 = 200;
 
-/// `workflow_state.py` line 20145 (Regex).
+/// `workflow_state.py` line 20210 (Regex).
 pub const _PLAN_REVIEW_CONTEXT_RE: PyRegex = PyRegex { pattern: "plan[\\s_-]*review|plan[\\s_-]*approval|AWAITING_(?:LOCAL|MANUAL_EXTERNAL)_PLAN|/review-plan\\b|/apply-plan-review\\b|/record-manual-plan-review\\b|TWO_STAGE_PLAN_REVIEW_VERSIONS", flags: "re.IGNORECASE" };
 
-/// `workflow_state.py` line 20167 (tuple).
+/// `workflow_state.py` line 20232 (tuple).
 pub const WHOLE_DOCUMENT_ALLOWLIST: &[&str] = &["WORKFLOW_V2_3_PLAN.md", "WORKFLOW_V2_3_FOLLOWUPS_PLAN.md", "WORKFLOW_V2_AUDIT.md"];
 
-/// `workflow_state.py` line 20269 (Regex).
+/// `workflow_state.py` line 20334 (Regex).
 pub const _MARKDOWN_EMPHASIS_STRIP_RE: PyRegex = PyRegex { pattern: "[*`]", flags: "" };
 
-/// `workflow_state.py` line 20287 (str).
+/// `workflow_state.py` line 20352 (str).
 pub const _APPLYING_REVIEW_FEEDBACK_REFERENCE_CUE: &str = "enter_applying_review_feedback";
 
-/// `workflow_state.py` line 20293 (tuple).
+/// `workflow_state.py` line 20358 (tuple).
 pub const _APPLYING_REVIEW_FEEDBACK_ABSOLUTE_CUES: Lit = Lit::Seq(&[Lit::Regex(PyRegex { pattern: "\"1\"\\s*/\\s*\"2\\.1\"\\s*only", flags: "" }), Lit::Regex(PyRegex { pattern: "never needs this call", flags: "" }), Lit::Regex(PyRegex { pattern: "for it at all", flags: "" }), Lit::Regex(PyRegex { pattern: "not called at all", flags: "" }), Lit::Regex(PyRegex { pattern: "no\\s+enter_applying_review_feedback\\s+call", flags: "" })]);
 
-/// `workflow_state.py` line 20313 (tuple).
+/// `workflow_state.py` line 20378 (tuple).
 pub const _APPLYING_REVIEW_FEEDBACK_QUALIFIER_CUES: &[&str] = &["terminal", "escape", "phase-conditional", "finds phase", "legal source phase"];
 
-/// `workflow_state.py` line 20325 (int).
+/// `workflow_state.py` line 20390 (int).
 pub const _APPLYING_REVIEW_FEEDBACK_CONTEXT_WINDOW: i64 = 300;
 
-/// `workflow_state.py` line 20415 (tuple).
+/// `workflow_state.py` line 20480 (tuple).
 pub const _ACCEPTANCE_REPORT_PR_REQUIREMENTS: &[&str] = &["pr_fact_current", "no_standing_pr_objection", "ci_green", "pr_approved"];
 
-/// `workflow_state.py` line 20416 (tuple).
+/// `workflow_state.py` line 20481 (tuple).
 pub const _ACCEPTANCE_REPORT_BLOCKING_REQUIREMENTS: &[&str] = &["checkpoints_complete", "technical_approval_current", "functional_flows_passed"];
 
-/// `workflow_state.py` line 20418 (list).
+/// `workflow_state.py` line 20483 (list).
 pub const _ACCEPTANCE_REPORT_NOT_CHECKED: &[&str] = &["complete_work_item refusals: incomplete child work items, completion obligations", "the backlog pre-flight (scripts/workflow_backlog.py preflight-accept)", "the GitHub query and the pull-request requirements it replaces (the stage runs it first and it decides)", "the requires_pr_approved pre-flight (a query)"];
 
-/// `workflow_state.py` line 20853 (str).
+/// `workflow_state.py` line 20918 (str).
 pub const GATE_POLICY_ADOPTION_KEY: &str = "gate_policy_adoption";
 
-/// `workflow_state.py` line 20854 (str).
+/// `workflow_state.py` line 20919 (str).
 pub const GATE_POLICY_FLOOR_KEY: &str = "gate_policy_floor";
 
-/// `workflow_state.py` line 20855 (str).
+/// `workflow_state.py` line 20920 (str).
 pub const GATE_POLICY_ADOPTION_TRAILER: &str = "Workflow-Gate-Policy-Adoption";
 
-/// `workflow_state.py` line 20856 (str).
+/// `workflow_state.py` line 20921 (str).
 pub const GATE_POLICY_FLOOR_TRAILER: &str = "Workflow-Gate-Policy-Floor";
 
-/// `workflow_state.py` line 20859 (tuple).
+/// `workflow_state.py` line 20924 (tuple).
 pub const GATE_POLICY_ADOPTION_SCOPE: &[&str] = &["gate_policy_adoption", "gate_policy_floor"];
 
-/// `workflow_state.py` line 20860 (tuple).
+/// `workflow_state.py` line 20925 (tuple).
 pub const GATE_POLICY_FLOOR_SCOPE: &[&str] = &["gate_policy_floor"];
 
-/// `workflow_state.py` line 20864 (frozenset/set, source order).
+/// `workflow_state.py` line 20929 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const _PLAN_STAGE_OPEN_BUNDLE_PHASES: &[&str] = &["AWAITING_LOCAL_PLAN_REVIEW", "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "AWAITING_PLAN_APPROVAL", "AWAITING_EXTERNAL_PLAN_REVIEW"];
 
-/// `workflow_state.py` line 20865 (frozenset/set, source order).
+/// `workflow_state.py` line 20930 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const _IMPLEMENTATION_STAGE_OPEN_BUNDLE_PHASES: &[&str] = &["AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW", "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW"];
 
-/// `workflow_state.py` line 21461 (str).
+/// `workflow_state.py` line 21526 (str).
 pub const LOCAL_RUN_REF_PREFIX: &str = "session:local";
 
-/// `workflow_state.py` line 21464 (dict, insertion order).
+/// `workflow_state.py` line 21529 (dict, insertion order).
 pub const POLICY_EVIDENCE_TRUST: Lit = Lit::Map(&[(Lit::Str("review_verdicts"), Lit::Str("orchestrator"))]);
 
-/// `workflow_state.py` line 21741 (str).
+/// `workflow_state.py` line 21806 (str).
 pub const ACCEPTANCE_SATISFACTION_KEY: &str = "acceptance_satisfaction";
 
-/// `workflow_state.py` line 21742 (frozenset/set, source order).
+/// `workflow_state.py` line 21807 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const _ACCEPTANCE_SATISFACTION_FIELDS: &[&str] = &["policy_digest", "policy_source", "file_digest", "adopted_digest", "floor_digest", "requirements", "inputs", "trust", "evaluated_at", "workflow_release"];
 
-/// `workflow_state.py` line 21745 (frozenset/set, source order).
+/// `workflow_state.py` line 21810 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const _ACCEPTANCE_INPUT_FIELDS: &[&str] = &["anchor_commit", "anchor_identity", "technical_approval", "functional", "pr"];
 
-/// `workflow_state.py` line 21918 (str).
+/// `workflow_state.py` line 21983 (str).
 pub const REOPENINGS_KEY: &str = "reopenings";
 
-/// `workflow_state.py` line 21919 (frozenset/set, source order).
+/// `workflow_state.py` line 21984 (frozenset/set, source order).
 /// A Python set: its iteration order is hash-seeded, so callers must not depend on the
 /// order of these elements (source order is kept only to keep the file stable).
 pub const _REOPENING_FIELDS: &[&str] = &["n", "at", "from_phase", "cause", "pr_number", "pr_head", "fact_id", "key"];

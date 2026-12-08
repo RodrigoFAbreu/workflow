@@ -3845,22 +3845,10 @@ def _acquire_plan_approval_guard_locked(
                 "the plan-approval mutation guard", held, guard_file))
         reclaim = True
     elif role == "takeover":
-        if held.get("step_class") == DESTRUCTIVE:
-            raise PlanApprovalTakeoverRefusedError(
-                f"the owner is inside destructive step {held.get('step')!r} (lease "
-                f"{held.get('lease_id')!r}) -- no takeover authorization breaks that window; "
-                f"resume in the owning session, or, if it is genuinely gone, remove "
-                f"{plan_approval_guard_path(repo_root, guard_path)} by hand once that is "
-                f"independently established"
-            )
-        if authorized_lease_id is not None and authorized_lease_id == held.get("lease_id"):
-            reclaim = True                 # the authorized break, exactly as quoted
-        else:
-            raise PlanApprovalTakeoverRefusedError(
-                f"the mutation guard is held (lease {held.get('lease_id')!r}, step "
-                f"{held.get('step')!r}) and does not match the authorized lease "
-                f"{authorized_lease_id!r} -- the owner is live; refusing to break it"
-            )
+        _refuse_unless_takeover_may_break_plan_approval_guard(
+            repo_root, held, authorized_lease_id, guard_path,
+        )
+        reclaim = True                     # the authorized break, exactly as quoted
     if not reclaim:
         if held.get("step") == "takeover":
             next_step = (
@@ -3898,6 +3886,29 @@ def _acquire_plan_approval_guard_locked(
             "reclamation -- refusing, having mutated nothing"
         ) from exc
     return body
+
+
+def _refuse_unless_takeover_may_break_plan_approval_guard(
+    repo_root: Path, held: dict, authorized_lease_id: str | None, guard_path: Path,
+) -> None:
+    """A takeover's rule for a guard of the current epoch, read by the
+    guard acquisition and by the takeover's own check before it claims
+    anything: a `"destructive"` guard is never broken, and an ordinary one
+    only when its `lease_id` is exactly the one the authorization quoted."""
+    if held.get("step_class") == DESTRUCTIVE:
+        raise PlanApprovalTakeoverRefusedError(
+            f"the owner is inside destructive step {held.get('step')!r} (lease "
+            f"{held.get('lease_id')!r}) -- no takeover authorization breaks that window; "
+            f"resume in the owning session, or, if it is genuinely gone, remove "
+            f"{plan_approval_guard_path(repo_root, guard_path)} by hand once that is "
+            f"independently established"
+        )
+    if authorized_lease_id is None or authorized_lease_id != held.get("lease_id"):
+        raise PlanApprovalTakeoverRefusedError(
+            f"the mutation guard is held (lease {held.get('lease_id')!r}, step "
+            f"{held.get('step')!r}) and does not match the authorized lease "
+            f"{authorized_lease_id!r} -- the owner is live; refusing to break it"
+        )
 
 
 def _release_plan_approval_guard_locked(repo_root: Path, lease_id: str, path: Path) -> None:
@@ -4113,13 +4124,19 @@ def take_over_plan_approval_transaction(
        its `lease_id`/`step`/`step_class` is required too, and a
        `"destructive"` guard is refused outright -- no wording of an
        authorization changes that.
-    2a. **Bind, before touching anything** -- when a fresh read of the
-       journal still carries the observed `owner_token`, step 4's two
-       binding checks (work item, then the journal field for field) run
-       against it here, before the claim and the guard, so a presentation
-       that does not match the live journal is refused having mutated
-       nothing. A journal of another epoch, or none, is left to steps 3
-       and 4.
+    2a. **Check, before touching anything** -- the presented evidence is
+       checked against a fresh read of the live state before the claim
+       and the guard, whatever owner token it carries, so evidence that
+       does not match it is refused having mutated nothing: the live
+       journal must exist and carry the presented `owner_token` (else
+       `PlanApprovalTakeoverRefusedError`, or
+       `PlanApprovalTakeoverInProgressError` when a journal carrying
+       another token is open and a claim on the presented epoch is already
+       on disk; with no journal open it is the former); step 4's two binding checks (work item,
+       then the journal field for field) and its progress check must
+       hold; and a guard of that epoch on disk must be one the
+       authorization may break (step 3a's rule: never a `"destructive"`
+       one, an ordinary one only with the quoted `lease_id`).
     3. **Claim, exclusively** -- `os.link` the journal onto
        `PLAN_APPROVAL_JOURNAL.claim.<T>`, scoping this attempt to the one
        observed epoch; a live concurrent takeover of the same epoch
@@ -4131,15 +4148,15 @@ def take_over_plan_approval_transaction(
     4. **Re-verify under the guard** -- the journal's `owner_token` and
        the progress record's `step_seq`/`updated_at` must be exactly the
        values the authorization quoted; either having advanced proves the
-       owner is live: refuse, mutate nothing. The live journal must also
+       owner is live: refuse, without rotating. The live journal must also
        belong to the caller's `work_item_id`
        (`PlanApprovalTakeoverWorkItemMismatchError`, naming both) and
        equal the presented evidence's journal, field for field, compared
        by canonical serialization so that types count
        (`PlanApprovalTakeoverRefusedError`): the takeover acts only on the
-       journal the evidence presented. These two are the authoritative
-       binding checks; they refuse here only when the journal changed
-       after step 2a, and such a refusal leaves the journal unchanged,
+       journal the evidence presented. These are the authoritative
+       checks; they refuse here only when the journal or the progress
+       record changed after step 2a, and such a refusal leaves the journal unchanged,
        leaves this attempt's claim until the next takeover of the epoch
        clears it, and leaves an observed guard whose release was
        authorized released.
@@ -4190,17 +4207,15 @@ def take_over_plan_approval_transaction(
             )
 
     T = evidence["owner_token"]
-    # Step 2a: the binding checks of step 4, against a fresh read, before
-    # the claim and the guard -- a presentation that does not match the
-    # live journal of this epoch is refused here, having changed nothing.
-    # A journal of another epoch (or none) is left to steps 3 and 4.
-    pre_journal = read_plan_approval_journal(repo_root, journal_path)
-    if pre_journal is not None and pre_journal.get("owner_token") == T:
-        _refuse_unless_takeover_evidence_is_live(
-            pre_journal, evidence, work_item_id, "refusing, having mutated nothing",
-        )
     full_journal_path = plan_approval_journal_path(repo_root, journal_path)
     claim_path = full_journal_path.parent / f"PLAN_APPROVAL_JOURNAL.claim.{T}"
+    # Step 2a: the presented evidence against a fresh read of the live
+    # state, whatever owner token it carries, before the claim and the
+    # guard -- evidence that does not match is refused here, having
+    # changed nothing.
+    _refuse_unless_takeover_evidence_is_current(
+        repo_root, evidence, work_item_id, claim_path, journal_path, guard_path,
+    )
     try:
         os.link(full_journal_path, claim_path)
     except FileExistsError:
@@ -4232,21 +4247,16 @@ def take_over_plan_approval_transaction(
     )
     try:
         current_journal = read_plan_approval_journal(repo_root, journal_path)
-        current_progress = read_plan_approval_owner_progress(repo_root, T)
-        observed_progress = evidence.get("progress")
         if (current_journal is None or current_journal.get("owner_token") != T
-                or (current_progress or {}).get("step_seq") != (observed_progress or {}).get("step_seq")
-                or (current_progress or {}).get("updated_at") != (observed_progress or {}).get("updated_at")):
+                or not _plan_approval_takeover_progress_unchanged(
+                    read_plan_approval_owner_progress(repo_root, T), evidence.get("progress"))):
             raise PlanApprovalTakeoverRefusedError(
-                "the transaction changed between the evidence the user authorized and this "
-                "takeover -- refusing, having mutated nothing; present fresh evidence and "
-                "obtain a fresh authorization"
+                f"the transaction changed between the evidence the user authorized and this "
+                f"takeover -- {_TAKEOVER_REFUSED_UNDER_GUARD}; present fresh evidence and "
+                f"obtain a fresh authorization"
             )
         _refuse_unless_takeover_evidence_is_live(
-            current_journal, evidence, work_item_id,
-            "refusing; the journal is unchanged, this attempt's claim on the epoch stays "
-            "until the next takeover of it, and an observed guard whose release was "
-            "authorized stays released",
+            current_journal, evidence, work_item_id, _TAKEOVER_REFUSED_UNDER_GUARD,
         )
         new_token = secrets.token_hex(PLAN_APPROVAL_OWNER_TOKEN_BYTES)
         rotated = dict(current_journal)
@@ -4257,6 +4267,61 @@ def take_over_plan_approval_transaction(
         return new_token
     finally:
         release_plan_approval_guard(repo_root, lease, guard_path)
+
+
+#: What a takeover refusal under the guard leaves (step 4).
+_TAKEOVER_REFUSED_UNDER_GUARD = (
+    "refusing; the journal is unchanged, this attempt's claim on the epoch stays until the "
+    "next takeover of it, and an observed guard whose release was authorized stays released"
+)
+
+
+def _plan_approval_takeover_progress_unchanged(current: dict | None, observed: dict | None) -> bool:
+    """The owner progress record still has the `step_seq` and `updated_at`
+    the evidence observed (both absent counts as unchanged)."""
+    return ((current or {}).get("step_seq") == (observed or {}).get("step_seq")
+            and (current or {}).get("updated_at") == (observed or {}).get("updated_at"))
+
+
+def _refuse_unless_takeover_evidence_is_current(
+    repo_root: Path, evidence: dict, work_item_id: str, claim_path: Path,
+    journal_path: Path, guard_path: Path,
+) -> None:
+    """The takeover's step 2a: the presented evidence against a fresh read
+    of the live journal, progress record and guard, before the claim and
+    the guard, whatever owner token the evidence carries. Every refusal
+    here mutates nothing; steps 3a and 4 repeat these checks as the
+    authoritative ones."""
+    T = evidence["owner_token"]
+    live_journal = read_plan_approval_journal(repo_root, journal_path)
+    if live_journal is None or live_journal.get("owner_token") != T:
+        if live_journal is not None and os.path.lexists(claim_path):
+            raise PlanApprovalTakeoverInProgressError(
+                "another session is already taking over this same plan-approval transaction "
+                "epoch, or the transaction has already moved on"
+            )
+        raise PlanApprovalTakeoverRefusedError(
+            "the transaction changed between the evidence the user authorized and this "
+            "takeover -- refusing, having mutated nothing; present fresh evidence and "
+            "obtain a fresh authorization"
+        )
+    _refuse_unless_takeover_evidence_is_live(
+        live_journal, evidence, work_item_id, "refusing, having mutated nothing",
+    )
+    if not _plan_approval_takeover_progress_unchanged(
+            read_plan_approval_owner_progress(repo_root, T), evidence.get("progress")):
+        raise PlanApprovalTakeoverRefusedError(
+            "the transaction changed between the evidence the user authorized and this "
+            "takeover -- refusing, having mutated nothing; present fresh evidence and "
+            "obtain a fresh authorization"
+        )
+    held = read_plan_approval_guard(repo_root, guard_path)
+    if held is not None and held.get("holder_owner_token") == T:
+        observed_guard = evidence.get("guard")
+        _refuse_unless_takeover_may_break_plan_approval_guard(
+            repo_root, held, observed_guard.get("lease_id") if observed_guard else None,
+            guard_path,
+        )
 
 
 def _plan_approval_journal_canonical(journal) -> bytes | None:
