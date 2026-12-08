@@ -205,6 +205,11 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 - Amended 2026-12-07 (both lanes): the 3c-5 slices were rebalanced to keep one slice per lane in flight.
   - Controller lane: 3c-5a and 3c-5c, ported as slice 5l (#356: the legacy work-item import and retirement and the stage-key migration), slice 5m (#358: the approval basis and the technical-approval transitions), slice 5n (#361: the local plan-review recording and the plan-review bundle binding, the recording and binding half of 3c-5b), slice 5o (#364: the implementation-review recording, bundle generation and provenance recovery) and slice 5p (#365: the policy evidence and approval records; it reuses `build_approval_record` from slice 5l). `_primitive_held` is covered by `state_io::PrimitiveHeld`.
   - Manager lane: the rest of 3c-5b (`publish_plan_revision`, `_publish_plan_revision_two_stage`; slice 5q, in progress), the apply cluster of step 6 (slice P5b), `record_functional_evidence` and `record_pr_fact`, then the rest of step 6.
+- Amended 2026-12-08 (owner, both lanes): the Controller lane had finished its share, so the rest of step 6 is split between the lanes again. This supersedes D-021 for the items below. Slice names follow the step 6 phase 0 plan.
+  - Controller lane: R1 (`record_functional_evidence`, `record_pr_fact`), P7 (`record-external-result`), P5c (the two-stage plan-review rows; it starts once P5a merges), P5e (implementing and the 2.2 implementation review) and P9 (native wiring and the lifecycle corpus).
+  - Manager lane: P5b-1 (the apply-binding cluster), P5a (the next-action engine, `_Context` and the dispatch), P5b-2 (the `REVISING_PLAN` rows), P5d (the v1/2.1 external review and applying) and P6 (`reconcile`).
+  - P5f (functional review and completion) goes to whichever lane is free first after P5c merges.
+  - An item that touches files in the other lane's in-flight slice waits for it, or goes to that lane. Each slice re-chains the shim ops at the end of the chain. Every pull request gets one cross-review from the other lane and merges on green.
 
 ## Notes
 
