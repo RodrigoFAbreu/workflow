@@ -7,6 +7,7 @@ REC = D + "gate_evidence_recorders.rs"
 OP = D + "pure_state_ops17.rs"
 CL = D + "claims_io.rs"
 GE = D + "gate_policy_evidence_git.rs"
+SIO = D + "state_io.rs"
 PREFIX_CASES = {"fn": ["psr1-functional-"], "pr": ["psr1-pr-fact-"]}
 
 
@@ -86,4 +87,33 @@ M = [
     ("pr-head-not-checked", GE, "    check_fact_head(cx, repo_root, &derived)?;\n    let mut evidence = ev::gate_evidence_of(&work_item)?;\n    let provenance = obj(vec![\n        (\"source\", s(c::SOURCE_ORCHESTRATOR_FORGE)),",
      "    let mut evidence = ev::gate_evidence_of(&work_item)?;\n    let provenance = obj(vec![\n        (\"source\", s(c::SOURCE_ORCHESTRATOR_FORGE)),"),
     ("pr-falsy-repository-not-origin", GE, "    let repository = if py_truthy(repository) {", "    let repository = if !repository.is_null() {"),
+    # --- found missing by the cross-review of the slice (#378): the checks the writers hold
+    ("req-head-resolving-to-another-commit-accepted", GE,
+     "            head_commit(cx, repo_root, head)?.as_deref() == Some(t.as_str())",
+     "            head_commit(cx, repo_root, head)?.is_some()"),
+    ("pr-head-of-a-merged-pull-request-not-checked", GE,
+     "    if !head.is_null() {\n        require_head(cx, repo_root, head, \"pr\")?;",
+     "    if !head.is_null() && derived.get(\"state\").and_then(Value::as_str) != Some(\"merged\") {\n        require_head(cx, repo_root, head, \"pr\")?;"),
+    ("pr-explicit-repository-ignored-when-origin-exists", GE,
+     "    let repository = if py_truthy(repository) {\n        repository.clone()",
+     "    let repository = if py_truthy(repository) {\n        forge::origin_repository(f, repo_root).map(Value::String).unwrap_or_else(|_| repository.clone())"),
+    ("pr-raw-digest-of-trimmed-text", GE,
+     "            &Value::String(sha256_hex(text.as_bytes())),",
+     "            &Value::String(sha256_hex(text.trim_end().as_bytes())),"),
+    # --- the wrapper and the transaction under a git error and the other refusal paths
+    ("rec-git-error-carried-but-state-published", REC,
+     "let (new_state, result) = writer(state).map_err(|e| stash.lower(e))?;",
+     "let (new_state, result) = match writer(state) { Ok(v) => v, Err(crate::wferr::Error::Workflow(w)) => return Err(w), Err(git) => { let mut marked = state.clone(); marked[\"git_error\"] = Value::Bool(true); let _ = stash.lower(git); (marked, Value::Object(Default::default())) } };"),
+    ("tx-pin-check-dropped", SIO,
+     "            assert_technical_review_block_pins_monotonic(&state, &new_state)?;\n            if let Some(hook) = before_publish.take() {",
+     "            if let Some(hook) = before_publish.take() {"),
+    ("tx-publish-before-pin-check", SIO,
+     "            assert_technical_review_block_pins_monotonic(&state, &new_state)?;\n            if let Some(hook) = before_publish.take() {\n                hook(&new_state)?;\n            }\n            publish_state_file(&full_path, &new_state, temp)?;",
+     "            publish_state_file(&full_path, &new_state, temp)?;\n            assert_technical_review_block_pins_monotonic(&state, &new_state)?;\n            if let Some(hook) = before_publish.take() {\n                hook(&new_state)?;\n            }"),
+    ("tx-unchanged-state-not-republished", SIO,
+     "            publish_state_file(&full_path, &new_state, temp)?;\n            Ok(new_state)",
+     "            if new_state != state {\n                publish_state_file(&full_path, &new_state, temp)?;\n            }\n            Ok(new_state)"),
+    ("tx-lock-follows-a-symlink", SIO,
+     "    let file = open_lock_file(&full, true)?;\n    registry().state_locks.insert(key.clone());",
+     "    let file = open_lock_file(&full, false)?;\n    registry().state_locks.insert(key.clone());"),
 ]
