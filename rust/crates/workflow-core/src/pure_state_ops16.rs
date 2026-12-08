@@ -1,6 +1,6 @@
 //! The parity-harness operations of step 6's slice P5b-1 (the apply-review-feedback binding of
 //! `workflow_state.py`, `crate::pure_state::apply_binding`): the `pure_state.<function>` ops of
-//! `workflow-core-parity-shim`, dispatched from `pure_state_ops15`, which hands on to this module,
+//! `workflow-core-parity-shim`, dispatched from `pure_state_ops17`, which hands on to this module,
 //! the end of the chain, any name it does not know, with the unstripped name. The Python wrappers
 //! are the `p5b1_*` functions of `rust/parity/adapters/parity_wrappers.py`.
 //!
@@ -101,7 +101,7 @@ mod tests {
 
     use crate::pure_state_ops::call;
 
-    /// The ops of slice P5b-1 are reached through ops8 to ops15 with the name unstripped, so they
+    /// The ops of slice P5b-1 are reached through ops8 to ops15 and ops17 with the name unstripped, so they
     /// do not answer to `pure_state.ordered_<op>`: the dispatcher refuses those as it refuses any
     /// unknown op.
     #[test]

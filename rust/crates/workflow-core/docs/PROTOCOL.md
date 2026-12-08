@@ -901,7 +901,7 @@ the manifest read twice). No git, no clock, no writes.
 ### Parity
 
 Shim ops `pure_state.<function>` for the five functions (`src/pure_state_ops16.rs`, chained from
-`pure_state_ops15`, the end of the chain). The wrappers `p5b1_*` of `parity_wrappers.py` take
+`pure_state_ops17`, the end of the chain). The wrappers `p5b1_*` of `parity_wrappers.py` take
 `repo_root` as `Path(repo_root)`, answer `_apply_review_bundle_dir` as `path.as_posix()`, and answer a
 refusal of `assert_apply_review_feedback_binding` as `{raised, binding, bundle_id}`: the exception's
 `"Class: message"` and its two attributes, `"@unset"` for one it does not carry, so an attribute that is

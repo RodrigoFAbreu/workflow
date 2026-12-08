@@ -722,7 +722,7 @@ pub fn store_manual_verdict(
     Ok(true)
 }
 
-/// `_record_gate_evidence(repo_root, writer)` (line 21576): runs the pure gate-policy
+/// `_record_gate_evidence(repo_root, writer)` (line 21746): runs the pure gate-policy
 /// `writer(state) -> (new_state, result)` inside `state_transaction`, so the re-read,
 /// the apply and the publish happen under one lock, and returns `result`.
 pub fn record_gate_evidence(
