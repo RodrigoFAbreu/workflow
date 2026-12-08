@@ -6163,6 +6163,220 @@ class TestPlanApprovalMutationGuardAndTakeover(unittest.TestCase):
                 reread = ws.read_plan_approval_journal(repo.root)
                 self.assertEqual((reread["owner_token"], reread["takeover_count"]), (new_token, 1))
 
+    TAKEOVER_CHANGED = ("the transaction changed between the evidence the user authorized and this "
+                        "takeover -- refusing, having mutated nothing; present fresh evidence and "
+                        "obtain a fresh authorization")
+
+    def _take_over_with(self, repo, presented, now="t5", work_item_id="wi", **kwargs):
+        """The takeover of `presented`, with the literals derived from it."""
+        guard = presented.get("guard")
+        return ws.take_over_plan_approval_transaction(
+            repo.root, work_item_id=work_item_id, now=now, evidence=presented,
+            user_authorization=kwargs.pop(
+                "user_authorization", ws.plan_approval_takeover_authorization_literal(presented)),
+            guard_release_authorization=kwargs.pop(
+                "guard_release_authorization",
+                ws.plan_approval_guard_release_authorization_literal(guard) if guard else None),
+            **kwargs)
+
+    def test_evidence_of_another_owner_token_is_refused_before_any_write(self):
+        """Evidence presenting an owner token other than the live journal's
+        is refused before the claim and the guard, whatever else it carries:
+        no claim is made, the owner's guard is untouched and every runtime
+        file is byte-identical. The live journal's own evidence still takes
+        it over."""
+        other = "c" * 32
+        for held_guard, journal_token in itertools.product((False, True), ("live", "presented")):
+            with self.subTest(held_guard=held_guard, journal_token=journal_token), \
+                    h.ScratchRepo() as repo:
+                journal = self._open(repo, wi="wi")
+                held = (ws.acquire_plan_approval_guard(
+                    repo.root, holder_owner_token=journal["owner_token"],
+                    step="step-6.2-stage-ordinary", now="t2") if held_guard else None)
+                evidence = ws.plan_approval_takeover_evidence(repo.root)
+                self.assertEqual(evidence["guard"], held)
+                shown = (evidence["journal"] if journal_token == "live"
+                         else dict(evidence["journal"], owner_token=other))
+                presented = dict(evidence, owner_token=other, journal=shown)
+                before = self._runtime_files(repo)
+                with self.assertRaises(ws.PlanApprovalTakeoverRefusedError) as ctx:
+                    self._take_over_with(repo, presented, now="t3")
+                self.assertEqual(str(ctx.exception), self.TAKEOVER_CHANGED)
+                self.assertEqual(self._runtime_files(repo), before)
+                self._assert_nothing_taken_over(repo, journal, guard=held)
+                new_token = self._take_over_with(repo, evidence, now="t4")
+                self.assertEqual(ws.read_plan_approval_journal(repo.root)["owner_token"], new_token)
+        with self.subTest(case="no live journal"), h.ScratchRepo() as repo:
+            self._open(repo, wi="wi")
+            evidence = ws.plan_approval_takeover_evidence(repo.root)
+            ws.plan_approval_journal_path(repo.root).unlink()
+            before = self._runtime_files(repo)
+            with self.assertRaises(ws.PlanApprovalTakeoverRefusedError) as ctx:
+                self._take_over_with(repo, evidence, now="t3")
+            self.assertEqual(str(ctx.exception), self.TAKEOVER_CHANGED)
+            self.assertEqual(self._runtime_files(repo), before)
+        with self.subTest(case="no live journal, claim on disk"), h.ScratchRepo() as repo:
+            journal = self._open(repo, wi="wi")
+            evidence = ws.plan_approval_takeover_evidence(repo.root)
+            journal_path = ws.plan_approval_journal_path(repo.root)
+            os.link(journal_path, journal_path.parent / f"PLAN_APPROVAL_JOURNAL.claim.{journal['owner_token']}")
+            journal_path.unlink()
+            before = self._runtime_files(repo)
+            with self.assertRaises(ws.PlanApprovalTakeoverRefusedError) as ctx:
+                self._take_over_with(repo, evidence, now="t3")
+            self.assertEqual(str(ctx.exception), self.TAKEOVER_CHANGED)
+            self.assertEqual(self._runtime_files(repo), before)
+
+    def test_evidence_of_stale_progress_or_guard_is_refused_before_any_write(self):
+        """Evidence of a progress record or a guard other than the one on disk
+        is refused before the claim and the guard: no claim is made and
+        every runtime file is byte-identical. Fresh evidence still takes the
+        transaction over."""
+        with h.ScratchRepo() as repo:
+            journal = self._open(repo, wi="wi")
+            token = journal["owner_token"]
+            with ws.plan_approval_guarded_mutation(
+                repo.root, owner_token=token, step="step-5-declaration-pin", now="t2",
+            ):
+                pass
+            held = ws.acquire_plan_approval_guard(
+                repo.root, holder_owner_token=token, step="step-6.2-stage-ordinary", now="t3",
+            )
+            fresh = ws.plan_approval_takeover_evidence(repo.root)
+            self.assertEqual((fresh["progress"]["step_seq"], fresh["guard"]), (1, held))
+            lease_refusal = "does not match the authorized lease {} -- the owner is live; refusing to break it"
+            cases = (
+                ("no progress observed", dict(fresh, progress=None), self.TAKEOVER_CHANGED),
+                ("another updated_at", dict(fresh, progress=dict(fresh["progress"], updated_at="t9")),
+                 self.TAKEOVER_CHANGED),
+                ("another step_seq", dict(fresh, progress=dict(fresh["progress"], step_seq=2)),
+                 self.TAKEOVER_CHANGED),
+                ("no guard observed", dict(fresh, guard=None), lease_refusal.format("None")),
+                ("another lease observed", dict(fresh, guard=dict(held, lease_id="0" * 32)),
+                 lease_refusal.format(repr("0" * 32))),
+            )
+            for name, presented, refusal in cases:
+                with self.subTest(case=name):
+                    before = self._runtime_files(repo)
+                    with self.assertRaises(ws.PlanApprovalTakeoverRefusedError) as ctx:
+                        self._take_over_with(repo, presented, now="t4")
+                    self.assertIn(refusal, str(ctx.exception))
+                    self.assertEqual(self._runtime_files(repo), before)
+                    self._assert_nothing_taken_over(repo, journal, guard=held)
+            new_token = self._take_over_with(repo, fresh, now="t5")
+            self.assertEqual(ws.read_plan_approval_journal(repo.root)["owner_token"], new_token)
+            self.assertIsNone(ws.read_plan_approval_guard(repo.root))
+
+    def test_evidence_of_a_guard_of_another_class_is_refused_before_any_write(self):
+        """Evidence presenting the owner's destructive guard as an ordinary
+        one is refused before the claim and the guard, with the literals
+        derived from that evidence: no claim is made and every runtime file
+        is byte-identical."""
+        with h.ScratchRepo() as repo:
+            journal = self._open(repo, wi="wi")
+            held = ws.acquire_plan_approval_guard(
+                repo.root, holder_owner_token=journal["owner_token"], step="step-6.5-commit", now="t2",
+            )
+            self.assertEqual(held["step_class"], ws.DESTRUCTIVE)
+            fresh = ws.plan_approval_takeover_evidence(repo.root)
+            self.assertEqual(fresh["guard"], held)
+            presented = dict(fresh, guard=dict(held, step_class=ws.ORDINARY))
+            before = self._runtime_files(repo)
+            with self.assertRaises(ws.PlanApprovalTakeoverRefusedError) as ctx:
+                self._take_over_with(repo, presented, now="t3")
+            self.assertIn("the owner is inside destructive step 'step-6.5-commit'", str(ctx.exception))
+            self.assertEqual(self._runtime_files(repo), before)
+            self._assert_nothing_taken_over(repo, journal, guard=held)
+
+    def test_the_check_under_the_guard_refuses_a_change_made_after_the_first_check(self):
+        """A journal or progress record that changes after the first check
+        is refused under the takeover's guard, with the text that says what
+        that refusal leaves."""
+        def rewrite(**fields):
+            def change(repo, journal):
+                ws.plan_approval_journal_path(repo.root).write_text(json.dumps(dict(journal, **fields)))
+            return change
+
+        def advance(repo, journal):
+            ws._advance_plan_approval_owner_progress(
+                repo.root, journal["owner_token"], "step-5-declaration-pin", "t8")
+
+        leaves = ("refusing; the journal is unchanged, this attempt's claim on the epoch stays until "
+                  "the next takeover of it, and an observed guard whose release was authorized "
+                  "stays released")
+        cases = (
+            ("work item", rewrite(work_item_id="other"), ws.PlanApprovalTakeoverWorkItemMismatchError,
+             "the live plan-approval journal belongs to work item 'other'"),
+            ("journal field", rewrite(expected_bundle_id="another-bundle"),
+             ws.PlanApprovalTakeoverRefusedError,
+             f"the presented evidence's journal does not match the live journal -- {leaves}"),
+            ("progress", advance, ws.PlanApprovalTakeoverRefusedError,
+             f"the transaction changed between the evidence the user authorized and this "
+             f"takeover -- {leaves}; present fresh evidence"),
+        )
+        for name, change, error, refusal in cases:
+            with self.subTest(case=name), h.ScratchRepo() as repo:
+                journal = self._open(repo, wi="wi")
+                token = journal["owner_token"]
+                held = ws.acquire_plan_approval_guard(
+                    repo.root, holder_owner_token=token, step="step-6.2-stage-ordinary", now="t2",
+                )
+                evidence = ws.plan_approval_takeover_evidence(repo.root)
+                real = ws.acquire_plan_approval_guard
+
+                def acquire_then_change(*args, **kwargs):
+                    lease = real(*args, **kwargs)
+                    if kwargs.get("role") == "takeover":
+                        change(repo, journal)
+                    return lease
+
+                with mock.patch.object(ws, "acquire_plan_approval_guard", acquire_then_change):
+                    with self.assertRaises(error) as ctx:
+                        self._take_over_with(repo, evidence, now="t3")
+                self.assertIn(refusal, str(ctx.exception))
+                self.assertNotIn("having mutated nothing", str(ctx.exception))
+                live = ws.read_plan_approval_journal(repo.root)
+                self.assertEqual((live["owner_token"], live["takeover_count"]), (token, 0))
+                claim = ws.plan_approval_journal_path(repo.root).parent / f"PLAN_APPROVAL_JOURNAL.claim.{token}"
+                self.assertTrue(claim.exists())
+                self.assertIsNone(ws.read_plan_approval_guard(repo.root))
+                self.assertEqual(evidence["guard"], held)
+
+    def test_the_authorization_checks_refuse_before_the_live_state_checks(self):
+        """Steps 1a and 2 run before step 2a: a presentation that does not
+        match the live state and also lacks an authorization is refused for
+        the authorization, having mutated nothing."""
+        with h.ScratchRepo() as repo:
+            journal = self._open(repo, wi="wi")
+            evidence = ws.plan_approval_takeover_evidence(repo.root)
+            mismatched = (
+                ("another journal field", self._presented(evidence, expected_bundle_id="another-bundle")[0]),
+                ("another owner token", dict(evidence, owner_token="c" * 32)),
+            )
+            for name, presented in mismatched:
+                with self.subTest(case=name):
+                    with self.assertRaises(ws.PlanApprovalTakeoverRefusedError) as ctx:
+                        self._take_over_with(repo, presented, user_authorization="nope")
+                    self.assertIn("explicit takeover requires the literal authorization", str(ctx.exception))
+                    self._assert_nothing_taken_over(repo, journal)
+            held = ws.acquire_plan_approval_guard(
+                repo.root, holder_owner_token=journal["owner_token"],
+                step="step-6.2-stage-ordinary", now="t2",
+            )
+            for name, presented in mismatched:
+                for guard, release, refusal in (
+                    (held, None, "a mutation guard was observed; takeover additionally requires the literal"),
+                    (dict(held, step_class=ws.DESTRUCTIVE), "derived",
+                     "the owner is inside destructive step 'step-6.2-stage-ordinary' -- no takeover"),
+                ):
+                    with self.subTest(case=name, guard=guard["step_class"]):
+                        shown = dict(presented, guard=guard)
+                        kwargs = {} if release == "derived" else {"guard_release_authorization": release}
+                        with self.assertRaises(ws.PlanApprovalTakeoverRefusedError) as ctx:
+                            self._take_over_with(repo, shown, **kwargs)
+                        self.assertIn(refusal, str(ctx.exception))
+                        self._assert_nothing_taken_over(repo, journal, guard=held)
+
     def test_takeover_requires_the_exact_authorization_literal(self):
         with h.ScratchRepo() as repo:
             self._open(repo)
