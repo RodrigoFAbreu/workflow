@@ -903,7 +903,8 @@ Shim ops `protocol._record_evidence`, `protocol.record_external_result` and
 `protocol.op_record_external_result` (`src/protocol_record_ops.rs`, chained after `call_p4`). The
 wrappers (`protocol_*`, the slice P7 section of `parity_wrappers.py`) run the case's `setup` steps (the
 git fixtures' `origin`), patch **only** `workflow_protocol._utc_now` (to the case's `now`), use 5c's
-fixed temp names, and answer the result as its `json.dumps(indent=2)` text (key order compared), a
+fixed temp names in a private temp root made for each call (so a concurrent run cannot hold a name
+and move the counter a pinned temp name shows), and answer the result as its `json.dumps(indent=2)` text (key order compared), a
 `ProtocolError` as P2's JSON view, or the exception frame. No `workflow_state` function is patched:
 both sides run the real ingest and recorders on real repositories, and the files the run leaves
 (state, feedback, stage baseline) are compared.
@@ -921,24 +922,31 @@ of `TestEvidenceResultKinds`. Two adjustments, both documented in the builder: t
 declaration's reasons are shortened (22 KB per case otherwise; the paths and classes are unchanged),
 and the bundle manifest carries the legacy shape without its `worktree_root:` line, because the
 harness runs each case in a temp root of its own (`assert_local_generation_matches` admits the legacy
-shape with no comparison; the bundle id, the state's references to it and the archive are rewritten
-to match).
+shape with no comparison of the root; the bundle id, the state's references to it and the archive are
+rewritten to match). Its `generation_head:` line stays, so every plan and implementation row compares
+the head (equal). Both refusals of that guard are cases (a plan row, where it runs before the bundle id
+matters): a `worktree_root:` naming another directory and a `generation_head:` naming another commit.
+The equal `worktree_root:` cannot be a committed case: it would have to name the run's own temp
+directory, which differs on every run, and the bundle id (a digest over the manifest) with it; the
+Python tests' own repositories and the ingest's cases of slice 5g-3 cover it.
 
-Cases `protocol-p7-*`, 277, all kept (no trim; every label names its keep rule as in slices 5p and R1):
+Cases `protocol-p7-*`, 302, all kept (no trim; every label names its keep rule as in slices 5p and R1):
 
-- `rer-*` (216) `record_external_result`: each status at each two-stage fixture; the stated round
-  with no bundle id (the advisory), another bundle, `run_ref` (given, empty, recorded under automatic
-  gates, `null` when absent), a CRLF text (refused: the function takes the text as given); the ingest's
+- `rer-*` (234) `record_external_result`: each status at each two-stage fixture; the stated round
+  with no bundle id (the advisory), another bundle, `run_ref` (given, empty, padded with a space and a
+  newline and recorded as given, recorded under automatic gates, `null` when absent), a CRLF text (refused: the function takes the text as given); the ingest's
   refusals of `test_refusals` (header, foreign item, role, stale content id, malformed REVISE, the three
   review-scope spellings, the doubled scope, the three none-like findings, the rejected bundle, the
   missing reviewer model under automatic gates); `not_applicable` for a duplicate stage, the wrong
   phase, the other verdict kind, a feedback-only phase at a 2.2 item; the crash window (the state
   directory read-only after the feedback is stored: `PermissionError`, the feedback file left) and the
-  retry with that file present; a baseline that cannot be written (the stderr warning); the
-  feedback-only rows (stored with and without the label, APPROVE/REVISE/BLOCK, foreign item, bundle
+  retry with that file present; a baseline that cannot be written (the stderr warning); the manifest's
+  generation metadata (another `worktree_root:`, another `generation_head:`: both refused); the
+  feedback-only rows (stored with and without the label, APPROVE/REVISE/BLOCK, a text with leading
+  whitespace, foreign item, bundle
   mismatch and absence, rejected, a different current verdict, the same one, an earlier round's
   replaced); the kind check (unknown, empty, case, padding, a stage name, `int`, `None`, `True`, a
-  list and a dict, before the state is read); the state read (absent, not JSON, invalid, a list);
+  list and a dict, before the state is read); the state read (absent, not JSON, invalid, a list, a float `schema_version`);
   the work item lookup (`''`, `WI`, `5`, `None`, a list); the governing version at a minimal item
   (`'3'`, `'2.0'`, `' 1'`, `'1 '`, `''`, absent, `None`, `1`, `True`, a list, a dict; each for a verdict
   and an evidence kind, so before the evidence input is parsed) and at a plan-review item (the
@@ -946,45 +954,72 @@ Cases `protocol-p7-*`, 277, all kept (no trim; every label names its keep rule a
   all-human and acceptance-human policies, `failed`, key order, the ignored run_ref, the
   `EvidenceRefusedError` refusals (shape, head, flow id, status), ten non-object or non-JSON inputs per
   kind, the pr fact (reported, key order, an unknown queried commit), the run_ref merge (eight
-  payload/flag combinations), the forge refusals (`ForgeProvenanceRequiredError`, repository and digest
+  payload/flag combinations, and `false`, `0`, `[]` and `{}` kept with the flag), the flag never merged
+  into a functional record (no `run_ref` of its own: refused; `null`: recorded `null`), the forge refusals (`ForgeProvenanceRequiredError`, repository and digest
   mismatch, unparseable raw, `forge` not an object, no `origin`, a non-GitHub `origin`), and the
   pinned divergences below with their agreeing neighbours (nesting 120);
 - `rev-*` (7) `_record_evidence`: each kind, the merge, a kind that is neither (the pr branch), a
   missing work item (the recorder's `GatePolicyError`);
-- `op-*` (26) `op_record_external_result`: relative, `./`-doubled and `..` paths, CRLF and lone CR
-  normalised, a BOM kept, non-ASCII text; missing (with a trailing slash, `./x//y`, `''` = `.`), a
+- `op-*` (29) `op_record_external_result`: relative, `./`-doubled and `..` paths, CRLF and lone CR
+  normalised, a BOM kept, non-ASCII text, no final newline, three final newlines, leading blank lines
+  (each stored as read); missing (with a trailing slash, `./x//y`, `''` = `.`), a
   directory, a path through a file, unreadable (chmod), three non-UTF-8 inputs, a NUL (the
   `ValueError`), a non-ASCII name; the kind checked before the read, the read before the state and the
   work item; both evidence kinds through a file;
-- `cli-*` (28) the end-to-end layer: each outcome class and exit status (0 for the successes of every
+- `cli-*` (32) the end-to-end layer: each outcome class and exit status (0 for the successes of every
   kind, 2 `invalid_request`, 3 `refused`/`not_applicable`/`unknown_work_item`/`state_invalid`/
-  `state_unreadable`), `--run-ref`, `=` forms and abbreviations, `--repo-root` another directory with
+  `state_unreadable`), `--run-ref` (and `--run-ref ""`, recorded as `""` under automatic gates), the
+  values passed as given (a `--kind` in another case, a padded `--work-item`, a padded `--input`), `=`
+  forms and abbreviations, `--repo-root` another directory with
   `--input` relative to the working directory (and the miss when it is written relative to the root),
   the stderr warning. The real clock writes the state's stamps: `utc-now` at each file location
   (`tools/protocol_p7/finalize.py` derives them from a run), and the written state's
   `basis.state_identity`, a digest over those stamps that no normalizer covers, is replaced by
-  `<identity>` on both sides by the case's `sh -c` wrapper; `tmp-paths` covers the absolute paths in
+  `<identity>` on both sides by the case's `sh -c` wrapper, which keeps the output's final newlines
+(a missing or doubled one is compared); `tmp-paths` covers the absolute paths in
   the unreadable-state message and the warning. `protocol-p8-record-ok` (P8) now runs the binary too.
 
 ### Divergences
 
-Four pinned cases, two registered divergences; nothing else differs.
+Nine pinned cases, three registered divergences, all registered by earlier slices; no other input
+of the parity domain gives a different answer through this operation. In each Rust writes nothing.
 
-- `DIV-FLOAT`: a float in an evidence input (`protocol-p7-rer-ev-functional-summary-float-divergence`,
-  `protocol-p7-rer-ev-pr-number-float-divergence`): Python records it, Rust's reader refuses the input
-  (`invalid_request`), as in slice P2.
-- `DIV-NESTING`: an input value nested so deep that the state written would pass D-008's 127 levels.
-  At 120 lists inside the input object both sides record it (`ok-edge-*-nesting-120`); at 121 Python
-  records it and Rust refuses the state write (`ValueError: the state nests deeper than 127 levels,
-  refused`): `protocol-p7-rer-ev-functional-summary-nesting-121-divergence` (a functional `summary`)
-  and `protocol-p7-rer-ev-pr-fetched-by-nesting-121-divergence` (a pr fact's `forge.fetched_by`), the
-  same boundary slice R1 found in its recorders.
+- `DIV-FLOAT`:
+  - a float in an evidence input (`protocol-p7-rer-ev-functional-summary-float-divergence`,
+    `protocol-p7-rer-ev-pr-number-float-divergence`): Python records it, Rust's reader refuses the
+    input (`invalid_request`), as in slice P2;
+  - a float inside the forge block's `raw` (an extra key of a pull request record, with a matching
+    digest; `protocol-p7-rer-ev-pr-raw-float-divergence`): Python records the fact; the Rust forge
+    reader raises its float refusal (`ValueError`) as it is, as in slice FG, and this operation maps
+    only a `ForgeError` to `refused`, so the CLI answers `internal_error` (exit 1). Another float there
+    (`"number": 7.0`, which Python refuses as `ForgeUnparseableError`), a `NaN`, a lone surrogate escape
+    or more than 1,000 levels inside `raw` take the same Rust path;
+  - a float in the state file (`"schema_version": 1.0`;
+    `protocol-p7-rer-state-schema-version-float-divergence`): Python records the verdict, the Rust
+    reader refuses the state (`state_unreadable`), as in slice P3.
+- `DIV-NESTING`:
+  - the writer's limit: an input value nested so deep that the state written would pass D-008's 127
+    levels. At 120 lists inside the input object both sides record it (`ok-edge-*-nesting-120`); at
+    121 Python records it and Rust refuses the state write (`ValueError: the state nests deeper than
+    127 levels, refused`): `protocol-p7-rer-ev-functional-summary-nesting-121-divergence` (a
+    functional `summary`) and `protocol-p7-rer-ev-pr-fetched-by-nesting-121-divergence` (a pr fact's
+    `forge.fetched_by`), the same boundary slice R1 found in its recorders;
+  - the reader's limit (D-011): an input nested 1,001 levels in a key that is never stored
+    (`protocol-p7-rer-ev-functional-extra-key-nesting-1001-divergence`, an extra key of a functional
+    record): Python reads it and refuses the record's keys (`refused`), the Rust reader refuses the
+    input (`invalid_request`), as in slice P2.
+- `DIV-LONE-SURROGATE`: a lone surrogate escape in an evidence input. Rust's reader refuses the input
+  (`invalid_request`), as in slice P2. Python reads it: in a functional `reporter`
+  (`protocol-p7-rer-ev-functional-reporter-lone-surrogate-divergence`) its state write raises
+  `UnicodeEncodeError` after the state lock file is created (`internal_error`, exit 1); in a `flow_id`
+  (`protocol-p7-rer-ev-functional-flow-id-lone-surrogate-divergence`) the flow id pattern refuses it
+  (`refused`, exit 3).
 
 ### Evidence of slice P7
 
-- **Cases.** 277 cases: `rer` 216 (two-stage 2.2 plan 32, 2.2 implementation 32, 2.1 plan 3,
-  automatic 10, feedback-only 34, evidence 56, governing version 27, kind 12, work item 6, state 4),
-  `rev` 7, `op` 26, `cli` 28; 273 PASS and 4 DIVERGED under `parity.py check` and `both`.
+- **Cases.** 302 cases: `rer` 234 (two-stage 2.2 plan 34, 2.2 implementation 32, 2.1 plan 3,
+  automatic 12, feedback-only 37, evidence 66, governing version 27, kind 12, work item 6, state 5),
+  `rev` 7, `op` 29, `cli` 32; 293 PASS and 9 DIVERGED under `parity.py check` and `both`.
 - **Mutants.** 46 hand mutants (`tools/protocol_p7/mutants.py`) of `protocol_record.rs` and the CLI
   wiring: the kind check skipped, the state not validated; the governing-version check dropped, any
   `str` accepted, stripped, its code, `repr`, list order; the evidence branch, the stage map, the
@@ -995,8 +1030,18 @@ Four pinned cases, two registered divergences; nothing else differs.
   `repository` given; the op's kind check after the read, the path not normalised, the normalised path
   in the message, a NUL as `invalid_request`, a lossy decode, no universal newlines, the decode message,
   the input relative to the root; the CLI's `--run-ref` ignored, the work item read from `--kind`, the
-  native lost, the stderr warning dropped. All 46 killed (run on the 267 cases of the set before the
-  last ten were added; every one of those is in the final set).
+  native lost, the stderr warning dropped. All 46 killed (first on the 267 cases of the set before the
+  last ten were added, every one of which is in the final set; again on the 302 cases). The
+  cross-review of PR #379 ran 32 mutants of its own on the first 277 cases; ten survived, and the
+  cases added after it kill them (the `--run-ref` flag merged into a functional record, merged on
+  `false`/`0`/`[]`/`{}`, the input file's final newlines collapsed or one added, the verdict's
+  leading whitespace and a padded `run_ref` trimmed, and the CLI's `--run-ref ""` taken as absent,
+  `--kind` lower-cased, `--work-item` and `--input` trimmed). Those ten are in `mutants.py` too
+  (named by their cross-review number, `ev-x07-...`), so it holds 56, all killed on the 302 cases.
+  Of the cross-review's 32, 29 are killed; the other three are equivalent: the two
+  `WrongGoverningVersion...` refusals cannot be raised through this operation (its version check
+  comes first; the unit test covers the table), and `ReadFail::exception` normalises the path
+  itself.
 - **Python test classes.** Mirrored by the parity cases, as slices P3 and P8 did (the classes drive
   the real writers on real repositories, which is exactly what the git-fixture cases do on both
   sides): `TestRecordExternalResultTwoStage` (each verdict, the baseline, the round and absent bundle,
@@ -1013,8 +1058,14 @@ Four pinned cases, two registered divergences; nothing else differs.
   `test_the_command_path_and_the_protocol_path_give_the_same_values` is slice 5g-3's ingest cases.
 - **Outside the domain.** A verdict text, `run_ref` or `kind` the operation cannot pass: the function
   shim refuses a non-`str` text and a `run_ref` that is neither `str` nor `null` (the CLI passes only
-  those); an input file in a non-UTF-8 locale (the parity environment is `C.UTF-8`); an `origin` that
-  needs the network; floats and deep nesting (pinned above).
+  those); an input file in a non-UTF-8 locale (the parity environment is `C.UTF-8`, as
+  `GIT_INVOCATION.md` states for the whole port). Python's `read_text()` decodes with the locale's
+  encoding and Rust always reads strict UTF-8, so the answers differ there in both directions: under
+  an ASCII locale (`LC_ALL=C PYTHONUTF8=0`) a non-ASCII input is Python's `invalid_request` (the
+  `ascii` codec's error) and Rust records it; under a Latin-1 locale Python reads every byte as one
+  character, so it stores a UTF-8 input's non-ASCII text as other characters than Rust stores, and it
+  records bytes that are not UTF-8, which Rust refuses (`invalid_request`). Also outside: an `origin` that needs the network; floats, lone surrogates and
+  deep nesting (pinned above).
 
 ### Rerunning the evidence of slice P7
 
@@ -1022,9 +1073,11 @@ The tools are in `rust/parity/tools/protocol_p7/` and read this checkout's `scri
 the D-013 memory cap with every output outside the repository; record with `TMPDIR` unset.
 
 - `build_fixtures.py WT SCRATCH` rebuilds `fixtures.json` (the archive bytes differ between builds;
-  the ids do not); `gen_cases.py WT OUTDIR` writes the 277 cases; `finalize.py OUTDIR` adds the CLI
+  the ids do not); `gen_cases.py WT OUTDIR` writes the 302 cases; `finalize.py OUTDIR` adds the CLI
   cases' `utc-now` and `tmp-paths` locations; then `parity.py record OUTDIR` and `parity.py
-  record-rust` on the four `*-divergence` cases.
+  record-rust` on the nine `*-divergence` cases. The fixtures' own `.gitignore` is snapshotted under
+  each case's `expected*/files/` and ignores the recorded `.ai-review/` files there, so add new ones
+  with `git add -f` (`rust/parity/README.md`; `test_tracked.py` fails on an untracked one).
 - `run_mutants.py CASESDIR WORKDIR OUT.json [mutant ...]` copies `rust/` and the `protocol-p7-*` cases
   to WORKDIR (outside the checkout), applies each mutant of `mutants.py`, rebuilds the shim and the
-  protocol binary and runs `parity.py check`; 46 of 46 killed.
+  protocol binary and runs `parity.py check`; 56 of 56 killed.
