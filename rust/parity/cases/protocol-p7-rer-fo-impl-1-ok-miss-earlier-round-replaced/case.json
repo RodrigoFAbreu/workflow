@@ -1,0 +1,88 @@
+{
+  "id": "protocol-p7-rer-fo-impl-1-ok-miss-earlier-round-replaced",
+  "kind": "function",
+  "description": "fo-impl-1-ok-miss-earlier-round-replaced",
+  "function": {
+    "python": "parity_wrappers.protocol_record_external_result",
+    "rust_op": "protocol.record_external_result",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "implementation_review_verdict",
+    "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: 249e74f02e49db8ecf70f5f95339a1fdb54b61de56b714c801cbb05e41fe7c33\nReviewed base commit: 4fa4d39cf8660ad6a61000637604b9b834c8f80f\nWork item: wi\n\n## Blocking findings\n\nNone.\n"
+  ],
+  "kwargs": {
+    "now": "2026-05-06T07:08:09Z"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "commits": [
+      {
+        "files": {
+          "README.md": "base\n"
+        },
+        "id": "c0",
+        "message": "base\n"
+      },
+      {
+        "files": {
+          ".gitignore": ".ai-review/\n__pycache__/\n",
+          "docs/TECHNICAL_DECISIONS.md": "decisions v1\n",
+          "docs/ai-workflow/GATE_POLICY.json": "{\"schema_version\": 1, \"human_approval\": true}\n",
+          "docs/ai-workflow/WORKFLOW_V2_AUDIT.md": "audit v1\n",
+          "docs/ai-workflow/WORKFLOW_V2_PLAN.md": "# Plan (Revision 1)\n\nplan v1\n",
+          "docs/ai-workflow/registry/wi-artifacts.json": "{\"schema_version\": 2, \"work_item_id\": \"wi\", \"plan_stage\": {\"protected_paths\": [\"docs/ai-workflow/WORKFLOW_V2_PLAN.md\", \"docs/ai-workflow/registry/wi-registry.json\", \"docs/ai-workflow/requirements/wi-mapping.json\"], \"excluded_paths\": {\".gitignore\": \"r\", \".github/workflows/ci.yml\": \"r\", \"docs/ai-workflow/WORKFLOW_STATE.json\": \"r\", \"docs/ai-workflow/WORKFLOW_CONFIG.json\": \"r\", \"CLAUDE.md\": \"r\", \"docs/ai-workflow/REVIEW_PROTOCOL.md\": \"r\", \"docs/ai-workflow/MILESTONE_WORKFLOW.md\": \"r\", \"docs/ai-workflow/PLAN_REVIEW_WORKFLOW.md\": \"r\", \"docs/ACTIVE_MILESTONE.md\": \"r\", \"docs/ROADMAP.md\": \"r\", \"AGENTS.md\": \"r\", \"README.md\": \"r\", \"docs/PROJECT_BRIEF.md\": \"r\", \"docs/DOMAIN_GLOSSARY.md\": \"r\", \"docs/UX_FLOWS.md\": \"r\", \"docs/TECHNICAL_DECISIONS.md\": \"r\", \"docs/ai-workflow/WORKFLOW_V2_AUDIT.md\": \"r\", \"docs/ai-workflow/registry/workflow-v2-1-core-registry.json\": \"r\", \"docs/ai-workflow/requirements/workflow-v2-1-core-mapping.json\": \"r\", \"build.gradle.kts\": \"r\", \"gradle.properties\": \"r\", \"gradlew\": \"r\", \"gradlew.bat\": \"r\", \"settings.gradle.kts\": \"r\"}, \"excluded_prefixes\": {\".claude/commands/\": \"r\", \"scripts/\": \"r\", \"docs/ai-workflow/requirements/\": \"r\", \"docs/ai-workflow/registry/\": \"r\", \"docs/milestones/\": \"r\", \"docs/ai-workflow/archive/\": \"r\", \"docs/ai-workflow/dry-run/\": \"r\", \"app/\": \"r\", \"docs/adr/\": \"r\", \"docs/agent-context/\": \"r\", \"docs/improvements/\": \"r\", \"gradle/\": \"r\", \"config/\": \"r\", \".github/\": \"r\", \"docs/ai-workflow/\": \"r\", \".workflow-manager/\": \"r\"}}, \"implementation_stage\": {\"protected_paths\": {\"docs/ai-workflow/registry/wi-artifacts.json\": \"r\", \"impl.txt\": \"test fixture content\"}, \"protected_prefixes\": {\".claude/commands/\": \"r\", \"scripts/\": \"r\"}, \"excluded_paths\": {\"docs/ai-workflow/WORKFLOW_STATE.json\": \"r\", \"docs/ai-workflow/WORKFLOW_CONFIG.json\": \"r\", \"docs/ACTIVE_MILESTONE.md\": \"r\", \"docs/ROADMAP.md\": \"r\", \"docs/ai-workflow/WORKFLOW_V2_PLAN.md\": \"r\", \"docs/ai-workflow/registry/wi-registry.json\": \"r\", \"docs/ai-workflow/requirements/wi-mapping.json\": \"r\", \".gitignore\": \"r\", \"AGENTS.md\": \"r\", \"CLAUDE.md\": \"r\", \"README.md\": \"r\", \"docs/PROJECT_BRIEF.md\": \"r\", \"docs/TECHNICAL_DECISIONS.md\": \"r\", \"build.gradle.kts\": \"r\", \"settings.gradle.kts\": \"r\", \"gradle.properties\": \"r\", \"gradlew\": \"r\", \"gradlew.bat\": \"r\", \"docs/DOMAIN_GLOSSARY.md\": \"r\", \"docs/UX_FLOWS.md\": \"r\"}, \"excluded_prefixes\": {\"docs/ai-workflow/registry/\": \"r\", \"docs/ai-workflow/requirements/\": \"r\", \"docs/ai-workflow/archive/\": \"r\", \"docs/milestones/\": \"r\", \"app/\": \"r\", \"gradle/\": \"r\", \"config/\": \"r\", \"docs/adr/\": \"r\", \".github/\": \"r\", \"docs/agent-context/\": \"r\", \"docs/improvements/\": \"r\", \"docs/ai-workflow/\": \"r\", \".workflow-manager/\": \"r\"}}}\n",
+          "docs/ai-workflow/registry/wi-registry.json": "{\"schema_version\": 1, \"work_item_id\": \"wi\", \"plan_revision\": 1, \"checkpoints\": []}\n",
+          "docs/ai-workflow/requirements/wi-mapping.json": "{\"work_item_id\": \"wi\", \"requirements\": {}}\n"
+        },
+        "id": "c1",
+        "message": "settle plan docs\n"
+      },
+      {
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\"schema_version\": 1, \"active_work_item_id\": \"wi\", \"work_items\": {\"wi\": {\"work_item_type\": \"process\", \"work_item_kind\": \"process\", \"work_item_id\": \"wi\", \"parent_work_item_id\": null, \"plan_path\": \"docs/ai-workflow/WORKFLOW_V2_PLAN.md\", \"registry_path\": \"docs/ai-workflow/registry/wi-registry.json\", \"mapping_path\": \"docs/ai-workflow/requirements/wi-mapping.json\", \"governing_workflow_version\": \"1\", \"phase\": \"SELF_REVIEWING_IMPLEMENTATION\", \"plan_revision\": 1, \"implementation_revision\": null, \"functional_review_round\": null, \"base_commit\": \"4fa4d39cf8660ad6a61000637604b9b834c8f80f\", \"reviewed_implementation_head\": null, \"current_checkpoint_id\": null, \"last_completed_checkpoint_id\": null, \"checkpoints\": {}, \"current_bundle_id\": null, \"plan_approval\": null, \"technical_approval\": null, \"technical_review_block_pins\": [], \"plan_review_stages\": null, \"functional_acceptance_status\": null, \"blocking_decisions\": [], \"review_round_counts\": {\"plan\": null, \"implementation\": null}, \"state_revision\": 1, \"last_transition\": \"t0\", \"feedback_layout\": \"scoped\"}}}"
+        },
+        "id": "c2",
+        "message": "seed state\n"
+      },
+      {
+        "files": {
+          "impl.txt": "implement\n"
+        },
+        "id": "c3",
+        "message": "implement\n"
+      },
+      {
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"active_work_item_id\": \"wi\",\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi\": {\n      \"base_commit\": \"4fa4d39cf8660ad6a61000637604b9b834c8f80f\",\n      \"blocking_decisions\": [],\n      \"checkpoints\": {},\n      \"current_bundle_id\": null,\n      \"current_checkpoint_id\": null,\n      \"feedback_layout\": \"scoped\",\n      \"functional_acceptance_status\": null,\n      \"functional_review_round\": null,\n      \"governing_workflow_version\": \"1\",\n      \"implementation_revision\": 1,\n      \"last_completed_checkpoint_id\": null,\n      \"last_transition\": \"t-gen\",\n      \"mapping_path\": \"docs/ai-workflow/requirements/wi-mapping.json\",\n      \"parent_work_item_id\": null,\n      \"phase\": \"AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW\",\n      \"plan_approval\": null,\n      \"plan_path\": \"docs/ai-workflow/WORKFLOW_V2_PLAN.md\",\n      \"plan_review_stages\": null,\n      \"plan_revision\": 1,\n      \"registry_path\": \"docs/ai-workflow/registry/wi-registry.json\",\n      \"review_round_counts\": {\n        \"implementation\": null,\n        \"plan\": null\n      },\n      \"reviewed_implementation_head\": \"0f17b5ad1ce7713117d927ffb00532d1a0d71249\",\n      \"state_revision\": 2,\n      \"technical_approval\": null,\n      \"technical_review_block_pins\": [],\n      \"work_item_id\": \"wi\",\n      \"work_item_kind\": \"process\",\n      \"work_item_type\": \"process\"\n    }\n  }\n}\n"
+        },
+        "id": "c4",
+        "message": "record bundle generation\n\nWorkflow-Bundle-Generation-Record: wi/1\nWorkflow-Work-Item: wi\n"
+      }
+    ],
+    "default_branch": "main",
+    "untracked": {
+      ".ai-review/wi/current/CHANGED_FILES.txt": "branch: main\nbase: 4fa4d39cf8660ad6a61000637604b9b834c8f80f\nhead: 0b9761d6c8bad02ef55a00271174904631abe56c\nstage: implementation\nwork_item_id: wi\ngenerated: 2026-12-08T21:45:35Z\n\n## Diff stat (base -> working tree)\n docs/ai-workflow/WORKFLOW_STATE.json | 39 ++++++++++++++++++++++++++++++++++++\n impl.txt                             |  1 +\n 2 files changed, 40 insertions(+)\n\n## Changed files (name-status, base -> working tree)\nA\tdocs/ai-workflow/WORKFLOW_STATE.json\nA\timpl.txt\n\n## Working tree status (git status --short)\n\n",
+      ".ai-review/wi/current/COMMITS.txt": "0b9761d (HEAD -> main) record bundle generation\n0f17b5a implement\n6c528b3 seed state\n",
+      ".ai-review/wi/current/CONTEXT_FILES.txt": "",
+      ".ai-review/wi/current/DIFF.patch": "diff --git a/docs/ai-workflow/WORKFLOW_STATE.json b/docs/ai-workflow/WORKFLOW_STATE.json\nnew file mode 100644\nindex 0000000..ae59074\n--- /dev/null\n+++ b/docs/ai-workflow/WORKFLOW_STATE.json\n@@ -0,0 +1,39 @@\n+{\n+  \"active_work_item_id\": \"wi\",\n+  \"schema_version\": 1,\n+  \"work_items\": {\n+    \"wi\": {\n+      \"base_commit\": \"4fa4d39cf8660ad6a61000637604b9b834c8f80f\",\n+      \"blocking_decisions\": [],\n+      \"checkpoints\": {},\n+      \"current_bundle_id\": null,\n+      \"current_checkpoint_id\": null,\n+      \"feedback_layout\": \"scoped\",\n+      \"functional_acceptance_status\": null,\n+      \"functional_review_round\": null,\n+      \"governing_workflow_version\": \"1\",\n+      \"implementation_revision\": 1,\n+      \"last_completed_checkpoint_id\": null,\n+      \"last_transition\": \"t-gen\",\n+      \"mapping_path\": \"docs/ai-workflow/requirements/wi-mapping.json\",\n+      \"parent_work_item_id\": null,\n+      \"phase\": \"AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW\",\n+      \"plan_approval\": null,\n+      \"plan_path\": \"docs/ai-workflow/WORKFLOW_V2_PLAN.md\",\n+      \"plan_review_stages\": null,\n+      \"plan_revision\": 1,\n+      \"registry_path\": \"docs/ai-workflow/registry/wi-registry.json\",\n+      \"review_round_counts\": {\n+        \"implementation\": null,\n+        \"plan\": null\n+      },\n+      \"reviewed_implementation_head\": \"0f17b5ad1ce7713117d927ffb00532d1a0d71249\",\n+      \"state_revision\": 2,\n+      \"technical_approval\": null,\n+      \"technical_review_block_pins\": [],\n+      \"work_item_id\": \"wi\",\n+      \"work_item_kind\": \"process\",\n+      \"work_item_type\": \"process\"\n+    }\n+  }\n+}\ndiff --git a/impl.txt b/impl.txt\nnew file mode 100644\nindex 0000000..a6a84aa\n--- /dev/null\n+++ b/impl.txt\n@@ -0,0 +1 @@\n+implement\n",
+      ".ai-review/wi/current/IMPLEMENTATION_SUMMARY.md": "implementation_revision: 1\n\nfixture round\n",
+      ".ai-review/wi/current/MANIFEST.md": "# Bundle Manifest\n\nstage: implementation\nbundle_id: 249e74f02e49db8ecf70f5f95339a1fdb54b61de56b714c801cbb05e41fe7c33\nreview_content_id: dce1737adf77eada4098def921eb831de18ad5a3c0d451c1fccc5607d8d2ac10\nwork_item_id: wi\nwork_item_type: process\nbase_commit: 4fa4d39cf8660ad6a61000637604b9b834c8f80f\nreviewed_implementation_head: 0f17b5ad1ce7713117d927ffb00532d1a0d71249\nimplementation_revision: 1\ngeneration_head: 0b9761d6c8bad02ef55a00271174904631abe56c\n\n## Protected paths\n- `docs/ai-workflow/registry/wi-artifacts.json` — r\n- `impl.txt` — test fixture content\n\n## Protected prefixes (directories)\n- `.claude/commands/` — r\n- `scripts/` — r\n\n## Excluded paths (exact match)\n- `.gitignore` — r\n- `AGENTS.md` — r\n- `CLAUDE.md` — r\n- `README.md` — r\n- `build.gradle.kts` — r\n- `docs/ACTIVE_MILESTONE.md` — r\n- `docs/DOMAIN_GLOSSARY.md` — r\n- `docs/PROJECT_BRIEF.md` — r\n- `docs/ROADMAP.md` — r\n- `docs/TECHNICAL_DECISIONS.md` — r\n- `docs/UX_FLOWS.md` — r\n- `docs/ai-workflow/WORKFLOW_CONFIG.json` — r\n- `docs/ai-workflow/WORKFLOW_STATE.json` — r\n- `docs/ai-workflow/WORKFLOW_V2_PLAN.md` — r\n- `docs/ai-workflow/registry/wi-registry.json` — r\n- `docs/ai-workflow/requirements/wi-mapping.json` — r\n- `gradle.properties` — r\n- `gradlew` — r\n- `gradlew.bat` — r\n- `settings.gradle.kts` — r\n\n## Excluded prefixes (directories)\n- `.github/` — r\n- `.workflow-manager/` — r\n- `app/` — r\n- `config/` — r\n- `docs/adr/` — r\n- `docs/agent-context/` — r\n- `docs/ai-workflow/` — r\n- `docs/ai-workflow/archive/` — r\n- `docs/ai-workflow/registry/` — r\n- `docs/ai-workflow/requirements/` — r\n- `docs/improvements/` — r\n- `docs/milestones/` — r\n- `gradle/` — r\n",
+      ".ai-review/wi/current/PLAN.md": "",
+      ".ai-review/wi/current/REVIEW_REQUEST.md": "stage: implementation\nreview_content_id: dce1737adf77eada4098def921eb831de18ad5a3c0d451c1fccc5607d8d2ac10\n",
+      ".ai-review/wi/current/TEST_RESULTS.md": "",
+      ".ai-review/wi/current/files/docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"active_work_item_id\": \"wi\",\n  \"schema_version\": 1,\n  \"work_items\": {\n    \"wi\": {\n      \"base_commit\": \"4fa4d39cf8660ad6a61000637604b9b834c8f80f\",\n      \"blocking_decisions\": [],\n      \"checkpoints\": {},\n      \"current_bundle_id\": null,\n      \"current_checkpoint_id\": null,\n      \"feedback_layout\": \"scoped\",\n      \"functional_acceptance_status\": null,\n      \"functional_review_round\": null,\n      \"governing_workflow_version\": \"1\",\n      \"implementation_revision\": 1,\n      \"last_completed_checkpoint_id\": null,\n      \"last_transition\": \"t-gen\",\n      \"mapping_path\": \"docs/ai-workflow/requirements/wi-mapping.json\",\n      \"parent_work_item_id\": null,\n      \"phase\": \"AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW\",\n      \"plan_approval\": null,\n      \"plan_path\": \"docs/ai-workflow/WORKFLOW_V2_PLAN.md\",\n      \"plan_review_stages\": null,\n      \"plan_revision\": 1,\n      \"registry_path\": \"docs/ai-workflow/registry/wi-registry.json\",\n      \"review_round_counts\": {\n        \"implementation\": null,\n        \"plan\": null\n      },\n      \"reviewed_implementation_head\": \"0f17b5ad1ce7713117d927ffb00532d1a0d71249\",\n      \"state_revision\": 2,\n      \"technical_approval\": null,\n      \"technical_review_block_pins\": [],\n      \"work_item_id\": \"wi\",\n      \"work_item_kind\": \"process\",\n      \"work_item_type\": \"process\"\n    }\n  }\n}\n",
+      ".ai-review/wi/current/files/impl.txt": "implement\n",
+      ".ai-review/wi/review-bundle.tar.gz": {
+        "base64": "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"
+      },
+      ".ai-review/wi/feedback/REVIEW_FEEDBACK.md": "# Review Decision\n\nStatus: APPROVE\n\nReviewed bundle ID: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\nReviewed base commit: 4fa4d39cf8660ad6a61000637604b9b834c8f80f\nWork item: wi\n\n## Blocking findings\n\nNone.\n"
+    }
+  }
+}

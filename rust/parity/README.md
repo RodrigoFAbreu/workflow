@@ -277,7 +277,14 @@ worktree content.
 The repository's root `.gitignore` hides `.ai-review/`, but cases need it (the
 state IO cases keep runtime files under `input/.ai-review/` and
 `expected/files/.ai-review/`). `cases/.gitignore` re-includes any `.ai-review/`
-below `cases/`, so a plain `git add` tracks those files; no `git add -f`.
+below `cases/`, so a plain `git add` tracks those files, unless the case's own
+tree holds a `.gitignore` that ignores them again: a fixture's `.gitignore`
+snapshotted under `expected*/files/` is a real ignore file once committed, and
+it overrides `cases/.gitignore` for everything below it. Add such files with
+`git add -f`; once tracked, later changes to them are staged by a plain
+`git add`, but a new file there needs `-f` again. `test_tracked.py` fails when
+a file under a case's `expected*/` tree, or a file that a `files.json` lists,
+is not tracked.
 
 ## Permission cases (`chmod`)
 

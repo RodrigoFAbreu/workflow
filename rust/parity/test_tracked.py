@@ -1,0 +1,65 @@
+"""Self-test: every recorded output of a case is tracked by git.
+
+A fixture's own `.gitignore` snapshotted under `expected*/files/` is a real
+ignore file once committed, and it can hide recorded files from a plain
+`git add` (see README.md, "`.ai-review/` inside cases"). A case whose outputs
+are only in one work tree cannot be checked from the commit, so this fails
+when a file under a case's `expected*/` tree is untracked or ignored, or when
+a file that an `expected*/files.json` lists is not tracked.
+"""
+import json
+import re
+import shutil
+import subprocess
+import unittest
+from pathlib import Path
+
+CASES = Path(__file__).resolve().parent / "cases"
+EXPECTED = re.compile(r"^[^/]+/expected[^/]*/")
+
+
+def git_paths(*args):
+    out = subprocess.run(["git", "ls-files", "-z", *args, "--", "."], cwd=CASES,
+                         capture_output=True, check=True).stdout
+    return [p for p in out.decode("utf-8", "surrogateescape").split("\0") if p]
+
+
+def untracked_expected():
+    # without --exclude-standard, --others lists ignored files too
+    return sorted(p for p in git_paths("--others") if EXPECTED.match(p))
+
+
+def listed_but_untracked(tracked):
+    missing = []
+    for fj in sorted(CASES.glob("*/expected*/files.json")):
+        base = fj.parent.relative_to(CASES).as_posix() + "/files/"
+        for rel, e in json.loads(fj.read_bytes())["entries"].items():
+            if e.get("type") == "file" and not e.get("unreadable") and base + rel not in tracked:
+                missing.append(base + rel)
+    return missing
+
+
+def in_work_tree():
+    if shutil.which("git") is None:
+        return False
+    r = subprocess.run(["git", "rev-parse", "--is-inside-work-tree"], cwd=CASES, capture_output=True)
+    return r.returncode == 0 and r.stdout.strip() == b"true"
+
+
+@unittest.skipUnless(in_work_tree(), "the cases are not in a git work tree")
+class RecordedOutputsTrackedTest(unittest.TestCase):
+    FIX = "track them with `git add -f` (README.md, \"`.ai-review/` inside cases\")"
+
+    def test_no_untracked_or_ignored_file_under_expected(self):
+        hits = untracked_expected()
+        self.assertEqual(hits, [], "%d untracked or ignored files under expected*/ (%s):\n%s"
+                         % (len(hits), self.FIX, "\n".join(hits[:20])))
+
+    def test_every_listed_file_is_tracked(self):
+        hits = listed_but_untracked(set(git_paths()))
+        self.assertEqual(hits, [], "%d files listed in files.json are not tracked (%s):\n%s"
+                         % (len(hits), self.FIX, "\n".join(hits[:20])))
+
+
+if __name__ == "__main__":
+    unittest.main()

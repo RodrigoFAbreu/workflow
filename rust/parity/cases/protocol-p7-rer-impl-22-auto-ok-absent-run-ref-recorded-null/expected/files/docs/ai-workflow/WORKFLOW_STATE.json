@@ -1,0 +1,63 @@
+{
+  "active_work_item_id": "wi",
+  "schema_version": 1,
+  "work_items": {
+    "wi": {
+      "base_commit": "2a03ede5f042f17ceefa75cf5be12b6881e5d31f",
+      "blocking_decisions": [],
+      "checkpoints": {},
+      "current_bundle_id": null,
+      "current_checkpoint_id": null,
+      "feedback_layout": "scoped",
+      "functional_acceptance_status": null,
+      "functional_review_round": null,
+      "governing_workflow_version": "2.2",
+      "implementation_review_stages": {
+        "LOCAL_MODEL_IMPLEMENTATION_REVIEW": {
+          "bundle_id": "bb46f46569f1d16d76fdc8df705d0d884f5b4056c39165aacc31b1d299b11a26",
+          "completed_at": "t-local",
+          "round": 1,
+          "verdict": "APPROVE"
+        },
+        "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW": {
+          "bundle_id": "bb46f46569f1d16d76fdc8df705d0d884f5b4056c39165aacc31b1d299b11a26",
+          "verdict": "APPROVE",
+          "round": 1,
+          "completed_at": "2026-05-06T07:08:09Z",
+          "verdict_sha256": "978a00d13de92174cba850903f1820aa625847575839558ae1b33c437dd05ad8",
+          "run_ref": null,
+          "reviewer_model": "openai/gpt-5"
+        },
+        "review_content_id": "44a264b9bd603c3a849e21b0ca231a4827c5dc6a44e6c2ccbd7aeceb72026b44"
+      },
+      "implementation_revision": 1,
+      "last_completed_checkpoint_id": null,
+      "last_transition": "2026-05-06T07:08:09Z",
+      "mapping_path": "docs/ai-workflow/requirements/wi-mapping.json",
+      "parent_work_item_id": null,
+      "phase": "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW",
+      "plan_approval": null,
+      "plan_path": "docs/ai-workflow/WORKFLOW_V2_PLAN.md",
+      "plan_review_stages": null,
+      "plan_revision": 1,
+      "registry_path": "docs/ai-workflow/registry/wi-registry.json",
+      "review_round_counts": {
+        "implementation": {
+          "external": 1,
+          "local": 1
+        },
+        "plan": {
+          "external": 0,
+          "local": 0
+        }
+      },
+      "reviewed_implementation_head": "b14fb7161aedd20eba0f332b1127cf96788e7f94",
+      "state_revision": 4,
+      "technical_approval": null,
+      "technical_review_block_pins": [],
+      "work_item_id": "wi",
+      "work_item_kind": "process",
+      "work_item_type": "process"
+    }
+  }
+}

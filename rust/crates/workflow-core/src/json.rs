@@ -50,7 +50,7 @@ impl fmt::Display for JsonError {
             JsonError::InvalidUtf8(m) => write!(f, "state is not valid UTF-8: {m}"),
             JsonError::LoneSurrogate(m) => write!(
                 f,
-                "state holds a lone UTF-16 surrogate escape, refused at read time (D-006): {m}"
+                "the document holds a lone UTF-16 surrogate escape, refused at read time (D-006): {m}"
             ),
             JsonError::Syntax(m) => write!(f, "invalid JSON: {m}"),
             JsonError::FloatRefused(t) => {
