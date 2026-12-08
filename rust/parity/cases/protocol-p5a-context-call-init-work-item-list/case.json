@@ -1,0 +1,38 @@
+{
+  "id": "protocol-p5a-context-call-init-work-item-list",
+  "kind": "function",
+  "description": "init-work-item-list",
+  "function": {
+    "python": "parity_wrappers.p5a_context_call",
+    "rust_op": "protocol._Context.call",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "active_work_item_id": "wi",
+      "work_items": {
+        "wi": [
+          1
+        ]
+      }
+    },
+    "wi",
+    [
+      {
+        "row": "1",
+        "function": "load_config",
+        "answer": {
+          "value": 1
+        }
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

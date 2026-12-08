@@ -1,0 +1,51 @@
+{
+  "id": "protocol-p5a-decide-snapshot-revisions-row-4",
+  "kind": "function",
+  "description": "snapshot-revisions-row-4",
+  "function": {
+    "python": "parity_wrappers.p5a_decide",
+    "rust_op": "protocol.decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "active_work_item_id": "wi",
+      "work_items": {
+        "wi": {
+          "work_item_type": "feature",
+          "work_item_kind": "process",
+          "work_item_id": "wi",
+          "parent_work_item_id": null,
+          "governing_workflow_version": "1",
+          "phase": "REVISING_PLAN",
+          "checkpoints": {},
+          "plan_review_stages": null,
+          "plan_revision": 3,
+          "state_revision": 1,
+          "implementation_revision": 2,
+          "current_checkpoint_id": "C2",
+          "base_commit": "0000000000000000000000000000000000000000"
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "commit\n",
+        "files": {
+          "f-base": "base\n"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "protocol-p5a-decide-no-item-work-items-str",
+  "kind": "function",
+  "description": "no-item-work-items-str",
+  "function": {
+    "python": "parity_wrappers.p5a_decide",
+    "rust_op": "protocol.decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "active_work_item_id": null,
+      "work_items": "ba"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "commit\n",
+        "files": {
+          "f-base": "base\n"
+        }
+      }
+    ]
+  }
+}

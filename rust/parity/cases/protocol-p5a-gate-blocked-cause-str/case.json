@@ -1,0 +1,22 @@
+{
+  "id": "protocol-p5a-gate-blocked-cause-str",
+  "kind": "function",
+  "description": "cause-str",
+  "function": {
+    "python": "parity_wrappers.p5a_gate_blocked",
+    "rust_op": "protocol._gate_blocked",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "reachable": false,
+      "cause": "plan_not_approved"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

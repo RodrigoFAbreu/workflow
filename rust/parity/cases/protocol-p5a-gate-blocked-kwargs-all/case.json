@@ -1,0 +1,43 @@
+{
+  "id": "protocol-p5a-gate-blocked-kwargs-all",
+  "kind": "function",
+  "description": "kwargs-all",
+  "function": {
+    "python": "parity_wrappers.p5a_gate_blocked",
+    "rust_op": "protocol._gate_blocked",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "cause": "c"
+    }
+  ],
+  "kwargs": {
+    "remedy": "r",
+    "alternatives": [
+      [
+        "plan.withdraw",
+        {}
+      ],
+      [
+        "legacy.retire",
+        {
+          "satisfied_by": "x"
+        }
+      ]
+    ],
+    "arguments": {
+      "a": 1
+    },
+    "satisfied_by": "s",
+    "action_id": "plan.author",
+    "policy": {
+      "gate": "plan"
+    }
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

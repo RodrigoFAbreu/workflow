@@ -1,0 +1,32 @@
+{
+  "id": "protocol-p5a-context-call-init-work-items-absent",
+  "kind": "function",
+  "description": "init-work-items-absent",
+  "function": {
+    "python": "parity_wrappers.p5a_context_call",
+    "rust_op": "protocol._Context.call",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1
+    },
+    "wi",
+    [
+      {
+        "row": "1",
+        "function": "load_config",
+        "answer": {
+          "value": 1
+        }
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

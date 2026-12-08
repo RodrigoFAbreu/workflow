@@ -1,0 +1,32 @@
+{
+  "id": "protocol-p5a-op-next-action-pair-legacy-ready-22",
+  "kind": "function",
+  "description": "pair-legacy-ready-22",
+  "function": {
+    "python": "parity_wrappers.p5a_op_next_action",
+    "rust_op": "protocol.op_next_action",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    null,
+    null
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "commit\n",
+        "files": {
+          "f-base": "base\n"
+        }
+      }
+    ]
+  }
+}
