@@ -1,0 +1,59 @@
+{
+  "id": "git5h-tk-stale-progress-held-guard",
+  "kind": "function",
+  "description": "another updated_at observed with the live guard and its release literal: refused, the guard kept",
+  "function": {
+    "python": "parity_wrappers.g5h_take_over_plan_approval_transaction",
+    "rust_op": "git.take_over_plan_approval_transaction",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "2026-02-03T04:05:06Z",
+    "@literal"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "write": ".ai-review/runtime/PLAN_APPROVAL_JOURNAL.json",
+        "text": "{\n  \"applicable_paths\": [],\n  \"approval_now\": \"2026-01-01T00:00:00Z\",\n  \"base_commit\": \"{{sha:c0}}\",\n  \"created_at\": \"2026-01-01T00:00:00Z\",\n  \"expected_bundle_id\": \"b1\",\n  \"expected_post_state_b64\": \"\",\n  \"expected_post_state_sha256\": \"1111111111111111111111111111111111111111111111111111111111111111\",\n  \"expected_review_content_id\": \"rc1\",\n  \"fifth_member_applies\": false,\n  \"git_common_dir\": \".git\",\n  \"owner_token\": \"b703e9d8227626939829fb65b2e03575\",\n  \"pre_procedure_head\": \"{{sha:c0}}\",\n  \"pre_procedure_state_b64\": \"\",\n  \"pre_procedure_state_sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\",\n  \"previous_owner_tokens\": [],\n  \"quiescence_authorization\": \"q\",\n  \"repo_root\": \".\",\n  \"schema_version\": 3,\n  \"stage\": \"plan\",\n  \"takeover_count\": 0,\n  \"user_confirmation\": \"u\",\n  \"work_item_id\": \"wi\",\n  \"worktree_root\": \".\"\n}\n"
+      },
+      {
+        "write": ".ai-review/runtime/PLAN_APPROVAL_OWNER.b703e9d8227626939829fb65b2e03575.json",
+        "text": "{\n  \"owner_token\": \"b703e9d8227626939829fb65b2e03575\",\n  \"step\": \"step-5-declaration-pin\",\n  \"step_seq\": 1,\n  \"updated_at\": \"2026-01-01T00:00:01Z\"\n}\n"
+      },
+      {
+        "write": ".ai-review/runtime/PLAN_APPROVAL_MUTATION.lease",
+        "text": "{\n  \"acquired_at\": \"2026-01-01T00:00:02Z\",\n  \"holder_owner_token\": \"b703e9d8227626939829fb65b2e03575\",\n  \"lease_id\": \"g1\",\n  \"stage\": \"plan\",\n  \"step\": \"step-6.2-stage-ordinary\",\n  \"step_class\": \"ordinary\"\n}\n"
+      }
+    ],
+    "evidence": "@evidence",
+    "evidence_set": {
+      "progress": {
+        "owner_token": "b703e9d8227626939829fb65b2e03575",
+        "step": "step-5-declaration-pin",
+        "step_seq": 1,
+        "updated_at": "2026-01-01T00:00:09Z"
+      }
+    },
+    "guard_release_authorization": "@literal"
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}
