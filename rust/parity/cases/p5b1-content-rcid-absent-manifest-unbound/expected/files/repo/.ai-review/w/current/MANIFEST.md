@@ -1,0 +1,7 @@
+# Review bundle manifest
+
+stage: implementation
+base_commit: 0123456789abcdef0123456789abcdef01234567
+plan_revision: 3
+bundle_id: 27b8557e31de8306cf4eb69d7513df9437334a2275f92e0c8dc84161aad6e399
+review_content_id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

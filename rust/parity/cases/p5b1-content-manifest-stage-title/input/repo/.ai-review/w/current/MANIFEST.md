@@ -1,0 +1,8 @@
+# Review bundle manifest
+
+stage: Plan
+work_item_id: w
+base_commit: 0123456789abcdef0123456789abcdef01234567
+plan_revision: 3
+bundle_id: c7dc26080895fde05c32d200b726734da41c8641f2eeb55b42300bd6c364a706
+review_content_id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

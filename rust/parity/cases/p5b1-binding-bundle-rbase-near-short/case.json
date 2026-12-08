@@ -1,0 +1,31 @@
+{
+  "id": "p5b1-binding-bundle-rbase-near-short",
+  "kind": "function",
+  "description": "bundle-rbase-near-short",
+  "function": {
+    "python": "parity_wrappers.p5b1_assert_apply_review_feedback_binding",
+    "rust_op": "pure_state.assert_apply_review_feedback_binding",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "repo",
+    {
+      "work_item_id": "w",
+      "governing_workflow_version": "1",
+      "phase": "AWAITING_EXTERNAL_PLAN_REVIEW",
+      "base_commit": "0123456789abcdef0123456789abcdef01234567",
+      "plan_revision": 3,
+      "state_revision": 5
+    },
+    "w"
+  ],
+  "kwargs": {
+    "stage": "plan",
+    "feedback_content": "# Review feedback\n\nStatus: REVISE\nWork item: w\nReviewed bundle ID: c14460296c85a339e2712311e7f3bc3ef042f3d0401d01042ab2c02becf53da7\nReviewed base commit: 0123456789abcdef0123456789abcdef0123456\nReviewed review_content_id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n\n## Findings\n\n- one finding\n"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

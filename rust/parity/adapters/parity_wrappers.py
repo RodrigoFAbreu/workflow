@@ -4569,3 +4569,35 @@ def ps15_publish_plan_revision(state, work_item_id, plan_revision, now, **kwargs
 def ps15__publish_plan_revision_two_stage(state, work_item_id, plan_revision, now, *, review_content_id):
     return _ps15_same(ws._publish_plan_revision_two_stage(
         state, work_item_id, plan_revision, now, review_content_id=review_content_id), state)
+
+
+# --- step 6, slice P5b-1: the apply-review-feedback binding (p5b1_*) ------------------------------
+# `repo_root` becomes `Path`; `_apply_review_bundle_dir` answers `path.as_posix()`.
+# `assert_apply_review_feedback_binding` answers a refusal as `{raised, binding, bundle_id}`: the
+# exception's `"Class: message"` and its two attributes, `"@unset"` for one it does not carry.
+def p5b1_assert_apply_plan_review_feedback(work_item, work_item_id, *, feedback_content, publication_status):
+    return ws.assert_apply_plan_review_feedback(
+        work_item, work_item_id, feedback_content=feedback_content, publication_status=publication_status)
+
+
+def p5b1__apply_review_bundle_dir(repo_root, work_item_id, stage):
+    return ws._apply_review_bundle_dir(Path(repo_root), work_item_id, stage).as_posix()
+
+
+def p5b1_apply_review_feedback_binding_selection(repo_root, work_item, work_item_id, *, stage, feedback_content):
+    return ws.apply_review_feedback_binding_selection(
+        Path(repo_root), work_item, work_item_id, stage=stage, feedback_content=feedback_content)
+
+
+def p5b1_assert_apply_review_feedback_binding(repo_root, work_item, work_item_id, *, stage, feedback_content):
+    try:
+        return ws.assert_apply_review_feedback_binding(
+            Path(repo_root), work_item, work_item_id, stage=stage, feedback_content=feedback_content)
+    except Exception as exc:  # noqa: BLE001
+        return {"raised": "%s: %s" % (type(exc).__name__, exc), "binding": getattr(exc, "binding", "@unset"),
+                "bundle_id": getattr(exc, "bundle_id", "@unset")}
+
+
+def p5b1__content_bound_apply_review_feedback(repo_root, work_item, work_item_id, *, stage, feedback_content):
+    return ws._content_bound_apply_review_feedback(
+        Path(repo_root), work_item, work_item_id, stage=stage, feedback_content=feedback_content)

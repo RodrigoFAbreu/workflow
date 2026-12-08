@@ -1,0 +1,7 @@
+# Review bundle manifest
+
+stage: implementation
+work_item_id: wi-2
+base_commit: 0123456789abcdef0123456789abcdef01234567
+bundle_id: 0d6681f0717a5327661240e57168228f0cee422da9446ea482e887bfedd7c85a
+review_content_id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
