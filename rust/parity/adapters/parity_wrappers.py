@@ -4569,3 +4569,39 @@ def ps15_publish_plan_revision(state, work_item_id, plan_revision, now, **kwargs
 def ps15__publish_plan_revision_two_stage(state, work_item_id, plan_revision, now, *, review_content_id):
     return _ps15_same(ws._publish_plan_revision_two_stage(
         state, work_item_id, plan_revision, now, review_content_id=review_content_id), state)
+
+# --- step 6, slice R1: the gate-evidence recorders (ps17_*) ------------------------------------------
+# Both wrappers run the `setup` steps (as `_gp2_setup`), then the call, then each further call of
+# `then` (its own `setup` steps first; the work item id, the record or payload, `now` and
+# `repository` default to the first call's), and answer one outcome per call: `{"result":
+# json.dumps(returned dict, indent=2)}` (the key order Python built) or `{"raised": "Class:
+# message"}`. Temp names are the fixed ones of 5c, as in every `g5f_*` wrapper.
+def _ps17_outcome(call):
+    import json
+    try:
+        return {"result": json.dumps(call(), indent=2)}
+    except Exception as exc:  # noqa: BLE001
+        return {"raised": "%s: %s" % (type(exc).__name__, exc)}
+
+
+def _ps17_calls(repo_root, setup, then, first, key, run):
+    _g5c_fixed_temp()
+    _gp2_setup(setup)
+    out = []
+    for step in [{}] + list(then or []):
+        _gp2_setup(step.get("setup"))
+        args = {**first, **{k: v for k, v in step.items() if k != "setup"}}
+        out.append(_ps17_outcome(lambda: run(Path(repo_root), args["work_item_id"], args[key], args)))
+    return out
+
+
+def ps17_record_functional_evidence(repo_root, work_item_id, record, *, now, setup=None, then=None):
+    first = {"work_item_id": work_item_id, "record": record, "now": now}
+    return _ps17_calls(repo_root, setup, then, first, "record", lambda root, wid, rec, a: ws.record_functional_evidence(
+        root, wid, rec, now=a["now"]))
+
+
+def ps17_record_pr_fact(repo_root, work_item_id, payload, *, now, repository=None, setup=None, then=None):
+    first = {"work_item_id": work_item_id, "payload": payload, "now": now, "repository": repository}
+    return _ps17_calls(repo_root, setup, then, first, "payload", lambda root, wid, pay, a: ws.record_pr_fact(
+        root, wid, pay, now=a["now"], repository=a["repository"]))
