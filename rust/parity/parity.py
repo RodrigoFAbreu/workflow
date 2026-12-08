@@ -635,6 +635,10 @@ _PATTERNS = {
     "utc-now": r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z",
     "uuid-hex": r"(?<![0-9a-fA-F])[0-9a-f]{32}(?![0-9a-fA-F])",
     "pid": r"(?<!\d)\d+(?!\d)",
+    # D-022: the release a `workflow_protocol.py` envelope names; its value is pinned once, by
+    # the freshness test of the generated `protocol_constants.rs`. ASCII digits only (`\d` also
+    # matches the digits of other scripts).
+    "workflow-release": r"[0-9]+\.[0-9]+\.[0-9]+",
 }
 
 
@@ -653,7 +657,11 @@ def _stdlib_pattern():
 _PATTERNS["py-stdlib-path"] = _stdlib_pattern()
 _PLACEHOLDER = {"utc-now": "<utc-now>", "uuid-hex": "<uuid-hex>", "pid": "<pid>",
                 "tmp-paths": "<ROOT>", "abs-repo-root": "<REPO>",
-                "py-stdlib-path": "<stdlib>", "git-binary-payload": "<zlib-payload>"}
+                "py-stdlib-path": "<stdlib>", "git-binary-payload": "<zlib-payload>",
+                "workflow-release": "<workflow-release>"}
+# D-022: workflow-release applies only to the envelope's top-level key and to the `result` of
+# `describe`, nowhere else (exactly these two paths; anything else is refused at load)
+_ONLY_AT = {"workflow-release": ("stdout:$.workflow_release", "stdout:$.result.workflow_release")}
 # line-based only: declared with where stdout:re:... / stderr:re:... / file:F:re:...
 _LINE_ONLY = {"py-stdlib-path", "git-binary-payload"}
 # a `GIT binary patch` payload line: base85 length char A-Za-z, then base85 data
@@ -669,6 +677,8 @@ def parse_use(case_id, use):
     name, where = use["name"], use["where"]
     if name not in NORMALIZERS:
         raise HarnessError("%s: unknown normalizer %r" % (case_id, name))
+    if name in _ONLY_AT and where not in _ONLY_AT[name]:
+        raise HarnessError("%s: %s must be declared with where %s" % (case_id, name, " or ".join(map(repr, _ONLY_AT[name]))))
     if name == "py-runtime-exception":
         if where != "stderr":
             raise HarnessError('%s: py-runtime-exception must be declared with where "stderr"' % case_id)
@@ -767,9 +777,14 @@ def _leaf_sub(name, raw, value, ctx):
     return None
 
 
+_JSON_TAG = "#json\n"  # the first line of a function case's JSON stdout (cases/_sio/runner.py)
+
+
 def _norm_json(name, data, path, ctx):
     try:
         text = data.decode("utf-8")
+        tag = _JSON_TAG if text.startswith(_JSON_TAG) else ""
+        text = text[len(tag):]
         root, _ = _json_spans(text)
     except (ValueError, IndexError):
         return data, 0
@@ -783,7 +798,7 @@ def _norm_json(name, data, path, ctx):
             edits.append((node[1], node[2], sub[0], sub[1]))
     for st, en, new, _ in sorted(edits, reverse=True):
         text = text[:st] + new + text[en:]
-    return text.encode("utf-8"), sum(e[3] for e in edits)
+    return (tag + text).encode("utf-8"), sum(e[3] for e in edits)
 
 
 def _norm_binary_payload(data, line_re):

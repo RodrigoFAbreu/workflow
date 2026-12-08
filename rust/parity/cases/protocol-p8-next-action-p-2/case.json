@@ -1,0 +1,32 @@
+{
+  "id": "protocol-p8-next-action-p-2",
+  "kind": "cli",
+  "description": "next-action-p-2",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "next-action",
+      "--e",
+      "x",
+      "--p",
+      "2"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "next-action",
+      "--e",
+      "x",
+      "--p",
+      "2"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

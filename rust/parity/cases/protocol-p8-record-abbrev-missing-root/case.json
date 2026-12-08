@@ -1,0 +1,48 @@
+{
+  "id": "protocol-p8-record-abbrev-missing-root",
+  "kind": "cli",
+  "description": "record-abbrev-missing-root",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "--repo-root",
+      "missing",
+      "record-external-result",
+      "--w",
+      "a",
+      "--k",
+      "b",
+      "--i",
+      "c",
+      "--run",
+      "r"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "--repo-root",
+      "missing",
+      "record-external-result",
+      "--w",
+      "a",
+      "--k",
+      "b",
+      "--i",
+      "c",
+      "--run",
+      "r"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    },
+    {
+      "name": "tmp-paths",
+      "where": "stdout:$.error.message"
+    }
+  ]
+}

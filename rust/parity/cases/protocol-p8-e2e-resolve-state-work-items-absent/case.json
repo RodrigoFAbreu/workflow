@@ -1,0 +1,30 @@
+{
+  "id": "protocol-p8-e2e-resolve-state-work-items-absent",
+  "kind": "cli",
+  "description": "protocol-p4 case protocol-p4-op-resolve-artifact-state-work-items-absent through the CLI",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "--repo-root=.",
+      "resolve-artifact",
+      "--work-item=wi",
+      "--kind=review_feedback"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "--repo-root=.",
+      "resolve-artifact",
+      "--work-item=wi",
+      "--kind=review_feedback"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

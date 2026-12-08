@@ -1,0 +1,23 @@
+{
+  "id": "protocol-p8-t-reconcile-decision-nonexistent",
+  "kind": "cli",
+  "description": "t-reconcile-decision-nonexistent",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "reconcile",
+      "--decision",
+      "/nonexistent"
+    ],
+    "rust": null
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

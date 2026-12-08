@@ -1,0 +1,40 @@
+{
+  "id": "protocol-p8-cwd-gone-root-slash",
+  "kind": "cli",
+  "description": "cwd-gone-root-slash",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "mkdir gone && cd gone && rmdir ../gone && exec \"$@\"",
+      "sh",
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "--repo-root",
+      "/",
+      "describe"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "mkdir gone && cd gone && rmdir ../gone && exec \"$@\"",
+      "sh",
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "--repo-root",
+      "/",
+      "describe"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    },
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.result.workflow_release"
+    }
+  ]
+}

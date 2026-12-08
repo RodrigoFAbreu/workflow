@@ -1,0 +1,25 @@
+{
+  "id": "protocol-p8-t-repeat-work-item",
+  "kind": "cli",
+  "description": "t-repeat-work-item",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "next-action",
+      "--work-item",
+      "a",
+      "--work-item",
+      "b"
+    ],
+    "rust": null
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

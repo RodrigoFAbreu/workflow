@@ -1,0 +1,24 @@
+{
+  "id": "protocol-p8-hint-repo-root-equals-no-operation",
+  "kind": "cli",
+  "description": "hint-repo-root-equals-no-operation",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "--repo-root=describe"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "--repo-root=describe"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

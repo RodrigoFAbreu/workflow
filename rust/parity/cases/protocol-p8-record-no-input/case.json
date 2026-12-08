@@ -1,0 +1,32 @@
+{
+  "id": "protocol-p8-record-no-input",
+  "kind": "cli",
+  "description": "record-no-input",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "record-external-result",
+      "--work-item",
+      "a",
+      "--kind",
+      "b"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "record-external-result",
+      "--work-item",
+      "a",
+      "--kind",
+      "b"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

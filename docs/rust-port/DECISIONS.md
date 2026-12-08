@@ -188,7 +188,8 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 
 - Question: every `workflow_protocol.py` envelope carries `workflow_release`, so each Workflow install would make every protocol CLI case stale.
 - Outcome: a normalizer `workflow-release` applies only to the envelope's top-level `workflow_release` key. It is declared per case, counted, and FAILs when stale (D-005). The value itself is pinned once, by the freshness test of the generated `protocol_constants.rs` (`WORKFLOW_RELEASE`).
-- Decided by: both lanes (2026-12-06).
+- Extension (both lanes, 2026-12-07): it also applies at `stdout:$.result.workflow_release`, the release `describe` names in its own result, so that no install re-records a `describe` case. The normalizer stays path-restricted: exactly these two paths are accepted and every other location is refused at load (`$.result.other`, `$.result.workflow_release.x`, a line regex, a file). Its value pattern is `[0-9]+\.[0-9]+\.[0-9]+` (ASCII digits only; the digits of other scripts are not a release). The harness reads a function case's `#json` output at the same paths, so the `op_describe` cases of slice P1 are covered too. The value is still pinned once, by the freshness test.
+- Decided by: both lanes (2026-12-06; extension 2026-12-07).
 
 ## D-023: the unowned `workflow_state.py` functions, AGREED (joint)
 

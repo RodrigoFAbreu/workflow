@@ -1,0 +1,28 @@
+{
+  "id": "protocol-p8-major-2-bogus-operation",
+  "kind": "cli",
+  "description": "major-2-bogus-operation",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "--protocol-major",
+      "2",
+      "bogus"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "--protocol-major",
+      "2",
+      "bogus"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

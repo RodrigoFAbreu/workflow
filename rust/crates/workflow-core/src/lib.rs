@@ -60,6 +60,7 @@ pub mod parity_ops;
 pub mod plan_guard;
 pub mod policy_records_git;
 pub mod protocol_artifact;
+pub mod protocol_cli;
 pub mod protocol_helpers;
 pub mod protocol_lookup;
 pub mod protocol_ops;

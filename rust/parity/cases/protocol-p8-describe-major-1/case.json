@@ -1,0 +1,32 @@
+{
+  "id": "protocol-p8-describe-major-1",
+  "kind": "cli",
+  "description": "describe-major-1",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "--protocol-major",
+      "1",
+      "describe"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "--protocol-major",
+      "1",
+      "describe"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    },
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.result.workflow_release"
+    }
+  ]
+}

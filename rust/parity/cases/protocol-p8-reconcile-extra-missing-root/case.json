@@ -1,0 +1,34 @@
+{
+  "id": "protocol-p8-reconcile-extra-missing-root",
+  "kind": "cli",
+  "description": "reconcile-extra-missing-root",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "--repo-root",
+      "missing",
+      "reconcile",
+      "--decision",
+      "x",
+      "extra"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "--repo-root",
+      "missing",
+      "reconcile",
+      "--decision",
+      "x",
+      "extra"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

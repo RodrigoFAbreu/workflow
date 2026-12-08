@@ -252,6 +252,71 @@ class EnvironmentNormalizerTest(unittest.TestCase):
         self.assertEqual(out, "GIT binary patch\nliteral 256\n<zlib-payload>\n\nzcmZ is plain text\n")
         self.assertNotEqual(self.norm("git-binary-payload", t.replace("256", "257"))[0], out)
 
+    def test_workflow_release_only_at_the_envelope_key(self):
+        use = {"name": "workflow-release", "where": "stdout:$.workflow_release"}
+        a, ca = self.norm("workflow-release", '{"ok": true, "result": {"workflow_release": "2.29.20"}, "workflow_release": "2.29.20"}',
+                          use["where"])
+        b, cb = self.norm("workflow-release", '{"ok": true, "result": {"workflow_release": "2.29.20"}, "workflow_release": "2.30.0"}',
+                          use["where"])
+        self.assertEqual(a, b)
+        self.assertEqual((ca, cb), ([1], [1]))
+        self.assertEqual(a, '{"ok": true, "result": {"workflow_release": "2.29.20"}, "workflow_release": "<workflow-release>"}')
+        # the same value elsewhere stays compared
+        c, _ = self.norm("workflow-release", '{"result": {"workflow_release": "2.30.0"}, "workflow_release": "2.30.0"}',
+                         use["where"])
+        self.assertNotEqual(a, c)
+        # a value that is not a release is left alone (stale)
+        _, cd = self.norm("workflow-release", '{"workflow_release": "x"}', use["where"])
+        self.assertEqual(cd, [0])
+        for where in ("stdout:re:.", "stderr:re:.", "file:a:$.workflow_release", "stdout:$.other",
+                      "stdout:$.result.other", "stdout:$.result.workflow_release.x",
+                      "stdout:$.workflow_release.x", "stdout:$.result", "stdout:$", "stdout:$.*",
+                      "stdout:$.result.*", "stdout:$.results.workflow_release",
+                      "file:a:$.result.workflow_release"):
+            with self.assertRaises(parity.HarnessError):
+                parity.parse_use("t", {"name": "workflow-release", "where": where})
+
+    def test_workflow_release_at_the_result_key(self):
+        where = "stdout:$.result.workflow_release"
+        parity.parse_use("t", {"name": "workflow-release", "where": where})
+        a, ca = self.norm("workflow-release", '{"ok": true, "result": {"workflow_release": "2.29.20"}, "workflow_release": "2.29.20"}', where)
+        b, cb = self.norm("workflow-release", '{"ok": true, "result": {"workflow_release": "2.30.0"}, "workflow_release": "2.29.20"}', where)
+        self.assertEqual(a, b)
+        self.assertEqual((ca, cb), ([1], [1]))
+        self.assertEqual(a, '{"ok": true, "result": {"workflow_release": "<workflow-release>"}, "workflow_release": "2.29.20"}')
+        # the other path's value stays compared
+        c, _ = self.norm("workflow-release", '{"ok": true, "result": {"workflow_release": "2.30.0"}, "workflow_release": "2.30.0"}', where)
+        self.assertNotEqual(a, c)
+        # a missing key, a value that is not a release and a deeper key leave the declaration stale
+        for text in ('{"result": {}}', '{"result": {"workflow_release": "x"}}', '{"result": {"workflow_release": 2}}',
+                     '{"result": {"a": {"workflow_release": "2.30.0"}}}', '{"result": null}', '{"workflow_release": "2.30.0"}'):
+            self.assertEqual(self.norm("workflow-release", text, where)[1], [0], text)
+
+    def test_workflow_release_ascii_digits_only(self):
+        for where in ("stdout:$.workflow_release", "stdout:$.result.workflow_release"):
+            key = where.split("$.")[1]
+            doc = lambda v: '{"result": {"workflow_release": "%s"}, "workflow_release": "%s"}' % (v, v)
+            text = doc("\\u0661.\\u0662.\\u0663")  # JSON escapes: Arabic-Indic digits
+            out, counts = self.norm("workflow-release", text, where)
+            self.assertEqual((out, counts), (text, [0]), where)
+            for bad in ("1.2", "1.2.3.4", " 1.2.3", "1.2.3\\n", "v1.2.3", "1.2.x", "1..3", "-1.2.3", "1.2.3-rc1"):
+                self.assertEqual(self.norm("workflow-release", doc(bad), where)[1], [0], (where, bad))
+            self.assertEqual(self.norm("workflow-release", doc("12.345.6789"), where)[1], [1], where)
+
+    def test_workflow_release_in_a_function_case_json(self):
+        # a function case's stdout is `#json\n` and the JSON text (cases/_sio/runner.py)
+        where = "stdout:$.workflow_release"
+        a, ca = self.norm("workflow-release", '#json\n{"capabilities":{},"workflow_release":"2.29.20"}', where)
+        b, cb = self.norm("workflow-release", '#json\n{"capabilities":{},"workflow_release":"2.30.0"}', where)
+        self.assertEqual(a, b)
+        self.assertEqual((ca, cb), ([1], [1]))
+        self.assertEqual(a, '#json\n{"capabilities":{},"workflow_release":"<workflow-release>"}')
+        # the tag is kept and nothing else is normalized
+        c, _ = self.norm("workflow-release", '#json\n{"capabilities":{"workflow_release":"2.30.0"},"workflow_release":"2.30.0"}', where)
+        self.assertEqual(c, '#json\n{"capabilities":{"workflow_release":"2.30.0"},"workflow_release":"<workflow-release>"}')
+        # without the tag, or with other text first, the text is not JSON and the use is stale
+        self.assertEqual(self.norm("workflow-release", 'x\n{"workflow_release":"2.30.0"}', where)[1], [0])
+
     def test_line_locations_only(self):
         for name in ("py-stdlib-path", "git-binary-payload"):
             with self.assertRaises(parity.HarnessError):

@@ -9,9 +9,19 @@
       ".",
       "verify"
     ],
-    "rust": null
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "--repo-root",
+      ".",
+      "verify"
+    ]
   },
   "cwd_tree": true,
   "env": {},
-  "normalize": []
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
 }

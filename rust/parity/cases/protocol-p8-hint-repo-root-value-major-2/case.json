@@ -1,0 +1,30 @@
+{
+  "id": "protocol-p8-hint-repo-root-value-major-2",
+  "kind": "cli",
+  "description": "hint-repo-root-value-major-2",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "--repo-root",
+      "reconcile",
+      "--protocol-major",
+      "2"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "--repo-root",
+      "reconcile",
+      "--protocol-major",
+      "2"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}
