@@ -6,7 +6,7 @@
     "python": [
       "sh",
       "-c",
-      "out=$(\"$@\"); code=$?; printf \"%s\\n\" \"$out\" | sed -E 's/\"state_identity\": \"[0-9a-f]{64}\"/\"state_identity\": \"<identity>\"/'; exit $code",
+      "out=$(\"$@\"; code=$?; printf x; exit $code); code=$?; printf \"%s\" \"${out%x}\" | sed -E 's/\"state_identity\": \"[0-9a-f]{64}\"/\"state_identity\": \"<identity>\"/'; exit $code",
       "sh",
       "{PYTHON}",
       "{WF}/scripts/workflow_protocol.py",
@@ -21,7 +21,7 @@
     "rust": [
       "sh",
       "-c",
-      "out=$(\"$@\"); code=$?; printf \"%s\\n\" \"$out\" | sed -E 's/\"state_identity\": \"[0-9a-f]{64}\"/\"state_identity\": \"<identity>\"/'; exit $code",
+      "out=$(\"$@\"; code=$?; printf x; exit $code); code=$?; printf \"%s\" \"${out%x}\" | sed -E 's/\"state_identity\": \"[0-9a-f]{64}\"/\"state_identity\": \"<identity>\"/'; exit $code",
       "sh",
       "{RUST_TARGET}/workflow-core-protocol-cli",
       "record-external-result",

@@ -20,7 +20,8 @@ Families:
   status, the envelope as P8 writes it.
 
 Function cases fix `now` (the wrappers patch `_utc_now` only), so they need no normalizer, except
-`tmp-paths` in the two crash-window cases (the `PermissionError` names the absolute state path). A CLI
+`tmp-paths` in the two crash-window cases (the `PermissionError` names the absolute state path) and the
+manifest `worktree_root:` refusal (it names the run's worktree). A CLI
 case's clock is the real one: its written stamps are `utc-now` at their file locations, and a
 written state's `basis.state_identity` (a digest over those stamps) is replaced by `<identity>` in
 the envelope by the case's `sh -c` wrapper on both sides (no normalizer covers a digest).
@@ -28,7 +29,8 @@ the envelope by the case's `sh -c` wrapper on both sides (no normalizer covers a
 Labels name the class of the value fed to one decision, as in slices 5p and R1: `ok-<what>` a
 success, `member`/`nonmember`, `near-<how>`, `falsy-<value>`, `wrong-<type>`, `absent-<what>`,
 `order-<what>` (which of two faults is answered first), `hit`/`miss`, `edge-<what>`; a
-`-divergence` case is pinned in `defects.toml` (DIV-FLOAT, DIV-NESTING). Every case is kept (no trim).
+`-divergence` case is pinned in `defects.toml` (DIV-FLOAT, DIV-NESTING, DIV-LONE-SURROGATE). Every case
+is kept (no trim).
 Usage: gen_cases.py WT CASESDIR"""
 import base64
 import copy
@@ -207,6 +209,23 @@ for fx, kind in TWO_STAGE:
     rer(tag + "-ok-edge-baseline-blocked-warning", kind, verdict("REVISE", **ok), fixture(fx, {
         ".ai-review/wi/review-baselines": "a file where the directory goes\n"}))
 
+# -- the generation metadata of the bundle manifest (`assert_local_generation_matches`, the plan row's
+# first guard after the work item check, so before the bundle id matters): every fixture keeps its
+# `generation_head:` line (compared, and equal); a `worktree_root:` line naming another directory and a
+# `generation_head:` naming another commit are each refused. The equal `worktree_root:` cannot be a
+# committed case: it is the run's own temp directory (see PROTOCOL.md).
+MANIFEST = ".ai-review/wi/current/MANIFEST.md"
+_P22 = FX["plan-2.2"]["ids"]
+_ok22 = dict(rcid=_P22["P"], bundle=_P22["B"], base=_P22["base"], role="MANUAL_EXTERNAL_PLAN_REVIEW")
+_manifest = FX["plan-2.2"]["repo"]["untracked"][MANIFEST]
+assert "\ngeneration_head: " in _manifest and "worktree_root:" not in _manifest
+rer("plan-22-refused-nonmember-manifest-worktree-root", "plan_review_verdict", verdict("APPROVE", **_ok22),
+    fixture("plan-2.2", {MANIFEST: _manifest.replace("\ngeneration_head: ", "\nworktree_root: /elsewhere\ngeneration_head: ")}),
+    normalize=[{"name": "tmp-paths", "where": "stdout:re:MANIFEST.md was generated in worktree "}])
+_head = _manifest.split("\ngeneration_head: ")[1][:40]
+rer("plan-22-refused-nonmember-manifest-generation-head", "plan_review_verdict", verdict("APPROVE", **_ok22),
+    fixture("plan-2.2", {MANIFEST: _manifest.replace("generation_head: " + _head, "generation_head: " + "e" * 40)}))
+
 # -- automatic gates (no GATE_POLICY.json): an APPROVE's ledger entry carries its audit, `run_ref`
 # included (`D-GP-Trust`), and needs a `Reviewer model:` line (DistinctReviewerModelsRequiredError)
 for fx, kind in (("plan-2.2-auto", "plan_review_verdict"), ("impl-2.2-auto", "implementation_review_verdict")):
@@ -218,6 +237,7 @@ for fx, kind in (("plan-2.2-auto", "plan_review_verdict"), ("impl-2.2-auto", "im
     rer(tag + "-ok-hit-run-ref-recorded", kind, model, fixture(fx), run_ref="run-77")
     rer(tag + "-ok-absent-run-ref-recorded-null", kind, model, fixture(fx))
     rer(tag + "-ok-edge-run-ref-empty", kind, model, fixture(fx), run_ref="")
+    rer(tag + "-ok-edge-run-ref-padded", kind, model, fixture(fx), run_ref=" run-77\n")
     rer(tag + "-ok-member-revise-no-audit", kind, verdict("REVISE", **ok), fixture(fx), run_ref="run-77")
     rer(tag + "-refused-absent-reviewer-model", kind, verdict("APPROVE", **ok), fixture(fx), run_ref="run-77")
 
@@ -231,6 +251,7 @@ for tag, kind in FEEDBACK_ONLY:
     rer(tag + "-ok-member-revise-label", kind, verdict("REVISE", rcid="c" * 64, bundle=B, base=base), fixture(fx))
     rer(tag + "-ok-member-revise-no-label", kind, verdict("REVISE", bundle=B, base=base), fixture(fx))
     rer(tag + "-ok-member-approve", kind, verdict("APPROVE", bundle=B, base=base), fixture(fx))
+    rer(tag + "-ok-edge-leading-whitespace", kind, " \n" + verdict("APPROVE", bundle=B, base=base), fixture(fx))
     rer(tag + "-ok-member-block", kind, verdict("BLOCK", bundle=B, base=base), fixture(fx), run_ref="run-5")
     rer(tag + "-refused-nonmember-work-item", kind, verdict("APPROVE", bundle=B, base=base, work_item="other-item"),
         fixture(fx))
@@ -267,6 +288,10 @@ rer("state-absent", "plan_review_verdict", APPROVE_P, NO_STATE)
 rer("state-not-json", "plan_review_verdict", APPROVE_P, fixture("plan-2.2", {STATE: "{"}))
 rer("state-invalid", "functional_evidence", "{}", fixture("plan-2.2", {STATE: "{}\n"}))
 rer("state-wrong-list", "plan_review_verdict", APPROVE_P, fixture("plan-2.2", {STATE: "[]\n"}))
+# DIV-FLOAT (D-007): a float in the state file (`"schema_version": 1.0`) is read by Python and refused
+# by the Rust reader (`state_unreadable`), as in slice P3
+rer("state-schema-version-float-divergence", "plan_review_verdict", APPROVE_P,
+    fixture("plan-2.2", {STATE: state_text(dict(state_of("plan-2.2"), schema_version=1.0))}), defect="DIV-FLOAT")
 for name, wid in (("unknown", "nope"), ("empty", ""), ("near-upper", "WI"), ("int", 5), ("none", None)):
     rer("work-item-miss-" + name, "plan_review_verdict", APPROVE_P, fixture("plan-2.2"), wid=wid)
 rer("work-item-wrong-list", "plan_review_verdict", APPROVE_P, fixture("plan-2.2"), wid=["wi"])
@@ -372,6 +397,35 @@ for name, value, flag in (("absent-flag", ABSENT, "run-42"), ("null-flag", None,
 payload = prpay()
 payload = {"run_ref": None, **payload}
 ev("pr-ok-run-ref-null-first-flag", "pr_review_result", json.dumps(payload), run_ref="run-42")
+# only an absent or `null` run_ref takes the flag: the other falsy values are kept
+for name, value in (("false", False), ("zero", 0), ("list", []), ("dict", {})):
+    payload = prpay()
+    payload["run_ref"] = value
+    ev("pr-ok-run-ref-falsy-%s-flag" % name, "pr_review_result", json.dumps(payload), run_ref="run-42")
+# the flag is never merged into a functional record: without its own `run_ref` it is refused (the
+# record's keys), and its `null` is recorded as `null`
+record = gpt.functional_record(ANCHOR)
+del record["run_ref"]
+ev("functional-refused-absent-run-ref-flag", "functional_evidence", json.dumps(record), run_ref="run-42")
+ev("functional-ok-edge-run-ref-null-flag-ignored", "functional_evidence", frec(run_ref=None), run_ref="run-42")
+# DIV-LONE-SURROGATE (D-007): a lone surrogate escape in an evidence input is read by Python and
+# refused by the Rust reader (`invalid_request`, as in slice P2). Python goes on: in the `reporter`
+# its state write raises `UnicodeEncodeError` (`internal_error`), in the `flow_id` the pattern refuses
+# it (`refused`).
+for field in ("reporter", "flow_id"):
+    rer("ev-functional-%s-lone-surrogate-divergence" % field.replace("_", "-"), "functional_evidence",
+        json.dumps(gpt.functional_record(ANCHOR, **{field: "\ud800"})), acc(), setup=ORIGIN,
+        defect="DIV-LONE-SURROGATE")
+# DIV-FLOAT (D-007) inside the forge block's `raw`: Python records the fact; the Rust forge reader
+# raises its float refusal as it is (slice FG), which this operation does not map
+rer("ev-pr-raw-float-divergence", "pr_review_result",
+    json.dumps(prpay([dict(gpt.pr_record(ANCHOR), extra=1.5)])), acc(), setup=ORIGIN, defect="DIV-FLOAT")
+# DIV-NESTING (D-011), the reader's limit: 1,001 levels in a key the record may not hold; Python
+# reads it and refuses the record's keys (`refused`), the Rust reader refuses the input
+# (`invalid_request`, as in slice P2)
+rer("ev-functional-extra-key-nesting-1001-divergence", "functional_evidence",
+    json.dumps(dict(gpt.functional_record(ANCHOR), extra=nested(1000))), acc(), setup=ORIGIN,
+    defect="DIV-NESTING")
 ev("pr-refused-absent-forge", "pr_review_result", json.dumps({"run_ref": "r"}))
 ev("pr-refused-absent-forge-flag", "pr_review_result", "{}", run_ref="run-1")
 ev("pr-refused-nonmember-repository", "pr_review_result", json.dumps(prpay(repository="o/other")))
@@ -420,6 +474,9 @@ op("ok-dotdot", "plan_review_verdict", ".ai-review/p7-input/../p7-input/v.md", {
 op("ok-edge-crlf-normalised", "plan_review_verdict", INPUT, {INPUT: FO_V.replace("\n", "\r\n")})
 op("ok-edge-lone-cr-normalised", "plan_review_verdict", INPUT, {INPUT: FO_V.replace("\n", "\r")})
 op("edge-bom-kept", "plan_review_verdict", INPUT, {INPUT: "﻿" + FO_V})
+op("ok-edge-no-final-newline", "plan_review_verdict", INPUT, {INPUT: FO_V.rstrip("\n")})
+op("ok-edge-final-newlines-three", "plan_review_verdict", INPUT, {INPUT: FO_V + "\n\n"})
+op("ok-edge-leading-blank-lines", "plan_review_verdict", INPUT, {INPUT: "\n \t\n" + FO_V})
 op("ok-edge-utf8-text", "plan_review_verdict", INPUT, {INPUT: FO_V + "café — \U0001f600\n"})
 op("miss-absent", "plan_review_verdict", INPUT, {})
 op("miss-absent-trailing-slash", "plan_review_verdict", "missing/", {})
@@ -448,7 +505,9 @@ op("pr-invalid-input-crlf", "pr_review_result", INPUT, {INPUT: "[\r\n]"}, base="
 # ============================================================================ CLI
 # The envelope's `basis.state_identity` hashes the item, whose stamps are the run's clock: the
 # wrapper replaces it on both sides (exit status kept). Only the cases that write a stamp use it.
-SCRUB = ('out=$("$@"); code=$?; printf "%s\\n" "$out" | '
+# The `x` after the output keeps its final newlines through `$(...)`, so a missing or doubled final
+# newline is compared too (GNU sed keeps a last line without one).
+SCRUB = ('out=$("$@"; code=$?; printf x; exit $code); code=$?; printf "%s" "${out%x}" | '
          'sed -E \'s/"state_identity": "[0-9a-f]{64}"/"state_identity": "<identity>"/\'; exit $code')
 CLI = {}
 
@@ -532,6 +591,14 @@ cli("functional-refused-evidence", rec("functional_evidence"), "acceptance", {IN
 cli("functional-invalid-input", rec("functional_evidence"), "acceptance", {INPUT: "[]"}, setup_git=True)
 cli("pr-ok-run-ref-merged", rec("pr_review_result", INPUT, "--run-ref", "run-42"), "acceptance",
     {INPUT: json.dumps({k: v for k, v in prpay().items() if k != "run_ref"})}, scrub=True, setup_git=True)
+# the CLI passes the values as given: `--run-ref ""` is recorded as "" (not absent), the kind's case,
+# a padded work item and a padded input path are not normalised
+cli("plan22-auto-ok-run-ref-empty", rec("plan_review_verdict", INPUT, "--run-ref", ""), "plan-2.2-auto",
+    {INPUT: VA}, scrub=True)
+cli("invalid-kind-near-upper", rec("Plan_review_verdict"), "fo-plan-1", {INPUT: FO_V})
+cli("unknown-work-item-near-padded", ["record-external-result", "--work-item", " wi", "--kind",
+                                      "plan_review_verdict", "--input", INPUT], "fo-plan-1", {INPUT: FO_V})
+cli("invalid-input-near-padded", rec("plan_review_verdict", " " + INPUT), "fo-plan-1", {INPUT: FO_V})
 cli("pr-refused-forge", rec("pr_review_result"), "acceptance", {INPUT: json.dumps({"run_ref": "r"})},
     setup_git=True)
 
