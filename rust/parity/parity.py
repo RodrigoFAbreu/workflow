@@ -1446,11 +1446,17 @@ _DYNAMIC_ATTRS = {"modules", "f_globals", "import_module", "getmodule", "getmemb
 def _dynamic_uses(tree, module):
     """How a module may reach its own names without spelling them (sorted list)."""
     found = set()
+    parents = {c: n for n in ast.walk(tree) for c in ast.iter_child_nodes(n)}
     for node in ast.walk(tree):
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+        if isinstance(node, ast.Attribute) and node.attr == "modules":
+            # `sys.modules["other"]` / `.get("other")` reach another module, not this one's names.
+            key = _modules_key(node, parents)
+            if key is None or key.split(".")[0] == module:
+                found.add(".modules")
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
             if node.func.id in _DYNAMIC_CALLS or (node.func.id in _SCOPE_CALLS and not node.args):
                 found.add(node.func.id + "()")
-        elif isinstance(node, ast.Attribute) and node.attr in _DYNAMIC_ATTRS:
+        elif isinstance(node, ast.Attribute) and node.attr in _DYNAMIC_ATTRS - {"modules"}:
             found.add("." + node.attr)
         elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name in ("__getattr__", "__dir__"):
             found.add(node.name)
@@ -1647,15 +1653,37 @@ def appended_names(base_src, head_src, module):
 
 
 #: Calls and imports through which an adapters module may import another without an
-#: import statement naming it.
+#: import statement naming it. `.modules` is followable only with a constant key
+#: (`_modules_key`); a bare `modules` name (from sys import modules) is not.
 _IMPORTING_NAMES = {"__import__", "eval", "exec", "compile", "import_module", "modules"}
+
+
+def _modules_key(node, parents):
+    """The constant str key an `<x>.modules` attribute `node` is used with, or None.
+
+    Followable uses are `<x>.modules[<str>]` (load, store or del) and
+    `<x>.modules.get(<str>, ...)`; any other use (iterating, passing, aliasing, a
+    non-constant key, .pop/.update/...) is None."""
+    parent = parents.get(node)
+    if isinstance(parent, ast.Subscript) and parent.value is node:
+        key = parent.slice
+        if isinstance(key, ast.Constant) and isinstance(key.value, str):
+            return key.value
+        return None
+    if isinstance(parent, ast.Attribute) and parent.value is node and parent.attr == "get":
+        call = parents.get(parent)
+        if isinstance(call, ast.Call) and call.func is parent and call.args \
+                and isinstance(call.args[0], ast.Constant) and isinstance(call.args[0].value, str):
+            return call.args[0].value
+    return None
 
 
 def adapter_imports(sources):
     """{module: the top-level module names it imports, at any depth} for the adapters
     modules `sources` ({module: text}), or None when one of them does not parse or may
     import a module without naming it (a relative import, importlib, __import__,
-    eval, sys.modules)."""
+    eval, a use of sys.modules other than a constant-key subscript or `.get`, which
+    count as importing the key's top-level name)."""
     graph = {}
     for module, src in sources.items():
         try:
@@ -1663,15 +1691,22 @@ def adapter_imports(sources):
         except (SyntaxError, ValueError):
             return None
         names = set()
+        parents = {c: n for n in ast.walk(tree) for c in ast.iter_child_nodes(n)}
         for node in ast.walk(tree):
-            if isinstance(node, ast.Import):
+            if isinstance(node, ast.Attribute) and node.attr == "modules":
+                key = _modules_key(node, parents)
+                if key is None:
+                    return None
+                names.add(key.split(".")[0])
+            elif isinstance(node, ast.Import):
                 names |= {a.name.split(".")[0] for a in node.names}
             elif isinstance(node, ast.ImportFrom):
-                if node.level:
+                if node.level or any(a.name == "modules" for a in node.names):
                     return None
                 names.add(node.module.split(".")[0])
             elif (isinstance(node, ast.Name) and node.id in _IMPORTING_NAMES) or (
-                    isinstance(node, ast.Attribute) and node.attr in _IMPORTING_NAMES):
+                    isinstance(node, ast.Attribute) and node.attr in _IMPORTING_NAMES
+                    and node.attr != "modules"):
                 return None
         if "importlib" in names:
             return None

@@ -118,8 +118,9 @@ for the change HEAD^1..HEAD of the pull request's merge ref:
   imports `<m>` (`import pw_common` in `parity_wrappers.py`), directly or
   through a third one, every case of each such module is selected too; an
   adapters module that may import another without naming it (a relative import,
-  `importlib`, `__import__`, `eval`, `sys.modules`), or that does not parse,
-  selects every case.
+  `importlib`, `__import__`, `eval`, or a use of `sys.modules` other than a
+  constant-string subscript or `.get("name", ...)`, which count as importing
+  `name`'s top-level module), or that does not parse, selects every case.
 - every case, for a change to `scripts/` (the installed Python the cases run),
   `.github/workflows/rust.yml` (the Python version and the shard commands),
   `rust/crates/workflow-pyast/tools/gen_parity_cases.py` (writes the `pyast-*`
