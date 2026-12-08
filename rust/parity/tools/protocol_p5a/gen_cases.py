@@ -46,6 +46,7 @@ FUNCS = {
     "context-method": (W + "p5a_context_method", "protocol._Context.method"),
     "modules": (W + "p5a_condition_function_modules", "protocol._CONDITION_FUNCTION_MODULES"),
     "gate-blocked": (W + "p5a_gate_blocked", "protocol._gate_blocked"),
+    "decision": (W + "p5a_decision", "protocol._decision"),
 }
 cases = []
 seen = set()
@@ -547,6 +548,28 @@ add(G, "kwargs-all", [{"cause": "c"}], {"remedy": "r", "alternatives": [["plan.w
                                          "policy": {"gate": "plan"}})
 add(G, "kwargs-arguments-empty", [{"cause": "c"}], {"arguments": {}})
 add(G, "kwargs-arguments-null", [{"cause": "c"}], {"arguments": None, "remedy": None})
+
+# _decision: the match's fields a later slice's rows pass (an action id, alternatives with extra
+# keys, arguments, satisfied_by, a policy), over a row's own action and disposition
+DN = "decision"
+add(DN, "row-7-own-action", ["wi", "7", "plan_needs_authoring"], {"text": "t"})
+add(DN, "row-1b-no-action", ["wi", "1b", "c"])
+add(DN, "match-action-on-row-without", ["wi", "1b", "c"], {"action_id": "plan.author"})
+add(DN, "match-action-over-row-action", ["wi", "7", "c"], {"action_id": "plan.withdraw"})
+add(DN, "alternatives-two-ordered", ["wi", "3", "c"],
+    {"alternatives": [["plan.withdraw", {}], ["legacy.retire", {"satisfied_by": "x"}]]})
+add(DN, "alternatives-extra-overrides", ["wi", "6", "c"],
+    {"alternatives": [["plan.withdraw", {"id": "other", "arguments": {"k": 1}, "invocation": None}]]})
+add(DN, "alternative-unknown", ["wi", "6", "c"], {"alternatives": [["plan.bogus", {}]]})
+add(DN, "action-unknown", ["wi", "6", "c"], {"action_id": "plan.bogus"})
+add(DN, "arguments", ["wi", "7", "c"], {"arguments": {"a": 1, "work_item_id": "x"}})
+add(DN, "arguments-empty", ["wi", "7", "c"], {"arguments": {}})
+add(DN, "policy", ["wi", "15", "c"], {"policy": {"gate": "plan", "mode": "automatic"}})
+add(DN, "policy-null", ["wi", "15", "c"], {"policy": None})
+add(DN, "satisfied-by", ["wi", "38h", "c"], {"satisfied_by": "trailer"})
+add(DN, "remedy", ["wi", "3", "c"], {"remedy": "do it"})
+add(DN, "code-multibyte", ["é", "40", "é"], {"text": "\u2028"})
+add(DN, "code-empty", ["wi", "2", ""])
 
 # ================================================================== CLI end to end
 CLI = []

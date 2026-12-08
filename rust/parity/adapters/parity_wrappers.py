@@ -4645,3 +4645,13 @@ def p5a_gate_blocked(gate, **kwargs):
     if "alternatives" in kwargs:
         kwargs["alternatives"] = [protocol._alt(a, **extra) for a, extra in kwargs["alternatives"]]
     return protocol._gate_blocked(None, gate, **kwargs)
+
+
+def p5a_decision(work_item_id, row_id, code, text="", **kwargs):
+    """`_decision(ctx, ROWS_BY_ID[row_id], _match(code, text, **kwargs))`; the context is read for
+    its `work_item_id` only, and `alternatives` are `[action_id, extra]` pairs, as for
+    `p5a_gate_blocked`."""
+    if "alternatives" in kwargs:
+        kwargs["alternatives"] = [protocol._alt(a, **extra) for a, extra in kwargs["alternatives"]]
+    ctx = _types.SimpleNamespace(work_item_id=work_item_id)
+    return protocol._decision(ctx, protocol.ROWS_BY_ID[row_id], protocol._match(code, text, **kwargs))

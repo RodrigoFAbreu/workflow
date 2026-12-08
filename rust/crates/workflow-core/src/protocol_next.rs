@@ -459,7 +459,7 @@ fn snapshot(ctx: &Context) -> Result<Value, WorkflowError> {
 }
 
 /// `_decision(ctx, row, match)`: the matched row's decision, without `basis`/`snapshot`.
-fn decision(ctx: &Context, row: &RowMeta, m: &Match) -> Result<Value, WorkflowError> {
+pub fn decision(ctx: &Context, row: &RowMeta, m: &Match) -> Result<Value, WorkflowError> {
     let id = ctx.work_item_id_value();
     let action_id = m.action_id.or(row.action_id);
     let mut alternatives = Vec::new();

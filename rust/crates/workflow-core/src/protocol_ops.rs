@@ -637,6 +637,49 @@ fn context_step(ctx: &mut next::Context, step: &Value) -> Result<Value, BadArgs>
     Ok(entry)
 }
 
+/// The keyword arguments of `_match(...)` a case passes (`remedy`, `alternatives` as `[action_id,
+/// extra]` pairs, `arguments`, `satisfied_by`, `action_id`, `policy`).
+fn apply_match_kwargs(m: &mut next::Match, c: &Call) -> Result<(), BadArgs> {
+    if let Some(remedy) = c.get(None, "remedy") {
+        m.remedy = match remedy {
+            Value::Null => None,
+            Value::String(s) => Some(s.clone()),
+            _ => return Err("remedy is a string or null".into()),
+        };
+    }
+    if let Some(alternatives) = c.get(None, "alternatives") {
+        let list = alternatives.as_array().ok_or("alternatives is a list")?;
+        m.alternatives = list
+            .iter()
+            .map(|pair| {
+                let id = pair.get(0).and_then(Value::as_str);
+                let extra = pair.get(1).and_then(Value::as_object);
+                match (id, extra) {
+                    (Some(id), Some(extra)) => Ok((leak(id), extra.clone())),
+                    _ => Err("an alternative is [action_id, extra]".to_owned()),
+                }
+            })
+            .collect::<Result<_, BadArgs>>()?;
+    }
+    match c.get(None, "arguments") {
+        None | Some(Value::Null) => {}
+        Some(Value::Object(a)) => m.arguments = a.clone(),
+        Some(_) => return Err("arguments is a dict or null".into()),
+    }
+    if let Some(v) = c.get(None, "satisfied_by") {
+        m.satisfied_by = v.clone();
+    }
+    match c.get(None, "action_id") {
+        None | Some(Value::Null) => {}
+        Some(Value::String(a)) => m.action_id = Some(leak(a)),
+        Some(_) => return Err("action_id is a string or null".into()),
+    }
+    if let Some(policy) = c.get(None, "policy") {
+        m.policy = (!policy.is_null()).then(|| policy.clone());
+    }
+    Ok(())
+}
+
 /// Slice P5a's ops (`protocol_next`, `protocol_rows_p5a`): `decide`, `op_next_action` and
 /// `evaluate_catalogue` over the real seams; `_Context.call` and the `_Context` core accessors
 /// over a context the case describes; `_CONDITION_FUNCTION_MODULES`; `_gate_blocked`.
@@ -734,48 +777,26 @@ fn call_p5a(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
             }
             json_frame(&Value::Object(out))
         }
+        "_decision" => {
+            let id = c.string(a0, "work_item_id")?;
+            let row = crate::protocol_lookup::row_meta(c.value(a1, "row_id")?)
+                .map_err(|_| "row_id names a catalogue row".to_owned())?;
+            let mut m = next::Match::new(c.string(a2, "code")?, "", None);
+            m.text = c.string(None, "text").unwrap_or_default().to_owned();
+            apply_match_kwargs(&mut m, c)?;
+            let state = json!({"work_items": {id: {}}});
+            let root = Path::new(".");
+            match next::Context::new(env, root, &state, Some(id)) {
+                Err(e) => return Err(e.message()),
+                Ok(ctx) => outcome(next::decision(&ctx, row, &m), value_frame),
+            }
+        }
         "_gate_blocked" => {
             let gate = c.value(a0, "gate")?;
             match next::gate_blocked(gate) {
                 Err(e) => raised_outcome::<Value>(Err(e.into()), value_frame),
                 Ok(mut m) => {
-                    if let Some(remedy) = c.get(None, "remedy") {
-                        m.remedy = match remedy {
-                            Value::Null => None,
-                            Value::String(s) => Some(s.clone()),
-                            _ => return Err("remedy is a string or null".into()),
-                        };
-                    }
-                    if let Some(alternatives) = c.get(None, "alternatives") {
-                        let list = alternatives.as_array().ok_or("alternatives is a list")?;
-                        m.alternatives = list
-                            .iter()
-                            .map(|pair| {
-                                let id = pair.get(0).and_then(Value::as_str);
-                                let extra = pair.get(1).and_then(Value::as_object);
-                                match (id, extra) {
-                                    (Some(id), Some(extra)) => Ok((leak(id), extra.clone())),
-                                    _ => Err("an alternative is [action_id, extra]".to_owned()),
-                                }
-                            })
-                            .collect::<Result<_, BadArgs>>()?;
-                    }
-                    match c.get(None, "arguments") {
-                        None | Some(Value::Null) => {}
-                        Some(Value::Object(a)) => m.arguments = a.clone(),
-                        Some(_) => return Err("arguments is a dict or null".into()),
-                    }
-                    if let Some(v) = c.get(None, "satisfied_by") {
-                        m.satisfied_by = v.clone();
-                    }
-                    match c.get(None, "action_id") {
-                        None | Some(Value::Null) => {}
-                        Some(Value::String(a)) => m.action_id = Some(leak(a)),
-                        Some(_) => return Err("action_id is a string or null".into()),
-                    }
-                    if let Some(policy) = c.get(None, "policy") {
-                        m.policy = (!policy.is_null()).then(|| policy.clone());
-                    }
+                    apply_match_kwargs(&mut m, c)?;
                     json_frame(&match_view(&m))
                 }
             }

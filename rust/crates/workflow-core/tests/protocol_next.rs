@@ -247,3 +247,35 @@ fn every_condition_function_has_a_module() {
     }
     assert_eq!(condition_function_module("load_config "), None);
 }
+
+/// The two guards' `None`: Python goes on to the next row, which is a later slice's at every pair
+/// where rows 5 and 6 come first, so no parity case shows it; the predicates are called directly.
+#[test]
+fn rows_5_and_6_pass_when_their_guards_pass() {
+    use workflow_core::protocol_rows::row_predicate;
+    let git = SystemGit::default();
+    let temp = SystemTempRoot;
+    let env = NextActionEnv::new(&git, &temp);
+    let (_dir, root) = repo("guards-pass", "REVISING_PLAN", "2.2");
+    let state: Value =
+        serde_json::from_str(&std::fs::read_to_string(root.join(STATE)).unwrap()).unwrap();
+    let mut ctx = Context::new(env, &root, &state, Some("wi")).unwrap();
+    for row in ["5", "6"] {
+        ctx.row_id = Some(row.into());
+        let predicate = row_predicate(row).unwrap();
+        assert_eq!(predicate(&mut ctx).unwrap(), None, "row {row}");
+    }
+    assert_eq!(
+        ctx.memo_value("plan_review_publication_status", None)["status"],
+        "LEGACY_UNMARKED"
+    );
+    // the evaluation then reaches row 7a, a row of slice P5b-2
+    let e = evaluate_catalogue(env, &root, &state, Some("wi"))
+        .err()
+        .unwrap();
+    assert_eq!(e.class_name(), "NotImplementedError");
+    assert_eq!(
+        e.message(),
+        "workflow_protocol._row_7a is not ported (step 6, slice P5b-2)"
+    );
+}
