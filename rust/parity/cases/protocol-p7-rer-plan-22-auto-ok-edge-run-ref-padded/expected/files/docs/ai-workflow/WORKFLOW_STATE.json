@@ -1,0 +1,76 @@
+{
+  "active_work_item_id": "wi",
+  "schema_version": 1,
+  "work_items": {
+    "wi": {
+      "base_commit": "2a03ede5f042f17ceefa75cf5be12b6881e5d31f",
+      "blocking_decisions": [],
+      "checkpoints": {},
+      "current_bundle_id": "bfef3b939cff74a5ec47a05384a5dbae9d4c8c8103590ba0a8526735336b1410",
+      "current_checkpoint_id": null,
+      "feedback_layout": "scoped",
+      "functional_acceptance_status": null,
+      "functional_review_round": null,
+      "governing_workflow_version": "2.2",
+      "implementation_revision": null,
+      "last_completed_checkpoint_id": null,
+      "last_transition": "2026-05-06T07:08:09Z",
+      "mapping_path": "docs/ai-workflow/requirements/wi-mapping.json",
+      "parent_work_item_id": null,
+      "phase": "AWAITING_PLAN_APPROVAL",
+      "plan_approval": null,
+      "plan_path": "docs/ai-workflow/WORKFLOW_V2_PLAN.md",
+      "plan_review_binding": {
+        "at": "t-bind",
+        "bound": {
+          "bundle_id": "bfef3b939cff74a5ec47a05384a5dbae9d4c8c8103590ba0a8526735336b1410",
+          "plan_revision": 1,
+          "review_content_id": "ad1c1447e009b68dd2cf6dcaffb7d79b4350c1ae9b1efc9562289ea4f2a4b6cf"
+        },
+        "consumed": null,
+        "published": {
+          "plan_revision": 1,
+          "review_content_id": "ad1c1447e009b68dd2cf6dcaffb7d79b4350c1ae9b1efc9562289ea4f2a4b6cf"
+        },
+        "status": "BOUND"
+      },
+      "plan_review_stages": {
+        "LOCAL_MODEL_PLAN_REVIEW": {
+          "bundle_id": "bfef3b939cff74a5ec47a05384a5dbae9d4c8c8103590ba0a8526735336b1410",
+          "completed_at": "t-local",
+          "round": 1,
+          "verdict": "APPROVE"
+        },
+        "MANUAL_EXTERNAL_PLAN_REVIEW": {
+          "bundle_id": "bfef3b939cff74a5ec47a05384a5dbae9d4c8c8103590ba0a8526735336b1410",
+          "verdict": "APPROVE",
+          "round": 1,
+          "completed_at": "2026-05-06T07:08:09Z",
+          "verdict_sha256": "2a3ed683d8252e9079a8013f8ed3b6e7cd33f253a6f2e83c4fb21b0b24fb0d09",
+          "run_ref": " run-77\n",
+          "reviewer_model": "openai/gpt-5"
+        },
+        "review_content_id": "ad1c1447e009b68dd2cf6dcaffb7d79b4350c1ae9b1efc9562289ea4f2a4b6cf"
+      },
+      "plan_revision": 1,
+      "registry_path": "docs/ai-workflow/registry/wi-registry.json",
+      "review_round_counts": {
+        "implementation": {
+          "external": 0,
+          "local": 0
+        },
+        "plan": {
+          "external": 1,
+          "local": 1
+        }
+      },
+      "reviewed_implementation_head": null,
+      "state_revision": 5,
+      "technical_approval": null,
+      "technical_review_block_pins": [],
+      "work_item_id": "wi",
+      "work_item_kind": "process",
+      "work_item_type": "process"
+    }
+  }
+}

@@ -15,10 +15,14 @@
 use std::io::Write;
 use std::process::ExitCode;
 
+use workflow_core::clock::SystemClock;
+use workflow_core::forge::SystemEnviron;
 use workflow_core::git::SystemGit;
+use workflow_core::ids::SystemIds;
 use workflow_core::protocol_cli::{
     main as protocol_main, refuse_non_utf8, CliOutcome, ProtocolCliSeams,
 };
+use workflow_core::temp::SystemTempRoot;
 
 fn emit(out: &CliOutcome) -> ExitCode {
     let mut stdout = std::io::stdout().lock();
@@ -45,7 +49,13 @@ fn main() -> ExitCode {
         return emit(&refuse_non_utf8(&argv, &raw));
     }
     let git = SystemGit::default();
-    let seams = ProtocolCliSeams { git: &git };
+    let seams = ProtocolCliSeams {
+        git: &git,
+        temp: &SystemTempRoot,
+        ids: &SystemIds,
+        clock: &SystemClock,
+        environ: &SystemEnviron,
+    };
     // `current_dir().ok()` maps every getcwd failure to the FileNotFoundError text; on Linux only
     // ENOENT (a removed working directory) is practical, so the one text is the right one.
     let cwd = std::env::current_dir().ok();

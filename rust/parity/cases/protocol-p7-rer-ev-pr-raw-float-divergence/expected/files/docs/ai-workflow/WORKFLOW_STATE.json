@@ -1,0 +1,139 @@
+{
+  "active_work_item_id": "wi",
+  "schema_version": 1,
+  "work_items": {
+    "wi": {
+      "base_commit": "2a03ede5f042f17ceefa75cf5be12b6881e5d31f",
+      "blocking_decisions": [],
+      "checkpoints": {},
+      "current_bundle_id": null,
+      "current_checkpoint_id": null,
+      "feedback_layout": "scoped",
+      "functional_acceptance_status": null,
+      "functional_review_round": null,
+      "governing_workflow_version": "2.2",
+      "implementation_revision": 1,
+      "last_completed_checkpoint_id": null,
+      "last_transition": "t-gen",
+      "mapping_path": "docs/ai-workflow/requirements/wi-mapping.json",
+      "parent_work_item_id": null,
+      "phase": "AWAITING_FUNCTIONAL_REVIEW",
+      "plan_approval": {
+        "approved_review_content_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "basis": "EXTERNAL_APPROVE",
+        "legacy_evidence": null,
+        "recorded_at": "2026-10-03T12:00:01Z",
+        "review_content_manifest": [
+          {
+            "blob": "451af6bb67dd53cf1a31ae4c0ec28badbe9e54c0",
+            "exists": true,
+            "mode": "100644",
+            "path": "docs/TECHNICAL_DECISIONS.md"
+          },
+          {
+            "blob": "c60420b68d2e5254d058f951f43e98ea12561166",
+            "exists": true,
+            "mode": "100644",
+            "path": "docs/ai-workflow/WORKFLOW_V2_AUDIT.md"
+          },
+          {
+            "blob": "a7df6cece7a38b277f281f117f8707bb01fdbc5b",
+            "exists": true,
+            "mode": "100644",
+            "path": "docs/ai-workflow/WORKFLOW_V2_PLAN.md"
+          },
+          {
+            "blob": "23320543c771462e01ad776a74fae2e32e1da1ab",
+            "exists": true,
+            "mode": "100644",
+            "path": "docs/ai-workflow/registry/wi-registry.json"
+          },
+          {
+            "blob": "0cc6dadccce429a201e95e85c20a78bbec7bfa23",
+            "exists": true,
+            "mode": "100644",
+            "path": "docs/ai-workflow/requirements/wi-mapping.json"
+          }
+        ],
+        "reviewed_bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "reviewed_content_commit": null,
+        "status": "CURRENT",
+        "user_confirmation": "approved",
+        "waived_guarantees": []
+      },
+      "plan_path": "docs/ai-workflow/WORKFLOW_V2_PLAN.md",
+      "plan_review_stages": null,
+      "plan_revision": 1,
+      "registry_path": "docs/ai-workflow/registry/wi-registry.json",
+      "review_round_counts": {
+        "implementation": {
+          "external": 0,
+          "local": 0
+        },
+        "plan": {
+          "external": 0,
+          "local": 0
+        }
+      },
+      "reviewed_implementation_head": "f732d0a87d663aa01e21df8ff78390a1a1296e98",
+      "state_revision": 2,
+      "technical_approval": {
+        "approved_review_content_id": "44a264b9bd603c3a849e21b0ca231a4827c5dc6a44e6c2ccbd7aeceb72026b44",
+        "basis": "EXTERNAL_APPROVE",
+        "legacy_evidence": null,
+        "recorded_at": "2026-10-03T12:00:02Z",
+        "review_content_manifest": [],
+        "reviewed_bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "reviewed_content_commit": "f732d0a87d663aa01e21df8ff78390a1a1296e98",
+        "status": "CURRENT",
+        "user_confirmation": "approved",
+        "waived_guarantees": []
+      },
+      "technical_review_block_pins": [],
+      "work_item_id": "wi",
+      "work_item_kind": "process",
+      "work_item_type": "process",
+      "gate_evidence": {
+        "functional": {},
+        "pr": null,
+        "pr_reported": {
+          "pr": {
+            "number": 7,
+            "url": "https://github.com/o/r/pull/7"
+          },
+          "state": "open",
+          "head": "f732d0a87d663aa01e21df8ff78390a1a1296e98",
+          "review_decision": null,
+          "reviewed_head": null,
+          "checks": {
+            "state": "success",
+            "failing": []
+          },
+          "review_id": null,
+          "findings": null,
+          "identity_at_head": "44a264b9bd603c3a849e21b0ca231a4827c5dc6a44e6c2ccbd7aeceb72026b44",
+          "observed_at": "2026-05-06T07:08:09Z",
+          "ingest_seq": 1,
+          "repository": "o/r",
+          "queried_commit": "f732d0a87d663aa01e21df8ff78390a1a1296e98",
+          "provenance": {
+            "source": "orchestrator_forge",
+            "fetched_by": {
+              "name": "controller-forge",
+              "version": "1"
+            },
+            "fetched_at": "2026-10-03T12:00:00Z",
+            "raw_sha256": "741b5a6afe8230e12fa6cd5a25d5dc36d083d8720888eb1db0ea4083faad0d45",
+            "run_ref": "run-9"
+          },
+          "fact_id": "e6915a65bfbc0a3b58f701299c98d60b3d66e8f811c6d610136d7ac666c6d01a"
+        },
+        "pr_keys": {
+          "reopened_for": [],
+          "applied": [],
+          "ingest_seq": 1
+        }
+      }
+    }
+  }
+}

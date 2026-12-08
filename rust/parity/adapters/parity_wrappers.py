@@ -4605,3 +4605,45 @@ def ps17_record_pr_fact(repo_root, work_item_id, payload, *, now, repository=Non
     first = {"work_item_id": work_item_id, "payload": payload, "now": now, "repository": repository}
     return _ps17_calls(repo_root, setup, then, first, "payload", lambda root, wid, pay, a: ws.record_pr_fact(
         root, wid, pay, now=a["now"], repository=a["repository"]))
+
+
+# --- workflow_protocol (port step 6, slice P7): record-external-result ---------------------------
+# `_record_evidence`, `record_external_result` and `op_record_external_result` against the real
+# writers, after the case's `setup` steps (as `_gp2_setup`; the git fixtures' `origin`). Only
+# `workflow_protocol._utc_now` is replaced (by the case's `now`); temp names are the fixed ones of 5c
+# (`_g5c_fixed_temp`), drawn in a private temp root made for the call (as `_g5c_in_fixed_tmp`), so
+# a concurrent run holding the same fixed name in the shared temp directory cannot move the counter
+# that a pinned name (`.WORKFLOW_STATE.json-00000003.tmp`) shows. The answer is the returned dict's
+# `json.dumps(indent=2)` text (its key order), a raised ProtocolError's JSON view (slice P2) or the
+# exception frame.
+def _p7_call(now, setup, call):
+    saved_tempdir = _tempfile.tempdir
+    root = _tempfile.mkdtemp(prefix="p7-tmp-")
+    _g5c_fixed_temp(root)
+    saved = protocol._utc_now
+    try:
+        _gp2_setup(setup)
+        protocol._utc_now = lambda: now
+        try:
+            result = call()
+        except protocol.ProtocolError as exc:
+            return _protocol_error_view(exc)
+        return json.dumps(result, indent=2)
+    finally:
+        protocol._utc_now = saved
+        _tempfile.tempdir = saved_tempdir
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def protocol__record_evidence(repo_root, work_item_id, kind, text, run_ref=None, *, now, setup=None):
+    return _p7_call(now, setup, lambda: protocol._record_evidence(Path(repo_root), work_item_id, kind, text, run_ref))
+
+
+def protocol_record_external_result(repo_root, work_item_id, kind, verdict_text, run_ref=None, *, now, setup=None):
+    return _p7_call(now, setup, lambda: protocol.record_external_result(
+        Path(repo_root), work_item_id, kind, verdict_text, run_ref))
+
+
+def protocol_op_record_external_result(repo_root, work_item, kind, input, run_ref=None, *, now, setup=None):
+    args = _argparse.Namespace(work_item=work_item, kind=kind, input=input, run_ref=run_ref)
+    return _p7_call(now, setup, lambda: protocol.op_record_external_result(Path(repo_root), args))
