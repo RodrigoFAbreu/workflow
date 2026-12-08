@@ -38,6 +38,7 @@ IMPL_ID = "41753dc18c3ac6a06bca005d73401611769e56d8553ec519746566c0a2eb32a1"
 NOW = "2026-02-02T00:00:00Z"
 NOW2 = "2026-02-03T00:00:00Z"
 STATE_PATH = "docs/ai-workflow/WORKFLOW_STATE.json"
+LOCK = ".ai-review/runtime/WORKFLOW_STATE.lock"
 ORIGIN = [{"git": ["remote", "add", "origin", "https://github.com/o/r.git"]}]
 ZERO = "0" * 64
 ABSENT = "@absent"
@@ -105,7 +106,7 @@ def frec(**over):
     return r
 
 
-def rf(label, record=GIVEN, wid="wi", st=None, now=NOW, setup=None, then=None, steps=True, root="."):
+def rf(label, record=GIVEN, wid="wi", st=None, now=NOW, setup=None, then=None, steps=True, root=".", defect=None):
     """A `record_functional_evidence` case; `st` is the state file (default: `state()`; `False`: the
     committed file, which holds no work item)."""
     kwargs = {"now": now}
@@ -114,7 +115,8 @@ def rf(label, record=GIVEN, wid="wi", st=None, now=NOW, setup=None, then=None, s
     if then:
         kwargs["then"] = then
     use = [] if st is False or not steps else [write_state(state() if st is None else st)]
-    return add("record_functional_evidence", label, [root, wid, frec() if record is GIVEN else record], kwargs, use)
+    return add("record_functional_evidence", label, [root, wid, frec() if record is GIVEN else record], kwargs, use,
+               defect)
 
 
 def raw_of(**over):
@@ -157,7 +159,8 @@ def pay(blk=None, **over):
     return p
 
 
-def rp(label, payload=GIVEN, wid="wi", st=None, now=NOW, repository="o/r", setup=None, then=None, root="."):
+def rp(label, payload=GIVEN, wid="wi", st=None, now=NOW, repository="o/r", setup=None, then=None, root=".",
+       defect=None):
     kwargs = {"now": now}
     if repository != ABSENT:
         kwargs["repository"] = repository
@@ -166,7 +169,7 @@ def rp(label, payload=GIVEN, wid="wi", st=None, now=NOW, repository="o/r", setup
     if then:
         kwargs["then"] = then
     use = [] if st is False else [write_state(state() if st is None else st)]
-    return add("record_pr_fact", label, [root, wid, pay() if payload is GIVEN else payload], kwargs, use)
+    return add("record_pr_fact", label, [root, wid, pay() if payload is GIVEN else payload], kwargs, use, defect)
 
 
 # ======================================================================== record_functional_evidence
@@ -394,6 +397,90 @@ rp("tx-ok-origin-added-between-calls", repository=None,
    then=[{"setup": ORIGIN, "repository": None}])
 rp("tx-ok-second-call-other-repository", then=[{"repository": "o/x"}])
 rp("tx-refused-twice-writes-nothing", wid="nope", then=[{"work_item_id": "nope2"}])
+
+
+# ======================================================================== what the review of #378 found missing
+# -- nesting: a value the recorders store as it came sits seven levels down in the state (a flow's record under
+# `gate_evidence.functional.<flow>`, a fact under `gate_evidence.pr_reported`), so the Rust canonical writer
+# (refuses more than 127 levels, D-008) and Python (writes them) part at different list depths per field. Each field
+# has the last depth both record (`ok-edge-nesting-*`) and the first at which they part (`pin-nesting-*`,
+# DIV-NESTING, expected-rust/ recorded), and one at 600 levels where Python itself meets its recursion limit.
+def deep(n):
+    """`n` lists nested, an empty one at the bottom."""
+    v = None
+    for _ in range(n):
+        v = [v]
+    return v
+
+
+# (field, last depth both record, a record or payload that carries a value `d` deep)
+rf("ok-edge-nesting-summary-120", frec(summary={"k": deep(120)}))
+rf("pin-nesting-summary-121", frec(summary={"k": deep(121)}), defect="DIV-NESTING")
+rf("pin-nesting-summary-600", frec(summary={"k": deep(600)}), defect="DIV-NESTING")
+rf("ok-edge-nesting-run-ref-121", frec(run_ref=deep(121)))
+rf("pin-nesting-run-ref-122", frec(run_ref=deep(122)), defect="DIV-NESTING")
+rf("ok-edge-nesting-now-121", now=deep(121))
+rf("pin-nesting-now-122", now=deep(122), defect="DIV-NESTING")
+rp("ok-edge-nesting-fetched-by-121", pay(block(fetched_by=deep(121))))
+rp("pin-nesting-fetched-by-122", pay(block(fetched_by=deep(122))), defect="DIV-NESTING")
+rp("pin-nesting-fetched-by-600", pay(block(fetched_by=deep(600))), defect="DIV-NESTING")
+rp("ok-edge-nesting-run-ref-121", pay(run_ref=deep(121)))
+rp("pin-nesting-run-ref-122", pay(run_ref=deep(122)), defect="DIV-NESTING")
+rp("ok-edge-nesting-now-122", now=deep(122))
+rp("pin-nesting-now-123", now=deep(123), defect="DIV-NESTING")
+
+# -- an error out of git inside the writer (not a refusal of it): with HEAD's tree object gone from the object store,
+# `git diff` exits 128 and Python raises CalledProcessError out of the transaction; the state is left as it was.
+# A compact (not canonical) file shows that nothing is rewritten either.
+RM_HEAD_TREE = {"git": ["-c", "alias.x=!f=.git/objects/$(git rev-parse HEAD^{tree} | cut -c1-2)/"
+                        "$(git rev-parse HEAD^{tree} | cut -c3-); test -f $f && rm -f $f", "x"]}
+COMPACT = json.dumps(state(), separators=(",", ":"))
+rf("refused-edge-git-object-missing", setup=[RM_HEAD_TREE])
+rf("refused-edge-git-object-missing-state-not-canonical", st=COMPACT, setup=[RM_HEAD_TREE])
+rp("refused-edge-git-object-missing", setup=[RM_HEAD_TREE])
+rp("refused-edge-git-object-missing-state-not-canonical", st=COMPACT, setup=[RM_HEAD_TREE])
+
+# -- a head that resolves, but to another object: an annotated tag's id names the commit it points at, so `rev-parse
+# <id>^{commit}` answers HEAD's id, not `<id>`: refused as unknown (`evidence_head_unknown`, `pr_head_unknown`).
+TAG_BODY = "object %s\ntype commit\ntag t\ntagger a <a@a> 0 +0000\n\nm\n" % C3
+TAG = hashlib.sha1(("tag %d\0" % len(TAG_BODY)).encode() + TAG_BODY.encode()).hexdigest()
+MKTAG = [{"git": ["-c", "alias.x=!printf 'object %s\\ntype commit\\ntag t\\ntagger a <a@a> 0 +0000\\n\\nm\\n' | git mktag" % C3,
+                  "x"]}]
+rf("refused-edge-head-annotated-tag-object", frec(head=TAG), setup=MKTAG)
+rp("refused-edge-head-annotated-tag-object", pay(block(raw=raw_of(headRefOid=TAG))), setup=MKTAG)
+
+# -- the head of a merged pull request is held to the same checks as an open one's
+rp("refused-nonmember-head-merged-not-in-branch", pay(block(raw=raw_of(state="MERGED", headRefOid=C4))))
+rp("refused-nonmember-head-merged-unknown", pay(block(raw=raw_of(state="MERGED", headRefOid="1" * 40))))
+
+# -- an explicit `repository` is the one compared, `origin` is not read when it is given
+rp("ok-hit-explicit-repository-origin-differs",
+   setup=[{"git": ["remote", "add", "origin", "https://github.com/o/other.git"]}])
+
+# -- the digest is taken over `raw` as it is (a trailing newline counts)
+RAW_NL = RAW + "\n"
+rp("ok-edge-raw-trailing-newline-digest-of-untrimmed", pay(block(raw=RAW_NL)))
+rp("refused-edge-raw-trailing-newline-digest-of-trimmed", pay(block(raw=RAW_NL, raw_sha256=sha(RAW))))
+
+# -- the state file as the transaction finds it: not canonical on a refusal, a no-op, a refusal after the writer
+STORED = dict(frec(), identity=IMPL_ID, recorded_at=NOW)
+FULL = {"functional": {"flow-a": STORED}, "pr": None, "pr_reported": None,
+        "pr_keys": {"reopened_for": [], "applied": [], "ingest_seq": 0}}
+rf("refused-edge-state-file-not-canonical-compact", frec(status="x"), st=COMPACT)
+rf("refused-edge-state-file-not-canonical-indent-4", frec(head=C4), st=json.dumps(state(), indent=4) + "\n\n")
+rp("refused-edge-state-file-not-canonical-compact", pay(block(raw_sha256=ZERO)), st=COMPACT)
+# an unchanged state is rewritten in the canonical form all the same
+rf("ok-edge-noop-state-file-not-canonical-compact", st=json.dumps(state(wi=item(gate_evidence=FULL)), separators=(",", ":")))
+# the pin ledger check runs after the writer and before the publication (another work item that is no dict)
+rf("refused-edge-pin-check-other-item-not-a-dict", st=state(extra={"other": 5}))
+rp("refused-edge-pin-check-other-item-not-a-dict", st=state(extra={"other": 5}))
+rf("refused-edge-pin-check-other-item-not-a-dict-state-not-canonical",
+   st=json.dumps(state(extra={"other": 5}), separators=(",", ":")))
+# the lock file is not followed through a symlink
+for name, steps in [("to-a-file", [{"write": "lockfile", "text": ""}, {"symlink": LOCK, "to": "../../lockfile"}]),
+                    ("loop", [{"symlink": LOCK, "to": "WORKFLOW_STATE.lock"}])]:
+    rf("refused-edge-lock-file-symlink-" + name, setup=steps)
+    rp("refused-edge-lock-file-symlink-" + name, setup=steps)
 
 
 def main():
