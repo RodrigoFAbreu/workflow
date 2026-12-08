@@ -1,0 +1,34 @@
+{
+  "id": "protocol-p8-ambiguous-equals-x-after-operation",
+  "kind": "cli",
+  "description": "ambiguous-equals-x-after-operation",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "resolve-artifact",
+      "--work-item",
+      "wi",
+      "--kind",
+      "functional_checklist",
+      "--=x"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "resolve-artifact",
+      "--work-item",
+      "wi",
+      "--kind",
+      "functional_checklist",
+      "--=x"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

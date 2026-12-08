@@ -118,8 +118,9 @@ for the change HEAD^1..HEAD of the pull request's merge ref:
   imports `<m>` (`import pw_common` in `parity_wrappers.py`), directly or
   through a third one, every case of each such module is selected too; an
   adapters module that may import another without naming it (a relative import,
-  `importlib`, `__import__`, `eval`, `sys.modules`), or that does not parse,
-  selects every case.
+  `importlib`, `__import__`, `eval`, or a use of `sys.modules` other than a
+  constant-string subscript or `.get("name", ...)`, which count as importing
+  `name`'s top-level module), or that does not parse, selects every case.
 - every case, for a change to `scripts/` (the installed Python the cases run),
   `.github/workflows/rust.yml` (the Python version and the shard commands),
   `rust/crates/workflow-pyast/tools/gen_parity_cases.py` (writes the `pyast-*`
@@ -313,6 +314,7 @@ A closed set of named normalizers; each use in `case.json` is
 | `abs-repo-root` | the absolute repository root of the current tree, replaced by `<REPO>` (a recording does not store it, so committed outputs must not contain it) |
 | `py-stdlib-path` | the stdlib directory prefix, `.../lib/python3.N`, replaced by `<stdlib>`; the rest of the path, the line number and the source line stay compared. Line-regex locations only |
 | `git-binary-payload` | the base85 payload block of a `GIT binary patch` hunk (after its `literal N`/`delta N` header, up to the blank line), collapsed to one `<zlib-payload>` line; the header stays. Line-regex locations only |
+| `workflow-release` | a release number of ASCII digits `N.N.N`, replaced by `<workflow-release>`; only at `stdout:$.workflow_release` (the top-level key of a `workflow_protocol.py` envelope, or of an `op_describe` function case's `#json` output) or `stdout:$.result.workflow_release` (the `result` of the `describe` envelope), D-022; every other location is refused at load |
 | `py-runtime-exception` | see below |
 
 `where` is `stdout:$.json.path`, `file:PATH:$.json.path` (path segments are keys,

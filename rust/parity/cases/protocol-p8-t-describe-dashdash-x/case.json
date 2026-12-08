@@ -1,0 +1,28 @@
+{
+  "id": "protocol-p8-t-describe-dashdash-x",
+  "kind": "cli",
+  "description": "t-describe-dashdash-x",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "describe",
+      "--",
+      "x"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "describe",
+      "--",
+      "x"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

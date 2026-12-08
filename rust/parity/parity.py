@@ -635,6 +635,10 @@ _PATTERNS = {
     "utc-now": r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z",
     "uuid-hex": r"(?<![0-9a-fA-F])[0-9a-f]{32}(?![0-9a-fA-F])",
     "pid": r"(?<!\d)\d+(?!\d)",
+    # D-022: the release a `workflow_protocol.py` envelope names; its value is pinned once, by
+    # the freshness test of the generated `protocol_constants.rs`. ASCII digits only (`\d` also
+    # matches the digits of other scripts).
+    "workflow-release": r"[0-9]+\.[0-9]+\.[0-9]+",
 }
 
 
@@ -653,7 +657,11 @@ def _stdlib_pattern():
 _PATTERNS["py-stdlib-path"] = _stdlib_pattern()
 _PLACEHOLDER = {"utc-now": "<utc-now>", "uuid-hex": "<uuid-hex>", "pid": "<pid>",
                 "tmp-paths": "<ROOT>", "abs-repo-root": "<REPO>",
-                "py-stdlib-path": "<stdlib>", "git-binary-payload": "<zlib-payload>"}
+                "py-stdlib-path": "<stdlib>", "git-binary-payload": "<zlib-payload>",
+                "workflow-release": "<workflow-release>"}
+# D-022: workflow-release applies only to the envelope's top-level key and to the `result` of
+# `describe`, nowhere else (exactly these two paths; anything else is refused at load)
+_ONLY_AT = {"workflow-release": ("stdout:$.workflow_release", "stdout:$.result.workflow_release")}
 # line-based only: declared with where stdout:re:... / stderr:re:... / file:F:re:...
 _LINE_ONLY = {"py-stdlib-path", "git-binary-payload"}
 # a `GIT binary patch` payload line: base85 length char A-Za-z, then base85 data
@@ -669,6 +677,8 @@ def parse_use(case_id, use):
     name, where = use["name"], use["where"]
     if name not in NORMALIZERS:
         raise HarnessError("%s: unknown normalizer %r" % (case_id, name))
+    if name in _ONLY_AT and where not in _ONLY_AT[name]:
+        raise HarnessError("%s: %s must be declared with where %s" % (case_id, name, " or ".join(map(repr, _ONLY_AT[name]))))
     if name == "py-runtime-exception":
         if where != "stderr":
             raise HarnessError('%s: py-runtime-exception must be declared with where "stderr"' % case_id)
@@ -767,9 +777,14 @@ def _leaf_sub(name, raw, value, ctx):
     return None
 
 
+_JSON_TAG = "#json\n"  # the first line of a function case's JSON stdout (cases/_sio/runner.py)
+
+
 def _norm_json(name, data, path, ctx):
     try:
         text = data.decode("utf-8")
+        tag = _JSON_TAG if text.startswith(_JSON_TAG) else ""
+        text = text[len(tag):]
         root, _ = _json_spans(text)
     except (ValueError, IndexError):
         return data, 0
@@ -783,7 +798,7 @@ def _norm_json(name, data, path, ctx):
             edits.append((node[1], node[2], sub[0], sub[1]))
     for st, en, new, _ in sorted(edits, reverse=True):
         text = text[:st] + new + text[en:]
-    return text.encode("utf-8"), sum(e[3] for e in edits)
+    return (tag + text).encode("utf-8"), sum(e[3] for e in edits)
 
 
 def _norm_binary_payload(data, line_re):
@@ -1446,11 +1461,20 @@ _DYNAMIC_ATTRS = {"modules", "f_globals", "import_module", "getmodule", "getmemb
 def _dynamic_uses(tree, module):
     """How a module may reach its own names without spelling them (sorted list)."""
     found = set()
+    parents = {c: n for n in ast.walk(tree) for c in ast.iter_child_nodes(n)}
     for node in ast.walk(tree):
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+        if isinstance(node, ast.Attribute) and node.attr == "modules":
+            # `sys.modules["other"]` / `.get("other")` reach another module, not this one's names.
+            key = _modules_key(node, parents)
+            # Any component, not only the first: `adapters.parity_wrappers` is this module too.
+            if key is None or module in key.split("."):
+                found.add(".modules")
+        elif _getattr_modules(node):
+            found.add("getattr(.modules)")
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
             if node.func.id in _DYNAMIC_CALLS or (node.func.id in _SCOPE_CALLS and not node.args):
                 found.add(node.func.id + "()")
-        elif isinstance(node, ast.Attribute) and node.attr in _DYNAMIC_ATTRS:
+        elif isinstance(node, ast.Attribute) and node.attr in _DYNAMIC_ATTRS - {"modules"}:
             found.add("." + node.attr)
         elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name in ("__getattr__", "__dir__"):
             found.add(node.name)
@@ -1647,15 +1671,44 @@ def appended_names(base_src, head_src, module):
 
 
 #: Calls and imports through which an adapters module may import another without an
-#: import statement naming it.
+#: import statement naming it. `.modules` is followable only with a constant key
+#: (`_modules_key`); a bare `modules` name (from sys import modules) is not.
 _IMPORTING_NAMES = {"__import__", "eval", "exec", "compile", "import_module", "modules"}
+
+
+def _getattr_modules(node):
+    """Whether `node` is `getattr(<x>, "modules", ...)`, which reaches `sys.modules`
+    without an `.modules` attribute and so is never followed."""
+    return (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "getattr"
+            and len(node.args) >= 2 and isinstance(node.args[1], ast.Constant) and node.args[1].value == "modules")
+
+
+def _modules_key(node, parents):
+    """The constant str key an `<x>.modules` attribute `node` is used with, or None.
+
+    Followable uses are `<x>.modules[<str>]` (load, store or del) and
+    `<x>.modules.get(<str>, ...)`; any other use (iterating, passing, aliasing, a
+    non-constant key, .pop/.update/...) is None."""
+    parent = parents.get(node)
+    if isinstance(parent, ast.Subscript) and parent.value is node:
+        key = parent.slice
+        if isinstance(key, ast.Constant) and isinstance(key.value, str):
+            return key.value
+        return None
+    if isinstance(parent, ast.Attribute) and parent.value is node and parent.attr == "get":
+        call = parents.get(parent)
+        if isinstance(call, ast.Call) and call.func is parent and call.args \
+                and isinstance(call.args[0], ast.Constant) and isinstance(call.args[0].value, str):
+            return call.args[0].value
+    return None
 
 
 def adapter_imports(sources):
     """{module: the top-level module names it imports, at any depth} for the adapters
     modules `sources` ({module: text}), or None when one of them does not parse or may
     import a module without naming it (a relative import, importlib, __import__,
-    eval, sys.modules)."""
+    eval, a use of sys.modules other than a constant-key subscript or `.get`, which
+    count as importing the key's top-level name)."""
     graph = {}
     for module, src in sources.items():
         try:
@@ -1663,15 +1716,24 @@ def adapter_imports(sources):
         except (SyntaxError, ValueError):
             return None
         names = set()
+        parents = {c: n for n in ast.walk(tree) for c in ast.iter_child_nodes(n)}
         for node in ast.walk(tree):
-            if isinstance(node, ast.Import):
+            if isinstance(node, ast.Attribute) and node.attr == "modules":
+                key = _modules_key(node, parents)
+                if key is None:
+                    return None
+                names.add(key.split(".")[0])
+            elif _getattr_modules(node):
+                return None
+            elif isinstance(node, ast.Import):
                 names |= {a.name.split(".")[0] for a in node.names}
             elif isinstance(node, ast.ImportFrom):
-                if node.level:
+                if node.level or any(a.name == "modules" for a in node.names):
                     return None
                 names.add(node.module.split(".")[0])
             elif (isinstance(node, ast.Name) and node.id in _IMPORTING_NAMES) or (
-                    isinstance(node, ast.Attribute) and node.attr in _IMPORTING_NAMES):
+                    isinstance(node, ast.Attribute) and node.attr in _IMPORTING_NAMES
+                    and node.attr != "modules"):
                 return None
         if "importlib" in names:
             return None

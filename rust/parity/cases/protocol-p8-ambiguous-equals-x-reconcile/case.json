@@ -1,0 +1,26 @@
+{
+  "id": "protocol-p8-ambiguous-equals-x-reconcile",
+  "kind": "cli",
+  "description": "ambiguous-equals-x-reconcile",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "reconcile",
+      "--=x"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "reconcile",
+      "--=x"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "protocol-p8-next-action-e-missing-root",
+  "kind": "cli",
+  "description": "next-action-e-missing-root",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "--repo-root",
+      "missing",
+      "next-action",
+      "--e",
+      "x"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "--repo-root",
+      "missing",
+      "next-action",
+      "--e",
+      "x"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    },
+    {
+      "name": "tmp-paths",
+      "where": "stdout:$.error.message"
+    }
+  ]
+}

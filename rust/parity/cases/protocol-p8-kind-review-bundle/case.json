@@ -1,0 +1,32 @@
+{
+  "id": "protocol-p8-kind-review-bundle",
+  "kind": "cli",
+  "description": "kind-review-bundle",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "resolve-artifact",
+      "--work-item",
+      "wi",
+      "--kind",
+      "review_bundle"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "resolve-artifact",
+      "--work-item",
+      "wi",
+      "--kind",
+      "review_bundle"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

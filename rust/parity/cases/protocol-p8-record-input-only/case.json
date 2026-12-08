@@ -1,0 +1,28 @@
+{
+  "id": "protocol-p8-record-input-only",
+  "kind": "cli",
+  "description": "record-input-only",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "record-external-result",
+      "--input",
+      "c"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "record-external-result",
+      "--input",
+      "c"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

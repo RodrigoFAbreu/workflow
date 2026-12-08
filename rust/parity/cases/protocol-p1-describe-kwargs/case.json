@@ -15,6 +15,11 @@
     "args": null
   },
   "env": {},
-  "normalize": [],
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ],
   "cwd_tree": false
 }

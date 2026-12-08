@@ -1,0 +1,28 @@
+{
+  "id": "protocol-p8-record-work-item-only",
+  "kind": "cli",
+  "description": "record-work-item-only",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "record-external-result",
+      "--work-item",
+      "a"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "record-external-result",
+      "--work-item",
+      "a"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

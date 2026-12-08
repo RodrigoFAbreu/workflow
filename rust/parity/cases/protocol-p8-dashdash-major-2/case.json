@@ -1,0 +1,30 @@
+{
+  "id": "protocol-p8-dashdash-major-2",
+  "kind": "cli",
+  "description": "dashdash-major-2",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "--",
+      "--protocol-major",
+      "2",
+      "describe"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "--",
+      "--protocol-major",
+      "2",
+      "describe"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

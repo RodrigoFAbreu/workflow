@@ -124,6 +124,17 @@ class AppendedNamesTest(unittest.TestCase):
         base = BASE + "\n\ndef wrap_attr(m):\n    return getattr(m, 'by_name')()\n"
         self.assert_falls_back(base + "\n\ndef by_name():\n    return 1\n", "by_name shadows", base=base)
 
+    def test_constant_key_sys_modules_of_another_module_is_not_dynamic(self):
+        base = BASE + "\n\ndef w():\n    import sys\n    return sys.modules.get('other_mod')\n"
+        names, _ = parity.appended_names(base, base + "\n\ndef wrap_b():\n    pass\n", "parity_wrappers")
+        self.assertEqual(names, {"wrap_b"})
+        for key in ("parity_wrappers", "adapters.parity_wrappers", "parity_wrappers.sub"):
+            with self.subTest(key=key):
+                own = BASE + "\n\ndef w():\n    import sys\n    return sys.modules['%s']\n" % key
+                self.assert_falls_back(own + "\n\ndef wrap_b():\n    pass\n", "dynamically", base=own)
+        via = BASE + "\n\ndef w():\n    import sys\n    return getattr(sys, 'modules')['other_mod']\n"
+        self.assert_falls_back(via + "\n\ndef wrap_b():\n    pass\n", "dynamically", base=via)
+
     def test_a_name_under_a_globals_prefix_falls_back(self):
         self.assert_falls_back(BASE + "\n\ndef fp_two(x):\n    return x\n", "fp_two shadows")
 
@@ -214,12 +225,40 @@ class AdapterSelectionTest(unittest.TestCase):
         # An import that cannot be followed affects every case.
         self.assertIsNone(self.select("pw_common.py", old, new, None))
         for src in ("import importlib\n", "m = __import__('pw_common')\n", "from . import pw_common\n",
-                    "import sys\nm = sys.modules['pw_common']\n", "def (:\n"):
+                    "import sys\nm = sys.modules[name]\n", "def (:\n"):
             with self.subTest(src=src):
                 self.assertIsNone(parity.adapter_imports({"parity_wrappers": src}))
         self.assertEqual(parity.adapter_imports({"parity_wrappers": "import pw_common.x as y\nfrom json import dumps\n"
                                                                     "def f():\n    import os\n"}),
                          {"parity_wrappers": {"pw_common", "json", "os"}})
+
+    def test_constant_key_sys_modules_access_is_followed(self):
+        for src in ("import sys\nm = sys.modules['pw_common.x']\n",
+                    "import sys as _sys\n_sys.modules['pw_common'] = None\n",
+                    "import sys\ndel sys.modules['pw_common']\n",
+                    "import sys\nm = sys.modules.get('pw_common', None)\n"):
+            with self.subTest(src=src):
+                graph = parity.adapter_imports({"parity_wrappers": src})
+                self.assertIn("pw_common", graph["parity_wrappers"])
+        saved = parity.adapter_imports({"w": "import sys as _sys\ndef f(name):\n"
+                                             "    s = _sys.modules.get('workflow_backlog', 0)\n"
+                                             "    _sys.modules['workflow_backlog'] = None\n"
+                                             "    del _sys.modules['workflow_backlog']\n"
+                                             "    _sys.modules['workflow_backlog'] = s\n"})
+        self.assertEqual(saved, {"w": {"sys", "workflow_backlog"}})
+
+    def test_other_sys_modules_uses_fail_closed(self):
+        for src in ("import sys\ndef f(name):\n    sys.modules[name] = None\n",
+                    "import sys\ndef f(name):\n    return sys.modules.get(name)\n",
+                    "import sys\ng(sys.modules)\n",
+                    "import sys\nm = sys.modules\n",
+                    "import sys\nfor k in sys.modules:\n    pass\n",
+                    "import sys\nsys.modules.pop('x')\n",
+                    "from sys import modules\n",
+                    "import sys\nm = getattr(sys, 'modules')['x']\n",
+                    "import sys\nm = getattr(sys, 'modules', {}).get('x')\n"):
+            with self.subTest(src=src):
+                self.assertIsNone(parity.adapter_imports({"parity_wrappers": src}))
 
     def test_any_other_change_selects_every_case_of_the_module(self):
         self.assertEqual(self.select("parity_wrappers.py", BASE, BASE + "\nws.x = 1\n"), {"c-a", "c-b1", "c-b2", "c-fp"})

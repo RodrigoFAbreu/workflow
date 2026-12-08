@@ -1,0 +1,28 @@
+{
+  "id": "protocol-p8-hint-after-dashdash",
+  "kind": "cli",
+  "description": "hint-after-dashdash",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "--",
+      "bogus",
+      "verify"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "--",
+      "bogus",
+      "verify"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

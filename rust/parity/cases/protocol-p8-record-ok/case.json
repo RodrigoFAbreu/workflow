@@ -1,0 +1,27 @@
+{
+  "id": "protocol-p8-record-ok",
+  "kind": "cli",
+  "description": "record-ok",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "record-external-result",
+      "--work-item",
+      "wi",
+      "--kind",
+      "functional_evidence",
+      "--input",
+      "in.json"
+    ],
+    "rust": null
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "protocol-p8-t-abbrev-protocol",
+  "kind": "cli",
+  "description": "t-abbrev-protocol",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "--protocol",
+      "1",
+      "describe"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "--protocol",
+      "1",
+      "describe"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    },
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.result.workflow_release"
+    }
+  ]
+}
