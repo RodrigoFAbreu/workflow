@@ -11,7 +11,8 @@ work item, review content id, reviewed bundle id (often the tree's own) and base
 variants and CRLF; bundle trees in the scoped or flat layout or both or none, with manifests whose
 every header line is present, absent or foreign, a `bundle_id:` that is the directory's own or
 stale, foreign `bundle_id:` lines, inner symbolic links, a missing manifest and a bundle directory
-that is a file or a link. Needs the debug shim (`cargo build`, or PARITY_RUST_TARGET); reads the
+that is a file or a link, extra entries with drawn names (non-ASCII, combining, nested) and the owner-execute
+bit set at a rate. Needs the debug shim (`cargo build`, or PARITY_RUST_TARGET); reads the
 installed `scripts/` of this checkout. Prints the mismatch count and the outcome kinds; N is at most
 20,000; wrap the run in `timeout` and the D-013 cap, with TMPDIR outside the repository.
 Usage: fuzz.py FAMILY N SEED   (FAMILY: applyplan tree)"""
@@ -171,6 +172,16 @@ def write(path, content):
             h.write(content)
 
 
+NAME_PARTS = ["a", "b.md", "files", "Z", "é", "日本", "ß", "ǅ", "a b", "-x", ".hidden", "x.MD", "ԝ", "1", "_",
+              "e\u0301", "\u00e9", "ﬀ", "a\u200bb", "\U0001f600", "ab~", "MANIFEST.md.bak"]
+
+
+def entry_name():
+    """A valid UTF-8 relative name, nested at a rate (a name that is not UTF-8 is DIV-NONUTF8-PATH-STR)."""
+    dirs = [rnd.choice(NAME_PARTS) + ".d" for _ in range(rnd.choice([0, 0, 0, 1, 2]))]  # never a leaf name
+    return "/".join(dirs + [rnd.choice(NAME_PARTS)])
+
+
 def bundle_into(d):
     """A bundle directory at `d`; returns its id (the manifest states it when generated so)."""
     inner = {"REVIEW_REQUEST.md": "# Review request\n"}
@@ -185,8 +196,12 @@ def bundle_into(d):
         man = None
     if man is not None:
         inner["MANIFEST.md"] = man
+    for _ in range(rnd.choice([0, 0, 1, 2, 3])):
+        inner.setdefault(entry_name(), rnd.choice(["x\n", "", "bundle_id: " + B + "\n", "é\r\n"]))
     for rel, content in inner.items():
         write(d / rel, content)
+        if not isinstance(content, dict) and rnd.random() < 0.15:
+            (d / rel).chmod(rnd.choice([0o755, 0o744, 0o654]))
     try:
         bid = fp.compute_bundle_id(d)[0]
     except Exception:  # noqa: BLE001

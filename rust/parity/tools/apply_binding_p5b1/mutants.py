@@ -160,3 +160,29 @@ M = [
     # the shim's attribute view
     ("op-attr-unset-null", OP, '        None => Value::from("@unset"),', "        None => Value::Null,"),
 ]
+
+# The cross-review's eight mutants (each was killed only by the cases of gen_cases.py's "situations no rule
+# above produced" block): the compatibility rule at each of the three bundle-directory call sites, a
+# comparison of `str()` forms, `None == None` refused, the work item and stage comparisons swapped, and
+# the named work item compared with the id trimmed.
+CMP = "        if !py_eq(&recorded, &expected) {"
+BD_DIR = ("    let bundle_dir = py_join(\n        repo_root,\n        &apply_review_bundle_dir(repo_root, work_item_id, stage)?,\n"
+          "    );\n    let (computed, _)")
+CT_DIR = "    let bundle_rel = apply_review_bundle_dir(repo_root, work_item_id, stage)?;"
+SCOPED_CALL = "&apply_review_bundle_dir(repo_root, work_item_id, stage)?"
+COMPAT_CALL = "&resolve_bundle_dir(repo_root, work_item_id, None)?"
+WID_T = ('        (\n            "work_item_id",\n            recorded("work_item_id"),\n            Value::from(work_item_id),\n'
+         '            "this work item".to_owned(),\n        ),\n')
+STAGE_T = ('        (\n            "stage",\n            recorded("stage"),\n            stage.clone(),\n'
+           '            format!("the {stage_text} stage"),\n        ),\n')
+M += [
+    ("sel-dir-compat", AB, SEL_MAN, SEL_MAN.replace(SCOPED_CALL, COMPAT_CALL)),
+    ("bd-dir-compat", AB, BD_DIR, BD_DIR.replace(SCOPED_CALL, COMPAT_CALL)),
+    ("ct-dir-compat", AB, CT_DIR, "    let bundle_rel = resolve_bundle_dir(repo_root, work_item_id, None)?;"),
+    ("ct-cmp-str-coerce", AB, CMP, "        if py_str_value(&recorded) != py_str_value(&expected) {"),
+    ("ct-adv-base-str-coerce", AB, "        if !py_eq(&reviewed, base) {",
+     "        if py_str_value(&reviewed) != py_str_value(base) {"),
+    ("ct-cmp-null-both-refused", AB, CMP, "        if recorded.is_null() || !py_eq(&recorded, &expected) {"),
+    ("ct-cmp-order-wid-stage", AB, WID_T + STAGE_T, STAGE_T + WID_T),
+    ("ct-named-trim-id", AB, "        if named != work_item_id {", "        if named != work_item_id.trim_end() {"),
+]
