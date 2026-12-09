@@ -1,0 +1,94 @@
+{
+  "id": "protocol-p6-reconcile-checkpoint-two-unclaimed-candidates",
+  "description": "checkpoint-two-unclaimed-candidates",
+  "cwd_tree": false,
+  "kind": "function",
+  "function": {
+    "python": "parity_wrappers.p6_reconcile",
+    "rust_op": "protocol.reconcile",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "row": "7",
+      "disposition": "automatic",
+      "action": {
+        "id": "plan.author",
+        "arguments": {
+          "work_item_id": "wi"
+        },
+        "invocation": "/milestone-plan wi",
+        "worker": {
+          "role": "planner",
+          "fresh_session": false,
+          "independent_of": [],
+          "user_only": false
+        },
+        "allowed_results": [
+          "progress",
+          "gate_reached",
+          "no_progress"
+        ]
+      },
+      "satisfied_by": [],
+      "alternatives": [],
+      "reason": {
+        "code": "test",
+        "text": "test"
+      },
+      "basis": {
+        "work_item_id": "wi",
+        "phase": "PLANNING",
+        "state_identity": "abababababababababababababababababababababababababababababababab",
+        "state_revision": 1,
+        "head_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "checkpoints": {}
+      },
+      "snapshot": {
+        "phase": "PLANNING",
+        "governing_workflow_version": "2.2",
+        "plan_revision": 1,
+        "implementation_revision": 1,
+        "review_round": {},
+        "checkpoint_progress": {}
+      }
+    }
+  ],
+  "kwargs": {
+    "now": "2000-01-01T00:00:00Z",
+    "work_item_id": null
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "base\n",
+        "files": {
+          "base.txt": "base\n"
+        }
+      },
+      {
+        "id": "old",
+        "message": "old\n\nWorkflow-Checkpoint: C1\nWorkflow-Work-Item: wi\n",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"active_work_item_id\": \"wi\",\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_type\": \"process\",\n      \"work_item_kind\": \"process\",\n      \"work_item_id\": \"wi\",\n      \"parent_work_item_id\": null,\n      \"governing_workflow_version\": \"2.2\",\n      \"phase\": \"PLANNING\",\n      \"checkpoints\": {},\n      \"plan_review_stages\": null,\n      \"plan_revision\": 1,\n      \"state_revision\": 1,\n      \"base_commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n    }\n  }\n}\n",
+          "proof.txt": "old\n"
+        }
+      },
+      {
+        "id": "new",
+        "message": "new\n\nWorkflow-Checkpoint: C1\nWorkflow-Work-Item: wi\n",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"active_work_item_id\": \"wi\",\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_type\": \"process\",\n      \"work_item_kind\": \"process\",\n      \"work_item_id\": \"wi\",\n      \"parent_work_item_id\": null,\n      \"governing_workflow_version\": \"2.2\",\n      \"phase\": \"PLANNING\",\n      \"checkpoints\": {},\n      \"plan_review_stages\": null,\n      \"plan_revision\": 1,\n      \"state_revision\": 1,\n      \"base_commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n    }\n  }\n}\n",
+          "proof.txt": "new\n"
+        }
+      }
+    ],
+    "unstaged": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"active_work_item_id\": \"wi\",\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_type\": \"process\",\n      \"work_item_kind\": \"process\",\n      \"work_item_id\": \"wi\",\n      \"parent_work_item_id\": null,\n      \"governing_workflow_version\": \"2.2\",\n      \"phase\": \"PLANNING\",\n      \"checkpoints\": {\n        \"C1\": {\n          \"status\": \"COMPLETE\",\n          \"start_commit\": \"ff5fc296dc959c1595fca0fc2c81dcd2ccd435c9\"\n        },\n        \"C2\": {\n          \"status\": \"IN_PROGRESS\"\n        }\n      },\n      \"plan_review_stages\": null,\n      \"plan_revision\": 1,\n      \"state_revision\": 1,\n      \"base_commit\": \"ff5fc296dc959c1595fca0fc2c81dcd2ccd435c9\"\n    }\n  }\n}\n"
+    }
+  }
+}

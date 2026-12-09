@@ -1,0 +1,36 @@
+{
+  "id": "protocol-p6-proof-plan-before-zero-after-false",
+  "description": "plan-before-zero-after-false",
+  "cwd_tree": false,
+  "kind": "function",
+  "function": {
+    "python": "workflow_protocol._same_phase_proof",
+    "rust_op": "protocol._same_phase_proof",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "plan_revision_advanced",
+    {
+      "snapshot": {
+        "plan_revision": 0
+      }
+    },
+    {
+      "work_item_type": "process",
+      "work_item_kind": "process",
+      "work_item_id": "wi",
+      "parent_work_item_id": null,
+      "governing_workflow_version": "1",
+      "phase": "PLANNING",
+      "checkpoints": {},
+      "plan_review_stages": null,
+      "plan_revision": false,
+      "state_revision": 1,
+      "base_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    []
+  ],
+  "kwargs": {}
+}

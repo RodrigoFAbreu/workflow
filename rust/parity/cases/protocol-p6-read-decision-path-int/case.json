@@ -1,0 +1,17 @@
+{
+  "id": "protocol-p6-read-decision-path-int",
+  "description": "path-int",
+  "cwd_tree": true,
+  "kind": "function",
+  "function": {
+    "python": "parity_wrappers.p6_read_decision",
+    "rust_op": "protocol.read_decision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    1
+  ],
+  "kwargs": {}
+}

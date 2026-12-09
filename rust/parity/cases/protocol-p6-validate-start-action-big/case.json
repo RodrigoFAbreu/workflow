@@ -1,0 +1,30 @@
+{
+  "id": "protocol-p6-validate-start-action-big",
+  "description": "start-action-big",
+  "cwd_tree": false,
+  "kind": "function",
+  "function": {
+    "python": "parity_wrappers.p6_validate_decision",
+    "rust_op": "protocol.validate_decision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "row": "1",
+      "disposition": "automatic",
+      "action": 1000000000000000000000000000000,
+      "satisfied_by": [],
+      "alternatives": [],
+      "reason": {
+        "code": "test",
+        "text": "test"
+      },
+      "snapshot": {
+        "work_item_ids": []
+      }
+    }
+  ],
+  "kwargs": {}
+}

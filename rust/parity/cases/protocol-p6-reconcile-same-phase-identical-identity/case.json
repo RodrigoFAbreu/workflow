@@ -1,0 +1,75 @@
+{
+  "id": "protocol-p6-reconcile-same-phase-identical-identity",
+  "description": "same-phase-identical-identity",
+  "cwd_tree": true,
+  "kind": "function",
+  "function": {
+    "python": "parity_wrappers.p6_reconcile",
+    "rust_op": "protocol.reconcile",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "row": "7",
+      "disposition": "automatic",
+      "action": {
+        "id": "plan.author",
+        "arguments": {
+          "work_item_id": "wi"
+        },
+        "invocation": "/milestone-plan wi",
+        "worker": {
+          "role": "planner",
+          "fresh_session": false,
+          "independent_of": [],
+          "user_only": false
+        },
+        "allowed_results": [
+          "progress",
+          "gate_reached",
+          "no_progress"
+        ]
+      },
+      "satisfied_by": [],
+      "alternatives": [],
+      "reason": {
+        "code": "test",
+        "text": "test"
+      },
+      "basis": {
+        "work_item_id": "wi",
+        "phase": "PLANNING",
+        "state_identity": "65a863415afefbe036ad5cd651d6289993cefb684c9a584d33314c1c98ab11e2",
+        "state_revision": 1,
+        "head_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "checkpoints": {}
+      },
+      "snapshot": {
+        "phase": "PLANNING",
+        "governing_workflow_version": "2.2",
+        "plan_revision": 1,
+        "implementation_revision": 1,
+        "review_round": {},
+        "checkpoint_progress": {}
+      }
+    }
+  ],
+  "kwargs": {
+    "now": "2000-01-01T00:00:00Z",
+    "work_item_id": null
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "base\n",
+        "files": {
+          "base.txt": "base\n"
+        }
+      }
+    ]
+  }
+}

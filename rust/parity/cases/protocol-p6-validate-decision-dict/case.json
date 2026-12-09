@@ -1,0 +1,17 @@
+{
+  "id": "protocol-p6-validate-decision-dict",
+  "description": "decision-dict",
+  "cwd_tree": false,
+  "kind": "function",
+  "function": {
+    "python": "parity_wrappers.p6_validate_decision",
+    "rust_op": "protocol.validate_decision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {}
+  ],
+  "kwargs": {}
+}
