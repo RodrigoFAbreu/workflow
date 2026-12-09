@@ -124,25 +124,53 @@ fn write_string(out: &mut String, s: &str) {
 fn write_string_as(out: &mut String, s: &str, ascii: bool) {
     out.push('"');
     for c in s.chars() {
-        match c {
-            '"' => out.push_str("\\\""),
-            '\\' => out.push_str("\\\\"),
-            '\n' => out.push_str("\\n"),
-            '\r' => out.push_str("\\r"),
-            '\t' => out.push_str("\\t"),
-            '\u{8}' => out.push_str("\\b"),
-            '\u{c}' => out.push_str("\\f"),
-            c if (c as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", c as u32)),
-            c if ascii && !(' '..='~').contains(&c) => {
-                let mut units = [0u16; 2];
-                for unit in c.encode_utf16(&mut units) {
-                    out.push_str(&format!("\\u{unit:04x}"));
-                }
+        push_escaped_char(out, c, ascii);
+    }
+    out.push('"');
+}
+
+/// One character of a JSON string, escaped as `json.dumps` escapes it.
+fn push_escaped_char(out: &mut String, c: char, ascii: bool) {
+    match c {
+        '"' => out.push_str("\\\""),
+        '\\' => out.push_str("\\\\"),
+        '\n' => out.push_str("\\n"),
+        '\r' => out.push_str("\\r"),
+        '\t' => out.push_str("\\t"),
+        '\u{8}' => out.push_str("\\b"),
+        '\u{c}' => out.push_str("\\f"),
+        c if (c as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", c as u32)),
+        c if ascii && !(' '..='~').contains(&c) => {
+            let mut units = [0u16; 2];
+            for unit in c.encode_utf16(&mut units) {
+                out.push_str(&format!("\\u{unit:04x}"));
             }
-            c => out.push(c),
+        }
+        c => out.push(c),
+    }
+}
+
+/// `json.dumps(s)` (`ensure_ascii=True`) of a `str` given as its code points, lone surrogates
+/// included (what `os.fsdecode` makes of a byte that is not UTF-8, U+DC80..U+DCFF): every
+/// character as [`write_string_as`] writes it, and a lone surrogate as its own `\uXXXX` escape,
+/// which is how Python's ASCII encoder writes one.
+///
+/// # Panics
+///
+/// On a value past U+10FFFF, which no Python `str` holds (the callers build the code points
+/// with `pyfmt::os::str_units` or from a Rust `str`).
+pub fn ascii_string_of_code_points(units: &[u32]) -> String {
+    let mut out = String::with_capacity(units.len() + 2);
+    out.push('"');
+    for &u in units {
+        match char::from_u32(u) {
+            Some(c) => push_escaped_char(&mut out, c, true),
+            None if (0xd800..=0xdfff).contains(&u) => out.push_str(&format!("\\u{u:04x}")),
+            None => panic!("{u:#x} is not the code point of a Python str"),
         }
     }
     out.push('"');
+    out
 }
 
 fn write_indented(out: &mut String, value: &Value, depth: usize) -> Result<(), JsonError> {
@@ -297,4 +325,30 @@ pub fn compact_sorted_ascii_bytes(value: &Value) -> Result<Vec<u8>, JsonError> {
     let mut out = String::new();
     write_compact_as(&mut out, value, 0, true)?;
     Ok(out.into_bytes())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn code_points_are_written_as_the_ascii_encoder_writes_them() {
+        // json.dumps('a\udcff\\\U0001f600\x7f"\n\x01\xe9')
+        let units = [0x61, 0xdcff, 0x5c, 0x1f600, 0x7f, 0x22, 0x0a, 0x01, 0xe9];
+        assert_eq!(
+            ascii_string_of_code_points(&units),
+            r#""a\udcff\\\ud83d\ude00\u007f\"\n\u0001\u00e9""#
+        );
+        for text in [
+            "",
+            "plain",
+            "\u{e9}\u{1f600}\u{ffff}\u{d7ff}",
+            "q\"\\\t\u{8}\u{c}\r~\u{7f}",
+        ] {
+            let units: Vec<u32> = text.chars().map(u32::from).collect();
+            let mut direct = String::new();
+            write_string_as(&mut direct, text, true);
+            assert_eq!(ascii_string_of_code_points(&units), direct);
+        }
+    }
 }

@@ -166,6 +166,71 @@ fn outcome<T>(r: Result<T, WorkflowError>, ok: impl FnOnce(T) -> Frame) -> Frame
     }
 }
 
+/// The frame `py_call.py` writes for `[digest, entries]`: `json.dumps(result, sort_keys=True,
+/// ensure_ascii=False, separators=(",", ":")).encode("utf-8")`. A key that holds a lone surrogate
+/// (an entry name that is not UTF-8) makes the encode raise, so the frame is that
+/// `UnicodeEncodeError`, naming the code-point position of the first run of surrogates in the text.
+fn bundle_id_frame((digest, entries): (String, fp::BundleEntries)) -> Frame {
+    let text_keys: Option<Map<String, Value>> = entries
+        .iter()
+        .map(|(k, v)| k.as_text().map(|t| (t, v.clone())))
+        .collect();
+    if let Some(map) = text_keys {
+        return json_frame(&json!([digest, map]));
+    }
+    let compact = |v: &Value| -> Vec<u32> {
+        let bytes = compact_sorted_bytes(v).expect("a bundle entry holds only strings");
+        String::from_utf8(bytes)
+            .expect("the compact writer writes UTF-8")
+            .chars()
+            .map(u32::from)
+            .collect()
+    };
+    let mut text: Vec<u32> = "[".chars().map(u32::from).collect();
+    text.extend(compact(&Value::String(digest)));
+    text.extend(",{".chars().map(u32::from));
+    for (i, (key, entry)) in entries.iter().enumerate() {
+        if i > 0 {
+            text.push(u32::from(','));
+        }
+        text.push(u32::from('"'));
+        for &u in key.code_points() {
+            match char::from_u32(u) {
+                Some(ch) => {
+                    let quoted = compact(&Value::String(ch.to_string()));
+                    text.extend(&quoted[1..quoted.len() - 1]);
+                }
+                None => text.push(u),
+            }
+        }
+        text.extend("\":".chars().map(u32::from));
+        text.extend(compact(entry));
+    }
+    text.extend("}]".chars().map(u32::from));
+    let surrogate = |u: &u32| (0xd800..=0xdfff).contains(u);
+    let start = text
+        .iter()
+        .position(surrogate)
+        .expect("a key that is not text holds a surrogate");
+    let run = text[start..].iter().take_while(|u| surrogate(u)).count();
+    let message = if run == 1 {
+        format!(
+            "'utf-8' codec can't encode character '\\u{:04x}' in position {start}: \
+             surrogates not allowed",
+            text[start]
+        )
+    } else {
+        format!(
+            "'utf-8' codec can't encode characters in position {start}-{}: surrogates not allowed",
+            start + run - 1
+        )
+    };
+    Frame {
+        tag: "exception",
+        payload: format!("UnicodeEncodeError: {message}").into_bytes(),
+    }
+}
+
 fn null_frame(r: Result<(), WorkflowError>) -> Frame {
     outcome(r, |()| json_frame(&Value::Null))
 }
@@ -459,7 +524,7 @@ pub fn call(
                 .transpose()?;
             outcome(
                 fp::bundle_id_from_files(&files, over.as_deref()),
-                |(digest, entries)| json_frame(&json!([digest, entries])),
+                bundle_id_frame,
             )
         }
         "_render_section" => str_frame(from_latin1(&fp::render_section(
@@ -834,7 +899,7 @@ fn manifest_call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
                 .transpose()?;
             outcome(
                 m::compute_bundle_id(path(a0, "bundle_dir")?, over.as_deref()),
-                |(digest, entries)| json_frame(&json!([digest, entries])),
+                bundle_id_frame,
             )
         }
         "_read_manifest_binding_fields" => outcome(
@@ -1185,8 +1250,53 @@ fn staging_call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
 
 #[cfg(test)]
 mod tests {
-    use super::json_frame_or_refusal;
+    use super::{bundle_id_frame, json_frame_or_refusal};
     use serde_json::{json, Value};
+
+    /// `[digest, entries]` of a scratch bundle holding MANIFEST.md and `names`, framed.
+    fn bundle_frame(tag: &str, names: &[&[u8]]) -> (&'static str, String) {
+        use std::os::unix::ffi::OsStrExt;
+        let d = crate::testdir::TestDir::new(&format!("fpops-{tag}"));
+        std::fs::write(d.join("MANIFEST.md"), "m\n").unwrap();
+        for name in names {
+            let p = d.join(std::ffi::OsStr::from_bytes(name));
+            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+            std::fs::write(p, "x\n").unwrap();
+        }
+        let frame =
+            bundle_id_frame(crate::fingerprint_manifest::compute_bundle_id(&d, None).unwrap());
+        (frame.tag, String::from_utf8(frame.payload).unwrap())
+    }
+
+    // The texts are py_call.py's: `json.dumps(...).encode("utf-8")` of the same trees in Python.
+    #[test]
+    fn a_key_holding_a_surrogate_is_py_calls_encode_error() {
+        let (tag, text) = bundle_frame("one", &[b"d\xff/f"]);
+        assert_eq!(tag, "exception");
+        assert_eq!(
+            text,
+            "UnicodeEncodeError: 'utf-8' codec can't encode character '\\udcff' in position 179: \
+             surrogates not allowed"
+        );
+        let (_, text) = bundle_frame("run", &[b"a\x80\x81b"]);
+        assert_eq!(
+            text,
+            "UnicodeEncodeError: 'utf-8' codec can't encode characters in position 179-180: \
+             surrogates not allowed"
+        );
+        let (tag, text) = bundle_frame("text", &[b"\\udcff", "\u{e9}".as_bytes()]);
+        assert_eq!(tag, "json");
+        let entry = r#"{"mode":"100644","sha256":"73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"}"#;
+        assert_eq!(
+            text,
+            format!(
+                "[\"3d76ac77ce8657c32274163ec9fc25bff7d7e679eba7cddd58de862d4774a15e\",\
+                 {{\"MANIFEST.md\":{{\"mode\":\"100644\",\"sha256\":\
+                 \"01a60e35df88d8b49546cb3f8f4ba4f406870f9b8e1f394c9d48ab73548d748d\"}},\
+                 \"\\\\udcff\":{entry},\"\u{e9}\":{entry}}}]"
+            )
+        );
+    }
 
     fn nested(levels: usize) -> Value {
         (1..levels).fold(json!([]), |v, _| Value::Array(vec![v]))

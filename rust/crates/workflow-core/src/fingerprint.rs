@@ -742,6 +742,12 @@ pub fn strip_manifest_self_reference(content: &[u8]) -> Fallible<Vec<u8>> {
 
 /// `_reject_foreign_bundle_id_field(rel, content)`; the error text is `str((rel, matches))`.
 pub fn reject_foreign_bundle_id_field(rel: &str, content: &[u8]) -> Fallible<()> {
+    reject_foreign_field_of(&BundleKey::from_text(rel), content)
+}
+
+/// [`reject_foreign_bundle_id_field`] for an entry key: `rel` is shown as `repr` shows the
+/// surrogate-escaped `str`, a byte that is not UTF-8 as `\udcXX`.
+fn reject_foreign_field_of(rel: &BundleKey, content: &[u8]) -> Fallible<()> {
     let (lines, _) = split_lines_preserve_trailing(content);
     let matches: Vec<usize> = lines
         .iter()
@@ -754,7 +760,7 @@ pub fn reject_foreign_bundle_id_field(rel: &str, content: &[u8]) -> Fallible<()>
     } else {
         Err(err(
             "ForeignBundleIdFieldError",
-            format!("({}, {})", py_repr_str(rel), py_int_list(&matches)),
+            format!("({}, {})", rel.repr(), py_int_list(&matches)),
         ))
     }
 }
@@ -768,18 +774,61 @@ pub struct BundleFile {
     pub content: Vec<u8>,
 }
 
+/// The key of one `compute_bundle_id` entry: the code points of Python's
+/// `rel = p.relative_to(bundle_dir).as_posix()`, a `str` that `os.fsdecode` built with
+/// `surrogateescape`, so a byte that is not UTF-8 is the lone surrogate U+DC80..U+DCFF, which a
+/// Rust `String` cannot hold. Keys order as `sorted()` orders `str` (by code point, a surrogate
+/// after U+D7FF and before U+E000 and every character above the BMP), and a name that is not
+/// UTF-8 is a different key from one spelled with the six characters `\udcXX`.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct BundleKey(Vec<u32>);
+
+impl BundleKey {
+    /// The key of a relative path given as its OS bytes (`os.fsdecode`).
+    pub fn from_os_bytes(bytes: &[u8]) -> Self {
+        Self(crate::pyfmt::os::str_units(bytes))
+    }
+
+    /// The key of a `str` with no lone surrogate.
+    pub fn from_text(text: &str) -> Self {
+        Self(text.chars().map(u32::from).collect())
+    }
+
+    /// The code points of the `str`.
+    pub fn code_points(&self) -> &[u32] {
+        &self.0
+    }
+
+    /// The `str` itself, or `None` when it holds a lone surrogate (a byte that is not UTF-8).
+    pub fn as_text(&self) -> Option<String> {
+        self.0.iter().map(|&u| char::from_u32(u)).collect()
+    }
+
+    /// `repr(rel)`.
+    pub fn repr(&self) -> String {
+        crate::pyfmt::py_repr_code_points(&self.0)
+    }
+
+    fn is(&self, name: &str) -> bool {
+        self.0.iter().copied().eq(name.chars().map(u32::from))
+    }
+}
+
+/// `compute_bundle_id`'s `entries`: each key's `{"mode", "sha256"}`, in key order.
+pub type BundleEntries = BTreeMap<BundleKey, Value>;
+
 /// One file of `compute_bundle_id`'s walk, after it was read: the `{"mode", "sha256"}` entry of
 /// `content` (already replaced by the manifest override when the caller uses one for
 /// `MANIFEST.md`), with `CHANGED_FILES.txt`'s header normalised, `MANIFEST.md`'s own `bundle_id`
 /// line stripped and any other file's `bundle_id` line refused, in the Python order.
-pub fn bundle_entry(rel: &str, executable: bool, mut content: Vec<u8>) -> Fallible<Value> {
-    if rel == "CHANGED_FILES.txt" {
+pub fn bundle_entry(rel: &BundleKey, executable: bool, mut content: Vec<u8>) -> Fallible<Value> {
+    if rel.is("CHANGED_FILES.txt") {
         content = normalize_changed_files_header(&content)?;
     }
-    if rel == c::MANIFEST_FILENAME {
+    if rel.is(c::MANIFEST_FILENAME) {
         content = strip_manifest_self_reference(&content)?;
     } else {
-        reject_foreign_bundle_id_field(rel, &content)?;
+        reject_foreign_field_of(rel, &content)?;
     }
     Ok(entry_value(executable, &content))
 }
@@ -795,21 +844,19 @@ fn entry_value(executable: bool, content: &[u8]) -> Value {
 /// represented from the override alone, a missing required file refuses, and the digest is the
 /// sha256 of the canonical JSON of `entries`.
 pub fn finish_bundle_id(
-    mut entries: BTreeMap<String, Value>,
+    mut entries: BundleEntries,
     manifest_content_override: Option<&[u8]>,
-) -> Fallible<(String, Value)> {
+) -> Fallible<(String, BundleEntries)> {
     if let Some(over) = manifest_content_override {
-        if !entries.contains_key(c::MANIFEST_FILENAME) {
+        let manifest = BundleKey::from_text(c::MANIFEST_FILENAME);
+        if let std::collections::btree_map::Entry::Vacant(slot) = entries.entry(manifest) {
             let stripped = strip_manifest_self_reference(over)?;
-            entries.insert(
-                c::MANIFEST_FILENAME.to_string(),
-                entry_value(false, &stripped),
-            );
+            slot.insert(entry_value(false, &stripped));
         }
     }
     let missing: Vec<String> = c::REQUIRED_BUNDLE_FILES
         .iter()
-        .filter(|r| !entries.contains_key(**r))
+        .filter(|r| !entries.contains_key(&BundleKey::from_text(r)))
         .map(|r| r.to_string())
         .collect();
     if !missing.is_empty() {
@@ -818,11 +865,27 @@ pub fn finish_bundle_id(
             py_repr_list(&missing),
         ));
     }
-    let value = Value::Object(entries.into_iter().collect());
-    Ok((
-        sha256_hex(&canonical_json(&value).expect("bundle entries hold only strings")),
-        value,
-    ))
+    let digest = sha256_hex(&bundle_entries_canonical_json(&entries));
+    Ok((digest, entries))
+}
+
+/// `_canonical_json(entries)`: `json.dumps(entries, sort_keys=True, separators=(",", ":"))`,
+/// whose keys are `str` with lone surrogates possible. The ASCII encoder writes a surrogate as
+/// its own `\uXXXX` escape and `sort_keys` orders the keys by code point, the order of
+/// [`BundleKey`].
+pub fn bundle_entries_canonical_json(entries: &BundleEntries) -> Vec<u8> {
+    let mut out = String::from("{");
+    for (i, (key, entry)) in entries.iter().enumerate() {
+        if i > 0 {
+            out.push(',');
+        }
+        out.push_str(&crate::json::ascii_string_of_code_points(key.code_points()));
+        out.push(':');
+        let value = canonical_json(entry).expect("a bundle entry holds only strings");
+        out.push_str(std::str::from_utf8(&value).expect("ensure_ascii output is ASCII"));
+    }
+    out.push('}');
+    out.into_bytes()
 }
 
 /// The in-memory core of `compute_bundle_id(bundle_dir, manifest_content_override=...)`: the
@@ -834,17 +897,16 @@ pub fn finish_bundle_id(
 pub fn bundle_id_from_files(
     files: &[BundleFile],
     manifest_content_override: Option<&[u8]>,
-) -> Fallible<(String, Value)> {
-    let mut entries: BTreeMap<String, Value> = BTreeMap::new();
+) -> Fallible<(String, BundleEntries)> {
+    let mut entries = BundleEntries::new();
     for file in files {
         let content = match (file.rel.as_str(), manifest_content_override) {
             (c::MANIFEST_FILENAME, Some(over)) => over.to_vec(),
             _ => file.content.clone(),
         };
-        entries.insert(
-            file.rel.clone(),
-            bundle_entry(&file.rel, file.executable, content)?,
-        );
+        let key = BundleKey::from_text(&file.rel);
+        let entry = bundle_entry(&key, file.executable, content)?;
+        entries.insert(key, entry);
     }
     finish_bundle_id(entries, manifest_content_override)
 }
@@ -1030,7 +1092,7 @@ mod tests {
             digest,
             "64e6775e533749338902e8adfbc011a76d35b518e4abf39df455e93de1cf99e6"
         );
-        assert_eq!(entries["a.txt"]["mode"], "100755");
+        assert_eq!(entries[&BundleKey::from_text("a.txt")]["mode"], "100755");
         let e = bundle_id_from_files(&files[1..], None).unwrap_err();
         assert_eq!(
             e.frame_text(),
