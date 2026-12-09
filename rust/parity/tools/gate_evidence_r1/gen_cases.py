@@ -84,7 +84,7 @@ def add(fn, label, args, kwargs, state_steps=None, defect=None):
         kwargs["setup"] = steps + list(kwargs.get("setup") or [])
     case = {
         "id": cid, "kind": "function", "description": label,
-        "function": {"python": "parity_wrappers.ps17_" + fn, "rust_op": "pure_state." + fn, "rust_shim": SHIM},
+        "function": {"python": "parity_wrappers.psr1_" + fn, "rust_op": "pure_state." + fn, "rust_shim": SHIM},
         "args": list(args), "kwargs": kwargs, "env": {}, "normalize": [], "cwd_tree": False,
         "repo": copy.deepcopy(REPO_SPEC),
     }
