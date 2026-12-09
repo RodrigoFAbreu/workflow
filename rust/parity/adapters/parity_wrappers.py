@@ -4996,14 +4996,6 @@ def p5d_evaluate_catalogue(repo_root, state, work_item_id, *, setup_entries=None
     return p5b2_evaluate_catalogue(repo_root, state, work_item_id, setup_entries=setup_entries)
 
 
-_P5D_MEMO = ((protocol._PARSER, protocol._PARSER, None), ("compute_bundle_id:plan", protocol._B, "plan"),
-             ("compute_bundle_id:implementation", protocol._B, "implementation"),
-             ("assert_feedback_matches_bundle", "assert_feedback_matches_bundle", None),
-             ("is_technical_review_block_pinned", "is_technical_review_block_pinned", None),
-             ("plan_approval_gate_status", "plan_approval_gate_status", None),
-             ("assert_apply_review_feedback_binding", "assert_apply_review_feedback_binding", None))
-
-
 def _p5d_step(ctx, step):
     call, stage = step["call"], step.get("stage", "")
     if call == "fb":
@@ -5025,6 +5017,13 @@ def _p5d_step(ctx, step):
 
 
 def p5d_row_steps(repo_root, state, work_item_id, steps, *, setup_entries=None):
+    memo = ((protocol._PARSER, protocol._PARSER, None), ("compute_bundle_id:plan", protocol._B, "plan"),
+            ("compute_bundle_id:implementation", protocol._B, "implementation"),
+            ("assert_feedback_matches_bundle", "assert_feedback_matches_bundle", None),
+            ("is_technical_review_block_pinned", "is_technical_review_block_pinned", None),
+            ("plan_approval_gate_status", "plan_approval_gate_status", None),
+            ("assert_apply_review_feedback_binding", "assert_apply_review_feedback_binding", None))
+
     def run():
         ctx = protocol._Context(Path(repo_root), state, work_item_id)
         out = []
@@ -5039,5 +5038,5 @@ def p5d_row_steps(repo_root, state, work_item_id, steps, *, setup_entries=None):
                 entry = {"raised": f"{type(exc).__name__}: {exc}"}
             out.append(entry)
         return {"steps": out, "reached": [list(pair) for pair in ctx.reached],
-                "memo": {label: ctx.memo_value(name, key) for label, name, key in _P5D_MEMO}}
+                "memo": {label: ctx.memo_value(name, key) for label, name, key in memo}}
     return _p5b2_call(setup_entries, run)
