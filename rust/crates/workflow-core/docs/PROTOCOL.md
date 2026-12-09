@@ -1404,3 +1404,141 @@ The tools are in `rust/parity/tools/apply_binding_p5b1/` and read this checkout'
   `parity.py check`; a mutant with an empty list survives (104 of 104 killed on both sets).
 - `fuzz.py FAMILY N SEED` (FAMILY `applyplan`, `tree`; N at most 20,000; seed 20261209 above) needs the
   debug shim and prints the mismatch count and the outcome kinds; wrap it in `timeout`.
+
+## Slice P5b-2: the `REVISING_PLAN` rows of `next-action`
+
+Reference: Workflow 2.29.22, `scripts/workflow_protocol.py` lines 958 (`_Context.fb`), 1245
+(`_apply_plan_round`), 1268-1319 (rows 7a, 8, 8a, 9), the `CONDITION_CALLS` of those rows (756-774) and
+their catalogue entries (1968-1973). One hand-written module, `src/protocol_rows_p5b2.rs`, added by
+P5a's recipe ("Extension points"): its `ROWS` table appended to `protocol_rows::ROW_TABLES`, the four
+ids removed from `PENDING_ROWS`, an `impl Context` block for `fb`.
+
+| Python | Rust | notes |
+|---|---|---|
+| `_Context.fb` | `Context::fb()` | through `ctx.call(_PARSER, ...)`, memoized under the parser's name (no class declared: any Workflow exception refuses the row). The thunk: `resolve_feedback_dir(repo_root, id) / REVIEW_FEEDBACK.md`, `read_text()` (strict UTF-8, universal newlines; `FileNotFoundError` is no text, any other `OSError` and the decode error propagate unmemoized), `parse_review_feedback_header`; `{"path", "text", "fields", "present"}` with `present` when a text exists and its `Work item:` is absent or `==` the id |
+| `_apply_plan_round` | `apply_plan_round(ctx) -> PlanRound {fb, mode, binding}` | Python's order: `publication()` (P5a's accessor), `fb()`, no text ends it; the acceptance `assert_apply_plan_review_feedback(work_item, id, text, publication["status"])` (the status subscripted inside the thunk, as the lambda does); a refusal ends it with `mode` `None`; in `"bundle"` mode the binding `assert_apply_review_feedback_binding(repo_root, work_item, id, "plan", text)`. Each call goes through the CURRENT row's declared entries, so rows 8 and 8a reuse row 7a's memo and reclassify the same binding error by their own declarations |
+| `_row_7a` | `row_7a` | a binding refused with a class the row declares as a guard (`MissingRequiredBundleFileError`, `ReviewBundleManifestMismatchError`): `bundle_unverified`, `"<Class>: <message>"`, a withdrawal |
+| `_row_8` | `row_8` | `mode == "durable"`, else a binding that succeeded: `the REVISE binds by <binding>` plus ` (<advisory>)` when the advisory is truthy |
+| `_row_8a` | `row_8a` | a binding refused with a guard class of row 8a (`FeedbackBundleMismatchError`, `MissingFeedbackBindingFieldError`) whose `binding` attribute is `"bundle"` and a feedback `Work item:` `==` the id: `review_feedback_unbound`, the text with `repr` of the error's `bundle_id` attribute, the item's `base_commit` (subscripted: a `KeyError` when absent), the id, and each verdict field `or 'absent'` |
+| `_row_9` | `row_9` | unconditional |
+
+Reused, not re-ported: `protocol_next::{Context, CallResult, Match, Stop, withdraw_alt}` and
+`Context::publication` (P5a), `pure_state::apply_binding::{assert_apply_plan_review_feedback,
+assert_apply_review_feedback_binding}` (P5b-1; the binding sets `binding`/`bundle_id` through
+`WorkflowError::set_attr`, read here with `Error::attr`), `fingerprint_io::resolve_feedback_dir`,
+`feedback::parse_review_feedback_header`, `pyfmt::os::{read_text, py_join, path_text}`, `pyfmt::{py_eq,
+py_repr_value, py_str_value, py_truthy}`, `pyfmt::{conv::py_getitem, ops::py_get}`. No seam: every
+condition call of the four rows is native, so no canned answer stands in anywhere, and the bundle
+digest is the exact one of #384. `pure_state_ops16::SetupEntries` became `pub(crate)` for the shim.
+
+What reaches IO or git: the publication status (P5a: the registry file, and at a non-ready phase with a
+record the plan-stage `review_content_id`, which reads the state file, the declared artifacts and the
+tracked plan documents through git), `resolve_feedback_dir` (the state file, then an `is_dir`), the
+feedback read, the binding's manifest and bundle reads (P5b-1). Nothing writes.
+
+The boundary moved: `REVISING_PLAN` at `"2.1"`/`"2.2"` is answered completely (rows 5, 6, 7a, 8, 8a,
+9). `tests/protocol_next_boundary.rs` was regenerated (`boundary_table.py`): both pairs now answer
+`row:9:automatic:plan_needs_authoring` with clean guards. None of P5a's five `rust-missing` cases
+becomes runnable: they stop at rows of P5d, P5e and P5f.
+
+### Parity
+
+Shim ops (`src/protocol_ops_p5b2.rs`, chained after `protocol_record_ops` at the end of
+`protocol_ops`'s chain): `protocol.p5b2_decide`, `protocol.p5b2_evaluate_catalogue` and
+`protocol.p5b2_row_steps`; wrappers `p5b2_*` appended to `parity_wrappers.py`. Each wrapper runs with a
+private temporary directory (`tempfile.tempdir` set to a `mkdtemp` root, removed afterwards) and with
+P5b-1's `setup_entries`. `p5b2_row_steps` runs one `_Context` over a list of steps `{row, call}`,
+`call` one of `fb`, `round` (`_apply_plan_round`) and `predicate`, each answering its value, its
+`_ConditionRefused` or its exception, then `reached` and the memo of the four functions; a binding
+result is `{ok, value, error, kind, binding, bundle_id}` with `"@unset"` for an attribute the
+exception does not carry. Its domain is the non-ready phases (at a ready phase the publication status
+may hold an exception object under `_error`, which the memo view cannot serialize).
+
+Cases `p5b2-<family>-<label>`, generated by rule (`gen_cases.py`), all with `repo_root` `.` (a `sub`
+root in the `edge-root-subdir-*` cases), the state as the argument and as the state file, and a
+repository fixture: a one-file commit, or (the publication statuses that need the plan-stage content
+id) the plan documents of `write_plan_docs` committed, with `.ai-review/` declared an excluded prefix of
+the artifacts (a tracked `.gitignore` would hide the recorded snapshots). No clock is read. Families:
+`decide`, `steps`, `evaluate`, `e2e` (`next-action` through the script and the binary).
+
+No divergence.
+
+### Evidence of slice P5b-2
+
+- **Cases.** The full pre-trim set is 544 (commit "port the REVISING_PLAN rows ..."): `decide` 347,
+  `steps` 182, `evaluate` 7, `e2e` 8; Python decides row 9 (124), 8a (57), 8 by the bundle binding (44),
+  by the content binding (23, 6 more with an advisory), durable (26), 7a (27), the earlier rows 5 and 6
+  (16), `condition_refused` at 7a (5) and 6 (2), and raises (17). Every publication status a
+  `REVISING_PLAN` item shows is reached (`LEGACY_UNMARKED`, `NEEDS_EDIT` both ways, `NEEDS_REVISION`,
+  `PUBLISHED_UNBOUND`, `EDIT_IN_PROGRESS`, and a `BOUND` record at row 5), at both `gv`s. `trim.py`
+  keeps 457 (`decide` 285, `steps` 157, `evaluate` 7, `e2e` 8), all PASS. Tracked paths are UTF-8
+  (the bundle entries that are not go through `setup_entries`), and `git status --ignored` shows no
+  ignored path under the cases (the plan-docs fixture excludes `.ai-review/` in its artifacts, not in a
+  `.gitignore`).
+- **Arcs.** `arcs.py` (`sys.monitoring` over `_Context.fb`, `_apply_plan_round` and rows 7a, 8, 8a and 9,
+  their nested thunks included): 228 arcs on the full set, the same 228 on the kept set. Every line and
+  every branch direction is reached but one: in row 8a's text, `fields.get('work_item') or 'absent'`
+  never takes `'absent'` (the row has just required the field to equal the id, a valid non-empty id).
+- **Mutants.** 48 Rust mutants of `protocol_rows_p5b2.rs`, the registry and the shim op
+  (`mutants.py`), structural (the row table's predicates swapped or replaced, the slice's table dropped,
+  row 9 not matching, row 8 matching unconditionally, the binding stage, the binding called in durable
+  mode, never or by a negated test, the mode kept on a refusal, the acceptance's status or refusal
+  ignored, no-text going on, each of the three calls bypassing the memo, the publication not called,
+  the guard kind ignored or swapped, a refused binding taken for a bound one, row 8's durable test,
+  row 8a's attribute and work-item tests dropped, swapped or inverted, `present` ignoring the work item
+  or always true, the `bundle_id` attribute lost, `OptStr` ignored, the shim's `"@unset"`, kind and memo
+  views, the texts: the class only, `str` for `repr`, the advisory dropped, the binding fixed, the fb
+  path joined to the root, the alternatives dropped) and value-level (the `Work item:` trimmed,
+  case-folded or by prefix, an empty feedback or any `OSError` or a decode error taken for no feedback,
+  `or 'absent'` and the advisory tested by `null`). The full set kills 42 and the kept set the same 42
+  (the per-case kill lists of the full run intersected with the kept ids). The six survivors are
+  equivalent: `binding-mode-not-durable` (the acceptance answers only `"bundle"` or `"durable"`),
+  `acceptance-refusal-ignored` (a refused acceptance's value is `null`, so the mode stays `null` and no
+  binding runs), `row-8a-binding-attr-ignored` (the content binding's only binding-field refusal is a
+  `Work item:` naming another item, which row 8a's work-item test refuses with the same parser's field),
+  `val-work-item-trimmed` (`Work item:` is `(\S+)` and a valid id holds no whitespace),
+  `val-or-absent-null` and `val-advisory-null` (the header fields are `None` or non-empty, the advisory
+  `None` or a non-empty join).
+- **Boundary mutants.** The class `B` (two: the slice's rows listed as pending too, every pending row
+  answering row 9's predicate) kills no parity case; `protocol_rows`'s
+  `every_row_is_ported_or_pending_exactly_once` kills the first, `tests/protocol_next_boundary.rs` and
+  `every_pending_row_names_its_slice` the second.
+- **Differential fuzz.** 20,000 inputs per family, seed 20261211, Python in process against the shim,
+  absolute `repo_root`s, P5a's exact oracle (every `PENDING_ROWS` row patched to raise the registry's
+  error; a JSON answer must also equal the unpatched Python's): `decide` (row 9 8,918, 7a 4,074, 8a
+  1,267, 8 664, the earlier rows 3,136, protocol refusals 875, exceptions 676, 390 past the boundary at
+  another phase) and `steps` (rounds: no feedback 6,892, bound 577, durable 188, a guard 1,852, an
+  acceptance 2,753): 0 mismatches. An earlier run at seed 20261210 (the fixture ignoring `.ai-review/`
+  by `.gitignore`): 0 mismatches in both.
+
+### Python test classes
+
+`TestRevisingPlanRows` is mirrored by the cases: a recorded REVISE applied whatever its bundle fields
+say (`grid-pub-*-content-p`, `content-advisory-*`, at both `gv`s), a legacy marker (`durable-legacy-
+name-*`), a withdrawal and a stale verdict (`grid-pub-*-absent-file`, `content-rcid-nonmember`,
+`status-*`), `PUBLISHED_UNBOUND` with feedback of other content (`grid-pub-published-unbound-*`), the
+forgery (`content-rcid-nonmember`), a bundle of other content, a missing and a tampered bundle
+(`content-manifest-*`, `content-no-bundle`, `content-bundle-tampered`), an unbindable REVISE
+(`bundle-*`), a manifest naming no work item (`content-manifest-no-wid-*`). Its `apply_sequence` (the
+writers' guard sequence) and the two tests that drive the real writers and bundle generator
+(`test_after_a_wrapper_only_regeneration...`, `test_an_unrecorded_revise_then_a_withdrawal_is_row_8`)
+wait for slice P9; their decisions are the cases' states. `TestIngestToApplyRouting`: its plan-stage
+REVISE routing to row 8 is the `content-*` and `grid-pub-*` cases; the writers it drives, its
+implementation half (row 36, P5d) and its APPROVE subtests (the gates, P5c) wait for P5c, P5d and P9.
+`TestNeverWrites`: its `next-action` half at its own `REVISING_PLAN` state is
+`tests/protocol_rows_p5b2.rs`; the `reconcile` half waits for P6.
+
+### Rerunning the evidence of slice P5b-2
+
+The tools are in `rust/parity/tools/revising_plan_p5b2/` and read this checkout's installed `scripts/`.
+Run each under the D-013 memory cap with `TMPDIR` and every output outside the repository; record with
+`TMPDIR` unset.
+
+- `gen_cases.py WT OUTDIR` writes the full set (544 cases), then `parity.py record OUTDIR`;
+  `trim.py CASESDIR ARCS.json OUT.txt [--prune] [--mutants MUT.json]` writes the ids to keep.
+- `arcs.py CASESDIR OUT.json` traces the function cases.
+- `run_mutants.py CASESDIR WORKDIR OUT.json [mutant ...]` (WORKDIR outside the checkout) applies each
+  mutant of `mutants.py` to a copy, rebuilds the shim and runs `parity.py check`; the class `B` also
+  runs the registry and boundary tests (a kill `test:<name>`).
+- `fuzz.py FAMILY N SEED` (FAMILY `decide`, `steps`; N at most 20,000) needs the debug shim; wrap it in
+  `timeout`.
