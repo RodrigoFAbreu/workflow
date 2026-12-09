@@ -1404,3 +1404,221 @@ The tools are in `rust/parity/tools/apply_binding_p5b1/` and read this checkout'
   `parity.py check`; a mutant with an empty list survives (104 of 104 killed on both sets).
 - `fuzz.py FAMILY N SEED` (FAMILY `applyplan`, `tree`; N at most 20,000; seed 20261209 above) needs the
   debug shim and prints the mismatch count and the outcome kinds; wrap it in `timeout`.
+
+## Slice P5e: the implementing and 2.2 implementation-review rows 22 to 30
+
+Reference: Workflow 2.29.22, `scripts/workflow_protocol.py` lines 958-1084 (the `_Context`
+accessors), 1447-1551 (`_IMPLEMENTING_ENTRY_REMEDIES`, rows 22 to 30, `_registry_completion`) and
+1736-1783 (`_unmet`, `_unmet_text`, `_review_gate_unmet_remedy`, `_review_gate_row`, rows 28a and 28b).
+Row 30a, which covers `AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW` at `"1"`/`"2.1"`, is slice P5d's. One
+hand-written module, `src/protocol_rows_p5e.rs`, on the engine of slice P5a, through the extension
+points that slice names: its `ROWS` table appended to `protocol_rows::ROW_TABLES` and its thirteen
+rows removed from `PENDING_ROWS`. Nothing in `protocol_next.rs` or `protocol_rows_p5a.rs` changes. The
+`_Context` terms the rows read are free functions of the module (not `impl Context` methods), so they
+cannot collide with another slice's accessors of the same name; each goes through `Context::call`.
+
+| Python | Rust | notes |
+|---|---|---|
+| `_row_22` | `row_22` | `implementing_entry_status(repo_root, work_item, base_commit)` (`ctx.base_commit` subscripted inside the call: a missing key is the `KeyError` of the thunk, which propagates); `reachable` truthy is no match, else the code is the `cause` itself, the text names it, the remedy is `_IMPLEMENTING_ENTRY_REMEDIES[cause]` with `{id}` replaced (a cause outside the table would be the dict's `KeyError`; the native function returns none) |
+| `_registry_completion`, `_row_23` | `registry_completion`, `row_23` | only at `IMPLEMENTING` (the row covers no other phase, so the check never fails); `(True, None)` for a registry-less item (`registry()` is `None`), else `registry_completion_status(work_item, registry())`, memoized as the list `[terminal, outstanding]` (the snapshot reads index 0); not terminal: `select_next_checkpoint(work_item, registry())` (memoized as the id; the snapshot's `next_checkpoint_id`), the text `checkpoint <str(id)> is next` and the argument `checkpoint_id` (any JSON value) |
+| `_row_24`, `_row_26`, `_row_28` | `row_24`, `row_26`, `row_28` | unconditional; row 28's `satisfied_by` is `implementation_review_verdict` |
+| `_row_25` | `row_25` | `content_current(I())` (**I** first, then fb), then a second `fb()` read for `Status: BLOCK` (equality) |
+| `_row_25a` | `row_25a` | at `AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW` only when `unrecorded_manual_verdict("implementation")`; then `generation_refuses("implementation")`: a `WorktreeOrHeadMismatchError` (the declared guard) matches with its text and the `implementation.recover_provenance` alternative |
+| `_row_25b` | `row_25b` | `verify_implementation_review_bundle(repo_root, id, state=state)`; its `ImplementationReviewBundleUnverifiedError` (the declared guard) matches with its text and the remedy `regenerate the implementation bundle (<regenerate_implementation_command()>)` |
+| `_row_27` | `row_27` | `unrecorded_manual_verdict("implementation")` |
+| `_row_28a`, `_row_28b`, `_review_gate_row(ctx, "technical_approval", ...)` | `row_28a`, `row_28b`, `gate_row` | `gate_mode(effective(), "technical_approval", gv)` must be `automatic`, `technical_gate()["reachable"]` truthy and the evaluation's `satisfiable` `==` the row's; the decision carries `policy_object`; 28b's text joins `_unmet`'s `id: detail` with `; `, its remedy is `_review_gate_unmet_remedy`'s implementation branch (`/approve-review implementation`; the withdrawal `/apply-implementation-review` only when an unmet id is one of `_RECORDED_AT_INGEST_REQUIREMENTS`) |
+| `_row_29`, `_row_30` | `row_29`, `row_30` | `technical_gate()["reachable"]` (truthy); row 30 is `_gate_blocked` with the cause's remedy: `bundle_unverified` the regeneration command, `bundle_generation_mismatch` and `implementation_provenance_stale` the recovery (alternative `implementation.recover_provenance`), `review_blocked` and `review_block_pinned` the late-fix re-entry (alternative `implementation.apply_review`), any other `resolve <cause>` (the tuples are compared with `==`; `_RECOVERABLE_CAUSES` is not read) |
+| `_Context.I` | `current_i` | `approval_review_content_id(repo_root, stage="implementation", base_commit=..., work_item_type=work_item["work_item_type"], work_item_id=..., head="HEAD", artifacts_path=artifacts_path_for_work_item(id))`, every argument evaluated inside the call in Python's order |
+| `_Context.fb`, `content_current` | `fb`, `content_current` | as slice P5c's (`parse_review_feedback_header` over `REVIEW_FEEDBACK.md`, only `FileNotFoundError` is "no file"; memoized `{path, text, fields, present}`) |
+| `_Context.unrecorded_manual_verdict("implementation")` | `unrecorded_manual_verdict` | Python's order: `I()`, then `normalize_implementation_review_stages(implementation_review_stages or {})` outside any call (the `AttributeError` of a truthy non-dict propagates, fb or not), then `content_current`, a second `fb()` read, the role through `_normalize_implementation_review_stage_key` (the identity: a lower-case role is not the manual one), `APPROVE`/`REVISE` (equality), and no manual stage (`is not None`) recorded for the current content |
+| `_Context.generation_refuses("implementation")`, `implementation_bundle_dir` | `generation_refuses` | `resolve_bundle_dir(repo_root, id)` (the compatibility rule: the flat `.ai-review/current/` when the item's own directory is absent) before the call, then `assert_local_generation_matches(repo_root, repo_root / dir / MANIFEST.md)` memoized under the key `"implementation"` |
+| `_Context.technical_gate`, `effective`, `gate_mode`, `gate_evaluation`, `policy_object` | `technical_gate`, `effective`, `gate_row`, `gate_evaluation`, `policy_object` | `technical_approval_gate_status`, `effective_policy`, `evaluate_gate` (memoized under `"technical_approval"`) through their declared calls; `gate_mode` outside any call; the policy object `{source, digest, gate, mode}` plus `gate_lowering` (`sha256`, `adopted_at`, `list(lowered)`) when the effective policy's is truthy |
+
+Reused, not re-ported: `git_transitions_5f::implementing_entry_status`,
+`pure_state::completion::registry_completion_status`, `pure_state::checkpoint::select_next_checkpoint`,
+`pure_state::approval::approval_review_content_id`, `pure_state::review_bundles::
+{verify_implementation_review_bundle, ReviewIo, WorktreeContent}`,
+`git_transitions_5f_policy::{technical_approval_gate_status, NativeReviewGateStatus, with_gp}`,
+`gate_policy_history::effective_policy`, `gate_policy_evidence::gate_mode`,
+`gate_policy_evidence_git::evaluate_gate`, `fingerprint::artifacts_path_for_work_item`,
+`fingerprint_io::{resolve_bundle_dir, resolve_feedback_dir}`,
+`fingerprint_git::assert_local_generation_matches`, `feedback::parse_review_feedback_header`,
+`validate_leaf::{normalize_implementation_review_stages, normalize_implementation_review_stage_key}`,
+P5a's `Context::{base_commit, registry, regenerate_implementation_command}`, `gate_blocked`, `alt` and
+`Match`, and the constants `_IMPLEMENTING_ENTRY_REMEDIES` and `_RECORDED_AT_INGEST_REQUIREMENTS`. No
+seam is new: `ctx.env.git` and `ctx.env.temp` build every one the rows reach. `_registry_completion`
+reads the registry once where Python's thunk reads it twice; the file cannot change between the two
+reads of one evaluation.
+
+**Shared with slice P5c.** `fb`, `content_current`, `effective`, `gate_evaluation` and `policy_object`
+are the terms slice P5c ports as `Context` methods (`Context::fb`, ...). Both memoize through
+`Context::call` under the same `(function, key)`, so a value is shared whichever term made the call;
+once both slices are on `main`, these five free functions can give way to P5c's methods.
+
+What reaches IO or git: the state file (`resolve_feedback_dir`'s layout read), `REVIEW_FEEDBACK.md`,
+the registry file, the artifact declarations and the committed implementation-stage content
+(`approval_review_content_id` at `HEAD`), the implementation bundle and its `MANIFEST.md`, `git
+rev-parse --show-toplevel`/`HEAD`, the plan-approval history (`git log`, `merge-base --is-ancestor`)
+and the plan-stage content at `HEAD`, the provenance interval, the dirty-path check, and the policy
+file and its history. Nothing writes.
+
+### The boundary after slice P5e
+
+Every pair rows 22 to 30 cover is now answered completely: `IMPLEMENTING` and
+`SELF_REVIEWING_IMPLEMENTATION` at `"2.1"`/`"2.2"` (rows 22, 23, 24), and the three `"2.2"`
+implementation-review phases (rows 6, then 25, 25a, 25b and 26; 25, 25a, 25b, 27 and 28; 28a, 28b, 29
+and 30). `AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW` at `"1"`/`"2.1"` still stops at row 30a (P5d).
+`boundary_table.py` regenerated `tests/protocol_next_boundary.rs`: the eight clean pairs and the four
+`REJECTED` pairs of `IMPLEMENTING`/`SELF_REVIEWING_IMPLEMENTATION` moved from the registry's
+`NotImplementedError` of row 22 to `row:22:blocked:plan_approval_not_current` (the table's item has no
+plan approval); the clean `"2.2"` review phases moved from row 25's or 28a's error to
+`row:25:blocked:condition_refused` (local and manual: **I** of the table's item, which has no artifact
+declarations: `MissingWorkItemArtifactsDeclarationError`) and `row:30:blocked:bundle_unverified` (external); with a marker they were and stay
+row 6.
+
+### Parity
+
+No new shim op or wrapper: the cases run P5a's `protocol.decide`, `protocol.evaluate_catalogue` and
+`protocol.op_next_action` (`p5a_decide`, `p5a_evaluate_catalogue`, `p5a_op_next_action`), and CLI cases
+`protocol-p5e-e2e-*` run `next-action` through the script and the binary.
+
+The fixtures are real repositories (`tools/protocol_p5e/fixture.py`): `TestImplementingRows`' item
+(`seed_bundle_item`'s plan-stage files with the registry checkpoints and their plan anchors, then
+`approve_plan`'s approval commit) at `IMPLEMENTING` and `SELF_REVIEWING_IMPLEMENTATION` at each
+two-stage version, and `implementation_item_at`, `implementation_at_manual` and
+`implementation_at_external_2_2` (the all-human policy file) and `at_approval(repo, "implementation")`
+(the default policy, the manual stage ingested by the real `ingest_manual_review_verdict`) at the three
+`"2.2"` review phases. The generator commits the files and the state as a `repo` spec, builds it with
+the harness's own `build_repo`, makes each later commit (the approval, `impl.txt`, the
+bundle-generation record of `record_bundle_generation`, a mutation's commit) with the harness's dates
+for its index, so the SHAs the state and the bundle record are the ones each run sees, then writes a
+minimal bundle (`REVIEW_REQUEST.md`, `IMPLEMENTATION_SUMMARY.md`, `MANIFEST.md` with no
+`worktree_root:` line, so the generation check compares `generation_head` alone) whose
+`review_content_id` and `bundle_id` the frozen Python computes, and records the stages with the real
+writers. One case writes a root the run's is not (`row-25a-other-worktree-root`, `tmp-paths` at
+`stdout:$.reason.text`); two carry a symbolic link in an `input/` tree. The state is the case's
+argument and the state file an unstaged change, the bundle and the feedback untracked files. Each
+case's row is checked against the frozen Python when it is generated.
+
+Cases `protocol-p5e-<family>-<label>`: `decide` (every pair, each row's match and pass at each pair it
+covers, each condition function's branches, malformed and type-confused fields, the calls that refuse
+or raise, the snapshot), `evaluate` (the `(row, function)` calls reached), `op-next-action` and
+`e2e`. No case is `rust-missing`: every chain these phases start ends at a row of this slice.
+
+The domain: P5a's (any decoded state with Python's value semantics, the work item id a `str`). The
+condition values are the native functions' own: the rows read `implementing_entry_status`'s and the
+technical gate's `reachable` and `cause`, the evaluation's `satisfiable` and `requirements` and the
+policy's `source`, `digest` and `gate_lowering` as their writers build them, and **I** as the `str`
+`approval_review_content_id` returns (so `content_current`'s `is not None` never fails here). Python's
+test-only patching of a condition function through `_fn` has no Rust counterpart (P5a). No new
+divergence: the state argument's own (`DIV-FLOAT`, `DIV-LONE-SURROGATE`, `DIV-NESTING`, slices
+P2/P5a) apply unchanged, and the registry and the files these rows read go through readers that
+earlier slices hold to Python's (`state_reader::load_json`, the bundle and manifest readers).
+
+### Evidence of slice P5e
+
+- **Cases.** The full pre-trim set is 319 (commit "record the full pre-trim parity case set of slice
+  P5e"): `decide` 292, `evaluate` 18, `op-next-action` 3, `e2e` 6. Generated by rule (`gen_cases.py`):
+  every pair at each policy (rows 23, 24, 26, 28, 29 and 28a); row 22's three causes at each of its
+  four pairs (no or a `STALE` approval, a committed plan edit, HEAD detached at the base) and its
+  passes (an excluded commit, an uncommitted edit) and refusals (a plan title without its revision
+  marker, an unclassified commit), the approval record's near misses (the status's case, padding,
+  newline, `null`, `int`, absent; the record `null`, empty, a list, a string, zero; the content id
+  another, upper-case, absent, `null`; the item's `base_commit` and `work_item_id`); row 23's
+  checkpoint at both versions (`C1`, `C2`, complete, registry-less, the self-review phase) and its
+  branches (an in-progress current checkpoint, a current id that is an int or a list, the status's
+  case, the checkpoints' shapes, a dependency cycle or a missing dependency (`NoCheckpointReadyError`:
+  `condition_refused`), ids that are an int, multibyte, `null`, a list or absent, and the registry
+  missing, corrupt, a list, `null`, not UTF-8, a directory, unreadable, its path an int or a list);
+  row 25 at both phases and its passes (another, no, an upper-case or a short content id, another or
+  an upper-case work item, `APPROVE`/`REVISE`, a lower-case or absent status, an empty file, CRLF,
+  multibyte, the flat feedback file, the content moved) and **I**'s inputs (`base_commit` and
+  `work_item_type` absent, `null`, an int, another type, an unknown base; the declarations missing,
+  corrupt, a list); row 25a (HEAD moved at the local phase, at the manual phase only with an
+  unrecorded verdict, moved back, another worktree root, the manifest's `generation_head` absent or
+  malformed); row 25b with each bundle fault at both phases (directory or manifest missing, a file
+  added or edited, the manifest's stage, content id or bundle id, a manifest directory or symbolic link,
+  a link in the bundle, an unreadable file, the implementation content reclassified) and the remedy's
+  revision (`2`, `1`, `3`, `true`, `"2"`, `null`, a big int); the flat bundle layout; row 27 at both
+  policies (`APPROVE`, `REVISE`) and each branch of the manual-verdict test (the role's spellings, the
+  status, another content or item, the ledger recorded, `null`, `false`, under another content id (also
+  upper-case, one character short, padded) or a lower-case key, empty, `null`, absent, zero, `false`, a list, a string, an int); rows 28a and 28b
+  (unaudited, one family, the verdict not naming the bundle, each policy toggle, a corrupt or list
+  policy file, an unadopted loosening, an adopted lowering, each unreachable cause); rows 29 and 30
+  (each of the eight causes, the post-fix remedy, the ledger's shapes); the calls that refuse
+  (`UnknownFeedbackLayoutError` of the state file's layout at rows 25, 29 and 28a; `CorruptJsonError`
+  and `NoCheckpointReadyError` at 23; `AmbiguousBaseError`, `InvalidWorkItemTypeError`,
+  `MissingWorkItemArtifactsDeclarationError` at 25; `UnsupportedPathTypeError` at 25b;
+  `PlanRevisionMismatchError` and `UnclassifiedPathError` at 22) or raise (`KeyError`,
+  `AttributeError`, `TypeError`, `CalledProcessError`, `JSONDecodeError`, `IsADirectoryError`,
+  `PermissionError`, `UnicodeDecodeError`); the snapshot of the P5e checklist (outstanding, terminal,
+  registry-less, not ready, refused, the identity current and stale). `trim.py` keeps 252 (`decide` 225, `evaluate` 18,
+  `op-next-action` 3, `e2e` 6): every value-level and `input/` case, every case of the pair, row-22,
+  row-23, row-25, row-27, row-30 and snapshot grids, one case per (function, arc set, output
+  template), then what an arc or a mutant needs; all 252 PASS (`both` and `check --require-rust`),
+  none diverged, none rust-missing.
+- **Arcs.** `arcs.py` (`sys.monitoring` over the thirteen rows, `_registry_completion`, the shared
+  gate and remedy functions and the fourteen `_Context` terms they read, nested code included): 389
+  arcs in the full set, the same 389 in the kept set. Every line and branch direction of that code
+  is reached but the plan-stage branches of the shared terms (slice P5c's), row 23's phase check (the
+  row covers `IMPLEMENTING` only) and `content_current`'s `None` test (**I** is a `str`).
+- **P5e checklist.** `snapshot-outstanding` (and every row 23 match) reads `registry_complete: false`
+  and `next_checkpoint_id: "C1"`; `snapshot-terminal` and `snapshot-registry-less` read `true` and
+  `null`; `snapshot-not-ready` reads `false` and `null` (the value was memoized, the selection raised).
+  The mutants `checklist-registry-index-1` (index 1 of the memo) and `checklist-next-checkpoint-null`
+  are killed by 35 and 20 cases of the full set.
+- **Mutants.** 90 Rust mutants (`mutants.py`). Structural: each row's condition dropped, inverted or moved, each
+  accessor's checks (fb's presence and absent-file rule, `content_current`, **I**'s stage and inputs,
+  the manual-verdict test's role, status and ledger checks and its read order, the generation check's
+  directory, key and metadata mode, the technical gate's mode, reachability and evaluation checks, the
+  policy object and its lowering, the unmet text and both remedies), each match's code, text, remedy,
+  alternatives, arguments and `satisfied_by`, and the two checklist mutants. Value-level (`val-*`, 17):
+  comparisons trimmed, case-folded, by prefix, by `str()`, truthiness for `is not None` or `==`. The
+  full set kills 80 and the kept set the same 80 (from the per-case kill lists). The ten survivors are
+  equivalent: `current-null-accepted` (**I** is a `str`, never `None`), `generation-key-plan` (an
+  implementation-phase evaluation makes one generation check, so the memo key is never shared),
+  `r23-phase-check-dropped` (row 23 covers `IMPLEMENTING` only), `val-block-case-folded`,
+  `val-status-case-folded`, `val-rcid-case-folded`, `val-rcid-prefix` and `val-item-trimmed` (the
+  verdict parser answers a status only as an exact upper-case token, a content id only as 64
+  lower-case hex digits and a work item stripped, so the relaxed comparison sees the same values),
+  `val-ledger-rcid-str` (`str()` of a ledger value equals the 64-hex **I** only when the value is that
+  `str`; an `int` would need an **I** without a hex letter) and `val-satisfiable-truthy` (the
+  evaluation's `satisfiable` is a `bool`).
+- **Differential fuzz.** 20,000 inputs, seed 20261209, Python in process (six worker
+  processes) against the shim, every input a fixture of `fixture.py` with random changes aimed at rows
+  22-30 (see `fuzz.py`): 0 mismatches under the exact oracle (every Rust frame equals the patched
+  Python frame byte for byte, and every Rust JSON answer equals the unpatched Python's). Outcomes: row
+  22 2,629, 23 1,982, 24 3,516, 25 964, 25a 296, 25b 760, 26 2,002, 27 229, 28 1,933, 28a 238, 28b 176,
+  29 427, 30 2,277, `condition_refused` at 23 (370), 25 (657), 28a (76) and 29 (100), rows 4 and 6a
+  where the phase or `gv` was switched (403), Python exceptions (861), and 104 inputs past the boundary
+  (row 30a, slice P5d), where the patched Python's `NotImplementedError` is the expected frame.
+- **Python test classes.** Mirrored by the cases: `TestImplementingRows` (its next-action tests: row 23
+  at both versions with the action's arguments and the snapshot, row 24 complete and self-reviewing,
+  the three row-22 causes at its four pairs; `implementing_entry_status`'s own causes are slice 5f's
+  function, reached here through row 22), `TestImplementationReviewRows2_2` (all eight tests: 26, 25
+  at both phases, 28 then 27, 25a, 25b's four faults at both phases and with no bundle at the manual
+  phase, the post-fix remedy, 29, 30's eight causes), `TestPlanAndTechnicalGateRows`' technical half
+  (28a, the toggles, 28b's remedies, the unreachable wrapper at 30, a rejected bundle at 6),
+  `TestDeclaredCalls`' implementing and implementation scenarios (the `evaluate` cases: every call a
+  row reaches is declared, or `Context::call` refuses it), and `TestNeverWrites`' `next-action` half at
+  these phases (every case compares the working tree after the run). Waiting: the `"1"`/`"2.1"` half of
+  `TestPlanAndTechnicalGateRows` (rows 30a-35, P5d), `TestImplementationReviewRowsV1` and
+  `TestApplyingRows` (P5d), `TestRaisingConditions`' patched-function tests (Python's `_fn` patching,
+  no Rust counterpart; rows 7a, 17 and 38 besides), `TestCommandAgreement`'s guard half for rows 23,
+  24, 26 and 27 (the commands' guards, not the protocol), and the lifecycle classes (P9).
+
+### Rerunning the evidence of slice P5e
+
+The tools are in `rust/parity/tools/protocol_p5e/` and read this checkout's installed `scripts/`. Run
+each under the D-013 memory cap with `TMPDIR` and every output outside the repository; record with
+`TMPDIR` unset.
+
+- `gen_cases.py WT OUTDIR` writes the full set (319 cases; it builds every fixture and checks each
+  case's row against the frozen Python), then `parity.py record OUTDIR`; `trim.py CASESDIR ARCS.json
+  MUT.json OUT.json` writes the ids to keep.
+- `arcs.py CASESDIR OUT.json` traces the function cases (389 arcs).
+- `run_mutants.py CASESDIR WORKDIR OUT.json [mutant ...]` copies `rust/`, `scripts/` and the
+  `protocol-p5e-*` cases to WORKDIR (outside the checkout), applies each mutant in turn, rebuilds the
+  shim and the CLI and runs `parity.py check`; a SKIP is never a kill.
+- `fuzz.py N SEED` (N at most 20,000; seed 20261209) needs the debug shim; `JOBS` sets the Python
+  worker processes; wrap it in `timeout`.
