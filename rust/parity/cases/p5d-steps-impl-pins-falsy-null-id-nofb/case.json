@@ -1,0 +1,97 @@
+{
+  "id": "p5d-steps-impl-pins-falsy-null-id-nofb",
+  "kind": "function",
+  "description": "impl-pins-falsy-null-id-nofb",
+  "function": {
+    "python": "parity_wrappers.p5d_row_steps",
+    "rust_op": "protocol.p5d_row_steps",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "active_work_item_id": "wi",
+      "work_items": {
+        "wi": {
+          "work_item_type": "process",
+          "work_item_kind": "process",
+          "work_item_id": "wi",
+          "parent_work_item_id": null,
+          "governing_workflow_version": "1",
+          "phase": "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW",
+          "checkpoints": {},
+          "plan_review_stages": null,
+          "plan_revision": 1,
+          "state_revision": 1,
+          "base_commit": "54561d4e3b6fae884286358f1874da26c4cea83f",
+          "feedback_layout": "scoped",
+          "technical_review_block_pins": [
+            {
+              "bundle_id": null
+            }
+          ]
+        }
+      }
+    },
+    "wi",
+    [
+      {
+        "row": "30a",
+        "call": "B",
+        "stage": "implementation"
+      },
+      {
+        "row": "30a",
+        "call": "predicate"
+      },
+      {
+        "row": "31",
+        "call": "impl_fb"
+      },
+      {
+        "row": "31",
+        "call": "accepts",
+        "stage": "implementation"
+      },
+      {
+        "row": "31",
+        "call": "pinned"
+      },
+      {
+        "row": "31",
+        "call": "applied_revise",
+        "stage": "implementation"
+      },
+      {
+        "row": "31",
+        "call": "predicate"
+      },
+      {
+        "row": "31a",
+        "call": "predicate"
+      },
+      {
+        "row": "32",
+        "call": "predicate"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "commit\n",
+        "files": {
+          "f-base": "base\n"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "p5d-steps-plan-grid-absent-nonmember-wi",
+  "kind": "function",
+  "description": "plan-grid-absent-nonmember-wi",
+  "function": {
+    "python": "parity_wrappers.p5d_row_steps",
+    "rust_op": "protocol.p5d_row_steps",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "active_work_item_id": "wi",
+      "work_items": {
+        "wi": {
+          "work_item_type": "process",
+          "work_item_kind": "process",
+          "work_item_id": "wi",
+          "parent_work_item_id": null,
+          "governing_workflow_version": "1",
+          "phase": "AWAITING_EXTERNAL_PLAN_REVIEW",
+          "checkpoints": {},
+          "plan_review_stages": null,
+          "plan_revision": 1,
+          "state_revision": 1,
+          "base_commit": "54561d4e3b6fae884286358f1874da26c4cea83f",
+          "feedback_layout": "scoped"
+        }
+      }
+    },
+    "wi",
+    [
+      {
+        "row": "16a",
+        "call": "B",
+        "stage": "plan"
+      },
+      {
+        "row": "16a",
+        "call": "predicate"
+      },
+      {
+        "row": "17",
+        "call": "plan_fb"
+      },
+      {
+        "row": "17",
+        "call": "accepts",
+        "stage": "plan"
+      },
+      {
+        "row": "20",
+        "call": "applied_revise",
+        "stage": "plan"
+      },
+      {
+        "row": "17",
+        "call": "predicate"
+      },
+      {
+        "row": "18",
+        "call": "predicate"
+      },
+      {
+        "row": "19",
+        "call": "predicate"
+      },
+      {
+        "row": "20",
+        "call": "predicate"
+      },
+      {
+        "row": "20a",
+        "call": "predicate"
+      },
+      {
+        "row": "21",
+        "call": "predicate"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "commit\n",
+        "files": {
+          "f-base": "base\n"
+        }
+      }
+    ]
+  }
+}

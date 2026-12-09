@@ -18,18 +18,12 @@ pub const ROW_TABLES: &[&[(&str, RowFn)]] = &[
     crate::protocol_rows_p5a::ROWS,
     crate::protocol_rows_p5b2::ROWS,
     crate::protocol_rows_p5c::ROWS,
+    crate::protocol_rows_p5d::ROWS,
 ];
 
 /// The rows not ported yet and the slice that ports each (D-023 as amended on 2026-12-08). A
 /// covering row in this table stops `next-action` with `NotImplementedError` naming the slice.
 pub const PENDING_ROWS: &[(&str, &str)] = &[
-    ("16a", "P5d"),
-    ("17", "P5d"),
-    ("18", "P5d"),
-    ("19", "P5d"),
-    ("20", "P5d"),
-    ("20a", "P5d"),
-    ("21", "P5d"),
     ("22", "P5e"),
     ("23", "P5e"),
     ("24", "P5e"),
@@ -43,15 +37,9 @@ pub const PENDING_ROWS: &[(&str, &str)] = &[
     ("28b", "P5e"),
     ("29", "P5e"),
     ("30", "P5e"),
-    ("30a", "P5d"),
-    ("31", "P5d"),
-    ("31a", "P5d"),
-    ("32", "P5d"),
-    ("33", "P5d"),
-    ("34", "P5d"),
-    ("35", "P5d"),
-    ("35a", "P5d"),
-    ("36", "P5d"),
+    ("33", "P5d"), // needs slice P5e's technical_gate
+    ("34", "P5d"), // needs slice P5e's technical_gate
+    ("35", "P5d"), // needs slice P5e's technical_gate
     ("37", "P5f"),
     ("38", "P5f"),
     ("38a", "P5f"),
