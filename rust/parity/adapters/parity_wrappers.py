@@ -4739,6 +4739,32 @@ def p5a_decision(work_item_id, row_id, code, text="", **kwargs):
 # `repo_root` becomes `Path`; `_apply_review_bundle_dir` answers `path.as_posix()`.
 # `assert_apply_review_feedback_binding` answers a refusal as `{raised, binding, bundle_id}`: the
 # exception's `"Class: message"` and its two attributes, `"@unset"` for one it does not carry.
+# `setup_entries` (the two functions that read a bundle directory): `[{"path_hex", "content"}]`, files a
+# case cannot track because their names are not valid UTF-8 (git on macOS or Windows refuses such a path).
+# Each is created from the hex of its bytes (relative to the case's directory), the function runs, and the
+# entry is removed again, so the recorded tree holds no such name.
+import contextlib as _p5b1_contextlib
+
+
+@_p5b1_contextlib.contextmanager
+def _p5b1_setup_entries(entries):
+    made = []
+    try:
+        for entry in entries or ():
+            path = bytes.fromhex(entry["path_hex"])
+            os.makedirs(os.path.dirname(path) or b".", exist_ok=True)
+            with open(path, "wb") as handle:
+                handle.write(entry["content"].encode("utf-8"))
+            made.append(path)
+        yield
+    finally:
+        for path in made:
+            try:
+                os.unlink(path)
+            except OSError:
+                pass
+
+
 def p5b1_assert_apply_plan_review_feedback(work_item, work_item_id, *, feedback_content, publication_status):
     return ws.assert_apply_plan_review_feedback(
         work_item, work_item_id, feedback_content=feedback_content, publication_status=publication_status)
@@ -4753,15 +4779,19 @@ def p5b1_apply_review_feedback_binding_selection(repo_root, work_item, work_item
         Path(repo_root), work_item, work_item_id, stage=stage, feedback_content=feedback_content)
 
 
-def p5b1_assert_apply_review_feedback_binding(repo_root, work_item, work_item_id, *, stage, feedback_content):
+def p5b1_assert_apply_review_feedback_binding(repo_root, work_item, work_item_id, *, stage, feedback_content,
+                                              setup_entries=()):
     try:
-        return ws.assert_apply_review_feedback_binding(
-            Path(repo_root), work_item, work_item_id, stage=stage, feedback_content=feedback_content)
+        with _p5b1_setup_entries(setup_entries):
+            return ws.assert_apply_review_feedback_binding(
+                Path(repo_root), work_item, work_item_id, stage=stage, feedback_content=feedback_content)
     except Exception as exc:  # noqa: BLE001
         return {"raised": "%s: %s" % (type(exc).__name__, exc), "binding": getattr(exc, "binding", "@unset"),
                 "bundle_id": getattr(exc, "bundle_id", "@unset")}
 
 
-def p5b1__content_bound_apply_review_feedback(repo_root, work_item, work_item_id, *, stage, feedback_content):
-    return ws._content_bound_apply_review_feedback(
-        Path(repo_root), work_item, work_item_id, stage=stage, feedback_content=feedback_content)
+def p5b1__content_bound_apply_review_feedback(repo_root, work_item, work_item_id, *, stage, feedback_content,
+                                              setup_entries=()):
+    with _p5b1_setup_entries(setup_entries):
+        return ws._content_bound_apply_review_feedback(
+            Path(repo_root), work_item, work_item_id, stage=stage, feedback_content=feedback_content)

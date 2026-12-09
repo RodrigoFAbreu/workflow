@@ -5,7 +5,10 @@ ignore file once committed, and it can hide recorded files from a plain
 `git add` (see README.md, "`.ai-review/` inside cases"). A case whose outputs
 are only in one work tree cannot be checked from the commit, so this fails
 when a file under a case's `expected*/` tree is untracked or ignored, or when
-a file that an `expected*/files.json` lists is not tracked.
+a file that an `expected*/files.json` lists is not tracked. It also fails when
+any tracked path of the repository is not valid UTF-8: git on macOS and
+Windows cannot check such a name out, so a case that needs one creates it at
+run time instead (an archive input, or the wrapper's `setup_entries`).
 """
 import json
 import re
@@ -39,6 +42,20 @@ def listed_but_untracked(tracked):
     return missing
 
 
+def non_utf8_tracked_paths():
+    """Every tracked path of the repository (not only the cases) that is not valid UTF-8, as bytes."""
+    top = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=CASES, capture_output=True,
+                         check=True).stdout.strip()
+    out = subprocess.run(["git", "ls-files", "-z"], cwd=top, capture_output=True, check=True).stdout
+    bad = []
+    for path in out.split(b"\0"):
+        try:
+            path.decode("utf-8")
+        except UnicodeDecodeError:
+            bad.append(path)
+    return bad
+
+
 def in_work_tree():
     if shutil.which("git") is None:
         return False
@@ -59,6 +76,12 @@ class RecordedOutputsTrackedTest(unittest.TestCase):
         hits = listed_but_untracked(set(git_paths()))
         self.assertEqual(hits, [], "%d files listed in files.json are not tracked (%s):\n%s"
                          % (len(hits), self.FIX, "\n".join(hits[:20])))
+
+    def test_every_tracked_path_is_valid_utf8(self):
+        hits = non_utf8_tracked_paths()
+        self.assertEqual(hits, [], "%d tracked paths are not valid UTF-8 (a clone on macOS or Windows would "
+                         "fail; carry the name in an archive or the wrapper's `setup_entries`):\n%s"
+                         % (len(hits), "\n".join(repr(p) for p in hits[:20])))
 
 
 if __name__ == "__main__":

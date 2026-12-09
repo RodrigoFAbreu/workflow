@@ -1326,6 +1326,11 @@ directory, a file and `""` in the `root-*` cases).
 
 None. Bundle entry names that are not UTF-8 are exact since #384 (the `*-edge-nonutf8-entry-name-*`
 cases); the native wiring of the binding (slices P5b-2 and P9) needs that exact digest (#384).
+Those six cases do not track the entry: git on macOS and Windows cannot check a non-UTF-8 path out, and a
+test (`test_tracked.py`) fails on any tracked path that is not UTF-8. The `binding` and `content` wrappers
+(Python and the `pure_state_ops16` ops) take `setup_entries`, `[{path_hex, content}]`: the file is created
+from the hex of its path's bytes before the function runs and removed after it, so the recorded `expected/`
+tree holds no such name either (the digest in the output still covers the entry).
 
 Outside the domain: a work item id, a feedback text or a `repo_root` that is not a `str` (the protocol
 passes the CLI's `str` and a `Path`; the shim refuses another type), floats in the work item (D-007), a

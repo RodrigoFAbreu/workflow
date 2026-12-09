@@ -39,6 +39,14 @@ SLUG = {"assert_apply_plan_review_feedback": "applyplan", "_apply_review_bundle_
         "_content_bound_apply_review_feedback": "content"}
 
 
+def _utf8(text):
+    try:
+        text.encode("utf-8")
+    except UnicodeEncodeError:
+        return False
+    return True
+
+
 def add(fn, label, args=(), kwargs=None, files=None, chmod=None):
     cid = "p5b1-" + SLUG[fn] + "-" + label
     assert cid not in CASES, cid
@@ -50,6 +58,15 @@ def add(fn, label, args=(), kwargs=None, files=None, chmod=None):
     if chmod:
         case["chmod"] = chmod
     if files is not None:
+        # a name that is not valid UTF-8 (a lone surrogate here is the byte on disk) cannot be a tracked
+        # path (git on macOS and Windows refuses it): the wrapper creates the file from the hex of its
+        # name's bytes, runs the function and removes it again (`setup_entries`)
+        odd = [rel for rel in files if not _utf8(rel)]
+        if odd:
+            assert fn in ("assert_apply_review_feedback_binding", "_content_bound_apply_review_feedback"), fn
+            case["kwargs"]["setup_entries"] = [
+                {"path_hex": rel.encode("utf-8", "surrogateescape").hex(), "content": files[rel]} for rel in odd]
+            files = {rel: v for rel, v in files.items() if rel not in odd}
         INPUTS[cid] = files
     CASES[cid] = case
     return cid
