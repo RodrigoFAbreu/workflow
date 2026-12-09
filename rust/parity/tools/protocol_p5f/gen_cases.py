@@ -291,6 +291,29 @@ def acceptance_cases():
         add("acceptance-human-" + name, acceptance={"human": True, "requires_pr_approved": True}, **opts)
 
 
+def policy_source_cases():
+    add("policy-committed-floor", flow={}, stored={}, expect="38g")
+    spec = CASES[-1][0]["repo"]
+    spec["commits"].append({"message": "stricter policy\n",
+                            "files": {f.POLICY: f.dumps(f.policy(requires_pr_approved=True))}})
+    spec["deleted"] = [f.POLICY]
+
+    add("policy-loosening-ignored", flow={}, stored={"checks": "pending"}, acceptance={"require_ci": False},
+        expect="38f")
+
+    add("policy-provenance-failed", flow={}, stored={}, expect="39")
+    case, files, _ = CASES[-1]
+    disk_state = case["args"][1] | {f.gp.ADOPTION_KEY: {"policy": {"schema_version": 1}}}
+    case["repo"]["commits"].append({"message": "policy record\n", "files": {f.STATE: f.dumps(disk_state)}})
+    del files[f.STATE]
+    case["cwd_tree"] = bool(files)
+
+    def unnamed_pr(item, labels):
+        f.evidence(item)["pr"]["pr"].pop("number")
+
+    add("pr-cause-without-number", phase=f.DONE, stored={"checks": "failure"}, transform=unnamed_pr, expect="40")
+
+
 def malformed_evidence_cases():
     for slot in ("pr", "pr_reported", "functional", "pr_keys"):
         for name, value in (("null", None), ("false", False), ("int", 1), ("string", "value"),
@@ -345,7 +368,7 @@ def check_recordings(out):
 
 def generate(out, check=False):
     for group in (matrix, checklist_cases, review_cases, registry_cases, acceptance_cases,
-                  malformed_evidence_cases, end_to_end):
+                  policy_source_cases, malformed_evidence_cases, end_to_end):
         group()
     if check:
         check_recordings(out)
