@@ -1101,6 +1101,32 @@ mod tests {
     }
 
     #[test]
+    fn bundle_id_from_files_keys_astral_names_by_code_point() {
+        // Python's `compute_bundle_id` over the same three files.
+        let file = |rel: &str, content: &str| BundleFile {
+            rel: rel.into(),
+            executable: false,
+            content: content.as_bytes().to_vec(),
+        };
+        let files = [
+            file("MANIFEST.md", "m\n"),
+            file("\u{ffff}", "1\n"),
+            file("\u{1f600}", "2\n"),
+        ];
+        let (digest, entries) = bundle_id_from_files(&files, None).unwrap();
+        assert_eq!(
+            digest,
+            "edce6dc81958466bd47eefd7108614be685112992b1ad82ce81ce3ab85d9f183"
+        );
+        assert_eq!(
+            BundleKey::from_text("a\u{1f600}").code_points(),
+            [0x61, 0x1f600]
+        );
+        let order: Vec<&[u32]> = entries.keys().map(BundleKey::code_points).collect();
+        assert_eq!(order[1..], [&[0xffff][..], &[0x1f600][..]]);
+    }
+
+    #[test]
     fn staging_paths_join_like_pathlib() {
         let t = Value::String("0".repeat(32));
         let m = plan_stage_staging_paths("/r//x/.", "wi", &t).unwrap();

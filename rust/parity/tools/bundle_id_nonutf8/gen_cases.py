@@ -6,10 +6,13 @@ whose `current/` holds entry names that are not valid UTF-8, names spelled with 
 `\\udcXX`, or both: an archive is the input that carries such a name byte for byte (git and the
 harness JSON cannot). Python keys an entry by the surrogate-escaped `str` of its name, sorts the
 keys by code point and writes a lone surrogate as its own `\\uXXXX` escape in the canonical JSON;
-the cases pin that the Rust digest is the same.
+the cases pin that the Rust digest is the same. The `files-*` cases run `compute_bundle_id_files`
+(the wrapper writes the files, then `compute_bundle_id`) on what an archive case cannot reach: the
+`manifest_content_override` and names above the BMP given as text.
 
 Deterministic: the same inputs give byte-identical cases (gzip `mtime=0`, no file name, fixed
-member metadata). Reads nothing from the repository.
+member metadata). Rewrites `case.json` and `input/` of each case and keeps its recorded
+`expected*/` trees, which `parity.py record` refreshes. Reads nothing from the repository.
 Usage: gen_cases.py CASESDIR"""
 import gzip
 import io
@@ -88,6 +91,26 @@ def add(label, description, files, defect=None):
     if defect:
         case["defect"] = defect
     CASES[cid] = (case, archive(members))
+
+
+def add_files(label, description, files, override=None):
+    """A `compute_bundle_id_files` case: `files` is [(rel, content)] or [(rel, content, True)]
+    for an executable; contents are Latin-1 text (one character per byte)."""
+    cid = PREFIX + "files-" + label
+    assert cid not in CASES, cid
+    specs = []
+    for f in files:
+        spec = {"rel": f[0], "content": f[1]}
+        if len(f) > 2:
+            spec["executable"] = f[2]
+        specs.append(spec)
+    case = {
+        "id": cid, "kind": "function", "description": description,
+        "function": {"python": "parity_wrappers.fp_compute_bundle_id_files",
+                     "rust_op": "fingerprint.compute_bundle_id_files", "rust_shim": SHIM},
+        "args": [specs] + ([override] if override is not None else []), "env": {}, "normalize": [],
+    }
+    CASES[cid] = (case, None)
 
 
 LIT = b"\\udcff"  # the six characters a byte 0xff used to be keyed by
@@ -171,6 +194,46 @@ add("foreign-field-literal-name", "a bundle_id line in a file named \\udcff.md: 
     [(LIT + b".md", b"bundle_id: " + b"a" * 64 + b"\n")])
 add("foreign-field-quote-byte-name", "a bundle_id line in a file whose name holds ' and 0xff",
     [(b"it's\xff", b"bundle_id: " + b"b" * 64 + b"\n")])
+
+# --- the special names (MANIFEST.md, CHANGED_FILES.txt) are matched by every code point ----------
+FIELD = b"bundle_id: " + b"a" * 64 + b"\n"
+add("special-manifest-byte-suffix", "MANIFEST.md followed by 0xff holds a bundle_id line: refused",
+    [(b"MANIFEST.md\xff", FIELD)])
+add("special-manifest-byte-prefix", "0xff followed by MANIFEST.md holds a bundle_id line: refused",
+    [(b"\xffMANIFEST.md", FIELD)])
+add("special-changed-files-byte-suffix",
+    "CHANGED_FILES.txt followed by 0xff, with no generated line: an ordinary file",
+    [(b"CHANGED_FILES.txt\xff", b"no header\n")])
+add("special-changed-files-byte-middle",
+    "CHANGED_FILES with 0xff before .txt, with no generated line: an ordinary file",
+    [(b"CHANGED_FILES\xff.txt", b"no header\n")])
+
+# --- the walk order decides which file is refused first --------------------------------------------
+add("walk-byte-before-e000", "0xff and U+E000 both hold a bundle_id line: 0xff (U+DCFF) is refused first",
+    [(b"\xff", FIELD), ("\ue000".encode(), FIELD)])
+add("walk-byte-after-d7ff", "U+D7FF and 0xff both hold a bundle_id line: U+D7FF is refused first",
+    [(b"\xff", FIELD), ("\ud7ff".encode(), FIELD)])
+add("walk-byte-before-astral", "0x80 and U+1F600 both hold a bundle_id line: 0x80 (U+DC80) is refused first",
+    [("\U0001f600".encode(), FIELD), (b"\x80", FIELD)])
+
+# --- a name with an astral character and a quote before the byte ---------------------------------
+add("astral-quote-byte", "a name of U+1F600, a quote and the byte 0xff",
+    [("\U0001f600\"".encode() + b"\xff", b"x\n")])
+
+# --- compute_bundle_id_files: the override and names above the BMP ---------------------------------
+add_files("override-executable-manifest", "an executable MANIFEST.md with an override: the mode stays 100755",
+          [("MANIFEST.md", "m\n", True), ("a.txt", "a\n")], "other\n")
+add_files("override-executable-manifest-self-reference",
+          "an executable MANIFEST.md with an override holding a bundle_id line",
+          [("MANIFEST.md", "m\n", True)], "stage: plan\nbundle_id: " + "b" * 64 + "\n")
+add_files("override-plain-manifest", "a non-executable MANIFEST.md with an override",
+          [("MANIFEST.md", "m\n"), ("a.txt", "a\n")], "other\n")
+add_files("astral-names", "names U+FFFF and U+1F600: code-point order, not UTF-16 order",
+          [("MANIFEST.md", "m\n"), ("\uffff", "1\n"), ("\U0001f600", "2\n")])
+add_files("astral-and-e000", "names U+E000, U+FFFD, U+10000 and U+10FFFF",
+          [("MANIFEST.md", "m\n"), ("\U0010ffff", "1\n"), ("\ue000", "2\n"), ("\U00010000", "3\n"),
+           ("\ufffd", "4\n")])
+
 add("symlink-byte-name-str-divergence",
     "a symlink named 0xff: UnsupportedPathTypeError shows str(rel), the \\udcXX text in Rust",
     [(b"\xff", None, False, b"MANIFEST.md")], defect="DIV-NONUTF8-PATH-STR")
@@ -182,10 +245,11 @@ def main(argv):
     root = pathlib.Path(argv[1])
     for cid, (case, arc) in CASES.items():
         d = root / cid
-        if d.exists():
-            shutil.rmtree(d)
-        (d / "input").mkdir(parents=True)
-        (d / "input" / "arc.tar.gz").write_bytes(arc)
+        shutil.rmtree(d / "input", ignore_errors=True)  # the recorded expected*/ trees stay
+        d.mkdir(parents=True, exist_ok=True)
+        if arc is not None:
+            (d / "input").mkdir()
+            (d / "input" / "arc.tar.gz").write_bytes(arc)
         (d / "case.json").write_text(json.dumps(case, indent=2, ensure_ascii=False) + "\n")
     print(len(CASES), "cases")
 

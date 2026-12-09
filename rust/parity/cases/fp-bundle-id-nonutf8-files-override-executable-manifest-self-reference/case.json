@@ -1,0 +1,24 @@
+{
+  "id": "fp-bundle-id-nonutf8-files-override-executable-manifest-self-reference",
+  "kind": "function",
+  "description": "an executable MANIFEST.md with an override holding a bundle_id line",
+  "function": {
+    "python": "parity_wrappers.fp_compute_bundle_id_files",
+    "rust_op": "fingerprint.compute_bundle_id_files",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "rel": "MANIFEST.md",
+        "content": "m\n",
+        "executable": true
+      }
+    ],
+    "stage: plan\nbundle_id: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n"
+  ],
+  "env": {},
+  "normalize": []
+}

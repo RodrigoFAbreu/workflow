@@ -48,6 +48,34 @@ MUTANTS = [
     ("frame-run-always-one", "fingerprint_ops.rs",
      "let message = if run == 1 {",
      "let message = if run >= 1 {"),
+    # The ones below come from the cross-review of #384 (its mutants 10, 26, 27, 14, 15, 22, 16).
+    ("special-name-ignores-surrogates", "fingerprint.rs",
+     "self.0.iter().copied().eq(name.chars().map(u32::from))",
+     "self.0.iter().copied().filter(|u| !(0xd800..=0xdfff).contains(u)).eq(name.chars().map(u32::from))"),
+    ("override-match-ignores-surrogates", "fingerprint_manifest.rs",
+     "        let content = match (key.as_text().as_deref(), manifest_content_override) {",
+     "        let lossy: String = key.code_points().iter().filter_map(|&u| char::from_u32(u)).collect();\n"
+     "        let content = match (Some(lossy.as_str()), manifest_content_override) {"),
+    ("walk-sorted-by-bytes", "fingerprint_manifest.rs",
+     "walked.sort_by_key(|p| py_path_sort_key(p));",
+     "walked.sort_by_key(|p| p.as_os_str().as_bytes().split(|b| *b == b'/')"
+     ".map(<[u8]>::to_vec).collect::<Vec<_>>());"),
+    ("frame-position-utf16", "fingerprint_ops.rs",
+     "let run = text[start..].iter().take_while(|u| surrogate(u)).count();",
+     "let run = text[start..].iter().take_while(|u| surrogate(u)).count();\n"
+     "    let start = start + text[..start].iter().filter(|u| **u > 0xffff).count();"),
+    ("frame-key-escape-not-expanded", "fingerprint_ops.rs",
+     "text.extend(&quoted[1..quoted.len() - 1]);",
+     "text.push(quoted[quoted.len() - 2]);"),
+    ("override-replaces-disk-manifest", "fingerprint.rs",
+     "        if let std::collections::btree_map::Entry::Vacant(slot) = entries.entry(manifest) {\n"
+     "            let stripped = strip_manifest_self_reference(over)?;\n"
+     "            slot.insert(entry_value(false, &stripped));\n        }\n",
+     "        {\n            let stripped = strip_manifest_self_reference(over)?;\n"
+     "            entries.insert(manifest, entry_value(false, &stripped));\n        }\n"),
+    ("from-text-utf16-units", "fingerprint.rs",
+     "Self(text.chars().map(u32::from).collect())",
+     "Self(text.encode_utf16().map(u32::from).collect())"),
     ("frame-position-off-by-one", "fingerprint_ops.rs",
      'text.extend(",{".chars().map(u32::from));',
      'text.extend(",{ ".chars().map(u32::from));'),
