@@ -14,7 +14,16 @@
       "--input",
       "in.json"
     ],
-    "rust": null
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "record-external-result",
+      "--work-item",
+      "wi",
+      "--kind",
+      "functional_evidence",
+      "--input",
+      "in.json"
+    ]
   },
   "cwd_tree": true,
   "env": {},

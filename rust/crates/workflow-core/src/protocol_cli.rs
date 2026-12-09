@@ -11,18 +11,20 @@
 //!
 //! Wired operations: `describe` (slice P1), `verify` (P3), `resolve-artifact` (P4) and
 //! `next-action` (P5a: a catalogue row not ported yet stops it with a `NotImplementedError`
-//! naming the row's slice, see `protocol_rows`). The parse of `reconcile` and
-//! `record-external-result` is complete; past a successful parse and the `--repo-root` check
-//! their operation is not ported yet, and the answer is the `internal_error` envelope of a
-//! `NotImplementedError` naming the slice that ports it (never an answer that could pass for
-//! Python's).
+//! naming the row's slice, see `protocol_rows`) and `record-external-result` (P7). The parse of
+//! `reconcile` is complete; past a successful parse and the `--repo-root` check its operation is
+//! not ported yet, and the answer is the `internal_error` envelope of a `NotImplementedError`
+//! naming the slice that ports it (never an answer that could pass for Python's).
 
 use std::path::{Path, PathBuf};
 
 use serde_json::{Map, Value};
 
+use crate::clock::Clock;
 use crate::errors::WorkflowError;
+use crate::forge::Environ;
 use crate::git::GitRunner;
+use crate::ids::IdSource;
 use crate::protocol_artifact::op_resolve_artifact;
 use crate::protocol_constants as k;
 use crate::protocol_helpers::{
@@ -30,6 +32,7 @@ use crate::protocol_helpers::{
 };
 use crate::protocol_lookup::op_describe;
 use crate::protocol_next::{op_next_action, NextActionEnv};
+use crate::protocol_record::{op_record_external_result, RecordSeams};
 use crate::protocol_verify::op_verify;
 use crate::pyargparse::{self, Arg, ArgValue, ArgumentParser, FormatEnv, Namespace, ParseError};
 use crate::pyconst::Lit;
@@ -37,7 +40,7 @@ use crate::pyfmt::conv::PyInt;
 use crate::pyfmt::dumps::dumps_default_sorted;
 use crate::pyfmt::os::{oserror, py_is_dir, py_realpath};
 use crate::pyfmt::py_path_str;
-use crate::temp::SystemTempRoot;
+use crate::temp::TempRoot;
 use crate::wferr::Error;
 
 /// `prog` of both parsers: `os.path.basename(sys.argv[0])` of the script. Never printed (the
@@ -57,8 +60,26 @@ pub struct CliOutcome {
 
 /// The seams the wired operations reach.
 pub struct ProtocolCliSeams<'a> {
-    /// git for `verify` and `resolve-artifact` (unhardened, as the Python runs it).
+    /// git for `verify`, `resolve-artifact` and `record-external-result` (unhardened, as the
+    /// Python runs it).
     pub git: &'a dyn GitRunner,
+    /// The rest of `record-external-result`'s seams (its git is `git`).
+    pub temp: &'a dyn TempRoot,
+    pub ids: &'a dyn IdSource,
+    pub clock: &'a dyn Clock,
+    pub environ: &'a dyn Environ,
+}
+
+impl ProtocolCliSeams<'_> {
+    fn record(&self) -> RecordSeams<'_> {
+        RecordSeams {
+            git: self.git,
+            temp: self.temp,
+            ids: self.ids,
+            clock: self.clock,
+            environ: self.environ,
+        }
+    }
 }
 
 /// `_global_parser()`: `_Parser(prog="workflow_protocol.py")` with `--repo-root` (`type=Path`)
@@ -264,6 +285,7 @@ fn not_ported(function: &str, slice: &str) -> Error {
 /// The operation, past the parse and the `--repo-root` check.
 fn dispatch(
     seams: &ProtocolCliSeams<'_>,
+    stderr: &mut Vec<u8>,
     operation: &str,
     repo_root: &Path,
     args: &Namespace,
@@ -280,8 +302,7 @@ fn dispatch(
                 .map_err(from_raised)
         }
         "next-action" => {
-            let temp = SystemTempRoot;
-            let env = NextActionEnv::new(seams.git, &temp);
+            let env = NextActionEnv::new(seams.git, seams.temp);
             op_next_action(
                 env,
                 repo_root,
@@ -291,10 +312,26 @@ fn dispatch(
             .map_err(from_raised)
         }
         "reconcile" => Err(Failure::Internal(not_ported("op_reconcile", "P6"))),
-        "record-external-result" => Err(Failure::Internal(not_ported(
-            "op_record_external_result",
-            "P7",
-        ))),
+        "record-external-result" => {
+            let run_ref = match args.get("run_ref") {
+                Some(ArgValue::Str(s)) => Some(s.as_str()),
+                _ => None,
+            };
+            let input = match args.get("input") {
+                Some(ArgValue::Str(s)) => s.as_str(),
+                _ => unreachable!("--input is required"),
+            };
+            op_record_external_result(
+                seams.record(),
+                stderr,
+                repo_root,
+                &text("work_item"),
+                &text("kind"),
+                input,
+                run_ref,
+            )
+            .map_err(from_raised)
+        }
         other => unreachable!("the parser admits no operation {other}"),
     }
 }
@@ -304,6 +341,7 @@ fn run_inner(
     argv: &[String],
     cwd: Option<&Path>,
     operation: &mut Option<String>,
+    stderr: &mut Vec<u8>,
 ) -> Result<Value, Failure> {
     let env = FormatEnv::default();
     let (known, _rest) = global_parser()
@@ -341,7 +379,7 @@ fn run_inner(
             repo_root.to_string_lossy()
         )));
     }
-    dispatch(seams, &op, &repo_root, &args)
+    dispatch(seams, stderr, &op, &repo_root, &args)
 }
 
 /// The last line of the traceback Python prints for `exc` (`traceback.print_exc()`): the class,
@@ -377,16 +415,20 @@ pub fn run(
 ) -> (Value, i32, String) {
     let full = parser();
     let mut operation: Option<String> = operation_hint(argv, &full).map(str::to_owned);
-    match run_inner(seams, argv, cwd, &mut operation) {
+    // What an operation wrote to stderr before it returned (the manual verdict ingest's warning).
+    let mut written = Vec::new();
+    let outcome = run_inner(seams, argv, cwd, &mut operation, &mut written);
+    let written = String::from_utf8_lossy(&written).into_owned();
+    match outcome {
         Ok(result) => (
             envelope(operation.as_deref(), Ok(&result)),
             i32::try_from(k::EXIT_OK).expect("small"),
-            String::new(),
+            written,
         ),
         Err(Failure::Protocol(error)) => (
             envelope(operation.as_deref(), Err(&error)),
             exit_code_for(&error.code),
-            String::new(),
+            written,
         ),
         Err(Failure::Internal(exc)) => {
             let error = ProtocolError::new(
@@ -397,7 +439,7 @@ pub fn run(
             (
                 envelope(operation.as_deref(), Err(&error)),
                 i32::try_from(k::EXIT_INTERNAL).expect("small"),
-                traceback_text(&exc),
+                written + &traceback_text(&exc),
             )
         }
     }
@@ -440,7 +482,11 @@ pub fn refuse_non_utf8(valid: &[String], raw: &std::ffi::OsStr) -> CliOutcome {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::clock::SystemClock;
+    use crate::forge::SystemEnviron;
     use crate::git::SystemGit;
+    use crate::ids::SystemIds;
+    use crate::temp::SystemTempRoot;
 
     fn argv(v: &[&str]) -> Vec<String> {
         v.iter().map(|s| s.to_string()).collect()
@@ -448,7 +494,13 @@ mod tests {
 
     fn call(v: &[&str]) -> (Value, i32) {
         let git = SystemGit::default();
-        let seams = ProtocolCliSeams { git: &git };
+        let seams = ProtocolCliSeams {
+            git: &git,
+            temp: &SystemTempRoot,
+            ids: &SystemIds,
+            clock: &SystemClock,
+            environ: &SystemEnviron,
+        };
         let cwd = std::env::temp_dir();
         let (body, status, _) = run(&seams, &argv(v), Some(&cwd));
         (body, status)
@@ -466,7 +518,13 @@ mod tests {
     #[test]
     fn the_envelope_shape_and_key_order() {
         let git = SystemGit::default();
-        let seams = ProtocolCliSeams { git: &git };
+        let seams = ProtocolCliSeams {
+            git: &git,
+            temp: &SystemTempRoot,
+            ids: &SystemIds,
+            clock: &SystemClock,
+            environ: &SystemEnviron,
+        };
         let out = main(&seams, &argv(&["bogus"]), None);
         assert_eq!(out.status, 2);
         assert!(out.stderr.is_empty());
@@ -522,7 +580,13 @@ mod tests {
     #[test]
     fn a_gone_working_directory_is_internal_error() {
         let git = SystemGit::default();
-        let seams = ProtocolCliSeams { git: &git };
+        let seams = ProtocolCliSeams {
+            git: &git,
+            temp: &SystemTempRoot,
+            ids: &SystemIds,
+            clock: &SystemClock,
+            environ: &SystemEnviron,
+        };
         let (body, status, stderr) = run(&seams, &argv(&["describe"]), None);
         assert_eq!(status, 1);
         assert_eq!(
@@ -539,24 +603,49 @@ mod tests {
     }
 
     #[test]
-    fn the_unported_operations_fail_loudly() {
-        for (op, extra) in [
-            ("reconcile", vec!["--decision", "d"]),
-            (
-                "record-external-result",
-                vec!["--work-item", "a", "--kind", "b", "--input", "c"],
-            ),
-        ] {
-            let mut v = vec![op];
-            v.extend(extra);
-            let (body, status) = call(&v);
-            assert_eq!(status, 1, "{op}");
-            assert_eq!(body["error"]["code"], "internal_error");
-            assert!(body["error"]["message"]
-                .as_str()
-                .unwrap()
-                .starts_with("NotImplementedError: workflow_protocol.op_"));
-        }
+    fn the_unported_operation_fails_loudly() {
+        let (body, status) = call(&["reconcile", "--decision", "d"]);
+        assert_eq!(status, 1);
+        assert_eq!(body["error"]["code"], "internal_error");
+        assert_eq!(
+            body["error"]["message"],
+            "NotImplementedError: workflow_protocol.op_reconcile is not ported (step 6, slice P6)"
+        );
+    }
+
+    #[test]
+    fn record_external_result_is_wired() {
+        // An unknown kind is refused before the input file is read.
+        let (body, status) = call(&[
+            "record-external-result",
+            "--work-item",
+            "a",
+            "--kind",
+            "b",
+            "--input",
+            "/nonexistent",
+        ]);
+        assert_eq!(status, 2);
+        assert_eq!(body["operation"], "record-external-result");
+        assert!(body["error"]["message"]
+            .as_str()
+            .unwrap()
+            .starts_with("unknown result kind 'b'; the v1 kinds are ["));
+        let (body, status) = call(&[
+            "record-external-result",
+            "--work-item",
+            "a",
+            "--kind",
+            "functional_evidence",
+            "--input",
+            "/nonexistent",
+        ]);
+        assert_eq!(status, 2);
+        assert_eq!(
+            body["error"]["message"],
+            "cannot read the input file '/nonexistent': [Errno 2] No such file or directory: \
+             '/nonexistent'"
+        );
     }
 
     #[test]

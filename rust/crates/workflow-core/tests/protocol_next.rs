@@ -9,7 +9,10 @@
 use std::path::{Path, PathBuf};
 
 use serde_json::{json, Value};
+use workflow_core::clock::SystemClock;
+use workflow_core::forge::SystemEnviron;
 use workflow_core::git::SystemGit;
+use workflow_core::ids::SystemIds;
 use workflow_core::protocol_catalogue::{ACTION_IDS, CONDITION_CALLS};
 use workflow_core::protocol_cli::{main as protocol_main, ProtocolCliSeams};
 use workflow_core::protocol_next::{
@@ -82,7 +85,13 @@ fn repo(tag: &str, phase: &str, gv: &str) -> (TestDir, PathBuf) {
 
 fn next_action(root: &Path, extra: &[&str]) -> (Value, i32) {
     let git = SystemGit::default();
-    let seams = ProtocolCliSeams { git: &git };
+    let seams = ProtocolCliSeams {
+        git: &git,
+        temp: &SystemTempRoot,
+        ids: &SystemIds,
+        clock: &SystemClock,
+        environ: &SystemEnviron,
+    };
     let mut argv: Vec<String> = vec![
         "--repo-root".into(),
         root.to_string_lossy().into(),

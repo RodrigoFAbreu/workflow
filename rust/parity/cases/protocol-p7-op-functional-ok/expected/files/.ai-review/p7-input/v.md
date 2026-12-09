@@ -1,0 +1,1 @@
+{"flow_id": "migration-suite", "status": "passed", "head": "f732d0a87d663aa01e21df8ff78390a1a1296e98", "ran_at": "2026-10-03T12:00:00Z", "summary": {"passed": 120, "failed": 0, "skipped": 2}, "log_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "run_ref": "run-3", "reporter": "controller"}
