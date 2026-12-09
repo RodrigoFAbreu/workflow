@@ -76,6 +76,7 @@ def put(base, rel, content):
         os.symlink(content["symlink"], path)
     elif isinstance(content, dict) and "dir" in content:
         path.mkdir(exist_ok=True)
+        (path / ".keep").write_text("")  # git tracks no empty directory
     elif isinstance(content, bytes):
         path.write_bytes(content)
     else:
