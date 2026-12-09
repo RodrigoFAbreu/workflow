@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Build mutants in a scratch copy and compare each to the full (or selected) P6 corpus."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+from common import PARITY, REPO
+from mutants import MUTANTS
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("cases", type=Path)
+    parser.add_argument("work", type=Path)
+    parser.add_argument("out", type=Path)
+    parser.add_argument("--cases-from", type=Path)
+    parser.add_argument("--only", nargs="+")
+    parser.add_argument("--jobs", default="8")
+    args = parser.parse_args()
+    work = args.work.resolve()
+    if work.is_relative_to(REPO):
+        parser.error("work must be outside the checkout")
+    work.mkdir(parents=True, exist_ok=True)
+    workspace = work / "rust"
+    if workspace.exists():
+        shutil.rmtree(workspace)
+    shutil.copytree(REPO / "rust", workspace,
+                    ignore=lambda path, names: {n for n in names if n in {"target", "cases", "__pycache__"}})
+    shutil.copytree(REPO / "scripts", work / "scripts", dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns("__pycache__"))
+    target = work / "target"
+    env = dict(os.environ, CARGO_BUILD_JOBS="4", CARGO_TARGET_DIR=str(target),
+               PARITY_RUST_TARGET=str(target / "debug"), TMPDIR=str(work), PYTHONDONTWRITEBYTECODE="1")
+    source = workspace / "crates/workflow-core/src/protocol_reconcile.rs"
+    original = source.read_text()
+    report = work / "report.json"
+    commands = [
+        ["cargo", "build", "--locked", "-q", "-p", "workflow-core", "--bin", "workflow-core-parity-shim",
+         "--bin", "workflow-core-protocol-cli"],
+        [sys.executable, str(PARITY / "parity.py"), "check", str(args.cases.resolve()),
+         "--require-rust", "--jobs", args.jobs, "--report", str(report)],
+    ]
+    if args.cases_from:
+        commands[1] += ["--cases-from", str(args.cases_from.resolve())]
+
+    def run(command, log):
+        with log.open("w") as handle:
+            return subprocess.run(command, cwd=workspace, env=env, stdout=handle,
+                                  stderr=subprocess.STDOUT, timeout=600).returncode
+
+    def check(name):
+        report.unlink(missing_ok=True)
+        status = run(commands[1], work / (name + "-check.log"))
+        if status not in (0, 1) or not report.is_file():
+            raise SystemExit(f"harness failed for {name}: exit {status}")
+        rows = json.loads(report.read_text())["cases"]
+        errors = [cid for cid, outcome, *_ in rows if outcome not in ("PASS", "DIVERGED", "FAIL")]
+        if errors:
+            raise SystemExit(f"harness errors for {name}: {errors[:10]}")
+        return sorted(cid for cid, outcome, *_ in rows if outcome == "FAIL")
+
+    if run(commands[0], work / "control-build.log"):
+        raise SystemExit("control build failed")
+    assert not check("control"), "control failed parity"
+    results = {}
+    for name, old, new in MUTANTS:
+        if args.only and name not in args.only:
+            continue
+        assert original.count(old) == 1, (name, original.count(old))
+        source.write_text(original.replace(old, new))
+        try:
+            if run(commands[0], work / (name + "-build.log")):
+                results[name] = {"build_error": (work / (name + "-build.log")).read_text()}
+            else:
+                results[name] = check(name)
+            print(name, len(results[name]) if isinstance(results[name], list) else "BUILD ERROR", flush=True)
+            args.out.write_text(json.dumps(results, indent=2) + "\n")
+        finally:
+            source.write_text(original)
+    return int(any(not isinstance(outcome, list) for outcome in results.values()))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

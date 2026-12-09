@@ -11,17 +11,13 @@
 //!
 //! Wired operations: `describe` (slice P1), `verify` (P3), `resolve-artifact` (P4) and
 //! `next-action` (P5a: a catalogue row not ported yet stops it with a `NotImplementedError`
-//! naming the row's slice, see `protocol_rows`) and `record-external-result` (P7). The parse of
-//! `reconcile` is complete; past a successful parse and the `--repo-root` check its operation is
-//! not ported yet, and the answer is the `internal_error` envelope of a `NotImplementedError`
-//! naming the slice that ports it (never an answer that could pass for Python's).
+//! naming the row's slice, see `protocol_rows`), `record-external-result` (P7) and `reconcile` (P6).
 
 use std::path::{Path, PathBuf};
 
 use serde_json::{Map, Value};
 
 use crate::clock::Clock;
-use crate::errors::WorkflowError;
 use crate::forge::Environ;
 use crate::git::GitRunner;
 use crate::ids::IdSource;
@@ -275,13 +271,6 @@ fn resolve_repo_root(raw: Option<&str>, cwd: Option<&Path>) -> Result<PathBuf, E
     py_realpath(&absolute).map_err(Error::Workflow)
 }
 
-fn not_ported(function: &str, slice: &str) -> Error {
-    Error::Workflow(WorkflowError::builtin(
-        "NotImplementedError",
-        format!("workflow_protocol.{function} is not ported (step 6, slice {slice})"),
-    ))
-}
-
 /// The operation, past the parse and the `--repo-root` check.
 fn dispatch(
     seams: &ProtocolCliSeams<'_>,
@@ -311,7 +300,13 @@ fn dispatch(
             )
             .map_err(from_raised)
         }
-        "reconcile" => Err(Failure::Internal(not_ported("op_reconcile", "P6"))),
+        "reconcile" => {
+            let env = NextActionEnv::new(seams.git, seams.temp);
+            let decision = text("decision");
+            let path = decision.as_str().expect("--decision is required");
+            crate::protocol_reconcile::op_reconcile(env, repo_root, path, &text("work_item"))
+                .map_err(from_raised)
+        }
         "record-external-result" => {
             let run_ref = match args.get("run_ref") {
                 Some(ArgValue::Str(s)) => Some(s.as_str()),
@@ -603,13 +598,13 @@ mod tests {
     }
 
     #[test]
-    fn the_unported_operation_fails_loudly() {
-        let (body, status) = call(&["reconcile", "--decision", "d"]);
-        assert_eq!(status, 1);
-        assert_eq!(body["error"]["code"], "internal_error");
+    fn reconcile_reads_the_decision_file() {
+        let (body, status) = call(&["reconcile", "--decision", "/nonexistent"]);
+        assert_eq!(status, 2);
+        assert_eq!(body["error"]["code"], "invalid_request");
         assert_eq!(
             body["error"]["message"],
-            "NotImplementedError: workflow_protocol.op_reconcile is not ported (step 6, slice P6)"
+            "cannot read the decision file '/nonexistent': [Errno 2] No such file or directory: '/nonexistent'"
         );
     }
 
