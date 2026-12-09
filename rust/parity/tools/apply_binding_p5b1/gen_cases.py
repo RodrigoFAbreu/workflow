@@ -39,7 +39,7 @@ SLUG = {"assert_apply_plan_review_feedback": "applyplan", "_apply_review_bundle_
         "_content_bound_apply_review_feedback": "content"}
 
 
-def add(fn, label, args=(), kwargs=None, files=None, chmod=None, defect=None):
+def add(fn, label, args=(), kwargs=None, files=None, chmod=None):
     cid = "p5b1-" + SLUG[fn] + "-" + label
     assert cid not in CASES, cid
     case = {
@@ -49,8 +49,6 @@ def add(fn, label, args=(), kwargs=None, files=None, chmod=None, defect=None):
     }
     if chmod:
         case["chmod"] = chmod
-    if defect:
-        case["defect"] = defect
     if files is not None:
         INPUTS[cid] = files
     CASES[cid] = case
@@ -729,13 +727,13 @@ content_direct("id-near-trail-nl-named-without", plan_item(), fb(wid="w"), files
 both("id-near-trail-nl-named-without-impl-flat", item(), fb(wid="w"), stage="implementation", files=IMPL_FLAT,
      wid="w\n")
 
-# --- DIV-NONUTF8-PATH-STR: a bundle entry whose name is not UTF-8 (the byte 0xff, `"\udcff"` here)
-# gives Rust another bundle id; the manifest and the feedback state Python's, the case pins both outputs
-NONUTF8_FILES, NONUTF8_BID = bundle(SCOPED, manifest(),
-                                     {"REVIEW_REQUEST.md": "# Review request\n", "\udcff": "1\n"})
-add("assert_apply_review_feedback_binding", "bundle-edge-nonutf8-entry-name-pinned-divergence",
-    [ROOT, v1_plan(), "w"], kw("plan", fb(rbid=NONUTF8_BID, rbase=BASE)), files=NONUTF8_FILES,
-    defect="DIV-NONUTF8-PATH-STR")
+# --- a bundle entry whose name is not UTF-8 (the byte 0xff, `"\udcff"` here), alone and beside an entry
+# literally named `\udcff` (six ASCII characters): the digest keys both exactly (#384), so the manifest
+# and the feedback state the directory's own id, through the bundle and the content binding
+for nl, others in [("alone", {"\udcff": "1\n"}), ("and-literal-escape", {"\udcff": "1\n", "\\udcff": "2\n"})]:
+    files, bid = bundle(SCOPED, manifest(), dict({"REVIEW_REQUEST.md": "# Review request\n"}, **others))
+    binding("bundle-edge-nonutf8-entry-name-%s" % nl, v1_plan(), fb(rbid=bid, rbase=BASE), files=files)
+    both("edge-nonutf8-entry-name-%s" % nl, plan_item(), fb(), files=files)
 
 
 def main():

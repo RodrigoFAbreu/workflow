@@ -11,7 +11,7 @@ work item, review content id, reviewed bundle id (often the tree's own) and base
 variants and CRLF; bundle trees in the scoped or flat layout or both or none, with manifests whose
 every header line is present, absent or foreign, a `bundle_id:` that is the directory's own or
 stale, foreign `bundle_id:` lines, inner symbolic links, a missing manifest and a bundle directory
-that is a file or a link, extra entries with drawn names (non-ASCII, combining, nested) and the owner-execute
+that is a file or a link, extra entries with drawn names (non-ASCII, combining, not UTF-8, nested) and the owner-execute
 bit set at a rate. Needs the debug shim (`cargo build`, or PARITY_RUST_TARGET); reads the
 installed `scripts/` of this checkout. Prints the mismatch count and the outcome kinds; N is at most
 20,000; wrap the run in `timeout` and the D-013 cap, with TMPDIR outside the repository.
@@ -173,11 +173,13 @@ def write(path, content):
 
 
 NAME_PARTS = ["a", "b.md", "files", "Z", "é", "日本", "ß", "ǅ", "a b", "-x", ".hidden", "x.MD", "ԝ", "1", "_",
-              "e\u0301", "\u00e9", "ﬀ", "a\u200bb", "\U0001f600", "ab~", "MANIFEST.md.bak"]
+              "e\u0301", "\u00e9", "ﬀ", "a\u200bb", "\U0001f600", "ab~", "MANIFEST.md.bak",
+              "\udcff", "\udce9.txt", "a\udc80b", "\\udcff", "\\udce9.txt"]  # not UTF-8 / its literal escape
 
 
 def entry_name():
-    """A valid UTF-8 relative name, nested at a rate (a name that is not UTF-8 is DIV-NONUTF8-PATH-STR)."""
+    """A relative name, nested at a rate; some are not UTF-8 (a lone surrogate is the byte on disk), some
+    are the literal text of such a name's escape (exact since #384)."""
     dirs = [rnd.choice(NAME_PARTS) + ".d" for _ in range(rnd.choice([0, 0, 0, 1, 2]))]  # never a leaf name
     return "/".join(dirs + [rnd.choice(NAME_PARTS)])
 
