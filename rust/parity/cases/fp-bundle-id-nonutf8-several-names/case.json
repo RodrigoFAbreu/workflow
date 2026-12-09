@@ -1,0 +1,19 @@
+{
+  "id": "fp-bundle-id-nonutf8-several-names",
+  "kind": "function",
+  "description": "several names with bytes that are not UTF-8",
+  "function": {
+    "python": "parity_wrappers.fp_compute_archived_bundle_id",
+    "rust_op": "fingerprint.compute_archived_bundle_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "arc.tar.gz",
+    ".scr-tmp"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}
