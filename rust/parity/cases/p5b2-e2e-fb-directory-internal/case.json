@@ -1,0 +1,46 @@
+{
+  "id": "p5b2-e2e-fb-directory-internal",
+  "kind": "cli",
+  "description": "fb-directory-internal",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "-c",
+      "import os, runpy, sys, traceback\nsys.argv = sys.argv[1:]\nsys.path.insert(0, os.path.dirname(sys.argv[0]))\ndef print_exc(limit=None, file=None, chain=True):\n    (file or sys.stderr).write('Traceback (most recent call last):\\n' + traceback.format_exception_only(sys.exception())[-1])\ntraceback.print_exc = print_exc\nrunpy.run_path(sys.argv[0], run_name='__main__')\n",
+      "{WF}/scripts/workflow_protocol.py",
+      "next-action"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "next-action"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    },
+    {
+      "name": "tmp-paths",
+      "where": "stdout:$.error.message"
+    },
+    {
+      "name": "py-runtime-exception",
+      "where": "stderr"
+    }
+  ],
+  "runtime_exception_note": "an internal_error: traceback.print_exc() writes the traceback, whose frames name machine paths; the Rust side prints the header and the exception's own line (D-005)",
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "commit\n",
+        "files": {
+          "f-base": "base\n"
+        }
+      }
+    ]
+  }
+}

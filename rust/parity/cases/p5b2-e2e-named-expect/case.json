@@ -1,0 +1,43 @@
+{
+  "id": "p5b2-e2e-named-expect",
+  "kind": "cli",
+  "description": "named-expect",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "next-action",
+      "--work-item",
+      "wi",
+      "--expect-state-identity",
+      "69f0f625ebb694f1cbb0af86d8c1475837aaa7ae07d045a1ba3fcd26f139867f"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "next-action",
+      "--work-item",
+      "wi",
+      "--expect-state-identity",
+      "69f0f625ebb694f1cbb0af86d8c1475837aaa7ae07d045a1ba3fcd26f139867f"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ],
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "commit\n",
+        "files": {
+          "f-base": "base\n"
+        }
+      }
+    ]
+  }
+}

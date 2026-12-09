@@ -14,15 +14,14 @@ use crate::wferr::Error;
 pub type RowFn = for<'c, 'a> fn(&'c mut Context<'a>) -> Result<Option<Match>, Stop>;
 
 /// The ported rows, one table per slice, in the order the slices landed.
-pub const ROW_TABLES: &[&[(&str, RowFn)]] = &[crate::protocol_rows_p5a::ROWS];
+pub const ROW_TABLES: &[&[(&str, RowFn)]] = &[
+    crate::protocol_rows_p5a::ROWS,
+    crate::protocol_rows_p5b2::ROWS,
+];
 
 /// The rows not ported yet and the slice that ports each (D-023 as amended on 2026-12-08). A
 /// covering row in this table stops `next-action` with `NotImplementedError` naming the slice.
 pub const PENDING_ROWS: &[(&str, &str)] = &[
-    ("7a", "P5b-2"),
-    ("8", "P5b-2"),
-    ("8a", "P5b-2"),
-    ("9", "P5b-2"),
     ("10", "P5c"),
     ("11", "P5c"),
     ("11a", "P5c"),
@@ -119,13 +118,13 @@ mod tests {
 
     #[test]
     fn a_pending_row_names_its_slice() {
-        let Err(e) = row_predicate("7a") else {
-            panic!("row 7a is pending")
+        let Err(e) = row_predicate("22") else {
+            panic!("row 22 is pending")
         };
         assert_eq!(e.class_name(), "NotImplementedError");
         assert_eq!(
             e.message(),
-            "workflow_protocol._row_7a is not ported (step 6, slice P5b-2)"
+            "workflow_protocol._row_22 is not ported (step 6, slice P5e)"
         );
         assert!(row_predicate("7").is_ok());
     }
