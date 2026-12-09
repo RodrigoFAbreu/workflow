@@ -1,5 +1,5 @@
-//! Slice P5e's catalogue rows of `workflow_protocol.py` (Workflow 2.29.22, lines 914-1070,
-//! 1446-1551 and 1736-1783): the `IMPLEMENTING` and self-review rows 22 (the entry condition), 23
+//! Slice P5e's catalogue rows of `workflow_protocol.py` (Workflow 2.29.22, lines 958-1084,
+//! 1447-1551 and 1736-1783): the `IMPLEMENTING` and self-review rows 22 (the entry condition), 23
 //! (a checkpoint outstanding) and 24 (self-review), and the `"2.2"` implementation-review rows 25
 //! (a current `BLOCK`), 25a (the generation check), 25b (the bundle check), 26 (the local review),
 //! 27 and 28 (the manual review), 28a and 28b (the automatic technical gate), 29 and 30 (the
