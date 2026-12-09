@@ -4845,10 +4845,10 @@ def _p5b2_binding_view(result):
             "bundle_id": getattr(result.error, "bundle_id", "@unset")}
 
 
-_P5B2_MEMO = (protocol._P, protocol._PARSER, "assert_apply_plan_review_feedback", "assert_apply_review_feedback_binding")
-
-
 def p5b2_row_steps(repo_root, state, work_item_id, steps, *, setup_entries=None):
+    memo_functions = (protocol._P, protocol._PARSER, "assert_apply_plan_review_feedback",
+                      "assert_apply_review_feedback_binding")
+
     def run():
         ctx = protocol._Context(Path(repo_root), state, work_item_id)
         out = []
@@ -4869,5 +4869,5 @@ def p5b2_row_steps(repo_root, state, work_item_id, steps, *, setup_entries=None)
                 entry = {"raised": f"{type(exc).__name__}: {exc}"}
             out.append(entry)
         return {"steps": out, "reached": [list(pair) for pair in ctx.reached],
-                "memo": {name: ctx.memo_value(name) for name in _P5B2_MEMO}}
+                "memo": {name: ctx.memo_value(name) for name in memo_functions}}
     return _p5b2_call(setup_entries, run)
