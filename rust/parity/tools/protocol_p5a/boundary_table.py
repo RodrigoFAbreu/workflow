@@ -41,6 +41,7 @@ def table():
         root.mkdir()
         for a in (["init", "-q", "-b", "main"], ["commit", "-q", "--allow-empty", "-m", "c0"]):
             subprocess.run(["git", *a], cwd=root, env=GIT_ENV, check=True)
+        base = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, env=GIT_ENV, text=True).strip()
         out = []
         for marker in (False, True):
             if marker:
@@ -52,7 +53,7 @@ def table():
                     item = {"work_item_type": "process", "work_item_kind": "process", "work_item_id": "wi",
                             "parent_work_item_id": None, "governing_workflow_version": gv, "phase": ph,
                             "checkpoints": {}, "plan_review_stages": None, "plan_revision": 1,
-                            "state_revision": 1, "base_commit": "0" * 40}
+                            "state_revision": 1, "base_commit": base}
                     state = {"schema_version": 1, "active_work_item_id": "wi", "work_items": {"wi": item}}
                     try:
                         d, _ = p.evaluate_catalogue(root, state, "wi")

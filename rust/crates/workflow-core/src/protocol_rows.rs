@@ -14,7 +14,10 @@ use crate::wferr::Error;
 pub type RowFn = for<'c, 'a> fn(&'c mut Context<'a>) -> Result<Option<Match>, Stop>;
 
 /// The ported rows, one table per slice, in the order the slices landed.
-pub const ROW_TABLES: &[&[(&str, RowFn)]] = &[crate::protocol_rows_p5a::ROWS];
+pub const ROW_TABLES: &[&[(&str, RowFn)]] = &[
+    crate::protocol_rows_p5a::ROWS,
+    crate::protocol_rows_p5f::ROWS,
+];
 
 /// The rows not ported yet and the slice that ports each (D-023 as amended on 2026-12-08). A
 /// covering row in this table stops `next-action` with `NotImplementedError` naming the slice.
@@ -62,19 +65,6 @@ pub const PENDING_ROWS: &[(&str, &str)] = &[
     ("35", "P5d"),
     ("35a", "P5d"),
     ("36", "P5d"),
-    ("37", "P5f"),
-    ("38", "P5f"),
-    ("38a", "P5f"),
-    ("38b", "P5f"),
-    ("38c", "P5f"),
-    ("38d", "P5f"),
-    ("38e", "P5f"),
-    ("38f", "P5f"),
-    ("38g", "P5f"),
-    ("38h", "P5f"),
-    ("38i", "P5f"),
-    ("39", "P5f"),
-    ("40", "P5f"),
 ];
 
 /// The predicate of `row_id`; a row not ported yet is `NotImplementedError: workflow_protocol.
