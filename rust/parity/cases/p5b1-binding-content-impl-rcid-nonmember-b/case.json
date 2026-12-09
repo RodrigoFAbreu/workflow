@@ -1,0 +1,31 @@
+{
+  "id": "p5b1-binding-content-impl-rcid-nonmember-b",
+  "kind": "function",
+  "description": "content-impl-rcid-nonmember-b",
+  "function": {
+    "python": "parity_wrappers.p5b1_assert_apply_review_feedback_binding",
+    "rust_op": "pure_state.assert_apply_review_feedback_binding",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "repo",
+    {
+      "work_item_id": "w",
+      "governing_workflow_version": "2.2",
+      "phase": "APPLYING_REVIEW_FEEDBACK",
+      "base_commit": "0123456789abcdef0123456789abcdef01234567",
+      "plan_revision": 3,
+      "state_revision": 5
+    },
+    "w"
+  ],
+  "kwargs": {
+    "stage": "implementation",
+    "feedback_content": "# Review feedback\n\nStatus: REVISE\nWork item: w\nReviewed review_content_id: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n\n## Findings\n\n- one finding\n"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

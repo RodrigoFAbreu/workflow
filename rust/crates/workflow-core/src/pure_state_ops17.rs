@@ -1,7 +1,7 @@
 //! The parity-harness operations of slice R1 (the gate-evidence recorders of
 //! `workflow_state.py`, step 6): the `pure_state.<function>` ops of `workflow-core-parity-shim`,
-//! dispatched from `pure_state_ops15`, which hands on to this module, the end of the chain, any
-//! name it does not know, with the unstripped name. The Python wrappers are the `ps17_*`
+//! dispatched from `pure_state_ops15`, which hands on to this module any name it does not know,
+//! with the unstripped name; this module hands its own unknown names on to `pure_state_ops16`. The Python wrappers are the `ps17_*`
 //! functions of `rust/parity/adapters/parity_wrappers.py`.
 //!
 //! Both ops run the `setup` steps (slice GP-2's) in the working directory, then the call against
@@ -47,7 +47,7 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
     let pr = match name {
         "record_functional_evidence" => false,
         "record_pr_fact" => true,
-        _ => return Ok(None),
+        _ => return crate::pure_state_ops16::call(name, c),
     };
     let root: PathBuf = py_normalize(Path::new(c.string(Some(0), "repo_root")?));
     let git = SystemGit::default();

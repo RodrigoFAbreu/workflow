@@ -1,0 +1,23 @@
+{
+  "id": "p5b1-applyplan-item-wrong-int-block",
+  "kind": "function",
+  "description": "item-wrong-int-block",
+  "function": {
+    "python": "parity_wrappers.p5b1_assert_apply_plan_review_feedback",
+    "rust_op": "pure_state.assert_apply_plan_review_feedback",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    0,
+    "w"
+  ],
+  "kwargs": {
+    "feedback_content": "# Review feedback\n\nStatus: BLOCK\nWork item: w\nReviewed review_content_id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n\n## Findings\n\n- one finding\n",
+    "publication_status": "PUBLISHED_UNBOUND"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

@@ -1,7 +1,7 @@
 //! The parity-harness operations of slice 5q (the plan-revision publication of
 //! `workflow_state.py`): the `pure_state.<function>` ops of `workflow-core-parity-shim`,
 //! dispatched from `pure_state_ops14` with the unstripped name; any other name is handed on to
-//! `pure_state_ops17`, the end of the chain. The Python wrappers are the `ps15_*` functions of `rust/parity/adapters/parity_wrappers.py`.
+//! `pure_state_ops17`. The Python wrappers are the `ps15_*` functions of `rust/parity/adapters/parity_wrappers.py`.
 //!
 //! Both ops answer `{same, state}`: `same` is Python's `result is state` (an idempotent
 //! publication returns the input itself), `state` the returned state as `json.dumps(state,
