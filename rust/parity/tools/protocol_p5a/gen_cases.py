@@ -352,7 +352,7 @@ ona("rejected", state(wi=item("AWAITING_EXTERNAL_PLAN_REVIEW", "1")), inp=REJECT
 ona("inconsistent", state(wi=item("AMENDING_PLAN", "2.2", plan_review_binding=BOUND)))
 ona("active-terminal-state-invalid", state(wi=item("MILESTONE_COMPLETE", "2.2")))
 ona("unported-row-p5f", state(active=None, wi=item("MILESTONE_COMPLETE", "2.2")), "wi", skip_rust="P5f")
-ona("unported-row-p5e", state(wi=item("IMPLEMENTING", "2.2")), skip_rust="P5e")
+ona("unported-row-p5e", state(wi=item("IMPLEMENTING", "2.2")))  # row 22 since slice P5e
 ona("root-subdir", None, inp={"sub/" + STATE: dumps(state(wi=item())), "sub/keep": ""}, repo=None)
 
 # ================================================================== evaluate_catalogue

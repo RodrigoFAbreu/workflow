@@ -1503,7 +1503,10 @@ case's row is checked against the frozen Python when it is generated.
 Cases `protocol-p5e-<family>-<label>`: `decide` (every pair, each row's match and pass at each pair it
 covers, each condition function's branches, malformed and type-confused fields, the calls that refuse
 or raise, the snapshot), `evaluate` (the `(row, function)` calls reached), `op-next-action` and
-`e2e`. No case is `rust-missing`: every chain these phases start ends at a row of this slice.
+`e2e`. No case is `rust-missing`: every chain these phases start ends at a row of this slice. Slice
+P5a's `protocol-p5a-op-next-action-unported-row-p5e` (an `IMPLEMENTING` item at `"2.2"`) now runs its
+Rust side (row 22, PASS; its generator line no longer marks it); the other four `rust-missing` P5a cases
+wait for slices P5d and P5f.
 
 The domain: P5a's (any decoded state with Python's value semantics, the work item id a `str`). The
 condition values are the native functions' own: the rows read `implementing_entry_status`'s and the
