@@ -1,0 +1,149 @@
+{
+  "id": "protocol-p5a-context-call-row-38",
+  "kind": "function",
+  "description": "row-38",
+  "function": {
+    "python": "parity_wrappers.p5a_context_call",
+    "rust_op": "protocol._Context.call",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "active_work_item_id": "wi",
+      "work_items": {
+        "wi": {
+          "work_item_type": "process",
+          "work_item_kind": "process",
+          "work_item_id": "wi",
+          "parent_work_item_id": null,
+          "governing_workflow_version": "2.2",
+          "phase": "PLANNING",
+          "checkpoints": {},
+          "plan_review_stages": null,
+          "plan_revision": 1,
+          "state_revision": 1,
+          "base_commit": "0000000000000000000000000000000000000000"
+        }
+      }
+    },
+    "wi",
+    [
+      {
+        "row": "38",
+        "function": "resolve_feedback_dir",
+        "answer": {
+          "value": {
+            "n": 0
+          }
+        }
+      },
+      {
+        "row": "38",
+        "function": "resolve_feedback_dir",
+        "answer": {
+          "value": "again"
+        }
+      },
+      {
+        "row": "38",
+        "function": "resolve_feedback_dir",
+        "answer": {
+          "raise": {
+            "class": "CorruptJsonError",
+            "message": "undeclared"
+          }
+        },
+        "key": "undeclared"
+      },
+      {
+        "row": "38",
+        "function": "resolve_feedback_dir",
+        "answer": {
+          "raise": {
+            "class": "ValueError",
+            "message": "builtin"
+          }
+        },
+        "key": "builtin"
+      },
+      {
+        "memo_value": "resolve_feedback_dir"
+      },
+      {
+        "memo_value": "resolve_feedback_dir",
+        "key": "undeclared"
+      },
+      {
+        "row": "38",
+        "function": "assert_functional_review_not_already_consumed",
+        "answer": {
+          "value": {
+            "n": 1
+          }
+        }
+      },
+      {
+        "row": "38",
+        "function": "assert_functional_review_not_already_consumed",
+        "answer": {
+          "value": "again"
+        }
+      },
+      {
+        "row": "38",
+        "function": "assert_functional_review_not_already_consumed",
+        "answer": {
+          "raise": {
+            "class": "FunctionalReviewAlreadyAppliedError",
+            "message": "declared 0"
+          }
+        },
+        "key": "k0"
+      },
+      {
+        "row": "38",
+        "function": "assert_functional_review_not_already_consumed",
+        "answer": {
+          "raise": {
+            "class": "CorruptJsonError",
+            "message": "undeclared"
+          }
+        },
+        "key": "undeclared"
+      },
+      {
+        "row": "38",
+        "function": "assert_functional_review_not_already_consumed",
+        "answer": {
+          "raise": {
+            "class": "ValueError",
+            "message": "builtin"
+          }
+        },
+        "key": "builtin"
+      },
+      {
+        "memo_value": "assert_functional_review_not_already_consumed"
+      },
+      {
+        "memo_value": "assert_functional_review_not_already_consumed",
+        "key": "undeclared"
+      },
+      {
+        "row": "38",
+        "function": "load_config",
+        "answer": {
+          "value": 1
+        }
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

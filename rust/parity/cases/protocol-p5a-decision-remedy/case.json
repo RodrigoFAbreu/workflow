@@ -1,0 +1,23 @@
+{
+  "id": "protocol-p5a-decision-remedy",
+  "kind": "function",
+  "description": "remedy",
+  "function": {
+    "python": "parity_wrappers.p5a_decision",
+    "rust_op": "protocol._decision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    "3",
+    "c"
+  ],
+  "kwargs": {
+    "remedy": "do it"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

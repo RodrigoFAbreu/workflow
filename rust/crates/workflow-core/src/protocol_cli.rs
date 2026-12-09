@@ -10,10 +10,11 @@
 //! ensure_ascii=False)`) plus a newline.
 //!
 //! Wired operations: `describe` (slice P1), `verify` (P3), `resolve-artifact` (P4) and
-//! `record-external-result` (P7). The parse of `next-action` and `reconcile` is complete; past a
-//! successful parse and the `--repo-root` check their operation is not ported yet, and the
-//! answer is the `internal_error` envelope of a `NotImplementedError` naming the slice that
-//! ports it (never an answer that could pass for Python's).
+//! `next-action` (P5a: a catalogue row not ported yet stops it with a `NotImplementedError`
+//! naming the row's slice, see `protocol_rows`) and `record-external-result` (P7). The parse of
+//! `reconcile` is complete; past a successful parse and the `--repo-root` check its operation is
+//! not ported yet, and the answer is the `internal_error` envelope of a `NotImplementedError`
+//! naming the slice that ports it (never an answer that could pass for Python's).
 
 use std::path::{Path, PathBuf};
 
@@ -30,6 +31,7 @@ use crate::protocol_helpers::{
     code_for_workflow_exception, is_workflow_error, native_of_error, ProtocolError, Raised,
 };
 use crate::protocol_lookup::op_describe;
+use crate::protocol_next::{op_next_action, NextActionEnv};
 use crate::protocol_record::{op_record_external_result, RecordSeams};
 use crate::protocol_verify::op_verify;
 use crate::pyargparse::{self, Arg, ArgValue, ArgumentParser, FormatEnv, Namespace, ParseError};
@@ -299,7 +301,16 @@ fn dispatch(
             op_resolve_artifact(seams.git, repo_root, &text("kind"), &text("work_item"))
                 .map_err(from_raised)
         }
-        "next-action" => Err(Failure::Internal(not_ported("op_next_action", "P5"))),
+        "next-action" => {
+            let env = NextActionEnv::new(seams.git, seams.temp);
+            op_next_action(
+                env,
+                repo_root,
+                &text("work_item"),
+                &text("expect_state_identity"),
+            )
+            .map_err(from_raised)
+        }
         "reconcile" => Err(Failure::Internal(not_ported("op_reconcile", "P6"))),
         "record-external-result" => {
             let run_ref = match args.get("run_ref") {
@@ -592,21 +603,14 @@ mod tests {
     }
 
     #[test]
-    fn the_unported_operations_fail_loudly() {
-        for (op, extra) in [
-            ("next-action", vec![]),
-            ("reconcile", vec!["--decision", "d"]),
-        ] {
-            let mut v = vec![op];
-            v.extend(extra);
-            let (body, status) = call(&v);
-            assert_eq!(status, 1, "{op}");
-            assert_eq!(body["error"]["code"], "internal_error");
-            assert!(body["error"]["message"]
-                .as_str()
-                .unwrap()
-                .starts_with("NotImplementedError: workflow_protocol.op_"));
-        }
+    fn the_unported_operation_fails_loudly() {
+        let (body, status) = call(&["reconcile", "--decision", "d"]);
+        assert_eq!(status, 1);
+        assert_eq!(body["error"]["code"], "internal_error");
+        assert_eq!(
+            body["error"]["message"],
+            "NotImplementedError: workflow_protocol.op_reconcile is not ported (step 6, slice P6)"
+        );
     }
 
     #[test]

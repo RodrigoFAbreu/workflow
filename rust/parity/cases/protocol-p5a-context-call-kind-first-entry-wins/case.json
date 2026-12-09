@@ -1,0 +1,84 @@
+{
+  "id": "protocol-p5a-context-call-kind-first-entry-wins",
+  "kind": "function",
+  "description": "kind-first-entry-wins",
+  "function": {
+    "python": "parity_wrappers.p5a_context_call",
+    "rust_op": "protocol._Context.call",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "active_work_item_id": "wi",
+      "work_items": {
+        "wi": {
+          "work_item_type": "process",
+          "work_item_kind": "process",
+          "work_item_id": "wi",
+          "parent_work_item_id": null,
+          "governing_workflow_version": "2.2",
+          "phase": "PLANNING",
+          "checkpoints": {},
+          "plan_review_stages": null,
+          "plan_revision": 1,
+          "state_revision": 1,
+          "base_commit": "0000000000000000000000000000000000000000"
+        }
+      }
+    },
+    "wi",
+    [
+      {
+        "row": "7a",
+        "function": "assert_apply_review_feedback_binding",
+        "answer": {
+          "raise": {
+            "class": "MissingRequiredBundleFileError",
+            "message": "g"
+          }
+        }
+      },
+      {
+        "row": "7a",
+        "function": "assert_apply_review_feedback_binding",
+        "answer": {
+          "raise": {
+            "class": "FeedbackBundleMismatchError",
+            "message": "a"
+          }
+        },
+        "key": "2"
+      },
+      {
+        "row": "8a",
+        "function": "assert_apply_review_feedback_binding",
+        "answer": {
+          "raise": {
+            "class": "FeedbackBundleMismatchError",
+            "message": "b"
+          }
+        },
+        "key": "3"
+      },
+      {
+        "row": "8a",
+        "function": "assert_apply_review_feedback_binding",
+        "answer": {
+          "raise": {
+            "class": "FeedbackContentMismatchError",
+            "message": "c"
+          }
+        },
+        "key": "4"
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

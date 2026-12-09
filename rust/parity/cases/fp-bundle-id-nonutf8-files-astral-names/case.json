@@ -1,0 +1,30 @@
+{
+  "id": "fp-bundle-id-nonutf8-files-astral-names",
+  "kind": "function",
+  "description": "names U+FFFF and U+1F600: code-point order, not UTF-16 order",
+  "function": {
+    "python": "parity_wrappers.fp_compute_bundle_id_files",
+    "rust_op": "fingerprint.compute_bundle_id_files",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "rel": "MANIFEST.md",
+        "content": "m\n"
+      },
+      {
+        "rel": "￿",
+        "content": "1\n"
+      },
+      {
+        "rel": "😀",
+        "content": "2\n"
+      }
+    ]
+  ],
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,23 @@
+{
+  "id": "protocol-p5a-gate-blocked-cause-list",
+  "kind": "function",
+  "description": "cause-list",
+  "function": {
+    "python": "parity_wrappers.p5a_gate_blocked",
+    "rust_op": "protocol._gate_blocked",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "cause": [
+        "a"
+      ]
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

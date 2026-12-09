@@ -1,0 +1,36 @@
+{
+  "id": "protocol-p5a-evaluate-no-item-refused",
+  "kind": "function",
+  "description": "no-item-refused",
+  "function": {
+    "python": "parity_wrappers.p5a_evaluate_catalogue",
+    "rust_op": "protocol.evaluate_catalogue",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "active_work_item_id": null,
+      "work_items": {}
+    },
+    null
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "commit\n",
+        "files": {
+          "f-base": "base\n"
+        }
+      }
+    ]
+  }
+}

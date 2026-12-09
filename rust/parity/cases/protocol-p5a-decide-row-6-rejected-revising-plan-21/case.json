@@ -1,0 +1,49 @@
+{
+  "id": "protocol-p5a-decide-row-6-rejected-revising-plan-21",
+  "kind": "function",
+  "description": "row-6-rejected-revising-plan-21",
+  "function": {
+    "python": "parity_wrappers.p5a_decide",
+    "rust_op": "protocol.decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "active_work_item_id": "wi",
+      "work_items": {
+        "wi": {
+          "work_item_type": "process",
+          "work_item_kind": "process",
+          "work_item_id": "wi",
+          "parent_work_item_id": null,
+          "governing_workflow_version": "2.1",
+          "phase": "REVISING_PLAN",
+          "checkpoints": {},
+          "plan_review_stages": null,
+          "plan_revision": 1,
+          "state_revision": 1,
+          "base_commit": "0000000000000000000000000000000000000000"
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "commit\n",
+        "files": {
+          "f-base": "base\n"
+        }
+      }
+    ]
+  }
+}

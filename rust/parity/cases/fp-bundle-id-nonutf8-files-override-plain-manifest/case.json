@@ -1,0 +1,27 @@
+{
+  "id": "fp-bundle-id-nonutf8-files-override-plain-manifest",
+  "kind": "function",
+  "description": "a non-executable MANIFEST.md with an override",
+  "function": {
+    "python": "parity_wrappers.fp_compute_bundle_id_files",
+    "rust_op": "fingerprint.compute_bundle_id_files",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "rel": "MANIFEST.md",
+        "content": "m\n"
+      },
+      {
+        "rel": "a.txt",
+        "content": "a\n"
+      }
+    ],
+    "other\n"
+  ],
+  "env": {},
+  "normalize": []
+}

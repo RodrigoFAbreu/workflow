@@ -1,0 +1,41 @@
+{
+  "id": "protocol-p5a-context-method-regenerate-revision-false",
+  "kind": "function",
+  "description": "regenerate-revision-false",
+  "function": {
+    "python": "parity_wrappers.p5a_context_method",
+    "rust_op": "protocol._Context.method",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "active_work_item_id": "wi",
+      "work_items": {
+        "wi": {
+          "work_item_type": "process",
+          "work_item_kind": "process",
+          "work_item_id": "wi",
+          "parent_work_item_id": null,
+          "governing_workflow_version": "2.2",
+          "phase": "PLANNING",
+          "checkpoints": {},
+          "plan_review_stages": null,
+          "plan_revision": 1,
+          "state_revision": 1,
+          "base_commit": "0000000000000000000000000000000000000000",
+          "implementation_revision": false
+        }
+      }
+    },
+    "wi",
+    "regenerate_implementation_command"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
