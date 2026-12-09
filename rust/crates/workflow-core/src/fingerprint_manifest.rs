@@ -12,17 +12,18 @@
 //! [`crate::pyfmt::is_decimal`]). `int()` of such digits is [`crate::pyfmt::int_of_digits`]. See
 //! `docs/FINGERPRINT_IO.md`.
 
-use std::collections::BTreeMap;
 use std::path::Path;
 
 use serde_json::{Map, Value};
 
 use crate::errors::WorkflowError;
-use crate::fingerprint::{bundle_entry, finish_bundle_id, owner_executable, Fallible};
+use crate::fingerprint::{
+    bundle_entry, finish_bundle_id, owner_executable, BundleEntries, BundleKey, Fallible,
+};
 use crate::fingerprint_constants as c;
 use crate::pyfmt::os::{
-    path_text, py_is_dir, py_is_file, py_is_symlink, py_join, py_path_sort_key, py_rglob_star,
-    read_bytes, read_text, ReadTextFail,
+    path_text, py_is_dir, py_is_file, py_is_symlink, py_join, py_normalize, py_path_sort_key,
+    py_rglob_star, read_bytes, read_text, ReadTextFail,
 };
 use crate::pyfmt::{
     int_of_digits, is_decimal, is_space, py_repr_list, py_repr_str, py_repr_value, py_str_value,
@@ -264,17 +265,22 @@ pub fn assert_test_results_consistent_with_plan_review_request(
 /// `compute_bundle_id(bundle_dir, *, manifest_content_override=None)`: the digest and the
 /// `{rel: {"mode", "sha256"}}` entries of every regular file below `bundle_dir`. The walk is
 /// `sorted(bundle_dir.rglob("*"))` (ordered by path parts), and each file is read, normalised and
-/// checked before the next is looked at, so the first failing file decides the error.
+/// checked before the next is looked at, so the first failing file decides the error. An entry is
+/// keyed by the code points of Python's surrogate-escaped `rel` ([`BundleKey`]), so a name that
+/// is not UTF-8 hashes as Python hashes it; `rel` in an `UnsupportedPathTypeError` message is
+/// the `str()` text, a byte that is not UTF-8 shown as `\udcXX` (`DIV-NONUTF8-PATH-STR`).
 pub fn compute_bundle_id(
     bundle_dir: &Path,
     manifest_content_override: Option<&[u8]>,
-) -> Fallible<(String, Value)> {
+) -> Fallible<(String, BundleEntries)> {
+    use std::os::unix::ffi::OsStrExt;
     let mut walked = py_rglob_star(bundle_dir);
     walked.sort_by_key(|p| py_path_sort_key(p));
-    let mut entries: BTreeMap<String, Value> = BTreeMap::new();
+    let mut entries = BundleEntries::new();
     for relative in walked {
         let full = py_join(bundle_dir, &relative);
         let rel = path_text(&relative);
+        let key = BundleKey::from_os_bytes(py_normalize(&relative).as_os_str().as_bytes());
         if py_is_symlink(&full) {
             return Err(err("UnsupportedPathTypeError", rel));
         }
@@ -290,12 +296,12 @@ pub fn compute_bundle_id(
                 .map_err(|e| crate::pyfmt::os::oserror(&e, Some(&full), None))?;
             owner_executable(i64::from(meta.mode()))
         };
-        let content = match (rel.as_str(), manifest_content_override) {
-            (c::MANIFEST_FILENAME, Some(over)) => over.to_vec(),
+        let content = match (key.as_text().as_deref(), manifest_content_override) {
+            (Some(c::MANIFEST_FILENAME), Some(over)) => over.to_vec(),
             _ => read_bytes(&full).map_err(|f| f.exception(&full))?,
         };
-        let entry = bundle_entry(&rel, mode, content)?;
-        entries.insert(rel, entry);
+        let entry = bundle_entry(&key, mode, content)?;
+        entries.insert(key, entry);
     }
     finish_bundle_id(entries, manifest_content_override)
 }
@@ -627,9 +633,109 @@ mod tests {
         fs::remove_file(d.join("CHANGED_FILES.txt")).unwrap();
         let (digest, entries) = compute_bundle_id(&d, None).unwrap();
         assert_eq!(digest.len(), 64);
-        assert_eq!(entries.as_object().unwrap().len(), 3);
+        assert_eq!(entries.len(), 3);
         let (with_override, _) = compute_bundle_id(&d, Some(b"other\n")).unwrap();
         assert_ne!(with_override, digest);
+    }
+
+    /// Writes a file whose name is given as raw bytes (not necessarily UTF-8).
+    fn put_raw(root: &Path, rel: &[u8], content: &[u8]) {
+        use std::os::unix::ffi::OsStrExt;
+        let p = root.join(std::ffi::OsStr::from_bytes(rel));
+        fs::create_dir_all(p.parent().unwrap()).unwrap();
+        fs::write(&p, content).unwrap();
+    }
+
+    fn keys(entries: &BundleEntries) -> Vec<Vec<u32>> {
+        entries.keys().map(|k| k.code_points().to_vec()).collect()
+    }
+
+    fn units(s: &str) -> Vec<u32> {
+        s.chars().map(u32::from).collect()
+    }
+
+    // The digests below were computed by Python's `compute_bundle_id` over the same trees.
+    #[test]
+    fn bundle_id_keys_a_name_that_is_not_utf8_by_its_surrogate_escape() {
+        let d = scratch("nonutf8");
+        put(&d, "MANIFEST.md", "m\n");
+        put_raw(&d, b"\xff", b"raw\n");
+        put_raw(&d, b"\\udcff", b"literal\n");
+        let (digest, entries) = compute_bundle_id(&d, None).unwrap();
+        assert_eq!(
+            digest,
+            "096b799c96a9528c40d78b13889da9b17651caa14984272d8bb0d179b4e78792"
+        );
+        assert_eq!(
+            keys(&entries),
+            [units("MANIFEST.md"), units("\\udcff"), vec![0xdcff]]
+        );
+        assert_eq!(entries.keys().nth(2).unwrap().as_text(), None);
+        put_raw(&d, b"\\udcff", b"literal, changed\n");
+        let (changed, _) = compute_bundle_id(&d, None).unwrap();
+        assert_eq!(
+            changed,
+            "35fa678d1bdb6f8a631a7b9192e5ab296d820caa160e55777ea7b8d569f64795"
+        );
+    }
+
+    #[test]
+    fn bundle_id_orders_keys_by_code_point() {
+        let d = scratch("order");
+        put(&d, "MANIFEST.md", "m\n");
+        put(&d, "\u{d7ff}", "1\n");
+        put_raw(&d, b"\xff", b"2\n");
+        put(&d, "\u{e000}", "3\n");
+        put(&d, "\u{1f600}", "4\n");
+        put_raw(&d, b"\x80", b"5\n");
+        let (digest, entries) = compute_bundle_id(&d, None).unwrap();
+        assert_eq!(
+            digest,
+            "a14c36a6c524bdb0cca2f8ae6d6070c11549c6dcde7f773602728277f753438d"
+        );
+        let firsts: Vec<u32> = keys(&entries)[1..].iter().map(|k| k[0]).collect();
+        assert_eq!(firsts, [0xd7ff, 0xdc80, 0xdcff, 0xe000, 0x1f600]);
+    }
+
+    #[test]
+    fn bundle_id_of_a_run_of_bytes_and_a_nested_name() {
+        let d = scratch("run");
+        put(&d, "MANIFEST.md", "m\n");
+        put_raw(&d, b"a\x80\x81b", b"x\n");
+        assert_eq!(
+            compute_bundle_id(&d, None).unwrap().0,
+            "f063045eadc01cc2eff2f3d7cf347666d7efa3babb11e95297ade4464f2750bc"
+        );
+        let d = scratch("nested");
+        put(&d, "MANIFEST.md", "m\n");
+        put_raw(&d, b"d\xff/f", b"x\n");
+        let (digest, entries) = compute_bundle_id(&d, None).unwrap();
+        assert_eq!(
+            digest,
+            "6da911132ba1f46ecc3a8bb47fd36ee2ae84f1166d613aee1ca29f991f6e9e21"
+        );
+        assert_eq!(keys(&entries)[1], [0x64, 0xdcff, 0x2f, 0x66]);
+    }
+
+    #[test]
+    fn a_foreign_field_names_the_entry_by_its_repr() {
+        let field = format!("bundle_id: {}\n", "a".repeat(64));
+        let d = scratch("foreign-byte");
+        put(&d, "MANIFEST.md", "m\n");
+        put_raw(&d, b"\xff.md", field.as_bytes());
+        let e = compute_bundle_id(&d, None).unwrap_err();
+        assert_eq!(
+            e.frame_text(),
+            r"ForeignBundleIdFieldError: ('\udcff.md', [0])"
+        );
+        let d = scratch("foreign-literal");
+        put(&d, "MANIFEST.md", "m\n");
+        put_raw(&d, b"\\udcff.md", field.as_bytes());
+        let e = compute_bundle_id(&d, None).unwrap_err();
+        assert_eq!(
+            e.frame_text(),
+            r"ForeignBundleIdFieldError: ('\\udcff.md', [0])"
+        );
     }
 
     #[test]

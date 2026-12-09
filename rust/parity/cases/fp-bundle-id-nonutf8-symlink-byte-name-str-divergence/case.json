@@ -1,0 +1,20 @@
+{
+  "id": "fp-bundle-id-nonutf8-symlink-byte-name-str-divergence",
+  "kind": "function",
+  "description": "a symlink named 0xff: UnsupportedPathTypeError shows str(rel), the \\udcXX text in Rust",
+  "function": {
+    "python": "parity_wrappers.fp_compute_archived_bundle_id",
+    "rust_op": "fingerprint.compute_archived_bundle_id",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "arc.tar.gz",
+    ".scr-tmp"
+  ],
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "defect": "DIV-NONUTF8-PATH-STR"
+}
