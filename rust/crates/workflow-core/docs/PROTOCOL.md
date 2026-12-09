@@ -2521,3 +2521,145 @@ Run each under the D-013 memory cap with `TMPDIR` and every output outside the r
   runs the registry and boundary tests (a kill `test:<name>`).
 - `fuzz.py FAMILY N SEED` (FAMILY `decide`, `steps`; N at most 20,000) needs the debug shim; wrap it in
   `timeout`.
+
+## Slice P5d: the v1/2.1 external review and `APPLYING_REVIEW_FEEDBACK` rows of `next-action`
+
+Reference: Workflow 2.29.22, `scripts/workflow_protocol.py` lines 995-1013 (`_Context.B`,
+`_Context.bundle_binding_accepts`), 1386-1444 (rows 16a, 17, 18, 19, 20, 20a, 21 and the helpers
+`_v1_plan_fb`, `_v1_applied_revise`), 1554-1593 (rows 30a, 31, 31a, 32, `_v1_implementation_fb`,
+`_v1_pinned`) and 1617-1641 (rows 35a, 36), their `CONDITION_CALLS` and catalogue entries (1993-1999,
+2022-2036). One hand-written module, `src/protocol_rows_p5d.rs`, added by P5a's recipe ("Extension
+points"): its `ROWS` table appended to `protocol_rows::ROW_TABLES` after P5c's, its ids removed from
+`PENDING_ROWS`, an `impl Context` block for `B` and `bundle_binding_accepts`.
+
+Rows 33, 34 and 35 call `technical_gate`, which slice P5e ports; they stay in `PENDING_ROWS` (still
+named `P5d`, with a comment) and land once P5e is on `main`. At `AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW`
+on `"1"`/`"2.1"` the evaluation therefore answers at rows 6, 30a, 31, 31a or 32 and otherwise stops at
+row 33 with its `NotImplementedError` (`tests/protocol_rows_p5d.rs` pins both).
+
+| Python | Rust | notes |
+|---|---|---|
+| `_Context.B(stage)` | `Context::bundle(stage)` | the bundle directory resolved outside the call (`resolve_bundle_dir` with `stage="plan"` for the `str` `"plan"`, the compatibility rule for any other stage; its refusal propagates), then `compute_bundle_id(repo_root / dir)[0]` through `ctx.call(_B, key=stage)`, memoized per stage |
+| `_Context.bundle_binding_accepts(stage)` | `Context::bundle_binding_accepts(stage)` | Python's order: `fb()` (P5b-2's accessor), not present is `False`; **B**, not ok is `False`; then `assert_feedback_matches_bundle` (memoized under no key) over `parse_review_feedback_binding_fields(fb["text"])`, **B**, the item's `base_commit` (subscripted inside the thunk: absent is `KeyError`, raised) and the id, through `feedback::assert_feedback_matches_bundle_value` (Python's `!=` on the decoded value) |
+| `_v1_plan_fb`, `_v1_implementation_fb`, `_v1_applied_revise`, `_v1_pinned` | same names, `pub` | the pins test is `pure_state::gate_reach::is_technical_review_block_pinned` over **B**'s value |
+| `_row_16a`, `_row_30a` | `row_16a`, `row_30a` | a declared guard (`MissingRequiredBundleFileError`): `bundle_unverified` with `str(error)`; the remedies subscript `base_commit` (16a) or use P5a's `regenerate_implementation_command` (30a) |
+| `_row_17`, `_row_18`, `_row_32` | same | a current verdict with `Status: BLOCK` / `REVISE` (`==`) |
+| `_row_19`, `_row_20`, `_row_20a` | same | P5c's `Context::plan_gate` (native `plan_approval_gate_status`), called only when the earlier operands hold (Python's short-circuit, so `reached` matches); `reachable` truth-tested; 20a is `gate_blocked` with the remedy `resolve <cause>, ...` and the alternative `plan.review.external` with `satisfied_by` |
+| `_row_21` | `row_21` | unconditional, `satisfied_by` `plan_review_verdict` |
+| `_row_31`, `_row_31a` | same | the pins read even when not current (31), the code by the status; 31a reads the verdict pair then the pins, `satisfied_by` `implementation_review_verdict` |
+| `_row_35a` | `row_35a` | no verdict for the item (`repr` of the named work item and the id), else slice P5b-1's `assert_apply_review_feedback_binding(..., stage="implementation", ...)`; its five declared classes split into `bundle_unverified` (`MissingRequiredBundleFileError`, `ReviewBundleManifestMismatchError`) and `review_feedback_not_current`, each `"<Class>: <message>"` |
+| `_row_36` | `row_36` | unconditional |
+
+P5c's accessors used: `Context::plan_gate` only (its `effective`, `gate_mode`, `gate_evaluation`,
+`policy_object` and `content_current` are not read by these rows). P5b-2's: `Context::fb`. No new
+seam, no canned answer: the plan gate, the bundle digest (exact since #384), the pins and the binding
+are native, so PHASE0's canned seams for rows 19, 20 and 20a are not needed (the gate statuses were
+ported by slice 5f before this slice).
+
+What reaches IO or git: `fb` (the state file for the layout, the feedback read), the bundle walk,
+the plan gate (the state file, the manifest, `git rev-parse` for the generation check, the bundle
+walk, the feedback read), the binding (P5b-1). Nothing writes.
+
+The boundary moved: `AWAITING_EXTERNAL_PLAN_REVIEW` at `"1"` and `APPLYING_REVIEW_FEEDBACK` at every
+`gv` are answered completely; `tests/protocol_next_boundary.rs` was regenerated. P5a's
+`decide-row-6-marker-dangling` and `decide-row-6-unported-next-row` (rows of this slice) now run
+(PASS); `e2e-unported` and the two `op-next-action-unported-row-*` cases stay `rust-missing`.
+
+### Parity
+
+Shim ops (`src/protocol_ops_p5d.rs`, chained after `protocol_ops_p5b2` at the end of `protocol_ops`'s
+chain): `protocol.p5d_decide` and `protocol.p5d_evaluate_catalogue` (P5b-2's ops under this slice's
+names) and `protocol.p5d_row_steps`: one `_Context` over steps `{row, call, stage}`, `call` one of
+`fb`, `B`, `accepts`, `plan_fb`, `impl_fb`, `applied_revise`, `pinned` and `predicate`, each answering
+its value, its `_ConditionRefused` or its exception, then `reached` and the memo (`compute_bundle_id`
+under each stage, the acceptance, the pins, the plan gate, the binding). Wrappers `p5d_*` appended to
+`parity_wrappers.py` (P5b-2's private temp root and `setup_entries`).
+
+Cases `p5d-<family>-<label>`, generated by rule (`gen_cases.py`), all with `repo_root` `.`, the state
+as the argument and as the state file, and a one-commit repository fixture (its SHA is the item's
+`base_commit` and the generation check's HEAD). Families: `decide`, `steps`, `memo` (steps in orders
+the catalogue never runs: a later row first, undeclared calls, the stage keys and their near misses),
+`evaluate`, `e2e`. A scenario Python decides at row 33, 34 or 35 is not written as a `decide` case
+(`gen_cases.py --drop-boundary` after the recording: 82 of them); its rows run in `steps`.
+
+No divergence.
+
+### Evidence of slice P5d
+
+- **Cases.** The full pre-trim set is 460 (commit "port the v1/2.1 external review and applying rows
+  ..."): `decide` 243, `steps` 186, `memo` 15, `evaluate` 7, `e2e` 9. The grid: every verdict status
+  (`BLOCK`, `REVISE`, `APPROVE`, none) against every binding of the verdict to **B** (current, a stale
+  bundle id, a stale base, each field absent, another item), the plan gate reachable and not (a stale
+  `generation_head`), and at the implementation review the pins (absent, a member, a non-member) at
+  both `gv`s; the bundle (absent, no manifest, a symbolic link, a foreign `bundle_id:` line, flat
+  only, the post-fix stage); the item's `base_commit` (absent, an `int`, `null`, upper case, short,
+  long); near misses of every verdict field and of the pins (case, prefix, suffix, wrong types,
+  malformed pins, order); the feedback file (each layout, absent, empty, a directory, not UTF-8,
+  unreadable, a link, CRLF); at `APPLYING_REVIEW_FEEDBACK` both binding modes and each refusal. Python
+  decides 16a, 17, 18, 19, 20, 20a, 21, 30a, 31 (both codes), 31a, 32, 35a (all three codes),
+  36, and `condition_refused` at 16a, 17, 30a and 35a. `trim.py` keeps 444 (`decide` 229, `steps` 184,
+  `memo` 15, `evaluate` 7, `e2e` 9), all PASS. Tracked paths are UTF-8; `git status --ignored` shows
+  no ignored path under the cases.
+- **Arcs.** `arcs.py` (`sys.monitoring` over `B`, `bundle_binding_accepts`, the four helpers and the
+  13 rows, their thunks included): 274 arcs on the full set, the same 274 on the kept set. Every line
+  and branch direction is reached but one: `bundle_binding_accepts`'s `if not bundle.ok: return
+  False`. Only rows 16a and 30a declare a class for `compute_bundle_id`, and neither declares the
+  feedback parser, so the call that reaches that line refuses (or asserts) first.
+- **Mutants.** 81 Rust mutants (`mutants.py`): structural (the row table swapped or replaced, the
+  slice's table dropped, rows 21 and 36 not matching, row 32 matching unconditionally, each **B**'s
+  stage, the memo keyed wrongly or bypassed, a call under another function's name, a guard error
+  taken for a value, the 35a class split, each row's tests and codes, `_v1_applied_revise`'s operands,
+  the plan gate first or ignored, the alternatives and `satisfied_by`, the shim view's fields, the
+  texts) and value-level (`val-*`: the stage compared case-folded, trimmed or by prefix, the status
+  case-folded, `reachable`, the pins and `present` tested by `null`, the pins and the binding fields
+  compared case-folded or by prefix, the 35a id text). The full set kills 78 and the kept set the
+  same 78. Three survivors are equivalent: `accepts-bundle-error-taken` (the line above),
+  `val-status-casefold` (the verdict parser yields only `APPROVE`, `REVISE`, `BLOCK` or `None`) and
+  `memo-accepts-keyed-by-stage` (the plan and the implementation stage resolve the same directory
+  whenever the plan bundle computes, so the shared acceptance memo answers the same at either stage).
+- **Boundary mutants.** The class `B` (four: a ported row also pending, row 33 answering row 32's
+  predicate, rows 33-35 answering row 21's, row 35 naming P5e) kills no parity case; the registry
+  tests and `tests/protocol_rows_p5d.rs` kill all four.
+- **Differential fuzz.** 20,000 inputs per family, seed 20261212, Python in process against the shim,
+  absolute `repo_root`s, P5a's exact oracle (every `PENDING_ROWS` row patched to raise the registry's
+  error; a JSON answer must also equal the unpatched Python's): `decide` (every row of the slice; 2,498
+  inputs past the boundary at rows 33-35 or another slice's rows) and `steps` (27,797 predicate
+  answers, 1,136 accepting and 2,564 refusing acceptances, 84 pinned bundles): 0 mismatches.
+
+### Python test classes
+
+`TestV1PlanRound` is mirrored by the cases: no feedback (`plan-absent-fb`, row 21), a current REVISE,
+APPROVE and BLOCK (`plan-grid-*-current`, rows 18, 19, 17), the REVISE and BLOCK after the bundle's
+regeneration (`plan-grid-revise-stale-bid`, row 20; `plan-grid-block-stale-bid`, row 21), the moved
+HEAD (`plan-grid-gen-approve-current`, row 20a), stale verdicts (`plan-grid-*-stale-*`,
+`plan-grid-approve-absent-base`) and a missing bundle with its remedy (`plan-absent-bundle`).
+`TestImplementationReviewRowsV1`: a current REVISE and BLOCK (`impl-grid-revise-current-pins-absent`,
+`impl-grid-block-current-pins-absent`, rows 32, 31), a pinned BLOCK edited to REVISE
+(`impl-grid-revise-current-pins-member`, 31 `review_block_pinned`), a pinned BLOCK without a current
+verdict or naming another item (`impl-pins-member-nofb`, `impl-grid-block-nonmember-wi-pins-member`,
+31a) and a missing bundle (`impl-absent-bundle*`, 30a); its APPROVE (row 33), dirty (34) and
+no-verdict and applied-REVISE (35) assertions wait for P5e's `technical_gate`, and the writers it
+drives (the pin, the post-fix republication) for slice P9. `TestApplyingRows`: content-bound REVISE
+variants (`apply-content-bound`, `apply-content-advisory-bid`, row 36), the forgery
+(`apply-content-nonmember-rcid`, 35a `review_feedback_not_current`), a tampered or missing bundle and
+a manifest of another base or stage (`apply-content-manifest-*`, `apply-bundle-absent-*`, 35a
+`bundle_unverified`); its `apply_sequence` and the commits it makes wait for P9. `TestIngestToApplyRouting`'s
+implementation half (row 36) is `apply-content-bound`. `TestNeverWrites`: its `next-action` half at a
+`"1"` plan review and at `APPLYING_REVIEW_FEEDBACK` is `tests/protocol_rows_p5d.rs`; the `reconcile`
+half waits for P6.
+
+### Rerunning the evidence of slice P5d
+
+The tools are in `rust/parity/tools/external_review_p5d/` and read this checkout's installed
+`scripts/`. Run each under the D-013 memory cap with `TMPDIR` and every output outside the
+repository; record with `TMPDIR` unset.
+
+- `gen_cases.py WT OUTDIR` writes the generated set (542 cases), then `parity.py record OUTDIR`, then
+  `gen_cases.py WT OUTDIR --drop-boundary` (82 dropped: 460); `trim.py CASESDIR ARCS.json OUT.txt
+  [--prune] [--mutants MUT.json ...]` writes the ids to keep.
+- `arcs.py CASESDIR OUT.json` traces the function cases.
+- `run_mutants.py CASESDIR WORKDIR OUT.json [mutant ...]` (WORKDIR outside the checkout) applies each
+  mutant of `mutants.py` to a copy, rebuilds the shim and the CLI and runs `parity.py check`; the
+  class `B` also runs the registry, boundary and `protocol_rows_p5d` tests (a kill `test:<name>`).
+- `fuzz.py FAMILY N SEED` (FAMILY `decide`, `steps`; N at most 20,000) needs the debug shim; wrap it in
+  `timeout`.
