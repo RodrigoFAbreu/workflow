@@ -1278,6 +1278,13 @@ mod tests {
             "UnicodeEncodeError: 'utf-8' codec can't encode character '\\udcff' in position 179: \
              surrogates not allowed"
         );
+        // An astral character counts once and the quote's escape twice before the surrogate.
+        let (_, text) = bundle_frame("astral-quote", &[b"\xf0\x9f\x98\x80\"\xff"]);
+        assert_eq!(
+            text,
+            "UnicodeEncodeError: 'utf-8' codec can't encode character '\\udcff' in position 181: \
+             surrogates not allowed"
+        );
         let (_, text) = bundle_frame("run", &[b"a\x80\x81b"]);
         assert_eq!(
             text,

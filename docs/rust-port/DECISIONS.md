@@ -214,3 +214,4 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 ## Notes
 
 - `DIV-NONUTF8-PATH-STR` (the plain `str()` form of a message with a non-UTF-8 path byte; `repr` is exact) is pinned by the unit test `non_utf8_path_bytes_show_as_surrogateescape` until the harness can pass raw-byte arguments; it becomes a parity case then.
+  - Note 2026-12-09: since #384 an archive carries such a name: `fp-bundle-id-nonutf8-symlink-byte-name-str-divergence` pins the `str()` form, and the other `fp-bundle-id-nonutf8-*` cases pin that the bundle id is Python's (`rust/parity/defects.toml`).
