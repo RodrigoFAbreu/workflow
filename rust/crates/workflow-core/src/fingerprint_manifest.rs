@@ -739,6 +739,48 @@ mod tests {
     }
 
     #[test]
+    fn bundle_id_special_names_match_every_code_point() {
+        let field = format!("bundle_id: {}\n", "a".repeat(64));
+        let d = scratch("special-manifest");
+        put(&d, "MANIFEST.md", "m\n");
+        put_raw(&d, b"MANIFEST.md\xff", field.as_bytes());
+        let e = compute_bundle_id(&d, None).unwrap_err();
+        assert_eq!(
+            e.frame_text(),
+            r"ForeignBundleIdFieldError: ('MANIFEST.md\udcff', [0])"
+        );
+        let d = scratch("special-changed");
+        put(&d, "MANIFEST.md", "m\n");
+        put_raw(&d, b"CHANGED_FILES.txt\xff", b"no header\n");
+        assert_eq!(
+            compute_bundle_id(&d, None).unwrap().0,
+            "d22f80be4bd60bebe28d4e2cf3956a91a624ccc9f0b1cd4140cf039a6593ba01"
+        );
+        // The override replaces MANIFEST.md only, never `MANIFEST.md\xff`.
+        let d = scratch("special-override");
+        put(&d, "MANIFEST.md", "m\n");
+        put_raw(&d, b"MANIFEST.md\xff", b"x\n");
+        assert_eq!(
+            compute_bundle_id(&d, Some(b"other\n")).unwrap().0,
+            "3b6b1dda660a65e5c760279fc8056c16dd8072fbfe6f17a8da01bd1eb05a1b8c"
+        );
+    }
+
+    #[test]
+    fn bundle_id_walk_meets_a_surrogate_before_u_e000() {
+        let field = format!("bundle_id: {}\n", "a".repeat(64));
+        let d = scratch("walk-e000");
+        put(&d, "MANIFEST.md", "m\n");
+        put_raw(&d, b"\xff", field.as_bytes());
+        put(&d, "\u{e000}", &field);
+        let e = compute_bundle_id(&d, None).unwrap_err();
+        assert_eq!(
+            e.frame_text(),
+            r"ForeignBundleIdFieldError: ('\udcff', [0])"
+        );
+    }
+
+    #[test]
     fn review_request_statement() {
         let d = scratch("rr");
         let id = Value::String(H64.into());

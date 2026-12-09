@@ -1,0 +1,38 @@
+{
+  "id": "fp-bundle-id-nonutf8-files-astral-and-e000",
+  "kind": "function",
+  "description": "names U+E000, U+FFFD, U+10000 and U+10FFFF",
+  "function": {
+    "python": "parity_wrappers.fp_compute_bundle_id_files",
+    "rust_op": "fingerprint.compute_bundle_id_files",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "rel": "MANIFEST.md",
+        "content": "m\n"
+      },
+      {
+        "rel": "􏿿",
+        "content": "1\n"
+      },
+      {
+        "rel": "",
+        "content": "2\n"
+      },
+      {
+        "rel": "𐀀",
+        "content": "3\n"
+      },
+      {
+        "rel": "�",
+        "content": "4\n"
+      }
+    ]
+  ],
+  "env": {},
+  "normalize": []
+}
