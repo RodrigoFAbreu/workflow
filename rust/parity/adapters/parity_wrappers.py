@@ -4743,11 +4743,7 @@ def p5a_decision(work_item_id, row_id, code, text="", **kwargs):
 # case cannot track because their names are not valid UTF-8 (git on macOS or Windows refuses such a path).
 # Each is created from the hex of its bytes (relative to the case's directory), the function runs, and the
 # entry is removed again, so the recorded tree holds no such name.
-import contextlib as _p5b1_contextlib
-
-
-@_p5b1_contextlib.contextmanager
-def _p5b1_setup_entries(entries):
+def _p5b1_make_entries(entries):
     made = []
     try:
         for entry in entries or ():
@@ -4756,13 +4752,18 @@ def _p5b1_setup_entries(entries):
             with open(path, "wb") as handle:
                 handle.write(entry["content"].encode("utf-8"))
             made.append(path)
-        yield
-    finally:
-        for path in made:
-            try:
-                os.unlink(path)
-            except OSError:
-                pass
+    except BaseException:
+        _p5b1_remove_entries(made)
+        raise
+    return made
+
+
+def _p5b1_remove_entries(made):
+    for path in made:
+        try:
+            os.unlink(path)
+        except OSError:
+            pass
 
 
 def p5b1_assert_apply_plan_review_feedback(work_item, work_item_id, *, feedback_content, publication_status):
@@ -4780,18 +4781,23 @@ def p5b1_apply_review_feedback_binding_selection(repo_root, work_item, work_item
 
 
 def p5b1_assert_apply_review_feedback_binding(repo_root, work_item, work_item_id, *, stage, feedback_content,
-                                              setup_entries=()):
+                                              setup_entries=None):
+    made = _p5b1_make_entries(setup_entries)
     try:
-        with _p5b1_setup_entries(setup_entries):
-            return ws.assert_apply_review_feedback_binding(
-                Path(repo_root), work_item, work_item_id, stage=stage, feedback_content=feedback_content)
+        return ws.assert_apply_review_feedback_binding(
+            Path(repo_root), work_item, work_item_id, stage=stage, feedback_content=feedback_content)
     except Exception as exc:  # noqa: BLE001
         return {"raised": "%s: %s" % (type(exc).__name__, exc), "binding": getattr(exc, "binding", "@unset"),
                 "bundle_id": getattr(exc, "bundle_id", "@unset")}
+    finally:
+        _p5b1_remove_entries(made)
 
 
 def p5b1__content_bound_apply_review_feedback(repo_root, work_item, work_item_id, *, stage, feedback_content,
-                                              setup_entries=()):
-    with _p5b1_setup_entries(setup_entries):
+                                              setup_entries=None):
+    made = _p5b1_make_entries(setup_entries)
+    try:
         return ws._content_bound_apply_review_feedback(
             Path(repo_root), work_item, work_item_id, stage=stage, feedback_content=feedback_content)
+    finally:
+        _p5b1_remove_entries(made)
