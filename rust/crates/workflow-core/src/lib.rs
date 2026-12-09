@@ -70,6 +70,7 @@ pub mod protocol_record;
 pub mod protocol_record_ops;
 pub mod protocol_rows;
 pub mod protocol_rows_p5a;
+pub mod protocol_rows_p5c;
 pub mod protocol_verify;
 pub mod pure_state;
 pub mod pure_state_ops;
