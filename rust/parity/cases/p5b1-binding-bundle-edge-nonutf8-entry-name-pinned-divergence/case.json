@@ -1,0 +1,32 @@
+{
+  "id": "p5b1-binding-bundle-edge-nonutf8-entry-name-pinned-divergence",
+  "kind": "function",
+  "description": "bundle-edge-nonutf8-entry-name-pinned-divergence",
+  "function": {
+    "python": "parity_wrappers.p5b1_assert_apply_review_feedback_binding",
+    "rust_op": "pure_state.assert_apply_review_feedback_binding",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "repo",
+    {
+      "work_item_id": "w",
+      "governing_workflow_version": "1",
+      "phase": "AWAITING_EXTERNAL_PLAN_REVIEW",
+      "base_commit": "0123456789abcdef0123456789abcdef01234567",
+      "plan_revision": 3,
+      "state_revision": 5
+    },
+    "w"
+  ],
+  "kwargs": {
+    "stage": "plan",
+    "feedback_content": "# Review feedback\n\nStatus: REVISE\nWork item: w\nReviewed bundle ID: f525e0deb923eb510f5b6095d7947c77c491a6cf04f0b7981d770d05c52a5403\nReviewed base commit: 0123456789abcdef0123456789abcdef01234567\nReviewed review_content_id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n\n## Findings\n\n- one finding\n"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true,
+  "defect": "DIV-NONUTF8-PATH-STR"
+}

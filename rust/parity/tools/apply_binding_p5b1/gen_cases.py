@@ -39,7 +39,7 @@ SLUG = {"assert_apply_plan_review_feedback": "applyplan", "_apply_review_bundle_
         "_content_bound_apply_review_feedback": "content"}
 
 
-def add(fn, label, args=(), kwargs=None, files=None, chmod=None):
+def add(fn, label, args=(), kwargs=None, files=None, chmod=None, defect=None):
     cid = "p5b1-" + SLUG[fn] + "-" + label
     assert cid not in CASES, cid
     case = {
@@ -49,6 +49,8 @@ def add(fn, label, args=(), kwargs=None, files=None, chmod=None):
     }
     if chmod:
         case["chmod"] = chmod
+    if defect:
+        case["defect"] = defect
     if files is not None:
         INPUTS[cid] = files
     CASES[cid] = case
@@ -691,6 +693,49 @@ content_direct("rcid-absent-manifest-rcid-absent", item(), fb(rcid=None), stage=
 content_direct("rcid-absent-manifest-unbound", item(), fb(rcid=None), stage="implementation",
                files=bundle(SCOPED, manifest(stage="implementation", wid=None))[0])
 content_direct("v1-item", item(gv="1"), fb(), stage="implementation", files=IMPL_SCOPED)
+
+# --- situations no rule above produced (found by the cross-review's mutants)
+# (a) the plan stage never falls back to the shared flat directory, at each of the three call sites
+#     (the selection, the bundle binding and the content binding) over a flat-only plan bundle
+PLAN_FLAT, PLAN_FLAT_BID = bundle(FLAT, manifest())
+select("plan-edge-flat-only-bound", plan_item(), fb(), files=PLAN_FLAT)
+for gl, it in [("", v1_plan()), ("-two-stage", plan_item())]:
+    binding("bundle-edge-plan-stage-flat-only" + gl, it, fb(rbid=PLAN_FLAT_BID, rbase=BASE), files=PLAN_FLAT)
+content_direct("edge-plan-stage-flat-only", plan_item(), fb(), files=PLAN_FLAT)
+# (b) a non-`str` expected value whose `str()` is the manifest's text: `!=` refuses it, a comparison
+#     of `str()` forms would not (the item's `base_commit` as a 40-digit int, in the manifest
+#     comparison, in the base-commit advisory and in the bundle binding; the stage as a stand-in)
+INT40 = 1234567890123456789012345678901234567890
+S40 = str(INT40)
+both("item-base-standin-int-40-digits", plan_item(base=INT40), fb(), files=man_tree(base=S40)[0])
+binding("content-item-base-standin-int-40-digits-impl", item(base=INT40), fb(), stage="implementation",
+        files=bundle(SCOPED, manifest(stage="implementation", rev=None, base=S40))[0])
+both("advisory-rbase-standin-int-40-digits", plan_item(base=INT40), fb(rbase=S40), files=man_tree(base=None)[0])
+binding("bundle-item-base-standin-int-40-digits", v1_plan(base=INT40), fb(rbid=PLAN_BID, rbase=S40),
+        files=PLAN_BUNDLE)
+for sl, s, text in [("standin-one", 1, "1"), ("standin-true", True, "True"), ("falsy-null-text", None, "None"),
+                    ("falsy-zero", 0, "0"), ("wrong-list", ["plan"], "['plan']")]:
+    content_direct("stage-%s-manifest-stage-same-text" % sl, item(), fb(), stage=s,
+                   files=bundle(SCOPED, manifest(stage=text, rev=None))[0])
+# (c) both sides absent (`None == None`): accepted
+content_direct("stage-falsy-null-manifest-stage-absent", item(), fb(), stage=None,
+               files=bundle(SCOPED, manifest(stage=None, rev=None))[0])
+content_direct("edge-direct-legacy-no-rcid-manifest-rcid-absent", plan_item(record=rec("CONSUMED", cons(None))),
+               fb(rcid=None), files=man_tree(rcid=None)[0])
+# (d) the work item id and the stage both differ in the manifest: the id is compared first
+both("manifest-order-wid-and-stage-differ", plan_item(), fb(), files=man_tree(wid="wi-2", stage="implementation")[0])
+# (e) an id ending in a line break against a feedback naming the id without it
+content_direct("id-near-trail-nl-named-without", plan_item(), fb(wid="w"), files=PLAN_BUNDLE, wid="w\n")
+both("id-near-trail-nl-named-without-impl-flat", item(), fb(wid="w"), stage="implementation", files=IMPL_FLAT,
+     wid="w\n")
+
+# --- DIV-NONUTF8-PATH-STR: a bundle entry whose name is not UTF-8 (the byte 0xff, `"\udcff"` here)
+# gives Rust another bundle id; the manifest and the feedback state Python's, the case pins both outputs
+NONUTF8_FILES, NONUTF8_BID = bundle(SCOPED, manifest(),
+                                     {"REVIEW_REQUEST.md": "# Review request\n", "\udcff": "1\n"})
+add("assert_apply_review_feedback_binding", "bundle-edge-nonutf8-entry-name-pinned-divergence",
+    [ROOT, v1_plan(), "w"], kw("plan", fb(rbid=NONUTF8_BID, rbase=BASE)), files=NONUTF8_FILES,
+    defect="DIV-NONUTF8-PATH-STR")
 
 
 def main():
