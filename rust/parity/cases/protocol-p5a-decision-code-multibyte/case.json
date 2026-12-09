@@ -1,0 +1,23 @@
+{
+  "id": "protocol-p5a-decision-code-multibyte",
+  "kind": "function",
+  "description": "code-multibyte",
+  "function": {
+    "python": "parity_wrappers.p5a_decision",
+    "rust_op": "protocol._decision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "é",
+    "40",
+    "é"
+  ],
+  "kwargs": {
+    "text": " "
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

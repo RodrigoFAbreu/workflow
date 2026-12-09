@@ -1,0 +1,194 @@
+{
+  "id": "protocol-p5a-context-call-row-25a",
+  "kind": "function",
+  "description": "row-25a",
+  "function": {
+    "python": "parity_wrappers.p5a_context_call",
+    "rust_op": "protocol._Context.call",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "active_work_item_id": "wi",
+      "work_items": {
+        "wi": {
+          "work_item_type": "process",
+          "work_item_kind": "process",
+          "work_item_id": "wi",
+          "parent_work_item_id": null,
+          "governing_workflow_version": "2.2",
+          "phase": "PLANNING",
+          "checkpoints": {},
+          "plan_review_stages": null,
+          "plan_revision": 1,
+          "state_revision": 1,
+          "base_commit": "0000000000000000000000000000000000000000"
+        }
+      }
+    },
+    "wi",
+    [
+      {
+        "row": "25a",
+        "function": "parse_review_feedback_header",
+        "answer": {
+          "value": {
+            "n": 0
+          }
+        }
+      },
+      {
+        "row": "25a",
+        "function": "parse_review_feedback_header",
+        "answer": {
+          "value": "again"
+        }
+      },
+      {
+        "row": "25a",
+        "function": "parse_review_feedback_header",
+        "answer": {
+          "raise": {
+            "class": "CorruptJsonError",
+            "message": "undeclared"
+          }
+        },
+        "key": "undeclared"
+      },
+      {
+        "row": "25a",
+        "function": "parse_review_feedback_header",
+        "answer": {
+          "raise": {
+            "class": "ValueError",
+            "message": "builtin"
+          }
+        },
+        "key": "builtin"
+      },
+      {
+        "memo_value": "parse_review_feedback_header"
+      },
+      {
+        "memo_value": "parse_review_feedback_header",
+        "key": "undeclared"
+      },
+      {
+        "row": "25a",
+        "function": "approval_review_content_id",
+        "answer": {
+          "value": {
+            "n": 1
+          }
+        }
+      },
+      {
+        "row": "25a",
+        "function": "approval_review_content_id",
+        "answer": {
+          "value": "again"
+        }
+      },
+      {
+        "row": "25a",
+        "function": "approval_review_content_id",
+        "answer": {
+          "raise": {
+            "class": "CorruptJsonError",
+            "message": "undeclared"
+          }
+        },
+        "key": "undeclared"
+      },
+      {
+        "row": "25a",
+        "function": "approval_review_content_id",
+        "answer": {
+          "raise": {
+            "class": "ValueError",
+            "message": "builtin"
+          }
+        },
+        "key": "builtin"
+      },
+      {
+        "memo_value": "approval_review_content_id"
+      },
+      {
+        "memo_value": "approval_review_content_id",
+        "key": "undeclared"
+      },
+      {
+        "row": "25a",
+        "function": "assert_local_generation_matches",
+        "answer": {
+          "value": {
+            "n": 2
+          }
+        }
+      },
+      {
+        "row": "25a",
+        "function": "assert_local_generation_matches",
+        "answer": {
+          "value": "again"
+        }
+      },
+      {
+        "row": "25a",
+        "function": "assert_local_generation_matches",
+        "answer": {
+          "raise": {
+            "class": "WorktreeOrHeadMismatchError",
+            "message": "declared 0"
+          }
+        },
+        "key": "k0"
+      },
+      {
+        "row": "25a",
+        "function": "assert_local_generation_matches",
+        "answer": {
+          "raise": {
+            "class": "CorruptJsonError",
+            "message": "undeclared"
+          }
+        },
+        "key": "undeclared"
+      },
+      {
+        "row": "25a",
+        "function": "assert_local_generation_matches",
+        "answer": {
+          "raise": {
+            "class": "ValueError",
+            "message": "builtin"
+          }
+        },
+        "key": "builtin"
+      },
+      {
+        "memo_value": "assert_local_generation_matches"
+      },
+      {
+        "memo_value": "assert_local_generation_matches",
+        "key": "undeclared"
+      },
+      {
+        "row": "25a",
+        "function": "load_config",
+        "answer": {
+          "value": 1
+        }
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

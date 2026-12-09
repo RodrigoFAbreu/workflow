@@ -1,0 +1,23 @@
+{
+  "id": "protocol-p5a-decision-row-7-own-action",
+  "kind": "function",
+  "description": "row-7-own-action",
+  "function": {
+    "python": "parity_wrappers.p5a_decision",
+    "rust_op": "protocol._decision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    "7",
+    "plan_needs_authoring"
+  ],
+  "kwargs": {
+    "text": "t"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

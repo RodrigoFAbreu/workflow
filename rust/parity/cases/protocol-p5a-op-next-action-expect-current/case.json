@@ -1,0 +1,32 @@
+{
+  "id": "protocol-p5a-op-next-action-expect-current",
+  "kind": "function",
+  "description": "expect-current",
+  "function": {
+    "python": "parity_wrappers.p5a_op_next_action",
+    "rust_op": "protocol.op_next_action",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    null,
+    "48f729ddf4466ba988110e6a7d9283f728782ff000b96f2bf300ba980e292296"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "commit\n",
+        "files": {
+          "f-base": "base\n"
+        }
+      }
+    ]
+  }
+}

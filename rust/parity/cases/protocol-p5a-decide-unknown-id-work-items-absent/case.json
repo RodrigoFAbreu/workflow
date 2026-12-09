@@ -1,0 +1,34 @@
+{
+  "id": "protocol-p5a-decide-unknown-id-work-items-absent",
+  "kind": "function",
+  "description": "unknown-id-work-items-absent",
+  "function": {
+    "python": "parity_wrappers.p5a_decide",
+    "rust_op": "protocol.decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "active_work_item_id": "wi"
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "commit\n",
+        "files": {
+          "f-base": "base\n"
+        }
+      }
+    ]
+  }
+}

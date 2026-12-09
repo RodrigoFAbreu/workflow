@@ -1,0 +1,23 @@
+{
+  "id": "protocol-p5a-decision-policy-null",
+  "kind": "function",
+  "description": "policy-null",
+  "function": {
+    "python": "parity_wrappers.p5a_decision",
+    "rust_op": "protocol._decision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    "15",
+    "c"
+  ],
+  "kwargs": {
+    "policy": null
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

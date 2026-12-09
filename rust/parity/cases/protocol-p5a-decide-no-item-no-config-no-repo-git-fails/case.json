@@ -1,0 +1,24 @@
+{
+  "id": "protocol-p5a-decide-no-item-no-config-no-repo-git-fails",
+  "kind": "function",
+  "description": "no-item-no-config-no-repo-git-fails",
+  "function": {
+    "python": "parity_wrappers.p5a_decide",
+    "rust_op": "protocol.decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "active_work_item_id": null,
+      "work_items": {}
+    }
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}

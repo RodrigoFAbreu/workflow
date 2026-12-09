@@ -1,0 +1,23 @@
+{
+  "id": "protocol-p5a-decision-match-action-on-row-without",
+  "kind": "function",
+  "description": "match-action-on-row-without",
+  "function": {
+    "python": "parity_wrappers.p5a_decision",
+    "rust_op": "protocol._decision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "wi",
+    "1b",
+    "c"
+  ],
+  "kwargs": {
+    "action_id": "plan.author"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false
+}
