@@ -1,0 +1,61 @@
+{
+  "basis": {
+    "work_item_id": "wi",
+    "state_revision": 3,
+    "state_identity": "6b7fb605b63cb3f650584f66774e360bfe7f7489af834998a1c7d7fa3c1cae72",
+    "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+    "head": "149f52f1b42f2eb945e3d15c2c9e4bb69175a666",
+    "checkpoints": {}
+  },
+  "snapshot": {
+    "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+    "governing_workflow_version": "2.2",
+    "work_item_type": "process",
+    "plan_revision": 1,
+    "implementation_revision": null,
+    "current_checkpoint_id": null,
+    "next_checkpoint_id": null,
+    "registry_complete": null,
+    "plan_approval": null,
+    "technical_approval": null,
+    "plan_review_publication_status": "BOUND",
+    "review_round": {
+      "plan": 1,
+      "implementation": null,
+      "current": "plan_local",
+      "plan_local": 0,
+      "plan_external": 0,
+      "implementation_local": 0,
+      "implementation_external": 0
+    }
+  },
+  "row": "12",
+  "disposition": "automatic",
+  "action": {
+    "id": "plan.review.local",
+    "arguments": {
+      "work_item_id": "wi"
+    },
+    "invocation": "/review-plan wi",
+    "worker": {
+      "role": "independent_reviewer",
+      "fresh_session": true,
+      "independent_of": [
+        "planner"
+      ],
+      "user_only": false
+    },
+    "allowed_results": [
+      "progress",
+      "gate_reached",
+      "no_progress"
+    ]
+  },
+  "satisfied_by": null,
+  "alternatives": [],
+  "reason": {
+    "code": "local_review_due",
+    "text": "the bound plan bundle awaits its local model review",
+    "remedy": null
+  }
+}

@@ -34,6 +34,29 @@ MUTANTS = [
      'get(work_item, "governing_workflow_version")?.as_str() == Some("2.1")'),
     ("val-implementation-proof-equal-advances", "            py_gt(after, before)\n",
      "            Ok(py_gt(after, before)? || py_eq(after, before))\n"),
+    # the reviewer's (cross-review of #394): the implementation proof's default of a falsy
+    # snapshot revision taken as 1; and, of the plan proof, a bool before no longer an int
+    ("rc-impl-proof-default-1", "            let zero = Value::from(0);\n            let before",
+     "            let zero = Value::from(1);\n            let before"),
+    ("val-plan-proof-before-bool-rejected", "&& (before.is_number() || before.is_boolean())",
+     "&& before.is_number()"),
+    # the reviewer's: acceptance.satisfy given an edge to FIXING_FUNCTIONAL_FINDINGS, and
+    # implementation.apply_review's entry edge given "2.2"
+    ("e-acceptance-to-fixing",
+     'Edge { from: Some("AWAITING_FUNCTIONAL_REVIEW"), to: Some("MILESTONE_COMPLETE"), versions: ' + VERSIONS + ' },\n'
+     '            Edge { from: Some("AWAITING_FUNCTIONAL_REVIEW"), to: Some("AWAITING_FUNCTIONAL_REVIEW"), versions: '
+     + VERSIONS + ' },\n        ],\n        proof: None,\n        allowed_results: &["progress", "gate_reached", "no_progress"],\n    },\n'
+     '    EdgeSet {\n        action_id: "pr.apply_review",',
+     'Edge { from: Some("AWAITING_FUNCTIONAL_REVIEW"), to: Some("MILESTONE_COMPLETE"), versions: ' + VERSIONS + ' },\n'
+     '            Edge { from: Some("AWAITING_FUNCTIONAL_REVIEW"), to: Some("FIXING_FUNCTIONAL_FINDINGS"), versions: '
+     + VERSIONS + ' },\n'
+     '            Edge { from: Some("AWAITING_FUNCTIONAL_REVIEW"), to: Some("AWAITING_FUNCTIONAL_REVIEW"), versions: '
+     + VERSIONS + ' },\n        ],\n        proof: None,\n        allowed_results: &["progress", "gate_reached", "no_progress"],\n    },\n'
+     '    EdgeSet {\n        action_id: "pr.apply_review",', CAT),
+    ("e-impl-apply-21-entry-v22",
+     'Edge { from: Some("AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW"), to: Some("APPLYING_REVIEW_FEEDBACK"), versions: &["1", "2.1"] },',
+     'Edge { from: Some("AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW"), to: Some("APPLYING_REVIEW_FEEDBACK"), versions: &["1", "2.1", "2.2"] },',
+     CAT),
     # the edge table of the actions P9a reconciles, value-level
     ("val-edge-acceptance-complete-dropped",
      'Edge { from: Some("AWAITING_FUNCTIONAL_REVIEW"), to: Some("MILESTONE_COMPLETE"), versions: ' + VERSIONS + ' },\n'

@@ -8,7 +8,9 @@ on it is the decision. The after state redraws the phase (the functional and com
 the implementation phases a reopen reaches), the active pointer, the evidence and the policy, and
 sometimes the version. `--work-item` is absent, the item, or another id. The frozen Python's
 `reconcile` (in process) and the Rust shim's `protocol.reconcile` answer the same input, and their
-frames must be equal byte for byte. Every catalogue row is ported, so no row is patched.
+frames must be equal byte for byte. Half the inputs go through the decision file instead
+(`op_reconcile` on `.ai-review/decision.json`: indented, compact, CRLF, the next-action envelope,
+a BOM, trailing data). Every catalogue row is ported, so no row is patched.
 
 Usage: fuzz.py N SEED [--workers W] (N at most 20,000; worker j draws from seed + j); TMPDIR is
 the scratch root.
@@ -34,6 +36,7 @@ import parity_wrappers as wrappers  # noqa: E402
 
 PHASES = [f.AFR] * 5 + [f.DONE] * 4 + ["FIXING_FUNCTIONAL_FINDINGS", "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
                                        "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW", "IMPLEMENTING"]
+DECISION = ".ai-review/decision.json"
 POLICIES = [None, None, None, f.policy(human=True), f.policy(requires_pr_approved=True), {"schema_version": 1},
             f.gpt.PLAN_HUMAN, "{bad"]
 
@@ -141,8 +144,18 @@ def run_worker(count, seed):
                 state, policy = tree(rng, history, after_version, after_phase, wid_active=rng.random() < .85)
                 write(root, state, policy, rng.choice((None, None, edited)))
                 wid = rng.choice([None] * 6 + [f.WI] * 3 + ["other"])
-                want = frame(lambda: wrappers.p6_reconcile(".", d, work_item_id=wid))
-                payload = {"op": "protocol.reconcile", "args": [".", d], "kwargs": {"work_item_id": wid}}
+                if rng.random() < .5:
+                    # through the decision file: `op_reconcile` reads it (text forms of the reader)
+                    text = rng.choice((json.dumps(d, indent=2), json.dumps(d), json.dumps(d).replace(",", ",\r\n"),
+                                       json.dumps({"operation": "next-action", "result": d}),
+                                       "\ufeff" + json.dumps(d), json.dumps(d) + "\n}"))
+                    (root / DECISION).parent.mkdir(parents=True, exist_ok=True)
+                    (root / DECISION).write_text(text, encoding="utf-8")
+                    want = frame(lambda: wrappers.p6_op_reconcile(".", DECISION, work_item_id=wid))
+                    payload = {"op": "protocol.op_reconcile", "args": [".", DECISION], "kwargs": {"work_item_id": wid}}
+                else:
+                    want = frame(lambda: wrappers.p6_reconcile(".", d, work_item_id=wid))
+                    payload = {"op": "protocol.reconcile", "args": [".", d], "kwargs": {"work_item_id": wid}}
                 got = subprocess.run([str(shim)], input=json.dumps(payload).encode(), capture_output=True,
                                      cwd=root, env=env, timeout=60)
                 if got.returncode or got.stderr or got.stdout != want:

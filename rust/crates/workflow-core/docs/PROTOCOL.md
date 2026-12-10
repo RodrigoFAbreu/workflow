@@ -1165,9 +1165,8 @@ A later slice edits nothing in `protocol_next.rs` or `protocol_rows_p5a.rs`:
 
 1. **Rows.** A module `src/protocol_rows_<slice>.rs` with `pub const ROWS: &[(&str, RowFn)]`
    (`RowFn = fn(&mut Context) -> Result<Option<Match>, Stop>`). The slice appends its table to
-   `protocol_rows::ROW_TABLES` and removes its ids from `PENDING_ROWS`; the test
-   `every_row_is_ported_or_pending_exactly_once` holds the two tables to `ROW_IDS`. (Slice P9a
-   removed `PENDING_ROWS`; `every_row_is_ported_exactly_once` holds `ROW_TABLES` to `ROW_IDS`.)
+   `protocol_rows::ROW_TABLES` and removed its ids from the pending table (until slice P9a, which
+   retired that table); the test `every_row_is_ported_exactly_once` holds `ROW_TABLES` to `ROW_IDS`.
 2. **Accessors.** An `impl Context<'_> { ... }` block in the slice's own module (inherent impls may
    be spread over the crate's modules), as `publication` is in `protocol_rows_p5a.rs`. A condition
    call goes through `self.call(<CONDITION_CALLS name>, key, |ctx| native(...))`, so the declared
@@ -3168,16 +3167,20 @@ or wrapper.
 | Python test | scenarios (each at `"1"`, `"2.1"`, `"2.2"` unless named) |
 |---|---|
 | P6's to-do: `functional.prepare` (row 37) at `AWAITING_FUNCTIONAL_REVIEW` | unchanged: `no_progress` (37); the checklist committed: `gate_reached` (38e), with the acceptance gate human `gate_reached` (39); the flow and a green fact: `no_progress` (38h, a validation row); a failed flow: `no_progress` (38i); to `MILESTONE_COMPLETE` and to `FIXING_FUNCTIONAL_FINDINGS`: `invalid`, `illegal_edge` (next 40, 2) |
-| P6's to-do: the milestone-complete next decision | `acceptance.satisfy` (38h) to `MILESTONE_COMPLETE`: `progress`, next 40; with a reported fact, or a stored red fact: `progress`, next 38d |
+| P6's to-do: the milestone-complete next decision | `acceptance.satisfy` (38h) to `MILESTONE_COMPLETE`: `progress`, next 40; with a reported fact, or a stored red fact: `progress`, next 38d; to `FIXING_FUNCTIONAL_FINDINGS`: `invalid`, `illegal_edge` |
 | `TestNewActionEdgesAndReconcile`: the acceptance refusal classes | 38h, then pending checks stored: `gate_reached` (38f); the toggle turned human: `gate_reached` (39); a red fact stored: `no_progress` (38d) |
 | `test_forge_unavailable_stays_38h_and_is_no_progress` | 38h unchanged: `no_progress` (38h) |
 | `test_pr_apply_review_at_a_completed_item_reconciles_through_the_unchanged_edge` | 38d at `MILESTONE_COMPLETE` with `--work-item`: unchanged `no_progress`; the reopen to `AWAITING_FUNCTIONAL_REVIEW` (with and without `--work-item`): `progress`; to `FIXING_FUNCTIONAL_FINDINGS`: `invalid`; 38d at `AWAITING_FUNCTIONAL_REVIEW` unchanged: `no_progress` |
 | `test_a_validation_decision_reconciles_and_a_refusal_is_the_unchanged_edge`, `test_a_refusal_after_the_toggle_turned_human_is_gate_reached` | 14a (`"2.1"`, `"2.2"`, default policy) unchanged: `no_progress` (14a); the plan gate turned human: `gate_reached` (15) |
 | `test_an_illegal_edge_and_milestone_complete_are_invalid` | row 12 (`"2.1"`, `"2.2"`), then the phase edited to `IMPLEMENTING` or to `MILESTONE_COMPLETE` (active pointer cleared): `invalid`, `illegal_edge`, next 22 or 40 |
-| `test_a_v1_plan_apply_needs_its_revision_advance` | `"1"`, a current REVISE (row 18): unchanged `no_progress`; the plan revision advanced and the bundle regenerated: `gate_reached` (20); the revision advanced only: `progress` (18); the bundle regenerated only: `gate_reached` (20) |
+| `test_a_v1_plan_apply_needs_its_revision_advance` | `"1"`, a current REVISE (row 18): unchanged `no_progress`; the plan revision advanced and the bundle regenerated: `gate_reached` (20); the revision advanced only: `progress` (18); the bundle regenerated only: `gate_reached` (20); unchanged with the snapshot's `plan_revision` absent, `null`, `true` or `"0"`: `no_progress`, `false` or 0: `progress` (an `int` or a `bool` is compared, and the item's is 1) |
 | `TestWriterSequencesEndOnLegalEdges.test_plan_rows` (`"2.1"`, `"2.2"`) | `plan.author` (7) to the bound publication: `progress` (12), unchanged `no_progress`; `record_local_plan_review` APPROVE: `gate_reached` (14), REVISE: `progress` (9) |
-| `TestWriterSequencesEndOnLegalEdges.test_implementation_rows` | row 23 (`"2.1"`, `"2.2"`): `transition_checkpoint_in_progress` `no_progress` (23); `complete_checkpoint` without its trailer commit `invalid`, `checkpoint_completion_unproven`; with it `progress` (24); row 24 then `record_bundle_generation`: `progress` (30a at `"2.1"`, 25b at `"2.2"`), unchanged `no_progress`; row 26 (`"2.2"`) then `record_local_implementation_review` APPROVE `gate_reached` (28), REVISE `progress` (35a); row 36 then the post-fix generation record: `progress`, unchanged `no_progress`; rows 31 and 32 (`"1"`, `"2.1"`) then `enter_applying_review_feedback`: `progress` (35a) |
+| `TestWriterSequencesEndOnLegalEdges.test_implementation_rows` | row 23 (`"2.1"`, `"2.2"`): `transition_checkpoint_in_progress` `no_progress` (23); `complete_checkpoint` without its trailer commit `invalid`, `checkpoint_completion_unproven`; with it `progress` (24); row 24 then `record_bundle_generation`: `progress` (30a at `"2.1"`, 25b at `"2.2"`), unchanged `no_progress`; row 26 (`"2.2"`) then `record_local_implementation_review` APPROVE `gate_reached` (28), REVISE `progress` (35a); row 36 then the post-fix generation record: `progress`, unchanged `no_progress`, unchanged with the snapshot's `implementation_revision` absent, `null`, `false` or 0: `progress` (a falsy revision counts as 0); rows 31 and 32 (`"1"`, `"2.1"`) then `enter_applying_review_feedback`: `progress` (35a), and at `"2.1"` with the after item's version `"2.2"`: `invalid`, `illegal_edge` (the edge is judged at the after item's version) |
 | `test_a_v1_plan_apply_stays_at_its_phase` | rows 17 and 18 (`"1"`, thin state) then `publish_plan_revision`: `progress` (16a) |
+
+Two scenarios repeat P6's `gate-row-11-same-phase` and `gate-row-29-same-phase` with the
+decision file under `.ai-review/`: row 12's decision, then a BLOCK verdict (`gate_reached`, 11),
+and row 28a's decision on the all-human tree (`gate_reached`, 29), so the CLI holds those gates too.
 
 The decision file of the `op` and `cli` cases is `.ai-review/decision.json`, in the directory
 the fixtures ignore. The generator checks the answer by running `op_reconcile` with that file in
@@ -3203,46 +3206,82 @@ each new decision is pinned: a well-formed decision with one more key holding `1
 (`DIV-FLOAT`), a lone surrogate escape (`DIV-LONE-SURROGATE`) or an object nested 3,000 levels
 (`DIV-NESTING`). Python reconciles each file. The Rust reader refuses it as the
 `invalid_request` of an unreadable decision file. These are nine `*-divergence` cases, listed
-in `rust/parity/defects.toml` with an `expected-rust/` recording each.
+in `rust/parity/defects.toml` with an `expected-rust/` recording each. The pins are `op` cases at
+`"2.2"` only. That is enough: `read_decision` is one read site whatever the action, and the CLI
+reads the file through it, so they pin the new families' first read without a new read site.
 
 ### Evidence of slice P9a
 
-The generator writes 235 cases (101 scenarios, each an `op` and a `cli` case; 24 `next`
-decisions; nine pins), and the P6 generator adds the 63 pair cases: 298 in all. Every case passes
-live and recorded parity, the nine pins `DIVERGED`. The trim keeps 285 (222 of P9a and the 63
-pairs). It keeps every `op`, `cli`, pin and pair case. Of the `next` cases it keeps the first of
-each (scenario group, row, disposition, reason code), and then any case the measured arcs or a
-mutant witness needs. No label holds a value-level token (`flat`, `lowercase`, `uppercase`,
-`crlf`, `cr`, `bom`, `empty`, `int`, `null`), so that rule keeps nothing more. The full and kept
-sets reach the same 558 Python arcs (202 branches, 346 lines, 10 raise sites). These are measured
-over reconcile, the `next-action` engine and every row predicate (`arcs.py`).
+The generator writes 285 cases: 126 scenarios, each an `op` and a `cli` case; 24 `next`
+decisions; nine pins. The P6 generator adds the 63 pair cases, for 348 in all. Every case passes
+live and recorded parity; the nine pins are `DIVERGED`. The trim keeps 335: 272 of P9a and the 63
+pairs.
 
-`mutants.py` holds 20 mutants of the paths these cases decide. Ten are of reconcile's wiring: the
-illegal-edge check, the gate test (human only, external only, after the progress test), invalid
-reasons ignored, the phase change ignored, the decision's own disposition, the checkpoint proof
-skipped, and the next decision of the active item instead of the decided one. Ten are value-level:
-a plan or implementation revision that is equal counted as advanced, the v1 plan proof keyed to
-`"2.1"`, the `acceptance.satisfy` edge to `MILESTONE_COMPLETE` and `pr.apply_review`'s reopen edge
-dropped, version `"1"` dropped from the completed item's unchanged edge, a padded version on
-`functional.prepare`'s edge, an edge of `functional.prepare` to `MILESTONE_COMPLETE`,
-`functional.prepare`'s allowed results narrowed to `no_progress` or widened by `progress` (the
-rendered decision carries them), and row 38d needing both pull-request facts. All 20 are killed on
-the full set and on the kept set. The kill set on the kept set is the full kill set restricted to
-the kept ids, and no mutant loses its last witness. One mutant is equivalent (`EQUIVALENT`),
-P6's `wiring-allowed-all`: the classifier is given every class as allowed, and it survives. Only
-`functional.prepare` and `implementation.checkpoint` restrict their allowed results.
-`functional.prepare`'s one edge stays at `AWAITING_FUNCTIONAL_REVIEW` with no proof, so a class
-outside its set needs a phase change, which is an illegal edge whose reason comes first.
-`implementation.checkpoint`'s edges end where no row is a gate.
+What the trim keeps:
+- every `op`, `cli`, pin and pair case;
+- of the `next` cases, the first of each (scenario group, row, disposition, reason code), then any
+  case the measured arcs or a mutant witness needs.
 
-The exact-oracle fuzz (`fuzz.py`, four workers, seeds 20261210 to 20261213) compared 20,000
-inputs with zero mismatches. Of these, 4,417 were reconcile's request refusals (a gate or blocked
-decision, or a mismatched `--work-item`), 8,324 `invalid`, 4,674 `no_progress`, 1,311
-`gate_reached` and 1,274 `progress`.
+The snapshot-revision variants (`absent`, `null`, `false`, `int-0`, `true`, `str-0`) are `op` and
+`cli` cases, so the trim keeps them whole. The full and kept sets reach the same 570 Python arcs
+(208 branches, 352 lines, 10 raise sites). They are measured over reconcile, the `next-action`
+engine and every row predicate (`arcs.py`).
 
-The kept cases add 13.1 MB (apparent size) under `rust/parity/cases`, 26.5 MB on disk. Measured
-with `--jobs 4`, they add 85 case-seconds to `both` and 18 to `check`. Over CI's two shards that
-is under 15 seconds of wall time a shard, far inside the 60-minute job timeout.
+`mutants.py` holds 24 mutants of the paths these cases decide.
+
+Reconcile's wiring:
+- the illegal-edge check;
+- the gate test: human only, external only, after the progress test;
+- invalid reasons ignored, the phase change ignored, the decision's own disposition used;
+- the checkpoint proof skipped;
+- the next decision of the active item instead of the decided one.
+
+Value-level:
+- an equal plan or implementation revision counted as advanced;
+- the v1 plan proof keyed to `"2.1"`;
+- the implementation proof's default of a falsy snapshot revision taken as 1;
+- a `bool` plan revision before no longer compared as an `int`;
+- the `acceptance.satisfy` edge to `MILESTONE_COMPLETE` dropped, and an edge of it to
+  `FIXING_FUNCTIONAL_FINDINGS` added;
+- `pr.apply_review`'s reopen edge dropped;
+- version `"1"` dropped from the completed item's unchanged edge;
+- `"2.2"` added to `implementation.apply_review`'s entry edge;
+- a padded version on `functional.prepare`'s edge, and an edge of it to `MILESTONE_COMPLETE`;
+- `functional.prepare`'s allowed results narrowed to `no_progress` or widened by `progress` (the
+  rendered decision carries them);
+- row 38d needing both pull-request facts.
+
+Four of these came from the cross-review of PR #394:
+- `rc-impl-proof-default-1`;
+- `e-acceptance-to-fixing`;
+- `e-impl-apply-21-entry-v22`;
+- the bool plan-revision one, added with them.
+
+All 24 are killed on the full set and on the kept set. The kept kill set is the full kill set
+restricted to the kept ids, and no mutant loses its last witness.
+
+One mutant is equivalent (`EQUIVALENT`): P6's `wiring-allowed-all`, where the classifier is given
+every class as allowed. It survives, for these reasons:
+- only `functional.prepare` and `implementation.checkpoint` restrict their allowed results;
+- `functional.prepare`'s one edge stays at `AWAITING_FUNCTIONAL_REVIEW` with no proof, so a class
+  outside its set needs a phase change, which is an illegal edge whose reason comes first;
+- `implementation.checkpoint`'s edges end where no row is a gate.
+
+The exact-oracle fuzz (`fuzz.py`, four workers, seeds 20261211 to 20261214) compared 20,000 inputs
+with zero mismatches. About half pass the decision in process (`reconcile`). The other half go
+through the decision file (`op_reconcile`) in one of these forms: indented, compact, CRLF, the
+next-action envelope, a BOM, or trailing data. The file reader itself is also covered by P6's
+reader cases and fuzz. The outcomes were:
+- 7,066 request refusals (a gate or blocked decision, an unreadable file, or a mismatched
+  `--work-item`);
+- 6,874 `invalid`;
+- 3,882 `no_progress`;
+- 1,116 `progress`;
+- 1,062 `gate_reached`.
+
+The kept cases add 14.1 MB (apparent size) under `rust/parity/cases`, 29.3 MB on disk. Measured
+with `--jobs 4`, they add 47 case-seconds to `both` and 18 to `check`. Over CI's two shards that
+is well under a minute of wall time a shard, far inside the 60-minute job timeout.
 `boundary_table.py --check` passes.
 
 ### Rerunning the evidence of slice P9a
@@ -3265,7 +3304,7 @@ python3 $T/trim.py "$S/corpus" "$S/arcs.json" "$S/mutants.json" "$S/kept.txt"
 python3 $T/arcs.py "$S/corpus" "$S/arcs-kept.json" --kept "$S/kept.txt" --prefix protocol-p9a- --prefix protocol-p6-reconcile-pair-
 python3 $T/run_mutants.py "$S/corpus" "$S/mut" "$S/mutants-kept.json" --kept "$S/kept.txt"
 python3 $T/run_mutants.py "$S/corpus" "$S/mut" "$S/equivalent.json" --equivalent --kept "$S/kept.txt"
-timeout 3000 python3 $T/fuzz.py 20000 20261210
+timeout 3000 python3 $T/fuzz.py 20000 20261211
 python3 rust/parity/tools/protocol_p5a/boundary_table.py --check
 ```
 

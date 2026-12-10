@@ -107,6 +107,21 @@ def thin(phase, version, **fields):
     return with_files(json.loads(json.dumps(REPO_ONE)), {STATE: dumps(state(wi=item(phase, version, **fields)))})
 
 
+ABSENT = object()
+# The falsy snapshot revisions: absent, null, false and 0.
+FALSY = (("absent", ABSENT), ("null", None), ("false", False), ("int-0", 0))
+
+
+def snapshot_with(d, key, value):
+    """The decision `d` with its snapshot's `key` set to `value` (removed for ABSENT)."""
+    d = copy.deepcopy(d)
+    if value is ABSENT:
+        d["snapshot"].pop(key, None)
+    else:
+        d["snapshot"][key] = value
+    return d
+
+
 REPO_ONE = {"commits": [{"id": "base", "message": "base\n", "files": {"base.txt": "base\n"}}]}
 
 
@@ -218,6 +233,8 @@ def acceptance(s):
               "progress", "38d")
         s.run(f"as-{tag}-complete-stored-red-38d", d, functional(v, DONE, flow={}, stored={"checks": "failure"}),
               "progress", "38d")
+        s.run(f"as-{tag}-to-fixing-illegal", d, functional(v, "FIXING_FUNCTIONAL_FINDINGS"), "invalid", None,
+              codes=("illegal_edge",))
 
 
 def pr_apply_review(s):
@@ -254,6 +271,10 @@ def plan_rows(s):
                                                review_content_id=ids["P"], round=1, now="t")
         return mutate
 
+    def blocked(root, st, ids):
+        text = C.verdict("BLOCK", rcid=ids["P"], bundle=ids["B"], base=ids["base"], role=C.LOCAL)
+        C._write(root, f".ai-review/{WI}/feedback/REVIEW_FEEDBACK.md", text)
+
     def edited(**fields):
         def mutate(root, st, ids):
             st = copy.deepcopy(st)
@@ -276,6 +297,9 @@ def plan_rows(s):
         d = s.before(f"plan-{tag}-row-12", plan(local, v), row="12")
         s.run(f"plan-{tag}-local-approve", d, plan(local, v, mutate=recorded("APPROVE")), "gate_reached", "14")
         s.run(f"plan-{tag}-local-revise", d, plan(local, v, mutate=recorded("REVISE")), "progress", "9")
+        if v == "2.2":
+            # P6's `gate-row-11-same-phase` with the decision file under `.ai-review/`: a BLOCK verdict.
+            s.run(f"plan-{tag}-local-block-gate-11", d, plan(local, v, mutate=blocked), "gate_reached", "11")
         s.run(f"plan-{tag}-local-to-implementing-illegal", d, plan(local, v, mutate=edited(phase="IMPLEMENTING")),
               "invalid", None, codes=("illegal_edge",))
         s.run(f"plan-{tag}-local-to-complete-illegal", d, plan(local, v, mutate=edited(phase=DONE)),
@@ -341,6 +365,10 @@ def implementation_rows(s):
                                                          review_content_id=ids["I"], round=1, now="t")
         return mutate
 
+    # P6's `gate-row-29-same-phase` with the decision file under `.ai-review/`: row 28a's decision on
+    # the all-human tree, whose next decision is the technical gate.
+    s.run("impl-2-2-validation-gate-29", decision("28a", E.EXTERNAL_PHASE, "2.2"), impl(E.EXTERNAL_PHASE),
+          "gate_reached", "29")
     d = s.before("impl-2-2-row-26", impl(E.LOCAL_PHASE), row="26")
     s.run("impl-2-2-local-approve", d, impl(E.LOCAL_PHASE, mutate=local("APPROVE")), "gate_reached", "28")
     s.run("impl-2-2-local-revise", d, impl(E.LOCAL_PHASE, mutate=local("REVISE")), "progress", "35a")
@@ -352,6 +380,11 @@ def implementation_rows(s):
         d = decision("36", "APPLYING_REVIEW_FEEDBACK", v)
         s.run(f"apply-{tag}-row-36-post-fix", d, with_files(REPO_ONE, {STATE: dumps(after)}), "progress", "25" if v == "2.2" else "30a")
         s.run(f"apply-{tag}-row-36-unchanged", d, with_files(REPO_ONE, {STATE: dumps(before)}), "no_progress", "35a")
+        # The same-phase proof's default: a falsy snapshot revision counts as 0, so the item's 1 advanced.
+        for label, value in FALSY:
+            s.run(f"apply-{tag}-row-36-unchanged-snapshot-revision-{label}",
+                  snapshot_with(d, "implementation_revision", value), with_files(REPO_ONE, {STATE: dumps(before)}),
+                  "progress", "35a")
     for v in ("1", "2.1"):
         tag = slug(v)
         before = state(wi=item("AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW", v))
@@ -359,6 +392,12 @@ def implementation_rows(s):
         for row in ("31", "32"):
             d = decision(row, "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW", v)
             s.run(f"apply-{tag}-row-{row}-entered", d, with_files(REPO_ONE, {STATE: dumps(after)}), "progress", "35a")
+            if v == "2.1":
+                # The edge is judged at the after item's version: "2.2" has no such edge.
+                moved = copy.deepcopy(after)
+                moved["work_items"][WI]["governing_workflow_version"] = "2.2"
+                s.run(f"apply-{tag}-row-{row}-entered-as-2-2", d, with_files(REPO_ONE, {STATE: dumps(moved)}),
+                      "invalid", None, codes=("illegal_edge",))
 
 
 def v1_plan_apply(s):
@@ -371,6 +410,14 @@ def v1_plan_apply(s):
     before = D.tree(plan_revision=1, bundle=D.PLAN_BUNDLE, fb=D.verdict("REVISE", rbid=D.PB, rbase=D.BASE))
     d = s.before("v1-plan-row-18", before, row="18")
     s.run("v1-plan-unchanged", d, before, "no_progress", "18")
+    # The plan proof takes an int or a bool before and after (False is 0, True is 1); anything else
+    # is no proof. The item's plan_revision is 1.
+    for (label, value), expect in zip(FALSY, ("no_progress", "no_progress", "progress", "progress")):
+        s.run(f"v1-plan-unchanged-snapshot-revision-{label}", snapshot_with(d, "plan_revision", value), before,
+              expect, "18")
+    for label, value, expect in (("true", True, "no_progress"), ("str-0", "0", "no_progress")):
+        s.run(f"v1-plan-unchanged-snapshot-revision-{label}", snapshot_with(d, "plan_revision", value), before,
+              expect, "18")
     s.run("v1-plan-revision-advanced", d,
           D.tree(plan_revision=2, bundle=D.PLAN_BUNDLE_2, fb=D.verdict("REVISE", rbid=D.PB, rbase=D.BASE)),
           "gate_reached", "20")
