@@ -3233,11 +3233,14 @@ Eleven pins with `expected-rust/`, on `matrix-human-plan-approval` unless named:
 The agreeing neighbours pass: `protocol-p9b-pin-verify-registry-nesting-128-levels` (the
 registry is not hashed) and `protocol-p9b-pin-verify-policy-nesting-127-levels`.
 
-**No new Rust JSON reader.** The slice's diff holds no Rust file:
+**No new Rust JSON reader.** The slice's diff holds no Rust file, and under `rust/crates` only
+this document:
 
 ```
-$ git diff --name-only origin/main HEAD -- '*.rs' rust/crates rust/codegen 'rust/Cargo.*' | wc -l
+$ git diff --name-only origin/main HEAD -- '*.rs' 'rust/Cargo.*' rust/codegen | wc -l
 0
+$ git diff --name-only origin/main HEAD -- rust/crates
+rust/crates/workflow-core/docs/PROTOCOL.md
 ```
 
 ### Evidence of slice P9b
