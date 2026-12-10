@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "active_work_item_id": "wi",
+  "work_items": {
+    "wi": {
+      "work_item_type": "process",
+      "work_item_kind": "process",
+      "work_item_id": "wi",
+      "parent_work_item_id": null,
+      "plan_path": "docs/ai-workflow/WORKFLOW_V2_PLAN.md",
+      "registry_path": "docs/ai-workflow/registry/wi-registry.json",
+      "mapping_path": "docs/ai-workflow/requirements/wi-mapping.json",
+      "governing_workflow_version": "2.2",
+      "phase": "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW",
+      "plan_revision": 1,
+      "implementation_revision": 1,
+      "functional_review_round": null,
+      "base_commit": "668e12aa08f01f7d29c759c29a5caef4b63934e6",
+      "reviewed_implementation_head": "3591bc56f069a85bf8a0de55d01b683ff7b230e3",
+      "current_checkpoint_id": null,
+      "last_completed_checkpoint_id": null,
+      "checkpoints": {},
+      "current_bundle_id": null,
+      "plan_approval": null,
+      "technical_approval": null,
+      "technical_review_block_pins": [],
+      "plan_review_stages": null,
+      "functional_acceptance_status": null,
+      "blocking_decisions": [],
+      "review_round_counts": {
+        "plan": {
+          "local": 0,
+          "external": 0
+        },
+        "implementation": {
+          "local": 1,
+          "external": 1
+        }
+      },
+      "state_revision": 4,
+      "last_transition": "t-manual",
+      "feedback_layout": "scoped",
+      "implementation_review_stages": {
+        "review_content_id": "90806be2c0614a682641764692141ada411fcd810d5c05b06386c52ead935f50",
+        "LOCAL_MODEL_IMPLEMENTATION_REVIEW": {
+          "bundle_id": "ccb9af74acf27f6f03714fb4fd43094c48a7700b8ad0608968fa65ef0e420b4c",
+          "verdict": "APPROVE",
+          "round": 1,
+          "completed_at": "t-local",
+          "verdict_sha256": "ca21e49aee758441ed2e4547208bb17d8f77428c0d0c8360a2b0f003bfd47b9f",
+          "run_ref": "session:local .ai-review/wi/feedback/REVIEW_FEEDBACK.md"
+        },
+        "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW": {
+          "bundle_id": "ccb9af74acf27f6f03714fb4fd43094c48a7700b8ad0608968fa65ef0e420b4c",
+          "verdict": "APPROVE",
+          "round": 1,
+          "completed_at": "t-manual",
+          "verdict_sha256": "4ec76e95a79e0e423afc2ab7a554b17b76e16a142e4e6671adef1b7c3b77c887",
+          "run_ref": "run-7"
+        }
+      }
+    }
+  },
+  "gate_policy_adoption": {
+    "sha256": "3ffb083fc5a10e70e6a02ff0dbd6a1d286150ff62a5e5d67f0c30dc7bfb68035",
+    "adopted_at": "2026-10-03T12:00:00Z",
+    "confirmation": "I adopt gate_policy 3ffb083fc5a1",
+    "policy": {
+      "schema_version": 1,
+      "gates": {
+        "technical_approval": {
+          "require": []
+        }
+      }
+    },
+    "history": [],
+    "lowered": [
+      "technical_approval.require"
+    ]
+  },
+  "gate_policy_floor": {
+    "policy": {
+      "plan_approval": {
+        "human": false,
+        "require": [
+          "distinct_reviewer_models"
+        ]
+      },
+      "technical_approval": {
+        "human": false,
+        "require": []
+      },
+      "acceptance": {
+        "human": false,
+        "require_ci": true,
+        "required_flows": [],
+        "requires_pr_approved": false
+      },
+      "pr_review": {
+        "enabled": true,
+        "reopen_on": [
+          "changes_requested",
+          "checks_failed"
+        ]
+      }
+    },
+    "digest": "404603ce3dab5aa8ac1de1fe44a9dcf52153c852c642eee2da26379b1f804987",
+    "recorded_at": "2026-10-03T12:00:00Z",
+    "observed": [
+      "3ffb083fc5a10e70e6a02ff0dbd6a1d286150ff62a5e5d67f0c30dc7bfb68035"
+    ]
+  }
+}

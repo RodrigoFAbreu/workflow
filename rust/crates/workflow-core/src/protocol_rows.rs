@@ -17,6 +17,7 @@ pub type RowFn = for<'c, 'a> fn(&'c mut Context<'a>) -> Result<Option<Match>, St
 pub const ROW_TABLES: &[&[(&str, RowFn)]] = &[
     crate::protocol_rows_p5a::ROWS,
     crate::protocol_rows_p5c::ROWS,
+    crate::protocol_rows_p5e::ROWS,
     crate::protocol_rows_p5b2::ROWS,
 ];
 
@@ -30,19 +31,6 @@ pub const PENDING_ROWS: &[(&str, &str)] = &[
     ("20", "P5d"),
     ("20a", "P5d"),
     ("21", "P5d"),
-    ("22", "P5e"),
-    ("23", "P5e"),
-    ("24", "P5e"),
-    ("25", "P5e"),
-    ("25a", "P5e"),
-    ("25b", "P5e"),
-    ("26", "P5e"),
-    ("27", "P5e"),
-    ("28", "P5e"),
-    ("28a", "P5e"),
-    ("28b", "P5e"),
-    ("29", "P5e"),
-    ("30", "P5e"),
     ("30a", "P5d"),
     ("31", "P5d"),
     ("31a", "P5d"),

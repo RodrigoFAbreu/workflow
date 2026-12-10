@@ -1,11 +1,13 @@
 {
   "id": "protocol-p5a-op-next-action-unported-row-p5e",
   "kind": "function",
-  "description": "unported-row-p5e (a row of slice P5e: rust-missing until it lands)",
+  "description": "unported-row-p5e",
   "function": {
     "python": "parity_wrappers.p5a_op_next_action",
     "rust_op": "protocol.op_next_action",
-    "rust_shim": null
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
   },
   "args": [
     ".",
