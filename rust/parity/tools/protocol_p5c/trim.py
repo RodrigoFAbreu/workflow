@@ -4,8 +4,9 @@
 run_mutants.py on it, OUT.json the kept ids.)
 
 The P5a trim's rules, over the `protocol-p5c-*` cases: every boundary-value case (the value token
-its label names: `null`, `int`, `list`, `empty`, `upper`, `lower`, `multibyte`, `str`, `zero`,
-`absent`, `crlf`, `short`, `space`, `mixed`; a chmod map; a fixture file that is empty or not UTF-8);
+its label names, a whole word of the label: `null`, `int`, `list`, `empty`, `upper`, `uppercase`,
+`lower`, `lowercase`, `multibyte`, `str`, `zero`, `absent`, `crlf`, `short`, `space`, `mixed`, `flat`;
+a chmod map; a register entry (`defect`); a fixture file that is empty or not UTF-8);
 every CLI case; every case of a WHOLE_FAMILIES grid (each pair rows 10-16 cover, and each row's
 match at every pair it covers), which the one-per-output rule would collapse; of the other cases one
 per (function, arc set, output template: SHAs, quoted strings and numbers blanked) and at most three
@@ -25,8 +26,8 @@ WHOLE_FAMILIES = [
     ("decide", re.compile(r"row-14b-unaudited-")),
     ("decide", re.compile(r"row-16-")),
 ]
-TOKENS = {"null", "int", "list", "empty", "upper", "lower", "multibyte", "str", "zero", "absent", "crlf", "short",
-          "space", "mixed", "utf8"}
+TOKENS = {"null", "int", "list", "empty", "upper", "uppercase", "lower", "lowercase", "multibyte", "str", "zero",
+          "absent", "crlf", "short", "space", "mixed", "utf8", "flat"}
 
 
 def fn_of(cid):
