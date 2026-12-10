@@ -1,0 +1,8 @@
+# Review bundle manifest
+
+stage: plan
+work_item_id: other
+base_commit: de8c1ba31c81ef6a95954d72c4461b3b60a19acb
+plan_revision: 1
+bundle_id: deb15f6f161c342f4405d285f9f6a62dcdf14e950e5792250217a05f39bfc1b6
+review_content_id: f0c17520e45df07c554718bfb9db93af5a6183f74854af7e0c5623b26867f954

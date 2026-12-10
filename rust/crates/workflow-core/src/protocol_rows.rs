@@ -18,15 +18,12 @@ pub const ROW_TABLES: &[&[(&str, RowFn)]] = &[
     crate::protocol_rows_p5a::ROWS,
     crate::protocol_rows_p5c::ROWS,
     crate::protocol_rows_p5e::ROWS,
+    crate::protocol_rows_p5b2::ROWS,
 ];
 
 /// The rows not ported yet and the slice that ports each (D-023 as amended on 2026-12-08). A
 /// covering row in this table stops `next-action` with `NotImplementedError` naming the slice.
 pub const PENDING_ROWS: &[(&str, &str)] = &[
-    ("7a", "P5b-2"),
-    ("8", "P5b-2"),
-    ("8a", "P5b-2"),
-    ("9", "P5b-2"),
     ("16a", "P5d"),
     ("17", "P5d"),
     ("18", "P5d"),
@@ -100,13 +97,13 @@ mod tests {
 
     #[test]
     fn a_pending_row_names_its_slice() {
-        let Err(e) = row_predicate("7a") else {
-            panic!("row 7a is pending")
+        let Err(e) = row_predicate("16a") else {
+            panic!("row 16a is pending")
         };
         assert_eq!(e.class_name(), "NotImplementedError");
         assert_eq!(
             e.message(),
-            "workflow_protocol._row_7a is not ported (step 6, slice P5b-2)"
+            "workflow_protocol._row_16a is not ported (step 6, slice P5d)"
         );
         assert!(row_predicate("7").is_ok());
     }

@@ -1,0 +1,44 @@
+{
+  "id": "p5b2-e2e-rec-artifacts-nesting-1001-levels-divergence",
+  "kind": "cli",
+  "description": "rec-artifacts-nesting-1001-levels-divergence",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "next-action"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "next-action"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ],
+  "defect": "DIV-NESTING",
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "plan docs\n",
+        "files": {
+          "docs/TECHNICAL_DECISIONS.md": "decisions v1\n",
+          "docs/ai-workflow/WORKFLOW_V2_AUDIT.md": "audit v1\n",
+          "docs/ai-workflow/WORKFLOW_V2_PLAN.md": "# Plan (Revision 1)\n\nplan v1\n",
+          "docs/ai-workflow/registry/wi-artifacts.json": "{\"schema_version\": 2, \"work_item_id\": \"wi\", \"plan_stage\": {\"protected_paths\": [\"docs/TECHNICAL_DECISIONS.md\", \"docs/ai-workflow/WORKFLOW_V2_AUDIT.md\", \"docs/ai-workflow/WORKFLOW_V2_PLAN.md\", \"docs/ai-workflow/registry/wi-registry.json\", \"docs/ai-workflow/requirements/wi-mapping.json\"], \"excluded_paths\": {\".gitignore\": \"repository housekeeping, not design content\", \"docs/ai-workflow/WORKFLOW_STATE.json\": \"runtime-mutable per-work-item state\", \"docs/ai-workflow/WORKFLOW_CONFIG.json\": \"runtime-mutable repository-level config\"}, \"excluded_prefixes\": {\"docs/ai-workflow/registry/\": \"non-immutable registry artifacts, including this item's own artifacts-declarations file\", \"docs/ai-workflow/requirements/\": \"non-immutable requirements artifacts\", \"scripts/\": \"workflow tooling scripts, present or future\", \".ai-review/\": \"review bundles and feedback, never design content\"}}}\n",
+          "docs/ai-workflow/registry/wi-registry.json": "{\"work_item_id\": \"wi\", \"plan_revision\": 1, \"checkpoints\": []}\n",
+          "docs/ai-workflow/requirements/wi-mapping.json": "{\"work_item_id\": \"wi\", \"requirements\": {}}\n"
+        }
+      }
+    ],
+    "unstaged": {
+      "docs/ai-workflow/registry/wi-artifacts.json": "{\"schema_version\": 2, \"work_item_id\": \"wi\", \"plan_stage\": {\"protected_paths\": [\"docs/TECHNICAL_DECISIONS.md\", \"docs/ai-workflow/WORKFLOW_V2_AUDIT.md\", \"docs/ai-workflow/WORKFLOW_V2_PLAN.md\", \"docs/ai-workflow/registry/wi-registry.json\", \"docs/ai-workflow/requirements/wi-mapping.json\"], \"excluded_paths\": {\".gitignore\": \"repository housekeeping, not design content\", \"docs/ai-workflow/WORKFLOW_STATE.json\": \"runtime-mutable per-work-item state\", \"docs/ai-workflow/WORKFLOW_CONFIG.json\": \"runtime-mutable repository-level config\"}, \"excluded_prefixes\": {\"docs/ai-workflow/registry/\": \"non-immutable registry artifacts, including this item's own artifacts-declarations file\", \"docs/ai-workflow/requirements/\": \"non-immutable requirements artifacts\", \"scripts/\": \"workflow tooling scripts, present or future\", \".ai-review/\": \"review bundles and feedback, never design content\"}}, \"x\": [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}\n"
+    }
+  }
+}

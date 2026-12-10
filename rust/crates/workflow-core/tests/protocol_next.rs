@@ -1,6 +1,6 @@
 //! Slice P5a of the protocol port: the parts of `workflow_protocol_test.py` that need only
 //! `next-action` at the rows this slice ports. `TestNeverWrites` (its `next-action` half; the
-//! `reconcile` half and its `REVISING_PLAN` state wait for slices P6 and P5b-2),
+//! `reconcile` half waits for slice P6; its `REVISING_PLAN` state is `tests/protocol_rows_p5b2.rs`),
 //! `TestUnaware1_1Consumer.test_a_legacy_ready_item_stalls_and_the_retirement_is_unknown_to_it`
 //! (the other two tests of the class need rows 38c (P5f) and the schema), and
 //! `TestDeclaredCalls` (every call a P5a row reaches is declared; an undeclared one is refused).
@@ -281,15 +281,9 @@ fn rows_5_and_6_pass_when_their_guards_pass() {
         ctx.memo_value("plan_review_publication_status", None)["status"],
         "LEGACY_UNMARKED"
     );
-    // the evaluation then reaches row 7a, a row of slice P5b-2
-    let e = evaluate_catalogue(env, &root, &state, Some("wi"))
-        .err()
-        .unwrap();
-    assert_eq!(e.class_name(), "NotImplementedError");
-    assert_eq!(
-        e.message(),
-        "workflow_protocol._row_7a is not ported (step 6, slice P5b-2)"
-    );
+    // the evaluation then reaches slice P5b-2's rows: with no feedback, row 9
+    let (d, _) = evaluate_catalogue(env, &root, &state, Some("wi")).unwrap();
+    assert_eq!(d["row"], "9");
 }
 
 /// Slice P5c's accessors with no item: Python hands `resolve_feedback_dir` and

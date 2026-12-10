@@ -2266,3 +2266,258 @@ raise sites and message templates). All 48 mutants of `MUTANTS` were killed on t
 on the kept set; `PENDING_MUTANTS` is empty, and the two of `EQUIVALENT` survive both sets. The
 exact-oracle run used seed 20261209 and compared 20,000 decisions and states with zero
 mismatches. It reached 1,432 pending-row errors.
+
+## Slice P5b-2: the `REVISING_PLAN` rows of `next-action`
+
+Reference: Workflow 2.29.22, `scripts/workflow_protocol.py` lines 958 (`_Context.fb`), 1245
+(`_apply_plan_round`), 1268-1319 (rows 7a, 8, 8a, 9), the `CONDITION_CALLS` of those rows (756-774) and
+their catalogue entries (1968-1973). One hand-written module, `src/protocol_rows_p5b2.rs`, added by
+P5a's recipe ("Extension points"): its `ROWS` table appended to `protocol_rows::ROW_TABLES` (after
+slice P5c's), the four ids removed from `PENDING_ROWS`. The `_Context.fb` accessor is slice P5c's
+`Context::fb` (`src/protocol_rows_p5c.rs`): this slice's own copy was dropped when main (P5c) was
+merged in, and its rows and shim call P5c's.
+
+| Python | Rust | notes |
+|---|---|---|
+| `_Context.fb` | `Context::fb()` (slice P5c's) | through `ctx.call(_PARSER, ...)`, memoized under the parser's name (no class declared: any Workflow exception refuses the row). The thunk: `resolve_feedback_dir(repo_root, id) / REVIEW_FEEDBACK.md`, `read_text()` (strict UTF-8, universal newlines; `FileNotFoundError` is no text, any other `OSError` and the decode error propagate unmemoized), `parse_review_feedback_header`; `{"path", "text", "fields", "present"}` with `present` when a text exists and its `Work item:` is absent or `==` the id |
+| `_apply_plan_round` | `apply_plan_round(ctx) -> PlanRound {fb, mode, binding}` | Python's order: `publication()` (P5a's accessor), `fb()`, no text ends it; the acceptance `assert_apply_plan_review_feedback(work_item, id, text, publication["status"])` (the status subscripted inside the thunk, as the lambda does); a refusal ends it with `mode` `None`; in `"bundle"` mode the binding `assert_apply_review_feedback_binding(repo_root, work_item, id, "plan", text)`. Each call goes through the CURRENT row's declared entries, so rows 8 and 8a reuse row 7a's memo and reclassify the same binding error by their own declarations |
+| `_row_7a` | `row_7a` | a binding refused with a class the row declares as a guard (`MissingRequiredBundleFileError`, `ReviewBundleManifestMismatchError`): `bundle_unverified`, `"<Class>: <message>"`, a withdrawal |
+| `_row_8` | `row_8` | `mode == "durable"`, else a binding that succeeded: `the REVISE binds by <binding>` plus ` (<advisory>)` when the advisory is truthy |
+| `_row_8a` | `row_8a` | a binding refused with a guard class of row 8a (`FeedbackBundleMismatchError`, `MissingFeedbackBindingFieldError`) whose `binding` attribute is `"bundle"` and a feedback `Work item:` `==` the id: `review_feedback_unbound`, the text with `repr` of the error's `bundle_id` attribute, the item's `base_commit` (subscripted: a `KeyError` when absent), the id, and each verdict field `or 'absent'` |
+| `_row_9` | `row_9` | unconditional |
+
+Reused, not re-ported: `protocol_next::{Context, CallResult, Match, Stop, withdraw_alt}` and
+`Context::publication` (P5a), `Context::fb` (P5c), `pure_state::apply_binding::{assert_apply_plan_review_feedback,
+assert_apply_review_feedback_binding}` (P5b-1; the binding sets `binding`/`bundle_id` through
+`WorkflowError::set_attr`, read here with `Error::attr`), `pyfmt::{py_eq,
+py_repr_value, py_str_value, py_truthy}`, `pyfmt::{conv::py_getitem, ops::py_get}`. No seam: every
+condition call of the four rows is native, so no canned answer stands in anywhere, and the bundle
+digest is the exact one of #384. `pure_state_ops16::SetupEntries` became `pub(crate)` for the shim.
+
+What reaches IO or git: the publication status (P5a: the registry file, and at a non-ready phase with a
+record the plan-stage `review_content_id`, which reads the state file, the declared artifacts and the
+tracked plan documents through git), `resolve_feedback_dir` (the state file, then an `is_dir`), the
+feedback read, the binding's manifest and bundle reads (P5b-1). Nothing writes.
+
+The boundary moved: `REVISING_PLAN` at `"2.1"`/`"2.2"` is answered completely (rows 5, 6, 7a, 8, 8a,
+9). `tests/protocol_next_boundary.rs` was regenerated (`boundary_table.py`): both pairs now answer
+`row:9:automatic:plan_needs_authoring` with clean guards. None of P5a's five `rust-missing` cases
+becomes runnable: they stop at rows of P5d, P5e and P5f.
+
+### Parity
+
+Shim ops (`src/protocol_ops_p5b2.rs`, chained after slice P6's `protocol_reconcile::ops`, which
+chains `protocol_record_ops`, at the end of `protocol_ops`'s chain): `protocol.p5b2_decide`,
+`protocol.p5b2_evaluate_catalogue` and `protocol.p5b2_row_steps`; wrappers `p5b2_*` appended to `parity_wrappers.py`. Each wrapper runs with a
+private temporary directory (`tempfile.tempdir` set to a `mkdtemp` root, removed afterwards) and with
+P5b-1's `setup_entries`. `p5b2_row_steps` runs one `_Context` over a list of steps `{row, call}`,
+`call` one of `fb`, `round` (`_apply_plan_round`) and `predicate`, each answering its value, its
+`_ConditionRefused` or its exception, then `reached` and the memo of the four functions; a binding
+result is `{ok, value, error, kind, binding, bundle_id}` with `"@unset"` for an attribute the
+exception does not carry. Its domain is the non-ready phases (at a ready phase the publication status
+may hold an exception object under `_error`, which the memo view cannot serialize) and, checked before
+any step runs by the shim's `steps_domain` and the wrapper's `_p5b2_steps_domain`: a work item id that
+is a string or `null`; `steps` a list of objects with a `row` (a string or `null`) and a `call` (`fb`,
+`round` or `predicate`); a `predicate` naming row 5, 6, 7, 7a, 8, 8a or 9; no `round` or `predicate`
+with a `null` id. Outside it both sides raise the same `ValueError: p5b2_row_steps domain: ...` (the
+`steps-wrong-domain-*` cases); inside it the two differed only in their exception text (a `null` id at
+a `round`: Python's `KeyError: None`, P5a's publication accessor's `KeyError: ''`; a `null` or unknown
+row at a `predicate`: Python's `KeyError`, the Rust registry's `NotImplementedError`).
+
+Cases `p5b2-<family>-<label>`, generated by rule (`gen_cases.py`), all with `repo_root` `.` (a `sub`
+root in the `edge-root-subdir-*` cases), the state as the argument and as the state file, and a
+repository fixture: a one-file commit, or (the publication statuses that need the plan-stage content
+id) the plan documents of `write_plan_docs` committed, with `.ai-review/` declared an excluded prefix of
+the artifacts (a tracked `.gitignore` would hide the recorded snapshots). No clock is read. Families:
+`decide`, `steps`, `evaluate`, `op` (`op_next_action` through P5a's `p5a_op_next_action`, root `.`),
+`e2e` (`next-action` through the script and the binary). The `*-divergence` cases pin the registered
+divergences of the files the rows read (Divergences, below).
+
+### Divergences
+
+No new divergence class; three registered ones at sites `next-action` reaches at `REVISING_PLAN`. The
+state argument's own divergences (slices P2/P5a) apply unchanged. The Rust readers refuse what
+Python's `json.loads` reads: a float (`DIV-FLOAT`, D-007), a lone surrogate escape
+(`DIV-LONE-SURROGATE`, D-006) and more than 1,000 levels (`DIV-NESTING`, D-011). In every pin the Rust
+side fails closed (an exception, `internal_error`, `state_unreadable` or a refusing row); it never
+answers where Python refuses.
+
+| site | first read | Python | Rust |
+|---|---|---|---|
+| the state file on disk (the argument clean, no record) | row 7a's `fb` (`resolve_feedback_dir`'s layout read, slice P5c's `Context::fb`) | row 8 (a bundle REVISE) | `ValueError`: an exception frame at `decide` |
+| the state file that is the number `1.5` or the string `"\ud800"`, or whose item's `feedback_layout` is `1.0` | the same | `condition_refused` at row 7a (`FeedbackLayoutUndecidableError`; `UnknownFeedbackLayoutError`) | the reader's `ValueError`, not `condition_refused` |
+| the state file on disk with a binding record (the argument clean) | row 5's plan-stage content id (slice P5a's `Context::publication`) | row 8 (a content REVISE) | `ValueError`: an exception frame at `decide` |
+| the state file, read as the state (`op_next_action`, root `.`, no state argument: the operation the CLI runs) | the state read of slice P3, before any row | row 8 (a content REVISE) | `ProtocolError` `state_unreadable` (a message naming the file by its relative path); the CLI fails closed (exit 3, against Python's exit 0) |
+| the working-tree registry, with a binding record | row 5 (slice P5a's `Context::publication`) | row 8 (a content REVISE) | row 5, `blocked`, `condition_refused` (`CorruptJsonError` naming the file and the reader's refusal): a decision at exit 0 |
+| the declared artifacts or the mapping, with a binding record | row 5 (the plan-stage `review_content_id` of the publication status) | row 8 | `ValueError`: an exception frame at `decide`, `internal_error` (exit 1) at the CLI |
+
+Without a binding record the state file is read first by row 7a's `fb`, a call this slice adds to the
+chain; with one, row 5's plan-stage content id reads it first. The publication reads predate the
+slice: they are slice P5a's row 5 (`Context::publication`), which reads the
+registry, the declared artifacts, the mapping and the state file through the refusing readers whenever
+an item carries a binding record (at `PLANNING` and `AMENDING_PLAN` too); this slice is where a
+`REVISING_PLAN` decision reaches row 8 behind them, so the pins live here. Both sides agree at 900 and
+128 levels in the state file and at 128 levels in the registry, the artifacts and the mapping.
+
+Pinned by 31 cases with `expected-rust/`, with five boundary cases that pass
+(`p5b2-decide-state-file-nesting-900-levels`, `-state-file-nesting-128-levels`,
+`-rec-registry-nesting-128-levels`, `-rec-artifacts-nesting-128-levels`,
+`-rec-mapping-nesting-128-levels`):
+
+- `DIV-FLOAT` (15): `p5b2-decide-state-file-float-divergence` (`1.5`), `-nan-divergence`,
+  `-exponent-divergence` (`1e3`), `-negative-infinity-divergence`, beside the state (Python's row 8);
+  `-top-level-float-divergence` and `-layout-float-divergence` (Python's `condition_refused` at row
+  7a); `p5b2-decide-rec-state-file-float-divergence` (a binding record: row 5 reads the file first);
+  `p5b2-op-state-file-float-divergence` (the state read: Python's row 8 against `state_unreadable`)
+  and `p5b2-e2e-state-file-float-divergence` (the CLI fails closed, exit 3);
+  `p5b2-decide-rec-registry-float-divergence`
+  and `p5b2-op-rec-registry-float-divergence` (the Rust row 5); `p5b2-decide-rec-artifacts-` and
+  `-rec-mapping-float-divergence` at `decide` and at the CLI (`p5b2-e2e-rec-*`).
+- `DIV-LONE-SURROGATE` (9): `p5b2-decide-state-file-lone-surrogate-divergence` (a value),
+  `-lone-surrogate-key-divergence` (a key), `-top-level-lone-surrogate-divergence` (Python's
+  `condition_refused` at row 7a); `-rec-registry-lone-surrogate-divergence` at `decide` and through
+  `op`; `-rec-artifacts-` and `-rec-mapping-lone-surrogate-divergence` at `decide` and at the CLI.
+- `DIV-NESTING` (7): `p5b2-decide-state-file-nesting-1001-levels-divergence`;
+  `-rec-registry-nesting-1001-levels-divergence` at `decide` and through `op`; `-rec-artifacts-` and
+  `-rec-mapping-nesting-1001-levels-divergence` at `decide` and at the CLI.
+
+Some pins are not plain CLI cases. The registry's are `op` cases, as slice P5e's are: through the CLI
+the Rust answer names the registry by its absolute path, which differs per run, and Python's row 8
+names no path, so the `tmp-paths` normalizer would match nothing on the Python side. The state file's
+divergence at the state read is pinned the same way, by `p5b2-op-state-file-float-divergence`
+(`p5a_op_next_action` with the arguments `.`, `null`, `null` and no corrupt file): Python answers row
+8 (`review_feedback_to_apply`), Rust `ProtocolError` `state_unreadable`, whose message names the file
+by its relative path, so no normalizer is needed. `p5b2-e2e-state-file-float-divergence` only shows
+that the CLI fails closed (exit 3): to give Python's side a path for the normalizer its registry is
+corrupt (`{bad`), so Python answers row 5's `condition_refused` (a `CorruptJsonError` naming the
+registry by its absolute path) at exit 0, not row 8, while the Rust CLI refuses the state file first;
+the normalizer (`tmp-paths`, every stdout line) then matches on both sides.
+
+### Evidence of slice P5b-2
+
+- **Cases.** The full pre-trim set is 544 (commit "port the REVISING_PLAN rows ..."): `decide` 347,
+  `steps` 182, `evaluate` 7, `e2e` 8; Python decides row 9 (124), 8a (57), 8 by the bundle binding (44),
+  by the content binding (23, 6 more with an advisory), durable (26), 7a (27), the earlier rows 5 and 6
+  (16), `condition_refused` at 7a (5) and 6 (2), and raises (17). Every publication status a
+  `REVISING_PLAN` item shows is reached (`LEGACY_UNMARKED`, `NEEDS_EDIT` both ways, `NEEDS_REVISION`,
+  `PUBLISHED_UNBOUND`, `EDIT_IN_PROGRESS`, and a `BOUND` record at row 5), at both `gv`s. `trim.py`
+  keeps 457 (`decide` 285, `steps` 157, `evaluate` 7, `e2e` 8), all PASS. Tracked paths are UTF-8
+  (the bundle entries that are not go through `setup_entries`), and `git status --ignored` shows no
+  ignored path under the cases (the plan-docs fixture excludes `.ai-review/` in its artifacts, not in a
+  `.gitignore`).
+- **Arcs.** `arcs.py` (`sys.monitoring` over `_Context.fb`, `_apply_plan_round` and rows 7a, 8, 8a and 9,
+  their nested thunks included): 228 arcs on the full set, the same 228 on the kept set. Every line and
+  every branch direction is reached but one: in row 8a's text, `fields.get('work_item') or 'absent'`
+  never takes `'absent'` (the row has just required the field to equal the id, a valid non-empty id).
+- **Mutants.** 48 Rust mutants of `protocol_rows_p5b2.rs`, the `Context::fb` its rows call (slice
+  P5c's since the merge below), the registry and the shim op (`mutants.py`), structural (the row table's predicates swapped or replaced, the slice's table dropped,
+  row 9 not matching, row 8 matching unconditionally, the binding stage, the binding called in durable
+  mode, never or by a negated test, the mode kept on a refusal, the acceptance's status or refusal
+  ignored, no-text going on, each of the three calls bypassing the memo, the publication not called,
+  the guard kind ignored or swapped, a refused binding taken for a bound one, row 8's durable test,
+  row 8a's attribute and work-item tests dropped, swapped or inverted, `present` ignoring the work item
+  or always true, the `bundle_id` attribute lost, `OptStr` ignored, the shim's `"@unset"`, kind and memo
+  views, the texts: the class only, `str` for `repr`, the advisory dropped, the binding fixed, the fb
+  path joined to the root, the alternatives dropped) and value-level (the `Work item:` trimmed,
+  case-folded or by prefix, an empty feedback or any `OSError` or a decode error taken for no feedback,
+  `or 'absent'` and the advisory tested by `null`). The full set kills 42 and the kept set the same 42
+  (the per-case kill lists of the full run intersected with the kept ids). The six survivors are
+  equivalent: `binding-mode-not-durable` (the acceptance answers only `"bundle"` or `"durable"`),
+  `acceptance-refusal-ignored` (a refused acceptance's value is `null`, so the mode stays `null` and no
+  binding runs), `row-8a-binding-attr-ignored` (the content binding's only binding-field refusal is a
+  `Work item:` naming another item, which row 8a's work-item test refuses with the same parser's field),
+  `val-work-item-trimmed` (`Work item:` is `(\S+)` and a valid id holds no whitespace),
+  `val-or-absent-null` and `val-advisory-null` (the header fields are `None` or non-empty, the advisory
+  `None` or a non-empty join).
+- **Boundary mutants.** The class `B` (two: the slice's rows listed as pending too, every pending row
+  answering row 9's predicate) kills no parity case; `protocol_rows`'s
+  `every_row_is_ported_or_pending_exactly_once` kills the first, `tests/protocol_next_boundary.rs` and
+  `every_pending_row_names_its_slice` the second.
+- **Differential fuzz.** 20,000 inputs per family, seed 20261211, Python in process against the shim,
+  absolute `repo_root`s, P5a's exact oracle (every `PENDING_ROWS` row patched to raise the registry's
+  error; a JSON answer must also equal the unpatched Python's): `decide` (row 9 8,918, 7a 4,074, 8a
+  1,267, 8 664, the earlier rows 3,136, protocol refusals 875, exceptions 676, 390 past the boundary at
+  another phase) and `steps` (rounds: no feedback 6,892, bound 577, durable 188, a guard 1,852, an
+  acceptance 2,753): 0 mismatches. An earlier run at seed 20261210 (the fixture ignoring `.ai-review/`
+  by `.gitignore`): 0 mismatches in both.
+- **After the merge of slice P5c.** Main (P5c, rows 10 to 16) was merged in, P5b-2's own `fb` dropped
+  for P5c's, and the empty directories of the `*-fb-directory` cases and of
+  `steps-content-bundle-empty-dir` given a `.keep` file (git tracks no empty directory, so a clean
+  checkout ran them without it; `gen_cases.py` writes one too). The evidence was rerun: `gen_cases.py`
+  writes the same 544 cases and the kept 457 byte for byte as committed (but for the recording's
+  temporary root), all PASS, also from a fresh clone; `trim.py` keeps the same 457; arcs 228 on both
+  sets; mutants 44 of 50 killed (the 48 above and the class `B`), the same kill set on both sets, the
+  same six survivors (the fb mutants now apply to P5c's copy; the memo bypass keys the parser by the
+  row, and the class `B` pending-row mutant lists 7a beside row 16a); fuzz at seed 20261211: `decide`
+  as above but 76 inputs now answered by row 10 (P5c) and 314 past the boundary, `steps` unchanged,
+  0 mismatches in both. `boundary_table.py --check` passes on the merged table.
+- **After the cross-review (main with slice P5e merged in).** Main (P5e, rows 22 to 30) was merged
+  in; the pending-row test of `protocol_rows` now names row 16a (P5d). New cases: the 29 divergence
+  pins and their five boundary cases (Divergences, above); the item's `work_item_id` field differing
+  from its state key (`id-field-wrong-other-*`), an item without `base_commit` and no feedback
+  (`base-absent-no-feedback-*`, row 9: row 8a reads `base_commit` only when it answers), a BOM before
+  `Status: REVISE` on line 1 (`fb-bom-status-line-1*`, Python's status `None`, row 9), and the steps
+  shim's domain (`steps-wrong-domain-*`, `steps-edge-domain-null-id-fb`). The full set is 607
+  (`decide` 385, `steps` 197, `evaluate` 7, `op` 3, `e2e` 15); `trim.py` now also keeps the tokens
+  `flat`, `crlf`, `cr`, `bom`, `empty`, `int` and `null` and the `state-file-*` and `rec-*` families,
+  which brings back 21 of the 87 cases the earlier trim dropped (`decide-fb-cr-only-*`,
+  `decide-fb-legacy-flat-*` and `steps-fb-legacy-flat` among them): 541 kept (`decide` 339, `steps`
+  177, `evaluate` 7, `op` 3, `e2e` 15), 512 PASS and 29 DIVERGED. Arcs: 242 on the full set, the same
+  242 on the kept set. Mutants: 55 (seven new: `fb-not-through-call`, `Context::fb`'s parser thunk
+  run directly instead of through `ctx.call`, which the old `memo-bypass-fb`, now a memo-key mutant,
+  no longer covered; `id-acceptance-item-field` and `id-binding-item-field`, the id handed to the
+  acceptance and to the binding taken from the item's field; `row-8a-base-read-first`;
+  `val-bom-stripped`), 48 killed by the full set and the same 48 by the kept set. Seven survived that
+  run: the six equivalents above and `id-acceptance-item-field`, which is equivalent only where the
+  state argument is the state file, as at the CLI and through `op`: the acceptance reads the id only at
+  the durable statuses (`PUBLISHED_UNBOUND`, `EDIT_IN_PROGRESS`) and in its refusal texts, which no row
+  shows, and both durable statuses need the plan-stage content id, which is computed from the state
+  file on disk and refuses an item whose field there differs from its key (`UnknownWorkItemError` at
+  row 5, both sides). Where the argument and the file differ it is not equivalent; the next round's
+  cases kill it.
+  Fuzz at seed 20261211: as above, 0 mismatches in both families.
+- **After the second review.** New cases: `id-field-wrong-other-argument-only-durable-legacy` at
+  `decide` (`gv` 2.2) and in the steps (the item's field is `other` in the argument only, the state
+  file naming the item by its key: Python's row 8, the durable acceptance comparing the verdict's
+  `Work item:` with the id it is handed), which kill `id-acceptance-item-field`;
+  `p5b2-op-state-file-float-divergence` and `p5b2-decide-rec-state-file-float-divergence`
+  (Divergences, above). The wrappers' domain check keeps its row tuple inline (no module-level
+  assignment, so `parity.py changed` selects only the wrapper's own cases). The full set is 611
+  (`decide` 387, `steps` 198, `evaluate` 7, `op` 4, `e2e` 15); `trim.py` keeps 545 (`decide` 341,
+  `steps` 178, `evaluate` 7, `op` 4, `e2e` 15), the 541 above and the four new cases, 514 PASS and
+  31 DIVERGED. Arcs: 242 on both sets. Mutants: 55, 49 killed by the full set and the same 49 by the
+  kept set; the six equivalents above survive. Fuzz at seed 20261211: as above, 0 mismatches in both
+  families.
+
+### Python test classes
+
+`TestRevisingPlanRows` is mirrored by the cases: a recorded REVISE applied whatever its bundle fields
+say (`grid-pub-*-content-p`, `content-advisory-*`, at both `gv`s), a legacy marker (`durable-legacy-
+name-*`), a withdrawal and a stale verdict (`grid-pub-*-absent-file`, `content-rcid-nonmember`,
+`status-*`), `PUBLISHED_UNBOUND` with feedback of other content (`grid-pub-published-unbound-*`), the
+forgery (`content-rcid-nonmember`), a bundle of other content, a missing and a tampered bundle
+(`content-manifest-*`, `content-no-bundle`, `content-bundle-tampered`), an unbindable REVISE
+(`bundle-*`), a manifest naming no work item (`content-manifest-no-wid-*`). Its `apply_sequence` (the
+writers' guard sequence) and the two tests that drive the real writers and bundle generator
+(`test_after_a_wrapper_only_regeneration...`, `test_an_unrecorded_revise_then_a_withdrawal_is_row_8`)
+wait for slice P9; their decisions are the cases' states. `TestIngestToApplyRouting`: its plan-stage
+REVISE routing to row 8 is the `content-*` and `grid-pub-*` cases; the writers it drives, its
+implementation half (row 36, P5d) and its APPROVE subtests (the gates, P5c) wait for P5c, P5d and P9.
+`TestNeverWrites`: its `next-action` half at its own `REVISING_PLAN` state is
+`tests/protocol_rows_p5b2.rs`; the `reconcile` half waits for P6.
+
+### Rerunning the evidence of slice P5b-2
+
+The tools are in `rust/parity/tools/revising_plan_p5b2/` and read this checkout's installed `scripts/`.
+Run each under the D-013 memory cap with `TMPDIR` and every output outside the repository; record with
+`TMPDIR` unset.
+
+- `gen_cases.py WT OUTDIR` writes the full set (611 cases), then `parity.py record OUTDIR` and, for
+  each `*-divergence` case, `parity.py record-rust CASE`;
+  `trim.py CASESDIR ARCS.json OUT.txt [--prune] [--mutants MUT.json]` writes the ids to keep.
+- `arcs.py CASESDIR OUT.json` traces the function cases.
+- `run_mutants.py CASESDIR WORKDIR OUT.json [mutant ...]` (WORKDIR outside the checkout) applies each
+  mutant of `mutants.py` to a copy, rebuilds the shim and runs `parity.py check`; the class `B` also
+  runs the registry and boundary tests (a kill `test:<name>`).
+- `fuzz.py FAMILY N SEED` (FAMILY `decide`, `steps`; N at most 20,000) needs the debug shim; wrap it in
+  `timeout`.
