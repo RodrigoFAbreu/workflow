@@ -4804,9 +4804,6 @@ def p5b1__content_bound_apply_review_feedback(repo_root, work_item, work_item_id
 
 
 # Step 6, slice P6. The comparison uses the protocol-error view of slice P2.
-import re as _p6_re  # noqa: E402
-
-
 def _p6_call(call):
     try:
         return call()
@@ -4814,7 +4811,11 @@ def _p6_call(call):
         return _protocol_error_view(exc)
     except RecursionError as exc:
         # The C scanner's text names the stack use of the run in kB, which varies between runs.
-        raise RecursionError(_p6_re.sub(r"\(used \d+ kB\)", "(used N kB)", str(exc))) from None
+        head, used, tail = str(exc).partition("(used ")
+        number, unit, rest = tail.partition(" kB)")
+        if used and unit and number.isdigit():
+            raise RecursionError(head + "(used N kB)" + rest) from None
+        raise
 
 
 def p6_read_decision(path, *, setup_entries=None):
