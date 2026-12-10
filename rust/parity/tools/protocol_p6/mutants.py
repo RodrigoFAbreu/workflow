@@ -82,23 +82,18 @@ MUTANTS = [
      "op_reconcile(env, repo_root, path, &Value::Null)", "protocol_cli.rs"),
     ("wiring-no-phase-change", "Ok(phase_changed\n                || same_phase_proof(", "Ok(same_phase_proof("),
     ("wiring-no-proof", "|| same_phase_proof(&json!(edges.proof), decision, work_item, &completed)?)", "|| false)"),
+    # The classifier is given the decision's own disposition: a gate row after an automatic or
+    # validation decision (rows 11, 14, 15, 25, 28 and 29) is then progress or no_progress.
+    ("wiring-disposition-of-decision", 'py_subscript(&next, "disposition")?,', 'py_subscript(decision, "disposition")?,'),
+    # The same-phase proof is given the newly started checkpoints: row 23 with C1 newly COMPLETE and
+    # proven, C2 newly IN_PROGRESS, is no_progress for last C1 and progress for last C2.
+    ("wiring-proof-started", "decision, work_item, &completed)?", "decision, work_item, &started)?"),
 ]
 
 # Mutants no landed row can tell apart yet. `run_mutants.py --pending` runs them; each moves to
 # MUTANTS with the case that kills it once its row slice lands (PROTOCOL.md, slice P6, "To do
-# after P5c and P5e").
-PENDING_MUTANTS = [
-    # Needs a next decision whose disposition differs from the decision's own: a gate row.
-    ("wiring-disposition-of-decision", 'py_subscript(&next, "disposition")?,', 'py_subscript(decision, "disposition")?,'),
-    # Needs a class outside the action's allowed_results with no other invalid reason:
-    # implementation.checkpoint reaching a gate, or functional.prepare making progress.
-    ("wiring-allowed-all", "        edges.allowed_results,\n        &mut invalid_reasons,",
-     '        &["progress", "no_progress", "gate_reached"],\n        &mut invalid_reasons,'),
-    # Needs a same-phase implementation.checkpoint (row 23, IMPLEMENTING, 2.x) where one checkpoint
-    # is newly COMPLETE and proven by its trailer and another newly IN_PROGRESS: the proof of the
-    # completed one is `progress`, of the started one `no_progress`.
-    ("wiring-proof-started", "decision, work_item, &completed)?", "decision, work_item, &started)?"),
-]
+# after P5f"). None is pending now.
+PENDING_MUTANTS = []
 
 # Mutants argued equivalent at reconcile's output: no input tells them apart.
 EQUIVALENT = {
@@ -107,4 +102,13 @@ EQUIVALENT = {
         "row 5 calls plan_review_publication_status with the same arguments before row 6 and "
         "re-raises any exception that is not a Workflow exception, so an exception the filter "
         "would let through never reaches it"),
+    "wiring-allowed-all": (
+        "        edges.allowed_results,\n        &mut invalid_reasons,",
+        '        &["progress", "no_progress", "gate_reached"],\n        &mut invalid_reasons,',
+        "only implementation.checkpoint (progress, no_progress) and functional.prepare (gate_reached, "
+        "no_progress) restrict their allowed_results. No row at IMPLEMENTING or "
+        "SELF_REVIEWING_IMPLEMENTATION, the targets of implementation.checkpoint's edges, is a gate, "
+        "and functional.prepare's one edge stays at AWAITING_FUNCTIONAL_REVIEW with no proof, so "
+        "progress needs a phase change. Either class outside the set needs an illegal edge, whose "
+        "invalid reason comes first and skips the allowed-results check"),
 }

@@ -1,0 +1,26 @@
+{
+  "id": "protocol-p6-proof-implementation-before-true-after-str-other",
+  "description": "implementation-before-true-after-str-other",
+  "cwd_tree": false,
+  "kind": "function",
+  "function": {
+    "python": "workflow_protocol._same_phase_proof",
+    "rust_op": "protocol._same_phase_proof",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "implementation_revision_advanced",
+    {
+      "snapshot": {
+        "implementation_revision": true
+      }
+    },
+    {
+      "implementation_revision": "10"
+    },
+    []
+  ],
+  "kwargs": {}
+}

@@ -3,6 +3,7 @@
 
 import argparse
 from copy import deepcopy
+import importlib.util
 from itertools import product
 import json
 from types import SimpleNamespace
@@ -486,6 +487,99 @@ def checkpoints(out, add):
             base_commit="HEAD~1", checkpoints={"C0": {"status": "COMPLETE"}, "C1": {"status": "COMPLETE"}})))}})
 
 
+def _fixture(name):
+    """The `fixture.py` of slice P5c or P5e, loaded under a name of its own (both are `fixture`)."""
+    path = Path(__file__).resolve().parent.parent / name / "fixture.py"
+    spec = importlib.util.spec_from_file_location(name + "_fixture", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def gates_and_wiring(out):
+    """The classifier's wiring through `reconcile`, on the landed rows of slices P5c and P5e: the
+    next decision's disposition (a gate row), the action's allowed results and the same-phase proof
+    of the newly completed checkpoints. Each case runs as a function case and as a CLI case, and the
+    generator holds the frozen Python's answer to the class and next row it is for."""
+    C, E = _fixture("protocol_p5c"), _fixture("protocol_p5e")
+    plan_local, plan_manual, plan_approval = (
+        "AWAITING_LOCAL_PLAN_REVIEW", "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "AWAITING_PLAN_APPROVAL")
+    impl_local, impl_manual, impl_external = E.LOCAL_PHASE, E.MANUAL_PHASE, E.EXTERNAL_PHASE
+
+    def block(module, fb, rcid):
+        def mutate(root, state, ids):
+            text = module.verdict("BLOCK", rcid=ids[rcid], bundle=ids["B"], base=ids["base"], role=module.LOCAL)
+            (module._write if module is C else module.write)(root, fb, text)
+        return mutate
+
+    plan_block = block(C, f".ai-review/{C.WI}/feedback/REVIEW_FEEDBACK.md", "P")
+    impl_block = block(E, E.FB, "I")
+
+    def plan(phase, **kw):
+        return lambda: C.plan_item(phase, **kw)
+
+    def impl(phase, version="2.2", **kw):
+        return lambda: E.item(phase, version, **kw)
+
+    def checkpoint_progress(last):
+        """C1 newly COMPLETE, proven by its trailer commit, and C2 newly IN_PROGRESS."""
+        def mutate(root, state, ids):
+            state = deepcopy(state)
+            entry = state["work_items"][E.WI]
+            entry["checkpoints"] = {"C1": {"status": "COMPLETE"}}
+            E.write(root, E.STATE, E.dumps(state))
+            E.write(root, "c1.txt", "checkpoint C1\n")
+            E.commit(root, ids, f"checkpoint C1\n\nWorkflow-Checkpoint: C1\nWorkflow-Work-Item: {E.WI}", E.STATE, "c1.txt")
+            entry["checkpoints"] = {"C1": {"status": "COMPLETE"}, "C2": {"status": "IN_PROGRESS"}}
+            entry["last_completed_checkpoint_id"] = last
+            return state
+        return mutate
+
+    def runs(label, built, d, expect, next_row, *, recorded=None):
+        spec, _state, _ids = built()
+        got = C.run_in(spec, lambda: protocol.reconcile(Path("."), d))
+        assert got["class"] == expect and next_row in (None, got["next"]["row"]), (label, got["class"], got["next"])
+        assert got["evidence"]["recorded_stage"] == recorded, (label, got["evidence"])
+        if expect == "invalid":
+            assert [r["code"] for r in got["invalid_reasons"]] == ["illegal_edge"], (label, got["invalid_reasons"])
+        write(out, "reconcile", label, [".", d], dict(work_item_id=None), repo=spec)
+        write(out, "cli", label, ["reconcile", "--decision", "d.json"], files={"d.json": dumps(d)}, repo=spec)
+
+    stages = protocol._RECORDED_STAGES
+    targets = (
+        # (gate row, same-phase decision and target, phase-change decision and target)
+        ("11", ("12", plan_local, plan(plan_local, mutate=plan_block)),
+               ("12", plan_local, plan(plan_manual, mutate=plan_block))),
+        ("14", ("13", plan_manual, plan(plan_manual)), ("12", plan_local, plan(plan_manual))),
+        ("15", ("14a", plan_approval, plan(plan_approval)), ("13", plan_manual, plan(plan_approval))),
+        ("25", ("26", impl_local, impl(impl_local, mutate=impl_block)),
+               ("26", impl_local, impl(impl_manual, mutate=impl_block))),
+        ("28", ("27", impl_manual, impl(impl_manual)), ("26", impl_local, impl(impl_manual))),
+        ("29", ("28a", impl_external, impl(impl_external)), ("27", impl_manual, impl(impl_external))),
+    )
+    for gate, (same_row, same_phase, same_target), (change_row, change_phase, change_target) in targets:
+        runs(f"gate-row-{gate}-same-phase", same_target, decision(same_row, same_phase), "gate_reached", gate)
+        action = protocol.ROWS_BY_ID[change_row].action_id
+        runs(f"gate-row-{gate}-phase-change", change_target, decision(change_row, change_phase), "gate_reached",
+             gate, recorded=stages.get(action))
+        # implementation.checkpoint at IMPLEMENTING has no edge to the target: the earlier invalid
+        # reason wins. It allows progress and no_progress only, and no row at the targets of its
+        # edges (IMPLEMENTING, SELF_REVIEWING_IMPLEMENTATION) is a gate, so a gate after it (row 25
+        # here) is always an illegal edge first and never `result_not_allowed`.
+        runs(f"gate-row-{gate}-after-illegal-edge", same_target, decision("23", "IMPLEMENTING"), "invalid", gate)
+    # A bound two-stage publication with a phase change, the next decision automatic: progress.
+    runs("recorded-stage-plan-progress", plan(plan_approval, policy="default"),
+         decision("13", plan_manual), "progress", "14a", recorded=stages["plan.record_external"])
+    runs("recorded-stage-implementation-progress", impl(impl_external, policy="default"),
+         decision("27", impl_manual), "progress", "28a", recorded=stages["implementation.record_external"])
+    # Row 23 on the same phase: the proof is of the newly completed checkpoint, not the started one.
+    for version in ("2.1", "2.2"):
+        for last, expect in (("C1", "progress"), ("C2", "no_progress")):
+            built = impl("IMPLEMENTING", version, checkpoints=E.CHECKPOINTS, mutate=checkpoint_progress(last))
+            runs(f"checkpoint-row-23-{slug(version)}-last-{last.lower()}", built,
+                 decision("23", "IMPLEMENTING", version), expect, None)
+
+
 def cli_and_op(out):
     normal = decision()
     tree = {STATE: dumps(state(wi=item())), "d.json": dumps(normal)}
@@ -532,7 +626,7 @@ def main():
         portable_tracebacks(out)
         return
     out.mkdir(parents=True, exist_ok=True)
-    for generate in (validation, reads, proofs, result_and_classifier, reconcile_cases, cli_and_op):
+    for generate in (validation, reads, proofs, result_and_classifier, reconcile_cases, gates_and_wiring, cli_and_op):
         generate(out)
     print(f"{len(list(out.glob(PREFIX + '*')))} cases; {len(PENDING)} pending rows")
 

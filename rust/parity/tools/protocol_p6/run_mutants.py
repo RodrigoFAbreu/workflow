@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 from common import PARITY, REPO
-from mutants import MUTANTS, PENDING_MUTANTS
+from mutants import EQUIVALENT, MUTANTS, PENDING_MUTANTS
 
 
 def main():
@@ -21,9 +21,12 @@ def main():
     parser.add_argument("--cases-from", type=Path)
     parser.add_argument("--only", nargs="+")
     parser.add_argument("--pending", action="store_true", help="run PENDING_MUTANTS instead of MUTANTS")
+    parser.add_argument("--equivalent", action="store_true", help="run EQUIVALENT instead of MUTANTS")
     parser.add_argument("--jobs", default="8")
     args = parser.parse_args()
-    mutants = PENDING_MUTANTS if args.pending else MUTANTS
+    mutants = (PENDING_MUTANTS if args.pending else
+               [(name, old, new) for name, (old, new, _reason) in EQUIVALENT.items()] if args.equivalent else
+               MUTANTS)
     work = args.work.resolve()
     if work.is_relative_to(REPO):
         parser.error("work must be outside the checkout")

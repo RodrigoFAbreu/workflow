@@ -1,0 +1,26 @@
+{
+  "id": "protocol-p6-proof-implementation-before-zero-after-null",
+  "description": "implementation-before-zero-after-null",
+  "cwd_tree": false,
+  "kind": "function",
+  "function": {
+    "python": "workflow_protocol._same_phase_proof",
+    "rust_op": "protocol._same_phase_proof",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "implementation_revision_advanced",
+    {
+      "snapshot": {
+        "implementation_revision": 0
+      }
+    },
+    {
+      "implementation_revision": null
+    },
+    []
+  ],
+  "kwargs": {}
+}
