@@ -4843,6 +4843,7 @@ def p5b1__content_bound_apply_review_feedback(repo_root, work_item, work_item_id
 # `p5b2_row_steps`: one `_Context` over steps `{"row", "call"}`, `call` one of `fb`, `round`
 # (`_apply_plan_round`) and `predicate` (the row's predicate); a binding result is `{ok, value, error,
 # kind, binding, bundle_id}` (the two attributes, `"@unset"` where the exception carries none).
+# A sequence outside its domain (`_p5b2_steps_domain`) raises a `ValueError` before any step runs.
 def _p5b2_call(setup_entries, call):
     saved_tempdir = _tempfile.tempdir
     root = _tempfile.mkdtemp(prefix="p5b2-tmp-")
@@ -4878,11 +4879,36 @@ def _p5b2_binding_view(result):
             "bundle_id": getattr(result.error, "bundle_id", "@unset")}
 
 
+_P5B2_PREDICATE_ROWS = ("5", "6", "7", "7a", "8", "8a", "9")
+
+
+def _p5b2_steps_domain(work_item_id, steps):
+    """`p5b2_row_steps`'s domain (the shim's `steps_domain`), checked before any step runs: outside
+    it both sides raise this `ValueError`."""
+    pre = "p5b2_row_steps domain:"
+    if work_item_id is not None and not isinstance(work_item_id, str):
+        raise ValueError(f"{pre} work_item_id is a string or null")
+    if not isinstance(steps, list):
+        raise ValueError(f"{pre} steps is a list")
+    for n, step in enumerate(steps):
+        if not isinstance(step, dict) or "row" not in step or "call" not in step:
+            raise ValueError(f"{pre} step {n} is an object with a row and a call")
+        if step["row"] is not None and not isinstance(step["row"], str):
+            raise ValueError(f"{pre} step {n}: row is a string or null")
+        if not isinstance(step["call"], str) or step["call"] not in ("fb", "round", "predicate"):
+            raise ValueError(f"{pre} step {n}: call is fb, round or predicate")
+        if step["call"] == "predicate" and step["row"] not in _P5B2_PREDICATE_ROWS:
+            raise ValueError(f"{pre} step {n}: a predicate names row 5, 6, 7, 7a, 8, 8a or 9")
+        if step["call"] != "fb" and work_item_id is None:
+            raise ValueError(f"{pre} step {n}: round and predicate need a work item id")
+
+
 def p5b2_row_steps(repo_root, state, work_item_id, steps, *, setup_entries=None):
     memo_functions = (protocol._P, protocol._PARSER, "assert_apply_plan_review_feedback",
                       "assert_apply_review_feedback_binding")
 
     def run():
+        _p5b2_steps_domain(work_item_id, steps)
         ctx = protocol._Context(Path(repo_root), state, work_item_id)
         out = []
         for step in steps:

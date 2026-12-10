@@ -12,6 +12,9 @@
 //!   `{ok, value, error, kind, binding, bundle_id}`: the two attributes the binding sets on its
 //!   refusal, `"@unset"` where the exception carries none.
 //!
+//! `p5b2_row_steps` refuses a sequence outside its domain (`steps_domain`) with the wrapper's
+//! `ValueError` before any step runs.
+//!
 //! Each op takes `setup_entries` (slice P5b-1's: bundle entries whose names are not UTF-8, created
 //! before the call and removed after it).
 
@@ -99,6 +102,54 @@ fn match_view(m: &Match) -> Value {
     })
 }
 
+/// The rows whose predicate a `p5b2_row_steps` step may name: the `REVISING_PLAN` chain and row 7.
+const PREDICATE_ROWS: &[&str] = &["5", "6", "7", "7a", "8", "8a", "9"];
+
+/// `p5b2_row_steps`'s domain, checked before any step runs (the wrapper's `_p5b2_steps_domain`):
+/// the work item id a string or null; `steps` a list of objects with a `row` (a string or null)
+/// and a `call` (`fb`, `round` or `predicate`); a predicate names a row of [`PREDICATE_ROWS`];
+/// a `round` or a `predicate` needs a work item id. Outside it both sides raise the same
+/// `ValueError` (the two would otherwise differ only in the text of their exception).
+fn steps_domain(id: Option<&Value>, steps: Option<&Value>) -> Result<(), String> {
+    let pre = "p5b2_row_steps domain:";
+    let id_null = match id {
+        None | Some(Value::Null) => true,
+        Some(Value::String(_)) => false,
+        Some(_) => return Err(format!("{pre} work_item_id is a string or null")),
+    };
+    let Some(Value::Array(steps)) = steps else {
+        return Err(format!("{pre} steps is a list"));
+    };
+    for (n, step) in steps.iter().enumerate() {
+        let Some(step) = step
+            .as_object()
+            .filter(|s| s.contains_key("row") && s.contains_key("call"))
+        else {
+            return Err(format!("{pre} step {n} is an object with a row and a call"));
+        };
+        let row = match &step["row"] {
+            Value::Null => None,
+            Value::String(r) => Some(r.as_str()),
+            _ => return Err(format!("{pre} step {n}: row is a string or null")),
+        };
+        let call = match step["call"].as_str() {
+            Some(call @ ("fb" | "round" | "predicate")) => call,
+            _ => return Err(format!("{pre} step {n}: call is fb, round or predicate")),
+        };
+        if call == "predicate" && !row.is_some_and(|r| PREDICATE_ROWS.contains(&r)) {
+            return Err(format!(
+                "{pre} step {n}: a predicate names row 5, 6, 7, 7a, 8, 8a or 9"
+            ));
+        }
+        if call != "fb" && id_null {
+            return Err(format!(
+                "{pre} step {n}: round and predicate need a work item id"
+            ));
+        }
+    }
+    Ok(())
+}
+
 /// One step of `p5b2_row_steps`.
 fn step(ctx: &mut Context, step: &Value) -> Result<Value, BadArgs> {
     ctx.row_id = match step.get("row") {
@@ -165,27 +216,30 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
                 .map(|(decision, ctx)| json!({"decision": decision, "reached": ctx.reached}))
                 .map_err(Raised::from)
         }
-        _ => {
-            let id = opt_str(c, 2, "work_item_id")?;
-            let steps = c
-                .value(Some(3), "steps")?
-                .as_array()
-                .ok_or("steps is a list")?;
-            match Context::new(env, root, state, id) {
-                Err(e) => Err(Raised::from(e)),
-                Ok(mut ctx) => {
-                    let mut out = Vec::new();
-                    for s in steps {
-                        out.push(step(&mut ctx, s)?);
+        _ => match steps_domain(c.get(Some(2), "work_item_id"), c.get(Some(3), "steps")) {
+            Err(message) => Err(Raised::Native(Error::builtin("ValueError", message))),
+            Ok(()) => {
+                let id = opt_str(c, 2, "work_item_id")?;
+                let steps = c
+                    .value(Some(3), "steps")?
+                    .as_array()
+                    .ok_or("steps is a list")?;
+                match Context::new(env, root, state, id) {
+                    Err(e) => Err(Raised::from(e)),
+                    Ok(mut ctx) => {
+                        let mut out = Vec::new();
+                        for s in steps {
+                            out.push(step(&mut ctx, s)?);
+                        }
+                        let mut memo = Map::new();
+                        for function in MEMO_FUNCTIONS {
+                            memo.insert((*function).to_owned(), ctx.memo_value(function, None));
+                        }
+                        Ok(json!({"steps": out, "reached": ctx.reached, "memo": memo}))
                     }
-                    let mut memo = Map::new();
-                    for function in MEMO_FUNCTIONS {
-                        memo.insert((*function).to_owned(), ctx.memo_value(function, None));
-                    }
-                    Ok(json!({"steps": out, "reached": ctx.reached, "memo": memo}))
                 }
             }
-        }
+        },
     };
     Ok(Some(frame(out)))
 }

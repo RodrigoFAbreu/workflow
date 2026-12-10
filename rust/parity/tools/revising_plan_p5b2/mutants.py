@@ -6,16 +6,36 @@ classes leaking (a kind ignored, every refused binding taken for a guard), a wro
 the outcome mapping (`mode`, `binding`, the rows' tests), attribute loss (`binding`, `bundle_id`), the
 texts, and the shim's view. Value-level (`val-*`): the `Work item:` compared trimmed, case-folded or
 by prefix, an empty feedback taken for an absent one, any `OSError` taken for an absent file, the
-`or 'absent'` and advisory tests by `null` instead of truthiness, `str` for `repr`.
+`or 'absent'` and advisory tests by `null` instead of truthiness, `str` for `repr`, a leading BOM
+stripped from the feedback.
 
 `B` is the boundary class: mutants of the registry the parity cases cannot see (the cases run only
 `REVISING_PLAN`, where every row is now ported, and the P5a cases past the boundary are
 `rust-missing`). The Rust tests kill them: `protocol_rows`'s `every_row_is_ported_or_pending_exactly_once`
 and `tests/protocol_next_boundary.rs`."""
+import pathlib
 R = "rust/crates/workflow-core/src/protocol_rows_p5b2.rs"
 F = "rust/crates/workflow-core/src/protocol_rows_p5c.rs"
 O = "rust/crates/workflow-core/src/protocol_ops_p5b2.rs"
 RT = "rust/crates/workflow-core/src/protocol_rows.rs"
+
+
+def _fb_bypass():
+    """(old, new) of `fb-not-through-call`: `Context::fb`'s parser thunk run directly, not through
+    `ctx.call` (no memo, no `reached` entry, a Workflow exception raised instead of refused)."""
+    src = (pathlib.Path(__file__).resolve().parents[4] / F).read_text()
+    head = "        Ok(self\n            .call(k::_PARSER, None, |ctx| {"
+    tail = "            })?\n            .value)\n    }"
+    start = src.index(head, src.index("pub fn fb(&mut self)"))
+    end = src.index(tail, start) + len(tail)
+    old = src[start:end]
+    body = old[len(head):-len(tail)]
+    new = ("        let thunk = |ctx: &Self| -> Result<Value, Error> {" + body
+           + "            };\n        thunk(self).map_err(Stop::from)\n    }")
+    return old, new
+
+
+FB_OLD, FB_NEW = _fb_bypass()
 M = [
     # -- the row table
     ("rows-7a-8-swapped", R, '("7a", row_7a), ("8", row_8),', '("7a", row_8), ("8", row_7a),'),
@@ -44,6 +64,7 @@ M = [
      "    let row_key = ctx.row_id.clone();\n    let accepted = ctx.call(\"assert_apply_plan_review_feedback\", row_key.as_deref(), |ctx| {"),
     ("memo-bypass-binding", R, "    if accepted.value.as_str() == Some(\"bundle\") {\n        outcome.binding = Some(\n            ctx.call(\"assert_apply_review_feedback_binding\", None, |ctx| {",
      "    let row_key = ctx.row_id.clone();\n    if accepted.value.as_str() == Some(\"bundle\") {\n        outcome.binding = Some(\n            ctx.call(\"assert_apply_review_feedback_binding\", row_key.as_deref(), |ctx| {"),
+    ("fb-not-through-call", F, FB_OLD, FB_NEW),
     ("publication-not-called", R, "    let publication = ctx.publication()?.value;", "    let publication = serde_json::json!({\"status\": \"NEEDS_EDIT\"});"),
     # -- the declared classes: the kind ignored or leaked
     ("guard-any-kind", R, "            kind: Some(\"guard\"),\n            ..\n        }) => Some(error),", "            kind: Some(_),\n            ..\n        }) => Some(error),"),
@@ -75,7 +96,16 @@ M = [
     ("text-fb-path-full", F, "let full = py_join(ctx.repo_root, &path);", "let full = py_join(ctx.repo_root, &path);\n                let path = full.clone();"),
     ("alternatives-8a-none", R, "        Match::new(\"review_feedback_unbound\", text, Some(remedy))\n            .with_alternatives(vec![withdraw_alt()]),",
      "        Match::new(\"review_feedback_unbound\", text, Some(remedy)),"),
+    # -- the id handed to the acceptance and to the binding: the item's own field, not the key
+    ("id-acceptance-item-field", R, "        let id = ctx.work_item_id.as_deref().unwrap_or_default();\n        assert_apply_plan_review_feedback(",
+     "        let id = ctx.work_item.get(\"work_item_id\").and_then(Value::as_str).unwrap_or_default();\n        assert_apply_plan_review_feedback("),
+    ("id-binding-item-field", R, "                let id = ctx.work_item_id.as_deref().unwrap_or_default();\n                assert_apply_review_feedback_binding(",
+     "                let id = ctx.work_item.get(\"work_item_id\").and_then(Value::as_str).unwrap_or_default();\n                assert_apply_review_feedback_binding("),
+    # -- row 8a reads the item's base_commit before its tests
+    ("row-8a-base-read-first", R, "    let fields = py_getitem(&outcome.fb, &Value::from(\"fields\"))?;\n",
+     "    let fields = py_getitem(&outcome.fb, &Value::from(\"fields\"))?;\n    let _base = ctx.base_commit()?;\n"),
     # -- value-level
+    ("val-bom-stripped", F, "Ok(text) => Some(text),", "Ok(text) => Some(text.trim_start_matches('\\u{feff}').to_owned()),"),
     ("val-work-item-trimmed", F, "named.as_str() == Some(id)", "named.as_str().map(str::trim) == Some(id.trim())"),
     ("val-work-item-casefold", F, "named.as_str() == Some(id)", "named.as_str().map(str::to_lowercase) == Some(id.to_lowercase())"),
     ("val-8a-work-item-prefix", R, "        || !py_eq(&field(&fields, \"work_item\")?, &id)\n",

@@ -55,6 +55,7 @@ FUNCS = {
     "decide": (W + "p5b2_decide", "protocol.p5b2_decide"),
     "steps": (W + "p5b2_row_steps", "protocol.p5b2_row_steps"),
     "evaluate": (W + "p5b2_evaluate_catalogue", "protocol.p5b2_evaluate_catalogue"),
+    "op": (W + "p5a_op_next_action", "protocol.op_next_action"),
 }
 STATE_PATH = ws.DEFAULT_STATE_PATH.as_posix()
 WID = "wi"
@@ -63,6 +64,7 @@ OTHER_BASE = "f" * 40
 cases = []
 CLI = []
 seen = set()
+DEFECT = {}  # case id -> the defects.toml divergence it pins
 
 
 def dumps(v):
@@ -567,9 +569,133 @@ for tag, s in (("content", S(light_item("2.2", CONSUMED_P), verdict(rcid=P))),
     add("evaluate", tag, [".", s.state, WID], s.files, s.repo, s.chmod)
 
 
+# ================================================================== the item's id field, the base read, a BOM
+# the item's `work_item_id` field differs from its state key: the acceptance and the binding are
+# handed the key (`ctx.work_item_id`), never the field
+for rl, rec, fb in (("durable-legacy", PUBLISHED_P_LEGACY, verdict()),
+                    ("bundle", "@absent", verdict(rbid=B, rbase=BASE)),
+                    ("content", CONSUMED_P, verdict(rcid=P))):
+    both("id-field-wrong-other-%s" % rl, lambda gv, rec=rec, fb=fb: S(
+        light_item(gv, rec, work_item_id="other"), fb), with_steps=rl != "content")
+# row 8a reads the item's base_commit only when it answers: no record, no feedback, no base_commit
+both("base-absent-no-feedback", lambda gv: S(light_item(gv, base_commit="@absent"), None))
+both("base-absent-unbound-other-wi", lambda gv: S(light_item(gv, base_commit="@absent"), verdict(wi="other")),
+     with_steps=False)
+# a BOM before `Status:` on line 1: the status is not parsed (None), the acceptance refuses
+both("fb-bom-status-line-1", lambda gv: S(light_item(gv), "\ufeffStatus: REVISE\nReviewed bundle ID: %s\n"
+                                           "Reviewed base commit: %s\nWork item: wi\n" % (B, BASE)))
+both("fb-bom-status-line-1-durable", lambda gv: S(
+    full_item(gv, BASE, plan_review_binding=CONSUMED_C), "\ufeffStatus: REVISE\nWork item: wi\n%s %s\n" % (
+        fp.FEEDBACK_REVIEW_CONTENT_ID_LABEL, C64), full=True), with_steps=False)
+
+# ================================================================== the steps shim's domain
+for dl, wid, st in (("null-id-round", None, [{"row": "7a", "call": "round"}]),
+                    ("null-id-predicate-8a", None, [{"row": "9", "call": "predicate"}, {"row": "8a", "call": "predicate"}]),
+                    ("null-row-predicate", WID, [{"row": None, "call": "predicate"}]),
+                    ("unknown-row-predicate", WID, [{"row": "7a", "call": "fb"}, {"row": "zz", "call": "predicate"}]),
+                    ("pending-row-predicate", WID, [{"row": "16a", "call": "predicate"}]),
+                    ("unknown-call", WID, [{"row": "7a", "call": "parse"}]),
+                    ("row-int", WID, [{"row": 7, "call": "fb"}]),
+                    ("step-no-call", WID, [{"row": "7a"}]),
+                    ("id-int", 7, [{"row": "7a", "call": "fb"}]),
+                    ("steps-not-list", WID, {"row": "7a", "call": "fb"})):
+    s = S(light_item("2.2"), verdict(rbid=B, rbase=BASE))
+    add("steps", "wrong-domain-%s" % dl, [".", s.state, wid, st], s.files, s.repo, s.chmod)
+s = S(light_item("2.2"), verdict(rbid=B, rbase=BASE))
+add("steps", "edge-domain-null-id-fb", [".", s.state, None, [{"row": "8", "call": "fb"}]], s.files, s.repo)
+
+# ================================================================== the registered divergences (pins)
+# Python reads these files with `json.loads`; the Rust readers refuse a float (DIV-FLOAT), a lone
+# surrogate escape (DIV-LONE-SURROGATE) and more than 1,000 levels (DIV-NESTING). Each `*-divergence`
+# case names its defects.toml entry; `parity.py record-rust` writes its `expected-rust/`.
+FLOAT, LONE, NESTING = "DIV-FLOAT", "DIV-LONE-SURROGATE", "DIV-NESTING"
+
+
+def with_member(text, member):
+    """The JSON object `text` with one more member (its last `}` replaced)."""
+    body = text.rstrip("\n")
+    assert body.endswith("}")
+    return body[:-1] + ", " + member + "}\n"
+
+
+def nest(levels):
+    """A member whose value is `levels - 1` nested lists: the object holding it makes `levels`."""
+    return '"x": ' + "[" * (levels - 1) + "]" * (levels - 1)
+
+
+def pin(fam, label, s, defect, args=None):
+    add(fam, label, args or [".", s.state, s.wid], s.files, s.repo, s.chmod)
+    if defect:
+        DEFECT["p5b2-%s-%s" % (fam, label)] = defect
+
+
+# (1) the state file on disk (the argument clean), read by `resolve_feedback_dir` in row 7a's fb
+# (no record: the publication status reads no file); a bundle REVISE, Python's row 8
+CLEAN_TEXT = dumps(state_of(light_item("2.2")))
+for sl, text, defect in (
+        ("float", with_member(CLEAN_TEXT, '"x": 1.5'), FLOAT),
+        ("nan", with_member(CLEAN_TEXT, '"x": NaN'), FLOAT),
+        ("exponent", with_member(CLEAN_TEXT, '"x": 1e3'), FLOAT),
+        ("negative-infinity", with_member(CLEAN_TEXT, '"x": -Infinity'), FLOAT),
+        ("lone-surrogate", with_member(CLEAN_TEXT, '"x": "\\ud800"'), LONE),
+        ("lone-surrogate-key", with_member(CLEAN_TEXT, '"\\ud800": 1'), LONE),
+        ("nesting-1001-levels", with_member(CLEAN_TEXT, nest(1001)), NESTING),
+        ("nesting-900-levels", with_member(CLEAN_TEXT, nest(900)), None),
+        ("nesting-128-levels", with_member(CLEAN_TEXT, nest(128)), None),
+        # Python refuses these itself (`condition_refused` at row 7a); Rust raises the reader's refusal
+        ("top-level-float", "1.5\n", FLOAT),
+        ("top-level-lone-surrogate", '"\\ud800"\n', LONE),
+        ("layout-float", CLEAN_TEXT.replace('"feedback_layout": "scoped"', '"feedback_layout": 1.0'), FLOAT)):
+    assert text != CLEAN_TEXT
+    pin("decide", "state-file-%s%s" % (sl, "-divergence" if defect else ""),
+        S(light_item("2.2"), verdict(rbid=B, rbase=BASE), state_file=text), defect)
+
+# (2) with a binding record, the publication status (P5a's row 5) reads the registry, the declared
+# artifacts and the mapping: the docs fixture, a CONSUMED record, a content REVISE (Python's row 8)
+REC_FILES = (("registry", REGISTRY_PATH), ("artifacts", "docs/ai-workflow/registry/%s-artifacts.json" % WID),
+             ("mapping", "docs/ai-workflow/requirements/%s-mapping.json" % WID))
+REC_KINDS = (("float", '"x": 1.5', FLOAT), ("lone-surrogate", '"x": "\\ud800"', LONE),
+             ("nesting-1001-levels", nest(1001), NESTING), ("nesting-128-levels", nest(128), None))
+
+
+def rec_scenario(rel, member):
+    return S(full_item("2.2", BASE, plan_review_binding=CONSUMED_P), verdict(rcid=P), full=True,
+             tree={"@unstaged": {rel: with_member(DOCS[rel], member)}})
+
+
+REC_CLI = []
+for fl, rel in REC_FILES:
+    for kl, member, defect in REC_KINDS:
+        label = "rec-%s-%s%s" % (fl, kl, "-divergence" if defect else "")
+        pin("decide", label, rec_scenario(rel, member), defect)
+        if defect and fl == "registry":
+            # through the operation the CLI runs (the state read from the file), root "." (the
+            # Rust refusal names the registry's path, absolute at the CLI)
+            pin("op", label, rec_scenario(rel, member), defect, args=[".", None, None])
+        elif defect:
+            REC_CLI.append((label, rec_scenario(rel, member), defect))
+
+
 # ================================================================== CLI end to end
-def e2e(name, s, argv=("next-action",), internal=False):
+def e2e(name, s, argv=("next-action",), internal=False, defect=None, normalize=()):
     CLI.append(("p5b2-e2e-" + name, list(argv), s, internal))
+    if defect:
+        DEFECT["p5b2-e2e-" + name] = defect
+    if normalize:
+        CLI_NORMALIZE["p5b2-e2e-" + name] = list(normalize)
+
+
+CLI_NORMALIZE = {}
+for label, s, defect in REC_CLI:
+    e2e(label, s, defect=defect)
+# the state file: slice P3's state read refuses first in Rust (`state_unreadable`, exit 3) where
+# Python answers (exit 0). Python's answer is row 5's refusal of a corrupt registry, which names
+# the registry by its absolute path, so that the tmp-paths normalizer matches on both sides.
+e2e("state-file-float-divergence", S(
+    full_item("2.2", BASE, plan_review_binding=CONSUMED_P), verdict(rcid=P), full=True,
+    tree={"@unstaged": {REGISTRY_PATH: "{bad\n"}},
+    state_file=with_member(dumps(state_of(full_item("2.2", BASE, plan_review_binding=CONSUMED_P))), '"x": 1.5')),
+    defect=FLOAT, normalize=[{"name": "tmp-paths", "where": "stdout:re:."}])
 
 
 e2e("content", S(light_item("2.2", CONSUMED_P), verdict(rcid=P)))
@@ -614,6 +740,8 @@ def write(out):
         case["repo"] = write_tree(d, files, repo)
         if chmod:
             case["chmod"] = chmod
+        if cid in DEFECT:
+            case["defect"] = DEFECT[cid]
         (d / "case.json").write_text(json.dumps(case, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     script = "{WF}/scripts/workflow_protocol.py"
     for cid, argv, s, internal in CLI:
@@ -630,6 +758,9 @@ def write(out):
             case["normalize"].append({"name": "tmp-paths", "where": "stdout:$.error.message"})
             case["normalize"].append({"name": "py-runtime-exception", "where": "stderr"})
             case["runtime_exception_note"] = P8.NOTE
+        case["normalize"] += CLI_NORMALIZE.get(cid, [])
+        if cid in DEFECT:
+            case["defect"] = DEFECT[cid]
         case["repo"] = write_tree(d, s.files, s.repo)
         if s.chmod:
             case["chmod"] = s.chmod

@@ -7,11 +7,14 @@ A case is kept, by rule, when
     calls compare, and the values that match), `near` (case, padding, a prefix, a suffix and
     look-alike letters of each member), `falsy`, `wrong` (a value of another type or a malformed
     tree), `order` (which of two rows or two refusals answers first), `edge` (ids, empty fields,
-    bundle entry names that are not UTF-8) or `absent` (a missing field, file or line), or
+    bundle entry names that are not UTF-8), `absent` (a missing field, file or line), the feedback
+    file's layouts and encodings (`flat`, `crlf`, `cr`, `bom`, `empty`) or a field of another type
+    or `null` (`int`, `null`), or
   * it carries a chmod map, a symbolic link or an input file that is empty or not UTF-8, or
   * it belongs to a whole family (`WHOLE_FAMILIES`): the `grid-*` rows (every publication status a
     `REVISING_PLAN` item shows against each kind of feedback), which differ only by the state and
-    the tree, not by a value token, or
+    the tree, not by a value token, and the `state-file-*` and `rec-*` cases (the registered
+    divergences of the files the rows read, `*-divergence`, and their boundary cases that pass), or
   * it is the first case (by id) of its (family, Python arc set, output template) group, a template
     being the output with every string body and every digit run blanked, or
   * it is the first killer of a mutant that no other kept case kills (`--mutants FILE...`: the
@@ -19,8 +22,9 @@ A case is kept, by rule, when
 With `--prune`, the `p5b2-*` case directories of CASESDIR that are not kept are deleted.
 Usage: trim.py CASESDIR ARCS.json OUT.txt [--prune] [--mutants FILE ...]"""
 import json, pathlib, re, shutil, sys
-VALUE_LEVEL = re.compile(r"(^|-)(member|nonmember|near|falsy|wrong|order|edge|absent)(-|$)")
-WHOLE_FAMILIES = re.compile(r"^p5b2-[a-z]+-grid-")
+VALUE_LEVEL = re.compile(r"(^|-)(member|nonmember|near|falsy|wrong|order|edge|absent"
+                         r"|flat|crlf|cr|bom|empty|int|null)(-|$)")
+WHOLE_FAMILIES = re.compile(r"^p5b2-[a-z]+-(grid|state-file|rec)-")
 args = sys.argv[1:]
 mut_files = []
 prune = "--prune" in args
