@@ -25,8 +25,10 @@ def file_content(value):
 
 def add(name, version="2.2", *, phase=f.AFR, registry="terminal", history="current", files=None,
         changes=None, disk=None, transform=None, acceptance=None, adopted=None, flow=None, stored=None,
-        reported=None, applied=(), family="decide", chmod=None, state_file=True, expect=None):
-    spec, state, labels = f.state_for(version, phase, registry, history)
+        reported=None, applied=(), family="decide", chmod=None, state_file=True, expect=None,
+        registry_key=None, declarations_key=None, disk_text=None, defect=None):
+    keys = dict(registry_key=registry_key, declarations_key=declarations_key)
+    spec, state, labels = f.state_for(version, phase, registry, history, **keys)
     item = state["work_items"][f.WI]
     files = dict(files or {})
     if acceptance is not None:
@@ -57,9 +59,11 @@ def add(name, version="2.2", *, phase=f.AFR, registry="terminal", history="curre
         if disk is None:
             files[f.STATE] = f.dumps(state)
         else:
-            _, disk_state, _ = f.state_for(version, phase, registry, history)
+            _, disk_state, _ = f.state_for(version, phase, registry, history, **keys)
             f.edit(disk_state["work_items"][f.WI], disk)
             files[f.STATE] = f.dumps(disk_state)
+        if disk_text is not None:
+            files[f.STATE] = disk_text(files[f.STATE])
     committed = {path for commit in spec["commits"] for path in commit.get("files", {})}
     for path in sorted(committed & files.keys()):
         value = files.pop(path)
@@ -82,6 +86,8 @@ def add(name, version="2.2", *, phase=f.AFR, registry="terminal", history="curre
                     "rust_shim": ["{RUST_TARGET}/workflow-core-parity-shim"]}, args=args, kwargs={})
     if chmod:
         case["chmod"] = chmod
+    if defect:
+        case["defect"] = defect
     CASES.append((case, files, expect))
 
 
@@ -129,6 +135,10 @@ def checklist_cases():
         ("changed", dict(files={f.CHECKLIST: "worktree edit\n"})),
         ("empty", dict(files={f.CHECKLIST: ""})),
         ("crlf", dict(files={f.CHECKLIST: f.CHECKLIST_TEXT.replace("\n", "\r\n")})),
+        ("cr", dict(files={f.CHECKLIST: f.CHECKLIST_TEXT.replace("\n", "\r")})),
+        ("bom", dict(files={f.CHECKLIST: "\ufeff" + f.CHECKLIST_TEXT})),
+        # the committed checklist is empty: an empty working-tree file is its blob
+        ("empty-committed", dict(history="committed-empty", acceptance={"human": True})),
         ("invalid-utf8", dict(files={f.CHECKLIST: b"\xff"})),
         ("no-file", dict(history="absent")),
         ("hash-failure", dict(chmod={f.CHECKLIST: "0o000"})),
@@ -152,7 +162,10 @@ def review_cases():
         ("invalid-utf8", dict(files={f.REVIEW: b"\xff"})),
         ("consumed", dict(files={f.REVIEW: f.REVIEW_TEXT, f.MARKER: f.blob(f.REVIEW_TEXT) + "\n"})),
         ("consumed-padding", dict(files={f.REVIEW: f.REVIEW_TEXT, f.MARKER: " \t" + f.blob(f.REVIEW_TEXT) + "\r\n"})),
-        ("consumed-upper", dict(files={f.REVIEW: f.REVIEW_TEXT, f.MARKER: f.blob(f.REVIEW_TEXT).upper()})),
+        ("consumed-uppercase", dict(files={f.REVIEW: f.REVIEW_TEXT, f.MARKER: f.blob(f.REVIEW_TEXT).upper()})),
+        ("consumed-crlf", dict(files={f.REVIEW: f.REVIEW_TEXT, f.MARKER: f.blob(f.REVIEW_TEXT) + "\r\n"})),
+        ("consumed-cr", dict(files={f.REVIEW: f.REVIEW_TEXT, f.MARKER: f.blob(f.REVIEW_TEXT) + "\r"})),
+        ("consumed-bom", dict(files={f.REVIEW: f.REVIEW_TEXT, f.MARKER: "\ufeff" + f.blob(f.REVIEW_TEXT)})),
         ("consumed-prefix", dict(files={f.REVIEW: f.REVIEW_TEXT, f.MARKER: f.blob(f.REVIEW_TEXT)[:-1]})),
         ("consumed-empty", dict(files={f.REVIEW: f.REVIEW_TEXT, f.MARKER: " \n"})),
         ("marker-invalid-utf8", dict(files={f.REVIEW: f.REVIEW_TEXT, f.MARKER: b"\xff"})),
@@ -168,6 +181,15 @@ def review_cases():
         ("layout-null", dict(disk={"feedback_layout": None})),
         ("layout-list", dict(disk={"feedback_layout": ["scoped"]})),
         ("layout-case", dict(disk={"feedback_layout": "Scoped"})),
+        ("layout-uppercase", dict(disk={"feedback_layout": "SCOPED"})),
+        # the state file on disk: a BOM, CRLF line ends, an item whose `work_item_id` field names
+        # another item (the layout is read under the state key)
+        ("state-file-bom", dict(disk_text=lambda text: "\ufeff" + text)),
+        ("state-file-crlf", dict(disk_text=lambda text: text.replace("\n", "\r\n"))),
+        ("disk-id-field-other", dict(disk={"work_item_id": "other", "feedback_layout": "legacy"})),
+        # the argument's item names another item in its `work_item_id` field: the feedback
+        # directory is resolved from the state key
+        ("item-id-field-other", dict(files={f.REVIEW: f.REVIEW_TEXT}, changes={"work_item_id": "other"})),
         ("layout-space", dict(disk={"feedback_layout": "scoped "})),
     ):
         add("findings-" + name, acceptance={"human": True}, **opts)
@@ -203,7 +225,7 @@ def registry_cases():
         ("manifest-list", {"status": "CURRENT", "review_content_manifest": [None]}),
     ):
         add("registry-approval-" + name, changes={"plan_approval": value})
-    for name, status in (("lower", "complete"), ("padded", "COMPLETE "), ("list", ["COMPLETE"]),
+    for name, status in (("lowercase", "complete"), ("padded", "COMPLETE "), ("list", ["COMPLETE"]),
                          ("null", None), ("int", 1)):
         add("registry-status-" + name, changes={"checkpoints": {"C1": {"status": status}}})
     for name, checkpoints in (("absent", f.ABSENT), ("null", None), ("list", []),
@@ -331,7 +353,9 @@ def malformed_evidence_cases():
                 f.edit(f.evidence(item)[slot], {key: value})
             add(f"fact-{slot.replace('_', '-')}-{key.replace('_', '-')}-{name}",
                 flow={}, stored={}, reported={"seq": 2}, transform=replace)
-    for name, value in (("bad-json", "{bad"), ("list", "[]"), ("int", f.dumps(1)),
+    for name, value in (("bad-json", "{bad"), ("list", "[]"), ("int", f.dumps(1)), ("null", "null\n"),
+                        ("empty", ""), ("bom", "\ufeff" + f.dumps(f.policy(human=True))),
+                        ("crlf", f.dumps(f.policy(human=True)).replace("\n", "\r\n")),
                         ("mixed-mode", f.dumps(f.policy(human="true"))),
                         ("invalid-utf8", b"\xff")):
         add("policy-" + name, files={f.POLICY: value}, flow={}, stored={})
@@ -345,15 +369,122 @@ def end_to_end():
                "complete": "40", "completed-pr": "38d"}[name]
         for family in ("op-next-action", "e2e"):
             add(name, family=family, expect=row, **opts)
+    add("complete-item-id-field-other", phase=f.DONE, changes={"work_item_id": "other"}, expect="40")
     add("rejected-marker-functional", files={f.REJECTED: "rejected\n"}, history="absent", expect="37")
     add("rejected-marker-complete", phase=f.DONE, files={f.REJECTED: "rejected\n"}, expect="40")
+
+
+FLOAT, NESTING, SURROGATE = "DIV-FLOAT", "DIV-NESTING", "DIV-LONE-SURROGATE"
+
+
+def lists(n):
+    return "[" * n + "]" * n
+
+
+def pin(label, defect):
+    return label + ("-divergence" if defect else "")
+
+
+def keyed(lit):
+    return lambda text: f.with_key(text, lit)
+
+
+def divergence_cases():
+    """The registered divergences at every JSON file these rows read first (rows 1 to 6 read none
+    of them at these phases). Python reads each with `json.loads`; the Rust readers refuse a float
+    (DIV-FLOAT), a lone surrogate escape (DIV-LONE-SURROGATE) and more than 1,000 levels
+    (DIV-NESTING); the canonical writer behind the policy digest refuses 128 levels (D-008).
+    `expect` is Python's answer (None where Python raises)."""
+    human = {"human": True}
+    # the state file on disk: row 38's `resolve_feedback_dir` (the argument is clean)
+    for label, edit, defect, expect in (
+        ("float", keyed("1.5"), FLOAT, "39"), ("nan", keyed("NaN"), FLOAT, "39"),
+        ("exponent", keyed("1e3"), FLOAT, "39"), ("lone-surrogate", keyed('"\\ud800"'), SURROGATE, "39"),
+        ("lone-surrogate-key", lambda text: text.replace("{\n", '{\n  "\\ud800": 1,\n', 1), SURROGATE, "39"),
+        ("nesting-1001-levels", keyed(lists(1000)), NESTING, "39"),
+        ("nesting-900-levels", keyed(lists(899)), None, "39"), ("nesting-128-levels", keyed(lists(127)), None, "39"),
+        # Python refuses these itself (`condition_refused` at row 38)
+        ("top-level-float", lambda text: "1.5\n", FLOAT, "38"),
+        ("top-level-lone-surrogate", lambda text: '"\\ud800"\n', SURROGATE, "38"),
+        ("layout-float", lambda text: text.replace('"feedback_layout": "scoped"', '"feedback_layout": 1.0'), FLOAT, "38"),
+    ):
+        add(pin("state-file-" + label, defect), acceptance=human, disk_text=edit, defect=defect, expect=expect)
+    # through the operation the CLI runs: slice P3's state read refuses first in Rust
+    # (`state_unreadable`, the file named by its relative path); at the CLI that answer names the
+    # file by its absolute path, so these are `op` cases
+    add("state-file-float-divergence", family="op-next-action", acceptance=human, disk_text=keyed("1.5"),
+        defect=FLOAT, expect="39")
+    add("state-file-float-complete-divergence", family="op-next-action", phase=f.DONE, disk_text=keyed("1.5"),
+        defect=FLOAT, expect="40")
+    add("state-file-int-member", family="op-next-action", acceptance=human, disk_text=keyed("1"), expect="39")
+    # the item's registry (row 38a's `resolve_own_registry_completion_status`), committed and
+    # covered by the plan approval
+    for label, lit, defect in (("float", "1.5", FLOAT), ("lone-surrogate", '"\\ud800"', SURROGATE),
+                               ("nesting-1001-levels", lists(1000), NESTING), ("nesting-128-levels", lists(127), None)):
+        add(pin("registry-" + label, defect), acceptance=human, registry_key=lit, defect=defect, expect="39")
+        if defect:
+            add(pin("registry-" + label, defect), family="e2e", acceptance=human, registry_key=lit, defect=defect,
+                expect="39")
+    # the working-tree GATE_POLICY.json (`effective_policy`): row 38e's `gate_mode` at
+    # AWAITING_FUNCTIONAL_REVIEW, row 38d's with a pull-request fact at either phase
+    for label, text, defect, expect, e2e in (
+        ("float", '{"schema_version": 1.0}', FLOAT, "38e", True),
+        ("nan", '{"schema_version": 1, "x": NaN}', FLOAT, "38e", False),
+        ("exponent", '{"schema_version": 1, "x": 1e3}', FLOAT, "38e", False),
+        ("nesting-127-levels", '{"schema_version": 1, "x": %s}' % lists(126), None, "38e", False),
+        ("nesting-128-levels", '{"schema_version": 1, "x": %s}' % lists(127), NESTING, "38e", True),
+        ("nesting-1001-levels", '{"schema_version": 1, "x": %s}' % lists(1000), NESTING, "38e", True),
+        # inside an object Python's digest cannot encode it; a top-level string is hashed as bytes
+        ("lone-surrogate", '{"schema_version": 1, "x": "\\ud800"}', SURROGATE, None, False),
+        ("lone-surrogate-top-level-string", '"\\ud800"', SURROGATE, "38e", True),
+    ):
+        add(pin("policy-" + label, defect), files={f.POLICY: text}, defect=defect, expect=expect)
+        if e2e:
+            add(pin("policy-" + label, defect), family="e2e", files={f.POLICY: text}, defect=defect, expect=expect)
+    add("policy-float-pr-query-divergence", files={f.POLICY: '{"schema_version": 1.0}'}, reported={},
+        defect=FLOAT, expect="38d")
+    add("policy-float-complete-divergence", phase=f.DONE, files={f.POLICY: '{"schema_version": 1.0}'},
+        reported={}, defect=FLOAT, expect="38d")
+    # a committed version of the file (the virtual floor reads the history; the working tree holds none)
+    for family in ("decide", "e2e"):
+        add("policy-committed-version-float-divergence", family=family, flow={}, stored={}, defect=FLOAT,
+            expect="38h")
+        spec = CASES[-1][0]["repo"]
+        spec["commits"].append({"message": "policy\n", "files": {f.POLICY: '{"schema_version": 1.0}\n'}})
+        spec["deleted"] = [f.POLICY]
+    # a committed state blob of an adoption's history (the working-tree state holds no float)
+    for family in ("decide", "e2e"):
+        add("policy-history-state-float-divergence", family=family, adopted={"schema_version": 1}, flow={},
+            stored={}, defect=FLOAT, expect="38h")
+        case, files, _ = CASES[-1]
+        clean = case["repo"]["unstaged"][f.STATE]
+        case["repo"]["commits"] += [{"message": "state edit\n", "files": {f.STATE: f.with_key(clean, "1.5")}},
+                                    {"message": "state restore\n", "files": {f.STATE: clean}}]
+    # the artifact declarations, committed and covered by the technical approval: the acceptance
+    # evaluation's `approval_is_current` (row 38e)
+    for label, lit, defect in (("float", "1.5", FLOAT), ("lone-surrogate", '"\\ud800"', SURROGATE),
+                               ("nesting-1001-levels", lists(1000), NESTING), ("nesting-128-levels", lists(127), None)):
+        add(pin("artifacts-" + label, defect), declarations_key=lit, defect=defect, expect="38e")
+        if defect:
+            add(pin("artifacts-" + label, defect), family="e2e", declarations_key=lit, defect=defect, expect="38e")
+
+    # a human acceptance that requires an approved pull request: row 38g's `pr_approved_requirements`
+    add("artifacts-float-human-pr-divergence", stored={}, acceptance={"human": True, "requires_pr_approved": True},
+        declarations_key="1.5", defect=FLOAT, expect="38g")
+    # at MILESTONE_COMPLETE, row 38d's `actionable_pr_keys`: a stored fact behind the anchor is
+    # positioned through the identity at its head (Python then answers row 40)
+    def behind(item, labels):
+        f.evidence(item)["pr"].update(head=labels["base"], identity_at_head=None)
+
+    add("artifacts-float-complete-divergence", phase=f.DONE, stored={"checks": "failure"}, transform=behind,
+        declarations_key="1.5", defect=FLOAT, expect="40")
 
 
 def check_recordings(out):
     import json
     from collections import Counter
 
-    matched = Counter()
+    matched, wrong = Counter(), []
     for case, _, expected in CASES:
         if expected is None:
             continue
@@ -361,14 +492,16 @@ def check_recordings(out):
         text = path.read_text()
         body = json.loads(text if case["kind"] == "cli" else text.split("\n", 1)[1])
         decision = body.get("result") or body.get("decision") or body
-        assert decision.get("row") == expected, (case["id"], expected, decision)
+        if decision.get("row") != expected:
+            wrong.append((case["id"], expected, decision.get("row"), decision.get("reason")))
         matched[expected] += 1
+    assert not wrong, "\n".join(map(repr, wrong))
     print("asserted rows:", dict(sorted(matched.items())))
 
 
 def generate(out, check=False):
     for group in (matrix, checklist_cases, review_cases, registry_cases, acceptance_cases,
-                  policy_source_cases, malformed_evidence_cases, end_to_end):
+                  policy_source_cases, malformed_evidence_cases, end_to_end, divergence_cases):
         group()
     if check:
         check_recordings(out)

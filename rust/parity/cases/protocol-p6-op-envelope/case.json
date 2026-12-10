@@ -1,0 +1,18 @@
+{
+  "id": "protocol-p6-op-envelope",
+  "description": "envelope",
+  "cwd_tree": true,
+  "kind": "function",
+  "function": {
+    "python": "parity_wrappers.p6_op_reconcile",
+    "rust_op": "protocol.op_reconcile",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "d.json"
+  ],
+  "kwargs": {}
+}

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Compare Rust frames with Python at the exact registry boundary and, for
 Rust decisions, with the original Python catalogue. Each worker builds its
-own repository fixtures. Uses TMPDIR and the parity shim.
+own repository fixtures. Uses TMPDIR and the parity shim. Since slice P5f
+the registry lists no pending row, so the boundary is the whole catalogue.
 
 Usage: fuzz.py N SEED
 """
@@ -103,7 +104,7 @@ def scenario(rng, version, phase, registry, history, labels):
         else:
             f.edit(ev, {slot: confused(rng)})
     disk_layout = rng.choice(("scoped", "scoped", "scoped", "scoped", "scoped",
-                              "ScOpEd", f.ABSENT, 1, None, [], ["scoped"]))
+                              "ScOpEd", "SCOPED", f.ABSENT, 1, None, [], ["scoped"]))
     disk = f.h.base_state(wi=f.h.base_work_item())
     f.edit(disk["work_items"][f.WI], {"feedback_layout": disk_layout})
     return state, {
@@ -112,8 +113,11 @@ def scenario(rng, version, phase, registry, history, labels):
                              f.dumps(f.policy(human=True, requires_pr_approved=True)),
                              f.dumps(f.policy(required_flows=["main", "other"])), "{bad")),
         f.REVIEW: rng.choice((None, None, None, f.REVIEW_TEXT, "", b"\xff")),
-        f.MARKER: rng.choice((None, None, f.blob(f.REVIEW_TEXT), "", "\t", b"\xff")),
-        f.CHECKLIST: rng.choice((f.CHECKLIST_TEXT, f.CHECKLIST_TEXT, f.CHECKLIST_TEXT, None, "", "edit\n"))
+        f.MARKER: rng.choice((None, None, f.blob(f.REVIEW_TEXT), "", "\t", b"\xff", f.blob(f.REVIEW_TEXT) + "\r\n",
+                              f.blob(f.REVIEW_TEXT) + "\r", "\ufeff" + f.blob(f.REVIEW_TEXT),
+                              f.blob(f.REVIEW_TEXT).upper())),
+        f.CHECKLIST: rng.choice((f.CHECKLIST_TEXT, f.CHECKLIST_TEXT, f.CHECKLIST_TEXT, None, "", "edit\n",
+                                 f.CHECKLIST_TEXT.replace("\n", "\r"), "\ufeff" + f.CHECKLIST_TEXT))
                      if history == "current" else None,
     }
 

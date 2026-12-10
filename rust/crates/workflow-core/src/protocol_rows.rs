@@ -16,56 +16,17 @@ pub type RowFn = for<'c, 'a> fn(&'c mut Context<'a>) -> Result<Option<Match>, St
 /// The ported rows, one table per slice, in the order the slices landed.
 pub const ROW_TABLES: &[&[(&str, RowFn)]] = &[
     crate::protocol_rows_p5a::ROWS,
+    crate::protocol_rows_p5c::ROWS,
+    crate::protocol_rows_p5e::ROWS,
+    crate::protocol_rows_p5b2::ROWS,
+    crate::protocol_rows_p5d::ROWS,
     crate::protocol_rows_p5f::ROWS,
 ];
 
 /// The rows not ported yet and the slice that ports each (D-023 as amended on 2026-12-08). A
 /// covering row in this table stops `next-action` with `NotImplementedError` naming the slice.
-pub const PENDING_ROWS: &[(&str, &str)] = &[
-    ("7a", "P5b-2"),
-    ("8", "P5b-2"),
-    ("8a", "P5b-2"),
-    ("9", "P5b-2"),
-    ("10", "P5c"),
-    ("11", "P5c"),
-    ("11a", "P5c"),
-    ("12", "P5c"),
-    ("13", "P5c"),
-    ("14", "P5c"),
-    ("14a", "P5c"),
-    ("14b", "P5c"),
-    ("15", "P5c"),
-    ("16", "P5c"),
-    ("16a", "P5d"),
-    ("17", "P5d"),
-    ("18", "P5d"),
-    ("19", "P5d"),
-    ("20", "P5d"),
-    ("20a", "P5d"),
-    ("21", "P5d"),
-    ("22", "P5e"),
-    ("23", "P5e"),
-    ("24", "P5e"),
-    ("25", "P5e"),
-    ("25a", "P5e"),
-    ("25b", "P5e"),
-    ("26", "P5e"),
-    ("27", "P5e"),
-    ("28", "P5e"),
-    ("28a", "P5e"),
-    ("28b", "P5e"),
-    ("29", "P5e"),
-    ("30", "P5e"),
-    ("30a", "P5d"),
-    ("31", "P5d"),
-    ("31a", "P5d"),
-    ("32", "P5d"),
-    ("33", "P5d"),
-    ("34", "P5d"),
-    ("35", "P5d"),
-    ("35a", "P5d"),
-    ("36", "P5d"),
-];
+/// Every catalogue row is ported since P5f, so the table is empty.
+pub const PENDING_ROWS: &[(&str, &str)] = &[];
 
 /// The predicate of `row_id`; a row not ported yet is `NotImplementedError: workflow_protocol.
 /// _row_<id> is not ported (step 6, slice <slice>)`.
@@ -108,16 +69,23 @@ mod tests {
     }
 
     #[test]
-    fn a_pending_row_names_its_slice() {
-        let Err(e) = row_predicate("7a") else {
-            panic!("row 7a is pending")
+    fn every_catalogue_row_is_ported() {
+        assert!(PENDING_ROWS.is_empty(), "{PENDING_ROWS:?}");
+        for id in ROW_IDS {
+            assert!(row_predicate(id).is_ok(), "row {id}");
+        }
+    }
+
+    #[test]
+    fn a_row_outside_the_catalogue_names_no_slice() {
+        let Err(e) = row_predicate("99") else {
+            panic!("row 99 is not in the catalogue")
         };
         assert_eq!(e.class_name(), "NotImplementedError");
         assert_eq!(
             e.message(),
-            "workflow_protocol._row_7a is not ported (step 6, slice P5b-2)"
+            "workflow_protocol._row_99 is not ported (step 6, slice unknown)"
         );
-        assert!(row_predicate("7").is_ok());
     }
 
     /// The slice of a row by D-023 (`docs/rust-port/DECISIONS.md`): P5b-2 is 7a-9, P5c 10-16, P5d

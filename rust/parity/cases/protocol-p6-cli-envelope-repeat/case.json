@@ -1,0 +1,39 @@
+{
+  "id": "protocol-p6-cli-envelope-repeat",
+  "description": "envelope-repeat",
+  "cwd_tree": true,
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "reconcile",
+      "--dec",
+      "wrong",
+      "--decision",
+      "wrapped.json",
+      "--work",
+      "wrong",
+      "--work-item",
+      "wi"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "reconcile",
+      "--dec",
+      "wrong",
+      "--decision",
+      "wrapped.json",
+      "--work",
+      "wrong",
+      "--work-item",
+      "wi"
+    ]
+  },
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

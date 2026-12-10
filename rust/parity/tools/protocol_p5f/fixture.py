@@ -55,6 +55,11 @@ def checklist(revision=1, text=CHECKLIST_TEXT, *, trailer_blob=None, item=WI, **
             "files": {CHECKLIST: text}, **kw}
 
 
+def with_key(text, lit):
+    """The JSON object `text` with one more key, `"x"`, holding the JSON literal `lit`."""
+    return json.dumps(json.loads(text), indent=2, ensure_ascii=False)[:-2] + ',\n  "x": ' + lit + "\n}\n"
+
+
 def put(root, rel, content):
     path = root / rel
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -65,14 +70,20 @@ def put(root, rel, content):
 
 
 @functools.lru_cache(maxsize=None)
-def fixture(registry="terminal", history="current"):
+def fixture(registry="terminal", history="current", registry_key=None, declarations_key=None):
+    """`registry_key` and `declarations_key` add the key `"x"` with that JSON literal to the
+    committed registry and artifact declarations, so the plan approval and the technical
+    approval cover the file that holds it."""
     registry_rows = [] if registry == "none" else [{"id": "C1", "depends_on": ["C2"] if registry == "blocked" else []}]
     registry_text = dumps(h.base_registry(checkpoints=registry_rows))
+    if registry_key is not None:
+        registry_text = with_key(registry_text, registry_key)
     declarations = ws.generate_artifacts_declarations(WI, PLAN, REG, MAPPING, work_item_type="process")
     declarations["implementation_stage"]["protected_paths"][h.BUNDLE_ITEM_IMPLEMENTATION_PATH] = "fixture"
     plan_text = "# Plan (Revision 1)\n\n<!-- C1 -->\nC1.\n<!-- /C1 -->\n"
     base_files = {REG: registry_text, PLAN: plan_text, MAPPING: dumps(h.base_mapping()),
-                  fp.artifacts_path_for_work_item(WI).as_posix(): dumps(declarations),
+                  fp.artifacts_path_for_work_item(WI).as_posix():
+                      dumps(declarations) if declarations_key is None else with_key(dumps(declarations), declarations_key),
                   ".gitignore": ".ai-review/\n"}
     commits = [
         {"id": "base", "message": "plan\n", "files": base_files, "branch": "main"},
@@ -80,6 +91,8 @@ def fixture(registry="terminal", history="current"):
     ]
     if history == "absent":
         pass
+    elif history == "committed-empty":
+        commits.append(checklist(text=""))
     elif history == "wrong-round":
         commits.append(checklist(2))
     elif history == "other-item":
@@ -129,8 +142,8 @@ def fixture(registry="terminal", history="current"):
     return spec, item, labels
 
 
-def state_for(version, phase=AFR, registry="terminal", history="current"):
-    spec, item, labels = fixture(registry, history)
+def state_for(version, phase=AFR, registry="terminal", history="current", **keys):
+    spec, item, labels = fixture(registry, history, **keys)
     item = copy.deepcopy(item)
     item.update(phase=phase, governing_workflow_version=version)
     state = h.base_state(wi=item)

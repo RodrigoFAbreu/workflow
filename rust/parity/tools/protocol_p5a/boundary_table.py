@@ -23,7 +23,7 @@ import workflow_state as ws  # noqa: E402
 
 src = (REPO / "rust/crates/workflow-core/src/protocol_rows.rs").read_text()
 PENDING = dict(re.findall(r'\("([0-9a-z]+)", "(P5[a-z0-9-]+)"\)', src))
-assert PENDING and set(PENDING) <= set(p.ROWS_BY_ID), sorted(PENDING)
+assert set(PENDING) <= set(p.ROWS_BY_ID), sorted(PENDING)
 for rid, sl in PENDING.items():
     def raiser(ctx, rid=rid, sl=sl):
         raise NotImplementedError(f"workflow_protocol._row_{rid} is not ported (step 6, slice {sl})")

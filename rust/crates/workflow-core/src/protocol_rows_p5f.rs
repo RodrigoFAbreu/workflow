@@ -9,15 +9,12 @@ use crate::constants::FUNCTIONAL_CHECKLIST_PATH;
 use crate::fingerprint_git::assert_functional_review_not_already_consumed;
 use crate::fingerprint_io::resolve_feedback_dir;
 use crate::gate_policy_evidence::{
-    gate_evidence_of, gate_mode, is_retired_legacy_item, pr_query_trigger, requires_pr_approved,
+    gate_evidence_of, is_retired_legacy_item, pr_query_trigger, requires_pr_approved,
 };
-use crate::gate_policy_evidence_git::{
-    actionable_pr_keys, evaluate_gate, pr_approved_requirements,
-};
-use crate::gate_policy_history::effective_policy;
+use crate::gate_policy_evidence_git::{actionable_pr_keys, pr_approved_requirements};
 use crate::git::{subprocess_run, Captured, CwdRepr, GitEnv, SubprocessCall};
 use crate::git_transitions_5d::discover_current_functional_checklist_evidence;
-use crate::git_transitions_5f_policy::{with_gp, NativeReviewGateStatus};
+use crate::git_transitions_5f_policy::with_gp;
 use crate::protocol_constants::FUNCTIONAL_REVIEW_FILE;
 use crate::protocol_next::{alt, CallResult, Context, Match, Stop};
 use crate::protocol_rows::RowFn;
@@ -124,7 +121,7 @@ fn row_37(ctx: &mut Context) -> Result<Option<Match>, Stop> {
 fn row_38(ctx: &mut Context) -> Result<Option<Match>, Stop> {
     let dir = ctx
         .call("resolve_feedback_dir", None, |ctx| {
-            let id = ctx.work_item_id.as_deref().unwrap_or_default();
+            let id = ctx.resolver_id()?;
             Ok(Value::from(path_text(&resolve_feedback_dir(
                 ctx.repo_root,
                 id,
@@ -145,7 +142,7 @@ fn row_38(ctx: &mut Context) -> Result<Option<Match>, Stop> {
             assert_functional_review_not_already_consumed(
                 ctx.env.git,
                 ctx.repo_root,
-                ctx.work_item_id.as_deref().unwrap_or_default(),
+                ctx.resolver_id()?,
             )?;
             Ok(Value::Null)
         },
@@ -232,31 +229,6 @@ fn row_38c(ctx: &mut Context) -> Result<Option<Match>, Stop> {
     ), Some("implementation.resume"))))
 }
 
-fn effective(ctx: &mut Context) -> Result<Value, Stop> {
-    Ok(ctx
-        .call("effective_policy", None, |ctx| {
-            with_gp(ctx.env.git, |gp| {
-                effective_policy(gp, ctx.repo_root, ctx.state, false)
-            })
-        })?
-        .value)
-}
-
-fn policy_object(ctx: &mut Context, gate: &str, mode: &str) -> Result<Value, Stop> {
-    let effective = effective(ctx)?;
-    let mut policy = json!({
-        "source": effective["source"], "digest": effective["digest"], "gate": gate, "mode": mode,
-    });
-    let lowering = &effective["gate_lowering"];
-    if py_truthy(lowering) {
-        policy["gate_lowering"] = json!({
-            "sha256": lowering["sha256"], "adopted_at": lowering["adopted_at"],
-            "lowered": lowering["lowered"],
-        });
-    }
-    Ok(policy)
-}
-
 fn row_38d(ctx: &mut Context) -> Result<Option<Match>, Stop> {
     if is_retired_legacy_item(&ctx.work_item) {
         return Ok(None);
@@ -265,9 +237,9 @@ fn row_38d(ctx: &mut Context) -> Result<Option<Match>, Stop> {
     if evidence["pr"].is_null() && evidence["pr_reported"].is_null() {
         return Ok(None);
     }
-    let policy = effective(ctx)?;
-    let policy = &policy["policy"];
-    let state_policy = policy_object(ctx, "pr_review", "automatic")?;
+    let effective = ctx.effective()?;
+    let policy = &py_getitem(&effective, &Value::from("policy"))?;
+    let state_policy = ctx.policy_object("pr_review", "automatic")?;
     let query = ctx.call("pr_query_trigger", None, |ctx| {
         Ok(Value::Bool(pr_query_trigger(
             ctx.state,
@@ -318,14 +290,6 @@ fn row_38d(ctx: &mut Context) -> Result<Option<Match>, Stop> {
     Ok(Some(m))
 }
 
-fn acceptance_mode(ctx: &mut Context) -> Result<String, Stop> {
-    Ok(gate_mode(
-        &effective(ctx)?,
-        &Value::from(ACCEPTANCE),
-        &ctx.gv,
-    )?)
-}
-
 struct Acceptance {
     evaluation: Value,
 }
@@ -370,27 +334,10 @@ impl Acceptance {
 }
 
 fn acceptance_automatic(ctx: &mut Context) -> Result<Option<Acceptance>, Stop> {
-    if acceptance_mode(ctx)? != "automatic" {
+    if ctx.gate_mode(ACCEPTANCE)? != "automatic" {
         return Ok(None);
     }
-    let evaluation = ctx
-        .call("evaluate_gate", Some(ACCEPTANCE), |ctx| {
-            let status = NativeReviewGateStatus {
-                git: ctx.env.git,
-                temp: ctx.env.temp,
-            };
-            with_gp(ctx.env.git, |gp| {
-                evaluate_gate(
-                    gp,
-                    &status,
-                    ctx.repo_root,
-                    ctx.state,
-                    &ctx.work_item_id_value(),
-                    &Value::from(ACCEPTANCE),
-                )
-            })
-        })?
-        .value;
+    let evaluation = ctx.gate_evaluation(ACCEPTANCE)?;
     Ok(Some(Acceptance { evaluation }))
 }
 
@@ -413,7 +360,7 @@ fn acceptance_match(
     mode: &str,
     satisfied_by: Option<&str>,
 ) -> Result<Option<Match>, Stop> {
-    m.policy = Some(policy_object(ctx, ACCEPTANCE, mode)?);
+    m.policy = Some(ctx.policy_object(ACCEPTANCE, mode)?);
     if let Some(kind) = satisfied_by {
         m.satisfied_by = Value::from(kind);
     }
@@ -482,10 +429,10 @@ fn row_38f(ctx: &mut Context) -> Result<Option<Match>, Stop> {
 }
 
 fn row_38g(ctx: &mut Context) -> Result<Option<Match>, Stop> {
-    if !requires_pr_approved(&effective(ctx)?)? || !stored_pr_not_pending(ctx)? {
+    if !requires_pr_approved(&ctx.effective()?)? || !stored_pr_not_pending(ctx)? {
         return Ok(None);
     }
-    if acceptance_mode(ctx)? == "human" {
+    if ctx.gate_mode(ACCEPTANCE)? == "human" {
         let requirements = ctx
             .call("pr_approved_requirements", None, |ctx| {
                 with_gp(ctx.env.git, |gp| {

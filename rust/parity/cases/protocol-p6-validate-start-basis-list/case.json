@@ -1,0 +1,48 @@
+{
+  "id": "protocol-p6-validate-start-basis-list",
+  "description": "start-basis-list",
+  "cwd_tree": false,
+  "kind": "function",
+  "function": {
+    "python": "parity_wrappers.p6_validate_decision",
+    "rust_op": "protocol.validate_decision",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "row": "1",
+      "disposition": "automatic",
+      "action": {
+        "id": "plan.start",
+        "arguments": {},
+        "invocation": "/milestone-plan",
+        "worker": {
+          "role": "planner",
+          "fresh_session": false,
+          "independent_of": [],
+          "user_only": false
+        },
+        "allowed_results": [
+          "progress",
+          "gate_reached",
+          "no_progress"
+        ]
+      },
+      "satisfied_by": [],
+      "alternatives": [],
+      "reason": {
+        "code": "test",
+        "text": "test"
+      },
+      "snapshot": {
+        "work_item_ids": []
+      },
+      "basis": [
+        null
+      ]
+    }
+  ],
+  "kwargs": {}
+}

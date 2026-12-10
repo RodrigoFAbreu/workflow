@@ -22,6 +22,15 @@ pub enum Error {
     Carried(Box<Error>, Box<WorkflowError>),
 }
 
+/// The fixed part of each [`crate::json::JsonError`] text that refuses what Python reads; a test
+/// holds each text to its marker.
+const PARITY_DOMAIN_REFUSALS: [&str; 4] = [
+    "surrogate escape, refused at read time (D-006)",
+    "is outside the parity domain (D-007), refused",
+    "levels, outside the parity domain (D-011), refused",
+    "the state nests deeper than 127 levels, refused",
+];
+
 impl Error {
     /// A class of `workflow_state.py`'s exception table (`WorkflowError::new`).
     pub fn workflow(class: &str, message: impl Into<String>) -> Self {
@@ -62,6 +71,21 @@ impl Error {
             Error::Workflow(e) => e.attr(name),
             Error::Carried(inner, scratch) => scratch.attr(name).or_else(|| inner.attr(name)),
             Error::Git(_) => None,
+        }
+    }
+
+    /// True for a refusal of the port's JSON domain: the `ValueError` a reader or the canonical
+    /// writer raises for what Python reads (a lone surrogate escape, D-006; a float, D-007; more
+    /// than 127 levels to write, D-008; more than 1,000 to read, D-011; [`crate::json::JsonError`]'s
+    /// texts). Python raised nothing there, so an `except Exception` that turns Python's exceptions
+    /// into a value lets this one through: the port fails closed instead of answering for a value
+    /// it did not read.
+    pub fn is_parity_domain_refusal(&self) -> bool {
+        self.class_name() == "ValueError" && {
+            let message = self.message();
+            PARITY_DOMAIN_REFUSALS
+                .iter()
+                .any(|marker| message.contains(marker))
         }
     }
 
@@ -456,5 +480,31 @@ mod tests {
         assert!(matches!(e, Error::Workflow(_)));
         assert_eq!(e.class_name(), "ValueError");
         assert_eq!(e.attr("bundle_id"), Some(&Attr::Str("x".into())));
+    }
+
+    #[test]
+    fn a_parity_domain_refusal_is_each_reader_and_writer_refusal_and_nothing_else() {
+        use crate::json::JsonError;
+        for refusal in [
+            JsonError::LoneSurrogate("\\ud800 at line 1 column 2 (char 1)".into()),
+            JsonError::FloatRefused("1.5".into()),
+            JsonError::NestingTooDeep,
+            JsonError::ReadNestingTooDeep,
+        ] {
+            let e = Error::builtin("ValueError", refusal.to_string());
+            assert!(e.is_parity_domain_refusal(), "{refusal}");
+            let other = Error::builtin("TypeError", refusal.to_string());
+            assert!(!other.is_parity_domain_refusal(), "{refusal}");
+        }
+        for text in [
+            JsonError::Syntax("Expecting value: line 1 column 1 (char 0)".into()).to_string(),
+            JsonError::IntegerTooLarge(4301).to_string(),
+            "invalid literal for int() with base 10: '1.5'".to_owned(),
+        ] {
+            assert!(
+                !Error::builtin("ValueError", text.clone()).is_parity_domain_refusal(),
+                "{text}"
+            );
+        }
     }
 }

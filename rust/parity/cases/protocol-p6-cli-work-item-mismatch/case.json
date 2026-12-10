@@ -1,0 +1,31 @@
+{
+  "id": "protocol-p6-cli-work-item-mismatch",
+  "description": "work-item-mismatch",
+  "cwd_tree": true,
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "reconcile",
+      "--decision",
+      "d.json",
+      "--work-item",
+      "other"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "reconcile",
+      "--decision",
+      "d.json",
+      "--work-item",
+      "other"
+    ]
+  },
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

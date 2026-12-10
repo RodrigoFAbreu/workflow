@@ -14,7 +14,6 @@ import sys
 import fixture as f
 from mutants import EQUIVALENT, MUTANTS, mutate
 
-REL = "crates/workflow-core/src/protocol_rows_p5f.rs"
 
 
 def main(cases, scratch, out, only):
@@ -23,8 +22,7 @@ def main(cases, scratch, out, only):
     root.mkdir(parents=True, exist_ok=True)
     subprocess.run(["rsync", "-a", "--delete", "--exclude=target", "--exclude=parity",
                     str(f.REPO / "rust") + "/", str(root) + "/"], check=True)
-    src = root / REL
-    clean = src.read_text()
+    sources = {mutant.path: (root / mutant.path).read_text() for mutant in MUTANTS}
     env = dict(os.environ, CARGO_BUILD_JOBS="4", CARGO_TARGET_DIR=str(target),
                PARITY_RUST_TARGET=str(target / "debug"))
     picks = scratch / "cases.txt"
@@ -34,7 +32,8 @@ def main(cases, scratch, out, only):
     def build():
         # rsync restores checkout mtimes after the last mutant. Cargo's
         # cached binary must see this copy as newer even for the clean control.
-        os.utime(src, None)
+        for path in sources:
+            os.utime(root / path, None)
         result = subprocess.run(["cargo", "build", "--locked", "-q", "-p", "workflow-core",
                                  "--bin", "workflow-core-parity-shim", "--bin", "workflow-core-protocol-cli"],
                                 cwd=root, env=env, capture_output=True, timeout=600)
@@ -57,6 +56,7 @@ def main(cases, scratch, out, only):
     for mutant in MUTANTS:
         if only and mutant.name not in only:
             continue
+        src, clean = root / mutant.path, sources[mutant.path]
         src.write_text(mutate(clean, mutant))
         try:
             build()

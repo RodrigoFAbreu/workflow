@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "active_work_item_id": "wi",
+  "work_items": {
+    "wi": {
+      "work_item_type": "process",
+      "work_item_kind": "process",
+      "work_item_id": "wi",
+      "parent_work_item_id": null,
+      "plan_path": "docs/ai-workflow/WORKFLOW_V2_PLAN.md",
+      "registry_path": "docs/ai-workflow/registry/wi-registry.json",
+      "mapping_path": "docs/ai-workflow/requirements/wi-mapping.json",
+      "governing_workflow_version": "2.2",
+      "phase": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW",
+      "plan_revision": 1,
+      "implementation_revision": 1,
+      "functional_review_round": null,
+      "base_commit": "668e12aa08f01f7d29c759c29a5caef4b63934e6",
+      "reviewed_implementation_head": "d717c15509931ac19a1874ab6edd8a8d2e3acc5f",
+      "current_checkpoint_id": null,
+      "last_completed_checkpoint_id": null,
+      "checkpoints": {},
+      "current_bundle_id": null,
+      "plan_approval": null,
+      "technical_approval": null,
+      "technical_review_block_pins": [],
+      "plan_review_stages": null,
+      "functional_acceptance_status": null,
+      "blocking_decisions": [],
+      "review_round_counts": {
+        "plan": {
+          "local": 0,
+          "external": 0
+        },
+        "implementation": {
+          "local": 1,
+          "external": 0
+        }
+      },
+      "state_revision": 3,
+      "last_transition": "unrelated state-only commit",
+      "feedback_layout": "scoped",
+      "implementation_review_stages": {
+        "review_content_id": "90806be2c0614a682641764692141ada411fcd810d5c05b06386c52ead935f50",
+        "LOCAL_MODEL_IMPLEMENTATION_REVIEW": {
+          "bundle_id": "d9d14c60a671adbec87d07b9a66ff6c9df8059e7249b022870cae51b79ec1e36",
+          "verdict": "APPROVE",
+          "round": 1,
+          "completed_at": "t-local",
+          "verdict_sha256": "9ebf50db18608428c72344660fba0ef40e4060be86e1bb8a33dbaca8bbf6fad3",
+          "run_ref": "session:local .ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+          "reviewer_model": "anthropic/claude-opus-5-5"
+        },
+        "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW": null
+      }
+    }
+  }
+}

@@ -4607,6 +4607,39 @@ def ps17_record_pr_fact(repo_root, work_item_id, payload, *, now, repository=Non
         root, wid, pay, now=a["now"], repository=a["repository"]))
 
 
+# --- step 6, slice R1, its wrappers again (psr1_*): the temp names in a private temp root ---------
+# `ps17_*` drew the pinned temp names (`_g5c_fixed_temp()`) in the shared temp directory, where a
+# concurrent run holding the same fixed name moves the counter. These draw them as P7's `_p7_call`
+# does: `_g5c_fixed_temp(root)` in a private `mkdtemp` root that `tempfile.tempdir` points at for
+# the call, restored and removed afterwards. The names, and so every recording, are unchanged.
+def _psr1_calls(repo_root, setup, then, first, key, run):
+    saved_tempdir = _tempfile.tempdir
+    root = _tempfile.mkdtemp(prefix="psr1-tmp-")
+    _g5c_fixed_temp(root)
+    try:
+        _gp2_setup(setup)
+        out = []
+        for step in [{}] + list(then or []):
+            _gp2_setup(step.get("setup"))
+            args = {**first, **{k: v for k, v in step.items() if k != "setup"}}
+            out.append(_ps17_outcome(lambda: run(Path(repo_root), args["work_item_id"], args[key], args)))
+        return out
+    finally:
+        _tempfile.tempdir = saved_tempdir
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def psr1_record_functional_evidence(repo_root, work_item_id, record, *, now, setup=None, then=None):
+    first = {"work_item_id": work_item_id, "record": record, "now": now}
+    return _psr1_calls(repo_root, setup, then, first, "record", lambda root, wid, rec, a: ws.record_functional_evidence(
+        root, wid, rec, now=a["now"]))
+
+
+def psr1_record_pr_fact(repo_root, work_item_id, payload, *, now, repository=None, setup=None, then=None):
+    first = {"work_item_id": work_item_id, "payload": payload, "now": now, "repository": repository}
+    return _psr1_calls(repo_root, setup, then, first, "payload", lambda root, wid, pay, a: ws.record_pr_fact(
+        root, wid, pay, now=a["now"], repository=a["repository"]))
+
 # --- workflow_protocol (port step 6, slice P7): record-external-result ---------------------------
 # `_record_evidence`, `record_external_result` and `op_record_external_result` against the real
 # writers, after the case's `setup` steps (as `_gp2_setup`; the git fixtures' `origin`). Only
@@ -4801,3 +4834,232 @@ def p5b1__content_bound_apply_review_feedback(repo_root, work_item, work_item_id
             Path(repo_root), work_item, work_item_id, stage=stage, feedback_content=feedback_content)
     finally:
         _p5b1_remove_entries(made)
+
+
+# Step 6, slice P6. The comparison uses the protocol-error view of slice P2.
+def _p6_call(call):
+    try:
+        return call()
+    except protocol.ProtocolError as exc:
+        return _protocol_error_view(exc)
+
+
+def p6_read_decision(path, *, setup_entries=None):
+    made = _p5b1_make_entries(setup_entries)
+    try:
+        return _p6_call(lambda: protocol.read_decision(path))
+    finally:
+        _p5b1_remove_entries(made)
+
+
+def p6_validate_decision(decision):
+    return _p6_call(lambda: protocol.validate_decision(decision))
+
+
+def p6_reconcile(repo_root, decision, *, work_item_id=None):
+    return _p6_call(lambda: protocol.reconcile(Path(repo_root), decision, work_item_id=work_item_id))
+
+
+def p6_op_reconcile(repo_root, path, *, work_item_id=None):
+    args = _argparse.Namespace(decision=path, work_item=work_item_id)
+    return _p6_call(lambda: protocol.op_reconcile(Path(repo_root), args))
+
+
+def p6_classify(repo_root, decision, *, action_id, allowed, disposition, progress, reasons):
+    """Probe the classifier when the available real rows cannot emit a gate."""
+    decide = protocol.decide
+    proof = protocol._same_phase_proof
+    edge = protocol.EDGES[action_id]
+
+    def next_with_disposition(*args, **kwargs):
+        return dict(decide(*args, **kwargs), disposition=disposition)
+
+    try:
+        protocol.EDGES[action_id] = dict(edge, allowed_results=allowed)
+        decision = dict(decision, action=dict(decision["action"], allowed_results=allowed))
+        protocol.decide = next_with_disposition
+        protocol._same_phase_proof = lambda *args: progress
+        result = p6_reconcile(repo_root, decision)
+        assert not reasons or result["invalid_reasons"] == reasons
+        return {key: result[key] for key in ("class", "invalid_reasons")}
+    finally:
+        protocol.EDGES[action_id] = edge
+        protocol.decide = decide
+        protocol._same_phase_proof = proof
+
+
+# --- step 6, slice P5b-2: the REVISING_PLAN rows of next-action (p5b2_*) --------------------------
+# `repo_root` is `Path(repo_root)`; a raised ProtocolError is P2's JSON view. Each call runs with a
+# private temp directory (`tempfile.tempdir`, made with `mkdtemp` and removed afterwards) and with
+# P5b-1's `setup_entries` (bundle entries whose names are not UTF-8) made before it and removed after.
+# `p5b2_row_steps`: one `_Context` over steps `{"row", "call"}`, `call` one of `fb`, `round`
+# (`_apply_plan_round`) and `predicate` (the row's predicate); a binding result is `{ok, value, error,
+# kind, binding, bundle_id}` (the two attributes, `"@unset"` where the exception carries none).
+# A sequence outside its domain (`_p5b2_steps_domain`) raises a `ValueError` before any step runs.
+def _p5b2_call(setup_entries, call):
+    saved_tempdir = _tempfile.tempdir
+    root = _tempfile.mkdtemp(prefix="p5b2-tmp-")
+    _tempfile.tempdir = root
+    made = _p5b1_make_entries(setup_entries)
+    try:
+        return call()
+    except protocol.ProtocolError as exc:
+        return _protocol_error_view(exc)
+    finally:
+        _p5b1_remove_entries(made)
+        _tempfile.tempdir = saved_tempdir
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def p5b2_decide(repo_root, state, work_item_id=None, expect_state_identity=None, *, setup_entries=None):
+    return _p5b2_call(setup_entries, lambda: protocol.decide(
+        Path(repo_root), state, work_item_id, expect_state_identity=expect_state_identity))
+
+
+def p5b2_evaluate_catalogue(repo_root, state, work_item_id, *, setup_entries=None):
+    def run():
+        decision, ctx = protocol.evaluate_catalogue(Path(repo_root), state, work_item_id)
+        return {"decision": decision, "reached": [list(pair) for pair in ctx.reached]}
+    return _p5b2_call(setup_entries, run)
+
+
+def _p5b2_binding_view(result):
+    if result is None:
+        return None
+    return {"ok": result.ok, "value": result.value, "error": protocol.native_of(result.error), "kind": result.kind,
+            "binding": getattr(result.error, "binding", "@unset"),
+            "bundle_id": getattr(result.error, "bundle_id", "@unset")}
+
+
+def _p5b2_steps_domain(work_item_id, steps):
+    """`p5b2_row_steps`'s domain (the shim's `steps_domain`), checked before any step runs: outside
+    it both sides raise this `ValueError`."""
+    pre = "p5b2_row_steps domain:"
+    if work_item_id is not None and not isinstance(work_item_id, str):
+        raise ValueError(f"{pre} work_item_id is a string or null")
+    if not isinstance(steps, list):
+        raise ValueError(f"{pre} steps is a list")
+    for n, step in enumerate(steps):
+        if not isinstance(step, dict) or "row" not in step or "call" not in step:
+            raise ValueError(f"{pre} step {n} is an object with a row and a call")
+        if step["row"] is not None and not isinstance(step["row"], str):
+            raise ValueError(f"{pre} step {n}: row is a string or null")
+        if not isinstance(step["call"], str) or step["call"] not in ("fb", "round", "predicate"):
+            raise ValueError(f"{pre} step {n}: call is fb, round or predicate")
+        if step["call"] == "predicate" and step["row"] not in ("5", "6", "7", "7a", "8", "8a", "9"):
+            raise ValueError(f"{pre} step {n}: a predicate names row 5, 6, 7, 7a, 8, 8a or 9")
+        if step["call"] != "fb" and work_item_id is None:
+            raise ValueError(f"{pre} step {n}: round and predicate need a work item id")
+
+
+def p5b2_row_steps(repo_root, state, work_item_id, steps, *, setup_entries=None):
+    memo_functions = (protocol._P, protocol._PARSER, "assert_apply_plan_review_feedback",
+                      "assert_apply_review_feedback_binding")
+
+    def run():
+        _p5b2_steps_domain(work_item_id, steps)
+        ctx = protocol._Context(Path(repo_root), state, work_item_id)
+        out = []
+        for step in steps:
+            ctx.row_id = step["row"]
+            try:
+                if step["call"] == "fb":
+                    entry = {"fb": ctx.fb()}
+                elif step["call"] == "round":
+                    o = protocol._apply_plan_round(ctx)
+                    entry = {"fb": o["fb"], "mode": o["mode"], "binding": _p5b2_binding_view(o["binding"])}
+                else:
+                    entry = {"match": protocol.ROWS_BY_ID[step["row"]].predicate(ctx)}
+            except protocol._ConditionRefused as refused:
+                entry = {"refused": {"row_id": refused.row_id, "native": protocol.native_of(refused.exc),
+                                     "str": str(refused)}}
+            except Exception as exc:  # noqa: BLE001 -- the step's outcome is the comparison
+                entry = {"raised": f"{type(exc).__name__}: {exc}"}
+            out.append(entry)
+        return {"steps": out, "reached": [list(pair) for pair in ctx.reached],
+                "memo": {name: ctx.memo_value(name) for name in memo_functions}}
+    return _p5b2_call(setup_entries, run)
+
+
+# --- step 6, slice P5d: the v1/2.1 external review and APPLYING_REVIEW_FEEDBACK rows (p5d_*) ------
+# `p5d_decide` and `p5d_evaluate_catalogue` are P5b-2's wrappers under this slice's names (a private
+# temp root, `setup_entries`). `p5d_row_steps`: one `_Context` over steps `{"row", "call", "stage"}`,
+# `call` one of `fb`, `B` (`ctx.B(stage)` as `{ok, value, error, kind}`), `accepts`
+# (`bundle_binding_accepts(stage)`), `plan_fb`/`impl_fb` (`_v1_plan_fb`/`_v1_implementation_fb` as
+# `{fb, current}`), `applied_revise` (`_v1_applied_revise` over the plan pair at stage "plan", else
+# the implementation pair), `pinned` (`_v1_pinned`), `tgate` (`ctx.technical_gate()`) and
+# `predicate`; then `reached` and the memo. A sequence outside its domain (the shim's
+# `steps_domain`) raises a `ValueError` before any step runs. Every helper is local to a function
+# (no module-level assignment).
+def p5d_decide(repo_root, state, work_item_id=None, expect_state_identity=None, *, setup_entries=None):
+    return p5b2_decide(repo_root, state, work_item_id, expect_state_identity, setup_entries=setup_entries)
+
+
+def p5d_evaluate_catalogue(repo_root, state, work_item_id, *, setup_entries=None):
+    return p5b2_evaluate_catalogue(repo_root, state, work_item_id, setup_entries=setup_entries)
+
+
+def p5d_row_steps(repo_root, state, work_item_id, steps, *, setup_entries=None):
+    memo = ((protocol._PARSER, protocol._PARSER, None), ("compute_bundle_id:plan", protocol._B, "plan"),
+            ("compute_bundle_id:implementation", protocol._B, "implementation"),
+            ("assert_feedback_matches_bundle", "assert_feedback_matches_bundle", None),
+            ("is_technical_review_block_pinned", "is_technical_review_block_pinned", None),
+            ("plan_approval_gate_status", "plan_approval_gate_status", None),
+            ("technical_approval_gate_status", "technical_approval_gate_status", None),
+            ("assert_apply_review_feedback_binding", "assert_apply_review_feedback_binding", None))
+    calls = ("fb", "B", "accepts", "plan_fb", "impl_fb", "applied_revise", "pinned", "tgate", "predicate")
+    rows = ("16a", "17", "18", "19", "20", "20a", "21", "30a", "31", "31a", "32", "33", "34", "35", "35a", "36")
+    pre = "p5d_row_steps domain:"
+    if work_item_id is not None and not isinstance(work_item_id, str):
+        raise ValueError(f"{pre} work_item_id is a string or null")
+    if not isinstance(steps, list):
+        raise ValueError(f"{pre} steps is a list")
+    for n, step in enumerate(steps):
+        if not isinstance(step, dict) or "row" not in step or "call" not in step:
+            raise ValueError(f"{pre} step {n} is an object with a row and a call")
+        if step["row"] is not None and not isinstance(step["row"], str):
+            raise ValueError(f"{pre} step {n}: row is a string or null")
+        if not isinstance(step["call"], str) or step["call"] not in calls:
+            raise ValueError(f"{pre} step {n}: call is one of {', '.join(calls)}")
+        if "stage" in step and not isinstance(step["stage"], str):
+            raise ValueError(f"{pre} step {n}: stage is a string")
+        if step["call"] == "predicate" and step["row"] not in rows:
+            raise ValueError(f"{pre} step {n}: a predicate names a row of slice P5d")
+
+    def one(ctx, step):
+        call, stage = step["call"], step.get("stage", "")
+        if call == "fb":
+            return {"fb": ctx.fb()}
+        if call == "B":
+            r = ctx.B(stage)
+            return {"B": {"ok": r.ok, "value": r.value, "error": protocol.native_of(r.error), "kind": r.kind}}
+        if call == "accepts":
+            return {"accepts": ctx.bundle_binding_accepts(stage)}
+        if call in ("plan_fb", "impl_fb"):
+            fb, current = (protocol._v1_plan_fb if call == "plan_fb" else protocol._v1_implementation_fb)(ctx)
+            return {"fb": fb, "current": current}
+        if call == "applied_revise":
+            pair = protocol._v1_plan_fb(ctx) if stage == "plan" else protocol._v1_implementation_fb(ctx)
+            return {"applied_revise": protocol._v1_applied_revise(*pair)}
+        if call == "pinned":
+            return {"pinned": protocol._v1_pinned(ctx)}
+        if call == "tgate":
+            return {"tgate": ctx.technical_gate()}
+        return {"match": protocol.ROWS_BY_ID[step["row"]].predicate(ctx)}
+
+    def run():
+        ctx = protocol._Context(Path(repo_root), state, work_item_id)
+        out = []
+        for step in steps:
+            ctx.row_id = step["row"]
+            try:
+                entry = one(ctx, step)
+            except protocol._ConditionRefused as refused:
+                entry = {"refused": {"row_id": refused.row_id, "native": protocol.native_of(refused.exc),
+                                     "str": str(refused)}}
+            except Exception as exc:  # noqa: BLE001 -- the step's outcome is the comparison
+                entry = {"raised": f"{type(exc).__name__}: {exc}"}
+            out.append(entry)
+        return {"steps": out, "reached": [list(pair) for pair in ctx.reached],
+                "memo": {label: ctx.memo_value(name, key) for label, name, key in memo}}
+    return _p5b2_call(setup_entries, run)

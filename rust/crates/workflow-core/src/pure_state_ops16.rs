@@ -38,10 +38,10 @@ fn attr_value(e: &WorkflowError, name: &str) -> Value {
 }
 
 /// The files named by `setup_entries`, removed when this is dropped.
-struct SetupEntries(Vec<std::path::PathBuf>);
+pub(crate) struct SetupEntries(Vec<std::path::PathBuf>);
 
 impl SetupEntries {
-    fn create(c: &Call) -> Result<Self, BadArgs> {
+    pub(crate) fn create(c: &Call) -> Result<Self, BadArgs> {
         use std::os::unix::ffi::OsStringExt;
         let mut made = Self(Vec::new());
         let Some(entries) = c.get(None, "setup_entries") else {

@@ -1,0 +1,91 @@
+{
+  "id": "p5b2-decide-status-nonmember-block-durable-v22",
+  "kind": "function",
+  "description": "status-nonmember-block-durable-v22",
+  "function": {
+    "python": "parity_wrappers.p5b2_decide",
+    "rust_op": "protocol.p5b2_decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "active_work_item_id": "wi",
+      "work_items": {
+        "wi": {
+          "work_item_type": "process",
+          "work_item_kind": "process",
+          "work_item_id": "wi",
+          "parent_work_item_id": null,
+          "plan_path": "docs/ai-workflow/WORKFLOW_V2_PLAN.md",
+          "registry_path": "docs/ai-workflow/registry/wi-registry.json",
+          "mapping_path": "docs/ai-workflow/requirements/wi-mapping.json",
+          "governing_workflow_version": "2.2",
+          "phase": "REVISING_PLAN",
+          "plan_revision": 1,
+          "implementation_revision": null,
+          "functional_review_round": null,
+          "base_commit": "de8c1ba31c81ef6a95954d72c4461b3b60a19acb",
+          "reviewed_implementation_head": null,
+          "current_checkpoint_id": null,
+          "last_completed_checkpoint_id": null,
+          "checkpoints": {},
+          "current_bundle_id": null,
+          "plan_approval": null,
+          "technical_approval": null,
+          "technical_review_block_pins": [],
+          "plan_review_stages": null,
+          "functional_acceptance_status": null,
+          "blocking_decisions": [],
+          "review_round_counts": {
+            "plan": {
+              "local": 0,
+              "external": 0
+            },
+            "implementation": {
+              "local": 0,
+              "external": 0
+            }
+          },
+          "state_revision": 1,
+          "last_transition": "t0",
+          "plan_review_binding": {
+            "status": "CONSUMED",
+            "at": "t0",
+            "consumed": {
+              "review_content_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "plan_revision": 1,
+              "legacy": false
+            },
+            "published": null,
+            "bound": null
+          }
+        }
+      }
+    },
+    "wi"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "plan docs\n",
+        "files": {
+          "docs/TECHNICAL_DECISIONS.md": "decisions v1\n",
+          "docs/ai-workflow/WORKFLOW_V2_AUDIT.md": "audit v1\n",
+          "docs/ai-workflow/WORKFLOW_V2_PLAN.md": "# Plan (Revision 1)\n\nplan v1\n",
+          "docs/ai-workflow/registry/wi-artifacts.json": "{\"schema_version\": 2, \"work_item_id\": \"wi\", \"plan_stage\": {\"protected_paths\": [\"docs/TECHNICAL_DECISIONS.md\", \"docs/ai-workflow/WORKFLOW_V2_AUDIT.md\", \"docs/ai-workflow/WORKFLOW_V2_PLAN.md\", \"docs/ai-workflow/registry/wi-registry.json\", \"docs/ai-workflow/requirements/wi-mapping.json\"], \"excluded_paths\": {\".gitignore\": \"repository housekeeping, not design content\", \"docs/ai-workflow/WORKFLOW_STATE.json\": \"runtime-mutable per-work-item state\", \"docs/ai-workflow/WORKFLOW_CONFIG.json\": \"runtime-mutable repository-level config\"}, \"excluded_prefixes\": {\"docs/ai-workflow/registry/\": \"non-immutable registry artifacts, including this item's own artifacts-declarations file\", \"docs/ai-workflow/requirements/\": \"non-immutable requirements artifacts\", \"scripts/\": \"workflow tooling scripts, present or future\", \".ai-review/\": \"review bundles and feedback, never design content\"}}}\n",
+          "docs/ai-workflow/registry/wi-registry.json": "{\"work_item_id\": \"wi\", \"plan_revision\": 1, \"checkpoints\": []}\n",
+          "docs/ai-workflow/requirements/wi-mapping.json": "{\"work_item_id\": \"wi\", \"requirements\": {}}\n"
+        }
+      }
+    ]
+  }
+}
