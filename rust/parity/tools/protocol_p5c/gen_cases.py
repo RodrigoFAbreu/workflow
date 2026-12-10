@@ -404,7 +404,7 @@ for name, mut, expect in (
         ("plan-human", write(POLICY, json.dumps({"schema_version": 1, "gates": {"plan_approval": {"human": True}}})),
          "15"),
         ("all-human", write(POLICY, json.dumps(F.ALL_HUMAN)), "15"),
-        ("other-gates-human", write(POLICY, json.dumps({"schema_version": 1, "gates": {
+        ("other-gates-human-plan-absent", write(POLICY, json.dumps({"schema_version": 1, "gates": {
             "technical_approval": {"human": True}, "acceptance": {"human": True}}})), "14a"),
         ("require-empty-unadopted", chain(one_family, write(POLICY, json.dumps(
             {"schema_version": 1, "gates": {"plan_approval": {"require": []}}}))), "14b"),

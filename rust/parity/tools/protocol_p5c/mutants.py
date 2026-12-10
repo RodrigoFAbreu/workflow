@@ -13,7 +13,9 @@ prefix or an extension of the id (`val-work-item-*`), `ENOTDIR` taken for no fil
 manual stage looked up in the ledger as stored (`manual-recorded-raw-key`), the ledger read at the
 local phase (`row-11a-ledger-read-at-local`), one ingest requirement not counted
 (`remedy-at-ingest-first-only`), the lowering dropped from a decision that is not satisfiable
-(`policy-lowering-satisfiable-only`).
+(`policy-lowering-satisfiable-only`). Two came from the second cross-review: the gate `gate_mode`
+asks about replaced by another (`gate-mode-acceptance`, `gate-mode-technical`), killed by the
+policy file that sets only the technical and acceptance gates human (`other-gates-human-plan-absent`).
 
 `B` is the boundary class (killed by the Rust tests, not the parity cases): none is needed for
 this slice, whose rows end every chain they start at an unconditional row (12, 14 or 16)."""
@@ -85,6 +87,10 @@ M = [
     ("row-13-inverted", R, "    if ctx.unrecorded_manual_plan_verdict()? {", "    if !ctx.unrecorded_manual_plan_verdict()? {"),
     ("row-14-no-satisfied-by", R, "    m.satisfied_by = key(\"plan_review_verdict\");", "    let _ = &mut m;"),
     # -- rows 14a and 14b
+    ("gate-mode-acceptance", R, "        Ok(gate_mode(&effective, &key(gate_id), &self.gv)?)",
+     "        Ok(gate_mode(&effective, &key(\"acceptance\"), &self.gv)?)"),
+    ("gate-mode-technical", R, "        Ok(gate_mode(&effective, &key(gate_id), &self.gv)?)",
+     "        Ok(gate_mode(&effective, &key(\"technical_approval\"), &self.gv)?)"),
     ("gate-row-mode-ignored", R, "    if ctx.gate_mode(PLAN_GATE)? != \"automatic\" {", "    if ctx.gate_mode(PLAN_GATE)? == \"never\" {"),
     ("gate-row-reachability-ignored", R, "    if !py_truthy(&py_getitem(&gate, &key(\"reachable\"))?) {\n        return Ok(None);\n    }\n    let evaluation",
      "    if false {\n        return Ok(None);\n    }\n    let evaluation"),

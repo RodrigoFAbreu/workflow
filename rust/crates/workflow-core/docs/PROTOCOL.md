@@ -1596,15 +1596,16 @@ and `protocol-p5c-e2e-policy-*-divergence`, five):
   feedback directory that is a regular file, `UnicodeDecodeError`,
   `PermissionError` of the feedback file; `AmbiguousPlanReviewStageKeyError` and `AttributeError` of
   the ledger); and the fourteen divergence pins with their boundary case (Divergences, above).
-  `trim.py` keeps 153 (`decide` 130, `evaluate` 11, `op-next-action` 2, `e2e` 10): 139 PASS, 14
+  `trim.py` keeps 154 (`decide` 131, `evaluate` 11, `op-next-action` 2, `e2e` 10): 140 PASS, 14
   DIVERGED (the pins), none rust-missing. Its value tokens are whole words of a case's label, so a
   boundary case must name its value: `lowercase`, `uppercase` and `flat` are tokens, and the ledger
-  case of the local phase is `row-11a-local-ledger-list-not-read`.
+  case of the local phase is `row-11a-local-ledger-list-not-read` and the policy file that sets only
+  the technical and acceptance gates `row-14-gate-other-gates-human-plan-absent`.
 - **Arcs.** `arcs.py` (`sys.monitoring` over the ten rows, `_review_gate_row`, `_unmet`,
   `_unmet_text`, `_review_gate_unmet_remedy`, `_gate_blocked` and the eleven accessors): 224 arcs in
   the full set, the same 224 in the kept set. Every line of them is reached but the implementation-stage
   branches of `unrecorded_manual_verdict` and `_review_gate_unmet_remedy`, which are slice P5e's.
-- **Mutants.** 63 Rust mutants (`mutants.py`): each row's condition, code, text, remedy, alternatives
+- **Mutants.** 65 Rust mutants (`mutants.py`): each row's condition, code, text, remedy, alternatives
   and `satisfied_by`; `fb` (an absent file raising, another read error or a decode error taken for
   no file, another item's verdict taken as present, an unnamed one as absent); `content_current`;
   the manual-verdict test (the role not normalized, `REVISE` dropped, the ledger ignored, any
@@ -1614,7 +1615,7 @@ and `protocol-p5c-e2e-policy-*-divergence`, five):
   policy object (dropped, the lowering dropped, the gate's name, `effective()` from the memo), the
   unmet filter, separator and remedy; rows 14a and 14b swapped; rows 15 and 16; and seven value-level
   ones (`val-*`: the `BLOCK` status, the role and the manual status case-folded, the content id by
-  prefix, the work item case-folded, by prefix and by extension). Eight of the 63 came from the
+  prefix, the work item case-folded, by prefix and by extension). Eight of the 65 came from the
   cross-review, each killed by one or two cases: the work item by prefix (`row-11-pass-item-prefix`)
   and by extension (`row-11-pass-item-extends`), `ENOTDIR` taken for no file
   (`raise-feedback-dir-is-a-file`), the flat layout's file read for a scoped item
@@ -1622,14 +1623,23 @@ and `protocol-p5c-e2e-policy-*-divergence`, five):
   (`row-13-recorded-lowercase-key`), the ledger read at the local phase
   (`row-11a-local-ledger-list-not-read`), `review_evidence_audited` not counted as recorded at
   ingest (`row-14-gate-audit-digest-absent`, `row-14b-gate-lowering-unaudited`) and the lowering
-  dropped from a decision that is not satisfiable (`row-14b-gate-lowering-unaudited`). The full set
-  kills 59 and the kept set the same 59 (a run of each). The four survivors are equivalent:
+  dropped from a decision that is not satisfiable (`row-14b-gate-lowering-unaudited`). Two came from
+  the second cross-review: the gate `Context::gate_mode` asks about replaced by `acceptance` or by
+  `technical_approval` (`gate-mode-acceptance`, `gate-mode-technical`), killed in the kept set by
+  `row-14-gate-other-gates-human-plan-absent` (and the technical one also by the `"2.1"` pairs, where
+  that gate is always human). The full set kills 61 and the kept set the same 61 (a run of each). The four survivors are equivalent:
   `content-current-null-id` (rows 11, 11a
   and 13 run only after rows 5 and 10 passed, so the publication status is `BOUND`, publication rows
   2 and 3, whose `fresh_review_content_id` is the computed id, never `None`),
   `val-block-casefold` and `val-manual-status-casefold` (the parser's `Status:` is
   `APPROVE|REVISE|BLOCK` exactly, or `None`) and `val-content-id-prefix` (the parser's
   `review_content_id` and the fresh id are both 64 lower-case hex digits, so a prefix is the whole).
+  **For slice P5e:** three mutant kinds of these accessors no P5c case can see, since P5c reads each
+  memo under one key only and asks `gate_mode` at the two-stage versions alone. P5e, whose rows call
+  the generation check and `evaluate_gate` under a second key (`"implementation"`,
+  `"technical_approval"`), must kill the memo-key mutants of `plan_generation_refuses` and
+  `gate_evaluation` (the key dropped or made constant), and the `gate_mode` mutant that passes another
+  governing version than `self.gv` (the technical gate is always human at `"1"` and `"2.1"`).
 - **Boundary.** No boundary mutant: every chain these rows start ends at row 12, 14 or 16, so no case
   stops past them. `tests/protocol_next_boundary.rs` holds the six pairs that moved, and
   `every_pending_row_names_its_slice` the rows that stay pending.
@@ -1686,6 +1696,6 @@ each under the D-013 memory cap with `TMPDIR` and every output outside the repos
 - `arcs.py CASESDIR OUT.json` traces the function cases (224 arcs).
 - `run_mutants.py CASESDIR WORKDIR OUT.json [mutant ...]` copies `rust/`, `scripts/` and the
   `protocol-p5c-*` cases to WORKDIR (outside the checkout), applies each mutant of `mutants.py`,
-  rebuilds the shim and the CLI and runs `parity.py check`: 59 of 63 killed.
+  rebuilds the shim and the CLI and runs `parity.py check`: 61 of 65 killed.
 - `fuzz.py N SEED` (N at most 20,000; seed 38702) needs the debug shim; wrap it in `timeout`.
 - `rust/parity/tools/protocol_p5a/boundary_table.py [--check]` regenerates the boundary table.
