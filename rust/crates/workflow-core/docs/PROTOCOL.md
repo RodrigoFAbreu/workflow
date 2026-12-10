@@ -2084,9 +2084,11 @@ The file layer covers malformed JSON, BOMs, universal newlines, undecodable byte
 errors, non-objects, symlinks, missing files and the envelope. CLI cases cover exit statuses 0,
 1, 2 and 3 and the `--work-item` option reaching the operation (a decision for `wi` with
 `--work-item other` is the `invalid_request` naming both). P6's Rust tests walk every
-(phase, version) pair with a decision that is an illegal edge there and hold each error to the
-first pending row covering the pair, in catalogue order, whichever rows are pending when the
-test runs; every pending slice must be reached. They also compare state bytes and mtime before
+(phase, version) pair with a decision that is an illegal edge there and hold each
+`NotImplementedError` to the first pending row covering the pair, in catalogue order, whichever
+rows are pending when the test runs; every pending slice must be reached. A landed row's own
+exception on the test's thin state (row 28 runs git, and the test root is no repository) is
+skipped there, and the parity cases hold it. They also compare state bytes and mtime before
 and after a successful reconcile and pin the exit status of a decision nested 200,000 levels.
 
 The validation table is available for every row, including those whose predicate is pending.
@@ -2095,7 +2097,8 @@ row-7 next decision on the Python side, substitute its disposition, and supply t
 and allowed classes for that probe. They compare the Python classification and its
 `result_not_allowed` entry to the Rust classifier. The three proof implementations also have
 direct function cases. A bound two-stage publication with no earlier guard condition continues
-to the later plan-review rows.
+to the later plan-review rows. The classifier's wiring inside `reconcile` has cases of its own,
+below.
 
 Four checks of `reconcile` keep a refusal as a result or an invalid reason and let any other
 exception propagate. Each has a case that raises one:
@@ -2148,35 +2151,52 @@ apply as described earlier. Arbitrary Python objects and path-like objects are o
 and CLI interfaces. The CLI traceback comparison uses the P8 `py-runtime-exception` normalizer
 under D-005.
 
-### To do after P5c and P5e
+### The classifier's wiring
 
 Inside `reconcile` the classifier takes the disposition from the next decision, the allowed
 classes from the action's edge set and the progress test from the phase change or the same-phase
-proof. The `classify` cases call the classifier with a substituted disposition and substituted
-allowed classes, so they do not hold the first two of these. No landed row emits a gate, and no
-landed pair gives a class outside an action's `allowed_results` without another invalid reason.
-Once the rows land, add these cases through `reconcile` (function and CLI) and re-trim:
+proof of the newly completed checkpoints. The `classify` cases call the classifier with a
+substituted disposition and substituted allowed classes, so they do not hold these. The
+`gate-*`, `recorded-stage-*` and `checkpoint-row-23-*` cases do, each through `reconcile` as a
+function case and through the CLI. Their fixtures are slice P5c's and P5e's (`fixture.py` of
+each, loaded by the generator), and the generator holds each to the class and next row the frozen
+Python answers:
 
-- a next decision that is a gate row (`human_gate`: rows 11 and 15 of P5c, 25 and 29 of P5e;
-  `external_gate`: rows 14 and 28) after an automatic decision, expecting `gate_reached`, on the
-  same phase and after a phase change;
-- the same next decision with an earlier invalid reason, expecting `invalid`;
-- `implementation.checkpoint`, whose allowed results are `progress` and `no_progress`, with a
-  gate as its next decision (row 25), expecting `result_not_allowed`;
-- `functional.prepare`, whose allowed results are `gate_reached` and `no_progress`, with a phase
-  change and a next decision that is no gate (its target rows are P5f's), expecting
-  `result_not_allowed`;
-- a bound two-stage publication with a phase change, expecting `progress` and the recorded
-  stage;
-- `implementation.checkpoint` (row 23) at `IMPLEMENTING` on a 2.x item, staying in the phase,
-  with C1 newly `COMPLETE` and proven by its trailer and C2 newly `IN_PROGRESS`, expecting
-  `progress` when `last_completed_checkpoint_id` is C1 and `no_progress` when it is C2.
+- for each gate row (`human_gate`: rows 11 and 15 of P5c, 25 and 29 of P5e; `external_gate`:
+  rows 14 and 28), the decision of an automatic row on the same phase (rows 12, 13, 26 and 27;
+  at the approval phases, where no automatic row exists, the validation rows 14a and 28a) and
+  of an automatic row with a phase change (rows 12, 13, 26 and 27, with the recorded stage), each
+  `gate_reached`;
+- the same six targets after an `implementation.checkpoint` decision at `IMPLEMENTING`, which has
+  no edge to them: `invalid` with `illegal_edge` only, the gate row still the next decision;
+- a bound two-stage publication with a phase change and an automatic next decision (row 13 to
+  row 14a, row 27 to row 28a under the default policy): `progress` with the recorded stage;
+- `implementation.checkpoint` (row 23) at `IMPLEMENTING` on a `"2.1"` and a `"2.2"` item,
+  staying in the phase, with C1 newly `COMPLETE` and proven by its trailer and C2 newly
+  `IN_PROGRESS`: `progress` when `last_completed_checkpoint_id` is C1 and `no_progress` when it
+  is C2.
 
-`mutants.py` keeps the mutants that only these cases can tell apart in `PENDING_MUTANTS`
-(`run_mutants.py --pending` runs them): `wiring-disposition-of-decision` (the classifier is
-given the decision's own disposition), `wiring-allowed-all` (every class is allowed) and
-`wiring-proof-started` (the same-phase proof is given the newly started checkpoints instead of
-the newly completed ones). Move each mutant to `MUTANTS` with the case that kills it.
+`wiring-disposition-of-decision` (the classifier is given the decision's own disposition) and
+`wiring-proof-started` (the same-phase proof is given the newly started checkpoints) moved from
+`PENDING_MUTANTS` to `MUTANTS` with these cases.
+
+`result_not_allowed` cannot arise from `reconcile`, so `mutants.py` records
+`wiring-allowed-all` (every class is allowed) in `EQUIVALENT`. Only two actions restrict their
+allowed results. `implementation.checkpoint` allows `progress` and `no_progress`, and its edges
+end at `IMPLEMENTING` and `SELF_REVIEWING_IMPLEMENTATION`, where no row is a gate: a gate after it
+(row 25 in the `invalid` cases above) is an illegal edge first. `functional.prepare` allows
+`gate_reached` and `no_progress`, and its one edge stays at `AWAITING_FUNCTIONAL_REVIEW` with no
+proof, so `progress` needs a phase change, which is an illegal edge. An illegal edge's invalid
+reason comes first and skips the allowed-results check. `run_mutants.py --equivalent` runs the
+`EQUIVALENT` mutants, and each survives the full set.
+
+### To do after P5f
+
+- `functional.prepare` at `AWAITING_FUNCTIONAL_REVIEW` through `reconcile`, its target rows being
+  P5f's: a gate row as the next decision (`gate_reached`) and a row that is no gate
+  (`no_progress`). As above, its `result_not_allowed` case cannot be built: a phase change is an
+  illegal edge, so the case is `invalid` with `illegal_edge` and never reaches the
+  allowed-results check. No mutant waits for it (`PENDING_MUTANTS` is empty).
 
 `mutants.py` records `publication-filter-off` (any exception of the publication check becomes a
 `plan_review_not_bound` reason) in `EQUIVALENT`: it is equivalent at reconcile's output. The
@@ -2187,12 +2207,12 @@ exception that is not a Workflow exception, so no fixture can tell the mutant ap
 `TestReconcile` is mirrored for plan start, invalid decisions, the full envelope, illegal
 edges, review guards, checkpoint deltas and trailer proof. The checkpoint examples here use
 landed next rows and the same-phase predicate has direct cases. The original implementation
-progress and started-checkpoint scenarios follow P5e. The real local review block, plan approval
-gate and bound phase-change scenarios follow P5c. The v1 plan-apply scenario follows P5d and the
+progress and started-checkpoint scenarios are the `checkpoint-row-23-*` cases, and the real
+local review block, plan approval gate and bound phase-change scenarios the `gate-*` and
+`recorded-stage-*` cases. The v1 plan-apply scenario follows P5d and the
 milestone-complete next decision follows P5f. The verify-only revalidation test belongs to P3.
 `TestNewActionEdgesAndReconcile` is mirrored for validation disposition and row checks and for
-the classifier outcomes. Its policy toggles, acceptance and PR end-to-end decisions need the
-P5c, P5e and P5f predicates. The reconcile half of `TestNeverWrites` is mirrored by the fixture
+the classifier outcomes. Its acceptance and PR end-to-end decisions need the P5f predicates. The reconcile half of `TestNeverWrites` is mirrored by the fixture
 snapshots and the Rust bytes-and-mtime test at a landed pair. Its original `REVISING_PLAN`
 fixture follows P5b-2. `TestWriterSequencesEndOnLegalEdges` uses mutating writer sequences and
 belongs to the P9 lifecycle corpus.
@@ -2217,15 +2237,19 @@ python3 "$tools/trim.py" "$cases" "$TMPDIR/p6-arcs.json" "$TMPDIR/p6-mutants.jso
 python3 rust/parity/parity.py check "$cases" --cases-from "$TMPDIR/p6-kept.txt" --jobs 8 --require-rust
 python3 "$tools/run_mutants.py" "$cases" "$TMPDIR/p6-mut" "$TMPDIR/p6-mutants-kept.json" --cases-from "$TMPDIR/p6-kept.txt"
 python3 "$tools/run_mutants.py" "$cases" "$TMPDIR/p6-mut" "$TMPDIR/p6-pending.json" --pending
+python3 "$tools/run_mutants.py" "$cases" "$TMPDIR/p6-mut" "$TMPDIR/p6-equivalent.json" --equivalent
 timeout 900s python3 "$tools/fuzz.py" 20000 20261209
 ```
 
-The recordings are made with `TMPDIR` unset. The `*-divergence` cases are listed under their
-ids in `rust/parity/defects.toml`. A mutant of `mutants.py` names its source file when that is
+The recordings are made with `TMPDIR` unset. A recording keeps its temporary `root` in
+`expected/meta.json`; no P6 case uses the `tmp-paths` normalizer that reads it, so the committed
+cases drop it. The `*-divergence` cases are listed under their ids in
+`rust/parity/defects.toml`. A mutant of `mutants.py` names its source file when that is
 not `protocol_reconcile.rs`.
 
 As a row slice lands, regenerate from that revision. The generator enumerates known pairs and
-probes the catalogue with clean inputs and with a rejection marker. It reads `PENDING_ROWS`
+probes the catalogue with clean inputs and with a rejection marker, and builds the wiring cases
+on the fixtures of slices P5c and P5e. It reads `PENDING_ROWS`
 from the Rust registry and temporarily makes the corresponding Python predicates raise the
 registry's error. It adds cases for newly runnable pairs and each valid same-phase decision at
 those pairs. The generated pair ids stay stable. Finalization keeps the traceback header and
@@ -2234,9 +2258,11 @@ reachable condition paths, then record and trim again. Real parity cases run the
 without the pending-row patch. The fuzz oracle uses the patch and compares every successful
 JSON frame to the unpatched Python too.
 
-P6 generated 1,603 cases and kept 1,167. Both sets passed live and recorded parity, with the eight
-divergence cases reported as `DIVERGED`, and cover the same 481 measured Python arcs (164
-branches, 167 line hits and 150 raise sites and message templates). All 46 mutants of `MUTANTS`
-were killed on the full set and on the kept set; the three of `PENDING_MUTANTS` survive on both,
-as described above, and the one of `EQUIVALENT` is not run. The exact-oracle run used seed 20261209 and compared 20,000 decisions and
-states with zero mismatches. It reached 2,696 pending-row errors.
+P6 generated 1,689 cases and kept 1,253, every case of the earlier kept set among them (the 38
+pair cases rows 10 to 16 and 22 to 30 opened, and the 48 wiring cases above, are kept whole).
+Both sets passed live and recorded parity, with the eight divergence cases reported as
+`DIVERGED`, and cover the same 484 measured Python arcs (165 branches, 167 line hits and 152
+raise sites and message templates). All 48 mutants of `MUTANTS` were killed on the full set and
+on the kept set; `PENDING_MUTANTS` is empty, and the two of `EQUIVALENT` survive both sets. The
+exact-oracle run used seed 20261209 and compared 20,000 decisions and states with zero
+mismatches. It reached 1,432 pending-row errors.
