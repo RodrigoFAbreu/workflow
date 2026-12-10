@@ -1,4 +1,8 @@
-"""Single-site mutations of P6 Rust, kept separate from production code."""
+"""Single-site mutations of P6 Rust, kept separate from production code.
+
+An entry is (name, old, new) for `protocol_reconcile.rs`, or (name, old, new, file) for another
+source file of the crate.
+"""
 
 MUTANTS = [
     ("read-no-envelope", '== Some("next-action") {', '== Some("never") {'),
@@ -67,4 +71,31 @@ MUTANTS = [
     ("next-skipped-after-invalid", "let next = decide(env, repo_root, &state, &item_value, &Value::Null)?;",
      'let next = if invalid_reasons.is_empty() { decide(env, repo_root, &state, &item_value, &Value::Null)? } '
      'else { json!({"disposition": "blocked"}) };'),
+    # An exception that is not a refusal propagates. Each of these filters has an input that
+    # tells the mutant apart: a state file whose shape validate_state cannot walk, a committed
+    # state the candidate tie-break cannot read, and a marker that is not UTF-8 at a pair where
+    # the next decision is row 4 and does not read the marker again.
+    ("state-filter-off", "if !is_workflow_error(&e) {", "if false {"),
+    ("checkpoint-filter-off", "if !is_check_refusal(&e) {", "if false {"),
+    ("bundle-filter-off", 'if !e.is_a("BundleRejectedError") {', "if false {"),
+    ("cli-drop-work-item", 'op_reconcile(env, repo_root, path, &text("work_item"))',
+     "op_reconcile(env, repo_root, path, &Value::Null)", "protocol_cli.rs"),
+    ("wiring-no-phase-change", "Ok(phase_changed\n                || same_phase_proof(", "Ok(same_phase_proof("),
+    ("wiring-no-proof", "|| same_phase_proof(&json!(edges.proof), decision, work_item, &completed)?)", "|| false)"),
+]
+
+# Mutants no landed row can tell apart yet. `run_mutants.py --pending` runs them; each moves to
+# MUTANTS with the case that kills it once its row slice lands (PROTOCOL.md, slice P6, "To do
+# after P5c and P5e").
+PENDING_MUTANTS = [
+    # Needs a next decision whose disposition differs from the decision's own: a gate row.
+    ("wiring-disposition-of-decision", 'py_subscript(&next, "disposition")?,', 'py_subscript(decision, "disposition")?,'),
+    # Needs a class outside the action's allowed_results with no other invalid reason:
+    # implementation.checkpoint reaching a gate, or functional.prepare making progress.
+    ("wiring-allowed-all", "        edges.allowed_results,\n        &mut invalid_reasons,",
+     '        &["progress", "no_progress", "gate_reached"],\n        &mut invalid_reasons,'),
+    # Reached by a MANIFEST.md that is not UTF-8 (UnicodeDecodeError), where the next decision
+    # computes the same status and raises the same exception. Telling the mutant apart needs the
+    # marker (so row 6 answers) with a bound record whose fresh id cannot be computed.
+    ("publication-filter-off", "Err(e) if is_workflow_error(&e) =>", "Err(e) if true =>"),
 ]

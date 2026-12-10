@@ -10,7 +10,7 @@ from pathlib import Path
 import tempfile
 
 from common import (
-    BASE, CONFIG, IDENTITY, LOCK, NOW, PENDING, PUBLISHED, REJECTED, REPO_FIXTURE, STATE, VERSIONS,
+    BASE, CONFIG, IDENTITY, LOCK, PENDING, PUBLISHED, REJECTED, REPO_FIXTURE, STATE, VERSIONS,
     config, decision, dumps, gp, harness, in_directory, item, pending_rows, protocol, put, slug, state, ws,
 )
 
@@ -29,7 +29,8 @@ FUNCS = {
 MISSING = object()
 
 
-def write(out, family, label, args, kwargs=None, *, files=None, repo=None, chmod=None, internal=False):
+def write(out, family, label, args, kwargs=None, *, files=None, repo=None, chmod=None, internal=False,
+          defect=None):
     cid = PREFIX + family + "-" + label
     root = out / cid
     root.mkdir()
@@ -50,6 +51,8 @@ def write(out, family, label, args, kwargs=None, *, files=None, repo=None, chmod
         spec["repo"] = repo
     if chmod:
         spec["chmod"] = chmod
+    if defect:
+        spec["defect"] = defect
     (root / "case.json").write_text(dumps(spec), encoding="utf-8")
     for rel, content in (files or {}).items():
         put(root / "input", rel, content)
@@ -209,6 +212,40 @@ def reads(out):
         payloads["envelope-operation-" + tag] = dumps(envelope)
     for label, payload in payloads.items():
         write(out, "read-decision", label, ["d.json"], files={"d.json": payload})
+    divergences(out)
+
+
+def divergences(out):
+    """The inherited JSON domain: Python reads each document, the Rust reader refuses it as
+    `invalid_request`. Each case names its defect id and has an `expected-rust/` recording."""
+    def nested(opening, closing, levels, leaf="0"):
+        return opening * levels + leaf + closing * levels
+
+    for label, payload, defect in (
+        ("float", '{"x":1.5}', "DIV-FLOAT"),
+        ("infinity", "[Infinity]", "DIV-FLOAT"),
+        ("lone-surrogate", '{"x":"\\ud800"}', "DIV-LONE-SURROGATE"),
+        ("nesting-list-1001-levels", nested("[", "]", 1001), "DIV-NESTING"),
+        ("nesting-object-3000-levels", nested('{"x":', "}", 3000), "DIV-NESTING"),
+    ):
+        write(out, "read-decision", label + "-divergence", ["d.json"], files={"d.json": payload}, defect=defect)
+    # At 200,000 levels the C scanner of Python meets the stack limit of the process (RecursionError,
+    # which read_decision does not catch); the file is written at run time and removed.
+    deep = nested("[", "]", 200_000)
+    write(out, "read-decision", "nesting-list-200000-levels-divergence", ["d.json"], {
+        "setup_entries": [{"path_hex": b"d.json".hex(), "content": deep}],
+    }, defect="DIV-NESTING")
+    # A well-formed decision keeps opaque keys, so Python reconciles what the Rust reader refuses.
+    tree = {STATE: dumps(state(wi=item()))}
+    for label, extra, defect in (
+        ("float", "1.5", "DIV-FLOAT"),
+        ("lone-surrogate", '"\\ud800"', "DIV-LONE-SURROGATE"),
+        ("nesting-object-3000-levels", nested('{"x":', "}", 3000), "DIV-NESTING"),
+    ):
+        text = dumps(decision()).rstrip("\n")[:-1].rstrip() + ',\n  "opaque": ' + extra + "\n}\n"
+        assert json.loads(text).keys() == decision().keys() | {"opaque"}
+        write(out, "op", "decision-opaque-" + label + "-divergence", [".", "d.json"],
+              files=tree | {"d.json": text}, defect=defect)
 
 
 def proofs(out):
@@ -264,9 +301,9 @@ def result_and_classifier(out):
             label += "-upper"
         write(out, "classify", f"{label}-proof-{str(progress).lower()}-allowed-{len(allowed)}",
               [".", d], dict(action_id="plan.author", allowed=allowed, disposition=disposition,
-                             progress=progress, reasons=[], now=NOW), files={STATE: dumps(state(wi=item()))})
+                             progress=progress, reasons=[]), files={STATE: dumps(state(wi=item()))})
     write(out, "classify", "invalid-before-gate-and-proof", [".", decision(phase="AMENDING_PLAN")],
-          dict(action_id="plan.author", allowed=[], disposition="human_gate", progress=True, now=NOW,
+          dict(action_id="plan.author", allowed=[], disposition="human_gate", progress=True,
                reasons=[{"code": "illegal_edge", "text": "plan.author has no legal edge AMENDING_PLAN -> PLANNING at '2.2'"}]),
           files={STATE: dumps(state(wi=item()))})
 
@@ -278,7 +315,7 @@ def reconcile_cases(out):
         files = {} if files is None else dict(files)
         if st is not None:
             files[(root + "/" if root != "." else "") + STATE] = dumps(st)
-        write(out, "reconcile", label, [root, d], dict(now=NOW, work_item_id=wid), files=files, repo=repo)
+        write(out, "reconcile", label, [root, d], dict(work_item_id=wid), files=files, repo=repo)
 
     planning = state(wi=item())
     for i, gov in enumerate(VERSIONS):
@@ -337,6 +374,14 @@ def reconcile_cases(out):
     add("proof-implementation-type-error", decision("36", "APPLYING_REVIEW_FEEDBACK"),
         state(wi=item("APPLYING_REVIEW_FEEDBACK", implementation_revision="2")), files=REJECTED)
     add("bundle-rejected-nonplan", normal, state(wi=item("AWAITING_LOCAL_IMPLEMENTATION_REVIEW")), files=REJECTED)
+    # read_text of the marker raises UnicodeDecodeError, which is not a BundleRejectedError. At
+    # the version 1 pair row 4 is the next decision, which does not read the marker again.
+    for tag, version in (("", "2.2"), ("-next-row-4", "1")):
+        add("bundle-marker-not-utf8" + tag, normal, state(wi=item("AWAITING_LOCAL_IMPLEMENTATION_REVIEW", version)),
+            files={".ai-review/wi/REJECTED": b"\xff"})
+    # The publication check reads MANIFEST.md; UnicodeDecodeError is not a Workflow exception.
+    add("publication-manifest-not-utf8", normal, state(wi=item("AWAITING_LOCAL_PLAN_REVIEW")),
+        files={".ai-review/wi/current/MANIFEST.md": b"\xff"})
     add("recorded-stage-unchanged", decision("12", "AWAITING_LOCAL_PLAN_REVIEW"),
         state(wi=item("AWAITING_LOCAL_PLAN_REVIEW")), files=REJECTED)
     for row, source, target in (
@@ -424,6 +469,13 @@ def checkpoints(out, add):
         st = harness.substitute_shas(st, labels)
         fixture = dict(fixture, unstaged={STATE: dumps(st)})
         add("checkpoint-" + label, change(decision(), ["basis", "checkpoints"], prior), repo=fixture)
+    # The tie-break between two candidates reads each commit's own state. A document json.loads
+    # refuses or a shape `.get` fails on raises an exception that is not a check refusal.
+    for label, committed in (("malformed-json", "{bad"), ("work-items-list", '{"work_items": []}'),
+                             ("work-item-null", '{"work_items": {"wi": null}}')):
+        older = dict(old, files=old["files"] | {STATE: committed})
+        st = state(wi=item(base_commit="HEAD~2", checkpoints={"C1": {"status": "COMPLETE"}}))
+        add("checkpoint-committed-state-" + label, repo={"commits": [BASE, older, new], "unstaged": {STATE: dumps(st)}})
     multi = [trailer("one", "C1"), trailer("two", "C2")]
     st = state(wi=item(base_commit="HEAD~2", checkpoints={"C2": {"status": "COMPLETE"}, "C1": {"status": "COMPLETE"},
                                                          "C3": {"status": "IN_PROGRESS"}}))
@@ -450,16 +502,17 @@ def cli_and_op(out):
         ("invalid-result", ["reconcile", "--decision", "d.json"],
          tree | {STATE: dumps(state(wi=item("LEGACY_READY")))}, False),
         ("invalid-request", ["reconcile", "--decision", "missing"], tree, False),
+        ("work-item-mismatch", ["reconcile", "--decision", "d.json", "--work-item", "other"], tree, False),
         ("state-unreadable", ["reconcile", "--decision", "d.json"], {"d.json": tree["d.json"]}, False),
         ("next-not-applicable", ["reconcile", "--decision", "d.json"],
          tree | {STATE: dumps(state(wi=item(version="9.9")))}, False),
         ("internal-error", ["reconcile", "--decision", "d.json"], tree | {STATE: b"\xff"}, True),
     ):
         write(out, "cli", label, args, files=files, internal=internal)
-    write(out, "op", "envelope", [".", "d.json"], dict(now=NOW),
+    write(out, "op", "envelope", [".", "d.json"],
           files=tree | {"d.json": dumps({"operation": "next-action", "result": normal})})
-    write(out, "op", "wrong-item", [".", "d.json"], dict(now=NOW, work_item_id="other"), files=tree)
-    write(out, "op", "read-before-invalid-state", [".", "missing"], dict(now=NOW))
+    write(out, "op", "wrong-item", [".", "d.json"], dict(work_item_id="other"), files=tree)
+    write(out, "op", "read-before-invalid-state", [".", "missing"])
 
 
 def portable_tracebacks(out):

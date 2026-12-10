@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 from common import PARITY, REPO
-from mutants import MUTANTS
+from mutants import MUTANTS, PENDING_MUTANTS
 
 
 def main():
@@ -20,8 +20,10 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("--cases-from", type=Path)
     parser.add_argument("--only", nargs="+")
+    parser.add_argument("--pending", action="store_true", help="run PENDING_MUTANTS instead of MUTANTS")
     parser.add_argument("--jobs", default="8")
     args = parser.parse_args()
+    mutants = PENDING_MUTANTS if args.pending else MUTANTS
     work = args.work.resolve()
     if work.is_relative_to(REPO):
         parser.error("work must be outside the checkout")
@@ -36,8 +38,8 @@ def main():
     target = work / "target"
     env = dict(os.environ, CARGO_BUILD_JOBS="4", CARGO_TARGET_DIR=str(target),
                PARITY_RUST_TARGET=str(target / "debug"), TMPDIR=str(work), PYTHONDONTWRITEBYTECODE="1")
-    source = workspace / "crates/workflow-core/src/protocol_reconcile.rs"
-    original = source.read_text()
+    sources = workspace / "crates/workflow-core/src"
+    default = "protocol_reconcile.rs"
     report = work / "report.json"
     commands = [
         ["cargo", "build", "--locked", "-q", "-p", "workflow-core", "--bin", "workflow-core-parity-shim",
@@ -64,14 +66,17 @@ def main():
             raise SystemExit(f"harness errors for {name}: {errors[:10]}")
         return sorted(cid for cid, outcome, *_ in rows if outcome == "FAIL")
 
-    source.touch()  # A reused target may hold the last mutant from a previous run.
+    for name in {default, *(extra[0] for _, _, _, *extra in mutants if extra)}:
+        (sources / name).touch()  # A reused target may hold the last mutant from a previous run.
     if run(commands[0], work / "control-build.log"):
         raise SystemExit("control build failed")
     assert not check("control"), "control failed parity"
     results = {}
-    for name, old, new in MUTANTS:
+    for name, old, new, *extra in mutants:
         if args.only and name not in args.only:
             continue
+        source = sources / (extra[0] if extra else default)
+        original = source.read_text()
         assert original.count(old) == 1, (name, original.count(old))
         source.write_text(original.replace(old, new))
         try:

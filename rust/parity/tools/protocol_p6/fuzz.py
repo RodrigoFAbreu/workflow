@@ -13,7 +13,7 @@ import tempfile
 from types import SimpleNamespace
 
 from common import (
-    CONFIG, IDENTITY, NOW, PUBLISHED, REJECTED, REPO, REPO_FIXTURE, STATE, VERSIONS,
+    CONFIG, IDENTITY, PUBLISHED, REJECTED, REPO, REPO_FIXTURE, STATE, VERSIONS,
     config, decision, dumps, gp, harness, in_directory, item, pending_rows, protocol, put, state,
     wrappers, ws,
 )
@@ -163,7 +163,7 @@ def main():
                     shutil.copytree(template / ".git", work / ".git", symlinks=True)
                 for rel, data in files.items():
                     put(work, rel, data)
-                kwargs = dict(now=NOW, work_item_id=wid)
+                kwargs = dict(work_item_id=wid)
                 payload = dict(op="protocol.reconcile", args=[".", d], kwargs=kwargs)
                 os.environ.clear()
                 os.environ.update(env)

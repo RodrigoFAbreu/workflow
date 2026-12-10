@@ -518,7 +518,12 @@ pub(crate) mod ops;
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::clock::SystemClock;
+    use crate::forge::SystemEnviron;
     use crate::git::SystemGit;
+    use crate::ids::SystemIds;
+    use crate::protocol_catalogue::ROW_IDS;
+    use crate::protocol_cli::{run, ProtocolCliSeams};
     use crate::protocol_rows::PENDING_ROWS;
     use crate::temp::{SystemTempRoot, TempRoot};
     use std::fs;
@@ -573,30 +578,47 @@ mod tests {
         })
     }
 
+    /// The first row of `PENDING_ROWS` that covers the pair, in catalogue order.
+    fn first_pending_row(phase: &str, version: &str) -> Option<(&'static str, &'static str)> {
+        ROW_IDS.iter().find_map(|id| {
+            let (_, slice) = PENDING_ROWS.iter().find(|(pending, _)| pending == id)?;
+            let row = row_meta(&json!(id)).unwrap();
+            row_covers(row, &json!(phase), &json!(version))
+                .unwrap()
+                .then_some((*id, *slice))
+        })
+    }
+
     #[test]
     fn reconcile_reaches_pending_rows_even_after_invalid_evidence() {
         let git = SystemGit::default();
         let env = NextActionEnv::new(&git, &SystemTempRoot);
         let root = TestDir::new();
-        // These are the clean pairs from the Python-derived boundary table. Once a row
-        // lands, that pair belongs to the extended generated parity corpus.
-        for (phase, version, row) in [
-            ("REVISING_PLAN", "2.2", "7a"),
-            ("AWAITING_LOCAL_PLAN_REVIEW", "2.2", "10"),
-            ("AWAITING_EXTERNAL_PLAN_REVIEW", "1", "16a"),
-            ("IMPLEMENTING", "2.2", "22"),
-            ("AWAITING_FUNCTIONAL_REVIEW", "2.2", "37"),
-        ] {
-            let Some((_, slice)) = PENDING_ROWS.iter().find(|(id, _)| *id == row) else {
-                continue;
-            };
-            write_state(&root.0, phase, version);
-            let error = reconcile(env, &root.0, &plan_decision(), &Value::Null).unwrap_err();
-            assert_eq!(error.class_name(), "NotImplementedError");
-            assert_eq!(
-                error.message(),
-                format!("workflow_protocol._row_{row} is not ported (step 6, slice {slice})")
-            );
+        // The decision is plan.author at PLANNING, so every other phase is an illegal edge, and
+        // the catalogue is still evaluated. No pair is named here: at each pair the outcome is a
+        // result (a landed row answered, or the state is refused) or the error of the first
+        // pending row covering it, whichever rows are pending when this runs.
+        let mut reached = Vec::new();
+        for phase in c::KNOWN_PHASES {
+            for version in k::SUPPORTED_GOVERNING_VERSIONS {
+                write_state(&root.0, phase, version);
+                let Err(error) = reconcile(env, &root.0, &plan_decision(), &Value::Null) else {
+                    continue;
+                };
+                let (row, slice) = first_pending_row(phase, version)
+                    .unwrap_or_else(|| panic!("({phase}, {version}): {}", error.message()));
+                assert_eq!(error.class_name(), "NotImplementedError");
+                assert_eq!(
+                    error.message(),
+                    format!("workflow_protocol._row_{row} is not ported (step 6, slice {slice})"),
+                    "({phase}, {version})"
+                );
+                reached.push(slice);
+            }
+        }
+        // Each row slice opens the walk of at least one pair, so each pending slice is reached.
+        for (_, slice) in PENDING_ROWS {
+            assert!(reached.contains(slice), "slice {slice} was not reached");
         }
     }
 
@@ -638,5 +660,33 @@ mod tests {
             assert_eq!(error.code, "invalid_request");
             assert!(error.message.contains(expected), "{}", error.message);
         }
+    }
+
+    #[test]
+    fn a_decision_nested_200_000_levels_is_an_invalid_request_at_the_cli() {
+        // DIV-NESTING. The C scanner of Python raises RecursionError at this depth, which
+        // read_decision does not catch: internal_error, exit status 1. The reader here answers
+        // its nesting refusal at any depth: invalid_request, exit status 2.
+        let root = TestDir::new();
+        let path = root.0.join("decision.json");
+        let levels = 200_000;
+        fs::write(&path, "[".repeat(levels) + &"]".repeat(levels)).unwrap();
+        let git = SystemGit::default();
+        let seams = ProtocolCliSeams {
+            git: &git,
+            temp: &SystemTempRoot,
+            ids: &SystemIds,
+            clock: &SystemClock,
+            environ: &SystemEnviron,
+        };
+        let argv = ["reconcile", "--decision", path.to_str().unwrap()].map(String::from);
+        let (body, status, _) = run(&seams, &argv, Some(&root.0));
+        assert_eq!(status, 2);
+        assert_eq!(body["error"]["code"], "invalid_request");
+        let message = body["error"]["message"].as_str().unwrap();
+        assert!(
+            message.contains("nests deeper than 1000 levels"),
+            "{message}"
+        );
     }
 }
