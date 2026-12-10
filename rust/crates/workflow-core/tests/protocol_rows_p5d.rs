@@ -1,8 +1,8 @@
 //! Slice P5d of the protocol port: the parts of `workflow_protocol_test.py` that need only
-//! `next-action` at rows 16a-21, 30a-32, 35a and 36. `TestNeverWrites` (its `next-action` half, at a
-//! `"1"` item awaiting its external plan review and at `APPLYING_REVIEW_FEEDBACK`; the `reconcile`
-//! half waits for slice P6), and the boundary rows 33, 34 and 35 (slice P5e's `technical_gate`):
-//! still `NotImplementedError` naming this slice, reached past row 32. `TestV1PlanRound`,
+//! `next-action` at rows 16a-21 and 30a-36. `TestNeverWrites` (its `next-action` half, at a `"1"`
+//! item awaiting its external plan review, at the `"1"`/`"2.1"` implementation review and at
+//! `APPLYING_REVIEW_FEEDBACK`), every row of the slice ported (rows 33, 34 and 35 read slice P5e's
+//! `technical_gate`), and the shim's unknown-op refusal at the end of the chain. `TestV1PlanRound`,
 //! `TestImplementationReviewRowsV1` and `TestApplyingRows` are mirrored by the parity cases `p5d-*`
 //! (see `PROTOCOL.md`).
 
@@ -187,28 +187,25 @@ fn next_action_at_applying_review_feedback_leaves_the_state_and_the_worktree_unt
     assert_eq!(result["action"]["id"], "implementation.apply_review");
 }
 
-/// Rows 33, 34 and 35 read slice P5e's `technical_gate`: they stay pending, naming this slice.
+/// Rows 33, 34 and 35 (slice P5e's `technical_gate`) are ported: no row of this slice is pending.
 #[test]
-fn rows_33_to_35_are_pending_naming_this_slice() {
-    for row in ["33", "34", "35"] {
-        let Err(e) = row_predicate(row) else {
-            panic!("row {row} is pending")
-        };
-        assert_eq!(e.class_name(), "NotImplementedError");
-        assert_eq!(
-            e.message(),
-            format!("workflow_protocol._row_{row} is not ported (step 6, slice P5d)")
-        );
+fn rows_33_to_35_are_ported() {
+    for row in [
+        "16a", "17", "18", "19", "20", "20a", "21", "30a", "31", "31a", "32", "33", "34", "35",
+        "35a", "36",
+    ] {
+        assert!(row_predicate(row).is_ok(), "row {row} is ported");
     }
 }
 
-/// Past row 32 (a stale APPROVE: no row of 30a-32 matches), `next-action` stops at row 33 with the
-/// registry's `NotImplementedError` (an `internal_error`), never with a decision.
+/// Past row 32 (a stale APPROVE: no row of 30a-32 matches, and rows 33 and 34 need a current one)
+/// `next-action` answers row 35 without calling the technical gate (no applied REVISE), and writes
+/// nothing (`TestNeverWrites` at the `"1"`/`"2.1"` implementation review).
 #[test]
-fn past_row_32_next_action_stops_at_row_33() {
+fn past_row_32_a_stale_approve_is_row_35_and_nothing_is_written() {
     for gv in ["1", "2.1"] {
         let (_dir, root, base, _) = repo(
-            &format!("boundary-{gv}"),
+            &format!("row-35-{gv}"),
             "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW",
             gv,
             "implementation",
@@ -222,12 +219,58 @@ fn past_row_32_next_action_stops_at_row_33() {
                 "Work item: wi",
             ],
         );
-        let (body, status) = next_action(&root);
-        assert_eq!(status, 1, "{body}");
-        assert_eq!(body["error"]["code"], "internal_error", "{body}");
-        assert_eq!(
-            body["error"]["message"],
-            "NotImplementedError: workflow_protocol._row_33 is not ported (step 6, slice P5d)"
+        let result = next_action_never_writes(&root);
+        assert_eq!(result["row"], "35", "{result}");
+        assert_eq!(result["satisfied_by"], "implementation_review_verdict");
+        let alternatives: Vec<&Value> = result["alternatives"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|a| &a["id"])
+            .collect();
+        assert_eq!(alternatives, [&json!("implementation.review.local")]);
+    }
+}
+
+/// The shim's `protocol.*` chain ends with this slice's ops: a name none of them answers is still
+/// `Ok(None)`, which the shim reports as `unknown op` (exit 2, nothing on stdout), as before the
+/// slice.
+#[test]
+fn an_unknown_protocol_op_still_fails_as_before() {
+    use workflow_core::protocol_ops;
+    for op in [
+        "protocol.no_such_op",
+        "protocol.p5d_no_such_op",
+        "protocol.p5d_row_step",
+        "protocol.p5b2_no_such_op",
+        "protocol.p5d_",
+    ] {
+        assert!(
+            matches!(
+                protocol_ops::call(op, &[], &serde_json::Map::new()),
+                Ok(None)
+            ),
+            "{op}"
         );
     }
+    let mut child = std::process::Command::new(env!("CARGO_BIN_EXE_workflow-core-parity-shim"))
+        .stdin(std::process::Stdio::piped())
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped())
+        .spawn()
+        .unwrap();
+    {
+        use std::io::Write;
+        let mut stdin = child.stdin.take().unwrap();
+        stdin
+            .write_all(br#"{"op": "protocol.p5d_no_such_op", "args": [], "kwargs": {}}"#)
+            .unwrap();
+    }
+    let out = child.wait_with_output().unwrap();
+    assert_eq!(out.status.code(), Some(2));
+    assert!(out.stdout.is_empty());
+    assert_eq!(
+        String::from_utf8(out.stderr).unwrap(),
+        "workflow-core-parity-shim: unknown op \"protocol.p5d_no_such_op\"\n"
+    );
 }

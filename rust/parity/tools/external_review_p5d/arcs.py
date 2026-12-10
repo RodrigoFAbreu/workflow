@@ -3,7 +3,7 @@
 exception class and message template, and the `json.dumps` outcome of the result) of the
 functions slice P5d ports, over the `p5d-*` function cases of CASESDIR: `_Context.B` and
 `_Context.bundle_binding_accepts` (their thunks included), the `_v1_*` helpers and rows 16a, 17,
-18, 19, 20, 20a, 21, 30a, 31, 31a, 32, 35a and 36.
+18, 19, 20, 20a, 21, 30a, 31, 31a, 32, 33, 34, 35, 35a and 36.
 Each case runs in process, in its own temporary working directory under TMPDIR, built as the
 harness builds it (input/ tree, repository fixture, chmod map) under the harness's hermetic git
 environment. Writes {case id: [arcs]} to OUT.json and prints the number of distinct arcs. Reads the
@@ -20,7 +20,8 @@ import parity as harness  # noqa: E402
 
 C = p._Context
 ROOTS = [C.B, C.bundle_binding_accepts, p._v1_plan_fb, p._v1_applied_revise, p._v1_implementation_fb, p._v1_pinned] + \
-    [p.ROWS_BY_ID[r].predicate for r in ("16a", "17", "18", "19", "20", "20a", "21", "30a", "31", "31a", "32", "35a", "36")]
+    [p.ROWS_BY_ID[r].predicate for r in ("16a", "17", "18", "19", "20", "20a", "21", "30a", "31", "31a", "32", "33", "34", "35",
+                                        "35a", "36")]
 
 
 def nested(code):

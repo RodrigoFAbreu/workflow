@@ -4,11 +4,11 @@
 //! (rows 35a and 36, lines 1617-1641), with the accessors `_Context.B` and
 //! `_Context.bundle_binding_accepts` (lines 995-1013) and the `_v1_*` helpers.
 //!
-//! Every condition call is native: `parse_review_feedback_header` (P5b-2's [`Context::fb`]),
+//! Every condition call is native: `parse_review_feedback_header` (slice P5c's [`Context::fb`]),
 //! `compute_bundle_id`, `assert_feedback_matches_bundle`, `is_technical_review_block_pinned`,
-//! `plan_approval_gate_status` (P5c's [`Context::plan_gate`]) and the apply binding of slice P5b-1
-//! (`assert_apply_review_feedback_binding`). Rows 33, 34 and 35 read `technical_gate`, which slice
-//! P5e ports; they stay in `PENDING_ROWS` until it lands. Nothing writes.
+//! `plan_approval_gate_status` (P5c's [`Context::plan_gate`]), `technical_approval_gate_status`
+//! (slice P5e's `technical_gate`, rows 33, 34 and 35) and the apply binding of slice P5b-1
+//! (`assert_apply_review_feedback_binding`). Nothing writes.
 
 use serde_json::{Map, Value};
 
@@ -18,6 +18,7 @@ use crate::fingerprint_manifest::compute_bundle_id;
 use crate::protocol_constants as k;
 use crate::protocol_next::{alt, gate_blocked, CallResult, Context, Match, Stop};
 use crate::protocol_rows::RowFn;
+use crate::protocol_rows_p5e::technical_gate;
 use crate::pure_state::apply_binding::assert_apply_review_feedback_binding;
 use crate::pure_state::gate_reach::is_technical_review_block_pinned;
 use crate::pyfmt::conv::py_getitem;
@@ -39,6 +40,9 @@ pub const ROWS: &[(&str, RowFn)] = &[
     ("31", row_31),
     ("31a", row_31a),
     ("32", row_32),
+    ("33", row_33),
+    ("34", row_34),
+    ("35", row_35),
     ("35a", row_35a),
     ("36", row_36),
 ];
@@ -67,8 +71,10 @@ impl Context<'_> {
     /// `ctx.B(stage)`: `compute_bundle_id(repo_root / bundle_dir)[0]`, memoized under the stage;
     /// the bundle directory (`resolve_bundle_dir`, `stage="plan"` for `"plan"`, the compatibility
     /// rule for any other stage) is resolved before the call, outside it.
+    /// A `None` id (an evaluation with no item) is handed to the resolver as Python does, through
+    /// slice P5c's `resolver_id`: `InvalidWorkItemIdError` (`str` `None`), raised outside the call.
     pub fn bundle(&mut self, stage: &str) -> Result<CallResult, Stop> {
-        let id = self.work_item_id.clone().unwrap_or_default();
+        let id = self.resolver_id()?.to_owned();
         let bundle_dir = if stage == "plan" {
             resolve_bundle_dir(self.repo_root, &id, Some("plan"))?
         } else {
@@ -314,6 +320,70 @@ fn row_32(ctx: &mut Context) -> Result<Option<Match>, Stop> {
         )));
     }
     Ok(None)
+}
+
+/// `gate["reachable"]`, truth-tested.
+fn reachable(gate: &Value) -> Result<bool, Stop> {
+    Ok(py_truthy(&item(gate, "reachable")?))
+}
+
+/// `"for an excluded-only commit past generation_head, /recover-implementation-provenance <id>"`.
+fn recover_remedy(ctx: &Context) -> String {
+    format!(
+        "for an excluded-only commit past generation_head, /recover-implementation-provenance {}",
+        py_str_value(&ctx.work_item_id_value())
+    )
+}
+
+/// Row 33: a current `APPROVE` and a reachable technical gate.
+fn row_33(ctx: &mut Context) -> Result<Option<Match>, Stop> {
+    let (fb, current) = v1_implementation_fb(ctx)?;
+    if current && status_is(&fb, "APPROVE")? && reachable(&technical_gate(ctx)?)? {
+        return Ok(Some(Match::new(
+            "approval_gate_reachable",
+            "a current APPROVE verdict; the technical approval gate is reachable",
+            None,
+        )));
+    }
+    Ok(None)
+}
+
+/// Row 34: a current `APPROVE` and the technical gate unreachable (row 33 did not match).
+fn row_34(ctx: &mut Context) -> Result<Option<Match>, Stop> {
+    let (fb, current) = v1_implementation_fb(ctx)?;
+    if !(current && status_is(&fb, "APPROVE")?) {
+        return Ok(None);
+    }
+    let gate = technical_gate(ctx)?;
+    let cause = item(&gate, "cause")?;
+    let recoverable = k::_RECOVERABLE_CAUSES
+        .iter()
+        .any(|c| py_eq(&cause, &key(c)));
+    let mut m = gate_blocked(&gate)?;
+    if recoverable {
+        m.remedy = Some(recover_remedy(ctx));
+        m.alternatives = vec![alt("implementation.recover_provenance")];
+    } else {
+        m.remedy = Some(format!("resolve {}", py_str_value(&item(&gate, "cause")?)));
+    }
+    Ok(Some(m))
+}
+
+/// Row 35 (unconditional): no current verdict for the implementation bundle; approval is an
+/// alternative after an applied `REVISE` with the technical gate reachable.
+fn row_35(ctx: &mut Context) -> Result<Option<Match>, Stop> {
+    let (fb, current) = v1_implementation_fb(ctx)?;
+    let mut alternatives = vec![alt("implementation.review.local")];
+    if v1_applied_revise(&fb, current)? && reachable(&technical_gate(ctx)?)? {
+        alternatives.push(alt("implementation.approve"));
+    }
+    let mut m = Match::new(
+        "awaiting_external_review",
+        "no current verdict for the implementation bundle",
+        None,
+    );
+    m.satisfied_by = key("implementation_review_verdict");
+    Ok(Some(m.with_alternatives(alternatives)))
 }
 
 /// Row 35a: no verdict for this item, or the implementation-stage binding refuses it.

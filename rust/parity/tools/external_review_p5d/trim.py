@@ -7,11 +7,15 @@ A case is kept, by rule, when
     calls compare, and the values that match), `near` (case, padding, a prefix, a suffix and
     look-alike letters of each member), `falsy`, `wrong` (a value of another type or a malformed
     tree), `order` (which of two rows or two refusals answers first), `edge` (ids, empty fields,
-    bundle entry names that are not UTF-8) or `absent` (a missing field, file or line), or
+    bundle entry names that are not UTF-8), `absent` (a missing field, file or line), the feedback
+    file's layouts, cases and encodings (`flat`, `lowercase`, `uppercase`, `crlf`, `cr`, `bom`,
+    `empty`) or a field of another type or `null` (`int`, `null`), or
   * it carries a chmod map, a symbolic link or an input file that is empty or not UTF-8, or
   * it belongs to a whole family (`WHOLE_FAMILIES`): the `grid-*` scenarios (every verdict status
     against each binding of the verdict to **B**, the plan gate reachable and not, and the pins),
-    which differ only by the tree and the state, not by a value token, or
+    the `tg-*` scenarios (the technical gate of rows 33-35 on the fixture: each cause and each
+    alternative), the `*-state-file-*` pins and their boundary cases and the `op` family, which
+    differ only by the tree and the state, not by a value token, or
   * it is the first case (by id) of its (family, Python arc set, output template) group, a template
     being the output with every string body and every digit run blanked, or
   * it is the first killer of a mutant that no other kept case kills (`--mutants FILE...`: the
@@ -19,8 +23,9 @@ A case is kept, by rule, when
 With `--prune`, the `p5d-*` case directories of CASESDIR that are not kept are deleted.
 Usage: trim.py CASESDIR ARCS.json OUT.txt [--prune] [--mutants FILE ...]"""
 import json, pathlib, re, shutil, sys
-VALUE_LEVEL = re.compile(r"(^|-)(member|nonmember|near|falsy|wrong|order|edge|absent)(-|$)")
-WHOLE_FAMILIES = re.compile(r"^p5d-[a-z]+-(plan|impl|apply)-grid-")
+VALUE_LEVEL = re.compile(r"(^|-)(member|nonmember|near|falsy|wrong|order|edge|absent"
+                         r"|flat|lowercase|uppercase|crlf|cr|bom|empty|int|null)(-|$)")
+WHOLE_FAMILIES = re.compile(r"^p5d-(op-|[a-z]+-((plan|impl|apply)-grid|tg|(plan|impl|apply)-state-file)-)")
 args = sys.argv[1:]
 mut_files = []
 prune = "--prune" in args

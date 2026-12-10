@@ -74,7 +74,7 @@ impl Context<'_> {
     /// `ctx.work_item_id` as the `str` `resolve_feedback_dir` and `resolve_bundle_dir` take.
     /// Python hands them a `None` id (an evaluation with no item) as it is, and the first
     /// statement of each, `validate_work_item_id`, refuses it: `InvalidWorkItemIdError(None)`.
-    fn resolver_id(&self) -> Result<&str, WorkflowError> {
+    pub(crate) fn resolver_id(&self) -> Result<&str, WorkflowError> {
         match self.work_item_id.as_deref() {
             Some(id) => Ok(id),
             None => Err(validate_work_item_id(&Value::Null)

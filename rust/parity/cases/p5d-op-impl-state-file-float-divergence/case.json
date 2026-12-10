@@ -1,0 +1,33 @@
+{
+  "id": "p5d-op-impl-state-file-float-divergence",
+  "kind": "function",
+  "description": "impl-state-file-float-divergence",
+  "function": {
+    "python": "parity_wrappers.p5a_op_next_action",
+    "rust_op": "protocol.op_next_action",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    null,
+    null
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "commit\n",
+        "files": {
+          "f-base": "base\n"
+        }
+      }
+    ]
+  },
+  "defect": "DIV-FLOAT"
+}

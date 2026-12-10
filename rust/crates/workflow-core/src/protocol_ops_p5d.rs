@@ -10,9 +10,13 @@
 //!   one of `fb`, `B` (`ctx.B(stage)`), `accepts` (`ctx.bundle_binding_accepts(stage)`), `plan_fb`
 //!   and `impl_fb` (`_v1_plan_fb`, `_v1_implementation_fb`), `applied_revise`
 //!   (`_v1_applied_revise` over the plan helper's pair at the stage `"plan"`, the implementation
-//!   helper's at any other), `pinned` (`_v1_pinned`) and `predicate` (the row's predicate), each
-//!   answering its value, its `_ConditionRefused` or the exception it raised; then `reached` and
-//!   the memo of the functions the rows call (`compute_bundle_id` under each stage).
+//!   helper's at any other), `pinned` (`_v1_pinned`), `tgate` (`ctx.technical_gate()`, slice
+//!   P5e's) and `predicate` (the row's predicate), each answering its value, its
+//!   `_ConditionRefused` or the exception it raised; then `reached` and the memo of the functions
+//!   the rows call (`compute_bundle_id` under each stage).
+//!
+//! `p5d_row_steps` refuses a sequence outside its domain (`steps_domain`) with the wrapper's
+//! `ValueError` before any step runs.
 
 use serde_json::{json, Map, Value};
 
@@ -23,10 +27,12 @@ use crate::protocol_helpers::{native_of_error, Raised};
 use crate::protocol_next::{self as next, CallResult, Context, Match, Stop};
 use crate::protocol_rows::row_predicate;
 use crate::protocol_rows_p5d::{v1_applied_revise, v1_implementation_fb, v1_pinned, v1_plan_fb};
+use crate::protocol_rows_p5e::technical_gate;
 use crate::pure_state_ops::{json_frame, str_frame, BadArgs, Call};
 use crate::pure_state_ops16::SetupEntries;
 use crate::pyfmt::py_path_str;
 use crate::temp::SystemTempRoot;
+use crate::wferr::Error;
 
 /// The memo `p5d_row_steps` reports: `(label, function, key)`, in this order.
 const MEMO: &[(&str, &str, Option<&str>)] = &[
@@ -50,6 +56,11 @@ const MEMO: &[(&str, &str, Option<&str>)] = &[
     (
         "plan_approval_gate_status",
         "plan_approval_gate_status",
+        None,
+    ),
+    (
+        "technical_approval_gate_status",
+        "technical_approval_gate_status",
         None,
     ),
     (
@@ -107,6 +118,69 @@ fn pair_view((fb, current): (Value, bool)) -> Value {
     json!({"fb": fb, "current": current})
 }
 
+/// The rows whose predicate a `p5d_row_steps` step may name: this slice's.
+const PREDICATE_ROWS: &[&str] = &[
+    "16a", "17", "18", "19", "20", "20a", "21", "30a", "31", "31a", "32", "33", "34", "35", "35a",
+    "36",
+];
+
+/// The calls a `p5d_row_steps` step may make.
+const CALLS: &[&str] = &[
+    "fb",
+    "B",
+    "accepts",
+    "plan_fb",
+    "impl_fb",
+    "applied_revise",
+    "pinned",
+    "tgate",
+    "predicate",
+];
+
+/// `p5d_row_steps`'s domain, checked before any step runs (the wrapper's own check): the work item
+/// id a string or null; `steps` a list of objects with a `row` (a string or null), a `call` of
+/// [`CALLS`] and, when present, a string `stage`; a predicate names a row of [`PREDICATE_ROWS`].
+/// Outside it both sides raise the same `ValueError` (a predicate of another slice's row would
+/// otherwise run Python's predicate against the Rust registry's `NotImplementedError`).
+fn steps_domain(id: Option<&Value>, steps: Option<&Value>) -> Result<(), String> {
+    let pre = "p5d_row_steps domain:";
+    match id {
+        None | Some(Value::Null | Value::String(_)) => {}
+        Some(_) => return Err(format!("{pre} work_item_id is a string or null")),
+    }
+    let Some(Value::Array(steps)) = steps else {
+        return Err(format!("{pre} steps is a list"));
+    };
+    for (n, step) in steps.iter().enumerate() {
+        let Some(step) = step
+            .as_object()
+            .filter(|s| s.contains_key("row") && s.contains_key("call"))
+        else {
+            return Err(format!("{pre} step {n} is an object with a row and a call"));
+        };
+        let row = match &step["row"] {
+            Value::Null => None,
+            Value::String(r) => Some(r.as_str()),
+            _ => return Err(format!("{pre} step {n}: row is a string or null")),
+        };
+        let Some(call) = step["call"].as_str().filter(|c| CALLS.contains(c)) else {
+            return Err(format!(
+                "{pre} step {n}: call is one of {}",
+                CALLS.join(", ")
+            ));
+        };
+        if !matches!(step.get("stage"), None | Some(Value::String(_))) {
+            return Err(format!("{pre} step {n}: stage is a string"));
+        }
+        if call == "predicate" && !row.is_some_and(|r| PREDICATE_ROWS.contains(&r)) {
+            return Err(format!(
+                "{pre} step {n}: a predicate names a row of slice P5d"
+            ));
+        }
+    }
+    Ok(())
+}
+
 /// One step of `p5d_row_steps`.
 fn step(ctx: &mut Context, step: &Value) -> Result<Value, BadArgs> {
     ctx.row_id = match step.get("row") {
@@ -141,6 +215,7 @@ fn step(ctx: &mut Context, step: &Value) -> Result<Value, BadArgs> {
                 .map(|a| json!({"applied_revise": a}))
         }
         "pinned" => v1_pinned(ctx).map(|p| json!({"pinned": p})),
+        "tgate" => technical_gate(ctx).map(|g| json!({"tgate": g})),
         "predicate" => {
             let row = ctx.row_id.clone().unwrap_or_default();
             match row_predicate(&row) {
@@ -179,6 +254,12 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
     let root = std::path::Path::new(&root);
     let state = c.value(Some(1), "state")?;
     let _entries = SetupEntries::create(c)?;
+    if let Err(message) = steps_domain(c.get(Some(2), "work_item_id"), c.get(Some(3), "steps")) {
+        return Ok(Some(frame(Err(Raised::Native(Error::builtin(
+            "ValueError",
+            message,
+        ))))));
+    }
     let id = opt_str(c, 2, "work_item_id")?;
     let steps = c
         .value(Some(3), "steps")?

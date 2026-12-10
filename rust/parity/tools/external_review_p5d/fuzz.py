@@ -11,11 +11,17 @@ most 20,000. Families:
   bundles in the scoped or flat directory (a manifest of either stage stating its own id or not,
   each field wrong or absent, a `generation_head` that is or is not the HEAD, none, tampered, an
   extra entry, a symbolic link), technical-review pins (members, near misses, malformed), the
-  item's `base_commit` and `implementation_revision`, and REJECTED markers.
+  item's `base_commit` and `implementation_revision`, and REJECTED markers. A share of the inputs
+  (`TG_RATE`) start instead from a `fixture_v1.ext_item` tree (`"1"` or `"2.1"`, the implementation
+  bundle and its generation record committed, the artifact declarations protecting `impl.txt`), so
+  the technical gate of rows 33, 34 and 35 can be reached: a verdict drawn as above against the
+  fixture's bundle, and at a rate `impl.txt` dirty, HEAD moved past the generation record, the item's
+  `reviewed_implementation_head` or `work_item_id` changed, a pin of the bundle, the declarations
+  removed, a ledger of another shape.
 - `steps`: `p5d_row_steps` over the same trees: random sequences of `fb`, `B`, `accepts`, `plan_fb`,
-  `impl_fb`, `applied_revise`, `pinned` (each with a stage drawn from `plan`, `implementation` and
-  near misses) and row predicates at the slice's rows (and, at a rate, the ported rows 6, 9 and 16,
-  which do not declare most of the calls).
+  `impl_fb`, `applied_revise`, `pinned`, `tgate` (each with a stage drawn from `plan`,
+  `implementation` and near misses) and row predicates at the slice's rows (and, at a rate, rows 6,
+  9 and 16, outside the shim's domain: both sides raise the same `ValueError`).
 
 The oracle is exact (P5a's): the Python side runs with every row `PENDING_ROWS` lists (read from
 `protocol_rows.rs`) patched to raise the registry's `NotImplementedError`, so every Rust frame must
@@ -25,7 +31,8 @@ Usage: fuzz.py FAMILY N SEED"""
 import json, os, pathlib, random, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 REPO = pathlib.Path(__file__).resolve().parents[4]
-sys.path[:0] = [str(REPO / "scripts"), str(REPO / "rust/parity/adapters"), str(REPO / "rust/parity")]
+sys.path[:0] = [str(REPO / "scripts"), str(REPO / "rust/parity/adapters"), str(REPO / "rust/parity"),
+                str(pathlib.Path(__file__).resolve().parent), str(REPO / "rust/parity/tools/protocol_p5e")]
 sys.dont_write_bytecode = True
 import workflow_protocol as p  # noqa: E402
 import workflow_state as ws  # noqa: E402
@@ -34,6 +41,8 @@ import workflow_gate_policy as gp  # noqa: E402
 import workflow_test_harness as th  # noqa: E402
 import parity_wrappers as w  # noqa: E402
 import parity as harness  # noqa: E402
+import fixture as F  # noqa: E402  (slice P5e's fixture helpers)
+import fixture_v1 as V  # noqa: E402
 SHIM = str(pathlib.Path(os.environ.get("PARITY_RUST_TARGET", str(REPO / "rust/target/debug"))) / "workflow-core-parity-shim")
 fam, N, seed = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 assert N <= 20000
@@ -106,6 +115,29 @@ HEAD = harness.build_repo("fuzz", harness.parse_repo(
     "fuzz", {"commits": [{"id": "base", "message": "c\n", "files": {"f-base": "base\n"}}]}), TDIR, ENV)["head"]
 C64, F64 = "c" * 64, "f" * 64
 OTHER_BASE = "e" * 40
+TG_RATE = 0.3
+DECL = "docs/ai-workflow/registry/%s-artifacts.json" % WID
+
+
+def _unignore(files):
+    files = dict(files)
+    files[".gitignore"] = "__pycache__/\n"
+    decl = json.loads(files[DECL])
+    for stage in ("plan_stage", "implementation_stage"):
+        decl[stage]["excluded_prefixes"][".ai-review/"] = "review bundles and feedback"
+    files[DECL] = json.dumps(decl) + "\n"
+    return files
+
+
+TG = {}
+for _gv in ("1", "2.1"):
+    _spec, _state, _ids = V.ext_item(_gv, seed_edit=_unignore)
+    os.environ.clear()
+    os.environ.update(ENV)
+    _dir = TMP / ("tg-template-" + _gv)
+    _dir.mkdir()
+    harness.build_repo("fuzz", harness.parse_repo("fuzz", _spec), _dir, ENV)
+    TG[_gv] = (_dir, _state, _ids)
 
 # ------------------------------------------------------------------ the vocabulary
 PAIRS = [("AWAITING_EXTERNAL_PLAN_REVIEW", "1")] * 4 + [("AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW", "1"),
@@ -177,7 +209,66 @@ def pins(bid):
     return rnd.choice([None, [], {"bundle_id": bid}, 1, "x", True])
 
 
+def tg_verdict(ids):
+    lines = ["# Review Decision", ""]
+    status = rnd.choice(["APPROVE"] * 6 + STATUSES)
+    if status is not None:
+        lines += ["Status: " + status, ""]
+    if rnd.random() < 0.55:
+        lines += ["Reviewed bundle ID: " + ids["B"], "Reviewed base commit: " + ids["base"], "Work item: " + WID]
+    else:
+        rbid = rnd.choice([ids["B"], ids["B"], None, F64, ids["B"].upper()])
+        if rbid is not None:
+            lines.append("Reviewed bundle ID: " + rbid)
+        rbase = rnd.choice([ids["base"], ids["base"], None, OTHER_BASE])
+        if rbase is not None:
+            lines.append("Reviewed base commit: " + rbase)
+        name = rnd.choice(NAMES)
+        if name is not None:
+            lines.append("Work item: " + name)
+    return "\n".join(lines + ["", "## Blocking findings", "", "- a finding", ""])
+
+
+def gen_tg():
+    gv = rnd.choice(["1", "2.1"])
+    tdir, state, ids = TG[gv]
+    state = json.loads(json.dumps(state))
+    it = state["work_items"][WID]
+    SEQ[0] += 1
+    root = TMP / ("t%d" % SEQ[0])
+    shutil.copytree(tdir, root, symlinks=True)
+    if rnd.random() < 0.9:
+        put(root, ".ai-review/%s/feedback/REVIEW_FEEDBACK.md" % WID, tg_verdict(ids))
+    if rnd.random() < 0.15:
+        put(root, F.IMPL, "dirty\n")
+    if rnd.random() < 0.1:
+        put(root, "other.txt", "x\n")
+        subprocess.run(["git", "add", "other.txt"], cwd=root, env=ENV, check=True, capture_output=True)
+        subprocess.run(["git", "commit", "-q", "-m", "other"], cwd=root, env=ENV, check=True, capture_output=True)
+    k = rnd.random()
+    if k < 0.06:
+        it["reviewed_implementation_head"] = ids["base"]
+    elif k < 0.1:
+        it["work_item_id"] = "other"
+    elif k < 0.14:
+        it["technical_review_block_pins"] = [{"bundle_id": rnd.choice([ids["B"], ids["B"], F64]),
+                                              "review_content_id": ids["I"]}]
+    elif k < 0.17:
+        it["implementation_review_stages"] = rnd.choice([7, {"x": {"verdict": "BLOCK"}}, None, []])
+    elif k < 0.19:
+        (root / DECL).unlink()
+    elif k < 0.21:
+        it["implementation_revision"] = rnd.choice([2, True, "2"])
+    put(root, STATE, json.dumps(state, indent=2) + "\n")
+    if rnd.random() < 0.05:  # the argument differs from the file in the item's field
+        state = json.loads(json.dumps(state))
+        state["work_items"][WID]["work_item_id"] = rnd.choice(["other", WID])
+    return root, state
+
+
 def gen_tree():
+    if rnd.random() < TG_RATE:
+        return gen_tg()
     phase, gv = rnd.choice(PAIRS) if rnd.random() < 0.95 else rnd.choice(PAIRS_OTHER)
     it = th.base_work_item(phase=phase, governing_workflow_version=gv, state_revision=1, base_commit=HEAD,
                            work_item_id=WID)
@@ -239,14 +330,16 @@ def gen_tree():
 
 
 SEQ = [0]
-ROWS = ["16a", "17", "18", "19", "20", "20a", "21", "30a", "31", "31a", "32", "35a", "36"]
-CALLS = ["fb", "B", "accepts", "plan_fb", "impl_fb", "applied_revise", "pinned", "predicate", "predicate", "predicate"]
+ROWS = ["16a", "17", "18", "19", "20", "20a", "21", "30a", "31", "31a", "32", "33", "34", "35", "35a", "36"]
+CALLS = ["fb", "B", "accepts", "plan_fb", "impl_fb", "applied_revise", "pinned", "tgate", "predicate", "predicate",
+         "predicate"]
 STAGES = ["plan", "implementation"] * 4 + ["Plan", "plan ", "", "post-fix"]
 PLAN_ROWS = ("16a", "17", "18", "19", "20", "20a", "21")
 _FB = ["fb", "B", "accepts", "applied_revise", "predicate", "predicate"]
 FITTING = {"16a": ["B", "predicate"], "30a": ["B", "predicate"], "35a": ["fb", "predicate"],
            **{r: _FB + ["plan_fb"] for r in ("17", "18", "19", "20", "20a")},
-           **{r: _FB + ["impl_fb", "pinned"] for r in ("31", "31a", "32")}}
+           **{r: _FB + ["impl_fb", "pinned"] for r in ("31", "31a", "32")},
+           **{r: _FB + ["impl_fb", "tgate"] for r in ("33", "34", "35")}}
 
 
 def gen_decide():
@@ -258,7 +351,7 @@ def gen_steps():
     root, state = gen_tree()
     steps = []
     for _ in range(rnd.randrange(1, 8)):
-        row = rnd.choice(ROWS) if rnd.random() < 0.93 else rnd.choice(["6", "9", "16"])
+        row = rnd.choice(ROWS) if rnd.random() < 0.98 else rnd.choice(["6", "9", "16"])
         step = {"row": row, "call": rnd.choice(CALLS)}
         if rnd.random() < 0.7:  # a call the row declares, at its stage
             step["call"] = rnd.choice(FITTING.get(row, ["predicate"]))
@@ -288,6 +381,7 @@ def flush(batch):
             for st in json.loads(body)["steps"]:
                 k = ("match:%s" % (st["match"] or {}).get("reason", {}).get("code") if "match" in st else
                      "B:%s" % st["B"]["ok"] if "B" in st else "fb:%s" % st.get("current") if "current" in st else
+                     "tgate:%s" % st["tgate"].get("cause") if "tgate" in st else
                      "%s:%s" % next(iter(st.items())) if isinstance(next(iter(st.values())), bool) else next(iter(st)))
                 kinds[k.encode()] = kinds.get(k.encode(), 0) + 1
         if want != want_real:

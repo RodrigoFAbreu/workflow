@@ -51,7 +51,7 @@ const TABLE: &[(bool, &str, &str, &str)] = &[
     (false, "APPLYING_REVIEW_FEEDBACK", "2.2", "row:35a:blocked:review_feedback_missing"),
     (false, "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW", "1", "row:30a:blocked:bundle_unverified"),
     (false, "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW", "2.1", "row:30a:blocked:bundle_unverified"),
-    (false, "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW", "2.2", "NotImplementedError: workflow_protocol._row_28a is not ported (step 6, slice P5e)"),
+    (false, "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW", "2.2", "row:30:blocked:bundle_unverified"),
     (false, "AWAITING_EXTERNAL_PLAN_REVIEW", "1", "row:16a:blocked:bundle_unverified"),
     (false, "AWAITING_EXTERNAL_PLAN_REVIEW", "2.1", "row:4:blocked:phase_not_legal_for_governing_version"),
     (false, "AWAITING_EXTERNAL_PLAN_REVIEW", "2.2", "row:4:blocked:phase_not_legal_for_governing_version"),

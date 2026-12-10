@@ -1,22 +1,31 @@
 """(name, file, old, new) mutants of the slice P5d Rust sources (`protocol_rows_p5d.rs`, the shim op
-`protocol_ops_p5d.rs`) and of the two native comparisons its rows lean on (`gate_reach.rs`'s pin
-test, `feedback.rs`'s binding comparison). Structural: the row order (the table's predicates
+`protocol_ops_p5d.rs`), of the two native comparisons its rows lean on (`gate_reach.rs`'s pin
+test, `feedback.rs`'s binding comparison) and of the shared accessors its rows read (slice P5c's
+`Context::fb`, slice P5a's `regenerate_implementation_command`). Structural: the row order (the table's predicates
 swapped or replaced), the stage of each **B** (the binding mode of the rows: plan or the
 compatibility rule), the memo bypassed or keyed wrongly, the declared classes (a call under another
 function's name, a guard error taken for a value), a wrong unconditional row, the outcome mapping
 (each row's tests, the codes, `_v1_applied_revise`), attribute loss (the alternatives' `satisfied_by`,
 the shim view's fields) and the texts. Value-level (`val-*`): the stage, the pins, the binding fields
-and the work item compared trimmed, case-folded or by prefix, truthiness tested by `null`.
+and the work item compared trimmed, case-folded, by prefix or by extension, truthiness tested by
+`null`, the feedback directory's `ENOTDIR` taken for no file, the flat file read for a scoped item,
+the id taken from the item's `work_item_id` field instead of its state key (the resolvers, the
+acceptance, the binding and every remedy that names the id), the recoverable causes compared
+loosely, and a policy object (`gate_lowering`) added to row 33's decision on a lowering adoption.
 
-`B` is the boundary class: mutants of the registry the parity cases cannot see (no `decide` case
-reaches rows 33-35, whose `decide` cases are not written). The Rust tests kill them:
-`protocol_rows`' `every_row_is_ported_or_pending_exactly_once` and `every_pending_row_names_its_slice`,
+`B` is the boundary class: mutants of the registry the parity cases cannot see (every row of the
+slice is ported, so they move only rows past it). The Rust tests kill them: `protocol_rows`'
+`every_row_is_ported_or_pending_exactly_once` and `a_pending_row_names_its_slice`,
 `tests/protocol_next_boundary.rs` and `tests/protocol_rows_p5d.rs`."""
 R = "rust/crates/workflow-core/src/protocol_rows_p5d.rs"
 O = "rust/crates/workflow-core/src/protocol_ops_p5d.rs"
 RT = "rust/crates/workflow-core/src/protocol_rows.rs"
 GR = "rust/crates/workflow-core/src/pure_state/gate_reach.rs"
 FB = "rust/crates/workflow-core/src/feedback.rs"
+P5C = "rust/crates/workflow-core/src/protocol_rows_p5c.rs"
+NX = "rust/crates/workflow-core/src/protocol_next.rs"
+AFTER_32 = "/// `gate[\"reachable\"]`, truth-tested."
+ITEM_ID = "ctx.work_item.get(\"work_item_id\").cloned().unwrap_or(Value::Null)"
 PLAN_TEXT = '"a current BLOCK verdict, applied by /apply-plan-review for a \\"1\\" item"'
 M = [
     # -- the row table
@@ -32,8 +41,8 @@ M = [
      "fn row_21(_ctx: &mut Context) -> Result<Option<Match>, Stop> {\n    if true {\n        return Ok(None);\n    }\n"),
     ("row-36-none", R, "fn row_36(_ctx: &mut Context) -> Result<Option<Match>, Stop> {\n",
      "fn row_36(_ctx: &mut Context) -> Result<Option<Match>, Stop> {\n    if true {\n        return Ok(None);\n    }\n"),
-    ("row-32-unconditional", R, "    if current && status_is(&fb, \"REVISE\")? {\n        return Ok(Some(Match::new(\n            \"review_feedback_to_apply\",\n            \"a current REVISE verdict\",\n            None,\n        )));\n    }\n    Ok(None)\n}\n\n/// Row 35a",
-     "    if current || !current {\n        return Ok(Some(Match::new(\n            \"review_feedback_to_apply\",\n            \"a current REVISE verdict\",\n            None,\n        )));\n    }\n    Ok(None)\n}\n\n/// Row 35a"),
+    ("row-32-unconditional", R, "    if current && status_is(&fb, \"REVISE\")? {\n        return Ok(Some(Match::new(\n            \"review_feedback_to_apply\",\n            \"a current REVISE verdict\",\n            None,\n        )));\n    }\n    Ok(None)\n}\n\n" + AFTER_32,
+     "    if current || !current {\n        return Ok(Some(Match::new(\n            \"review_feedback_to_apply\",\n            \"a current REVISE verdict\",\n            None,\n        )));\n    }\n    Ok(None)\n}\n\n" + AFTER_32),
     # -- the stage of B (the binding mode)
     ("B-stage-always-plan", R, "        let bundle_dir = if stage == \"plan\" {", "        let bundle_dir = if true {"),
     ("B-stage-never-plan", R, "        let bundle_dir = if stage == \"plan\" {", "        let bundle_dir = if false {"),
@@ -87,8 +96,8 @@ M = [
     ("31-pinned-after-test", R, "    let pinned = v1_pinned(ctx)?;\n    if current && (status_is(&fb, \"BLOCK\")? || py_truthy(&pinned)) {",
      "    if current && (status_is(&fb, \"BLOCK\")? || py_truthy(&v1_pinned(ctx)?)) {"),
     ("31a-fb-not-read", R, "    v1_implementation_fb(ctx)?;\n    if py_truthy(&v1_pinned(ctx)?) {", "    if py_truthy(&v1_pinned(ctx)?) {"),
-    ("32-status-approve", R, "    if current && status_is(&fb, \"REVISE\")? {\n        return Ok(Some(Match::new(\n            \"review_feedback_to_apply\",\n            \"a current REVISE verdict\",\n            None,\n        )));\n    }\n    Ok(None)\n}\n\n/// Row 35a",
-     "    if current && status_is(&fb, \"APPROVE\")? {\n        return Ok(Some(Match::new(\n            \"review_feedback_to_apply\",\n            \"a current REVISE verdict\",\n            None,\n        )));\n    }\n    Ok(None)\n}\n\n/// Row 35a"),
+    ("32-status-approve", R, "    if current && status_is(&fb, \"REVISE\")? {\n        return Ok(Some(Match::new(\n            \"review_feedback_to_apply\",\n            \"a current REVISE verdict\",\n            None,\n        )));\n    }\n    Ok(None)\n}\n\n" + AFTER_32,
+     "    if current && status_is(&fb, \"APPROVE\")? {\n        return Ok(Some(Match::new(\n            \"review_feedback_to_apply\",\n            \"a current REVISE verdict\",\n            None,\n        )));\n    }\n    Ok(None)\n}\n\n" + AFTER_32),
     ("35a-present-ignored", R, "    let fb = ctx.fb()?;\n    if !py_truthy(&item(&fb, \"present\")?) {", "    let fb = ctx.fb()?;\n    if item(&fb, \"text\")?.is_null() {"),
     ("35a-ok-matches", R, "    let Some(error) = result.error else {\n        return Ok(None);\n    };\n    let name", "    let Some(error) = result.error else {\n        return Ok(Some(Match::new(\"x\", \"\", None)));\n    };\n    let name"),
     # -- attributes and the shim view
@@ -112,6 +121,87 @@ M = [
     ("text-35a-class-dropped", R, "        \"review_feedback_not_current\",\n        format!(\"{name}: {}\", error.message()),", "        \"review_feedback_not_current\",\n        error.message(),"),
     ("text-35a-held-swapped", R, "        let held = if item(&fb, \"text\")?.is_null() {", "        let held = if !item(&fb, \"text\")?.is_null() {"),
     ("text-17", R, PLAN_TEXT, '"a current BLOCK verdict"'),
+    # -- rows 33, 34 and 35 (the technical gate)
+    ("rows-33-34-swapped", R, '    ("33", row_33),\n    ("34", row_34),', '    ("33", row_34),\n    ("34", row_33),'),
+    ("rows-35-is-21", R, '    ("35", row_35),', '    ("35", row_21),'),
+    ("row-35-none", R, "fn row_35(ctx: &mut Context) -> Result<Option<Match>, Stop> {\n",
+     "fn row_35(ctx: &mut Context) -> Result<Option<Match>, Stop> {\n    if true {\n        return Ok(None);\n    }\n"),
+    ("33-current-ignored", R, "    if current && status_is(&fb, \"APPROVE\")? && reachable(&technical_gate(ctx)?)? {",
+     "    if status_is(&fb, \"APPROVE\")? && reachable(&technical_gate(ctx)?)? {"),
+    ("33-status-revise", R, "    if current && status_is(&fb, \"APPROVE\")? && reachable(&technical_gate(ctx)?)? {",
+     "    if current && status_is(&fb, \"REVISE\")? && reachable(&technical_gate(ctx)?)? {"),
+    ("33-gate-ignored", R, "    if current && status_is(&fb, \"APPROVE\")? && reachable(&technical_gate(ctx)?)? {",
+     "    if current && status_is(&fb, \"APPROVE\")? {"),
+    ("33-gate-first", R, "    if current && status_is(&fb, \"APPROVE\")? && reachable(&technical_gate(ctx)?)? {",
+     "    if reachable(&technical_gate(ctx)?)? && current && status_is(&fb, \"APPROVE\")? {"),
+    ("33-gate-bypasses-call", R, "    if current && status_is(&fb, \"APPROVE\")? && reachable(&technical_gate(ctx)?)? {",
+     "    if current && status_is(&fb, \"APPROVE\")? && reachable(&crate::git_transitions_5f_policy::technical_approval_gate_status(ctx.env.git, ctx.repo_root, ctx.state, &ctx.work_item_id_value())?)? {"),
+    ("34-current-ignored", R, "    if !(current && status_is(&fb, \"APPROVE\")?) {\n        return Ok(None);\n    }",
+     "    if !status_is(&fb, \"APPROVE\")? {\n        return Ok(None);\n    }"),
+    ("34-status-ignored", R, "    if !(current && status_is(&fb, \"APPROVE\")?) {\n        return Ok(None);\n    }",
+     "    if !current {\n        return Ok(None);\n    }"),
+    ("34-recoverable-inverted", R, "    if recoverable {\n        m.remedy = Some(recover_remedy(ctx));",
+     "    if !recoverable {\n        m.remedy = Some(recover_remedy(ctx));"),
+    ("34-recover-alt-dropped", R, "        m.alternatives = vec![alt(\"implementation.recover_provenance\")];\n", ""),
+    ("34-remedy-resolve-always", R, "        m.remedy = Some(recover_remedy(ctx));\n",
+     "        m.remedy = Some(format!(\"resolve {}\", py_str_value(&cause)));\n"),
+    ("34-text-fixed", R, "    let mut m = gate_blocked(&gate)?;\n    if recoverable {",
+     "    let mut m = gate_blocked(&gate)?;\n    m.text = \"the approval gate is unreachable\".into();\n    if recoverable {"),
+    ("35-gate-always", R, "    if v1_applied_revise(&fb, current)? && reachable(&technical_gate(ctx)?)? {",
+     "    if reachable(&technical_gate(ctx)?)? && v1_applied_revise(&fb, current)? {"),
+    ("35-approve-alt-always", R, "    if v1_applied_revise(&fb, current)? && reachable(&technical_gate(ctx)?)? {",
+     "    if true {"),
+    ("35-approve-alt-never", R, "        alternatives.push(alt(\"implementation.approve\"));\n", ""),
+    ("35-approve-gate-ignored", R, "    if v1_applied_revise(&fb, current)? && reachable(&technical_gate(ctx)?)? {",
+     "    if v1_applied_revise(&fb, current)? {"),
+    ("35-local-alt-dropped", R, "    let mut alternatives = vec![alt(\"implementation.review.local\")];",
+     "    let mut alternatives = Vec::new();"),
+    ("35-alts-order", R, "        alternatives.push(alt(\"implementation.approve\"));\n",
+     "        alternatives.insert(0, alt(\"implementation.approve\"));\n"),
+    ("35-satisfied-by-null", R, "    m.satisfied_by = key(\"implementation_review_verdict\");\n    Ok(Some(m.with_alternatives(alternatives)))",
+     "    Ok(Some(m.with_alternatives(alternatives)))"),
+    # -- the id: the item's `work_item_id` field instead of its state key
+    ("id-B-item-field", R, "        let id = self.resolver_id()?.to_owned();",
+     "        let _ = self.resolver_id()?;\n        let id = self.work_item.get(\"work_item_id\").and_then(Value::as_str).unwrap_or_default().to_owned();"),
+    ("id-accepts-item-field", R, "            let id = ctx.work_item_id.as_deref().unwrap_or_default();\n            assert_feedback_matches_bundle_value(",
+     "            let id = ctx.work_item.get(\"work_item_id\").and_then(Value::as_str).unwrap_or_default();\n            assert_feedback_matches_bundle_value("),
+    ("id-35a-binding-item-field", R, "        let id = ctx.work_item_id.as_deref().unwrap_or_default();\n        assert_apply_review_feedback_binding(",
+     "        let id = ctx.work_item.get(\"work_item_id\").and_then(Value::as_str).unwrap_or_default();\n        assert_apply_review_feedback_binding("),
+    ("id-16a-remedy-item-field", R, "        py_str_value(&ctx.base_commit()?),\n        py_str_value(&ctx.work_item_id_value())\n    );",
+     "        py_str_value(&ctx.base_commit()?),\n        py_str_value(&" + ITEM_ID + ")\n    );"),
+    ("id-30a-remedy-item-field", NX, "            py_str_value(&base),\n            py_str_value(&self.work_item_id_value())",
+     "            py_str_value(&base),\n            py_str_value(&self.work_item.get(\"work_item_id\").cloned().unwrap_or(Value::Null))"),
+    ("id-34-remedy-item-field", R, "/recover-implementation-provenance {}\",\n        py_str_value(&ctx.work_item_id_value())",
+     "/recover-implementation-provenance {}\",\n        py_str_value(&" + ITEM_ID + ")"),
+    ("id-35a-remedy-item-field", R, "                 .ai-review/{}/ directory\",\n                py_str_value(&ctx.work_item_id_value())",
+     "                 .ai-review/{}/ directory\",\n                py_str_value(&" + ITEM_ID + ")"),
+    ("id-35a-text-item-field", R, "                py_repr_value(&ctx.work_item_id_value())\n            )\n        };",
+     "                py_repr_value(&" + ITEM_ID + ")\n            )\n        };"),
+    # -- the shared accessors: fb (slice P5c's), the binding comparison
+    ("val-fb-enotdir-absent", P5C, "f.err.raw_os_error() == Some(2) => {", "matches!(f.err.raw_os_error(), Some(2) | Some(20)) => {"),
+    ("val-fb-flat-fallback", P5C, "f.err.raw_os_error() == Some(2) => {\n                        None\n",
+     "f.err.raw_os_error() == Some(2) => {\n                        read_text(&py_join(ctx.repo_root, Path::new(\".ai-review/feedback/REVIEW_FEEDBACK.md\"))).ok()\n"),
+    ("val-fb-work-item-prefix", P5C, "let present = text.is_some() && (named.is_null() || named.as_str() == Some(id));",
+     "let present = text.is_some() && (named.is_null() || named.as_str().is_some_and(|n| id.starts_with(n)));"),
+    ("val-fb-work-item-extends", P5C, "let present = text.is_some() && (named.is_null() || named.as_str() == Some(id));",
+     "let present = text.is_some() && (named.is_null() || named.as_str().is_some_and(|n| n.starts_with(id)));"),
+    ("val-fb-bom-stripped", P5C, "Ok(text) => Some(text),", "Ok(text) => Some(text.trim_start_matches('\\u{feff}').to_owned()),"),
+    ("val-fb-empty-absent", P5C, "Ok(text) => Some(text),", "Ok(text) => (!text.is_empty()).then_some(text),"),
+    ("val-fb-cr-is-lf", P5C, "Ok(text) => Some(text),", "Ok(text) => Some(text.replace('\\r', \"\\n\")),"),
+    ("val-binding-extends", FB, "    let differs = |k: &str, want: &Value| !get(k).is_some_and(|v| crate::pyfmt::py_eq(v, want));",
+     "    let differs = |k: &str, want: &Value| !get(k).is_some_and(|v| crate::pyfmt::py_eq(v, want) || v.as_str().is_some_and(|a| want.as_str().is_some_and(|b| a.starts_with(b))));"),
+    ("val-recoverable-prefix", R, "        .any(|c| py_eq(&cause, &key(c)));",
+     "        .any(|c| cause.as_str().is_some_and(|x| !x.is_empty() && c.starts_with(x)));"),
+    ("val-recoverable-casefold", R, "        .any(|c| py_eq(&cause, &key(c)));",
+     "        .any(|c| cause.as_str().is_some_and(|x| x.eq_ignore_ascii_case(c)));"),
+    ("val-gate-reachable-null-33", R, "fn reachable(gate: &Value) -> Result<bool, Stop> {\n    Ok(py_truthy(&item(gate, \"reachable\")?))",
+     "fn reachable(gate: &Value) -> Result<bool, Stop> {\n    Ok(!item(gate, \"reachable\")?.is_null())"),
+    # -- a policy object on row 33's decision when the newest adoption lowered a gate
+    ("lowering-on-33", R, "    if current && status_is(&fb, \"APPROVE\")? && reachable(&technical_gate(ctx)?)? {\n        return Ok(Some(Match::new(\n            \"approval_gate_reachable\",\n            \"a current APPROVE verdict; the technical approval gate is reachable\",\n            None,\n        )));",
+     "    if current && status_is(&fb, \"APPROVE\")? && reachable(&technical_gate(ctx)?)? {\n        let mut m = Match::new(\n            \"approval_gate_reachable\",\n            \"a current APPROVE verdict; the technical approval gate is reachable\",\n            None,\n        );\n        let eff = crate::git_transitions_5f_policy::with_gp(ctx.env.git, |cx| crate::gate_policy_history::effective_policy(cx, ctx.repo_root, ctx.state, false)).unwrap_or(Value::Null);\n        if py_truthy(&eff.get(\"gate_lowering\").cloned().unwrap_or(Value::Null)) {\n            m.policy = Some(serde_json::json!({\"gate_lowering\": eff[\"gate_lowering\"]}));\n        }\n        return Ok(Some(m));"),
+    ("view-tgate-memo-dropped", O, "    (\n        \"technical_approval_gate_status\",\n        \"technical_approval_gate_status\",\n        None,\n    ),\n", ""),
+    ("domain-predicate-any-row", O, "        if call == \"predicate\" && !row.is_some_and(|r| PREDICATE_ROWS.contains(&r)) {",
+     "        if call == \"predicate\" && row.is_none() {"),
     # -- value-level
     ("val-stage-casefold", R, "        let bundle_dir = if stage == \"plan\" {", "        let bundle_dir = if stage.eq_ignore_ascii_case(\"plan\") {"),
     ("val-stage-trimmed", R, "        let bundle_dir = if stage == \"plan\" {", "        let bundle_dir = if stage.trim() == \"plan\" {"),
@@ -132,10 +222,9 @@ M = [
     ("val-35a-id-text", R, "                py_repr_value(&ctx.work_item_id_value())\n            )\n        };", "                py_repr_value(&field(&fb, \"work_item\")?)\n            )\n        };"),
 ]
 B = [
-    ("bnd-row-also-pending", RT, "    (\"33\", \"P5d\"),", "    (\"17\", \"P5d\"),\n    (\"33\", \"P5d\"),"),
-    ("bnd-33-answers-row-32", RT, "        .unwrap_or(\"unknown\");",
-     "        .unwrap_or(\"unknown\");\n    if row_id == \"33\" {\n        return Ok(crate::protocol_rows_p5d::ROWS[10].1);\n    }"),
-    ("bnd-33-to-35-answer-row-21", RT, "        .unwrap_or(\"unknown\");",
-     "        .unwrap_or(\"unknown\");\n    if slice == \"P5d\" {\n        return Ok(crate::protocol_rows_p5d::ROWS[6].1);\n    }"),
-    ("bnd-35-names-p5e", RT, "    (\"35\", \"P5d\"),", "    (\"35\", \"P5e\"),"),
+    ("bnd-row-also-pending", RT, "    (\"37\", \"P5f\"),", "    (\"17\", \"P5d\"),\n    (\"37\", \"P5f\"),"),
+    ("bnd-pending-answers-row-35", RT, "        .unwrap_or(\"unknown\");",
+     "        .unwrap_or(\"unknown\");\n    if slice == \"P5f\" {\n        return Ok(crate::protocol_rows_p5d::ROWS.iter().find(|(id, _)| *id == \"35\").unwrap().1);\n    }"),
+    ("bnd-pending-names-p5d", RT, "    (\"37\", \"P5f\"),", "    (\"37\", \"P5d\"),"),
+    ("bnd-table-listed-twice", RT, "    crate::protocol_rows_p5d::ROWS,\n", "    crate::protocol_rows_p5d::ROWS,\n    crate::protocol_rows_p5d::ROWS,\n"),
 ]
