@@ -291,3 +291,48 @@ fn rows_5_and_6_pass_when_their_guards_pass() {
         "workflow_protocol._row_7a is not ported (step 6, slice P5b-2)"
     );
 }
+
+/// Slice P5c's accessors with no item: Python hands `resolve_feedback_dir` and
+/// `resolve_bundle_dir` the `None` id, and `validate_work_item_id` refuses it. Inside `fb()`'s
+/// call that is `_ConditionRefused` (rows 11 and 11a declare no class for the parser); in
+/// `generation_refuses`, which resolves the bundle directory outside any call, the
+/// `InvalidWorkItemIdError` itself. No row reaches either without an item (rows 10 to 16 are item
+/// rows), so no parity case shows it and the accessors are called directly.
+#[test]
+fn the_p5c_accessors_refuse_a_missing_item_id_as_python_does() {
+    let git = SystemGit::default();
+    let temp = SystemTempRoot;
+    let env = NextActionEnv::new(&git, &temp);
+    let state = json!({"work_items": {}});
+    let mut ctx = Context::new(env, Path::new("."), &state, None).unwrap();
+    for row in ["11", "11a"] {
+        ctx.row_id = Some(row.into());
+        match ctx.fb() {
+            Err(Stop::Refused { row_id, exc }) => {
+                assert_eq!(row_id, row);
+                assert_eq!(exc.class_name(), "InvalidWorkItemIdError");
+                assert_eq!(exc.message(), "None");
+            }
+            other => panic!("{other:?}"),
+        }
+        match ctx.plan_generation_refuses() {
+            Err(Stop::Raised(e)) => {
+                assert_eq!(e.class_name(), "InvalidWorkItemIdError");
+                assert_eq!(e.message(), "None");
+            }
+            other => panic!("{:?}", other.map(|_| ())),
+        }
+    }
+    let reached: Vec<(&str, &str)> = ctx
+        .reached
+        .iter()
+        .map(|(row, function)| (row.as_str(), function.as_str()))
+        .collect();
+    assert_eq!(
+        reached,
+        [
+            ("11", "parse_review_feedback_header"),
+            ("11a", "parse_review_feedback_header")
+        ]
+    );
+}

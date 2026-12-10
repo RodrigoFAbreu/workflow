@@ -13,6 +13,8 @@ use std::path::Path;
 
 use serde_json::{Map, Value};
 
+use crate::errors::WorkflowError;
+use crate::fingerprint::validate_work_item_id;
 use crate::fingerprint_constants::MANIFEST_FILENAME;
 use crate::fingerprint_git::assert_local_generation_matches;
 use crate::fingerprint_io::{resolve_bundle_dir, resolve_feedback_dir};
@@ -69,6 +71,17 @@ impl Context<'_> {
         py_str_value(&self.work_item_id_value())
     }
 
+    /// `ctx.work_item_id` as the `str` `resolve_feedback_dir` and `resolve_bundle_dir` take.
+    /// Python hands them a `None` id (an evaluation with no item) as it is, and the first
+    /// statement of each, `validate_work_item_id`, refuses it: `InvalidWorkItemIdError(None)`.
+    fn resolver_id(&self) -> Result<&str, WorkflowError> {
+        match self.work_item_id.as_deref() {
+            Some(id) => Ok(id),
+            None => Err(validate_work_item_id(&Value::Null)
+                .expect_err("`validate_work_item_id` refuses a value that is not a `str`")),
+        }
+    }
+
     /// `ctx.P()`: `publication().value.get("fresh_review_content_id")`.
     pub fn fresh_content_id(&mut self) -> Result<Value, Stop> {
         let publication = self.publication()?.value;
@@ -82,7 +95,7 @@ impl Context<'_> {
     pub fn fb(&mut self) -> Result<Value, Stop> {
         Ok(self
             .call(k::_PARSER, None, |ctx| {
-                let id = ctx.work_item_id.as_deref().unwrap_or_default();
+                let id = ctx.resolver_id()?;
                 let dir = resolve_feedback_dir(ctx.repo_root, id).map_err(Error::Workflow)?;
                 let path = py_join(&dir, Path::new(k::REVIEW_FEEDBACK_FILE));
                 let full = py_join(ctx.repo_root, &path);
@@ -156,8 +169,7 @@ impl Context<'_> {
     /// `MANIFEST.md` (memoized under the key `"plan"`). The bundle directory is resolved before
     /// the call, outside it.
     pub fn plan_generation_refuses(&mut self) -> Result<CallResult, Stop> {
-        let id = self.work_item_id.clone().unwrap_or_default();
-        let bundle_dir = resolve_bundle_dir(self.repo_root, &id, Some("plan"))?;
+        let bundle_dir = resolve_bundle_dir(self.repo_root, self.resolver_id()?, Some("plan"))?;
         let manifest = py_join(
             &py_join(self.repo_root, &bundle_dir),
             Path::new(MANIFEST_FILENAME),
