@@ -14,7 +14,8 @@ A case is kept, by rule, when
   * it belongs to a whole family (`WHOLE_FAMILIES`): the `grid-*` scenarios (every verdict status
     against each binding of the verdict to **B**, the plan gate reachable and not, and the pins),
     the `tg-*` scenarios (the technical gate of rows 33-35 on the fixture: each cause and each
-    alternative), the `*-state-file-*` pins and their boundary cases and the `op` family, which
+    alternative), the `apply-content-*` scenarios (the `"2.2"` content binding of
+    `TestApplyingRows`), the `*-state-file-*` pins and their boundary cases and the `op` family, which
     differ only by the tree and the state, not by a value token, or
   * it is the first case (by id) of its (family, Python arc set, output template) group, a template
     being the output with every string body and every digit run blanked, or
@@ -25,7 +26,7 @@ Usage: trim.py CASESDIR ARCS.json OUT.txt [--prune] [--mutants FILE ...]"""
 import json, pathlib, re, shutil, sys
 VALUE_LEVEL = re.compile(r"(^|-)(member|nonmember|near|falsy|wrong|order|edge|absent"
                          r"|flat|lowercase|uppercase|crlf|cr|bom|empty|int|null)(-|$)")
-WHOLE_FAMILIES = re.compile(r"^p5d-(op-|[a-z]+-((plan|impl|apply)-grid|tg|(plan|impl|apply)-state-file)-)")
+WHOLE_FAMILIES = re.compile(r"^p5d-(op-|[a-z]+-((plan|impl|apply)-grid|tg|apply-content|(plan|impl|apply)-state-file)-)")
 args = sys.argv[1:]
 mut_files = []
 prune = "--prune" in args
