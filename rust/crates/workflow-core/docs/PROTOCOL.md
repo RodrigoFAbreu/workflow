@@ -1432,14 +1432,18 @@ creates no repository files.
 
 ### Parity and scope
 
-Function cases use `py_call`, relative roots and a fixed `now` for reconcile calls. Git fixtures
-cover a sole completion trailer, no matching trailer, strict descent, revalidation after a
-restart, ambiguous candidates, multiple completions and the filter on newly completed
-checkpoints. The file layer covers malformed JSON, BOMs, universal newlines, undecodable bytes,
-permission errors, non-objects, symlinks, missing files and the envelope. CLI cases cover exit
-statuses 0, 1, 2 and 3. P6's Rust tests pin five pending-row boundaries against the same cases
-described by the Python-derived P5a boundary table and compare state bytes and mtime before and
-after a successful reconcile.
+Function cases use `py_call` and relative roots; `reconcile` reads no clock, so the wrappers
+pin none. Git fixtures cover a sole completion trailer, no matching trailer, strict descent,
+revalidation after a restart, ambiguous candidates, multiple completions, the filter on newly
+completed checkpoints and a committed state the tie-break between two candidates cannot read.
+The file layer covers malformed JSON, BOMs, universal newlines, undecodable bytes, permission
+errors, non-objects, symlinks, missing files and the envelope. CLI cases cover exit statuses 0,
+1, 2 and 3 and the `--work-item` option reaching the operation (a decision for `wi` with
+`--work-item other` is the `invalid_request` naming both). P6's Rust tests walk every
+(phase, version) pair with a decision that is an illegal edge there and hold each error to the
+first pending row covering the pair, in catalogue order, whichever rows are pending when the
+test runs; every pending slice must be reached. They also compare state bytes and mtime before
+and after a successful reconcile and pin the exit status of a decision nested 200,000 levels.
 
 The validation table is available for every row, including those whose predicate is pending.
 Repository cases that call `decide` run through landed rows. The classifier probes use a real
@@ -1449,14 +1453,88 @@ and allowed classes for that probe. They compare the Python classification and i
 direct function cases. A bound two-stage publication with no earlier guard condition continues
 to the later plan-review rows.
 
-The inherited JSON domain is documented by `DIV-FLOAT`, `DIV-LONE-SURROGATE` and
-`DIV-NESTING`. `read_decision` maps the reader's out-of-domain refusal to `invalid_request`;
-the Rust test pins those paths. The shared writer's nesting limit also applies to the canonical
-state identity and returned frames. The CLI's `DIV-NONUTF8-ARGV` and the path-display boundary
-of `DIV-NONUTF8-PATH-STR` apply as described earlier. Arbitrary Python objects and path-like
-objects are outside the JSON and CLI interfaces. The CLI traceback comparison uses the P8
-`py-runtime-exception` normalizer under D-005. The defect register and its existing recordings
-cover the inherited divergences.
+Four checks of `reconcile` keep a refusal as a result or an invalid reason and let any other
+exception propagate. Each has a case that raises one:
+
+- `validate_state`: a state whose phase or `work_items` is a list (`TypeError`,
+  `AttributeError`).
+- `prove_checkpoint_completions`: with two trailer candidates the tie-break reads each commit's
+  own state. A committed state that is not JSON (`JSONDecodeError`), or whose `work_items` is a
+  list or holds `null` for the item (`AttributeError`), is not a check refusal.
+- `assert_bundle_not_rejected`: a `REJECTED` marker that is not UTF-8 (`UnicodeDecodeError` from
+  the read of the marker). It is pinned at a pair where the next decision is row 4, which does
+  not read the marker again, and at a pair where row 6 would read it.
+- `plan_review_publication_status`: a `MANIFEST.md` that is not UTF-8 (`UnicodeDecodeError`).
+
+### Divergences
+
+The inherited JSON domain is `DIV-FLOAT`, `DIV-LONE-SURROGATE` and `DIV-NESTING`. `read_decision`
+reads the file with the port's reader, and the reader's out-of-domain refusal is the
+`invalid_request` of an unreadable decision file (`cannot read the decision file ...`). Nine
+`*-divergence` cases pin this under those ids, each with the Python recording in `expected/`
+and the Rust recording in `expected-rust/`.
+
+| Decision file | Python | Id |
+|---|---|---|
+| `{"x":1.5}` | returns the object | `DIV-FLOAT` |
+| `[Infinity]` | `it is not a JSON object` | `DIV-FLOAT` |
+| `{"x":"\ud800"}` | returns the object (the adapter cannot write it: `UnicodeEncodeError`) | `DIV-LONE-SURROGATE` |
+| a list nested 1,001 levels | `it is not a JSON object` | `DIV-NESTING` |
+| an object nested 3,000 levels | returns the object | `DIV-NESTING` |
+| a list nested 200,000 levels | `RecursionError` | `DIV-NESTING` |
+| a well-formed decision with one more key holding `1.5` | reconciles (`no_progress`) | `DIV-FLOAT` |
+| the same with a lone surrogate escape | reconciles (`no_progress`) | `DIV-LONE-SURROGATE` |
+| the same with an object nested 3,000 levels | reconciles (`no_progress`) | `DIV-NESTING` |
+
+The first six go through `read_decision` and the last three through `op_reconcile`: Python does
+not look at a key the decision does not define, so it reconciles a file the Rust reader refuses.
+
+At 200,000 levels the C scanner of Python meets the stack limit of the process and raises
+`RecursionError`. `read_decision` catches `OSError` and `ValueError` only, so the Python CLI
+answers `internal_error` with exit status 1 where the Rust CLI answers `invalid_request` with
+exit status 2. The depth depends on the stack: the first depth that raised was 52,166 with an
+8 MiB stack and 104,572 with 16 MiB, and with 32 MiB Python reads 200,000 levels and answers
+`it is not a JSON object`. The text of the exception names the stack use of the run in kB
+(`Stack overflow (used 8152 kB) ...`), which changes from run to run. The pin is therefore a
+function case whose wrapper replaces that number (`used N kB`) and whose file is written at run
+time (`setup_entries`); a Rust test pins the exit status 2 of the CLI.
+
+The shared writer's nesting limit also applies to the canonical state identity and returned
+frames. The CLI's `DIV-NONUTF8-ARGV` and the path-display boundary of `DIV-NONUTF8-PATH-STR`
+apply as described earlier. Arbitrary Python objects and path-like objects are outside the JSON
+and CLI interfaces. The CLI traceback comparison uses the P8 `py-runtime-exception` normalizer
+under D-005.
+
+### To do after P5c and P5e
+
+Inside `reconcile` the classifier takes the disposition from the next decision, the allowed
+classes from the action's edge set and the progress test from the phase change or the same-phase
+proof. The `classify` cases call the classifier with a substituted disposition and substituted
+allowed classes, so they do not hold the first two of these. No landed row emits a gate, and no
+landed pair gives a class outside an action's `allowed_results` without another invalid reason.
+Once the rows land, add these cases through `reconcile` (function and CLI) and re-trim:
+
+- a next decision that is a gate row (`human_gate`: rows 11 and 15 of P5c, 25 and 29 of P5e;
+  `external_gate`: rows 14 and 28) after an automatic decision, expecting `gate_reached`, on the
+  same phase and after a phase change;
+- the same next decision with an earlier invalid reason, expecting `invalid`;
+- `implementation.checkpoint`, whose allowed results are `progress` and `no_progress`, with a
+  gate as its next decision (row 25), expecting `result_not_allowed`;
+- `functional.prepare`, whose allowed results are `gate_reached` and `no_progress`, with a phase
+  change and a next decision that is no gate (its target rows are P5f's), expecting
+  `result_not_allowed`;
+- a bound two-stage publication with a phase change, expecting `progress` and the recorded
+  stage.
+
+`mutants.py` keeps the mutants that only these cases can tell apart in `PENDING_MUTANTS`
+(`run_mutants.py --pending` runs them). Two are the wiring above:
+`wiring-disposition-of-decision` (the classifier is given the decision's own disposition) and
+`wiring-allowed-all` (every class is allowed). The third is `publication-filter-off` (any
+exception of the publication check becomes a `plan_review_not_bound` reason): the case with a
+`MANIFEST.md` that is not UTF-8 reaches the filter, but the next decision computes the same
+status and raises the same exception. Telling it apart needs the rejection marker, so that row 6
+answers, and a bound record whose fresh id cannot be computed, which is a P5c fixture. Move each
+mutant to `MUTANTS` with the case that kills it.
 
 `TestReconcile` is mirrored for plan start, invalid decisions, the full envelope, illegal
 edges, review guards, checkpoint deltas and trailer proof. The checkpoint examples here use
@@ -1481,15 +1559,22 @@ from the repository root with CPython 3.14. Generate to a fresh directory.
 tools=rust/parity/tools/protocol_p6
 cases="$TMPDIR/p6-full"
 python3 "$tools/gen_cases.py" "$cases"
-python3 rust/parity/parity.py record "$cases" --jobs 8
+env -u TMPDIR python3 rust/parity/parity.py record "$cases" --jobs 8
 python3 "$tools/gen_cases.py" "$cases" --finalize
+for case in "$cases"/*-divergence; do env -u TMPDIR python3 rust/parity/parity.py record-rust "$case"; done
 python3 rust/parity/parity.py both "$cases" --jobs 8 --require-rust
 python3 "$tools/arcs.py" "$cases" "$TMPDIR/p6-arcs.json"
 python3 "$tools/run_mutants.py" "$cases" "$TMPDIR/p6-mut" "$TMPDIR/p6-mutants.json"
 python3 "$tools/trim.py" "$cases" "$TMPDIR/p6-arcs.json" "$TMPDIR/p6-mutants.json" "$TMPDIR/p6-kept.txt"
 python3 rust/parity/parity.py check "$cases" --cases-from "$TMPDIR/p6-kept.txt" --jobs 8 --require-rust
-timeout 600s python3 "$tools/fuzz.py" 20000 20261209
+python3 "$tools/run_mutants.py" "$cases" "$TMPDIR/p6-mut" "$TMPDIR/p6-mutants-kept.json" --cases-from "$TMPDIR/p6-kept.txt"
+python3 "$tools/run_mutants.py" "$cases" "$TMPDIR/p6-mut" "$TMPDIR/p6-pending.json" --pending
+timeout 900s python3 "$tools/fuzz.py" 20000 20261209
 ```
+
+The recordings are made with `TMPDIR` unset. The `*-divergence` cases are listed under their
+ids in `rust/parity/defects.toml`. A mutant of `mutants.py` names its source file when that is
+not `protocol_reconcile.rs`.
 
 As a row slice lands, regenerate from that revision. The generator enumerates known pairs and
 probes the catalogue with clean inputs and with a rejection marker. It reads `PENDING_ROWS`
@@ -1501,9 +1586,9 @@ reachable condition paths, then record and trim again. Real parity cases run the
 without the pending-row patch. The fuzz oracle uses the patch and compares every successful
 JSON frame to the unpatched Python too.
 
-P6 generated 1,588 cases and kept 1,152. Both sets passed live and recorded parity with zero P6
-divergences and cover the same 474 measured Python arcs (162 branches, 166 line hits and 146 raise
-sites and message templates). All 40 mutants were
-killed on the full set and each has at least one retained killing case. The exact-oracle run
-used seed 20261209 and compared 20,000 decisions and states with zero mismatches. It reached
-2,696 pending-row errors.
+P6 generated 1,604 cases and kept 1,168. Both sets passed live and recorded parity, with the nine
+divergence cases reported as `DIVERGED`, and cover the same 482 measured Python arcs (164
+branches, 167 line hits and 151 raise sites and message templates). All 46 mutants of `MUTANTS`
+were killed on the full set and on the kept set; the three of `PENDING_MUTANTS` survive on both,
+as described above. The exact-oracle run used seed 20261209 and compared 20,000 decisions and
+states with zero mismatches. It reached 2,696 pending-row errors.
