@@ -555,6 +555,77 @@ def fix_round_cases():
     add("id-field-other-row-38i", registry="none", flow={"status": "failed"}, changes=other, expect="38i")
 
 
+def identity_site_cases():
+    """The identity site of the acceptance evaluation reached by a refusal `approval_is_current`
+    did not raise: the item's `work_item_id` field ("other") differs from its state key ("wi").
+    `approval_is_current` reads the field's declarations (clean, the stored approved id computed
+    for "other"); a functional record's `identity_at` reads the key's declarations, which hold the
+    refusal. Python answers with the approval CURRENT and the flow stale. The CLI never gets here:
+    its state validation refuses a field that differs from the key (`state_invalid`)."""
+    import tempfile
+    from types import SimpleNamespace
+
+    spec, _, labels = f.fixture(registry="none")
+    declarations = {c["id"]: c for c in spec["commits"]}["base"]["files"][f.DECLARATIONS]
+    other_path = f.fp.artifacts_path_for_work_item("other").as_posix()
+    _, state, _ = f.state_for("2.2", f.AFR, "none", "current")
+    item = dict(state["work_items"][f.WI], work_item_id="other")
+    with tempfile.TemporaryDirectory(prefix="p5f-identity-") as raw:
+        root = pathlib.Path(raw)
+        home, cwd = root / "home", root / "repo"
+        home.mkdir()
+        cwd.mkdir()
+        (home / "empty-gitconfig").touch()
+        env = f.harness.hermetic_env(SimpleNamespace(env={}), home, {"GIT_CEILING_DIRECTORIES": raw})
+        f.harness.build_repo("identity", f.harness.parse_repo("identity", spec), cwd, env)
+        f.put(cwd, other_path, declarations)
+        identity_other = f.gp.identity_at(cwd, "other", item, labels["anchor"])
+
+    def field_other(item, labels):
+        item["work_item_id"] = "other"
+        item["technical_approval"]["approved_review_content_id"] = identity_other
+
+    for name, key_declarations, defect in (
+        ("clean", declarations, None),
+        ("float", f.with_key(declarations, "1.5"), FLOAT),
+        ("lone-surrogate", f.with_key(declarations, '"\\ud800"'), SURROGATE),
+        ("bytes-surrogate", f.with_key_bytes(declarations, SURROGATE_BYTES), SURROGATE),
+        ("nesting-1001-levels", f.with_key(declarations, lists(1000)), NESTING),
+    ):
+        for family in ("decide", "evaluate-gate", "agr"):
+            add(pin("identity-site-" + name, defect), family=family, registry="none", flow={},
+                transform=field_other, files={other_path: declarations, f.DECLARATIONS: key_declarations},
+                defect=defect, expect="38e" if family == "decide" else None)
+
+
+def over_catch_controls():
+    """Exceptions Python's `except Exception` swallows at the three acceptance sites, which the
+    port's mark must not catch: `JSONDecodeError`, the integer digit limit's `ValueError`, a
+    `UnicodeDecodeError` (it carries an attribute), a UTF-16 file and git errors."""
+    spec, _, _ = f.fixture()
+    by_id = {c["id"]: c for c in spec["commits"]}
+    declarations = by_id["base"]["files"][f.DECLARATIONS]
+    registry = by_id["base"]["files"][f.REG]
+    big = "1" * 4301
+
+    def head_unknown(item, labels):
+        f.evidence(item)["functional"]["main"]["head"] = "f" * 40
+
+    for family in ("decide", "evaluate-gate", "agr"):
+        add("control-artifacts-invalid-json", family=family, flow={}, files={f.DECLARATIONS: declarations + "x"})
+        add("control-artifacts-int-4301-digits", family=family, flow={},
+            files={f.DECLARATIONS: f.with_key(declarations, big)})
+        add("control-artifacts-invalid-utf8", family=family, flow={},
+            files={f.DECLARATIONS: f.with_key_bytes(declarations, b"\xff")})
+        add("control-artifacts-utf16-bom", family=family, flow={},
+            files={f.DECLARATIONS: b"\xff\xfe" + declarations.encode("utf-16-le")})
+        add("control-flow-head-unknown", family=family, flow={}, transform=head_unknown)
+        add("control-base-commit-unknown", family=family, flow={}, changes={"base_commit": "f" * 40})
+        add("control-registry-int-4301-digits", family=family, flow={}, registry_key=big)
+        add("control-registry-bytes-surrogate", family=family, flow={},
+            files={f.REG: f.with_key_bytes(registry, SURROGATE_BYTES)})
+
+
 def check_recordings(out):
     import json
     from collections import Counter
@@ -577,7 +648,7 @@ def check_recordings(out):
 def generate(out, check=False):
     for group in (matrix, checklist_cases, review_cases, registry_cases, acceptance_cases,
                   policy_source_cases, malformed_evidence_cases, end_to_end, divergence_cases,
-                  fix_round_cases):
+                  fix_round_cases, identity_site_cases, over_catch_controls):
         group()
     if check:
         check_recordings(out)

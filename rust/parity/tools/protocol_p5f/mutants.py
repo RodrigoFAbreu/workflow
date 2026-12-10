@@ -179,6 +179,15 @@ MUTANTS = [
            '        self.class == "ValueError" && self.message.contains("parity domain (D-0")', ("bytes-surrogate",), ER),
     Mutant("wf-drop-d008", None, 'JsonError::NestingTooDeep => Some("D-008"),', "JsonError::NestingTooDeep => None,",
            ("nesting-128",), JS),
+    # over-catch: the mark on an exception Python's `except Exception` swallows too
+    Mutant("dm-decode-marked", None, 'LoadsError::Decode(m) => Self::builtin("JSONDecodeError", m.clone()),',
+           'LoadsError::Decode(m) => {\n                let mut x = Self::builtin("JSONDecodeError", m.clone());\n'
+           '                x.set_attr(DOMAIN_REFUSAL, Attr::Str(String::new()));\n                x\n            }',
+           ("control-artifacts-invalid-json",), ER),
+    Mutant("dm-value-marked", None, 'LoadsError::Value(m) => Self::builtin("ValueError", m.clone()),',
+           'LoadsError::Value(m) => Self::domain_refusal("", m.clone()),', ("int-4301-digits",), ER),
+    Mutant("dm-any-attr", None, "        self.attr(DOMAIN_REFUSAL).is_some()", "        !self.attrs.is_empty()",
+           ("control-artifacts-invalid-utf8",), ER),
     Mutant("rr-registry-dropped", None,
            "        // a refusal of the port's JSON domain is no Python exception: it fails closed\n        Err(e) if e.is_parity_domain_refusal() => return Err(e),\n",
            "", ("registry-float", "registry-nesting"), GPE),
@@ -197,13 +206,14 @@ MUTANTS = [
            (("    let approval = get(work_item, \"technical_approval\")?;\n    requirements.push(req(",
              "    requirements.push(registry_req?);\n    let approval = get(work_item, \"technical_approval\")?;\n"
              "    requirements.push(req("),)),
+    # the identity site: reachable with the item's field another id than its state key
     Mutant("rr-identity-dropped", None, "            Err(e) if e.is_parity_domain_refusal() => return Err(e),\n            Err(_) => None,",
-           "            Err(_) => None,", ("divergence",), GPE),
+           "            Err(_) => None,", ("identity-site",), GPE),
     Mutant("rr-identity-all", None, "            Err(e) if e.is_parity_domain_refusal() => return Err(e),\n            Err(_) => None,",
            "            Err(e) => return Err(e),", ("flow-head-nul",), GPE),
     Mutant("rr-identity-anchor", None, "            Err(e) if e.is_parity_domain_refusal() => return Err(e),\n            Err(_) => None,",
            '            Err(e) if e.is_parity_domain_refusal() => anchor["identity"].as_str().map(str::to_owned),\n'
-           "            Err(_) => None,", ("divergence",), GPE),
+           "            Err(_) => None,", ("identity-site",), GPE),
     Mutant("rr-approval-dropped", None, "        Err(e) if e.is_parity_domain_refusal() => return Err(e),\n        Err(_) => false,", "        Err(_) => false,",
            ("artifacts-",), GPE),
     Mutant("rr-approval-all", None, "        Err(e) if e.is_parity_domain_refusal() => return Err(e),\n        Err(_) => false,", "        Err(e) => return Err(e),",
@@ -286,21 +296,25 @@ MUTANTS = [
 # - `wf-json-unmarked`, `wf-drop-d008`: the three re-raise sites reach the readers only (a refusal
 #   arrives as `LoadsError`), and the identity's canonical projection has a fixed depth, so no
 #   writer refusal reaches them; a refusal of the writers elsewhere is not swallowed.
-# - `rr-identity-dropped`, `rr-identity-anchor`: no refusal reaches the identity site that
-#   `approval_is_current` did not already raise (both read the working-tree classification, and a
-#   record is checked only with a current approval).
-# - `rr-registry-after-approval`: the order differs only when both files refuse.
 # - `r38d-causes-unsorted`: `actionable_pr_keys` emits distinct causes already sorted.
 # - `req-first-not-last`: requirement ids are unique in an evaluation.
 # - `base-ok-or`: as `functional-ignore-base`.
 # - `met-truthy-strict`: `met` is always a `bool` (`_req` coerces it).
 # - `r38h-after-query-only-if-pending`: `satisfiable_after_query` implies `pending_query`.
-# - `pr-remedy-id-from-field`: with the field another id the approval is not current, so the
-#   automatic rows 38f and 38g that name this remedy are not reached
-#   (`id-field-other-pr-pending`, `id-field-other-pr-approval` answer 38i).
+# - `pr-remedy-id-from-field`: rows 38f and 38g automatic, which name this remedy, need
+#   `functional_flows_passed` met. With the item's field another id than its state key, a flow is
+#   current only if its identity under the key equals the anchor's, while a current approval needs
+#   the identity under the field; the two projections differ in `work_item_id`, so both cannot
+#   hold, and with the field equal to the key the mutant changes nothing.
+#
+# Not equivalent, and accepted: `rr-registry-after-approval` changes which refusal is raised when
+# both the registry and the declarations refuse with different texts (a registry float and
+# declarations nested 1,001 levels, say). Both answers fail closed where Python answers, and the
+# order matters only between two refusals of the port's domain, so it is not pinned.
+ACCEPTED = {"rr-registry-after-approval"}
 EQUIVALENT = {"functional-ignore-base", "functional-ignore-already-passed",
               "val-acceptance-missing-requirement-unmet", "wf-json-unmarked", "wf-drop-d008",
-              "rr-identity-dropped", "rr-identity-anchor", "rr-registry-after-approval", "r38d-causes-unsorted",
+              "r38d-causes-unsorted",
               "req-first-not-last", "base-ok-or", "met-truthy-strict", "r38h-after-query-only-if-pending",
               "pr-remedy-id-from-field"}
 

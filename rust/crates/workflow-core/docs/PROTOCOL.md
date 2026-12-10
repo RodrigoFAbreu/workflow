@@ -2919,18 +2919,31 @@ callers' operations, `internal_error` with exit 1 at the CLI, `state_unreadable`
 Python's acceptance evaluation catches any exception of `approval_is_current`, of the registry
 requirement and of a functional record's identity (`except Exception`) and reads it as an unmet
 requirement. The port's refusal of its JSON domain is no Python exception, so those three sites
-of `gate_policy_evidence_git.rs` let it through. The check is typed, not textual: each reader (of
-text and of bytes) and the canonical writers mark the `ValueError` of a refusal where they raise
-it (`WorkflowError::domain_refusal`, the `__parity_domain_refusal__` attribute; through
-`From<LoadsError>` and `WorkflowError::from_json_error`), and `Error::is_parity_domain_refusal`
-reads the mark, so a `ValueError` Python also raises (an embedded NUL, a bad integer) is still
-swallowed as Python swallows it (`decide-flow-head-nul`, `decide-base-commit-nul` and their
-`evaluate-gate`/`agr` forms pass). Without the re-raise the declarations pins answered row 38i
-instead of failing closed. Two of the marks cannot be reached at these sites, and the check
-covers them anyway: the D-008 writer refusal (the identity's canonical projection has a fixed
-depth), and a refusal at a functional record's identity that `approval_is_current` did not raise
-first (both read the working-tree classification, and a record is checked only with a current
-approval).
+of `gate_policy_evidence_git.rs` let it through. The check is typed, not textual: the readers
+these sites reach (of text and of bytes) and the canonical writers mark the `ValueError` of a
+refusal where they raise it (`WorkflowError::domain_refusal`, the `__parity_domain_refusal__`
+attribute; through `From<LoadsError>` and `WorkflowError::from_json_error`), and
+`Error::is_parity_domain_refusal` reads the mark. Two conversions elsewhere still raise a refusal
+as an unmarked `ValueError`: `state_io.rs`'s `loads_raw` (the bytes path of the claims, leases,
+guards and views) and `pure_state/reconciliation.rs`'s `read_json_from_working_tree`; neither is
+reached from the three sites, and moving them to the marked conversion is left to the post-port
+refactor. What Python also raises is still swallowed as Python swallows it, and the controls hold
+that at `decide`, `evaluate-gate` and `agr`: an embedded NUL (`flow-head-nul`,
+`base-commit-nul`), and `control-*`, declarations that are invalid JSON, hold a 4,301-digit
+integer, are not UTF-8 (a `UnicodeDecodeError` that carries an attribute) or are UTF-16, a
+registry with a 4,301-digit integer or encoded surrogate bytes (not UTF-8 to the text reader), and
+an unknown flow head or base commit. Without the re-raise the declarations pins answered row 38i
+instead of failing closed. The D-008 writer refusal cannot be reached at these sites (the
+identity's canonical projection has a fixed depth); the check covers it anyway.
+
+The identity site is reached by a refusal `approval_is_current` did not raise when the item's
+`work_item_id` field differs from its state key: `approval_is_current` reads the declarations of
+the field's id, a functional record's `identity_at` those of the key. With the field's
+declarations clean (the approval current) and a refusal in the key's, Python answers with the
+approval current and the flow stale (row 38e at `decide`); Rust raises at the identity site. This
+is pinned at `decide`, `evaluate-gate` and `agr` (`protocol-p5f-*-identity-site-*-divergence`,
+with the clean `identity-site-clean` passing). The CLI never gets there: its state validation
+refuses a field that differs from the key (`state_invalid`) on both sides.
 
 The re-raise is not specific to `next-action`. Every caller of the acceptance evaluation now
 raises the refusal where it answered with an unmet requirement before, and where Python answers:
@@ -2948,9 +2961,9 @@ neither side's output holds an absolute path there. Both sides agree at 900 and 
 state file, at 128 in the registry and the declarations and at 127 in the policy, and on an
 integer member of the state file read by `op_next_action` (the boundary cases that pass).
 
-Pinned by 61 cases with `expected-rust/`:
+Pinned by 73 cases with `expected-rust/`:
 
-- `DIV-FLOAT` (27): `protocol-p5f-decide-state-file-{float,nan,exponent,top-level-float,
+- `DIV-FLOAT` (30): `protocol-p5f-decide-state-file-{float,nan,exponent,top-level-float,
   layout-float}-divergence`, `protocol-p5f-op-next-action-state-file-float{,-complete}-divergence`,
   `protocol-p5f-{decide,e2e}-registry-float-divergence`, `protocol-p5f-decide-policy-{float,nan,
   exponent,float-pr-query,float-complete}-divergence`, `protocol-p5f-e2e-policy-float-divergence`,
@@ -2958,20 +2971,23 @@ Pinned by 61 cases with `expected-rust/`:
   `protocol-p5f-{decide,e2e}-policy-history-state-float-divergence`,
   `protocol-p5f-{decide,e2e}-artifacts-float-divergence`,
   `protocol-p5f-decide-artifacts-float-{human-pr,complete}-divergence`,
-  `protocol-p5f-{evaluate-gate,agr}-{registry,artifacts}-float-divergence`.
-- `DIV-LONE-SURROGATE` (23): `protocol-p5f-decide-state-file-{lone-surrogate,lone-surrogate-key,
+  `protocol-p5f-{evaluate-gate,agr}-{registry,artifacts}-float-divergence`,
+  `protocol-p5f-{decide,evaluate-gate,agr}-identity-site-float-divergence`.
+- `DIV-LONE-SURROGATE` (29): `protocol-p5f-decide-state-file-{lone-surrogate,lone-surrogate-key,
   top-level-lone-surrogate,bytes-surrogate}-divergence`,
   `protocol-p5f-{decide,e2e}-registry-lone-surrogate-divergence`,
   `protocol-p5f-decide-policy-lone-surrogate-divergence`,
   `protocol-p5f-{decide,e2e}-policy-lone-surrogate-top-level-string-divergence`,
   `protocol-p5f-{decide,e2e}-artifacts-lone-surrogate-divergence`,
   `protocol-p5f-{decide,e2e}-artifacts-bytes-surrogate{,-flow,-flow-stored,-key,-human-pr}-divergence`,
-  `protocol-p5f-{evaluate-gate,agr}-artifacts-bytes-surrogate-divergence`.
-- `DIV-NESTING` (11): `protocol-p5f-decide-state-file-nesting-1001-levels-divergence`,
+  `protocol-p5f-{evaluate-gate,agr}-artifacts-bytes-surrogate-divergence`,
+  `protocol-p5f-{decide,evaluate-gate,agr}-identity-site-{lone,bytes}-surrogate-divergence`.
+- `DIV-NESTING` (14): `protocol-p5f-decide-state-file-nesting-1001-levels-divergence`,
   `protocol-p5f-{decide,e2e}-registry-nesting-1001-levels-divergence`,
   `protocol-p5f-{decide,e2e}-policy-nesting-{128,1001}-levels-divergence`,
   `protocol-p5f-{decide,e2e}-artifacts-nesting-1001-levels-divergence`,
-  `protocol-p5f-{evaluate-gate,agr}-registry-nesting-1001-levels-divergence`.
+  `protocol-p5f-{evaluate-gate,agr}-registry-nesting-1001-levels-divergence`,
+  `protocol-p5f-{decide,evaluate-gate,agr}-identity-site-nesting-1001-levels-divergence`.
 
 The acceptance helpers also have branches for other gates and non-production injected values.
 With a stable repository, 38a–38c guard the checkpoint requirement before the acceptance
@@ -2996,9 +3012,9 @@ writer exercised by `TestFunctionalRows`.
 
 ### P5f parity evidence
 
-The full generated corpus has 414 cases: 353 PASS and the 61 pins DIVERGED. The trim keeps 315
-(227 decide, 42 catalogue evaluations, nine state-file reads, 23 CLI runs, seven
-`evaluate_gate("acceptance")` and seven `acceptance_gate_report` cases). By rule it keeps the pair
+The full generated corpus has 453 cases: 380 PASS and the 73 pins DIVERGED. The trim keeps 351
+(237 decide, 42 catalogue evaluations, nine state-file reads, 23 CLI runs, 20
+`evaluate_gate("acceptance")` and 20 `acceptance_gate_report` cases). By rule it keeps the pair
 matrix, the CLI, `op`, `evaluate-gate` and `agr` cases, every pin, every case with a chmod map or
 an input that is a symbolic link, empty, not UTF-8 or a directory where a file is expected
 (`findings-directory`), and every case whose label carries a value-level token (`flat`,
@@ -3009,15 +3025,15 @@ checklist the `ident` attribute through a `.gitattributes` committed in its repo
 working-tree file holds the expanded `$Id: <blob> $`, which `git hash-object` collapses to the
 committed blob. Its recorded copy of the file round-trips through the same attribute in this
 repository (the `$Id$` stored here expands to the blob it was collapsed from), so the case is
-kept. The full and kept sets each reach the same 1,208 arcs across the predicates, accessors and
-condition functions (546 line, 407 branch, 255 exception).
+kept. The full and kept sets each reach the same 1,233 arcs across the predicates, accessors and
+condition functions (546 line, 408 branch, 279 exception).
 
 The exact-oracle run compared 25,000 inputs at seed 20261209 with zero mismatches; 21,182 were in
 the two P5f phases, and the inputs vary the marker (CRLF, CR, a BOM, upper case), the checklist
 (CR, a BOM) and the layout's case. With no pending row the oracle is the original catalogue.
 
-Both case sets kill the same 90 of the 104 Rust mutants (`mutants.py`): this slice's 58 and the
-46 of the cross-review. The value-level ones (`val-*`) also edit the callees and shared code the
+Both case sets kill the same 95 of the 107 Rust mutants (`mutants.py`): this slice's 58 and the
+49 of the cross-review. The value-level ones (`val-*`) also edit the callees and shared code the
 rows read: the consumed marker's match (empty, case-folded, by prefix, unstripped, a BOM
 stripped), the checkpoint status (case-folded, trimmed), an empty checklist or findings file
 taken for none, the id taken from the item's `work_item_id` field instead of the state key (the
@@ -3031,10 +3047,13 @@ value: the registry "met", the approval "current", the identity the anchor's) an
 checklist test following no symlink, `hash-object --no-filters`, `exists` for `is_file`, the
 remedies' id from the item field at rows 38c, 38g and 38i, and the texts). The id-field cases
 (`id-field-other-row-38c` with a registry that declares the field's id, `-row-38g-human`,
-`-row-38i`), `checklist-symlink`, `checklist-filter-normalizes`, `findings-directory` and the
-`flow-head-nul`/`base-commit-nul` controls kill them.
+`-row-38i`), `checklist-symlink`, `checklist-filter-normalizes`, `findings-directory`, the
+identity-site pins and the `flow-head-nul`/`base-commit-nul` controls kill them. Three more test
+the mark's over-catch: a `JSONDecodeError` or the integer digit limit's `ValueError` marked, and
+any attribute taken for the mark (the `UnicodeDecodeError` carries one); the `control-*` cases
+kill them.
 
-Fourteen are equivalent (`mutants.py`, `EQUIVALENT`):
+Eleven are equivalent (`mutants.py`, `EQUIVALENT`):
 - `functional-ignore-base`, `base-ok-or`, `functional-ignore-already-passed`: the registry guard
   has established terminality before 38e, and the evaluator makes functional evidence obtainable
   only with a current technical approval and an unmet functional requirement.
@@ -3044,16 +3063,23 @@ Fourteen are equivalent (`mutants.py`, `EQUIVALENT`):
   `functional_flows_passed`.
 - `wf-json-unmarked`, `wf-drop-d008`: the three re-raise sites reach the readers only, and the
   identity's canonical projection has a fixed depth, so no writer refusal reaches them.
-- `rr-identity-dropped`, `rr-identity-anchor`: no refusal reaches the identity site that
-  `approval_is_current` did not raise first.
-- `rr-registry-after-approval`: the order differs only when both files refuse.
 - `r38d-causes-unsorted`: the actionable causes arrive distinct and sorted.
 - `req-first-not-last`: requirement ids are unique in an evaluation.
 - `met-truthy-strict`: `met` is always a `bool`.
 - `r38h-after-query-only-if-pending`: `satisfiable_after_query` implies `pending_query`.
-- `pr-remedy-id-from-field`: with the field another id the technical approval is not current, so
-  the automatic rows 38f and 38g that name this remedy are not reached
-  (`id-field-other-pr-pending` and `-pr-approval` answer 38i).
+- `pr-remedy-id-from-field`: rows 38f and 38g automatic, which name this remedy, need
+  `functional_flows_passed` met. With the item's field another id than its state key, a flow is
+  current only if its identity under the key equals the anchor's, while a current approval needs
+  the identity under the field; the two projections differ in `work_item_id`, so both cannot hold
+  (`id-field-other-pr-pending` and `-pr-approval` answer 38i), and with the field equal to the key
+  the mutant changes nothing.
+
+One survivor is not equivalent and is accepted (`ACCEPTED`): `rr-registry-after-approval` reports
+the declarations' refusal instead of the registry's when both files refuse with different texts
+(a registry float and declarations nested 1,001 levels, say). Both answers fail closed where
+Python answers, and the order matters only between two refusals of the port's domain, so it is
+not pinned. `rr-identity-dropped` and `rr-identity-anchor` (the latter fail-open: the refusal
+would count a stale flow as passed) are killed by the identity-site pins.
 
 Run the evidence from the repo root with `CARGO_BUILD_JOBS=4`, `TMPDIR` set to a private
 directory under the scratch directory, and the parity shim and CLI built with

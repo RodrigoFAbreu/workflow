@@ -12,7 +12,7 @@ import subprocess
 import sys
 
 import fixture as f
-from mutants import EQUIVALENT, MUTANTS, mutate
+from mutants import ACCEPTED, EQUIVALENT, MUTANTS, mutate
 
 
 
@@ -69,7 +69,7 @@ def main(cases, scratch, out, only):
             out.write_text(json.dumps(results, indent=2))
         finally:
             src.write_text(clean)
-    unexpected = [name for name, ids in results.items() if not ids and name not in EQUIVALENT]
+    unexpected = [name for name, ids in results.items() if not ids and name not in EQUIVALENT | ACCEPTED]
     if unexpected:
         print("unexpected survivors:", unexpected, file=sys.stderr)
     return bool(unexpected)
