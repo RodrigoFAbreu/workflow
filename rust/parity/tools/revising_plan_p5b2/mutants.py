@@ -1,5 +1,6 @@
 """(name, file, old, new) mutants of the slice P5b-2 Rust sources (`protocol_rows_p5b2.rs`, the shim
-op `protocol_ops_p5b2.rs`). Structural: the row order (the table's predicates swapped), the binding
+op `protocol_ops_p5b2.rs`) and of the `Context::fb` these rows call (slice P5c's, in
+`protocol_rows_p5c.rs`, since the merge that dropped P5b-2's own copy). Structural: the row order (the table's predicates swapped), the binding
 mode and stage, the memo bypassed (each call made directly, not through `ctx.call`), the declared
 classes leaking (a kind ignored, every refused binding taken for a guard), a wrong unconditional row,
 the outcome mapping (`mode`, `binding`, the rows' tests), attribute loss (`binding`, `bundle_id`), the
@@ -12,6 +13,7 @@ by prefix, an empty feedback taken for an absent one, any `OSError` taken for an
 `rust-missing`). The Rust tests kill them: `protocol_rows`'s `every_row_is_ported_or_pending_exactly_once`
 and `tests/protocol_next_boundary.rs`."""
 R = "rust/crates/workflow-core/src/protocol_rows_p5b2.rs"
+F = "rust/crates/workflow-core/src/protocol_rows_p5c.rs"
 O = "rust/crates/workflow-core/src/protocol_ops_p5b2.rs"
 RT = "rust/crates/workflow-core/src/protocol_rows.rs"
 M = [
@@ -36,8 +38,8 @@ M = [
     ("acceptance-status-null", R, "        let status = py_getitem(&publication, &Value::from(\"status\"))?;", "        let status = Value::Null;"),
     ("no-text-goes-on", R, "        Value::Null => return Ok(outcome),", "        Value::Null => String::new(),"),
     # -- the memo bypassed: each call made directly
-    ("memo-bypass-fb", R, "        Ok(self\n            .call(k::_PARSER, None, |ctx| {\n                feedback_view(\n                    ctx.repo_root,\n                    ctx.work_item_id.as_deref().unwrap_or_default(),\n                )\n            })?\n            .value)",
-     "        feedback_view(self.repo_root, self.work_item_id.as_deref().unwrap_or_default()).map_err(Stop::Raised)"),
+    ("memo-bypass-fb", F, "        Ok(self\n            .call(k::_PARSER, None, |ctx| {",
+     "        let row_key = self.row_id.clone();\n        Ok(self\n            .call(k::_PARSER, row_key.as_deref(), |ctx| {"),
     ("memo-bypass-acceptance", R, "    let accepted = ctx.call(\"assert_apply_plan_review_feedback\", None, |ctx| {",
      "    let row_key = ctx.row_id.clone();\n    let accepted = ctx.call(\"assert_apply_plan_review_feedback\", row_key.as_deref(), |ctx| {"),
     ("memo-bypass-binding", R, "    if accepted.value.as_str() == Some(\"bundle\") {\n        outcome.binding = Some(\n            ctx.call(\"assert_apply_review_feedback_binding\", None, |ctx| {",
@@ -54,8 +56,10 @@ M = [
     ("row-8a-binding-attr-content", R, "    if !py_eq(&attr_value(error, \"binding\"), &Value::from(\"bundle\"))", "    if !py_eq(&attr_value(error, \"binding\"), &Value::from(\"content\"))"),
     ("row-8a-work-item-ignored", R, "        || !py_eq(&field(&fields, \"work_item\")?, &id)\n", "        || false\n"),
     ("row-8a-work-item-inverted", R, "        || !py_eq(&field(&fields, \"work_item\")?, &id)\n", "        || py_eq(&field(&fields, \"work_item\")?, &id)\n"),
-    ("present-ignores-work-item", R, "            Some(named) => py_eq(named, &Value::from(work_item_id)),", "            Some(_named) => true,"),
-    ("present-always", R, "    let present = text.is_some()\n        &&", "    let present = true\n        &&"),
+    ("present-ignores-work-item", F, "let present = text.is_some() && (named.is_null() || named.as_str() == Some(id));",
+     "let present = text.is_some() && (named.is_null() || true);"),
+    ("present-always", F, "let present = text.is_some() && (named.is_null() || named.as_str() == Some(id));",
+     "let present = true && (named.is_null() || named.as_str() == Some(id));"),
     # -- attribute loss
     ("attr-bundle-id-lost", R, "    let expected_bundle = attr_value(error, \"bundle_id\");", "    let expected_bundle = Value::Null;"),
     ("attr-optstr-ignored", R, "        Some(Attr::Str(s)) | Some(Attr::OptStr(Some(s))) => Value::String(s.clone()),", "        Some(Attr::Str(s)) => Value::String(s.clone()),"),
@@ -68,24 +72,23 @@ M = [
     ("text-8a-expected-str", R, "        py_repr_value(&expected_bundle),", "        py_str_value(&expected_bundle),"),
     ("text-8-advisory-dropped", R, "            text.push_str(&format!(\" ({})\", py_str_value(&advisory)));", ""),
     ("text-8-binding-fixed", R, "        let mut text = format!(\"the REVISE binds by {}\", py_str_value(&by));", "        let mut text = \"the REVISE binds by content\".to_owned();"),
-    ("text-fb-path-full", R, "    out.insert(\"path\".into(), Value::String(path_text(&path)));", "    out.insert(\"path\".into(), Value::String(path_text(&full)));"),
+    ("text-fb-path-full", F, "let full = py_join(ctx.repo_root, &path);", "let full = py_join(ctx.repo_root, &path);\n                let path = full.clone();"),
     ("alternatives-8a-none", R, "        Match::new(\"review_feedback_unbound\", text, Some(remedy))\n            .with_alternatives(vec![withdraw_alt()]),",
      "        Match::new(\"review_feedback_unbound\", text, Some(remedy)),"),
     # -- value-level
-    ("val-work-item-trimmed", R, "            Some(named) => py_eq(named, &Value::from(work_item_id)),",
-     "            Some(named) => named.as_str().map(str::trim) == Some(work_item_id.trim()),"),
-    ("val-work-item-casefold", R, "            Some(named) => py_eq(named, &Value::from(work_item_id)),",
-     "            Some(named) => named.as_str().map(str::to_lowercase) == Some(work_item_id.to_lowercase()),"),
+    ("val-work-item-trimmed", F, "named.as_str() == Some(id)", "named.as_str().map(str::trim) == Some(id.trim())"),
+    ("val-work-item-casefold", F, "named.as_str() == Some(id)", "named.as_str().map(str::to_lowercase) == Some(id.to_lowercase())"),
     ("val-8a-work-item-prefix", R, "        || !py_eq(&field(&fields, \"work_item\")?, &id)\n",
      "        || !field(&fields, \"work_item\")?.as_str().is_some_and(|w| id.as_str().is_some_and(|i| i.starts_with(w)))\n"),
-    ("val-empty-feedback-absent", R, "        Ok(text) => Some(text),", "        Ok(text) => (!text.is_empty()).then_some(text),"),
-    ("val-any-oserror-absent", R, "            if exc.class() != \"FileNotFoundError\" {", "            if exc.class() == \"\" {"),
-    ("val-decode-error-absent", R, "        Err(ReadTextFail::Decode(e)) => return Err(e.into()),", "        Err(ReadTextFail::Decode(_e)) => None,"),
+    ("val-empty-feedback-absent", F, "Ok(text) => Some(text),", "Ok(text) => (!text.is_empty()).then_some(text),"),
+    ("val-any-oserror-absent", F, "Err(ReadTextFail::Os(f)) if f.at_open && f.err.raw_os_error() == Some(2) => {",
+     "Err(ReadTextFail::Os(_f)) if true => {"),
+    ("val-decode-error-absent", F, "Err(ReadTextFail::Decode(e)) => {", "Err(ReadTextFail::Decode(_e)) if true => None,\n                    Err(ReadTextFail::Decode(e)) => {"),
     ("val-or-absent-null", R, "    if py_truthy(&value) {\n        value", "    if !value.is_null() {\n        value"),
     ("val-advisory-null", R, "        if py_truthy(&advisory) {", "        if !advisory.is_null() {"),
 ]
 B = [
-    ("bnd-rows-also-pending", RT, "    (\"10\", \"P5c\"),", "    (\"7a\", \"P5b-2\"),\n    (\"10\", \"P5c\"),"),
+    ("bnd-rows-also-pending", RT, "    (\"16a\", \"P5d\"),", "    (\"7a\", \"P5b-2\"),\n    (\"16a\", \"P5d\"),"),
     ("bnd-pending-falls-to-row-9", RT, "        .unwrap_or(\"unknown\");",
      "        .unwrap_or(\"unknown\");\n    if row_id != \"99\" {\n        return Ok(crate::protocol_rows_p5b2::ROWS[3].1);\n    }"),
 ]

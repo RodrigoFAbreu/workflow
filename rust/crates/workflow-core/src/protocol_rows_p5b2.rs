@@ -1,21 +1,17 @@
 //! Slice P5b-2's catalogue rows of `workflow_protocol.py` (Workflow 2.29.22): the `REVISING_PLAN`
 //! rows 7a (the reviewed bundle cannot be verified), 8 (a REVISE to apply), 8a (a REVISE that binds
 //! to no round) and 9 (no applicable REVISE), lines 1268-1319, with their shared evaluation
-//! `_apply_plan_round` (line 1245) and the `_Context.fb` accessor (line 958).
+//! `_apply_plan_round` (line 1245). The `_Context.fb` accessor (line 958) is slice P5c's
+//! [`Context::fb`].
 //!
 //! Every condition call is native: `plan_review_publication_status` (through P5a's
 //! [`Context::publication`]), `parse_review_feedback_header` (behind `fb`, with
 //! `resolve_feedback_dir`), and the apply binding of slice P5b-1
 //! (`assert_apply_plan_review_feedback`, `assert_apply_review_feedback_binding`). Nothing writes.
 
-use std::path::Path;
-
-use serde_json::{Map, Value};
+use serde_json::Value;
 
 use crate::errors::{Attr, WorkflowError};
-use crate::feedback::parse_review_feedback_header;
-use crate::fingerprint_io::resolve_feedback_dir;
-use crate::protocol_constants as k;
 use crate::protocol_next::{withdraw_alt, CallResult, Context, Match, Stop};
 use crate::protocol_rows::RowFn;
 use crate::pure_state::apply_binding::{
@@ -23,7 +19,6 @@ use crate::pure_state::apply_binding::{
 };
 use crate::pyfmt::conv::py_getitem;
 use crate::pyfmt::ops::py_get;
-use crate::pyfmt::os::{path_text, py_join, read_text, ReadTextFail};
 use crate::pyfmt::{py_eq, py_repr_value, py_str_value, py_truthy};
 use crate::wferr::Error;
 
@@ -38,63 +33,6 @@ pub struct PlanRound {
     pub fb: Value,
     pub mode: Value,
     pub binding: Option<CallResult>,
-}
-
-impl Context<'_> {
-    /// `ctx.fb()`: the verdict parser over the item's `REVIEW_FEEDBACK.md`, resolved by
-    /// `resolve_feedback_dir`, as `{"path", "text", "fields", "present"}` (memoized under the
-    /// parser's name; the row declares no class for it, so any Workflow exception refuses).
-    pub fn fb(&mut self) -> Result<Value, Stop> {
-        Ok(self
-            .call(k::_PARSER, None, |ctx| {
-                feedback_view(
-                    ctx.repo_root,
-                    ctx.work_item_id.as_deref().unwrap_or_default(),
-                )
-            })?
-            .value)
-    }
-}
-
-/// The thunk of `fb`: `resolve_feedback_dir(repo_root, id) / REVIEW_FEEDBACK_FILE`, read with
-/// `read_text()` (an absent file is `None`; any other `OSError` or a decode error propagates),
-/// parsed by `parse_review_feedback_header`; `present` when the text exists and its `Work item:` is
-/// absent or names the item.
-fn feedback_view(repo_root: &Path, work_item_id: &str) -> Result<Value, Error> {
-    let path = py_join(
-        &resolve_feedback_dir(repo_root, work_item_id)?,
-        Path::new(k::REVIEW_FEEDBACK_FILE),
-    );
-    let full = py_join(repo_root, &path);
-    let text = match read_text(&full) {
-        Ok(text) => Some(text),
-        Err(ReadTextFail::Os(fail)) => {
-            let exc = fail.exception(&full);
-            if exc.class() != "FileNotFoundError" {
-                return Err(Error::Workflow(exc));
-            }
-            None
-        }
-        Err(ReadTextFail::Decode(e)) => return Err(e.into()),
-    };
-    let fields: Map<String, Value> = match &text {
-        Some(t) => parse_review_feedback_header(t)
-            .into_iter()
-            .map(|(name, v)| (name.to_owned(), v.map_or(Value::Null, Value::String)))
-            .collect(),
-        None => Map::new(),
-    };
-    let present = text.is_some()
-        && match fields.get("work_item") {
-            None | Some(Value::Null) => true,
-            Some(named) => py_eq(named, &Value::from(work_item_id)),
-        };
-    let mut out = Map::new();
-    out.insert("path".into(), Value::String(path_text(&path)));
-    out.insert("text".into(), text.map_or(Value::Null, Value::String));
-    out.insert("fields".into(), Value::Object(fields));
-    out.insert("present".into(), Value::Bool(present));
-    Ok(Value::Object(out))
 }
 
 /// `_apply_plan_round(ctx)`: rows 7a, 8, 8a and 9's shared evaluation of `/apply-plan-review`'s

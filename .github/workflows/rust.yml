@@ -115,7 +115,9 @@ env:
 jobs:
   changes:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # `parity.py changed` takes most of this job: on a runner, about
+    # 4.5 minutes in December 2026 (12 seconds locally), and every slice adds cases.
+    timeout-minutes: 15
     outputs:
       any: ${{ steps.decide.outputs.any }}
       all: ${{ steps.decide.outputs.all }}

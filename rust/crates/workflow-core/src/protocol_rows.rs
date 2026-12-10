@@ -16,22 +16,13 @@ pub type RowFn = for<'c, 'a> fn(&'c mut Context<'a>) -> Result<Option<Match>, St
 /// The ported rows, one table per slice, in the order the slices landed.
 pub const ROW_TABLES: &[&[(&str, RowFn)]] = &[
     crate::protocol_rows_p5a::ROWS,
+    crate::protocol_rows_p5c::ROWS,
     crate::protocol_rows_p5b2::ROWS,
 ];
 
 /// The rows not ported yet and the slice that ports each (D-023 as amended on 2026-12-08). A
 /// covering row in this table stops `next-action` with `NotImplementedError` naming the slice.
 pub const PENDING_ROWS: &[(&str, &str)] = &[
-    ("10", "P5c"),
-    ("11", "P5c"),
-    ("11a", "P5c"),
-    ("12", "P5c"),
-    ("13", "P5c"),
-    ("14", "P5c"),
-    ("14a", "P5c"),
-    ("14b", "P5c"),
-    ("15", "P5c"),
-    ("16", "P5c"),
     ("16a", "P5d"),
     ("17", "P5d"),
     ("18", "P5d"),
