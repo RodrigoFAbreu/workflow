@@ -2888,34 +2888,59 @@ ran the Rust side. The slice adds no shim op (its cases run P5a's `decide`,
 ### Divergences
 
 No new divergence class; the three registered ones at the JSON files these rows are the first of
-`next-action` to read at their phases. The list is complete: it was found by tracing every
-`json.loads` of the frozen Python while the full corpus ran, by row. Rows 1 to 6 read none of
-these files at `AWAITING_FUNCTIONAL_REVIEW` or `MILESTONE_COMPLETE` (the state read of
-`op_next_action`, slice P3's, comes before any row). The checklist, the findings file and the
-consumed marker are read as text or hashed (no JSON), and the requirements mapping is not read by
-any row of this slice. The Rust readers refuse what Python's `json.loads` reads: a float
-(`DIV-FLOAT`, D-007), a lone surrogate escape (`DIV-LONE-SURROGATE`, D-006) and more than 1,000
-levels (`DIV-NESTING`, D-011); the canonical writer behind the policy digest refuses 128 levels
-(D-008). In every pin the Rust side fails closed (an exception frame at `decide`,
-`internal_error` with exit 1 at the CLI, `state_unreadable` through `op_next_action`); it never
-answers a decision where Python answers one.
+`next-action` to read at their phases. The list is complete in files and in encodings: it was
+found by tracing every `json.loads` of the frozen Python while the full corpus ran, by row, with
+the type of its argument. Rows 1 to 6 read none of these files at `AWAITING_FUNCTIONAL_REVIEW` or
+`MILESTONE_COMPLETE` (the state read of `op_next_action`, slice P3's, comes before any row). The
+checklist, the findings file and the consumed marker are read as text or hashed (no JSON), and
+the requirements mapping is not read by any row of this slice. Two of the files are read as
+bytes, the state file (row 38's layout read) and the artifact declarations: there Python decodes
+an encoded surrogate (the bytes `ED A0 80` in a string or a key) with `surrogatepass`. The Rust
+readers refuse what Python's `json.loads` reads: a float (`DIV-FLOAT`, D-007), a lone surrogate,
+as an escape or as encoded bytes (`DIV-LONE-SURROGATE`, D-006), and more than 1,000 levels
+(`DIV-NESTING`, D-011); the canonical writer behind the policy digest refuses 128 levels (D-008).
+In every pin the Rust side fails closed (an exception frame at `decide` and at the other
+callers' operations, `internal_error` with exit 1 at the CLI, `state_unreadable` through
+`op_next_action`); it never answers a decision where Python answers one.
 
 | site | first read | Python | Rust |
 |---|---|---|---|
-| the state file on disk (the argument clean) | row 38's `resolve_feedback_dir` (the layout read) | row 39 | `ValueError`: an exception frame at `decide` |
+| the state file on disk (the argument clean), escape or bytes | row 38's `resolve_feedback_dir` (the layout read) | row 39 | `ValueError`: an exception frame at `decide` |
 | a state file that is `1.5` or `"\ud800"`, or whose layout is `1.0` | the same | `condition_refused` at row 38 | the reader's `ValueError` |
 | the state file read as the state (`op_next_action`, root `.`) | slice P3's state read, before any row | row 39 or 40 | `ProtocolError` `state_unreadable` |
 | the item's registry, committed and covered by the plan approval | row 38a's `resolve_own_registry_completion_status` | row 39 | `ValueError` at `decide`, `internal_error` at the CLI |
 | the working-tree `GATE_POLICY.json` | `effective_policy`: row 38e's `gate_mode`, or row 38d's with a pull-request fact (either phase) | row 38e or 38d; `UnicodeEncodeError` for a lone surrogate inside an object (the digest) | the same |
 | a committed version of `GATE_POLICY.json` | `effective_policy`'s virtual floor (`observed_file_versions`) | row 38h | the same |
 | the committed state blobs of an adoption's history | `effective_policy`'s history (`_parse_gp`) | row 38h | the same |
-| the artifact declarations, committed and covered by the technical approval | the acceptance evaluation's `approval_is_current` (row 38e), row 38g's `pr_approved_requirements` (a human acceptance), row 38d's `actionable_pr_keys` | row 38e, 38g or 40 | the same |
+| the artifact declarations, committed and covered by the technical approval (escape, float, nesting) | the acceptance evaluation's `approval_is_current` (row 38e), row 38g's `pr_approved_requirements` (a human acceptance), row 38d's `actionable_pr_keys` | row 38e, 38g or 40 | the same |
+| the working-tree artifact declarations with an encoded surrogate in a value or a key (the technical approval stays current: Python hashes the classification, not the file) | the same | row 38e, 38h or 38g | the same |
+| the registry and the declarations, through the acceptance evaluation's other callers | `gate_policy.evaluate_gate("acceptance")`, `acceptance_gate_report` | the evaluation, the report | `ValueError` (the report: `{"raised": "ValueError: ..."}`) |
 
 Python's acceptance evaluation catches any exception of `approval_is_current`, of the registry
 requirement and of a functional record's identity (`except Exception`) and reads it as an unmet
 requirement. The port's refusal of its JSON domain is no Python exception, so those three sites
-of `gate_policy_evidence_git.rs` let it through (`Error::is_parity_domain_refusal`): without
-that the declarations pins answered row 38i instead of failing closed.
+of `gate_policy_evidence_git.rs` let it through. The check is typed, not textual: each reader (of
+text and of bytes) and the canonical writers mark the `ValueError` of a refusal where they raise
+it (`WorkflowError::domain_refusal`, the `__parity_domain_refusal__` attribute; through
+`From<LoadsError>` and `WorkflowError::from_json_error`), and `Error::is_parity_domain_refusal`
+reads the mark, so a `ValueError` Python also raises (an embedded NUL, a bad integer) is still
+swallowed as Python swallows it (`decide-flow-head-nul`, `decide-base-commit-nul` and their
+`evaluate-gate`/`agr` forms pass). Without the re-raise the declarations pins answered row 38i
+instead of failing closed. Two of the marks cannot be reached at these sites, and the check
+covers them anyway: the D-008 writer refusal (the identity's canonical projection has a fixed
+depth), and a refusal at a functional record's identity that `approval_is_current` did not raise
+first (both read the working-tree classification, and a record is checked only with a current
+approval).
+
+The re-raise is not specific to `next-action`. Every caller of the acceptance evaluation now
+raises the refusal where it answered with an unmet requirement before, and where Python answers:
+`gate_policy.evaluate_gate("acceptance")`, `acceptance_gate_report` (its frame holds the raised
+error), `assert_acceptance_evidence_current` and, through it, `apply_acceptance_satisfaction` and
+`/satisfy-gate acceptance`, and the acceptance stage of `build_policy_approval_record` and
+`assert_policy_still_satisfied`. The first two are pinned (`protocol-p5f-evaluate-gate-*` and
+`protocol-p5f-agr-*`: the registry with a float and with 1,001 levels, which is the only way to
+reach the registry site, since row 38a refuses first in `next-action`; the declarations with a
+float and with an encoded surrogate); the others call the same evaluation.
 
 The state file's divergence through the CLI is pinned by `op` cases, not CLI cases: the Rust
 CLI's `state_unreadable` names the file by its absolute path. The other sites are CLI cases too:
@@ -2923,25 +2948,30 @@ neither side's output holds an absolute path there. Both sides agree at 900 and 
 state file, at 128 in the registry and the declarations and at 127 in the policy, and on an
 integer member of the state file read by `op_next_action` (the boundary cases that pass).
 
-Pinned by 42 cases with `expected-rust/`:
+Pinned by 61 cases with `expected-rust/`:
 
-- `DIV-FLOAT` (23): `protocol-p5f-decide-state-file-{float,nan,exponent,top-level-float,
+- `DIV-FLOAT` (27): `protocol-p5f-decide-state-file-{float,nan,exponent,top-level-float,
   layout-float}-divergence`, `protocol-p5f-op-next-action-state-file-float{,-complete}-divergence`,
   `protocol-p5f-{decide,e2e}-registry-float-divergence`, `protocol-p5f-decide-policy-{float,nan,
   exponent,float-pr-query,float-complete}-divergence`, `protocol-p5f-e2e-policy-float-divergence`,
   `protocol-p5f-{decide,e2e}-policy-committed-version-float-divergence`,
   `protocol-p5f-{decide,e2e}-policy-history-state-float-divergence`,
   `protocol-p5f-{decide,e2e}-artifacts-float-divergence`,
-  `protocol-p5f-decide-artifacts-float-{human-pr,complete}-divergence`.
-- `DIV-LONE-SURROGATE` (10): `protocol-p5f-decide-state-file-{lone-surrogate,lone-surrogate-key,
-  top-level-lone-surrogate}-divergence`, `protocol-p5f-{decide,e2e}-registry-lone-surrogate-divergence`,
+  `protocol-p5f-decide-artifacts-float-{human-pr,complete}-divergence`,
+  `protocol-p5f-{evaluate-gate,agr}-{registry,artifacts}-float-divergence`.
+- `DIV-LONE-SURROGATE` (23): `protocol-p5f-decide-state-file-{lone-surrogate,lone-surrogate-key,
+  top-level-lone-surrogate,bytes-surrogate}-divergence`,
+  `protocol-p5f-{decide,e2e}-registry-lone-surrogate-divergence`,
   `protocol-p5f-decide-policy-lone-surrogate-divergence`,
   `protocol-p5f-{decide,e2e}-policy-lone-surrogate-top-level-string-divergence`,
-  `protocol-p5f-{decide,e2e}-artifacts-lone-surrogate-divergence`.
-- `DIV-NESTING` (9): `protocol-p5f-decide-state-file-nesting-1001-levels-divergence`,
+  `protocol-p5f-{decide,e2e}-artifacts-lone-surrogate-divergence`,
+  `protocol-p5f-{decide,e2e}-artifacts-bytes-surrogate{,-flow,-flow-stored,-key,-human-pr}-divergence`,
+  `protocol-p5f-{evaluate-gate,agr}-artifacts-bytes-surrogate-divergence`.
+- `DIV-NESTING` (11): `protocol-p5f-decide-state-file-nesting-1001-levels-divergence`,
   `protocol-p5f-{decide,e2e}-registry-nesting-1001-levels-divergence`,
   `protocol-p5f-{decide,e2e}-policy-nesting-{128,1001}-levels-divergence`,
-  `protocol-p5f-{decide,e2e}-artifacts-nesting-1001-levels-divergence`.
+  `protocol-p5f-{decide,e2e}-artifacts-nesting-1001-levels-divergence`,
+  `protocol-p5f-{evaluate-gate,agr}-registry-nesting-1001-levels-divergence`.
 
 The acceptance helpers also have branches for other gates and non-production injected values.
 With a stable repository, 38a–38c guard the checkpoint requirement before the acceptance
@@ -2966,35 +2996,64 @@ writer exercised by `TestFunctionalRows`.
 
 ### P5f parity evidence
 
-The full generated corpus has 381 cases: 339 PASS and the 42 pins DIVERGED. The trim keeps 281
-(212 decide, 42 catalogue evaluations, nine state-file reads and 18 CLI runs). By rule it keeps
-the pair matrix, the CLI and `op` cases, every pin, every case with a chmod map or an input that
-is a symbolic link, empty or not UTF-8, and every case whose label carries a value-level token
-(`flat`, `lowercase`, `uppercase`, `crlf`, `cr`, `bom`, `empty`, `int`, `null`, `absent`,
-`padded`, `space`, `prefix`, `nul`); then the first case of each output template, the cases
-the measured arcs need and a witness for every killed mutant. `checklist-filter-normalizes`
-stays in the full set only: its `.gitattributes` would also normalize the recorded files in this
-repository. The full and kept sets each reach the same 1,195 arcs across the predicates,
-accessors and condition functions (540 line, 404 branch, 251 exception).
+The full generated corpus has 414 cases: 353 PASS and the 61 pins DIVERGED. The trim keeps 315
+(227 decide, 42 catalogue evaluations, nine state-file reads, 23 CLI runs, seven
+`evaluate_gate("acceptance")` and seven `acceptance_gate_report` cases). By rule it keeps the pair
+matrix, the CLI, `op`, `evaluate-gate` and `agr` cases, every pin, every case with a chmod map or
+an input that is a symbolic link, empty, not UTF-8 or a directory where a file is expected
+(`findings-directory`), and every case whose label carries a value-level token (`flat`,
+`lowercase`, `uppercase`, `crlf`, `cr`, `bom`, `empty`, `int`, `null`, `absent`, `padded`,
+`space`, `prefix`, `nul`); then the first case of each output template, the cases the measured
+arcs need and a witness for every killed mutant. `checklist-filter-normalizes` gives the
+checklist the `ident` attribute through a `.gitattributes` committed in its repository spec: the
+working-tree file holds the expanded `$Id: <blob> $`, which `git hash-object` collapses to the
+committed blob. Its recorded copy of the file round-trips through the same attribute in this
+repository (the `$Id$` stored here expands to the blob it was collapsed from), so the case is
+kept. The full and kept sets each reach the same 1,208 arcs across the predicates, accessors and
+condition functions (546 line, 407 branch, 255 exception).
 
 The exact-oracle run compared 25,000 inputs at seed 20261209 with zero mismatches; 21,182 were in
 the two P5f phases, and the inputs vary the marker (CRLF, CR, a BOM, upper case), the checklist
 (CR, a BOM) and the layout's case. With no pending row the oracle is the original catalogue.
 
-Both case sets kill the same 55 of the 58 Rust mutants (`mutants.py`). The 24 value-level ones
-(`val-*`) also edit the callees and shared code the rows read: the consumed marker's match
-(empty, case-folded, by prefix, unstripped, a BOM stripped), the checkpoint status (case-folded,
-trimmed), an empty checklist or findings file taken for none, the id taken from the item's
-`work_item_id` field instead of the state key (the argument's item, and the item of the state
-file on disk the layout is read from), the snapshot reading this slice's registry memo, row 38d
-yielding to completion, and the checklist blob and revision compared loosely; another mutant
-drops the lowering from slice P5c's `policy_object`, which these rows share. Three are equivalent on a stable repository. Two remove the base
-check or the already-passed check from 38e: the registry guard has established terminality
-before 38e, and the evaluator makes functional evidence obtainable only with a current technical
-approval and an unmet functional requirement. The third answers a missing requirement as unmet
-instead of `KeyError`: `evaluate_gate` and `gate_mode` read the same working tree, history and
-state argument, so they agree on the mode, and an automatic acceptance evaluation always carries
-`checkpoints_complete`, `technical_approval_current` and `functional_flows_passed`.
+Both case sets kill the same 90 of the 104 Rust mutants (`mutants.py`): this slice's 58 and the
+46 of the cross-review. The value-level ones (`val-*`) also edit the callees and shared code the
+rows read: the consumed marker's match (empty, case-folded, by prefix, unstripped, a BOM
+stripped), the checkpoint status (case-folded, trimmed), an empty checklist or findings file
+taken for none, the id taken from the item's `work_item_id` field instead of the state key (the
+argument's item, and the item of the state file on disk the layout is read from), the snapshot
+reading this slice's registry memo, row 38d yielding to completion, and the checklist blob and
+revision compared loosely; another mutant drops the lowering from slice P5c's `policy_object`,
+which these rows share. The cross-review's mutants edit the typed matcher (never, any
+`ValueError`, any class, the readers' or the writers' mark dropped, the attribute test
+replaced by the message), the three re-raise sites (dropped, raising everything, a fail-open
+value: the registry "met", the approval "current", the identity the anchor's) and the rows (the
+checklist test following no symlink, `hash-object --no-filters`, `exists` for `is_file`, the
+remedies' id from the item field at rows 38c, 38g and 38i, and the texts). The id-field cases
+(`id-field-other-row-38c` with a registry that declares the field's id, `-row-38g-human`,
+`-row-38i`), `checklist-symlink`, `checklist-filter-normalizes`, `findings-directory` and the
+`flow-head-nul`/`base-commit-nul` controls kill them.
+
+Fourteen are equivalent (`mutants.py`, `EQUIVALENT`):
+- `functional-ignore-base`, `base-ok-or`, `functional-ignore-already-passed`: the registry guard
+  has established terminality before 38e, and the evaluator makes functional evidence obtainable
+  only with a current technical approval and an unmet functional requirement.
+- `val-acceptance-missing-requirement-unmet`: `evaluate_gate` and `gate_mode` read the same
+  working tree, history and state argument, so they agree on the mode, and an automatic
+  acceptance evaluation always carries `checkpoints_complete`, `technical_approval_current` and
+  `functional_flows_passed`.
+- `wf-json-unmarked`, `wf-drop-d008`: the three re-raise sites reach the readers only, and the
+  identity's canonical projection has a fixed depth, so no writer refusal reaches them.
+- `rr-identity-dropped`, `rr-identity-anchor`: no refusal reaches the identity site that
+  `approval_is_current` did not raise first.
+- `rr-registry-after-approval`: the order differs only when both files refuse.
+- `r38d-causes-unsorted`: the actionable causes arrive distinct and sorted.
+- `req-first-not-last`: requirement ids are unique in an evaluation.
+- `met-truthy-strict`: `met` is always a `bool`.
+- `r38h-after-query-only-if-pending`: `satisfiable_after_query` implies `pending_query`.
+- `pr-remedy-id-from-field`: with the field another id the technical approval is not current, so
+  the automatic rows 38f and 38g that name this remedy are not reached
+  (`id-field-other-pr-pending` and `-pr-approval` answer 38i).
 
 Run the evidence from the repo root with `CARGO_BUILD_JOBS=4`, `TMPDIR` set to a private
 directory under the scratch directory, and the parity shim and CLI built with

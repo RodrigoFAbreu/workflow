@@ -376,7 +376,7 @@ pub fn state_lock<T>(
 /// `_serialize_state(state)` (line 1934): `json.dumps(state, indent=2,
 /// ensure_ascii=False) + "\n"` as UTF-8, through the D-008 canonical writer.
 pub fn serialize_state(state: &Value) -> Result<Vec<u8>, WorkflowError> {
-    canonical_state_bytes(state).map_err(|e| WorkflowError::builtin("ValueError", e.to_string()))
+    canonical_state_bytes(state).map_err(|e| WorkflowError::from_json_error(&e))
 }
 
 /// `_publish_state_file(full_path, state)` (line 1966). Crash safety: the target

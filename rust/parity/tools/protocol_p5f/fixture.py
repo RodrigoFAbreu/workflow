@@ -30,6 +30,7 @@ REG = "docs/ai-workflow/registry/wi-registry.json"
 MAPPING = "docs/ai-workflow/requirements/wi-mapping.json"
 POLICY = "docs/ai-workflow/GATE_POLICY.json"
 CHECKLIST = ws.FUNCTIONAL_CHECKLIST_PATH
+DECLARATIONS = fp.artifacts_path_for_work_item(WI).as_posix()
 REVIEW = ".ai-review/wi/feedback/FUNCTIONAL_REVIEW.md"
 MARKER = ".ai-review/wi/feedback/FUNCTIONAL_REVIEW.consumed"
 REJECTED = ".ai-review/wi/REJECTED"
@@ -60,6 +61,12 @@ def with_key(text, lit):
     return json.dumps(json.loads(text), indent=2, ensure_ascii=False)[:-2] + ',\n  "x": ' + lit + "\n}\n"
 
 
+def with_key_bytes(text, raw):
+    """`with_key(text, ...)` as bytes, the key `"x"` holding the JSON string whose UTF-8 is `raw`
+    (bytes Python decodes with surrogatepass)."""
+    return with_key(text, '"@"').encode().replace(b'"@"', b'"' + raw + b'"')
+
+
 def put(root, rel, content):
     path = root / rel
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -70,12 +77,12 @@ def put(root, rel, content):
 
 
 @functools.lru_cache(maxsize=None)
-def fixture(registry="terminal", history="current", registry_key=None, declarations_key=None):
+def fixture(registry="terminal", history="current", registry_key=None, declarations_key=None, registry_item=WI):
     """`registry_key` and `declarations_key` add the key `"x"` with that JSON literal to the
     committed registry and artifact declarations, so the plan approval and the technical
-    approval cover the file that holds it."""
+    approval cover the file that holds it. `registry_item` is the item the registry declares."""
     registry_rows = [] if registry == "none" else [{"id": "C1", "depends_on": ["C2"] if registry == "blocked" else []}]
-    registry_text = dumps(h.base_registry(checkpoints=registry_rows))
+    registry_text = dumps(h.base_registry(registry_item, checkpoints=registry_rows))
     if registry_key is not None:
         registry_text = with_key(registry_text, registry_key)
     declarations = ws.generate_artifacts_declarations(WI, PLAN, REG, MAPPING, work_item_type="process")

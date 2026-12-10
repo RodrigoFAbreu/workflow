@@ -920,6 +920,9 @@ fn acceptance_functional(
             .and_then(|head| identity_at(cx, repo_root, work_item_id, work_item, head))
         {
             Ok(identity) => Some(identity),
+            // No refusal reaches this arm that `approval_is_current` did not already raise: both
+            // read the working-tree classification, and a record is checked only with a current
+            // approval. It stays so that the site cannot turn one into a stale flow.
             Err(e) if e.is_parity_domain_refusal() => return Err(e),
             Err(_) => None,
         };

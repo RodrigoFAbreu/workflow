@@ -15,6 +15,9 @@ FUNCS = {
     "decide": ("p5a_decide", "protocol.decide"),
     "evaluate": ("p5a_evaluate_catalogue", "protocol.evaluate_catalogue"),
     "op-next-action": ("p5a_op_next_action", "protocol.op_next_action"),
+    # the acceptance evaluation's other callers (B2 of the cross-review: the re-raise reaches them)
+    "evaluate-gate": ("gp3_evaluate_gate", "gate_policy.evaluate_gate"),
+    "agr": ("g5g3_acceptance_gate_report", "git.acceptance_gate_report"),
 }
 CASES = []
 
@@ -26,8 +29,8 @@ def file_content(value):
 def add(name, version="2.2", *, phase=f.AFR, registry="terminal", history="current", files=None,
         changes=None, disk=None, transform=None, acceptance=None, adopted=None, flow=None, stored=None,
         reported=None, applied=(), family="decide", chmod=None, state_file=True, expect=None,
-        registry_key=None, declarations_key=None, disk_text=None, defect=None):
-    keys = dict(registry_key=registry_key, declarations_key=declarations_key)
+        registry_key=None, declarations_key=None, disk_text=None, defect=None, registry_item=f.WI):
+    keys = dict(registry_key=registry_key, declarations_key=declarations_key, registry_item=registry_item)
     spec, state, labels = f.state_for(version, phase, registry, history, **keys)
     item = state["work_items"][f.WI]
     files = dict(files or {})
@@ -82,6 +85,8 @@ def add(name, version="2.2", *, phase=f.AFR, registry="terminal", history="curre
     else:
         py, rs = FUNCS[family]
         args = [".", state, f.WI] if family != "op-next-action" else [".", f.WI, None]
+        if family == "evaluate-gate":
+            args.append("acceptance")
         case.update(kind="function", function={"python": f"parity_wrappers.{py}", "rust_op": rs,
                     "rust_shim": ["{RUST_TARGET}/workflow-core-parity-shim"]}, args=args, kwargs={})
     if chmod:
@@ -142,10 +147,24 @@ def checklist_cases():
         ("invalid-utf8", dict(files={f.CHECKLIST: b"\xff"})),
         ("no-file", dict(history="absent")),
         ("hash-failure", dict(chmod={f.CHECKLIST: "0o000"})),
-        ("filter-normalizes", dict(files={".gitattributes": f"{f.CHECKLIST} text eol=lf\n",
-                                        f.CHECKLIST: f.CHECKLIST_TEXT.replace("\n", "\r\n")})),
     ):
         add("checklist-" + name, **opts)
+    # `git hash-object` runs the checkout filters: a committed `.gitattributes` gives the checklist
+    # the `ident` attribute, and the working-tree file holds the expanded `$Id: <blob> $` that the
+    # filter collapses back to the committed blob. The attribute travels in the case's repository
+    # spec, and the recorded copy of the file round-trips through the same attribute in this
+    # repository (its `$Id$` expands to the blob it was collapsed from).
+    ident = f.CHECKLIST_TEXT + "\n<!-- $Id$ -->\n"
+    add("checklist-filter-normalizes", acceptance={"human": True}, expect="39")
+    spec = CASES[-1][0]["repo"]
+    spec["commits"] += [f.checklist(text=ident) | {"id": "checklist-ident"},
+                        {"message": "attributes\n", "files": {".gitattributes": f"{f.CHECKLIST} ident\n"}}]
+    spec.setdefault("unstaged", {})[f.CHECKLIST] = ident.replace("$Id$", f"$Id: {f.blob(ident)} $")
+    # the checklist a symbolic link to a regular file with the committed text (`is_file` follows it)
+    add("checklist-symlink", acceptance={"human": True}, expect="39")
+    case, files, _ = CASES[-1]
+    files[f.CHECKLIST] = ("symlink", "COPY.md")
+    case["cwd_tree"] = True
     # A fixture deletion happens after its last commit.
     add("checklist-deleted", expect="37")
     CASES[-1][0]["repo"]["deleted"] = [f.CHECKLIST]
@@ -480,6 +499,62 @@ def divergence_cases():
         declarations_key="1.5", defect=FLOAT, expect="40")
 
 
+SURROGATE_BYTES = b"\xed\xa0\x80"
+
+
+def fix_round_cases():
+    """The bytes form of D-006 (an encoded surrogate in a file read as bytes), the acceptance
+    evaluation's other callers, and the item id field at the remedies of rows 38c, 38f, 38g, 38i."""
+    spec, _, _ = f.fixture()
+    declarations = {c["id"]: c for c in spec["commits"]}["base"]["files"][f.DECLARATIONS]
+    enc = f.with_key_bytes(declarations, SURROGATE_BYTES)
+    enc_key = f.with_key(declarations, '"@"').encode().replace(b'"x": "@"', b'"' + SURROGATE_BYTES + b'": 1')
+    human_pr = {"human": True, "requires_pr_approved": True}
+    for family in ("decide", "e2e"):
+        add("artifacts-bytes-surrogate-divergence", family=family, files={f.DECLARATIONS: enc},
+            defect=SURROGATE, expect="38e")
+        add("artifacts-bytes-surrogate-flow-divergence", family=family, files={f.DECLARATIONS: enc}, flow={},
+            defect=SURROGATE, expect="38h")
+        add("artifacts-bytes-surrogate-flow-stored-divergence", family=family, files={f.DECLARATIONS: enc},
+            flow={}, stored={}, defect=SURROGATE, expect="38h")
+        add("artifacts-bytes-surrogate-key-divergence", family=family, files={f.DECLARATIONS: enc_key},
+            defect=SURROGATE, expect="38e")
+        add("artifacts-bytes-surrogate-human-pr-divergence", family=family, files={f.DECLARATIONS: enc},
+            stored={}, acceptance=human_pr, defect=SURROGATE, expect="38g")
+    add("state-file-bytes-surrogate-divergence", acceptance={"human": True},
+        disk_text=lambda text: f.with_key_bytes(text, SURROGATE_BYTES), defect=SURROGATE, expect="39")
+
+    def head_nul(item, labels):
+        f.evidence(item)["functional"]["main"]["head"] = "abc\0def"
+
+    # the other callers of the acceptance evaluation, with a refusal (the pins) and with an
+    # exception Python's `except Exception` swallows on both sides (the controls)
+    for family in ("evaluate-gate", "agr"):
+        add("registry-float-divergence", family=family, flow={}, registry_key="1.5", defect=FLOAT)
+        add("registry-nesting-1001-levels-divergence", family=family, flow={}, registry_key=lists(1000),
+            defect=NESTING)
+        add("artifacts-float-divergence", family=family, flow={}, declarations_key="1.5", defect=FLOAT)
+        add("artifacts-bytes-surrogate-divergence", family=family, flow={}, files={f.DECLARATIONS: enc},
+            defect=SURROGATE)
+        add("flow-head-nul", family=family, flow={}, transform=head_nul)
+        add("base-commit-nul", family=family, flow={}, changes={"base_commit": "abc\0def"})
+        add("registry-missing", family=family, flow={}, changes={"registry_path": "missing.json"})
+    add("flow-head-nul", flow={}, transform=head_nul, expect="38e")
+    add("base-commit-nul", flow={}, changes={"base_commit": "abc\0def"})
+    # the remedies name the state key, not the item's `work_item_id` field
+    other = {"work_item_id": "other"}
+    add("id-field-other-row-38c", registry="outstanding", registry_item="other", changes=other, expect="38c")
+    # with the field another id the technical approval is not current, so the automatic rows 38f
+    # and 38g are not reached: these inputs answer 38i
+    add("id-field-other-pr-pending", registry="none", flow={}, stored={"checks": "pending"}, changes=other,
+        expect="38i")
+    add("id-field-other-pr-approval", registry="none", flow={}, stored={}, acceptance={"requires_pr_approved": True},
+        changes=other, expect="38i")
+    add("id-field-other-row-38g-human", registry="none", stored={}, acceptance=human_pr, changes=other,
+        expect="38g")
+    add("id-field-other-row-38i", registry="none", flow={"status": "failed"}, changes=other, expect="38i")
+
+
 def check_recordings(out):
     import json
     from collections import Counter
@@ -501,7 +576,8 @@ def check_recordings(out):
 
 def generate(out, check=False):
     for group in (matrix, checklist_cases, review_cases, registry_cases, acceptance_cases,
-                  policy_source_cases, malformed_evidence_cases, end_to_end, divergence_cases):
+                  policy_source_cases, malformed_evidence_cases, end_to_end, divergence_cases,
+                  fix_round_cases):
         group()
     if check:
         check_recordings(out)

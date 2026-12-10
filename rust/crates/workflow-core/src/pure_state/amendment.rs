@@ -87,7 +87,7 @@ pub fn journal_tokens(journal: &Value) -> Result<Vec<Value>, WorkflowError> {
 /// separators=(",", ":"), ensure_ascii=False).encode("utf-8")`, which is `json::compact_sorted_bytes`
 /// (nesting over 127 levels is the writer's refusal, `DIV-NESTING`).
 pub fn canonical_json_bytes(value: &Value) -> Result<Vec<u8>, WorkflowError> {
-    compact_sorted_bytes(value).map_err(|e| WorkflowError::builtin("ValueError", e.to_string()))
+    compact_sorted_bytes(value).map_err(|e| WorkflowError::from_json_error(&e))
 }
 
 /// `amendment_request_projection_sha256(entry)` (line 7918): the SHA-256 of the canonical JSON of

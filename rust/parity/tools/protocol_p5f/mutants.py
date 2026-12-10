@@ -14,6 +14,10 @@ FG = "crates/workflow-core/src/fingerprint_git.rs"
 FIO = "crates/workflow-core/src/fingerprint_io.rs"
 CK = "crates/workflow-core/src/pure_state/checkpoint.rs"
 NX = "crates/workflow-core/src/protocol_next.rs"
+WF = "crates/workflow-core/src/wferr.rs"
+ER = "crates/workflow-core/src/errors.rs"
+JS = "crates/workflow-core/src/json.rs"
+GPE = "crates/workflow-core/src/gate_policy_evidence_git.rs"
 ITEM_ID = 'ctx.work_item.get("work_item_id").unwrap_or(&Value::Null)'
 
 
@@ -25,6 +29,7 @@ class Mutant:
     new: str
     witnesses: tuple[str, ...]
     path: str = ROWS
+    extra: tuple[tuple[str, str], ...] = ()  # further edits of the same file, each unique in it
 
 
 MUTANTS = [
@@ -157,6 +162,112 @@ MUTANTS = [
     Mutant("val-acceptance-missing-requirement-unmet", "required",
            '        self.requirement(id)\n            .ok_or_else(|| Error::builtin("KeyError", py_repr_str(id)).into())',
            "        Ok(self.requirement(id).unwrap_or(&Value::Null))", ("row-38e", "row-38f")),
+    # -- the cross-review's mutants (PR #392): the typed matcher, the three re-raise sites, the rows
+    Mutant("wf-never", None, "Error::Workflow(e) => e.is_domain_refusal(),",
+           "Error::Workflow(e) => e.is_domain_refusal() && false,", ("divergence",), WF),
+    Mutant("wf-any-valueerror", None, "    pub fn is_parity_domain_refusal(&self) -> bool {\n        match self {",
+           '    pub fn is_parity_domain_refusal(&self) -> bool {\n        if self.class_name() == "ValueError" {\n'
+           '            return true;\n        }\n        match self {',
+           ("flow-head-nul", "base-commit-nul"), WF),
+    Mutant("wf-any-class", None, "Error::Workflow(e) => e.is_domain_refusal(),", "Error::Workflow(_) => true,",
+           ("registry-missing", "flow-head-nul"), WF),
+    Mutant("wf-loads-unmarked", None, 'LoadsError::OutOfDomain(m) => Self::domain_refusal("", m.clone()),',
+           'LoadsError::OutOfDomain(m) => Self::builtin("ValueError", m.clone()),', ("divergence",), ER),
+    Mutant("wf-json-unmarked", None, "Some(decision) => Self::domain_refusal(decision, e.to_string()),",
+           'Some(_) => Self::builtin("ValueError", e.to_string()),', ("divergence",), ER),
+    Mutant("wf-attr-test-dropped", None, "        self.attr(DOMAIN_REFUSAL).is_some()",
+           '        self.class == "ValueError" && self.message.contains("parity domain (D-0")', ("bytes-surrogate",), ER),
+    Mutant("wf-drop-d008", None, 'JsonError::NestingTooDeep => Some("D-008"),', "JsonError::NestingTooDeep => None,",
+           ("nesting-128",), JS),
+    Mutant("rr-registry-dropped", None,
+           "        // a refusal of the port's JSON domain is no Python exception: it fails closed\n        Err(e) if e.is_parity_domain_refusal() => return Err(e),\n",
+           "", ("registry-float", "registry-nesting"), GPE),
+    Mutant("rr-registry-all", None,
+           "        // a refusal of the port's JSON domain is no Python exception: it fails closed\n        Err(e) if e.is_parity_domain_refusal() => return Err(e),\n",
+           "        Err(e) => return Err(e),\n", ("registry-missing",), GPE),
+    Mutant("rr-registry-met", None,
+           "        // a refusal of the port's JSON domain is no Python exception: it fails closed\n        Err(e) if e.is_parity_domain_refusal() => return Err(e),\n",
+           '        Err(e) if e.is_parity_domain_refusal() => req("checkpoints_complete", true, '
+           '"every checkpoint of the item\'s own registry is COMPLETE".to_owned()),\n',
+           ("registry-float", "registry-nesting"), GPE),
+    Mutant("rr-registry-after-approval", None,
+           "    let mut requirements = vec![acceptance_registry_requirement(cx, repo_root, work_item)?];",
+           "    let registry_req = acceptance_registry_requirement(cx, repo_root, work_item);\n"
+           "    let mut requirements = Vec::new();", ("registry-",), GPE,
+           (("    let approval = get(work_item, \"technical_approval\")?;\n    requirements.push(req(",
+             "    requirements.push(registry_req?);\n    let approval = get(work_item, \"technical_approval\")?;\n"
+             "    requirements.push(req("),)),
+    Mutant("rr-identity-dropped", None, "            Err(e) if e.is_parity_domain_refusal() => return Err(e),\n            Err(_) => None,",
+           "            Err(_) => None,", ("divergence",), GPE),
+    Mutant("rr-identity-all", None, "            Err(e) if e.is_parity_domain_refusal() => return Err(e),\n            Err(_) => None,",
+           "            Err(e) => return Err(e),", ("flow-head-nul",), GPE),
+    Mutant("rr-identity-anchor", None, "            Err(e) if e.is_parity_domain_refusal() => return Err(e),\n            Err(_) => None,",
+           '            Err(e) if e.is_parity_domain_refusal() => anchor["identity"].as_str().map(str::to_owned),\n'
+           "            Err(_) => None,", ("divergence",), GPE),
+    Mutant("rr-approval-dropped", None, "        Err(e) if e.is_parity_domain_refusal() => return Err(e),\n        Err(_) => false,", "        Err(_) => false,",
+           ("artifacts-",), GPE),
+    Mutant("rr-approval-all", None, "        Err(e) if e.is_parity_domain_refusal() => return Err(e),\n        Err(_) => false,", "        Err(e) => return Err(e),",
+           ("base-commit-nul",), GPE),
+    Mutant("rr-approval-true", None, "        Err(e) if e.is_parity_domain_refusal() => return Err(e),\n        Err(_) => false,",
+           "        Err(e) if e.is_parity_domain_refusal() => true,\n        Err(_) => false,", ("artifacts-",), GPE),
+    Mutant("r37-blob-vs-commit", "row_37", '.as_deref() == evidence["blob"].as_str()',
+           '.as_deref() == evidence["commit_sha"].as_str()', ("checklist-",)),
+    Mutant("r37-plan-revision", "row_37", 'py_get(&ctx.work_item, "implementation_revision")',
+           'py_get(&ctx.work_item, "plan_revision")', ("checklist-revision",)),
+    Mutant("r37-unstripped-blob", "worktree_blob", "Ok((output.returncode == 0).then(|| py_strip(&text).to_owned()))",
+           "Ok((output.returncode == 0).then(|| text.clone()))", ("pair-afr",)),
+    Mutant("r37-head-is-base", "row_37", '                    &base,\n                    "HEAD",',
+           '                    &base,\n                    &base,', ("pair-afr",)),
+    Mutant("r37-no-filters", "worktree_blob", '["git", "hash-object", "--", rel_path]',
+           '["git", "hash-object", "--no-filters", "--", rel_path]', ("checklist-filter-normalizes",)),
+    Mutant("r37-file-nofollow", "worktree_blob", "    if !py_is_file(&py_join(ctx.repo_root, Path::new(rel_path))) {",
+           "    if !std::fs::symlink_metadata(py_join(ctx.repo_root, Path::new(rel_path))).is_ok_and(|m| m.is_file()) {",
+           ("checklist-symlink",)),
+    Mutant("r38-exists-not-file", "row_38", "if !py_is_file(&py_join(ctx.repo_root, &path)) {",
+           "if !py_join(ctx.repo_root, &path).exists() {", ("findings-directory",)),
+    Mutant("r38-file-nofollow", "row_38", "if !py_is_file(&py_join(ctx.repo_root, &path)) {",
+           "if !std::fs::symlink_metadata(py_join(ctx.repo_root, &path)).is_ok_and(|m| m.is_file()) {",
+           ("findings-symlink",)),
+    Mutant("r38a-remedy-repr", "row_38a", "                py_str_value(path)\n",
+           "                crate::pyfmt::py_repr_value(path)\n", ("registry-path",)),
+    Mutant("r38a-drift-no-error-text", "row_38a", "                error.message()\n", "                error.class_name()\n",
+           ("registry-plan-drift",)),
+    Mutant("r38a-registry-path-from-key", "row_38a", 'py_get(&ctx.work_item, "registry_path")',
+           'py_get(&ctx.work_item, "mapping_path")', ("registry-path",)),
+    Mutant("r38b-outstanding-repr", "row_38b", "    let outstanding = py_str_value(&completion[1]);",
+           "    let outstanding = crate::pyfmt::py_repr_value(&completion[1]);", ("row-38b",)),
+    Mutant("r38c-id-from-field", "row_38c", "    let id = py_str_value(&ctx.work_item_id_value());",
+           "    let id = py_str_value(ctx.work_item.get(\"work_item_id\").unwrap_or(&Value::Null));", ("id-field-other-row-38c",)),
+    Mutant("r38d-causes-unsorted", "row_38d", ".collect::<BTreeSet<_>>()", ".collect::<Vec<_>>()", ("both-causes",)),
+    Mutant("r38d-policy-human", "row_38d", 'ctx.policy_object("pr_review", "automatic")',
+           'ctx.policy_object("pr_review", "human")', ("pair-complete",)),
+    Mutant("r38g-reported-null-pending", "stored_pr_not_pending", "        && (reported.is_null()\n",
+           "        && (!reported.is_null()\n", ("acceptance-human",)),
+    Mutant("r38e-obtainable-pr", "row_38e", '!acceptance.obtainable("functional_evidence")',
+           '!acceptance.obtainable("pr_review_result")', ("row-38e",)),
+    Mutant("r38f-drop-ci", "row_38f", '["pr_fact_current", "ci_green"]', '["pr_fact_current"]', ("ci-pending",)),
+    Mutant("r38f-order-swapped", "row_38f", '["pr_fact_current", "ci_green"]', '["ci_green", "pr_fact_current"]',
+           ("acceptance-no-open-pr", "acceptance-missing-pr")),
+    Mutant("r38g-approved-inverted", "row_38g", "    if met(approved)\n", "    if !met(approved)\n", ("approval",)),
+    Mutant("r38g-human-id-from-field", "row_38g", "        let id = py_str_value(&ctx.work_item_id_value());",
+           "        let id = py_str_value(ctx.work_item.get(\"work_item_id\").unwrap_or(&Value::Null));", ("id-field-other-row-38g-human",)),
+    Mutant("r38h-suffix-inverted", "row_38h", "    let suffix = if acceptance.pending_query() {",
+           "    let suffix = if !acceptance.pending_query() {", ("row-38h",)),
+    Mutant("r38h-after-query-only-if-pending", "row_38h",
+           '        || py_truthy(&acceptance.evaluation["satisfiable_after_query"]))',
+           '        || (acceptance.pending_query() && py_truthy(&acceptance.evaluation["satisfiable_after_query"])))',
+           ("row-38h",)),
+    Mutant("r38i-id-from-field", "row_38i", "    let id = py_str_value(&ctx.work_item_id_value());",
+           "    let id = py_str_value(ctx.work_item.get(\"work_item_id\").unwrap_or(&Value::Null));", ("id-field-other",)),
+    Mutant("pr-remedy-id-from-field", "pr_external_remedy", "    let id = py_str_value(&ctx.work_item_id_value());",
+           "    let id = py_str_value(ctx.work_item.get(\"work_item_id\").unwrap_or(&Value::Null));", ("id-field-other",)),
+    Mutant("req-first-not-last", "requirement", "            .iter()\n            .rev()\n",
+           "            .iter()\n", ("pair-afr",)),
+    Mutant("base-ok-or", "base_ok", "            && met(", "            || met(", ("functional-",)),
+    Mutant("r39-alternatives-swapped", None, '["functional.apply_findings", "functional.review.advisory"]',
+           '["functional.review.advisory", "functional.apply_findings"]', ("row-39",)),
+    Mutant("met-truthy-strict", "met", '    py_truthy(&requirement["met"])', '    requirement["met"] == Value::Bool(true)',
+           ("row-38i",)),
 ]
 
 # The earlier automatic evaluator derives functional obtainability only with
@@ -170,13 +281,41 @@ MUTANTS = [
 # state argument, so on a stable repository the two agree, and an automatic acceptance evaluation
 # always carries `checkpoints_complete`, `technical_approval_current` and
 # `functional_flows_passed`: no case can reach the missing requirement.
+#
+# The cross-review's, by the same arguments where they apply:
+# - `wf-json-unmarked`, `wf-drop-d008`: the three re-raise sites reach the readers only (a refusal
+#   arrives as `LoadsError`), and the identity's canonical projection has a fixed depth, so no
+#   writer refusal reaches them; a refusal of the writers elsewhere is not swallowed.
+# - `rr-identity-dropped`, `rr-identity-anchor`: no refusal reaches the identity site that
+#   `approval_is_current` did not already raise (both read the working-tree classification, and a
+#   record is checked only with a current approval).
+# - `rr-registry-after-approval`: the order differs only when both files refuse.
+# - `r38d-causes-unsorted`: `actionable_pr_keys` emits distinct causes already sorted.
+# - `req-first-not-last`: requirement ids are unique in an evaluation.
+# - `base-ok-or`: as `functional-ignore-base`.
+# - `met-truthy-strict`: `met` is always a `bool` (`_req` coerces it).
+# - `r38h-after-query-only-if-pending`: `satisfiable_after_query` implies `pending_query`.
+# - `pr-remedy-id-from-field`: with the field another id the approval is not current, so the
+#   automatic rows 38f and 38g that name this remedy are not reached
+#   (`id-field-other-pr-pending`, `id-field-other-pr-approval` answer 38i).
 EQUIVALENT = {"functional-ignore-base", "functional-ignore-already-passed",
-              "val-acceptance-missing-requirement-unmet"}
+              "val-acceptance-missing-requirement-unmet", "wf-json-unmarked", "wf-drop-d008",
+              "rr-identity-dropped", "rr-identity-anchor", "rr-registry-after-approval", "r38d-causes-unsorted",
+              "req-first-not-last", "base-ok-or", "met-truthy-strict", "r38h-after-query-only-if-pending",
+              "pr-remedy-id-from-field"}
 
 
 def mutate(source, mutant):
-    start = re.search(rf"fn {mutant.where}[(<]", source).start()
-    end = source.find("\n}", start)
+    """Apply the edit inside `fn <where>` (the whole file when `where` is None), then `extra`."""
+    if mutant.where is None:
+        start, end = 0, len(source)
+    else:
+        start = re.search(rf"fn {mutant.where}[(<]", source).start()
+        end = source.find("\n}", start)
     old_body = source[start:end]
     assert old_body.count(mutant.old) == 1, (mutant.name, old_body.count(mutant.old))
-    return source[:start] + old_body.replace(mutant.old, mutant.new) + source[end:]
+    out = source[:start] + old_body.replace(mutant.old, mutant.new) + source[end:]
+    for old, new in mutant.extra:
+        assert out.count(old) == 1, (mutant.name, old)
+        out = out.replace(old, new)
+    return out

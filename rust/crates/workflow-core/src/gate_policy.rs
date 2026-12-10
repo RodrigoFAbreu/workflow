@@ -487,7 +487,7 @@ pub fn resolved_errors(resolved: &Value) -> Vec<String> {
 /// separators=(",", ":"), ensure_ascii=False)` as UTF-8. Nesting deeper than the writer's
 /// limit is refused (DIV-NESTING).
 pub fn canonical_bytes(value: &Value) -> R<Vec<u8>> {
-    compact_sorted_bytes(value).map_err(|e| builtin("ValueError", e.to_string()))
+    compact_sorted_bytes(value).map_err(|e| crate::errors::WorkflowError::from_json_error(&e))
 }
 
 /// `policy_digest(policy)` (line 267): the sha256 of the canonical bytes.
@@ -778,7 +778,7 @@ pub fn floor_record_errors(record: &Value) -> R<Vec<String>> {
 /// the reader's depth): outside the parity domain (DIV-FLOAT, DIV-LONE-SURROGATE, DIV-NESTING),
 /// refused as a `ValueError` with the reader's text.
 fn out_of_domain(e: &LoadsError) -> WorkflowError {
-    builtin("ValueError", e.message().to_owned())
+    WorkflowError::from_loads_error(e)
 }
 
 /// `_parse_gp(raw)` (line 484): `(adoption, floor)` of a state blob; `(None, None)` when it

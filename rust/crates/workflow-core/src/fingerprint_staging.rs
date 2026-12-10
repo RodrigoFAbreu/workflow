@@ -593,7 +593,8 @@ fn dumps_key(key: &Value) -> Fallible<Vec<u8>> {
             ))
         }
     };
-    crate::fingerprint::canonical_json(&Value::String(text)).map_err(|e| value_error(e.to_string()))
+    crate::fingerprint::canonical_json(&Value::String(text))
+        .map_err(|e| WorkflowError::from_json_error(&e))
 }
 
 /// `json.dumps(value, sort_keys=True, separators=(",", ":"))`: a dict's items are sorted by their
@@ -601,7 +602,7 @@ fn dumps_key(key: &Value) -> Fallible<Vec<u8>> {
 fn dumps_cls(value: &Cls) -> Fallible<Vec<u8>> {
     match value {
         Cls::Json(v) => {
-            crate::fingerprint::canonical_json(v).map_err(|e| value_error(e.to_string()))
+            crate::fingerprint::canonical_json(v).map_err(|e| WorkflowError::from_json_error(&e))
         }
         Cls::List(items) => {
             let mut out = vec![b'['];

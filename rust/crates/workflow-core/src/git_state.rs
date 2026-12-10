@@ -1087,8 +1087,9 @@ pub fn stage_scoped_state(
     let mode = blob_mode_and_sha_at_commit(git, repo_root, "HEAD", DEFAULT_STATE_PATH)?
         .map(|(m, _)| m)
         .unwrap_or_else(|| FALLBACK_STATE_BLOB_MODE.to_owned());
-    let bytes =
-        canonical_state_bytes(&scoped).map_err(|e| Error::builtin("ValueError", e.to_string()))?;
+    let bytes = canonical_state_bytes(&scoped).map_err(|e| {
+        crate::wferr::Error::Workflow(crate::errors::WorkflowError::from_json_error(&e))
+    })?;
     let blob_sha = hash_object_stdin(
         git,
         repo_root,

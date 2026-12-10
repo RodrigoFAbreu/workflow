@@ -1062,7 +1062,7 @@ fn match_text(value: &Value) -> R<String> {
 /// The reader's refusal of a document Python reads (a float, a lone surrogate escape, deep
 /// nesting): outside the parity domain (D-007), raised as it is, never as Python's answer.
 fn out_of_domain(e: &LoadsError) -> Error {
-    Error::builtin("ValueError", e.message().to_owned())
+    Error::Workflow(crate::errors::WorkflowError::from_loads_error(e))
 }
 
 /// `json.loads(raw)` as `parse_forge_raw` calls it: the `TypeError` of a non-`str`, or the

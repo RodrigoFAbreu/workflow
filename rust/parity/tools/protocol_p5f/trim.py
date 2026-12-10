@@ -39,6 +39,9 @@ def odd_input(case_dir, case):
     for path in root.rglob("*") if root.is_dir() else ():
         if path.is_symlink():
             return True
+        # a directory where the rows expect a file (`FUNCTIONAL_REVIEW.md/`, a marker)
+        if path.is_dir() and path.suffix:
+            return True
         if path.is_file() and odd_bytes(path.read_bytes()):
             return True
     return False
@@ -57,15 +60,17 @@ def main(directory, arcs_path, mutants_path, kept_path):
     paths = sorted(directory.glob("protocol-p5f-*/expected/stdout"))
     ids = {path.parent.parent.name for path in paths}
     kept = {cid for cid in ids if cid.startswith(("protocol-p5f-evaluate-pair-", "protocol-p5f-e2e-",
-                                                "protocol-p5f-op-next-action-"))}
+                                                "protocol-p5f-op-next-action-", "protocol-p5f-evaluate-gate-",
+                                                "protocol-p5f-agr-"))}
     for cid in sorted(ids):
         case = json.loads((directory / cid / "case.json").read_text())
         label = cid[len("protocol-p5f-"):].split("-", 1)[1]
         if case.get("defect") or case.get("chmod") or VALUE_LEVEL.search(label) or odd_input(directory / cid, case):
             kept.add(cid)
     by_rule = len(kept)
-    # a `.gitattributes` in a case tree would also apply to the recorded files in this
-    # repository (`checklist-filter-normalizes`): such a case stays in the full set only
+    # a `.gitattributes` in a case's input tree would also apply to the recorded input in this
+    # repository: such a case stays in the full set only (none does: an attribute the fixture
+    # needs travels in its repository spec)
     uncommittable = {cid for cid in ids if (directory / cid / "input/.gitattributes").exists()}
     assert not kept & uncommittable
     assert set(arcs) <= ids
@@ -102,7 +107,7 @@ def main(directory, arcs_path, mutants_path, kept_path):
     print("full", len(ids), "kept", len(kept), "by rule", by_rule, "dropped", len(ids - kept),
           "arcs", len(covered(kept)))
     print("families", dict(sorted(Counter(
-        re.match(r"protocol-p5f-(op-next-action|e2e|evaluate|decide)-", cid)[1] for cid in kept).items())))
+        re.match(r"protocol-p5f-(op-next-action|e2e|evaluate-gate|agr|evaluate|decide)-", cid)[1] for cid in kept).items())))
     print("added for arcs", extra_arcs)
     print("added for mutants", extra_mutants)
 
