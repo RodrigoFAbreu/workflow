@@ -1,0 +1,73 @@
+diff --git a/docs/ai-workflow/WORKFLOW_STATE.json b/docs/ai-workflow/WORKFLOW_STATE.json
+new file mode 100644
+index 0000000..f6c66b6
+--- /dev/null
++++ b/docs/ai-workflow/WORKFLOW_STATE.json
+@@ -0,0 +1,60 @@
++{
++  "active_work_item_id": "wi",
++  "schema_version": 1,
++  "work_items": {
++    "wi": {
++      "base_commit": "668e12aa08f01f7d29c759c29a5caef4b63934e6",
++      "blocking_decisions": [],
++      "checkpoints": {},
++      "current_bundle_id": null,
++      "current_checkpoint_id": null,
++      "feedback_layout": "scoped",
++      "functional_acceptance_status": null,
++      "functional_review_round": null,
++      "governing_workflow_version": "2.2",
++      "implementation_review_stages": {
++        "LOCAL_MODEL_IMPLEMENTATION_REVIEW": {
++          "bundle_id": "441ee86501b92174992a94e3e1893cff5447dba4efe6100c18b1a382c4a33a5a",
++          "completed_at": "t-local",
++          "round": 1,
++          "verdict": "APPROVE"
++        },
++        "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW": {
++          "bundle_id": "441ee86501b92174992a94e3e1893cff5447dba4efe6100c18b1a382c4a33a5a",
++          "completed_at": "t-manual",
++          "round": 1,
++          "verdict": "APPROVE"
++        },
++        "review_content_id": "90806be2c0614a682641764692141ada411fcd810d5c05b06386c52ead935f50"
++      },
++      "implementation_revision": 2,
++      "last_completed_checkpoint_id": null,
++      "last_transition": "t-gen",
++      "mapping_path": "docs/ai-workflow/requirements/wi-mapping.json",
++      "parent_work_item_id": null,
++      "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
++      "plan_approval": null,
++      "plan_path": "docs/ai-workflow/WORKFLOW_V2_PLAN.md",
++      "plan_review_stages": null,
++      "plan_revision": 1,
++      "registry_path": "docs/ai-workflow/registry/wi-registry.json",
++      "review_round_counts": {
++        "implementation": {
++          "external": 1,
++          "local": 1
++        },
++        "plan": {
++          "external": 0,
++          "local": 0
++        }
++      },
++      "reviewed_implementation_head": "1b4b8f2698160d8cb1e167f74a0a2579d87bd55f",
++      "state_revision": 6,
++      "technical_approval": null,
++      "technical_review_block_pins": [],
++      "work_item_id": "wi",
++      "work_item_kind": "process",
++      "work_item_type": "process"
++    }
++  }
++}
+diff --git a/impl.txt b/impl.txt
+new file mode 100644
+index 0000000..a609090
+--- /dev/null
++++ b/impl.txt
+@@ -0,0 +1 @@
++fix

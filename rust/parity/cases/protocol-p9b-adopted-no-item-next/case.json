@@ -1,0 +1,43 @@
+{
+  "id": "protocol-p9b-adopted-no-item-next",
+  "kind": "function",
+  "description": "adopted-no-item next",
+  "function": {
+    "python": "parity_wrappers.p5a_op_next_action",
+    "rust_op": "protocol.op_next_action",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    null,
+    null
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "commits": [
+      {
+        "files": {
+          "README.md": "base\n"
+        },
+        "id": "c0",
+        "message": "base\n"
+      },
+      {
+        "files": {
+          "docs/ai-workflow/GATE_POLICY.json": "{\"schema_version\": 1, \"human_approval\": true}"
+        },
+        "id": "c1",
+        "message": "policy file\n"
+      }
+    ],
+    "default_branch": "master",
+    "untracked": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"active_work_item_id\": null,\n  \"work_items\": {}\n}\n"
+    }
+  }
+}
