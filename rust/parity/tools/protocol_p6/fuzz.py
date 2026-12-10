@@ -13,7 +13,7 @@ import tempfile
 from types import SimpleNamespace
 
 from common import (
-    CONFIG, IDENTITY, NOW, PARITY, PUBLISHED, REJECTED, REPO, REPO_FIXTURE, STATE, VERSIONS,
+    CONFIG, IDENTITY, NOW, PUBLISHED, REJECTED, REPO, REPO_FIXTURE, STATE, VERSIONS,
     config, decision, dumps, gp, harness, in_directory, item, pending_rows, protocol, put, state,
     wrappers, ws,
 )
@@ -139,6 +139,8 @@ def main():
     parser.add_argument("count", type=int)
     parser.add_argument("seed", type=int)
     args = parser.parse_args()
+    if not 1 <= args.count <= 20000:
+        parser.error("count must be between 1 and 20000")
     rng = random.Random(args.seed)
     target = Path(os.environ.get("PARITY_RUST_TARGET", REPO / "rust/target/debug")).resolve()
     shim = target / "workflow-core-parity-shim"

@@ -2,6 +2,8 @@
 """Measure branch, line and raise arcs of the P6 Python oracle on the full or kept corpus."""
 
 import argparse
+from contextlib import redirect_stderr
+from io import StringIO
 import json
 import os
 from pathlib import Path
@@ -79,7 +81,8 @@ def measure(cases, kept=None):
                         mon.set_events(tool, events.BRANCH_LEFT | events.BRANCH_RIGHT | events.LINE | events.RAISE)
                         try:
                             if case.kind == "cli":
-                                protocol.run(case.spec["argv"]["python"][2:])
+                                with redirect_stderr(StringIO()):
+                                    protocol.run(case.spec["argv"]["python"][2:])
                             else:
                                 module, name = case.spec["function"]["python"].split(".")
                                 func = getattr(wrappers if module == "parity_wrappers" else protocol, name)

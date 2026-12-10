@@ -1404,3 +1404,106 @@ The tools are in `rust/parity/tools/apply_binding_p5b1/` and read this checkout'
   `parity.py check`; a mutant with an empty list survives (104 of 104 killed on both sets).
 - `fuzz.py FAMILY N SEED` (FAMILY `applyplan`, `tree`; N at most 20,000; seed 20261209 above) needs the
   debug shim and prints the mismatch count and the outcome kinds; wrap it in `timeout`.
+
+## Slice P6: `reconcile`
+
+`protocol_reconcile.rs` ports the six functions of `workflow_protocol.py` and uses the CLI
+envelope and exit-code handling from P8. The two P8 reconcile cases that reached the operation
+now have Rust commands.
+
+| Python function | Rust behavior |
+|---|---|
+| `read_decision` | `pyfmt::os::read_text` follows symlinks, decodes UTF-8 and normalizes newlines. `pyjson::loads` applies the text JSON rules. The refusal names the supplied path using Python's `repr`, and an open error names the path as normalized by `Path`. Relative decision paths are relative to the process working directory. An object with operation `next-action` and a `result` key supplies that result, regardless of `ok`. |
+| `validate_decision` | Checks disposition, the action edge table, the snapshot and basis, then `AUTOMATIC_EMISSIONS`, the optional row and the complete rendering via `protocol_lookup`. `plan.start` takes the separate path for a sorted, unique list of string ids. Uses the shared `_is_hex` port, Python equality, Python dict and set key behavior and the tuple-membership exception text. |
+| `_same_phase_proof` | Compares plan revisions with the v1 guard, finds the last completed checkpoint in the newly completed set, or compares implementation revisions with Python's falsy-to-zero defaults. Python's plan-revision test accepts booleans as integers. |
+| `_reconcile_result` | Builds the seven fields `class`, `from`, `to`, `evidence`, `invalid_reasons`, `basis` and `next`. |
+| `reconcile` | Performs request checks before the P3 state and config read, and runs `validate_state` without repository or registry arguments. Computes evidence and invalid reasons before the fresh basis and full `protocol_next::decide`. Gives preexisting invalid reasons precedence over a gate, then checks phase change or the same-phase proof, then the action's allowed results. |
+| `op_reconcile` | Reads the decision file and hands the decoded decision and optional `--work-item` to `reconcile`. |
+
+Evidence is ordered by checkpoint id with the recorded review stage on a phase change. The
+checkpoint check reuses P3's `prove_checkpoint_completions`, `is_check_refusal` and `refusal_detail`.
+The review checks reuse `fingerprint_io::assert_bundle_not_rejected` and
+`pure_state::review_bundles::plan_review_publication_status` with the same worktree and temp seams
+as P5a. The identities and the result basis use P2's helpers. Reconcile returns early for a
+state-validation refusal or an ambiguous `plan.start`. After the evidence checks even an invalid
+edge evaluates the catalogue and propagates the first pending row's `NotImplementedError`.
+The operation reads state, the lock, config and any inputs of the reached checks and rows. It
+creates no repository files.
+
+### Parity and scope
+
+Function cases use `py_call`, relative roots and a fixed `now` for reconcile calls. Git fixtures
+cover a sole completion trailer, no matching trailer, strict descent, revalidation after a
+restart, ambiguous candidates, multiple completions and the filter on newly completed
+checkpoints. The file layer covers malformed JSON, BOMs, universal newlines, undecodable bytes,
+permission errors, non-objects, symlinks, missing files and the envelope. CLI cases cover exit
+statuses 0, 1, 2 and 3. P6's Rust tests pin five pending-row boundaries against the same cases
+described by the Python-derived P5a boundary table and compare state bytes and mtime before and
+after a successful reconcile.
+
+The validation table is available for every row, including those whose predicate is pending.
+Repository cases that call `decide` run through landed rows. The classifier probes use a real
+row-7 next decision on the Python side, substitute its disposition, and supply the proof result
+and allowed classes for that probe. They compare the Python classification and its
+`result_not_allowed` entry to the Rust classifier. The three proof implementations also have
+direct function cases. A bound two-stage publication with no earlier guard condition continues
+to the later plan-review rows.
+
+The inherited JSON domain is documented by `DIV-FLOAT`, `DIV-LONE-SURROGATE` and
+`DIV-NESTING`. `read_decision` maps the reader's out-of-domain refusal to `invalid_request`;
+the Rust test pins those paths. The shared writer's nesting limit also applies to the canonical
+state identity and returned frames. The CLI's `DIV-NONUTF8-ARGV` and the path-display boundary
+of `DIV-NONUTF8-PATH-STR` apply as described earlier. Arbitrary Python objects and path-like
+objects are outside the JSON and CLI interfaces. The CLI traceback comparison uses the P8
+`py-runtime-exception` normalizer under D-005. The defect register and its existing recordings
+cover the inherited divergences.
+
+`TestReconcile` is mirrored for plan start, invalid decisions, the full envelope, illegal
+edges, review guards, checkpoint deltas and trailer proof. The checkpoint examples here use
+landed next rows and the same-phase predicate has direct cases. The original implementation
+progress and started-checkpoint scenarios follow P5e. The real local review block, plan approval
+gate and bound phase-change scenarios follow P5c. The v1 plan-apply scenario follows P5d and the
+milestone-complete next decision follows P5f. The verify-only revalidation test belongs to P3.
+`TestNewActionEdgesAndReconcile` is mirrored for validation disposition and row checks and for
+the classifier outcomes. Its policy toggles, acceptance and PR end-to-end decisions need the
+P5c, P5e and P5f predicates. The reconcile half of `TestNeverWrites` is mirrored by the fixture
+snapshots and the Rust bytes-and-mtime test at a landed pair. Its original `REVISING_PLAN`
+fixture follows P5b-2. `TestWriterSequencesEndOnLegalEdges` uses mutating writer sequences and
+belongs to the P9 lifecycle corpus.
+
+### Rerunning the evidence
+
+Set `TMPDIR` to the slice scratch directory and build the workspace binaries with
+`CARGO_BUILD_JOBS=4 cargo build --locked --workspace --bins` from `rust/`. Run the following
+from the repository root with CPython 3.14. Generate to a fresh directory.
+
+```sh
+tools=rust/parity/tools/protocol_p6
+cases="$TMPDIR/p6-full"
+python3 "$tools/gen_cases.py" "$cases"
+python3 rust/parity/parity.py record "$cases" --jobs 8
+python3 "$tools/gen_cases.py" "$cases" --finalize
+python3 rust/parity/parity.py both "$cases" --jobs 8 --require-rust
+python3 "$tools/arcs.py" "$cases" "$TMPDIR/p6-arcs.json"
+python3 "$tools/run_mutants.py" "$cases" "$TMPDIR/p6-mut" "$TMPDIR/p6-mutants.json"
+python3 "$tools/trim.py" "$cases" "$TMPDIR/p6-arcs.json" "$TMPDIR/p6-mutants.json" "$TMPDIR/p6-kept.txt"
+python3 rust/parity/parity.py check "$cases" --cases-from "$TMPDIR/p6-kept.txt" --jobs 8 --require-rust
+timeout 600s python3 "$tools/fuzz.py" 20000 20261209
+```
+
+As a row slice lands, regenerate from that revision. The generator enumerates known pairs and
+probes the catalogue with clean inputs and with a rejection marker. It reads `PENDING_ROWS`
+from the Rust registry and temporarily makes the corresponding Python predicates raise the
+registry's error. It adds cases for newly runnable pairs and each valid same-phase decision at
+those pairs. The generated pair ids stay stable. Finalization keeps the traceback header and
+exception line for the CLI case using `py-runtime-exception`. Add state and repository fixtures for newly
+reachable condition paths, then record and trim again. Real parity cases run the frozen Python
+without the pending-row patch. The fuzz oracle uses the patch and compares every successful
+JSON frame to the unpatched Python too.
+
+P6 generated 1,588 cases and kept 1,152. Both sets passed live and recorded parity with zero P6
+divergences and cover the same 474 measured Python arcs (162 branches, 166 line hits and 146 raise
+sites and message templates). All 40 mutants were
+killed on the full set and each has at least one retained killing case. The exact-oracle run
+used seed 20261209 and compared 20,000 decisions and states with zero mismatches. It reached
+2,696 pending-row errors.

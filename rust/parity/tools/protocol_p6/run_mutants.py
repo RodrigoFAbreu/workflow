@@ -64,6 +64,7 @@ def main():
             raise SystemExit(f"harness errors for {name}: {errors[:10]}")
         return sorted(cid for cid, outcome, *_ in rows if outcome == "FAIL")
 
+    source.touch()  # A reused target may hold the last mutant from a previous run.
     if run(commands[0], work / "control-build.log"):
         raise SystemExit("control build failed")
     assert not check("control"), "control failed parity"

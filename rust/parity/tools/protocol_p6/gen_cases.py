@@ -4,13 +4,14 @@
 import argparse
 from copy import deepcopy
 from itertools import product
+import json
 from types import SimpleNamespace
 from pathlib import Path
 import tempfile
 
 from common import (
     BASE, CONFIG, IDENTITY, LOCK, NOW, PENDING, PUBLISHED, REJECTED, REPO_FIXTURE, STATE, VERSIONS,
-    config, decision, dumps, gp, harness, item, pending_rows, protocol, put, slug, state, ws,
+    config, decision, dumps, gp, harness, in_directory, item, pending_rows, protocol, put, slug, state, ws,
 )
 
 PREFIX = "protocol-p6-"
@@ -361,10 +362,11 @@ def reconcile_cases(out):
                     put(root, rel, content)
             for phase, version in product(sorted(ws.KNOWN_PHASES), VERSIONS):
                 st = state(wi=item(phase, version))
+                put(root, STATE, dumps(st))
                 gp.clear_caches()
-                with pending_rows():
+                with in_directory(root), pending_rows():
                     try:
-                        protocol.decide(root, st, "wi")
+                        protocol.decide(Path("."), st, "wi")
                     except NotImplementedError as e:
                         if "is not ported (step 6, slice" not in str(e):
                             raise
@@ -457,10 +459,26 @@ def cli_and_op(out):
     write(out, "op", "read-before-invalid-state", [".", "missing"], dict(now=NOW))
 
 
+def portable_tracebacks(out):
+    for case in out.glob(PREFIX + "cli-*/case.json"):
+        spec = json.loads(case.read_text())
+        if not any(n["name"] == "py-runtime-exception" for n in spec["normalize"]):
+            continue
+        path = case.parent / "expected/stderr"
+        lines = path.read_bytes().splitlines()
+        assert len(lines) >= 2 and lines[0].startswith(b"Traceback") and lines[-1]
+        path.write_bytes(lines[0] + b"\n" + lines[-1] + b"\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
-    out = parser.parse_args().out
+    parser.add_argument("--finalize", action="store_true", help="keep the traceback header and exception line after recording")
+    args = parser.parse_args()
+    out = args.out
+    if args.finalize:
+        portable_tracebacks(out)
+        return
     out.mkdir(parents=True, exist_ok=True)
     for generate in (validation, reads, proofs, result_and_classifier, reconcile_cases, cli_and_op):
         generate(out)

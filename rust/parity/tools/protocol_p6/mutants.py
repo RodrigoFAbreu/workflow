@@ -57,8 +57,11 @@ MUTANTS = [
     ("edge-bypass", "if !edge_is_legal(id, source_phase, target_phase, version)? {", "if false {"),
     ("recorded-stage-on-same-phase", "let recorded_stage = if phase_changed {", "let recorded_stage = if true {"),
     ("gate-only-human", 'Some("human_gate" | "external_gate")', 'Some("human_gate")'),
-    ("gate-after-progress", 'if matches!(disposition.as_str(), Some("human_gate" | "external_gate")) {',
-     'if !invalid_reasons.is_empty() && matches!(disposition.as_str(), Some("human_gate" | "external_gate")) {'),
+    ("gate-after-progress",
+     'let class = if matches!(disposition.as_str(), Some("human_gate" | "external_gate")) {\n'
+     '        "gate_reached"\n    } else if made_progress()? {\n        "progress"',
+     'let class = if made_progress()? {\n        "progress"\n'
+     '    } else if matches!(disposition.as_str(), Some("human_gate" | "external_gate")) {\n        "gate_reached"'),
     ("classifier-ignores-invalid", "if !invalid_reasons.is_empty() {", "if false {"),
     ("classifier-ignore-allowed", "if !allowed.contains(&class) {", "if false {"),
     ("next-skipped-after-invalid", "let next = decide(env, repo_root, &state, &item_value, &Value::Null)?;",
