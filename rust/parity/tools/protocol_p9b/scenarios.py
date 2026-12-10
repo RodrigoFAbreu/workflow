@@ -13,7 +13,6 @@ import json
 import unittest
 
 import recorder  # noqa: F401  (sys.path)
-import workflow_fingerprint as fingerprint  # noqa: E402
 import workflow_gate_policy_test as gpt  # noqa: E402
 import workflow_protocol_test as t  # noqa: E402
 import workflow_state as ws  # noqa: E402
@@ -403,6 +402,3 @@ def describe():
 def all_scenarios():
     return [*matrix(), *verify_file(), *adopted(), *v280_added(), *update(), *legacy(), *inflight(), *unaware(), *describe()]
 
-
-# Fingerprint module re-exported for build_fixtures' checks.
-fp = fingerprint

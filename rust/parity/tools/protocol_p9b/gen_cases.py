@@ -141,10 +141,6 @@ def probe_cases(fixtures):
     return out
 
 
-def op_name(op):
-    return op[0]
-
-
 def function_case(cid, key, fixture, op):
     py, rs = OPS[op[0]]
     repo = json.loads(json.dumps(fixture["repo"]))
