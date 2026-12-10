@@ -1470,7 +1470,7 @@ exception propagate. Each has a case that raises one:
 
 The inherited JSON domain is `DIV-FLOAT`, `DIV-LONE-SURROGATE` and `DIV-NESTING`. `read_decision`
 reads the file with the port's reader, and the reader's out-of-domain refusal is the
-`invalid_request` of an unreadable decision file (`cannot read the decision file ...`). Nine
+`invalid_request` of an unreadable decision file (`cannot read the decision file ...`). Eight
 `*-divergence` cases pin this under those ids, each with the Python recording in `expected/`
 and the Rust recording in `expected-rust/`.
 
@@ -1481,23 +1481,22 @@ and the Rust recording in `expected-rust/`.
 | `{"x":"\ud800"}` | returns the object (the adapter cannot write it: `UnicodeEncodeError`) | `DIV-LONE-SURROGATE` |
 | a list nested 1,001 levels | `it is not a JSON object` | `DIV-NESTING` |
 | an object nested 3,000 levels | returns the object | `DIV-NESTING` |
-| a list nested 200,000 levels | `RecursionError` | `DIV-NESTING` |
 | a well-formed decision with one more key holding `1.5` | reconciles (`no_progress`) | `DIV-FLOAT` |
 | the same with a lone surrogate escape | reconciles (`no_progress`) | `DIV-LONE-SURROGATE` |
 | the same with an object nested 3,000 levels | reconciles (`no_progress`) | `DIV-NESTING` |
 
-The first six go through `read_decision` and the last three through `op_reconcile`: Python does
+The first five go through `read_decision` and the last three through `op_reconcile`: Python does
 not look at a key the decision does not define, so it reconciles a file the Rust reader refuses.
 
 At 200,000 levels the C scanner of Python meets the stack limit of the process and raises
 `RecursionError`. `read_decision` catches `OSError` and `ValueError` only, so the Python CLI
 answers `internal_error` with exit status 1 where the Rust CLI answers `invalid_request` with
-exit status 2. The depth depends on the stack: the first depth that raised was 52,166 with an
-8 MiB stack and 104,572 with 16 MiB, and with 32 MiB Python reads 200,000 levels and answers
-`it is not a JSON object`. The text of the exception names the stack use of the run in kB
-(`Stack overflow (used 8152 kB) ...`), which changes from run to run. The pin is therefore a
-function case whose wrapper replaces that number (`used N kB`) and whose file is written at run
-time (`setup_entries`); a Rust test pins the exit status 2 of the CLI.
+exit status 2. Python's answer depends on the stack size: the first depth that raised was 52,166
+with an 8 MiB stack and 104,572 with 16 MiB, and with 32 MiB Python reads 200,000 levels and
+answers `it is not a JSON object`. A case recorded with an 8 MiB stack fails under a 64 MiB or
+an unlimited stack, so no parity case can hold Python's answer, and this divergence is pinned by the Rust unit test
+`a_decision_nested_200_000_levels_is_an_invalid_request_at_the_cli` only, which holds the exit
+status 2 of the Rust CLI.
 
 The shared writer's nesting limit also applies to the canonical state identity and returned
 frames. The CLI's `DIV-NONUTF8-ARGV` and the path-display boundary of `DIV-NONUTF8-PATH-STR`
@@ -1524,17 +1523,22 @@ Once the rows land, add these cases through `reconcile` (function and CLI) and r
   change and a next decision that is no gate (its target rows are P5f's), expecting
   `result_not_allowed`;
 - a bound two-stage publication with a phase change, expecting `progress` and the recorded
-  stage.
+  stage;
+- `implementation.checkpoint` (row 23) at `IMPLEMENTING` on a 2.x item, staying in the phase,
+  with C1 newly `COMPLETE` and proven by its trailer and C2 newly `IN_PROGRESS`, expecting
+  `progress` when `last_completed_checkpoint_id` is C1 and `no_progress` when it is C2.
 
 `mutants.py` keeps the mutants that only these cases can tell apart in `PENDING_MUTANTS`
-(`run_mutants.py --pending` runs them). Two are the wiring above:
-`wiring-disposition-of-decision` (the classifier is given the decision's own disposition) and
-`wiring-allowed-all` (every class is allowed). The third is `publication-filter-off` (any
-exception of the publication check becomes a `plan_review_not_bound` reason): the case with a
-`MANIFEST.md` that is not UTF-8 reaches the filter, but the next decision computes the same
-status and raises the same exception. Telling it apart needs the rejection marker, so that row 6
-answers, and a bound record whose fresh id cannot be computed, which is a P5c fixture. Move each
-mutant to `MUTANTS` with the case that kills it.
+(`run_mutants.py --pending` runs them): `wiring-disposition-of-decision` (the classifier is
+given the decision's own disposition), `wiring-allowed-all` (every class is allowed) and
+`wiring-proof-started` (the same-phase proof is given the newly started checkpoints instead of
+the newly completed ones). Move each mutant to `MUTANTS` with the case that kills it.
+
+`mutants.py` records `publication-filter-off` (any exception of the publication check becomes a
+`plan_review_not_bound` reason) in `EQUIVALENT`: it is equivalent at reconcile's output. The
+case with a `MANIFEST.md` that is not UTF-8 reaches the filter, but row 5 of the next decision
+calls `plan_review_publication_status` with the same arguments before row 6 and re-raises any
+exception that is not a Workflow exception, so no fixture can tell the mutant apart.
 
 `TestReconcile` is mirrored for plan start, invalid decisions, the full envelope, illegal
 edges, review guards, checkpoint deltas and trailer proof. The checkpoint examples here use
@@ -1586,9 +1590,9 @@ reachable condition paths, then record and trim again. Real parity cases run the
 without the pending-row patch. The fuzz oracle uses the patch and compares every successful
 JSON frame to the unpatched Python too.
 
-P6 generated 1,604 cases and kept 1,168. Both sets passed live and recorded parity, with the nine
-divergence cases reported as `DIVERGED`, and cover the same 482 measured Python arcs (164
-branches, 167 line hits and 151 raise sites and message templates). All 46 mutants of `MUTANTS`
+P6 generated 1,603 cases and kept 1,167. Both sets passed live and recorded parity, with the eight
+divergence cases reported as `DIVERGED`, and cover the same 481 measured Python arcs (164
+branches, 167 line hits and 150 raise sites and message templates). All 46 mutants of `MUTANTS`
 were killed on the full set and on the kept set; the three of `PENDING_MUTANTS` survive on both,
-as described above. The exact-oracle run used seed 20261209 and compared 20,000 decisions and
+as described above, and the one of `EQUIVALENT` is not run. The exact-oracle run used seed 20261209 and compared 20,000 decisions and
 states with zero mismatches. It reached 2,696 pending-row errors.

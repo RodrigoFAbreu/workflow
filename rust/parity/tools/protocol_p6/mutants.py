@@ -94,8 +94,17 @@ PENDING_MUTANTS = [
     # implementation.checkpoint reaching a gate, or functional.prepare making progress.
     ("wiring-allowed-all", "        edges.allowed_results,\n        &mut invalid_reasons,",
      '        &["progress", "no_progress", "gate_reached"],\n        &mut invalid_reasons,'),
-    # Reached by a MANIFEST.md that is not UTF-8 (UnicodeDecodeError), where the next decision
-    # computes the same status and raises the same exception. Telling the mutant apart needs the
-    # marker (so row 6 answers) with a bound record whose fresh id cannot be computed.
-    ("publication-filter-off", "Err(e) if is_workflow_error(&e) =>", "Err(e) if true =>"),
+    # Needs a same-phase implementation.checkpoint (row 23, IMPLEMENTING, 2.x) where one checkpoint
+    # is newly COMPLETE and proven by its trailer and another newly IN_PROGRESS: the proof of the
+    # completed one is `progress`, of the started one `no_progress`.
+    ("wiring-proof-started", "decision, work_item, &completed)?", "decision, work_item, &started)?"),
 ]
+
+# Mutants argued equivalent at reconcile's output: no input tells them apart.
+EQUIVALENT = {
+    "publication-filter-off": (
+        "Err(e) if is_workflow_error(&e) =>", "Err(e) if true =>",
+        "row 5 calls plan_review_publication_status with the same arguments before row 6 and "
+        "re-raises any exception that is not a Workflow exception, so an exception the filter "
+        "would let through never reaches it"),
+}
