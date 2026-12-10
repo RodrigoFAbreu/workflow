@@ -80,6 +80,23 @@ impl fmt::Display for JsonError {
 
 impl std::error::Error for JsonError {}
 
+impl JsonError {
+    /// The decision a refusal of the parity domain falls under (D-006, D-007, D-008, D-011),
+    /// `None` for an error Python also raises.
+    pub fn domain_refusal(&self) -> Option<&'static str> {
+        match self {
+            JsonError::LoneSurrogate(_) => Some("D-006"),
+            JsonError::FloatRefused(_) => Some("D-007"),
+            JsonError::NestingTooDeep => Some("D-008"),
+            JsonError::ReadNestingTooDeep => Some("D-011"),
+            JsonError::InvalidUtf8(_)
+            | JsonError::Syntax(_)
+            | JsonError::IntegerTooLarge(_)
+            | JsonError::IntegerTooLargeToWrite => None,
+        }
+    }
+}
+
 /// Read state bytes: the one Python-exact reader ([`crate::pyjson`], D-011) over
 /// UTF-8 text, then the state rules it applies: a float or `NaN` is refused
 /// (`DIV-FLOAT`), a lone surrogate escape is refused (`DIV-LONE-SURROGATE`), an

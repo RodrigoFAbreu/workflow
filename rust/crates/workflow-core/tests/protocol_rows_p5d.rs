@@ -244,6 +244,10 @@ fn an_unknown_protocol_op_still_fails_as_before() {
         "protocol.p5d_row_step",
         "protocol.p5b2_no_such_op",
         "protocol.p5d_",
+        // slice P5f adds no op: its cases run P5a's `decide`, `evaluate_catalogue` and
+        // `op_next_action`
+        "protocol.p5f_decide",
+        "protocol.p5f_no_such_op",
     ] {
         assert!(
             matches!(

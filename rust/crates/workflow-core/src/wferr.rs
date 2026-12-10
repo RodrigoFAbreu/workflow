@@ -65,6 +65,21 @@ impl Error {
         }
     }
 
+    /// True for a refusal of the port's JSON domain: the `ValueError` a reader (text or bytes) or
+    /// the canonical writer raises for what Python reads or writes, marked where it is raised
+    /// ([`crate::errors::DOMAIN_REFUSAL`]): a lone surrogate, as an escape or as encoded bytes
+    /// (D-006), a float (D-007), more than 127 levels to write (D-008) or more than 1,000 to read
+    /// (D-011). Python raised nothing there, so an `except Exception` that turns Python's
+    /// exceptions into a value lets this one through: the port fails closed instead of answering
+    /// for a value it did not read.
+    pub fn is_parity_domain_refusal(&self) -> bool {
+        match self {
+            Error::Workflow(e) => e.is_domain_refusal(),
+            Error::Carried(inner, _) => inner.is_parity_domain_refusal(),
+            Error::Git(_) => false,
+        }
+    }
+
     /// True for `CalledProcessError`, the class the callers' `except` clauses catch.
     pub fn is_called_process(&self) -> bool {
         match self {
@@ -195,11 +210,7 @@ impl From<WorkflowError> for Error {
 
 impl From<LoadsError> for Error {
     fn from(e: LoadsError) -> Self {
-        let class = match e {
-            LoadsError::Decode(_) => "JSONDecodeError",
-            _ => "ValueError",
-        };
-        Error::builtin(class, e.message())
+        Error::Workflow(WorkflowError::from_loads_error(&e))
     }
 }
 
@@ -456,5 +467,71 @@ mod tests {
         assert!(matches!(e, Error::Workflow(_)));
         assert_eq!(e.class_name(), "ValueError");
         assert_eq!(e.attr("bundle_id"), Some(&Attr::Str("x".into())));
+    }
+
+    #[test]
+    fn a_parity_domain_refusal_is_marked_where_each_reader_and_writer_raises_it() {
+        use crate::json::JsonError;
+        use crate::pyjson::{loads, loads_bytes, LoadsBytesError};
+        let deep = format!("{}0{}", "[".repeat(1001), "]".repeat(1001));
+        // the text reader: D-006 (an escape), D-007, D-011
+        for text in [
+            r#"{"x": "\ud800"}"#,
+            r#"{"\ud800": 1}"#,
+            "1.5",
+            "NaN",
+            "1e3",
+            deep.as_str(),
+        ] {
+            let e = Error::from(loads(text).expect_err(text));
+            assert!(e.is_parity_domain_refusal(), "{text}");
+            assert_eq!(e.class_name(), "ValueError");
+        }
+        // the bytes reader: D-006 as encoded surrogate bytes, in a value and in a key
+        for raw in [
+            &b"{\"x\": \"\xed\xa0\x80\"}"[..],
+            &b"{\"\xed\xa0\x80\": 1}"[..],
+        ] {
+            let Err(LoadsBytesError::Loads(e)) = loads_bytes(raw) else {
+                panic!("{raw:?} is refused by the reader")
+            };
+            assert!(Error::from(e).is_parity_domain_refusal(), "{raw:?}");
+        }
+        // every reader and writer refusal of `JsonError`, D-008 included
+        for refusal in [
+            JsonError::LoneSurrogate("x".into()),
+            JsonError::FloatRefused("1.5".into()),
+            JsonError::NestingTooDeep,
+            JsonError::ReadNestingTooDeep,
+        ] {
+            let e = Error::Workflow(WorkflowError::from_json_error(&refusal));
+            assert!(e.is_parity_domain_refusal(), "{refusal}");
+            assert_eq!(e.class_name(), "ValueError");
+            // the type, not the text: the same text raised elsewhere is no refusal
+            assert!(!Error::builtin("ValueError", refusal.to_string()).is_parity_domain_refusal());
+        }
+        // what Python also raises
+        let digits = "1".repeat(4301);
+        for text in ["{bad", digits.as_str()] {
+            assert!(
+                !Error::from(loads(text).expect_err(text)).is_parity_domain_refusal(),
+                "{text}"
+            );
+        }
+        for other in [
+            JsonError::Syntax("Expecting value: line 1 column 1 (char 0)".into()),
+            JsonError::IntegerTooLarge(4301),
+            JsonError::IntegerTooLargeToWrite,
+            JsonError::InvalidUtf8("x".into()),
+        ] {
+            assert!(
+                !Error::Workflow(WorkflowError::from_json_error(&other)).is_parity_domain_refusal()
+            );
+        }
+        let carried = Error::Carried(
+            Box::new(Error::from(loads("1.5").unwrap_err())),
+            Box::new(WorkflowError::builtin("Exception", "x")),
+        );
+        assert!(carried.is_parity_domain_refusal());
     }
 }

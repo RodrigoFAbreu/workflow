@@ -122,7 +122,7 @@ fn config_backlog(repo_root: &Path) -> Result<Option<Value>, WorkflowError> {
     match loads(&text) {
         Ok(Value::Object(mut config)) => Ok(config.remove("backlog")),
         Ok(_) | Err(LoadsError::Decode(_) | LoadsError::Value(_)) => Ok(None),
-        Err(e) => Err(WorkflowError::builtin("ValueError", e.message().to_owned())),
+        Err(e) => Err(WorkflowError::from_loads_error(&e)),
     }
 }
 

@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "active_work_item_id": "wi",
+  "work_items": {
+    "wi": {
+      "work_item_type": "process",
+      "work_item_kind": "process",
+      "work_item_id": "other",
+      "parent_work_item_id": null,
+      "plan_path": "docs/ai-workflow/WORKFLOW_V2_PLAN.md",
+      "registry_path": null,
+      "mapping_path": "docs/ai-workflow/requirements/wi-mapping.json",
+      "governing_workflow_version": "2.2",
+      "phase": "AWAITING_FUNCTIONAL_REVIEW",
+      "plan_revision": 1,
+      "implementation_revision": 1,
+      "functional_review_round": null,
+      "base_commit": "db48671a708ca489797e0fc9b48514addf55b9a4",
+      "reviewed_implementation_head": "064e4504bceeae6651bf1dffb37cd0203b6d73df",
+      "current_checkpoint_id": null,
+      "last_completed_checkpoint_id": null,
+      "checkpoints": {},
+      "current_bundle_id": null,
+      "plan_approval": {
+        "status": "CURRENT",
+        "basis": "EXTERNAL_APPROVE",
+        "reviewed_bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "approved_review_content_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "review_content_manifest": [
+          {
+            "path": "docs/ai-workflow/WORKFLOW_V2_PLAN.md",
+            "exists": true,
+            "mode": "100644",
+            "blob": "eefeb8d359be1e996d62e110f75371a4e39d7f15"
+          },
+          {
+            "path": "docs/ai-workflow/registry/wi-registry.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "92ac8d0787e9368033ec82c6aed5e69386c4a11c"
+          },
+          {
+            "path": "docs/ai-workflow/requirements/wi-mapping.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "055177d7a54e42368b45b4e2f4d696f6fec55b33"
+          }
+        ],
+        "reviewed_content_commit": null,
+        "legacy_evidence": null,
+        "user_confirmation": "approved",
+        "waived_guarantees": [],
+        "recorded_at": "2026-10-03T12:00:00Z"
+      },
+      "technical_approval": {
+        "status": "CURRENT",
+        "basis": "EXTERNAL_APPROVE",
+        "reviewed_bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "approved_review_content_id": "06b83c820ee2caee86f63b6c2fc63702e875058604aa27797ce8c5e6d8f1feb8",
+        "review_content_manifest": [],
+        "reviewed_content_commit": "064e4504bceeae6651bf1dffb37cd0203b6d73df",
+        "legacy_evidence": null,
+        "user_confirmation": "approved",
+        "waived_guarantees": [],
+        "recorded_at": "2026-10-03T12:00:00Z"
+      },
+      "technical_review_block_pins": [],
+      "plan_review_stages": null,
+      "functional_acceptance_status": null,
+      "blocking_decisions": [],
+      "review_round_counts": {
+        "plan": {
+          "local": 0,
+          "external": 0
+        },
+        "implementation": {
+          "local": 0,
+          "external": 0
+        }
+      },
+      "state_revision": 1,
+      "last_transition": "t0",
+      "feedback_layout": "scoped",
+      "gate_evidence": {
+        "functional": {
+          "main": {
+            "flow_id": "main",
+            "status": "passed",
+            "head": "064e4504bceeae6651bf1dffb37cd0203b6d73df",
+            "ran_at": "2026-10-03T12:00:00Z",
+            "summary": {
+              "passed": 120,
+              "failed": 0,
+              "skipped": 2
+            },
+            "log_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "run_ref": "run-3",
+            "reporter": "controller",
+            "identity": "ce38e31713f3ea2793aac4b9c2111f0b15e714c75656db7014e33d0d6a7a0777",
+            "recorded_at": "2026-10-03T12:00:00Z"
+          }
+        },
+        "pr": null,
+        "pr_reported": null,
+        "pr_keys": {
+          "reopened_for": [],
+          "applied": [],
+          "ingest_seq": 0
+        }
+      }
+    }
+  }
+}

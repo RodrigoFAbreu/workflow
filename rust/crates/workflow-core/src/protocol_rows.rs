@@ -20,25 +20,13 @@ pub const ROW_TABLES: &[&[(&str, RowFn)]] = &[
     crate::protocol_rows_p5e::ROWS,
     crate::protocol_rows_p5b2::ROWS,
     crate::protocol_rows_p5d::ROWS,
+    crate::protocol_rows_p5f::ROWS,
 ];
 
 /// The rows not ported yet and the slice that ports each (D-023 as amended on 2026-12-08). A
 /// covering row in this table stops `next-action` with `NotImplementedError` naming the slice.
-pub const PENDING_ROWS: &[(&str, &str)] = &[
-    ("37", "P5f"),
-    ("38", "P5f"),
-    ("38a", "P5f"),
-    ("38b", "P5f"),
-    ("38c", "P5f"),
-    ("38d", "P5f"),
-    ("38e", "P5f"),
-    ("38f", "P5f"),
-    ("38g", "P5f"),
-    ("38h", "P5f"),
-    ("38i", "P5f"),
-    ("39", "P5f"),
-    ("40", "P5f"),
-];
+/// Every catalogue row is ported since P5f, so the table is empty.
+pub const PENDING_ROWS: &[(&str, &str)] = &[];
 
 /// The predicate of `row_id`; a row not ported yet is `NotImplementedError: workflow_protocol.
 /// _row_<id> is not ported (step 6, slice <slice>)`.
@@ -81,16 +69,23 @@ mod tests {
     }
 
     #[test]
-    fn a_pending_row_names_its_slice() {
-        let Err(e) = row_predicate("37") else {
-            panic!("row 37 is pending")
+    fn every_catalogue_row_is_ported() {
+        assert!(PENDING_ROWS.is_empty(), "{PENDING_ROWS:?}");
+        for id in ROW_IDS {
+            assert!(row_predicate(id).is_ok(), "row {id}");
+        }
+    }
+
+    #[test]
+    fn a_row_outside_the_catalogue_names_no_slice() {
+        let Err(e) = row_predicate("99") else {
+            panic!("row 99 is not in the catalogue")
         };
         assert_eq!(e.class_name(), "NotImplementedError");
         assert_eq!(
             e.message(),
-            "workflow_protocol._row_37 is not ported (step 6, slice P5f)"
+            "workflow_protocol._row_99 is not ported (step 6, slice unknown)"
         );
-        assert!(row_predicate("7").is_ok());
     }
 
     /// The slice of a row by D-023 (`docs/rust-port/DECISIONS.md`): P5b-2 is 7a-9, P5c 10-16, P5d

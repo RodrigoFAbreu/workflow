@@ -510,7 +510,7 @@ pub fn gate_evidence_errors(evidence: &Value) -> Vec<String> {
 /// (DIV-NESTING).
 pub fn key_string(parts: &[Value]) -> R<String> {
     let bytes = compact_bytes(&Value::Array(parts.to_vec()))
-        .map_err(|e| builtin("ValueError", e.to_string()))?;
+        .map_err(|e| crate::errors::WorkflowError::from_json_error(&e))?;
     Ok(String::from_utf8(bytes).expect("the writer emits UTF-8"))
 }
 

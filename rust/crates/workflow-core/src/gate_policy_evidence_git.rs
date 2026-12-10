@@ -848,11 +848,15 @@ fn exc_text(e: &Error) -> String {
 }
 
 /// `_acceptance_registry_requirement(repo_root, work_item)` (line 1856): any exception of the
-/// registry resolution is an unmet requirement naming it.
-fn acceptance_registry_requirement(cx: Gp<'_>, repo_root: &Path, work_item: &Value) -> Value {
-    match crate::pure_state::completion::resolve_own_registry_completion_status(
+/// registry resolution is an unmet requirement naming it; a refusal of the port's JSON domain
+/// ([`Error::is_parity_domain_refusal`]) is raised instead.
+fn acceptance_registry_requirement(cx: Gp<'_>, repo_root: &Path, work_item: &Value) -> R<Value> {
+    let resolved = crate::pure_state::completion::resolve_own_registry_completion_status(
         cx.git, repo_root, work_item,
-    ) {
+    );
+    Ok(match resolved {
+        // a refusal of the port's JSON domain is no Python exception: it fails closed
+        Err(e) if e.is_parity_domain_refusal() => return Err(e),
         Err(e) => req(
             "checkpoints_complete",
             false,
@@ -871,7 +875,7 @@ fn acceptance_registry_requirement(cx: Gp<'_>, repo_root: &Path, work_item: &Val
             false,
             format!("checkpoint {} is not COMPLETE", py_repr_value(&outstanding)),
         ),
-    }
+    })
 }
 
 fn strings_repr(items: &[String]) -> String {
@@ -910,11 +914,19 @@ fn acceptance_functional(
     let mut current: Vec<(String, Value)> = Vec::new();
     let mut stale: Vec<String> = Vec::new();
     for (flow_id, record) in &items {
-        // `except Exception: identity = None`
-        let identity = py_subscript(record, "head")
+        // `except Exception: identity = None`; a refusal of the port's JSON domain fails closed
+        let identity = match py_subscript(record, "head")
             .map_err(Error::from)
             .and_then(|head| identity_at(cx, repo_root, work_item_id, work_item, head))
-            .ok();
+        {
+            Ok(identity) => Some(identity),
+            // `approval_is_current` reads the declarations of the item's `work_item_id` field,
+            // `identity_at` those of the state key: when the two differ, a refusal in the key's
+            // declarations is first read here (Python: the approval current, the flow stale), and
+            // the site must not turn it into a stale flow.
+            Err(e) if e.is_parity_domain_refusal() => return Err(e),
+            Err(_) => None,
+        };
         let identity = identity.map_or(Value::Null, Value::String);
         if py_eq(&identity, &anchor["identity"]) {
             current.push((flow_id.clone(), record.clone()));
@@ -1220,9 +1232,10 @@ fn evaluate_acceptance(
 ) -> R<Vec<(&'static str, Value)>> {
     let section = py_subscript(py_subscript(effective, "policy")?, "acceptance")?;
     let anchor = anchor_of(cx, repo_root, work_item_id, work_item)?;
-    let mut requirements = vec![acceptance_registry_requirement(cx, repo_root, work_item)];
-    // `except Exception: approval_current = False`
-    let approval_current = py_subscript(work_item, "base_commit")
+    let mut requirements = vec![acceptance_registry_requirement(cx, repo_root, work_item)?];
+    // `except Exception: approval_current = False`; a refusal of the port's JSON domain is no
+    // Python exception: it fails closed
+    let approval_current = match py_subscript(work_item, "base_commit")
         .map_err(Error::from)
         .and_then(|base| {
             approval_is_current(
@@ -1233,8 +1246,11 @@ fn evaluate_acceptance(
                 base,
                 "HEAD",
             )
-        })
-        .unwrap_or(false);
+        }) {
+        Ok(current) => current,
+        Err(e) if e.is_parity_domain_refusal() => return Err(e),
+        Err(_) => false,
+    };
     let approval = get(work_item, "technical_approval")?;
     requirements.push(req(
         "technical_approval_current",

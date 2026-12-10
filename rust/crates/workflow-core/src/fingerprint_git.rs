@@ -825,7 +825,9 @@ pub fn compute_review_content_id_plan_stage_at_commit(
         Value::Array(py_sorted(&class.excluded_prefixes.keys())?),
     );
     let projection = Value::Object(projection);
-    let bytes = canonical_json(&projection).map_err(|e| builtin("ValueError", e.to_string()))?;
+    let bytes = canonical_json(&projection).map_err(|e| {
+        crate::wferr::Error::Workflow(crate::errors::WorkflowError::from_json_error(&e))
+    })?;
     Ok((sha256_hex(&bytes), projection))
 }
 
@@ -1025,7 +1027,9 @@ pub fn compute_review_content_id_implementation_stage_at_commit(
         projection.insert(name.into(), Value::Array(py_sorted(&mapping.keys())?));
     }
     let projection = Value::Object(projection);
-    let bytes = canonical_json(&projection).map_err(|e| builtin("ValueError", e.to_string()))?;
+    let bytes = canonical_json(&projection).map_err(|e| {
+        crate::wferr::Error::Workflow(crate::errors::WorkflowError::from_json_error(&e))
+    })?;
     Ok((sha256_hex(&bytes), projection))
 }
 

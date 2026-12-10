@@ -23,7 +23,7 @@ import workflow_state as ws  # noqa: E402
 
 src = (REPO / "rust/crates/workflow-core/src/protocol_rows.rs").read_text()
 PENDING = dict(re.findall(r'\("([0-9a-z]+)", "(P5[a-z0-9-]+)"\)', src))
-assert PENDING and set(PENDING) <= set(p.ROWS_BY_ID), sorted(PENDING)
+assert set(PENDING) <= set(p.ROWS_BY_ID), sorted(PENDING)
 for rid, sl in PENDING.items():
     def raiser(ctx, rid=rid, sl=sl):
         raise NotImplementedError(f"workflow_protocol._row_{rid} is not ported (step 6, slice {sl})")
@@ -41,6 +41,7 @@ def table():
         root.mkdir()
         for a in (["init", "-q", "-b", "main"], ["commit", "-q", "--allow-empty", "-m", "c0"]):
             subprocess.run(["git", *a], cwd=root, env=GIT_ENV, check=True)
+        base = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, env=GIT_ENV, text=True).strip()
         out = []
         for marker in (False, True):
             if marker:
@@ -52,7 +53,7 @@ def table():
                     item = {"work_item_type": "process", "work_item_kind": "process", "work_item_id": "wi",
                             "parent_work_item_id": None, "governing_workflow_version": gv, "phase": ph,
                             "checkpoints": {}, "plan_review_stages": None, "plan_revision": 1,
-                            "state_revision": 1, "base_commit": "0" * 40}
+                            "state_revision": 1, "base_commit": base}
                     state = {"schema_version": 1, "active_work_item_id": "wi", "work_items": {"wi": item}}
                     try:
                         d, _ = p.evaluate_catalogue(root, state, "wi")

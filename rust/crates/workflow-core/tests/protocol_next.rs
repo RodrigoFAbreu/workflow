@@ -5,7 +5,8 @@
 //! (the other two tests of the class need rows 38c (P5f) and the schema), and
 //! `TestDeclaredCalls` (every call a P5a row reaches is declared; an undeclared one is refused).
 //! `TestUnawareConsumer` needs rows 14a, 38d, 38e and 38h: its row 14a part is slice P5c's parity
-//! cases (`protocol-p5c-decide-pair-approval-*-default-policy`), the rest waits for slice P5f.
+//! cases (`protocol-p5c-decide-pair-approval-*-default-policy`); slice P5f's decision corpus
+//! answers rows 38d, 38e and 38h but does not mirror the consumer's own behaviour.
 
 use std::path::{Path, PathBuf};
 

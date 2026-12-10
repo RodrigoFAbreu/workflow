@@ -30,6 +30,13 @@ pub enum Attr {
     StrList(Vec<String>),
 }
 
+/// The attribute that marks a refusal of the port's JSON domain ([`WorkflowError::domain_refusal`]):
+/// a `ValueError` for what Python reads or writes (a lone surrogate, as an escape or as encoded
+/// bytes, D-006; a float, D-007; more than 127 levels to write, D-008; more than 1,000 to read,
+/// D-011). Its value is the decision id when the refusal names one. Python raised nothing there,
+/// so an `except Exception` that turns Python's exceptions into a value must let it through.
+pub const DOMAIN_REFUSAL: &str = "__parity_domain_refusal__";
+
 /// The attribute [`WorkflowError::with_args_repr`] sets: the text between the parentheses of
 /// `repr(exc)`.
 pub const ARGS_REPR: &str = "__args_repr__";
@@ -102,6 +109,39 @@ impl WorkflowError {
             class,
             message: message.into(),
             attrs: Vec::new(),
+        }
+    }
+
+    /// The `ValueError` the port raises for what Python reads or writes: the reader's or the
+    /// canonical writer's refusal of its JSON domain, marked by [`DOMAIN_REFUSAL`].
+    pub fn domain_refusal(decision: &str, message: impl Into<String>) -> Self {
+        let mut e = Self::builtin("ValueError", message);
+        e.set_attr(DOMAIN_REFUSAL, Attr::Str(decision.to_owned()));
+        e
+    }
+
+    /// A refusal of the port's JSON domain ([`WorkflowError::domain_refusal`]).
+    pub fn is_domain_refusal(&self) -> bool {
+        self.attr(DOMAIN_REFUSAL).is_some()
+    }
+
+    /// A [`crate::json::JsonError`] as the `ValueError` its callers raise: a refusal of the
+    /// domain is marked, any other error (a syntax error, the integer digit limit) is not.
+    pub fn from_json_error(e: &crate::json::JsonError) -> Self {
+        match e.domain_refusal() {
+            Some(decision) => Self::domain_refusal(decision, e.to_string()),
+            None => Self::builtin("ValueError", e.to_string()),
+        }
+    }
+
+    /// A [`crate::pyjson::LoadsError`] as the exception `json.loads` raises: `JSONDecodeError`,
+    /// `ValueError`, or the marked `ValueError` of a refusal of the domain.
+    pub fn from_loads_error(e: &crate::pyjson::LoadsError) -> Self {
+        use crate::pyjson::LoadsError;
+        match e {
+            LoadsError::Decode(m) => Self::builtin("JSONDecodeError", m.clone()),
+            LoadsError::Value(m) => Self::builtin("ValueError", m.clone()),
+            LoadsError::OutOfDomain(m) => Self::domain_refusal("", m.clone()),
         }
     }
 

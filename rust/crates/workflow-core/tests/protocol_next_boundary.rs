@@ -24,7 +24,7 @@ impl Drop for TestDir {
     }
 }
 
-fn git(dir: &Path, args: &[&str]) {
+fn git(dir: &Path, args: &[&str]) -> String {
     let out = std::process::Command::new("git")
         .args(args)
         .current_dir(dir)
@@ -38,6 +38,7 @@ fn git(dir: &Path, args: &[&str]) {
         .output()
         .unwrap();
     assert!(out.status.success(), "git {args:?}");
+    String::from_utf8(out.stdout).unwrap().trim().to_owned()
 }
 
 /// (marker present, phase, gv, expected): `row:<id>:<disposition>:<code>` or the exception text.
@@ -55,9 +56,9 @@ const TABLE: &[(bool, &str, &str, &str)] = &[
     (false, "AWAITING_EXTERNAL_PLAN_REVIEW", "1", "row:16a:blocked:bundle_unverified"),
     (false, "AWAITING_EXTERNAL_PLAN_REVIEW", "2.1", "row:4:blocked:phase_not_legal_for_governing_version"),
     (false, "AWAITING_EXTERNAL_PLAN_REVIEW", "2.2", "row:4:blocked:phase_not_legal_for_governing_version"),
-    (false, "AWAITING_FUNCTIONAL_REVIEW", "1", "NotImplementedError: workflow_protocol._row_37 is not ported (step 6, slice P5f)"),
-    (false, "AWAITING_FUNCTIONAL_REVIEW", "2.1", "NotImplementedError: workflow_protocol._row_37 is not ported (step 6, slice P5f)"),
-    (false, "AWAITING_FUNCTIONAL_REVIEW", "2.2", "NotImplementedError: workflow_protocol._row_37 is not ported (step 6, slice P5f)"),
+    (false, "AWAITING_FUNCTIONAL_REVIEW", "1", "row:37:automatic:functional_checklist_due"),
+    (false, "AWAITING_FUNCTIONAL_REVIEW", "2.1", "row:37:automatic:functional_checklist_due"),
+    (false, "AWAITING_FUNCTIONAL_REVIEW", "2.2", "row:37:automatic:functional_checklist_due"),
     (false, "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "1", "row:4:blocked:phase_not_legal_for_governing_version"),
     (false, "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "2.1", "row:4:blocked:phase_not_legal_for_governing_version"),
     (false, "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "2.2", "row:25:blocked:condition_refused"),
@@ -88,9 +89,9 @@ const TABLE: &[(bool, &str, &str, &str)] = &[
     (false, "LEGACY_READY", "1", "row:3:blocked:legacy_item_not_activated"),
     (false, "LEGACY_READY", "2.1", "row:3:blocked:legacy_item_not_activated"),
     (false, "LEGACY_READY", "2.2", "row:3:blocked:legacy_item_not_activated"),
-    (false, "MILESTONE_COMPLETE", "1", "NotImplementedError: workflow_protocol._row_38d is not ported (step 6, slice P5f)"),
-    (false, "MILESTONE_COMPLETE", "2.1", "NotImplementedError: workflow_protocol._row_38d is not ported (step 6, slice P5f)"),
-    (false, "MILESTONE_COMPLETE", "2.2", "NotImplementedError: workflow_protocol._row_38d is not ported (step 6, slice P5f)"),
+    (false, "MILESTONE_COMPLETE", "1", "row:40:complete:milestone_complete"),
+    (false, "MILESTONE_COMPLETE", "2.1", "row:40:complete:milestone_complete"),
+    (false, "MILESTONE_COMPLETE", "2.2", "row:40:complete:milestone_complete"),
     (false, "PLANNING", "1", "row:6a:blocked:v1_state_not_advanced"),
     (false, "PLANNING", "2.1", "row:7:automatic:plan_needs_authoring"),
     (false, "PLANNING", "2.2", "row:7:automatic:plan_needs_authoring"),
@@ -115,9 +116,9 @@ const TABLE: &[(bool, &str, &str, &str)] = &[
     (true, "AWAITING_EXTERNAL_PLAN_REVIEW", "1", "row:6:blocked:bundle_rejected"),
     (true, "AWAITING_EXTERNAL_PLAN_REVIEW", "2.1", "row:4:blocked:phase_not_legal_for_governing_version"),
     (true, "AWAITING_EXTERNAL_PLAN_REVIEW", "2.2", "row:4:blocked:phase_not_legal_for_governing_version"),
-    (true, "AWAITING_FUNCTIONAL_REVIEW", "1", "NotImplementedError: workflow_protocol._row_37 is not ported (step 6, slice P5f)"),
-    (true, "AWAITING_FUNCTIONAL_REVIEW", "2.1", "NotImplementedError: workflow_protocol._row_37 is not ported (step 6, slice P5f)"),
-    (true, "AWAITING_FUNCTIONAL_REVIEW", "2.2", "NotImplementedError: workflow_protocol._row_37 is not ported (step 6, slice P5f)"),
+    (true, "AWAITING_FUNCTIONAL_REVIEW", "1", "row:37:automatic:functional_checklist_due"),
+    (true, "AWAITING_FUNCTIONAL_REVIEW", "2.1", "row:37:automatic:functional_checklist_due"),
+    (true, "AWAITING_FUNCTIONAL_REVIEW", "2.2", "row:37:automatic:functional_checklist_due"),
     (true, "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "1", "row:4:blocked:phase_not_legal_for_governing_version"),
     (true, "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "2.1", "row:4:blocked:phase_not_legal_for_governing_version"),
     (true, "AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "2.2", "row:6:blocked:bundle_rejected"),
@@ -148,9 +149,9 @@ const TABLE: &[(bool, &str, &str, &str)] = &[
     (true, "LEGACY_READY", "1", "row:3:blocked:legacy_item_not_activated"),
     (true, "LEGACY_READY", "2.1", "row:3:blocked:legacy_item_not_activated"),
     (true, "LEGACY_READY", "2.2", "row:3:blocked:legacy_item_not_activated"),
-    (true, "MILESTONE_COMPLETE", "1", "NotImplementedError: workflow_protocol._row_38d is not ported (step 6, slice P5f)"),
-    (true, "MILESTONE_COMPLETE", "2.1", "NotImplementedError: workflow_protocol._row_38d is not ported (step 6, slice P5f)"),
-    (true, "MILESTONE_COMPLETE", "2.2", "NotImplementedError: workflow_protocol._row_38d is not ported (step 6, slice P5f)"),
+    (true, "MILESTONE_COMPLETE", "1", "row:40:complete:milestone_complete"),
+    (true, "MILESTONE_COMPLETE", "2.1", "row:40:complete:milestone_complete"),
+    (true, "MILESTONE_COMPLETE", "2.2", "row:40:complete:milestone_complete"),
     (true, "PLANNING", "1", "row:6a:blocked:v1_state_not_advanced"),
     (true, "PLANNING", "2.1", "row:7:automatic:plan_needs_authoring"),
     (true, "PLANNING", "2.2", "row:7:automatic:plan_needs_authoring"),
@@ -174,6 +175,7 @@ fn every_pair_answers_at_a_ported_row_or_stops_at_its_first_unported_row() {
     let root = std::fs::canonicalize(&dir.0).unwrap();
     git(&root, &["init", "-q", "-b", "main"]);
     git(&root, &["commit", "-q", "--allow-empty", "-m", "c0"]);
+    let base = git(&root, &["rev-parse", "HEAD"]);
     let git_runner = SystemGit::default();
     let temp = SystemTempRoot;
     let env = NextActionEnv::new(&git_runner, &temp);
@@ -191,7 +193,7 @@ fn every_pair_answers_at_a_ported_row_or_stops_at_its_first_unported_row() {
                           "work_item_id": "wi", "parent_work_item_id": null,
                           "governing_workflow_version": gv, "phase": phase, "checkpoints": {},
                           "plan_review_stages": null, "plan_revision": 1, "state_revision": 1,
-                          "base_commit": "0".repeat(40)});
+                          "base_commit": base});
         let state =
             json!({"schema_version": 1, "active_work_item_id": "wi", "work_items": {"wi": item}});
         let got = match evaluate_catalogue(env, &root, &state, Some("wi")) {

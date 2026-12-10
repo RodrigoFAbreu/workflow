@@ -261,11 +261,11 @@ dec("row-6-marker-multibyte", state(wi=item("AWAITING_EXTERNAL_IMPLEMENTATION_RE
 dec("row-6-marker-symlink-loop", state(wi=item("AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW", "2.2")),
     inp={".ai-review/wi/REJECTED": ("symlink", "REJECTED")})
 dec("row-6-marker-dangling", state(wi=item("AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW", "1")),
-    inp={".ai-review/wi/REJECTED": ("symlink", "nowhere")}, skip_rust="P5d")
+    inp={".ai-review/wi/REJECTED": ("symlink", "nowhere")})
 dec("row-6-ai-review-is-file", state(wi=item("AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW", "2.2")),
     inp={".ai-review": "x\n"})
 dec("row-6-invalid-id-refused", state(active="A", A=item("APPLYING_REVIEW_FEEDBACK", "2.2", work_item_id="A")))
-dec("row-6-unported-next-row", state(wi=item("APPLYING_REVIEW_FEEDBACK", "2.2")), skip_rust="P5d")
+dec("row-6-unported-next-row", state(wi=item("APPLYING_REVIEW_FEEDBACK", "2.2")))  # row 35a since slice P5d
 
 # -- decide's refusals, in Python's order, and their near misses
 GOOD = state(wi=item())
@@ -351,7 +351,7 @@ ona("state-list", "[]\n")
 ona("rejected", state(wi=item("AWAITING_EXTERNAL_PLAN_REVIEW", "1")), inp=REJECTED_SCOPED)
 ona("inconsistent", state(wi=item("AMENDING_PLAN", "2.2", plan_review_binding=BOUND)))
 ona("active-terminal-state-invalid", state(wi=item("MILESTONE_COMPLETE", "2.2")))
-ona("unported-row-p5f", state(active=None, wi=item("MILESTONE_COMPLETE", "2.2")), "wi", skip_rust="P5f")
+ona("unported-row-p5f", state(active=None, wi=item("MILESTONE_COMPLETE", "2.2")), "wi")  # row 40 since slice P5f
 ona("unported-row-p5e", state(wi=item("IMPLEMENTING", "2.2")))  # row 22 since slice P5e
 ona("root-subdir", None, inp={"sub/" + STATE: dumps(state(wi=item())), "sub/keep": ""}, repo=None)
 

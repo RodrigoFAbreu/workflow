@@ -188,9 +188,7 @@ pub fn load_feedback_layout_work_items(repo_root: &Path) -> Fallible<Option<Map<
                 e.message()
             )))
         }
-        Err(LoadsBytesError::Loads(e)) => {
-            return Err(WorkflowError::builtin(e.class_name(), e.message()))
-        }
+        Err(LoadsBytesError::Loads(e)) => return Err(WorkflowError::from_loads_error(&e)),
     };
     let Value::Object(top) = data else {
         return Err(undecidable(format!(

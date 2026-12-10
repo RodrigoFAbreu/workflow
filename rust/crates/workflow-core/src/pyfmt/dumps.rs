@@ -51,7 +51,7 @@ fn ascii_escape(text: &str) -> String {
 }
 
 fn refusal(e: JsonError) -> WorkflowError {
-    WorkflowError::builtin("ValueError", e.to_string())
+    WorkflowError::from_json_error(&e)
 }
 
 /// `json.dumps(value, indent=2)` (keys in insertion order, no trailing newline).
