@@ -1,0 +1,27 @@
+{
+  "id": "protocol-p6-cli-invalid-request",
+  "description": "invalid-request",
+  "cwd_tree": true,
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "reconcile",
+      "--decision",
+      "missing"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "reconcile",
+      "--decision",
+      "missing"
+    ]
+  },
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

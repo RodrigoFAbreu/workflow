@@ -67,6 +67,7 @@ pub mod protocol_lookup;
 pub mod protocol_next;
 pub mod protocol_ops;
 pub mod protocol_ops_p5b2;
+pub mod protocol_reconcile;
 pub mod protocol_record;
 pub mod protocol_record_ops;
 pub mod protocol_rows;

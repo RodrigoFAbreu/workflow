@@ -1,0 +1,32 @@
+{
+  "id": "protocol-p6-cli-internal-error",
+  "description": "internal-error",
+  "cwd_tree": true,
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "reconcile",
+      "--decision",
+      "d.json"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "reconcile",
+      "--decision",
+      "d.json"
+    ]
+  },
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    },
+    {
+      "name": "py-runtime-exception",
+      "where": "stderr"
+    }
+  ],
+  "runtime_exception_note": "D-005 traceback frames vary across runtimes"
+}

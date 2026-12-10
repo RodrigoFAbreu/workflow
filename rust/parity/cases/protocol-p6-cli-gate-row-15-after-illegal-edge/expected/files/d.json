@@ -1,0 +1,43 @@
+{
+  "row": "23",
+  "disposition": "automatic",
+  "action": {
+    "id": "implementation.checkpoint",
+    "arguments": {
+      "work_item_id": "wi"
+    },
+    "invocation": "/milestone-implement wi",
+    "worker": {
+      "role": "implementer",
+      "fresh_session": false,
+      "independent_of": [],
+      "user_only": false
+    },
+    "allowed_results": [
+      "progress",
+      "no_progress"
+    ]
+  },
+  "satisfied_by": [],
+  "alternatives": [],
+  "reason": {
+    "code": "test",
+    "text": "test"
+  },
+  "basis": {
+    "work_item_id": "wi",
+    "phase": "IMPLEMENTING",
+    "state_identity": "abababababababababababababababababababababababababababababababab",
+    "state_revision": 1,
+    "head_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "checkpoints": {}
+  },
+  "snapshot": {
+    "phase": "IMPLEMENTING",
+    "governing_workflow_version": "2.2",
+    "plan_revision": 1,
+    "implementation_revision": 1,
+    "review_round": {},
+    "checkpoint_progress": {}
+  }
+}

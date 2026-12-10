@@ -1,0 +1,27 @@
+{
+  "id": "protocol-p6-proof-checkpoint-last-true-completed-c2-c1",
+  "description": "checkpoint-last-true-completed-c2-c1",
+  "cwd_tree": false,
+  "kind": "function",
+  "function": {
+    "python": "workflow_protocol._same_phase_proof",
+    "rust_op": "protocol._same_phase_proof",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "checkpoint_completed",
+    {
+      "snapshot": {}
+    },
+    {
+      "last_completed_checkpoint_id": true
+    },
+    [
+      "C2",
+      "C1"
+    ]
+  ],
+  "kwargs": {}
+}
