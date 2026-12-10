@@ -1705,12 +1705,14 @@ each under the D-013 memory cap with `TMPDIR` and every output outside the repos
 Reference: Workflow 2.29.22, `scripts/workflow_protocol.py` lines 958 (`_Context.fb`), 1245
 (`_apply_plan_round`), 1268-1319 (rows 7a, 8, 8a, 9), the `CONDITION_CALLS` of those rows (756-774) and
 their catalogue entries (1968-1973). One hand-written module, `src/protocol_rows_p5b2.rs`, added by
-P5a's recipe ("Extension points"): its `ROWS` table appended to `protocol_rows::ROW_TABLES`, the four
-ids removed from `PENDING_ROWS`, an `impl Context` block for `fb`.
+P5a's recipe ("Extension points"): its `ROWS` table appended to `protocol_rows::ROW_TABLES` (after
+slice P5c's), the four ids removed from `PENDING_ROWS`. The `_Context.fb` accessor is slice P5c's
+`Context::fb` (`src/protocol_rows_p5c.rs`): this slice's own copy was dropped when main (P5c) was
+merged in, and its rows and shim call P5c's.
 
 | Python | Rust | notes |
 |---|---|---|
-| `_Context.fb` | `Context::fb()` | through `ctx.call(_PARSER, ...)`, memoized under the parser's name (no class declared: any Workflow exception refuses the row). The thunk: `resolve_feedback_dir(repo_root, id) / REVIEW_FEEDBACK.md`, `read_text()` (strict UTF-8, universal newlines; `FileNotFoundError` is no text, any other `OSError` and the decode error propagate unmemoized), `parse_review_feedback_header`; `{"path", "text", "fields", "present"}` with `present` when a text exists and its `Work item:` is absent or `==` the id |
+| `_Context.fb` | `Context::fb()` (slice P5c's) | through `ctx.call(_PARSER, ...)`, memoized under the parser's name (no class declared: any Workflow exception refuses the row). The thunk: `resolve_feedback_dir(repo_root, id) / REVIEW_FEEDBACK.md`, `read_text()` (strict UTF-8, universal newlines; `FileNotFoundError` is no text, any other `OSError` and the decode error propagate unmemoized), `parse_review_feedback_header`; `{"path", "text", "fields", "present"}` with `present` when a text exists and its `Work item:` is absent or `==` the id |
 | `_apply_plan_round` | `apply_plan_round(ctx) -> PlanRound {fb, mode, binding}` | Python's order: `publication()` (P5a's accessor), `fb()`, no text ends it; the acceptance `assert_apply_plan_review_feedback(work_item, id, text, publication["status"])` (the status subscripted inside the thunk, as the lambda does); a refusal ends it with `mode` `None`; in `"bundle"` mode the binding `assert_apply_review_feedback_binding(repo_root, work_item, id, "plan", text)`. Each call goes through the CURRENT row's declared entries, so rows 8 and 8a reuse row 7a's memo and reclassify the same binding error by their own declarations |
 | `_row_7a` | `row_7a` | a binding refused with a class the row declares as a guard (`MissingRequiredBundleFileError`, `ReviewBundleManifestMismatchError`): `bundle_unverified`, `"<Class>: <message>"`, a withdrawal |
 | `_row_8` | `row_8` | `mode == "durable"`, else a binding that succeeded: `the REVISE binds by <binding>` plus ` (<advisory>)` when the advisory is truthy |
@@ -1718,10 +1720,9 @@ ids removed from `PENDING_ROWS`, an `impl Context` block for `fb`.
 | `_row_9` | `row_9` | unconditional |
 
 Reused, not re-ported: `protocol_next::{Context, CallResult, Match, Stop, withdraw_alt}` and
-`Context::publication` (P5a), `pure_state::apply_binding::{assert_apply_plan_review_feedback,
+`Context::publication` (P5a), `Context::fb` (P5c), `pure_state::apply_binding::{assert_apply_plan_review_feedback,
 assert_apply_review_feedback_binding}` (P5b-1; the binding sets `binding`/`bundle_id` through
-`WorkflowError::set_attr`, read here with `Error::attr`), `fingerprint_io::resolve_feedback_dir`,
-`feedback::parse_review_feedback_header`, `pyfmt::os::{read_text, py_join, path_text}`, `pyfmt::{py_eq,
+`WorkflowError::set_attr`, read here with `Error::attr`), `pyfmt::{py_eq,
 py_repr_value, py_str_value, py_truthy}`, `pyfmt::{conv::py_getitem, ops::py_get}`. No seam: every
 condition call of the four rows is native, so no canned answer stands in anywhere, and the bundle
 digest is the exact one of #384. `pure_state_ops16::SetupEntries` became `pub(crate)` for the shim.
@@ -1774,8 +1775,8 @@ No divergence.
   their nested thunks included): 228 arcs on the full set, the same 228 on the kept set. Every line and
   every branch direction is reached but one: in row 8a's text, `fields.get('work_item') or 'absent'`
   never takes `'absent'` (the row has just required the field to equal the id, a valid non-empty id).
-- **Mutants.** 48 Rust mutants of `protocol_rows_p5b2.rs`, the registry and the shim op
-  (`mutants.py`), structural (the row table's predicates swapped or replaced, the slice's table dropped,
+- **Mutants.** 48 Rust mutants of `protocol_rows_p5b2.rs`, the `Context::fb` its rows call (slice
+  P5c's since the merge below), the registry and the shim op (`mutants.py`), structural (the row table's predicates swapped or replaced, the slice's table dropped,
   row 9 not matching, row 8 matching unconditionally, the binding stage, the binding called in durable
   mode, never or by a negated test, the mode kept on a refusal, the acceptance's status or refusal
   ignored, no-text going on, each of the three calls bypassing the memo, the publication not called,
@@ -1805,6 +1806,17 @@ No divergence.
   another phase) and `steps` (rounds: no feedback 6,892, bound 577, durable 188, a guard 1,852, an
   acceptance 2,753): 0 mismatches. An earlier run at seed 20261210 (the fixture ignoring `.ai-review/`
   by `.gitignore`): 0 mismatches in both.
+- **After the merge of slice P5c.** Main (P5c, rows 10 to 16) was merged in, P5b-2's own `fb` dropped
+  for P5c's, and the empty directories of the `*-fb-directory` cases and of
+  `steps-content-bundle-empty-dir` given a `.keep` file (git tracks no empty directory, so a clean
+  checkout ran them without it; `gen_cases.py` writes one too). The evidence was rerun: `gen_cases.py`
+  writes the same 544 cases and the kept 457 byte for byte as committed (but for the recording's
+  temporary root), all PASS, also from a fresh clone; `trim.py` keeps the same 457; arcs 228 on both
+  sets; mutants 44 of 50 killed (the 48 above and the class `B`), the same kill set on both sets, the
+  same six survivors (the fb mutants now apply to P5c's copy; the memo bypass keys the parser by the
+  row, and the class `B` pending-row mutant lists 7a beside row 16a); fuzz at seed 20261211: `decide`
+  as above but 76 inputs now answered by row 10 (P5c) and 314 past the boundary, `steps` unchanged,
+  0 mismatches in both. `boundary_table.py --check` passes on the merged table.
 
 ### Python test classes
 
