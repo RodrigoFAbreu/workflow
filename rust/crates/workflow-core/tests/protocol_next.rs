@@ -4,7 +4,8 @@
 //! `TestUnaware1_1Consumer.test_a_legacy_ready_item_stalls_and_the_retirement_is_unknown_to_it`
 //! (the other two tests of the class need rows 38c (P5f) and the schema), and
 //! `TestDeclaredCalls` (every call a P5a row reaches is declared; an undeclared one is refused).
-//! `TestUnawareConsumer` needs rows 14a, 38d, 38e and 38h (slices P5c and P5f).
+//! `TestUnawareConsumer` needs rows 14a, 38d, 38e and 38h: its row 14a part is slice P5c's parity
+//! cases (`protocol-p5c-decide-pair-approval-*-default-policy`), the rest waits for slice P5f.
 
 use std::path::{Path, PathBuf};
 
