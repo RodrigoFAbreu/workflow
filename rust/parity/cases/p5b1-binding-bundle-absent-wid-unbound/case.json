@@ -1,0 +1,42 @@
+{
+  "id": "p5b1-binding-bundle-absent-wid-unbound",
+  "kind": "function",
+  "description": "bundle-absent-wid-unbound",
+  "function": {
+    "python": "parity_wrappers.p5b1_assert_apply_review_feedback_binding",
+    "rust_op": "pure_state.assert_apply_review_feedback_binding",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "repo",
+    {
+      "work_item_id": "w",
+      "governing_workflow_version": "2.2",
+      "phase": "REVISING_PLAN",
+      "base_commit": "0123456789abcdef0123456789abcdef01234567",
+      "plan_revision": 3,
+      "state_revision": 5,
+      "plan_review_binding": {
+        "status": "CONSUMED",
+        "at": "t0",
+        "consumed": {
+          "review_content_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "plan_revision": 2,
+          "legacy": false
+        },
+        "published": null,
+        "bound": null
+      }
+    },
+    "w"
+  ],
+  "kwargs": {
+    "stage": "plan",
+    "feedback_content": "# Review feedback\n\nStatus: REVISE\nReviewed bundle ID: d6de797984e086d585c895465dc6e9c1d50e1d48d558f6d8f52413270dda47c0\nReviewed base commit: 0123456789abcdef0123456789abcdef01234567\nReviewed review_content_id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n\n## Findings\n\n- one finding\n"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

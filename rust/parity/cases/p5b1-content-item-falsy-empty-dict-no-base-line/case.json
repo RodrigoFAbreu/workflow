@@ -1,0 +1,24 @@
+{
+  "id": "p5b1-content-item-falsy-empty-dict-no-base-line",
+  "kind": "function",
+  "description": "item-falsy-empty-dict-no-base-line",
+  "function": {
+    "python": "parity_wrappers.p5b1__content_bound_apply_review_feedback",
+    "rust_op": "pure_state._content_bound_apply_review_feedback",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "repo",
+    {},
+    "w"
+  ],
+  "kwargs": {
+    "stage": "implementation",
+    "feedback_content": "# Review feedback\n\nStatus: REVISE\nWork item: w\nReviewed review_content_id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n\n## Findings\n\n- one finding\n"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

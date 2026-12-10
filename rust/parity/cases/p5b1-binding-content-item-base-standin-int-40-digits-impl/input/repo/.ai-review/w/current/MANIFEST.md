@@ -1,0 +1,7 @@
+# Review bundle manifest
+
+stage: implementation
+work_item_id: w
+base_commit: 1234567890123456789012345678901234567890
+bundle_id: 77abcb1f0c222c909cd31929e30e7230e22e56485d24e2482190beec310205d6
+review_content_id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

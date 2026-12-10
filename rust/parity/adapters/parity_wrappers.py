@@ -4607,6 +4607,39 @@ def ps17_record_pr_fact(repo_root, work_item_id, payload, *, now, repository=Non
         root, wid, pay, now=a["now"], repository=a["repository"]))
 
 
+# --- step 6, slice R1, its wrappers again (psr1_*): the temp names in a private temp root ---------
+# `ps17_*` drew the pinned temp names (`_g5c_fixed_temp()`) in the shared temp directory, where a
+# concurrent run holding the same fixed name moves the counter. These draw them as P7's `_p7_call`
+# does: `_g5c_fixed_temp(root)` in a private `mkdtemp` root that `tempfile.tempdir` points at for
+# the call, restored and removed afterwards. The names, and so every recording, are unchanged.
+def _psr1_calls(repo_root, setup, then, first, key, run):
+    saved_tempdir = _tempfile.tempdir
+    root = _tempfile.mkdtemp(prefix="psr1-tmp-")
+    _g5c_fixed_temp(root)
+    try:
+        _gp2_setup(setup)
+        out = []
+        for step in [{}] + list(then or []):
+            _gp2_setup(step.get("setup"))
+            args = {**first, **{k: v for k, v in step.items() if k != "setup"}}
+            out.append(_ps17_outcome(lambda: run(Path(repo_root), args["work_item_id"], args[key], args)))
+        return out
+    finally:
+        _tempfile.tempdir = saved_tempdir
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def psr1_record_functional_evidence(repo_root, work_item_id, record, *, now, setup=None, then=None):
+    first = {"work_item_id": work_item_id, "record": record, "now": now}
+    return _psr1_calls(repo_root, setup, then, first, "record", lambda root, wid, rec, a: ws.record_functional_evidence(
+        root, wid, rec, now=a["now"]))
+
+
+def psr1_record_pr_fact(repo_root, work_item_id, payload, *, now, repository=None, setup=None, then=None):
+    first = {"work_item_id": work_item_id, "payload": payload, "now": now, "repository": repository}
+    return _psr1_calls(repo_root, setup, then, first, "payload", lambda root, wid, pay, a: ws.record_pr_fact(
+        root, wid, pay, now=a["now"], repository=a["repository"]))
+
 # --- workflow_protocol (port step 6, slice P7): record-external-result ---------------------------
 # `_record_evidence`, `record_external_result` and `op_record_external_result` against the real
 # writers, after the case's `setup` steps (as `_gp2_setup`; the git fixtures' `origin`). Only
@@ -4735,35 +4768,69 @@ def p5a_decision(work_item_id, row_id, code, text="", **kwargs):
     return protocol._decision(ctx, protocol.ROWS_BY_ID[row_id], protocol._match(code, text, **kwargs))
 
 
-# --- step 6, slice R1, its wrappers again (psr1_*): the temp names in a private temp root ---------
-# `ps17_*` drew the pinned temp names (`_g5c_fixed_temp()`) in the shared temp directory, where a
-# concurrent run holding the same fixed name moves the counter. These draw them as P7's `_p7_call`
-# does: `_g5c_fixed_temp(root)` in a private `mkdtemp` root that `tempfile.tempdir` points at for
-# the call, restored and removed afterwards. The names, and so every recording, are unchanged.
-def _psr1_calls(repo_root, setup, then, first, key, run):
-    saved_tempdir = _tempfile.tempdir
-    root = _tempfile.mkdtemp(prefix="psr1-tmp-")
-    _g5c_fixed_temp(root)
+# --- step 6, slice P5b-1: the apply-review-feedback binding (p5b1_*) ------------------------------
+# `repo_root` becomes `Path`; `_apply_review_bundle_dir` answers `path.as_posix()`.
+# `assert_apply_review_feedback_binding` answers a refusal as `{raised, binding, bundle_id}`: the
+# exception's `"Class: message"` and its two attributes, `"@unset"` for one it does not carry.
+# `setup_entries` (the two functions that read a bundle directory): `[{"path_hex", "content"}]`, files a
+# case cannot track because their names are not valid UTF-8 (git on macOS or Windows refuses such a path).
+# Each is created from the hex of its bytes (relative to the case's directory), the function runs, and the
+# entry is removed again, so the recorded tree holds no such name.
+def _p5b1_make_entries(entries):
+    made = []
     try:
-        _gp2_setup(setup)
-        out = []
-        for step in [{}] + list(then or []):
-            _gp2_setup(step.get("setup"))
-            args = {**first, **{k: v for k, v in step.items() if k != "setup"}}
-            out.append(_ps17_outcome(lambda: run(Path(repo_root), args["work_item_id"], args[key], args)))
-        return out
+        for entry in entries or ():
+            path = bytes.fromhex(entry["path_hex"])
+            os.makedirs(os.path.dirname(path) or b".", exist_ok=True)
+            with open(path, "wb") as handle:
+                handle.write(entry["content"].encode("utf-8"))
+            made.append(path)
+    except BaseException:
+        _p5b1_remove_entries(made)
+        raise
+    return made
+
+
+def _p5b1_remove_entries(made):
+    for path in made:
+        try:
+            os.unlink(path)
+        except OSError:
+            pass
+
+
+def p5b1_assert_apply_plan_review_feedback(work_item, work_item_id, *, feedback_content, publication_status):
+    return ws.assert_apply_plan_review_feedback(
+        work_item, work_item_id, feedback_content=feedback_content, publication_status=publication_status)
+
+
+def p5b1__apply_review_bundle_dir(repo_root, work_item_id, stage):
+    return ws._apply_review_bundle_dir(Path(repo_root), work_item_id, stage).as_posix()
+
+
+def p5b1_apply_review_feedback_binding_selection(repo_root, work_item, work_item_id, *, stage, feedback_content):
+    return ws.apply_review_feedback_binding_selection(
+        Path(repo_root), work_item, work_item_id, stage=stage, feedback_content=feedback_content)
+
+
+def p5b1_assert_apply_review_feedback_binding(repo_root, work_item, work_item_id, *, stage, feedback_content,
+                                              setup_entries=None):
+    made = _p5b1_make_entries(setup_entries)
+    try:
+        return ws.assert_apply_review_feedback_binding(
+            Path(repo_root), work_item, work_item_id, stage=stage, feedback_content=feedback_content)
+    except Exception as exc:  # noqa: BLE001
+        return {"raised": "%s: %s" % (type(exc).__name__, exc), "binding": getattr(exc, "binding", "@unset"),
+                "bundle_id": getattr(exc, "bundle_id", "@unset")}
     finally:
-        _tempfile.tempdir = saved_tempdir
-        shutil.rmtree(root, ignore_errors=True)
+        _p5b1_remove_entries(made)
 
 
-def psr1_record_functional_evidence(repo_root, work_item_id, record, *, now, setup=None, then=None):
-    first = {"work_item_id": work_item_id, "record": record, "now": now}
-    return _psr1_calls(repo_root, setup, then, first, "record", lambda root, wid, rec, a: ws.record_functional_evidence(
-        root, wid, rec, now=a["now"]))
-
-
-def psr1_record_pr_fact(repo_root, work_item_id, payload, *, now, repository=None, setup=None, then=None):
-    first = {"work_item_id": work_item_id, "payload": payload, "now": now, "repository": repository}
-    return _psr1_calls(repo_root, setup, then, first, "payload", lambda root, wid, pay, a: ws.record_pr_fact(
-        root, wid, pay, now=a["now"], repository=a["repository"]))
+def p5b1__content_bound_apply_review_feedback(repo_root, work_item, work_item_id, *, stage, feedback_content,
+                                              setup_entries=None):
+    made = _p5b1_make_entries(setup_entries)
+    try:
+        return ws._content_bound_apply_review_feedback(
+            Path(repo_root), work_item, work_item_id, stage=stage, feedback_content=feedback_content)
+    finally:
+        _p5b1_remove_entries(made)

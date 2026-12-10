@@ -1,0 +1,48 @@
+{
+  "id": "p5b1-binding-content-edge-nonutf8-entry-name-alone",
+  "kind": "function",
+  "description": "content-edge-nonutf8-entry-name-alone",
+  "function": {
+    "python": "parity_wrappers.p5b1_assert_apply_review_feedback_binding",
+    "rust_op": "pure_state.assert_apply_review_feedback_binding",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "repo",
+    {
+      "work_item_id": "w",
+      "governing_workflow_version": "2.2",
+      "phase": "REVISING_PLAN",
+      "base_commit": "0123456789abcdef0123456789abcdef01234567",
+      "plan_revision": 3,
+      "state_revision": 5,
+      "plan_review_binding": {
+        "status": "CONSUMED",
+        "at": "t0",
+        "consumed": {
+          "review_content_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "plan_revision": 2,
+          "legacy": false
+        },
+        "published": null,
+        "bound": null
+      }
+    },
+    "w"
+  ],
+  "kwargs": {
+    "stage": "plan",
+    "feedback_content": "# Review feedback\n\nStatus: REVISE\nWork item: w\nReviewed review_content_id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n\n## Findings\n\n- one finding\n",
+    "setup_entries": [
+      {
+        "path_hex": "7265706f2f2e61692d7265766965772f772f63757272656e742fff",
+        "content": "1\n"
+      }
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

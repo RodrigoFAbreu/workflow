@@ -1,0 +1,24 @@
+{
+  "id": "p5b1-binding-stage-falsy-null-wrong-item",
+  "kind": "function",
+  "description": "stage-falsy-null-wrong-item",
+  "function": {
+    "python": "parity_wrappers.p5b1_assert_apply_review_feedback_binding",
+    "rust_op": "pure_state.assert_apply_review_feedback_binding",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "repo",
+    null,
+    "w"
+  ],
+  "kwargs": {
+    "stage": null,
+    "feedback_content": "# Review feedback\n\nStatus: REVISE\nWork item: w\nReviewed review_content_id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n\n## Findings\n\n- one finding\n"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}

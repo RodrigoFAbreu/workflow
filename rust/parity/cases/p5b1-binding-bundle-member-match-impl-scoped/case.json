@@ -1,0 +1,31 @@
+{
+  "id": "p5b1-binding-bundle-member-match-impl-scoped",
+  "kind": "function",
+  "description": "bundle-member-match-impl-scoped",
+  "function": {
+    "python": "parity_wrappers.p5b1_assert_apply_review_feedback_binding",
+    "rust_op": "pure_state.assert_apply_review_feedback_binding",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "repo",
+    {
+      "work_item_id": "w",
+      "governing_workflow_version": "2.1",
+      "phase": "APPLYING_REVIEW_FEEDBACK",
+      "base_commit": "0123456789abcdef0123456789abcdef01234567",
+      "plan_revision": 3,
+      "state_revision": 5
+    },
+    "w"
+  ],
+  "kwargs": {
+    "stage": "implementation",
+    "feedback_content": "# Review feedback\n\nStatus: REVISE\nWork item: w\nReviewed bundle ID: 65a1a579918a7a2e292e3f1172ecab91801e581bdec22f0c0ff6d31dcbb02df6\nReviewed base commit: 0123456789abcdef0123456789abcdef01234567\nReviewed review_content_id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n\n## Findings\n\n- one finding\n"
+  },
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}
