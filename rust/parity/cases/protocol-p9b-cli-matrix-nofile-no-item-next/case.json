@@ -1,0 +1,39 @@
+{
+  "id": "protocol-p9b-cli-matrix-nofile-no-item-next",
+  "kind": "cli",
+  "description": "matrix-nofile-no-item next-action (CLI)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "next-action"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "next-action"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ],
+  "repo": {
+    "commits": [
+      {
+        "files": {
+          "README.md": "base\n"
+        },
+        "id": "c0",
+        "message": "base\n"
+      }
+    ],
+    "default_branch": "master",
+    "untracked": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"active_work_item_id\": null,\n  \"work_items\": {}\n}\n"
+    }
+  }
+}

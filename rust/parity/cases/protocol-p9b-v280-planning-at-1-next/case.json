@@ -1,0 +1,36 @@
+{
+  "id": "protocol-p9b-v280-planning-at-1-next",
+  "kind": "function",
+  "description": "v280-planning-at-1 next",
+  "function": {
+    "python": "parity_wrappers.p5a_op_next_action",
+    "rust_op": "protocol.op_next_action",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    null
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "commits": [
+      {
+        "files": {
+          "README.md": "base\n"
+        },
+        "id": "c0",
+        "message": "base\n"
+      }
+    ],
+    "default_branch": "master",
+    "untracked": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"active_work_item_id\": null,\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_type\": \"process\",\n      \"work_item_kind\": \"process\",\n      \"work_item_id\": \"wi\",\n      \"parent_work_item_id\": null,\n      \"governing_workflow_version\": \"1\",\n      \"phase\": \"PLANNING\",\n      \"checkpoints\": {},\n      \"plan_review_stages\": null,\n      \"plan_revision\": 1,\n      \"base_commit\": \"c70cfc202d5b3c3ebae58e32aa7f4af1a479c343\",\n      \"registry_path\": null\n    }\n  }\n}\n"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "protocol-p9b-update-human-no-item-verify",
+  "kind": "function",
+  "description": "update-human-no-item verify",
+  "function": {
+    "python": "parity_wrappers.protocol_op_verify",
+    "rust_op": "protocol.op_verify",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "commits": [
+      {
+        "files": {
+          "README.md": "base\n"
+        },
+        "id": "c0",
+        "message": "base\n"
+      }
+    ],
+    "default_branch": "master",
+    "untracked": {
+      "docs/ai-workflow/GATE_POLICY.md": "# gate policy guide (installed with 2.8.0)\n",
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"active_work_item_id\": null,\n  \"work_items\": {}\n}\n"
+    }
+  }
+}
