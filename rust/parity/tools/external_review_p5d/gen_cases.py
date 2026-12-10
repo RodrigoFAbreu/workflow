@@ -578,6 +578,11 @@ for lab, text in (("edge-fb-cr", verdict("APPROVE", rbid=PB, rbase=BASE).replace
                   ("edge-fb-bom", "﻿" + verdict("APPROVE", rbid=PB, rbase=BASE)),
                   ("near-status-uppercase-approved", verdict("APPROVED", rbid=PB, rbase=BASE))):
     plan_case("vl-" + lab, plan_s(text), with_steps=False)
+# a BOM before `Status:` on line 1: Python's status is `None` (the parser's `^Status:` does not match)
+BOM1 = "\ufeffStatus: %s\n\nReviewed bundle ID: %s\nReviewed base commit: %s\nWork item: wi\n"
+plan_case("vl-edge-fb-bom-status-line-1", plan_s(BOM1 % ("APPROVE", PB, BASE)), with_steps=False)
+impl_case("vl-edge-fb-bom-status-line-1", lambda gv: impl_s(gv, BOM1 % ("BLOCK", IB, BASE)), with_steps=False)
+apply_case("vl-edge-fb-bom-status-line-1", lambda gv: apply_s(gv, BOM1 % ("BLOCK", AB, BASE)), with_steps=False)
 # ENOTDIR: `.ai-review/wi/feedback` is a regular file (Python's `NotADirectoryError`, an exception)
 NOTDIR = {".ai-review/%s/feedback" % WID: "not a directory\n"}
 plan_case("vl-wrong-fb-dir-is-a-file", plan_s(None, tree=NOTDIR), with_steps=False)
