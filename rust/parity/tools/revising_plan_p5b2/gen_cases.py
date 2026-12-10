@@ -572,11 +572,13 @@ for tag, s in (("content", S(light_item("2.2", CONSUMED_P), verdict(rcid=P))),
 # ================================================================== the item's id field, the base read, a BOM
 # the item's `work_item_id` field differs from its state key: the acceptance and the binding are
 # handed the key (`ctx.work_item_id`), never the field
-for rl, rec, fb in (("durable-legacy", PUBLISHED_P_LEGACY, verdict()),
-                    ("bundle", "@absent", verdict(rbid=B, rbase=BASE)),
+# (the legacy marker's durable check compares the verdict's `Work item:` with the id)
+both("id-field-wrong-other-durable-legacy", lambda gv: S(
+    full_item(gv, BASE, plan_review_binding=PUBLISHED_P_LEGACY, work_item_id="other"), verdict(), full=True))
+for rl, rec, fb in (("bundle", "@absent", verdict(rbid=B, rbase=BASE)),
                     ("content", CONSUMED_P, verdict(rcid=P))):
     both("id-field-wrong-other-%s" % rl, lambda gv, rec=rec, fb=fb: S(
-        light_item(gv, rec, work_item_id="other"), fb), with_steps=rl != "content")
+        light_item(gv, rec, work_item_id="other"), fb), with_steps=rl == "bundle")
 # row 8a reads the item's base_commit only when it answers: no record, no feedback, no base_commit
 both("base-absent-no-feedback", lambda gv: S(light_item(gv, base_commit="@absent"), None))
 both("base-absent-unbound-other-wi", lambda gv: S(light_item(gv, base_commit="@absent"), verdict(wi="other")),

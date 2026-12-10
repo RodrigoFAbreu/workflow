@@ -97,13 +97,13 @@ mod tests {
 
     #[test]
     fn a_pending_row_names_its_slice() {
-        let Err(e) = row_predicate("22") else {
-            panic!("row 22 is pending")
+        let Err(e) = row_predicate("16a") else {
+            panic!("row 16a is pending")
         };
         assert_eq!(e.class_name(), "NotImplementedError");
         assert_eq!(
             e.message(),
-            "workflow_protocol._row_22 is not ported (step 6, slice P5e)"
+            "workflow_protocol._row_16a is not ported (step 6, slice P5d)"
         );
         assert!(row_predicate("7").is_ok());
     }
