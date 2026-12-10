@@ -1404,3 +1404,119 @@ The tools are in `rust/parity/tools/apply_binding_p5b1/` and read this checkout'
   `parity.py check`; a mutant with an empty list survives (104 of 104 killed on both sets).
 - `fuzz.py FAMILY N SEED` (FAMILY `applyplan`, `tree`; N at most 20,000; seed 20261209 above) needs the
   debug shim and prints the mismatch count and the outcome kinds; wrap it in `timeout`.
+
+## Slice P5f: functional review and completion
+
+The reference is `scripts/workflow_protocol.py` rows 37, 38, 38a–38i, 39 and 40, and the
+acceptance and policy accessors on `_Context`. The two phases are fully
+answered across governing versions `"1"`, `"2.1"` and `"2.2"`. Row 38b is
+specific to `"1"` and row 38c to `"2.1"` and `"2.2"`. At
+`MILESTONE_COMPLETE`, row 38d precedes 40.
+
+| Row | Disposition and reason | Condition and native callee |
+| --- | --- | --- |
+| 37 | Automatic, `functional_checklist_due` | `git_transitions_5d::discover_current_functional_checklist_evidence` finds the round's first-parent evidence. If present, compare its blob with text-mode `git hash-object -- docs/ACTIVE_MILESTONE.md` for a regular file. A missing file or nonzero hash exit gives no worktree blob. |
+| 38 | Automatic, `functional_findings_to_apply` | `fingerprint_io::resolve_feedback_dir` reads the repo's layout. If its `FUNCTIONAL_REVIEW.md` is a regular file, `fingerprint_git::assert_functional_review_not_already_consumed` checks the marker. `FunctionalReviewAlreadyAppliedError` is a declared acceptance refusal and falls through. |
+| 38a | Blocked, `plan_content_drifted` or `registry_unreadable` | `pure_state::completion::resolve_own_registry_completion_status` reads the item's registry and verifies plan-approval coverage. `StalePlanApprovalRegistryReadError` and `RegistryCoverageError` have their own reasons and remedies. |
+| 38b and 38c | Blocked, `v1_state_not_advanced` or `registry_incomplete` | Reuse the memoized completion tuple. The first names the v1 limitation. The second offers user-only `implementation.resume` ahead of the functional alternatives. |
+| 38d | Automatic, `pr_query_due` or `pr_review_actionable` | `gate_policy_evidence::is_retired_legacy_item` and `gate_evidence_of` guard the calls. `gate_policy_history::effective_policy` supplies the policy. `gate_policy_evidence::pr_query_trigger` takes precedence over `gate_policy_evidence_git::actionable_pr_keys`. The latter reports sorted, distinct causes. |
+| 38e | External gate, `functional_evidence_needed` | Automatic acceptance with its base requirements met and functional evidence still obtainable. |
+| 38f | External gate, `pr_evidence_needed` | Automatic acceptance with its base and functional requirements met, no query pending, and an obtainable missing or non-current PR fact or pending CI. |
+| 38g | External gate, `pr_approval_needed` | `requires_pr_approved` and a stored fact with no newer report. The human branch calls `gate_policy_evidence_git::pr_approved_requirements`. The automatic branch checks the acceptance evaluation and PR obtainability. |
+| 38h and 38i | Validation, `policy_satisfiable`, or blocked, `gate_evidence_unmet` | On automatic acceptance, use the evaluation's current and after-query satisfiability in 38h. Row 38i is the remaining automatic case and lists the unmet requirements in order. |
+| 39 and 40 | Human gate, `functional_review_due`, or complete, `milestone_complete` | The unconditional fallbacks. Row 39 puts `milestone.accept` ahead of the two functional alternatives. |
+
+The free accessors in `protocol_rows_p5f.rs` use `Context::call`, including
+`evaluate_gate` with key `acceptance`. The acceptance rows reuse
+`gate_policy_evidence::gate_mode` and `gate_policy_evidence_git::evaluate_gate`
+through `with_gp` and `NativeReviewGateStatus`. They preserve the policy
+source, digest, gate, mode, and any gate-lowering event. A Workflow exception
+outside the row's declared classes becomes `condition_refused`. A builtin
+or a subprocess exception propagates, including a failed Git history lookup
+in 37. The acceptance evaluation rereads policy. When that read returns a
+human evaluation after the row's automatic-mode check, a required lookup
+raises `KeyError` for the missing requirement. The registry memo is
+`resolve_own_registry_completion_status`, so
+`snapshot.registry_complete` stays null as in Python. These rows read
+the working tree and Git history. Their decisions can request a PR query,
+which the action performs.
+
+The boundary fixture now uses its actual base commit in Python and Rust,
+so row 37 can walk `base..HEAD`. Twelve entries of the 120-entry table
+change. Both marker states and all versions answer row 37 for
+`AWAITING_FUNCTIONAL_REVIEW` or row 40 for `MILESTONE_COMPLETE`.
+The other slices' rows still stop at the registry boundary.
+
+The parity domain is the P5a decoded JSON and repository domain. The existing
+`DIV-FLOAT`, `DIV-LONE-SURROGATE`, `DIV-NESTING` and `DIV-NONUTF8-PATH-STR`
+limits apply to the shared input and path adapters. No P5f divergence was
+recorded. The acceptance helpers also have branches for other gates and
+non-production injected values. With a stable repository, 38a–38c guard
+the checkpoint requirement before the acceptance evaluation, and the same
+effective policy that enables automatic 38g also creates its
+`pr_approved` requirement. The branch audit reached both directions of
+every other predicate and local helper condition.
+
+The cases mirror the P5f decisions of `TestFixedRows`, `TestFunctionalRows`,
+`TestRaisingConditions`, `TestDeclaredCalls`, `TestAcceptanceRows`,
+`TestAllHumanEquivalence` and the row 38c envelope of
+`TestUnaware1_1Consumer`. The file-tree snapshots cover P5f's part of
+`TestNeverWrites`. The cases use repository-backed conditions and stored PR
+facts. Command execution and guard agreement in `TestCommandAgreement` and
+`TestRemedyCommands`, query and remedy execution in
+`TestTriggerAndRemedyRuns`, reconciliation in
+`TestNewActionEdgesAndReconcile`, consumer behavior in `TestUnawareConsumer`,
+and writer and lifecycle sequences in `TestWriterSequencesEndOnLegalEdges`,
+`TestLifecycleEndToEnd2_2`, `TestLifecycleEndToEndV1`,
+`TestAutomaticLifecycle`, `TestMixedLifecycle` and `TestAllHumanLifecycle`
+remain outside this slice's decision corpus. That includes the promotion
+writer exercised by `TestFunctionalRows`.
+
+### P5f parity evidence
+
+The full generated corpus has 317 cases, all PASS. The trim keeps 192 cases
+(138 decide, 42 catalogue evaluations, six state-file reads and six CLI
+runs). Its rules retain the match and fallthrough matrix, distinct output
+templates, all measured arcs and a witness for every killed mutant.
+The full and kept sets each reach 1,176 arcs across the predicates,
+accessors and condition functions (540 line, 404 branch, 232 exception).
+The P5f state-file case `protocol-p5f-op-next-action-prepare` exercises the
+ported path of the original P5a functional boundary sentinel. The combined
+P5a/P5f live comparison and recorded check each report 691 PASS and five
+P5a skips. The full-corpus check reports 35,834 PASS, 248 existing
+DIVERGED, eight SKIP and zero FAIL. The change selector reports
+`changed` and selects 192 of 36,090 cases.
+
+The exact-oracle run compared 25,000 inputs at seed 20261209 with zero
+mismatches. It reached all P5f rows, generated 21,171 inputs in the two
+P5f phases and observed 3,196 stops at pending rows. Python raises the registry's exact exception at each patched pending
+row. For decisions, the original catalogue also gives the same frame.
+The two implementations evaluated local facts and histories throughout.
+
+Both case sets kill 41 of the 43 Rust mutants, including all nine value
+mutants. The two equivalent mutants remove the base check or the
+already-passed check from 38e on a stable fixture. The registry guard
+has established terminality before 38e, and the evaluator can make
+functional evidence obtainable only with a current technical approval
+and an unmet functional requirement. The predicates retain the Python
+checks, including the base check against the evaluation's fresh read.
+
+Run the evidence from the repo root with `CARGO_BUILD_JOBS=4`,
+`TMPDIR` set to a private directory under the scratch directory, and the
+parity shim and CLI built with `cargo build --locked`.
+
+```sh
+P5F=rust/parity/tools/protocol_p5f
+python3 "$P5F/gen_cases.py" "$SCRATCH/full"
+python3 rust/parity/parity.py record "$SCRATCH/full" --jobs 4
+python3 "$P5F/gen_cases.py" "$SCRATCH/full" --check
+python3 "$P5F/arcs.py" "$SCRATCH/full" "$SCRATCH/arcs-full.json"
+python3 "$P5F/run_mutants.py" "$SCRATCH/full" "$SCRATCH/mutation" "$SCRATCH/mutants-full.json"
+python3 "$P5F/trim.py" "$SCRATCH/full" "$SCRATCH/arcs-full.json" "$SCRATCH/mutants-full.json" "$SCRATCH/kept.json"
+mkdir -p "$SCRATCH/kept"
+cp -a rust/parity/cases/protocol-p5f-* "$SCRATCH/kept/"
+python3 "$P5F/arcs.py" "$SCRATCH/kept" "$SCRATCH/arcs-kept.json"
+python3 "$P5F/run_mutants.py" "$SCRATCH/kept" "$SCRATCH/mutation" "$SCRATCH/mutants-kept.json"
+python3 "$P5F/fuzz.py" 25000 20261209
+python3 rust/parity/tools/protocol_p5a/boundary_table.py --check
+```

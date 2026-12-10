@@ -8,6 +8,7 @@ Usage: fuzz.py N SEED
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import contextmanager
+import copy
 import json
 import os
 import pathlib
@@ -28,6 +29,11 @@ assert set(PENDING) <= set(f.p.ROWS_BY_ID)
 ORIGINAL = {row: f.p.ROWS_BY_ID[row].predicate for row in PENDING}
 WEIRD = (f.ABSENT, None, False, True, 0, 1, -1, 10**30, "", "1", "1 ", "current", "CURRENT",
          "open", "OPEN", "pending", "\0", [], ["x"], {}, {"x": 1})
+
+
+def confused(rng):
+    value = rng.choice(WEIRD)
+    return value if value is f.ABSENT else copy.deepcopy(value)
 
 
 def pending(row, slice_name):
@@ -86,16 +92,16 @@ def scenario(rng, version, phase, registry, history, labels):
         key = rng.choice(("base_commit", "implementation_revision", "registry_path", "plan_approval",
                           "technical_approval", "reviewed_implementation_head", "gate_evidence",
                           "checkpoints", "work_item_id", "work_item_type"))
-        f.edit(item, {key: rng.choice(WEIRD)})
+        f.edit(item, {key: confused(rng)})
     ev = item.get("gate_evidence")
     if isinstance(ev, dict) and rng.random() < .4:
         slot = rng.choice(("pr", "pr_reported", "functional", "pr_keys"))
         value = ev.get(slot)
         if isinstance(value, dict) and rng.random() < .7:
             key = rng.choice(tuple(value) or ("unknown",))
-            f.edit(value, {key: rng.choice(WEIRD)})
+            f.edit(value, {key: confused(rng)})
         else:
-            f.edit(ev, {slot: rng.choice(WEIRD)})
+            f.edit(ev, {slot: confused(rng)})
     disk_layout = rng.choice(("scoped", "scoped", "scoped", "scoped", "scoped",
                               "ScOpEd", f.ABSENT, 1, None, [], ["scoped"]))
     disk = f.h.base_state(wi=f.h.base_work_item())
@@ -138,6 +144,7 @@ def run_worker(n, seed):
                  ("absent", "terminal"), ("duplicate", "terminal"), ("side", "terminal")])
             root, labels = fixtures[(history, registry)]
             phase = rng.choice([f.AFR] * 8 + [f.DONE] * 3 + ["IMPLEMENTING", "APPLYING_REVIEW_FEEDBACK"])
+            counts["p5f-phase-inputs"] += phase in (f.AFR, f.DONE)
             version = rng.choice(f.VERSIONS)
             state, files = scenario(rng, version, phase, registry, history, labels)
             for path, content in files.items():
@@ -151,15 +158,10 @@ def run_worker(n, seed):
             py = getattr(wrappers, "p5a_" + family)
             with exact_oracle():
                 want = py_frame(py, args)
-            # Patching pending rows cannot alter a frame that reached a ported
-            # row. Still run original Python for every expected JSON frame.
-            if want.startswith(b"#json\n"):
-                original = py_frame(py, args)
-            else:
-                original = want
             got = subprocess.run([SHIM], cwd=root, env=env, input=json.dumps({
                 "op": "protocol." + family, "args": args, "kwargs": {},
             }).encode(), capture_output=True, timeout=60, check=True).stdout
+            original = py_frame(py, args) if got.startswith(b"#json\n") else want
             if want.startswith(b"#json\n"):
                 body = json.loads(want.split(b"\n", 1)[1])
                 decision = body.get("decision", body)
@@ -184,7 +186,8 @@ def main(n, seed):
             counts.update(totals)
             for mismatch in mismatches:
                 print(repr(mismatch))
-    print("inputs", n, "seed", seed, "mismatches", counts["mismatch"])
+    print("inputs", n, "seed", seed, "P5f phase inputs", counts.pop("p5f-phase-inputs", 0),
+          "mismatches", counts["mismatch"])
     print(dict(sorted(counts.items())))
     return bool(counts["mismatch"])
 

@@ -25,7 +25,7 @@ use crate::pure_state::completion::resolve_own_registry_completion_status;
 use crate::pyfmt::conv::py_getitem;
 use crate::pyfmt::ops::{py_get, py_gt};
 use crate::pyfmt::os::{path_text, py_is_file, py_join};
-use crate::pyfmt::{py_str_value, py_strip, py_truthy};
+use crate::pyfmt::{py_repr_str, py_str_value, py_strip, py_truthy};
 use crate::wferr::Error;
 
 pub const ROWS: &[(&str, RowFn)] = &[
@@ -344,13 +344,16 @@ impl Acceptance {
             .find(|r| r["id"].as_str() == Some(id))
     }
 
-    fn required(&self, id: &str) -> &Value {
-        self.requirement(id).expect("fixed acceptance requirement")
+    fn required(&self, id: &str) -> Result<&Value, Stop> {
+        // evaluate_gate reads policy again. If it switches to human between
+        // reads, Python's lookup raises KeyError for the absent requirement.
+        self.requirement(id)
+            .ok_or_else(|| Error::builtin("KeyError", py_repr_str(id)).into())
     }
 
-    fn base_ok(&self) -> bool {
-        met(self.required("checkpoints_complete"))
-            && met(self.required("technical_approval_current"))
+    fn base_ok(&self) -> Result<bool, Stop> {
+        Ok(met(self.required("checkpoints_complete")?)
+            && met(self.required("technical_approval_current")?))
     }
 
     fn obtainable(&self, kind: &str) -> bool {
@@ -421,8 +424,8 @@ fn row_38e(ctx: &mut Context) -> Result<Option<Match>, Stop> {
     let Some(acceptance) = acceptance_automatic(ctx)? else {
         return Ok(None);
     };
-    let functional = acceptance.required("functional_flows_passed");
-    if !acceptance.base_ok() || met(functional) || !acceptance.obtainable("functional_evidence") {
+    let functional = acceptance.required("functional_flows_passed")?;
+    if !acceptance.base_ok()? || met(functional) || !acceptance.obtainable("functional_evidence") {
         return Ok(None);
     }
     acceptance_match(ctx, Match::new(
@@ -455,8 +458,8 @@ fn row_38f(ctx: &mut Context) -> Result<Option<Match>, Stop> {
     let Some(acceptance) = acceptance_automatic(ctx)? else {
         return Ok(None);
     };
-    if !acceptance.base_ok()
-        || !met(acceptance.required("functional_flows_passed"))
+    if !acceptance.base_ok()?
+        || !met(acceptance.required("functional_flows_passed")?)
         || acceptance.pending_query()
         || !acceptance.obtainable("pr_review_result")
     {
@@ -513,8 +516,8 @@ fn row_38g(ctx: &mut Context) -> Result<Option<Match>, Stop> {
         return Ok(None);
     };
     if met(approved)
-        || !acceptance.base_ok()
-        || !met(acceptance.required("functional_flows_passed"))
+        || !acceptance.base_ok()?
+        || !met(acceptance.required("functional_flows_passed")?)
         || !acceptance.obtainable("pr_review_result")
     {
         return Ok(None);
