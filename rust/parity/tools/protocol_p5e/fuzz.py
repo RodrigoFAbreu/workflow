@@ -19,13 +19,12 @@ policy file (the technical gate human, all human, the plan gate human, `require:
 `base_commit` and `work_item_type`, the phase and `gv` switched, and the state file's
 `feedback_layout`.
 
-The oracle is exact: the Python side runs with every row `PENDING_ROWS` lists (read from
-`protocol_rows.rs`) patched to raise the registry's `NotImplementedError`, so every Rust frame must
-equal that patched Python frame byte for byte; whenever Rust answers JSON, the unpatched Python must
-give the same frame too. The Python frames are computed in worker processes (`JOBS`, default 6).
+The oracle is exact: every catalogue row is ported (slice P5f ported the last), so every Rust
+frame must equal the frozen Python frame byte for byte. The Python frames are computed in worker
+processes (`JOBS`, default 6).
 Run it under the D-013 memory cap, wrapped in `timeout`.
 Usage: fuzz.py N SEED"""
-import copy, json, multiprocessing, os, pathlib, random, re, shutil, subprocess, sys, tempfile
+import copy, json, multiprocessing, os, pathlib, random, shutil, subprocess, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 REPO = pathlib.Path(__file__).resolve().parents[4]
 sys.path[:0] = [str(REPO / "scripts"), str(REPO / "rust/parity/adapters"), str(REPO / "rust/parity"),
@@ -39,23 +38,9 @@ import fixture as F  # noqa: E402
 import parity_wrappers as w  # noqa: E402
 SHIM = str(pathlib.Path(os.environ.get("PARITY_RUST_TARGET", str(REPO / "rust/target/debug"))) / "workflow-core-parity-shim")
 JOBS = int(os.environ.get("JOBS", "6"))
-PENDING = dict(re.findall(r'\("([0-9a-z]+)", "(P5[a-z0-9-]+)"\)',
-                         (REPO / "rust/crates/workflow-core/src/protocol_rows.rs").read_text()))
-assert PENDING and set(PENDING) <= set(p.ROWS_BY_ID), sorted(PENDING)
-ORIGINAL = {rid: p.ROWS_BY_ID[rid].predicate for rid in PENDING}
 IMPL_P, SELF_P = "IMPLEMENTING", "SELF_REVIEWING_IMPLEMENTATION"
 LOCAL_P, MANUAL_P, EXT_P = F.LOCAL_PHASE, F.MANUAL_PHASE, F.EXTERNAL_PHASE
 MI = "implementation_review_stages"
-
-
-def patch_pending(on):
-    for rid, slice_ in PENDING.items():
-        if on:
-            def raiser(ctx, rid=rid, slice_=slice_):
-                raise NotImplementedError(f"workflow_protocol._row_{rid} is not ported (step 6, slice {slice_})")
-            p.ROWS_BY_ID[rid].predicate = raiser
-        else:
-            p.ROWS_BY_ID[rid].predicate = ORIGINAL[rid]
 
 
 def pyframe(args):
@@ -66,16 +51,6 @@ def pyframe(args):
         return b"#json\n" + json.dumps(r, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
     except Exception as e:  # noqa: BLE001
         return b"#exception\n" + ("%s: %s" % (type(e).__name__, e)).encode("utf-8", "replace")
-
-
-def frames(args):
-    """(the patched Python frame, the real one), in a worker process."""
-    patch_pending(True)
-    try:
-        want = pyframe(args)
-    finally:
-        patch_pending(False)
-    return want, pyframe(args)
 
 
 def rsframe(args, cwd, env):
@@ -257,15 +232,15 @@ def main():
         (root / F.STATE).write_text(F.dumps(disk))
         return [str(root), state], root
 
-    bad, kinds, past = [], {}, 0
+    bad, kinds = [], {}
     try:
         with ProcessPoolExecutor(JOBS, mp_context=multiprocessing.get_context("fork")) as pool:
             for start in range(0, N, 300):
                 batch = [gen() for _ in range(min(300, N - start))]
-                pys = list(pool.map(frames, [b[0] for b in batch]))
+                pys = list(pool.map(pyframe, [b[0] for b in batch]))
                 with ThreadPoolExecutor(6) as ex:
                     rss = list(ex.map(lambda b: rsframe(b[0], str(b[1]), ENV), batch))
-                for (args, root), (want, want_real), rs in zip(batch, pys, rss):
+                for (args, root), want, rs in zip(batch, pys, rss):
                     if want.startswith(b"#json"):
                         body = json.loads(want[6:])
                         k = body.get("row") or body.get("code") or "?"
@@ -274,19 +249,14 @@ def main():
                     else:
                         k = want.split(b"\n", 1)[1][:40].split(b":")[0].decode("utf-8", "replace")
                     kinds[k] = kinds.get(k, 0) + 1
-                    if want != want_real:
-                        past += 1
                     if rs != want:
                         bad.append(("exact", args[1]["work_items"]["wi"].get("phase"), want[:300], rs[:300]))
-                    elif rs.startswith(b"#json") and rs != want_real:
-                        bad.append(("decided where Python differs", want_real[:300], rs[:300]))
                     harness.restore_permissions(root)
                     shutil.rmtree(root, ignore_errors=True)
     finally:
         harness.restore_permissions(TMP)
         shutil.rmtree(TMP, ignore_errors=True)
-    print("decide inputs", N, "seed", seed, "past the boundary (patched Python differs from the real one)", past,
-          "mismatches", len(bad))
+    print("decide inputs", N, "seed", seed, "mismatches", len(bad))
     print("outcomes:", dict(sorted(kinds.items())))
     for b in bad[:5]:
         print(b)

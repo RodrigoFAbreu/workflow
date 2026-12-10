@@ -100,7 +100,7 @@ fn req(id: &str, met: bool, detail: String) -> Value {
 }
 
 // ---------------------------------------------------------------------------------------------
-// the seam to the workflow_state functions not ported yet
+// the gate statuses `_review_gate_inputs` reads, behind a trait
 // ---------------------------------------------------------------------------------------------
 
 /// The two `workflow_state` functions `_review_gate_inputs` reads (a plan or technical gate in

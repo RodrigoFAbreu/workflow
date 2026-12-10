@@ -4,11 +4,11 @@
 //! check.
 //!
 //! These read files (bundle directories, archives, the state and registry files) through the
-//! ported fingerprint IO; none of them runs git itself. Two computations they need are not ported
-//! and are taken through [`ReviewContentSource`] (the worktree plan-stage content id of
-//! `workflow_fingerprint.py` and `approval_review_content_id(stage="implementation")`).
-//! [`WorktreeContent`] answers the first from the port (step 2c-gamma) and the second from
-//! `approval::approval_review_content_id` (slice 3c-4a).
+//! ported fingerprint IO; none of them runs git itself. Two computations they need are taken
+//! through [`ReviewContentSource`] (the worktree plan-stage content id of `workflow_fingerprint.py`
+//! and `approval_review_content_id(stage="implementation")`). [`WorktreeContent`] answers the
+//! first from the port (step 2c-gamma) and the second from `approval::approval_review_content_id`
+//! (slice 3c-4a).
 
 use std::path::{Path, PathBuf};
 

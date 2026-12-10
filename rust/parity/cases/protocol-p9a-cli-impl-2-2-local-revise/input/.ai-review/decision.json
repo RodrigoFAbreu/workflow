@@ -1,0 +1,62 @@
+{
+  "basis": {
+    "work_item_id": "wi",
+    "state_revision": 2,
+    "state_identity": "0e1273b42fd8bf6a973d7384928332dd24190af21687e7babe631fd4db33d289",
+    "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+    "head": "2926684b348b40f64180dc832170f3cfd653f456",
+    "checkpoints": {}
+  },
+  "snapshot": {
+    "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
+    "governing_workflow_version": "2.2",
+    "work_item_type": "process",
+    "plan_revision": 1,
+    "implementation_revision": 1,
+    "current_checkpoint_id": null,
+    "next_checkpoint_id": null,
+    "registry_complete": null,
+    "plan_approval": null,
+    "technical_approval": null,
+    "plan_review_publication_status": null,
+    "review_round": {
+      "plan": null,
+      "implementation": 1,
+      "current": "implementation_local",
+      "plan_local": 0,
+      "plan_external": 0,
+      "implementation_local": 0,
+      "implementation_external": 0
+    }
+  },
+  "row": "26",
+  "disposition": "automatic",
+  "action": {
+    "id": "implementation.review.local",
+    "arguments": {
+      "work_item_id": "wi"
+    },
+    "invocation": "/review-implementation wi",
+    "worker": {
+      "role": "independent_reviewer",
+      "fresh_session": true,
+      "independent_of": [
+        "implementer",
+        "self_reviewer"
+      ],
+      "user_only": false
+    },
+    "allowed_results": [
+      "progress",
+      "gate_reached",
+      "no_progress"
+    ]
+  },
+  "satisfied_by": null,
+  "alternatives": [],
+  "reason": {
+    "code": "local_review_due",
+    "text": "the implementation bundle awaits its local model review",
+    "remedy": null
+  }
+}

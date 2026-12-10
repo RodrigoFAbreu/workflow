@@ -1,0 +1,63 @@
+{
+  "id": "protocol-p6-reconcile-pair-awaiting-functional-review-2-2-clean-same-row-38d",
+  "description": "pair-awaiting-functional-review-2-2-clean-same-row-38d",
+  "cwd_tree": true,
+  "kind": "function",
+  "function": {
+    "python": "parity_wrappers.p6_reconcile",
+    "rust_op": "protocol.reconcile",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "row": "38d",
+      "disposition": "automatic",
+      "action": {
+        "id": "pr.apply_review",
+        "arguments": {
+          "work_item_id": "wi"
+        },
+        "invocation": "/apply-pr-review wi",
+        "worker": {
+          "role": "applier",
+          "fresh_session": false,
+          "independent_of": [],
+          "user_only": false
+        },
+        "allowed_results": [
+          "progress",
+          "gate_reached",
+          "no_progress"
+        ]
+      },
+      "satisfied_by": [],
+      "alternatives": [],
+      "reason": {
+        "code": "test",
+        "text": "test"
+      },
+      "basis": {
+        "work_item_id": "wi",
+        "phase": "AWAITING_FUNCTIONAL_REVIEW",
+        "state_identity": "abababababababababababababababababababababababababababababababab",
+        "state_revision": 1,
+        "head_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "checkpoints": {}
+      },
+      "snapshot": {
+        "phase": "AWAITING_FUNCTIONAL_REVIEW",
+        "governing_workflow_version": "2.2",
+        "plan_revision": 1,
+        "implementation_revision": 1,
+        "review_round": {},
+        "checkpoint_progress": {}
+      }
+    }
+  ],
+  "kwargs": {
+    "work_item_id": null
+  }
+}

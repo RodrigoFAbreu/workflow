@@ -9,10 +9,8 @@
 //! `op_next_action`.
 //!
 //! The row predicates are not here: [`crate::protocol_rows`] maps a row id to its predicate, one
-//! table per slice, and names the slice that ports each row not ported yet. A row that is not
-//! ported stops the evaluation with `NotImplementedError` naming that slice, so `next-action` never
-//! answers a decision Python would not. Later slices add their `_Context` accessors as their own
-//! `impl Context` blocks in their own files and their rows as their own table.
+//! table per slice. Every catalogue row is ported. Each later slice added its `_Context` accessors
+//! as its own `impl Context` blocks in its own file and its rows as its own table.
 //!
 //! Python calls a condition function through `_fn(name)`, resolved on its module at call time so a
 //! test can patch it. Every function behind the table is native in Rust, so a row's thunk calls the
@@ -515,8 +513,7 @@ fn condition_refused(row: &RowMeta, exc: &Error) -> Value {
 }
 
 /// `evaluate_catalogue(repo_root, state, work_item_id)`: the first row whose phase, `gv` and
-/// condition match, as a decision (without `basis`/`snapshot`), and the evaluation's context. A
-/// covering row that is not ported yet is `NotImplementedError` naming its slice.
+/// condition match, as a decision (without `basis`/`snapshot`), and the evaluation's context.
 pub fn evaluate_catalogue<'a>(
     env: NextActionEnv<'a>,
     repo_root: &'a Path,

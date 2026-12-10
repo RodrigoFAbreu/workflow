@@ -3,16 +3,14 @@
 
 For every (phase, gv) pair of the catalogue (`KNOWN_PHASES` x "1", "2.1", "2.2"), with clean guards
 (no marker, no binding record) and with a REJECTED marker, the frozen Python's `evaluate_catalogue`
-runs with every row that `PENDING_ROWS` lists (read from `protocol_rows.rs`) patched to raise the
-Rust registry's `NotImplementedError`. The table is therefore Python's own catalogue walk cut at the
-first unported row: `row:<id>:<disposition>:<code>` where a ported row answers, else the exception
-text. A slice that ports rows (and so removes them from `PENDING_ROWS`) regenerates it:
+walks the catalogue: `row:<id>:<disposition>:<code>` where a row answers, else the exception text.
+Every catalogue row is ported (slice P5f ported the last), so the table is Python's whole walk:
 
     python3 rust/parity/tools/protocol_p5a/boundary_table.py           # rewrite the TABLE in place
     python3 rust/parity/tools/protocol_p5a/boundary_table.py --check   # exit 1 when it is stale
 
 The repository is a scratch git repository with one empty commit, under the system temp dir."""
-import os, pathlib, re, shutil, subprocess, sys, tempfile
+import os, pathlib, shutil, subprocess, sys, tempfile
 
 REPO = pathlib.Path(__file__).resolve().parents[4]
 TEST = REPO / "rust/crates/workflow-core/tests/protocol_next_boundary.rs"
@@ -20,14 +18,6 @@ sys.path[:0] = [str(REPO / "scripts")]
 sys.dont_write_bytecode = True
 import workflow_protocol as p  # noqa: E402
 import workflow_state as ws  # noqa: E402
-
-src = (REPO / "rust/crates/workflow-core/src/protocol_rows.rs").read_text()
-PENDING = dict(re.findall(r'\("([0-9a-z]+)", "(P5[a-z0-9-]+)"\)', src))
-assert set(PENDING) <= set(p.ROWS_BY_ID), sorted(PENDING)
-for rid, sl in PENDING.items():
-    def raiser(ctx, rid=rid, sl=sl):
-        raise NotImplementedError(f"workflow_protocol._row_{rid} is not ported (step 6, slice {sl})")
-    p.ROWS_BY_ID[rid].predicate = raiser
 
 GIT_ENV = dict(os.environ, GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_AUTHOR_NAME="a",
                GIT_AUTHOR_EMAIL="a@a", GIT_COMMITTER_NAME="a", GIT_COMMITTER_EMAIL="a@a",
@@ -58,8 +48,8 @@ def table():
                     try:
                         d, _ = p.evaluate_catalogue(root, state, "wi")
                         res = "row:" + d["row"] + ":" + d["disposition"] + ":" + d["reason"]["code"]
-                    except NotImplementedError as e:
-                        res = "NotImplementedError: " + str(e)
+                    except Exception as e:  # noqa: BLE001 -- the table holds the exception text
+                        res = type(e).__name__ + ": " + str(e)
                     out.append(f'    ({str(marker).lower()}, "{ph}", "{gv}", "{res}"),\n')
         return "".join(out)
     finally:

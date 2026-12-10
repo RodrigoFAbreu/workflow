@@ -1,0 +1,59 @@
+{
+  "basis": {
+    "work_item_id": "wi",
+    "state_revision": 1,
+    "state_identity": "4df13dad24d7469804b36e62bb90409d03fbe60eee7c5aaa0be19aa3282e05b1",
+    "phase": "IMPLEMENTING",
+    "head": "fcb7936333b664613dae6a3e2780a36a93f241af",
+    "checkpoints": {}
+  },
+  "snapshot": {
+    "phase": "IMPLEMENTING",
+    "governing_workflow_version": "2.2",
+    "work_item_type": "process",
+    "plan_revision": 1,
+    "implementation_revision": null,
+    "current_checkpoint_id": null,
+    "next_checkpoint_id": "C1",
+    "registry_complete": false,
+    "plan_approval": "CURRENT",
+    "technical_approval": null,
+    "plan_review_publication_status": null,
+    "review_round": {
+      "plan": null,
+      "implementation": null,
+      "current": null,
+      "plan_local": 0,
+      "plan_external": 0,
+      "implementation_local": 0,
+      "implementation_external": 0
+    }
+  },
+  "row": "23",
+  "disposition": "automatic",
+  "action": {
+    "id": "implementation.checkpoint",
+    "arguments": {
+      "work_item_id": "wi",
+      "checkpoint_id": "C1"
+    },
+    "invocation": "/milestone-implement wi",
+    "worker": {
+      "role": "implementer",
+      "fresh_session": false,
+      "independent_of": [],
+      "user_only": false
+    },
+    "allowed_results": [
+      "progress",
+      "no_progress"
+    ]
+  },
+  "satisfied_by": null,
+  "alternatives": [],
+  "reason": {
+    "code": "checkpoint_outstanding",
+    "text": "checkpoint C1 is next",
+    "remedy": null
+  }
+}
