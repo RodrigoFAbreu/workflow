@@ -89,7 +89,8 @@ pull request budget, and more shards would break the eight-runner cap
 (docs/RELEASING.md). So on a pull request `check` runs every case, while `both`
 runs every case only when the change reaches what the live Python side runs;
 otherwise only the cases the change can affect. Every `main` push, dispatch
-and schedule runs `both` over every case (60-minute shards; 30 on a subset).
+and schedule runs `both` over every case (120-minute shards: a full `both` took
+55 to 58 minutes a shard over the 39,000 cases of December 2026).
 
 Why that is safe: each `expected/` output was produced by the live Python when
 its case was recorded (`record` runs it twice and refuses a difference). A
