@@ -1,0 +1,47 @@
+{
+  "id": "protocol-p6-result-invalid",
+  "description": "invalid",
+  "cwd_tree": false,
+  "kind": "function",
+  "function": {
+    "python": "workflow_protocol._reconcile_result",
+    "rust_op": "protocol._reconcile_result",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "invalid"
+  ],
+  "kwargs": {
+    "source": {
+      "phase": null,
+      "state_identity": "abababababababababababababababababababababababababababababababab"
+    },
+    "target": {
+      "phase": "PLANNING",
+      "state_identity": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "evidence": {
+      "completed_checkpoints": [
+        "C1"
+      ],
+      "started_checkpoints": [
+        "C2"
+      ],
+      "recorded_stage": null
+    },
+    "invalid_reasons": [
+      {
+        "code": "invalid",
+        "text": "text"
+      }
+    ],
+    "result_basis": {
+      "state_identity": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "next_result": {
+      "row": "7"
+    }
+  }
+}

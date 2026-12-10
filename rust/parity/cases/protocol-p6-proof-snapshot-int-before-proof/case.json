@@ -1,0 +1,20 @@
+{
+  "id": "protocol-p6-proof-snapshot-int-before-proof",
+  "description": "snapshot-int-before-proof",
+  "cwd_tree": false,
+  "kind": "function",
+  "function": {
+    "python": "workflow_protocol._same_phase_proof",
+    "rust_op": "protocol._same_phase_proof",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "checkpoint_completed",
+    1,
+    {},
+    []
+  ],
+  "kwargs": {}
+}

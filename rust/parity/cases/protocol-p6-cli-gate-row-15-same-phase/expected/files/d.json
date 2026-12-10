@@ -1,0 +1,44 @@
+{
+  "row": "14a",
+  "disposition": "validation",
+  "action": {
+    "id": "plan.satisfy",
+    "arguments": {
+      "work_item_id": "wi"
+    },
+    "invocation": "/satisfy-gate plan wi",
+    "worker": {
+      "role": "validator",
+      "fresh_session": false,
+      "independent_of": [],
+      "user_only": false
+    },
+    "allowed_results": [
+      "progress",
+      "gate_reached",
+      "no_progress"
+    ]
+  },
+  "satisfied_by": [],
+  "alternatives": [],
+  "reason": {
+    "code": "test",
+    "text": "test"
+  },
+  "basis": {
+    "work_item_id": "wi",
+    "phase": "AWAITING_PLAN_APPROVAL",
+    "state_identity": "abababababababababababababababababababababababababababababababab",
+    "state_revision": 1,
+    "head_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "checkpoints": {}
+  },
+  "snapshot": {
+    "phase": "AWAITING_PLAN_APPROVAL",
+    "governing_workflow_version": "2.2",
+    "plan_revision": 1,
+    "implementation_revision": 1,
+    "review_round": {},
+    "checkpoint_progress": {}
+  }
+}
