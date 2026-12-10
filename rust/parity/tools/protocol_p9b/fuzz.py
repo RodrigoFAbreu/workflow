@@ -13,7 +13,8 @@ guide, the near-miss paths and a functional-review findings file. The frozen Pyt
 process (`p5a_op_next_action`, or `protocol_op_verify` for one input in five) and the debug shim
 runs the same op: the two frames must be byte-equal. Then the changed files are restored.
 
-Usage: fuzz.py FIXTURES.json N SEED   (uses TMPDIR; needs the debug shim)
+Usage: fuzz.py FIXTURES.json N SEED SCRATCH   (needs the debug shim; SCRATCH, or TMPDIR if the
+argument is omitted, must name an existing directory outside /tmp: there is no fallback)
 """
 import collections
 import concurrent.futures
@@ -172,11 +173,12 @@ def scenario(rng, root, original):
     return files
 
 
-def run_worker(fixtures_path, keys, n, seed):
+def run_worker(fixtures_path, keys, n, seed, scratch):
     rng = random.Random(seed)
     fixtures = json.loads(pathlib.Path(fixtures_path).read_text())
     counts, mismatches = collections.Counter(), []
-    with tempfile.TemporaryDirectory(prefix="fuzz-p9b-") as raw:
+    saved = dict(os.environ)
+    with tempfile.TemporaryDirectory(prefix="fuzz-p9b-", dir=scratch) as raw:
         tmp = pathlib.Path(raw)
         home = tmp / "home"
         home.mkdir()
@@ -227,16 +229,29 @@ def run_worker(fixtures_path, keys, n, seed):
             finally:
                 for rel in files:
                     write(root, rel, originals[key][rel])
+    os.environ.clear()
+    os.environ.update(saved)
     return counts, mismatches
 
 
-def main(fixtures_path, n, seed):
+def scratch_dir(argument):
+    raw = argument or os.environ.get("TMPDIR")
+    if not raw:
+        raise SystemExit("fuzz.py: pass a scratch directory (or set TMPDIR); there is no /tmp fallback")
+    path = pathlib.Path(raw).resolve()
+    if not path.is_dir():
+        raise SystemExit("fuzz.py: %s is not a directory" % path)
+    return str(path)
+
+
+def main(fixtures_path, n, seed, scratch=None):
     n, seed = int(n), int(seed)
+    scratch = scratch_dir(scratch)
     keys = sorted(json.loads(pathlib.Path(fixtures_path).read_text()))
     workers = 4
     counts = collections.Counter()
     with concurrent.futures.ProcessPoolExecutor(workers) as pool:
-        jobs = [pool.submit(run_worker, fixtures_path, keys, n // workers + (j < n % workers), seed + j)
+        jobs = [pool.submit(run_worker, fixtures_path, keys, n // workers + (j < n % workers), seed + j, scratch)
                 for j in range(workers)]
         for job in jobs:
             totals, mismatches = job.result()

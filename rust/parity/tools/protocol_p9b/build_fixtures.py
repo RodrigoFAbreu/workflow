@@ -11,6 +11,7 @@ Usage: build_fixtures.py SCRATCH [--jobs N] [--only NAME ...]
 """
 import concurrent.futures
 import json
+import os
 import pathlib
 import shutil
 import sys
@@ -50,7 +51,17 @@ def answer(root, op):
 
 def run_scenario(index, scratch, only, probe=False):
     """The states of scenario `index`. With `probe`, `scripts/` is committed as the Python tests
-    commit it and only the answers are taken (no snapshot, no rebuild)."""
+    commit it and only the answers are taken (no snapshot, no rebuild). The process environment
+    `recorder.prepare` replaces is restored on exit."""
+    saved = dict(os.environ)
+    try:
+        return _run_scenario(index, scratch, only, probe)
+    finally:
+        os.environ.clear()
+        os.environ.update(saved)
+
+
+def _run_scenario(index, scratch, only, probe):
     import scenarios
     import workflow_test_harness as h
     env, tmp = recorder.prepare(scratch)

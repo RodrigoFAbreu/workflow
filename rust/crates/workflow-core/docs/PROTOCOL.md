@@ -3166,6 +3166,8 @@ Not mirrored, and why:
   `payload/scripts/`. P9b mirrors their scenarios on the current side only.
 - The next-action halves of `TestUpdateSimulationInFlightDefault` (both unmet requirements, the
   toggle, the adoption that is no route): slice P5c's cases.
+- `test_2_7_0`'s `POLICY_SATISFIED` next-action (the action the 2.7.0 comparison reads): slice
+  P9d's.
 - `consumer_1_0` (5355): test-side logic over a decision; the four decisions are cases.
 - Assertions that are not protocol output: `tree_snapshot`'s "deciding writes nothing" (the
   harness compares every file a case leaves), `readers_refuse`'s direct calls of the gate status
@@ -3179,7 +3181,15 @@ that starts with the prefix's text without its `/` (`docs/ai-workflow.notes`), b
 a protected plan-stage path edited after publication with only the exact path declared; the exact
 path declared at the implementation stage, and its near miss; a path under an
 implementation-stage protected prefix (`.claude/commands/`); the two gate-row policy states of
-`verifyfile`; and the green-PR 38h. Each kills a mutant no Python test state reaches.
+`verifyfile`; and the green-PR 38h. The near misses each kill a mutant no Python test state
+reaches: `cp-exact-path-as-prefix` (the plan stage's exact path matched as a prefix, killed by
+the two `...declare-exact-path-*-published-near-miss` states), `cp-prefix-without-slash` (the
+prefix matched without its `/`, by the two `...declare-prefix-*-published-near-miss` states) and
+`cip-exact-path-as-prefix` (the same at the implementation stage, by
+`legacy-external-exact-path-declared-near-miss`). The other additions (the exact path declared
+without the near miss, the edited protected path, the `verifyfile` gate rows, the green-PR 38h)
+kill only mutants a Python test state also kills: `cip-exact-path-dropped`, for one, is also
+killed by `legacy-external-baseline-next`.
 
 ### Risk 3: `scripts/` out of the tree
 
@@ -3212,7 +3222,8 @@ The one site no slice had pinned at its operation is `verify`: the registry read
 `validate_state(state, repo_root=...)` (`state_valid`) and the policy reads of the `gate_policy`
 check. Python reads what the Rust readers refuse; Rust fails closed (the reader's `ValueError`:
 an exception frame, `internal_error` with exit 1 at the CLI) where Python answers a report.
-Eleven pins with `expected-rust/`, on `matrix-human-plan-approval` unless named:
+Eleven pins with `expected-rust/` (the first commit's message says "ten verify pins"; there are eleven), on
+`matrix-human-plan-approval` unless named:
 
 - `DIV-FLOAT` (6): `protocol-p9b-pin-verify-registry-float-divergence` (Python: `state_valid`
   passes), `-pin-verify-policy-float-divergence` (Python: `gate_policy` fails, the file invalid),
@@ -3260,9 +3271,12 @@ rust/crates/workflow-core/docs/PROTOCOL.md
   11 DIVERGED (the pins). The decisions reached: rows 1a, 3, 5, 6a, 7, 8, 9, 10, 12, 13, 14, 14a,
   14b, 15, 17, 18, 19, 23, 24, 26, 27, 28, 28a, 28b, 29, 30, 31, 32, 35, 36, 37, 38, 38b, 38c,
   38d, 38e, 38h, 38i and 39, and `state_invalid` (the probes).
-- **Size and time.** The 154 kept cases add 28 MB on disk (`du`; the full set was 81 MB). On a
-  4-core machine `parity.py both` over them takes 12 s and `check` 4 s (`--jobs 4`), so each of
-  CI's two parity shards gains well under a minute.
+- **Size and time.** The 154 kept cases add 28 MB on disk (`du`; the full set was 81 MB). The
+  baseline is not small: main's full parity shards ran 58:06 (shard 1, at 4e45f06) and 54:48
+  (shard 2, at bacd930) against a 60-minute timeout. P9b's cases cost about 2.2 times an average
+  case, roughly 25 to 50 seconds more per shard (the cross-review's figures; on a 4-core machine
+  `parity.py both` over them alone takes 12 s and `check` 4 s with `--jobs 4`). That leaves
+  shard 1 about two minutes under the timeout, so the next slices that add cases must watch it.
 - **Arcs.** `arcs.py` traces every function of `workflow_protocol.py` and `workflow_gate_policy.py`
   and the classifiers of `workflow_fingerprint.py` (`classify_path`,
   `classify_path_implementation_stage`, the two classification loaders,
@@ -3330,9 +3344,9 @@ python3 "$P9B/trim.py" "$SCRATCH/full" "$SCRATCH/arcs-full.json" "$SCRATCH/mutan
 mkdir -p "$SCRATCH/kept" && cp -a rust/parity/cases/protocol-p9b-* "$SCRATCH/kept/"
 python3 "$P9B/arcs.py" "$SCRATCH/kept" "$SCRATCH/arcs-kept.json"
 python3 "$P9B/run_mutants.py" check "$SCRATCH/kept" "$SCRATCH/mutation" "$SCRATCH/mutants-kept.json"
-python3 "$P9B/fuzz.py" "$SCRATCH/fx/fixtures.json" 25000 20261211
+python3 "$P9B/fuzz.py" "$SCRATCH/fx/fixtures.json" 25000 20261211 "$SCRATCH/ftmp"   # mkdir -p it first
 ```
 
 The fixtures' own `.gitignore` is snapshotted under each case's `expected/files/` and ignores the
 recorded `.ai-review/` files there: add new cases with `git add -f`. A rebuilt fixture's archive
-bytes differ between builds (gzip); its ids do not.
+bytes differ between builds (gzip) and so does `CHANGED_FILES.txt`'s `generated:` line; the ids do not.
