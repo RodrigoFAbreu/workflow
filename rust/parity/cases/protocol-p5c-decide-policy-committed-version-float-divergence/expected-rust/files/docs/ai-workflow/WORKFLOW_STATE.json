@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "active_work_item_id": "wi",
+  "work_items": {
+    "wi": {
+      "work_item_type": "process",
+      "work_item_kind": "process",
+      "work_item_id": "wi",
+      "parent_work_item_id": null,
+      "plan_path": "docs/ai-workflow/WORKFLOW_V2_PLAN.md",
+      "registry_path": "docs/ai-workflow/registry/wi-registry.json",
+      "mapping_path": "docs/ai-workflow/requirements/wi-mapping.json",
+      "governing_workflow_version": "2.2",
+      "phase": "AWAITING_PLAN_APPROVAL",
+      "plan_revision": 1,
+      "implementation_revision": null,
+      "functional_review_round": null,
+      "base_commit": "668e12aa08f01f7d29c759c29a5caef4b63934e6",
+      "reviewed_implementation_head": null,
+      "current_checkpoint_id": null,
+      "last_completed_checkpoint_id": null,
+      "checkpoints": {},
+      "current_bundle_id": "1320a9f5063e67115b06ef8ec70f0079656c728aa071329e0ca2289ea1cbbac7",
+      "plan_approval": null,
+      "technical_approval": null,
+      "technical_review_block_pins": [],
+      "plan_review_stages": {
+        "review_content_id": "529090ab1a54aff6dd1bf9f6dbed8cccaba533b36d690a3a2df82908df7cf36e",
+        "LOCAL_MODEL_PLAN_REVIEW": {
+          "bundle_id": "1320a9f5063e67115b06ef8ec70f0079656c728aa071329e0ca2289ea1cbbac7",
+          "verdict": "APPROVE",
+          "round": 1,
+          "completed_at": "t-local",
+          "verdict_sha256": "d1fdc5ebdda315ad04e28aacfd47658adfcb50aba26a2a43188446a2bb43ec62",
+          "run_ref": "session:local .ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+          "reviewer_model": "anthropic/claude-opus-5-5"
+        },
+        "MANUAL_EXTERNAL_PLAN_REVIEW": {
+          "bundle_id": "1320a9f5063e67115b06ef8ec70f0079656c728aa071329e0ca2289ea1cbbac7",
+          "verdict": "APPROVE",
+          "round": 1,
+          "completed_at": "t-manual",
+          "verdict_sha256": "740c39074262a5a4bb8047e63f98709e036bfbe562e015c2238007306825abd9",
+          "run_ref": "run-7",
+          "reviewer_model": "openai/gpt-5"
+        }
+      },
+      "functional_acceptance_status": null,
+      "blocking_decisions": [],
+      "review_round_counts": {
+        "plan": {
+          "local": 1,
+          "external": 1
+        },
+        "implementation": {
+          "local": 0,
+          "external": 0
+        }
+      },
+      "state_revision": 5,
+      "last_transition": "t-manual",
+      "feedback_layout": "scoped",
+      "plan_review_binding": {
+        "status": "BOUND",
+        "at": "t-bind",
+        "consumed": null,
+        "published": {
+          "review_content_id": "529090ab1a54aff6dd1bf9f6dbed8cccaba533b36d690a3a2df82908df7cf36e",
+          "plan_revision": 1
+        },
+        "bound": {
+          "review_content_id": "529090ab1a54aff6dd1bf9f6dbed8cccaba533b36d690a3a2df82908df7cf36e",
+          "bundle_id": "1320a9f5063e67115b06ef8ec70f0079656c728aa071329e0ca2289ea1cbbac7",
+          "plan_revision": 1
+        }
+      }
+    }
+  }
+}

@@ -5,11 +5,14 @@ inverted or moved, each accessor's checks (fb's presence and its absent-file rul
 check's directory and key, the technical gate's mode, reachability and evaluation checks, the policy
 object, the unmet text and remedy), each match's code, text, remedy, alternatives, arguments and
 `satisfied_by`, and the two P5e checklist mutants (the snapshot reading index 1 of the
-`registry_completion_status` memo, the next checkpoint answered as `null`). Value-level (`val-*`):
-the comparisons relaxed the way a careless port would (trimmed, case-folded, prefix, truthiness for
-`is not None`, `str()` for `repr`)."""
+`registry_completion_status` memo, the next checkpoint answered as `null`), and the memo-key and
+governing-version mutants of the generation check, the gate evaluation and the gate mode, in this
+slice's accessors and in slice P5c's (`protocol_rows_p5c.rs`), which that slice leaves to P5e.
+Value-level (`val-*`): the comparisons relaxed the way a careless port would (trimmed, case-folded,
+prefix, truthiness for `is not None`, `str()` for `repr`)."""
 R = "rust/crates/workflow-core/src/protocol_rows_p5e.rs"
 N = "rust/crates/workflow-core/src/protocol_next.rs"
+C = "rust/crates/workflow-core/src/protocol_rows_p5c.rs"
 M = [
     # -- the P5e checklist: the snapshot's reads (protocol_next.rs)
     ("checklist-registry-index-1", N, "        py_getitem(&registry, &Value::from(0))?",
@@ -54,6 +57,7 @@ M = [
     ("generation-plan-dir", R, "    let bundle_dir = resolve_bundle_dir(ctx.repo_root, &id, None)?;\n    let manifest",
      "    let bundle_dir = resolve_bundle_dir(ctx.repo_root, &id, Some(\"plan\"))?;\n    let manifest"),
     ("generation-key-plan", R, "        Some(\"implementation\"),\n        |ctx| {", "        Some(\"plan\"),\n        |ctx| {"),
+    ("generation-key-dropped", R, "        Some(\"implementation\"),\n        |ctx| {", "        None,\n        |ctx| {"),
     ("generation-require-metadata", R, "                &path_text(&manifest),\n                false,", "                &path_text(&manifest),\n                true,"),
     # -- row 22
     ("r22-reachable-inverted", R, "    if py_truthy(&py_getitem(&status, &key(\"reachable\"))?) {\n        return Ok(None);\n    }\n    let cause",
@@ -112,6 +116,13 @@ M = [
      "    if gate_mode(&effective, &key(GATE), &ctx.gv)?.is_empty() {"),
     ("gate-mode-plan-gate", R, "    if gate_mode(&effective, &key(GATE), &ctx.gv)? != \"automatic\" {",
      "    if gate_mode(&effective, &key(\"plan_approval\"), &ctx.gv)? != \"automatic\" {"),
+    ("gate-mode-gv-2-1", R, "    if gate_mode(&effective, &key(GATE), &ctx.gv)? != \"automatic\" {",
+     "    if gate_mode(&effective, &key(GATE), &key(\"2.1\"))? != \"automatic\" {"),
+    ("gate-mode-gv-1", R, "    if gate_mode(&effective, &key(GATE), &ctx.gv)? != \"automatic\" {",
+     "    if gate_mode(&effective, &key(GATE), &key(\"1\"))? != \"automatic\" {"),
+    ("gate-eval-key-dropped", R, "        .call(\"evaluate_gate\", Some(GATE), |ctx| {", "        .call(\"evaluate_gate\", None, |ctx| {"),
+    ("gate-eval-key-plan", R, "        .call(\"evaluate_gate\", Some(GATE), |ctx| {",
+     "        .call(\"evaluate_gate\", Some(\"plan_approval\"), |ctx| {"),
     ("gate-reachable-check-dropped", R, "    let gate = technical_gate(ctx)?;\n    if !py_truthy(&py_getitem(&gate, &key(\"reachable\"))?) {\n        return Ok(None);\n    }\n    let evaluation",
      "    let evaluation"),
     ("gate-satisfiable-ignored", R, "    if !py_eq(\n        &py_getitem(&evaluation, &key(\"satisfiable\"))?,\n        &Value::Bool(satisfiable),\n    ) {",
@@ -146,6 +157,21 @@ M = [
     ("r30-provenance-not-recover", R, "            \"implementation_provenance_stale\",\n        ],", "        ],"),
     ("r30-remedy-default-repr", R, "        (format!(\"resolve {}\", py_str_value(&cause)), Vec::new())",
      "        (format!(\"resolve {}\", py_repr_value(&cause)), Vec::new())"),
+    # -- slice P5c's accessors (`protocol_rows_p5c.rs`), the mutants its PROTOCOL.md section leaves to
+    # P5e: the memo key of `plan_generation_refuses` and `gate_evaluation` dropped or made the other
+    # stage's, and `gate_mode` asked about another governing version than `self.gv`
+    ("p5c-generation-key-dropped", C, "        self.call(\"assert_local_generation_matches\", Some(\"plan\"), |ctx| {",
+     "        self.call(\"assert_local_generation_matches\", None, |ctx| {"),
+    ("p5c-generation-key-implementation", C, "        self.call(\"assert_local_generation_matches\", Some(\"plan\"), |ctx| {",
+     "        self.call(\"assert_local_generation_matches\", Some(\"implementation\"), |ctx| {"),
+    ("p5c-gate-eval-key-dropped", C, "            .call(\"evaluate_gate\", Some(gate_id), |ctx| {",
+     "            .call(\"evaluate_gate\", None, |ctx| {"),
+    ("p5c-gate-eval-key-technical", C, "            .call(\"evaluate_gate\", Some(gate_id), |ctx| {",
+     "            .call(\"evaluate_gate\", Some(\"technical_approval\"), |ctx| {"),
+    ("p5c-gate-mode-gv-2-1", C, "        Ok(gate_mode(&effective, &key(gate_id), &self.gv)?)",
+     "        Ok(gate_mode(&effective, &key(gate_id), &key(\"2.1\"))?)"),
+    ("p5c-gate-mode-gv-1", C, "        Ok(gate_mode(&effective, &key(gate_id), &self.gv)?)",
+     "        Ok(gate_mode(&effective, &key(gate_id), &key(\"1\"))?)"),
     # -- value-level
     ("val-block-case-folded", R, "        && py_eq(&get(&get(&fb(ctx)?, \"fields\")?, \"status\")?, &key(\"BLOCK\"))",
      "        && py_str_value(&get(&get(&fb(ctx)?, \"fields\")?, \"status\")?).eq_ignore_ascii_case(\"BLOCK\")"),
