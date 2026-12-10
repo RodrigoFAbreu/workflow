@@ -54,13 +54,14 @@
 #                 reports (the cases it ran and their statuses) as
 #                 `parity-report-<I>`. `check` (Rust against the recorded
 #                 outputs, about 2 minutes a shard) always runs every case.
-#                 `both` (live Python against live Rust, 20 to 30 minutes a
-#                 shard over every case) runs every case unless `changes`
-#                 reported `parity-full: false`; then only the cases the pull
+#                 `both` (live Python against live Rust, 55 to 58 minutes a
+#                 shard over every case at 39,000 cases) runs every case
+#                 unless `changes` reported `parity-full: false`; then only
+#                 the cases the pull
 #                 request can affect (`parity.py changed HEAD^1 HEAD`, then
 #                 `--cases-from`). It needs Python 3.14.10, git and the
 #                 binaries, no toolchain. Only a case with no Rust command
-#                 ("rust": null) may SKIP (`--require-rust`). 60 minutes,
+#                 ("rust": null) may SKIP (`--require-rust`). 120 minutes,
 #                 whether `both` runs every case or a subset (a large slice's
 #                 subset reached 30): a longer timeout rather than more shards,
 #                 which would break the eight-runner cap.
@@ -283,11 +284,12 @@ jobs:
     needs: [changes, parity-shim]
     if: needs.changes.outputs.any == 'true'
     runs-on: ubuntu-latest
-    # `both` over every case: 20 to 38 minutes a shard at 23,700 cases. A subset
-    # `both` and `check`: a few minutes, but a slice that adds or touches over a
-    # thousand cases selects them all, and such runs reached 30 minutes; so the
-    # timeout is 60 minutes in both modes.
-    timeout-minutes: 60
+    # `both` over every case: 20 to 38 minutes a shard at 23,700 cases, and 55 to
+    # 58 minutes at 39,000 (December 2026). A subset `both` and `check`: a few
+    # minutes, but a slice that adds or touches over a thousand cases selects them
+    # all, and such runs reached 30 minutes. The timeout is 120 minutes in both
+    # modes, so a full run keeps headroom as the corpus grows.
+    timeout-minutes: 120
     # N shards, N = the length of `shard`. Every shard runs to its end, so one
     # run reports the whole corpus; any failed shard fails `parity`.
     strategy:

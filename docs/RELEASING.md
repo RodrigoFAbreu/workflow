@@ -224,7 +224,7 @@ request budget) take it to eight when Python and Rust both change, as on every
 `main` push. The corpus has since outgrown two shards for the live `both`
 comparison (about 20,000 cases, 20 to 30 minutes a shard); rather than more
 shards, a pull request runs `both` only on the cases it can affect and `main`
-gets 60-minute shards (`rust/parity/README.md`, "Sharding"). A pull request that changes only `rust/` skips `tests` and runs at
+gets 120-minute shards (`rust/parity/README.md`, "Sharding"). A pull request that changes only `rust/` skips `tests` and runs at
 most four. The parity shards are the only matrix; the conformance suites'
 shards, and the parity cases inside each parity shard (`--jobs`), are
 processes inside their job. `release_test.py` computes this from the `needs:`
