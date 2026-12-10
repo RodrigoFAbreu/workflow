@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the slice P5e mutants (mutants.py) against the `protocol-p5e-*` cases of CASESDIR; write
 {mutant: [killed case ids]} to OUT.json. A case is killed when `parity.py check` does not report it
-PASS (a SKIP is never a kill). The cases need their repository fixtures, input/ trees and chmod maps,
+PASS (or DIVERGED, for a divergence case held to its expected-rust/; a SKIP is never a kill). The cases need their repository fixtures, input/ trees and chmod maps,
 so they run through the harness, with PARITY_RUST_TARGET at the mutated shim. WORKDIR (outside the
 repository) receives a copy of this checkout's rust/ and scripts/, the selected cases and the
 mutants' cargo target; the checkout itself is never modified. Run it under the D-013 memory cap.
@@ -52,7 +52,7 @@ def killed():
                     "--report", str(REPORT)], env=cenv, capture_output=True, timeout=1800)
     rep = json.loads(REPORT.read_text())
     return sorted(r[0] if isinstance(r, list) else r["id"] for r in rep["cases"]
-                  if (r[1] if isinstance(r, list) else r["status"]) != "PASS")
+                  if (r[1] if isinstance(r, list) else r["status"]) not in ("PASS", "DIVERGED", "SKIP"))
 
 
 sync()

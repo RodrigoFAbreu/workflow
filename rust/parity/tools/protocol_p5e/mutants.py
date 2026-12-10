@@ -1,15 +1,18 @@
 """(name, file, old, new) mutants of the slice P5e Rust sources (`protocol_rows_p5e.rs`) and of the
 snapshot reads P5e makes reachable (`protocol_next.rs`). Structural: each row's condition dropped,
-inverted or moved, each accessor's checks (fb's presence and its absent-file rule, `content_current`,
-**I**, `unrecorded_manual_verdict`'s role, status and ledger checks and its read order, the generation
+inverted or moved, each accessor's checks (fb's presence and its absent-file rule, `ENOTDIR` or the
+flat layout's file taken for an absent scoped file, `content_current`, **I**,
+`unrecorded_manual_verdict`'s role, status and ledger checks and its read order, the generation
 check's directory and key, the technical gate's mode, reachability and evaluation checks, the policy
-object, the unmet text and remedy), each match's code, text, remedy, alternatives, arguments and
-`satisfied_by`, and the two P5e checklist mutants (the snapshot reading index 1 of the
-`registry_completion_status` memo, the next checkpoint answered as `null`), and the memo-key and
-governing-version mutants of the generation check, the gate evaluation and the gate mode, in this
-slice's accessors and in slice P5c's (`protocol_rows_p5c.rs`), which that slice leaves to P5e.
-Value-level (`val-*`): the comparisons relaxed the way a careless port would (trimmed, case-folded,
-prefix, truthiness for `is not None`, `str()` for `repr`)."""
+object and its lowering on a decision that is not satisfiable, the unmet text and remedy and the
+requirements counted as recorded at ingest), each match's code, text, remedy (row 30's id taken from
+the item's field), alternatives, arguments and `satisfied_by`, and the two P5e checklist mutants
+(the snapshot reading index 1 of the `registry_completion_status` memo, the next checkpoint answered
+as `null`), and the memo-key and governing-version mutants of the generation check, the gate
+evaluation and the gate mode, in this slice's accessors and in slice P5c's (`protocol_rows_p5c.rs`),
+which that slice leaves to P5e. Value-level (`val-*`): the comparisons relaxed the way a careless
+port would (trimmed, case-folded, prefix, the verdict's work item by prefix or by extension,
+truthiness for `is not None`, `str()` for `repr`)."""
 R = "rust/crates/workflow-core/src/protocol_rows_p5e.rs"
 N = "rust/crates/workflow-core/src/protocol_next.rs"
 C = "rust/crates/workflow-core/src/protocol_rows_p5c.rs"
@@ -24,6 +27,12 @@ M = [
      "            let present = text.is_some();"),
     ("fb-absent-any-os-error", R, "                Err(ReadTextFail::Os(f)) if f.at_open && f.err.raw_os_error() == Some(2) => None,",
      "                Err(ReadTextFail::Os(_)) => None,"),
+    ("fb-enotdir-absent", R, "                Err(ReadTextFail::Os(f)) if f.at_open && f.err.raw_os_error() == Some(2) => None,",
+     "                Err(ReadTextFail::Os(f)) if f.at_open && matches!(f.err.raw_os_error(), Some(2) | Some(20)) => None,"),
+    ("fb-flat-fallback", R, "                Err(ReadTextFail::Os(f)) if f.at_open && f.err.raw_os_error() == Some(2) => None,",
+     "                Err(ReadTextFail::Os(f)) if f.at_open && f.err.raw_os_error() == Some(2) => {\n"
+     "                    read_text(&py_join(ctx.repo_root, Path::new(\".ai-review/feedback/REVIEW_FEEDBACK.md\"))).ok()\n"
+     "                }"),
     ("fb-decode-absent", R, "                Err(ReadTextFail::Decode(e)) => {\n                    return Err(Error::builtin(\"UnicodeDecodeError\", e.to_string()))\n                }",
      "                Err(ReadTextFail::Decode(_)) => None,"),
     # -- content_current and I()
@@ -136,6 +145,11 @@ M = [
      "            \"the plan approval gate is automatic and every requirement is met\","),
     ("unmet-all-requirements", R, "        if !py_truthy(&py_getitem(&r, &key(\"met\"))?) {", "        if !py_getitem(&r, &key(\"met\"))?.is_null() {"),
     ("unmet-join-comma", R, "                parts.join(\"; \")", "                parts.join(\", \")"),
+    ("unmet-ingest-distinct-only", R, "            k::_RECORDED_AT_INGEST_REQUIREMENTS,\n        );",
+     "            &k::_RECORDED_AT_INGEST_REQUIREMENTS[..1],\n        );"),
+    ("gate-lowering-dropped-unsatisfiable", R, "    m.policy = Some(policy);\n    Ok(Some(m))",
+     "    let mut policy = policy;\n    if !satisfiable {\n        if let Value::Object(o) = &mut policy {\n"
+     "            o.remove(\"gate_lowering\");\n        }\n    }\n    m.policy = Some(policy);\n    Ok(Some(m))"),
     ("unmet-remedy-ingest-ignored", R, "    if !at_ingest {\n        return Ok(format!(\"fix the unmet evidence, or {toggle}\"));",
      "    if at_ingest {\n        return Ok(format!(\"fix the unmet evidence, or {toggle}\"));"),
     ("unmet-remedy-withdraw-plan", R, "or withdraw with /apply-implementation-review {id}, regenerate",
@@ -155,6 +169,8 @@ M = [
     ("r30-pinned-not-apply", R, "    } else if in_tuple(&cause, &[\"review_blocked\", \"review_block_pinned\"]) {",
      "    } else if in_tuple(&cause, &[\"review_blocked\"]) {"),
     ("r30-provenance-not-recover", R, "            \"implementation_provenance_stale\",\n        ],", "        ],"),
+    ("r30-id-from-field", R, "    let cause = py_getitem(&gate, &key(\"cause\"))?;\n    let id = id_text(ctx);",
+     "    let cause = py_getitem(&gate, &key(\"cause\"))?;\n    let id = py_str_value(&get(&ctx.work_item, \"work_item_id\")?);"),
     ("r30-remedy-default-repr", R, "        (format!(\"resolve {}\", py_str_value(&cause)), Vec::new())",
      "        (format!(\"resolve {}\", py_repr_value(&cause)), Vec::new())"),
     # -- slice P5c's accessors (`protocol_rows_p5c.rs`), the mutants its PROTOCOL.md section leaves to
@@ -180,6 +196,8 @@ M = [
     ("val-rcid-prefix", R, "        && py_eq(&get(&fields, \"review_content_id\")?, current_id))",
      "        && py_str_value(current_id).starts_with(&py_str_value(&get(&fields, \"review_content_id\")?)))"),
     ("val-item-case-folded", R, "named.as_str() == Some(id));", "named.as_str().map(str::to_lowercase) == Some(id.to_lowercase()));"),
+    ("val-item-prefix", R, "named.as_str() == Some(id));", "named.as_str().is_some_and(|n| !n.is_empty() && id.starts_with(n)));"),
+    ("val-item-extends", R, "named.as_str() == Some(id));", "named.as_str().is_some_and(|n| n.starts_with(id)));"),
     ("val-item-trimmed", R, "named.as_str() == Some(id));", "named.as_str().map(str::trim) == Some(id));"),
     ("val-role-case-folded", R, "            &normalize_implementation_review_stage_key(&role),",
      "            &Value::String(py_str_value(&normalize_implementation_review_stage_key(&role)).to_uppercase()),"),

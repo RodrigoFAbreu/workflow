@@ -21,23 +21,34 @@ through the P5a wrappers and shim ops:
   the snapshot's `registry_complete` and `next_checkpoint_id` (the P5e checklist);
 - `evaluate`: `evaluate_catalogue` with the `(row, function)` calls reached, one per call sequence;
 - `op-next-action` and `e2e-*`: the state read from the fixture, and `next-action` through the
-  script and the binary.
+  script and the binary;
+- `*-divergence` (`decide` and `e2e`): the registered divergences of the files rows 22 to 30 are the
+  first of `next-action` to read (the working-tree registry, the committed plan-stage files, the
+  artifact declarations, the state file on disk, `GATE_POLICY.json`): a float, deep nesting, a lone
+  surrogate. Each names its `defects.toml` entry; `parity.py record-rust` writes its `expected-rust/`.
+
+A case's `expect` is what the frozen Python answers, a divergence case's included; `check` holds a
+case to a property of that answer the row alone does not show.
 
 Usage: gen_cases.py WT OUTDIR"""
+import argparse
 import copy
 import json
 import pathlib
+import re
 import shutil
 import sys
 
 WT = pathlib.Path(sys.argv[1]).resolve()
 OUT = pathlib.Path(sys.argv[2])
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path[:0] = [str(WT / "scripts"), str(WT / "rust/parity"), str(WT / "rust/parity/adapters"), str(HERE)]
+sys.path[:0] = [str(WT / "scripts"), str(WT / "rust/parity"), str(WT / "rust/parity/adapters"), str(HERE),
+                str(HERE.parent / "protocol_p8")]
 sys.dont_write_bytecode = True
 import workflow_protocol as p  # noqa: E402
 import workflow_state as ws  # noqa: E402
 import fixture as F  # noqa: E402
+import finalize as P8  # noqa: E402  (the internal-error runner and its note)
 
 W = "parity_wrappers."
 FUNCS = {
@@ -65,39 +76,48 @@ def short(phase, gv):
 
 
 def outcome(fn, spec, state, args_tail, chmod=None, inp=None):
-    """What the frozen Python answers (the row, `refused:<row>`, or the exception's class)."""
+    """What the frozen Python answers (the row, `refused:<row>`, or the exception's class), and the
+    decision (None for an exception)."""
     def call():
         if fn == "decide":
             wid, expect = (list(args_tail) + [None, None])[:2]
             return p.decide(pathlib.Path("."), state, wid, expect_state_identity=expect)
         if fn == "evaluate":
             return p.evaluate_catalogue(pathlib.Path("."), state, WI)[0]
-        return p.op_next_action(pathlib.Path("."), __import__("argparse").Namespace(work_item=None,
-                                                                                  expect_state_identity=None))
+        return p.op_next_action(pathlib.Path("."), argparse.Namespace(work_item=None, expect_state_identity=None))
     try:
         d = F.run_in(spec, call, chmod, inp)
     except p.ProtocolError as exc:
-        return "protocol:" + exc.code
+        return "protocol:" + exc.code, None
     except Exception as exc:  # noqa: BLE001
-        return "raise:" + type(exc).__name__
+        return "raise:" + type(exc).__name__, None
     if d["reason"]["code"] == "condition_refused":
-        return "refused:" + d["row"]
-    return d["row"] + ":" + str(d["reason"]["code"])
+        return "refused:" + d["row"], d
+    return d["row"] + ":" + str(d["reason"]["code"]), d
 
 
-def add(fn, name, built, expect, args_tail=(), chmod=None, normalize=None, inp=None):
-    """A case; `expect` is `<row>` or `<row>:<code>` (or `refused:<row>`, `raise:<Class>`)."""
+def checked(cid, fn, built, expect, args_tail=(), chmod=None, inp=None, check=None):
+    """Hold a case to the frozen Python: `expect` is `<row>` or `<row>:<code>` (or `refused:<row>`,
+    `raise:<Class>`); with `check`, a property of its decision the row alone does not show."""
     spec, state, _ids = built
-    cid = "protocol-p5e-%s-%s" % (fn, name)
     assert cid not in seen, cid
     seen.add(cid)
-    got = outcome(fn, spec, state, args_tail, chmod, inp)
+    got, decision = outcome(fn, spec, state, args_tail, chmod, inp)
     SEEN_OUT[cid] = got
     if expect is not None and got != expect and (":" in expect or got.split(":")[0] != expect):
         WRONG.append((cid, got, expect))
+    elif check is not None and (decision is None or not check(decision)):
+        WRONG.append((cid, "%s, without the property the case is for" % got, expect))
+
+
+def add(fn, name, built, expect, args_tail=(), chmod=None, normalize=None, inp=None, check=None, defect=None):
+    """A case (`defect`: the register entry of a divergence case, which `record-rust` pins)."""
+    spec, state, _ids = built
+    cid = "protocol-p5e-%s-%s" % (fn, name)
+    checked(cid, fn, built, expect, args_tail, chmod, inp, check)
     args = ([".", state] + list(args_tail) if fn == "decide" else [".", state, WI] if fn == "evaluate"
             else [".", None, None])
-    cases.append((cid, fn, args, spec, name, chmod, normalize or [], inp))
+    cases.append((cid, fn, args, spec, name, chmod, normalize or [], inp, defect))
 
 
 def item(phase, gv="2.2", policy="human", **kw):
@@ -190,7 +210,6 @@ def manifest_edit(old, new):
         text = path.read_text().replace(old(ids) if callable(old) else old, new(ids) if callable(new) else new)
         path.write_text(text)
         bid = F.fp.compute_bundle_id(root / CUR)[0]
-        import re
         path.write_text(re.sub(r"^bundle_id: [0-9a-f]{64}$", "bundle_id: " + bid, text, flags=re.M))
     return m
 
@@ -337,6 +356,8 @@ for name, mut, expect in (
         ("no-rcid", feedback("BLOCK", bundle="B", base="base"), "26"),
         ("other-item", feedback("BLOCK", rcid="I", work_item="other"), "26"),
         ("item-upper", feedback("BLOCK", rcid="I", work_item="WI"), "26"),
+        ("item-prefix", feedback("BLOCK", rcid="I", work_item="w"), "26"),
+        ("item-extends", feedback("BLOCK", rcid="I", work_item="wi2"), "26"),
         ("approve", feedback("APPROVE", rcid="I"), "26"),
         ("revise", feedback("REVISE", rcid="I"), "26"),
         ("status-lower", write(FB, lambda ids: F.verdict("block", rcid=ids["I"])), "26"),
@@ -514,6 +535,33 @@ def unaudited(root, state, ids):
     return state
 
 
+def without_verdict_digest(root, state, ids):
+    """The manual stage without `verdict_sha256` only: its `reviewer_model` stays, so
+    `review_evidence_audited` is the one requirement unmet."""
+    state = copy.deepcopy(state)
+    del state["work_items"][WI][MI][F.MANUAL]["verdict_sha256"]
+    return state
+
+
+def unmet_ids(*names):
+    """The decision's text names exactly these unmet requirements, in this order."""
+    def check(d):
+        unmet = d["reason"]["text"].split("not satisfiable: ", 1)[1]
+        return re.findall(r"(?:^|; )(gate_reachable|verdict_approve_bound|distinct_reviewer_models|"
+                          r"review_evidence_audited): ", unmet) == list(names)
+    return check
+
+
+def withdrawal(present):
+    """The 28b remedy offers the withdrawal (an unmet requirement recorded at ingest), or does not."""
+    return lambda d: ("withdraw with /apply-implementation-review %s" % WI in d["reason"]["remedy"]) == present
+
+
+def lowering(present):
+    """The decision's `policy` is the adopted one and carries `gate_lowering`, or does not."""
+    return lambda d: d["policy"]["source"] == "adopted" and ("gate_lowering" in d["policy"]) == present
+
+
 def one_family(root, state, ids):
     state = copy.deepcopy(state)
     stages = state["work_items"][WI][MI]
@@ -525,7 +573,10 @@ def policy_file(body):
     return write(F.POLICY, body if isinstance(body, str) else json.dumps(body))
 
 
-add(D, "row-28b-unaudited", item(EXT_P, policy="default", mutate=unaudited), "28b:gate_evidence_unmet")
+add(D, "row-28b-unaudited", item(EXT_P, policy="default", mutate=unaudited), "28b:gate_evidence_unmet",
+    check=unmet_ids("distinct_reviewer_models", "review_evidence_audited"))
+add(D, "row-28-gate-audit-digest-absent", item(EXT_P, policy="default", mutate=without_verdict_digest), "28b",
+    check=lambda d: unmet_ids("review_evidence_audited")(d) and withdrawal(True)(d))
 for name, mut, expect in (
         ("one-family", one_family, "28b"),
         ("both-unmet", chain(one_family, unaudited), "28b"),
@@ -569,10 +620,15 @@ def adopt(require):
     return pre
 
 
-add(D, "row-28a-gate-lowering-adopted", item(EXT_P, policy="default", pre=adopt([])), "28a")
-add(D, "row-28a-gate-lowering-no-manual-model", item(EXT_P, policy="default", pre=adopt([]), manual_model=None), "28a")
-add(D, "row-28b-gate-lowering-unaudited", item(EXT_P, policy="default", pre=adopt(["distinct_reviewer_models"]),
-                                               mutate=unaudited), "28b")
+add(D, "row-28a-gate-lowering-adopted", item(EXT_P, policy="default", pre=adopt([])), "28a", check=lowering(True))
+add(D, "row-28a-gate-lowering-no-manual-model", item(EXT_P, policy="default", pre=adopt([]), manual_model=None), "28a",
+    check=lowering(True))
+# `require: ["distinct_reviewer_models"]` is the default's own requirement and lowers nothing
+add(D, "row-28b-adopted-default-require-unaudited", item(EXT_P, policy="default", pre=adopt(["distinct_reviewer_models"]),
+                                                         mutate=unaudited), "28b", check=lowering(False))
+# the lowering on a decision that is not satisfiable: `require: []` adopted, then the audit keys gone
+add(D, "row-28b-gate-lowering-unaudited", item(EXT_P, policy="default", pre=adopt([]), mutate=unaudited), "28b",
+    check=lambda d: lowering(True)(d) and unmet_ids("review_evidence_audited")(d))
 
 # ================================================================== rows 29 and 30: the human technical gate
 def pin(root, state, ids):
@@ -595,6 +651,10 @@ CAUSES = (
 )
 for name, mut, expect in CAUSES:
     add(D, "row-30-%s" % name, item(EXT_P, mutate=mut), expect)
+# the remedy names the state's key, not the item's `work_item_id` field
+add(D, "row-30-review-blocked-item-field-other", item(EXT_P, mutate=chain(feedback("BLOCK", rcid="I"),
+                                                                          edit_item(work_item_id="other"))),
+    "30:review_blocked", check=lambda d: d["reason"]["remedy"] == "the late-fix re-entry: /apply-implementation-review wi")
 for name, mut, expect in (
         ("revise", feedback("REVISE", rcid="I", bundle="B", role=F.MANUAL), None),
         ("status-absent", write(FB, lambda ids: F.verdict(None, rcid=ids["I"])), None),
@@ -634,6 +694,9 @@ for phase in (LOCAL_P, EXT_P):
     add(D, "raise-feedback-directory-%s" % short(phase, "2.2"), item(phase, mutate=chain(
         remove(FB) if phase == EXT_P else (lambda *a: None), write(FB + "/x", ""))), None)
 add(D, "raise-feedback-not-utf8", item(LOCAL_P, mutate=write(FB, b"\xff\xfe")), "raise:UnicodeDecodeError")
+# the feedback directory is a regular file: `NotADirectoryError`, which is not "no file"
+add(D, "raise-feedback-dir-is-a-file", item(LOCAL_P, mutate=write(pathlib.PurePosixPath(FB).parent.as_posix(), "x\n")),
+    "raise:NotADirectoryError")
 add(D, "raise-feedback-unreadable", item(MANUAL_P, mutate=write(FB, "x\n")), "raise:PermissionError", chmod={FB: "0o000"})
 add(D, "raise-feedback-not-utf8-external", item(EXT_P, mutate=write(FB, b"\xff\xfe")), None)
 add(D, "refused-state-file-missing-local", item(LOCAL_P, mutate=remove(STATE)), None)
@@ -652,6 +715,86 @@ add(D, "snapshot-self-reviewing", item(SELF_P, checkpoints=CK), "24")
 built = item(IMPL_P, checkpoints=CK)
 add(D, "snapshot-identity-current", built, "23", args_tail=("wi", p.state_identity(WI, built[1])))
 add(D, "snapshot-identity-stale", built, "protocol:stale_decision", args_tail=("wi", "0" * 64))
+
+# ================================================================== the registered divergences of the files read
+# Rows 22 to 30 are the first of `next-action` to read the item's registry (row 23, the working
+# tree), the committed plan-stage files (row 22: `implementing_entry_status` at HEAD), the artifact
+# declarations (**I**, rows 25 and 30) and the gate policy (rows 28a to 30). Python decodes each with
+# `json.loads`; the Rust reader and canonical writer refuse what `defects.toml` registers (DIV-FLOAT,
+# DIV-NESTING, DIV-LONE-SURROGATE). `expect` is Python's answer; `record-rust` writes the Rust one.
+FLOAT, NESTING, SURROGATE = "DIV-FLOAT", "DIV-NESTING", "DIV-LONE-SURROGATE"
+REG_FILE = "docs/ai-workflow/registry/%s-registry.json" % WI
+MAP_FILE = "docs/ai-workflow/requirements/%s-mapping.json" % WI
+
+
+def lists(n):
+    return "[" * n + "]" * n
+
+
+def with_key(text, lit):
+    """The JSON object `text` with one more key, `"x"`, holding the literal `lit`."""
+    return json.dumps(json.loads(text))[:-1] + ', "x": ' + lit + "}\n"
+
+
+def add_key(rel, lit):
+    """The working-tree file `rel` with the key `"x": lit` added (an unstaged edit)."""
+    def m(root, state, ids):
+        F.write(root, rel, with_key((root / rel).read_text(), lit))
+    return m
+
+
+def seed_key(rel, lit):
+    """The base commit's `rel` with the key `"x": lit`: the approved plan-stage content holds it."""
+    def edit(files):
+        files[rel] = with_key(files[rel], lit)
+        return files
+    return edit
+
+
+def pin_name(label, defect):
+    return label + ("-divergence" if defect else "")
+
+
+REG_PINS = (
+    # (label, the literal, the register entry): the working-tree registry at row 23
+    ("registry-float", "1.5", FLOAT),
+    ("registry-nesting-1001-levels", lists(1000), NESTING),
+    ("registry-lone-surrogate", '"\\ud800"', SURROGATE),
+    # the canonical writer's limit does not apply to the registry: 128 levels are read by both
+    ("registry-nesting-128-levels", lists(127), None),
+)
+for label, lit, defect in REG_PINS:
+    add(D, pin_name(label, defect), item(IMPL_P, checkpoints=CK, mutate=add_key(REG_FILE, lit)), "23:checkpoint_outstanding",
+        defect=defect)
+add(D, "registry-lone-surrogate-top-level-string-divergence", item(IMPL_P, checkpoints=CK, mutate=write(
+    REG_FILE, '"\\ud800"\n')), "refused:23", defect=SURROGATE)
+# a committed plan-stage file (row 22 reads HEAD's): Python answers row 23
+COMMITTED = (("committed-registry-float", REG_FILE), ("committed-mapping-float", MAP_FILE),
+             ("committed-artifacts-float", DECL))
+for label, rel in COMMITTED:
+    add(D, pin_name(label, FLOAT), item(IMPL_P, checkpoints=CK, seed_edit=seed_key(rel, "1.5")), "23:checkpoint_outstanding",
+        defect=FLOAT)
+# the working-tree artifact declarations (**I** at row 25; the gate's dirty-path check at row 30)
+# and the state file on disk (`resolve_feedback_dir`'s layout read at row 25; the argument is clean)
+add(D, pin_name("local-artifacts-float", FLOAT), item(LOCAL_P, mutate=add_key(DECL, "1.5")), "26", defect=FLOAT)
+add(D, pin_name("local-state-file-float", FLOAT), item(LOCAL_P, mutate=add_key(STATE, "1.5")), "26", defect=FLOAT)
+add(D, pin_name("external-artifacts-float", FLOAT), item(EXT_P, policy="default", mutate=add_key(DECL, "1.5")),
+    "30:protected_path_dirty", defect=FLOAT)
+POLICY_PINS = (
+    # (label, the fixture's policy, the working-tree file, Python's answer, the register entry)
+    ("policy-float", "default", '{"schema_version": 1.0}', "28a", FLOAT),
+    ("policy-float-all-human", "human", '{"schema_version": 1, "human_approval": true, "x": 1e3}', "29", FLOAT),
+    # the canonical writer's limit (D-008): the object and 126 lists are 127 levels, which both hash
+    ("policy-nesting-127-levels", "default", '{"schema_version": 1, "x": %s}' % lists(126), "28a", None),
+    ("policy-nesting-128-levels", "default", '{"schema_version": 1, "x": %s}' % lists(127), "28a", NESTING),
+    # the reader's limit (D-011)
+    ("policy-nesting-1001-levels", "default", '{"schema_version": 1, "x": %s}' % lists(1000), "28a", NESTING),
+    # inside an object Python's digest cannot encode it; a top-level string is hashed as bytes
+    ("policy-lone-surrogate", "default", '{"schema_version": 1, "x": "\\ud800"}', "raise:UnicodeEncodeError", SURROGATE),
+    ("policy-lone-surrogate-top-level-string", "default", '"\\ud800"', "28a", SURROGATE),
+)
+for label, pol, text, expect, defect in POLICY_PINS:
+    add(D, pin_name(label, defect), item(EXT_P, policy=pol, mutate=write(F.POLICY, text)), expect, defect=defect)
 
 # ================================================================== evaluate_catalogue: the calls reached
 E = "evaluate"
@@ -696,11 +839,33 @@ for name, args in (("implementing-2-1", (IMPL_P, "2.1", "human", dict(checkpoint
                    ("external-28b", (EXT_P, "2.2", "default", dict(mutate=unaudited))),
                    ("external-30", (EXT_P, "2.2", "human", dict(mutate=move_head)))):
     spec, _st, _ = item(*args[:3], **args[3])
-    CLI.append(("protocol-p5e-e2e-" + name, spec))
+    CLI.append(("protocol-p5e-e2e-" + name, spec, None, False))
+
+# the divergence pins at the CLI: Python's answer (`internal_error` with a traceback where an
+# exception leaves its evaluation) and the Rust one (`record-rust`). The working-tree registry's are
+# `op-next-action` cases (the operation the CLI runs, on the state file, with the root `.`): the
+# Rust answer at the CLI names the absolute path of the registry, which differs per run, and Python's
+# names no path, so no normalizer location matches on both sides.
+for label, lit, defect in REG_PINS:
+    if defect:
+        add(O, pin_name(label, defect), item(IMPL_P, checkpoints=CK, mutate=add_key(REG_FILE, lit)), "23",
+            defect=defect)
+E2E_PINS = [(label, dict(checkpoints=CK, seed_edit=seed_key(rel, "1.5")), IMPL_P, "human", "23", FLOAT)
+            for label, rel in COMMITTED]
+E2E_PINS += [("local-artifacts-float", dict(mutate=add_key(DECL, "1.5")), LOCAL_P, "human", "26", FLOAT)]
+E2E_PINS += [(label, dict(mutate=write(F.POLICY, text)), EXT_P, pol, expect, defect)
+             for label, pol, text, expect, defect in POLICY_PINS
+             if label in ("policy-float", "policy-float-all-human", "policy-nesting-128-levels",
+                          "policy-nesting-1001-levels", "policy-lone-surrogate")]
+for label, kw, phase, pol, expect, defect in E2E_PINS:
+    built = item(phase, policy=pol, **kw)
+    cid = "protocol-p5e-e2e-" + pin_name(label, defect)
+    checked(cid, O, built, expect)
+    CLI.append((cid, built[0], defect, expect.startswith("raise:")))
 
 
 def write_cases(out):
-    for cid, fn, args, spec, desc, chmod, norm, inp in cases:
+    for cid, fn, args, spec, desc, chmod, norm, inp, defect in cases:
         d = out / cid
         d.mkdir(parents=True, exist_ok=False)
         py, rs = FUNCS[fn]
@@ -710,18 +875,28 @@ def write_cases(out):
                 "repo": copy.deepcopy(spec)}
         if chmod:
             case["chmod"] = chmod
+        if defect:
+            case["defect"] = defect
         for rel, content in (inp or {}).items():
             F.put(d / "input", rel, content)
         (d / "case.json").write_text(json.dumps(case, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    for cid, spec in CLI:
+    script = "{WF}/scripts/workflow_protocol.py"
+    for cid, spec, defect, internal in CLI:
         d = out / cid
         d.mkdir(parents=True, exist_ok=False)
         argv = ["next-action"]
+        python = ["{PYTHON}", "-c", P8.RUNNER, script] if internal else ["{PYTHON}", script]
         case = {"id": cid, "kind": "cli", "description": cid[len("protocol-p5e-e2e-"):],
-                "argv": {"python": ["{PYTHON}", "{WF}/scripts/workflow_protocol.py"] + argv,
+                "argv": {"python": python + argv,
                          "rust": ["{RUST_TARGET}/workflow-core-protocol-cli"] + argv},
                 "cwd_tree": False, "env": {}, "repo": copy.deepcopy(spec),
                 "normalize": [{"name": "workflow-release", "where": "stdout:$.workflow_release"}]}
+        if internal:
+            # the traceback's frames name machine paths (P8's runner and note, as in slice P5a)
+            case["normalize"].append({"name": "py-runtime-exception", "where": "stderr"})
+            case["runtime_exception_note"] = P8.NOTE
+        if defect:
+            case["defect"] = defect
         (d / "case.json").write_text(json.dumps(case, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 

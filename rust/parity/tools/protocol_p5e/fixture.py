@@ -167,14 +167,16 @@ def read_state(root):
 
 
 def item(phase, version="2.2", *, policy="human", checkpoints=None, approve=True, local_model=CLAUDE,
-         manual_model=OPENAI, mutate=None, pre=None):
+         manual_model=OPENAI, mutate=None, pre=None, seed_edit=None):
     """`(spec, state, ids)` of an item at `phase`. `mutate(root, state, ids)` runs last on the built
     tree and may change files, commit (through `commit`) and return a new state; `pre(root, state,
     ids)` runs before the implementation commit (its commits precede the bundle) and returns the
-    state."""
+    state; `seed_edit(files)` changes the base commit's files (`{path: text}`) before it is made."""
     review = phase in (LOCAL_PHASE, MANUAL_PHASE, EXTERNAL_PHASE)
     start = "SELF_REVIEWING_IMPLEMENTATION" if review else phase
     seed = _seed_files(policy, checkpoints if not review else None)
+    if seed_edit is not None:
+        seed = seed_edit(dict(seed))
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="p5e-fix-"))
     try:
         env = hermetic(tmp)
