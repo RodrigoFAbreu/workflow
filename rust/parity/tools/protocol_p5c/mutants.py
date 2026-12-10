@@ -7,11 +7,13 @@ satisfiable and policy object, the unmet text and remedy); the calls each row re
 `fb()` or `effective()` read from the memo, so `reached` loses an entry); the row table.
 Value-level (`val-*`): the verdict's status, role, work item and content id compared the way a
 careless port would (case-folded, by prefix, by extension).
-Each of the last eight (the cross-review's) is killed by one case alone: the work item named by a
-prefix or an extension of the id, `ENOTDIR` taken for no file, the flat layout's file read for a
-scoped item, the manual stage looked up in the ledger as stored, the ledger read at the local
-phase, one ingest requirement not counted, the lowering dropped from a decision that is not
-satisfiable.
+Eight came from the cross-review, each killed by one or two cases: the work item named by a
+prefix or an extension of the id (`val-work-item-*`), `ENOTDIR` taken for no file
+(`fb-enotdir-absent`), the flat layout's file read for a scoped item (`fb-flat-fallback`), the
+manual stage looked up in the ledger as stored (`manual-recorded-raw-key`), the ledger read at the
+local phase (`row-11a-ledger-read-at-local`), one ingest requirement not counted
+(`remedy-at-ingest-first-only`), the lowering dropped from a decision that is not satisfiable
+(`policy-lowering-satisfiable-only`).
 
 `B` is the boundary class (killed by the Rust tests, not the parity cases): none is needed for
 this slice, whose rows end every chain they start at an unconditional row (12, 14 or 16)."""
