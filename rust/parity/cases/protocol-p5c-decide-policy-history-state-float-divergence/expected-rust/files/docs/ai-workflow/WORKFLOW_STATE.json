@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "active_work_item_id": "wi",
+  "work_items": {
+    "wi": {
+      "work_item_type": "process",
+      "work_item_kind": "process",
+      "work_item_id": "wi",
+      "parent_work_item_id": null,
+      "plan_path": "docs/ai-workflow/WORKFLOW_V2_PLAN.md",
+      "registry_path": "docs/ai-workflow/registry/wi-registry.json",
+      "mapping_path": "docs/ai-workflow/requirements/wi-mapping.json",
+      "governing_workflow_version": "2.2",
+      "phase": "AWAITING_PLAN_APPROVAL",
+      "plan_revision": 1,
+      "implementation_revision": null,
+      "functional_review_round": null,
+      "base_commit": "668e12aa08f01f7d29c759c29a5caef4b63934e6",
+      "reviewed_implementation_head": null,
+      "current_checkpoint_id": null,
+      "last_completed_checkpoint_id": null,
+      "checkpoints": {},
+      "current_bundle_id": "c33d37f4a56bb45db48e14dddae2547cbc0f6b5f097d0abcf2aa7d00ae3aab29",
+      "plan_approval": null,
+      "technical_approval": null,
+      "technical_review_block_pins": [],
+      "plan_review_stages": {
+        "review_content_id": "529090ab1a54aff6dd1bf9f6dbed8cccaba533b36d690a3a2df82908df7cf36e",
+        "LOCAL_MODEL_PLAN_REVIEW": {
+          "bundle_id": "c33d37f4a56bb45db48e14dddae2547cbc0f6b5f097d0abcf2aa7d00ae3aab29",
+          "verdict": "APPROVE",
+          "round": 1,
+          "completed_at": "t-local",
+          "verdict_sha256": "0e9277d3cfb71630130eaba26056e5f0dfc26f143fe43e8a5b73108faca2a4aa",
+          "run_ref": "session:local .ai-review/wi/feedback/REVIEW_FEEDBACK.md"
+        },
+        "MANUAL_EXTERNAL_PLAN_REVIEW": {
+          "bundle_id": "c33d37f4a56bb45db48e14dddae2547cbc0f6b5f097d0abcf2aa7d00ae3aab29",
+          "verdict": "APPROVE",
+          "round": 1,
+          "completed_at": "t-manual",
+          "verdict_sha256": "874307451a5db2f7f362710c0408b072ae9261249118ca78c992dda3f336a742",
+          "run_ref": "run-7"
+        }
+      },
+      "functional_acceptance_status": null,
+      "blocking_decisions": [],
+      "review_round_counts": {
+        "plan": {
+          "local": 1,
+          "external": 1
+        },
+        "implementation": {
+          "local": 0,
+          "external": 0
+        }
+      },
+      "state_revision": 5,
+      "last_transition": "t-manual",
+      "feedback_layout": "scoped",
+      "plan_review_binding": {
+        "status": "BOUND",
+        "at": "t-bind",
+        "consumed": null,
+        "published": {
+          "review_content_id": "529090ab1a54aff6dd1bf9f6dbed8cccaba533b36d690a3a2df82908df7cf36e",
+          "plan_revision": 1
+        },
+        "bound": {
+          "review_content_id": "529090ab1a54aff6dd1bf9f6dbed8cccaba533b36d690a3a2df82908df7cf36e",
+          "bundle_id": "c33d37f4a56bb45db48e14dddae2547cbc0f6b5f097d0abcf2aa7d00ae3aab29",
+          "plan_revision": 1
+        }
+      }
+    }
+  },
+  "gate_policy_adoption": {
+    "sha256": "00976b6501f36cd69cd888054d00c80c03c9b281d334e7e9ea038ec6c4cc7305",
+    "adopted_at": "2026-10-03T12:00:00Z",
+    "confirmation": "I adopt gate_policy 00976b6501f3",
+    "policy": {
+      "schema_version": 1,
+      "gates": {
+        "plan_approval": {
+          "require": []
+        }
+      }
+    },
+    "history": [],
+    "lowered": [
+      "plan_approval.require"
+    ]
+  },
+  "gate_policy_floor": {
+    "policy": {
+      "plan_approval": {
+        "human": false,
+        "require": []
+      },
+      "technical_approval": {
+        "human": false,
+        "require": [
+          "distinct_reviewer_models"
+        ]
+      },
+      "acceptance": {
+        "human": false,
+        "require_ci": true,
+        "required_flows": [],
+        "requires_pr_approved": false
+      },
+      "pr_review": {
+        "enabled": true,
+        "reopen_on": [
+          "changes_requested",
+          "checks_failed"
+        ]
+      }
+    },
+    "digest": "bcaa95b9bea5498bfe50f924a689cb7c049790fd53780aae1180865a728ab2b5",
+    "recorded_at": "2026-10-03T12:00:00Z",
+    "observed": [
+      "00976b6501f36cd69cd888054d00c80c03c9b281d334e7e9ea038ec6c4cc7305"
+    ]
+  }
+}

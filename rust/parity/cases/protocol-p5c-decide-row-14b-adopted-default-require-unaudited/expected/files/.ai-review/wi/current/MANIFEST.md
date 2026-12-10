@@ -1,0 +1,8 @@
+# Review bundle manifest
+
+stage: plan
+work_item_id: wi
+plan_revision: 1
+bundle_id: 58b2ef76eaee519a5390895795f375c84f5ceec19a67a77df4894d651b0f8268
+review_content_id: 529090ab1a54aff6dd1bf9f6dbed8cccaba533b36d690a3a2df82908df7cf36e
+generation_head: a1bfa543d1c9a37bf640e07a99ecc49dda20f724
