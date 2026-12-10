@@ -575,6 +575,12 @@ for tag, s in (("content", S(light_item("2.2", CONSUMED_P), verdict(rcid=P))),
 # (the legacy marker's durable check compares the verdict's `Work item:` with the id)
 both("id-field-wrong-other-durable-legacy", lambda gv: S(
     full_item(gv, BASE, plan_review_binding=PUBLISHED_P_LEGACY, work_item_id="other"), verdict(), full=True))
+# the same item with the field wrong only in the argument: the state file on disk names the item by
+# its key, so the plan-stage content id (computed from the file) does not refuse, and the acceptance's
+# durable check compares the verdict with the id it is handed
+both("id-field-wrong-other-argument-only-durable-legacy", lambda gv: S(
+    full_item(gv, BASE, plan_review_binding=PUBLISHED_P_LEGACY, work_item_id="other"), verdict(), full=True,
+    state_file=dumps(state_of(full_item(gv, BASE, plan_review_binding=PUBLISHED_P_LEGACY)))), versions=("2.2",))
 for rl, rec, fb in (("bundle", "@absent", verdict(rbid=B, rbase=BASE)),
                     ("content", CONSUMED_P, verdict(rcid=P))):
     both("id-field-wrong-other-%s" % rl, lambda gv, rec=rec, fb=fb: S(
@@ -677,6 +683,21 @@ for fl, rel in REC_FILES:
         elif defect:
             REC_CLI.append((label, rec_scenario(rel, member), defect))
 
+# (3) the state file on disk with a binding record: row 5's plan-stage content id reads it first.
+# At `decide` (the argument clean) Python answers row 8; through the operation the CLI runs (the
+# state read from the file, root ".") the Rust state read refuses first (`state_unreadable`, a
+# message naming the file by its relative path) where Python answers row 8.
+REC_STATE_FLOAT = with_member(dumps(state_of(full_item("2.2", BASE, plan_review_binding=CONSUMED_P))), '"x": 1.5')
+
+
+def rec_state_scenario():
+    return S(full_item("2.2", BASE, plan_review_binding=CONSUMED_P), verdict(rcid=P), full=True,
+             state_file=REC_STATE_FLOAT)
+
+
+pin("decide", "rec-state-file-float-divergence", rec_state_scenario(), FLOAT)
+pin("op", "state-file-float-divergence", rec_state_scenario(), FLOAT, args=[".", None, None])
+
 
 # ================================================================== CLI end to end
 def e2e(name, s, argv=("next-action",), internal=False, defect=None, normalize=()):
@@ -690,13 +711,13 @@ def e2e(name, s, argv=("next-action",), internal=False, defect=None, normalize=(
 CLI_NORMALIZE = {}
 for label, s, defect in REC_CLI:
     e2e(label, s, defect=defect)
-# the state file: slice P3's state read refuses first in Rust (`state_unreadable`, exit 3) where
-# Python answers (exit 0). Python's answer is row 5's refusal of a corrupt registry, which names
-# the registry by its absolute path, so that the tmp-paths normalizer matches on both sides.
+# the state file: the CLI fails closed (exit 3): slice P3's state read refuses first in Rust
+# (`state_unreadable`) where Python answers (exit 0). The registry is corrupt only to give Python's
+# side a path for the tmp-paths normalizer (row 5's refusal names it by its absolute path); the
+# divergence itself, Python's row 8 against the refusal, is `p5b2-op-state-file-float-divergence`.
 e2e("state-file-float-divergence", S(
     full_item("2.2", BASE, plan_review_binding=CONSUMED_P), verdict(rcid=P), full=True,
-    tree={"@unstaged": {REGISTRY_PATH: "{bad\n"}},
-    state_file=with_member(dumps(state_of(full_item("2.2", BASE, plan_review_binding=CONSUMED_P))), '"x": 1.5')),
+    tree={"@unstaged": {REGISTRY_PATH: "{bad\n"}}, state_file=REC_STATE_FLOAT),
     defect=FLOAT, normalize=[{"name": "tmp-paths", "where": "stdout:re:."}])
 
 

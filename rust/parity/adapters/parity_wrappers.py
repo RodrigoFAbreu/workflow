@@ -4879,9 +4879,6 @@ def _p5b2_binding_view(result):
             "bundle_id": getattr(result.error, "bundle_id", "@unset")}
 
 
-_P5B2_PREDICATE_ROWS = ("5", "6", "7", "7a", "8", "8a", "9")
-
-
 def _p5b2_steps_domain(work_item_id, steps):
     """`p5b2_row_steps`'s domain (the shim's `steps_domain`), checked before any step runs: outside
     it both sides raise this `ValueError`."""
@@ -4897,7 +4894,7 @@ def _p5b2_steps_domain(work_item_id, steps):
             raise ValueError(f"{pre} step {n}: row is a string or null")
         if not isinstance(step["call"], str) or step["call"] not in ("fb", "round", "predicate"):
             raise ValueError(f"{pre} step {n}: call is fb, round or predicate")
-        if step["call"] == "predicate" and step["row"] not in _P5B2_PREDICATE_ROWS:
+        if step["call"] == "predicate" and step["row"] not in ("5", "6", "7", "7a", "8", "8a", "9"):
             raise ValueError(f"{pre} step {n}: a predicate names row 5, 6, 7, 7a, 8, 8a or 9")
         if step["call"] != "fb" and work_item_id is None:
             raise ValueError(f"{pre} step {n}: round and predicate need a work item id")

@@ -2126,27 +2126,33 @@ answers where Python refuses.
 
 | site | first read | Python | Rust |
 |---|---|---|---|
-| the state file on disk (the argument clean, no record) | row 7a's `fb` (`resolve_feedback_dir`'s layout read, slice P5c's `Context::fb`) | row 8 (a bundle REVISE) | `ValueError`: an exception frame at `decide`; at the CLI the state read of slice P3 refuses first (`state_unreadable`, exit 3, against Python's exit 0) |
-| the state file that is the number `1.5` or the string `"\ud800"`, or whose item's `feedback_layout` is `1.0` | the same | `condition_refused` at row 7a (`FeedbackLayoutUndecidableError`; `UnknownFeedbackLayoutError`) | the same `ValueError` |
+| the state file on disk (the argument clean, no record) | row 7a's `fb` (`resolve_feedback_dir`'s layout read, slice P5c's `Context::fb`) | row 8 (a bundle REVISE) | `ValueError`: an exception frame at `decide` |
+| the state file that is the number `1.5` or the string `"\ud800"`, or whose item's `feedback_layout` is `1.0` | the same | `condition_refused` at row 7a (`FeedbackLayoutUndecidableError`; `UnknownFeedbackLayoutError`) | the reader's `ValueError`, not `condition_refused` |
+| the state file on disk with a binding record (the argument clean) | row 5's plan-stage content id (slice P5a's `Context::publication`) | row 8 (a content REVISE) | `ValueError`: an exception frame at `decide` |
+| the state file, read as the state (`op_next_action`, root `.`, no state argument: the operation the CLI runs) | the state read of slice P3, before any row | row 8 (a content REVISE) | `ProtocolError` `state_unreadable` (a message naming the file by its relative path); the CLI fails closed (exit 3, against Python's exit 0) |
 | the working-tree registry, with a binding record | row 5 (slice P5a's `Context::publication`) | row 8 (a content REVISE) | row 5, `blocked`, `condition_refused` (`CorruptJsonError` naming the file and the reader's refusal): a decision at exit 0 |
 | the declared artifacts or the mapping, with a binding record | row 5 (the plan-stage `review_content_id` of the publication status) | row 8 | `ValueError`: an exception frame at `decide`, `internal_error` (exit 1) at the CLI |
 
-The state file is read first by row 7a's `fb`, a call this slice adds to the chain. The publication
-reads predate the slice: they are slice P5a's row 5 (`Context::publication`), which reads the
+Without a binding record the state file is read first by row 7a's `fb`, a call this slice adds to the
+chain; with one, row 5's plan-stage content id reads it first. The publication reads predate the
+slice: they are slice P5a's row 5 (`Context::publication`), which reads the
 registry, the declared artifacts, the mapping and the state file through the refusing readers whenever
 an item carries a binding record (at `PLANNING` and `AMENDING_PLAN` too); this slice is where a
 `REVISING_PLAN` decision reaches row 8 behind them, so the pins live here. Both sides agree at 900 and
 128 levels in the state file and at 128 levels in the registry, the artifacts and the mapping.
 
-Pinned by 29 cases with `expected-rust/`, with five boundary cases that pass
+Pinned by 31 cases with `expected-rust/`, with five boundary cases that pass
 (`p5b2-decide-state-file-nesting-900-levels`, `-state-file-nesting-128-levels`,
 `-rec-registry-nesting-128-levels`, `-rec-artifacts-nesting-128-levels`,
 `-rec-mapping-nesting-128-levels`):
 
-- `DIV-FLOAT` (13): `p5b2-decide-state-file-float-divergence` (`1.5`), `-nan-divergence`,
+- `DIV-FLOAT` (15): `p5b2-decide-state-file-float-divergence` (`1.5`), `-nan-divergence`,
   `-exponent-divergence` (`1e3`), `-negative-infinity-divergence`, beside the state (Python's row 8);
   `-top-level-float-divergence` and `-layout-float-divergence` (Python's `condition_refused` at row
-  7a); `p5b2-e2e-state-file-float-divergence` (the CLI); `p5b2-decide-rec-registry-float-divergence`
+  7a); `p5b2-decide-rec-state-file-float-divergence` (a binding record: row 5 reads the file first);
+  `p5b2-op-state-file-float-divergence` (the state read: Python's row 8 against `state_unreadable`)
+  and `p5b2-e2e-state-file-float-divergence` (the CLI fails closed, exit 3);
+  `p5b2-decide-rec-registry-float-divergence`
   and `p5b2-op-rec-registry-float-divergence` (the Rust row 5); `p5b2-decide-rec-artifacts-` and
   `-rec-mapping-float-divergence` at `decide` and at the CLI (`p5b2-e2e-rec-*`).
 - `DIV-LONE-SURROGATE` (9): `p5b2-decide-state-file-lone-surrogate-divergence` (a value),
@@ -2157,13 +2163,17 @@ Pinned by 29 cases with `expected-rust/`, with five boundary cases that pass
   `-rec-registry-nesting-1001-levels-divergence` at `decide` and through `op`; `-rec-artifacts-` and
   `-rec-mapping-nesting-1001-levels-divergence` at `decide` and at the CLI.
 
-Two pins are not plain CLI cases. The registry's are `op` cases, as slice P5e's are: through the CLI
+Some pins are not plain CLI cases. The registry's are `op` cases, as slice P5e's are: through the CLI
 the Rust answer names the registry by its absolute path, which differs per run, and Python's row 8
-names no path, so the `tmp-paths` normalizer would match nothing on the Python side.
-`p5b2-e2e-state-file-float-divergence` gives Python's side a path to match: its registry is corrupt
-(`{bad`), so Python answers row 5's `condition_refused`, whose `CorruptJsonError` names the registry by
-its absolute path, at exit 0, while the Rust CLI refuses the state file first (`state_unreadable`,
-exit 3); the normalizer (`tmp-paths`, every stdout line) then matches on both sides.
+names no path, so the `tmp-paths` normalizer would match nothing on the Python side. The state file's
+divergence at the state read is pinned the same way, by `p5b2-op-state-file-float-divergence`
+(`p5a_op_next_action` with the arguments `.`, `null`, `null` and no corrupt file): Python answers row
+8 (`review_feedback_to_apply`), Rust `ProtocolError` `state_unreadable`, whose message names the file
+by its relative path, so no normalizer is needed. `p5b2-e2e-state-file-float-divergence` only shows
+that the CLI fails closed (exit 3): to give Python's side a path for the normalizer its registry is
+corrupt (`{bad`), so Python answers row 5's `condition_refused` (a `CorruptJsonError` naming the
+registry by its absolute path) at exit 0, not row 8, while the Rust CLI refuses the state file first;
+the normalizer (`tmp-paths`, every stdout line) then matches on both sides.
 
 ### Evidence of slice P5b-2
 
@@ -2239,12 +2249,27 @@ exit 3); the normalizer (`tmp-paths`, every stdout line) then matches on both si
   run directly instead of through `ctx.call`, which the old `memo-bypass-fb`, now a memo-key mutant,
   no longer covered; `id-acceptance-item-field` and `id-binding-item-field`, the id handed to the
   acceptance and to the binding taken from the item's field; `row-8a-base-read-first`;
-  `val-bom-stripped`), 48 killed by the full set and the same 48 by the kept set. Seven survive: the
-  six equivalents above and `id-acceptance-item-field`, equivalent too: the acceptance reads the id
-  only at the durable statuses (`PUBLISHED_UNBOUND`, `EDIT_IN_PROGRESS`) and in its refusal texts,
-  which no row shows, and both durable statuses need the plan-stage content id, whose computation
-  refuses an item whose field differs from its key (`UnknownWorkItemError` at row 5, both sides).
+  `val-bom-stripped`), 48 killed by the full set and the same 48 by the kept set. Seven survived that
+  run: the six equivalents above and `id-acceptance-item-field`, which is equivalent only where the
+  state argument is the state file, as at the CLI and through `op`: the acceptance reads the id only at
+  the durable statuses (`PUBLISHED_UNBOUND`, `EDIT_IN_PROGRESS`) and in its refusal texts, which no row
+  shows, and both durable statuses need the plan-stage content id, which is computed from the state
+  file on disk and refuses an item whose field there differs from its key (`UnknownWorkItemError` at
+  row 5, both sides). Where the argument and the file differ it is not equivalent; the next round's
+  cases kill it.
   Fuzz at seed 20261211: as above, 0 mismatches in both families.
+- **After the second review.** New cases: `id-field-wrong-other-argument-only-durable-legacy` at
+  `decide` (`gv` 2.2) and in the steps (the item's field is `other` in the argument only, the state
+  file naming the item by its key: Python's row 8, the durable acceptance comparing the verdict's
+  `Work item:` with the id it is handed), which kill `id-acceptance-item-field`;
+  `p5b2-op-state-file-float-divergence` and `p5b2-decide-rec-state-file-float-divergence`
+  (Divergences, above). The wrappers' domain check keeps its row tuple inline (no module-level
+  assignment, so `parity.py changed` selects only the wrapper's own cases). The full set is 611
+  (`decide` 387, `steps` 198, `evaluate` 7, `op` 4, `e2e` 15); `trim.py` keeps 545 (`decide` 341,
+  `steps` 178, `evaluate` 7, `op` 4, `e2e` 15), the 541 above and the four new cases, 514 PASS and
+  31 DIVERGED. Arcs: 242 on both sets. Mutants: 55, 49 killed by the full set and the same 49 by the
+  kept set; the six equivalents above survive. Fuzz at seed 20261211: as above, 0 mismatches in both
+  families.
 
 ### Python test classes
 
@@ -2269,7 +2294,7 @@ The tools are in `rust/parity/tools/revising_plan_p5b2/` and read this checkout'
 Run each under the D-013 memory cap with `TMPDIR` and every output outside the repository; record with
 `TMPDIR` unset.
 
-- `gen_cases.py WT OUTDIR` writes the full set (607 cases), then `parity.py record OUTDIR` and, for
+- `gen_cases.py WT OUTDIR` writes the full set (611 cases), then `parity.py record OUTDIR` and, for
   each `*-divergence` case, `parity.py record-rust CASE`;
   `trim.py CASESDIR ARCS.json OUT.txt [--prune] [--mutants MUT.json]` writes the ids to keep.
 - `arcs.py CASESDIR OUT.json` traces the function cases.
