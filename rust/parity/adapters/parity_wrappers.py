@@ -4816,8 +4816,12 @@ def _p6_call(call, now=None):
         protocol._utc_now = saved
 
 
-def p6_read_decision(path):
-    return _p6_call(lambda: protocol.read_decision(path))
+def p6_read_decision(path, *, setup_entries=None):
+    made = _p5b1_make_entries(setup_entries)
+    try:
+        return _p6_call(lambda: protocol.read_decision(path))
+    finally:
+        _p5b1_remove_entries(made)
 
 
 def p6_validate_decision(decision):

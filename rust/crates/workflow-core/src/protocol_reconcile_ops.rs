@@ -13,6 +13,7 @@ use crate::git::SystemGit;
 use crate::protocol_helpers::Raised;
 use crate::protocol_next::NextActionEnv;
 use crate::pure_state_ops::{json_frame, str_frame, BadArgs, Call};
+use crate::pure_state_ops16::SetupEntries;
 use crate::pyfmt::{py_path_str, py_type_name};
 use crate::temp::SystemTempRoot;
 use crate::wferr::Error;
@@ -21,7 +22,10 @@ pub(crate) fn call(name: &str, c: &Call) -> Result<Option<Frame>, BadArgs> {
     let (a0, a1, a2, a3) = (Some(0), Some(1), Some(2), Some(3));
     let out = match name {
         "read_decision" => match c.value(a0, "path")? {
-            Value::String(path) => read_decision(path),
+            Value::String(path) => {
+                let _entries = SetupEntries::create(c)?;
+                read_decision(path)
+            },
             other => Err(Error::builtin("TypeError", format!(
                 "argument should be a str or an os.PathLike object where __fspath__ returns a str, not '{}'",
                 py_type_name(other)

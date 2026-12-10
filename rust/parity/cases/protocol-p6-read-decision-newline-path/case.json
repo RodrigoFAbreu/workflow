@@ -1,7 +1,7 @@
 {
   "id": "protocol-p6-read-decision-newline-path",
   "description": "newline-path",
-  "cwd_tree": true,
+  "cwd_tree": false,
   "kind": "function",
   "function": {
     "python": "parity_wrappers.p6_read_decision",
@@ -13,5 +13,12 @@
   "args": [
     "d\n.json"
   ],
-  "kwargs": {}
+  "kwargs": {
+    "setup_entries": [
+      {
+        "path_hex": "640a2e6a736f6e",
+        "content": "{\n  \"row\": \"7\",\n  \"disposition\": \"automatic\",\n  \"action\": {\n    \"id\": \"plan.author\",\n    \"arguments\": {\n      \"work_item_id\": \"wi\"\n    },\n    \"invocation\": \"/milestone-plan wi\",\n    \"worker\": {\n      \"role\": \"planner\",\n      \"fresh_session\": false,\n      \"independent_of\": [],\n      \"user_only\": false\n    },\n    \"allowed_results\": [\n      \"progress\",\n      \"gate_reached\",\n      \"no_progress\"\n    ]\n  },\n  \"satisfied_by\": [],\n  \"alternatives\": [],\n  \"reason\": {\n    \"code\": \"test\",\n    \"text\": \"test\"\n  },\n  \"basis\": {\n    \"work_item_id\": \"wi\",\n    \"phase\": \"PLANNING\",\n    \"state_identity\": \"abababababababababababababababababababababababababababababababab\",\n    \"state_revision\": 1,\n    \"head_commit\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\n    \"checkpoints\": {}\n  },\n  \"snapshot\": {\n    \"phase\": \"PLANNING\",\n    \"governing_workflow_version\": \"2.2\",\n    \"plan_revision\": 1,\n    \"implementation_revision\": 1,\n    \"review_round\": {},\n    \"checkpoint_progress\": {}\n  }\n}\n"
+      }
+    ]
+  }
 }

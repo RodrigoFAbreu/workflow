@@ -174,9 +174,12 @@ def reads(out):
         ("symlink-loop", "link", {"link": ("link",)}, None),
         ("multibyte-path", "決定.json", {"決定.json": text}, None),
         ("quote-path", "it's.json", {}, None),
-        ("newline-path", "d\n.json", {"d\n.json": text}, None),
     ):
         write(out, "read-decision", label, [path], files=files, chmod=chmod)
+    newline_path = "d\n.json"
+    write(out, "read-decision", "newline-path", [newline_path], {
+        "setup_entries": [{"path_hex": newline_path.encode("utf-8").hex(), "content": text}],
+    })
     for tag, miss in near("d.json"):
         if tag != "missing":
             write(out, "read-decision", "path-" + tag, [miss], files=root)
