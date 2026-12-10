@@ -4809,13 +4809,6 @@ def _p6_call(call):
         return call()
     except protocol.ProtocolError as exc:
         return _protocol_error_view(exc)
-    except RecursionError as exc:
-        # The C scanner's text names the stack use of the run in kB, which varies between runs.
-        head, used, tail = str(exc).partition("(used ")
-        number, unit, rest = tail.partition(" kB)")
-        if used and unit and number.isdigit():
-            raise RecursionError(head + "(used N kB)" + rest) from None
-        raise
 
 
 def p6_read_decision(path, *, setup_entries=None):

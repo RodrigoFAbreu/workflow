@@ -229,12 +229,8 @@ def divergences(out):
         ("nesting-object-3000-levels", nested('{"x":', "}", 3000), "DIV-NESTING"),
     ):
         write(out, "read-decision", label + "-divergence", ["d.json"], files={"d.json": payload}, defect=defect)
-    # At 200,000 levels the C scanner of Python meets the stack limit of the process (RecursionError,
-    # which read_decision does not catch); the file is written at run time and removed.
-    deep = nested("[", "]", 200_000)
-    write(out, "read-decision", "nesting-list-200000-levels-divergence", ["d.json"], {
-        "setup_entries": [{"path_hex": b"d.json".hex(), "content": deep}],
-    }, defect="DIV-NESTING")
+    # At 200,000 levels Python's answer depends on the stack size of the process (RecursionError
+    # with 8 MiB, the object refusal with 32 MiB), so a Rust unit test pins that depth instead.
     # A well-formed decision keeps opaque keys, so Python reconciles what the Rust reader refuses.
     tree = {STATE: dumps(state(wi=item()))}
     for label, extra, defect in (
