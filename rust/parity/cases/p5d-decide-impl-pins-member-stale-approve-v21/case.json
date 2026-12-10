@@ -1,0 +1,56 @@
+{
+  "id": "p5d-decide-impl-pins-member-stale-approve-v21",
+  "kind": "function",
+  "description": "impl-pins-member-stale-approve-v21",
+  "function": {
+    "python": "parity_wrappers.p5d_decide",
+    "rust_op": "protocol.p5d_decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "active_work_item_id": "wi",
+      "work_items": {
+        "wi": {
+          "work_item_type": "process",
+          "work_item_kind": "process",
+          "work_item_id": "wi",
+          "parent_work_item_id": null,
+          "governing_workflow_version": "2.1",
+          "phase": "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW",
+          "checkpoints": {},
+          "plan_review_stages": null,
+          "plan_revision": 1,
+          "state_revision": 1,
+          "base_commit": "54561d4e3b6fae884286358f1874da26c4cea83f",
+          "feedback_layout": "scoped",
+          "technical_review_block_pins": [
+            {
+              "bundle_id": "42e21b540cae1373644e871bc232d43f42fc90391e669290177034cbd18daf9f"
+            }
+          ]
+        }
+      }
+    },
+    "wi"
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "commit\n",
+        "files": {
+          "f-base": "base\n"
+        }
+      }
+    ]
+  }
+}

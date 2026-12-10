@@ -1,0 +1,57 @@
+{
+  "id": "p5d-steps-wrong-domain-call-int",
+  "kind": "function",
+  "description": "wrong-domain-call-int",
+  "function": {
+    "python": "parity_wrappers.p5d_row_steps",
+    "rust_op": "protocol.p5d_row_steps",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "active_work_item_id": "wi",
+      "work_items": {
+        "wi": {
+          "work_item_type": "process",
+          "work_item_kind": "process",
+          "work_item_id": "wi",
+          "parent_work_item_id": null,
+          "governing_workflow_version": "1",
+          "phase": "AWAITING_EXTERNAL_PLAN_REVIEW",
+          "checkpoints": {},
+          "plan_review_stages": null,
+          "plan_revision": 1,
+          "state_revision": 1,
+          "base_commit": "54561d4e3b6fae884286358f1874da26c4cea83f",
+          "feedback_layout": "scoped"
+        }
+      }
+    },
+    "wi",
+    [
+      {
+        "row": "17",
+        "call": 1
+      }
+    ]
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "commit\n",
+        "files": {
+          "f-base": "base\n"
+        }
+      }
+    ]
+  }
+}

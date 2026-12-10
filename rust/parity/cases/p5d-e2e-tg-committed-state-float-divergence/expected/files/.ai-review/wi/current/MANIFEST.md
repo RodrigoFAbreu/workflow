@@ -1,0 +1,8 @@
+# Review bundle manifest
+
+stage: implementation
+work_item_id: wi
+implementation_revision: 1
+bundle_id: e70d7143527948018035673b49864bcaa5e82effd3f5eada3549940f530528c5
+review_content_id: 269ea4c90c14e05a06660d6483a1b6e6862d807d7762b56cf646164a070e9e11
+generation_head: 642870468f5a683b1d254cb7e8393631882d0f0c

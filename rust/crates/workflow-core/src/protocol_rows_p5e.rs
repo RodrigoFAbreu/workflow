@@ -212,8 +212,9 @@ fn generation_refuses(ctx: &mut Context) -> Result<CallResult, Stop> {
     )
 }
 
-/// `ctx.technical_gate()`: `technical_approval_gate_status(repo_root, state, work_item_id)`.
-fn technical_gate(ctx: &mut Context) -> Result<Value, Stop> {
+/// `ctx.technical_gate()`: `technical_approval_gate_status(repo_root, state, work_item_id)`. Slice
+/// P5d's rows 33, 34 and 35 read it too.
+pub(crate) fn technical_gate(ctx: &mut Context) -> Result<Value, Stop> {
     Ok(ctx
         .call("technical_approval_gate_status", None, |ctx| {
             technical_approval_gate_status(
