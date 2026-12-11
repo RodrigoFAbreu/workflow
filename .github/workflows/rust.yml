@@ -37,9 +37,11 @@
 #                 (rust/rust-toolchain.toml), `cargo fmt --all --check`,
 #                 `cargo clippy --workspace --all-targets --locked -D warnings`,
 #                 `cargo test --locked` for the affected crates, the tests of
-#                 affected_crates.py and the parity harness's own tests
-#                 (rust/parity/test_*.py). It runs side by side with the parity
-#                 jobs, not before them.
+#                 affected_crates.py, the parity harness's own tests
+#                 (rust/parity/test_*.py) and those of the coverage ledger
+#                 (rust/coverage/test_*.py) and the shadow harness
+#                 (rust/shadow/test_*.py). It runs side by side
+#                 with the parity jobs, not before them.
 #   parity-shim   only when a crate is affected: builds, once, every binary
 #                 the parity cases run (`parity.py binaries`; today only
 #                 workflow-core-parity-shim), a debug build in target/debug
@@ -229,6 +231,14 @@ jobs:
       - name: Parity harness tests
         working-directory: .
         run: python3 -m unittest discover -s rust/parity -p 'test_*.py'
+      # The coverage ledger's and the shadow harness's own tests: stub binaries and
+      # scratch repositories, no cargo and no network.
+      - name: Coverage ledger tests
+        working-directory: .
+        run: python3 -m unittest discover -s rust/coverage -p 'test_*.py'
+      - name: Shadow harness tests
+        working-directory: .
+        run: python3 -m unittest discover -s rust/shadow -p 'test_*.py'
 
   parity-shim:
     needs: [changes]
