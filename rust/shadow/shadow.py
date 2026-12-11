@@ -492,13 +492,21 @@ def replay_checkout(meta, clone, scratch, items, phases, python, rust_dir, ledge
         ledger.flush()
         done.append(dict(rec, _sha=sha256(line)))
         if cls == "DIFF" and diffs is not None:
+            # The row first, then its directory, written under a temporary name
+            # outside every *-diffs dir and renamed into place: a directory is
+            # complete or absent, and a stopped writer leaves at most its last
+            # DIFF row without one.
             Path(diffs).mkdir(parents=True, exist_ok=True)
-            d = Path(diffs) / ("%s-%04d" % (meta["run"], len(list(Path(diffs).iterdir()))))
-            d.mkdir()
-            (d / "record.json").write_text(json.dumps(rec, indent=1) + "\n")
+            name = "%s-%04d" % (meta["run"], len(list(Path(diffs).iterdir())))
+            tmp = Path(diffs).parent / (".partial-" + name)
+            if tmp.exists():
+                shutil.rmtree(tmp)
+            tmp.mkdir()
+            (tmp / "record.json").write_text(json.dumps(rec, indent=1) + "\n")
             for side, res in (("python", py), ("rust", rs)):
-                (d / (side + ".stdout")).write_bytes(res["stdout"])
-                (d / (side + ".stderr")).write_bytes(res["stderr"])
+                (tmp / (side + ".stdout")).write_bytes(res["stdout"])
+                (tmp / (side + ".stderr")).write_bytes(res["stderr"])
+            tmp.rename(Path(diffs) / name)
         if op == "describe" and kinds is None:
             kinds = artifact_kinds(py) or artifact_kinds(rs) or []
             # the per-item calls once the kinds are known
@@ -622,6 +630,77 @@ def orphan_diff_dirs(state_dir, entries):
             out += ["%s: no run %s in the index" % (x, x.name.rsplit("-", 1)[0])
                     for x in sorted(d.iterdir()) if x.name.rsplit("-", 1)[0] not in runs]
     return out
+
+
+def diff_dirs_by_run(state_dir):
+    """{run: [diffs dir]} over every *-diffs directory of the state dir."""
+    out = {}
+    for d in sorted(Path(state_dir).glob("*-diffs")):
+        if d.is_dir():
+            for x in sorted(d.iterdir()):
+                out.setdefault(x.name.rsplit("-", 1)[0], []).append(x)
+    return out
+
+
+def match_diff_dirs(run, ledger, first, lines, dirs, last_may_lack=False):
+    """Cross-check a run's diffs dirs with its DIFF rows: lines are the run's
+    raw ledger lines, the first at ledger line `first`. Every dir's
+    record.json must equal a distinct DIFF row of the run, and every DIFF row
+    must have its dir; with last_may_lack, the run's last row may be a DIFF
+    without one (its writer stopped between the row and its dir).
+    (problems, the DIFF lines, the DIFF lines without a dir)."""
+    rows = {}
+    for k, raw in enumerate(lines, first):
+        rec = read_json_text(raw)
+        if isinstance(rec, dict) and rec.get("class") == "DIFF":
+            rows[k] = rec
+    unmatched, problems = dict(rows), []
+    for d in dirs:
+        try:
+            rec = json.loads((Path(d) / "record.json").read_text("utf-8"))
+        except (OSError, ValueError):
+            rec = None
+        hit = next((k for k, r in unmatched.items() if r == rec), None)
+        if hit is None:
+            problems.append("%s: no DIFF row of run %s in %s matches it" % (d, run, ledger))
+        else:
+            del unmatched[hit]
+    last = first + len(lines) - 1
+    lacking = [k for k in sorted(unmatched) if last_may_lack and k == last]
+    problems += ["%s line %d: a DIFF row of run %s without its diffs dir" % (ledger, k, run)
+                 for k in sorted(unmatched) if k not in lacking]
+    return problems, sorted(rows), lacking
+
+
+def diff_evidence_problems(state_dir, entries):
+    """Every finished or abandoned run's diffs dirs against its DIFF rows: a dir
+    without its row, a row without its dir (an abandoned run's recorded last row
+    aside), the DIFF lines the index records, and the dir count."""
+    dirs, cache, problems = diff_dirs_by_run(state_dir), {}, []
+    for e in entries:
+        event, run, ledger = e.get("event"), e.get("run"), e.get("ledger")
+        if event not in ("finished", "abandoned") or not isinstance(ledger, str) or not Path(ledger).is_file():
+            continue
+        if ledger not in cache:
+            cache[ledger] = ledger_lines(ledger)
+        rb, ra = e.get("rows_before"), e.get("rows_after")
+        if not isinstance(rb, int) or not isinstance(ra, int):
+            problems.append("%s: run %s %s without its row counts" % (ledger, run, event))
+            continue
+        mine = dirs.get(run, [])
+        found, diff_lines, lacking = match_diff_dirs(run, ledger, rb + 1, cache[ledger][rb:ra], mine,
+                                                     last_may_lack=event == "abandoned")
+        problems += found
+        if event == "abandoned" and lacking != e.get("diff_lines_without_dir", []):
+            problems.append("%s: run %s: the DIFF lines without a dir are %s, the index records %s"
+                            % (ledger, run, lacking, e.get("diff_lines_without_dir", [])))
+        if diff_lines != e.get("diff_lines", []):
+            problems.append("%s: run %s: DIFF rows at lines %s, the index records %s"
+                            % (ledger, run, diff_lines, e.get("diff_lines", [])))
+        if len(mine) != len(e.get("diff_lines", [])) - len(e.get("diff_lines_without_dir", [])):
+            problems.append("%s: run %s has %d diffs dirs for %d recorded DIFF lines"
+                            % (ledger, run, len(mine), len(e.get("diff_lines", []))))
+    return problems
 
 
 def append_index(state_dir, entry, check=None):
@@ -949,6 +1028,9 @@ def surface_summary(records, clock, today, integrity):
 
 
 def cmd_summary(args):
+    if args.expect_head is not None and not re.fullmatch(r"[0-9a-f]{64}", args.expect_head):
+        raise ShadowError("refused: --expect-head needs the 64 lowercase hex digits of a sha256, not %r"
+                          % args.expect_head)
     clock = load_clock(args.clock)
     today = utc_today()
     if args.ledger:
@@ -960,9 +1042,10 @@ def cmd_summary(args):
         led, lproblems = ledger_status(entries)
         problems += [p for ps in lproblems.values() for p in ps]
         problems += orphan_diff_dirs(state_dir, entries)
+        problems += diff_evidence_problems(state_dir, entries)
         if not entries:
             problems.append("the run index %s has no run" % (state_dir / INDEX_NAME))
-        if args.expect_head and args.expect_head not in hashes:
+        if args.expect_head is not None and args.expect_head not in hashes:
             problems.append("the expected index head %s is not a line of the run index" % args.expect_head)
         records = [r for ledger in led if Path(ledger).is_file() for r in read_ledger(ledger)]
         integrity = {"ok": not problems, "problems": problems,
@@ -1075,9 +1158,15 @@ def cmd_abandon(args):
             classes[rec.get("class")] = classes.get(rec.get("class"), 0) + 1
             if rec.get("class") == "DIFF":
                 diff_lines.append(k)
+        # The rows must still hold the run's DIFF evidence: rows cut or deleted
+        # below its diffs dirs are refused.
+        found, _, lacking = match_diff_dirs(run, st["ledger"], n + 1, lines[n:],
+                                            diff_dirs_by_run(state_dir).get(run, []), last_may_lack=True)
+        if found:
+            raise ShadowError("refused: the ledger and the diffs dirs of run %s disagree: %s" % (run, "; ".join(found)))
         return {k: st.get(k) for k in ("target", "root_commits", "ledger", "head", "rows_before", "sha256_before")} | {
             "rows_after": len(lines), "sha256_after": sha256(b"".join(lines)), "classes": classes,
-            "diff_lines": diff_lines}
+            "diff_lines": diff_lines, "diff_lines_without_dir": lacking}
     head = append_index(state_dir, {"event": "abandoned", "run": run, "reason": args.reason,
                                     "date": utc_today().isoformat()}, check)
     print(json.dumps({"abandoned": run, "index_head": head}, sort_keys=True))

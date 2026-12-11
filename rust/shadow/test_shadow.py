@@ -57,14 +57,22 @@ def at(day):
 
 
 def index_run(st, path, recs, run="r"):
-    """Append recs to the ledger at path as one run does: a started line, the rows, a finished line."""
+    """Append recs to the ledger at path as one run does: a started line, the
+    rows with a diffs dir per DIFF, a finished line."""
     sha0, rows0 = shadow.file_digest(path)
     entry = {"run": run, "target": "t", "ledger": str(path), "rows_before": rows0, "sha256_before": sha0}
     shadow.append_index(st, dict(entry, event="started"))
     with open(path, "a") as f:
         f.write("".join(json.dumps(r) + "\n" for r in recs))
+    diffs = Path(st) / "t-diffs"
+    for r in recs:
+        if r["class"] == "DIFF":
+            d = diffs / ("%s-%04d" % (run, len(list(diffs.iterdir())) if diffs.is_dir() else 0))
+            d.mkdir(parents=True)
+            (d / "record.json").write_text(json.dumps(r, indent=1) + "\n")
     sha, rows = shadow.file_digest(path)
-    return shadow.append_index(st, dict(entry, event="finished", rows_after=rows, sha256_after=sha))
+    return shadow.append_index(st, dict(entry, event="finished", rows_after=rows, sha256_after=sha,
+                                        diff_lines=[rows0 + k + 1 for k, r in enumerate(recs) if r["class"] == "DIFF"]))
 
 
 def quiet(fn, *args):
@@ -908,6 +916,136 @@ class Runs(unittest.TestCase):
                                            "--reason", "x"])
         self.assertEqual(code, 2)
         self.assertIn("no longer starts with", err)
+
+    def abandon(self, run):
+        return quiet(shadow.main, ["decide", "--state-dir", str(self.st), "--abandon-run", run, "--reason", "killed"])
+
+    def open_started(self):
+        return [e for e in shadow.read_index(self.st)[0] if e["event"] == "started"][-1]
+
+    def run_dirs(self, run):
+        return shadow.diff_dirs_by_run(self.st).get(run, [])
+
+    def test_abandon_refuses_rows_cut_below_the_diff_evidence(self):
+        """The reviewer's probe3b: an interrupted run's rows truncated back to its
+        start, or only its DIFF rows deleted, then abandoned."""
+        for cut in ("truncate-to-start", "drop-diff-rows"):
+            with self.subTest(cut=cut):
+                shutil.rmtree(self.st, ignore_errors=True)
+                self.assertEqual(quiet(shadow.main, self.run_argv())[0], 0)
+                fresh = self.st / "fresh.jsonl"
+                run = self.interrupted_run("--ledger", str(fresh))
+                n = self.open_started()["rows_before"]
+                lines = shadow.ledger_lines(fresh)
+                self.assertTrue(self.run_dirs(run))
+                kept = lines[:n] if cut == "truncate-to-start" else \
+                    lines[:n] + [x for x in lines[n:] if json.loads(x)["class"] != "DIFF"]
+                fresh.write_bytes(b"".join(kept))
+                code, _, err = self.abandon(run)
+                self.assertEqual(code, 2)
+                self.assertIn("disagree", err)
+                self.assertIn("no DIFF row of run %s" % run, err)
+                self.assertEqual(self.summary()[0], 1)
+                self.assertEqual(self.open_started()["run"], run)
+
+    def test_partial_last_row_over_8kib(self):
+        """A writer killed inside a row longer than the 8 KiB buffer leaves a
+        partial last line. Abandon refuses it; cutting whole rows back to the
+        run's start is refused; cutting only the partial line is accepted."""
+        self.assertEqual(quiet(shadow.main, self.run_argv())[0], 0)
+        fresh = self.st / "fresh.jsonl"
+        real = shadow.replay_checkout
+
+        def dying(meta, clone, scratch, items, phases, python, rust_dir, ledger, diffs):
+            real(meta, clone, scratch, items, phases, python, rust_dir, ledger, diffs)
+            row = json.dumps(dict(json.loads(shadow.ledger_lines(fresh)[-1]), detail="x" * 20000))
+            ledger.write(row[:9000])           # the first buffer of a long row, then the kill
+            ledger.flush()
+            raise KeyboardInterrupt
+        with mock.patch.object(shadow, "replay_checkout", dying), self.assertRaises(KeyboardInterrupt):
+            quiet(shadow.main, self.run_argv(self.diffpin, True, "--ledger", str(fresh)))
+        run, n = self.open_started()["run"], self.open_started()["rows_before"]
+        data = fresh.read_bytes()
+        self.assertGreater(len(data) - data.rfind(b"\n") - 1, 8192)
+        code, _, err = self.abandon(run)
+        self.assertEqual(code, 2)
+        self.assertIn("partial row", err)
+        diffs = sum(json.loads(x)["class"] == "DIFF" for x in shadow.ledger_lines(fresh)[n:-1])
+        self.assertTrue(diffs)
+        # `head -n <rows_before>` drops whole rows with their DIFFs: refused
+        fresh.write_bytes(b"".join(shadow.ledger_lines(fresh)[:n]))
+        self.assertIn("disagree", self.abandon(run)[2])
+        # the documented cut: only the bytes after the last newline
+        fresh.write_bytes(data[:data.rfind(b"\n") + 1])
+        code, _, err = self.abandon(run)
+        self.assertEqual(code, 0, err)
+        code, report = self.summary()
+        self.assertTrue(report["integrity"]["ok"], report["integrity"]["problems"])
+        self.assertEqual((code, self.undecided_diffs(report)), (1, diffs))
+
+    def test_last_diff_row_without_its_dir(self):
+        """A writer stopped between a DIFF row and its dir: only the run's last
+        row may lack one, and its DIFF still counts."""
+        self.assertEqual(quiet(shadow.main, self.run_argv())[0], 0)
+        fresh = self.st / "fresh.jsonl"
+        run = self.interrupted_run("--ledger", str(fresh))
+        n = self.open_started()["rows_before"]
+        lines = shadow.ledger_lines(fresh)
+        diff_lines = [k for k, x in enumerate(lines[n:], n + 1) if json.loads(x)["class"] == "DIFF"]
+        # a middle DIFF row's dir gone: refused
+        moved = self.root / "moved"
+        middle = [d for d in self.run_dirs(run)
+                  if json.loads((d / "record.json").read_text()) == json.loads(lines[diff_lines[0] - 1])][0]
+        middle.rename(moved)
+        code, _, err = self.abandon(run)
+        self.assertEqual(code, 2)
+        self.assertIn("line %d: a DIFF row of run %s without its diffs dir" % (diff_lines[0], run), err)
+        moved.rename(middle)
+        # the last row a DIFF without its dir: accepted and recorded
+        with open(fresh, "ab") as f:
+            f.write(json.dumps(dict(json.loads(lines[diff_lines[0] - 1]), op="last")).encode() + b"\n")
+        code, _, err = self.abandon(run)
+        self.assertEqual(code, 0, err)
+        abandoned = shadow.read_index(self.st)[0][-1]
+        self.assertEqual(abandoned["diff_lines_without_dir"], [len(lines) + 1])
+        self.assertEqual(abandoned["diff_lines"], diff_lines + [len(lines) + 1])
+        code, report = self.summary()
+        self.assertTrue(report["integrity"]["ok"], report["integrity"]["problems"])
+        self.assertEqual(self.undecided_diffs(report), len(diff_lines) + 1)
+
+    def test_summary_cross_checks_diff_dirs(self):
+        """Every finished run's diffs dirs must match its DIFF rows one to one."""
+        self.assertEqual(quiet(shadow.main, self.run_argv())[0], 0)
+        self.assertEqual(quiet(shadow.main, self.run_argv(self.diffpin))[0], 1)
+        fin = shadow.read_index(self.st)[0][-1]
+        dirs = self.run_dirs(fin["run"])
+        self.assertEqual(len(dirs), len(fin["diff_lines"]))
+        self.assertTrue(self.summary()[1]["integrity"]["ok"])
+        moved = self.root / "moved"
+        dirs[0].rename(moved)                                  # a dir gone
+        code, report = self.summary()
+        self.assertEqual((code, report["integrity"]["ok"]), (1, False))
+        self.assertIn("without its diffs dir", " ".join(report["integrity"]["problems"]))
+        moved.rename(dirs[0])
+        extra = dirs[0].parent / (fin["run"] + "-9999")      # a stray dir with the run's id
+        shutil.copytree(dirs[0], extra)
+        code, report = self.summary()
+        self.assertEqual((code, report["integrity"]["ok"]), (1, False))
+        self.assertIn("9999: no DIFF row of run", " ".join(report["integrity"]["problems"]))
+        shutil.rmtree(extra)
+        rec = dirs[0] / "record.json"                          # an edited record
+        rec.write_text(json.dumps(dict(json.loads(rec.read_text()), op="other")))
+        self.assertFalse(self.summary()[1]["integrity"]["ok"])
+
+    def test_expect_head_must_be_a_sha256(self):
+        self.assertEqual(quiet(shadow.main, self.run_argv())[0], 0)
+        head = shadow.read_index(self.st)[2][-1]
+        for bad in ("", head.upper(), head[:-1], head + "0", " " + head[1:]):
+            code, out, err = quiet(shadow.main, ["summary", "--state-dir", str(self.st), "--clock", str(self.clock),
+                                                 "--expect-head", bad])
+            self.assertEqual((code, out), (2, ""), bad)
+            self.assertIn("64 lowercase hex digits", err)
+        self.assertTrue(self.summary("--expect-head", head)[1]["integrity"]["ok"])
 
     def test_diff_dir_of_an_unknown_run(self):
         self.assertEqual(quiet(shadow.main, self.run_argv())[0], 0)
