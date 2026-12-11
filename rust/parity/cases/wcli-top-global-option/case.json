@@ -1,0 +1,22 @@
+{
+  "id": "wcli-top-global-option",
+  "kind": "cli",
+  "description": "no global option before a pass-through word (a word of the `workflow` binary itself: the Python side writes the documented bytes, docs/rust-port/WORKFLOW_CLI.md)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "-c",
+      "import sys\nsys.stdout.write('')\nsys.stderr.write('usage: workflow [-h] [--version] {protocol,state} ...\\nworkflow: error: unrecognized option \"--repo-root\"\\n')\nsys.exit(2)\n"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--repo-root",
+      ".",
+      "protocol",
+      "describe"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

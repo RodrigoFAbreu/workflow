@@ -1,0 +1,25 @@
+{
+  "id": "wcli-protocol-state-word",
+  "kind": "cli",
+  "description": "state after protocol is an operand of the protocol parser (from protocol-p8-t-bogus)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "state"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "protocol",
+      "state"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

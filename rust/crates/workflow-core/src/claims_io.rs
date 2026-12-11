@@ -705,21 +705,31 @@ pub fn store_manual_verdict(
         &py_join(repo_root, feedback_dir),
         Path::new("REVIEW_FEEDBACK.md"),
     );
-    let existing = match crate::pyfmt::os::read_bytes(&path) {
-        Ok(bytes) => {
-            let text = decode_utf8_strict(&bytes)
-                .map_err(|e| WorkflowError::builtin("UnicodeDecodeError", e.to_string()))?;
-            Some(text.replace("\r\n", "\n").replace('\r', "\n"))
-        }
-        Err(f) if f.at_open && f.err.raw_os_error() == Some(2) => None,
-        Err(f) => return Err(f.exception(&path)),
-    };
+    let existing = existing_feedback(crate::pyfmt::os::read_bytes(&path), &path)?;
     if existing.as_deref() == Some(verdict_text) {
         return Ok(false);
     }
     assert_not_owned(existing.as_deref())?;
     write_review_feedback_atomically(&path, verdict_text, temp)?;
     Ok(true)
+}
+
+/// `read_review_feedback`'s `path.read_text()` under `except FileNotFoundError: return None`:
+/// strict UTF-8 and universal newlines; any `FileNotFoundError` (`ENOENT`, from `open()` or from
+/// `read()`) is `None`; every other `OSError` and the `UnicodeDecodeError` are raised.
+fn existing_feedback(
+    read: Result<Vec<u8>, crate::pyfmt::os::ReadFail>,
+    path: &Path,
+) -> Result<Option<String>, WorkflowError> {
+    match read {
+        Ok(bytes) => {
+            let text = decode_utf8_strict(&bytes)
+                .map_err(|e| WorkflowError::builtin("UnicodeDecodeError", e.to_string()))?;
+            Ok(Some(text.replace("\r\n", "\n").replace('\r', "\n")))
+        }
+        Err(f) if f.err.raw_os_error() == Some(2) => Ok(None),
+        Err(f) => Err(f.exception(path)),
+    }
 }
 
 /// `_record_gate_evidence(repo_root, writer)` (line 21746): runs the pure gate-policy
@@ -937,6 +947,56 @@ mod tests {
         .unwrap_err();
         assert_eq!(e.class(), "CorruptJsonError");
         std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn existing_feedback_is_none_for_a_file_not_found_at_open_or_at_read() {
+        use crate::pyfmt::os::ReadFail;
+        let path = Path::new("fb/REVIEW_FEEDBACK.md");
+        let fail = |errno: i32, at_open: bool| -> Result<Vec<u8>, ReadFail> {
+            Err(ReadFail {
+                err: std::io::Error::from_raw_os_error(errno),
+                at_open,
+            })
+        };
+        // `open()` and `read()` both raise `FileNotFoundError` for `ENOENT`
+        assert_eq!(existing_feedback(fail(2, true), path).unwrap(), None);
+        assert_eq!(existing_feedback(fail(2, false), path).unwrap(), None);
+        // any other `OSError` is raised, named by the path only when `open()` failed
+        let e = existing_feedback(fail(5, false), path).unwrap_err();
+        assert_eq!(e.class(), "OSError");
+        assert_eq!(e.message(), "[Errno 5] Input/output error");
+        let e = existing_feedback(fail(13, true), path).unwrap_err();
+        assert_eq!(e.class(), "PermissionError");
+        assert!(
+            e.message().contains("REVIEW_FEEDBACK.md"),
+            "{}",
+            e.message()
+        );
+        let e = existing_feedback(fail(21, true), path).unwrap_err();
+        assert_eq!(e.class(), "IsADirectoryError");
+        // `open()`'s ENOTDIR, ENAMETOOLONG and ELOOP, and EISDIR from `read()`, are raised
+        for (errno, at_open, class) in [
+            (20, true, "NotADirectoryError"),
+            (36, true, "OSError"),
+            (40, true, "OSError"),
+            (21, false, "IsADirectoryError"),
+        ] {
+            let e = existing_feedback(fail(errno, at_open), path).unwrap_err();
+            assert_eq!(e.class(), class, "errno {errno}");
+            assert!(
+                e.message().starts_with(&format!("[Errno {errno}] ")),
+                "{}",
+                e.message()
+            );
+        }
+        // the text: strict UTF-8, universal newlines
+        assert_eq!(
+            existing_feedback(Ok(b"a\r\nb\rc\n".to_vec()), path).unwrap(),
+            Some("a\nb\nc\n".to_owned())
+        );
+        let e = existing_feedback(Ok(b"\xff".to_vec()), path).unwrap_err();
+        assert_eq!(e.class(), "UnicodeDecodeError");
     }
 
     #[test]

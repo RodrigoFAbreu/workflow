@@ -1,0 +1,30 @@
+{
+  "id": "wcli-state-two-of-group-launcher",
+  "kind": "cli",
+  "description": "two options of the group through the launcher: exit 2 (from git5g3-cli-two-of-the-group)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_state.py",
+      "--acceptance-gate",
+      "a",
+      "--finding-dispositions",
+      "b"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "-c",
+      "import os, sys\nos.execv(sys.argv[1], [sys.argv[2], sys.argv[3]] + sys.argv[4:])\n",
+      "{RUST_TARGET}/workflow",
+      "scripts/workflow_state.py",
+      "state",
+      "--acceptance-gate",
+      "a",
+      "--finding-dispositions",
+      "b"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

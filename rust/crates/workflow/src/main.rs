@@ -1,11 +1,158 @@
-//! The `workflow` binary (placeholder of the Rust port): prints its name and version.
+//! The `workflow` binary (step 7, slice A1): the version line, and the two pass-through
+//! subcommands of the Python Workflow's command lines.
+//!
+//! - `workflow` and `workflow --version` print the version line.
+//! - `workflow -h` and `workflow --help` print the usage.
+//! - `workflow protocol <argv...>` is `scripts/workflow_protocol.py <argv...>`: same bytes, exit
+//!   status 0, 1, 2 or 3 ([`protocol`]).
+//! - `workflow state <argv...>` is `scripts/workflow_state.py <argv...>`: same bytes, exit status
+//!   0, 1 or 2; its `prog` follows the invocation ([`state`], [`dispatch::state_prog`]).
+//! - Anything else is a usage error, exit status 2 ([`dispatch`]).
+//!
+//! A panic anywhere below `main` is exit status 1, the status of a Python traceback. Under
+//! `workflow protocol` stdout carries the `internal_error` envelope Python writes for an
+//! unexpected exception ([`protocol`]); everywhere else stdout is empty ([`guard`]). Every
+//! subcommand builds its whole output before writing it, so a panic leaves no partial output.
+//! `docs/rust-port/WORKFLOW_CLI.md` documents the grammar and the audit.
 
 #![deny(unsafe_code)]
 #![deny(clippy::undocumented_unsafe_blocks)]
 
-fn main() {
-    println!(
-        "{}",
-        workflow_core::version_line(env!("CARGO_PKG_NAME"), env!("CARGO_PKG_VERSION"))
-    );
+mod dispatch;
+mod protocol;
+mod state;
+
+use std::ffi::OsString;
+use std::io::Write;
+use std::panic::{catch_unwind, AssertUnwindSafe};
+use std::path::Path;
+use std::process::ExitCode;
+
+use dispatch::Command;
+
+/// What the process writes and exits with. Built whole before anything is written.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct Outcome {
+    pub stdout: String,
+    pub stderr: String,
+    pub status: i32,
+}
+
+// The mapping below catches a panic; with `panic = "abort"` there would be nothing to catch.
+#[cfg(not(panic = "unwind"))]
+compile_error!("the workflow binary maps a panic to exit status 1 and needs panic = \"unwind\"");
+
+/// The exit status of a panic: Python's status for an uncaught exception.
+const PANIC_STATUS: i32 = 1;
+
+/// Run `body` and map a panic to [`PANIC_STATUS`] with empty stdout and stderr (the default
+/// panic hook has already written its message to stderr).
+fn guard(body: impl FnOnce() -> Outcome) -> Outcome {
+    catch_unwind(AssertUnwindSafe(body)).unwrap_or_else(|_| Outcome {
+        stdout: String::new(),
+        stderr: String::new(),
+        status: PANIC_STATUS,
+    })
+}
+
+/// The outcome of one invocation: `argv0` is the process's `argv[0]`, `args` the rest.
+fn run(argv0: Option<&std::ffi::OsStr>, args: Vec<OsString>, cwd: Option<&Path>) -> Outcome {
+    match dispatch::parse(args) {
+        Command::Version => Outcome {
+            stdout: format!("{}\n", version()),
+            stderr: String::new(),
+            status: 0,
+        },
+        Command::Help => Outcome {
+            stdout: dispatch::help(),
+            stderr: String::new(),
+            status: 0,
+        },
+        Command::Usage(message) => Outcome {
+            stdout: String::new(),
+            stderr: dispatch::usage_error(&message),
+            status: dispatch::USAGE_STATUS,
+        },
+        Command::Protocol(rest) => protocol::run(rest, cwd),
+        Command::State(rest) => state::run(&dispatch::state_prog(argv0), rest, cwd),
+    }
+}
+
+/// `workflow <version>`, the line the placeholder binary printed.
+fn version() -> String {
+    workflow_core::version_line(env!("CARGO_PKG_NAME"), env!("CARGO_PKG_VERSION"))
+}
+
+fn emit(out: &Outcome) -> ExitCode {
+    let mut stdout = std::io::stdout().lock();
+    let _ = stdout.write_all(out.stdout.as_bytes());
+    let _ = stdout.flush();
+    let mut stderr = std::io::stderr().lock();
+    let _ = stderr.write_all(out.stderr.as_bytes());
+    let _ = stderr.flush();
+    ExitCode::from(u8::try_from(out.status).unwrap_or(1))
+}
+
+fn main() -> ExitCode {
+    let out = guard(|| {
+        let mut raw = std::env::args_os();
+        let argv0 = raw.next();
+        // `current_dir().ok()` maps every getcwd failure to the FileNotFoundError text; on Linux
+        // only ENOENT (a removed working directory) is practical, so the one text is the right
+        // one (as in workflow-core-protocol-cli and workflow-core-state-cli).
+        let cwd = std::env::current_dir().ok();
+        run(argv0.as_deref(), raw.collect(), cwd.as_deref())
+    });
+    emit(&out)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_panic_is_status_1_with_nothing_on_stdout() {
+        let out = guard(|| panic!("boom"));
+        assert_eq!(
+            out,
+            Outcome {
+                stdout: String::new(),
+                stderr: String::new(),
+                status: 1
+            }
+        );
+    }
+
+    #[test]
+    fn a_normal_outcome_passes_through_the_guard() {
+        let want = Outcome {
+            stdout: "x\n".into(),
+            stderr: "y".into(),
+            status: 3,
+        };
+        assert_eq!(guard(|| want.clone()), want);
+    }
+
+    #[test]
+    fn bare_and_version_print_the_version_line() {
+        for args in [vec![], vec![OsString::from("--version")]] {
+            let out = run(Some("workflow".as_ref()), args, None);
+            assert_eq!(out.stdout, "workflow 0.0.0\n");
+            assert_eq!((out.stderr.as_str(), out.status), ("", 0));
+        }
+    }
+
+    #[test]
+    fn an_unknown_subcommand_is_a_usage_error() {
+        let out = run(None, vec![OsString::from("bogus")], None);
+        assert_eq!(out.stdout, "");
+        assert_eq!(out.status, 2);
+        assert_eq!(
+            out.stderr,
+            format!(
+                "{}workflow: error: unknown subcommand \"bogus\" (choose from 'protocol', 'state')\n",
+                dispatch::USAGE
+            )
+        );
+    }
 }

@@ -1,0 +1,19 @@
+{
+  "id": "wcli-top-help",
+  "kind": "cli",
+  "description": "--help: the usage and the subcommands (a word of the `workflow` binary itself: the Python side writes the documented bytes, docs/rust-port/WORKFLOW_CLI.md)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "-c",
+      "import sys\nsys.stdout.write(\"usage: workflow [-h] [--version] {protocol,state} ...\\n\\nThe Workflow's command line.\\n\\nsubcommands:\\n  protocol    scripts/workflow_protocol.py's command line: the same arguments, output and\\n              exit status (0, 1, 2 or 3)\\n  state       scripts/workflow_state.py's command line: the same arguments, output and exit\\n              status (0, 1 or 2)\\n\\noptions:\\n  -h, --help  show this help message and exit\\n  --version   print the version line and exit\\n\")\nsys.stderr.write('')\nsys.exit(0)\n"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--help"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
