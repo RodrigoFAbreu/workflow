@@ -8,9 +8,11 @@ that no longer exists. No network; reads the checkout only.
 """
 from __future__ import annotations
 
+import ast
 import os
 import sys
 import tempfile
+import textwrap
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -168,6 +170,39 @@ class TestComputedVerdicts(unittest.TestCase):
         for fns in ([("workflow_state", "gone")], []):
             with self.assertRaisesRegex(ledger.LedgerError, "function check fails"):
                 self._decide(_row("TestFoo", fns), manual)
+
+
+class TestNotes(unittest.TestCase):
+    def test_a_negative_only_name_is_noted_on_any_verdict(self):
+        row = _row("TestFoo", [("workflow_state", "ported_fn")])
+        verdict, evidence = ledger.decide(row, {}, {"TestFoo": {"docs/x.md"}}, {"ported_fn"},
+                                          set(), set(), {}, {})
+        self.assertEqual(verdict, "function-covered")
+        self.assertIn("named only negatively in `docs/x.md`", evidence)
+
+
+class TestSubjects(unittest.TestCase):
+    def _cls(self, source):
+        return ast.parse(textwrap.dedent(source)).body[0]
+
+    def test_a_docstring_only_file_mention_is_not_a_read(self):
+        cls = self._cls("""
+            class TestFoo:
+                \"\"\"Binds `PLAN.md`'s wording.\"\"\"
+                def test_a(self):
+                    "Also `OTHER.md`."
+                    return read("READ.md")
+            """)
+        self.assertEqual(ledger._subjects(cls), ["READ.md"])
+
+    def test_a_class_whose_only_mention_is_a_docstring_has_no_subject(self):
+        cls = self._cls("""
+            class TestFoo:
+                \"\"\"Checks `PLAN.md`.\"\"\"
+                def test_a(self):
+                    self.assertTrue(SPEC.exists())
+            """)
+        self.assertEqual(ledger._subjects(cls), [])
 
 
 class TestGeneratorHelpers(unittest.TestCase):

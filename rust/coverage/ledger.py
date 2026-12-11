@@ -434,13 +434,28 @@ def generator_helpers(tree, harness):
         gen |= more
 
 
+def _docstrings(node):
+    """The docstring constants under `node`: the first statement of a module, class or function
+    body when it is a string constant."""
+    out = set()
+    for x in ast.walk(node):
+        if isinstance(x, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+            first = x.body[0] if x.body else None
+            if (isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant)
+                    and isinstance(first.value.value, str)):
+                out.add(id(first.value))
+    return out
+
+
 def _subjects(cls):
-    """What a class reads, from its body: Markdown file names in its strings, and the command
-    files when it calls a command-file helper or names `COMMANDS`."""
+    """What a class reads, from its body: Markdown file names in its strings (docstrings
+    skipped: they describe, they do not read), and the command files when it calls a
+    command-file helper or names `COMMANDS`."""
     names = set()
     commands = False
+    docs = _docstrings(cls)
     for x in ast.walk(cls):
-        if isinstance(x, ast.Constant) and isinstance(x.value, str):
+        if isinstance(x, ast.Constant) and isinstance(x.value, str) and id(x) not in docs:
             names.update(MD_NAME.findall(x.value))
         elif isinstance(x, ast.Name) and x.id == "COMMANDS":
             commands = True
@@ -474,8 +489,8 @@ def _own_tests(node):
 
 def collect_classes(defs, inherited=None):
     """The rows of the universe. When `inherited` is a list, it receives (module, class, test
-    runs) for each class with no `test*` method of its own that inherits some from a class of
-    its module (outside the universe)."""
+    runs, has own tests) for each class that inherits `test*` methods it does not override from
+    a class of its module: those runs are outside the universe's counts."""
     rows = []
     harness = _helpers(ast.parse(_read(f"{SCRIPTS_DIR}/{HARNESS_MODULE}.py")))
     for f in sorted(os.listdir(os.path.join(ROOT, SCRIPTS_DIR))):
@@ -489,11 +504,12 @@ def collect_classes(defs, inherited=None):
             if not isinstance(n, ast.ClassDef):
                 continue
             tests = _own_tests(n)
+            if inherited is not None:
+                own = {m.name for m in tests}
+                names = [x for x in _inherited_tests(n, local) if x not in own]
+                if names:
+                    inherited.append((f, n.name, len(names), bool(tests)))
             if not tests:
-                if inherited is not None:
-                    names = _inherited_tests(n, local)
-                    if names:
-                        inherited.append((f, n.name, len(names)))
                 continue
             used, generator = _class_facts(n, alias, defs)
             via = sorted(_helper_calls(n) & gen_helpers)
@@ -623,6 +639,19 @@ def decide(row, named, not_mirrored, case_fns, cli_modules, rust_fns, manual, sh
 
 
 def _computed(row, named, not_mirrored, case_fns, cli_modules, rust_fns, shared):
+    """The computed verdict; any verdict but `mirrored` notes where the class is named only
+    negatively."""
+    verdict, evidence = _computed_verdict(
+        row, named, not_mirrored, case_fns, cli_modules, rust_fns, shared
+    )
+    cls = row["cls"]
+    if not named.get(cls) and not_mirrored.get(cls):
+        note = "named only negatively in " + _cite(not_mirrored[cls])
+        evidence = f"{evidence}; {note}" if evidence else note
+    return verdict, evidence
+
+
+def _computed_verdict(row, named, not_mirrored, case_fns, cli_modules, rust_fns, shared):
     cls = row["cls"]
     check = function_check(row, case_fns, cli_modules, rust_fns)
     row["check"] = check
@@ -682,8 +711,6 @@ def _computed(row, named, not_mirrored, case_fns, cli_modules, rust_fns, shared)
         note.append(f"a {cat} name, but " + (
             "it calls a ported function" if calls_ported else "no subject found in its body"
         ))
-    if not_mirrored.get(cls):
-        note.append("named only negatively in " + _cite(not_mirrored[cls]))
     return "needs-verdict", "; ".join(note)
 
 
@@ -775,7 +802,8 @@ def _optimism(rows):
 
 
 def inherited_only():
-    """(module, class, inherited test runs) of the classes outside the universe."""
+    """(module, class, inherited test runs, has own tests) of the classes rerunning inherited
+    tests."""
     out = []
     collect_classes(module_defs(), out)
     return out
@@ -785,7 +813,10 @@ def render(rows, inherited=None):
     if inherited is None:
         inherited = inherited_only()
     modules = sorted({r["module"] for r in rows})
-    inh_runs = sum(n for _, _, n in inherited)
+    inh_only = [(c, n) for _, c, n, own in inherited if not own]
+    inh_also = [(c, n) for _, c, n, own in inherited if own]
+    inh_runs = sum(n for _, n in inh_only)
+    also_runs = sum(n for _, n in inh_also)
     lines = [
         "# Test-coverage ledger: the frozen Python test classes against the Rust port",
         "",
@@ -860,11 +891,17 @@ def render(rows, inherited=None):
         "  (optimistic; the bundle generator is the exception, followed through helpers).",
         "- **Known limits of `mirrored`:** the negative phrases are a short, fixed list, so a sentence",
         "  worded otherwise (\"its other half is ...\") still counts, and names are matched without",
-        "  their module: a name two modules share is flagged in the evidence.",
-        f"- **Inherited tests:** {len(inherited)} classes have no `test*` method of their own and",
+        "  their module: a name two modules share is flagged in the evidence. A sentence is judged",
+        "  whole, so a sentence naming one class positively and another negatively counts as",
+        "  negative for both (pessimistic). A class named only negatively carries that note",
+        "  whatever its verdict.",
+        f"- **Inherited tests:** {len(inh_only)} classes have no `test*` method of their own and",
         f"  rerun {inh_runs} inherited tests (outside the universe, so the totals below are not",
         "  every executed test): "
-        + ", ".join(f"`{c}` ({n})" for _, c, n in inherited) + ".",
+        + ", ".join(f"`{c}` ({n})" for c, n in inh_only) + ". "
+        + f"{len(inh_also)} classes of the universe also rerun {also_runs} inherited tests they do",
+        "  not override, not counted either: "
+        + ", ".join(f"`{c}` ({n})" for c, n in inh_also) + ".",
         "",
         *_optimism(rows),
         "## Summary by module",

@@ -81,3 +81,15 @@ reason = "the Python test sources: a static lint that no call site in the two *_
 ["workflow_integration_test.py::TestRetiredScopedRemediationLeavesNoLiveSurface"]
 verdict = "exempt-candidate"
 reason = "command and document text: the command files, CLAUDE.md and three docs/ai-workflow pages name the retired /accept-scoped-remediation only as retired, and workflow_state keeps none of its retired helpers"
+
+["workflow_integration_test.py::TestUserOnlyCommandListings"]
+verdict = "exempt-candidate"
+reason = "command and document text: counts the .claude/commands/*.md files flagged disable-model-invocation and checks that COMMAND_FILES.md states the count and WORKFLOW_V2_1_OPERATOR_REFERENCE.md names each one; runs no Workflow function"
+
+["workflow_integration_test.py::TestRequirementsMappingTableConformance"]
+verdict = "exempt-candidate"
+reason = "document text: every WFR row of WORKFLOW_V2_PLAN.md's requirements table equals its description in docs/ai-workflow/requirements/workflow-v2-1-core-mapping.json under the test's own normalization; runs no Workflow function"
+
+["workflow_protocol_test.py::TestSpecificationWording"]
+verdict = "exempt-candidate"
+reason = "document text: ORCHESTRATION_PROTOCOL.md (read through the module constant SPEC_PATH) carries the owner-configuration wording of courier condition 5 and a reachable next-action example; runs no Workflow function"

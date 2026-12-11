@@ -70,10 +70,14 @@ a computed verdict is not an owner decision.
   (optimistic; the bundle generator is the exception, followed through helpers).
 - **Known limits of `mirrored`:** the negative phrases are a short, fixed list, so a sentence
   worded otherwise ("its other half is ...") still counts, and names are matched without
-  their module: a name two modules share is flagged in the evidence.
+  their module: a name two modules share is flagged in the evidence. A sentence is judged
+  whole, so a sentence naming one class positively and another negatively counts as
+  negative for both (pessimistic). A class named only negatively carries that note
+  whatever its verdict.
 - **Inherited tests:** 8 classes have no `test*` method of their own and
   rerun 69 inherited tests (outside the universe, so the totals below are not
-  every executed test): `UserOverrideApprovalBasisProduct` (4), `PlanDocumentRegistryTableFreshnessProduct` (3), `TechnicalApprovalCommitValidationProduct` (4), `CanonicalReviewContentIdRecipeProduct` (5), `CrossStageGenerationReuseProduct` (8), `ReviewStageWriteDurabilityProduct` (20), `FunctionalFixCommitOrderProduct` (11), `RetiredDefaultVersionProduct` (14).
+  every executed test): `UserOverrideApprovalBasisProduct` (4), `PlanDocumentRegistryTableFreshnessProduct` (3), `TechnicalApprovalCommitValidationProduct` (4), `CanonicalReviewContentIdRecipeProduct` (5), `CrossStageGenerationReuseProduct` (8), `ReviewStageWriteDurabilityProduct` (20), `FunctionalFixCommitOrderProduct` (11), `RetiredDefaultVersionProduct` (14). 5 classes of the universe also rerun 39 inherited tests they do
+  not override, not counted either: `PlanLifecycleProduct` (3), `ImplementationLifecycleProduct` (5), `FunctionalLifecycleProduct` (2), `CheckpointAnchorsEarlyProduct` (15), `BacklogLifecycleDeclaredGenerator` (14).
 
 ## Optimism
 
@@ -354,7 +358,7 @@ one):
 | `TestASyntheticGenerationDriverCannotEscapeTheAuthoringContract` | 9 | generator | not-ported | the bundle generator |
 | `TestMatrixHelpersDoNotOutrunTheirCommands` | 4 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads the command files, `REVIEW_PROTOCOL.md`, `apply-plan-review.md`, `approve-review.md`; calls no ported function |
 | `TestFindingDispositionsCommandConformance` | 2 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads the command files, `accept-milestone.md`, `satisfy-gate.md`; calls no ported function |
-| `TestGoldenCommandFileHashes` | 1 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads the command files, `WORKFLOW_V2_PLAN.md`; calls no ported function |
+| `TestGoldenCommandFileHashes` | 1 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads the command files; calls no ported function |
 | `TestUserOnlyCommandLineWidth` | 1 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads the command files, `accept-milestone.md`, `adopt-gate-policy.md`, `approve-review.md` (+6 more); calls no ported function |
 | `TestCheckpointAnchorsEarlyCommandConformance` | 8 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads the command files, `apply-plan-review.md`, `milestone-plan.md`, `request-plan-amendment.md`; calls no ported function |
 | `TestGoverningVersionSweepEarlyCommandConformance` | 7 | generator | not-ported | the bundle generator |
@@ -362,10 +366,10 @@ one):
 | `TestRetiredDefaultCommandConformance` | 3 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads the command files, `apply-functional-review.md`, `apply-pr-review.md`, `milestone-plan.md`; calls no ported function |
 | `TestFunctionalFixCommitOrderConformance` | 4 | generator | not-ported | the bundle generator |
 | `TestReviewStageWriteCommitRuleConformance` | 3 | doc-text | exempt-candidate | command or document text (the name contains `Conformance`): reads the command files, `apply-implementation-review.md`, `apply-plan-review.md`, `record-manual-implementation-review.md` (+3 more); calls no ported function |
-| `TestReconciliationOutcomeReportingConformance` | 1 | doc-text | exempt-candidate | command or document text (the name contains `Conformance`): reads the command files, `WORKFLOW_V2_PLAN.md`, `approve-review.md`; calls no ported function |
+| `TestReconciliationOutcomeReportingConformance` | 1 | doc-text | exempt-candidate | command or document text (the name contains `Conformance`): reads the command files, `approve-review.md`; calls no ported function |
 | `TestPlanApprovalCommitTrailerFinalParagraphConformance` | 12 | doc-text | exempt-candidate | command or document text (the name contains `Conformance`): reads the command files, `accept-milestone.md`, `apply-functional-review.md`, `apply-implementation-review.md` (+5 more); calls no ported function |
 | `TestReleaseCheckpointStartCommandFile` | 5 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads the command files, `COMMAND_FILES.md`, `release-checkpoint-start.md`; calls no ported function |
-| `TestUserOnlyCommandListings` | 2 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads `COMMAND_FILES.md`; calls no ported function |
+| `TestUserOnlyCommandListings` | 2 | doc-text | exempt-candidate | manual: command and document text: counts the .claude/commands/*.md files flagged disable-model-invocation and checks that COMMAND_FILES.md states the count and WORKFLOW_V2_1_OPERATOR_REFERENCE.md names each one; runs no Workflow function (computed: exempt-candidate, command or document text (the name contains `Command`): reads `COMMAND_FILES.md`; calls no ported function) |
 | `TestTrailerParagraphWordingConformance` | 3 | doc-text | exempt-candidate | command or document text (the name contains `Wording`): reads `accept-milestone.md`, `adopt-gate-policy.md`, `apply-functional-review.md`, `apply-implementation-review.md` (+10 more); calls no ported function |
 | `TestAcceptMilestoneCompletionCommitTrailerShape` | 2 | behaviour | function-covered | case: `_commit_trailers` [tier: one function] |
 | `TestBaselinePortabilityCommandsCommitTrailerShape` | 11 | doc-text | function-covered | case: `_bundle_generation_record_role`, `_commit_trailers` |
@@ -378,7 +382,7 @@ one):
 | `TestApplyImplementationReviewStep0SkipIsPhaseConditional` | 1 | behaviour | needs-verdict | references no function of a ported module |
 | `TestBundleProtectedPathCorrectionLint` | 4 | behaviour | needs-verdict | references no function of a ported module |
 | `TestReviewPlanWriteSetConsistencyLint` | 3 | behaviour | needs-verdict | references no function of a ported module |
-| `TestRequirementsMappingTableConformance` | 3 | doc-text | exempt-candidate | command or document text (the name contains `Conformance`): reads `WORKFLOW_V2_PLAN.md`; calls no ported function |
+| `TestRequirementsMappingTableConformance` | 3 | doc-text | exempt-candidate | manual: document text: every WFR row of WORKFLOW_V2_PLAN.md's requirements table equals its description in docs/ai-workflow/requirements/workflow-v2-1-core-mapping.json under the test's own normalization; runs no Workflow function (computed: exempt-candidate, command or document text (the name contains `Conformance`): reads `WORKFLOW_V2_PLAN.md`; calls no ported function) |
 | `TestTwoStagePlanReviewIntegration` | 3 | behaviour | function-covered | case: `compute_review_content_id_plan_stage`, `compute_review_content_id_plan_stage_for_work_item`, `bind_plan_review_bundle`, `default_work_item`, `plan_approval_gate_reachable`, `publish_plan_revision`, `record_local_plan_review`, `record_manual_plan_review`, `transition_to_awaiting_local_plan_review` |
 | `TestPlanStageApprovalCommitMembership` | 12 | generator | not-ported | the bundle generator |
 | `TestPlanApprovalFailureAtomicityTransaction` | 20 | behaviour | function-covered | case: `compute_review_content_id_plan_stage`, `resolve_plan_stage_approval_commit_paths`, `_serialize_state`, `apply_plan_approval`, `classify_plan_approval_outcome`, `close_plan_approval_journal`, `open_plan_approval_journal`, `plan_approval_journal_path`, `rollback_plan_approval_transaction`, `stage_plan_approval_commit_paths`; ported, no own case: `assert_plan_approval_journal_owner`, `build_approval_record`, `plan_approval_guarded_mutation`, `read_plan_approval_journal`, `read_plan_approval_owner_progress` [tier: ported, no own case] |
@@ -431,18 +435,18 @@ one):
 | `TestFunctionalRows` | 8 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md` |
 | `TestRaisingConditions` | 5 | generator | mirrored | manual: partly mirrored: its raising mechanism (P5a) and P5f decisions are mirrored by the cases (PROTOCOL.md); its patched-function tests wait, since Python's _fn patching has no Rust counterpart (PROTOCOL.md, slice P5e's Waiting list) (computed: mirrored, named in `rust/crates/workflow-core/docs/PROTOCOL.md`) |
 | `TestDeclaredCalls` | 3 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/crates/workflow-core/tests/protocol_next.rs` |
-| `TestCommandAgreement` | 4 | generator | not-ported | the bundle generator (run through the helpers `_automatic_scenarios`) |
-| `TestRemedyCommands` | 4 | doc-text | function-covered | case: `resolve_own_registry_completion_status`, `transition_checkpoint_in_progress` |
+| `TestCommandAgreement` | 4 | generator | not-ported | the bundle generator (run through the helpers `_automatic_scenarios`); named only negatively in `rust/crates/workflow-core/docs/PROTOCOL.md` |
+| `TestRemedyCommands` | 4 | doc-text | function-covered | case: `resolve_own_registry_completion_status`, `transition_checkpoint_in_progress`; named only negatively in `rust/crates/workflow-core/docs/PROTOCOL.md` |
 | `TestWriterSequencesEndOnLegalEdges` | 3 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p9a/gen_cases.py` |
 | `TestStaleDecision` | 1 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md` |
 | `TestReconcile` | 16 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p9a/gen_cases.py` |
 | `TestNeverWrites` | 1 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/crates/workflow-core/tests/protocol_next.rs`, `rust/crates/workflow-core/tests/protocol_rows_p5b2.rs`, `rust/crates/workflow-core/tests/protocol_rows_p5d.rs` |
 | `TestIngestToApplyRouting` | 2 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/crates/workflow-core/tests/protocol_rows_p5b2.rs`, `rust/parity/tools/protocol_p9d/fuzz.py`, `rust/parity/tools/protocol_p9d/histories.py` |
-| `TestPlanGateRace` | 1 | generator | not-ported | the bundle generator (run through the helpers `plan_item_at`) |
+| `TestPlanGateRace` | 1 | generator | not-ported | the bundle generator (run through the helpers `plan_item_at`); named only negatively in `rust/crates/workflow-core/docs/PROTOCOL.md` |
 | `TestRecordExternalResultTwoStage` | 8 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md` |
 | `TestRecordExternalResultFeedbackOnly` | 3 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p7/gen_cases.py` |
 | `TestRecordExternalResultApplicability` | 4 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md` |
-| `TestSpecificationWording` | 2 | doc-text | exempt-candidate | command or document text (the name contains `Specification`): reads `ORCHESTRATION_PROTOCOL.md`; calls no ported function |
+| `TestSpecificationWording` | 2 | doc-text | exempt-candidate | manual: document text: ORCHESTRATION_PROTOCOL.md (read through the module constant SPEC_PATH) carries the owner-configuration wording of courier condition 5 and a reachable next-action example; runs no Workflow function (computed: needs-verdict, references no function of a ported module; a doc-text name, but no subject found in its body) |
 | `TestSpecificationTablesEqualTheCode` | 8 | doc-text | function-covered | case: `select_manual_verdict_row` [tier: one function] |
 | `TestOperatorDocuments` | 3 | doc-text | exempt-candidate | command or document text (the name contains `Document`): reads the command files, `MILESTONE_WORKFLOW.md`, `ORCHESTRATION_PROTOCOL.md`, `WORKFLOW_V2_1_OPERATOR_REFERENCE.md`; calls no ported function |
 | `TestLifecycleEndToEnd2_2` | 3 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p9c/fuzz.py`, `rust/parity/tools/protocol_p9c/histories.py` |
