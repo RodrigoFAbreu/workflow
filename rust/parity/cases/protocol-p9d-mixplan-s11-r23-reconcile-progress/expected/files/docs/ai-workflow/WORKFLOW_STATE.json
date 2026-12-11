@@ -1,0 +1,108 @@
+{
+  "active_work_item_id": "wi",
+  "schema_version": 1,
+  "work_items": {
+    "wi": {
+      "base_commit": "dd9f3b34036141a0e26151b2bb622b83fd616942",
+      "blocking_decisions": [],
+      "checkpoints": {
+        "CP1": {
+          "start_commit": "1b2c4762099fd4967852c5de1787e710f5c8d09a",
+          "status": "COMPLETE"
+        }
+      },
+      "current_bundle_id": "012f3828cb7489187420e0293c9a9c292d51957f54b2406959266fc366f02a81",
+      "current_checkpoint_id": null,
+      "feedback_layout": "scoped",
+      "functional_acceptance_status": null,
+      "functional_review_round": null,
+      "governing_workflow_version": "2.2",
+      "implementation_revision": null,
+      "last_completed_checkpoint_id": "CP1",
+      "last_transition": "t-6",
+      "mapping_path": "docs/ai-workflow/requirements/wi-mapping.json",
+      "parent_work_item_id": null,
+      "phase": "IMPLEMENTING",
+      "plan_approval": {
+        "approved_review_content_id": "81a38196d3ce72119948e1b355e6a5b1229cd116f8ddef549b891123714812cb",
+        "basis": "EXTERNAL_APPROVE",
+        "legacy_evidence": null,
+        "recorded_at": "t-3",
+        "review_content_manifest": [
+          {
+            "blob": "2dd8d6ffa4d6942f72402de7316f43abc96dbc12",
+            "exists": true,
+            "mode": "100644",
+            "path": "docs/ai-workflow/WORKFLOW_V2_PLAN.md"
+          },
+          {
+            "blob": "6f04f10f9e4af0502fc4d7130a1c5a3fc30ef01c",
+            "exists": true,
+            "mode": "100644",
+            "path": "docs/ai-workflow/registry/wi-registry.json"
+          },
+          {
+            "blob": "0cc6dadccce429a201e95e85c20a78bbec7bfa23",
+            "exists": true,
+            "mode": "100644",
+            "path": "docs/ai-workflow/requirements/wi-mapping.json"
+          }
+        ],
+        "reviewed_bundle_id": "012f3828cb7489187420e0293c9a9c292d51957f54b2406959266fc366f02a81",
+        "reviewed_content_commit": null,
+        "status": "CURRENT",
+        "user_confirmation": "I approve wi at the plan stage",
+        "waived_guarantees": []
+      },
+      "plan_path": "docs/ai-workflow/WORKFLOW_V2_PLAN.md",
+      "plan_review_binding": {
+        "at": "t-bind",
+        "bound": {
+          "bundle_id": "012f3828cb7489187420e0293c9a9c292d51957f54b2406959266fc366f02a81",
+          "plan_revision": 1,
+          "review_content_id": "81a38196d3ce72119948e1b355e6a5b1229cd116f8ddef549b891123714812cb"
+        },
+        "consumed": null,
+        "published": {
+          "plan_revision": 1,
+          "review_content_id": "81a38196d3ce72119948e1b355e6a5b1229cd116f8ddef549b891123714812cb"
+        },
+        "status": "BOUND"
+      },
+      "plan_review_stages": {
+        "LOCAL_MODEL_PLAN_REVIEW": {
+          "bundle_id": "012f3828cb7489187420e0293c9a9c292d51957f54b2406959266fc366f02a81",
+          "completed_at": "t-2",
+          "round": 2,
+          "verdict": "APPROVE"
+        },
+        "MANUAL_EXTERNAL_PLAN_REVIEW": {
+          "bundle_id": "012f3828cb7489187420e0293c9a9c292d51957f54b2406959266fc366f02a81",
+          "completed_at": "2026-05-06T07:00:06Z",
+          "round": 2,
+          "verdict": "APPROVE"
+        },
+        "review_content_id": "81a38196d3ce72119948e1b355e6a5b1229cd116f8ddef549b891123714812cb"
+      },
+      "plan_revision": 1,
+      "registry_path": "docs/ai-workflow/registry/wi-registry.json",
+      "review_round_counts": {
+        "implementation": {
+          "external": 0,
+          "local": 0
+        },
+        "plan": {
+          "external": 1,
+          "local": 1
+        }
+      },
+      "reviewed_implementation_head": null,
+      "state_revision": 8,
+      "technical_approval": null,
+      "technical_review_block_pins": [],
+      "work_item_id": "wi",
+      "work_item_kind": "process",
+      "work_item_type": "process"
+    }
+  }
+}
