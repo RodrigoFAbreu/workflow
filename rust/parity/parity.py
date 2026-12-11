@@ -597,6 +597,8 @@ def decode_component(name):
         else:
             out.append(body[i])
             i += 1
+    if not out or out in (b".", b"..") or b"/" in out or b"\0" in out:
+        raise HarnessError("portable path component %r does not decode to one name" % name)
     return bytes(out)
 
 

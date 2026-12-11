@@ -26,7 +26,7 @@ LONG_PATHS = {
 
 HOSTILE = [b"q\"uote.txt", b"plan.md ", b"a.", b"x\ny", b"t\tab", b"ctl\x01", b":x", b"a*b", b"<>|?",
            b"back\\slash", b"CON", b"con.txt", b"Nul.tar.gz", b"COM1", b"lpt9.x", b"aux ", b"\xff\xfe",
-           b"%", b"%%", b"%%x", b"%2F", b"100%", b"%41", b"w\xc2\xa0\xf0\x9f\x98\x80'\"\\", b".", b"..x"]
+           b"%", b"%%", b"%%x", b"%2F", b"100%", b"%41", b"w\xc2\xa0\xf0\x9f\x98\x80'\"\\", b"..x"]
 
 
 def tracked():
@@ -74,7 +74,7 @@ class CodecTest(unittest.TestCase):
             self.assertEqual(b"/".join(parity.decode_component(c) for c in s.encode().split(b"/")), p.encode())
 
     def test_a_bad_escape_is_refused(self):
-        for name in (b"%%%4", b"%%%zz", b"%%%4a"):
+        for name in (b"%%%4", b"%%%zz", b"%%%4a", b"%%", b"%%%2E", b"%%%2E%2E", b"%%a%2Fb", b"%%a%00"):
             with self.assertRaises(parity.HarnessError):
                 parity.decode_component(name)
 

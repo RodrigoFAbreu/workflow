@@ -250,8 +250,10 @@ harness gives both sides the original bytes:
   run's cwd as `shutil.copytree(..., symlinks=True)` did, with every name
   decoded. `write_expected` and `read_expected` reach a recorded file through
   `stored_paths`, the stored name of every file a `files.json` lists (the
-  listed paths stay the original ones). A generator writes a tree with
-  `store_tree` (or `encode_component` per name).
+  listed paths stay the original ones). A stored name that does not decode
+  to one component (a bad escape, or `/`, NUL, `.` or `..` once decoded) is
+  refused. A generator writes a tree with `store_tree`, or with
+  `encode_component` per name when no two siblings differ only in case.
 - `test_portable_paths.py` fails when a tracked path under `rust/parity/`
   falls into any class (`portable_problems`: a reserved name, a trailing dot
   or space, one of `<>:"|?*\`, a control byte, names that collide once case
