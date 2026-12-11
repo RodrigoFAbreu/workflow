@@ -9,8 +9,10 @@
 //!   0, 1 or 2; its `prog` follows the invocation ([`state`], [`dispatch::state_prog`]).
 //! - Anything else is a usage error, exit status 2 ([`dispatch`]).
 //!
-//! A panic anywhere below `main` is exit status 1, the status of a Python traceback, with nothing
-//! on stdout: every subcommand builds its whole output before writing it ([`guard`]).
+//! A panic anywhere below `main` is exit status 1, the status of a Python traceback. Under
+//! `workflow protocol` stdout carries the `internal_error` envelope Python writes for an
+//! unexpected exception ([`protocol`]); everywhere else stdout is empty ([`guard`]). Every
+//! subcommand builds its whole output before writing it, so a panic leaves no partial output.
 //! `docs/rust-port/WORKFLOW_CLI.md` documents the grammar and the audit.
 
 #![deny(unsafe_code)]

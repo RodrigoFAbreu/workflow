@@ -114,3 +114,50 @@ fn state_prog_follows_argv0_in_usage_errors() {
         );
     }
 }
+
+#[test]
+fn of_two_arguments_that_are_not_utf8_the_first_is_named() {
+    let (first, second) = (OsStr::from_bytes(b"w\xff"), OsStr::from_bytes(b"p\xfe"));
+    let out = workflow(
+        None,
+        &[
+            OsStr::new("protocol"),
+            OsStr::new("resolve-artifact"),
+            OsStr::new("--work-item"),
+            first,
+            OsStr::new("--kind"),
+            second,
+        ],
+    );
+    let want = workflow_core::protocol_cli::refuse_non_utf8(
+        &[
+            "resolve-artifact".to_owned(),
+            "--work-item".to_owned(),
+            "--kind".to_owned(),
+        ],
+        first,
+    );
+    assert_eq!(text(&out.stdout), want.stdout);
+    assert!(
+        text(&out.stdout).contains("w\\\\xFF"),
+        "{}",
+        text(&out.stdout)
+    );
+    assert_eq!(out.status.code(), Some(2));
+
+    let out = workflow(
+        None,
+        &[
+            OsStr::new("state"),
+            OsStr::new("--acceptance-gate"),
+            first,
+            second,
+        ],
+    );
+    assert!(out.stdout.is_empty());
+    assert_eq!(
+        text(&out.stderr),
+        "workflow state: error: argument \"w\\xFF\" is not UTF-8 (refused: DIV-NONUTF8-ARGV)\n"
+    );
+    assert_eq!(out.status.code(), Some(2));
+}

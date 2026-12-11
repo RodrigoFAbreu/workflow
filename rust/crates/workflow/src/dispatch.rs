@@ -89,12 +89,20 @@ pub(crate) fn help() -> String {
 /// (`scripts/workflow_state.py` execs it with its own `sys.argv[0]` as `argv[0]`, then `state`,
 /// then its own arguments), and `prog` is that component: Python's
 /// `os.path.basename(sys.argv[0])`, so usage and errors are byte-identical to the script's.
-/// Otherwise (`workflow`, a renamed binary, an `argv[0]` that is not UTF-8 or is absent) the
-/// binary was called directly and `prog` is `workflow state`.
+/// Otherwise (`workflow`, a renamed binary, a last component that is not UTF-8, no `argv[0]`)
+/// the binary was called directly and `prog` is `workflow state`.
+///
+/// `argv[0]` is split on its bytes and only the last component is decoded: a launcher under a
+/// directory whose name is not UTF-8 still prints `workflow_state.py`, as Python does.
 pub(crate) fn state_prog(argv0: Option<&OsStr>) -> String {
-    let base = argv0
-        .and_then(OsStr::to_str)
-        .and_then(|s| s.rsplit(std::path::is_separator).next());
+    let base = argv0.and_then(|a| {
+        let bytes = a.as_encoded_bytes();
+        let last = bytes
+            .rsplit(|b| *b == b'/' || (cfg!(windows) && *b == b'\\'))
+            .next()
+            .unwrap_or(bytes);
+        std::str::from_utf8(last).ok()
+    });
     match base {
         Some(name) if name.ends_with(".py") => name.to_owned(),
         _ => "workflow state".to_owned(),
@@ -187,6 +195,22 @@ mod tests {
         use std::os::unix::ffi::OsStrExt;
         assert_eq!(
             state_prog(Some(OsStr::from_bytes(b"w\xff.py"))),
+            "workflow state"
+        );
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_launcher_under_a_directory_that_is_not_utf8_keeps_its_prog() {
+        use std::os::unix::ffi::OsStrExt;
+        assert_eq!(
+            state_prog(Some(OsStr::from_bytes(
+                b"/x/caf\xe9/scripts/workflow_state.py"
+            ))),
+            "workflow_state.py"
+        );
+        assert_eq!(
+            state_prog(Some(OsStr::from_bytes(b"/x/caf\xe9/workflow"))),
             "workflow state"
         );
     }
