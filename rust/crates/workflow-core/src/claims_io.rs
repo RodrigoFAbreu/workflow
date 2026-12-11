@@ -975,6 +975,21 @@ mod tests {
         );
         let e = existing_feedback(fail(21, true), path).unwrap_err();
         assert_eq!(e.class(), "IsADirectoryError");
+        // `open()`'s ENOTDIR, ENAMETOOLONG and ELOOP, and EISDIR from `read()`, are raised
+        for (errno, at_open, class) in [
+            (20, true, "NotADirectoryError"),
+            (36, true, "OSError"),
+            (40, true, "OSError"),
+            (21, false, "IsADirectoryError"),
+        ] {
+            let e = existing_feedback(fail(errno, at_open), path).unwrap_err();
+            assert_eq!(e.class(), class, "errno {errno}");
+            assert!(
+                e.message().starts_with(&format!("[Errno {errno}] ")),
+                "{}",
+                e.message()
+            );
+        }
         // the text: strict UTF-8, universal newlines
         assert_eq!(
             existing_feedback(Ok(b"a\r\nb\rc\n".to_vec()), path).unwrap(),

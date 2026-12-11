@@ -359,6 +359,35 @@ def feedback_reader(corpus):
             setup[n:n + 1] = ([{"mkdir": path}] if label == "directory" else
                               [setup[n], {"chmod": path, "mode": "000"}])
             add(case, None, {"python": python})
+    # the two-stage ingest (`git5g3-ingb-*`) reaches `_store_manual_verdict`'s read with nothing
+    # earlier reading the file: a path `open()` refuses with ELOOP or ENOTDIR, a directory
+    # (EISDIR), a file without read permission, and a file that starts with a UTF-8 BOM (the text
+    # then differs from the verdict, so Python writes it)
+    source = corpus / "git5g3-ingb-impl-feedback-same"
+    template = json.loads((source / "case.json").read_text())
+    inputs = {p.relative_to(source / "input").as_posix(): p.read_bytes()
+              for p in sorted((source / "input").rglob("*")) if p.is_file()}
+    for label, description in (
+            ("self-symlink", "a symlink to itself (ELOOP)"),
+            ("through-a-file", "a symlink to a path under a regular file (ENOTDIR)"),
+            ("directory", "a directory (EISDIR)"),
+            ("unreadable", "a file without read permission (EACCES)"),
+            ("bom", "the verdict after a UTF-8 BOM")):
+        case = copy.deepcopy(template)
+        case["id"] = "%sgit5g3-ingb-existing-feedback-%s" % (PREFIX, label)
+        case["description"] = "the existing REVIEW_FEEDBACK.md is " + description
+        setup = case["kwargs"]["setup"]
+        n = next(i for i, step in enumerate(setup) if step.get("write", "").endswith("/REVIEW_FEEDBACK.md"))
+        step = setup[n]
+        path = step["write"]
+        setup[n:n + 1] = {
+            "self-symlink": [{"symlink": path, "to": "REVIEW_FEEDBACK.md"}],
+            "through-a-file": [{"symlink": path, "to": "../current/MANIFEST.md/x"}],
+            "directory": [{"mkdir": path}],
+            "unreadable": [step, {"chmod": path, "mode": "000"}],
+            "bom": [{"write": path, "text": "\ufeff" + step["text"]}],
+        }[label]
+        add(case, inputs, {"python": label})
 
 
 GROUPS = [site_reachability, site_obligation, site_identity, site_load_config, near_misses]
@@ -402,6 +431,11 @@ CHECKS = [
     ("refactor-b1-git5g3-ing-fo-existing-feedback-directory", '"raised":"IsADirectoryError', None),
     ("refactor-b1-git5f-ingest-existing-feedback-unreadable", '"raised":"PermissionError', None),
     ("refactor-b1-git5g3-ing-fo-existing-feedback-unreadable", '"raised":"PermissionError', None),
+    ("refactor-b1-git5g3-ingb-existing-feedback-self-symlink", '"raised":"OSError: [Errno 40]', None),
+    ("refactor-b1-git5g3-ingb-existing-feedback-through-a-file", '"raised":"NotADirectoryError: [Errno 20]', None),
+    ("refactor-b1-git5g3-ingb-existing-feedback-directory", '"raised":"IsADirectoryError', None),
+    ("refactor-b1-git5g3-ingb-existing-feedback-unreadable", '"raised":"PermissionError', None),
+    ("refactor-b1-git5g3-ingb-existing-feedback-bom", '"feedback_written":true', None),
     ("refactor-b1-near-miss-decide-checks-failed-unsorted-key", '"row":"38i"', None),
     ("refactor-b1-near-miss-decide-checks-failed-unsorted", '"row":"38d"', None),
     ("refactor-b1-near-miss-decide-", '"row":"38i"', None),

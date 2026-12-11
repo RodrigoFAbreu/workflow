@@ -4338,7 +4338,15 @@ Rust reader (`claims_io::existing_feedback`, used by `store_manual_verdict` for
 takes `ENOENT` from `open()` or from `read()` as an absent file, the rule of refactor A's
 `feedback_text`. Before, it did so only at `open()`. Every other `OSError` and the
 `UnicodeDecodeError` are still raised. A unit test holds it, because no case can make `read()` fail
-with `ENOENT`.
+with `ENOENT`. The test also holds `ENOTDIR`, `ENAMETOOLONG` and `ELOOP` at `open()` and `EISDIR`
+at `read()` as raised. On the two-stage ingest (`git5g3-ingb-*`), where nothing reads the file
+before `_store_manual_verdict`, five cases hold the raise side and the text:
+- `refactor-b1-git5g3-ingb-existing-feedback-self-symlink`: `OSError` `[Errno 40]`;
+- `-through-a-file`, a symlink to a path under a regular file: `NotADirectoryError` `[Errno 20]`;
+- `-directory`: `IsADirectoryError`;
+- `-unreadable`: `PermissionError`;
+- `-bom`: the verdict after a UTF-8 BOM. The text then differs from the verdict, and Python writes
+  it (`feedback_written: true`).
 
 An `LD_PRELOAD` `read()` hook was run in both processes. It fails only reads of
 `REVIEW_FEEDBACK.md`. Over the 434 cases of the `protocol-p7-rer-*`, `git5f-ingest-*` and
@@ -4406,6 +4414,27 @@ With the old `record.py`, the `Path` step snapshots `/` and fails. Slices P9c an
 with the fix (`build_fixtures.py`, `gen_cases.py`), give byte-identical `case.json` files for all
 119 and 279 committed cases.
 
+**P6 nits.**
+
+| Nit | Closed by |
+| --- | --- |
+| row 28 named for row 28a in `protocol_reconcile.rs` | refactor A (#397) |
+| the reconcile test's skip at `protocol_reconcile.rs:610` | refactor A (#397): the test runs on a git root and allows no exception |
+| row 28 named for row 28a in this file's P6 section | this part |
+| `functional.prepare` at `AWAITING_FUNCTIONAL_REVIEW`, and the milestone-complete next decision | slice P9a (#394), its table of P6's to-dos |
+| `TestUnawareConsumer` | slice P9b (#393), the `unaware` family |
+| the P6 wrappers' `now` patching, the pending-row unit test | no longer apply: the P6 wrappers patch no clock, and slice P9a retired the pending rows |
+| P6's fuzz answers no `gate_reached` | kept as it is, see below |
+
+P6's fuzz builds every state on a one-commit repository with no bundle, verdict or policy history.
+At every (phase, version) pair of that fixture, with and without a rejection marker, `decide`
+answers no gate row, so no reconcile there can answer `gate_reached`. A 2,000-sample rerun (seed
+20261211) gave 0 `gate_reached` and 0 mismatches. `gate_reached` is covered elsewhere:
+- slice P9a's reconcile fuzz (1,062 of 20,000 inputs);
+- slice P9c's history fuzz (719 calls);
+- slice P9d's history fuzz (999 calls);
+- P6's 48 classifier-wiring cases.
+
 **Documents.**
 - `protocol-p5e-decide-registry-nesting-128-levels` is restored: its generator writes it unchanged.
   It is cited by the P5e text and by DIV-NESTING, and the slice's trim had dropped it.
@@ -4427,29 +4456,35 @@ the shard's own `parity.py both: N s` and `parity.py check: N s` lines. The shar
 | | 2 | 47.7 min | 3.4 min | 51.1 min | 68.9 min |
 
 Each shard runs about 20,080 cases. Shards of the same size took from 38 to 67 minutes, so the
-spread is the runners' own. The longest shard left 52.7 minutes of the 120. This part's 50 cases
-take 20 s of `both` and 13 s of `check` run serially (`--jobs 1`), so they add less than 10 s to a
+spread is the runners' own. The longest shard left 52.7 minutes of the 120. This part's 55 cases
+take 14 s of `both` and 11 s of `check` run serially (`--jobs 1`), so they add less than 10 s to a
 shard.
 
 Evidence (`rust/parity/tools/refactor_b1/`):
 
-- 50 new cases: the 49 of `gen_cases.py` and the restored P5e case. They are 27 pins (7 DIV-FLOAT,
+- 55 new cases: the 54 of `gen_cases.py` and the restored P5e case. They are 27 pins (7 DIV-FLOAT,
   10 DIV-LONE-SURROGATE, 10 DIV-NESTING), each `DIVERGED` with Python's answer in `expected/`, and
-  23 that pass. `gen_cases.py --check` holds each recorded answer to what its case is for. The
+  28 that pass. `gen_cases.py --check` holds each recorded answer to what its case is for. The
   generator also wrote four `evaluate_gate` twins of the decide-only near misses; they killed no
   mutant (the acceptance evaluation reads no reopen key), and were not kept. Four of the cases put
   an existing feedback path that cannot be read (a directory, a file without read permission) in
-  front of `_ingest_feedback_only_verdict` and the feedback-only ingest: both sides raise.
-- `mutants.py`, 27 mutants. Each was run against every case of `rust/parity/cases` under
-  `check --require-rust` and against the workflow-core unit tests. All 27 are killed, none is equivalent,
+  front of `_ingest_feedback_only_verdict` and the feedback-only ingest: both sides raise, at the
+  read that comes before `_store_manual_verdict`. Five more do the same on the two-stage ingest
+  (above).
+- `mutants.py`, 32 mutants. Each was run against every case of `rust/parity/cases` under
+  `check --require-rust` and against the workflow-core unit tests. All 32 are killed, none is equivalent,
   and the kill sets are the same on the generated set and the kept set (the four `evaluate_gate`
   twins killed nothing). They cover:
   - the five sites, value-level: a refusal given Python's answer, its text and its class (each
     killed by the new pins, and some by earlier cases too);
   - the state reader's refusal as a `ValueError` or as an absent file;
-  - the ingest's feedback reader: the reader before this change, any `OSError` absent, `EACCES`
-    absent, an undecodable file absent and newlines kept. All five are killed by the unit test; the
-    newline mutant is also killed by two cases, and all five by the fuzz below;
+  - the ingest's feedback reader: the reader before this change; as absent, any `OSError`,
+    `EACCES`, `ENOTDIR`, `ENAMETOOLONG`, `ELOOP`, `EISDIR` from `read()` and an undecodable file; a
+    leading BOM stripped; newlines kept. Each is killed: the `git5g3-ingb` cases kill the
+    `OSError`, `EACCES`, `ENOTDIR` and `ELOOP` mutants, `-bom` kills the BOM mutant, two earlier
+    cases kill the newline mutant, and the unit test kills every one but the BOM mutant. The fuzz
+    below also kills the reader before this change and the `OSError`, `EACCES`, undecodable and
+    newline mutants;
   - refactor A's four `_read_json_from_working_tree` mutants: two are killed by the two new pins and
     `-nan`, and two by the unit test;
   - the #398 review's five acceptance mutants, each killed by a near miss.
