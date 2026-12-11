@@ -4,7 +4,7 @@
 //! `APPLYING_REVIEW_FEEDBACK`), every row of the slice ported (rows 33, 34 and 35 read slice P5e's
 //! `technical_gate`), and the shim's unknown-op refusal at the end of the chain. `TestV1PlanRound`,
 //! `TestImplementationReviewRowsV1` and `TestApplyingRows` are mirrored by the parity cases `p5d-*`
-//! (see `PROTOCOL.md`).
+//! (see `docs/protocol/p5d.md`).
 
 use std::path::{Path, PathBuf};
 

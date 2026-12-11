@@ -415,58 +415,58 @@ one):
 | class | tests | category | verdict | evidence |
 |---|---|---|---|---|
 | `TestSchema` | 6 | behaviour | function-covered | case: `run` [tier: one function, command-line rule only] |
-| `TestEnvelope` | 7 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md` |
+| `TestEnvelope` | 7 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p8.md` |
 | `TestWorkflowExceptionDomain` | 15 | behaviour | function-covered | case: `code_for_workflow_exception`, `is_workflow_exception`; ported, no own case: `state_lock_path` [tier: ported, no own case] |
-| `TestDescribe` | 4 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md` |
+| `TestDescribe` | 4 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p8.md` |
 | `TestStateIdentity` | 5 | behaviour | function-covered | case: `basis`, `state_identity` |
 | `TestVerify` | 15 | behaviour | function-covered | case: `default_config`; ported, no own case: `state_lock_path` [tier: ported, no own case] |
 | `TestResolveArtifact` | 8 | behaviour | function-covered | case: `resolve_bundle_dir`, `resolve_feedback_dir`, `resolve_plan_review_inputs_dir`; ported, no own case: `state_lock`, `state_lock_path` [tier: ported, no own case] |
 | `TestCatalogueStructure` | 8 | behaviour | needs-verdict | no parity case: `_fn` |
 | `TestActionsAndEdges` | 7 | behaviour | function-covered | case: `edge_is_legal`, `phase_legal_for_version`, `render_action`, `bundle_generation_target_phase` |
-| `TestNoItemRows` | 9 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md` |
-| `TestFixedRows` | 14 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md` |
-| `TestTwoStagePlanRows` | 12 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md` |
-| `TestRevisingPlanRows` | 12 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/crates/workflow-core/tests/protocol_rows_p5b2.rs`, `rust/parity/tools/protocol_p9d/histories.py` |
-| `TestV1PlanRound` | 7 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/crates/workflow-core/tests/protocol_rows_p5d.rs` |
-| `TestImplementingRows` | 4 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p5e/fixture.py`, `rust/parity/tools/protocol_p5e/gen_cases.py` |
-| `TestImplementationReviewRows2_2` | 8 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p5e/gen_cases.py` |
-| `TestImplementationReviewRowsV1` | 6 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/crates/workflow-core/tests/protocol_rows_p5d.rs`, `rust/parity/tools/protocol_p9d/histories.py` |
-| `TestApplyingRows` | 7 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/crates/workflow-core/tests/protocol_rows_p5d.rs`, `rust/parity/tools/external_review_p5d/trim.py`, `rust/parity/tools/protocol_p9d/histories.py` |
-| `TestFunctionalRows` | 8 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md` |
-| `TestRaisingConditions` | 5 | generator | mirrored | manual: partly mirrored: its raising mechanism (P5a) and P5f decisions are mirrored by the cases (PROTOCOL.md); its patched-function tests wait, since Python's _fn patching has no Rust counterpart (PROTOCOL.md, slice P5e's Waiting list) (computed: mirrored, named in `rust/crates/workflow-core/docs/PROTOCOL.md`) |
-| `TestDeclaredCalls` | 3 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/crates/workflow-core/tests/protocol_next.rs` |
-| `TestCommandAgreement` | 4 | generator | not-ported | the bundle generator (run through the helpers `_automatic_scenarios`); named only negatively in `rust/crates/workflow-core/docs/PROTOCOL.md` |
-| `TestRemedyCommands` | 4 | doc-text | function-covered | case: `resolve_own_registry_completion_status`, `transition_checkpoint_in_progress`; named only negatively in `rust/crates/workflow-core/docs/PROTOCOL.md` |
-| `TestWriterSequencesEndOnLegalEdges` | 3 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p9a/gen_cases.py` |
-| `TestStaleDecision` | 1 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md` |
-| `TestReconcile` | 16 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p9a/gen_cases.py` |
-| `TestNeverWrites` | 1 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/crates/workflow-core/tests/protocol_next.rs`, `rust/crates/workflow-core/tests/protocol_rows_p5b2.rs`, `rust/crates/workflow-core/tests/protocol_rows_p5d.rs` |
-| `TestIngestToApplyRouting` | 2 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/crates/workflow-core/tests/protocol_rows_p5b2.rs`, `rust/parity/tools/protocol_p9d/fuzz.py`, `rust/parity/tools/protocol_p9d/histories.py` |
-| `TestPlanGateRace` | 1 | generator | not-ported | the bundle generator (run through the helpers `plan_item_at`); named only negatively in `rust/crates/workflow-core/docs/PROTOCOL.md` |
-| `TestRecordExternalResultTwoStage` | 8 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md` |
-| `TestRecordExternalResultFeedbackOnly` | 3 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p7/gen_cases.py` |
-| `TestRecordExternalResultApplicability` | 4 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md` |
+| `TestNoItemRows` | 9 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5a.md` |
+| `TestFixedRows` | 14 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5a.md`, `rust/crates/workflow-core/docs/protocol/p5f.md` |
+| `TestTwoStagePlanRows` | 12 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5c.md` |
+| `TestRevisingPlanRows` | 12 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5b2.md`, `rust/crates/workflow-core/docs/protocol/p9d.md`, `rust/crates/workflow-core/tests/protocol_rows_p5b2.rs`, `rust/parity/tools/protocol_p9d/histories.py` |
+| `TestV1PlanRound` | 7 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5d.md`, `rust/crates/workflow-core/tests/protocol_rows_p5d.rs` |
+| `TestImplementingRows` | 4 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5e.md`, `rust/parity/tools/protocol_p5e/fixture.py`, `rust/parity/tools/protocol_p5e/gen_cases.py` |
+| `TestImplementationReviewRows2_2` | 8 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5e.md`, `rust/parity/tools/protocol_p5e/gen_cases.py` |
+| `TestImplementationReviewRowsV1` | 6 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5d.md`, `rust/crates/workflow-core/docs/protocol/p9d.md`, `rust/crates/workflow-core/tests/protocol_rows_p5d.rs`, `rust/parity/tools/protocol_p9d/histories.py` |
+| `TestApplyingRows` | 7 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5d.md`, `rust/crates/workflow-core/docs/protocol/p9d.md`, `rust/crates/workflow-core/tests/protocol_rows_p5d.rs`, `rust/parity/tools/external_review_p5d/trim.py` (+1 more) |
+| `TestFunctionalRows` | 8 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5f.md` |
+| `TestRaisingConditions` | 5 | generator | mirrored | manual: partly mirrored: its raising mechanism (P5a) and P5f decisions are mirrored by the cases (docs/protocol/p5a.md and p5f.md); its patched-function tests wait, since Python's _fn patching has no Rust counterpart (PROTOCOL.md, slice P5e's Waiting list) (computed: mirrored, named in `rust/crates/workflow-core/docs/protocol/p5a.md`, `rust/crates/workflow-core/docs/protocol/p5f.md`) |
+| `TestDeclaredCalls` | 3 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5a.md`, `rust/crates/workflow-core/docs/protocol/p5c.md`, `rust/crates/workflow-core/docs/protocol/p5e.md`, `rust/crates/workflow-core/docs/protocol/p5f.md` (+1 more) |
+| `TestCommandAgreement` | 4 | generator | not-ported | the bundle generator (run through the helpers `_automatic_scenarios`); named only negatively in `rust/crates/workflow-core/docs/protocol/p5e.md`, `rust/crates/workflow-core/docs/protocol/p5f.md` |
+| `TestRemedyCommands` | 4 | doc-text | function-covered | case: `resolve_own_registry_completion_status`, `transition_checkpoint_in_progress`; named only negatively in `rust/crates/workflow-core/docs/protocol/p5f.md` |
+| `TestWriterSequencesEndOnLegalEdges` | 3 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p6.md`, `rust/crates/workflow-core/docs/protocol/p9a.md`, `rust/parity/tools/protocol_p9a/gen_cases.py` |
+| `TestStaleDecision` | 1 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5a.md` |
+| `TestReconcile` | 16 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p6.md`, `rust/parity/tools/protocol_p9a/gen_cases.py` |
+| `TestNeverWrites` | 1 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5a.md`, `rust/crates/workflow-core/docs/protocol/p5d.md`, `rust/crates/workflow-core/docs/protocol/p5e.md`, `rust/crates/workflow-core/docs/protocol/p5f.md` (+5 more) |
+| `TestIngestToApplyRouting` | 2 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5b2.md`, `rust/crates/workflow-core/docs/protocol/p5d.md`, `rust/crates/workflow-core/docs/protocol/p9d.md`, `rust/crates/workflow-core/tests/protocol_rows_p5b2.rs` (+2 more) |
+| `TestPlanGateRace` | 1 | generator | not-ported | the bundle generator (run through the helpers `plan_item_at`); named only negatively in `rust/crates/workflow-core/docs/protocol/p5c.md` |
+| `TestRecordExternalResultTwoStage` | 8 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p7.md` |
+| `TestRecordExternalResultFeedbackOnly` | 3 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p7.md`, `rust/parity/tools/protocol_p7/gen_cases.py` |
+| `TestRecordExternalResultApplicability` | 4 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p7.md` |
 | `TestSpecificationWording` | 2 | doc-text | exempt-candidate | manual: document text: ORCHESTRATION_PROTOCOL.md (read through the module constant SPEC_PATH) carries the owner-configuration wording of courier condition 5 and a reachable next-action example; runs no Workflow function (computed: needs-verdict, references no function of a ported module; a doc-text name, but no subject found in its body) |
 | `TestSpecificationTablesEqualTheCode` | 8 | doc-text | function-covered | case: `select_manual_verdict_row` [tier: one function] |
 | `TestOperatorDocuments` | 3 | doc-text | exempt-candidate | command or document text (the name contains `Document`): reads the command files, `MILESTONE_WORKFLOW.md`, `ORCHESTRATION_PROTOCOL.md`, `WORKFLOW_V2_1_OPERATOR_REFERENCE.md`; calls no ported function |
-| `TestLifecycleEndToEnd2_2` | 3 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p9c/fuzz.py`, `rust/parity/tools/protocol_p9c/histories.py` |
-| `TestLifecycleEndToEndV1` | 2 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p9c/fuzz.py`, `rust/parity/tools/protocol_p9c/histories.py` |
-| `TestAllHumanEquivalence` | 8 | generator | mirrored | manual: slice P9b mirrors its scenarios on the current side (PROTOCOL.md, P9b's matrix and describe families); its comparison with the 2.7.0 module is Python against older Python and stays Python (P9b's Not mirrored list) (computed: mirrored, named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p9b/scenarios.py` (the name is shared with `workflow_gate_policy_test.py`)) |
-| `TestPlanAndTechnicalGateRows` | 8 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/external_review_p5d/gen_cases.py` |
-| `TestAcceptanceRows` | 13 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md` |
-| `TestTriggerAndRemedyRuns` | 6 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p5c/gen_cases.py`, `rust/parity/tools/protocol_p9d/fuzz.py`, `rust/parity/tools/protocol_p9d/histories.py` (+1 more) |
-| `TestNewActionEdgesAndReconcile` | 8 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p9a/gen_cases.py` |
-| `TestUnawareConsumer` | 1 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/crates/workflow-core/tests/protocol_next.rs`, `rust/parity/tools/protocol_p9b/scenarios.py` |
-| `TestUnaware1_1Consumer` | 3 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/crates/workflow-core/tests/protocol_next.rs` |
-| `TestEvidenceResultKinds` | 7 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p7/build_fixtures.py` |
+| `TestLifecycleEndToEnd2_2` | 3 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p9c.md`, `rust/parity/tools/protocol_p9c/fuzz.py`, `rust/parity/tools/protocol_p9c/histories.py` |
+| `TestLifecycleEndToEndV1` | 2 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p9c.md`, `rust/parity/tools/protocol_p9c/fuzz.py`, `rust/parity/tools/protocol_p9c/histories.py` |
+| `TestAllHumanEquivalence` | 8 | generator | mirrored | manual: slice P9b mirrors its scenarios on the current side (docs/protocol/p9b.md, P9b's matrix and describe families); its comparison with the 2.7.0 module is Python against older Python and stays Python (P9b's Not mirrored list) (computed: mirrored, named in `rust/crates/workflow-core/docs/protocol/p5f.md`, `rust/crates/workflow-core/docs/protocol/p9b.md`, `rust/parity/tools/protocol_p9b/scenarios.py` (the name is shared with `workflow_gate_policy_test.py`)) |
+| `TestPlanAndTechnicalGateRows` | 8 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5c.md`, `rust/crates/workflow-core/docs/protocol/p5d.md`, `rust/crates/workflow-core/docs/protocol/p5e.md`, `rust/parity/tools/external_review_p5d/gen_cases.py` |
+| `TestAcceptanceRows` | 13 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5f.md` |
+| `TestTriggerAndRemedyRuns` | 6 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5c.md`, `rust/crates/workflow-core/docs/protocol/p9d.md`, `rust/parity/tools/protocol_p5c/gen_cases.py`, `rust/parity/tools/protocol_p9d/fuzz.py` (+2 more) |
+| `TestNewActionEdgesAndReconcile` | 8 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p6.md`, `rust/crates/workflow-core/docs/protocol/p9a.md`, `rust/parity/tools/protocol_p9a/gen_cases.py` |
+| `TestUnawareConsumer` | 1 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5c.md`, `rust/crates/workflow-core/docs/protocol/p8.md`, `rust/crates/workflow-core/docs/protocol/p9b.md`, `rust/crates/workflow-core/docs/protocol/refactor_b1.md` (+2 more) |
+| `TestUnaware1_1Consumer` | 3 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5a.md`, `rust/crates/workflow-core/docs/protocol/p5f.md`, `rust/crates/workflow-core/docs/protocol/p8.md`, `rust/crates/workflow-core/tests/protocol_next.rs` |
+| `TestEvidenceResultKinds` | 7 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p7.md`, `rust/parity/tools/protocol_p7/build_fixtures.py` |
 | `TestProtocolSchemaAndDescribe` | 6 | generator | not-ported | the bundle generator (run through the helpers `at_approval`) |
-| `TestEquivalenceAgainstV280` | 6 | generator | mirrored | manual: slice P9b mirrors its scenarios on the current side; its comparison with the 2.8.0 module is Python against older Python and stays Python (P9b's Not mirrored list) (computed: mirrored, named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p9b/scenarios.py`) |
-| `TestUpdateSimulation27To28` | 5 | generator | mirrored | manual: slice P9b's update family mirrors both configurations after the update; the 2.7.0 module's own reads are Python against older Python (P9b's Not mirrored list) (computed: mirrored, named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p9b/scenarios.py`) |
-| `TestUpdateSimulationLegacyDeclaration` | 8 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p9b/scenarios.py` |
-| `TestUpdateSimulationInFlightDefault` | 4 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p9b/scenarios.py` |
-| `TestAutomaticLifecycle` | 2 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p9c/selfcheck.py`, `rust/parity/tools/protocol_p9d/histories.py`, `rust/parity/tools/refactor_b1/selfcheck_record.py` |
-| `TestMixedLifecycle` | 3 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p9d/histories.py` |
-| `TestAllHumanLifecycle` | 1 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p9c/fuzz.py`, `rust/parity/tools/protocol_p9c/histories.py` |
+| `TestEquivalenceAgainstV280` | 6 | generator | mirrored | manual: slice P9b mirrors its scenarios on the current side; its comparison with the 2.8.0 module is Python against older Python and stays Python (P9b's Not mirrored list) (computed: mirrored, named in `rust/crates/workflow-core/docs/protocol/p9b.md`, `rust/parity/tools/protocol_p9b/scenarios.py`) |
+| `TestUpdateSimulation27To28` | 5 | generator | mirrored | manual: slice P9b's update family mirrors both configurations after the update; the 2.7.0 module's own reads are Python against older Python (P9b's Not mirrored list) (computed: mirrored, named in `rust/crates/workflow-core/docs/protocol/p9b.md`, `rust/parity/tools/protocol_p9b/scenarios.py`) |
+| `TestUpdateSimulationLegacyDeclaration` | 8 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p9b.md`, `rust/parity/tools/protocol_p9b/scenarios.py` |
+| `TestUpdateSimulationInFlightDefault` | 4 | generator | mirrored | named in `rust/crates/workflow-core/docs/protocol/p5c.md`, `rust/crates/workflow-core/docs/protocol/p9b.md`, `rust/parity/tools/protocol_p9b/scenarios.py` |
+| `TestAutomaticLifecycle` | 2 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p9c.md`, `rust/crates/workflow-core/docs/protocol/p9d.md`, `rust/parity/tools/protocol_p9c/selfcheck.py`, `rust/parity/tools/protocol_p9d/histories.py` (+1 more) |
+| `TestMixedLifecycle` | 3 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p9d.md`, `rust/parity/tools/protocol_p9d/histories.py` |
+| `TestAllHumanLifecycle` | 1 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p9c.md`, `rust/parity/tools/protocol_p9c/fuzz.py`, `rust/parity/tools/protocol_p9c/histories.py` |
 | `TestReviewRoundField` | 10 | generator | not-ported | the bundle generator (run through the helpers `_drive_legacy_item`, `generate_plan_bundle`, `plan_item_at`, `publish_and_bind_plan_bundle`) |
 | `TestPerRoleRoundFields` | 10 | generator | not-ported | the bundle generator (run through the helpers `_feedback_only_item`, `implementation_item_at`, `plan_item_at`, `publish_and_bind_plan_bundle`) |
 

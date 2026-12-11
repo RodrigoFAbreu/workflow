@@ -11,7 +11,7 @@ for the two Workflow CLIs that use it:
   `parse_args`, `required=True` subparsers), both `_Parser`: `add_help=False`, and `error()`
   overridden to raise.
   `src/protocol_cli.rs` (`global_parser`, `parser`) builds both with the API below, unchanged
-  (`PROTOCOL.md`, "Slice P8"); its `protocol-p8-*` CLI cases run them end to end.
+  (`protocol/p8.md`, "Slice P8"); its `protocol-p8-*` CLI cases run them end to end.
 
 The code follows the stdlib algorithm, not a reimplementation of it: `_parse_known_args` (the
 `O`/`A`/`-` pattern, `consume_optional` with explicit arguments and single-dash chaining,

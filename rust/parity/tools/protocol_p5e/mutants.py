@@ -173,7 +173,7 @@ M = [
      "    let cause = py_getitem(&gate, &key(\"cause\"))?;\n    let id = py_str_value(&get(&ctx.work_item, \"work_item_id\")?);"),
     ("r30-remedy-default-repr", R, "        (format!(\"resolve {}\", py_str_value(&cause)), Vec::new())",
      "        (format!(\"resolve {}\", py_repr_value(&cause)), Vec::new())"),
-    # -- slice P5c's accessors (`protocol_rows_p5c.rs`), the mutants its PROTOCOL.md section leaves to
+    # -- slice P5c's accessors (`protocol_rows_p5c.rs`), the mutants its docs/protocol/p5c.md leaves to
     # P5e: the memo key of `plan_generation_refuses` and `gate_evaluation` dropped or made the other
     # stage's, and `gate_mode` asked about another governing version than `self.gv`
     ("p5c-generation-key-dropped", C, "        self.call(\"assert_local_generation_matches\", Some(\"plan\"), |ctx| {",

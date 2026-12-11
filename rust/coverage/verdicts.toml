@@ -20,7 +20,7 @@ reason = "not the protocol class of that name the port documents cite (their lin
 
 ["workflow_protocol_test.py::TestAllHumanEquivalence"]
 verdict = "mirrored"
-reason = "slice P9b mirrors its scenarios on the current side (PROTOCOL.md, P9b's matrix and describe families); its comparison with the 2.7.0 module is Python against older Python and stays Python (P9b's Not mirrored list)"
+reason = "slice P9b mirrors its scenarios on the current side (docs/protocol/p9b.md, P9b's matrix and describe families); its comparison with the 2.7.0 module is Python against older Python and stays Python (P9b's Not mirrored list)"
 
 ["workflow_protocol_test.py::TestEquivalenceAgainstV280"]
 verdict = "mirrored"
@@ -32,7 +32,7 @@ reason = "slice P9b's update family mirrors both configurations after the update
 
 ["workflow_protocol_test.py::TestRaisingConditions"]
 verdict = "mirrored"
-reason = "partly mirrored: its raising mechanism (P5a) and P5f decisions are mirrored by the cases (PROTOCOL.md); its patched-function tests wait, since Python's _fn patching has no Rust counterpart (PROTOCOL.md, slice P5e's Waiting list)"
+reason = "partly mirrored: its raising mechanism (P5a) and P5f decisions are mirrored by the cases (docs/protocol/p5a.md and p5f.md); its patched-function tests wait, since Python's _fn patching has no Rust counterpart (PROTOCOL.md, slice P5e's Waiting list)"
 
 # -- This repository's own history (the two demo suites).
 

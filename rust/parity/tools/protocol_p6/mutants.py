@@ -91,7 +91,7 @@ MUTANTS = [
 ]
 
 # Mutants no landed row can tell apart yet. `run_mutants.py --pending` runs them; each moves to
-# MUTANTS with the case that kills it once its row slice lands (PROTOCOL.md, slice P6, "To do
+# MUTANTS with the case that kills it once its row slice lands (docs/protocol/p6.md, slice P6, "To do
 # after P5f"). None is pending now.
 PENDING_MUTANTS = []
 
