@@ -11,12 +11,16 @@ cutover. Stdlib only. Read-only on the target: it is cloned, never written.
                   [--items changed|all] [--ledger FILE]
         replay the last N commits touching the state file (or the range),
         and/or the target's HEAD plus a copy of its untracked .ai-review/
-    shadow.py summary LEDGER
-        the counters of a ledger
+    shadow.py summary LEDGER... [--clock FILE] [--today YYYY-MM-DD]
+        the counters of ledgers, overall and per clock surface
+    shadow.py reset --ledger LEDGER --line N --surface S --reason TEXT [--date D] [--clock FILE]
+        record that the DIFF on ledger line N is a port error: it restarts
+        that surface's clock (a manual classification; the tool never resets)
 
 See docs/rust-port/SHADOW.md.
 """
 import argparse
+import datetime
 import hashlib
 import json
 import os
@@ -45,6 +49,11 @@ CLASSES = ("identical", "identical-after-normalizers", "python-version", "not-po
 LEDGER_KEYS = ("schema", "run", "target", "mode", "commit", "installed_release", "rust_build_commit",
                "rust_release", "cpython", "item", "phase", "front_end", "op", "argv", "exit", "sha256",
                "class", "normalizers", "seconds", "detail")
+CLOCK_FILE = HERE / "clock.json"
+# The clock surfaces (owner decision Q-O4): a ledger row belongs to one by its front end, or, for a
+# not-ported row, by the tool its op names.
+SURFACE_OF_FRONT_END = {"protocol": "protocol", "state": "state-cli"}
+SURFACE_OF_TOOL = {"backlog": "backlog", "retention": "retention", "fingerprint": "fingerprint-cli"}
 CLONE_MARKER = "shadow-clone"  # a file in a scratch clone's git dir holding the clone's own path
 
 # The normalizer uses per front end: names from parity.py's closed set, located as a case
@@ -401,6 +410,7 @@ def cmd_run(args):
             print("%s %d/%d %s %s items=%d calls=%d" % (name, n, len(jobs), mode, commit[:10], len(items), len(recs)),
                   flush=True)
     summary = summarize(records)
+    summary["surfaces"] = surface_summary(records, load_clock(args.clock), datetime.date.today())
     summary["wall_seconds"] = round(time.monotonic() - t0, 1)
     summary["ledger"] = str(ledger_path)
     out = json.dumps(summary, indent=1, sort_keys=True)
@@ -434,13 +444,95 @@ def summarize(records):
             "seconds": {k: round(v, 1) for k, v in secs.items()}}
 
 
+def surface_of(rec):
+    if rec["front_end"] in SURFACE_OF_FRONT_END:
+        return SURFACE_OF_FRONT_END[rec["front_end"]]
+    return SURFACE_OF_TOOL.get(rec["op"].split(" ", 1)[0])
+
+
+def _date(text):
+    return datetime.date.fromisoformat(text)
+
+
+def load_clock(path=None):
+    clock = json.loads(Path(path or CLOCK_FILE).read_text("utf-8"))
+    if clock.get("schema") != 1 or not isinstance(clock.get("surfaces"), dict):
+        raise ShadowError("%s: not a schema-1 clock file" % (path or CLOCK_FILE))
+    for name, surf in clock["surfaces"].items():
+        if surf.get("started") is not None:
+            _date(surf["started"])
+        for r in surf.get("resets", []):
+            _date(r["date"])
+    return clock
+
+
+def clock_start(surf):
+    """The date the surface's clock runs from: its start, or its last reset."""
+    dates = [surf["started"]] + [r["date"] for r in surf.get("resets", [])] if surf.get("started") else []
+    return max(dates, key=_date) if dates else None
+
+
+def _run_date(rec):
+    return datetime.date(int(rec["run"][:4]), int(rec["run"][4:6]), int(rec["run"][6:8]))
+
+
+def surface_summary(records, clock, today):
+    """Per clock surface: start, days since the (re)start, and the counters of the
+    rows that count for it (a clock repository, a run on or after the start)."""
+    out = {}
+    counting = set(clock.get("clock_repositories", []))
+    for name, surf in sorted(clock["surfaces"].items()):
+        start = clock_start(surf)
+        entry = {"started": surf.get("started"), "clock_start": start, "resets": len(surf.get("resets", [])),
+                 "days_since_start": (today - _date(start)).days if start else None}
+        rows = [r for r in records if surface_of(r) == name and r["target"] in counting
+                and start is not None and _run_date(r) >= _date(start)]
+        sub = summarize(rows)
+        entry.update({"calls": sub["calls"], "classes": sub["classes"], "items_seen": sub["items_seen"],
+                      "items_through_complete": sub["items_through_complete"]})
+        out[name] = entry
+    return out
+
+
+def cmd_reset(args):
+    """Record a DIFF the operator classified as a port error; restarts the surface's clock."""
+    clock = load_clock(args.clock)
+    if args.surface not in clock["surfaces"] or clock["surfaces"][args.surface].get("started") is None:
+        raise ShadowError("refused: %r is not a started clock surface" % args.surface)
+    lines = Path(args.ledger).read_text("utf-8").splitlines()
+    if not 1 <= args.line <= len(lines):
+        raise ShadowError("refused: %s has no line %d" % (args.ledger, args.line))
+    raw = lines[args.line - 1]
+    rec = json.loads(raw)
+    if rec.get("class") != "DIFF":
+        raise ShadowError("refused: line %d is %r, not a DIFF" % (args.line, rec.get("class")))
+    if surface_of(rec) != args.surface:
+        raise ShadowError("refused: line %d belongs to surface %r, not %r" % (args.line, surface_of(rec), args.surface))
+    if not args.reason.strip():
+        raise ShadowError("refused: a reset needs a reason")
+    date = args.date or datetime.date.today().isoformat()
+    _date(date)
+    reset = {"date": date, "reason": args.reason, "ledger": Path(args.ledger).name, "line": args.line,
+             "row_sha256": hashlib.sha256(raw.encode("utf-8")).hexdigest(),
+             "row": {k: rec.get(k) for k in ("run", "target", "mode", "commit", "op", "argv", "item",
+                                             "installed_release", "rust_build_commit")}}
+    clock["surfaces"][args.surface].setdefault("resets", []).append(reset)
+    Path(args.clock or CLOCK_FILE).write_text(json.dumps(clock, indent=1, ensure_ascii=False) + "\n", "utf-8")
+    print(json.dumps(reset, sort_keys=True))
+    return 0
+
+
 def read_ledger(path):
     with open(path, encoding="utf-8") as f:
         return [json.loads(line) for line in f if line.strip()]
 
 
 def cmd_summary(args):
-    print(json.dumps(summarize(read_ledger(args.ledger)), indent=1, sort_keys=True))
+    records = [r for path in args.ledger for r in read_ledger(path)]
+    summary = summarize(records)
+    today = _date(args.today) if args.today else datetime.date.today()
+    summary["surfaces"] = surface_summary(records, load_clock(args.clock), today)
+    print(json.dumps(summary, indent=1, sort_keys=True))
     return 0
 
 
@@ -482,12 +574,22 @@ def main(argv=None):
     p.add_argument("--items", choices=("changed", "all"), default="changed")
     p.add_argument("--ledger", default=None)
     p.add_argument("--python", default=None, help="the interpreter (default: python3 on PATH)")
+    p.add_argument("--clock", default=None, help="the clock file (default: rust/shadow/clock.json)")
     p = sub.add_parser("summary")
-    p.add_argument("ledger")
+    p.add_argument("ledger", nargs="+")
+    p.add_argument("--clock", default=None)
+    p.add_argument("--today", default=None)
+    p = sub.add_parser("reset")
+    p.add_argument("--ledger", required=True)
+    p.add_argument("--line", type=int, required=True, help="1-based line of the DIFF row")
+    p.add_argument("--surface", required=True)
+    p.add_argument("--reason", required=True)
+    p.add_argument("--date", default=None, help="YYYY-MM-DD (default: today)")
+    p.add_argument("--clock", default=None)
     args = ap.parse_args(argv)
     try:
-        return {"pin": cmd_pin, "run": cmd_run, "summary": cmd_summary}[args.cmd](args)
-    except ShadowError as exc:
+        return {"pin": cmd_pin, "run": cmd_run, "summary": cmd_summary, "reset": cmd_reset}[args.cmd](args)
+    except (ShadowError, ValueError, KeyError) as exc:
         print("shadow.py: %s" % exc, file=sys.stderr)
         return 2
 

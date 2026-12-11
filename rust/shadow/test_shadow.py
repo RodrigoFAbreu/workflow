@@ -233,7 +233,8 @@ class Clones(unittest.TestCase):
         sys.stdout = out
         try:
             code = shadow.main(["run", "--target", str(self.src), "--rust", str(pin), "--scratch", str(self.scratch),
-                                "--last", "10", "--live", "--ledger", str(ledger), "--python", sys.executable])
+                                "--last", "10", "--live", "--ledger", str(ledger), "--python", sys.executable,
+                                "--clock", str(shadow.CLOCK_FILE)])
         finally:
             sys.stdout = old
         recs = shadow.read_ledger(ledger)
@@ -245,6 +246,113 @@ class Clones(unittest.TestCase):
         s = shadow.summarize(recs)
         self.assertEqual(s["items_through_complete"], 1)
         self.assertEqual(git(self.src, "status", "--porcelain", "--untracked-files=no").stdout, b"")
+
+
+class Clock(unittest.TestCase):
+    META = dict(Ledger.META, target="workflow-manager", run="20261211T100000")
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.clock = self.root / "clock.json"
+        self.clock.write_text(shadow.CLOCK_FILE.read_text())
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def rec(self, front_end, op, cls, item=None, phase=None, **meta):
+        return shadow.make_record(dict(self.META, **meta), front_end, op, [], item, phase,
+                                  res(), None if cls == "not-ported" else res(), cls, {}, None)
+
+    def write_ledger(self, recs):
+        path = self.root / "l.jsonl"
+        path.write_text("".join(json.dumps(r) + "\n" for r in recs))
+        return path
+
+    def test_committed_clock(self):
+        clock = shadow.load_clock()
+        self.assertEqual(clock["surfaces"]["protocol"]["started"], "2026-12-11")
+        self.assertEqual(clock["surfaces"]["state-cli"]["started"], "2026-12-11")
+        self.assertEqual(clock["clock_repositories"], ["workflow-manager", "workflow-controller"])
+        for later in ("generator", "fingerprint-cli", "backlog", "retention"):
+            self.assertIsNone(clock["surfaces"][later]["started"])
+        for surf in clock["surfaces"].values():
+            self.assertEqual(surf["resets"], [])
+
+    def test_surface_of(self):
+        self.assertEqual(shadow.surface_of(self.rec("protocol", "verify", "identical")), "protocol")
+        self.assertEqual(shadow.surface_of(self.rec("state", "--acceptance-gate", "identical")), "state-cli")
+        self.assertEqual(shadow.surface_of(self.rec("none", "backlog status", "not-ported")), "backlog")
+        self.assertEqual(shadow.surface_of(self.rec("none", "fingerprint --resolve-feedback-path", "not-ported")),
+                         "fingerprint-cli")
+
+    def test_surface_summary(self):
+        recs = [self.rec("protocol", "next-action --work-item", "identical", "a", "IMPLEMENTING"),
+                self.rec("protocol", "next-action --work-item", "DIFF", "a", "MILESTONE_COMPLETE"),
+                self.rec("state", "--acceptance-gate", "identical", "a", "MILESTONE_COMPLETE"),
+                self.rec("protocol", "verify", "identical", target="workflow"),       # evidence only
+                self.rec("protocol", "verify", "identical", run="20261210T000000")]  # before the start
+        out = shadow.surface_summary(recs, shadow.load_clock(self.clock), shadow._date("2026-12-25"))
+        self.assertEqual(out["protocol"]["days_since_start"], 14)
+        self.assertEqual(out["protocol"]["calls"], 2)
+        self.assertEqual(out["protocol"]["classes"], {"identical": 1, "DIFF": 1})
+        self.assertEqual(out["protocol"]["items_through_complete"], 1)
+        self.assertEqual((out["state-cli"]["calls"], out["state-cli"]["items_through_complete"]), (1, 0))
+        self.assertEqual((out["backlog"]["clock_start"], out["backlog"]["days_since_start"], out["backlog"]["calls"]),
+                         (None, None, 0))
+
+    def test_reset_restarts_only_its_surface(self):
+        ledger = self.write_ledger([self.rec("protocol", "verify", "identical"),
+                                    self.rec("protocol", "next-action", "DIFF", run="20261214T000000"),
+                                    self.rec("state", "--acceptance-gate", "identical", run="20261214T000000")])
+        old, sys.stdout = sys.stdout, io.StringIO()
+        try:
+            code = shadow.main(["reset", "--ledger", str(ledger), "--line", "2", "--surface", "protocol",
+                                "--reason", "port error in next-action", "--date", "2026-12-15",
+                                "--clock", str(self.clock)])
+        finally:
+            sys.stdout = old
+        self.assertEqual(code, 0)
+        clock = shadow.load_clock(self.clock)
+        resets = clock["surfaces"]["protocol"]["resets"]
+        self.assertEqual(len(resets), 1)
+        self.assertEqual((resets[0]["date"], resets[0]["line"], resets[0]["row"]["op"]),
+                         ("2026-12-15", 2, "next-action"))
+        raw = ledger.read_text().splitlines()[1]
+        self.assertEqual(resets[0]["row_sha256"], shadow.hashlib.sha256(raw.encode()).hexdigest())
+        self.assertEqual(clock["surfaces"]["protocol"]["started"], "2026-12-11")
+        self.assertEqual(shadow.clock_start(clock["surfaces"]["protocol"]), "2026-12-15")
+        self.assertEqual(shadow.clock_start(clock["surfaces"]["state-cli"]), "2026-12-11")
+        out = shadow.surface_summary(shadow.read_ledger(ledger), clock, shadow._date("2026-12-20"))
+        self.assertEqual((out["protocol"]["days_since_start"], out["protocol"]["resets"], out["protocol"]["calls"]),
+                         (5, 1, 0))
+        self.assertEqual((out["state-cli"]["days_since_start"], out["state-cli"]["calls"]), (9, 1))
+
+    def test_reset_refusals(self):
+        ledger = self.write_ledger([self.rec("protocol", "verify", "identical"),
+                                    self.rec("protocol", "verify", "python-version"),
+                                    self.rec("protocol", "verify", "DIFF")])
+        before = self.clock.read_bytes()
+        err = io.StringIO()
+        old = sys.stderr
+        sys.stderr = err
+        try:
+            for line, surface, reason in ((1, "protocol", "x"), (2, "protocol", "x"), (4, "protocol", "x"),
+                                          (3, "state-cli", "x"), (3, "backlog", "x"), (3, "nope", "x"),
+                                          (3, "protocol", " ")):
+                code = shadow.main(["reset", "--ledger", str(ledger), "--line", str(line), "--surface", surface,
+                                    "--reason", reason, "--clock", str(self.clock)])
+                self.assertEqual(code, 2, (line, surface))
+        finally:
+            sys.stderr = old
+        self.assertEqual(self.clock.read_bytes(), before)
+        self.assertEqual(err.getvalue().count("refused"), 7)
+
+    def test_classification_never_resets(self):
+        """A run records DIFFs but never touches the clock file."""
+        before = shadow.CLOCK_FILE.read_bytes()
+        shadow.classify(res(b"a"), res(b"b"), "protocol", CTX)
+        self.assertEqual(shadow.CLOCK_FILE.read_bytes(), before)
 
 
 if __name__ == "__main__":

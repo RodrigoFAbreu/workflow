@@ -39,7 +39,7 @@ cd .. && python3 rust/shadow/shadow.py pin --tree . --out <pin-dir>
 
 ```bash
 python3 rust/shadow/shadow.py run --target <repo> --rust <pin-dir> --scratch <scratch-dir> --last 100 --live
-python3 rust/shadow/shadow.py summary <scratch-dir>/<repo-name>.jsonl
+python3 rust/shadow/shadow.py summary <scratch-dir>/<repo-name>.jsonl [<more ledgers>...]
 ```
 
 The scratch directory holds the clone, the per-call `HOME` and `TMPDIR`, the ledger `<repo-name>.jsonl` (appended to; `--ledger` sets another path), its `.summary.json` and `<repo-name>-diffs/`, one directory per DIFF with both sides' stdout and stderr. The run exits 1 when any pair is a DIFF, 2 on a refusal.
@@ -68,8 +68,21 @@ The summary counts the commits (checkouts), the calls, the items seen, the items
 
 ## The 4-week clock
 
-Running this tool does not start the cutover's 4-week shadow clock. Which surface must be in shadow, whether a history replay counts and which repositories count are the owner's open question Q-O4.
+By the owner's decision on question Q-O4 (answer A), the 4-week shadow clock started on 2026-12-11 for the two ported surfaces, `protocol` (the protocol CLI) and `state-cli` (the state CLI). It covers the history replay and live mode in workflow-manager and workflow-controller. RepFlow is excluded; workflow is a replay target for evidence only and does not count. The rest of the port continues in parallel, and the shadow keeps checking that the responses match.
+
+`rust/shadow/clock.json` records, per surface, the start date and the resets. The later surfaces (`generator`, `fingerprint-cli`, `backlog`, `retention`) have no start date yet; each gets its own when it is ported, and needs a replay plus at least one week live.
+
+A ledger row belongs to a surface by its front end (`protocol`, `state`), or, for a `not-ported` row, by the tool its operation names. `summary` reports, per surface: the start, the current clock start (the last reset, else the start), the days since it, the resets, and the calls per class, the items seen and the items seen through `MILESTONE_COMPLETE` of the rows that count: a clock repository, from a run on or after the clock start.
+
+**Resets.** A DIFF that the orchestrators classify as a real port error restarts that surface's clock. The classification is manual; the tool never resets a clock and never explains a DIFF, it only records the decision:
+
+```bash
+python3 rust/shadow/shadow.py reset --ledger <ledger> --line <N> --surface protocol \
+  --reason "<why this is a port error>" [--date YYYY-MM-DD]
+```
+
+`reset` refuses a row that is not a DIFF, a row of another surface, a surface that has not started and an empty reason. It appends to the surface's `resets` the date, the reason, the ledger file name (no path: the file is committed) and line, the row's sha256 and its identifying fields (run, target, mode, commit, operation, argv, item, installed release, Rust build commit), so the entry stands on its own once the scratch ledger is gone. The edited `clock.json` is committed like any other change.
 
 ## Tests
 
-`python3 -m unittest rust/shadow/test_shadow.py` (stdlib, no network, no Rust build): the classifier on synthetic pairs, the ledger schema, the live-mode copy, the write refusal, the same argv on both sides, and an end-to-end run with stub front ends.
+`python3 -m unittest rust/shadow/test_shadow.py` (stdlib, no network, no Rust build): the classifier on synthetic pairs, the ledger schema, the live-mode copy, the write refusal, the same argv on both sides, and an end-to-end run with stub front ends, the committed clock, the per-surface counters, and the reset and its refusals.
