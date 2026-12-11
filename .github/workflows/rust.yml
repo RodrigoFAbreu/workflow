@@ -290,8 +290,9 @@ jobs:
     # all, and such runs reached 30 minutes. The timeout is 120 minutes in both
     # modes, so a full run keeps headroom as the corpus grows.
     timeout-minutes: 120
-    # N shards, N = the length of `shard`. Every shard runs to its end, so one
-    # run reports the whole corpus; any failed shard fails `parity`.
+    # parity.py assigns cases by estimated duration across these shards.
+    # Every shard runs to its end and the verdict checks coverage. Two shards
+    # fit CI's eight-runner cap (docs/RELEASING.md, "GitHub Actions layout").
     strategy:
       fail-fast: false
       matrix:

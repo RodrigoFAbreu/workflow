@@ -2,7 +2,7 @@
 """Parity harness: run the Python Workflow and its Rust port on the same case
 and compare byte for byte. Temporary tool, deleted at cutover. Stdlib only.
 
-    parity.py list [<dir>] [--names]
+    parity.py list [<dir>] [--names] [--shard I/N]
     parity.py scrub-meta <dir>    strip absolute paths from recorded meta.json files
     parity.py record <case|dir>   run Python, write expected/
     parity.py record-rust <case>  run Rust, write expected-rust/ (divergence cases only)
@@ -16,8 +16,8 @@ and compare byte for byte. Temporary tool, deleted at cutover. Stdlib only.
                                   the cases `both` must run for a change: every
                                   case, or the changed ones (README.md, Sharding)
 
-record, record-rust, check and both take --shard I/N (a round-robin slice of
-the cases sorted by id), --jobs P (P cases at once), --report FILE (the
+record, record-rust, check and both take --shard I/N (a duration-weighted
+slice of the cases), --jobs P (P cases at once), --report FILE (the
 cases run and their statuses, as JSON), --require-rust (only a case with
 "rust": null may SKIP) and --cases-from FILE (only the listed cases).
 
@@ -30,6 +30,7 @@ import atexit
 import concurrent.futures
 import difflib
 import hashlib
+import heapq
 import json
 import multiprocessing
 import os
@@ -42,6 +43,7 @@ import tempfile
 import time
 import tomllib
 from pathlib import Path
+from statistics import median
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent  # the Python Workflow tree (this repository)
@@ -1165,6 +1167,7 @@ def cmd_list(args):
         cases = discover(args.target)
     else:
         cases = discover(str(CASES_DIR)) if CASES_DIR.is_dir() else []
+    cases = select_shard(cases, args.shard)
     if args.names:
         for cid in sorted(c.id for c in cases):
             print(cid)
@@ -1200,16 +1203,42 @@ def positive_int(text):
     return int(text)
 
 
-def select_shard(cases, shard):
-    """Shard I of N: every N-th case, starting at the I-th, of the cases sorted
-    by id. Round-robin rather than contiguous ranges, because cost clusters by
-    id prefix (a family of cases shares one fixture); it depends only on the
-    set of ids, so every shard of one checkout selects the same way, and the N
-    shards are disjoint and cover every case."""
+SHARD_COSTS_FILE = HERE / "shard-costs.json"
+SHARD_HELP = "select shard I of N using historical case durations"
+
+
+def _read_shard_costs():
+    try:
+        costs = json.loads(SHARD_COSTS_FILE.read_text("utf-8"))
+    except (OSError, ValueError) as exc:
+        raise HarnessError(f"cannot read {SHARD_COSTS_FILE}: {exc}") from exc
+    if not isinstance(costs, dict) or not costs or any(type(ms) is not int or ms < 1 for ms in costs.values()):
+        raise HarnessError(f"{SHARD_COSTS_FILE}: expected case ids with positive millisecond costs")
+    return costs
+
+
+def select_shard(cases, shard, costs=None):
+    """Place the longest case on the lightest shard until every case is assigned.
+
+    Break ties by case id and shard index. Return the selected cases in id order.
+    """
     if shard is None:
         return list(cases)
     i, n = shard
-    return sorted(cases, key=lambda c: c.id)[i - 1::n]
+    if not cases or n == 1:
+        return sorted(cases, key=lambda c: c.id)
+    if costs is None:
+        costs = _read_shard_costs()
+    fallback = median(costs.values())
+    ordered = sorted(cases, key=lambda c: (-costs.get(c.id, fallback), c.id))
+    loads = [(0, index) for index in range(min(n, len(ordered)))]
+    selected = []
+    for case in ordered:
+        load, lightest = loads[0]
+        heapq.heapreplace(loads, (load + costs.get(case.id, fallback), lightest))
+        if lightest == i - 1:
+            selected.append(case)
+    return sorted(selected, key=lambda c: c.id)
 
 
 def run_case(command, case):
@@ -1934,11 +1963,11 @@ def main(argv=None):
     lp = sub.add_parser("list")
     lp.add_argument("target", nargs="?", help="a directory of cases (default: cases/)")
     lp.add_argument("--names", action="store_true", help="print only the case ids, sorted")
+    lp.add_argument("--shard", type=parse_shard, metavar="I/N", help=SHARD_HELP)
     for name in COMMANDS:
         p = sub.add_parser(name)
         p.add_argument("target")
-        p.add_argument("--shard", type=parse_shard, metavar="I/N",
-                       help="run only shard I of N (round-robin over the case ids, sorted)")
+        p.add_argument("--shard", type=parse_shard, metavar="I/N", help=SHARD_HELP)
         p.add_argument("--jobs", type=positive_int, default=1, metavar="P", help="run P cases at once")
         p.add_argument("--report", metavar="FILE", help="write the cases run and their statuses as JSON")
         p.add_argument("--require-rust", action="store_true",

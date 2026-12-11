@@ -9,7 +9,7 @@ both implementations as subprocesses.
 ## Commands
 
 ```
-python3 rust/parity/parity.py list [<dir>] [--names]
+python3 rust/parity/parity.py list [<dir>] [--names] [--shard I/N]
 python3 rust/parity/parity.py record <case|dir>   # run Python, write expected/
 python3 rust/parity/parity.py record-rust <case>  # divergence cases only: run Rust, write expected-rust/
 python3 rust/parity/parity.py check  <case|dir>   # run Rust, diff against expected/
@@ -41,14 +41,10 @@ when both sides are UTF-8 text.
 
 CI (`.github/workflows/rust.yml`) splits the corpus over parallel jobs:
 
-- `--shard I/N` runs shard I of N: the cases sorted by id, every N-th one
-  starting at the I-th (round-robin, because cost clusters by id prefix: a
-  family of cases shares one fixture). It depends only on the set of ids, so
-  the N shards are disjoint and together are every case. Measured on the
-  11,179 cases of step 2c-alpha, the summed per-case seconds of the two
-  shards differ by 0.5% for `both` and 1.3% for `check` (contiguous halves
-  would differ by 5% and 160%); a longest-first split by recorded durations
-  would gain nothing, so there is no weights file.
+- `--shard I/N` selects shard I of N. Each case goes to the shard with the
+  lowest estimated load, starting with the longest cases. The case id and
+  the shard index break ties. Cases missing from `shard-costs.json` use the
+  table median. `list --names --shard I/N` previews the sorted selection.
 - `--require-rust` makes a SKIP of a case that has a Rust command an ERROR:
   only a case with `"rust": null` (not ported yet) may SKIP, so a shard that
   lacks a binary fails instead of passing with SKIPs.
@@ -79,6 +75,26 @@ no workflow edit. Each CI shard installs them, runs `both` and then `check` on
 its slice with `--jobs $(nproc) --require-rust`, prints how long each took, and
 uploads its two reports; `verdict` downloads all of them and runs `coverage`.
 The number of shards is the length of the `parity` job's matrix list.
+
+### Refreshing the duration estimates
+
+`shard-costs.json` records per-case worker milliseconds. For each successful
+full-mode run, the generator adds each case's `both` and `check` timings,
+then takes the median across the runs that measured that case. Use the same
+runner type for the input runs. The seed table uses the four `main` runs below.
+
+```bash
+reports_dir=/path/to/downloaded-reports
+for run in 48816982759 48747632364 48727251064 48708931303; do
+  gh run download "$run" -p 'parity-report-*' -D "$reports_dir/$run"
+done
+python3 rust/parity/regenerate_shard_costs.py \
+  "$reports_dir"/{48816982759,48747632364,48727251064,48708931303}
+```
+
+Add `--check` to compare with the committed table and exit 1 if it differs.
+CI reports are retained for seven days. For later refreshes, substitute recent
+successful full-mode runs with both reports from every shard.
 
 ### Pull requests: `check` everywhere, `both` where the change reaches
 
