@@ -1,17 +1,21 @@
 """Self-tests of the shadow runner (stdlib unittest, no network, no Rust build)."""
 import contextlib
+import datetime
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import shadow  # noqa: E402
 
+WM_ROOT = json.loads(shadow.CLOCK_FILE.read_text())["clock_repositories"]["workflow-manager"]["root_commit"]
 CTX = {"repo": "/r", "root": "/t", "installed_release": "2.29.22", "rust_release": "2.29.22"}
 OLD = dict(CTX, installed_release="2.29.3")
 
@@ -47,6 +51,22 @@ def make_repo(root, states):
     return root
 
 
+def at(day):
+    """Today (UTC) as the tool sees it: injected, never parsed from the command line."""
+    return mock.patch.object(shadow, "utc_today", return_value=datetime.date.fromisoformat(day))
+
+
+def index_run(st, path, recs, run="r"):
+    """Append recs to the ledger at path as one run does: a started line, the rows, a finished line."""
+    sha0, rows0 = shadow.file_digest(path)
+    entry = {"run": run, "target": "t", "ledger": str(path), "rows_before": rows0, "sha256_before": sha0}
+    shadow.append_index(st, dict(entry, event="started"))
+    with open(path, "a") as f:
+        f.write("".join(json.dumps(r) + "\n" for r in recs))
+    sha, rows = shadow.file_digest(path)
+    return shadow.append_index(st, dict(entry, event="finished", rows_after=rows, sha256_after=sha))
+
+
 def quiet(fn, *args):
     """(return value, stdout, stderr) of fn(*args)."""
     out, err = io.StringIO(), io.StringIO()
@@ -66,6 +86,59 @@ def make_pin(pin, protocol_body, state_body, release="2.29.22"):
     (pin / "build.json").write_text(json.dumps({"built_by": shadow.BUILT_BY, "commit": "b" * 40,
                                                 "rust_release": release, "sha256": sums}))
     return pin
+
+
+# A stub cargo that writes where cargo would: --target-dir, else CARGO_TARGET_DIR, else target/.
+CARGO_STUB = ("#!%s\nimport os, sys, pathlib\nargs = sys.argv[1:]\n"
+              "t = args[args.index('--target-dir') + 1] if '--target-dir' in args "
+              "else os.environ.get('CARGO_TARGET_DIR', 'target')\n"
+              "d = pathlib.Path(t) / 'release'; d.mkdir(parents=True, exist_ok=True)\n"
+              "[(d / args[i + 1]).write_text('bin ' + args[i + 1]) for i, a in enumerate(args) if a == '--bin']\n")
+# The reviewer's stub: it honours CARGO_TARGET_DIR only (as a config build.target-dir would redirect cargo).
+CARGO_ENV_ONLY = ("#!%s\nimport os, sys, pathlib\nargs = sys.argv[1:]\n"
+                  "d = pathlib.Path(os.environ.get('CARGO_TARGET_DIR', 'target')) / 'release'\n"
+                  "d.mkdir(parents=True, exist_ok=True)\n"
+                  "[(d / args[i + 1]).write_text('FRESH') for i, a in enumerate(args) if a == '--bin']\n")
+STUB = ('import json, sys\nargv = sys.argv[1:]\n'
+        'body = {"ok": True, "argv": argv, "side": "%s", "result": {"capabilities": {"artifact_kinds": ["k1"]}},'
+        ' "workflow_release": "2.29.22"}\nprint(json.dumps(body))\n')
+ECHO = 'import sys\nprint(" ".join(sys.argv[1:]))\n'
+
+
+def make_tree(tree):
+    """A committed tree with the Rust release constant, as `pin` reads it."""
+    consts = tree / shadow.RUST_CONSTANTS
+    consts.parent.mkdir(parents=True)
+    consts.write_text('pub const WORKFLOW_RELEASE: &str = "2.29.22";\n')
+    (tree / "rust" / "Cargo.toml").write_text("[workspace]\n")
+    (tree / ".gitignore").write_text("rust/target/\n")
+    git(tree, "init", "-q", "-b", "main")
+    git(tree, "add", "-A")
+    git(tree, "commit", "-q", "-m", "tree")
+    return tree
+
+
+def stub_target(path):
+    """A target on the ported release whose installed scripts are stubs."""
+    path.mkdir(parents=True)
+    git(path, "init", "-q", "-b", "main")
+    (path / "scripts").mkdir()
+    (path / shadow.PROTOCOL_SCRIPT).write_text(STUB % "same")
+    (path / shadow.STATE_SCRIPT).write_text(ECHO)
+    (path / ".workflow-manager").mkdir()
+    (path / shadow.INSTALLATION_PATH).write_text(json.dumps({"workflow_version": "2.29.22"}))
+    s = path / shadow.STATE_PATH
+    s.parent.mkdir(parents=True)
+    for phase in ("PLANNING", "MILESTONE_COMPLETE"):
+        s.write_text(json.dumps({"work_items": {"a": {"phase": phase}}}))
+        git(path, "add", "-A")
+        git(path, "commit", "-q", "-m", phase)
+    return path
+
+
+def run_json(out):
+    """The summary JSON a run prints after its progress lines."""
+    return json.loads(out[out.index("\n{") + 1:])
 
 
 class Classifier(unittest.TestCase):
@@ -157,7 +230,7 @@ class Classifier(unittest.TestCase):
 
 
 class Ledger(unittest.TestCase):
-    META = {"run": "20261211T100000Z", "target": "t", "mode": "history", "commit": "c" * 40,
+    META = {"run": "20261211T100000Z", "target": "t", "root_commits": [WM_ROOT], "mode": "history", "commit": "c" * 40,
             "installed_release": "2.29.22", "rust_build_commit": "b" * 40, "rust_release": "2.29.22",
             "cpython": "3.14.10"}
 
@@ -166,7 +239,8 @@ class Ledger(unittest.TestCase):
                                  res(b"o", b"e"), res(b"o", b"e"), "identical", {}, None)
         back = json.loads(json.dumps(rec))
         self.assertEqual(tuple(back), shadow.LEDGER_KEYS)
-        self.assertEqual(back["schema"], 2)
+        self.assertEqual(back["schema"], 3)
+        self.assertEqual(back["root_commits"], [WM_ROOT])
         self.assertEqual(set(back["sha256"]["python"]), {"stdout", "stderr"})
         self.assertEqual(back["sha256"]["python"], back["sha256"]["rust"])
         self.assertEqual(back["exit"], {"python": 0, "rust": 0})
@@ -332,17 +406,16 @@ class Clones(unittest.TestCase):
         git(tree, "add", "-A")
         git(tree, "commit", "-q", "-m", "tree")
         cargo = self.root / "cargo"
-        cargo.write_text("#!%s\nimport sys, pathlib\nargs = sys.argv[1:]\n"
-                         "d = pathlib.Path('target/release'); d.mkdir(parents=True, exist_ok=True)\n"
-                         "[(d / args[i + 1]).write_text('bin ' + args[i + 1]) for i, a in enumerate(args) if a == '--bin']\n"
-                         % sys.executable)
+        cargo.write_text(CARGO_STUB % sys.executable)
         cargo.chmod(0o755)
         out = self.root / "pinned"
         code, text, _ = quiet(shadow.main, ["pin", "--tree", str(tree), "--out", str(out), "--cargo", str(cargo)])
         self.assertEqual(code, 0)
         build = shadow.load_build(out)
         self.assertEqual((build["built_by"], build["rust_release"]), (shadow.BUILT_BY, "2.29.22"))
-        self.assertEqual(build["cargo"][:3], ["build", "--release", "--locked"])
+        self.assertEqual(build["cargo"][:5],
+                         ["build", "--release", "--locked", "--target-dir", str(out / "cargo-target")])
+        self.assertFalse((out / "cargo-target").exists())
         self.assertEqual(build["commit"], git(tree, "rev-parse", "HEAD").stdout.decode().strip())
         (out / "workflow-core-state-cli").write_text("other")
         with self.assertRaises(shadow.ShadowError):
@@ -357,6 +430,34 @@ class Clones(unittest.TestCase):
         code, _, err = quiet(shadow.main, ["pin", "--tree", str(tree), "--out", str(out), "--cargo", str(cargo)])
         self.assertEqual(code, 2)
         self.assertIn("uncommitted", err)
+
+    def test_pin_ignores_a_redirected_target_dir(self):
+        """A CARGO_TARGET_DIR (or a config target-dir) cannot make pin copy a stale
+        build: pin passes its own fresh --target-dir, and refuses when the
+        binaries are not there."""
+        tree = make_tree(self.root / "tree")
+        rel = tree / "rust" / "target" / "release"
+        rel.mkdir(parents=True)
+        out = self.root / "pinned"
+        (out / "cargo-target" / "release").mkdir(parents=True)
+        for b in shadow.RUST_BINARIES.values():
+            (rel / b).write_text("STALE build from another commit")
+            (out / "cargo-target" / "release" / b).write_text("STALE build from an earlier pin")
+        env_only, cargo = self.root / "cargo-env-only", self.root / "cargo"
+        env_only.write_text(CARGO_ENV_ONLY % sys.executable)
+        cargo.write_text(CARGO_STUB % sys.executable)
+        for c in (env_only, cargo):
+            c.chmod(0o755)
+        with mock.patch.dict(os.environ, {"CARGO_TARGET_DIR": str(self.root / "elsewhere")}):
+            code, _, err = quiet(shadow.main, ["pin", "--tree", str(tree), "--out", str(out), "--cargo", str(env_only)])
+            self.assertEqual(code, 2)
+            self.assertIn("missing after the build", err)
+            self.assertFalse((out / "build.json").exists())
+            code, _, err = quiet(shadow.main, ["pin", "--tree", str(tree), "--out", str(out), "--cargo", str(cargo)])
+            self.assertEqual(code, 0, err)
+        for b in shadow.RUST_BINARIES.values():
+            self.assertEqual((out / b).read_text(), "bin " + b)
+        self.assertEqual(shadow.load_build(out)["commit"], git(tree, "rev-parse", "HEAD").stdout.decode().strip())
 
     def test_end_to_end_with_stub_front_ends(self):
         """A target whose 'installed' scripts and a pinned dir of stub binaries
@@ -405,11 +506,13 @@ class Clones(unittest.TestCase):
         code, _, _ = quiet(shadow.main, argv)
         self.assertEqual(code, 0)
         entries, problems, _ = shadow.read_index(st)
-        self.assertEqual((len(entries), problems), (2, []))
-        self.assertEqual(entries[1]["rows_before"], entries[0]["rows_after"])
-        self.assertEqual(entries[1]["rows_after"], len(shadow.read_ledger(ledger)))
-        code, out, _ = quiet(shadow.main, ["summary", "--state-dir", str(st), "--today", "2026-12-12"])
+        self.assertEqual((len(entries), problems), (4, []))
+        self.assertEqual([e["event"] for e in entries], ["started", "finished"] * 2)
+        self.assertEqual(entries[2]["rows_before"], entries[1]["rows_after"])
+        self.assertEqual(entries[3]["rows_after"], len(shadow.read_ledger(ledger)))
+        code, out, _ = quiet(shadow.main, ["summary", "--state-dir", str(st)])
         self.assertTrue(json.loads(out)["integrity"]["ok"])
+        self.assertEqual(json.loads(out)["integrity"]["runs"], 2)
         # a row removed from the ledger: summary flags it and a later run refuses the ledger
         lines = ledger.read_text().splitlines(keepends=True)
         ledger.write_text("".join(lines[:-1]))
@@ -417,7 +520,7 @@ class Clones(unittest.TestCase):
         report = json.loads(out)
         self.assertEqual(code, 1)
         self.assertFalse(report["integrity"]["ok"])
-        self.assertIn("changed since run", report["integrity"]["problems"][0])
+        self.assertIn("changed since its last run", report["integrity"]["problems"][0])
         self.assertTrue(all(s["status"].startswith(("NOT CLEAN", "not-started")) for s in report["surfaces"].values()))
         code, _, err = quiet(shadow.main, argv)
         self.assertEqual(code, 2)
@@ -426,6 +529,7 @@ class Clones(unittest.TestCase):
 
 class Clock(unittest.TestCase):
     META = dict(Ledger.META, target="workflow-manager", run="20261211T100000Z")
+    STATE_ROW = None
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -442,36 +546,40 @@ class Clock(unittest.TestCase):
         return shadow.make_record(dict(self.META, **meta), front_end, op, [], item, phase,
                                   res(), None if cls == "not-ported" else res(), cls, {}, None)
 
-    def write_ledger(self, recs, name="l.jsonl"):
+    def write_ledger(self, recs, name="l.jsonl", run="r"):
         """A ledger recorded in the run index, as a run leaves it."""
         path = self.st / name
-        path.write_text("".join(json.dumps(r) + "\n" for r in recs))
-        sha, rows = shadow.file_digest(path)
-        shadow.append_index(self.st, {"run": "r", "target": "t", "ledger": str(path), "rows_before": 0,
-                                      "sha256_before": shadow.sha256(b""), "rows_after": rows, "sha256_after": sha})
+        index_run(self.st, path, recs, run)
         return path
 
     def decide(self, ledger, line, decision, reason="r", date=None, surface=None, cmd="decide", today="2026-12-20"):
         argv = [cmd, "--state-dir", str(self.st), "--ledger", str(ledger), "--line", str(line), "--reason", reason,
-                "--clock", str(self.clock), "--today", today]
+                "--clock", str(self.clock)]
         if cmd == "decide":
             argv += ["--decision", decision]
         if surface:
             argv += ["--surface", surface]
         if date:
             argv += ["--date", date]
-        return quiet(shadow.main, argv)
+        with at(today):
+            return quiet(shadow.main, argv)
 
-    def summary(self, today="2026-12-25"):
-        code, out, _ = quiet(shadow.main, ["summary", "--state-dir", str(self.st), "--clock", str(self.clock),
-                                           "--today", today])
+    def summary(self, today="2026-12-25", *extra):
+        with at(today):
+            code, out, _ = quiet(shadow.main, ["summary", "--state-dir", str(self.st), "--clock", str(self.clock),
+                                               *extra])
         return code, json.loads(out)
+
+    def state_row(self, **meta):
+        return self.rec("state", "--acceptance-gate", "identical", **meta)
 
     def test_committed_clock(self):
         clock = shadow.load_clock()
         self.assertEqual(clock["surfaces"]["protocol"]["started"], "2026-12-11")
         self.assertEqual(clock["surfaces"]["state-cli"]["started"], "2026-12-11")
-        self.assertEqual(clock["clock_repositories"], ["workflow-manager", "workflow-controller"])
+        self.assertEqual(clock["clock_repositories"], {
+            "workflow-manager": {"root_commit": "aa5bbdb011096c58f3ca79e3ac80c24a13debc38"},
+            "workflow-controller": {"root_commit": "9824ca2ac393031eddea2288ca7cceb565386d1e"}})
         for later in ("generator", "fingerprint-cli", "backlog", "retention"):
             self.assertIsNone(clock["surfaces"][later]["started"])
         for surf in clock["surfaces"].values():
@@ -490,7 +598,7 @@ class Clock(unittest.TestCase):
                 self.rec("state", "--acceptance-gate", "identical", "a", "MILESTONE_COMPLETE"),
                 self.rec("protocol", "verify", "older-release", installed_release="2.29.21"),
                 self.rec("protocol", "verify", "older-release", target="workflow-controller",
-                         installed_release="2.29.3"),
+                         installed_release="2.29.3", root_commits=["9824ca2ac393031eddea2288ca7cceb565386d1e"]),
                 self.rec("protocol", "verify", "DIFF", installed_release="2.30.0"),
                 self.rec("protocol", "verify", "DIFF", cpython="3.13.5"),
                 self.rec("protocol", "verify", "identical", target="workflow"),
@@ -522,7 +630,7 @@ class Clock(unittest.TestCase):
 
     def test_unexplained_diff_blocks_a_clean_clock(self):
         ledger = self.write_ledger([self.rec("protocol", "verify", "identical"),
-                                    self.rec("protocol", "next-action", "DIFF")])
+                                    self.rec("protocol", "next-action", "DIFF"), self.state_row()])
         code, report = self.summary()
         self.assertEqual(code, 1)
         self.assertEqual(report["surfaces"]["protocol"]["status"], "NOT CLEAN: 1 unexplained DIFF")
@@ -609,7 +717,7 @@ class Clock(unittest.TestCase):
         self.assertIn("not an unchanged ledger", self.decide(ledger, 1, "port-error")[2])
 
     def test_integrity_checks(self):
-        ledger = self.write_ledger([self.rec("protocol", "verify", "identical")])
+        ledger = self.write_ledger([self.rec("protocol", "verify", "identical"), self.state_row()])
         self.write_ledger([self.rec("protocol", "verify", "identical")], "m.jsonl")
         self.assertEqual(self.summary()[0], 0)
         ledger.unlink()                                    # a dropped ledger
@@ -619,7 +727,7 @@ class Clock(unittest.TestCase):
         self.assertTrue(report["surfaces"]["protocol"]["status"].startswith("NOT CLEAN"))
         index = self.st / shadow.INDEX_NAME
         lines = index.read_text().splitlines(keepends=True)
-        index.write_text(lines[1])                         # an index line dropped
+        index.write_text("".join(lines[2:]))               # index lines dropped
         code, report = self.summary()
         self.assertIn("hash chain broken", report["integrity"]["problems"][0])
         index.unlink()                                     # no index at all
@@ -629,11 +737,219 @@ class Clock(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("not read through the run index", json.loads(out)["integrity"]["problems"][0])
 
+    def test_reset_does_not_launder_earlier_diffs(self):
+        """The reviewer's two-DIFF scenario: a reset dated after both DIFFs covers
+        only its own row; the undecided earlier DIFF keeps the surface not clean."""
+        ledger = self.write_ledger([self.rec("protocol", "verify", "DIFF", run="20261211T100000Z"),
+                                    self.rec("protocol", "verify", "DIFF", run="20261212T100000Z", commit="d" * 40),
+                                    self.state_row()])
+        self.assertEqual(self.summary("2026-12-20")[1]["surfaces"]["protocol"]["status"],
+                         "NOT CLEAN: 2 unexplained DIFF")
+        code, _, err = self.decide(ledger, 2, None, reason="port error B", date="2026-12-20", surface="protocol",
+                                   cmd="reset")
+        self.assertEqual(code, 0, err)
+        self.write_ledger([self.rec("protocol", "verify", "identical", run="20261221T100000Z"),
+                           self.state_row(run="20261221T100000Z")], "l2.jsonl", run="r2")
+        code, report = self.summary("2026-12-22")
+        p = report["surfaces"]["protocol"]
+        self.assertEqual(code, 1)
+        self.assertEqual(p["clock_start"], "2026-12-20")
+        self.assertEqual(p["status"], "NOT CLEAN: 1 unexplained DIFF (1 before the last reset)")
+        self.assertEqual((p["unexplained_diffs"], p["counted"]["unexplained_diffs"]), (1, 0))
+        self.assertEqual(p["unexplained_before_reset"][0]["line"], 1)
+        self.assertEqual(p["evidence_only"]["unexplained_diffs"], 0)
+        code, _, err = self.decide(ledger, 1, "not-a-port-error", reason="defect:wf-1", today="2026-12-22")
+        self.assertEqual(code, 0, err)
+        code, report = self.summary("2026-12-22")
+        self.assertEqual((code, report["surfaces"]["protocol"]["status"]), (0, "clean"))
+
+    def test_same_day_reset_does_not_launder_earlier_diffs(self):
+        ledger = self.write_ledger([self.rec("state", "--acceptance-gate", "DIFF", run="20261211T100000Z"),
+                                    self.rec("state", "--acceptance-gate", "DIFF", run="20261212T100000Z", item="b"),
+                                    self.rec("protocol", "verify", "identical", run="20261213T100000Z"),
+                                    self.state_row(run="20261213T100000Z")])
+        self.assertEqual(self.decide(ledger, 2, "port-error", date="2026-12-12")[0], 0)
+        code, report = self.summary("2026-12-14")
+        s = report["surfaces"]["state-cli"]
+        self.assertEqual((code, s["status"]), (1, "NOT CLEAN: 1 unexplained DIFF (1 before the last reset)"))
+
+    def test_decision_keyed_by_ledger_position(self):
+        """A decision covers its own ledger row, not a byte-identical row elsewhere."""
+        diff = self.rec("protocol", "next-action", "DIFF")
+        a = self.write_ledger([self.rec("protocol", "verify", "identical", commit="1" * 40), diff], "a.jsonl", "ra")
+        self.write_ledger([self.rec("protocol", "verify", "identical", commit="2" * 40), diff], "b.jsonl", "rb")
+        self.assertEqual(self.decide(a, 2, "not-a-port-error")[0], 0)
+        entry = shadow.load_clock(self.clock)["surfaces"]["protocol"]["decisions"][0]
+        self.assertEqual(entry["ledger_sha256"], shadow.sha256(b"".join(shadow.ledger_lines(a))))
+        self.assertEqual(self.summary()[1]["surfaces"]["protocol"]["status"], "NOT CLEAN: 1 unexplained DIFF")
+
+    def test_today_is_not_a_command_line_option(self):
+        ledger = self.write_ledger([self.rec("protocol", "verify", "DIFF")])
+        base = ["--state-dir", str(self.st), "--clock", str(self.clock)]
+        for argv in (["decide", *base, "--ledger", str(ledger), "--line", "1", "--reason", "x",
+                      "--decision", "not-a-port-error", "--date", "2030-01-01", "--today", "2030-01-01"],
+                     ["summary", *base, "--today", "2030-01-01"]):
+            with self.assertRaises(SystemExit):
+                quiet(shadow.main, argv)
+        code, _, err = quiet(shadow.main, ["decide", *base, "--ledger", str(ledger), "--line", "1", "--reason", "x",
+                                           "--decision", "not-a-port-error", "--date", "2030-01-01"])
+        self.assertEqual(code, 2)
+        self.assertIn("after today", err)
+
+    def test_unknown_repository(self):
+        recs = [self.rec("protocol", "verify", "identical", root_commits=["f" * 40]),
+                self.state_row(root_commits=[])]
+        self.write_ledger(recs)
+        code, report = self.summary()
+        p = report["surfaces"]["protocol"]
+        self.assertEqual((code, p["status"], p["counted"]["calls"]), (1, "no clock evidence", 0))
+        self.assertEqual(p["evidence_only"]["reasons"], {"unknown-repository": {"identical": 1}})
+
     def test_classification_never_resets(self):
         """A run records DIFFs but never touches the clock file."""
         before = shadow.CLOCK_FILE.read_bytes()
         shadow.classify(res(b"a"), res(b"b"), "protocol", CTX)
         self.assertEqual(shadow.CLOCK_FILE.read_bytes(), before)
+
+
+class Runs(unittest.TestCase):
+    """Runs of stub front ends against a clock repository on the ported release
+    (a clock file pinning the stub target's root commit)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.target = stub_target(self.root / "repos" / "workflow-manager")
+        clock = json.loads(shadow.CLOCK_FILE.read_text())
+        clock["clock_repositories"] = {"workflow-manager": {"root_commit": shadow.root_commits(self.target)[0]}}
+        self.clock = self.root / "clock.json"
+        self.clock.write_text(json.dumps(clock))
+        self.pin = make_pin(self.root / "pin", STUB % "same", ECHO)
+        self.diffpin = make_pin(self.root / "pin-diff", STUB % "rust-different", ECHO)
+        self.st = self.root / "state"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_argv(self, pin=None, clock=True, *extra):
+        return ["run", "--target", str(self.target), "--rust", str(pin or self.pin), "--scratch",
+                str(self.root / "sc"), "--state-dir", str(self.st), "--last", "5", "--python", sys.executable,
+                *(["--clock", str(self.clock)] if clock else []), *extra]
+
+    def summary(self, *extra, clock=True):
+        code, out, _ = quiet(shadow.main, ["summary", "--state-dir", str(self.st),
+                                           *(["--clock", str(self.clock)] if clock else []), *extra])
+        return code, json.loads(out)
+
+    def interrupted_run(self, *extra):
+        real = shadow.replay_checkout
+
+        def dying(*a, **k):
+            out = real(*a, **k)
+            raise KeyboardInterrupt            # the run is killed after its rows are written
+        with mock.patch.object(shadow, "replay_checkout", dying), self.assertRaises(KeyboardInterrupt):
+            quiet(shadow.main, self.run_argv(self.diffpin, True, *extra))
+        started = [e for e in shadow.read_index(self.st)[0] if e["event"] == "started"]
+        return started[-1]["run"]
+
+    def undecided_diffs(self, report):
+        return sum(s["unexplained_diffs"] + s["evidence_only"]["unexplained_diffs"]
+                   for s in report["surfaces"].values())
+
+    def test_interrupted_run_is_open_until_abandoned(self):
+        """The reviewer's probe: a run on a fresh ledger dies after writing DIFF
+        rows. summary fails until the run is acknowledged, and its DIFFs stay
+        unexplained until each is decided."""
+        self.assertEqual(quiet(shadow.main, self.run_argv())[0], 0)
+        fresh = self.st / "fresh.jsonl"
+        run = self.interrupted_run("--ledger", str(fresh))
+        diffs = [r for r in shadow.read_ledger(fresh) if r["class"] == "DIFF"]
+        self.assertTrue(diffs)
+        self.assertEqual(len(list((self.st / "workflow-manager-diffs").iterdir())), len(diffs))
+        code, report = self.summary()
+        self.assertEqual((code, report["integrity"]["ok"], report["integrity"]["open_runs"]), (1, False, [run]))
+        self.assertIn("did not finish", " ".join(report["integrity"]["problems"]))
+        self.assertTrue(all(s["status"].startswith(("NOT CLEAN", "not-started")) for s in report["surfaces"].values()))
+        # no second run on an open ledger
+        code, _, err = quiet(shadow.main, self.run_argv(None, True, "--ledger", str(fresh)))
+        self.assertEqual(code, 2)
+        self.assertIn("did not finish", err)
+        # the acknowledgement needs a reason, and only the run and the reason
+        base = ["decide", "--state-dir", str(self.st), "--abandon-run", run]
+        self.assertEqual(quiet(shadow.main, base + ["--reason", " "])[0], 2)
+        self.assertEqual(quiet(shadow.main, base + ["--reason", "x", "--ledger", str(fresh)])[0], 2)
+        self.assertEqual(quiet(shadow.main, base[:3] + ["--abandon-run", "nope", "--reason", "x"])[0], 2)
+        code, out, err = quiet(shadow.main, base + ["--reason", "killed by the timeout"])
+        self.assertEqual(code, 0, err)
+        self.assertIn("refused", quiet(shadow.main, base + ["--reason", "again"])[2])
+        abandoned = shadow.read_index(self.st)[0][-1]
+        self.assertEqual((abandoned["event"], abandoned["reason"]), ("abandoned", "killed by the timeout"))
+        self.assertEqual(abandoned["diff_lines"], [r["_line"] for r in diffs])
+        code, report = self.summary()
+        self.assertTrue(report["integrity"]["ok"], report["integrity"]["problems"])
+        self.assertEqual((code, report["integrity"]["abandoned_runs"]), (1, [run]))
+        self.assertEqual(self.undecided_diffs(report), len(diffs))
+        for r in diffs:
+            code, _, err = quiet(shadow.main, ["decide", "--state-dir", str(self.st), "--ledger", str(fresh),
+                                               "--line", str(r["_line"]), "--decision", "not-a-port-error",
+                                               "--reason", "stub difference", "--clock", str(self.clock)])
+            self.assertEqual(code, 0, err)
+        code, report = self.summary()
+        self.assertEqual(self.undecided_diffs(report), 0)
+        if shadow.cpython_key(shadow.cpython_version(sys.executable)) == shadow.REFERENCE_CPYTHON:
+            self.assertEqual((code, report["surfaces"]["protocol"]["status"]), (0, "clean"))
+
+    def test_abandon_refuses_a_rewritten_ledger(self):
+        self.assertEqual(quiet(shadow.main, self.run_argv())[0], 0)
+        run = self.interrupted_run()
+        ledger = self.st / "workflow-manager.jsonl"
+        ledger.write_text("".join(ledger.read_text().splitlines(keepends=True)[:3]))
+        code, _, err = quiet(shadow.main, ["decide", "--state-dir", str(self.st), "--abandon-run", run,
+                                           "--reason", "x"])
+        self.assertEqual(code, 2)
+        self.assertIn("no longer starts with", err)
+
+    def test_diff_dir_of_an_unknown_run(self):
+        self.assertEqual(quiet(shadow.main, self.run_argv())[0], 0)
+        (self.st / "workflow-manager-diffs" / "20261211T000000Z-abcdef-0000").mkdir(parents=True)
+        code, report = self.summary()
+        self.assertEqual(code, 1)
+        self.assertIn("no run 20261211T000000Z-abcdef in the index", " ".join(report["integrity"]["problems"]))
+
+    def test_a_clock_name_with_another_root_is_evidence_only(self):
+        """The reviewer's probe R1: a repository in a directory named like a clock
+        repository does not count unless its root commit is the pinned one."""
+        code, out, _ = quiet(shadow.main, self.run_argv(None, False))
+        self.assertEqual(code, 0)
+        code, report = self.summary(clock=False)
+        p = report["surfaces"]["protocol"]
+        self.assertEqual((code, p["status"], p["counted"]["calls"]), (1, "no clock evidence", 0))
+        self.assertEqual(set(p["evidence_only"]["reasons"]), {"unknown-repository"})
+        self.assertTrue(all(r["root_commits"] == shadow.root_commits(self.target)
+                            for r in shadow.read_ledger(self.st / "workflow-manager.jsonl")))
+
+    def test_expect_head(self):
+        """The tail of the index is checked against a head recorded elsewhere."""
+        code, out, _ = quiet(shadow.main, self.run_argv())
+        head1 = run_json(out)["index_head"]
+        self.assertEqual(head1, shadow.read_index(self.st)[2][-1])
+        ledger = self.st / "workflow-manager.jsonl"
+        kept = ledger.read_bytes()
+        code, out, _ = quiet(shadow.main, self.run_argv(self.diffpin))
+        self.assertEqual(code, 1)
+        head2 = run_json(out)["index_head"]
+        self.assertTrue(self.summary("--expect-head", head2)[1]["integrity"]["ok"])
+        # drop the last run's lines and its rows: the chain alone cannot tell
+        index = self.st / shadow.INDEX_NAME
+        index.write_text("".join(index.read_text().splitlines(keepends=True)[:2]))
+        ledger.write_bytes(kept)
+        for d in (self.st / "workflow-manager-diffs").iterdir():
+            shutil.rmtree(d)
+        self.assertTrue(self.summary()[1]["integrity"]["ok"])
+        self.assertTrue(self.summary("--expect-head", head1)[1]["integrity"]["ok"])
+        code, report = self.summary("--expect-head", head2)
+        self.assertEqual((code, report["integrity"]["ok"]), (1, False))
+        self.assertIn("expected index head", report["integrity"]["problems"][0])
 
 
 if __name__ == "__main__":
