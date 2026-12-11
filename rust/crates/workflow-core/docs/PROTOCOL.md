@@ -3899,6 +3899,23 @@ repository whose one commit is the item's base, and holds that every (phase, ver
 answers a result; no exception is allowed. The P6 section's sentence about a row's own exception
 on the test's thin state describes the test before this change.
 
+**Deferred: five sites that refuse where Python answers.** At each site below, Python's answer
+comes from reading a value that a pinned reader refuses in Rust (a float, a lone surrogate or a
+document deeper than 1,000 levels), so Rust cannot give Python's answer without accepting it. Each
+Rust answer is the stricter one. None has a case pinning it yet; Part B of the refactor pins all
+five as divergences, a precondition of that PR.
+
+| Site | Refused reader | Python | Rust |
+| --- | --- | --- | --- |
+| `gate_reach.rs:139-155` | the committed registry | `null` (no blocker) | `registry_unresolvable` blocker; through `satisfy_acceptance_gate`, `AcceptancePreflightError` |
+| `git_transitions_5g.rs:342-352` | the artifact declarations | `VERIFIER_UNAPPROVED` | `VERIFIER_UNRESOLVABLE` |
+| `claims_io.rs:514-517` | `loads_raw` | state `valid` | state `undecidable` with the error text |
+| `load_config` (library `decide` with no item; `git.load_config`) | the config | row 1 `plan_start`; the config as read | row 1a blocked `plan_start_not_tracked`; `default_config()` |
+| `manual_verdict.rs:499-510` | the artifact declarations | baseline recorded (`7`) | `null`, with a `stage baseline not recorded` warning |
+
+`load_config`'s two answers are reachable only as direct library calls: `next-action`, `reconcile`
+and the CLI read the config first and refuse (slice P9c's `protocol-p9c-pin-*-config-*` pins).
+
 **Mutants and DIVERGED pins.** `parity.py check` holds a divergence case to its `expected-rust/`
 and reports FAIL when the Rust output changes (`judge_divergence`). Every slice's
 `run_mutants.py` counts a FAIL as a kill, so a mutant that changes only a pin's Rust output is
@@ -3916,7 +3933,7 @@ Evidence (`rust/parity/tools/refactor_a/`):
 - `fuzz.py`, an exact-oracle fuzz of both readers (`_parse_state_bytes` for `loads_raw`):
   floats, `NaN`, lone and paired surrogate escapes, encoded surrogate bytes, duplicate keys,
   4,300- and 4,301-digit integers, BOMs, UTF-16, invalid UTF-8, truncated documents and depths of
-  50, 120, 1,010 and 1,500 levels. Seeds 70101-70104, 3,000 documents each: 24,000 calls, 16,167
+  50, 120, 1,010 and 1,500 levels. Seeds 70101-70104, 3,000 documents each: 12,000 documents in 24,000 calls, 16,167
   equal frames, 7,833 refusals where Python reads a document outside the domain, 0 mismatches.
 
 ```sh
