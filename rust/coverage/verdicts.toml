@@ -1,0 +1,22 @@
+# Manual verdicts for the test-coverage ledger (docs/rust-port/COVERAGE.md).
+#
+# Key: "<module>::<class>". Each entry overrides the computed verdict and needs a one-line reason
+# (no "|"). `verdict` is one of: mirrored, function-covered, not-ported, exempt-candidate,
+# needs-verdict. A key naming a class that no longer exists fails the generator and the freshness
+# test. These are evidence notes, not owner decisions (Q-O5).
+
+["workflow_gate_policy_test.py::TestAllHumanEquivalence"]
+verdict = "function-covered"
+reason = "not the protocol class of that name the port documents cite (their line numbers are workflow_protocol_test.py's); its wp.run, wp.state_identity and gate-policy functions have parity cases"
+
+["workflow_protocol_test.py::TestAllHumanEquivalence"]
+verdict = "mirrored"
+reason = "slice P9b mirrors its scenarios on the current side (PROTOCOL.md, P9b's matrix and describe families); its comparison with the 2.7.0 module is Python against older Python and stays Python (P9b's Not mirrored list)"
+
+["workflow_protocol_test.py::TestEquivalenceAgainstV280"]
+verdict = "mirrored"
+reason = "slice P9b mirrors its scenarios on the current side; its comparison with the 2.8.0 module is Python against older Python and stays Python (P9b's Not mirrored list)"
+
+["workflow_protocol_test.py::TestUpdateSimulation27To28"]
+verdict = "mirrored"
+reason = "slice P9b's update family mirrors both configurations after the update; the 2.7.0 module's own reads are Python against older Python (P9b's Not mirrored list)"
