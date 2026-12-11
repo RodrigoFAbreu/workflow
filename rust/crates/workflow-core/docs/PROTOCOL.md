@@ -3484,7 +3484,7 @@ Not mirrored, and why:
 generator: the scripts are committed in the base, and the manifest keeps its `worktree_root:`
 line. It then compares each call's answer with the recorded history's, step by step. Commit SHAs,
 content ids and bundle ids are masked, and the bases and state identities are dropped. All
-@@PROBE@@ answers in the eight histories are equal, and so are the steps the histories take. The
+287 answers in the eight histories are equal, and so are the steps the histories take. The
 raw answers all differ, because the probe's SHAs differ, so the scripts were indeed committed.
 The plan-stage declarations of `_seed_unrouted` exclude nothing under `scripts/`, but no history
 changes a path there.
@@ -3553,7 +3553,12 @@ The config is neither hashed nor written, so both sides read it at 128 levels.
   `reconcile` reaches `progress`, `gate_reached`, `no_progress` and the gate decision's
   `invalid_request`, and `record-external-result` records both stages' `REVISE` and `APPROVE`
   and a `pr_review_result` (`pr_reported`).
-- **Size and time.** The 119 kept cases add @@SIZE@@ under `rust/parity/cases`. @@TIME@@
+- **Size and time.** The 119 kept cases add 36 MB under `rust/parity/cases` on disk (`du`; 21 MB of file
+  content), and the full set was 46 MB. On a 4-core machine with `--jobs 4`, `check` and
+  `both` over them take 8.9 s and 15.4 s. A random sample of 1,190 other cases takes 10.6 s and
+  60.8 s, so a P9c case costs about 3.4 times an average case. That projects to about 1.2
+  minutes added over both CI shards, roughly 35 to 70 seconds a shard, against the 55-to-58-minute
+  baseline and the 120-minute timeout.
 - **Arcs.** `evidence.py arcs` traces every function of `workflow_protocol.py` and
   `workflow_gate_policy.py`, P9b's classifiers, the writers `record-external-result` calls
   (`ingest_manual_review_verdict`, `record_functional_evidence`, `record_pr_fact`), and the two
@@ -3580,7 +3585,22 @@ The config is neither hashed nor written, so both sides read it at 128 levels.
   completed))`), is equivalent for every input, with no reachability claim. `completed` is
   always the list `checkpoint_delta` builds, and when it is empty `py_in(last, completed)` is
   false whatever `last` is, so the dropped conjunct never decides the result.
-- **History fuzz.** @@FUZZ@@
+- **History fuzz.** `fuzz.py`, 200 random histories, seed 20261211, took 529 s with four
+  workers (2-hour cap, D-013 memory cap). The shapes are `h22` (2.2 or 2.1), `human` (the
+  all-human run, then a reported fact of a random forge state), `policy` (`seed_lifecycle` with
+  no file, the technical or the plan gate human, or the all-human file, audited reviews and a
+  random forge state, then a reported fact), `v1plan` and `v1impl`. They use random verdict
+  scripts (`REVISE` rounds, now and then a `BLOCK`). The fuzz compared the frozen Python in
+  process with the debug shim byte for byte at every one of 7,261 protocol calls:
+  - 4,766 `next-action` calls, over 33 distinct (row, reason code) pairs;
+  - 1,770 `reconcile` calls: `progress` 977, `gate_reached` 719, `no_progress` 74;
+  - 725 `record-external-result` calls, run on two copies with the written files compared too:
+    both stages' `REVISE`, `APPROVE` and `BLOCK`, 54 functional records and 192 pull-request
+    facts.
+
+  It found 0 mismatches. 170 histories ran to their end, and 30 ended where the test's own
+  driver stops: a `BLOCK` verdict's blocked decision, a refusal loop, or a script the driver
+  cannot follow. Every call up to that point was compared.
 - **Python test classes.** Mirrored as above: `TestLifecycleEndToEnd2_2` (its 3 tests),
   `TestLifecycleEndToEndV1` (2) and `TestAllHumanLifecycle` (1). The automatic and mixed
   histories, and the deferred writer halves, are slice P9d's.
