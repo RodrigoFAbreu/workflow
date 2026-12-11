@@ -1,0 +1,13 @@
+# Defect register: slice p2's entries and cases (README.md, "Defect register").
+
+[[extend]]
+id = "DIV-LONE-SURROGATE"
+cases = ["protocol-p2-evidence-input-lone-surrogate-divergence", "protocol-p2-evidence-input-lone-surrogate-top-level-string-divergence"]
+
+[[extend]]
+id = "DIV-FLOAT"
+cases = ["protocol-p2-evidence-input-float-top-level-divergence", "protocol-p2-evidence-input-float-in-object-divergence", "protocol-p2-evidence-input-nan-top-level-divergence", "protocol-p2-evidence-input-float-duplicate-key-divergence"]
+
+[[extend]]
+id = "DIV-NESTING"
+cases = ["protocol-p2-state-identity-work-item-list-127-levels-divergence", "protocol-p2-evidence-input-nesting-1001-levels-in-object-divergence", "protocol-p2-evidence-input-nesting-1001-levels-top-level-list-divergence", "protocol-p2-evidence-input-nesting-128-levels-divergence", "protocol-p2-work-item-of-nesting-128-levels-divergence"]

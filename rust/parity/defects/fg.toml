@@ -1,0 +1,13 @@
+# Defect register: slice fg's entries and cases (README.md, "Defect register").
+
+[[extend]]
+id = "DIV-LONE-SURROGATE"
+cases = ["forge-parse-lone-surrogate-pinned-divergence"]
+
+[[extend]]
+id = "DIV-FLOAT"
+cases = ["forge-parse-float-number-pinned-divergence", "forge-parse-nan-pinned-divergence"]
+
+[[extend]]
+id = "DIV-NESTING"
+cases = ["forge-parse-nesting-1001-pinned-divergence"]

@@ -135,7 +135,7 @@
 //! * `plan_publication`: `publish_plan_revision` and its two-stage branch
 //!   `_publish_plan_revision_two_stage`.
 //!
-//! Step 6's slice P5b-1 adds the apply-review-feedback binding (`docs/PROTOCOL.md`):
+//! Step 6's slice P5b-1 adds the apply-review-feedback binding (`docs/protocol/p5b1.md`):
 //!
 //! * `apply_binding`: `assert_apply_plan_review_feedback`, `_apply_review_bundle_dir`,
 //!   `apply_review_feedback_binding_selection`, `assert_apply_review_feedback_binding` and

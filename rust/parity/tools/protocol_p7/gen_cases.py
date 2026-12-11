@@ -213,7 +213,7 @@ for fx, kind in TWO_STAGE:
 # first guard after the work item check, so before the bundle id matters): every fixture keeps its
 # `generation_head:` line (compared, and equal); a `worktree_root:` line naming another directory and a
 # `generation_head:` naming another commit are each refused. The equal `worktree_root:` cannot be a
-# committed case: it is the run's own temp directory (see PROTOCOL.md).
+# committed case: it is the run's own temp directory (see docs/protocol/p7.md).
 MANIFEST = ".ai-review/wi/current/MANIFEST.md"
 _P22 = FX["plan-2.2"]["ids"]
 _ok22 = dict(rcid=_P22["P"], bundle=_P22["B"], base=_P22["base"], role="MANUAL_EXTERNAL_PLAN_REVIEW")

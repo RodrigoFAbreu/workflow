@@ -14,8 +14,12 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import unittest
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import parity  # noqa: E402
 
 CASES = Path(__file__).resolve().parent / "cases"
 EXPECTED = re.compile(r"^[^/]+/expected[^/]*/")
@@ -36,9 +40,12 @@ def listed_but_untracked(tracked):
     missing = []
     for fj in sorted(CASES.glob("*/expected*/files.json")):
         base = fj.parent.relative_to(CASES).as_posix() + "/files/"
-        for rel, e in json.loads(fj.read_bytes())["entries"].items():
-            if e.get("type") == "file" and not e.get("unreadable") and base + rel not in tracked:
-                missing.append(base + rel)
+        entries = json.loads(fj.read_bytes())["entries"]
+        # the recorded files are stored under their portable names (README.md, "Portable case paths")
+        stored = parity.stored_paths(rel for rel, e in entries.items() if e.get("type") == "file" and not e.get("unreadable"))
+        for rel, e in entries.items():
+            if e.get("type") == "file" and not e.get("unreadable") and base + stored[rel] not in tracked:
+                missing.append(base + stored[rel])
     return missing
 
 

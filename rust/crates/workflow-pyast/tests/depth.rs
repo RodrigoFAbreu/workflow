@@ -5,7 +5,7 @@
 //! `elif`), and the deepest accepted input does not overflow the Rust stack of
 //! the parse thread in an unoptimized build. The tests below also pin the
 //! divergence entries DIV-PYAST-CSTACK and DIV-PYAST-AST-DEPTH
-//! (rust/parity/defects.toml).
+//! (rust/parity/defects/pyast.toml).
 
 use workflow_pyast::{parse, Options};
 

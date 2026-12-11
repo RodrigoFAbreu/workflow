@@ -202,7 +202,7 @@ impl std::fmt::Display for SpawnError {
     /// (`os.pipe`'s `EMFILE`/`ENFILE`, the fork's `EAGAIN`/`ENOMEM`) carries no filename, while
     /// this text always names one: `Command::spawn` does not say which side failed, and the errno
     /// alone does not either (`execve` can fail with each of them). Registered as
-    /// `DIV-SPAWN-PARENT-FILENAME` in `rust/parity/defects.toml`.
+    /// `DIV-SPAWN-PARENT-FILENAME` in `rust/parity/defects/s5h.toml`.
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(
             f,
