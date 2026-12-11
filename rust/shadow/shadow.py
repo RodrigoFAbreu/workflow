@@ -29,6 +29,7 @@ See docs/rust-port/SHADOW.md.
 """
 import argparse
 import datetime
+import fcntl
 import hashlib
 import json
 import os
@@ -572,10 +573,14 @@ def ledger_status(entries):
     return last, problems
 
 
-def append_index(state_dir, entry, prev):
-    entry = dict(entry, schema=INDEX_SCHEMA, prev=prev)
-    with open(Path(state_dir) / INDEX_NAME, "a", encoding="utf-8") as f:
-        f.write(json.dumps(entry, sort_keys=True) + "\n")
+def append_index(state_dir, entry):
+    """Append one run under a lock: runs of several targets may share the index."""
+    with open(Path(state_dir) / INDEX_NAME, "a+", encoding="utf-8") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        f.seek(0)
+        lines = f.read().splitlines()
+        f.write(json.dumps(dict(entry, schema=INDEX_SCHEMA, prev=sha256(lines[-1]) if lines else None),
+                           sort_keys=True) + "\n")
 
 
 def read_ledger(path):
@@ -598,7 +603,7 @@ def cmd_run(args):
     ledger_path = Path(args.ledger).resolve() if args.ledger else state_dir / ("%s.jsonl" % name)
     check_outside(ledger_path, target, "ledger")
     state_dir.mkdir(parents=True, exist_ok=True)
-    entries, problems, prev = read_index(state_dir)
+    entries, problems, _ = read_index(state_dir)
     last, lproblems = ledger_status(entries)
     if problems or lproblems.get(str(ledger_path)):
         raise ShadowError("refused: the run index or this ledger fails its check: %s"
@@ -648,7 +653,7 @@ def cmd_run(args):
         "rows_before": rows_before, "sha256_before": sha_before, "rows_after": rows_after, "sha256_after": sha_after,
         "classes": classes, "diff_lines": [rows_before + k + 1 for k, r in enumerate(records) if r["class"] == "DIFF"],
         "rust_build_commit": build["commit"], "rust_release": build["rust_release"], "cpython": cpython,
-    }, prev)
+    })
     clock = load_clock(args.clock)
     summary = summarize(records)
     summary["surfaces"] = surface_summary(records, clock, utc_today(), None)

@@ -91,7 +91,7 @@ A ledger row belongs to a surface by its front end (`protocol`, `state`), or, fo
 
 ## The run index
 
-Ledgers are scratch-like files, so `run` records each run in `<state-dir>/index.jsonl`: the run, the target and its `HEAD`, the ledger's absolute path, its row count and sha256 before and after the run, the class counts, the ledger lines of the run's DIFFs, the build and the interpreter. Each index line holds the sha256 of the line before it.
+Ledgers are scratch-like files, so `run` records each run in `<state-dir>/index.jsonl`: the run, the target and its `HEAD`, the ledger's absolute path, its row count and sha256 before and after the run, the class counts, the ledger lines of the run's DIFFs, the build and the interpreter. Each index line holds the sha256 of the line before it. Runs of several targets may share a state dir (the index is appended to under a lock); one ledger takes one run at a time.
 
 `summary --state-dir` reads every ledger the index names, never a list given by hand, and fails the check (no clean clock) when: an index line is not JSON or breaks the hash chain; a ledger is missing; a ledger's sha256 or row count differs from its last run's; or a run started from a ledger state the index does not record. The summary prints the sha256 of the index's last line; recording it with each weekly report also makes a dropped last line visible. `summary LEDGER...` reads ledgers given by path for inspection only and never reports a clean clock.
 

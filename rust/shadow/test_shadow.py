@@ -446,11 +446,9 @@ class Clock(unittest.TestCase):
         """A ledger recorded in the run index, as a run leaves it."""
         path = self.st / name
         path.write_text("".join(json.dumps(r) + "\n" for r in recs))
-        _, _, prev = shadow.read_index(self.st)
         sha, rows = shadow.file_digest(path)
         shadow.append_index(self.st, {"run": "r", "target": "t", "ledger": str(path), "rows_before": 0,
-                                      "sha256_before": shadow.sha256(b""), "rows_after": rows, "sha256_after": sha},
-                            prev)
+                                      "sha256_before": shadow.sha256(b""), "rows_after": rows, "sha256_after": sha})
         return path
 
     def decide(self, ledger, line, decision, reason="r", date=None, surface=None, cmd="decide", today="2026-12-20"):
