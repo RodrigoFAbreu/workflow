@@ -487,5 +487,117 @@ class ChangedCommandTest(unittest.TestCase):
         self.assertIn("shard 1/2: 0 case(s)", stdout)
 
 
+class WrapperModulesTest(unittest.TestCase):
+    """`changed` over the split wrappers: the registry `parity_wrappers.py` imports every slice
+    module `wrappers/<slice>.py` (README.md, "Wrapper modules")."""
+
+    REGISTRY = "from wrappers.a import *  # noqa: F401,F403\nfrom wrappers.b import *  # noqa: F401,F403\n"
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.repo = Path(self._tmp.name) / "repo"
+        self.cases = self.repo / CASES
+        self.wrappers = self.repo / "rust/parity/adapters/wrappers"
+        self.wrappers.mkdir(parents=True)
+        (self.repo / "scripts").mkdir()
+        (self.repo / "scripts/mod.py").write_text("X = 1\n")
+        (self.wrappers.parent / "parity_wrappers.py").write_text(self.REGISTRY)
+        (self.wrappers / "_common.py").write_text("import json\n\n\ndef _dump(x):\n    return json.dumps(x)\n")
+        (self.wrappers / "a.py").write_text('"""Slice a."""\nimport workflow_state as ws\nfrom wrappers._common import _dump\n'
+                                            "\n\ndef a_one(x):\n    return _dump(x)\n")
+        (self.wrappers / "b.py").write_text("def b_one(x):\n    return x\n")
+        for cid, name in (("f-1", "a_one"), ("f-2", "b_one"), ("f-3", "a_new"), ("f-4", "c_one")):
+            d = self.cases / cid
+            d.mkdir(parents=True)
+            (d / "case.json").write_text(json.dumps({"id": cid, "kind": "function", "function": {
+                "python": "parity_wrappers." + name, "rust_op": "x", "rust_shim": None}}))
+        d = self.cases / "c-1"
+        d.mkdir()
+        (d / "case.json").write_text(json.dumps({"id": "c-1", "kind": "cli", "argv": {"python": ["x"], "rust": None}}))
+        git(self.repo, "init", "-q", "-b", "main")
+        self.commit("base")
+
+    def commit(self, message):
+        git(self.repo, "add", "-A")
+        git(self.repo, "commit", "-q", "--allow-empty", "-m", message)
+
+    def changed(self):
+        out = Path(self._tmp.name) / "sel.txt"
+        code, stdout, stderr = run("changed", "HEAD^1", "HEAD", str(self.cases), "--out", str(out))
+        self.assertEqual(code, 0, stderr)
+        return stdout.strip(), out.read_text().splitlines(), stderr
+
+    def append(self, name, text):
+        with (self.wrappers / name).open("a") as f:
+            f.write(text)
+
+    def test_an_append_to_a_slice_module_selects_the_callers_and_a_canary(self):
+        self.append("a.py", "\n\ndef a_new(x):\n    return [x]\n")
+        self.commit("append")
+        scope, ids, stderr = self.changed()
+        self.assertEqual((scope, ids), ("changed", ["f-1", "f-3"]))  # f-1: the canary
+        self.assertIn("appends a_new, plus a canary case", stderr)
+
+    def test_an_append_to_common_selects_a_canary(self):
+        self.append("_common.py", "\n\ndef _other(x):\n    return x\n")
+        self.commit("append")
+        self.assertEqual(self.changed()[:2], ("changed", ["f-1"]))
+
+    def test_any_other_change_to_a_slice_module_selects_every_function_case(self):
+        self.append("b.py", "\nws.patched = 1\n")
+        self.commit("edit")
+        scope, ids, stderr = self.changed()
+        self.assertEqual((scope, ids), ("changed", ["f-1", "f-2", "f-3", "f-4"]))
+        self.assertIn("every function case", stderr)
+
+    def test_a_def_shadowing_another_slices_name_selects_that_names_callers(self):
+        # registered after a.py, b.py's a_one replaces a's under the registry's name
+        # (test_wrappers.py refuses it; the selection stays sound without that test)
+        self.append("b.py", "\n\ndef a_one(x):\n    return x\n")
+        self.commit("shadow")
+        self.assertEqual(self.changed()[:2], ("changed", ["f-1"]))
+
+    def test_an_import_another_module_already_runs_is_admitted(self):
+        self.append("b.py", "import workflow_state as ws\n\n\ndef b_two(x):\n    return ws\n")
+        self.commit("append")
+        self.assertEqual(self.changed()[:2], ("changed", ["f-1"]))
+
+    def test_a_new_registered_module_selects_its_callers_and_a_canary(self):
+        (self.wrappers / "c.py").write_text('"""Slice c."""\nfrom wrappers._common import _dump\n\n\n'
+                                            "def c_one(x):\n    return _dump(x)\n")
+        (self.wrappers.parent / "parity_wrappers.py").write_text(
+            self.REGISTRY + "from wrappers.c import *  # noqa: F401,F403\n")
+        self.commit("new slice")
+        scope, ids, stderr = self.changed()
+        self.assertEqual((scope, ids), ("changed", ["f-1", "f-4"]))
+        self.assertIn("registers the new wrapper module(s) c", stderr)
+        self.assertIn("a new wrapper module binding _dump, c_one, plus a canary case", stderr)
+
+    def test_a_new_module_running_code_at_import_selects_every_function_case(self):
+        (self.wrappers / "c.py").write_text("import workflow_state as ws\nws.patched = 1\n\n\ndef c_one(x):\n    return x\n")
+        (self.wrappers.parent / "parity_wrappers.py").write_text(
+            self.REGISTRY + "from wrappers.c import *  # noqa: F401,F403\n")
+        self.commit("new slice")
+        self.assertEqual(self.changed()[:2], ("changed", ["f-1", "f-2", "f-3", "f-4"]))
+
+    def test_any_other_registry_change_selects_every_function_case(self):
+        for text in ("from wrappers.b import *  # noqa: F401,F403\nfrom wrappers.a import *  # noqa: F401,F403\n",
+                     self.REGISTRY + "from wrappers.a import *  # noqa: F401,F403\n",
+                     self.REGISTRY + "from wrappers.nope import *  # noqa: F401,F403\n"):
+            with self.subTest(text=text):
+                (self.wrappers.parent / "parity_wrappers.py").write_text(text)
+                self.commit("registry")
+                self.assertEqual(self.changed()[:2], ("changed", ["f-1", "f-2", "f-3", "f-4"]))
+
+    def test_a_deleted_module_or_a_file_that_is_not_a_slice_module_selects_every_case(self):
+        (self.wrappers / "notes.txt").write_text("x\n")
+        self.commit("notes")
+        self.assertEqual(self.changed()[0], "all")
+        (self.wrappers / "b.py").unlink()
+        self.commit("delete")
+        self.assertEqual(self.changed()[:2], ("all", ["c-1", "f-1", "f-2", "f-3", "f-4"]))
+
+
 if __name__ == "__main__":
     unittest.main()

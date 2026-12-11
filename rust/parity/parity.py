@@ -1610,7 +1610,7 @@ def _inert_class(node):
     return True
 
 
-def appended_names(base_src, head_src, module):
+def appended_names(base_src, head_src, module, imported_elsewhere=()):
     """(names, why): the top-level names a change to a wrapper module only ADDS, or
     (None, why) when the change may alter what the module's existing code does.
 
@@ -1623,7 +1623,9 @@ def appended_names(base_src, head_src, module):
     no existing code can reach it, even through getattr), and not starting with a
     prefix the base looks up through globals(). A base that reaches names any other
     dynamic way (`_dynamic_uses`: vars(), sys.modules, eval, ...) admits nothing. A case can then reach
-    only code the base already had, which is unchanged, or the new name it calls."""
+    only code the base already had, which is unchanged, or the new name it calls.
+    `imported_elsewhere` names modules that already run in every process importing this module (a
+    wrapper module's import may name one of them as well as one of its own base's)."""
     try:
         base, head = ast.parse(base_src), ast.parse(head_src)
     except (SyntaxError, ValueError) as exc:
@@ -1637,7 +1639,7 @@ def appended_names(base_src, head_src, module):
     if prefixes is None or _globals_prefixes(head) != prefixes:
         return None, "looks names up through globals() in a way that cannot be bounded"
     imported = {a.name for n in ast.walk(base) if isinstance(n, ast.Import) for a in n.names} | {
-        n.module for n in ast.walk(base) if isinstance(n, ast.ImportFrom) and n.level == 0}
+        n.module for n in ast.walk(base) if isinstance(n, ast.ImportFrom) and n.level == 0} | set(imported_elsewhere)
     old = [_segment(base_lines, n) for n in base.body]
     i, names = 0, []
     for node in head.body:
@@ -1792,6 +1794,97 @@ def adapter_selection(path_rest, base_src, head_src, modules, script_names, impo
         "%s, plus a canary case%s" % (why, also)
 
 
+#: The wrappers are split per slice: `adapters/wrappers/<slice>.py`, with `_common.py` for the
+#: helpers several slices use, and `adapters/parity_wrappers.py` is the registry that imports every
+#: one of them (`from wrappers.<slice> import *`), so a case still names `parity_wrappers.<name>`.
+WRAPPERS_PACKAGE = "wrappers"
+REGISTRY = "parity_wrappers"
+_SLICE_FILE_RX = re.compile(r"wrappers/([A-Za-z_][A-Za-z0-9_]*)\.py")
+
+
+def imported_modules(src):
+    """The modules a source imports anywhere (`import x.y` gives x.y, `from x import y` gives x;
+    relative imports are left out); empty when it does not parse."""
+    try:
+        tree = ast.parse(src)
+    except (SyntaxError, ValueError):
+        return set()
+    return {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names} | {
+        n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.level == 0 and n.module}
+
+
+def _registered(node):
+    """The slice a registry statement registers (`from wrappers.<slice> import *`), or None."""
+    if isinstance(node, ast.ImportFrom) and node.level == 0 and (node.module or "").startswith(WRAPPERS_PACKAGE + ".") \
+            and [a.name for a in node.names] == ["*"] and node.module.count(".") == 1:
+        return node.module.split(".", 1)[1]
+    return None
+
+
+def registry_selection(base_src, head_src, base_slices, head_slices):
+    """(set(), why) when a change to the registry only registers slice modules that are new at
+    the head: the base statements kept, in order, and each new statement one
+    `from wrappers.<slice> import *` of a module absent at the base and present at the head. The
+    new modules' own selection (`wrapper_selection`) covers what they define. Otherwise None."""
+    try:
+        base, head = ast.parse(base_src), ast.parse(head_src)
+    except (SyntaxError, ValueError):
+        return None
+    base_lines, head_lines = _source_lines(base_src), _source_lines(head_src)
+    old = [_segment(base_lines, n) for n in base.body]
+    i, added = 0, []
+    for node in head.body:
+        if i < len(old) and _segment(head_lines, node) == old[i]:
+            i += 1
+            continue
+        name = _registered(node)
+        if name is None or name in base_slices or name not in head_slices or name in added:
+            return None
+        added.append(name)
+    if i != len(old):
+        return None
+    return set(), "registers the new wrapper module(s) %s" % ", ".join(added)
+
+
+def wrapper_selection(name, base_src, head_src, modules, imported):
+    """(cases, why) for a change to the slice module `adapters/wrappers/<name>.py`, None for
+    every case. The registry imports every slice module, so a module's top level runs in every
+    function case of `parity_wrappers` and its names are the registry's; `modules` is
+    `_wrapper_modules_at` of the head, `imported` the modules the adapters at the base import
+    (they already run in every such case).
+
+    A deleted module affects every case. A change that only appends (`appended_names`) affects
+    the function cases calling a name it appends, plus one canary case (any function case: the
+    append must not break the registry's import). A new module whose top level, after a
+    docstring, only appends in that sense affects the cases calling a name it binds, plus a
+    canary; any other change, or any other new module, affects every function case."""
+    if head_src is None:
+        return None, "a deleted wrapper module"
+    calls = modules.get(REGISTRY, {})
+    every = set().union(set(), *calls.values())
+    canary = {min(every)} if every else set()
+    def calling(names):
+        return set().union(set(), *(calls.get(n, set()) for n in names))
+    if base_src is None:
+        prefix = ""
+        try:
+            tree = ast.parse(head_src)
+        except (SyntaxError, ValueError) as exc:
+            return every, "a new wrapper module that does not parse (%s): every function case" % exc
+        first = tree.body[0] if tree.body else None
+        if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant) and isinstance(first.value.value, str):
+            prefix = "\n".join(_source_lines(head_src)[:first.end_lineno])
+        names, why = appended_names(prefix, head_src, name, imported)
+        if names is None:
+            return every, "a new wrapper module whose top level %s: every function case" % why
+        return calling(names) | canary, "a new wrapper module binding %s, plus a canary case" % (
+            ", ".join(sorted(names)) or "nothing")
+    names, why = appended_names(base_src, head_src, name, imported)
+    if names is None:
+        return every, "every function case: %s" % why
+    return calling(names) | canary, "%s, plus a canary case" % why
+
+
 def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapters=None):
     """The cases `both` must run for a change to `paths` (repository-relative):
     (every, reasons, ids). `every` is True when a path the live Python side or the
@@ -1879,9 +1972,27 @@ def changed_cases(target, base, head):
             Path(p).name[:-3]: _text_at(repo, head, p)
             for p in listed.decode("utf-8", "surrogateescape").split("\0")
             if p.endswith(".py") and Path(p).name != "py_call.py"})
+        slices_at = {rev: {Path(p).name[:-3] for p in _git_out(
+            repo, "ls-tree", "-z", "--name-only", rev, "--", harness + "adapters/wrappers/").decode(
+            "utf-8", "surrogateescape").split("\0") if p.endswith(".py")} for rev in (base, head)}
+        imported = set()
+        for p in _git_out(repo, "ls-tree", "-r", "-z", "--name-only", base, "--", harness + "adapters/").decode(
+                "utf-8", "surrogateescape").split("\0"):
+            if p.endswith(".py") and Path(p).name != "py_call.py":
+                imported |= imported_modules(_text_at(repo, base, p) or "")
         for p in changed_adapters:
-            adapters[p] = adapter_selection(p[len(harness + "adapters/"):], _text_at(repo, base, p),
-                                            _text_at(repo, head, p), modules, script_names, imports)
+            rest = p[len(harness + "adapters/"):]
+            base_src, head_src = _text_at(repo, base, p), _text_at(repo, head, p)
+            slice_file = _SLICE_FILE_RX.fullmatch(rest)
+            if slice_file:
+                adapters[p] = wrapper_selection(slice_file.group(1), base_src, head_src, modules, imported)
+                continue
+            if rest == REGISTRY + ".py" and base_src is not None and head_src is not None:
+                registered = registry_selection(base_src, head_src, slices_at[base], slices_at[head])
+                if registered is not None:
+                    adapters[p] = registered
+                    continue
+            adapters[p] = adapter_selection(rest, base_src, head_src, modules, script_names, imports)
     every, reasons, ids = select_changed(paths, cases_rel, head_dirs, base_dirs, defects, adapters)
     return every, reasons, ids, len(head_dirs)
 

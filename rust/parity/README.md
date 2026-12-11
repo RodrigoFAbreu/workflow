@@ -108,6 +108,20 @@ for the change HEAD^1..HEAD of the pull request's merge ref:
 - every case a changed `defects.toml` entry lists, before or after the change
   (an entry added, removed or edited). A change to anything in the register
   but its `[[defect]]` entries, or an id listed twice, selects every case.
+- for a changed slice module of the wrappers, `adapters/wrappers/<slice>.py`
+  (`wrapper_selection`; below, "Wrapper modules"): the registry imports every
+  slice module, so its top level runs in every function case and its names are
+  the registry's. When the change only appends (below; a new import may also
+  name a module another adapters file already imports), the function cases
+  calling a name it appends, plus one canary function case; otherwise every
+  function case. A new slice module is the same, read as appended to an empty
+  module after its docstring: the cases calling a name it binds plus a canary,
+  or every function case when its top level runs code. A change to the
+  registry `adapters/parity_wrappers.py` that only adds
+  `from wrappers.<slice> import *` lines for slice modules new at the head
+  selects nothing itself (their own selection covers them); any other change
+  is read as a wrapper module change, below. A deleted slice module, or
+  anything else under `adapters/wrappers/`, selects every case.
 - for a changed wrapper module `adapters/<m>.py` (not `py_call.py`): when the
   change only appends (below), the function cases whose `function.python`
   calls a name it appends, plus one canary case of `<m>` (any case importing
@@ -158,7 +172,8 @@ and the new name it calls, so only the cases calling a new name can change.
 Replayed over the 40 `main` commits before this rule, most slice-porting pull
 requests only append wrappers and select a few hundred cases. A slice can keep
 its wrappers appendable by putting module constants and seams inside its
-functions, or in a new wrapper module of its own.
+functions, or in a new wrapper module of its own (since Refactor B2, a slice
+module `adapters/wrappers/<slice>.py`, "Wrapper modules").
 
 The shards and the verdict each recompute the selection from the same two
 revisions, so `coverage --cases-from` checks the shards ran exactly it. The
@@ -377,7 +392,7 @@ No case may reach GitHub or the network, and none does:
 ## Function cases
 
 The Python side is `adapters/py_call.py DOTTED.FUNCTION`, with
-the repository `scripts/` and `adapters/` directories on `sys.path` (`adapters/parity_wrappers.py` holds thin wrappers for functions whose arguments JSON cannot carry, such as a `Path`), reading `{"args": [...], "kwargs": {...}}` on
+the repository `scripts/` and `adapters/` directories on `sys.path` (`adapters/parity_wrappers.py` registers thin wrappers for functions whose arguments JSON cannot carry, such as a `Path`; see "Wrapper modules"), reading `{"args": [...], "kwargs": {...}}` on
 stdin. The Rust side is a shim binary per crate (suggested name
 `<crate>-parity-shim`, found through `rust_shim`) reading
 `{"op": "<rust_op>", "args": [...], "kwargs": {...}}` on stdin. Both write one
@@ -401,6 +416,28 @@ D-008's 127-level limit, so an op returning a value nested 128 to 1000 levels
 deep (which the reader accepts, D-011) shows the writer's refusal, not the
 value: a case cannot show the reader alone at those depths
 (`DIV-NESTING`).
+
+### Wrapper modules
+
+The wrappers are split per slice (Refactor B2): `adapters/wrappers/<slice>.py`
+holds one slice's wrappers, `adapters/wrappers/_common.py` the private helpers
+that more than one slice uses (the setup steps, the fixed temp root, the
+protocol call views), and `adapters/parity_wrappers.py` is only the registry:
+one `from wrappers.<slice> import *` line per slice module, in the order the
+slices were added, so a case still names `parity_wrappers.<name>` and the
+registry's names are exactly the slice modules' public defs. A new slice
+creates its own module and appends its line to the registry; it never edits
+another slice's module. A helper another slice also needs moves to `_common.py`
+in its own pull request. `test_wrappers.py` checks that every slice module is
+registered once, no public name is defined twice (a later module never redefines
+one), every name is a def (no module-level wrapper assignment) and no module but
+the registry star-imports, and holds the registry's names at B2 as a frozen
+list. The modules of B2 are named after the slices that wrote them: `s2ab`
+(steps 2a and 2b, `fp_*`: one module, since `fp_after_mkdir` and `fp_after_mkfifo`
+look up any `fp_*` wrapper through `globals()`), `s2c_alpha` (`fg_*`), `s3a` ... `s3c4b` (the pure
+state slices), `s5a` ... `s5q` (step 5; the three parts of 5g are one module),
+`gp1` ... `gp3`, `fg` (`forge_*`), `pyast`, `p1` ... `p5d` and `r1` (both of
+its sections).
 
 ## Defect register
 
