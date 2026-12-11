@@ -19,14 +19,26 @@ import parity  # noqa: E402
 #: (but not from the repository root). A Windows checkout needs `core.longpaths` for them; no
 #: other may be added.
 LONG_PATHS = {
-    b"rust/parity/cases/protocol-p9d-trwithdraw-s03-r9-reconcile-progress-w-publish-and-bind-plan-bundle/"
-    b"expected/files/.ai-review/wi/review-baselines/MANUAL_EXTERNAL_PLAN_REVIEW/pin/docs/ai-workflow/"
-    b"requirements/wi-mapping.json",
+    b'rust/parity/cases/protocol-p9d-autoadd-s13-r23-reconcile-no-progress-proof-last-completed-null/expected/files/.ai-review/wi/review-baselines/MANUAL_EXTERNAL_PLAN_REVIEW/pin/docs/ai-workflow/requirements/wi-mapping.json',
+    b'rust/parity/cases/protocol-p9d-pin-reconcile-history-state-nesting-1001-levels-divergence/expected-rust/files/.ai-review/wi/review-baselines/MANUAL_EXTERNAL_PLAN_REVIEW/pin/docs/ai-workflow/requirements/wi-mapping.json',
+    b'rust/parity/cases/protocol-p9d-trfloor-s02-r14a-reconcile-no-progress-w-commit-gate-policy-floor/expected/files/.ai-review/wi/review-baselines/MANUAL_EXTERNAL_PLAN_REVIEW/pin/docs/ai-workflow/requirements/wi-mapping.json',
+    b'rust/parity/cases/protocol-p9d-trwithdraw-s03-r9-reconcile-progress-w-publish-and-bind-plan-bundle/expected/files/.ai-review/wi/review-baselines/MANUAL_EXTERNAL_PLAN_REVIEW/pin/docs/ai-workflow/registry/wi-registry.json',
+    b'rust/parity/cases/protocol-p9d-trwithdraw-s03-r9-reconcile-progress-w-publish-and-bind-plan-bundle/expected/files/.ai-review/wi/review-baselines/MANUAL_EXTERNAL_PLAN_REVIEW/pin/docs/ai-workflow/requirements/wi-mapping.json',
 }
 
 HOSTILE = [b"q\"uote.txt", b"plan.md ", b"a.", b"x\ny", b"t\tab", b"ctl\x01", b":x", b"a*b", b"<>|?",
            b"back\\slash", b"CON", b"con.txt", b"Nul.tar.gz", b"COM1", b"lpt9.x", b"aux ", b"\xff\xfe",
            b"%", b"%%", b"%%x", b"%2F", b"100%", b"%41", b"w\xc2\xa0\xf0\x9f\x98\x80'\"\\", b"..x"]
+
+
+def merged_names(stored):
+    """True when two stored names of a tree decode to one name: the stored and the decoded paths
+    (every prefix of each) are counted, and a collision, in a directory or between directories,
+    makes the decoded count the smaller."""
+    def prefixes(paths):
+        return {b"/".join(parts[:i + 1]) for parts in (p.split(b"/") for p in paths) for i in range(len(parts))}
+    decoded = [b"/".join(parity.decode_component(c) for c in s.split(b"/")) for s in stored]
+    return len(prefixes(decoded)) != len(prefixes(stored))
 
 
 def tracked():
@@ -73,6 +85,11 @@ class CodecTest(unittest.TestCase):
         for p, s in stored.items():
             self.assertEqual(b"/".join(parity.decode_component(c) for c in s.encode().split(b"/")), p.encode())
 
+    def test_a_pair_that_differs_in_case_and_normalization_is_one_name(self):
+        got = parity.portable_problems(["d/\u00c9".encode(), "d/e\u0301".encode()])
+        self.assertEqual(got["case-collision"], [b"d/e\xcc\x81", b"d/\xc3\x89"])
+        self.assertNotIn("nfc-collision", got)
+
     def test_a_bad_escape_is_refused(self):
         for name in (b"%%%4", b"%%%zz", b"%%%4a", b"%%", b"%%%2E", b"%%%2E%2E", b"%%a%2Fb", b"%%a%00"):
             with self.assertRaises(parity.HarnessError):
@@ -86,6 +103,20 @@ class CodecTest(unittest.TestCase):
 
 
 class MaterialiseTest(unittest.TestCase):
+    def test_two_stored_names_that_decode_alike_are_refused(self):
+        self.assertFalse(merged_names([b"input/abc", b"input/%%%64"]))
+        self.assertTrue(merged_names([b"input/abc", b"input/%%abc"]))
+        self.assertTrue(merged_names([b"d/x", b"%%d/y"]))
+        for pair in ((b"abc", b"%%abc"), (b"d/x", b"%%d/y")):
+            with tempfile.TemporaryDirectory() as tmp:
+                src = Path(tmp) / "src"
+                for rel in pair:
+                    (src / os.fsdecode(rel)).parent.mkdir(parents=True, exist_ok=True)
+                    (src / os.fsdecode(rel)).write_bytes(b"x")
+                with self.assertRaises(parity.HarnessError) as cm:
+                    parity.materialise_tree(src, Path(tmp) / "out")
+                self.assertIn("decode to the same name", str(cm.exception))
+
     def test_the_materialised_tree_is_the_original_bytes_modes_and_links(self):
         files = {b"plain.txt": b"p", b'q"/x\ny': b"n", b"A": b"upper", b"a": b"lower", b"run.sh": b"#!/bin/sh\n",
                  b"link": {"symlink": "plain.txt"}, b"\xff\xfe": b"bytes"}
@@ -142,6 +173,7 @@ class GuardTest(unittest.TestCase):
                 continue
             trees.setdefault(b"/".join(parts[:root]), []).append(b"/".join(parts[root:]))
         for root, stored in trees.items():
+            self.assertFalse(merged_names(stored), root)
             decoded = {b"/".join(parity.decode_component(c) for c in s.split(b"/")): s for s in stored}
             self.assertEqual(parity.stored_paths(list(decoded)), decoded, root)
 

@@ -433,6 +433,8 @@ def merge_register(files):
         for e in reg.get("extend", []):
             if not isinstance(e, dict) or set(e) != {"id", "cases"}:
                 raise HarnessError("%s: an [[extend]] table holds exactly id and cases" % name)
+            if not isinstance(e["id"], str):
+                raise HarnessError("%s: the id of an [[extend]] table is a string" % name)
             extends.append((name, e))
     for name, e in extends:
         if e["id"] not in entries:
@@ -524,7 +526,7 @@ def discover(target):
 PORTABLE_MARK = b"%%"
 #: The checkout prefix a Windows path also carries (`C:\Users\<20 chars>\src\workflow\`), and
 #: the length a path must stay within.
-CHECKOUT_PREFIX, MAX_PATH = 40, 260
+CHECKOUT_PREFIX, MAX_PATH = 43, 260
 _WINDOWS_CHARS = frozenset(b'<>:"|?*\\')
 _WINDOWS_RESERVED = re.compile(r"(?i)(con|prn|aux|nul|conin\$|conout\$|com[0-9\u00b9\u00b2\u00b3]|"
                                r"lpt[0-9\u00b9\u00b2\u00b3])")
@@ -638,8 +640,13 @@ def materialise_tree(src, dst):
     with os.scandir(src) as it:
         entries = list(it)
     os.makedirs(dst, exist_ok=True)
+    seen = set()
     for entry in entries:
-        target = os.path.join(dst, decode_component(entry.name))
+        name = decode_component(entry.name)
+        if name in seen:
+            raise HarnessError("stored names in %r decode to the same name %r" % (src, name))
+        seen.add(name)
+        target = os.path.join(dst, name)
         if entry.is_symlink():
             os.symlink(os.readlink(entry.path), target)
             shutil.copystat(entry.path, target, follow_symlinks=False)
@@ -680,7 +687,8 @@ def portable_problems(paths, prefix=CHECKOUT_PREFIX):
             out.setdefault("long-path", []).append(p)
     for parent, names in children.items():
         for cls, key in (("case-collision", lambda n: n.decode("utf-8", "surrogateescape").casefold()),
-                         ("nfc-collision", lambda n: unicodedata.normalize("NFC", n.decode("utf-8", "surrogateescape")))):
+                         ("nfc-collision", lambda n: unicodedata.normalize("NFC", n.decode("utf-8", "surrogateescape"))),
+                         ("case-collision", _fold_key)):
             groups = {}
             for n in names:
                 groups.setdefault(key(n), []).append(n)

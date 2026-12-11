@@ -258,8 +258,8 @@ harness gives both sides the original bytes:
   falls into any class (`portable_problems`: a reserved name, a trailing dot
   or space, one of `<>:"|?*\`, a control byte, names that collide once case
   or Unicode normalization is ignored, a name that is not UTF-8, a path longer
-  than 260 characters with a 40-character Windows checkout prefix before it;
-  one existing path of that length is listed and needs `core.longpaths`), or
+  than 260 characters with a 43-character Windows checkout prefix before it;
+  the five existing paths of that length are listed and need `core.longpaths`), or
   when a case tree is not stored in its canonical form.
 - Case directory names were all portable, so case ids did not change.
 - What reads a case tree without the harness sees the stored names: the

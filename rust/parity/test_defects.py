@@ -98,6 +98,10 @@ class LoaderTest(unittest.TestCase):
         example = '[[defect]]\nid = "DEF-X"\nexample = true\ndescription = "x"\nlink = ""\ncases = []\n'
         self.refused("an example entry", example, '[[extend]]\nid = "DEF-X"\ncases = ["b-1"]\n')
 
+    def test_an_extend_id_that_is_not_a_string_is_refused(self):
+        self.refused("the id of an [[extend]] table is a string", self.D1,
+                     '[[extend]]\nid = ["D1"]\ncases = ["b-1"]\n')
+
     def test_malformed_files_are_refused(self):
         self.refused("already defined in f0.toml", self.D1, self.D1)
         self.refused("is not a [[defect]] or [[extend]] table", self.D1, 'x = 1\n')

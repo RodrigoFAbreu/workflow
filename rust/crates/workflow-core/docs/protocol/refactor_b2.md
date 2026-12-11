@@ -72,7 +72,7 @@ the change (`path_classes.py`; no case directory name falls in any class):
 | names that collide ignoring Unicode normalization | 0 | 0 |
 | a name that is not UTF-8 | 0 | 0 |
 | longer than 260 characters from the repository root | 0 | 0 |
-| longer than 260 characters after a 40-character Windows checkout prefix | 1 | 1 |
+| longer than 260 characters after a 43-character Windows checkout prefix (`C:\Users\<20 characters>\src\workflow\`) | 5 | 4 |
 
 213 cases hold at least one such path, all inside their fixture trees (`input/`,
 `expected*/files/`). The scheme, decoding and the guard are in `rust/parity/README.md`, "Portable

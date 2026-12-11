@@ -38,7 +38,7 @@ written `_`: `p5b1`, `refactor_b1`) creates:
 
 | What | File | Shared file it appends one line to |
 | --- | --- | --- |
-| Python wrappers for its function cases | `rust/parity/adapters/wrappers/<s>.py` | `rust/parity/adapters/parity_wrappers.py` (`from wrappers.<s> import *`, at the end) |
+| Python wrappers for its function cases (a case names `parity_wrappers.<fn>`; `py_call.py` refuses a `wrappers.<s>.<fn>` name) | `rust/parity/adapters/wrappers/<s>.py` | `rust/parity/adapters/parity_wrappers.py` (`from wrappers.<s> import *`, at the end) |
 | Its defect-register entries and cases | `rust/parity/defects/<s>.toml` | none |
 | Its record | `rust/crates/workflow-core/docs/protocol/<s>.md` | this index's list, at the end |
 | Its catalogue rows, if it ports `next-action` rows | `rust/crates/workflow-core/src/protocol_rows_<s>.rs` (`ROWS`) | `ROW_TABLES` in `protocol_rows.rs` |
