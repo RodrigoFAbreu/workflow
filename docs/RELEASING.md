@@ -121,8 +121,7 @@ the branch itself.
 
 ## GitHub Actions layout
 
-Four repository-owned workflows, plus `PR title` and the managed
-`workflow-conformance.yml`:
+The repository-owned workflows and the managed `workflow-conformance.yml` are:
 
 | file | name | role |
 | --- | --- | --- |
@@ -131,7 +130,14 @@ Four repository-owned workflows, plus `PR title` and the managed
 | `tests.yml` | `Tests` | tests and checks only: every check of the release source and of the installation ("What CI checks" below). Reusable (`workflow_call`) and runnable by itself (`workflow_dispatch`, which runs everything and reports no required check) |
 | `build-and-publish.yml` | `Build and publish` | building and publishing only: the release gate and the release job ("The release job" below). Reusable and runnable by itself on `main` (`workflow_dispatch`), both with the inputs `validated` (set only by `ci.yml`) and `dry-run` |
 | `pr-title.yml` | `PR title` | the required `Conventional Commit title` check |
-| `workflow-conformance.yml` | `Workflow conformance` | the installation's suites, the required `workflow-conformance` check. Managed by the Workflow release: never edited here |
+| `workflow-conformance.yml` | `Workflow conformance` | the installation's suites, reported as `workflow-conformance`. Managed by the Workflow release |
+| `workflow-conformance-sparse.yml` | `Workflow conformance (sparse checkout)` | the same suites, reported as `workflow-conformance-sparse`. Repository-owned and checked against the managed workflow by `release_test.py` |
+
+Sparse checkout omits `rust/parity/cases/` from the per-suite checkout copies
+in the runner's temporary directory, shortening cleanup after the job. Once
+the new check has reported, switch the required conformance check to
+`workflow-conformance-sparse` in the repository ruleset, then disable
+`Workflow conformance` in the repository's Actions settings.
 
 `changes` answers two booleans. `python` is true unless a pull request changes
 only `rust/` and `docs/rust-port/`; `rust` is true when it changes `rust/`,
@@ -168,8 +174,9 @@ source: `payload/`, `scripts/`, `.claude/`, `templates/`, `fixtures/`,
 `manifest.json` or a file of `tools/release/` whose name does not end in
 `_test.py`, unless the pull request carries the label `severe-hotfix`. The
 `pull_request` trigger includes `labeled` and `unlabeled`, so a label change
-re-runs it. A `severe-hotfix` pull request also needs the
-`workflow-conformance` check: while the Rust port keeps it advisory (D-014),
+re-runs it. A `severe-hotfix` pull request also needs the conformance check
+(`workflow-conformance-sparse` after the switch). While the Rust port keeps
+conformance advisory (D-014),
 the owner re-applies the ruleset with it required before such a pull request
 merges, waits for its green run, and removes it again afterwards. Nothing
 under `rust/` is frozen. The changed files are listed
@@ -313,12 +320,11 @@ passed or failed (the `update-fixture` job's, which runs the same step, is
 `update-fixture-logs`). No required check or ruleset changes.
 
 `PR title` runs `release.py check-title "$TITLE" --agree` on every pull
-request (`opened`, `edited`, `reopened`, `synchronize`). The installed
-`workflow-conformance` job runs the installation's suites.
+request (`opened`, `edited`, `reopened`, `synchronize`).
 
-The required checks on `main` are unchanged: `aggregate`, `Conventional Commit
-title` and `workflow-conformance`. Adding a job to `Tests` means adding it to
-`verdict`'s `needs` and its result list, never to the ruleset.
+The checked-in Rust-port ruleset requires `aggregate` and `Conventional Commit
+title`. Adding a job to `Tests` means adding it to `verdict`'s `needs` and its
+result list, never to the ruleset.
 
 ### A published version never changes
 
@@ -890,18 +896,17 @@ are applied by the repository owner with `gh api`, never by CI or an agent:
   auto-merge on, branches deleted on merge;
 - `ruleset-main.json`: the ruleset `main` on the default branch, with no
   bypass actors: no deletion, no force push, linear history, pull requests
-  merged by squash, and the required checks `aggregate`, `Conventional Commit
-  title` and `workflow-conformance` with `strict_required_status_checks_policy:
-  true`. During the Rust port `workflow-conformance` is advisory, not required
-  (docs/rust-port/DECISIONS.md, D-014): put it back in the file and re-apply
-  the ruleset at cutover, and before a `severe-hotfix` pull request merges.
+  merged by squash, and the required checks `aggregate` and `Conventional Commit
+  title` with `strict_required_status_checks_policy: true`. During the Rust
+  port, conformance is advisory (docs/rust-port/DECISIONS.md, D-014).
 
-They are `workflow-manager`'s files with two deliberate differences: the
-third required check, `workflow-conformance`, the installed suites that guard
-the installation running this repository's own milestones; and `strict` on,
-because this repository decides the version and the release-source rules
-before merge (see "Keeping the branch up to date"). `workflow-manager`
-derives its version after merge and leaves `strict` off.
+The conformance check guards the installation running this repository's own
+milestones. At cutover and before a `severe-hotfix` pull request merges,
+require the active conformance check, `workflow-conformance-sparse` once the
+switch is complete. This repository enables `strict` because it decides the
+version and the release-source rules before merge (see "Keeping the branch
+up to date"). `workflow-manager` derives its version after merge and leaves
+`strict` off.
 
 Apply them:
 

@@ -13,6 +13,7 @@ they never skip.
 from __future__ import annotations
 
 import contextlib
+import difflib
 import gzip
 import hashlib
 import io
@@ -617,6 +618,75 @@ class ConformanceFixtureTest(unittest.TestCase):
             ".gitignore", "docs/ai-workflow/WORKFLOW_CONFIG.json",
             "docs/ai-workflow/WORKFLOW_STATE.json", "docs/guide.md", "host.md",
             "scripts/tool.py"])
+
+
+class SparseConformanceWorkflowTest(unittest.TestCase):
+    MANAGED = ".github/workflows/workflow-conformance.yml"
+    SPARSE = ".github/workflows/workflow-conformance-sparse.yml"
+    CHECKOUT = "\n      - uses: actions/checkout@v4\n"
+    SPARSE_INPUTS = (
+        "        with:\n"
+        "          sparse-checkout: |\n"
+        "            /*\n"
+        "            !/rust/parity/cases/\n"
+        "          sparse-checkout-cone-mode: false\n"
+    )
+    CHANGES = (
+        ("name: Workflow conformance\n", "name: Workflow conformance (sparse checkout)\n"),
+        ("\nconcurrency:\n  group: workflow-conformance-",
+         "\nconcurrency:\n  group: workflow-conformance-sparse-"),
+        ("\njobs:\n", "\npermissions:\n  contents: read\n\njobs:\n"),
+        ("\njobs:\n  workflow-conformance:\n", "\njobs:\n  workflow-conformance-sparse:\n"),
+        (CHECKOUT, CHECKOUT + SPARSE_INPUTS),
+    )
+
+    @classmethod
+    def setUpClass(cls):
+        cls.managed = (REPO_ROOT / cls.MANAGED).read_bytes().decode("utf-8")
+        cls.sparse = (REPO_ROOT / cls.SPARSE).read_bytes().decode("utf-8")
+
+    def assert_no_drift(self, sparse):
+        managed = re.sub(r"\A(?:#[^\n]*\n|\n)*", "", self.managed)
+        sparse = re.sub(r"\A(?:#[^\n]*\n|\n)*", "", sparse)
+        normalized = sparse
+        for original, replacement in self.CHANGES:
+            if replacement not in normalized:
+                # Show what the sparse file needs when a required difference is missing or altered.
+                expected = managed
+                for before, after in self.CHANGES:
+                    expected = expected.replace(before, after, 1)
+                self.fail(f"Missing exact sparse workflow fragment {replacement!r}\n"
+                          + self.workflow_diff(expected, sparse, self.SPARSE + " (expected)"))
+            normalized = normalized.replace(replacement, original, 1)
+        if normalized != managed:
+            self.fail("Sparse conformance workflow drift\n"
+                      + self.workflow_diff(managed, normalized, self.MANAGED))
+
+    def workflow_diff(self, expected, actual, fromfile):
+        return "".join(difflib.unified_diff(
+            expected.splitlines(keepends=True), actual.splitlines(keepends=True),
+            fromfile=fromfile, tofile=self.SPARSE,
+        ))
+
+    def test_sparse_workflow_matches_managed_workflow(self):
+        self.assert_no_drift(self.sparse)
+
+    def test_changed_suite_list_reports_drift(self):
+        mutated = self.sparse.replace('suites="', 'suites="unexpected_test.py ', 1)
+        with self.assertRaises(AssertionError) as failure:
+            self.assert_no_drift(mutated)
+        self.assertIn("--- " + self.MANAGED, str(failure.exception))
+        self.assertIn('+          suites="unexpected_test.py ', str(failure.exception))
+
+    def test_requires_exact_sparse_checkout_inputs(self):
+        for inputs in ("", self.SPARSE_INPUTS.replace("false", "true"),
+                       self.SPARSE_INPUTS.replace("            !/rust/parity/cases/\n",
+                                                  "            !/rust/parity/cases/\n"
+                                                  "            !/docs/\n")):
+            with self.subTest(inputs=inputs):
+                mutated = self.sparse.replace(self.SPARSE_INPUTS, inputs, 1)
+                with self.assertRaisesRegex(AssertionError, r"(?m)^--- "):
+                    self.assert_no_drift(mutated)
 
 
 class ConformanceTemplate(unittest.TestCase):
@@ -3166,7 +3236,7 @@ esac
         # The repository-owned workflows default to read-only (workflow-conformance.yml is
         # managed and stays as installed).
         for path in (CI_YML, TESTS_YML, RUST_YML, BUILD_AND_PUBLISH_YML,
-                     WORKFLOWS / "pr-title.yml"):
+                     WORKFLOWS / "pr-title.yml", REPO_ROOT / SparseConformanceWorkflowTest.SPARSE):
             self.assertIn("\npermissions:\n  contents: read\n", path.read_text(), path.name)
 
     def test_the_required_checks_keep_their_names(self):
@@ -3205,7 +3275,7 @@ esac
     def test_the_old_workflows_are_gone(self):
         self.assertEqual(sorted(p.name for p in WORKFLOWS.glob("*.yml")),
                          ["build-and-publish.yml", "ci.yml", "pr-title.yml", "rust.yml",
-                          "tests.yml", "workflow-conformance.yml"])
+                          "tests.yml", "workflow-conformance-sparse.yml", "workflow-conformance.yml"])
 
 
 class RustWorkflowTest(unittest.TestCase):
