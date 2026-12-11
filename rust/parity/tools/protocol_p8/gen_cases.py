@@ -334,8 +334,17 @@ for d in sorted(CASES.glob("protocol-p4-op-resolve-artifact-*")):
         copy=d, desc="protocol-p4 case %s through the CLI" % c["id"])
 
 
+def _stored(rel):
+    """`rel` with each component in its portable stored form (README.md, "Portable case paths")."""
+    import os as _os
+    import sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))))
+    import parity as _parity
+    return "/".join(_os.fsdecode(_parity.encode_component(_os.fsencode(c))) for c in str(rel).split("/"))
+
+
 def put(base, rel, content):
-    p = base / rel
+    p = base / _stored(rel)
     p.parent.mkdir(parents=True, exist_ok=True)
     if isinstance(content, tuple) and content[0] == "symlink":
         p.symlink_to(content[1])

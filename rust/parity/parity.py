@@ -41,6 +41,7 @@ import sysconfig
 import tempfile
 import time
 import tomllib
+import unicodedata
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -509,6 +510,184 @@ def discover(target):
     return [Case(d) for d in found]
 
 
+# ------------------------------------------------------- portable case paths
+# A case's file trees (`input/`, `expected*/files/`) may hold names that Windows or macOS
+# cannot check out: the fixtures test odd paths on purpose. The repository stores each such
+# path component in a portable encoding (README.md, "Portable case paths"), and the harness
+# gives Python and Rust the original bytes: `materialise_tree` decodes `input/` into the run's
+# cwd (the one place names are decoded), and the recorded `expected*/files/` are written and
+# read through `stored_paths`.
+
+#: The prefix of an encoded component. The rest is the name with each unsafe byte, and every
+#: `%`, written `%XX` (two upper-case hex digits); a name that starts with the prefix is itself
+#: encoded, so an encoded name and a plain one never collide.
+PORTABLE_MARK = b"%%"
+#: The checkout prefix a Windows path also carries (`C:\Users\<20 chars>\src\workflow\`), and
+#: the length a path must stay within.
+CHECKOUT_PREFIX, MAX_PATH = 40, 260
+_WINDOWS_CHARS = frozenset(b'<>:"|?*\\')
+_WINDOWS_RESERVED = re.compile(r"(?i)(con|prn|aux|nul|conin\$|conout\$|com[0-9\u00b9\u00b2\u00b3]|"
+                               r"lpt[0-9\u00b9\u00b2\u00b3])")
+
+
+def _reserved(text):
+    return _WINDOWS_RESERVED.fullmatch(text.split(".")[0].rstrip(" ")) is not None
+
+
+def portable_classes(name):
+    """The portability classes one path component (bytes) falls into by itself: `non-utf8`,
+    `control` (a byte below 0x20), `windows-char` (one of <>:"|?*\\), `trailing-dot-space`,
+    `reserved` (CON, PRN, AUX, NUL, COM0-9, LPT0-9, CONIN$, CONOUT$, with any extension)."""
+    out = []
+    try:
+        text = name.decode("utf-8")
+    except UnicodeDecodeError:
+        out.append("non-utf8")
+        text = name.decode("utf-8", "surrogateescape")
+    if any(b < 0x20 for b in name):
+        out.append("control")
+    if any(b in _WINDOWS_CHARS for b in name):
+        out.append("windows-char")
+    if name[-1:] in (b".", b" "):
+        out.append("trailing-dot-space")
+    if _reserved(text):
+        out.append("reserved")
+    return out
+
+
+def _fold_key(name):
+    return unicodedata.normalize("NFC", name.decode("utf-8", "surrogateescape")).casefold()
+
+
+def encode_component(name, fold=False):
+    """The stored form of one path component (bytes). A name that is safe by itself (no
+    `portable_classes`) and does not start with PORTABLE_MARK stays as it is. Otherwise it is
+    PORTABLE_MARK plus the name with these characters written as the `%XX` escapes of their
+    bytes: `%`, a control byte, one of <>:"|?*\\, a byte that is not UTF-8, a trailing dot or
+    space (the last character), and the first character of a reserved name. `fold` (the name
+    collides with a sibling when case and Unicode normalization are ignored) also escapes
+    every character that is not ASCII or that case folding changes."""
+    text = name.decode("utf-8", "surrogateescape")
+    reserved = _reserved(text)
+    body = []
+    for i, ch in enumerate(text):
+        o = ord(ch)
+        escape = (ch == "%" or o < 0x20 or ch in '<>:"|?*\\' or 0xDC80 <= o <= 0xDCFF
+                  or (i == len(text) - 1 and ch in ". ") or (i == 0 and reserved)
+                  or (fold and (o > 0x7F or ch.casefold() != ch)))
+        body.append("".join("%%%02X" % b for b in ch.encode("utf-8", "surrogateescape")) if escape else ch)
+    escaped = "".join(body)
+    if not portable_classes(name) and not name.startswith(PORTABLE_MARK) and escaped == text.replace("%", "%25"):
+        return name
+    return PORTABLE_MARK + escaped.encode("utf-8")
+
+
+def decode_component(name):
+    """The original bytes of a stored path component (bytes): `encode_component` reversed."""
+    if not name.startswith(PORTABLE_MARK):
+        return name
+    body, out, i = name[len(PORTABLE_MARK):], bytearray(), 0
+    while i < len(body):
+        if body[i] == 0x25:  # "%"
+            digits = body[i + 1:i + 3]
+            if len(digits) != 2 or any(c not in b"0123456789ABCDEF" for c in digits):
+                raise HarnessError("bad portable path component %r" % name)
+            out.append(int(digits, 16))
+            i += 3
+        else:
+            out.append(body[i])
+            i += 1
+    return bytes(out)
+
+
+def stored_paths(paths):
+    """{path: stored path} for a tree's relative POSIX paths (str or bytes, as given): each
+    component encoded (`encode_component`), with `fold` for the components that collide with a
+    sibling (the same name once case and Unicode normalization are ignored). The answer depends
+    on the whole set, so the writer and the readers of a tree pass the same set: every file of
+    an `input/` tree, or every stored file a `files.json` lists."""
+    raw = {p: (p if isinstance(p, bytes) else os.fsencode(p)) for p in paths}
+    children = {}
+    for b in raw.values():
+        parts = b.split(b"/")
+        for i in range(len(parts)):
+            children.setdefault(b"/".join(parts[:i]), set()).add(parts[i])
+    folded = set()
+    for parent, names in children.items():
+        groups = {}
+        for n in names:
+            groups.setdefault(_fold_key(n), []).append(n)
+        folded |= {(parent, n) for group in groups.values() if len(group) > 1 for n in group}
+    out = {}
+    for p, b in raw.items():
+        parts, stored = b.split(b"/"), []
+        for i, n in enumerate(parts):
+            stored.append(encode_component(n, (b"/".join(parts[:i]), n) in folded))
+        joined = b"/".join(stored)
+        out[p] = joined if isinstance(p, bytes) else os.fsdecode(joined)
+    return out
+
+
+def materialise_tree(src, dst):
+    """Copy the stored tree `src` into `dst` as `shutil.copytree(src, dst, symlinks=True,
+    dirs_exist_ok=True)` does (modes and times included, symlinks as links), with every name
+    decoded (`decode_component`): the one place a stored name becomes the original bytes."""
+    src, dst = os.fsencode(src), os.fsencode(dst)
+    with os.scandir(src) as it:
+        entries = list(it)
+    os.makedirs(dst, exist_ok=True)
+    for entry in entries:
+        target = os.path.join(dst, decode_component(entry.name))
+        if entry.is_symlink():
+            os.symlink(os.readlink(entry.path), target)
+            shutil.copystat(entry.path, target, follow_symlinks=False)
+        elif entry.is_dir():
+            materialise_tree(entry.path, target)
+        else:
+            shutil.copy2(entry.path, target)
+    shutil.copystat(src, dst)
+
+
+def store_tree(root, files):
+    """Write a case's file tree for a generator: `files` maps relative POSIX paths (str or
+    bytes) to bytes, str or {"symlink": target}; the names are stored encoded (`stored_paths`)."""
+    for rel, stored in stored_paths(files).items():
+        path = os.path.join(os.fsencode(root), os.fsencode(stored))
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        content = files[rel]
+        if isinstance(content, dict):
+            os.symlink(content["symlink"], path)
+        else:
+            with open(path, "wb") as f:
+                f.write(content if isinstance(content, bytes) else content.encode("utf-8"))
+
+
+def portable_problems(paths, prefix=CHECKOUT_PREFIX):
+    """{class: [path]} of the tracked paths (bytes, from the repository root) Windows or
+    macOS cannot check out: each component's `portable_classes`, `case-collision` and
+    `nfc-collision` (siblings that are one name once case, or Unicode normalization, is
+    ignored), and `long-path` (more than MAX_PATH characters with `prefix` before it)."""
+    out, children = {}, {}
+    for p in paths:
+        parts = p.split(b"/")
+        for i, n in enumerate(parts):
+            children.setdefault(b"/".join(parts[:i]), set()).add(n)
+            for c in portable_classes(n):
+                out.setdefault(c, []).append(p)
+        if prefix + len(p.decode("utf-8", "surrogateescape")) > MAX_PATH:
+            out.setdefault("long-path", []).append(p)
+    for parent, names in children.items():
+        for cls, key in (("case-collision", lambda n: n.decode("utf-8", "surrogateescape").casefold()),
+                         ("nfc-collision", lambda n: unicodedata.normalize("NFC", n.decode("utf-8", "surrogateescape")))):
+            groups = {}
+            for n in names:
+                groups.setdefault(key(n), []).append(n)
+            for group in groups.values():
+                if len(group) > 1:
+                    out.setdefault(cls, []).extend(parent + b"/" + n for n in sorted(group))
+    return {k: sorted(set(v)) for k, v in sorted(out.items())}
+
+
 # ----------------------------------------------------------------- execution
 
 def hermetic_env(case, home, extra=None):
@@ -658,7 +837,7 @@ def run_side(case, side):
         cwd.mkdir()
         (home / "empty-gitconfig").write_bytes(b"")
         if case.cwd_tree and (case.dir / "input").is_dir():
-            shutil.copytree(case.dir / "input", cwd, symlinks=True, dirs_exist_ok=True)
+            materialise_tree(case.dir / "input", cwd)
         env = hermetic_env(case, home, {"GIT_CEILING_DIRECTORIES": str(tmp)})
         built = None
         if case.repo is not None:
@@ -1009,10 +1188,11 @@ def write_expected(case, res, exp=None):
     (exp / "stderr").write_bytes(res["stderr"])
     (exp / "exit_code").write_text("%d\n" % res["exit_code"])
     entries = {}
+    stored = stored_paths(rel for rel, e in res["files"].items() if e["type"] == "file" and "data" in e)
     for rel, e in sorted(res["files"].items()):
         entries[rel] = {k: v for k, v in e.items() if k != "data"}
         if e["type"] == "file" and "data" in e:
-            dest = exp / "files" / rel
+            dest = exp / "files" / stored[rel]
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(e["data"])
     (exp / "files.json").write_text(
@@ -1026,10 +1206,11 @@ def read_expected(case, exp=None):
             case.id, exp.name, "record-rust" if exp.name == "expected-rust" else "record", case.id))
     man = json.loads((exp / "files.json").read_text("utf-8"))
     files = {}
+    stored = stored_paths(rel for rel, e in man["entries"].items() if e["type"] == "file" and not e.get("unreadable"))
     for rel, e in man["entries"].items():
         e = dict(e)
         if e["type"] == "file" and not e.get("unreadable"):
-            e["data"] = (exp / "files" / rel).read_bytes()
+            e["data"] = (exp / "files" / stored[rel]).read_bytes()
         files[rel] = e
     # meta.json may still hold an old absolute "repo" (and a non-temp "root")
     # from before the scrub; both are ignored (root -> a non-matching value)

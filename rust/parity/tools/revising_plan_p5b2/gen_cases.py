@@ -71,8 +71,17 @@ def dumps(v):
     return json.dumps(v, indent=2) + "\n"
 
 
+def _stored(rel):
+    """`rel` with each component in its portable stored form (README.md, "Portable case paths")."""
+    import os as _os
+    import sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))))
+    import parity as _parity
+    return "/".join(_os.fsdecode(_parity.encode_component(_os.fsencode(c))) for c in str(rel).split("/"))
+
+
 def put(base, rel, content):
-    path = pathlib.Path(base) / rel
+    path = pathlib.Path(base) / _stored(rel)
     path.parent.mkdir(parents=True, exist_ok=True)
     if isinstance(content, dict) and "symlink" in content:
         os.symlink(content["symlink"], path)

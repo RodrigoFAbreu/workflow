@@ -106,7 +106,7 @@ def main():
             "GIT_TERMINAL_PROMPT": "0", "TMPDIR": saved_env.get("TMPDIR", "/tmp"), "GIT_CEILING_DIRECTORIES": str(tmp),
         }
         if c.get("cwd_tree"):
-            shutil.copytree(d / "input", cwd, symlinks=True, dirs_exist_ok=True)
+            harness.materialise_tree(d / "input", cwd)  # decodes the stored names (Refactor B2)
         if c.get("chmod"):
             for rel, mode in sorted(c["chmod"].items(), key=lambda kv: -len(kv[0])):
                 os.chmod(cwd / rel, int(mode, 8))

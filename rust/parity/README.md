@@ -193,6 +193,7 @@ whatever it selected.
 cases/<id>/
   case.json
   input/            optional file tree, copied into the run's cwd when cwd_tree is true
+                    (names stored portably, see Portable case paths)
   expected/         written by `record`: stdout, stderr, exit_code, files.json, files/
   expected-rust/    divergence cases only, written by `record-rust`, same format
 ```
@@ -225,6 +226,47 @@ repository, the Python Workflow tree), `{PARITY}` (this directory),
 `entries` (path to `{type: file|dir|symlink, sha256, exec, target}`) and
 `deleted` (input paths that no longer exist). File bodies are in
 `expected/files/`. `.git` is not snapshotted.
+
+## Portable case paths
+
+Many fixtures test odd paths on purpose (a quote, a colon, a newline or a
+trailing space in a name, two names that differ only in case), and Windows or
+macOS cannot check such a path out. Since Refactor B2 the repository stores a
+case's file trees (`input/`, `expected*/files/`) with portable names, and the
+harness gives both sides the original bytes:
+
+- One reversible scheme, per path component (`encode_component`): a name that
+  Windows and macOS can hold stays as it is; any other is stored as `%%`
+  followed by the name with these characters written as the `%XX` escapes of
+  their bytes (two upper-case hex digits): `%` itself, a control byte
+  (0x00-0x1f), one of `<>:"|?*\`, a byte that is not UTF-8, a trailing dot or
+  space, and the first character of a reserved name (CON, PRN, AUX, NUL,
+  COM0-9, LPT0-9, CONIN$, CONOUT$, with any extension). A name that itself
+  starts with `%%` is encoded too, so an encoded name and a plain one never
+  collide. Siblings that are one name once case and Unicode normalization are
+  ignored (`Z.py` and `z.py`) also escape every character that is not ASCII
+  or that case folding changes, in each of them: `src/%%%5A.py`, `src/z.py`.
+- Decoding happens in one place: `materialise_tree` copies `input/` into the
+  run's cwd as `shutil.copytree(..., symlinks=True)` did, with every name
+  decoded. `write_expected` and `read_expected` reach a recorded file through
+  `stored_paths`, the stored name of every file a `files.json` lists (the
+  listed paths stay the original ones). A generator writes a tree with
+  `store_tree` (or `encode_component` per name).
+- `test_portable_paths.py` fails when a tracked path under `rust/parity/`
+  falls into any class (`portable_problems`: a reserved name, a trailing dot
+  or space, one of `<>:"|?*\`, a control byte, names that collide once case
+  or Unicode normalization is ignored, a name that is not UTF-8, a path longer
+  than 260 characters with a 40-character Windows checkout prefix before it;
+  one existing path of that length is listed and needs `core.longpaths`), or
+  when a case tree is not stored in its canonical form.
+- Case directory names were all portable, so case ids did not change.
+- What reads a case tree without the harness sees the stored names: the
+  analysis tools under `tools/` call `materialise_tree`, and the Rust unit
+  tests read only `fp-man-archived-rv-bomb-trailing-zeros/input/arc.tar.gz`,
+  a portable name. The Rust side (`pyfmt`, the fingerprint walks) never reads
+  a case tree: it runs in the materialised cwd on the original bytes. So a
+  slice that walks or writes a tree (a manifest writer, a retention walk)
+  needs nothing from this scheme beyond `store_tree` for its fixtures.
 
 ## Hermetic runs
 

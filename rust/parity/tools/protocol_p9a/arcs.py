@@ -23,6 +23,15 @@ FUNCTIONS = (protocol.read_decision, protocol.validate_decision, protocol._same_
              *(row.predicate for row in protocol.CATALOGUE))
 
 
+def _materialise(src, dst):
+    """The harness's materialiser: `src` copied into `dst` with the stored names decoded."""
+    import os as _os
+    import sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))))
+    import parity as _parity
+    _parity.materialise_tree(src, dst)
+
+
 def code_objects(code):
     yield code
     for nested in code.co_consts:
@@ -71,7 +80,7 @@ def measure(cases, kept=None, prefixes=("protocol-p9a-",)):
                 cwd.mkdir()
                 home.mkdir()
                 if case.cwd_tree:
-                    shutil.copytree(directory / "input", cwd, symlinks=True, dirs_exist_ok=True)
+                    _materialise(directory / "input", cwd)
                 env = harness.hermetic_env(case, home, {"GIT_CEILING_DIRECTORIES": str(root), "TMPDIR": tmp})
                 labels = None
                 if case.repo:

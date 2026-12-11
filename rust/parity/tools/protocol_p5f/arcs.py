@@ -35,6 +35,15 @@ ROOTS = [
 ]
 
 
+def _materialise(src, dst):
+    """The harness's materialiser: `src` copied into `dst` with the stored names decoded."""
+    import os as _os
+    import sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))))
+    import parity as _parity
+    _parity.materialise_tree(src, dst)
+
+
 def nested(code):
     yield code
     for inner in code.co_consts:
@@ -75,7 +84,7 @@ def trace(case):
         cwd.mkdir()
         (home / "empty-gitconfig").touch()
         if case.cwd_tree:
-            shutil.copytree(case.dir / "input", cwd, symlinks=True, dirs_exist_ok=True)
+            _materialise(case.dir / "input", cwd)
         env = f.harness.hermetic_env(case, home, {"GIT_CEILING_DIRECTORIES": raw})
         labels = f.harness.sha_labels(f.harness.build_repo(case.id, case.repo, cwd, env))
         args = f.harness.substitute_shas(case.spec["args"], labels)
