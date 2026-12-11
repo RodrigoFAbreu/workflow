@@ -1,7 +1,7 @@
 {
   "id": "wcli-protocol-exit-1-internal",
   "kind": "cli",
-  "description": "an internal_error, exit 1 (from protocol-p8-e2e-resolve-plan-path-dict)",
+  "description": "an internal_error, exit 1 (from protocol-p8-e2e-resolve-state-not-utf8)",
   "argv": {
     "python": [
       "{PYTHON}",
@@ -11,7 +11,7 @@
       "--repo-root=.",
       "resolve-artifact",
       "--work-item=wi",
-      "--kind=plan_document"
+      "--kind=review_feedback"
     ],
     "rust": [
       "{RUST_TARGET}/workflow",
@@ -19,7 +19,7 @@
       "--repo-root=.",
       "resolve-artifact",
       "--work-item=wi",
-      "--kind=plan_document"
+      "--kind=review_feedback"
     ]
   },
   "cwd_tree": true,
