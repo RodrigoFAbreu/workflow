@@ -19,6 +19,7 @@ import sys
 import histories
 import record
 
+EVERY = histories.HISTORIES + [(name, None, None) for name, _ in histories.ADDITIONS]
 HEX = re.compile(r"\b[0-9a-f]{40}\b|\b[0-9a-f]{64}\b")
 
 
@@ -38,7 +39,8 @@ def normal(value):
 
 
 def one(name, cls, method, scratch):
-    steps = record.run_history(scratch, name, histories.body_of(cls, method), scripts=True)
+    body = dict(histories.ADDITIONS)[name] if cls is None else histories.body_of(cls, method)
+    steps = record.run_history(scratch, name, body, scripts=True)
     return name, [(s["op"][0], s.get("answer") if s["op"][0] != "rer" else s["seen"]) for s in steps]
 
 
@@ -53,7 +55,7 @@ def main(argv):
     same = differ = 0
     with concurrent.futures.ProcessPoolExecutor(4) as pool:
         jobs = [pool.submit(one, name, cls, method, str(scratch / ("p-" + name)))
-                for name, cls, method in histories.HISTORIES]
+                for name, cls, method in EVERY]
         for job in jobs:
             name, probed = job.result()
             count = sum(1 for key in recorded if key.split(":")[0] == name)
@@ -67,7 +69,7 @@ def main(argv):
                 else:
                     differ += 1
                     print("DIFFERENT", name, n, op)
-    print("probed", same + differ, "answers in", len(histories.HISTORIES), "histories: equal", same,
+    print("probed", same + differ, "answers in", len(EVERY), "histories: equal", same,
           "different", differ)
     return 1 if differ else 0
 

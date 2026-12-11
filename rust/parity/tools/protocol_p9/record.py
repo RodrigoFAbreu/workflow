@@ -176,7 +176,7 @@ class Session:
     def snap(self, repo, ops, label=None):
         """One step per op at `repo` as it is now (no call of the test's is made)."""
         root = pathlib.Path(getattr(repo, "root", repo))
-        spec, head = base.snapshot(root)
+        spec, head = (None, None) if self.probe else base.snapshot(root)
         origin = _has_origin(root)
         made = []
         for op in ops:
