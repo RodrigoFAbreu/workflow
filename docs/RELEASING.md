@@ -134,10 +134,15 @@ The repository-owned workflows and the managed `workflow-conformance.yml` are:
 | `workflow-conformance-sparse.yml` | `Workflow conformance (sparse checkout)` | the same suites, reported as `workflow-conformance-sparse`. Repository-owned and checked against the managed workflow by `release_test.py` |
 
 Sparse checkout omits `rust/parity/cases/` from the per-suite checkout copies
-in the runner's temporary directory, shortening cleanup after the job. Once
-the new check has reported, switch the required conformance check to
-`workflow-conformance-sparse` in the repository ruleset, then disable
-`Workflow conformance` in the repository's Actions settings.
+in the runner's temporary directory, shortening cleanup after the job. During
+the Rust port conformance is advisory (docs/rust-port/DECISIONS.md, D-014), so
+no ruleset change is needed: once `workflow-conformance-sparse` has passed on
+`main`, disable `Workflow conformance` in the repository's Actions settings.
+Where a conformance check is required (at cutover, and for a `severe-hotfix`
+pull request), it is `workflow-conformance-sparse` while the managed workflow
+is disabled. At cutover the managed workflow takes the same sparse checkout, is
+re-enabled and passes once on `main`, the required check returns to
+`workflow-conformance`, and this repository-owned copy is removed.
 
 `changes` answers two booleans. `python` is true unless a pull request changes
 only `rust/` and `docs/rust-port/`; `rust` is true when it changes `rust/`,
