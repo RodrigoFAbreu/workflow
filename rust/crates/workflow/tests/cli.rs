@@ -1,0 +1,116 @@
+//! The `workflow` binary as a process: the paths the parity cases cannot carry (an `argv[0]`
+//! chosen by the caller, arguments that are not UTF-8 after a pass-through word).
+
+#![cfg(unix)]
+
+use std::ffi::{OsStr, OsString};
+use std::os::unix::ffi::OsStrExt;
+use std::os::unix::process::CommandExt;
+use std::process::{Command, Output};
+
+fn workflow(arg0: Option<&str>, args: &[&OsStr]) -> Output {
+    let mut cmd = Command::new(env!("CARGO_BIN_EXE_workflow"));
+    if let Some(a) = arg0 {
+        cmd.arg0(a);
+    }
+    cmd.args(args)
+        .env_remove("FORCE_COLOR")
+        .env("NO_COLOR", "1")
+        .current_dir(std::env::temp_dir())
+        .output()
+        .expect("the binary runs")
+}
+
+fn text(b: &[u8]) -> String {
+    String::from_utf8(b.to_vec()).expect("UTF-8")
+}
+
+#[test]
+fn the_version_line() {
+    for args in [&[][..], &[OsStr::new("--version")][..]] {
+        let out = workflow(None, args);
+        assert_eq!(text(&out.stdout), "workflow 0.0.0\n");
+        assert!(out.stderr.is_empty());
+        assert_eq!(out.status.code(), Some(0));
+    }
+}
+
+#[test]
+fn a_subcommand_word_that_is_not_utf8_is_a_usage_error() {
+    let out = workflow(None, &[OsStr::from_bytes(b"prot\xffcol")]);
+    assert!(out.stdout.is_empty());
+    assert_eq!(out.status.code(), Some(2));
+    assert!(text(&out.stderr).ends_with(
+        "workflow: error: unknown subcommand \"prot\\xFFcol\" (choose from 'protocol', 'state')\n"
+    ));
+}
+
+#[test]
+fn protocol_refuses_an_argument_that_is_not_utf8_as_the_alias_does() {
+    let bad = OsStr::from_bytes(b"w\xff");
+    let out = workflow(
+        None,
+        &[
+            OsStr::new("protocol"),
+            OsStr::new("resolve-artifact"),
+            OsStr::new("--work-item"),
+            bad,
+            OsStr::new("--kind"),
+            OsStr::new("plan"),
+        ],
+    );
+    let want = workflow_core::protocol_cli::refuse_non_utf8(
+        &[
+            "resolve-artifact".to_owned(),
+            "--work-item".to_owned(),
+            "--kind".to_owned(),
+            "plan".to_owned(),
+        ],
+        bad,
+    );
+    assert_eq!(text(&out.stdout), want.stdout);
+    assert_eq!(text(&out.stderr), want.stderr);
+    assert_eq!(out.status.code(), Some(want.status));
+    assert_eq!(want.status, 2);
+}
+
+#[test]
+fn state_refuses_an_argument_that_is_not_utf8_naming_the_prog() {
+    let bad = OsString::from(OsStr::from_bytes(b"w\xff"));
+    for (arg0, prog) in [
+        (None, "workflow state"),
+        (Some("/r/scripts/workflow_state.py"), "workflow_state.py"),
+    ] {
+        let out = workflow(
+            arg0,
+            &[OsStr::new("state"), OsStr::new("--acceptance-gate"), &bad],
+        );
+        assert!(out.stdout.is_empty());
+        assert_eq!(
+            text(&out.stderr),
+            format!(
+                "{prog}: error: argument \"w\\xFF\" is not UTF-8 (refused: DIV-NONUTF8-ARGV)\n"
+            )
+        );
+        assert_eq!(out.status.code(), Some(2));
+    }
+}
+
+#[test]
+fn state_prog_follows_argv0_in_usage_errors() {
+    for (arg0, prog) in [
+        (None, "workflow state"),
+        (Some("workflow"), "workflow state"),
+        (Some("/r/scripts/workflow_state.py"), "workflow_state.py"),
+    ] {
+        let out = workflow(arg0, &[OsStr::new("state")]);
+        assert!(out.stdout.is_empty());
+        assert_eq!(out.status.code(), Some(2));
+        let err = text(&out.stderr);
+        assert!(err.starts_with(&format!("usage: {prog} [-h]")), "{err}");
+        assert!(
+            err.contains(&format!("\n{prog}: error: one of the arguments")),
+            "{err}"
+        );
+    }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "wcli-protocol-describe",
+  "kind": "cli",
+  "description": "workflow protocol describe, exit 0 (from protocol-p8-describe)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "describe"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "protocol",
+      "describe"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    },
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.result.workflow_release"
+    }
+  ]
+}

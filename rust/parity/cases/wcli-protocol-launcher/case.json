@@ -1,0 +1,33 @@
+{
+  "id": "wcli-protocol-launcher",
+  "kind": "cli",
+  "description": "through the Python launcher (argv[0] scripts/workflow_protocol.py) (from protocol-p8-describe)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "describe"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "-c",
+      "import os, sys\nos.execv(sys.argv[1], [sys.argv[2], sys.argv[3]] + sys.argv[4:])\n",
+      "{RUST_TARGET}/workflow",
+      "scripts/workflow_protocol.py",
+      "protocol",
+      "describe"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    },
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.result.workflow_release"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "wcli-protocol-exit-2-bogus",
+  "kind": "cli",
+  "description": "an unknown operation: invalid_request, exit 2 (from protocol-p8-t-bogus)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "bogus"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "protocol",
+      "bogus"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

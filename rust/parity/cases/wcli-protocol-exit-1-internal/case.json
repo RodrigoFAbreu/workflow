@@ -1,0 +1,38 @@
+{
+  "id": "wcli-protocol-exit-1-internal",
+  "kind": "cli",
+  "description": "an internal_error, exit 1 (from protocol-p8-e2e-resolve-plan-path-dict)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "-c",
+      "import os, runpy, sys, traceback\nsys.argv = sys.argv[1:]\nsys.path.insert(0, os.path.dirname(sys.argv[0]))\ndef print_exc(limit=None, file=None, chain=True):\n    (file or sys.stderr).write('Traceback (most recent call last):\\n' + traceback.format_exception_only(sys.exception())[-1])\ntraceback.print_exc = print_exc\nrunpy.run_path(sys.argv[0], run_name='__main__')\n",
+      "{WF}/scripts/workflow_protocol.py",
+      "--repo-root=.",
+      "resolve-artifact",
+      "--work-item=wi",
+      "--kind=plan_document"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "protocol",
+      "--repo-root=.",
+      "resolve-artifact",
+      "--work-item=wi",
+      "--kind=plan_document"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    },
+    {
+      "name": "py-runtime-exception",
+      "where": "stderr"
+    }
+  ],
+  "runtime_exception_note": "an internal_error: traceback.print_exc() writes the traceback, whose frames name machine paths; the Rust side prints the header and the exception's own line (D-005)"
+}

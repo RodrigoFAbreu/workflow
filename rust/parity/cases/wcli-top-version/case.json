@@ -1,0 +1,19 @@
+{
+  "id": "wcli-top-version",
+  "kind": "cli",
+  "description": "--version: the version line (a word of the `workflow` binary itself: the Python side writes the documented bytes, docs/rust-port/WORKFLOW_CLI.md)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "-c",
+      "import sys\nsys.stdout.write('workflow 0.0.0\\n')\nsys.stderr.write('')\nsys.exit(0)\n"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--version"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,25 @@
+{
+  "id": "wcli-protocol-exit-2-help",
+  "kind": "cli",
+  "description": "-h after the word belongs to the protocol parser: invalid_request, exit 2 (from protocol-p8-t-h)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "-h"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "protocol",
+      "-h"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}
