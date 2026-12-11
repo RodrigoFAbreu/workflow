@@ -3973,7 +3973,8 @@ slice P9c's API carry this slice:
   `changes-requested`). `seed_lifecycle` adds `origin`, so the write steps carry the harness
   `setup` that adds it.
 - **Shared starts.** `dedup` folds `autoreopen`'s first 46 calls onto `auto`, and 31 of
-  `autoadd`'s.
+  `autoadd`'s; `sighead` and `sigfail` run `autoadd` up to its `decision-only` near miss and fold
+  their first 48 calls each onto `auto` and `autoadd`, so each adds one step.
 
 `histories.writer_snaps` is this slice's extension, in its own module (`record.py` is not
 edited). It uses only `Session.snap` and `Session.listener`, and patches inside a context manager.
@@ -4017,11 +4018,13 @@ snapped at `/`. `writer_snaps` resolves the root itself and passes `snap` a stri
 | `routeimpl` | `test_implementation_stage` (3356) | 5 | 5 | 5 / 2 |
 | `polsat` | `test_2_7_0_reads_every_simulated_state_and_refuses_the_new_basis` (5989), its current side (below) | 4 | 3 | 3 / 3 |
 | `autoadd` | P9d's additions on `auto` (below) | 57 | 26 | 26 / 23 |
+| `sighead` | `autoadd` to `decision-only`, then `reviewed-head-only` (below) | 49 | 1 | 1 / 1 |
+| `sigfail` | `autoadd` to `decision-only`, then `failing-only` (below) | 49 | 1 | 1 / 1 |
 
-There are 377 calls, 277 unique steps and 277 function cases. The command-line chain adds 67
+There are 475 calls, 279 unique steps and 279 function cases. The command-line chain adds 69
 cases (every fifth unique `next-action` and `reconcile` step of each history, and its first
 `record-external-result`, with the `workflow-release` and `utc-now` normalizers, as slice P9c).
-The 10 pins below bring the full set to 354.
+The 10 pins below bring the full set to 358.
 
 The writer halves record what each writer leaves. `v1block`'s `pin_then_post_fix` gives, for row
 31's `implementation.apply_review` at both versions: `no_progress` after the pin, `progress` after
@@ -4063,6 +4066,21 @@ kills:
   `pr_query_due`; kills `fs-review-id-dropped`), `same-fact` (the stored fact reported again:
   `pr_review_actionable`).
 
+`sighead` and `sigfail` (`histories.signature_additions`) add two near misses of the 38d
+signature (`_fact_signature`, 1745) on the completed item (40): a reported fact equal to the
+stored one in every field of the signature but one, so the Workflow's own query is due (38d
+`pr_query_due`):
+- `reviewed-head-only`: its `reviewed_head` names the base commit. Kills `fs-reviewed-dropped`.
+- `failing-only`: one more name (`lint`) in `checks.failing`, `checks.state` unchanged. Kills
+  `fs-failing-dropped`.
+
+A forge payload cannot build either (`workflow_forge._derive`: `reviewed_head` comes only with a
+review decision, a failing check only with a `failure` state), so each takes `autoadd`'s
+`decision-only` report (the same `record-external-result` step, deduplicated) and edits the
+`pr_reported` slot by hand to the stored fact's signature fields plus the one field. The shape
+validator (`_fact_errors`) holds no field to another, so Python reads the state and answers
+through the same wrappers. Each also has its command-line case.
+
 Not mirrored, and why:
 - **The guard sequences and the parts of the tests that are not protocol output.** These stay in
   Python, as in slice P9c: `apply_sequence` of `TestRevisingPlanRows` and `TestApplyingRows`
@@ -4075,6 +4093,11 @@ Not mirrored, and why:
   older Python, as slice P9b says.
 - The other tests of `TestApplyingRows` and `TestImplementationReviewRowsV1` drive no writer after
   a decision: their decisions are slice P5d's cases.
+- **The states between two wrapped writers.** `writer_snaps` wraps the writers `writers()` lists.
+  A test's own `h.git` commits (for example `trwithdraw`'s "revise the plan" commit, test line
+  5181) and its direct `write_text` edits are not wrapped, so the state each leaves is not
+  snapped on its own; the next wrapped writer or protocol call records the state that follows.
+  This is coverage not taken, not a state hidden from a comparison.
 
 ### Divergences
 
@@ -4119,11 +4142,12 @@ The agreeing neighbours pass: `protocol-p9d-pin-{next,reconcile}-history-state-n
 
 ### Evidence of slice P9d
 
-- **Cases.** The full pre-trim set is 354 (commit "record the full pre-trim parity case set of
-  slice P9d (354 cases)"): 277 history steps, 67 CLI cases and 10 pins. `trim.py` keeps 275.
-  - By rule (181): every pin, CLI case, `reconcile` and `record-external-result`, and every label
+- **Cases.** The full pre-trim set is 358 (279 history steps, 69 CLI cases and 10 pins): the 354
+  of the commit "record the full pre-trim parity case set of slice P9d (354 cases)" and the four
+  of `sighead` and `sigfail`. `trim.py` keeps 279.
+  - By rule (183): every pin, CLI case, `reconcile` and `record-external-result`, and every label
     with a value-level token (slice P9c's list, the verdict and forge states included).
-  - By decision (91): the first `next-action` case of each (row, disposition, reason code) per
+  - By decision (93): the first `next-action` case of each (row, disposition, reason code) per
     history.
   - For the arcs (2) and as a mutant witness (1: `autoadd`'s `decision-only`, for
     `fs-decision-dropped`).
@@ -4131,47 +4155,73 @@ The agreeing neighbours pass: `protocol-p9d-pin-{next,reconcile}-history-state-n
   Kept by family: `auto` 32, `autoreopen` 23, `autoadd` 23, `mixplan` 25, `mixaccept` 23,
   `mixtech` 18, `v1block` 13, `trquery` 8, `trwithdraw` 7, `routeplan` 4, `applying` 3,
   `tradopt` 3, `trfloor` 3, `polsat` 3, `routeimpl` 2, `trgh` 2, `trtoggle` 2, `rpapply` 1,
-  `rpwithdraw` 1, `rpwrapper` 1, `v1applied` 1, `cli` 67, `pin` 10. Under `parity.py check` and
-  `both`: 267 PASS and 8 DIVERGED (the pins). The decisions reached are rows 1, 7a, 8, 9, 12, 14,
-  14a, 14b, 15, 16, 22, 23, 24, 26, 28, 28a, 28b, 29, 30, 31, 35, 36, 37, 38d (`pr_query_due` and
-  `pr_review_actionable`), 38e, 38f, 38h, 38i, 39 and 40 (31 (row, reason code) pairs).
-  `reconcile` reaches `progress`, `gate_reached`, `no_progress` and `invalid`, and
-  `record-external-result` records both stages' `APPROVE`, functional evidence and pull-request
-  facts.
-- **Size and time.** The 275 kept cases add 83 MB under `rust/parity/cases` on disk (`du`; 52 MB
-  of file content); the full set was 104 MB (65 MB). On a 4-core machine with `--jobs 4`,
-  `check` and `both` over them take 13.7 s and 28.1 s. A random sample of 1,190 other cases takes
-  10.5 s and 58.8 s, so a P9d case costs about 5.6 times an average case at `check` and 2.1 times
-  at `both`. That projects to under a minute and a half added over both CI shards, well under a
-  minute a shard, against the 55-to-58-minute baseline and the 120-minute timeout.
+  `rpwithdraw` 1, `rpwrapper` 1, `v1applied` 1, `sighead` 1, `sigfail` 1, `cli` 69, `pin` 10.
+  Under `parity.py check` and `both`: 271 PASS and 8 DIVERGED (the pins). The decisions reached
+  are rows 1, 7a, 8, 9, 12, 14, 14a, 14b, 15, 16, 22, 23, 24, 26, 28, 28a, 28b, 29, 30, 31, 35,
+  36, 37, 38d (`pr_query_due` and `pr_review_actionable`), 38e, 38f, 38h, 38i, 39 and 40 (31
+  (row, reason code) pairs). `reconcile` reaches `progress`, `gate_reached`, `no_progress` and
+  `invalid`, and `record-external-result` records both stages' `APPROVE`, functional evidence and
+  pull-request facts. The 275 cases of the first round are unchanged byte for byte; the four of
+  `sighead` and `sigfail` were recorded on their own.
+
+  Each `expected/meta.json` keeps the `/tmp` root `parity.py record` writes: the cases are
+  recorded with `TMPDIR` unset, the project's rule, and the harness keeps that root by design.
+- **Size and time.** The 279 kept cases add 84 MB under `rust/parity/cases` on disk (`du`; 53 MB
+  of file content; `sighead` and `sigfail` add 1.6 MB of it); the full set was 106 MB. On a
+  4-core machine with `--jobs 4`, `check` and `both` over the first 275 took 13.7 s and 28.1 s. A
+  random sample of 1,190 other cases takes 10.5 s and 58.8 s, so a P9d case costs about 5.6 times
+  an average case at `check` and 2.1 times at `both`. That projects to under a minute and a half
+  added over both CI shards, well under a minute a shard, against the 55-to-58-minute baseline and
+  the 120-minute timeout.
 - **Arcs.** `evidence.py arcs` (slice P9c's scope) finds 2,746 arcs (1,641 line, 1,095 branch,
   10 exception) on the full set, and the same 2,746 on the kept set.
-- **Mutants.** `mutants.py` holds 49 single-edit Rust mutants of existing code the histories
+- **Mutants.** `mutants.py` holds 51 single-edit Rust mutants of existing code the histories
   reach: slice P9c's 20 (`reconcile`'s classifier and allowed-results check, the same-phase proof
   and the checkpoint delta, the identity check, the `record-external-result` applicability, the
-  38d trigger compare) and 29 of P9d's (above, in `mutants.py`'s doc): the review gates'
+  38d trigger compare) and 31 of P9d's (above, in `mutants.py`'s doc): the review gates'
   requirements (`review_gate_requirements`, `evaluate_gate`), the acceptance gate's
-  (`evaluate_acceptance`, `acceptance_pr`), the 38d signature field by field, the actionable-key
-  read, `mark_pr_key_applied`, and the remedy routes of rows 14b and 16. Three of them are
-  unreachability probes (a panic at the site); the other 46 are value-level. Each is built once
-  (`run_mutants.py build`) and checked against both sets.
+  (`evaluate_acceptance`, `acceptance_pr`), five fields of the 38d signature (the review decision,
+  the reviewed head, the checks state, the failing checks and the review id; its pull-request
+  number, state and head are not mutated here), the actionable-key read, `mark_pr_key_applied`,
+  and the remedy routes of rows 14b and 16. Three of them are unreachability probes (a panic at
+  the site); the other 48 are value-level. Each is built once (`run_mutants.py build`, on this
+  head, after the merge of refactor part A) and checked against both sets.
 
-  The full set kills 41, and the kept set the same 41. The eight survivors:
-  - the three probes: `mk-probe-panics` (a panic at `mark_pr_key_applied`'s entry),
+  The full set kills 43, and the kept set the same 43; `fs-reviewed-dropped` and
+  `fs-failing-dropped` are killed by `reviewed-head-only` and `failing-only` and their command-line
+  cases. The eight survivors:
+  - `rc-proof-delta-ignored`, equivalent for every input (slice P9c's argument; `EQUIVALENT`);
+  - the three probes (`PROBES`): `mk-probe-panics` (a panic at `mark_pr_key_applied`'s entry),
     `gr-probe-unreachable-panics` (a panic in `review_gate_requirements` when the gate status is
     not reachable) and `gr-probe-human-branch-panics` (a panic in `evaluate_gate`'s `human`
-    branch). Each was also checked against every protocol case of the corpus (`protocol-*`,
-    `p5b2-*`, `p5d-*`: 6,929 cases), with the same result as the unmodified control (all pass but
-    `protocol-p5a-e2e-unported`, which both skip for a binary it needs). No protocol operation
-    reaches these three sites;
-  - four mutants that are equivalent only because their site is unreachable, which the probes
-    prove: `mk-applied-check-inverted` and `mk-append-dropped` (`mark_pr_key_applied`: the
-    histories run that writer in Python; its reader, `actionable_pr_keys`, is reached, and
-    `ak-applied-ignored` is killed by `autoadd`'s `key-applied`); `gr-reachable-always` (rows 14a,
-    14b, 28a and 28b return before the evaluation when the wrapper is not reachable, so the
-    `gate_reachable` requirement is never evaluated as unmet); `gr-human-mode-case` (every
-    caller of `evaluate_gate` on a protocol path first requires the gate to be automatic);
-  - `rc-proof-delta-ignored`, equivalent for every input (slice P9c's argument).
+    branch). No protocol operation reaches these sites;
+  - four value-level mutants at the probes' sites (`KILLED_ELSEWHERE`), which slice P9d's
+    protocol-op cases cannot kill and the existing corpus kills at function level:
+    `mk-applied-check-inverted` and `mk-append-dropped` (`mark_pr_key_applied`: the histories run
+    that writer in Python; its reader, `actionable_pr_keys`, is reached, and `ak-applied-ignored`
+    is killed by `autoadd`'s `key-applied`), `gr-reachable-always` (rows 14a, 14b, 28a and 28b
+    return before the evaluation when the wrapper is not reachable) and `gr-human-mode-case`
+    (every caller of `evaluate_gate` on a protocol path first requires the gate to be automatic).
+
+  `run_mutants.py corpus` runs the control, the probes and the four over every case directory of
+  the corpus (40,157 cases, not only the protocol ones), with builds that hold the three
+  binaries the cases run. The control passes every case (PASS, DIVERGED, or SKIP for the two
+  cases with no Rust command). The run took 1,133 s with `--jobs 4`. The kills:
+  - `mk-probe-panics` 206, all `ps5p-mark-pr-key-applied-*` (the `pure_state.mark_pr_key_applied`
+    op); `mk-applied-check-inverted` 138 and `mk-append-dropped` 114 of them (for example
+    `ps5p-mark-pr-key-applied-absent-evidence`);
+  - `gr-probe-unreachable-panics` 31 and `gr-reachable-always` 33 (the 31 and
+    `gp-review-gate-requirements-reachable-missing` and `-status-list`): `git5f-native-eg-*` 13
+    (`gate_policy_evidence_git.evaluate_gate`, for example `git5f-native-eg-tech-not-reachable`),
+    `gp-review-gate-*` 4 and 6 (`_review_gate_requirements`), `gp3-eg-*` 4, and
+    `ps5p-assert-policy-*` 6 and `ps5p-build-policy-*` 4 (`assert_policy_still_satisfied`,
+    `build_policy_approval_record`);
+  - `gr-probe-human-branch-panics` 22 and `gr-human-mode-case` the same 22: `gp3-eg-human-*` 3
+    (`gp3-eg-human-policy`, `gp3-eg-human-tech-v21`, `gp3-eg-human-v1`), `gp3-aaec-human`,
+    `git5g3-{aas,agr,sag}-aaec-human` and `git5g3-agr-dispositions-human-and-pending` (the 5g3
+    acceptance writer and report), and `ps5p-assert-policy-*` 7 and `ps5p-build-policy-*` 7.
+  No `protocol-p9d-*` case kills any of the seven, and no protocol case (`protocol-*`, `p5b2-*`,
+  `p5d-*`) kills a probe.
 - **History fuzz.** `fuzz.py`, 200 random histories, seed 20261211, took 1,273 s with four
   workers (2-hour cap, D-013 memory cap), with slice P9c's oracle as fixed in its review round:
   an exception of the oracle itself, or the recorder's own check failing, counts as a mismatch.
@@ -4189,7 +4239,15 @@ The agreeing neighbours pass: `protocol-p9d-pin-{next,reconcile}-history-state-n
   compared: both stages' `APPROVE` 427, functional evidence 311, pull-request facts 499). It found
   0 mismatches, no oracle crash and no recorder disagreement. 190 histories ran to their end and
   10 `auto` histories stopped at the fuzz's own 90-step cap (reopen cycles), every call up to it
-  compared.
+  compared. After the merge of refactor part A, a smoke run of 50 histories (seed 20261212, the
+  merged head's debug shim) compared 3,588 calls with 0 mismatches in 245 s.
+
+  No shape reports a failed functional flow or marks an approval stale, so the fuzz never reaches
+  rows 38i, 14b, 28b, 16 or 30: the acceptance gate's "not satisfiable" side and those remedy rows
+  are covered by the recorded histories only (`autoadd`'s `approval-stale` and `failed-flow`, and
+  the `TestTriggerAndRemedyRuns` and mixed histories). `fuzz.py`'s `snapping` takes a `str` or
+  `os.PathLike` argument as the path itself (`os.fspath`) and reads `.root` only from a repository
+  object, so a `pathlib.Path` is never snapped at its own `.root` (`/`).
 - **Python test classes.** Mirrored as above: `TestAutomaticLifecycle` (its 2 tests),
   `TestMixedLifecycle` (3), `TestTriggerAndRemedyRuns` (6), the writer halves of
   `TestRevisingPlanRows` (3), `TestImplementationReviewRowsV1` (2), `TestApplyingRows` (1) and
@@ -4202,7 +4260,7 @@ outside the repository, and with `TMPDIR` pointing to a scratch directory on dis
 
 ```sh
 P9D=rust/parity/tools/protocol_p9d
-python3 "$P9D/build_fixtures.py" "$SCRATCH/fx"                # 21 histories, 377 calls, 277 unique steps
+python3 "$P9D/build_fixtures.py" "$SCRATCH/fx"                # 23 histories, 475 calls, 279 unique steps
 python3 "$P9D/gen_cases.py" "$SCRATCH/fx/fixtures.json" "$SCRATCH/full"
 python3 rust/parity/parity.py record "$SCRATCH/full" --jobs 4
 ls -d "$SCRATCH"/full/*-divergence | xargs -n1 basename > "$SCRATCH/pins"
@@ -4217,11 +4275,15 @@ python3 "$P9D/trim.py" "$SCRATCH/full" "$SCRATCH/arcs-full.json" "$SCRATCH/mutan
 mkdir -p "$SCRATCH/kept" && cp -a rust/parity/cases/protocol-p9d-* "$SCRATCH/kept/"
 python3 "$P9D/evidence.py" arcs "$SCRATCH/kept" "$SCRATCH/arcs-kept.json"
 python3 "$P9D/run_mutants.py" check "$SCRATCH/kept" "$SCRATCH/mutation" "$SCRATCH/mutants-kept.json"
+python3 "$P9D/run_mutants.py" corpus rust/parity/cases "$SCRATCH/mutation" "$SCRATCH/mutants-corpus.json"
 python3 "$P9D/fuzz.py" 200 20261211 "$SCRATCH/fuzz"                           # mkdir -p it first
 ```
 
-The probes run each probe build of `run_mutants.py build` over every protocol case of the corpus
-(`protocol-*`, `p5b2-*`, `p5d-*`) with `parity.py check --require-rust --cases-from`, and
-`PARITY_RUST_TARGET` pointing to the build. A second `build_fixtures.py` run gives a
+`run_mutants.py corpus` runs the control, the three probes and the four `KILLED_ELSEWHERE`
+mutants over every case directory of the corpus (`parity.py check --require-rust`, with
+`PARITY_RUST_TARGET` pointing to each build, which holds the three binaries `parity.py binaries`
+lists), and fails unless the control passes every case and each of the seven is killed: by no
+`protocol-p9d-*` case, a probe by no protocol case (`protocol-*`, `p5b2-*`, `p5d-*`), and a
+`KILLED_ELSEWHERE` mutant in each of its families. A second `build_fixtures.py` run gives a
 byte-identical `fixtures.json`. As in slices P9b and P9c, the fixtures' own `.gitignore` ignores
 the recorded `.ai-review/` files under `expected/files/`, so add new cases with `git add -f`.
