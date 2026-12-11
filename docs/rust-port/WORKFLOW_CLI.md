@@ -117,13 +117,13 @@ no mapping (a panic exits 101).
 
 ### Parity cases (`wcli-*`)
 
-There are 41 CLI cases, using only existing harness machinery: CLI cases, `{PYTHON}`, `{WF}`, `{RUST_TARGET}` and `sh -c` wrappers. No
+There are 42 CLI cases, using only existing harness machinery: CLI cases, `{PYTHON}`, `{WF}`, `{RUST_TARGET}` and `sh -c` wrappers. No
 case lists a defect, and no case edits an existing case.
 
 - **`wcli-top-*` (10): the binary's own words.** They have no Python counterpart. The Python side is `python3 -c` writing the bytes this
   page documents, so `both` checks the binary against this page.
-- **`wcli-protocol-*` (17).** Copies of `protocol-p5a/p6/p7/p8/p9b` cases with the Rust side `{RUST_TARGET}/workflow protocol ...`:
-  - every operation with exit status 0, plus statuses 1, 2 and 3;
+- **`wcli-protocol-*` (18).** Copies of `protocol-p5a/p6/p7/p8/p9b` cases with the Rust side `{RUST_TARGET}/workflow protocol ...`:
+  - each of the six operations with exit status 0, plus statuses 1, 2 and 3;
   - a removed working directory, a relative `--repo-root` and a subdirectory;
   - no argument, `--version` or `state` after the word;
   - the launcher form.
