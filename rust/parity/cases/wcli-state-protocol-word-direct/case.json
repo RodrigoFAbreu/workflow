@@ -1,0 +1,22 @@
+{
+  "id": "wcli-state-protocol-word-direct",
+  "kind": "cli",
+  "description": "protocol after state is an argument of the state parser: exit 2 (from git5g3-cli-help)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "-c",
+      "import os, sys\nimport __main__\nscript = sys.argv[1]\nsys.argv = ['workflow state'] + sys.argv[2:]\nsys.path.insert(0, os.path.dirname(script))\n__main__.__file__ = script\nwith open(script, 'rb') as f:\n    code = compile(f.read(), script, 'exec')\nexec(code, __main__.__dict__)\n",
+      "{WF}/scripts/workflow_state.py",
+      "protocol"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "state",
+      "protocol"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

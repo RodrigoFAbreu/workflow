@@ -1,0 +1,24 @@
+{
+  "id": "wcli-state-version-word-launcher",
+  "kind": "cli",
+  "description": "--version after the word belongs to the state parser: exit 2 (from git5g3-cli-help)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_state.py",
+      "--version"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "-c",
+      "import os, sys\nos.execv(sys.argv[1], [sys.argv[2], sys.argv[3]] + sys.argv[4:])\n",
+      "{RUST_TARGET}/workflow",
+      "scripts/workflow_state.py",
+      "state",
+      "--version"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

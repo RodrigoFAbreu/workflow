@@ -1,0 +1,19 @@
+{
+  "id": "wcli-top-reserved-word",
+  "kind": "cli",
+  "description": "a pass-through word of a later slice is not in this build (a word of the `workflow` binary itself: the Python side writes the documented bytes, docs/rust-port/WORKFLOW_CLI.md)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "-c",
+      "import sys\nsys.stdout.write('')\nsys.stderr.write('usage: workflow [-h] [--version] {protocol,state} ...\\nworkflow: error: unknown subcommand \"fingerprint\" (choose from \\'protocol\\', \\'state\\')\\n')\nsys.exit(2)\n"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "fingerprint"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

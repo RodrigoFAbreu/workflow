@@ -1,0 +1,24 @@
+{
+  "id": "wcli-state-help-launcher",
+  "kind": "cli",
+  "description": "state -h through the Python launcher: prog workflow_state.py (from git5g3-cli-help)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_state.py",
+      "-h"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "-c",
+      "import os, sys\nos.execv(sys.argv[1], [sys.argv[2], sys.argv[3]] + sys.argv[4:])\n",
+      "{RUST_TARGET}/workflow",
+      "scripts/workflow_state.py",
+      "state",
+      "-h"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

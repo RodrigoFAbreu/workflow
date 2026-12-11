@@ -1,0 +1,44 @@
+{
+  "id": "wcli-protocol-next-action",
+  "kind": "cli",
+  "description": "workflow protocol next-action, exit 0 (from protocol-p5a-e2e-abbreviated)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "next-action",
+      "--work",
+      "wi",
+      "--expect",
+      "48f729ddf4466ba988110e6a7d9283f728782ff000b96f2bf300ba980e292296"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "protocol",
+      "next-action",
+      "--work",
+      "wi",
+      "--expect",
+      "48f729ddf4466ba988110e6a7d9283f728782ff000b96f2bf300ba980e292296"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ],
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "commit\n",
+        "files": {
+          "f-base": "base\n"
+        }
+      }
+    ]
+  }
+}
