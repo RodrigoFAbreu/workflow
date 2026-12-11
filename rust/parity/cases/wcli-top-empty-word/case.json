@@ -1,0 +1,19 @@
+{
+  "id": "wcli-top-empty-word",
+  "kind": "cli",
+  "description": "an empty subcommand word (a word of the `workflow` binary itself: the Python side writes the documented bytes, docs/rust-port/WORKFLOW_CLI.md)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "-c",
+      "import sys\nsys.stdout.write('')\nsys.stderr.write('usage: workflow [-h] [--version] {protocol,state} ...\\nworkflow: error: unknown subcommand \"\" (choose from \\'protocol\\', \\'state\\')\\n')\nsys.exit(2)\n"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      ""
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
