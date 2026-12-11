@@ -323,7 +323,7 @@ class SelectChangedTest(unittest.TestCase):
         every, reasons, ids = self.select(["rust/parity/defects.toml"], defects=(base, head))
         self.assertFalse(every)
         self.assertEqual(ids, ["b", "c", "d"])
-        self.assertIn("defects.toml entries D2, D3, D4", reasons[1])
+        self.assertIn("defect register entries D2, D3, D4", reasons[1])
         # Anything else in the register, or an id twice, selects every case.
         self.assertTrue(self.select(["rust/parity/defects.toml"], defects=({"x": 1}, {}))[0])
         dup = {"defect": [{"id": "D1", "cases": []}, {"id": "D1", "cases": []}]}

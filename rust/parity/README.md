@@ -105,9 +105,10 @@ for the change HEAD^1..HEAD of the pull request's merge ref:
 
 - every case whose directory holds a changed file: `case.json`, `expected/`,
   `expected-rust/`, `input/`, anything. A deleted case is dropped.
-- every case a changed `defects.toml` entry lists, before or after the change
-  (an entry added, removed or edited). A change to anything in the register
-  but its `[[defect]]` entries, or an id listed twice, selects every case.
+- every case a changed defect register entry lists, before or after the change
+  (an entry added, removed or edited), comparing the merged register
+  (`defects/*.toml`, "One file per slice") of each revision. A register that
+  does not merge, or any other file under `defects/`, selects every case.
 - for a changed slice module of the wrappers, `adapters/wrappers/<slice>.py`
   (`wrapper_selection`; below, "Wrapper modules"): the registry imports every
   slice module, so its top level runs in every function case and its names are
@@ -441,9 +442,10 @@ its sections).
 
 ## Defect register
 
-`defects.toml` lists deliberate non-identities between Python and Rust. Each
-entry has `id`, `description`, `link`, `cases` (ids using it), optional
-`example = true` (documentation only; no case may use it) and a `kind`:
+The register (`defects/*.toml`) lists deliberate non-identities between
+Python and Rust. Each entry has `id`, `description`, `link`, `cases` (ids
+using it), optional `example = true` (documentation only; no case may use it)
+and a `kind`:
 
 - `reproduce` (the default): Python behaviour that is knowingly wrong and that
   Rust must reproduce until fixed after cutover. A case naming it passes only
@@ -452,6 +454,35 @@ entry has `id`, `description`, `link`, `cases` (ids using it), optional
   decision id matching `D-0\d\d`, or the harness refuses to load the register.
 
 A case names an entry with `defect`; the entry must list the case in `cases`.
+
+### One file per slice
+
+Since Refactor B2 the register is split per slice: `defects/<slice>.toml`
+holds the `[[defect]]` entries the slice introduced and lists its own cases;
+`defects/_shared.toml` holds the entries several slices use (`DIV-FLOAT`,
+`DIV-NESTING`, `DIV-LONE-SURROGATE`, `DIV-NONUTF8-ARGV`, `DIV-LIST-SORT-GALLOP`,
+`DIV-NONSTR-KEYS`) and the example entry, with no cases of its own. A slice
+lists its cases of an entry another file defines in an `[[extend]]` table of
+its own file:
+
+```
+[[extend]]
+id = "DIV-FLOAT"
+cases = ["p5d-...", "p5d-..."]
+```
+
+The harness reads every `defects/*.toml` and merges them (`merge_register`):
+an entry's cases are its own plus every extension's. It refuses a case listed
+under two ids (or twice under one), an `[[extend]]` of an id no file defines
+or of an example entry, an id defined twice, and any other table; a case that
+names an id the merged register lacks is refused as before. `changed` compares
+the merged registers of its two revisions, so moving a case between files
+selects nothing. A slice edits only its own file: it never edits another
+slice's file or `_shared.toml`, except that an entry it introduces for several
+slices goes to `_shared.toml`. B2 attributed each case to the slice whose pull
+request added it. `test_defects.py` checks that B2's files merge to the
+register before the split (`tools/refactor_b2/defects_pre_b2.toml`, compared as
+data) and the loader's refusals.
 
 ### Divergence cases
 

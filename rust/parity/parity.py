@@ -46,7 +46,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent  # the Python Workflow tree (this repository)
 CASES_DIR = HERE / "cases"
-DEFECTS_FILE = HERE / "defects.toml"
+DEFECTS_DIR = HERE / "defects"  # the defect register, one file per slice (README.md, "Defect register")
+DEFECTS_FILE = None  # a single register file to read instead of DEFECTS_DIR (the self-tests use one)
 DEFAULT_TIMEOUT = 120
 ALLOWED_ENV_PREFIXES = ("WF_", "WORKFLOW_", "PARITY_")
 SNAPSHOT_SKIP = {".git"}
@@ -396,21 +397,87 @@ def referenced_binaries(cases):
     return sorted(names)
 
 
-def load_register():
-    """The defect register as {id: entry}. Every entry has a kind (default
-    "reproduce"); a "divergence" entry must cite a decision id (D-0nn)."""
+def merge_register(files):
+    """The merged view of a register split over files (README.md, "Defect register"):
+    `files` is [(name, text)]; each holds `[[defect]]` entries and `[[extend]]` tables
+    (`id`, `cases`) that add cases to an entry another file (or the same one) defines.
+    Returns {"defect": [entries in file order]}, each entry's `cases` its own plus every
+    extension's, sorted. Refused: a file that does not parse or holds another table, an
+    entry without a string id, an id defined twice, an `[[extend]]` of an id no file
+    defines or of an example entry, an `[[extend]]` with keys other than id and cases,
+    a `cases` that is not a list of strings, and a case listed twice (under two ids, or
+    twice under one)."""
+    entries, extends = {}, []
+    def case_list(name, what, cases):
+        if not isinstance(cases, list) or not all(isinstance(c, str) for c in cases):
+            raise HarnessError("%s: %s: cases must be a list of case ids" % (name, what))
+        return list(cases)
+    for name, text in files:
+        try:
+            reg = tomllib.loads(text)
+        except ValueError as exc:
+            raise HarnessError("cannot read defect register %s: %s" % (name, exc))
+        other = sorted(set(reg) - {"defect", "extend"})
+        if other:
+            raise HarnessError("%s: %s is not a [[defect]] or [[extend]] table" % (name, ", ".join(other)))
+        for d in reg.get("defect", []):
+            i = d.get("id") if isinstance(d, dict) else None
+            if not isinstance(i, str) or not i:
+                raise HarnessError("%s: a [[defect]] entry without an id" % name)
+            if i in entries:
+                raise HarnessError("%s: defect %s is already defined in %s" % (name, i, entries[i][0]))
+            d = dict(d)
+            d["cases"] = case_list(name, i, d.get("cases", []))
+            entries[i] = (name, d)
+        for e in reg.get("extend", []):
+            if not isinstance(e, dict) or set(e) != {"id", "cases"}:
+                raise HarnessError("%s: an [[extend]] table holds exactly id and cases" % name)
+            extends.append((name, e))
+    for name, e in extends:
+        if e["id"] not in entries:
+            raise HarnessError("%s: [[extend]] of %s, which no [[defect]] entry defines" % (name, e["id"]))
+        if entries[e["id"]][1].get("example"):
+            raise HarnessError("%s: [[extend]] of %s, an example entry" % (name, e["id"]))
+        entries[e["id"]][1]["cases"] += case_list(name, "[[extend]] of %s" % e["id"], e["cases"])
+    listed = {}
+    for i, (name, d) in entries.items():
+        for c in d["cases"]:
+            if c in listed:
+                raise HarnessError("defect register: case %s is listed under %s and %s" % (c, listed[c], i)
+                                   if listed[c] != i else "defect register: case %s is listed twice under %s" % (c, i))
+            listed[c] = i
+        d["cases"] = sorted(d["cases"])
+    return {"defect": [d for _, d in entries.values()]}
+
+
+def register_files():
+    """[(name, text)] of the defect register: DEFECTS_FILE when it is set, else every
+    `defects/*.toml` in name order. A `defects.toml` beside the directory is refused (the
+    register moved to defects/ in Refactor B2)."""
     try:
-        reg = tomllib.loads(DEFECTS_FILE.read_text("utf-8"))
-    except (OSError, ValueError) as exc:
+        if DEFECTS_FILE is not None:
+            return [(Path(DEFECTS_FILE).name, Path(DEFECTS_FILE).read_text("utf-8"))]
+        if (HERE / "defects.toml").exists():
+            raise HarnessError("defects.toml: the register is defects/<slice>.toml (README.md, \"Defect register\")")
+        files = sorted(DEFECTS_DIR.glob("*.toml"))
+        if not files:
+            raise HarnessError("no defect register under %s" % DEFECTS_DIR)
+        return [("defects/" + p.name, p.read_text("utf-8")) for p in files]
+    except (OSError, UnicodeDecodeError) as exc:
         raise HarnessError("cannot read defect register: %s" % exc)
+
+
+def load_register():
+    """The defect register as {id: entry}, the merged view of its files
+    (`merge_register`). Every entry has a kind (default "reproduce"); a "divergence"
+    entry must cite a decision id (D-0nn)."""
     out = {}
-    for d in reg.get("defect", []):
-        d = dict(d)
+    for d in merge_register(register_files())["defect"]:
         d.setdefault("kind", "reproduce")
         if d["kind"] not in ("reproduce", "divergence"):
-            raise HarnessError("defects.toml: %s has unknown kind %r" % (d.get("id"), d["kind"]))
+            raise HarnessError("defect register: %s has unknown kind %r" % (d.get("id"), d["kind"]))
         if d["kind"] == "divergence" and not re.search(r"D-0\d\d", d.get("description", "")):
-            raise HarnessError("defects.toml: divergence %s must cite a decision id (D-0nn) in its description"
+            raise HarnessError("defect register: divergence %s must cite a decision id (D-0nn) in its description"
                                % d.get("id"))
         out[d.get("id")] = d
     return out
@@ -419,11 +486,11 @@ def load_register():
 def check_defect(case_id, defect_id):
     d = load_register().get(defect_id)
     if d is None:
-        raise HarnessError("%s: defect %s is not in defects.toml" % (case_id, defect_id))
+        raise HarnessError("%s: defect %s is not in the defect register" % (case_id, defect_id))
     if d.get("example"):
         raise HarnessError("%s: defect %s is an example entry" % (case_id, defect_id))
     if case_id not in d.get("cases", []):
-        raise HarnessError("%s: defect %s does not list this case in defects.toml" % (case_id, defect_id))
+        raise HarnessError("%s: defect %s does not list this case in the defect register" % (case_id, defect_id))
     return d
 
 
@@ -1342,7 +1409,7 @@ def cmd_binaries(args):
 #: Paths, relative to the repository root, whose change runs `both` over every case:
 #: a key ending in `/` is a directory prefix, any other an exact path. The harness's
 #: own directory (the parent of the cases directory) is handled in `select_changed`:
-#: every path in it runs every case except the cases' own files, defects.toml's
+#: every path in it runs every case except the cases' own files, the register's (defects/)
 #: entries, adapters/ modules (`adapter_selection`) and HARNESS_INERT.
 EVERY_CASE_INPUTS = (
     "scripts/",                            # the installed Python the live side runs ({WF}/scripts)
@@ -1386,14 +1453,18 @@ def _text_at(repo, rev, path):
         raise HarnessError("%s at %s is not UTF-8: %s" % (path, rev, exc))
 
 
-def _defects_at(repo, rev, path):
-    """The register at `rev` as {top-level key: value}, {} when the file is absent there."""
-    if not _exists_at(repo, rev, path):
-        return {}
+def _register_at(repo, rev, harness):
+    """The merged defect register at `rev` (`merge_register`): the files under
+    `defects/`, or the single `defects.toml` of a revision before Refactor B2, {} when
+    neither is there; None when it does not load (unknowable: every case runs)."""
+    listed = [p for p in _git_out(repo, "ls-tree", "-z", "--name-only", rev, "--", harness + "defects/").decode(
+        "utf-8", "surrogateescape").split("\0") if p.endswith(".toml")]
+    if not listed and _exists_at(repo, rev, harness + "defects.toml"):
+        listed = [harness + "defects.toml"]
     try:
-        return tomllib.loads(_git_out(repo, "show", "%s:%s" % (rev, path)).decode("utf-8"))
-    except (UnicodeDecodeError, ValueError) as exc:
-        raise HarnessError("%s at %s: %s" % (path, rev, exc))
+        return merge_register([(p, _git_out(repo, "show", "%s:%s" % (rev, p)).decode("utf-8")) for p in listed])
+    except (HarnessError, UnicodeDecodeError):
+        return None
 
 
 def _changed_defect_cases(base, head):
@@ -1891,11 +1962,12 @@ def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapter
     harness reads changed; otherwise `ids` are the cases whose directory holds a
     changed file (case.json, expected/, expected-rust/, input/, anything) and the
     cases a changed defects.toml entry lists, that still exist at the head.
-    `defects` is (base register, head register) when defects.toml changed;
+    `defects` is (base register, head register), each merged (`_register_at`), when a
+    file of the register (`defects/`, or the old `defects.toml`) changed;
     `adapters` maps a changed adapters/ path to (cases, why) from
     `adapter_selection`; a path it lacks, or maps to (None, why), affects every case."""
     harness = cases_rel.rsplit("/", 1)[0] + "/" if "/" in cases_rel else ""
-    defects_rel = harness + "defects.toml"
+    defects_rel, defects_dir, register_done = harness + "defects.toml", harness + "defects/", False
     adapters = adapters or {}
     every, ids, from_defects, by_entry, from_adapters = [], set(), set(), [], {}
     case_of = {d: d.rsplit("/", 1)[-1] for d in head_dirs}
@@ -1913,13 +1985,15 @@ def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapter
                 every.append(path)  # not a case's file: a helper the cases share (_sio/), .gitignore
             # else: a file of a case the change deletes: nothing to run
             continue
-        if path == defects_rel:
-            changed = _changed_defect_cases(*defects) if defects else None
+        if path == defects_rel or (path.startswith(defects_dir) and path.endswith(".toml")
+                                   and "/" not in path[len(defects_dir):]):
+            changed = _changed_defect_cases(*defects) if defects and None not in defects else None
             if changed is None:
                 every.append(path)
-            else:
+            elif not register_done:
                 from_defects |= changed[0] & set(case_of.values())
                 by_entry.extend(changed[1])
+                register_done = True
             continue
         if path.startswith(harness + "adapters/") and (adapters.get(path) or (None,))[0] is not None:
             from_adapters[path] = (adapters[path][0] & set(case_of.values()), adapters[path][1])
@@ -1936,7 +2010,7 @@ def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapter
         return True, ["%s changes what every case runs" % p for p in every], sorted(case_of.values())
     reasons = ["%d case(s) whose own files changed" % len(ids)]
     if by_entry:
-        reasons.append("%d case(s) listed by the changed defects.toml entries %s" % (
+        reasons.append("%d case(s) listed by the changed defect register entries %s" % (
             len(from_defects), ", ".join(map(str, by_entry))))
     for path, (chosen, why) in sorted(from_adapters.items()):
         reasons.append("%d function case(s) for %s (%s)" % (len(chosen), path, why))
@@ -1960,8 +2034,8 @@ def changed_cases(target, base, head):
     base_dirs = _case_dirs_at(repo, base, cases_rel)
     harness = cases_rel.rsplit("/", 1)[0] + "/" if "/" in cases_rel else ""
     defects = None
-    if harness + "defects.toml" in paths:
-        defects = (_defects_at(repo, base, harness + "defects.toml"), _defects_at(repo, head, harness + "defects.toml"))
+    if any(p == harness + "defects.toml" or p.startswith(harness + "defects/") for p in paths):
+        defects = (_register_at(repo, base, harness), _register_at(repo, head, harness))
     adapters, changed_adapters = {}, [p for p in paths if p.startswith(harness + "adapters/")]
     if changed_adapters:
         modules = _wrapper_modules_at(repo, head, head_dirs)

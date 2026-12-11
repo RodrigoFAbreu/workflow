@@ -156,7 +156,7 @@ class DivergenceTest(unittest.TestCase):
         d = self.make("u1", defect="DIV-NOPE")
         code, out = run("record", str(d))
         self.assertEqual(code, 2)
-        self.assertIn("not in defects.toml", out)
+        self.assertIn("not in the defect register", out)
 
     def test_normalizers_apply_to_expected_rust(self):
         uses = [{"name": "pid", "where": "stdout:re:^pid"}]

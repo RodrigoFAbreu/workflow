@@ -1,0 +1,12 @@
+# Defect register: slice p4's entries and cases (README.md, "Defect register").
+
+[[defect]]
+id = "DIV-EXISTS-AUTOMOUNT"
+kind = "divergence"
+description = "Slice P4 (D-007): Rust's existence probe may trigger an automount of the final component where CPython's does not. `Path.exists()` is `os.path.exists` in CPython 3.14.10 and asks the kernel through `stat(2)` or `fstatat(2)`, which the kernel always treats as `AT_NO_AUTOMOUNT`; the shared helper `pyfmt::os::py_exists` (and `py_is_dir` and `py_is_file`, which call the same function) uses `std::fs::metadata`, which calls `statx(2)` with flags 0, so when the last component of the path is an automount point that is not mounted yet, Python answers from the mount point's directory and mounts nothing, and Rust has the kernel mount it first and answers `false` if the mount fails. Measured: `libpython3.14.so` imports `stat64`, `fstatat64` and `lstat64` and no `statx`, and the shim's call is `statx` with flags 0. Slice P4's `op_resolve_artifact` is the first port that stats a path taken from the state file (`plan_path`), through `py_exists`. Not reproducible in the parity harness: an automount point needs an autofs or systemd automount unit, which the harness does not build and an unprivileged run cannot create. Pinned by no case. The fix is a post-port change to the shared helpers (pass `AT_NO_AUTOMOUNT`, or call `stat` directly; `py_is_symlink` is to be checked too), filed as rust-post-port issue #360."
+link = "https://github.com/RodrigoFAbreu/workflow/issues/360"
+cases = []
+
+[[extend]]
+id = "DIV-FLOAT"
+cases = ["protocol-p4-feedback-file-state-float-divergence", "protocol-p4-op-resolve-artifact-state-float-divergence"]

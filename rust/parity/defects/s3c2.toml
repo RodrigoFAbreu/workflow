@@ -1,0 +1,16 @@
+# Defect register: slice s3c2's entries and cases (README.md, "Defect register").
+
+[[defect]]
+id = "DIV-RECON-RANGE"
+kind = "divergence"
+description = "Items cells of the reconciliation table that expand to more than 1,000,000 items in one parse (one cell, or all rows of one table text), slice 3c-2 (_expand_reconciliation_items_cell and everything that parses a table; D-007: hand-edited plan text, no recorded plan has one). The cap of 1,000,000 items is a choice of the port, cumulative over the parse (a debug build holds about 170 bytes per item, so a larger cap could get the process killed instead of raising); CPython builds the lists until memory runs out ('1-5000001' and '0-5000000' work) where Rust refuses with MemoryError. Above sys.maxsize items in one range both raise the same OverflowError ('Python int too large to convert to C ssize_t'), which has parity cases. Unit-tested; no case records a Python run that builds over a million items."
+link = ""
+cases = []
+
+[[extend]]
+id = "DIV-FLOAT"
+cases = ["ps-read-json-from-working-tree-nan"]
+
+[[extend]]
+id = "DIV-NESTING"
+cases = ["ps-canonical-json-bytes-deep-128-nesting-refused"]
