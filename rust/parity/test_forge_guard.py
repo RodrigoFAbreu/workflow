@@ -14,7 +14,7 @@ import parity  # noqa: E402
 
 CASES = HERE / "cases"
 FAKE_GH = HERE / "fixtures" / "forge" / "gh"
-# The wrappers that run git or gh (`_FG_NEEDS_PATH` in adapters/parity_wrappers.py).
+# The wrappers that run git or gh (`_FG_NEEDS_PATH` in adapters/wrappers/fg.py).
 SPAWNING = {"git", "origin_repository", "worktree_roots", "resolve_gh", "default_run", "query_forge_pr_facts"}
 
 
@@ -128,10 +128,11 @@ class ForgeGuardTest(unittest.TestCase):
     def test_wrapper_refuses_a_spawning_call_without_a_path(self):
         sys.path.insert(0, str(HERE / "adapters"))
         sys.path.insert(0, str(HERE.parents[1] / "scripts"))
-        import parity_wrappers
+        import parity_wrappers  # noqa: F401  (the registry imports the slice module)
+        from wrappers import fg
         for op in sorted(SPAWNING):
             with self.assertRaises(SystemExit):
-                parity_wrappers._fg_prepare(op, None, {})
+                fg._fg_prepare(op, None, {})
 
 
 if __name__ == "__main__":

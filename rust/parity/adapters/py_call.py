@@ -24,6 +24,9 @@ import sys
 
 def _resolve(dotted):
     parts = dotted.split(".")
+    if parts[0] == "wrappers":
+        raise ImportError("%s: a function case names its function through parity_wrappers, "
+                          "not through a slice module" % dotted)
     for cut in range(len(parts) - 1, 0, -1):
         try:
             obj = importlib.import_module(".".join(parts[:cut]))

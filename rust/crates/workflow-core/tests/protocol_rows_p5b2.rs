@@ -3,7 +3,7 @@
 //! half, over the class's own `REVISING_PLAN` state with a content-bound REVISE; the `reconcile` half
 //! waits for slice P6), and the rows' answers past the first match through `Context` directly (the
 //! parity cases `p5b2-steps-*` hold them to Python). `TestRevisingPlanRows` and the plan half of
-//! `TestIngestToApplyRouting` are mirrored by the parity cases `p5b2-*` (see `PROTOCOL.md`).
+//! `TestIngestToApplyRouting` are mirrored by the parity cases `p5b2-*` (see `docs/protocol/p5b2.md`).
 
 use std::path::{Path, PathBuf};
 

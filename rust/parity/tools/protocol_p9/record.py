@@ -6,7 +6,7 @@ answers it, and what the test itself got. `build()` then rebuilds every step wit
 `parity.build_repo` and requires the same HEAD and the same answer there; `cases()` turns the
 steps into function cases of the existing shim ops plus a thin command-line layer.
 
-API (PROTOCOL.md, slice P9c, "The recorder"):
+API (docs/protocol/p9c.md, slice P9c, "The recorder"):
 
 - `session(scratch, name, clock=None, scripts=False)`: a context manager, which restores the
   process environment on exit. Inside it the P9b recorder's patches

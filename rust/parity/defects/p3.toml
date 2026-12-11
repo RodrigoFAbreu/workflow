@@ -1,0 +1,9 @@
+# Defect register: slice p3's entries and cases (README.md, "Defect register").
+
+[[extend]]
+id = "DIV-LONE-SURROGATE"
+cases = ["protocol-p3-read-state-and-config-state-lone-surrogate-divergence"]
+
+[[extend]]
+id = "DIV-FLOAT"
+cases = ["protocol-p3-op-verify-record-float-divergence", "protocol-p3-op-verify-state-float-divergence", "protocol-p3-read-state-and-config-config-float-divergence", "protocol-p3-read-state-and-config-state-float-divergence", "protocol-p3-read-state-and-config-state-nan-divergence"]

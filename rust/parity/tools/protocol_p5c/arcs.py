@@ -100,7 +100,7 @@ for d in sorted(pathlib.Path(sys.argv[1]).glob("protocol-p5c-*")):
     cwd.mkdir()
     (home / "empty-gitconfig").write_bytes(b"")
     if c.get("cwd_tree") and (d / "input").is_dir():
-        shutil.copytree(d / "input", cwd, symlinks=True, dirs_exist_ok=True)
+        harness.materialise_tree(d / "input", cwd)  # decodes the stored names (Refactor B2)
     env = harness.hermetic_env(case, home, {"GIT_CEILING_DIRECTORIES": str(tmp)})
     args, kwargs = c["args"], c["kwargs"]
     if case.repo is not None:

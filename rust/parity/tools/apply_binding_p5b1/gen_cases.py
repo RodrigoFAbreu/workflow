@@ -39,6 +39,15 @@ SLUG = {"assert_apply_plan_review_feedback": "applyplan", "_apply_review_bundle_
         "_content_bound_apply_review_feedback": "content"}
 
 
+def _stored(rel):
+    """`rel` with each component in its portable stored form (README.md, "Portable case paths")."""
+    import os as _os
+    import sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))))
+    import parity as _parity
+    return "/".join(_os.fsdecode(_parity.encode_component(_os.fsencode(c))) for c in str(rel).split("/"))
+
+
 def _utf8(text):
     try:
         text.encode("utf-8")
@@ -771,7 +780,7 @@ def main():
             continue
         tree.mkdir(parents=True)
         for rel, content in files.items():
-            path = tree / rel
+            path = tree / _stored(rel)
             path.parent.mkdir(parents=True, exist_ok=True)
             if isinstance(content, dict) and "symlink" in content:
                 path.symlink_to(content["symlink"])

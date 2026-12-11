@@ -15,7 +15,7 @@ too, under the same names. P9d adds:
 `EQUIVALENT` holds the mutants no input can kill (slice P9c's). `PROBES` and `KILLED_ELSEWHERE`
 survive slice P9d's protocol-op cases by construction: no protocol operation reaches their sites.
 The rest of the corpus reaches them through the shim's function-level ops, and
-`run_mutants.py corpus` checks that it kills each of them there (PROTOCOL.md, slice P9d,
+`run_mutants.py corpus` checks that it kills each of them there (docs/protocol/p9d.md, slice P9d,
 "Mutants")."""
 import importlib.util
 import pathlib

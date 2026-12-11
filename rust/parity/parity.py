@@ -42,13 +42,15 @@ import sysconfig
 import tempfile
 import time
 import tomllib
+import unicodedata
 from pathlib import Path
 from statistics import median
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent  # the Python Workflow tree (this repository)
 CASES_DIR = HERE / "cases"
-DEFECTS_FILE = HERE / "defects.toml"
+DEFECTS_DIR = HERE / "defects"  # the defect register, one file per slice (README.md, "Defect register")
+DEFECTS_FILE = None  # a single register file to read instead of DEFECTS_DIR (the self-tests use one)
 DEFAULT_TIMEOUT = 120
 ALLOWED_ENV_PREFIXES = ("WF_", "WORKFLOW_", "PARITY_")
 SNAPSHOT_SKIP = {".git"}
@@ -398,21 +400,89 @@ def referenced_binaries(cases):
     return sorted(names)
 
 
-def load_register():
-    """The defect register as {id: entry}. Every entry has a kind (default
-    "reproduce"); a "divergence" entry must cite a decision id (D-0nn)."""
+def merge_register(files):
+    """The merged view of a register split over files (README.md, "Defect register"):
+    `files` is [(name, text)]; each holds `[[defect]]` entries and `[[extend]]` tables
+    (`id`, `cases`) that add cases to an entry another file (or the same one) defines.
+    Returns {"defect": [entries in file order]}, each entry's `cases` its own plus every
+    extension's, sorted. Refused: a file that does not parse or holds another table, an
+    entry without a string id, an id defined twice, an `[[extend]]` of an id no file
+    defines or of an example entry, an `[[extend]]` with keys other than id and cases,
+    a `cases` that is not a list of strings, and a case listed twice (under two ids, or
+    twice under one)."""
+    entries, extends = {}, []
+    def case_list(name, what, cases):
+        if not isinstance(cases, list) or not all(isinstance(c, str) for c in cases):
+            raise HarnessError("%s: %s: cases must be a list of case ids" % (name, what))
+        return list(cases)
+    for name, text in files:
+        try:
+            reg = tomllib.loads(text)
+        except ValueError as exc:
+            raise HarnessError("cannot read defect register %s: %s" % (name, exc))
+        other = sorted(set(reg) - {"defect", "extend"})
+        if other:
+            raise HarnessError("%s: %s is not a [[defect]] or [[extend]] table" % (name, ", ".join(other)))
+        for d in reg.get("defect", []):
+            i = d.get("id") if isinstance(d, dict) else None
+            if not isinstance(i, str) or not i:
+                raise HarnessError("%s: a [[defect]] entry without an id" % name)
+            if i in entries:
+                raise HarnessError("%s: defect %s is already defined in %s" % (name, i, entries[i][0]))
+            d = dict(d)
+            d["cases"] = case_list(name, i, d.get("cases", []))
+            entries[i] = (name, d)
+        for e in reg.get("extend", []):
+            if not isinstance(e, dict) or set(e) != {"id", "cases"}:
+                raise HarnessError("%s: an [[extend]] table holds exactly id and cases" % name)
+            if not isinstance(e["id"], str):
+                raise HarnessError("%s: the id of an [[extend]] table is a string" % name)
+            extends.append((name, e))
+    for name, e in extends:
+        if e["id"] not in entries:
+            raise HarnessError("%s: [[extend]] of %s, which no [[defect]] entry defines" % (name, e["id"]))
+        if entries[e["id"]][1].get("example"):
+            raise HarnessError("%s: [[extend]] of %s, an example entry" % (name, e["id"]))
+        entries[e["id"]][1]["cases"] += case_list(name, "[[extend]] of %s" % e["id"], e["cases"])
+    listed = {}
+    for i, (name, d) in entries.items():
+        for c in d["cases"]:
+            if c in listed:
+                raise HarnessError("defect register: case %s is listed under %s and %s" % (c, listed[c], i)
+                                   if listed[c] != i else "defect register: case %s is listed twice under %s" % (c, i))
+            listed[c] = i
+        d["cases"] = sorted(d["cases"])
+    return {"defect": [d for _, d in entries.values()]}
+
+
+def register_files():
+    """[(name, text)] of the defect register: DEFECTS_FILE when it is set, else every
+    `defects/*.toml` in name order. A `defects.toml` beside the directory is refused (the
+    register moved to defects/ in Refactor B2)."""
     try:
-        reg = tomllib.loads(DEFECTS_FILE.read_text("utf-8"))
-    except (OSError, ValueError) as exc:
+        if DEFECTS_FILE is not None:
+            return [(Path(DEFECTS_FILE).name, Path(DEFECTS_FILE).read_text("utf-8"))]
+        if (HERE / "defects.toml").exists():
+            raise HarnessError("defects.toml: the register is defects/<slice>.toml (README.md, \"Defect register\")")
+        files = sorted(DEFECTS_DIR.glob("*.toml"))
+        if not files:
+            raise HarnessError("no defect register under %s" % DEFECTS_DIR)
+        return [("defects/" + p.name, p.read_text("utf-8")) for p in files]
+    except (OSError, UnicodeDecodeError) as exc:
         raise HarnessError("cannot read defect register: %s" % exc)
+
+
+def load_register():
+    """The defect register as {id: entry}, the merged view of its files
+    (`merge_register`). Every entry has a kind (default "reproduce"); a "divergence"
+    entry must cite a decision id (D-0nn)."""
     out = {}
-    for d in reg.get("defect", []):
-        d = dict(d)
+    for d in merge_register(register_files())["defect"]:
         d.setdefault("kind", "reproduce")
         if d["kind"] not in ("reproduce", "divergence"):
-            raise HarnessError("defects.toml: %s has unknown kind %r" % (d.get("id"), d["kind"]))
+            raise HarnessError("defect register: %s has unknown kind %r" % (d.get("id"), d["kind"]))
         if d["kind"] == "divergence" and not re.search(r"D-0\d\d", d.get("description", "")):
-            raise HarnessError("defects.toml: divergence %s must cite a decision id (D-0nn) in its description"
+            raise HarnessError("defect register: divergence %s must cite a decision id (D-0nn) in its description"
                                % d.get("id"))
         out[d.get("id")] = d
     return out
@@ -421,11 +491,11 @@ def load_register():
 def check_defect(case_id, defect_id):
     d = load_register().get(defect_id)
     if d is None:
-        raise HarnessError("%s: defect %s is not in defects.toml" % (case_id, defect_id))
+        raise HarnessError("%s: defect %s is not in the defect register" % (case_id, defect_id))
     if d.get("example"):
         raise HarnessError("%s: defect %s is an example entry" % (case_id, defect_id))
     if case_id not in d.get("cases", []):
-        raise HarnessError("%s: defect %s does not list this case in defects.toml" % (case_id, defect_id))
+        raise HarnessError("%s: defect %s does not list this case in the defect register" % (case_id, defect_id))
     return d
 
 
@@ -442,6 +512,192 @@ def discover(target):
     if not found:
         raise HarnessError("no case.json under %s" % p)
     return [Case(d) for d in found]
+
+
+# ------------------------------------------------------- portable case paths
+# A case's file trees (`input/`, `expected*/files/`) may hold names that Windows or macOS
+# cannot check out: the fixtures test odd paths on purpose. The repository stores each such
+# path component in a portable encoding (README.md, "Portable case paths"), and the harness
+# gives Python and Rust the original bytes: `materialise_tree` decodes `input/` into the run's
+# cwd (the one place names are decoded), and the recorded `expected*/files/` are written and
+# read through `stored_paths`.
+
+#: The prefix of an encoded component. The rest is the name with each unsafe byte, and every
+#: `%`, written `%XX` (two upper-case hex digits); a name that starts with the prefix is itself
+#: encoded, so an encoded name and a plain one never collide.
+PORTABLE_MARK = b"%%"
+#: The checkout prefix a Windows path also carries (`C:\Users\<20 chars>\src\workflow\`), and
+#: the length a path must stay within.
+CHECKOUT_PREFIX, MAX_PATH = 43, 260
+_WINDOWS_CHARS = frozenset(b'<>:"|?*\\')
+_WINDOWS_RESERVED = re.compile(r"(?i)(con|prn|aux|nul|conin\$|conout\$|com[0-9\u00b9\u00b2\u00b3]|"
+                               r"lpt[0-9\u00b9\u00b2\u00b3])")
+
+
+def _reserved(text):
+    return _WINDOWS_RESERVED.fullmatch(text.split(".")[0].rstrip(" ")) is not None
+
+
+def portable_classes(name):
+    """The portability classes one path component (bytes) falls into by itself: `non-utf8`,
+    `control` (a byte below 0x20), `windows-char` (one of <>:"|?*\\), `trailing-dot-space`,
+    `reserved` (CON, PRN, AUX, NUL, COM0-9, LPT0-9, CONIN$, CONOUT$, with any extension)."""
+    out = []
+    try:
+        text = name.decode("utf-8")
+    except UnicodeDecodeError:
+        out.append("non-utf8")
+        text = name.decode("utf-8", "surrogateescape")
+    if any(b < 0x20 for b in name):
+        out.append("control")
+    if any(b in _WINDOWS_CHARS for b in name):
+        out.append("windows-char")
+    if name[-1:] in (b".", b" "):
+        out.append("trailing-dot-space")
+    if _reserved(text):
+        out.append("reserved")
+    return out
+
+
+def _fold_key(name):
+    return unicodedata.normalize("NFC", name.decode("utf-8", "surrogateescape")).casefold()
+
+
+def encode_component(name, fold=False):
+    """The stored form of one path component (bytes). A name that is safe by itself (no
+    `portable_classes`) and does not start with PORTABLE_MARK stays as it is. Otherwise it is
+    PORTABLE_MARK plus the name with these characters written as the `%XX` escapes of their
+    bytes: `%`, a control byte, one of <>:"|?*\\, a byte that is not UTF-8, a trailing dot or
+    space (the last character), and the first character of a reserved name. `fold` (the name
+    collides with a sibling when case and Unicode normalization are ignored) also escapes
+    every character that is not ASCII or that case folding changes."""
+    text = name.decode("utf-8", "surrogateescape")
+    reserved = _reserved(text)
+    body = []
+    for i, ch in enumerate(text):
+        o = ord(ch)
+        escape = (ch == "%" or o < 0x20 or ch in '<>:"|?*\\' or 0xDC80 <= o <= 0xDCFF
+                  or (i == len(text) - 1 and ch in ". ") or (i == 0 and reserved)
+                  or (fold and (o > 0x7F or ch.casefold() != ch)))
+        body.append("".join("%%%02X" % b for b in ch.encode("utf-8", "surrogateescape")) if escape else ch)
+    escaped = "".join(body)
+    if not portable_classes(name) and not name.startswith(PORTABLE_MARK) and escaped == text.replace("%", "%25"):
+        return name
+    return PORTABLE_MARK + escaped.encode("utf-8")
+
+
+def decode_component(name):
+    """The original bytes of a stored path component (bytes): `encode_component` reversed."""
+    if not name.startswith(PORTABLE_MARK):
+        return name
+    body, out, i = name[len(PORTABLE_MARK):], bytearray(), 0
+    while i < len(body):
+        if body[i] == 0x25:  # "%"
+            digits = body[i + 1:i + 3]
+            if len(digits) != 2 or any(c not in b"0123456789ABCDEF" for c in digits):
+                raise HarnessError("bad portable path component %r" % name)
+            out.append(int(digits, 16))
+            i += 3
+        else:
+            out.append(body[i])
+            i += 1
+    if not out or out in (b".", b"..") or b"/" in out or b"\0" in out:
+        raise HarnessError("portable path component %r does not decode to one name" % name)
+    return bytes(out)
+
+
+def stored_paths(paths):
+    """{path: stored path} for a tree's relative POSIX paths (str or bytes, as given): each
+    component encoded (`encode_component`), with `fold` for the components that collide with a
+    sibling (the same name once case and Unicode normalization are ignored). The answer depends
+    on the whole set, so the writer and the readers of a tree pass the same set: every file of
+    an `input/` tree, or every stored file a `files.json` lists."""
+    raw = {p: (p if isinstance(p, bytes) else os.fsencode(p)) for p in paths}
+    children = {}
+    for b in raw.values():
+        parts = b.split(b"/")
+        for i in range(len(parts)):
+            children.setdefault(b"/".join(parts[:i]), set()).add(parts[i])
+    folded = set()
+    for parent, names in children.items():
+        groups = {}
+        for n in names:
+            groups.setdefault(_fold_key(n), []).append(n)
+        folded |= {(parent, n) for group in groups.values() if len(group) > 1 for n in group}
+    out = {}
+    for p, b in raw.items():
+        parts, stored = b.split(b"/"), []
+        for i, n in enumerate(parts):
+            stored.append(encode_component(n, (b"/".join(parts[:i]), n) in folded))
+        joined = b"/".join(stored)
+        out[p] = joined if isinstance(p, bytes) else os.fsdecode(joined)
+    return out
+
+
+def materialise_tree(src, dst):
+    """Copy the stored tree `src` into `dst` as `shutil.copytree(src, dst, symlinks=True,
+    dirs_exist_ok=True)` does (modes and times included, symlinks as links), with every name
+    decoded (`decode_component`): the one place a stored name becomes the original bytes."""
+    src, dst = os.fsencode(src), os.fsencode(dst)
+    with os.scandir(src) as it:
+        entries = list(it)
+    os.makedirs(dst, exist_ok=True)
+    seen = set()
+    for entry in entries:
+        name = decode_component(entry.name)
+        if name in seen:
+            raise HarnessError("stored names in %r decode to the same name %r" % (src, name))
+        seen.add(name)
+        target = os.path.join(dst, name)
+        if entry.is_symlink():
+            os.symlink(os.readlink(entry.path), target)
+            shutil.copystat(entry.path, target, follow_symlinks=False)
+        elif entry.is_dir():
+            materialise_tree(entry.path, target)
+        else:
+            shutil.copy2(entry.path, target)
+    shutil.copystat(src, dst)
+
+
+def store_tree(root, files):
+    """Write a case's file tree for a generator: `files` maps relative POSIX paths (str or
+    bytes) to bytes, str or {"symlink": target}; the names are stored encoded (`stored_paths`)."""
+    for rel, stored in stored_paths(files).items():
+        path = os.path.join(os.fsencode(root), os.fsencode(stored))
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        content = files[rel]
+        if isinstance(content, dict):
+            os.symlink(content["symlink"], path)
+        else:
+            with open(path, "wb") as f:
+                f.write(content if isinstance(content, bytes) else content.encode("utf-8"))
+
+
+def portable_problems(paths, prefix=CHECKOUT_PREFIX):
+    """{class: [path]} of the tracked paths (bytes, from the repository root) Windows or
+    macOS cannot check out: each component's `portable_classes`, `case-collision` and
+    `nfc-collision` (siblings that are one name once case, or Unicode normalization, is
+    ignored), and `long-path` (more than MAX_PATH characters with `prefix` before it)."""
+    out, children = {}, {}
+    for p in paths:
+        parts = p.split(b"/")
+        for i, n in enumerate(parts):
+            children.setdefault(b"/".join(parts[:i]), set()).add(n)
+            for c in portable_classes(n):
+                out.setdefault(c, []).append(p)
+        if prefix + len(p.decode("utf-8", "surrogateescape")) > MAX_PATH:
+            out.setdefault("long-path", []).append(p)
+    for parent, names in children.items():
+        for cls, key in (("case-collision", lambda n: n.decode("utf-8", "surrogateescape").casefold()),
+                         ("nfc-collision", lambda n: unicodedata.normalize("NFC", n.decode("utf-8", "surrogateescape"))),
+                         ("case-collision", _fold_key)):
+            groups = {}
+            for n in names:
+                groups.setdefault(key(n), []).append(n)
+            for group in groups.values():
+                if len(group) > 1:
+                    out.setdefault(cls, []).extend(parent + b"/" + n for n in sorted(group))
+    return {k: sorted(set(v)) for k, v in sorted(out.items())}
 
 
 # ----------------------------------------------------------------- execution
@@ -593,7 +849,7 @@ def run_side(case, side):
         cwd.mkdir()
         (home / "empty-gitconfig").write_bytes(b"")
         if case.cwd_tree and (case.dir / "input").is_dir():
-            shutil.copytree(case.dir / "input", cwd, symlinks=True, dirs_exist_ok=True)
+            materialise_tree(case.dir / "input", cwd)
         env = hermetic_env(case, home, {"GIT_CEILING_DIRECTORIES": str(tmp)})
         built = None
         if case.repo is not None:
@@ -944,10 +1200,11 @@ def write_expected(case, res, exp=None):
     (exp / "stderr").write_bytes(res["stderr"])
     (exp / "exit_code").write_text("%d\n" % res["exit_code"])
     entries = {}
+    stored = stored_paths(rel for rel, e in res["files"].items() if e["type"] == "file" and "data" in e)
     for rel, e in sorted(res["files"].items()):
         entries[rel] = {k: v for k, v in e.items() if k != "data"}
         if e["type"] == "file" and "data" in e:
-            dest = exp / "files" / rel
+            dest = exp / "files" / stored[rel]
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(e["data"])
     (exp / "files.json").write_text(
@@ -961,10 +1218,11 @@ def read_expected(case, exp=None):
             case.id, exp.name, "record-rust" if exp.name == "expected-rust" else "record", case.id))
     man = json.loads((exp / "files.json").read_text("utf-8"))
     files = {}
+    stored = stored_paths(rel for rel, e in man["entries"].items() if e["type"] == "file" and not e.get("unreadable"))
     for rel, e in man["entries"].items():
         e = dict(e)
         if e["type"] == "file" and not e.get("unreadable"):
-            e["data"] = (exp / "files" / rel).read_bytes()
+            e["data"] = (exp / "files" / stored[rel]).read_bytes()
         files[rel] = e
     # meta.json may still hold an old absolute "repo" (and a non-temp "root")
     # from before the scrub; both are ignored (root -> a non-matching value)
@@ -1371,7 +1629,7 @@ def cmd_binaries(args):
 #: Paths, relative to the repository root, whose change runs `both` over every case:
 #: a key ending in `/` is a directory prefix, any other an exact path. The harness's
 #: own directory (the parent of the cases directory) is handled in `select_changed`:
-#: every path in it runs every case except the cases' own files, defects.toml's
+#: every path in it runs every case except the cases' own files, the register's (defects/)
 #: entries, adapters/ modules (`adapter_selection`) and HARNESS_INERT.
 EVERY_CASE_INPUTS = (
     "scripts/",                            # the installed Python the live side runs ({WF}/scripts)
@@ -1415,14 +1673,18 @@ def _text_at(repo, rev, path):
         raise HarnessError("%s at %s is not UTF-8: %s" % (path, rev, exc))
 
 
-def _defects_at(repo, rev, path):
-    """The register at `rev` as {top-level key: value}, {} when the file is absent there."""
-    if not _exists_at(repo, rev, path):
-        return {}
+def _register_at(repo, rev, harness):
+    """The merged defect register at `rev` (`merge_register`): the files under
+    `defects/`, or the single `defects.toml` of a revision before Refactor B2, {} when
+    neither is there; None when it does not load (unknowable: every case runs)."""
+    listed = [p for p in _git_out(repo, "ls-tree", "-z", "--name-only", rev, "--", harness + "defects/").decode(
+        "utf-8", "surrogateescape").split("\0") if p.endswith(".toml")]
+    if not listed and _exists_at(repo, rev, harness + "defects.toml"):
+        listed = [harness + "defects.toml"]
     try:
-        return tomllib.loads(_git_out(repo, "show", "%s:%s" % (rev, path)).decode("utf-8"))
-    except (UnicodeDecodeError, ValueError) as exc:
-        raise HarnessError("%s at %s: %s" % (path, rev, exc))
+        return merge_register([(p, _git_out(repo, "show", "%s:%s" % (rev, p)).decode("utf-8")) for p in listed])
+    except (HarnessError, UnicodeDecodeError):
+        return None
 
 
 def _changed_defect_cases(base, head):
@@ -1639,7 +1901,7 @@ def _inert_class(node):
     return True
 
 
-def appended_names(base_src, head_src, module):
+def appended_names(base_src, head_src, module, imported_elsewhere=()):
     """(names, why): the top-level names a change to a wrapper module only ADDS, or
     (None, why) when the change may alter what the module's existing code does.
 
@@ -1652,7 +1914,9 @@ def appended_names(base_src, head_src, module):
     no existing code can reach it, even through getattr), and not starting with a
     prefix the base looks up through globals(). A base that reaches names any other
     dynamic way (`_dynamic_uses`: vars(), sys.modules, eval, ...) admits nothing. A case can then reach
-    only code the base already had, which is unchanged, or the new name it calls."""
+    only code the base already had, which is unchanged, or the new name it calls.
+    `imported_elsewhere` names modules that already run in every process importing this module (a
+    wrapper module's import may name one of them as well as one of its own base's)."""
     try:
         base, head = ast.parse(base_src), ast.parse(head_src)
     except (SyntaxError, ValueError) as exc:
@@ -1666,7 +1930,7 @@ def appended_names(base_src, head_src, module):
     if prefixes is None or _globals_prefixes(head) != prefixes:
         return None, "looks names up through globals() in a way that cannot be bounded"
     imported = {a.name for n in ast.walk(base) if isinstance(n, ast.Import) for a in n.names} | {
-        n.module for n in ast.walk(base) if isinstance(n, ast.ImportFrom) and n.level == 0}
+        n.module for n in ast.walk(base) if isinstance(n, ast.ImportFrom) and n.level == 0} | set(imported_elsewhere)
     old = [_segment(base_lines, n) for n in base.body]
     i, names = 0, []
     for node in head.body:
@@ -1821,17 +2085,109 @@ def adapter_selection(path_rest, base_src, head_src, modules, script_names, impo
         "%s, plus a canary case%s" % (why, also)
 
 
+#: The wrappers are split per slice: `adapters/wrappers/<slice>.py`, with `_common.py` for the
+#: helpers several slices use, and `adapters/parity_wrappers.py` is the registry that imports every
+#: one of them (`from wrappers.<slice> import *`), so a case still names `parity_wrappers.<name>`.
+WRAPPERS_PACKAGE = "wrappers"
+REGISTRY = "parity_wrappers"
+_SLICE_FILE_RX = re.compile(r"wrappers/([A-Za-z_][A-Za-z0-9_]*)\.py")
+
+
+def imported_modules(src):
+    """The modules a source imports anywhere (`import x.y` gives x.y, `from x import y` gives x;
+    relative imports are left out); empty when it does not parse."""
+    try:
+        tree = ast.parse(src)
+    except (SyntaxError, ValueError):
+        return set()
+    return {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names} | {
+        n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.level == 0 and n.module}
+
+
+def _registered(node):
+    """The slice a registry statement registers (`from wrappers.<slice> import *`), or None."""
+    if isinstance(node, ast.ImportFrom) and node.level == 0 and (node.module or "").startswith(WRAPPERS_PACKAGE + ".") \
+            and [a.name for a in node.names] == ["*"] and node.module.count(".") == 1:
+        return node.module.split(".", 1)[1]
+    return None
+
+
+def registry_selection(base_src, head_src, base_slices, head_slices):
+    """(set(), why) when a change to the registry only registers slice modules that are new at
+    the head: the base statements kept, in order, and each new statement one
+    `from wrappers.<slice> import *` of a module absent at the base and present at the head. The
+    new modules' own selection (`wrapper_selection`) covers what they define. Otherwise None."""
+    try:
+        base, head = ast.parse(base_src), ast.parse(head_src)
+    except (SyntaxError, ValueError):
+        return None
+    base_lines, head_lines = _source_lines(base_src), _source_lines(head_src)
+    old = [_segment(base_lines, n) for n in base.body]
+    i, added = 0, []
+    for node in head.body:
+        if i < len(old) and _segment(head_lines, node) == old[i]:
+            i += 1
+            continue
+        name = _registered(node)
+        if name is None or name in base_slices or name not in head_slices or name in added:
+            return None
+        added.append(name)
+    if i != len(old):
+        return None
+    return set(), "registers the new wrapper module(s) %s" % ", ".join(added)
+
+
+def wrapper_selection(name, base_src, head_src, modules, imported):
+    """(cases, why) for a change to the slice module `adapters/wrappers/<name>.py`, None for
+    every case. The registry imports every slice module, so a module's top level runs in every
+    function case of `parity_wrappers` and its names are the registry's; `modules` is
+    `_wrapper_modules_at` of the head, `imported` the modules the adapters at the base import
+    (they already run in every such case).
+
+    A deleted module affects every case. A change that only appends (`appended_names`) affects
+    the function cases calling a name it appends, plus one canary case (any function case: the
+    append must not break the registry's import). A new module whose top level, after a
+    docstring, only appends in that sense affects the cases calling a name it binds, plus a
+    canary; any other change, or any other new module, affects every function case."""
+    if head_src is None:
+        return None, "a deleted wrapper module"
+    calls = modules.get(REGISTRY, {})
+    every = set().union(set(), *calls.values())
+    canary = {min(every)} if every else set()
+    def calling(names):
+        return set().union(set(), *(calls.get(n, set()) for n in names))
+    if base_src is None:
+        prefix = ""
+        try:
+            tree = ast.parse(head_src)
+        except (SyntaxError, ValueError) as exc:
+            return every, "a new wrapper module that does not parse (%s): every function case" % exc
+        first = tree.body[0] if tree.body else None
+        if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant) and isinstance(first.value.value, str):
+            prefix = "\n".join(_source_lines(head_src)[:first.end_lineno])
+        names, why = appended_names(prefix, head_src, name, imported)
+        if names is None:
+            return every, "a new wrapper module whose top level %s: every function case" % why
+        return calling(names) | canary, "a new wrapper module binding %s, plus a canary case" % (
+            ", ".join(sorted(names)) or "nothing")
+    names, why = appended_names(base_src, head_src, name, imported)
+    if names is None:
+        return every, "every function case: %s" % why
+    return calling(names) | canary, "%s, plus a canary case" % why
+
+
 def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapters=None):
     """The cases `both` must run for a change to `paths` (repository-relative):
     (every, reasons, ids). `every` is True when a path the live Python side or the
     harness reads changed; otherwise `ids` are the cases whose directory holds a
     changed file (case.json, expected/, expected-rust/, input/, anything) and the
     cases a changed defects.toml entry lists, that still exist at the head.
-    `defects` is (base register, head register) when defects.toml changed;
+    `defects` is (base register, head register), each merged (`_register_at`), when a
+    file of the register (`defects/`, or the old `defects.toml`) changed;
     `adapters` maps a changed adapters/ path to (cases, why) from
     `adapter_selection`; a path it lacks, or maps to (None, why), affects every case."""
     harness = cases_rel.rsplit("/", 1)[0] + "/" if "/" in cases_rel else ""
-    defects_rel = harness + "defects.toml"
+    defects_rel, defects_dir, register_done = harness + "defects.toml", harness + "defects/", False
     adapters = adapters or {}
     every, ids, from_defects, by_entry, from_adapters = [], set(), set(), [], {}
     case_of = {d: d.rsplit("/", 1)[-1] for d in head_dirs}
@@ -1849,13 +2205,15 @@ def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapter
                 every.append(path)  # not a case's file: a helper the cases share (_sio/), .gitignore
             # else: a file of a case the change deletes: nothing to run
             continue
-        if path == defects_rel:
-            changed = _changed_defect_cases(*defects) if defects else None
+        if path == defects_rel or (path.startswith(defects_dir) and path.endswith(".toml")
+                                   and "/" not in path[len(defects_dir):]):
+            changed = _changed_defect_cases(*defects) if defects and None not in defects else None
             if changed is None:
                 every.append(path)
-            else:
+            elif not register_done:
                 from_defects |= changed[0] & set(case_of.values())
                 by_entry.extend(changed[1])
+                register_done = True
             continue
         if path.startswith(harness + "adapters/") and (adapters.get(path) or (None,))[0] is not None:
             from_adapters[path] = (adapters[path][0] & set(case_of.values()), adapters[path][1])
@@ -1872,7 +2230,7 @@ def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapter
         return True, ["%s changes what every case runs" % p for p in every], sorted(case_of.values())
     reasons = ["%d case(s) whose own files changed" % len(ids)]
     if by_entry:
-        reasons.append("%d case(s) listed by the changed defects.toml entries %s" % (
+        reasons.append("%d case(s) listed by the changed defect register entries %s" % (
             len(from_defects), ", ".join(map(str, by_entry))))
     for path, (chosen, why) in sorted(from_adapters.items()):
         reasons.append("%d function case(s) for %s (%s)" % (len(chosen), path, why))
@@ -1896,8 +2254,8 @@ def changed_cases(target, base, head):
     base_dirs = _case_dirs_at(repo, base, cases_rel)
     harness = cases_rel.rsplit("/", 1)[0] + "/" if "/" in cases_rel else ""
     defects = None
-    if harness + "defects.toml" in paths:
-        defects = (_defects_at(repo, base, harness + "defects.toml"), _defects_at(repo, head, harness + "defects.toml"))
+    if any(p == harness + "defects.toml" or p.startswith(harness + "defects/") for p in paths):
+        defects = (_register_at(repo, base, harness), _register_at(repo, head, harness))
     adapters, changed_adapters = {}, [p for p in paths if p.startswith(harness + "adapters/")]
     if changed_adapters:
         modules = _wrapper_modules_at(repo, head, head_dirs)
@@ -1908,9 +2266,27 @@ def changed_cases(target, base, head):
             Path(p).name[:-3]: _text_at(repo, head, p)
             for p in listed.decode("utf-8", "surrogateescape").split("\0")
             if p.endswith(".py") and Path(p).name != "py_call.py"})
+        slices_at = {rev: {Path(p).name[:-3] for p in _git_out(
+            repo, "ls-tree", "-z", "--name-only", rev, "--", harness + "adapters/wrappers/").decode(
+            "utf-8", "surrogateescape").split("\0") if p.endswith(".py")} for rev in (base, head)}
+        imported = set()
+        for p in _git_out(repo, "ls-tree", "-r", "-z", "--name-only", base, "--", harness + "adapters/").decode(
+                "utf-8", "surrogateescape").split("\0"):
+            if p.endswith(".py") and Path(p).name != "py_call.py":
+                imported |= imported_modules(_text_at(repo, base, p) or "")
         for p in changed_adapters:
-            adapters[p] = adapter_selection(p[len(harness + "adapters/"):], _text_at(repo, base, p),
-                                            _text_at(repo, head, p), modules, script_names, imports)
+            rest = p[len(harness + "adapters/"):]
+            base_src, head_src = _text_at(repo, base, p), _text_at(repo, head, p)
+            slice_file = _SLICE_FILE_RX.fullmatch(rest)
+            if slice_file:
+                adapters[p] = wrapper_selection(slice_file.group(1), base_src, head_src, modules, imported)
+                continue
+            if rest == REGISTRY + ".py" and base_src is not None and head_src is not None:
+                registered = registry_selection(base_src, head_src, slices_at[base], slices_at[head])
+                if registered is not None:
+                    adapters[p] = registered
+                    continue
+            adapters[p] = adapter_selection(rest, base_src, head_src, modules, script_names, imports)
     every, reasons, ids = select_changed(paths, cases_rel, head_dirs, base_dirs, defects, adapters)
     return every, reasons, ids, len(head_dirs)
 

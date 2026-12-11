@@ -121,9 +121,24 @@ for the change HEAD^1..HEAD of the pull request's merge ref:
 
 - every case whose directory holds a changed file: `case.json`, `expected/`,
   `expected-rust/`, `input/`, anything. A deleted case is dropped.
-- every case a changed `defects.toml` entry lists, before or after the change
-  (an entry added, removed or edited). A change to anything in the register
-  but its `[[defect]]` entries, or an id listed twice, selects every case.
+- every case a changed defect register entry lists, before or after the change
+  (an entry added, removed or edited), comparing the merged register
+  (`defects/*.toml`, "One file per slice") of each revision. A register that
+  does not merge, or any other file under `defects/`, selects every case.
+- for a changed slice module of the wrappers, `adapters/wrappers/<slice>.py`
+  (`wrapper_selection`; below, "Wrapper modules"): the registry imports every
+  slice module, so its top level runs in every function case and its names are
+  the registry's. When the change only appends (below; a new import may also
+  name a module another adapters file already imports), the function cases
+  calling a name it appends, plus one canary function case; otherwise every
+  function case. A new slice module is the same, read as appended to an empty
+  module after its docstring: the cases calling a name it binds plus a canary,
+  or every function case when its top level runs code. A change to the
+  registry `adapters/parity_wrappers.py` that only adds
+  `from wrappers.<slice> import *` lines for slice modules new at the head
+  selects nothing itself (their own selection covers them); any other change
+  is read as a wrapper module change, below. A deleted slice module, or
+  anything else under `adapters/wrappers/`, selects every case.
 - for a changed wrapper module `adapters/<m>.py` (not `py_call.py`): when the
   change only appends (below), the function cases whose `function.python`
   calls a name it appends, plus one canary case of `<m>` (any case importing
@@ -174,7 +189,8 @@ and the new name it calls, so only the cases calling a new name can change.
 Replayed over the 40 `main` commits before this rule, most slice-porting pull
 requests only append wrappers and select a few hundred cases. A slice can keep
 its wrappers appendable by putting module constants and seams inside its
-functions, or in a new wrapper module of its own.
+functions, or in a new wrapper module of its own (since Refactor B2, a slice
+module `adapters/wrappers/<slice>.py`, "Wrapper modules").
 
 The shards and the verdict each recompute the selection from the same two
 revisions, so `coverage --cases-from` checks the shards ran exactly it. The
@@ -193,6 +209,7 @@ whatever it selected.
 cases/<id>/
   case.json
   input/            optional file tree, copied into the run's cwd when cwd_tree is true
+                    (names stored portably, see Portable case paths)
   expected/         written by `record`: stdout, stderr, exit_code, files.json, files/
   expected-rust/    divergence cases only, written by `record-rust`, same format
 ```
@@ -225,6 +242,49 @@ repository, the Python Workflow tree), `{PARITY}` (this directory),
 `entries` (path to `{type: file|dir|symlink, sha256, exec, target}`) and
 `deleted` (input paths that no longer exist). File bodies are in
 `expected/files/`. `.git` is not snapshotted.
+
+## Portable case paths
+
+Many fixtures test odd paths on purpose (a quote, a colon, a newline or a
+trailing space in a name, two names that differ only in case), and Windows or
+macOS cannot check such a path out. Since Refactor B2 the repository stores a
+case's file trees (`input/`, `expected*/files/`) with portable names, and the
+harness gives both sides the original bytes:
+
+- One reversible scheme, per path component (`encode_component`): a name that
+  Windows and macOS can hold stays as it is; any other is stored as `%%`
+  followed by the name with these characters written as the `%XX` escapes of
+  their bytes (two upper-case hex digits): `%` itself, a control byte
+  (0x00-0x1f), one of `<>:"|?*\`, a byte that is not UTF-8, a trailing dot or
+  space, and the first character of a reserved name (CON, PRN, AUX, NUL,
+  COM0-9, LPT0-9, CONIN$, CONOUT$, with any extension). A name that itself
+  starts with `%%` is encoded too, so an encoded name and a plain one never
+  collide. Siblings that are one name once case and Unicode normalization are
+  ignored (`Z.py` and `z.py`) also escape every character that is not ASCII
+  or that case folding changes, in each of them: `src/%%%5A.py`, `src/z.py`.
+- Decoding happens in one place: `materialise_tree` copies `input/` into the
+  run's cwd as `shutil.copytree(..., symlinks=True)` did, with every name
+  decoded. `write_expected` and `read_expected` reach a recorded file through
+  `stored_paths`, the stored name of every file a `files.json` lists (the
+  listed paths stay the original ones). A stored name that does not decode
+  to one component (a bad escape, or `/`, NUL, `.` or `..` once decoded) is
+  refused. A generator writes a tree with `store_tree`, or with
+  `encode_component` per name when no two siblings differ only in case.
+- `test_portable_paths.py` fails when a tracked path under `rust/parity/`
+  falls into any class (`portable_problems`: a reserved name, a trailing dot
+  or space, one of `<>:"|?*\`, a control byte, names that collide once case
+  or Unicode normalization is ignored, a name that is not UTF-8, a path longer
+  than 260 characters with a 43-character Windows checkout prefix before it;
+  the five existing paths of that length are listed and need `core.longpaths`), or
+  when a case tree is not stored in its canonical form.
+- Case directory names were all portable, so case ids did not change.
+- What reads a case tree without the harness sees the stored names: the
+  analysis tools under `tools/` call `materialise_tree`, and the Rust unit
+  tests read only `fp-man-archived-rv-bomb-trailing-zeros/input/arc.tar.gz`,
+  a portable name. The Rust side (`pyfmt`, the fingerprint walks) never reads
+  a case tree: it runs in the materialised cwd on the original bytes. So a
+  slice that walks or writes a tree (a manifest writer, a retention walk)
+  needs nothing from this scheme beyond `store_tree` for its fixtures.
 
 ## Hermetic runs
 
@@ -393,7 +453,7 @@ No case may reach GitHub or the network, and none does:
 ## Function cases
 
 The Python side is `adapters/py_call.py DOTTED.FUNCTION`, with
-the repository `scripts/` and `adapters/` directories on `sys.path` (`adapters/parity_wrappers.py` holds thin wrappers for functions whose arguments JSON cannot carry, such as a `Path`), reading `{"args": [...], "kwargs": {...}}` on
+the repository `scripts/` and `adapters/` directories on `sys.path` (`adapters/parity_wrappers.py` registers thin wrappers for functions whose arguments JSON cannot carry, such as a `Path`; see "Wrapper modules"), reading `{"args": [...], "kwargs": {...}}` on
 stdin. The Rust side is a shim binary per crate (suggested name
 `<crate>-parity-shim`, found through `rust_shim`) reading
 `{"op": "<rust_op>", "args": [...], "kwargs": {...}}` on stdin. Both write one
@@ -418,11 +478,34 @@ deep (which the reader accepts, D-011) shows the writer's refusal, not the
 value: a case cannot show the reader alone at those depths
 (`DIV-NESTING`).
 
+### Wrapper modules
+
+The wrappers are split per slice (Refactor B2): `adapters/wrappers/<slice>.py`
+holds one slice's wrappers, `adapters/wrappers/_common.py` the private helpers
+that more than one slice uses (the setup steps, the fixed temp root, the
+protocol call views), and `adapters/parity_wrappers.py` is only the registry:
+one `from wrappers.<slice> import *` line per slice module, in the order the
+slices were added, so a case still names `parity_wrappers.<name>` and the
+registry's names are exactly the slice modules' public defs. A new slice
+creates its own module and appends its line to the registry; it never edits
+another slice's module. A helper another slice also needs moves to `_common.py`
+in its own pull request. `test_wrappers.py` checks that every slice module is
+registered once, no public name is defined twice (a later module never redefines
+one), every name is a def (no module-level wrapper assignment) and no module but
+the registry star-imports, and holds the registry's names at B2 as a frozen
+list. The modules of B2 are named after the slices that wrote them: `s2ab`
+(steps 2a and 2b, `fp_*`: one module, since `fp_after_mkdir` and `fp_after_mkfifo`
+look up any `fp_*` wrapper through `globals()`), `s2c_alpha` (`fg_*`), `s3a` ... `s3c4b` (the pure
+state slices), `s5a` ... `s5q` (step 5; the three parts of 5g are one module),
+`gp1` ... `gp3`, `fg` (`forge_*`), `pyast`, `p1` ... `p5d` and `r1` (both of
+its sections).
+
 ## Defect register
 
-`defects.toml` lists deliberate non-identities between Python and Rust. Each
-entry has `id`, `description`, `link`, `cases` (ids using it), optional
-`example = true` (documentation only; no case may use it) and a `kind`:
+The register (`defects/*.toml`) lists deliberate non-identities between
+Python and Rust. Each entry has `id`, `description`, `link`, `cases` (ids
+using it), optional `example = true` (documentation only; no case may use it)
+and a `kind`:
 
 - `reproduce` (the default): Python behaviour that is knowingly wrong and that
   Rust must reproduce until fixed after cutover. A case naming it passes only
@@ -431,6 +514,35 @@ entry has `id`, `description`, `link`, `cases` (ids using it), optional
   decision id matching `D-0\d\d`, or the harness refuses to load the register.
 
 A case names an entry with `defect`; the entry must list the case in `cases`.
+
+### One file per slice
+
+Since Refactor B2 the register is split per slice: `defects/<slice>.toml`
+holds the `[[defect]]` entries the slice introduced and lists its own cases;
+`defects/_shared.toml` holds the entries several slices use (`DIV-FLOAT`,
+`DIV-NESTING`, `DIV-LONE-SURROGATE`, `DIV-NONUTF8-ARGV`, `DIV-LIST-SORT-GALLOP`,
+`DIV-NONSTR-KEYS`) and the example entry, with no cases of its own. A slice
+lists its cases of an entry another file defines in an `[[extend]]` table of
+its own file:
+
+```
+[[extend]]
+id = "DIV-FLOAT"
+cases = ["p5d-...", "p5d-..."]
+```
+
+The harness reads every `defects/*.toml` and merges them (`merge_register`):
+an entry's cases are its own plus every extension's. It refuses a case listed
+under two ids (or twice under one), an `[[extend]]` of an id no file defines
+or of an example entry, an id defined twice, and any other table; a case that
+names an id the merged register lacks is refused as before. `changed` compares
+the merged registers of its two revisions, so moving a case between files
+selects nothing. A slice edits only its own file: it never edits another
+slice's file or `_shared.toml`, except that an entry it introduces for several
+slices goes to `_shared.toml`. B2 attributed each case to the slice whose pull
+request added it. `test_defects.py` checks that B2's files merge to the
+register before the split (`tools/refactor_b2/defects_pre_b2.toml`, compared as
+data) and the loader's refusals.
 
 ### Divergence cases
 
