@@ -185,7 +185,7 @@ class ParityTest(unittest.TestCase):
             import io
             sys.stdin = io.StringIO(json.dumps({"args": body["args"]}))
             sys.exit(py_call.main(["--path", %r, "workflow_state._serialize_state"]))
-        """) % (str(parity.HERE / "adapters"), str(parity.REPO / "scripts")))
+        """) % (str(parity.HERE / "adapters"), str(parity.python_scripts())))
         d = self.tmp / "cases" / "f1"
         d.mkdir(parents=True)
         (d / "case.json").write_text(json.dumps({

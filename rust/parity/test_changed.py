@@ -302,8 +302,8 @@ class SelectChangedTest(unittest.TestCase):
                 self.assertEqual(ids, ["a", "b", "c", "d"])
                 self.assertIn(path, reasons[0])
 
-    def test_the_live_python_and_the_harness_select_every_case(self):
-        for path in ("scripts/workflow_state.py", ".github/workflows/rust.yml",
+    def test_the_oracle_pin_and_the_harness_select_every_case(self):
+        for path in ("rust/parity/oracle.json", ".github/workflows/rust.yml",
                      "rust/crates/workflow-pyast/tools/gen_parity_cases.py", "rust/parity/parity.py",
                      "rust/parity/fixtures/forge/gh", "rust/parity/adapters/py_call.py", "rust/parity/new.txt"):
             with self.subTest(path=path):
@@ -313,7 +313,7 @@ class SelectChangedTest(unittest.TestCase):
         for path in ("rust/parity/README.md", "rust/parity/test_shard.py", "rust/parity/tools/protocol_p1/arcs.py",
                      "rust/codegen/gen_workflow_state_tables.py", "rust/crates/workflow-core/src/lib.rs",
                      "rust/crates/workflow-pyast/tools/oracle.py",
-                     "docs/x.md", "payload/scripts/workflow_state.py", ".github/workflows/ci.yml"):
+                     "docs/x.md", "scripts/workflow_state.py", "payload/scripts/workflow_state.py", ".github/workflows/ci.yml"):
             with self.subTest(path=path):
                 self.assertEqual(self.select([path])[0::2], (False, []))
 
@@ -404,16 +404,19 @@ class ChangedCommandTest(unittest.TestCase):
         self.assertEqual(ids, ["a-1", "a-2", "b-2", "c-new", "f-1", "f-2"])  # f-1: the canary
         self.assertIn("6 of 7 case(s)", stderr)
 
-    def test_a_deleted_case_is_dropped_and_scripts_select_every_case(self):
+    def test_a_deleted_case_is_dropped_and_only_the_pin_selects_every_case(self):
         subprocess.run(["rm", "-r", str(self.cases / "b-1")], check=True)
         self.commit("delete")
         self.assertEqual(self.changed()[:2], ("changed", []))
         (self.repo / "scripts/mod.py").write_text("X = 2\n")
-        self.commit("python")
+        self.commit("installed Python")
+        self.assertEqual(self.changed()[:2], ("changed", []))
+        (self.repo / "rust/parity/oracle.json").write_text("{}\n")
+        self.commit("oracle pin")
         scope, ids, stderr = self.changed()
         self.assertEqual(scope, "all")
         self.assertEqual(ids, ["a-1", "a-2", "b-2", "f-1", "f-2"])
-        self.assertIn("scripts/mod.py changes what every case runs", stderr)
+        self.assertIn("rust/parity/oracle.json changes what every case runs", stderr)
 
     def test_a_non_append_selects_every_case_of_the_module(self):
         with (self.repo / "rust/parity/adapters/parity_wrappers.py").open("a") as f:

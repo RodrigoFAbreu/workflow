@@ -112,7 +112,7 @@ The fingerprint includes CPython version, build, resolved executable and
 stdlib directory, site-packages paths and content digest, Git version,
 resolved executable, compression library and system configuration digest,
 runner image name and version, OS, kernel, architecture, locale, TZ and umask.
-It also includes digests of the frozen payload, installed scripts, adapters
+It also includes digests of the frozen payload, the oracle scripts tree, adapters
 and wrappers, parity and its normalizers, shared fixtures, harness and gate
 code, and the defect register. The Rust toolchain file and `rustc -V` complete
 the fingerprint. The manifest stores the canonical fields keyed by their hash.
@@ -228,16 +228,16 @@ for HEAD^1..HEAD on a pull request's merge ref or main push:
   calls a name it appends, plus one canary case of `<m>` (any case importing
   it, so an append that breaks the module's import still fails a case);
   otherwise every function case importing `<m>`. `py_call.py` loads a wrapper
-  module only for a case that names it, and nothing in `scripts/` or the cases
-  imports one. A new module selects its own cases, unless it shadows a standard
-  library module or one of `scripts/`. Either way, when another adapters module
+  module only for a case that names it. The oracle scripts and the cases
+  do not import these wrapper modules. A new module selects its own cases, unless it shadows a standard
+  library module or an oracle module. Either way, when another adapters module
   imports `<m>` (`import pw_common` in `parity_wrappers.py`), directly or
   through a third one, every case of each such module is selected too; an
   adapters module that may import another without naming it (a relative import,
   `importlib`, `__import__`, `eval`, or a use of `sys.modules` other than a
   constant-string subscript or `.get("name", ...)`, which count as importing
   `name`'s top-level module), or that does not parse, selects every case.
-- every case, for a change to `scripts/` (the installed Python the cases run),
+- every case, for a change to `rust/parity/oracle.json` (the published Python pin),
   `.github/workflows/rust.yml` (the Python version and the shard commands),
   `rust/crates/workflow-pyast/tools/gen_parity_cases.py` (writes the `pyast-*`
   cases), a file under `cases/` that belongs to no case (`_sio/runner.py`,
@@ -307,9 +307,10 @@ cases/<id>/
 | `timeout` | seconds, default 120 |
 | `expand_parity` | function cases only, default false: `{PARITY}` inside the strings of `args` and `kwargs` becomes this directory's absolute path (see Forge cases); without it the text stays literal |
 
-Placeholders in argv: `{PYTHON}` (the running interpreter), `{WF}` (this
-repository, the Python Workflow tree), `{PARITY}` (this directory),
-`{RUST_TARGET}` (`$PARITY_RUST_TARGET`, default `rust/target/debug`).
+The argv placeholders are `{PYTHON}` for the running interpreter, `{WF}`
+for the Python oracle root on the Python side and the checkout on the Rust side,
+`{PARITY}` for this directory, and `{RUST_TARGET}` for `$PARITY_RUST_TARGET`
+(default `rust/target/debug`).
 
 `expected/files.json` is the snapshot of the cwd tree after the run:
 `entries` (path to `{type: file|dir|symlink, sha256, exec, target}`) and
@@ -526,7 +527,7 @@ No case may reach GitHub or the network, and none does:
 ## Function cases
 
 The Python side is `adapters/py_call.py DOTTED.FUNCTION`, with
-the repository `scripts/` and `adapters/` directories on `sys.path` (`adapters/parity_wrappers.py` registers thin wrappers for functions whose arguments JSON cannot carry, such as a `Path`; see "Wrapper modules"), reading `{"args": [...], "kwargs": {...}}` on
+the oracle `scripts/` and repository `adapters/` directories on `sys.path` (`adapters/parity_wrappers.py` registers thin wrappers for functions whose arguments JSON cannot carry, such as a `Path`; see "Wrapper modules"), reading `{"args": [...], "kwargs": {...}}` on
 stdin. The Rust side is a shim binary per crate (suggested name
 `<crate>-parity-shim`, found through `rust_shim`) reading
 `{"op": "<rust_op>", "args": [...], "kwargs": {...}}` on stdin. Both write one
@@ -644,34 +645,38 @@ Registered divergences: `DIV-LONE-SURROGATE`, `DIV-FLOAT`, `DIV-NESTING`,
 
 ## Which Python tree
 
-This repository holds two copies of the Python Workflow (`docs/RELEASING.md`):
-the release source, `payload/scripts/`, and this repository's own
-installation, `scripts/`, which changes only when a published release is
-installed. Everything Rust reads is the installed `scripts/`: this harness
-(`{WF}/scripts` in the cases, the adapters, `parity.py both`,
-`test_forge_guard.py`), the generators in `rust/codegen/` and the
-`workflow-core` tests that rerun them and compare with the committed tables
-(`python_tables.rs`, `fingerprint_tables.rs`, `gate_policy_tables.rs`, `protocol_tables.rs`, `protocol_catalogue.rs`), and the
-cross-language tests that run the Python (`forge_calls.rs`, `forge_python.rs`,
-`git_python_equivalence.rs`, `state_io_cross_language.rs`,
-`gate_policy_evidence_git_calls.rs`, `gate_policy_history_calls.rs`). The parity fingerprint also hashes `payload/`.
+Live parity uses the published Workflow 2.29.22 package. `rust/parity/oracle.json`
+pins the release tag, asset names, SHA-256 digests of `SHA256SUMS`, the archive
+and the external manifest, and the digest of the installed-form scripts tree.
+The helper extracts the archive's `payload/scripts/` into `scripts/` in its
+cache entry. The tree digest hashes sorted JSON rows containing relative paths,
+entry types, executable bits and file SHA-256 digests.
 
-`parity.py check` compares Rust with the outputs recorded from `scripts/`.
-Declared divergence cases also run live Python against their recordings. `json_golden.rs` round-trips a
-committed snapshot of `docs/ai-workflow/WORKFLOW_STATE.json`
-(`tests/data/WORKFLOW_STATE.snapshot.json`), never the live file. A pull
-request that changes `scripts/` runs the Rust checks and the whole corpus
-(`rust/ci/affected_crates.py`, `EXTERNAL_INPUTS`; the `changes` job of `ci.yml`).
+Run `python3 rust/parity/oracle.py ensure` from the repository root to obtain
+and verify the scripts. The command prints their absolute path. It downloads
+the published assets on a cache miss. An existing entry is verified offline,
+including the three assets, the checksum entries and the extracted scripts.
+The cache lives at `$RUNNER_TEMP/workflow-parity-oracle/<archive-sha256>/` when
+`RUNNER_TEMP` is set and at `~/.cache/workflow-parity-oracle/<archive-sha256>/`
+otherwise. A missing or invalid pin, incomplete cache entry or digest mismatch
+is an error. For local inputs, pass `--from-dir DIR` with the three assets or
+`--from-archive FILE` with `SHA256SUMS` and the manifest beside the archive.
+Both options verify the same pin.
 
-A change to the Python Workflow reaches Rust only through the install pull
-request that copies a published release into `scripts/`. A release-source change (`payload/scripts/`) does not regenerate the tables.
-It changes the fingerprint the next time Rust parity runs. The
-install pull request carries everything the new `scripts/` need: the regenerated
-tables (rerun each generator with `--write`), the port of any behaviour change
-and the re-recorded `expected/` outputs of the cases it changes
-(`parity.py record`), as #319 carried the Rust forge port and the re-recorded
-`forge-*` cases with the 2.29.19 installation. Without them `both`, `check`
-and the cross-language tests fail against the new Python.
+`both`, `record` and the live Python in divergence cases under `check` use the
+verified scripts for Python-side `{WF}/scripts` and adapter imports. CI restores
+the cache by the pin file's SHA-256 and runs verification before the parity
+tests, shards and verdict. `PARITY_PYTHON_TREE=repo` selects the checkout's
+installed `scripts/` for local debugging. GitHub Actions rejects this setting.
+
+The `rust/codegen/` generators and the `workflow-core` regeneration and
+cross-language tests read the repository's installed `scripts/`. A change
+there selects those Rust crate checks and their dependents. It selects zero
+cases in `parity.py changed` on its own. The Rust CI shards still run `check`
+against the recorded outputs, and the recording stamps control which cases
+also run `both`. A change to the oracle pin selects every case for live parity.
+The Rust cutover re-pins the oracle. The parity fingerprint includes the
+scripts digest and the pin file as well as the release source `payload/`.
 
 ## Plugging in a Rust crate
 

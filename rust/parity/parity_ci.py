@@ -10,6 +10,7 @@ import traceback
 from pathlib import Path
 
 import fingerprint
+import oracle
 import parity
 from recordings import (EMPTY, MANIFEST, SHA, audit_reason, case_digest, live_reasons,
                         load_manifest, matches, read_json, require, require_bytecode_proof)
@@ -62,7 +63,7 @@ def prepare_bytecode():
     subprocess.run(
         [sys.executable, "-m", "compileall", "-q", "-f", "--invalidation-mode", "checked-hash",
          "-o", "0", "-x", r"/(?:test|tests|site-packages|__pycache__)/",
-         sysconfig.get_path("stdlib"), str(parity.REPO / "scripts"),
+         sysconfig.get_path("stdlib"), str(parity.python_scripts()),
          str(parity.HERE / "adapters")], env=env, check=True,
     )
     os.environ["PYTHONPYCACHEPREFIX"] = str(prefix)
@@ -179,17 +180,21 @@ def full_coverage(reports, cases, command, *, allow_red=False):
     return combined
 
 
-def verify_verdict(reports, cases, shards, manifest, algorithm, touched, full, *, audit=None):
+def verify_verdict(reports, cases, shards, manifest, algorithm, touched, full, *, scripts_digest, audit=None):
     full_coverage(reports, cases, "check")
     count = 0
     for i in range(1, shards + 1):
         shard = f"{i}/{shards}"
         both, live_statuses = reports["both", shard]
         check, check_statuses = reports["check", shard]
-        require(both["fingerprint"] == check["fingerprint"], f"{shard}: fingerprints disagree")
+        reported = both["fingerprint"]
+        require(reported == check["fingerprint"], f"{shard}: fingerprints disagree")
+        if reported is not None:
+            require(reported["fields"]["oracle_scripts"] == scripts_digest,
+                    f"{shard}: reported scripts digest differs from the verified Python tree")
         owned = parity.select_shard(cases, (i, shards))
         require_coverage(check_statuses, owned, f"check {shard}")
-        live = live_reasons(owned, manifest, both["fingerprint"], algorithm,
+        live = live_reasons(owned, manifest, reported, algorithm,
                             touched=touched, force_full=full, audit=audit)
         require_coverage(live_statuses, [case for case in owned if case.id in live], f"both {shard}")
         require(both["live"] == live, f"{shard}: live reasons differ from selection")
@@ -254,6 +259,7 @@ def main(argv=None):
             compare_proof(read_reports(args.reports, args.shards, ("both",), ignore_check=True),
                           read_reports(args.warmed, args.shards, ("both",)), cases)
             return 0
+        scripts = parity.python_scripts()
         source = run_source(parity.REPO)
         algorithm = git(parity.REPO, "rev-parse", "--show-object-format")
         full = is_full(source["event"], args.force_full, args.bytecode_proof)
@@ -265,7 +271,9 @@ def main(argv=None):
             require(args.shard is not None, "shard requires --shard I/N")
             return run_shard(args, cases, source, algorithm, touched, full, audit=audit, output=output)
         reports = read_reports(args.reports, args.shards, ("both", "check"), source)
-        complete = verify_verdict(reports, cases, args.shards, manifest, algorithm, touched, full, audit=audit)
+        complete = verify_verdict(reports, cases, args.shards, manifest, algorithm, touched, full, audit=audit,
+                                  scripts_digest=oracle.scripts_digest(
+                                      scripts, ignore_bytecode=oracle.python_tree_mode() == "repo"))
         if args.bytecode_proof:
             require(args.warmed is not None, "bytecode proof requires --warmed")
             control = {key: value for key, value in reports.items() if key[0] == "both"}

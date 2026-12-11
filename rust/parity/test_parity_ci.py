@@ -11,6 +11,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
+import fingerprint
 import parity
 import parity_ci
 import recordings
@@ -48,7 +49,8 @@ class ParityCITest(unittest.TestCase):
         second = parity.select_shard(self.cases, (2, 2))
         changed = first[0].id
         drifted = {case.id: "fingerprint" for case in second}
-        other = example_fingerprint("new image")
+        fields = {**self.fingerprint["fields"], "image_version": "new image"}
+        other = {"fields": fields, "id": fingerprint.fingerprint_id(fields)}
         reports = {
             ("both", "1/2"): ({"fingerprint": self.fingerprint, "live": {changed: "touched"}},
                               {changed: "PASS"}),
@@ -58,7 +60,8 @@ class ParityCITest(unittest.TestCase):
         }
 
         def verify(data):
-            parity_ci.verify_verdict(data, self.cases, 2, manifest, "sha1", {changed}, False)
+            parity_ci.verify_verdict(data, self.cases, 2, manifest, "sha1", {changed}, False,
+                                     scripts_digest=fields["oracle_scripts"])
 
         with contextlib.redirect_stdout(io.StringIO()):
             verify(reports)
@@ -85,6 +88,11 @@ class ParityCITest(unittest.TestCase):
         bad = copy.deepcopy(reports)
         bad["check", "1/2"][0]["fingerprint"] = None
         with self.assertRaisesRegex(ValueError, "fingerprints disagree"):
+            verify(bad)
+        bad = copy.deepcopy(reports)
+        for command in ("both", "check"):
+            bad[command, "1/2"][0]["fingerprint"] = example_fingerprint("different oracle")
+        with self.assertRaisesRegex(ValueError, "scripts digest differs"):
             verify(bad)
 
     def test_check_runs_after_live_command_failure(self):
@@ -170,7 +178,8 @@ class ParityCITest(unittest.TestCase):
         with (patch.dict(os.environ, {"RUNNER_TEMP": str(self.temp), "PARITY_BYTECODE": "0",
                                       "PYTHONPYCACHEPREFIX": "/ambient"}),
               patch.object(parity_ci.sysconfig, "get_path", return_value=str(self.temp / "stdlib")),
-              patch.object(parity, "REPO", self.temp), patch.object(parity, "HERE", self.temp)):
+              patch.object(parity, "python_scripts", return_value=self.temp / "scripts"),
+              patch.object(parity, "HERE", self.temp)):
             self.assertEqual(parity.run_side(case, "python")["stdout"], b"None\n1\n")
             parity_ci.prepare_bytecode()
             prefix = Path(os.environ["PYTHONPYCACHEPREFIX"])
@@ -255,5 +264,6 @@ class ParityCITest(unittest.TestCase):
                 reports = parity_ci.read_reports(args.reports, 1, ("both", "check"), self.source)
                 self.assertEqual(reports["both", "1/1"][0]["live"],
                                  {case.id: reason for case in self.cases} if reason else {})
-                self.assertEqual(parity_ci.verify_verdict(reports, self.cases, 1, manifest, "sha1", set(), False,
-                                                          audit=audit), bool(reason))
+                self.assertEqual(parity_ci.verify_verdict(
+                    reports, self.cases, 1, manifest, "sha1", set(), False, audit=audit,
+                    scripts_digest=self.fingerprint["fields"]["oracle_scripts"]), bool(reason))
