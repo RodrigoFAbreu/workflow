@@ -56,9 +56,11 @@ SHAPES = ("auto", "auto", "trigger", "pin", "route")
 
 
 def snapping(rec, compare):
-    """`rec.snap` that compares instead of snapshotting (the probe session takes no snapshot)."""
+    """`rec.snap` that compares instead of snapshotting (the probe session takes no snapshot).
+    `repo` is a path (`str` or `os.PathLike`, taken as it is: a `pathlib.Path`'s own `.root` is
+    `"/"`) or a repository object with a `.root`."""
     def snap(repo, ops, label=None):
-        root = pathlib.Path(getattr(repo, "root", None) or repo)
+        root = pathlib.Path(os.fspath(repo) if isinstance(repo, (str, os.PathLike)) else repo.root)
         origin = record._has_origin(root)
         made = []
         for op in ops:

@@ -6,13 +6,17 @@ too, under the same names. P9d adds:
 - the requirement checks behind the satisfy writers' gates (`review_gate_requirements` and
   `evaluate_gate` for rows 14a/14b and 28a/28b; `evaluate_acceptance` and `acceptance_pr` for
   38f/38h/38i);
-- the 38d trigger's fact signature, field by field, and the actionable-key read
+- the 38d trigger's fact signature (`fact_signature`: the review decision, the reviewed head,
+  the checks state, the failing checks and the review id), and the actionable-key read
   (`actionable_pr_keys`, the reader of what `mark_pr_key_applied` writes);
 - `mark_pr_key_applied` itself, with an unreachability probe (`mk-probe-panics`, a panic at its
   entry): no protocol operation calls it, the histories run that writer in Python;
 - the remedy routes of rows 14b and 16 (`plan_gate_unmet_remedy`, `row_16`).
-`EQUIVALENT` holds the mutants no state of this corpus can kill, each argued in PROTOCOL.md
-(slice P9d, "Mutants")."""
+`EQUIVALENT` holds the mutants no input can kill (slice P9c's). `PROBES` and `KILLED_ELSEWHERE`
+survive slice P9d's protocol-op cases by construction: no protocol operation reaches their sites.
+The rest of the corpus reaches them through the shim's function-level ops, and
+`run_mutants.py corpus` checks that it kills each of them there (PROTOCOL.md, slice P9d,
+"Mutants")."""
 import importlib.util
 import pathlib
 
@@ -65,7 +69,11 @@ P9D = [
            '            &s("Pending"),\n        );', ()),
     # -- the 38d trigger's signature, field by field, and the actionable keys -----------------
     Mutant("fs-decision-dropped", GEV, "fact_signature", "        decision,\n        reviewed,", "        reviewed,", ()),
+    Mutant("fs-reviewed-dropped", GEV, "fact_signature", "        reviewed,\n        checks_state,", "        checks_state,",
+           ()),
     Mutant("fs-checks-dropped", GEV, "fact_signature", "        checks_state,\n", "", ()),
+    Mutant("fs-failing-dropped", GEV, "fact_signature", "        Value::Array(failing),\n        review_id,",
+           "        review_id,", ()),
     Mutant("fs-review-id-dropped", GEV, "fact_signature", "        Value::Array(failing),\n        review_id,",
            "        Value::Array(failing),", ()),
     Mutant("ak-applied-ignored", GEG, "actionable_pr_keys", "if !py_in(&key, applied)? && ev::pr_key_actionable(",
@@ -96,8 +104,17 @@ P9D = [
 
 MUTANTS = list(_p9c.MUTANTS) + P9D
 
-#: No state of this corpus can kill these (PROTOCOL.md, slice P9d, "Mutants").
-EQUIVALENT = set(_p9c.EQUIVALENT) | {"mk-probe-panics", "mk-applied-check-inverted", "mk-append-dropped",
-                                     "gr-probe-unreachable-panics", "gr-probe-human-branch-panics",
-                                     "gr-reachable-always", "gr-human-mode-case"}
+#: No input can kill these (slice P9c's argument).
+EQUIVALENT = set(_p9c.EQUIVALENT)
+#: A panic where no protocol operation goes: they survive every protocol case of the corpus
+#: (`protocol-*`, `p5b2-*`, `p5d-*`) and are killed by the function-level cases that reach the site.
+PROBES = {"mk-probe-panics", "gr-probe-unreachable-panics", "gr-probe-human-branch-panics"}
+#: Value-level edits at the probes' sites: slice P9d's protocol-op cases cannot kill them, the
+#: corpus kills them at function level (the case families it is expected to kill them in).
+KILLED_ELSEWHERE = {
+    "mk-applied-check-inverted": ("ps5p-mark-pr-key-applied-",),
+    "mk-append-dropped": ("ps5p-mark-pr-key-applied-",),
+    "gr-reachable-always": ("git5f-native-eg-", "gp-review-gate-", "gp3-eg-"),
+    "gr-human-mode-case": ("gp3-eg-human-",),
+}
 ACCEPTED: set = set()

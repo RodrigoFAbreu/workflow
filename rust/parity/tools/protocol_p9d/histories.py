@@ -94,7 +94,7 @@ def restored(repo):
         g.clear_caches()
 
 
-def automatic_additions(rec):
+def automatic_additions(rec, completed=None):
     """On `TestAutomaticLifecycle`'s run (6545; `seed_lifecycle`, `_AutoLifecycle`, the default
     policy), each near miss taken on the state of the moment and then undone:
     - `feedback-other-bundle` (row 14a): the external verdict file names another bundle; the
@@ -115,7 +115,10 @@ def automatic_additions(rec):
       actionable), `review-id-only` (a report differing from the stored fact only by its review id),
       `same-fact` (the stored fact reported again: newer, the same signature); and on the
       completed item `decision-only` (a report differing from the stored fact only by its review
-      decision)."""
+      decision).
+    With `completed`, the history stops after `decision-only` with `completed(rec, test, repo,
+    run, anchor)` (the histories of `signature_additions`): every step up to there is the same as
+    `autoadd`'s, so the recorder's dedup keeps only what `completed` adds."""
     import json as _json
     import workflow_gate_policy_test as gpt
     import workflow_protocol_test as t
@@ -164,6 +167,8 @@ def automatic_additions(rec):
 
         with restored(repo):
             report([gpt.pr_record(anchor, decision="APPROVED")], "decision-only")
+        if completed is not None:
+            return completed(rec, test, repo, run, anchor)
         run.pr.update(review="changes_requested")
         run.review_seq = 1
         run.report_pr()
@@ -181,7 +186,43 @@ def automatic_additions(rec):
             report(run.records(), "same-fact")
 
 
-ADDITIONS = [("polsat", policy_satisfied), ("autoadd", automatic_additions)]
+def signature_additions(field):
+    """`autoadd` up to `decision-only`, then on the completed item (row 40) a reported fact the
+    same as the stored one but for one more field of the 38d signature (`_fact_signature`, 1745),
+    so the Workflow's own query is due (38d `pr_query_due`): `reviewed-head-only` (its
+    `reviewed_head` names the base commit) or `failing-only` (one more name in `checks.failing`,
+    `checks.state` unchanged). A forge payload cannot build either: `reviewed_head` comes with a
+    review decision and `checks.failing` with a `failure` state (`workflow_forge._derive`), so the
+    `decision-only` report (the same `record-external-result` as `autoadd`'s, deduplicated) is
+    edited by hand to the stored fact's values plus the one field; the shape validator
+    (`_fact_errors`) holds no field to another."""
+    def completed(rec, test, repo, run, anchor):
+        import json as _json
+        import workflow_gate_policy_test as gpt
+        import workflow_protocol_test as t
+        import workflow_test_harness as h
+        with restored(repo):
+            t.recorded(test, repo, "pr_review_result",
+                       _json.dumps(gpt.reported_payload([gpt.pr_record(anchor, decision="APPROVED")], anchor)))
+            state = h.read_state(repo)
+            evidence = state["work_items"][t.WI]["gate_evidence"]
+            stored, reported = evidence["pr"], evidence["pr_reported"]
+            for name in ("state", "head", "review_decision", "reviewed_head", "checks", "review_id"):
+                reported[name] = _json.loads(_json.dumps(stored[name]))
+            if field == "reviewed_head":
+                assert reported["reviewed_head"] != repo.base, "the base is another commit"
+                reported["reviewed_head"] = repo.base
+            else:
+                reported["checks"]["failing"] = sorted(reported["checks"]["failing"] + ["lint"])
+            h.write_state(repo, state)
+            label = {"reviewed_head": "reviewed-head-only", "failing": "failing-only"}[field]
+            rec.snap(repo, [("next", t.WI, None)], label)
+
+    return lambda rec: automatic_additions(rec, completed)
+
+
+ADDITIONS = [("polsat", policy_satisfied), ("autoadd", automatic_additions),
+             ("sighead", signature_additions("reviewed_head")), ("sigfail", signature_additions("failing"))]
 
 
 def writers():
