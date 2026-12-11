@@ -1,0 +1,280 @@
+diff --git a/docs/ACTIVE_MILESTONE.md b/docs/ACTIVE_MILESTONE.md
+new file mode 100644
+index 0000000..06aa500
+--- /dev/null
++++ b/docs/ACTIVE_MILESTONE.md
+@@ -0,0 +1,5 @@
++# Active milestone
++
++## Functional review checklist
++
++- exercise the flow (3)
+diff --git a/docs/ai-workflow/WORKFLOW_STATE.json b/docs/ai-workflow/WORKFLOW_STATE.json
+index a255018..05e7035 100644
+--- a/docs/ai-workflow/WORKFLOW_STATE.json
++++ b/docs/ai-workflow/WORKFLOW_STATE.json
+@@ -1,5 +1,246 @@
+ {
+   "active_work_item_id": null,
+   "schema_version": 1,
+-  "work_items": {}
++  "work_items": {
++    "wi": {
++      "base_commit": "ed57fb172d80be8ff97ad8e02cb6cb640c865b2e",
++      "blocking_decisions": [],
++      "checkpoints": {
++        "CP1": {
++          "start_commit": "1856635364bd318be24bceb435c0b1b91280b5f3",
++          "status": "COMPLETE"
++        },
++        "CP2": {
++          "start_commit": "4c22c7f0dface24c255581f6c6b0bb3900444607",
++          "status": "COMPLETE"
++        }
++      },
++      "consumed_plan_review_content_ids": [
++        "84c8482390c9a5080ce75dbcc22f28cb640390f385f3347ec4c83ba39a729106",
++        "950d177a07ba41b3bdf485f2b78e5980aadf53ec01c4d53eaafe446eccfdeb42"
++      ],
++      "current_bundle_id": "61d692941ba887766cf5733981c5b7a9a852c67210c4d620c8c3297780b345f3",
++      "current_checkpoint_id": null,
++      "feedback_layout": "scoped",
++      "functional_acceptance_status": null,
++      "functional_review_round": null,
++      "gate_evidence": {
++        "functional": {},
++        "pr": {
++          "checks": {
++            "failing": [],
++            "state": "success"
++          },
++          "fact_id": "d6f986c5367893ac08868429124a2172227cf71e258497fe177daa27f8f091a8",
++          "findings": "please fix x",
++          "head": "2dcaaa215ac6fe0ac3ae582d044235b3284836fe",
++          "identity_at_head": "cb9143f275ef308308939320a7f551be6d8c9ec459cf1bec6bde9b2e3f2b0e8a",
++          "ingest_seq": 2,
++          "observed_at": "t-18",
++          "pr": {
++            "number": 7,
++            "url": "https://github.com/o/r/pull/7"
++          },
++          "provenance": {
++            "fetched_at": "t-18",
++            "fetched_by": {
++              "name": "workflow-gh",
++              "version": "pr-list-v1"
++            },
++            "gh_path": "/usr/local/bin/gh",
++            "gh_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++            "owner_argv": [
++              "/usr/local/bin/gh",
++              "repo",
++              "view",
++              "o/r",
++              "--json",
++              "isInOrganization"
++            ],
++            "owner_raw_sha256": "2e3ece538abfb76d23915a59e3bc9c91a4b582cb4eec30657aea731401a5f4b4",
++            "owner_type": "User",
++            "raw_sha256": "b871c463e8061fdc96440ad1bd3a4bf0e0c9d3375891a87755027ded5dd4609d",
++            "run_ref": null,
++            "source": "workflow_gh"
++          },
++          "queried_commit": "2dcaaa215ac6fe0ac3ae582d044235b3284836fe",
++          "repository": "o/r",
++          "review_decision": "CHANGES_REQUESTED",
++          "review_id": "R1",
++          "reviewed_head": "2dcaaa215ac6fe0ac3ae582d044235b3284836fe",
++          "state": "open"
++        },
++        "pr_keys": {
++          "applied": [
++            "[7,\"changes_requested\",\"2dcaaa215ac6fe0ac3ae582d044235b3284836fe\",\"2dcaaa215ac6fe0ac3ae582d044235b3284836fe\",\"R1\"]"
++          ],
++          "ingest_seq": 2,
++          "reopened_for": [
++            "[7,\"changes_requested\",\"2dcaaa215ac6fe0ac3ae582d044235b3284836fe\",\"2dcaaa215ac6fe0ac3ae582d044235b3284836fe\",\"R1\"]"
++          ]
++        },
++        "pr_reported": {
++          "checks": {
++            "failing": [],
++            "state": "success"
++          },
++          "fact_id": "7ef81278dcc115f702e90d7792de92a2cb346ade8a8f68b9998547136b2ffff5",
++          "findings": "please fix x",
++          "head": "2dcaaa215ac6fe0ac3ae582d044235b3284836fe",
++          "identity_at_head": "cb9143f275ef308308939320a7f551be6d8c9ec459cf1bec6bde9b2e3f2b0e8a",
++          "ingest_seq": 1,
++          "observed_at": "2026-05-06T07:08:09Z",
++          "pr": {
++            "number": 7,
++            "url": "https://github.com/o/r/pull/7"
++          },
++          "provenance": {
++            "fetched_at": "2026-10-03T12:00:00Z",
++            "fetched_by": {
++              "name": "controller-forge",
++              "version": "1"
++            },
++            "raw_sha256": "b871c463e8061fdc96440ad1bd3a4bf0e0c9d3375891a87755027ded5dd4609d",
++            "run_ref": "run-9",
++            "source": "orchestrator_forge"
++          },
++          "queried_commit": "2dcaaa215ac6fe0ac3ae582d044235b3284836fe",
++          "repository": "o/r",
++          "review_decision": "CHANGES_REQUESTED",
++          "review_id": "R1",
++          "reviewed_head": "2dcaaa215ac6fe0ac3ae582d044235b3284836fe",
++          "state": "open"
++        }
++      },
++      "governing_workflow_version": "2.2",
++      "implementation_review_stages": {
++        "LOCAL_MODEL_IMPLEMENTATION_REVIEW": {
++          "bundle_id": "9e437961fa6febc3269a6c9936f930c48195a1fc8c66edd0414528079b1471e6",
++          "completed_at": "t-14",
++          "round": 14,
++          "verdict": "APPROVE"
++        },
++        "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW": {
++          "bundle_id": "9e437961fa6febc3269a6c9936f930c48195a1fc8c66edd0414528079b1471e6",
++          "completed_at": "2026-05-06T07:08:09Z",
++          "round": 14,
++          "verdict": "APPROVE"
++        },
++        "review_content_id": "cb9143f275ef308308939320a7f551be6d8c9ec459cf1bec6bde9b2e3f2b0e8a"
++      },
++      "implementation_revision": 4,
++      "last_completed_checkpoint_id": "CP2",
++      "last_transition": "t-gen",
++      "mapping_path": "docs/ai-workflow/requirements/wi-mapping.json",
++      "parent_work_item_id": null,
++      "phase": "AWAITING_LOCAL_IMPLEMENTATION_REVIEW",
++      "plan_approval": {
++        "approved_review_content_id": "9f5b223cdd1b2b0c22fe398a502fe56695412d9c5339cee49fa8a0ad0f6ad49a",
++        "basis": "EXTERNAL_APPROVE",
++        "legacy_evidence": null,
++        "recorded_at": "t-5",
++        "review_content_manifest": [
++          {
++            "blob": "5d062c8c15501b01543e88e2f873b264a7b7e439",
++            "exists": true,
++            "mode": "100644",
++            "path": "docs/ai-workflow/WORKFLOW_V2_PLAN.md"
++          },
++          {
++            "blob": "6f04f10f9e4af0502fc4d7130a1c5a3fc30ef01c",
++            "exists": true,
++            "mode": "100644",
++            "path": "docs/ai-workflow/registry/wi-registry.json"
++          },
++          {
++            "blob": "0cc6dadccce429a201e95e85c20a78bbec7bfa23",
++            "exists": true,
++            "mode": "100644",
++            "path": "docs/ai-workflow/requirements/wi-mapping.json"
++          }
++        ],
++        "reviewed_bundle_id": "61d692941ba887766cf5733981c5b7a9a852c67210c4d620c8c3297780b345f3",
++        "reviewed_content_commit": null,
++        "status": "CURRENT",
++        "user_confirmation": "I approve wi at the plan stage",
++        "waived_guarantees": []
++      },
++      "plan_path": "docs/ai-workflow/WORKFLOW_V2_PLAN.md",
++      "plan_review_binding": {
++        "at": "t-bind",
++        "bound": {
++          "bundle_id": "61d692941ba887766cf5733981c5b7a9a852c67210c4d620c8c3297780b345f3",
++          "plan_revision": 1,
++          "review_content_id": "9f5b223cdd1b2b0c22fe398a502fe56695412d9c5339cee49fa8a0ad0f6ad49a"
++        },
++        "consumed": {
++          "legacy": false,
++          "plan_revision": 1,
++          "review_content_id": "950d177a07ba41b3bdf485f2b78e5980aadf53ec01c4d53eaafe446eccfdeb42"
++        },
++        "published": {
++          "plan_revision": 1,
++          "review_content_id": "9f5b223cdd1b2b0c22fe398a502fe56695412d9c5339cee49fa8a0ad0f6ad49a"
++        },
++        "status": "BOUND"
++      },
++      "plan_review_stages": {
++        "LOCAL_MODEL_PLAN_REVIEW": {
++          "bundle_id": "61d692941ba887766cf5733981c5b7a9a852c67210c4d620c8c3297780b345f3",
++          "completed_at": "t-4",
++          "round": 4,
++          "verdict": "APPROVE"
++        },
++        "MANUAL_EXTERNAL_PLAN_REVIEW": {
++          "bundle_id": "61d692941ba887766cf5733981c5b7a9a852c67210c4d620c8c3297780b345f3",
++          "completed_at": "2026-05-06T07:08:09Z",
++          "round": 4,
++          "verdict": "APPROVE"
++        },
++        "review_content_id": "9f5b223cdd1b2b0c22fe398a502fe56695412d9c5339cee49fa8a0ad0f6ad49a"
++      },
++      "plan_revision": 1,
++      "registry_path": "docs/ai-workflow/registry/wi-registry.json",
++      "reopenings": [
++        {
++          "at": "t-18",
++          "cause": "changes_requested",
++          "fact_id": "d6f986c5367893ac08868429124a2172227cf71e258497fe177daa27f8f091a8",
++          "from_phase": "MILESTONE_COMPLETE",
++          "key": "[7,\"changes_requested\",\"2dcaaa215ac6fe0ac3ae582d044235b3284836fe\",\"2dcaaa215ac6fe0ac3ae582d044235b3284836fe\",\"R1\"]",
++          "n": 1,
++          "pr_head": "2dcaaa215ac6fe0ac3ae582d044235b3284836fe",
++          "pr_number": 7
++        }
++      ],
++      "review_round_counts": {
++        "implementation": {
++          "external": 2,
++          "local": 3
++        },
++        "plan": {
++          "external": 2,
++          "local": 3
++        }
++      },
++      "reviewed_implementation_head": "93f24f747439ca6ab6abefa694d8d55e09e20543",
++      "state_revision": 31,
++      "technical_approval": {
++        "approved_review_content_id": "cb9143f275ef308308939320a7f551be6d8c9ec459cf1bec6bde9b2e3f2b0e8a",
++        "basis": "EXTERNAL_APPROVE",
++        "legacy_evidence": null,
++        "recorded_at": "t-15",
++        "review_content_manifest": [],
++        "reviewed_bundle_id": "9e437961fa6febc3269a6c9936f930c48195a1fc8c66edd0414528079b1471e6",
++        "reviewed_content_commit": "2dcaaa215ac6fe0ac3ae582d044235b3284836fe",
++        "status": "STALE",
++        "user_confirmation": "I approve wi at the implementation stage",
++        "waived_guarantees": []
++      },
++      "technical_review_block_pins": [],
++      "work_item_id": "wi",
++      "work_item_kind": "process",
++      "work_item_type": "process"
++    }
++  }
+ }
+diff --git a/docs/ai-workflow/WORKFLOW_V2_PLAN.md b/docs/ai-workflow/WORKFLOW_V2_PLAN.md
+index 2dd8d6f..5d062c8 100644
+--- a/docs/ai-workflow/WORKFLOW_V2_PLAN.md
++++ b/docs/ai-workflow/WORKFLOW_V2_PLAN.md
+@@ -10,3 +10,5 @@ CP1 -- CP1.
+ CP2 -- CP2.
+ <!-- /CP2 -->
+ 
++applied finding 1
++applied finding 2
+diff --git a/impl.txt b/impl.txt
+new file mode 100644
+index 0000000..2590634
+--- /dev/null
++++ b/impl.txt
+@@ -0,0 +1 @@
++remediation 5
