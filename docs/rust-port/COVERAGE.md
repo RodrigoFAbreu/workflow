@@ -464,7 +464,7 @@ one):
 | `TestUpdateSimulation27To28` | 5 | generator | mirrored | manual: slice P9b's update family mirrors both configurations after the update; the 2.7.0 module's own reads are Python against older Python (P9b's Not mirrored list) (computed: mirrored, named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p9b/scenarios.py`) |
 | `TestUpdateSimulationLegacyDeclaration` | 8 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p9b/scenarios.py` |
 | `TestUpdateSimulationInFlightDefault` | 4 | generator | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p9b/scenarios.py` |
-| `TestAutomaticLifecycle` | 2 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p9c/selfcheck.py`, `rust/parity/tools/protocol_p9d/histories.py` |
+| `TestAutomaticLifecycle` | 2 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p9c/selfcheck.py`, `rust/parity/tools/protocol_p9d/histories.py`, `rust/parity/tools/refactor_b1/selfcheck_record.py` |
 | `TestMixedLifecycle` | 3 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p9d/histories.py` |
 | `TestAllHumanLifecycle` | 1 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/PROTOCOL.md`, `rust/parity/tools/protocol_p9c/fuzz.py`, `rust/parity/tools/protocol_p9c/histories.py` |
 | `TestReviewRoundField` | 10 | generator | not-ported | the bundle generator (run through the helpers `_drive_legacy_item`, `generate_plan_bundle`, `plan_item_at`, `publish_and_bind_plan_bundle`) |

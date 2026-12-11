@@ -25,7 +25,8 @@ API (PROTOCOL.md, slice P9c, "The recorder"):
   `record-external-result` step then carries the harness `setup` that adds the same remote.
 - `Session.snap(repo, ops, label)`: a step taken by hand (the builder, then the snapshot), for a
   state reached by a single writer call outside a full history; `ops` as `("next", wi, expect)`,
-  `("reconcile", decision, wi)`, `("rer", kind, text, run_ref)`.
+  `("reconcile", decision, wi)`, `("rer", kind, text, run_ref)`. `repo` is a `str` or
+  `os.PathLike` path, or an object whose `.root` is one (`root_of`; anything else is a `TypeError`).
 - `Session.after(owner, attr, ops, label)`: a context manager that wraps `owner.attr` (a writer)
   so that each return of it is followed by `snap(...)`; `ops` is a list or a callable of the
   writer's result. A block that ends without a snap raises `AssertionError`. A driver binds its
@@ -170,6 +171,21 @@ def _agrees(answer_text, seen):
     return value == seen
 
 
+def root_of(repo):
+    """The repository root `repo` names: a `str` or an `os.PathLike` path (`os.fspath`), or an
+    object whose `.root` is one (a `ScratchRepo`). A path is never read through its own `.root`
+    attribute (a `pathlib.Path`'s is its anchor, `/`). Anything else, and a path that is not text,
+    is refused with `TypeError`."""
+    path = repo if isinstance(repo, (str, os.PathLike)) else getattr(repo, "root", None)
+    if not isinstance(path, (str, os.PathLike)):
+        raise TypeError("a repository is a str or os.PathLike path, or has one as .root; not %s"
+                        % type(repo).__name__)
+    text = os.fspath(path)
+    if not isinstance(text, str):
+        raise TypeError("a repository path is text, not %s" % type(text).__name__)
+    return pathlib.Path(text)
+
+
 class Session:
     def __init__(self, name, clock):
         self.name = name
@@ -183,7 +199,7 @@ class Session:
     # -- taking a step --------------------------------------------------------------------
     def snap(self, repo, ops, label=None):
         """One step per op at `repo` as it is now (no call of the test's is made)."""
-        root = pathlib.Path(getattr(repo, "root", repo))
+        root = root_of(repo)
         spec, head = (None, None) if self.probe else base.snapshot(root)
         origin = _has_origin(root)
         made = []
@@ -204,7 +220,7 @@ class Session:
         return step
 
     def _take(self, repo, op):
-        root = pathlib.Path(repo.root)
+        root = root_of(repo)
         spec, head = (None, None) if self.probe else base.snapshot(root)
         step = self._step(op, spec, head, _has_origin(root), None)
         if op[0] != "rer":
@@ -216,7 +232,7 @@ class Session:
     @contextlib.contextmanager
     def after(self, owner, attr, ops, label=None):
         """`owner.attr` wrapped: each return is followed by `snap(repo, ops)`, `repo` the first
-        argument (a ScratchRepo, a path, or anything with `.root`)."""
+        argument (a `str` or `os.PathLike` path, or anything with such a `.root`, `root_of`)."""
         original = getattr(owner, attr)
         session = self
         taken = []
@@ -270,7 +286,7 @@ class Session:
             step["seen"], step["code"] = _seen(body), code
             step["now"] = session.clock(step["n"])
             if not session.probe:
-                step["after"], _ = base.snapshot(repo.root)
+                step["after"], _ = base.snapshot(root_of(repo))
             return body, code
 
         def hooked_init(driver, *args, **kwargs):

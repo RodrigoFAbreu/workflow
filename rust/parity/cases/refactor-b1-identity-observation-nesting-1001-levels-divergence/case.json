@@ -1,0 +1,20 @@
+{
+  "id": "refactor-b1-identity-observation-nesting-1001-levels-divergence",
+  "kind": "cli",
+  "description": "local_identity_observation over a record with one more key",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"identity_observation\"}]]}",
+  "env": {},
+  "normalize": [],
+  "defect": "DIV-NESTING",
+  "cwd_tree": true
+}

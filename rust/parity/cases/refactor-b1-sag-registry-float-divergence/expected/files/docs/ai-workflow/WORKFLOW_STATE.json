@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "active_work_item_id": null,
+  "work_items": {
+    "wi": {
+      "work_item_type": "process",
+      "work_item_kind": "process",
+      "work_item_id": "wi",
+      "parent_work_item_id": null,
+      "plan_path": "docs/ai-workflow/WORKFLOW_V2_PLAN.md",
+      "registry_path": "docs/ai-workflow/registry/wi-registry.json",
+      "mapping_path": "docs/ai-workflow/requirements/wi-mapping.json",
+      "governing_workflow_version": "2.2",
+      "phase": "MILESTONE_COMPLETE",
+      "plan_revision": 1,
+      "implementation_revision": 1,
+      "functional_review_round": null,
+      "base_commit": "44b452490d7b95abc52585fc388a68cf08364645",
+      "reviewed_implementation_head": "a52af06d00411f7a9398dce11d6b7e10c22afb7f",
+      "current_checkpoint_id": null,
+      "last_completed_checkpoint_id": null,
+      "checkpoints": {
+        "C1": {
+          "status": "COMPLETE",
+          "start_commit": "44b452490d7b95abc52585fc388a68cf08364645"
+        }
+      },
+      "current_bundle_id": null,
+      "plan_approval": {
+        "status": "CURRENT",
+        "basis": "EXTERNAL_APPROVE",
+        "reviewed_bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "approved_review_content_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "review_content_manifest": [
+          {
+            "path": "docs/ai-workflow/WORKFLOW_V2_PLAN.md",
+            "exists": true,
+            "mode": "100644",
+            "blob": "eefeb8d359be1e996d62e110f75371a4e39d7f15"
+          },
+          {
+            "path": "docs/ai-workflow/registry/wi-registry.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "27a1b4f670ac50520129f61c8cfdbefdc750e9b2"
+          },
+          {
+            "path": "docs/ai-workflow/requirements/wi-mapping.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "055177d7a54e42368b45b4e2f4d696f6fec55b33"
+          }
+        ],
+        "reviewed_content_commit": null,
+        "legacy_evidence": null,
+        "user_confirmation": "approved",
+        "waived_guarantees": [],
+        "recorded_at": "2026-10-03T12:00:00Z"
+      },
+      "technical_approval": {
+        "status": "CURRENT",
+        "basis": "EXTERNAL_APPROVE",
+        "reviewed_bundle_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "approved_review_content_id": "61274b64ef19ed38019ca86b0b2952ae81d1ba9ec9022701e7e44af15ce29396",
+        "review_content_manifest": [],
+        "reviewed_content_commit": "a52af06d00411f7a9398dce11d6b7e10c22afb7f",
+        "legacy_evidence": null,
+        "user_confirmation": "approved",
+        "waived_guarantees": [],
+        "recorded_at": "2026-10-03T12:00:00Z"
+      },
+      "technical_review_block_pins": [],
+      "plan_review_stages": null,
+      "functional_acceptance_status": null,
+      "blocking_decisions": [],
+      "review_round_counts": {
+        "plan": {
+          "local": 0,
+          "external": 0
+        },
+        "implementation": {
+          "local": 0,
+          "external": 0
+        }
+      },
+      "state_revision": 2,
+      "last_transition": "2026-10-03T12:00:00Z",
+      "feedback_layout": "scoped",
+      "gate_evidence": {
+        "functional": {
+          "main": {
+            "flow_id": "main",
+            "status": "passed",
+            "head": "a52af06d00411f7a9398dce11d6b7e10c22afb7f",
+            "ran_at": "2026-10-03T12:00:00Z",
+            "summary": {
+              "passed": 120,
+              "failed": 0,
+              "skipped": 2
+            },
+            "log_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "run_ref": "run-3",
+            "reporter": "controller",
+            "identity": "61274b64ef19ed38019ca86b0b2952ae81d1ba9ec9022701e7e44af15ce29396",
+            "recorded_at": "2026-10-03T12:00:00Z"
+          }
+        },
+        "pr": {
+          "pr": {
+            "number": 7,
+            "url": "https://github.com/o/r/pull/7"
+          },
+          "state": "open",
+          "head": "7a8f9e078afe4a83810e70bea3bf2bb644b54fa8",
+          "review_decision": "APPROVED",
+          "reviewed_head": "7a8f9e078afe4a83810e70bea3bf2bb644b54fa8",
+          "checks": {
+            "state": "success",
+            "failing": []
+          },
+          "review_id": "R2",
+          "findings": null,
+          "identity_at_head": "61274b64ef19ed38019ca86b0b2952ae81d1ba9ec9022701e7e44af15ce29396",
+          "observed_at": "2026-10-03T12:00:00Z",
+          "ingest_seq": 1,
+          "repository": "o/r",
+          "queried_commit": "a52af06d00411f7a9398dce11d6b7e10c22afb7f",
+          "provenance": {
+            "source": "workflow_gh",
+            "fetched_by": {
+              "name": "workflow-gh",
+              "version": "pr-list-v1"
+            },
+            "fetched_at": "2026-10-03T12:00:00Z",
+            "raw_sha256": "33f5f028afb0286f2386a852c6d65f0927f76a56540dfa0fbb520a9872e97abf",
+            "run_ref": null,
+            "gh_path": "/canned/gh",
+            "gh_sha256": "abababababababababababababababababababababababababababababababab",
+            "owner_argv": [
+              "/canned/gh",
+              "repo",
+              "view",
+              "o/r",
+              "--json",
+              "isInOrganization"
+            ],
+            "owner_type": "User",
+            "owner_raw_sha256": "2e3ece538abfb76d23915a59e3bc9c91a4b582cb4eec30657aea731401a5f4b4"
+          },
+          "fact_id": "41c3a61bcd580d33fd90faa3b16346743e5984ef28c3f441bc8d8466b87976f1"
+        },
+        "pr_reported": null,
+        "pr_keys": {
+          "reopened_for": [],
+          "applied": [],
+          "ingest_seq": 1
+        }
+      },
+      "acceptance_satisfaction": {
+        "policy_digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+        "policy_source": "default",
+        "file_digest": "1de354ac304ae4973f66bd115ddf4bc260b9ba134b2852f03192bcd0cc63b880",
+        "adopted_digest": null,
+        "floor_digest": null,
+        "requirements": [
+          {
+            "id": "checkpoints_complete",
+            "met": true,
+            "detail": "every checkpoint of the item's own registry is COMPLETE"
+          },
+          {
+            "id": "technical_approval_current",
+            "met": true,
+            "detail": "the technical approval is CURRENT for the content now"
+          },
+          {
+            "id": "functional_flows_passed",
+            "met": true,
+            "detail": "flows ['main'] passed at the approved content"
+          },
+          {
+            "id": "pr_fact_current",
+            "met": true,
+            "detail": "workflow_gh fact for PR #7 at 7a8f9e078afe4a83810e70bea3bf2bb644b54fa8 is current"
+          },
+          {
+            "id": "no_standing_pr_objection",
+            "met": true,
+            "detail": "no CHANGES_REQUESTED decision and no failed check"
+          },
+          {
+            "id": "ci_green",
+            "met": true,
+            "detail": "checks are 'success'"
+          }
+        ],
+        "inputs": {
+          "anchor_commit": "a52af06d00411f7a9398dce11d6b7e10c22afb7f",
+          "anchor_identity": "61274b64ef19ed38019ca86b0b2952ae81d1ba9ec9022701e7e44af15ce29396",
+          "technical_approval": {
+            "basis": "EXTERNAL_APPROVE",
+            "approved_review_content_id": "61274b64ef19ed38019ca86b0b2952ae81d1ba9ec9022701e7e44af15ce29396",
+            "recorded_at": "2026-10-03T12:00:00Z"
+          },
+          "functional": {
+            "main": {
+              "evidence_id": "9a4a77ccfc436e046856045bcb20414e3ac5f624fce802ac17fc353e7ef58834",
+              "log_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "run_ref": "run-3"
+            }
+          },
+          "pr": {
+            "fact_id": "41c3a61bcd580d33fd90faa3b16346743e5984ef28c3f441bc8d8466b87976f1",
+            "head": "7a8f9e078afe4a83810e70bea3bf2bb644b54fa8",
+            "provenance": "workflow_gh",
+            "raw_sha256": "33f5f028afb0286f2386a852c6d65f0927f76a56540dfa0fbb520a9872e97abf"
+          }
+        },
+        "trust": {
+          "review_verdicts": "orchestrator",
+          "functional_evidence": "orchestrator",
+          "pr_fact": "workflow_gh"
+        },
+        "evaluated_at": "2026-10-03T12:00:00Z",
+        "workflow_release": "2.29.22"
+      }
+    }
+  }
+}
