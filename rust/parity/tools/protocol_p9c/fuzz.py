@@ -18,7 +18,9 @@ At each hooked call (`next-action`, `reconcile`, `record-external-result`) the P
 frame (in process) and the shim's (a subprocess) are taken on the same repository; a
 `record-external-result` runs on two copies, and the files each leaves are compared too. A
 history ends when its driver does (complete, blocked, a refusal loop, a stop of the test's own
-assertions); every call up to there is compared.
+assertions); every call up to there is compared. An exception of the oracle itself (the shim
+crashing or timing out) is a failure, counted as a mismatch (`oracle_crash`), and so is the
+recorder's own check failing (`recorder_disagreement`); neither is filed as an end.
 
 Usage: fuzz.py N SEED SCRATCH [--workers 4]   (needs the debug shim; SCRATCH an existing
 directory outside /tmp)
@@ -100,6 +102,20 @@ class Compare:
             check=True).stdout
 
     def __call__(self, step, root):
+        """The comparison at one call. Any exception of the oracle itself (the shim failing or
+        timing out, a frame that cannot be read, the copies) is a failure, counted as a mismatch
+        and as an `oracle_crash`, never as the history's end: the test's own call then runs."""
+        try:
+            self.compare(step, root)
+        except Exception as exc:  # noqa: BLE001
+            self.counts["calls"] += 1
+            self.counts["mismatch"] += 1
+            self.counts["oracle_crash"] += 1
+            if len(self.mismatches) < 10:
+                self.mismatches.append((self.history, step["n"], step["op"][0], "oracle crash",
+                                        "%s: %s" % (type(exc).__name__, str(exc)[:400]), ""))
+
+    def compare(self, step, root):
         op = step["op"]
         root = pathlib.Path(root)
         made = None
@@ -240,8 +256,13 @@ def run_worker(n, seed, scratch):
                     and exc.args[0][:1] == (compare.history,):
                 # the recorder's own check: the wrapper's answer is not what the test's call got
                 compare.counts["mismatch"] += 1
+                compare.counts["recorder_disagreement"] += 1
                 compare.mismatches.append((compare.history, "recorder", repr(exc)[:400]))
-            ends[f"{shape} ended {type(exc).__name__}"] += 1
+                ends[f"{shape} FAILED recorder"] += 1
+            else:
+                # the test's own driver stopping (a blocked decision, a refusal loop, a verdict
+                # script the driver cannot follow); the listener never raises
+                ends[f"{shape} ended {type(exc).__name__}"] += 1
         finally:
             os.environ.clear()
             os.environ.update(saved)

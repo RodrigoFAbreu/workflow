@@ -3573,10 +3573,12 @@ command-line chain per history. No shim op, wrapper or harness change. The recor
 ### The recorder
 
 `record.py` builds on slice P9b's `recorder.py` (its patches, `snapshot()` and `rebuild()`) and
-adds the step loop. Every patch is made inside a context manager and undone on exit; no tool
-assigns anything at module level.
+adds the step loop. Every patch is made inside a context manager and undone on exit, and no
+patch or wrapper is assigned at module level. `record.py`'s only process-wide settings at import
+are the `sys.path` entries its imports need and `sys.dont_write_bytecode`, as in P9b's recorder.
 
-- `session(scratch, name, clock=None, scripts=False)` yields a `Session`. Inside it P9b's
+- `session(scratch, name, clock=None, scripts=False)` yields a `Session` and restores the
+  process environment on exit (the hermetic one stays in `Session.env`). Inside it P9b's
   `recording()` holds: commit n is dated `REPO_EPOCH + n * REPO_STEP` by a `git` wrapper, no
   scripts are installed and the generator copies them in only while it runs, the manifest loses
   its `worktree_root:` line, `gpt.now()` restarts, `tempfile.tempdir` is the scratch directory,
@@ -3593,8 +3595,10 @@ assigns anything at module level.
   frozen Python's wrapper answers the same op there, as the case will call it (the repository
   the cwd, its paths relative). The answer must equal what the test's own call then gets.
 - `workflow_protocol._utc_now` answers `clock(n)` during step n's `record-external-result`
-  (default: the fixed `now` the cases pass, `2026-05-06T07:08:09Z`), so the written state is the
-  one the case writes. The satisfy writers (`build_policy_approval_record`,
+  (default: the fixed `2026-05-06T07:08:09Z`). The step keeps the value as `now`, and it flows
+  end to end: `check()` replays the step with it, `stamps()` looks for it, and the step's case
+  passes it as `now`. The written state is therefore the one the case writes. P9c's histories
+  use the default. The satisfy writers (`build_policy_approval_record`,
   `satisfy_acceptance_gate`, `begin_pr_review`) take the drivers' own `now=self.tick()`, which
   is already fixed.
 - `_Lifecycle.__init__` (and so every subclass) is wrapped to set `session.driver`. Each step
@@ -3607,6 +3611,9 @@ assigns anything at module level.
   followed by `snap()`. Wrap a function whose return leaves the repository in the state to snap
   (the test module's `mutate`, `h.commit_state`, `h.publish_and_bind_plan_bundle`, a driver's
   writer method). A pure-state writer of `workflow_state` returns before the state is written.
+  A driver binds its writer methods when it is constructed (`_Lifecycle.writers`), so a driver's
+  writer method must be wrapped before the driver is built. A block that ends without a snap
+  raises `AssertionError` rather than recording nothing.
 - `Session.listener(step, root)` runs at each wrapped call just before the test's own call (the
   history fuzz compares the two sides there). `Session.probe` (`session(..., scripts=True)`)
   skips the snapshots.
@@ -3627,7 +3634,19 @@ For slice P9d, on the five points the Manager lane asked about:
 3. The clock is fixed per step for `record-external-result` (`clock`), and the satisfy writers
    take the drivers' `tick()`. A writer that reads the real clock would show up as a
    re-recording that is not byte-identical, so re-record twice and `cmp`.
-4. `Session.after` and `Session.snap` take the states a single writer call leaves.
+4. `Session.after` (wrapped before the driver is built) and `Session.snap` take the states a
+   single writer call leaves.
+
+`selfcheck.py SCRATCH --parity OUTDIR` checks points 3 and 4 and the environment on
+`TestAutomaticLifecycle`'s start (`seed_lifecycle`, `_AutoLifecycle`, through row 14a's
+`plan.satisfy`):
+- It records with `clock=lambda n: "2026-05-06T07:08:%02dZ" % (n % 60)`: 11 steps are rebuilt
+  and replayed, and the `record-external-result` step carries `2026-05-06T07:08:06Z`, its
+  stamps and its case's `now`. The harness records the 11 function cases and checks them
+  against the debug shim: 11 PASS.
+- `Session.after` wrapped before the driver is built records the state after `plan.satisfy`
+  (row 23). Wrapped after, it raises.
+- `session()` leaves the environment as it found it.
 5. `dedup` shares the common start of histories (here, five of the eight histories start as
    `h22` does).
 
@@ -3793,8 +3812,12 @@ The config is neither hashed nor written, so both sides read it at 128 levels.
   completed))`), is equivalent for every input, with no reachability claim. `completed` is
   always the list `checkpoint_delta` builds, and when it is empty `py_in(last, completed)` is
   false whatever `last` is, so the dropped conjunct never decides the result.
-- **History fuzz.** `fuzz.py`, 200 random histories, seed 20261211, took 529 s with four
-  workers (2-hour cap, D-013 memory cap). The shapes are `h22` (2.2 or 2.1), `human` (the
+  The 38d trigger's signature is compared as a whole here: `humanfact`'s approval differs from the
+  stored fact in several fields at once. Each single field of `fact_signature` is covered by the
+  `gp-fact-signature-*` and `gp-pr-query-trigger-*` cases of earlier slices.
+- **History fuzz.** `fuzz.py`, 200 random histories, seed 20261211, took 548 s with four
+  workers (2-hour cap, D-013 memory cap; the first run took 529 s and gave the same counts). The
+  shapes are `h22` (2.2, or 2.1, which stops at row 1b after one call), `human` (the
   all-human run, then a reported fact of a random forge state), `policy` (`seed_lifecycle` with
   no file, the technical or the plan gate human, or the all-human file, audited reviews and a
   random forge state, then a reported fact), `v1plan` and `v1impl`. They use random verdict
@@ -3806,9 +3829,15 @@ The config is neither hashed nor written, so both sides read it at 128 levels.
     both stages' `REVISE`, `APPROVE` and `BLOCK`, 54 functional records and 192 pull-request
     facts.
 
-  It found 0 mismatches. 170 histories ran to their end, and 30 ended where the test's own
-  driver stops: a `BLOCK` verdict's blocked decision, a refusal loop, or a script the driver
-  cannot follow. Every call up to that point was compared.
+  It found 0 mismatches. An exception of the oracle itself (the shim crashing or timing out) or
+  of the recorder's own check counts as a mismatch and is never filed as an end; there were
+  none. 170 histories ran to their end, and 30 ended where the test's own driver stops, with
+  every call up to that point compared:
+  - 15 `h22` histories of the "2.1" variant stop at row 1b (`plan_start_default_retired`,
+    `blocked`) after their first call, so that variant adds no 2.1 lifecycle;
+  - 11 (`h22` 4, `human` 7) end at a `KeyError` from `review.resolve_block` after a `BLOCK`
+    verdict, where the driver has no writer;
+  - 4 `policy` histories end in the acceptance refusal loop.
 - **Python test classes.** Mirrored as above: `TestLifecycleEndToEnd2_2` (its 3 tests),
   `TestLifecycleEndToEndV1` (2) and `TestAllHumanLifecycle` (1). The automatic and mixed
   histories, and the deferred writer halves, are slice P9d's.
@@ -3837,6 +3866,7 @@ mkdir -p "$SCRATCH/kept" && cp -a rust/parity/cases/protocol-p9c-* "$SCRATCH/kep
 python3 "$P9C/evidence.py" arcs "$SCRATCH/kept" "$SCRATCH/arcs-kept.json"
 python3 "$P9C/run_mutants.py" check "$SCRATCH/kept" "$SCRATCH/mutation" "$SCRATCH/mutants-kept.json"
 python3 "$P9C/fuzz.py" 200 20261211 "$SCRATCH/fuzz"                           # mkdir -p it first
+python3 "$P9C/selfcheck.py" "$SCRATCH/self" --parity "$SCRATCH/self-cases"   # the recorder's API
 ```
 
 A second `build_fixtures.py` run gives a byte-identical `fixtures.json`. As in slice P9b, the

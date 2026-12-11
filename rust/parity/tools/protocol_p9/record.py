@@ -8,14 +8,17 @@ steps into function cases of the existing shim ops plus a thin command-line laye
 
 API (PROTOCOL.md, slice P9c, "The recorder"):
 
-- `session(scratch, name, clock=None)`: a context manager. Inside it the P9b recorder's patches
+- `session(scratch, name, clock=None, scripts=False)`: a context manager, which restores the
+  process environment on exit. Inside it the P9b recorder's patches
   hold (`protocol_p9b/recorder.py`: commit dates, no installed scripts, the generator's
   `worktree_root:` stripped, `gpt.now()` restarted, `tempfile.tempdir`, the relative audit path),
   and three functions of the test module are wrapped so that each call is recorded before it
   runs: `next_action` (op `next`), `reconcile` (op `reconcile`) and `record_external` (op `rer`).
   Every driver of the test module goes through them: `_Lifecycle`, `_AutoLifecycle`, the plain
   helpers `reconciled` and `recorded`. `workflow_protocol._utc_now` answers `clock(n)` during
-  step n's `record-external-result` (default: the fixed `NOW` the cases pass as `now`). Each new
+  step n's `record-external-result` (default: the fixed `NOW`). The step keeps that value as
+  `now`: `check()` replays the step with it, `stamps()` looks for it, and the case passes it as
+  `now`. Each new
   `_Lifecycle` (or subclass) becomes `session.driver`, whose forge double state (`driver.pr`,
   `_AutoLifecycle`'s pull-request script) is recorded with every step. Whether the scratch
   repository has an `origin` (`seed_lifecycle`, the all-human run) is recorded too: a
@@ -25,7 +28,9 @@ API (PROTOCOL.md, slice P9c, "The recorder"):
   `("reconcile", decision, wi)`, `("rer", kind, text, run_ref)`.
 - `Session.after(owner, attr, ops, label)`: a context manager that wraps `owner.attr` (a writer)
   so that each return of it is followed by `snap(...)`; `ops` is a list or a callable of the
-  writer's result.
+  writer's result. A block that ends without a snap raises `AssertionError`. A driver binds its
+  writer methods when it is constructed (`_Lifecycle.writers`), so wrap them before the driver is
+  built.
 - `Session.listener`: a callable `(step, root)` run at each hooked call just before the test's
   own call (the history fuzz compares the two sides there); `Session.probe` (or `session(...,
   scripts=True)`) skips the snapshots.
@@ -35,7 +40,9 @@ API (PROTOCOL.md, slice P9c, "The recorder"):
   histories (two histories that share a start share their first cases); returns
   `(unique, aliases)`.
 
-Every patch is undone when its context manager exits; nothing is assigned at module level.
+Every patch is undone when its context manager exits. No patch or wrapper is assigned at module
+level; the module's only process-wide settings are the `sys.path` entries its imports need and
+`sys.dont_write_bytecode`, as in slice P9b's recorder.
 """
 import contextlib
 import copy
@@ -100,10 +107,11 @@ def _at(root):
         os.chdir(start)
 
 
-def answer(root, op, setup=None):
+def answer(root, op, setup=None, now=NOW):
     """The frozen Python's answer to `op` at `root`, called as the case calls it (the cwd the
     repository, its paths relative): JSON text, or `#exception ...`. A `reconcile` or `rer` input
-    is written under `INPUT_DIR` and removed afterwards; `rer` writes into `root`."""
+    is written under `INPUT_DIR` and removed afterwards; `rer` writes into `root` with `now` (the
+    step's own clock value)."""
     import parity_wrappers as wrappers
     import workflow_gate_policy as g
     root = pathlib.Path(root)
@@ -122,7 +130,7 @@ def answer(root, op, setup=None):
                 made = root / VERDICT
                 made.parent.mkdir(parents=True, exist_ok=True)
                 made.write_text(op[2])
-                value = wrappers.protocol_op_record_external_result(".", WI, op[1], VERDICT, op[3], now=NOW,
+                value = wrappers.protocol_op_record_external_result(".", WI, op[1], VERDICT, op[3], now=now,
                                                                     setup=setup)
             else:
                 raise AssertionError(op)
@@ -183,6 +191,8 @@ class Session:
             step = self._step(op, spec, head, origin, label)
             if op[0] != "rer":
                 step["answer"] = answer(root, op)
+            else:
+                step["now"] = self.clock(step["n"])
             made.append(step)
         return made
 
@@ -209,16 +219,23 @@ class Session:
         argument (a ScratchRepo, a path, or anything with `.root`)."""
         original = getattr(owner, attr)
         session = self
+        taken = []
 
         def wrapped(*args, **kwargs):
             result = original(*args, **kwargs)
             repo = kwargs.get("repo", args[0] if args else None)
             if not hasattr(repo, "root") and not isinstance(repo, (str, os.PathLike)):
                 repo = session.driver.repo
-            session.snap(repo, ops(result) if callable(ops) else ops, label)
+            taken.extend(session.snap(repo, ops(result) if callable(ops) else ops, label))
             return result
         with mock.patch.object(owner, attr, wrapped):
             yield
+        # reached only when the block ran to its end (an exception inside it propagates as is)
+        if not taken:
+            raise AssertionError(
+                "Session.after(%r, %r) recorded no step: the wrapped function never ran. A driver binds "
+                "its writer methods when it is constructed (`_Lifecycle.writers`), so wrap them before "
+                "the driver is built" % (getattr(owner, "__name__", owner), attr))
 
     # -- the hooks ------------------------------------------------------------------------
     @contextlib.contextmanager
@@ -295,17 +312,24 @@ def _wrappers(scratch):
 
 @contextlib.contextmanager
 def session(scratch, name, clock=None, scripts=False):
-    """The recorder's patches and hooks (see the module doc); yields the `Session`. With `scripts`
+    """The recorder's patches and hooks (see the module doc); yields the `Session`. The process
+    environment `prepare()` replaces (hermetic, the wrappers first on `PATH`) is restored on exit,
+    and `Session.env` keeps the hermetic one for `check()`. With `scripts`
     (the risk-3 probe) the harness installs and commits `scripts/` and runs its own generator, as
     the Python tests do, and the steps carry the answers only (no snapshot: the scripts are not
     fixture material)."""
-    env, tmp = base.prepare(scratch)
-    _wrappers(scratch)
-    rec = Session(name, clock)
-    rec.env = env
-    rec.probe = scripts
-    with base.recording(tmp, scripts=scripts), rec.hooks():
-        yield rec
+    saved = dict(os.environ)
+    try:
+        env, tmp = base.prepare(scratch)
+        _wrappers(scratch)
+        rec = Session(name, clock)
+        rec.env = env
+        rec.probe = scripts
+        with base.recording(tmp, scripts=scripts), rec.hooks():
+            yield rec
+    finally:
+        os.environ.clear()
+        os.environ.update(saved)
 
 
 def check(steps, scratch, env):
@@ -318,28 +342,29 @@ def check(steps, scratch, env):
         op = step["op"]
         setup = SETUP_ORIGIN if step["origin"] and op[0] == "rer" else None
         before = _files(dest)
-        got = answer(dest, op, setup)
+        now = step.get("now", NOW)
+        got = answer(dest, op, setup, now)
         if op[0] == "rer":
             step["answer"] = got
             if "seen" in step:
                 assert _agrees(got, step["seen"]), (step["history"], step["n"], got[:600])
                 after, _ = base.snapshot(dest)
                 assert _without_input(after) == _without_input(step["after"]), (step["history"], step["n"])
-            step["stamps"] = stamps(dest, before)
+            step["stamps"] = stamps(dest, before, now)
         else:
             assert got == step["answer"], (step["history"], step["n"], step["answer"][:600], got[:600])
         shutil.rmtree(dest)
     return steps
 
 
-def _paths_of(value, prefix="$"):
+def _paths_of(value, now, prefix="$"):
     if isinstance(value, dict):
         for key, child in value.items():
-            yield from _paths_of(child, prefix + "." + key)
+            yield from _paths_of(child, now, prefix + "." + key)
     elif isinstance(value, list):
         for n, child in enumerate(value):
-            yield from _paths_of(child, "%s.%d" % (prefix, n))
-    elif value == NOW:
+            yield from _paths_of(child, now, "%s.%d" % (prefix, n))
+    elif value == now:
         yield prefix
 
 
@@ -349,19 +374,20 @@ def _files(root):
             if p.is_file() and ".git" not in p.relative_to(root).parts}
 
 
-def stamps(root, before):
-    """Where `NOW` stands in the files a `record-external-result` write changed: a list of
+def stamps(root, before, now=NOW):
+    """Where `now` (the step's clock value) stands in the files a `record-external-result` write
+    changed: a list of
     `file:PATH:$.json.path` locations (for the CLI layer's `utc-now` normalizer, whose clock is the
     real one). A stamp in a file that is not JSON is refused (no normalizer here covers it)."""
     out = []
     for rel, data in sorted(_files(root).items()):
-        if before.get(rel) == data or NOW.encode() not in data:
+        if before.get(rel) == data or now.encode() not in data:
             continue
         try:
             value = json.loads(data)
         except ValueError:
             raise AssertionError("a stamp outside JSON: %s" % rel) from None
-        out += ["file:%s:%s" % (rel, where) for where in _paths_of(value)]
+        out += ["file:%s:%s" % (rel, where) for where in _paths_of(value, now)]
     return out
 
 
@@ -388,6 +414,8 @@ def run_history(scratch, name, body, clock=None, scripts=False):
             return steps
         for step in steps:
             step.pop("after", None) if step["op"][0] != "rer" else None
+        os.environ.clear()
+        os.environ.update(rec.env)  # the rebuilt steps are answered in the session's hermetic environment
         return check(steps, scratch, rec.env)
     finally:
         os.environ.clear()

@@ -89,7 +89,7 @@ def function_case(cid, step, repo=None):
             kwargs = {"work_item_id": op[2]}
     else:
         args = [".", record.WI, op[1], record.VERDICT, op[3]]
-        kwargs = {"now": record.NOW}
+        kwargs = {"now": step.get("now", record.NOW)}  # the step's own clock value
         if step["origin"]:
             kwargs["setup"] = record.SETUP_ORIGIN
     return {"id": cid, "kind": "function", "description": "%s step %d %s" % (step["history"], step["n"], op[0]),
