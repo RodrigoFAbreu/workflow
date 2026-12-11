@@ -8,17 +8,26 @@ Standard library only. The frozen Python test modules are read with `ast`, never
     python3 rust/coverage/ledger.py --check    # exit 1 when the committed ledger is stale
 
 The universe is every top-level class with `test*` methods in the `scripts/*_test.py` modules.
-Each class gets a category (by name and content) and a verdict, in this order of precedence:
+Each class gets a category (a hint from its name, module and body) and a verdict, in this order
+of precedence:
 
-1. a manual verdict from `verdicts.toml` (each with a reason);
-2. `mirrored`: the class is named in a Rust source, a port tool or a port document, outside a
-   "Not mirrored" list (the files are cited);
-3. `not-ported`: a generator, backlog or retention class, or a class whose only functions without a
-   parity case are the fingerprint generator half;
-4. `exempt-candidate`: doc-text, live-repository, or the test harness's own tests;
+1. a manual verdict from `verdicts.toml` (each with a reason; a manual `function-covered` still
+   passes the function check);
+2. `mirrored`: the class is named in a Rust source, a port tool or a port document in a positive
+   sentence: not inside a "Not mirrored" list, not in a sentence that leaves it for later (the
+   files are cited);
+3. `exempt-candidate`: the test harness's own tests (by module);
+4. `not-ported`: a generator, backlog or retention class (the generator also through the test
+   module's or the harness's helpers), or a class whose only functions without a parity case are
+   the fingerprint generator half;
 5. `function-covered`: every function of a ported module the class references has a parity case
    (D-004's per-public-function criterion; a static proxy, see the ledger's "Method");
-6. `needs-verdict`: none of the above.
+6. `exempt-candidate`: a doc-text or live-repository name, only for a class that calls no ported
+   function and whose body names what it reads;
+7. `needs-verdict`: none of the above.
+
+Q-O5 = A (owner, 2026-12-11): cutover criterion (c) is function-level coverage (D-004) plus this
+class ledger, with exemptions that state their reason.
 """
 from __future__ import annotations
 
@@ -83,10 +92,37 @@ DOC_NAME = re.compile(
     r"|Docs?\b|Agreement",
     re.I,
 )
+# A class that reads this repository's own history: the two demo suites, or a name that says so.
+LIVE_NAME = re.compile(r"RealRepository|RealMilestone|Live$")
+LIVE_MODULE_SUFFIX = "_demo_test.py"
+HARNESS_TEST_MODULE = "workflow_test_harness_test.py"
+HARNESS_MODULE = "workflow_test_harness"
 CATEGORIES = ("behaviour", "doc-text", "generator", "backlog", "retention", "live-repo")
 VERDICTS = ("mirrored", "function-covered", "not-ported", "exempt-candidate", "needs-verdict")
 NOT_MIRRORED_START = re.compile(r"^\s*(?:-\s+)?Not mirrored, and why:")
 WORD = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+
+# A mention in a sentence carrying one of these phrases (case ignored) is not evidence that the
+# class is mirrored: the sentence leaves the class, or a part of it, for later or outside.
+NEGATIVE_PHRASES = (
+    "not mirrored",
+    "not yet mirrored",
+    "left for later",
+    "waiting:",
+    "waits for",
+    "remain outside",
+    "remains outside",
+    "stays in python",
+    "stay in python",
+)
+SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z`*(\[])")
+ABBREVIATIONS = ("e.g.", "i.e.", "cf.", "etc.")
+BLOCK_START = re.compile(r"^\s*(?:[-*+]|\d+\.)\s|^\s*[#|]")
+
+# The bundle generator run as a command: `[..., "scripts/prepare-ai-review.sh", ...]`.
+GENERATOR_RUN = re.compile(r"/prepare-ai-review\.sh$")
+HELPER_SKIP_PREFIXES = ("test", "setUp", "tearDown", "__")
+MD_NAME = re.compile(r"[A-Za-z0-9_.-]+\.md\b")
 
 
 class LedgerError(Exception):
@@ -122,16 +158,50 @@ def _evidence_files():
     return sorted(files)
 
 
+def _sentences(text):
+    """Split a block of text into sentences (not after `e.g.` and the like)."""
+    out, start = [], 0
+    for m in SENTENCE_END.finditer(text):
+        if text[:m.start()].lower().endswith(ABBREVIATIONS):
+            continue
+        out.append(text[start:m.start()])
+        start = m.end()
+    out.append(text[start:])
+    return out
+
+
+def is_negative(sentence):
+    """True when a sentence leaves what it names for later or outside (NEGATIVE_PHRASES)."""
+    low = " ".join(sentence.split()).lower()
+    return any(p in low for p in NEGATIVE_PHRASES)
+
+
+def _split_sentences(units, yes, no):
+    for unit in units:
+        for sentence in _sentences(unit):
+            (no if is_negative(sentence) else yes).update(WORD.findall(sentence))
+
+
 def _markdown_split(text):
     """Return (mirrored_words, not_mirrored_words) of a Markdown file.
 
     A "Not mirrored, and why:" list runs from its line to the next heading or to the first
-    non-blank, non-list, unindented line after a blank line."""
+    non-blank, non-list, unindented line after a blank line; every word in it is not mirrored.
+    Elsewhere, a paragraph, list item, heading or table row is split into sentences, and the
+    words of a negative sentence (`is_negative`) are not mirrored either."""
     yes, no = set(), set()
     inside = False
     blank = False
+    units, cur = [], []
+
+    def flush():
+        if cur:
+            units.append(" ".join(cur))
+            cur.clear()
+
     for line in text.splitlines():
         if NOT_MIRRORED_START.match(line):
+            flush()
             inside = True
             blank = False
             no.update(WORD.findall(line))
@@ -145,12 +215,30 @@ def _markdown_split(text):
                 inside = False
             else:
                 blank = False
-        (no if inside else yes).update(WORD.findall(line))
+            if inside:
+                no.update(WORD.findall(line))
+                continue
+        if not line.strip() or BLOCK_START.match(line):
+            flush()
+        if line.strip():
+            cur.append(line.strip())
+        if line.lstrip().startswith(("#", "|")):
+            flush()
+    flush()
+    _split_sentences(units, yes, no)
+    return yes, no
+
+
+def _source_split(text):
+    """Return (mirrored_words, not_mirrored_words) of a source file: one line is one unit."""
+    yes, no = set(), set()
+    _split_sentences(text.splitlines(), yes, no)
     return yes, no
 
 
 def collect_mentions():
-    """Map word -> (files naming it, files naming it only inside "Not mirrored" lists)."""
+    """Map word -> (files naming it positively, files naming it only negatively: inside "Not
+    mirrored" lists or in negative sentences)."""
     named = collections.defaultdict(set)
     not_mirrored = collections.defaultdict(set)
     for rel in _evidence_files():
@@ -158,7 +246,7 @@ def collect_mentions():
         if rel.endswith(".md"):
             yes, no = _markdown_split(text)
         else:
-            yes, no = set(WORD.findall(text)), set()
+            yes, no = _source_split(text)
         for w in yes:
             named[w].add(rel)
         for w in no - yes:
@@ -267,7 +355,102 @@ def _class_facts(cls, alias, defs):
     return used, generator
 
 
-def _category(name, used, generator):
+def _calls(node):
+    """The names a node calls: `f(...)`, `x.f(...)`."""
+    out = set()
+    for x in ast.walk(node):
+        if isinstance(x, ast.Call):
+            if isinstance(x.func, ast.Name):
+                out.add(x.func.id)
+            elif isinstance(x.func, ast.Attribute):
+                out.add(x.func.attr)
+    return out
+
+
+def _helper_calls(cls):
+    """The names a class calls that can be a helper: `x.f(...)`, and `f(...)` unless `f` is
+    bound inside the class (a parameter, a local, a nested function)."""
+    bound = set()
+    for x in ast.walk(cls):
+        if isinstance(x, ast.Name) and isinstance(x.ctx, ast.Store):
+            bound.add(x.id)
+        elif isinstance(x, ast.arg):
+            bound.add(x.arg)
+        elif isinstance(x, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)) and x is not cls:
+            if not isinstance(x, ast.Lambda) and x not in cls.body:
+                bound.add(x.name)
+    out = set()
+    for x in ast.walk(cls):
+        if isinstance(x, ast.Call):
+            if isinstance(x.func, ast.Name) and x.func.id not in bound:
+                out.add(x.func.id)
+            elif isinstance(x.func, ast.Attribute):
+                out.add(x.func.attr)
+    return out
+
+
+def _runs_generator(fn):
+    """True when a function runs the bundle generator as a command: a list whose first element,
+    or whose second after `bash`, is a `.../prepare-ai-review.sh` path."""
+    for x in ast.walk(fn):
+        if isinstance(x, ast.List) and x.elts:
+            head = [e.value if isinstance(e, ast.Constant) and isinstance(e.value, str) else None
+                    for e in x.elts[:2]]
+            if head[0] and GENERATOR_RUN.search(head[0]):
+                return True
+            if len(head) > 1 and head[0] == "bash" and head[1] and GENERATOR_RUN.search(head[1]):
+                return True
+    return False
+
+
+def _helpers(tree):
+    """Name -> node of a module's helper functions and its non-test classes' helper methods
+    (the first definition of a name wins)."""
+    out = {}
+    for n in tree.body:
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            if not n.name.startswith(HELPER_SKIP_PREFIXES):
+                out.setdefault(n.name, n)
+        elif isinstance(n, ast.ClassDef):
+            for m in n.body:
+                if isinstance(m, (ast.FunctionDef, ast.AsyncFunctionDef)) and not m.name.startswith(
+                    HELPER_SKIP_PREFIXES
+                ):
+                    out.setdefault(m.name, m)
+    return out
+
+
+def generator_helpers(tree, harness):
+    """The helper names (of the test module, then of the harness) that run the bundle generator,
+    directly or through other helpers (by name, to a fixed point)."""
+    defs = dict(harness)
+    defs.update(_helpers(tree))
+    calls = {k: _calls(v) for k, v in defs.items()}
+    gen = {k for k, v in defs.items() if _runs_generator(v)}
+    while True:
+        more = {k for k in defs if k not in gen and calls[k] & gen}
+        if not more:
+            return gen
+        gen |= more
+
+
+def _subjects(cls):
+    """What a class reads, from its body: Markdown file names in its strings, and the command
+    files when it calls a command-file helper or names `COMMANDS`."""
+    names = set()
+    commands = False
+    for x in ast.walk(cls):
+        if isinstance(x, ast.Constant) and isinstance(x.value, str):
+            names.update(MD_NAME.findall(x.value))
+        elif isinstance(x, ast.Name) and x.id == "COMMANDS":
+            commands = True
+    if any("command" in c.lower() for c in _calls(cls)):
+        commands = True
+    out = ["the command files"] if commands else []
+    return out + sorted(names)
+
+
+def _category(name, module, used, generator):
     cat = "behaviour"
     if DOC_NAME.search(name):
         cat = "doc-text"
@@ -277,28 +460,43 @@ def _category(name, used, generator):
         cat = "backlog"
     if name.startswith("Retention") or any(m == "workflow_retention" for m, _ in used):
         cat = "retention"
-    if "RealRepository" in name or "Live" in name or "RealMilestone" in name:
+    if LIVE_NAME.search(name) or module.endswith(LIVE_MODULE_SUFFIX):
         cat = "live-repo"
     return cat
 
 
-def collect_classes(defs):
+def _own_tests(node):
+    return [
+        m for m in node.body
+        if isinstance(m, (ast.FunctionDef, ast.AsyncFunctionDef)) and m.name.startswith("test")
+    ]
+
+
+def collect_classes(defs, inherited=None):
+    """The rows of the universe. When `inherited` is a list, it receives (module, class, test
+    runs) for each class with no `test*` method of its own that inherits some from a class of
+    its module (outside the universe)."""
     rows = []
+    harness = _helpers(ast.parse(_read(f"{SCRIPTS_DIR}/{HARNESS_MODULE}.py")))
     for f in sorted(os.listdir(os.path.join(ROOT, SCRIPTS_DIR))):
         if not f.endswith("_test.py"):
             continue
         tree = ast.parse(_read(f"{SCRIPTS_DIR}/{f}"))
         alias = _aliases(tree)
+        gen_helpers = generator_helpers(tree, harness)
+        local = {n.name: n for n in tree.body if isinstance(n, ast.ClassDef)}
         for n in tree.body:
             if not isinstance(n, ast.ClassDef):
                 continue
-            tests = [
-                m for m in n.body
-                if isinstance(m, (ast.FunctionDef, ast.AsyncFunctionDef)) and m.name.startswith("test")
-            ]
+            tests = _own_tests(n)
             if not tests:
+                if inherited is not None:
+                    names = _inherited_tests(n, local)
+                    if names:
+                        inherited.append((f, n.name, len(names)))
                 continue
             used, generator = _class_facts(n, alias, defs)
+            via = sorted(_helper_calls(n) & gen_helpers)
             # Functions only: a capitalized def is an exception or another class.
             fns = sorted({(m, a) for m, a in used if not a[0].isupper()})
             rows.append(
@@ -306,11 +504,26 @@ def collect_classes(defs):
                     module=f,
                     cls=n.name,
                     tests=len(tests),
-                    category=_category(n.name, used, generator),
+                    category=_category(n.name, f, used, generator or bool(via)),
                     fns=fns,
+                    generator_via=[] if generator else via,
+                    subjects=_subjects(n),
+                    repo_root="_repo_root" in _calls(n),
                 )
             )
     return rows
+
+
+def _inherited_tests(node, local, seen=None):
+    """The `test*` method names a class inherits from classes of its module."""
+    seen = set() if seen is None else seen
+    names = set()
+    for b in node.bases:
+        if isinstance(b, ast.Name) and b.id in local and b.id not in seen:
+            seen.add(b.id)
+            base = local[b.id]
+            names |= {m.name for m in _own_tests(base)} | set(_inherited_tests(base, local, seen))
+    return sorted(names) if names else []
 
 
 # ---------------------------------------------------------------------------------------------
@@ -348,58 +561,129 @@ def _fn_list(fns):
     return ", ".join(f"`{a}`" for _, a in fns)
 
 
-def decide(row, named, not_mirrored, case_fns, cli_modules, rust_fns, manual, shared):
-    verdict, evidence = _computed(row, named, not_mirrored, case_fns, cli_modules, rust_fns, shared)
-    entry = manual.get(f"{row['module']}::{row['cls']}")
-    if entry is None:
-        return verdict, evidence
-    return entry["verdict"], f"manual: {entry['reason']} (computed: {verdict}, {evidence})"
-
-
-def _computed(row, named, not_mirrored, case_fns, cli_modules, rust_fns, shared):
-    cls = row["cls"]
+def function_check(row, case_fns, cli_modules, rust_fns):
+    """Split the functions a class references into those with a parity case (`with_case`; `cli`
+    those credited only through the command-line rule), those ported with no case of their own
+    (`port_only`) and the rest (`uncovered`)."""
     with_case = [
         (m, a) for m, a in row["fns"]
         if a in case_fns or (a in CLI_ENTRY_POINTS and m in cli_modules)
     ]
+    cli = [(m, a) for m, a in with_case if a not in case_fns]
     port_only = [u for u in row["fns"] if u not in with_case and _rust_port(u[1], rust_fns)]
     uncovered = [u for u in row["fns"] if u not in with_case and u not in port_only]
-    row["uncovered"] = uncovered
+    return dict(with_case=with_case, cli=cli, port_only=port_only, uncovered=uncovered)
+
+
+def _covered_text(check):
+    text = "case: " + _fn_list(check["with_case"]) if check["with_case"] else ""
+    if check["port_only"]:
+        text += ("; " if text else "") + "ported, no own case: " + _fn_list(check["port_only"])
+    return text
+
+
+def _tiers(row, check):
+    """The optimistic tiers a function-covered verdict rests on (see the ledger's "Optimism")."""
+    tiers = []
+    if check["port_only"]:
+        tiers.append("ported, no own case")
+    if len(row["fns"]) == 1:
+        tiers.append("one function")
+    if row["fns"] and len(check["cli"]) == len(row["fns"]):
+        tiers.append("command-line rule only")
+    return tiers
+
+
+def decide(row, named, not_mirrored, case_fns, cli_modules, rust_fns, manual, shared):
+    verdict, evidence = _computed(row, named, not_mirrored, case_fns, cli_modules, rust_fns, shared)
+    key = f"{row['module']}::{row['cls']}"
+    entry = manual.get(key)
+    row["manual"] = entry is not None
+    if entry is None:
+        return verdict, evidence
+    if entry["verdict"] == "function-covered":
+        check = row["check"]
+        if not row["fns"] or check["uncovered"]:
+            missing = _fn_list(check["uncovered"]) or "it references no function of a ported module"
+            raise LedgerError(
+                f"{VERDICTS_PATH}: {key!r}: a manual function-covered verdict, but the function "
+                f"check fails: {missing}"
+            )
+        row["tiers"] = _tiers(row, check)
+        reason = f"{entry['reason']}; {_covered_text(check)}"
+    else:
+        row["tiers"] = []
+        reason = entry["reason"]
+    others = sorted(m for m in shared.get(row["cls"], ()) if m != row["module"])
+    if verdict == "mirrored" and others and entry["verdict"] != "mirrored":
+        computed = "mirrored by a name shared with " + ", ".join(f"`{m}`" for m in others)
+    else:
+        computed = f"{verdict}, {evidence}" if evidence else verdict
+    return entry["verdict"], f"manual: {reason} (computed: {computed})"
+
+
+def _computed(row, named, not_mirrored, case_fns, cli_modules, rust_fns, shared):
+    cls = row["cls"]
+    check = function_check(row, case_fns, cli_modules, rust_fns)
+    row["check"] = check
+    row["uncovered"] = check["uncovered"]
+    row["tiers"] = []
     if named.get(cls):
         text = "named in " + _cite(named[cls])
         others = sorted(m for m in shared.get(cls, ()) if m != row["module"])
         if others:
             text += " (the name is shared with " + ", ".join(f"`{m}`" for m in others) + ")"
         return "mirrored", text
+    if row["module"] == HARNESS_TEST_MODULE:
+        return "exempt-candidate", (
+            f"the Python test harness: tests `{SCRIPTS_DIR}/{HARNESS_MODULE}.py`'s own fixtures, "
+            "which the port does not replace"
+        )
     cat = row["category"]
     if cat in ("generator", "backlog", "retention"):
         component = {"generator": "the bundle generator", "backlog": "workflow_backlog",
                      "retention": "workflow_retention"}[cat]
+        if cat == "generator" and row["generator_via"]:
+            component += " (run through the helpers " + ", ".join(
+                f"`{h}`" for h in row["generator_via"][:MAX_CITED]
+            ) + (" and more" if len(row["generator_via"]) > MAX_CITED else "") + ")"
         return "not-ported", component
+    uncovered = check["uncovered"]
     if uncovered and all(
         m == "workflow_fingerprint"
         and (a in FINGERPRINT_GENERATOR_HALF or a.startswith(FINGERPRINT_GENERATOR_HALF_PREFIXES))
         for m, a in uncovered
     ):
         return "not-ported", "the fingerprint generator half: " + _fn_list(uncovered)
-    if cat == "doc-text":
-        return "exempt-candidate", "doc-text: checks command or document text"
-    if cat == "live-repo":
-        return "exempt-candidate", "live-repo: reads this repository's own history"
-    if row["module"] == "workflow_test_harness_test.py":
-        return "exempt-candidate", "tests the Python test harness itself"
     if row["fns"] and not uncovered:
-        text = "case: " + _fn_list(with_case) if with_case else ""
-        if port_only:
-            text += ("; " if text else "") + "ported, no own case: " + _fn_list(port_only)
-        return "function-covered", text
+        row["tiers"] = _tiers(row, check)
+        return "function-covered", _covered_text(check)
+    calls_ported = bool(check["with_case"] or check["port_only"])
     note = []
+    if cat == "doc-text" and not calls_ported and row["subjects"]:
+        trigger = DOC_NAME.search(cls).group(0)
+        shown = row["subjects"][:MAX_CITED]
+        subjects = ", ".join(s if s == "the command files" else f"`{s}`" for s in shown)
+        more = len(row["subjects"]) - len(shown)
+        subjects += f" (+{more} more)" if more > 0 else ""
+        return "exempt-candidate", (
+            f"command or document text (the name contains `{trigger}`): reads {subjects}; "
+            "calls no ported function"
+        )
+    if cat == "live-repo" and not calls_ported and row["repo_root"]:
+        return "exempt-candidate", (
+            "this repository's own history: runs against `_repo_root()`; calls no ported function"
+        )
     if uncovered:
         note.append("no parity case: " + _fn_list(uncovered))
     else:
         note.append("references no function of a ported module")
+    if cat in ("doc-text", "live-repo"):
+        note.append(f"a {cat} name, but " + (
+            "it calls a ported function" if calls_ported else "no subject found in its body"
+        ))
     if not_mirrored.get(cls):
-        note.append("listed as not mirrored in " + _cite(not_mirrored[cls]))
+        note.append("named only negatively in " + _cite(not_mirrored[cls]))
     return "needs-verdict", "; ".join(note)
 
 
@@ -452,39 +736,110 @@ def _summary(rows, key, values, title):
     return out
 
 
-def render(rows):
+def _optimism(rows):
+    fc = [r for r in rows if r["verdict"] == "function-covered"]
+
+    def tier(name):
+        return [r for r in fc if name in r["tiers"]]
+
+    via = [r for r in rows if r["generator_via"] and r["verdict"] == "not-ported"]
+    via_mirrored = [r for r in rows if r["generator_via"] and r["verdict"] == "mirrored"]
+    partly = [r for r in rows if r["manual"] and "partly mirrored" in r["evidence"]]
+    cli_only = tier("command-line rule only")
+    return [
+        "## Optimism",
+        "",
+        f"Read `function-covered`'s total ({_cell(fc)} classes / tests) as an upper bound. Each",
+        "row names the tier it rests on; the counts (classes / tests, a class can be in more than",
+        "one):",
+        "",
+        "| tier | classes / tests |",
+        "|---|---|",
+        f"| rests partly on a function ported with no case of its own (\"ported, no own case\") "
+        f"| {_cell(tier('ported, no own case'))} |",
+        f"| references one function only | {_cell(tier('one function'))} |",
+        f"| credited only through the command-line rule (`main`, `run`) | {_cell(cli_only)} |",
+        "",
+        "- Command-line rule only: "
+        + (", ".join(f"`{r['module']}::{r['cls']}`" for r in cli_only) or "none") + ".",
+        f"- Classes whose helpers run the unported bundle generator are `not-ported`, not",
+        f"  `function-covered`: {_cell(via)} classes / tests found through the test module's and",
+        "  the harness's helper functions (a helper is matched by name, so a lower bound of the",
+        "  classes that need the generator, and an upper bound of those that run it).",
+        f"- {_cell(via_mirrored)} `mirrored` classes / tests build their fixtures through such a",
+        "  helper; their verdict rests on the port documents' positive statement.",
+        f"- Partly mirrored (a manual verdict): {_cell(partly)} classes / tests; the reason names",
+        "  the part that waits.",
+        "",
+    ]
+
+
+def inherited_only():
+    """(module, class, inherited test runs) of the classes outside the universe."""
+    out = []
+    collect_classes(module_defs(), out)
+    return out
+
+
+def render(rows, inherited=None):
+    if inherited is None:
+        inherited = inherited_only()
     modules = sorted({r["module"] for r in rows})
+    inh_runs = sum(n for _, _, n in inherited)
     lines = [
         "# Test-coverage ledger: the frozen Python test classes against the Rust port",
         "",
         "> GENERATED by `rust/coverage/ledger.py` from `scripts/*_test.py`, the parity cases, the Rust",
         "> sources and port documents, and the manual verdicts in `rust/coverage/verdicts.toml`. Do not",
-        "> edit by hand: run `python3 rust/coverage/ledger.py --write`. `rust/coverage/test_ledger.py`",
-        "> fails when this file is stale.",
+        "> edit by hand: run `python3 rust/coverage/ledger.py --write` (`--check` exits 1 when this",
+        "> file is stale). `python3 -m unittest discover -s rust/coverage -p 'test_*.py'` fails when it",
+        "> is stale. Every port pull request that names a Python test class in a port document or a",
+        "> Rust source, adds or removes a parity case, or changes `verdicts.toml` must regenerate it",
+        "> in the same pull request. The freshness test is not wired into CI yet.",
         "",
-        "**What this ledger is not.** The owner has not yet decided what \"covered\" means for cutover",
-        "criterion (c) (Q-O5): whether D-004's per-public-function coverage counts, and which",
-        "exemptions (command and document text, live-repository tests, Python against older Python, the",
-        "test harness's own tests) apply. The ledger records evidence per test class. It does not",
-        "declare the criterion met, and a verdict below is not an owner decision.",
+        "**The criterion (Q-O5 = A, owner, 2026-12-11).** Cutover criterion (c) is function-level",
+        "coverage (D-004: every public function of a ported module has a parity case) plus this",
+        "class ledger, with exemptions that state their reason. Under it a verdict means:",
+        "",
+        "- `mirrored`: a port document, port tool or Rust source says positively that the class's",
+        "  scenarios are mirrored (cited); it counts as covered.",
+        "- `function-covered`: every function of a ported module the class references has a parity",
+        "  case or is ported (D-004); it counts as covered under the function-level arm, read with",
+        "  the \"Optimism\" section below.",
+        "- `not-ported`: the class needs a component the port has not reached (the bundle generator,",
+        "  `workflow_backlog`, `workflow_retention`, the fingerprint generator half); it stays open",
+        "  until that component's slice lands and the class is re-verdicted.",
+        "- `exempt-candidate`: the class checks something the port does not replace (command or",
+        "  document text, this repository's own history, the Python test harness, a comparison of",
+        "  Python with an older Python release). It becomes an exemption only once its",
+        "  class-specific reason is confirmed; until then it is open.",
+        "- `needs-verdict`: no rule applies; it must reach zero before the criterion is met.",
+        "",
+        "The ledger records the evidence per test class. It does not declare the criterion met, and",
+        "a computed verdict is not an owner decision.",
         "",
         "## Method",
         "",
         "- **Universe:** every top-level class with `test*` methods (own methods, not inherited) in the",
         "  `scripts/*_test.py` modules.",
-        "- **Category** (by class name and body): `generator` (names `prepare-ai-review.sh`), `backlog`",
-        "  and `retention` (named so or referencing those modules), `doc-text` (Command, Conformance,",
-        "  Wording, Text, Document, ... in the name), `live-repo` (RealRepository, Live, RealMilestone),",
-        "  else `behaviour`.",
+        "- **Category** (a hint from the class name, module and body; the verdict decides):",
+        "  `generator` (names `prepare-ai-review.sh`, or calls a helper that runs it), `backlog` and",
+        "  `retention` (named so or referencing those modules), `live-repo` (a `*_demo_test.py`",
+        "  module, or RealRepository, RealMilestone or a trailing Live in the name), `doc-text`",
+        "  (Command, Conformance, Wording, Text, Document, ... in the name), else `behaviour`.",
         "- **Verdict**, first match wins:",
-        "  1. a manual verdict (`rust/coverage/verdicts.toml`, with a reason; the computed one is kept",
-        "     in the evidence);",
+        "  1. a manual verdict (`rust/coverage/verdicts.toml`, with a class-specific reason; the",
+        "     computed one is kept in the evidence). A manual `function-covered` still passes the",
+        "     function check of rule 5, or the generator fails;",
         "  2. `mirrored`: the class name appears in a git-tracked `.rs`, `.md`, `.py` or `.toml` file",
         "     under " + ", ".join(f"`{p}/`" for p in EVIDENCE_ROOTS) + " (the cases and this ledger",
-        "     excluded), outside a \"Not mirrored, and why:\" list;",
-        "  3. `not-ported`: a generator, backlog or retention class, or a class whose only functions",
+        "     excluded) in a positive sentence: not inside a \"Not mirrored, and why:\" list, and not",
+        "     in a sentence (a source file's line) with one of these phrases, case ignored: "
+        + ", ".join(f"\"{p}\"" for p in NEGATIVE_PHRASES) + ";",
+        "  3. `exempt-candidate`: a class of `" + HARNESS_TEST_MODULE + "` (the Python test",
+        "     harness's own tests, by module);",
+        "  4. `not-ported`: a generator, backlog or retention class, or a class whose only functions",
         "     without a case are the fingerprint generator half;",
-        "  4. `exempt-candidate`: doc-text, live-repo, or the test harness's own tests;",
         "  5. `function-covered`: every function of a ported module the class body references as",
         "     `alias.function` has a parity function case, matched by name (the case's Python function,",
         "     its wrapper name less the slice prefix, or its Rust op's last segment; `main` and `run`",
@@ -492,17 +847,26 @@ def render(rows):
         "     its own but a Rust function of the same name (leading underscores dropped, at least",
         f"     {MIN_STRIPPED_NAME} characters left) counts as ported under D-004's slice exit, and is",
         "     listed apart as \"ported, no own case\";",
-        "  6. `needs-verdict`: none of the above.",
+        "  6. `exempt-candidate` by name: a doc-text class that calls no ported function and whose",
+        "     body names what it reads (Markdown files, the command files), or a live-repo class that",
+        "     calls no ported function and runs against `_repo_root()`. The reason names the trigger",
+        "     and the subject. A class that calls a ported function is never exempted by its name;",
+        "  7. `needs-verdict`: none of the above.",
         "- **Known limits of `function-covered`:** it says the class's functions are ported, not that",
         "  the class's scenarios are mirrored, and it matches by name across modules (both optimistic).",
         "  It reads the class body only, not the test module's helpers or base classes, nor functions",
         "  patched or named in strings: a class working through helpers shows \"references no",
         "  function of a ported module\" (pessimistic) or misses a helper's unported function",
-        "  (optimistic).",
-        "- **Known limits of `mirrored`:** a mention outside a \"Not mirrored\" list counts, whatever",
-        "  the sentence says (\"waits for slice P9\", \"its other half is ...\"), and names are matched",
-        "  without their module: a name two modules share is flagged in the evidence.",
+        "  (optimistic; the bundle generator is the exception, followed through helpers).",
+        "- **Known limits of `mirrored`:** the negative phrases are a short, fixed list, so a sentence",
+        "  worded otherwise (\"its other half is ...\") still counts, and names are matched without",
+        "  their module: a name two modules share is flagged in the evidence.",
+        f"- **Inherited tests:** {len(inherited)} classes have no `test*` method of their own and",
+        f"  rerun {inh_runs} inherited tests (outside the universe, so the totals below are not",
+        "  every executed test): "
+        + ", ".join(f"`{c}` ({n})" for _, c, n in inherited) + ".",
         "",
+        *_optimism(rows),
         "## Summary by module",
         "",
         *_summary([dict(r, m=_short(r["module"])) for r in rows], "m",
@@ -529,8 +893,11 @@ def render(rows):
                   "|---|---|---|---|---|"]
         for r in rows:
             if r["module"] == m:
+                evidence = r["evidence"]
+                if r["tiers"]:
+                    evidence += " [tier: " + ", ".join(r["tiers"]) + "]"
                 lines.append(f"| `{r['cls']}` | {r['tests']} | {r['category']} | {r['verdict']} "
-                             f"| {r['evidence']} |")
+                             f"| {evidence} |")
         lines.append("")
     return "\n".join(lines).rstrip("\n") + "\n"
 

@@ -1,13 +1,22 @@
 # Manual verdicts for the test-coverage ledger (docs/rust-port/COVERAGE.md).
 #
-# Key: "<module>::<class>". Each entry overrides the computed verdict and needs a one-line reason
-# (no "|"). `verdict` is one of: mirrored, function-covered, not-ported, exempt-candidate,
-# needs-verdict. A key naming a class that no longer exists fails the generator and the freshness
-# test. These are evidence notes, not owner decisions (Q-O5).
+# Q-O5 = A (owner, 2026-12-11): cutover criterion (c) is function-level coverage (D-004) plus the
+# class ledger, with exemptions that state their reason. These entries record evidence for it:
+# an `exempt-candidate` here becomes an exemption only once its class-specific reason is
+# confirmed, and a `needs-verdict` must reach zero.
+#
+# Key: "<module>::<class>". Each entry overrides the computed verdict and needs a one-line,
+# class-specific reason (no "|"): what the class checks, never a name rule. `verdict` is one of:
+# mirrored, function-covered, not-ported, exempt-candidate, needs-verdict. A manual
+# `function-covered` still passes the function check (every function the class references has a
+# parity case or is ported), or the generator fails. A key naming a class that no longer exists
+# fails the generator and the freshness test.
+
+# -- Release comparisons and name collisions.
 
 ["workflow_gate_policy_test.py::TestAllHumanEquivalence"]
 verdict = "function-covered"
-reason = "not the protocol class of that name the port documents cite (their line numbers are workflow_protocol_test.py's); its wp.run, wp.state_identity and gate-policy functions have parity cases"
+reason = "not the protocol class of that name the port documents cite (their line numbers are workflow_protocol_test.py's); it calls wp.run and wp.state_identity and runs the adoption and floor through the module's PolicyRepo helpers"
 
 ["workflow_protocol_test.py::TestAllHumanEquivalence"]
 verdict = "mirrored"
@@ -20,3 +29,55 @@ reason = "slice P9b mirrors its scenarios on the current side; its comparison wi
 ["workflow_protocol_test.py::TestUpdateSimulation27To28"]
 verdict = "mirrored"
 reason = "slice P9b's update family mirrors both configurations after the update; the 2.7.0 module's own reads are Python against older Python (P9b's Not mirrored list)"
+
+["workflow_protocol_test.py::TestRaisingConditions"]
+verdict = "mirrored"
+reason = "partly mirrored: its raising mechanism (P5a) and P5f decisions are mirrored by the cases (PROTOCOL.md); its patched-function tests wait, since Python's _fn patching has no Rust counterpart (PROTOCOL.md, slice P5e's Waiting list)"
+
+# -- This repository's own history (the two demo suites).
+
+["workflow_fingerprint_demo_test.py::TestAgainstRealRepository"]
+verdict = "exempt-candidate"
+reason = "this repository's own history: computes the plan- and implementation-stage review content ids of workflow-v2-1-core at its real base and completion commits"
+
+["workflow_fingerprint_demo_test.py::TestImplementationStageAgainstRealRepository"]
+verdict = "exempt-candidate"
+reason = "this repository's own history: classifies the real changed-file diff of the WF0, WF1a and WF1b commits since workflow-v2-1-core's base commit"
+
+["workflow_state_demo_test.py::TestAgainstRealRepository"]
+verdict = "exempt-candidate"
+reason = "this repository's own history: discovers workflow-v2-1-core's real trailers, checkpoints and approval commits, and validates the real config, registry and state files"
+
+["workflow_state_demo_test.py::TestLegacyImportAgainstRealMilestone8"]
+verdict = "exempt-candidate"
+reason = "this repository's own history: Milestone 8's integrated history and its backfilled approved_review_content_id in WORKFLOW_STATE.json"
+
+["workflow_state_demo_test.py::TestLegacyPromotionAgainstRealMilestone8"]
+verdict = "exempt-candidate"
+reason = "this repository's own history: promotes the real dormant milestone-8 entry of WORKFLOW_STATE.json as of the current commit"
+
+["workflow_state_demo_test.py::TestCheckpointOriginationAgainstRealRepository"]
+verdict = "exempt-candidate"
+reason = "this repository's own history: the real v2-1-dry-run S-CP3 origination defect (commits 8f8d878 and 25246a5) and the claims around it"
+
+["workflow_state_demo_test.py::TestReconciliationTableLedgerStatusAgreement"]
+verdict = "exempt-candidate"
+reason = "this repository's own history: the committed workflow-v2-1-core ledger-status JSON against the live plan's reconciliation table, and its evidence ids under the pinned runner"
+
+["workflow_state_demo_test.py::TestCheckpointReachabilityConformanceLive"]
+verdict = "exempt-candidate"
+reason = "this repository's own history: checkpoint reachability conformance of workflow-v2-1-core at the live HEAD"
+
+["workflow_state_demo_test.py::TestReviewSubjectDeclarationsLive"]
+verdict = "exempt-candidate"
+reason = "this repository's own history: the review-subject declarations of the fourteen real command files at the live HEAD"
+
+# -- Checks of the Python sources or of command and document text.
+
+["workflow_integration_test.py::TestDemoTestNoLiveAnchorStaticConformance"]
+verdict = "exempt-candidate"
+reason = "the Python test sources: a static lint that no call site in the two *_demo_test.py files passes a live HEAD to five functions (inspect.signature); it runs none of them"
+
+["workflow_integration_test.py::TestRetiredScopedRemediationLeavesNoLiveSurface"]
+verdict = "exempt-candidate"
+reason = "command and document text: the command files, CLAUDE.md and three docs/ai-workflow pages name the retired /accept-scoped-remediation only as retired, and workflow_state keeps none of its retired helpers"

@@ -90,6 +90,118 @@ class TestNotMirroredLists(unittest.TestCase):
         self.assertEqual({w for w in yes if w.startswith("Test")}, {"TestA", "TestE", "TestF"})
         self.assertEqual({w for w in no if w.startswith("Test")}, {"TestB", "TestC", "TestD"})
 
+    def test_a_name_in_a_negative_sentence_is_not_evidence(self):
+        text = "\n".join([
+            "`TestA` is mirrored by the cases. Waiting: `TestB`'s guard half",
+            "(the commands' guards). Left for later slices: `TestC` (it patches",
+            "`_fn`, which has no Rust counterpart), e.g. `TestD`.",
+            "",
+            "Command execution in `TestE` and `TestF` remain outside this slice's",
+            "decision corpus. The cases mirror `TestG`.",
+            "",
+            "- `TestH` waits for slice P9.",
+            "- `TestI`: its other rows.",
+        ])
+        yes, no = ledger._markdown_split(text)
+        self.assertEqual({w for w in yes if w.startswith("Test")}, {"TestA", "TestG", "TestI"})
+        self.assertEqual({w for w in no if w.startswith("Test")},
+                         {"TestB", "TestC", "TestD", "TestE", "TestF", "TestH"})
+
+    def test_a_source_line_is_one_sentence(self):
+        yes, no = ledger._source_split("# mirrors TestA\n# TestB is not mirrored\n")
+        self.assertIn("TestA", yes)
+        self.assertNotIn("TestB", yes)
+        self.assertIn("TestB", no)
+
+    def test_every_negative_phrase_is_lower_case(self):
+        for p in ledger.NEGATIVE_PHRASES:
+            self.assertEqual(p, p.lower())
+            self.assertTrue(ledger.is_negative(f"`TestX` {p.upper()} here"))
+
+
+def _row(cls, fns=(), category="behaviour", subjects=(), module="workflow_x_test.py"):
+    return dict(module=module, cls=cls, tests=1, category=category, fns=list(fns),
+                generator_via=[], subjects=list(subjects), repo_root=False)
+
+
+class TestComputedVerdicts(unittest.TestCase):
+    CASES = {"ported_fn"}
+
+    def _decide(self, row, manual=None):
+        return ledger.decide(row, {}, {}, self.CASES, set(), {"port_only_fn"}, manual or {}, {})
+
+    def test_a_doc_text_name_calling_a_ported_function_is_not_exempted(self):
+        row = _row("TestFooCommand", [("workflow_state", "ported_fn")], "doc-text", ["a.md"])
+        self.assertEqual(self._decide(row)[0], "function-covered")
+
+    def test_a_doc_text_name_with_an_unported_function_needs_a_verdict(self):
+        row = _row("TestFooCommand", [("workflow_state", "ported_fn"), ("workflow_state", "gone")],
+                   "doc-text", ["a.md"])
+        verdict, evidence = self._decide(row)
+        self.assertEqual(verdict, "needs-verdict")
+        self.assertIn("calls a ported function", evidence)
+
+    def test_a_doc_text_exemption_names_its_trigger_and_subject(self):
+        row = _row("TestFooCommand", (), "doc-text", ["the command files", "a.md"])
+        verdict, evidence = self._decide(row)
+        self.assertEqual(verdict, "exempt-candidate")
+        self.assertIn("`Command`", evidence)
+        self.assertIn("`a.md`", evidence)
+
+    def test_a_doc_text_name_with_no_subject_needs_a_verdict(self):
+        row = _row("TestFooCommand", (), "doc-text", ())
+        self.assertEqual(self._decide(row)[0], "needs-verdict")
+
+    def test_a_live_name_without_the_repository_root_needs_a_verdict(self):
+        row = _row("TestFooLive", (), "live-repo")
+        self.assertEqual(self._decide(row)[0], "needs-verdict")
+
+    def test_the_tiers_of_a_function_covered_row(self):
+        row = _row("TestFoo", [("workflow_state", "port_only_fn")])
+        self.assertEqual(self._decide(row)[0], "function-covered")
+        self.assertEqual(row["tiers"], ["ported, no own case", "one function"])
+
+    def test_a_manual_function_covered_verdict_runs_the_function_check(self):
+        manual = {"workflow_x_test.py::TestFoo": dict(verdict="function-covered", reason="r")}
+        ok = _row("TestFoo", [("workflow_state", "ported_fn")])
+        self.assertEqual(self._decide(ok, manual)[0], "function-covered")
+        for fns in ([("workflow_state", "gone")], []):
+            with self.assertRaisesRegex(ledger.LedgerError, "function check fails"):
+                self._decide(_row("TestFoo", fns), manual)
+
+
+class TestGeneratorHelpers(unittest.TestCase):
+    SOURCE = """
+def _gen(repo):
+    run(["bash", "scripts/prepare-ai-review.sh", "base", "plan"])
+
+def copy_scripts(d):
+    for name in ("prepare-ai-review.sh",):
+        pass
+
+class Fixture:
+    def reach(self):
+        return _gen(self.repo)
+
+class TestUses(unittest.TestCase):
+    def test_x(self):
+        Fixture().reach()
+
+class TestLocal(unittest.TestCase):
+    def test_x(self):
+        reach = lambda: None
+        copy_scripts("d")
+"""
+
+    def test_a_helper_chain_that_runs_the_generator_is_found(self):
+        import ast
+        tree = ast.parse(self.SOURCE)
+        gen = ledger.generator_helpers(tree, {})
+        self.assertEqual(gen, {"_gen", "reach"})
+        classes = {n.name: n for n in tree.body if isinstance(n, ast.ClassDef)}
+        self.assertEqual(ledger._helper_calls(classes["TestUses"]) & gen, {"reach"})
+        self.assertEqual(ledger._helper_calls(classes["TestLocal"]) & gen, set())
+
 
 if __name__ == "__main__":
     unittest.main()
