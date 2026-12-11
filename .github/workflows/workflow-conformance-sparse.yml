@@ -4,7 +4,8 @@
 # checkout excludes that corpus, which none of the conformance suites reads.
 #
 # Keep this workflow identical to the managed file apart from this header, the
-# workflow name, concurrency group prefix, job ID, checkout inputs, and the
+# workflow name, concurrency group prefix, job ID, checkout inputs (sparse
+# checkout and persist-credentials: false), and the
 # repository's standard contents: read permissions. The anti-drift test in
 # tools/release/release_test.py enforces these differences.
 
@@ -32,6 +33,7 @@ jobs:
             /*
             !/rust/parity/cases/
           sparse-checkout-cone-mode: false
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

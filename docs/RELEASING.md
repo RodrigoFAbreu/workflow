@@ -130,19 +130,27 @@ The repository-owned workflows and the managed `workflow-conformance.yml` are:
 | `tests.yml` | `Tests` | tests and checks only: every check of the release source and of the installation ("What CI checks" below). Reusable (`workflow_call`) and runnable by itself (`workflow_dispatch`, which runs everything and reports no required check) |
 | `build-and-publish.yml` | `Build and publish` | building and publishing only: the release gate and the release job ("The release job" below). Reusable and runnable by itself on `main` (`workflow_dispatch`), both with the inputs `validated` (set only by `ci.yml`) and `dry-run` |
 | `pr-title.yml` | `PR title` | the required `Conventional Commit title` check |
-| `workflow-conformance.yml` | `Workflow conformance` | the installation's suites, reported as `workflow-conformance`. Managed by the Workflow release |
+| `workflow-conformance.yml` | `Workflow conformance` | the installation's suites, reported as `workflow-conformance`. Managed by the Workflow release: never edited here |
 | `workflow-conformance-sparse.yml` | `Workflow conformance (sparse checkout)` | the same suites, reported as `workflow-conformance-sparse`. Repository-owned and checked against the managed workflow by `release_test.py` |
 
 Sparse checkout omits `rust/parity/cases/` from the per-suite checkout copies
 in the runner's temporary directory, shortening cleanup after the job. During
 the Rust port conformance is advisory (docs/rust-port/DECISIONS.md, D-014), so
-no ruleset change is needed: once `workflow-conformance-sparse` has passed on
-`main`, disable `Workflow conformance` in the repository's Actions settings.
+no ruleset change is needed. Disable `Workflow conformance` in the
+repository's Actions settings only when all of these hold: the merge tooling
+and the D-014 `severe-hotfix` practice accept `workflow-conformance-sparse`;
+both workflows have passed on the same `main` commit; and their step
+summaries (every suite and the acceptance coverage) agree.
 Where a conformance check is required (at cutover, and for a `severe-hotfix`
 pull request), it is `workflow-conformance-sparse` while the managed workflow
 is disabled. At cutover the managed workflow takes the same sparse checkout, is
 re-enabled and passes once on `main`, the required check returns to
 `workflow-conformance`, and this repository-owned copy is removed.
+
+A pull request that installs a Workflow release which changes
+`workflow-conformance.yml` must update `workflow-conformance-sparse.yml` to
+match it in the same pull request. `SparseConformanceWorkflowTest` fails until
+it does.
 
 `changes` answers two booleans. `python` is true unless a pull request changes
 only `rust/` and `docs/rust-port/`; `rust` is true when it changes `rust/`,

@@ -630,6 +630,7 @@ class SparseConformanceWorkflowTest(unittest.TestCase):
         "            /*\n"
         "            !/rust/parity/cases/\n"
         "          sparse-checkout-cone-mode: false\n"
+        "          persist-credentials: false\n"
     )
     CHANGES = (
         ("name: Workflow conformance\n", "name: Workflow conformance (sparse checkout)\n"),
