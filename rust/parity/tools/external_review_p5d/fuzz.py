@@ -23,10 +23,9 @@ most 20,000. Families:
   `implementation` and near misses) and row predicates at the slice's rows (and, at a rate, rows 6,
   9 and 16, outside the shim's domain: both sides raise the same `ValueError`).
 
-The oracle is exact (P5a's): the Python side runs with every row `PENDING_ROWS` lists (read from
-`protocol_rows.rs`) patched to raise the registry's `NotImplementedError`, so every Rust frame must
-equal that patched Python frame byte for byte; whenever Rust answers JSON, the unpatched Python must
-give the same frame too. Run it under the D-013 memory cap, wrapped in `timeout`.
+The oracle is exact: every catalogue row is ported (slice P5f ported the last), so every Rust
+frame must equal the frozen Python frame byte for byte.
+Run it under the D-013 memory cap, wrapped in `timeout`.
 Usage: fuzz.py FAMILY N SEED"""
 import json, os, pathlib, random, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -48,22 +47,6 @@ fam, N, seed = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 assert N <= 20000
 rnd = random.Random(seed)
 STATE = ws.DEFAULT_STATE_PATH.as_posix()
-PENDING = dict(re.findall(r'\("([0-9a-z]+)", "(P5[a-z0-9-]+)"\)',
-                         (REPO / "rust/crates/workflow-core/src/protocol_rows.rs").read_text()))
-assert PENDING and set(PENDING) <= set(p.ROWS_BY_ID), sorted(PENDING)
-ORIGINAL = {rid: p.ROWS_BY_ID[rid].predicate for rid in PENDING}
-
-
-def patch_pending(on):
-    for rid, slice_ in PENDING.items():
-        if on:
-            def raiser(ctx, rid=rid, slice_=slice_):
-                raise NotImplementedError(f"workflow_protocol._row_{rid} is not ported (step 6, slice {slice_})")
-            p.ROWS_BY_ID[rid].predicate = raiser
-        else:
-            p.ROWS_BY_ID[rid].predicate = ORIGINAL[rid]
-
-
 TMP = pathlib.Path(tempfile.mkdtemp(prefix="fuzz-p5d-"))
 HOME = TMP / "home"
 HOME.mkdir()
@@ -364,14 +347,13 @@ def gen_steps():
 
 
 GEN = {"decide": gen_decide, "steps": gen_steps}[fam]
-bad, kinds, unported = [], {}, 0
+bad, kinds = [], {}
 
 
 def flush(batch):
-    global unported
     with ThreadPoolExecutor(4) as ex:
         got = list(ex.map(lambda b: rsframe(b[1], b[2], b[3], str(b[4])), batch))
-    for (fn, op, args, kwargs, root, want, want_real), rs in zip(batch, got):
+    for (fn, op, args, kwargs, root, want), rs in zip(batch, got):
         head = want.split(b"\n", 1)
         body = head[1] if len(head) > 1 else b""
         m = re.search(rb'"row":"([0-9a-z]+)"', body) if head[0] == b"#json" and fam == "decide" else None
@@ -384,25 +366,15 @@ def flush(batch):
                      "tgate:%s" % st["tgate"].get("cause") if "tgate" in st else
                      "%s:%s" % next(iter(st.items())) if isinstance(next(iter(st.values())), bool) else next(iter(st)))
                 kinds[k.encode()] = kinds.get(k.encode(), 0) + 1
-        if want != want_real:
-            unported += 1
         if rs != want:
             bad.append(("exact", op, args, kwargs, want[:400], rs[:400]))
-        elif rs.startswith(b"#json") and rs != want_real:
-            bad.append(("decided where Python differs", op, args, kwargs, want_real[:400], rs[:400]))
 
 
 try:
     batch = []
     for _ in range(N):
         fn, op, args, kwargs, root = GEN()
-        patch_pending(True)
-        try:
-            want = pyframe(fn, args, kwargs)
-        finally:
-            patch_pending(False)
-        want_real = pyframe(fn, args, kwargs)
-        batch.append((fn, op, args, kwargs, root, want, want_real))
+        batch.append((fn, op, args, kwargs, root, pyframe(fn, args, kwargs)))
         if len(batch) >= 100:
             flush(batch)
             for b in batch:
@@ -414,8 +386,7 @@ try:
 finally:
     harness.restore_permissions(TMP)
     shutil.rmtree(TMP, ignore_errors=True)
-print(fam, "inputs", N, "seed", seed, "past the boundary (patched Python differs from the real one)", unported,
-      "mismatches", len(bad))
+print(fam, "inputs", N, "seed", seed, "mismatches", len(bad))
 print("outcome kinds:", {k.decode("utf-8", "replace")[:60]: v for k, v in sorted(kinds.items())})
 for b in bad[:5]:
     print(b)

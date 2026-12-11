@@ -1,0 +1,41 @@
+{
+  "id": "protocol-p9a-cli-apply-1-row-36-unchanged-snapshot-revision-absent",
+  "description": "apply-1-row-36-unchanged-snapshot-revision-absent",
+  "cwd_tree": true,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "base\n",
+        "files": {
+          "base.txt": "base\n"
+        }
+      }
+    ],
+    "untracked": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"active_work_item_id\": \"wi\",\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_type\": \"process\",\n      \"work_item_kind\": \"process\",\n      \"work_item_id\": \"wi\",\n      \"parent_work_item_id\": null,\n      \"governing_workflow_version\": \"1\",\n      \"phase\": \"APPLYING_REVIEW_FEEDBACK\",\n      \"checkpoints\": {},\n      \"plan_review_stages\": null,\n      \"plan_revision\": 1,\n      \"state_revision\": 1,\n      \"base_commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n      \"implementation_revision\": 1\n    }\n  }\n}\n"
+    }
+  },
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "reconcile",
+      "--decision",
+      ".ai-review/decision.json"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-protocol-cli",
+      "reconcile",
+      "--decision",
+      ".ai-review/decision.json"
+    ]
+  },
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

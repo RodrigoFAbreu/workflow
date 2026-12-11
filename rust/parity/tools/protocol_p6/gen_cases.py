@@ -11,8 +11,8 @@ from pathlib import Path
 import tempfile
 
 from common import (
-    BASE, CONFIG, IDENTITY, LOCK, PENDING, PUBLISHED, REJECTED, REPO_FIXTURE, STATE, VERSIONS,
-    config, decision, dumps, gp, harness, in_directory, item, pending_rows, protocol, put, slug, state, ws,
+    BASE, CONFIG, IDENTITY, LOCK, PUBLISHED, REJECTED, REPO_FIXTURE, STATE, VERSIONS,
+    config, decision, dumps, harness, item, protocol, put, slug, state, ws,
 )
 
 PREFIX = "protocol-p6-"
@@ -396,37 +396,19 @@ def reconcile_cases(out):
         state(wi=item("AWAITING_PLAN_APPROVAL", plan_review_binding=PUBLISHED)))
     add("validation-input-wrong-disposition", decision("14a", "AWAITING_PLAN_APPROVAL") | {"disposition": "automatic"})
 
-    # Probe current real row chains, including guard 6. Every successful extension is emitted under
-    # a stable id when a previously pending chain becomes runnable. Marker and clean variants are
-    # both kept so a row landing does not remove a guard-path case.
-    with tempfile.TemporaryDirectory(prefix="p6-pairs-") as tmp:
-        root = Path(tmp)
-        for marker in (False, True):
-            if marker:
-                for rel, content in REJECTED.items():
-                    put(root, rel, content)
-            for phase, version in product(sorted(ws.KNOWN_PHASES), VERSIONS):
-                st = state(wi=item(phase, version))
-                put(root, STATE, dumps(st))
-                gp.clear_caches()
-                with in_directory(root), pending_rows():
-                    try:
-                        protocol.decide(Path("."), st, "wi")
-                    except NotImplementedError as e:
-                        if "is not ported (step 6, slice" not in str(e):
-                            raise
-                        continue
-                    except Exception:
-                        # Some landed rows require richer fixtures. A refusal here still has a
-                        # parity case when reconcile reaches it on this structurally valid state.
-                        pass
-                tag = "marker" if marker else "clean"
-                add(f"pair-{slug(phase)}-{slug(version)}-{tag}", normal, st, files=REJECTED if marker else None)
-                for row in protocol.CATALOGUE:
-                    if row.action_id not in protocol.EDGES or row.no_item or not row.covers(phase, version):
-                        continue
-                    add(f"pair-{slug(phase)}-{slug(version)}-{tag}-same-row-{row.row_id}",
-                        decision(row.row_id, phase, version), st, files=REJECTED if marker else None)
+    # Every (phase, version) pair, with a clean tree and with a REJECTED marker, so the guard paths
+    # (guard 6 included) and every row chain are reached. Since slice P5f every catalogue row is
+    # ported, so every pair is runnable; the pair ids are stable.
+    for marker in (False, True):
+        for phase, version in product(sorted(ws.KNOWN_PHASES), VERSIONS):
+            st = state(wi=item(phase, version))
+            tag = "marker" if marker else "clean"
+            add(f"pair-{slug(phase)}-{slug(version)}-{tag}", normal, st, files=REJECTED if marker else None)
+            for row in protocol.CATALOGUE:
+                if row.action_id not in protocol.EDGES or row.no_item or not row.covers(phase, version):
+                    continue
+                add(f"pair-{slug(phase)}-{slug(version)}-{tag}-same-row-{row.row_id}",
+                    decision(row.row_id, phase, version), st, files=REJECTED if marker else None)
 
     checkpoints(out, add)
 
@@ -628,7 +610,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     for generate in (validation, reads, proofs, result_and_classifier, reconcile_cases, gates_and_wiring, cli_and_op):
         generate(out)
-    print(f"{len(list(out.glob(PREFIX + '*')))} cases; {len(PENDING)} pending rows")
+    print(f"{len(list(out.glob(PREFIX + '*')))} cases")
 
 
 if __name__ == "__main__":

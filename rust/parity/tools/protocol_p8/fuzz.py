@@ -8,11 +8,9 @@ harness's hermetic environment. Compared: the envelope line, the exit status, an
 names and near misses, every option and prefixes of it, `=`-joined forms, `--`, `-`, `-h`, the
 major values (Unicode digits, underscores, blanks, signs, big numbers) and root spellings, plus
 random printable text. No argument holds a NUL (argv cannot) or a lone surrogate
-(`DIV-NONUTF8-ARGV`). An input whose Rust answer is the `NotImplementedError` of an operation not
-ported yet (`next-action`, `reconcile`, `record-external-result` past a successful parse and
-`--repo-root` check) is counted as skipped, not compared. Prints the number of mismatches and
-skips and the first few mismatches. Needs the debug binary;
-run it under the D-013 memory cap and `timeout`.
+(`DIV-NONUTF8-ARGV`). Every operation is ported, so every input is compared. Prints the number
+of mismatches and the first few. Needs the debug binary; run it under the D-013 memory cap and
+`timeout`.
 Usage: fuzz.py N SEED"""
 import contextlib
 import io
@@ -122,7 +120,6 @@ def main():
     os.environ.update(env)
     os.chdir(cwd)
     bad = []
-    skipped = 0
     for i in range(n):
         argv = argv_of(r)
         gp.clear_caches()
@@ -131,14 +128,11 @@ def main():
             body, code = p.run(list(argv))
         want = json.dumps(body, sort_keys=True, ensure_ascii=False) + "\n"
         got = subprocess.run([str(BIN), *argv], capture_output=True, env=env, cwd=cwd)
-        if b"is not ported (step 6, slice" in got.stdout:
-            skipped += 1
-            continue
         same = (got.stdout.decode("utf-8", "replace") == want and got.returncode == code
                 and category(got.stderr.decode("utf-8", "replace")) == category(err.getvalue()))
         if not same:
             bad.append((argv, want[:300], got.stdout[:300], code, got.returncode))
-    print("%d inputs, %d mismatches, %d skipped (operation not ported)" % (n, len(bad), skipped))
+    print("%d inputs, %d mismatches" % (n, len(bad)))
     for b in bad[:5]:
         print(b)
     sys.exit(1 if bad else 0)

@@ -1,20 +1,17 @@
 #!/usr/bin/env python3
-"""Compare Rust frames with Python at the exact registry boundary and, for
-Rust decisions, with the original Python catalogue. Each worker builds its
-own repository fixtures. Uses TMPDIR and the parity shim. Since slice P5f
-the registry lists no pending row, so the boundary is the whole catalogue.
+"""Compare Rust frames with the frozen Python byte for byte: every catalogue
+row is ported (slice P5f ported the last). Each worker builds its own
+repository fixtures. Uses TMPDIR and the parity shim.
 
 Usage: fuzz.py N SEED
 """
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
-from contextlib import contextmanager
 import copy
 import json
 import os
 import pathlib
 import random
-import re
 import subprocess
 import sys
 import tempfile
@@ -24,10 +21,6 @@ import fixture as f
 import parity_wrappers as wrappers
 
 SHIM = pathlib.Path(os.environ.get("PARITY_RUST_TARGET", f.REPO / "rust/target/debug")) / "workflow-core-parity-shim"
-REGISTRY = f.REPO / "rust/crates/workflow-core/src/protocol_rows.rs"
-PENDING = dict(re.findall(r'\("([0-9a-z]+)", "(P5[a-z0-9-]+)"\)', REGISTRY.read_text()))
-assert set(PENDING) <= set(f.p.ROWS_BY_ID)
-ORIGINAL = {row: f.p.ROWS_BY_ID[row].predicate for row in PENDING}
 WEIRD = (f.ABSENT, None, False, True, 0, 1, -1, 10**30, "", "1", "1 ", "current", "CURRENT",
          "open", "OPEN", "pending", "\0", [], ["x"], {}, {"x": 1})
 
@@ -35,23 +28,6 @@ WEIRD = (f.ABSENT, None, False, True, 0, 1, -1, 10**30, "", "1", "1 ", "current"
 def confused(rng):
     value = rng.choice(WEIRD)
     return value if value is f.ABSENT else copy.deepcopy(value)
-
-
-def pending(row, slice_name):
-    def raise_pending(ctx):
-        raise NotImplementedError(f"workflow_protocol._row_{row} is not ported (step 6, slice {slice_name})")
-    return raise_pending
-
-
-@contextmanager
-def exact_oracle():
-    for row, slice_name in PENDING.items():
-        f.p.ROWS_BY_ID[row].predicate = pending(row, slice_name)
-    try:
-        yield
-    finally:
-        for row, predicate in ORIGINAL.items():
-            f.p.ROWS_BY_ID[row].predicate = predicate
 
 
 def py_frame(fn, args):
@@ -160,22 +136,20 @@ def run_worker(n, seed):
             family = rng.choice(("decide", "decide", "evaluate_catalogue"))
             args = [str(root), state, f.WI]
             py = getattr(wrappers, "p5a_" + family)
-            with exact_oracle():
-                want = py_frame(py, args)
+            want = py_frame(py, args)
             got = subprocess.run([SHIM], cwd=root, env=env, input=json.dumps({
                 "op": "protocol." + family, "args": args, "kwargs": {},
             }).encode(), capture_output=True, timeout=60, check=True).stdout
-            original = py_frame(py, args) if got.startswith(b"#json\n") else want
             if want.startswith(b"#json\n"):
                 body = json.loads(want.split(b"\n", 1)[1])
                 decision = body.get("decision", body)
                 counts[decision.get("row", "json") + ":" + decision.get("reason", {}).get("code", "")] += 1
             else:
                 counts[want.split(b"\n", 1)[1].split(b":", 1)[0].decode()] += 1
-            if got != want or (got.startswith(b"#json\n") and got != original):
+            if got != want:
                 if len(mismatches) < 12:
                     mismatches.append((index, family, phase, version, history, registry, state, files,
-                                       want, original, got))
+                                       want, got))
                 counts["mismatch"] += 1
     return counts, mismatches
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact-oracle fuzz for reconcile, including the current pending catalogue rows."""
+"""Exact-oracle fuzz for reconcile: the frozen Python and the Rust shim on the same random inputs."""
 
 import argparse
 from collections import Counter
@@ -14,7 +14,7 @@ from types import SimpleNamespace
 
 from common import (
     CONFIG, IDENTITY, PUBLISHED, REJECTED, REPO, REPO_FIXTURE, STATE, VERSIONS,
-    config, decision, dumps, gp, harness, in_directory, item, pending_rows, protocol, put, state,
+    config, decision, dumps, gp, harness, in_directory, item, protocol, put, state,
     wrappers, ws,
 )
 
@@ -168,10 +168,7 @@ def main():
                 os.environ.clear()
                 os.environ.update(env)
                 with in_directory(work):
-                    with pending_rows():
-                        expected = python_frame(d, kwargs)
-                    if expected.startswith(b"#json\n") and python_frame(d, kwargs) != expected:
-                        raise AssertionError(f"unpatched Python drift at sample {i}: {d!r}")
+                    expected = python_frame(d, kwargs)
                 result = subprocess.run([shim], input=json.dumps(payload).encode(),
                                         capture_output=True, cwd=work, env=env, timeout=30)
                 if result.returncode or result.stderr or result.stdout != expected:
@@ -179,8 +176,6 @@ def main():
                     print(f"sample {i}, git {with_git}\n{payload!r}\n{files!r}\n"
                           f"Python {expected!r}\nRust {result.stdout!r} ({result.returncode}) {result.stderr!r}",
                           flush=True)
-                elif b"\nNotImplementedError: workflow_protocol._row_" in expected:
-                    outcomes["pending row"] += 1
                 elif expected.startswith(b"#exception\n"):
                     outcomes["native exception"] += 1
                 else:
