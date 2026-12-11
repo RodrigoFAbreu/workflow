@@ -66,6 +66,18 @@ fn in_tuple(value: &Value, items: &[&str]) -> bool {
     items.iter().any(|s| py_eq(value, &key(s)))
 }
 
+/// `text = (repo_root / path).read_text()` under `except FileNotFoundError: text = None`: any
+/// `FileNotFoundError` (`ENOENT`, from `open()` or from `read()`) is `None`; every other `OSError`
+/// and the `UnicodeDecodeError` are raised.
+fn feedback_text(read: Result<String, ReadTextFail>, full: &Path) -> Result<Option<String>, Error> {
+    match read {
+        Ok(text) => Ok(Some(text)),
+        Err(ReadTextFail::Os(f)) if f.err.raw_os_error() == Some(2) => Ok(None),
+        Err(ReadTextFail::Os(f)) => Err(Error::Workflow(f.exception(full))),
+        Err(ReadTextFail::Decode(e)) => Err(Error::builtin("UnicodeDecodeError", e.to_string())),
+    }
+}
+
 impl Context<'_> {
     fn id_text(&self) -> String {
         py_str_value(&self.work_item_id_value())
@@ -90,8 +102,10 @@ impl Context<'_> {
 
     /// `ctx.fb()`: the verdict parser over the item's `REVIEW_FEEDBACK.md` (resolved by
     /// `resolve_feedback_dir`), memoized as `{"path", "text", "fields", "present"}`. An absent file
-    /// (`FileNotFoundError`) is `text: null` and no fields; `present` is false for an absent file or
-    /// one whose `Work item:` names another item.
+    /// (`FileNotFoundError`, [`feedback_text`]) is `text: null` and no fields; `present` is false
+    /// for an absent file or one whose `Work item:` names another item. A `None` id is handed to
+    /// `resolve_feedback_dir` as it is ([`Context::resolver_id`]). The one accessor of every slice
+    /// (P5b-2, P5c, P5d, P5e).
     pub fn fb(&mut self) -> Result<Value, Stop> {
         Ok(self
             .call(k::_PARSER, None, |ctx| {
@@ -99,16 +113,7 @@ impl Context<'_> {
                 let dir = resolve_feedback_dir(ctx.repo_root, id).map_err(Error::Workflow)?;
                 let path = py_join(&dir, Path::new(k::REVIEW_FEEDBACK_FILE));
                 let full = py_join(ctx.repo_root, &path);
-                let text = match read_text(&full) {
-                    Ok(text) => Some(text),
-                    Err(ReadTextFail::Os(f)) if f.at_open && f.err.raw_os_error() == Some(2) => {
-                        None
-                    }
-                    Err(ReadTextFail::Os(f)) => return Err(Error::Workflow(f.exception(&full))),
-                    Err(ReadTextFail::Decode(e)) => {
-                        return Err(Error::builtin("UnicodeDecodeError", e.to_string()))
-                    }
-                };
+                let text = feedback_text(read_text(&full), &full)?;
                 let mut fields = Map::new();
                 if let Some(text) = &text {
                     for (name, value) in crate::feedback::parse_review_feedback_header(text) {
@@ -474,4 +479,39 @@ fn row_16(ctx: &mut Context) -> Result<Option<Match>, Stop> {
     m.remedy = Some(remedy);
     m.alternatives = vec![withdraw_alt()];
     Ok(Some(m))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::pyfmt::os::ReadFail;
+
+    fn os(errno: i32, at_open: bool) -> Result<String, ReadTextFail> {
+        Err(ReadTextFail::Os(ReadFail {
+            err: std::io::Error::from_raw_os_error(errno),
+            at_open,
+        }))
+    }
+
+    #[test]
+    fn feedback_text_is_none_for_a_file_not_found_at_open_or_at_read() {
+        let full = Path::new("/r/REVIEW_FEEDBACK.md");
+        assert_eq!(
+            feedback_text(Ok("x".into()), full).unwrap(),
+            Some("x".into())
+        );
+        // `open()` and `read()` both raise `FileNotFoundError` for `ENOENT`
+        assert_eq!(feedback_text(os(2, true), full).unwrap(), None);
+        assert_eq!(feedback_text(os(2, false), full).unwrap(), None);
+        // any other `OSError` is raised, with the filename only for `open()`
+        let e = feedback_text(os(13, true), full).unwrap_err();
+        assert_eq!(e.class_name(), "PermissionError");
+        assert_eq!(
+            e.message(),
+            "[Errno 13] Permission denied: '/r/REVIEW_FEEDBACK.md'"
+        );
+        let e = feedback_text(os(5, false), full).unwrap_err();
+        assert_eq!(e.class_name(), "OSError");
+        assert_eq!(e.message(), "[Errno 5] Input/output error");
+    }
 }

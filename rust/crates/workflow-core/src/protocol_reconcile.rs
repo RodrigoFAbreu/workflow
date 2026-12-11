@@ -542,6 +542,10 @@ mod tests {
     }
 
     fn write_state(root: &Path, phase: &str, version: &str) -> PathBuf {
+        write_state_at(root, phase, version, &"a".repeat(40))
+    }
+
+    fn write_state_at(root: &Path, phase: &str, version: &str, base: &str) -> PathBuf {
         let path = root.join(c::DEFAULT_STATE_PATH);
         fs::create_dir_all(path.parent().unwrap()).unwrap();
         fs::write(
@@ -556,7 +560,7 @@ mod tests {
                     "phase": phase,
                     "governing_workflow_version": version,
                     "plan_revision": 1,
-                    "base_commit": "a".repeat(40),
+                    "base_commit": base,
                     "checkpoints": {}
                 }}
             })
@@ -564,6 +568,28 @@ mod tests {
         )
         .unwrap();
         path
+    }
+
+    /// A repository at `root` with one empty commit: the commit's id.
+    fn git_root(root: &Path) -> String {
+        let git = |args: &[&str]| {
+            let out = std::process::Command::new("git")
+                .args(args)
+                .current_dir(root)
+                .env("GIT_CONFIG_GLOBAL", "/dev/null")
+                .env("GIT_CONFIG_NOSYSTEM", "1")
+                .env("GIT_AUTHOR_NAME", "t")
+                .env("GIT_AUTHOR_EMAIL", "t@example.com")
+                .env("GIT_COMMITTER_NAME", "t")
+                .env("GIT_COMMITTER_EMAIL", "t@example.com")
+                .output()
+                .unwrap();
+            assert!(out.status.success(), "git {args:?}");
+            String::from_utf8(out.stdout).unwrap().trim().to_owned()
+        };
+        git(&["init", "-q"]);
+        git(&["commit", "-q", "--allow-empty", "-m", "base"]);
+        git(&["rev-parse", "HEAD"])
     }
 
     fn plan_decision() -> Value {
@@ -582,19 +608,18 @@ mod tests {
         let git = SystemGit::default();
         let env = NextActionEnv::new(&git, &SystemTempRoot);
         let root = TestDir::new();
+        let base = git_root(&root.0);
         // The decision is plan.author at PLANNING, so every other phase is an illegal edge, and
-        // the catalogue is still evaluated. Every catalogue row is ported, so at each pair the
-        // outcome is a result (a row answered, or the state is refused) or the exception of a row
-        // this fixture is too thin for (row 28 runs git, and the root is no repository), never the
-        // registry's `NotImplementedError`.
+        // the catalogue is still evaluated. Every catalogue row is ported, and the root is a
+        // repository whose one commit is the item's base (row 28a and the functional rows run
+        // git), so at each pair the outcome is a result: a row answered, or the state refused.
         for phase in c::KNOWN_PHASES {
             for version in k::SUPPORTED_GOVERNING_VERSIONS {
-                write_state(&root.0, phase, version);
+                write_state_at(&root.0, phase, version, &base);
                 if let Err(error) = reconcile(env, &root.0, &plan_decision(), &Value::Null) {
-                    assert_ne!(
+                    panic!(
+                        "({phase}, {version}): {}: {}",
                         error.class_name(),
-                        "NotImplementedError",
-                        "({phase}, {version}): {}",
                         error.message()
                     );
                 }
