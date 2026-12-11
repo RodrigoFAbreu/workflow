@@ -269,10 +269,8 @@ pub(crate) fn loads_raw(raw: &[u8]) -> Result<Value, LoadFail> {
         // a UTF-16/32 decode error is a `UnicodeDecodeError` like the UTF-8 one
         Err(LoadsBytesError::Codec(e)) => Err(LoadFail::Unicode(e.to_string())),
         Err(LoadsBytesError::Loads(LoadsError::Decode(m))) => Err(LoadFail::Decode(m)),
-        Err(LoadsBytesError::Loads(e)) => Err(LoadFail::Other(WorkflowError::builtin(
-            e.class_name(),
-            e.message().to_owned(),
-        ))),
+        // the digit-limit `ValueError`, or the marked refusal of the domain
+        Err(LoadsBytesError::Loads(e)) => Err(LoadFail::Other(WorkflowError::from_loads_error(&e))),
         // A variant added later: any other failure to decode is a ValueError here, uncaught as in Python.
         #[allow(unreachable_patterns)]
         Err(other) => Err(LoadFail::Other(WorkflowError::builtin(
@@ -914,5 +912,31 @@ mod tests {
         assert!(e.message().ends_with(
             "changed size by 2 in one state write -- at most one new pin may be appended per write"
         ));
+    }
+
+    #[test]
+    fn loads_raw_marks_a_refusal_of_the_domain_and_nothing_python_raises() {
+        let deep = format!("{}0{}", "[".repeat(1001), "]".repeat(1001));
+        let refused: [&[u8]; 4] = [
+            b"{\"x\": 1.5}",
+            b"{\"x\": \"\\ud800\"}",
+            b"{\"x\": \"\xed\xa0\x80\"}",
+            deep.as_bytes(),
+        ];
+        for raw in refused {
+            let Err(LoadFail::Other(e)) = loads_raw(raw) else {
+                panic!("{raw:?} is refused")
+            };
+            assert_eq!(e.class(), "ValueError");
+            assert!(e.is_domain_refusal(), "{raw:?}");
+        }
+        let digits = "1".repeat(4301);
+        let Err(LoadFail::Other(e)) = loads_raw(digits.as_bytes()) else {
+            panic!("the digit limit raises")
+        };
+        assert_eq!(e.class(), "ValueError");
+        assert!(!e.is_domain_refusal());
+        assert!(matches!(loads_raw(b"{bad"), Err(LoadFail::Decode(_))));
+        assert!(matches!(loads_raw(b"\xff"), Err(LoadFail::Unicode(_))));
     }
 }
