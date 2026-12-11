@@ -1,0 +1,35 @@
+# Reusable rust.yml runs under its caller's read-only token. Handle scheduled
+# failures in a separate workflow so only the issue job needs issues: write.
+name: Rust parity alert
+
+on:
+  workflow_run:
+    workflows: [Rust]
+    branches: [main]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  file-issue:
+    if: github.event.workflow_run.event == 'schedule' && github.event.workflow_run.conclusion != 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: File the scheduled failure
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+        run: |
+          gh label create rust-parity-red --repo "$GITHUB_REPOSITORY" --force \
+            --description "A scheduled Rust parity run failed"
+          title="Scheduled Rust parity failed ($RUN_ID)"
+          existing="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+            --label rust-parity-red --json title --jq '.[].title')"
+          if ! grep -Fxq -- "$title" <<< "$existing"; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --label rust-parity-red \
+              --title "$title" --body "Scheduled Rust parity run: $RUN_URL"
+          fi

@@ -1,0 +1,178 @@
+"""Coverage replay and bytecode proof at the report and child-process boundaries."""
+import copy
+import contextlib
+import io
+import json
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+import parity
+import parity_ci
+from recordings import case_digest
+from test_fingerprint import example_fingerprint
+
+
+class ParityCITest(unittest.TestCase):
+    def setUp(self):
+        self.temp = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.source = {"run_id": "42", "head_sha": "a" * 40, "event": "push", "ref": "refs/heads/main"}
+        self.fingerprint = example_fingerprint()
+        case_root = self.temp / "cases"
+        for name in ("alpha", "beta", "gamma", "delta"):
+            path = case_root / name
+            path.mkdir(parents=True)
+            (path / "case.json").write_text(json.dumps({
+                "id": name, "kind": "cli",
+                "argv": {"python": ["{PYTHON}", "-c", "pass"], "rust": ["{PYTHON}", "-c", "pass"]},
+            }))
+        self.cases = parity.discover(str(case_root))
+
+    def test_schedule_dispatch_and_routine_modes(self):
+        self.assertTrue(parity_ci.is_full("schedule", False, False))
+        self.assertTrue(parity_ci.is_full("workflow_dispatch", True, False))
+        self.assertTrue(parity_ci.is_full("workflow_dispatch", False, True))
+        for event in ("push", "pull_request", "workflow_dispatch"):
+            self.assertFalse(parity_ci.is_full(event, False, False))
+
+    def test_verdict_replays_each_shards_fingerprint_and_checks_exact_coverage(self):
+        manifest = {"source": self.source, "fingerprints": {self.fingerprint["id"]: self.fingerprint["fields"]},
+                    "stamps": {case.id: {"fingerprint": self.fingerprint["id"], "digest": case_digest(case, "sha1")}
+                               for case in self.cases}}
+        first = parity.select_shard(self.cases, (1, 2))
+        second = parity.select_shard(self.cases, (2, 2))
+        changed = first[0].id
+        drifted = {case.id: "fingerprint" for case in second}
+        other = example_fingerprint("new image")
+        reports = {
+            ("both", "1/2"): ({"fingerprint": self.fingerprint, "live": {changed: "touched"}},
+                              {changed: "PASS"}),
+            ("check", "1/2"): ({"fingerprint": self.fingerprint}, dict.fromkeys((c.id for c in first), "PASS")),
+            ("both", "2/2"): ({"fingerprint": other, "live": drifted}, dict.fromkeys(drifted, "PASS")),
+            ("check", "2/2"): ({"fingerprint": other}, dict.fromkeys(drifted, "PASS")),
+        }
+
+        def verify(data):
+            parity_ci.verify_verdict(data, self.cases, 2, manifest, "sha1", {changed}, False)
+
+        with contextlib.redirect_stdout(io.StringIO()):
+            verify(reports)
+        for key, cid in ((("both", "2/2"), second[0].id), (("check", "1/2"), first[0].id)):
+            bad = copy.deepcopy(reports)
+            del bad[key][1][cid]
+            with self.assertRaisesRegex(ValueError, "missing"):
+                verify(bad)
+        bad = copy.deepcopy(reports)
+        bad["both", "1/2"][1][first[1].id] = "PASS"
+        with self.assertRaisesRegex(ValueError, "unexpected"):
+            verify(bad)
+        bad = copy.deepcopy(reports)
+        bad["both", "1/2"][0]["live"][changed] = "unstamped"
+        with self.assertRaisesRegex(ValueError, "live reasons differ"):
+            verify(bad)
+        bad = copy.deepcopy(reports)
+        bad["check", "1/2"][0]["fingerprint"] = None
+        with self.assertRaisesRegex(ValueError, "fingerprints disagree"):
+            verify(bad)
+
+    def test_check_runs_after_live_command_failure(self):
+        args = SimpleNamespace(
+            shard=(1, 1), jobs=1, target=self.cases[0].dir.parent, reports=self.temp / "reports",
+            manifest=self.temp / "recording-env.json", bytecode_proof=False,
+        )
+        args.manifest.write_text(json.dumps({"source": None, "fingerprints": {}, "stamps": {}}))
+        for case in self.cases:
+            parity.write_expected(case, parity.run_side(case, "python"))
+        original = parity.run_suite
+
+        def abort_live(command, *args, **kwargs):
+            if command == "both":
+                raise RuntimeError("live worker aborted")
+            return original(command, *args, **kwargs)
+
+        with (patch.dict(os.environ, {"PARITY_BYTECODE": "0"}),
+              patch.object(parity_ci.fingerprint, "probe", return_value=self.fingerprint),
+              patch.object(parity, "run_suite", side_effect=abort_live),
+              contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO())):
+            self.assertEqual(parity_ci.run_shard(args, self.cases, self.source, "sha1", set(), False), 1)
+        report = json.loads((args.reports / "check-1.json").read_text())
+        self.assertEqual(report["summary"], {"PASS": len(self.cases)})
+
+    def reports(self, mode):
+        statuses = dict.fromkeys((case.id for case in self.cases), "PASS")
+        return {("both", "1/1"): ({
+            "source": self.source, "fingerprint": self.fingerprint,
+            "bytecode": mode, "outputs": {cid: {"python": "a" * 64, "rust": "b" * 64} for cid in statuses},
+            "trees": {case.id: case_digest(case, "sha1") for case in self.cases},
+        }, statuses)}
+
+    def test_proof_rejects_case_status_output_tree_difference_and_partial_run(self):
+        control, warmed = self.reports(False), self.reports(True)
+        with contextlib.redirect_stdout(io.StringIO()):
+            parity_ci.compare_proof(control, warmed, self.cases)
+        for field in ("status", "python", "rust", "trees", "coverage", "mode", "fingerprint"):
+            with self.subTest(field=field):
+                bad = copy.deepcopy(warmed)
+                report, statuses = bad["both", "1/1"]
+                if field == "status":
+                    statuses["alpha"] = "DIVERGED"
+                elif field in ("python", "rust"):
+                    report["outputs"]["alpha"][field] = "f" * 64
+                elif field == "trees":
+                    report["trees"]["alpha"] = "f" * 40
+                elif field == "coverage":
+                    statuses.pop("alpha")
+                elif field == "mode":
+                    report["bytecode"] = False
+                else:
+                    report["fingerprint"] = None
+                with self.assertRaises(ValueError):
+                    parity_ci.compare_proof(control, bad, self.cases)
+
+    def test_proof_records_digests_of_normalized_bytes_and_files(self):
+        case = self.cases[0]
+        case.normalize = [parity.parse_use(case.id, {"name": "pid", "where": "stdout:re:pid=([0-9]+)"})]
+        result = {
+            "stdout": b"pid=123", "stderr": b"", "exit_code": 0, "root": "/tmp/root", "repo": "/repo",
+            "files": {"file": {"type": "file", "exec": False, "data": b"data", "sha256": "stale"}},
+            "deleted": [],
+        }
+        original = parity.result_digest(case, result)
+        self.assertEqual(original, parity.result_digest(case, {**result, "stdout": b"pid=456"}))
+        for change in ({"stderr": b"different"}, {"exit_code": 2}, {"deleted": ["gone"]},
+                       {"files": {"file": {**result["files"]["file"], "data": b"updated"}}}):
+            self.assertNotEqual(original, parity.result_digest(case, {**result, **change}))
+
+    def test_bytecode_compile_and_hermetic_child_environment(self):
+        for dir_name in ("stdlib", "scripts", "adapters"):
+            directory = self.temp / dir_name
+            directory.mkdir()
+            (directory / "sample.py").write_text("value = 42\n")
+        case = self.cases[0]
+        probe = ("import os; print(os.environ.get('PYTHONPYCACHEPREFIX')); "
+                 "print(os.environ.get('PYTHONDONTWRITEBYTECODE'))")
+        for side in ("python", "rust"):
+            case.spec["argv"][side] = ["{PYTHON}", "-c", probe]
+        with (patch.dict(os.environ, {"RUNNER_TEMP": str(self.temp), "PARITY_BYTECODE": "0",
+                                      "PYTHONPYCACHEPREFIX": "/ambient"}),
+              patch.object(parity_ci.sysconfig, "get_path", return_value=str(self.temp / "stdlib")),
+              patch.object(parity, "REPO", self.temp), patch.object(parity, "HERE", self.temp)):
+            self.assertEqual(parity.run_side(case, "python")["stdout"], b"None\n1\n")
+            parity_ci.prepare_bytecode()
+            prefix = Path(os.environ["PYTHONPYCACHEPREFIX"])
+            self.assertEqual(prefix.parent, self.temp)
+            self.assertTrue(prefix.name.startswith("pycache-parity-"))
+            compiled = list(prefix.rglob("sample.*.pyc"))
+            self.assertEqual({pyc.parent.name for pyc in compiled}, {"stdlib", "scripts", "adapters"})
+            for pyc in compiled:
+                self.assertEqual(int.from_bytes(pyc.read_bytes()[4:8], "little"), 3)
+                self.assertNotIn(".opt-", pyc.name)
+            os.environ["PARITY_BYTECODE"] = "1"
+            self.assertEqual(parity.run_side(case, "python")["stdout"], os.fsencode(prefix) + b"\n1\n")
+            self.assertEqual(parity.run_side(case, "rust")["stdout"], b"None\n1\n")
+            del os.environ["PYTHONPYCACHEPREFIX"]
+            with self.assertRaisesRegex(parity.HarnessError, "requires a compiled"):
+                parity.run_side(case, "python")

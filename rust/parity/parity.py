@@ -46,6 +46,8 @@ import unicodedata
 from pathlib import Path
 from statistics import median
 
+import fingerprint
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent  # the Python Workflow tree (this repository)
 CASES_DIR = HERE / "cases"
@@ -706,7 +708,7 @@ def hermetic_env(case, home, extra=None):
     env = {
         "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
         "HOME": str(home),
-        "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "TZ": "UTC",
+        "LANG": fingerprint.CHILD_LOCALE, "LC_ALL": fingerprint.CHILD_LOCALE, "TZ": fingerprint.CHILD_TZ,
         "PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1",
         "GIT_CONFIG_NOSYSTEM": "1",
         "GIT_CONFIG_GLOBAL": str(Path(home) / "empty-gitconfig"),
@@ -851,6 +853,11 @@ def run_side(case, side):
         if case.cwd_tree and (case.dir / "input").is_dir():
             materialise_tree(case.dir / "input", cwd)
         env = hermetic_env(case, home, {"GIT_CEILING_DIRECTORIES": str(tmp)})
+        if side == "python" and os.environ.get("PARITY_BYTECODE") == "1":
+            prefix = os.environ.get("PYTHONPYCACHEPREFIX")
+            if not prefix or not Path(prefix).is_absolute() or not Path(prefix).is_dir():
+                raise HarnessError("PARITY_BYTECODE=1 requires a compiled PYTHONPYCACHEPREFIX")
+            env["PYTHONPYCACHEPREFIX"] = prefix
         built = None
         if case.repo is not None:
             built = build_repo(case.id, case.repo, cwd, env)
@@ -1385,11 +1392,36 @@ def cmd_check(case):
                  "Rust reproduces the recorded Python behaviour" if case.defect else "")
 
 
-def cmd_both(case):
+def result_digest(case, result):
+    """Digest the normalised streams, exit code and file snapshot for proof runs."""
+    if result is None:
+        return None
+    result, counts = normalize(case, result, result["root"])
+
+    def sha(data):
+        return hashlib.sha256(data).hexdigest()
+
+    files = {}
+    for path, entry in result["files"].items():
+        entry = dict(entry)
+        if "data" in entry:
+            entry["sha256"] = sha(entry.pop("data"))
+        files[path] = entry
+    stderr = (exception_category(result["stderr"]) if case.runtime_exception
+              else sha(result["stderr"]))
+    return fingerprint.canonical_hash({
+        "stdout": sha(result["stdout"]), "stderr": stderr, "exit_code": result["exit_code"],
+        "files": files, "deleted": result["deleted"], "normalizers": counts,
+    })
+
+
+def cmd_both(case, evidence=None):
     if root_skip(case):
         return root_skip(case)
     py = run_side(case, "python")
     rs = run_side(case, "rust")
+    if evidence is not None:
+        evidence.update(python=result_digest(case, py), rust=result_digest(case, rs))
     if rs is None:
         return "SKIP", "rust-missing", {}
     if case.divergence:
@@ -1499,14 +1531,18 @@ def select_shard(cases, shard, costs=None):
     return sorted(selected, key=lambda c: c.id)
 
 
-def run_case(command, case):
-    """(status, detail, normalizer counts, seconds) of one case."""
+def run_case(command, case, proof=False):
+    """Run one case and collect output digests on demand."""
     start = time.monotonic()
+    evidence = {} if proof else None
     try:
-        status, detail, used = COMMANDS[command](case)
-    except HarnessError as exc:
+        if proof:
+            status, detail, used = cmd_both(case, evidence)
+        else:
+            status, detail, used = COMMANDS[command](case)
+    except (HarnessError, OSError, ValueError, TypeError, KeyError) as exc:
         status, detail, used = "ERROR", str(exc), {}
-    return status, detail, used, time.monotonic() - start
+    return status, detail, used, time.monotonic() - start, evidence
 
 
 def _pool_init(root):
@@ -1516,25 +1552,26 @@ def _pool_init(root):
     _RUN_ROOT = Path(root)
 
 
-def run_cases(command, cases, jobs):
+def run_cases(command, cases, jobs, proof=False):
     """Yield (case, result) in the order of `cases`, `jobs` at once."""
     if jobs <= 1 or len(cases) <= 1:
         for case in cases:
-            yield case, run_case(command, case)
+            yield case, run_case(command, case, proof)
         return
     root = run_root()
     with concurrent.futures.ProcessPoolExecutor(
             max_workers=jobs, mp_context=multiprocessing.get_context("fork"),
             initializer=_pool_init, initargs=(str(root),)) as pool:
-        yield from zip(cases, pool.map(run_case, [command] * len(cases), cases))
+        yield from zip(cases, pool.map(run_case, [command] * len(cases), cases, [proof] * len(cases)))
 
 
-def write_report(path, command, target, shard, rows, counts, code, seconds):
+def write_report(path, command, target, shard, rows, counts, code, seconds, metadata):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     report = {"command": command, "target": target,
               "shard": "%d/%d" % shard if shard else None,
-              "cases": rows, "summary": counts, "exit_code": code, "seconds": round(seconds, 3)}
+              "cases": rows, "summary": counts, "exit_code": code, "seconds": round(seconds, 3),
+              **metadata}
     path.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n", "utf-8")
 
 
@@ -1639,7 +1676,7 @@ EVERY_CASE_INPUTS = (
 #: Inside the harness directory, the files that cannot change any result: they run
 #: `both` over no case. `tools/` holds analysis tools (branch arcs, fuzzing, mutants)
 #: that read the recordings and never write them.
-HARNESS_INERT = ("README.md", "tools/")
+HARNESS_INERT = ("README.md", "recording-env.json", "tools/")
 HARNESS_INERT_RX = re.compile(r"test_[^/]*\.py")
 
 
@@ -2376,8 +2413,6 @@ def main(argv=None):
         except HarnessError as exc:
             print("ERROR: %s" % exc, file=sys.stderr)
             return 2
-    bad, counts, norms, rows = False, {}, {}, []
-    started = time.monotonic()
     try:
         cases = discover(args.target)
         if args.cases_from is not None:
@@ -2387,10 +2422,25 @@ def main(argv=None):
     except HarnessError as exc:
         print("ERROR: %s" % exc, file=sys.stderr)
         return 2
-    if args.shard:
-        print("shard %d/%d: %d case(s)" % (args.shard + (len(cases),)))
-    for case, (status, detail, used, seconds) in run_cases(args.command, cases, args.jobs):
-        if args.require_rust and status == "SKIP" and rust_argv(case) is not None:
+    metadata = {}
+    if args.command == "both" and args.report:
+        metadata["fingerprint"] = fingerprint.probe()
+        metadata["live"] = dict.fromkeys((case.id for case in cases), "forced-full")
+    return run_suite(args.command, args.target, cases, args.shard, args.jobs, args.require_rust,
+                     args.report, metadata)
+
+
+def run_suite(command, target, cases, shard, jobs, require_rust, report, metadata, *, proof=False):
+    started = time.monotonic()
+    bad, counts, norms, rows = False, {}, {}, []
+    if proof:
+        metadata = {**metadata, "outputs": {}}
+    if shard:
+        print("shard %d/%d: %d case(s)" % (shard + (len(cases),)))
+    for case, (status, detail, used, seconds, evidence) in run_cases(command, cases, jobs, proof):
+        if proof:
+            metadata["outputs"][case.id] = evidence
+        if require_rust and status == "SKIP" and rust_argv(case) is not None:
             status, detail = "ERROR", ("SKIP (%s) of a case with a Rust command: with --require-rust only a "
                                        'case with "rust": null may SKIP' % detail)
         rows.append([case.id, status, round(seconds, 3)])
@@ -2400,7 +2450,9 @@ def main(argv=None):
         if used:
             detail = (detail + "\n" if detail else "") + "normalizers: " + ", ".join(
                 "%s=%d" % kv for kv in sorted(used.items()))
-        print("%-8s %s%s" % (status, case.id, (": " + detail) if detail else ""))
+        reason = metadata.get("live", {}).get(case.id)
+        suffix = f" [live: {reason}]" if reason else ""
+        print("%-8s %s%s%s" % (status, case.id, suffix, (": " + detail) if detail else ""))
         bad |= status in ("FAIL", "ERROR")
     print("summary: " + ", ".join("%d %s" % (v, k) for k, v in sorted(counts.items())))
     if counts.get("DIVERGED"):
@@ -2408,9 +2460,9 @@ def main(argv=None):
     if norms:
         print("normalizer uses: " + ", ".join("%s=%d" % kv for kv in sorted(norms.items())))
     code = 1 if bad else 0
-    if args.report:
-        write_report(args.report, args.command, args.target, args.shard, rows, counts, code,
-                     time.monotonic() - started)
+    if report:
+        write_report(report, command, target, shard, rows, counts, code,
+                     time.monotonic() - started, metadata)
     return code
 
 
