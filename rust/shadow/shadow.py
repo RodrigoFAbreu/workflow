@@ -4,18 +4,26 @@ repository's own installed Python Workflow and of the Rust front ends on the
 same scratch checkout, and classify every pair. Temporary tool, deleted at
 cutover. Stdlib only. Read-only on the target: it is cloned, never written.
 
-    shadow.py pin --tree T --out DIR
-        copy the release front ends of the clean tree T (built with
-        `cargo build --release`) into DIR with a build.json naming T's commit
-    shadow.py run --target REPO --rust DIR --scratch S [--last N | --range A..B] [--live]
+    shadow.py pin --tree T --out DIR [--cargo CARGO]
+        build the release front ends of the clean tree T (cargo build
+        --release --locked) and copy them into DIR with a build.json naming
+        T's commit; `run` accepts only a pin made this way
+    shadow.py run --target REPO --rust DIR --scratch S --state-dir D
+                  [--last N | --range A..B] [--branches N] [--live]
                   [--items changed|all] [--ledger FILE]
         replay the last N commits touching the state file (or the range),
-        and/or the target's HEAD plus a copy of its untracked .ai-review/
+        the last N such commits on the target's other branches, and/or the
+        target's HEAD plus a copy of its untracked .ai-review/; every run is
+        recorded in D's run index
+    shadow.py summary --state-dir D [--clock FILE] [--today YYYY-MM-DD]
     shadow.py summary LEDGER... [--clock FILE] [--today YYYY-MM-DD]
-        the counters of ledgers, overall and per clock surface
-    shadow.py reset --ledger LEDGER --line N --surface S --reason TEXT [--date D] [--clock FILE]
-        record that the DIFF on ledger line N is a port error: it restarts
-        that surface's clock (a manual classification; the tool never resets)
+        the counters, overall and per clock surface; only the first form
+        (every ledger of the run index, checked) can report a clean clock
+    shadow.py decide --state-dir D --ledger LEDGER --line N --decision KIND --reason TEXT [--date D]
+        record the decision on the DIFF on ledger line N: port-error
+        (restarts its surface's clock), not-a-port-error or python-version
+    shadow.py reset --state-dir D --ledger LEDGER --line N --surface S --reason TEXT [--date D]
+        the same as decide --decision port-error, naming the surface
 
 See docs/rust-port/SHADOW.md.
 """
@@ -40,15 +48,22 @@ INSTALLATION_PATH = ".workflow-manager/installation.json"
 PROTOCOL_SCRIPT = "scripts/workflow_protocol.py"
 STATE_SCRIPT = "scripts/workflow_state.py"
 RUST_BINARIES = {"protocol": "workflow-core-protocol-cli", "state": "workflow-core-state-cli"}
+RUST_PACKAGE = "workflow-core"
 RUST_CONSTANTS = "rust/crates/workflow-core/src/protocol_constants.rs"
+BUILT_BY = "shadow.py pin"
 CALL_TIMEOUT = 120
+PANIC_EXIT = 101  # a Rust panic's exit code
 REFERENCE_CPYTHON = (3, 14)  # D-002 addendum: the parity reference is CPython 3.14
-LEDGER_SCHEMA = 1
+LEDGER_SCHEMA = 2
+INDEX_SCHEMA = 1
+INDEX_NAME = "index.jsonl"
+ITEMS_TARGET = 10
 COMPLETE = "MILESTONE_COMPLETE"
-CLASSES = ("identical", "identical-after-normalizers", "python-version", "not-ported", "DIFF")
+CLASSES = ("identical", "identical-after-normalizers", "older-release", "not-ported", "DIFF")
+DECISIONS = ("port-error", "not-a-port-error", "python-version")
 LEDGER_KEYS = ("schema", "run", "target", "mode", "commit", "installed_release", "rust_build_commit",
                "rust_release", "cpython", "item", "phase", "front_end", "op", "argv", "exit", "sha256",
-               "class", "normalizers", "seconds", "detail")
+               "class", "normalizers", "seconds", "abnormal", "clone_changed", "live", "detail")
 CLOCK_FILE = HERE / "clock.json"
 # The clock surfaces (owner decision Q-O4): a ledger row belongs to one by its front end, or, for a
 # not-ported row, by the tool its op names.
@@ -58,11 +73,10 @@ CLONE_MARKER = "shadow-clone"  # a file in a scratch clone's git dir holding the
 
 # The normalizer uses per front end: names from parity.py's closed set, located as a case
 # declares them, and validated by parity.parse_use (D-005, D-022).
+RELEASE_PATHS = (("workflow_release",), ("result", "workflow_release"))
 NORMALIZER_USES = {
-    "protocol": [parity.parse_use("shadow:protocol", u) for u in (
-        {"name": "workflow-release", "where": "stdout:$.workflow_release"},
-        {"name": "workflow-release", "where": "stdout:$.result.workflow_release"},
-    )],
+    "protocol": [parity.parse_use("shadow:protocol", {"name": "workflow-release", "where": "stdout:$." + ".".join(p)})
+                 for p in RELEASE_PATHS],
     "state": [],
 }
 
@@ -78,10 +92,19 @@ class ShadowError(Exception):
     pass
 
 
+def sha256(data):
+    return hashlib.sha256(data if isinstance(data, bytes) else data.encode("utf-8")).hexdigest()
+
+
+def utc_today():
+    return datetime.datetime.now(datetime.timezone.utc).date()
+
+
 # --------------------------------------------------------------------- git
 
 def _git_read(repo, *args, check=True):
-    """A git command that only reads (log, show, rev-parse); never used to write."""
+    """A git command that only reads (log, show, rev-parse, status without
+    optional locks); never used to write."""
     p = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, timeout=CALL_TIMEOUT)
     if check and p.returncode != 0:
         raise ShadowError("git %s failed in %s: %s" % (" ".join(args), repo, p.stderr.decode("utf-8", "replace").strip()))
@@ -116,6 +139,13 @@ def check_scratch(target, scratch):
         raise ShadowError("refused: the scratch dir %s and the target %s must not contain each other" % (scratch, target))
 
 
+def check_outside(path, target, what):
+    """Refuse a path the tool writes (a ledger, the state dir) inside the target."""
+    path, target = Path(path).resolve(), Path(target).resolve()
+    if path == target or target in path.parents:
+        raise ShadowError("refused: the %s %s is inside the target %s" % (what, path, target))
+
+
 def make_clone(target, scratch, name):
     """Clone target into scratch/name (objects copied, no hardlinks); the target is only read."""
     check_scratch(target, scratch)
@@ -139,21 +169,76 @@ def checkout(clone, scratch, commit):
     _git_write(clone, scratch, "clean", "-qffdx")
 
 
+def copy_tree_no_links(src, dst):
+    """Copy regular files and directories only; a symlink (or any other
+    special file) is neither followed nor kept: its path is returned."""
+    skipped = []
+    src, dst = Path(src), Path(dst)
+    for root, dirs, files in os.walk(src, followlinks=False):
+        rel = Path(root).relative_to(src)
+        (dst / rel).mkdir(parents=True, exist_ok=True)
+        for name in sorted(dirs):
+            if (Path(root) / name).is_symlink():
+                skipped.append(str(rel / name))
+                dirs.remove(name)
+        for name in sorted(files):
+            p = Path(root) / name
+            if p.is_symlink() or not p.is_file():
+                skipped.append(str(rel / name))
+                continue
+            shutil.copy2(p, dst / rel / name, follow_symlinks=False)
+    return sorted(skipped)
+
+
 def copy_ai_review(target, clone, scratch):
-    """Live mode: copy (never link) the target's .ai-review/ into the clone."""
+    """Live mode: copy (never link) the target's .ai-review/ into the clone.
+    (copied, the skipped symlinks)."""
     if not is_scratch_clone(clone, scratch):
         raise ShadowError("refused: %s is not a scratch clone" % clone)
     src = Path(target) / ".ai-review"
+    if src.is_symlink():
+        return False, [".ai-review"]
     if src.is_dir():
-        shutil.copytree(src, Path(clone) / ".ai-review", symlinks=True, dirs_exist_ok=True)
-        return True
-    return False
+        return True, [str(Path(".ai-review") / s) for s in copy_tree_no_links(src, Path(clone) / ".ai-review")]
+    return False, []
+
+
+def target_uncommitted(target):
+    """Live mode: the target's uncommitted changes to tracked files (read
+    without optional locks, so git does not refresh the target's index)."""
+    out = _git_read(target, "--no-optional-locks", "status", "--porcelain=v1", "-z", "--untracked-files=no").stdout
+    paths = [os.fsdecode(e[3:]) for e in out.split(b"\0") if len(e) > 3]
+    return {"status_sha256": sha256(out), "tracked_modified": len(paths), "state_modified": STATE_PATH in paths}
+
+
+def clone_snapshot(clone):
+    """A digest of the clone's working tree as git sees it (every untracked and
+    ignored file listed) plus each listed path's size and mtime."""
+    out = _git_read(clone, "--no-optional-locks", "status", "--porcelain=v1", "-z", "--ignored",
+                    "--untracked-files=all").stdout
+    h = hashlib.sha256(out)
+    for e in out.split(b"\0"):
+        if len(e) > 3:
+            try:
+                st = (Path(clone) / os.fsdecode(e[3:])).lstat()
+                h.update(b"%d %d\0" % (st.st_size, st.st_mtime_ns))
+            except OSError:
+                h.update(b"-\0")
+    return h.hexdigest()
 
 
 def state_commits(clone, ref, last=None, rng=None):
     """The commits touching the state file, oldest first."""
     spec = [rng] if rng else ["-n", str(last), ref]
     out = _git_read(clone, "log", "--format=%H", *spec, "--", STATE_PATH).stdout.decode()
+    return list(reversed(out.split()))
+
+
+def branch_commits(clone, head, last):
+    """The last commits touching the state file on the target's other branches
+    (the clone's origin/* refs), not reachable from its HEAD, oldest first."""
+    out = _git_read(clone, "log", "--format=%H", "-n", str(last), "--remotes", "--not", head, "--",
+                    STATE_PATH).stdout.decode()
     return list(reversed(out.split()))
 
 
@@ -199,6 +284,13 @@ def release_key(text):
     return tuple(int(x) for x in text.split("."))
 
 
+def cpython_key(text):
+    try:
+        return tuple(int(x) for x in str(text).split(".")[:2])
+    except ValueError:
+        return None
+
+
 # --------------------------------------------------------------- the calls
 
 def call_env(home, tmp):
@@ -220,14 +312,33 @@ def run_one(cmd, cwd, home, tmp):
             shutil.rmtree(d)
         Path(d).mkdir(parents=True)
     t0 = time.monotonic()
+    failure = None
     try:
         p = subprocess.run(cmd, cwd=str(cwd), env=call_env(home, tmp), capture_output=True, timeout=CALL_TIMEOUT)
         out, err, code = p.stdout, p.stderr, p.returncode
     except subprocess.TimeoutExpired as exc:
-        out, err, code = exc.stdout or b"", exc.stderr or b"", None
+        out, err, code, failure = exc.stdout or b"", exc.stderr or b"", None, "timeout"
     except OSError as exc:
-        out, err, code = b"", ("%s: %s\n" % (type(exc).__name__, exc)).encode(), None
-    return {"stdout": out, "stderr": err, "exit_code": code, "seconds": round(time.monotonic() - t0, 4)}
+        out, err, code, failure = b"", ("%s: %s\n" % (type(exc).__name__, exc)).encode(), None, "spawn failure"
+    return {"stdout": out, "stderr": err, "exit_code": code, "seconds": round(time.monotonic() - t0, 4),
+            "failure": failure, "clone_changed": False}
+
+
+def abnormal(res, side):
+    """Why a side's result is not a normal answer: a timeout, a spawn failure,
+    a signal, a Rust panic, or a write into the clone. Always a DIFF."""
+    if res.get("failure"):
+        return res["failure"]
+    code = res["exit_code"]
+    if code is None:
+        return "no exit code"
+    if code < 0:
+        return "signal %d" % -code
+    if side == "rust" and (code == PANIC_EXIT or b"panicked at" in res["stderr"]):
+        return "panic (exit %d)" % code
+    if res.get("clone_changed"):
+        return "clone changed"
+    return None
 
 
 class _Case:
@@ -241,15 +352,30 @@ def _for_compare(res):
             "files": {}, "deleted": []}
 
 
+def release_values(stdout):
+    """The values at the workflow-release normalizer's paths, where present."""
+    body, vals = read_json_text(stdout), []
+    for path in RELEASE_PATHS:
+        node = body
+        for key in path:
+            node = node.get(key) if isinstance(node, dict) else None
+        if node is not None:
+            vals.append(node)
+    return vals
+
+
 def classify(py, rs, front_end, ctx):
     """(class, {normalizer: count}, detail). ctx: repo, root, installed_release,
-    rust_release, cpython (a (major, minor) tuple). A DIFF is never explained
-    here; python-version applies only to a pair that still differs after the
-    normalizers and was produced by an older Python (release or interpreter)."""
+    rust_release. A DIFF is never explained here. A timeout, a spawn failure, a
+    signal, a Rust panic or a write into the clone is a DIFF whatever the
+    release. older-release applies only to a pair that still differs after the
+    normalizers while the target's installed release is older than the one the
+    Rust build ports (evidence only, never counted)."""
     if rs is None:
         return "not-ported", {}, None
-    if py["stdout"] == rs["stdout"] and py["stderr"] == rs["stderr"] and py["exit_code"] == rs["exit_code"] \
-            and py["exit_code"] is not None:
+    fails = ["%s: %s" % (side, why) for side, res in (("python", py), ("rust", rs)) if (why := abnormal(res, side))]
+    if not fails and py["stdout"] == rs["stdout"] and py["stderr"] == rs["stderr"] \
+            and py["exit_code"] == rs["exit_code"]:
         return "identical", {}, None
     case = _Case(NORMALIZER_USES[front_end])
     sides, used = [], {}
@@ -260,34 +386,45 @@ def classify(py, rs, front_end, ctx):
             if n:
                 used[name] = used.get(name, 0) + n
     mismatches = parity.compare(sides[0], sides[1], "python", "rust")
-    if py["exit_code"] is None or rs["exit_code"] is None:
-        mismatches.append("timeout or spawn failure: python %r, rust %r" % (py["exit_code"], rs["exit_code"]))
+    if used.get("workflow-release"):
+        # The normalizer hides the release value: each side must name its own release.
+        for side, res, want in (("python", py, ctx["installed_release"]), ("rust", rs, ctx["rust_release"])):
+            bad = [v for v in release_values(res["stdout"]) if v != want]
+            if bad:
+                mismatches.append("%s names release %s, expected %r" % (side, ", ".join(map(repr, bad)), want))
+    if fails:
+        return "DIFF", used, "\n".join(fails + mismatches)[:4000]
     if not mismatches:
         return "identical-after-normalizers", used, None
     detail = "\n".join(mismatches)[:4000]
     inst, ref = release_key(ctx.get("installed_release")), release_key(ctx.get("rust_release"))
-    if (inst is not None and ref is not None and inst < ref) or tuple(ctx["cpython"]) < REFERENCE_CPYTHON:
-        return "python-version", used, detail
+    if inst is not None and ref is not None and inst < ref:
+        return "older-release", used, detail
     return "DIFF", used, detail
 
 
 def _digests(res):
     if res is None:
         return None
-    return {"stdout": hashlib.sha256(res["stdout"]).hexdigest(), "stderr": hashlib.sha256(res["stderr"]).hexdigest()}
+    return {"stdout": sha256(res["stdout"]), "stderr": sha256(res["stderr"])}
 
 
 def make_record(meta, front_end, op, argv, item, phase, py, rs, cls, used, detail):
+    def side(fn):
+        return {"python": fn(py, "python") if py else None, "rust": fn(rs, "rust") if rs else None}
     rec = {
         "schema": LEDGER_SCHEMA, "run": meta["run"], "target": meta["target"], "mode": meta["mode"],
         "commit": meta["commit"], "installed_release": meta["installed_release"],
         "rust_build_commit": meta["rust_build_commit"], "rust_release": meta["rust_release"],
         "cpython": meta["cpython"], "item": item, "phase": phase, "front_end": front_end, "op": op,
         "argv": list(argv),
-        "exit": {"python": py["exit_code"] if py else None, "rust": rs["exit_code"] if rs else None},
+        "exit": side(lambda r, s: r["exit_code"]),
         "sha256": {"python": _digests(py), "rust": _digests(rs)},
         "class": cls, "normalizers": dict(sorted(used.items())),
-        "seconds": {"python": py["seconds"] if py else None, "rust": rs["seconds"] if rs else None},
+        "seconds": side(lambda r, s: r["seconds"]),
+        "abnormal": side(abnormal),
+        "clone_changed": side(lambda r, s: bool(r.get("clone_changed"))),
+        "live": meta.get("live"),
         "detail": detail,
     }
     assert tuple(rec) == LEDGER_KEYS and cls in CLASSES
@@ -324,9 +461,10 @@ def artifact_kinds(res):
 def replay_checkout(meta, clone, scratch, items, phases, python, rust_dir, ledger, diffs):
     home, tmp = Path(scratch) / "call" / "home", Path(scratch) / "call" / "tmp"
     ctx = {"repo": str(clone), "root": str(tmp), "installed_release": meta["installed_release"],
-           "rust_release": meta["rust_release"], "cpython": meta["cpython_key"]}
+           "rust_release": meta["rust_release"]}
     kinds, done = None, []
     pending = plan_calls(clone, items, [])
+    snap = clone_snapshot(clone)
     while pending:
         front_end, op, argv, item = pending.pop(0)
         if front_end is None:
@@ -335,15 +473,20 @@ def replay_checkout(meta, clone, scratch, items, phases, python, rust_dir, ledge
         else:
             pyc, rsc = commands(front_end, argv, clone, python, rust_dir)
             py = run_one(pyc, clone, home, tmp)
+            after_py = clone_snapshot(clone)
+            py["clone_changed"] = after_py != snap
             rs = run_one(rsc, clone, home, tmp)
+            snap = clone_snapshot(clone)
+            rs["clone_changed"] = snap != after_py
             cls, used, detail = classify(py, rs, front_end, ctx)
         rec = make_record(meta, front_end or "none", op, argv, item, phases.get(item), py, rs, cls, used, detail)
-        ledger.write(json.dumps(rec, sort_keys=False) + "\n")
+        line = json.dumps(rec, sort_keys=False)
+        ledger.write(line + "\n")
         ledger.flush()
-        done.append(rec)
+        done.append(dict(rec, _sha=sha256(line)))
         if cls == "DIFF" and diffs is not None:
             Path(diffs).mkdir(parents=True, exist_ok=True)
-            d = Path(diffs) / ("%04d" % len(list(Path(diffs).iterdir())))
+            d = Path(diffs) / ("%s-%04d" % (meta["run"], len(list(Path(diffs).iterdir()))))
             d.mkdir()
             (d / "record.json").write_text(json.dumps(rec, indent=1) + "\n")
             for side, res in (("python", py), ("rust", rs)):
@@ -359,29 +502,112 @@ def replay_checkout(meta, clone, scratch, items, phases, python, rust_dir, ledge
 def cpython_version(python):
     p = subprocess.run([python, "-c", "import sys; print('%d.%d.%d' % sys.version_info[:3])"],
                        capture_output=True, text=True, timeout=60, check=True)
-    text = p.stdout.strip()
-    return text, tuple(int(x) for x in text.split(".")[:2])
+    return p.stdout.strip()
 
 
 def load_build(rust_dir):
     build = json.loads((Path(rust_dir) / "build.json").read_text("utf-8"))
+    if build.get("built_by") != BUILT_BY:
+        raise ShadowError("%s: not a pin made by `shadow.py pin` (which builds the binaries itself)" % rust_dir)
     for name in RUST_BINARIES.values():
-        data = (Path(rust_dir) / name).read_bytes()
-        if hashlib.sha256(data).hexdigest() != build["sha256"][name]:
-            raise ShadowError("%s does not match build.json (rebuild and re-pin)" % name)
+        if sha256((Path(rust_dir) / name).read_bytes()) != build["sha256"][name]:
+            raise ShadowError("%s does not match build.json (re-pin)" % name)
     return build
 
+
+# ----------------------------------------------------------- the run index
+
+def file_digest(path):
+    """(sha256, rows) of a ledger; an absent file is empty."""
+    data = Path(path).read_bytes() if Path(path).is_file() else b""
+    return sha256(data), data.count(b"\n")
+
+
+def state_dir_of(args, required=True):
+    d = getattr(args, "state_dir", None) or os.environ.get("SHADOW_STATE_DIR")
+    if not d and required:
+        raise ShadowError("a shadow state dir is required (--state-dir or SHADOW_STATE_DIR)")
+    return Path(d).resolve() if d else None
+
+
+def read_index(state_dir):
+    """(entries, problems, sha256 of the last line). Every line holds the
+    sha256 of the line before it."""
+    path = Path(state_dir) / INDEX_NAME
+    entries, problems, prev = [], [], None
+    if not path.is_file():
+        return entries, problems, prev
+    for n, raw in enumerate(path.read_text("utf-8").splitlines(), 1):
+        e = read_json_text(raw)
+        if not isinstance(e, dict):
+            problems.append("index line %d: not JSON" % n)
+            e = {}
+        elif e.get("prev") != prev:
+            problems.append("index line %d: hash chain broken" % n)
+        prev = sha256(raw)
+        if e:
+            entries.append(e)
+    return entries, problems, prev
+
+
+def ledger_status(entries):
+    """(the last index entry per ledger, {ledger: [problems]}): a ledger must be
+    present, unchanged since its last run, and appended to only by runs."""
+    last, problems = {}, {}
+    for e in entries:
+        ledger, before = e.get("ledger"), last.get(e.get("ledger"))
+        want = (before["sha256_after"], before["rows_after"]) if before else (sha256(b""), 0)
+        if (e.get("sha256_before"), e.get("rows_before")) != want:
+            problems.setdefault(ledger, []).append("%s: run %s started from a ledger the index does not record"
+                                                   % (ledger, e.get("run")))
+        last[ledger] = e
+    for ledger, e in last.items():
+        if not Path(ledger).is_file():
+            problems.setdefault(ledger, []).append("%s: missing" % ledger)
+            continue
+        digest, rows = file_digest(ledger)
+        if (digest, rows) != (e["sha256_after"], e["rows_after"]):
+            problems.setdefault(ledger, []).append("%s: changed since run %s (%d rows, the index records %d)"
+                                                   % (ledger, e["run"], rows, e["rows_after"]))
+    return last, problems
+
+
+def append_index(state_dir, entry, prev):
+    entry = dict(entry, schema=INDEX_SCHEMA, prev=prev)
+    with open(Path(state_dir) / INDEX_NAME, "a", encoding="utf-8") as f:
+        f.write(json.dumps(entry, sort_keys=True) + "\n")
+
+
+def read_ledger(path):
+    """The rows of a ledger, each with its line's sha256 under `_sha`."""
+    with open(path, encoding="utf-8") as f:
+        return [dict(json.loads(line), _sha=sha256(line.rstrip("\n"))) for line in f if line.strip()]
+
+
+# ------------------------------------------------------------------- run
 
 def cmd_run(args):
     target, scratch = Path(args.target).resolve(), Path(args.scratch).resolve()
     check_scratch(target, scratch)
+    state_dir = state_dir_of(args)
+    check_outside(state_dir, target, "state dir")
     build = load_build(args.rust)
     python = args.python or shutil.which("python3")
-    cpython, cpython_key = cpython_version(python)
+    cpython = cpython_version(python)
     name = target.name
-    ledger_path = Path(args.ledger or (scratch / ("%s.jsonl" % name)))
-    diffs = scratch / ("%s-diffs" % name)
-    run_id = time.strftime("%Y%m%dT%H%M%S")
+    ledger_path = Path(args.ledger).resolve() if args.ledger else state_dir / ("%s.jsonl" % name)
+    check_outside(ledger_path, target, "ledger")
+    state_dir.mkdir(parents=True, exist_ok=True)
+    entries, problems, prev = read_index(state_dir)
+    last, lproblems = ledger_status(entries)
+    if problems or lproblems.get(str(ledger_path)):
+        raise ShadowError("refused: the run index or this ledger fails its check: %s"
+                          % "; ".join(problems + lproblems.get(str(ledger_path), [])))
+    sha_before, rows_before = file_digest(ledger_path)
+    if str(ledger_path) not in last and rows_before:
+        raise ShadowError("refused: %s has rows no run recorded in the index; use a new --ledger" % ledger_path)
+    diffs = state_dir / ("%s-diffs" % name)
+    run_id = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
     head = _git_read(target, "rev-parse", "HEAD").stdout.decode().strip()
     records, t0 = [], time.monotonic()
     ledger_path.parent.mkdir(parents=True, exist_ok=True)
@@ -390,12 +616,16 @@ def cmd_run(args):
         jobs = []
         if args.last or args.range:
             jobs += [("history", c) for c in state_commits(clone, head, args.last, args.range)]
+        if args.branches:
+            jobs += [("branch", c) for c in branch_commits(clone, head, args.branches)]
         if args.live:
             jobs.append(("live", head))
         for n, (mode, commit) in enumerate(jobs, 1):
             checkout(clone, scratch, commit)
+            live = None
             if mode == "live":
-                copy_ai_review(target, clone, scratch)
+                _, skipped = copy_ai_review(target, clone, scratch)
+                live = {"uncommitted": target_uncommitted(target), "skipped_links": skipped}
             state_file = clone / STATE_PATH
             state = read_json_text(state_file.read_bytes()) if state_file.is_file() else None
             parent = _git_read(clone, "show", "%s^:%s" % (commit, STATE_PATH), check=False)
@@ -404,20 +634,33 @@ def cmd_run(args):
             phases = {i: v.get("phase") if isinstance(v, dict) else None for i, v in work_items(state).items()}
             meta = {"run": run_id, "target": name, "mode": mode, "commit": commit,
                     "installed_release": installed_release(clone), "rust_build_commit": build["commit"],
-                    "rust_release": build["rust_release"], "cpython": cpython, "cpython_key": cpython_key}
+                    "rust_release": build["rust_release"], "cpython": cpython, "live": live}
             recs = replay_checkout(meta, clone, scratch, items, phases, python, args.rust, ledger, diffs)
             records += recs
             print("%s %d/%d %s %s items=%d calls=%d" % (name, n, len(jobs), mode, commit[:10], len(items), len(recs)),
                   flush=True)
+    sha_after, rows_after = file_digest(ledger_path)
+    classes = {}
+    for r in records:
+        classes[r["class"]] = classes.get(r["class"], 0) + 1
+    append_index(state_dir, {
+        "run": run_id, "target": name, "head": head, "ledger": str(ledger_path),
+        "rows_before": rows_before, "sha256_before": sha_before, "rows_after": rows_after, "sha256_after": sha_after,
+        "classes": classes, "diff_lines": [rows_before + k + 1 for k, r in enumerate(records) if r["class"] == "DIFF"],
+        "rust_build_commit": build["commit"], "rust_release": build["rust_release"], "cpython": cpython,
+    }, prev)
+    clock = load_clock(args.clock)
     summary = summarize(records)
-    summary["surfaces"] = surface_summary(records, load_clock(args.clock), datetime.date.today())
+    summary["surfaces"] = surface_summary(records, clock, utc_today(), None)
     summary["wall_seconds"] = round(time.monotonic() - t0, 1)
     summary["ledger"] = str(ledger_path)
     out = json.dumps(summary, indent=1, sort_keys=True)
-    Path(str(ledger_path) + ".summary.json").write_text(out + "\n")
+    (state_dir / ("%s-%s.summary.json" % (name, run_id))).write_text(out + "\n")
     print(out)
     return 1 if summary["classes"].get("DIFF") else 0
 
+
+# --------------------------------------------------------------- counters
 
 def summarize(records):
     """Counters: commits, items seen, items seen through MILESTONE_COMPLETE (an
@@ -458,10 +701,12 @@ def load_clock(path=None):
     clock = json.loads(Path(path or CLOCK_FILE).read_text("utf-8"))
     if clock.get("schema") != 1 or not isinstance(clock.get("surfaces"), dict):
         raise ShadowError("%s: not a schema-1 clock file" % (path or CLOCK_FILE))
-    for name, surf in clock["surfaces"].items():
+    for surf in clock["surfaces"].values():
         if surf.get("started") is not None:
             _date(surf["started"])
-        for r in surf.get("resets", []):
+        surf.setdefault("resets", [])
+        surf.setdefault("decisions", [])
+        for r in surf["resets"] + surf["decisions"]:
             _date(r["date"])
     return clock
 
@@ -472,87 +717,235 @@ def clock_start(surf):
     return max(dates, key=_date) if dates else None
 
 
+def decisions_by_row(clock):
+    """{row sha256: decision} over every surface (a reset is a port-error decision)."""
+    out = {}
+    for surf in clock["surfaces"].values():
+        for r in surf.get("resets", []):
+            out[r["row_sha256"]] = dict(r, decision=r.get("decision", "port-error"))
+        for r in surf.get("decisions", []):
+            out[r["row_sha256"]] = r
+    return out
+
+
 def _run_date(rec):
     return datetime.date(int(rec["run"][:4]), int(rec["run"][4:6]), int(rec["run"][6:8]))
 
 
-def surface_summary(records, clock, today):
-    """Per clock surface: start, days since the (re)start, and the counters of the
-    rows that count for it (a clock repository, a run on or after the start)."""
+def evidence_reason(rec, clock_repos, start):
+    """None when the row advances its surface's clock; else why it is evidence
+    only. A row counts only from a clock repository, from a run on or after the
+    clock start, with the target's installed release equal to the release the
+    Rust build ports, and on the reference CPython."""
+    if rec["target"] not in clock_repos:
+        return "evidence-repository"
+    if start is None:
+        return "clock-not-started"
+    if _run_date(rec) < _date(start):
+        return "before-clock-start"
+    inst, ref = release_key(rec["installed_release"]), release_key(rec["rust_release"])
+    if inst is None or ref is None:
+        return "unknown-release"
+    if inst < ref:
+        return "older-release"
+    if inst > ref:
+        return "newer-release"
+    if cpython_key(rec["cpython"]) != REFERENCE_CPYTHON:
+        return "cpython-%s" % rec["cpython"]
+    return None
+
+
+def shown_class(rec, decisions):
+    """The class, with a decided DIFF shown with its decision."""
+    if rec["class"] == "DIFF" and rec.get("_sha") in decisions:
+        return "DIFF (%s)" % decisions[rec["_sha"]]["decision"]
+    return rec["class"]
+
+
+def surface_summary(records, clock, today, integrity):
+    """Per clock surface: start, days since the (re)start, the counters of the
+    rows that advance the clock (counted) and of the others (evidence only, per
+    reason), per repository, the unexplained DIFFs and the clock's status.
+    integrity None: a single run's records (no clock status)."""
+    decisions = decisions_by_row(clock)
+    repos = clock.get("clock_repositories", [])
     out = {}
-    counting = set(clock.get("clock_repositories", []))
     for name, surf in sorted(clock["surfaces"].items()):
         start = clock_start(surf)
-        entry = {"started": surf.get("started"), "clock_start": start, "resets": len(surf.get("resets", [])),
-                 "days_since_start": (today - _date(start)).days if start else None}
-        rows = [r for r in records if surface_of(r) == name and r["target"] in counting
-                and start is not None and _run_date(r) >= _date(start)]
-        sub = summarize(rows)
-        entry.update({"calls": sub["calls"], "classes": sub["classes"], "items_seen": sub["items_seen"],
-                      "items_through_complete": sub["items_through_complete"]})
-        out[name] = entry
+        counted, evidence, per_repo, live_days = [], {}, {}, {}
+        for r in records:
+            if surface_of(r) != name:
+                continue
+            reason = evidence_reason(r, repos, start)
+            row = dict(r, **{"class": shown_class(r, decisions)})
+            pr = per_repo.setdefault(r["target"], {"counted": 0, "evidence_only": {}, "first_counted_commit": None,
+                                                   "installed_releases": set()})
+            pr["installed_releases"].add(str(r["installed_release"]))
+            if reason:
+                evidence.setdefault(reason, []).append(row)
+                pr["evidence_only"][reason] = pr["evidence_only"].get(reason, 0) + 1
+                continue
+            counted.append(row)
+            pr["counted"] += 1
+            pr["first_counted_commit"] = pr["first_counted_commit"] or r["commit"]
+            if r["mode"] == "live":
+                live_days.setdefault(r["target"], set()).add(_run_date(r))
+        sub = summarize(counted)
+        unexplained = sum(1 for r in counted if r["class"] == "DIFF")
+        ev_unexplained = sum(1 for rows in evidence.values() for r in rows if r["class"] == "DIFF")
+        no_evidence = [repo for repo in repos if not per_repo.get(repo, {}).get("counted")] if start else []
+        if start is None:
+            status = "not-started"
+        elif integrity is None:
+            status = "single-run (the clock status comes from summary --state-dir)"
+        elif not integrity["ok"]:
+            status = "NOT CLEAN: the run index check failed"
+        elif unexplained:
+            status = "NOT CLEAN: %d unexplained DIFF" % unexplained
+        elif not counted:
+            status = "no clock evidence"
+        else:
+            status = "clean"
+        weeks = {}
+        for repo, days in live_days.items():
+            for d in days:
+                key = "%d-W%02d" % d.isocalendar()[:2]
+                weeks.setdefault(repo, {})[key] = weeks.setdefault(repo, {}).get(key, 0) + 1
+        out[name] = {
+            "started": surf.get("started"), "clock_start": start, "resets": len(surf.get("resets", [])),
+            "decisions": len(surf.get("decisions", [])), "status": status,
+            "days_since_start": (today - _date(start)).days if start else None,
+            "counted": {"calls": sub["calls"], "classes": sub["classes"], "items_seen": sub["items_seen"],
+                        "items_through_complete": sub["items_through_complete"], "items_target": ITEMS_TARGET,
+                        "unexplained_diffs": unexplained},
+            "evidence_only": {"calls": sum(len(v) for v in evidence.values()),
+                              "unexplained_diffs": ev_unexplained,
+                              "reasons": {k: summarize(v)["classes"] for k, v in sorted(evidence.items())}},
+            "repositories": {k: dict(v, installed_releases=sorted(v["installed_releases"]))
+                             for k, v in sorted(per_repo.items())},
+            "no_clock_evidence": ["%s adds no clock evidence: no row with the installed release equal to the "
+                                  "ported release and CPython %d.%d (installed releases seen: %s)"
+                                  % (repo, *REFERENCE_CPYTHON,
+                                     ", ".join(sorted(per_repo.get(repo, {}).get("installed_releases", []))) or "none")
+                                  for repo in no_evidence],
+            "live_days_per_week": {k: dict(sorted(v.items())) for k, v in sorted(weeks.items())},
+        }
     return out
 
 
-def cmd_reset(args):
-    """Record a DIFF the operator classified as a port error; restarts the surface's clock."""
+def cmd_summary(args):
     clock = load_clock(args.clock)
-    if args.surface not in clock["surfaces"] or clock["surfaces"][args.surface].get("started") is None:
-        raise ShadowError("refused: %r is not a started clock surface" % args.surface)
-    lines = Path(args.ledger).read_text("utf-8").splitlines()
+    today = _date(args.today) if args.today else utc_today()
+    if args.ledger:
+        records = [r for path in args.ledger for r in read_ledger(path)]
+        integrity = {"ok": False, "problems": ["ledgers given by path, not read through the run index"]}
+    else:
+        state_dir = state_dir_of(args)
+        entries, problems, head = read_index(state_dir)
+        last, lproblems = ledger_status(entries)
+        problems += [p for ps in lproblems.values() for p in ps]
+        if not entries:
+            problems.append("the run index %s has no run" % (state_dir / INDEX_NAME))
+        records = [r for ledger in last if Path(ledger).is_file() for r in read_ledger(ledger)]
+        integrity = {"ok": not problems, "problems": problems, "runs": len(entries), "ledgers": sorted(last),
+                     "index_last_line_sha256": head}
+    summary = summarize(records)
+    summary["integrity"] = integrity
+    summary["surfaces"] = surface_summary(records, clock, today, integrity)
+    print(json.dumps(summary, indent=1, sort_keys=True))
+    clean = integrity["ok"] and all(not s["counted"]["unexplained_diffs"] for s in summary["surfaces"].values())
+    return 0 if clean else 1
+
+
+# --------------------------------------------------------------- decisions
+
+def cmd_decide(args, decision=None):
+    """Record the decision on one DIFF row of an indexed, unchanged ledger."""
+    decision = decision or args.decision
+    clock = load_clock(args.clock)
+    state_dir = state_dir_of(args)
+    ledger = Path(args.ledger).resolve()
+    entries, problems, _ = read_index(state_dir)
+    last, lproblems = ledger_status(entries)
+    if problems or str(ledger) not in last or lproblems.get(str(ledger)):
+        raise ShadowError("refused: %s is not an unchanged ledger of the run index %s"
+                          % (ledger, state_dir / INDEX_NAME))
+    lines = ledger.read_text("utf-8").splitlines()
     if not 1 <= args.line <= len(lines):
-        raise ShadowError("refused: %s has no line %d" % (args.ledger, args.line))
+        raise ShadowError("refused: %s has no line %d" % (ledger, args.line))
     raw = lines[args.line - 1]
     rec = json.loads(raw)
     if rec.get("class") != "DIFF":
         raise ShadowError("refused: line %d is %r, not a DIFF" % (args.line, rec.get("class")))
-    if surface_of(rec) != args.surface:
-        raise ShadowError("refused: line %d belongs to surface %r, not %r" % (args.line, surface_of(rec), args.surface))
+    surface = surface_of(rec)
+    if getattr(args, "surface", None) and args.surface != surface:
+        raise ShadowError("refused: line %d belongs to surface %r, not %r" % (args.line, surface, args.surface))
+    if surface not in clock["surfaces"]:
+        raise ShadowError("refused: %r is not a clock surface" % surface)
+    if decision == "port-error" and clock["surfaces"][surface].get("started") is None:
+        raise ShadowError("refused: %r is not a started clock surface" % surface)
+    if decision == "python-version" and cpython_key(rec.get("cpython")) == REFERENCE_CPYTHON:
+        raise ShadowError("refused: line %d ran on the reference CPython %s; python-version names an "
+                          "interpreter difference" % (args.line, rec.get("cpython")))
     if not args.reason.strip():
-        raise ShadowError("refused: a reset needs a reason")
-    date = args.date or datetime.date.today().isoformat()
-    _date(date)
-    reset = {"date": date, "reason": args.reason, "ledger": Path(args.ledger).name, "line": args.line,
-             "row_sha256": hashlib.sha256(raw.encode("utf-8")).hexdigest(),
+        raise ShadowError("refused: a decision needs a reason")
+    row_sha = sha256(raw)
+    if row_sha in decisions_by_row(clock):
+        raise ShadowError("refused: line %d already has a decision (%s)"
+                          % (args.line, decisions_by_row(clock)[row_sha]["decision"]))
+    today = _date(args.today) if args.today else utc_today()
+    date = _date(args.date) if args.date else today
+    if date < _run_date(rec):
+        raise ShadowError("refused: %s is before the row's run date %s" % (date, _run_date(rec)))
+    if date > today:
+        raise ShadowError("refused: %s is after today (%s)" % (date, today))
+    entry = {"decision": decision, "date": date.isoformat(), "reason": args.reason, "ledger": ledger.name,
+             "line": args.line, "row_sha256": row_sha,
              "row": {k: rec.get(k) for k in ("run", "target", "mode", "commit", "op", "argv", "item",
-                                             "installed_release", "rust_build_commit")}}
-    clock["surfaces"][args.surface].setdefault("resets", []).append(reset)
+                                             "installed_release", "rust_build_commit", "cpython")}}
+    surf = clock["surfaces"][surface]
+    surf["resets" if decision == "port-error" else "decisions"].append(entry)
     Path(args.clock or CLOCK_FILE).write_text(json.dumps(clock, indent=1, ensure_ascii=False) + "\n", "utf-8")
-    print(json.dumps(reset, sort_keys=True))
+    print(json.dumps(entry, sort_keys=True))
     return 0
 
 
-def read_ledger(path):
-    with open(path, encoding="utf-8") as f:
-        return [json.loads(line) for line in f if line.strip()]
+def cmd_reset(args):
+    """Record a DIFF classified as a port error; restarts the surface's clock."""
+    return cmd_decide(args, "port-error")
 
 
-def cmd_summary(args):
-    records = [r for path in args.ledger for r in read_ledger(path)]
-    summary = summarize(records)
-    today = _date(args.today) if args.today else datetime.date.today()
-    summary["surfaces"] = surface_summary(records, load_clock(args.clock), today)
-    print(json.dumps(summary, indent=1, sort_keys=True))
-    return 0
-
+# --------------------------------------------------------------------- pin
 
 def cmd_pin(args):
-    """Copy the release front ends of a clean tree into a pinned dir."""
+    """Build the release front ends of a clean tree and copy them into a pinned dir."""
     tree, out = Path(args.tree).resolve(), Path(args.out).resolve()
-    dirty = _git_read(tree, "status", "--porcelain", "--", "rust/crates", "rust/Cargo.toml", "rust/Cargo.lock").stdout
-    if dirty.strip():
+
+    def dirty():
+        return _git_read(tree, "status", "--porcelain", "--", "rust/crates", "rust/Cargo.toml",
+                         "rust/Cargo.lock").stdout.strip()
+    if dirty():
         raise ShadowError("refused: %s has uncommitted changes under rust/" % tree)
     commit = _git_read(tree, "rev-parse", "HEAD").stdout.decode().strip()
+    cargo = [args.cargo, "build", "--release", "--locked", "-p", RUST_PACKAGE]
+    for name in RUST_BINARIES.values():
+        cargo += ["--bin", name]
+    p = subprocess.run(cargo, cwd=str(tree / "rust"))
+    if p.returncode != 0:
+        raise ShadowError("%s failed (exit %d)" % (" ".join(cargo), p.returncode))
+    if dirty() or _git_read(tree, "rev-parse", "HEAD").stdout.decode().strip() != commit:
+        raise ShadowError("refused: %s changed during the build" % tree)
     m = re.search(r'WORKFLOW_RELEASE: &str = "([^"]+)"', (tree / RUST_CONSTANTS).read_text("utf-8"))
     out.mkdir(parents=True, exist_ok=True)
     sums = {}
     for name in RUST_BINARIES.values():
         src = tree / "rust" / "target" / "release" / name
         if not src.is_file():
-            raise ShadowError("%s missing: run cargo build --release first" % src)
+            raise ShadowError("%s missing after the build" % src)
         shutil.copy2(src, out / name)
-        sums[name] = hashlib.sha256((out / name).read_bytes()).hexdigest()
-    build = {"commit": commit, "rust_release": m.group(1) if m else None, "sha256": sums}
+        sums[name] = sha256((out / name).read_bytes())
+    build = {"built_by": BUILT_BY, "cargo": cargo[1:], "commit": commit,
+             "rust_release": m.group(1) if m else None, "sha256": sums}
     (out / "build.json").write_text(json.dumps(build, indent=1, sort_keys=True) + "\n")
     print(json.dumps(build, sort_keys=True))
     return 0
@@ -564,31 +957,43 @@ def main(argv=None):
     p = sub.add_parser("pin")
     p.add_argument("--tree", required=True)
     p.add_argument("--out", required=True)
+    p.add_argument("--cargo", default="cargo")
     p = sub.add_parser("run")
     p.add_argument("--target", required=True)
     p.add_argument("--rust", required=True, help="a pinned dir (shadow.py pin)")
     p.add_argument("--scratch", required=True)
+    p.add_argument("--state-dir", default=None, help="the run index and ledgers (default: $SHADOW_STATE_DIR)")
     p.add_argument("--last", type=int, default=None)
     p.add_argument("--range", default=None, help="A..B, as git log takes it")
+    p.add_argument("--branches", type=int, default=None, help="the last N state commits on the other branches")
     p.add_argument("--live", action="store_true")
     p.add_argument("--items", choices=("changed", "all"), default="changed")
     p.add_argument("--ledger", default=None)
     p.add_argument("--python", default=None, help="the interpreter (default: python3 on PATH)")
     p.add_argument("--clock", default=None, help="the clock file (default: rust/shadow/clock.json)")
     p = sub.add_parser("summary")
-    p.add_argument("ledger", nargs="+")
+    p.add_argument("ledger", nargs="*")
+    p.add_argument("--state-dir", default=None)
     p.add_argument("--clock", default=None)
     p.add_argument("--today", default=None)
-    p = sub.add_parser("reset")
-    p.add_argument("--ledger", required=True)
-    p.add_argument("--line", type=int, required=True, help="1-based line of the DIFF row")
-    p.add_argument("--surface", required=True)
-    p.add_argument("--reason", required=True)
-    p.add_argument("--date", default=None, help="YYYY-MM-DD (default: today)")
-    p.add_argument("--clock", default=None)
+    for cmd in ("decide", "reset"):
+        p = sub.add_parser(cmd)
+        p.add_argument("--state-dir", default=None)
+        p.add_argument("--ledger", required=True)
+        p.add_argument("--line", type=int, required=True, help="1-based line of the DIFF row")
+        if cmd == "decide":
+            p.add_argument("--decision", required=True, choices=DECISIONS)
+            p.add_argument("--surface", default=None)
+        else:
+            p.add_argument("--surface", required=True)
+        p.add_argument("--reason", required=True)
+        p.add_argument("--date", default=None, help="YYYY-MM-DD, UTC (default: today)")
+        p.add_argument("--today", default=None, help=argparse.SUPPRESS)
+        p.add_argument("--clock", default=None)
     args = ap.parse_args(argv)
     try:
-        return {"pin": cmd_pin, "run": cmd_run, "summary": cmd_summary, "reset": cmd_reset}[args.cmd](args)
+        return {"pin": cmd_pin, "run": cmd_run, "summary": cmd_summary, "decide": cmd_decide,
+                "reset": cmd_reset}[args.cmd](args)
     except (ShadowError, ValueError, KeyError) as exc:
         print("shadow.py: %s" % exc, file=sys.stderr)
         return 2

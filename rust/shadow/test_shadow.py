@@ -1,4 +1,5 @@
 """Self-tests of the shadow runner (stdlib unittest, no network, no Rust build)."""
+import contextlib
 import io
 import json
 import os
@@ -11,11 +12,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import shadow  # noqa: E402
 
-CTX = {"repo": "/r", "root": "/t", "installed_release": "2.29.22", "rust_release": "2.29.22", "cpython": (3, 14)}
+CTX = {"repo": "/r", "root": "/t", "installed_release": "2.29.22", "rust_release": "2.29.22"}
+OLD = dict(CTX, installed_release="2.29.3")
 
 
-def res(stdout=b"", stderr=b"", code=0):
-    return {"stdout": stdout, "stderr": stderr, "exit_code": code, "seconds": 0.1}
+def res(stdout=b"", stderr=b"", code=0, failure=None, changed=False):
+    return {"stdout": stdout, "stderr": stderr, "exit_code": code, "seconds": 0.1, "failure": failure,
+            "clone_changed": changed}
 
 
 def env(release, result=None):
@@ -44,6 +47,27 @@ def make_repo(root, states):
     return root
 
 
+def quiet(fn, *args):
+    """(return value, stdout, stderr) of fn(*args)."""
+    out, err = io.StringIO(), io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        code = fn(*args)
+    return code, out.getvalue(), err.getvalue()
+
+
+def make_pin(pin, protocol_body, state_body, release="2.29.22"):
+    pin.mkdir()
+    sums = {}
+    for name, body in (("workflow-core-protocol-cli", protocol_body), ("workflow-core-state-cli", state_body)):
+        p = pin / name
+        p.write_text("#!%s\n%s" % (sys.executable, body))
+        p.chmod(0o755)
+        sums[name] = shadow.sha256(p.read_bytes())
+    (pin / "build.json").write_text(json.dumps({"built_by": shadow.BUILT_BY, "commit": "b" * 40,
+                                                "rust_release": release, "sha256": sums}))
+    return pin
+
+
 class Classifier(unittest.TestCase):
     def test_identical(self):
         self.assertEqual(shadow.classify(res(b"x"), res(b"x"), "protocol", CTX), ("identical", {}, None))
@@ -51,8 +75,19 @@ class Classifier(unittest.TestCase):
     def test_release_normalized_at_both_paths(self):
         py = env("2.29.16", {"workflow_release": "2.29.16"})
         rs = env("2.29.22", {"workflow_release": "2.29.22"})
-        cls, used, detail = shadow.classify(res(py), res(rs), "protocol", CTX)
+        cls, used, detail = shadow.classify(res(py), res(rs), "protocol", dict(CTX, installed_release="2.29.16"))
         self.assertEqual((cls, used, detail), ("identical-after-normalizers", {"workflow-release": 4}, None))
+
+    def test_wrong_raw_release_is_diff(self):
+        """The normalizer would hide it: each side must name its own release."""
+        wrong_rust = env("2.29.21", {"workflow_release": "2.29.21"})
+        ok = env("2.29.22", {"workflow_release": "2.29.22"})
+        cls, _, detail = shadow.classify(res(ok), res(wrong_rust), "protocol", CTX)
+        self.assertEqual(cls, "DIFF")
+        self.assertIn("rust names release '2.29.21'", detail)
+        cls, _, detail = shadow.classify(res(env("2.29.21")), res(env("2.29.22")), "protocol", CTX)
+        self.assertEqual(cls, "DIFF")
+        self.assertIn("python names release", detail)
 
     def test_release_elsewhere_is_not_normalized(self):
         py = env("2.29.22", {"other": "2.29.16"})
@@ -71,18 +106,41 @@ class Classifier(unittest.TestCase):
         self.assertEqual(cls, "DIFF")
         self.assertIn("stderr differs", detail)
 
-    def test_timeout_never_identical(self):
-        self.assertEqual(shadow.classify(res(code=None), res(code=None), "protocol", CTX)[0], "DIFF")
+    def test_abnormal_results_are_always_diff(self):
+        """Timeouts, spawn failures, signals, Rust panics and writes into the clone are
+        a DIFF at any release, even when both sides print the same bytes."""
+        cases = {
+            "both time out": (res(code=None, failure="timeout"), res(code=None, failure="timeout")),
+            "rust spawn failure": (res(b"x"), res(code=None, failure="spawn failure")),
+            "rust panics": (res(b"x"), res(b"", b"thread 'main' panicked at src/x.rs\n", 101)),
+            "panic message": (res(b"x", code=1), res(b"x", b"panicked at x", 1)),
+            "python killed": (res(code=-9), res(code=-9)),
+            "python wrote into the clone": (res(b"x", changed=True), res(b"x")),
+            "rust wrote into the clone": (res(b"x"), res(b"x", changed=True)),
+        }
+        for ctx in (CTX, OLD, dict(CTX, installed_release=None)):
+            for name, (py, rs) in cases.items():
+                cls, _, detail = shadow.classify(py, rs, "protocol", ctx)
+                self.assertEqual(cls, "DIFF", (name, ctx["installed_release"]))
+                self.assertTrue(detail, name)
 
-    def test_older_release_is_python_version(self):
-        ctx = dict(CTX, installed_release="2.29.14")
-        cls, _, detail = shadow.classify(res(b"a"), res(b"b"), "protocol", ctx)
-        self.assertEqual(cls, "python-version")
+    def test_abnormal_reasons(self):
+        self.assertEqual(shadow.abnormal(res(code=None, failure="timeout"), "python"), "timeout")
+        self.assertEqual(shadow.abnormal(res(code=-15), "rust"), "signal 15")
+        self.assertEqual(shadow.abnormal(res(code=101), "rust"), "panic (exit 101)")
+        self.assertIsNone(shadow.abnormal(res(code=101), "python"))
+        self.assertIsNone(shadow.abnormal(res(code=2), "rust"))
+
+    def test_older_release_is_evidence_class(self):
+        cls, _, detail = shadow.classify(res(b"a"), res(b"b"), "protocol", OLD)
+        self.assertEqual(cls, "older-release")
         self.assertTrue(detail)
 
-    def test_older_interpreter_is_python_version(self):
-        self.assertEqual(shadow.classify(res(b"a"), res(b"b"), "protocol", dict(CTX, cpython=(3, 12)))[0],
-                         "python-version")
+    def test_no_automatic_python_version(self):
+        self.assertNotIn("python-version", shadow.CLASSES)
+        self.assertIn("python-version", shadow.DECISIONS)
+        # the interpreter is not the classifier's business: at the ported release it is a DIFF
+        self.assertEqual(shadow.classify(res(b"a"), res(b"b"), "protocol", CTX)[0], "DIFF")
 
     def test_unknown_or_newer_release_is_diff(self):
         for rel in (None, "2.29.22", "2.30.0", "x"):
@@ -99,18 +157,29 @@ class Classifier(unittest.TestCase):
 
 
 class Ledger(unittest.TestCase):
-    META = {"run": "r", "target": "t", "mode": "history", "commit": "c" * 40, "installed_release": "2.29.22",
-            "rust_build_commit": "b" * 40, "rust_release": "2.29.22", "cpython": "3.14.10"}
+    META = {"run": "20261211T100000Z", "target": "t", "mode": "history", "commit": "c" * 40,
+            "installed_release": "2.29.22", "rust_build_commit": "b" * 40, "rust_release": "2.29.22",
+            "cpython": "3.14.10"}
 
     def test_schema(self):
         rec = shadow.make_record(self.META, "protocol", "describe", ["describe"], None, None,
                                  res(b"o", b"e"), res(b"o", b"e"), "identical", {}, None)
         back = json.loads(json.dumps(rec))
         self.assertEqual(tuple(back), shadow.LEDGER_KEYS)
+        self.assertEqual(back["schema"], 2)
         self.assertEqual(set(back["sha256"]["python"]), {"stdout", "stderr"})
         self.assertEqual(back["sha256"]["python"], back["sha256"]["rust"])
         self.assertEqual(back["exit"], {"python": 0, "rust": 0})
+        self.assertEqual(back["abnormal"], {"python": None, "rust": None})
+        self.assertEqual(back["clone_changed"], {"python": False, "rust": False})
+        self.assertIsNone(back["live"])
         self.assertIn(back["class"], shadow.CLASSES)
+
+    def test_abnormal_recorded(self):
+        rec = shadow.make_record(self.META, "protocol", "verify", [], None, None, res(b"x"),
+                                 res(code=None, failure="timeout"), "DIFF", {}, "rust: timeout")
+        self.assertEqual(rec["abnormal"], {"python": None, "rust": "timeout"})
+        self.assertEqual(rec["exit"], {"python": 0, "rust": None})
 
     def test_not_ported_record(self):
         rec = shadow.make_record(self.META, "none", "backlog status", ["status"], None, None,
@@ -162,7 +231,7 @@ class Clones(unittest.TestCase):
     def test_live_copy_is_a_copy(self):
         clone = shadow.make_clone(self.src, self.scratch, "c")
         shadow.checkout(clone, self.scratch, "HEAD")
-        self.assertTrue(shadow.copy_ai_review(self.src, clone, self.scratch))
+        self.assertEqual(shadow.copy_ai_review(self.src, clone, self.scratch), (True, []))
         copied = clone / ".ai-review" / "item" / "f.md"
         self.assertFalse(copied.is_symlink() or (clone / ".ai-review").is_symlink())
         copied.write_text("changed in the clone\n")
@@ -172,6 +241,42 @@ class Clones(unittest.TestCase):
         self.assertFalse((self.src / ".ai-review" / "new").exists())
         self.assertEqual(git(self.src, "status", "--porcelain", "--untracked-files=no").stdout, b"")
         self.assertNotEqual(os.stat(copied).st_ino, os.stat(self.src / ".ai-review" / "item" / "f.md").st_ino)
+
+    def test_live_copy_neither_follows_nor_keeps_links(self):
+        outside = self.root / "outside"
+        outside.mkdir()
+        (outside / "secret").write_text("outside\n")
+        (self.src / ".ai-review" / "link-file").symlink_to(outside / "secret")
+        (self.src / ".ai-review" / "link-dir").symlink_to(outside)
+        clone = shadow.make_clone(self.src, self.scratch, "c")
+        shadow.checkout(clone, self.scratch, "HEAD")
+        copied, skipped = shadow.copy_ai_review(self.src, clone, self.scratch)
+        self.assertTrue(copied)
+        self.assertEqual(skipped, [".ai-review/link-dir", ".ai-review/link-file"])
+        self.assertFalse(os.path.lexists(clone / ".ai-review" / "link-file"))
+        self.assertFalse(os.path.lexists(clone / ".ai-review" / "link-dir"))
+        self.assertTrue((clone / ".ai-review" / "item" / "f.md").is_file())
+
+    def test_uncommitted_flag_reads_without_writing(self):
+        self.assertEqual(shadow.target_uncommitted(self.src)["tracked_modified"], 0)
+        (self.src / shadow.STATE_PATH).write_text("{}")
+        index = (self.src / ".git" / "index").read_bytes()
+        flag = shadow.target_uncommitted(self.src)
+        self.assertEqual((flag["tracked_modified"], flag["state_modified"]), (1, True))
+        self.assertEqual((self.src / ".git" / "index").read_bytes(), index)
+
+    def test_clone_snapshot_sees_writes(self):
+        clone = shadow.make_clone(self.src, self.scratch, "c")
+        shadow.checkout(clone, self.scratch, "HEAD")
+        shadow.copy_ai_review(self.src, clone, self.scratch)
+        before = shadow.clone_snapshot(clone)
+        self.assertEqual(shadow.clone_snapshot(clone), before)
+        f = clone / ".ai-review" / "item" / "f.md"
+        f.write_text("other content\n")
+        after = shadow.clone_snapshot(clone)
+        self.assertNotEqual(after, before)
+        (clone / shadow.STATE_PATH).write_text("{}")
+        self.assertNotEqual(shadow.clone_snapshot(clone), after)
 
     def test_writes_refused_outside_a_scratch_clone(self):
         with self.assertRaises(shadow.ShadowError):
@@ -185,6 +290,17 @@ class Clones(unittest.TestCase):
         with self.assertRaises(shadow.ShadowError):
             shadow.checkout(clone, self.scratch, "HEAD")
 
+    def test_ledger_and_state_dir_inside_the_target_refused(self):
+        pin = make_pin(self.root / "pin", "print(1)\n", "print(1)\n")
+        base = ["run", "--target", str(self.src), "--rust", str(pin), "--scratch", str(self.scratch), "--live",
+                "--python", sys.executable]
+        for extra in (["--state-dir", str(self.src / "st")],
+                      ["--state-dir", str(self.root / "st"), "--ledger", str(self.src / "l.jsonl")]):
+            code, _, err = quiet(shadow.main, base + extra)
+            self.assertEqual(code, 2, extra)
+            self.assertIn("inside the target", err)
+        self.assertFalse((self.src / "st").exists() or (self.src / "l.jsonl").exists())
+
     def test_commits_and_changed_items(self):
         clone = shadow.make_clone(self.src, self.scratch, "c")
         commits = shadow.state_commits(clone, "HEAD", last=5)
@@ -195,19 +311,68 @@ class Clones(unittest.TestCase):
         self.assertEqual(shadow.changed_items(s1, s0), ["a", "b"])
         self.assertEqual(shadow.changed_items(s1, s1), [])
 
+    def test_branch_commits(self):
+        head = git(self.src, "rev-parse", "HEAD").stdout.decode().strip()
+        git(self.src, "checkout", "-q", "-b", "milestone/x", "HEAD~1")
+        (self.src / shadow.STATE_PATH).write_text(json.dumps({"work_items": {"x": {"phase": "IMPLEMENTING"}}}))
+        git(self.src, "commit", "-q", "-am", "branch state")
+        branch_head = git(self.src, "rev-parse", "HEAD").stdout.decode().strip()
+        git(self.src, "checkout", "-q", "main")
+        clone = shadow.make_clone(self.src, self.scratch, "c")
+        self.assertEqual(shadow.branch_commits(clone, head, 10), [branch_head])
+
+    def test_pin_builds_and_run_refuses_other_pins(self):
+        tree = self.root / "tree"
+        consts = tree / shadow.RUST_CONSTANTS
+        consts.parent.mkdir(parents=True)
+        consts.write_text('pub const WORKFLOW_RELEASE: &str = "2.29.22";\n')
+        (tree / "rust" / "Cargo.toml").write_text("[workspace]\n")
+        (tree / ".gitignore").write_text("rust/target/\n")
+        git(tree, "init", "-q", "-b", "main")
+        git(tree, "add", "-A")
+        git(tree, "commit", "-q", "-m", "tree")
+        cargo = self.root / "cargo"
+        cargo.write_text("#!%s\nimport sys, pathlib\nargs = sys.argv[1:]\n"
+                         "d = pathlib.Path('target/release'); d.mkdir(parents=True, exist_ok=True)\n"
+                         "[(d / args[i + 1]).write_text('bin ' + args[i + 1]) for i, a in enumerate(args) if a == '--bin']\n"
+                         % sys.executable)
+        cargo.chmod(0o755)
+        out = self.root / "pinned"
+        code, text, _ = quiet(shadow.main, ["pin", "--tree", str(tree), "--out", str(out), "--cargo", str(cargo)])
+        self.assertEqual(code, 0)
+        build = shadow.load_build(out)
+        self.assertEqual((build["built_by"], build["rust_release"]), (shadow.BUILT_BY, "2.29.22"))
+        self.assertEqual(build["cargo"][:3], ["build", "--release", "--locked"])
+        self.assertEqual(build["commit"], git(tree, "rev-parse", "HEAD").stdout.decode().strip())
+        (out / "workflow-core-state-cli").write_text("other")
+        with self.assertRaises(shadow.ShadowError):
+            shadow.load_build(out)
+        (out / "workflow-core-state-cli").write_text("bin workflow-core-state-cli")
+        b = json.loads((out / "build.json").read_text())
+        del b["built_by"]
+        (out / "build.json").write_text(json.dumps(b))
+        with self.assertRaises(shadow.ShadowError):
+            shadow.load_build(out)
+        consts.write_text("changed\n")
+        code, _, err = quiet(shadow.main, ["pin", "--tree", str(tree), "--out", str(out), "--cargo", str(cargo)])
+        self.assertEqual(code, 2)
+        self.assertIn("uncommitted", err)
+
     def test_end_to_end_with_stub_front_ends(self):
         """A target whose 'installed' scripts and a pinned dir of stub binaries
-        print the same envelope with different releases: every ported call is
-        identical after the workflow-release normalizer."""
-        stub = ('import json, sys\nargv = sys.argv[1:]\nop = [a for a in argv if not a.startswith("-")]\n'
+        print the same envelope with their own releases: every ported call is
+        identical after the workflow-release normalizer; the run is indexed, and
+        a changed ledger is flagged."""
+        stub = ('import json, sys\nargv = sys.argv[1:]\n'
                 'body = {"ok": True, "argv": argv, "result": {"capabilities": {"artifact_kinds": ["k1"]}},'
                 ' "workflow_release": "%s"}\nprint(json.dumps(body))\n')
+        echo = 'import sys\nprint(" ".join(sys.argv[1:]))\n'
         src = self.root / "src2"
         src.mkdir()
         git(src, "init", "-q", "-b", "main")
         (src / "scripts").mkdir()
         (src / shadow.PROTOCOL_SCRIPT).write_text(stub % "2.29.22")
-        (src / shadow.STATE_SCRIPT).write_text('import sys\nprint(" ".join(sys.argv[1:]))\n')
+        (src / shadow.STATE_SCRIPT).write_text(echo)
         (src / ".ai-review").mkdir()
         (src / ".ai-review" / "f").write_text("x")
         state = src / shadow.STATE_PATH
@@ -216,46 +381,59 @@ class Clones(unittest.TestCase):
             state.write_text(json.dumps({"work_items": {"a": {"phase": phase}}}))
             git(src, "add", shadow.STATE_PATH, "scripts")
             git(src, "commit", "-q", "-m", phase)
-        self.src = src
-        pin = self.root / "pin"
-        pin.mkdir()
-        sums = {}
-        for name, body in (("workflow-core-protocol-cli", stub % "2.29.23"),
-                           ("workflow-core-state-cli", 'import sys\nprint(" ".join(sys.argv[1:]))\n')):
-            p = pin / name
-            p.write_text("#!%s\n%s" % (sys.executable, body))
-            p.chmod(0o755)
-            sums[name] = shadow.hashlib.sha256(p.read_bytes()).hexdigest()
-        (pin / "build.json").write_text(json.dumps({"commit": "b" * 40, "rust_release": "2.29.23", "sha256": sums}))
-        ledger = self.scratch / "l.jsonl"
-        out = io.StringIO()
-        old = sys.stdout
-        sys.stdout = out
-        try:
-            code = shadow.main(["run", "--target", str(self.src), "--rust", str(pin), "--scratch", str(self.scratch),
-                                "--last", "10", "--live", "--ledger", str(ledger), "--python", sys.executable,
-                                "--clock", str(shadow.CLOCK_FILE)])
-        finally:
-            sys.stdout = old
+        state.write_text(json.dumps({"work_items": {"a": {"phase": "MILESTONE_COMPLETE"}}, "x": 1}))
+        pin = make_pin(self.root / "pin", stub % "2.29.22", echo)
+        st = self.root / "state"
+        ledger = st / "src2.jsonl"
+        argv = ["run", "--target", str(src), "--rust", str(pin), "--scratch", str(self.scratch),
+                "--state-dir", str(st), "--last", "10", "--live", "--python", sys.executable,
+                "--clock", str(shadow.CLOCK_FILE)]
+        code, _, _ = quiet(shadow.main, argv)
         recs = shadow.read_ledger(ledger)
         self.assertEqual(code, 0, [r["detail"] for r in recs if r["class"] == "DIFF"])
-        classes = {r["class"] for r in recs}
-        self.assertEqual(classes, {"identical", "identical-after-normalizers", "not-ported"})
+        self.assertEqual({r["class"] for r in recs}, {"identical", "not-ported"})
         self.assertEqual({r["mode"] for r in recs}, {"history", "live"})
+        self.assertFalse(any(r["clone_changed"]["python"] or r["clone_changed"]["rust"] for r in recs))
+        live = [r for r in recs if r["mode"] == "live"]
+        self.assertEqual(live[0]["live"]["uncommitted"]["state_modified"], True)
+        self.assertEqual(live[0]["live"]["skipped_links"], [])
         self.assertTrue(any(r["op"] == "resolve-artifact k1" for r in recs))
-        s = shadow.summarize(recs)
-        self.assertEqual(s["items_through_complete"], 1)
-        self.assertEqual(git(self.src, "status", "--porcelain", "--untracked-files=no").stdout, b"")
+        self.assertEqual(shadow.summarize(recs)["items_through_complete"], 1)
+        self.assertEqual(git(src, "status", "--porcelain", "--untracked-files=no").stdout, b" M %s\n"
+                         % shadow.STATE_PATH.encode())
+        # the run index records the ledger; a second run appends and chains
+        code, _, _ = quiet(shadow.main, argv)
+        self.assertEqual(code, 0)
+        entries, problems, _ = shadow.read_index(st)
+        self.assertEqual((len(entries), problems), (2, []))
+        self.assertEqual(entries[1]["rows_before"], entries[0]["rows_after"])
+        self.assertEqual(entries[1]["rows_after"], len(shadow.read_ledger(ledger)))
+        code, out, _ = quiet(shadow.main, ["summary", "--state-dir", str(st), "--today", "2026-12-12"])
+        self.assertTrue(json.loads(out)["integrity"]["ok"])
+        # a row removed from the ledger: summary flags it and a later run refuses the ledger
+        lines = ledger.read_text().splitlines(keepends=True)
+        ledger.write_text("".join(lines[:-1]))
+        code, out, _ = quiet(shadow.main, ["summary", "--state-dir", str(st)])
+        report = json.loads(out)
+        self.assertEqual(code, 1)
+        self.assertFalse(report["integrity"]["ok"])
+        self.assertIn("changed since run", report["integrity"]["problems"][0])
+        self.assertTrue(all(s["status"].startswith(("NOT CLEAN", "not-started")) for s in report["surfaces"].values()))
+        code, _, err = quiet(shadow.main, argv)
+        self.assertEqual(code, 2)
+        self.assertIn("fails its check", err)
 
 
 class Clock(unittest.TestCase):
-    META = dict(Ledger.META, target="workflow-manager", run="20261211T100000")
+    META = dict(Ledger.META, target="workflow-manager", run="20261211T100000Z")
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
         self.clock = self.root / "clock.json"
         self.clock.write_text(shadow.CLOCK_FILE.read_text())
+        self.st = self.root / "state"
+        self.st.mkdir()
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -264,10 +442,32 @@ class Clock(unittest.TestCase):
         return shadow.make_record(dict(self.META, **meta), front_end, op, [], item, phase,
                                   res(), None if cls == "not-ported" else res(), cls, {}, None)
 
-    def write_ledger(self, recs):
-        path = self.root / "l.jsonl"
+    def write_ledger(self, recs, name="l.jsonl"):
+        """A ledger recorded in the run index, as a run leaves it."""
+        path = self.st / name
         path.write_text("".join(json.dumps(r) + "\n" for r in recs))
+        _, _, prev = shadow.read_index(self.st)
+        sha, rows = shadow.file_digest(path)
+        shadow.append_index(self.st, {"run": "r", "target": "t", "ledger": str(path), "rows_before": 0,
+                                      "sha256_before": shadow.sha256(b""), "rows_after": rows, "sha256_after": sha},
+                            prev)
         return path
+
+    def decide(self, ledger, line, decision, reason="r", date=None, surface=None, cmd="decide", today="2026-12-20"):
+        argv = [cmd, "--state-dir", str(self.st), "--ledger", str(ledger), "--line", str(line), "--reason", reason,
+                "--clock", str(self.clock), "--today", today]
+        if cmd == "decide":
+            argv += ["--decision", decision]
+        if surface:
+            argv += ["--surface", surface]
+        if date:
+            argv += ["--date", date]
+        return quiet(shadow.main, argv)
+
+    def summary(self, today="2026-12-25"):
+        code, out, _ = quiet(shadow.main, ["summary", "--state-dir", str(self.st), "--clock", str(self.clock),
+                                           "--today", today])
+        return code, json.loads(out)
 
     def test_committed_clock(self):
         clock = shadow.load_clock()
@@ -277,7 +477,7 @@ class Clock(unittest.TestCase):
         for later in ("generator", "fingerprint-cli", "backlog", "retention"):
             self.assertIsNone(clock["surfaces"][later]["started"])
         for surf in clock["surfaces"].values():
-            self.assertEqual(surf["resets"], [])
+            self.assertEqual((surf["resets"], surf["decisions"]), ([], []))
 
     def test_surface_of(self):
         self.assertEqual(shadow.surface_of(self.rec("protocol", "verify", "identical")), "protocol")
@@ -286,67 +486,150 @@ class Clock(unittest.TestCase):
         self.assertEqual(shadow.surface_of(self.rec("none", "fingerprint --resolve-feedback-path", "not-ported")),
                          "fingerprint-cli")
 
-    def test_surface_summary(self):
-        recs = [self.rec("protocol", "next-action --work-item", "identical", "a", "IMPLEMENTING"),
-                self.rec("protocol", "next-action --work-item", "DIFF", "a", "MILESTONE_COMPLETE"),
+    def test_only_ported_release_rows_count(self):
+        recs = [self.rec("protocol", "next-action --work-item", "identical", "a", "IMPLEMENTING", mode="live"),
+                self.rec("protocol", "next-action --work-item", "identical", "a", "MILESTONE_COMPLETE"),
                 self.rec("state", "--acceptance-gate", "identical", "a", "MILESTONE_COMPLETE"),
-                self.rec("protocol", "verify", "identical", target="workflow"),       # evidence only
-                self.rec("protocol", "verify", "identical", run="20261210T000000")]  # before the start
-        out = shadow.surface_summary(recs, shadow.load_clock(self.clock), shadow._date("2026-12-25"))
-        self.assertEqual(out["protocol"]["days_since_start"], 14)
-        self.assertEqual(out["protocol"]["calls"], 2)
-        self.assertEqual(out["protocol"]["classes"], {"identical": 1, "DIFF": 1})
-        self.assertEqual(out["protocol"]["items_through_complete"], 1)
-        self.assertEqual((out["state-cli"]["calls"], out["state-cli"]["items_through_complete"]), (1, 0))
-        self.assertEqual((out["backlog"]["clock_start"], out["backlog"]["days_since_start"], out["backlog"]["calls"]),
-                         (None, None, 0))
+                self.rec("protocol", "verify", "older-release", installed_release="2.29.21"),
+                self.rec("protocol", "verify", "older-release", target="workflow-controller",
+                         installed_release="2.29.3"),
+                self.rec("protocol", "verify", "DIFF", installed_release="2.30.0"),
+                self.rec("protocol", "verify", "DIFF", cpython="3.13.5"),
+                self.rec("protocol", "verify", "identical", target="workflow"),
+                self.rec("protocol", "verify", "identical", run="20261210T000000Z")]
+        self.write_ledger(recs)
+        code, report = self.summary()
+        self.assertEqual(code, 0)
+        p = report["surfaces"]["protocol"]
+        self.assertEqual(p["days_since_start"], 14)
+        self.assertEqual(p["status"], "clean")
+        self.assertEqual(p["counted"]["calls"], 2)
+        self.assertEqual(p["counted"]["classes"], {"identical": 2})
+        self.assertEqual((p["counted"]["items_through_complete"], p["counted"]["unexplained_diffs"]), (1, 0))
+        self.assertEqual(p["evidence_only"]["calls"], 6)
+        self.assertEqual(p["evidence_only"]["unexplained_diffs"], 2)
+        self.assertEqual(set(p["evidence_only"]["reasons"]),
+                         {"older-release", "newer-release", "cpython-3.13.5", "evidence-repository",
+                          "before-clock-start"})
+        self.assertEqual(p["repositories"]["workflow-controller"]["counted"], 0)
+        self.assertEqual(p["repositories"]["workflow-controller"]["installed_releases"], ["2.29.3"])
+        self.assertEqual(len(p["no_clock_evidence"]), 1)
+        self.assertIn("workflow-controller adds no clock evidence", p["no_clock_evidence"][0])
+        self.assertEqual(p["live_days_per_week"], {"workflow-manager": {"2026-W50": 1}})
+        s = report["surfaces"]["state-cli"]
+        self.assertEqual((s["counted"]["calls"], s["counted"]["items_through_complete"]), (1, 0))
+        b = report["surfaces"]["backlog"]
+        self.assertEqual((b["clock_start"], b["days_since_start"], b["counted"]["calls"], b["status"]),
+                         (None, None, 0, "not-started"))
+
+    def test_unexplained_diff_blocks_a_clean_clock(self):
+        ledger = self.write_ledger([self.rec("protocol", "verify", "identical"),
+                                    self.rec("protocol", "next-action", "DIFF")])
+        code, report = self.summary()
+        self.assertEqual(code, 1)
+        self.assertEqual(report["surfaces"]["protocol"]["status"], "NOT CLEAN: 1 unexplained DIFF")
+        code, _, err = self.decide(ledger, 2, "not-a-port-error", reason="defect:wf-123, frozen Python")
+        self.assertEqual(code, 0, err)
+        code, report = self.summary()
+        p = report["surfaces"]["protocol"]
+        self.assertEqual((code, p["status"], p["decisions"], p["resets"]), (0, "clean", 1, 0))
+        self.assertEqual(p["counted"]["classes"], {"identical": 1, "DIFF (not-a-port-error)": 1})
+        self.assertEqual(p["clock_start"], "2026-12-11")
 
     def test_reset_restarts_only_its_surface(self):
         ledger = self.write_ledger([self.rec("protocol", "verify", "identical"),
-                                    self.rec("protocol", "next-action", "DIFF", run="20261214T000000"),
-                                    self.rec("state", "--acceptance-gate", "identical", run="20261214T000000")])
-        old, sys.stdout = sys.stdout, io.StringIO()
-        try:
-            code = shadow.main(["reset", "--ledger", str(ledger), "--line", "2", "--surface", "protocol",
-                                "--reason", "port error in next-action", "--date", "2026-12-15",
-                                "--clock", str(self.clock)])
-        finally:
-            sys.stdout = old
-        self.assertEqual(code, 0)
+                                    self.rec("protocol", "next-action", "DIFF", run="20261214T000000Z"),
+                                    self.rec("state", "--acceptance-gate", "identical", run="20261214T000000Z")])
+        code, _, err = self.decide(ledger, 2, None, reason="port error in next-action", date="2026-12-15",
+                                   surface="protocol", cmd="reset")
+        self.assertEqual(code, 0, err)
         clock = shadow.load_clock(self.clock)
         resets = clock["surfaces"]["protocol"]["resets"]
         self.assertEqual(len(resets), 1)
-        self.assertEqual((resets[0]["date"], resets[0]["line"], resets[0]["row"]["op"]),
-                         ("2026-12-15", 2, "next-action"))
+        self.assertEqual((resets[0]["decision"], resets[0]["date"], resets[0]["line"], resets[0]["row"]["op"]),
+                         ("port-error", "2026-12-15", 2, "next-action"))
         raw = ledger.read_text().splitlines()[1]
-        self.assertEqual(resets[0]["row_sha256"], shadow.hashlib.sha256(raw.encode()).hexdigest())
+        self.assertEqual(resets[0]["row_sha256"], shadow.sha256(raw))
         self.assertEqual(clock["surfaces"]["protocol"]["started"], "2026-12-11")
         self.assertEqual(shadow.clock_start(clock["surfaces"]["protocol"]), "2026-12-15")
         self.assertEqual(shadow.clock_start(clock["surfaces"]["state-cli"]), "2026-12-11")
-        out = shadow.surface_summary(shadow.read_ledger(ledger), clock, shadow._date("2026-12-20"))
-        self.assertEqual((out["protocol"]["days_since_start"], out["protocol"]["resets"], out["protocol"]["calls"]),
-                         (5, 1, 0))
-        self.assertEqual((out["state-cli"]["days_since_start"], out["state-cli"]["calls"]), (9, 1))
+        code, report = self.summary("2026-12-20")
+        p, s = report["surfaces"]["protocol"], report["surfaces"]["state-cli"]
+        self.assertEqual((p["days_since_start"], p["resets"], p["counted"]["calls"]), (5, 1, 0))
+        self.assertEqual(p["evidence_only"]["reasons"]["before-clock-start"], {"identical": 1, "DIFF (port-error)": 1})
+        self.assertEqual((s["days_since_start"], s["counted"]["calls"]), (9, 1))
 
-    def test_reset_refusals(self):
+    def test_decide_port_error_is_a_reset(self):
+        ledger = self.write_ledger([self.rec("state", "--acceptance-gate", "DIFF")])
+        code, _, err = self.decide(ledger, 1, "port-error", reason="wrong gate")
+        self.assertEqual(code, 0, err)
+        self.assertEqual(shadow.clock_start(shadow.load_clock(self.clock)["surfaces"]["state-cli"]), "2026-12-20")
+
+    def test_python_version_only_on_another_interpreter(self):
+        ledger = self.write_ledger([self.rec("protocol", "verify", "DIFF"),
+                                    self.rec("protocol", "verify", "DIFF", cpython="3.13.5", item="x")])
+        code, _, err = self.decide(ledger, 1, "python-version", reason="dict order")
+        self.assertEqual(code, 2)
+        self.assertIn("reference CPython", err)
+        code, _, err = self.decide(ledger, 2, "python-version", reason="traced to 3.13's json")
+        self.assertEqual(code, 0, err)
+        self.assertEqual(shadow.load_clock(self.clock)["surfaces"]["protocol"]["decisions"][0]["decision"],
+                         "python-version")
+
+    def test_decision_refusals(self):
         ledger = self.write_ledger([self.rec("protocol", "verify", "identical"),
-                                    self.rec("protocol", "verify", "python-version"),
-                                    self.rec("protocol", "verify", "DIFF")])
+                                    self.rec("protocol", "verify", "older-release", installed_release="2.29.3"),
+                                    self.rec("protocol", "verify", "DIFF", run="20261214T000000Z")])
         before = self.clock.read_bytes()
-        err = io.StringIO()
-        old = sys.stderr
-        sys.stderr = err
-        try:
-            for line, surface, reason in ((1, "protocol", "x"), (2, "protocol", "x"), (4, "protocol", "x"),
-                                          (3, "state-cli", "x"), (3, "backlog", "x"), (3, "nope", "x"),
-                                          (3, "protocol", " ")):
-                code = shadow.main(["reset", "--ledger", str(ledger), "--line", str(line), "--surface", surface,
-                                    "--reason", reason, "--clock", str(self.clock)])
-                self.assertEqual(code, 2, (line, surface))
-        finally:
-            sys.stderr = old
+        refusals = [((1, "port-error"), {}), ((2, "port-error"), {}), ((4, "port-error"), {}),
+                    ((3, "port-error"), {"surface": "state-cli"}), ((3, "port-error"), {"reason": " "}),
+                    ((3, "port-error"), {"date": "2026-12-13"}),   # before the row's run date
+                    ((3, "port-error"), {"date": "2026-12-21"}),   # after today
+                    ((3, "not-a-port-error"), {"date": "2026-12-21"})]
+        for (line, decision), kw in refusals:
+            code, _, err = self.decide(ledger, line, decision, **kw)
+            self.assertEqual(code, 2, (line, decision, kw))
+            self.assertIn("refused", err)
+        for cmd_kw in ({"cmd": "reset", "surface": "backlog"}, {"cmd": "reset", "surface": "nope"}):
+            code, _, err = self.decide(ledger, 3, None, **cmd_kw)
+            self.assertEqual(code, 2, cmd_kw)
         self.assertEqual(self.clock.read_bytes(), before)
-        self.assertEqual(err.getvalue().count("refused"), 7)
+        # a second decision on the same row
+        self.assertEqual(self.decide(ledger, 3, "port-error", date="2026-12-14")[0], 0)
+        for decision in ("port-error", "not-a-port-error"):
+            code, _, err = self.decide(ledger, 3, decision)
+            self.assertEqual(code, 2)
+            self.assertIn("already has a decision", err)
+
+    def test_decision_needs_an_unchanged_indexed_ledger(self):
+        loose = self.st / "loose.jsonl"
+        loose.write_text(json.dumps(self.rec("protocol", "verify", "DIFF")) + "\n")
+        self.assertIn("not an unchanged ledger", self.decide(loose, 1, "port-error")[2])
+        ledger = self.write_ledger([self.rec("protocol", "verify", "DIFF")])
+        with open(ledger, "a") as f:
+            f.write(json.dumps(self.rec("protocol", "verify", "identical")) + "\n")
+        self.assertIn("not an unchanged ledger", self.decide(ledger, 1, "port-error")[2])
+
+    def test_integrity_checks(self):
+        ledger = self.write_ledger([self.rec("protocol", "verify", "identical")])
+        self.write_ledger([self.rec("protocol", "verify", "identical")], "m.jsonl")
+        self.assertEqual(self.summary()[0], 0)
+        ledger.unlink()                                    # a dropped ledger
+        code, report = self.summary()
+        self.assertEqual(code, 1)
+        self.assertIn("missing", report["integrity"]["problems"][0])
+        self.assertTrue(report["surfaces"]["protocol"]["status"].startswith("NOT CLEAN"))
+        index = self.st / shadow.INDEX_NAME
+        lines = index.read_text().splitlines(keepends=True)
+        index.write_text(lines[1])                         # an index line dropped
+        code, report = self.summary()
+        self.assertIn("hash chain broken", report["integrity"]["problems"][0])
+        index.unlink()                                     # no index at all
+        code, report = self.summary()
+        self.assertEqual((code, report["integrity"]["ok"]), (1, False))
+        code, out, _ = quiet(shadow.main, ["summary", str(self.st / "m.jsonl"), "--clock", str(self.clock)])
+        self.assertEqual(code, 1)
+        self.assertIn("not read through the run index", json.loads(out)["integrity"]["problems"][0])
 
     def test_classification_never_resets(self):
         """A run records DIFFs but never touches the clock file."""

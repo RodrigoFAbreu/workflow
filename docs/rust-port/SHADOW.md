@@ -1,15 +1,17 @@
 # Rust port: shadow history replay (slice S1)
 
-> For: the two orchestrator lanes and the owner. How to run the read-only shadow replay of the Rust front ends against a target repository's own installed Python Workflow, and how to read its ledger. The tool is `rust/shadow/shadow.py` (stdlib only); it is temporary and is deleted at cutover.
+> For: the two orchestrator lanes and the owner. How to run the read-only shadow replay of the Rust front ends against a target repository's own installed Python Workflow, how to read its ledger, and how the 4-week clock is counted. The tool is `rust/shadow/shadow.py` (stdlib only); it is temporary and is deleted at cutover.
 
 ## What it does
 
 For a target repository (a lane repository using the Workflow), the runner:
 
-1. Clones the target into a scratch directory (`git clone --no-hardlinks`). The target is only read: every git command that writes (`checkout`, `clean`) runs through one function that refuses any path that is not a clone this tool made under the scratch root (a marker file in the clone's git dir names the clone's own path). The scratch root and the target must not contain each other.
+1. Clones the target into a scratch directory (`git clone --no-hardlinks`). The target is only read: every git command that writes (`checkout`, `clean`) runs through one function that refuses any path that is not a clone this tool made under the scratch root (a marker file in the clone's git dir names the clone's own path). The scratch root and the target must not contain each other, and the state dir and the ledger must not be inside the target.
 2. **History mode** (`--last N` or `--range A..B`): checks out each commit touching `docs/ai-workflow/WORKFLOW_STATE.json`, oldest first, then `git clean -ffdx`.
-3. **Live mode** (`--live`): checks out the target's current `HEAD` and copies (never links) its `.ai-review/` into the clone. Uncommitted changes to tracked files are not copied.
-4. At each checkout, runs every read-only operation twice, once with the target's own installed Python (`scripts/workflow_protocol.py` and `scripts/workflow_state.py` at that commit, with `python3` from `PATH`) and once with the Rust front end, with the same argv after the program and the same environment: `PATH`, `LANG=C.UTF-8`, `GIT_CONFIG_NOSYSTEM=1`, `GIT_TERMINAL_PROMPT=0`, `PYTHONDONTWRITEBYTECODE=1`, and a scratch `HOME` and `TMPDIR` at fixed paths, emptied before each call. No credentials are passed, so an operation that would ask the forge sees no `gh` login on both sides. Each call has a 120 s timeout.
+3. **Branch mode** (`--branches N`): the same for the last N such commits on the target's other local branches (for example `milestone/<id>`) that are not reachable from its `HEAD`. `main` is squash-merged, so items mostly reach it already complete; the in-flight phases are on the branches. Rows have mode `branch`.
+4. **Live mode** (`--live`): checks out the target's current `HEAD` and copies its `.ai-review/`: regular files and directories only. A symlink is neither followed nor kept; its path is recorded in the row's `live.skipped_links`. Uncommitted changes to tracked files are not copied; the row's `live.uncommitted` records the target's state: the sha256 of its `git status` (read with `--no-optional-locks`, so git does not refresh the target's index), the number of modified tracked files and whether the state file is one of them (common at a gate).
+5. At each checkout, runs every read-only operation twice, once with the target's own installed Python (`scripts/workflow_protocol.py` and `scripts/workflow_state.py` at that commit, with `python3` from `PATH`) and once with the Rust front end, with the same argv after the program and the same environment: `PATH`, `LANG=C.UTF-8`, `GIT_CONFIG_NOSYSTEM=1`, `GIT_TERMINAL_PROMPT=0`, `PYTHONDONTWRITEBYTECODE=1`, and a scratch `HOME` and `TMPDIR` at fixed paths, emptied before each call. No credentials are passed, so an operation that would ask the forge sees no `gh` login on both sides. Each call has a 120 s timeout.
+6. Before and after each side, takes a snapshot of the clone (its `git status --ignored --untracked-files=all` plus each listed path's size and mtime). A side that changed the clone is recorded in `clone_changed` and makes the pair a DIFF: Python runs first, so a write would otherwise change Rust's input unseen.
 
 The operations, per checkout:
 
@@ -21,48 +23,53 @@ The operations, per checkout:
 | not ported (recorded, not run) | `workflow_backlog.py status`, `next`, `check`; `workflow_retention.py report --json` | once |
 | not ported (recorded, not run) | `workflow_fingerprint.py --resolve-feedback-path <id>` | per item |
 
-The protocol calls pass `--protocol-major 1 --repo-root <clone>`; the state CLI runs with the clone as its working directory. The items are, in history mode, those whose entry differs from the parent commit's state plus the active item (`--items all` takes every item); in live mode, every item.
+The protocol calls pass `--protocol-major 1 --repo-root <clone>`; the state CLI runs with the clone as its working directory. The items are, in history and branch mode, those whose entry differs from the parent commit's state plus the active item (`--items all` takes every item); in live mode, every item.
 
 ## Building the pinned binaries
 
-D-003: no Rust release exists during the port, so the shadow runs a build of a pinned commit. From a clean checkout of this repository at that commit (never set `CARGO_TARGET_DIR`; heavy commands under a memory cap, D-013):
+D-003: no Rust release exists during the port, so the shadow runs a build of a pinned commit. `pin` builds the binaries itself, so a pin cannot carry a stale build from another commit. From a clean checkout of this repository at that commit (never set `CARGO_TARGET_DIR`; under a memory cap, D-013):
 
 ```bash
-cd rust && CARGO_BUILD_JOBS=4 systemd-run --user --scope -q -p MemoryMax=5G -p MemorySwapMax=1G -- \
-  cargo build --release --locked -p workflow-core --bin workflow-core-protocol-cli --bin workflow-core-state-cli
-cd .. && python3 rust/shadow/shadow.py pin --tree . --out <pin-dir>
+CARGO_BUILD_JOBS=4 systemd-run --user --scope -q -p MemoryMax=5G -p MemorySwapMax=1G -- \
+  python3 rust/shadow/shadow.py pin --tree . --out <pin-dir>
 ```
 
-`pin` refuses a tree with uncommitted changes under `rust/crates` or the workspace files, copies the two binaries into `<pin-dir>` and writes `build.json`: the commit, the release the Rust port implements (`WORKFLOW_RELEASE` of `protocol_constants.rs`) and each binary's sha256. `run` refuses binaries whose digest no longer matches.
+`pin` refuses a tree with uncommitted changes under `rust/crates` or the workspace files, runs `cargo build --release --locked -p workflow-core --bin workflow-core-protocol-cli --bin workflow-core-state-cli` in `rust/`, refuses a tree that changed during the build, copies the two binaries into `<pin-dir>` and writes `build.json`: `built_by`, the cargo arguments, the commit, the release the Rust port implements (`WORKFLOW_RELEASE` of `protocol_constants.rs`) and each binary's sha256. `run` refuses a pin that `pin` did not make and binaries whose digest no longer matches.
+
+A target that installs a Workflow release newer than the pinned build's gets DIFFs (and no counted rows): a new Workflow release needs a port update and a re-pin.
 
 ## Running it
 
 ```bash
-python3 rust/shadow/shadow.py run --target <repo> --rust <pin-dir> --scratch <scratch-dir> --last 100 --live
-python3 rust/shadow/shadow.py summary <scratch-dir>/<repo-name>.jsonl [<more ledgers>...]
+python3 rust/shadow/shadow.py run --target <repo> --rust <pin-dir> --scratch <scratch-dir> \
+  --state-dir <state-dir> --last 100 --branches 50 --live
+python3 rust/shadow/shadow.py summary --state-dir <state-dir>
 ```
 
-The scratch directory holds the clone, the per-call `HOME` and `TMPDIR`, the ledger `<repo-name>.jsonl` (appended to; `--ledger` sets another path), its `.summary.json` and `<repo-name>-diffs/`, one directory per DIFF with both sides' stdout and stderr. The run exits 1 when any pair is a DIFF, 2 on a refusal.
+The **scratch directory** holds the clone and the per-call `HOME` and `TMPDIR`; it can be deleted after a run. The **state dir** (`--state-dir`, or `SHADOW_STATE_DIR`) is durable and lives outside every target; it is never committed to a target. It holds the run index `index.jsonl`, the ledgers (`<repo-name>.jsonl` by default, appended to; `--ledger` sets another path outside the target), each run's summary and `<repo-name>-diffs/`, one directory per DIFF with both sides' stdout and stderr. The run exits 1 when any pair is a DIFF, 2 on a refusal.
+
+Times are UTC: the run id (`YYYYMMDDTHHMMSSZ`), the run date the clock compares, and the default date of a decision.
 
 ## The ledger
 
-One JSON object per line and per operation. Keys, in order: `schema` (1), `run`, `target`, `mode` (`history` or `live`), `commit`, `installed_release` (the target's `.workflow-manager/installation.json` at that commit, else the script's `WORKFLOW_RELEASE`), `rust_build_commit`, `rust_release`, `cpython`, `item`, `phase` (the item's phase at that commit), `front_end` (`protocol`, `state` or `none`), `op`, `argv` (after the program, identical on both sides), `exit` (per side), `sha256` (stdout and stderr per side), `class`, `normalizers` (name to the number of values it replaced, both sides together), `seconds` (per side) and `detail` (the compare's first difference and diff, for `python-version` and `DIFF` only).
+One JSON object per line and per operation (schema 2). Keys, in order: `schema`, `run`, `target`, `mode` (`history`, `branch` or `live`), `commit`, `installed_release` (the target's `.workflow-manager/installation.json` at that commit, else the script's `WORKFLOW_RELEASE`), `rust_build_commit`, `rust_release`, `cpython`, `item`, `phase` (the item's phase at that commit), `front_end` (`protocol`, `state` or `none`), `op`, `argv` (after the program, identical on both sides), `exit` (per side), `sha256` (stdout and stderr per side), `class`, `normalizers` (name to the number of values it replaced, both sides together), `seconds` (per side), `abnormal` (per side: `timeout`, `spawn failure`, `signal N`, `panic (exit N)`, `clone changed`, or null), `clone_changed` (per side), `live` (live mode only: `uncommitted` and `skipped_links`) and `detail` (the compare's first difference and diff, for `older-release` and `DIFF` only).
 
 ## The classes
 
-- `identical`: stdout, stderr and the exit code are byte-identical.
-- `identical-after-normalizers`: identical once the normalizers declared for the front end are applied. Only `rust/parity/parity.py`'s closed set is used, imported, validated by its `parse_use` and applied by its `normalize` and `compare` (D-005). Today the only use is `workflow-release` at `stdout:$.workflow_release` and `stdout:$.result.workflow_release` on the protocol (D-022); the state CLI has none. Each use is counted in the record.
-- `python-version`: still different after the normalizers, and produced by an older Python: either the target's installed Workflow release at that commit is older than the release the Rust build ports, or the interpreter is older than CPython 3.14 (D-002 addendum). The class says where the difference comes from; it does not say the difference is harmless, and its `detail` stays in the ledger.
+- `identical`: stdout, stderr and the exit code are byte-identical, and neither side is abnormal.
+- `identical-after-normalizers`: identical once the normalizers declared for the front end are applied. Only `rust/parity/parity.py`'s closed set is used, imported, validated by its `parse_use` and applied by its `normalize` and `compare` (D-005). Today the only use is `workflow-release` at `stdout:$.workflow_release` and `stdout:$.result.workflow_release` on the protocol (D-022); the state CLI has none. Each use is counted in the record. When it fires, the raw values are checked: the Python side must name the target's installed release and the Rust side the pinned build's `rust_release`, else the pair is not identical.
+- `older-release`: still different after the normalizers, and the target's installed Workflow release at that commit is older than the release the Rust build ports. Evidence only: never counted for the clock, its `detail` stays in the ledger.
 - `not-ported`: an operation the Rust front ends do not serve yet; nothing runs.
-- `DIFF`: everything else, including a timeout on either side and an unknown installed release. A DIFF is never explained by the tool.
+- `DIFF`: everything else. Always a DIFF, whatever the release: a timeout, a spawn failure, a signal, a Rust panic (exit 101 or a `panicked at` message), a write into the clone. Also an unknown or newer installed release, and an interpreter other than CPython 3.14 at the ported release. The tool never explains a DIFF.
 
-The summary counts the commits (checkouts), the calls, the items seen, the items seen through `MILESTONE_COMPLETE` (exercised in another phase and later in `MILESTONE_COMPLETE` within the run), the calls per class and per operation, and the time per side.
+`python-version` is not a class the tool assigns. Under the D-002 addendum it is a difference traced to the CPython interpreter version, so it exists only as a recorded decision on one DIFF row (see Decisions).
+
+The summary counts the commits (checkouts), the calls, the items seen, the items seen through `MILESTONE_COMPLETE` (exercised in another phase and later in `MILESTONE_COMPLETE`), the calls per class and per operation, and the time per side.
 
 ## What it does not cover
 
 - Write operations (`record-external-result`, `reconcile`, the state CLI's `--satisfy-acceptance`, `--write-findings-record` and `--commit-gate-policy-floor`, the generator, `backlog accept`, `retention ... --apply`): slice S2.
 - In-process library calls the agents make through `state_transaction`: slice S3.
-- A write by a read-only operation inside the clone is not detected.
 - Forge reads run without credentials.
 - CI: the tests are not wired into CI yet (that needs a shared workflow file).
 
@@ -70,19 +77,43 @@ The summary counts the commits (checkouts), the calls, the items seen, the items
 
 By the owner's decision on question Q-O4 (answer A), the 4-week shadow clock started on 2026-12-11 for the two ported surfaces, `protocol` (the protocol CLI) and `state-cli` (the state CLI). It covers the history replay and live mode in workflow-manager and workflow-controller. RepFlow is excluded; workflow is a replay target for evidence only and does not count. The rest of the port continues in parallel, and the shadow keeps checking that the responses match.
 
-`rust/shadow/clock.json` records, per surface, the start date and the resets. The later surfaces (`generator`, `fingerprint-cli`, `backlog`, `retention`) have no start date yet; each gets its own when it is ported, and needs a replay plus at least one week live.
+`rust/shadow/clock.json` records, per surface, the start date, the resets and the other decisions. The later surfaces (`generator`, `fingerprint-cli`, `backlog`, `retention`) have no start date yet; each gets its own when it is ported, and needs a replay plus at least one week live.
 
-A ledger row belongs to a surface by its front end (`protocol`, `state`), or, for a `not-ported` row, by the tool its operation names. `summary` reports, per surface: the start, the current clock start (the last reset, else the start), the days since it, the resets, and the calls per class, the items seen and the items seen through `MILESTONE_COMPLETE` of the rows that count: a clock repository, from a run on or after the clock start.
+A ledger row belongs to a surface by its front end (`protocol`, `state`), or, for a `not-ported` row, by the tool its operation names.
 
-**Resets.** A DIFF that the orchestrators classify as a real port error restarts that surface's clock. The classification is manual; the tool never resets a clock and never explains a DIFF, it only records the decision:
+**What counts** (agreed by the Manager and Controller lanes, 2026-12-11). A row advances its surface's clock and its 10-item count only when all of these hold: its repository is a clock repository; its run date is on or after the clock start; the target's installed release equals the release the pinned build ports (read from `build.json`); and the interpreter is CPython 3.14. Every other row stays in the ledger and is reported under its reason (`evidence-repository`, `before-clock-start`, `older-release`, `newer-release`, `unknown-release`, `cpython-<version>`); it advances nothing. So a repository counts only from its first commit on the ported release.
+
+- Run note: workflow-controller moved to Workflow 2.29.22 at its `main` commit `012e927d77363b9ef77499b1a6282f3769b1cdd4` (PR #400, 2026-12-11). Its rows count from that commit on; its earlier rows (2.6.0 to 2.29.3) are `older-release` evidence.
+
+`summary --state-dir <state-dir>` reports, per surface: the start, the current clock start (the last reset, else the start), the days since it, the resets and decisions, the counted rows (calls per class, items seen, items seen through `MILESTONE_COMPLETE` against the target of 10, unexplained DIFFs), the evidence-only rows per reason, per repository the counted and evidence-only rows, its first counted commit and the installed releases seen, a line for each clock repository that adds no clock evidence, the days with live runs per ISO week per repository, and a status. A decided DIFF is shown as `DIFF (<decision>)`.
+
+**Status.** `clean` needs: the run index check passes, the surface has counted rows, and none of them is an unexplained DIFF. Otherwise the status says why (`NOT CLEAN: ...`, `no clock evidence`, `not-started`), and `summary` exits 1. An evidence-only DIFF is reported (`evidence_only.unexplained_diffs`) but does not block the clock.
+
+## The run index
+
+Ledgers are scratch-like files, so `run` records each run in `<state-dir>/index.jsonl`: the run, the target and its `HEAD`, the ledger's absolute path, its row count and sha256 before and after the run, the class counts, the ledger lines of the run's DIFFs, the build and the interpreter. Each index line holds the sha256 of the line before it.
+
+`summary --state-dir` reads every ledger the index names, never a list given by hand, and fails the check (no clean clock) when: an index line is not JSON or breaks the hash chain; a ledger is missing; a ledger's sha256 or row count differs from its last run's; or a run started from a ledger state the index does not record. The summary prints the sha256 of the index's last line; recording it with each weekly report also makes a dropped last line visible. `summary LEDGER...` reads ledgers given by path for inspection only and never reports a clean clock.
+
+`run` refuses a ledger that fails the check, and an existing ledger the index does not know: a run that did not finish leaves rows the index does not record, so the next run needs a new `--ledger`.
+
+## Decisions
+
+The tool never explains a DIFF and never resets a clock; the orchestrators classify each DIFF and record the decision on its ledger row:
 
 ```bash
-python3 rust/shadow/shadow.py reset --ledger <ledger> --line <N> --surface protocol \
+python3 rust/shadow/shadow.py decide --state-dir <state-dir> --ledger <ledger> --line <N> \
+  --decision port-error|not-a-port-error|python-version --reason "<why>" [--date YYYY-MM-DD]
+python3 rust/shadow/shadow.py reset --state-dir <state-dir> --ledger <ledger> --line <N> --surface protocol \
   --reason "<why this is a port error>" [--date YYYY-MM-DD]
 ```
 
-`reset` refuses a row that is not a DIFF, a row of another surface, a surface that has not started and an empty reason. It appends to the surface's `resets` the date, the reason, the ledger file name (no path: the file is committed) and line, the row's sha256 and its identifying fields (run, target, mode, commit, operation, argv, item, installed release, Rust build commit), so the entry stands on its own once the scratch ledger is gone. The edited `clock.json` is committed like any other change.
+- `port-error` (also `reset`): a real port error. It is appended to the surface's `resets` and restarts that surface's clock from its date.
+- `not-a-port-error`: for example a frozen-Python defect (`defect:<id>`) or a difference a named normalizer should cover; the reason says which. Appended to `decisions`.
+- `python-version`: a difference traced to the interpreter version (D-002 addendum). Refused on a row that ran on the reference CPython 3.14.
+
+A decision is refused for: a row that is not a DIFF; a ledger the run index does not record, or one changed since its last run; a row that already has a decision (same row sha256); an empty reason; a date before the row's run date or after today; for `reset`, a row of another surface; and, for `port-error`, a surface that has not started. The entry records the decision, the date, the reason, the ledger's file name (the ledger itself is not committed) and line, the row's sha256 and its identifying fields (run, target, mode, commit, operation, argv, item, installed release, Rust build commit, interpreter), so it stands on its own once the ledger is gone. The edited `clock.json` is committed like any other change. "Zero unexplained differences" is then provable: every DIFF of a counted row has a decision, and the run index shows no ledger was dropped or changed.
 
 ## Tests
 
-`python3 -m unittest rust/shadow/test_shadow.py` (stdlib, no network, no Rust build): the classifier on synthetic pairs, the ledger schema, the live-mode copy, the write refusal, the same argv on both sides, and an end-to-end run with stub front ends, the committed clock, the per-surface counters, and the reset and its refusals.
+`python3 -m unittest rust/shadow/test_shadow.py` (stdlib, no network, no Rust build): the classifier on synthetic pairs (the abnormal results at every release, the raw release check, `older-release`, no automatic `python-version`), the ledger schema, the live-mode copy and its symlinks, the uncommitted flag, the clone snapshot, the write refusals, the state dir and ledger refused inside the target, the branch commits, `pin` with a stub cargo and the refused pins, an end-to-end run with stub front ends and its run index, the counted and evidence-only rows, the clock status, the decisions and their refusals, and the run index checks.
