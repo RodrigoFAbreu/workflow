@@ -284,10 +284,8 @@ pub fn read_json_from_working_tree(
     match loads(&text) {
         Ok(v) => Ok(v),
         Err(LoadsError::Decode(_)) => Ok(Value::Object(Map::new())),
-        Err(other) => Err(WorkflowError::builtin(
-            other.class_name(),
-            other.message().to_string(),
-        )),
+        // the digit-limit `ValueError`, or the marked refusal of the domain
+        Err(other) => Err(WorkflowError::from_loads_error(&other)),
     }
 }
 
@@ -546,5 +544,31 @@ mod tests {
                 .frame_text(),
             "ReconciliationTableParseError: no '### Reconciliation table' heading found"
         );
+    }
+
+    #[test]
+    fn a_refusal_of_the_domain_is_raised_marked_and_python_errors_are_not() {
+        let dir = scratch("domain");
+        let rel = Path::new("docs/ai-workflow/registry/x.json");
+        let root = dir.to_str().unwrap();
+        let deep = format!("{}0{}", "[".repeat(1001), "]".repeat(1001));
+        for text in [r#"{"x": 1.5}"#, r#"{"x": "\ud800"}"#, deep.as_str()] {
+            std::fs::write(dir.join(rel), text).unwrap();
+            let e = read_json_from_working_tree(root, rel).expect_err(text);
+            assert_eq!(e.class(), "ValueError");
+            assert!(e.is_domain_refusal(), "{text}");
+        }
+        // the digit limit is Python's own `ValueError`: raised, never marked
+        std::fs::write(dir.join(rel), "1".repeat(4301)).unwrap();
+        let e = read_json_from_working_tree(root, rel).unwrap_err();
+        assert_eq!(e.class(), "ValueError");
+        assert!(!e.is_domain_refusal());
+        // a syntax error is `{}`
+        std::fs::write(dir.join(rel), "{bad").unwrap();
+        assert_eq!(
+            read_json_from_working_tree(root, rel).unwrap(),
+            serde_json::json!({})
+        );
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

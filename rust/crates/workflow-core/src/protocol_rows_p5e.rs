@@ -6,7 +6,7 @@
 //! technical approval gate). Row 30a belongs to slice P5d.
 //!
 //! The `_Context` terms these rows read are free functions of this module, named after Python's
-//! accessors: `fb()`, `content_current`, `I()` ([`current_i`]), `unrecorded_manual_verdict(
+//! accessors: `I()` ([`current_i`]), `unrecorded_manual_verdict(
 //! "implementation")`, `generation_refuses("implementation")`, `technical_gate`, `effective`,
 //! `gate_mode`, `gate_evaluation` and `policy_object`, and `_registry_completion`. Slice P5c ports
 //! the plan-stage terms (and `fb`, `content_current`, `effective`, `gate_evaluation` and
@@ -21,7 +21,7 @@ use crate::constants::MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW as MANUAL;
 use crate::fingerprint::artifacts_path_for_work_item;
 use crate::fingerprint_constants::MANIFEST_FILENAME;
 use crate::fingerprint_git::assert_local_generation_matches;
-use crate::fingerprint_io::{resolve_bundle_dir, resolve_feedback_dir};
+use crate::fingerprint_io::resolve_bundle_dir;
 use crate::gate_policy_evidence::gate_mode;
 use crate::gate_policy_evidence_git::evaluate_gate;
 use crate::gate_policy_history::effective_policy;
@@ -44,7 +44,7 @@ use crate::pure_state::validate_leaf::{
 use crate::pyconst::Lit;
 use crate::pyfmt::conv::py_getitem;
 use crate::pyfmt::ops::{py_get, py_iter};
-use crate::pyfmt::os::{path_text, py_join, read_text, ReadTextFail};
+use crate::pyfmt::os::{path_text, py_join};
 use crate::pyfmt::{py_eq, py_repr_value, py_str_value, py_truthy};
 use crate::wferr::Error;
 
@@ -85,53 +85,6 @@ fn id_text(ctx: &Context) -> String {
     py_str_value(&ctx.work_item_id_value())
 }
 
-/// `ctx.fb()`: the verdict parser over the item's `REVIEW_FEEDBACK.md` (resolved by
-/// `resolve_feedback_dir`), memoized as `{"path", "text", "fields", "present"}`; an absent file
-/// (`FileNotFoundError`) is `text: null` and no fields, and `present` is false for an absent file
-/// or one whose `Work item:` names another item.
-fn fb(ctx: &mut Context) -> Result<Value, Stop> {
-    Ok(ctx
-        .call(k::_PARSER, None, |ctx| {
-            let id = ctx.work_item_id.as_deref().unwrap_or_default();
-            let dir = resolve_feedback_dir(ctx.repo_root, id).map_err(Error::Workflow)?;
-            let path = py_join(&dir, Path::new(k::REVIEW_FEEDBACK_FILE));
-            let full = py_join(ctx.repo_root, &path);
-            let text = match read_text(&full) {
-                Ok(text) => Some(text),
-                Err(ReadTextFail::Os(f)) if f.at_open && f.err.raw_os_error() == Some(2) => None,
-                Err(ReadTextFail::Os(f)) => return Err(Error::Workflow(f.exception(&full))),
-                Err(ReadTextFail::Decode(e)) => {
-                    return Err(Error::builtin("UnicodeDecodeError", e.to_string()))
-                }
-            };
-            let mut fields = Map::new();
-            if let Some(text) = &text {
-                for (name, value) in crate::feedback::parse_review_feedback_header(text) {
-                    fields.insert(name.to_owned(), value.map_or(Value::Null, Value::String));
-                }
-            }
-            let named = fields.get("work_item").cloned().unwrap_or(Value::Null);
-            let present = text.is_some() && (named.is_null() || named.as_str() == Some(id));
-            Ok(json!({
-                "path": path_text(&path),
-                "text": text,
-                "fields": fields,
-                "present": present,
-            }))
-        })?
-        .value)
-}
-
-/// `ctx.content_current(current_id)`: fb is present and its `review_content_id` equals
-/// `current_id` (not `None`).
-fn content_current(ctx: &mut Context, current_id: &Value) -> Result<bool, Stop> {
-    let fb = fb(ctx)?;
-    let fields = get(&fb, "fields")?;
-    Ok(py_truthy(&get(&fb, "present")?)
-        && !current_id.is_null()
-        && py_eq(&get(&fields, "review_content_id")?, current_id))
-}
-
 /// `ctx.I()`: the implementation-stage `review_content_id` at `HEAD` (`approval_review_content_id`;
 /// the item's `base_commit` and `work_item_type` are subscripted inside the call).
 fn current_i(ctx: &mut Context) -> Result<Value, Stop> {
@@ -168,10 +121,10 @@ fn unrecorded_manual_verdict(ctx: &mut Context) -> Result<bool, Stop> {
     } else {
         Value::Object(Map::new())
     };
-    if !content_current(ctx, &current_id)? {
+    if !ctx.content_current(&current_id)? {
         return Ok(false);
     }
-    let fields = get(&fb(ctx)?, "fields")?;
+    let fields = get(&ctx.fb()?, "fields")?;
     let role = get(&fields, "reviewer_role")?;
     if role.is_null()
         || !py_eq(
@@ -373,8 +326,8 @@ fn row_24(_ctx: &mut Context) -> Result<Option<Match>, Stop> {
 
 fn row_25(ctx: &mut Context) -> Result<Option<Match>, Stop> {
     let current = current_i(ctx)?;
-    if content_current(ctx, &current)?
-        && py_eq(&get(&get(&fb(ctx)?, "fields")?, "status")?, &key("BLOCK"))
+    if ctx.content_current(&current)?
+        && py_eq(&get(&get(&ctx.fb()?, "fields")?, "status")?, &key("BLOCK"))
     {
         return Ok(Some(Match::new(
             "review_blocked",
