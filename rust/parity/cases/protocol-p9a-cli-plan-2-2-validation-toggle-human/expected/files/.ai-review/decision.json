@@ -1,0 +1,65 @@
+{
+  "basis": {
+    "work_item_id": "wi",
+    "state_revision": 5,
+    "state_identity": "2848061c1327ca866b8d097ceedc02a16161b8460b588e90df58cb54d5949b3a",
+    "phase": "AWAITING_PLAN_APPROVAL",
+    "head": "ce4ccefa92b26c9fb12ea53a649367dee3cd4ef4",
+    "checkpoints": {}
+  },
+  "snapshot": {
+    "phase": "AWAITING_PLAN_APPROVAL",
+    "governing_workflow_version": "2.2",
+    "work_item_type": "process",
+    "plan_revision": 1,
+    "implementation_revision": null,
+    "current_checkpoint_id": null,
+    "next_checkpoint_id": null,
+    "registry_complete": null,
+    "plan_approval": null,
+    "technical_approval": null,
+    "plan_review_publication_status": "BOUND",
+    "review_round": {
+      "plan": 1,
+      "implementation": null,
+      "current": null,
+      "plan_local": 1,
+      "plan_external": 1,
+      "implementation_local": 0,
+      "implementation_external": 0
+    }
+  },
+  "row": "14a",
+  "disposition": "validation",
+  "action": {
+    "id": "plan.satisfy",
+    "arguments": {
+      "work_item_id": "wi"
+    },
+    "invocation": "/satisfy-gate plan wi",
+    "worker": {
+      "role": "validator",
+      "fresh_session": false,
+      "independent_of": [],
+      "user_only": false
+    },
+    "allowed_results": [
+      "progress",
+      "gate_reached",
+      "no_progress"
+    ]
+  },
+  "satisfied_by": null,
+  "alternatives": [],
+  "reason": {
+    "code": "policy_satisfiable",
+    "text": "the plan approval gate is automatic and every requirement is met",
+    "remedy": null
+  },
+  "policy": {
+    "source": "default",
+    "digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+    "gate": "plan_approval",
+    "mode": "automatic"
+  }
+}

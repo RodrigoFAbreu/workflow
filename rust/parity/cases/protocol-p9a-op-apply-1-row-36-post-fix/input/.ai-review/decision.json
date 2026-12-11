@@ -1,0 +1,44 @@
+{
+  "row": "36",
+  "disposition": "automatic",
+  "action": {
+    "id": "implementation.apply_review",
+    "arguments": {
+      "work_item_id": "wi"
+    },
+    "invocation": "/apply-implementation-review wi",
+    "worker": {
+      "role": "applier",
+      "fresh_session": false,
+      "independent_of": [],
+      "user_only": false
+    },
+    "allowed_results": [
+      "progress",
+      "gate_reached",
+      "no_progress"
+    ]
+  },
+  "satisfied_by": [],
+  "alternatives": [],
+  "reason": {
+    "code": "test",
+    "text": "test"
+  },
+  "basis": {
+    "work_item_id": "wi",
+    "phase": "APPLYING_REVIEW_FEEDBACK",
+    "state_identity": "abababababababababababababababababababababababababababababababab",
+    "state_revision": 1,
+    "head_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "checkpoints": {}
+  },
+  "snapshot": {
+    "phase": "APPLYING_REVIEW_FEEDBACK",
+    "governing_workflow_version": "1",
+    "plan_revision": 1,
+    "implementation_revision": 1,
+    "review_round": {},
+    "checkpoint_progress": {}
+  }
+}

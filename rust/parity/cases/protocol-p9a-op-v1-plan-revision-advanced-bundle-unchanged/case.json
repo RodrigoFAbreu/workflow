@@ -1,0 +1,37 @@
+{
+  "id": "protocol-p9a-op-v1-plan-revision-advanced-bundle-unchanged",
+  "description": "v1-plan-revision-advanced-bundle-unchanged",
+  "cwd_tree": true,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "commit\n",
+        "files": {
+          "f-base": "base\n"
+        }
+      }
+    ],
+    "untracked": {
+      ".ai-review/wi/current/REVIEW_REQUEST.md": "# Review request\n",
+      ".ai-review/wi/current/MANIFEST.md": "# Review bundle manifest\n\nstage: plan\nwork_item_id: wi\nbase_commit: 54561d4e3b6fae884286358f1874da26c4cea83f\nbundle_id: e592b97b9833290c383c35d242e65eb28c30c52b24dd709324f138257d4ce399\nreview_content_id: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\n",
+      ".ai-review/wi/feedback/REVIEW_FEEDBACK.md": "# Review Decision\n\nStatus: REVISE\n\nReviewed bundle ID: e592b97b9833290c383c35d242e65eb28c30c52b24dd709324f138257d4ce399\nReviewed base commit: 54561d4e3b6fae884286358f1874da26c4cea83f\nWork item: wi\n\n## Blocking findings\n\n- a finding\n",
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"active_work_item_id\": \"wi\",\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_type\": \"process\",\n      \"work_item_kind\": \"process\",\n      \"work_item_id\": \"wi\",\n      \"parent_work_item_id\": null,\n      \"governing_workflow_version\": \"1\",\n      \"phase\": \"AWAITING_EXTERNAL_PLAN_REVIEW\",\n      \"checkpoints\": {},\n      \"plan_review_stages\": null,\n      \"plan_revision\": 2,\n      \"state_revision\": 1,\n      \"base_commit\": \"54561d4e3b6fae884286358f1874da26c4cea83f\",\n      \"feedback_layout\": \"scoped\"\n    }\n  }\n}\n"
+    }
+  },
+  "kind": "function",
+  "function": {
+    "python": "parity_wrappers.p6_op_reconcile",
+    "rust_op": "protocol.op_reconcile",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    ".ai-review/decision.json"
+  ],
+  "kwargs": {
+    "work_item_id": null
+  }
+}

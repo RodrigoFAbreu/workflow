@@ -1,0 +1,61 @@
+{
+  "basis": {
+    "work_item_id": "wi",
+    "state_revision": 3,
+    "state_identity": "cd49679d8197f46327bf981b76c34d6c6e2b3899969a0050c5158ce6d2ba2643",
+    "phase": "SELF_REVIEWING_IMPLEMENTATION",
+    "head": "72dd84fd59a7ccc0588c51a7261e4b38a26053cb",
+    "checkpoints": {
+      "C1": "COMPLETE"
+    }
+  },
+  "snapshot": {
+    "phase": "SELF_REVIEWING_IMPLEMENTATION",
+    "governing_workflow_version": "2.2",
+    "work_item_type": "process",
+    "plan_revision": 1,
+    "implementation_revision": null,
+    "current_checkpoint_id": null,
+    "next_checkpoint_id": null,
+    "registry_complete": null,
+    "plan_approval": "CURRENT",
+    "technical_approval": null,
+    "plan_review_publication_status": null,
+    "review_round": {
+      "plan": null,
+      "implementation": null,
+      "current": null,
+      "plan_local": 0,
+      "plan_external": 0,
+      "implementation_local": 0,
+      "implementation_external": 0
+    }
+  },
+  "row": "24",
+  "disposition": "automatic",
+  "action": {
+    "id": "implementation.self_review",
+    "arguments": {
+      "work_item_id": "wi"
+    },
+    "invocation": "/milestone-implement wi",
+    "worker": {
+      "role": "self_reviewer",
+      "fresh_session": false,
+      "independent_of": [],
+      "user_only": false
+    },
+    "allowed_results": [
+      "progress",
+      "gate_reached",
+      "no_progress"
+    ]
+  },
+  "satisfied_by": null,
+  "alternatives": [],
+  "reason": {
+    "code": "self_review_due",
+    "text": "every checkpoint is complete; self-review and the bundle are next",
+    "remedy": null
+  }
+}

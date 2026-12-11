@@ -523,7 +523,6 @@ mod tests {
     use crate::git::SystemGit;
     use crate::ids::SystemIds;
     use crate::protocol_cli::{run, ProtocolCliSeams};
-    use crate::protocol_rows::PENDING_ROWS;
     use crate::temp::{SystemTempRoot, TempRoot};
     use std::fs;
     use std::path::PathBuf;
@@ -584,11 +583,10 @@ mod tests {
         let env = NextActionEnv::new(&git, &SystemTempRoot);
         let root = TestDir::new();
         // The decision is plan.author at PLANNING, so every other phase is an illegal edge, and
-        // the catalogue is still evaluated. Every catalogue row is ported (`PENDING_ROWS` is
-        // empty), so at each pair the outcome is a result (a row answered, or the state is
-        // refused) or the exception of a row this fixture is too thin for (row 28 runs git, and
-        // the root is no repository), never the registry's `NotImplementedError`.
-        assert!(PENDING_ROWS.is_empty());
+        // the catalogue is still evaluated. Every catalogue row is ported, so at each pair the
+        // outcome is a result (a row answered, or the state is refused) or the exception of a row
+        // this fixture is too thin for (row 28 runs git, and the root is no repository), never the
+        // registry's `NotImplementedError`.
         for phase in c::KNOWN_PHASES {
             for version in k::SUPPORTED_GOVERNING_VERSIONS {
                 write_state(&root.0, phase, version);

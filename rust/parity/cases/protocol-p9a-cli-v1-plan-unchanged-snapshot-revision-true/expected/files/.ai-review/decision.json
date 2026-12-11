@@ -1,0 +1,59 @@
+{
+  "basis": {
+    "work_item_id": "wi",
+    "state_revision": 1,
+    "state_identity": "5fd310c06a1d9271ab7bb72e5b9a863c2c9e32e682d78e217a97c063025ae27d",
+    "phase": "AWAITING_EXTERNAL_PLAN_REVIEW",
+    "head": "54561d4e3b6fae884286358f1874da26c4cea83f",
+    "checkpoints": {}
+  },
+  "snapshot": {
+    "phase": "AWAITING_EXTERNAL_PLAN_REVIEW",
+    "governing_workflow_version": "1",
+    "work_item_type": "process",
+    "plan_revision": true,
+    "implementation_revision": null,
+    "current_checkpoint_id": null,
+    "next_checkpoint_id": null,
+    "registry_complete": null,
+    "plan_approval": null,
+    "technical_approval": null,
+    "plan_review_publication_status": null,
+    "review_round": {
+      "plan": null,
+      "implementation": null,
+      "current": "plan_external",
+      "plan_local": null,
+      "plan_external": null,
+      "implementation_local": null,
+      "implementation_external": null
+    }
+  },
+  "row": "18",
+  "disposition": "automatic",
+  "action": {
+    "id": "plan.apply_review",
+    "arguments": {
+      "work_item_id": "wi"
+    },
+    "invocation": "/apply-plan-review wi",
+    "worker": {
+      "role": "applier",
+      "fresh_session": false,
+      "independent_of": [],
+      "user_only": false
+    },
+    "allowed_results": [
+      "progress",
+      "gate_reached",
+      "no_progress"
+    ]
+  },
+  "satisfied_by": null,
+  "alternatives": [],
+  "reason": {
+    "code": "review_feedback_to_apply",
+    "text": "a current REVISE verdict",
+    "remedy": null
+  }
+}

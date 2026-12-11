@@ -1,0 +1,59 @@
+{
+  "basis": {
+    "work_item_id": "wi",
+    "state_revision": 1,
+    "state_identity": "5bb577d087ab10359dd87c3f42047b0ae4d61f0573b585e3324be5ed9551d5b3",
+    "phase": "PLANNING",
+    "head": "149f52f1b42f2eb945e3d15c2c9e4bb69175a666",
+    "checkpoints": {}
+  },
+  "snapshot": {
+    "phase": "PLANNING",
+    "governing_workflow_version": "2.2",
+    "work_item_type": "process",
+    "plan_revision": 1,
+    "implementation_revision": null,
+    "current_checkpoint_id": null,
+    "next_checkpoint_id": null,
+    "registry_complete": null,
+    "plan_approval": null,
+    "technical_approval": null,
+    "plan_review_publication_status": "EDIT_IN_PROGRESS",
+    "review_round": {
+      "plan": null,
+      "implementation": null,
+      "current": null,
+      "plan_local": 0,
+      "plan_external": 0,
+      "implementation_local": 0,
+      "implementation_external": 0
+    }
+  },
+  "row": "7",
+  "disposition": "automatic",
+  "action": {
+    "id": "plan.author",
+    "arguments": {
+      "work_item_id": "wi"
+    },
+    "invocation": "/milestone-plan wi",
+    "worker": {
+      "role": "planner",
+      "fresh_session": false,
+      "independent_of": [],
+      "user_only": false
+    },
+    "allowed_results": [
+      "progress",
+      "gate_reached",
+      "no_progress"
+    ]
+  },
+  "satisfied_by": null,
+  "alternatives": [],
+  "reason": {
+    "code": "plan_needs_authoring",
+    "text": "wi is at PLANNING",
+    "remedy": null
+  }
+}

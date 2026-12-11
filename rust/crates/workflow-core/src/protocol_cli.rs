@@ -10,8 +10,8 @@
 //! ensure_ascii=False)`) plus a newline.
 //!
 //! Wired operations: `describe` (slice P1), `verify` (P3), `resolve-artifact` (P4) and
-//! `next-action` (P5a: a catalogue row not ported yet stops it with a `NotImplementedError`
-//! naming the row's slice, see `protocol_rows`), `record-external-result` (P7) and `reconcile` (P6).
+//! `next-action` (P5a, with the rows of slices P5a to P5f, see `protocol_rows`),
+//! `record-external-result` (P7) and `reconcile` (P6).
 
 use std::path::{Path, PathBuf};
 

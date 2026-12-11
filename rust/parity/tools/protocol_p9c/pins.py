@@ -1,6 +1,6 @@
 """Slice P9c's divergence pins. The one JSON family these histories reach that no earlier slice's
 cases had at the operation is the repository's `WORKFLOW_CONFIG.json` (`_seed_unrouted` writes it;
-no P5/P6/P7/P9b state has one): `read_state_and_config` reads it at the start of `next-action`,
+no P5/P6/P7/P9a/P9b state has one): `read_state_and_config` reads it at the start of `next-action`,
 `reconcile` and `record-external-result`, and row 1's `load_config` reads it again. Slice P3
 pinned the function (`protocol-p3-read-state-and-config-config-float-divergence`); here it is
 pinned at each operation, on a history step: Python reads what the Rust reader refuses, and Rust

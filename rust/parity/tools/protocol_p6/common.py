@@ -1,10 +1,9 @@
-"""Shared fixtures and the current pending-row oracle for slice P6 tools."""
+"""Shared fixtures for slice P6 tools."""
 
 from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
-import re
 import sys
 
 REPO = Path(__file__).resolve().parents[4]
@@ -30,29 +29,6 @@ REJECTED = {".ai-review/wi/REJECTED": "review withdrawn\n"}
 VERSIONS = sorted(protocol.SUPPORTED_GOVERNING_VERSIONS)
 PUBLISHED = {"status": "PUBLISHED", "at": NOW, "consumed": None, "bound": None,
              "published": {"plan_revision": 1, "review_content_id": IDENTITY}}
-PENDING = dict(re.findall(
-    r'\("([0-9a-z]+)", "(P5[a-z0-9-]+)"\)',
-    (REPO / "rust/crates/workflow-core/src/protocol_rows.rs").read_text(),
-))
-assert set(PENDING) <= protocol.ROWS_BY_ID.keys()
-
-
-@contextmanager
-def pending_rows():
-    saved = {rid: protocol.ROWS_BY_ID[rid].predicate for rid in PENDING}
-    try:
-        for rid, slice_name in PENDING.items():
-            def raise_pending(ctx, rid=rid, slice_name=slice_name):
-                raise NotImplementedError(
-                    f"workflow_protocol._row_{rid} is not ported (step 6, slice {slice_name})"
-                )
-            protocol.ROWS_BY_ID[rid].predicate = raise_pending
-        yield
-    finally:
-        for rid, predicate in saved.items():
-            protocol.ROWS_BY_ID[rid].predicate = predicate
-
-
 def dumps(value):
     return json.dumps(value, indent=2, ensure_ascii=False) + "\n"
 
