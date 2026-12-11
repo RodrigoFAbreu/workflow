@@ -1,0 +1,460 @@
+{
+  "active_work_item_id": null,
+  "schema_version": 1,
+  "work_items": {
+    "wi": {
+      "acceptance_satisfaction": {
+        "policy_digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+        "policy_source": "default",
+        "file_digest": null,
+        "adopted_digest": null,
+        "floor_digest": null,
+        "requirements": [
+          {
+            "id": "checkpoints_complete",
+            "met": true,
+            "detail": "every checkpoint of the item's own registry is COMPLETE"
+          },
+          {
+            "id": "technical_approval_current",
+            "met": true,
+            "detail": "the technical approval is CURRENT for the content now"
+          },
+          {
+            "id": "functional_flows_passed",
+            "met": true,
+            "detail": "flows ['migration-suite'] passed at the approved content"
+          },
+          {
+            "id": "pr_fact_current",
+            "met": true,
+            "detail": "workflow_gh fact for PR #7 at 3c20e09437139bc0b71d06305c6c604ae53c5878 is current"
+          },
+          {
+            "id": "no_standing_pr_objection",
+            "met": true,
+            "detail": "no CHANGES_REQUESTED decision and no failed check"
+          },
+          {
+            "id": "ci_green",
+            "met": true,
+            "detail": "checks are 'success'"
+          }
+        ],
+        "inputs": {
+          "anchor_commit": "3c20e09437139bc0b71d06305c6c604ae53c5878",
+          "anchor_identity": "f786fa84ea74e5fa2225b928b4f1ea4358c05d63e27a9e881fa0d222ac225fe7",
+          "technical_approval": {
+            "basis": "POLICY_SATISFIED",
+            "approved_review_content_id": "f786fa84ea74e5fa2225b928b4f1ea4358c05d63e27a9e881fa0d222ac225fe7",
+            "recorded_at": "t-21"
+          },
+          "functional": {
+            "migration-suite": {
+              "evidence_id": "156e73b878489b1cd23ea0b0b1551c7cb18fc457c788e27ac9c858d29530b043",
+              "log_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "run_ref": "run-3"
+            }
+          },
+          "pr": {
+            "fact_id": "c30653556fa85bb8829c552c56a67ed6e9344d8a4cec56dec880d263d72f9187",
+            "head": "3c20e09437139bc0b71d06305c6c604ae53c5878",
+            "provenance": "workflow_gh",
+            "raw_sha256": "4749bcd9976f71916117c233e1bfc96276c47006d88b2cd3584a70cb5e357cb0"
+          }
+        },
+        "trust": {
+          "review_verdicts": "orchestrator",
+          "functional_evidence": "orchestrator",
+          "pr_fact": "workflow_gh"
+        },
+        "evaluated_at": "t-24",
+        "workflow_release": "2.29.22"
+      },
+      "base_commit": "ad0506734552bc68ecb76c66a085982061d1f7ba",
+      "blocking_decisions": [],
+      "checkpoints": {
+        "CP1": {
+          "start_commit": "2fa36d5b8db657a457c10d0f144dc7add4cadc06",
+          "status": "COMPLETE"
+        },
+        "CP2": {
+          "start_commit": "f9a1ca20310abc29ab799968bcc17c5c4b3559a0",
+          "status": "COMPLETE"
+        }
+      },
+      "current_bundle_id": "9e6c28c0726ac356f8ee67a5c0a11bc50e286d8e8c641c4d9d1f8bcc4bdba2c9",
+      "current_checkpoint_id": null,
+      "feedback_layout": "scoped",
+      "functional_acceptance_status": null,
+      "functional_review_round": null,
+      "gate_evidence": {
+        "functional": {
+          "migration-suite": {
+            "flow_id": "migration-suite",
+            "status": "passed",
+            "head": "3c20e09437139bc0b71d06305c6c604ae53c5878",
+            "ran_at": "2026-10-03T12:00:00Z",
+            "summary": {
+              "passed": 120,
+              "failed": 0,
+              "skipped": 2
+            },
+            "log_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "run_ref": "run-3",
+            "reporter": "controller",
+            "identity": "f786fa84ea74e5fa2225b928b4f1ea4358c05d63e27a9e881fa0d222ac225fe7",
+            "recorded_at": "2026-05-06T07:01:08Z"
+          }
+        },
+        "pr": {
+          "pr": {
+            "number": 7,
+            "url": "https://github.com/o/r/pull/7"
+          },
+          "state": "open",
+          "head": "3c20e09437139bc0b71d06305c6c604ae53c5878",
+          "review_decision": null,
+          "reviewed_head": null,
+          "checks": {
+            "state": "success",
+            "failing": []
+          },
+          "review_id": null,
+          "findings": null,
+          "identity_at_head": "f786fa84ea74e5fa2225b928b4f1ea4358c05d63e27a9e881fa0d222ac225fe7",
+          "observed_at": "t-24",
+          "ingest_seq": 9,
+          "repository": "o/r",
+          "queried_commit": "3c20e09437139bc0b71d06305c6c604ae53c5878",
+          "provenance": {
+            "source": "workflow_gh",
+            "fetched_by": {
+              "name": "workflow-gh",
+              "version": "pr-list-v1"
+            },
+            "fetched_at": "t-24",
+            "raw_sha256": "4749bcd9976f71916117c233e1bfc96276c47006d88b2cd3584a70cb5e357cb0",
+            "run_ref": null,
+            "gh_path": "/usr/local/bin/gh",
+            "gh_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "owner_argv": [
+              "/usr/local/bin/gh",
+              "repo",
+              "view",
+              "o/r",
+              "--json",
+              "isInOrganization"
+            ],
+            "owner_type": "User",
+            "owner_raw_sha256": "2e3ece538abfb76d23915a59e3bc9c91a4b582cb4eec30657aea731401a5f4b4"
+          },
+          "fact_id": "c30653556fa85bb8829c552c56a67ed6e9344d8a4cec56dec880d263d72f9187"
+        },
+        "pr_reported": {
+          "pr": {
+            "number": 7,
+            "url": "https://github.com/o/r/pull/7"
+          },
+          "state": "open",
+          "head": "3c20e09437139bc0b71d06305c6c604ae53c5878",
+          "review_decision": null,
+          "reviewed_head": null,
+          "checks": {
+            "state": "success",
+            "failing": []
+          },
+          "review_id": null,
+          "findings": null,
+          "identity_at_head": "f786fa84ea74e5fa2225b928b4f1ea4358c05d63e27a9e881fa0d222ac225fe7",
+          "observed_at": "2026-05-06T07:01:10Z",
+          "ingest_seq": 7,
+          "repository": "o/r",
+          "queried_commit": "3c20e09437139bc0b71d06305c6c604ae53c5878",
+          "provenance": {
+            "source": "orchestrator_forge",
+            "fetched_by": {
+              "name": "controller-forge",
+              "version": "1"
+            },
+            "fetched_at": "2026-10-03T12:00:00Z",
+            "raw_sha256": "4749bcd9976f71916117c233e1bfc96276c47006d88b2cd3584a70cb5e357cb0",
+            "run_ref": "run-9"
+          },
+          "fact_id": "28355d2c090000b9b67a0380bee0b8ec3508a91866c6b32f23daa4a1da61163d"
+        },
+        "pr_keys": {
+          "applied": [
+            "[7,\"changes_requested\",\"021d9e78a2ceff4c325d73c96cdf1432e47f427e\",\"021d9e78a2ceff4c325d73c96cdf1432e47f427e\",\"R1\"]"
+          ],
+          "ingest_seq": 9,
+          "reopened_for": [
+            "[7,\"changes_requested\",\"021d9e78a2ceff4c325d73c96cdf1432e47f427e\",\"021d9e78a2ceff4c325d73c96cdf1432e47f427e\",\"R1\"]"
+          ]
+        }
+      },
+      "governing_workflow_version": "2.2",
+      "implementation_review_stages": {
+        "LOCAL_MODEL_IMPLEMENTATION_REVIEW": {
+          "bundle_id": "54ed31f8071e3f94ce5c829752bfe83714b53f82642d6d4b0e4548475d8132d8",
+          "completed_at": "t-20",
+          "reviewer_model": "anthropic/claude-opus-5-5",
+          "round": 20,
+          "run_ref": "session:local .ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+          "verdict": "APPROVE",
+          "verdict_sha256": "f16b226cb4db15123512ab4100b69d4ba7b77f73975588cb7d7d3def0c1aa485"
+        },
+        "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW": {
+          "bundle_id": "54ed31f8071e3f94ce5c829752bfe83714b53f82642d6d4b0e4548475d8132d8",
+          "verdict": "APPROVE",
+          "round": 20,
+          "completed_at": "2026-05-06T07:00:58Z",
+          "verdict_sha256": "fd72aec515828e8305a245f87417cecacec578e6de4dad4ba0c71548c305e076",
+          "run_ref": null,
+          "reviewer_model": "openai/gpt-5"
+        },
+        "review_content_id": "f786fa84ea74e5fa2225b928b4f1ea4358c05d63e27a9e881fa0d222ac225fe7"
+      },
+      "implementation_revision": 2,
+      "last_completed_checkpoint_id": "CP2",
+      "last_transition": "t-24",
+      "mapping_path": "docs/ai-workflow/requirements/wi-mapping.json",
+      "parent_work_item_id": null,
+      "phase": "MILESTONE_COMPLETE",
+      "plan_approval": {
+        "approved_review_content_id": "078e28dc719e4d1898a64c36640fc6a56e10846c96775ce4d041f3a721b0cd28",
+        "basis": "POLICY_SATISFIED",
+        "legacy_evidence": null,
+        "policy_evidence": {
+          "adopted_at": null,
+          "adopted_digest": null,
+          "evaluated_at": "t-3",
+          "file_digest": null,
+          "floor_digest": null,
+          "inputs": {
+            "gate_status_digest": "208019226c6b1f204dc9cf40421b18bfb7dcdd87f3fee052ed0d7e6aa156165f",
+            "ledger": {
+              "local": {
+                "bundle_id": "9e6c28c0726ac356f8ee67a5c0a11bc50e286d8e8c641c4d9d1f8bcc4bdba2c9",
+                "ledger_entry_sha256": "e23d1b593180b2ae369b8e2863658104abe56f537809d66a936950b9bd8b1954",
+                "reviewer_model": "anthropic/claude-opus-5-5",
+                "round": 2,
+                "run_ref": "session:local .ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+                "verdict": "APPROVE",
+                "verdict_sha256": "6a87953ae9360a4e021fd56350966db753d132f074d0f75464a3ab10d3b75002"
+              },
+              "manual": {
+                "bundle_id": "9e6c28c0726ac356f8ee67a5c0a11bc50e286d8e8c641c4d9d1f8bcc4bdba2c9",
+                "ledger_entry_sha256": "9a2d77c16e5e68fc6572b3f9fd34c4e838f21e6e6391f2bcc8b81c0a59ac14ff",
+                "reviewer_model": "openai/gpt-5",
+                "round": 2,
+                "run_ref": null,
+                "verdict": "APPROVE",
+                "verdict_sha256": "e112a706553211b7c254d8310e273ec7615a5d82a593a1783a8c799c1d3f28a2"
+              }
+            },
+            "review_content_id": "078e28dc719e4d1898a64c36640fc6a56e10846c96775ce4d041f3a721b0cd28"
+          },
+          "policy_digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+          "policy_source": "default",
+          "requirements": [
+            {
+              "detail": "the approval gate is reachable",
+              "id": "gate_reachable",
+              "met": true
+            },
+            {
+              "detail": "the latest verdict is APPROVE and names the current bundle",
+              "id": "verdict_approve_bound",
+              "met": true
+            },
+            {
+              "detail": "families 'anthropic' and 'openai' differ",
+              "id": "distinct_reviewer_models",
+              "met": true
+            },
+            {
+              "detail": "both stages carry the audit keys",
+              "id": "review_evidence_audited",
+              "met": true
+            }
+          ],
+          "trust": {
+            "review_verdicts": "orchestrator"
+          },
+          "workflow_release": "2.29.22"
+        },
+        "recorded_at": "t-3",
+        "review_content_manifest": [
+          {
+            "blob": "2dd8d6ffa4d6942f72402de7316f43abc96dbc12",
+            "exists": true,
+            "mode": "100644",
+            "path": "docs/ai-workflow/WORKFLOW_V2_PLAN.md"
+          },
+          {
+            "blob": "6f04f10f9e4af0502fc4d7130a1c5a3fc30ef01c",
+            "exists": true,
+            "mode": "100644",
+            "path": "docs/ai-workflow/registry/wi-registry.json"
+          },
+          {
+            "blob": "0cc6dadccce429a201e95e85c20a78bbec7bfa23",
+            "exists": true,
+            "mode": "100644",
+            "path": "docs/ai-workflow/requirements/wi-mapping.json"
+          }
+        ],
+        "reviewed_bundle_id": "9e6c28c0726ac356f8ee67a5c0a11bc50e286d8e8c641c4d9d1f8bcc4bdba2c9",
+        "reviewed_content_commit": null,
+        "status": "CURRENT",
+        "user_confirmation": "policy:bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+        "waived_guarantees": []
+      },
+      "plan_path": "docs/ai-workflow/WORKFLOW_V2_PLAN.md",
+      "plan_review_binding": {
+        "at": "t-bind",
+        "bound": {
+          "bundle_id": "9e6c28c0726ac356f8ee67a5c0a11bc50e286d8e8c641c4d9d1f8bcc4bdba2c9",
+          "plan_revision": 1,
+          "review_content_id": "078e28dc719e4d1898a64c36640fc6a56e10846c96775ce4d041f3a721b0cd28"
+        },
+        "consumed": null,
+        "published": {
+          "plan_revision": 1,
+          "review_content_id": "078e28dc719e4d1898a64c36640fc6a56e10846c96775ce4d041f3a721b0cd28"
+        },
+        "status": "BOUND"
+      },
+      "plan_review_stages": {
+        "LOCAL_MODEL_PLAN_REVIEW": {
+          "bundle_id": "9e6c28c0726ac356f8ee67a5c0a11bc50e286d8e8c641c4d9d1f8bcc4bdba2c9",
+          "completed_at": "t-2",
+          "reviewer_model": "anthropic/claude-opus-5-5",
+          "round": 2,
+          "run_ref": "session:local .ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+          "verdict": "APPROVE",
+          "verdict_sha256": "6a87953ae9360a4e021fd56350966db753d132f074d0f75464a3ab10d3b75002"
+        },
+        "MANUAL_EXTERNAL_PLAN_REVIEW": {
+          "bundle_id": "9e6c28c0726ac356f8ee67a5c0a11bc50e286d8e8c641c4d9d1f8bcc4bdba2c9",
+          "completed_at": "2026-05-06T07:00:06Z",
+          "reviewer_model": "openai/gpt-5",
+          "round": 2,
+          "run_ref": null,
+          "verdict": "APPROVE",
+          "verdict_sha256": "e112a706553211b7c254d8310e273ec7615a5d82a593a1783a8c799c1d3f28a2"
+        },
+        "review_content_id": "078e28dc719e4d1898a64c36640fc6a56e10846c96775ce4d041f3a721b0cd28"
+      },
+      "plan_revision": 1,
+      "registry_path": "docs/ai-workflow/registry/wi-registry.json",
+      "reopenings": [
+        {
+          "at": "t-16",
+          "cause": "changes_requested",
+          "fact_id": "439f83593a5f27dba62d93a703de2a078a7e5c0e7dd8ca32fa9baa29ad00a2cd",
+          "from_phase": "MILESTONE_COMPLETE",
+          "key": "[7,\"changes_requested\",\"021d9e78a2ceff4c325d73c96cdf1432e47f427e\",\"021d9e78a2ceff4c325d73c96cdf1432e47f427e\",\"R1\"]",
+          "n": 1,
+          "pr_head": "021d9e78a2ceff4c325d73c96cdf1432e47f427e",
+          "pr_number": 7
+        }
+      ],
+      "review_round_counts": {
+        "implementation": {
+          "external": 2,
+          "local": 2
+        },
+        "plan": {
+          "external": 1,
+          "local": 1
+        }
+      },
+      "reviewed_implementation_head": "3c20e09437139bc0b71d06305c6c604ae53c5878",
+      "state_revision": 23,
+      "technical_approval": {
+        "status": "CURRENT",
+        "basis": "POLICY_SATISFIED",
+        "reviewed_bundle_id": "54ed31f8071e3f94ce5c829752bfe83714b53f82642d6d4b0e4548475d8132d8",
+        "approved_review_content_id": "f786fa84ea74e5fa2225b928b4f1ea4358c05d63e27a9e881fa0d222ac225fe7",
+        "review_content_manifest": [
+          {
+            "path": "impl.txt",
+            "exists": true,
+            "mode": "100644",
+            "blob": "9b799514165db4cdcaa22317afbf1720545ef49b"
+          }
+        ],
+        "reviewed_content_commit": "3c20e09437139bc0b71d06305c6c604ae53c5878",
+        "legacy_evidence": null,
+        "user_confirmation": "policy:bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+        "waived_guarantees": [],
+        "recorded_at": "t-21",
+        "policy_evidence": {
+          "policy_digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+          "policy_source": "default",
+          "file_digest": null,
+          "adopted_digest": null,
+          "adopted_at": null,
+          "requirements": [
+            {
+              "id": "gate_reachable",
+              "met": true,
+              "detail": "the approval gate is reachable"
+            },
+            {
+              "id": "verdict_approve_bound",
+              "met": true,
+              "detail": "the latest verdict is APPROVE and names the current bundle"
+            },
+            {
+              "id": "distinct_reviewer_models",
+              "met": true,
+              "detail": "families 'anthropic' and 'openai' differ"
+            },
+            {
+              "id": "review_evidence_audited",
+              "met": true,
+              "detail": "both stages carry the audit keys"
+            }
+          ],
+          "inputs": {
+            "review_content_id": "f786fa84ea74e5fa2225b928b4f1ea4358c05d63e27a9e881fa0d222ac225fe7",
+            "ledger": {
+              "local": {
+                "bundle_id": "54ed31f8071e3f94ce5c829752bfe83714b53f82642d6d4b0e4548475d8132d8",
+                "verdict": "APPROVE",
+                "round": 20,
+                "verdict_sha256": "f16b226cb4db15123512ab4100b69d4ba7b77f73975588cb7d7d3def0c1aa485",
+                "ledger_entry_sha256": "73e9cbb72ee0425fd3fbe54aa82e8a803807b9bf98ef8b42059097cd3a895293",
+                "run_ref": "session:local .ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+                "reviewer_model": "anthropic/claude-opus-5-5"
+              },
+              "manual": {
+                "bundle_id": "54ed31f8071e3f94ce5c829752bfe83714b53f82642d6d4b0e4548475d8132d8",
+                "verdict": "APPROVE",
+                "round": 20,
+                "verdict_sha256": "fd72aec515828e8305a245f87417cecacec578e6de4dad4ba0c71548c305e076",
+                "ledger_entry_sha256": "6498e3c518dc2f9d352219e8b91921b4b8fa94ca04edc9b68f4883f360622416",
+                "run_ref": null,
+                "reviewer_model": "openai/gpt-5"
+              }
+            },
+            "gate_status_digest": "208019226c6b1f204dc9cf40421b18bfb7dcdd87f3fee052ed0d7e6aa156165f"
+          },
+          "floor_digest": null,
+          "trust": {
+            "review_verdicts": "orchestrator"
+          },
+          "evaluated_at": "t-21",
+          "workflow_release": "2.29.22"
+        }
+      },
+      "technical_review_block_pins": [],
+      "work_item_id": "wi",
+      "work_item_kind": "process",
+      "work_item_type": "process"
+    }
+  }
+}
