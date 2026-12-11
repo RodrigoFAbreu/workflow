@@ -1,0 +1,9 @@
+# Defect register: slice s3c4a's entries and cases (README.md, "Defect register").
+
+[[extend]]
+id = "DIV-FLOAT"
+cases = ["ps-load-authoritative-registry-or-none-registry-content-float-divergence", "ps-load-authoritative-registry-or-none-registry-content-nan-divergence", "ps-load-authoritative-registry-or-none-registry-content-exponent-divergence"]
+
+[[extend]]
+id = "DIV-NONSTR-KEYS"
+cases = ["ps-reconcile-checkpoints-after-amendment-int-ids-sort-order-divergence", "ps-reconcile-checkpoints-after-amendment-bool-int-ids-sort-order-divergence", "ps-apply-plan-approval-int-pre-ids-outcome-order-divergence"]

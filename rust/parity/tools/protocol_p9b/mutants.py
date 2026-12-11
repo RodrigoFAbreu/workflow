@@ -7,7 +7,7 @@ Groups: the gate-policy file's presence, validity and adoption (`effective_polic
 the prefix and the exact path; the withdrawal routes (the unmet-requirement remedies of rows
 14b/28b, the publication record status); the 38e -> 38h -> 38d chain (rows 38d, 38e, 38h and the
 evidence they read); and the item id read from the item's field instead of the state key.
-`EQUIVALENT` holds the mutants no state can kill, each with its argument (PROTOCOL.md)."""
+`EQUIVALENT` holds the mutants no state can kill, each with its argument (docs/protocol/p9b.md)."""
 import re
 from dataclasses import dataclass
 
@@ -115,7 +115,7 @@ MUTANTS = [
            f"            {ITEM_FIELD},\n            policy,\n        )?))", ("38d",)),
 ]
 
-#: No state of the corpus can kill these (PROTOCOL.md, slice P9b, "Mutants").
+#: No state of the corpus can kill these (docs/protocol/p9b.md, slice P9b, "Mutants").
 EQUIVALENT = {"id-38i-from-field", "id-38d-from-field"}
 ACCEPTED: set = set()
 

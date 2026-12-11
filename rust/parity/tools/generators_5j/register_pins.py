@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Lists the `ps5j-*` cases of a pins file (`<case id> <defect id>` per line, as `gen_cases.py`
-writes it) in the `cases = [...]` array of their defect-register entry in `rust/parity/defects.toml`;
+writes it) in the `cases = [...]` array of their defect-register entry in `rust/parity/defects/s5j.toml` (an `[[extend]]` table the script adds
+when the file has none for the id);
 an id already listed is left alone, and ids of `ps5j-*` cases no longer in the file are dropped.
 Usage: register_pins.py PINS_FILE"""
 import pathlib, re, sys
 
 REPO = pathlib.Path(__file__).resolve().parents[4]
-toml = REPO / "rust/parity/defects.toml"
+toml = REPO / "rust/parity/defects/s5j.toml"
 pins = {}
 for line in pathlib.Path(sys.argv[1]).read_text().splitlines():
     if line.strip():
@@ -14,9 +15,11 @@ for line in pathlib.Path(sys.argv[1]).read_text().splitlines():
         pins.setdefault(defect, []).append(cid)
 text = toml.read_text()
 for defect in set(pins) | set(re.findall(r'"(ps5j-[^"]+)"', text) and re.findall(r'^id = "(DIV-[^"]+)"', text, re.M)):
-    block = re.search(r'(\[\[defect\]\]\nid = "%s"\n.*?\ncases = \[)(.*?)(\]\n)' % re.escape(defect), text, re.S)
+    find = r'(\[\[(?:defect|extend)\]\]\nid = "%s"\n(?:(?!\[\[).)*?cases = \[)(.*?)(\]\n)' % re.escape(defect)
+    block = re.search(find, text, re.S)
     if not block:
-        sys.exit("no register entry " + defect)
+        text = text.rstrip("\n") + '\n\n[[extend]]\nid = "%s"\ncases = []\n' % defect
+        block = re.search(find, text, re.S)
     ids = re.findall(r'"([^"]+)"', block.group(2))
     kept = [i for i in ids if not i.startswith("ps5j-")]
     new = kept + sorted(pins.get(defect, []))

@@ -1,0 +1,13 @@
+# Defect register: slice p9b's entries and cases (README.md, "Defect register").
+
+[[extend]]
+id = "DIV-LONE-SURROGATE"
+cases = ["protocol-p9b-pin-verify-policy-lone-surrogate-divergence", "protocol-p9b-pin-verify-registry-lone-surrogate-divergence"]
+
+[[extend]]
+id = "DIV-FLOAT"
+cases = ["protocol-p9b-pin-cli-verify-policy-float-divergence", "protocol-p9b-pin-cli-verify-registry-float-divergence", "protocol-p9b-pin-verify-policy-float-divergence", "protocol-p9b-pin-verify-policy-history-state-float-divergence", "protocol-p9b-pin-verify-registry-float-divergence", "protocol-p9b-pin-verify-policy-committed-version-float-divergence"]
+
+[[extend]]
+id = "DIV-NESTING"
+cases = ["protocol-p9b-pin-verify-policy-nesting-1001-levels-divergence", "protocol-p9b-pin-verify-policy-nesting-128-levels-divergence", "protocol-p9b-pin-verify-registry-nesting-1001-levels-divergence"]

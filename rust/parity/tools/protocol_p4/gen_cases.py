@@ -404,8 +404,17 @@ add(O, "kwargs", [], {"repo_root": ".", "work_item": "wi", "kind": "plan_documen
 add(O, "kwargs-kind-first", [], {"kind": "bogus", "work_item": "wi", "repo_root": "."}, input=KEEP)
 
 
+def _stored(rel):
+    """`rel` with each component in its portable stored form (README.md, "Portable case paths")."""
+    import os as _os
+    import sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))))
+    import parity as _parity
+    return "/".join(_os.fsdecode(_parity.encode_component(_os.fsencode(c))) for c in str(rel).split("/"))
+
+
 def put(base, rel, content):
-    p = base / rel
+    p = base / _stored(rel)
     p.parent.mkdir(parents=True, exist_ok=True)
     if isinstance(content, tuple) and content[0] == "symlink":
         os.symlink(content[1], p)

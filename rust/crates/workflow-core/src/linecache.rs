@@ -12,7 +12,7 @@
 //! it, through the generated `linecache_codecs` table), strict decoding, universal newlines,
 //! `readlines()`.
 //!
-//! The domain (`DIV-LINECACHE-ENV` in `rust/parity/defects.toml`): a relative name absent from
+//! The domain (`DIV-LINECACHE-ENV` in `rust/parity/defects/s5g.toml`): a relative name absent from
 //! the working directory reads no line (Python then searches `sys.path`, whose first entry in
 //! production is the installed `scripts/` directory, so for the closure's repository-relative
 //! `scripts/x.py` a hit needs a `scripts/scripts/x.py` there); no archive importer is

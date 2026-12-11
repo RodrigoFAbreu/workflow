@@ -1,0 +1,16 @@
+# Defect register: slice s3a's entries and cases (README.md, "Defect register").
+
+[[defect]]
+id = "DIV-NONUTF8-PATH-STR"
+kind = "divergence"
+description = "In the plain str() form of a message (a CorruptJsonError prefix, `{path}: ...`), a non-UTF-8 byte of a path shows in Rust as the literal text \\udcXX because a Rust String cannot hold a lone surrogate; Python holds the code point. repr is exact. Outside the parity domain under D-007: a repository at a non-UTF-8 path is an environment property no Workflow command produces. A case argument cannot carry the byte (the harness JSON has no raw bytes and the Rust shim refuses a lone-surrogate escape, D-006); it is covered by the unit test non_utf8_path_bytes_show_as_surrogateescape, and an archive member carries it to compute_bundle_id (through compute_archived_bundle_id): fp-bundle-id-nonutf8-symlink-byte-name-str-divergence pins the UnsupportedPathTypeError whose message is str(rel) (the harness frame writes Python's surrogate as `?`, the encode of py_call uses errors='replace'). The bundle_id digest is not part of this entry: compute_bundle_id keys each entry by the code points of Python's surrogate-escaped rel (BundleKey), sorts the keys by code point and writes a lone surrogate as its own \\uXXXX escape in the canonical JSON, as Python does, so the digest is exact for every name (the fp-bundle-id-nonutf8-* cases and fp-man-archived-pax-non-utf8-path and fp-man-archived-rv-latin1-name-gnu-header pin it), and the repr of rel in a ForeignBundleIdFieldError is exact. Step 5a adds the same property to `_git_identity` (the resolved git common directory, when it is a relative spelling that resolves through a symlink to a non-UTF-8 name: Rust shows the \\udcXX escapes, Python holds the surrogates; a repository itself at a non-UTF-8 path is refused first by both with the UnicodeDecodeError of the text-mode `git rev-parse --show-toplevel`) and notes that `_find_probed_worktree` compares real paths as bytes, which equals Python's comparison of the surrogate-escaped strings; both are covered by unit tests in tests/git_transitions_calls.rs."
+link = ""
+cases = []
+
+[[extend]]
+id = "DIV-LONE-SURROGATE"
+cases = ["state-load-lone-surrogate"]
+
+[[extend]]
+id = "DIV-FLOAT"
+cases = ["state-load-float", "state-load-nan"]

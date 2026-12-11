@@ -4,7 +4,7 @@ recorded stage) and its same-phase proof (`checkpoint_completed`, the checkpoint
 statuses); `next-action`'s identity check before a launch; `record-external-result`'s
 applicability (the governing version, the verdict and evidence kinds); and the 38d trigger
 compare (`pr_query_trigger`: the stored fact, the policy switch, the sequence order and the
-signature). `EQUIVALENT` holds the mutants no history state can kill, each argued in PROTOCOL.md
+signature). `EQUIVALENT` holds the mutants no history state can kill, each argued in docs/protocol/p9c.md
 (slice P9c, "Mutants")."""
 import re
 from dataclasses import dataclass
@@ -80,7 +80,7 @@ MUTANTS = [
            "Ok(newer && !py_eq(&fact_signature(reported)?, &fact_signature(stored)?))", "Ok(newer)", ("r38d",)),
 ]
 
-#: No history state can kill these (PROTOCOL.md, slice P9c, "Mutants").
+#: No history state can kill these (docs/protocol/p9c.md, slice P9c, "Mutants").
 EQUIVALENT = {"rc-proof-delta-ignored"}
 ACCEPTED: set = set()
 

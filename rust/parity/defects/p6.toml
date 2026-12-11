@@ -1,0 +1,13 @@
+# Defect register: slice p6's entries and cases (README.md, "Defect register").
+
+[[extend]]
+id = "DIV-LONE-SURROGATE"
+cases = ["protocol-p6-read-decision-lone-surrogate-divergence", "protocol-p6-op-decision-opaque-lone-surrogate-divergence"]
+
+[[extend]]
+id = "DIV-FLOAT"
+cases = ["protocol-p6-read-decision-float-divergence", "protocol-p6-read-decision-infinity-divergence", "protocol-p6-op-decision-opaque-float-divergence"]
+
+[[extend]]
+id = "DIV-NESTING"
+cases = ["protocol-p6-read-decision-nesting-list-1001-levels-divergence", "protocol-p6-read-decision-nesting-object-3000-levels-divergence", "protocol-p6-op-decision-opaque-nesting-object-3000-levels-divergence"]

@@ -1,0 +1,31 @@
+# Defect register: slice s2ab's entries and cases (README.md, "Defect register").
+
+[[defect]]
+id = "DIV-COPYTREE-METADATA"
+kind = "divergence"
+description = "In the rename-failed fallback of shutil.move (a read-only parent or source directory), the Rust copytree does not copy the access and modification times of a copied symlink itself (std has no no-follow utime and the port has no libc) and does not copy extended attributes (D-007, D-009). The harness cannot observe either: files.json records neither times nor xattrs. Both are irrelevant for bundle files. Step 2b-ii: the same holds for shutil.copy2 (copyfile, then copystat) at the two pin-copy sites, capture_plan_stage_pin (fingerprint_staging.rs, the copy of each protected path into the pin) and record_stage_baseline (the copy of the pin into the baseline record): CPython's copystat also runs _copyxattr (user.* extended attributes, ACLs), so a pinned or baseline-copied file loses an xattr the source carried; the content, the permission bits and the access and modification times are copied. Nothing the Workflow reads depends on it, and the harness snapshot cannot observe it."
+link = ""
+cases = []
+
+[[defect]]
+id = "DIV-TAR-SUBSET"
+kind = "divergence"
+description = "compute_archived_bundle_id reads the archive with Python's tarfile (open r:*, extractall filter=data). The Rust port reads the formats review-bundle.tar.gz can have (tar -czf: gzip, plain tar, V7/ustar/GNU/pax headers, GNU long names and pax path, linkpath, size records) and refuses with ReadError('workflow-core: <what> is not supported by the Rust port') a bzip2, lzma or zstd stream, a GNU sparse member and a pax GNU.sparse record, which Python reads: the Workflow writes none of them, so they lie outside the parity domain (D-007) and each is pinned by a case that names this entry (D-009). Also narrowed here: (1) a chain of link members that extracts itself (a symlink named like an earlier directory and pointing at it, or at `.`) raises RecursionError(\"maximum recursion depth exceeded\") in Python once the recursion passes its limit (at the default limit a finite chain succeeds up to about 496 levels, two frames per level); the port stops at 200 nested extractions with the same class and text, so a finite chain of 201 to about 496 links succeeds in Python and raises here (tar -czf never writes such chains; repros chain-sym-201..400) (pinned by cases, which agree: the text Python gives is that one for these chains, but a different chain can overflow inside a C call and add `while calling a Python object`); (2) a plain tar whose first header looks like a legacy `.lzma` stream (the file name is one or two characters, so the 13-byte header reads as properties, a valid dictionary size and an uncompressed size of 0) is read by Python's xz method as a run of empty streams, which the port reproduces exactly for the size 0 and a range-coder byte 0, while for a size that is not 0 it assumes the LZMA decode fails (`ReadError('not an lzma file')`; a real stream, which tar headers are not, would be decoded by Python). Also not reproduced, and not pinned by a case: an mtime beyond the platform time_t (Python raises OverflowError from os.utime), the final directory attribute pass, and chown when the process is root, and a deflate symbol that straddles the end of a 128 KiB raw refill when zlib would already refuse its first bits (the port reads the symbol again from its start, so it reports a short input where zlib reports the error)."
+link = ""
+cases = ["fp-man-archived-bz2-archive", "fp-man-archived-xz-archive", "fp-man-archived-zst-archive", "fp-man-archived-gnu-sparse-member", "fp-man-archived-pax-sparse-record"]
+
+[[extend]]
+id = "DIV-LONE-SURROGATE"
+cases = ["git-checkpoint-entry-bytes-utf32-le-nobom-surrogate", "fp-st-rs-lone-surrogate-divergence"]
+
+[[extend]]
+id = "DIV-FLOAT"
+cases = ["fp-st-rs-float-elsewhere-divergence", "fp-st-rb-float-elsewhere-divergence", "fp-st-rc-old-record-float-divergence"]
+
+[[extend]]
+id = "DIV-NESTING"
+cases = ["fp-st-rs-nesting-divergence"]
+
+[[extend]]
+id = "DIV-NONUTF8-PATH-STR"
+cases = ["fp-bundle-id-nonutf8-symlink-byte-name-str-divergence"]

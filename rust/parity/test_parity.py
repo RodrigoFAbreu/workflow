@@ -207,6 +207,9 @@ class ParityTest(unittest.TestCase):
                                   input=json.dumps(body).encode(), capture_output=True)
         self.assertEqual(call("json.dumps", {"args": [{"a": 1}]}).stdout, b'#str\n{"a": 1}')
         self.assertEqual(call("os.path.split", {"args": ["a/b"]}).stdout, b'#json\n["a","b"]')
+        refused = call("wrappers.s2ab.fp_after_mkdir", {})
+        self.assertEqual(refused.returncode, 2)
+        self.assertIn(b"through parity_wrappers", refused.stderr)
         r = call("json.loads", {"args": ["{"]}).stdout
         self.assertTrue(r.startswith(b"#exception\nJSONDecodeError: "))
 

@@ -1,0 +1,12 @@
+# Defect register: slice s3d's entries and cases (README.md, "Defect register").
+
+[[defect]]
+id = "DIV-PIN-LEDGER-ORDER"
+kind = "divergence"
+description = "state_transaction's pin-ledger check iterates set(prev) | set(new) of work item ids, whose order depends on the string hash seed (PYTHONHASHSEED, different in every Python process); when two work items break the rule in one write, Python itself reports a different first refusal from run to run. Rust visits the pre-state's ids first, then the new ones. Python's own output is not reproducible, so this is outside the parity domain (D-007). No case is needed: none could be recorded deterministically."
+link = ""
+cases = []
+
+[[extend]]
+id = "DIV-NESTING"
+cases = ["sio-tx-deep-129"]
