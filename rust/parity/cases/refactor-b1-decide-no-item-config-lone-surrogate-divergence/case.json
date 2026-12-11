@@ -1,0 +1,42 @@
+{
+  "id": "refactor-b1-decide-no-item-config-lone-surrogate-divergence",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.p5a_decide",
+    "rust_op": "protocol.decide",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    {
+      "schema_version": 1,
+      "active_work_item_id": null,
+      "work_items": {}
+    },
+    null
+  ],
+  "kwargs": {},
+  "env": {},
+  "normalize": [],
+  "cwd_tree": false,
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "a": "1"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "untracked": {
+      "docs/ai-workflow/WORKFLOW_CONFIG.json": "{\"schema_version\": 1, \"default_workflow_version\": \"2.2\", \"supported_versions\": [\"1\", \"2.1\", \"2.2\"], \"x\": \"\\ud800\"}\n",
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"active_work_item_id\": null,\n  \"work_items\": {}\n}\n"
+    }
+  },
+  "defect": "DIV-LONE-SURROGATE"
+}

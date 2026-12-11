@@ -1,0 +1,19 @@
+{
+  "id": "refactor-b1-identity-observation-nesting-128-levels",
+  "kind": "cli",
+  "description": "local_identity_observation over a record with one more key",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/cases/_sio/runner.py",
+      "{WF}/scripts"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"stateio.script\", \"args\": [\".\", [{\"do\": \"identity_observation\"}]]}",
+  "env": {},
+  "normalize": [],
+  "cwd_tree": true
+}
