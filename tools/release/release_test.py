@@ -6787,7 +6787,8 @@ class ConformanceSparseCheckoutReleaseTest(unittest.TestCase):
     def test_the_release_history_row_names_the_release_and_the_way_back(self):
         for needle in ("`workflow-conformance`", "non-cone sparse checkout",
                        "`/rust/parity/cases/`", "`persist-credentials: false`", "`RUNNER_TEMP`",
-                       "In an installation without that path the sparse checkout changes nothing",
+                       "In an installation without that path the sparse checkout changes no checked-out file",
+                       "a partial clone (`--filter=blob:none`)",
                        "The payload changes only its release constant", "`WORKFLOW_RELEASE` becomes 2.29.23",
                        "the four lines of `ORCHESTRATION_PROTOCOL.md` that name the releases",
                        "no suite's count moves", "Orchestration Protocol 1.5", "2.29.22",
