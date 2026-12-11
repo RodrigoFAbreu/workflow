@@ -1,0 +1,22 @@
+{
+  "id": "wcli-state-help-direct",
+  "kind": "cli",
+  "description": "state -h called directly: prog workflow state (from git5g3-cli-help)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "-c",
+      "import os, sys\nimport __main__\nscript = sys.argv[1]\nsys.argv = ['workflow state'] + sys.argv[2:]\nsys.path.insert(0, os.path.dirname(script))\n__main__.__file__ = script\nwith open(script, 'rb') as f:\n    code = compile(f.read(), script, 'exec')\nexec(code, __main__.__dict__)\n",
+      "{WF}/scripts/workflow_state.py",
+      "-h"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "state",
+      "-h"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

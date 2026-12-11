@@ -1,0 +1,22 @@
+{
+  "id": "wcli-state-no-args-launcher",
+  "kind": "cli",
+  "description": "state with no argument through the launcher: usage error, exit 2 (from git5g3-cli-help)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_state.py"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "-c",
+      "import os, sys\nos.execv(sys.argv[1], [sys.argv[2], sys.argv[3]] + sys.argv[4:])\n",
+      "{RUST_TARGET}/workflow",
+      "scripts/workflow_state.py",
+      "state"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,32 @@
+{
+  "id": "wcli-protocol-relative-root",
+  "description": "a relative --repo-root resolves against the working directory (from protocol-p6-cli-cwd-relative)",
+  "cwd_tree": true,
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "--repo-root",
+      "sub",
+      "reconcile",
+      "--decision",
+      "d.json"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "protocol",
+      "--repo-root",
+      "sub",
+      "reconcile",
+      "--decision",
+      "d.json"
+    ]
+  },
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}

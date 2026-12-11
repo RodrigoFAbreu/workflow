@@ -1,0 +1,23 @@
+{
+  "id": "wcli-state-nonutf8-dir-launcher",
+  "kind": "cli",
+  "description": "state with no argument through a launcher under a directory that is not UTF-8: prog workflow_state.py, exit 2 (from git5g3-cli-help)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "-c",
+      "import os, sys\nimport __main__\nscript = sys.argv[1]\nsys.argv = [os.fsdecode(b'/x/caf\\xe9/scripts/workflow_state.py')] + sys.argv[2:]\nsys.path.insert(0, os.path.dirname(script))\n__main__.__file__ = script\nwith open(script, 'rb') as f:\n    code = compile(f.read(), script, 'exec')\nexec(code, __main__.__dict__)\n",
+      "{WF}/scripts/workflow_state.py"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "-c",
+      "import os, sys\nos.execv(sys.argv[1], [b'/x/caf\\xe9/scripts/workflow_state.py', sys.argv[2]] + sys.argv[3:])\n",
+      "{RUST_TARGET}/workflow",
+      "state"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

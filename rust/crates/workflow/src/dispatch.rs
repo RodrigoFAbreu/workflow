@@ -1,0 +1,217 @@
+//! The first argument: which subcommand runs, and the `prog` of `workflow state`.
+//!
+//! The grammar of A2-INV section 1.1 puts global options before a noun; A1 has no step noun yet,
+//! and the pass-through words (`protocol`, `state`) take their own legacy argv after the word,
+//! unchanged (A2-INV 1.4). So only `--version` and `-h`/`--help` may come first, each alone.
+
+use std::ffi::{OsStr, OsString};
+
+/// The status of a usage error (argparse's, and the grammar's `invalid_request`).
+pub(crate) const USAGE_STATUS: i32 = 2;
+
+/// The usage line, written before every usage error and at the top of the help.
+pub(crate) const USAGE: &str = "usage: workflow [-h] [--version] {protocol,state} ...\n";
+
+/// The subcommands of this build, in the order the usage error names them.
+const SUBCOMMANDS: [&str; 2] = ["protocol", "state"];
+
+/// What the first argument selects.
+#[derive(Debug, PartialEq, Eq)]
+pub(crate) enum Command {
+    /// No argument, or `--version` alone.
+    Version,
+    /// `-h` or `--help` alone.
+    Help,
+    /// A usage error: the message after `workflow: error: `.
+    Usage(String),
+    /// `protocol`, with the arguments after it.
+    Protocol(Vec<OsString>),
+    /// `state`, with the arguments after it.
+    State(Vec<OsString>),
+}
+
+/// Select the subcommand from the arguments after `argv[0]`.
+pub(crate) fn parse(args: Vec<OsString>) -> Command {
+    let mut it = args.into_iter();
+    let Some(first) = it.next() else {
+        return Command::Version;
+    };
+    let rest: Vec<OsString> = it.collect();
+    match first.to_str() {
+        Some("protocol") => Command::Protocol(rest),
+        Some("state") => Command::State(rest),
+        Some(flag @ ("--version" | "-h" | "--help")) => {
+            if let Some(extra) = rest.first() {
+                Command::Usage(format!("{flag} takes no arguments (got {extra:?})"))
+            } else if flag == "--version" {
+                Command::Version
+            } else {
+                Command::Help
+            }
+        }
+        Some(word) if word.starts_with('-') => {
+            Command::Usage(format!("unrecognized option {:?}", first.as_os_str()))
+        }
+        _ => Command::Usage(format!(
+            "unknown subcommand {:?} (choose from {})",
+            first.as_os_str(),
+            SUBCOMMANDS.map(|s| format!("'{s}'")).join(", ")
+        )),
+    }
+}
+
+/// The usage and the error line of a usage error (argparse's layout).
+pub(crate) fn usage_error(message: &str) -> String {
+    format!("{USAGE}workflow: error: {message}\n")
+}
+
+/// The help, on stdout.
+pub(crate) fn help() -> String {
+    format!(
+        "{USAGE}\n\
+         The Workflow's command line.\n\
+         \n\
+         subcommands:\n  \
+         protocol    scripts/workflow_protocol.py's command line: the same arguments, output and\n              \
+         exit status (0, 1, 2 or 3)\n  \
+         state       scripts/workflow_state.py's command line: the same arguments, output and exit\n              \
+         status (0, 1 or 2)\n\
+         \n\
+         options:\n  \
+         -h, --help  show this help message and exit\n  \
+         --version   print the version line and exit\n"
+    )
+}
+
+/// The `prog` of `workflow state` (owner decision Q-O3 = A, "prog follows the invocation").
+///
+/// When the last component of `argv[0]` ends in `.py`, the binary was started by a Python launcher
+/// (`scripts/workflow_state.py` execs it with its own `sys.argv[0]` as `argv[0]`, then `state`,
+/// then its own arguments), and `prog` is that component: Python's
+/// `os.path.basename(sys.argv[0])`, so usage and errors are byte-identical to the script's.
+/// Otherwise (`workflow`, a renamed binary, a last component that is not UTF-8, no `argv[0]`)
+/// the binary was called directly and `prog` is `workflow state`.
+///
+/// `argv[0]` is split on its bytes and only the last component is decoded: a launcher under a
+/// directory whose name is not UTF-8 still prints `workflow_state.py`, as Python does.
+pub(crate) fn state_prog(argv0: Option<&OsStr>) -> String {
+    let base = argv0.and_then(|a| {
+        let bytes = a.as_encoded_bytes();
+        let last = bytes
+            .rsplit(|b| *b == b'/' || (cfg!(windows) && *b == b'\\'))
+            .next()
+            .unwrap_or(bytes);
+        std::str::from_utf8(last).ok()
+    });
+    match base {
+        Some(name) if name.ends_with(".py") => name.to_owned(),
+        _ => "workflow state".to_owned(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn os(v: &[&str]) -> Vec<OsString> {
+        v.iter().map(OsString::from).collect()
+    }
+
+    #[test]
+    fn the_first_word_selects() {
+        assert_eq!(parse(os(&[])), Command::Version);
+        assert_eq!(parse(os(&["--version"])), Command::Version);
+        assert_eq!(parse(os(&["-h"])), Command::Help);
+        assert_eq!(parse(os(&["--help"])), Command::Help);
+        assert_eq!(
+            parse(os(&["protocol", "describe", "--x"])),
+            Command::Protocol(os(&["describe", "--x"]))
+        );
+        assert_eq!(parse(os(&["state"])), Command::State(vec![]));
+        assert_eq!(
+            parse(os(&["state", "protocol"])),
+            Command::State(os(&["protocol"]))
+        );
+    }
+
+    #[test]
+    fn everything_else_is_a_usage_error() {
+        let usage = |v: &[&str]| match parse(os(v)) {
+            Command::Usage(m) => m,
+            other => panic!("{other:?}"),
+        };
+        assert_eq!(
+            usage(&["State"]),
+            "unknown subcommand \"State\" (choose from 'protocol', 'state')"
+        );
+        assert_eq!(
+            usage(&[""]),
+            "unknown subcommand \"\" (choose from 'protocol', 'state')"
+        );
+        assert_eq!(
+            usage(&["--repo-root", "x", "protocol"]),
+            "unrecognized option \"--repo-root\""
+        );
+        assert_eq!(usage(&["-"]), "unrecognized option \"-\"");
+        assert_eq!(
+            usage(&["--version", "x"]),
+            "--version takes no arguments (got \"x\")"
+        );
+        assert_eq!(
+            usage(&["-h", "state"]),
+            "-h takes no arguments (got \"state\")"
+        );
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_word_that_is_not_utf8_is_an_unknown_subcommand() {
+        use std::os::unix::ffi::OsStringExt;
+        let word = OsString::from_vec(b"st\xffte".to_vec());
+        assert_eq!(
+            parse(vec![word]),
+            Command::Usage(
+                "unknown subcommand \"st\\xFFte\" (choose from 'protocol', 'state')".into()
+            )
+        );
+    }
+
+    #[test]
+    fn prog_follows_argv0() {
+        let p = |a: Option<&str>| state_prog(a.map(OsStr::new));
+        assert_eq!(p(Some("/r/scripts/workflow_state.py")), "workflow_state.py");
+        assert_eq!(p(Some("workflow_state.py")), "workflow_state.py");
+        assert_eq!(p(Some("scripts/other.py")), "other.py");
+        assert_eq!(p(Some("/usr/bin/workflow")), "workflow state");
+        assert_eq!(p(Some("workflow")), "workflow state");
+        assert_eq!(p(Some("/r/x.py/")), "workflow state");
+        assert_eq!(p(Some("")), "workflow state");
+        assert_eq!(p(None), "workflow state");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn an_argv0_that_is_not_utf8_is_a_direct_call() {
+        use std::os::unix::ffi::OsStrExt;
+        assert_eq!(
+            state_prog(Some(OsStr::from_bytes(b"w\xff.py"))),
+            "workflow state"
+        );
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_launcher_under_a_directory_that_is_not_utf8_keeps_its_prog() {
+        use std::os::unix::ffi::OsStrExt;
+        assert_eq!(
+            state_prog(Some(OsStr::from_bytes(
+                b"/x/caf\xe9/scripts/workflow_state.py"
+            ))),
+            "workflow_state.py"
+        );
+        assert_eq!(
+            state_prog(Some(OsStr::from_bytes(b"/x/caf\xe9/workflow"))),
+            "workflow state"
+        );
+    }
+}

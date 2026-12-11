@@ -1,0 +1,25 @@
+{
+  "id": "wcli-protocol-version-word",
+  "kind": "cli",
+  "description": "--version after the word belongs to the protocol parser (from protocol-p8-t-bogus)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "--version"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "protocol",
+      "--version"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ]
+}
