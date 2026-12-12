@@ -81,13 +81,13 @@ a computed verdict is not an owner decision.
 
 ## Optimism
 
-Read `function-covered`'s total (293 / 2048 classes / tests) as an upper bound. Each
+Read `function-covered`'s total (298 / 2106 classes / tests) as an upper bound. Each
 row names the tier it rests on; the counts (classes / tests, a class can be in more than
 one):
 
 | tier | classes / tests |
 |---|---|
-| rests partly on a function ported with no case of its own ("ported, no own case") | 68 / 637 |
+| rests partly on a function ported with no case of its own ("ported, no own case") | 69 / 643 |
 | references one function only | 72 / 353 |
 | credited only through the command-line rule (`main`, `run`) | 1 / 6 |
 
@@ -107,8 +107,8 @@ one):
 |---|---|---|---|---|---|---|
 | acceptance_matrix | 53 / 345 | - | 2 / 3 | 47 / 322 | - | 4 / 20 |
 | fingerprint_demo | 2 / 15 | - | - | - | 2 / 15 | - |
-| fingerprint_generalization | 19 / 154 | - | 8 / 32 | 11 / 122 | - | - |
-| fingerprint | 44 / 283 | - | 31 / 187 | 7 / 85 | - | 6 / 11 |
+| fingerprint_generalization | 19 / 154 | - | 10 / 66 | 9 / 88 | - | - |
+| fingerprint | 44 / 283 | - | 34 / 211 | 4 / 61 | - | 6 / 11 |
 | gate_policy | 55 / 443 | - | 46 / 375 | 6 / 30 | 2 / 7 | 1 / 31 |
 | integration | 65 / 399 | - | 18 / 143 | 11 / 71 | 25 / 143 | 11 / 42 |
 | protocol | 55 / 344 | 39 / 232 | 8 / 68 | 5 / 31 | 2 / 5 | 1 / 8 |
@@ -116,19 +116,19 @@ one):
 | state_demo | 7 / 47 | - | - | - | 7 / 47 | - |
 | state | 187 / 1252 | - | 170 / 1148 | 8 / 54 | 1 / 2 | 8 / 48 |
 | test_harness | 7 / 27 | - | - | - | 7 / 27 | - |
-| **total** | 525 / 3631 | 39 / 232 | 293 / 2048 | 115 / 942 | 46 / 246 | 32 / 163 |
+| **total** | 525 / 3631 | 39 / 232 | 298 / 2106 | 110 / 884 | 46 / 246 | 32 / 163 |
 
 ## Summary by category
 
 | category | classes / tests | mirrored | function-covered | not-ported | exempt-candidate | needs-verdict |
 |---|---|---|---|---|---|---|
-| behaviour | 336 / 2235 | 15 / 83 | 279 / 1934 | 5 / 58 | 6 / 28 | 31 / 132 |
+| behaviour | 336 / 2235 | 15 / 83 | 284 / 1992 | - | 6 / 28 | 31 / 132 |
 | doc-text | 45 / 296 | - | 14 / 114 | - | 30 / 151 | 1 / 31 |
 | generator | 109 / 775 | 24 / 149 | - | 84 / 621 | 1 / 5 | - |
 | backlog | 16 / 121 | - | - | 16 / 121 | - | - |
 | retention | 10 / 142 | - | - | 10 / 142 | - | - |
 | live-repo | 9 / 62 | - | - | - | 9 / 62 | - |
-| **total** | 525 / 3631 | 39 / 232 | 293 / 2048 | 115 / 942 | 46 / 246 | 32 / 163 |
+| **total** | 525 / 3631 | 39 / 232 | 298 / 2106 | 110 / 884 | 46 / 246 | 32 / 163 |
 
 ## Needs a verdict
 
@@ -211,11 +211,11 @@ one):
 
 | class | tests | category | verdict | evidence |
 |---|---|---|---|---|
-| `TestSecondWorkItemProducesDistinctIdentity` | 6 | behaviour | not-ported | the fingerprint generator half: `write_manifest_with_verified_identifiers_for_work_item` |
+| `TestSecondWorkItemProducesDistinctIdentity` | 6 | behaviour | function-covered | case: `compute_review_content_id_plan_stage_for_work_item`, `write_manifest_with_verified_identifiers_for_work_item`; ported, no own case: `_load_workflow_state_work_items` [tier: ported, no own case] |
 | `TestWorkflowV21CoreThroughTheNewResolver` | 1 | behaviour | function-covered | case: `compute_review_content_id_plan_stage_for_work_item`, `resolve_plan_stage_metadata`, `default_work_item` |
 | `TestSyntheticWorkItemKind` | 1 | behaviour | function-covered | case: `compute_review_content_id_plan_stage_for_work_item`, `default_work_item` |
 | `TestCommitSourceMetadataPinning` | 2 | behaviour | function-covered | case: `compute_review_content_id_plan_stage_at_commit_for_work_item` [tier: one function] |
-| `TestFailClosedMatrix` | 28 | behaviour | not-ported | the fingerprint generator half: `write_manifest_with_verified_identifiers_for_work_item` |
+| `TestFailClosedMatrix` | 28 | behaviour | function-covered | case: `compute_review_content_id_plan_stage_for_work_item`, `resolve_plan_stage_metadata`, `write_manifest_with_verified_identifiers_for_work_item`, `default_work_item` |
 | `TestRouteWorkItemResumeBranchDeclarationFacts` | 5 | generator | not-ported | the bundle generator |
 | `TestArtifactsDeclarationsGenerator` | 2 | behaviour | function-covered | case: `classify_path_implementation_stage`, `generate_artifacts_declarations` |
 | `TestArtifactsDeclarationsGeneratorIsUsableAtBothStages` | 11 | behaviour | function-covered | case: `classify_path`, `classify_path_implementation_stage`, `generate_artifacts_declarations` |
@@ -253,11 +253,11 @@ one):
 | `TestModeDetectionIsStatBased` | 2 | behaviour | function-covered | case: `_owner_executable`, `compute_bundle_id` |
 | `TestVerificationIsReadOnly` | 2 | behaviour | function-covered | case: `compute_bundle_id` [tier: one function] |
 | `TestBundleId` | 20 | behaviour | function-covered | case: `compute_bundle_id`, `render_manifest_md` |
-| `TestGeneratorWriteDiscipline` | 5 | behaviour | not-ported | the fingerprint generator half: `write_manifest_with_verified_identifiers` |
+| `TestGeneratorWriteDiscipline` | 5 | behaviour | function-covered | case: `compute_bundle_id`, `compute_review_content_id_plan_stage`, `read_manifest_identifiers`, `write_manifest_with_verified_identifiers` |
 | `TestPlanRevisionFromRegistry` | 2 | behaviour | function-covered | case: `load_plan_revision` [tier: one function] |
 | `TestWidenedConcurrentWriteClosure` | 3 | behaviour | function-covered | case: `classify_path` [tier: one function] |
 | `TestReviewRequestReviewContentIdAgreement` | 1 | doc-text | function-covered | case: `assert_review_request_states_review_content_id` [tier: one function] |
-| `TestAtomicManifestWrite` | 2 | behaviour | not-ported | the fingerprint generator half: `write_manifest_with_verified_identifiers` |
+| `TestAtomicManifestWrite` | 2 | behaviour | function-covered | case: `compute_bundle_id`, `compute_review_content_id_plan_stage`, `write_manifest_with_verified_identifiers` |
 | `TestRootBuildFilesFailClosed` | 1 | behaviour | function-covered | case: `classify_path` [tier: one function] |
 | `TestImplementationStageClassification` | 5 | behaviour | function-covered | case: `classify_path`, `classify_path_implementation_stage`, `compute_review_content_id_implementation_stage`, `compute_review_content_manifest_implementation_stage_commit`, `load_implementation_stage_classification` |
 | `TestToolingAmbientExcludedPaths` | 8 | behaviour | function-covered | case: `classify_path`, `classify_path_implementation_stage`, `compute_review_content_id_implementation_stage`, `compute_review_content_id_implementation_stage_at_commit`, `compute_review_content_id_plan_stage`, `compute_review_content_id_plan_stage_at_commit` |
@@ -266,7 +266,7 @@ one):
 | `TestBundleLayoutResolverStageAwareness` | 10 | generator | not-ported | the bundle generator |
 | `TestRejectedBundleMarker` | 12 | behaviour | function-covered | case: `assert_bundle_not_rejected`, `clear_rejected_marker_if_present`, `resolve_bundle_dir`, `resolve_rejected_marker_path` |
 | `TestFunctionalReviewConsumedMarker` | 7 | behaviour | function-covered | case: `assert_functional_review_not_already_consumed`, `mark_functional_review_consumed`, `resolve_feedback_dir`, `resolve_functional_review_consumed_marker_path` |
-| `TestGenerationDiagnosticMetadata` | 17 | behaviour | not-ported | the fingerprint generator half: `write_manifest_with_verified_identifiers` |
+| `TestGenerationDiagnosticMetadata` | 17 | behaviour | function-covered | case: `assert_local_generation_matches`, `current_worktree_root_and_head`, `read_manifest_generation_metadata`, `write_manifest_with_verified_identifiers` |
 | `TestStageCompletenessCheck` | 7 | behaviour | function-covered | case: `assert_stage_completeness` [tier: one function] |
 | `TestTestResultsConsistencyCheck` | 7 | behaviour | function-covered | case: `assert_test_results_consistent_with_plan_review_request` [tier: one function] |
 | `TestFeedbackBindingFields` | 7 | behaviour | function-covered | case: `assert_feedback_matches_bundle`, `parse_review_feedback_binding_fields` |
