@@ -1,0 +1,33 @@
+{
+  "id": "a2a-argv-unknown-option",
+  "kind": "cli",
+  "description": "an option the step does not take",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "gate",
+      "check",
+      "--stage",
+      "implementation",
+      "--bogus",
+      "x"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "gate",
+      "check",
+      "--stage",
+      "implementation",
+      "--bogus",
+      "x"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

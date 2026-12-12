@@ -1,0 +1,50 @@
+{
+  "bundle_id": "9e6c28c0726ac356f8ee67a5c0a11bc50e286d8e8c641c4d9d1f8bcc4bdba2c9",
+  "cause": null,
+  "commit": null,
+  "feedback": {
+    "reviewed_base_commit": "ad0506734552bc68ecb76c66a085982061d1f7ba",
+    "reviewed_bundle_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "status": "APPROVE",
+    "work_item": "wi"
+  },
+  "inputs": {
+    "bundle_bound": "pass",
+    "bundle_bound_advisory": null,
+    "bundle_dir": ".ai-review/wi/current",
+    "current_review_content_id": "078e28dc719e4d1898a64c36640fc6a56e10846c96775ce4d041f3a721b0cd28",
+    "feedback_present": true,
+    "generation_check": "pass",
+    "governing_workflow_version": "2.2",
+    "latest_round_status": "APPROVE",
+    "plan_review_stages": {
+      "LOCAL_MODEL_PLAN_REVIEW": {
+        "bundle_id": "9e6c28c0726ac356f8ee67a5c0a11bc50e286d8e8c641c4d9d1f8bcc4bdba2c9",
+        "completed_at": "t-2",
+        "reviewer_model": "anthropic/claude-opus-5-5",
+        "round": 2,
+        "run_ref": "session:local .ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+        "verdict": "APPROVE",
+        "verdict_sha256": "6a87953ae9360a4e021fd56350966db753d132f074d0f75464a3ab10d3b75002"
+      },
+      "MANUAL_EXTERNAL_PLAN_REVIEW": {
+        "bundle_id": "9e6c28c0726ac356f8ee67a5c0a11bc50e286d8e8c641c4d9d1f8bcc4bdba2c9",
+        "completed_at": "2026-05-06T07:00:06Z",
+        "reviewer_model": "openai/gpt-5",
+        "round": 2,
+        "run_ref": null,
+        "verdict": "APPROVE",
+        "verdict_sha256": "e112a706553211b7c254d8310e273ec7615a5d82a593a1783a8c799c1d3f28a2"
+      },
+      "review_content_id": "078e28dc719e4d1898a64c36640fc6a56e10846c96775ce4d041f3a721b0cd28"
+    }
+  },
+  "ok": true,
+  "result": "reachable",
+  "review_content_id": "078e28dc719e4d1898a64c36640fc6a56e10846c96775ce4d041f3a721b0cd28",
+  "stage": "plan",
+  "state_changed": false,
+  "step": "gate check",
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}

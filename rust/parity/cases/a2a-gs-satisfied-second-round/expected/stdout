@@ -1,0 +1,91 @@
+{
+  "commit": "9baf454f883a224348d61b99c9db36c00661718d",
+  "ok": true,
+  "phase": "AWAITING_FUNCTIONAL_REVIEW",
+  "pin_recorded": false,
+  "record": {
+    "approved_review_content_id": "f786fa84ea74e5fa2225b928b4f1ea4358c05d63e27a9e881fa0d222ac225fe7",
+    "basis": "POLICY_SATISFIED",
+    "legacy_evidence": null,
+    "policy_evidence": {
+      "adopted_at": null,
+      "adopted_digest": null,
+      "evaluated_at": "2026-12-12T00:00:00Z",
+      "file_digest": null,
+      "floor_digest": null,
+      "inputs": {
+        "gate_status_digest": "208019226c6b1f204dc9cf40421b18bfb7dcdd87f3fee052ed0d7e6aa156165f",
+        "ledger": {
+          "local": {
+            "bundle_id": "54ed31f8071e3f94ce5c829752bfe83714b53f82642d6d4b0e4548475d8132d8",
+            "ledger_entry_sha256": "73e9cbb72ee0425fd3fbe54aa82e8a803807b9bf98ef8b42059097cd3a895293",
+            "reviewer_model": "anthropic/claude-opus-5-5",
+            "round": 20,
+            "run_ref": "session:local .ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+            "verdict": "APPROVE",
+            "verdict_sha256": "f16b226cb4db15123512ab4100b69d4ba7b77f73975588cb7d7d3def0c1aa485"
+          },
+          "manual": {
+            "bundle_id": "54ed31f8071e3f94ce5c829752bfe83714b53f82642d6d4b0e4548475d8132d8",
+            "ledger_entry_sha256": "6498e3c518dc2f9d352219e8b91921b4b8fa94ca04edc9b68f4883f360622416",
+            "reviewer_model": "openai/gpt-5",
+            "round": 20,
+            "run_ref": null,
+            "verdict": "APPROVE",
+            "verdict_sha256": "fd72aec515828e8305a245f87417cecacec578e6de4dad4ba0c71548c305e076"
+          }
+        },
+        "review_content_id": "f786fa84ea74e5fa2225b928b4f1ea4358c05d63e27a9e881fa0d222ac225fe7"
+      },
+      "policy_digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+      "policy_source": "default",
+      "requirements": [
+        {
+          "detail": "the approval gate is reachable",
+          "id": "gate_reachable",
+          "met": true
+        },
+        {
+          "detail": "the latest verdict is APPROVE and names the current bundle",
+          "id": "verdict_approve_bound",
+          "met": true
+        },
+        {
+          "detail": "families 'anthropic' and 'openai' differ",
+          "id": "distinct_reviewer_models",
+          "met": true
+        },
+        {
+          "detail": "both stages carry the audit keys",
+          "id": "review_evidence_audited",
+          "met": true
+        }
+      ],
+      "trust": {
+        "review_verdicts": "orchestrator"
+      },
+      "workflow_release": "2.29.22"
+    },
+    "recorded_at": "2026-12-12T00:00:00Z",
+    "review_content_manifest": [
+      {
+        "blob": "9b799514165db4cdcaa22317afbf1720545ef49b",
+        "exists": true,
+        "mode": "100644",
+        "path": "impl.txt"
+      }
+    ],
+    "reviewed_bundle_id": "54ed31f8071e3f94ce5c829752bfe83714b53f82642d6d4b0e4548475d8132d8",
+    "reviewed_content_commit": "3c20e09437139bc0b71d06305c6c604ae53c5878",
+    "status": "CURRENT",
+    "user_confirmation": "policy:bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+    "waived_guarantees": []
+  },
+  "recovered": false,
+  "result": "satisfied",
+  "stage": "implementation",
+  "state_changed": true,
+  "step": "gate satisfy",
+  "work_item_id": "wi",
+  "work_item_source": "argument"
+}

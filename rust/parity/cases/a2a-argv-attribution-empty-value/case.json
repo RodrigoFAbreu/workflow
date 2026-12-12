@@ -1,0 +1,33 @@
+{
+  "id": "a2a-argv-attribution-empty-value",
+  "kind": "cli",
+  "description": "an --attribution line with an empty value",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "gate",
+      "satisfy",
+      "--stage",
+      "implementation",
+      "--attribution",
+      "Claude-Session: "
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "gate",
+      "satisfy",
+      "--stage",
+      "implementation",
+      "--attribution",
+      "Claude-Session: "
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

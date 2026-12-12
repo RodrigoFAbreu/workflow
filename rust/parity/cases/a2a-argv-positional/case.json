@@ -1,0 +1,27 @@
+{
+  "id": "a2a-argv-positional",
+  "kind": "cli",
+  "description": "no positional arguments",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "gate",
+      "check",
+      "implementation"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "gate",
+      "check",
+      "implementation"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
