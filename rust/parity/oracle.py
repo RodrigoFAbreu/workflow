@@ -105,7 +105,11 @@ def extract_scripts(archive, destination, pin):
                 target.mkdir(parents=True, exist_ok=True)
             elif member.isfile() and relative:
                 target.parent.mkdir(parents=True, exist_ok=True)
-                with tar.extractfile(member) as source, target.open("xb") as output:
+                try:
+                    output = target.open("xb")
+                except FileExistsError:
+                    raise ValueError(f"{archive}: duplicate member {member.name}") from None
+                with tar.extractfile(member) as source, output:
                     shutil.copyfileobj(source, output)
                 target.chmod(0o755 if member.mode & stat.S_IXUSR else 0o644)
             else:
@@ -116,7 +120,7 @@ def python_tree_mode():
     mode = os.getenv("PARITY_PYTHON_TREE", "oracle")
     if mode not in {"oracle", "repo"}:
         raise ValueError(f"unknown PARITY_PYTHON_TREE: {mode}")
-    if mode == "repo" and os.getenv("GITHUB_ACTIONS") == "true":
+    if mode == "repo" and "true" in (os.getenv("GITHUB_ACTIONS"), os.getenv("CI")):
         raise ValueError("PARITY_PYTHON_TREE=repo is only available for local debugging")
     return mode
 
@@ -125,10 +129,19 @@ def cache_root():
     return Path(os.getenv("RUNNER_TEMP") or Path.home() / ".cache") / "workflow-parity-oracle"
 
 
+MAX_ASSET_BYTES = 64 * 1024 * 1024
+
+
 def fetch_asset(pin, name, destination):
+    """Download one asset, refusing more than MAX_ASSET_BYTES before it is verified."""
     url = f"{RELEASES}/{pin.tag}/{name}"
+    total = 0
     with urllib.request.urlopen(url, timeout=60) as source, destination.open("wb") as output:
-        shutil.copyfileobj(source, output)
+        while chunk := source.read(1024 * 1024):
+            total += len(chunk)
+            if total > MAX_ASSET_BYTES:
+                raise ValueError(f"{url}: download exceeds {MAX_ASSET_BYTES} bytes")
+            output.write(chunk)
 
 
 def verify_scripts(scripts, pin):
@@ -148,6 +161,18 @@ def verify_entry(entry, pin):
     return scripts
 
 
+def evict(entry, cache):
+    """Move a bad cache entry aside inside the cache, then delete it (a symlink is unlinked)."""
+    graveyard = Path(tempfile.mkdtemp(prefix=".evicted-", dir=cache))
+    try:
+        try:
+            entry.rename(graveyard / "entry")
+        except FileNotFoundError:
+            return  # another process evicted it first
+    finally:
+        shutil.rmtree(graveyard)  # a symlink inside is removed, never followed
+
+
 def ensure(*, pin_path=PIN, cache=None, from_dir=None, from_archive=None):
     if from_dir is not None and from_archive is not None:
         raise ValueError("choose either from_dir or from_archive")
@@ -156,9 +181,15 @@ def ensure(*, pin_path=PIN, cache=None, from_dir=None, from_archive=None):
     cache = (cache if cache is not None else cache_root()).resolve()
     entry = cache / pin.assets[pin.archive]
     if entry.exists() or entry.is_symlink():
-        scripts = verify_entry(entry, pin)
-        if source_dir is None:
-            return scripts
+        try:
+            scripts = verify_entry(entry, pin)
+        except (ValueError, OSError) as exc:
+            print(f"WARNING: parity oracle: evicting bad cache entry {entry} and rebuilding: {exc}",
+                  file=sys.stderr)
+            evict(entry, cache)
+        else:
+            if source_dir is None:
+                return scripts
     cache.mkdir(parents=True, exist_ok=True)
     # Publish only a complete entry. Concurrent ensures can verify the winner.
     with tempfile.TemporaryDirectory(prefix=".extract-", dir=cache) as tmp:

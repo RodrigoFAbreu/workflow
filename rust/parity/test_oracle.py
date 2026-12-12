@@ -4,6 +4,7 @@ import json
 import os
 import re
 import tarfile
+import contextlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -71,11 +72,40 @@ class OracleTest(unittest.TestCase):
                 path.write_bytes(original)
         self.assertEqual(list(self.cache.iterdir()), [])
 
-    def test_tampered_scripts_are_refused_even_with_good_assets(self):
+    def warned_ensure(self, **source):
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            return self.ensure(**source), stderr.getvalue()
+
+    def test_tampered_scripts_are_evicted_and_rebuilt(self):
         scripts = self.ensure(from_dir=self.assets)
         (scripts / "sample.py").write_text("tampered\n")
-        with self.assertRaisesRegex(ValueError, "tree SHA-256 mismatch"):
-            self.ensure(from_dir=self.assets)
+        rebuilt, warning = self.warned_ensure(from_dir=self.assets)
+        self.assertEqual(rebuilt, scripts)
+        self.assertEqual(oracle.scripts_digest(rebuilt), self.pin["scripts_sha256"])
+        self.assertIn("WARNING", warning)
+        self.assertIn("tree SHA-256 mismatch", warning)
+        self.assertEqual([p.name for p in self.cache.iterdir()], [scripts.parent.name])
+
+    def test_rebuild_that_still_mismatches_the_pin_is_refused(self):
+        self.ensure(from_dir=self.assets)
+        self.pin["scripts_sha256"] = "0" * 64
+        self.write_pin()
+        with contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaisesRegex(ValueError, "tree SHA-256 mismatch"):
+                self.ensure(from_dir=self.assets)
+        self.assertEqual(list(self.cache.iterdir()), [])
+
+    def test_symlink_cache_entry_is_unlinked_not_followed(self):
+        victim = self.root / "victim"
+        victim.mkdir()
+        (victim / "keep").write_text("x")
+        self.cache.mkdir()
+        (self.cache / self.pin["assets"][self.archive.name]).symlink_to(victim)
+        rebuilt, warning = self.warned_ensure(from_dir=self.assets)
+        self.assertIn("WARNING", warning)
+        self.assertEqual(oracle.scripts_digest(rebuilt), self.pin["scripts_sha256"])
+        self.assertEqual((victim / "keep").read_text(), "x")
 
     def test_wrong_tree_pin_does_not_publish_a_cache_entry(self):
         self.pin["scripts_sha256"] = "0" * 64
@@ -84,11 +114,15 @@ class OracleTest(unittest.TestCase):
             self.ensure(from_dir=self.assets)
         self.assertEqual(list(self.cache.iterdir()), [])
 
-    def test_partial_cache_is_refused(self):
+    def test_partial_cache_is_evicted_and_rebuilt(self):
         entry = self.cache / self.pin["assets"][self.archive.name]
         entry.mkdir(parents=True)
-        with self.assertRaisesRegex(ValueError, "incomplete oracle cache"):
-            self.ensure(from_dir=self.assets)
+        (entry / "junk").write_text("partial")
+        scripts, warning = self.warned_ensure(from_dir=self.assets)
+        self.assertIn("WARNING", warning)
+        self.assertIn("incomplete oracle cache", warning)
+        self.assertEqual(oracle.scripts_digest(scripts), self.pin["scripts_sha256"])
+        self.assertFalse((entry / "junk").exists())
 
     def test_from_archive_and_offline_cache_reuse(self):
         scripts = self.ensure(from_archive=self.archive)
@@ -125,6 +159,95 @@ class OracleTest(unittest.TestCase):
             os.environ["GITHUB_ACTIONS"] = "true"
             with self.assertRaisesRegex(parity.HarnessError, "only available for local debugging"):
                 parity.python_scripts()
+            os.environ["GITHUB_ACTIONS"] = "false"
+            os.environ["CI"] = "true"
+            with self.assertRaisesRegex(parity.HarnessError, "only available for local debugging"):
+                parity.python_scripts()
+
+    def test_oversized_download_is_refused(self):
+        class Stream(io.BytesIO):
+            def __enter__(self):
+                return self
+
+        pin = oracle.load_pin(self.pin_path)
+        destination = self.root / "download"
+        with (patch.object(oracle.urllib.request, "urlopen", return_value=Stream(b"x" * 100)),
+              patch.object(oracle, "MAX_ASSET_BYTES", 10)):
+            with self.assertRaisesRegex(ValueError, "download exceeds 10 bytes"):
+                oracle.fetch_asset(pin, pin.archive, destination)
+        with (patch.object(oracle.urllib.request, "urlopen", return_value=Stream(b"x" * 10)),
+              patch.object(oracle, "MAX_ASSET_BYTES", 10)):
+            oracle.fetch_asset(pin, pin.archive, destination)
+        self.assertEqual(destination.read_bytes(), b"x" * 10)
+
+
+class ExtractScriptsTest(unittest.TestCase):
+    """The extractor refuses unsafe members and writes nothing outside the destination."""
+    PREFIX = "workflow-2.29.22/payload/scripts/"
+
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.dest = self.root / "out" / "scripts"
+        self.pin = oracle.Pin("v2.29.22", {}, "0" * 64)
+
+    def archive(self, *members):
+        path = self.root / "a.tar.gz"
+        with tarfile.open(path, "w:gz") as tar:
+            for name, kind, extra in members:
+                info = tarfile.TarInfo(name)
+                info.type = kind
+                data = b""
+                if kind == tarfile.REGTYPE:
+                    data = extra
+                    info.size = len(data)
+                elif kind in (tarfile.SYMTYPE, tarfile.LNKTYPE):
+                    info.linkname = extra
+                tar.addfile(info, io.BytesIO(data))
+        return path
+
+    def snapshot(self):
+        return sorted(p.relative_to(self.root).as_posix() for p in self.root.rglob("*")
+                      if p.name != "a.tar.gz")
+
+    def assert_refused(self, path, pattern):
+        with self.assertRaisesRegex(ValueError, pattern):
+            oracle.extract_scripts(path, self.dest, self.pin)
+        outside = [n for n in self.snapshot() if n != "out" and not n.startswith("out/")]
+        self.assertEqual(outside, [])
+        self.assertFalse((self.root / "escape").exists())
+
+    def test_parent_traversal_is_refused(self):
+        path = self.archive((self.PREFIX + "../escape", tarfile.REGTYPE, b"x"))
+        self.assert_refused(path, "unsafe member")
+
+    def test_links_and_special_files_are_refused(self):
+        cases = {
+            "symlink": (tarfile.SYMTYPE, "/etc/passwd"),
+            "hardlink": (tarfile.LNKTYPE, "workflow-2.29.22/payload/scripts/a.py"),
+            "fifo": (tarfile.FIFOTYPE, None),
+            "chardev": (tarfile.CHRTYPE, None),
+            "blockdev": (tarfile.BLKTYPE, None),
+        }
+        for label, (kind, extra) in cases.items():
+            with self.subTest(label):
+                path = self.archive((self.PREFIX + "bad", kind, extra))
+                self.assert_refused(path, "unsupported member")
+
+    def test_duplicate_file_member_is_refused(self):
+        path = self.archive((self.PREFIX + "a.py", tarfile.REGTYPE, b"1"),
+                            (self.PREFIX + "a.py", tarfile.REGTYPE, b"2"))
+        with self.assertRaisesRegex(ValueError, "duplicate member"):
+            oracle.extract_scripts(path, self.dest, self.pin)
+        self.assertEqual((self.dest / "a.py").read_bytes(), b"1")
+
+    def test_absolute_and_foreign_members_are_skipped(self):
+        path = self.archive(("/abs", tarfile.REGTYPE, b"x"),
+                            ("/" + self.PREFIX + "abs.py", tarfile.REGTYPE, b"x"),
+                            ("other/payload/scripts/x.py", tarfile.REGTYPE, b"x"),
+                            (self.PREFIX + "ok.py", tarfile.REGTYPE, b"ok"))
+        oracle.extract_scripts(path, self.dest, self.pin)
+        self.assertEqual(sorted(p.name for p in self.dest.rglob("*")), ["ok.py"])
+        self.assertEqual([n for n in self.snapshot() if n != "out" and not n.startswith("out/")], [])
 
 
 class PublishedOracleTest(unittest.TestCase):

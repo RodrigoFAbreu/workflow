@@ -658,8 +658,11 @@ the published assets on a cache miss. An existing entry is verified offline,
 including the three assets, the checksum entries and the extracted scripts.
 The cache lives at `$RUNNER_TEMP/workflow-parity-oracle/<archive-sha256>/` when
 `RUNNER_TEMP` is set and at `~/.cache/workflow-parity-oracle/<archive-sha256>/`
-otherwise. A missing or invalid pin, incomplete cache entry or digest mismatch
-is an error. For local inputs, pass `--from-dir DIR` with the three assets or
+otherwise. A cache entry that fails verification is evicted with a warning on
+stderr and rebuilt from source; a rebuilt entry that still fails, a missing or
+invalid pin or a digest mismatch is an error. Downloads are capped at 64 MiB
+per asset, and the archive extractor refuses `..`, links, special files and
+duplicate members. For local inputs, pass `--from-dir DIR` with the three assets or
 `--from-archive FILE` with `SHA256SUMS` and the manifest beside the archive.
 Both options verify the same pin.
 
@@ -667,7 +670,10 @@ Both options verify the same pin.
 verified scripts for Python-side `{WF}/scripts` and adapter imports. CI restores
 the cache by the pin file's SHA-256 and runs verification before the parity
 tests, shards and verdict. `PARITY_PYTHON_TREE=repo` selects the checkout's
-installed `scripts/` for local debugging. GitHub Actions rejects this setting.
+installed `scripts/` for local debugging. GitHub Actions and any environment
+with `CI=true` reject this setting. In oracle mode the fingerprint's
+`oracle_scripts` field is the pinned tree digest, which `ensure()` has
+verified against the extracted tree before any case runs.
 
 The `rust/codegen/` generators and the `workflow-core` regeneration and
 cross-language tests read the repository's installed `scripts/`. A change
