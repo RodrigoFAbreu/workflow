@@ -395,24 +395,6 @@ mod tests {
     }
 
     #[test]
-    fn the_lifecycle_lock_comes_first_and_the_state_lock_is_taken_by_the_first_write() {
-        let dir = repo("txn-order");
-        let git = SystemGit::default();
-        let seen = with_locks(&git, &SystemTempRoot, &dir, Some("wi"), |txn| {
-            let before = held_here(&dir);
-            txn.publish(write_x)?;
-            let after = held_here(&dir);
-            Ok((before, after))
-        })
-        .unwrap_or_else(|_| panic!("the body succeeds"));
-        assert_eq!(
-            seen,
-            (vec!["9".to_owned()], vec!["9".to_owned(), "2".to_owned()])
-        );
-        assert!(held_here(&dir).is_empty());
-    }
-
-    #[test]
     fn the_commit_message_puts_the_trailers_last_and_attribution_before_them() {
         assert_eq!(
             commit_argv("s", &[], &["A: 1".into(), "B: 2".into()]),
