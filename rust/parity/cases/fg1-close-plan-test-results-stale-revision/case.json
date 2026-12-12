@@ -1,0 +1,65 @@
+{
+  "id": "fg1-close-plan-test-results-stale-revision",
+  "kind": "function",
+  "description": "plan-test-results-stale-revision",
+  "function": {
+    "python": "parity_wrappers.fg1__closing_bundle_generation_check",
+    "rust_op": "fg1._closing_bundle_generation_check",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    ".ai-review/wi/current",
+    ".ai-review/wi/review-bundle.tar.gz",
+    "plan",
+    "wi"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n",
+          "src/app.txt": "app\n"
+        },
+        "message": "c0\n",
+        "tag": "v0"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "docs/plan.md": "# Plan (Revision 3)\n\nbody\n",
+          "docs/registry.json": "{\n  \"work_item_id\": \"wi\",\n  \"plan_revision\": 3\n}\n",
+          "docs/mapping.json": "{\n  \"work_item_id\": \"wi\"\n}\n",
+          "docs/ai-workflow/registry/wi-artifacts.json": "{\n  \"work_item_id\": \"wi\",\n  \"schema_version\": 2,\n  \"plan_stage\": {\n    \"protected_paths\": [\n      \"docs/plan.md\",\n      \"docs/registry.json\",\n      \"docs/mapping.json\"\n    ],\n    \"excluded_paths\": {\n      \"docs/ai-workflow/WORKFLOW_STATE.json\": \"state\",\n      \"docs/other.md\": \"other\"\n    },\n    \"excluded_prefixes\": {\n      \"docs/ai-workflow/registry/\": \"declarations\",\n      \".ai-review/\": \"bundles\",\n      \"src/\": \"product\"\n    }\n  },\n  \"implementation_stage\": {\n    \"protected_paths\": {\n      \"src/a.py\": \"code\"\n    },\n    \"protected_prefixes\": {\n      \"src/\": \"code\"\n    },\n    \"excluded_paths\": {\n      \"docs/x.md\": \"doc\"\n    },\n    \"excluded_prefixes\": {\n      \"docs/\": \"docs\",\n      \".ai-review/\": \"bundles\"\n    }\n  }\n}\n",
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"active_work_item_id\": \"wi\",\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_id\": \"wi\",\n      \"work_item_type\": \"process\",\n      \"plan_path\": \"docs/plan.md\",\n      \"registry_path\": \"docs/registry.json\",\n      \"mapping_path\": \"docs/mapping.json\",\n      \"base_commit\": \"v0\",\n      \"implementation_revision\": 2,\n      \"reviewed_implementation_head\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n    }\n  }\n}\n"
+        },
+        "message": "c1\n"
+      },
+      {
+        "id": "c2",
+        "files": {
+          "src/a.py": "print(1)\n"
+        },
+        "message": "c2\n"
+      }
+    ],
+    "checkout": "main",
+    "untracked": {
+      ".ai-review/wi/current/REVIEW_REQUEST.md": "# Review request\n\nreview_content_id: 6f7bfc0d234557f2e60de5cd89734ddf11f14a5826477eb13514732152637558\n",
+      ".ai-review/wi/current/PLAN.md": "# Plan (Revision 3)\n\nbody\n",
+      ".ai-review/wi/current/DIFF.patch": "diff --git a/docs/plan.md b/docs/plan.md\n",
+      ".ai-review/wi/current/TEST_RESULTS.md": "stage: plan (revision 2)\nhead: 212b0a7fa5e97db04a80a1e539a1916cf1a45942\n",
+      ".ai-review/wi/current/MANIFEST.md": "# Bundle Manifest\n\nstage: plan\nbundle_id: 1a098d40645a1414aea9156932c33e70c73aed98dc044f4c02b9ce6b81dd7186\nreview_content_id: 6f7bfc0d234557f2e60de5cd89734ddf11f14a5826477eb13514732152637558\nwork_item_id: wi\nwork_item_type: process\nplan_revision: 3\nbase_commit: 338fdac9bf2196ee3a34c67abdbe03e7b1c922a9\nworktree_root: /parity/worktree\ngeneration_head: 212b0a7fa5e97db04a80a1e539a1916cf1a45942\n\n## Protected paths\n- docs/mapping.json\n- docs/plan.md\n- docs/registry.json\n\n## Excluded paths (exact match)\n- `docs/ai-workflow/WORKFLOW_STATE.json` — state\n- `docs/other.md` — other\n\n## Excluded prefixes (directories)\n- `.ai-review/` — bundles\n- `docs/ai-workflow/registry/` — declarations\n- `src/` — product\n",
+      ".ai-review/wi/review-bundle.tar.gz": {
+        "base64": "H4sIAAAAAAAC/+2XzXLaMBDHOfspNJNLcgAsS7bs3NIpzGSarwJpjo4srUEt2FQWJdz6EH3CPkmFgU7CpJN2Gmim0e9iS5Z2Ja/+K0nMtIbCtBs7xLewMKyflu3nI++MRKyBwsYemFWGa4QarxSxjv/b0263NeVGjHYT/4jSX8c/xA/jjy20gXwX/50jVZ6jZnOoDOJtWYqqPR3zojWRKHtQ9BqO/1n/5ycXp91Of2BDvW/9Y4IDp/9/xAF6MyvkGNA5L1QOlfE8+0OGcIyWwvey+mOq5DHC3E9iSW0kQ44pphx4gsMoIYEgBJgvGOEgbRPhU5pT4QdZIiDKYiwlw3HkafiiYJ6KsjB2xdU2o5xlufBlQGgYsjyAyJcQChknjFApc4xz6yiMg4gyBhkmIaaMBDgMImJPFLE3L/WnVBmY1Obm6l6FWUyXs9ClgKrylrNJlyOoVFkcI+JlvAI7lslEGVskcS65SLI8wEkEQDihImI8kxn4dnIZFkkQ8KQ2bzRAqsvS9mtPuVZm0d5Ue0MoQHNjfaQj4HZIAQ4yn7Och5AwmfmUxz7HEJKE4wRHIsechgkNPO/gAF3p0oAwIJHdiUeV10R1Cp7w6VQVw9bHqiw2dZu0vC5qGKrK6MWqzdJW506MZ3JjCh3CHRcGTZY7/JHtdVt346q5HHo+Luftm8veu+7Z5U3aH5wMOrWhW/T96zdk14OBn11KMwJtPa++1aUtfxpydQfWpVTazqbUCqraZcu6Wy2C9qr3anVVjw5nM6N1UwlizFd/tm5fabH+YiMsZ8K4Deqv8v/V2cnFLnL/b53/yHb+9ymJXP7fT/6/spkEHfbWqRGRI8/LSrlwenpV+u91Ppx2btJe5/31s58Cn9I/ptGW/u2uSZz+96P/Xr0jIw2fZ/XxbxfHNKezl67/gVW9VX//+mzQf+5zwJP6x/72/Y/52Ol/H9y77KHDzf0IBUfeH15fnJIcDofD4XA4HA6Hw+FwOF4mPwCkW8BlACgAAA=="
+      }
+    }
+  }
+}

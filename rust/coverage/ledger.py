@@ -68,14 +68,11 @@ MODULES = (
     "workflow_retention",
 )
 
-# The fingerprint generator half (PHASE0-STEP7 section 7, slices FG1 to FG3): not ported.
-FINGERPRINT_GENERATOR_HALF_PREFIXES = ("write_manifest_with_verified_identifiers",)
+# The fingerprint generator half (PHASE0-STEP7 section 7, slices FG2 and FG3): not ported. Slice
+# FG1 ported the manifest writers, the closing check and the finalizers.
+FINGERPRINT_GENERATOR_HALF_PREFIXES = ()
 FINGERPRINT_GENERATOR_HALF = (
     "_collect_sections",
-    "finalize_bundle_generation",
-    "finalize_staged_plan_bundle_generation",
-    "_closing_bundle_generation_check",
-    "_consumed_plan_review_content_ids_of",
     "write_changes_since_review",
     "_plan_stage_changes",
     "_implementation_stage_changes",

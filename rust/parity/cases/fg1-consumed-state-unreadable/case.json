@@ -1,0 +1,23 @@
+{
+  "id": "fg1-consumed-state-unreadable",
+  "kind": "function",
+  "description": "state-unreadable",
+  "function": {
+    "python": "parity_wrappers.fg1__consumed_plan_review_content_ids_of",
+    "rust_op": "fg1._consumed_plan_review_content_ids_of",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi"
+  ],
+  "kwargs": {},
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "docs/ai-workflow/WORKFLOW_STATE.json": "0o000"
+  }
+}
