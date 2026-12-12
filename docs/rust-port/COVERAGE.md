@@ -227,7 +227,7 @@ one):
 | `TestPrepareAiReviewShPlanStageStaging` | 8 | generator | not-ported | the bundle generator |
 | `TestPrepareAiReviewShEarlyAnchorCheck` | 11 | generator | not-ported | the bundle generator |
 | `TestChangesSinceReview` | 13 | generator | not-ported | the bundle generator (run through the helpers `_round_one`, `_run_generator`, `generate_implementation_bundle`, `generate_plan_bundle`) |
-| `TestChangesSinceReviewSections` | 12 | generator | not-ported | the bundle generator (run through the helpers `_impl_round_one`, `generate_implementation_bundle`, `generate_plan_bundle`) |
+| `TestChangesSinceReviewSections` | 12 | generator | not-ported | the bundle generator (run through the helpers `_impl_round_one`, `generate_implementation_bundle`, `generate_plan_bundle`); named only negatively in `rust/crates/workflow-core/docs/protocol/fg2.md` |
 | `TestUnclassifiedPathMessage` | 9 | behaviour | function-covered | case: `artifacts_path_for_work_item`, `classify_path`, `classify_path_implementation_stage`, `compute_review_content_id_implementation_stage`, `compute_review_content_id_implementation_stage_at_commit`, `compute_review_content_id_plan_stage`, `compute_review_content_id_plan_stage_at_commit`, `naming_work_item`, `unclassified_path_message` |
 | `TestPrepareAiReviewShCopyContainment` | 3 | generator | not-ported | the bundle generator |
 
@@ -275,7 +275,7 @@ one):
 | `TestReviewImplementationFeedbackBindingRoundTrip` | 1 | behaviour | function-covered | case: `assert_feedback_matches_bundle`, `parse_review_feedback_binding_fields` |
 | `TestPinnedReviewContentIdLabel` | 15 | behaviour | function-covered | case: `parse_feedback_review_content_id`, `parse_feedback_reviewer_model`, `parse_review_feedback_binding_fields`, `parse_review_feedback_header` |
 | `TestBinaryAndUnusualPathBundleEntries` | 4 | behaviour | function-covered | case: `compute_bundle_id` [tier: one function] |
-| `TestGeneratorSideStageDocumentBinding` | 33 | generator | not-ported | the bundle generator |
+| `TestGeneratorSideStageDocumentBinding` | 33 | generator | not-ported | the bundle generator; named only negatively in `rust/crates/workflow-core/docs/protocol/fg2.md` |
 | `TestFeedbackLayout` | 16 | behaviour | function-covered | case: `assert_feedback_not_owned_by_other_work_item`, `assert_functional_review_not_already_consumed`, `assert_manual_feedback_names_work_item`, `ensure_feedback_dir`, `mark_functional_review_consumed`, `resolve_feedback_dir`, `resolve_feedback_layout`, `resolve_feedback_path_contract`, `resolve_functional_review_consumed_marker_path` |
 | `VerdictWellFormedTest` | 15 | behaviour | function-covered | case: `assert_verdict_well_formed`, `parse_optional_findings`, `parse_review_scope` |
 | `TestParseOptionalFindings` | 11 | behaviour | function-covered | case: `parse_optional_findings` [tier: one function] |
@@ -703,7 +703,7 @@ one):
 | `TestResumeImplementationCommandFile` | 2 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads `resume-implementation.md`; calls no ported function |
 | `TestCommitPendingApplyingReviewFeedbackEntry` | 19 | behaviour | needs-verdict | no parity case: `_run` |
 | `TestNewWorkItemsAreRefusedUnderARetiredDefault` | 12 | behaviour | function-covered | case: `assert_default_admits_new_work_item`, `default_config`, `route_work_item`, `validate_config`, `validate_governing_version` |
-| `TestStageBaselineRecording` | 13 | generator | not-ported | the bundle generator (run through the helpers `_cp5_feedback_only_item`, `_cp5_impl_at_manual`, `_cp5_plan_at_manual`, `generate_plan_bundle`) |
+| `TestStageBaselineRecording` | 13 | generator | not-ported | the bundle generator (run through the helpers `_cp5_feedback_only_item`, `_cp5_impl_at_manual`, `_cp5_plan_at_manual`, `generate_plan_bundle`); named only negatively in `rust/crates/workflow-core/docs/protocol/fg2.md` |
 | `TestOptionalFindingsLedger` | 8 | behaviour | function-covered | case: `parse_optional_findings`, `optional_findings_errors`, `record_local_implementation_review`, `record_local_plan_review`, `record_manual_implementation_review`, `record_manual_plan_review`, `validate_state`; ported, no own case: `merge_optional_findings` [tier: ported, no own case] |
 | `TestReviewRoundCounts` | 14 | generator | not-ported | the bundle generator (run through the helpers `generate_implementation_bundle`) |
 | `TestReviewRoundCountsDowngrade` | 3 | behaviour | function-covered | case: `validate_bundle_generation_record_commit`, `verify_implementation_provenance_interval` |
