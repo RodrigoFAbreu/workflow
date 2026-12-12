@@ -154,7 +154,7 @@ class OracleTest(unittest.TestCase):
                     parity.python_scripts()
 
     def test_repo_override_is_local_only(self):
-        with patch.dict(os.environ, {"PARITY_PYTHON_TREE": "repo", "GITHUB_ACTIONS": "false"}):
+        with patch.dict(os.environ, {"PARITY_PYTHON_TREE": "repo", "GITHUB_ACTIONS": "false", "CI": "false"}):
             self.assertEqual(parity.python_scripts(), parity.REPO / "scripts")
             os.environ["GITHUB_ACTIONS"] = "true"
             with self.assertRaisesRegex(parity.HarnessError, "only available for local debugging"):
