@@ -9,14 +9,16 @@
 #   parity        Two duration-weighted LPT shards. Each checks its whole
 #                 slice against the recordings and runs live both for cases
 #                 without a current stamp or touched by a PR or push. Each shard
-#                 fingerprints its environment after setup. A new runner
+#                 verifies the published Python oracle in rust/parity/oracle.json
+#                 and fingerprints its environment after setup. A new runner
 #                 image without matching stamps triggers full live parity.
 #                 Schedules and force_full dispatches run both everywhere.
 #                 bytecode_proof dispatches also repeat both with checked-hash
 #                 bytecode. Bytecode is off by default.
 #   supply-chain  Checks cargo-deny and cargo-audit after checks.
 #   verdict       Requires the jobs above and verifies exact check and live
-#                 coverage using the shard fingerprints, manifest and PR diff.
+#                 coverage using the verified oracle, shard fingerprints,
+#                 manifest and PR diff.
 #                 On proof dispatches it verifies output equality as well.
 #
 # rust-parity-alert.yml files rust-parity-red issues for failed scheduled runs.
@@ -169,6 +171,14 @@ jobs:
       - name: affected_crates.py tests
         working-directory: .
         run: python3 rust/ci/affected_crates_test.py
+      - name: Cache the parity oracle
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/workflow-parity-oracle
+          key: parity-oracle-${{ hashFiles('rust/parity/oracle.json') }}
+      - name: Ensure the parity oracle
+        working-directory: .
+        run: python3 rust/parity/oracle.py ensure
       # The parity harness's own tests, once; the corpus runs in `parity`.
       - name: Parity harness tests
         working-directory: .
@@ -259,6 +269,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.14.10"
+      - name: Cache the parity oracle
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/workflow-parity-oracle
+          key: parity-oracle-${{ hashFiles('rust/parity/oracle.json') }}
+      - name: Ensure the parity oracle
+        run: python3 rust/parity/oracle.py ensure
       - uses: actions/download-artifact@v4
         with:
           name: parity-binaries
@@ -380,6 +397,15 @@ jobs:
         if: needs.parity.result == 'success'
         with:
           python-version: "3.14.10"
+      - name: Cache the parity oracle
+        if: needs.parity.result == 'success'
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/workflow-parity-oracle
+          key: parity-oracle-${{ hashFiles('rust/parity/oracle.json') }}
+      - name: Ensure the parity oracle
+        if: needs.parity.result == 'success'
+        run: python3 rust/parity/oracle.py ensure
       - uses: actions/download-artifact@v4
         if: needs.parity.result == 'success'
         with:

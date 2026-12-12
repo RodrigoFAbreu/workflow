@@ -2717,9 +2717,8 @@ class CIWorkflowTest(unittest.TestCase):
                 ([".github/workflows/rust.yml"], "true", "true"),
                 ([".github/workflows/ci.yml"], "true", "true"),
                 ([".github/workflows/tests.yml"], "true", "false"),
-                # The Python input of the Rust tests, generators and parity harness is the
-                # installed scripts/; the release source payload/scripts/ reaches Rust only
-                # through the install PR.
+                # The Rust crate tests read the installed scripts/. Live parity uses the oracle pin.
+                (["rust/parity/oracle.json"], "false", "true"),
                 (["payload/scripts/workflow_gate_policy.py"], "true", "false"),
                 (["scripts/workflow_forge.py"], "true", "true"),
                 # The Rust state round trip reads a committed snapshot, not the live file.
@@ -3495,18 +3494,34 @@ class RustWorkflowTest(unittest.TestCase):
         job = self.job("verdict")
         steps = job.split("\n      - ")[1:]
         self.assertTrue(steps[0].startswith("name: Require every job\n"))
-        for step in steps[1:5]:
+        for step in steps[1:7]:
             self.assertIn("\n        if: needs.parity.result == 'success'\n", "\n" + step + "\n")
-        self.assertEqual(len(steps), 7)
-        self.assertTrue(steps[5].startswith("name: Record verified full parity coverage\n"))
-        self.assertIn("steps.coverage.outputs.full == 'true'", steps[5])
-        self.assertTrue(steps[6].startswith("name: Record verified bytecode comparison\n"))
-        self.assertIn("steps.coverage.outputs.proof == 'true'", steps[6])
+        self.assertEqual(len(steps), 9)
+        self.assertTrue(steps[7].startswith("name: Record verified full parity coverage\n"))
+        self.assertIn("steps.coverage.outputs.full == 'true'", steps[7])
+        self.assertTrue(steps[8].startswith("name: Record verified bytecode comparison\n"))
+        self.assertIn("steps.coverage.outputs.proof == 'true'", steps[8])
         self.assertIn("          pattern: parity-report-*\n          merge-multiple: true\n"
                       "          path: ${{ runner.temp }}/parity-reports\n", job)
         self.assertIn("          fetch-depth: 2\n", job)
         script = _step_script(job, "Verify parity coverage and proof")
         self.assertIn('python3 rust/parity/parity_ci.py verdict "$reports"', script)
+
+    def test_parity_jobs_verify_the_cached_oracle_before_use(self):
+        for name, consumer in (("checks", "Parity harness tests"), ("parity", "Parity shard"),
+                               ("verdict", "Verify parity coverage and proof")):
+            with self.subTest(job=name):
+                job = self.job(name)
+                cache = job.index("- name: Cache the parity oracle")
+                ensure = job.index("- name: Ensure the parity oracle")
+                self.assertLess(cache, ensure)
+                self.assertLess(ensure, job.index(f"- name: {consumer}"))
+                self.assertIn("uses: actions/cache@v4", job[cache:ensure])
+                self.assertIn("path: ${{ runner.temp }}/workflow-parity-oracle", job[cache:ensure])
+                self.assertIn("key: parity-oracle-${{ hashFiles('rust/parity/oracle.json') }}", job[cache:ensure])
+                self.assertIn("run: python3 rust/parity/oracle.py ensure", job[ensure:])
+        for workflow in WORKFLOWS.glob("*.yml"):
+            self.assertNotIn("PARITY_PYTHON_TREE", workflow.read_text(), str(workflow))
 
     def test_scheduled_red_alert_only_grants_issue_permission_to_the_issue_job(self):
         text = (WORKFLOWS / "rust-parity-alert.yml").read_text()
