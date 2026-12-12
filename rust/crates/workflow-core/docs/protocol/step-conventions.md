@@ -144,10 +144,10 @@ steps refuse after writing (A2-INV section 1.2); the two fields say so.
    validators run without it, as the frozen bodies do. A refusal before the body's first write
    takes no lock and creates no lock file, as in Python.
    **Nothing else is acquired while the state lock (2) is held.** Primitive 2 is a sink of the
-   documented lock order; a debug build enforces the rule by asserting it at every acquisition made under the step
-   runner (`state_io::note_primitive_acquired`, switched on by `with_locks`; the frozen functions'
-   own lock-order cases acquire under the lock on purpose), so a later step that takes (3), (5), (6) or (9) does so
-   before or after a write, never inside it.
+   documented lock order. The assertion is debug-only (release builds do not check) and scoped to
+   `with_locks`: `state_io::note_primitive_acquired` checks it only for acquisitions made under the
+   step runner, and the frozen functions' own lock-order cases acquire under the lock on purpose.
+   A later step that takes (3), (5), (6) or (9) does so before or after a write, never inside it.
 3. **The write** (`Txn::publish`) is `state_transaction`'s body: re-read
    (`_load_json(path) or {}`), the mutator, the pin-ledger check, the canonical publish. A step
    never calls a ported function that opens its own `state_transaction` inside a `publish`

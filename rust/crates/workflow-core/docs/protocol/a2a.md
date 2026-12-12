@@ -56,7 +56,7 @@ as the bodies run it, until slice G2 ports the generator.
 
 | A2-INV section 6 | Python (the reference step) | Rust | register |
 |---|---|---|---|
-| row 8: the approval published, not committed | builds and writes the record again, then commits | rebuilds the record like Python does, from `HEAD`'s approval and phase (the revision one below the published one) with the published record's `recorded_at` as its clock; when the result equals the published item, commits it as it is (`recovered: true`) | `DIV-OQ2-PENDING-TECHNICAL-APPROVAL`: `a2a-gs-pending-staged`, `a2a-gs-pending-unstaged` |
+| row 8: the approval published, not committed | builds and writes the record again, then commits | rebuilds the record like Python does, from `HEAD`'s approval and phase (the revision one below the published one) with the published record's `recorded_at` as its clock, and only when the published `state_revision` is an integer above `HEAD`'s; when the result equals the published item, commits it as it is (`recovered: true`) | `DIV-OQ2-PENDING-TECHNICAL-APPROVAL`: `a2a-gs-pending-staged`, `a2a-gs-pending-unstaged` |
 | row 8 reached through a failed commit (`gate satisfy`) | the record stays published (staged when the staging ran) | the state file and its index entry restored | `DIV-OQ2-RESTORE-ON-FAILED-COMMIT`: `a2a-gs-commit-refused`, `a2a-gs-staging-refused` |
 | row 9: the approval committed, validators not run | refused: the commit moved `HEAD` past the bundle's generation (`bundle_generation_mismatch`) | the same | none (`a2a-gs-already-committed`, parity) |
 | row 10: a floor published, not committed | committed by `commit_pending_gate_policy_floor` | the same | none (`a2a-pf-recovered`, parity); a staged floor beside other residue: `DirtyIndexBeforeStagingError` both sides (`a2a-pf-pending-staged`) |
@@ -79,7 +79,7 @@ the state lock is held.
 
 ## Cases
 
-112 cases (`a2a-*`), written by `rust/parity/tools/a2a/gen_cases.py` from 13 lifecycle states of
+114 cases (`a2a-*`), written by `rust/parity/tools/a2a/gen_cases.py` from 13 lifecycle states of
 slices P9c and P9d (`BASES`), all recorded with `env -u TMPDIR`:
 
 | group | cases | what |
@@ -88,10 +88,10 @@ slices P9c and P9d (`BASES`), all recorded with `env -u TMPDIR`:
 | `a2a-item-*` | 13 | outside a repository, `--repo-root .`, a subdirectory, `--work-item`, `WorkItemRequired`, `UnknownWorkItem` (given and active), the three `StateMalformed` shapes, `StateMissing`, `CorruptJsonError`, a non-string active id |
 | `a2a-bundle-*` | 13 | assert-not-rejected 3, inputs-context 6 (plan, implementation, post-fix, a human gate, a "1" item, an absent plan), generate 4 (the success included) |
 | `a2a-gc-*` | 22 | gate check: reachable at both stages and three versions, every unreachable cause the fixtures reach, the REJECTED refusal, three unsupported versions, the clock default |
-| `a2a-gs-*` | 30 | gate satisfy: six successes (the active item, `--work-item`, attribution, scoped staging, a second round, the index as staged), three human gates, the pin (new and already recorded), six unreachable or unmet gates, the REJECTED refusal, an unsupported version, exit 4, the six crash-window cases above, a commit that lands before git fails, a hook that probes the lock, a refusal with no lock file, and a published record with other fields than the step builds |
+| `a2a-gs-*` | 32 | gate satisfy: six successes (the active item, `--work-item`, attribution, scoped staging, a second round, the index as staged), three human gates, the pin (new and already recorded), six unreachable or unmet gates, the REJECTED refusal, an unsupported version, exit 4, the six crash-window cases above, a commit that lands before git fails, a hook that probes the lock, a refusal with no lock file, and a published record with other fields than the step builds, and two with a revision not above HEAD's (`a2a-gs-pending-revision-*`) |
 | `a2a-pf-*` | 13 | floor-commit: committed at two stages, nothing to commit, recovered (two), the failed commit, the staged pending floor, a refused recovery, a dirty index, the three acceptance outcomes |
 
-`parity.py both` over them: 107 PASS, 5 DIVERGED (the five cases above).
+`parity.py both` over them: 109 PASS, 5 DIVERGED (the five cases above).
 
 `bundle generate`'s success (`a2a-bundle-gen-success`) runs the frozen generator for real. The
 generator writes the worktree's absolute path into `MANIFEST.md`, so the bundle id it prints changes

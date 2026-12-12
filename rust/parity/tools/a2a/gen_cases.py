@@ -476,6 +476,11 @@ def gate_satisfy_cases(g):
       "trust differ from the ones the step builds: both sides build the record again", GS_I,
       repo=edit_state(copy.deepcopy(unstaged), other_fields))
 
+    for cid, rev in (("zero", 0), ("below-head", 4)):
+        c("gs-pending-revision-" + cid, "a published record whose state_revision is %d (HEAD's is 11): recovered "
+          "only above HEAD's, otherwise both sides write it again" % rev, GS_I,
+          repo=edit_state(copy.deepcopy(unstaged), lambda st, rev=rev: st["work_items"]["wi"].update(state_revision=rev)))
+
     def other_digest(st):
         rec = st["work_items"]["wi"]["technical_approval"]
         rec["policy_evidence"]["policy_digest"] = "f" * 64

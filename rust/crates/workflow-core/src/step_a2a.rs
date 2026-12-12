@@ -453,7 +453,15 @@ fn pending_own_approval(
     // the write steps the revision once (`last_transition` is overwritten by it): the revision
     // before it is the published one less one, which may stand above `HEAD`'s when other
     // uncommitted writes preceded it
-    let Some(revision) = item["state_revision"].as_i64() else {
+    // and it stands above `HEAD`'s (the write always steps it)
+    let head_revision = head
+        .get("state_revision")
+        .and_then(Value::as_i64)
+        .unwrap_or(1);
+    let Some(revision) = item["state_revision"]
+        .as_i64()
+        .filter(|r| *r > head_revision)
+    else {
         return false;
     };
     work.insert("state_revision".to_owned(), Value::from(revision - 1));
