@@ -37,6 +37,9 @@ class RecordingTest(unittest.TestCase):
             })
         self.enterContext(patch.dict(os.environ, {"GITHUB_TOKEN": "", "GH_TOKEN": "",
                                                  "GITHUB_REPOSITORY": "owner/repo"}))
+        # The tests run on GitHub Actions too: the strict on-Actions check is
+        # opted into by the tests that cover it, never inherited from the runner.
+        os.environ.pop("GITHUB_ACTIONS", None)
         self.git("init", "--initial-branch=main", "--object-format=sha1")
         self.git("config", "user.email", "test@example.invalid")
         self.git("config", "user.name", "Parity test")
