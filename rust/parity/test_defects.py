@@ -24,6 +24,9 @@ B2_FILES = (
 )
 #: `defects.toml` as it was before the split.
 PRE_B2 = HERE / "tools" / "refactor_b2" / "defects_pre_b2.toml"
+#: Entries whose description a later pull request rewrote (text only: kind and cases are still
+#: compared). DIV-NONUTF8-ARGV: slice A2a, after #406's review, names slice A1's cases.
+DESCRIPTION_EDITED_AFTER_B2 = frozenset({"DIV-NONUTF8-ARGV"})
 
 
 def normalized(entries):
@@ -43,7 +46,13 @@ class MergedViewTest(unittest.TestCase):
         merged = parity.merge_register(files)["defect"]
         before = tomllib.loads(PRE_B2.read_text("utf-8"))
         self.assertEqual(set(before), {"defect"})
-        self.assertEqual(normalized(merged), normalized(before["defect"]))
+
+        def comparable(entries):
+            out = normalized(entries)
+            for i in DESCRIPTION_EDITED_AFTER_B2:
+                out[i].pop("description")
+            return out
+        self.assertEqual(comparable(merged), comparable(before["defect"]))
         self.assertEqual(sum(len(d.get("cases", [])) for d in before["defect"]),
                          sum(len(d["cases"]) for d in merged))
 
