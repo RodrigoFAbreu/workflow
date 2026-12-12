@@ -129,8 +129,8 @@ The `workflow state` text is not a registered divergence. It is Python's own out
 
 When two arguments are not UTF-8, the first is named, after either word (as the aliases do).
 
-The last two are pinned by `rust/crates/workflow/tests/cli.rs`, not by parity cases. A parity case that names `DIV-NONUTF8-ARGV` must be
-listed in that `defects.toml` entry, and A1 does not edit the register.
+The last two are pinned by `rust/crates/workflow/tests/cli.rs` and by four parity cases (`wcli-*-nonutf8-*-divergence`, below), which
+`rust/parity/defects/a1.toml` lists as an `[[extend]]` of the `DIV-NONUTF8-ARGV` entry in `defects/_shared.toml`.
 
 The state refusal's text is formatted in `rust/crates/workflow/src/state.rs`, a copy of `workflow-core-state-cli`'s format string, not a
 shared core function: `cli.rs` pins both progs byte-exact, so a drift fails there. The two collapse into one when the 847 cases are
@@ -175,25 +175,30 @@ no mapping (a panic exits 101).
 
 ### Parity cases (`wcli-*`)
 
-There are 43 CLI cases, using only existing harness machinery: CLI cases, `{PYTHON}`, `{WF}`, `{RUST_TARGET}` and `sh -c` wrappers. No
-case lists a defect, and no case edits an existing case.
+There are 47 CLI cases, using only existing harness machinery: CLI cases, `{PYTHON}`, `{WF}`, `{RUST_TARGET}` and `sh -c` wrappers. Only
+the four non-UTF-8 cases list a defect (`DIV-NONUTF8-ARGV`, through `defects/a1.toml`), and no case edits an existing case.
 
 - **`wcli-top-*` (10): the binary's own words.** They have no Python counterpart. The Python side is `python3 -c` writing the bytes this
   page documents (the usage-error table and the help above), so `both` checks the binary against this page. The generator that writes
   the cases is not committed; the oracle bytes are in each `case.json`.
-- **`wcli-protocol-*` (18).** Copies of `protocol-p5a/p6/p7/p8/p9b` cases with the Rust side `{RUST_TARGET}/workflow protocol ...`:
+- **`wcli-protocol-*` (20).** Copies of `protocol-p5a/p6/p7/p8/p9b` cases with the Rust side `{RUST_TARGET}/workflow protocol ...`:
   - each of the six operations with exit status 0, plus statuses 1, 2 and 3;
   - a removed working directory, a relative `--repo-root` and a subdirectory;
   - no argument, `--version` or `state` after the word;
-  - the launcher form.
-- **`wcli-state-*` (15).** Copies of `git5g3-cli` cases:
+  - the launcher form;
+  - an argument that is not UTF-8, as the operation (`operation` null) and as the work item id (`operation` named): the
+    `DIV-NONUTF8-ARGV` envelope, copies of `protocol-p8-nonutf8-operation-divergence` and `protocol-p8-nonutf8-work-item-divergence`.
+- **`wcli-state-*` (17).** Copies of `git5g3-cli` cases:
   - statuses 0, 1 (a JSON row and an escaping exception) and 2;
   - a removed working directory;
   - `prog` both ways. Help, no argument, a missing value, two options of the group, and `protocol` or `--version` after the word run
     through the launcher (`prog` `workflow_state.py`, against the plain script) or directly (`prog` `workflow state`, against the script
     run with `sys.argv[0] = 'workflow state'`);
   - a launcher under a directory that is not UTF-8 (`wcli-state-nonutf8-dir-launcher`): the Rust side execs with a bytes `argv[0]`,
-    the Python side runs the script with the same `argv[0]`, surrogate-escaped as Python decodes it.
+    the Python side runs the script with the same `argv[0]`, surrogate-escaped as Python decodes it;
+  - an argument that is not UTF-8, called directly and through the launcher: the `DIV-NONUTF8-ARGV` refusal with each `prog`
+    (`wcli-state-nonutf8-argv-direct-divergence`, `wcli-state-nonutf8-argv-launcher-divergence`), copies of
+    `git5g3-cli-nonutf8-argv-divergence`.
 - **The launcher form.** On the Rust side, `python3 -c` runs `os.execv(binary, ["scripts/workflow_<x>.py", "<word>", ...])`, the A3
   contract above.
 

@@ -1,0 +1,25 @@
+{
+  "id": "wcli-state-nonutf8-argv-direct-divergence",
+  "kind": "cli",
+  "description": "state with an argument that is not UTF-8 (byte 0xff), called directly: Python holds it surrogate-escaped, Rust refuses it with prog workflow state (DIV-NONUTF8-ARGV) (from git5g3-cli-nonutf8-argv-divergence)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "-c",
+      "import os, sys\nimport __main__\nscript = sys.argv[1]\nsys.argv = ['workflow state'] + sys.argv[2:]\nsys.path.insert(0, os.path.dirname(script))\n__main__.__file__ = script\nwith open(script, 'rb') as f:\n    code = compile(f.read(), script, 'exec')\nexec(code, __main__.__dict__)\n",
+      "{WF}/scripts/workflow_state.py",
+      "--acceptance-gate",
+      "w\udcff"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "state",
+      "--acceptance-gate",
+      "w\udcff"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "defect": "DIV-NONUTF8-ARGV"
+}

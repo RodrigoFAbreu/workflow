@@ -3329,6 +3329,16 @@ class RustWorkflowTest(unittest.TestCase):
         self.assertNotIn("parity.py both", self.job("checks"))
         self.assertNotIn("parity.py check", self.job("checks"))
 
+    def test_the_coverage_and_shadow_tests_run_once_in_checks(self):
+        # Offline unit tests of rust/coverage/ledger.py and rust/shadow/shadow.py (slices C1, S1).
+        for name, root in (("Coverage ledger tests", "rust/coverage"),
+                           ("Shadow harness tests", "rust/shadow")):
+            with self.subTest(root=root):
+                self.assertIn("      - name: %s\n        working-directory: .\n"
+                              "        run: python3 -m unittest discover -s %s -p 'test_*.py'\n"
+                              % (name, root), self.job("checks"))
+                self.assertEqual(self.text.count("unittest discover -s %s " % root), 1)
+
     def test_the_binaries_are_built_once_and_handed_to_the_shards(self):
         job = self.job("parity-shim")
         # The binaries come from the cases (`parity.py binaries`): none is named here.
