@@ -11,9 +11,9 @@ reference-step oracle, four shared read-only steps and two committing pilots. Re
 | Rust | Python reference | What |
 |---|---|---|
 | `src/step_cli.rs` | `rust/parity/tools/steps/step.py` | the grammar, the repository root and clock, the work item, the envelope, exit statuses 0 to 4 |
-| `src/step_txn.rs` | (the frozen `state_transaction` and the bodies' `git commit`) | the transaction runner and lock order, the commit writer, OQ2's restore and the pending-write recogniser |
+| `src/step_txn.rs` | (the frozen `state_transaction` and the bodies' `git commit`) | the transaction runner and lock order, the commit writer, OQ2's restore and the pending-write recogniser (the working item rebuilt like the frozen step builds it) |
 | `src/step_a2a.rs` | `rust/parity/tools/steps/steps_a2a.py` | the six steps below |
-| `state_io::acquire_state_lock` | `state_lock` | the state lock held by a guard (the runner holds it from the body's first write to the end of the step); `state_lock` now uses it, unchanged |
+| `state_io::acquire_state_lock` | `state_lock` | the state lock held by a guard (the runner holds it for each write only, as `state_transaction` does); `state_lock` now uses it, unchanged |
 | `rust/crates/workflow/src/{dispatch,steps}.rs` | | a step call when a noun follows the global options; A1's dispatch otherwise, byte for byte |
 
 Every frozen function the steps run was already ported by an earlier slice; A2a adds glue only.
@@ -40,8 +40,13 @@ nothing), then one transaction (`apply_technical_approval(build_policy_approval_
 the state re-read under the lock), the item-scoped staging, one commit (`Workflow-Technical-
 Approval`, `Workflow-Work-Item`, `Workflow-Gate-Satisfied-By` as the final paragraph) and both
 post-commit validators. `policy floor-commit` calls `commit_gate_policy_floor` and, when it answers
-`None`, `commit_pending_gate_policy_floor`, as `--commit-gate-policy-floor` does, at every stage; at
-`acceptance` it runs that command's two preflights first. The plan and acceptance stages of `gate
+`None`, `commit_pending_gate_policy_floor` (the one body `commit_gate_policy_floor_with` serves the
+ported function and the step) at every stage; at `acceptance` it runs the two preflights of
+`--commit-gate-policy-floor` first. This is an inventory choice (A2-INV row 6) and departs from the
+command body at the plan and implementation stages: `satisfy-gate.md` (lines 274-275) keeps only
+`commit_gate_policy_floor` there, so a floor already waiting in the working state is committed by
+this step where the body leaves it. The reference step makes the same two calls, so parity does not
+distinguish them; the departure is recorded here instead. The plan and acceptance stages of `gate
 satisfy` are slices A2b2 and A2e.
 
 `bundle generate` runs `./scripts/prepare-ai-review.sh <base> <stage> <id>` in the repository root,
@@ -51,37 +56,50 @@ as the bodies run it, until slice G2 ports the generator.
 
 | A2-INV section 6 | Python (the reference step) | Rust | register |
 |---|---|---|---|
-| row 8: the approval published, not committed | builds and writes the record again, then commits | commits the published record as it is (`recovered: true`) | `DIV-OQ2-PENDING-TECHNICAL-APPROVAL`: `a2a-gs-pending-staged`, `a2a-gs-pending-unstaged` |
+| row 8: the approval published, not committed | builds and writes the record again, then commits | rebuilds the record like Python does, from `HEAD`'s approval fields with the published record's `recorded_at` as its clock; when the result equals the published item, commits it as it is (`recovered: true`) | `DIV-OQ2-PENDING-TECHNICAL-APPROVAL`: `a2a-gs-pending-staged`, `a2a-gs-pending-unstaged` |
 | row 8 reached through a failed commit (`gate satisfy`) | the record stays published (staged when the staging ran) | the state file and its index entry restored | `DIV-OQ2-RESTORE-ON-FAILED-COMMIT`: `a2a-gs-commit-refused`, `a2a-gs-staging-refused` |
 | row 9: the approval committed, validators not run | refused: the commit moved `HEAD` past the bundle's generation (`bundle_generation_mismatch`) | the same | none (`a2a-gs-already-committed`, parity) |
 | row 10: a floor published, not committed | committed by `commit_pending_gate_policy_floor` | the same | none (`a2a-pf-recovered`, parity); a staged floor beside other residue: `DirtyIndexBeforeStagingError` both sides (`a2a-pf-pending-staged`) |
 | row 10 reached through a failed floor commit | the floor stays published and staged | the state file and its index entry restored | `DIV-OQ2-RESTORE-ON-FAILED-COMMIT`: `a2a-pf-commit-refused` |
 
-A published record that is not this step's write (`a2a-gs-pending-not-own`: another policy digest)
-is written again on both sides.
+A published record that is not this step's write (`a2a-gs-pending-not-own`: another policy digest;
+`a2a-gs-pending-other-fields`: other `waived_guarantees`, `user_confirmation` and `policy_evidence.trust`)
+is written again on both sides. A commit that git reports as failed after it moved `HEAD`
+(`a2a-gs-commit-landed-nonzero`: a `git` that commits and then exits 128) is a landed commit on both
+sides: nothing is restored, and the envelope reports the commit.
+
+## Lock scope
+
+The state lock is held for each `state_transaction`-equivalent only (`Txn::publish`), and released
+before the scoped staging, `git commit` (and the hooks it runs) and the post-commit validators, as
+in Python. `a2a-gs-hook-probes-lock`: a `pre-commit` hook that probes the lock with `flock -n` finds
+it free on both sides. A refusal before the first write creates no lock file
+(`a2a-gs-refusal-no-lock-file`). The conventions freeze the rule that nothing else is acquired while
+the state lock is held.
 
 ## Cases
 
-107 cases (`a2a-*`), written by `rust/parity/tools/a2a/gen_cases.py` from 13 lifecycle states of
+112 cases (`a2a-*`), written by `rust/parity/tools/a2a/gen_cases.py` from 13 lifecycle states of
 slices P9c and P9d (`BASES`), all recorded with `env -u TMPDIR`:
 
 | group | cases | what |
 |---|---|---|
 | `a2a-argv-*` | 21 | every parser refusal of the conventions' table, `--confirmation` on `gate satisfy`, two non-UTF-8 arguments, four malformed `--attribution` lines, a `--repo-root` that is not a directory |
 | `a2a-item-*` | 13 | outside a repository, `--repo-root .`, a subdirectory, `--work-item`, `WorkItemRequired`, `UnknownWorkItem` (given and active), the three `StateMalformed` shapes, `StateMissing`, `CorruptJsonError`, a non-string active id |
-| `a2a-bundle-*` | 12 | assert-not-rejected 3, inputs-context 6 (plan, implementation, post-fix, a human gate, a "1" item, an absent plan), generate 3 |
+| `a2a-bundle-*` | 13 | assert-not-rejected 3, inputs-context 6 (plan, implementation, post-fix, a human gate, a "1" item, an absent plan), generate 4 (the success included) |
 | `a2a-gc-*` | 22 | gate check: reachable at both stages and three versions, every unreachable cause the fixtures reach, the REJECTED refusal, three unsupported versions, the clock default |
-| `a2a-gs-*` | 26 | gate satisfy: six successes (the active item, `--work-item`, attribution, scoped staging, a second round, the index as staged), three human gates, the pin (new and already recorded), six unreachable or unmet gates, the REJECTED refusal, an unsupported version, exit 4, and the six crash-window cases above |
+| `a2a-gs-*` | 30 | gate satisfy: six successes (the active item, `--work-item`, attribution, scoped staging, a second round, the index as staged), three human gates, the pin (new and already recorded), six unreachable or unmet gates, the REJECTED refusal, an unsupported version, exit 4, the six crash-window cases above, a commit that lands before git fails, a hook that probes the lock, a refusal with no lock file, and a published record with other fields than the step builds |
 | `a2a-pf-*` | 13 | floor-commit: committed at two stages, nothing to commit, recovered (two), the failed commit, the staged pending floor, a refused recovery, a dirty index, the three acceptance outcomes |
 
-`parity.py both` over them: 102 PASS, 5 DIVERGED (the five cases above).
+`parity.py both` over them: 107 PASS, 5 DIVERGED (the five cases above).
+
+`bundle generate`'s success (`a2a-bundle-gen-success`) runs the frozen generator for real. The
+generator writes the worktree's absolute path into `MANIFEST.md`, so the bundle id it prints changes
+with the run's directory: the case's wrapper passes the envelope through a `{PYTHON}` projection that
+drops the generator's `wrote:` line and bundle id, lists the files the run wrote (and the archive's
+members, sorted), and removes the bundle directory before the files snapshot.
 
 Not a case, and why:
-- **`bundle generate`'s success**: the generator writes the worktree's absolute path into
-  `MANIFEST.md`, so the bundle id it prints changes with the run's directory and no recording can
-  hold it. Compared by hand instead: the Python reference step and the binary, each run at the same
-  path on `protocol-p9d-auto-s25-r28-next`'s state, gave byte-identical output and the same 22
-  bundle files (the archive's member times aside). Slice G2's generator cases cover it.
 - **`bundle_unverified`**: the only required bundle file is `MANIFEST.md`, whose absence fails the
   generation check first; a removed bundle file reaches the gate (`a2a-gc-impl-bundle-file-removed`)
   and leaves a requirement unmet at satisfy (`a2a-gs-bundle-file-removed`).
@@ -96,16 +114,16 @@ Not a case, and why:
 `step_cli`: the grammar's refusals, the non-UTF-8 position, the attribution shape, the exit
 classification. `step_txn`: the commit layout, the field diff, the pending field set, the restore
 (state bytes and index entry), no restore of a write not committed by design or after the commit,
-and the lock order (the lifecycle lock first, the state lock from the first write). `step_a2a`:
-the pending-approval recogniser's every negative. `workflow::dispatch`: a noun past the global
+the lock order (the lifecycle lock first, the state lock for one write only) and the debug
+assertion that no other primitive is acquired under the state lock. `workflow::dispatch`: a noun past the global
 options is a step call; a global option before a pass-through word or nothing keeps A1's usage
 error.
 
 ## Notes for the later step slices
 
-- The parity `changed` selection reads `rust/parity/tools/` as analysis tools, so a pull request
-  that changes only `tools/steps/` selects no case for `both`; `check` still runs every case
-  against the Rust side, and every `main` run runs `both` over everything.
+- The parity `changed` selection runs `both` over the cases whose Python argv names
+  `{PARITY}/tools/steps/` when a file under `tools/steps/` changes (the live Python side of every
+  step case); the rest of `tools/` stays analysis tools that select nothing.
 - A1's unknown first word and its help stay as they were (the ten `wcli-top-*` cases unchanged):
   `workflow bogus` is A1's text usage error, and the help lists the pass-through words.
   `WORKFLOW_CLI.md` records this.

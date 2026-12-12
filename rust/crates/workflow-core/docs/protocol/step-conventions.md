@@ -25,7 +25,9 @@ workflow [--repo-root PATH] [--now ISO8601] <noun> <verb> [--option value ...]
 - **The dispatcher** reads the arguments as a step call when, past any leading global options
   taken as pairs, the next word is a noun. Everything else keeps slice A1's dispatch and its text
   usage errors, byte for byte (`workflow`, `--version`, `--help`, the pass-throughs, an unknown
-  first word, a global option before anything but a noun).
+  first word, a global option before anything but a noun). The text of an unknown first word is
+  **open**: `WORKFLOW_CLI.md` may still change it to the step envelope with `"step": null`, which
+  is a pull request of its own.
 - **Global options**, before the noun only: `--repo-root PATH` and the hidden `--now ISO8601`
   (the oracle's and the shadow replay's clock; default the system clock, an empty value too).
 - **Step options**, after the verb: long form only, always `--name value` as two arguments (no
@@ -135,20 +137,25 @@ steps refuse after writing (A2-INV section 1.2); the two fields say so.
 1. **The lifecycle lock** (primitive 9), when the body takes it, first and for the whole step: it
    is a pure source and is refused while this process holds any other primitive
    (`LifecycleLockOrderError`, `workflow_state.py`'s held-primitives set).
-2. **`WORKFLOW_STATE.lock`** (primitive 2) is taken at the point the frozen body first takes it
-   (its first `state_transaction`) and held from there to the end of the step: across the
-   re-read, the checks the transaction re-runs on the re-read state, the write, the publish, the
-   staging, the commit and the post-commit validators. A refusal before the body's first write
+2. **`WORKFLOW_STATE.lock`** (primitive 2) is held only for each `state_transaction`-equivalent
+   (`Txn::publish`: the re-read, the checks it re-runs on the re-read state, the mutator, the
+   pin-ledger check, the canonical publish) and released when that call returns: the evaluations
+   between writes, the staging, the `git commit` (with the hooks it runs) and the post-commit
+   validators run without it, as the frozen bodies do. A refusal before the body's first write
    takes no lock and creates no lock file, as in Python.
-3. **The write** (`Txn::publish`) is `state_transaction`'s body under the held lock: re-read
+   **Nothing else is acquired while the state lock (2) is held.** Primitive 2 is a sink of the
+   documented lock order; a debug build enforces the rule by asserting it at every acquisition
+   (`state_io::note_primitive_acquired`), so a later step that takes (3), (5), (6) or (9) does so
+   before or after a write, never inside it.
+3. **The write** (`Txn::publish`) is `state_transaction`'s body: re-read
    (`_load_json(path) or {}`), the mutator, the pin-ledger check, the canonical publish. A step
-   never calls a ported function that opens its own `state_transaction` while it holds the lock
-   (that is `StateLockReentrancyError`): it composes that function's parts in the same order
-   (A2a: `commit_gate_policy_floor`).
+   never calls a ported function that opens its own `state_transaction` inside a `publish`
+   (that is `StateLockReentrancyError`): it composes that function's parts in the same order, or
+   shares one body with it through hooks (A2a: `commit_gate_policy_floor_with`).
 4. **Children.** The lock descriptors are close-on-exec (Python's are non-inheritable, PEP 446),
-   so `git commit`, a child process whose hooks run, inherits none of them. A hook that itself
-   writes the state through the Workflow would wait for the step's lock, where the frozen bodies
-   commit after releasing it; the Workflow installs no such hook.
+   so `git commit`, a child process whose hooks run, inherits none of them, and it runs with the
+   state lock free: a hook that probes or takes the lock finds it as it finds it under the frozen
+   bodies.
 
 ## 6. The commit writer
 
@@ -175,16 +182,20 @@ successful path stays byte-identical to Python.**
 
 - **Restore on a failed commit.** `Txn::publish_for_commit` remembers the state file's bytes and
   its index entry before the write the step commits. When the step then fails (an error or a
-  panic) before its commit lands, the runner puts both back while it still holds the state lock,
-  and the envelope says `"state_changed": false`. A write that is not committed by design (A2a:
+  panic) before its commit lands, the runner puts both back under the state lock (and only while
+  the file is still what the step published), and the envelope says `"state_changed": false`. A
+  commit has landed when `HEAD` moved: `Txn::commit` records `HEAD` before it runs git, and a
+  git that exits non-zero after it moved `HEAD` counts as committed (no restore; the envelope
+  reports the commit). A write that is not committed by design (A2a:
   the BLOCK pin `gate satisfy` records) uses `Txn::publish` and is never restored; a failure after
   the commit restores nothing.
 - **Pending own write.** A step whose own write may already be published but uncommitted
   recognises it before writing again: the working item differs from `HEAD`'s only inside the
-  step's commit field set, the fields the write always sets are among the difference, and the
-  step's own conditions on the values hold (`step_txn::pending_field_set` plus the step's
-  check). It then runs every check it runs anyway and commits that write as it is
-  (`"recovered": true`). Anything that does not match is not its write, and the step runs as the
+  step's commit field set and the fields the write always sets are among the difference
+  (`step_txn::pending_field_set`); Rust then rebuilds the record like Python does (the fields the
+  write sets taken back to `HEAD`'s values, the frozen builder and applier run with the published
+  record's `recorded_at` as the clock) and requires the result to equal the working item. It then
+  commits that write as it is (`"recovered": true`). Anything that does not match is not its write, and the step runs as the
   frozen body does.
 - **One registered deviation per affected row** (`defects/<slice>.toml`, kind `divergence`), each
   with a case on both paths: the Python reference step records Python's behaviour in `expected/`,

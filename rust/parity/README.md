@@ -144,7 +144,9 @@ for the change HEAD^1..HEAD of the pull request's merge ref:
   `.gitignore`), and anything else in this directory (`parity.py`,
   `adapters/py_call.py`, a deleted or non-module adapters file, `fixtures/`, a
   new file) except `README.md`, the `test_*.py` self-tests and `tools/` (the
-  slice analysis tools read the recordings and never write them).
+  slice analysis tools read the recordings and never write them). The exception is
+  `tools/steps/`, the Python reference steps the step cases run: a change under it runs
+  `both` over the cases whose Python argv names `{PARITY}/tools/steps/`.
 - nothing for anything else. Notably `rust/codegen/`: the generators write
   Rust tables only, never a recording; `check`, the table-freshness tests and
   the Rust tests cover those tables, and a generator change that alters a

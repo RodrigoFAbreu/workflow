@@ -264,6 +264,11 @@ STEPS_DIR = "rust/parity/tools/steps"
 STEP_ENTRY = "tools/steps/step.py"
 STEP_ALIASES = {"ws": "workflow_state", "fp": "workflow_fingerprint", "gp": "workflow_gate_policy"}
 STEP_GLOBALS = ("--repo-root", "--now")
+#: Frozen functions a reference step calls that the Rust step only recomposes (the runner's
+#: `Txn::publish`/`Txn::commit` for `state_transaction` and `_run`, the shared hook body
+#: `commit_gate_policy_floor_with` for `commit_gate_policy_floor`): a step case does not credit
+#: the ported function of that name, which keeps the function cases it has.
+STEP_RECOMPOSED = frozenset({"state_transaction", "_run", "commit_gate_policy_floor"})
 
 
 def step_functions():
@@ -346,7 +351,7 @@ def collect_case_functions():
                 names.add(op.rpartition(".")[2])
         elif case.get("kind") == "cli" and case.get("argv", {}).get("rust"):
             argv = case["argv"].get("python") or []
-            names |= steps.get(step_call(argv), set())
+            names |= steps.get(step_call(argv), set()) - STEP_RECOMPOSED
             for a in argv[:3]:
                 m = re.search(r"(workflow_[a-z_]+)\.py$", str(a))
                 if m:

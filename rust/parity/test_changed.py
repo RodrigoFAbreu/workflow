@@ -317,6 +317,29 @@ class SelectChangedTest(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(self.select([path])[0::2], (False, []))
 
+    def test_a_change_under_tools_steps_selects_the_cases_naming_the_reference_steps(self):
+        steps = {"a", "c"}
+        every, reasons, ids = parity.select_changed(
+            ["rust/parity/tools/steps/steps_a2a.py", "rust/parity/tools/protocol_p1/arcs.py"], CASES, self.HEAD,
+            self.BASE_DIRS, None, None, steps)
+        self.assertFalse(every)
+        self.assertEqual(ids, ["a", "c"])
+        self.assertIn("2 step case(s)", " ".join(reasons))
+        # with the cases beside it, and a case that no longer exists at the head dropped
+        self.assertEqual(parity.select_changed(["rust/parity/tools/steps/step.py", CASES + "/b/case.json"], CASES,
+                                               self.HEAD, self.BASE_DIRS, None, None, {"a", "gone"})[2], ["a", "b"])
+        # not knowing which cases run the steps runs every case; the rest of tools/ selects nothing
+        self.assertTrue(self.select(["rust/parity/tools/steps/step.py"])[0])
+        self.assertEqual(self.select(["rust/parity/tools/steps_other/x.py"])[0::2], (False, []))
+
+    def test_a_case_names_the_reference_steps_in_its_python_argv_only(self):
+        spec = {"argv": {"python": ["sh", "-c", "x", "sh", "{PYTHON}", "{PARITY}/tools/steps/step.py", "gate"],
+                         "rust": ["{RUST_TARGET}/workflow"]}}
+        self.assertTrue(parity.argv_names_step_tools(spec))
+        self.assertFalse(parity.argv_names_step_tools({"argv": {"python": ["{PARITY}/tools/p1/x.py"]}}))
+        self.assertFalse(parity.argv_names_step_tools({"argv": {"rust": ["{PARITY}/tools/steps/step.py"]}}))
+        self.assertFalse(parity.argv_names_step_tools({"kind": "function", "function": {}}))
+
     def test_a_changed_defects_entry_selects_the_cases_it_lists_on_either_side(self):
         base = {"defect": [{"id": "D1", "cases": ["a"]}, {"id": "D2", "cases": ["b"]}, {"id": "D3", "cases": ["gone"]}]}
         head = {"defect": [{"id": "D1", "cases": ["a"]}, {"id": "D2", "cases": ["c"]}, {"id": "D4", "cases": ["d"]}]}
@@ -433,6 +456,22 @@ class ChangedCommandTest(unittest.TestCase):
         scope, ids, stderr = self.changed()
         self.assertEqual((scope, ids), ("changed", ["f-1", "f-2"]))
         self.assertIn("parity_wrappers, which import(s) it", stderr)
+
+    def test_a_change_under_tools_steps_runs_both_over_the_cases_that_run_the_steps(self):
+        steps_dir = self.repo / "rust/parity/tools/steps"
+        steps_dir.mkdir(parents=True)
+        (steps_dir / "step.py").write_text("X = 1\n")
+        for cid in ("s-1", "s-2"):
+            d = self.cases / cid
+            d.mkdir(parents=True)
+            argv = [PY, "{PARITY}/tools/steps/step.py", "gate"]
+            (d / "case.json").write_text(json.dumps({"id": cid, "kind": "cli", "argv": {"python": argv, "rust": argv}}))
+        self.commit("add the steps")
+        (steps_dir / "step.py").write_text("X = 2\n")
+        self.commit("change a reference step")
+        scope, ids, stderr = self.changed()
+        self.assertEqual((scope, ids), ("changed", ["s-1", "s-2"]))
+        self.assertIn("2 step case(s)", stderr)
 
     def test_an_unknown_revision_is_an_error(self):
         code, _, stderr = run("changed", "nope", "HEAD", str(self.cases), "--out", str(Path(self._tmp.name) / "x"))

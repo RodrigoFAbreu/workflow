@@ -1612,6 +1612,10 @@ EVERY_CASE_INPUTS = (
 #: that read the recordings and never write them.
 HARNESS_INERT = ("README.md", "tools/")
 HARNESS_INERT_RX = re.compile(r"test_[^/]*\.py")
+#: The one directory of `tools/` that is the live Python side of cases: the reference steps
+#: (slice A2a). A change under it runs `both` over the cases whose Python argv names it.
+STEP_TOOLS = "tools/steps/"
+STEP_TOOLS_ARGV = "{PARITY}/" + STEP_TOOLS
 
 
 def _git_out(repo, *args):
@@ -2147,7 +2151,39 @@ def wrapper_selection(name, base_src, head_src, modules, imported):
     return calling(names) | canary, "%s, plus a canary case" % why
 
 
-def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapters=None):
+def argv_names_step_tools(spec):
+    """True when a parsed case.json's Python argv names the reference steps (`STEP_TOOLS_ARGV`)."""
+    argv = spec.get("argv") if isinstance(spec, dict) else None
+    python = argv.get("python") if isinstance(argv, dict) else None
+    return isinstance(python, list) and any(isinstance(a, str) and STEP_TOOLS_ARGV in a for a in python)
+
+
+def _step_cases_at(repo, rev, head_dirs):
+    """The ids of the cases at `rev` whose Python argv names the reference steps."""
+    names = sorted(head_dirs)
+    proc = subprocess.run(["git", "-C", str(repo), "cat-file", "--batch"],
+                          input="".join("%s:%s/case.json\n" % (rev, d) for d in names).encode("utf-8"),
+                          capture_output=True)
+    if proc.returncode != 0:
+        raise HarnessError("git cat-file --batch failed: %s" % proc.stderr.decode("utf-8", "replace").strip())
+    out, pos, found = proc.stdout, 0, set()
+    for d in names:
+        end = out.index(b"\n", pos)
+        header = out[pos:end].split()
+        if len(header) != 3:
+            raise HarnessError("%s/case.json at %s: %s" % (d, rev, out[pos:end].decode("utf-8", "replace")))
+        size = int(header[2])
+        body, pos = out[end + 1:end + 1 + size], end + 1 + size + 1
+        try:
+            spec = json.loads(body.decode("utf-8"))
+        except ValueError as exc:
+            raise HarnessError("%s/case.json at %s: %s" % (d, rev, exc))
+        if argv_names_step_tools(spec):
+            found.add(d.rsplit("/", 1)[-1])
+    return found
+
+
+def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapters=None, step_cases=None):
     """The cases `both` must run for a change to `paths` (repository-relative):
     (every, reasons, ids). `every` is True when a path the live Python side or the
     harness reads changed; otherwise `ids` are the cases whose directory holds a
@@ -2156,11 +2192,14 @@ def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapter
     `defects` is (base register, head register), each merged (`_register_at`), when a
     file of the register (`defects/`, or the old `defects.toml`) changed;
     `adapters` maps a changed adapters/ path to (cases, why) from
-    `adapter_selection`; a path it lacks, or maps to (None, why), affects every case."""
+    `adapter_selection`; a path it lacks, or maps to (None, why), affects every case.
+    `step_cases` is the set of ids of the cases whose Python argv names the reference steps
+    (`_step_cases_at`): a path under `tools/steps/` selects them, and every case when it is None."""
     harness = cases_rel.rsplit("/", 1)[0] + "/" if "/" in cases_rel else ""
     defects_rel, defects_dir, register_done = harness + "defects.toml", harness + "defects/", False
     adapters = adapters or {}
     every, ids, from_defects, by_entry, from_adapters = [], set(), set(), [], {}
+    from_steps = []
     case_of = {d: d.rsplit("/", 1)[-1] for d in head_dirs}
     for path in paths:
         if any(path.startswith(k) if k.endswith("/") else path == k for k in EVERY_CASE_INPUTS):
@@ -2194,6 +2233,12 @@ def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapter
             continue
         if harness and path.startswith(harness):
             rest = path[len(harness):]
+            if rest.startswith(STEP_TOOLS):
+                if step_cases is None:
+                    every.append(path)
+                else:
+                    from_steps.append(path)
+                continue
             if not (rest in HARNESS_INERT or any(rest.startswith(k) for k in HARNESS_INERT if k.endswith("/"))
                     or HARNESS_INERT_RX.fullmatch(rest)):
                 every.append(path)  # parity.py, adapters/, fixtures/, anything new
@@ -2205,7 +2250,11 @@ def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapter
             len(from_defects), ", ".join(map(str, by_entry))))
     for path, (chosen, why) in sorted(from_adapters.items()):
         reasons.append("%d function case(s) for %s (%s)" % (len(chosen), path, why))
-    return False, reasons, sorted(ids | from_defects | set().union(set(), *(c for c, _ in from_adapters.values())))
+    if from_steps:
+        reasons.append("%d step case(s) run the reference steps changed in %s" % (
+            len(step_cases & set(case_of.values())), ", ".join(from_steps)))
+    return False, reasons, sorted(ids | from_defects | set().union(set(), *(c for c, _ in from_adapters.values()))
+                                  | (step_cases & set(case_of.values()) if from_steps else set()))
 
 
 def changed_cases(target, base, head):
@@ -2258,7 +2307,9 @@ def changed_cases(target, base, head):
                     adapters[p] = registered
                     continue
             adapters[p] = adapter_selection(rest, base_src, head_src, modules, script_names, imports)
-    every, reasons, ids = select_changed(paths, cases_rel, head_dirs, base_dirs, defects, adapters)
+    step_cases = _step_cases_at(repo, head, head_dirs) if any(
+        p.startswith(harness + STEP_TOOLS) for p in paths) else None
+    every, reasons, ids = select_changed(paths, cases_rel, head_dirs, base_dirs, defects, adapters, step_cases)
     return every, reasons, ids, len(head_dirs)
 
 

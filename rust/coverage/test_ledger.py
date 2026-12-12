@@ -65,6 +65,15 @@ class TestStepCases(unittest.TestCase):
         self.assertEqual(steps[("bundle", "assert-not-rejected")],
                          {"assert_bundle_not_rejected", "resolve_rejected_marker_path"})
 
+    def test_a_function_the_rust_step_only_recomposes_is_not_credited(self):
+        steps = ledger.step_functions()
+        # the reference steps call them, the Rust steps recompose them (Txn, the shared floor body)
+        self.assertIn("commit_gate_policy_floor", steps[("policy", "floor-commit")])
+        self.assertIn("state_transaction", steps[("gate", "satisfy")])
+        self.assertEqual(ledger.STEP_RECOMPOSED, {"state_transaction", "_run", "commit_gate_policy_floor"})
+        credited = set().union(*steps.values()) - ledger.STEP_RECOMPOSED
+        self.assertFalse(credited & ledger.STEP_RECOMPOSED)
+
     def test_the_step_is_read_past_the_global_options(self):
         argv = ["sh", "-c", "x", "sh", "{PYTHON}", "{PARITY}/tools/steps/step.py",
                 "--now", "t", "--repo-root", ".", "gate", "check", "--stage", "plan"]

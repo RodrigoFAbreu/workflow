@@ -83,13 +83,13 @@ a computed verdict is not an owner decision.
 
 ## Optimism
 
-Read `function-covered`'s total (296 / 2099 classes / tests) as an upper bound. Each
+Read `function-covered`'s total (293 / 2048 classes / tests) as an upper bound. Each
 row names the tier it rests on; the counts (classes / tests, a class can be in more than
 one):
 
 | tier | classes / tests |
 |---|---|
-| rests partly on a function ported with no case of its own ("ported, no own case") | 64 / 638 |
+| rests partly on a function ported with no case of its own ("ported, no own case") | 67 / 630 |
 | references one function only | 72 / 353 |
 | credited only through the command-line rule (`main`, `run`) | 1 / 6 |
 
@@ -111,35 +111,36 @@ one):
 | fingerprint_demo | 2 / 15 | - | - | - | 2 / 15 | - |
 | fingerprint_generalization | 19 / 154 | - | 8 / 32 | 11 / 122 | - | - |
 | fingerprint | 44 / 283 | - | 31 / 187 | 7 / 85 | - | 6 / 11 |
-| gate_policy | 55 / 443 | - | 47 / 406 | 6 / 30 | 2 / 7 | - |
+| gate_policy | 55 / 443 | - | 46 / 375 | 6 / 30 | 2 / 7 | 1 / 31 |
 | integration | 65 / 399 | - | 18 / 143 | 11 / 71 | 25 / 143 | 11 / 42 |
 | protocol | 55 / 344 | 39 / 232 | 8 / 68 | 5 / 31 | 2 / 5 | 1 / 8 |
 | state_completion_obligations | 31 / 322 | - | 10 / 92 | 20 / 227 | - | 1 / 3 |
 | state_demo | 7 / 47 | - | - | - | 7 / 47 | - |
-| state | 187 / 1252 | - | 172 / 1168 | 8 / 54 | 1 / 2 | 6 / 28 |
+| state | 187 / 1252 | - | 170 / 1148 | 8 / 54 | 1 / 2 | 8 / 48 |
 | test_harness | 7 / 27 | - | - | - | 7 / 27 | - |
-| **total** | 525 / 3631 | 39 / 232 | 296 / 2099 | 115 / 942 | 46 / 246 | 29 / 112 |
+| **total** | 525 / 3631 | 39 / 232 | 293 / 2048 | 115 / 942 | 46 / 246 | 32 / 163 |
 
 ## Summary by category
 
 | category | classes / tests | mirrored | function-covered | not-ported | exempt-candidate | needs-verdict |
 |---|---|---|---|---|---|---|
-| behaviour | 336 / 2235 | 15 / 83 | 281 / 1954 | 5 / 58 | 6 / 28 | 29 / 112 |
-| doc-text | 45 / 296 | - | 15 / 145 | - | 30 / 151 | - |
+| behaviour | 336 / 2235 | 15 / 83 | 279 / 1934 | 5 / 58 | 6 / 28 | 31 / 132 |
+| doc-text | 45 / 296 | - | 14 / 114 | - | 30 / 151 | 1 / 31 |
 | generator | 109 / 775 | 24 / 149 | - | 84 / 621 | 1 / 5 | - |
 | backlog | 16 / 121 | - | - | 16 / 121 | - | - |
 | retention | 10 / 142 | - | - | 10 / 142 | - | - |
 | live-repo | 9 / 62 | - | - | - | 9 / 62 | - |
-| **total** | 525 / 3631 | 39 / 232 | 296 / 2099 | 115 / 942 | 46 / 246 | 29 / 112 |
+| **total** | 525 / 3631 | 39 / 232 | 293 / 2048 | 115 / 942 | 46 / 246 | 32 / 163 |
 
 ## Needs a verdict
 
 - `workflow_acceptance_matrix_test.py`: `PlanLifecycleProduct`, `ImplementationLifecycleProduct`, `FunctionalLifecycleProduct`, `CheckpointAnchorsEarlyProduct`
 - `workflow_fingerprint_test.py`: `TestCommitSourceClassification`, `TestFileModeParity`, `TestExcludedFieldWriteDoesNotAffectIdentity`, `TestRegistryAndMappingAreProtected`, `TestLedgerDocIsExcludedFromPlanStageIdentity`, `TestMutableDefaultArgumentSafety`
+- `workflow_gate_policy_test.py`: `TestCommitFloorCommand`
 - `workflow_integration_test.py`: `TestReviewPlanRefusalGoldenHash`, `TestReviewPlanStep8OwnershipGuardIsPresent`, `TestApplyImplementationReviewStep0SkipIsPhaseConditional`, `TestBundleProtectedPathCorrectionLint`, `TestReviewPlanWriteSetConsistencyLint`, `TestWorkItemTargetingContract`, `TestLifecycleDiagramMatchesTheModelItCarries`, `TestLifecycleDiagramLayout`, `TestApproveReviewLifecycleEntryTable`, `TestReviewProtocolBaselineClauses`, `TestBundleRevisionSectionsContract`
 - `workflow_protocol_test.py`: `TestCatalogueStructure`
 - `workflow_state_completion_obligations_test.py`: `TestNeverPersistedPhaseVocabulary`
-- `workflow_state_test.py`: `TestGlobalLockOrderItem372h`, `TestPublishAtomically`, `DeclarationSymmetryHelperTest`, `FindingTaxonomyCircuitBreakerTest`, `ReviewProtocolManualExternalCircuitBreakerScopeTest`, `TestManualVerdictIngestRecordsOptionalFindings`
+- `workflow_state_test.py`: `TestGlobalLockOrderItem372h`, `TestPublishAtomically`, `TestProvenanceIntervalUnaffectedByReviewStageLedgerWrites`, `DeclarationSymmetryHelperTest`, `FindingTaxonomyCircuitBreakerTest`, `ReviewProtocolManualExternalCircuitBreakerScopeTest`, `TestManualVerdictIngestRecordsOptionalFindings`, `TestCommitPendingApplyingReviewFeedbackEntry`
 
 ## Classes
 
@@ -329,16 +330,16 @@ one):
 | `TestReopenWorkItem` | 7 | behaviour | function-covered | case: `validate_state` [tier: one function] |
 | `TestBeginPrReview` | 11 | behaviour | function-covered | case: `actionable_pr_keys`, `cause_key`, `pr_query_trigger`, `begin_pr_review` |
 | `TestStoreTimeReopen` | 4 | behaviour | function-covered | case: `reopen_for_stored_fact` [tier: one function] |
-| `TestReopenCommitContracts` | 5 | behaviour | function-covered | case: `actionable_pr_keys`, `empty_gate_evidence`, `mark_pr_key_applied`, `mark_technical_approval_stale`, `record_bundle_generation`, `state_transaction`, `validate_bundle_generation_record_commit`, `validate_state`; ported, no own case: `stage_scoped_state` [tier: ported, no own case] |
+| `TestReopenCommitContracts` | 5 | behaviour | function-covered | case: `actionable_pr_keys`, `empty_gate_evidence`, `mark_pr_key_applied`, `mark_technical_approval_stale`, `record_bundle_generation`, `validate_bundle_generation_record_commit`, `validate_state`; ported, no own case: `stage_scoped_state`, `state_transaction` [tier: ported, no own case] |
 | `TestRetiredLegacyItemStaysClosed` | 6 | behaviour | function-covered | case: `clear_caches`, `gate_evidence_of`, `is_retired_legacy_item`, `decide`, `import_legacy_work_item`, `reopen_for_stored_fact`, `reopen_work_item`, `retire_legacy_work_item` |
 | `TestReopenCommandText` | 5 | doc-text | function-covered | case: `mark_pr_key_applied`, `reopen_work_item` |
 | `TestFindingDispositions` | 16 | behaviour | function-covered | case: `classify_path`, `classify_path_implementation_stage`, `parse_optional_findings`, `_finding_label`, `assert_finding_dispositions_recorded`, `complete_work_item`, `finding_dispositions_path`, `finding_dispositions_record_path`, `finding_dispositions_report`, `generate_artifacts_declarations`, `render_finding_dispositions`, `satisfy_acceptance_gate`, `write_finding_dispositions_record`; ported, no own case: `merge_optional_findings` [tier: ported, no own case] |
 | `TestAcceptanceGateReport` | 21 | behaviour | function-covered | case: `clear_caches`, `evaluate_gate`, `_finding_label`, `_state_file_digest`, `finding_dispositions_report`, `finding_dispositions_skeleton`, `plan_review_publication_status`, `satisfy_acceptance_gate`; ported, no own case: `_acceptance_gate_cli`, `_satisfy_acceptance_cli` [tier: ported, no own case] |
 | `TestLatestCheckRun` | 14 | behaviour | function-covered | case: `actionable_pr_keys`; ported, no own case: `_checks` [tier: ported, no own case] |
-| `TestSatisfyAcceptanceCommand` | 13 | doc-text | function-covered | case: `clear_caches`, `_acceptance_reachability_blocker`, `acceptance_gate_report`, `acceptance_satisfied_by_trailer`, `finding_dispositions_report`, `finding_dispositions_skeleton`, `plan_review_publication_status`, `satisfy_acceptance_gate`, `state_transaction`; ported, no own case: `_satisfy_acceptance_cli`, `_utc_now_stamp` [tier: ported, no own case] |
-| `TestCompletionPhaseGuard` | 10 | behaviour | function-covered | case: `_acceptance_reachability_blocker`, `complete_work_item`, `satisfy_acceptance_gate`, `state_transaction`; ported, no own case: `_acceptance_gate_cli`, `_satisfy_acceptance_cli` [tier: ported, no own case] |
+| `TestSatisfyAcceptanceCommand` | 13 | doc-text | function-covered | case: `clear_caches`, `_acceptance_reachability_blocker`, `acceptance_gate_report`, `acceptance_satisfied_by_trailer`, `finding_dispositions_report`, `finding_dispositions_skeleton`, `plan_review_publication_status`, `satisfy_acceptance_gate`; ported, no own case: `_satisfy_acceptance_cli`, `_utc_now_stamp`, `state_transaction` [tier: ported, no own case] |
+| `TestCompletionPhaseGuard` | 10 | behaviour | function-covered | case: `_acceptance_reachability_blocker`, `complete_work_item`, `satisfy_acceptance_gate`; ported, no own case: `_acceptance_gate_cli`, `_satisfy_acceptance_cli`, `state_transaction` [tier: ported, no own case] |
 | `TestWriteFindingsRecordCommand` | 14 | doc-text | function-covered | case: `_acceptance_reachability_blocker`, `_finding_dispositions_cli`, `acceptance_gate_report`, `finding_dispositions_path`, `plan_review_publication_status`, `write_finding_dispositions_record`; ported, no own case: `_plan_review_publication_status_cli`, `_write_findings_record_cli` [tier: ported, no own case] |
-| `TestCommitFloorCommand` | 31 | doc-text | function-covered | case: `clear_caches`, `policy_digest`, `resolve_policy`, `verify_gate_policy_provenance`, `_acceptance_reachability_blocker`, `_finding_dispositions_cli`, `_run`, `acceptance_gate_report`, `commit_gate_policy_floor`, `commit_pending_gate_policy_floor`, `plan_review_publication_status`, `validate_gate_policy_floor_commit`; ported, no own case: `_commit_gate_policy_floor_cli`, `_plan_review_publication_status_cli` [tier: ported, no own case] |
+| `TestCommitFloorCommand` | 31 | doc-text | needs-verdict | no parity case: `_run`; a doc-text name, but it calls a ported function |
 | `TestPlainCommandMalformedState` | 10 | doc-text | function-covered | case: `_acceptance_reachability_blocker` [tier: one function] |
 
 ### `workflow_integration_test.py`
@@ -475,7 +476,7 @@ one):
 
 | class | tests | category | verdict | evidence |
 |---|---|---|---|---|
-| `TestStateLock` | 7 | behaviour | function-covered | case: `state_transaction`; ported, no own case: `state_lock`, `state_lock_path` [tier: ported, no own case] |
+| `TestStateLock` | 7 | behaviour | function-covered | ported, no own case: `state_lock`, `state_lock_path`, `state_transaction` [tier: ported, no own case] |
 | `TestNeverPersistedPhaseVocabulary` | 3 | behaviour | needs-verdict | references no function of a ported module |
 | `TestDiscoverStateWriters` | 7 | behaviour | function-covered | case: `discover_state_writers` [tier: one function] |
 | `TestDiscoverReviewSubjectDeclarations` | 7 | behaviour | function-covered | case: `discover_review_subject_declarations` [tier: one function] |
@@ -543,7 +544,7 @@ one):
 | `TestGoverningVersion` | 2 | behaviour | function-covered | case: `default_config`, `validate_governing_version` |
 | `TestNewInstallationDefaultsToTwoPointTwo` | 3 | behaviour | function-covered | case: `default_config`, `route_work_item`, `validate_config` |
 | `TestWorkItemRouting` | 6 | behaviour | function-covered | case: `default_config`, `route_work_item` |
-| `TestPublishPlanRevision` | 7 | behaviour | function-covered | case: `publish_plan_revision`, `state_transaction`, `validate_state` |
+| `TestPublishPlanRevision` | 7 | behaviour | function-covered | case: `publish_plan_revision`, `validate_state`; ported, no own case: `state_transaction` [tier: ported, no own case] |
 | `TestWorkItemCompletion` | 2 | behaviour | function-covered | case: `complete_work_item`, `validate_state` |
 | `TestLegacyBranchReconciliation` | 4 | behaviour | function-covered | case: `verify_legacy_branch_reconciliation` [tier: one function] |
 | `TestLegacyImport` | 4 | behaviour | function-covered | case: `import_legacy_work_item`, `validate_state` |
@@ -552,7 +553,7 @@ one):
 | `TestApprovalGateReachability` | 15 | behaviour | function-covered | case: `approval_gate_reachable`, `plan_approval_gate_reachable`, `technical_approval_gate_reachable` |
 | `TestUserConfirmationGuard` | 9 | behaviour | function-covered | case: `validate_user_confirmation` [tier: one function] |
 | `TestApprovalBasisResolution` | 9 | behaviour | function-covered | case: `resolve_approval_basis` [tier: one function] |
-| `TestTechnicalReviewBlockPins` | 19 | behaviour | function-covered | case: `is_technical_review_block_pinned`, `record_technical_review_block_pin`, `state_transaction`, `validate_state`; ported, no own case: `_assert_technical_review_block_pins_monotonic` [tier: ported, no own case] |
+| `TestTechnicalReviewBlockPins` | 19 | behaviour | function-covered | case: `is_technical_review_block_pinned`, `record_technical_review_block_pin`, `validate_state`; ported, no own case: `_assert_technical_review_block_pins_monotonic`, `state_transaction` [tier: ported, no own case] |
 | `TestApprovalRecordShape` | 6 | behaviour | function-covered | case: `validate_approval_record`; ported, no own case: `build_approval_record` [tier: ported, no own case] |
 | `TestApprovalStateWrites` | 2 | behaviour | function-covered | case: `apply_plan_approval`, `apply_technical_approval`; ported, no own case: `build_approval_record` [tier: ported, no own case] |
 | `TestApprovalTrailerDiscovery` | 6 | behaviour | function-covered | case: `discover_approval_commits`, `discover_plan_approval_commit`, `discover_technical_approval_commit` |
@@ -614,8 +615,8 @@ one):
 | `TestPublishAtomically` | 2 | behaviour | needs-verdict | references no function of a ported module |
 | `TestSameWorktreeConcurrencyRealProcesses` | 1 | behaviour | function-covered | case: `claim_checkpoint`, `read_guard` |
 | `TestLiveGuardVisibility` | 8 | behaviour | function-covered | case: `acquire_guard`, `claim_checkpoint`, `guard_holder_is_running`, `guard_path`, `guard_release_authorization_literal`, `owner_mutation`, `read_guard`, `release_guard`; ported, no own case: `_guard_held_by_another_process`, `_publish_claim_exclusive`, `_publish_guard` [tier: ported, no own case] |
-| `TestReleaseCheckpointStart` | 18 | behaviour | function-covered | case: `acquire_guard`, `claim_checkpoint`, `claim_path`, `complete_checkpoint`, `discover_checkpoint_commits`, `guard_holder_is_running`, `guard_mutation_lock`, `guard_path`, `owner_mutation`, `read_guard`, `release_checkpoint`, `release_checkpoint_start`, `release_guard`, `resolve_claim`, `state_transaction`, `transition_checkpoint_in_progress`; ported, no own case: `held_primitives` [tier: ported, no own case] |
-| `TestReleaseCheckpointStartCommand` | 11 | doc-text | function-covered | case: `checkpoint_start_release_confirmation`, `claim_checkpoint`, `claim_path`, `complete_checkpoint`, `observe_checkpoint_start_release`, `read_guard`, `release_checkpoint_start`, `release_checkpoint_start_confirmed`, `resolve_checkpoint_ownership`, `resolve_claim`, `state_transaction`, `transition_checkpoint_in_progress`, `validate_checkpoint_start_release_confirmation`; ported, no own case: `held_primitives` [tier: ported, no own case] |
+| `TestReleaseCheckpointStart` | 18 | behaviour | function-covered | case: `acquire_guard`, `claim_checkpoint`, `claim_path`, `complete_checkpoint`, `discover_checkpoint_commits`, `guard_holder_is_running`, `guard_mutation_lock`, `guard_path`, `owner_mutation`, `read_guard`, `release_checkpoint`, `release_checkpoint_start`, `release_guard`, `resolve_claim`, `transition_checkpoint_in_progress`; ported, no own case: `held_primitives`, `state_transaction` [tier: ported, no own case] |
+| `TestReleaseCheckpointStartCommand` | 11 | doc-text | function-covered | case: `checkpoint_start_release_confirmation`, `claim_checkpoint`, `claim_path`, `complete_checkpoint`, `observe_checkpoint_start_release`, `read_guard`, `release_checkpoint_start`, `release_checkpoint_start_confirmed`, `resolve_checkpoint_ownership`, `resolve_claim`, `transition_checkpoint_in_progress`, `validate_checkpoint_start_release_confirmation`; ported, no own case: `held_primitives`, `state_transaction` [tier: ported, no own case] |
 | `TestExplicitTakeover` | 11 | behaviour | function-covered | case: `acquire_guard`, `claim_checkpoint`, `claim_is_this_worktree`, `claim_path`, `claims_dir`, `release_guard`, `resolve_claim`, `take_over_claim`, `takeover_authorization_literal`, `takeover_evidence` |
 | `TestRealProcessConcurrentTakeover` | 1 | behaviour | function-covered | case: `claim_checkpoint`, `resolve_claim`, `takeover_authorization_literal`, `takeover_evidence` |
 | `TestAbandonedDestructiveGuardRecovery` | 3 | behaviour | function-covered | case: `abandoned_guard_recovery_authorization_literal`, `acquire_guard`, `claim_checkpoint`, `recover_abandoned_destructive_guard`, `release_guard`, `takeover_evidence` |
@@ -634,7 +635,7 @@ one):
 | `TestRequestPlanAmendment` | 18 | behaviour | function-covered | case: `claim_checkpoint`, `release_checkpoint`, `request_plan_amendment`, `resolve_claim` |
 | `TestAmendmentClaimRaceRealProcesses` | 2 | behaviour | function-covered | case: `resolve_claim` [tier: one function] |
 | `TestCrossWorktreeAmendmentClaimRaceIsClosed` | 4 | behaviour | function-covered | case: `claim_checkpoint`, `read_amendment_witness`, `request_plan_amendment_transaction`, `resolve_claim` |
-| `TestRepoGlobalLifecycleClaimAndAmendment` | 7 | behaviour | function-covered | case: `adopt_claim`, `amendment_resolution_projection_sha256`, `claim_checkpoint`, `read_amendment_witness`, `release_checkpoint`, `request_plan_amendment`, `request_plan_amendment_transaction`, `resolve_claim`, `state_transaction`, `take_over_claim`, `takeover_authorization_literal`, `takeover_evidence`, `write_worktree_identity` |
+| `TestRepoGlobalLifecycleClaimAndAmendment` | 7 | behaviour | function-covered | case: `adopt_claim`, `amendment_resolution_projection_sha256`, `claim_checkpoint`, `read_amendment_witness`, `release_checkpoint`, `request_plan_amendment`, `request_plan_amendment_transaction`, `resolve_claim`, `take_over_claim`, `takeover_authorization_literal`, `takeover_evidence`, `write_worktree_identity`; ported, no own case: `state_transaction` [tier: ported, no own case] |
 | `TestAmendmentWitnessCrashRecovery` | 11 | behaviour | function-covered | case: `_none_witness`, `amendment_witness_clear_literal`, `amendment_witness_path`, `claim_checkpoint`, `clear_amendment_witness`, `read_amendment_witness`, `release_checkpoint`, `request_plan_amendment_transaction`, `resolve_claim`; ported, no own case: `_publish_state_file` [tier: ported, no own case] |
 | `TestLifecycleLockIsAPureSource` | 2 | behaviour | function-covered | case: `claim_checkpoint`, `guard_mutation_lock`, `lifecycle_lock`, `owner_mutation`, `release_checkpoint`, `request_plan_amendment_transaction`; ported, no own case: `held_primitives`, `identity_document_lock`, `state_lock` [tier: ported, no own case] |
 | `TestAmendmentWitnessUpgradeBootstrap` | 17 | behaviour | function-covered | case: `_none_witness`, `_worktree_item_view`, `advance_amendment_witness`, `amendment_request_projection_sha256`, `claim_checkpoint`, `close_plan_approval_journal`, `read_amendment_witness`, `registered_worktrees`, `release_checkpoint`, `reserve_amendment_resolution`, `resolve_claim`, `workflow_release_lags`, `workflow_release_version_key`; ported, no own case: `_bootstrap_amendment_witness`, `_committed_item_view`, `_probe_worktrees` [tier: ported, no own case] |
@@ -657,7 +658,7 @@ one):
 | `TestRecordBundleGenerationImplementationReviewTargetPhase` | 4 | behaviour | function-covered | case: `record_bundle_generation` [tier: one function] |
 | `TestValidateBundleGenerationRecordCommitVersionDependence` | 5 | behaviour | function-covered | case: `record_bundle_generation`, `validate_bundle_generation_record_commit` |
 | `TestImplementationProvenanceRecoveryWidenedForV2_2` | 3 | behaviour | function-covered | case: `apply_implementation_provenance_recovery` [tier: one function] |
-| `TestProvenanceIntervalUnaffectedByReviewStageLedgerWrites` | 1 | behaviour | function-covered | case: `_run`, `implementation_provenance_interval_reachable`, `record_bundle_generation`, `record_local_implementation_review`, `record_manual_implementation_review` |
+| `TestProvenanceIntervalUnaffectedByReviewStageLedgerWrites` | 1 | behaviour | needs-verdict | no parity case: `_run` |
 | `TestPromoteLegacyWorkItemDestinationLiteral` | 1 | behaviour | function-covered | case: `artifacts_path_for_work_item`, `promote_legacy_work_item`; ported, no own case: `build_approval_record` [tier: ported, no own case] |
 | `ReviewMaterialLifecycleClassificationTest` | 11 | behaviour | function-covered | case: `check_narrative_content`, `document_level_unit`, `parse_markdown_units`, `render_marker`, `unit_state` |
 | `ReviewMaterialLifecycleMarkerPresenceTest` | 5 | behaviour | function-covered | case: `check_marker_presence_plan_sections`, `check_marker_presence_whole_document`, `render_marker` |
@@ -691,18 +692,18 @@ one):
 | `TestManualVerdictIngestRefusals` | 7 | behaviour | function-covered | case: `_two_stage_manual_verdict_guards` [tier: one function] |
 | `TestManualVerdictRoundAndBundleId` | 4 | behaviour | function-covered | case: `check_manual_stage_bundle_id_advisory`, `validate_state` |
 | `TestManualVerdictIngestCrashWindow` | 1 | behaviour | function-covered | case: `read_review_feedback` [tier: one function] |
-| `TestStateTransactionOnFailure` | 5 | behaviour | function-covered | case: `record_technical_review_block_pin`, `state_transaction`; ported, no own case: `held_primitives` [tier: ported, no own case] |
-| `TestStateTransactionBeforePublish` | 3 | behaviour | function-covered | case: `record_technical_review_block_pin`, `state_transaction`; ported, no own case: `_assert_technical_review_block_pins_monotonic`, `_publish_state_file` [tier: ported, no own case] |
+| `TestStateTransactionOnFailure` | 5 | behaviour | function-covered | case: `record_technical_review_block_pin`; ported, no own case: `held_primitives`, `state_transaction` [tier: ported, no own case] |
+| `TestStateTransactionBeforePublish` | 3 | behaviour | function-covered | case: `record_technical_review_block_pin`; ported, no own case: `_assert_technical_review_block_pins_monotonic`, `_publish_state_file`, `state_transaction` [tier: ported, no own case] |
 | `TestConcurrentManualVerdictIngests` | 2 | generator | not-ported | the bundle generator (run through the helpers `_cp5_feedback_only_item`) |
 | `TestUserOnlyConfirmation` | 7 | behaviour | function-covered | case: `validate_user_confirmation`, `validate_user_only_confirmation` |
 | `TestRetireLegacyWorkItem` | 9 | behaviour | function-covered | case: `retire_legacy_work_item`, `validate_state` |
-| `TestRetireLegacyWorkItemLifecycleWitnesses` | 1 | behaviour | function-covered | case: `retire_legacy_work_item`, `state_transaction` |
+| `TestRetireLegacyWorkItemLifecycleWitnesses` | 1 | behaviour | function-covered | case: `retire_legacy_work_item`; ported, no own case: `state_transaction` [tier: ported, no own case] |
 | `TestLegacyRetirementCommit` | 11 | behaviour | function-covered | case: `discover_legacy_retirement_commit`, `retire_legacy_work_item`, `validate_legacy_retirement_commit`, `validate_state` |
-| `TestResumeImplementationWriter` | 8 | behaviour | function-covered | case: `claim_checkpoint`, `complete_checkpoint`, `complete_work_item`, `lifecycle_lock_held`, `resolve_checkpoint_ownership`, `resume_implementation`, `resume_implementation_state`, `select_next_checkpoint`, `state_transaction`, `transition_checkpoint_in_progress`, `validate_state`, `write_worktree_identity` |
+| `TestResumeImplementationWriter` | 8 | behaviour | function-covered | case: `claim_checkpoint`, `complete_checkpoint`, `complete_work_item`, `lifecycle_lock_held`, `resolve_checkpoint_ownership`, `resume_implementation`, `resume_implementation_state`, `select_next_checkpoint`, `transition_checkpoint_in_progress`, `validate_state`, `write_worktree_identity`; ported, no own case: `state_transaction` [tier: ported, no own case] |
 | `TestResumeImplementationCommitValidation` | 8 | behaviour | function-covered | case: `resume_implementation`, `validate_resume_implementation_commit` |
 | `TestResumeImplementationLifecycleWitnesses` | 5 | behaviour | function-covered | case: `amendment_witness_path`, `claim_checkpoint`, `release_checkpoint`, `resolve_claim`, `resume_implementation` |
 | `TestResumeImplementationCommandFile` | 2 | doc-text | exempt-candidate | command or document text (the name contains `Command`): reads `resume-implementation.md`; calls no ported function |
-| `TestCommitPendingApplyingReviewFeedbackEntry` | 19 | behaviour | function-covered | case: `_run`, `_serialize_state`, `commit_pending_applying_review_feedback_entry` |
+| `TestCommitPendingApplyingReviewFeedbackEntry` | 19 | behaviour | needs-verdict | no parity case: `_run` |
 | `TestNewWorkItemsAreRefusedUnderARetiredDefault` | 12 | behaviour | function-covered | case: `assert_default_admits_new_work_item`, `default_config`, `route_work_item`, `validate_config`, `validate_governing_version` |
 | `TestStageBaselineRecording` | 13 | generator | not-ported | the bundle generator (run through the helpers `_cp5_feedback_only_item`, `_cp5_impl_at_manual`, `_cp5_plan_at_manual`, `generate_plan_bundle`) |
 | `TestOptionalFindingsLedger` | 8 | behaviour | function-covered | case: `parse_optional_findings`, `optional_findings_errors`, `record_local_implementation_review`, `record_local_plan_review`, `record_manual_implementation_review`, `record_manual_plan_review`, `validate_state`; ported, no own case: `merge_optional_findings` [tier: ported, no own case] |
