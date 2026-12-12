@@ -1667,7 +1667,7 @@ def cmd_binaries(args):
 #: a key ending in `/` is a directory prefix, any other an exact path. The harness's
 #: own directory (the parent of the cases directory) is handled in `select_changed`:
 #: every path in it runs every case except the cases' own files, the register's (defects/)
-#: entries, adapters/ modules (`adapter_selection`) and HARNESS_INERT.
+#: entries, adapters/ modules (`adapter_selection`), recording stamps and HARNESS_INERT.
 EVERY_CASE_INPUTS = (
     "scripts/",                            # the installed Python the live side runs ({WF}/scripts)
     "rust/crates/workflow-pyast/tools/gen_parity_cases.py",  # writes the pyast-* cases
@@ -1676,7 +1676,7 @@ EVERY_CASE_INPUTS = (
 #: Inside the harness directory, the files that cannot change any result: they run
 #: `both` over no case. `tools/` holds analysis tools (branch arcs, fuzzing, mutants)
 #: that read the recordings and never write them.
-HARNESS_INERT = ("README.md", "recording-env.json", "tools/")
+HARNESS_INERT = ("README.md", "tools/")
 HARNESS_INERT_RX = re.compile(r"test_[^/]*\.py")
 
 
@@ -2213,7 +2213,7 @@ def wrapper_selection(name, base_src, head_src, modules, imported):
     return calling(names) | canary, "%s, plus a canary case" % why
 
 
-def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapters=None):
+def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapters=None, stamps=None):
     """The cases `both` must run for a change to `paths` (repository-relative):
     (every, reasons, ids). `every` is True when a path the live Python side or the
     harness reads changed; otherwise `ids` are the cases whose directory holds a
@@ -2221,6 +2221,7 @@ def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapter
     cases a changed defects.toml entry lists, that still exist at the head.
     `defects` is (base register, head register), each merged (`_register_at`), when a
     file of the register (`defects/`, or the old `defects.toml`) changed;
+    `stamps` contains case ids whose recording entries or source changed;
     `adapters` maps a changed adapters/ path to (cases, why) from
     `adapter_selection`; a path it lacks, or maps to (None, why), affects every case."""
     harness = cases_rel.rsplit("/", 1)[0] + "/" if "/" in cases_rel else ""
@@ -2228,6 +2229,7 @@ def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapter
     adapters = adapters or {}
     every, ids, from_defects, by_entry, from_adapters = [], set(), set(), [], {}
     case_of = {d: d.rsplit("/", 1)[-1] for d in head_dirs}
+    from_stamps = set()
     for path in paths:
         if any(path.startswith(k) if k.endswith("/") else path == k for k in EVERY_CASE_INPUTS):
             every.append(path)
@@ -2258,6 +2260,9 @@ def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapter
         if path.startswith(harness + "adapters/"):
             every.append("%s (%s)" % (path, (adapters.get(path) or (None, "unknown"))[1]))
             continue
+        if path == harness + "recording-env.json" and stamps is not None:
+            from_stamps = stamps & set(case_of.values())
+            continue
         if harness and path.startswith(harness):
             rest = path[len(harness):]
             if not (rest in HARNESS_INERT or any(rest.startswith(k) for k in HARNESS_INERT if k.endswith("/"))
@@ -2266,12 +2271,14 @@ def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapter
     if every:
         return True, ["%s changes what every case runs" % p for p in every], sorted(case_of.values())
     reasons = ["%d case(s) whose own files changed" % len(ids)]
+    if from_stamps:
+        reasons.append("%d case(s) with changed recording stamps" % len(from_stamps))
     if by_entry:
         reasons.append("%d case(s) listed by the changed defect register entries %s" % (
             len(from_defects), ", ".join(map(str, by_entry))))
     for path, (chosen, why) in sorted(from_adapters.items()):
         reasons.append("%d function case(s) for %s (%s)" % (len(chosen), path, why))
-    return False, reasons, sorted(ids | from_defects | set().union(set(), *(c for c, _ in from_adapters.values())))
+    return False, reasons, sorted(ids | from_stamps | from_defects | set().union(set(), *(c for c, _ in from_adapters.values())))
 
 
 def changed_cases(target, base, head):
@@ -2324,7 +2331,13 @@ def changed_cases(target, base, head):
                     adapters[p] = registered
                     continue
             adapters[p] = adapter_selection(rest, base_src, head_src, modules, script_names, imports)
-    every, reasons, ids = select_changed(paths, cases_rel, head_dirs, base_dirs, defects, adapters)
+    stamps = None
+    manifest = harness + "recording-env.json"
+    if manifest in paths:
+        from recordings import changed_stamps
+
+        stamps = changed_stamps(_text_at(repo, base, manifest), _text_at(repo, head, manifest))
+    every, reasons, ids = select_changed(paths, cases_rel, head_dirs, base_dirs, defects, adapters, stamps)
     return every, reasons, ids, len(head_dirs)
 
 
@@ -2431,6 +2444,14 @@ def main(argv=None):
 
 
 def run_suite(command, target, cases, shard, jobs, require_rust, report, metadata, *, proof=False):
+    if not proof and os.environ.get("PARITY_BYTECODE") == "1":
+        from recordings import require_bytecode_proof
+
+        try:
+            require_bytecode_proof()
+        except (OSError, ValueError, TypeError, subprocess.SubprocessError) as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 2
     started = time.monotonic()
     bad, counts, norms, rows = False, {}, {}, []
     if proof:

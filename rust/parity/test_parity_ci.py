@@ -4,6 +4,7 @@ import contextlib
 import io
 import json
 import os
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,6 +13,7 @@ from unittest.mock import patch
 
 import parity
 import parity_ci
+import recordings
 from recordings import case_digest
 from test_fingerprint import example_fingerprint
 
@@ -70,6 +72,13 @@ class ParityCITest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unexpected"):
             verify(bad)
         bad = copy.deepcopy(reports)
+        first_id, second_id = first[0].id, second[0].id
+        for shard, old, new in (("1/2", first_id, second_id), ("2/2", second_id, first_id)):
+            del bad["check", shard][1][old]
+            bad["check", shard][1][new] = "PASS"
+        with self.assertRaisesRegex(ValueError, "check 1/2"):
+            verify(bad)
+        bad = copy.deepcopy(reports)
         bad["both", "1/2"][0]["live"][changed] = "unstamped"
         with self.assertRaisesRegex(ValueError, "live reasons differ"):
             verify(bad)
@@ -113,7 +122,7 @@ class ParityCITest(unittest.TestCase):
         control, warmed = self.reports(False), self.reports(True)
         with contextlib.redirect_stdout(io.StringIO()):
             parity_ci.compare_proof(control, warmed, self.cases)
-        for field in ("status", "python", "rust", "trees", "coverage", "mode", "fingerprint"):
+        for field in ("status", "python", "rust", "trees", "coverage", "mode", "fingerprint", "source"):
             with self.subTest(field=field):
                 bad = copy.deepcopy(warmed)
                 report, statuses = bad["both", "1/1"]
@@ -127,6 +136,8 @@ class ParityCITest(unittest.TestCase):
                     statuses.pop("alpha")
                 elif field == "mode":
                     report["bytecode"] = False
+                elif field == "source":
+                    report["source"] = dict(self.source, run_id="43")
                 else:
                     report["fingerprint"] = None
                 with self.assertRaises(ValueError):
@@ -176,3 +187,73 @@ class ParityCITest(unittest.TestCase):
             del os.environ["PYTHONPYCACHEPREFIX"]
             with self.assertRaisesRegex(parity.HarnessError, "requires a compiled"):
                 parity.run_side(case, "python")
+
+
+    def test_run_refuses_checked_out_head_different_from_github_sha(self):
+        with patch.object(parity_ci, "git", return_value="a" * 40):
+            with self.assertRaisesRegex(ValueError, "HEAD differs"):
+                parity_ci.run_source(self.temp, {"GITHUB_SHA": "b" * 40})
+
+    def test_bytecode_requires_green_proof_before_use(self):
+        target = self.cases[0].dir.parent
+        args = SimpleNamespace(shard=(1, 1), jobs=1, target=target, reports=self.temp / "reports",
+                               manifest=self.temp / "manifest.json", bytecode_proof=False)
+        proof = self.temp / "bytecode-proof.json"
+        args.manifest.write_text(json.dumps(recordings.EMPTY))
+
+        def git(*args):
+            subprocess.run(["git", "-C", str(self.temp), *args], check=True, capture_output=True)
+
+        def commit_proof():
+            git("add", proof.name)
+            git("-c", "user.name=Parity test", "-c", "user.email=test@example.invalid",
+                "commit", "-m", "proof fixture")
+
+        git("init")
+        with (patch.dict(os.environ, {"PARITY_BYTECODE": "1"}),
+              patch.object(recordings, "PROOF", proof),
+              patch.object(parity_ci.fingerprint, "probe", return_value=self.fingerprint),
+              patch.object(parity_ci, "prepare_bytecode") as prepare,
+              patch.object(parity, "run_suite", return_value=0) as suite):
+            with self.assertRaisesRegex(ValueError, "green bytecode proof"):
+                parity_ci.run_shard(args, self.cases, self.source, "sha1", set(), True)
+            prepare.assert_not_called()
+            suite.assert_not_called()
+            source = dict(self.source, event="workflow_dispatch")
+            proof.write_text(json.dumps({"source": source, "result": "failure"}))
+            commit_proof()
+            with self.assertRaisesRegex(ValueError, "green bytecode proof"):
+                parity_ci.run_shard(args, self.cases, self.source, "sha1", set(), True)
+            proof.write_text(json.dumps({"source": source, "result": "success"}))
+            with self.assertRaisesRegex(ValueError, "green bytecode proof"):
+                parity_ci.run_shard(args, self.cases, self.source, "sha1", set(), True)
+            commit_proof()
+            self.assertEqual(parity_ci.run_shard(args, self.cases, self.source, "sha1", set(), True), 0)
+            prepare.assert_called_once()
+
+    def test_verdict_and_shard_use_the_same_audit_override(self):
+        target = self.cases[0].dir.parent
+        args = SimpleNamespace(shard=(1, 1), jobs=1, target=target, reports=self.temp / "reports",
+                               manifest=self.temp / "manifest.json", bytecode_proof=False)
+        manifest = {"source": self.source, "fingerprints": {self.fingerprint["id"]: self.fingerprint["fields"]},
+                    "stamps": {case.id: {"fingerprint": self.fingerprint["id"], "digest": case_digest(case, "sha1")}
+                               for case in self.cases}}
+        args.manifest.write_text(json.dumps(manifest))
+        for case in self.cases:
+            parity.write_expected(case, parity.run_side(case, "python"))
+            manifest["stamps"][case.id]["digest"] = case_digest(case, "sha1")
+        args.manifest.write_text(json.dumps(manifest))
+        for status, reason in (("43", "audit-red"), ("unavailable", "audit-unavailable"),
+                               ("41", None), ("0", None)):
+            with (self.subTest(status=status), patch.dict(os.environ, {"PARITY_BYTECODE": "0"}),
+                  patch.object(parity_ci.fingerprint, "probe", return_value=self.fingerprint),
+                  contextlib.redirect_stdout(io.StringIO())):
+                audit = recordings.audit_reason(status, manifest)
+                self.assertEqual(audit, reason)
+                self.assertEqual(parity_ci.run_shard(args, self.cases, self.source, "sha1", set(), False,
+                                                    audit=audit), 0)
+                reports = parity_ci.read_reports(args.reports, 1, ("both", "check"), self.source)
+                self.assertEqual(reports["both", "1/1"][0]["live"],
+                                 {case.id: reason for case in self.cases} if reason else {})
+                self.assertEqual(parity_ci.verify_verdict(reports, self.cases, 1, manifest, "sha1", set(), False,
+                                                          audit=audit), bool(reason))

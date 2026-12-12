@@ -1,5 +1,4 @@
-# Reusable rust.yml runs under its caller's read-only token. Handle scheduled
-# failures in a separate workflow so only the issue job needs issues: write.
+# Read Actions and write issues in separate jobs so their tokens stay scoped.
 name: Rust parity alert
 
 on:
@@ -11,25 +10,60 @@ on:
 permissions: {}
 
 jobs:
-  file-issue:
+  diagnose:
     if: github.event.workflow_run.event == 'schedule' && github.event.workflow_run.conclusion != 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      summary: ${{ steps.jobs.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - name: Identify failed jobs
+        id: jobs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          summary="$(python3 rust/parity/actions_runs.py failed-jobs --run-id "$RUN_ID")"
+          echo "summary=$summary" >> "$GITHUB_OUTPUT"
+
+  file-issue:
+    needs: [diagnose]
+    if: always() && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.conclusion != 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: rust-parity-red-issue
+      cancel-in-progress: false
     permissions:
       issues: write
     steps:
       - name: File the scheduled failure
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RUN_ID: ${{ github.event.workflow_run.id }}
+          GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.event.workflow_run.html_url }}
+          SUMMARY: ${{ needs.diagnose.outputs.summary }}
         run: |
           gh label create rust-parity-red --repo "$GITHUB_REPOSITORY" --force \
-            --description "A scheduled Rust parity run failed"
-          title="Scheduled Rust parity failed ($RUN_ID)"
-          existing="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
-            --label rust-parity-red --json title --jq '.[].title')"
-          if ! grep -Fxq -- "$title" <<< "$existing"; then
+            --description "A scheduled Rust audit failed"
+          title="Scheduled Rust parity is red"
+          body="${SUMMARY:-Failed job details unavailable.}"$'\n\n'"Scheduled Rust run: $RUN_URL"
+          existing="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 100 \
+            --search "$title in:title" --json title,number \
+            --jq '.[] | select(.title == "Scheduled Rust parity is red") | .number')"
+          if [ -n "$existing" ]; then
+            issue="${existing%%$'\n'*}"
+            comments="$(gh issue view "$issue" --repo "$GITHUB_REPOSITORY" --json body,comments --jq '.body, .comments[].body')"
+            if ! grep -Fxq -- "Scheduled Rust run: $RUN_URL" <<< "$comments"; then
+              gh issue comment "$issue" --repo "$GITHUB_REPOSITORY" --body "$body"
+            fi
+          else
             gh issue create --repo "$GITHUB_REPOSITORY" --label rust-parity-red \
-              --title "$title" --body "Scheduled Rust parity run: $RUN_URL"
+              --title "$title" --body "$body"
           fi

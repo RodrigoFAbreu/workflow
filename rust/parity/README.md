@@ -101,7 +101,7 @@ successful full-mode runs with both reports from every shard.
 Every Rust parity run checks the whole corpus against the recorded outputs.
 On PRs and main pushes, a case can skip live `both` when its whole tree matches
 its stamp in `recording-env.json`, the shard fingerprint matches the stamp,
-and the PR diff leaves the case untouched. Unstamped cases, changed trees,
+and the PR or main-push diff leaves the case untouched. Unstamped cases, changed trees,
 fingerprint mismatches and touched cases run live. If fingerprint collection
 fails, or the shard's fingerprint matches no stamp, the shard runs its
 entire slice live. A diff that cannot be computed selects the full corpus.
@@ -109,7 +109,8 @@ The initial manifest is empty, so every case runs live until the first set
 of stamps lands.
 
 The fingerprint includes CPython version, build, resolved executable and
-stdlib directory, Git version, resolved executable and compression library,
+stdlib directory, site-packages paths and content digest, Git version,
+resolved executable, compression library and system configuration digest,
 runner image name and version, OS, kernel, architecture, locale, TZ and umask.
 It also includes digests of the frozen payload, installed scripts, adapters
 and wrappers, parity and its normalizers, shared fixtures, harness and gate
@@ -120,7 +121,8 @@ inputs, fixtures, and `expected/` and `expected-rust/` outputs.
 
 Each shard writes its fingerprint to both reports. The `both` report lists
 which cases ran live and their reasons. Verdict replays the selection from
-the manifest, PR merge diff and each shard's reported fingerprint. It checks
+the manifest, first-parent diff, shared audit result and each shard's
+reported fingerprint. It checks
 that `check` covered the whole corpus and `both` covered exactly the selected
 cases, each once on its assigned shard.
 
@@ -134,43 +136,46 @@ S1 shadow clock runs independently. The history replay found "no counter-example
 in 8 days of history (December 4-11), with the weekly full
 `both` as the safety net.
 
-The Rust port maintainer or orchestrator refreshes the stamps after the
-weekly audit or another full main run.
+Refreshing the stamps is routine after the weekly green audit. Changes to
+fingerprinted harness, CI or shard cost files invalidate every stamp until a
+new green full main run is stamped.
 
 1. Choose a completed green full run on `refs/heads/main` from a push,
    schedule or manual dispatch. For an on-demand run, dispatch `Rust` on main
-   with `force_full=true`. Note the run ID, head SHA and event.
-2. Download all the run's `parity-report-*` artifacts into an empty directory.
-   Reports are retained for seven days.
-3. In a clean worktree at the exact run SHA, run the stamping tool. For a
-   scheduled run, the commands are:
+   with `force_full=true`. Note the run ID and head SHA.
+2. In a clean worktree at the exact run SHA, run the stamping tool within
+   seven days, while the report artifacts are available. The tool uses
+   `GITHUB_TOKEN` or `gh auth` to verify the run and fetch its artifacts.
 
    ```bash
-   gh run download "$RUN_ID" -p 'parity-report-*' -D "$REPORTS"
-   python3 rust/parity/stamp_recordings.py "$REPORTS" --worktree "$WORKTREE" \
-     --run-id "$RUN_ID" --head-sha "$HEAD_SHA" --event schedule --ref refs/heads/main
+   python3 rust/parity/stamp_recordings.py --worktree "$WORKTREE" --run-id "$RUN_ID"
    python3 rust/parity/stamp_recordings.py --check --worktree "$WORKTREE"
    ```
 
-   Use `--event push` or `--event workflow_dispatch` for the other approved
-   events. The tool checks both commands covered the corpus and uses the
-   reported CI fingerprints. Only cases green in both commands get stamps.
-4. Commit the manifest in a `ci(rust): ...` PR. CI recomputes each stamped
-   tree digest and fingerprint ID. Remove the old stamp in any PR that
-   changes or deletes a stamped case. A re-recorded case runs live in that
-   PR and gets a new stamp only after a full green main run.
+   The tool verifies full coverage and issues stamps for cases green in
+   both commands. Use `--offline-reports` only with test fixtures.
+3. Commit the manifest in a `ci(rust): ...` PR. CI verifies the full source
+   run and recomputes each stamped tree digest and fingerprint ID.
+   Offline `--check` checks self-consistency only. On a PR and a main push,
+   added, changed or removed stamp entries and changes to their fingerprint
+   entries select the affected cases for live parity. A source change
+   selects all cases stamped under either source. Remove an old stamp when
+   changing or deleting a stamped case. A re-recorded case gets a new stamp
+   after the next full green main run.
 
-A red scheduled run opens an issue labelled `rust-parity-red`. The merge
-queue must refuse while any issue with that label is open. If both complete
-report sets are available from the failed run, the maintainer runs the same
-tool to remove stamps for red cases and commits the removals. The tool exits
-nonzero and issues zero new stamps. Re-run the full main audit after fixing
-the failures.
+CI runs every case live when a scheduled or explicit full main audit newer
+than the stamped source fails, or when the Actions audit lookup is unavailable.
+The override lasts until a newer green full main run is stamped. Each scheduled
+failure is recorded on the open “Scheduled Rust parity is red” issue with its
+run URL and the failed jobs. If both complete report sets are available from
+a failed run, the stamping tool can also remove the red cases' stamps.
+It exits nonzero and issues zero new stamps in that case.
 
 ### Python bytecode proof
 
 `PARITY_BYTECODE=1` enables precompiled bytecode for the parity shard driver.
-It defaults to off in CI. The driver compiles the standard library, installed
+It defaults to off in CI and requires a green proof in
+`rust/parity/bytecode-proof.json`. The driver compiles the standard library, installed
 scripts and adapters with that job's CPython at optimisation level zero and
 checked-hash invalidation. It gives the Python child a fresh job-local
 `PYTHONPYCACHEPREFIX` and keeps `PYTHONDONTWRITEBYTECODE=1`. Standard library
@@ -183,7 +188,10 @@ bytecode on using the same interpreter and runner. Verdict compares every
 case's status, tree digest and normalised output digests for Python and Rust,
 including streams, exit code and the file snapshot. It uses the declared
 exception category where a case specifies the `py-runtime-exception`
-normalizer. To compare downloaded reports offline, collect the
+normalizer. At the proof run's head SHA, record the successful comparison with
+`python3 rust/parity/stamp_recordings.py --record-bytecode-proof --run-id "$RUN_ID"`.
+The tool fetches the proof reports and repeats the comparison. Commit the
+resulting file before enabling bytecode. To compare downloaded reports offline, collect the
 `bytecode/both-*.json` files from both shards in `WARMED` and point `CONTROL`
 at the normal report directory. From a checkout of the tested corpus, run
 `python3 rust/parity/parity_ci.py compare CONTROL --warmed WARMED`.
@@ -191,10 +199,12 @@ at the normal report directory. From a checkout of the tested corpus, run
 ### What the PR diff touches
 
 `changed` (`EVERY_CASE_INPUTS` and `select_changed` in `parity.py`) selects,
-for the change HEAD^1..HEAD of the pull request's merge ref:
+for HEAD^1..HEAD on a pull request's merge ref or main push:
 
 - every case whose directory holds a changed file: `case.json`, `expected/`,
   `expected-rust/`, `input/`, anything. A deleted case is dropped.
+- every case with a changed stamp or referenced manifest fingerprint, and every
+  stamped case when the manifest source changes.
 - every case a changed defect register entry lists, before or after the change
   (an entry added, removed or edited), comparing the merged register
   (`defects/*.toml`, "One file per slice") of each revision. A register that

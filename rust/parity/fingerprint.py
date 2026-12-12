@@ -7,6 +7,7 @@ import os
 import platform
 import re
 import shutil
+import site
 import stat
 import subprocess
 import sys
@@ -25,7 +26,7 @@ INPUTS = {
     "fixtures": ("rust/parity/fixtures", "rust/parity/cases/_sio"),
     "harness_and_gate": (
         "rust/parity/fingerprint.py", "rust/parity/recordings.py",
-        "rust/parity/parity_ci.py", "rust/parity/stamp_recordings.py",
+        "rust/parity/parity_ci.py", "rust/parity/stamp_recordings.py", "rust/parity/actions_runs.py",
         "rust/parity/shard-costs.json", "rust/ci/affected_crates.py",
         ".github/workflows/rust.yml", ".github/workflows/ci.yml",
     ),
@@ -35,6 +36,7 @@ INPUTS = {
 FIELDS = {
     "python_version", "python_build", "python_executable", "python_stdlib",
     "git_version", "git_executable", "git_compression", "image_os", "image_version",
+    "git_system_config", "python_site_packages",
     "os", "kernel", "architecture", "locale", "tz", "umask", "rustc_version",
     *INPUTS,
 }
@@ -71,7 +73,12 @@ def git_entry(path, algorithm, *, ignore_bytecode=False):
         return b"120000", git_object("blob", os.fsencode(os.readlink(path)), algorithm)
     if stat.S_ISREG(mode):
         git_mode = b"100755" if mode & stat.S_IXUSR else b"100644"
-        return git_mode, git_object("blob", path.read_bytes(), algorithm)
+        with path.open("rb") as stream:
+            size = os.fstat(stream.fileno()).st_size
+            digest = hashlib.new(algorithm, f"blob {size}\0".encode("ascii"))
+            while chunk := stream.read(1024 * 1024):
+                digest.update(chunk)
+        return git_mode, digest.digest()
     if not stat.S_ISDIR(mode):
         raise ValueError(f"{path}: unsupported file type")
     entries = []
@@ -132,6 +139,34 @@ def git_compression(git):
     return f"{kind} {value}"
 
 
+def git_system_config(git):
+    env = dict(os.environ, LC_ALL="C")
+    proc = subprocess.run([git, "config", "--system", "--null", "--includes", "--list"],
+                          env=env, capture_output=True, timeout=30)
+    if proc.returncode == 0:
+        return hashlib.sha256(proc.stdout).hexdigest()
+    if proc.returncode == 128 and re.fullmatch(
+            rb"fatal: unable to read config file '[^\n]+': No such file or directory\n", proc.stderr):
+        return "absent"
+    raise ValueError("cannot read the system Git configuration")
+
+
+def python_site_packages():
+    locations = site.getsitepackages()
+    if site.ENABLE_USER_SITE:
+        locations.append(site.getusersitepackages())
+    paths = sorted({str(Path(path).resolve()) for path in locations})
+    existing = []
+    for path in paths:
+        try:
+            Path(path).stat()
+        except FileNotFoundError:
+            continue
+        existing.append(path)
+    return json.dumps({"paths": paths, "digest": input_digest(Path("/"), existing)},
+                      sort_keys=True, separators=(",", ":"))
+
+
 def runner_image():
     image, version = os.getenv("ImageOS"), os.getenv("ImageVersion")
     if image is None and version is None and os.getenv("GITHUB_ACTIONS") != "true":
@@ -157,6 +192,8 @@ def collect(repo=REPO):
         "git_version": output([git, "--version"]),
         "git_executable": git,
         "git_compression": git_compression(git),
+        "git_system_config": git_system_config(git),
+        "python_site_packages": python_site_packages(),
         "image_os": image,
         "image_version": version,
         "os": system.system,

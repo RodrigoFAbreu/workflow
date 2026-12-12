@@ -11,7 +11,8 @@ from pathlib import Path
 
 import fingerprint
 import parity
-from recordings import EMPTY, MANIFEST, SHA, case_digest, live_reasons, load_manifest, matches, read_json, require
+from recordings import (EMPTY, MANIFEST, SHA, audit_reason, case_digest, live_reasons,
+                        load_manifest, matches, read_json, require, require_bytecode_proof)
 
 GREEN = {"PASS", "DIVERGED"}
 STATUSES = GREEN | {"FAIL", "ERROR", "SKIP"}
@@ -33,7 +34,7 @@ def is_full(event, force_full, proof):
 
 
 def touched_cases(target, cases, event):
-    if event != "pull_request":
+    if event not in {"pull_request", "push"}:
         return set()
     try:
         _, reasons, ids, _ = parity.changed_cases(target, "HEAD^1", "HEAD")
@@ -67,19 +68,23 @@ def prepare_bytecode():
     os.environ["PYTHONPYCACHEPREFIX"] = str(prefix)
 
 
-def run_shard(args, cases, source, algorithm, touched, full):
+def run_shard(args, cases, source, algorithm, touched, full, *, audit=None, output=None):
     shard = args.shard
     cases = parity.select_shard(cases, shard)
     current = fingerprint.probe()
     manifest = load_for_selection(args.manifest)
-    live = live_reasons(cases, manifest, current, algorithm, touched=touched, force_full=full)
+    live = live_reasons(cases, manifest, current, algorithm, touched=touched, force_full=full, audit=audit)
     selected = [case for case in cases if case.id in live]
+    if output:
+        with output.open("a", encoding="utf-8") as stream:
+            print(f"full={str(len(selected) == len(cases)).lower()}", file=stream)
     bytecode = os.environ.get("PARITY_BYTECODE") == "1"
     if args.bytecode_proof:
         # Keep the control cold with respect to the bytecode cache.
         bytecode = False
         os.environ["PARITY_BYTECODE"] = "0"
     elif bytecode:
+        require_bytecode_proof()
         prepare_bytecode()
     print("live selection:", parity._counts(live.values()), flush=True)
     metadata = {"source": source, "fingerprint": current}
@@ -144,7 +149,7 @@ def read_reports(directory, shards, commands, source=None, *, ignore_check=False
         if key[0] == "both":
             live = report["live"]
             require(isinstance(live, dict) and live.keys() == statuses.keys() and all(
-                reason in {"unstamped", "digest", "fingerprint", "touched", "forced-full"}
+                reason in {"unstamped", "digest", "fingerprint", "touched", "forced-full", "audit-red", "audit-unavailable"}
                 for reason in live.values()
             ), f"{path}: invalid live reasons")
         reports[key] = report, statuses
@@ -174,7 +179,7 @@ def full_coverage(reports, cases, command, *, allow_red=False):
     return combined
 
 
-def verify_verdict(reports, cases, shards, manifest, algorithm, touched, full):
+def verify_verdict(reports, cases, shards, manifest, algorithm, touched, full, *, audit=None):
     full_coverage(reports, cases, "check")
     count = 0
     for i in range(1, shards + 1):
@@ -185,11 +190,12 @@ def verify_verdict(reports, cases, shards, manifest, algorithm, touched, full):
         owned = parity.select_shard(cases, (i, shards))
         require_coverage(check_statuses, owned, f"check {shard}")
         live = live_reasons(owned, manifest, both["fingerprint"], algorithm,
-                            touched=touched, force_full=full)
+                            touched=touched, force_full=full, audit=audit)
         require_coverage(live_statuses, [case for case in owned if case.id in live], f"both {shard}")
         require(both["live"] == live, f"{shard}: live reasons differ from selection")
         count += len(live)
     print(f"coverage: check ran all {len(cases)} cases, both ran exactly {count} selected cases")
+    return count == len(cases)
 
 
 def proof_outputs(reports, cases, bytecode):
@@ -236,6 +242,7 @@ def main(argv=None):
     parser.add_argument("--shard", type=parity.parse_shard)
     parser.add_argument("--shards", type=parity.positive_int, default=2)
     parser.add_argument("--jobs", type=parity.positive_int, default=1)
+    parser.add_argument("--audit", help="shared completed audit watermark")
     parser.add_argument("--force-full", action="store_true")
     parser.add_argument("--bytecode-proof", action="store_true")
     parser.add_argument("--warmed", type=Path, help="bytecode reports for compare")
@@ -251,15 +258,22 @@ def main(argv=None):
         algorithm = git(parity.REPO, "rev-parse", "--show-object-format")
         full = is_full(source["event"], args.force_full, args.bytecode_proof)
         touched = set() if full else touched_cases(args.target, cases, source["event"])
+        manifest = load_for_selection(args.manifest)
+        audit = audit_reason(args.audit, manifest)
+        output = Path(os.environ["GITHUB_OUTPUT"]) if os.getenv("GITHUB_OUTPUT") else None
         if args.command == "shard":
             require(args.shard is not None, "shard requires --shard I/N")
-            return run_shard(args, cases, source, algorithm, touched, full)
+            return run_shard(args, cases, source, algorithm, touched, full, audit=audit, output=output)
         reports = read_reports(args.reports, args.shards, ("both", "check"), source)
-        verify_verdict(reports, cases, args.shards, load_manifest(args.manifest), algorithm, touched, full)
+        complete = verify_verdict(reports, cases, args.shards, manifest, algorithm, touched, full, audit=audit)
         if args.bytecode_proof:
             require(args.warmed is not None, "bytecode proof requires --warmed")
             control = {key: value for key, value in reports.items() if key[0] == "both"}
             compare_proof(control, read_reports(args.warmed, args.shards, ("both",), source), cases)
+        if output:
+            with output.open("a", encoding="utf-8") as stream:
+                print(f"full={str(complete).lower()}", file=stream)
+                print(f"proof={str(args.bytecode_proof).lower()}", file=stream)
         return 0
     except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError, parity.HarnessError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

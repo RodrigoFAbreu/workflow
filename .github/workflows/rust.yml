@@ -7,7 +7,7 @@
 #   parity-shim   Builds once and uploads the binaries needed by the cases.
 #   parity        Two duration-weighted LPT shards. Each checks its whole
 #                 slice against the recordings and runs live both for cases
-#                 without a current stamp or touched by a PR. Each shard
+#                 without a current stamp or touched by a PR or push. Each shard
 #                 fingerprints its environment after setup. A new runner
 #                 image without matching stamps triggers full live parity.
 #                 Schedules and force_full dispatches run both everywhere.
@@ -61,13 +61,20 @@ env:
 
 jobs:
   changes:
+    permissions:
+      contents: read
+      actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
       any: ${{ steps.decide.outputs.any }}
       all: ${{ steps.decide.outputs.all }}
       packages: ${{ steps.decide.outputs.packages }}
+      audit: ${{ steps.audit.outputs.red }}
     steps:
+      - name: Record explicit full parity request
+        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && (inputs.force_full || inputs.bytecode_proof)
+        run: echo 'Full parity requested'
       # Two commits: on a pull request's merge ref, HEAD and its first parent, the base tip.
       - uses: actions/checkout@v4
         with:
@@ -96,7 +103,19 @@ jobs:
           print("packages=" + " ".join("-p " + c for c in data["crates"]))
           PY
 
+      - name: Read completed main parity audits
+        id: audit
+        if: steps.decide.outputs.any == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          red="$(python3 rust/parity/actions_runs.py audit)"
+          echo "red=$red" >> "$GITHUB_OUTPUT"
+
   checks:
+    permissions:
+      contents: read
+      actions: read
     needs: [changes]
     if: needs.changes.outputs.any == 'true'
     runs-on: ubuntu-latest
@@ -155,6 +174,8 @@ jobs:
         run: python3 -m unittest discover -s rust/parity -p 'test_*.py'
       - name: Validate recording stamps
         working-directory: .
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 rust/parity/stamp_recordings.py --check
 
   parity-shim:
@@ -247,18 +268,23 @@ jobs:
         working-directory: rust
         run: rustup toolchain install --profile minimal
       - name: Parity shard
+        id: shard
         env:
           SHARD: ${{ matrix.shard }}
           SHARDS: ${{ strategy.job-total }}
           FORCE_FULL: ${{ inputs.force_full }}
           BYTECODE_PROOF: ${{ inputs.bytecode_proof }}
+          AUDIT: ${{ needs.changes.outputs.audit }}
           PARITY_BYTECODE: "0"
         run: |
           flags=()
           if [ "$FORCE_FULL" = true ]; then flags+=(--force-full); fi
           if [ "$BYTECODE_PROOF" = true ]; then flags+=(--bytecode-proof); fi
           python3 rust/parity/parity_ci.py shard "$RUNNER_TEMP/parity-reports" \
-            --shard "$SHARD/$SHARDS" --jobs "$(nproc)" "${flags[@]}"
+            --shard "$SHARD/$SHARDS" --jobs "$(nproc)" --audit "$AUDIT" "${flags[@]}"
+      - name: Record full parity shard selection
+        if: always() && github.ref == 'refs/heads/main' && steps.shard.outputs.full == 'true'
+        run: echo 'Full shard selected'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -352,13 +378,21 @@ jobs:
           merge-multiple: true
           path: ${{ runner.temp }}/parity-reports
       - name: Verify parity coverage and proof
+        id: coverage
         if: needs.parity.result == 'success'
         env:
           FORCE_FULL: ${{ inputs.force_full }}
           BYTECODE_PROOF: ${{ inputs.bytecode_proof }}
+          AUDIT: ${{ needs.changes.outputs.audit }}
         run: |
           reports="$RUNNER_TEMP/parity-reports"
           flags=()
           if [ "$FORCE_FULL" = true ]; then flags+=(--force-full); fi
           if [ "$BYTECODE_PROOF" = true ]; then flags+=(--bytecode-proof --warmed "$reports/bytecode"); fi
-          python3 rust/parity/parity_ci.py verdict "$reports" "${flags[@]}"
+          python3 rust/parity/parity_ci.py verdict "$reports" --audit "$AUDIT" "${flags[@]}"
+      - name: Record verified full parity coverage
+        if: github.ref == 'refs/heads/main' && steps.coverage.outputs.full == 'true'
+        run: echo 'Full parity coverage verified'
+      - name: Record verified bytecode comparison
+        if: github.ref == 'refs/heads/main' && steps.coverage.outputs.proof == 'true'
+        run: echo 'Bytecode comparison verified'

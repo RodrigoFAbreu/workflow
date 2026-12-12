@@ -10,6 +10,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import actions_runs
 import parity
 import parity_ci
 import recordings
@@ -34,6 +35,8 @@ class RecordingTest(unittest.TestCase):
                 "id": cid, "kind": "cli",
                 "argv": {"python": ["{PYTHON}", "-c", "pass"], "rust": ["{PYTHON}", "-c", "pass"]},
             })
+        self.enterContext(patch.dict(os.environ, {"GITHUB_TOKEN": "", "GH_TOKEN": "",
+                                                 "GITHUB_REPOSITORY": "owner/repo"}))
         self.git("init", "--initial-branch=main", "--object-format=sha1")
         self.git("config", "user.email", "test@example.invalid")
         self.git("config", "user.name", "Parity test")
@@ -67,15 +70,18 @@ class RecordingTest(unittest.TestCase):
         for command in ("both", "check"):
             self.report(command, {"one": "PASS", "two": "PASS"})
 
-    def stamp(self, *, check=False, source=None, expected=0):
+    def stamp(self, *, check=False, source=None, expected=0, online=False, proof=False):
         source = source or self.source
         args = ["--worktree", str(self.repo)]
         if check:
             args += ["--check"]
         else:
-            args += [str(self.reports), "--shards", "1",
-                     "--run-id", source["run_id"], "--head-sha", source["head_sha"],
-                     "--event", source["event"], "--ref", source["ref"]]
+            args += ["--shards", "1", "--run-id", source["run_id"]]
+            if not online:
+                args += ["--offline-reports", str(self.reports), "--head-sha", source["head_sha"],
+                         "--event", source["event"], "--ref", source["ref"]]
+            if proof:
+                args += ["--record-bytecode-proof"]
         out = io.StringIO()
         with contextlib.redirect_stderr(out), contextlib.redirect_stdout(out):
             self.assertEqual(stamp_recordings.main(args), expected, out.getvalue())
@@ -114,6 +120,7 @@ class RecordingTest(unittest.TestCase):
         self.source["head_sha"] = self.git("rev-parse", "HEAD")
         self.reports_green()
         self.stamp()
+        self.commit()
         expected.write_text("after")
         self.commit()
         self.assertEqual(self.live(), {"one": "digest"})
@@ -250,3 +257,189 @@ class RecordingTest(unittest.TestCase):
             self.assertEqual(now["source"]["run_id"], prior["source"]["run_id"])
             self.assertEqual(now["stamps"], {"two": prior["stamps"]["two"]})
             self.assertEqual(self.live(), {"one": "unstamped"})
+
+
+    def run_metadata(self, source=None, **changes):
+        source = source or self.source
+        return {"id": int(source["run_id"]), "status": "completed", "conclusion": "success",
+                "head_branch": "main", "head_sha": source["head_sha"], "event": source["event"],
+                "repository": {"full_name": "owner/repo"}, "head_repository": {"full_name": "owner/repo"},
+                "path": actions_runs.RUST_PATH, **changes}
+
+    def mock_download(self, run_id, directory):
+        self.assertEqual(run_id, self.source["run_id"])
+        import shutil
+
+        shutil.copytree(self.reports, directory, dirs_exist_ok=True)
+
+    def test_p1_restored_stamp_runs_live_on_pr_and_push(self):
+        self.reports_green()
+        self.stamp()
+        good = recordings.load_manifest(self.path)
+        self.source["run_id"] = "43"
+        self.reports_green()
+        self.report("both", {"one": "FAIL", "two": "PASS"})
+        self.stamp(expected=1)
+        self.commit()
+        self.assertIn("self-consistency only", self.stamp(check=True))
+        self.write(self.path, good)
+        self.commit()
+        for event in ("pull_request", "push"):
+            touched = parity_ci.touched_cases(self.target, self.cases, event)
+            self.assertEqual(touched, {"one"})
+            self.assertEqual(self.live(touched=touched), {"one": "touched"})
+
+    def test_manifest_stamp_changes_and_fingerprint_table_edits_are_touched(self):
+        self.reports_green()
+        self.stamp()
+        self.commit()
+        current = recordings.load_manifest(self.path)
+        current["stamps"]["one"]["digest"] = "c" * 40
+        self.write(self.path, current)
+        self.commit()
+        self.assertEqual(parity_ci.touched_cases(self.target, self.cases, "push"), {"one"})
+        current["stamps"].pop("one")
+        self.write(self.path, current)
+        self.commit()
+        self.assertEqual(parity_ci.touched_cases(self.target, self.cases, "push"), {"one"})
+        current["fingerprints"][self.fingerprint["id"]]["python_build"] = "hand edit"
+        self.write(self.path, current)
+        self.commit()
+        self.assertEqual(parity_ci.touched_cases(self.target, self.cases, "pull_request"), {"two"})
+        current["source"]["run_id"] = "43"
+        self.write(self.path, current)
+        self.commit()
+        self.assertEqual(parity_ci.touched_cases(self.target, self.cases, "pull_request"), {"two"})
+
+    def test_p2_older_green_run_cannot_restore_revoked_case(self):
+        self.reports_green()
+        self.stamp()
+        old = copy.deepcopy(self.source)
+        self.source["run_id"] = "43"
+        self.reports_green()
+        self.report("both", {"one": "FAIL", "two": "PASS"})
+        self.stamp(expected=1)
+        failure = self.run_metadata(conclusion="failure")
+        self.source = copy.deepcopy(old)
+        self.reports_green()
+        def api(path, **params):
+            if path == "runs/42":
+                return self.run_metadata()
+            self.assertIn(path, {"workflows/rust.yml/runs", "workflows/ci.yml/runs"})
+            return {"workflow_runs": [failure] if params["event"] == "schedule" else []}
+        with (patch.object(actions_runs.Actions, "api", side_effect=api),
+              patch.object(actions_runs.Actions, "download_reports") as download):
+            self.assertIn("later red full main run", self.stamp(expected=1, online=True))
+            download.assert_not_called()
+        self.assertEqual(self.live(), {"one": "unstamped"})
+        self.source["run_id"] = "44"
+        self.reports_green()
+        self.stamp()
+        self.assertIn("older than the manifest", self.stamp(source=old, expected=1))
+
+    def test_p3_invented_source_is_refused_by_online_check(self):
+        self.reports_green()
+        self.stamp()
+        manifest = recordings.load_manifest(self.path)
+        manifest["source"].update(run_id="1", head_sha="a" * 40)
+        self.write(self.path, manifest)
+        self.assertIn("offline: self-consistency only", self.stamp(check=True))
+        with (patch.dict(os.environ, {"GITHUB_TOKEN": "mock"}),
+              patch.object(actions_runs.Actions, "api", side_effect=ValueError("HTTP 404")) as api):
+            self.assertIn("HTTP 404", self.stamp(check=True, expected=1))
+            api.assert_called_once_with("runs/1")
+
+    def test_online_check_authenticates_run_and_full_coverage(self):
+        self.reports_green()
+        self.stamp()
+        validated = [{"name": "rust / verdict", "steps": [
+            {"name": actions_runs.FULL_MARKER, "conclusion": "success"}]}]
+        with (patch.dict(os.environ, {"GITHUB_TOKEN": "mock"}),
+              patch.object(actions_runs.Actions, "api") as api,
+              patch.object(actions_runs.Actions, "jobs", return_value=validated) as jobs,
+              patch.object(actions_runs.Actions, "reported_full", return_value=False)):
+            api.return_value = self.run_metadata()
+            self.assertIn("Actions sources verified", self.stamp(check=True))
+            for changes, error in (
+                ({"status": "in_progress"}, "not completed"),
+                ({"head_sha": "a" * 40}, "head SHA"),
+                ({"event": "push"}, "event or ref"),
+                ({"event": "pull_request"}, "on main"),
+                ({"head_branch": "elsewhere"}, "on main"),
+                ({"head_repository": {"full_name": "fork/repo"}}, "this repository"),
+                ({"repository": {"full_name": "owner/other"}}, "this repository"),
+                ({"path": "other.yml"}, "Rust workflow"),
+                ({"conclusion": "failure"}, "did not succeed"),
+            ):
+                with self.subTest(changes=changes):
+                    api.return_value = self.run_metadata(**changes)
+                    self.assertIn(error, self.stamp(check=True, expected=1))
+            api.return_value = self.run_metadata()
+            jobs.return_value = []
+            self.assertIn("no evidence", self.stamp(check=True, expected=1))
+
+    def test_stamping_downloads_actions_reports_and_checks_agreement(self):
+        self.reports_green()
+        with (patch.object(actions_runs.Actions, "api", return_value=self.run_metadata()),
+              patch.object(actions_runs.Actions, "latest_red", return_value=0),
+              patch.object(actions_runs.Actions, "download_reports", side_effect=self.mock_download) as download):
+            self.assertIn("stamped 2 green cases", self.stamp(online=True))
+            download.assert_called_once()
+            self.report("check", {"one": "DIVERGED", "two": "PASS"})
+            self.assertIn("disagree on fingerprints or case outcomes", self.stamp(online=True, expected=1))
+            self.reports_green()
+            self.report("check", {"one": "PASS", "two": "PASS"}, fp=example_fingerprint("different"))
+            self.assertIn("disagree on fingerprints or case outcomes", self.stamp(online=True, expected=1))
+
+    def test_stamping_refuses_a_worktree_missing_a_committed_case(self):
+        for child in (self.target / "two").iterdir():
+            child.unlink()
+        (self.target / "two").rmdir()
+        for command in ("both", "check"):
+            self.report(command, {"one": "PASS"})
+        self.assertIn("worktree corpus differs from HEAD", self.stamp(expected=1))
+
+    def test_unknown_fingerprint_takes_precedence_over_unstamped(self):
+        self.reports_green()
+        self.stamp()
+        manifest = recordings.load_manifest(self.path)
+        manifest["stamps"].pop("two")
+        self.assertEqual(self.live(manifest=manifest, fp=example_fingerprint("new image")),
+                         {"one": "fingerprint", "two": "fingerprint"})
+
+    def test_unreferenced_fingerprint_is_rejected(self):
+        self.reports_green()
+        self.stamp()
+        manifest = recordings.load_manifest(self.path)
+        extra = example_fingerprint("unused")
+        manifest["fingerprints"][extra["id"]] = extra["fields"]
+        self.write(self.path, manifest)
+        self.assertIn("unreferenced fingerprint", self.stamp(check=True, expected=1))
+
+    def test_proof_writer_requires_completed_green_comparison_output(self):
+        self.source["event"] = "workflow_dispatch"
+        self.reports_green()
+        cold = recordings.read_json(self.reports / "both.json")
+        cold["trees"] = {case.id: recordings.case_digest(case, "sha1") for case in self.cases}
+        cold["outputs"] = {case.id: {"python": "a" * 64, "rust": "b" * 64} for case in self.cases}
+        self.write(self.reports / "both.json", cold)
+        warm = self.reports / "bytecode" / "both.json"
+        warm.parent.mkdir()
+        hot = copy.deepcopy(cold)
+        hot["bytecode"] = True
+        self.write(warm, hot)
+        jobs = [{"name": "verdict", "steps": [{"name": actions_runs.PROOF_MARKER, "conclusion": "success"}]}]
+        proof_path = self.path.with_name("bytecode-proof.json")
+        with (patch.object(actions_runs.Actions, "api", return_value=self.run_metadata()) as api,
+              patch.object(actions_runs.Actions, "jobs", return_value=jobs),
+              patch.object(actions_runs.Actions, "download_reports", side_effect=self.mock_download)):
+            hot["outputs"]["one"]["python"] = "c" * 64
+            self.write(warm, hot)
+            self.assertIn("bytecode differs", self.stamp(online=True, proof=True, expected=1))
+            self.assertFalse(proof_path.exists())
+            hot["outputs"]["one"]["python"] = "a" * 64
+            self.write(warm, hot)
+            self.assertIn("recorded green bytecode proof", self.stamp(online=True, proof=True))
+            self.assertEqual(recordings.read_json(proof_path), {"source": self.source, "result": "success"})
+            api.return_value = self.run_metadata(conclusion="failure")
+            self.assertIn("did not succeed", self.stamp(online=True, proof=True, expected=1))
