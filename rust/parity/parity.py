@@ -29,6 +29,7 @@ import base64
 import atexit
 import concurrent.futures
 import difflib
+import functools
 import hashlib
 import heapq
 import json
@@ -39,6 +40,7 @@ import shutil
 import subprocess
 import sys
 import sysconfig
+import tarfile
 import tempfile
 import time
 import tomllib
@@ -47,9 +49,10 @@ from pathlib import Path
 from statistics import median
 
 import fingerprint
+import oracle
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parent.parent  # the Python Workflow tree (this repository)
+REPO = HERE.parent.parent
 CASES_DIR = HERE / "cases"
 DEFECTS_DIR = HERE / "defects"  # the defect register, one file per slice (README.md, "Defect register")
 DEFECTS_FILE = None  # a single register file to read instead of DEFECTS_DIR (the self-tests use one)
@@ -61,6 +64,20 @@ FIXED_DATE = "2000-01-01T00:00:00+0000"
 
 class HarnessError(Exception):
     pass
+
+
+@functools.lru_cache(maxsize=1)
+def _verified_scripts(cache):
+    return oracle.ensure(cache=cache)
+
+
+def python_scripts():
+    try:
+        if oracle.python_tree_mode() == "repo":
+            return REPO / "scripts"
+        return _verified_scripts(oracle.cache_root())
+    except (OSError, ValueError, tarfile.TarError) as exc:
+        raise HarnessError(f"parity oracle: {exc}") from exc
 
 
 # --------------------------------------------------------------------- cases
@@ -123,7 +140,7 @@ class Case:
             argv = s.get("argv", {}).get(side)
             if argv is None:
                 return None
-            return substitute_shas([expand(a) for a in argv], shas), substitute_shas(self.stdin, shas).encode("utf-8")
+            return substitute_shas([expand(a, side=side) for a in argv], shas), substitute_shas(self.stdin, shas).encode("utf-8")
         fn = s.get("function", {})
         body = {"args": substitute_shas(s.get("args", []), shas),
                 "kwargs": substitute_shas(s.get("kwargs", {}), shas)}
@@ -131,7 +148,7 @@ class Case:
             body = expand_parity(body)
         if side == "python":
             argv = [expand("{PYTHON}"), str(HERE / "adapters" / "py_call.py"),
-                    "--path", str(REPO / "scripts"), "--path", str(HERE / "adapters"), fn["python"]]
+                    "--path", str(python_scripts()), "--path", str(HERE / "adapters"), fn["python"]]
             return argv, json.dumps(body).encode("utf-8")
         shim = fn.get("rust_shim")
         if shim is None:
@@ -364,9 +381,11 @@ def sha_labels(built):
     return labels
 
 
-def expand(arg):
+def expand(arg, *, side="rust"):
+    if "{WF}" in arg:
+        root = python_scripts().parent if side == "python" else REPO
+        arg = arg.replace("{WF}", str(root))
     return (arg.replace("{PYTHON}", sys.executable)
-               .replace("{WF}", str(REPO))
                .replace("{PARITY}", str(HERE))
                .replace("{RUST_TARGET}", os.environ.get("PARITY_RUST_TARGET", str(REPO / "rust" / "target" / "debug"))))
 
@@ -1669,7 +1688,7 @@ def cmd_binaries(args):
 #: every path in it runs every case except the cases' own files, the register's (defects/)
 #: entries, adapters/ modules (`adapter_selection`), recording stamps and HARNESS_INERT.
 EVERY_CASE_INPUTS = (
-    "scripts/",                            # the installed Python the live side runs ({WF}/scripts)
+    "rust/parity/oracle.json",             # the published Python the live side runs
     "rust/crates/workflow-pyast/tools/gen_parity_cases.py",  # writes the pyast-* cases
     ".github/workflows/rust.yml",          # the Python version, the runner and the shard commands
 )
@@ -2096,7 +2115,7 @@ def adapter_selection(path_rest, base_src, head_src, modules, script_names, impo
     process (sys.path), so only a module of its own, `<m>.py`, narrows: py_call
     imports it only for a case whose `function.python` names it. A deleted file,
     anything but a top-level .py file, and a module that could shadow another (a
-    standard library module or one of scripts/) affect every case. A new module
+    standard library module or one in the oracle) affect every case. A new module
     affects its own cases. A changed module affects its cases calling a name it
     appends (`appended_names`) plus one canary case of the module (the append must
     not break the module's import) when the change only appends, and otherwise all
@@ -2334,7 +2353,8 @@ def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapter
 def changed_cases(target, base, head):
     """(every, reasons, ids, corpus size): `select_changed` for the change from the
     revision `base` to `head` of the git work tree holding the cases directory
-    `target`, every input read from those two revisions (never the work tree)."""
+    `target`. Git inputs come from those revisions. Adapter shadowing checks
+    use the configured Python oracle."""
     target = Path(target).resolve()
     if not target.is_dir():
         raise HarnessError("no such directory: %s" % target)
@@ -2351,10 +2371,9 @@ def changed_cases(target, base, head):
     if any(p == harness + "defects.toml" or p.startswith(harness + "defects/") for p in paths):
         defects = (_register_at(repo, base, harness), _register_at(repo, head, harness))
     adapters, changed_adapters = {}, [p for p in paths if p.startswith(harness + "adapters/")]
-    if changed_adapters:
+    if changed_adapters and "rust/parity/oracle.json" not in paths:
         modules = _wrapper_modules_at(repo, head, head_dirs)
-        scripts = _git_out(repo, "ls-tree", "-z", "--name-only", head, "--", "scripts/")
-        script_names = {Path(p).name.split(".")[0] for p in scripts.decode("utf-8", "surrogateescape").split("\0") if p}
+        script_names = {p.name.split(".")[0] for p in python_scripts().iterdir()}
         listed = _git_out(repo, "ls-tree", "-z", "--name-only", head, "--", harness + "adapters/")
         imports = adapter_imports({
             Path(p).name[:-3]: _text_at(repo, head, p)
@@ -2485,6 +2504,8 @@ def main(argv=None):
             cases = select_listed(cases, read_cases_from(args.cases_from), args.cases_from, args.target)
             print("--cases-from %s: %d case(s)" % (args.cases_from, len(cases)))
         cases = select_shard(cases, args.shard)
+        if args.command in ("both", "record") or (args.command == "check" and any(c.divergence for c in cases)):
+            python_scripts()
     except HarnessError as exc:
         print("ERROR: %s" % exc, file=sys.stderr)
         return 2
