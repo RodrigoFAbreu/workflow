@@ -1,0 +1,61 @@
+{
+  "id": "fg1-wmifwi-binding-other-item",
+  "kind": "function",
+  "description": "binding-other-item",
+  "function": {
+    "python": "parity_wrappers.fg1_write_manifest_with_verified_identifiers_implementation_stage_for_work_item",
+    "rust_op": "fg1.write_manifest_with_verified_identifiers_implementation_stage_for_work_item",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "v0"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n",
+          "src/app.txt": "app\n"
+        },
+        "message": "c0\n",
+        "tag": "v0"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "docs/plan.md": "# Plan (Revision 3)\n\nbody\n",
+          "docs/registry.json": "{\n  \"work_item_id\": \"wi\",\n  \"plan_revision\": 3\n}\n",
+          "docs/mapping.json": "{\n  \"work_item_id\": \"wi\"\n}\n",
+          "docs/ai-workflow/registry/wi-artifacts.json": "{\n  \"work_item_id\": \"wi\",\n  \"schema_version\": 2,\n  \"plan_stage\": {\n    \"protected_paths\": [\n      \"docs/plan.md\",\n      \"docs/registry.json\",\n      \"docs/mapping.json\"\n    ],\n    \"excluded_paths\": {\n      \"docs/ai-workflow/WORKFLOW_STATE.json\": \"state\",\n      \"docs/other.md\": \"other\"\n    },\n    \"excluded_prefixes\": {\n      \"docs/ai-workflow/registry/\": \"declarations\",\n      \".ai-review/\": \"bundles\",\n      \"src/\": \"product\"\n    }\n  },\n  \"implementation_stage\": {\n    \"protected_paths\": {\n      \"src/a.py\": \"code\"\n    },\n    \"protected_prefixes\": {\n      \"src/\": \"code\"\n    },\n    \"excluded_paths\": {\n      \"docs/x.md\": \"doc\"\n    },\n    \"excluded_prefixes\": {\n      \"docs/\": \"docs\",\n      \".ai-review/\": \"bundles\"\n    }\n  }\n}\n",
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"active_work_item_id\": \"wi\",\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_id\": \"wi\",\n      \"work_item_type\": \"process\",\n      \"plan_path\": \"docs/plan.md\",\n      \"registry_path\": \"docs/registry.json\",\n      \"mapping_path\": \"docs/mapping.json\",\n      \"base_commit\": \"v0\",\n      \"implementation_revision\": 2,\n      \"reviewed_implementation_head\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n    }\n  }\n}\n"
+        },
+        "message": "c1\n"
+      },
+      {
+        "id": "c2",
+        "files": {
+          "src/a.py": "print(1)\n"
+        },
+        "message": "c2\n"
+      }
+    ],
+    "checkout": "main",
+    "untracked": {
+      ".ai-review/wi/current/REVIEW_REQUEST.md": "# Review request\n\nreview_content_id: 0b8a30c066f879d4e3d9619bddf68db850d0070f155c07702f12cc82c4113e1d\n",
+      ".ai-review/wi/current/PLAN.md": "# Plan (Revision 3)\n\nbody\n",
+      ".ai-review/wi/current/DIFF.patch": "diff --git a/src/a.py b/src/a.py\n",
+      ".ai-review/wi/current/TEST_RESULTS.md": "all green\n",
+      ".ai-review/wi/current/IMPLEMENTATION_SUMMARY.md": "implementation_revision: 2\n",
+      ".ai-review/wi/current/MANIFEST.md": "# Bundle Manifest\n\nstage: implementation\nwork_item_id: other\n"
+    }
+  }
+}
