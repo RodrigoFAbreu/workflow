@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -126,10 +127,10 @@ class ForgeGuardTest(unittest.TestCase):
         self.assertIn(b"no ./.fake-gh behaviour file", proc.stderr)
 
     def test_wrapper_refuses_a_spawning_call_without_a_path(self):
-        sys.path.insert(0, str(HERE / "adapters"))
-        sys.path.insert(0, str(HERE.parents[1] / "scripts"))
-        import parity_wrappers  # noqa: F401  (the registry imports the slice module)
-        from wrappers import fg
+        with (patch.object(sys, "path", [str(parity.python_scripts()), str(HERE / "adapters"), *sys.path]),
+              patch.object(sys, "dont_write_bytecode", True)):
+            import parity_wrappers  # noqa: F401  (the registry imports the slice module)
+            from wrappers import fg
         for op in sorted(SPAWNING):
             with self.assertRaises(SystemExit):
                 fg._fg_prepare(op, None, {})

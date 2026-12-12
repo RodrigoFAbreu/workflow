@@ -6,10 +6,11 @@ import sys
 import unittest
 from pathlib import Path
 
+import parity
+
 HERE = Path(__file__).resolve().parent
 ADAPTERS = HERE / "adapters"
 WRAPPERS = ADAPTERS / "wrappers"
-REPO = HERE.parent.parent
 
 #: The slice modules Refactor B2 split `parity_wrappers.py` into, in the registry's order.
 B2_SLICES = (
@@ -339,7 +340,7 @@ class RegistryTest(unittest.TestCase):
                 if not name.startswith("_"):
                     expected[name] = "wrappers." + path.stem
         import json
-        out = subprocess.run([sys.executable, "-c", code, str(REPO / "scripts"), str(ADAPTERS), json.dumps(sorted(expected))],
+        out = subprocess.run([sys.executable, "-B", "-c", code, str(parity.python_scripts()), str(ADAPTERS), json.dumps(sorted(expected))],
                              capture_output=True, text=True, cwd=str(HERE))
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertEqual(json.loads(out.stdout), expected)

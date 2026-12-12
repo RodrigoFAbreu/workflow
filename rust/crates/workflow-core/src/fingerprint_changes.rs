@@ -1,8 +1,8 @@
 //! The reviewer's changes file and the stage baseline reader of `workflow_fingerprint.py` (slice
 //! FG2): `write_changes_since_review` and the two stage builders it runs, the plan-pin and
 //! implementation diffs, `read_stage_baseline` and its checked body, and the pin-sourced plan-stage
-//! manifest and `review_content_id` (`_snapshot_pin` and the two `*_from_pin` functions; the third
-//! of the trio, `refresh_files_copy_from_pin`, was ported with the pin in step 2b-ii).
+//! manifest and `review_content_id` (`_snapshot_pin` and the two `*_from_pin` functions) are in
+//! [`crate::fingerprint_from_pin`], shared with slice FG1's writer.
 //!
 //! Every function names the Python function it ports (`scripts/workflow_fingerprint.py` of Workflow
 //! 2.29.22 on CPython 3.14). Git runs through the 4a seam ([`crate::git`]) with the argv, the
@@ -18,44 +18,41 @@
 
 use std::io::Write;
 use std::os::unix::ffi::OsStrExt;
-use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 
 use serde_json::{Map, Value};
 
 use crate::errors::WorkflowError;
 use crate::fingerprint::{
-    artifacts_path_for_work_item, canonical_json, render_changes_since_review,
-    stage_baseline_known_to_state, validate_work_item_id, validate_work_item_type, ChangesSection,
+    artifacts_path_for_work_item, render_changes_since_review, stage_baseline_known_to_state,
+    validate_work_item_id, validate_work_item_type, ChangesSection,
 };
 use crate::fingerprint_constants as c;
+use crate::fingerprint_finalize::consumed_plan_review_content_ids_of;
+use crate::fingerprint_from_pin::compute_review_content_id_plan_stage_from_pin;
 use crate::fingerprint_git::{
     builtin, classify_implementation_mapping,
     compute_review_content_id_implementation_stage_at_commit,
     load_implementation_stage_classification, load_workflow_state_work_items, loads_value,
-    ImplementationClassification, R,
+    ImplementationClassification, PlanClassification, R,
 };
 use crate::fingerprint_manifest::{
     read_manifest_binding_fields, read_manifest_identifiers, read_plan_stage_manifest_fields,
 };
 use crate::fingerprint_staging::{pin_files, previous_findings_text};
 use crate::git::{run_text, GitEnv, GitRunner};
-use crate::git_fingerprint::{
-    core_file_mode_enabled, pinned_git_diff, read_bytes_at_source, resolve_base_value,
-};
+use crate::git_fingerprint::{pinned_git_diff, read_bytes_at_source};
 use crate::git_transitions_5c::discover_bundle_generation_record_commits;
-use crate::pure_state::verifier::git_blob_sha1;
-use crate::pyfmt::digest::sha256_hex;
-use crate::pyfmt::ops::{py_get, py_iter, py_sorted, py_subscript, PyDict};
+use crate::pyfmt::ops::{py_get, py_subscript, PyDict};
 use crate::pyfmt::os::{
     path_text, py_is_dir, py_is_file, py_is_symlink, py_join, py_normalize, py_parent, py_realpath,
     read_bytes, read_text, read_text_replace, unlink_missing_ok, write_bytes, ReadTextFail,
 };
-use crate::pyfmt::setorder::{frozenset_of, OrderedSet};
-use crate::pyfmt::{is_space, py_eq, py_repr_value, py_str_value, py_truthy, py_type_name};
+use crate::pyfmt::setorder::frozenset_of;
+use crate::pyfmt::{is_space, py_eq, py_repr_value, py_str_value, py_truthy};
 use crate::pyjson::loads;
 use crate::temp::{SystemTempRoot, TempRoot};
-use crate::wferr::{os_error_for_path, Error};
+use crate::wferr::Error;
 
 const STATE_REL: &str = "docs/ai-workflow/WORKFLOW_STATE.json";
 const PLAN_ROLE: &str = "MANUAL_EXTERNAL_PLAN_REVIEW";
@@ -122,147 +119,6 @@ fn read_str(path: &Path) -> R<String> {
         ReadTextFail::Os(f) => Error::Workflow(f.exception(path)),
         ReadTextFail::Decode(e) => builtin("UnicodeDecodeError", e.to_string()),
     })
-}
-
-// ---------------------------------------------------------------------------------------------
-// The pin-sourced plan-stage manifest and review_content_id
-// ---------------------------------------------------------------------------------------------
-
-/// `{"exists", "mode", "blob"}`.
-fn snapshot(exists: bool, mode: Option<&str>, blob: Option<String>) -> Value {
-    let mut m = Map::new();
-    m.insert("exists".into(), Value::Bool(exists));
-    m.insert(
-        "mode".into(),
-        mode.map_or(Value::Null, |s| Value::String(s.into())),
-    );
-    m.insert("blob".into(), blob.map_or(Value::Null, Value::String));
-    Value::Object(m)
-}
-
-/// `_snapshot_pin(repo_root, pin_dir, rel_path)` (workflow_fingerprint.py:2662): the pinned copy
-/// of one path. Anything `is_file()` denies (absent, a directory, a dangling link) is
-/// `exists: false`; a link to a file is read through. The mode is `100755` only when git honours
-/// the executable bit (asked of git first) and the owner-execute bit is set; the blob is
-/// computed here, never by git. `rel_path` is any decoded value: `pin_dir / rel_path` is a
-/// `TypeError` for anything but a `str`.
-pub fn snapshot_pin(
-    git: &dyn GitRunner,
-    repo_root: &Path,
-    pin_dir: &Path,
-    rel_path: &Value,
-) -> R<Value> {
-    let Value::String(rel) = rel_path else {
-        return Err(builtin(
-            "TypeError",
-            format!(
-                "unsupported operand type(s) for /: 'PosixPath' and '{}'",
-                py_type_name(rel_path)
-            ),
-        ));
-    };
-    let abs_path = py_join(pin_dir, Path::new(rel));
-    if !py_is_file(&abs_path) {
-        return Ok(snapshot(false, None, None));
-    }
-    let executable = core_file_mode_enabled(git, repo_root)? && {
-        let meta = std::fs::metadata(py_normalize(&abs_path))
-            .map_err(|e| os_error_for_path(&e, &path_text(&abs_path)))?;
-        meta.mode() & 0o100 != 0
-    };
-    let mode = if executable { "100755" } else { "100644" };
-    let data = read_bytes(&abs_path).map_err(|f| Error::Workflow(f.exception(&abs_path)))?;
-    Ok(snapshot(true, Some(mode), Some(git_blob_sha1(&data))))
-}
-
-/// `compute_review_content_manifest_plan_stage_from_pin(repo_root, pin_dir, protected)`
-/// (workflow_fingerprint.py:2678): one `{path, exists, mode, blob}` entry per protected path, in
-/// `sorted()` order, read from the pin; a path the pin lacks is `AbsentProtectedPathError`.
-pub fn compute_review_content_manifest_plan_stage_from_pin(
-    git: &dyn GitRunner,
-    repo_root: &Path,
-    pin_dir: &Path,
-    protected: &OrderedSet,
-) -> R<Vec<Value>> {
-    let mut manifest = Vec::new();
-    for path in py_sorted(&protected.order())? {
-        let entry = snapshot_pin(git, repo_root, pin_dir, &path)?;
-        if entry.get("exists") != Some(&Value::Bool(true)) {
-            // `_snapshot_pin` raised for anything but a `str`
-            return Err(Error::workflow(
-                "AbsentProtectedPathError",
-                py_str_value(&path),
-            ));
-        }
-        let mut item = Map::new();
-        item.insert("path".into(), path);
-        if let Value::Object(fields) = entry {
-            item.extend(fields);
-        }
-        manifest.push(Value::Object(item));
-    }
-    Ok(manifest)
-}
-
-/// The plan-stage classification a `*_from_pin` call takes: `frozenset(protected)` and the two
-/// read-only dicts, unvalidated (any hashable member or key).
-#[derive(Debug, Clone)]
-pub struct PinClassification {
-    pub protected: OrderedSet,
-    pub excluded_paths: PyDict,
-    pub excluded_prefixes: PyDict,
-}
-
-/// `compute_review_content_id_plan_stage_from_pin(repo_root, pin_dir, base, work_item_type,
-/// work_item_id, plan_revision, protected, excluded_paths, excluded_prefixes)`
-/// (workflow_fingerprint.py:2694): the digest and projection of the plan stage as the pin holds
-/// it. The id and the type are validated first, then `base` resolved, then the manifest read
-/// (no classification of changed paths and no work-item naming of its errors), then the three
-/// lists sorted.
-#[allow(clippy::too_many_arguments)]
-pub fn compute_review_content_id_plan_stage_from_pin(
-    git: &dyn GitRunner,
-    repo_root: &Path,
-    pin_dir: &Path,
-    base: &Value,
-    work_item_type: &Value,
-    work_item_id: &Value,
-    plan_revision: &Value,
-    class: &PinClassification,
-) -> R<(String, Value)> {
-    validate_work_item_id(work_item_id)?;
-    validate_work_item_type(work_item_type)?;
-    let base_full = resolve_base_value(git, repo_root, base)?;
-    let manifest = compute_review_content_manifest_plan_stage_from_pin(
-        git,
-        repo_root,
-        pin_dir,
-        &class.protected,
-    )?;
-    let mut projection = Map::new();
-    projection.insert("stage".into(), "plan".into());
-    projection.insert("work_item_type".into(), work_item_type.clone());
-    projection.insert("work_item_id".into(), work_item_id.clone());
-    projection.insert("plan_revision".into(), plan_revision.clone());
-    projection.insert("base_commit".into(), Value::String(base_full));
-    projection.insert("reviewed_implementation_head".into(), Value::Null);
-    projection.insert("review_content_manifest".into(), Value::Array(manifest));
-    projection.insert(
-        "protected_paths".into(),
-        Value::Array(py_sorted(&class.protected.order())?),
-    );
-    projection.insert(
-        "excluded_paths".into(),
-        Value::Array(py_sorted(&class.excluded_paths.keys())?),
-    );
-    projection.insert(
-        "excluded_prefixes".into(),
-        Value::Array(py_sorted(&class.excluded_prefixes.keys())?),
-    );
-    let projection = Value::Object(projection);
-    let bytes = canonical_json(&projection)
-        .map_err(|e| Error::Workflow(WorkflowError::from_json_error(&e)))?;
-    Ok((sha256_hex(&bytes), projection))
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -434,7 +290,7 @@ pub fn read_stage_baseline_checked(
     let recomputed = if stage == "plan" {
         let dir = py_join(&role_dir, Path::new("pin"));
         pin_files(&dir)?;
-        let class = PinClassification {
+        let class = PlanClassification {
             protected: frozenset_of(&classification["protected_paths"])?,
             excluded_paths: PyDict::of(&classification["excluded_paths"])?,
             excluded_prefixes: PyDict::of(&classification["excluded_prefixes"])?,
@@ -593,8 +449,14 @@ pub fn plan_pin_diff(git: &dyn GitRunner, old_pin_dir: &Path, new_pin_dir: &Path
         }
         Ok(diff)
     })();
-    let _ = std::fs::remove_dir_all(&tmp);
-    result
+    // `TemporaryDirectory.__exit__` runs `cleanup()`, which raises what the removal raises (a
+    // vanished tree is tolerated); its exception replaces the body's.
+    match std::fs::remove_dir_all(&tmp) {
+        Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(Error::Workflow(
+            crate::pyfmt::os::oserror(&e, Some(&tmp), None),
+        )),
+        _ => result,
+    }
 }
 
 /// `_implementation_diff(repo_root, old_head, old_sets, new_sets)` (workflow_fingerprint.py:3682):
@@ -703,36 +565,6 @@ fn preamble_id(data: &[u8]) -> Option<&str> {
         let hex = std::str::from_utf8(hex).ok()?;
         is_hex(hex, 64).then_some(hex)
     })
-}
-
-/// The union `_consumed_plan_review_content_ids_of(repo_root, work_item_id)` reads: the durable
-/// `consumed_plan_review_content_ids` list (its `str` members) and the `plan_review_binding`
-/// slot's consumed id. Ported here for `_plan_stage_changes`, its one caller in this slice.
-fn consumed_plan_review_content_ids_of(
-    git: &dyn GitRunner,
-    repo_root: &Path,
-    work_item_id: &str,
-) -> R<Vec<String>> {
-    let (work_items, _active) = load_workflow_state_work_items(git, repo_root, None)?;
-    let work_item = py_get(&work_items, work_item_id)?;
-    let mut ids = Vec::new();
-    if let Some(list) = get_or_empty(work_item, "consumed_plan_review_content_ids")? {
-        if py_truthy(list) {
-            for v in py_iter(list)? {
-                if let Value::String(s) = v {
-                    ids.push(s);
-                }
-            }
-        }
-    }
-    if let Some(Value::Object(binding)) = get_or_empty(work_item, "plan_review_binding")? {
-        if let Some(Value::Object(consumed)) = binding.get("consumed") {
-            if let Some(Value::String(id)) = consumed.get("review_content_id") {
-                ids.push(id.clone());
-            }
-        }
-    }
-    Ok(ids)
 }
 
 fn field_str<'a>(fields: &'a Value, key: &str) -> &'a Value {

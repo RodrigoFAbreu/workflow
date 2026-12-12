@@ -807,6 +807,11 @@ def gen_plan_stage():
         return files
 
     emit("both-sections", full)
+    # A pin file whose name is not UTF-8 refuses the whole call (D-007); a stale file already at out_path stays.
+    nonutf8 = variant(out="stale\n")
+    nonutf8[(SPIN + "/docs/").encode() + b"\xff.md"] = "2\n"
+    emit("nonutf8-staging", nonutf8,
+         kinds=("write",), defect="DIV-FG2-PIN-NONUTF8")
     emit("new-manifest-absent", variant(new=None))
     emit("new-manifest-implementation", variant(new=plan_manifest(R2, stage="implementation")))
     emit("new-manifest-other-item", variant(new=plan_manifest(R2, wi="other")))

@@ -47,7 +47,7 @@ class AffectedCratesTest(unittest.TestCase):
         for path in ("rust/Cargo.toml", "rust/Cargo.lock", "rust/rust-toolchain.toml",
                      "rust/deny.toml", "rust/rustfmt.toml", "rust/clippy.toml",
                      "rust/.cargo/config.toml", "rust/ci/affected_crates.py",
-                     "rust/parity/parity.py", "rust/coverage/ledger.py",
+                     "rust/parity/parity.py", "rust/parity/oracle.json", "rust/coverage/ledger.py",
                      "rust/shadow/test_shadow.py", ".github/workflows/rust.yml"):
             with self.subTest(path=path):
                 self.assertEqual(self.run_for(path), {"crates": ALL, "all": True})
@@ -64,10 +64,8 @@ class AffectedCratesTest(unittest.TestCase):
                          {"crates": [], "all": False})
 
     def test_the_python_trees_the_rust_tests_read_select_their_readers(self):
-        # The installed scripts/ is the one tree the Rust tests, generators and harness read:
-        # workflow-core's gate_policy_tables test regenerates from it and must run (and with it
-        # every crate that depends on workflow-core, and the parity corpus). The release source
-        # payload/scripts/ is read by nothing under rust/, so it selects nothing.
+        # workflow-core's gate_policy_tables test regenerates from the installed scripts/.
+        # The release source payload/scripts/ has no direct crate readers.
         # workflow-core and every crate that depends on it, directly or not; a crate that
         # does not depend on workflow-core (workflow-pyast) is untouched.
         readers = {"workflow-core"}

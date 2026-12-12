@@ -15,30 +15,33 @@ import sysconfig
 import time
 from pathlib import Path
 
+import oracle
+
 REPO = Path(__file__).resolve().parents[2]
 CHILD_LOCALE = "C.UTF-8"
 CHILD_TZ = "UTC"
 INPUTS = {
     "payload": ("payload",),
-    "scripts": ("scripts",),
     "parity_and_normalizers": ("rust/parity/parity.py",),
     "adapters_and_wrappers": ("rust/parity/adapters",),
     "fixtures": ("rust/parity/fixtures", "rust/parity/cases/_sio"),
     "harness_and_gate": (
         "rust/parity/fingerprint.py", "rust/parity/recordings.py",
         "rust/parity/parity_ci.py", "rust/parity/stamp_recordings.py", "rust/parity/actions_runs.py",
+        "rust/parity/oracle.py", "rust/parity/oracle.json",
         "rust/parity/shard-costs.json", "rust/ci/affected_crates.py",
         ".github/workflows/rust.yml", ".github/workflows/ci.yml",
     ),
     "defects": ("rust/parity/defects",),
     "rust_toolchain": ("rust/rust-toolchain.toml",),
 }
+DIGEST_FIELDS = {*INPUTS, "oracle_scripts"}
 FIELDS = {
     "python_version", "python_build", "python_executable", "python_stdlib",
     "git_version", "git_executable", "git_compression", "image_os", "image_version",
     "git_system_config", "python_site_packages",
     "os", "kernel", "architecture", "locale", "tz", "umask", "rustc_version",
-    *INPUTS,
+    *DIGEST_FIELDS,
 }
 
 
@@ -54,7 +57,7 @@ def is_sha256(value):
 def fingerprint_id(fields):
     if (not isinstance(fields, dict) or fields.keys() != FIELDS
             or any(not isinstance(value, str) or not value.strip() for value in fields.values())
-            or any(not is_sha256(fields[key]) for key in INPUTS)):
+            or any(not is_sha256(fields[key]) for key in DIGEST_FIELDS)):
         raise ValueError("incomplete or invalid fingerprint fields")
     return canonical_hash(fields)
 
@@ -203,6 +206,9 @@ def collect(repo=REPO):
         "tz": f"{os.environ.get('TZ') or 'system'} {','.join(time.tzname)}; child={CHILD_TZ}",
         "umask": f"{mask:04o}",
         "rustc_version": output(["rustc", "-V"], cwd=repo / "rust"),
+        "oracle_scripts": (oracle.scripts_digest(repo / "scripts", ignore_bytecode=True)
+                           if oracle.python_tree_mode() == "repo"
+                           else oracle.load_pin(repo / "rust/parity/oracle.json").scripts_sha256),
         **{key: input_digest(repo, paths) for key, paths in INPUTS.items()},
     }
     return {"id": fingerprint_id(fields), "fields": fields}

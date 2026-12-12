@@ -31,6 +31,7 @@ headings, one level up. In the order the slices were written:
 - [Refactor B2: the shared files split per slice, and portable case paths](refactor_b2.md)
 - [Slice A2a: the step framework, the reference-step oracle and two pilot steps](a2a.md), and the
   frozen [step conventions](step-conventions.md)
+- [Slice FG1: the manifest writers, the closing check and the finalizers](fg1.md)
 - [Slice FG2: the changes since review and the stage baseline reader](fg2.md)
 
 ## Adding a slice

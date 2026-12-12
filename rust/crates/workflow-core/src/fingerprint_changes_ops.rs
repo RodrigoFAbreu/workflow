@@ -196,7 +196,7 @@ pub fn dispatch(
     let p = |i: usize, n: &str| a.string(i, n).map(Path::new);
     let f = match name {
         "_snapshot_pin" => frame(
-            fc::snapshot_pin(
+            crate::fingerprint_from_pin::snapshot_pin(
                 &git,
                 p(0, "repo_root")?,
                 p(1, "pin_dir")?,
@@ -207,7 +207,7 @@ pub fn dispatch(
         "compute_review_content_manifest_plan_stage_from_pin" => {
             let protected = tri!(frozenset_of(a.raw(2, "protected")?));
             frame(
-                fc::compute_review_content_manifest_plan_stage_from_pin(
+                crate::fingerprint_from_pin::compute_review_content_manifest_plan_stage_from_pin(
                     &git,
                     p(0, "repo_root")?,
                     p(1, "pin_dir")?,
@@ -217,13 +217,13 @@ pub fn dispatch(
             )
         }
         "compute_review_content_id_plan_stage_from_pin" => {
-            let class = fc::PinClassification {
+            let class = crate::fingerprint_git::PlanClassification {
                 protected: tri!(frozenset_of(a.raw(6, "protected")?)),
                 excluded_paths: tri!(PyDict::of(a.raw(7, "excluded_paths")?)),
                 excluded_prefixes: tri!(PyDict::of(a.raw(8, "excluded_prefixes")?)),
             };
             frame(
-                fc::compute_review_content_id_plan_stage_from_pin(
+                crate::fingerprint_from_pin::compute_review_content_id_plan_stage_from_pin(
                     &git,
                     p(0, "repo_root")?,
                     p(1, "pin_dir")?,

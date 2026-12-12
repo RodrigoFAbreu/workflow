@@ -46,7 +46,11 @@ section's failure is "the previous round cannot be identified" plus a warning li
 Python exception into their value. Each lets a refusal of the port's domain through
 (`Error::is_parity_domain_refusal`), as refactor A's readers do: a float in `BASELINE.json` (six
 `DIV-FLOAT` cases: the checked reader, the reader, and the plan write and builder) and a pin file
-name that is not UTF-8 (`DIV-FG2-PIN-NONUTF8`, D-007, one case).
+name that is not UTF-8 (`DIV-FG2-PIN-NONUTF8`, D-007, two cases).
+
+A domain refusal leaves `out_path` as it was: Python's failure path would have removed it, but the
+refusal is not turned into that path (`pw-nonutf8-staging` pins it, with a stale file at `out_path`).
+A stale `CHANGES_SINCE_REVIEW.md` may therefore remain after a refusal; the generator slices handle it.
 
 **The writes.** `write_changes_since_review` writes one file, `out_path`, with `write_bytes`, or
 removes it. The windows the cases hold:
@@ -101,7 +105,7 @@ A `setup` keyword (the wrapper and the op run the same steps) sets `core.fileMod
 empty directories an input tree cannot hold.
 
 **Evidence.**
-- `parity.py check` and `both` over the 569 cases: 562 `PASS` and 7 `DIVERGED`.
+- `parity.py check` and `both` over the 570 cases: 562 `PASS` and 8 `DIVERGED`.
 - Ten mutants of `fingerprint_changes.rs` and of the classifier (`rust/parity/tools/fg2/mutants.py`),
   each killed by 1 to 57 cases: the shortcut's stage check, a section failure's reason, the old
   classification of the diff, the `core.fileMode` check, the header's work item check, a non-`str`
