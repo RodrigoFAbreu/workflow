@@ -1,0 +1,34 @@
+{
+  "id": "wcli-protocol-nonutf8-work-item-divergence",
+  "kind": "cli",
+  "description": "protocol resolve-artifact with a work item id that is not UTF-8 (byte 0xff): Python reads no state, Rust's invalid_request refusal naming the operation (DIV-NONUTF8-ARGV) (from protocol-p8-nonutf8-work-item-divergence)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "resolve-artifact",
+      "--work-item",
+      "w\udcff",
+      "--kind",
+      "functional_checklist"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "protocol",
+      "resolve-artifact",
+      "--work-item",
+      "w\udcff",
+      "--kind",
+      "functional_checklist"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ],
+  "defect": "DIV-NONUTF8-ARGV"
+}

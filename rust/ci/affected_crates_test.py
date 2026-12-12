@@ -47,7 +47,8 @@ class AffectedCratesTest(unittest.TestCase):
         for path in ("rust/Cargo.toml", "rust/Cargo.lock", "rust/rust-toolchain.toml",
                      "rust/deny.toml", "rust/rustfmt.toml", "rust/clippy.toml",
                      "rust/.cargo/config.toml", "rust/ci/affected_crates.py",
-                     "rust/parity/parity.py", ".github/workflows/rust.yml"):
+                     "rust/parity/parity.py", "rust/coverage/ledger.py",
+                     "rust/shadow/test_shadow.py", ".github/workflows/rust.yml"):
             with self.subTest(path=path):
                 self.assertEqual(self.run_for(path), {"crates": ALL, "all": True})
 
