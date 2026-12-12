@@ -1,4 +1,5 @@
 """Fingerprint identity, input trees and fail-closed probes."""
+import json
 import os
 import subprocess
 import tempfile
@@ -7,17 +8,18 @@ from pathlib import Path
 from unittest.mock import patch
 
 import fingerprint
+import oracle
 
 
 REQUIRED_INPUTS = {
     "payload": ("payload",),
-    "scripts": ("scripts",),
     "parity_and_normalizers": ("rust/parity/parity.py",),
     "adapters_and_wrappers": ("rust/parity/adapters",),
     "fixtures": ("rust/parity/fixtures", "rust/parity/cases/_sio"),
     "harness_and_gate": (
         "rust/parity/fingerprint.py", "rust/parity/recordings.py",
         "rust/parity/parity_ci.py", "rust/parity/stamp_recordings.py", "rust/parity/actions_runs.py",
+        "rust/parity/oracle.py", "rust/parity/oracle.json",
         "rust/parity/shard-costs.json", "rust/ci/affected_crates.py",
         ".github/workflows/rust.yml", ".github/workflows/ci.yml",
     ),
@@ -29,13 +31,13 @@ REQUIRED_FIELDS = {
     "git_version", "git_executable", "git_compression", "image_os", "image_version",
     "git_system_config", "python_site_packages",
     "os", "kernel", "architecture", "locale", "tz", "umask", "rustc_version",
-    *REQUIRED_INPUTS,
+    *REQUIRED_INPUTS, "oracle_scripts",
 }
 
 
 def example_fingerprint(value="test"):
     fields = dict.fromkeys(fingerprint.FIELDS, value)
-    fields.update(dict.fromkeys(fingerprint.INPUTS, fingerprint.canonical_hash(value)))
+    fields.update(dict.fromkeys(fingerprint.DIGEST_FIELDS, fingerprint.canonical_hash(value)))
     return {"id": fingerprint.fingerprint_id(fields), "fields": fields}
 
 
@@ -66,11 +68,14 @@ class FingerprintTest(unittest.TestCase):
                     entry = repo / path
                     entry.parent.mkdir(parents=True, exist_ok=True)
                     entry.write_text(path)
+            pin_path = repo / "rust/parity/oracle.json"
+            pin_path.write_bytes(oracle.PIN.read_bytes())
             commands = {
                 "/usr/bin/git --version": "git version test",
                 "rustc -V": "rustc test",
             }
-            with (patch.dict(os.environ, {"ImageOS": "ubuntu", "ImageVersion": "123", "TZ": "UTC"}),
+            with (patch.dict(os.environ, {"ImageOS": "ubuntu", "ImageVersion": "123", "TZ": "UTC",
+                                             "PARITY_PYTHON_TREE": "oracle"}),
                   patch.object(fingerprint, "resolved_executable", return_value="/usr/bin/git"),
                   patch.object(fingerprint, "output", side_effect=lambda argv, **_: commands[" ".join(argv)]),
                   patch.object(fingerprint, "git_compression", return_value="zlib 1.3"),
@@ -86,14 +91,29 @@ class FingerprintTest(unittest.TestCase):
                 self.assertEqual(collected["fields"]["umask"], "0027")
                 self.assertEqual(collected["fields"]["git_system_config"], "absent")
                 self.assertEqual(collected["fields"]["python_site_packages"], "site packages")
+                pinned = oracle.load_pin(pin_path).scripts_sha256
+                self.assertEqual(collected["fields"]["oracle_scripts"], pinned)
+                scripts = repo / "scripts"
+                scripts.mkdir()
+                (scripts / "local.py").write_text("local edit")
+                self.assertEqual(fingerprint.collect(repo), collected)
+                pin = json.loads(pin_path.read_text())
+                pin["scripts_sha256"] = "0" * 64
+                pin_path.write_text(json.dumps(pin))
+                repinned = fingerprint.collect(repo)
+                self.assertEqual(repinned["fields"]["oracle_scripts"], "0" * 64)
+                self.assertNotEqual(repinned["id"], collected["id"])
+                pin_path.write_bytes(oracle.PIN.read_bytes())
                 for key, paths in REQUIRED_INPUTS.items():
                     for path in paths:
+                        if path == "rust/parity/oracle.json":
+                            continue  # its digest change is the repin above
                         with self.subTest(input=path):
                             (repo / path).write_text("changed")
                             self.assertNotEqual(fingerprint.collect(repo)["fields"][key],
                                                 collected["fields"][key])
                             (repo / path).write_text(path)
-                (repo / "scripts").unlink()
+                pin_path.unlink()
                 self.assertIsNone(fingerprint.probe(repo))
 
     def test_report_id_must_match_complete_fields(self):
