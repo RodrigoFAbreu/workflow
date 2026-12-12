@@ -323,6 +323,10 @@ mod tests {
     fn repo(tag: &str) -> TestDir {
         let dir = TestDir::new(tag);
         sh(&dir, &["init", "-q"]);
+        // `Txn::commit` runs plain `git commit`: the repository carries the identity, not the
+        // machine's global config (a CI runner has none)
+        sh(&dir, &["config", "user.name", "t"]);
+        sh(&dir, &["config", "user.email", "t@example.invalid"]);
         let state = dir.join(DEFAULT_STATE_PATH);
         std::fs::create_dir_all(state.parent().unwrap()).unwrap();
         std::fs::write(&state, "{\n  \"work_items\": {}\n}\n").unwrap();
