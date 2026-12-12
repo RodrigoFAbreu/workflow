@@ -411,6 +411,9 @@ pub fn dispatch(
         }
         _ => {
             // step 2c-alpha's ops, then the Controller lane's step 5 ops
+            if let Some(f) = crate::fingerprint_fg1_ops::dispatch(op, args, kwargs)? {
+                return Ok(Some(f));
+            }
             return match crate::fingerprint_git_ops::dispatch(op, args, kwargs)? {
                 Some(f) => Ok(Some(f)),
                 None => crate::git_transitions_ops::dispatch(op, args, kwargs),

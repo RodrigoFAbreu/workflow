@@ -116,7 +116,7 @@ fn exception(e: impl Into<Error>) -> Frame {
 }
 
 /// `frozenset(x)` of an op argument: the `TypeError` Python's own `frozenset` raises is the answer.
-fn set_arg(
+pub(crate) fn set_arg(
     a: &Args<'_>,
     i: usize,
     name: &str,
@@ -125,7 +125,7 @@ fn set_arg(
 }
 
 /// `dict(x)` of an op argument.
-fn dict_arg(
+pub(crate) fn dict_arg(
     a: &Args<'_>,
     i: usize,
     name: &str,
@@ -136,7 +136,7 @@ fn dict_arg(
 /// A mapping argument of the direct classifier ops whose keys the Python never validates: the
 /// prefix keys must be strings (a non-string prefix is a `TypeError` of `startswith` there, which
 /// no loader can produce).
-fn prefix_arg(
+pub(crate) fn prefix_arg(
     a: &Args<'_>,
     i: usize,
     name: &str,
@@ -153,7 +153,7 @@ fn prefix_arg(
 /// The four mappings of an implementation-stage call starting at argument `first`
 /// (`protected_paths`, `protected_prefixes`, `excluded_paths`, `excluded_prefixes`), each built by
 /// `dict(x)` in that order; the prefix keys must be strings (see [`prefix_arg`]).
-fn impl_class_arg(
+pub(crate) fn impl_class_arg(
     a: &Args<'_>,
     first: usize,
 ) -> Result<Result<fg::ImplementationClassification, WorkflowError>, BadRequest> {
@@ -311,6 +311,11 @@ fn run_setup(a: &Args<'_>, repo_root: &Path) -> Result<(), BadRequest> {
         Some(Value::Array(steps)) => steps,
         Some(_) => return bad(format!("{}: setup must be a list", a.op)),
     };
+    run_steps(a.op, steps, repo_root)
+}
+
+/// The `setup` steps of `op` (see [`run_setup`]), run in `repo_root`'s working directory.
+pub(crate) fn run_steps(op: &str, steps: &[Value], repo_root: &Path) -> Result<(), BadRequest> {
     for step in steps {
         if let Some(spec) = step.get("tree_commit").and_then(Value::as_object) {
             tree_commit(repo_root, spec)?;
@@ -324,7 +329,7 @@ fn run_setup(a: &Args<'_>, repo_root: &Path) -> Result<(), BadRequest> {
                 .map(Value::as_str)
                 .collect::<Option<Vec<&str>>>()
             else {
-                return bad(format!("{}: setup git arguments must be strings", a.op));
+                return bad(format!("{}: setup git arguments must be strings", op));
             };
             git_out(repo_root, &[], &args, None)?;
         } else if let Some(spec) = step.get("chmod").and_then(Value::as_object) {
@@ -343,7 +348,7 @@ fn run_setup(a: &Args<'_>, repo_root: &Path) -> Result<(), BadRequest> {
         } else if let Some(spec) = step.get("mkfifo").and_then(Value::as_object) {
             mkfifo_step(spec)?;
         } else {
-            return bad(format!("{}: unknown setup step", a.op));
+            return bad(format!("{}: unknown setup step", op));
         }
     }
     Ok(())
