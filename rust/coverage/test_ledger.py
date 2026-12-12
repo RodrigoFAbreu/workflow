@@ -52,6 +52,27 @@ class TestLedgerIsFresh(unittest.TestCase):
         self.assertEqual(set(ledger.load_manual()) - keys, set())
 
 
+class TestStepCases(unittest.TestCase):
+    """A step case credits the frozen functions its Python reference step calls (slice A2a)."""
+
+    def test_a_step_names_the_functions_of_its_run_function_and_its_helpers(self):
+        steps = ledger.step_functions()
+        satisfy = steps[("gate", "satisfy")]
+        # called by the step's own function, and through the module's helpers
+        self.assertTrue({"apply_technical_approval", "build_policy_approval_record",
+                         "approval_review_content_id", "validate_technical_approval_commit"} <= satisfy)
+        self.assertNotIn("DEFAULT_STATE_PATH", satisfy)  # read, never called
+        self.assertEqual(steps[("bundle", "assert-not-rejected")],
+                         {"assert_bundle_not_rejected", "resolve_rejected_marker_path"})
+
+    def test_the_step_is_read_past_the_global_options(self):
+        argv = ["sh", "-c", "x", "sh", "{PYTHON}", "{PARITY}/tools/steps/step.py",
+                "--now", "t", "--repo-root", ".", "gate", "check", "--stage", "plan"]
+        self.assertEqual(ledger.step_call(argv), ("gate", "check"))
+        self.assertIsNone(ledger.step_call(["{PYTHON}", "{WF}/scripts/workflow_state.py", "--x"]))
+        self.assertIsNone(ledger.step_call(["{PYTHON}", "{PARITY}/tools/steps/step.py", "gate"]))
+
+
 class TestManualVerdictRules(unittest.TestCase):
     def _load(self, body):
         with tempfile.TemporaryDirectory() as d:
