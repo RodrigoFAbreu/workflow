@@ -1,0 +1,25 @@
+{
+  "id": "a2a-argv-noun-without-the-verb",
+  "kind": "cli",
+  "description": "a noun of the grammar with a verb no slice defines",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "amendment",
+      "zz-none"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "amendment",
+      "zz-none"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

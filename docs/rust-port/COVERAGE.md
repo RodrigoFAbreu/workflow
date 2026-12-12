@@ -53,7 +53,9 @@ a computed verdict is not an owner decision.
   5. `function-covered`: every function of a ported module the class body references as
      `alias.function` has a parity function case, matched by name (the case's Python function,
      its wrapper name less the slice prefix, or its Rust op's last segment; `main` and `run`
-     when the module has command-line cases with a Rust side). A function with no case of
+     when the module has command-line cases with a Rust side; every frozen function a
+     Python reference step calls, when a step case with a Rust side runs that step,
+     `rust/parity/tools/steps/`). A function with no case of
      its own but a Rust function of the same name (leading underscores dropped, at least
      5 characters left) counts as ported under D-004's slice exit, and is
      listed apart as "ported, no own case";
@@ -87,7 +89,7 @@ one):
 
 | tier | classes / tests |
 |---|---|
-| rests partly on a function ported with no case of its own ("ported, no own case") | 68 / 637 |
+| rests partly on a function ported with no case of its own ("ported, no own case") | 67 / 630 |
 | references one function only | 72 / 353 |
 | credited only through the command-line rule (`main`, `run`) | 1 / 6 |
 
@@ -533,7 +535,7 @@ one):
 | `TestIdentityReferenceAdmits` | 6 | behaviour | function-covered | case: `authorize_identity_reference_gap`, `identity_reference_admits`, `identity_reference_gap_authorization_literal` |
 | `TestWorkItemCreationIdentityEnforcement` | 4 | behaviour | function-covered | case: `default_config`, `route_work_item` |
 | `TestRegistryCheckpointIdReuseEnforcement` | 3 | behaviour | function-covered | case: `generate_mapping`, `generate_registry`, `write_registry_and_mapping` |
-| `TestStateValidation` | 43 | behaviour | function-covered | case: `validate_state`; ported, no own case: `_load_json`, `build_approval_record` [tier: ported, no own case] |
+| `TestStateValidation` | 43 | behaviour | function-covered | case: `_load_json`, `validate_state`; ported, no own case: `build_approval_record` [tier: ported, no own case] |
 | `TestWF8bDryRunEntrySetup` | 2 | behaviour | function-covered | case: `default_work_item`, `validate_state` |
 | `TestPlanReviewStages` | 4 | behaviour | function-covered | case: `validate_state` [tier: one function] |
 | `TestRegistryTopologicalOrder` | 2 | behaviour | function-covered | case: `validate_registry_topological_order` [tier: one function] |
@@ -577,7 +579,7 @@ one):
 | `TestEnterSelfReviewingImplementation` | 8 | behaviour | function-covered | case: `enter_self_reviewing_implementation`, `record_bundle_generation` |
 | `TestCompleteCheckpointWfr69PreFlight` | 7 | behaviour | function-covered | case: `complete_checkpoint`, `ledger_status_path_for_work_item`, `wf8c_evidence_path_for_work_item` |
 | `TestReconciliationTableWorkingTreeParse` | 1 | behaviour | function-covered | case: `_parse_reconciliation_table_working_tree` [tier: one function] |
-| `TestWorktreeIdentityWriteAndResume` | 7 | behaviour | function-covered | case: `verify_dirty_resume_safety`, `write_worktree_identity`; ported, no own case: `_load_json` [tier: ported, no own case] |
+| `TestWorktreeIdentityWriteAndResume` | 7 | behaviour | function-covered | case: `_load_json`, `verify_dirty_resume_safety`, `write_worktree_identity` |
 | `TestMarkTechnicalApprovalStale` | 3 | behaviour | function-covered | case: `mark_technical_approval_stale`; ported, no own case: `build_approval_record` [tier: ported, no own case] |
 | `TestRecordBundleGeneration` | 19 | behaviour | function-covered | case: `_read_json_at_commit_or_empty`, `enter_applying_review_feedback`, `record_bundle_generation`, `validate_bundle_generation_record_commit`, `verify_implementation_provenance_interval` |
 | `TestFunctionalReviewBoundedFixReachesRecordBundleGeneration` | 4 | behaviour | function-covered | case: `_read_json_at_commit_or_empty`, `mark_technical_approval_stale`, `record_bundle_generation`, `resolve_bundle_generation_outcome`, `validate_bundle_generation_record_commit`; ported, no own case: `build_approval_record` [tier: ported, no own case] |

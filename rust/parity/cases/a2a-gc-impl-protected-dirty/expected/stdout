@@ -1,0 +1,51 @@
+{
+  "cause": "protected_path_dirty",
+  "commit": null,
+  "detail": null,
+  "feedback": {
+    "reviewed_base_commit": "ad0506734552bc68ecb76c66a085982061d1f7ba",
+    "reviewed_bundle_id": "17e68a1a0db4e31f345ef1acff7c7425fd42e9e5c40c575e809aa5ccaa9f2cc6",
+    "status": "APPROVE",
+    "work_item": "wi"
+  },
+  "inputs": {
+    "bundle_dir": ".ai-review/wi/current",
+    "bundle_id": "17e68a1a0db4e31f345ef1acff7c7425fd42e9e5c40c575e809aa5ccaa9f2cc6",
+    "current_review_content_id": "887393b4915316f5d0a2d79f5c819a37dda22397ea51746dbafd82eed9e3f46b",
+    "feedback_present": true,
+    "generation_check": "pass",
+    "governing_workflow_version": "2.2",
+    "head_matches_reviewed_implementation_head": true,
+    "implementation_review_stages": {
+      "LOCAL_MODEL_IMPLEMENTATION_REVIEW": {
+        "bundle_id": "17e68a1a0db4e31f345ef1acff7c7425fd42e9e5c40c575e809aa5ccaa9f2cc6",
+        "completed_at": "t-10",
+        "reviewer_model": "anthropic/claude-opus-5-5",
+        "round": 10,
+        "run_ref": "session:local .ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+        "verdict": "APPROVE",
+        "verdict_sha256": "cee9cf7d63a829df5661ee5c57f5c8b32145b4bf06b62ccbc55dae633a8a614b"
+      },
+      "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW": {
+        "bundle_id": "17e68a1a0db4e31f345ef1acff7c7425fd42e9e5c40c575e809aa5ccaa9f2cc6",
+        "completed_at": "2026-05-06T07:00:24Z",
+        "reviewer_model": "openai/gpt-5",
+        "round": 10,
+        "run_ref": null,
+        "verdict": "APPROVE",
+        "verdict_sha256": "701c5bae1a13d133c6375d58152d8eb9b1369911ed6fc36af7b910bedd884af0"
+      },
+      "review_content_id": "887393b4915316f5d0a2d79f5c819a37dda22397ea51746dbafd82eed9e3f46b"
+    },
+    "latest_round_status": "APPROVE",
+    "pinned_block": false,
+    "protected_path_dirty": true
+  },
+  "ok": true,
+  "result": "unreachable",
+  "stage": "implementation",
+  "state_changed": false,
+  "step": "gate check",
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}

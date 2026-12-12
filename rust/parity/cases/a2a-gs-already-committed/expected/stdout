@@ -1,0 +1,17 @@
+{
+  "code": "bundle_generation_mismatch",
+  "commit": null,
+  "evidence": {
+    "cause": "bundle_generation_mismatch",
+    "inputs": {
+      "bundle_dir": ".ai-review/wi/current",
+      "generation_check": "MANIFEST.md was generated at HEAD '774a5668d84392636cb4e304689cce2999f5ee63', current HEAD is '3f9c1cdf26156f126df59596e3282d5fd6341b39'",
+      "governing_workflow_version": "2.2"
+    }
+  },
+  "message": "wi: the technical_approval gate is not reachable (bundle_generation_mismatch)",
+  "ok": false,
+  "refusal": "GateNotSatisfiableError",
+  "state_changed": false,
+  "step": "gate satisfy"
+}

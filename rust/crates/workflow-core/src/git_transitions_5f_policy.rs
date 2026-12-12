@@ -270,21 +270,34 @@ pub(crate) fn slice12(value: &Value) -> R<String> {
     }
 }
 
-/// The floor commit itself, its validation and `clear_caches()`.
-fn commit_floor(cx: Gp<'_>, repo_root: &Path, floor: &Value) -> R<String> {
+/// The floor commit itself (its `git commit` run by `commit`, given the argv), its validation and
+/// `clear_caches()`.
+fn commit_floor_with(
+    cx: Gp<'_>,
+    repo_root: &Path,
+    floor: &Value,
+    commit: impl FnOnce(&[String]) -> R<String>,
+) -> R<String> {
     let digest = py_subscript(floor, "digest")?;
     let subject = format!("chore: record gate policy floor {}", slice12(digest)?);
     let trailer = format!("{GATE_POLICY_FLOOR_TRAILER}: {}", py_str_value(digest));
-    run_text(
-        cx.git,
-        &["git", "commit", "-q", "-m", &subject, "-m", &trailer],
-        repo_root,
-        GitEnv::Inherit,
-    )?;
-    let commit = t::head_sha(cx.git, repo_root)?;
+    let argv: Vec<String> = ["git", "commit", "-q", "-m", &subject, "-m", &trailer]
+        .into_iter()
+        .map(str::to_owned)
+        .collect();
+    let commit = commit(&argv)?;
     validate_gate_policy_floor_commit(cx, repo_root, &commit)?;
     cx.cache.clear();
     Ok(commit)
+}
+
+/// [`commit_floor_with`], running `git commit` directly.
+fn commit_floor(cx: Gp<'_>, repo_root: &Path, floor: &Value) -> R<String> {
+    commit_floor_with(cx, repo_root, floor, |argv| {
+        let refs: Vec<&str> = argv.iter().map(String::as_str).collect();
+        run_text(cx.git, &refs, repo_root, GitEnv::Inherit)?;
+        t::head_sha(cx.git, repo_root)
+    })
 }
 
 fn floor_scope() -> Scope {
@@ -305,29 +318,56 @@ pub fn commit_gate_policy_floor(
     repo_root: &Path,
     now: &Value,
 ) -> R<Option<String>> {
+    commit_gate_policy_floor_with(
+        cx,
+        repo_root,
+        now,
+        |mutator| {
+            let stash = Stash::default();
+            state_transaction(
+                repo_root,
+                |state: &mut Value| mutator(state).map_err(|e| stash.lower(e)),
+                TxOptions::default(),
+                temp,
+            )
+            .map_err(|w| stash.raise(w))
+        },
+        |argv| {
+            let refs: Vec<&str> = argv.iter().map(String::as_str).collect();
+            run_text(cx.git, &refs, repo_root, GitEnv::Inherit)?;
+            t::head_sha(cx.git, repo_root)
+        },
+    )
+}
+
+/// The body of [`commit_gate_policy_floor`], with its two side effects handed in: `publish` runs
+/// the one `state_transaction` (the step runner's is `Txn::publish_for_commit`, which also arms
+/// OQ2's restore) and `commit` runs the `git commit` argv and answers the new `HEAD`. The step
+/// subcommand `policy floor-commit` and the ported function share this one body.
+pub fn commit_gate_policy_floor_with(
+    cx: Gp<'_>,
+    repo_root: &Path,
+    now: &Value,
+    publish: impl FnOnce(&mut dyn FnMut(&mut Value) -> R<Value>) -> R<Value>,
+    commit: impl FnOnce(&[String]) -> R<String>,
+) -> R<Option<String>> {
     let current = state_or_empty(repo_root)?;
     if record_gate_policy_floor(cx, repo_root, &current, now)?.is_none() {
         return Ok(None);
     }
     t::assert_index_clean_apart_from_state(cx.git, repo_root)?;
-    let stash = Stash::default();
-    let new_state = state_transaction(
-        repo_root,
-        |state: &mut Value| match record_gate_policy_floor(cx, repo_root, state, now) {
-            Ok(Some(v)) => Ok(v),
-            Ok(None) => Ok(state.clone()),
-            Err(e) => Err(stash.lower(e)),
-        },
-        TxOptions::default(),
-        temp,
-    )
-    .map_err(|w| stash.raise(w))?;
+    let new_state = publish(&mut |state: &mut Value| match record_gate_policy_floor(
+        cx, repo_root, state, now,
+    )? {
+        Some(v) => Ok(v),
+        None => Ok(state.clone()),
+    })?;
     let floor = py_subscript(&new_state, GATE_POLICY_FLOOR_KEY)?.clone();
     t::stage_state_for_commit(cx.git, repo_root, &floor_scope())?;
     if nothing_staged(cx.git, repo_root)? {
         return Ok(None);
     }
-    Ok(Some(commit_floor(cx, repo_root, &floor)?))
+    Ok(Some(commit_floor_with(cx, repo_root, &floor, commit)?))
 }
 
 fn recovery_refused(code: &str, detail: &str) -> Error {

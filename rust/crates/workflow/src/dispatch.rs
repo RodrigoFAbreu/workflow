@@ -1,8 +1,12 @@
 //! The first argument: which subcommand runs, and the `prog` of `workflow state`.
 //!
-//! The grammar of A2-INV section 1.1 puts global options before a noun; A1 has no step noun yet,
-//! and the pass-through words (`protocol`, `state`) take their own legacy argv after the word,
-//! unchanged (A2-INV 1.4). So only `--version` and `-h`/`--help` may come first, each alone.
+//! The grammar of A2-INV section 1.1 puts the global options (`--repo-root`, `--now`) before a step
+//! noun, and the pass-through words (`protocol`, `state`) take their own legacy argv after the
+//! word, unchanged (A2-INV 1.4). Slice A2a added the step nouns: the arguments are a step call
+//! when, past any leading global options taken as pairs, the next word is a step noun
+//! (`workflow_core::step_cli::NOUNS`); the step's own parser then reads them all and answers in
+//! JSON. Everything else keeps A1's dispatch: only `--version` and `-h`/`--help` may come first,
+//! each alone, and a global option before anything but a step noun is a usage error.
 
 use std::ffi::{OsStr, OsString};
 
@@ -28,10 +32,31 @@ pub(crate) enum Command {
     Protocol(Vec<OsString>),
     /// `state`, with the arguments after it.
     State(Vec<OsString>),
+    /// A step call (`[--repo-root P] [--now T] <noun> <verb> ...`), every argument.
+    Step(Vec<OsString>),
+}
+
+/// True when the arguments are a step call: past the leading global options, taken as pairs,
+/// the next word is a step noun.
+fn is_step_call(args: &[OsString]) -> bool {
+    let mut i = 0;
+    while i < args.len()
+        && args[i]
+            .to_str()
+            .is_some_and(|a| workflow_core::step_cli::GLOBALS.contains(&a))
+    {
+        i += 2;
+    }
+    args.get(i)
+        .and_then(|w| w.to_str())
+        .is_some_and(workflow_core::step_cli::is_step_noun)
 }
 
 /// Select the subcommand from the arguments after `argv[0]`.
 pub(crate) fn parse(args: Vec<OsString>) -> Command {
+    if is_step_call(&args) {
+        return Command::Step(args);
+    }
     let mut it = args.into_iter();
     let Some(first) = it.next() else {
         return Command::Version;
@@ -153,6 +178,11 @@ mod tests {
             "unrecognized option \"--repo-root\""
         );
         assert_eq!(usage(&["-"]), "unrecognized option \"-\"");
+        assert_eq!(usage(&["--now", "x"]), "unrecognized option \"--now\"");
+        assert_eq!(
+            usage(&["--now", "x", "bogus"]),
+            "unrecognized option \"--now\""
+        );
         assert_eq!(
             usage(&["--version", "x"]),
             "--version takes no arguments (got \"x\")"
@@ -160,6 +190,27 @@ mod tests {
         assert_eq!(
             usage(&["-h", "state"]),
             "-h takes no arguments (got \"state\")"
+        );
+    }
+
+    #[test]
+    fn a_step_noun_past_the_global_options_is_a_step_call() {
+        for v in [
+            &["gate", "check"][..],
+            &["plan"],
+            &["--repo-root", "r", "bundle", "x"],
+            &["--now", "t", "--repo-root", "r", "policy"],
+            &["--repo-root", "--now", "gate"],
+        ] {
+            assert_eq!(parse(os(v)), Command::Step(os(v)), "{v:?}");
+        }
+        assert_eq!(
+            parse(os(&["--repo-root", ".", "protocol", "describe"])),
+            Command::Usage("unrecognized option \"--repo-root\"".into())
+        );
+        assert_eq!(
+            parse(os(&["--repo-root", "gate"])),
+            Command::Usage("unrecognized option \"--repo-root\"".into())
         );
     }
 

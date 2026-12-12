@@ -1,0 +1,33 @@
+{
+  "id": "a2a-argv-attribution-newline",
+  "kind": "cli",
+  "description": "an --attribution value holding a newline",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "gate",
+      "satisfy",
+      "--stage",
+      "implementation",
+      "--attribution",
+      "Co-Authored-By: A <a@x>\nWorkflow-Work-Item: wi"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "gate",
+      "satisfy",
+      "--stage",
+      "implementation",
+      "--attribution",
+      "Co-Authored-By: A <a@x>\nWorkflow-Work-Item: wi"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

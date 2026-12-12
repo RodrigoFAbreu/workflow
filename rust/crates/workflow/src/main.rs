@@ -7,6 +7,9 @@
 //!   status 0, 1, 2 or 3 ([`protocol`]).
 //! - `workflow state <argv...>` is `scripts/workflow_state.py <argv...>`: same bytes, exit status
 //!   0, 1 or 2; its `prog` follows the invocation ([`state`], [`dispatch::state_prog`]).
+//! - `workflow [--repo-root P] [--now T] <noun> <verb> [--option value ...]` is a step
+//!   subcommand (slice A2a, [`steps`]): one JSON envelope on stdout, exit status 0 to 4
+//!   (`docs/protocol/step-conventions.md` in `workflow-core`).
 //! - Anything else is a usage error, exit status 2 ([`dispatch`]).
 //!
 //! A panic anywhere below `main` is exit status 1, the status of a Python traceback. Under
@@ -21,6 +24,7 @@
 mod dispatch;
 mod protocol;
 mod state;
+mod steps;
 
 use std::ffi::OsString;
 use std::io::Write;
@@ -75,6 +79,7 @@ fn run(argv0: Option<&std::ffi::OsStr>, args: Vec<OsString>, cwd: Option<&Path>)
         },
         Command::Protocol(rest) => protocol::run(rest, cwd),
         Command::State(rest) => state::run(&dispatch::state_prog(argv0), rest, cwd),
+        Command::Step(args) => steps::run(args, cwd),
     }
 }
 

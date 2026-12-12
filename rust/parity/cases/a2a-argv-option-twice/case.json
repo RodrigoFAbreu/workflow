@@ -1,0 +1,33 @@
+{
+  "id": "a2a-argv-option-twice",
+  "kind": "cli",
+  "description": "an option given twice",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "gate",
+      "check",
+      "--stage",
+      "implementation",
+      "--stage",
+      "plan"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "gate",
+      "check",
+      "--stage",
+      "implementation",
+      "--stage",
+      "plan"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

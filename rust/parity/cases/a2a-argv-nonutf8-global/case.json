@@ -1,0 +1,29 @@
+{
+  "id": "a2a-argv-nonutf8-global",
+  "kind": "cli",
+  "description": "a --repo-root that is not UTF-8: refused before the parse",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--repo-root",
+      "r\udcff",
+      "gate",
+      "check",
+      "--stage",
+      "implementation"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--repo-root",
+      "r\udcff",
+      "gate",
+      "check",
+      "--stage",
+      "implementation"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
