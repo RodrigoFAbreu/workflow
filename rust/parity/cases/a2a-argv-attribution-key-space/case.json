@@ -1,0 +1,33 @@
+{
+  "id": "a2a-argv-attribution-key-space",
+  "kind": "cli",
+  "description": "an --attribution key holding a space",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "gate",
+      "satisfy",
+      "--stage",
+      "implementation",
+      "--attribution",
+      "Co Authored: x"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "gate",
+      "satisfy",
+      "--stage",
+      "implementation",
+      "--attribution",
+      "Co Authored: x"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

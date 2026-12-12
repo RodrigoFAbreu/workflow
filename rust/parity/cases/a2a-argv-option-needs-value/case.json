@@ -1,0 +1,27 @@
+{
+  "id": "a2a-argv-option-needs-value",
+  "kind": "cli",
+  "description": "an option with no value",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "gate",
+      "check",
+      "--stage"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "gate",
+      "check",
+      "--stage"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

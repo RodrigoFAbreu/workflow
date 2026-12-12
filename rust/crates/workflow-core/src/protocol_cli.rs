@@ -257,7 +257,7 @@ fn from_raised(e: Raised) -> Failure {
 /// `(args.repo_root or Path.cwd()).resolve()`: `Path(arg)` (never falsy, so an empty argument is
 /// `.`), then `os.path.realpath` (non-strict); a relative path, and `Path.cwd()`, need the working
 /// directory, whose absence is `FileNotFoundError`.
-fn resolve_repo_root(raw: Option<&str>, cwd: Option<&Path>) -> Result<PathBuf, Error> {
+pub(crate) fn resolve_repo_root(raw: Option<&str>, cwd: Option<&Path>) -> Result<PathBuf, Error> {
     let gone = || Error::Workflow(oserror(&std::io::Error::from_raw_os_error(2), None, None));
     let path = match raw {
         Some(raw) => PathBuf::from(py_path_str(raw)),

@@ -1,5 +1,6 @@
 """The defect register split per slice (`defects/<slice>.toml`, README.md, "Defect register"):
 the merged view, the loader's refusals, and `changed` over the split files."""
+import hashlib
 import json
 import subprocess
 import sys
@@ -24,6 +25,13 @@ B2_FILES = (
 )
 #: `defects.toml` as it was before the split.
 PRE_B2 = HERE / "tools" / "refactor_b2" / "defects_pre_b2.toml"
+#: Entries whose description a later pull request rewrote (text only: kind and cases are still
+#: compared), each pinned by the sha256 of its current text. DIV-NONUTF8-ARGV: slice A2a, after
+#: #406's review, names slice A1's cases and the step parser. A later edit of the text changes the
+#: hash and fails the test until the hash here is updated with it.
+DESCRIPTION_EDITED_AFTER_B2 = {
+    "DIV-NONUTF8-ARGV": "1cf0e3c0a0c86e0373128c085efe6a7052e1064646f9d3f0ee7370a71b964002",
+}
 
 
 def normalized(entries):
@@ -43,7 +51,16 @@ class MergedViewTest(unittest.TestCase):
         merged = parity.merge_register(files)["defect"]
         before = tomllib.loads(PRE_B2.read_text("utf-8"))
         self.assertEqual(set(before), {"defect"})
-        self.assertEqual(normalized(merged), normalized(before["defect"]))
+
+        def comparable(entries):
+            out = normalized(entries)
+            for i in DESCRIPTION_EDITED_AFTER_B2:
+                out[i].pop("description")
+            return out
+        pinned = {d["id"]: hashlib.sha256(d["description"].encode("utf-8")).hexdigest()
+                  for d in merged if d["id"] in DESCRIPTION_EDITED_AFTER_B2}
+        self.assertEqual(pinned, DESCRIPTION_EDITED_AFTER_B2)
+        self.assertEqual(comparable(merged), comparable(before["defect"]))
         self.assertEqual(sum(len(d.get("cases", [])) for d in before["defect"]),
                          sum(len(d["cases"]) for d in merged))
 
