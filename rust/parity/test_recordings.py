@@ -349,6 +349,24 @@ class RecordingTest(unittest.TestCase):
             self.assertIn("HTTP 404", self.stamp(check=True, expected=1))
             api.assert_called_once_with("runs/1")
 
+    def test_check_on_github_actions_never_falls_back_to_offline(self):
+        self.reports_green()
+        self.stamp()
+        unavailable = actions_runs.ActionsUnavailable("API unreachable")
+        with (patch.dict(os.environ, {"GITHUB_ACTIONS": "true", "GITHUB_TOKEN": "mock"}),
+              patch.object(actions_runs.Actions, "api", side_effect=unavailable)):
+            out = self.stamp(check=True, expected=1)
+            self.assertIn("API unreachable", out)
+            self.assertNotIn("self-consistency only", out)
+        env = {k: v for k, v in os.environ.items() if k not in ("GITHUB_TOKEN", "GH_TOKEN")}
+        env["GITHUB_ACTIONS"] = "true"
+        with patch.dict(os.environ, env, clear=True):
+            self.assertIn("no token is set", self.stamp(check=True, expected=1))
+        with (patch.dict(os.environ, {"GITHUB_TOKEN": "mock"}),
+              patch.object(actions_runs.Actions, "api", side_effect=unavailable)):
+            os.environ.pop("GITHUB_ACTIONS", None)
+            self.assertIn("self-consistency only", self.stamp(check=True))
+
     def test_online_check_authenticates_run_and_full_coverage(self):
         self.reports_green()
         self.stamp()

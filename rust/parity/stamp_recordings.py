@@ -90,6 +90,11 @@ def require_verified(actions, source, marker):
 def check(args, manifest, cases, algorithm):
     check_manifest(manifest, cases, algorithm)
     proof = validate_proof(read_json(args.proof_path)) if args.proof_path.exists() else None
+    # On GitHub Actions a cited source run (or proof) must be verified: an unavailable API or a
+    # missing token is an error there, never a fall back to the offline self-consistency check.
+    strict = os.getenv("GITHUB_ACTIONS") == "true" and bool(manifest["source"] or proof)
+    if strict and not (os.getenv("GITHUB_TOKEN") or os.getenv("GH_TOKEN")):
+        raise ActionsUnavailable("on GitHub Actions the cited source run must be verified, but no token is set")
     if os.getenv("GITHUB_TOKEN") or os.getenv("GH_TOKEN"):
         try:
             actions = Actions(repository(args.worktree))
@@ -100,7 +105,7 @@ def check(args, manifest, cases, algorithm):
             print(f"recording manifest: {len(manifest['stamps'])} current stamps (Actions sources verified)")
             return 0
         except ActionsUnavailable as exc:
-            if proof:
+            if proof or strict:
                 raise
             print(f"WARNING: {exc}", file=sys.stderr)
     print(f"recording manifest: {len(manifest['stamps'])} current stamps (offline: self-consistency only)")
