@@ -342,6 +342,25 @@ pub fn state_lock<T>(
     lock_path: &Path,
     body: impl FnOnce() -> Result<T, WorkflowError>,
 ) -> Result<T, WorkflowError> {
+    let _held = acquire_state_lock(repo_root, lock_path)?;
+    body()
+}
+
+/// `state_lock`'s lock held by a value instead of a block: steps 1 to 4 of [`state_lock`], undone
+/// (step 5) when the guard is dropped. The step runner (`step_txn`, slice A2a) takes it at the
+/// point the frozen body first takes the lock and holds it to the end of the step.
+pub struct StateLockGuard {
+    // Dropped in this order: the primitive is forgotten first, then `LOCK_UN`, close, the key.
+    _primitive: PrimitiveHeld,
+    _cleanup: StateLockCleanup,
+}
+
+/// Take the state lock as a [`StateLockGuard`] (`StateLockReentrancyError` when this process
+/// already holds it).
+pub fn acquire_state_lock(
+    repo_root: &Path,
+    lock_path: &Path,
+) -> Result<StateLockGuard, WorkflowError> {
     let full = state_lock_path(repo_root, lock_path);
     let key = path_text(&full);
     if registry().state_locks.contains(&key) {
@@ -363,8 +382,10 @@ pub fn state_lock<T>(
     };
     flock_blocking(cleanup.file.as_ref().unwrap(), false).map_err(|e| oserror(&e, None, None))?;
     cleanup.locked = true;
-    let _primitive = PrimitiveHeld::new("2", &key);
-    body()
+    Ok(StateLockGuard {
+        _primitive: PrimitiveHeld::new("2", &key),
+        _cleanup: cleanup,
+    })
 }
 
 // ---------------------------------------------------------------------------
