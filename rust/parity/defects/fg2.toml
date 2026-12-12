@@ -1,0 +1,12 @@
+# Defect register: slice fg2's entries and cases (README.md, "Defect register").
+
+[[defect]]
+id = "DIV-FG2-PIN-NONUTF8"
+kind = "divergence"
+description = "Slice FG2, `_plan_pin_diff`: a file of a plan-stage pin whose name is not UTF-8 is diffed by Python (its key is the surrogate-escaped `as_posix()` text, passed to git as the original bytes), while the Rust port refuses it as outside its domain (D-007): the git seam carries `str` arguments only, and no Workflow command writes such a name into a pin (`capture_plan_stage_pin` copies the protected paths, which are JSON strings, and `record_stage_baseline` copies that pin). The refusal is a domain refusal, so `_collect_sections` and `write_changes_since_review` raise it instead of turning it into an unavailable section: the port fails closed. One pinning case."
+link = ""
+cases = ["fg2-ppd-nonutf8-name-divergence"]
+
+[[extend]]
+id = "DIV-FLOAT"
+cases = ["fg2-rbc-record-float-divergence", "fg2-rb-record-float-divergence", "fg2-rbc-impl-record-float-divergence", "fg2-rb-impl-record-float-divergence", "fg2-pw-baseline-float-divergence", "fg2-ps-baseline-float-divergence"]

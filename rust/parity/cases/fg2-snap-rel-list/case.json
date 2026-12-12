@@ -1,0 +1,23 @@
+{
+  "id": "fg2-snap-rel-list",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg2_snapshot_pin",
+    "rust_op": "fg2._snapshot_pin",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "pin",
+    [
+      "a.md"
+    ]
+  ],
+  "kwargs": {},
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

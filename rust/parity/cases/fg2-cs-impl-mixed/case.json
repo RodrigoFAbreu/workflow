@@ -1,0 +1,33 @@
+{
+  "id": "fg2-cs-impl-mixed",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg2_collect_sections",
+    "rust_op": "fg2._collect_sections",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "implementation",
+    {
+      "LOCAL_MODEL_IMPLEMENTATION_REVIEW": {
+        "no_basis": "no previous review of this stage is recorded"
+      },
+      "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW": {
+        "basis": {
+          "previous_id": "1111111111111111111111111111111111111111111111111111111111111111",
+          "previous_revision": 1,
+          "extra_lines": [],
+          "findings": "f",
+          "diff": "diff --git a b\nÿ"
+        }
+      }
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,4 @@
+# MANIFEST.md
+stage: implementation
+work_item_id: wi
+review_content_id: 216b385ebd3f5f218cb7c7d9d2d130a1a275ed5fbaccf4f562a75527a2ba070e

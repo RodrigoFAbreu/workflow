@@ -1,0 +1,65 @@
+{
+  "id": "fg2-id-excluded-pairs-bool-int",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg2_compute_review_content_id_plan_stage_from_pin",
+    "rust_op": "fg2.compute_review_content_id_plan_stage_from_pin",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "pin",
+    "base",
+    "process",
+    "wi",
+    2,
+    [
+      "docs/plan.md",
+      "docs/registry.json"
+    ],
+    {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "state",
+      "docs/other.md": "o"
+    },
+    [
+      [
+        true,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        null,
+        3
+      ]
+    ]
+  ],
+  "kwargs": {},
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "tag": "base",
+        "message": "base\n",
+        "files": {
+          "README.md": "r\n"
+        }
+      },
+      {
+        "id": "next",
+        "message": "next\n",
+        "files": {
+          "README.md": "r2\n"
+        }
+      }
+    ]
+  }
+}

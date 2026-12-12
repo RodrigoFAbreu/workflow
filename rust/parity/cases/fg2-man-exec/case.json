@@ -1,0 +1,27 @@
+{
+  "id": "fg2-man-exec",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg2_compute_review_content_manifest_plan_stage_from_pin",
+    "rust_op": "fg2.compute_review_content_manifest_plan_stage_from_pin",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "pin",
+    [
+      "z.sh",
+      "a"
+    ]
+  ],
+  "kwargs": {},
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "pin/z.sh": "0o700"
+  }
+}

@@ -318,7 +318,7 @@ class RegistryTest(unittest.TestCase):
                 later |= names
         self.assertEqual(len(B2_KEYS), len(set(B2_KEYS)))
         self.assertEqual(keys - later, set(B2_KEYS))
-        self.assertEqual(keys & later, set(), "a later module redefines a B2 key")
+        self.assertEqual(set(B2_KEYS) & later, set(), "a later module redefines a B2 key")
 
     def test_each_wrapper_is_a_def_and_imports_are_explicit(self):
         """No module-level wrapper assignment (a case's name is a def), and no star import

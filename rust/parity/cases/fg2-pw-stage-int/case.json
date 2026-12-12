@@ -1,0 +1,39 @@
+{
+  "id": "fg2-pw-stage-int",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg2_write_changes_since_review",
+    "rust_op": "fg2.write_changes_since_review",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    2,
+    ".ai-review/wi/current.staging-t/CHANGES_SINCE_REVIEW.md"
+  ],
+  "kwargs": {
+    "outgoing_bundle_dir": ".ai-review/wi/current",
+    "outgoing_pin_dir": ".ai-review/wi/.pin",
+    "staging_pin_dir": ".ai-review/wi/.pin.staging-t"
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "tag": "base",
+        "message": "base\n",
+        "files": {
+          "README.md": "readme\n",
+          "docs/plan.md": "# Plan (Revision 1)\n\nStep one.\nStep two.\n"
+        }
+      }
+    ]
+  }
+}

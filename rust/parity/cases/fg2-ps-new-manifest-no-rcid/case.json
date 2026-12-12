@@ -1,0 +1,37 @@
+{
+  "id": "fg2-ps-new-manifest-no-rcid",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg2_plan_stage_changes",
+    "rust_op": "fg2._plan_stage_changes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    ".ai-review/wi/current.staging-t/CHANGES_SINCE_REVIEW.md",
+    ".ai-review/wi/current",
+    ".ai-review/wi/.pin",
+    ".ai-review/wi/.pin.staging-t"
+  ],
+  "kwargs": {},
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "tag": "base",
+        "message": "base\n",
+        "files": {
+          "README.md": "readme\n",
+          "docs/plan.md": "# Plan (Revision 1)\n\nStep one.\nStep two.\n"
+        }
+      }
+    ]
+  }
+}
