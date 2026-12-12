@@ -1,0 +1,33 @@
+{
+  "id": "a2a-argv-attribution-no-colon",
+  "kind": "cli",
+  "description": "an --attribution line with no 'Key: value' shape",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "gate",
+      "satisfy",
+      "--stage",
+      "implementation",
+      "--attribution",
+      "Co-Authored-By X"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "gate",
+      "satisfy",
+      "--stage",
+      "implementation",
+      "--attribution",
+      "Co-Authored-By X"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

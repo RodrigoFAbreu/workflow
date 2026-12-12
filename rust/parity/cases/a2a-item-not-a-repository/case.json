@@ -1,0 +1,25 @@
+{
+  "id": "a2a-item-not-a-repository",
+  "kind": "cli",
+  "description": "no --repo-root outside any repository: git's own failure, exit 1",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "bundle",
+      "assert-not-rejected"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "bundle",
+      "assert-not-rejected"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

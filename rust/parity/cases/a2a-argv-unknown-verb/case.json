@@ -1,0 +1,25 @@
+{
+  "id": "a2a-argv-unknown-verb",
+  "kind": "cli",
+  "description": "an unknown verb after a step noun: invalid_request, step null",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "bundle",
+      "bogus"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "bundle",
+      "bogus"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

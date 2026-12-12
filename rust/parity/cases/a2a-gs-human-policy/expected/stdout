@@ -1,0 +1,21 @@
+{
+  "code": "human_gate",
+  "commit": null,
+  "evidence": {
+    "mode": "human",
+    "policy_digest": "2c07aacd29bbc5b92dfa95e62d29b68f3b288234ff59e6de305d33f6e885688c",
+    "requirements": [
+      {
+        "detail": "technical_approval is a human gate; a person decides it",
+        "id": "human_gate",
+        "met": false
+      }
+    ],
+    "source": "file_tightened"
+  },
+  "message": "wi/implementation: the technical_approval gate is not satisfiable by policy (mode 'human'); unmet: ['human_gate: technical_approval is a human gate; a person decides it']. Nothing was written",
+  "ok": false,
+  "refusal": "GateNotSatisfiableError",
+  "state_changed": false,
+  "step": "gate satisfy"
+}

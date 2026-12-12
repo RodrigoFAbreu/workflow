@@ -1,0 +1,42 @@
+{
+  "id": "a2a-argv-repo-root-missing",
+  "kind": "cli",
+  "description": "a --repo-root that is not a directory",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "--repo-root",
+      "no-such-dir",
+      "gate",
+      "check",
+      "--stage",
+      "implementation"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "--repo-root",
+      "no-such-dir",
+      "gate",
+      "check",
+      "--stage",
+      "implementation"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    },
+    {
+      "name": "tmp-paths",
+      "where": "stderr:re:.*"
+    }
+  ]
+}

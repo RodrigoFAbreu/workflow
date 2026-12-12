@@ -205,3 +205,30 @@ the four non-UTF-8 cases list a defect (`DIV-NONUTF8-ARGV`, through `defects/a1.
 The 847 existing protocol and state CLI cases keep running `workflow-core-protocol-cli` and `workflow-core-state-cli`. They are
 re-pointed to `workflow protocol` and `workflow state` after refactor B2 re-encodes the case directories. `parity.py binaries` already
 lists `workflow`, because the new cases run it.
+
+## Slice A2a: the step subcommands
+
+```
+workflow [--repo-root PATH] [--now ISO8601] <noun> <verb> [--option value ...]
+```
+
+- The arguments are a step call when, past any leading `--repo-root`/`--now` pairs, the next word
+  is a step noun (`plan`, `review`, `bundle`, `gate`, `amendment`, `checkpoint`, `impl`,
+  `functional`, `remediation`, `accept`, `pr`, `policy`, `legacy`, `archive`). The step's own
+  parser then reads every argument and always answers with one JSON envelope on stdout, exit
+  status 0 to 4: an unknown verb, an unknown, missing or repeated option, a value the step does not
+  admit and an argument that is not UTF-8 are its `invalid_request` (exit 2). The grammar, the
+  envelope, the exit statuses, the transaction runner and the commit writer are
+  `rust/crates/workflow-core/docs/protocol/step-conventions.md`; the steps of this slice are
+  `a2a.md` beside it.
+- Everything else is slice A1's dispatch above, byte for byte, so its ten `wcli-top-*` cases are
+  unchanged: `workflow`, `--version`, `--help` (which still lists the pass-through words only), an
+  unknown first word (`unknown subcommand "bogus" (choose from 'protocol', 'state')`), and a
+  global option before a pass-through word or before nothing (`unrecognized option
+  "--repo-root"`).
+- Of the agreed direction above, the first bullet holds (an invalid request after a step noun is
+  the JSON envelope). The second (an unknown first word as the envelope with `"step": null`), and
+  with it the third's "only", are not taken in this slice: an unknown first word keeps A1's text,
+  because the envelope would change the recorded bytes of five `wcli-top-*` cases and the help.
+  It stays open for the lanes to decide.
+
