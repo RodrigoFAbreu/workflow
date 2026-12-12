@@ -410,6 +410,13 @@ consumed("state-list", [1, 2])
 add("_consumed_plan_review_content_ids_of", "state-float-pinned-divergence", [".", WI],
     files={STATE_PATH: '{"work_items": {"wi": {"consumed_plan_review_content_ids": ["%s"], "x": 1.5}}}\n' % C1},
     defect="DIV-FLOAT")
+add("_consumed_plan_review_content_ids_of", "state-lone-surrogate-pinned-divergence", [".", WI],
+    files={STATE_PATH: '{"work_items": {"wi": {"consumed_plan_review_content_ids": ["%s"], "note": "\\ud800"}}}\n' % C1},
+    defect="DIV-LONE-SURROGATE")
+add("_consumed_plan_review_content_ids_of", "state-nesting-1001-pinned-divergence", [".", WI],
+    files={STATE_PATH: '{"work_items": {"wi": {"consumed_plan_review_content_ids": ["%s"], "deep": %s}}}\n' % (
+        C1, "[" * 1001 + "0" + "]" * 1001)},
+    defect="DIV-NESTING")
 consumed("state-null", None)
 consumed("state-invalid-json", None, raw="{not json\n")
 consumed("state-empty-file", None, raw="")
@@ -513,6 +520,7 @@ def wm(label, args=None, kwargs=None, bundle=None, **kw):
 
 
 wm("ok-fresh")
+wm("head-unborn", kwargs={"setup": [{"git": ["update-ref", "-d", "refs/heads/main"]}]})
 wm("ok-allow-rebind-fresh", kwargs={"allow_rebind": True})
 F = facts()
 wm("ok-overwrite-bound", untracked={CUR + "/MANIFEST.md": bound(WI, F["v0"])})
@@ -884,6 +892,7 @@ def close(label, stage="plan", wid=WI, kwargs=None, untracked=None, normalize=No
 
 B = bundle_untracked
 close("plan-ok", untracked=B())
+close("plan-head-unborn", untracked=B(), kwargs={"setup": [{"git": ["update-ref", "-d", "refs/heads/main"]}]})
 close("plan-ok-pin-equal", untracked=dict(B(), **under(PIN, pin_files())))
 close("plan-pin-differs", untracked=dict(B(), **under(PIN, pin_files(PLAN + "pinned\n"))), normalize=TMP_NORMALIZE)
 close("plan-pin-plan-missing", untracked=dict(B(), **under(PIN, {"docs/registry.json": "{}\n"})))
@@ -1031,8 +1040,9 @@ def staging(pin=True, plan=PLAN, inputs=None, **kw):
     return out
 
 
-def staged(label, token=TOKEN, wid=WI, untracked=None, chmod=None, normalize=None, defect=None, **repo_kw):
-    return add(STAGED, label, [".", wid, token], {}, repo=repo(untracked=untracked or {}, **repo_kw),
+def staged(label, token=TOKEN, wid=WI, untracked=None, chmod=None, normalize=None, defect=None, kwargs=None,
+           **repo_kw):
+    return add(STAGED, label, [".", wid, token], kwargs or {}, repo=repo(untracked=untracked or {}, **repo_kw),
                chmod=chmod, normalize=normalize, defect=defect)
 
 
@@ -1053,6 +1063,12 @@ staged("failed-unknown-item", untracked=staging(), state_doc=state(work_items={}
 staged("failed-state-invalid", untracked=staging(), state_doc="{\n")
 staged("state-float-pinned-divergence", untracked=staging(), state_doc=jtext(state(score=1)).replace('"score": 1', '"score": 1.5'),
        defect="DIV-FLOAT")
+# the document is changed in the worktree only, so HEAD (and the bundle's recorded head) stay as generated
+staged("state-lone-surrogate-pinned-divergence", untracked=staging(), defect="DIV-LONE-SURROGATE",
+       unstaged={STATE_PATH: jtext(state(note="XX")).replace('"note": "XX"', '"note": "\\ud800"')})
+staged("state-nesting-1001-pinned-divergence", untracked=staging(), defect="DIV-NESTING",
+       unstaged={STATE_PATH: jtext(state(deep="XX")).replace('"deep": "XX"', '"deep": ' + "[" * 1001 + "0" + "]" * 1001)})
+staged("failed-head-unborn", untracked=staging(), kwargs={"setup": [{"git": ["update-ref", "-d", "refs/heads/main"]}]})
 staged("failed-pin-unreadable", untracked=staging(), chmod={STG_PIN + "/docs/plan.md": "0o000"})
 staged("failed-discard-fails", untracked=dict(staging(change={"notes.txt": "x\n"}), **LIVE_OLD),
        chmod={STG_CUR: "0o555"})
