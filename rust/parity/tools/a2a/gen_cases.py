@@ -39,6 +39,34 @@ HOOK = ('mkdir -p .git/hooks && printf \'#!/bin/sh\\necho "pre-commit: refused" 
         '> .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit && ')
 EVIDENCE = ('"$@"; s=$?; { git rev-parse HEAD; git log -1 --format="%T%n%B"; '
             'git status --porcelain=v1 --untracked-files=no; } > .a2a-git 2>&1; exit $s')
+#: The evidence of a case that also lists the lock files the step left beside the state file.
+EVIDENCE_LOCKS = EVIDENCE.replace(
+    "git status --porcelain=v1 --untracked-files=no; }",
+    "git status --porcelain=v1 --untracked-files=no; ls .ai-review/runtime 2>&1; }")
+#: The evidence of `bundle generate`'s success: the bundle files it wrote, with their sizes.
+#: A Python projection of `bundle generate`'s success envelope that drops what holds the work tree's
+#: absolute path (the generator's `wrote:` line and the bundle id its manifest hashes with it).
+PROJECT_BUNDLE = ('import json,sys\n'
+                  'd=json.load(open(sys.argv[1]))\n'
+                  'g=d["evidence"]["generator"] if "evidence" in d else d["generator"]\n'
+                  'g["stdout"]="".join(l for l in g["stdout"].splitlines(True) '
+                  'if "wrote:" not in l and "bundle_id" not in l)\n'
+                  'print(json.dumps(d,indent=1,sort_keys=True))')
+EVIDENCE_BUNDLE = ('"$@" > .git/a2a-out; s=$?; {PYTHON} -c \'' + PROJECT_BUNDLE + '\' .git/a2a-out; rm -f .git/a2a-out; '
+                   '{ git rev-parse HEAD; git status --porcelain=v1 --untracked-files=no; '
+                   'find .ai-review -type f | LC_ALL=C sort; '
+                   'tar -tzf .ai-review/wi/review-bundle.tar.gz | LC_ALL=C sort; } > .a2a-git 2>&1; '
+                   'rm -rf .ai-review; rm -f scripts; exit $s')
+#: A pre-commit hook that probes the state lock (`flock -n` fails when the lock is held).
+HOOK_PROBE = ('mkdir -p .git/hooks && printf \'#!/bin/sh\\nflock -n .ai-review/runtime/WORKFLOW_STATE.lock true '
+              '|| { echo "pre-commit: the state lock is held" >&2; exit 1; }\\n\' > .git/hooks/pre-commit '
+              '&& chmod +x .git/hooks/pre-commit && ')
+#: A `git` wrapper first on the PATH: it runs the real git and then exits 128 for `commit`, so the
+#: commit has landed when git reports its failure.
+GIT_LANDS_THEN_FAILS = (
+    'mkdir -p .git/wbin && REAL=$(command -v git) && printf \'#!/bin/sh\\n%s "$@"; s=$?; '
+    '[ "$1" = commit ] && exit 128; exit $s\\n\' "$REAL" > .git/wbin/git && chmod +x .git/wbin/git '
+    '&& PATH="$PWD/.git/wbin:$PATH" && ')
 TMP = [{"name": "tmp-paths", "where": "stdout:re:.*"}, {"name": "tmp-paths", "where": "stderr:re:.*"}]
 
 #: The lifecycle states the cases start from: name -> the committed case whose `repo` it is.
@@ -177,11 +205,11 @@ class Gen:
         return base(name, self.cases)
 
     def case(self, cid, description, argv, repo=None, hook=False, now=True, defect=None, normalize=(),
-             pre=""):
+             pre="", evidence=None):
         cid = "a2a-" + cid
         full = (["--now", NOW] if now else []) + argv
         if repo is not None:
-            script = (HOOK if hook else "") + pre + EVIDENCE
+            script = (HOOK if hook else "") + pre + (evidence or EVIDENCE)
             wrap = ["sh", "-c", script, "sh"]
         elif pre:
             wrap = ["sh", "-c", pre + '"$@"', "sh"]
@@ -308,6 +336,16 @@ def bundle_cases(g):
       pre="mkdir -p scripts && cp {WF}/scripts/prepare-ai-review.sh scripts/ && ")
 
 
+def bundle_generate_success(g):
+    c, b = g.case, g.base
+    # the generator runs for real: the wrapper sorts what it wrote, so a file's order never matters
+    c("bundle-gen-success", "the generator succeeds: the envelope's base default, bundle_dir and the generator's "
+      "own output, and the files it wrote",
+      ["bundle", "generate", "--stage", "implementation"], repo=b("impl"),
+      pre="ln -s {WF}/scripts scripts && echo /scripts >> .git/info/exclude && ",
+      evidence=EVIDENCE_BUNDLE)
+
+
 def gate_check_cases(g):
     c, b = g.case, g.base
     c("gc-impl-reachable", "the technical gate is reachable", GC_I, repo=b("impl"))
@@ -422,6 +460,22 @@ def gate_satisfy_cases(g):
     c("gs-pending-unstaged", "the record published, not staged (the process stopped before its commit): "
       "Python re-stamps it, Rust commits it as it is", GS_I, repo=unstaged, defect=PENDING)
 
+    c("gs-commit-landed-nonzero", "git commits and then exits 128: the commit has landed, so both sides keep the "
+      "approval (nothing is restored) and report the failure", GS_I, repo=b("impl"), pre=GIT_LANDS_THEN_FAILS)
+    c("gs-hook-probes-lock", "a pre-commit hook finds the state lock free: the commit runs without it (parity)",
+      GS_I, repo=b("impl"), pre=HOOK_PROBE, evidence=EVIDENCE_LOCKS)
+    c("gs-refusal-no-lock-file", "a refusal before the first write creates no lock file", GS_I,
+      repo=b("impl-mixtech"), evidence=EVIDENCE_LOCKS)
+
+    def other_fields(st):
+        rec = st["work_items"]["wi"]["technical_approval"]
+        rec["waived_guarantees"] = ["other-waiver"]
+        rec["user_confirmation"] = "other"
+        rec["policy_evidence"]["trust"] = "other"
+    c("gs-pending-other-fields", "a published record whose waived_guarantees, user_confirmation and policy_evidence "
+      "trust differ from the ones the step builds: both sides build the record again", GS_I,
+      repo=edit_state(copy.deepcopy(unstaged), other_fields))
+
     def other_digest(st):
         rec = st["work_items"]["wi"]["technical_approval"]
         rec["policy_evidence"]["policy_digest"] = "f" * 64
@@ -494,7 +548,7 @@ def main(argv):
     cases, scratch = Path(argv[0]), Path(argv[1])
     scratch.mkdir(parents=True, exist_ok=True)
     g = Gen(cases, scratch)
-    for fn in (argv_cases, item_cases, bundle_cases, gate_check_cases, gate_satisfy_cases, floor_cases):
+    for fn in (argv_cases, item_cases, bundle_cases, bundle_generate_success, gate_check_cases, gate_satisfy_cases, floor_cases):
         fn(g)
     print(f"{len(g.made)} cases")
     return 0
