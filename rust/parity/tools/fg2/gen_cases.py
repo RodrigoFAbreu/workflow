@@ -97,7 +97,7 @@ def oracle(files, repo, code):
     tmp, cwd, env, _labels = built(files, repo)
     try:
         proc = subprocess.run(
-            [sys.executable, "-c", "import sys; sys.path.insert(0, %r)\n" % str(WT / "scripts") + code],
+            [sys.executable, "-c", "import sys; sys.path.insert(0, %r)\n" % str(parity.python_scripts()) + code],
             cwd=cwd, env=env, capture_output=True, text=True,
         )
         if proc.returncode != 0:
