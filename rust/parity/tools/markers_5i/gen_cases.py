@@ -2,12 +2,14 @@
 """Writes the `ps5i-*` function cases of slice 5i (the marker and narrative parser, the sweeps and
 the early plan checks of `workflow_state.py`) into CASESDIR: `case.json` only; `parity.py record`
 writes `expected/`. Deterministic: the same inputs give byte-identical cases. It reads the
-installed `scripts/` to pick valid unit indexes and nothing else.
+frozen `scripts/` to pick valid unit indexes and nothing else.
 Usage: gen_cases.py CASESDIR"""
 import json, pathlib, shutil, sys
 
 REPO = pathlib.Path(__file__).resolve().parents[4]
-sys.path[:0] = [str(REPO / "scripts")]
+sys.path.append(str(REPO / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
+sys.path[:0] = [str(frozen_scripts())]
 sys.dont_write_bytecode = True
 import workflow_state as ws
 

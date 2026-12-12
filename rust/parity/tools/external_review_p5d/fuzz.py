@@ -30,7 +30,9 @@ Usage: fuzz.py FAMILY N SEED"""
 import json, os, pathlib, random, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 REPO = pathlib.Path(__file__).resolve().parents[4]
-sys.path[:0] = [str(REPO / "scripts"), str(REPO / "rust/parity/adapters"), str(REPO / "rust/parity"),
+sys.path.append(str(REPO / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
+sys.path[:0] = [str(frozen_scripts()), str(REPO / "rust/parity/adapters"), str(REPO / "rust/parity"),
                 str(pathlib.Path(__file__).resolve().parent), str(REPO / "rust/parity/tools/protocol_p5e")]
 sys.dont_write_bytecode = True
 import workflow_protocol as p  # noqa: E402

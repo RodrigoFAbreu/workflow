@@ -3508,7 +3508,9 @@ class RustWorkflowTest(unittest.TestCase):
         self.assertIn('python3 rust/parity/parity_ci.py verdict "$reports"', script)
 
     def test_parity_jobs_verify_the_cached_oracle_before_use(self):
-        for name, consumer in (("checks", "Parity harness tests"), ("parity", "Parity shard"),
+        # In `checks`, `cargo test` is the first reader: the Rust table and cross-language tests
+        # read the frozen Python through `rust/parity/oracle.py scripts-dir`.
+        for name, consumer in (("checks", "cargo test"), ("parity", "Parity shard"),
                                ("verdict", "Verify parity coverage and proof")):
             with self.subTest(job=name):
                 job = self.job(name)

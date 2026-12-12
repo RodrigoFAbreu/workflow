@@ -8,7 +8,7 @@ captured, in its own temporary working directory under TMPDIR built as the harne
 (input/ tree, repository fixture, chmod map, hermetic git environment); a case wrapped in
 `sh -c` runs with its working directory removed, or with `$PWD` substituted. Writes
 {case id: [arcs]} to OUT.json and prints the number of distinct arcs of each prefix. Reads the
-installed `scripts/` of this checkout. Run it under the D-013 memory cap.
+frozen `scripts/` (the parity oracle). Run it under the D-013 memory cap.
 Usage: arcs.py CASESDIR OUT.json"""
 import argparse
 import contextlib
@@ -23,7 +23,9 @@ import sys
 import tempfile
 
 REPO = pathlib.Path(__file__).resolve().parents[4]
-sys.path[:0] = [str(REPO / "scripts"), str(REPO / "rust/parity")]
+sys.path.append(str(REPO / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
+sys.path[:0] = [str(frozen_scripts()), str(REPO / "rust/parity")]
 sys.dont_write_bytecode = True
 import workflow_protocol as p  # noqa: E402
 import workflow_gate_policy as gp  # noqa: E402

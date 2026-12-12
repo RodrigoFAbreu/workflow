@@ -6,13 +6,15 @@ each), Rust through the shim. Families: `start` (transition_checkpoint_in_progre
 `enter` (enter_self_reviewing_implementation) and `held` (`_primitive_held` scripts). States and
 registries are drawn plausible and, at a rate, mistyped anywhere. Nesting stays below the writer's
 limit (the `DIV-NESTING` pins). Needs the debug shim (`cargo build`, or PARITY_RUST_TARGET); reads the
-installed `scripts/` of this checkout. Prints the mismatch count and the outcome kinds; N is at most
+frozen `scripts/` (the parity oracle). Prints the mismatch count and the outcome kinds; N is at most
 20,000; wrap the run in `timeout` and the D-013 cap, with TMPDIR outside the repository.
 Usage: fuzz.py FAMILY N SEED   (FAMILY: start complete enter held)"""
 import copy, json, os, pathlib, random, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 REPO = pathlib.Path(__file__).resolve().parents[4]
-sys.path[:0] = [str(REPO / "scripts"), str(REPO / "rust/parity/adapters")]
+sys.path.append(str(REPO / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
+sys.path[:0] = [str(frozen_scripts()), str(REPO / "rust/parity/adapters")]
 sys.dont_write_bytecode = True
 import workflow_state as ws
 import parity_wrappers as w

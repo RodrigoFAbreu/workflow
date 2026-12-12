@@ -134,6 +134,19 @@ def write(c: dict) -> None:
     (d / "case.json").write_text(json.dumps(c, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def real_path(path):
+    """A `--real` path; one under `scripts/` is read from the frozen Python (the parity oracle,
+    rust/parity/README.md, "Which Python tree"), never from the installed tree."""
+    parts = pathlib.PurePosixPath(path).parts
+    if parts[:1] != ("scripts",):
+        return REPO / path
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("parity_oracle", REPO / "rust" / "parity" / "oracle.py")
+    parity_oracle = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(parity_oracle)
+    return parity_oracle.frozen_scripts().joinpath(*parts[1:])
+
+
 def main(argv: list[str]) -> int:
     n_mutants, seed, real = 0, 0, []
     i = 0
@@ -165,7 +178,7 @@ def main(argv: list[str]) -> int:
             continue
         write(case(f"pyast-parse-mutant-{seed}-{k:03d}", "pyast.parse", src))
     for path in real:
-        text = (REPO / path).read_text(encoding="utf-8")
+        text = real_path(path).read_text(encoding="utf-8")
         slug = os.path.basename(path).replace(".py", "").replace("_", "-")
         write(case(f"pyast-parse-real-{slug}", "pyast.parse", text))
     return 0

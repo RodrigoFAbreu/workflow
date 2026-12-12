@@ -326,7 +326,7 @@ operation the CLI runs (the state read from the file), here with the root `.`.
 
 ## Rerunning the evidence of slice P5e
 
-The tools are in `rust/parity/tools/protocol_p5e/` and read this checkout's installed `scripts/`. Run
+The tools are in `rust/parity/tools/protocol_p5e/` and read the frozen `scripts/` (the parity oracle). Run
 each under the D-013 memory cap with `TMPDIR` and every output outside the repository; record with
 `TMPDIR` unset.
 

@@ -10,12 +10,14 @@ functions slice P5c ports, over the `protocol-p5c-*` function cases of CASESDIR:
 thunks). The branches of `unrecorded_manual_verdict` and `generation_refuses` for the
 implementation stage and `_review_gate_row`'s technical gate are slice P5e's: no P5c case reaches
 them. Each case runs in process as the harness builds it. Writes {case id: [arcs]} to OUT.json and
-prints the number of distinct arcs. Reads the installed `scripts/` of this checkout. Run it under
+prints the number of distinct arcs. Reads the frozen `scripts/` (the parity oracle). Run it under
 the D-013 memory cap.
 Usage: arcs.py CASESDIR OUT.json"""
 import importlib, json, os, pathlib, re, shutil, sys, tempfile
 REPO = pathlib.Path(__file__).resolve().parents[4]
-sys.path[:0] = [str(REPO / "scripts"), str(REPO / "rust/parity/adapters"), str(REPO / "rust/parity")]
+sys.path.append(str(REPO / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
+sys.path[:0] = [str(frozen_scripts()), str(REPO / "rust/parity/adapters"), str(REPO / "rust/parity")]
 sys.dont_write_bytecode = True
 import workflow_protocol as p  # noqa: E402
 import workflow_gate_policy as gp  # noqa: E402

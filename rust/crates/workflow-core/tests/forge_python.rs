@@ -6,7 +6,9 @@
 //! - `CS_PATH` against `os.confstr("CS_PATH")`.
 //!
 //! Skipped with a message (a failure when CI is "true", like the other Python-gated tests)
-//! when python3 is not 3.14.
+//! when python3 is not 3.14. The Python is the frozen `scripts/` (`tests/frozen/mod.rs`).
+
+mod frozen;
 
 use std::io::Write;
 use std::process::{Command, Stdio};
@@ -277,9 +279,15 @@ fn fromisoformat_and_check_time_equal_python() {
         skip("python3 is not 3.14");
         return;
     }
+    let Some(scripts) = frozen::scripts() else {
+        skip("the frozen scripts/ is unavailable");
+        return;
+    };
     let inputs = corpus();
-    let scripts = concat!(env!("CARGO_MANIFEST_DIR"), "/../../../scripts");
-    let script = format!("import sys; sys.path.insert(0, {scripts:?})\n{PY_ISO}");
+    let scripts = scripts.display().to_string();
+    let script = format!(
+        "import sys; sys.dont_write_bytecode = True; sys.path.insert(0, {scripts:?})\n{PY_ISO}"
+    );
     let out = python(&script, &serde_json::to_vec(&inputs).unwrap());
     let answers: Vec<Value> = serde_json::from_slice(&out).unwrap();
     assert_eq!(answers.len(), inputs.len());

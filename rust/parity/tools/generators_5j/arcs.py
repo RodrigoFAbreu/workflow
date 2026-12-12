@@ -4,11 +4,13 @@ exception class and message template) of the functions slice 5j ports, plus the 
 outcome of the result, over the `ps5j-*` cases of CASESDIR. Each case runs in its own temp cwd
 (under TMPDIR: set it outside the repository) with its repo fixture, under the harness's hermetic
 git environment. Writes {case id: [arcs]} to OUT.json and prints the number of distinct arcs.
-Reads the installed `scripts/` of this checkout.
+Reads the frozen `scripts/` (the parity oracle).
 Usage: arcs.py CASESDIR OUT.json [--cases-from FILE]"""
 import importlib, json, os, pathlib, re, shutil, sys, tempfile
 REPO = pathlib.Path(__file__).resolve().parents[4]
-sys.path[:0] = [str(REPO / "scripts"), str(REPO / "rust/parity/adapters"), str(REPO / "rust/parity")]
+sys.path.append(str(REPO / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
+sys.path[:0] = [str(frozen_scripts()), str(REPO / "rust/parity/adapters"), str(REPO / "rust/parity")]
 sys.dont_write_bytecode = True
 import workflow_state as ws
 import workflow_backlog as wb

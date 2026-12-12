@@ -2,6 +2,7 @@
 """Verify and cache the published Python scripts used by Rust parity."""
 
 import argparse
+import functools
 import hashlib
 import json
 import os
@@ -16,6 +17,11 @@ from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
 PIN = Path(__file__).with_name("oracle.json")
+REPO = Path(__file__).resolve().parents[2]
+#: The scripts directory a caller already resolved with `frozen_scripts()`, handed to a child that
+#: runs in a hermetic environment (no cache root): the parity harness sets it for the reference-step
+#: cases (`tools/steps/step.py`). The child verifies the tree again before trusting it.
+SCRIPTS_ENV = "PARITY_FROZEN_SCRIPTS"
 RELEASES = "https://github.com/RodrigoFAbreu/workflow/releases/download"
 SHA256 = re.compile(r"[a-f0-9]{64}")
 
@@ -214,15 +220,55 @@ def ensure(*, pin_path=PIN, cache=None, from_dir=None, from_archive=None):
     return entry / "scripts"
 
 
+@functools.lru_cache(maxsize=None)
+def _ensured(cache):
+    return ensure(cache=cache)
+
+
+@functools.lru_cache(maxsize=None)
+def _verified(scripts):
+    verify_scripts(scripts, load_pin(PIN))
+    return scripts
+
+
+def frozen_scripts():
+    """The frozen Python the Rust port must match: the verified oracle `scripts/` by default, or
+    `REPO/scripts` under `PARITY_PYTHON_TREE=repo` (local debugging only, refused under CI).
+
+    Every reader of the frozen source goes through this (the parity harness, the reference steps,
+    the codegen generators and their Rust tests, the authoring tools), so installing a newer
+    Workflow release in this repository changes none of them. It also turns bytecode writing off:
+    a `__pycache__` written into the oracle tree would fail its digest."""
+    sys.dont_write_bytecode = True
+    handed = os.getenv(SCRIPTS_ENV)
+    if handed:
+        scripts = Path(handed)
+        if scripts == REPO / "scripts":
+            if "true" in (os.getenv("GITHUB_ACTIONS"), os.getenv("CI")):
+                raise ValueError("PARITY_PYTHON_TREE=repo is only available for local debugging")
+            return scripts
+        return _verified(scripts)
+    if python_tree_mode() == "repo":
+        return REPO / "scripts"
+    return _ensured(cache_root().resolve())
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("ensure",))
+    parser.add_argument("command", choices=("ensure", "scripts-dir"),
+                        help="ensure: verify or fetch the pinned release and print its scripts/; "
+                             "scripts-dir: print the frozen scripts/ (frozen_scripts())")
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--from-dir", type=Path, help="directory containing the three release assets")
     source.add_argument("--from-archive", type=Path, help="archive beside its SHA256SUMS and manifest")
     args = parser.parse_args(argv)
     try:
-        print(ensure(from_dir=args.from_dir, from_archive=args.from_archive))
+        if args.command == "scripts-dir":
+            if args.from_dir is not None or args.from_archive is not None:
+                parser.error("scripts-dir takes no --from-dir or --from-archive")
+            print(frozen_scripts())
+        else:
+            print(ensure(from_dir=args.from_dir, from_archive=args.from_archive))
     except (OSError, ValueError, tarfile.TarError) as exc:
         print(f"ERROR: parity oracle: {exc}", file=sys.stderr)
         return 1

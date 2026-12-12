@@ -5,6 +5,8 @@
 //! Every wait has a timeout and the Python child is killed on every exit path,
 //! so a regression fails the test instead of hanging it.
 
+mod frozen;
+
 use std::io::{BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Child, ChildStdin, Command, Stdio};
@@ -24,8 +26,9 @@ use workflow_core::temp::{FixedRootTemp, SystemTempRoot, TempRoot};
 const WAIT: Duration = Duration::from_secs(20);
 const SETTLE: Duration = Duration::from_millis(600);
 
+/// The frozen `scripts/` (the parity oracle, `tests/frozen/mod.rs`).
 fn scripts_dir() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../scripts")
+    frozen::scripts().expect("the frozen scripts/ (rust/parity/oracle.py scripts-dir)")
 }
 
 struct Py {
@@ -45,6 +48,7 @@ impl Py {
         );
         let mut child = Command::new("python3")
             .arg("-I")
+            .arg("-B")
             .arg("-c")
             .arg(program)
             .env("PYTHONDONTWRITEBYTECODE", "1")
@@ -357,6 +361,7 @@ fn the_owner_token_shape_check_answers_as_python_does() {
     );
     let mut child = Command::new("python3")
         .arg("-I")
+        .arg("-B")
         .arg("-c")
         .arg(program)
         .env("PYTHONDONTWRITEBYTECODE", "1")

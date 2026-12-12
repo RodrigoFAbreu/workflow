@@ -5,8 +5,9 @@ import re
 import unittest
 from pathlib import Path
 
+import oracle
+
 HERE = Path(__file__).resolve().parent
-FROZEN = HERE.parents[1] / "scripts" / "workflow_state.py"
 ORACLE = HERE / "tools" / "steps" / "steps_a2a.py"
 
 
@@ -41,7 +42,7 @@ def preflight(path, name):
 
 class AcceptancePreflightTest(unittest.TestCase):
     def test_the_copied_preflight_is_the_frozen_commands(self):
-        frozen = preflight(FROZEN, "_commit_gate_policy_floor_cli")
+        frozen = preflight(oracle.frozen_scripts() / "workflow_state.py", "_commit_gate_policy_floor_cli")
         copy = preflight(ORACLE, "policy_floor_commit")
         self.assertEqual(len(frozen), 2, frozen)
         self.assertEqual(copy, frozen)

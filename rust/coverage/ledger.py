@@ -47,7 +47,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 LEDGER_PATH = "docs/rust-port/COVERAGE.md"
 VERDICTS_PATH = "rust/coverage/verdicts.toml"
 CASES_DIR = "rust/parity/cases"
-SCRIPTS_DIR = "scripts"
+SCRIPTS_DIR = "scripts"  # its name in the ledger text; the files are read from `_frozen_scripts()`
 
 # Where a test class counts as "named" (git-tracked files under these roots). One constant, so
 # that refactor B2's document split is a one-line change here.
@@ -128,6 +128,20 @@ class LedgerError(Exception):
 
 def _read(rel):
     with open(os.path.join(ROOT, rel), encoding="utf-8", errors="replace") as fh:
+        return fh.read()
+
+
+def _frozen_scripts():
+    """The frozen Python's `scripts/` (`oracle.frozen_scripts()`, rust/parity/README.md, "Which
+    Python tree"): the reference whose test classes the ledger counts, never the installed tree."""
+    if os.path.join(ROOT, "rust", "parity") not in sys.path:
+        sys.path.append(os.path.join(ROOT, "rust", "parity"))
+    from oracle import frozen_scripts
+    return str(frozen_scripts())
+
+
+def _read_frozen(name):
+    with open(os.path.join(_frozen_scripts(), name), encoding="utf-8", errors="replace") as fh:
         return fh.read()
 
 
@@ -384,7 +398,7 @@ def _rust_port(name, rust_fns):
 def module_defs():
     defs = {}
     for m in MODULES:
-        tree = ast.parse(_read(f"{SCRIPTS_DIR}/{m}.py"))
+        tree = ast.parse(_read_frozen(f"{m}.py"))
         defs[m] = {
             n.name
             for n in tree.body
@@ -557,11 +571,11 @@ def collect_classes(defs, inherited=None):
     runs, has own tests) for each class that inherits `test*` methods it does not override from
     a class of its module: those runs are outside the universe's counts."""
     rows = []
-    harness = _helpers(ast.parse(_read(f"{SCRIPTS_DIR}/{HARNESS_MODULE}.py")))
-    for f in sorted(os.listdir(os.path.join(ROOT, SCRIPTS_DIR))):
+    harness = _helpers(ast.parse(_read_frozen(f"{HARNESS_MODULE}.py")))
+    for f in sorted(os.listdir(_frozen_scripts())):
         if not f.endswith("_test.py"):
             continue
-        tree = ast.parse(_read(f"{SCRIPTS_DIR}/{f}"))
+        tree = ast.parse(_read_frozen(f))
         alias = _aliases(tree)
         gen_helpers = generator_helpers(tree, harness)
         local = {n.name: n for n in tree.body if isinstance(n, ast.ClassDef)}

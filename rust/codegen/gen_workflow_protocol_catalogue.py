@@ -27,7 +27,7 @@ generator evaluates it for every pair the row covers (`remedy_by_pair`) so the R
 `--verify` can hold the hand-written copy to the real one.
 
 A Rust test regenerates the file with `--print` and compares it with the committed one. Python
-standard library only. Reads the installed `scripts/` (rust/parity/README.md, "Which Python tree").
+standard library only. Reads the frozen `scripts/` (`oracle.frozen_scripts()`; rust/parity/README.md, "Which Python tree").
 """
 import ast
 import hashlib
@@ -47,7 +47,7 @@ _spec.loader.exec_module(c)
 g = c.g
 
 OUT = g.OUT / "protocol_catalogue.rs"
-SCRIPTS = g.REPO / "scripts"
+SCRIPTS = g.SCRIPTS
 
 #: The constants this generator emits; `gen_workflow_protocol_tables.CATALOGUE_GENERATED` lists the
 #: same names for the header of the constants file (`--verify` holds the two lists equal).

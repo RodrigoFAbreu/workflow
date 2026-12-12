@@ -1,5 +1,5 @@
 //! Slice GP-3: the evidence half of `workflow_gate_policy` against the live Python
-//! (`scripts/workflow_gate_policy.py`, the installed reference the parity harness runs). One
+//! (`scripts/workflow_gate_policy.py`, the frozen reference the parity harness runs). One
 //! sequence of public calls on one repository: the anchor, positions, the two ingests, the
 //! stored fact, the cause table, the stale-evidence table, the acceptance and technical gates
 //! and the human-acceptance check. Both sides print every answer and the git calls it made
@@ -7,7 +7,10 @@
 //! `json.dumps(indent=2, ensure_ascii=False)`, and the texts must be equal byte for byte: that
 //! pins the insertion order of every dict the slice builds (the parity frames sort keys) and the
 //! argv of every git call, `merge-base --is-ancestor` included. Skipped, loudly, when `python3`
-//! or the Python source is absent.
+//! or the Python source is absent. The Python is the frozen `scripts/` (the parity oracle,
+//! `tests/frozen/mod.rs`).
+
+mod frozen;
 
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -56,13 +59,6 @@ impl GitRunner for Recording {
         ]));
         self.inner.run(cmd)
     }
-}
-
-fn wf_root() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../..")
-        .canonicalize()
-        .unwrap()
 }
 
 fn git(dir: &Path, args: &[&str]) -> String {
@@ -422,9 +418,14 @@ fn pretty(v: &Value) -> String {
 
 #[test]
 fn the_answers_their_key_order_and_the_git_calls_are_the_python_ones() {
-    let scripts = wf_root().join("scripts");
+    let Some(scripts) = frozen::scripts() else {
+        return;
+    };
     if !scripts.join("workflow_gate_policy.py").exists() {
-        eprintln!("SKIP: scripts/workflow_gate_policy.py not found");
+        eprintln!(
+            "SKIP: workflow_gate_policy.py not found in {}",
+            scripts.display()
+        );
         return;
     }
     if Command::new("python3").arg("-c").arg("").output().is_err() {

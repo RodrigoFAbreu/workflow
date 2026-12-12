@@ -184,7 +184,7 @@ divergence.
 
 ## Rerunning the evidence of slice P5a
 
-The tools are in `rust/parity/tools/protocol_p5a/` and read this checkout's installed `scripts/`. Run
+The tools are in `rust/parity/tools/protocol_p5a/` and read the frozen `scripts/` (the parity oracle). Run
 each under the D-013 memory cap with `TMPDIR` and every output outside the repository; record with
 `TMPDIR` unset.
 

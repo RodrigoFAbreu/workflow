@@ -139,7 +139,7 @@ class OracleTest(unittest.TestCase):
             "function": {"function": {"python": "sample.value"}},
         }
         with (patch.dict(os.environ, {"PARITY_PYTHON_TREE": "oracle"}),
-              patch.object(parity, "_verified_scripts", return_value=scripts)):
+              patch.object(oracle, "_ensured", return_value=scripts)):
             for kind, spec in specs.items():
                 with self.subTest(kind=kind):
                     path = self.root / kind
@@ -148,10 +148,51 @@ class OracleTest(unittest.TestCase):
                     result = parity.run_side(parity.Case(path), "python")
                     expected = f"{scripts}/sample.py\n" if kind == "cli" else "#str\npublished"
                     self.assertEqual(result["stdout"], expected.encode())
-        with patch.object(parity, "_verified_scripts", side_effect=ValueError("broken pin")):
+        with patch.object(oracle, "_ensured", side_effect=ValueError("broken pin")):
             with patch.dict(os.environ, {"PARITY_PYTHON_TREE": "oracle"}):
                 with self.assertRaisesRegex(parity.HarnessError, "broken pin"):
                     parity.python_scripts()
+
+    def test_frozen_scripts_is_the_one_resolution(self):
+        scripts = self.ensure(from_dir=self.assets)
+        env = {"PARITY_PYTHON_TREE": "oracle", "GITHUB_ACTIONS": "false", "CI": "false"}
+        with patch.dict(os.environ, env), patch.object(oracle, "_ensured", return_value=scripts) as ensured:
+            os.environ.pop(oracle.SCRIPTS_ENV, None)
+            self.assertEqual(oracle.frozen_scripts(), scripts)
+            ensured.assert_called_once_with(oracle.cache_root().resolve())
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(oracle.main(["scripts-dir"]), 0)
+            self.assertEqual(out.getvalue(), f"{scripts}\n")
+            os.environ["PARITY_PYTHON_TREE"] = "repo"
+            self.assertEqual(oracle.frozen_scripts(), oracle.REPO / "scripts")
+            os.environ["CI"] = "true"
+            with self.assertRaisesRegex(ValueError, "only available for local debugging"):
+                oracle.frozen_scripts()
+            with contextlib.redirect_stderr(io.StringIO()) as err:
+                self.assertEqual(oracle.main(["scripts-dir"]), 1)
+            self.assertIn("only available for local debugging", err.getvalue())
+
+    def test_a_handed_scripts_directory_is_verified_again(self):
+        scripts = self.ensure(from_dir=self.assets)
+        env = {"PARITY_PYTHON_TREE": "oracle", "GITHUB_ACTIONS": "false", "CI": "false",
+               oracle.SCRIPTS_ENV: str(scripts)}
+        oracle._verified.cache_clear()
+        self.addCleanup(oracle._verified.cache_clear)
+        with (patch.dict(os.environ, env), patch.object(oracle, "PIN", self.pin_path),
+              patch.object(oracle, "_ensured", side_effect=AssertionError("not resolved again"))):
+            self.assertEqual(oracle.frozen_scripts(), scripts)
+            tampered = self.root / "tampered"
+            tampered.mkdir()
+            (tampered / "sample.py").write_text("def value(): return 'installed'\n")
+            os.environ[oracle.SCRIPTS_ENV] = str(tampered)
+            with self.assertRaisesRegex(ValueError, "tree SHA-256 mismatch"):
+                oracle.frozen_scripts()
+            os.environ[oracle.SCRIPTS_ENV] = str(oracle.REPO / "scripts")
+            self.assertEqual(oracle.frozen_scripts(), oracle.REPO / "scripts")
+            os.environ["GITHUB_ACTIONS"] = "true"
+            with self.assertRaisesRegex(ValueError, "only available for local debugging"):
+                oracle.frozen_scripts()
 
     def test_repo_override_is_local_only(self):
         with patch.dict(os.environ, {"PARITY_PYTHON_TREE": "repo", "GITHUB_ACTIONS": "false", "CI": "false"}):

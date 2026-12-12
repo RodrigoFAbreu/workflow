@@ -2,11 +2,13 @@
 """Per-case Python branch arcs (sys.monitoring: branch directions, line hits, raise sites by
 exception class and message template, and the `json.dumps` sort error) of the functions slice P1
 ports, over the `protocol-p1-*` cases of CASESDIR. Writes {case id: [arcs]} to OUT.json and prints
-the number of distinct arcs. Reads the installed `scripts/` of this checkout.
+the number of distinct arcs. Reads the frozen `scripts/` (the parity oracle).
 Usage: arcs.py CASESDIR OUT.json"""
 import importlib, json, pathlib, re, sys
 REPO = pathlib.Path(__file__).resolve().parents[4]
-sys.path[:0] = [str(REPO / "scripts"), str(REPO / "rust/parity/adapters")]
+sys.path.append(str(REPO / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
+sys.path[:0] = [str(frozen_scripts()), str(REPO / "rust/parity/adapters")]
 sys.dont_write_bytecode = True
 import workflow_protocol as p
 import parity_wrappers as w

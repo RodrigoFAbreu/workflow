@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the `protocol-p5a-*` cases of slice P5a (`case.json` and, where a case reads a tree, its
 `input/`) into OUTDIR, the full set before the trim; `parity.py record OUTDIR` writes `expected/`.
-Deterministic. WT is the checkout whose installed `scripts/` the cases are built against.
+Deterministic. WT is the checkout whose frozen `scripts/` the cases are built against.
 
 Families (function cases through `py_call` unless noted):
 - `decide`: `decide(repo_root, state, work_item_id, expect_state_identity)` with the state as an
@@ -27,8 +27,10 @@ import pathlib
 import sys
 
 WT = pathlib.Path(sys.argv[1]).resolve()
+sys.path.append(str(WT / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
 OUT = pathlib.Path(sys.argv[2])
-sys.path[:0] = [str(WT / "scripts"), str(WT / "rust/parity")]
+sys.path[:0] = [str(frozen_scripts()), str(WT / "rust/parity")]
 sys.dont_write_bytecode = True
 import workflow_state as ws  # noqa: E402
 import workflow_protocol as p  # noqa: E402

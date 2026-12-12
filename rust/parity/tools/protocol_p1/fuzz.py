@@ -7,7 +7,9 @@ Usage: fuzz.py FAMILY N SEED   (FAMILY: phase edge render covers remedy describe
 import json, os, pathlib, random, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 REPO = pathlib.Path(__file__).resolve().parents[4]
-sys.path[:0] = [str(REPO / "scripts"), str(REPO / "rust/parity/adapters")]
+sys.path.append(str(REPO / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
+sys.path[:0] = [str(frozen_scripts()), str(REPO / "rust/parity/adapters")]
 sys.dont_write_bytecode = True
 import workflow_protocol as p
 import parity_wrappers as w

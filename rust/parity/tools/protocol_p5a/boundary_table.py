@@ -13,8 +13,10 @@ The repository is a scratch git repository with one empty commit, under the syst
 import os, pathlib, shutil, subprocess, sys, tempfile
 
 REPO = pathlib.Path(__file__).resolve().parents[4]
+sys.path.append(str(REPO / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
 TEST = REPO / "rust/crates/workflow-core/tests/protocol_next_boundary.rs"
-sys.path[:0] = [str(REPO / "scripts")]
+sys.path[:0] = [str(frozen_scripts())]
 sys.dont_write_bytecode = True
 import workflow_protocol as p  # noqa: E402
 import workflow_state as ws  # noqa: E402

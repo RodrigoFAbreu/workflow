@@ -66,16 +66,10 @@ class HarnessError(Exception):
     pass
 
 
-@functools.lru_cache(maxsize=1)
-def _verified_scripts(cache):
-    return oracle.ensure(cache=cache)
-
-
 def python_scripts():
+    """The Python side's `scripts/`: `oracle.frozen_scripts()`, with its errors as HarnessError."""
     try:
-        if oracle.python_tree_mode() == "repo":
-            return REPO / "scripts"
-        return _verified_scripts(oracle.cache_root())
+        return oracle.frozen_scripts()
     except (OSError, ValueError, tarfile.TarError) as exc:
         raise HarnessError(f"parity oracle: {exc}") from exc
 
@@ -872,6 +866,9 @@ def run_side(case, side):
         if case.cwd_tree and (case.dir / "input").is_dir():
             materialise_tree(case.dir / "input", cwd)
         env = hermetic_env(case, home, {"GIT_CEILING_DIRECTORIES": str(tmp)})
+        if side == "python" and argv_names_step_tools(case.spec):
+            # The reference steps import the frozen Python; their hermetic env has no cache root.
+            env[oracle.SCRIPTS_ENV] = str(python_scripts())
         if side == "python" and os.environ.get("PARITY_BYTECODE") == "1":
             prefix = os.environ.get("PYTHONPYCACHEPREFIX")
             if not prefix or not Path(prefix).is_absolute() or not Path(prefix).is_dir():

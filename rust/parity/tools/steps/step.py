@@ -21,7 +21,10 @@ import re
 import sys
 from pathlib import Path
 
-SCRIPTS = Path(__file__).resolve().parents[4] / "scripts"
+sys.path.append(str(Path(__file__).resolve().parents[2]))
+from oracle import frozen_scripts  # noqa: E402
+
+SCRIPTS = frozen_scripts()
 sys.path.insert(0, str(SCRIPTS))
 sys.dont_write_bytecode = True
 

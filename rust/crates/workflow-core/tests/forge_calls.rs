@@ -10,6 +10,8 @@
 //! Also: the seams of `query_forge_pr_facts` (a canned `run` and `resolve`) never reach a
 //! process, and `which` with an unset `PATH` searches `CS_PATH`.
 
+mod frozen;
+
 use std::ffi::OsString;
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
@@ -123,7 +125,10 @@ fn both(repo: &Path, bin: &Path) -> (String, String) {
         environ: &env,
     };
     let rust = outcome(forge::resolve_gh(&f, repo));
-    let scripts = concat!(env!("CARGO_MANIFEST_DIR"), "/../../../scripts");
+    let scripts = frozen::scripts()
+        .expect("the test checked the frozen scripts/")
+        .display()
+        .to_string();
     let script = format!(
         "import os, sys\nsys.path.insert(0, {scripts:?})\nsys.dont_write_bytecode = True\n\
          import workflow_forge as f\nfrom pathlib import Path\n\
@@ -156,6 +161,10 @@ fn write_gh(dir: &Path, mode: u32) -> PathBuf {
 fn resolve_gh_refusals_outside_the_temporary_directories_equal_python() {
     if !python_314() {
         skip("python3 is not 3.14");
+        return;
+    }
+    if frozen::scripts().is_none() {
+        skip("the frozen scripts/ is unavailable");
         return;
     }
     let s = Scratch::new("resolve");
