@@ -9,7 +9,7 @@ both implementations as subprocesses.
 ## Commands
 
 ```
-python3 rust/parity/parity.py list [<dir>] [--names]
+python3 rust/parity/parity.py list [<dir>] [--names] [--shard I/N]
 python3 rust/parity/parity.py record <case|dir>   # run Python, write expected/
 python3 rust/parity/parity.py record-rust <case>  # divergence cases only: run Rust, write expected-rust/
 python3 rust/parity/parity.py check  <case|dir>   # run Rust, diff against expected/
@@ -41,14 +41,10 @@ when both sides are UTF-8 text.
 
 CI (`.github/workflows/rust.yml`) splits the corpus over parallel jobs:
 
-- `--shard I/N` runs shard I of N: the cases sorted by id, every N-th one
-  starting at the I-th (round-robin, because cost clusters by id prefix: a
-  family of cases shares one fixture). It depends only on the set of ids, so
-  the N shards are disjoint and together are every case. Measured on the
-  11,179 cases of step 2c-alpha, the summed per-case seconds of the two
-  shards differ by 0.5% for `both` and 1.3% for `check` (contiguous halves
-  would differ by 5% and 160%); a longest-first split by recorded durations
-  would gain nothing, so there is no weights file.
+- `--shard I/N` selects shard I of N. Each case goes to the shard with the
+  lowest estimated load, starting with the longest cases. The case id and
+  the shard index break ties. Cases missing from `shard-costs.json` use the
+  table median. `list --names --shard I/N` previews the sorted selection.
 - `--require-rust` makes a SKIP of a case that has a Rust command an ERROR:
   only a case with `"rust": null` (not ported yet) may SKIP, so a shard that
   lacks a binary fails instead of passing with SKIPs.
@@ -75,36 +71,140 @@ CI (`.github/workflows/rust.yml`) splits the corpus over parallel jobs:
 
 CI's `parity-shim` job builds exactly the binaries `binaries` names and hands
 them to the shards as one artifact, so a case that runs a new `[[bin]]` needs
-no workflow edit. Each CI shard installs them, runs `both` and then `check` on
-its slice with `--jobs $(nproc) --require-rust`, prints how long each took, and
-uploads its two reports; `verdict` downloads all of them and runs `coverage`.
-The number of shards is the length of the `parity` job's matrix list.
+no workflow edit. The two shards assign the full corpus by LPT before
+selecting live cases on each shard. Each shard installs the binaries, runs
+its selected `both` cases and its full `check` slice, then uploads both
+reports. Verdict independently verifies coverage and reasons.
 
-### Pull requests: `check` everywhere, `both` where the change reaches
+### Refreshing the duration estimates
 
-`check` (Rust against the recorded outputs) takes about 1.5 minutes a shard
-over the whole corpus; `both` (live Python against live Rust) took 17 to 28
-minutes a shard over the 19,840 cases of December 2026, beyond the 20-minute
-pull request budget, and more shards would break the eight-runner cap
-(docs/RELEASING.md). So on a pull request `check` runs every case, while `both`
-runs every case only when the change reaches what the live Python side runs;
-otherwise only the cases the change can affect. Every `main` push, dispatch
-and schedule runs `both` over every case (120-minute shards: a full `both` took
-55 to 58 minutes a shard over the 39,000 cases of December 2026).
+`shard-costs.json` records per-case worker milliseconds. For each successful
+full-mode run, the generator adds each case's `both` and `check` timings,
+then takes the median across the runs that measured that case. Use the same
+runner type for the input runs. The seed table uses the four `main` runs below.
 
-Why that is safe: each `expected/` output was produced by the live Python when
-its case was recorded (`record` runs it twice and refuses a difference). A
-recording can then go stale only if the case changes (it runs live, so a
-hand-edited recording never passes on `check` alone) or if what the Python
-side runs changes (that runs every case live, or every case the change can
-reach). A drift neither catches (a new runner image's `git`, say) fails the
-next `main` run, which runs everything live.
+```bash
+reports_dir=/path/to/downloaded-reports
+for run in 48816982759 48747632364 48727251064 48708931303; do
+  gh run download "$run" -p 'parity-report-*' -D "$reports_dir/$run"
+done
+python3 rust/parity/regenerate_shard_costs.py \
+  "$reports_dir"/{48816982759,48747632364,48727251064,48708931303}
+```
+
+Add `--check` to compare with the committed table and exit 1 if it differs.
+CI reports are retained for seven days. For later refreshes, substitute recent
+successful full-mode runs with both reports from every shard.
+
+## Trusted recordings and live runs
+
+Every Rust parity run checks the whole corpus against the recorded outputs.
+On PRs and main pushes, a case can skip live `both` when its whole tree matches
+its stamp in `recording-env.json`, the shard fingerprint matches the stamp,
+and the PR or main-push diff leaves the case untouched. Unstamped cases, changed trees,
+fingerprint mismatches and touched cases run live. If fingerprint collection
+fails, or the shard's fingerprint matches no stamp, the shard runs its
+entire slice live. A diff that cannot be computed selects the full corpus.
+The initial manifest is empty, so every case runs live until the first set
+of stamps lands.
+
+The fingerprint includes CPython version, build, resolved executable and
+stdlib directory, site-packages paths and content digest, Git version,
+resolved executable, compression library and system configuration digest,
+runner image name and version, OS, kernel, architecture, locale, TZ and umask.
+It also includes digests of the frozen payload, installed scripts, adapters
+and wrappers, parity and its normalizers, shared fixtures, harness and gate
+code, and the defect register. The Rust toolchain file and `rustc -V` complete
+the fingerprint. The manifest stores the canonical fields keyed by their hash.
+Each stamp records that hash and the case's Git tree digest, including all
+inputs, fixtures, and `expected/` and `expected-rust/` outputs.
+
+Each shard writes its fingerprint to both reports. The `both` report lists
+which cases ran live and their reasons. Verdict replays the selection from
+the manifest, first-parent diff, shared audit result and each shard's
+reported fingerprint. It checks
+that `check` covered the whole corpus and `both` covered exactly the selected
+cases, each once on its assigned shard.
+
+### Full runs and stamping
+
+The weekly schedule runs full `both` and `check` on main. A new runner image
+triggers full live parity when first observed without matching stamps. Use
+`force_full=true` to dispatch a main audit immediately when an image change
+is announced. R1, cutover and releases require a green full main audit. The
+S1 shadow clock runs independently. The history replay found "no counter-example"
+in 8 days of history (December 4-11), with the weekly full
+`both` as the safety net.
+
+Refreshing the stamps is routine after the weekly green audit. Changes to
+fingerprinted harness, CI or shard cost files invalidate every stamp until a
+new green full main run is stamped.
+
+1. Choose a completed green full run on `refs/heads/main` from a push,
+   schedule or manual dispatch. For an on-demand run, dispatch `Rust` on main
+   with `force_full=true`. Note the run ID and head SHA.
+2. In a clean worktree at the exact run SHA, run the stamping tool within
+   seven days, while the report artifacts are available. The tool uses
+   `GITHUB_TOKEN` or `gh auth` to verify the run and fetch its artifacts.
+
+   ```bash
+   python3 rust/parity/stamp_recordings.py --worktree "$WORKTREE" --run-id "$RUN_ID"
+   python3 rust/parity/stamp_recordings.py --check --worktree "$WORKTREE"
+   ```
+
+   The tool verifies full coverage and issues stamps for cases green in
+   both commands. Use `--offline-reports` only with test fixtures.
+3. Commit the manifest in a `ci(rust): ...` PR. CI verifies the full source
+   run and recomputes each stamped tree digest and fingerprint ID.
+   Offline `--check` checks self-consistency only. On a PR and a main push,
+   added, changed or removed stamp entries and changes to their fingerprint
+   entries select the affected cases for live parity. A source change
+   selects all cases stamped under either source. Remove an old stamp when
+   changing or deleting a stamped case. A re-recorded case gets a new stamp
+   after the next full green main run.
+
+CI runs every case live when a scheduled or explicit full main audit newer
+than the stamped source fails, or when the Actions audit lookup is unavailable.
+The override lasts until a newer green full main run is stamped. Each scheduled
+failure is recorded on the open “Scheduled Rust parity is red” issue with its
+run URL and the failed jobs. If both complete report sets are available from
+a failed run, the stamping tool can also remove the red cases' stamps.
+It exits nonzero and issues zero new stamps in that case.
+
+### Python bytecode proof
+
+`PARITY_BYTECODE=1` enables precompiled bytecode for the parity shard driver.
+It defaults to off in CI and requires a green proof in
+`rust/parity/bytecode-proof.json`. The driver compiles the standard library, installed
+scripts and adapters with that job's CPython at optimisation level zero and
+checked-hash invalidation. It gives the Python child a fresh job-local
+`PYTHONPYCACHEPREFIX` and keeps `PYTHONDONTWRITEBYTECODE=1`. Standard library
+test fixtures and third-party site-packages are excluded from compilation.
+
+The owner or orchestrator needs to dispatch `Rust` on main with
+`bytecode_proof=true` before enabling bytecode by default in a follow-up.
+Each shard runs full `both` with bytecode off, then repeats full `both` with
+bytecode on using the same interpreter and runner. Verdict compares every
+case's status, tree digest and normalised output digests for Python and Rust,
+including streams, exit code and the file snapshot. It uses the declared
+exception category where a case specifies the `py-runtime-exception`
+normalizer. At the proof run's head SHA, record the successful comparison with
+`python3 rust/parity/stamp_recordings.py --record-bytecode-proof --run-id "$RUN_ID"`.
+The tool fetches the proof reports and repeats the comparison. Commit the
+resulting file before enabling bytecode. To compare downloaded reports offline, collect the
+`bytecode/both-*.json` files from both shards in `WARMED` and point `CONTROL`
+at the normal report directory. From a checkout of the tested corpus, run
+`python3 rust/parity/parity_ci.py compare CONTROL --warmed WARMED`.
+
+### What the PR diff touches
 
 `changed` (`EVERY_CASE_INPUTS` and `select_changed` in `parity.py`) selects,
-for the change HEAD^1..HEAD of the pull request's merge ref:
+for HEAD^1..HEAD on a pull request's merge ref or main push:
 
 - every case whose directory holds a changed file: `case.json`, `expected/`,
   `expected-rust/`, `input/`, anything. A deleted case is dropped.
+- every case with a changed stamp or referenced manifest fingerprint, and every
+  stamped case when the manifest source changes.
 - every case a changed defect register entry lists, before or after the change
   (an entry added, removed or edited), comparing the merged register
   (`defects/*.toml`, "One file per slice") of each revision. A register that
@@ -143,7 +243,7 @@ for the change HEAD^1..HEAD of the pull request's merge ref:
   cases), a file under `cases/` that belongs to no case (`_sio/runner.py`,
   `.gitignore`), and anything else in this directory (`parity.py`,
   `adapters/py_call.py`, a deleted or non-module adapters file, `fixtures/`, a
-  new file) except `README.md`, the `test_*.py` self-tests and `tools/` (the
+  new file) except `README.md`, `recording-env.json`, the `test_*.py` self-tests and `tools/` (the
   slice analysis tools read the recordings and never write them). The exception is
   `tools/steps/`, the Python reference steps the step cases run: a change under it runs
   `both` over the cases whose Python argv names `{PARITY}/tools/steps/`.
@@ -177,17 +277,6 @@ requests only append wrappers and select a few hundred cases. A slice can keep
 its wrappers appendable by putting module constants and seams inside its
 functions, or in a new wrapper module of its own (since Refactor B2, a slice
 module `adapters/wrappers/<slice>.py`, "Wrapper modules").
-
-The shards and the verdict each recompute the selection from the same two
-revisions, so `coverage --cases-from` checks the shards ran exactly it. The
-`changes` job runs `parity.py changed` under Python 3.12, the shards and the
-verdict under 3.14.10, and only theirs is the selection that runs; the
-`changes` job's answer sets only the shards' mode and timeout. It fails closed:
-a module 3.12 cannot parse is not an append, and a `changed` that fails runs
-every case. (A new adapters module named after a standard library module that
-only 3.14 has would get the 30-minute timeout while the shards run everything.) The
-selection runs the pull request's own `parity.py`; `main` re-runs everything
-whatever it selected.
 
 ## Case format
 
@@ -567,19 +656,18 @@ installed. Everything Rust reads is the installed `scripts/`: this harness
 (`python_tables.rs`, `fingerprint_tables.rs`, `gate_policy_tables.rs`, `protocol_tables.rs`, `protocol_catalogue.rs`), and the
 cross-language tests that run the Python (`forge_calls.rs`, `forge_python.rs`,
 `git_python_equivalence.rs`, `state_io_cross_language.rs`,
-`gate_policy_evidence_git_calls.rs`, `gate_policy_history_calls.rs`). Nothing
-under `rust/` reads `payload/`.
+`gate_policy_evidence_git_calls.rs`, `gate_policy_history_calls.rs`). The parity fingerprint also hashes `payload/`.
 
-`parity.py check` reads no Python: it compares Rust with the outputs recorded
-from `scripts/` when each case was recorded. `json_golden.rs` round-trips a
+`parity.py check` compares Rust with the outputs recorded from `scripts/`.
+Declared divergence cases also run live Python against their recordings. `json_golden.rs` round-trips a
 committed snapshot of `docs/ai-workflow/WORKFLOW_STATE.json`
 (`tests/data/WORKFLOW_STATE.snapshot.json`), never the live file. A pull
 request that changes `scripts/` runs the Rust checks and the whole corpus
 (`rust/ci/affected_crates.py`, `EXTERNAL_INPUTS`; the `changes` job of `ci.yml`).
 
 A change to the Python Workflow reaches Rust only through the install pull
-request that copies a published release into `scripts/`. A release-source
-change (`payload/scripts/`) leaves the Rust job and every table untouched. The
+request that copies a published release into `scripts/`. A release-source change (`payload/scripts/`) does not regenerate the tables.
+It changes the fingerprint the next time Rust parity runs. The
 install pull request carries everything the new `scripts/` need: the regenerated
 tables (rerun each generator with `--write`), the port of any behaviour change
 and the re-recorded `expected/` outputs of the cases it changes

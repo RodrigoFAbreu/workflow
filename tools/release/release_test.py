@@ -2664,6 +2664,7 @@ class CIWorkflowTest(unittest.TestCase):
         self.assertEqual(self.job("rust"),
                          "\n  rust:\n    needs: [changes]\n"
                          "    if: needs.changes.outputs.rust == 'true'\n"
+                         "    permissions:\n      contents: read\n      actions: read\n"
                          "    uses: ./.github/workflows/rust.yml\n"
                          "    with:\n"
                          "      all: ${{ github.event_name != 'pull_request' }}\n")
@@ -3231,8 +3232,8 @@ esac
 
     def test_the_old_workflows_are_gone(self):
         self.assertEqual(sorted(p.name for p in WORKFLOWS.glob("*.yml")),
-                         ["build-and-publish.yml", "ci.yml", "pr-title.yml", "rust.yml",
-                          "tests.yml", "workflow-conformance.yml"])
+                         ["build-and-publish.yml", "ci.yml", "pr-title.yml", "rust-parity-alert.yml",
+                          "rust.yml", "tests.yml", "workflow-conformance.yml"])
 
 
 class RustWorkflowTest(unittest.TestCase):
@@ -3256,20 +3257,20 @@ class RustWorkflowTest(unittest.TestCase):
 
     def test_triggers_permissions_and_no_concurrency(self):
         self.assertIn("name: Rust\n", self.text)
-        self.assertIn("\non:\n  workflow_call:\n    inputs:\n      all:\n"
-                      '        description: "Check every crate, whatever changed"\n'
-                      "        type: boolean\n        default: false\n"
-                      "  workflow_dispatch:\n    inputs:\n      all:\n"
-                      '        description: "Check every crate, whatever changed"\n'
-                      "        type: boolean\n        default: true\n"
-                      "  # Weekly, on the default branch, whatever the pull requests do: a new "
-                      "advisory\n  # fails `supply-chain` without a change. Checks every crate.\n"
-                      '  schedule:\n    - cron: "17 5 * * 1"\n\n', self.text)
+        self.assertIn("\non:\n  workflow_call:\n    inputs:\n      all:\n", self.text)
+        dispatch = self.text.split("  workflow_dispatch:\n", 1)[1].split("\n  schedule:", 1)[0]
+        self.assertIn("      all:\n", dispatch)
+        for option in ("force_full", "bytecode_proof"):
+            self.assertRegex(dispatch, rf"(?m)^      {option}:\n        description: .*\n"
+                                       r"        type: boolean\n        default: false$")
         self.assertNotRegex(self.text, r"(?m)^  (pull_request|push|workflow_run):")
         # Weekly, on the default branch: a new advisory fails `supply-chain` without a change.
         self.assertRegex(self.text, r'(?m)^  schedule:\n    - cron: "\d+ \d+ \* \* \d"\n\npermissions:')
         self.assertIn("\npermissions:\n  contents: read\n", self.text)
         self.assertEqual(_write_permission_lines(self.text), [])
+        for name in _job_ids(self.text):
+            self.assertEqual("    permissions:\n      contents: read\n      actions: read\n" in self.job(name),
+                             name in {"changes", "checks"})
         self.assertNotRegex(self.text, r"(?m)^\s*(concurrency|permissions):\s*\n\s+(contents|actions|"
                                        r"packages|id-token): write")
         self.assertNotRegex(self.text, r"(?m)^concurrency:")
@@ -3319,8 +3320,8 @@ class RustWorkflowTest(unittest.TestCase):
             job = self.job(name)
             self.assertIn("        working-directory: rust\n", job)
             self.assertIn("rustup toolchain install --profile minimal\n", job)
-        # The shards need no toolchain: Python, git and the shim's artifact.
-        self.assertNotIn("rustup", self.job("parity"))
+        self.assertIn("working-directory: rust\n        run: rustup toolchain install --profile minimal\n",
+                      self.job("parity"))
         self.assertNotIn("cargo ", self.job("parity"))
 
     def test_checks_steps(self):
@@ -3352,6 +3353,10 @@ class RustWorkflowTest(unittest.TestCase):
         self.assertIn("      - name: Parity harness tests\n        working-directory: .\n"
                       "        " + tests, self.job("checks"))
         self.assertEqual(self.text.count("unittest discover -s rust/parity"), 1)
+        self.assertIn("GITHUB_TOKEN: ${{ github.token }}", self.job("checks"))
+        self.assertIn("      - name: Validate recording stamps\n        working-directory: .\n"
+                      "        env:\n          GITHUB_TOKEN: ${{ github.token }}\n"
+                      "        run: python3 rust/parity/stamp_recordings.py --check\n", self.job("checks"))
         # The corpus itself runs only in the shards.
         self.assertNotIn("parity.py both", self.job("checks"))
         self.assertNotIn("parity.py check", self.job("checks"))
@@ -3452,150 +3457,121 @@ class RustWorkflowTest(unittest.TestCase):
                       "          name: parity-report-${{ matrix.shard }}\n"
                       "          path: ${{ runner.temp }}/parity-reports/\n"
                       "          if-no-files-found: error\n", job)
-        self.assertIn("          FULL: ${{ needs.changes.outputs.parity-full }}\n", job)
-        # Two commits, for `parity.py changed HEAD^1 HEAD` on a pull request's merge ref.
         self.assertIn("      - uses: actions/checkout@v4\n        with:\n          fetch-depth: 2\n", job)
-        script = _step_script(job, "Parity shard")
-        self.assertIn('python3 rust/parity/parity.py "$command" rust/parity/cases '
-                      '--shard "$SHARD/$SHARDS" "${selection[@]}" \\\n'
-                      '    --jobs "$(nproc)" --require-rust --report "$reports/$command-$SHARD.json" '
-                      '|| status=1\n',
-                      script)
-        self.assertIn('echo "parity.py $command: $((SECONDS - start)) s"\n', script)
-        self.assertNotIn("|| true", script)
-        # Run the step with a stand-in python3: `both` and `check` both run, in that order, on
-        # this shard's slice, and a failure of either fails the step. `both` runs every case
-        # unless FULL is exactly false; then `changed` selects its cases first, and a failure
-        # to select fails the step before anything runs.
-        with tempfile.TemporaryDirectory() as tmp:
-            bin_dir = Path(tmp) / "bin"
-            bin_dir.mkdir()
-            (bin_dir / "python3").write_text(
-                '#!/bin/bash\necho "$*" >> "$LOG"\n[ "$2" != "$FAIL" ]\n')
-            (bin_dir / "python3").chmod(0o755)
-            selected = f"--cases-from {re.escape(tmp)}/live-cases.txt "
-            for full, fail, code in (("true", "", 0), ("", "", 0), ("true", "both", 1),
-                                     ("true", "check", 1), ("false", "", 0), ("false", "both", 1),
-                                     ("false", "check", 1), ("false", "changed", 1)):
-                with self.subTest(full=full, fail=fail):
-                    log = Path(tmp) / f"log-{full}-{fail}"
-                    proc = subprocess.run(
-                        ["bash", "-eo", "pipefail", "-c", script], capture_output=True, text=True,
-                        env=dict(os.environ, PATH=f"{bin_dir}:{os.environ['PATH']}", LOG=str(log),
-                                 FAIL=fail, FULL=full, SHARD="2", SHARDS="3", RUNNER_TEMP=tmp))
-                    self.assertEqual(proc.returncode, code, proc.stdout + proc.stderr)
-                    calls = log.read_text().splitlines()
-                    if full == "false":
-                        self.assertEqual(calls[0], "rust/parity/parity.py changed HEAD^1 HEAD "
-                                                   f"rust/parity/cases --out {tmp}/live-cases.txt")
-                        calls = calls[1:]
-                        if fail == "changed":
-                            self.assertEqual(calls, [])
-                            continue
-                    self.assertEqual([c.split()[1] for c in calls], ["both", "check"])
-                    for call, command in zip(calls, ("both", "check")):
-                        subset = selected if command == "both" and full == "false" else ""
-                        self.assertRegex(call, rf"^rust/parity/parity.py {command} rust/parity/cases "
-                                               rf"--shard 2/3 {subset}--jobs \d+ --require-rust --report "
-                                               rf"{re.escape(tmp)}/parity-reports/{command}-2.json$")
-                        self.assertIn(f"parity.py {command}: ", proc.stdout)
+        self.assertIn('          PARITY_BYTECODE: "0"\n', job)
+        self.assertIn("name: Record full parity shard selection\n", job)
+        self.assertIn("steps.shard.outputs.full == 'true'", job)
+        self.assertEqual(shards, ["1", "2"])
+        self.assertIn("timeout-minutes: ${{ inputs.bytecode_proof && 240 || 120 }}", job)
+        self.assertIn('--shard "$SHARD/$SHARDS" --jobs "$(nproc)"', _step_script(job, "Parity shard"))
 
-    def test_the_shards_timeout_is_120_minutes_in_both_modes(self):
-        # A full `both` reached 58 minutes a shard at 39,000 cases, so `both` gets 120
-        # whether it runs every case or a subset (more shards would break the
-        # eight-runner cap).
-        job = self.job("parity")
-        self.assertIn("\n    timeout-minutes: 120\n", job)
-        self.assertNotIn("parity-full == 'false' &&", job)
-
-    def test_changes_decides_whether_both_runs_every_case(self):
-        job = self.job("changes")
-        self.assertIn("      parity-full: ${{ steps.parity.outputs.parity-full }}\n", job)
-        script = _step_script(job, "Decide which parity cases run live")
-        with tempfile.TemporaryDirectory() as tmp:
-            bin_dir = Path(tmp) / "bin"
-            bin_dir.mkdir()
-            # A stand-in parity.py `changed`: prints $SCOPE, or fails when it is "fail".
-            (bin_dir / "python3").write_text(
-                '#!/bin/bash\necho "$*" >> "$LOG"\n[ "$SCOPE" != fail ] || exit 2\necho "$SCOPE"\n')
-            (bin_dir / "python3").chmod(0o755)
-            for event, all_, scope, full, asks in (
-                    ("pull_request", "false", "changed", "false", True),
-                    ("pull_request", "", "changed", "false", True),
-                    ("pull_request", "false", "all", "true", True),
-                    ("pull_request", "false", "fail", "true", True),
-                    ("pull_request", "true", "changed", "true", False),
-                    ("push", "true", "changed", "true", False),
-                    ("schedule", "", "changed", "true", False),
-                    ("workflow_dispatch", "false", "changed", "true", False)):
-                with self.subTest(event=event, all=all_, scope=scope):
-                    log, output = Path(tmp) / "log", Path(tmp) / "output"
-                    for path in (log, output):
-                        path.write_text("")
-                    proc = subprocess.run(
-                        ["bash", "-eo", "pipefail", "-c", script], capture_output=True, text=True,
-                        env=dict(os.environ, PATH=f"{bin_dir}:{os.environ['PATH']}", LOG=str(log),
-                                 SCOPE=scope, EVENT_NAME=event, ALL=all_, RUNNER_TEMP=tmp,
-                                 GITHUB_OUTPUT=str(output)))
-                    self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-                    self.assertEqual(output.read_text(), f"parity-full={full}\n")
-                    self.assertEqual(log.read_text(),
-                                     "rust/parity/parity.py changed HEAD^1 HEAD rust/parity/cases "
-                                     f"--out {tmp}/live-cases.txt\n" if asks else "")
-                    self.assertEqual("::warning::" in proc.stdout, scope == "fail" and asks)
+    def test_dispatch_flags_reach_both_shards_and_verdict(self):
+        for job, step, mode in (("parity", "Parity shard", "shard"),
+                                ("verdict", "Verify parity coverage and proof", "verdict")):
+            section = self.job(job)
+            self.assertIn("FORCE_FULL: ${{ inputs.force_full }}", section)
+            self.assertIn("BYTECODE_PROOF: ${{ inputs.bytecode_proof }}", section)
+            script = _step_script(section, step)
+            with tempfile.TemporaryDirectory() as tmp:
+                fake = Path(tmp) / "python3"
+                fake.write_text('#!/bin/bash\nprintf "%s\\n" "$@"\nexit "$CODE"\n')
+                fake.chmod(0o755)
+                for full, proof, code in (("false", "", 0), ("true", "false", 0), ("", "true", 1)):
+                    with self.subTest(mode=mode, full=full, proof=proof):
+                        proc = subprocess.run(
+                            ["bash", "-eo", "pipefail", "-c", script], capture_output=True, text=True,
+                            env=dict(os.environ, PATH=f"{tmp}:{os.environ['PATH']}", FORCE_FULL=full,
+                                     BYTECODE_PROOF=proof, CODE=str(code), SHARD="2", SHARDS="2",
+                                     RUNNER_TEMP=tmp, AUDIT="43"))
+                        self.assertEqual(proc.returncode, code, proc.stdout + proc.stderr)
+                        args = proc.stdout.splitlines()
+                        self.assertEqual(args[:3], ["rust/parity/parity_ci.py", mode, f"{tmp}/parity-reports"])
+                        self.assertEqual(args[3:5] if mode == "verdict" else args[7:9], ["--audit", "43"])
+                        self.assertEqual("--force-full" in args, full == "true")
+                        self.assertEqual("--bytecode-proof" in args, proof == "true")
+                        self.assertEqual("--warmed" in args, mode == "verdict" and proof == "true")
 
     def test_the_verdict_checks_the_shards_covered_the_corpus(self):
         job = self.job("verdict")
-        # The coverage steps run exactly when the shards ran: `Require every job` passed and
-        # `parity` succeeded. Each of them carries that condition.
         steps = job.split("\n      - ")[1:]
         self.assertTrue(steps[0].startswith("name: Require every job\n"))
-        for step in steps[1:]:
+        for step in steps[1:5]:
             self.assertIn("\n        if: needs.parity.result == 'success'\n", "\n" + step + "\n")
-        self.assertEqual(len(steps), 5)
-        self.assertIn("      - uses: actions/download-artifact@v4\n"
-                      "        if: needs.parity.result == 'success'\n        with:\n"
-                      "          pattern: parity-report-*\n          merge-multiple: true\n"
+        self.assertEqual(len(steps), 7)
+        self.assertTrue(steps[5].startswith("name: Record verified full parity coverage\n"))
+        self.assertIn("steps.coverage.outputs.full == 'true'", steps[5])
+        self.assertTrue(steps[6].startswith("name: Record verified bytecode comparison\n"))
+        self.assertIn("steps.coverage.outputs.proof == 'true'", steps[6])
+        self.assertIn("          pattern: parity-report-*\n          merge-multiple: true\n"
                       "          path: ${{ runner.temp }}/parity-reports\n", job)
-        self.assertIn("      - uses: actions/checkout@v4\n"
-                      "        if: needs.parity.result == 'success'\n        with:\n"
-                      "          fetch-depth: 2\n", job)
-        self.assertIn("      - name: Every parity case ran exactly once\n"
-                      "        if: needs.parity.result == 'success'\n        env:\n"
-                      "          FULL: ${{ needs.changes.outputs.parity-full }}\n", job)
-        script = _step_script(job, "Every parity case ran exactly once")
-        # Every case for both commands unless `both` ran on a subset; then `check` over every
-        # case and `both` over the cases `changed` selects, recomputed here. Either coverage
-        # failing fails the step.
+        self.assertIn("          fetch-depth: 2\n", job)
+        script = _step_script(job, "Verify parity coverage and proof")
+        self.assertIn('python3 rust/parity/parity_ci.py verdict "$reports"', script)
+
+    def test_scheduled_red_alert_only_grants_issue_permission_to_the_issue_job(self):
+        text = (WORKFLOWS / "rust-parity-alert.yml").read_text()
+        self.assertIn("    workflows: [Rust]\n    branches: [main]\n    types: [completed]\n", text)
+        self.assertIn("permissions: {}\n", text)
+        job = _job_section(text, "file-issue")
+        self.assertIn("github.event.workflow_run.event == 'schedule' && "
+                      "github.event.workflow_run.conclusion != 'success'", job)
+        self.assertIn("    permissions:\n      issues: write\n", job)
+        self.assertIn("GH_TOKEN: ${{ github.token }}", job)
+        diagnose = _job_section(text, "diagnose")
+        self.assertIn("    permissions:\n      actions: read\n      contents: read\n", diagnose)
+        self.assertNotIn("issues: write", diagnose)
+        self.assertNotIn("actions: read", job)
+        self.assertIn("actions_runs.py failed-jobs", diagnose)
+        script = _step_script(job, "File the scheduled failure")
+        self.assertIn('gh issue create --repo "$GITHUB_REPOSITORY" --label rust-parity-red', script)
+        self.assertEqual([path.name for path in WORKFLOWS.glob("*.yml")
+                          if re.search(r"(?m)^\s+issues: write$", path.read_text())],
+                         ["rust-parity-alert.yml"])
+
+    def test_audit_snapshot_is_read_once_and_shared(self):
+        changes = self.job("changes")
+        self.assertIn("audit: ${{ steps.audit.outputs.red }}", changes)
+        self.assertIn("GITHUB_TOKEN: ${{ github.token }}", changes)
+        self.assertIn('python3 rust/parity/actions_runs.py audit',
+                      _step_script(changes, "Read completed main parity audits"))
+        self.assertEqual(self.text.count("actions_runs.py audit"), 1)
+        for job in ("parity", "verdict"):
+            self.assertIn("AUDIT: ${{ needs.changes.outputs.audit }}", self.job(job))
+
+    def test_scheduled_red_alert_creates_or_comments_on_one_issue(self):
+        text = (WORKFLOWS / "rust-parity-alert.yml").read_text()
+        script = _step_script(_job_section(text, "file-issue"), "File the scheduled failure")
         with tempfile.TemporaryDirectory() as tmp:
-            bin_dir = Path(tmp) / "bin"
-            bin_dir.mkdir()
-            (bin_dir / "python3").write_text(
-                '#!/bin/bash\necho "$*" >> "$LOG"\n'
-                'case "$*" in *"$FAIL"*) [ -z "$FAIL" ] || exit 1;; esac\n')
-            (bin_dir / "python3").chmod(0o755)
-            reports = f"{tmp}/parity-reports"
-            whole = [f"rust/parity/parity.py coverage {reports} rust/parity/cases"]
-            subset = [f"rust/parity/parity.py changed HEAD^1 HEAD rust/parity/cases --out {tmp}/live-cases.txt",
-                      f"rust/parity/parity.py coverage {reports} rust/parity/cases --commands check",
-                      f"rust/parity/parity.py coverage {reports} rust/parity/cases --commands both "
-                      f"--cases-from {tmp}/live-cases.txt"]
-            for full, fail, code, calls in (
-                    ("true", "", 0, whole), ("", "", 0, whole), ("true", "coverage", 1, whole),
-                    ("false", "", 0, subset), ("false", "changed", 1, subset[:1]),
-                    ("false", "check", 1, subset), ("false", "both", 1, subset)):
-                with self.subTest(full=full, fail=fail):
-                    log = Path(tmp) / f"log-{full}-{fail}"
-                    proc = subprocess.run(
+            gh = Path(tmp) / "gh"
+            gh.write_text("""#!/bin/bash
+case "$1 $2" in
+  'label create') ;;
+  'issue list') if [ "$EXISTS" = yes ]; then echo 37; fi ;;
+  'issue view') if [ -n "$POSTED" ]; then echo "Scheduled Rust run: $POSTED"; fi ;;
+  'issue create'|'issue comment') printf '%s\n' "$@" ;;
+  *) exit 2 ;;
+esac
+""")
+            gh.chmod(0o755)
+            summary = "Failure outside the parity shards. Failed jobs: supply-chain."
+            url = "https://github.test/owner/repo/actions/runs/43"
+            for exists, posted, expected in (("no", "", "issue\ncreate\n"),
+                                              ("yes", "", "issue\ncomment\n37\n"),
+                                              ("yes", url, "")):
+                with self.subTest(exists=exists, posted=posted):
+                    result = subprocess.run(
                         ["bash", "-eo", "pipefail", "-c", script], capture_output=True, text=True,
-                        env=dict(os.environ, PATH=f"{bin_dir}:{os.environ['PATH']}", LOG=str(log),
-                                 FAIL=fail, FULL=full, RUNNER_TEMP=tmp))
-                    self.assertEqual(proc.returncode, code, proc.stdout + proc.stderr)
-                    self.assertEqual(log.read_text().splitlines(), calls)
-        condition = "needs.parity.result == 'success'"
-        for result, runs in (("success", True), ("skipped", False), ("failure", False),
-                             ("cancelled", False)):
-            self.assertIs(_expression(condition, {"needs.parity.result": result}), runs)
+                        env=dict(os.environ, PATH=f"{tmp}:{os.environ['PATH']}", GITHUB_REPOSITORY="owner/repo",
+                                 RUN_URL=url, SUMMARY=summary, EXISTS=exists, POSTED=posted))
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    if expected:
+                        self.assertTrue(result.stdout.startswith(expected))
+                        self.assertIn(summary, result.stdout)
+                        self.assertIn(url, result.stdout)
+                        if exists == "no":
+                            self.assertIn("Scheduled Rust parity is red", result.stdout)
+                    else:
+                        self.assertEqual(result.stdout, "")
 
     def test_supply_chain_pins_both_tools(self):
         self.assertRegex(self.text, r'(?m)^  CARGO_DENY_VERSION: "\d+\.\d+\.\d+"$')

@@ -321,13 +321,13 @@ class SelectChangedTest(unittest.TestCase):
         steps = {"a", "c"}
         every, reasons, ids = parity.select_changed(
             ["rust/parity/tools/steps/steps_a2a.py", "rust/parity/tools/protocol_p1/arcs.py"], CASES, self.HEAD,
-            self.BASE_DIRS, None, None, steps)
+            self.BASE_DIRS, step_cases=steps)
         self.assertFalse(every)
         self.assertEqual(ids, ["a", "c"])
         self.assertIn("2 step case(s)", " ".join(reasons))
         # with the cases beside it, and a case that no longer exists at the head dropped
         self.assertEqual(parity.select_changed(["rust/parity/tools/steps/step.py", CASES + "/b/case.json"], CASES,
-                                               self.HEAD, self.BASE_DIRS, None, None, {"a", "gone"})[2], ["a", "b"])
+                                               self.HEAD, self.BASE_DIRS, step_cases={"a", "gone"})[2], ["a", "b"])
         # not knowing which cases run the steps runs every case; the rest of tools/ selects nothing
         self.assertTrue(self.select(["rust/parity/tools/steps/step.py"])[0])
         self.assertEqual(self.select(["rust/parity/tools/steps_other/x.py"])[0::2], (False, []))

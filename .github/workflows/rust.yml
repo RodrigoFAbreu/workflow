@@ -1,88 +1,26 @@
-# The checks of the Rust workspace in rust/ (rust/README.md). ci.yml calls it
-# (`workflow_call`, its `rust` job) when a pull request changes rust/, this file,
-# ci.yml or a Python input the Rust tests read (payload/scripts/, scripts/),
-# and on every `main` push and dispatch with `all: true`; it also runs
-# by itself (`workflow_dispatch`, which checks every crate) and weekly
-# (`schedule`, every crate, so a new advisory fails `supply-chain` without a
-# change). Checks only: it never publishes.
+# Rust workspace checks (rust/README.md). CI calls this workflow for affected
+# pull requests and on main pushes. The standalone workflow also runs weekly
+# on main and accepts manual dispatches. It never publishes.
 #
-#   changes       seconds long: which workspace crates are affected
-#                 (rust/ci/affected_crates.py): the crates whose directory
-#                 changed and every crate that depends on them by path; a change
-#                 to a workspace file (Cargo.toml, Cargo.lock,
-#                 rust-toolchain.toml, deny.toml, rust/ci/, rust/parity/, this file) or `all`
-#                 means every crate. A change to a Python input a crate's
-#                 tests read (EXTERNAL_INPUTS: payload/scripts/, scripts/)
-#                 affects that crate,
-#                 workflow-core, and its dependents, so the parity corpus
-#                 runs too (rust/parity/README.md, "Which Python tree").
-#                 On a pull request's merge ref the change is HEAD^1..HEAD.
-#                 It also reports `parity-full`: false only on a pull request
-#                 whose change leaves what the live Python side runs alone
-#                 (`parity.py changed` printed `changed`, not `all`).
+#   changes       Selects affected crates and their dependents.
+#   checks        Runs fmt, clippy, tests, the parity, coverage ledger and
+#                 shadow harness unit tests, and recording manifest validation.
+#   parity-shim   Builds once and uploads the binaries needed by the cases.
+#   parity        Two duration-weighted LPT shards. Each checks its whole
+#                 slice against the recordings and runs live both for cases
+#                 without a current stamp or touched by a PR or push. Each shard
+#                 fingerprints its environment after setup. A new runner
+#                 image without matching stamps triggers full live parity.
+#                 Schedules and force_full dispatches run both everywhere.
+#                 bytecode_proof dispatches also repeat both with checked-hash
+#                 bytecode. Bytecode is off by default.
+#   supply-chain  Checks cargo-deny and cargo-audit after checks.
+#   verdict       Requires the jobs above and verifies exact check and live
+#                 coverage using the shard fingerprints, manifest and PR diff.
+#                 On proof dispatches it verifies output equality as well.
 #
-#                 Why a pull request may run `both` on a subset: each recorded
-#                 expected/ output was produced by the live Python when its
-#                 case was recorded. A pull request runs live every case whose
-#                 files it adds or changes (a hand-edited recording included),
-#                 every case a changed defect register entry lists, and the
-#                 function cases that call what it appends to a wrapper module.
-#                 Any other change to what the live Python reads (scripts/, the
-#                 harness, py_call.py, a wrapper change that is not a pure
-#                 append, this file) runs every case live. Every `main` push
-#                 runs every case live, so a drift that slips through (a new
-#                 runner image's git, say) fails the next `main` run.
-#                 rust/parity/README.md, "Sharding", has the exact rules.
-#   checks       only when a crate is affected: the pinned toolchain
-#                 (rust/rust-toolchain.toml), `cargo fmt --all --check`,
-#                 `cargo clippy --workspace --all-targets --locked -D warnings`,
-#                 `cargo test --locked` for the affected crates, the tests of
-#                 affected_crates.py, the parity harness's own tests
-#                 (rust/parity/test_*.py) and those of the coverage ledger
-#                 (rust/coverage/test_*.py) and the shadow harness
-#                 (rust/shadow/test_*.py). It runs side by side
-#                 with the parity jobs, not before them.
-#   parity-shim   only when a crate is affected: builds, once, every binary
-#                 the parity cases run (`parity.py binaries`; today only
-#                 workflow-core-parity-shim), a debug build in target/debug
-#                 where the harness looks by default, and hands them to the
-#                 shards as the artifact `parity-binaries`.
-#   parity        only when a crate is affected, after `parity-shim`: the parity
-#                 corpus (rust/parity/cases) split over the matrix's N shards,
-#                 N being the length of its `shard` list. Each shard runs
-#                 `both` and then `check` on its slice (`--shard I/N`,
-#                 round-robin over the sorted case ids), one case per CPU at
-#                 once (`--jobs`), prints how long each took, and uploads its
-#                 reports (the cases it ran and their statuses) as
-#                 `parity-report-<I>`. `check` (Rust against the recorded
-#                 outputs, about 2 minutes a shard) always runs every case.
-#                 `both` (live Python against live Rust, 55 to 58 minutes a
-#                 shard over every case at 39,000 cases) runs every case
-#                 unless `changes` reported `parity-full: false`; then only
-#                 the cases the pull
-#                 request can affect (`parity.py changed HEAD^1 HEAD`, then
-#                 `--cases-from`). It needs Python 3.14.10, git and the
-#                 binaries, no toolchain. Only a case with no Rust command
-#                 ("rust": null) may SKIP (`--require-rust`). 120 minutes,
-#                 whether `both` runs every case or a subset (a large slice's
-#                 subset reached 30): a longer timeout rather than more shards,
-#                 which would break the eight-runner cap.
-#   supply-chain  only when a crate is affected, and after `checks` (one job
-#                 fewer at once: docs/RELEASING.md, "GitHub Actions layout"):
-#                 `cargo deny check` and `cargo audit`, both pinned.
-#   verdict       fails unless `changes` succeeded and `checks`, `parity-shim`,
-#                 `parity` (every shard) and `supply-chain` each succeeded or
-#                 were skipped because `changes` succeeded and reported no
-#                 affected crate: it fails closed on any other result. When the
-#                 shards ran, it then downloads their reports and fails unless,
-#                 for `both` and for `check`, shards 1..N each reported once and
-#                 their cases are exactly `parity.py list --names` (for a
-#                 subset `both`, exactly the cases `parity.py changed` selects,
-#                 recomputed here), none missing and none twice, and no case
-#                 with a Rust command SKIPped (`parity.py coverage`). A job
-#                 added here is added to `verdict`.
-#
-# Sets no concurrency of its own: ci.yml's group covers it.
+# rust-parity-alert.yml files rust-parity-red issues for failed scheduled runs.
+# The workflow sets no concurrency of its own.
 name: Rust
 
 on:
@@ -98,8 +36,15 @@ on:
         description: "Check every crate, whatever changed"
         type: boolean
         default: true
-  # Weekly, on the default branch, whatever the pull requests do: a new advisory
-  # fails `supply-chain` without a change. Checks every crate.
+      force_full:
+        description: "Run live parity for the full corpus"
+        type: boolean
+        default: false
+      bytecode_proof:
+        description: "Compare full live parity with and without precompiled bytecode"
+        type: boolean
+        default: false
+  # The weekly audit runs full live parity and checks for new advisories.
   schedule:
     - cron: "17 5 * * 1"
 
@@ -117,16 +62,20 @@ env:
 
 jobs:
   changes:
+    permissions:
+      contents: read
+      actions: read
     runs-on: ubuntu-latest
-    # `parity.py changed` takes most of this job: on a runner, about
-    # 4.5 minutes in December 2026 (12 seconds locally), and every slice adds cases.
     timeout-minutes: 15
     outputs:
       any: ${{ steps.decide.outputs.any }}
       all: ${{ steps.decide.outputs.all }}
       packages: ${{ steps.decide.outputs.packages }}
-      parity-full: ${{ steps.parity.outputs.parity-full }}
+      audit: ${{ steps.audit.outputs.red }}
     steps:
+      - name: Record explicit full parity request
+        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && (inputs.force_full || inputs.bytecode_proof)
+        run: echo 'Full parity requested'
       # Two commits: on a pull request's merge ref, HEAD and its first parent, the base tip.
       - uses: actions/checkout@v4
         with:
@@ -154,27 +103,20 @@ jobs:
           print("all=" + ("true" if data["all"] else "false"))
           print("packages=" + " ".join("-p " + c for c in data["crates"]))
           PY
-      # Whether `both` runs every parity case: always but on a pull request, and there
-      # when `parity.py changed` says so or cannot tell. It sets the shards' mode and
-      # timeout only; the shards and the verdict compute the cases themselves.
-      - name: Decide which parity cases run live
-        id: parity
+
+      - name: Read completed main parity audits
+        id: audit
+        if: steps.decide.outputs.any == 'true'
         env:
-          EVENT_NAME: ${{ github.event_name }}
-          ALL: ${{ inputs.all }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          full=true
-          if [ "$ALL" != true ] && [ "$EVENT_NAME" = pull_request ]; then
-            if scope="$(python3 rust/parity/parity.py changed HEAD^1 HEAD rust/parity/cases \
-                --out "$RUNNER_TEMP/live-cases.txt")"; then
-              if [ "$scope" = changed ]; then full=false; fi
-            else
-              echo "::warning::the cases the change affects could not be computed; every parity case runs live"
-            fi
-          fi
-          echo "parity-full=$full" | tee -a "$GITHUB_OUTPUT"
+          red="$(python3 rust/parity/actions_runs.py audit)"
+          echo "red=$red" >> "$GITHUB_OUTPUT"
 
   checks:
+    permissions:
+      contents: read
+      actions: read
     needs: [changes]
     if: needs.changes.outputs.any == 'true'
     runs-on: ubuntu-latest
@@ -231,6 +173,11 @@ jobs:
       - name: Parity harness tests
         working-directory: .
         run: python3 -m unittest discover -s rust/parity -p 'test_*.py'
+      - name: Validate recording stamps
+        working-directory: .
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 rust/parity/stamp_recordings.py --check
       # The coverage ledger's and the shadow harness's own tests: stub binaries and
       # scratch repositories, no cargo and no network.
       - name: Coverage ledger tests
@@ -294,14 +241,11 @@ jobs:
     needs: [changes, parity-shim]
     if: needs.changes.outputs.any == 'true'
     runs-on: ubuntu-latest
-    # `both` over every case: 20 to 38 minutes a shard at 23,700 cases, and 55 to
-    # 58 minutes at 39,000 (December 2026). A subset `both` and `check`: a few
-    # minutes, but a slice that adds or touches over a thousand cases selects them
-    # all, and such runs reached 30 minutes. The timeout is 120 minutes in both
-    # modes, so a full run keeps headroom as the corpus grows.
-    timeout-minutes: 120
-    # N shards, N = the length of `shard`. Every shard runs to its end, so one
-    # run reports the whole corpus; any failed shard fails `parity`.
+    # A proof runs both twice on the same runner. Ordinary runs keep 120 minutes.
+    timeout-minutes: ${{ inputs.bytecode_proof && 240 || 120 }}
+    # parity.py assigns cases by estimated duration across these shards.
+    # Every shard runs to its end and the verdict checks coverage. Two shards
+    # fit CI's eight-runner cap (docs/RELEASING.md, "GitHub Actions layout").
     strategy:
       fail-fast: false
       matrix:
@@ -329,35 +273,27 @@ jobs:
             chmod +x "rust/target/debug/$bin"
             test -x "rust/target/debug/$bin"
           done
-      # `both` compares live Python with the live Rust shim and never reads the
-      # recorded expected/ outputs; `check` compares the shim with them (and
-      # divergence cases' expected-rust/), so it catches a recorded output that
-      # drifted from its committed inputs. Both run whatever the first found;
-      # a FAIL or ERROR in either fails the shard. Each harness process keeps
-      # its own private temp root. `both` runs every case unless `changes` said
-      # `parity-full: false`; then only the cases the pull request can affect.
+      - name: Install toolchain for fingerprinting
+        working-directory: rust
+        run: rustup toolchain install --profile minimal
       - name: Parity shard
+        id: shard
         env:
           SHARD: ${{ matrix.shard }}
           SHARDS: ${{ strategy.job-total }}
-          FULL: ${{ needs.changes.outputs.parity-full }}
+          FORCE_FULL: ${{ inputs.force_full }}
+          BYTECODE_PROOF: ${{ inputs.bytecode_proof }}
+          AUDIT: ${{ needs.changes.outputs.audit }}
+          PARITY_BYTECODE: "0"
         run: |
-          reports="$RUNNER_TEMP/parity-reports"
-          live=()
-          if [ "$FULL" = false ]; then
-            python3 rust/parity/parity.py changed HEAD^1 HEAD rust/parity/cases --out "$RUNNER_TEMP/live-cases.txt"
-            live=(--cases-from "$RUNNER_TEMP/live-cases.txt")
-          fi
-          status=0
-          for command in both check; do
-            selection=()
-            if [ "$command" = both ]; then selection=("${live[@]}"); fi
-            start="$SECONDS"
-            python3 rust/parity/parity.py "$command" rust/parity/cases --shard "$SHARD/$SHARDS" "${selection[@]}" \
-              --jobs "$(nproc)" --require-rust --report "$reports/$command-$SHARD.json" || status=1
-            echo "parity.py $command: $((SECONDS - start)) s"
-          done
-          exit "$status"
+          flags=()
+          if [ "$FORCE_FULL" = true ]; then flags+=(--force-full); fi
+          if [ "$BYTECODE_PROOF" = true ]; then flags+=(--bytecode-proof); fi
+          python3 rust/parity/parity_ci.py shard "$RUNNER_TEMP/parity-reports" \
+            --shard "$SHARD/$SHARDS" --jobs "$(nproc)" --audit "$AUDIT" "${flags[@]}"
+      - name: Record full parity shard selection
+        if: always() && github.ref == 'refs/heads/main' && steps.shard.outputs.full == 'true'
+        run: echo 'Full shard selected'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -436,10 +372,6 @@ jobs:
             echo "::error::the $job job concluded $result"; status=1
           done
           exit "$status"
-      # Once the shards ran (the step above passed, so every one succeeded): for
-      # `both` and for `check`, shards 1..N each reported once, and the cases
-      # they ran are exactly the corpus (for a subset `both`, exactly the cases
-      # `parity.py changed` selects, recomputed here), none missing and none twice.
       - uses: actions/checkout@v4
         if: needs.parity.result == 'success'
         with:
@@ -454,19 +386,22 @@ jobs:
           pattern: parity-report-*
           merge-multiple: true
           path: ${{ runner.temp }}/parity-reports
-      - name: Every parity case ran exactly once
+      - name: Verify parity coverage and proof
+        id: coverage
         if: needs.parity.result == 'success'
         env:
-          FULL: ${{ needs.changes.outputs.parity-full }}
+          FORCE_FULL: ${{ inputs.force_full }}
+          BYTECODE_PROOF: ${{ inputs.bytecode_proof }}
+          AUDIT: ${{ needs.changes.outputs.audit }}
         run: |
           reports="$RUNNER_TEMP/parity-reports"
-          if [ "$FULL" != false ]; then
-            python3 rust/parity/parity.py coverage "$reports" rust/parity/cases
-            exit
-          fi
-          python3 rust/parity/parity.py changed HEAD^1 HEAD rust/parity/cases --out "$RUNNER_TEMP/live-cases.txt"
-          status=0
-          python3 rust/parity/parity.py coverage "$reports" rust/parity/cases --commands check || status=1
-          python3 rust/parity/parity.py coverage "$reports" rust/parity/cases --commands both \
-            --cases-from "$RUNNER_TEMP/live-cases.txt" || status=1
-          exit "$status"
+          flags=()
+          if [ "$FORCE_FULL" = true ]; then flags+=(--force-full); fi
+          if [ "$BYTECODE_PROOF" = true ]; then flags+=(--bytecode-proof --warmed "$reports/bytecode"); fi
+          python3 rust/parity/parity_ci.py verdict "$reports" --audit "$AUDIT" "${flags[@]}"
+      - name: Record verified full parity coverage
+        if: github.ref == 'refs/heads/main' && steps.coverage.outputs.full == 'true'
+        run: echo 'Full parity coverage verified'
+      - name: Record verified bytecode comparison
+        if: github.ref == 'refs/heads/main' && steps.coverage.outputs.proof == 'true'
+        run: echo 'Bytecode comparison verified'
