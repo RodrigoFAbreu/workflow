@@ -56,7 +56,7 @@ as the bodies run it, until slice G2 ports the generator.
 
 | A2-INV section 6 | Python (the reference step) | Rust | register |
 |---|---|---|---|
-| row 8: the approval published, not committed | builds and writes the record again, then commits | rebuilds the record like Python does, from `HEAD`'s approval fields with the published record's `recorded_at` as its clock; when the result equals the published item, commits it as it is (`recovered: true`) | `DIV-OQ2-PENDING-TECHNICAL-APPROVAL`: `a2a-gs-pending-staged`, `a2a-gs-pending-unstaged` |
+| row 8: the approval published, not committed | builds and writes the record again, then commits | rebuilds the record like Python does, from `HEAD`'s approval and phase (the revision one below the published one) with the published record's `recorded_at` as its clock; when the result equals the published item, commits it as it is (`recovered: true`) | `DIV-OQ2-PENDING-TECHNICAL-APPROVAL`: `a2a-gs-pending-staged`, `a2a-gs-pending-unstaged` |
 | row 8 reached through a failed commit (`gate satisfy`) | the record stays published (staged when the staging ran) | the state file and its index entry restored | `DIV-OQ2-RESTORE-ON-FAILED-COMMIT`: `a2a-gs-commit-refused`, `a2a-gs-staging-refused` |
 | row 9: the approval committed, validators not run | refused: the commit moved `HEAD` past the bundle's generation (`bundle_generation_mismatch`) | the same | none (`a2a-gs-already-committed`, parity) |
 | row 10: a floor published, not committed | committed by `commit_pending_gate_policy_floor` | the same | none (`a2a-pf-recovered`, parity); a staged floor beside other residue: `DirtyIndexBeforeStagingError` both sides (`a2a-pf-pending-staged`) |

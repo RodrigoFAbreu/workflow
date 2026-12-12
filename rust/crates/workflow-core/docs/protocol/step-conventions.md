@@ -144,8 +144,9 @@ steps refuse after writing (A2-INV section 1.2); the two fields say so.
    validators run without it, as the frozen bodies do. A refusal before the body's first write
    takes no lock and creates no lock file, as in Python.
    **Nothing else is acquired while the state lock (2) is held.** Primitive 2 is a sink of the
-   documented lock order; a debug build enforces the rule by asserting it at every acquisition
-   (`state_io::note_primitive_acquired`), so a later step that takes (3), (5), (6) or (9) does so
+   documented lock order; a debug build enforces the rule by asserting it at every acquisition made under the step
+   runner (`state_io::note_primitive_acquired`, switched on by `with_locks`; the frozen functions'
+   own lock-order cases acquire under the lock on purpose), so a later step that takes (3), (5), (6) or (9) does so
    before or after a write, never inside it.
 3. **The write** (`Txn::publish`) is `state_transaction`'s body: re-read
    (`_load_json(path) or {}`), the mutator, the pin-ledger check, the canonical publish. A step
@@ -193,7 +194,7 @@ successful path stays byte-identical to Python.**
   recognises it before writing again: the working item differs from `HEAD`'s only inside the
   step's commit field set and the fields the write always sets are among the difference
   (`step_txn::pending_field_set`); Rust then rebuilds the record like Python does (the fields the
-  write sets taken back to `HEAD`'s values, the frozen builder and applier run with the published
+  write sets taken back to `HEAD`'s values, the revision to one below the published one, the frozen builder and applier run with the published
   record's `recorded_at` as the clock) and requires the result to equal the working item. It then
   commits that write as it is (`"recovered": true`). Anything that does not match is not its write, and the step runs as the
   frozen body does.

@@ -56,17 +56,41 @@ fn registry() -> MutexGuard<'static, Registry> {
 }
 
 thread_local! {
-    /// How many state locks (primitive 2) the current thread holds: the step conventions' rule
+    /// How many state locks (primitive 2) the current thread holds. The step conventions' rule
     /// "nothing else is acquired while the state lock (2) is held" is checked per thread, since
     /// the registry itself is shared by every thread of the process.
     static STATE_LOCKS_HELD: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+    /// Set while the step runner is on this thread: the frozen functions' own lock-order cases
+    /// acquire primitives under the state lock on purpose, so only the runner enforces the rule.
+    static SINK_RULE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
 
-/// `_note_primitive_acquired` (line 1787). In a debug build, acquiring any primitive while this
-/// thread holds the state lock (2) is a panic (`protocol/step-conventions.md`, section 5).
+/// While alive, the current thread's acquisitions are checked against the rule that nothing else
+/// is acquired under the state lock (a debug assertion; `step_txn::with_locks` holds one).
+pub struct StateLockSinkRule {
+    previous: bool,
+}
+
+impl StateLockSinkRule {
+    pub fn enforce() -> Self {
+        StateLockSinkRule {
+            previous: SINK_RULE.with(|r| r.replace(true)),
+        }
+    }
+}
+
+impl Drop for StateLockSinkRule {
+    fn drop(&mut self) {
+        SINK_RULE.with(|r| r.set(self.previous));
+    }
+}
+
+/// `_note_primitive_acquired` (line 1787). In a debug build, under the step runner
+/// ([`StateLockSinkRule`]), acquiring any primitive while this thread holds the state lock (2) is
+/// a panic (`protocol/step-conventions.md`, section 5).
 pub(crate) fn note_primitive_acquired(primitive: &str, identity: &str) {
     debug_assert!(
-        STATE_LOCKS_HELD.with(|n| n.get()) == 0,
+        !SINK_RULE.with(|r| r.get()) || STATE_LOCKS_HELD.with(|n| n.get()) == 0,
         "primitive {primitive} ({identity}) acquired while the state lock (2) is held"
     );
     if primitive == "2" {

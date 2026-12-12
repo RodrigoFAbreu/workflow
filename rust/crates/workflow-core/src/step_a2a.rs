@@ -409,8 +409,8 @@ const APPROVAL_WRITE_FIELDS: [&str; 4] = [
 
 /// OQ2, row 8 of A2-INV section 6: the working state holds this step's own write, uncommitted.
 /// Rust rebuilds the record like Python does: the state with the work item's four write fields
-/// back at `HEAD`'s values goes through `build_policy_approval_record` and
-/// `apply_technical_approval` with the working record's `recorded_at` as the clock, and the
+/// back at `HEAD`'s values (the revision one step below the published one) goes through
+/// `build_policy_approval_record` and `apply_technical_approval` with the working record's `recorded_at` as the clock, and the
 /// working item must equal the result. Anything else (including any refusal while rebuilding) is
 /// not this step's write, and the step writes it as the frozen body does.
 #[allow(clippy::too_many_arguments)]
@@ -450,6 +450,13 @@ fn pending_own_approval(
             None => work.remove(field),
         };
     }
+    // the write steps the revision once (`last_transition` is overwritten by it): the revision
+    // before it is the published one less one, which may stand above `HEAD`'s when other
+    // uncommitted writes preceded it
+    let Some(revision) = item["state_revision"].as_i64() else {
+        return false;
+    };
+    work.insert("state_revision".to_owned(), Value::from(revision - 1));
     let rebuilt = (|| -> R<Value> {
         let record = build_policy_approval_record(
             cx,

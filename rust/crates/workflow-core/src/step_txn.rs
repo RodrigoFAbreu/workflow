@@ -199,6 +199,7 @@ pub fn with_locks<T>(
     body: impl FnOnce(&mut Txn<'_>) -> Result<T, StepError>,
 ) -> Result<T, StepError> {
     let run = || -> Result<T, StepError> {
+        let _sink_rule = crate::state_io::StateLockSinkRule::enforce();
         let mut txn = Txn {
             git,
             temp,
