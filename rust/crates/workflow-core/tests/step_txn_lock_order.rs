@@ -42,7 +42,7 @@ fn held() -> Vec<String> {
 }
 
 #[test]
-fn the_lifecycle_lock_comes_first_and_the_state_lock_is_taken_by_the_first_write() {
+fn the_lifecycle_lock_comes_first_and_the_state_lock_lasts_one_write() {
     let dir = repo();
     let seen = with_locks(
         &SystemGit::default(),
@@ -51,18 +51,24 @@ fn the_lifecycle_lock_comes_first_and_the_state_lock_is_taken_by_the_first_write
         Some("wi"),
         |txn| {
             let before = held();
+            let mut inside = Vec::new();
             txn.publish(|state: &mut Value| {
+                inside = held();
                 let mut new = state.clone();
                 new["x"] = json!(1);
                 Ok(new)
             })?;
-            Ok((before, held()))
+            Ok((before, inside, held()))
         },
     )
     .unwrap_or_else(|_| panic!("the body succeeds"));
     assert_eq!(
         seen,
-        (vec!["9".to_owned()], vec!["9".to_owned(), "2".to_owned()])
+        (
+            vec!["9".to_owned()],
+            vec!["9".to_owned(), "2".to_owned()],
+            vec!["9".to_owned()]
+        )
     );
     assert!(held().is_empty());
     let _ = std::fs::remove_dir_all(&dir);

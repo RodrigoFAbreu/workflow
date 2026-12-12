@@ -2,21 +2,23 @@
 //! `docs/protocol/step-conventions.md`, "The transaction runner" and "The commit writer").
 //!
 //! A committing step runs inside [`with_locks`]: the lifecycle lock (primitive 9) first, for the
-//! whole step, when the body takes it; then `WORKFLOW_STATE.lock` (primitive 2), taken at the
-//! point the frozen body first takes it (its first `state_transaction`) and held from there across
-//! the re-read, the preconditions the transaction re-checks, the write, the publish, the staging
-//! and the commit, to the end of the step. The order is the one `workflow_state.py`'s
-//! held-primitives set enforces: the lifecycle lock is a pure source, never taken while another
-//! primitive is held (`LifecycleLockOrderError`). Taking the state lock where the body first takes
-//! it, not earlier, keeps every refusal before the first write free of the lock file Python never
-//! creates there. Inside it, [`Txn::publish`] is `state_transaction`'s body (re-read, mutate, the
-//! pin-ledger check, the canonical publish) without a second lock.
+//! whole step, when the body takes it. `WORKFLOW_STATE.lock` (primitive 2) is held only for each
+//! `state_transaction`-equivalent ([`Txn::publish`]: re-read, mutate, the pin-ledger check, the
+//! canonical publish) and released before the step goes on, so the evaluations between writes,
+//! `git commit` (and the repository hooks it runs) and the post-commit validators run without it,
+//! as the frozen bodies do. Nothing else is acquired while the state lock (2) is held (a debug
+//! assertion in the held-primitive tracking, `state_io::note_primitive_acquired`). The lifecycle
+//! lock is a pure source, never taken while another primitive is held
+//! (`LifecycleLockOrderError`). The state lock is taken at the point the frozen body first takes
+//! it, not earlier, so every refusal before the first write is free of the lock file Python never
+//! creates there.
 //!
 //! Owner decision OQ2 (A2-INV section 6): [`Txn::publish_for_commit`] remembers the state file's
 //! bytes and its index entry before the write it is going to commit; when the step then fails
-//! (an error or a panic) before [`Txn::commit`] lands, the runner puts both back while it still
-//! holds the lock. This changes only what happens after a failed or interrupted commit; every
-//! successful path stays byte-identical to Python.
+//! (an error or a panic) before [`Txn::commit`] lands, the runner puts both back under the state
+//! lock, unless another writer changed the file since. A commit that git itself reports as failed
+//! but that moved `HEAD` is a landed commit: nothing is restored. This changes only what happens
+//! after a failed or interrupted commit; every successful path stays byte-identical to Python.
 
 use std::panic::{catch_unwind, resume_unwind, AssertUnwindSafe};
 use std::path::{Path, PathBuf};
@@ -26,12 +28,13 @@ use serde_json::{Map, Value};
 use crate::constants::{DEFAULT_STATE_PATH, STATE_LOCK_PATH};
 use crate::git::{run_text, GitEnv, GitRunner};
 use crate::git_transitions as t;
+use crate::git_transitions_5b::head_sha_or_none;
 use crate::git_transitions_5c_claims::lifecycle_lock;
 use crate::pyfmt::os::py_join;
 use crate::pyfmt::{py_strip, py_truthy};
 use crate::state_io::{
     acquire_state_lock, assert_technical_review_block_pins_monotonic, make_temp,
-    publish_state_file, replace, write_flush_fsync, StateLockGuard,
+    publish_state_file, replace, write_flush_fsync,
 };
 use crate::state_reader::load_json;
 use crate::step_cli::StepError;
@@ -56,8 +59,9 @@ pub struct Txn<'a> {
     pub temp: &'a dyn TempRoot,
     pub repo_root: PathBuf,
     armed: Option<Snapshot>,
+    /// The state file's bytes as the last [`Txn::publish_for_commit`] left them.
+    published: Option<Vec<u8>>,
     committed: bool,
-    lock: Option<StateLockGuard>,
 }
 
 impl<'a> Txn<'a> {
@@ -73,22 +77,15 @@ impl<'a> Txn<'a> {
         })
     }
 
-    /// Take the state lock now unless this step already holds it; it is held to the end of the
-    /// step.
-    pub fn lock(&mut self) -> R<()> {
-        if self.lock.is_none() {
-            self.lock = Some(acquire_state_lock(
-                &self.repo_root,
-                Path::new(STATE_LOCK_PATH),
-            )?);
-        }
-        Ok(())
+    /// `state_transaction(repo_root, mutator)`: the state lock for exactly this call (taken
+    /// here, released on return), then re-read, mutate, the pin-ledger check, publish. Returns
+    /// the published state.
+    pub fn publish(&mut self, mutator: impl FnOnce(&mut Value) -> R<Value>) -> R<Value> {
+        let _lock = acquire_state_lock(&self.repo_root, Path::new(STATE_LOCK_PATH))?;
+        self.publish_locked(mutator)
     }
 
-    /// `state_transaction(repo_root, mutator)` with the step's lock (taken here when not yet
-    /// held): re-read, mutate, the pin-ledger check, publish. Returns the published state.
-    pub fn publish(&mut self, mutator: impl FnOnce(&mut Value) -> R<Value>) -> R<Value> {
-        self.lock()?;
+    fn publish_locked(&self, mutator: impl FnOnce(&mut Value) -> R<Value>) -> R<Value> {
         let mut state = self.read_state()?;
         let new_state = mutator(&mut state)?;
         assert_technical_review_block_pins_monotonic(&state, &new_state)?;
@@ -97,13 +94,16 @@ impl<'a> Txn<'a> {
     }
 
     /// [`Txn::publish`] of the write this step commits: remembers the state file and its index
-    /// entry first, so a failure before the commit lands restores both (OQ2).
+    /// entry first (under the same lock), so a failure before the commit lands restores both
+    /// (OQ2).
     pub fn publish_for_commit(&mut self, mutator: impl FnOnce(&mut Value) -> R<Value>) -> R<Value> {
-        self.lock()?;
+        let _lock = acquire_state_lock(&self.repo_root, Path::new(STATE_LOCK_PATH))?;
         if self.armed.is_none() {
             self.armed = Some(self.snapshot()?);
         }
-        self.publish(mutator)
+        let new_state = self.publish_locked(mutator)?;
+        self.published = std::fs::read(self.state_path()).ok();
+        Ok(new_state)
     }
 
     fn snapshot(&self) -> R<Snapshot> {
@@ -125,17 +125,29 @@ impl<'a> Txn<'a> {
     }
 
     /// Run a `git commit` argv; from here on a failure no longer restores anything. Returns the
-    /// new `HEAD`.
+    /// new `HEAD`. A commit is landed by what git did, not by what it said: when git fails after
+    /// it moved `HEAD` (it can exit non-zero once the commit exists), the commit counts as made.
     pub fn commit(&mut self, argv: &[String]) -> R<String> {
         let refs: Vec<&str> = argv.iter().map(String::as_str).collect();
-        run_text(self.git, &refs, &self.repo_root, GitEnv::Inherit)?;
-        self.committed = true;
+        let before = head_sha_or_none(self.git, Some(&self.repo_root));
+        let ran = run_text(self.git, &refs, &self.repo_root, GitEnv::Inherit);
+        if ran.is_ok() || head_sha_or_none(self.git, Some(&self.repo_root)) != before {
+            self.committed = true;
+        }
+        ran?;
         t::head_sha(self.git, &self.repo_root)
     }
 
-    /// Put the state file and its index entry back (OQ2). Best effort: a failure here leaves the
-    /// step's own refusal standing, as `state_transaction`'s `on_failure` does.
+    /// Put the state file and its index entry back (OQ2), under the state lock and only while the
+    /// file is still what this step published. Best effort: a failure here leaves the step's own
+    /// refusal standing, as `state_transaction`'s `on_failure` does.
     fn restore(&self, snap: &Snapshot) {
+        let Ok(_lock) = acquire_state_lock(&self.repo_root, Path::new(STATE_LOCK_PATH)) else {
+            return;
+        };
+        if std::fs::read(self.state_path()).ok() != self.published {
+            return;
+        }
         let path = self.state_path();
         match &snap.bytes {
             Some(bytes) => {
@@ -176,10 +188,9 @@ impl<'a> Txn<'a> {
 }
 
 /// Run `body` with the step's locks: the lifecycle lock of `lifecycle` first, for the whole body,
-/// when given; the state lock from the body's first [`Txn::publish`] (or [`Txn::lock`]) to its
-/// end. A failure (an error or a panic) after [`Txn::publish_for_commit`] and before
-/// [`Txn::commit`] restores the state file and its index entry, under the lock, before it is
-/// released.
+/// when given; the state lock only inside each [`Txn::publish`]. A failure (an error or a panic)
+/// after [`Txn::publish_for_commit`] and before a commit lands restores the state file and its
+/// index entry, under the state lock.
 pub fn with_locks<T>(
     git: &dyn GitRunner,
     temp: &dyn TempRoot,
@@ -193,8 +204,8 @@ pub fn with_locks<T>(
             temp,
             repo_root: repo_root.to_path_buf(),
             armed: None,
+            published: None,
             committed: false,
-            lock: None,
         };
         let attempt = catch_unwind(AssertUnwindSafe(|| body(&mut txn)));
         if !matches!(attempt, Ok(Ok(_))) && !txn.committed {
@@ -241,17 +252,6 @@ pub fn commit_argv(subject: &str, attribution: &[String], trailers: &[String]) -
     argv.push("-m".into());
     argv.push(trailers.join("\n"));
     argv
-}
-
-/// `git diff --cached --name-only` is empty.
-pub fn nothing_staged(git: &dyn GitRunner, repo_root: &Path) -> R<bool> {
-    let out = run_text(
-        git,
-        &["git", "diff", "--cached", "--name-only"],
-        repo_root,
-        GitEnv::Inherit,
-    )?;
-    Ok(py_strip(&out).is_empty())
 }
 
 /// The fields of a work item that differ between `head_item` and `item` (a key present with a
@@ -375,6 +375,45 @@ mod tests {
         let (bytes, status) = failing(&dir, true, false);
         assert_eq!(bytes, before);
         assert_eq!(status, "");
+    }
+
+    /// The step conventions' rule: nothing else is acquired while the state lock (2) is held. A
+    /// debug build panics at the acquisition; the unwind releases the state lock.
+    #[cfg(debug_assertions)]
+    #[test]
+    fn acquiring_another_primitive_under_the_state_lock_is_a_panic() {
+        let dir = repo("txn-sink");
+        let git = SystemGit::default();
+        let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            let _ = with_locks(&git, &SystemTempRoot, &dir, None, |txn| {
+                txn.publish(|state: &mut Value| {
+                    let _other = crate::state_io::PrimitiveHeld::new("9", "elsewhere");
+                    Ok(state.clone())
+                })?;
+                Ok(())
+            });
+        }));
+        let message = outcome
+            .err()
+            .and_then(|p| p.downcast_ref::<String>().cloned())
+            .unwrap_or_default();
+        assert!(
+            message.contains("acquired while the state lock (2) is held"),
+            "{message}"
+        );
+        assert!(held_here(&dir).is_empty());
+    }
+
+    #[test]
+    fn the_state_lock_lasts_one_publish_and_is_free_for_the_commit() {
+        let dir = repo("txn-scope");
+        let git = SystemGit::default();
+        let seen: Result<Vec<String>, StepError> =
+            with_locks(&git, &SystemTempRoot, &dir, None, |txn| {
+                txn.publish_for_commit(write_x)?;
+                Ok(held_here(&dir))
+            });
+        assert!(seen.is_ok_and(|held| held.is_empty()));
     }
 
     #[test]

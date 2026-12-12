@@ -11,10 +11,7 @@ use std::process::Command;
 
 use serde_json::Value;
 
-use crate::constants::{
-    DEFAULT_STATE_PATH, GATE_POLICY_FLOOR_KEY, GATE_POLICY_FLOOR_SCOPE, GATE_POLICY_FLOOR_TRAILER,
-    TECHNICAL_APPROVAL_COMMIT_FIELDS,
-};
+use crate::constants::{DEFAULT_STATE_PATH, TECHNICAL_APPROVAL_COMMIT_FIELDS};
 use crate::errors::WorkflowError;
 use crate::feedback::parse_review_feedback_binding_fields;
 use crate::fingerprint::{artifacts_path_for_work_item, resolve_plan_review_inputs_dir};
@@ -25,15 +22,15 @@ use crate::fingerprint_manifest::compute_bundle_id;
 use crate::fingerprint_worktree::compute_review_content_id_plan_stage_for_work_item;
 use crate::gate_policy::GatePolicy;
 use crate::gate_policy_evidence_git::evaluate_gate;
-use crate::gate_policy_history::{record_gate_policy_floor, Gp};
+use crate::gate_policy_history::Gp;
 use crate::git::{run_text, GitEnv};
 use crate::git_state::{read_json_at_commit_or_empty, Scope};
 use crate::git_transitions as t;
 use crate::git_transitions_5b::{head_sha_or_none, validate_technical_approval_commit};
 use crate::git_transitions_5f::verify_implementation_provenance_interval;
 use crate::git_transitions_5f_policy::{
-    commit_pending_gate_policy_floor, plan_approval_gate_status, technical_approval_gate_status,
-    validate_gate_policy_floor_commit, NativeReviewGateStatus,
+    commit_gate_policy_floor_with, commit_pending_gate_policy_floor, plan_approval_gate_status,
+    technical_approval_gate_status, NativeReviewGateStatus,
 };
 use crate::policy_records_git::build_policy_approval_record;
 use crate::pure_state::approval::{
@@ -52,10 +49,11 @@ use crate::pyfmt::{
 };
 use crate::state_reader::load_json;
 use crate::step_cli::{refusal, refusal_with, Ctx, Done, Opt, StepDef, StepError};
-use crate::step_txn::{commit_argv, nothing_staged, pending_field_set, with_locks, Txn};
+use crate::step_txn::{commit_argv, pending_field_set, with_locks, Txn};
 use crate::wferr::Error;
 
 type S<T> = Result<T, StepError>;
+type R<T> = Result<T, Error>;
 
 const STAGE: &str = "--stage";
 const ITEM: &str = "--work-item";
@@ -400,8 +398,31 @@ fn unsatisfied_refusal(ctx: &Ctx<'_>, evaluation: &Value) -> S<StepError> {
     ))
 }
 
+/// The fields `apply_technical_approval` sets on the work item (the record, the phase and the
+/// revision step).
+const APPROVAL_WRITE_FIELDS: [&str; 4] = [
+    "technical_approval",
+    "phase",
+    "state_revision",
+    "last_transition",
+];
+
 /// OQ2, row 8 of A2-INV section 6: the working state holds this step's own write, uncommitted.
-fn pending_own_approval(head_item: Option<&Value>, item: &Value, evaluation: &Value) -> bool {
+/// Rust rebuilds the record like Python does: the state with the work item's four write fields
+/// back at `HEAD`'s values goes through `build_policy_approval_record` and
+/// `apply_technical_approval` with the working record's `recorded_at` as the clock, and the
+/// working item must equal the result. Anything else (including any refusal while rebuilding) is
+/// not this step's write, and the step writes it as the frozen body does.
+#[allow(clippy::too_many_arguments)]
+fn pending_own_approval(
+    cx: Gp<'_>,
+    status: &NativeReviewGateStatus<'_>,
+    root: &Path,
+    state: &Value,
+    head_item: Option<&Value>,
+    work_item_id: &str,
+) -> bool {
+    let item = &state["work_items"][work_item_id];
     if !pending_field_set(
         head_item,
         item,
@@ -410,20 +431,38 @@ fn pending_own_approval(head_item: Option<&Value>, item: &Value, evaluation: &Va
     ) {
         return false;
     }
-    let record = &item["technical_approval"];
-    let digest = &record["policy_evidence"]["policy_digest"];
-    item["phase"] == s("AWAITING_FUNCTIONAL_REVIEW")
-        && record["status"] == s("CURRENT")
-        && record["basis"] == s("POLICY_SATISFIED")
-        && digest.is_string()
-        && py_eq(digest, &evaluation["policy_digest"])
-        && record["approved_review_content_id"].is_string()
-        && py_eq(
-            &record["approved_review_content_id"],
-            &evaluation["evidence"]["review_content_id"],
-        )
-        && record["reviewed_bundle_id"].is_string()
-        && py_eq(&record["reviewed_bundle_id"], &evaluation["bundle_id"])
+    let (Some(Value::Object(head)), Some(recorded_at)) = (
+        head_item,
+        item["technical_approval"]["recorded_at"].as_str(),
+    ) else {
+        return false;
+    };
+    let mut reset = state.clone();
+    let Some(Value::Object(work)) = reset
+        .get_mut("work_items")
+        .and_then(|items| items.get_mut(work_item_id))
+    else {
+        return false;
+    };
+    for field in APPROVAL_WRITE_FIELDS {
+        match head.get(field) {
+            Some(v) => work.insert(field.to_owned(), v.clone()),
+            None => work.remove(field),
+        };
+    }
+    let rebuilt = (|| -> R<Value> {
+        let record = build_policy_approval_record(
+            cx,
+            status,
+            root,
+            &reset,
+            work_item_id,
+            "implementation",
+            recorded_at,
+        )?;
+        apply_technical_approval(&reset, work_item_id, &record, recorded_at)
+    })();
+    matches!(rebuilt, Ok(new_state) if py_eq(&new_state["work_items"][work_item_id], item))
 }
 
 /// satisfy-gate's implementation stage: `/approve-review implementation` steps 0 to 2 and its
@@ -486,7 +525,7 @@ fn gate_satisfy(ctx: &mut Ctx<'_>) -> S<Done> {
             .get("work_items")
             .and_then(|items| items.get(wi.as_str()));
         let current = &state["work_items"][wi.as_str()];
-        let recovered = pending_own_approval(head_item, current, &evaluation);
+        let recovered = pending_own_approval(cx, &status_seam, &root, &state, head_item, &wi);
         let item = if recovered {
             current.clone()
         } else {
@@ -549,47 +588,19 @@ fn gate_satisfy(ctx: &mut Ctx<'_>) -> S<Done> {
 
 // ------------------------------------------------------------------------------- policy
 
-/// `commit_gate_policy_floor(repo_root, now=)` under the held lock, its write through
-/// [`Txn::publish_for_commit`]: `None` when nothing is new.
-fn commit_floor_locked(txn: &mut Txn<'_>, cx: Gp<'_>, root: &Path, now: &str) -> S<Option<String>> {
+/// `commit_gate_policy_floor(repo_root, now=)` with its write through
+/// [`Txn::publish_for_commit`] and its commit through [`Txn::commit`]: the one body
+/// [`commit_gate_policy_floor_with`] the ported function runs; `None` when nothing is new.
+fn commit_floor_step(txn: &mut Txn<'_>, cx: Gp<'_>, root: &Path, now: &str) -> S<Option<String>> {
     let now_v = s(now);
-    let current = txn.read_state()?;
-    if record_gate_policy_floor(cx, root, &current, &now_v)?.is_none() {
-        return Ok(None);
-    }
-    t::assert_index_clean_apart_from_state(cx.git, root)?;
-    let new_state = txn.publish_for_commit(|state| {
-        Ok(match record_gate_policy_floor(cx, root, state, &now_v)? {
-            Some(v) => v,
-            None => state.clone(),
-        })
-    })?;
-    let floor = py_subscript(&new_state, GATE_POLICY_FLOOR_KEY)?.clone();
-    let scope = Scope::TopLevel(
-        GATE_POLICY_FLOOR_SCOPE
-            .iter()
-            .map(|k| k.to_string())
-            .collect(),
-    );
-    t::stage_state_for_commit(cx.git, root, &scope)?;
-    if nothing_staged(cx.git, root)? {
-        return Ok(None);
-    }
-    let digest = py_str_value(py_subscript(&floor, "digest")?);
-    let short: String = digest.chars().take(12).collect();
-    let argv: Vec<String> = vec![
-        "git".into(),
-        "commit".into(),
-        "-q".into(),
-        "-m".into(),
-        format!("chore: record gate policy floor {short}"),
-        "-m".into(),
-        format!("{GATE_POLICY_FLOOR_TRAILER}: {digest}"),
-    ];
-    let commit = txn.commit(&argv)?;
-    validate_gate_policy_floor_commit(cx, root, &commit)?;
-    cx.cache.clear();
-    Ok(Some(commit))
+    let txn = std::cell::RefCell::new(txn);
+    Ok(commit_gate_policy_floor_with(
+        cx,
+        root,
+        &now_v,
+        |mutator| txn.borrow_mut().publish_for_commit(mutator),
+        |argv| txn.borrow_mut().commit(argv),
+    )?)
 }
 
 /// satisfy-gate step 5 (all stages): `commit_gate_policy_floor`, then, when it answers None,
@@ -636,7 +647,7 @@ fn policy_floor_commit(ctx: &mut Ctx<'_>) -> S<Done> {
     let now = ctx.now.clone();
     let (commit, recovered) = with_locks(seams.git, seams.temp, &root, None, |txn| {
         let cx = Gp::new(seams.git, seams.cache);
-        let commit = commit_floor_locked(txn, cx, &root, &now)?;
+        let commit = commit_floor_step(txn, cx, &root, &now)?;
         if commit.is_some() {
             return Ok((commit, false));
         }
@@ -721,53 +732,6 @@ pub static STEPS: [StepDef; 6] = [
 #[cfg(test)]
 mod tests {
     use super::*;
-    use serde_json::json;
-
-    fn evaluation() -> Value {
-        json!({"policy_digest": "p", "bundle_id": "b", "evidence": {"review_content_id": "c"}})
-    }
-
-    fn pending_item() -> Value {
-        json!({"phase": "AWAITING_FUNCTIONAL_REVIEW", "state_revision": 2, "technical_approval": {
-            "status": "CURRENT", "basis": "POLICY_SATISFIED", "approved_review_content_id": "c",
-            "reviewed_bundle_id": "b", "policy_evidence": {"policy_digest": "p"}}})
-    }
-
-    #[test]
-    fn the_pending_approval_is_recognised_only_when_it_is_this_steps_own() {
-        let head = json!({"phase": "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW", "state_revision": 1,
-                          "technical_approval": null});
-        assert!(pending_own_approval(
-            Some(&head),
-            &pending_item(),
-            &evaluation()
-        ));
-        for (path, value) in [
-            (
-                "/technical_approval/policy_evidence/policy_digest",
-                json!("other"),
-            ),
-            ("/technical_approval/reviewed_bundle_id", json!("other")),
-            (
-                "/technical_approval/approved_review_content_id",
-                json!("other"),
-            ),
-            ("/technical_approval/basis", json!("EXTERNAL_APPROVE")),
-            ("/technical_approval/status", json!("STALE")),
-            ("/phase", json!("AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW")),
-        ] {
-            let mut item = pending_item();
-            *item.pointer_mut(path).unwrap() = value;
-            assert!(
-                !pending_own_approval(Some(&head), &item, &evaluation()),
-                "{path}"
-            );
-        }
-        let mut stray = pending_item();
-        stray["functional_review_round"] = json!(7);
-        assert!(!pending_own_approval(Some(&head), &stray, &evaluation()));
-        assert!(!pending_own_approval(None, &pending_item(), &evaluation()));
-    }
 
     #[test]
     fn the_steps_are_named_once() {

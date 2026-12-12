@@ -55,8 +55,23 @@ fn registry() -> MutexGuard<'static, Registry> {
     REGISTRY.lock().unwrap_or_else(|e| e.into_inner())
 }
 
-/// `_note_primitive_acquired` (line 1787).
+thread_local! {
+    /// How many state locks (primitive 2) the current thread holds: the step conventions' rule
+    /// "nothing else is acquired while the state lock (2) is held" is checked per thread, since
+    /// the registry itself is shared by every thread of the process.
+    static STATE_LOCKS_HELD: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+/// `_note_primitive_acquired` (line 1787). In a debug build, acquiring any primitive while this
+/// thread holds the state lock (2) is a panic (`protocol/step-conventions.md`, section 5).
 pub(crate) fn note_primitive_acquired(primitive: &str, identity: &str) {
+    debug_assert!(
+        STATE_LOCKS_HELD.with(|n| n.get()) == 0,
+        "primitive {primitive} ({identity}) acquired while the state lock (2) is held"
+    );
+    if primitive == "2" {
+        STATE_LOCKS_HELD.with(|n| n.set(n.get() + 1));
+    }
     registry()
         .primitives
         .push((primitive.to_owned(), identity.to_owned()));
@@ -64,6 +79,9 @@ pub(crate) fn note_primitive_acquired(primitive: &str, identity: &str) {
 
 /// `_note_primitive_released` (line 1791): removes the first match, silently.
 pub(crate) fn note_primitive_released(primitive: &str, identity: &str) {
+    if primitive == "2" {
+        STATE_LOCKS_HELD.with(|n| n.set(n.get().saturating_sub(1)));
+    }
     let mut r = registry();
     if let Some(i) = r
         .primitives
