@@ -9,6 +9,8 @@ pub(crate) mod entropy;
 pub mod errors;
 pub mod feedback;
 pub mod fingerprint;
+pub mod fingerprint_changes;
+pub mod fingerprint_changes_ops;
 pub mod fingerprint_git;
 pub mod fingerprint_git_ops;
 pub mod fingerprint_io;

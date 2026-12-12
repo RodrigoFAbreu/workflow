@@ -409,6 +409,9 @@ pub fn dispatch(
                 Frame::Bytes,
             )
         }
+        _ if op.starts_with("fg2.") => {
+            return crate::fingerprint_changes_ops::dispatch(op, args, kwargs);
+        }
         _ => {
             // step 2c-alpha's ops, then the Controller lane's step 5 ops
             return match crate::fingerprint_git_ops::dispatch(op, args, kwargs)? {
