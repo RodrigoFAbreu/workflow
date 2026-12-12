@@ -1,0 +1,52 @@
+{
+  "bundle_id": "54ed31f8071e3f94ce5c829752bfe83714b53f82642d6d4b0e4548475d8132d8",
+  "cause": null,
+  "commit": null,
+  "feedback": {
+    "reviewed_base_commit": "ad0506734552bc68ecb76c66a085982061d1f7ba",
+    "reviewed_bundle_id": "54ed31f8071e3f94ce5c829752bfe83714b53f82642d6d4b0e4548475d8132d8",
+    "status": "APPROVE",
+    "work_item": "wi"
+  },
+  "inputs": {
+    "bundle_dir": ".ai-review/wi/current",
+    "bundle_id": "54ed31f8071e3f94ce5c829752bfe83714b53f82642d6d4b0e4548475d8132d8",
+    "current_review_content_id": "f786fa84ea74e5fa2225b928b4f1ea4358c05d63e27a9e881fa0d222ac225fe7",
+    "feedback_present": true,
+    "generation_check": "pass",
+    "governing_workflow_version": "2.2",
+    "head_matches_reviewed_implementation_head": true,
+    "implementation_review_stages": {
+      "LOCAL_MODEL_IMPLEMENTATION_REVIEW": {
+        "bundle_id": "54ed31f8071e3f94ce5c829752bfe83714b53f82642d6d4b0e4548475d8132d8",
+        "completed_at": "t-20",
+        "reviewer_model": "anthropic/claude-opus-5-5",
+        "round": 20,
+        "run_ref": "session:local .ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+        "verdict": "APPROVE",
+        "verdict_sha256": "f16b226cb4db15123512ab4100b69d4ba7b77f73975588cb7d7d3def0c1aa485"
+      },
+      "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW": {
+        "bundle_id": "54ed31f8071e3f94ce5c829752bfe83714b53f82642d6d4b0e4548475d8132d8",
+        "completed_at": "2026-05-06T07:00:58Z",
+        "reviewer_model": "openai/gpt-5",
+        "round": 20,
+        "run_ref": null,
+        "verdict": "APPROVE",
+        "verdict_sha256": "fd72aec515828e8305a245f87417cecacec578e6de4dad4ba0c71548c305e076"
+      },
+      "review_content_id": "f786fa84ea74e5fa2225b928b4f1ea4358c05d63e27a9e881fa0d222ac225fe7"
+    },
+    "latest_round_status": "APPROVE",
+    "pinned_block": false,
+    "protected_path_dirty": false
+  },
+  "ok": true,
+  "result": "reachable",
+  "review_content_id": "f786fa84ea74e5fa2225b928b4f1ea4358c05d63e27a9e881fa0d222ac225fe7",
+  "stage": "implementation",
+  "state_changed": false,
+  "step": "gate check",
+  "work_item_id": "wi",
+  "work_item_source": "argument"
+}

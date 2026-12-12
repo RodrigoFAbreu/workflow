@@ -1,0 +1,29 @@
+{
+  "id": "a2a-argv-stage-not-admitted",
+  "kind": "cli",
+  "description": "a stage the step does not admit",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "gate",
+      "check",
+      "--stage",
+      "acceptance"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "gate",
+      "check",
+      "--stage",
+      "acceptance"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

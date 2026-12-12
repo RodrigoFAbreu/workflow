@@ -29,6 +29,8 @@ headings, one level up. In the order the slices were written:
 - [Slice P9d: the automatic and mixed histories, and the deferred writer halves](p9d.md)
 - [Refactor B1: the five deferred sites pinned, near misses at the acceptance evaluation, the ingest's feedback reader](refactor_b1.md)
 - [Refactor B2: the shared files split per slice, and portable case paths](refactor_b2.md)
+- [Slice A2a: the step framework, the reference-step oracle and two pilot steps](a2a.md), and the
+  frozen [step conventions](step-conventions.md)
 
 ## Adding a slice
 

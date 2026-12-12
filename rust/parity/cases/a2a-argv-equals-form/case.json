@@ -1,0 +1,27 @@
+{
+  "id": "a2a-argv-equals-form",
+  "kind": "cli",
+  "description": "--option=value is not the grammar's form",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "gate",
+      "check",
+      "--stage=implementation"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "gate",
+      "check",
+      "--stage=implementation"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

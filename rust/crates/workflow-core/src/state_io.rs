@@ -55,8 +55,47 @@ fn registry() -> MutexGuard<'static, Registry> {
     REGISTRY.lock().unwrap_or_else(|e| e.into_inner())
 }
 
-/// `_note_primitive_acquired` (line 1787).
+thread_local! {
+    /// How many state locks (primitive 2) the current thread holds. The step conventions' rule
+    /// "nothing else is acquired while the state lock (2) is held" is checked per thread, since
+    /// the registry itself is shared by every thread of the process.
+    static STATE_LOCKS_HELD: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+    /// Set while the step runner is on this thread: the frozen functions' own lock-order cases
+    /// acquire primitives under the state lock on purpose, so only the runner enforces the rule.
+    static SINK_RULE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// While alive, the current thread's acquisitions are checked against the rule that nothing else
+/// is acquired under the state lock (a debug assertion; `step_txn::with_locks` holds one).
+pub struct StateLockSinkRule {
+    previous: bool,
+}
+
+impl StateLockSinkRule {
+    pub fn enforce() -> Self {
+        StateLockSinkRule {
+            previous: SINK_RULE.with(|r| r.replace(true)),
+        }
+    }
+}
+
+impl Drop for StateLockSinkRule {
+    fn drop(&mut self) {
+        SINK_RULE.with(|r| r.set(self.previous));
+    }
+}
+
+/// `_note_primitive_acquired` (line 1787). In a debug build, under the step runner
+/// ([`StateLockSinkRule`]), acquiring any primitive while this thread holds the state lock (2) is
+/// a panic (`protocol/step-conventions.md`, section 5).
 pub(crate) fn note_primitive_acquired(primitive: &str, identity: &str) {
+    debug_assert!(
+        !SINK_RULE.with(|r| r.get()) || STATE_LOCKS_HELD.with(|n| n.get()) == 0,
+        "primitive {primitive} ({identity}) acquired while the state lock (2) is held"
+    );
+    if primitive == "2" {
+        STATE_LOCKS_HELD.with(|n| n.set(n.get() + 1));
+    }
     registry()
         .primitives
         .push((primitive.to_owned(), identity.to_owned()));
@@ -64,6 +103,9 @@ pub(crate) fn note_primitive_acquired(primitive: &str, identity: &str) {
 
 /// `_note_primitive_released` (line 1791): removes the first match, silently.
 pub(crate) fn note_primitive_released(primitive: &str, identity: &str) {
+    if primitive == "2" {
+        STATE_LOCKS_HELD.with(|n| n.set(n.get().saturating_sub(1)));
+    }
     let mut r = registry();
     if let Some(i) = r
         .primitives
@@ -342,6 +384,25 @@ pub fn state_lock<T>(
     lock_path: &Path,
     body: impl FnOnce() -> Result<T, WorkflowError>,
 ) -> Result<T, WorkflowError> {
+    let _held = acquire_state_lock(repo_root, lock_path)?;
+    body()
+}
+
+/// `state_lock`'s lock held by a value instead of a block: steps 1 to 4 of [`state_lock`], undone
+/// (step 5) when the guard is dropped. The step runner (`step_txn`, slice A2a) takes it at the
+/// point the frozen body first takes the lock and holds it to the end of the step.
+pub struct StateLockGuard {
+    // Dropped in this order: the primitive is forgotten first, then `LOCK_UN`, close, the key.
+    _primitive: PrimitiveHeld,
+    _cleanup: StateLockCleanup,
+}
+
+/// Take the state lock as a [`StateLockGuard`] (`StateLockReentrancyError` when this process
+/// already holds it).
+pub fn acquire_state_lock(
+    repo_root: &Path,
+    lock_path: &Path,
+) -> Result<StateLockGuard, WorkflowError> {
     let full = state_lock_path(repo_root, lock_path);
     let key = path_text(&full);
     if registry().state_locks.contains(&key) {
@@ -363,8 +424,10 @@ pub fn state_lock<T>(
     };
     flock_blocking(cleanup.file.as_ref().unwrap(), false).map_err(|e| oserror(&e, None, None))?;
     cleanup.locked = true;
-    let _primitive = PrimitiveHeld::new("2", &key);
-    body()
+    Ok(StateLockGuard {
+        _primitive: PrimitiveHeld::new("2", &key),
+        _cleanup: cleanup,
+    })
 }
 
 // ---------------------------------------------------------------------------

@@ -1,0 +1,36 @@
+{
+  "code": "requirement_unmet",
+  "commit": null,
+  "evidence": {
+    "mode": "automatic",
+    "policy_digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+    "requirements": [
+      {
+        "detail": "the approval gate is reachable",
+        "id": "gate_reachable",
+        "met": true
+      },
+      {
+        "detail": "the latest verdict is APPROVE and names the current bundle",
+        "id": "verdict_approve_bound",
+        "met": true
+      },
+      {
+        "detail": "both stages declare the family 'anthropic'; they must differ",
+        "id": "distinct_reviewer_models",
+        "met": false
+      },
+      {
+        "detail": "both stages carry the audit keys",
+        "id": "review_evidence_audited",
+        "met": true
+      }
+    ],
+    "source": "default"
+  },
+  "message": "wi/implementation: the technical_approval gate is not satisfiable by policy (mode 'automatic'); unmet: [\"distinct_reviewer_models: both stages declare the family 'anthropic'; they must differ\"]. Nothing was written",
+  "ok": false,
+  "refusal": "GateNotSatisfiableError",
+  "state_changed": false,
+  "step": "gate satisfy"
+}

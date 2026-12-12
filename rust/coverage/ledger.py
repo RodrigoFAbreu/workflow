@@ -258,11 +258,78 @@ def collect_mentions():
 # Parity cases: which module functions have one.
 
 
+#: The Python reference steps of the step subcommands (slice A2a): a step case runs
+#: `step.py <noun> <verb>`, and the step module calls the frozen functions through these aliases.
+STEPS_DIR = "rust/parity/tools/steps"
+STEP_ENTRY = "tools/steps/step.py"
+STEP_ALIASES = {"ws": "workflow_state", "fp": "workflow_fingerprint", "gp": "workflow_gate_policy"}
+STEP_GLOBALS = ("--repo-root", "--now")
+#: Frozen functions a reference step calls that the Rust step only recomposes (the runner's
+#: `Txn::publish`/`Txn::commit` for `state_transaction` and `_run`, the shared hook body
+#: `commit_gate_policy_floor_with` for `commit_gate_policy_floor`): a step case does not credit
+#: the ported function of that name, which keeps the function cases it has.
+STEP_RECOMPOSED = frozenset({"state_transaction", "_run", "commit_gate_policy_floor"})
+
+
+def step_functions():
+    """{(noun, verb): the frozen functions its reference step calls}, from the `steps_*.py`
+    modules' AST: the `alias.function(...)` calls of the step's `run` function and of every
+    module function it names, transitively."""
+    out = {}
+    base = os.path.join(ROOT, STEPS_DIR)
+    if not os.path.isdir(base):
+        return out
+    for name in sorted(os.listdir(base)):
+        if not (name.startswith("steps_") and name.endswith(".py")):
+            continue
+        with open(os.path.join(base, name), encoding="utf-8") as fh:
+            tree = ast.parse(fh.read())
+        defs = {n.name: n for n in tree.body if isinstance(n, ast.FunctionDef)}
+        frozen, local = {}, {}
+        for fname, node in defs.items():
+            frozen[fname], local[fname] = set(), set()
+            for sub in ast.walk(node):
+                if isinstance(sub, ast.Call) and isinstance(sub.func, ast.Attribute) \
+                        and isinstance(sub.func.value, ast.Name) and sub.func.value.id in STEP_ALIASES:
+                    frozen[fname].add(sub.func.attr)
+                elif isinstance(sub, ast.Name) and sub.id in defs and sub.id != fname:
+                    local[fname].add(sub.id)
+
+        def closure(fname, seen):
+            if fname in seen:
+                return set()
+            seen.add(fname)
+            got = set(frozen.get(fname, ()))
+            for callee in local.get(fname, ()):
+                got |= closure(callee, seen)
+            return got
+
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "Step" \
+                    and len(node.args) >= 4 and all(isinstance(a, ast.Constant) for a in node.args[:2]) \
+                    and isinstance(node.args[3], ast.Name):
+                key = (node.args[0].value, node.args[1].value)
+                out[key] = closure(node.args[3].id, set())
+    return out
+
+
+def step_call(argv):
+    """`(noun, verb)` of a step case's Python argv (`... step.py [globals] <noun> <verb> ...`)."""
+    for i, a in enumerate(argv):
+        if str(a).endswith(STEP_ENTRY):
+            rest = [str(x) for x in argv[i + 1:]]
+            while rest[:1] and rest[0] in STEP_GLOBALS:
+                rest = rest[2:]
+            return tuple(rest[:2]) if len(rest) >= 2 else None
+    return None
+
+
 def collect_case_functions():
-    """Return the set of Python function names with at least one parity function case, and the
-    set of modules with command-line cases."""
+    """Return the set of Python function names with at least one parity function case (or a step
+    case whose reference step calls it), and the set of modules with command-line cases."""
     names = set()
     cli_modules = set()
+    steps = step_functions()
     base = os.path.join(ROOT, CASES_DIR)
     for d in sorted(os.listdir(base)):
         p = os.path.join(base, d, "case.json")
@@ -284,6 +351,7 @@ def collect_case_functions():
                 names.add(op.rpartition(".")[2])
         elif case.get("kind") == "cli" and case.get("argv", {}).get("rust"):
             argv = case["argv"].get("python") or []
+            names |= steps.get(step_call(argv), set()) - STEP_RECOMPOSED
             for a in argv[:3]:
                 m = re.search(r"(workflow_[a-z_]+)\.py$", str(a))
                 if m:
@@ -874,7 +942,9 @@ def render(rows, inherited=None):
         "  5. `function-covered`: every function of a ported module the class body references as",
         "     `alias.function` has a parity function case, matched by name (the case's Python function,",
         "     its wrapper name less the slice prefix, or its Rust op's last segment; `main` and `run`",
-        "     when the module has command-line cases with a Rust side). A function with no case of",
+        "     when the module has command-line cases with a Rust side; every frozen function a",
+        "     Python reference step calls, when a step case with a Rust side runs that step,",
+        "     `" + STEPS_DIR + "/`). A function with no case of",
         "     its own but a Rust function of the same name (leading underscores dropped, at least",
         f"     {MIN_STRIPPED_NAME} characters left) counts as ported under D-004's slice exit, and is",
         "     listed apart as \"ported, no own case\";",
