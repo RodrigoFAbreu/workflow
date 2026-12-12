@@ -1,0 +1,26 @@
+{
+  "id": "wcli-protocol-nonutf8-operation-divergence",
+  "kind": "cli",
+  "description": "protocol with an operation that is not UTF-8 (byte 0xff): Python's invalid choice, Rust's invalid_request refusal with no operation (DIV-NONUTF8-ARGV) (from protocol-p8-nonutf8-operation-divergence)",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_protocol.py",
+      "\udcff"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "protocol",
+      "\udcff"
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [
+    {
+      "name": "workflow-release",
+      "where": "stdout:$.workflow_release"
+    }
+  ],
+  "defect": "DIV-NONUTF8-ARGV"
+}

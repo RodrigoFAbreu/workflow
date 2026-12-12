@@ -3,7 +3,8 @@
 # on main and accepts manual dispatches. It never publishes.
 #
 #   changes       Selects affected crates and their dependents.
-#   checks        Runs fmt, clippy, tests, and recording manifest validation.
+#   checks        Runs fmt, clippy, tests, the parity, coverage ledger and
+#                 shadow harness unit tests, and recording manifest validation.
 #   parity-shim   Builds once and uploads the binaries needed by the cases.
 #   parity        Two duration-weighted LPT shards. Each checks its whole
 #                 slice against the recordings and runs live both for cases
@@ -177,6 +178,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 rust/parity/stamp_recordings.py --check
+      # The coverage ledger's and the shadow harness's own tests: stub binaries and
+      # scratch repositories, no cargo and no network.
+      - name: Coverage ledger tests
+        working-directory: .
+        run: python3 -m unittest discover -s rust/coverage -p 'test_*.py'
+      - name: Shadow harness tests
+        working-directory: .
+        run: python3 -m unittest discover -s rust/shadow -p 'test_*.py'
 
   parity-shim:
     needs: [changes]
