@@ -1,0 +1,248 @@
+"""Refresh stamps from authenticated main parity reports, or record a bytecode proof.
+
+Offline --check checks self-consistency only. CI also authenticates the source
+run, and PR/push selection independently runs live for changed stamp entries.
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import parity
+from actions_runs import Actions, ActionsUnavailable, FULL_MARKER, PROOF_MARKER
+from fingerprint import reported_id
+from parity_ci import GREEN, compare_proof, full_coverage, git, read_reports
+from recordings import (MANIFEST, PROOF, case_digest, load_manifest, read_json, require,
+                        validate_manifest, validate_proof, validate_source)
+
+
+def committed_cases(repo, target, head):
+    """Read the exact case tree IDs from HEAD, including nested case directories."""
+    relative = target.resolve().relative_to(repo.resolve()).as_posix()
+    entries = subprocess.check_output(
+        ["git", "-C", str(repo), "ls-tree", "-r", "-t", "-z", head, "--", relative],
+        timeout=120,
+    )
+    trees = {}
+    paths = []
+    for entry in entries.split(b"\0"):
+        if not entry:
+            continue
+        meta, raw = entry.split(b"\t", 1)
+        _, kind, digest = meta.split()
+        name = os.fsdecode(raw)
+        if kind == b"tree":
+            trees[name] = digest.decode("ascii")
+        elif name.endswith("/case.json"):
+            paths.append(name.rsplit("/", 1)[0])
+    return {repo / path: trees[path] for path in paths}
+
+
+def check_manifest(manifest, cases, algorithm):
+    by_id = {case.id: case for case in cases}
+    require(len(by_id) == len(cases), "duplicate case id")
+    stale = []
+    for cid, stamp in manifest["stamps"].items():
+        if cid not in by_id or case_digest(by_id[cid], algorithm) != stamp["digest"]:
+            stale.append(cid)
+    require(not stale, f"{len(stale)} stale recording stamp(s): {stale[:20]}")
+
+
+def write_json(path, data):
+    if path.exists() and read_json(path) == data:
+        return
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as tmp:
+        pending = Path(tmp.name)
+        try:
+            json.dump(data, tmp, indent=2, sort_keys=True)
+            tmp.write("\n")
+            tmp.close()
+            pending.chmod(0o644)
+            pending.replace(path)
+        finally:
+            pending.unlink(missing_ok=True)
+
+
+def repository(worktree):
+    if os.getenv("GITHUB_REPOSITORY"):
+        return os.environ["GITHUB_REPOSITORY"]
+    origin = git(worktree, "remote", "get-url", "origin")
+    match = re.fullmatch(r"(?:git@github\.com:|(?:https|ssh)://(?:git@)?github\.com/)([^/]+/[^/]+)", origin)
+    require(match is not None, "origin must identify the GitHub repository")
+    return match[1].removesuffix(".git")
+
+
+def require_verified(actions, source, marker):
+    run, actual = actions.source_run(source["run_id"])
+    require(source == actual, "recorded source head SHA, event or ref differs from Actions")
+    require(run["conclusion"] == "success", "recorded source run did not succeed")
+    jobs = actions.jobs(run)
+    verified = actions.has_marker(jobs, "verdict", marker)
+    if not verified and marker == FULL_MARKER:
+        verified = actions.reported_full(run, jobs)
+    require(verified, f"source run has no evidence of {marker.lower()}")
+
+
+def check(args, manifest, cases, algorithm):
+    check_manifest(manifest, cases, algorithm)
+    proof = validate_proof(read_json(args.proof_path)) if args.proof_path.exists() else None
+    # On GitHub Actions a cited source run (or proof) must be verified: an unavailable API or a
+    # missing token is an error there, never a fall back to the offline self-consistency check.
+    strict = os.getenv("GITHUB_ACTIONS") == "true" and bool(manifest["source"] or proof)
+    if strict and not (os.getenv("GITHUB_TOKEN") or os.getenv("GH_TOKEN")):
+        raise ActionsUnavailable("on GitHub Actions the cited source run must be verified, but no token is set")
+    if os.getenv("GITHUB_TOKEN") or os.getenv("GH_TOKEN"):
+        try:
+            actions = Actions(repository(args.worktree))
+            if manifest["source"]:
+                require_verified(actions, manifest["source"], FULL_MARKER)
+            if proof:
+                require_verified(actions, proof, PROOF_MARKER)
+            print(f"recording manifest: {len(manifest['stamps'])} current stamps (Actions sources verified)")
+            return 0
+        except ActionsUnavailable as exc:
+            if proof or strict:
+                raise
+            print(f"WARNING: {exc}", file=sys.stderr)
+    print(f"recording manifest: {len(manifest['stamps'])} current stamps (offline: self-consistency only)")
+    return 0
+
+
+def report_set(args, directory, source, cases, algorithm):
+    reports = read_reports(directory, args.shards, ("both", "check"), source)
+    both = full_coverage(reports, cases, "both", allow_red=True)
+    check = full_coverage(reports, cases, "check", allow_red=True)
+    committed = committed_cases(args.worktree, args.target, source["head_sha"])
+    require(committed.keys() == {case.dir for case in cases}, "worktree corpus differs from HEAD")
+    for case in cases:
+        require(committed[case.dir] == case_digest(case, algorithm),
+                f"{case.id}: worktree case digest differs from HEAD")
+    red = {cid for results in (both, check) for cid, status in results.items()
+           if status in {"FAIL", "ERROR"}}
+    return reports, committed, red
+
+
+def stamp(args, manifest, cases, algorithm, directory, source, conclusion):
+    reports, committed, red = report_set(args, directory, source, cases, algorithm)
+    if red or conclusion != "success":
+        previous = manifest["stamps"]
+        stamps = {cid: stamp for cid, stamp in previous.items() if cid not in red}
+        used = {stamp["fingerprint"] for stamp in stamps.values()}
+        data = {**manifest, "stamps": stamps,
+                "fingerprints": {fid: manifest["fingerprints"][fid] for fid in used}}
+        write_json(args.manifest, validate_manifest(data))
+        raise ValueError(f"source run is red; removed {len(red & previous.keys())} stamp(s), issued none")
+    table, stamps = {}, {}
+    by_id = {case.id: case for case in cases}
+    for i in range(1, args.shards + 1):
+        shard = f"{i}/{args.shards}"
+        both_report, statuses = reports["both", shard]
+        check_report, other = reports["check", shard]
+        require(both_report["fingerprint"] == check_report["fingerprint"] and statuses == other,
+                f"{shard}: both and check disagree on fingerprints or case outcomes")
+        recorded = both_report["fingerprint"]
+        fid = reported_id(recorded)
+        require(fid is not None, f"{shard}: missing CI fingerprint")
+        for cid, status in statuses.items():
+            if status in GREEN:
+                table[fid] = recorded["fields"]
+                stamps[cid] = {"fingerprint": fid, "digest": committed[by_id[cid].dir]}
+    data = {"source": source, "fingerprints": table, "stamps": stamps}
+    write_json(args.manifest, validate_manifest(data))
+    print(f"recording manifest: stamped {len(stamps)} green cases from run {source['run_id']}")
+    return 0
+
+
+def record_proof(args, cases, algorithm, directory, source, conclusion):
+    data = {"source": source, "result": conclusion}
+    validate_proof(data)
+    reports, committed, red = report_set(args, directory, source, cases, algorithm)
+    require(not red, "bytecode proof contains red cases")
+    control = {key: value for key, value in reports.items() if key[0] == "both"}
+    warmed_dirs = sorted(p for p in directory.rglob("bytecode") if p.is_dir())
+    with tempfile.TemporaryDirectory() as tmp:
+        warmed = Path(tmp)
+        for i, folder in enumerate(warmed_dirs):
+            shard = warmed / str(i)
+            shard.mkdir()
+            for report in folder.glob("*.json"):
+                (shard / report.name).write_bytes(report.read_bytes())
+        compare_proof(control, read_reports(warmed, args.shards, ("both",), source), cases)
+    trees = {case.id: committed[case.dir] for case in cases}
+    require(all(trees[cid] == digest for report, _ in control.values()
+                for cid, digest in report["trees"].items()), "bytecode proof case trees differ from HEAD")
+    write_json(args.proof_path, data)
+    print(f"recorded green bytecode proof from run {source['run_id']}")
+    return 0
+
+
+def refresh(args, manifest, cases, algorithm):
+    head = git(args.worktree, "rev-parse", "HEAD")
+    if args.offline_reports:
+        require(not args.record_bytecode_proof, "bytecode proof recording requires authenticated reports")
+        source = {"run_id": args.run_id, "head_sha": args.head_sha, "event": args.event, "ref": args.ref}
+        validate_source(source)
+        require(source["head_sha"] == head, "source head SHA differs from worktree HEAD")
+        ensure_new_enough(manifest, source)
+        return stamp(args, manifest, cases, algorithm, args.offline_reports, source, "success")
+    require(not any((args.head_sha, args.event, args.ref)),
+            "--head-sha, --event and --ref are only for --offline-reports tests")
+    actions = Actions(repository(args.worktree))
+    run, source = actions.source_run(args.run_id)
+    require(source["head_sha"] == head, "source head SHA differs from worktree HEAD")
+    if args.record_bytecode_proof:
+        require_verified(actions, source, PROOF_MARKER)
+    else:
+        ensure_new_enough(manifest, source)
+        require(not actions.latest_red(int(source["run_id"]), stamping=True),
+                "a later red full main run supersedes the source run")
+    with tempfile.TemporaryDirectory() as tmp:
+        directory = Path(tmp)
+        actions.download_reports(args.run_id, directory)
+        if args.record_bytecode_proof:
+            return record_proof(args, cases, algorithm, directory, source, run["conclusion"])
+        return stamp(args, manifest, cases, algorithm, directory, source, run["conclusion"])
+
+
+def ensure_new_enough(manifest, source):
+    previous = manifest["source"]
+    require(previous is None or int(source["run_id"]) >= int(previous["run_id"]),
+            "source run is older than the manifest's source run")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--offline-reports", type=Path, help="test fixtures only, never for real stamping")
+    parser.add_argument("--worktree", type=Path, default=parity.REPO)
+    parser.add_argument("--run-id")
+    parser.add_argument("--head-sha")
+    parser.add_argument("--event")
+    parser.add_argument("--ref")
+    parser.add_argument("--shards", type=parity.positive_int, default=2)
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--check", action="store_true")
+    modes.add_argument("--record-bytecode-proof", action="store_true")
+    args = parser.parse_args(argv)
+    try:
+        args.worktree = args.worktree.resolve()
+        args.manifest = args.worktree / MANIFEST.relative_to(parity.REPO)
+        args.proof_path = args.worktree / PROOF.relative_to(parity.REPO)
+        args.target = args.worktree / parity.CASES_DIR.relative_to(parity.REPO)
+        manifest = load_manifest(args.manifest)
+        cases = parity.discover(str(args.target)) if manifest["stamps"] or not args.check else []
+        algorithm = git(args.worktree, "rev-parse", "--show-object-format")
+        if args.check:
+            require(args.offline_reports is None, "--check does not accept report fixtures")
+            return check(args, manifest, cases, algorithm)
+        return refresh(args, manifest, cases, algorithm)
+    except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError, parity.HarnessError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

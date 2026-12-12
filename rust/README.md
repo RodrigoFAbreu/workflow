@@ -23,5 +23,8 @@ anything under `rust/` changes. `ci/affected_crates.py` picks the crates that
 changed plus their dependents (everything when a workspace file changes);
 the workflow runs `cargo fmt`, `cargo clippy` and `cargo test` for them, then
 `cargo deny` and `cargo audit`; side by side, it builds the parity shim once and
-runs the parity corpus split over parallel shard jobs (`parity/README.md`,
-"Sharding"). Locally: `cd rust && cargo test --locked`.
+runs parity in two duration-weighted shards. The shards run `check` on the
+full corpus and live `both` on untrusted or PR-touched cases. The weekly main
+audit and a `force_full` dispatch run both commands over the whole corpus.
+See [Trusted recordings and live runs](parity/README.md#trusted-recordings-and-live-runs).
+Run the Rust tests locally with `cd rust && cargo test --locked`.

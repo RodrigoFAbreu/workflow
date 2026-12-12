@@ -29,6 +29,7 @@ class FakeCase:
 
 
 IDS = ["fp-a-%02d" % n for n in range(9)] + ["git-b-%02d" % n for n in range(7)] + ["z-%d" % n for n in range(7)]
+COSTS = {cid: (i + 1) ** 2 for i, cid in enumerate(IDS)}
 
 
 class SelectShardTest(unittest.TestCase):
@@ -36,35 +37,39 @@ class SelectShardTest(unittest.TestCase):
         cases = [FakeCase(c) for c in IDS]
         for n in range(1, len(IDS) + 3):
             with self.subTest(n=n):
-                picked = [c.id for i in range(1, n + 1) for c in parity.select_shard(cases, (i, n))]
+                picked = [c.id for i in range(1, n + 1) for c in parity.select_shard(cases, (i, n), COSTS)]
                 self.assertEqual(sorted(picked), sorted(IDS))
                 self.assertEqual(len(picked), len(set(picked)))
 
-    def test_the_selection_depends_only_on_the_ids(self):
+    def test_the_selection_is_deterministic(self):
         cases = [FakeCase(c) for c in IDS]
         shuffled = list(cases)
         random.Random(7).shuffle(shuffled)
+        # Equal weights exercise both the case-id and the shard-index tie breaks.
+        costs = dict.fromkeys(IDS, 1)
         for n in (2, 3, 5):
             for i in range(1, n + 1):
                 with self.subTest(shard="%d/%d" % (i, n)):
-                    a = [c.id for c in parity.select_shard(cases, (i, n))]
-                    b = [c.id for c in parity.select_shard(shuffled, (i, n))]
-                    self.assertEqual(a, b)
-                    # Round-robin over the sorted ids: every n-th one, from the i-th.
-                    self.assertEqual(a, sorted(IDS)[i - 1::n])
+                    for picked in (cases, shuffled):
+                        ids = [c.id for c in parity.select_shard(picked, (i, n), costs)]
+                        self.assertEqual(ids, sorted(IDS)[i - 1::n])
 
-    def test_a_prefix_family_is_spread_over_the_shards(self):
+    def test_synthetic_loads_differ_by_at_most_two_percent(self):
         cases = [FakeCase(c) for c in IDS]
-        family = {c for c in IDS if c.startswith("fp-a-")}
-        for i in (1, 2, 3):
-            got = {c.id for c in parity.select_shard(cases, (i, 3))} & family
-            self.assertEqual(len(got), 3)
+        for n in (2, 3):
+            loads = [sum(COSTS[c.id] for c in parity.select_shard(cases, (i, n), COSTS))
+                     for i in range(1, n + 1)]
+            self.assertLessEqual(max(loads) - min(loads), 0.02 * sum(loads) / n)
 
-    def test_sizes_differ_by_at_most_one(self):
-        cases = [FakeCase(c) for c in IDS]
-        for n in (2, 3, 4, 6):
-            sizes = [len(parity.select_shard(cases, (i, n))) for i in range(1, n + 1)]
-            self.assertLessEqual(max(sizes) - min(sizes), 1)
+    def test_a_missing_case_gets_the_table_median(self):
+        costs = {"a": 10, "b": 9, "c": 5, "d": 1}
+        cases = [FakeCase(c) for c in [*costs, "unknown"]]
+        # The median is 7, so the unknown case goes on shard 2 between b and c
+        # in the assignment order and leaves both shards with load 16.
+        first = parity.select_shard(cases, (1, 2), costs)
+        second = parity.select_shard(cases, (2, 2), costs)
+        self.assertEqual([c.id for c in first], ["a", "c", "d"])
+        self.assertEqual([c.id for c in second], ["b", "unknown"])
 
     def test_no_shard_is_every_case(self):
         cases = [FakeCase(c) for c in IDS]
@@ -118,7 +123,9 @@ class ShardCommandTest(unittest.TestCase):
             self.assertEqual(report["shard"], "%d/3" % i)
             self.assertEqual(report["exit_code"], 0)
             ran = [row[0] for row in report["cases"]]
-            self.assertEqual(ran, sorted(self.ids)[i - 1::3])
+            code, listed, _ = run("list", str(self.cases), "--names", "--shard", "%d/3" % i)
+            self.assertEqual(code, 0)
+            self.assertEqual(ran, listed.splitlines())
             self.assertEqual(report["summary"], {"PASS": len(ran)})
             self.assertIn("shard %d/3: %d case(s)" % (i, len(ran)), stdout)
             for cid in ran:

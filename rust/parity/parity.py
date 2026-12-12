@@ -2,7 +2,7 @@
 """Parity harness: run the Python Workflow and its Rust port on the same case
 and compare byte for byte. Temporary tool, deleted at cutover. Stdlib only.
 
-    parity.py list [<dir>] [--names]
+    parity.py list [<dir>] [--names] [--shard I/N]
     parity.py scrub-meta <dir>    strip absolute paths from recorded meta.json files
     parity.py record <case|dir>   run Python, write expected/
     parity.py record-rust <case>  run Rust, write expected-rust/ (divergence cases only)
@@ -16,8 +16,8 @@ and compare byte for byte. Temporary tool, deleted at cutover. Stdlib only.
                                   the cases `both` must run for a change: every
                                   case, or the changed ones (README.md, Sharding)
 
-record, record-rust, check and both take --shard I/N (a round-robin slice of
-the cases sorted by id), --jobs P (P cases at once), --report FILE (the
+record, record-rust, check and both take --shard I/N (a duration-weighted
+slice of the cases), --jobs P (P cases at once), --report FILE (the
 cases run and their statuses, as JSON), --require-rust (only a case with
 "rust": null may SKIP) and --cases-from FILE (only the listed cases).
 
@@ -30,6 +30,7 @@ import atexit
 import concurrent.futures
 import difflib
 import hashlib
+import heapq
 import json
 import multiprocessing
 import os
@@ -43,6 +44,9 @@ import time
 import tomllib
 import unicodedata
 from pathlib import Path
+from statistics import median
+
+import fingerprint
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent  # the Python Workflow tree (this repository)
@@ -704,7 +708,7 @@ def hermetic_env(case, home, extra=None):
     env = {
         "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
         "HOME": str(home),
-        "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "TZ": "UTC",
+        "LANG": fingerprint.CHILD_LOCALE, "LC_ALL": fingerprint.CHILD_LOCALE, "TZ": fingerprint.CHILD_TZ,
         "PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1",
         "GIT_CONFIG_NOSYSTEM": "1",
         "GIT_CONFIG_GLOBAL": str(Path(home) / "empty-gitconfig"),
@@ -849,6 +853,11 @@ def run_side(case, side):
         if case.cwd_tree and (case.dir / "input").is_dir():
             materialise_tree(case.dir / "input", cwd)
         env = hermetic_env(case, home, {"GIT_CEILING_DIRECTORIES": str(tmp)})
+        if side == "python" and os.environ.get("PARITY_BYTECODE") == "1":
+            prefix = os.environ.get("PYTHONPYCACHEPREFIX")
+            if not prefix or not Path(prefix).is_absolute() or not Path(prefix).is_dir():
+                raise HarnessError("PARITY_BYTECODE=1 requires a compiled PYTHONPYCACHEPREFIX")
+            env["PYTHONPYCACHEPREFIX"] = prefix
         built = None
         if case.repo is not None:
             built = build_repo(case.id, case.repo, cwd, env)
@@ -1383,11 +1392,36 @@ def cmd_check(case):
                  "Rust reproduces the recorded Python behaviour" if case.defect else "")
 
 
-def cmd_both(case):
+def result_digest(case, result):
+    """Digest the normalised streams, exit code and file snapshot for proof runs."""
+    if result is None:
+        return None
+    result, counts = normalize(case, result, result["root"])
+
+    def sha(data):
+        return hashlib.sha256(data).hexdigest()
+
+    files = {}
+    for path, entry in result["files"].items():
+        entry = dict(entry)
+        if "data" in entry:
+            entry["sha256"] = sha(entry.pop("data"))
+        files[path] = entry
+    stderr = (exception_category(result["stderr"]) if case.runtime_exception
+              else sha(result["stderr"]))
+    return fingerprint.canonical_hash({
+        "stdout": sha(result["stdout"]), "stderr": stderr, "exit_code": result["exit_code"],
+        "files": files, "deleted": result["deleted"], "normalizers": counts,
+    })
+
+
+def cmd_both(case, evidence=None):
     if root_skip(case):
         return root_skip(case)
     py = run_side(case, "python")
     rs = run_side(case, "rust")
+    if evidence is not None:
+        evidence.update(python=result_digest(case, py), rust=result_digest(case, rs))
     if rs is None:
         return "SKIP", "rust-missing", {}
     if case.divergence:
@@ -1423,6 +1457,7 @@ def cmd_list(args):
         cases = discover(args.target)
     else:
         cases = discover(str(CASES_DIR)) if CASES_DIR.is_dir() else []
+    cases = select_shard(cases, args.shard)
     if args.names:
         for cid in sorted(c.id for c in cases):
             print(cid)
@@ -1458,26 +1493,56 @@ def positive_int(text):
     return int(text)
 
 
-def select_shard(cases, shard):
-    """Shard I of N: every N-th case, starting at the I-th, of the cases sorted
-    by id. Round-robin rather than contiguous ranges, because cost clusters by
-    id prefix (a family of cases shares one fixture); it depends only on the
-    set of ids, so every shard of one checkout selects the same way, and the N
-    shards are disjoint and cover every case."""
+SHARD_COSTS_FILE = HERE / "shard-costs.json"
+SHARD_HELP = "select shard I of N using historical case durations"
+
+
+def _read_shard_costs():
+    try:
+        costs = json.loads(SHARD_COSTS_FILE.read_text("utf-8"))
+    except (OSError, ValueError) as exc:
+        raise HarnessError(f"cannot read {SHARD_COSTS_FILE}: {exc}") from exc
+    if not isinstance(costs, dict) or not costs or any(type(ms) is not int or ms < 1 for ms in costs.values()):
+        raise HarnessError(f"{SHARD_COSTS_FILE}: expected case ids with positive millisecond costs")
+    return costs
+
+
+def select_shard(cases, shard, costs=None):
+    """Place the longest case on the lightest shard until every case is assigned.
+
+    Break ties by case id and shard index. Return the selected cases in id order.
+    """
     if shard is None:
         return list(cases)
     i, n = shard
-    return sorted(cases, key=lambda c: c.id)[i - 1::n]
+    if not cases or n == 1:
+        return sorted(cases, key=lambda c: c.id)
+    if costs is None:
+        costs = _read_shard_costs()
+    fallback = median(costs.values())
+    ordered = sorted(cases, key=lambda c: (-costs.get(c.id, fallback), c.id))
+    loads = [(0, index) for index in range(min(n, len(ordered)))]
+    selected = []
+    for case in ordered:
+        load, lightest = loads[0]
+        heapq.heapreplace(loads, (load + costs.get(case.id, fallback), lightest))
+        if lightest == i - 1:
+            selected.append(case)
+    return sorted(selected, key=lambda c: c.id)
 
 
-def run_case(command, case):
-    """(status, detail, normalizer counts, seconds) of one case."""
+def run_case(command, case, proof=False):
+    """Run one case and collect output digests on demand."""
     start = time.monotonic()
+    evidence = {} if proof else None
     try:
-        status, detail, used = COMMANDS[command](case)
-    except HarnessError as exc:
+        if proof:
+            status, detail, used = cmd_both(case, evidence)
+        else:
+            status, detail, used = COMMANDS[command](case)
+    except (HarnessError, OSError, ValueError, TypeError, KeyError) as exc:
         status, detail, used = "ERROR", str(exc), {}
-    return status, detail, used, time.monotonic() - start
+    return status, detail, used, time.monotonic() - start, evidence
 
 
 def _pool_init(root):
@@ -1487,25 +1552,26 @@ def _pool_init(root):
     _RUN_ROOT = Path(root)
 
 
-def run_cases(command, cases, jobs):
+def run_cases(command, cases, jobs, proof=False):
     """Yield (case, result) in the order of `cases`, `jobs` at once."""
     if jobs <= 1 or len(cases) <= 1:
         for case in cases:
-            yield case, run_case(command, case)
+            yield case, run_case(command, case, proof)
         return
     root = run_root()
     with concurrent.futures.ProcessPoolExecutor(
             max_workers=jobs, mp_context=multiprocessing.get_context("fork"),
             initializer=_pool_init, initargs=(str(root),)) as pool:
-        yield from zip(cases, pool.map(run_case, [command] * len(cases), cases))
+        yield from zip(cases, pool.map(run_case, [command] * len(cases), cases, [proof] * len(cases)))
 
 
-def write_report(path, command, target, shard, rows, counts, code, seconds):
+def write_report(path, command, target, shard, rows, counts, code, seconds, metadata):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     report = {"command": command, "target": target,
               "shard": "%d/%d" % shard if shard else None,
-              "cases": rows, "summary": counts, "exit_code": code, "seconds": round(seconds, 3)}
+              "cases": rows, "summary": counts, "exit_code": code, "seconds": round(seconds, 3),
+              **metadata}
     path.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n", "utf-8")
 
 
@@ -1601,7 +1667,7 @@ def cmd_binaries(args):
 #: a key ending in `/` is a directory prefix, any other an exact path. The harness's
 #: own directory (the parent of the cases directory) is handled in `select_changed`:
 #: every path in it runs every case except the cases' own files, the register's (defects/)
-#: entries, adapters/ modules (`adapter_selection`) and HARNESS_INERT.
+#: entries, adapters/ modules (`adapter_selection`), recording stamps and HARNESS_INERT.
 EVERY_CASE_INPUTS = (
     "scripts/",                            # the installed Python the live side runs ({WF}/scripts)
     "rust/crates/workflow-pyast/tools/gen_parity_cases.py",  # writes the pyast-* cases
@@ -2147,7 +2213,7 @@ def wrapper_selection(name, base_src, head_src, modules, imported):
     return calling(names) | canary, "%s, plus a canary case" % why
 
 
-def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapters=None):
+def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapters=None, stamps=None):
     """The cases `both` must run for a change to `paths` (repository-relative):
     (every, reasons, ids). `every` is True when a path the live Python side or the
     harness reads changed; otherwise `ids` are the cases whose directory holds a
@@ -2155,6 +2221,7 @@ def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapter
     cases a changed defects.toml entry lists, that still exist at the head.
     `defects` is (base register, head register), each merged (`_register_at`), when a
     file of the register (`defects/`, or the old `defects.toml`) changed;
+    `stamps` contains case ids whose recording entries or source changed;
     `adapters` maps a changed adapters/ path to (cases, why) from
     `adapter_selection`; a path it lacks, or maps to (None, why), affects every case."""
     harness = cases_rel.rsplit("/", 1)[0] + "/" if "/" in cases_rel else ""
@@ -2162,6 +2229,7 @@ def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapter
     adapters = adapters or {}
     every, ids, from_defects, by_entry, from_adapters = [], set(), set(), [], {}
     case_of = {d: d.rsplit("/", 1)[-1] for d in head_dirs}
+    from_stamps = set()
     for path in paths:
         if any(path.startswith(k) if k.endswith("/") else path == k for k in EVERY_CASE_INPUTS):
             every.append(path)
@@ -2192,6 +2260,9 @@ def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapter
         if path.startswith(harness + "adapters/"):
             every.append("%s (%s)" % (path, (adapters.get(path) or (None, "unknown"))[1]))
             continue
+        if path == harness + "recording-env.json" and stamps is not None:
+            from_stamps = stamps & set(case_of.values())
+            continue
         if harness and path.startswith(harness):
             rest = path[len(harness):]
             if not (rest in HARNESS_INERT or any(rest.startswith(k) for k in HARNESS_INERT if k.endswith("/"))
@@ -2200,12 +2271,14 @@ def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapter
     if every:
         return True, ["%s changes what every case runs" % p for p in every], sorted(case_of.values())
     reasons = ["%d case(s) whose own files changed" % len(ids)]
+    if from_stamps:
+        reasons.append("%d case(s) with changed recording stamps" % len(from_stamps))
     if by_entry:
         reasons.append("%d case(s) listed by the changed defect register entries %s" % (
             len(from_defects), ", ".join(map(str, by_entry))))
     for path, (chosen, why) in sorted(from_adapters.items()):
         reasons.append("%d function case(s) for %s (%s)" % (len(chosen), path, why))
-    return False, reasons, sorted(ids | from_defects | set().union(set(), *(c for c, _ in from_adapters.values())))
+    return False, reasons, sorted(ids | from_stamps | from_defects | set().union(set(), *(c for c, _ in from_adapters.values())))
 
 
 def changed_cases(target, base, head):
@@ -2258,7 +2331,13 @@ def changed_cases(target, base, head):
                     adapters[p] = registered
                     continue
             adapters[p] = adapter_selection(rest, base_src, head_src, modules, script_names, imports)
-    every, reasons, ids = select_changed(paths, cases_rel, head_dirs, base_dirs, defects, adapters)
+    stamps = None
+    manifest = harness + "recording-env.json"
+    if manifest in paths:
+        from recordings import changed_stamps
+
+        stamps = changed_stamps(_text_at(repo, base, manifest), _text_at(repo, head, manifest))
+    every, reasons, ids = select_changed(paths, cases_rel, head_dirs, base_dirs, defects, adapters, stamps)
     return every, reasons, ids, len(head_dirs)
 
 
@@ -2310,11 +2389,11 @@ def main(argv=None):
     lp = sub.add_parser("list")
     lp.add_argument("target", nargs="?", help="a directory of cases (default: cases/)")
     lp.add_argument("--names", action="store_true", help="print only the case ids, sorted")
+    lp.add_argument("--shard", type=parse_shard, metavar="I/N", help=SHARD_HELP)
     for name in COMMANDS:
         p = sub.add_parser(name)
         p.add_argument("target")
-        p.add_argument("--shard", type=parse_shard, metavar="I/N",
-                       help="run only shard I of N (round-robin over the case ids, sorted)")
+        p.add_argument("--shard", type=parse_shard, metavar="I/N", help=SHARD_HELP)
         p.add_argument("--jobs", type=positive_int, default=1, metavar="P", help="run P cases at once")
         p.add_argument("--report", metavar="FILE", help="write the cases run and their statuses as JSON")
         p.add_argument("--require-rust", action="store_true",
@@ -2347,8 +2426,6 @@ def main(argv=None):
         except HarnessError as exc:
             print("ERROR: %s" % exc, file=sys.stderr)
             return 2
-    bad, counts, norms, rows = False, {}, {}, []
-    started = time.monotonic()
     try:
         cases = discover(args.target)
         if args.cases_from is not None:
@@ -2358,10 +2435,33 @@ def main(argv=None):
     except HarnessError as exc:
         print("ERROR: %s" % exc, file=sys.stderr)
         return 2
-    if args.shard:
-        print("shard %d/%d: %d case(s)" % (args.shard + (len(cases),)))
-    for case, (status, detail, used, seconds) in run_cases(args.command, cases, args.jobs):
-        if args.require_rust and status == "SKIP" and rust_argv(case) is not None:
+    metadata = {}
+    if args.command == "both" and args.report:
+        metadata["fingerprint"] = fingerprint.probe()
+        metadata["live"] = dict.fromkeys((case.id for case in cases), "forced-full")
+    return run_suite(args.command, args.target, cases, args.shard, args.jobs, args.require_rust,
+                     args.report, metadata)
+
+
+def run_suite(command, target, cases, shard, jobs, require_rust, report, metadata, *, proof=False):
+    if not proof and os.environ.get("PARITY_BYTECODE") == "1":
+        from recordings import require_bytecode_proof
+
+        try:
+            require_bytecode_proof()
+        except (OSError, ValueError, TypeError, subprocess.SubprocessError) as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 2
+    started = time.monotonic()
+    bad, counts, norms, rows = False, {}, {}, []
+    if proof:
+        metadata = {**metadata, "outputs": {}}
+    if shard:
+        print("shard %d/%d: %d case(s)" % (shard + (len(cases),)))
+    for case, (status, detail, used, seconds, evidence) in run_cases(command, cases, jobs, proof):
+        if proof:
+            metadata["outputs"][case.id] = evidence
+        if require_rust and status == "SKIP" and rust_argv(case) is not None:
             status, detail = "ERROR", ("SKIP (%s) of a case with a Rust command: with --require-rust only a "
                                        'case with "rust": null may SKIP' % detail)
         rows.append([case.id, status, round(seconds, 3)])
@@ -2371,7 +2471,9 @@ def main(argv=None):
         if used:
             detail = (detail + "\n" if detail else "") + "normalizers: " + ", ".join(
                 "%s=%d" % kv for kv in sorted(used.items()))
-        print("%-8s %s%s" % (status, case.id, (": " + detail) if detail else ""))
+        reason = metadata.get("live", {}).get(case.id)
+        suffix = f" [live: {reason}]" if reason else ""
+        print("%-8s %s%s%s" % (status, case.id, suffix, (": " + detail) if detail else ""))
         bad |= status in ("FAIL", "ERROR")
     print("summary: " + ", ".join("%d %s" % (v, k) for k, v in sorted(counts.items())))
     if counts.get("DIVERGED"):
@@ -2379,9 +2481,9 @@ def main(argv=None):
     if norms:
         print("normalizer uses: " + ", ".join("%s=%d" % kv for kv in sorted(norms.items())))
     code = 1 if bad else 0
-    if args.report:
-        write_report(args.report, args.command, args.target, args.shard, rows, counts, code,
-                     time.monotonic() - started)
+    if report:
+        write_report(report, command, target, shard, rows, counts, code,
+                     time.monotonic() - started, metadata)
     return code
 
 

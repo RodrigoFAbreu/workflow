@@ -154,6 +154,9 @@ jobs:
   rust:
     needs: [changes]
     if: needs.changes.outputs.rust == 'true'
+    permissions:
+      contents: read
+      actions: read
     uses: ./.github/workflows/rust.yml
     with:
       all: ${{ github.event_name != 'pull_request' }}

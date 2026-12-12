@@ -1,0 +1,89 @@
+"""Actions audit tests with mocked API responses."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from actions_runs import (Actions, ActionsUnavailable, CI_PATH, FORCE_MARKER, FULL_SHARD_MARKER,
+                          RUST_PATH, audit_snapshot, failed_jobs)
+
+
+class ActionsTest(unittest.TestCase):
+    def setUp(self):
+        self.actions = Actions("owner/repo")
+        self.path = Path(self.enterContext(tempfile.TemporaryDirectory())) / "recording-env.json"
+        self.path.write_text(json.dumps({"source": {"run_id": "42", "head_sha": "a" * 40,
+                                                    "event": "schedule", "ref": "refs/heads/main"},
+                                         "fingerprints": {}, "stamps": {}}))
+
+    @staticmethod
+    def run_data(run_id, conclusion="failure", event="schedule", **fields):
+        return {"id": run_id, "status": "completed", "conclusion": conclusion, "event": event,
+                "path": CI_PATH if event == "push" else RUST_PATH, "head_branch": "main",
+                "repository": {"full_name": "owner/repo"}, "head_repository": {"full_name": "owner/repo"},
+                "head_sha": "a" * 40, **fields}
+
+    def audit(self, *runs):
+        def api(path, **params):
+            self.assertEqual(path, "workflows/rust.yml/runs")
+            self.assertEqual(params["branch"], "main")
+            self.assertEqual(params["status"], "completed")
+            return {"workflow_runs": [run for run in runs if run["event"] == params["event"]]}
+        with patch.object(self.actions, "api", side_effect=api):
+            return audit_snapshot(self.actions, self.path)
+
+    def test_red_newer_red_older_and_green_newer(self):
+        self.assertEqual(self.audit(self.run_data(43)), "43")
+        self.assertEqual(self.audit(self.run_data(41)), "0")
+        self.assertEqual(self.audit(self.run_data(45, "success")), "0")
+        self.assertEqual(self.audit(self.run_data(45, "success"), self.run_data(43)), "43")
+        self.path.write_text(self.path.read_text().replace('"42"', '"45"'))
+        self.assertEqual(self.audit(self.run_data(45, "success"), self.run_data(43)), "0")
+
+    def test_force_full_red_dispatch_is_identified_from_its_recorded_input(self):
+        run = self.run_data(44, event="workflow_dispatch")
+        step = {"name": FORCE_MARKER, "conclusion": "skipped"}
+        jobs = [{"name": "changes", "steps": [step]}]
+        with patch.object(self.actions, "jobs", return_value=jobs):
+            self.assertEqual(self.audit(run), "0")
+            step["conclusion"] = "success"
+            self.assertEqual(self.audit(run), "44")
+
+    def test_stamping_refuses_a_later_full_red_main_push_even_without_reports(self):
+        run = self.run_data(44, event="push", referenced_workflows=[
+            {"path": f"owner/repo/{RUST_PATH}@{'a' * 40}", "ref": "refs/heads/main"},
+        ])
+        jobs = [{"name": f"rust / parity ({shard})",
+                 "steps": [{"name": FULL_SHARD_MARKER, "conclusion": "success"}]}
+                for shard in (1, 2)]
+        with (patch.object(self.actions, "api", side_effect=lambda path, **params: {
+                "workflow_runs": [run] if params["event"] == "push" else []}),
+              patch.object(self.actions, "jobs", return_value=jobs),
+              patch.object(self.actions, "reported_full", return_value=None)):
+            self.assertEqual(self.actions.latest_red(42, stamping=True), 44)
+            self.assertEqual(self.actions.latest_red(42), 0)
+            jobs.pop()
+            self.assertEqual(self.actions.latest_red(42, stamping=True), 0)
+
+    def test_api_unavailable(self):
+        with patch.object(self.actions, "api", side_effect=ActionsUnavailable("timeout")):
+            self.assertEqual(audit_snapshot(self.actions, self.path), "unavailable")
+
+    def test_ci_caller_must_reference_the_main_rust_workflow(self):
+        run = self.run_data(44, event="push")
+        self.assertFalse(self.actions.main_rust_run(run))
+        run["referenced_workflows"] = [{"path": f"owner/repo/{RUST_PATH}@{'a' * 40}",
+                                        "ref": "refs/heads/main"}]
+        self.assertTrue(self.actions.main_rust_run(run))
+        run["referenced_workflows"][0]["ref"] = "refs/heads/topic"
+        self.assertFalse(self.actions.main_rust_run(run))
+
+    def test_alert_identifies_failed_parity_or_other_jobs(self):
+        supply = {"name": "supply-chain", "conclusion": "failure"}
+        parity = {"name": "rust / parity (1)", "conclusion": "failure"}
+        skipped = {"name": "parity (2)", "conclusion": "skipped"}
+        self.assertEqual(failed_jobs([supply, skipped]),
+                         "Failure outside the parity shards. Failed jobs: supply-chain.")
+        self.assertEqual(failed_jobs([supply, parity, skipped]),
+                         "Parity failed. Failed jobs: rust / parity (1), supply-chain.")
