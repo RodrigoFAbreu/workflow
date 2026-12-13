@@ -1,0 +1,25 @@
+{
+  "id": "a2b-argv-entry-command-missing",
+  "kind": "cli",
+  "description": "plan entry needs --command",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "plan",
+      "entry"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "plan",
+      "entry"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

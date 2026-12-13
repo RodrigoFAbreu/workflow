@@ -1,0 +1,29 @@
+{
+  "id": "a2b-argv-bind-unknown-option",
+  "kind": "cli",
+  "description": "plan bind takes no --stage",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "plan",
+      "bind",
+      "--stage",
+      "plan"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "plan",
+      "bind",
+      "--stage",
+      "plan"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,23 @@
+{
+  "command": "apply-plan-review",
+  "commit": null,
+  "governing_workflow_version": "2.2",
+  "marker_written": false,
+  "ok": true,
+  "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+  "result": "entered",
+  "state_changed": false,
+  "status": {
+    "detail": "the worktree's fresh plan-stage review_content_id is '660f2e3b4bc07f8b41a494e5696225dfedebcb36ee1bad86d934ea6849efa96f', not the bound '84c8482390c9a5080ce75dbcc22f28cb640390f385f3347ec4c83ba39a729106'",
+    "fresh_review_content_id": "660f2e3b4bc07f8b41a494e5696225dfedebcb36ee1bad86d934ea6849efa96f",
+    "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+    "remedy": "restore the bound bytes from .ai-review/wi/current/files/<path> (and the plan's (Revision N) title), which returns to row 2; or withdraw with /milestone-plan wi (it consumes this content and discards both recorded stages) and take the normal path",
+    "row": "4a",
+    "status": "CONTENT_DRIFTED",
+    "work_item_id": "wi"
+  },
+  "step": "plan entry",
+  "withdrawal": null,
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}

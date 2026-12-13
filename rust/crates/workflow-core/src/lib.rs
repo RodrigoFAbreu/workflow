@@ -113,6 +113,7 @@ pub mod state_io;
 pub mod state_io_ops;
 pub mod state_reader;
 pub mod step_a2a;
+pub mod step_a2b;
 pub mod step_cli;
 pub mod step_txn;
 #[allow(unsafe_code)]
