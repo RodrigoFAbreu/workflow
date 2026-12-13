@@ -41,7 +41,27 @@ fn add_arguments(p: &mut ArgumentParser, spec: &Value) {
             .iter()
             .map(s)
             .collect();
-        let mut arg = Arg::new(strings).value_type(match s(&a["type"]) {
+        let mut arg = if strings.is_empty() {
+            Arg::optional_positional(s(&a["dest"]))
+        } else {
+            Arg::new(strings)
+        };
+        if a["kind"] == "store_true" {
+            arg = arg.store_true();
+        }
+        if let Some(n) = a["nargs"].as_u64() {
+            arg = arg.nargs(n as usize);
+        }
+        if let Some(m) = a["metavar"].as_array() {
+            arg = arg.metavars(m.iter().map(s));
+        }
+        if let Some(c) = a["choices"].as_array() {
+            arg = arg.choices(c.iter().map(s));
+        }
+        if let Some(d) = a["default"].as_str() {
+            arg = arg.default(d);
+        }
+        arg = arg.value_type(match s(&a["type"]) {
             "str" => ValueType::Str,
             "int" => ValueType::Int,
             "path" => ValueType::Path,
@@ -98,6 +118,10 @@ fn enc(v: Option<&ArgValue>) -> Value {
             json!({ "int": format!("{}{}", if n.neg { "-" } else { "" }, n.digits) })
         }
         Some(ArgValue::Path(raw)) => json!({ "path": py_path_str(raw) }),
+        Some(ArgValue::Bool(b)) => json!({ "bool": b }),
+        Some(ArgValue::List(items)) => {
+            json!({ "list": items.iter().map(|x| enc(Some(x))).collect::<Vec<_>>() })
+        }
     }
 }
 
