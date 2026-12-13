@@ -1,0 +1,15 @@
+# Defect register: slice A2b's entries and cases (README.md, "Defect register"). Slice A2b-i
+# needed none; slice A2b-ii's committing step, `amendment request`, takes owner decision OQ2 for
+# row 6 of A2-INV section 6 (the amendment request published, its commit not made): the restore of
+# a failed commit (an [[extend]] of slice A2a's entry) and its own pending-write recogniser.
+
+[[extend]]
+id = "DIV-OQ2-RESTORE-ON-FAILED-COMMIT"
+cases = ["a2bii-req-commit-refused", "a2bii-req-restored-then-again"]
+
+[[defect]]
+id = "DIV-OQ2-PENDING-AMENDMENT-REQUEST"
+kind = "divergence"
+description = "amendment request (slice A2b-ii, A2-INV section 6 row 6), owner decision OQ2 of 2026-12-11, a deliberate divergence under D-009: when the working state already holds a published, uncommitted amendment request of this item (its commit refused by a hook, or the process stopped before it), Rust commits it as it is (result requested, recovered true, the same staging, commit and gate-policy content check). Under the lifecycle lock it recognises the write: the working item differs from HEAD's only inside the fields request_plan_amendment writes (amendment_base_commit, amendment_history, consumed_plan_review_content_ids, last_transition, phase, plan_approval, plan_review_binding, state_revision; amendment_history and phase among the difference), the amendment witness is OPEN at the working history's length with that last entry's request digest, the published state_revision is an integer above HEAD's, this worktree is the witness's requester (its root, git dir and branch are the witness's), and request_plan_amendment run on the state with those fields taken back to HEAD's values (the revision one below the published one), the call's own reason and the last entry's requested_at as its clock reproduces the working item. The frozen command, run again on that state, refuses: the lifecycle evaluation finds the open request held by this worktree and raises AmendmentInFlightError, so the request is left uncommitted. A pending request the rebuild does not reproduce (another reason) is not this call's write, and both sides refuse it alike (a2bii-req-pending-other-reason). The cases pin both sides for the request staged (left by a refused commit) and unstaged (left by a stopped process)."
+link = ""
+cases = ["a2bii-req-pending-staged", "a2bii-req-pending-unstaged"]
