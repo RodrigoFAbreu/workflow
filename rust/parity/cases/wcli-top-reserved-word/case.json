@@ -6,11 +6,11 @@
     "python": [
       "{PYTHON}",
       "-c",
-      "import sys\nsys.stdout.write('')\nsys.stderr.write('usage: workflow [-h] [--version] {protocol,state} ...\\nworkflow: error: unknown subcommand \"fingerprint\" (choose from \\'protocol\\', \\'state\\')\\n')\nsys.exit(2)\n"
+      "import sys\nsys.stdout.write('')\nsys.stderr.write('usage: workflow [-h] [--version] {protocol,state} ...\\nworkflow: error: unknown subcommand \"prepare-review\" (choose from \\'protocol\\', \\'state\\')\\n')\nsys.exit(2)\n"
     ],
     "rust": [
       "{RUST_TARGET}/workflow",
-      "fingerprint"
+      "prepare-review"
     ]
   },
   "cwd_tree": false,

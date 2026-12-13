@@ -1,6 +1,6 @@
 //! `argparse.HelpFormatter` of CPython 3.14 for the parsers [`super::ArgumentParser`] can
-//! format (optionals only): `format_usage` and `format_help`, plain or coloured with
-//! `_colorize`'s default `Argparse` theme.
+//! format (optionals, and the one `nargs='?'` positional of slice FG3): `format_usage` and
+//! `format_help`, plain or coloured with `_colorize`'s default `Argparse` theme.
 //!
 //! CPython builds the help from deferred section items; the only state they share is
 //! `_action_max_length`, which every `add_argument` raises before anything is formatted, so this
@@ -8,7 +8,7 @@
 //! the text without its colour codes (`_decolor`).
 
 use super::textwrap;
-use super::{Action, ArgumentParser, Kind};
+use super::{Action, ArgumentParser, Kind, Nargs};
 use crate::pyfmt::{py_strip, py_upper};
 
 /// `HelpFormatter._indent_increment`.
@@ -29,9 +29,11 @@ struct Theme {
     summary_long_option: &'static str,
     summary_short_option: &'static str,
     summary_label: &'static str,
+    summary_action: &'static str,
     long_option: &'static str,
     short_option: &'static str,
     label: &'static str,
+    action: &'static str,
     reset: &'static str,
 }
 
@@ -42,9 +44,11 @@ const COLOURED: Theme = Theme {
     summary_long_option: "\x1b[36m",
     summary_short_option: "\x1b[32m",
     summary_label: "\x1b[33m",
+    summary_action: "\x1b[32m",
     long_option: "\x1b[1;36m",
     short_option: "\x1b[1;32m",
     label: "\x1b[1;33m",
+    action: "\x1b[1;32m",
     reset: "\x1b[0m",
 };
 
@@ -55,9 +59,11 @@ const PLAIN: Theme = Theme {
     summary_long_option: "",
     summary_short_option: "",
     summary_label: "",
+    summary_action: "",
     long_option: "",
     short_option: "",
     label: "",
+    action: "",
     reset: "",
 };
 
@@ -163,11 +169,26 @@ impl<'a> Formatter<'a> {
         }
     }
 
-    /// `_format_args` for `nargs=None`: the metavar, else `dest.upper()`.
+    /// `_metavar_formatter(action, default)(1)[0]`: the metavar, else `{choice,...}`, else the
+    /// default (`dest.upper()` for an optional, `dest` for the positional).
     fn metavar(action: &Action) -> String {
-        match &action.metavar {
-            Some(m) => m.clone(),
-            None => py_upper(&action.dest),
+        match (&action.metavar, &action.choices) {
+            (Some(m), _) => m.clone(),
+            (None, Some(c)) => format!("{{{}}}", c.join(",")),
+            (None, None) if action.is_positional() => action.dest.clone(),
+            (None, None) => py_upper(&action.dest),
+        }
+    }
+
+    /// `_format_args(action, default)` of a store action.
+    fn format_args(action: &Action) -> String {
+        match action.nargs {
+            Nargs::One => Self::metavar(action),
+            Nargs::Optional => format!("[{}]", Self::metavar(action)),
+            Nargs::Exactly(n) => match &action.metavars {
+                Some(m) => m.join(" "),
+                None => vec![Self::metavar(action); n].join(" "),
+            },
         }
     }
 
@@ -190,9 +211,13 @@ impl<'a> Formatter<'a> {
         len(s) > 2
     }
 
-    /// `_format_action_invocation` of an optional, coloured with the theme.
+    /// `_format_action_invocation`, coloured with the theme.
     fn invocation(&self, action: &Action) -> String {
         let t = self.theme;
+        if action.is_positional() {
+            // `' '.join(self._metavar_formatter(action, default)(1))`.
+            return format!("{}{}{}", t.action, Self::metavar(action), t.reset);
+        }
         let names = action
             .option_strings
             .iter()
@@ -207,18 +232,30 @@ impl<'a> Formatter<'a> {
             .collect::<Vec<_>>()
             .join(", ");
         match action.kind {
-            Kind::Help => names,
-            Kind::Store => format!("{names} {}{}{}", t.label, Self::metavar(action), t.reset),
+            Kind::Help | Kind::StoreTrue => names,
+            Kind::Store => format!(
+                "{names} {}{}{}",
+                t.label,
+                Self::format_args(action),
+                t.reset
+            ),
         }
     }
 
-    /// `_get_actions_usage_parts` for optionals (the formatter is never asked for positionals).
-    fn usage_parts(&self) -> Vec<String> {
+    /// `_get_actions_usage_parts`: the parts and the index where the positional's begin (the
+    /// positional is never in a group).
+    fn usage_parts(&self) -> (Vec<String>, usize) {
         let actions = &self.parser.actions;
         // `action_groups`: insertion-ordered action -> group, popped as the parts are built.
         let mut pending: Vec<Option<Option<usize>>> =
             actions.iter().map(|a| Some(a.group)).collect();
         let mut optionals: Vec<(Option<bool>, Vec<usize>)> = Vec::new();
+        let positionals: Vec<usize> = (0..actions.len())
+            .filter(|&i| actions[i].is_positional())
+            .collect();
+        for &i in &positionals {
+            pending[i] = None;
+        }
         for i in 0..actions.len() {
             let Some(group) = pending[i].take() else {
                 continue;
@@ -251,11 +288,11 @@ impl<'a> Formatter<'a> {
                     t.summary_short_option
                 };
                 let mut part = match action.kind {
-                    Kind::Help => format!("{colour}{option_string}{}", t.reset),
+                    Kind::Help | Kind::StoreTrue => format!("{colour}{option_string}{}", t.reset),
                     Kind::Store => format!(
                         "{colour}{option_string} {}{}{}",
                         t.summary_label,
-                        Self::metavar(action),
+                        Self::format_args(action),
                         t.reset
                     ),
                 };
@@ -273,7 +310,16 @@ impl<'a> Formatter<'a> {
                 parts[last].push(if required { ')' } else { ']' });
             }
         }
-        parts
+        let pos_start = parts.len();
+        for i in positionals {
+            parts.push(format!(
+                "{}{}{}",
+                t.summary_action,
+                Self::format_args(&actions[i]),
+                t.reset
+            ));
+        }
+        (parts, pos_start)
     }
 
     /// `_format_usage(None, actions, groups, None)`: `usage: ...` and a blank line.
@@ -287,7 +333,7 @@ impl<'a> Formatter<'a> {
                 t.usage, t.reset, t.prog, t.reset
             );
         }
-        let parts = self.usage_parts();
+        let (parts, pos_start) = self.usage_parts();
         let usage = std::iter::once(prog)
             .chain(parts.iter().map(String::as_str))
             .filter(|s| !s.is_empty())
@@ -305,7 +351,6 @@ impl<'a> Formatter<'a> {
         if len(prefix) + self.dlen(&usage) <= text_width {
             return finish(&usage);
         }
-        // Every part is an optional's (`pos_start == len(parts)`): `pos_parts` is empty.
         let get_lines = |parts: &[&str], indent: &str, prefix: Option<&str>| -> Vec<String> {
             let mut lines: Vec<String> = Vec::new();
             let mut line: Vec<&str> = Vec::new();
@@ -332,24 +377,35 @@ impl<'a> Formatter<'a> {
             }
             lines
         };
-        let opt_parts: Vec<&str> = parts.iter().map(String::as_str).collect();
+        let opt_parts: Vec<&str> = parts[..pos_start].iter().map(String::as_str).collect();
+        let pos_parts: Vec<&str> = parts[pos_start..].iter().map(String::as_str).collect();
         let prog_len = self.dlen(prog);
         // `len(prefix) + prog_len <= 0.75 * text_width`, exact in integers.
         let lines = if 4 * (len(prefix) + prog_len) <= 3 * text_width {
             let indent = spaces(len(prefix) + prog_len + 1);
-            if opt_parts.is_empty() {
-                vec![prog.to_string()]
-            } else {
+            if !opt_parts.is_empty() {
                 let mut all = vec![prog];
                 all.extend(&opt_parts);
+                let mut lines = get_lines(&all, &indent, Some(prefix));
+                lines.extend(get_lines(&pos_parts, &indent, None));
+                lines
+            } else if !pos_parts.is_empty() {
+                let mut all = vec![prog];
+                all.extend(&pos_parts);
                 get_lines(&all, &indent, Some(prefix))
+            } else {
+                vec![prog.to_string()]
             }
         } else {
-            // With `pos_parts` empty, the re-split of more than one line into
-            // `get_lines(opt_parts) + get_lines(pos_parts)` gives the same lines.
             let indent = spaces(len(prefix));
+            let both: Vec<&str> = opt_parts.iter().chain(&pos_parts).copied().collect();
+            let mut lines = get_lines(&both, &indent, None);
+            if lines.len() > 1 {
+                lines = get_lines(&opt_parts, &indent, None);
+                lines.extend(get_lines(&pos_parts, &indent, None));
+            }
             let mut all = vec![prog.to_string()];
-            all.extend(get_lines(&opt_parts, &indent, None));
+            all.extend(lines);
             all
         };
         finish(&lines.join("\n"))
@@ -410,7 +466,7 @@ impl<'a> Formatter<'a> {
     }
 
     /// `ArgumentParser.format_help`: usage, description, the `positional arguments` section
-    /// (always empty here) and the `options` section.
+    /// (the one positional, when there is one) and the `options` section.
     pub(super) fn format_help(&self) -> String {
         let section_indent = INDENT_INCREMENT;
         let action_max_length = self
@@ -424,15 +480,18 @@ impl<'a> Formatter<'a> {
         if let Some(d) = &self.parser.description {
             help.push_str(&self.text(d));
         }
-        let items: String = self
-            .parser
-            .actions
-            .iter()
-            .map(|a| self.action(a, section_indent, action_max_length))
-            .collect();
-        if !items.is_empty() {
-            let t = self.theme;
-            help.push_str(&format!("\n{}options:{}\n{items}\n", t.heading, t.reset));
+        let t = self.theme;
+        for (heading, positional) in [("positional arguments", true), ("options", false)] {
+            let items: String = self
+                .parser
+                .actions
+                .iter()
+                .filter(|a| a.is_positional() == positional)
+                .map(|a| self.action(a, section_indent, action_max_length))
+                .collect();
+            if !items.is_empty() {
+                help.push_str(&format!("\n{}{heading}:{}\n{items}\n", t.heading, t.reset));
+            }
         }
         finish(help)
     }

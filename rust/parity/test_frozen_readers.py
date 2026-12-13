@@ -230,6 +230,15 @@ ALLOWED = {
     ('crates/workflow/tests/cli.rs',
      '(Some("/r/scripts/workflow_state.py"), "workflow_state.py"),'):
         _PATH_DATA,
+    ('crates/workflow/tests/cli.rs',
+     'Some("/r/scripts/workflow_fingerprint.py"),'):
+        _PATH_DATA,
+    ('parity/tools/fg3/gen_cases.py',
+     'LAUNCHER_ARGV0 = "scripts/workflow_fingerprint.py"'):
+        "the argv[0] text of the launcher form, not a read",
+    ('coverage/ledger.py',
+     'm = re.fullmatch(r"\\{WF\\}/scripts/(workflow_[a-z_]+)\\.py", str(a))'):
+        "a regex over the case argv, whose {WF}/scripts is expanded to the frozen tree; not a read",
     ('crates/workflow-core/tests/git_transitions_5b_calls.rs',
      '"scripts/x_test.py\\0scripts/__pycache__/a.pyc\\0scripts/m.pyc\\0",'):
         _PATH_DATA,

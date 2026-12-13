@@ -1,0 +1,23 @@
+=== compute_review_content_id_plan_stage_for_work_item ===
+work_item_id: wi
+base_commit (resolved, full): 338fdac9bf2196ee3a34c67abdbe03e7b1c922a9
+plan_revision (from registry JSON, cross-checked against plan title): 3
+review_content_id: 6f7bfc0d234557f2e60de5cd89734ddf11f14a5826477eb13514732152637558
+protected_paths: ['docs/mapping.json', 'docs/plan.md', 'docs/registry.json']
+excluded_paths: ['docs/ai-workflow/WORKFLOW_STATE.json', 'docs/other.md']
+excluded_prefixes: ['.ai-review/', 'docs/ai-workflow/registry/', 'src/']
+review_content_manifest:
+  {'path': 'docs/mapping.json', 'exists': True, 'mode': '100644', 'blob': '991a06324806feb736251c8b30d22c84c987d5fe'}
+  {'path': 'docs/plan.md', 'exists': True, 'mode': '100644', 'blob': 'fd34ce0a71736f5d4283c393e4791568139e635f'}
+  {'path': 'docs/registry.json', 'exists': True, 'mode': '100644', 'blob': '154f961c332e29ebe763095819d52a40444eb9d6'}
+
+=== read-only bundle inspection (no files written) ===
+MANIFEST.md's recorded review_content_id: 6f7bfc0d234557f2e60de5cd89734ddf11f14a5826477eb13514732152637558 (matches)
+bundle_id (recomputed from /tmp/parity-rvowhl_6/side-z0cp9721/cwd/.ai-review/wi/current, not written): 05653d6a2052c03433eb6eeb84687bcea8b0428cb1de81c413e196157dd3ba10
+file count: 5
+MANIFEST.md's recorded bundle_id: 05653d6a2052c03433eb6eeb84687bcea8b0428cb1de81c413e196157dd3ba10 (matches)
+MANIFEST.md's recorded worktree_root: /parity/worktree (current: /parity/worktree, matches)
+MANIFEST.md's recorded generation_head: 212b0a7fa5e97db04a80a1e539a1916cf1a45942 (current: 212b0a7fa5e97db04a80a1e539a1916cf1a45942, matches)
+(diagnostic only here -- a repository-local command like /approve-review enforces this via assert_local_generation_matches; an external reviewer consuming a portable archive ignores it, WFR-17)
+
+This command never writes to /tmp/parity-rvowhl_6/side-z0cp9721/cwd/.ai-review/wi/current -- safe to re-run at any time. Verify from an extracted archive copy for a second, independent check.
