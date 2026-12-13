@@ -43,6 +43,11 @@ class AffectedCratesTest(unittest.TestCase):
         # workflow-core depends on workflow-pyast (the pyast parity ops, D-017).
         self.assertEqual(self.run_for("rust/crates/workflow-pyast/src/lexer.rs")["crates"], ALL)
 
+    def test_the_encrypted_trailer_corpus_selects_workflow_core(self):
+        got = self.run_for("rust/crates/workflow-core/tests/data/trailer_corpus.jsonl.xz.gpg")
+        self.assertIn("workflow-core", got["crates"])
+        self.assertFalse(got["all"])
+
     def test_a_workspace_file_means_all(self):
         for path in ("rust/Cargo.toml", "rust/Cargo.lock", "rust/rust-toolchain.toml",
                      "rust/deny.toml", "rust/rustfmt.toml", "rust/clippy.toml",

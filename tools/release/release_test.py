@@ -2667,7 +2667,9 @@ class CIWorkflowTest(unittest.TestCase):
                          "    permissions:\n      contents: read\n      actions: read\n"
                          "    uses: ./.github/workflows/rust.yml\n"
                          "    with:\n"
-                         "      all: ${{ github.event_name != 'pull_request' }}\n")
+                         "      all: ${{ github.event_name != 'pull_request' }}\n"
+                         "    secrets:\n"
+                         "      TRAILER_CORPUS_PASSPHRASE: ${{ secrets.TRAILER_CORPUS_PASSPHRASE }}\n")
         expression = re.search(r"\n      all: \$\{\{ (.*) \}\}\n", self.job("rust")).group(1)
         for event in ("pull_request", "push", "workflow_dispatch"):
             self.assertIs(_expression(expression, {"github.event_name": event}),
@@ -3346,6 +3348,35 @@ class RustWorkflowTest(unittest.TestCase):
         self.assertIn('cargo test --locked "${packages[@]}"', test)
         self.assertNotIn("$PACKAGES\n", test.replace('<<< "$PACKAGES"', ""))
         self.assertIn("run: python3 rust/ci/affected_crates_test.py\n", job)
+
+    def test_the_trailer_corpus_secret_is_scoped_to_one_step(self):
+        # The passphrase of the encrypted trailer corpus (docs/rust-port/GOLDENS.md): declared
+        # optional on workflow_call, read in one step's env of `checks` and nowhere else, never
+        # on a job or the workflow, never in an argument list, and the trigger is never
+        # pull_request_target (a fork's code must not see it).
+        self.assertIn("    secrets:\n      TRAILER_CORPUS_PASSPHRASE:\n", self.text)
+        self.assertRegex(self.text, r"(?s)TRAILER_CORPUS_PASSPHRASE:\n\s+description: .*\n\s+required: false")
+        self.assertNotIn("pull_request_target", self.text)
+        self.assertEqual(self.text.count("secrets.TRAILER_CORPUS_PASSPHRASE"), 1)
+        job = self.job("checks")
+        self.assertIn("      - name: Trailer corpus\n"
+                      "        if: needs.changes.outputs.all == 'true' || "
+                      "contains(needs.changes.outputs.packages, '-p workflow-core')\n"
+                      "        env:\n"
+                      "          TRAILER_CORPUS_PASSPHRASE: ${{ secrets.TRAILER_CORPUS_PASSPHRASE }}\n"
+                      "        run: ci/run_trailer_corpus.sh\n", job)
+        self.assertNotIn("set -x", self.text)
+        # The decrypted corpus (under RUNNER_TEMP) is never uploaded or cached: no cache or upload
+        # path in `checks` is RUNNER_TEMP itself or a glob.
+        for path in re.findall(r"(?m)^\s+path: (.*)$", job):
+            self.assertNotRegex(path, r"runner\.temp\s*\}\}/?$|\*", path)
+        for name in _job_ids(self.text):
+            head = self.job(name).split("    steps:\n", 1)[0]
+            self.assertNotIn("TRAILER_CORPUS", head, name)
+        script = (REPO_ROOT / "rust/ci/run_trailer_corpus.sh").read_text()
+        self.assertIn("--passphrase-fd 3", script)
+        self.assertNotIn("--passphrase ", script)
+        self.assertNotIn("set -x", script)
 
     def test_the_harness_tests_run_once_in_checks(self):
         tests = "run: python3 -m unittest discover -s rust/parity -p 'test_*.py'\n"
