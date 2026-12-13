@@ -1,5 +1,5 @@
-//! Local read-only entry point for the retention report. The repository defaults to the
-//! working directory, since this binary does not live in the installed scripts directory.
+//! Local read-only entry point for the retention report. The default repository is two
+//! path components above the resolved executable, as it is for the frozen script.
 
 use std::io::{self, Write};
 use std::process::ExitCode;
@@ -47,10 +47,17 @@ fn main() -> ExitCode {
         Ok(duration) => duration.as_micros() as i64,
         Err(error) => -(error.duration().as_micros() as i64),
     };
+    let executable = std::env::current_exe().ok();
+    let default_root = executable
+        .as_deref()
+        .and_then(std::path::Path::parent)
+        .and_then(std::path::Path::parent)
+        .and_then(std::path::Path::to_str)
+        .unwrap_or(".");
     let output = report_command(
         &context,
         &argv,
-        ".",
+        default_root,
         now,
         &FormatEnv::from_process(),
         can_colorize_stdout(),

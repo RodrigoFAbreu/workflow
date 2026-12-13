@@ -1,0 +1,27 @@
+{
+  "id": "rt1-anchor-approval-empty-id",
+  "kind": "function",
+  "description": "approval-empty-id",
+  "function": {
+    "python": "parity_wrappers.rt1_anchor",
+    "rust_op": "rt1.anchor",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "phase": "MILESTONE_COMPLETE",
+      "reviewed_implementation_head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "last_transition": "2025-01-01",
+      "technical_approval": {
+        "reviewed_content_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "approved_review_content_id": []
+      }
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

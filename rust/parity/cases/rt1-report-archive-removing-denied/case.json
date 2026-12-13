@@ -1,0 +1,25 @@
+{
+  "id": "rt1-report-archive-removing-denied",
+  "kind": "function",
+  "description": "archive-removing-denied",
+  "function": {
+    "python": "parity_wrappers.rt1_report",
+    "rust_op": "rt1.report",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "archives"
+  ],
+  "kwargs": {
+    "now": 1767225600000000
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "archives/project/.removing": "0o000"
+  }
+}

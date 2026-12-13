@@ -1,0 +1,27 @@
+{
+  "id": "rt1-archive-after-prunable",
+  "kind": "function",
+  "description": "after-prunable",
+  "function": {
+    "python": "parity_wrappers.rt1_archive",
+    "rust_op": "rt1.archive",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "file"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "mtime": "file",
+        "us": 1764547199999999
+      }
+    ],
+    "now": 1767225600000000
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

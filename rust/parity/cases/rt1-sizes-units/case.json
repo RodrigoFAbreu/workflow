@@ -1,0 +1,34 @@
+{
+  "id": "rt1-sizes-units",
+  "kind": "function",
+  "description": "units",
+  "function": {
+    "python": "parity_wrappers.rt1_sizes",
+    "rust_op": "rt1.sizes",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      -5,
+      0,
+      1023,
+      1024,
+      1025,
+      1075,
+      1152,
+      1280,
+      1048575,
+      1048576,
+      1073741823,
+      1073741824,
+      1099511627776,
+      100000000000000000000000000000000000000000000000000000000000000000000000000000000
+    ]
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
