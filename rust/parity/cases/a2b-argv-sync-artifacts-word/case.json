@@ -1,0 +1,37 @@
+{
+  "id": "a2b-argv-sync-artifacts-word",
+  "kind": "cli",
+  "description": "--artifacts admits write and keep only",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "plan",
+      "sync-registry",
+      "--checkpoints-file",
+      "cps.json",
+      "--requirements-file",
+      "reqs.json",
+      "--artifacts",
+      "always"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "plan",
+      "sync-registry",
+      "--checkpoints-file",
+      "cps.json",
+      "--requirements-file",
+      "reqs.json",
+      "--artifacts",
+      "always"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
