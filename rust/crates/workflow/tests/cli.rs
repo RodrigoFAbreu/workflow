@@ -161,3 +161,73 @@ fn of_two_arguments_that_are_not_utf8_the_first_is_named() {
     );
     assert_eq!(out.status.code(), Some(2));
 }
+
+#[test]
+fn fingerprint_refuses_an_argument_that_is_not_utf8_naming_the_prog() {
+    let (first, second) = (OsStr::from_bytes(b"w\xff"), OsStr::from_bytes(b"p\xfe"));
+    for (arg0, prog) in [
+        (None, "workflow fingerprint"),
+        (
+            Some("/r/scripts/workflow_fingerprint.py"),
+            "workflow_fingerprint.py",
+        ),
+    ] {
+        // Refused before the parse, so `-h` does not print the help; the first is named.
+        let out = workflow(
+            arg0,
+            &[OsStr::new("fingerprint"), OsStr::new("-h"), first, second],
+        );
+        assert!(out.stdout.is_empty());
+        assert_eq!(
+            text(&out.stderr),
+            format!(
+                "{prog}: error: argument \"w\\xFF\" is not UTF-8 (refused: DIV-NONUTF8-ARGV)\n"
+            )
+        );
+        assert_eq!(out.status.code(), Some(2));
+    }
+}
+
+#[test]
+fn fingerprint_prog_follows_argv0_in_usage_errors() {
+    for (arg0, prog) in [
+        (None, "workflow fingerprint"),
+        (Some("workflow"), "workflow fingerprint"),
+        (
+            Some("/r/scripts/workflow_fingerprint.py"),
+            "workflow_fingerprint.py",
+        ),
+    ] {
+        let out = workflow(arg0, &[OsStr::new("fingerprint"), OsStr::new("--bogus")]);
+        assert!(out.stdout.is_empty());
+        assert_eq!(out.status.code(), Some(2));
+        let err = text(&out.stderr);
+        assert!(err.starts_with(&format!("usage: {prog} [-h]")), "{err}");
+        assert!(
+            err.ends_with(&format!(
+                "\n{prog}: error: unrecognized arguments: --bogus\n"
+            )),
+            "{err}"
+        );
+    }
+}
+
+#[test]
+fn fingerprint_outside_a_repository_is_the_traceback_of_git() {
+    let dir = std::env::temp_dir().join(format!("wf-fg3-cli-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let out = Command::new(env!("CARGO_BIN_EXE_workflow"))
+        .args(["fingerprint", "--work-item-id", "wi"])
+        .env("GIT_CEILING_DIRECTORIES", std::env::temp_dir())
+        .current_dir(&dir)
+        .output()
+        .expect("the binary runs");
+    std::fs::remove_dir_all(&dir).unwrap();
+    assert!(out.stdout.is_empty());
+    assert_eq!(out.status.code(), Some(1));
+    assert_eq!(
+        text(&out.stderr),
+        "Traceback (most recent call last):\nsubprocess.CalledProcessError: Command '['git', \
+         'rev-parse', '--show-toplevel']' returned non-zero exit status 128.\n"
+    );
+}
