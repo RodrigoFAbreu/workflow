@@ -1,0 +1,33 @@
+{
+  "id": "a2bii-argv-request-work-item-missing",
+  "kind": "cli",
+  "description": "amendment request is user-only: --work-item is required",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "amendment",
+      "request",
+      "--confirmation",
+      "I request the amendment of wi",
+      "--reason",
+      "r"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "amendment",
+      "request",
+      "--confirmation",
+      "I request the amendment of wi",
+      "--reason",
+      "r"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
