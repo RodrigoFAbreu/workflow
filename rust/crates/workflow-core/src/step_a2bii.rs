@@ -1,4 +1,4 @@
-//! Slice A2b-ii's step subcommands (`docs/protocol/a2b-ii.md`): the plan review steps `review
+//! Slice A2b-ii's step subcommands (`docs/protocol/a2bii.md`): the plan review steps `review
 //! context`, `review record-local`, `review ingest-manual` and `review apply-check` (each `--stage
 //! plan`; slice A2d adds the implementation stage of the first three), and the amendment steps
 //! `amendment request`, `amendment clear-witness` and `amendment clear-resolution`. Each runs the
@@ -34,6 +34,7 @@ use crate::gate_policy::GatePolicy;
 use crate::gate_policy_history::Gp;
 use crate::git::{run_text, GitEnv};
 use crate::git_state::read_json_at_commit_or_empty;
+use crate::git_transitions_5b as b;
 use crate::git_transitions_5c_claims::lifecycle_lock;
 use crate::git_transitions_5d::read_amendment_witness;
 use crate::git_transitions_5e_lifecycle::{clear_amendment_resolution, clear_amendment_witness};
@@ -165,8 +166,30 @@ fn local_round(work_item: &Value, stage: &str) -> Value {
     if !review_round_counts_errors(&counts).is_empty() {
         return Value::from(1);
     }
-    match counts[stage]["local"].as_i64() {
-        Some(n) if !counts[stage].is_null() => Value::from(n + 1),
+    match &counts[stage]["local"] {
+        Value::Number(n) if !counts[stage].is_null() => {
+            // Python's integers do not overflow: add one to the decimal digits.
+            let mut digits: Vec<u8> = n.to_string().into_bytes();
+            if digits.is_empty() || !digits.iter().all(u8::is_ascii_digit) {
+                return Value::from(1);
+            }
+            let mut i = digits.len();
+            loop {
+                if i == 0 {
+                    digits.insert(0, b'1');
+                    break;
+                }
+                i -= 1;
+                if digits[i] == b'9' {
+                    digits[i] = b'0';
+                } else {
+                    digits[i] += 1;
+                    break;
+                }
+            }
+            let text = String::from_utf8(digits).unwrap_or_default();
+            serde_json::from_str(&text).unwrap_or_else(|_| Value::from(1))
+        }
         _ => Value::from(1),
     }
 }
@@ -508,11 +531,17 @@ fn amendment_guard(ctx: &Ctx<'_>) -> S<String> {
 /// those fields back at `HEAD`'s values (the revision one below the published one), this reason
 /// and the entry's `requested_at` as its clock reproduces the working item. Anything else
 /// (including any error while checking) is not this step's write.
-fn pending_own_request(ctx: &Ctx<'_>, reason: &str) -> Option<Value> {
+fn pending_own_request(ctx: &Ctx<'_>, reason: &str) -> Option<(Value, Vec<u8>)> {
     let (git, root, wi) = (ctx.seams.git, &ctx.repo_root, ctx.work_item_id.as_str());
-    let check = || -> R<Option<Value>> {
-        let state =
-            load_json(&py_join(root, Path::new(DEFAULT_STATE_PATH)))?.unwrap_or(Value::Null);
+    let check = || -> R<Option<(Value, Vec<u8>)>> {
+        let state_path = py_join(root, Path::new(DEFAULT_STATE_PATH));
+        let verified = std::fs::read(&state_path).ok();
+        let state = load_json(&state_path)?.unwrap_or(Value::Null);
+        let Some(verified) =
+            verified.filter(|b| std::fs::read(&state_path).ok().as_ref() == Some(b))
+        else {
+            return Ok(None);
+        };
         let item = &state["work_items"][wi];
         let head_state = read_json_at_commit_or_empty(git, root, "HEAD", DEFAULT_STATE_PATH)?;
         let head_item = head_state.get("work_items").and_then(|items| items.get(wi));
@@ -539,6 +568,15 @@ fn pending_own_request(ctx: &Ctx<'_>, reason: &str) -> Option<Value> {
         let Some(witness) = read_amendment_witness(git, root, wi)? else {
             return Ok(None);
         };
+        // This worktree is the witness's requester ("held by this worktree"): its root, git dir
+        // and branch are the ones the witness names.
+        let here = b::here_identity(git, root)?;
+        if witness["requester_worktree_root"] != here["root"]
+            || witness["requester_worktree_git_dir"] != here["git_dir"]
+            || witness["requester_branch"] != here["branch"]
+        {
+            return Ok(None);
+        }
         let projection = amendment_request_projection_sha256(last)?;
         if witness["status"] != s("OPEN")
             || witness["amendment_seq"].as_u64() != Some(history.len() as u64)
@@ -571,7 +609,7 @@ fn pending_own_request(ctx: &Ctx<'_>, reason: &str) -> Option<Value> {
         }
         work.insert("state_revision".to_owned(), Value::from(revision - 1));
         let rebuilt = request_plan_amendment(git, &reset, wi, &s(reason), root, requested_at)?;
-        Ok(py_eq(&rebuilt["work_items"][wi], item).then(|| item.clone()))
+        Ok(py_eq(&rebuilt["work_items"][wi], item).then(|| (item.clone(), verified)))
     };
     lifecycle_lock(git, root, wi, check).ok().flatten()
 }
@@ -608,8 +646,23 @@ fn amendment_request(ctx: &mut Ctx<'_>) -> S<Done> {
     let pending = pending_own_request(ctx, &reason);
     with_locks(seams.git, seams.temp, &root, None, |txn| {
         let recovered = pending.is_some();
+        let mut adopted = None;
         let item = match pending.clone() {
-            Some(item) => item,
+            Some((item, verified)) => {
+                // The commit is of the bytes that were verified: still the file's, and then the
+                // staged blob.
+                adopted = txn.adopt_for_commit(&verified).map_err(StepError::Raised)?;
+                if adopted.is_none() {
+                    return Err(refusal(
+                        "PendingRequestChanged",
+                        format!(
+                            "{wi}: the working state changed after the pending amendment request \
+                             was verified; nothing was committed"
+                        ),
+                    ));
+                }
+                item
+            }
             None => {
                 let new_state = request_plan_amendment_transaction_with(
                     seams.git,
@@ -630,6 +683,18 @@ fn amendment_request(ctx: &mut Ctx<'_>) -> S<Done> {
             &root,
             GitEnv::Inherit,
         )?;
+        if let Some(blob) = &adopted {
+            if !txn.staged_blob_is(blob).map_err(StepError::Raised)? {
+                txn.unstage();
+                return Err(refusal(
+                    "PendingRequestChanged",
+                    format!(
+                        "{wi}: the staged state is not the pending amendment request that was \
+                         verified; nothing was committed"
+                    ),
+                ));
+            }
+        }
         let commit = txn.commit(&commit_argv(
             &format!("chore(workflow): amendment request {wi}"),
             &attribution,
@@ -803,5 +868,15 @@ mod tests {
             json!(1)
         );
         assert_eq!(local_round(&json!({}), "plan"), json!(1));
+        // Python's integers do not overflow: the count plus one at and beyond i64::MAX
+        let big = |n: &str| {
+            let v: Value = serde_json::from_str(&format!(
+                r#"{{"review_round_counts": {{"plan": {{"local": {n}, "external": 0}}, "implementation": null}}}}"#
+            ))
+            .unwrap();
+            local_round(&v, "plan").to_string()
+        };
+        assert_eq!(big("9223372036854775807"), "9223372036854775808");
+        assert_eq!(big("99999999999999999999999"), "100000000000000000000000");
     }
 }
