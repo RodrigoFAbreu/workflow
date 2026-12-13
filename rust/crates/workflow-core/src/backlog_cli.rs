@@ -12,7 +12,7 @@ use crate::errors::WorkflowError;
 use crate::git::{subprocess_run, Captured, GitEnv, GitError, GitRunner, SubprocessCall, Timeout};
 use crate::git_transitions_5g3::{dumps_sorted_default, CliOutcome};
 use crate::pyargparse::{Arg, ArgValue, ArgumentParser, FormatEnv, ParseError};
-use crate::pyfmt::os::{errno_error, oserror, py_normalize};
+use crate::pyfmt::os::{oserror, py_normalize};
 use crate::pyfmt::py_strip;
 
 pub const PROG: &str = "workflow_backlog.py";
@@ -49,7 +49,7 @@ pub fn build_parser() -> ArgumentParser {
     parser
 }
 
-pub(crate) fn default_root(git: &dyn GitRunner, cwd: Option<&Path>) -> Result<PathBuf> {
+pub(crate) fn default_root(git: &dyn GitRunner) -> Result<PathBuf> {
     let result = subprocess_run(
         git,
         &SubprocessCall {
@@ -81,8 +81,7 @@ pub(crate) fn default_root(git: &dyn GitRunner, cwd: Option<&Path>) -> Result<Pa
             ))
         }
     }
-    cwd.map(Path::to_path_buf)
-        .ok_or_else(|| oserror(&errno_error(2), None, None))
+    std::env::current_dir().map_err(|error| oserror(&error, None, None))
 }
 
 fn raised(error: &WorkflowError) -> CliOutcome {
@@ -102,7 +101,6 @@ fn raised(error: &WorkflowError) -> CliOutcome {
 pub fn backlog_cli(
     seams: &BacklogSeams<'_>,
     git: &dyn GitRunner,
-    cwd: Option<&Path>,
     argv: &[String],
     env: &FormatEnv,
     colorize: bool,
@@ -125,7 +123,7 @@ pub fn backlog_cli(
     let text = |name| args.get(name).and_then(ArgValue::as_str);
     let root = match text("repo_root").filter(|root| !root.is_empty()) {
         Some(root) => py_normalize(Path::new(root)),
-        None => match default_root(git, cwd) {
+        None => match default_root(git) {
             Ok(root) => root,
             Err(error) => return raised(&error),
         },
