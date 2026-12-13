@@ -245,9 +245,9 @@ workflow fingerprint <argv...>    scripts/workflow_fingerprint.py <argv...>
   (`unrecognized option "--repo-root"`).
 - **The help and the usage error are unchanged.** `workflow --help` and the `unknown subcommand`
   message still name `protocol` and `state` only, so the ten `wcli-top-*` cases keep their bytes.
-  The one exception is `wcli-top-reserved-word`, which pinned `workflow fingerprint` as a word of a
-  later slice: it now pins `workflow prepare-review`, the last pass-through word to be wired (slice G2). Listing `fingerprint` (and the later words) in the
-  help is left to the lanes, in one change that re-records the `wcli-top-*` help and usage cases.
+  The one exception is `wcli-top-reserved-word`, which now pins `workflow retention-apply-later`
+  as an unknown subcommand. Listing `fingerprint` (and the later words) in the help is left to the
+  lanes, in one change that re-records the `wcli-top-*` help and usage cases.
 - **`prog`** follows the invocation, as `workflow state`'s does (Q-O3 = A, applied to this word):
   the last component of `argv[0]` when it ends in `.py` (the launcher,
   `os.execv(binary, [sys.argv[0], "fingerprint"] + sys.argv[1:])` from
