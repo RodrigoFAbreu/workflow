@@ -593,6 +593,11 @@ def publish_cases(g):
     put(r, REGISTRY, working(r, REGISTRY).replace('"CP2"', '"STEP2"'))
     c("publish-anchor-id-shape", "a registry checkpoint id no anchor can name: AmendmentCheckpointIdShapeError",
       PUBLISH, repo=r)
+    r = plan_append(b("revising"))
+    put(r, REGISTRY, json.dumps({k: v for k, v in json.loads(working(r, REGISTRY)).items()
+                                 if k != "checkpoints"}) + "\n")
+    c("publish-registry-malformed", "a registry with no 'checkpoints' key: AmendmentPostRegistryMalformedError",
+      PUBLISH, repo=r)
     c("publish-sweep", "a governing-version enumeration in the plan: PlanGoverningVersionSweepError", PUBLISH,
       repo=plan_append(b("revising"), '\nplan review: governing_workflow_version in ("1", "2.1", "2.2")\n'))
     c("publish-declaration", "a Files path the declaration leaves unclassified: "
@@ -657,6 +662,11 @@ def bind_cases(g):
     # the three early checks, each failing on its own
     c("bind-anchors-missing", "no anchor pair: AmendmentAnchorCoverageError before the verifier", BIND,
       repo=edit_plan(published(b("bound")), lambda t: t.replace("<!-- CP1 -->", "").replace("<!-- /CP1 -->", "")))
+    r = published(b("bound"))
+    put(r, REGISTRY, json.dumps({k: v for k, v in json.loads(working(r, REGISTRY)).items()
+                                 if k != "checkpoints"}) + "\n")
+    c("bind-registry-malformed", "a registry with no 'checkpoints' key: AmendmentPostRegistryMalformedError "
+      "before the verifier", BIND, repo=r)
     c("bind-sweep", "a governing-version enumeration: PlanGoverningVersionSweepError", BIND,
       repo=plan_append(published(b("bound")), '\nplan review: governing_workflow_version in ("1", "2.1", "2.2")\n'))
     c("bind-declaration", "an unclassified Files path: PlanArtifactDeclarationCoverageError", BIND,
