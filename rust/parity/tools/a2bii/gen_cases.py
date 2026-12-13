@@ -402,6 +402,11 @@ def record_cases(g):
     approve = verdict("APPROVE", ids)
     c("rec-approve", "APPROVE under a human gate: the ledger, AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW, no audit, "
       "the verdict stored", RECORD, repo=with_verdict(b("bound"), approve), evidence=EVIDENCE_LOCKS)
+    c("rec-verdict-in-repo", "a verdict file inside the repository but outside .ai-review/: the plan stage "
+      "classifies it, UnclassifiedPathError on both sides", RECORD[:-1] + ["verdict.md"],
+      repo=with_verdict(b("bound"), approve, path="verdict.md"))
+    c("rec-verdict-in-docs", "the same under docs/", RECORD[:-1] + ["docs/verdict.md"],
+      repo=with_verdict(b("bound"), approve, path="docs/verdict.md"))
     c("rec-approve-optional", "APPROVE with an Optional finding: recorded in the item's state", RECORD,
       repo=with_verdict(b("bound"), verdict("APPROVE", ids, optional=["a note for later"])))
     c("rec-approve-auto-model", "APPROVE under an automatic gate with its model line: the audit names the model",
@@ -639,6 +644,11 @@ def amendment_cases(g):
     put(r, B.JOURNAL, real_journal(r, "wi"), "untracked")
     c("req-journal-own", "an open plan-approval journal for this item: PlanApprovalInProgressError", REQUEST,
       repo=r, evidence=WL)
+    r = b("bound")
+    put(r, B.JOURNAL, real_journal(r, "wi"), "untracked")
+    c("req-journal-wrong-phase", "an open journal at a phase the amendment refuses (AWAITING_LOCAL_PLAN_REVIEW): "
+      "the journal stop is reported first, as the lifecycle refusals all are (a documented order)", REQUEST,
+      repo=r, evidence=W)
     r = b("impl")
     put(r, B.JOURNAL, real_journal(r, "other"), "untracked")
     c("req-journal-other", "an open journal for another item also stops it", REQUEST, repo=r)
@@ -656,6 +666,14 @@ def amendment_cases(g):
         w["current_checkpoint_id"] = "CP1"
     c("req-checkpoint-active", "a checkpoint IN_PROGRESS: AmendmentCheckpointActiveError", REQUEST,
       repo=edit_item(b("impl"), in_progress), evidence=W)
+    claim = json.dumps({"schema_version": 3, "work_item_id": "wi", "checkpoint_id": "CP1",
+                        "repo_root": "/gone-claim", "git_common_dir": "/gone-claim/.git",
+                        "worktree_root": "/gone-claim", "worktree_git_dir": "/gone-claim/.git",
+                        "claimed_at": "2026-01-01T00:00:00Z", "owner_token": "0" * 32}).encode()
+    c("req-claim-outstanding", "no checkpoint IN_PROGRESS but a checkpoint claim outstanding: "
+      "AmendmentCheckpointActiveError, the claim half", REQUEST, repo=b("impl"),
+      pre=f"mkdir -p {CLAIMS} && printf %s {base64.b64encode(claim).decode('ascii')} | base64 -d > {CLAIMS}/"
+      f"{hashlib.sha256(b'wi').hexdigest()}.json && ", evidence=W)
     reg = "docs/ai-workflow/registry/wi-registry.json"
     r = b("impl")
     put(r, reg, working(r, reg).replace('"CP2"', '"STEP2"'))
@@ -736,6 +754,19 @@ def amendment_cases(g):
       defect=OQ2_PENDING, evidence=W)
     c("req-pending-unstaged", "the same, not staged (a stopped process)", REQUEST, repo=b("impl"),
       pre=pending_pre(unstage=True), defect=OQ2_PENDING, evidence=W)
+    # the pending write belongs to the worktree that published it: a copy of the state file in a second
+    # linked worktree is not this worktree's request, and both sides refuse it
+    wt = ('M=$PWD; git worktree add -q -b wt2 "$M-wt2" && cp docs/ai-workflow/WORKFLOW_STATE.json '
+          '"$M-wt2"/docs/ai-workflow/WORKFLOW_STATE.json && cd "$M-wt2" && ')
+    wt_evidence = (
+        '"$@" > "$M/.git/o" 2> "$M/.git/e"; s=$?; sed "s#$PWD#<WT>#g; s#$M#<CWD>#g" "$M/.git/o"; '
+        'sed "s#$PWD#<WT>#g; s#$M#<CWD>#g" "$M/.git/e" >&2; rm -f "$M/.git/o" "$M/.git/e"; '
+        '{ git rev-parse HEAD; git status --porcelain=v1 --untracked-files=no; cd "$M"; git rev-parse HEAD; '
+        'git status --porcelain=v1 --untracked-files=no; cat ' + CLAIMS + '/*.amendment.json 2>/dev/null '
+        '| sed "s#$M#<CWD>#g"; } > "$M/.a2a-git" 2>&1; git worktree remove --force "$M-wt2"; exit $s')
+    c("req-pending-other-worktree", "the pending request's state copied into a second linked worktree: not "
+      "its requester, so both sides refuse it (the frozen InFlight)", REQUEST, repo=b("impl"),
+      pre=pending_pre() + wt, evidence=wt_evidence)
     c("req-pending-other-reason", "a pending request with another reason is not this call's: both refuse",
       REQUEST, repo=b("impl"), pre=pending_pre(reason="another reason"), evidence=W)
 
@@ -791,6 +822,23 @@ def main(argv):
                clear_cases):
         fn(g)
     print(f"{len(g.made)} cases")
+    return check_recovered_sha(cases)
+
+
+def check_recovered_sha(cases):
+    """The recovery property: a recovered request commits exactly what the direct run commits. Once the
+    cases are recorded, the Rust commit of every pending case is the direct case's Python commit."""
+    def commit(cid, side):
+        out = cases / ("a2bii-" + cid) / side / "stdout"
+        return json.loads(out.read_text("utf-8")).get("commit") if out.exists() else None
+    direct = commit("req-implementing", "expected")
+    if direct is None:
+        return 0
+    bad = [cid for cid in ("req-pending-staged", "req-pending-unstaged", "req-restored-then-again")
+           if commit(cid, "expected-rust") != direct]
+    if bad:
+        print("recovered commit differs from the direct run's:", ", ".join(bad), file=sys.stderr)
+        return 1
     return 0
 
 

@@ -16,7 +16,10 @@ command bodies.
 
 Every frozen function the steps run was already ported by an earlier slice; A2b-ii adds glue and the
 one `_with` seam above. Its cases are command-line cases, so it has no wrapper module. Its register
-entries are `defects/a2b.toml` (the A2b row of `index.md`'s table; A2b-i needed none).
+entries are `defects/a2b.toml`: A2b-i and A2b-ii share the A2b row of `index.md`'s table (A2b-i needed none).
+
+The R3 body rewrite passes the verdict file under `.ai-review/` (or at the feedback path). The
+`UnclassifiedPathError` remedy text for a file elsewhere in the repository does not say so.
 
 ## The steps
 
@@ -59,7 +62,8 @@ How each step sequences the frozen functions:
   inside the transaction leaves neither (`a2bii-rec-store-refused`); every success writes the same
   file and state. The verdict file is read before the guards; a file the plan stage classifies is a
   change to the reviewed content, so the agent writes it under `.ai-review/` or at the feedback path
-  itself.
+  itself (`a2bii-rec-verdict-in-repo`, `a2bii-rec-verdict-in-docs`: a verdict file inside the repository
+  but outside `.ai-review/` is refused with the frozen `UnclassifiedPathError` on both sides).
 - **`review ingest-manual`** is record-manual-plan-review's one call,
   `ingest_manual_review_verdict(stage="plan", two_stage_only=..., run_ref=...)`, with the text of the
   resolved `REVIEW_FEEDBACK.md` (absent: `FeedbackMissing`, the body's step 4) or of
@@ -81,7 +85,12 @@ How each step sequences the frozen functions:
   commit. The lifecycle lock is released when the transaction returns, before the staging and the
   commit, as in the body (`a2bii-req-hook-probes-locks`). Step 1's own early reads of the phase and
   the checkpoints are not run: the body says they only report early, and the transaction checks
-  both with the same classes; the journal stop therefore comes first when both apply.
+  both with the same classes. A design choice, not a register entry (it changes the reported refusal,
+  never the state, and the reference step makes it too): every refusal the transaction reports (the
+  lifecycle ones included: in flight, stale, lagging, resolution conflict, bootstrap conflict, witness
+  unavailable) comes after the guard and the journal stop, and ahead of what the body's early reads
+  would have reported first (the wrong phase and the active checkpoint, `a2bii-req-journal-wrong-phase`
+  pins the journal stop at a wrong phase).
 - **`amendment clear-witness` / `clear-resolution`** call `clear_amendment_witness` /
   `clear_amendment_resolution` with the user's literal.
 
@@ -118,22 +127,34 @@ The recogniser (`pending_own_request`): the working item differs from `HEAD`'s o
 `OPEN` at the working history's length with that entry's request digest; the published
 `state_revision` is above `HEAD`'s; and `request_plan_amendment` run on the state with those fields
 back at `HEAD`'s values (the revision one below), the call's own reason and the entry's
-`requested_at` reproduces the working item. A pending request with another reason is not this call's,
-and both sides refuse it (`a2bii-req-pending-other-reason`).
+`requested_at` reproduces the working item; and this worktree is the witness's requester (its root,
+git dir and branch are the witness's). A pending request with another reason is not this call's, and
+both sides refuse it (`a2bii-req-pending-other-reason`); the same state copied into a second linked
+worktree is not that worktree's request, and both sides refuse it (`a2bii-req-pending-other-worktree`).
+
+The recovered commit is of the bytes that were verified: the recogniser keeps them, and the step, under
+the state lock, adopts the write only while the file still holds exactly those bytes, then checks that
+the staged blob after `git add` is the hash of them; otherwise it refuses (`PendingRequestChanged`),
+puts the index entry back and commits nothing. The recognition runs under the lifecycle lock, which the
+step then releases, so the commit's binding is the bytes check rather than a longer lock: the entry
+point takes the lifecycle lock itself, ahead of the state lock, and the lock order of
+`step-conventions.md` forbids taking it inside the runner that holds the state lock. Recovery applies
+only while `HEAD` is unchanged: the rebuilt `amendment_base_commit` is `HEAD`, so a request left
+pending across any other commit falls back to the frozen `AmendmentInFlightError` on both sides.
 
 ## Cases
 
-145 cases (`a2bii-*`), written by `rust/parity/tools/a2bii/gen_cases.py` (with slices A2a's and
+150 cases (`a2bii-*`), written by `rust/parity/tools/a2bii/gen_cases.py` (with slices A2a's and
 A2b-i's helpers) from thirteen lifecycle states of slices P9c and P9d (`BASES`), all recorded with
-`env -u TMPDIR`; `parity.py both` over them: 141 PASS, 4 DIVERGED (the four cases above).
+`env -u TMPDIR`; `parity.py both` over them: 146 PASS, 4 DIVERGED (the four cases above).
 
 | step | cases | what |
 | --- | --- | --- |
 | `review context` | 22 | bound rounds under human and automatic gates, a second round (the counter, the prior feedback, CHANGES_SINCE_REVIEW.md), the counter null, malformed and absent, the advisory, a legacy ready item; every refusal the fixtures reach (three wrong phases, two governing versions, no manifest, REJECTED, drift, a moved HEAD, row 4d); item resolution |
-| `review record-local` | 25 | APPROVE (human, automatic with and without the model line, with an Optional finding, a second round, in place, `--work-item`), REVISE (Blocking, Important), BLOCK; the three malformed shapes, no or an unknown Status, a wrong phase, REJECTED, drift; the ownership guard (a foreign scoped file, the terminal-owner relaxation, an absent owner); the store refused in `before_publish`; argv |
+| `review record-local` | 27 | APPROVE (human, automatic with and without the model line, with an Optional finding, a second round, in place, `--work-item`), REVISE (Blocking, Important), BLOCK; the three malformed shapes, no or an unknown Status, a wrong phase, REJECTED, drift; the ownership guard (a foreign scoped file, the terminal-owner relaxation, an absent owner); the store refused in `before_publish`; argv |
 | `review ingest-manual` | 26 | APPROVE, REVISE, BLOCK, a stated round, a 2.1 item, no bundle id, an automatic gate (admitted, the same family, no model line), `--verdict-file`, `--run-ref`; the missing file and every header, shape, binding, phase, version, duplicate and REJECTED refusal the fixtures reach; a `"1"` item on both rows; `on_failure` |
 | `review apply-check` | 14 | row 10 (2.2, 2.1), row 11, BLOCK and APPROVE, the durable and content mismatches, a manifest naming another item, a `"1"` item (current, another bundle, a missing field), no feedback, REJECTED; argv |
-| `amendment request` | 43 | IMPLEMENTING, SELF_REVIEWING, `"1"`, automatic, installed, attribution, the lock scope at the commit; every guard failure; the journal (this item, another, unreadable); every refusal of `request_plan_amendment`; the seven lifecycle refusals (the resolution conflict on both the lagging and the predicate path, and the write's own stale check); exit 4; the four OQ2 cases and the pending request that is not this call's; argv and item resolution |
+| `amendment request` | 46 | IMPLEMENTING, SELF_REVIEWING, `"1"`, automatic, installed, attribution, the lock scope at the commit; every guard failure; the journal (this item, another, unreadable); every refusal of `request_plan_amendment`; the seven lifecycle refusals (the resolution conflict on both the lagging and the predicate path, and the write's own stale check); exit 4; the four OQ2 cases the pending request that is not this call's (another reason, another worktree), an open journal at a wrong phase and an outstanding claim; argv and item resolution |
 | `amendment clear-witness` | 10 | cleared, then a request goes through; a wrong or stale literal; no, a `NONE` or a `RESOLVING` witness; a live witness; a torn one; argv |
 | `amendment clear-resolution` | 5 | cleared; a wrong literal; an `OPEN` witness; none; argv |
 

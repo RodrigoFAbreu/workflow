@@ -35,7 +35,7 @@ headings, one level up. In the order the slices were written:
 - [Slice FG2: the changes since review and the stage baseline reader](fg2.md)
 - [Slice A2b-i: the plan authoring steps](a2b.md)
 - [Slice FG3: the fingerprint command line, `workflow fingerprint`](fg3.md)
-- [Slice A2b-ii: the plan review and amendment steps](a2b-ii.md)
+- [Slice A2b-ii: the plan review and amendment steps](a2bii.md)
 
 ## Adding a slice
 
@@ -82,7 +82,7 @@ The step slices of the `workflow` command line, each with its own three files
 | Slice | Wrapper module | Defects file | Record |
 | --- | --- | --- | --- |
 | A2a | `wrappers/a2a.py` | `defects/a2a.toml` | `protocol/a2a.md`, and the frozen `protocol/step-conventions.md` |
-| A2b | `wrappers/a2b.py` | `defects/a2b.toml` | `protocol/a2b.md` |
+| A2b (A2b-i; A2b-ii shares its defects file) | `wrappers/a2b.py` | `defects/a2b.toml` | `protocol/a2b.md` (A2b-i), `protocol/a2bii.md` (A2b-ii) |
 | A2b2 | `wrappers/a2b2.py` | `defects/a2b2.toml` | `protocol/a2b2.md` |
 | A2c | `wrappers/a2c.py` | `defects/a2c.toml` | `protocol/a2c.md` |
 | A2d | `wrappers/a2d.py` | `defects/a2d.toml` | `protocol/a2d.md` |
