@@ -74,7 +74,7 @@ fn item_get(item: &Value, key: &str) -> Value {
 
 /// approve-review step 0: a `governing_workflow_version` other than "1", "2.1", "2.2" is refused,
 /// naming it.
-fn check_governing_version(ctx: &Ctx<'_>) -> S<()> {
+pub(crate) fn check_governing_version(ctx: &Ctx<'_>) -> S<()> {
     let gv = item_get(ctx.work_item(), "governing_workflow_version");
     if !matches!(&gv, Value::String(v) if GOVERNING_VERSIONS.contains(&v.as_str())) {
         return Err(refusal(

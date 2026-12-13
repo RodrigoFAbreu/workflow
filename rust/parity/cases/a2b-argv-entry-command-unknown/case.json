@@ -1,0 +1,29 @@
+{
+  "id": "a2b-argv-entry-command-unknown",
+  "kind": "cli",
+  "description": "a --command that is not one of the two bodies",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "plan",
+      "entry",
+      "--command",
+      "review-plan"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "plan",
+      "entry",
+      "--command",
+      "review-plan"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

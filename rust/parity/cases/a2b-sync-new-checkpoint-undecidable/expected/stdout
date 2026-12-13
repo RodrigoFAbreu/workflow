@@ -1,0 +1,22 @@
+{
+  "commit": null,
+  "evidence": {
+    "checkpoint_id": "CP3",
+    "examined_commits": 4,
+    "reference_unresolvable": false,
+    "route": "undecidable",
+    "state_rel_path": "docs/ai-workflow/WORKFLOW_STATE.json",
+    "undecidable_commits": [
+      {
+        "commit": "eb842be7699564279ee153b2d5aa43384c1b27c2",
+        "failure_class": "state document unparseable"
+      }
+    ],
+    "work_item_id": "wi"
+  },
+  "message": "the identity reference for 'wi'/'CP3' is undecidable at 1 commit(s) -- neither observed nor provably never observed; authorize_identity_reference_gap is the one explicit, evidence-bound escape",
+  "ok": false,
+  "refusal": "IdentityReferenceUndecidableError",
+  "state_changed": false,
+  "step": "plan sync-registry"
+}

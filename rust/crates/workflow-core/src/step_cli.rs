@@ -97,6 +97,24 @@ impl Opt {
             choices: Some(choices),
         }
     }
+    /// A required option that admits any value.
+    pub const fn required_any(name: &'static str) -> Self {
+        Opt {
+            name,
+            required: true,
+            repeat: false,
+            choices: None,
+        }
+    }
+    /// An optional option that admits only `choices`.
+    pub const fn choice(name: &'static str, choices: &'static [&'static str]) -> Self {
+        Opt {
+            name,
+            required: false,
+            repeat: false,
+            choices: Some(choices),
+        }
+    }
     pub const fn repeated(name: &'static str) -> Self {
         Opt {
             name,
@@ -244,7 +262,10 @@ impl StepDef {
 
 /// Every step of this build, slice by slice.
 pub fn steps() -> Vec<&'static StepDef> {
-    crate::step_a2a::STEPS.iter().collect()
+    crate::step_a2a::STEPS
+        .iter()
+        .chain(crate::step_a2b::STEPS.iter())
+        .collect()
 }
 
 fn find_step(noun: &str, verb: &str) -> Option<&'static StepDef> {
@@ -639,9 +660,12 @@ pub fn run(seams: &StepSeams<'_>, args: Vec<OsString>, cwd: Option<&Path>) -> St
             body.insert("ok".into(), Value::Bool(true));
             body.insert("step".into(), Value::String(name));
             body.insert("result".into(), Value::String(done.result.to_owned()));
+            // a step that is not item-scoped may still name the item it acted on (the
+            // argument), as the reference step sets `ctx.work_item_id`
+            let named = call.step.item || !ctx.work_item_source.is_empty();
             body.insert(
                 "work_item_id".into(),
-                if call.step.item {
+                if named {
                     Value::String(ctx.work_item_id.clone())
                 } else {
                     Value::Null
@@ -649,7 +673,7 @@ pub fn run(seams: &StepSeams<'_>, args: Vec<OsString>, cwd: Option<&Path>) -> St
             );
             body.insert(
                 "work_item_source".into(),
-                if call.step.item {
+                if named {
                     Value::String(ctx.work_item_source.to_owned())
                 } else {
                     Value::Null
