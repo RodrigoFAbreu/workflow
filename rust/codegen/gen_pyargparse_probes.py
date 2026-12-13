@@ -11,7 +11,9 @@ every outcome: the namespace and extras, or stdout, stderr and the exit status, 
 the `_ArgumentError` that the protocol's `error()` override raises. Synthetic parsers built with
 the same `argparse` cover the general features neither CLI exercises with every value (short
 options, `required=True` options, non-required groups, `allow_abbrev=False`, Unicode and hyphen
-text in the help formatter); `textwrap` and `_colorize.can_colorize` get probes of their own.
+text in the help formatter) and the features of `workflow_fingerprint.py`'s parser (slice FG3:
+one `nargs='?'` positional, `store_true`, `choices`, a string `default`, an integer `nargs` with a
+tuple `metavar`); `textwrap` and `_colorize.can_colorize` get probes of their own.
 
 The Rust test (`tests/pyargparse_probes.rs`) builds each parser from its spec with the
 `pyargparse` builder and compares every probe byte for byte.
@@ -121,6 +123,7 @@ def spec_of(p, *, sub=False):
     assert p.description is None or "%(prog)" not in p.description
     groups = p._mutually_exclusive_groups
     arguments = []
+    arguments_seen = []
     subparsers = None
     actions = list(p._actions)
     if p.add_help:
@@ -144,18 +147,40 @@ def spec_of(p, *, sub=False):
                 parsers.append([name, spec_of(child, sub=True)])
             subparsers = {"dest": a.dest, "required": a.required, "parsers": parsers}
             continue
-        assert type(a) is argparse._StoreAction, type(a)
-        assert a.option_strings, "positionals other than subparsers are unsupported"
-        assert a in p._optionals._group_actions
-        assert a.nargs is None and a.const is None and a.default is None and a.choices is None
         assert a.help is None or "%" not in a.help
-        inferred = next((s for s in a.option_strings if s.startswith("--")), a.option_strings[0])
-        assert a.dest == inferred.lstrip("-").replace("-", "_"), "an explicit dest is unsupported"
         member = [i for i, g in enumerate(groups) if a in g._group_actions]
-        arguments.append({
+        if type(a) is argparse._StoreTrueAction:
+            assert a.option_strings and a.metavar is None and a.choices is None and not a.required
+            assert a.nargs == 0 and a.const is True and a.default is False and a.type is None
+            kind, nargs = "store_true", None
+        else:
+            assert type(a) is argparse._StoreAction, type(a)
+            assert a.const is None
+            assert a.nargs is None or a.nargs == "?" or (type(a.nargs) is int and a.nargs >= 1)
+            assert a.nargs != "?" or not a.option_strings, "nargs='?' on the positional only"
+            assert a.default is None or (type(a.default) is str and a.type is None)
+            assert a.choices is None or (type(a.choices) is list and a.type is None
+                                         and all(type(c) is str for c in a.choices))
+            assert type(a.metavar) is not tuple or a.nargs == len(a.metavar)
+            kind, nargs = "store", a.nargs
+        if not a.option_strings:
+            assert a in p._positionals._group_actions and not member and a.nargs == "?"
+            assert a.metavar is None and not any(not b.option_strings for b in arguments_seen)
+            arguments_seen.append(a)
+        else:
+            assert a in p._optionals._group_actions
+            inferred = next((s for s in a.option_strings if s.startswith("--")), a.option_strings[0])
+            assert a.dest == inferred.lstrip("-").replace("-", "_"), "an explicit dest is unsupported"
+        spec = {
             "option_strings": a.option_strings, "type": _type_name(a.type), "required": a.required,
             "metavar": a.metavar, "help": a.help, "group": member[0] if member else None,
-        })
+        }
+        if kind != "store" or nargs is not None or a.default is not None or a.choices is not None \
+                or not a.option_strings or type(a.metavar) is tuple:
+            spec.update({"kind": kind, "nargs": nargs, "default": a.default, "choices": a.choices,
+                         "dest": a.dest, "metavar": list(a.metavar) if type(a.metavar) is tuple
+                         else a.metavar})
+        arguments.append(spec)
     if subparsers is not None:
         assert not p.add_help and type(p) is wp._Parser, "a parser with subparsers must raise"
     return {
@@ -228,6 +253,30 @@ def synthetic():
     q.add_argument("-z")
     sub.add_parser("stop")
     out["syn_raise"] = p
+
+    # Slice FG3: the features of workflow_fingerprint.py's parser, with texts of its shape.
+    p = argparse.ArgumentParser(prog="workflow_fingerprint.py", description=TEXT_MIX)
+    p.add_argument("base", nargs="?", default=None, help="base commit/ref override -- " + TEXT_LONG_WORDS)
+    p.add_argument("--write-manifest", action="store_true", help="write MANIFEST.md")
+    p.add_argument("--work-item-id", default=None, help="work item to resolve")
+    p.add_argument("--rebind", action="store_true")
+    p.add_argument("--stage", choices=["plan", "implementation"], default="plan", help=TEXT_MIX)
+    p.add_argument("--finalize-bundle", nargs=2, metavar=("BUNDLE_DIR", "ARCHIVE_PATH"), help="close")
+    p.add_argument("--generation-stage", choices=["plan", "implementation", "post-fix", "functional-review"],
+                   default="plan")
+    p.add_argument("--resolve-feedback-path", metavar="WORK_ITEM_ID", default=None)
+    p.add_argument("--one", nargs=1)
+    p.add_argument("-s", action="store_true")
+    p.add_argument("-p", nargs=2)
+    out["syn_fg"] = p
+
+    # A positional with a default and choices, and no optionals but help.
+    p = argparse.ArgumentParser(prog="pos", add_help=False)
+    p.add_argument("where", nargs="?", default="here", choices=["here", "there", "x y"])
+    out["syn_pos"] = p
+    p = argparse.ArgumentParser(prog="pos-help-and-a-long-program-name")
+    p.add_argument("target", nargs="?", help="the target")
+    out["syn_pos_help"] = p
     return out
 
 
@@ -239,7 +288,9 @@ def enc(v):
     if v is None:
         return None
     if isinstance(v, bool):
-        raise AssertionError("bool value")
+        return {"bool": v}
+    if isinstance(v, list):
+        return {"list": [enc(x) for x in v]}
     if isinstance(v, int):
         return {"int": str(v)}
     if isinstance(v, str):
@@ -376,6 +427,13 @@ SYN_POOLS = {
     "syn_raise": ["--opt", "--op", "-n", "-n1", "-n=x", "1", "x", "go", "stop", "--fast-mode",
                   "--fast-lane", "--fast", "--fast-l", "-z", "-zq", "--", "-h", "-1", "--opt=go", "-5", "-5x",
                   "-6", "-.5", "-5=1"],
+    "syn_fg": ["abc", "def", "--", "--write-manifest", "--write", "--w", "--work-item-id", "--work", "x",
+               "--rebind", "--re", "--stage", "--st", "--sta", "plan", "implementation", "impl", "bogus",
+               "--finalize-bundle", "--fin", "a", "b", "--generation-stage", "--gen", "post-fix",
+               "--staging-token", "--resolve-feedback-path", "--res", "--one", "-s", "-p", "-sp", "-ps",
+               "-h", "--help", "-", "", "-1", "--stage=plan", "--rebind=", "--one=a", "-sx"],
+    "syn_pos": ["here", "there", "x y", "--", "-x", "-1", "", "nowhere"],
+    "syn_pos_help": ["t", "u", "--", "-h", "--h", "-x", "--help"],
 }
 
 
@@ -393,6 +451,20 @@ SYN_HAND = {
     "syn_raise": [["go", "--fast-lane", "l"], ["--opt", "o", "-n", "3", "-5", "5", "stop"], ["-5", "-6"],
                   ["-n", "-6"], ["-n=-6", "go", "--fast-lane=x", "--fast-mode", "m", "-z", "q"],
                   ["go", "--fast", "x"], ["go"], ["stop", "go"], [], ["-n", "x"], ["--opt"]],
+    "syn_fg": [[], ["abc"], ["abc", "def"], ["--write-manifest", "abc", "--work-item-id", "x"],
+               ["--work-item-id", "x", "abc"], ["--", "--x"], ["abc", "--", "def"], ["--", "abc"],
+               ["--stage", "bogus"], ["--stage", "impl"], ["--stage=implementation"], ["--finalize-bundle", "a"],
+               ["--finalize-bundle", "a", "b"], ["--finalize-bundle", "--rebind", "b"], ["--finalize-bundle=a"],
+               ["--finalize-bundle", "a", "--"], ["--rebind=x"], ["--rebind="], ["-sx"], ["-s=x"], ["-ss"],
+               ["-sp", "a", "b"], ["-pa", "b"], ["-p", "a"], ["--one", "a"], ["--one"], ["--one=a"],
+               ["--w"], ["--wr"], ["--st", "plan"], ["--sta", "plan"], ["--stagi"], ["--g", "x"],
+               ["--generation-stage", "post-fix", "--finalize-bundle", "d", "a"], ["-"], [""], ["--", ""],
+               ["abc", "--rebind", "def"], ["--rebind", "--", "abc"], ["--", "abc", "--rebind"],
+               ["-1"], ["--", "-1"], ["abc", "--stage"], ["--resolve-feedback-path", "x", "y"],
+               ["--work-item-id", "--", "x"], ["-h", "abc"], ["--rebind", "-h"]],
+    "syn_pos": [[], ["here"], ["there"], ["x y"], ["nowhere"], ["--"], ["--", "there"], ["here", "x"],
+                ["-x"], ["--", "-x"], ["-1"], [""]],
+    "syn_pos_help": [[], ["t"], ["-h"], ["t", "u"], ["--", "-h"], ["--x"]],
 }
 
 
@@ -459,9 +531,17 @@ def probes(parsers):
     for name, pool in SYN_POOLS.items():
         for i, argv in enumerate(random_argvs(pool, 600, 10 + len(name))):
             add(name, "known" if i % 3 == 0 else "args", argv, rng.choice(["80", "30", "200", "5"]))
-    for name in ("syn_exit", "syn_long"):
+    for name in ("syn_exit", "syn_long", "syn_fg", "syn_pos_help"):
         for width in range(1, 201, 3):
             add(name, "args", ["-h"], str(width))
+    for name in ("syn_fg", "syn_pos", "syn_pos_help"):
+        for width in range(1, 201, 5):
+            add(name, "args", ["--bogus"], str(width))
+    for prog in PROGS:
+        for width in range(1, 201, 9):
+            add("syn_fg", "args", ["-h"], str(width), prog)
+            add("syn_fg", "args", ["--bogus"], str(width), prog)
+    parsers["syn_fg"].prog = "workflow_fingerprint.py"  # `run` leaves the last prog set
     for width in range(1, 121, 7):
         add("syn_noabbrev", "args", ["--bogus"], str(width))
         add("syn_exit", "args", [], str(width))
@@ -480,9 +560,12 @@ def probes(parsers):
             add("state", "args", ["-h"], str(width), prog, colour=True)
     for columns in COLUMN_VALUES:
         add("state", "args", ["-h"], columns, STATE_PROG, colour=True)
-    for name in ("syn_exit", "syn_long"):
+    for name in ("syn_exit", "syn_long", "syn_fg", "syn_pos_help"):
         for width in range(1, 201, 3):
             add(name, "args", ["-h"], str(width), colour=True)
+    for name in ("syn_fg", "syn_pos", "syn_pos_help"):
+        for width in range(1, 201, 5):
+            add(name, "args", ["--bogus"], str(width), colour=True)
     for width in range(1, 121, 7):
         add("syn_noabbrev", "args", ["--bogus"], str(width), colour=True)
         add("syn_exit", "args", [], str(width), colour=True)

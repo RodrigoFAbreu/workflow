@@ -232,3 +232,55 @@ workflow [--repo-root PATH] [--now ISO8601] <noun> <verb> [--option value ...]
   because the envelope would change the recorded bytes of five `wcli-top-*` cases and the help.
   It stays open for the lanes to decide.
 
+
+## Slice FG3: `workflow fingerprint`
+
+```
+workflow fingerprint <argv...>    scripts/workflow_fingerprint.py <argv...>
+```
+
+- `fingerprint` is a pass-through word, as `protocol` and `state` are: everything after it goes to
+  the frozen script's own parser, unchanged (`rust/crates/workflow-core/docs/protocol/fg3.md` is
+  the port's record). The word is case-sensitive, and a global option before it is A1's usage error
+  (`unrecognized option "--repo-root"`).
+- **The help and the usage error are unchanged.** `workflow --help` and the `unknown subcommand`
+  message still name `protocol` and `state` only, so the ten `wcli-top-*` cases keep their bytes.
+  The one exception is `wcli-top-reserved-word`, which pinned `workflow fingerprint` as a word of a
+  later slice: it now pins `workflow prepare-review`, the last pass-through word to be wired (slice G2). Listing `fingerprint` (and the later words) in the
+  help is left to the lanes, in one change that re-records the `wcli-top-*` help and usage cases.
+- **`prog`** follows the invocation, as `workflow state`'s does (Q-O3 = A, applied to this word):
+  the last component of `argv[0]` when it ends in `.py` (the launcher,
+  `os.execv(binary, [sys.argv[0], "fingerprint"] + sys.argv[1:])` from
+  `scripts/workflow_fingerprint.py`, prints `workflow_fingerprint.py`), else
+  `workflow fingerprint`. `dispatch::prog_for(argv0, word)` serves both words.
+- **Arguments that are not UTF-8** are refused before the parse, the first one named, with
+  `workflow state`'s text and status 2 (`DIV-NONUTF8-ARGV`, `defects/fg3.toml`), so `-h` with such
+  an argument is the refusal, not the help.
+- **The parser** is `workflow_fingerprint.py`'s, byte for byte: one optional positional `base`,
+  `--write-manifest`, `--work-item-id`, `--rebind`, `--stage {plan,implementation}`,
+  `--derive-plan-stage-document`, `--finalize-bundle BUNDLE_DIR ARCHIVE_PATH`,
+  `--generation-stage {plan,implementation,post-fix,functional-review}`, `--staging-token`,
+  `--resolve-feedback-path WORK_ITEM_ID`, with argparse's abbreviations, `=` forms and `--`. The
+  help and usage are coloured when `_colorize.can_colorize()` would answer true for the process,
+  and wrap at `COLUMNS` as A1's `state` does.
+
+### Exit status
+
+| outcome | status | output |
+|---|---|---|
+| help | 0 | the help on stdout |
+| a parse error | 2 | the usage and `<prog>: error: <message>` on stderr |
+| an argument that is not UTF-8 | 2 | the `DIV-NONUTF8-ARGV` refusal on stderr |
+| `--resolve-feedback-path`, `--derive-plan-stage-document`, `--write-manifest`, the inspection | 0 | their lines on stdout |
+| `--finalize-bundle` (in place or staged) | 0 for `status: ok`, else 1 | `status: ...` and the other keys |
+| `raise SystemExit("error: ...")` | 1 | the message on stderr |
+| an exception escaping `__main__` | 1 | what was printed before it on stdout; `Traceback (most recent call last):` and the exception's last line on stderr |
+| a panic | 1 | nothing on stdout (the guard of slice A1) |
+
+### Parity cases (`fg3-*`)
+
+277 CLI cases (`rust/parity/tools/fg3/gen_cases.py`), listed by group in `protocol/fg3.md`: the
+parser at several widths and colours, every path and its exits, every flag alone and in pairs, the
+launcher form, a removed working directory, and three `DIV-NONUTF8-ARGV` divergences. Their Python
+side is the oracle's script run as `__main__` with the prog the Rust side prints; a `git` wrapper on
+`PATH` fixes the recorded `worktree_root`, which `bundle_id` hashes.

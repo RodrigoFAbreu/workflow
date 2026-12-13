@@ -1,0 +1,38 @@
+{
+  "id": "fg3-parse-ambiguous-d",
+  "kind": "cli",
+  "description": "the parser: ['--d']",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "g=$(command -v git) || exit 97\nmkdir -p \"$HOME/bin\" && cat > \"$HOME/bin/git\" <<EOF\n#!/bin/sh\nif [ \"\\$#\" = 2 ] && [ \"\\$1\" = rev-parse ] && [ \"\\$2\" = --show-toplevel ]; then\n  top=\\$(\"$g\" rev-parse --show-toplevel) || exit \\$?\n  if [ \"\\$(pwd -P)\" = \"\\$top\" ]; then echo /parity/worktree; else printf '%s\\n' \"\\$top\"; fi\n  exit 0\nfi\nexec \"$g\" \"\\$@\"\nEOF\nchmod +x \"$HOME/bin/git\" && PATH=\"$HOME/bin:$PATH\" && export PATH && mkdir -p w && cd w || exit 97\n\"$@\"\ns=$?\nfor d in ../.ai-review/*/current.rejected-*; do\n  [ -e \"$d\" ] || continue\n  h=${d##*-}\n  case \"$h\" in *[!0-9a-f]*) continue;; esac\n  [ \"${#h}\" = 32 ] && mv \"$d\" \"${d%-*}-00000000000000000000000000000000\"\ndone\nexit $s\n",
+      "sh",
+      "{PYTHON}",
+      "-P",
+      "-c",
+      "import os, sys, traceback\nimport __main__\nargv0, script = sys.argv[1], sys.argv[2]\nsys.argv = [argv0] + sys.argv[3:]\nsys.path.insert(0, os.path.dirname(script))\n__main__.__file__ = script\nwith open(script, 'rb') as f:\n    code = compile(f.read(), script, 'exec')\ntry:\n    exec(code, __main__.__dict__)\nexcept Exception as exc:\n    sys.stdout.flush()\n    sys.stderr.write('Traceback (most recent call last):\\n' + traceback.format_exception_only(exc)[-1])\n    sys.exit(1)\n",
+      "workflow fingerprint",
+      "{WF}/scripts/workflow_fingerprint.py",
+      "--d"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "g=$(command -v git) || exit 97\nmkdir -p \"$HOME/bin\" && cat > \"$HOME/bin/git\" <<EOF\n#!/bin/sh\nif [ \"\\$#\" = 2 ] && [ \"\\$1\" = rev-parse ] && [ \"\\$2\" = --show-toplevel ]; then\n  top=\\$(\"$g\" rev-parse --show-toplevel) || exit \\$?\n  if [ \"\\$(pwd -P)\" = \"\\$top\" ]; then echo /parity/worktree; else printf '%s\\n' \"\\$top\"; fi\n  exit 0\nfi\nexec \"$g\" \"\\$@\"\nEOF\nchmod +x \"$HOME/bin/git\" && PATH=\"$HOME/bin:$PATH\" && export PATH && mkdir -p w && cd w || exit 97\n\"$@\"\ns=$?\nfor d in ../.ai-review/*/current.rejected-*; do\n  [ -e \"$d\" ] || continue\n  h=${d##*-}\n  case \"$h\" in *[!0-9a-f]*) continue;; esac\n  [ \"${#h}\" = 32 ] && mv \"$d\" \"${d%-*}-00000000000000000000000000000000\"\ndone\nexit $s\n",
+      "sh",
+      "{RUST_TARGET}/workflow",
+      "fingerprint",
+      "--d"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "py-runtime-exception",
+      "where": "stderr"
+    }
+  ],
+  "runtime_exception_note": "an exception escaping __main__: its traceback's frames name machine paths, so the Python side's runner prints the header and the last line, as the Rust side does"
+}

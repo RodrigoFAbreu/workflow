@@ -1,0 +1,332 @@
+usage: workflow fingerprint
+       [-h]
+       [--write-manifest]
+       [--work-item-id WORK_ITEM_ID]
+       [--rebind]
+       [--stage {plan,implementation}]
+       [--derive-plan-stage-document]
+       [--finalize-bundle BUNDLE_DIR ARCHIVE_PATH]
+       [--generation-stage {plan,implementation,post-fix,functional-review}]
+       [--staging-token STAGING_TOKEN]
+       [--resolve-feedback-path WORK_ITEM_ID]
+       [base]
+
+Compute a
+work item's
+plan-stage
+review_cont
+ent_id/bund
+le_id (D-
+Fingerprint
+-Generaliza
+tion).
+Read-only
+by default
+(OPUS-R18-
+002):
+prints
+identifiers
+and writes
+nothing.
+Pass
+--write-
+manifest to
+(re)generat
+e
+MANIFEST.md
+-- the one
+invocation
+that
+mutates the
+bundle
+directory;
+a reviewer
+inspecting
+a bundle
+should
+never need
+it.
+
+positional arguments:
+  base
+    base
+    commit/ref
+    override
+    (default:
+    the
+    resolved
+    work item's
+    own
+    declared
+    base_commit
+    -- never a
+    literal
+    naming any
+    other item,
+    OPUS-R26-
+    003)
+
+options:
+  -h, --help
+    show this
+    help
+    message and
+    exit
+  --write-manifest
+    write
+    MANIFEST.md
+    (the only
+    invocation
+    that writes
+    anything)
+  --work-item-id WORK_ITEM_ID
+    work item
+    to resolve.
+    For the
+    read-only
+    inspection
+    path,
+    omitted
+    resolves to
+    the live ac
+    tive_work_i
+    tem_id (WOR
+    KFLOW_STATE
+    .json),
+    never a
+    hardcoded
+    literal (OP
+    US-R25-
+    005). For
+    --write-
+    manifest,
+    this
+    argument is
+    required
+    and is
+    never
+    defaulted (
+    OPUS-R28-
+    010).
+  --rebind
+    one-time
+    migration
+    use only:
+    bind an
+    existing,
+    currently-
+    unbound
+    MANIFEST.md
+    to --work-
+    item-id
+    instead of
+    refusing on
+    disagreemen
+    t. Never
+    the
+    ordinary
+    write
+    path's
+    default.
+  --stage {plan,implementation}
+    which
+    manifest to
+    (re)generat
+    e with
+    --write-
+    manifest (G
+    PT-R30-
+    001/002).
+    'plan'
+    (default)
+    is the only
+    mode every
+    existing
+    caller
+    uses. 'impl
+    ementation'
+    requires
+    the
+    positional
+    base
+    argument
+    (no
+    resolved
+    default --
+    the caller
+    always
+    already has
+    it) and
+    anchors rev
+    iew_content
+    _id at the
+    current
+    HEAD,
+    recorded as
+    reviewed_im
+    plementatio
+    n_head.
+  --derive-plan-stage-document
+    WFR-67
+    generator-
+    side stage-
+    document
+    binding,
+    plan-stage-
+    only pre-
+    generation
+    step:
+    captures a
+    private
+    pinned
+    snapshot of
+    every plan-
+    stage
+    protected
+    path and
+    derives bun
+    dle_dir/PLA
+    N.md uncond
+    itionally
+    from it.
+    Must run
+    before any
+    other file
+    under
+    bundle_dir
+    is written;
+    --write-
+    manifest
+    later in
+    the same
+    generation
+    run automat
+    ically
+    consumes
+    the same
+    pin.
+    Requires
+    --work-
+    item-id.
+  --finalize-bundle BUNDLE_DIR ARCHIVE_PATH
+    closing
+    half of one
+    generation
+    run
+    (WFR-67):
+    the pre-
+    existing
+    three-way
+    bundle_id r
+    eproducibil
+    ity check,
+    the plan-
+    stage byte-
+    identity
+    binding
+    check when
+    a pin was
+    captured,
+    REJECTED-
+    marker
+    withdrawal
+    on failure,
+    and
+    REJECTED-
+    marker
+    clearing on
+    success. --
+    generation-
+    stage/--
+    work-item-
+    id select
+    the mode.
+  --generation-stage {plan,implementation,post-fix,functional-review}
+    the bundle
+    stage being
+    finalized
+    with
+    --finalize-
+    bundle
+    (mirrors
+    prepare-ai-
+    review.sh's
+    own $STAGE)
+  --staging-token STAGING_TOKEN
+    workflow-
+    2.6.0 plan-
+    stage
+    staging
+    (D-Plan-
+    Review-
+    Bundle-
+    Binding):
+    with
+    --derive-
+    plan-stage-
+    document,
+    --write-
+    manifest
+    (plan
+    stage) or
+    --finalize-
+    bundle --ge
+    neration-
+    stage plan,
+    act on the
+    staged
+    generation
+    .ai-review/
+    <id>/curren
+    t.staging-
+    <token>/
+    and its .pi
+    n.staging-
+    <token>/
+    instead of
+    the in-
+    place
+    current/
+    and .pin.
+    --finalize-
+    bundle then
+    promotes on
+    success and
+    discards
+    the staging
+    area on
+    failure (no
+    withdrawal,
+    no REJECTED
+    marker).
+  --resolve-feedback-path WORK_ITEM_ID
+    D-Feedback-
+    Layout's
+    machine-
+    readable
+    contract:
+    print one
+    JSON object
+    {work_item_
+    id, layout,
+    feedback_di
+    r, review_f
+    eedback_pat
+    h, function
+    al_review_p
+    ath} for WO
+    RK_ITEM_ID
+    (repo-root-
+    relative
+    POSIX
+    paths;
+    layout is
+    scoped,
+    legacy-
+    scoped or
+    legacy-
+    flat) and
+    exit. Read-
+    only:
+    creates
+    nothing.
