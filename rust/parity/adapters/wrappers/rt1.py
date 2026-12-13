@@ -5,6 +5,7 @@ import hashlib as _hashlib
 import io as _io
 import json as _json
 import os as _os
+import pwd as _pwd
 import socket as _socket
 import subprocess as _subprocess
 from pathlib import Path as _Path
@@ -105,6 +106,14 @@ def _fixture(settings, setup, platform, borrowed=None):
             stack.enter_context(_patch.object(_rt.os, "supports_dir_fd", set()))
         if "home" in settings:
             stack.enter_context(_patch.dict(_os.environ, {"HOME": settings["home"]}))
+        if "nss_home" in settings:
+            user, home = settings["nss_home"]
+            lookup = _pwd.getpwnam
+
+            def getpwnam(name):
+                return _Namespace(pw_dir=home) if name == user else lookup(name)
+
+            stack.enter_context(_patch.object(_pwd, "getpwnam", getpwnam))
         run, resolve = _runner(settings), _resolve
         if borrowed is None:
             yield run, resolve, None

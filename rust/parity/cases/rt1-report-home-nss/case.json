@@ -1,0 +1,29 @@
+{
+  "id": "rt1-report-home-nss",
+  "kind": "function",
+  "description": "home-nss",
+  "function": {
+    "python": "parity_wrappers.rt1_report",
+    "rust_op": "rt1.report",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "~rt1-nss-fixture-80f23e71/archives"
+  ],
+  "kwargs": {
+    "now": 1767225600000000,
+    "settings": {
+      "nss_home": [
+        "rt1-nss-fixture-80f23e71",
+        "nss-home"
+      ]
+    }
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "defect": "DIV-RT1-NSS-HOME"
+}

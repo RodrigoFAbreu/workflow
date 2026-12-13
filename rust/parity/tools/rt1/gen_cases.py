@@ -119,6 +119,10 @@ for name, directory in (("dot", "."), ("dot-dot", "..")):
     report("project-" + name, settings={"origin": {"stdout": "https://github.com/owner/" + directory}})
 report("unknown-home", archive="~rt1-no-such-user-031")
 report("home-default", archive="~/archives", settings={"home": "home"})
+report("home-empty", archive="~/rt1-empty-home-archives", settings={"home": ""})
+NSS_USER = "rt1-nss-fixture-80f23e71"
+report("home-nss", archive=f"~{NSS_USER}/archives",
+       settings={"nss_home": [NSS_USER, "nss-home"]}, defect="DIV-RT1-NSS-HOME")
 report("normalized", root="././", archive="./archives///.")
 report("review-root-file", files={".ai-review": "file"})
 report("review-root-link", files={"else/file": "x"}, setup=[{"symlink": ".ai-review", "to": "else"}])
@@ -323,8 +327,11 @@ cli("nonutf8-help", "-h", "\udcff", defect="DIV-NONUTF8-ARGV")
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cases-dir", type=Path, default=PARITY / "cases")
-    dest = parser.parse_args().cases_dir
-    for cid, (case, files) in CASES.items():
+    parser.add_argument("ids", nargs="*", metavar="CASE")
+    args = parser.parse_args()
+    dest = args.cases_dir
+    for cid in args.ids or CASES:
+        case, files = CASES[cid]
         folder = dest / cid
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "case.json").write_text(json.dumps(case, indent=2, ensure_ascii=case["kind"] == "cli") + "\n", encoding="utf-8")
@@ -335,7 +342,7 @@ def main():
                 if path.is_symlink():
                     path.unlink()
             store_tree(root, files)
-    print(f"{len(CASES)} cases")
+    print(f"{len(args.ids or CASES)} cases")
 
 
 if __name__ == "__main__":

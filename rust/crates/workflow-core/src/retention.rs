@@ -1,7 +1,6 @@
 //! The read-only retention report from the frozen workflow_retention.py.
 
 mod cli;
-#[allow(unsafe_code)]
 mod walk;
 
 pub use cli::{render_text, report_command, size, CommandOutput};
@@ -10,7 +9,7 @@ pub use walk::{open_review_root, ReadErrors};
 use std::collections::{BTreeMap, HashMap};
 use std::fmt;
 use std::fs;
-use std::os::unix::ffi::OsStrExt;
+use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 
@@ -368,6 +367,17 @@ struct Merged {
     facts: Value,
 }
 
+fn named_home(user: &str) -> Option<PathBuf> {
+    let passwd = fs::read("/etc/passwd").ok()?;
+    passwd.split(|&byte| byte == b'\n').find_map(|line| {
+        let fields: Vec<_> = line.split(|&byte| byte == b':').collect();
+        let [name, _, _, _, _, home, _] = fields.as_slice() else {
+            return None;
+        };
+        (*name == user.as_bytes()).then(|| std::ffi::OsString::from_vec(home.to_vec()).into())
+    })
+}
+
 fn expanduser(path: &Path, context: &ReportContext<'_>) -> Result<PathBuf, Error> {
     let text = path_text(path);
     let first = text.split('/').next().unwrap_or("");
@@ -380,9 +390,9 @@ fn expanduser(path: &Path, context: &ReportContext<'_>) -> Result<PathBuf, Error
             .environ
             .get("HOME")
             .map(PathBuf::from)
-            .or_else(|| walk::user_home(user))
+            .or_else(std::env::home_dir)
     } else {
-        walk::user_home(user)
+        named_home(user)
     };
     home.map(|home| {
         if let Some((_, rest)) = text.split_once('/') {

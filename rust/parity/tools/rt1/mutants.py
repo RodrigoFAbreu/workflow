@@ -12,6 +12,9 @@ SRC = ROOT / "rust/crates/workflow-core/src"
 R = "retention.rs"
 W = "retention/walk.rs"
 C = "retention/cli.rs"
+UNIT_PINS = {
+    "proc-missing-is-absent": "retention::walk::tests::missing_proc_descriptor_is_unreadable",
+}
 MUTANTS = [
     ("approval-precedence", R, '&& py_truthy(&approval["approved_review_content_id"])', "",
      ["anchor-approval-empty-id", "anchor-approval-empty-head"]),
@@ -33,8 +36,15 @@ MUTANTS = [
      ["report-full", "main-full-json"]),
     ("present-archive-type", R, "Ok(info) if info.is_file() => {", "Ok(info) if !info.is_dir() => {",
      ["archive-link", "report-full"]),
-    ("root-link", W, ".custom_flags(O_DIRECTORY | O_NOFOLLOW)", ".custom_flags(O_DIRECTORY)",
+    ("root-link", W, "O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC", "O_DIRECTORY | O_CLOEXEC",
      ["report-review-root-link"]),
+    ("root-requires-directory", W, "O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC", "O_NOFOLLOW | O_CLOEXEC",
+     ["report-review-root-file"]),
+    ("proc-stat-follows-links", W, "        fs::symlink_metadata(path)\n", "        fs::metadata(path)\n",
+     ["report-full", "main-full-json"]),
+    ("proc-missing-is-absent", W, "            unreadable(self.errors, self.root, &error);\n"
+     "            self.complete = false;\n            return;",
+     "            let _ = error;\n            return;", []),
     ("special-files", W, "Ok(info) if info.is_file() => {", "Ok(info) if !info.is_dir() => {",
      ["report-full", "main-full-text"]),
     ("partial-folder", C, 'let complete = folder["complete"] != false;', 'let complete = true;',
@@ -66,6 +76,23 @@ def main():
             assert original.count(old) == 1, (label, original.count(old))
             try:
                 path.write_text(original.replace(old, new, 1))
+                if label in UNIT_PINS:
+                    pin = UNIT_PINS[label]
+                    checked = subprocess.run(
+                        ["cargo", "test", "--locked", "--offline", "-p", "workflow-core",
+                         "--lib", pin, "--", "--exact"],
+                        cwd=ROOT / "rust", env=env, capture_output=True, text=True)
+                    if checked.returncode == 0:
+                        if f"test {pin} ... ok" not in checked.stdout:
+                            raise RuntimeError(f"{label}: unit pin did not run")
+                        failures = []
+                    elif f"test {pin} ... FAILED" in checked.stdout:
+                        failures = [pin]
+                    else:
+                        raise RuntimeError(f"{label}:\n{checked.stdout}\n{checked.stderr}")
+                    results[label] = failures
+                    print(f"{label}: {len(failures)} kill(s) {', '.join(failures)}", flush=True)
+                    continue
                 compiled = subprocess.run(build, cwd=ROOT / "rust", env=env, capture_output=True, text=True)
                 if compiled.returncode:
                     raise RuntimeError(f"{label} did not compile:\n{compiled.stderr}")
