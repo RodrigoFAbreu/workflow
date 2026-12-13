@@ -36,7 +36,7 @@ def put(helper, scenario, args, *, files=None, repo=None, defect=None,
             "rust": ["{RUST_TARGET}/workflow", "generator", helper, *args],
         },
     }
-    if env and ({"PARITY_G1_SUBDIR", "PARITY_G1_GIT_DIFF_OPTS"} & env.keys()):
+    if helper == "plan-changes" or env and ({"PARITY_G1_SUBDIR", "PARITY_G1_GIT_DIFF_OPTS"} & env.keys()):
         spec["argv"]["rust"][:0] = ["{PYTHON}", "{PARITY}/adapters/g1/fixture_exec.py"]
     if files:
         spec["cwd_tree"] = True

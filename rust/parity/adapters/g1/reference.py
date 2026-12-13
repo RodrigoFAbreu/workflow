@@ -98,6 +98,8 @@ def stable_trace_paths(stderr, cwd):
 
 def run(frozen_call, helper, args, execute=subprocess.run):
     env = os.environ.copy()
+    if helper == "plan-changes":
+        env["TMPDIR"] = env["HOME"]
     path = Path(frozen_call)
     os.environ[ORACLE_HANDOFF] = str(path.parent)
     frozen = frozen_scripts()
