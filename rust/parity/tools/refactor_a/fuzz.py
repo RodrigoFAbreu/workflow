@@ -10,7 +10,9 @@ Usage: fuzz.py SHIM WORKDIR SEED COUNT"""
 import json, os, pathlib, random, subprocess, sys
 
 WT = pathlib.Path(__file__).resolve().parents[4]
-sys.path.insert(0, str(WT / "scripts"))
+sys.path.append(str(WT / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
+sys.path.insert(0, str(frozen_scripts()))
 import workflow_state  # noqa: E402
 
 REFUSAL = ("(D-006", "(D-007)", "(D-011)")

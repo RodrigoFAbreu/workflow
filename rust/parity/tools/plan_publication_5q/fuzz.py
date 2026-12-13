@@ -11,14 +11,16 @@ mirrors and state revisions of every type. The arguments: review content ids fro
 values, their near misses (case, length, padding, a trailing newline or CRLF, separators, lookalike
 digits and letters, a prefix) and wrong types; revisions of every type. Nesting stays below the
 writer's limit (the `DIV-NESTING` pins); no float is drawn (`DIV-FLOAT`). Needs the debug shim
-(`cargo build`, or PARITY_RUST_TARGET); reads the installed `scripts/` of this checkout. Prints the
+(`cargo build`, or PARITY_RUST_TARGET); reads the frozen `scripts/` (the parity oracle). Prints the
 mismatch count and the outcome kinds; N is at most 20,000; wrap the run in `timeout` and the D-013 cap,
 with TMPDIR outside the repository.
 Usage: fuzz.py FAMILY N SEED   (FAMILY: publish twostage noop)"""
 import copy, json, os, pathlib, random, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 REPO = pathlib.Path(__file__).resolve().parents[4]
-sys.path[:0] = [str(REPO / "scripts"), str(REPO / "rust/parity/adapters")]
+sys.path.append(str(REPO / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
+sys.path[:0] = [str(frozen_scripts()), str(REPO / "rust/parity/adapters")]
 sys.dont_write_bytecode = True
 import workflow_state as ws
 import parity_wrappers as w

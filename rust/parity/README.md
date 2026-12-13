@@ -677,9 +677,20 @@ with `CI=true` reject this setting. In oracle mode the fingerprint's
 `oracle_scripts` field is the pinned tree digest, which `ensure()` has
 verified against the extracted tree before any case runs.
 
-The `rust/codegen/` generators and the `workflow-core` regeneration and
-cross-language tests read the repository's installed `scripts/`. A change
-there selects those Rust crate checks and their dependents. It selects zero
+Every other reader of the frozen Python uses the same tree through
+`oracle.frozen_scripts()` (`python3 rust/parity/oracle.py scripts-dir` prints
+it): the reference steps (`tools/steps/step.py`), the `rust/codegen/`
+generators, the `workflow-core` regeneration and cross-language tests
+(`crates/workflow-core/tests/frozen/mod.rs`), the coverage ledger and the
+authoring tools under `tools/`. It honours `PARITY_PYTHON_TREE=repo` and its
+CI refusal and turns bytecode writing off, since a `__pycache__` in the oracle
+tree would fail its digest. The step cases run in a hermetic environment with
+no cache root, so the harness hands them the resolved directory in
+`PARITY_FROZEN_SCRIPTS`, which the child verifies again. Installing a newer
+Workflow release in this repository therefore changes no parity result,
+generated file or Rust test; `test_frozen_readers.py` fails when a direct read
+of the installed tree comes back. A change to `scripts/` still selects the
+Rust crate checks above and their dependents. It selects zero
 cases in `parity.py changed` on its own. The Rust CI shards still run `check`
 against the recorded outputs, and the recording stamps control which cases
 also run `both`. A change to the oracle pin selects every case for live parity.

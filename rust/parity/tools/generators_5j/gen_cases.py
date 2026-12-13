@@ -2,13 +2,15 @@
 """Writes the `ps5j-*` function cases of slice 5j (the config transforms, the registry and mapping
 generators and the artifact-declaration template of `workflow_state.py`) into CASESDIR: `case.json`
 and, for the cases that read a working tree, its `input/`; `parity.py record` writes `expected/`.
-Deterministic: the same inputs give byte-identical cases. It reads the installed `scripts/` for the
+Deterministic: the same inputs give byte-identical cases. It reads the frozen `scripts/` for the
 generated declarations used as fixtures and nothing else.
 Usage: gen_cases.py CASESDIR [PINS_FILE]   (PINS_FILE: `<case id> <register id>` per line, for register_pins.py)"""
 import itertools, json, pathlib, shutil, sys
 
 REPO = pathlib.Path(__file__).resolve().parents[4]
-sys.path[:0] = [str(REPO / "scripts")]
+sys.path.append(str(REPO / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
+sys.path[:0] = [str(frozen_scripts())]
 sys.dont_write_bytecode = True
 import workflow_state as ws
 

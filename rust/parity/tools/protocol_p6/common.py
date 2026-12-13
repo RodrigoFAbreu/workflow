@@ -7,9 +7,11 @@ from pathlib import Path
 import sys
 
 REPO = Path(__file__).resolve().parents[4]
+sys.path.append(str(REPO / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
 PARITY = REPO / "rust/parity"
 sys.dont_write_bytecode = True
-sys.path[:0] = [str(REPO / "scripts"), str(PARITY), str(PARITY / "adapters")]
+sys.path[:0] = [str(frozen_scripts()), str(PARITY), str(PARITY / "adapters")]
 
 import parity as harness
 import parity_wrappers as wrappers

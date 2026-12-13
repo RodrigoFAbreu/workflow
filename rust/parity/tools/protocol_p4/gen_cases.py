@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the `protocol-p4-*` function cases of slice P4 (`case.json` and, where a case reads a tree,
 its `input/`) into OUTDIR, the full set before the trim; `parity.py record OUTDIR` writes `expected/`.
-Deterministic. WT is the checkout whose installed `scripts/` the cases are built against.
+Deterministic. WT is the checkout whose frozen `scripts/` the cases are built against.
 
 Usage: gen_cases.py WT OUTDIR
 """
@@ -12,8 +12,10 @@ import pathlib
 import sys
 
 WT = pathlib.Path(sys.argv[1]).resolve()
+sys.path.append(str(WT / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
 OUT = pathlib.Path(sys.argv[2])
-sys.path[:0] = [str(WT / "scripts"), str(WT / "rust/parity")]
+sys.path[:0] = [str(frozen_scripts()), str(WT / "rust/parity")]
 sys.dont_write_bytecode = True
 import workflow_state as ws  # noqa: E402
 import workflow_test_harness as h  # noqa: E402

@@ -7,11 +7,13 @@ repo fixture built by the harness's own builder, under the harness's hermetic gi
 the gate-policy caches cleared. Writes {case id: [arcs]} to OUT.json and prints the number of
 distinct arcs of the ported functions and of the helpers; `--report` also prints, for the ported
 functions, every statement line never hit and every branch that never goes one of its two ways.
-Reads the installed `scripts/` of this checkout.
+Reads the frozen `scripts/` (the parity oracle).
 Usage: arcs.py CASESDIR OUT.json [--cases-from FILE] [--report]"""
 import dis, importlib, json, os, pathlib, re, shutil, sys, tempfile
 REPO = pathlib.Path(__file__).resolve().parents[4]
-sys.path[:0] = [str(REPO / "scripts"), str(REPO / "rust/parity/adapters"), str(REPO / "rust/parity")]
+sys.path.append(str(REPO / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
+sys.path[:0] = [str(frozen_scripts()), str(REPO / "rust/parity/adapters"), str(REPO / "rust/parity")]
 sys.dont_write_bytecode = True
 import workflow_state as ws
 import workflow_gate_policy as gp

@@ -14,9 +14,11 @@ import pathlib
 import sys
 
 WT = pathlib.Path(sys.argv[1]).resolve()
+sys.path.append(str(WT / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
 OUT = pathlib.Path(sys.argv[2])
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path[:0] = [str(WT / "scripts"), str(WT / "rust/parity"), str(WT / "rust/parity/adapters"),
+sys.path[:0] = [str(frozen_scripts()), str(WT / "rust/parity"), str(WT / "rust/parity/adapters"),
                 str(HERE.parent / "protocol_p5c")]
 sys.dont_write_bytecode = True
 import fixture as F  # noqa: E402

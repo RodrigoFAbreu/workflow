@@ -22,7 +22,7 @@ A Rust test (`tables::tests`) regenerates both with `--print` and compares them
 to the committed files, so a change to workflow_state.py that is not mirrored
 fails the Rust tests. Python standard library only.
 
-Reads the installed `scripts/`, the tree the parity harness runs (rust/parity/README.md,
+Reads the frozen `scripts/` (`oracle.frozen_scripts()`), the tree the parity harness runs (rust/parity/README.md,
 "Which Python tree").
 """
 import ast
@@ -32,7 +32,11 @@ import sys
 from pathlib import PurePosixPath
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
-SOURCE = REPO / "scripts" / "workflow_state.py"
+sys.path.append(str(REPO / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402
+
+SCRIPTS = frozen_scripts()
+SOURCE = SCRIPTS / "workflow_state.py"
 # The sibling modules whose exception classes the table holds, in emission order (after
 # workflow_state's own namespace): the two workflow_state imports, then workflow_forge,
 # which workflow_gate_policy imports and workflow_state imports inside functions.

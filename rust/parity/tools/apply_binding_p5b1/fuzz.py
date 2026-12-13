@@ -13,13 +13,15 @@ every header line is present, absent or foreign, a `bundle_id:` that is the dire
 stale, foreign `bundle_id:` lines, inner symbolic links, a missing manifest and a bundle directory
 that is a file or a link, extra entries with drawn names (non-ASCII, combining, not UTF-8, nested) and the owner-execute
 bit set at a rate. Needs the debug shim (`cargo build`, or PARITY_RUST_TARGET); reads the
-installed `scripts/` of this checkout. Prints the mismatch count and the outcome kinds; N is at most
+frozen `scripts/` (the parity oracle). Prints the mismatch count and the outcome kinds; N is at most
 20,000; wrap the run in `timeout` and the D-013 cap, with TMPDIR outside the repository.
 Usage: fuzz.py FAMILY N SEED   (FAMILY: applyplan tree)"""
 import copy, json, os, pathlib, random, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 REPO = pathlib.Path(__file__).resolve().parents[4]
-sys.path[:0] = [str(REPO / "scripts"), str(REPO / "rust/parity/adapters")]
+sys.path.append(str(REPO / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
+sys.path[:0] = [str(frozen_scripts()), str(REPO / "rust/parity/adapters")]
 sys.dont_write_bytecode = True
 import workflow_fingerprint as fp  # noqa: E402
 import parity_wrappers as w  # noqa: E402

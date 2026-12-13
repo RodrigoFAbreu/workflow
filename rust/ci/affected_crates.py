@@ -15,8 +15,9 @@ Any changed path under `rust/` that is inside no crate directory and is not
 `.github/workflows/rust.yml`.
 
 Outside `rust/`, a path in `EXTERNAL_INPUTS` affects the crates that read it
-and their path dependents. The installed `scripts/` feed the table generators
-and cross-language tests. Parity `check` covers the corpus when Rust CI runs,
+and their path dependents. The installed `scripts/` select the table generator
+and cross-language tests, which read the pinned oracle (`PARITY_PYTHON_TREE=repo`
+reads `scripts/` locally). Parity `check` covers the corpus when Rust CI runs,
 and `parity.py changed` selects which cases a PR must run live. The published
 oracle pin is under `rust/parity/` and affects every crate and live case.
 
@@ -43,13 +44,13 @@ IGNORED_DIRS = ("rust/docs/",)
 #: (affected_crates_test.py checks that), and a crate named here must exist (`affected`
 #: refuses an unknown one, so a rename cannot silently select nothing).
 EXTERNAL_INPUTS: dict[str, tuple[str, ...]] = {
-    # The installed Python: rust/codegen's generators (`--write`,
-    # `--verify`) and workflow-core's table tests (python_tables.rs, fingerprint_tables.rs,
-    # gate_policy_tables.rs, pyargparse_probes.rs) regenerate from it and compare with the
-    # committed tables or data;
-    # the cross-language tests (forge_*.rs, git_python_equivalence.rs,
+    # The installed Python. rust/codegen's generators (`--write`, `--verify`), workflow-core's
+    # table tests (python_tables.rs, fingerprint_tables.rs, gate_policy_tables.rs,
+    # pyargparse_probes.rs) and its cross-language tests (forge_*.rs, git_python_equivalence.rs,
     # state_io_cross_language.rs, gate_policy_evidence_git_calls.rs, gate_policy_history_calls.rs)
-    # also run it.
+    # read the frozen Python through `oracle.frozen_scripts()`: the pinned oracle, or this tree
+    # under the local-only `PARITY_PYTHON_TREE=repo`. A change here still runs them, to show that
+    # an install changes nothing.
     "scripts/": ("workflow-core",),
 }
 

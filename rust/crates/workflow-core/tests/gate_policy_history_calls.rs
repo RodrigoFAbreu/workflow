@@ -5,7 +5,10 @@
 //! `assert_gate_policy_fields_unchanged_or_tightened`, `clear_caches()` and the calls again.
 //! The same git sequence means every cache hit and miss is the Python's. A second test checks
 //! that a cold, a warm and a cleared cache give the same answers. Skipped, loudly, when
-//! `python3` or the Python source is absent.
+//! `python3` or the Python source is absent. The Python is the frozen `scripts/` (the parity
+//! oracle, `tests/frozen/mod.rs`).
+
+mod frozen;
 
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -49,13 +52,6 @@ impl GitRunner for Recording {
         ]));
         self.inner.run(cmd)
     }
-}
-
-fn wf_root() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../..")
-        .canonicalize()
-        .unwrap()
 }
 
 fn git(dir: &Path, args: &[&str]) -> String {
@@ -102,7 +98,7 @@ a1 = adoption(human, [])
 a2 = adoption(tech, [a1["sha256"]])
 print(json.dumps({"a1": a1, "a2": a2, "f1": floor(human), "f2": floor(tech), "human": human, "tech": tech}))
 "#;
-    let scripts = wf_root().join("scripts");
+    let scripts = frozen::scripts()?;
     let out = Command::new("python3")
         .env("PYTHONDONTWRITEBYTECODE", "1")
         .args(["-c", code])
@@ -239,9 +235,14 @@ fn rust_sequence(root: &Path) -> Value {
 
 #[test]
 fn the_git_calls_and_the_cache_hits_are_the_python_ones() {
-    let scripts = wf_root().join("scripts");
+    let Some(scripts) = frozen::scripts() else {
+        return;
+    };
     if !scripts.join("workflow_gate_policy.py").exists() {
-        eprintln!("SKIP: scripts/workflow_gate_policy.py not found");
+        eprintln!(
+            "SKIP: workflow_gate_policy.py not found in {}",
+            scripts.display()
+        );
         return;
     }
     let Some(r) = records() else {
@@ -372,7 +373,9 @@ print(json.dumps(out, indent=2, ensure_ascii=False))
 /// failing provenance.
 #[test]
 fn every_built_dict_keeps_the_python_key_order() {
-    let scripts = wf_root().join("scripts");
+    let Some(scripts) = frozen::scripts() else {
+        return;
+    };
     let Some(r) = records() else {
         eprintln!("SKIP: python3 not runnable");
         return;

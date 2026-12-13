@@ -273,7 +273,7 @@ and `protocol-p5c-e2e-policy-*-divergence`, five):
 
 ## Rerunning the evidence of slice P5c
 
-The tools are in `rust/parity/tools/protocol_p5c/` and read this checkout's installed `scripts/`. Run
+The tools are in `rust/parity/tools/protocol_p5c/` and read the frozen `scripts/` (the parity oracle). Run
 each under the D-013 memory cap with `TMPDIR` and every output outside the repository; record with
 `TMPDIR` unset.
 

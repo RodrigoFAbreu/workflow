@@ -88,7 +88,9 @@ BASES = {
 
 
 def frozen_gate_policy():
-    sys.path.insert(0, str(PARITY.parent.parent / "scripts"))
+    sys.path.append(str(PARITY))
+    from oracle import frozen_scripts  # the frozen Python, never the installed scripts/
+    sys.path.insert(0, str(frozen_scripts()))
     import workflow_gate_policy
     return workflow_gate_policy
 

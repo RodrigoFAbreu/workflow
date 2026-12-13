@@ -7,7 +7,10 @@
 //! `.colorize(true)`. The `textwrap` and `can_colorize` probes check the two helpers on their own.
 //!
 //! `probe_set_is_the_generated_one` regenerates the file and compares it with the committed
-//! one; it skips with a message without CPython 3.14 (a failure when CI is "true").
+//! one; it skips with a message without CPython 3.14 (a failure when CI is "true"). The
+//! generator reads the frozen `scripts/` (the parity oracle, `tests/frozen/mod.rs`).
+
+mod frozen;
 
 use std::path::PathBuf;
 use std::process::Command;
@@ -265,12 +268,19 @@ fn python_314() -> bool {
 #[test]
 fn probe_set_is_the_generated_one() {
     let repo = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../..");
-    if !python_314() || !repo.join("scripts/workflow_state.py").exists() {
+    let frozen = if python_314() {
+        frozen::scripts()
+    } else {
+        None
+    };
+    if !frozen.is_some_and(|scripts| scripts.join("workflow_state.py").exists()) {
         assert!(
             std::env::var("CI").as_deref() != Ok("true"),
-            "CI is true but python3 3.14 or scripts/ is missing"
+            "CI is true but python3 3.14 or the frozen scripts/ is missing"
         );
-        eprintln!("SKIP: python3 is not the fixture's exact version or scripts/ is absent");
+        eprintln!(
+            "SKIP: python3 is not the fixture's exact version or the frozen scripts/ is absent"
+        );
         return;
     }
     let out = Command::new("python3")

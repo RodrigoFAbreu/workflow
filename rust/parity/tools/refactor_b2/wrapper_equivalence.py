@@ -15,7 +15,9 @@ import sys
 import types
 
 R = str(pathlib.Path(__file__).resolve().parents[4])
-sys.path[:0] = [R + "/scripts", R + "/rust/parity/adapters"]
+sys.path.append(R + "/rust/parity")
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
+sys.path[:0] = [str(frozen_scripts()), R + "/rust/parity/adapters"]
 spec = importlib.util.spec_from_file_location("old_pw", sys.argv[1])
 old = importlib.util.module_from_spec(spec); spec.loader.exec_module(old)
 import parity_wrappers as new

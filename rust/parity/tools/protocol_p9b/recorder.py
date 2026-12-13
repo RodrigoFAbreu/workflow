@@ -35,7 +35,9 @@ from unittest import mock
 
 HERE = pathlib.Path(__file__).resolve().parent
 WT = HERE.parents[3]
-for entry in (WT / "scripts", WT / "rust" / "parity", WT / "rust" / "parity" / "adapters"):
+sys.path.append(str(WT / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
+for entry in (frozen_scripts(), WT / "rust" / "parity", WT / "rust" / "parity" / "adapters"):
     if str(entry) not in sys.path:
         sys.path.insert(0, str(entry))
 sys.dont_write_bytecode = True
@@ -149,7 +151,7 @@ def recording(tmp, scripts=False):
         exclude.parent.mkdir(exist_ok=True)
         exclude.write_text("/scripts/\n")
         for name in SCRIPTS:
-            shutil.copy(WT / "scripts" / name, scripts / name)
+            shutil.copy(frozen_scripts() / name, scripts / name)
         try:
             p = subprocess.run(["bash", "scripts/prepare-ai-review.sh", h._base_of(repo, work_item_id), stage,
                                 work_item_id], cwd=repo.root, capture_output=True, text=True)

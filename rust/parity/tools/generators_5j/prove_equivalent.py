@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Exhaustive checks (over every code point, or over the constant tables) behind the claims that the
-mutants listed in `mutants.EQUIVALENT` change no output of the parity domain. Reads the installed
-`scripts/` of this checkout and CPython's own `str`. Prints one line per claim; exits 1 on any failure.
+mutants listed in `mutants.EQUIVALENT` change no output of the parity domain. Reads the frozen
+`scripts/` (the parity oracle) and CPython's own `str`. Prints one line per claim; exits 1 on any failure.
 Usage: prove_equivalent.py"""
 import itertools, pathlib, sys
 REPO = pathlib.Path(__file__).resolve().parents[4]
-sys.path[:0] = [str(REPO / "scripts")]
+sys.path.append(str(REPO / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
+sys.path[:0] = [str(frozen_scripts())]
 sys.dont_write_bytecode = True
 import workflow_state as ws
 import workflow_fingerprint as fp

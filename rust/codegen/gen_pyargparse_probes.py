@@ -30,7 +30,8 @@ real script with `PYTHON_COLORS=1` and with `FORCE_COLOR=1` as well.
   gen_pyargparse_probes.py --print    print it
   gen_pyargparse_probes.py --verify   the subprocess cross-check alone
 
-Python standard library only; CPython 3.14 required. Reads the installed `scripts/`.
+Python standard library only; CPython 3.14 required. Reads the frozen `scripts/`
+(`oracle.frozen_scripts()`; rust/parity/README.md, "Which Python tree").
 """
 import argparse
 import contextlib
@@ -45,7 +46,9 @@ import textwrap
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-SCRIPTS = REPO / "scripts"
+sys.path.append(str(REPO / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402
+SCRIPTS = frozen_scripts()
 OUT = REPO / "rust" / "crates" / "workflow-core" / "tests" / "data" / "pyargparse_probes.json"
 
 for _name in ("FORCE_COLOR", "PYTHON_COLORS", "NO_COLOR", "TERM", "COLUMNS", "LINES"):
@@ -658,7 +661,7 @@ def cross_check(parsers):
                     env["COLUMNS"] = columns
                 if colour is not None:
                     env[colour] = "1"
-                proc = subprocess.run([sys.executable, str(SCRIPTS / "workflow_state.py"), *argv],
+                proc = subprocess.run([sys.executable, "-B", str(SCRIPTS / "workflow_state.py"), *argv],
                                       capture_output=True, text=True, env=env, stdin=subprocess.DEVNULL)
                 real = {"exit": proc.returncode, "stdout": proc.stdout, "stderr": proc.stderr}
                 mine = run(parsers["state"], "args", argv, columns, STATE_PROG, colour is not None)

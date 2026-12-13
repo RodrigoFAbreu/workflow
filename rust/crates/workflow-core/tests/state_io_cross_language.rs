@@ -5,6 +5,8 @@
 //! Every wait has a timeout and the Python child is killed on every exit path,
 //! so a regression fails the test instead of hanging it.
 
+mod frozen;
+
 use std::io::{BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Child, ChildStdin, Command, Stdio};
@@ -24,8 +26,15 @@ use workflow_core::temp::{FixedRootTemp, SystemTempRoot, TempRoot};
 const WAIT: Duration = Duration::from_secs(20);
 const SETTLE: Duration = Duration::from_millis(600);
 
+/// The frozen `scripts/` (the parity oracle, `tests/frozen/mod.rs`).
 fn scripts_dir() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../scripts")
+    frozen::scripts().expect("the frozen scripts/ (rust/parity/oracle.py scripts-dir)")
+}
+
+/// True (after a loud message from `frozen`) when the frozen Python is unavailable and the test
+/// must skip, as the other frozen readers do; `scripts_dir()` is safe to call after a false.
+fn skip_without_frozen() -> bool {
+    frozen::scripts().is_none()
 }
 
 struct Py {
@@ -45,6 +54,7 @@ impl Py {
         );
         let mut child = Command::new("python3")
             .arg("-I")
+            .arg("-B")
             .arg("-c")
             .arg(program)
             .env("PYTHONDONTWRITEBYTECODE", "1")
@@ -116,6 +126,9 @@ const LOCK: &str = ".ai-review/runtime/WORKFLOW_STATE.lock";
 
 #[test]
 fn a_python_holder_blocks_rust_until_it_releases() {
+    if skip_without_frozen() {
+        return;
+    }
     let root = scratch("py-holds");
     let mut py = Py::spawn(
         &root,
@@ -144,6 +157,9 @@ fn a_python_holder_blocks_rust_until_it_releases() {
 
 #[test]
 fn a_rust_holder_blocks_python_until_it_releases() {
+    if skip_without_frozen() {
+        return;
+    }
     let root = scratch("rust-holds");
     let result = state_lock(&root, Path::new(LOCK), || {
         let py = Py::spawn(
@@ -162,6 +178,9 @@ fn a_rust_holder_blocks_python_until_it_releases() {
 
 #[test]
 fn a_rust_holder_does_not_block_a_python_reader_of_another_lock_file() {
+    if skip_without_frozen() {
+        return;
+    }
     // The identity lock and the state lock are different files: no cross-talk.
     let root = scratch("independent");
     let result = state_lock(&root, Path::new(LOCK), || {
@@ -194,6 +213,9 @@ fn journal(root: &Path, owner: &str) {
 
 #[test]
 fn rust_sees_the_holder_lock_of_a_live_python_guard_and_a_crashed_one_holds_nothing() {
+    if skip_without_frozen() {
+        return;
+    }
     let root = scratch("guard-py");
     journal(&root, "0000000000000000000000000000a001");
     let mut py = Py::spawn(
@@ -249,6 +271,9 @@ fn rust_sees_the_holder_lock_of_a_live_python_guard_and_a_crashed_one_holds_noth
 
 #[test]
 fn python_sees_the_holder_lock_of_a_live_rust_guard() {
+    if skip_without_frozen() {
+        return;
+    }
     let root = scratch("guard-rust");
     journal(&root, "0000000000000000000000000000a001");
     let temp = FixedRootTemp::new(&root);
@@ -308,6 +333,9 @@ fn python_sees_the_holder_lock_of_a_live_rust_guard() {
 /// leading newline, a leading character), white space, the empty string and non-strings.
 #[test]
 fn the_owner_token_shape_check_answers_as_python_does() {
+    if skip_without_frozen() {
+        return;
+    }
     use workflow_core::plan_guard::plan_approval_owner_token_ok;
 
     let hex32 = "0123456789abcdef0123456789abcdef";
@@ -357,6 +385,7 @@ fn the_owner_token_shape_check_answers_as_python_does() {
     );
     let mut child = Command::new("python3")
         .arg("-I")
+        .arg("-B")
         .arg("-c")
         .arg(program)
         .env("PYTHONDONTWRITEBYTECODE", "1")

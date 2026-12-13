@@ -4,11 +4,13 @@ exception class and message template) of the functions slice P2 ports, plus the 
 outcome of the result, over the `protocol-p2-*` cases of CASESDIR. Each case runs in its own temp
 cwd (under TMPDIR: set it outside the repository) with its input/ tree and repo fixture, under the
 harness's hermetic git environment. Writes {case id: [arcs]} to OUT.json and prints the number of
-distinct arcs. Reads the installed `scripts/` of this checkout.
+distinct arcs. Reads the frozen `scripts/` (the parity oracle).
 Usage: arcs.py CASESDIR OUT.json"""
 import importlib, json, os, pathlib, re, shutil, sys, tempfile
 REPO = pathlib.Path(__file__).resolve().parents[4]
-sys.path[:0] = [str(REPO / "scripts"), str(REPO / "rust/parity/adapters"), str(REPO / "rust/parity")]
+sys.path.append(str(REPO / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
+sys.path[:0] = [str(frozen_scripts()), str(REPO / "rust/parity/adapters"), str(REPO / "rust/parity")]
 sys.dont_write_bytecode = True
 import workflow_protocol as p
 import parity_wrappers as w
