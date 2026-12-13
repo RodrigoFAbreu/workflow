@@ -214,10 +214,21 @@ fn fingerprint_prog_follows_argv0_in_usage_errors() {
 
 #[test]
 fn fingerprint_outside_a_repository_is_the_traceback_of_git() {
-    let dir = std::env::temp_dir().join(format!("wf-fg3-cli-{}", std::process::id()));
-    std::fs::create_dir_all(&dir).unwrap();
+    // A fresh directory: `create_dir` fails on a name that exists, so a name is never reused.
+    let dir = (0u32..)
+        .find_map(|n| {
+            let nanos = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map_or(0, |d| d.as_nanos());
+            let dir = std::env::temp_dir()
+                .join(format!("wf-fg3-cli-{}-{nanos:x}-{n}", std::process::id()));
+            std::fs::create_dir(&dir).ok().map(|()| dir)
+        })
+        .unwrap();
     let out = Command::new(env!("CARGO_BIN_EXE_workflow"))
         .args(["fingerprint", "--work-item-id", "wi"])
+        .env_remove("GIT_DIR")
+        .env_remove("GIT_WORK_TREE")
         .env("GIT_CEILING_DIRECTORIES", std::env::temp_dir())
         .current_dir(&dir)
         .output()

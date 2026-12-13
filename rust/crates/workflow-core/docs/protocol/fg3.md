@@ -84,6 +84,9 @@ argument that is not UTF-8 is refused before the parse with exit status 2,
 `<prog>: error: argument "<Debug form>" is not UTF-8 (refused: DIV-NONUTF8-ARGV)`, the text
 `workflow state` uses. Python decodes it with `surrogateescape` and runs on; with `-h` it prints the
 help. Outside the parity domain under D-007: the Workflow passes ASCII ids, stages, tokens and paths.
+The evidence for the paths and the base: `prepare-ai-review.sh` lines 180-185 and 1001 build only
+relative ASCII paths (`.ai-review/<id>/current` and its archive) from a validated work item id, and
+the base is a SHA.
 Three cases pin it: called directly, through the launcher, and with `-h`.
 
 **Panics.** The binary's guard maps a panic to status 1 with nothing on stdout (WORKFLOW_CLI.md,

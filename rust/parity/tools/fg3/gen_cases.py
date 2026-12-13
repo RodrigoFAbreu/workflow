@@ -49,7 +49,7 @@ sys.dont_write_bytecode = True
 import oracle  # noqa: E402
 import parity as harness  # noqa: E402
 
-FROZEN = pathlib.Path(oracle.ensure())
+FROZEN = pathlib.Path(oracle.frozen_scripts())
 WRITTEN = {}
 SCRATCH = None
 
@@ -75,7 +75,10 @@ GONE = 'mkdir gone && cd gone && rmdir ../gone || exit 97\n'
 RUN = r""""$@"
 s=$?
 for d in ../.ai-review/*/current.rejected-*; do
-  [ -e "$d" ] && mv "$d" "${d%-*}-00000000000000000000000000000000"
+  [ -e "$d" ] || continue
+  h=${d##*-}
+  case "$h" in *[!0-9a-f]*) continue;; esac
+  [ "${#h}" = 32 ] && mv "$d" "${d%-*}-00000000000000000000000000000000"
 done
 exit $s
 """
@@ -115,7 +118,7 @@ def argvs(args, form="direct", env=None, gone=False):
     else:
         pre += RUN
     argv0 = "workflow fingerprint" if form == "direct" else LAUNCHER_ARGV0
-    py = ["sh", "-c", pre, "sh", "{PYTHON}", "-c", RUNNER, argv0, SCRIPT] + list(args)
+    py = ["sh", "-c", pre, "sh", "{PYTHON}", "-P", "-c", RUNNER, argv0, SCRIPT] + list(args)
     if form == "direct":
         rs = ["sh", "-c", pre, "sh", "{RUST_TARGET}/workflow", "fingerprint"] + list(args)
     else:
@@ -679,6 +682,14 @@ def inspect_cases():
         repo=full(), chmod={CUR + "/DIFF.patch": "0o000"})
     add("inspect-manifest-unreadable", [], "an unreadable MANIFEST.md", repo=full(),
         chmod={CUR + "/MANIFEST.md": "0o000"})
+    odd = declaration()
+    odd["plan_stage"]["protected_paths"] = ["docs/plan.md", "docs/registry.json", "docs/mapping.json",
+                                            "docs/q'1.md", 'docs/q"2.md', "docs/q'\"3.md", "docs/b\\4.md",
+                                            "docs/t\t5.md", "docs/\x7f6.md", "docs/\u00a07.md",
+                                            "docs/\u20288.md", "docs/\U0001f4c49.md", "docs/\u00e910.md"]
+    add("inspect-protected-paths-repr", [], "protected paths with quotes, a backslash, controls and "
+        "non-ASCII characters: the repr of each in the listing and the manifest",
+        repo=repo(extra_c1=dict({DECL_PATH: jtext(odd)}, **{q: "x\n" for q in odd["plan_stage"]["protected_paths"][3:]})))
     add("inspect-launcher", [], "through the launcher", repo=full(), form="launcher")
     add("inspect-ignores-write-flags", ["--rebind", "--stage", "implementation", "--generation-stage", "post-fix"],
         "flags of the write and finalize paths alone change nothing", repo=full())
