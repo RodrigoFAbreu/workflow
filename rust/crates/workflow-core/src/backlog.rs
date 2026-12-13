@@ -29,18 +29,22 @@ const NEXT_CHECK: &str = "fix those lines as `docs/ai-workflow/BACKLOG_FILE.md` 
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BacklogError {
-    pub code: &'static str,
+    pub code: String,
     pub message: String,
-    pub next_step: &'static str,
+    pub next_step: String,
     pub violations: Vec<Violation>,
 }
 
 impl BacklogError {
-    pub fn new(code: &'static str, message: impl Into<String>, next_step: &'static str) -> Self {
+    pub fn new(
+        code: impl Into<String>,
+        message: impl Into<String>,
+        next_step: impl Into<String>,
+    ) -> Self {
         Self {
-            code,
+            code: code.into(),
             message: message.into(),
-            next_step,
+            next_step: next_step.into(),
             violations: Vec::new(),
         }
     }
@@ -80,9 +84,9 @@ impl std::error::Error for BacklogError {}
 impl From<BacklogError> for WorkflowError {
     fn from(error: BacklogError) -> Self {
         let mut result = Self::stdlib("BacklogError", error.message.clone());
-        result.set_attr("code", Attr::Str(error.code.into()));
+        result.set_attr("code", Attr::Str(error.code));
         result.set_attr("message", Attr::Str(error.message));
-        result.set_attr("next_step", Attr::Str(error.next_step.into()));
+        result.set_attr("next_step", Attr::Str(error.next_step));
         result.set_attr("violations", Attr::Json(json!(error.violations)));
         result
     }
