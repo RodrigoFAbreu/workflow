@@ -27,10 +27,10 @@ B2_FILES = (
 PRE_B2 = HERE / "tools" / "refactor_b2" / "defects_pre_b2.toml"
 #: Entries whose description a later pull request rewrote (text only: kind and cases are still
 #: compared), each pinned by the sha256 of its current text. DIV-NONUTF8-ARGV: slice A2a, after
-#: #406's review, names slice A1's cases and the step parser. A later edit of the text changes the
+#: #406's review, names slice A1's cases and the step parser; slice FG3 adds its own sentence. A later edit of the text changes the
 #: hash and fails the test until the hash here is updated with it.
 DESCRIPTION_EDITED_AFTER_B2 = {
-    "DIV-NONUTF8-ARGV": "1cf0e3c0a0c86e0373128c085efe6a7052e1064646f9d3f0ee7370a71b964002",
+    "DIV-NONUTF8-ARGV": "aaf21f7a61baa544071540cf3c27a7f7cbc979e12e418152c4cd004e03c15ca9",
 }
 
 

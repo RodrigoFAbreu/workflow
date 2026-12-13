@@ -37,6 +37,10 @@ pub enum ArgValue {
     Int(PyInt),
     /// The raw argument of a `type=Path` option.
     Path(String),
+    /// A `store_true` option's value (`False` by default).
+    Bool(bool),
+    /// The values of an option with an integer `nargs` (a Python `list`).
+    List(Vec<ArgValue>),
 }
 
 impl ArgValue {
@@ -51,19 +55,39 @@ impl ArgValue {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Kind {
-    /// `_StoreAction` with `nargs=None`.
+    /// `_StoreAction` (an optional, or the one positional).
     Store,
+    /// `_StoreTrueAction` (`nargs=0`, `default=False`).
+    StoreTrue,
     /// `_HelpAction` (`-h`/`--help`, added by `add_help=True`).
     Help,
+}
+
+/// A store action's `nargs`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Nargs {
+    /// `nargs=None`: one argument.
+    One,
+    /// `nargs='?'` (the positional only).
+    Optional,
+    /// An integer `nargs` of 1 or more (optionals only): a list of that many values.
+    Exactly(usize),
 }
 
 /// An optional argument to add: `add_argument(*option_strings, ...)`.
 #[derive(Debug, Clone)]
 pub struct Arg {
     option_strings: Vec<String>,
+    /// The dest of a positional (`add_argument(dest)`); `None` for an optional.
+    positional: Option<String>,
+    kind: Kind,
+    nargs: Nargs,
     ty: ValueType,
     required: bool,
     metavar: Option<String>,
+    metavars: Option<Vec<String>>,
+    choices: Option<Vec<String>>,
+    default: Option<String>,
     help: Option<String>,
 }
 
@@ -73,11 +97,58 @@ impl Arg {
     pub fn new<S: Into<String>>(option_strings: impl IntoIterator<Item = S>) -> Self {
         Arg {
             option_strings: option_strings.into_iter().map(Into::into).collect(),
+            positional: None,
+            kind: Kind::Store,
+            nargs: Nargs::One,
             ty: ValueType::Str,
             required: false,
             metavar: None,
+            metavars: None,
+            choices: None,
+            default: None,
             help: None,
         }
+    }
+
+    /// `add_argument(dest, nargs="?")`: the one positional a parser may have (slice FG3),
+    /// `default=None` unless [`Arg::default`] sets it.
+    pub fn optional_positional(dest: impl Into<String>) -> Self {
+        let mut a = Arg::new(Vec::<String>::new());
+        a.positional = Some(dest.into());
+        a.nargs = Nargs::Optional;
+        a
+    }
+
+    /// `action="store_true"`: `nargs=0`, `default=False`, `True` when given.
+    pub fn store_true(mut self) -> Self {
+        self.kind = Kind::StoreTrue;
+        self
+    }
+
+    /// An integer `nargs=n` (1 or more): the value is a list of `n` strings.
+    pub fn nargs(mut self, n: usize) -> Self {
+        assert!(n >= 1, "nargs=0 is only store_true's");
+        self.nargs = Nargs::Exactly(n);
+        self
+    }
+
+    /// `metavar=(a, b, ...)`: one metavar per value of an integer `nargs`.
+    pub fn metavars<S: Into<String>>(mut self, names: impl IntoIterator<Item = S>) -> Self {
+        self.metavars = Some(names.into_iter().map(Into::into).collect());
+        self
+    }
+
+    /// `choices=[...]` of strings (`type` none).
+    pub fn choices<S: Into<String>>(mut self, names: impl IntoIterator<Item = S>) -> Self {
+        self.choices = Some(names.into_iter().map(Into::into).collect());
+        self
+    }
+
+    /// `default=` a string (`type` none): converted by the identity after the parse when the
+    /// option was not given, never checked against `choices` (as Python does).
+    pub fn default(mut self, value: impl Into<String>) -> Self {
+        self.default = Some(value.into());
+        self
     }
 
     /// `type=int`.
@@ -119,14 +190,33 @@ impl Arg {
 
 #[derive(Debug, Clone)]
 struct Action {
+    /// Empty for the positional.
     option_strings: Vec<String>,
     dest: String,
     kind: Kind,
+    nargs: Nargs,
     ty: ValueType,
     required: bool,
     metavar: Option<String>,
+    metavars: Option<Vec<String>>,
+    choices: Option<Vec<String>>,
+    default: Option<String>,
     help: Option<String>,
     group: Option<usize>,
+}
+
+impl Action {
+    fn is_positional(&self) -> bool {
+        self.option_strings.is_empty()
+    }
+
+    /// The namespace value before the parse (`action.default`).
+    fn initial(&self) -> Option<ArgValue> {
+        match self.kind {
+            Kind::StoreTrue => Some(ArgValue::Bool(false)),
+            _ => self.default.clone().map(ArgValue::Str),
+        }
+    }
 }
 
 #[derive(Debug, Clone)]
@@ -380,9 +470,13 @@ impl ArgumentParser {
                     option_strings: vec!["-h".into(), "--help".into()],
                     dest: "help".into(),
                     kind: Kind::Help,
+                    nargs: Nargs::One,
                     ty: ValueType::Str,
                     required: false,
                     metavar: None,
+                    metavars: None,
+                    choices: None,
+                    default: None,
                     help: Some("show this help message and exit".into()),
                     group: None,
                 },
@@ -458,15 +552,71 @@ impl ArgumentParser {
     }
 
     fn push_arg(&mut self, arg: Arg, group: Option<usize>) {
+        if let Some(h) = &arg.help {
+            assert!(!h.contains('%'), "%-expansion of help is unsupported");
+        }
+        if arg.default.is_some() || arg.choices.is_some() {
+            assert!(
+                arg.ty == ValueType::Str && arg.kind == Kind::Store,
+                "default= and choices= are supported on a plain store of strings only"
+            );
+        }
+        if let Some(m) = &arg.metavars {
+            assert!(
+                arg.nargs == Nargs::Exactly(m.len()),
+                "length of metavar tuple does not match nargs"
+            );
+            assert!(arg.metavar.is_none(), "metavar given twice");
+        }
+        if arg.kind == Kind::StoreTrue {
+            assert!(
+                arg.nargs == Nargs::One
+                    && arg.metavar.is_none()
+                    && arg.metavars.is_none()
+                    && arg.ty == ValueType::Str
+                    && !arg.required,
+                "store_true takes no nargs, metavar, type or required"
+            );
+        }
+        if let Some(dest) = arg.positional {
+            assert!(
+                arg.option_strings.is_empty() && group.is_none(),
+                "a positional has no option strings and no group"
+            );
+            assert!(
+                self.subparsers.is_none() && !self.actions.iter().any(Action::is_positional),
+                "only one positional is supported, and not with subparsers"
+            );
+            assert!(
+                arg.nargs == Nargs::Optional && arg.metavars.is_none() && arg.metavar.is_none(),
+                "the positional must be nargs='?' without a metavar"
+            );
+            self.actions.push(Action {
+                option_strings: Vec::new(),
+                dest,
+                kind: Kind::Store,
+                nargs: Nargs::Optional,
+                ty: arg.ty,
+                required: false,
+                metavar: None,
+                metavars: None,
+                choices: arg.choices,
+                default: arg.default,
+                help: arg.help,
+                group: None,
+            });
+            return;
+        }
         assert!(
             !arg.option_strings.is_empty(),
             "positionals are unsupported"
         );
+        assert!(
+            arg.nargs != Nargs::Optional,
+            "nargs='?' is supported on the positional only"
+        );
         for s in &arg.option_strings {
             self.assert_new_option(s);
-        }
-        if let Some(h) = &arg.help {
-            assert!(!h.contains('%'), "%-expansion of help is unsupported");
         }
         let first_long = arg
             .option_strings
@@ -481,16 +631,21 @@ impl ArgumentParser {
         self.actions.push(Action {
             option_strings: arg.option_strings,
             dest,
-            kind: Kind::Store,
+            kind: arg.kind,
+            nargs: arg.nargs,
             ty: arg.ty,
             required: arg.required,
             metavar: arg.metavar,
+            metavars: arg.metavars,
+            choices: arg.choices,
+            default: arg.default,
             help: arg.help,
             group,
         });
     }
 
-    /// `add_argument(...)` for an optional.
+    /// `add_argument(...)` for an optional, or for the one positional
+    /// ([`Arg::optional_positional`]).
     pub fn add_argument(&mut self, arg: Arg) -> &mut Self {
         assert!(
             self.subparsers.is_none(),
@@ -527,6 +682,10 @@ impl ArgumentParser {
         assert!(
             self.subparsers.is_none(),
             "cannot have multiple subparser arguments"
+        );
+        assert!(
+            !self.actions.iter().any(Action::is_positional),
+            "subparsers after a positional are unsupported"
         );
         assert!(
             self.raise_errors && !self.actions.iter().any(|a| a.kind == Kind::Help),
@@ -594,8 +753,8 @@ impl ArgumentParser {
     ) -> Result<(Namespace, Vec<String>), ParseError> {
         let mut ns = Namespace::default();
         for action in &self.actions {
-            if action.kind == Kind::Store {
-                ns.set(&action.dest, None);
+            if action.kind != Kind::Help {
+                ns.set(&action.dest, action.initial());
             }
         }
         if let Some(sub) = &self.subparsers {
@@ -658,9 +817,13 @@ impl ArgumentParser {
         self.option_strings().find(|(o, _)| *o == s).map(|(_, i)| i)
     }
 
-    /// `_get_action_name` of an action.
+    /// `_get_action_name` of an action: the option strings joined by `/`, or the
+    /// positional's dest (it has no metavar).
     fn action_name(&self, i: usize) -> String {
         let a = &self.actions[i];
+        if a.is_positional() {
+            return a.dest.clone();
+        }
         a.option_strings.join("/")
     }
 
@@ -755,16 +918,79 @@ impl ArgumentParser {
         result
     }
 
-    /// `_match_argument(action, pattern)` for an optional: `([A])` or, for the help action
-    /// (`nargs=0`), `([AO]{0})`.
+    /// `_match_argument(action, pattern)` for an optional: `([A])` for `nargs=None`,
+    /// `([AO]{n})` for an integer `nargs` (an option string is taken as a value), and `()` for
+    /// the help and `store_true` actions (`nargs=0`).
     fn match_argument(&self, i: usize, pattern: &[u8]) -> Result<usize, ArgumentError> {
-        match self.actions[i].kind {
-            Kind::Help => Ok(0),
-            Kind::Store if pattern.first() == Some(&PAT_A) => Ok(1),
-            Kind::Store => Err(ArgumentError {
-                name: Some(self.action_name(i)),
-                message: "expected one argument".into(),
-            }),
+        let a = &self.actions[i];
+        if a.kind != Kind::Store {
+            return Ok(0);
+        }
+        let (ok, count) = match a.nargs {
+            Nargs::One => (pattern.first() == Some(&PAT_A), 1),
+            Nargs::Exactly(n) => (
+                pattern.len() >= n && pattern[..n].iter().all(|&c| c != PAT_DASH),
+                n,
+            ),
+            Nargs::Optional => unreachable!("nargs='?' is the positional's only"),
+        };
+        if ok {
+            return Ok(count);
+        }
+        let message = match a.nargs {
+            Nargs::Exactly(1) => "expected 1 argument".to_string(),
+            Nargs::Exactly(n) => format!("expected {n} arguments"),
+            _ => "expected one argument".to_string(),
+        };
+        Err(ArgumentError {
+            name: Some(self.action_name(i)),
+            message,
+        })
+    }
+
+    /// `_check_value(action, value)`: a value outside `choices` is
+    /// `invalid choice: %r (choose from %r, %r, ...)`.
+    fn check_value(&self, i: usize, value: &str) -> Result<(), ArgumentError> {
+        let Some(choices) = &self.actions[i].choices else {
+            return Ok(());
+        };
+        if choices.iter().any(|c| c == value) {
+            return Ok(());
+        }
+        let listed: Vec<String> = choices.iter().map(|c| py_repr_str(c)).collect();
+        Err(ArgumentError {
+            name: Some(self.action_name(i)),
+            message: format!(
+                "invalid choice: {} (choose from {})",
+                py_repr_str(value),
+                listed.join(", ")
+            ),
+        })
+    }
+
+    /// `_get_values(action, arg_strings)` of a store action.
+    fn get_values(&self, i: usize, values: &[String]) -> Result<Option<ArgValue>, ArgumentError> {
+        let a = &self.actions[i];
+        match a.nargs {
+            Nargs::Optional if values.is_empty() => {
+                // The positional's default: `None`, or a string converted by the identity.
+                Ok(a.default.clone().map(ArgValue::Str))
+            }
+            Nargs::One | Nargs::Optional => {
+                let v = self.get_value(i, &values[0])?;
+                self.check_value(i, &values[0])?;
+                Ok(Some(v))
+            }
+            Nargs::Exactly(_) => {
+                let mut out = Vec::with_capacity(values.len());
+                for v in values {
+                    out.push(self.get_value(i, v)?);
+                }
+                for v in values {
+                    self.check_value(i, v)?;
+                }
+                Ok(Some(ArgValue::List(out)))
+            }
         }
     }
 
@@ -826,7 +1052,8 @@ impl ArgumentParser {
         let mut seen_non_default: Vec<bool> = vec![false; self.actions.len()];
         let mut sub_seen = false;
         let mut extras: Vec<String> = Vec::new();
-        let mut positional_left = self.subparsers.is_some();
+        let positional = self.actions.iter().position(Action::is_positional);
+        let mut positional_left = self.subparsers.is_some() || positional.is_some();
 
         // `take_action` for an optional.
         let take_action = |i: usize,
@@ -837,10 +1064,13 @@ impl ArgumentParser {
          -> Result<(), Fail> {
             seen[i] = true;
             let value = match self.actions[i].kind {
-                Kind::Store => Some(self.get_value(i, &values[0])?),
+                Kind::Store => self.get_values(i, values)?,
+                Kind::StoreTrue => Some(ArgValue::Bool(true)),
                 Kind::Help => None,
             };
-            seen_non_default[i] = true;
+            if !self.actions[i].is_positional() || !values.is_empty() {
+                seen_non_default[i] = true;
+            }
             for c in conflicts(i) {
                 if seen_non_default[c] {
                     return Err(ArgumentError {
@@ -851,7 +1081,7 @@ impl ArgumentParser {
                 }
             }
             match self.actions[i].kind {
-                Kind::Store => ns.set(&self.actions[i].dest, value),
+                Kind::Store | Kind::StoreTrue => ns.set(&self.actions[i].dest, value),
                 Kind::Help => {
                     return Err(Fail::Done(ParseError::Exit {
                         status: 0,
@@ -963,17 +1193,40 @@ impl ArgumentParser {
         };
 
         // `consume_positionals(start_index)`: the only positional is the subparsers action,
-        // `nargs=PARSER`, pattern `(-*A[-AO]*)`.
+        // `nargs=PARSER`, pattern `(-*A[-AO]*)`, or one `nargs='?'` store, `(-*A?-*)`.
         let consume_positionals = |start: usize,
                                    ns: &mut Namespace,
                                    positional_left: &mut bool,
                                    sub_seen: &mut bool,
-                                   unrecognized: &mut Vec<String>|
+                                   unrecognized: &mut Vec<String>,
+                                   seen: &mut Vec<bool>,
+                                   seen_non_default: &mut Vec<bool>|
          -> Result<usize, Fail> {
             if !*positional_left {
                 return Ok(start);
             }
             let rest = &pattern[start.min(pattern.len())..];
+            if let Some(pi) = positional {
+                // `_match_arguments_partial([action], rest)` with `(-*A?-*)`, which always
+                // matches; a zero-length match followed by an option is dropped (the
+                // positional stays for later).
+                let mut end = rest.iter().take_while(|&&c| c == PAT_DASH).count();
+                if rest.get(end) == Some(&PAT_A) {
+                    end += 1;
+                }
+                end += rest[end..].iter().take_while(|&&c| c == PAT_DASH).count();
+                if end == 0 && rest.first() == Some(&PAT_O) {
+                    return Ok(start);
+                }
+                let mut values: Vec<String> = args[start..start + end].to_vec();
+                if rest[..end].contains(&PAT_DASH) {
+                    let at = values.iter().position(|v| v == "--").expect("the first --");
+                    values.remove(at);
+                }
+                *positional_left = false;
+                take_action(pi, &values, ns, seen, seen_non_default)?;
+                return Ok(start + end);
+            }
             let dashes = rest.iter().take_while(|&&c| c == PAT_DASH).count();
             if rest.get(dashes) != Some(&PAT_A) {
                 return Ok(start); // no match: no positional consumed
@@ -1027,6 +1280,8 @@ impl ArgumentParser {
                         &mut positional_left,
                         &mut sub_seen,
                         unrecognized,
+                        &mut seen,
+                        &mut seen_non_default,
                     )?;
                     if end > start {
                         start = end;
@@ -1041,8 +1296,15 @@ impl ArgumentParser {
                 start = consume_optional(start, ns, &mut extras, &mut seen, &mut seen_non_default)?;
             }
         }
-        let stop =
-            consume_positionals(start, ns, &mut positional_left, &mut sub_seen, unrecognized)?;
+        let stop = consume_positionals(
+            start,
+            ns,
+            &mut positional_left,
+            &mut sub_seen,
+            unrecognized,
+            &mut seen,
+            &mut seen_non_default,
+        )?;
         extras.extend(args[stop..].iter().cloned());
 
         // The required actions, in `_actions` order (the subparsers action is last).

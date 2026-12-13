@@ -11,6 +11,7 @@ pub mod feedback;
 pub mod fingerprint;
 pub mod fingerprint_changes;
 pub mod fingerprint_changes_ops;
+pub mod fingerprint_cli;
 pub mod fingerprint_fg1_ops;
 pub mod fingerprint_finalize;
 pub mod fingerprint_from_pin;

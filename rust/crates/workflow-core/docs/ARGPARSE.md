@@ -39,13 +39,16 @@ match p.parse_args(&argv, &FormatEnv::from_process()) {
   `prog` is a parameter: Python's is `os.path.basename(sys.argv[0])`.
 - `Arg::new(option_strings)` with `.int()`, `.path()`, `.required(bool)`, `.metavar(..)`,
   `.help(..)`; `add_argument`, `add_mutually_exclusive_group(required)` and
-  `add_group_argument`.
+  `add_group_argument`. Slice FG3 (`workflow_fingerprint.py`'s parser) added
+  `Arg::optional_positional(dest)` (`nargs='?'`), `.store_true()`, `.nargs(n)` (an integer),
+  `.metavars([..])` (a tuple `metavar`), `.choices([..])` and `.default(text)`.
 - `add_subparsers(dest, required)` and `add_parser(name) -> &mut ArgumentParser` (a raising
   parser without a help action, as the protocol's `parser_class=_Parser` makes). `add_parser`
   returns a `&mut` into the parent, so end that borrow before using the parent again. A
   `GroupId` belongs to the parser that returned it; do not pass it to another parser.
 - `parse_args` and `parse_known_args`; `Namespace::get/has/items` (`vars()` order);
-  `ArgValue::{Str, Int(PyInt), Path(raw)}` (`str(Path(raw))` is `pyfmt::py_path_str(raw)`).
+  `ArgValue::{Str, Int(PyInt), Path(raw), Bool, List}` (`str(Path(raw))` is
+  `pyfmt::py_path_str(raw)`; `Bool` a `store_true` value, `List` an integer `nargs`'s values).
 - `format_usage` and `format_help`; `operation_hint(argv, parser)`, the protocol's
   `_operation_hint` (the first argv token equal to a subcommand name, even an option's value);
   `would_colorize(env, stdout_is_tty)`, `_colorize.can_colorize` (below), and
@@ -58,6 +61,15 @@ match p.parse_args(&argv, &FormatEnv::from_process()) {
   `metavar=`, `help=`; `default=None` only; the dest inferred as Python does; `type` = none,
   `int` (`pyfmt::conv::py_int_from_str`: Unicode digits, underscores, blanks, the 4300-digit
   limit) or `pathlib.Path` (never fails).
+- Slice FG3: one positional with `nargs='?'` (not in a group, no `metavar`, never with
+  subparsers), consumed as CPython 3.14 does (`(-*A?-*)`, a zero-length match before an option
+  left for later, the first `--` dropped); `store_true` (`nargs=0`, default `False`); an
+  integer `nargs` on an optional (`[AO]{n}`: an option string is taken as a value), with a tuple
+  `metavar`; `choices` of strings (the `invalid choice: %r (choose from %r, ...)` text, checked
+  after the conversion, and shown as `{a,b}` where no metavar is given); a string `default`
+  (never checked against `choices`). The help's `positional arguments` section, the usage's
+  positional part (`[base]`, after the optionals, wrapped on its own line group as CPython
+  does) and the theme's `summary_action` and `action` colours.
 - Mutually exclusive groups, required or not.
 - One subparsers action (`nargs=PARSER`) as the parser's only positional, `required=` either
   way, with the choices check, the sub-namespace merged into the parent's, and the
@@ -67,7 +79,7 @@ match p.parse_args(&argv, &FormatEnv::from_process()) {
   `--` (and the subparsers action dropping a leading `--`), the negative-number rule
   (`-\.?\d` with Unicode `\d`, and its switch when an option string looks negative), the
   blank-in-argument rule.
-- The texts of `expected one argument`, `ignored explicit argument %r`, `invalid int value:
+- The texts of `expected one argument`, `expected N argument(s)`, `ignored explicit argument %r`, `invalid int value:
   %r`, `invalid choice: %r (choose from ...)`, `not allowed with argument ...`, `ambiguous
   option: ... could match ...`, `the following arguments are required: ...`, `one of the
   arguments ... is required`, `unrecognized arguments: ...`.
@@ -104,12 +116,13 @@ with `message` as in the table; `-h` gives `Exit { status: 0, stdout: help, stde
 
 ## Unsupported (refused by the builder with a panic)
 
-Positionals other than the one subparsers action; usage or help of a parser with subparsers
+Positionals other than the one subparsers action or one `nargs='?'` store; usage or help of a
+parser with subparsers
 (so subparsers need a raising parser without a help action, and a subparser cannot have one);
-subparser keyword arguments (aliases, help, title, `prog`); choices on options; non-`None`
-defaults and `set_defaults`; the actions `store_const`, `store_true`, `store_false`,
+subparser keyword arguments (aliases, help, title, `prog`); choices and defaults other than
+strings on a plain string store; `set_defaults`; the actions `store_const`, `store_false`,
 `append`, `append_const`, `count`, `extend`, `version`, `BooleanOptionalAction`; `nargs`
-other than `None` (and the help action's 0, the subparsers' `PARSER`); explicit `dest=`;
+`'*'`, `'+'`, `REMAINDER` and `'?'` on an optional; explicit `dest=`;
 `%` in help (its expansion) and `%(prog)` in the description; `usage=`, `epilog=`,
 `parents=`, other formatter classes, `prefix_chars`, `fromfile_prefix_chars`,
 `argument_default`, `conflict_handler='resolve'` (a conflicting option string panics),
@@ -156,8 +169,11 @@ arguments added after `add_subparsers` (they panic), `exit_on_error=False`, `par
 `rust/codegen/gen_pyargparse_probes.py --write` records `tests/data/pyargparse_probes.json`
 from live CPython 3.14: the specs of the REAL parsers (the state parser captured at its
 `parse_args`, the protocol's from `_global_parser()` and `_parser()`), read by introspection
-with an assertion on every unsupported attribute, and of four synthetic parsers built with the
-same `argparse`; then every probe's outcome on the real objects. In-process probes run with
+with an assertion on every unsupported attribute, and of seven synthetic parsers built with the
+same `argparse` (slice FG3 added `syn_fg`, the features of `workflow_fingerprint.py`'s parser
+with texts of its shape, and two one-positional parsers); then every probe's outcome on the real
+objects. The real fingerprint parser itself is checked by the `fg3-*` CLI cases (help and usage
+at several widths, coloured and plain, against the oracle's script). In-process probes run with
 `os.get_terminal_size` failing (stdout not a terminal); the generator cross-checks a set of
 real `python3 scripts/workflow_state.py` runs (stdout on a pipe, `COLUMNS` unset and invalid)
 against them and refuses to write on any difference.

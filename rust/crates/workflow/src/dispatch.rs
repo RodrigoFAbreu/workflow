@@ -6,7 +6,9 @@
 //! when, past any leading global options taken as pairs, the next word is a step noun
 //! (`workflow_core::step_cli::NOUNS`); the step's own parser then reads them all and answers in
 //! JSON. Everything else keeps A1's dispatch: only `--version` and `-h`/`--help` may come first,
-//! each alone, and a global option before anything but a step noun is a usage error.
+//! each alone, and a global option before anything but a step noun is a usage error. Slice FG3
+//! added the pass-through word `fingerprint`; the help and the usage error still name
+//! `protocol` and `state` only (`docs/rust-port/WORKFLOW_CLI.md`, slice FG3).
 
 use std::ffi::{OsStr, OsString};
 
@@ -32,6 +34,8 @@ pub(crate) enum Command {
     Protocol(Vec<OsString>),
     /// `state`, with the arguments after it.
     State(Vec<OsString>),
+    /// `fingerprint`, with the arguments after it (slice FG3).
+    Fingerprint(Vec<OsString>),
     /// A step call (`[--repo-root P] [--now T] <noun> <verb> ...`), every argument.
     Step(Vec<OsString>),
 }
@@ -65,6 +69,7 @@ pub(crate) fn parse(args: Vec<OsString>) -> Command {
     match first.to_str() {
         Some("protocol") => Command::Protocol(rest),
         Some("state") => Command::State(rest),
+        Some("fingerprint") => Command::Fingerprint(rest),
         Some(flag @ ("--version" | "-h" | "--help")) => {
             if let Some(extra) = rest.first() {
                 Command::Usage(format!("{flag} takes no arguments (got {extra:?})"))
@@ -120,6 +125,13 @@ pub(crate) fn help() -> String {
 /// `argv[0]` is split on its bytes and only the last component is decoded: a launcher under a
 /// directory whose name is not UTF-8 still prints `workflow_state.py`, as Python does.
 pub(crate) fn state_prog(argv0: Option<&OsStr>) -> String {
+    prog_for(argv0, "state")
+}
+
+/// The `prog` of the pass-through word `word` (`state`, `fingerprint`): the last component of
+/// `argv[0]` when it ends in `.py` (a Python launcher), else `workflow <word>`, as
+/// [`state_prog`] documents.
+pub(crate) fn prog_for(argv0: Option<&OsStr>, word: &str) -> String {
     let base = argv0.and_then(|a| {
         let bytes = a.as_encoded_bytes();
         let last = bytes
@@ -130,7 +142,7 @@ pub(crate) fn state_prog(argv0: Option<&OsStr>) -> String {
     });
     match base {
         Some(name) if name.ends_with(".py") => name.to_owned(),
-        _ => "workflow state".to_owned(),
+        _ => format!("workflow {word}"),
     }
 }
 
@@ -157,6 +169,32 @@ mod tests {
             parse(os(&["state", "protocol"])),
             Command::State(os(&["protocol"]))
         );
+        assert_eq!(
+            parse(os(&["fingerprint", "--stage", "plan"])),
+            Command::Fingerprint(os(&["--stage", "plan"]))
+        );
+        assert_eq!(parse(os(&["fingerprint"])), Command::Fingerprint(vec![]));
+        assert_eq!(
+            parse(os(&["--repo-root", ".", "fingerprint"])),
+            Command::Usage("unrecognized option \"--repo-root\"".into())
+        );
+        assert_eq!(
+            parse(os(&["Fingerprint"])),
+            Command::Usage(
+                "unknown subcommand \"Fingerprint\" (choose from 'protocol', 'state')".into()
+            )
+        );
+    }
+
+    #[test]
+    fn the_fingerprint_prog_follows_argv0() {
+        let p = |a: Option<&str>| prog_for(a.map(OsStr::new), "fingerprint");
+        assert_eq!(
+            p(Some("/r/scripts/workflow_fingerprint.py")),
+            "workflow_fingerprint.py"
+        );
+        assert_eq!(p(Some("/usr/bin/workflow")), "workflow fingerprint");
+        assert_eq!(p(None), "workflow fingerprint");
     }
 
     #[test]
