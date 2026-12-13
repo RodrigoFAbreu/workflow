@@ -240,15 +240,17 @@ def frozen_scripts():
     Workflow release in this repository changes none of them. It also turns bytecode writing off:
     a `__pycache__` written into the oracle tree would fail its digest."""
     sys.dont_write_bytecode = True
+    mode = python_tree_mode()
     handed = os.getenv(SCRIPTS_ENV)
     if handed:
         scripts = Path(handed)
-        if scripts == REPO / "scripts":
-            if "true" in (os.getenv("GITHUB_ACTIONS"), os.getenv("CI")):
-                raise ValueError("PARITY_PYTHON_TREE=repo is only available for local debugging")
+        if scripts.resolve() == (REPO / "scripts").resolve():
+            if mode != "repo":
+                raise ValueError(f"{SCRIPTS_ENV} names the installed scripts/: set PARITY_PYTHON_TREE=repo "
+                                 "(local debugging only)")
             return scripts
         return _verified(scripts)
-    if python_tree_mode() == "repo":
+    if mode == "repo":
         return REPO / "scripts"
     return _ensured(cache_root().resolve())
 

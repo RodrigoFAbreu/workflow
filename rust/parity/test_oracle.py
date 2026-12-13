@@ -3,6 +3,8 @@ import io
 import json
 import os
 import re
+import subprocess
+import sys
 import tarfile
 import contextlib
 import tempfile
@@ -189,10 +191,52 @@ class OracleTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "tree SHA-256 mismatch"):
                 oracle.frozen_scripts()
             os.environ[oracle.SCRIPTS_ENV] = str(oracle.REPO / "scripts")
+            with self.assertRaisesRegex(ValueError, "set PARITY_PYTHON_TREE=repo"):
+                oracle.frozen_scripts()
+            os.environ["PARITY_PYTHON_TREE"] = "repo"
             self.assertEqual(oracle.frozen_scripts(), oracle.REPO / "scripts")
             os.environ["GITHUB_ACTIONS"] = "true"
             with self.assertRaisesRegex(ValueError, "only available for local debugging"):
                 oracle.frozen_scripts()
+
+    def test_a_bogus_mode_is_refused_even_with_a_handed_directory(self):
+        scripts = self.ensure(from_dir=self.assets)
+        env = {"PARITY_PYTHON_TREE": "bogus", "GITHUB_ACTIONS": "false", "CI": "false",
+               oracle.SCRIPTS_ENV: str(scripts)}
+        with patch.dict(os.environ, env):
+            with self.assertRaisesRegex(ValueError, "unknown PARITY_PYTHON_TREE: bogus"):
+                oracle.frozen_scripts()
+            os.environ.pop(oracle.SCRIPTS_ENV)
+            with self.assertRaisesRegex(ValueError, "unknown PARITY_PYTHON_TREE: bogus"):
+                oracle.frozen_scripts()
+
+    def test_the_installed_scripts_handed_over_need_the_repo_mode(self):
+        handed = {oracle.SCRIPTS_ENV: str(oracle.REPO / "scripts"), "GITHUB_ACTIONS": "false", "CI": "false"}
+        with patch.dict(os.environ, {**handed, "PARITY_PYTHON_TREE": "oracle"}):
+            with self.assertRaisesRegex(ValueError, "set PARITY_PYTHON_TREE=repo"):
+                oracle.frozen_scripts()
+        with patch.dict(os.environ, {**handed, "PARITY_PYTHON_TREE": "oracle",
+                                     oracle.SCRIPTS_ENV: str(oracle.REPO / "scripts") + "/."}):
+            with self.assertRaisesRegex(ValueError, "set PARITY_PYTHON_TREE=repo"):
+                oracle.frozen_scripts()
+        with patch.dict(os.environ, {**handed, "PARITY_PYTHON_TREE": "repo"}):
+            self.assertEqual(oracle.frozen_scripts(), oracle.REPO / "scripts")
+
+    def test_the_child_refuses_the_repo_tree_under_ci(self):
+        # What the step child sees once run_side forwards the mode and the CI variables.
+        base = {k: v for k, v in os.environ.items() if k not in ("CI", "GITHUB_ACTIONS", "PARITY_PYTHON_TREE")}
+        base[oracle.SCRIPTS_ENV] = str(oracle.REPO / "scripts")
+        for name in ("CI", "GITHUB_ACTIONS"):
+            with self.subTest(var=name):
+                done = subprocess.run([sys.executable, "-B", str(Path(oracle.__file__)), "scripts-dir"],
+                                      env={**base, "PARITY_PYTHON_TREE": "repo", name: "true"},
+                                      capture_output=True, text=True)
+                self.assertEqual(done.returncode, 1)
+                self.assertIn("only available for local debugging", done.stderr)
+        done = subprocess.run([sys.executable, "-B", str(Path(oracle.__file__)), "scripts-dir"],
+                              env={**base, "PARITY_PYTHON_TREE": "oracle"}, capture_output=True, text=True)
+        self.assertEqual(done.returncode, 1)
+        self.assertIn("set PARITY_PYTHON_TREE=repo", done.stderr)
 
     def test_repo_override_is_local_only(self):
         with patch.dict(os.environ, {"PARITY_PYTHON_TREE": "repo", "GITHUB_ACTIONS": "false", "CI": "false"}):

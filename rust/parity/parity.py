@@ -377,8 +377,9 @@ def sha_labels(built):
 
 def expand(arg, *, side="rust"):
     if "{WF}" in arg:
-        root = python_scripts().parent if side == "python" else REPO
-        arg = arg.replace("{WF}", str(root))
+        # {WF}/scripts is the frozen Python on both sides: a Rust case that symlinks or copies it
+        # must not pick up the installed tree, which moves with each Workflow install.
+        arg = arg.replace("{WF}", str(python_scripts().parent))
     return (arg.replace("{PYTHON}", sys.executable)
                .replace("{PARITY}", str(HERE))
                .replace("{RUST_TARGET}", os.environ.get("PARITY_RUST_TARGET", str(REPO / "rust" / "target" / "debug"))))
@@ -869,6 +870,10 @@ def run_side(case, side):
         if side == "python" and argv_names_step_tools(case.spec):
             # The reference steps import the frozen Python; their hermetic env has no cache root.
             env[oracle.SCRIPTS_ENV] = str(python_scripts())
+            # The child re-validates the mode and the CI refusal, so it needs the same inputs.
+            for name in ("PARITY_PYTHON_TREE", "GITHUB_ACTIONS", "CI"):
+                if name in os.environ:
+                    env[name] = os.environ[name]
         if side == "python" and os.environ.get("PARITY_BYTECODE") == "1":
             prefix = os.environ.get("PYTHONPYCACHEPREFIX")
             if not prefix or not Path(prefix).is_absolute() or not Path(prefix).is_dir():
