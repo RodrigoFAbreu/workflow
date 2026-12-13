@@ -404,9 +404,11 @@ fn plan_sync_registry(ctx: &mut Ctx<'_>) -> S<Done> {
     let wi_v = s(&wi);
     let registry = generate_registry(&wi_v, &revision, &checkpoints)?;
     let mapping = generate_mapping(&wi_v, &requirements, &registry)?;
+    // `Path(item["registry_path"])` is built before `item["mapping_path"]` is read
     let registry_path = py_subscript(&item, "registry_path")?.clone();
+    let reg_p = as_path(&registry_path)?;
     let mapping_path = py_subscript(&item, "mapping_path")?.clone();
-    let (reg_p, map_p) = (as_path(&registry_path)?, as_path(&mapping_path)?);
+    let map_p = as_path(&mapping_path)?;
     write_registry_and_mapping(git, &root, &reg_p, &map_p, &registry, &mapping)
         .map_err(with_evidence)?;
     let artifacts = artifacts_path_for_work_item(&wi)?;
