@@ -1,0 +1,29 @@
+{
+  "id": "a2bii-argv-record-verdict-missing",
+  "kind": "cli",
+  "description": "review record-local needs --verdict-file",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "review",
+      "record-local",
+      "--stage",
+      "plan"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "review",
+      "record-local",
+      "--stage",
+      "plan"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
