@@ -244,7 +244,8 @@ impl SystemGit {
 
 impl GitRunner for SystemGit {
     fn run(&self, cmd: &GitCommand) -> Result<GitOutput, RunFailure> {
-        let mut c = Command::new(self.program.as_deref().unwrap_or(Path::new("git")));
+        let program = self.program.as_deref().unwrap_or(Path::new("git"));
+        let mut c = Command::new(program);
         c.args(&cmd.args);
         if let Some(cwd) = &cmd.cwd {
             c.current_dir(cwd);
@@ -261,7 +262,7 @@ impl GitRunner for SystemGit {
         } else {
             Stdio::inherit()
         });
-        let mut child = c.spawn().map_err(|e| spawn_error(cmd, &e))?;
+        let mut child = c.spawn().map_err(|e| spawn_error(program, cmd, &e))?;
         let writer = cmd.stdin.clone().map(|data| {
             let mut stdin = child.stdin.take().expect("piped stdin");
             std::thread::spawn(move || {
@@ -281,9 +282,19 @@ impl GitRunner for SystemGit {
         let deadline = cmd.timeout.map(|t| Instant::now() + t.duration());
         let status = loop {
             match child.try_wait() {
-                Ok(Some(s)) => break s,
+                Ok(Some(s))
+                    if deadline.is_none()
+                        || (out_t.is_finished()
+                            && err_t.is_finished()
+                            && writer
+                                .as_ref()
+                                .is_none_or(std::thread::JoinHandle::is_finished)) =>
+                {
+                    break s;
+                }
+                Ok(Some(_)) => {}
                 Ok(None) => {}
-                Err(e) => return Err(spawn_error(cmd, &e)),
+                Err(e) => return Err(spawn_error(program, cmd, &e)),
             }
             if deadline.is_some_and(|d| Instant::now() >= d) {
                 // Python kills and waits for the process, not for the pipes;
@@ -313,8 +324,8 @@ impl GitRunner for SystemGit {
 
 /// Mirrors `subprocess`: a failing `chdir` (missing, not a directory, no
 /// search permission; `stat("<cwd>/.")` fails exactly when `chdir` would)
-/// reports the directory, a failing `exec` reports `'git'`.
-fn spawn_error(cmd: &GitCommand, e: &std::io::Error) -> RunFailure {
+/// reports the directory, a failing `exec` reports the program.
+fn spawn_error(program: &Path, cmd: &GitCommand, e: &std::io::Error) -> RunFailure {
     if let Some(cwd) = &cmd.cwd {
         if let Err(dir_err) = std::fs::metadata(cwd.join(".")) {
             let lossy = py_repr_str(&cwd.to_string_lossy());
@@ -330,7 +341,7 @@ fn spawn_error(cmd: &GitCommand, e: &std::io::Error) -> RunFailure {
     }
     RunFailure::Spawn(SpawnError {
         errno: e.raw_os_error().unwrap_or(SpawnError::ENOENT),
-        filename_repr: py_repr_str("git"),
+        filename_repr: py_repr_str(&program.to_string_lossy()),
     })
 }
 
@@ -1135,6 +1146,23 @@ mod tests {
             panic!()
         };
         assert_eq!(stdout, Captured::Bytes(b"a\r\n".to_vec()));
+    }
+
+    #[test]
+    fn capture_keeps_timeout_while_a_descendant_holds_the_pipes() {
+        let cmd = GitCommand {
+            args: vec!["-c".into(), "sleep 1 &".into()],
+            cwd: None,
+            cwd_repr: CwdRepr::Str,
+            env_remove: vec![],
+            env_set: vec![],
+            stdin: None,
+            timeout: Some(Timeout::Float(0.1)),
+        };
+        assert_eq!(
+            SystemGit::with_program("/bin/sh").run(&cmd),
+            Err(RunFailure::TimedOut),
+        );
     }
 
     #[test]

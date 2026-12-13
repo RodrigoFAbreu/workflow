@@ -24,6 +24,7 @@
 #![deny(unsafe_code)]
 #![deny(clippy::undocumented_unsafe_blocks)]
 
+mod backlog;
 mod dispatch;
 mod fingerprint;
 mod protocol;
@@ -86,6 +87,7 @@ fn run(argv0: Option<&std::ffi::OsStr>, args: Vec<OsString>, cwd: Option<&Path>)
         Command::Fingerprint(rest) => {
             fingerprint::run(&dispatch::prog_for(argv0, "fingerprint"), rest, cwd)
         }
+        Command::Backlog(rest) => backlog::run(rest, cwd),
         Command::Step(args) => steps::run(args, cwd),
     }
 }
