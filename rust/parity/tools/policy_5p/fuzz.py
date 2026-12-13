@@ -10,13 +10,15 @@ and `applied` (mark_pr_key_applied: applied lists, strings and dicts holding the
 standins of it, broken evidence, revisions). The two functions that read the repository are covered
 by the cases only. Nesting stays below the writer's limit (the `DIV-NESTING` pins), and no dict key
 that is not a `str` reaches a result (`DIV-NONSTR-KEYS`). Needs the debug shim (`cargo build`, or
-PARITY_RUST_TARGET); reads the installed `scripts/` of this checkout. Prints the mismatch count and the
+PARITY_RUST_TARGET); reads the frozen `scripts/` (the parity oracle). Prints the mismatch count and the
 outcome kinds; N is at most 20,000; wrap the run in `timeout` and the D-013 cap.
 Usage: fuzz.py FAMILY N SEED   (FAMILY: audit ledger evidence trailer child applied)"""
 import copy, json, os, pathlib, random, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 REPO = pathlib.Path(__file__).resolve().parents[4]
-sys.path[:0] = [str(REPO / "scripts"), str(REPO / "rust/parity/adapters")]
+sys.path.append(str(REPO / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
+sys.path[:0] = [str(frozen_scripts()), str(REPO / "rust/parity/adapters")]
 sys.dont_write_bytecode = True
 import workflow_state as ws
 import parity_wrappers as w

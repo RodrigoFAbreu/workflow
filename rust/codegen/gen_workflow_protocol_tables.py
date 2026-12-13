@@ -20,7 +20,7 @@ generates most of them from a live import of the module (`gen_workflow_protocol_
 emitted by either generator, with its reason class only (`call`, `comprehension`, `name`,
 `attribute`): the evaluator's expression text would make the file stale whenever its wording changes.
 
-Reads the installed `scripts/`, the tree the parity harness runs (rust/parity/README.md,
+Reads the frozen `scripts/` (`oracle.frozen_scripts()`), the tree the parity harness runs (rust/parity/README.md,
 "Which Python tree").
 """
 import ast
@@ -41,7 +41,7 @@ g.MODULE_ALIASES.update({
     "workflow_gate_policy": "workflow_gate_policy",
 })
 
-SOURCE = g.REPO / "scripts" / "workflow_protocol.py"
+SOURCE = g.SCRIPTS / "workflow_protocol.py"
 OUT = g.OUT / "protocol_constants.rs"
 
 #: The constants `gen_workflow_protocol_catalogue.py` emits (or derives: `ROWS_BY_ID` is the lookup

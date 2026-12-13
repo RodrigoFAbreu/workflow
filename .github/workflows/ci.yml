@@ -8,9 +8,9 @@
 #                      Python tests and checks have nothing to say about those);
 #                      `rust` is true when a pull request changes rust/,
 #                      rust.yml or this file, or a Python input the Rust tests
-#                      or the parity harness read: scripts/ (the installed
-#                      Python the generators in rust/codegen/, the table and
-#                      cross-language tests and the parity harness run);
+#                      or the parity harness read: scripts/ (a selection
+#                      trigger only: those readers run the pinned parity
+#                      oracle, not the installed tree);
 #                      rust/ci/affected_crates.py's EXTERNAL_INPUTS lists them
 #                      and selects the crates. A push, a dispatch and any
 #                      decision that cannot be computed answer yes to both.

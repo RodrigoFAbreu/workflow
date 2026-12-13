@@ -8,7 +8,7 @@ is JSON on stdout; the committed copy is
 rust/crates/workflow-core/tests/exception_vectors.json and a Rust test
 regenerates and compares it. Python standard library only.
 
-Reads the installed `scripts/`, the tree the parity harness runs (rust/parity/README.md,
+Reads the frozen `scripts/` (`oracle.frozen_scripts()`), the tree the parity harness runs (rust/parity/README.md,
 "Which Python tree").
 """
 import json
@@ -17,7 +17,10 @@ import sys
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(REPO / "scripts"))
+sys.path.append(str(REPO / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402
+
+sys.path.insert(0, str(frozen_scripts()))
 import workflow_state as ws  # noqa: E402
 
 TRICKY = 'line one\nline "two" \\ back\té 中 \U0001f600 {braces} %s'

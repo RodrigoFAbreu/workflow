@@ -5,6 +5,8 @@
 //! they are skipped (with a message) only when the Python source or `python3`
 //! is absent, e.g. when the crate is built outside the repository.
 
+mod frozen;
+
 use std::path::PathBuf;
 use std::process::Command;
 
@@ -24,8 +26,12 @@ fn repo() -> PathBuf {
 /// Run a generator; `None` (skip) when there is no Python source or no python3.
 fn generate(script: &str, args: &[&str]) -> Option<(bool, Vec<u8>)> {
     let root = repo();
-    if !root.join("scripts/workflow_state.py").exists() {
-        eprintln!("skipped: scripts/workflow_state.py not found");
+    let scripts = frozen::scripts()?;
+    if !scripts.join("workflow_state.py").exists() {
+        eprintln!(
+            "skipped: workflow_state.py not found in {}",
+            scripts.display()
+        );
         return None;
     }
     let out = match Command::new("python3")
@@ -318,19 +324,24 @@ fn the_skip_list_is_pinned() {
 fn the_completion_pre_flight_key_set_is_the_live_one() {
     // `_PRE_CHECKPOINT_COMPLETION_PRE_FLIGHT` is on the skip list above (its values are
     // functions); the ids it holds are the key set the Rust table copies by hand.
-    let root = repo();
-    if !root.join("scripts/workflow_state.py").exists() {
-        eprintln!("skipped: scripts/workflow_state.py not found");
+    let Some(scripts) = frozen::scripts() else {
+        return;
+    };
+    if !scripts.join("workflow_state.py").exists() {
+        eprintln!(
+            "skipped: workflow_state.py not found in {}",
+            scripts.display()
+        );
         return;
     }
     let out = match Command::new("python3")
         .env("PYTHONDONTWRITEBYTECODE", "1")
-        .current_dir(&root)
         .args([
             "-c",
-            "import json, sys; sys.path.insert(0, 'scripts'); import workflow_state as w; \
+            "import json, sys; sys.path.insert(0, sys.argv[1]); import workflow_state as w; \
              print(json.dumps(list(w._PRE_CHECKPOINT_COMPLETION_PRE_FLIGHT)))",
         ])
+        .arg(&scripts)
         .output()
     {
         Ok(o) => o,

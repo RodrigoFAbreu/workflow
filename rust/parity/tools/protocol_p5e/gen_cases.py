@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the `protocol-p5e-*` cases of slice P5e (`case.json`; the fixture is a `repo` spec, plus an
 `input/` tree where a case needs a symbolic link) into OUTDIR, the full set before the trim;
-`parity.py record OUTDIR` writes `expected/`. Deterministic. WT is the checkout whose installed
+`parity.py record OUTDIR` writes `expected/`. Deterministic. WT is the checkout whose frozen
 `scripts/` the cases are built against. Each case's outcome is checked here against the frozen
 Python before it is written (`EXPECT`), so a rule that stops reaching its row fails the generation.
 
@@ -40,9 +40,11 @@ import shutil
 import sys
 
 WT = pathlib.Path(sys.argv[1]).resolve()
+sys.path.append(str(WT / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
 OUT = pathlib.Path(sys.argv[2])
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path[:0] = [str(WT / "scripts"), str(WT / "rust/parity"), str(WT / "rust/parity/adapters"), str(HERE),
+sys.path[:0] = [str(frozen_scripts()), str(WT / "rust/parity"), str(WT / "rust/parity/adapters"), str(HERE),
                 str(HERE.parent / "protocol_p8")]
 sys.dont_write_bytecode = True
 import workflow_protocol as p  # noqa: E402

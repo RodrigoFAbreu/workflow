@@ -42,8 +42,10 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 WT = pathlib.Path(sys.argv[1]).resolve()
+sys.path.append(str(WT / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
 OUT = pathlib.Path(sys.argv[2])
-sys.path[:0] = [str(WT / "scripts")]
+sys.path[:0] = [str(frozen_scripts())]
 sys.dont_write_bytecode = True
 import workflow_gate_policy_test as gpt  # noqa: E402
 import workflow_protocol_test as t  # noqa: E402

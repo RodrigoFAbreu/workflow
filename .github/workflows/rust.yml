@@ -153,6 +153,16 @@ jobs:
           restore-keys: |
             rust-checks-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml') }}-${{ hashFiles('rust/Cargo.lock') }}-
             rust-checks-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml') }}-
+      # Before `cargo test`: the table and cross-language tests read the frozen Python
+      # through `rust/parity/oracle.py scripts-dir`, from this cache (RUNNER_TEMP).
+      - name: Cache the parity oracle
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/workflow-parity-oracle
+          key: parity-oracle-${{ hashFiles('rust/parity/oracle.json') }}
+      - name: Ensure the parity oracle
+        working-directory: .
+        run: python3 rust/parity/oracle.py ensure
       - name: cargo fmt
         run: cargo fmt --all --check
       - name: cargo clippy
@@ -171,14 +181,6 @@ jobs:
       - name: affected_crates.py tests
         working-directory: .
         run: python3 rust/ci/affected_crates_test.py
-      - name: Cache the parity oracle
-        uses: actions/cache@v4
-        with:
-          path: ${{ runner.temp }}/workflow-parity-oracle
-          key: parity-oracle-${{ hashFiles('rust/parity/oracle.json') }}
-      - name: Ensure the parity oracle
-        working-directory: .
-        run: python3 rust/parity/oracle.py ensure
       # The parity harness's own tests, once; the corpus runs in `parity`.
       - name: Parity harness tests
         working-directory: .

@@ -28,8 +28,10 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 WT = pathlib.Path(sys.argv[1]).resolve()
+sys.path.append(str(WT / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
 SCRATCH = pathlib.Path(sys.argv[2]).resolve()
-sys.path[:0] = [str(WT / "scripts"), str(WT / "rust" / "parity")]
+sys.path[:0] = [str(frozen_scripts()), str(WT / "rust" / "parity")]
 sys.dont_write_bytecode = True
 
 import parity  # noqa: E402
@@ -189,7 +191,7 @@ def run_generator(repo, stage, work_item_id):
     (repo.root / ".git" / "info").mkdir(exist_ok=True)
     (repo.root / ".git" / "info" / "exclude").write_text("/scripts/\n")
     for name in SCRIPTS:
-        shutil.copy(WT / "scripts" / name, scripts / name)
+        shutil.copy(frozen_scripts() / name, scripts / name)
     try:
         p = subprocess.run(["bash", "scripts/prepare-ai-review.sh", h._base_of(repo, work_item_id), stage,
                             work_item_id], cwd=repo.root, env=ENV, capture_output=True, text=True)
@@ -226,7 +228,7 @@ h.commit_state = commit_state
 h._run_generator = run_generator
 h.install_workflow_scripts = lambda repo: None
 
-sys.path.insert(0, str(WT / "scripts"))
+sys.path.insert(0, str(frozen_scripts()))
 import workflow_protocol_test as t  # noqa: E402
 
 

@@ -38,8 +38,10 @@ import tempfile
 import types
 
 WT = pathlib.Path(sys.argv[1]).resolve()
+sys.path.append(str(WT / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
 OUT = pathlib.Path(sys.argv[2])
-sys.path[:0] = [str(WT / "scripts"), str(WT / "rust/parity")]
+sys.path[:0] = [str(frozen_scripts()), str(WT / "rust/parity")]
 sys.dont_write_bytecode = True
 import workflow_fingerprint as fp  # noqa: E402
 import workflow_state as ws  # noqa: E402

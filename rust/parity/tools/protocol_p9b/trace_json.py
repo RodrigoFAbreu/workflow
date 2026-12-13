@@ -17,7 +17,7 @@ import traceback
 
 import inproc
 
-SCRIPTS = str(inproc.recorder.WT / "scripts")
+SCRIPTS = str(inproc.recorder.frozen_scripts())
 LAST = {"path": None, "data": None}
 SEEN = collections.Counter()
 CURRENT = {"case": None}

@@ -28,7 +28,9 @@ import tempfile
 
 HERE = pathlib.Path(__file__).resolve()
 REPO = HERE.parents[4]
-sys.path[:0] = [str(REPO / "scripts"), str(REPO / "rust/parity/adapters"), str(REPO / "rust/parity")]
+sys.path.append(str(REPO / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
+sys.path[:0] = [str(frozen_scripts()), str(REPO / "rust/parity/adapters"), str(REPO / "rust/parity")]
 sys.dont_write_bytecode = True
 import parity as harness  # noqa: E402
 

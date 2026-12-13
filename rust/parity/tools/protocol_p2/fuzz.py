@@ -3,14 +3,16 @@
 parity wrappers as the cases), Rust through the shim, both in one non-repository scratch cwd (or
 a fixed scratch repository for `basis`) under the harness's hermetic git environment; the scratch
 lives under TMPDIR (set it outside the repository) and is removed at the end. Needs the debug shim
-(`cargo build`, or PARITY_RUST_TARGET); reads the installed `scripts/` of this checkout. Prints the
+(`cargo build`, or PARITY_RUST_TARGET); reads the frozen `scripts/` (the parity oracle). Prints the
 mismatch count and the outcome kinds. N is at most 20,000; wrap the run in `timeout`. The `request`
 family skips evidence texts holding a float or a lone surrogate (DIV-FLOAT, DIV-LONE-SURROGATE).
 Usage: fuzz.py FAMILY N SEED   (FAMILY: exc item basis round request)"""
 import json, math, os, pathlib, random, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 REPO = pathlib.Path(__file__).resolve().parents[4]
-sys.path[:0] = [str(REPO / "scripts"), str(REPO / "rust/parity/adapters"), str(REPO / "rust/parity")]
+sys.path.append(str(REPO / "rust" / "parity"))
+from oracle import frozen_scripts  # noqa: E402  (the frozen Python, never the installed scripts/)
+sys.path[:0] = [str(frozen_scripts()), str(REPO / "rust/parity/adapters"), str(REPO / "rust/parity")]
 sys.dont_write_bytecode = True
 import workflow_protocol as p
 import parity_wrappers as w

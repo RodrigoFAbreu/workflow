@@ -2,6 +2,8 @@
 //! (`scripts/workflow_protocol.py`). Skipped with a message when the Python source
 //! or `python3` is absent.
 
+mod frozen;
+
 use std::path::PathBuf;
 use std::process::Command;
 
@@ -14,8 +16,12 @@ fn repo() -> PathBuf {
 
 fn generate(arg: &str) -> Option<(bool, Vec<u8>)> {
     let root = repo();
-    if !root.join("scripts/workflow_protocol.py").exists() {
-        eprintln!("skipped: scripts/workflow_protocol.py not found");
+    let scripts = frozen::scripts()?;
+    if !scripts.join("workflow_protocol.py").exists() {
+        eprintln!(
+            "skipped: workflow_protocol.py not found in {}",
+            scripts.display()
+        );
         return None;
     }
     match Command::new("python3")

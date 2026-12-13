@@ -1,7 +1,10 @@
 //! Compares what the frozen Python would run (and raise) with what the Rust
 //! seam builds (and raises). Python is the real `scripts/*.py`, with
 //! `subprocess.run` recorded or run for real. Skipped, loudly, when `python3`
-//! or the scripts are not available.
+//! or the scripts are not available. The scripts are the frozen ones (the parity oracle,
+//! `tests/frozen/mod.rs`), never the repository's installed `scripts/`.
+
+mod frozen;
 
 use std::collections::BTreeMap;
 use std::ffi::OsString;
@@ -22,20 +25,19 @@ const INJECTED: [(&str, &str); 5] = [
     ("GIT_NO_REPLACE_OBJECTS", "0"),
 ];
 
-fn scripts_dir() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../scripts")
-}
-
 fn python(code: &str, args: &[&str], path_prefix: Option<&Path>) -> Option<String> {
-    if !scripts_dir().join("workflow_state.py").exists() {
-        eprintln!("SKIP: scripts/workflow_state.py not found");
+    let scripts = frozen::scripts()?;
+    if !scripts.join("workflow_state.py").exists() {
+        eprintln!("SKIP: workflow_state.py not found in {}", scripts.display());
         return None;
     }
     let mut c = Command::new("python3");
-    c.arg("-c")
+    // `-B`: no bytecode written into the frozen tree (its digest is verified).
+    c.arg("-B")
+        .arg("-c")
         .arg(code)
         .args(args)
-        .env("WF_SCRIPTS", scripts_dir());
+        .env("WF_SCRIPTS", &scripts);
     for (k, v) in INJECTED {
         c.env(k, v);
     }
