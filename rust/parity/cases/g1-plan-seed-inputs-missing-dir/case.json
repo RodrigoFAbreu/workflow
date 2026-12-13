@@ -1,0 +1,24 @@
+{
+  "id": "g1-plan-seed-inputs-missing-dir",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "plan-seed-inputs",
+      ".",
+      "wi",
+      "missing"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "plan-seed-inputs",
+      ".",
+      "wi",
+      "missing"
+    ]
+  },
+  "defect": "DIV-G1-PYTHON-TRACEBACK"
+}

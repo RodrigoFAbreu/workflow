@@ -1,0 +1,22 @@
+{
+  "id": "g1-plan-preflight-missing-arg",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "plan-preflight",
+      "wi",
+      "v0"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "plan-preflight",
+      "wi",
+      "v0"
+    ]
+  },
+  "defect": "DIV-G1-PYTHON-TRACEBACK"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "g1-implementation-changes-missing-arg",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "implementation-changes",
+      ".",
+      "wi",
+      "changes",
+      "outgoing"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "implementation-changes",
+      ".",
+      "wi",
+      "changes",
+      "outgoing"
+    ]
+  },
+  "defect": "DIV-G1-PYTHON-TRACEBACK"
+}

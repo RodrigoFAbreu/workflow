@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<stdin>", line 24, in <module>
+  File "<fixture>/scripts/workflow_fingerprint.py", line 1027, in load_plan_stage_classification
+    data = json.loads(_read_bytes_at_source(repo_root, rel, at_commit))
+  File "<stdlib>/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "<stdlib>/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "<stdlib>/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)

@@ -1,0 +1,21 @@
+{
+  "id": "g1-token-fixed",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "token"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "token"
+    ]
+  },
+  "env": {
+    "PARITY_G1_TOKEN_BYTES": "g1-parity!+/=?az"
+  },
+  "stdin": "ignored\n"
+}

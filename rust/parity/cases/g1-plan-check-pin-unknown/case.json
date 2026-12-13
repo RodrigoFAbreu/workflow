@@ -1,0 +1,24 @@
+{
+  "id": "g1-plan-check-pin-unknown",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "plan-check-pin",
+      ".",
+      "wi",
+      "pin"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "plan-check-pin",
+      ".",
+      "wi",
+      "pin"
+    ]
+  },
+  "defect": "DIV-G1-PYTHON-TRACEBACK"
+}

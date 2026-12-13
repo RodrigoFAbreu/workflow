@@ -1,0 +1,43 @@
+{
+  "id": "g1-plan-changes-both-sections",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "plan-changes",
+      ".",
+      "wi",
+      ".ai-review/wi/current.staging-t/CHANGES_SINCE_REVIEW.md",
+      ".ai-review/wi/current",
+      ".ai-review/wi/.pin",
+      ".ai-review/wi/.pin.staging-t"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "plan-changes",
+      ".",
+      "wi",
+      ".ai-review/wi/current.staging-t/CHANGES_SINCE_REVIEW.md",
+      ".ai-review/wi/current",
+      ".ai-review/wi/.pin",
+      ".ai-review/wi/.pin.staging-t"
+    ]
+  },
+  "cwd_tree": true,
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "tag": "base",
+        "message": "base\n",
+        "files": {
+          "README.md": "readme\n",
+          "docs/plan.md": "# Plan (Revision 1)\n\nStep one.\nStep two.\n"
+        }
+      }
+    ]
+  }
+}

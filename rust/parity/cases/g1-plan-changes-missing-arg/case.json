@@ -1,0 +1,22 @@
+{
+  "id": "g1-plan-changes-missing-arg",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "plan-changes",
+      ".",
+      "wi"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "plan-changes",
+      ".",
+      "wi"
+    ]
+  },
+  "defect": "DIV-G1-PYTHON-TRACEBACK"
+}

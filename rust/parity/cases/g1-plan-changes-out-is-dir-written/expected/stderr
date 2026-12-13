@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "<fixture>/scripts/workflow_fingerprint.py", line 3808, in write_changes_since_review
+    out_path.write_bytes(content)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "<stdlib>/pathlib/__init__.py", line 796, in write_bytes
+    with self.open(mode='wb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "<stdlib>/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '.ai-review/wi/current.staging-t/CHANGES_SINCE_REVIEW.md'

@@ -1,0 +1,25 @@
+{
+  "id": "g1-plan-seed-inputs-source-symlink",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "plan-seed-inputs",
+      ".",
+      "wi",
+      "bundle"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "plan-seed-inputs",
+      ".",
+      "wi",
+      "bundle"
+    ]
+  },
+  "cwd_tree": true,
+  "defect": "DIV-G1-PYTHON-TRACEBACK"
+}

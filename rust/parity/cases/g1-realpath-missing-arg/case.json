@@ -1,0 +1,20 @@
+{
+  "id": "g1-realpath-missing-arg",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "realpath",
+      "."
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "realpath",
+      "."
+    ]
+  },
+  "defect": "DIV-G1-PYTHON-TRACEBACK"
+}

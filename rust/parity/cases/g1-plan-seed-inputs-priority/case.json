@@ -1,0 +1,24 @@
+{
+  "id": "g1-plan-seed-inputs-priority",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "plan-seed-inputs",
+      "repo",
+      "wi",
+      "bundle"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "plan-seed-inputs",
+      "repo",
+      "wi",
+      "bundle"
+    ]
+  },
+  "cwd_tree": true
+}

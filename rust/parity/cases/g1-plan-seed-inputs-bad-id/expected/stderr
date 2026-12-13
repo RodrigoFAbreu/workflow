@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "<fixture>/scripts/workflow_fingerprint.py", line 3106, in seed_plan_review_inputs
+    inputs_dir = Path(repo_root) / resolve_plan_review_inputs_dir(repo_root, work_item_id)
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<fixture>/scripts/workflow_fingerprint.py", line 3040, in resolve_plan_review_inputs_dir
+    validate_work_item_id(work_item_id)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "<fixture>/scripts/workflow_fingerprint.py", line 694, in validate_work_item_id
+    raise InvalidWorkItemIdError(work_item_id)
+workflow_fingerprint.InvalidWorkItemIdError

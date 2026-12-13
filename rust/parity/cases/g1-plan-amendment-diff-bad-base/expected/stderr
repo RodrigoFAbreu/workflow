@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<stdin>", line 30, in <module>
+  File "<stdlib>/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '--literal-pathspecs', 'diff', '--no-ext-diff', '--no-textconv', '--no-color', '--src-prefix=a/', '--dst-prefix=b/', '--no-renames', '--binary', '-U3', 'missing-base', '--', 'docs/ai-workflow/registry/wi-artifacts.json', 'docs/mapping.json', 'docs/plan.md', 'docs/registry.json']' returned non-zero exit status 128.
