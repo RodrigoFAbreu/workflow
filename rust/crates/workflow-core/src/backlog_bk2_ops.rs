@@ -29,7 +29,7 @@ fn saved_value(saved: Option<Snapshot>) -> Value {
 
 struct InjectRenameFailure<'a> {
     path: &'a Path,
-    unlink_temp: bool,
+    injection: Option<&'a str>,
 }
 
 impl TempRoot for InjectRenameFailure<'_> {
@@ -49,10 +49,14 @@ impl TempRoot for InjectRenameFailure<'_> {
             .create_new(true)
             .mode(0o600)
             .open(&path)?;
-        if self.unlink_temp {
-            std::fs::remove_file(&path)?;
-        } else {
-            std::fs::create_dir(self.path)?;
+        match self.injection {
+            Some("unlink-temp") => std::fs::remove_file(&path)?,
+            Some("readonly-fd") => {
+                drop(file);
+                let file = File::open(&path)?;
+                return Ok((path, file));
+            }
+            _ => std::fs::create_dir(self.path)?,
         }
         Ok((path, file))
     }
@@ -81,9 +85,9 @@ fn file_op(args: &Args<'_>) -> std::result::Result<Result<Frame>, BadRequest> {
     let inject = args.opt(usize::MAX, "inject");
     let failure = InjectRenameFailure {
         path,
-        unlink_temp: inject.and_then(Value::as_str) == Some("unlink-temp"),
+        injection: inject.and_then(Value::as_str),
     };
-    let temp: &dyn TempRoot = if inject == Some(&Value::Bool(true)) || failure.unlink_temp {
+    let temp: &dyn TempRoot = if inject == Some(&Value::Bool(true)) || failure.injection.is_some() {
         &failure
     } else {
         &fixed
@@ -162,6 +166,8 @@ pub fn dispatch(
         "bk2.generator" => {
             let root = root()?;
             let timeout = args.opt(usize::MAX, "timeout") == Some(&Value::Bool(true));
+            let parent_spawn_error =
+                args.opt(usize::MAX, "parent_spawn_error") == Some(&Value::Bool(true));
             declaration(root)
                 .and_then(|d| {
                     let (raw, _, _) = read_backlog(root, &d)?;
@@ -173,6 +179,11 @@ pub fn dispatch(
                                 [("WORKFLOW_BACKLOG_SHA256".into(), sha256_hex(&raw))]
                             );
                             Err(RunFailure::TimedOut)
+                        } else if parent_spawn_error {
+                            Err(RunFailure::Spawn(crate::git::SpawnError {
+                                errno: 24,
+                                filename_repr: crate::pyfmt::py_repr_str(program),
+                            }))
                         } else {
                             SystemGit::with_program(program).run(cmd)
                         }
