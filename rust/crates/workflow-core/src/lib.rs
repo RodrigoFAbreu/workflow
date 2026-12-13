@@ -32,6 +32,7 @@ pub mod gate_policy_evidence_git_ops;
 pub mod gate_policy_history;
 pub mod gate_policy_history_ops;
 pub mod gate_policy_ops;
+pub mod generator_g1;
 pub mod git;
 pub mod git_fingerprint;
 pub mod git_state;

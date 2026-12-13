@@ -36,6 +36,8 @@ pub(crate) enum Command {
     State(Vec<OsString>),
     /// `fingerprint`, with the arguments after it (slice FG3).
     Fingerprint(Vec<OsString>),
+    /// Standalone generator helpers (slice G1).
+    Generator(Vec<OsString>),
     /// A step call (`[--repo-root P] [--now T] <noun> <verb> ...`), every argument.
     Step(Vec<OsString>),
 }
@@ -70,6 +72,7 @@ pub(crate) fn parse(args: Vec<OsString>) -> Command {
         Some("protocol") => Command::Protocol(rest),
         Some("state") => Command::State(rest),
         Some("fingerprint") => Command::Fingerprint(rest),
+        Some("generator") => Command::Generator(rest),
         Some(flag @ ("--version" | "-h" | "--help")) => {
             if let Some(extra) = rest.first() {
                 Command::Usage(format!("{flag} takes no arguments (got {extra:?})"))
