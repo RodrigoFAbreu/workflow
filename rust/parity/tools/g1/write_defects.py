@@ -5,10 +5,6 @@ from pathlib import Path
 import sys
 
 DESCRIPTIONS = {
-    "DIV-G1-PYTHON-TRACEBACK": (
-        "D-009. The frozen command reports the Python stack and source positions when an "
-        "exception escapes. Rust reports the exception class and message without Python stack frames."
-    ),
     "DIV-G1-NONUTF8-TEXT": (
         "D-006 and D-009. Python decodes undecodable text argument bytes with surrogateescape. "
         "Rust reports the UTF-8 conversion failure on string-valued operands that require "

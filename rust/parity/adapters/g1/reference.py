@@ -5,9 +5,9 @@ import os
 from pathlib import Path
 import re
 import shlex
+import signal
 import subprocess
 import sys
-import sysconfig
 from contextlib import contextmanager
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -79,24 +79,32 @@ def installed_modules(env, frozen, helper, args, imports_via_env):
             installed.unlink()
 
 
-def stable_trace_paths(stderr, cwd):
-    """Make only filename prefixes of escaped traceback frames portable."""
-    if not stderr.startswith(b"Traceback (most recent call last):\n"):
-        return stderr
-    paths = [(os.fsencode(cwd), b"<fixture>")]
-    for name in ("stdlib", "platstdlib"):
-        if directory := sysconfig.get_path(name):
-            paths.append((os.fsencode(directory), b"<stdlib>"))
-    lines = stderr.splitlines(keepends=True)
-    for index, line in enumerate(lines):
-        if line.startswith(b'  File "'):
-            for path, replacement in paths:
-                line = line.replace(b'"' + path + b"/", b'"' + replacement + b"/", 1)
-            lines[index] = line
-    return b"".join(lines)
+def exception_launcher(source, filename):
+    """Use the FG3 convention for an exception escaping __main__."""
+    return (
+        "import sys, traceback\n"
+        "import __main__\n"
+        f"code = compile({source!r}, {filename!r}, 'exec')\n"
+        "try:\n"
+        "    exec(code, __main__.__dict__)\n"
+        "except Exception as exc:\n"
+        "    sys.stdout.flush()\n"
+        "    sys.stderr.write('Traceback (most recent call last):\\n' + traceback.format_exception_only(exc)[-1])\n"
+        "    sys.exit(1)\n"
+    )
 
 
-def run(frozen_call, helper, args, execute=subprocess.run):
+def execute_reference(argv, *, input, env, stderr):
+    # Keep the interpreter mode, flags and argv seen by the frozen body.
+    if input is not None:
+        input = exception_launcher(input, "<stdin>").encode()
+    else:
+        source = argv.index("-c") + 1
+        argv[source] = exception_launcher(argv[source], "<string>")
+    return subprocess.run(argv, input=input, env=env, stderr=stderr)
+
+
+def run(frozen_call, helper, args, execute=execute_reference):
     env = os.environ.copy()
     if helper == "plan-changes":
         env["TMPDIR"] = env["HOME"]
@@ -107,17 +115,22 @@ def run(frozen_call, helper, args, execute=subprocess.run):
     flags, stdin = extract(path, helper)
     if diff_opts := env.get("PARITY_G1_GIT_DIFF_OPTS"):
         env["GIT_DIFF_OPTS"] = diff_opts
-    fixture = Path.cwd()
     if subdir := env.get("PARITY_G1_SUBDIR"):
         os.chdir(subdir)
     line, _ = SITES[helper]
     command = path.read_text().splitlines()[line - 1]
     with installed_modules(env, frozen, helper, args, command.lstrip().startswith("PYTHONPATH=")):
-        result = execute([sys.executable, *flags, *args], input=stdin, env=env, stderr=subprocess.PIPE)
-    sys.stderr.buffer.write(stable_trace_paths(result.stderr, fixture))
+        result = execute([sys.executable, *flags, *args], input=stdin, env=env, stderr=None)
     return result.returncode
 
 
 if __name__ == "__main__":
     frozen_call, helper, *args = sys.argv[1:]
-    sys.exit(run(frozen_call, helper, args))
+    status = run(frozen_call, helper, args)
+    if status < 0:
+        # Preserve signal termination after cleaning up the fixture installation.
+        signum = -status
+        if signum != signal.SIGKILL:
+            signal.signal(signum, signal.SIG_DFL)
+        signal.raise_signal(signum)
+    sys.exit(status)

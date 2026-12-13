@@ -14,7 +14,6 @@ from parity import store_tree
 CASES = PARITY / "cases"
 STATE = "docs/ai-workflow/WORKFLOW_STATE.json"
 ARTIFACTS = "docs/ai-workflow/registry/wi-artifacts.json"
-TRACE = "DIV-G1-PYTHON-TRACEBACK"
 NONUTF8 = "DIV-G1-NONUTF8-TEXT"
 DEFECTS = {}
 
@@ -103,7 +102,7 @@ def preflight():
     put(helper, "malformed-state", ["wi", "v0", "."], files={STATE: "{"})
     put(helper, "invalid-state-type", ["wi", "v0", "."], files={STATE: "[]"})
     put(helper, "nonutf8-id", ["wi\udcfe", "v0", "."])
-    put(helper, "missing-arg", ["wi", "v0"], defect=TRACE)
+    put(helper, "missing-arg", ["wi", "v0"])
 
 
 def early_pin():
@@ -118,11 +117,11 @@ def early_pin():
     put(helper, "ready-exemption", [".", "wi", "absent"], repo=repo)
     put(helper, "legacy-exemption", [".", "wi", "absent"],
         files={STATE: simple_state({"governing_workflow_version": "1"})})
-    put(helper, "unknown", [".", "wi", "pin"], defect=TRACE)
+    put(helper, "unknown", [".", "wi", "pin"])
     put(helper, "missing-pin", [".", "wi", ""], files={STATE: simple_state(
         {"governing_workflow_version": "2.2"}
-    )}, defect=TRACE)
-    put(helper, "missing-arg", [".", "wi"], defect=TRACE)
+    )})
+    put(helper, "missing-arg", [".", "wi"])
 
 
 def guard():
@@ -162,14 +161,14 @@ def guard():
                             ("bad-utf8", b"\xff"), ("float", simple_state(
                                 {"reviewed_implementation_head": "head", "implementation_revision": 1.0}
                             ))]:
-        defect = "DIV-FLOAT" if scenario == "float" else TRACE
+        defect = "DIV-FLOAT" if scenario == "float" else None
         put(helper, scenario, [".", "wi", "head", "", "", "base"], defect=defect,
             files={STATE: state} if state is not None else None)
-    put(helper, "noninteger", [".", "wi", "head", "old", "2.0", "base"], defect=TRACE,
+    put(helper, "noninteger", [".", "wi", "head", "old", "2.0", "base"],
         files={STATE: simple_state({"reviewed_implementation_head": "head"})})
     put(helper, "nonutf8-text", [".", "wi", "head\udcfe", "", "", "base"], defect=NONUTF8,
         files={STATE: simple_state({"reviewed_implementation_head": "head"})})
-    put(helper, "missing-arg", [".", "wi"], defect=TRACE)
+    put(helper, "missing-arg", [".", "wi"])
 
 
 def seed():
@@ -184,13 +183,13 @@ def seed():
     put(helper, "nonutf8-path", [".", "wi", "bundl\udcfe"], files={b"bundl\xfe/marker": ""})
     put(helper, "source-symlink", [".", "wi", "bundle"], files={
         "bundle/marker": "", f"{base}/plan-inputs/REVIEW_REQUEST.md": {"symlink": "missing"}
-    }, defect=TRACE)
+    })
     put(helper, "not-a-file", [".", "wi", "bundle"], files={
         "bundle/marker": "", f"{base}/current/REVIEW_REQUEST.md/marker": ""
-    }, defect=TRACE)
-    put(helper, "bad-id", [".", "", ""], defect=TRACE)
-    put(helper, "missing-dir", [".", "wi", "missing"], defect=TRACE)
-    put(helper, "missing-arg", [".", "wi"], defect=TRACE)
+    })
+    put(helper, "bad-id", [".", "", ""])
+    put(helper, "missing-dir", [".", "wi", "missing"])
+    put(helper, "missing-arg", [".", "wi"])
 
 
 def refresh():
@@ -208,10 +207,9 @@ def refresh():
         })
     put(helper, "absent-copies", [".", "wi", "", ""], repo=plan_repo())
     put(helper, "pin-file-absent", [".", "wi", "bundle", "pin"], repo=plan_repo(),
-        files={"bundle/files/docs/plan.md": "original"}, defect=TRACE)
-    put(helper, "unknown-item", [".", "other", "bundle", "pin"], repo=plan_repo(),
-        defect=TRACE)
-    put(helper, "missing-arg", [".", "wi", "bundle"], repo=plan_repo(), defect=TRACE)
+        files={"bundle/files/docs/plan.md": "original"})
+    put(helper, "unknown-item", [".", "other", "bundle", "pin"], repo=plan_repo())
+    put(helper, "missing-arg", [".", "wi", "bundle"], repo=plan_repo())
 
 
 def amendments():
@@ -241,8 +239,7 @@ def amendments():
     ]:
         repo = plan_repo(amendment_history=[{"amendment_id": "a1"}], amendment_base_commit=base)
         repo["unstaged"]["docs/plan.md"] = "# Plan (Revision 3)\n\nNew content\n"
-        has_error = scenario in ("no-manifest", "bad-base", "output-directory")
-        put(helper, scenario, args, repo=repo, files=file_set, defect=TRACE if has_error else None)
+        put(helper, scenario, args, repo=repo, files=file_set)
     repo = plan_repo(amendment_history=[{"amendment_id": "a1"}], amendment_base_commit="HEAD~1")
     previous = repo["commits"][1]["files"]
     declaration = json.loads(previous[ARTIFACTS])
@@ -259,15 +256,13 @@ def amendments():
 
     broken = deepcopy(repo)
     broken["commits"][1]["files"][ARTIFACTS] = "{"
-    put(helper, "malformed-base-declaration", args, repo=broken, files=manifest, defect=TRACE)
+    put(helper, "malformed-base-declaration", args, repo=broken, files=manifest)
     repo = plan_repo(amendment_history=[{"amendment_id": "a1", "resolved_at_plan_revision": None}])
-    put(helper, "missing-base", args, repo=repo, files=manifest, defect=TRACE)
-    put(helper, "bad-history", args, files={STATE: simple_state({"amendment_history": [1]})},
-        defect=TRACE)
-    put(helper, "bad-state-shape", args, files={STATE: "[]"}, defect=TRACE)
-    put(helper, "closed-output-directory", args, files={f"{args[2]}/marker": ""},
-        defect=TRACE)
-    put(helper, "missing-arg", args[:3], defect=TRACE)
+    put(helper, "missing-base", args, repo=repo, files=manifest)
+    put(helper, "bad-history", args, files={STATE: simple_state({"amendment_history": [1]})})
+    put(helper, "bad-state-shape", args, files={STATE: "[]"})
+    put(helper, "closed-output-directory", args, files={f"{args[2]}/marker": ""})
+    put(helper, "missing-arg", args[:3])
 
 
 def p7_repositories():
@@ -305,8 +300,8 @@ def writer_cases():
     helper = "plan-changes"
     for scenario in ["both-sections", "stale-out-removed", "state-missing", "outgoing-pin-missing"]:
         replay(f"fg2-pw-{scenario}", helper)
-    replay("fg2-pw-out-is-dir-written", helper, defect=TRACE)
-    put(helper, "missing-arg", [".", "wi"], defect=TRACE)
+    replay("fg2-pw-out-is-dir-written", helper)
+    put(helper, "missing-arg", [".", "wi"])
 
     helper = "implementation-changes"
     for scenario in ["both-sections", "stale-out-removed", "state-not-json", "old-manifest-absent"]:
@@ -333,7 +328,7 @@ def writer_cases():
         if current is not None:
             files["new"] = current
         put(helper, scenario, args, files=files)
-    put(helper, "missing-arg", args[:-1], defect=TRACE)
+    put(helper, "missing-arg", args[:-1])
 
 
 def miscellany():
@@ -364,7 +359,7 @@ def miscellany():
         ("relative-root", "not/there", "new/path", {}),
     ]:
         put("realpath", scenario, [root, path], files=files)
-    put("realpath", "missing-arg", ["."], defect=TRACE)
+    put("realpath", "missing-arg", ["."])
 
 
 def main():
