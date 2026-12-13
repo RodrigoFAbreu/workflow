@@ -36,6 +36,7 @@ headings, one level up. In the order the slices were written:
 - [Slice A2b-i: the plan authoring steps](a2b.md)
 - [Slice FG3: the fingerprint command line, `workflow fingerprint`](fg3.md)
 - [Slice BK1: pure backlog functions](bk1.md)
+- [Slice BK2: backlog IO and command line](bk2.md)
 
 ## Adding a slice
 

@@ -284,3 +284,33 @@ parser at several widths and colours, every path and its exits, every flag alone
 launcher form, a removed working directory, and three `DIV-NONUTF8-ARGV` divergences. Their Python
 side is the oracle's script run as `__main__` with the prog the Rust side prints; a `git` wrapper on
 `PATH` fixes the recorded `worktree_root`, which `bundle_id` hashes.
+
+## Slice BK2
+
+`workflow backlog [--repo-root PATH] <command> ...` runs the structured backlog
+commands from frozen `scripts/workflow_backlog.py`. The parser uses the script’s
+fixed program name `workflow_backlog.py` in help and usage. With an omitted or
+empty `--repo-root`, it asks git for the working directory’s top level and
+falls back to the working directory. Supply `--repo-root` after `backlog` and
+before the command.
+
+| Command | Successful result |
+|---|---|
+| `status` | Declaration and validity, item counts and roadmap freshness when available |
+| `next` | Selected item, other in-progress items and warnings |
+| `preflight-accept ID` | The item’s current status and affected paths |
+| `accept ID [--release RELEASE]` | The accepted item, status, paths and optional release |
+| `generate [--replace]` | The generated roadmap path and generator kind |
+| `check` | The path to the fresh roadmap |
+
+Each successful invocation prints one sorted JSON line and exits 0. With no
+declaration every command prints `{"declared": false}`. `status` reports invalid
+declarations, invalid backlog data and stale roadmap pages inside its JSON
+result. Command refusals write an `error:` line and a `next step:` line to
+stderr. A stale page in `check` exits 1 and other refusals exit 2. Usage errors
+exit 2 and print usage followed by `error: usage:`. Help exits 0 on stdout.
+Exceptions escaping the command print the traceback heading and exception-only
+line to stderr and exit 1.
+
+See the [BK2 slice record](../../rust/crates/workflow-core/docs/protocol/bk2.md)
+for generator behavior, recovery and parity evidence.
