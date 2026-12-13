@@ -1,0 +1,718 @@
+//! The read-only retention report from the frozen workflow_retention.py.
+
+mod cli;
+#[allow(unsafe_code)]
+mod walk;
+
+pub use cli::{render_text, report_command, size, CommandOutput};
+pub use walk::{open_review_root, ReadErrors};
+
+use std::collections::{BTreeMap, HashMap};
+use std::fmt;
+use std::fs;
+use std::os::unix::ffi::OsStrExt;
+use std::os::unix::fs::MetadataExt;
+use std::path::{Path, PathBuf};
+
+use serde_json::{json, Map, Value};
+
+use crate::forge::{self, Forge, GhRunner, Resolve};
+use crate::git::{self, Captured, CwdRepr, GitEnv, GitError, GitRunner, SubprocessCall};
+use crate::pyfmt::os::{oserror_text, path_text, py_normalize};
+use crate::pyfmt::{decode_text_mode, py_repr_str, py_strip, py_truthy, py_type_name};
+use crate::wferr::Error;
+
+const STATE_PATH: &str = "docs/ai-workflow/WORKFLOW_STATE.json";
+const COMPLETE: &str = "MILESTONE_COMPLETE";
+const ARCHIVE_SUFFIX: &str = ".tar.zst";
+const KEEP_RECENT: usize = 3;
+pub const DEFAULT_TTL_DAYS: i64 = 30;
+pub const DEFAULT_ARCHIVE_ROOT: &str = "~/.local/share/workflow-archive";
+
+/// Python's coded refusal. Its exception text is the message alone.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RetentionError {
+    pub code: &'static str,
+    pub message: String,
+    pub next_step: &'static str,
+}
+
+impl RetentionError {
+    fn new(code: &'static str, message: impl Into<String>, next_step: &'static str) -> Self {
+        Self {
+            code,
+            message: message.into(),
+            next_step,
+        }
+    }
+}
+
+impl fmt::Display for RetentionError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(&self.message)
+    }
+}
+
+impl std::error::Error for RetentionError {}
+
+#[derive(Debug)]
+pub enum ReportError {
+    Refused(RetentionError),
+    Python(Error),
+}
+
+impl From<RetentionError> for ReportError {
+    fn from(error: RetentionError) -> Self {
+        Self::Refused(error)
+    }
+}
+
+impl From<Error> for ReportError {
+    fn from(error: Error) -> Self {
+        Self::Python(error)
+    }
+}
+
+pub fn load_state(repo_root: &Path) -> Result<Value, ReportError> {
+    let path = repo_root.join(STATE_PATH);
+    if path.as_os_str().as_bytes().contains(&0) {
+        return Err(Error::builtin("ValueError", "embedded null byte").into());
+    }
+    let bytes = fs::read(&path).map_err(|error| {
+        if error.kind() == std::io::ErrorKind::NotFound {
+            RetentionError::new(
+                "state_missing",
+                format!("{STATE_PATH} does not exist in {}", path_text(repo_root)),
+                "run it in a Workflow repository, or pass --repo-root",
+            )
+        } else {
+            RetentionError::new(
+                "state_invalid",
+                format!(
+                    "{STATE_PATH} cannot be read: {}",
+                    oserror_text(&error, Some(&path), None)
+                ),
+                "repair the state file",
+            )
+        }
+    })?;
+    let text = decode_text_mode(&bytes).map_err(|error| {
+        RetentionError::new(
+            "state_invalid",
+            format!("{STATE_PATH} is not valid UTF-8 (byte {})", error.start),
+            "repair the state file",
+        )
+    })?;
+    let state = crate::pyjson::read(&text, true).map_err(|error| -> ReportError {
+        let error = crate::json::JsonError::from(error);
+        if error.domain_refusal().is_some() {
+            Error::from(crate::errors::WorkflowError::from_json_error(&error)).into()
+        } else {
+            let message = match error {
+                crate::json::JsonError::Syntax(message) => message,
+                other => other.to_string(),
+            };
+            RetentionError::new(
+                "state_invalid",
+                format!("{STATE_PATH} is not JSON: {message}"),
+                "repair the state file",
+            )
+            .into()
+        }
+    })?;
+    if !state["work_items"].is_object() {
+        return Err(RetentionError::new(
+            "state_invalid",
+            format!("{STATE_PATH} has no work_items object"),
+            "repair the state file",
+        )
+        .into());
+    }
+    Ok(state)
+}
+
+fn without_final_newline(text: &str) -> &str {
+    text.strip_suffix('\n').unwrap_or(text)
+}
+
+pub fn anchor(item: &Value) -> Option<&str> {
+    let approval = &item["technical_approval"];
+    let commit = if py_truthy(&approval["reviewed_content_commit"])
+        && py_truthy(&approval["approved_review_content_id"])
+    {
+        &approval["reviewed_content_commit"]
+    } else {
+        &item["reviewed_implementation_head"]
+    };
+    commit.as_str().filter(|text| {
+        let text = without_final_newline(text);
+        text.len() == 40
+            && text
+                .bytes()
+                .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+    })
+}
+
+pub fn tracked_counts(
+    git: &dyn GitRunner,
+    repo_root: &Path,
+) -> Result<BTreeMap<String, usize>, ReportError> {
+    let done = git::subprocess_run(
+        git,
+        &SubprocessCall {
+            argv: ["git", "ls-files", "-z", "--", ".ai-review"]
+                .map(str::to_owned)
+                .into(),
+            cwd: Some((repo_root.into(), CwdRepr::Path)),
+            env: GitEnv::Inherit,
+            input: None,
+            text: false,
+            check: false,
+            timeout: None,
+        },
+    )
+    .map_err(|error| match error {
+        GitError::Spawn(_) => RetentionError::new(
+            "repository_unknown",
+            format!("git could not run: {error}"),
+            "install Git",
+        )
+        .into(),
+        other => ReportError::Python(Error::Git(other)),
+    })?;
+    let (Captured::Bytes(stdout), Captured::Bytes(stderr)) = (done.stdout, done.stderr) else {
+        unreachable!("byte mode")
+    };
+    if done.returncode != 0 {
+        return Err(RetentionError::new(
+            "repository_unknown",
+            format!(
+                "git ls-files failed: {}",
+                py_strip(&String::from_utf8_lossy(&stderr))
+            ),
+            "run it inside a Git repository, or pass --repo-root",
+        )
+        .into());
+    }
+    let listing = std::str::from_utf8(&stdout).map_err(|_| {
+        RetentionError::new("repository_unknown",
+        "git ls-files printed a path under .ai-review that is not valid UTF-8",
+        "rename or untrack that path (git ls-files -z -- .ai-review lists them), then run it again")
+    })?;
+    let mut counts = BTreeMap::new();
+    for path in listing.split('\0') {
+        if let Some((".ai-review", remainder)) = path.split_once('/') {
+            if let Some((id, _)) = remainder.split_once('/') {
+                *counts.entry(id.to_owned()).or_default() += 1;
+            }
+        }
+    }
+    Ok(counts)
+}
+
+pub struct ReportOptions<'a> {
+    pub archive_root: &'a Path,
+    pub ttl_days: i64,
+    /// UTC Unix timestamp in microseconds.
+    pub now: i64,
+    pub review_root: Option<&'a fs::File>,
+}
+
+pub struct ReportContext<'a> {
+    pub forge: Forge<'a>,
+    pub run: &'a dyn GhRunner,
+    pub resolve: Option<Resolve<'a>>,
+    pub platform_ok: bool,
+}
+
+pub const fn platform_ok() -> bool {
+    cfg!(all(target_os = "linux", target_arch = "x86_64"))
+}
+
+pub fn iso(moment: i64) -> String {
+    format!(
+        "{:0>20}",
+        crate::clock::format_utc_stamp(moment.div_euclid(1_000_000))
+    )
+}
+
+fn valid_id(id: &str) -> bool {
+    let text = without_final_newline(id);
+    !matches!(id, "runtime" | "archive")
+        && text.len() <= 64
+        && text
+            .bytes()
+            .next()
+            .is_some_and(|b| b.is_ascii_lowercase() || b.is_ascii_digit())
+        && text
+            .bytes()
+            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'_' | b'-'))
+}
+
+pub fn query(context: &ReportContext<'_>, root: &Path, commit: &str) -> Result<Value, Error> {
+    match forge::query_forge_pr_facts(
+        &context.forge,
+        root,
+        &json!(commit),
+        context.run,
+        context.resolve,
+    ) {
+        Ok(mut result) => Ok(result["facts"].take()),
+        Err(error) if error.is_parity_domain_refusal() => Err(error),
+        Err(error) => {
+            let code = match error.class_name() {
+                "ForgeUnavailableError" => "forge_unavailable",
+                "ForgeUndecidableError" => "forge_undecidable",
+                "ForgeProvenanceRequiredError" => "forge_provenance_required",
+                "ForgeDigestMismatchError" => "forge_digest_mismatch",
+                "ForgeRepositoryMismatchError" => "forge_repository_mismatch",
+                "ForgeUnparseableError" => "forge_unparseable",
+                _ if forge::is_forge_error(&error) => "forge_error",
+                _ => "unexpected",
+            };
+            Ok(json!(format!("query_failed:{code}")))
+        }
+    }
+}
+
+fn rejected(id: &str, item: &Value, reason: &str) -> Value {
+    json!({"work_item_id": id, "phase": item["phase"].as_str(), "reason": reason})
+}
+
+fn phase(items: &Map<String, Value>, key: &str) -> bool {
+    items
+        .get(key)
+        .is_some_and(|entry| entry["phase"] == COMPLETE)
+}
+
+fn classify(
+    context: &ReportContext<'_>,
+    repo_root: &Path,
+    items: &Map<String, Value>,
+) -> Result<(Vec<Merged>, Vec<Value>), Error> {
+    let mut children: HashMap<&str, Vec<&str>> = HashMap::new();
+    for (key, entry) in items {
+        if let Some(parent) = entry["parent_work_item_id"].as_str() {
+            children.entry(parent).or_default().push(key);
+        }
+    }
+    let mut not_finished = Vec::new();
+    let mut candidates = Vec::new();
+    for (id, entry) in items {
+        let reason = if !valid_id(id) {
+            "invalid_id"
+        } else if !entry.is_object() {
+            "invalid_entry"
+        } else if entry["phase"] != COMPLETE {
+            "open_phase"
+        } else {
+            let parent = &entry["parent_work_item_id"];
+            if parent.is_array() || parent.is_object() {
+                let kind = py_type_name(parent);
+                return Err(Error::builtin(
+                    "TypeError",
+                    format!("cannot use '{kind}' as a dict key (unhashable type: '{kind}')"),
+                ));
+            }
+            if (!parent.is_null() && !parent.as_str().is_some_and(|key| phase(items, key)))
+                || children
+                    .get(id.as_str())
+                    .is_some_and(|ids| ids.iter().any(|key| !phase(items, key)))
+            {
+                "family_open"
+            } else if let Some(commit) = anchor(entry) {
+                candidates.push((
+                    entry["last_transition"].as_str().unwrap_or(""),
+                    id.as_str(),
+                    commit,
+                ));
+                continue;
+            } else {
+                "no_anchor"
+            }
+        };
+        not_finished.push(rejected(id, entry, reason));
+    }
+    candidates.sort_by(|a, b| b.0.cmp(a.0).then_with(|| a.1.cmp(b.1)));
+    let mut merged = Vec::new();
+    for (last, id, commit) in candidates {
+        let facts = query(context, repo_root, commit)?;
+        if let Some(reason) = facts.as_str() {
+            not_finished.push(rejected(id, &items[id], reason));
+        } else {
+            match facts["state"].as_str() {
+                Some("merged") => merged.push(Merged {
+                    last: last.into(),
+                    id: id.into(),
+                    facts,
+                }),
+                Some("none") => not_finished.push(rejected(id, &items[id], "no_pull_request")),
+                _ => not_finished.push(rejected(
+                    id,
+                    &items[id],
+                    &format!(
+                        "pr_not_merged:{}",
+                        crate::pyfmt::py_str_value(&facts["state"])
+                    ),
+                )),
+            }
+        }
+    }
+    not_finished.sort_by(|a, b| a["work_item_id"].as_str().cmp(&b["work_item_id"].as_str()));
+    Ok((merged, not_finished))
+}
+
+struct Merged {
+    last: String,
+    id: String,
+    facts: Value,
+}
+
+fn expanduser(path: &Path, context: &ReportContext<'_>) -> Result<PathBuf, Error> {
+    let text = path_text(path);
+    let first = text.split('/').next().unwrap_or("");
+    let Some(user) = first.strip_prefix('~') else {
+        return Ok(path.to_owned());
+    };
+    let home = if user.is_empty() {
+        context
+            .forge
+            .environ
+            .get("HOME")
+            .map(PathBuf::from)
+            .or_else(|| walk::user_home(user))
+    } else {
+        walk::user_home(user)
+    };
+    home.map(|home| {
+        if let Some((_, rest)) = text.split_once('/') {
+            let home = if home.as_os_str().is_empty() {
+                Path::new("/")
+            } else {
+                &home
+            };
+            home.join(rest)
+        } else if home.as_os_str().is_empty() {
+            PathBuf::from("/")
+        } else {
+            home
+        }
+    })
+    .ok_or_else(|| Error::builtin("RuntimeError", "Could not determine home directory."))
+}
+
+pub fn build_report(
+    context: &ReportContext<'_>,
+    repo_root: &Path,
+    options: &ReportOptions<'_>,
+) -> Result<Value, ReportError> {
+    if !context.platform_ok {
+        return Err(RetentionError::new(
+            "path_unsafe",
+            "this platform has no descriptor-relative file access",
+            "run it on Linux or macOS",
+        )
+        .into());
+    }
+    let repo_root = py_normalize(repo_root);
+    let state = load_state(&repo_root)?;
+    let repository = forge::origin_repository(&context.forge, &repo_root).map_err(|error| {
+        if forge::is_forge_error(&error) {
+            RetentionError::new(
+                "repository_unknown",
+                error.message(),
+                "add a github.com `origin` remote, or pass --repo-root",
+            )
+            .into()
+        } else {
+            ReportError::Python(error)
+        }
+    })?;
+    let (_, repo_name) = repository.split_once('/').expect("validated repository");
+    if matches!(repo_name, "." | "..") {
+        return Err(RetentionError::new(
+            "repository_unknown",
+            format!(
+                "the repository name {} cannot name a directory",
+                py_repr_str(repo_name)
+            ),
+            "fix the `origin` remote, or pass --repo-root",
+        )
+        .into());
+    }
+    let archive_root = py_normalize(options.archive_root);
+    let archive_dir = py_normalize(&expanduser(&archive_root, context)?.join(repo_name));
+    let (merged, not_finished) = classify(
+        context,
+        &repo_root,
+        state["work_items"]
+            .as_object()
+            .expect("validated work_items"),
+    )?;
+    let tracked = tracked_counts(context.forge.git, &repo_root)?;
+    let mut errors = ReadErrors::new();
+    let own_fd = if options.review_root.is_none() {
+        open_review_root(&repo_root, &mut errors)
+    } else {
+        None
+    };
+    Assembly {
+        repo_root: &repo_root,
+        archive_dir: &archive_dir,
+        options,
+        ai_fd: options.review_root.or(own_fd.as_ref()),
+        tracked: &tracked,
+        errors,
+    }
+    .assemble(&repository, merged, not_finished)
+}
+
+fn absent_archive(readable: bool) -> Value {
+    json!({"present": false, "readable": readable, "bytes": null, "modified": null, "age_days": null, "prunable": false})
+}
+
+pub fn archive_fact(path: &Path, now: i64, ttl_days: i64, errors: &mut ReadErrors) -> Value {
+    match fs::symlink_metadata(path) {
+        Ok(info) if info.is_file() => {
+            let timestamp = info.mtime() as f64 + info.mtime_nsec() as f64 / 1e9;
+            let seconds = timestamp.floor();
+            let modified =
+                seconds as i64 * 1_000_000 + ((timestamp - seconds) * 1e6).round_ties_even() as i64;
+            let age = ((now - modified).max(0)) / 86_400_000_000;
+            json!({"present": true, "readable": true, "bytes": info.size(), "modified": iso(modified), "age_days": age, "prunable": age > ttl_days})
+        }
+        Ok(_) => absent_archive(true),
+        Err(error) if walk::absent(&error) => absent_archive(true),
+        Err(error) => {
+            walk::unreadable(errors, path, &error);
+            absent_archive(false)
+        }
+    }
+}
+
+struct Assembly<'a> {
+    repo_root: &'a Path,
+    archive_dir: &'a Path,
+    options: &'a ReportOptions<'a>,
+    ai_fd: Option<&'a fs::File>,
+    tracked: &'a BTreeMap<String, usize>,
+    errors: ReadErrors,
+}
+
+impl Assembly<'_> {
+    fn listing(&mut self, merged: &Merged) -> Value {
+        let pr = &merged.facts["pr"];
+        let folder = walk::review_folder(
+            self.ai_fd,
+            self.repo_root,
+            &merged.id,
+            self.tracked.get(&merged.id).copied().unwrap_or_default(),
+            &mut self.errors,
+        );
+        json!({"work_item_id": merged.id, "last_transition": (!merged.last.is_empty()).then_some(&merged.last),
+            "pull_request": {"number": pr["number"], "url": pr["url"]}, "review_folder": folder})
+    }
+
+    fn assemble(
+        mut self,
+        repository: &str,
+        merged: Vec<Merged>,
+        not_finished: Vec<Value>,
+    ) -> Result<Value, ReportError> {
+        let linked = fs::symlink_metadata(self.archive_dir).is_ok_and(|info| info.is_symlink());
+        if linked {
+            walk::note(&mut self.errors, self.archive_dir, "symlink: not followed");
+        }
+        let mut kept_recent = Vec::new();
+        let mut finished = Vec::new();
+        for (index, item) in merged.iter().enumerate() {
+            let mut record = self.listing(item);
+            if index < KEEP_RECENT {
+                kept_recent.push(record);
+            } else {
+                record["archive"] = if linked {
+                    absent_archive(true)
+                } else {
+                    archive_fact(
+                        &self
+                            .archive_dir
+                            .join(format!("{}{ARCHIVE_SUFFIX}", item.id)),
+                        self.options.now,
+                        self.options.ttl_days,
+                        &mut self.errors,
+                    )
+                };
+                finished.push(record);
+            }
+        }
+        let classes: HashMap<&str, &str> = [
+            (&finished, "finished"),
+            (&kept_recent, "recent"),
+            (&not_finished, "open"),
+        ]
+        .into_iter()
+        .flat_map(|(records, class)| {
+            records
+                .iter()
+                .filter_map(move |record| record["work_item_id"].as_str().map(|id| (id, class)))
+        })
+        .collect();
+        let mut archives = Vec::new();
+        let mut removing = Vec::new();
+        if !linked {
+            for name in walk::archive_names(self.archive_dir, &mut self.errors) {
+                if name.as_bytes().len() <= ARCHIVE_SUFFIX.len()
+                    || !name.as_bytes().ends_with(ARCHIVE_SUFFIX.as_bytes())
+                {
+                    continue;
+                }
+                let mut fact = archive_fact(
+                    &self.archive_dir.join(&name),
+                    self.options.now,
+                    self.options.ttl_days,
+                    &mut self.errors,
+                );
+                if fact["present"] == true {
+                    let name = path_text(Path::new(&name));
+                    let stem = name
+                        .strip_suffix(ARCHIVE_SUFFIX)
+                        .expect("matched archive suffix");
+                    let fields = fact.as_object_mut().expect("archive fact");
+                    fields.shift_remove("present");
+                    fields.shift_remove("readable");
+                    fields.insert("name".into(), json!(name));
+                    fields.insert("work_item_id".into(), json!(stem));
+                    fields.insert("item".into(), json!(classes.get(stem).unwrap_or(&"other")));
+                    archives.push(fact);
+                }
+            }
+            archives.sort_by(|a, b| a["name"].as_str().cmp(&b["name"].as_str()));
+            removing = walk::removing_ids(self.archive_dir, &mut self.errors);
+        }
+        let bytes: u128 = finished
+            .iter()
+            .map(|entry| {
+                entry["review_folder"]["bytes"]
+                    .as_number()
+                    .and_then(serde_json::Number::as_u128)
+                    .unwrap_or_default()
+            })
+            .sum();
+        let prunable = archives.iter().filter(|a| a["prunable"] == true).count();
+        let complete = self.errors.is_empty();
+        let read_errors: Vec<_> = self
+            .errors
+            .into_iter()
+            .map(|(path, error)| json!({"path": path, "error": error}))
+            .collect();
+        Ok(json!({
+            "schema_version": 1, "kind": "retention-report", "generated_at": iso(self.options.now),
+            "repository": repository, "archive_dir": path_text(self.archive_dir), "ttl_days": self.options.ttl_days,
+            "keep_recent": KEEP_RECENT, "finished": finished, "kept_recent": kept_recent,
+            "not_finished": not_finished, "archives": archives, "removing": removing, "complete": complete,
+            "read_errors": read_errors, "totals": {"finished": finished.len(), "finished_folder_bytes": bytes,
+                "archives": archives.len(), "prunable": prunable}
+        }))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn utc_seconds_floor_across_epoch_and_months() {
+        assert_eq!(iso(-1), "1969-12-31T23:59:59Z");
+        assert_eq!(iso(0), "1970-01-01T00:00:00Z");
+        assert_eq!(iso(1_709_164_800_000_000), "2024-02-29T00:00:00Z");
+    }
+
+    #[test]
+    fn anchor_keeps_the_approval_precedence() {
+        let item = json!({"technical_approval": {"reviewed_content_commit": "bad", "approved_review_content_id": true},
+            "reviewed_implementation_head": "a".repeat(40)});
+        assert_eq!(anchor(&item), None);
+        assert!(
+            anchor(&json!({"reviewed_implementation_head": format!("{}\n", "a".repeat(40))}))
+                .is_some()
+        );
+    }
+
+    #[test]
+    fn report_checks_origin_then_reuses_git_for_the_query_and_index() {
+        use crate::forge::{GhLocation, SystemEnviron};
+        use crate::git::{FakeGit, GitOutput, Timeout};
+        use crate::temp::SystemTempRoot;
+
+        struct ForgeOutput;
+        impl GhRunner for ForgeOutput {
+            fn run(&self, argv: &[Value], timeout: Timeout) -> Result<String, Error> {
+                assert_eq!(timeout, Timeout::Int(30));
+                Ok(if argv[1] == "pr" {
+                    "[]"
+                } else {
+                    r#"{"isInOrganization":false}"#
+                }
+                .into())
+            }
+        }
+
+        let root = crate::testdir::TestDir::new("rt1-git-order");
+        let state = root.join(STATE_PATH);
+        fs::create_dir_all(state.parent().unwrap()).unwrap();
+        fs::write(
+            state,
+            json!({"work_items": {"item": {
+                "phase": COMPLETE, "reviewed_implementation_head": "a".repeat(40),
+            }}})
+            .to_string(),
+        )
+        .unwrap();
+
+        let git = FakeGit::new();
+        for stdout in [
+            b"https://github.com/owner/project.git\n".as_slice(),
+            b"https://github.com/owner/project.git\n",
+            b".ai-review/item/file\0",
+        ] {
+            git.push(Ok(GitOutput {
+                status: 0,
+                stdout: stdout.into(),
+                stderr: Vec::new(),
+            }));
+        }
+        let context = ReportContext {
+            forge: Forge {
+                git: &git,
+                temp: &SystemTempRoot,
+                environ: &SystemEnviron,
+            },
+            run: &ForgeOutput,
+            resolve: Some(&|_| {
+                Ok(GhLocation {
+                    path: "/fixture/gh".into(),
+                    sha256: "fixture".into(),
+                })
+            }),
+            platform_ok: true,
+        };
+        let report = build_report(
+            &context,
+            &root,
+            &ReportOptions {
+                archive_root: &root.join("archives"),
+                ttl_days: DEFAULT_TTL_DAYS,
+                now: 0,
+                review_root: None,
+            },
+        )
+        .unwrap();
+        assert_eq!(report["not_finished"][0]["reason"], "no_pull_request");
+        let calls = git.calls();
+        assert_eq!(calls.len(), 3);
+        assert_eq!(calls[0].args, ["remote", "get-url", "origin"]);
+        assert_eq!(calls[1].args, calls[0].args);
+        assert_eq!(calls[2].args, ["ls-files", "-z", "--", ".ai-review"]);
+        assert!(calls.iter().all(|call| call.cwd.as_deref() == Some(&*root)));
+    }
+}

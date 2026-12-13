@@ -1,0 +1,407 @@
+use std::collections::BTreeMap;
+use std::fmt::Write;
+use std::path::Path;
+
+use serde_json::Value;
+
+use crate::pyargparse::{Arg, ArgValue, ArgumentParser, FormatEnv, ParseError};
+use crate::pyfmt::{py_repr_str, py_truthy};
+
+use super::{
+    build_report, ReportContext, ReportError, ReportOptions, RetentionError, DEFAULT_ARCHIVE_ROOT,
+};
+
+const PROG: &str = "workflow_retention.py";
+const COMMANDS: [&str; 4] = ["report", "archive", "remove", "prune"];
+const MAX_TTL_DAYS: i64 = 3650;
+const DESCRIPTION: &str = "The retention report (workflow-2.20.0, `retention-report`, D-Surface, D-Finished, D-Report, D-Output, D-Writes).";
+const CHOICES: &str = "{report,archive,remove,prune}";
+const COMMAND_HELP: [&str; 4] = [
+    "print the retention report (writes nothing)",
+    "pack a finished item's review folder (a dry run without --apply)",
+    "remove an archived finished item's review folder (a dry run without --apply)",
+    "remove archives past the time to live (a dry run without --apply)",
+];
+
+fn root_help(env: &FormatEnv) -> String {
+    use crate::pyargparse::textwrap::{fill, wrap};
+
+    let width = env.columns() - 2;
+    let prefix = format!("usage: {PROG}");
+    let positional = format!("{CHOICES} ...");
+    let full = format!("{prefix} [-h] {positional}");
+    let mut out = if full.len() as i64 <= width {
+        full
+    } else if (prefix.len() as f64) <= 0.75 * width as f64 {
+        format!(
+            "{prefix} [-h]\n{:indent$}{positional}",
+            "",
+            indent = prefix.len() + 1
+        )
+    } else if 7 + 4 + 1 + positional.len() as i64 <= width {
+        format!("{prefix}\n       [-h] {positional}")
+    } else {
+        format!("{prefix}\n       [-h]\n       {positional}")
+    };
+    write!(
+        out,
+        "\n\n{}\n\npositional arguments:\n  {CHOICES}\n",
+        fill(DESCRIPTION, width, "", "")
+    )
+    .unwrap();
+    let help_position = (width - 20).clamp(4, 24) as usize;
+    let help_width = (width - help_position as i64).max(11);
+    let action = |out: &mut String, indent: usize, title: &str, description: &str| {
+        let lines = wrap(description, help_width, "", "");
+        write!(out, "{:indent$}{title}", "").unwrap();
+        if indent + title.len() + 2 <= help_position {
+            write!(
+                out,
+                "{:space$}",
+                "",
+                space = help_position - indent - title.len()
+            )
+            .unwrap();
+        } else {
+            write!(out, "\n{:help_position$}", "").unwrap();
+        }
+        writeln!(out, "{}", lines[0]).unwrap();
+        for line in &lines[1..] {
+            writeln!(out, "{:help_position$}{line}", "").unwrap();
+        }
+    };
+    for (command, description) in COMMANDS.iter().zip(COMMAND_HELP) {
+        action(&mut out, 4, command, description);
+    }
+    out.push_str("\noptions:\n");
+    action(&mut out, 2, "-h, --help", "show this help message and exit");
+    out
+}
+
+#[derive(Debug, Default, PartialEq, Eq)]
+pub struct CommandOutput {
+    pub status: i32,
+    pub stdout: String,
+    pub stderr: String,
+}
+
+fn usage(message: impl Into<String>) -> RetentionError {
+    RetentionError::new(
+        "usage",
+        message,
+        "run `python3 scripts/workflow_retention.py --help`",
+    )
+}
+
+pub(super) fn ttl_of(text: &str) -> Result<i64, RetentionError> {
+    if (1..=5).contains(&text.len()) && text.bytes().all(|b| b.is_ascii_digit()) {
+        let days = text.parse::<i64>().expect("at most five digits");
+        if (1..=MAX_TTL_DAYS).contains(&days) {
+            return Ok(days);
+        }
+    }
+    Err(RetentionError::new(
+        "usage",
+        format!(
+            "--ttl-days must be an integer from 1 to {MAX_TTL_DAYS}, got {}",
+            py_repr_str(text)
+        ),
+        "pass --ttl-days 30",
+    ))
+}
+
+fn report_parser(repo_default: &str, colorize: bool) -> ArgumentParser {
+    let mut report = ArgumentParser::new(format!("{PROG} report"))
+        .raise_on_error()
+        .colorize(colorize);
+    report.add_argument(
+        Arg::new(["--json"])
+            .store_true()
+            .help("print one JSON object"),
+    );
+    report.add_argument(Arg::new(["--archive-root"]).default(DEFAULT_ARCHIVE_ROOT));
+    report.add_argument(Arg::new(["--ttl-days"]).default("30"));
+    report.add_argument(Arg::new(["--repo-root"]).default(repo_default));
+    report
+}
+
+fn refusal(error: RetentionError) -> CommandOutput {
+    CommandOutput {
+        status: 2,
+        stdout: String::new(),
+        stderr: format!(
+            "error: {}: {}\nnext step: {}\n",
+            error.code, error.message, error.next_step
+        ),
+    }
+}
+
+/// The report subcommand, with the script's repository default and a pinned or live clock.
+pub fn report_command(
+    context: &ReportContext<'_>,
+    argv: &[String],
+    repo_default: &str,
+    now: i64,
+    env: &FormatEnv,
+    colorize: bool,
+) -> Result<CommandOutput, ReportError> {
+    // The shared argument parser supports raising subcommands. Its root formatter has no
+    // subcommand help, so the root's help action is handled before parsing.
+    for arg in argv {
+        if let Some((flag, value)) = arg.split_once('=') {
+            if matches!(flag, "--h" | "--he" | "--hel" | "--help") {
+                return Ok(refusal(usage(format!(
+                    "argument -h/--help: ignored explicit argument {}",
+                    py_repr_str(value)
+                ))));
+            }
+        }
+        if matches!(arg.as_str(), "-h" | "--h" | "--he" | "--hel" | "--help") {
+            return Ok(CommandOutput {
+                stdout: root_help(env),
+                ..CommandOutput::default()
+            });
+        }
+        if let Some(value) = arg.strip_prefix("-h").filter(|value| !value.is_empty()) {
+            let value = value.strip_prefix('=').unwrap_or(value);
+            return Ok(refusal(usage(format!(
+                "argument -h/--help: ignored explicit argument {}",
+                py_repr_str(value)
+            ))));
+        }
+        if arg == "--" || !arg.starts_with('-') || arg == "-" {
+            break;
+        }
+    }
+    let mut parser = ArgumentParser::new(PROG).add_help(false).raise_on_error();
+    parser.add_subparsers("command", false);
+    *parser.add_parser(COMMANDS[0]) = report_parser(repo_default, colorize);
+    for command in &COMMANDS[1..] {
+        parser.add_parser(*command);
+    }
+    let parsed = match parser.parse_args(argv, env) {
+        Ok(parsed) => parsed,
+        Err(ParseError::Raised(message)) => return Ok(refusal(usage(message))),
+        Err(ParseError::Exit {
+            status,
+            stdout,
+            stderr,
+        }) => {
+            return Ok(CommandOutput {
+                status,
+                stdout,
+                stderr,
+            })
+        }
+    };
+    let string = |dest| match parsed.get(dest) {
+        Some(ArgValue::Str(value)) => Some(value.as_str()),
+        _ => None,
+    };
+    match string("command") {
+        None => {
+            return Ok(refusal(RetentionError::new(
+                "usage",
+                "a command is required",
+                "run `workflow_retention.py report`, `archive`, `remove` or `prune`",
+            )))
+        }
+        Some("report") => {}
+        Some(command) => {
+            return Ok(refusal(usage(format!(
+                "{command} is unavailable in this build"
+            ))))
+        }
+    }
+    let ttl_days = match ttl_of(string("ttl_days").unwrap_or("30")) {
+        Ok(days) => days,
+        Err(error) => return Ok(refusal(error)),
+    };
+    let options = ReportOptions {
+        archive_root: Path::new(string("archive_root").unwrap_or(DEFAULT_ARCHIVE_ROOT)),
+        ttl_days,
+        now,
+        review_root: None,
+    };
+    let report = match build_report(
+        context,
+        Path::new(string("repo_root").unwrap_or(repo_default)),
+        &options,
+    ) {
+        Ok(report) => report,
+        Err(ReportError::Refused(error)) => return Ok(refusal(error)),
+        Err(error) => return Err(error),
+    };
+    let stdout = if parsed.get("json") == Some(&ArgValue::Bool(true)) {
+        let text = crate::git_transitions_5g3::dumps_sorted_default(&report)
+            .map_err(crate::wferr::Error::from)?;
+        format!("{text}\n")
+    } else {
+        render_text(&report)
+    };
+    let stderr = if report["complete"] == false {
+        format!("warning: incomplete: {} path(s) could not be read (see read_errors); a missing size or archive may be unreadable, not absent\n",
+            array(&report["read_errors"]).len())
+    } else {
+        String::new()
+    };
+    Ok(CommandOutput {
+        status: 0,
+        stdout,
+        stderr,
+    })
+}
+
+pub fn size(count: f64) -> String {
+    let mut value = count;
+    if value < 1024.0 {
+        return format!("{:.0} B", value.trunc() + 0.0);
+    }
+    for unit in ["KiB", "MiB", "GiB"] {
+        value /= 1024.0;
+        if value < 1024.0 || unit == "GiB" {
+            return format!("{value:.1} {unit}");
+        }
+    }
+    unreachable!("the GiB unit is unconditional")
+}
+
+fn array(value: &Value) -> &[Value] {
+    value.as_array().map_or(&[], Vec::as_slice)
+}
+
+fn text(value: &Value) -> &str {
+    value.as_str().unwrap_or_default()
+}
+
+fn sized(value: &Value) -> String {
+    size(value.as_f64().unwrap_or_default())
+}
+
+pub fn render_text(report: &Value) -> String {
+    let finished = array(&report["finished"]);
+    let kept = array(&report["kept_recent"]);
+    let pending = array(&report["not_finished"]);
+    let removing = array(&report["removing"]);
+    let archives = array(&report["archives"]);
+    let mut out = format!("Retention report for {} ({})\nArchive directory: {}\nTime to live: {} days; the {} most recent merged items are kept\n\nFinished ({}):\n",
+        text(&report["repository"]), text(&report["generated_at"]), text(&report["archive_dir"]),
+        report["ttl_days"], report["keep_recent"], finished.len());
+    for record in finished {
+        let id = text(&record["work_item_id"]);
+        let folder = &record["review_folder"];
+        let archive = &record["archive"];
+        let state = if py_truthy(&archive["present"]) {
+            let suffix = if py_truthy(&archive["prunable"]) {
+                ", prunable"
+            } else {
+                ""
+            };
+            format!(
+                "archive {}, {} days old{suffix}",
+                sized(&archive["bytes"]),
+                archive["age_days"]
+            )
+        } else if archive["readable"] == false {
+            "archive unreadable".into()
+        } else {
+            "no archive".into()
+        };
+        let complete = folder["complete"] != false;
+        let shown = if py_truthy(&folder["present"]) {
+            let (prefix, suffix) = if complete {
+                ("", "")
+            } else {
+                ("at least ", " (partly unreadable)")
+            };
+            format!(
+                "{prefix}{} in {} files{suffix}",
+                sized(&folder["bytes"]),
+                folder["files"]
+            )
+        } else if !complete {
+            "review folder unreadable".into()
+        } else if removing.iter().any(|entry| entry == id) {
+            "review folder in .removing".into()
+        } else {
+            "no review folder".into()
+        };
+        writeln!(out, "  {id}: {shown}; {state}").unwrap();
+        if py_truthy(&folder["tracked_files"]) {
+            writeln!(
+                out,
+                "    {} tracked file(s) under .ai-review/{id}/",
+                folder["tracked_files"]
+            )
+            .unwrap();
+        }
+    }
+    if finished.is_empty() {
+        out.push_str("  none\n");
+    }
+    if !removing.is_empty() {
+        let names = removing.iter().map(text).collect::<Vec<_>>().join(", ");
+        writeln!(
+            out,
+            "\nInterrupted removals ({}): {names}, finish them with `remove <id> --apply`",
+            removing.len()
+        )
+        .unwrap();
+    }
+    let names = kept
+        .iter()
+        .map(|record| text(&record["work_item_id"]))
+        .collect::<Vec<_>>()
+        .join(", ");
+    let names = if names.is_empty() { "none" } else { &names };
+    writeln!(
+        out,
+        "\nKept as recent ({}): {names}\n\nNot finished ({}):",
+        kept.len(),
+        pending.len()
+    )
+    .unwrap();
+    let mut reasons = BTreeMap::new();
+    for record in pending {
+        *reasons.entry(text(&record["reason"])).or_insert(0_u64) += 1;
+    }
+    if reasons.is_empty() {
+        out.push_str("  none\n");
+    }
+    for (reason, count) in reasons {
+        writeln!(out, "  {reason}: {count}").unwrap();
+    }
+    let prunable: Vec<_> = archives
+        .iter()
+        .filter(|archive| py_truthy(&archive["prunable"]))
+        .collect();
+    writeln!(
+        out,
+        "\nArchives ({}), prunable ({}):",
+        archives.len(),
+        prunable.len()
+    )
+    .unwrap();
+    if prunable.is_empty() {
+        out.push_str("  none prunable\n");
+    }
+    for archive in prunable {
+        writeln!(
+            out,
+            "  {}: {}, {} days old, {}",
+            text(&archive["name"]),
+            sized(&archive["bytes"]),
+            archive["age_days"],
+            text(&archive["item"])
+        )
+        .unwrap();
+    }
+    if !py_truthy(&report["complete"]) {
+        let errors = array(&report["read_errors"]);
+        writeln!(out, "\nINCOMPLETE: {} path(s) could not be read; the sizes, archives and absences above are not reliable for them:", errors.len()).unwrap();
+        for error in errors {
+            writeln!(out, "  {}: {}", text(&error["path"]), text(&error["error"])).unwrap();
+        }
+    }
+    out
+}
