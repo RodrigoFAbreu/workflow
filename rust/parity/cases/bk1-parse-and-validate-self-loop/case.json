@@ -1,0 +1,23 @@
+{
+  "id": "bk1-parse-and-validate-self-loop",
+  "kind": "function",
+  "description": "self loop",
+  "function": {
+    "python": "parity_wrappers.bk1_parse_and_validate",
+    "rust_op": "bk1.parse_and_validate",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "version: 1\nitems:\n  - id: alpha\n    title: Alpha\n    order: 1\n    status: next\n    depends_on: [alpha]\n    size: 0",
+    ".",
+    "docs/backlog.yml"
+  ],
+  "kwargs": {
+    "attributes": true
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

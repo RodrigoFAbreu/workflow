@@ -1,0 +1,21 @@
+{
+  "id": "bk1-parse-and-validate-ten-violations",
+  "kind": "function",
+  "description": "ten violations",
+  "function": {
+    "python": "parity_wrappers.bk1_parse_and_validate",
+    "rust_op": "bk1.parse_and_validate",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "version: 1\nitems:\n  - size: 0\n    detail: 'bad space'\n  - size: 1",
+    ".",
+    "docs/backlog.yml"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

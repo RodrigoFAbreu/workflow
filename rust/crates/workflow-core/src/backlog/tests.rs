@@ -41,3 +41,18 @@ fn edit_keeps_comments_and_inserts_after_the_status_row() {
     let edited = set_status_text(text, &data, &lines, "xyz", "done", Some("v1")).unwrap();
     assert_eq!(edited, "items:\n  - id: xyz\n    status: done # note\n    release: \"v1\"\n    title: A\nversion: 1");
 }
+
+#[test]
+fn bk1_conflict_reports_the_next_step() {
+    let error = crate::pure_state::backlog_decl::conflict_error(&[(
+        "plan_stage".into(),
+        "docs/backlog.yaml".into(),
+    )]);
+    let message = "the declared backlog paths are protected by the work item's artifact declaration: `docs/backlog.yaml` (plan stage)";
+    let next_step = "move the path out of the protected area in the `backlog` key (`docs/backlog.yaml` and `docs/ROADMAP.md` are never protected), then retry";
+    assert_eq!(error.class(), "BacklogError");
+    assert_eq!(error.message(), message);
+    assert_eq!(error.attr("message"), Some(&Attr::Str(message.into())));
+    assert_eq!(error.attr("next_step"), Some(&Attr::Str(next_step.into())));
+    assert_eq!(error.attr("violations"), Some(&Attr::Json(json!([]))));
+}

@@ -1,0 +1,19 @@
+{
+  "id": "bk1-parse-and-validate-detail-ancestor",
+  "kind": "function",
+  "description": "detail ancestor",
+  "function": {
+    "python": "parity_wrappers.bk1_parse_and_validate",
+    "rust_op": "bk1.parse_and_validate",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "version: 1\nitems:\n  - id: alpha\n    title: Alpha\n    order: 1\n    status: next\n    detail: 'docs/items/link-dir/page.md'"
+  ],
+  "kwargs": {},
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}
