@@ -1,0 +1,181 @@
+[1;34musage: [0m[1;35mworkflow fingerprint[0m [[32m-h[0m]
+                            [[36m--write-manifest[0m]
+                            [[36m--work-item-id [33mWORK_ITEM_ID[0m]
+                            [[36m--rebind[0m]
+                            [[36m--stage [33m{plan,implementation}[0m]
+                            [[36m--derive-plan-stage-document[0m]
+                            [[36m--finalize-bundle [33mBUNDLE_DIR ARCHIVE_PATH[0m]
+                            [[36m--generation-stage [33m{plan,implementation,post-fix,functional-review}[0m]
+                            [[36m--staging-token [33mSTAGING_TOKEN[0m]
+                            [[36m--resolve-feedback-path [33mWORK_ITEM_ID[0m]
+                            [32m[base][0m
+
+Compute a work item's plan-stage
+review_content_id/bundle_id
+(D-Fingerprint-Generalization). Read-
+only by default (OPUS-R18-002): prints
+identifiers and writes nothing. Pass
+--write-manifest to (re)generate
+MANIFEST.md -- the one invocation that
+mutates the bundle directory; a
+reviewer inspecting a bundle should
+never need it.
+
+[1;34mpositional arguments:[0m
+  [1;32mbase[0m            base commit/ref
+                  override (default:
+                  the resolved work
+                  item's own declared
+                  base_commit -- never
+                  a literal naming any
+                  other item,
+                  OPUS-R26-003)
+
+[1;34moptions:[0m
+  [1;32m-h[0m, [1;36m--help[0m      show this help
+                  message and exit
+  [1;36m--write-manifest[0m
+                  write MANIFEST.md
+                  (the only invocation
+                  that writes
+                  anything)
+  [1;36m--work-item-id[0m [1;33mWORK_ITEM_ID[0m
+                  work item to
+                  resolve. For the
+                  read-only inspection
+                  path, omitted
+                  resolves to the live
+                  active_work_item_id
+                  (WORKFLOW_STATE.json
+                  ), never a hardcoded
+                  literal
+                  (OPUS-R25-005). For
+                  --write-manifest,
+                  this argument is
+                  required and is
+                  never defaulted
+                  (OPUS-R28-010).
+  [1;36m--rebind[0m        one-time migration
+                  use only: bind an
+                  existing, currently-
+                  unbound MANIFEST.md
+                  to --work-item-id
+                  instead of refusing
+                  on disagreement.
+                  Never the ordinary
+                  write path's
+                  default.
+  [1;36m--stage[0m [1;33m{plan,implementation}[0m
+                  which manifest to
+                  (re)generate with
+                  --write-manifest
+                  (GPT-R30-001/002).
+                  'plan' (default) is
+                  the only mode every
+                  existing caller
+                  uses.
+                  'implementation'
+                  requires the
+                  positional base
+                  argument (no
+                  resolved default --
+                  the caller always
+                  already has it) and
+                  anchors
+                  review_content_id at
+                  the current HEAD,
+                  recorded as reviewed
+                  _implementation_head
+                  .
+  [1;36m--derive-plan-stage-document[0m
+                  WFR-67 generator-
+                  side stage-document
+                  binding, plan-stage-
+                  only pre-generation
+                  step: captures a
+                  private pinned
+                  snapshot of every
+                  plan-stage protected
+                  path and derives
+                  bundle_dir/PLAN.md
+                  unconditionally from
+                  it. Must run before
+                  any other file under
+                  bundle_dir is
+                  written; --write-
+                  manifest later in
+                  the same generation
+                  run automatically
+                  consumes the same
+                  pin. Requires
+                  --work-item-id.
+  [1;36m--finalize-bundle[0m [1;33mBUNDLE_DIR ARCHIVE_PATH[0m
+                  closing half of one
+                  generation run
+                  (WFR-67): the pre-
+                  existing three-way
+                  bundle_id
+                  reproducibility
+                  check, the plan-
+                  stage byte-identity
+                  binding check when a
+                  pin was captured,
+                  REJECTED-marker
+                  withdrawal on
+                  failure, and
+                  REJECTED-marker
+                  clearing on success.
+                  --generation-
+                  stage/--work-item-id
+                  select the mode.
+  [1;36m--generation-stage[0m [1;33m{plan,implementation,post-fix,functional-review}[0m
+                  the bundle stage
+                  being finalized with
+                  --finalize-bundle
+                  (mirrors prepare-ai-
+                  review.sh's own
+                  $STAGE)
+  [1;36m--staging-token[0m [1;33mSTAGING_TOKEN[0m
+                  workflow-2.6.0 plan-
+                  stage staging
+                  (D-Plan-Review-
+                  Bundle-Binding):
+                  with --derive-plan-
+                  stage-document,
+                  --write-manifest
+                  (plan stage) or
+                  --finalize-bundle
+                  --generation-stage
+                  plan, act on the
+                  staged generation
+                  .ai-review/<id>/curr
+                  ent.staging-<token>/
+                  and its .pin.staging
+                  -<token>/ instead of
+                  the in-place
+                  current/ and .pin.
+                  --finalize-bundle
+                  then promotes on
+                  success and discards
+                  the staging area on
+                  failure (no
+                  withdrawal, no
+                  REJECTED marker).
+  [1;36m--resolve-feedback-path[0m [1;33mWORK_ITEM_ID[0m
+                  D-Feedback-Layout's
+                  machine-readable
+                  contract: print one
+                  JSON object
+                  {work_item_id,
+                  layout,
+                  feedback_dir, review
+                  _feedback_path, func
+                  tional_review_path}
+                  for WORK_ITEM_ID
+                  (repo-root-relative
+                  POSIX paths; layout
+                  is scoped, legacy-
+                  scoped or legacy-
+                  flat) and exit.
+                  Read-only: creates
+                  nothing.

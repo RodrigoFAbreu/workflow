@@ -1,0 +1,69 @@
+{
+  "id": "fg3-resolve-empty-id",
+  "kind": "cli",
+  "description": "an empty id",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "g=$(command -v git) || exit 97\nmkdir -p \"$HOME/bin\" && cat > \"$HOME/bin/git\" <<EOF\n#!/bin/sh\nif [ \"\\$#\" = 2 ] && [ \"\\$1\" = rev-parse ] && [ \"\\$2\" = --show-toplevel ]; then\n  top=\\$(\"$g\" rev-parse --show-toplevel) || exit \\$?\n  if [ \"\\$(pwd -P)\" = \"\\$top\" ]; then echo /parity/worktree; else printf '%s\\n' \"\\$top\"; fi\n  exit 0\nfi\nexec \"$g\" \"\\$@\"\nEOF\nchmod +x \"$HOME/bin/git\" && PATH=\"$HOME/bin:$PATH\" && export PATH && mkdir -p w && cd w || exit 97\n\"$@\"\ns=$?\nfor d in ../.ai-review/*/current.rejected-*; do\n  [ -e \"$d\" ] && mv \"$d\" \"${d%-*}-00000000000000000000000000000000\"\ndone\nexit $s\n",
+      "sh",
+      "{PYTHON}",
+      "-c",
+      "import os, sys, traceback\nimport __main__\nargv0, script = sys.argv[1], sys.argv[2]\nsys.argv = [argv0] + sys.argv[3:]\nsys.path.insert(0, os.path.dirname(script))\n__main__.__file__ = script\nwith open(script, 'rb') as f:\n    code = compile(f.read(), script, 'exec')\ntry:\n    exec(code, __main__.__dict__)\nexcept Exception as exc:\n    sys.stdout.flush()\n    sys.stderr.write('Traceback (most recent call last):\\n' + traceback.format_exception_only(exc)[-1])\n    sys.exit(1)\n",
+      "workflow fingerprint",
+      "{WF}/scripts/workflow_fingerprint.py",
+      "--resolve-feedback-path="
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "g=$(command -v git) || exit 97\nmkdir -p \"$HOME/bin\" && cat > \"$HOME/bin/git\" <<EOF\n#!/bin/sh\nif [ \"\\$#\" = 2 ] && [ \"\\$1\" = rev-parse ] && [ \"\\$2\" = --show-toplevel ]; then\n  top=\\$(\"$g\" rev-parse --show-toplevel) || exit \\$?\n  if [ \"\\$(pwd -P)\" = \"\\$top\" ]; then echo /parity/worktree; else printf '%s\\n' \"\\$top\"; fi\n  exit 0\nfi\nexec \"$g\" \"\\$@\"\nEOF\nchmod +x \"$HOME/bin/git\" && PATH=\"$HOME/bin:$PATH\" && export PATH && mkdir -p w && cd w || exit 97\n\"$@\"\ns=$?\nfor d in ../.ai-review/*/current.rejected-*; do\n  [ -e \"$d\" ] && mv \"$d\" \"${d%-*}-00000000000000000000000000000000\"\ndone\nexit $s\n",
+      "sh",
+      "{RUST_TARGET}/workflow",
+      "fingerprint",
+      "--resolve-feedback-path="
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "py-runtime-exception",
+      "where": "stderr"
+    }
+  ],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n",
+          "src/app.txt": "app\n"
+        },
+        "message": "c0\n",
+        "tag": "v0"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "docs/plan.md": "# Plan (Revision 3)\n\nbody\n",
+          "docs/registry.json": "{\n  \"work_item_id\": \"wi\",\n  \"plan_revision\": 3\n}\n",
+          "docs/mapping.json": "{\n  \"work_item_id\": \"wi\"\n}\n",
+          "docs/ai-workflow/registry/wi-artifacts.json": "{\n  \"work_item_id\": \"wi\",\n  \"schema_version\": 2,\n  \"plan_stage\": {\n    \"protected_paths\": [\n      \"docs/plan.md\",\n      \"docs/registry.json\",\n      \"docs/mapping.json\"\n    ],\n    \"excluded_paths\": {\n      \"docs/ai-workflow/WORKFLOW_STATE.json\": \"state\",\n      \"docs/other.md\": \"other\"\n    },\n    \"excluded_prefixes\": {\n      \"docs/ai-workflow/registry/\": \"declarations\",\n      \".ai-review/\": \"bundles\",\n      \"src/\": \"product\"\n    }\n  },\n  \"implementation_stage\": {\n    \"protected_paths\": {\n      \"src/a.py\": \"code\"\n    },\n    \"protected_prefixes\": {\n      \"src/\": \"code\"\n    },\n    \"excluded_paths\": {\n      \"docs/x.md\": \"doc\"\n    },\n    \"excluded_prefixes\": {\n      \"docs/\": \"docs\",\n      \".ai-review/\": \"bundles\"\n    }\n  }\n}\n",
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"active_work_item_id\": \"wi\",\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_id\": \"wi\",\n      \"work_item_type\": \"process\",\n      \"plan_path\": \"docs/plan.md\",\n      \"registry_path\": \"docs/registry.json\",\n      \"mapping_path\": \"docs/mapping.json\",\n      \"base_commit\": \"v0\",\n      \"implementation_revision\": 2,\n      \"reviewed_implementation_head\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\n    }\n  }\n}\n"
+        },
+        "message": "c1\n"
+      },
+      {
+        "id": "c2",
+        "files": {
+          "src/a.py": "print(1)\n"
+        },
+        "message": "c2\n"
+      }
+    ],
+    "checkout": "main"
+  },
+  "runtime_exception_note": "an exception escaping __main__: its traceback's frames name machine paths, so the Python side's runner prints the header and the last line, as the Rust side does"
+}
