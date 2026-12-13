@@ -409,6 +409,7 @@ pub fn dispatch(
                 Frame::Bytes,
             )
         }
+        _ if op.starts_with("bk1.") => return crate::backlog_bk1_ops::dispatch(op, args, kwargs),
         _ if op.starts_with("fg2.") => {
             return crate::fingerprint_changes_ops::dispatch(op, args, kwargs);
         }

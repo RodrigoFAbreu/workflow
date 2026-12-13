@@ -5,26 +5,13 @@
 //! `_conflict_error` (850). The rest of that module is not part of this slice.
 //!
 //! `declared_paths` answers `[file, roadmap]` of a valid declaration and the empty list for every
-//! other state of the config (absent, unreadable, not JSON, not an object, no `backlog` key, an
-//! invalid declaration), so the text of a problem never reaches a caller and only whether there is
-//! one is ported. The single exception is a config the reader refuses and Python reads
-//! (`DIV-FLOAT`, `DIV-LONE-SURROGATE`, `DIV-NESTING`): the refusal is a `ValueError` here.
+//! other state of the config (absent, unreadable, invalid JSON, a non-object,
+//! no `backlog` key, or an invalid declaration). A JSON domain refusal still
+//! reaches the caller as a `ValueError` (`DIV-FLOAT`, `DIV-LONE-SURROGATE`,
+//! `DIV-NESTING`).
 //!
-//! This is a partial port, complete only for that one caller. A later port of the rest of
-//! `workflow_backlog.py` (`check_declaration_conflict`, the backlog commands) that reuses it must add
-//! what this module leaves out, because there the text of a problem reaches the user:
-//! - `path_has_problem` answers only whether `path_problem` returns a message, not the message: the
-//!   failing part, `exc.strerror`, and which of "differs in case from the name on disk" and "is a
-//!   symbolic link" applies are not kept.
-//! - `load_declaration` (line 781) is folded into `declared_paths` and checks in another order:
-//!   both type checks run before both path checks, where Python checks `file` fully (type, then
-//!   path) and then `roadmap` (lines 797 to 802). The order is unobservable while the answer is
-//!   only `[]`.
-//! - `conflict_error` builds the `BacklogError` without its `next_step` (lines 855 and 856), which
-//!   no frame of `_classify_declared_backlog` shows.
-//!
-//! When these are added, the check-order and message mutants of `path_has_problem` and
-//! `declared_paths` have to be run again: they are unobservable now.
+//! BK1 shares the full D-Declare path check with backlog validation and adds the conflict
+//! error's next step. The standalone declaration loader and its error reporting belong to BK2.
 
 use std::ffi::OsStr;
 use std::fs;
@@ -35,7 +22,7 @@ use serde_json::Value;
 
 use crate::errors::WorkflowError;
 use crate::pyfmt::ops::{py_get, py_iter};
-use crate::pyfmt::os::{py_join, py_normalize, read_text};
+use crate::pyfmt::os::{py_join, py_normalize, read_text, strerror};
 use crate::pyfmt::setorder::frozenset_of;
 use crate::pyjson::{loads, LoadsError};
 
@@ -68,49 +55,71 @@ fn is_listed_name(name: &OsStr, part: &str) -> bool {
 /// code point case-folds into a string over the characters of those two names (checked over every
 /// code point by `rust/parity/tools/generators_5j/prove_equivalent.py`).
 pub fn path_has_problem(repo_root: &Path, rel: &str) -> bool {
-    if rel.is_empty() || rel.starts_with('/') || rel.contains('\\') {
-        return true;
+    path_problem(repo_root, Some(rel)).is_some()
+}
+
+/// The first D-Declare path problem. `None` as a path represents a non-string value.
+pub fn path_problem(repo_root: &Path, rel: Option<&str>) -> Option<String> {
+    let Some(rel) = rel.filter(|rel| !rel.is_empty()) else {
+        return Some("the path is empty".into());
+    };
+    if rel.starts_with('/') {
+        return Some("the path must be repository-relative (no leading `/`)".into());
+    }
+    if rel.contains('\\') {
+        return Some("the path must use `/` separators (no backslash)".into());
     }
     if rel
         .chars()
         .any(|c| (c as u32) < 0x20 || (0x7f..=0x9f).contains(&(c as u32)))
     {
-        return true;
+        return Some("the path contains a control character".into());
     }
     let parts: Vec<&str> = rel.split('/').collect();
     if parts.iter().any(|p| matches!(*p, "" | "." | "..")) {
-        return true;
+        return Some("the path has an empty, `.` or `..` segment".into());
     }
     let first = parts[0];
     if first.is_ascii() && matches!(first.to_ascii_lowercase().as_str(), ".git" | ".ai-review") {
-        return true;
+        return Some(format!("the path is under `{first}/`"));
     }
     let mut current = py_normalize(repo_root); // `Path('')` is `.`
     for part in parts {
-        match fs::symlink_metadata(py_join(&current, Path::new(part))) {
-            Ok(meta) if meta.file_type().is_symlink() => return true,
+        let next = py_join(&current, Path::new(part));
+        match fs::symlink_metadata(&next) {
+            Ok(meta) if meta.file_type().is_symlink() => {
+                return Some(format!("`{part}` is a symbolic link; name the real path"));
+            }
             Ok(_) => {}
-            Err(e) if lstat_not_found(&e) => return false,
-            Err(_) => return true,
+            Err(e) if lstat_not_found(&e) => return None,
+            Err(e) => return Some(inspect_problem(e)),
         }
         let entries = match fs::read_dir(&current) {
             Ok(entries) => entries,
-            Err(_) => return true,
+            Err(e) => return Some(inspect_problem(e)),
         };
-        // `os.listdir` reads every entry: a failed entry must fail the listing
+        // `os.listdir` reads every entry: a failed entry must fail the listing.
         let mut listed = false;
         for entry in entries {
-            let Ok(entry) = entry else {
-                return true;
-            };
-            listed |= is_listed_name(&entry.file_name(), part);
+            match entry {
+                Ok(entry) => listed |= is_listed_name(&entry.file_name(), part),
+                Err(e) => return Some(inspect_problem(e)),
+            }
         }
         if !listed {
-            return true;
+            return Some(format!("`{part}` differs in case from the name on disk"));
         }
-        current = py_join(&current, Path::new(part));
+        current = next;
     }
-    false
+    None
+}
+
+fn inspect_problem(error: std::io::Error) -> String {
+    let reason = error
+        .raw_os_error()
+        .map(strerror)
+        .unwrap_or_else(|| error.to_string());
+    format!("the path cannot be inspected ({reason})")
 }
 
 /// The `backlog` value of the config, `None` for `_MISSING` (the config is absent, unreadable, not
@@ -152,11 +161,16 @@ pub fn declared_paths(repo_root: Option<&Path>) -> Result<Vec<String>, WorkflowE
         .get("roadmap")
         .cloned()
         .unwrap_or_else(|| Value::String(DEFAULT_ROADMAP.to_owned()));
-    let (Value::String(file), Value::String(roadmap)) = (file, &roadmap) else {
+    let Value::String(file) = file else {
         return Ok(Vec::new());
     };
-    if path_has_problem(repo_root, file) || path_has_problem(repo_root, roadmap) || file == roadmap
-    {
+    if path_has_problem(repo_root, file) {
+        return Ok(Vec::new());
+    }
+    let Value::String(roadmap) = &roadmap else {
+        return Ok(Vec::new());
+    };
+    if path_has_problem(repo_root, roadmap) || file == roadmap {
         return Ok(Vec::new());
     }
     if let Some(generator) = raw.get("generator") {
@@ -290,12 +304,15 @@ pub fn conflict_error(conflicts: &[(String, String)]) -> WorkflowError {
         "the declared backlog paths are protected by the work item's artifact declaration: {}",
         named.join(", ")
     );
-    let mut error = WorkflowError::stdlib("BacklogError", message);
-    error.set_attr(
-        "code",
-        crate::errors::Attr::Str("declaration_conflict".to_owned()),
-    );
-    error
+    crate::backlog::BacklogError::new(
+        "declaration_conflict",
+        message,
+        concat!(
+            "move the path out of the protected area in the `backlog` key ",
+            "(`docs/backlog.yaml` and `docs/ROADMAP.md` are never protected), then retry",
+        ),
+    )
+    .into()
 }
 
 #[cfg(test)]
@@ -396,7 +413,10 @@ mod tests {
         let pid = std::process::id().to_string();
         assert_ne!(tid, pid);
         assert!(fs::symlink_metadata(format!("/proc/{tid}")).is_ok());
-        assert!(path_has_problem(Path::new("/proc"), &tid));
+        assert_eq!(
+            path_problem(Path::new("/proc"), Some(&tid)),
+            Some(format!("`{tid}` differs in case from the name on disk")),
+        );
         assert!(path_has_problem(Path::new("/proc"), &format!("{tid}/comm")));
         assert!(!path_has_problem(
             Path::new("/proc"),
