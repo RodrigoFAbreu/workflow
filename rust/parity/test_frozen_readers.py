@@ -8,7 +8,11 @@ A token-level source scan, no subprocess: any string literal with a `scripts` pa
 `concat!(.., "scripts")`), or the name `SCRIPTS_DIR`, fails unless `ALLOWED` names that line with its
 reason. Python is read with `tokenize`, Rust with a small lexer that skips comments. A literal that
 starts with `{WF}/` is exempt: the harness expands it to the frozen tree on both sides. An `ALLOWED`
-entry that no longer matches fails too, so the list stays exact."""
+entry that no longer matches fails too, so the list stays exact.
+
+Known gap: a triple-quoted block whose `scripts/` stands alone on a line (or next to other words
+rather than path separators) is not a clean path segment and is not caught. Spell such a path on one
+line, or read it through `oracle.frozen_scripts()`."""
 import io
 import re
 import tokenize
