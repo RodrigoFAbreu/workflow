@@ -5,9 +5,8 @@
 #   changes       Selects affected crates and their dependents.
 #   checks        Runs fmt, clippy, tests, the parity, coverage ledger and
 #                 shadow harness unit tests, and recording manifest validation.
-#                 With TRAILER_CORPUS_PASSPHRASE it also decrypts and runs the
-#                 trailer corpus test (rust/ci/run_trailer_corpus.sh); the
-#                 secret is in that one step's env only, and a fork run has none.
+#                 The private trailer corpus is not run here: it has its own
+#                 workflow, trailer-corpus.yml (docs/rust-port/GOLDENS.md).
 #   parity-shim   Builds once and uploads the binaries needed by the cases.
 #   parity        Two duration-weighted LPT shards. Each checks its whole
 #                 slice against the recordings and runs live both for cases
@@ -35,10 +34,6 @@ on:
         description: "Check every crate, whatever changed"
         type: boolean
         default: false
-    secrets:
-      TRAILER_CORPUS_PASSPHRASE:
-        description: "Passphrase of the encrypted trailer corpus (docs/rust-port/GOLDENS.md)"
-        required: false
   workflow_dispatch:
     inputs:
       all:
@@ -138,6 +133,8 @@ jobs:
         working-directory: rust
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       # The parity harness and the regenerate-and-compare table tests run the
       # frozen Python: its version is the reference the cases were recorded with.
       - uses: actions/setup-python@v5
@@ -185,14 +182,6 @@ jobs:
             read -r -a packages <<< "$PACKAGES"
             cargo test --locked "${packages[@]}"
           fi
-      # The private trailer corpus, from its encrypted copy in the repository. The secret is
-      # in this step's env only (a fork's run has none: the script says so and passes). With
-      # it, a missing file, a failed decryption or a failed test fails the step.
-      - name: Trailer corpus
-        if: needs.changes.outputs.all == 'true' || contains(needs.changes.outputs.packages, '-p workflow-core')
-        env:
-          TRAILER_CORPUS_PASSPHRASE: ${{ secrets.TRAILER_CORPUS_PASSPHRASE }}
-        run: ci/run_trailer_corpus.sh
       - name: affected_crates.py tests
         working-directory: .
         run: python3 rust/ci/affected_crates_test.py

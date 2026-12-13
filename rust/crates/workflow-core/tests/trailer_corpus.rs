@@ -2,7 +2,8 @@
 //! local trailer corpus (1859 commit messages of the Controller and Manager
 //! histories, with `_commit_trailers`' answer for each). The corpus is not part
 //! of this repository: the test skips, loudly, when the file is absent, and
-//! `WF_TRAILER_CORPUS` points it elsewhere. CI runs it from an encrypted copy
+//! `WF_TRAILER_CORPUS` points it elsewhere. Lanes run it locally before a merge. After a merge,
+//! the `Trailer corpus` workflow runs it from an encrypted copy
 //! (`tests/data/trailer_corpus.jsonl.xz.gpg`, docs/rust-port/GOLDENS.md) with
 //! `WF_TRAILER_CORPUS_REQUIRED=1`, which turns the skip into a failure, and
 //! `WF_TRAILER_CORPUS_REDACT=1`, which keeps commit content out of a failure

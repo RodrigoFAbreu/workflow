@@ -160,8 +160,6 @@ jobs:
     uses: ./.github/workflows/rust.yml
     with:
       all: ${{ github.event_name != 'pull_request' }}
-    secrets:
-      TRAILER_CORPUS_PASSPHRASE: ${{ secrets.TRAILER_CORPUS_PASSPHRASE }}
 
   # A pull request that changes the frozen Python release source fails, unless
   # it carries the `severe-hotfix` label (read from the event payload). The
