@@ -68,13 +68,9 @@ MODULES = (
     "workflow_retention",
 )
 
-# The fingerprint generator half (PHASE0-STEP7 section 7, slice FG3): not ported. Slice
-# FG1 ported the manifest writers, the closing check and the finalizers; slice FG2 the changes
-# since review and the stage baseline reader.
-FINGERPRINT_GENERATOR_HALF_PREFIXES = ()
-FINGERPRINT_GENERATOR_HALF = (
-    "main",
-)
+# The fingerprint generator half (PHASE0-STEP7 section 7) is ported: slice FG1 the manifest
+# writers, the closing check and the finalizers, slice FG2 the changes since review and the stage
+# baseline reader, slice FG3 the command line (`main`, credited by its `fg3-*` cases).
 
 # A module's command-line entry points, covered by its command-line cases (those with a Rust side).
 CLI_ENTRY_POINTS = ("main", "run")
@@ -346,6 +342,11 @@ def collect_case_functions():
             names |= steps.get(step_call(argv), set()) - STEP_RECOMPOSED
             for a in argv[:3]:
                 m = re.search(r"(workflow_[a-z_]+)\.py$", str(a))
+                if m:
+                    cli_modules.add(m.group(1))
+            # A runner behind a `sh -c` prelude (slice FG3) names the frozen script later.
+            for a in argv[3:]:
+                m = re.fullmatch(r"\{WF\}/scripts/(workflow_[a-z_]+)\.py", str(a))
                 if m:
                     cli_modules.add(m.group(1))
     return names, cli_modules
@@ -738,12 +739,6 @@ def _computed_verdict(row, named, not_mirrored, case_fns, cli_modules, rust_fns,
             ) + (" and more" if len(row["generator_via"]) > MAX_CITED else "") + ")"
         return "not-ported", component
     uncovered = check["uncovered"]
-    if uncovered and all(
-        m == "workflow_fingerprint"
-        and (a in FINGERPRINT_GENERATOR_HALF or a.startswith(FINGERPRINT_GENERATOR_HALF_PREFIXES))
-        for m, a in uncovered
-    ):
-        return "not-ported", "the fingerprint generator half: " + _fn_list(uncovered)
     if row["fns"] and not uncovered:
         row["tiers"] = _tiers(row, check)
         return "function-covered", _covered_text(check)
@@ -898,8 +893,8 @@ def render(rows, inherited=None):
         "  case or is ported (D-004); it counts as covered under the function-level arm, read with",
         "  the \"Optimism\" section below.",
         "- `not-ported`: the class needs a component the port has not reached (the bundle generator,",
-        "  `workflow_backlog`, `workflow_retention`, the fingerprint generator half); it stays open",
-        "  until that component's slice lands and the class is re-verdicted.",
+        "  `workflow_backlog`, `workflow_retention`); it stays open until that component's slice",
+        "  lands and the class is re-verdicted.",
         "- `exempt-candidate`: the class checks something the port does not replace (command or",
         "  document text, this repository's own history, the Python test harness, a comparison of",
         "  Python with an older Python release). It becomes an exemption only once its",
@@ -929,8 +924,7 @@ def render(rows, inherited=None):
         + ", ".join(f"\"{p}\"" for p in NEGATIVE_PHRASES) + ";",
         "  3. `exempt-candidate`: a class of `" + HARNESS_TEST_MODULE + "` (the Python test",
         "     harness's own tests, by module);",
-        "  4. `not-ported`: a generator, backlog or retention class, or a class whose only functions",
-        "     without a case are the fingerprint generator half;",
+        "  4. `not-ported`: a generator, backlog or retention class;",
         "  5. `function-covered`: every function of a ported module the class body references as",
         "     `alias.function` has a parity function case, matched by name (the case's Python function,",
         "     its wrapper name less the slice prefix, or its Rust op's last segment; `main` and `run`",

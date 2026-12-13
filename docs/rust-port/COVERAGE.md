@@ -18,8 +18,8 @@ class ledger, with exemptions that state their reason. Under it a verdict means:
   case or is ported (D-004); it counts as covered under the function-level arm, read with
   the "Optimism" section below.
 - `not-ported`: the class needs a component the port has not reached (the bundle generator,
-  `workflow_backlog`, `workflow_retention`, the fingerprint generator half); it stays open
-  until that component's slice lands and the class is re-verdicted.
+  `workflow_backlog`, `workflow_retention`); it stays open until that component's slice
+  lands and the class is re-verdicted.
 - `exempt-candidate`: the class checks something the port does not replace (command or
   document text, this repository's own history, the Python test harness, a comparison of
   Python with an older Python release). It becomes an exemption only once its
@@ -48,8 +48,7 @@ a computed verdict is not an owner decision.
      in a sentence (a source file's line) with one of these phrases, case ignored: "not mirrored", "not yet mirrored", "left for later", "waiting:", "waits for", "remain outside", "remains outside", "stays in python", "stay in python";
   3. `exempt-candidate`: a class of `workflow_test_harness_test.py` (the Python test
      harness's own tests, by module);
-  4. `not-ported`: a generator, backlog or retention class, or a class whose only functions
-     without a case are the fingerprint generator half;
+  4. `not-ported`: a generator, backlog or retention class;
   5. `function-covered`: every function of a ported module the class body references as
      `alias.function` has a parity function case, matched by name (the case's Python function,
      its wrapper name less the slice prefix, or its Rust op's last segment; `main` and `run`

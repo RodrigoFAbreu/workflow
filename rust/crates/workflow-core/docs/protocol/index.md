@@ -33,6 +33,7 @@ headings, one level up. In the order the slices were written:
   frozen [step conventions](step-conventions.md)
 - [Slice FG1: the manifest writers, the closing check and the finalizers](fg1.md)
 - [Slice FG2: the changes since review and the stage baseline reader](fg2.md)
+- [Slice FG3: the fingerprint command line, `workflow fingerprint`](fg3.md)
 
 ## Adding a slice
 
