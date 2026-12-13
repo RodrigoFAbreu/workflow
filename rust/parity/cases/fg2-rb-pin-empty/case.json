@@ -1,0 +1,40 @@
+{
+  "id": "fg2-rb-pin-empty",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg2_read_stage_baseline",
+    "rust_op": "fg2.read_stage_baseline",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "MANUAL_EXTERNAL_PLAN_REVIEW"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "mkdir": ".ai-review/wi/review-baselines/MANUAL_EXTERNAL_PLAN_REVIEW/pin"
+      }
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "tag": "base",
+        "message": "base\n",
+        "files": {
+          "README.md": "readme\n",
+          "docs/plan.md": "# Plan (Revision 1)\n\nStep one.\nStep two.\n"
+        }
+      }
+    ]
+  }
+}

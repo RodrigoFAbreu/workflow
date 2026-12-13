@@ -1,0 +1,48 @@
+{
+  "deleted": [],
+  "entries": {
+    "README.md": {
+      "exec": false,
+      "sha256": "8e54b0ca18020275e4aef1ca0eb5e197e066c065c1864817652a8a39c55402cd",
+      "type": "file"
+    },
+    "pin": {
+      "type": "dir"
+    },
+    "pin/a.md": {
+      "exec": false,
+      "sha256": "b6a98d9ce9a2d9149288fa3df42d377c3e42737afdcdaf714e33c0a100b51060",
+      "type": "file"
+    },
+    "pin/dangling": {
+      "target": "nowhere",
+      "type": "symlink"
+    },
+    "pin/dirlink": {
+      "target": "sub",
+      "type": "symlink"
+    },
+    "pin/empty": {
+      "exec": false,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "file"
+    },
+    "pin/link": {
+      "target": "a.md",
+      "type": "symlink"
+    },
+    "pin/sub": {
+      "type": "dir"
+    },
+    "pin/sub/b.bin": {
+      "exec": false,
+      "sha256": "26a66b061e8f48f39927c312f25293959729eee95978e2892d49d3512a5cc092",
+      "type": "file"
+    },
+    "pin/x.sh": {
+      "exec": true,
+      "sha256": "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf",
+      "type": "file"
+    }
+  }
+}

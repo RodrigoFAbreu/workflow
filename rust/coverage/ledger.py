@@ -68,16 +68,11 @@ MODULES = (
     "workflow_retention",
 )
 
-# The fingerprint generator half (PHASE0-STEP7 section 7, slices FG2 and FG3): not ported. Slice
-# FG1 ported the manifest writers, the closing check and the finalizers.
+# The fingerprint generator half (PHASE0-STEP7 section 7, slice FG3): not ported. Slice
+# FG1 ported the manifest writers, the closing check and the finalizers; slice FG2 the changes
+# since review and the stage baseline reader.
 FINGERPRINT_GENERATOR_HALF_PREFIXES = ()
 FINGERPRINT_GENERATOR_HALF = (
-    "_collect_sections",
-    "write_changes_since_review",
-    "_plan_stage_changes",
-    "_implementation_stage_changes",
-    "read_stage_baseline",
-    "_read_stage_baseline_checked",
     "main",
 )
 

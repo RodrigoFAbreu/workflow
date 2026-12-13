@@ -1,0 +1,34 @@
+{
+  "id": "fg2-rbc-pin-missing",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg2_read_stage_baseline_checked",
+    "rust_op": "fg2._read_stage_baseline_checked",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "MANUAL_EXTERNAL_PLAN_REVIEW"
+  ],
+  "kwargs": {},
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "tag": "base",
+        "message": "base\n",
+        "files": {
+          "README.md": "readme\n",
+          "docs/plan.md": "# Plan (Revision 1)\n\nStep one.\nStep two.\n"
+        }
+      }
+    ]
+  }
+}
