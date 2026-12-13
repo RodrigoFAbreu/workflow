@@ -1,0 +1,29 @@
+{
+  "id": "a2bii-argv-clear-witness-authorization-missing",
+  "kind": "cli",
+  "description": "clear-witness needs the user's literal",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "amendment",
+      "clear-witness",
+      "--work-item",
+      "wi"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "amendment",
+      "clear-witness",
+      "--work-item",
+      "wi"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

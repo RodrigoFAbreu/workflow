@@ -1,0 +1,41 @@
+{
+  "id": "a2bii-argv-request-attribution",
+  "kind": "cli",
+  "description": "an --attribution that is not one 'Key: value' line",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "amendment",
+      "request",
+      "--work-item",
+      "wi",
+      "--confirmation",
+      "I request the amendment of wi",
+      "--reason",
+      "the second checkpoint needs a new design",
+      "--attribution",
+      "Co-Authored-By X"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "amendment",
+      "request",
+      "--work-item",
+      "wi",
+      "--confirmation",
+      "I request the amendment of wi",
+      "--reason",
+      "the second checkpoint needs a new design",
+      "--attribution",
+      "Co-Authored-By X"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
