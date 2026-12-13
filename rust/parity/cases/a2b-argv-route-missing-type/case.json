@@ -1,0 +1,49 @@
+{
+  "id": "a2b-argv-route-missing-type",
+  "kind": "cli",
+  "description": "plan route needs every declared fact",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "plan",
+      "route",
+      "--work-item",
+      "wi2",
+      "--work-item-kind",
+      "process",
+      "--plan-path",
+      "p",
+      "--registry-path",
+      "r",
+      "--mapping-path",
+      "m",
+      "--plan-revision",
+      "1"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "plan",
+      "route",
+      "--work-item",
+      "wi2",
+      "--work-item-kind",
+      "process",
+      "--plan-path",
+      "p",
+      "--registry-path",
+      "r",
+      "--mapping-path",
+      "m",
+      "--plan-revision",
+      "1"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

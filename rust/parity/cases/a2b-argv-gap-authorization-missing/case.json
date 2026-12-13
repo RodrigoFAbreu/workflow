@@ -1,0 +1,33 @@
+{
+  "id": "a2b-argv-gap-authorization-missing",
+  "kind": "cli",
+  "description": "authorize-identity-gap needs the user's literal",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "plan",
+      "authorize-identity-gap",
+      "--work-item",
+      "wi2",
+      "--evidence-file",
+      "ev.json"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "plan",
+      "authorize-identity-gap",
+      "--work-item",
+      "wi2",
+      "--evidence-file",
+      "ev.json"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

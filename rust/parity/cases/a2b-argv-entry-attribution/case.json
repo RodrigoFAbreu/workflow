@@ -1,0 +1,33 @@
+{
+  "id": "a2b-argv-entry-attribution",
+  "kind": "cli",
+  "description": "no plan step commits: --attribution is unknown",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "plan",
+      "entry",
+      "--command",
+      "milestone-plan",
+      "--attribution",
+      "Co-Authored-By: A <a@x>"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "plan",
+      "entry",
+      "--command",
+      "milestone-plan",
+      "--attribution",
+      "Co-Authored-By: A <a@x>"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

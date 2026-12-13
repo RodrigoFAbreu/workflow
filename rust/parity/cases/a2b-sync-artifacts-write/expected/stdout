@@ -1,0 +1,19 @@
+{
+  "artifacts": "written",
+  "artifacts_path": "docs/ai-workflow/registry/wi-artifacts.json",
+  "checkpoint_ids": [
+    "CP1",
+    "CP2"
+  ],
+  "commit": null,
+  "mapping_path": "docs/ai-workflow/requirements/wi-mapping.json",
+  "ok": true,
+  "plan_revision": 1,
+  "registry_path": "docs/ai-workflow/registry/wi-registry.json",
+  "result": "synced",
+  "state_changed": false,
+  "step": "plan sync-registry",
+  "table": "| id | name | depends_on | complexity | session_target |\n| --- | --- | --- | --- | --- |\n| CP1 | first | - | low | 1 |\n| CP2 | second | CP1 | medium | 1 |\n",
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}

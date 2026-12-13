@@ -1,0 +1,23 @@
+{
+  "command": "apply-plan-review",
+  "commit": null,
+  "governing_workflow_version": "2.2",
+  "marker_written": false,
+  "ok": true,
+  "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+  "result": "entered",
+  "state_changed": false,
+  "status": {
+    "detail": "'wi''s plan-review bundle (.ai-review/wi/current) does not verify: bundle_id recomputation failed (FileNotFoundError: [Errno 2] No such file or directory: '/tmp/parity-jdrjxqwk/side-83uqu0xy/cwd/.ai-review/wi/review-bundle.tar.gz')",
+    "fresh_review_content_id": "84c8482390c9a5080ce75dbcc22f28cb640390f385f3347ec4c83ba39a729106",
+    "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+    "remedy": "regenerate the bundle (./scripts/prepare-ai-review.sh <base> plan wi); the content is unchanged, so row 2 then matches and the new bundle_id is advisory; or withdraw with /milestone-plan wi (it consumes this content and discards both recorded stages)",
+    "row": "4b",
+    "status": "BUNDLE_UNVERIFIED",
+    "work_item_id": "wi"
+  },
+  "step": "plan entry",
+  "withdrawal": null,
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}

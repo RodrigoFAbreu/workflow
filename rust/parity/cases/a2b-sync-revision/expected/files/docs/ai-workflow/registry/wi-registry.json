@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "work_item_id": "wi",
+  "plan_revision": 2,
+  "checkpoints": [
+    {
+      "id": "CP1",
+      "name": "first",
+      "depends_on": [],
+      "complexity": "low",
+      "session_target": 1
+    },
+    {
+      "id": "CP2",
+      "name": "second",
+      "depends_on": [
+        "CP1"
+      ],
+      "complexity": "medium",
+      "session_target": 1
+    }
+  ]
+}
