@@ -1,0 +1,44 @@
+{
+  "id": "fg2-snap-exec-filemode-false",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg2_snapshot_pin",
+    "rust_op": "fg2._snapshot_pin",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "pin",
+    "x.sh"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "git": [
+          "config",
+          "core.fileMode",
+          "false"
+        ]
+      }
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "message": "c\n",
+        "files": {
+          "README.md": "r\n"
+        }
+      }
+    ]
+  },
+  "chmod": {
+    "pin/x.sh": "0o755"
+  }
+}

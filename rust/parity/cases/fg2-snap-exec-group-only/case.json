@@ -1,0 +1,24 @@
+{
+  "id": "fg2-snap-exec-group-only",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg2_snapshot_pin",
+    "rust_op": "fg2._snapshot_pin",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "pin",
+    "x.sh"
+  ],
+  "kwargs": {},
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "pin/x.sh": "0o654"
+  }
+}

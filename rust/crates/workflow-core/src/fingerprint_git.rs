@@ -73,7 +73,7 @@ fn posix(text: &str) -> String {
 }
 
 /// `json.loads(bytes)`.
-fn loads_value(bytes: &[u8]) -> R<Value> {
+pub(crate) fn loads_value(bytes: &[u8]) -> R<Value> {
     // the exception's `object` is what `bytes.decode` got: the text after a UTF-8 BOM, the
     // whole input for the UTF-16/32 codecs
     let args = |codec: &str, object: &[u8], start: usize, end: usize, reason: &str| {
@@ -919,24 +919,55 @@ pub(crate) fn protected_among(
     changed: impl IntoIterator<Item = String>,
     class: &ImplementationClassification,
 ) -> R<Vec<String>> {
-    let protected_paths = class.protected_paths.str_keys();
-    let protected_prefixes = class.protected_prefixes.str_keys();
-    let excluded_paths = class.excluded_paths.str_keys();
-    let excluded_prefixes = class.excluded_prefixes.str_keys();
     let mut protected = Vec::new();
     for path in changed {
-        let classification = classify_path_implementation_stage(
-            &path,
-            &protected_paths,
-            &protected_prefixes,
-            &excluded_paths,
-            &excluded_prefixes,
-        )?;
-        if classification == "protected" {
+        if classify_implementation_mapping(&path, class)? == "protected" {
             protected.push(path);
         }
     }
     Ok(protected)
+}
+
+/// `classify_path_implementation_stage(path, *class)` over the four mappings as Python reads them:
+/// `path in mapping` matches a `str` key only, and `any(path.startswith(prefix) for prefix in
+/// prefixes)` walks the keys in order, so a non-`str` prefix reached before a match is the
+/// `TypeError` of `startswith` (a loaded declaration has only `str` prefixes; a stage baseline's
+/// classification is not validated).
+pub(crate) fn classify_implementation_mapping(
+    path: &str,
+    class: &ImplementationClassification,
+) -> R<&'static str> {
+    fn under(path: &str, prefixes: &PyDict) -> R<bool> {
+        for key in prefixes.keys() {
+            match key {
+                Value::String(p) if path.starts_with(p.as_str()) => return Ok(true),
+                Value::String(_) => {}
+                other => {
+                    return Err(builtin(
+                        "TypeError",
+                        format!(
+                            "startswith first arg must be str or a tuple of str, not {}",
+                            py_type_name(&other)
+                        ),
+                    ))
+                }
+            }
+        }
+        Ok(false)
+    }
+    if class.protected_paths.str_keys().contains(&path) || under(path, &class.protected_prefixes)? {
+        return Ok("protected");
+    }
+    if class.excluded_paths.str_keys().contains(&path) || under(path, &class.excluded_prefixes)? {
+        return Ok("excluded");
+    }
+    Ok(classify_path_implementation_stage(
+        path,
+        &[],
+        &[],
+        &[],
+        &[],
+    )?)
 }
 
 /// `_implementation_stage_protected_changed_paths(repo_root, base_full, protected_paths,

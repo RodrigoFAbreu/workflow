@@ -1,0 +1,64 @@
+{
+  "id": "fg2-rbc-impl-head-upper",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg2_read_stage_baseline_checked",
+    "rust_op": "fg2._read_stage_baseline_checked",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "wi",
+    "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW"
+  ],
+  "kwargs": {},
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "tag": "base",
+        "message": "base\n",
+        "files": {
+          "README.md": "readme\n",
+          "src/app.py": "v1\n",
+          "src/keep.py": "keep\n",
+          "docs/ai-workflow/registry/wi-artifacts.json": "{\n  \"implementation_stage\": {\n    \"protected_paths\": {},\n    \"protected_prefixes\": {\n      \"src/\": \"source\",\n      \"tests/\": \"tests\"\n    },\n    \"excluded_paths\": {\n      \"docs/ai-workflow/WORKFLOW_STATE.json\": \"state\",\n      \"docs/ai-workflow/registry/wi-artifacts.json\": \"declaration\",\n      \"README.md\": \"readme\"\n    },\n    \"excluded_prefixes\": {\n      \".ai-review/\": \"review\"\n    }\n  }\n}\n"
+        }
+      },
+      {
+        "id": "h1",
+        "message": "round one\n",
+        "files": {
+          "src/app.py": "v2\n",
+          "tests/test_app.py": "t1\n",
+          "README.md": "readme 2\n"
+        }
+      },
+      {
+        "id": "r1",
+        "message": "chore(workflow): bundle generation record wi\n\nWorkflow-Bundle-Generation-Record: wi/1\nWorkflow-Work-Item: wi\n",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"wi\": {\n      \"base_commit\": \"base\",\n      \"work_item_type\": \"process\",\n      \"reviewed_implementation_head\": \"0a4124b06802afb07280476d799418dc84ec74e7\",\n      \"implementation_revision\": 1\n    }\n  }\n}\n"
+        }
+      },
+      {
+        "id": "h2",
+        "message": "round two\n",
+        "files": {
+          "src/app.py": "v3\n",
+          "src/new.py": "new\n"
+        }
+      }
+    ],
+    "unstaged": {
+      "src/app.py": "v4\n",
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"wi\": {\n      \"base_commit\": \"base\",\n      \"work_item_type\": \"process\",\n      \"implementation_revision\": 2\n    }\n  }\n}\n"
+    }
+  }
+}

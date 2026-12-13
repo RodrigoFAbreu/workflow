@@ -1,0 +1,27 @@
+{
+  "id": "fg2-cs-plan-no-basis",
+  "kind": "function",
+  "description": "",
+  "function": {
+    "python": "parity_wrappers.fg2_collect_sections",
+    "rust_op": "fg2._collect_sections",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "plan",
+    {
+      "LOCAL_MODEL_PLAN_REVIEW": {
+        "no_basis": "no previous review of this stage is recorded"
+      },
+      "MANUAL_EXTERNAL_PLAN_REVIEW": {
+        "no_basis": "the previous round cannot be identified"
+      }
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}
