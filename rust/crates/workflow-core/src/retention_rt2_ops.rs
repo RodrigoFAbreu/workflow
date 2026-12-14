@@ -120,7 +120,7 @@ fn outcome(result: Result<Frame, Error>) -> Frame {
         Ok(frame) => frame,
         Err(Error::Refused(error)) => Frame::Json(json!({
             "class": "RetentionError", "code": error.code,
-            "message": replace_invalid(&error.message), "next_step": error.next_step,
+            "message": replace_invalid(&error.message), "next_step": replace_invalid(&error.next_step),
         })),
         Err(Error::Io(error)) => {
             let (class, text) = error.raw_os_error().map_or_else(
@@ -350,6 +350,9 @@ pub fn dispatch(
         "rt2.hashing" => outcome(hashing(args).map_err(Error::Io)),
         "rt2.pack" | "rt2.hash_folder" | "rt2.pack_to" | "rt2.verify" | "rt2.archive_table" => {
             match folder_op(op, value) {
+                Err(Error::Refused(error)) if value["raw_next_step"] == true => {
+                    Frame::Bytes(error.next_step)
+                }
                 Err(Error::Refused(error)) if value["raw_refusal"] == true => {
                     Frame::Bytes(error.message)
                 }

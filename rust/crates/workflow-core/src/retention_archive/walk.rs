@@ -476,7 +476,7 @@ mod tests {
                 .file(&dir, OsStr::new("member"), b"member".to_vec(), &listed)
                 .unwrap_err();
             assert!(matches!(error, Error::Refused(ref error)
-                if error.code == "folder_changed" && error.next_step == RETRY_FOLDER));
+                if error.code == "folder_changed" && error.next_step == RETRY_FOLDER.as_bytes()));
             assert_eq!(
                 error.to_string(),
                 "member changed after the folder was listed"

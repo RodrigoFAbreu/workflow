@@ -28,7 +28,7 @@ const CHECK_ZSTD: &str = "check free space and the zstd program";
 pub struct Refusal {
     pub code: &'static str,
     pub message: Vec<u8>,
-    pub next_step: String,
+    pub next_step: Vec<u8>,
 }
 
 #[derive(Debug)]
@@ -58,7 +58,7 @@ fn refuse(code: &'static str, message: impl Into<String>, next_step: impl Into<S
     Error::Refused(Refusal {
         code,
         message: decode_shown(&message.into()),
-        next_step: next_step.into(),
+        next_step: next_step.into().into_bytes(),
     })
 }
 
@@ -404,17 +404,21 @@ pub struct ArchiveEntry {
 pub type ArchiveTable = BTreeMap<Vec<u8>, ArchiveEntry>;
 
 pub fn bad_archive(name: &OsStr, why: &str, item: &OsStr) -> Error {
-    refuse(
+    let mut error = refuse(
         "unreadable",
         format!(
             "the archive {} cannot be read: {why}",
             shown(name.as_bytes())
         ),
-        format!(
+        "",
+    );
+    if let Error::Refused(ref mut refusal) = error {
+        refusal.next_step = decode_shown(&format!(
             "repair the archive or its access, then run `remove {} --apply` again",
             shown(item.as_bytes())
-        ),
-    )
+        ));
+    }
+    error
 }
 
 pub fn archive_table(

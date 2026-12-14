@@ -140,7 +140,7 @@ def rt2_archive_table(config):
         return [[_raw(path).hex(), kind, size, None if target is None else _raw(target).hex(), digest]
                 for path, (kind, size, target, digest) in sorted(table.items())]
     except _rt.RetentionError as exc:
-        return _refusal(exc)
+        return exc.next_step.encode("utf-8", "surrogateescape") if config.get("raw_next_step") else _refusal(exc)
 
 
 def rt2_comparable(item, specs):
