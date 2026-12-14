@@ -36,6 +36,7 @@ headings, one level up. In the order the slices were written:
 - [Slice A2b-i: the plan authoring steps](a2b.md)
 - [Slice FG3: the fingerprint command line, `workflow fingerprint`](fg3.md)
 - [Slice RT1 — the read-only retention report](rt1.md)
+- [Slice RT2: the retention tar writer and archive verification](rt2.md)
 
 ## Adding a slice
 
@@ -102,4 +103,3 @@ one. Python and Rust always run on the original bytes in the materialised
 working directory, so `pyfmt` and the walks and writers a slice ports (a
 manifest writer, a retention walk) see the names as they are: the encoding
 changes nothing for them and only the fixture writers use it.
-- [Slice RT2: the retention tar writer and archive verification](rt2.md)

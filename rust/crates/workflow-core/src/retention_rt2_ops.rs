@@ -328,8 +328,16 @@ fn differences(args: &[Value]) -> Frame {
         .collect();
     let records: Vec<_> = items(&args[1]).iter().map(record).collect();
     let (diffs, missing) = archive::differences(&table, &records, args[2] == true);
-    if let Some(name) = args.get(3).and_then(Value::as_str) {
-        return outcome(Err(archive::mismatch(&diffs, missing, name)));
+    if let Some(name) = args.get(3).filter(|v| !v.is_null()) {
+        let name = os(name);
+        let error = archive::mismatch(&diffs, missing, &name);
+        if args.get(4) == Some(&Value::Bool(true)) {
+            if let Error::Refused(error) = error {
+                return Frame::Bytes(error.next_step);
+            }
+            unreachable!();
+        }
+        return outcome(Err(error));
     }
     let diffs: Vec<_> = diffs
         .iter()
