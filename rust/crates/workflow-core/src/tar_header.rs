@@ -41,10 +41,8 @@ fn int_base8(text: &str) -> Option<i128> {
         Some(b'+') => (false, &t[1..]),
         _ => (false, t),
     };
-    let rest = rest
-        .strip_prefix("0o")
-        .or_else(|| rest.strip_prefix("0O"))
-        .unwrap_or(rest);
+    let prefix = rest.strip_prefix("0o").or_else(|| rest.strip_prefix("0O"));
+    let rest = prefix.map_or(rest, |digits| digits.strip_prefix('_').unwrap_or(digits));
     if rest.is_empty() || rest.starts_with('_') || rest.ends_with('_') || rest.contains("__") {
         return None;
     }

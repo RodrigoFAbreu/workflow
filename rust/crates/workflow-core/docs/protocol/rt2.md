@@ -4,7 +4,7 @@ Reference: frozen `workflow_retention.py` from Workflow 2.29.22. The writer uses
 
 | Python (line) | Rust | Case prefix (count) |
 | --- | --- | --- |
-| `_Hashing` (722) | `Hashing` | `hashing` (3) |
+| `_Hashing` (719) | `Hashing` | `hashing` (3) |
 | `_tarinfo` (738) | `walk::tarinfo` | `header` (15) |
 | `_pack` (753) | `pack` | `pack` (13) |
 | `_expected_name` (797), `_comparable` (801) | `expected_name`, `comparable` | `verify` (22), `comparable` (1) |

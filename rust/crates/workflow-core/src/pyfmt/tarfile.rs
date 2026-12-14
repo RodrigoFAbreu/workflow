@@ -1154,6 +1154,8 @@ mod tests {
         assert_eq!(number(b" 17 "), Some(0o17));
         assert_eq!(number(b""), Some(0));
         assert_eq!(number(b"0o17"), Some(0o17));
+        assert_eq!(number(b"0o_644"), Some(0o644));
+        assert_eq!(number(b"0o__644"), None);
         assert_eq!(number(b"1_7"), Some(0o17));
         assert_eq!(number(b"18"), None);
         assert_eq!(number(b"1__7"), None);

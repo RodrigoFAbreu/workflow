@@ -87,7 +87,30 @@ impl Drop for Process {
         drop(self.child.stdin.take());
         drop(self.child.stdout.take());
         let _ = self.wait();
-        let _ = self.stderr();
+        // An inherited stderr writer can outlive the child. Diagnostics are not
+        // needed on this path, so detach the reader rather than wait for EOF.
+        drop(self.stderr_reader.take());
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::sync::mpsc;
+    use std::time::Duration;
+
+    #[test]
+    fn cleanup_does_not_wait_for_inherited_stderr() {
+        let (tx, rx) = mpsc::channel();
+        thread::spawn(move || {
+            let mut command = Command::new("sh");
+            command.args(["-c", "sleep 3 & exit 0"]);
+            let mut process = Process::spawn(&mut command).unwrap();
+            process.wait().unwrap();
+            drop(process);
+            tx.send(()).unwrap();
+        });
+        rx.recv_timeout(Duration::from_secs(1)).unwrap();
     }
 }
 
