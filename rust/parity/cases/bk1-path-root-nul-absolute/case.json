@@ -1,0 +1,20 @@
+{
+  "id": "bk1-path-root-nul-absolute",
+  "kind": "function",
+  "description": "bk1-path-root-nul-absolute",
+  "function": {
+    "python": "parity_wrappers.bk1_path",
+    "rust_op": "bk1.path",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "bad\u0000root",
+    "/docs"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

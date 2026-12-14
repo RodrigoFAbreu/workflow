@@ -3,6 +3,8 @@
 #![deny(unsafe_code)]
 #![deny(clippy::undocumented_unsafe_blocks)]
 
+pub mod backlog;
+pub mod backlog_bk1_ops;
 pub mod claims_io;
 pub mod clock;
 pub(crate) mod entropy;

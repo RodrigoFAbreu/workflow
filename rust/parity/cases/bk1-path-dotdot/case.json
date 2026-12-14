@@ -1,0 +1,20 @@
+{
+  "id": "bk1-path-dotdot",
+  "kind": "function",
+  "description": "dotdot",
+  "function": {
+    "python": "parity_wrappers.bk1_path",
+    "rust_op": "bk1.path",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "docs/../other.md"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

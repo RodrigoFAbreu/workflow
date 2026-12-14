@@ -1,0 +1,19 @@
+{
+  "id": "bk1-parse-bom-after-start",
+  "kind": "function",
+  "description": "bom after start",
+  "function": {
+    "python": "parity_wrappers.bk1_parse",
+    "rust_op": "bk1.parse",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "# first\n# ﻿\nversion: 1\nitems:\n  - id: alpha\n    title: Alpha\n    order: 1\n    status: next"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

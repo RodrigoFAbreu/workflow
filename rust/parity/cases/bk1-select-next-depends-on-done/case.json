@@ -1,0 +1,39 @@
+{
+  "id": "bk1-select-next-depends-on-done",
+  "kind": "function",
+  "description": "next depends on done",
+  "function": {
+    "python": "parity_wrappers.bk1_select",
+    "rust_op": "bk1.select",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "version": 1,
+      "items": [
+        {
+          "id": "target",
+          "title": "Item target",
+          "order": 2,
+          "status": "next",
+          "depends_on": [
+            "dep"
+          ]
+        },
+        {
+          "id": "dep",
+          "title": "Item dep",
+          "order": 1,
+          "status": "done",
+          "depends_on": []
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

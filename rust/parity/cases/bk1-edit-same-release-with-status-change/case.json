@@ -1,0 +1,24 @@
+{
+  "id": "bk1-edit-same-release-with-status-change",
+  "kind": "function",
+  "description": "same release with status change",
+  "function": {
+    "python": "parity_wrappers.bk1_edit",
+    "rust_op": "bk1.edit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "version: 1\nitems:\n  - id: alpha\n    title: Alpha\n    order: 1\n    status: next\n    release: 'v1' # keep",
+    "alpha",
+    "done",
+    "v1"
+  ],
+  "kwargs": {
+    "attributes": false
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

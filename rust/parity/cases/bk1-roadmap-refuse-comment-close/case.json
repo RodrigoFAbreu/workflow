@@ -1,0 +1,26 @@
+{
+  "id": "bk1-roadmap-refuse-comment-close",
+  "kind": "function",
+  "description": "refuse comment close",
+  "function": {
+    "python": "parity_wrappers.bk1_roadmap",
+    "rust_op": "bk1.roadmap",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "version": 1,
+      "items": []
+    },
+    "bad-->path",
+    "ROADMAP.md"
+  ],
+  "kwargs": {
+    "attributes": true
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

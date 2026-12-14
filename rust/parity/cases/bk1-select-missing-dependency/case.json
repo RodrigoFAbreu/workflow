@@ -1,0 +1,34 @@
+{
+  "id": "bk1-select-missing-dependency",
+  "kind": "function",
+  "description": "missing dependency",
+  "function": {
+    "python": "parity_wrappers.bk1_select",
+    "rust_op": "bk1.select",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "version": 1,
+      "items": [
+        {
+          "id": "a",
+          "title": "Item a",
+          "order": 1,
+          "status": "next",
+          "depends_on": [
+            "missing"
+          ]
+        }
+      ]
+    }
+  ],
+  "kwargs": {
+    "attributes": false
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
