@@ -1,0 +1,27 @@
+{
+  "id": "rt1-archive-year-low",
+  "kind": "function",
+  "description": "archive mtime outside datetime range",
+  "function": {
+    "python": "parity_wrappers.rt1_archive",
+    "rust_op": "rt1.archive",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "file"
+  ],
+  "kwargs": {
+    "setup": [
+      {
+        "mtime": "file",
+        "us": -62135596801000000
+      }
+    ],
+    "now": 1767225600000000
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

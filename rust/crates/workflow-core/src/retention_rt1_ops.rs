@@ -275,7 +275,10 @@ pub fn dispatch(
             "archive" => {
                 let mut errors = retention::ReadErrors::new();
                 let fact = retention::archive_fact(path(0, "path")?, now()?, ttl, &mut errors);
-                frame(Ok(json!({"fact": fact, "errors": errors})))
+                frame(
+                    fact.map(|fact| json!({"fact": fact, "errors": errors}))
+                        .map_err(Into::into),
+                )
             }
             "iso" => Frame::Str(retention::iso(
                 a.value(Some(0), "now")?

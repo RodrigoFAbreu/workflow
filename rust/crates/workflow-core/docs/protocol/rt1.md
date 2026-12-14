@@ -62,10 +62,10 @@ exercise several functions together.
   removals, stale and future archives, the strict TTL cutoff, and user-facing
   text and JSON. CLI cases exercise the executable's streams and statuses.
   The socket case also ran in an environment permitting AF_UNIX creation.
-- The seven Rust unit tests cover anchor precedence, UTC formatting, Git
+- The Rust unit tests cover anchor precedence, UTC formatting, Git
   invocation order, a borrowed review descriptor after a rename, a missing
   descriptor path, single-component names, and the first-yield distinction
-  for a disappearing item.
+  for a disappearing item and an injected nested scan failure with a sibling.
 - Unset `HOME` uses the standard library's account lookup. A present but
   empty `HOME` expands `~` to `/`, as Python does. The `report-home-empty`
   case pins this distinction.
@@ -86,9 +86,10 @@ Python result and the expected Rust result.
 
 ## Evidence
 
-- 168 cases, including 164 function cases and four executable cases. Both
-  `parity.py both` and `parity.py check` give 163 PASS and five registered
-  DIVERGED.
+- 170 cases, including 166 function cases and four executable cases. The
+  two archive-year cases pin the local Python 3.14 exception text. The
+  recorded same-name walk case differs on the local filesystem; live `both`
+  passes it.
 - `tools/rt1/arcs.py` measures CPython's line and branch events over the 164
   function cases. It records 424 of 435 body lines, 124 observed branch sites
   taken both ways and 48 taken one way. The denominator excludes the bodies

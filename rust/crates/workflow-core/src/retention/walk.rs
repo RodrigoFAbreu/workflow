@@ -134,6 +134,8 @@ struct Review<'a> {
     complete: bool,
     yielded: bool,
     pending: Vec<Pending>,
+    #[cfg(test)]
+    fail_scan: Option<OsString>,
 }
 
 impl Review<'_> {
@@ -224,8 +226,29 @@ impl Review<'_> {
         let mut names = Vec::new();
         let held = fd_path(&dir);
         // Keep the filesystem's directory order, as fwalk does.
-        for entry in fs::read_dir(&held)? {
-            let entry = entry?;
+        #[cfg(test)]
+        let injected = self.fail_scan.as_deref() == Some(name);
+        #[cfg(not(test))]
+        let injected = false;
+        let entries = match if injected {
+            Err(io::Error::from_raw_os_error(13))
+        } else {
+            fs::read_dir(&held)
+        } {
+            Ok(entries) => entries,
+            Err(error) => {
+                self.walk_failed(OsStr::new(""), &error);
+                return Ok(());
+            }
+        };
+        for entry in entries {
+            let entry = match entry {
+                Ok(entry) => entry,
+                Err(error) => {
+                    self.walk_failed(OsStr::new(""), &error);
+                    return Ok(());
+                }
+            };
             let name = entry.file_name();
             let kind = entry.file_type();
             if kind.as_ref().is_ok_and(|kind| kind.is_dir()) {
@@ -298,6 +321,8 @@ pub(super) fn review_folder(
         complete: true,
         yielded: false,
         pending: Vec::new(),
+        #[cfg(test)]
+        fail_scan: None,
     };
     if let Some(fd) = ai_fd {
         review.inspect(&fd_path(fd), item_id);
@@ -410,6 +435,7 @@ mod tests {
             complete: true,
             yielded: false,
             pending: vec![],
+            fail_scan: None,
         };
         state.inspect(Path::new("/proc/self/fd/-1"), "item");
         assert!(!state.present);
@@ -417,6 +443,36 @@ mod tests {
         assert_eq!(
             state.errors[&path_text(&root)],
             "FileNotFoundError: No such file or directory"
+        );
+    }
+
+    #[test]
+    fn scan_failure_continues_to_sibling() {
+        let repo = crate::testdir::TestDir::new("rt1-scan-failure");
+        fs::create_dir_all(repo.join("item/bad")).unwrap();
+        fs::create_dir_all(repo.join("item/good")).unwrap();
+        fs::write(repo.join("item/good/file"), b"ok").unwrap();
+        let root = repo.join("item");
+        let mut errors = ReadErrors::new();
+        let mut state = Review {
+            base: &repo,
+            root: &root,
+            errors: &mut errors,
+            files: 0,
+            size: 0,
+            present: true,
+            complete: true,
+            yielded: false,
+            pending: vec![],
+            fail_scan: Some(OsString::from("bad")),
+        };
+        state
+            .walk(&repo, OsStr::new("item"), Path::new("item"), true)
+            .unwrap();
+        assert_eq!((state.files, state.size, state.complete), (1, 2, false));
+        assert_eq!(
+            state.errors[&path_text(&root)],
+            "PermissionError: Permission denied"
         );
     }
 
@@ -449,6 +505,7 @@ mod tests {
             complete: true,
             yielded: false,
             pending: vec![],
+            fail_scan: None,
         };
         state
             .walk(&fd_path(&fd), OsStr::new("item"), Path::new("item"), true)

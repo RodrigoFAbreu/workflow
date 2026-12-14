@@ -481,21 +481,48 @@ fn absent_archive(readable: bool) -> Value {
     json!({"present": false, "readable": readable, "bytes": null, "modified": null, "age_days": null, "prunable": false})
 }
 
-pub fn archive_fact(path: &Path, now: i64, ttl_days: i64, errors: &mut ReadErrors) -> Value {
+pub fn archive_fact(
+    path: &Path,
+    now: i64,
+    ttl_days: i64,
+    errors: &mut ReadErrors,
+) -> Result<Value, Error> {
     match fs::symlink_metadata(path) {
         Ok(info) if info.is_file() => {
-            let timestamp = info.mtime() as f64 + info.mtime_nsec() as f64 / 1e9;
+            let timestamp = info.mtime() as f64 + info.mtime_nsec() as f64 * 1e-9;
             let seconds = timestamp.floor();
-            let modified =
-                seconds as i64 * 1_000_000 + ((timestamp - seconds) * 1e6).round_ties_even() as i64;
-            let age = ((now - modified).max(0)) / 86_400_000_000;
-            json!({"present": true, "readable": true, "bytes": info.size(), "modified": iso(modified), "age_days": age, "prunable": age > ttl_days})
+            let second = seconds as i64;
+            if !(-62_135_596_800..253_402_300_800).contains(&second) {
+                let stamp = crate::clock::format_utc_stamp(second);
+                let year = stamp
+                    .rsplit_once('-')
+                    .and_then(|(p, _)| p.rsplit_once('-'))
+                    .map(|(y, _)| y)
+                    .unwrap_or("0");
+                return Err(Error::builtin(
+                    "ValueError",
+                    format!("year must be in 1..9999, not {year}"),
+                ));
+            }
+            let modified = second
+                .checked_mul(1_000_000)
+                .and_then(|v| v.checked_add(((timestamp - seconds) * 1e6).round_ties_even() as i64))
+                .ok_or_else(|| {
+                    Error::builtin(
+                        "OverflowError",
+                        "timestamp out of range for platform time_t",
+                    )
+                })?;
+            let age = ((i128::from(now) - i128::from(modified)).max(0)) / 86_400_000_000;
+            Ok(
+                json!({"present": true, "readable": true, "bytes": info.size(), "modified": iso(modified), "age_days": age, "prunable": age > i128::from(ttl_days)}),
+            )
         }
-        Ok(_) => absent_archive(true),
-        Err(error) if walk::absent(&error) => absent_archive(true),
+        Ok(_) => Ok(absent_archive(true)),
+        Err(error) if walk::absent(&error) => Ok(absent_archive(true)),
         Err(error) => {
             walk::unreadable(errors, path, &error);
-            absent_archive(false)
+            Ok(absent_archive(false))
         }
     }
 }
@@ -550,7 +577,7 @@ impl Assembly<'_> {
                         self.options.now,
                         self.options.ttl_days,
                         &mut self.errors,
-                    )
+                    )?
                 };
                 finished.push(record);
             }
@@ -581,7 +608,7 @@ impl Assembly<'_> {
                     self.options.now,
                     self.options.ttl_days,
                     &mut self.errors,
-                );
+                )?;
                 if fact["present"] == true {
                     let name = path_text(Path::new(&name));
                     let stem = name
