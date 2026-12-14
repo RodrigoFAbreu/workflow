@@ -98,7 +98,7 @@ def rt2_pack(config):
                 return _records(records)
             return data.getvalue()
     except _rt.RetentionError as exc:
-        return _refusal(exc)
+        return exc.message.encode("utf-8", "surrogateescape") if config.get("raw_refusal") else _refusal(exc)
 
 
 def rt2_hash_folder(config):
@@ -106,7 +106,7 @@ def rt2_hash_folder(config):
         with _rt2_fixture(config) as root:
             return _records(_rt._hash_folder(root, _path(config.get("item", "item"))))
     except _rt.RetentionError as exc:
-        return _refusal(exc)
+        return exc.message.encode("utf-8", "surrogateescape") if config.get("raw_refusal") else _refusal(exc)
 
 
 def rt2_pack_to(config):

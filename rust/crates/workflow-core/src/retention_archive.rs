@@ -27,7 +27,7 @@ const CHECK_ZSTD: &str = "check free space and the zstd program";
 #[derive(Debug, PartialEq, Eq)]
 pub struct Refusal {
     pub code: &'static str,
-    pub message: String,
+    pub message: Vec<u8>,
     pub next_step: String,
 }
 
@@ -40,7 +40,7 @@ pub enum Error {
 impl std::fmt::Display for Error {
     fn fmt(&self, out: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Self::Refused(error) => out.write_str(&error.message),
+            Self::Refused(error) => out.write_str(&String::from_utf8_lossy(&error.message)),
             Self::Io(error) => out.write_str(&io_text(error)),
         }
     }
@@ -57,7 +57,7 @@ impl From<io::Error> for Error {
 fn refuse(code: &'static str, message: impl Into<String>, next_step: impl Into<String>) -> Error {
     Error::Refused(Refusal {
         code,
-        message: message.into(),
+        message: decode_shown(&message.into()),
         next_step: next_step.into(),
     })
 }
@@ -84,11 +84,47 @@ fn why(error: &io::Error) -> String {
         .map_or_else(|| error.to_string(), strerror)
 }
 
+// Reserve a pair of private-use code points while formatting paths. Escaping the
+// introducer preserves actual occurrences of those code points in UTF-8 names.
+const ESC: char = '\u{f0000}';
+
 fn shown(bytes: &[u8]) -> String {
-    str_units(bytes)
-        .into_iter()
-        .map(|unit| char::from_u32(unit).unwrap_or('?'))
-        .collect()
+    let mut out = String::new();
+    for unit in str_units(bytes) {
+        if (0xdc80..=0xdcff).contains(&unit) {
+            out.push(ESC);
+            out.push(char::from_u32(0xf0100 + unit - 0xdc00).unwrap());
+        } else if let Some(ch) = char::from_u32(unit) {
+            out.push(ch);
+            if ch == ESC {
+                out.push(ESC);
+            }
+        }
+    }
+    out
+}
+
+fn decode_shown(text: &str) -> Vec<u8> {
+    let mut out = Vec::new();
+    let mut chars = text.chars();
+    while let Some(ch) = chars.next() {
+        if ch == ESC {
+            if let Some(next) = chars.next() {
+                let value = next as u32;
+                if (0xf0180..=0xf01ff).contains(&value) {
+                    out.push((value - 0xf0100) as u8);
+                    continue;
+                }
+                if next != ESC {
+                    out.extend_from_slice(ESC.encode_utf8(&mut [0; 4]).as_bytes());
+                }
+                out.extend_from_slice(next.encode_utf8(&mut [0; 4]).as_bytes());
+                continue;
+            }
+        }
+        out.extend_from_slice(ch.encode_utf8(&mut [0; 4]).as_bytes());
+    }
+    out
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]

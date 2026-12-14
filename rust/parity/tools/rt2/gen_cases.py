@@ -97,6 +97,8 @@ def prepare():
     ln = ("item/link", l, "a")
     bad_name = raw(b"item/\xff")
     bad_target = raw(b"\xfe")
+    config("pack", "raw-refusal", files={"item/\udcfe": "x"}, hard=[[bad_name, raw(b"item/\xfe")]], raw_refusal=True)
+    config("hash_folder", "raw-refusal", files={"item/\udcfe": "x"}, hard=[[bad_name, raw(b"item/\xfe")]], raw_refusal=True)
     root_record = {"kind": "dir"}
     a_record = {"kind": "file", "path": "a", "size": 3,
                 "sha256": hashlib.sha256(b"abc").hexdigest()}

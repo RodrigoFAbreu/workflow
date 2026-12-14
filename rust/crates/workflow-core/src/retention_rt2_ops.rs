@@ -94,12 +94,33 @@ fn record_frame(records: Vec<Record>) -> Frame {
     ))
 }
 
+fn replace_invalid(bytes: &[u8]) -> String {
+    let mut result = String::new();
+    let mut rest = bytes;
+    while !rest.is_empty() {
+        match std::str::from_utf8(rest) {
+            Ok(text) => {
+                result.push_str(text);
+                break;
+            }
+            Err(error) => {
+                let valid = error.valid_up_to();
+                result.push_str(std::str::from_utf8(&rest[..valid]).expect("valid prefix"));
+                let invalid = error.error_len().unwrap_or(rest.len() - valid);
+                result.extend(std::iter::repeat_n('?', invalid));
+                rest = &rest[valid + invalid..];
+            }
+        }
+    }
+    result
+}
+
 fn outcome(result: Result<Frame, Error>) -> Frame {
     match result {
         Ok(frame) => frame,
         Err(Error::Refused(error)) => Frame::Json(json!({
             "class": "RetentionError", "code": error.code,
-            "message": error.message, "next_step": error.next_step,
+            "message": replace_invalid(&error.message), "next_step": error.next_step,
         })),
         Err(Error::Io(error)) => {
             let (class, text) = error.raw_os_error().map_or_else(
@@ -328,7 +349,12 @@ pub fn dispatch(
         "rt2.header" => header(value),
         "rt2.hashing" => outcome(hashing(args).map_err(Error::Io)),
         "rt2.pack" | "rt2.hash_folder" | "rt2.pack_to" | "rt2.verify" | "rt2.archive_table" => {
-            outcome(folder_op(op, value))
+            match folder_op(op, value) {
+                Err(Error::Refused(error)) if value["raw_refusal"] == true => {
+                    Frame::Bytes(error.message)
+                }
+                result => outcome(result),
+            }
         }
         "rt2.comparable" => compare(&os(value), input.raw(1, "specs")?),
         "rt2.differences" => differences(args),
