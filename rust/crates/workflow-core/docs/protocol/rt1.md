@@ -15,22 +15,22 @@ exercise several functions together.
 
 | Python name and line | Rust name under `retention` | Case family and count |
 | --- | --- | --- |
-| `RetentionError` 102 | `RetentionError` | `load-*` (17), `tracked-*` (7), `report-*` (39), `main-*` (56) |
+| `RetentionError` 102 | `RetentionError` | `load-*` (17), `tracked-*` (7), `report-*` (40), `main-*` (56) |
 | `_Parser.error` 113, `_parse` 2280 | `cli::usage`, parser in `report_command` | `main-*` (56), `cli-*` (4) |
-| `_iso` 117 | `iso` | `iso-*` (5), `archive-*` (18), `report-*` (39) |
-| `_load_state` 121 | `load_state` | `load-*` (17), `report-*` (39) |
-| `_anchor` 143 | `anchor` | `anchor-*` (12), `report-*` (39) |
-| `_tracked_counts` 156 | `tracked_counts` | `tracked-*` (7), `report-*` (39) |
-| `_unreadable` 181, `_absent` 186 | `walk::{unreadable, absent}` | `archive-*` (18), `report-*` (39) |
-| `_platform_ok` 190 | `platform_ok` and `ReportContext::platform_ok` | `report-*` (39), `main-*` (56) |
-| `_open_review_root` 197 | `open_review_root` | `report-*` (39) |
-| `_can_fail_walk` 217, `_is_link` 239 | `walk::pending_kind` | `report-*` (39) |
-| `_guard_walk` 246, `_review_folder` 258 | `walk::Review::{walk, top_failed, walk_failed}`, `walk::review_folder` | `report-*` (39), `main-*` (56) |
-| `_archive_fact` 352 | `archive_fact` | `archive-*` (18), `report-*` (39) |
-| `_query` 371 | `query` | `query-*` (13), `report-*` (39) |
-| `build_report` 386 | `build_report`, `classify` | `report-*` (39), `main-*` (56) |
-| `_removing_ids` 474 | `walk::removing_ids` | `report-*` (39), `main-*` (56) |
-| `_assemble` 499 | `Assembly::assemble` | `report-*` (39), `main-*` (56) |
+| `_iso` 117 | `iso` | `iso-*` (5), `archive-*` (18), `report-*` (40) |
+| `_load_state` 121 | `load_state` | `load-*` (17), `report-*` (40) |
+| `_anchor` 143 | `anchor` | `anchor-*` (12), `report-*` (40) |
+| `_tracked_counts` 156 | `tracked_counts` | `tracked-*` (7), `report-*` (40) |
+| `_unreadable` 181, `_absent` 186 | `walk::{unreadable, absent}` | `archive-*` (18), `report-*` (40) |
+| `_platform_ok` 190 | `platform_ok` and `ReportContext::platform_ok` | `report-*` (40), `main-*` (56) |
+| `_open_review_root` 197 | `open_review_root` | `report-*` (40) |
+| `_can_fail_walk` 217, `_is_link` 239 | `walk::pending_kind` | `report-*` (40) |
+| `_guard_walk` 246, `_review_folder` 258 | `walk::Review::{walk, top_failed, walk_failed}`, `walk::review_folder` | `report-*` (40), `main-*` (56) |
+| `_archive_fact` 352 | `archive_fact` | `archive-*` (18), `report-*` (40) |
+| `_query` 371 | `query` | `query-*` (13), `report-*` (40) |
+| `build_report` 386 | `build_report`, `classify` | `report-*` (40), `main-*` (56) |
+| `_removing_ids` 474 | `walk::removing_ids` | `report-*` (40), `main-*` (56) |
+| `_assemble` 499 | `Assembly::assemble` | `report-*` (40), `main-*` (56) |
 | `_size` 2163 | `size` | `sizes-*` (1), `text-*` (1), `main-*` (56) |
 | `render_text` 2172 | `render_text` | `text-*` (1), `main-*` (56) |
 | `_ttl_of` 2273 | `cli::ttl_of` | `main-*` (56), `cli-*` (4) |
@@ -73,7 +73,7 @@ exercise several functions together.
 ## Divergences
 
 `rust/parity/defects/rt1.toml` extends four existing entries and registers the
-named-home lookup difference. Each affected case carries both the frozen
+named-home lookup and procfs differences. Each affected case carries both the frozen
 Python result and the expected Rust result.
 
 | Entry | Case | Difference |
@@ -82,14 +82,15 @@ Python result and the expected Rust result.
 | `DIV-LONE-SURROGATE` (D-006) | `rt1-load-lone-surrogate` | The state reader rejects a lone surrogate at decode. The Python function completes the read and its parity frame fails to encode the surrogate. |
 | `DIV-NONUTF8-PATH-STR` (D-007) | `rt1-main-raw-archive-name` | Python's ASCII JSON writer escapes native surrogate code points. Rust represents those path bytes with the existing literal surrogate escape spelling. |
 | `DIV-NONUTF8-ARGV` (D-007) | `rt1-cli-nonutf8-help` | Rust refuses the non-UTF-8 argument before parsing. Python prints help. |
+| `DIV-RT1-PROCFS` (D-020) | `rt1-report-missing-proc` | Without procfs, Python walks the descriptor directly; Rust records an unreadable walk error. The fixture simulates the missing descriptor path. |
 | `DIV-RT1-NSS-HOME` (D-020) | `rt1-report-home-nss` | `~user` uses `/etc/passwd`. Python can resolve names from other NSS sources. The pin supplies an NSS-only account and Rust reports that it could not determine the home directory. |
 
 ## Evidence
 
-- 173 cases, including 169 function cases and four executable cases. The
+- 174 cases, including 170 function cases and four executable cases. The
   synthetic archive timestamps pin Python 3.14 range errors and a rounded day boundary. The
-  same-name walk case is recorded on the local filesystem; directory iteration
-  order affects its diagnostic paths.
+  same-name walk fixtures inject sorted directory iteration on both sides to pin
+  the order-dependent diagnostic paths. Production retains filesystem order.
 - The pre-fix baseline from `tools/rt1/arcs.py` measures CPython's line and branch events over the 164
   function cases. It records 424 of 435 body lines, 124 observed branch sites
   taken both ways and 48 taken one way. The denominator excludes the bodies

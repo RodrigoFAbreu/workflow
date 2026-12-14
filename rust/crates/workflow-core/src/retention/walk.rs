@@ -18,8 +18,20 @@ const O_NONBLOCK: i32 = 0o4000;
 const O_DIRECTORY: i32 = 0o200000;
 const O_CLOEXEC: i32 = 0o2000000;
 
+thread_local! {
+    static FIXTURE: std::cell::Cell<(bool, bool)> = const { std::cell::Cell::new((false, false)) };
+}
+
+pub(crate) fn fixture_controls(sorted: bool, missing_proc: bool) {
+    FIXTURE.set((sorted, missing_proc));
+}
+
 fn fd_path(dir: &File) -> PathBuf {
-    PathBuf::from(format!("/proc/self/fd/{}", dir.as_raw_fd()))
+    if FIXTURE.get().1 {
+        PathBuf::from("/proc/self/fd/-1")
+    } else {
+        PathBuf::from(format!("/proc/self/fd/{}", dir.as_raw_fd()))
+    }
 }
 
 fn child_path(dir: &Path, name: &OsStr) -> io::Result<PathBuf> {
@@ -253,6 +265,10 @@ impl Review<'_> {
             } else {
                 names.push(name);
             }
+        }
+        if FIXTURE.get().0 {
+            dirs.sort();
+            names.sort();
         }
         self.yielded = true;
         if let Some(index) = self.pending.iter().position(|entry| entry.path == path) {

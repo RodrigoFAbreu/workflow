@@ -1,7 +1,7 @@
 //! The read-only retention report from the frozen workflow_retention.py.
 
 mod cli;
-mod walk;
+pub(crate) mod walk;
 
 pub use cli::{render_text, report_command, size, CommandOutput};
 pub use walk::{open_review_root, ReadErrors};

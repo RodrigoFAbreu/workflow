@@ -30,7 +30,7 @@ MUTANTS = [
      ["report-full", "main-full-text", "main-full-json"]),
     ("ttl-boundary", R, "age > i128::from(ttl_days)", "age >= i128::from(ttl_days)",
      ["archive-exact-ttl", "archive-before-prunable", "archive-first-prunable"]),
-    ("future-age", R, "((i128::from(now) - i128::from(modified)).max(0))", "(i128::from(now) - i128::from(modified))",
+    ("future-age", R, "(i128::from(now) - i128::from(modified)).max(0)", "i128::from(now) - i128::from(modified)",
      ["archive-future"]),
     ("archive-class", R, 'classes.get(stem).unwrap_or(&"other")', 'classes.get(stem).unwrap_or(&"finished")',
      ["report-full", "main-full-json"]),

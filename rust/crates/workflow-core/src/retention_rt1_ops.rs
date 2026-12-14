@@ -187,6 +187,10 @@ pub fn dispatch(
     let a = Call { args, kwargs };
     let _cleanup = setup(kwargs.get("setup"))?;
     let fixture = Fixture(kwargs.get("settings").unwrap_or(&Value::Null));
+    retention::walk::fixture_controls(
+        fixture.0["sorted_walk"] == true,
+        fixture.0["missing_proc"] == true,
+    );
     let resolve = |_: &Path| {
         Ok(GhLocation {
             path: "/fixture/gh".into(),

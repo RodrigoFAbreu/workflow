@@ -102,6 +102,21 @@ def _fixture(settings, setup, platform, borrowed=None):
         mock_subprocess = _Namespace(run=lambda argv, **kwargs: _git_run(settings, argv, **kwargs))
         stack.enter_context(_patch.object(_rt, "subprocess", mock_subprocess))
         stack.enter_context(_patch.object(_rt.workflow_forge, "subprocess", mock_subprocess))
+        if settings.get("sorted_walk"):
+            scandir = _os.scandir
+            class SortedScan:
+                def __init__(self, path):
+                    with scandir(path) as entries:
+                        self.entries = iter(sorted(entries, key=lambda entry: entry.name))
+                def __iter__(self):
+                    return self
+                def __next__(self):
+                    return next(self.entries)
+                def __enter__(self):
+                    return self
+                def __exit__(self, *args):
+                    return False
+            stack.enter_context(_patch.object(_os, "scandir", SortedScan))
         if not platform:
             stack.enter_context(_patch.object(_rt.os, "supports_dir_fd", set()))
         if "home" in settings:

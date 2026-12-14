@@ -200,11 +200,13 @@ for label, denied in (("silent", False), ("failed", True)):
     chmod = {base + "z-blocked": "0o000"}
     if denied:
         chmod[base + "y-target"] = "0o000"
-    report("review-same-name-" + label, ITEMS, settings=MERGED, chmod=chmod, files={
+    report("review-same-name-" + label, ITEMS, settings={**MERGED, "sorted_walk": True}, chmod=chmod, files={
         base + "a-branch/z-blocked": {"symlink": "../y-target"},
         base + "y-target/evidence": "unchanged",
         base + "z-blocked/evidence": "unreadable",
     })
+report("missing-proc", ITEMS, settings={**MERGED, "missing_proc": True},
+       files={REVIEW + "old/evidence": "present"}, defect="DIV-RT1-PROCFS")
 report("review-pending-other-name", ITEMS, settings=MERGED, chmod={REVIEW + "old/z-blocked": "0o000"},
        files={REVIEW + "old/a-branch/other-link": {"symlink": "../y-target"},
               REVIEW + "old/y-target/evidence": "unchanged", REVIEW + "old/z-blocked/evidence": "unreadable"})

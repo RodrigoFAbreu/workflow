@@ -20,3 +20,10 @@ cases = ["rt1-main-raw-archive-name"]
 [[extend]]
 id = "DIV-NONUTF8-ARGV"
 cases = ["rt1-cli-nonutf8-help"]
+
+[[defect]]
+id = "DIV-RT1-PROCFS"
+kind = "divergence"
+description = "Under D-020, on Linux without procfs, Python traverses the borrowed directory descriptor directly, while Rust's safe descriptor-relative traversal uses /proc/self/fd and records an unreadable walk error. The case simulates an unavailable descriptor path on Rust and pins both outcomes."
+link = ""
+cases = ["rt1-report-missing-proc"]
