@@ -13,6 +13,7 @@ pub use cli::{render_text, report_command, retention_command, size, CommandOutpu
 pub use walk::{open_review_root, ReadErrors};
 
 use std::collections::{BTreeMap, HashMap};
+use std::ffi::OsString;
 use std::fmt;
 use std::fs;
 use std::os::unix::ffi::{OsStrExt, OsStringExt};
@@ -389,9 +390,12 @@ fn named_home(user: &str) -> Option<PathBuf> {
 }
 
 fn expanduser(path: &Path, context: &ReportContext<'_>) -> Result<PathBuf, Error> {
-    let text = path_text(path);
-    let first = text.split('/').next().unwrap_or("");
-    let Some(user) = first.strip_prefix('~') else {
+    let raw = path.as_os_str().as_bytes();
+    let end = raw
+        .iter()
+        .position(|&byte| byte == b'/')
+        .unwrap_or(raw.len());
+    let Some(user) = raw[..end].strip_prefix(b"~") else {
         return Ok(path.to_owned());
     };
     let home = if user.is_empty() {
@@ -402,21 +406,21 @@ fn expanduser(path: &Path, context: &ReportContext<'_>) -> Result<PathBuf, Error
             .map(PathBuf::from)
             .or_else(std::env::home_dir)
     } else {
-        named_home(user)
+        std::str::from_utf8(user).ok().and_then(named_home)
     };
     home.map(|home| {
-        if let Some((_, rest)) = text.split_once('/') {
-            let home = if home.as_os_str().is_empty() {
-                Path::new("/")
-            } else {
-                &home
-            };
-            home.join(rest)
-        } else if home.as_os_str().is_empty() {
-            PathBuf::from("/")
-        } else {
-            home
+        let mut bytes = home.into_os_string().into_vec();
+        bytes.truncate(
+            bytes
+                .iter()
+                .rposition(|&byte| byte != b'/')
+                .map_or(0, |i| i + 1),
+        );
+        bytes.extend_from_slice(&raw[end..]);
+        if bytes.is_empty() {
+            bytes.push(b'/');
         }
+        PathBuf::from(OsString::from_vec(bytes))
     })
     .ok_or_else(|| Error::builtin("RuntimeError", "Could not determine home directory."))
 }

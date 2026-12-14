@@ -1,0 +1,23 @@
+{
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_retention.py",
+      "archive",
+      "--help",
+      "\udcff"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-retention-cli",
+      "archive",
+      "--help",
+      "\udcff"
+    ]
+  },
+  "id": "rt3-exec-archive-help-nonutf8",
+  "description": "archive help nonutf8",
+  "cwd_tree": true,
+  "env": {},
+  "defect": "DIV-NONUTF8-ARGV"
+}

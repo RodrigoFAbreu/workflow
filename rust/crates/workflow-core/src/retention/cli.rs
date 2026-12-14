@@ -8,9 +8,10 @@ use serde_json::Value;
 use crate::pyargparse::{Arg, ArgValue, ArgumentParser, FormatEnv, ParseError};
 use crate::pyfmt::{py_repr_str, py_truthy};
 
+use super::apply::archive_item_with_warning;
 use super::{
-    archive_item, build_report, prune_archives, remove_item, ApplyOptions, ReportContext,
-    ReportError, ReportOptions, RetentionError, DEFAULT_ARCHIVE_ROOT,
+    build_report, prune_archives, remove_item, ApplyOptions, ReportContext, ReportError,
+    ReportOptions, RetentionError, DEFAULT_ARCHIVE_ROOT,
 };
 
 const PROG: &str = "workflow_retention.py";
@@ -249,8 +250,11 @@ pub fn retention_command(
         zstd,
     };
     let id = string("work_item_id").unwrap_or_default();
+    let mut warnings = String::new();
     let result = match command {
-        "archive" => archive_item(context, repo, id, &options),
+        "archive" => {
+            archive_item_with_warning(context, repo, id, &options, |warning| warnings = warning)
+        }
         "remove" => remove_item(context, repo, id, &options),
         "prune" => {
             let Some(ArgValue::List(ids)) = parsed.get("work_item_ids") else {
@@ -278,8 +282,15 @@ pub fn retention_command(
     };
     let report = match result {
         Ok(report) => report,
-        Err(ReportError::Refused(error)) => return Ok(refusal(error)),
-        Err(error) => return Err(error),
+        Err(ReportError::Refused(error)) => {
+            let mut output = refusal(error);
+            output.stderr.insert_str(0, &warnings);
+            return Ok(output);
+        }
+        Err(error) => {
+            eprint!("{warnings}");
+            return Err(error);
+        }
     };
     let stdout = if parsed.get("json") == Some(&ArgValue::Bool(true)) {
         let text = crate::git_transitions_5g3::dumps_sorted_default(&report)

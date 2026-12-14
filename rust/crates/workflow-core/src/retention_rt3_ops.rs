@@ -4,8 +4,9 @@ use std::cell::Cell;
 use std::ffi::{OsStr, OsString};
 use std::fs::{self, File, FileTimes};
 use std::io;
-use std::os::unix::fs::{symlink, PermissionsExt};
+use std::os::unix::fs::{symlink, FileTypeExt, PermissionsExt};
 use std::path::Path;
+use std::process::Command;
 use std::time::{Duration, UNIX_EPOCH};
 
 use serde_json::{json, Value};
@@ -25,12 +26,15 @@ struct FixtureEnv<'a>(&'a Value);
 
 impl Environ for FixtureEnv<'_> {
     fn get(&self, name: &str) -> Option<OsString> {
-        if name == "PATH" {
-            if let Some(path) = self.0["path"].as_str() {
-                return Some(path.into());
-            }
+        match name {
+            "PATH" if self.0["path"].is_string() => self.0["path"].as_str().map(OsString::from),
+            "HOME" if self.0["home"].is_string() => self.0["home"].as_str().map(|path| {
+                std::path::absolute(path)
+                    .expect("fixture home")
+                    .into_os_string()
+            }),
+            _ => SystemEnviron.get(name),
         }
-        SystemEnviron.get(name)
     }
 }
 
@@ -135,6 +139,17 @@ pub(crate) fn dispatch(args: &[Value]) -> Result<Option<Frame>, BadArgs> {
     for step in spec["setup"].as_array().into_iter().flatten() {
         action(step).map_err(|error| format!("setup: {error}"))?;
     }
+    let fifo = spec["fifo"].as_str();
+    if let Some(path) = fifo {
+        let status = Command::new("mkfifo")
+            .arg("--")
+            .arg(path)
+            .status()
+            .map_err(|error| format!("mkfifo: {error}"))?;
+        if !status.success() {
+            return Err(format!("mkfifo: {status}"));
+        }
+    }
     let _held = spec["lock"]
         .as_str()
         .map(|path| {
@@ -207,6 +222,15 @@ pub(crate) fn dispatch(args: &[Value]) -> Result<Option<Frame>, BadArgs> {
     } else {
         run()
     };
+    if let Some(path) = fifo {
+        // Verify the special entry before removing it for the regular-file tree snapshot.
+        let metadata =
+            fs::symlink_metadata(path).map_err(|error| format!("fixture FIFO: {error}"))?;
+        if !metadata.file_type().is_fifo() {
+            return Err(format!("fixture FIFO changed type: {path}"));
+        }
+        fs::remove_file(path).map_err(|error| format!("fixture FIFO cleanup: {error}"))?;
+    }
     let out = match out {
         Ok(out) => out,
         Err(ReportError::Python(error)) => CommandOutput {

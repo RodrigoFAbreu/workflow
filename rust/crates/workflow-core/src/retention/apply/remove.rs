@@ -616,8 +616,10 @@ fn flow(
             "the folder is whole in {left_shown}; nothing was renamed back or deleted; {resume}"
         )
     };
-    probe("remove.examine")?;
-    let info = lstat_at(removing, id, left, "unreadable", &after)?;
+    let info = lstat_at_with(removing, id, left, "unreadable", &after, |path| {
+        probe("remove.examine")?;
+        fs::symlink_metadata(path)
+    })?;
     if !info.is_some_and(|info| {
         info.is_dir()
             && before

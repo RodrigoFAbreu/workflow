@@ -4,6 +4,7 @@ import fcntl as _fcntl
 import io as _io
 import os as _os
 from pathlib import Path as _Path
+import stat as _stat
 import subprocess as _subprocess
 import sys as _sys
 import traceback as _traceback
@@ -95,12 +96,16 @@ def _point(call, args, frame):
         return "remove.device"
     if call == "_select_removal" and caller == "_flow":
         return "remove.reselect"
-    if call == "_lstat_at" and caller == "_flow":
-        return "remove.examine" if "resume" in local else "remove.before_move"
-    if call == "_lstat_raw" and caller == "_prune_select":
-        return "prune.preview"
-    if call == "_lstat_raw" and caller == "_unchanged":
-        return "prune.lstat"
+    if call == "stat" and caller == "_lstat_raw":
+        checked = frame.f_back
+        if checked.f_code.co_name == "_lstat_at":
+            flow = checked.f_back
+            if flow.f_code.co_name == "_flow":
+                return "remove.examine" if "resume" in flow.f_locals else "remove.before_move"
+        if checked.f_code.co_name == "_prune_select":
+            return "prune.preview"
+        if checked.f_code.co_name == "_unchanged":
+            return "prune.lstat"
     if call == "_scan" and caller == "_apply":
         return "archive.rescan"
     if call == "_scan" and caller == "_flow":
@@ -134,9 +139,9 @@ def _fault(stack, settings):
         return call
 
     for module, names in [
-        (_rt.os, "mkdir open link unlink fstat write fsync pread"),
+        (_rt.os, "mkdir open link unlink stat fstat write fsync pread"),
         (_rt.fcntl, "flock"),
-        (_rt, "_rename _same_device _select_removal _lstat_at _lstat_raw _scan _remove_tree _check_unchanged _removing_ids"),
+        (_rt, "_rename _same_device _select_removal _scan _remove_tree _check_unchanged _removing_ids"),
     ]:
         for name in names.split():
             stack.enter_context(_patch.object(module, name, instrument(name, getattr(module, name))))
@@ -150,6 +155,9 @@ def rt3_main(spec):
     with _fixture(settings, (), spec.get("platform", True)) as (run, resolve, _):
         stdout, stderr = _io.StringIO(), _io.StringIO()
         with _contextlib.ExitStack() as stack:
+            if "fifo" in spec:
+                fifo = spec["fifo"]
+                _os.mkfifo(fifo)
             if "lock" in spec:
                 fd = _os.open(spec["lock"], _os.O_DIRECTORY)
                 stack.callback(_os.close, fd)
@@ -159,6 +167,8 @@ def rt3_main(spec):
                 Popen=_subprocess.Popen, PIPE=_subprocess.PIPE)))
             if "path" in spec:
                 stack.enter_context(_patch.dict(_os.environ, {"PATH": spec["path"]}))
+            if "home" in spec:
+                stack.enter_context(_patch.dict(_os.environ, {"HOME": _os.path.abspath(spec["home"])}))
             stack.enter_context(_contextlib.redirect_stdout(stdout))
             stack.enter_context(_contextlib.redirect_stderr(stderr))
             if "columns" in spec:
@@ -174,6 +184,10 @@ def rt3_main(spec):
                 status = 1
             if fault:
                 assert seen[0] >= fault.get("at", 1), (fault, stdout.getvalue(), stderr.getvalue())
+            if "fifo" in spec:
+                # The tree snapshot reads regular files and cannot open a FIFO.
+                assert _stat.S_ISFIFO(_os.lstat(fifo).st_mode), fifo
+                _os.unlink(fifo)
         cwd = _os.getcwd()
         return {"stdout": stdout.getvalue().replace(cwd, "<CWD>"),
                 "stderr": stderr.getvalue().replace(cwd, "<CWD>"), "status": status}

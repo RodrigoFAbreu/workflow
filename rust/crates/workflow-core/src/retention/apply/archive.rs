@@ -170,7 +170,17 @@ pub fn archive_item(
     id: &str,
     options: &ApplyOptions<'_>,
 ) -> Result<Value, ReportError> {
-    backstop(archive(context, repo, id, options), "archive",
+    archive_item_with_warning(context, repo, id, options, |warning| eprint!("{warning}"))
+}
+
+pub(in crate::retention) fn archive_item_with_warning(
+    context: &ReportContext<'_>,
+    repo: &Path,
+    id: &str,
+    options: &ApplyOptions<'_>,
+    warn: impl FnOnce(String),
+) -> Result<Value, ReportError> {
+    backstop(archive(context, repo, id, options, warn), "archive",
         "the review folder was not touched; `report` shows whether the archive was placed; repair the cause, then run it again")
 }
 
@@ -179,6 +189,7 @@ fn archive(
     repo: &Path,
     id: &str,
     options: &ApplyOptions<'_>,
+    warn: impl FnOnce(String),
 ) -> R<Value> {
     let sel = select_finished(context, repo, id, options, "archive")?;
     let resolved = &sel.dest.resolved;
@@ -206,7 +217,7 @@ fn archive(
         let mut placement = Placement::default();
         (result, entries) = placement
             .apply(review, id, &program, &sel, options.now, &name, &partial)
-            .inspect_err(|_| placement.undo(&name, &partial))?;
+            .inspect_err(|_| placement.undo(&name, &partial, warn))?;
     }
     Ok(json!({
         "schema_version": 1, "kind": "retention-archive", "mode": mode(options),
@@ -397,7 +408,7 @@ impl Placement {
         ))
     }
 
-    fn undo(&self, name: &str, partial: &str) {
+    fn undo(&self, name: &str, partial: &str, warn: impl FnOnce(String)) {
         let mut problems = Vec::new();
         let dir = self
             .directory_open
@@ -451,10 +462,10 @@ impl Placement {
             remove_quietly(|| dir.unlock(), &mut problems, "the lock");
         }
         if !problems.is_empty() {
-            eprintln!(
-                "warning: the undo could not remove: {}",
+            warn(format!(
+                "warning: the undo could not remove: {}\n",
                 problems.join("; ")
-            );
+            ));
         }
     }
 }

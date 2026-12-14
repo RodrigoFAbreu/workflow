@@ -145,6 +145,8 @@ def prepare():
 
     for ttl in ("0", "3651", "+1", "٣", "123456", "00001"):
         add("cli", "prune-ttl-" + str(len(CASES)), ["prune", "--ttl-days", ttl, "Bad"])
+    add("exec", "archive-help-nonutf8", ["archive", "--help", "\udcff"],
+        executable=True, defect="DIV-NONUTF8-ARGV")
     add("cli", "archive-ttl-unknown", ["archive", "--ttl-days", "1", "item"])
     add("cli", "root-help", ["--help"])
     add("cli", "root-no-command", [])
@@ -176,6 +178,8 @@ def prepare():
             setup=[{"symlink": "archives", "to": "other"}])
     command("archive", "archive-root-dot-dot", archive_root="ignored/../archives")
     command("archive", "archive-root-empty", archive_root="")
+    command("archive", "archive-root-home-double-slash", archive_root="~//archives", home="fixture-home",
+            files=fixture(**{"fixture-home/archives/project/keep": "home archive tree"}))
     command("archive", "archive-dir-breaks-chain", files=fixture(
         **{"archives/nondir": "file"}), archive_root="archives/nondir/next")
     command("archive", "tracked", settings={"item_tracked": {"stdout": ".ai-review/item/a\0"}})
@@ -183,6 +187,7 @@ def prepare():
     command("archive", "git-status", settings={"item_tracked": {"status": 1}})
     command("archive", "zstd-missing", zstd=None, path="empty-path")
     command("archive", "hardlink", setup=[{"link": ITEM + "b", "from": ITEM + "a"}])
+    command("archive", "unsupported-fifo", apply=True, fifo=ITEM + "pipe")
     command("archive", "index-valid-no-id", files=fixture(index='{"ignored":[true,null,1.5,NaN]}\n{}\n'))
     command("archive", "index-utf8-bom", files=fixture(index=b'\xef\xbb\xbf{"work_item_id":"item"}\n'))
     command("archive", "index-utf16", files=fixture(index='{"work_item_id":"item"}'.encode('utf-16') + b"\n"))
@@ -245,6 +250,8 @@ def prepare():
     command("archive", "index-appeared", apply=True, fault=failure("index.open", errno.EEXIST))
     command("archive", "undo-keeps-populated-parent", apply=True, fault=failure("archive.link", actions=[
         {"write": DIR + "other", "text": "leave me"}]))
+    command("archive", "undo-warns-and-continues", apply=True, setup=stamp_plain,
+            fault=failure("index.sync", actions=[{"unlink": INDEX}, {"mkdir": INDEX}]))
 
     command("remove", "not-archived-both")
     command("remove", "not-archived-line", files=fixture(**{FINAL: "archive"}))
@@ -258,6 +265,7 @@ def prepare():
     command("remove", "zstd-missing", files=fixture(archive=True), zstd=None, path="empty-path")
     command("remove", "removing-file", files=fixture(archive=True, **{DIR + ".removing": "file"}))
     command("remove", "dry", files=fixture(archive=True))
+    command("remove", "unsupported-fifo", apply=True, files=fixture(archive=True), fifo=ITEM + "pipe")
     command("remove", "unlink-denied", apply=True, files=fixture(archive=True), chmod={ITEM: "0o500"})
     command("remove", "remove-nested-unlink-denied", apply=True, files=fixture(archive=True, nested=True), setup=links,
             chmod={ITEM + "nested": "0o500"})
@@ -290,6 +298,7 @@ def prepare():
                   "remove.sync_review", "remove.sync_removing", "remove.examine", "remove.sync_deleted"):
         command("remove", "fault-" + point.replace(".", "-"), files=fixture(archive=True),
                 apply=True, fault=failure(point))
+    command("remove", "fault-remove-examine-leftover", files=left, apply=True, fault=failure("remove.examine"))
     for point in ("restore.rename", "restore.sync_review", "restore.sync_removing"):
         command("remove", "fault-" + point.replace(".", "-"), apply=True,
                 files=fixture(archive=tar_sample(b"other")), fault=failure(point))
@@ -353,7 +362,8 @@ def main():
         if (path / "input").exists():
             shutil.rmtree(path / "input")
         path.mkdir(exist_ok=True)
-        (path / "case.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
+        (path / "case.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n",
+                                        encoding="utf-8", errors="backslashreplace")
         store_tree(path / "input", files)
     Path(sys.argv[1]).write_text("".join(cid + "\n" for cid in sorted(CASES)))
 

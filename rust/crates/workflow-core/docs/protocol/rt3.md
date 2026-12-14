@@ -8,20 +8,20 @@ FG3 exception format for errors that escape the engine.
 
 | Frozen Python function and line | Rust function or step | RT3 case prefix (count per family) |
 | --- | --- | --- |
-| `_refuse` 566, `_stray_message` 570, `_stray_io` 577 | `apply::{refuse, detail, stray, backstop}` | `archive` (90), `remove` (52), `prune` (28) |
-| `_leave_step` 596, `_entry_error` 601, `_scan` 688 | `retention_archive::walk::{Walker::leave_step, Walker::unsupported, scan}` | `archive` (90), `remove` (52) |
-| `_chain_parts` 920, <code>_un&#115;afe_component</code> 924, `_walk_chain` 932 | `apply::{walk_chain, component_error}` | `archive` (90), `remove` (52), `prune` (28) |
-| `_lstat_raw` 965, `_lstat_at` 973, `_lstat_at_path` 1253, `_is_real_dir` 1262 | `apply::{lstat_raw, lstat_at, select_destination, is_real_dir}` | `archive` (90), `remove` (52), `prune` (28) |
-| <code>_index_un&#115;afe</code> 985, `_index_ids` 991, `_open_index` 1018, `_judge_archive_side` 1057 | `apply::archive::{index_type_error, index_ids, open_index, judge_archive_side}` | `archive` (90), `remove` (52) |
-| `_git_tracked` 1089, `_underneath` 1100, `_check_id` 1125, `_select_destination` 1130, `_select_finished` 1153 | `apply::{git_tracked, underneath, check_id, select_destination, select_finished}` | `archive` (90), `remove` (52), `prune` (28) |
-| `_fsync` 1104, `_remove_quietly` 1112, `archive_item` 1197, `_apply` 1269, `_undo` 1368 | `apply::{sync, remove_quietly}`, `archive::{archive_item, Placement::apply, Placement::undo}` | `archive` (90) |
-| `_same_device` 1411, `_bad_archive` 1415, `_mismatch` 1552 | Device comparison in `remove::select`, RT2 `retention_archive::{bad_archive, mismatch}` | `remove` (52) |
-| `_stopped` 1564, `_remove_tree` 1570, `_drop_container` 1629, `_restore` 1640 | `remove::{stopped, remove_tree, Deletion::walk, drop_container, restore}` | `remove` (52) |
-| `_open_removing` 1667, `_judge_removal_archive` 1689, `_leftover_note` 1712, `_before_the_rename` 1721, `_has_leftover` 1727, `_add_leftover_note` 1743 | `remove::{open_removing, judge_removal_archive, note, has_leftover}` | `remove` (52) |
-| `_select_removal` 1751, `remove_item` 1808, `_flow` 1864 | `remove::{select, remove_item, flow}` | `remove` (52) |
+| `_refuse` 566, `_stray_message` 570, `_stray_io` 577 | `apply::{refuse, detail, stray, backstop}` | `archive` (93), `remove` (54), `prune` (28) |
+| `_leave_step` 596, `_entry_error` 601, `_scan` 688 | `retention_archive::walk::{Walker::leave_step, Walker::unsupported, scan}` | `archive` (93), `remove` (54) |
+| `_chain_parts` 920, <code>_un&#115;afe_component</code> 924, `_walk_chain` 932 | `apply::{walk_chain, component_error}` | `archive` (93), `remove` (54), `prune` (28) |
+| `_lstat_raw` 965, `_lstat_at` 973, `_lstat_at_path` 1253, `_is_real_dir` 1262 | `apply::{lstat_raw, lstat_at, select_destination, is_real_dir}` | `archive` (93), `remove` (54), `prune` (28) |
+| <code>_index_un&#115;afe</code> 985, `_index_ids` 991, `_open_index` 1018, `_judge_archive_side` 1057 | `apply::archive::{index_type_error, index_ids, open_index, judge_archive_side}` | `archive` (93), `remove` (54) |
+| `_git_tracked` 1089, `_underneath` 1100, `_check_id` 1125, `_select_destination` 1130, `_select_finished` 1153 | `apply::{git_tracked, underneath, check_id, select_destination, select_finished}` | `archive` (93), `remove` (54), `prune` (28) |
+| `_fsync` 1104, `_remove_quietly` 1112, `archive_item` 1197, `_apply` 1269, `_undo` 1368 | `apply::{sync, remove_quietly}`, `archive::{archive_item, Placement::apply, Placement::undo}` | `archive` (93) |
+| `_same_device` 1411, `_bad_archive` 1415, `_mismatch` 1552 | Device comparison in `remove::select`, RT2 `retention_archive::{bad_archive, mismatch}` | `remove` (54) |
+| `_stopped` 1564, `_remove_tree` 1570, `_drop_container` 1629, `_restore` 1640 | `remove::{stopped, remove_tree, Deletion::walk, drop_container, restore}` | `remove` (54) |
+| `_open_removing` 1667, `_judge_removal_archive` 1689, `_leftover_note` 1712, `_before_the_rename` 1721, `_has_leftover` 1727, `_add_leftover_note` 1743 | `remove::{open_removing, judge_removal_archive, note, has_leftover}` | `remove` (54) |
+| `_select_removal` 1751, `remove_item` 1808, `_flow` 1864 | `remove::{select, remove_item, flow}` | `remove` (54) |
 | `_seen_by_report` 1990, `_prune_select` 1999, `_unchanged` 2048, `_unexaminable` 2053, `_check_unchanged` 2061, `_stop_after` 2074, `_prune_delete` 2078, `prune_archives` 2106 | `prune::{seen_by_report, select, fingerprint, unexaminable, Preview::check_unchanged, stop_after, Preview::delete, prune_archives}` | `prune` (28) |
-| `render_archive_text` 2223, `render_remove_text` 2241, `render_prune_text` 2260 | Same names in `apply_text` | `archive` (90), `remove` (52), `prune` (28) |
-| `_parse` 2280 and `main` 2318 | `cli::{subcommand_parser, retention_command}` and `workflow-core-retention-cli` | `cli` (44), `exec` (6) |
+| `render_archive_text` 2223, `render_remove_text` 2241, `render_prune_text` 2260 | Same names in `apply_text` | `archive` (93), `remove` (54), `prune` (28) |
+| `_parse` 2280 and `main` 2318 | `cli::{subcommand_parser, retention_command}` and `workflow-core-retention-cli` | `cli` (44), `exec` (7) |
 
 ## Reuse and fixtures
 
@@ -42,32 +42,42 @@ RT2's zstd process seam. Removal cases exercise the device comparison and the
 rename error mapping through fixtures that inject EXDEV. The available
 fixture trees use one device. The apply cases cover undo of both pre-existing
 and newly created indexes and preserve the frozen engine's output after an
-index size read fails.
+index size read fails. The review fixtures pin the destination under HOME for
+`~//archives`, the distinct post-rename recovery text for a whole moved folder
+and an existing leftover, and the original archive refusal after an undo
+warning. An index path replaced by a directory forces the undo unlink to fail
+while the remaining actions still remove the placed archive. Archive and
+remove also refuse a real FIFO during the stat-only scan. The fixture checks
+that the FIFO survives before removing it for the regular-file tree snapshot.
 
 ## Divergences
 
-`rust/parity/defects/rt3.toml` extends three existing entries.
+`rust/parity/defects/rt3.toml` extends four existing entries.
 
 | Entry | Pin | Difference |
 | --- | --- | --- |
 | `DIV-LONE-SURROGATE` | `rt3-archive-index-surrogate` | The Rust JSON reader refuses a lone surrogate escape in an index object. |
 | `DIV-NESTING` | `rt3-archive-index-nesting` | The Rust JSON reader applies its depth limit to index objects. |
 | `DIV-NONUTF8-PATH-STR` | `rt3-archive-dry-raw-path` | The Rust JSON result spells the path byte using the crate's literal surrogate escape convention. |
+| `DIV-NONUTF8-ARGV` | `rt3-exec-archive-help-nonutf8` | Rust refuses raw byte 0xff before parsing and exits 2. Python handles `archive --help` first and exits 0. |
 
 ## Evidence
 
-RT3 has 220 cases, with 214 fixture calls and six executable calls. Both
-`parity.py both` and `parity.py check` with `--require-rust` recorded 217 PASS
-and three DIVERGED. The inherited RT1 and RT2 live run recorded 264 PASS and
-seven existing DIVERGED. Formatting, Clippy, both workspace test
-configurations, the parity layout checks and the coverage ledger passed.
+RT3 has 226 cases, with 219 fixture calls and seven executable calls. Both
+`parity.py both` and `parity.py check` with `--require-rust` recorded 222 PASS
+and four DIVERGED. The inherited RT1 and RT2 live run recorded 264 PASS and
+seven existing DIVERGED. Formatting, both workspace test configurations, the
+parity layout checks and the coverage ledger passed. Strict all-target Clippy
+flags two inherited RT2 test lints, `items_after_test_module` and
+`type_complexity`. The workspace Clippy run passed with those two lints allowed
+on the command line.
 
-`tools/rt3/arcs.py` recorded 885 of 969 frozen Python body lines and 544 of
-714 branch arcs over the 214 fixture calls. The remaining arcs include rare
+`tools/rt3/arcs.py` recorded 893 of 969 frozen Python body lines and 552 of
+714 branch arcs over the 219 fixture calls. The remaining arcs include rare
 descriptor failures, combinations of filesystem errors and the RT1 report
 body within the shared command function.
 
-`tools/rt3/mutants.py` killed all 23 hand-written Rust mutations and checked
+Before the review fixes, `tools/rt3/mutants.py` killed all 23 hand-written Rust mutations and checked
 the original bytes after each replacement. The mutations cover selection,
 archive placement and rollback, leftover handling, restoration, and prune's
 age, fingerprint and progress checks.

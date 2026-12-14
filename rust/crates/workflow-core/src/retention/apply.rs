@@ -26,6 +26,7 @@ use super::{
 };
 
 pub use archive::archive_item;
+pub(super) use archive::archive_item_with_warning;
 pub use prune::prune_archives;
 pub use remove::remove_item;
 
@@ -151,14 +152,33 @@ fn mkdir(path: &Path) -> io::Result<()> {
 }
 
 fn lstat_raw(dir: &File, name: impl AsRef<OsStr>) -> io::Result<Option<Metadata>> {
-    match fs::symlink_metadata(at(dir, name)?) {
+    lstat_raw_with(dir, name, fs::symlink_metadata)
+}
+
+fn lstat_raw_with(
+    dir: &File,
+    name: impl AsRef<OsStr>,
+    stat: impl FnOnce(PathBuf) -> io::Result<Metadata>,
+) -> io::Result<Option<Metadata>> {
+    match stat(at(dir, name)?) {
         Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(None),
         result => result.map(Some),
     }
 }
 
 fn lstat_at(dir: &File, name: &str, shown: &Path, code: &str, after: &str) -> R<Option<Metadata>> {
-    lstat_raw(dir, name).map_err(|error| {
+    lstat_at_with(dir, name, shown, code, after, fs::symlink_metadata)
+}
+
+fn lstat_at_with(
+    dir: &File,
+    name: &str,
+    shown: &Path,
+    code: &str,
+    after: &str,
+    stat: impl FnOnce(PathBuf) -> io::Result<Metadata>,
+) -> R<Option<Metadata>> {
+    lstat_raw_with(dir, name, stat).map_err(|error| {
         let shown = path_text(shown);
         refuse(
             code,
