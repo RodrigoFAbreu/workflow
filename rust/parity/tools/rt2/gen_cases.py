@@ -76,6 +76,14 @@ def sample(*entries, fmt=tarfile.PAX_FORMAT):
     return {"arc.zst": compressed(tar_bytes(*entries, fmt=fmt))}
 
 
+def octal_prefix_sample(*entries):
+    data = bytearray(tar_bytes(*entries))
+    data[100:108] = b"0o_755\0 "
+    data[148:156] = b"        "
+    data[148:156] = f"{sum(data[:512]):06o}\0 ".encode()
+    return {"arc.zst": compressed(data)}
+
+
 def pipe(direction, *commands):
     expected = "-q -T1 -c" if direction == "compress" else "-dc"
     check = f'[ "$*" = "{expected}" ] || exit 77'
@@ -163,6 +171,7 @@ def prepare():
     for op in ("verify", "archive_table"):
         records = {"records": [root_record, a_record, link_record]} if op == "verify" else {}
         config(op, "valid", sample(root, a, ln), **records)
+        config(op, "octal-prefix-underscore", octal_prefix_sample(root, a, ln), **records)
         config(op, "missing-input", **records)
         config(op, "missing-zstd", sample(root), zstd="./no-zstd", executable=True, **records)
         config(op, "symlink-input", {"elsewhere": b"file"}, links=[["arc.zst", "elsewhere"]], **records)
@@ -183,6 +192,11 @@ def prepare():
 
     config("verify", "missing-member", sample(root), records=[root_record, a_record])
     config("verify", "wrong-name", sample(root, ("item/b", f, b"abc")), records=[root_record, a_record])
+    config("verify", "inherited-stderr-refusal",
+           {**sample(root, ("item/b", f, b"abc")),
+            **pipe("decompress", 'sleep 10 </dev/null >/dev/null &', 'zstd -dc')},
+           records=[root_record, a_record], **fake)
+    CASES["rt2-verify-inherited-stderr-refusal"][0]["timeout"] = 3
     config("verify", "wrong-root-kind", sample(("item", f, b"")), records=[root_record])
     config("verify", "wrong-file-kind", sample(root, ("item/a", l, "abc")), records=[root_record, a_record])
     config("verify", "wrong-size", sample(root, ("item/a", f, b"abcd")), records=[root_record, a_record])
