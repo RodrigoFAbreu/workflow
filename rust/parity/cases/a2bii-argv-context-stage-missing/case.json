@@ -1,0 +1,25 @@
+{
+  "id": "a2bii-argv-context-stage-missing",
+  "kind": "cli",
+  "description": "review context needs --stage",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "review",
+      "context"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "review",
+      "context"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

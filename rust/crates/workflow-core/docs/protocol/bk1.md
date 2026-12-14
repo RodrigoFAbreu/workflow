@@ -8,8 +8,8 @@ are in `rust/parity/tools/bk1/`.
 
 ## Functions
 
-Case counts apply to the entire prefix indicated in each row. Helpers share the
-cases of their callers.
+The table counts describe the original 287-case baseline, before the fix-round
+probes. Helpers share the cases of their callers.
 
 | Python | Line | Rust | Case prefix and count |
 |---|---:|---|---|
@@ -59,10 +59,11 @@ uses CPython 3.14's `str.isalpha` predicate.
 
 ## Parity and coverage
 
-- 287 cases. Both `parity.py both` and `parity.py check` returned 287 PASS
-  with zero failures, skips or registered divergences.
-- `arcs.py` measures frozen CPython branch directions, line hits and raise
-  sites. It recorded 1,192 observations, including 463 directions over 239
+- The original 287 cases passed both parity modes. The fix round adds 38
+  matching validation probes and ten registered divergence probes. Four further
+  matching probes cover explicit null and NUL-root path ordering.
+- `arcs.py` measured frozen CPython branch directions, line hits and raise
+  sites on the original baseline. It recorded 1,192 observations, including 463 directions over 239
   branch sites. Every executable body line in the selected functions ran. The
   unlisted-name path branch is driven by a native Linux thread ID under
   `/proc`, which is available to `lstat` and omitted by directory listing.
@@ -76,8 +77,8 @@ uses CPython 3.14's `str.isalpha` predicate.
   The path segment check rejects a trailing slash before the detail prefix's
   equal-length guard.
 - `mutants.py` runs hand-written parser, validator, selector, editor, renderer,
-  path and declaration mutants against named cases or unit tests. All 73 were
-  killed. The 5j path mutants exercise the new diagnostic outputs, including error text
+  path and declaration mutants against named cases or unit tests. All 92 are killed, including the fix round validator and editor refusal
+  mutants. Every original source fragment was verified after the run. The 5j path mutants exercise the new diagnostic outputs, including error text
   and check order. Dropping the reserved-name ASCII guard is equivalent
   because neither name can be the ASCII lowercase form of a non-ASCII string.
   Moving the roadmap type check before the file path check remains equivalent
@@ -94,3 +95,34 @@ subprocess and page checks, the `cmd_*` entry points, and the CLI. Its callers
 can use `BacklogInput::Bytes` with `parse_and_validate`, the JSON-shaped data
 and line maps, the diagnostic path check, `select_next`, `set_status_text`,
 `render_roadmap`, and the shared `BacklogError` attributes.
+
+## Parser-shaped input boundary
+
+`DIV-BK1-NONPARSER` (D-009) pins ten direct shim inputs that the parser cannot
+produce: noninteger line numbers, non-list items, malformed dependencies, and
+non-string roadmap fields. Python and Rust differ in their results or exception
+class, text or order there. The 38 additional direct validation probes match, including order and ID boundaries.
+This boundary does not assert parity for arbitrary JSON passed to these public
+Rust functions.
+
+The frozen production call graph supplies parser-shaped data as follows.
+`parse_and_validate` calls `parse_backlog` or `parse_backlog_bytes`, then
+`validate_backlog` with those data and line maps. `_read_backlog` reads bytes
+and calls `parse_and_validate`. `cmd_next` passes its `_read_backlog` data to
+`select_next`, which alone calls `_status_of`, `_waiting_on` and `_summary`.
+`cmd_preflight_accept` and `cmd_accept` pass the raw text and the same parsed
+data and lines to `set_status_text`; the latter reparses its result and
+`cmd_accept` validates the new bytes before `_generate_page`. `cmd_generate`
+passes `_read_backlog` data to `_generate_page`; `cmd_status` and `cmd_check`
+pass it to `check_page`. Both page helpers call `render_roadmap`. CLI `main`
+dispatches these `cmd_*` functions. `/milestone-plan` invokes `next`;
+`/satisfy-gate acceptance` invokes preflight and `/accept-milestone` invokes
+preflight and accept, then invokes `next` after acceptance. BK2 inherits these
+CLI routes through `_read_backlog` or reparsing accepted bytes. A2b's
+`plan_route` and `plan_sync_registry` call `generate_artifacts_declarations`,
+which calls `classify_declared_backlog` and the declaration helpers
+`declared_paths`, `protected_conflicts`, and `conflict_error`; these inspect
+declarations and conflicts rather than the backlog data functions.
+Parser grammar constructs list items, string scalars and dependencies, integer
+fields and positive integer source lines; validation rejects invalid item fields
+before selection, editing or rendering. Direct shim calls are the exception.

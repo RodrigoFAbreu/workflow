@@ -829,6 +829,40 @@ pub fn request_plan_amendment_transaction(
     reason: &Value,
     now: &str,
 ) -> R<Value> {
+    request_plan_amendment_transaction_with(
+        git,
+        temp,
+        repo_root,
+        work_item_id,
+        reason,
+        now,
+        |mutate| {
+            let stash = Stash::default();
+            state_transaction(
+                repo_root,
+                |state: &mut Value| mutate(state).map_err(|e| stash.lower(e)),
+                TxOptions::default(),
+                temp,
+            )
+            .map_err(|w| stash.raise(w))
+        },
+    )
+}
+
+/// [`request_plan_amendment_transaction`] with its one state write made by `publish`, which
+/// runs the mutator it is given as `state_transaction` does (the step subcommand `amendment
+/// request` passes its transaction runner's write, slice A2b-ii). The lifecycle lock, the
+/// evaluation, the witness publish inside the mutator and the rollback of a failed write are
+/// this function's, unchanged.
+pub fn request_plan_amendment_transaction_with(
+    git: &dyn GitRunner,
+    temp: &dyn TempRoot,
+    repo_root: &Path,
+    work_item_id: &str,
+    reason: &Value,
+    now: &str,
+    publish: impl FnOnce(&mut dyn FnMut(&mut Value) -> R<Value>) -> R<Value>,
+) -> R<Value> {
     lifecycle_lock(git, repo_root, work_item_id, || {
         let (witness, _probe) = evaluate_lifecycle(
             git,
@@ -841,9 +875,8 @@ pub fn request_plan_amendment_transaction(
         let here = b::here_identity(git, repo_root)?;
         let head_len =
             history(committed_view(git, repo_root, "HEAD", work_item_id)?.as_ref()).len();
-        let stash = Stash::default();
         let published: std::cell::RefCell<Option<Value>> = std::cell::RefCell::new(None);
-        let mutate = |state: &mut Value| -> R<Value> {
+        let mut mutate = |state: &mut Value| -> R<Value> {
             let new_state =
                 request_plan_amendment(git, state, work_item_id, reason, repo_root, now)?;
             let item = py_subscript(py_subscript(&new_state, "work_items")?, work_item_id)?;
@@ -918,13 +951,7 @@ pub fn request_plan_amendment_transaction(
             *published.borrow_mut() = Some(opened);
             Ok(new_state)
         };
-        let outcome = state_transaction(
-            repo_root,
-            |state: &mut Value| mutate(state).map_err(|e| stash.lower(e)),
-            TxOptions::default(),
-            temp,
-        )
-        .map_err(|w| stash.raise(w));
+        let outcome = publish(&mut mutate);
         let failure = match outcome {
             Ok(state) => return Ok(state),
             Err(e) => e,
