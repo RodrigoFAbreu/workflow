@@ -3232,7 +3232,7 @@ esac
     def test_the_old_workflows_are_gone(self):
         self.assertEqual(sorted(p.name for p in WORKFLOWS.glob("*.yml")),
                          ["build-and-publish.yml", "ci.yml", "pr-title.yml", "rust-parity-alert.yml",
-                          "rust.yml", "tests.yml", "workflow-conformance.yml"])
+                          "rust.yml", "tests.yml", "trailer-corpus.yml", "workflow-conformance.yml"])
 
 
 class RustWorkflowTest(unittest.TestCase):
@@ -3346,6 +3346,35 @@ class RustWorkflowTest(unittest.TestCase):
         self.assertIn('cargo test --locked "${packages[@]}"', test)
         self.assertNotIn("$PACKAGES\n", test.replace('<<< "$PACKAGES"', ""))
         self.assertIn("run: python3 rust/ci/affected_crates_test.py\n", job)
+
+    def test_the_trailer_corpus_is_not_in_the_checks_workflow(self):
+        # The corpus runs in its own workflow (TrailerCorpusWorkflowTest): rust.yml, which every
+        # pull request runs, never names the secret, and no `checks` step runs the script.
+        self.assertNotIn("TRAILER_CORPUS", self.text)
+        self.assertNotIn("run_trailer_corpus", self.text)
+        self.assertNotIn("secrets.", self.text)
+        self.assertIn("      - uses: actions/checkout@v4\n        with:\n"
+                      "          persist-credentials: false\n", self.job("checks"))
+        # The cached paths of `checks` are the cargo directories, the target directory and the
+        # parity oracle: never RUNNER_TEMP itself or a glob.
+        paths, lines = [], self.job("checks").splitlines()
+        for number, line in enumerate(lines):
+            found = re.fullmatch(r"(\s+)path:\s*(.*)", line)
+            if not found:
+                continue
+            if found.group(2) != "|":
+                paths.append(found.group(2).strip())
+                continue
+            for item in lines[number + 1:]:
+                if len(item) - len(item.lstrip()) <= len(found.group(1)):
+                    break
+                paths.append(item.strip())
+        self.assertIn("~/.cargo/registry", paths)
+        self.assertIn("~/.cargo/git", paths)
+        self.assertIn("rust/target", paths)
+        self.assertIn("${{ runner.temp }}/workflow-parity-oracle", paths)
+        for path in paths:
+            self.assertNotRegex(path, r"runner\.temp\s*\}\}/?$|\*|trailer", path)
 
     def test_the_harness_tests_run_once_in_checks(self):
         tests = "run: python3 -m unittest discover -s rust/parity -p 'test_*.py'\n"
@@ -3677,6 +3706,72 @@ esac
         self.assertIn("::error::the parity job concluded cancelled", proc.stdout)
         self.assertIn("::error::the supply-chain job concluded skipped", proc.stdout)
         self.assertNotIn("parity-shim job", proc.stdout)
+
+
+class TrailerCorpusWorkflowTest(unittest.TestCase):
+    """`Trailer corpus` (trailer-corpus.yml): the private trailer corpus test, which runs after a
+    merge to main only, in the `trailer-corpus` environment (docs/rust-port/GOLDENS.md)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.path = REPO_ROOT / ".github/workflows/trailer-corpus.yml"
+        cls.text = cls.path.read_text()
+        cls.job_text = _job_section(cls.text, "trailer-corpus")
+
+    def test_no_pull_request_trigger(self):
+        on = self.text.split("\non:\n", 1)[1].split("\npermissions:", 1)[0]
+        self.assertRegex(on, r"(?m)^  push:\n    branches: \[main\]\n")
+        self.assertRegex(on, r'(?m)^  schedule:\n    - cron: "\d+ \d+ \* \* \d"$')
+        self.assertRegex(on, r"(?m)^  workflow_dispatch:$")
+        self.assertEqual(set(re.findall(r"(?m)^  (\w+):", on)), {"push", "schedule", "workflow_dispatch"})
+        self.assertNotIn("pull_request", on)
+        self.assertNotIn("workflow_run", on)
+
+    def test_the_job_uses_the_environment_and_least_privilege(self):
+        self.assertEqual(_job_ids(self.text), ["trailer-corpus"])
+        self.assertIn("    runs-on: ubuntu-latest\n    environment: trailer-corpus\n", self.job_text)
+        self.assertIn("    permissions:\n      contents: read\n", self.job_text)
+        self.assertIn("\npermissions:\n  contents: read\n", self.text)
+        self.assertEqual(_write_permission_lines(self.text), [])
+        self.assertIn("      - uses: actions/checkout@v4\n        with:\n"
+                      "          persist-credentials: false\n", self.job_text)
+        self.assertNotIn("actions/cache", self.job_text)
+        self.assertNotIn("actions/upload", self.job_text)
+        self.assertNotIn("set -x", self.text)
+        self.assertIn("GitHub-hosted, ephemeral runners", self.text)
+
+    def test_the_secret_is_in_the_decrypt_step_env_only(self):
+        self.assertEqual(self.text.count("secrets.TRAILER_CORPUS_PASSPHRASE"), 1)
+        self.assertIn("      - name: Trailer corpus\n"
+                      "        env:\n"
+                      "          TRAILER_CORPUS_PASSPHRASE: ${{ secrets.TRAILER_CORPUS_PASSPHRASE }}\n"
+                      "        run: ci/run_trailer_corpus.sh\n", self.job_text)
+        head = self.job_text.split("    steps:\n", 1)[0]
+        self.assertNotIn("TRAILER_CORPUS_PASSPHRASE", head)
+        self.assertNotIn("TRAILER_CORPUS_PASSPHRASE", self.text.split("\njobs:\n", 1)[0])
+        # Nothing runs before the decrypt step except the checkout and the toolchain install.
+        self.assertEqual(re.findall(r"(?m)^      - (?:name|uses): (.*)$", self.job_text),
+                         ["actions/checkout@v4", "Install the pinned toolchain", "Trailer corpus"])
+
+    def test_the_secret_is_named_nowhere_else(self):
+        for path in (RUST_YML, REPO_ROOT / ".github/workflows/ci.yml"):
+            self.assertNotIn("TRAILER_CORPUS", path.read_text(), path.name)
+        for path in sorted((REPO_ROOT / ".github/workflows").glob("*.yml")):
+            if path.name != "trailer-corpus.yml":
+                self.assertNotIn("TRAILER_CORPUS_PASSPHRASE", path.read_text(), path.name)
+
+    def test_the_scripts(self):
+        script = (REPO_ROOT / "rust/ci/run_trailer_corpus.sh").read_text()
+        self.assertIn("--passphrase-fd 3", script)
+        self.assertNotIn("--passphrase ", script)
+        self.assertNotIn("set -x", script)
+        self.assertIn("::error::TRAILER_CORPUS_PASSPHRASE is empty", script)
+        self.assertIn('cat "$work/gpg.err"', script)
+        self.assertIn("gpgconf --homedir", script)
+        encrypt = (REPO_ROOT / "rust/ci/encrypt_trailer_corpus.sh").read_text()
+        self.assertIn('gh secret set TRAILER_CORPUS_PASSPHRASE --env trailer-corpus --repo "$repo"', encrypt)
+        self.assertIn("gpgconf --homedir", encrypt)
+        self.assertIn("deployment-branch-policies", encrypt)
 
 
 class BuildAndPublishWorkflowTest(unittest.TestCase):
