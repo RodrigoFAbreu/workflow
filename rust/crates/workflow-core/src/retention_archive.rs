@@ -1,8 +1,9 @@
 //! Streaming pack and comparison for the retention engine.
 
+#[allow(clippy::items_after_test_module)] // RT2 places its cleanup test before stderr_text.
 mod process;
 mod walk;
-pub(crate) use walk::tarinfo;
+pub(crate) use walk::{kind_of, record, scan, tarinfo};
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::ffi::OsStr;

@@ -1,9 +1,15 @@
 //! The read-only retention report from the frozen workflow_retention.py.
 
+mod apply;
+mod apply_text;
 mod cli;
+pub use apply_text::{render_archive_text, render_prune_text, render_remove_text};
+
+pub(crate) use apply::with_probe;
+pub use apply::{archive_item, prune_archives, remove_item, ApplyOptions};
 mod walk;
 
-pub use cli::{render_text, report_command, size, CommandOutput};
+pub use cli::{render_text, report_command, retention_command, size, CommandOutput};
 pub use walk::{open_review_root, ReadErrors};
 
 use std::collections::{BTreeMap, HashMap};
@@ -31,17 +37,21 @@ pub const DEFAULT_ARCHIVE_ROOT: &str = "~/.local/share/workflow-archive";
 /// Python's coded refusal. Its exception text is the message alone.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RetentionError {
-    pub code: &'static str,
+    pub code: String,
     pub message: String,
-    pub next_step: &'static str,
+    pub next_step: String,
 }
 
 impl RetentionError {
-    fn new(code: &'static str, message: impl Into<String>, next_step: &'static str) -> Self {
+    fn new(
+        code: impl Into<String>,
+        message: impl Into<String>,
+        next_step: impl Into<String>,
+    ) -> Self {
         Self {
-            code,
+            code: code.into(),
             message: message.into(),
-            next_step,
+            next_step: next_step.into(),
         }
     }
 }
@@ -481,13 +491,16 @@ fn absent_archive(readable: bool) -> Value {
     json!({"present": false, "readable": readable, "bytes": null, "modified": null, "age_days": null, "prunable": false})
 }
 
+fn modified_micros(info: &fs::Metadata) -> i64 {
+    let timestamp = info.mtime() as f64 + info.mtime_nsec() as f64 / 1e9;
+    let seconds = timestamp.floor();
+    seconds as i64 * 1_000_000 + ((timestamp - seconds) * 1e6).round_ties_even() as i64
+}
+
 pub fn archive_fact(path: &Path, now: i64, ttl_days: i64, errors: &mut ReadErrors) -> Value {
     match fs::symlink_metadata(path) {
         Ok(info) if info.is_file() => {
-            let timestamp = info.mtime() as f64 + info.mtime_nsec() as f64 / 1e9;
-            let seconds = timestamp.floor();
-            let modified =
-                seconds as i64 * 1_000_000 + ((timestamp - seconds) * 1e6).round_ties_even() as i64;
+            let modified = modified_micros(&info);
             let age = ((now - modified).max(0)) / 86_400_000_000;
             json!({"present": true, "readable": true, "bytes": info.size(), "modified": iso(modified), "age_days": age, "prunable": age > ttl_days})
         }
