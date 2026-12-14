@@ -106,6 +106,45 @@ impl<'a> Txn<'a> {
         Ok(new_state)
     }
 
+    /// OQ2, the recovered write: under the state lock, arm the restore on the file as it stands
+    /// when it is still exactly `verified` (the bytes the recogniser checked), and return git's
+    /// blob hash of it. `None`: another writer changed the file since, so nothing may be
+    /// committed on the strength of the verification.
+    pub fn adopt_for_commit(&mut self, verified: &[u8]) -> R<Option<String>> {
+        let _lock = acquire_state_lock(&self.repo_root, Path::new(STATE_LOCK_PATH))?;
+        let snap = self.snapshot()?;
+        if snap.bytes.as_deref() != Some(verified) {
+            return Ok(None);
+        }
+        let blob = run_text(
+            self.git,
+            &["git", "hash-object", "--", DEFAULT_STATE_PATH],
+            &self.repo_root,
+            GitEnv::Inherit,
+        )?;
+        self.armed = Some(snap);
+        self.published = Some(verified.to_vec());
+        Ok(Some(py_strip(&blob).to_owned()))
+    }
+
+    /// Whether the index now holds `blob` for the state file (after the `git add`).
+    pub fn staged_blob_is(&self, blob: &str) -> R<bool> {
+        let staged = run_text(
+            self.git,
+            &["git", "rev-parse", &format!(":{DEFAULT_STATE_PATH}")],
+            &self.repo_root,
+            GitEnv::Inherit,
+        )?;
+        Ok(py_strip(&staged) == blob)
+    }
+
+    /// Put the state file's index entry back to what it was before [`Txn::adopt_for_commit`].
+    pub fn unstage(&self) {
+        if let Some(snap) = &self.armed {
+            self.restore_index(snap);
+        }
+    }
+
     fn snapshot(&self) -> R<Snapshot> {
         let bytes = match std::fs::read(self.state_path()) {
             Ok(b) => Some(b),
@@ -165,6 +204,10 @@ impl<'a> Txn<'a> {
                 let _ = std::fs::remove_file(&path);
             }
         }
+        self.restore_index(snap);
+    }
+
+    fn restore_index(&self, snap: &Snapshot) {
         let entry = snap.index.split_once('\t').map(|(head, _)| head.to_owned());
         let argv: Vec<String> = match entry.as_deref().map(|h| h.split(' ').collect::<Vec<_>>()) {
             Some(parts) if parts.len() == 3 => vec![
@@ -497,5 +540,36 @@ mod tests {
         ));
         assert!(!pending_field_set(None, &ok, &allowed, &["phase"]));
         assert!(!pending_field_set(Some(&head), &head, &allowed, &[]));
+    }
+
+    /// OQ2, the recovered write: the verified bytes bind the commit. A file that changed since is
+    /// not adopted; a staged blob other than the verified one is detected and unstaged.
+    #[test]
+    fn an_adopted_write_is_bound_to_the_verified_bytes() {
+        let git = SystemGit::default();
+        let dir = repo("adopt-bound");
+        let state = dir.join(DEFAULT_STATE_PATH);
+        let verified = b"{\n  \"work_items\": {},\n  \"x\": 1\n}\n".to_vec();
+        std::fs::write(&state, &verified).unwrap();
+        let mut txn = Txn {
+            git: &git,
+            temp: &SystemTempRoot,
+            repo_root: dir.to_path_buf(),
+            armed: None,
+            published: None,
+            committed: false,
+        };
+        // another writer got in after the verification: nothing is adopted
+        let other = b"{\n  \"work_items\": {},\n  \"x\": 2\n}\n".to_vec();
+        assert_eq!(txn.adopt_for_commit(&other).unwrap(), None);
+        let blob = txn.adopt_for_commit(&verified).unwrap().expect("adopted");
+        sh(&dir, &["add", "--", DEFAULT_STATE_PATH]);
+        assert!(txn.staged_blob_is(&blob).unwrap());
+        // a write after the adoption lands in the index: not the verified blob, put back
+        std::fs::write(&state, &other).unwrap();
+        sh(&dir, &["add", "--", DEFAULT_STATE_PATH]);
+        assert!(!txn.staged_blob_is(&blob).unwrap());
+        txn.unstage();
+        assert!(sh(&dir, &["diff", "--cached", "--name-only"]).is_empty());
     }
 }

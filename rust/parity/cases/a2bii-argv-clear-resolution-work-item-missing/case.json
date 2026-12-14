@@ -1,0 +1,29 @@
+{
+  "id": "a2bii-argv-clear-resolution-work-item-missing",
+  "kind": "cli",
+  "description": "clear-resolution needs --work-item",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "amendment",
+      "clear-resolution",
+      "--authorization",
+      "x"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "amendment",
+      "clear-resolution",
+      "--authorization",
+      "x"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
