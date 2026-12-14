@@ -242,14 +242,22 @@ fn implementation_guard(git: &dyn GitRunner, args: &[OsString]) -> Result<Output
     let recorded = py_get(item, "reviewed_implementation_head")?.unwrap_or(&Value::Null);
     let interval_verified = recorded.as_str() != Some(head);
     if interval_verified {
-        let reachable = py_truthy(recorded)
-            && implementation_provenance_interval_reachable(git, root, item, &base, head)
-                .unwrap_or(false);
+        let reachable = if py_truthy(recorded) {
+            match implementation_provenance_interval_reachable(git, root, item, &base, head) {
+                Ok(value) => value,
+                Err(error) if error.is_parity_domain_refusal() => return Err(error),
+                Err(_) => false,
+            }
+        } else {
+            false
+        };
         if !reachable {
             let reason = if py_truthy(recorded) {
-                verify_implementation_provenance_interval(git, root, item, &base, head)
-                    .err()
-                    .map(|error| error.message())
+                match verify_implementation_provenance_interval(git, root, item, &base, head) {
+                    Err(error) if error.is_parity_domain_refusal() => return Err(error),
+                    Err(error) => Some(error.message()),
+                    Ok(_) => None,
+                }
             } else {
                 None
             };
@@ -368,6 +376,29 @@ fn plan_amendment_diff(git: &dyn GitRunner, args: &[OsString]) -> Result<Output>
     let metadata = resolve_plan_stage_metadata(git, root, item_id, None)?;
     let base = py_subscript(item, "amendment_base_commit")?;
     let artifacts = artifacts_path_for_work_item(item_id)?;
+    let base_arg = if base.is_null() {
+        None
+    } else {
+        Some(base.as_str().ok_or_else(|| {
+            Error::builtin(
+                "TypeError",
+                format!(
+                    "expected str, bytes or os.PathLike object, not {}",
+                    crate::pyfmt::py_type_name(base)
+                ),
+            )
+        })?)
+    };
+    let mut protected = metadata.protected_paths;
+    match load_plan_stage_classification(git, root, &artifacts, base_arg) {
+        Ok(classification) => protected = classification.protected.union(&protected),
+        Err(error)
+            if is_a(
+                error.class_name(),
+                "MissingWorkItemArtifactsDeclarationError",
+            ) => {}
+        Err(error) => return Err(error),
+    }
     let base_text = base.as_str().ok_or_else(|| {
         Error::builtin(
             "TypeError",
@@ -377,16 +408,6 @@ fn plan_amendment_diff(git: &dyn GitRunner, args: &[OsString]) -> Result<Output>
             ),
         )
     })?;
-    let mut protected = metadata.protected_paths;
-    match load_plan_stage_classification(git, root, &artifacts, Some(base_text)) {
-        Ok(classification) => protected = classification.protected.union(&protected),
-        Err(error)
-            if is_a(
-                error.class_name(),
-                "MissingWorkItemArtifactsDeclarationError",
-            ) => {}
-        Err(error) => return Err(error),
-    }
     let protected = protected.union(&frozenset_of(&Value::Array(vec![Value::String(
         artifacts,
     )]))?);

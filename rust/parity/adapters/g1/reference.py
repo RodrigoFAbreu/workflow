@@ -106,6 +106,8 @@ def execute_reference(argv, *, input, env, stderr):
 
 def run(frozen_call, helper, args, execute=execute_reference):
     env = os.environ.copy()
+    if locale := env.get("PARITY_G1_LOCALE"):
+        env["LC_ALL"] = locale
     if helper == "plan-changes":
         env["TMPDIR"] = env["HOME"]
     path = Path(frozen_call)

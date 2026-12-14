@@ -7,9 +7,20 @@ cases = [
 [[defect]]
 id = "DIV-G1-NONUTF8-TEXT"
 kind = "divergence"
-description = "D-006 and D-009. Python decodes undecodable text argument bytes with surrogateescape. Rust reports the UTF-8 conversion failure on string-valued operands that require decoded input. Filesystem path operands retain the original bytes."
+description = "D-006 and D-009. Python decodes undecodable text argument bytes with surrogateescape. Rust rejects non-UTF-8 item IDs in seven helpers and guard head, previous head, revision and base operands before reading state. Filesystem path operands retain bytes."
 link = "rust/crates/workflow-core/docs/protocol/g1.md"
 cases = [
+  "g1-implementation-guard-nonutf8-previous",
   "g1-implementation-guard-nonutf8-text",
+  "g1-plan-amendment-diff-nonutf8-item",
+]
+
+[[defect]]
+id = "DIV-G1-REALPATH-LOCALE"
+kind = "divergence"
+description = "D-006. Under a strict UTF-8 stdout locale Python raises UnicodeEncodeError on a non-UTF-8 realpath or preflight ID; Rust writes raw bytes. Under C.UTF-8 both write bytes."
+link = "rust/crates/workflow-core/docs/protocol/g1.md"
+cases = [
+  "g1-realpath-nonutf8-strict-locale",
 ]
 

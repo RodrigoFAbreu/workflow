@@ -53,6 +53,9 @@ written `_`: `p5b1`, `refactor_b1`) creates:
 | Its generators and analysis tools | `rust/parity/tools/<s>/` | none |
 | Its cases | `rust/parity/cases/<s>-*/` (ids never change once recorded) | none |
 
+G1 uses `adapters/g1/reference.py` for its extracted shell heredocs instead of
+a function wrapper module.
+
 The rule: a slice never edits another slice's files. It adds cases to an
 entry another file defines only through an `[[extend]]` table in its own
 `defects/<s>.toml` (`rust/parity/README.md`, "Defect register"); an entry it
@@ -75,7 +78,8 @@ The files the next slices create:
 | FG1, FG2, FG3 | `wrappers/fg1.py`, `fg2.py`, `fg3.py` | `defects/fg1.toml`, `fg2.toml`, `fg3.toml` | `protocol/fg1.md`, `fg2.md`, `fg3.md` |
 | BK1, BK2 | `wrappers/bk1.py`, `bk2.py` | `defects/bk1.toml`, `bk2.toml` | `protocol/bk1.md`, `bk2.md` |
 | RT1, RT2, RT3 | `wrappers/rt1.py`, `rt2.py`, `rt3.py` | `defects/rt1.toml`, `rt2.toml`, `rt3.toml` | `protocol/rt1.md`, `rt2.md`, `rt3.md` |
-| G1, G2 | `wrappers/g1.py`, `g2.py` | `defects/g1.toml`, `g2.toml` | `protocol/g1.md`, `g2.md` |
+| G1 | `adapters/g1/reference.py` | `defects/g1.toml` | `protocol/g1.md` |
+| G2 | `wrappers/g2.py` | `defects/g2.toml` | `protocol/g2.md` |
 
 The step slices of the `workflow` command line, each with its own three files
 (the Manager's lane writes A2a to A2d, the Controller's lane A2e and A2f):

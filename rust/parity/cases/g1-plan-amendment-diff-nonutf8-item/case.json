@@ -1,0 +1,27 @@
+{
+  "id": "g1-plan-amendment-diff-nonutf8-item",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "plan-amendment-diff",
+      ".",
+      "wi\udcfe",
+      "AMENDMENT_DIFF.patch",
+      "bundle/MANIFEST.md"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "plan-amendment-diff",
+      ".",
+      "wi\udcfe",
+      "AMENDMENT_DIFF.patch",
+      "bundle/MANIFEST.md"
+    ]
+  },
+  "cwd_tree": true,
+  "defect": "DIV-G1-NONUTF8-TEXT"
+}

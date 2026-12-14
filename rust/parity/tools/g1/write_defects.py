@@ -5,10 +5,14 @@ from pathlib import Path
 import sys
 
 DESCRIPTIONS = {
+    "DIV-G1-REALPATH-LOCALE": (
+        "D-006. Under a strict UTF-8 stdout locale Python raises UnicodeEncodeError on a non-UTF-8 "
+        "realpath or preflight ID; Rust writes raw bytes. Under C.UTF-8 both write bytes."
+    ),
     "DIV-G1-NONUTF8-TEXT": (
         "D-006 and D-009. Python decodes undecodable text argument bytes with surrogateescape. "
-        "Rust reports the UTF-8 conversion failure on string-valued operands that require "
-        "decoded input. Filesystem path operands retain the original bytes."
+        "Rust rejects non-UTF-8 item IDs in seven helpers and guard head, previous head, "
+        "revision and base operands before reading state. Filesystem path operands retain bytes."
     ),
 }
 
