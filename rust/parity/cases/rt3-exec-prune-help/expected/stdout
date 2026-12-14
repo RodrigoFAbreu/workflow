@@ -1,0 +1,16 @@
+usage: workflow_retention.py prune [-h] [--apply] [--json]
+                                   [--archive-root ARCHIVE_ROOT]
+                                   [--ttl-days TTL_DAYS]
+                                   [--repo-root REPO_ROOT]
+                                   work_item_id [work_item_id ...]
+
+positional arguments:
+  work_item_id
+
+options:
+  -h, --help            show this help message and exit
+  --apply               remove the named archives
+  --json                print one JSON object
+  --archive-root ARCHIVE_ROOT
+  --ttl-days TTL_DAYS
+  --repo-root REPO_ROOT
