@@ -17,11 +17,8 @@ const O_NONBLOCK: i32 = 0o4000;
 const O_NOATIME: i32 = 0o1000000;
 
 #[cfg(test)]
-type AfterOpen = Box<dyn FnOnce(&mut File)>;
-
-#[cfg(test)]
 thread_local! {
-    static AFTER_OPEN: std::cell::RefCell<Option<AfterOpen>> = std::cell::RefCell::new(None);
+    static AFTER_OPEN: std::cell::RefCell<Option<Box<dyn FnOnce(&mut File)>>> = std::cell::RefCell::new(None);
 }
 
 pub(super) enum OpenKind {
