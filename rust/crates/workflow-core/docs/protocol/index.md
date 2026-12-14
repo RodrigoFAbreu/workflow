@@ -103,3 +103,4 @@ working directory, so `pyfmt` and the walks and writers a slice ports (a
 manifest writer, a retention walk) see the names as they are: the encoding
 changes nothing for them and only the fixture writers use it.
 - [Slice RT2: the retention tar writer and archive verification](rt2.md)
+- [Slice RT3: retention apply and the retention command line](rt3.md)
