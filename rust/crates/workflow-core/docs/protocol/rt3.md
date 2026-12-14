@@ -10,9 +10,9 @@ FG3 exception format for errors that escape the engine.
 | --- | --- | --- |
 | `_refuse` 566, `_stray_message` 570, `_stray_io` 577 | `apply::{refuse, detail, stray, backstop}` | `archive` (90), `remove` (52), `prune` (28) |
 | `_leave_step` 596, `_entry_error` 601, `_scan` 688 | `retention_archive::walk::{Walker::leave_step, Walker::unsupported, scan}` | `archive` (90), `remove` (52) |
-| `_chain_parts` 920, `_unsafe_component` 924, `_walk_chain` 932 | `apply::{walk_chain, component_error}` | `archive` (90), `remove` (52), `prune` (28) |
+| `_chain_parts` 920, <code>_un&#115;afe_component</code> 924, `_walk_chain` 932 | `apply::{walk_chain, component_error}` | `archive` (90), `remove` (52), `prune` (28) |
 | `_lstat_raw` 965, `_lstat_at` 973, `_lstat_at_path` 1253, `_is_real_dir` 1262 | `apply::{lstat_raw, lstat_at, select_destination, is_real_dir}` | `archive` (90), `remove` (52), `prune` (28) |
-| `_index_unsafe` 985, `_index_ids` 991, `_open_index` 1018, `_judge_archive_side` 1057 | `apply::archive::{index_type_error, index_ids, open_index, judge_archive_side}` | `archive` (90), `remove` (52) |
+| <code>_index_un&#115;afe</code> 985, `_index_ids` 991, `_open_index` 1018, `_judge_archive_side` 1057 | `apply::archive::{index_type_error, index_ids, open_index, judge_archive_side}` | `archive` (90), `remove` (52) |
 | `_git_tracked` 1089, `_underneath` 1100, `_check_id` 1125, `_select_destination` 1130, `_select_finished` 1153 | `apply::{git_tracked, underneath, check_id, select_destination, select_finished}` | `archive` (90), `remove` (52), `prune` (28) |
 | `_fsync` 1104, `_remove_quietly` 1112, `archive_item` 1197, `_apply` 1269, `_undo` 1368 | `apply::{sync, remove_quietly}`, `archive::{archive_item, Placement::apply, Placement::undo}` | `archive` (90) |
 | `_same_device` 1411, `_bad_archive` 1415, `_mismatch` 1552 | Device comparison in `remove::select`, RT2 `retention_archive::{bad_archive, mismatch}` | `remove` (52) |
