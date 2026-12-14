@@ -17,16 +17,16 @@ exercise several functions together.
 | --- | --- | --- |
 | `RetentionError` 102 | `RetentionError` | `load-*` (17), `tracked-*` (7), `report-*` (39), `main-*` (56) |
 | `_Parser.error` 113, `_parse` 2280 | `cli::usage`, parser in `report_command` | `main-*` (56), `cli-*` (4) |
-| `_iso` 117 | `iso` | `iso-*` (5), `archive-*` (13), `report-*` (39) |
+| `_iso` 117 | `iso` | `iso-*` (5), `archive-*` (18), `report-*` (39) |
 | `_load_state` 121 | `load_state` | `load-*` (17), `report-*` (39) |
 | `_anchor` 143 | `anchor` | `anchor-*` (12), `report-*` (39) |
 | `_tracked_counts` 156 | `tracked_counts` | `tracked-*` (7), `report-*` (39) |
-| `_unreadable` 181, `_absent` 186 | `walk::{unreadable, absent}` | `archive-*` (13), `report-*` (39) |
+| `_unreadable` 181, `_absent` 186 | `walk::{unreadable, absent}` | `archive-*` (18), `report-*` (39) |
 | `_platform_ok` 190 | `platform_ok` and `ReportContext::platform_ok` | `report-*` (39), `main-*` (56) |
 | `_open_review_root` 197 | `open_review_root` | `report-*` (39) |
 | `_can_fail_walk` 217, `_is_link` 239 | `walk::pending_kind` | `report-*` (39) |
 | `_guard_walk` 246, `_review_folder` 258 | `walk::Review::{walk, top_failed, walk_failed}`, `walk::review_folder` | `report-*` (39), `main-*` (56) |
-| `_archive_fact` 352 | `archive_fact` | `archive-*` (13), `report-*` (39) |
+| `_archive_fact` 352 | `archive_fact` | `archive-*` (18), `report-*` (39) |
 | `_query` 371 | `query` | `query-*` (13), `report-*` (39) |
 | `build_report` 386 | `build_report`, `classify` | `report-*` (39), `main-*` (56) |
 | `_removing_ids` 474 | `walk::removing_ids` | `report-*` (39), `main-*` (56) |
@@ -86,11 +86,11 @@ Python result and the expected Rust result.
 
 ## Evidence
 
-- 170 cases, including 166 function cases and four executable cases. The
-  two archive-year cases pin the local Python 3.14 exception text. The
+- 173 cases, including 169 function cases and four executable cases. The
+  synthetic archive timestamps pin Python 3.14 range errors and a rounded day boundary. The
   same-name walk case is recorded on the local filesystem; directory iteration
   order affects its diagnostic paths.
-- `tools/rt1/arcs.py` measures CPython's line and branch events over the 164
+- The pre-fix baseline from `tools/rt1/arcs.py` measures CPython's line and branch events over the 164
   function cases. It records 424 of 435 body lines, 124 observed branch sites
   taken both ways and 48 taken one way. The denominator excludes the bodies
   of the three writer dispatch branches in `main`. Untaken lines include

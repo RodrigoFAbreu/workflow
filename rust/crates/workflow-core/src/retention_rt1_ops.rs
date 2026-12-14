@@ -274,7 +274,13 @@ pub fn dispatch(
             ),
             "archive" => {
                 let mut errors = retention::ReadErrors::new();
-                let fact = retention::archive_fact(path(0, "path")?, now()?, ttl, &mut errors);
+                let fact = retention::archive_fact_with_timestamp(
+                    path(0, "path")?,
+                    now()?,
+                    ttl,
+                    &mut errors,
+                    kwargs.get("timestamp").and_then(Value::as_f64),
+                );
                 frame(
                     fact.map(|fact| json!({"fact": fact, "errors": errors}))
                         .map_err(Into::into),

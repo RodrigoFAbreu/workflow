@@ -226,11 +226,14 @@ impl Review<'_> {
         let mut names = Vec::new();
         let held = fd_path(&dir);
         // Keep the filesystem's directory order, as fwalk does.
+        let scan = fs::read_dir(&held);
         #[cfg(test)]
-        if self.fail_scan.as_deref() == Some(name) {
-            return Err(io::Error::from_raw_os_error(13));
-        }
-        for entry in fs::read_dir(&held)? {
+        let scan = if self.fail_scan.as_deref() == Some(name) {
+            Err(io::Error::from_raw_os_error(13))
+        } else {
+            scan
+        };
+        for entry in scan? {
             let entry = entry?;
             let name = entry.file_name();
             let kind = entry.file_type();

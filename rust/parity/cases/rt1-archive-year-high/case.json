@@ -1,7 +1,7 @@
 {
   "id": "rt1-archive-year-high",
   "kind": "function",
-  "description": "archive mtime outside datetime range",
+  "description": "year-high",
   "function": {
     "python": "parity_wrappers.rt1_archive",
     "rust_op": "rt1.archive",
@@ -13,12 +13,7 @@
     "file"
   ],
   "kwargs": {
-    "setup": [
-      {
-        "mtime": "file",
-        "us": 300000000000000000
-      }
-    ],
+    "timestamp": 300000000000,
     "now": 1767225600000000
   },
   "cwd_tree": true,

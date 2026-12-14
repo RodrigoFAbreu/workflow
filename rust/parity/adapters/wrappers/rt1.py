@@ -174,10 +174,18 @@ def rt1_query(repo, commit, *, settings=None):
         return _rt._query(_Path(repo), commit, run, resolve)
 
 
-def rt1_archive(path, *, now, ttl=30, setup=()):
+def rt1_archive(path, *, now, ttl=30, setup=(), timestamp=None):
     with _fixture({}, setup, True):
         errors = {}
-        fact = _rt._archive_fact(_Path(path), _moment(now), ttl, errors)
+        if timestamp is not None:
+            original = _os.lstat
+            def lstat(target):
+                info = original(target)
+                return _Namespace(st_mode=info.st_mode, st_size=info.st_size, st_mtime=timestamp)
+            with _patch.object(_rt.os, "lstat", lstat):
+                fact = _rt._archive_fact(_Path(path), _moment(now), ttl, errors)
+        else:
+            fact = _rt._archive_fact(_Path(path), _moment(now), ttl, errors)
         return {"fact": fact, "errors": errors}
 
 

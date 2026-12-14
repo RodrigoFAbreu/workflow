@@ -487,11 +487,41 @@ pub fn archive_fact(
     ttl_days: i64,
     errors: &mut ReadErrors,
 ) -> Result<Value, Error> {
+    archive_fact_with_timestamp(path, now, ttl_days, errors, None)
+}
+
+#[doc(hidden)]
+pub fn archive_fact_with_timestamp(
+    path: &Path,
+    now: i64,
+    ttl_days: i64,
+    errors: &mut ReadErrors,
+    timestamp_override: Option<f64>,
+) -> Result<Value, Error> {
     match fs::symlink_metadata(path) {
         Ok(info) if info.is_file() => {
-            let timestamp = info.mtime() as f64 + info.mtime_nsec() as f64 * 1e-9;
+            let timestamp = timestamp_override
+                .unwrap_or_else(|| info.mtime() as f64 + info.mtime_nsec() as f64 * 1e-9);
             let seconds = timestamp.floor();
+            if seconds >= 9_223_372_036_854_775_808.0 || seconds < -9_223_372_036_854_775_808.0 {
+                return Err(Error::builtin(
+                    "OverflowError",
+                    "timestamp out of range for platform time_t",
+                ));
+            }
             let second = seconds as i64;
+            let stamp = crate::clock::format_utc_stamp(second);
+            let year: i64 = stamp
+                .rsplit_once('-')
+                .and_then(|(p, _)| p.rsplit_once('-'))
+                .and_then(|(y, _)| y.parse().ok())
+                .unwrap_or(0);
+            if year - 1900 < i64::from(i32::MIN) || year - 1900 > i64::from(i32::MAX) {
+                return Err(Error::builtin(
+                    "OSError",
+                    "[Errno 75] Value too large for defined data type",
+                ));
+            }
             if !(-62_135_596_800..253_402_300_800).contains(&second) {
                 let stamp = crate::clock::format_utc_stamp(second);
                 let year = stamp
@@ -513,7 +543,8 @@ pub fn archive_fact(
                         "timestamp out of range for platform time_t",
                     )
                 })?;
-            let age = ((i128::from(now) - i128::from(modified)).max(0)) / 86_400_000_000;
+            let elapsed = (i128::from(now) - i128::from(modified)).max(0);
+            let age = ((elapsed as f64 / 1_000_000.0) / 86_400.0) as i128;
             Ok(
                 json!({"present": true, "readable": true, "bytes": info.size(), "modified": iso(modified), "age_days": age, "prunable": age > i128::from(ttl_days)}),
             )

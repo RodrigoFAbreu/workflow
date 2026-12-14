@@ -276,6 +276,9 @@ for name, when in {
     "future": NOW + DAY, "negative-epoch": -999_999,
 }.items():
     add("archive", name, ["file"], files={"file": "archive"}, setup=[{"mtime": "file", "us": when}], now=NOW)
+for name, timestamp in (("year-high", 300_000_000_000), ("year-low", -100_000_000_000), ("calendar-overflow", 10**17), ("time-overflow", 2**63)):
+    add("archive", name, ["file"], files={"file": "archive"}, timestamp=timestamp, now=NOW)
+add("archive", "rounded-day", ["file"], files={"file": "archive"}, timestamp=0, now=34_559_999_999_999_999)
 add("archive", "missing", ["file"], now=NOW)
 add("archive", "link", ["file"], now=NOW, files={"target": "abc"}, setup=[{"symlink": "file", "to": "target"}])
 add("archive", "directory", ["file"], now=NOW, files={"file/child": ""})
