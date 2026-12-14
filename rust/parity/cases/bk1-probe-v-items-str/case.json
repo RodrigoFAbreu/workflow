@@ -1,0 +1,30 @@
+{
+  "id": "bk1-probe-v-items-str",
+  "kind": "function",
+  "description": "bk1-probe-v-items-str",
+  "function": {
+    "python": "parity_wrappers.bk1_validate",
+    "rust_op": "bk1.validate",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "version": 1,
+      "items": "ab"
+    },
+    {
+      "item": [
+        {
+          "_item": 3
+        }
+      ],
+      "version": 1
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

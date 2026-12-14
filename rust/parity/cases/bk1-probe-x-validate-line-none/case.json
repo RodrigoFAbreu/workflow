@@ -1,0 +1,27 @@
+{
+  "id": "bk1-probe-x-validate-line-none",
+  "kind": "function",
+  "description": "bk1-probe-x-validate-line-none",
+  "function": {
+    "python": "parity_wrappers.bk1_validate",
+    "rust_op": "bk1.validate",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "version": 2,
+      "items": []
+    },
+    {
+      "version": null,
+      "item": []
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "defect": "DIV-BK1-NONPARSER"
+}

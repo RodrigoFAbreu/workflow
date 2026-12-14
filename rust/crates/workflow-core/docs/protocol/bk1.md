@@ -59,8 +59,8 @@ uses CPython 3.14's `str.isalpha` predicate.
 
 ## Parity and coverage
 
-- 287 cases. Both `parity.py both` and `parity.py check` returned 287 PASS
-  with zero failures, skips or registered divergences.
+- The original 287 cases passed both parity modes. The fix round adds 36
+  matching validation probes and ten registered divergence probes.
 - `arcs.py` measures frozen CPython branch directions, line hits and raise
   sites. It recorded 1,192 observations, including 463 directions over 239
   branch sites. Every executable body line in the selected functions ran. The
@@ -76,8 +76,8 @@ uses CPython 3.14's `str.isalpha` predicate.
   The path segment check rejects a trailing slash before the detail prefix's
   equal-length guard.
 - `mutants.py` runs hand-written parser, validator, selector, editor, renderer,
-  path and declaration mutants against named cases or unit tests. All 73 were
-  killed. The 5j path mutants exercise the new diagnostic outputs, including error text
+  path and declaration mutants against named cases or unit tests. All 92 are killed, including the fix round validator and editor refusal
+  mutants. Every original source fragment was verified after the run. The 5j path mutants exercise the new diagnostic outputs, including error text
   and check order. Dropping the reserved-name ASCII guard is equivalent
   because neither name can be the ASCII lowercase form of a non-ASCII string.
   Moving the roadmap type check before the file path check remains equivalent
@@ -94,3 +94,29 @@ subprocess and page checks, the `cmd_*` entry points, and the CLI. Its callers
 can use `BacklogInput::Bytes` with `parse_and_validate`, the JSON-shaped data
 and line maps, the diagnostic path check, `select_next`, `set_status_text`,
 `render_roadmap`, and the shared `BacklogError` attributes.
+
+## Parser-shaped input boundary
+
+`DIV-BK1-NONPARSER` (D-009) pins ten direct shim inputs that the parser cannot
+produce: noninteger line numbers, non-list items, malformed dependencies, and
+non-string roadmap fields. Python and Rust differ in their results or exception
+class, text or order there. The 38 additional direct validation probes match, including order and ID boundaries.
+This boundary does not assert parity for arbitrary JSON passed to these public
+Rust functions.
+
+The frozen production call graph supplies parser-shaped data as follows.
+`parse_and_validate` calls `parse_backlog` or `parse_backlog_bytes`, then
+`validate_backlog` with those data and line maps. `_read_backlog` reads bytes
+and calls `parse_and_validate`. `cmd_next` passes its `_read_backlog` data to
+`select_next`, which alone calls `_status_of`, `_waiting_on` and `_summary`.
+`cmd_preflight_accept` and `cmd_accept` pass the raw text and the same parsed
+data and lines to `set_status_text`; the latter reparses its result and
+`cmd_accept` validates the new bytes before `_generate_page`. `cmd_generate`
+passes `_read_backlog` data to `_generate_page`; `cmd_status` and `cmd_check`
+pass it to `check_page`. Both page helpers call `render_roadmap`. CLI `main`
+dispatches these `cmd_*` functions. Step acceptance invokes the preflight
+and accept commands, so it follows the same path. Existing `declared_paths`
+and A2b callers inspect declarations and conflicts, not these data functions.
+Parser grammar constructs list items, string scalars and dependencies, integer
+fields and positive integer source lines; validation rejects invalid item fields
+before selection, editing or rendering. Direct shim calls are the exception.
