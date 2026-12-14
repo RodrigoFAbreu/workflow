@@ -227,28 +227,11 @@ impl Review<'_> {
         let held = fd_path(&dir);
         // Keep the filesystem's directory order, as fwalk does.
         #[cfg(test)]
-        let injected = self.fail_scan.as_deref() == Some(name);
-        #[cfg(not(test))]
-        let injected = false;
-        let entries = match if injected {
-            Err(io::Error::from_raw_os_error(13))
-        } else {
-            fs::read_dir(&held)
-        } {
-            Ok(entries) => entries,
-            Err(error) => {
-                self.walk_failed(OsStr::new(""), &error);
-                return Ok(());
-            }
-        };
-        for entry in entries {
-            let entry = match entry {
-                Ok(entry) => entry,
-                Err(error) => {
-                    self.walk_failed(OsStr::new(""), &error);
-                    return Ok(());
-                }
-            };
+        if self.fail_scan.as_deref() == Some(name) {
+            return Err(io::Error::from_raw_os_error(13));
+        }
+        for entry in fs::read_dir(&held)? {
+            let entry = entry?;
             let name = entry.file_name();
             let kind = entry.file_type();
             if kind.as_ref().is_ok_and(|kind| kind.is_dir()) {
@@ -447,11 +430,9 @@ mod tests {
     }
 
     #[test]
-    fn scan_failure_continues_to_sibling() {
+    fn nested_scan_failure_propagates() {
         let repo = crate::testdir::TestDir::new("rt1-scan-failure");
         fs::create_dir_all(repo.join("item/bad")).unwrap();
-        fs::create_dir_all(repo.join("item/good")).unwrap();
-        fs::write(repo.join("item/good/file"), b"ok").unwrap();
         let root = repo.join("item");
         let mut errors = ReadErrors::new();
         let mut state = Review {
@@ -466,14 +447,10 @@ mod tests {
             pending: vec![],
             fail_scan: Some(OsString::from("bad")),
         };
-        state
+        let error = state
             .walk(&repo, OsStr::new("item"), Path::new("item"), true)
-            .unwrap();
-        assert_eq!((state.files, state.size, state.complete), (1, 2, false));
-        assert_eq!(
-            state.errors[&path_text(&root)],
-            "PermissionError: Permission denied"
-        );
+            .unwrap_err();
+        assert_eq!(error.raw_os_error(), Some(13));
     }
 
     #[test]

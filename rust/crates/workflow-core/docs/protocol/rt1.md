@@ -65,7 +65,7 @@ exercise several functions together.
 - The Rust unit tests cover anchor precedence, UTC formatting, Git
   invocation order, a borrowed review descriptor after a rename, a missing
   descriptor path, single-component names, and the first-yield distinction
-  for a disappearing item and an injected nested scan failure with a sibling.
+  for a disappearing item and propagation of an injected nested scan failure.
 - Unset `HOME` uses the standard library's account lookup. A present but
   empty `HOME` expands `~` to `/`, as Python does. The `report-home-empty`
   case pins this distinction.
@@ -88,8 +88,8 @@ Python result and the expected Rust result.
 
 - 170 cases, including 166 function cases and four executable cases. The
   two archive-year cases pin the local Python 3.14 exception text. The
-  recorded same-name walk case differs on the local filesystem; live `both`
-  passes it.
+  same-name walk case is recorded on the local filesystem; directory iteration
+  order affects its diagnostic paths.
 - `tools/rt1/arcs.py` measures CPython's line and branch events over the 164
   function cases. It records 424 of 435 body lines, 124 observed branch sites
   taken both ways and 48 taken one way. The denominator excludes the bodies
