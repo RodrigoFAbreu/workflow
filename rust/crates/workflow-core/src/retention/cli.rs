@@ -209,7 +209,7 @@ pub fn report_command(
         Some("report") => {}
         Some(command) => {
             return Ok(refusal(usage(format!(
-                "{command} is unavailable in this build"
+                "{command} is unavailable in this build until RT3"
             ))))
         }
     }

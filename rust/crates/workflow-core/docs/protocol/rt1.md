@@ -100,7 +100,7 @@ Python result and the expected Rust result.
 - `tools/rt1/mutants.py` checks 18 hand-written mutations using selected parity
   cases and a Rust unit test. All 18 are killed. The mutations cover
   approval and family classification, Git output, sorting and PR state,
-  recent retention, TTL and age, directory traversal, entry types, output and
+  recent retention, TTL and age, three walk mutations, entry types, output and
   argument bounds.
 - `cargo fmt --all --check`, clippy with warnings denied, both workflow-core
   test configurations, the parity layout checks and the coverage ledger pass.
@@ -109,7 +109,7 @@ Python result and the expected Rust result.
 
 RT2 supplies archive packing, tar metadata, zstd and verification. RT3 supplies
 archive, remove and prune selection and mutation, apply and rollback, and their
-command parsing and rendering. The frozen report never reaches `_kind_of`,
+command parsing and rendering. Until RT3, this binary refuses archive, remove and prune rather than running the frozen writer commands. The frozen report never reaches `_kind_of`,
 `_walk_folder`, `_record`, `_readlink_at`, `_scan`, `_open_file` or
 `_Hashing`. Those helpers belong with their first writer callers. The writer
 slices can reuse this report, its error type, and its borrowed review descriptor

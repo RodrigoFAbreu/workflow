@@ -1,7 +1,7 @@
 [[defect]]
 id = "DIV-RT1-NSS-HOME"
 kind = "divergence"
-description = "RT1 archive-root expansion for ~user reads /etc/passwd under D-020. Python queries NSS by name, so it can also resolve accounts supplied by sources such as LDAP or sssd and respect the configured NSS lookup order. If a name has no local passwd entry, Rust raises the same RuntimeError as for an unknown account. The pin supplies a deterministic NSS-only entry on the Python side."
+description = "RT1 archive-root expansion for ~user reads /etc/passwd under D-020. Python queries NSS by name, so it can also resolve accounts supplied by sources such as LDAP or sssd and respect the configured NSS lookup order. If /etc/passwd is unreadable, Rust fails even when Python can resolve the name through NSS. If a name has no local passwd entry, Rust raises the same RuntimeError as for an unknown account. The pin supplies a deterministic NSS-only entry on the Python side."
 link = ""
 cases = ["rt1-report-home-nss"]
 
