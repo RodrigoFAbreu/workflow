@@ -21,3 +21,10 @@ kind = "divergence"
 description = "D-007: Rust spawn does not identify whether resource errnos arose in the parent or child. For errno 11, 12, 23 or 24 it omits the filename, including when a child exec error would name the program in Python."
 link = ""
 cases = ["bk2-generator-child-spawn-error"]
+
+[[defect]]
+id = "DIV-BK2-TEMP-RANDOM-SUFFIX"
+kind = "divergence"
+description = "D-005: When temporary-file creation fails, live Python and Rust errors expose independently generated random suffixes in the absolute attempted path. A deterministic seam pins the exception and full path with a fixed suffix; live runs cannot match the random names."
+link = ""
+cases = []

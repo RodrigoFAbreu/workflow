@@ -1042,15 +1042,22 @@ mod tests {
             stdin: None,
             timeout: None,
         };
-        let error = spawn_error(
-            Path::new("git"),
-            &cmd,
-            &std::io::Error::from_raw_os_error(24),
-        );
-        let RunFailure::Spawn(error) = error else {
-            panic!("expected spawn error")
-        };
-        assert_eq!(error.to_string(), "[Errno 24] Too many open files");
+        for (errno, class, message) in [
+            (11, "BlockingIOError", "Resource temporarily unavailable"),
+            (12, "OSError", "Cannot allocate memory"),
+            (23, "OSError", "Too many open files in system"),
+            (24, "OSError", "Too many open files"),
+        ] {
+            let RunFailure::Spawn(error) = spawn_error(
+                Path::new("git"),
+                &cmd,
+                &std::io::Error::from_raw_os_error(errno),
+            ) else {
+                panic!("expected spawn error")
+            };
+            assert_eq!(error.class_name(), class);
+            assert_eq!(error.to_string(), format!("[Errno {errno}] {message}"));
+        }
     }
 
     #[test]

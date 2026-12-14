@@ -456,6 +456,31 @@ mod tests {
     use std::os::unix::fs::MetadataExt;
 
     #[test]
+    fn relative_readonly_parent_reports_absolute_attempt() {
+        let root = crate::testdir::TestDir::new("bk2-relative-temp-error");
+        let locked = root.join("locked");
+        fs::create_dir(&locked).unwrap();
+        fs::set_permissions(&locked, Permissions::from_mode(0o555)).unwrap();
+        let cwd = std::env::current_dir().unwrap();
+        let mut relative = PathBuf::new();
+        for _ in cwd.components().skip(1) {
+            relative.push("..");
+        }
+        relative.push(locked.strip_prefix("/").unwrap());
+        let temp = crate::temp::FixedRootTemp::new(root.to_path_buf());
+        let error =
+            write_atomic(&temp, &relative.join("ROADMAP.md"), b"x", Some(0o644)).unwrap_err();
+        assert_eq!(error.class(), "PermissionError");
+        assert_eq!(
+            error.message(),
+            format!(
+                "[Errno 13] Permission denied: '{}'",
+                locked.join(".backlog-00000001").display()
+            )
+        );
+    }
+
+    #[test]
     fn restore_keeps_inode_for_equal_bytes_and_repairs_mode() {
         let root = crate::testdir::TestDir::new("bk2-restore");
         let temp = crate::temp::FixedRootTemp::new(root.to_path_buf());
