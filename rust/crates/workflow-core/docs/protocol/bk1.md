@@ -8,8 +8,8 @@ are in `rust/parity/tools/bk1/`.
 
 ## Functions
 
-Case counts apply to the entire prefix indicated in each row. Helpers share the
-cases of their callers.
+The table counts describe the original 287-case baseline, before the fix-round
+probes. Helpers share the cases of their callers.
 
 | Python | Line | Rust | Case prefix and count |
 |---|---:|---|---|
@@ -59,10 +59,11 @@ uses CPython 3.14's `str.isalpha` predicate.
 
 ## Parity and coverage
 
-- The original 287 cases passed both parity modes. The fix round adds 36
-  matching validation probes and ten registered divergence probes.
-- `arcs.py` measures frozen CPython branch directions, line hits and raise
-  sites. It recorded 1,192 observations, including 463 directions over 239
+- The original 287 cases passed both parity modes. The fix round adds 38
+  matching validation probes and ten registered divergence probes. Four further
+  matching probes cover explicit null and NUL-root path ordering.
+- `arcs.py` measured frozen CPython branch directions, line hits and raise
+  sites on the original baseline. It recorded 1,192 observations, including 463 directions over 239
   branch sites. Every executable body line in the selected functions ran. The
   unlisted-name path branch is driven by a native Linux thread ID under
   `/proc`, which is available to `lstat` and omitted by directory listing.
@@ -114,9 +115,14 @@ data and lines to `set_status_text`; the latter reparses its result and
 `cmd_accept` validates the new bytes before `_generate_page`. `cmd_generate`
 passes `_read_backlog` data to `_generate_page`; `cmd_status` and `cmd_check`
 pass it to `check_page`. Both page helpers call `render_roadmap`. CLI `main`
-dispatches these `cmd_*` functions. Step acceptance invokes the preflight
-and accept commands, so it follows the same path. Existing `declared_paths`
-and A2b callers inspect declarations and conflicts, not these data functions.
+dispatches these `cmd_*` functions. `/milestone-plan` invokes `next`;
+`/satisfy-gate acceptance` invokes preflight and `/accept-milestone` invokes
+preflight and accept, then invokes `next` after acceptance. BK2 inherits these
+CLI routes through `_read_backlog` or reparsing accepted bytes. A2b's
+`plan_route` and `plan_sync_registry` call `generate_artifacts_declarations`,
+which calls `classify_declared_backlog` and the declaration helpers
+`declared_paths`, `protected_conflicts`, and `conflict_error`; these inspect
+declarations and conflicts rather than the backlog data functions.
 Parser grammar constructs list items, string scalars and dependencies, integer
 fields and positive integer source lines; validation rejects invalid item fields
 before selection, editing or rendering. Direct shim calls are the exception.
