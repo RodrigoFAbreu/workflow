@@ -82,6 +82,7 @@ Python result and the expected Rust result.
 | `DIV-LONE-SURROGATE` (D-006) | `rt1-load-lone-surrogate` | The state reader rejects a lone surrogate at decode. The Python function completes the read and its parity frame fails to encode the surrogate. |
 | `DIV-NONUTF8-PATH-STR` (D-007) | `rt1-main-raw-archive-name` | Python's ASCII JSON writer escapes native surrogate code points. Rust represents those path bytes with the existing literal surrogate escape spelling. |
 | `DIV-NONUTF8-ARGV` (D-007) | `rt1-cli-nonutf8-help` | Rust refuses the non-UTF-8 argument before parsing. Python prints help. |
+| `DIV-RT1-PLATFORM` (D-020) | `rt1-report-unsupported-rust` | On other capable Unix targets Python can proceed while Rust refuses; the fixture simulates the Rust gate. |
 | `DIV-RT1-PROCFS` (D-020) | `rt1-report-missing-proc` | Without procfs, Python walks the descriptor directly; Rust records an unreadable walk error. The fixture simulates the missing descriptor path. |
 | `DIV-RT1-NSS-HOME` (D-020) | `rt1-report-home-nss` | `~user` uses `/etc/passwd`. Python can resolve names from other NSS sources. The pin supplies an NSS-only account and Rust reports that it could not determine the home directory. |
 
@@ -102,7 +103,7 @@ Python result and the expected Rust result.
 - `tools/rt1/mutants.py` checks 18 hand-written mutations using selected parity
   cases and a Rust unit test. All 18 are killed. The mutations cover
   approval and family classification, Git output, sorting and PR state,
-  recent retention, TTL and age, three walk mutations, entry types, output and
+  recent retention, TTL and age, opening a symlink root, requiring a directory root, stat without following links, unavailable descriptor paths, filtering file types, output and
   argument bounds.
 - `cargo fmt --all --check`, clippy with warnings denied, both workflow-core
   test configurations, the parity layout checks and the coverage ledger pass.

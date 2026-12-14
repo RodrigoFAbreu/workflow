@@ -187,7 +187,7 @@ pub fn dispatch(
     let a = Call { args, kwargs };
     let _cleanup = setup(kwargs.get("setup"))?;
     let fixture = Fixture(kwargs.get("settings").unwrap_or(&Value::Null));
-    retention::walk::fixture_controls(
+    let _controls = retention::walk::fixture_controls(
         fixture.0["sorted_walk"] == true,
         fixture.0["missing_proc"] == true,
     );
@@ -206,7 +206,8 @@ pub fn dispatch(
         run: &fixture,
         resolve: Some(&resolve),
         platform_ok: kwargs.get("platform") != Some(&Value::Bool(false))
-            && retention::platform_ok(),
+            && retention::platform_ok()
+            && fixture.0["unsupported_rust"] != true,
     };
     let now = || {
         kwargs

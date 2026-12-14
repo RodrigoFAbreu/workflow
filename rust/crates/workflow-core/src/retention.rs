@@ -481,6 +481,29 @@ fn absent_archive(readable: bool) -> Value {
     json!({"present": false, "readable": readable, "bytes": null, "modified": null, "age_days": null, "prunable": false})
 }
 
+// Correctly rounded integer-ratio conversion, matching Python's true division.
+fn microseconds_to_seconds(micros: u128) -> f64 {
+    if micros == 0 {
+        return 0.0;
+    }
+    let mut exponent = (127 - micros.leading_zeros()) as i32 - 20;
+    if exponent >= 0 {
+        if micros < (1_000_000_u128 << exponent) {
+            exponent -= 1;
+        }
+    } else if (micros << -exponent) < 1_000_000 {
+        exponent -= 1;
+    }
+    let shift = (52 - exponent) as u32;
+    let numerator = micros << shift;
+    let mut significand = numerator / 1_000_000;
+    let remainder = numerator % 1_000_000;
+    if remainder > 500_000 || (remainder == 500_000 && significand % 2 == 1) {
+        significand += 1;
+    }
+    (significand as f64) * 2_f64.powi(exponent - 52)
+}
+
 pub fn archive_fact(
     path: &Path,
     now: i64,
@@ -544,7 +567,12 @@ pub fn archive_fact_with_timestamp(
                     )
                 })?;
             let elapsed = (i128::from(now) - i128::from(modified)).max(0);
-            let age = ((elapsed as f64 / 1_000_000.0) / 86_400.0) as i128;
+            // Python converts timedelta's integer microsecond ratio directly to float.
+            let seconds = microseconds_to_seconds(elapsed as u128);
+            let remainder = seconds % 86_400.0;
+            let quotient = (seconds - remainder) / 86_400.0;
+            let floor = quotient.floor();
+            let age = (floor + f64::from(quotient - floor > 0.5)) as i128;
             Ok(
                 json!({"present": true, "readable": true, "bytes": info.size(), "modified": iso(modified), "age_days": age, "prunable": age > i128::from(ttl_days)}),
             )
@@ -764,6 +792,34 @@ mod tests {
             }),
             platform_ok: true,
         };
+        // Fixture controls must be restored even when dispatch exits early with an error.
+        let settings = json!({"settings": {"missing_proc": true, "sorted_walk": true}})
+            .as_object()
+            .unwrap()
+            .clone();
+        assert!(crate::retention_rt1_ops::dispatch("rt1.iso", &[], &settings).is_err());
+        assert!(crate::retention_rt1_ops::dispatch("rt1.iso", &[json!(0)], &settings).is_ok());
+        for command in ["archive", "remove", "prune"] {
+            for tail in [vec!["foo", "--apply"], vec!["--help"]] {
+                let argv = std::iter::once(command)
+                    .chain(tail)
+                    .map(str::to_owned)
+                    .collect::<Vec<_>>();
+                let output = report_command(
+                    &context,
+                    &argv,
+                    ".",
+                    0,
+                    &crate::pyargparse::FormatEnv::default(),
+                    false,
+                )
+                .unwrap();
+                assert_eq!(output.status, 2);
+                assert!(output
+                    .stderr
+                    .contains(&format!("{command} is unavailable in this build until RT3")));
+            }
+        }
         let report = build_report(
             &context,
             &root,
@@ -776,6 +832,7 @@ mod tests {
         )
         .unwrap();
         assert_eq!(report["not_finished"][0]["reason"], "no_pull_request");
+        assert_eq!(report["read_errors"], json!([]));
         let calls = git.calls();
         assert_eq!(calls.len(), 3);
         assert_eq!(calls[0].args, ["remote", "get-url", "origin"]);

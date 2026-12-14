@@ -27,3 +27,10 @@ kind = "divergence"
 description = "Under D-020, on Linux without procfs, Python traverses the borrowed directory descriptor directly, while Rust's safe descriptor-relative traversal uses /proc/self/fd and records an unreadable walk error. The case simulates an unavailable descriptor path on Rust and pins both outcomes."
 link = ""
 cases = ["rt1-report-missing-proc"]
+
+[[defect]]
+id = "DIV-RT1-PLATFORM"
+kind = "divergence"
+description = "Under D-020 Rust supports only x86-64 Linux: its safe descriptor traversal depends on Linux procfs and x86-64 open flag constants. Python accepts other Unix platforms with the required descriptor-relative operations. The fixture simulates Rust's unsupported-platform gate while Python runs with descriptor support; it pins both outcomes."
+link = ""
+cases = ["rt1-report-unsupported-rust"]

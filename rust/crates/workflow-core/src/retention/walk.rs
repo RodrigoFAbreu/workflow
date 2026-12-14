@@ -22,8 +22,16 @@ thread_local! {
     static FIXTURE: std::cell::Cell<(bool, bool)> = const { std::cell::Cell::new((false, false)) };
 }
 
-pub(crate) fn fixture_controls(sorted: bool, missing_proc: bool) {
-    FIXTURE.set((sorted, missing_proc));
+pub(crate) struct FixtureControls((bool, bool));
+
+impl Drop for FixtureControls {
+    fn drop(&mut self) {
+        FIXTURE.set(self.0);
+    }
+}
+
+pub(crate) fn fixture_controls(sorted: bool, missing_proc: bool) -> FixtureControls {
+    FixtureControls(FIXTURE.replace((sorted, missing_proc)))
 }
 
 fn fd_path(dir: &File) -> PathBuf {
