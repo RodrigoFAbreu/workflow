@@ -270,9 +270,15 @@ pub fn steps() -> Vec<&'static StepDef> {
 }
 
 fn find_step(noun: &str, verb: &str) -> Option<&'static StepDef> {
-    steps()
-        .into_iter()
-        .find(|s| s.noun == noun && s.verb == verb)
+    find_step_in(steps().into_iter(), noun, verb)
+}
+
+fn find_step_in<'a>(
+    steps: impl DoubleEndedIterator<Item = &'a StepDef>,
+    noun: &str,
+    verb: &str,
+) -> Option<&'a StepDef> {
+    steps.rev().find(|s| s.noun == noun && s.verb == verb)
 }
 
 /// An invalid request: the message and the step found so far.
@@ -765,6 +771,39 @@ mod tests {
         match parse(os(v)) {
             Err(i) => i,
             Ok(call) => panic!("parsed: {}", call.step.name()),
+        }
+    }
+
+    #[test]
+    fn later_step_definition_overrides_an_earlier_one() {
+        let earlier = &crate::step_a2a::STEPS[0];
+        let later = StepDef {
+            noun: earlier.noun,
+            verb: earlier.verb,
+            options: earlier.options,
+            item: earlier.item,
+            run: earlier.run,
+        };
+        let found =
+            find_step_in([earlier, &later].into_iter(), earlier.noun, earlier.verb).unwrap();
+        assert!(std::ptr::eq(found, &later));
+    }
+
+    #[test]
+    fn existing_definitions_have_no_dispatch_collisions() {
+        let definitions: Vec<_> = crate::step_a2a::STEPS
+            .iter()
+            .chain(crate::step_a2b::STEPS.iter())
+            .chain(crate::step_a2bii::STEPS.iter())
+            .collect();
+        for (index, definition) in definitions.iter().enumerate() {
+            assert!(
+                !definitions[index + 1..]
+                    .iter()
+                    .any(|other| other.noun == definition.noun && other.verb == definition.verb),
+                "duplicate {}",
+                definition.name()
+            );
         }
     }
 
