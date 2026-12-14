@@ -79,7 +79,7 @@ functions. The snapshot row counts the two constructor helpers’ call sites.
   uses the sorted Python writer. The frozen launcher and the Rust CLI compare
   the exception class and message after the traceback heading.
 
-## S2 shadow write replay
+## Writes and rollback
 
 `status`, `next`, `preflight-accept` and `check` are read-only. Preflight
 inspects generator availability and page replaceability. Freshness checking verifies the stamped file digest and page digest from the saved bytes.
@@ -100,6 +100,12 @@ retaining its bytes. The roadmap stamp hashes the bytes outside the marker line,
 and publication keeps the marker’s original LF or EOF terminator. For replay,
 compare the resulting bytes and permission bits as well as output and exit status.
 
+The shared process runner omits filenames for resource errnos 11, 12, 23 and
+24, which commonly originate in the parent. Since Rust does not expose whether
+the child reported an error, a child-side error with one of these errnos can
+instead lose its filename. The shared `DIV-SPAWN-PARENT-FILENAME` record
+predates this narrowing and describes the former direction of the ambiguity.
+
 ## Registered divergences
 
 | ID | BK2 cases | Difference |
@@ -108,7 +114,7 @@ compare the resulting bytes and permission bits as well as output and exit statu
 | `DIV-LONE-SURROGATE` | `cli-declaration-surrogate` | The Rust JSON reader refuses a lone surrogate before declaration inspection. |
 | `DIV-NESTING` | `cli-declaration-nesting` | The Rust JSON reader returns its explicit depth refusal. |
 | `DIV-NONUTF8-ARGV` | `cli-nonutf8-argv` | Rust refuses the argument before parsing. |
-| `DIV-SPAWN-PARENT-FILENAME` | `generator-parent-spawn-error` | In the injected parent-side OSError, Rust’s process seam appends the program name. |
+| `DIV-BK2-SPAWN-CHILD-FILENAME` | `generator-child-spawn-error` | A child-side resource error loses the filename because the spawn API does not expose its origin. |
 
 ## Evidence
 

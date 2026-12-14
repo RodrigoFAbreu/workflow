@@ -66,6 +66,21 @@ def main():
             return status, detail
 
         subprocess.run(cargo, cwd=workspace, check=True)
+        if not selected:
+            path = workspace / "crates/workflow-core/src" / C
+            source = path.read_text()
+            old = "restore(seams.temp, &file_path, Some(&file))?;\n            restore(seams.temp, &page_path, page.as_ref())?;"
+            new = "restore(seams.temp, &page_path, page.as_ref())?;\n            restore(seams.temp, &file_path, Some(&file))?;"
+            assert source.count(old) == 2
+            path.write_text(source.replace(old, new))
+            try:
+                test = subprocess.run(["cargo", "test", "--locked", "-q", "-p", "workflow-core", "--lib", "accept_restores_backlog_before_page_when_both_fail"], cwd=workspace, capture_output=True, text=True)
+                result = {"status": "killed" if test.returncode and "assertion `left == right` failed" in (test.stdout + test.stderr) else "survived", "case": "accept_restores_backlog_before_page_when_both_fail"}
+            finally:
+                path.write_text(source)
+            report["restore-order"] = result
+            print("restore-order", result["status"], flush=True)
+            target.write_text(json.dumps(report, indent=2) + "\n")
         for label, src, old, new, case in MUTANTS:
             if selected and label not in selected:
                 continue

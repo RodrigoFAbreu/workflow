@@ -14,6 +14,10 @@ cases = ["bk2-cli-declaration-nesting"]
 id = "DIV-NONUTF8-ARGV"
 cases = ["bk2-cli-nonutf8-argv"]
 
-[[extend]]
-id = "DIV-SPAWN-PARENT-FILENAME"
-cases = ["bk2-generator-parent-spawn-error"]
+
+[[defect]]
+id = "DIV-BK2-SPAWN-CHILD-FILENAME"
+kind = "divergence"
+description = "D-007: Rust spawn does not identify whether resource errnos arose in the parent or child. For errno 11, 12, 23 or 24 it omits the filename, including when a child exec error would name the program in Python."
+link = ""
+cases = ["bk2-generator-child-spawn-error"]

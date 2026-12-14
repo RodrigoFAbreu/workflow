@@ -168,6 +168,8 @@ pub fn dispatch(
             let timeout = args.opt(usize::MAX, "timeout") == Some(&Value::Bool(true));
             let parent_spawn_error =
                 args.opt(usize::MAX, "parent_spawn_error") == Some(&Value::Bool(true));
+            let child_spawn_error =
+                args.opt(usize::MAX, "child_spawn_error") == Some(&Value::Bool(true));
             declaration(root)
                 .and_then(|d| {
                     let (raw, _, _) = read_backlog(root, &d)?;
@@ -179,11 +181,12 @@ pub fn dispatch(
                                 [("WORKFLOW_BACKLOG_SHA256".into(), sha256_hex(&raw))]
                             );
                             Err(RunFailure::TimedOut)
-                        } else if parent_spawn_error {
-                            Err(RunFailure::Spawn(crate::git::SpawnError {
-                                errno: 24,
-                                filename_repr: crate::pyfmt::py_repr_str(program),
-                            }))
+                        } else if parent_spawn_error || child_spawn_error {
+                            Err(crate::git::spawn_error(
+                                std::path::Path::new(program),
+                                cmd,
+                                &std::io::Error::from_raw_os_error(24),
+                            ))
                         } else {
                             SystemGit::with_program(program).run(cmd)
                         }
