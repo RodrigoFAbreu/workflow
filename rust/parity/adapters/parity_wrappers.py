@@ -53,3 +53,4 @@ from wrappers.p5d import *  # noqa: F401,F403
 from wrappers.fg1 import *  # noqa: F401,F403
 from wrappers.fg2 import *  # noqa: F401,F403
 from wrappers.rt1 import *  # noqa: F403
+from wrappers.rt2 import *

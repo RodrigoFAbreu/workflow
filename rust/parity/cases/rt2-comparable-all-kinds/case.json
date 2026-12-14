@@ -1,0 +1,42 @@
+{
+  "id": "rt2-comparable-all-kinds",
+  "kind": "function",
+  "description": "all-kinds",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "function": {
+    "python": "parity_wrappers.rt2_comparable",
+    "rust_op": "rt2.comparable",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "item",
+    [
+      {
+        "kind": "dir"
+      },
+      {
+        "kind": "file",
+        "path": "a",
+        "size": 3,
+        "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "ctime_ns": 33
+      },
+      {
+        "kind": "symlink",
+        "path": "link",
+        "target": "a",
+        "mtime_ns": -5
+      },
+      {
+        "kind": "file",
+        "path": {
+          "hex": "ff"
+        }
+      }
+    ]
+  ]
+}

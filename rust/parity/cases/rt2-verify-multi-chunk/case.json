@@ -1,0 +1,30 @@
+{
+  "id": "rt2-verify-multi-chunk",
+  "kind": "function",
+  "description": "multi-chunk",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "function": {
+    "python": "parity_wrappers.rt2_verify",
+    "rust_op": "rt2.verify",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "records": [
+        {
+          "kind": "dir"
+        },
+        {
+          "kind": "file",
+          "path": "a",
+          "size": 1048577,
+          "sha256": "154b8ed3c2383ce429058768595935faf7851b5c38db2b1732594be1d88bc05a"
+        }
+      ]
+    }
+  ]
+}
