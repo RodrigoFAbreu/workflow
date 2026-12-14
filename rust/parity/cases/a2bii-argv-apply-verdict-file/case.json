@@ -1,0 +1,33 @@
+{
+  "id": "a2bii-argv-apply-verdict-file",
+  "kind": "cli",
+  "description": "review apply-check reads the feedback file: --verdict-file is unknown",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "review",
+      "apply-check",
+      "--stage",
+      "plan",
+      "--verdict-file",
+      "v.md"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "review",
+      "apply-check",
+      "--stage",
+      "plan",
+      "--verdict-file",
+      "v.md"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,33 @@
+{
+  "id": "a2bii-argv-ingest-two-stage-word",
+  "kind": "cli",
+  "description": "--two-stage-only admits true and false only",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "review",
+      "ingest-manual",
+      "--stage",
+      "plan",
+      "--two-stage-only",
+      "yes"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "review",
+      "ingest-manual",
+      "--stage",
+      "plan",
+      "--two-stage-only",
+      "yes"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

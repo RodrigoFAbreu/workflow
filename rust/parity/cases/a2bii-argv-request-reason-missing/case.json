@@ -1,0 +1,33 @@
+{
+  "id": "a2bii-argv-request-reason-missing",
+  "kind": "cli",
+  "description": "amendment request needs a reason",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "amendment",
+      "request",
+      "--work-item",
+      "wi",
+      "--confirmation",
+      "I request the amendment of wi"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "amendment",
+      "request",
+      "--work-item",
+      "wi",
+      "--confirmation",
+      "I request the amendment of wi"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
