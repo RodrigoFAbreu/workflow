@@ -16,6 +16,11 @@ use super::{
 const O_NONBLOCK: i32 = 0o4000;
 const O_NOATIME: i32 = 0o1000000;
 
+#[cfg(test)]
+thread_local! {
+    static AFTER_OPEN: std::cell::RefCell<Option<Box<dyn FnOnce(&mut File)>>> = std::cell::RefCell::new(None);
+}
+
 pub(super) enum OpenKind {
     File,
     Archive,
@@ -246,6 +251,12 @@ impl<W: Write> Walker<'_, W> {
         {
             return Err(changed(&path, "changed after the folder was listed"));
         }
+        #[cfg(test)]
+        AFTER_OPEN.with(|hook| {
+            if let Some(hook) = hook.borrow_mut().take() {
+                hook(&mut fd);
+            }
+        });
         let mut rec = record(path.clone(), Kind::File, &opened, None);
         let mut source = Hashing::new(&mut fd, rec.size);
         let mut extra = [0];
@@ -377,6 +388,71 @@ pub(super) fn walk<W: Write>(
 mod tests {
     use super::*;
     use crate::testdir::TestDir;
+
+    #[test]
+    fn both_walks_detect_changes_and_source_read_errors_after_open() {
+        for pack in [false, true] {
+            for mode in ["short", "growth", "read-error"] {
+                let root = TestDir::new("rt2-read-fault");
+                let item = root.join("item");
+                fs::create_dir(&item).unwrap();
+                let path = item.join("member");
+                fs::write(&path, b"abc").unwrap();
+                let changed_path = path.clone();
+                let replacement = item.clone();
+                AFTER_OPEN.with(|hook| {
+                    *hook.borrow_mut() = Some(Box::new(move |fd| match mode {
+                        "short" => fs::write(changed_path, b"a").unwrap(),
+                        "growth" => fs::write(changed_path, b"abcd").unwrap(),
+                        _ => *fd = File::open(replacement).unwrap(),
+                    }))
+                });
+                let dir = File::open(root.as_ref()).unwrap();
+                let result = if pack {
+                    super::super::pack(&dir, OsStr::new("item"), &mut TarWriter::new(io::sink()))
+                } else {
+                    super::super::hash_folder(&dir, OsStr::new("item"))
+                };
+                let error = result.unwrap_err();
+                if mode == "read-error" {
+                    assert!(matches!(&error, Error::Refused(e) if e.code == "unreadable"));
+                    assert_eq!(error.to_string(), "member cannot be read (Is a directory)");
+                } else {
+                    assert!(matches!(&error, Error::Refused(e) if e.code == "folder_changed"));
+                    assert_eq!(error.to_string(), "member changed size while it was read");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn pack_keeps_tar_output_errors_distinct_from_source_errors() {
+        struct FailingOutput(usize);
+        impl Write for FailingOutput {
+            fn write(&mut self, data: &[u8]) -> io::Result<usize> {
+                if self.0 >= 1 {
+                    return Err(io::Error::other("output failed"));
+                }
+                let count = data.len().min(1 - self.0);
+                self.0 += count;
+                Ok(count)
+            }
+            fn flush(&mut self) -> io::Result<()> {
+                Ok(())
+            }
+        }
+        let root = TestDir::new("rt2-output-fault");
+        fs::create_dir(root.join("item")).unwrap();
+        fs::write(root.join("item/member"), vec![b'a'; 12000]).unwrap();
+        let dir = File::open(root.as_ref()).unwrap();
+        let error = super::super::pack(
+            &dir,
+            OsStr::new("item"),
+            &mut TarWriter::new(FailingOutput(0)),
+        )
+        .unwrap_err();
+        assert!(matches!(error, Error::Io(ref e) if e.to_string() == "output failed"));
+    }
 
     #[test]
     fn both_walks_refuse_a_file_changed_after_listing() {
