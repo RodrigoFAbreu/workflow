@@ -155,6 +155,12 @@ def guard():
         repo["unstaged"] = {STATE: simple_state(item)}
         put(helper, scenario, [".", "wi", "{{sha:HEAD}}", "older", "1", "{{sha:c0}}"], repo=repo)
         if scenario == "verified":
+            refusal_repo = deepcopy(repo)
+            declaration = json.loads(refusal_repo["commits"][1]["files"][ARTIFACTS])
+            declaration["implementation_stage"]["protected_paths"]["src/float.py"] = 1.5
+            refusal_repo["unstaged"][ARTIFACTS] = json.dumps(declaration)
+            put(helper, "verification-float", [".", "wi", "{{sha:HEAD}}", "older", "1", "{{sha:c0}}"],
+                repo=refusal_repo, defect="DIV-FLOAT")
             put(helper, "verified-fresh-step",
                 [".", "wi", "{{sha:HEAD}}", "{{sha:p}}", "0", "{{sha:c0}}"], repo=repo)
     for scenario, state in [("no-state", None), ("bad-json", "{"), ("bad-work-items", '{"work_items":[]}'),
@@ -245,8 +251,10 @@ def amendments():
         repo["unstaged"]["docs/plan.md"] = "# Plan (Revision 3)\n\nNew content\n"
         put(helper, scenario, args, repo=repo, files=file_set)
     null_base = plan_repo(amendment_history=[{"amendment_id": "a1"}], amendment_base_commit=None)
-    null_base["unstaged"][ARTIFACTS] = "{"
-    put(helper, "null-base-malformed-declaration", args, repo=null_base, files=manifest)
+    declaration = json.loads(null_base["commits"][1]["files"][ARTIFACTS])
+    declaration["plan_stage"]["protected_paths"].append(17)
+    null_base["unstaged"][ARTIFACTS] = json.dumps(declaration)
+    put(helper, "null-base-mixed-paths", args, repo=null_base, files=manifest)
     repo = plan_repo(amendment_history=[{"amendment_id": "a1"}], amendment_base_commit="HEAD~1")
     previous = repo["commits"][1]["files"]
     declaration = json.loads(previous[ARTIFACTS])

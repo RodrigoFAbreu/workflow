@@ -376,21 +376,9 @@ fn plan_amendment_diff(git: &dyn GitRunner, args: &[OsString]) -> Result<Output>
     let metadata = resolve_plan_stage_metadata(git, root, item_id, None)?;
     let base = py_subscript(item, "amendment_base_commit")?;
     let artifacts = artifacts_path_for_work_item(item_id)?;
-    let base_arg = if base.is_null() {
-        None
-    } else {
-        Some(base.as_str().ok_or_else(|| {
-            Error::builtin(
-                "TypeError",
-                format!(
-                    "expected str, bytes or os.PathLike object, not {}",
-                    crate::pyfmt::py_type_name(base)
-                ),
-            )
-        })?)
-    };
+    let base_classification = (!base.is_null()).then(|| py_str_value(base));
     let mut protected = metadata.protected_paths;
-    match load_plan_stage_classification(git, root, &artifacts, base_arg) {
+    match load_plan_stage_classification(git, root, &artifacts, base_classification.as_deref()) {
         Ok(classification) => protected = classification.protected.union(&protected),
         Err(error)
             if is_a(
@@ -399,6 +387,10 @@ fn plan_amendment_diff(git: &dyn GitRunner, args: &[OsString]) -> Result<Output>
             ) => {}
         Err(error) => return Err(error),
     }
+    let protected = protected.union(&frozenset_of(&Value::Array(vec![Value::String(
+        artifacts,
+    )]))?);
+    let paths = sorted_paths(&protected)?;
     let base_text = base.as_str().ok_or_else(|| {
         Error::builtin(
             "TypeError",
@@ -408,10 +400,6 @@ fn plan_amendment_diff(git: &dyn GitRunner, args: &[OsString]) -> Result<Output>
             ),
         )
     })?;
-    let protected = protected.union(&frozenset_of(&Value::Array(vec![Value::String(
-        artifacts,
-    )]))?);
-    let paths = sorted_paths(&protected)?;
     let mut command = vec![
         "git",
         "--literal-pathspecs",
