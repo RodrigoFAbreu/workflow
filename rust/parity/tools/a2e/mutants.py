@@ -40,6 +40,15 @@ MUTANTS = [
      'let _ = trailer;', "finish-policy"),
     ("forget-staged-completion", "if staged.as_ref().is_ok_and(|text| {",
      "if false && staged.as_ref().is_ok_and(|text| {", "finish-reentry"),
+    ("commit-whole-finish-index", "&git,\n            ctx.seams.temp,",
+     "ctx.seams.git,\n            ctx.seams.temp,", "finish-foreign-index"),
+    ("ignore-malformed-committed-state", 'let items = py_get(&head, "work_items")?.unwrap_or(&empty);',
+     'let items = head.get("work_items").unwrap_or(&empty);', "finish-head-nonobject"),
+    ("ignore-malformed-approval", 'py_get(approval, "status")?.cloned().unwrap_or(Value::Null)',
+     'approval["status"].clone()', "evidence-malformed-approval"),
+    ("overwrite-conflicting-staged-state", 'if !git(\n        ctx,\n        &["git", "diff", "--name-only", "--cached", "HEAD", "--", path],',
+     'if false && !git(\n        ctx,\n        &["git", "diff", "--name-only", "--cached", "HEAD", "--", path],',
+     "finish-cleared-active-dirty-index"),
 ]
 
 

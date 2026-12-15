@@ -179,6 +179,10 @@ def functional(g, repo):
     consume = ["functional", "consume"]
     observed = provenance(repo, ["wi/1/" + blob(CHECKLIST)])
     c("evidence-current", "The live checklist equals the first-parent evidence blob", evidence, observed)
+    c("evidence-malformed-approval", "A truthy non-object approval fails after evidence matches",
+      evidence, item(observed, technical_approval="CURRENT"))
+    c("evidence-falsy-approval", "A falsy non-object approval reports a null status",
+      evidence, item(observed, technical_approval=""))
     c("evidence-stale-approval", "A STALE technical approval is reported", evidence,
       provenance(item(repo, technical_approval={"status": "STALE"}), ["wi/1/" + blob(CHECKLIST)]))
     c("evidence-missing", "The current round has no checklist evidence", evidence, repo)
@@ -334,6 +338,11 @@ def acceptance(g, cases, repo):
     c("finish-cleared-active", "Commits the pointer cleared by the completion transition", FINISH, cleared)
     c("finish-cleared-active-scoped", "Commits the cleared pointer while excluding another item's state",
       FINISH, extra_item(cleared, "other", phase="PLANNING"))
+    conflicting = extra_item(repo, "other", phase="PLANNING")
+    conflict = copy.deepcopy(cleared)
+    conflict["staged"] = {WSJ: a2a.working(conflicting, WSJ)}
+    c("finish-cleared-active-dirty-index", "A conflicting staged state survives the refusal",
+      FINISH, conflict)
     c("finish-no-policy-record", "Missing policy satisfaction cannot supply a policy trailer",
       FINISH + ["--policy", "true"], terminal)
     c("finish-backlog-refuses", "A backlog refusal leaves completion available to finish",
@@ -342,9 +351,22 @@ def acceptance(g, cases, repo):
     detailed = put(detailed, DISPOSITIONS, findings["kwargs"]["setup"][0]["text"])
     detailed = put(put(detailed, MILESTONE, "Accepted.\n"), "docs/copied-plan.md", "Archive copy.\n")
     detailed = extra_item(detailed, "other", phase="PLANNING")
+    for suffix, committed in (("nonobject", []), ("null-items", {"work_items": None})):
+        malformed = backlog_repo(cases, detailed)
+        a2a.add_commit(malformed, WSJ, j(committed), "malformed committed state\n")
+        c("finish-head-" + suffix, "Malformed committed state fails before backlog and findings writes",
+          FINISH + ["--stage-path", MILESTONE], malformed)
     c("finish-scoped", "Stages findings and named documents with only the target item's state",
       FINISH + ["--stage-path", MILESTONE, "--stage-path", "docs/copied-plan.md",
                 "--attribution", "Co-Authored-By: Reviewer <r@example.invalid>"], detailed)
+    foreign = copy.deepcopy(detailed)
+    a2a.edit_state(foreign, lambda state: state.update(active_work_item_id=None))
+    foreign["staged"] = {"README.md": "Unrelated staged edit.\n",
+                         "foreign.txt": "Unrelated new file.\n"}
+    foreign["unstaged"]["README.md"] = "Unrelated unstaged edit.\n"
+    c("finish-foreign-index", "Only completion paths enter the commit and foreign entries stay staged",
+      FINISH + ["--stage-path", MILESTONE, "--stage-path", "docs/copied-plan.md"], foreign,
+      defect="DIV-OQ1-A2E-FINISH-INDEX")
     c("finish-backlog", "Declared backlog paths are committed along with completion",
       FINISH + ["--release", "v2.3"], backlog_repo(cases, terminal))
     c("finish-child", "Child completion skips backlog writes", FINISH,

@@ -15,7 +15,10 @@ use crate::fingerprint_io::{
 };
 use crate::forge::{DefaultRun, Forge, SystemEnviron};
 use crate::gate_policy_history::Gp;
-use crate::git::{run_text, run_with_input, GitEnv, GitRunner, SystemGit};
+use crate::git::{
+    run_bytes, run_text, run_with_input, GitCommand, GitEnv, GitOutput, GitRunner, RunFailure,
+    SystemGit,
+};
 use crate::git_state::{
     blob_mode_and_sha_at_commit, read_json_at_commit_or_empty, scoped_state_from, Scope,
 };
@@ -41,9 +44,9 @@ use crate::pure_state::gate_reach::milestone_complete_gate_reachable;
 use crate::pure_state::policy_records::{
     create_remediation_child_work_item, mark_pr_key_applied, RemediationChild,
 };
+use crate::pyfmt::ops::{py_get, py_subscript};
 use crate::pyfmt::os::{path_text, py_exists};
-use crate::pyfmt::py_str_value;
-use crate::pyfmt::py_strip;
+use crate::pyfmt::{py_str_value, py_strip, py_truthy};
 use crate::step_cli::{refusal, refusal_with, Ctx, Done, Opt, StepDef, StepError};
 use crate::step_txn::{commit_argv, with_locks};
 
@@ -124,7 +127,7 @@ fn legacy_adopt(ctx: &mut Ctx<'_>) -> S<Done> {
 
 fn checklist_evidence(ctx: &Ctx<'_>) -> S<Option<(String, String)>> {
     let item = ctx.work_item();
-    let base = crate::pyfmt::ops::py_subscript(item, "base_commit")?;
+    let base = py_subscript(item, "base_commit")?;
     Ok(discover_current_functional_checklist_evidence(
         ctx.seams.git,
         &ctx.repo_root,
@@ -168,6 +171,12 @@ fn functional_evidence(ctx: &mut Ctx<'_>) -> S<Done> {
             Some(json!({"recorded_blob": recorded, "live_blob": live})),
         ));
     }
+    let approval = &item["technical_approval"];
+    let approval_status = if py_truthy(approval) {
+        py_get(approval, "status")?.cloned().unwrap_or(Value::Null)
+    } else {
+        Value::Null
+    };
     Ok(done(
         "evidence",
         vec![
@@ -177,10 +186,7 @@ fn functional_evidence(ctx: &mut Ctx<'_>) -> S<Done> {
             ("evidence", json!({"commit_sha": commit, "blob": recorded})),
             ("live_blob", json!(live)),
             ("blob_matches", json!(true)),
-            (
-                "technical_approval_status",
-                item["technical_approval"]["status"].clone(),
-            ),
+            ("technical_approval_status", approval_status),
         ],
     ))
 }
@@ -665,12 +671,123 @@ fn stage_completion(ctx: &Ctx<'_>, head: &Value, scope: &Scope) -> S<()> {
     Ok(())
 }
 
+struct CompletionIndex<'a> {
+    git: &'a dyn GitRunner,
+    index: &'a Path,
+}
+
+impl GitRunner for CompletionIndex<'_> {
+    fn run(&self, cmd: &GitCommand) -> Result<GitOutput, RunFailure> {
+        let mut cmd = cmd.clone();
+        cmd.env_set
+            .push(("GIT_INDEX_FILE".into(), path_text(self.index)));
+        self.git.run(&cmd)
+    }
+}
+
+fn commit_completion(ctx: &Ctx<'_>, paths: &[String], argv: &[String]) -> S<String> {
+    let root = &ctx.repo_root;
+    let index = git(
+        ctx,
+        &[
+            "git",
+            "rev-parse",
+            "--path-format=absolute",
+            "--git-path",
+            "index",
+        ],
+    )?;
+    let index = Path::new(index.strip_suffix('\n').unwrap_or(&index));
+    let (temporary, file) = ctx
+        .seams
+        .temp
+        .make_file(index.parent(), ".accept-finish-", ".index")
+        .map_err(|error| crate::pyfmt::os::oserror(&error, None, None))?;
+    drop(file);
+    let result = (|| {
+        // Start from the staged blobs, including the scoped state. Hooks see only the
+        // completion index, and a failed commit leaves the real index available for retry.
+        std::fs::copy(index, &temporary)
+            .map_err(|error| crate::pyfmt::os::oserror(&error, Some(index), Some(&temporary)))?;
+        let git = CompletionIndex {
+            git: ctx.seams.git,
+            index: &temporary,
+        };
+        let diff_args = [
+            "git",
+            "--literal-pathspecs",
+            "diff",
+            "--cached",
+            "--raw",
+            "--no-abbrev",
+            "--no-renames",
+            "--ignore-submodules=none",
+            "-z",
+            "--",
+        ];
+        let diff = |args: &[&str]| run_bytes(&git, args, root, GitEnv::LiteralPathspec, None);
+        let mut scoped_args = diff_args.to_vec();
+        scoped_args.extend(paths.iter().map(String::as_str));
+        let scoped = diff(&scoped_args)?;
+        if diff(&diff_args)? != scoped {
+            let source = match head_sha(&git, root) {
+                Ok(head) => head,
+                Err(_) => py_strip(&run_with_input(
+                    &git,
+                    &["git", "hash-object", "-t", "tree", "-w", "--stdin"],
+                    root,
+                    b"",
+                )?)
+                .to_owned(),
+            };
+            let excluded: Vec<_> = paths
+                .iter()
+                .map(|path| format!(":(exclude,literal){path}"))
+                .collect();
+            let mut restore = vec![
+                "git",
+                "--no-literal-pathspecs",
+                "restore",
+                "--source",
+                &source,
+                "--staged",
+                "--ignore-skip-worktree-bits",
+                "--",
+                ".",
+            ];
+            restore.extend(excluded.iter().map(String::as_str));
+            run_text(&git, &restore, root, GitEnv::LiteralPathspec)?;
+            if diff(&diff_args)? != scoped {
+                return Err(crate::errors::WorkflowError::builtin(
+                    "RuntimeError",
+                    "could not isolate staged acceptance completion paths",
+                )
+                .into());
+            }
+        }
+        with_locks(
+            &git,
+            ctx.seams.temp,
+            root,
+            None,
+            |txn| Ok(txn.commit(argv)?),
+        )
+    })();
+    let _ = std::fs::remove_file(temporary);
+    result
+}
+
 fn accept_finish(ctx: &mut Ctx<'_>) -> S<Done> {
     let root = &ctx.repo_root;
     let id = &ctx.work_item_id;
     let scope = Scope::WorkItem(id.clone());
     let head = read_json_at_commit_or_empty(ctx.seams.git, root, "HEAD", DEFAULT_STATE_PATH)?;
-    if ctx.work_item()["phase"] != COMPLETE || head["work_items"][id]["phase"] == COMPLETE {
+    if ctx.work_item()["phase"] != COMPLETE || {
+        let empty = Value::Object(Default::default());
+        let items = py_get(&head, "work_items")?.unwrap_or(&empty);
+        let item = py_get(items, id)?.unwrap_or(&empty);
+        py_get(item, "phase")?.is_some_and(|phase| phase == COMPLETE)
+    } {
         return Err(refusal(
             "NoPendingAcceptance",
             format!("{id} has no uncommitted {COMPLETE} transition"),
@@ -713,16 +830,14 @@ fn accept_finish(ctx: &mut Ctx<'_>) -> S<Done> {
         &ctx.opts.all("--attribution"),
         &trailers,
     );
-    let sha = with_locks(ctx.seams.git, ctx.seams.temp, root, None, |txn| {
-        if !paths.is_empty() {
-            let mut add = vec!["git", "--literal-pathspecs", "add", "--"];
-            add.extend(paths.iter().map(String::as_str));
-            git(ctx, &add)?;
-        }
-        stage_completion(ctx, &head, &scope)?;
-        Ok(txn.commit(&argv)?)
-    })?;
+    if !paths.is_empty() {
+        let mut add = vec!["git", "--literal-pathspecs", "add", "--"];
+        add.extend(paths.iter().map(String::as_str));
+        git(ctx, &add)?;
+    }
+    stage_completion(ctx, &head, &scope)?;
     paths.insert(0, DEFAULT_STATE_PATH.into());
+    let sha = commit_completion(ctx, &paths, &argv)?;
     Ok(Done {
         result: "finished",
         fields: vec![
