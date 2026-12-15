@@ -224,12 +224,12 @@ pub struct StepSeams<'a> {
     pub temp: &'a dyn TempRoot,
     pub clock: &'a dyn Clock,
     pub cache: &'a GpCache,
-    pub acceptance_forge: Option<crate::git_transitions_5f_policy::PrForge<'a>>,
 }
 
 /// The run of one step.
 pub struct Ctx<'a> {
     pub seams: &'a StepSeams<'a>,
+    pub(crate) acceptance_forge: Option<crate::git_transitions_5f_policy::PrForge<'a>>,
     pub repo_root: PathBuf,
     pub now: String,
     pub opts: Opts,
@@ -635,6 +635,15 @@ fn classify(e: &Error) -> (String, String, Option<String>, i32) {
 /// Run one step call: `args` are the arguments after the program name, `cwd` the working
 /// directory (`None` when it was removed).
 pub fn run(seams: &StepSeams<'_>, args: Vec<OsString>, cwd: Option<&Path>) -> StepOutcome {
+    run_with_acceptance_forge(seams, args, cwd, None)
+}
+
+pub(crate) fn run_with_acceptance_forge<'a>(
+    seams: &'a StepSeams<'a>,
+    args: Vec<OsString>,
+    cwd: Option<&Path>,
+    acceptance_forge: Option<crate::git_transitions_5f_policy::PrForge<'a>>,
+) -> StepOutcome {
     let call = match parse(args) {
         Ok(call) => call,
         Err(inv) => return invalid_outcome(inv.step, &inv.message),
@@ -655,6 +664,7 @@ pub fn run(seams: &StepSeams<'_>, args: Vec<OsString>, cwd: Option<&Path>) -> St
             };
             let mut ctx = Ctx {
                 seams,
+                acceptance_forge,
                 repo_root: root,
                 now,
                 opts: call.opts.clone(),

@@ -518,9 +518,7 @@ fn accept_preflight(ctx: &mut Ctx<'_>) -> S<Done> {
     let pr = assert_human_acceptance_pr_approved(
         Gp::new(ctx.seams.git, ctx.seams.cache),
         ctx.seams.temp,
-        ctx.seams
-            .acceptance_forge
-            .unwrap_or_else(|| pr_forge(&forge)),
+        ctx.acceptance_forge.unwrap_or_else(|| pr_forge(&forge)),
         &ctx.repo_root,
         &json!(id),
         &json!(ctx.now),
@@ -581,10 +579,7 @@ fn gate_satisfy(ctx: &mut Ctx<'_>) -> S<Done> {
         AcceptanceSeams {
             cx: Gp::new(ctx.seams.git, ctx.seams.cache),
             temp: ctx.seams.temp,
-            pr: ctx
-                .seams
-                .acceptance_forge
-                .unwrap_or_else(|| pr_forge(&forge)),
+            pr: ctx.acceptance_forge.unwrap_or_else(|| pr_forge(&forge)),
             obligations: obligations(ctx, &python, &warn),
         },
         &ctx.repo_root,
@@ -881,19 +876,19 @@ pub fn run_forge_fixture(
                 .to_owned(),
         })
     };
-    crate::step_cli::run(
+    crate::step_cli::run_with_acceptance_forge(
         &crate::step_cli::StepSeams {
             git: &git,
             temp: &temp,
             clock: &crate::clock::SystemClock,
             cache: &cache,
-            acceptance_forge: Some(PrForge {
-                forge: &forge,
-                run: &run,
-                resolve: Some(&resolve),
-            }),
         },
         args,
         cwd,
+        Some(PrForge {
+            forge: &forge,
+            run: &run,
+            resolve: Some(&resolve),
+        }),
     )
 }
