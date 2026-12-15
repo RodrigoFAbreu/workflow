@@ -224,6 +224,7 @@ pub struct StepSeams<'a> {
     pub temp: &'a dyn TempRoot,
     pub clock: &'a dyn Clock,
     pub cache: &'a GpCache,
+    pub acceptance_forge: Option<crate::git_transitions_5f_policy::PrForge<'a>>,
 }
 
 /// The run of one step.
@@ -260,17 +261,26 @@ impl StepDef {
     }
 }
 
-/// Every step of this build, slice by slice.
-pub fn steps() -> Vec<&'static StepDef> {
+fn definitions() -> impl DoubleEndedIterator<Item = &'static StepDef> {
     crate::step_a2a::STEPS
         .iter()
         .chain(crate::step_a2b::STEPS.iter())
         .chain(crate::step_a2bii::STEPS.iter())
+        .chain(crate::step_a2e::STEPS.iter())
+}
+
+/// The effective definitions of this build, in registration order.
+pub fn steps() -> Vec<&'static StepDef> {
+    definitions()
+        .filter(|definition| {
+            find_step(definition.noun, definition.verb)
+                .is_some_and(|winner| std::ptr::eq(*definition, winner))
+        })
         .collect()
 }
 
 fn find_step(noun: &str, verb: &str) -> Option<&'static StepDef> {
-    find_step_in(steps().into_iter(), noun, verb)
+    find_step_in(definitions(), noun, verb)
 }
 
 fn find_step_in<'a>(
@@ -508,7 +518,11 @@ fn resolve_work_item(ctx: &mut Ctx<'_>) -> Result<(), StepError> {
             format!("{DEFAULT_STATE_PATH} is not an object holding a work_items object"),
         ));
     }
-    let (id, source) = match ctx.opts.get("--work-item") {
+    let (id, source) = match ctx
+        .opts
+        .get("--work-item")
+        .or_else(|| ctx.opts.get("--parent"))
+    {
         Some(given) => (given.to_owned(), "argument"),
         None => match state.get("active_work_item_id") {
             None | Some(Value::Null) => {
@@ -790,21 +804,19 @@ mod tests {
     }
 
     #[test]
-    fn existing_definitions_have_no_dispatch_collisions() {
-        let definitions: Vec<_> = crate::step_a2a::STEPS
+    fn only_a2e_overrides_a_registered_step() {
+        let definitions: Vec<_> = definitions().collect();
+        let duplicates: Vec<_> = definitions
             .iter()
-            .chain(crate::step_a2b::STEPS.iter())
-            .chain(crate::step_a2bii::STEPS.iter())
-            .collect();
-        for (index, definition) in definitions.iter().enumerate() {
-            assert!(
-                !definitions[index + 1..]
+            .enumerate()
+            .filter(|(index, definition)| {
+                definitions[index + 1..]
                     .iter()
-                    .any(|other| other.noun == definition.noun && other.verb == definition.verb),
-                "duplicate {}",
-                definition.name()
-            );
-        }
+                    .any(|later| later.noun == definition.noun && later.verb == definition.verb)
+            })
+            .map(|(_, definition)| (definition.noun, definition.verb))
+            .collect();
+        assert_eq!(duplicates, [crate::step_a2e::OVERRIDE]);
     }
 
     #[test]

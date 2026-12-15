@@ -23,6 +23,7 @@ pub(crate) fn run(args: Vec<OsString>, cwd: Option<&Path>) -> Outcome {
         temp: &SystemTempRoot,
         clock: &SystemClock,
         cache: &cache,
+        acceptance_forge: None,
     };
     let out = run_step(&seams, args, cwd);
     Outcome {
