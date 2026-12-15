@@ -117,6 +117,7 @@ fn title_len(value: &Value) -> Result<usize, WorkflowError> {
 }
 
 fn number_in_range(value: &Value, max: u64) -> Result<bool, WorkflowError> {
+    // The JSON reader rejects floats before this point (DIV-FLOAT).
     match crate::pyfmt::py_int(value) {
         Some((negative, digits)) => {
             Ok(!negative && digits.parse::<u64>().is_ok_and(|n| (1..=max).contains(&n)))

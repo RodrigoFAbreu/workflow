@@ -1,0 +1,49 @@
+{
+  "id": "bk1-probe-x-edit-line-zero",
+  "kind": "function",
+  "description": "bk1-probe-x-edit-line-zero",
+  "function": {
+    "python": "parity_wrappers.bk1_edit",
+    "rust_op": "bk1.edit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "version: 1\nitems:\n  - id: a\n    title: T\n    status: idea\n    order: 1\n",
+    "a",
+    "next"
+  ],
+  "kwargs": {
+    "parsed": [
+      {
+        "version": 1,
+        "items": [
+          {
+            "id": "a",
+            "title": "T",
+            "status": "idea",
+            "order": 1
+          }
+        ]
+      },
+      {
+        "version": 1,
+        "items": 2,
+        "item": [
+          {
+            "_item": 3,
+            "id": 3,
+            "title": 4,
+            "status": 0,
+            "order": 6
+          }
+        ]
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "defect": "DIV-BK1-NONPARSER"
+}

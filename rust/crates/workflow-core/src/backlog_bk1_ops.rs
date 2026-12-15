@@ -89,7 +89,20 @@ pub fn dispatch(
             } else {
                 backlog::path_problem(root, rel)
             };
-            Ok(problem.map_or(Frame::Json(Value::Null), Frame::Str))
+            // The lexical refusals precede lstat. A NUL in the root reaches
+            // Python's lstat only when none of those refusals applied.
+            if args.opt(usize::MAX, "unlisted") != Some(&Value::Bool(true))
+                && root.as_os_str().as_encoded_bytes().contains(&0)
+                && problem
+                    .as_deref()
+                    .is_some_and(|p| p.starts_with("the path cannot be inspected ("))
+            {
+                Ok(Frame::Exception(
+                    "ValueError: lstat: embedded null character in path".into(),
+                ))
+            } else {
+                Ok(problem.map_or(Frame::Json(Value::Null), Frame::Str))
+            }
         }
         "bk1.validate" => backlog::validate_backlog(
             args.raw(0, "data")?,
@@ -121,8 +134,8 @@ pub fn dispatch(
             let text = args.string(0, "text")?;
             let supplied = args.opt(usize::MAX, "parsed");
             let parsed = match supplied {
-                Some(parsed) => Ok((parsed[0].clone(), parsed[1].clone())),
-                None => backlog::parse_backlog(text),
+                Some(parsed) if !parsed.is_null() => Ok((parsed[0].clone(), parsed[1].clone())),
+                _ => backlog::parse_backlog(text),
             };
             match parsed {
                 Ok((data, lines)) => backlog::set_status_text(
