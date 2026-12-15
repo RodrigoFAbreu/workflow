@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "active_work_item_id": null,
+  "work_items": {
+    "wi": {
+      "work_item_type": "process",
+      "work_item_kind": "process",
+      "work_item_id": "wi",
+      "base_commit": "c70cfc202d5b3c3ebae58e32aa7f4af1a479c343",
+      "registry_path": "docs/ai-workflow/registry/wi-registry.json",
+      "technical_approval": {
+        "status": "CURRENT",
+        "basis": "EXTERNAL_APPROVE",
+        "approved_review_content_id": "62f691168865cb8c5b8b39d069729871604480bec13f3811a844ac7784ad3499",
+        "review_content_manifest": [
+          {
+            "path": "docs/ai-workflow/registry/wi-artifacts.json",
+            "mode": "100644",
+            "blob": "7bc4f14863f49bc98d9010e242fb5841d9086aa9"
+          },
+          {
+            "path": "scripts/workflow_state.py",
+            "mode": "100644",
+            "blob": "a44ec8b35e0e01262f49d875f96a6c698f7baa81"
+          },
+          {
+            "path": "scripts/workflow_fingerprint.py",
+            "mode": "100644",
+            "blob": "bb85e676373eba70a83060e6d167382ad4869cb1"
+          }
+        ],
+        "reviewed_content_commit": "567cf106c40a1b65f96e57f6f8b924e47b24b8f3",
+        "reviewed_bundle_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "user_confirmation": "confirmed",
+        "legacy_evidence": null,
+        "waived_guarantees": []
+      },
+      "plan_approval": {
+        "status": "CURRENT",
+        "basis": "EXTERNAL_APPROVE",
+        "reviewed_bundle_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "approved_review_content_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "review_content_manifest": [
+          {
+            "path": "docs/ai-workflow/registry/wi-registry.json",
+            "exists": true,
+            "mode": "100644",
+            "blob": "964286a852a5ed62ce5c4c41d89ceceac1b9327b"
+          }
+        ],
+        "reviewed_content_commit": null,
+        "legacy_evidence": null,
+        "waived_guarantees": [],
+        "user_confirmation": "confirmed",
+        "recorded_at": "t"
+      },
+      "phase": "MILESTONE_COMPLETE",
+      "checkpoints": {
+        "CP1": {
+          "status": "COMPLETE"
+        }
+      },
+      "state_revision": 5,
+      "current_checkpoint_id": null,
+      "last_transition": "2026-12-12T00:00:00Z",
+      "completion_obligations_accepted": {
+        "WFO-STATE-SERIALIZATION": {
+          "classification": "PASS",
+          "detail": "ok",
+          "source_commit": "defe594fcf7e2d8478484ace5cafcac9c590d85c",
+          "obligation_content_id": "b9cad3dce1ee4753108f761e1f23e2cebdd4b259d039d28373d7bc18bacf3dd5",
+          "verifier_identity_id": "5fe0d38636e0523556ddb411a8671d96a8c25f849f9d08796f5c39bdc70e4c62",
+          "verifier_entry": "scripts/workflow_state.py",
+          "verifier_source_root": "scripts",
+          "verifier_census": [
+            {
+              "path": "scripts/workflow_state.py",
+              "mode": "100644",
+              "blob": "a44ec8b35e0e01262f49d875f96a6c698f7baa81",
+              "source": "manifest"
+            },
+            {
+              "path": "scripts/workflow_fingerprint.py",
+              "mode": "100644",
+              "blob": "bb85e676373eba70a83060e6d167382ad4869cb1",
+              "source": "manifest"
+            }
+          ],
+          "technical_approval_commit": "defe594fcf7e2d8478484ace5cafcac9c590d85c",
+          "reviewed_content_commit": "567cf106c40a1b65f96e57f6f8b924e47b24b8f3",
+          "approved_review_content_id": "62f691168865cb8c5b8b39d069729871604480bec13f3811a844ac7784ad3499",
+          "base_commit": "c70cfc202d5b3c3ebae58e32aa7f4af1a479c343",
+          "writer_count": 0,
+          "failing_assertions": []
+        }
+      }
+    }
+  }
+}

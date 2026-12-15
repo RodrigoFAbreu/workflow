@@ -264,7 +264,8 @@ def collect_mentions():
 #: `step.py <noun> <verb>`, and the step module calls the frozen functions through these aliases.
 STEPS_DIR = "rust/parity/tools/steps"
 STEP_ENTRY = "tools/steps/step.py"
-STEP_ALIASES = {"ws": "workflow_state", "fp": "workflow_fingerprint", "gp": "workflow_gate_policy"}
+STEP_ALIASES = {"ws": "workflow_state", "fp": "workflow_fingerprint", "gp": "workflow_gate_policy",
+                "backlog": "workflow_backlog"}
 STEP_GLOBALS = ("--repo-root", "--now")
 #: Frozen functions a reference step calls that the Rust step only recomposes (the runner's
 #: `Txn::publish`/`Txn::commit` for `state_transaction` and `_run`, the shared hook body
@@ -311,7 +312,8 @@ def step_functions():
                     and len(node.args) >= 4 and all(isinstance(a, ast.Constant) for a in node.args[:2]) \
                     and isinstance(node.args[3], ast.Name):
                 key = (node.args[0].value, node.args[1].value)
-                out[key] = closure(node.args[3].id, set())
+                # Later definitions can delegate a stage to an earlier definition.
+                out.setdefault(key, set()).update(closure(node.args[3].id, set()))
     return out
 
 
