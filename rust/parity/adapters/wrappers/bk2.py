@@ -83,13 +83,15 @@ def bk2_file(op, path, *, raw=None, mode=None, saved=None, inject=False):
     return _snapshot_obj(_bk._snapshot(path, str(path)))
 
 
-def bk2_run_declared_generator(root, *, timeout=False, parent_spawn_error=False):
+def bk2_run_declared_generator(root, *, timeout=False, parent_spawn_error=False, child_spawn_error=False):
     declaration = _bk.load_declaration(root)
     raw, _, _ = _bk._read_backlog(root, declaration)
-    if timeout or parent_spawn_error:
+    if timeout or parent_spawn_error or child_spawn_error:
         def run(argv, *, cwd, env, shell, capture_output, timeout):
             assert not shell and capture_output and timeout == 120
             assert env["WORKFLOW_BACKLOG_SHA256"] == _bk._sha(raw)
+            if child_spawn_error:
+                raise OSError(_errno.EMFILE, _os.strerror(_errno.EMFILE), argv[0])
             if parent_spawn_error:
                 raise OSError(_errno.EMFILE, _os.strerror(_errno.EMFILE))
             raise _subprocess.TimeoutExpired(argv, timeout)

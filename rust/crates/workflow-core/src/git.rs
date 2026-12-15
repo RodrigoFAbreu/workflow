@@ -196,21 +196,19 @@ impl SpawnError {
 }
 
 impl std::fmt::Display for SpawnError {
-    /// `subprocess` raises `child_exception_type(errno, os.strerror(errno), filename)` for an
-    /// error the child reports (a failing `chdir` or `exec`), so the text is `os.strerror`'s for
-    /// every errno (glibc's wording, as CPython shows it). An error CPython raises in the parent
-    /// (`os.pipe`'s `EMFILE`/`ENFILE`, the fork's `EAGAIN`/`ENOMEM`) carries no filename, while
-    /// this text always names one: `Command::spawn` does not say which side failed, and the errno
-    /// alone does not either (`execve` can fail with each of them). Registered as
-    /// `DIV-SPAWN-PARENT-FILENAME` in `rust/parity/defects/s5h.toml`.
+    /// Parent-side resource failures have no filename; child-side errors name a path.
+    /// Errno alone cannot distinguish every child failure from a parent failure.
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(
             f,
-            "[Errno {}] {}: {}",
+            "[Errno {}] {}",
             self.errno,
-            crate::pyfmt::os::strerror(self.errno),
-            self.filename_repr
-        )
+            crate::pyfmt::os::strerror(self.errno)
+        )?;
+        if !self.filename_repr.is_empty() {
+            write!(f, ": {}", self.filename_repr)?;
+        }
+        Ok(())
     }
 }
 
@@ -325,7 +323,16 @@ impl GitRunner for SystemGit {
 /// Mirrors `subprocess`: a failing `chdir` (missing, not a directory, no
 /// search permission; `stat("<cwd>/.")` fails exactly when `chdir` would)
 /// reports the directory, a failing `exec` reports the program.
-fn spawn_error(program: &Path, cmd: &GitCommand, e: &std::io::Error) -> RunFailure {
+pub(crate) fn spawn_error(program: &Path, cmd: &GitCommand, e: &std::io::Error) -> RunFailure {
+    let errno = e.raw_os_error().unwrap_or(SpawnError::ENOENT);
+    // These resource errors commonly arise in pipe/fork, before the child exists.
+    // The same errno can also arise in exec, which remains a registered divergence.
+    if matches!(errno, 11 | 12 | 23 | 24) {
+        return RunFailure::Spawn(SpawnError {
+            errno,
+            filename_repr: String::new(),
+        });
+    }
     if let Some(cwd) = &cmd.cwd {
         if let Err(dir_err) = std::fs::metadata(cwd.join(".")) {
             let lossy = py_repr_str(&cwd.to_string_lossy());
@@ -1025,6 +1032,35 @@ mod tests {
     }
 
     #[test]
+    fn parent_resource_failure_has_no_filename() {
+        let cmd = GitCommand {
+            args: vec![],
+            cwd: None,
+            cwd_repr: CwdRepr::Str,
+            env_remove: vec![],
+            env_set: vec![],
+            stdin: None,
+            timeout: None,
+        };
+        for (errno, class, message) in [
+            (11, "BlockingIOError", "Resource temporarily unavailable"),
+            (12, "OSError", "Cannot allocate memory"),
+            (23, "OSError", "Too many open files in system"),
+            (24, "OSError", "Too many open files"),
+        ] {
+            let RunFailure::Spawn(error) = spawn_error(
+                Path::new("git"),
+                &cmd,
+                &std::io::Error::from_raw_os_error(errno),
+            ) else {
+                panic!("expected spawn error")
+            };
+            assert_eq!(error.class_name(), class);
+            assert_eq!(error.to_string(), format!("[Errno {errno}] {message}"));
+        }
+    }
+
+    #[test]
     fn spawn_errors_name_cwd_or_git() {
         let missing = Path::new("/definitely/not/here");
         let e = probe(&SystemGit::default(), missing, &["status"]).unwrap_err();
@@ -1041,9 +1077,7 @@ mod tests {
     }
 
     /// Every errno of a failing child `exec` gets CPython's class and `os.strerror` text
-    /// (`str(OSError(n, os.strerror(n), 'git'))`, CPython 3.14 on Linux). The class and the
-    /// strerror also hold for the errors CPython raises in the parent (11, 12, 23, 24), but there
-    /// CPython shows no `: 'git'`: that suffix is `DIV-SPAWN-PARENT-FILENAME`, not parity.
+    /// when a filename is supplied. Parent-side resource errors omit the filename.
     #[test]
     fn spawn_errors_have_cpython_class_and_strerror() {
         let cases: &[(i32, &str, &str)] = &[

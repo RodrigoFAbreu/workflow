@@ -413,7 +413,9 @@ def io_cases():
 
 def divergence_cases():
     function("generator", "parent-spawn-error", ".", files=generator_files("no-page"),
-             parent_spawn_error=True, defect="DIV-SPAWN-PARENT-FILENAME")
+             parent_spawn_error=True)
+    function("generator", "child-spawn-error", ".", files=generator_files("no-page"),
+             child_spawn_error=True, defect="DIV-BK2-SPAWN-CHILD-FILENAME")
     cli("nonutf8-argv", "accept", "alpha\udcff", files=files_for(), defect="DIV-NONUTF8-ARGV")
     cli("declaration-float", "status", files=files_for() | {
         CONFIG: '{"metadata":0.5,"backlog":{"file":"docs/backlog.yaml"}}',

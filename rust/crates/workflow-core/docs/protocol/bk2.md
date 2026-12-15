@@ -16,13 +16,13 @@ functions. The snapshot row counts the two constructor helpers’ call sites.
 | Python | Line | Rust | Case prefixes | Cases |
 | --- | ---: | --- | --- | ---: |
 | `_declaration_error` | 764 | `backlog_decl::declaration_error` | `declaration-*` / `cli-*` | 57 |
-| `_config_backlog` | 768 | `backlog_decl::config_backlog` | `declaration-*` / `cli-*` | 261 |
-| `load_declaration` | 781 | `backlog_decl::load_declaration` | `declaration-*` / `cli-*` | 261 |
+| `_config_backlog` | 768 | `backlog_decl::config_backlog` | `declaration-*` / `cli-*` | 262 |
+| `load_declaration` | 781 | `backlog_decl::load_declaration` | `declaration-*` / `cli-*` | 262 |
 | `check_declaration_conflict` | 860 | `backlog_decl::check_declaration_conflict` | `conflict-*` / `cli-*` | 81 |
 | `_conflict_error` | 850 | `backlog_decl::conflict_error` | `conflict-*` / `cli-*` | 6 |
-| `_sha` | 885 | `pyfmt::digest::sha256_hex` | `bytes-*` / `generator-*` / `cli-*` | 57 |
-| `_abs` | 889 | `backlog_io::abs` | `read-*` / `generator-*` / `cli-*` | 176 |
-| `_read_backlog` | 893 | `backlog_io::read_backlog` | `read-*` / `generator-*` / `cli-*` | 174 |
+| `_sha` | 885 | `pyfmt::digest::sha256_hex` | `bytes-*` / `generator-*` / `cli-*` | 58 |
+| `_abs` | 889 | `backlog_io::abs` | `read-*` / `generator-*` / `cli-*` | 177 |
+| `_read_backlog` | 893 | `backlog_io::read_backlog` | `read-*` / `generator-*` / `cli-*` | 175 |
 | `_publish_mode` | 908 | `backlog_io::publish_mode` | `file-*` / `cli-*` | 46 |
 | `_Snapshot` | 922 | `backlog_io::Snapshot` | `file-*` / `cli-*` | 85 |
 | `_write_atomic` | 927 | `backlog_io::write_atomic` | `file-*` / `cli-*` | 53 |
@@ -34,8 +34,8 @@ functions. The snapshot row counts the two constructor helpers’ call sites.
 | `_marker_lines` | 1001 | `backlog_io::marker_lines` | `bytes-*` / `cli-*` | 38 |
 | `_page_state` | 1013 | `backlog_io::page_state` | `cli-*` | 93 |
 | `_builtin_replaceable` | 1026 | `backlog_io::builtin_replaceable` | `cli-*` | 38 |
-| `_generator_failed` | 1038 | `backlog_io::generator_failed` | `generator-*` / `cli-*` | 41 |
-| `_run_declared_generator` | 1045 | `backlog_io::run_declared_generator` | `generator-*` / `cli-*` | 48 |
+| `_generator_failed` | 1038 | `backlog_io::generator_failed` | `generator-*` / `cli-*` | 42 |
+| `_run_declared_generator` | 1045 | `backlog_io::run_declared_generator` | `generator-*` / `cli-*` | 49 |
 | `_stale` | 1107 | `backlog_io::stale` | `cli-*` | 34 |
 | `check_page` | 1111 | `backlog_io::check_page` | `cli-*` | 42 |
 | `_generate_page` | 1095 | `backlog_commands::generate_page` | `cli-*` | 66 |
@@ -79,7 +79,7 @@ functions. The snapshot row counts the two constructor helpers’ call sites.
   uses the sorted Python writer. The frozen launcher and the Rust CLI compare
   the exception class and message after the traceback heading.
 
-## S2 shadow write replay
+## Writes and rollback
 
 `status`, `next`, `preflight-accept` and `check` are read-only. Preflight
 inspects generator availability and page replaceability. Freshness checking verifies the stamped file digest and page digest from the saved bytes.
@@ -97,8 +97,13 @@ The backlog and roadmap replacements occur separately. The declared generator
 runs in the repository and can make additional changes. The rollback covers the
 two snapshotted paths. A generator may change the backlog mode on success while
 retaining its bytes. The roadmap stamp hashes the bytes outside the marker line,
-and publication keeps the marker’s original LF or EOF terminator. For replay,
-compare the resulting bytes and permission bits as well as output and exit status.
+and publication keeps the marker’s original LF or EOF terminator. The parity fixtures compare the resulting bytes and permission bits as well as output and exit status.
+
+The shared process runner omits filenames for resource errnos 11, 12, 23 and
+24, which commonly originate in the parent. Since Rust does not expose whether
+the child reported an error, a child-side error with one of these errnos can
+instead lose its filename. The shared `DIV-SPAWN-PARENT-FILENAME` record
+predates this narrowing and describes the former direction of the ambiguity.
 
 ## Registered divergences
 
@@ -108,11 +113,12 @@ compare the resulting bytes and permission bits as well as output and exit statu
 | `DIV-LONE-SURROGATE` | `cli-declaration-surrogate` | The Rust JSON reader refuses a lone surrogate before declaration inspection. |
 | `DIV-NESTING` | `cli-declaration-nesting` | The Rust JSON reader returns its explicit depth refusal. |
 | `DIV-NONUTF8-ARGV` | `cli-nonutf8-argv` | Rust refuses the argument before parsing. |
-| `DIV-SPAWN-PARENT-FILENAME` | `generator-parent-spawn-error` | In the injected parent-side OSError, Rust’s process seam appends the program name. |
+| `DIV-BK2-TEMP-RANDOM-SUFFIX` | No live case | Failed temporary-file creation exposes independently random suffixes in the absolute attempted paths. |
+| `DIV-BK2-SPAWN-CHILD-FILENAME` | `generator-child-spawn-error` | A child-side resource error loses the filename because the spawn API does not expose its origin. |
 
 ## Evidence
 
-- 323 cases, including 239 CLI cases. `both` and `check` each report 317 PASS,
+- 324 cases, including 239 CLI cases. `both` and `check` each report 318 PASS,
   6 DIVERGED and 0 FAIL. The filesystem cases include publication modes, denied
   reads and directory creation, wrong entry types, and injected write,
   rename and temporary-cleanup failures.
@@ -121,9 +127,9 @@ compare the resulting bytes and permission bits as well as output and exit statu
   filters, context-manager and generator-expression branches, and unpinned
   filesystem errors between validation and later IO. The report lists them by
   Python function and line.
-- `tools/bk2/mutants.py` killed all 21 variants. The BK1 rerun killed all 30
+- `tools/bk2/mutants.py` killed all 23 variants, including independent accept and generate restore-order mutations. The BK1 rerun killed all 30
   path and conflict variants. The BK2 set reapplies the four declaration
   mutants to the refactored loader, and adds the diagnostic ordering mutant.
 - Rust unit tests pin mode-only restoration without replacing the inode,
-  rollback of both snapshots on a timeout, and the shared process deadline
+  rollback of both snapshots on a timeout, backlog-first failure ordering for both commands, absolute temporary-file error paths, and the shared process deadline
   while a descendant retains a capture pipe.

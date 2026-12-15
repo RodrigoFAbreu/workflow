@@ -291,6 +291,70 @@ mod tests {
     use super::*;
 
     #[test]
+    fn commands_restore_backlog_before_page_when_both_fail() {
+        for generate in [false, true] {
+            use std::cell::{Cell, RefCell};
+            use std::path::{Path, PathBuf};
+            struct FailingTemp {
+                inner: crate::temp::FixedRootTemp,
+                fail: Cell<bool>,
+                attempts: RefCell<Vec<PathBuf>>,
+            }
+            impl crate::temp::TempRoot for FailingTemp {
+                fn root(&self) -> std::io::Result<PathBuf> {
+                    self.inner.root()
+                }
+                fn make_dir(&self, prefix: &str) -> std::io::Result<PathBuf> {
+                    self.inner.make_dir(prefix)
+                }
+                fn make_file(
+                    &self,
+                    dir: Option<&Path>,
+                    prefix: &str,
+                    suffix: &str,
+                ) -> std::io::Result<(PathBuf, std::fs::File)> {
+                    if self.fail.get() {
+                        self.attempts.borrow_mut().push(dir.unwrap().to_path_buf());
+                        return Err(std::io::Error::from_raw_os_error(24));
+                    }
+                    self.inner.make_file(dir, prefix, suffix)
+                }
+            }
+            let root = crate::testdir::TestDir::new("bk2-restore-order");
+            let temp = FailingTemp {
+                inner: crate::temp::FixedRootTemp::new(root.to_path_buf()),
+                fail: Cell::new(false),
+                attempts: RefCell::new(Vec::new()),
+            };
+            std::fs::create_dir_all(root.join("docs/ai-workflow")).unwrap();
+            std::fs::create_dir_all(root.join("pages")).unwrap();
+            std::fs::write(root.join("docs/ai-workflow/WORKFLOW_CONFIG.json"), r#"{"backlog":{"file":"docs/backlog.yaml","roadmap":"pages/ROADMAP.md","generator":["./gen"]}}"#).unwrap();
+            let file = root.join("docs/backlog.yaml");
+            let page = root.join("pages/ROADMAP.md");
+            std::fs::write(&file, b"version: 1\nitems:\n  - id: alpha\n    title: Alpha\n    order: 1\n    status: next\n").unwrap();
+            std::fs::write(&page, b"old page").unwrap();
+            let run = |_: &str, _: &crate::git::GitCommand| {
+                std::fs::write(&file, b"changed backlog").unwrap();
+                std::fs::write(&page, b"changed page").unwrap();
+                temp.fail.set(true);
+                Err(crate::git::RunFailure::TimedOut)
+            };
+            let seams = BacklogSeams {
+                temp: &temp,
+                run_generator: &run,
+            };
+            assert!(if generate {
+                cmd_generate(&seams, &root, false)
+            } else {
+                cmd_accept(&seams, &root, "alpha", None)
+            }
+            .is_err());
+            assert_eq!(*temp.attempts.borrow(), vec![root.join("docs")]);
+            assert_eq!(std::fs::read(page).unwrap(), b"changed page");
+        }
+    }
+
+    #[test]
     fn accept_restores_both_files_after_generator_timeout() {
         let root = crate::testdir::TestDir::new("bk2-timeout");
         let temp = crate::temp::FixedRootTemp::new(root.to_path_buf());
