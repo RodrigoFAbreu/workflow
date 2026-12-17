@@ -1,8 +1,13 @@
 //! The Rust trailer parse against the recorded Python results of the private,
 //! local trailer corpus (1859 commit messages of the Controller and Manager
 //! histories, with `_commit_trailers`' answer for each). The corpus is not part
-//! of this repository: the test skips, loudly, when the file is absent (CI), and
-//! `WF_TRAILER_CORPUS` points it elsewhere.
+//! of this repository: the test skips, loudly, when the file is absent, and
+//! `WF_TRAILER_CORPUS` points it elsewhere. Lanes run it locally before a merge. After a merge,
+//! the `Trailer corpus` workflow runs it from an encrypted copy
+//! (`tests/data/trailer_corpus.jsonl.xz.gpg`, docs/rust-port/GOLDENS.md) with
+//! `WF_TRAILER_CORPUS_REQUIRED=1`, which turns the skip into a failure, and
+//! `WF_TRAILER_CORPUS_REDACT=1`, which keeps commit content out of a failure
+//! message (only the record index and sha are printed).
 //!
 //! Each message becomes a commit in a scratch repository (`git commit-tree` of the
 //! empty tree, message from stdin, so its bytes are stored verbatim) and
@@ -27,6 +32,40 @@ impl Drop for Remove {
 
 const DEFAULT_CORPUS: &str =
     "/home/rodrigo/.local/share/rust-migration/baseline/controller-trailers/trailers.jsonl";
+
+/// What an absent corpus means: `Ok` is a loud skip, `Err` a failure (the REQUIRED flag).
+fn absent_corpus(required: bool, path: &Path) -> Result<(), String> {
+    if required {
+        Err(format!(
+            "trailer corpus {} is absent and WF_TRAILER_CORPUS_REQUIRED is set",
+            path.display()
+        ))
+    } else {
+        Ok(())
+    }
+}
+
+/// An environment flag is on when it is set to a non-empty value other than `0`.
+fn flag(value: Option<&str>) -> bool {
+    matches!(value, Some(v) if !v.is_empty() && v != "0")
+}
+
+/// The failure line of one record: its position and sha only when `redact`, otherwise the
+/// trailers of both sides as well.
+fn difference(
+    redact: bool,
+    index: usize,
+    repo: &Value,
+    sha: &Value,
+    got: &[(&str, &str)],
+    want: &[(&str, &str)],
+) -> String {
+    if redact {
+        format!("record {index} (sha {sha})")
+    } else {
+        format!("{repo} {sha}: rust {got:?} python {want:?}")
+    }
+}
 
 fn b64(s: &str) -> Vec<u8> {
     let mut out = Vec::new();
@@ -75,7 +114,12 @@ fn git(repo: &Path, args: &[&str], stdin: Option<&[u8]>) -> Vec<u8> {
 fn rust_trailers_equal_the_recorded_python_result_for_every_record() {
     let path =
         PathBuf::from(std::env::var("WF_TRAILER_CORPUS").unwrap_or_else(|_| DEFAULT_CORPUS.into()));
+    let required = flag(std::env::var("WF_TRAILER_CORPUS_REQUIRED").ok().as_deref());
+    let redact = flag(std::env::var("WF_TRAILER_CORPUS_REDACT").ok().as_deref());
     let Ok(text) = std::fs::read_to_string(&path) else {
+        if let Err(message) = absent_corpus(required, &path) {
+            panic!("{message}");
+        }
         eprintln!(
             "SKIP: trailer corpus {} is absent (private, local only)",
             path.display()
@@ -106,7 +150,7 @@ fn rust_trailers_equal_the_recorded_python_result_for_every_record() {
     let system = SystemGit::default();
     let (mut total, mut equal) = (0usize, 0usize);
     let mut wrong = Vec::new();
-    for line in text.lines().filter(|l| !l.trim().is_empty()) {
+    for (index, line) in text.lines().filter(|l| !l.trim().is_empty()).enumerate() {
         let rec: Value = serde_json::from_str(line).expect("corpus line is JSON");
         let message = b64(rec["message_b64"].as_str().expect("message_b64"));
         let sha = String::from_utf8(git(
@@ -117,7 +161,11 @@ fn rust_trailers_equal_the_recorded_python_result_for_every_record() {
         .unwrap()
         .trim()
         .to_owned();
-        let got = commit_trailers(&system, &repo, &sha).expect("Rust parse");
+        let got = match commit_trailers(&system, &repo, &sha) {
+            Ok(got) => got,
+            Err(_) if redact => panic!("record {index}: the Rust parse failed (redacted)"),
+            Err(e) => panic!("Rust parse: {e:?}"),
+        };
         let want = rec["python_commit_trailers"]
             .as_object()
             .expect("python_commit_trailers");
@@ -131,9 +179,13 @@ fn rust_trailers_equal_the_recorded_python_result_for_every_record() {
         if got == want {
             equal += 1;
         } else {
-            wrong.push(format!(
-                "{} {}: rust {got:?} python {want:?}",
-                rec["repo"], rec["sha"]
+            wrong.push(difference(
+                redact,
+                index,
+                &rec["repo"],
+                &rec["sha"],
+                &got,
+                &want,
             ));
         }
     }
@@ -145,4 +197,28 @@ fn rust_trailers_equal_the_recorded_python_result_for_every_record() {
         wrong.len(),
         wrong.iter().take(3).collect::<Vec<_>>()
     );
+}
+
+#[test]
+fn an_absent_corpus_skips_unless_required() {
+    let p = Path::new("/nonexistent/trailers.jsonl");
+    assert_eq!(absent_corpus(false, p), Ok(()));
+    assert!(absent_corpus(true, p).unwrap_err().contains("is absent"));
+}
+
+#[test]
+fn flags_read_unset_empty_and_zero_as_off() {
+    assert!(!flag(None) && !flag(Some("")) && !flag(Some("0")));
+    assert!(flag(Some("1")) && flag(Some("true")));
+}
+
+#[test]
+fn a_redacted_difference_names_no_content() {
+    let (repo, sha) = (Value::from("r"), Value::from("abc"));
+    let got = [("Workflow-Secret", "hunter2")];
+    let want = [("Workflow-Other", "x")];
+    let redacted = difference(true, 7, &repo, &sha, &got, &want);
+    assert_eq!(redacted, "record 7 (sha \"abc\")");
+    assert!(!redacted.contains("hunter2") && !redacted.contains("Workflow-"));
+    assert!(difference(false, 7, &repo, &sha, &got, &want).contains("hunter2"));
 }

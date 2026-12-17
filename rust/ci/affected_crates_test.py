@@ -43,6 +43,22 @@ class AffectedCratesTest(unittest.TestCase):
         # workflow-core depends on workflow-pyast (the pyast parity ops, D-017).
         self.assertEqual(self.run_for("rust/crates/workflow-pyast/src/lexer.rs")["crates"], ALL)
 
+    def test_the_trailer_corpus_secret_stays_out_of_the_pull_request_workflows(self):
+        # The corpus runs only in trailer-corpus.yml (after a merge, environment-gated):
+        # rust.yml and ci.yml, which pull requests run, never name the secret.
+        workflows = ROOT / ".github/workflows"
+        for name in ("rust.yml", "ci.yml"):
+            self.assertNotIn("TRAILER_CORPUS", (workflows / name).read_text(), name)
+        corpus = (workflows / "trailer-corpus.yml").read_text()
+        triggers = corpus.split("\non:\n", 1)[1].split("\npermissions:", 1)[0]
+        self.assertNotIn("pull_request", triggers)
+        self.assertIn("    environment: trailer-corpus\n", corpus)
+
+    def test_the_encrypted_trailer_corpus_selects_workflow_core(self):
+        got = self.run_for("rust/crates/workflow-core/tests/data/trailer_corpus.jsonl.xz.gpg")
+        self.assertIn("workflow-core", got["crates"])
+        self.assertFalse(got["all"])
+
     def test_a_workspace_file_means_all(self):
         for path in ("rust/Cargo.toml", "rust/Cargo.lock", "rust/rust-toolchain.toml",
                      "rust/deny.toml", "rust/rustfmt.toml", "rust/clippy.toml",

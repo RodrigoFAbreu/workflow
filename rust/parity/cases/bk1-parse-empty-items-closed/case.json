@@ -1,0 +1,19 @@
+{
+  "id": "bk1-parse-empty-items-closed",
+  "kind": "function",
+  "description": "empty items closed",
+  "function": {
+    "python": "parity_wrappers.bk1_parse",
+    "rust_op": "bk1.parse",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "items: # comment\nversion: 1"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

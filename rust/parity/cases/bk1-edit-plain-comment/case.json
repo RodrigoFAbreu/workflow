@@ -1,0 +1,24 @@
+{
+  "id": "bk1-edit-plain-comment",
+  "kind": "function",
+  "description": "plain comment",
+  "function": {
+    "python": "parity_wrappers.bk1_edit",
+    "rust_op": "bk1.edit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "version: 1\nitems:\n  - id: alpha\n    title: Alpha\n    order: 1\n    status: next # keep",
+    "alpha",
+    "done",
+    null
+  ],
+  "kwargs": {
+    "attributes": false
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

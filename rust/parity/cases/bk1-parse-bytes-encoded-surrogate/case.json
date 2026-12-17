@@ -1,0 +1,21 @@
+{
+  "id": "bk1-parse-bytes-encoded-surrogate",
+  "kind": "function",
+  "description": "bytes encoded surrogate",
+  "function": {
+    "python": "parity_wrappers.bk1_parse",
+    "rust_op": "bk1.parse",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "b64": "IyBmaXJzdAojIO2ggA=="
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

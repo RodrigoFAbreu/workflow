@@ -1,0 +1,41 @@
+{
+  "id": "bk1-select-in-progress-depends-on-in-progress",
+  "kind": "function",
+  "description": "in progress depends on in progress",
+  "function": {
+    "python": "parity_wrappers.bk1_select",
+    "rust_op": "bk1.select",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "version": 1,
+      "items": [
+        {
+          "id": "target",
+          "title": "Item target",
+          "order": 2,
+          "status": "in-progress",
+          "depends_on": [
+            "dep"
+          ]
+        },
+        {
+          "id": "dep",
+          "title": "Item dep",
+          "order": 1,
+          "status": "in-progress",
+          "depends_on": [
+            "outside"
+          ]
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

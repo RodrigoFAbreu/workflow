@@ -1,0 +1,25 @@
+{
+  "id": "bk1-validate-zip-truncates",
+  "kind": "function",
+  "description": "zip truncates",
+  "function": {
+    "python": "parity_wrappers.bk1_validate",
+    "rust_op": "bk1.validate",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "version": 1,
+      "items": [
+        {}
+      ]
+    },
+    {}
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

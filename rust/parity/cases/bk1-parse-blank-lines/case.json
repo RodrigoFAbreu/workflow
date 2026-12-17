@@ -1,0 +1,19 @@
+{
+  "id": "bk1-parse-blank-lines",
+  "kind": "function",
+  "description": "blank lines",
+  "function": {
+    "python": "parity_wrappers.bk1_parse",
+    "rust_op": "bk1.parse",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "\n\n   # comment\n\n"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

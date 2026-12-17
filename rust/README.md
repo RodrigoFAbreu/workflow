@@ -28,3 +28,7 @@ full corpus and live `both` on untrusted or PR-touched cases. The weekly main
 audit and a `force_full` dispatch run both commands over the whole corpus.
 See [Trusted recordings and live runs](parity/README.md#trusted-recordings-and-live-runs).
 Run the Rust tests locally with `cd rust && cargo test --locked`.
+
+The golden set that cutover criterion (b) requires green, and how the private trailer corpus
+runs in CI from an encrypted copy, are defined in
+[docs/rust-port/GOLDENS.md](../docs/rust-port/GOLDENS.md).
