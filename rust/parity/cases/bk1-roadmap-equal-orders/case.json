@@ -1,0 +1,39 @@
+{
+  "id": "bk1-roadmap-equal-orders",
+  "kind": "function",
+  "description": "equal orders",
+  "function": {
+    "python": "parity_wrappers.bk1_roadmap",
+    "rust_op": "bk1.roadmap",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "version": 1,
+      "items": [
+        {
+          "id": "b",
+          "title": "Item b",
+          "order": 1,
+          "status": "next"
+        },
+        {
+          "id": "a",
+          "title": "Item a",
+          "order": 1,
+          "status": "next"
+        }
+      ]
+    },
+    "backlog.yaml",
+    "ROADMAP.md"
+  ],
+  "kwargs": {
+    "attributes": false
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

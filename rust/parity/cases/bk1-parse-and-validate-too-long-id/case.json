@@ -1,0 +1,21 @@
+{
+  "id": "bk1-parse-and-validate-too-long-id",
+  "kind": "function",
+  "description": "too long id",
+  "function": {
+    "python": "parity_wrappers.bk1_parse_and_validate",
+    "rust_op": "bk1.parse_and_validate",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "version: 1\nitems:\n  - id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n    title: Alpha\n    order: 1\n    status: next",
+    ".",
+    "docs/backlog.yml"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

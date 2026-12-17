@@ -1,0 +1,17 @@
+[[defect]]
+id = "DIV-BK1-NONPARSER"
+kind = "divergence"
+description = "D-009: BK1 selection, editing and roadmap rendering and validation line numbers are defined for parser-shaped data; crafted non-parser JSON passed directly to the parity operations may produce different results or exceptions. parse_and_validate feeds validate_backlog parser data and lines; _read_backlog uses it. cmd_next feeds select_next from _read_backlog; cmd_preflight_accept and cmd_accept feed set_status_text the same data and lines. cmd_generate and cmd_accept feed _generate_page from _read_backlog or reparsed validated bytes; cmd_status and cmd_check feed check_page from _read_backlog; those helpers feed render_roadmap. CLI dispatch, /milestone-plan next, /satisfy-gate acceptance, and /accept-milestone preflight, accept and post-acceptance next use these commands; BK2 inherits these routes through _read_backlog or reparsing accepted bytes. A2b plan_route and plan_sync_registry call generate_artifacts_declarations, which calls classify_declared_backlog and the declared_paths, protected_conflicts and conflict_error declaration helpers rather than backlog data functions. See the BK1 record for the caller proof."
+link = "../../crates/workflow-core/docs/protocol/bk1.md"
+cases = [
+  "bk1-probe-x-edit-line-zero",
+  "bk1-probe-x-roadmap-noid-detail-int",
+  "bk1-probe-x-roadmap-status-list",
+  "bk1-probe-x-roadmap-title-int",
+  "bk1-probe-x-roadmap-title-list",
+  "bk1-probe-x-select-err-order",
+  "bk1-probe-x-select-items-dict",
+  "bk1-probe-x-select-items-str",
+  "bk1-probe-x-validate-line-bool",
+  "bk1-probe-x-validate-line-none",
+]

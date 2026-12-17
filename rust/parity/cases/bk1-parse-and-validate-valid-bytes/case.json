@@ -1,0 +1,23 @@
+{
+  "id": "bk1-parse-and-validate-valid-bytes",
+  "kind": "function",
+  "description": "valid bytes",
+  "function": {
+    "python": "parity_wrappers.bk1_parse_and_validate",
+    "rust_op": "bk1.parse_and_validate",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "b64": "dmVyc2lvbjogMQppdGVtczoKICAtIGlkOiBhbHBoYQogICAgdGl0bGU6IEFscGhhCiAgICBvcmRlcjogMQogICAgc3RhdHVzOiBuZXh0"
+    },
+    ".",
+    "docs/backlog.yml"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

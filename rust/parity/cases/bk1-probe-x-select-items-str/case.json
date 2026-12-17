@@ -1,0 +1,22 @@
+{
+  "id": "bk1-probe-x-select-items-str",
+  "kind": "function",
+  "description": "bk1-probe-x-select-items-str",
+  "function": {
+    "python": "parity_wrappers.bk1_select",
+    "rust_op": "bk1.select",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "items": "ab"
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "defect": "DIV-BK1-NONPARSER"
+}

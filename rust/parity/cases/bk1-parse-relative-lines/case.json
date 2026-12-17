@@ -1,0 +1,19 @@
+{
+  "id": "bk1-parse-relative-lines",
+  "kind": "function",
+  "description": "relative lines",
+  "function": {
+    "python": "parity_wrappers.bk1_parse",
+    "rust_op": "bk1.parse",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "\n# start\nitems:\n  # gap\n  - order: 999999\n    title: Éclair\n    id: alpha\n\nversion: 1"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
