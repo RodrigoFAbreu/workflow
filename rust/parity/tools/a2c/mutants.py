@@ -45,11 +45,11 @@ MUTANTS = (
         "a2c-resume-ok",
     ),
     (
-        "recovery-reuses-unlocked-record",
+        "recovery-uses-supplied-supersession",
         "step_a2c/provenance.rs",
-        'let current = verify(ctx, &state["work_items"][id], &head_sha(git, root)?)?;',
-        "let current = observed.clone();",
-        "a2c-recover-superseded-race",
+        'Some(&observed)',
+        'Some(ctx.opts.get("--superseded").expect("required option"))',
+        "a2c-recover-superseded-mismatch",
     ),
 )
 
