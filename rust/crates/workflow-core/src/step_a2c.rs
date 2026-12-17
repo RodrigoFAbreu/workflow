@@ -526,4 +526,16 @@ pub static STEPS: &[StepDef] = &[
         item: true,
         run: provenance::diagnose,
     },
+    StepDef {
+        noun: "impl",
+        verb: "provenance-recover",
+        options: &[
+            Opt::any("--work-item"),
+            Opt::required_any("--superseded"),
+            Opt::any("--confirmation"),
+            Opt::repeated("--attribution"),
+        ],
+        item: true,
+        run: provenance::recover,
+    },
 ];

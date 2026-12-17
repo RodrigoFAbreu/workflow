@@ -260,6 +260,24 @@ def provenance_diagnose(ctx):
     }, None
 
 
+def provenance_recover(ctx):
+    item, root = explicit_item(ctx), ctx.repo_root
+    superseded = verify_provenance(ctx, ws._head_sha(root))
+    ws.validate_implementation_provenance_recovery_confirmation(
+        ctx.opts.get("--confirmation"), work_item_id=item, superseded_commit=superseded,
+    )
+    state = ws.state_transaction(
+        root, lambda state: ws.apply_implementation_provenance_recovery(state, item, ctx.now)
+    )
+    stage_item(ctx)
+    revision = state["work_items"][item]["implementation_revision"]
+    sha = commit(ctx, f"chore(workflow): impl provenance-recover {item}",
+                 generation_trailers(ctx, revision, superseded))
+    return "recovered", {
+        "recovery_commit": sha, "superseded": superseded, "implementation_revision": revision,
+    }, sha
+
+
 STEPS = (
     Step("impl", "entry-check", {"--work-item": Opt()}, entry_check),
     Step("checkpoint", "start", {"--work-item": Opt()}, start),
@@ -288,4 +306,8 @@ STEPS = (
         "--work-item": Opt(), "--confirmation": Opt(), "--attribution": Opt(repeat=True),
     }, resume),
     Step("impl", "provenance-diagnose", {"--work-item": Opt()}, provenance_diagnose),
+    Step("impl", "provenance-recover", {
+        "--work-item": Opt(), "--superseded": Opt(required=True),
+        "--confirmation": Opt(), "--attribution": Opt(repeat=True),
+    }, provenance_recover),
 )

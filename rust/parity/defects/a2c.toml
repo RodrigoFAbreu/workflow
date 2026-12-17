@@ -1,6 +1,6 @@
 [[extend]]
 id = "DIV-OQ2-RESTORE-ON-FAILED-COMMIT"
-cases = ["a2c-complete-hook-refused", "a2c-self-review-hook-refused", "a2c-generation-hook-refused", "a2c-generation-dirty-scoped-index", "a2c-resume-hook-refused"]
+cases = ["a2c-complete-hook-refused", "a2c-self-review-hook-refused", "a2c-generation-hook-refused", "a2c-generation-dirty-scoped-index", "a2c-resume-hook-refused", "a2c-recover-hook-refused", "a2c-recover-dirty-scoped-index"]
 
 [[defect]]
 id = "DIV-A2C-CHECKPOINT-STAGED-PATHS"
@@ -43,3 +43,10 @@ kind = "divergence"
 description = "Under D-009 and owner decision OQ2, provenance-diagnose returns recovered_bundle_stale when the current record is a valid supersession at HEAD and the manifest still names an older generation head. The frozen command refuses with nothing to recover, so the caller must identify the separate bundle-generation retry."
 link = ""
 cases = ["a2c-diagnose-recovered-bundle-stale"]
+
+[[defect]]
+id = "DIV-A2C-PROVENANCE-REVERIFY"
+kind = "divergence"
+description = "Under D-009, provenance-recover re-verifies the current record under the state lock and binds it to the supplied superseded commit. The frozen command applies after its earlier confirmation without that recheck. The cases pin disagreement with the supplied commit and a record that changes between the initial read and the locked write."
+link = ""
+cases = ["a2c-recover-superseded-mismatch", "a2c-recover-superseded-race"]
