@@ -270,8 +270,8 @@ def snapshot(shadow, clone):
     files, _ = parity.snapshot(clone)
     for path, entry in files.items():
         entry["mode"] = stat.S_IMODE((clone / path).lstat().st_mode)
-    head = shadow._git_read(clone, "rev-parse", "HEAD").stdout.strip()
-    index = shadow._git_read(clone, "ls-files", "--stage", "-z").stdout
+    head = shadow._git_read(clone, "rev-parse", "HEAD", scratch_clone=True).stdout.strip()
+    index = shadow._git_read(clone, "ls-files", "--stage", "-z", scratch_clone=True).stdout
     return files, (head, index)
 
 
@@ -600,10 +600,12 @@ class WriteReplay:
         try:
             files, git = snapshot(shadow, clone)
             if probe.op == "--commit-gate-policy-floor" and initial[1][0] != git[0] and shadow.STATE_PATH in files:
-                commit_body = shadow._git_read(clone, "cat-file", "commit", "HEAD").stdout.partition(b"\n")[2]
-                commit_tree = shadow._git_read(clone, "ls-tree", "-r", "-z", "HEAD").stdout
-                state_blob = shadow._git_read(clone, "hash-object", "--no-filters", shadow.STATE_PATH).stdout.strip()
-                res["floor_commit"] = (commit_body, commit_tree, state_blob)
+                commit_body = shadow._git_read(clone, "cat-file", "commit", "HEAD", scratch_clone=True)
+                commit_tree = shadow._git_read(clone, "ls-tree", "-r", "-z", "HEAD", scratch_clone=True)
+                state_blob = shadow._git_read(clone, "hash-object", "--no-filters", shadow.STATE_PATH,
+                                              scratch_clone=True)
+                res["floor_commit"] = (commit_body.stdout.partition(b"\n")[2], commit_tree.stdout,
+                                       state_blob.stdout.strip())
         except shadow.CloneConfigChanged as exc:
             res["failure"] = str(exc)
         res.update(files=files, git=git, deleted=sorted(initial[0].keys() - files.keys()),
@@ -614,7 +616,8 @@ class WriteReplay:
         shadow = self.shadow
         commit = meta["commit"]
         entries = shadow.work_items(state)
-        stamp = shadow._git_read(self.python_clone, "show", "-s", "--format=%cI", commit).stdout.decode().strip()
+        stamp = shadow._git_read(self.python_clone, "show", "-s", "--format=%cI", commit, scratch_clone=True)
+        stamp = stamp.stdout.decode().strip()
         utc_stamp = datetime.datetime.fromisoformat(stamp).astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         probes = list(plan(entries, items, commit, utc_stamp, self.repository))
         if not probes:

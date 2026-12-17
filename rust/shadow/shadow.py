@@ -153,10 +153,10 @@ def _git_in_clone(clone, *args):
             raise CloneConfigChanged("scratch clone Git configuration changed")
 
 
-def _git_read(repo, *args, check=True):
+def _git_read(repo, *args, check=True, scratch_clone=False):
     """A git command that only reads (log, show, rev-parse, status without
     optional locks); never used to write."""
-    if (Path(repo) / ".git" / CLONE_MARKER).is_file():
+    if scratch_clone:
         p = _git_in_clone(repo, *args)
     else:
         p = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, timeout=CALL_TIMEOUT)
@@ -273,7 +273,7 @@ def clone_snapshot(clone):
     """A digest of the clone's working tree as git sees it (every untracked and
     ignored file listed) plus each listed path's size and mtime."""
     out = _git_read(clone, "--no-optional-locks", "status", "--porcelain=v1", "-z", "--ignored",
-                    "--untracked-files=all").stdout
+                    "--untracked-files=all", scratch_clone=True).stdout
     h = hashlib.sha256(out)
     for e in out.split(b"\0"):
         if len(e) > 3:
@@ -288,7 +288,7 @@ def clone_snapshot(clone):
 def state_commits(clone, ref, last=None, rng=None):
     """The commits touching the state file, oldest first."""
     spec = [rng] if rng else ["-n", str(last), ref]
-    out = _git_read(clone, "log", "--format=%H", *spec, "--", STATE_PATH).stdout.decode()
+    out = _git_read(clone, "log", "--format=%H", *spec, "--", STATE_PATH, scratch_clone=True).stdout.decode()
     return list(reversed(out.split()))
 
 
@@ -296,7 +296,7 @@ def branch_commits(clone, head, last):
     """The last commits touching the state file on the target's other branches
     (the clone's origin/* refs), not reachable from its HEAD, oldest first."""
     out = _git_read(clone, "log", "--format=%H", "-n", str(last), "--remotes", "--not", head, "--",
-                    STATE_PATH).stdout.decode()
+                    STATE_PATH, scratch_clone=True).stdout.decode()
     return list(reversed(out.split()))
 
 
@@ -849,7 +849,7 @@ def cmd_run(args, writes=None):
                 live = {"uncommitted": target_uncommitted(target), "skipped_links": skipped}
             state_file = clone / STATE_PATH
             state = read_json_text(state_file.read_bytes()) if state_file.is_file() else None
-            parent = _git_read(clone, "show", "%s^:%s" % (commit, STATE_PATH), check=False)
+            parent = _git_read(clone, "show", "%s^:%s" % (commit, STATE_PATH), check=False, scratch_clone=True)
             parent_state = read_json_text(parent.stdout) if parent.returncode == 0 else None
             items = sorted(work_items(state)) if (mode == "live" or args.items == "all") else changed_items(state, parent_state)
             phases = {i: v.get("phase") if isinstance(v, dict) else None for i, v in work_items(state).items()}
