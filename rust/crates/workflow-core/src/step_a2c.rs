@@ -15,7 +15,8 @@ use crate::git_transitions_5d::{
     observe_checkpoint_start_release, owner_mutation, release_checkpoint, OwnerWindow,
 };
 use crate::git_transitions_5e_claims::{
-    claim_checkpoint, ownership_evidence_of, resolve_checkpoint_ownership, take_over_claim,
+    claim_checkpoint, ownership_evidence_of, release_checkpoint_start_confirmed,
+    resolve_checkpoint_ownership, take_over_claim,
 };
 use crate::git_transitions_5f::implementing_entry_status;
 use crate::ids::SystemIds;
@@ -328,6 +329,29 @@ fn checkpoint_observe_start(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
     })
 }
 
+fn checkpoint_release_start(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
+    let item = explicit_item(ctx)?;
+    let checkpoint = ctx.opts.get("--checkpoint").expect("required option");
+    let observed = release_checkpoint_start_confirmed(
+        ctx.seams.git,
+        ctx.seams.temp,
+        &SystemIds,
+        &ctx.repo_root,
+        &item,
+        checkpoint,
+        &option_value(ctx, "--confirmation"),
+        &ctx.now,
+    )
+    .map_err(claim_error)?;
+    let mut fields = checkpoint_observation(&observed);
+    fields.push(("released", Value::Bool(true)));
+    Ok(Done {
+        result: "released",
+        fields,
+        commit: None,
+    })
+}
+
 /// The implementation lifecycle steps.
 pub static STEPS: &[StepDef] = &[
     StepDef {
@@ -375,5 +399,16 @@ pub static STEPS: &[StepDef] = &[
         options: &[Opt::any("--work-item"), Opt::required_any("--checkpoint")],
         item: true,
         run: checkpoint_observe_start,
+    },
+    StepDef {
+        noun: "checkpoint",
+        verb: "release-start",
+        options: &[
+            Opt::any("--work-item"),
+            Opt::required_any("--checkpoint"),
+            Opt::any("--confirmation"),
+        ],
+        item: true,
+        run: checkpoint_release_start,
     },
 ];

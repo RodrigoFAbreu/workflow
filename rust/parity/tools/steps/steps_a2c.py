@@ -111,6 +111,14 @@ def checkpoint_observe_start(ctx):
     return "observed", observed, None
 
 
+def checkpoint_release_start(ctx):
+    item, checkpoint = explicit_item(ctx), ctx.opts["--checkpoint"]
+    observed = ws.release_checkpoint_start_confirmed(
+        ctx.repo_root, item, checkpoint, user_confirmation=ctx.opts.get("--confirmation"), now=ctx.now
+    )
+    return "released", {**observed, "released": True}, None
+
+
 STEPS = (
     Step("impl", "entry-check", {"--work-item": Opt()}, entry_check),
     Step("checkpoint", "start", {"--work-item": Opt()}, start),
@@ -125,4 +133,7 @@ STEPS = (
     Step("checkpoint", "observe-start", {
         "--work-item": Opt(), "--checkpoint": Opt(required=True),
     }, checkpoint_observe_start),
+    Step("checkpoint", "release-start", {
+        "--work-item": Opt(), "--checkpoint": Opt(required=True), "--confirmation": Opt(),
+    }, checkpoint_release_start),
 )
