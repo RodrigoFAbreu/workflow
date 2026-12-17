@@ -1117,6 +1117,17 @@ class BacklogProbes(unittest.TestCase):
             ("generate",), ("generate", "--replace")])
         self.assertEqual(backlog_probes({"present": False}), [])
 
+    def test_stale_roadmap_probe(self):
+        from shadow_writes import backlog_probes, digest
+        import base64
+        probes = backlog_probes({"present": True, "next": None, "refusal": None,
+                                 "roadmap": "docs/ROADMAP.md",
+                                 "page": base64.b64encode(b"current\n").decode()})
+        probe = probes[-1]
+        self.assertEqual(probe.argv, ("generate", "--replace"))
+        self.assertEqual(probe.stale_roadmap[0], "docs/ROADMAP.md")
+        self.assertNotEqual(digest(probe.stale_roadmap[1]), digest(b"current\n"))
+
 
 class WriteRunRefusals(unittest.TestCase):
     def test_missing_dependencies_refuses_without_scratch_writes(self):
@@ -1198,7 +1209,7 @@ def _plan_review_publication_status_cli():
 import sys
 from pathlib import Path
 class BacklogError(Exception): pass
-def load_declaration(root): return {"file": "backlog"}
+def load_declaration(root): return {"file": "backlog", "roadmap": "roadmap"}
 def _read_backlog(root, decl):
     return b'', {"items": [{"id": "ready", "status": "next"}, {"id": "idea", "status": "idea"}]}, {}
 def select_next(data): return {"item": {"id": "ready"}}
@@ -1234,8 +1245,16 @@ def cli(args):
                                 for r in accepts if r["item"] == "idea"))
             self.assertTrue(all(r["write"]["classification"] == ("port-error" if planted else "pass")
                                 for r in accepts if r["item"] == "ready"))
-            replace, = [r for r in rows if r["argv"] == ["generate", "--replace"]]
-            self.assertEqual(replace["write"]["classification"], "port-error" if planted else "pass")
+            replacements = [r for r in rows if r["argv"] == ["generate", "--replace"]]
+            self.assertEqual(len(replacements), 2)
+            self.assertTrue(all(r["write"]["classification"] == ("port-error" if planted else "pass") for r in replacements))
+            from shadow_writes import digest
+            self.assertEqual(replacements[-1]["write"]["inputs"], [{
+                "path": "roadmap", "sha256": digest(b"\n<!-- shadow stale roadmap -->\n")}])
+            self.assertNotEqual(replacements[-1]["write"]["tree_before"],
+                                replacements[-1]["write"]["tree_after"]["python"])
+            summary = json.loads(next(state_dir.glob("*.summary.json")).read_text())
+            self.assertEqual(summary["write_operations"]["generate"]["tree_changed"], 2)
 
     def test_equal_writes_from_independent_checkouts(self):
         code, records = self.replay("record")

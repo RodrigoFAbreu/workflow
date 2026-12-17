@@ -45,7 +45,7 @@ except Exception as exc:
 """
 
 BACKLOG_PLAN = r"""
-import json, sys
+import base64, json, sys
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 import workflow_backlog as b
@@ -55,7 +55,10 @@ try:
     if not decl or not (root / decl["file"]).is_file():
         print(json.dumps({"present": False}))
     else:
-        result = {"present": True, "next": None, "refusal": None}
+        page = root / decl["roadmap"]
+        result = {"present": True, "next": None, "refusal": None,
+                  "roadmap": decl["roadmap"],
+                  "page": base64.b64encode(page.read_bytes() if page.is_file() else b"").decode()}
         try:
             _, data, _ = b._read_backlog(root, decl)
             try:
@@ -168,6 +171,7 @@ class Probe:
     argv: tuple
     payload: str | None = None
     verdict: tuple | None = None
+    stale_roadmap: tuple | None = None
 
     @property
     def op(self):
@@ -233,6 +237,10 @@ def backlog_probes(selected):
                 probes.append(Probe("backlog", item, ("accept", item, *suffix)))
     for suffix in ((), ("--replace",)):
         probes.append(Probe("backlog", "", ("generate", *suffix)))
+    if "roadmap" in selected:
+        stale = base64.b64decode(selected["page"]) + b"\n<!-- shadow stale roadmap -->\n"
+        probes.append(Probe("backlog", "", ("generate", "--replace"),
+                            stale_roadmap=(selected["roadmap"], stale)))
     return probes
 
 
@@ -479,12 +487,12 @@ def project_blob(listing, path, blob):
     return None
 
 
-def write_input(clone, rel, data):
+def write_input(clone, rel, data, *, replace=False):
     path = clone / rel
-    if clone not in path.resolve().parents or path.is_symlink() or path.exists():
+    if clone not in path.resolve().parents or path.is_symlink() or (path.exists() and (not replace or not path.is_file())):
         raise ValueError(f"{rel}: cannot create synthetic input inside the checkout")
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("xb") as file:
+    with path.open("wb" if replace else "xb") as file:
         file.write(data)
 
 
@@ -623,7 +631,7 @@ class WriteReplay:
         shadow = self.shadow
         shadow.checkout(clone, self.root, commit, force=True)
         for path, data in inputs.items():
-            write_input(clone, path, data)
+            write_input(clone, path, data, replace=probe.stale_roadmap is not None)
         initial = snapshot(shadow, clone)
         script_name = (shadow.PROTOCOL_SCRIPT if probe.front_end == "protocol" else
                        "workflow_backlog.py" if probe.front_end == "backlog" else shadow.STATE_SCRIPT)
@@ -677,6 +685,8 @@ class WriteReplay:
         done = []
         for probe in probes:
             payload, inputs = probe.payload, {}
+            if probe.stale_roadmap:
+                inputs = dict([probe.stale_roadmap])
             if probe.verdict:
                 shadow.checkout(self.python_clone, self.root, commit, force=True)
                 payload, inputs = self.prepare_verdict(probe, python, stamp, commit)

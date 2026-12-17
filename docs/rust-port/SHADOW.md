@@ -255,3 +255,14 @@ runs generation with and without `--replace`. It also probes `status`, `next`,
 the declared generator runs in the sandbox. Arguments and results are recorded
 as synthetic evidence. The summary counts states without a backlog and backlog
 operation rows, tree changes, and HEAD moves. These rows never advance a clock.
+
+The history replay adds a stale-roadmap `generate --replace` probe for every
+state with a backlog, recording the staged page and its digest. Those rows
+changed the tree; plain `generate` and `generate --replace` on current roadmaps
+were no-ops in history. The unit test uses stubs, so the stale-roadmap probe is
+the history evidence for the write path; BK2's parity cases cover it too.
+
+In three 30-state history replays, the manager, controller, and Workflow
+repositories had respectively 6, 90, and 6 generate rows, of which 2, 30,
+and 2 changed the tree. All 752 rows matched, including 14 after
+normalization; no HEAD moved.
