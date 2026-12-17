@@ -1,0 +1,22 @@
+{
+  "id": "g1-realpath-symlink-loop",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "realpath",
+      ".",
+      "loop/tail"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "realpath",
+      ".",
+      "loop/tail"
+    ]
+  },
+  "cwd_tree": true
+}

@@ -1,0 +1,76 @@
+{
+  "id": "g1-implementation-guard-verification-float",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "implementation-guard",
+      ".",
+      "wi",
+      "{{sha:HEAD}}",
+      "older",
+      "1",
+      "{{sha:c0}}"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "implementation-guard",
+      ".",
+      "wi",
+      "{{sha:HEAD}}",
+      "older",
+      "1",
+      "{{sha:c0}}"
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "README.md": "base\n",
+          "src/a.py": "a0\n",
+          "docs/x.md": "x\n"
+        },
+        "message": "c0\n",
+        "tag": "v0"
+      },
+      {
+        "id": "c1",
+        "files": {
+          "docs/plan.md": "# Plan (Revision 3)\n\nbody\n",
+          "docs/registry.json": "{\n  \"work_item_id\": \"wi\",\n  \"plan_revision\": 3,\n  \"checkpoints\": [\n    {\n      \"id\": \"CP1\"\n    },\n    {\n      \"id\": \"CP2\",\n      \"depends_on\": [\n        \"CP1\"\n      ]\n    }\n  ]\n}\n",
+          "docs/mapping.json": "{\n  \"work_item_id\": \"wi\"\n}\n",
+          "docs/ai-workflow/registry/wi-artifacts.json": "{\n  \"work_item_id\": \"wi\",\n  \"schema_version\": 2,\n  \"plan_stage\": {\n    \"protected_paths\": [\n      \"docs/plan.md\",\n      \"docs/registry.json\",\n      \"docs/mapping.json\"\n    ],\n    \"excluded_paths\": {\n      \"docs/ai-workflow/WORKFLOW_STATE.json\": \"state\",\n      \"docs/other.md\": \"other\"\n    },\n    \"excluded_prefixes\": {\n      \"docs/ai-workflow/registry/\": \"declarations\",\n      \"app/\": \"product\"\n    }\n  },\n  \"implementation_stage\": {\n    \"protected_paths\": {\n      \"src/a.py\": \"code\"\n    },\n    \"protected_prefixes\": {\n      \"src/\": \"code\",\n      \"tests/\": \"tests\"\n    },\n    \"excluded_paths\": {\n      \"docs/x.md\": \"doc\"\n    },\n    \"excluded_prefixes\": {\n      \"docs/\": \"docs\",\n      \".ai-review/\": \"bundles\"\n    }\n  }\n}\n",
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"active_work_item_id\": \"wi\",\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_id\": \"wi\",\n      \"work_item_type\": \"process\",\n      \"plan_path\": \"docs/plan.md\",\n      \"registry_path\": \"docs/registry.json\",\n      \"mapping_path\": \"docs/mapping.json\",\n      \"base_commit\": \"v0\",\n      \"phase\": \"SELF_REVIEWING_IMPLEMENTATION\",\n      \"governing_workflow_version\": \"2.2\",\n      \"state_revision\": 3\n    }\n  }\n}\n"
+        },
+        "message": "c1\n"
+      },
+      {
+        "id": "p",
+        "files": {
+          "src/a.py": "a1\n",
+          "docs/x.md": "x1\n",
+          "src/new.py": "n\n"
+        },
+        "message": "c2\n"
+      },
+      {
+        "id": "t",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"active_work_item_id\": \"wi\",\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_id\": \"wi\",\n      \"work_item_type\": \"process\",\n      \"plan_path\": \"docs/plan.md\",\n      \"registry_path\": \"docs/registry.json\",\n      \"mapping_path\": \"docs/mapping.json\",\n      \"base_commit\": \"v0\",\n      \"phase\": \"AWAITING_LOCAL_IMPLEMENTATION_REVIEW\",\n      \"governing_workflow_version\": \"2.2\",\n      \"state_revision\": 4,\n      \"reviewed_implementation_head\": \"h\",\n      \"implementation_revision\": 1\n    }\n  }\n}\n"
+        },
+        "message": "record\n\nWorkflow-Bundle-Generation-Record: wi/1\nWorkflow-Work-Item: wi\n"
+      }
+    ],
+    "checkout": "main",
+    "unstaged": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\"work_items\": {\"wi\": {\"work_item_id\": \"wi\", \"reviewed_implementation_head\": \"d56b0aa72055fbed1bb149bd75d173a551853abd\", \"implementation_revision\": 1, \"work_item_type\": \"process\", \"phase\": \"AWAITING_LOCAL_IMPLEMENTATION_REVIEW\", \"governing_workflow_version\": \"2.2\"}}}",
+      "docs/ai-workflow/registry/wi-artifacts.json": "{\"work_item_id\": \"wi\", \"schema_version\": 2, \"plan_stage\": {\"protected_paths\": [\"docs/plan.md\", \"docs/registry.json\", \"docs/mapping.json\"], \"excluded_paths\": {\"docs/ai-workflow/WORKFLOW_STATE.json\": \"state\", \"docs/other.md\": \"other\"}, \"excluded_prefixes\": {\"docs/ai-workflow/registry/\": \"declarations\", \"app/\": \"product\"}}, \"implementation_stage\": {\"protected_paths\": {\"src/a.py\": \"code\", \"src/float.py\": 1.5}, \"protected_prefixes\": {\"src/\": \"code\", \"tests/\": \"tests\"}, \"excluded_paths\": {\"docs/x.md\": \"doc\"}, \"excluded_prefixes\": {\"docs/\": \"docs\", \".ai-review/\": \"bundles\"}}}"
+    }
+  },
+  "defect": "DIV-FLOAT"
+}

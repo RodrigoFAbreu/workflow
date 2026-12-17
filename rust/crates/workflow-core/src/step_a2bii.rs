@@ -101,7 +101,7 @@ fn get(item: &Value, key: &str) -> Value {
 
 /// A frozen refusal that carries `.evidence` (the lifecycle refusals, the witness escapes): the
 /// envelope's `evidence`, as the bodies report it.
-fn with_evidence(e: Error) -> StepError {
+pub(crate) fn with_evidence(e: Error) -> StepError {
     if let Some(Attr::Json(evidence)) = e.attr("evidence") {
         if evidence.is_object() {
             let code = match e.attr("code") {
