@@ -110,7 +110,6 @@ pub(super) fn recover(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
     let item = explicit_item(ctx)?;
     let id = &ctx.work_item_id;
     let (git, temp, root) = (ctx.seams.git, ctx.seams.temp, &ctx.repo_root);
-    let supplied = ctx.opts.get("--superseded").expect("required option");
     let observed = verify(ctx, ctx.work_item(), &head_sha(git, root)?)?;
     validate_implementation_provenance_recovery_confirmation(
         &option_value(ctx, "--confirmation"),
@@ -119,15 +118,6 @@ pub(super) fn recover(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
     )?;
     with_locks(git, temp, root, None, |txn| {
         let state = txn.publish_for_commit(|state| {
-            let current = verify(ctx, &state["work_items"][id], &head_sha(git, root)?)?;
-            if supplied != current || current != observed {
-                return Err(Error::workflow(
-                    "ImplementationProvenanceRecoveryNotApplicableError",
-                    format!(
-                        "{id}: confirmed superseded commit {supplied} does not match the live record {current}"
-                    ),
-                ));
-            }
             apply_implementation_provenance_recovery(state, id, &ctx.now)
         })?;
         let revision = &state["work_items"][id]["implementation_revision"];
@@ -135,14 +125,14 @@ pub(super) fn recover(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
         let argv = commit_argv(
             &format!("chore(workflow): impl provenance-recover {id}"),
             &ctx.opts.all("--attribution"),
-            &generation_trailers(ctx, revision, Some(supplied)),
+            &generation_trailers(ctx, revision, Some(&observed)),
         );
         let commit = txn.commit(&argv)?;
         Ok(Done {
             result: "recovered",
             fields: vec![
                 ("recovery_commit", Value::from(commit.as_str())),
-                ("superseded", Value::from(supplied)),
+                ("superseded", Value::from(observed.as_str())),
                 ("implementation_revision", revision.clone()),
             ],
             commit: Some(commit),

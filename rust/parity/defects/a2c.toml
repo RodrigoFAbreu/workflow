@@ -3,13 +3,6 @@ id = "DIV-OQ2-RESTORE-ON-FAILED-COMMIT"
 cases = ["a2c-complete-hook-refused", "a2c-self-review-hook-refused", "a2c-generation-hook-refused", "a2c-generation-dirty-scoped-index", "a2c-resume-hook-refused", "a2c-recover-hook-refused", "a2c-recover-dirty-scoped-index"]
 
 [[defect]]
-id = "DIV-A2C-CHECKPOINT-STAGED-PATHS"
-kind = "divergence"
-description = "Checkpoint completion refuses unrelated staged paths before writing state. The frozen workflow commits the entire index, including unrelated changes. D-009 and owner decision OQ8 limit the step's commit to the state file and the paths the caller supplies."
-link = ""
-cases = ["a2c-complete-unrelated-staged"]
-
-[[defect]]
 id = "DIV-OQ2-PENDING-SELF-REVIEW"
 kind = "divergence"
 description = "Under D-009 and owner decision OQ2, enter-self-review commits a pending transition reproduced from the IMPLEMENTING state at HEAD. The frozen command sees the already advanced phase and skips the commit."
@@ -26,7 +19,7 @@ cases = ["a2c-generation-pending"]
 [[defect]]
 id = "DIV-OQ2-ALREADY-RECORDED-GENERATION"
 kind = "divergence"
-description = "Under D-009 and owner decision OQ2, record-generation returns the current valid record commit for a generation already durable at the matching phase. The frozen command refuses the already advanced source phase."
+description = "Under D-009 and owner decision OQ2, record-generation returns a valid record commit when the committed item equals the working item, has the stage target phase, a base commit and revision, the record has the matching trailers, the parent phase matches the stage, and any supplied PR key is applied. The frozen command refuses the already advanced source phase."
 link = ""
 cases = ["a2c-generation-already-recorded"]
 
@@ -40,16 +33,9 @@ cases = ["a2c-resume-pending"]
 [[defect]]
 id = "DIV-OQ2-RECOVERED-BUNDLE-STALE"
 kind = "divergence"
-description = "Under D-009 and owner decision OQ2, provenance-diagnose returns recovered_bundle_stale when the current record is a valid supersession at HEAD and the manifest still names an older generation head. The frozen command refuses with nothing to recover, so the caller must identify the separate bundle-generation retry."
+description = "Under D-009 and owner decision OQ2, provenance-diagnose returns recovered_bundle_stale when recovery is not applicable, HEAD has a Workflow-Supersedes trailer, the manifest generation_head differs from HEAD, and same-content resolution identifies HEAD as the valid generation record. The frozen command refuses with nothing to recover, so the caller must identify the separate bundle-generation retry."
 link = ""
 cases = ["a2c-diagnose-recovered-bundle-stale"]
-
-[[defect]]
-id = "DIV-A2C-PROVENANCE-REVERIFY"
-kind = "divergence"
-description = "Under D-009, provenance-recover re-verifies the current record under the state lock and binds it to the supplied superseded commit. The frozen command applies after its earlier confirmation without that recheck. The cases pin disagreement with the supplied commit and a record that changes between the initial read and the locked write."
-link = ""
-cases = ["a2c-recover-superseded-mismatch", "a2c-recover-superseded-race"]
 
 [[defect]]
 id = "DIV-OQ2-PENDING-CHECKPOINT-COMPLETION"

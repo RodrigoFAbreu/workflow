@@ -40,16 +40,17 @@ pub(super) fn run(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
                         )
                     {
                         if let Some(clock) = working["last_transition"].as_str() {
-                            let rebuilt = resume_implementation_state(
+                            if let Ok(rebuilt) = resume_implementation_state(
                                 git,
                                 &head,
                                 root,
                                 id,
                                 clock,
                                 &confirmation,
-                            )?;
-                            if rebuilt["work_items"][id] == *working {
-                                return Ok(std::mem::take(state));
+                            ) {
+                                if rebuilt["work_items"][id] == *working {
+                                    return Ok(std::mem::take(state));
+                                }
                             }
                         }
                     }

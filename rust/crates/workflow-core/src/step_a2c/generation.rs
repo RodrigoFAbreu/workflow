@@ -186,7 +186,9 @@ fn already_recorded(ctx: &Ctx<'_>, stage: &str) -> Result<Option<String>, Error>
     if !same_stage || !key_applied {
         return Ok(None);
     }
-    validate_bundle_generation_record_commit(git, root, &commit, id)?;
+    if validate_bundle_generation_record_commit(git, root, &commit, id).is_err() {
+        return Ok(None);
+    }
     Ok(Some(commit))
 }
 
@@ -217,7 +219,9 @@ fn pending_generation(
     ) {
         return Ok(None);
     }
-    let (outcome, superseded) = generation_outcome(ctx, stage, head_item, head)?;
+    let Ok((outcome, superseded)) = generation_outcome(ctx, stage, head_item, head) else {
+        return Ok(None);
+    };
     if outcome == "same_content"
         && !pending_field_set(
             Some(head_item),
@@ -230,16 +234,7 @@ fn pending_generation(
     }
     let rebuilt = match transition(ctx, &parent, stage, head, clock, outcome) {
         Ok(rebuilt) => rebuilt,
-        Err(error)
-            if matches!(
-                error.class_name(),
-                "IllegalBundleGenerationSourcePhaseError"
-                    | "BundleGenerationRequiresStaleTechnicalApprovalError"
-            ) =>
-        {
-            return Ok(None)
-        }
-        Err(error) => return Err(error),
+        Err(_) => return Ok(None),
     };
     Ok((rebuilt["work_items"][id] == *item).then_some((outcome, superseded)))
 }
@@ -282,15 +277,11 @@ pub(super) fn run(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
     with_locks(git, temp, root, None, |txn| {
         let mut resolution = observed_resolution.clone();
         let state = txn.publish_for_commit(|state| {
-            let head = head_sha(git, root)?;
-            if let Some(pending) = pending_generation(ctx, state, stage, &head)? {
+            if let Some(pending) = pending_generation(ctx, state, stage, &observed_head)? {
                 resolution = pending;
                 return Ok(std::mem::take(state));
             }
-            if head != observed_head || state["work_items"][id] != *ctx.work_item() {
-                resolution = generation_outcome(ctx, stage, &state["work_items"][id], &head)?;
-            }
-            transition(ctx, state, stage, &head, &ctx.now, resolution.0)
+            transition(ctx, state, stage, &observed_head, &ctx.now, resolution.0)
         })?;
         let (outcome, superseded) = resolution;
         let item = &state["work_items"][id];

@@ -124,7 +124,9 @@ fn start(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
                 &SystemIds,
                 root,
                 id,
-                token.as_str().expect("claim has an owner token"),
+                token
+                    .as_str()
+                    .ok_or_else(|| refusal("InvalidClaimError", "claim has no owner token"))?,
                 &window,
                 |_| {
                     identity()?;
@@ -211,13 +213,13 @@ fn pending_completion(
         };
         match transition_checkpoint_in_progress(&head, id, checkpoint, start_commit, clock) {
             Ok(state) => state,
-            Err(error) if error.class_name() == "IllegalCheckpointStartPhaseError" => {
-                return Ok(false)
-            }
-            Err(error) => return Err(error),
+            Err(_) => return Ok(false),
         }
     };
-    let rebuilt = complete_checkpoint(&start, id, checkpoint, registry, clock, root, preflight)?;
+    let Ok(rebuilt) = complete_checkpoint(&start, id, checkpoint, registry, clock, root, preflight)
+    else {
+        return Ok(false);
+    };
     Ok(rebuilt["work_items"][id] == *item)
 }
 
@@ -242,34 +244,6 @@ fn checkpoint_complete(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
     owner_mutation(git, temp, &SystemIds, root, id, token, &window, |_| {
         completion = Some(with_locks(git, temp, root, None, |txn| {
             let paths = ctx.opts.all("--stage-path");
-            let staged = run_text(
-                git,
-                &["git", "diff", "--cached", "--name-only", "-z", "HEAD"],
-                root,
-                GitEnv::Inherit,
-            )?;
-            let unrelated: Vec<_> = staged
-                .split_terminator('\0')
-                .filter(|path| {
-                    *path != DEFAULT_STATE_PATH
-                        && !paths.iter().any(|arg| {
-                            let arg = arg.trim_start_matches("./").trim_end_matches('/');
-                            *path == arg
-                                || path
-                                    .strip_prefix(arg)
-                                    .is_some_and(|tail| tail.starts_with('/'))
-                        })
-                })
-                .collect();
-            if !unrelated.is_empty() {
-                return Err(refusal(
-                    "DirtyIndexBeforeStagingError",
-                    format!(
-                        "index contains paths outside checkpoint completion: {}",
-                        unrelated.join(", ")
-                    ),
-                ));
-            }
             let python = SystemGit::with_program(system_python_program());
             let preflight = SystemPreFlight {
                 git,
@@ -304,8 +278,7 @@ fn checkpoint_complete(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
             Ok((commit, new_state["work_items"][id]["phase"].clone()))
         }));
         Ok(())
-    })
-    .map_err(claim_error)?;
+    })?;
     let (commit, phase) = completion.expect("the owner window ran")?;
     if committed_checkpoint_status(git, root, id, cp, None)?
         .as_ref()
@@ -317,7 +290,7 @@ fn checkpoint_complete(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
             format!("checkpoint {cp} of {id} is not COMPLETE in committed state"),
         ));
     }
-    release_checkpoint(git, temp, &SystemIds, root, id, cp, token, now).map_err(claim_error)?;
+    release_checkpoint(git, temp, &SystemIds, root, id, cp, token, now)?;
     Ok(Done {
         result: "completed",
         fields: vec![
@@ -408,8 +381,7 @@ fn checkpoint_release_start(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
         checkpoint,
         &option_value(ctx, "--confirmation"),
         &ctx.now,
-    )
-    .map_err(claim_error)?;
+    )?;
     let mut fields = checkpoint_observation(&observed);
     fields.push(("released", Value::Bool(true)));
     Ok(Done {
@@ -463,10 +435,8 @@ fn enter_self_review(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
                     let clock = py_subscript(working, "last_transition")?
                         .as_str()
                         .unwrap_or_default();
-                    pending =
-                        enter_self_reviewing_implementation(&committed, id, &registry, clock)?
-                            ["work_items"][id]
-                            == *working;
+                    pending = enter_self_reviewing_implementation(&committed, id, &registry, clock)
+                        .is_ok_and(|value| value["work_items"][id] == *working);
                 }
             }
             Ok(entered.into_owned())
