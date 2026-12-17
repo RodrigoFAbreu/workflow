@@ -45,7 +45,7 @@ The R2a comparison uses the 113 job-minute baseline. Main parity jobs averaged *
 
 ## Cost table and shard balance
 
-`shard-costs.json` now contains 42,903 cases. **40,076 existing case values differ** from the previous table, and **2,648 new case IDs**. The generator medianed the summed `both` and `check` worker milliseconds for each case across the four main runs. `--check` matches the regenerated table.
+`shard-costs.json` now contains 42,903 cases. **40,076 existing case values differ** from the previous table, and **2,648 new case IDs**. The generator medianed the summed `both` and `check` worker milliseconds for each case across the four main runs. `--check` matches the regenerated table. Forty-five current cases, all `a2b2-am-*`, landed after these runs and are not in the table: shard selection costs them at the median fallback (774 ms) although they measure about 36–42 s each, roughly 30 worker-minutes together. The next refresh should include a `main` run that covers them.
 
 | Table | Predicted shard 1 (worker min) | Predicted shard 2 (worker min) | max/min |
 |---|---:|---:|---:|
