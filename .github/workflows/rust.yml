@@ -199,6 +199,8 @@ jobs:
       - name: Coverage ledger tests
         working-directory: .
         run: python3 -m unittest discover -s rust/coverage -p 'test_*.py'
+      - name: Install Bubblewrap
+        run: sudo apt-get install -y bubblewrap
       - name: Shadow harness tests
         working-directory: .
         run: python3 -m unittest discover -s rust/shadow -p 'test_*.py'

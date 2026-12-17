@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import pwd
 import re
 import shutil
 import stat
@@ -255,11 +256,13 @@ def cmd_run_writes(shadow, args):
     reference = os.path.abspath(reference) if reference else None
     scratch.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="write-pair-", dir=scratch) as root:
-        runner = WriteReplay(shadow, target, Path(root), scripts, rust, sandbox, git, build, reference)
+        runner = WriteReplay(shadow, target, Path(root), scripts, rust, sandbox, git, build, reference,
+                             args.python)
         check = runner.run_side([git, "rev-parse", "--git-dir"], runner.python_clone, parity.FIXED_DATE)
-        if check["exit_code"] != 0 or check["stdout"] != b".git\n":
+        if check["failure"] or check["exit_code"] != 0 or check["stdout"] != b".git\n":
             raise shadow.ShadowError("could not enter the scratch checkout with bubblewrap: "
-                                     + check["stderr"].decode("utf-8", "replace"))
+                                     + (check["stderr"].decode("utf-8", "replace").strip()
+                                        or check["failure"] or "unexpected checkout"))
         return shadow.cmd_run(args, writes=runner)
 
 
@@ -295,8 +298,8 @@ def classify(shadow, py, rs, uses):
     if not failures and not compare(py, rs):
         return "identical", {}, None, "pass"
     normalized, counts = [], Counter()
+    case = shadow._Case(clock_uses(py, rs, uses))
     for res in (py, rs):
-        case = shadow._Case(clock_uses(res, uses))
         result, tally = parity.normalize(case, res, res["root"])
         normalize_basis(shadow, res, result)
         normalize_floor(shadow, res, result)
@@ -333,23 +336,30 @@ def normalizer_uses(shadow, probe):
     return [parity.parse_use("s2a", {"name": "utc-now", "where": where}) for where in uses]
 
 
-def clock_uses(result, uses):
-    """Allow only the observed call's clock values at the declared locations."""
+def clock_value(result, use):
     started, ended = result["clock"]
+    target = use["target"]
+    data = result["files"].get(use["file"], {}).get("data") if target == "file" else result[target]
+    try:
+        value = json.loads(data)
+        for key in use["mode"][2:].split("."):
+            value = value[key]
+        if isinstance(value, str) and value.endswith("Z"):
+            stamp = datetime.datetime.fromisoformat(value).timestamp()
+            if started <= stamp <= ended:
+                return value
+    except (ValueError, KeyError, TypeError):
+        pass
+    return None
+
+
+def clock_uses(py, rs, uses):
+    """Allow clock values from each call's time window with the same format."""
     eligible = []
     for use in uses:
-        target = use["target"]
-        data = (result["files"].get(use["file"], {}).get("data") if target == "file" else result[target])
-        try:
-            value = json.loads(data)
-            for key in use["mode"][2:].split("."):
-                value = value[key]
-            if isinstance(value, str) and value.endswith("Z"):
-                stamp = datetime.datetime.fromisoformat(value).timestamp()
-                if started <= stamp <= ended:
-                    eligible.append(use)
-        except (ValueError, KeyError, TypeError):
-            continue
+        left, right = clock_value(py, use), clock_value(rs, use)
+        if left is not None and right is not None and re.sub(r"\d", "0", left) == re.sub(r"\d", "0", right):
+            eligible.append(use)
     return eligible
 
 
@@ -493,48 +503,76 @@ def match_defect(shadow, op, py, rs):
 
 
 class WriteReplay:
-    def __init__(self, shadow, target, root, scripts, rust, sandbox, git, build, reference):
+    def __init__(self, shadow, target, root, scripts, rust, sandbox, git, build, reference, python):
         self.shadow, self.root, self.scripts, self.rust = shadow, root, scripts, rust
         self.sandbox, self.build, self.reference = sandbox, build, reference
-        self.python_clone = shadow.make_clone(target, root, "python")
-        self.rust_clone = shadow.make_clone(target, root, "rust")
         origin = shadow._git_read(target, "remote", "get-url", "origin", check=False)
         match = ORIGIN.fullmatch(origin.stdout.decode("utf-8", "replace").strip())
         self.repository = match[1] if match else None
-        for clone in (self.python_clone, self.rust_clone):
-            shadow._git_write(clone, root, "config", "core.hooksPath", "/dev/null")
-            if self.repository:
-                shadow._git_write(clone, root, "remote", "set-url", "origin", f"https://github.com/{self.repository}.git")
+        clone_origin = f"https://github.com/{self.repository}.git" if self.repository else None
+        self.python_clone = shadow.make_clone(target, root, "python", origin=clone_origin)
+        self.rust_clone = shadow.make_clone(target, root, "rust", origin=clone_origin)
         self.work = root / "repo"
         self.work.mkdir()
         self.home, self.tmp = root / "home", root / "tmp"
         self.bin = root / "bin"
         self.bin.mkdir()
         (self.bin / "git").symlink_to(Path(git).resolve())
+        account_home = Path(pwd.getpwuid(os.getuid()).pw_dir).resolve()
+        self.profile = ["--unshare-all", "--new-session", "--die-with-parent",
+                        "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc",
+                        "--tmpfs", str(account_home)]
+        runtime = Path("/run/user") / str(os.getuid())
+        if runtime.is_dir():
+            self.profile.extend(("--tmpfs", str(runtime)))
+        executables = (Path(p).resolve() for p in (git, python, reference) if p)
+        for path in dict.fromkeys((self.bin, scripts, rust,
+                                   *(p for p in executables if account_home in p.parents))):
+            self.profile.extend(("--ro-bind", str(path), str(path)))
         self.binary_digest = oracle.file_digest(rust)
         self.release = oracle.load_pin().tag.removeprefix("v")
         self.empty_states = []
 
     def run_side(self, cmd, clone, stamp, *, stdin=None):
-        # Both processes see the same absolute repo path. Only their own
-        # checkout, HOME and TMPDIR are writable. Git transport is local only.
-        wrapped = [self.sandbox, "--die-with-parent", "--ro-bind", "/", "/", "--dev", "/dev",
-                   "--proc", "/proc", "--bind", str(clone), str(self.work),
-                   "--bind", str(self.home), str(self.home), "--bind", str(self.tmp), str(self.tmp),
-                   "--chdir", str(self.work), "--", *cmd]
+        before = self.shadow.clone_config(clone)
+        if before is None:
+            raise self.shadow.CloneConfigChanged("scratch clone Git configuration is unavailable")
         env = {"PATH": str(self.bin), "GIT_ALLOW_PROTOCOL": "file",
                "GIT_AUTHOR_NAME": "Shadow Replay", "GIT_AUTHOR_EMAIL": "shadow@example.invalid",
                "GIT_COMMITTER_NAME": "Shadow Replay", "GIT_COMMITTER_EMAIL": "shadow@example.invalid",
                "GIT_AUTHOR_DATE": stamp, "GIT_COMMITTER_DATE": stamp}
-        return self.shadow.run_one(wrapped, clone, self.home, self.tmp, extra_env=env, stdin=stdin)
+        with tempfile.TemporaryFile(dir=self.root) as info:
+            fd = info.fileno()
+            wrapped = [self.sandbox, *self.profile, "--info-fd", str(fd),
+                       "--bind", str(clone), str(self.work),
+                       "--bind", str(self.home), str(self.home), "--bind", str(self.tmp), str(self.tmp),
+                       "--chdir", str(self.work), "--", *cmd]
+            result = self.shadow.run_one(wrapped, clone, self.home, self.tmp, extra_env=env,
+                                         stdin=stdin, pass_fds=(fd,))
+            info.seek(0)
+            try:
+                status = json.load(info)
+                pid = status.get("child-pid") if isinstance(status, dict) else None
+                started = type(pid) is int and pid > 0
+            except ValueError:
+                started = False
+        if not result["failure"]:
+            if result["exit_code"] and result["stderr"].lstrip().startswith(b"bwrap:"):
+                result["failure"] = "bubblewrap failed"
+            elif not started:
+                result["failure"] = "bubblewrap did not report a child start"
+        if self.shadow.clone_config(clone) != before:
+            self.shadow.restore_clone_config(clone, before)
+            result["failure"] = "scratch clone Git configuration changed"
+        return result
 
     def prepare_verdict(self, probe, python, stamp, commit):
         stage, two_stage = probe.verdict
-        result = self.run_side([python, "-B", "-c", PREP_VERDICT, str(self.scripts),
+        result = self.run_side([python, "-B", "-P", "-c", PREP_VERDICT, str(self.scripts),
                                 probe.item, stage, str(two_stage), commit], self.python_clone, stamp)
-        if result["exit_code"] != 0:
+        if result["failure"] or result["exit_code"] != 0:
             raise self.shadow.ShadowError(f"{commit}: could not synthesize {stage} review for {probe.item}: "
-                                          + result["stderr"].decode("utf-8", "replace"))
+                                          + (result["failure"] or result["stderr"].decode("utf-8", "replace")))
         prepared = json.loads(result["stdout"])
         return prepared["payload"], {p: base64.b64decode(b) for p, b in prepared["files"].items()}
 
@@ -548,22 +586,26 @@ class WriteReplay:
         script = self.scripts / Path(script_name).name
         prog = "workflow state" if probe.front_end == "state" else str(script)
         argv = [str(self.tmp / "shadow-input") if a == INPUT_ARG else a for a in probe.argv]
-        cmd = ([python, "-B", "-c", PYTHON_CLI, str(script), prog, *argv] if side == "python"
+        cmd = ([python, "-B", "-P", "-c", PYTHON_CLI, str(script), prog, *argv] if side == "python"
                else [str(self.rust), probe.front_end, *argv])
         if payload is not None:
-            cmd = [python, "-B", "-c", STAGE_INPUT, str(self.tmp / "shadow-input"), *cmd]
+            cmd = [python, "-B", "-P", "-c", STAGE_INPUT, str(self.tmp / "shadow-input"), *cmd]
         stdin = payload.encode() if payload is not None else None
         started = int(time.time())
         res = self.run_side(cmd, clone, stamp, stdin=stdin)
         res["clock"] = (started, time.time())
-        files, git = snapshot(shadow, clone)
+        files, git = initial
+        try:
+            files, git = snapshot(shadow, clone)
+            if probe.op == "--commit-gate-policy-floor" and initial[1][0] != git[0] and shadow.STATE_PATH in files:
+                commit_body = shadow._git_read(clone, "cat-file", "commit", "HEAD").stdout.partition(b"\n")[2]
+                commit_tree = shadow._git_read(clone, "ls-tree", "-r", "-z", "HEAD").stdout
+                state_blob = shadow._git_read(clone, "hash-object", "--no-filters", shadow.STATE_PATH).stdout.strip()
+                res["floor_commit"] = (commit_body, commit_tree, state_blob)
+        except shadow.CloneConfigChanged as exc:
+            res["failure"] = str(exc)
         res.update(files=files, git=git, deleted=sorted(initial[0].keys() - files.keys()),
                    repo=str(self.work), root=str(self.tmp))
-        if probe.op == "--commit-gate-policy-floor" and initial[1][0] != git[0] and shadow.STATE_PATH in files:
-            commit_body = shadow._git_read(clone, "cat-file", "commit", "HEAD").stdout.partition(b"\n")[2]
-            commit_tree = shadow._git_read(clone, "ls-tree", "-r", "-z", "HEAD").stdout
-            state_blob = shadow._git_read(clone, "hash-object", "--no-filters", shadow.STATE_PATH).stdout.strip()
-            res["floor_commit"] = (commit_body, commit_tree, state_blob)
         return res, initial
 
     def replay(self, meta, state, items, python, ledger, diffs):
@@ -589,7 +631,8 @@ class WriteReplay:
             uses = normalizer_uses(shadow, probe)
             cls, used, detail, classification = classify(shadow, py, rs, uses)
             evidence = {}
-            if cls == "DIFF":
+            if cls == "DIFF" and not any(shadow.abnormal(res, side)
+                                         for side, res in (("python", py), ("rust", rs))):
                 defect = match_defect(shadow, probe.op, py, rs)
                 if defect:
                     classification = f"defect:{defect[0]}"
@@ -616,15 +659,27 @@ class WriteReplay:
                 "tree_before": tree_digest(shadow, *before),
                 "tree_after": {side: tree_digest(shadow, res["files"], res["git"])
                                for side, res in (("python", py), ("rust", rs))},
+                "head_moved": {side: res["git"][0] != before[1][0]
+                               for side, res in (("python", py), ("rust", rs))},
                 **evidence,
             }
             done.append(shadow.append_record(ledger, diffs, rec, py, rs))
         return done
 
     def summary(self, records, requested):
+        operations = {}
+        for record in records:
+            op = record["op"]
+            if op == "record-external-result":
+                op = f"{op}/{record['argv'][4]}"
+            counts = operations.setdefault(op, {"tree_changed": 0, "head_moved": 0})
+            write = record["write"]
+            counts["tree_changed"] += any(d != write["tree_before"] for d in write["tree_after"].values())
+            counts["head_moved"] += any(write["head_moved"].values())
         return {
             "states_checked": requested,
             "states_without_write_probes": self.empty_states,
             "write_classifications": dict(Counter(r["write"]["classification"] for r in records)),
             "exit_pairs": dict(Counter(f"{r['exit']['python']}/{r['exit']['rust']}" for r in records)),
+            "write_operations": operations,
         }

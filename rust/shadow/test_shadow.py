@@ -1120,7 +1120,6 @@ class WriteRunRefusals(unittest.TestCase):
             self.assertEqual(list(scratch.iterdir()), [])
 
 
-@unittest.skipUnless(shutil.which("bwrap"), "write replay requires bubblewrap")
 class WriteRuns(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -1145,15 +1144,28 @@ def _plan_review_publication_status_cli():
 """
         (self.scripts / "workflow_state.py").write_text(self.python_body)
 
-    def replay(self, rust_text, *, findings_only=False):
+    def replay(self, rust_text, *, findings_only=False, sandbox=None, rust_extra=""):
+        if sandbox is None:
+            bwrap = shutil.which("bwrap")
+            if not bwrap:
+                self.skipTest("write replay requires bubblewrap")
+            trial = subprocess.run([bwrap, "--unshare-all", "--new-session", "--ro-bind", "/", "/",
+                                    "--", shutil.which("true")],
+                                   stdin=subprocess.DEVNULL, capture_output=True, check=False)
+            if trial.returncode:
+                self.skipTest("bubblewrap namespaces unavailable: " + trial.stderr.decode().strip())
         self.binary.write_text(f"#!{sys.executable}\n{self.python_body}\nimport sys\n"
                                f"if not {findings_only!r} or sys.argv[2] == '--write-findings-record':\n"
-                               f"    write_record({rust_text!r})\nelse:\n    write_record('record')\n")
+                               f"    write_record({rust_text!r})\nelse:\n    write_record('record')\n"
+                               + rust_extra)
         self.binary.chmod(0o755)
         argv = ["run-writes", "--target", str(self.target), "--rust", str(self.binary), "--build-commit", "HEAD",
                 "--scratch", str(self.root / "pairs"), "--state-dir", str(self.ledger.parent), "--last", "1",
                 "--python", sys.executable]
-        with mock.patch("shadow_writes.frozen_scripts", return_value=self.scripts):
+        which = shutil.which
+        with (mock.patch("shadow_writes.frozen_scripts", return_value=self.scripts),
+              mock.patch("shadow_writes.shutil.which",
+                         side_effect=lambda name: str(sandbox) if sandbox and name == "bwrap" else which(name))):
             code, out, err = quiet(shadow.main, argv)
         self.assertIn(code, (0, 1), out + err)
         self.assertFalse((self.target / ".ai-review/findings").exists())
@@ -1168,6 +1180,52 @@ def _plan_review_publication_status_cli():
             write = r["write"]
             self.assertEqual(write["tree_after"]["python"], write["tree_after"]["rust"])
             self.assertNotEqual(write["tree_before"], write["tree_after"]["python"])
+            self.assertEqual(write["head_moved"], {"python": False, "rust": False})
+        summary = json.loads(next(self.ledger.parent.glob("*.summary.json")).read_text())
+        self.assertEqual(summary["write_operations"], {
+            "--write-findings-record": {"tree_changed": 1, "head_moved": 0},
+            "--commit-gate-policy-floor": {"tree_changed": 1, "head_moved": 0},
+        })
+
+    def test_sandbox_failure_on_both_sides_is_a_diff(self):
+        sandbox = self.root / "bwrap"
+        for label, probe in {
+            "bubblewrap failed": 'start(); sys.exit("bwrap: launch failed")',
+            "bubblewrap did not report a child start": "sys.exit(0)",
+        }.items():
+            with self.subTest(label=label):
+                sandbox.write_text(f"""#!{sys.executable}
+import os
+import sys
+
+def start():
+    fd = int(sys.argv[sys.argv.index("--info-fd") + 1])
+    os.write(fd, b'{{"child-pid": 123}}')
+
+if sys.argv[-2:] == ["rev-parse", "--git-dir"]:
+    start()
+    print(".git")
+else:
+    {probe}
+""")
+                sandbox.chmod(0o755)
+                code, rows = self.replay("record", sandbox=sandbox)
+                self.assertEqual(code, 1)
+                for row in rows[-2:]:
+                    self.assertEqual(row["class"], "DIFF")
+                    self.assertEqual(row["write"]["classification"], "port-error")
+                    self.assertEqual(row["abnormal"], {"python": label, "rust": label})
+
+    def test_git_config_change_is_a_diff(self):
+        code, records = self.replay("record", rust_extra="""
+with Path(".git/config").open("a") as config:
+    config.write("\\n[shadow]\\n    replay = true\\n")
+""")
+        self.assertEqual(code, 1)
+        for row in records:
+            self.assertEqual(row["write"]["classification"], "port-error")
+            self.assertEqual(row["abnormal"], {"python": None, "rust": "scratch clone Git configuration changed"})
+            self.assertEqual(row["write"]["tree_after"]["python"], row["write"]["tree_after"]["rust"])
 
     def test_planted_tree_difference_is_port_error(self):
         code, records = self.replay("different record")
@@ -1236,6 +1294,18 @@ def _plan_review_publication_status_cli():
 
 
 class WriteClockComparison(unittest.TestCase):
+    def test_clock_precision_difference_is_a_diff(self):
+        from shadow_writes import classify
+
+        def result(stamp):
+            return dict(res(json.dumps({"time": stamp}).encode()), clock=(1797465600, 1797465602),
+                        root="/replay", repo="/repo", deleted=[], files={}, git=(b"head", b"index"))
+
+        use = shadow.parity.parse_use("s2a", {"name": "utc-now", "where": "stdout:$.time"})
+        py = result("2026-12-17T00:00:00Z")
+        rs = result("2026-12-17T00:00:00.123456Z")
+        self.assertEqual(classify(shadow, py, rs, [use])[0], "DIFF")
+
     def test_floor_commit_clock_normalization_preserves_commit_metadata(self):
         from shadow_writes import Probe, classify, normalizer_uses
 

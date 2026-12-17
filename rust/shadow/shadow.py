@@ -101,6 +101,10 @@ class ShadowError(Exception):
     pass
 
 
+class CloneConfigChanged(ShadowError):
+    pass
+
+
 def sha256(data):
     return hashlib.sha256(data if isinstance(data, bytes) else data.encode("utf-8")).hexdigest()
 
@@ -111,10 +115,50 @@ def utc_today():
 
 # --------------------------------------------------------------------- git
 
+def clone_config(clone):
+    config = Path(clone) / ".git" / "config"
+    if config.parent.is_symlink() or config.is_symlink() or not config.is_file():
+        return None
+    return config.read_bytes()
+
+
+def restore_clone_config(clone, original):
+    git_dir = Path(clone) / ".git"
+    if git_dir.is_symlink() or not git_dir.is_dir():
+        raise CloneConfigChanged("scratch clone Git directory changed")
+    with tempfile.TemporaryDirectory(dir=git_dir) as tmp:
+        saved = Path(tmp) / "config"
+        saved.write_bytes(original)
+        saved.replace(git_dir / "config")
+
+
+def _clone_git_env():
+    return {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
+
+
+CLONE_GIT_OPTIONS = ("-c", "core.fsmonitor=false", "-c", f"core.hooksPath={os.devnull}")
+
+
+def _git_in_clone(clone, *args):
+    before = clone_config(clone)
+    if before is None:
+        raise CloneConfigChanged("scratch clone Git configuration is unavailable")
+    try:
+        return subprocess.run(["git", *CLONE_GIT_OPTIONS, "-C", str(clone), *args],
+                              env=_clone_git_env(), capture_output=True, timeout=CALL_TIMEOUT)
+    finally:
+        if clone_config(clone) != before:
+            restore_clone_config(clone, before)
+            raise CloneConfigChanged("scratch clone Git configuration changed")
+
+
 def _git_read(repo, *args, check=True):
     """A git command that only reads (log, show, rev-parse, status without
     optional locks); never used to write."""
-    p = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, timeout=CALL_TIMEOUT)
+    if (Path(repo) / ".git" / CLONE_MARKER).is_file():
+        p = _git_in_clone(repo, *args)
+    else:
+        p = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, timeout=CALL_TIMEOUT)
     if check and p.returncode != 0:
         raise ShadowError("git %s failed in %s: %s" % (" ".join(args), repo, p.stderr.decode("utf-8", "replace").strip()))
     return p
@@ -136,7 +180,7 @@ def _git_write(clone, scratch, *args):
     """Every git command that writes goes through here, and only into a scratch clone."""
     if not is_scratch_clone(clone, scratch):
         raise ShadowError("refused: %s is not a scratch clone under %s (git %s)" % (clone, scratch, " ".join(args)))
-    p = subprocess.run(["git", "-C", str(clone), *args], capture_output=True, timeout=CALL_TIMEOUT)
+    p = _git_in_clone(clone, *args)
     if p.returncode != 0:
         raise ShadowError("git %s failed in %s: %s" % (" ".join(args), clone, p.stderr.decode("utf-8", "replace").strip()))
     return p
@@ -155,7 +199,7 @@ def check_outside(path, target, what):
         raise ShadowError("refused: the %s %s is inside the target %s" % (what, path, target))
 
 
-def make_clone(target, scratch, name):
+def make_clone(target, scratch, name, *, origin=None):
     """Clone target into scratch/name (objects copied, no hardlinks); the target is only read."""
     check_scratch(target, scratch)
     scratch = Path(scratch).resolve()
@@ -165,8 +209,11 @@ def make_clone(target, scratch, name):
             raise ShadowError("refused: %s exists and is not a scratch clone" % dest)
         shutil.rmtree(dest)
     scratch.mkdir(parents=True, exist_ok=True)
-    p = subprocess.run(["git", "clone", "-q", "--no-hardlinks", "--no-checkout", str(Path(target).resolve()), str(dest)],
-                       capture_output=True, timeout=600)
+    local = str(Path(target).resolve())
+    options = ["-c", f"url.{local}.insteadOf={origin}"] if origin else []
+    p = subprocess.run(["git", *CLONE_GIT_OPTIONS, *options, "clone", "-q", "--no-hardlinks",
+                        "--no-checkout", "--config", f"core.hooksPath={os.devnull}", origin or local, str(dest)],
+                       env={**_clone_git_env(), "GIT_ALLOW_PROTOCOL": "file"}, capture_output=True, timeout=600)
     if p.returncode != 0:
         raise ShadowError("git clone failed: %s" % p.stderr.decode("utf-8", "replace").strip())
     (dest / ".git" / CLONE_MARKER).write_text(str(dest) + "\n", "utf-8")
@@ -316,7 +363,7 @@ def commands(front_end, argv, clone, python, rust_dir):
     return ([python, "-B", str(Path(clone) / script), *argv], [str(Path(rust_dir) / RUST_BINARIES[front_end]), *argv])
 
 
-def run_one(cmd, cwd, home, tmp, *, extra_env=None, stdin=None):
+def run_one(cmd, cwd, home, tmp, *, extra_env=None, stdin=None, pass_fds=()):
     for d in (home, tmp):
         if Path(d).exists():
             shutil.rmtree(d)
@@ -325,7 +372,8 @@ def run_one(cmd, cwd, home, tmp, *, extra_env=None, stdin=None):
     failure = None
     try:
         p = subprocess.run(cmd, cwd=str(cwd), env={**call_env(home, tmp), **(extra_env or {})},
-                           input=stdin, capture_output=True, timeout=CALL_TIMEOUT)
+                           input=stdin, stdin=subprocess.DEVNULL if stdin is None else None,
+                           pass_fds=pass_fds, capture_output=True, timeout=CALL_TIMEOUT)
         out, err, code = p.stdout, p.stderr, p.returncode
     except subprocess.TimeoutExpired as exc:
         out, err, code, failure = exc.stdout or b"", exc.stderr or b"", None, "timeout"
@@ -524,7 +572,7 @@ def append_record(ledger, diffs, rec, py, rs):
 
 
 def cpython_version(python):
-    p = subprocess.run([python, "-c", "import sys; print('%d.%d.%d' % sys.version_info[:3])"],
+    p = subprocess.run([python, "-P", "-c", "import sys; print('%d.%d.%d' % sys.version_info[:3])"],
                        capture_output=True, text=True, timeout=60, check=True)
     return p.stdout.strip()
 
