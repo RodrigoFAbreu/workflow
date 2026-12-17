@@ -60,13 +60,16 @@ EXIT_CODE = (b"\xb8\x3c\x00\x00\x00"                     # mov eax, 60 (exit)
              b"\x0f\x05")                                # syscall
 
 
-def tiny_elf(text: bytes, machine: int = 62) -> bytes:
-    """A static ELF64 executable that writes `text` to stdout and exits 0."""
+def tiny_elf(text: bytes, machine: int = 62, fd: int = 1, status: int = 0) -> bytes:
+    """A static ELF64 executable that writes `text` to `fd` and exits `status`."""
     code = (b"\xb8\x01\x00\x00\x00"                     # mov eax, 1 (write)
-            b"\xbf\x01\x00\x00\x00"                     # mov edi, 1 (stdout)
-            b"\x48\x8d\x35" + struct.pack("<i", 16)     # lea rsi, [rip + 16] (text)
+            b"\xbf" + struct.pack("<I", fd)               # mov edi, fd
+            + b"\x48\x8d\x35" + struct.pack("<i", 19)   # lea rsi, [rip + 19] (text)
             + b"\xba" + struct.pack("<I", len(text))    # mov edx, len(text)
-            + b"\x0f\x05" + EXIT_CODE)                  # syscall, exit(0)
+            + b"\x0f\x05"                               # syscall
+            b"\xb8\x3c\x00\x00\x00"                     # mov eax, 60 (exit)
+            b"\xbf" + struct.pack("<I", status)           # mov edi, status
+            + b"\x0f\x05")                               # syscall
     return elf_image(code, text, machine)
 
 
@@ -407,6 +410,63 @@ class AddNativeTest(unittest.TestCase):
         record = package.add_native(self.source, self.binary(describe_elf(HEAD_DESCRIBE)),
                                     forbidden_paths=[builder])
         self.assertEqual(record["target_path"], package.NATIVE_TARGET)
+
+    def test_the_path_check_is_anchored(self):
+        crate = b"\0crates/x/src/y.rs\0/rustc/0123abcd/library/core/src/lib.rs\0/cargo-home/x\0"
+        elf = self.binary(describe_elf(HEAD_DESCRIBE) + crate)
+        for root in ("/src", "/rust", "/build", "/cargo"):
+            with self.subTest(root=root):
+                self.assertEqual(package.add_native(
+                    self.source, elf, forbidden_paths=[Path(root)])["target_path"],
+                    package.NATIVE_TARGET)
+                (self.source / package.NATIVE_LOCATION).unlink()
+                self.rewrite_manifest(self.drop_native)
+        for root, tail in (("/src", b"/main.rs"), ("/home/b/.cargo", b"/registry/x.rs"),
+                           ("/rust", b"")):
+            with self.subTest(refused=root):
+                data = describe_elf(HEAD_DESCRIBE) + b"\0" + root.encode() + tail + b"\0"
+                self.assert_refused(self.binary(data), f"contains the build path {root}",
+                                    forbidden_paths=[Path(root)])
+
+    @staticmethod
+    def drop_native(manifest):
+        manifest["artifacts"] = [r for r in manifest["artifacts"]
+                                 if r["target_path"] != package.NATIVE_TARGET]
+        manifest["counts"]["artifacts"] -= 1
+        manifest["counts"]["by_category"]["distribution"] -= 1
+
+    def test_describe_failure_reports_its_error_output(self):
+        self.assert_refused(self.binary(tiny_elf(b"boom\n", fd=2, status=3)),
+                            "protocol describe exited 3: boom")
+
+    def test_build_refuses_a_manifest_changed_after_staging(self):
+        binary = self.binary(describe_elf(HEAD_DESCRIBE))
+        real = package.add_native
+
+        def staged_then_changed(*args, **kwargs):
+            record = real(*args, **kwargs)
+            path = args[0] / package.MANIFEST_NAME
+            manifest = json.loads(path.read_bytes())
+            manifest["artifacts"][-1]["rationale"] += " "
+            path.write_bytes(package._manifest_text(manifest))
+            return record
+
+        with mock.patch.object(package, "add_native", staged_then_changed):
+            code, out, err = run_cli("--repo", str(REPO_ROOT), "build", "--commit", "HEAD",
+                                     "--out", str(self.tmp / "out"), "--native-binary",
+                                     str(binary))
+        self.assertNotEqual(code, release.EXIT_OK)
+        self.assertIn("the packaged manifest is not the one add_native wrote", err)
+
+    @unittest.skipUnless(REAL_BINARY, "WORKFLOW_NATIVE_BINARY names no real build")
+    def test_real_build_passes_the_path_check(self):
+        real = Path(REAL_BINARY)
+        for root in (REPO_ROOT, Path("/src"), Path("/rust"), Path("/build")):
+            with self.subTest(root=str(root)):
+                package.add_native(self.source, real, forbidden_paths=[root])
+                (self.source / package.NATIVE_LOCATION).unlink()
+                self.rewrite_manifest(self.drop_native)
+        self.assert_refused(real, "contains the build path /rustc", forbidden_paths=[Path("/rustc")])
 
     def test_describe_runs_outside_the_staged_tree(self):
         seen = []

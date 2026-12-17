@@ -764,7 +764,7 @@ stripped, so the file carries no path of the build machine (or build it in CI):
 ```bash
 version=$(git show HEAD:manifest.json | python3 -c "import json,sys; print(json.load(sys.stdin)['workflow_version'])")
 root=$(git rev-parse --show-toplevel)
-( cd rust && RUSTFLAGS="--remap-path-prefix=$root=/src --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo -C strip=symbols" \
+( cd rust && RUSTFLAGS="--remap-path-prefix=$root=/src --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo-home -C strip=symbols" \
     WORKFLOW_RELEASE_VERSION="$version" cargo build --locked --release -p workflow --bin workflow )
 python tools/release/release.py build --commit HEAD --out "$(mktemp -d)" \
     --native-binary rust/target/release/workflow --native-source-commit "$(git rev-parse HEAD)"

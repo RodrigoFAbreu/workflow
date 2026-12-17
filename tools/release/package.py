@@ -40,6 +40,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 import zlib
 from collections.abc import Iterable
 from dataclasses import dataclass
@@ -375,31 +376,39 @@ def _describe_output(argv: list[str], what: str, cwd: Path) -> bytes:
     def limit_output():
         resource.setrlimit(resource.RLIMIT_FSIZE, (cap + 1, cap + 1))
 
-    out_path = cwd / ".describe-output"
-    with out_path.open("wb") as sink:
-        try:
-            proc = subprocess.Popen(argv, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
-                                    stdout=sink, stderr=subprocess.DEVNULL,
-                                    start_new_session=True, preexec_fn=limit_output)
-        except OSError as exc:
-            raise PackageError(f"cannot run {what}: {exc}") from exc
-        try:
+    with tempfile.TemporaryDirectory(prefix="workflow-describe-out-") as tmp:
+        out_path, err_path = Path(tmp) / "stdout", Path(tmp) / "stderr"
+        with out_path.open("wb") as sink, err_path.open("wb") as errors:
             try:
-                proc.wait(timeout=NATIVE_DESCRIBE_TIMEOUT)
-            except subprocess.TimeoutExpired as exc:
-                raise PackageError(f"{what} did not finish within "
-                                   f"{NATIVE_DESCRIBE_TIMEOUT} s") from exc
-        finally:
+                proc = subprocess.Popen(argv, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
+                                        stdout=sink, stderr=errors, start_new_session=True,
+                                        preexec_fn=limit_output)
+            except OSError as exc:
+                raise PackageError(f"cannot run {what}: {exc}") from exc
             try:
-                os.killpg(proc.pid, signal.SIGKILL)
-            except OSError:
-                pass
-            proc.wait()
-    if out_path.stat().st_size > cap:
-        raise PackageError(f"{what} printed more than {cap} bytes")
-    if proc.returncode != 0:
-        raise PackageError(f"{what} exited {proc.returncode}")
-    return out_path.read_bytes()
+                deadline = time.monotonic() + NATIVE_DESCRIBE_TIMEOUT
+                # Wait without reaping, so the group is killed while its id is ours.
+                while True:
+                    if os.waitid(os.P_PID, proc.pid,
+                                 os.WEXITED | os.WNOHANG | os.WNOWAIT) is not None:
+                        break
+                    if time.monotonic() >= deadline:
+                        raise PackageError(f"{what} did not finish within "
+                                           f"{NATIVE_DESCRIBE_TIMEOUT} s")
+                    time.sleep(0.01)
+            finally:
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except OSError:
+                    pass
+                proc.wait()
+        if out_path.stat().st_size > cap:
+            raise PackageError(f"{what} printed more than {cap} bytes")
+        if proc.returncode != 0:
+            with err_path.open("rb") as handle:
+                text = handle.read(200).decode("utf-8", "replace").strip()
+            raise PackageError(f"{what} exited {proc.returncode}" + (f": {text}" if text else ""))
+        return out_path.read_bytes()
 
 
 def native_describe(data: bytes, work: Path) -> bytes:
@@ -450,7 +459,8 @@ def _manifest_text(manifest: dict) -> bytes:
 
 
 def add_native(release_dir: Path, binary: Path, *, host: str | None = None,
-               forbidden_paths: Iterable[Path] = ()) -> dict:
+               forbidden_paths: Iterable[Path] = (),
+               written: list | None = None) -> dict:
     """Stage the native `workflow` executable into the staged release at
     `release_dir` and return its new manifest record.
 
@@ -461,7 +471,8 @@ def add_native(release_dir: Path, binary: Path, *, host: str | None = None,
     own `workflow_protocol.py describe` (a different `workflow_release` is
     reported as such). The executable and the describe runs stay outside
     `release_dir`, and the executable must not contain any of
-    `forbidden_paths`, as an absolute path.
+    `forbidden_paths`, as an absolute path. When `written` is a list, the
+    manifest bytes written are appended to it.
     The executable goes to `payload/scripts/workflow` with mode 0755; the
     manifest gains a `distribution` record (`executable: true`) in
     `target_path` order and its counts follow. Nothing changes on a refusal.
@@ -505,7 +516,8 @@ def add_native(release_dir: Path, binary: Path, *, host: str | None = None,
         raise PackageError(f"the native executable is not a {NATIVE_PLATFORM} ELF executable")
     for path in forbidden_paths:
         needle = os.fsencode(str(path))
-        if len(needle) >= _MIN_PATH_LENGTH and needle in data:
+        if len(needle) >= _MIN_PATH_LENGTH and re.search(
+                rb"(?<![A-Za-z0-9_.\-/])" + re.escape(needle) + rb"(?=/|\x00|$)", data):
             raise PackageError(
                 f"the native executable contains the build path {path}: build it with "
                 f"--remap-path-prefix for the checkout and the cargo directory, and strip it")
@@ -535,13 +547,16 @@ def add_native(release_dir: Path, binary: Path, *, host: str | None = None,
     artifacts.insert(index, record)
     counts["artifacts"] += 1
     by_category["distribution"] += 1
-    (root / MANIFEST_NAME).write_bytes(_manifest_text(manifest))
+    new_bytes = _manifest_text(manifest)
+    (root / MANIFEST_NAME).write_bytes(new_bytes)
     try:
         verify_release(root)
     except PackageError:
         (root / MANIFEST_NAME).write_bytes(manifest_bytes)
         staged.unlink(missing_ok=True)
         raise
+    if written is not None:
+        written.append(new_bytes)
     return record
 
 

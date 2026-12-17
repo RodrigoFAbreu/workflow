@@ -467,12 +467,16 @@ def cmd_build(args) -> int:
         scratch = Path(tmp)
         source = package.stage(args.repo, commit, scratch / "release")
         native = None
+        written: list[bytes] = []
         if args.native_binary is not None:
             native = package.add_native(
                 source, args.native_binary,
                 forbidden_paths=[args.repo.resolve(), Path(os.environ.get(
-                    "CARGO_HOME") or os.path.expanduser("~/.cargo"))])
+                    "CARGO_HOME") or os.path.expanduser("~/.cargo"))],
+                written=written)
         built = package.build(source, out)
+        if written and built.manifest.read_bytes() != written[0]:
+            raise ReleaseError("the packaged manifest is not the one add_native wrote")
         package.build(source, scratch / "again")
         for name in package.asset_names(built.version):
             if package.file_sha256(out / name) != package.file_sha256(scratch / "again" / name):
