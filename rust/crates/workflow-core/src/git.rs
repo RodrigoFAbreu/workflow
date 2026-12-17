@@ -332,18 +332,14 @@ impl GitRunner for SystemGit {
 /// environment: the `PATH` the caller sets, else the inherited one, else
 /// `os.defpath`; an empty entry stays empty (the current directory).
 fn exec_path(cmd: &GitCommand) -> Vec<Vec<u8>> {
-    let value: Option<OsString> = if let Some((_, v)) = cmd
-        .env_set
-        .iter()
-        .rev()
-        .find(|(k, _)| k == "PATH")
-    {
-        Some(OsString::from(v.clone()))
-    } else if cmd.env_remove.iter().any(|k| k == "PATH") {
-        None
-    } else {
-        std::env::var_os("PATH")
-    };
+    let value: Option<OsString> =
+        if let Some((_, v)) = cmd.env_set.iter().rev().find(|(k, _)| k == "PATH") {
+            Some(OsString::from(v.clone()))
+        } else if cmd.env_remove.iter().any(|k| k == "PATH") {
+            None
+        } else {
+            std::env::var_os("PATH")
+        };
     let raw = value.map_or_else(|| b"/bin:/usr/bin".to_vec(), OsStringExt::into_vec);
     raw.split(|b| *b == b':').map(<[u8]>::to_vec).collect()
 }
