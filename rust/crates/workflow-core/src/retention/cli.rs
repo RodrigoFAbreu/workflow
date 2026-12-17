@@ -26,11 +26,11 @@ const COMMAND_HELP: [&str; 4] = [
     "remove archives past the time to live (a dry run without --apply)",
 ];
 
-fn root_help(env: &FormatEnv) -> String {
+fn root_help(env: &FormatEnv, prog: &str) -> String {
     use crate::pyargparse::textwrap::{fill, wrap};
 
     let width = env.columns() - 2;
-    let prefix = format!("usage: {PROG}");
+    let prefix = format!("usage: {prog}");
     let positional = format!("{CHOICES} ...");
     let full = format!("{prefix} [-h] {positional}");
     let mut out = if full.len() as i64 <= width {
@@ -113,8 +113,13 @@ pub(super) fn ttl_of(text: &str) -> Result<i64, RetentionError> {
     ))
 }
 
-fn subcommand_parser(command: &str, repo_default: &str, colorize: bool) -> ArgumentParser {
-    let mut report = ArgumentParser::new(format!("{PROG} {command}"))
+fn subcommand_parser(
+    command: &str,
+    repo_default: &str,
+    colorize: bool,
+    prog: &str,
+) -> ArgumentParser {
+    let mut report = ArgumentParser::new(format!("{prog} {command}"))
         .raise_on_error()
         .colorize(colorize);
     if command != "report" {
@@ -178,6 +183,20 @@ pub fn retention_command(
     colorize: bool,
     zstd: Option<&OsStr>,
 ) -> Result<CommandOutput, ReportError> {
+    retention_command_with_prog(context, argv, repo_default, now, env, colorize, zstd, PROG)
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn retention_command_with_prog(
+    context: &ReportContext<'_>,
+    argv: &[String],
+    repo_default: &str,
+    now: i64,
+    env: &FormatEnv,
+    colorize: bool,
+    zstd: Option<&OsStr>,
+    prog: &str,
+) -> Result<CommandOutput, ReportError> {
     // The shared argument parser supports raising subcommands. Its root formatter has no
     // subcommand help, so the root's help action is handled before parsing.
     for arg in argv {
@@ -191,7 +210,7 @@ pub fn retention_command(
         }
         if matches!(arg.as_str(), "-h" | "--h" | "--he" | "--hel" | "--help") {
             return Ok(CommandOutput {
-                stdout: root_help(env),
+                stdout: root_help(env, prog),
                 ..CommandOutput::default()
             });
         }
@@ -206,10 +225,10 @@ pub fn retention_command(
             break;
         }
     }
-    let mut parser = ArgumentParser::new(PROG).add_help(false).raise_on_error();
+    let mut parser = ArgumentParser::new(prog).add_help(false).raise_on_error();
     parser.add_subparsers("command", false);
     for command in COMMANDS {
-        *parser.add_parser(command) = subcommand_parser(command, repo_default, colorize);
+        *parser.add_parser(command) = subcommand_parser(command, repo_default, colorize, prog);
     }
     let parsed = match parser.parse_args(argv, env) {
         Ok(parsed) => parsed,

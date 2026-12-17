@@ -29,3 +29,20 @@ and release B through the launcher. The Controller's private runs set
 `WORKFLOW_PRIVATE_EXECUTABLE`, and the Manager runs the scripts from the target
 root, so both select the same release either way. The test
 `test_explicit_root_wins_over_launcher_directory` pins this choice.
+
+## Retention launcher
+
+The inactive retention main block selects `scripts/workflow` under the last
+`--repo-root` accepted by the subcommand grammar, resolving relative roots from
+cwd. Without an explicit root it uses the Git worktree top level, or cwd when
+Git cannot determine one. The private executable handoff takes precedence and
+is consumed before exec. A failure prints one line with the selected path and
+reason to stderr and exits 1.
+
+The frozen parser defaults to the invoked script's parent repository. An
+absolute launcher invoked from an unrelated cwd instead uses that cwd's Git
+root (or cwd); supply `--repo-root` to select the former target. The Manager's
+cwd is the target root. The canonical `workflow_retention.py` name retains its
+usage spelling; under Q-O3, a renamed `.py` launcher uses its own basename in
+Rust usage. The complete Python module and its in-process interface remain in
+place; only the main block is replaced at cutover.

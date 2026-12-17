@@ -9,7 +9,10 @@ pub(crate) use apply::with_probe;
 pub use apply::{archive_item, prune_archives, remove_item, ApplyOptions};
 pub(crate) mod walk;
 
-pub use cli::{render_text, report_command, retention_command, size, CommandOutput};
+pub use cli::{
+    render_text, report_command, retention_command, retention_command_with_prog, size,
+    CommandOutput,
+};
 pub use walk::{open_review_root, ReadErrors};
 
 use std::collections::{BTreeMap, HashMap};
