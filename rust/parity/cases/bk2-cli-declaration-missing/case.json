@@ -1,0 +1,33 @@
+{
+  "id": "bk2-cli-declaration-missing",
+  "description": "cli declaration missing",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "-P",
+      "{PARITY}/tools/bk2/launch.py",
+      "{WF}/scripts/workflow_backlog.py",
+      "status"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "backlog",
+      "status"
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "Fixture\n",
+        "files": {
+          "tracked": "fixture\n"
+        }
+      }
+    ]
+  }
+}

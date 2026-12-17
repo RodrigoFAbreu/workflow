@@ -1,0 +1,45 @@
+{
+  "id": "bk2-cli-generate-gen-page-permission",
+  "description": "cli generate gen page permission",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "chmod +x generator.py\n\"$@\"\nrc=$?\n\nexit \"$rc\"",
+      "sh",
+      "{PYTHON}",
+      "-P",
+      "{PARITY}/tools/bk2/launch.py",
+      "{WF}/scripts/workflow_backlog.py",
+      "--repo-root",
+      ".",
+      "generate"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "chmod +x generator.py\n\"$@\"\nrc=$?\n\nexit \"$rc\"",
+      "sh",
+      "{RUST_TARGET}/workflow",
+      "backlog",
+      "--repo-root",
+      ".",
+      "generate"
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "Fixture\n",
+        "files": {
+          "tracked": "fixture\n"
+        }
+      }
+    ]
+  }
+}
