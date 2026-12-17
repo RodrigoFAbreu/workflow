@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import shlex
+import shutil
 import sys
 
 HERE = Path(__file__).resolve().parent
@@ -115,6 +116,14 @@ def pr_cases(g, scratch):
         if name == "stored-and-trigger-same-key":
             failed = {**canned, "run": {**canned["run"], "fails": "fixture: forge unavailable"}}
             g.case("pr-begin-forge-unavailable", begin, repo, forge=failed)
+            for cls, code in (("ForgeProvenanceRequiredError", "provenance-required"),
+                              ("ForgeDigestMismatchError", "digest-mismatch"),
+                              ("ForgeRepositoryMismatchError", "repository-mismatch"),
+                              ("ForgeUnparseableError", "unparseable"),
+                              ("ForgeError", "generic")):
+                broken = {**canned, "run": {**canned["run"], "fails": f"fixture: {code}",
+                                            "fails_class": cls}}
+                g.case(f"pr-begin-forge-{code}", begin, repo, forge=broken)
     mark = ["pr", "mark-applied", "--work-item", "wi", "--key", "changes_requested:fixture"]
     g.case("pr-mark-applied", mark, basic)
     g.case("pr-mark-missing-key", mark[:4], basic)
@@ -155,6 +164,32 @@ def policy_cases(g):
     path = g.case("policy-adopt-hook-refusal", adopt, repo, pre=a2e.a2a.HOOK, defect=RESTORE)
     pending = g.pending(path, repo)
     g.case("policy-adopt-pending", adopt, pending, defect=PENDING_POLICY)
+    adoption = "gate_policy_adoption"
+
+    def edit_adoption(repo, floor_at=None, **fields):
+        state = json.loads(a2e.a2a.working(repo, WSJ))
+        state[adoption].update(fields)
+        if floor_at:
+            state["gate_policy_floor"]["recorded_at"] = floor_at
+        return a2e.put(repo, WSJ, a2e.j(state))
+
+    # The stored clock differs from --now: recovery has to rebuild with the stored one.
+    old_clock = "2026-12-11T00:00:00Z"
+    g.case("policy-adopt-pending-stored-clock", adopt,
+           edit_adoption(pending, floor_at=old_clock, adopted_at=old_clock), defect=PENDING_POLICY)
+    # Only the adoption record carries the old clock; the floor does not match the rebuild.
+    g.case("policy-adopt-pending-other-clock", adopt, edit_adoption(pending, adopted_at=old_clock))
+    # Pre-filter passes (same digest and confirmation) but the rebuild differs.
+    g.case("policy-adopt-pending-other-lowered", adopt,
+           edit_adoption(pending, lowered=["fixture.other"]))
+    g.case("policy-adopt-pending-staged", adopt,
+           a2e.put(repo, WSJ, a2e.a2a.working(pending, WSJ), "staged"), defect=PENDING_POLICY)
+    chained = fixture(g.cases, "git5g2-adopt-ok-adopted")["repo"]
+    chain_case = g.case("policy-adopt-chain-derive", adopt, chained, pre=a2e.a2a.HOOK)
+    chain_pending = g.pending(chain_case, chained)
+    shutil.rmtree(chain_case)
+    g.ids.remove("a2f-policy-adopt-chain-derive")
+    g.case("policy-adopt-pending-chain", adopt, chain_pending, defect=PENDING_POLICY)
     scoped = a2e.put(repo, WSJ, a2e.j({"work_items": {"foreign": {"phase": "IMPLEMENTING"}}}))
     g.case("policy-adopt-post-commit-refusal", adopt, scoped)
     committed = fixture(g.cases, "git5g2-adopt-ok-adopted")["repo"]
@@ -186,6 +221,13 @@ def legacy_cases(g, scratch):
     g.case("legacy-pending-staged", RETIRE,
            a2e.put(repo, WSJ, a2e.a2a.working(pending, WSJ), "staged"), defect=PENDING_LEGACY)
     g.case("legacy-pending-other-change", RETIRE, a2e.item(pending, description="foreign edit"))
+    # The field filter passes but the rebuild from HEAD does not reproduce the working state.
+    g.case("legacy-pending-other-revision", RETIRE, a2e.item(pending, state_revision=5))
+    g.case("legacy-pending-other-checkpoint", RETIRE,
+           a2e.item(pending, current_checkpoint_id="cp1"))
+    # The stored clock differs from --now: recovery has to rebuild with the stored one.
+    g.case("legacy-pending-stored-clock", RETIRE,
+           a2e.item(pending, last_transition="2026-12-11T00:00:00Z"), defect=PENDING_LEGACY)
 
 
 def retention_cases(g, scratch):

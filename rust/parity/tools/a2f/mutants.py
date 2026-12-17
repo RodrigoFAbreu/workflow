@@ -33,6 +33,17 @@ MUTANTS = [
      "if let Some(text) = confirmation.filter(|_| false) {", "archive-prune-prefix-refused"),
     ("ignore-second-prune-sentence", "matches.any(|listed| listed != names)",
      "matches.next().is_some_and(|listed| listed != names)", "archive-prune-multiple-sentences"),
+    ("adoption-equality-always-true",
+     "if rebuilt.is_ok_and(|candidate| py_eq(&candidate, state))\n                    && !py_eq(",
+     "if rebuilt.is_ok()\n                    && !py_eq(", "policy-adopt-pending-other-lowered"),
+    ("retirement-equality-always-true", "if rebuilt.is_ok_and(|candidate| py_eq(&candidate, state)) {",
+     "if rebuilt.is_ok() {", "legacy-pending-other-revision"),
+    ("adoption-clock-from-now", "&pending[\"adopted_at\"],\n                    &preview[\"lowered\"],",
+     "&now,\n                    &preview[\"lowered\"],", "policy-adopt-pending-stored-clock"),
+    ("retirement-clock-from-now",
+     "retire_legacy_work_item(&before, &id_value, &item[\"last_transition\"], &text)",
+     "retire_legacy_work_item(&before, &id_value, &json!(ctx.now), &text)",
+     "legacy-pending-stored-clock"),
 ]
 
 

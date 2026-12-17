@@ -33,7 +33,7 @@ def forge_kwargs():
         response, failure = {"pr": ("stdout", "fails"),
                              "repo": ("owner_stdout", "owner_fails")}[argv[1]]
         if failure in replies:
-            raise forge.ForgeUnavailableError(replies[failure])
+            raise getattr(forge, replies.get("fails_class", "ForgeUnavailableError"))(replies[failure])
         return replies.get(response, replies["stdout"])
 
     return {"run": run, "resolve": lambda root: fixture["resolve"]}
@@ -93,6 +93,7 @@ def adopt_policy(ctx):
         "commit_sha": commit, "digest": adoption["sha256"], "lowered": adoption["lowered"],
         "effective_policy": effective["policy"], "source": effective["source"],
         "adoption_merge": effective["adoption_merge"],
+        "recovered": False,
     }, commit
 
 

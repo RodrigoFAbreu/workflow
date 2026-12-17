@@ -1,4 +1,4 @@
-//! Exercise the normal step dispatcher with A2f's fixed forge responses.
+//! Parity-only: exercise the normal step dispatcher with A2f's fixed forge responses.
 
 use std::process::ExitCode;
 

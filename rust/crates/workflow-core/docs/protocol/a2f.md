@@ -7,14 +7,14 @@ remain available through the existing `workflow retention` command.
 
 | Step | Frozen Python function and line | Rust entry in `step_a2f` | Case prefix | Cases |
 | --- | --- | --- | --- | ---: |
-| `pr begin-review` | `workflow_state.begin_pr_review` 22146 | `begin_review` | `a2f-pr-begin-` | 22 |
+| `pr begin-review` | `workflow_state.begin_pr_review` 22146 | `begin_review` | `a2f-pr-begin-` | 27 |
 | `pr mark-applied` | `workflow_state.mark_pr_key_applied` 22100 | `mark_applied` | `a2f-pr-mark-` | 4 |
 | `policy preview` | `workflow_state.gate_policy_adoption_preview` 21441 | `preview_policy` | `a2f-policy-preview-` | 6 |
-| `policy adopt` | `workflow_state.adopt_gate_policy` 21491, `record_gate_policy_adoption` 21024, `validate_gate_policy_adoption_commit` 21074 | `adopt_policy` | `a2f-policy-adopt-` | 15 |
+| `policy adopt` | `workflow_state.adopt_gate_policy` 21491, `record_gate_policy_adoption` 21024, `validate_gate_policy_adoption_commit` 21074 | `adopt_policy` | `a2f-policy-adopt-` | 21 |
 | `archive preview` | `workflow_retention.archive_item` 1197 and `remove_item` 1808, both dry runs | `preview_archive` | `a2f-archive-preview-` | 9 |
 | `archive apply` | `workflow_retention.archive_item` 1197 and `remove_item` 1808 | `apply_archive` | `a2f-archive-apply-` | 9 |
-| `archive prune` | `workflow_retention.prune_archives` 2106 | `prune` | `a2f-archive-prune-` | 11 |
-| `legacy retire` | `workflow_state.retire_legacy_work_item` 19130 and `validate_legacy_retirement_commit` 19213 | `retire` | `a2f-legacy-` | 13 |
+| `archive prune` | `workflow_retention.prune_archives` 2106 | `prune` | `a2f-archive-prune-` | 12 |
+| `legacy retire` | `workflow_state.retire_legacy_work_item` 19130 and `validate_legacy_retirement_commit` 19213 | `retire` | `a2f-legacy-` | 17 |
 
 ## Calls and reuse
 
@@ -49,22 +49,37 @@ fixtures also compare the archive and index after each step.
 
 | Register entry | Pinning cases | Behavior |
 | --- | --- | --- |
-| `DIV-OQ2-RESTORE-ON-FAILED-COMMIT` | `a2f-policy-adopt-hook-refusal`, `a2f-legacy-hook-refusal` | The runner restores the pre-write state bytes and index entry. |
-| `DIV-OQ2-PENDING-POLICY-ADOPTION` | `a2f-policy-adopt-pending` | A verified pending adoption keeps the history reconstructed from the committed parent and the original timestamp. |
-| `DIV-OQ2-PENDING-LEGACY-RETIREMENT` | `a2f-legacy-pending`, `a2f-legacy-pending-staged` | The runner can commit a pending retirement verified by rebuilding the item from HEAD with the published clock. |
+| `DIV-OQ2-RESTORE-ON-FAILED-COMMIT` | `a2f-policy-adopt-hook-refusal`, `a2f-legacy-hook-refusal`, `a2f-legacy-malformed-head` | The runner restores the pre-write state bytes and index entry after a failed commit or a refused staging. |
+| `DIV-OQ2-PENDING-POLICY-ADOPTION` | `a2f-policy-adopt-pending`, `a2f-policy-adopt-pending-stored-clock`, `a2f-policy-adopt-pending-staged`, `a2f-policy-adopt-pending-chain` | A verified pending adoption keeps the history reconstructed from the committed parent and its stored `adopted_at`, and the result reports `recovered: true`. The chain case has an earlier committed adoption; the staged case has the state staged. |
+| `DIV-OQ2-PENDING-LEGACY-RETIREMENT` | `a2f-legacy-pending`, `a2f-legacy-pending-staged`, `a2f-legacy-pending-stored-clock` | The runner can commit a pending retirement verified by rebuilding the item from HEAD with the stored `last_transition`. |
+
+Recovery fires only when the rebuild from HEAD reproduces the working state
+exactly. These cases pass the field filter or the digest and confirmation
+checks and then fail the rebuild, so both sides take the frozen path and
+match: `a2f-legacy-pending-other-revision`,
+`a2f-legacy-pending-other-checkpoint`,
+`a2f-policy-adopt-pending-other-lowered` and
+`a2f-policy-adopt-pending-other-clock`. An unreadable HEAD state only
+disables recovery, because Python never reads HEAD in these steps.
+`policy adopt` reports `recovered` (false on the normal path) like
+`legacy retire`.
 
 ## Evidence
 
-The 89 A2f cases produced 84 exact matches and five registered divergences
+The 105 A2f cases produced 95 exact matches and ten registered divergences
 in both parity modes. The archive cases include a partially removed review
-folder and a busy prune lock.
+folder and a busy prune lock. The PR cases include the forge refusal codes
+`forge_unavailable`, `forge_provenance_required`, `forge_digest_mismatch`,
+`forge_repository_mismatch`, `forge_unparseable` and the `forge_error`
+fallback.
 
-`tools/a2f/arcs.py` measured 479 of 553 lines and 240 of 320 branch
+`tools/a2f/arcs.py` measured 480 of 554 lines and 240 of 320 branch
 directions in the selected frozen functions and the A2f reference steps.
-`tools/a2f/mutants.py` killed all eight hand-written Rust mutants. Their
+`tools/a2f/mutants.py` killed all twelve hand-written Rust mutants. Their
 pinning cases cover repeat PR consumption, adoption index checks and
-restoration, retirement re-entry and validation, archive creation, and
-prune confirmation.
+restoration, retirement re-entry and validation, archive creation, prune
+confirmation, the rebuild-equality check of both pending recognisers and
+the stored clock each one rebuilds with.
 
 ## Later integration
 

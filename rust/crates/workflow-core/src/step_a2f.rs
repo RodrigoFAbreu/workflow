@@ -260,11 +260,16 @@ fn adopt_policy(ctx: &mut Ctx<'_>) -> S<Done> {
     };
     transaction(ctx, |txn| {
         // Rebuild a pending adoption with the previous committed adoption as its parent.
+        // An unreadable HEAD state only disables pending recovery: Python never reads HEAD
+        // here, so the frozen path then runs and reports whatever it reports.
         let head = head_state(ctx).unwrap_or(Value::Null);
+        let mut recovered = false;
         let state = txn.publish_for_commit(|state| {
             let now = json!(ctx.now);
             let mut base = state.clone();
             let pending = &state[*adoption];
+            // The confirmation, digest and difference checks are a fast pre-filter. The guard
+            // is the full rebuild from HEAD with the stored clock reproducing the working state.
             if !head.is_null()
                 && pending["confirmation"] == confirmation
                 && pending["adopted_at"].is_string()
@@ -289,6 +294,7 @@ fn adopt_policy(ctx: &mut Ctx<'_>) -> S<Done> {
                 if rebuilt.is_ok_and(|candidate| py_eq(&candidate, state))
                     && !py_eq(&head[*adoption], pending)
                 {
+                    recovered = true;
                     return Ok(state.clone());
                 }
             }
@@ -329,6 +335,7 @@ fn adopt_policy(ctx: &mut Ctx<'_>) -> S<Done> {
                 ("effective_policy", effective["policy"].clone()),
                 ("source", effective["source"].clone()),
                 ("adoption_merge", effective["adoption_merge"].clone()),
+                ("recovered", json!(recovered)),
             ],
             commit: Some(commit),
         })
@@ -343,6 +350,8 @@ fn retire(ctx: &mut Ctx<'_>) -> S<Done> {
     let confirmation = option(ctx, "--confirmation");
     let text = json!(confirmation);
     transaction(ctx, |txn| {
+        // An unreadable HEAD state only disables pending recovery: Python never reads HEAD
+        // here, so the frozen path then runs and reports whatever it reports.
         let head = head_state(ctx).unwrap_or(Value::Null);
         let prior = &head["work_items"][id];
         let mut recovered = false;
@@ -653,10 +662,10 @@ pub fn run_forge_fixture(
                 _ => panic!("unexpected fixture query"),
             };
             if let Some(message) = self.0[failure].as_str() {
-                return Err(crate::wferr::Error::workflow(
-                    "ForgeUnavailableError",
-                    message,
-                ));
+                let class = self.0["fails_class"]
+                    .as_str()
+                    .unwrap_or("ForgeUnavailableError");
+                return Err(crate::wferr::Error::workflow(class, message));
             }
             Ok(self.0[response]
                 .as_str()
