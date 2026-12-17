@@ -13,7 +13,7 @@ slice A2a's refusing hook; a state a refused run leaves (a pin or an approval pu
 not made) is made by running the Python reference step once in the case's wrapper on both sides, or
 by slice A2a's `derive` when it leaves no commit behind. A setup run in the wrapper (`run_py`) names
 the exit it must end with and the state it must leave: when it does not, the wrapper stops with
-`SETUP-FAILED` and exit 97 (no recorded case may hold it: the record is checked for it), so a
+`SETUP-FAILED` and exit 97 (`parity.py record` and `record-rust` refuse a run that carries it), so a
 setup that silently built nothing cannot pass. Both sides' setup runs the same verified frozen
 oracle (the harness hands it to either side whose argv names the reference steps).
 
@@ -479,6 +479,9 @@ def ingest_cases(g):
       "resolved paste path", INGEST_BASE + ["--verdict-file", VERDICT], repo=with_verdict(b("manual"), approve))
     c("ing-auto-distinct", "an automatic gate, a distinct reviewer model: admitted", INGEST,
       repo=with_feedback(b("manual-auto"), verdict("APPROVE", ids_auto, role=MANUAL_ROLE, model="openai/gpt-6.1")))
+    c("ing-auto-no-model", "an automatic gate, an APPROVE stating no Reviewer model line: "
+      "DistinctReviewerModelsRequiredError before any write", INGEST,
+      repo=with_feedback(b("manual-auto"), verdict("APPROVE", ids_auto, role=MANUAL_ROLE)))
     c("ing-auto-same-family", "an automatic gate, the local reviewer's model: DistinctReviewerModelsRequiredError",
       INGEST, repo=with_feedback(b("manual-auto"), verdict("APPROVE", ids_auto, role=MANUAL_ROLE,
                                                              model="anthropic/claude-opus-5-5")))
@@ -672,6 +675,9 @@ def approve_cases(g):
       repo=edit_state(b("v1"), other_item))
     c("ga-block-22", "a 2.2 item with a BLOCK feedback: the pin recorded first, then the gate refuses", APPROVE,
       repo=set_status(b("external"), "BLOCK"))
+    ids_ns = g.ids(b("v1"))
+    c("ga-no-status", "a feedback with no Status line: not REVISE or APPROVE, the gate refuses (review_blocked)",
+      APPROVE, repo=with_feedback(b("v1"), verdict("APPROVE", ids_ns, role=None).replace("Status: APPROVE\n", "")))
     c("ga-block", "a BLOCK feedback: the pin recorded first (left uncommitted), then the gate refuses "
       "(review_block_pinned)", APPROVE, repo=b("v1-block"))
     r = b("v1")

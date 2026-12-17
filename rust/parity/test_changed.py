@@ -353,6 +353,13 @@ class SelectChangedTest(unittest.TestCase):
         self.assertFalse(parity.side_names_step_tools(plain, "rust"))
         self.assertFalse(parity.side_names_step_tools({"kind": "function", "function": {}}, "python"))
 
+    def test_a_run_with_the_setup_failure_sentinel_is_never_a_recording(self):
+        ok = {"exit_code": 0, "stdout": b"{}", "stderr": b""}
+        self.assertFalse(parity.setup_failed(ok))
+        self.assertTrue(parity.setup_failed(dict(ok, exit_code=97)))
+        self.assertTrue(parity.setup_failed(dict(ok, stderr=b"SETUP-FAILED\n")))
+        self.assertTrue(parity.setup_failed(dict(ok, stdout="x SETUP-FAILED")))
+
     def test_a_changed_defects_entry_selects_the_cases_it_lists_on_either_side(self):
         base = {"defect": [{"id": "D1", "cases": ["a"]}, {"id": "D2", "cases": ["b"]}, {"id": "D3", "cases": ["gone"]}]}
         head = {"defect": [{"id": "D1", "cases": ["a"]}, {"id": "D2", "cases": ["c"]}, {"id": "D4", "cases": ["d"]}]}

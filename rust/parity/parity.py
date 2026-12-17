@@ -1333,6 +1333,19 @@ def root_skip(case):
     return None
 
 
+#: What a case wrapper's setup prints and exits with when it did not leave the state it asserts.
+SETUP_FAILED_MARK, SETUP_FAILED_EXIT = b"SETUP-FAILED", 97
+
+
+def setup_failed(result):
+    """True when a run's output carries the setup-failure sentinel or its exit status: such a run is
+    never a recording."""
+    def raw(v):
+        return v if isinstance(v, bytes) else str(v).encode("utf-8", "replace")
+    return (result["exit_code"] == SETUP_FAILED_EXIT
+            or SETUP_FAILED_MARK in raw(result["stdout"]) or SETUP_FAILED_MARK in raw(result["stderr"]))
+
+
 def cmd_record(case):
     if root_skip(case):
         return root_skip(case)
@@ -1350,6 +1363,8 @@ def cmd_record(case):
     if drift:
         return "ERROR", ("python side is not deterministic outside the declared normalizer locations:\n"
                          + "\n".join(drift)), {}
+    if setup_failed(first):
+        return "ERROR", "the run carries the setup-failure sentinel (SETUP-FAILED or exit 97): not recorded", {}
     write_expected(case, first)
     return "RECORDED", "exit %d, stdout %d B, stderr %d B, %d files" % (
         first["exit_code"], len(first["stdout"]), len(first["stderr"]), len(first["files"])), tally(case, c1)
@@ -1471,6 +1486,8 @@ def cmd_record_rust(case):
     problems, _ = diff_pair(case, py, first, "python-expected", "rust")
     if not problems:
         return "ERROR", "rust output equals the Python output: this is not a divergence; nothing written", {}
+    if setup_failed(first):
+        return "ERROR", "the run carries the setup-failure sentinel (SETUP-FAILED or exit 97): not recorded", {}
     write_expected(case, first, case.expected_rust)
     return "RECORDED", "expected-rust/ written; differences from the Python side:\n" + "\n".join(problems), {}
 

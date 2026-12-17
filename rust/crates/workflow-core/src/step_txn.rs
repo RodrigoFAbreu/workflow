@@ -108,7 +108,7 @@ impl<'a> Txn<'a> {
 
     /// OQ2, the recovered write: under the state lock, arm the restore on the file as it stands
     /// when it is still exactly `verified` (the bytes the recogniser checked), and return git's
-    /// blob hash of it. `None`: another writer changed the file since, so nothing may be
+    /// blob hash of those bytes (hashed from the verified bytes themselves). `None`: another writer changed the file since, so nothing may be
     /// committed on the strength of the verification.
     pub fn adopt_for_commit(&mut self, verified: &[u8]) -> R<Option<String>> {
         let _lock = acquire_state_lock(&self.repo_root, Path::new(STATE_LOCK_PATH))?;
@@ -116,15 +116,10 @@ impl<'a> Txn<'a> {
         if snap.bytes.as_deref() != Some(verified) {
             return Ok(None);
         }
-        let blob = run_text(
-            self.git,
-            &["git", "hash-object", "--", DEFAULT_STATE_PATH],
-            &self.repo_root,
-            GitEnv::Inherit,
-        )?;
+        let blob = crate::git_state::hash_object(self.git, &self.repo_root, verified)?;
         self.armed = Some(snap);
         self.published = Some(verified.to_vec());
-        Ok(Some(py_strip(&blob).to_owned()))
+        Ok(Some(blob))
     }
 
     /// Whether the index now holds `blob` for the state file (after the `git add`).
