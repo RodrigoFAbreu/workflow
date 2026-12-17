@@ -11,13 +11,18 @@ the reference `review context --stage implementation` answers on the fixture (ru
 A commit that must fail on its own fails through a `git` first on the PATH (slice A2b2's `gitw`) or
 slice A2a's refusing hook; a state a refused run leaves (a pin or an approval published, its commit
 not made) is made by running the Python reference step once in the case's wrapper on both sides, or
-by slice A2a's `derive` when it leaves no commit behind.
+by slice A2a's `derive` when it leaves no commit behind. A setup run in the wrapper (`run_py`) names
+the exit it must end with and the state it must leave: when it does not, the wrapper stops with
+`SETUP-FAILED` and exit 97 (no recorded case may hold it: the record is checked for it), so a
+setup that silently built nothing cannot pass. Both sides' setup runs the same verified frozen
+oracle (the harness hands it to either side whose argv names the reference steps).
 
 Usage: gen_cases.py CASES_DIR SCRATCH        (writes CASES_DIR/a2d-*/case.json)
 """
 import copy
 import importlib.util
 import json
+import re
 import shlex
 import sys
 from pathlib import Path
@@ -43,7 +48,7 @@ NOW, WSJ, PY, RS, HOOK = A.NOW, A.WSJ, A.PY, A.RS, A.HOOK
 EVIDENCE, EVIDENCE_LOCKS = A.EVIDENCE, A.EVIDENCE_LOCKS
 working, put, remove, state, edit_state, add_commit = A.working, A.put, A.remove, A.state, A.edit_state, A.add_commit
 edit_item, run_python = B.edit_item, B.run_python
-gitw, UNWRAP, REFUSE = B2.gitw, B2.UNWRAP, B2.REFUSE
+gitw, UNWRAP, REFUSE, first = B2.gitw, B2.UNWRAP, B2.REFUSE, B2.first
 verdict = BII.verdict
 FEEDBACK = ".ai-review/wi/feedback/REVIEW_FEEDBACK.md"
 VERDICT = ".ai-review/verdict.md"
@@ -75,10 +80,11 @@ CONTEXT = ["review", "context", "--stage", "implementation"]
 VERIFY = ["bundle", "verify", "--stage", "implementation"]
 ADVISORY = ["review", "write-advisory", "--verdict-file", VERDICT]
 RECORD = ["review", "record-local", "--stage", "implementation", "--verdict-file", VERDICT]
-INGEST = ["review", "ingest-manual", "--stage", "implementation", "--two-stage-only", "true"]
+INGEST_BASE = ["review", "ingest-manual", "--stage", "implementation"]
+INGEST = INGEST_BASE + ["--two-stage-only", "true"]
 APPLY = ["review", "apply-begin", "--stage", "implementation"]
 PIN_AR = ["review", "pin-block", "--command", "approve-review"]
-PIN_AP = ["review", "pin-block", "--command", "apply-implementation-review"]
+PIN_AP = ["review", "pin-block", "--command", "apply-implementation-review"]  # no longer admitted
 CONFIRM = "I approve wi at the implementation stage"
 APPROVE = ["gate", "approve", "--stage", "implementation", "--work-item", "wi", "--confirmation", CONFIRM]
 ATTRIBUTION = ["--attribution", "Co-Authored-By: A Person <a@example.invalid>",
@@ -87,16 +93,36 @@ LOCAL_ROLE = "LOCAL_MODEL_IMPLEMENTATION_REVIEW"
 MANUAL_ROLE = "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW"
 
 
-def run_py(argv):
+SETUP_FAILED = "SETUP-FAILED"
+#: After a wrapper is removed and before another is made: the shell must not remember the first one
+#: as `git` (the second wrapper would then name itself as the real git).
+REHASH = "hash -r; "
+
+
+def run_py(argv, expect=0, work_item=None, staged=None):
+    """The wrapper prefix running the Python reference step once as setup. It must end with exit
+    `expect`; `work_item` is a Python expression over the item `w` that must hold in the state it
+    left, and `staged` (True/False) whether the state file must (not) be staged. A setup that did
+    otherwise stops the wrapper with SETUP-FAILED and exit 97."""
     quoted = " ".join(shlex.quote(a) for a in ["--now", NOW] + argv)
-    return "{PYTHON} {PARITY}/tools/steps/step.py " + quoted + " > /dev/null 2>&1; "
+    fail = "{ echo %s >&2; exit 97; }" % SETUP_FAILED
+    out = "{PYTHON} {PARITY}/tools/steps/step.py " + quoted + " > /dev/null 2>&1; "
+    out += "[ $? -eq %d ] || %s; " % (expect, fail)
+    if work_item is not None:
+        code = "import json;w=json.load(open(%r))['work_items']['wi'];assert %s" % (WSJ, work_item)
+        out += "{PYTHON} -c %s || %s; " % (shlex.quote(code), fail)
+    if staged is not None:
+        out += "%sgit diff --cached --quiet -- %s || %s; " % ("" if staged is False else "! ", WSJ, fail)
+    return out
 
 
 def refused_once(pattern, argv, unstage=False):
     """The wrapper prefix leaving what a Python run of `argv` leaves when git refuses the command
     matching `pattern` (the state it published, staged as it staged it), before the step under
-    test; `unstage` takes the state file out of the index (a run stopped before its staging)."""
-    pre = gitw(pattern, REFUSE) + run_py(argv) + UNWRAP
+    test; `unstage` takes the state file out of the index (a run stopped before its staging). The
+    run ends with the commit's refusal (exit 1) and the pin published."""
+    pre = (gitw(pattern, REFUSE) + run_py(argv, expect=1, work_item="w['technical_review_block_pins']",
+                                          staged=True) + UNWRAP)
     if unstage:
         pre += "git restore --staged -- " + WSJ + " && "
     return pre
@@ -167,6 +193,19 @@ def state_commit(repo, message="a state-only commit after the generation\n"):
     return add_commit(repo, WSJ, text, message)
 
 
+def edit_manifest(repo, fn):
+    """The reviewed bundle's MANIFEST.md with `fn` applied to its text."""
+    path = ".ai-review/wi/current/MANIFEST.md"
+    put(repo, path, fn(working(repo, path)), "unstaged" if any(path in c["files"] for c in repo["commits"])
+        else "untracked")
+    return repo
+
+
+def remove_manifest(repo):
+    remove(repo, ".ai-review/wi/current/MANIFEST.md")
+    return repo
+
+
 def rejected(repo):
     put(repo, ".ai-review/wi/REJECTED", "rejected by the reviewer\n", "untracked")
     return repo
@@ -188,8 +227,12 @@ def argv_cases(g):
       ["review", "apply-begin", "--stage", "plan"])
     c("argv-apply-attribution", "an --attribution that is not one 'Key: value' line", APPLY + ["--attribution", "x"])
     c("argv-pin-command-missing", "review pin-block needs --command", ["review", "pin-block"])
-    c("argv-pin-command-unknown", "review pin-block admits the two bodies that pin", ["review", "pin-block",
-                                                                                      "--command", "satisfy-gate"])
+    c("argv-pin-command-unknown", "review pin-block admits approve-review only", ["review", "pin-block",
+                                                                                 "--command", "satisfy-gate"])
+    c("argv-pin-command-apply", "the apply pin is written only by apply-begin: review pin-block refuses its command",
+      PIN_AP)
+    c("argv-ingest-attribution-plan", "the plan stage commits nothing: --attribution is unknown there",
+      ["review", "ingest-manual", "--stage", "plan", "--attribution", "Co-Authored-By: A <a@x>"])
     c("argv-context-stage-post-fix", "review context admits plan and implementation", ["review", "context",
                                                                                        "--stage", "post-fix"])
     c("argv-approve-confirmation-missing", "gate approve is user-only: --confirmation is required",
@@ -319,6 +362,20 @@ def advisory_cases(g):
     c("adv-head-moved", "a state-only commit after the generation: WorktreeOrHeadMismatchError", ADVISORY,
       repo=with_verdict(state_commit(b("v1")), approve))
     c("adv-verdict-absent", "a --verdict-file that names no file: invalid_request", ADVISORY, repo=b("v1"))
+    # the frozen order: the phase and the bundle before the verdict is read
+    c("adv-phase-before-verdict", "the authoritative phase and no verdict file: the phase refusal, not the file "
+      "error", ADVISORY, repo=b("local"))
+    c("adv-bundle-before-verdict", "a moved HEAD and no verdict file: the bundle refusal, not the file error",
+      ADVISORY, repo=state_commit(b("v1")))
+    # the bundle refusals at the advisory entry point, the existing feedback left intact
+    old = verdict("REVISE", ids_v1, role=None, blocking=["an older opinion"])
+    r = remove_manifest(with_feedback(with_verdict(b("v1"), approve), old))
+    c("adv-bundle-unverified", "no manifest: ImplementationReviewBundleUnverifiedError, the existing feedback "
+      "and the state untouched", ADVISORY, repo=r)
+    c("adv-base-commit-mismatch", "the composed text names another base commit: refused by the self-check, the "
+      "existing feedback and the state untouched", ADVISORY,
+      repo=with_feedback(with_verdict(b("v1"), verdict("APPROVE", dict(ids_v1, base_commit="0" * 40), role=None)),
+                         old))
 
 
 # --------------------------------------------------------------------------------- record-local
@@ -369,6 +426,16 @@ def record_cases(g):
     r = with_feedback(with_verdict(b("local"), approve), verdict("APPROVE", ids, work_item="other"))
     c("rec-owned-by-other", "another item's feedback in the scoped directory: refused, no phase change", RECORD,
       repo=edit_state(r, other_item))
+    c("rec-bundle-unverified", "no manifest: ImplementationReviewBundleUnverifiedError, nothing written", RECORD,
+      repo=remove_manifest(with_verdict(b("local"), approve)))
+    c("rec-revise-not-committable", "a REVISE beside an uncommitted field outside the entry's set: "
+      "ReviewStageWriteNotCommittableError after the write (the write stays published)", RECORD,
+      repo=edit_item(with_verdict(b("local"), revise), lambda w: w.update(functional_review_round=7)))
+    # the frozen order: the guards and the bundle before the verdict is read
+    c("rec-phase-before-verdict", "a wrong phase and no verdict file: the phase refusal, not the file error",
+      RECORD, repo=b("manual"))
+    c("rec-bundle-before-verdict", "a moved HEAD and no verdict file: the bundle refusal, not the file error",
+      RECORD, repo=state_commit(b("local")))
 
 
 # --------------------------------------------------------------------------------- ingest
@@ -392,8 +459,24 @@ def ingest_cases(g):
       repo=with_feedback(b("manual"), verdict("BLOCK", ids, role=MANUAL_ROLE, blocking=["unsafe"])))
     c("ing-verdict-file", "--verdict-file instead of the pasted file", INGEST + ["--verdict-file", VERDICT],
       repo=with_verdict(b("manual"), approve))
-    c("ing-run-ref", "an explicit --run-ref", INGEST + ["--run-ref", "session:external run-7"],
+    c("ing-run-ref", "a reporter's --run-ref belongs to the protocol's record-external-result: the command "
+      "port takes none (invalid_request)", INGEST + ["--run-ref", "session:external run-7"],
       repo=with_feedback(b("manual"), approve))
+    c("ing-omitted-22", "--two-stage-only omitted on a 2.2 item: the frozen command passes True, so the same "
+      "ingest, run_ref session:local and the resolved paste path", INGEST_BASE,
+      repo=with_feedback(b("manual"), approve))
+    c("ing-omitted-v1", "--two-stage-only omitted on a \"1\" item: WrongGoverningVersionForImplementationReview"
+      "StageError, as with the flag explicit", INGEST_BASE,
+      repo=with_feedback(b("v1"), verdict("APPROVE", g.ids(b("v1")), role=MANUAL_ROLE)))
+    c("ing-omitted-v21", "--two-stage-only omitted on a 2.1 item: refused the same way", INGEST_BASE,
+      repo=with_feedback(b("v21"), verdict("APPROVE", g.ids(b("v21")), role=MANUAL_ROLE)))
+    c("ing-false-22", "an explicit --two-stage-only false on a 2.2 item: not the frozen command's call "
+      "(invalid_request)", INGEST_BASE + ["--two-stage-only", "false"], repo=with_feedback(b("manual"), approve))
+    c("ing-false-v1", "an explicit --two-stage-only false on a \"1\" item: invalid_request, never the "
+      "feedback-only row", INGEST_BASE + ["--two-stage-only", "false"],
+      repo=with_feedback(b("v1"), verdict("APPROVE", g.ids(b("v1")), role=MANUAL_ROLE)))
+    c("ing-verdict-file-run-ref", "--verdict-file does not change the run reference: session:local and the "
+      "resolved paste path", INGEST_BASE + ["--verdict-file", VERDICT], repo=with_verdict(b("manual"), approve))
     c("ing-auto-distinct", "an automatic gate, a distinct reviewer model: admitted", INGEST,
       repo=with_feedback(b("manual-auto"), verdict("APPROVE", ids_auto, role=MANUAL_ROLE, model="openai/gpt-6.1")))
     c("ing-auto-same-family", "an automatic gate, the local reviewer's model: DistinctReviewerModelsRequiredError",
@@ -410,6 +493,42 @@ def ingest_cases(g):
       repo=with_feedback(b("local"), verdict("APPROVE", g.ids(b("local")), role=MANUAL_ROLE)))
     c("ing-v1", "a \"1\" item with --two-stage-only true: refused", INGEST,
       repo=with_feedback(b("v1"), verdict("APPROVE", g.ids(b("v1")), role=MANUAL_ROLE)))
+    # the refusals at the step boundary, each before any publication
+    c("ing-header-no-role", "no Reviewer role line: refused before anything is written", INGEST,
+      repo=with_feedback(b("manual"), verdict("APPROVE", ids, role=None)))
+    c("ing-header-no-content-id", "no Reviewed review_content_id line: refused", INGEST,
+      repo=with_feedback(b("manual"), verdict("APPROVE", ids, role=MANUAL_ROLE).replace(
+          "Reviewed review_content_id: " + ids["review_content_id"] + "\n", "")))
+    c("ing-malformed-revise", "a REVISE naming no Blocking or Important finding: MalformedVerdictError", INGEST,
+      repo=with_feedback(b("manual"), verdict("REVISE", ids, role=MANUAL_ROLE)))
+    c("ing-foreign-work-item", "a verdict naming another work item: refused", INGEST,
+      repo=with_feedback(b("manual"), verdict("APPROVE", ids, role=MANUAL_ROLE, work_item="other")))
+    r = with_feedback(b("manual"), approve)
+    put(r, ".ai-review/wi/feedback/REVIEW_FEEDBACK.md", verdict("APPROVE", ids, role=MANUAL_ROLE, work_item="other"),
+        "untracked")
+    c("ing-foreign-owner", "the scoped directory's feedback names another work item: FeedbackOwnedByOtherWorkItemError",
+      INGEST + ["--verdict-file", VERDICT], repo=edit_state(with_verdict(r, approve), other_item))
+    c("ing-no-local-approve", "no current LOCAL_MODEL_IMPLEMENTATION_REVIEW APPROVE in the ledger: refused",
+      INGEST, repo=with_feedback(edit_item(b("manual"), lambda w: w["implementation_review_stages"].clear()
+                                           if "implementation_review_stages" in w else None), approve))
+    c("ing-duplicate-manual", "the manual stage already recorded at the manual phase: refused", INGEST,
+      repo=with_feedback(edit_item(b("external"), lambda w: w.update(phase="AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW")),
+                         verdict("APPROVE", g.ids(b("external")), role=MANUAL_ROLE)))
+    r = b("manual")
+    remove(r, ".ai-review/wi/current/MANIFEST.md")
+    c("ing-bundle-unverified", "no manifest: ImplementationReviewBundleUnverifiedError, nothing written", INGEST,
+      repo=with_feedback(r, approve))
+    c("ing-bundle-stale", "a state-only commit after the generation: refused", INGEST,
+      repo=with_feedback(state_commit(b("manual")), approve))
+    c("ing-bundle-rejected", "REJECTED: refused before anything is written", INGEST,
+      repo=rejected(with_feedback(b("manual"), approve)))
+    r = with_feedback(b("manual"), revise)
+    put(r, "README.md", working(r, "README.md") + "staged\n", "staged")
+    c("ing-revise-index-dirty", "a REVISE with another path staged: DirtyIndexBeforeStagingError after the write",
+      INGEST, repo=r)
+    c("ing-revise-not-committable", "a REVISE beside an uncommitted field outside the entry's set: "
+      "ReviewStageWriteNotCommittableError after the write", INGEST,
+      repo=edit_item(with_feedback(b("manual"), revise), lambda w: w.update(functional_review_round=7)))
 
 
 # --------------------------------------------------------------------------------- apply-begin
@@ -418,11 +537,12 @@ def ingest_cases(g):
 def apply_cases(g):
     c, b = g.case, g.base
     ids_v1 = g.ids(b("v1"))
+    ids_manual = g.ids(edit_item(b("manual"), lambda w: w.update(phase="AWAITING_LOCAL_IMPLEMENTATION_REVIEW")))
     c("ab-22-revise-pending", "2.2 at APPLYING_REVIEW_FEEDBACK with the local REVISE uncommitted: the entry skipped, "
       "the content binding, the REVISE committed (row 25)", APPLY + ATTRIBUTION, repo=b("applying"),
       evidence=EVIDENCE_LOCKS)
     c("ab-22-revise-again", "the same, run twice: the second finds the write committed (nothing to commit)", APPLY,
-      repo=b("applying"), pre=run_py(APPLY))
+      repo=b("applying"), pre=run_py(APPLY, work_item="w['phase'] == 'APPLYING_REVIEW_FEEDBACK'", staged=False))
     c("ab-v1-revise", "a \"1\" REVISE: the entry written and committed alone, the bundle binding", APPLY,
       repo=b("v1-revise"))
     c("ab-21-revise", "a 2.1 REVISE bound to the current bundle", APPLY + ["--work-item", "wi"],
@@ -432,7 +552,7 @@ def apply_cases(g):
     c("ab-v1-block", "a \"1\" BLOCK: the entry committed, then the pin committed alone", APPLY + ATTRIBUTION,
       repo=b("v1-block"), evidence=EVIDENCE2)
     c("ab-v1-block-again", "the BLOCK pin already committed: idempotent, no new commit", APPLY, repo=b("v1-block"),
-      pre=run_py(APPLY), evidence=EVIDENCE2)
+      pre=run_py(APPLY, work_item="w['technical_review_block_pins']", staged=False), evidence=EVIDENCE2)
     c("ab-terminal", "a completed item: TerminalWorkItem, nothing written", APPLY + ["--work-item", "wi"],
       repo=b("complete"))
     c("ab-version-unknown", "an unknown governing version: refused before the entry", APPLY,
@@ -448,7 +568,8 @@ def apply_cases(g):
     c("ab-binding-mismatch", "feedback for another bundle: FeedbackBundleMismatchError after the entry write", APPLY,
       repo=r)
     c("ab-binding-mismatch-again", "re-entry after the binding refusal: the entry skipped, refused again", APPLY,
-      repo=copy.deepcopy(r), pre=run_py(APPLY))
+      repo=copy.deepcopy(r),
+      pre=run_py(APPLY, expect=3, work_item="w['phase'] == 'APPLYING_REVIEW_FEEDBACK'"))
     c("ab-rejected", "REJECTED: refused after the entry write", APPLY, repo=rejected(b("v1-revise")))
     r = b("v1-revise")
     put(r, "README.md", working(r, "README.md") + "staged\n", "staged")
@@ -456,7 +577,7 @@ def apply_cases(g):
     c("ab-entry-commit-refused", "the entry commit refused: left published, as frozen (row 26)", APPLY,
       repo=b("v1-revise"), hook=True)
     c("ab-residue-pin", "approve-review's uncommitted pin beside the entry: commit-pending refuses the pin field",
-      APPLY, repo=b("v1-block"), pre=run_py(PIN_AR))
+      APPLY, repo=b("v1-block"), pre=run_py(PIN_AR, work_item="w['technical_review_block_pins']"))
     # OQ2, row 27: the pin's own commit
     c("ab-pin-commit-refused", "the pin's commit refused: Python leaves the pin published and staged, Rust "
       "restores it (the entry commit stays)", APPLY, repo=b("v1-block"), pre=gitw(PIN_COMMIT, REFUSE),
@@ -467,6 +588,46 @@ def apply_cases(g):
     c("ab-pin-pending-unstaged", "the same, not staged (the process stopped before its staging)", APPLY,
       repo=b("v1-block"), pre=refused_once(PIN_COMMIT, APPLY, unstage=True), evidence=EVIDENCE2,
       defect=PENDING_PIN)
+    c("ab-pin-pending-staged-refused", "the recovered pin's commit refused again (staged): Python finds the pin "
+      "idempotent and commits nothing, Rust restores the state file and its index entry as they stood",
+      APPLY, repo=b("v1-block"), pre=refused_once(PIN_COMMIT, APPLY) + REHASH + gitw(PIN_COMMIT, REFUSE),
+      evidence=EVIDENCE2, defect=RESTORE)
+    c("ab-pin-pending-unstaged-refused", "the same, not staged: Rust leaves the pin published and unstaged",
+      APPLY, repo=b("v1-block"), pre=refused_once(PIN_COMMIT, APPLY, unstage=True) + REHASH + gitw(PIN_COMMIT, REFUSE),
+      evidence=EVIDENCE2, defect=RESTORE)
+
+    other_pin = ("{PYTHON} -c " + shlex.quote(
+        "import json;p=%r;s=json.load(open(p));"
+        "s['work_items']['wi']['technical_review_block_pins'][-1]['review_content_id']='a'*64;"
+        "open(p,'w').write(json.dumps(s,indent=2,ensure_ascii=False)+chr(10))" % WSJ) + " && ")
+    c("ab-pin-pending-not-own", "a pending pin naming another content id is not this call's write: both find "
+      "the bundle pinned and commit nothing", APPLY, repo=b("v1-block"),
+      pre=refused_once(PIN_COMMIT, APPLY) + other_pin, evidence=EVIDENCE2)
+    c("ab-pin-pending-other-staged", "a pending pin with another path staged: not verified as the pin alone, so "
+      "both find the bundle pinned and commit nothing", APPLY, repo=b("v1-block"),
+      pre=refused_once(PIN_COMMIT, APPLY) + "echo staged >> README.md && git add README.md && ",
+      evidence=EVIDENCE2)
+    # the binding's refusals after the entry write (rows 26), each branch of the frozen helper
+    c("ab-binding-missing-field", "feedback with no Reviewed bundle ID: MissingFeedbackBindingFieldError, the "
+      "binding in the evidence", APPLY,
+      repo=with_feedback(b("v1-revise"), verdict("REVISE", dict(ids_v1, bundle_id=None), role=None, blocking=["x"])))
+    c("ab-binding-base-commit-missing", "an item with no base_commit: the frozen binding's KeyError stays a "
+      "raised error (internal_error), the entry write published", APPLY,
+      repo=edit_item(b("v1-revise"), lambda w: w.pop("base_commit")))
+    c("ab-binding-bundle-file-missing", "the bundle's MANIFEST.md absent on the bundle-bound path: the binding "
+      "refusal after the entry write", APPLY, repo=remove_manifest(b("v1-revise")))
+    applying = working(b("applying"), FEEDBACK)
+    c("ab-content-mismatch", "a 2.2 REVISE stating another review_content_id: FeedbackContentMismatchError on the "
+      "content-bound path", APPLY, repo=with_feedback(b("applying"), re.sub(
+          r"(Reviewed review_content_id: )\w+", r"\g<1>" + "a" * 64, applying)))
+    c("ab-content-manifest-mismatch", "the reviewed bundle's manifest names another work item: "
+      "ReviewBundleManifestMismatchError on the content-bound path", APPLY,
+      repo=edit_manifest(b("applying"), lambda t: t.replace("wi", "zz")))
+    # the pending write left by a failed manual REVISE commit (row 25)
+    manual_revise = verdict("REVISE", ids_manual, role=MANUAL_ROLE, blocking=["an unchecked error path"])
+    left = A.derive(with_feedback(b("manual"), manual_revise), ["--now", NOW] + INGEST, g.scratch)
+    c("ab-manual-revise-pending", "a manual REVISE whose commit failed, then apply-begin: the pending write "
+      "committed alone (row 25), the entry skipped", APPLY + ATTRIBUTION, repo=left, evidence=EVIDENCE_LOCKS)
 
 
 # --------------------------------------------------------------------------------- pin-block
@@ -476,7 +637,8 @@ def pin_cases(g):
     c, b = g.case, g.base
     c("pin-ar", "approve-review: the pin recorded, left uncommitted (as frozen)", PIN_AR, repo=b("v1-block"),
       evidence=EVIDENCE_LOCKS)
-    c("pin-ar-again", "approve-review twice: already pinned", PIN_AR, repo=b("v1-block"), pre=run_py(PIN_AR))
+    c("pin-ar-again", "approve-review twice: already pinned", PIN_AR, repo=b("v1-block"),
+      pre=run_py(PIN_AR, work_item="w['technical_review_block_pins']"))
     c("pin-ar-not-block", "an APPROVE feedback: nothing to pin, nothing written", PIN_AR, repo=b("v1"))
     r = b("v1-block")
     remove(r, A.feedback_path(r))
@@ -485,19 +647,8 @@ def pin_cases(g):
       repo=edit_item(b("v1-block"), lambda w: w.update(governing_workflow_version="3")))
     c("pin-ar-22", "a 2.2 item at its terminal phase with a BLOCK feedback", PIN_AR + ["--work-item", "wi"],
       repo=set_status(b("external"), "BLOCK"))
-    c("pin-ap", "apply-implementation-review: the pin committed alone", PIN_AP + ATTRIBUTION, repo=b("v1-block"))
-    c("pin-ap-terminal", "apply-implementation-review on a completed item: TerminalWorkItem",
-      PIN_AP + ["--work-item", "wi"], repo=b("complete"))
-    c("pin-ap-commit-refused", "the commit refused: Python leaves the pin published and staged, Rust restores it",
-      PIN_AP, repo=b("v1-block"), hook=True, defect=RESTORE)
-    c("pin-ap-residue", "approve-review's uncommitted pin: Python finds it idempotent and commits nothing, Rust "
-      "commits it as it is", PIN_AP, repo=b("v1-block"), pre=run_py(PIN_AR), defect=PENDING_PIN)
-
-    def other_content(st):
-        st["work_items"]["wi"]["technical_review_block_pins"][-1]["review_content_id"] = "a" * 64
-    hooked = B.derive(b("v1-block"), PIN_AR, g.scratch)
-    c("pin-ap-pending-not-own", "a pending pin naming another content id is not this call's write: both find "
-      "the bundle pinned and commit nothing", PIN_AP, repo=edit_state(hooked, other_content))
+    c("pin-ar-no-manifest", "no MANIFEST.md: the bundle id cannot be recomputed, nothing written", PIN_AR,
+      repo=remove_manifest(b("v1-block")))
 
 
 # ---------------------------------------------------------------------------------- approve
@@ -519,6 +670,8 @@ def approve_cases(g):
       repo=with_feedback(b("v1"), verdict("APPROVE", dict(ids_v1, bundle_id="f" * 64), role=None)))
     c("ga-scoped", "another item's residue stays out of the commit (scoped staging)", APPROVE,
       repo=edit_state(b("v1"), other_item))
+    c("ga-block-22", "a 2.2 item with a BLOCK feedback: the pin recorded first, then the gate refuses", APPROVE,
+      repo=set_status(b("external"), "BLOCK"))
     c("ga-block", "a BLOCK feedback: the pin recorded first (left uncommitted), then the gate refuses "
       "(review_block_pinned)", APPROVE, repo=b("v1-block"))
     r = b("v1")
@@ -539,10 +692,20 @@ def approve_cases(g):
                       ("no-stage", "I approve wi"), ("plan-word", "I approve wi at the plan stage")):
         c("ga-confirm-" + cid, "the user's literal rejected (%s): nothing written" % cid,
           APPROVE[:-1] + [text], repo=b("v1"))
+    r = edit_state(b("v1"), other_item)
+    edit_state(r, lambda st: None, where="staged")
+    c("ga-staging-dirty", "the state already staged and differing from HEAD, another item's residue: scoped "
+      "staging refuses (DirtyIndexBeforeStagingError) after the approval is published; Python leaves it "
+      "published, Rust restores the file and its index entry", APPROVE, repo=r, defect=RESTORE)
+    c("ga-second-validator-refuses", "the commit takes another staged path (a wrapper stages it as git commits): "
+      "the first validator passes, the second refuses (PostApprovalManifestMismatchError, exit 4), the commit "
+      "stays", APPROVE, repo=b("v1"),
+      pre=gitw("commit*", first('echo changed >> impl.txt; "$REAL" add impl.txt')))
     c("ga-validator-refuses", "the commit carries a field outside the approval's set: exit 4, the commit stays",
       APPROVE, repo=edit_item(b("v1"), lambda w: w.update(functional_review_round=7)))
     c("ga-already-committed", "the approval committed, its validators not run: HEAD moved past the generation, "
-      "refused (row 9, parity)", APPROVE, repo=b("v1"), pre=run_py(APPROVE))
+      "refused (row 9, parity)", APPROVE, repo=b("v1"),
+      pre=run_py(APPROVE, work_item="w['technical_approval']", staged=False))
     c("ga-hook-probes-lock", "a pre-commit hook finds the state lock free", APPROVE, repo=b("v1"),
       pre=A.HOOK_PROBE, evidence=EVIDENCE_LOCKS)
     c("ga-commit-landed-nonzero", "git commits and then exits 128: the commit has landed, nothing restored",
@@ -556,6 +719,15 @@ def approve_cases(g):
     unstaged = copy.deepcopy(hooked)
     put(unstaged, WSJ, working(hooked, WSJ), "unstaged")
     c("ga-pending-unstaged", "the same, not staged", APPROVE, repo=unstaged, defect=PENDING_APPROVAL)
+    c("ga-pending-staged-refused", "the recovered approval's commit refused again (staged): Python writes a new "
+      "approval, Rust restores the state file and its index entry as they stood", APPROVE, repo=hooked, hook=True,
+      defect=RESTORE)
+    c("ga-pending-unstaged-refused", "the same, not staged: Rust leaves the pending approval unstaged", APPROVE,
+      repo=copy.deepcopy(unstaged), hook=True, defect=RESTORE)
+    staged_other = copy.deepcopy(unstaged)
+    put(staged_other, "README.md", working(staged_other, "README.md") + "staged\n", "staged")
+    c("ga-pending-other-staged", "a pending approval with another path staged: not verified as the approval "
+      "alone, so both write it again and commit what is staged", APPROVE, repo=staged_other)
     c("ga-pending-other-confirmation", "a published approval recorded with another literal is not this call's: "
       "both write it again", APPROVE[:-1] + ["approve wi implementation now"], repo=copy.deepcopy(unstaged))
     c("ga-pending-revision-not-above", "a published approval whose state_revision is not above HEAD's: both "

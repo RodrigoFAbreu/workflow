@@ -6,7 +6,7 @@
     "python": [
       "sh",
       "-c",
-      "mkdir -p .git/wbin && REAL=$(command -v git) && { echo \"#!/bin/sh\"; echo \"REAL=$REAL\"; printf \"%s\\n\" 'case \"$*\" in commit*pin-block*) echo \"git: refused\" >&2; exit 1;; esac' 'exec \"$REAL\" \"$@\"'; } > .git/wbin/git && chmod +x .git/wbin/git && PATH=\"$PWD/.git/wbin:$PATH\" && {PYTHON} {PARITY}/tools/steps/step.py --now 2026-12-12T00:00:00Z review apply-begin --stage implementation > /dev/null 2>&1; rm -rf .git/wbin && \"$@\"; s=$?; { git rev-parse HEAD; git log -2 --format=\"%T%n%B\"; git status --porcelain=v1 --untracked-files=no; } > .a2a-git 2>&1; exit $s",
+      "mkdir -p .git/wbin && REAL=$(command -v git) && { echo \"#!/bin/sh\"; echo \"REAL=$REAL\"; printf \"%s\\n\" 'case \"$*\" in commit*pin-block*) echo \"git: refused\" >&2; exit 1;; esac' 'exec \"$REAL\" \"$@\"'; } > .git/wbin/git && chmod +x .git/wbin/git && PATH=\"$PWD/.git/wbin:$PATH\" && {PYTHON} {PARITY}/tools/steps/step.py --now 2026-12-12T00:00:00Z review apply-begin --stage implementation > /dev/null 2>&1; [ $? -eq 1 ] || { echo SETUP-FAILED >&2; exit 97; }; {PYTHON} -c 'import json;w=json.load(open('\"'\"'docs/ai-workflow/WORKFLOW_STATE.json'\"'\"'))['\"'\"'work_items'\"'\"']['\"'\"'wi'\"'\"'];assert w['\"'\"'technical_review_block_pins'\"'\"']' || { echo SETUP-FAILED >&2; exit 97; }; ! git diff --cached --quiet -- docs/ai-workflow/WORKFLOW_STATE.json || { echo SETUP-FAILED >&2; exit 97; }; rm -rf .git/wbin && \"$@\"; s=$?; { git rev-parse HEAD; git log -2 --format=\"%T%n%B\"; git status --porcelain=v1 --untracked-files=no; } > .a2a-git 2>&1; exit $s",
       "sh",
       "{PYTHON}",
       "{PARITY}/tools/steps/step.py",
@@ -20,7 +20,7 @@
     "rust": [
       "sh",
       "-c",
-      "mkdir -p .git/wbin && REAL=$(command -v git) && { echo \"#!/bin/sh\"; echo \"REAL=$REAL\"; printf \"%s\\n\" 'case \"$*\" in commit*pin-block*) echo \"git: refused\" >&2; exit 1;; esac' 'exec \"$REAL\" \"$@\"'; } > .git/wbin/git && chmod +x .git/wbin/git && PATH=\"$PWD/.git/wbin:$PATH\" && {PYTHON} {PARITY}/tools/steps/step.py --now 2026-12-12T00:00:00Z review apply-begin --stage implementation > /dev/null 2>&1; rm -rf .git/wbin && \"$@\"; s=$?; { git rev-parse HEAD; git log -2 --format=\"%T%n%B\"; git status --porcelain=v1 --untracked-files=no; } > .a2a-git 2>&1; exit $s",
+      "mkdir -p .git/wbin && REAL=$(command -v git) && { echo \"#!/bin/sh\"; echo \"REAL=$REAL\"; printf \"%s\\n\" 'case \"$*\" in commit*pin-block*) echo \"git: refused\" >&2; exit 1;; esac' 'exec \"$REAL\" \"$@\"'; } > .git/wbin/git && chmod +x .git/wbin/git && PATH=\"$PWD/.git/wbin:$PATH\" && {PYTHON} {PARITY}/tools/steps/step.py --now 2026-12-12T00:00:00Z review apply-begin --stage implementation > /dev/null 2>&1; [ $? -eq 1 ] || { echo SETUP-FAILED >&2; exit 97; }; {PYTHON} -c 'import json;w=json.load(open('\"'\"'docs/ai-workflow/WORKFLOW_STATE.json'\"'\"'))['\"'\"'work_items'\"'\"']['\"'\"'wi'\"'\"'];assert w['\"'\"'technical_review_block_pins'\"'\"']' || { echo SETUP-FAILED >&2; exit 97; }; ! git diff --cached --quiet -- docs/ai-workflow/WORKFLOW_STATE.json || { echo SETUP-FAILED >&2; exit 97; }; rm -rf .git/wbin && \"$@\"; s=$?; { git rev-parse HEAD; git log -2 --format=\"%T%n%B\"; git status --porcelain=v1 --untracked-files=no; } > .a2a-git 2>&1; exit $s",
       "sh",
       "{RUST_TARGET}/workflow",
       "--now",

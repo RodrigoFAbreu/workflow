@@ -14,10 +14,10 @@ terminal item, the advisory branch's phase guard, a missing feedback file).
 import workflow_fingerprint as fp
 import workflow_state as ws
 
-from step import Opt, Refusal, Step
+from step import InvalidRequest, Opt, Refusal, Step
 from steps_a2a import (check_governing_version, commit_message_argv, feedback_fields, implementation_content_id,
                        unreachable_refusal)
-from steps_a2bii import feedback_missing, feedback_rel, local_round, read_text_input
+from steps_a2bii import feedback_missing, feedback_rel, ingest_manual_call, local_round, read_text_input
 
 ITEM = "--work-item"
 STAGE = "--stage"
@@ -26,8 +26,9 @@ VERDICT_FILE = "--verdict-file"
 IMPLEMENTATION = ("implementation",)
 #: The one phase the advisory branch runs at (review-implementation step 2).
 ADVISORY_PHASE = "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW"
-#: The two bodies that record the BLOCK pin (approve-review step 1, apply-implementation-review step 1).
-PIN_COMMANDS = ("approve-review", "apply-implementation-review")
+#: The body whose BLOCK pin `review pin-block` records on its own (approve-review step 1); apply-
+#: implementation-review's pin is `review apply-begin`'s.
+PIN_COMMANDS = ("approve-review",)
 
 
 def attribution(ctx):
@@ -64,7 +65,8 @@ def verified_bundle(ctx):
 def binding_refusal(exc):
     """A binding refusal raised inside its `try` carries `binding` and `bundle_id`: the evidence."""
     if type(exc).__module__ in ("workflow_state", "workflow_fingerprint") and hasattr(exc, "binding"):
-        return Refusal(type(exc).__name__, str(exc),
+        code = getattr(exc, "code", None)
+        return Refusal(type(exc).__name__, str(exc), code=code if isinstance(code, str) else None,
                        evidence={"binding": exc.binding, "bundle_id": getattr(exc, "bundle_id", None)})
     return exc
 
@@ -113,9 +115,9 @@ def review_write_advisory(ctx):
     the bundle check, the second REJECTED refusal, the ownership guard, the self-check of the
     composed text, then the write of REVIEW_FEEDBACK.md as the body writes it (nothing else)."""
     repo_root, wi, item = ctx.repo_root, ctx.work_item_id, ctx.work_item
-    text = read_text_input(ctx, VERDICT_FILE)
     advisory_phase_guard(ctx)
     verified = verified_bundle(ctx)
+    text = read_text_input(ctx, VERDICT_FILE)
     fp.assert_bundle_not_rejected(repo_root, wi)
     existing = ws.read_review_feedback(repo_root, wi)
     fp.assert_feedback_not_owned_by_other_work_item(existing, work_item_id=wi, state=ctx.state)
@@ -134,9 +136,9 @@ def review_record_local(ctx):
     second REJECTED refusal, the ownership guard, one transaction recording the verdict whose
     `before_publish` stores the verdict file (A2-INV default D7), then a REVISE's commit alone."""
     repo_root, wi, now = ctx.repo_root, ctx.work_item_id, ctx.now
-    text = read_text_input(ctx, VERDICT_FILE)
     ws.validate_local_implementation_review_preconditions(ctx.work_item)
     verified = verified_bundle(ctx)
+    text = read_text_input(ctx, VERDICT_FILE)
     fp.assert_verdict_well_formed(text)
     fp.assert_bundle_not_rejected(repo_root, wi)
     existing = ws.read_review_feedback(repo_root, wi)
@@ -169,23 +171,19 @@ def review_record_local(ctx):
 
 def review_ingest_manual(ctx):
     """record-manual-implementation-review's one call, `ingest_manual_review_verdict(stage=
-    "implementation")`, then a REVISE's commit alone."""
-    repo_root, wi = ctx.repo_root, ctx.work_item_id
-    path = feedback_rel(ctx)
-    if VERDICT_FILE in ctx.opts:
-        text = read_text_input(ctx, VERDICT_FILE)
-    else:
-        text = ws.read_review_feedback(repo_root, wi)
-        if text is None:
-            raise feedback_missing(ctx)
-    run_ref = ctx.opts.get("--run-ref") or f"{ws.LOCAL_RUN_REF_PREFIX} {path}"
-    outcome = ws.ingest_manual_review_verdict(
-        repo_root, wi, stage="implementation", verdict_text=text, now=ctx.now,
-        two_stage_only=ctx.opts.get("--two-stage-only", "false") == "true", run_ref=run_ref)
+    "implementation", two_stage_only=True, run_ref=<session:local and the resolved paste path>)`, then
+    a REVISE's commit alone. The body passes both values, so neither is the caller's to change."""
+    if ctx.opts.get("--two-stage-only") == "false":
+        raise InvalidRequest(None, "--two-stage-only 'false' is not admitted by review ingest-manual at the "
+                                   "implementation stage")
+    if "--run-ref" in ctx.opts:
+        raise InvalidRequest(None, "--run-ref is not admitted by review ingest-manual at the implementation stage")
+    outcome, fields = ingest_manual_call(ctx, "implementation", True)
     commit = None
     if outcome["verdict"] == "REVISE":
-        commit = ws.commit_pending_applying_review_feedback_entry(repo_root, wi, attribution=attribution(ctx))
-    return "ingested", dict(outcome, feedback_path=path, run_ref=run_ref), commit
+        commit = ws.commit_pending_applying_review_feedback_entry(ctx.repo_root, ctx.work_item_id,
+                                                                  attribution=attribution(ctx))
+    return "ingested", fields, commit
 
 
 def pin(ctx, bundle_id, content_id, commit):
@@ -216,12 +214,11 @@ def terminal_guard(ctx):
 
 
 def review_pin_block(ctx):
-    """approve-review step 1's (no commit: the residue, as frozen) or apply-implementation-review step
-    1's (committed alone) durable BLOCK pin, on its own."""
+    """approve-review step 1's durable BLOCK pin, on its own (no commit: the residue, as frozen). The
+    apply-implementation-review pin is written only by `review apply-begin`, after the entry's binding,
+    REJECTED and pending-entry steps, as the frozen flow does."""
     repo_root, wi = ctx.repo_root, ctx.work_item_id
     command = ctx.opts["--command"]
-    if command == "apply-implementation-review":
-        terminal_guard(ctx)
     check_governing_version(ctx)
     content = ws.read_review_feedback(repo_root, wi)
     if content is None:
@@ -233,7 +230,7 @@ def review_pin_block(ctx):
     bundle_dir = fp.resolve_bundle_dir(repo_root, wi)
     bundle_id, _ = fp.compute_bundle_id(repo_root / bundle_dir)
     content_id = implementation_content_id(ctx)
-    recorded, sha = pin(ctx, bundle_id, content_id, commit=command == "apply-implementation-review")
+    recorded, sha = pin(ctx, bundle_id, content_id, commit=False)
     fields.update(pin_recorded=recorded, committed=sha is not None, bundle_id=bundle_id, review_content_id=content_id)
     return ("pinned" if recorded else "already_pinned"), fields, sha
 

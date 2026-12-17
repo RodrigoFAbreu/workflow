@@ -337,6 +337,41 @@ pub fn pending_field_set(
         && required.iter().all(|r| diff.iter().any(|f| f == r))
 }
 
+/// The pending-write recogniser's rebuild input (OQ2): `state` with the work item's `fields` put
+/// back at `head`'s values (absent there: removed) and its `state_revision` one step below the
+/// published one. `None` when the item is missing or the published revision does not stand above
+/// `HEAD`'s (the write always steps it).
+pub fn reset_pending_write(
+    state: &Value,
+    head: &Map<String, Value>,
+    work_item_id: &str,
+    fields: &[&str],
+) -> Option<Value> {
+    let published = state["work_items"][work_item_id]["state_revision"].as_i64()?;
+    let head_revision = head
+        .get("state_revision")
+        .and_then(Value::as_i64)
+        .unwrap_or(1);
+    if published <= head_revision {
+        return None;
+    }
+    let mut reset = state.clone();
+    let Some(Value::Object(work)) = reset
+        .get_mut("work_items")
+        .and_then(|items| items.get_mut(work_item_id))
+    else {
+        return None;
+    };
+    for field in fields {
+        match head.get(*field) {
+            Some(v) => work.insert((*field).to_owned(), v.clone()),
+            None => work.remove(*field),
+        };
+    }
+    work.insert("state_revision".to_owned(), Value::from(published - 1));
+    Some(reset)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

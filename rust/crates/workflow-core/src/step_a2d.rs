@@ -9,20 +9,21 @@
 //!
 //! The committing steps run in [`with_locks`]: the state lock is held for each write only. Owner
 //! decision OQ2 (A2-INV section 6): `gate approve --stage implementation` restores its approval when
-//! its commit fails (row 8) and commits its own published, uncommitted approval as it is (row 8);
-//! the apply-implementation-review BLOCK pin likewise (row 27). The approve-review pin stays
-//! uncommitted, as frozen; a REVISE write and the entry into `APPLYING_REVIEW_FEEDBACK` are
-//! committed by `commit_pending_applying_review_feedback_entry`, as frozen (rows 25 and 26).
+//! its commit fails (row 8) and commits its own published, uncommitted approval as it was verified
+//! (row 8); the apply-implementation-review BLOCK pin likewise (row 27), written only inside `review
+//! apply-begin`. A recovered write is committed as verified: the state file's bytes are checked when
+//! the restore is armed, and the index must hold the verified blob before the commit. The
+//! approve-review pin stays uncommitted, as frozen; a REVISE write and the entry into
+//! `APPLYING_REVIEW_FEEDBACK` are committed by `commit_pending_applying_review_feedback_entry`, as
+//! frozen (rows 25 and 26).
 
 use std::path::Path;
 
 use serde_json::{Map, Value};
 
 use crate::claims_io::write_review_feedback_atomically;
-use crate::constants::{
-    DEFAULT_STATE_PATH, LOCAL_RUN_REF_PREFIX, TECHNICAL_APPROVAL_COMMIT_FIELDS, TERMINAL_PHASES,
-};
-use crate::errors::Attr;
+use crate::constants::{DEFAULT_STATE_PATH, TECHNICAL_APPROVAL_COMMIT_FIELDS, TERMINAL_PHASES};
+use crate::errors::{is_workflow_class, Attr};
 use crate::feedback::{
     assert_feedback_matches_bundle_value, assert_feedback_not_owned_by_other_work_item,
     assert_verdict_well_formed, parse_review_feedback_binding_fields,
@@ -36,16 +37,14 @@ use crate::fingerprint_git::{
 use crate::fingerprint_io::{assert_bundle_not_rejected, ensure_feedback_dir, resolve_bundle_dir};
 use crate::fingerprint_manifest::compute_bundle_id;
 use crate::gate_policy::GatePolicy;
-use crate::git::{run_text, GitEnv};
+use crate::git::{run_text, GitEnv, GitRunner};
 use crate::git_state::read_json_at_commit_or_empty;
-use crate::git_state::Scope;
+use crate::git_state::{scoped_stage_blob, Scope};
 use crate::git_transitions as t;
 use crate::git_transitions_5b::validate_technical_approval_commit;
 use crate::git_transitions_5c::commit_pending_applying_review_feedback_entry;
 use crate::git_transitions_5e_claims::Stash;
 use crate::git_transitions_5f_policy::technical_approval_gate_status;
-use crate::git_transitions_5g3::{ingest_manual_review_verdict, IngestRequest, IngestSeams};
-use crate::ids::SystemIds;
 use crate::pure_state::apply_binding::assert_apply_review_feedback_binding;
 use crate::pure_state::approval::verify_post_approval_manifest_match;
 use crate::pure_state::approval_basis::{
@@ -70,9 +69,11 @@ use crate::state_reader::load_json;
 use crate::step_a2a::{
     check_governing_version, feedback_fields, implementation_content_id, unreachable_refusal,
 };
-use crate::step_a2bii::{feedback_missing, feedback_rel, local_round, read_text_input};
+use crate::step_a2bii::{
+    feedback_missing, feedback_rel, ingest_manual_call, local_round, read_text_input,
+};
 use crate::step_cli::{refusal, refusal_with, Ctx, Done, Opt, StepDef, StepError};
-use crate::step_txn::{commit_argv, pending_field_set, with_locks, Txn};
+use crate::step_txn::{commit_argv, pending_field_set, reset_pending_write, with_locks, Txn};
 use crate::wferr::Error;
 
 type S<T> = Result<T, StepError>;
@@ -86,10 +87,9 @@ const COMMAND: &str = "--command";
 const IMPLEMENTATION: &[&str] = &["implementation"];
 /// The one phase the advisory branch runs at (review-implementation step 2).
 const ADVISORY_PHASE: &str = "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW";
-const APPLY_COMMAND: &str = "apply-implementation-review";
-/// The two bodies that record the BLOCK pin (approve-review step 1, apply-implementation-review
-/// step 1).
-const PIN_COMMANDS: &[&str] = &["approve-review", APPLY_COMMAND];
+/// The body whose BLOCK pin `review pin-block` records on its own (approve-review step 1);
+/// apply-implementation-review's pin is `review apply-begin`'s.
+const PIN_COMMANDS: &[&str] = &["approve-review"];
 /// The fields `record_technical_review_block_pin` sets on the work item: the commit field set of
 /// the pending-pin recogniser (OQ2, row 27).
 const PIN_WRITE_FIELDS: [&str; 3] = [
@@ -187,13 +187,19 @@ fn verified_bundle(ctx: &Ctx<'_>) -> S<Verified> {
     })
 }
 
-/// A binding refusal raised inside its `try` carries `binding` and `bundle_id`: the evidence.
+/// A binding refusal raised inside its `try` carries `binding` and `bundle_id`: the evidence. Only a
+/// Workflow class is named (with its string `code`); a builtin raised there (a `KeyError` for an
+/// absent `base_commit`) stays a raised error, as the central classifier makes it.
 fn binding_refusal(e: crate::errors::WorkflowError) -> StepError {
     match e.attr("binding") {
-        Some(Attr::Str(kind)) => {
+        Some(Attr::Str(kind)) if is_workflow_class(e.class()) => {
             let bundle_id = match e.attr("bundle_id") {
                 Some(Attr::OptStr(Some(b))) | Some(Attr::Str(b)) => s(b),
                 _ => Value::Null,
+            };
+            let code = match e.attr("code") {
+                Some(Attr::Str(c)) => Some(c.clone()),
+                _ => None,
             };
             let mut evidence = Map::new();
             evidence.insert("binding".into(), s(kind));
@@ -201,7 +207,7 @@ fn binding_refusal(e: crate::errors::WorkflowError) -> StepError {
             refusal_with(
                 e.class(),
                 e.message().to_owned(),
-                None,
+                code,
                 Some(Value::Object(evidence)),
             )
         }
@@ -296,9 +302,9 @@ pub(crate) fn review_context(ctx: &mut Ctx<'_>) -> S<Done> {
 /// check, the second REJECTED refusal, the ownership guard, the self-check of the composed text,
 /// then the write of `REVIEW_FEEDBACK.md` as the body writes it (A2-INV default D6).
 fn review_write_advisory(ctx: &mut Ctx<'_>) -> S<Done> {
-    let text = read_text_input(ctx, VERDICT_FILE)?;
     advisory_phase_guard(ctx)?;
     let verified = verified_bundle(ctx)?;
+    let text = read_text_input(ctx, VERDICT_FILE)?;
     let root = ctx.repo_root.clone();
     let wi = ctx.work_item_id.clone();
     assert_bundle_not_rejected(&root, &wi)?;
@@ -332,9 +338,9 @@ fn review_write_advisory(ctx: &mut Ctx<'_>) -> S<Done> {
 /// recording the verdict whose `before_publish` stores the verdict file (A2-INV default D7), then a
 /// REVISE's commit alone (`commit_pending_applying_review_feedback_entry`).
 pub(crate) fn review_record_local(ctx: &mut Ctx<'_>) -> S<Done> {
-    let text = read_text_input(ctx, VERDICT_FILE)?;
     validate_local_implementation_review_preconditions(ctx.work_item())?;
     let verified = verified_bundle(ctx)?;
+    let text = read_text_input(ctx, VERDICT_FILE)?;
     let (git, temp) = (ctx.seams.git, ctx.seams.temp);
     let root = ctx.repo_root.clone();
     let wi = ctx.work_item_id.clone();
@@ -407,69 +413,39 @@ pub(crate) fn review_record_local(ctx: &mut Ctx<'_>) -> S<Done> {
 }
 
 /// `review ingest-manual --stage implementation`: record-manual-implementation-review's one call,
-/// `ingest_manual_review_verdict(stage="implementation")`, then a REVISE's commit alone.
+/// `ingest_manual_review_verdict(stage="implementation", two_stage_only=True, run_ref=<session:local
+/// and the resolved paste path>)`, then a REVISE's commit alone. The body passes both values, so
+/// neither is the caller's to change: `--two-stage-only false` and `--run-ref` (the orchestration
+/// protocol's reporter reference) are refused as invalid requests.
 pub(crate) fn review_ingest_manual(ctx: &mut Ctx<'_>) -> S<Done> {
-    let root = ctx.repo_root.clone();
-    let wi = ctx.work_item_id.clone();
-    let path = feedback_rel(ctx)?;
-    let text = if ctx.opts.get(VERDICT_FILE).is_some() {
-        read_text_input(ctx, VERDICT_FILE)?
-    } else {
-        match read_review_feedback(&root, &wi)? {
-            Some(text) => text,
-            None => return Err(feedback_missing(ctx)?),
-        }
-    };
-    let run_ref = match ctx.opts.get("--run-ref") {
-        Some(r) if !r.is_empty() => r.to_owned(),
-        _ => format!("{LOCAL_RUN_REF_PREFIX} {path}"),
-    };
-    let git = ctx.seams.git;
-    let content = WorktreeContent { git };
-    let io = ReviewIo {
-        content: &content,
-        temp: ctx.seams.temp,
-    };
-    let policy = GatePolicy::new(git);
-    let seams = IngestSeams {
-        git,
-        temp: ctx.seams.temp,
-        ids: &SystemIds,
-        io: &io,
-        policy: &policy,
-    };
-    let request = IngestRequest {
-        work_item_id: &wi,
-        stage: "implementation",
-        verdict_text: &text,
-        now: &ctx.now,
-        two_stage_only: ctx.opts.get("--two-stage-only") == Some("true"),
-        run_ref: Some(&run_ref),
-    };
-    let mut stderr = std::io::stderr();
-    let outcome = ingest_manual_review_verdict(seams, &mut stderr, &root, request)?;
-    let commit = if outcome.get("verdict") == Some(&s("REVISE")) {
-        commit_pending_applying_review_feedback_entry(git, &root, &wi, &ctx.opts.all(ATTR))?
+    if ctx.opts.get("--two-stage-only") == Some("false") {
+        return Err(StepError::Invalid(
+            "--two-stage-only 'false' is not admitted by review ingest-manual at the implementation \
+             stage"
+                .to_owned(),
+        ));
+    }
+    if ctx.opts.get("--run-ref").is_some() {
+        return Err(StepError::Invalid(
+            "--run-ref is not admitted by review ingest-manual at the implementation stage"
+                .to_owned(),
+        ));
+    }
+    let ingested = ingest_manual_call(ctx, "implementation", true, None)?;
+    let (root, wi) = (ctx.repo_root.clone(), ctx.work_item_id.clone());
+    let commit = if ingested.outcome.get("verdict") == Some(&s("REVISE")) {
+        commit_pending_applying_review_feedback_entry(
+            ctx.seams.git,
+            &root,
+            &wi,
+            &ctx.opts.all(ATTR),
+        )?
     } else {
         None
     };
-    let mut fields: Vec<(&'static str, Value)> = Vec::new();
-    for key in [
-        "stage",
-        "verdict",
-        "review_content_id",
-        "round",
-        "bundle_id",
-        "advisory",
-        "feedback_written",
-    ] {
-        fields.push((key, get(&outcome, key)));
-    }
-    fields.push(("feedback_path", s(&path)));
-    fields.push(("run_ref", s(&run_ref)));
     Ok(Done {
         result: "ingested",
-        fields,
+        fields: ingested.fields,
         commit,
     })
 }
@@ -481,6 +457,73 @@ struct Pinned {
     recorded: bool,
     commit: Option<String>,
     recovered: bool,
+}
+
+/// The working state file as it stands: its bytes and what they parse to, read twice so the bytes
+/// are the ones the parse saw (OQ2: a recovered write is committed on the strength of exactly
+/// this).
+struct Working {
+    bytes: Vec<u8>,
+    state: Value,
+}
+
+fn read_working(root: &Path) -> R<Option<Working>> {
+    let path = state_path(root);
+    let Ok(bytes) = std::fs::read(&path) else {
+        return Ok(None);
+    };
+    let state = load_json(&path)?.unwrap_or(Value::Null);
+    if std::fs::read(&path).ok().as_ref() != Some(&bytes) {
+        return Ok(None);
+    }
+    Ok(Some(Working { bytes, state }))
+}
+
+/// Whether the index holds nothing but (at most) the state file: a recovered commit takes the whole
+/// index, so it is verified only when that is the state file alone. Any doubt is "no".
+fn only_state_staged(git: &dyn GitRunner, root: &Path) -> bool {
+    run_text(
+        git,
+        &["git", "diff", "--cached", "--name-only"],
+        root,
+        GitEnv::Inherit,
+    )
+    .map(|out| out.lines().all(|l| l == DEFAULT_STATE_PATH))
+    .unwrap_or(false)
+}
+
+/// OQ2, a recovered write: arm the restore on the state file as verified (still exactly `verified`,
+/// else refused), run `stage`, and check the index now holds `accepted` (one blob) for it. A staged
+/// blob that is not the verified one is unstaged and refused: the commit is of what was verified.
+fn stage_verified(
+    txn: &mut Txn<'_>,
+    wi: &str,
+    verified: &[u8],
+    accepted: impl FnOnce(&str) -> R<String>,
+    stage: impl FnOnce() -> R<()>,
+) -> S<()> {
+    let Some(blob) = txn.adopt_for_commit(verified)? else {
+        return Err(refusal(
+            "PendingWriteChanged",
+            format!(
+                "{wi}: the working state changed after the pending write was verified; nothing \
+                 was committed"
+            ),
+        ));
+    };
+    let expected = accepted(&blob)?;
+    stage()?;
+    if !txn.staged_blob_is(&expected)? {
+        txn.unstage();
+        return Err(refusal(
+            "PendingWriteChanged",
+            format!(
+                "{wi}: the staged state is not the pending write that was verified; nothing was \
+                 committed"
+            ),
+        ));
+    }
+    Ok(())
 }
 
 /// OQ2, row 27 of A2-INV section 6: the working state holds this pin, published by an earlier run
@@ -516,40 +559,66 @@ fn pending_own_pin(
     else {
         return false;
     };
-    let head_revision = head
-        .get("state_revision")
-        .and_then(Value::as_i64)
-        .unwrap_or(1);
-    let Some(revision) = item["state_revision"]
-        .as_i64()
-        .filter(|r| *r > head_revision)
-    else {
+    let Some(reset) = reset_pending_write(state, head, work_item_id, &PIN_WRITE_FIELDS) else {
         return false;
     };
-    let mut reset = state.clone();
-    let Some(Value::Object(work)) = reset
-        .get_mut("work_items")
-        .and_then(|items| items.get_mut(work_item_id))
-    else {
-        return false;
-    };
-    for field in PIN_WRITE_FIELDS {
-        match head.get(field) {
-            Some(v) => work.insert(field.to_owned(), v.clone()),
-            None => work.remove(field),
-        };
-    }
-    work.insert("state_revision".to_owned(), Value::from(revision - 1));
     matches!(
         record_technical_review_block_pin(&reset, work_item_id, bundle_id, content_id, recorded_at),
         Ok(std::borrow::Cow::Owned(rebuilt)) if py_eq(&rebuilt["work_items"][work_item_id], item)
     )
 }
 
+/// Whether the working item's pin list already holds this pin (the only state a recovery can be
+/// about); a fresh pin goes the frozen way without reading `HEAD`.
+fn holds_pin(item: &Value, bundle_id: &str, content_id: &str) -> bool {
+    item["technical_review_block_pins"]
+        .as_array()
+        .is_some_and(|pins| {
+            pins.iter().any(|pin| {
+                pin["bundle_id"].as_str() == Some(bundle_id)
+                    && pin["review_content_id"].as_str() == Some(content_id)
+            })
+        })
+}
+
+/// The verified pending pin of row 27, when there is one: the working state holds this pin, `HEAD`
+/// is readable and lacks it, the working state differs from `HEAD`'s only by that write (nothing
+/// outside the item, no other staged path), so the whole-file commit is of exactly the verified
+/// change. Anything unreadable is insufficient evidence: the frozen pin transaction runs instead.
+fn verified_pending_pin(
+    git: &dyn GitRunner,
+    root: &Path,
+    wi: &str,
+    working: &Working,
+    bundle_id: &str,
+    content_id: &str,
+) -> bool {
+    if !holds_pin(&working.state["work_items"][wi], bundle_id, content_id) {
+        return false;
+    }
+    let Ok(head_state) = read_json_at_commit_or_empty(git, root, "HEAD", DEFAULT_STATE_PATH) else {
+        return false;
+    };
+    let head_item = head_state.get("work_items").and_then(|items| items.get(wi));
+    pending_own_pin(&working.state, head_item, wi, bundle_id, content_id)
+        && matches!(
+            scoped_stage_blob(
+                git,
+                root,
+                &head_state,
+                &working.state,
+                &Scope::WorkItem(wi.to_owned())
+            ),
+            Ok(None)
+        )
+        && only_state_staged(git, root)
+}
+
 /// The durable BLOCK pin: one transaction `record_technical_review_block_pin`, compared with the
-/// state read immediately before. For apply-implementation-review (`commit`) a new pin is committed
-/// alone (the state file whole, `Workflow-Work-Item`), with OQ2's restore and pending pin; for
-/// approve-review it stays uncommitted, as frozen.
+/// state read immediately before. For apply-implementation-review (`commit`, only from
+/// `review apply-begin`, after its binding, REJECTED and pending-entry steps) a new pin is
+/// committed alone (the state file whole, `Workflow-Work-Item`), with OQ2's restore and pending
+/// pin; for approve-review it stays uncommitted, as frozen.
 fn pin(
     ctx: &Ctx<'_>,
     txn: &mut Txn<'_>,
@@ -567,9 +636,27 @@ fn pin(
     let mut recovered = false;
     let mut recorded = false;
     if commit {
-        let head_state = read_json_at_commit_or_empty(git, root, "HEAD", DEFAULT_STATE_PATH)?;
-        let head_item = head_state.get("work_items").and_then(|items| items.get(wi));
-        recovered = pending_own_pin(&before, head_item, wi, bundle_id, content_id);
+        if let Some(working) = read_working(root)? {
+            if verified_pending_pin(git, root, wi, &working, bundle_id, content_id) {
+                stage_verified(
+                    txn,
+                    wi,
+                    &working.bytes,
+                    |blob| Ok(blob.to_owned()),
+                    || {
+                        run_text(
+                            git,
+                            &["git", "add", "--", DEFAULT_STATE_PATH],
+                            root,
+                            GitEnv::Inherit,
+                        )
+                        .map(|_| ())
+                        .map_err(Error::from)
+                    },
+                )?;
+                recovered = true;
+            }
+        }
     }
     if !recovered {
         let mutator = |state: &mut Value| -> R<Value> {
@@ -584,15 +671,17 @@ fn pin(
             txn.publish(mutator)?
         };
         recorded = !py_eq(&new_state, &before);
+        if commit && recorded {
+            run_text(
+                git,
+                &["git", "add", "--", DEFAULT_STATE_PATH],
+                root,
+                GitEnv::Inherit,
+            )?;
+        }
     }
     let mut sha = None;
     if commit && (recorded || recovered) {
-        run_text(
-            git,
-            &["git", "add", "--", DEFAULT_STATE_PATH],
-            root,
-            GitEnv::Inherit,
-        )?;
         sha = Some(txn.commit(&commit_argv(
             &format!("chore(workflow): review pin-block {wi}"),
             &ctx.opts.all(ATTR),
@@ -606,14 +695,11 @@ fn pin(
     })
 }
 
-/// approve-review step 1's (uncommitted: the residue, as frozen) or apply-implementation-review
-/// step 1's (committed alone) durable BLOCK pin, on its own.
+/// approve-review step 1's durable BLOCK pin, on its own: left uncommitted (the residue), as the
+/// body leaves it. The apply-implementation-review pin is written only by `review apply-begin`,
+/// after the entry's binding, REJECTED and pending-entry steps, as the frozen flow does.
 fn review_pin_block(ctx: &mut Ctx<'_>) -> S<Done> {
     let command = ctx.opts.get(COMMAND).unwrap_or_default().to_owned();
-    let commit = command == APPLY_COMMAND;
-    if commit {
-        terminal_guard(ctx)?;
-    }
     check_governing_version(ctx)?;
     let root = ctx.repo_root.clone();
     let wi = ctx.work_item_id.clone();
@@ -644,7 +730,7 @@ fn review_pin_block(ctx: &mut Ctx<'_>) -> S<Done> {
     let seams = ctx.seams;
     let ctx: &Ctx<'_> = ctx;
     let pinned = with_locks(seams.git, seams.temp, &root, None, |txn| {
-        pin(ctx, txn, &bundle_id, &content_id, commit)
+        pin(ctx, txn, &bundle_id, &content_id, false)
     })?;
     fields.extend([
         ("pin_recorded", Value::Bool(pinned.recorded)),
@@ -773,30 +859,9 @@ fn pending_own_approval(
     ) else {
         return false;
     };
-    let head_revision = head
-        .get("state_revision")
-        .and_then(Value::as_i64)
-        .unwrap_or(1);
-    let Some(revision) = item["state_revision"]
-        .as_i64()
-        .filter(|r| *r > head_revision)
-    else {
+    let Some(reset) = reset_pending_write(state, head, work_item_id, &APPROVAL_WRITE_FIELDS) else {
         return false;
     };
-    let mut reset = state.clone();
-    let Some(Value::Object(work)) = reset
-        .get_mut("work_items")
-        .and_then(|items| items.get_mut(work_item_id))
-    else {
-        return false;
-    };
-    for field in APPROVAL_WRITE_FIELDS {
-        match head.get(field) {
-            Some(v) => work.insert(field.to_owned(), v.clone()),
-            None => work.remove(field),
-        };
-    }
-    work.insert("state_revision".to_owned(), Value::from(revision - 1));
     let rebuilt = build(recorded_at)
         .and_then(|record| apply_technical_approval(&reset, work_item_id, &record, recorded_at));
     matches!(rebuilt, Ok(new_state) if py_eq(&new_state["work_items"][work_item_id], item))
@@ -892,20 +957,45 @@ pub(crate) fn gate_approve(ctx: &mut Ctx<'_>) -> S<Done> {
             })?)
         };
         let record = build(&now)?;
-        let head_state = read_json_at_commit_or_empty(git, &root, "HEAD", DEFAULT_STATE_PATH)?;
-        let head_item = head_state
-            .get("work_items")
-            .and_then(|items| items.get(wi.as_str()));
-        let recovered = pending_own_approval(&state, head_item, &wi, build);
-        let item = if recovered {
-            item
+        // OQ2 (row 8): the working state may hold this step's own approval, published and not
+        // committed. It is committed only as verified: the bytes checked, scoped as the frozen
+        // staging scopes them. Anything unreadable is insufficient evidence (the frozen write).
+        let head_state = read_json_at_commit_or_empty(git, &root, "HEAD", DEFAULT_STATE_PATH).ok();
+        let pending = match (read_working(&root)?, &head_state) {
+            (Some(working), Some(head)) => {
+                let head_item = head
+                    .get("work_items")
+                    .and_then(|items| items.get(wi.as_str()));
+                (pending_own_approval(&working.state, head_item, &wi, build)
+                    && only_state_staged(git, &root))
+                .then_some(working)
+            }
+            _ => None,
+        };
+        let recovered = pending.is_some();
+        let scope = Scope::WorkItem(wi.clone());
+        let item = if let Some(working) = pending {
+            let head = head_state.unwrap_or(Value::Null);
+            stage_verified(
+                txn,
+                &wi,
+                &working.bytes,
+                |blob| {
+                    Ok(
+                        scoped_stage_blob(git, &root, &head, &working.state, &scope)?
+                            .unwrap_or_else(|| blob.to_owned()),
+                    )
+                },
+                || t::stage_state_for_commit(git, &root, &scope),
+            )?;
+            working.state["work_items"][wi.as_str()].clone()
         } else {
             let new_state = txn
                 .publish_for_commit(|state| apply_technical_approval(state, &wi, &record, &now))?;
+            t::stage_state_for_commit(git, &root, &scope)?;
             new_state["work_items"][wi.as_str()].clone()
         };
         let record = item["technical_approval"].clone();
-        t::stage_state_for_commit(git, &root, &Scope::WorkItem(wi.clone()))?;
         let trailers = vec![
             format!(
                 "Workflow-Technical-Approval: {}",
@@ -1051,5 +1141,94 @@ mod tests {
         other["work_items"]["wi"]["phase"] = json!("IMPLEMENTING");
         assert!(!pending_own_pin(&other, Some(&head_item), "wi", "b", "c"));
         assert!(!pending_own_pin(&working, None, "wi", "b", "c"));
+    }
+
+    fn sh(dir: &Path, args: &[&str]) {
+        let out = std::process::Command::new("git")
+            .args(["-c", "user.name=t", "-c", "user.email=t@example.invalid"])
+            .args(args)
+            .current_dir(dir)
+            .output()
+            .unwrap();
+        assert!(
+            out.status.success(),
+            "{args:?}: {}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+    }
+
+    /// A repository whose committed state file holds `committed` (text).
+    fn repo_with_head_state(tag: &str, committed: &str) -> crate::testdir::TestDir {
+        let dir = crate::testdir::TestDir::new(tag);
+        sh(&dir, &["init", "-q"]);
+        let state = dir.join(DEFAULT_STATE_PATH);
+        std::fs::create_dir_all(state.parent().unwrap()).unwrap();
+        std::fs::write(&state, committed).unwrap();
+        sh(&dir, &["add", "-A"]);
+        sh(&dir, &["commit", "-q", "-m", "base"]);
+        dir
+    }
+
+    #[test]
+    fn a_fresh_pin_is_never_refused_by_an_unreadable_head_snapshot() {
+        // the working state already holds the pin; HEAD's state is not JSON: insufficient evidence
+        // to adopt it, so the frozen pin transaction runs (no error from the probe)
+        let dir = repo_with_head_state("a2d-pin-head-malformed", "{not json");
+        let working = Working {
+            bytes: b"{}".to_vec(),
+            state: pin_state(
+                json!([{"bundle_id": "b", "review_content_id": "c", "recorded_at": "t-pin"}]),
+                5,
+            ),
+        };
+        assert!(!verified_pending_pin(
+            &crate::git::SystemGit::default(),
+            &dir,
+            "wi",
+            &working,
+            "b",
+            "c"
+        ));
+    }
+
+    #[test]
+    fn a_pin_is_a_recovery_only_when_the_working_state_holds_it() {
+        let dir = repo_with_head_state("a2d-pin-not-held", "{\"work_items\": {}}\n");
+        let working = Working {
+            bytes: b"{}".to_vec(),
+            state: pin_state(json!([]), 4),
+        };
+        assert!(!verified_pending_pin(
+            &crate::git::SystemGit::default(),
+            &dir,
+            "wi",
+            &working,
+            "b",
+            "c"
+        ));
+        assert!(holds_pin(
+            &pin_state(json!([{"bundle_id": "b", "review_content_id": "c"}]), 5)["work_items"]
+                ["wi"],
+            "b",
+            "c"
+        ));
+        assert!(!holds_pin(
+            &pin_state(json!([{"bundle_id": "b", "review_content_id": "x"}]), 5)["work_items"]
+                ["wi"],
+            "b",
+            "c"
+        ));
+    }
+
+    #[test]
+    fn only_the_state_file_staged_admits_a_recovered_commit() {
+        let dir = repo_with_head_state("a2d-only-state-staged", "{}\n");
+        assert!(only_state_staged(&crate::git::SystemGit::default(), &dir));
+        std::fs::write(dir.join(DEFAULT_STATE_PATH), "{\"a\": 1}\n").unwrap();
+        sh(&dir, &["add", "--", DEFAULT_STATE_PATH]);
+        assert!(only_state_staged(&crate::git::SystemGit::default(), &dir));
+        std::fs::write(dir.join("other.txt"), "x\n").unwrap();
+        sh(&dir, &["add", "--", "other.txt"]);
+        assert!(!only_state_staged(&crate::git::SystemGit::default(), &dir));
     }
 }

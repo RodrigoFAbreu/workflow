@@ -327,7 +327,7 @@ def argv_cases(g):
       ["amendment", "clear-witness", "--work-item", "wi"])
     c("argv-clear-resolution-work-item-missing", "clear-resolution needs --work-item",
       ["amendment", "clear-resolution", "--authorization", "x"])
-    c("argv-record-attribution", "--attribution parses since slice A2d (an implementation REVISE commits): the call stops at the repository root",
+    c("argv-record-attribution", "no plan review step commits: --attribution is unknown",
       RECORD + ["--attribution", "Co-Authored-By: A <a@x>"])
 
 

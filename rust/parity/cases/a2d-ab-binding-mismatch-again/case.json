@@ -6,7 +6,7 @@
     "python": [
       "sh",
       "-c",
-      "{PYTHON} {PARITY}/tools/steps/step.py --now 2026-12-12T00:00:00Z review apply-begin --stage implementation > /dev/null 2>&1; \"$@\"; s=$?; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git status --porcelain=v1 --untracked-files=no; } > .a2a-git 2>&1; exit $s",
+      "{PYTHON} {PARITY}/tools/steps/step.py --now 2026-12-12T00:00:00Z review apply-begin --stage implementation > /dev/null 2>&1; [ $? -eq 3 ] || { echo SETUP-FAILED >&2; exit 97; }; {PYTHON} -c 'import json;w=json.load(open('\"'\"'docs/ai-workflow/WORKFLOW_STATE.json'\"'\"'))['\"'\"'work_items'\"'\"']['\"'\"'wi'\"'\"'];assert w['\"'\"'phase'\"'\"'] == '\"'\"'APPLYING_REVIEW_FEEDBACK'\"'\"'' || { echo SETUP-FAILED >&2; exit 97; }; \"$@\"; s=$?; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git status --porcelain=v1 --untracked-files=no; } > .a2a-git 2>&1; exit $s",
       "sh",
       "{PYTHON}",
       "{PARITY}/tools/steps/step.py",
@@ -20,7 +20,7 @@
     "rust": [
       "sh",
       "-c",
-      "{PYTHON} {PARITY}/tools/steps/step.py --now 2026-12-12T00:00:00Z review apply-begin --stage implementation > /dev/null 2>&1; \"$@\"; s=$?; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git status --porcelain=v1 --untracked-files=no; } > .a2a-git 2>&1; exit $s",
+      "{PYTHON} {PARITY}/tools/steps/step.py --now 2026-12-12T00:00:00Z review apply-begin --stage implementation > /dev/null 2>&1; [ $? -eq 3 ] || { echo SETUP-FAILED >&2; exit 97; }; {PYTHON} -c 'import json;w=json.load(open('\"'\"'docs/ai-workflow/WORKFLOW_STATE.json'\"'\"'))['\"'\"'work_items'\"'\"']['\"'\"'wi'\"'\"'];assert w['\"'\"'phase'\"'\"'] == '\"'\"'APPLYING_REVIEW_FEEDBACK'\"'\"'' || { echo SETUP-FAILED >&2; exit 97; }; \"$@\"; s=$?; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git status --porcelain=v1 --untracked-files=no; } > .a2a-git 2>&1; exit $s",
       "sh",
       "{RUST_TARGET}/workflow",
       "--now",

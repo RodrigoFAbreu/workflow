@@ -362,12 +362,22 @@ fn review_record_local(ctx: &mut Ctx<'_>) -> S<Done> {
     })
 }
 
-/// record-manual-plan-review's one call: `ingest_manual_review_verdict` with the pasted file's
-/// text (or `--verdict-file`'s), `--two-stage-only` and the body's `run_ref`.
-fn review_ingest_manual(ctx: &mut Ctx<'_>) -> S<Done> {
-    if ctx.opts.get(STAGE) == Some("implementation") {
-        return crate::step_a2d::review_ingest_manual(ctx); // slice A2d
-    }
+/// What one `ingest_manual_review_verdict` call answered, projected as the review steps report it.
+pub(crate) struct Ingested {
+    pub outcome: Value,
+    pub fields: Vec<(&'static str, Value)>,
+}
+
+/// The one call of record-manual-plan-review and record-manual-implementation-review, shared by
+/// both stages: `ingest_manual_review_verdict` with the pasted file's text (or `--verdict-file`'s),
+/// the stage's `two_stage_only` and `run_ref` (`None`: the body's `session:local` and the resolved
+/// paste path).
+pub(crate) fn ingest_manual_call(
+    ctx: &Ctx<'_>,
+    stage: &'static str,
+    two_stage_only: bool,
+    run_ref: Option<&str>,
+) -> S<Ingested> {
     let root = ctx.repo_root.clone();
     let wi = ctx.work_item_id.clone();
     let path = feedback_rel(ctx)?;
@@ -379,7 +389,7 @@ fn review_ingest_manual(ctx: &mut Ctx<'_>) -> S<Done> {
             None => return Err(feedback_missing(ctx)?),
         }
     };
-    let run_ref = match ctx.opts.get("--run-ref") {
+    let run_ref = match run_ref {
         Some(r) if !r.is_empty() => r.to_owned(),
         _ => format!("{LOCAL_RUN_REF_PREFIX} {path}"),
     };
@@ -396,10 +406,10 @@ fn review_ingest_manual(ctx: &mut Ctx<'_>) -> S<Done> {
     };
     let request = IngestRequest {
         work_item_id: &wi,
-        stage: "plan",
+        stage,
         verdict_text: &text,
         now: &ctx.now,
-        two_stage_only: ctx.opts.get("--two-stage-only") == Some("true"),
+        two_stage_only,
         run_ref: Some(&run_ref),
     };
     let mut stderr = std::io::stderr();
@@ -418,9 +428,19 @@ fn review_ingest_manual(ctx: &mut Ctx<'_>) -> S<Done> {
     }
     fields.push(("feedback_path", s(&path)));
     fields.push(("run_ref", s(&run_ref)));
+    Ok(Ingested { outcome, fields })
+}
+
+/// record-manual-plan-review's one call, with `--two-stage-only` and the body's `run_ref`.
+fn review_ingest_manual(ctx: &mut Ctx<'_>) -> S<Done> {
+    if ctx.opts.get(STAGE) == Some("implementation") {
+        return crate::step_a2d::review_ingest_manual(ctx); // slice A2d
+    }
+    let two_stage_only = ctx.opts.get("--two-stage-only") == Some("true");
+    let ingested = ingest_manual_call(ctx, "plan", two_stage_only, ctx.opts.get("--run-ref"))?;
     Ok(Done {
         result: "ingested",
-        fields,
+        fields: ingested.fields,
         commit: None,
     })
 }
@@ -793,7 +813,7 @@ pub static STEPS: [StepDef; 7] = [
             Opt::any(ITEM),
             Opt::required(STAGE, REVIEW_STAGES),
             Opt::required_any(VERDICT_FILE),
-            Opt::repeated("--attribution"),
+            Opt::repeated_for_stage("--attribution", "implementation"),
         ],
         item: true,
         run: review_record_local,
@@ -807,7 +827,7 @@ pub static STEPS: [StepDef; 7] = [
             Opt::any(VERDICT_FILE),
             Opt::choice("--two-stage-only", &["true", "false"]),
             Opt::any("--run-ref"),
-            Opt::repeated("--attribution"),
+            Opt::repeated_for_stage("--attribution", "implementation"),
         ],
         item: true,
         run: review_ingest_manual,
