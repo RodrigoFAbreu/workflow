@@ -93,6 +93,15 @@ impl Drop for Process {
     }
 }
 
+pub(crate) fn stderr_text(bytes: Option<&[u8]>) -> String {
+    bytes.map_or_else(String::new, |bytes| {
+        py_strip(&String::from_utf8_lossy(bytes))
+            .chars()
+            .take(200)
+            .collect()
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -112,13 +121,4 @@ mod tests {
         });
         rx.recv_timeout(Duration::from_secs(1)).unwrap();
     }
-}
-
-pub(crate) fn stderr_text(bytes: Option<&[u8]>) -> String {
-    bytes.map_or_else(String::new, |bytes| {
-        py_strip(&String::from_utf8_lossy(bytes))
-            .chars()
-            .take(200)
-            .collect()
-    })
 }

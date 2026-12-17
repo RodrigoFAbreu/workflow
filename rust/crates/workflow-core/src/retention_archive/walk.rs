@@ -17,8 +17,11 @@ const O_NONBLOCK: i32 = 0o4000;
 const O_NOATIME: i32 = 0o1000000;
 
 #[cfg(test)]
+type OpenHook = Option<Box<dyn FnOnce(&mut File)>>;
+
+#[cfg(test)]
 thread_local! {
-    static AFTER_OPEN: std::cell::RefCell<Option<Box<dyn FnOnce(&mut File)>>> = std::cell::RefCell::new(None);
+    static AFTER_OPEN: std::cell::RefCell<OpenHook> = std::cell::RefCell::new(None);
 }
 
 pub(super) enum OpenKind {
@@ -497,7 +500,7 @@ mod tests {
                 .file(&dir, OsStr::new("member"), b"member".to_vec(), &listed)
                 .unwrap_err();
             assert!(matches!(error, Error::Refused(ref error)
-                if error.code == "folder_changed" && error.next_step == RETRY_FOLDER));
+                if error.code == "folder_changed" && error.next_step == RETRY_FOLDER.as_bytes()));
             assert_eq!(
                 error.to_string(),
                 "member changed after the folder was listed"

@@ -27,8 +27,8 @@ const CHECK_ZSTD: &str = "check free space and the zstd program";
 #[derive(Debug, PartialEq, Eq)]
 pub struct Refusal {
     pub code: &'static str,
-    pub message: String,
-    pub next_step: String,
+    pub message: Vec<u8>,
+    pub next_step: Vec<u8>,
 }
 
 #[derive(Debug)]
@@ -40,7 +40,7 @@ pub enum Error {
 impl std::fmt::Display for Error {
     fn fmt(&self, out: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Self::Refused(error) => out.write_str(&error.message),
+            Self::Refused(error) => out.write_str(&String::from_utf8_lossy(&error.message)),
             Self::Io(error) => out.write_str(&io_text(error)),
         }
     }
@@ -57,16 +57,20 @@ impl From<io::Error> for Error {
 fn refuse(code: &'static str, message: impl Into<String>, next_step: impl Into<String>) -> Error {
     Error::Refused(Refusal {
         code,
-        message: message.into(),
-        next_step: next_step.into(),
+        message: decode_shown(&message.into()),
+        next_step: next_step.into().into_bytes(),
     })
+}
+
+fn escaped_text(text: &str) -> String {
+    text.replace(ESC, &format!("{ESC}{ESC}"))
 }
 
 fn io_text(error: &io::Error) -> String {
     if error.raw_os_error().is_some() {
-        oserror_text(error, None, None)
+        escaped_text(&oserror_text(error, None, None))
     } else {
-        error.to_string()
+        escaped_text(&error.to_string())
     }
 }
 
@@ -74,21 +78,58 @@ fn named_io(error: &io::Error, name: &OsStr) -> String {
     format!(
         "{}: {}",
         io_text(error),
-        py_repr_code_points(&str_units(name.as_bytes()))
+        escaped_text(&py_repr_code_points(&str_units(name.as_bytes())))
     )
 }
 
 fn why(error: &io::Error) -> String {
-    error
-        .raw_os_error()
-        .map_or_else(|| error.to_string(), strerror)
+    error.raw_os_error().map_or_else(
+        || escaped_text(&error.to_string()),
+        |code| escaped_text(&strerror(code)),
+    )
 }
 
+// Reserve a pair of private-use code points while formatting paths. Escaping the
+// introducer preserves actual occurrences of those code points in UTF-8 names.
+const ESC: char = '\u{f0000}';
+
 fn shown(bytes: &[u8]) -> String {
-    str_units(bytes)
-        .into_iter()
-        .map(|unit| char::from_u32(unit).unwrap_or('?'))
-        .collect()
+    let mut out = String::new();
+    for unit in str_units(bytes) {
+        if (0xdc80..=0xdcff).contains(&unit) {
+            out.push(ESC);
+            out.push(char::from_u32(0xf0100 + unit - 0xdc00).unwrap());
+        } else if let Some(ch) = char::from_u32(unit) {
+            out.push(ch);
+            if ch == ESC {
+                out.push(ESC);
+            }
+        }
+    }
+    out
+}
+
+fn decode_shown(text: &str) -> Vec<u8> {
+    let mut out = Vec::new();
+    let mut chars = text.chars();
+    while let Some(ch) = chars.next() {
+        if ch == ESC {
+            if let Some(next) = chars.next() {
+                let value = next as u32;
+                if (0xf0180..=0xf01ff).contains(&value) {
+                    out.push((value - 0xf0100) as u8);
+                    continue;
+                }
+                if next != ESC {
+                    out.extend_from_slice(ESC.encode_utf8(&mut [0; 4]).as_bytes());
+                }
+                out.extend_from_slice(next.encode_utf8(&mut [0; 4]).as_bytes());
+                continue;
+            }
+        }
+        out.extend_from_slice(ch.encode_utf8(&mut [0; 4]).as_bytes());
+    }
+    out
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -208,7 +249,11 @@ pub fn pack_to(
             process.wait()?;
             Err(refuse(
                 "pack_failed",
-                format!("packing failed: {}; {}", io_text(&error), process.stderr()),
+                format!(
+                    "packing failed: {}; {}",
+                    io_text(&error),
+                    escaped_text(&process.stderr())
+                ),
                 CHECK_ZSTD,
             ))
         }
@@ -218,7 +263,7 @@ pub fn pack_to(
             if code != 0 {
                 return Err(refuse(
                     "pack_failed",
-                    format!("zstd exited {code}: {}", process.stderr()),
+                    format!("zstd exited {code}: {}", escaped_text(&process.stderr())),
                     CHECK_ZSTD,
                 ));
             }
@@ -240,15 +285,19 @@ fn with_decompressed<T>(
         open_at(directory, name, OpenKind::Archive).map_err(|error| bad(&open_message(&error)))?;
     let mut process = SystemZstd::decompress(zstd, original)
         .map_err(|error| bad(&format!("zstd could not start: {}", named_io(&error, zstd))))?;
-    let map_read = |message: &str| bad(&format!("{read_prefix}{message}"));
+    let map_read = |message: &str| bad(&format!("{read_prefix}{}", escaped_text(message)));
     let mut pipe = process.stdout();
     let mut archive = StreamArchive::new(&mut pipe).map_err(|err| map_read(err.message()))?;
     let result = read_archive(&mut archive, &map_read)?;
     drop(archive);
-    io::copy(&mut pipe, &mut io::sink()).map_err(|err| map_read(&io_text(&err)))?;
+    io::copy(&mut pipe, &mut io::sink())
+        .map_err(|err| bad(&format!("{read_prefix}{}", io_text(&err))))?;
     let code = process.wait()?;
     if code != 0 {
-        return Err(bad(&format!("zstd exited {code}: {}", process.stderr())));
+        return Err(bad(&format!(
+            "zstd exited {code}: {}",
+            escaped_text(&process.stderr())
+        )));
     }
     Ok(result)
 }
@@ -268,7 +317,14 @@ fn hash_member(
     let mut source = archive.contents(member);
     let mut digest = Sha256::new();
     let mut out = DigestWriter(&mut digest);
-    let count = io::copy(&mut source, &mut out).map_err(|err| bad(&io_text(&err)))?;
+    let count = io::copy(&mut source, &mut out).map_err(|err| {
+        let text = if err.raw_os_error().is_some() {
+            oserror_text(&err, None, None)
+        } else {
+            err.to_string()
+        };
+        bad(&text)
+    })?;
     if i128::from(count) != member.size() {
         return Err(bad("unexpected end of data"));
     }
@@ -368,17 +424,25 @@ pub struct ArchiveEntry {
 pub type ArchiveTable = BTreeMap<Vec<u8>, ArchiveEntry>;
 
 pub fn bad_archive(name: &OsStr, why: &str, item: &OsStr) -> Error {
-    refuse(
+    bad_archive_encoded(name, &escaped_text(why), item)
+}
+
+fn bad_archive_encoded(name: &OsStr, why: &str, item: &OsStr) -> Error {
+    let mut error = refuse(
         "unreadable",
         format!(
             "the archive {} cannot be read: {why}",
             shown(name.as_bytes())
         ),
-        format!(
+        "",
+    );
+    if let Error::Refused(ref mut refusal) = error {
+        refusal.next_step = decode_shown(&format!(
             "repair the archive or its access, then run `remove {} --apply` again",
             shown(item.as_bytes())
-        ),
-    )
+        ));
+    }
+    error
 }
 
 pub fn archive_table(
@@ -387,7 +451,7 @@ pub fn archive_table(
     name: &OsStr,
     item: &OsStr,
 ) -> Result<ArchiveTable, Error> {
-    let bad = |detail: &str| bad_archive(name, detail, item);
+    let bad = |detail: &str| bad_archive_encoded(name, detail, item);
     let prefix = [item.as_bytes(), b"/"].concat();
     with_decompressed(
         zstd,
@@ -486,11 +550,12 @@ pub fn differences(
     (diffs, missing)
 }
 
-pub fn incomplete_note(missing: usize, archive: &str) -> String {
-    format!("{missing} archived entries are missing because an earlier run already deleted them; they are in {archive}; extract them with `zstd -dc {archive} | tar -x -C <scratch>` and merge by hand")
+pub fn incomplete_note(missing: usize, archive: &OsStr) -> Vec<u8> {
+    let archive = shown(archive.as_bytes());
+    decode_shown(&format!("{missing} archived entries are missing because an earlier run already deleted them; they are in {archive}; extract them with `zstd -dc {archive} | tar -x -C <scratch>` and merge by hand"))
 }
 
-pub fn mismatch(diffs: &[Difference], missing: usize, archive: &str) -> Error {
+pub fn mismatch(diffs: &[Difference], missing: usize, archive: &OsStr) -> Error {
     let shown = diffs
         .iter()
         .take(10)
@@ -509,20 +574,24 @@ pub fn mismatch(diffs: &[Difference], missing: usize, archive: &str) -> Error {
     } else {
         String::new()
     };
-    let mut step = "the differing entries exist only in this folder, keep them (copy them out first); a later `remove` stays refused while they differ".to_owned();
+    let mut step = b"the differing entries exist only in this folder, keep them (copy them out first); a later `remove` stays refused while they differ".to_vec();
     if missing != 0 {
-        step.push_str("; ");
-        step.push_str(&incomplete_note(missing, archive));
+        step.extend_from_slice(b"; ");
+        step.extend_from_slice(&incomplete_note(missing, archive));
     }
     let plural = if diffs.len() == 1 { "entry" } else { "entries" };
-    refuse(
+    let mut error = refuse(
         "archive_mismatch",
         format!(
             "the review folder differs from its archive in {} {plural}{more}: {shown}",
             diffs.len()
         ),
-        step,
-    )
+        "",
+    );
+    if let Error::Refused(ref mut refusal) = error {
+        refusal.next_step = step;
+    }
+    error
 }
 
 #[cfg(test)]

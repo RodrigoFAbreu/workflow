@@ -98,7 +98,7 @@ def rt2_pack(config):
                 return _records(records)
             return data.getvalue()
     except _rt.RetentionError as exc:
-        return _refusal(exc)
+        return exc.message.encode("utf-8", "surrogateescape") if config.get("raw_refusal") else _refusal(exc)
 
 
 def rt2_hash_folder(config):
@@ -106,7 +106,7 @@ def rt2_hash_folder(config):
         with _rt2_fixture(config) as root:
             return _records(_rt._hash_folder(root, _path(config.get("item", "item"))))
     except _rt.RetentionError as exc:
-        return _refusal(exc)
+        return exc.message.encode("utf-8", "surrogateescape") if config.get("raw_refusal") else _refusal(exc)
 
 
 def rt2_pack_to(config):
@@ -140,7 +140,7 @@ def rt2_archive_table(config):
         return [[_raw(path).hex(), kind, size, None if target is None else _raw(target).hex(), digest]
                 for path, (kind, size, target, digest) in sorted(table.items())]
     except _rt.RetentionError as exc:
-        return _refusal(exc)
+        return exc.next_step.encode("utf-8", "surrogateescape") if config.get("raw_next_step") else _refusal(exc)
 
 
 def rt2_comparable(item, specs):
@@ -150,13 +150,14 @@ def rt2_comparable(item, specs):
             for record in records for values in [_rt._comparable(record)]]
 
 
-def rt2_differences(table, specs, allow_missing, archive=None):
+def rt2_differences(table, specs, allow_missing, archive=None, raw_next_step=False):
     records = [_record(**spec) for spec in specs]
     table = {_path(path): (kind, size, None if target is None else _path(target), digest)
              for path, kind, size, target, digest in table}
     diffs, missing = _rt._differences(table, records, allow_missing)
     if archive is not None:
-        return _refusal(_rt._mismatch(diffs, missing, archive))
+        error = _rt._mismatch(diffs, missing, _path(archive))
+        return error.next_step.encode("utf-8", "surrogateescape") if raw_next_step else _refusal(error)
     return [[[_raw(path).hex(), why] for path, why in diffs], missing]
 
 

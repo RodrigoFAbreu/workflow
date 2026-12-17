@@ -76,6 +76,14 @@ def sample(*entries, fmt=tarfile.PAX_FORMAT):
     return {"arc.zst": compressed(tar_bytes(*entries, fmt=fmt))}
 
 
+def octal_prefix_sample(*entries):
+    data = bytearray(tar_bytes(*entries))
+    data[100:108] = b"0o_755\0 "
+    data[148:156] = b"        "
+    data[148:156] = f"{sum(data[:512]):06o}\0 ".encode()
+    return {"arc.zst": compressed(data)}
+
+
 def pipe(direction, *commands):
     expected = "-q -T1 -c" if direction == "compress" else "-dc"
     check = f'[ "$*" = "{expected}" ] || exit 77'
@@ -89,6 +97,11 @@ def prepare():
     ln = ("item/link", l, "a")
     bad_name = raw(b"item/\xff")
     bad_target = raw(b"\xfe")
+    config("pack", "raw-refusal", files={"item/\udcfe": "x"}, hard=[[bad_name, raw(b"item/\xfe")]], raw_refusal=True)
+    config("hash_folder", "raw-refusal", files={"item/\udcfe": "x"}, hard=[[bad_name, raw(b"item/\xfe")]], raw_refusal=True)
+    config("archive_table", "raw-next-step", item=raw(b"item\xff"), raw_next_step=True)
+    marker_name = "item/\U000f0000\U000f01ff".encode() + b"\xff"
+    config("hash_folder", "marker-and-raw-name", files={"item/target": "x"}, hard=[[raw(marker_name), "item/target"]], raw_refusal=True)
     root_record = {"kind": "dir"}
     a_record = {"kind": "file", "path": "a", "size": 3,
                 "sha256": hashlib.sha256(b"abc").hexdigest()}
@@ -154,6 +167,7 @@ def prepare():
     fake = dict(zstd="./fake-zstd", chmod={"fake-zstd": "0o755"}, executable=True)
     config("pack_to", "exit-status", pipe("compress", 'cat >/dev/null', 'printf " failure  \\n" >&2', 'exit 9'),
            dirs=["item"], **fake)
+    config("pack_to", "literal-marker-stderr", pipe("compress", 'cat >/dev/null', 'printf "\U000f0000\U000f01ff" >&2', 'exit 9'), dirs=["item"], **fake)
     config("pack_to", "broken-pipe", pipe("compress", 'printf " closed  \\n" >&2', 'exec 0<&-', 'exit 9'),
            executable=True, zstd="./fake-zstd", chmod={"fake-zstd": "0o755"},
            dirs=["item"], large_fixture=True)
@@ -163,6 +177,7 @@ def prepare():
     for op in ("verify", "archive_table"):
         records = {"records": [root_record, a_record, link_record]} if op == "verify" else {}
         config(op, "valid", sample(root, a, ln), **records)
+        config(op, "octal-prefix-underscore", octal_prefix_sample(root, a, ln), **records)
         config(op, "missing-input", **records)
         config(op, "missing-zstd", sample(root), zstd="./no-zstd", executable=True, **records)
         config(op, "symlink-input", {"elsewhere": b"file"}, links=[["arc.zst", "elsewhere"]], **records)
@@ -183,6 +198,11 @@ def prepare():
 
     config("verify", "missing-member", sample(root), records=[root_record, a_record])
     config("verify", "wrong-name", sample(root, ("item/b", f, b"abc")), records=[root_record, a_record])
+    config("verify", "inherited-stderr-refusal",
+           {**sample(root, ("item/b", f, b"abc")),
+            **pipe("decompress", 'sleep 10 </dev/null >/dev/null &', 'zstd -dc')},
+           records=[root_record, a_record], **fake)
+    CASES["rt2-verify-inherited-stderr-refusal"][0]["timeout"] = 3
     config("verify", "wrong-root-kind", sample(("item", f, b"")), records=[root_record])
     config("verify", "wrong-file-kind", sample(root, ("item/a", l, "abc")), records=[root_record, a_record])
     config("verify", "wrong-size", sample(root, ("item/a", f, b"abcd")), records=[root_record, a_record])
@@ -217,6 +237,7 @@ def prepare():
     add("differences", "sorted-byte-names", [[], [{"path": raw(b"\xff")}, {"path": "é"}, {"path": "a"}], False])
     add("differences", "mismatch-single", [[], [root_record], False, "archive.zst"])
     add("differences", "mismatch-with-missing", [t, records, True, "archive.zst"])
+    add("differences", "raw-mismatch-next-step", [t, records, True, raw(b"root\xff/archive.zst"), True])
     add("differences", "mismatch-ten", [[], [{"path": f"{i:02}"} for i in range(10)], False, "archive.zst"])
     add("differences", "mismatch-first-ten", [[], [{"path": f"{i:02}"} for i in range(11)], False, "archive.zst"])
 
