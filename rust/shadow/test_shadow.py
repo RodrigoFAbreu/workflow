@@ -600,6 +600,20 @@ class Clock(unittest.TestCase):
         self.assertEqual(shadow.surface_of(self.rec("none", "fingerprint --resolve-feedback-path", "not-ported")),
                          "fingerprint-cli")
 
+    def test_synthetic_write_is_evidence_only_and_does_not_dirty_clock(self):
+        counted = self.rec("protocol", "verify", "identical")
+        synthetic = self.rec("protocol", "verify", "DIFF", mode="synthetic-write")
+        synthetic["write"] = {"classification": "port-error"}
+        clock = shadow.load_clock(self.clock)
+        self.assertIsNone(shadow.evidence_reason(counted, clock["clock_repositories"], "2026-12-11"))
+        self.assertEqual(shadow.evidence_reason(synthetic, clock["clock_repositories"], "2026-12-11"),
+                         "synthetic-write")
+        surface = shadow.surface_summary([counted, synthetic], clock, datetime.date(2026, 12, 25),
+                                         {"ok": True})["protocol"]
+        self.assertEqual(surface["status"], "clean")
+        self.assertEqual(surface["counted"]["classes"], {"identical": 1})
+        self.assertEqual(surface["evidence_only"]["reasons"]["synthetic-write"], {"DIFF": 1})
+
     def test_only_ported_release_rows_count(self):
         recs = [self.rec("protocol", "next-action --work-item", "identical", "a", "IMPLEMENTING", mode="live"),
                 self.rec("protocol", "next-action --work-item", "identical", "a", "MILESTONE_COMPLETE"),
@@ -1088,6 +1102,21 @@ class Runs(unittest.TestCase):
         code, report = self.summary("--expect-head", head2)
         self.assertEqual((code, report["integrity"]["ok"]), (1, False))
         self.assertIn("expected index head", report["integrity"]["problems"][0])
+
+
+class WriteRunRefusals(unittest.TestCase):
+    def test_missing_dependencies_refuses_without_scratch_writes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            scratch = root / "scratch"
+            scratch.mkdir()
+            argv = ["run-writes", "--target", str(root / "target"), "--rust", str(root / "workflow"),
+                    "--build-commit", "HEAD", "--scratch", str(scratch), "--state-dir", str(root / "state"),
+                    "--last", "1"]
+            with mock.patch("shutil.which", return_value=None):
+                code, _, err = quiet(shadow.main, argv)
+            self.assertEqual(code, 2, err)
+            self.assertEqual(list(scratch.iterdir()), [])
 
 
 @unittest.skipUnless(shutil.which("bwrap"), "write replay requires bubblewrap")

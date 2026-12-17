@@ -150,11 +150,16 @@ invocations comes later, when the shadow phase captures them during lane use.
 | `state --satisfy-acceptance` | `AWAITING_FUNCTIONAL_REVIEW` or `AWAITING_USER_ACCEPTANCE` | Item ID. Forge queries are unavailable during replay. |
 | `state --write-findings-record`, `state --commit-gate-policy-floor` | `MILESTONE_COMPLETE` | Item ID and the checkout's committed inputs. |
 
+**What was exercised:** Historical probes addressed completed items: findings-record,
+gate-policy floor and evidence writes were mostly no-ops. Verdict and acceptance
+paths were exercised only on six fixture probes.
+
 The probe inputs and run references are derived from the commit and the
 stored item. The runner preserves committed review inputs and state. Each
 probe starts from two independent scratch checkouts of the same commit, with
-identical synthesized inputs. The Linux runner uses Bubblewrap to give both
-invocations the same absolute checkout path. Both front ends get the same Git
+identical synthesized inputs. The runner requires Linux Bubblewrap and Git and
+uses Bubblewrap to give both invocations the same absolute checkout path. It refuses with exit 2 if either
+dependency is missing or the trial call fails. Both front ends get the same Git
 identity and dates. The Python side uses the verified
 `oracle.frozen_scripts()` tree and the FG3 traceback convention. The Rust
 side runs the unified `workflow` binary.
@@ -181,6 +186,9 @@ fields written by the selected operation, using the observed invocation time.
 The replay verifies any dependent state digest or Git commit before
 comparing its normalized form. A registered divergence must match a CLI
 pin's Python and Rust streams, exit codes, and asymmetric tree changes.
+Matching is fixture-exact: the whole-file bytes of each asymmetric path must
+match the recorded fixture. An unmatched registered divergence is reported as
+`port-error` (fails loud) and needs an S1 `decide` rerun decision.
 With a non-reference interpreter, `python-version` requires a matching
 rerun on CPython 3.14. The runner finds `python3.14` on PATH or uses
 `--reference-python`.
@@ -194,19 +202,22 @@ one additional `write` object:
 - `oracle_release` and `rust_binary_sha256` identify the two executables.
 - `inputs` lists paths and SHA-256 digests of synthesized files. The
   `$TMPDIR/shadow-input` argument is expanded inside the scratch invocation.
-- `tree_before` and `tree_after` hash the raw checkout snapshots and Git
-  state. `tree_after` contains a separate digest for each implementation.
+- `tree_before` and `tree_after` hash the raw checkout snapshots, Git HEAD and
+  index. `tree_after` contains a separate digest for each implementation.
   These digests describe the writes, while `clone_changed` retains S1's
   meaning of an unexpected write.
 - `case` records the divergence pin when matched. `reference` records
   the confirming CPython version, comparison class, normalizer counts, exit
   code, output digests and tree digest for a `python-version` result.
 
-Synthetic write rows are evidence only for S1's clock. `run-writes` exits 1
-for a port error and 2 for a runner refusal. Its summary includes the states
+Synthetic write rows are evidence only for S1's clock. `summarize` top-level
+counters include synthetic rows; only the surface counters are clock-correct.
+Use a separate `--ledger` for synthetic runs to keep summaries tidy.
+`run-writes` exits 1 for a port error and 2 for a runner refusal. Its summary includes the states
 checked, states with no eligible probes, exit pairs, and write classifications.
 Generator, backlog and retention write replay belong to later slices.
 
 The shadow unit suite exercises independent scratch writes, a planted
 tree-only difference, and a divergence matched against both registered
-recordings.
+recordings. Verdict preparation and the real frozen front ends are covered only
+by replay runs, not by unit tests.
