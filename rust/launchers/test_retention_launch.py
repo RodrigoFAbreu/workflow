@@ -95,6 +95,21 @@ class RetentionLauncherTests(unittest.TestCase):
         self.assertEqual(json.loads(result.stdout)[0], ['retention', 'report'])
         self.assertEqual(result.returncode, 0)
 
+    def test_symlinked_launcher_names_resolved_repository(self):
+        elsewhere = self.root / 'elsewhere'
+        elsewhere.mkdir()
+        link = elsewhere / 'workflow_retention.py'
+        link.symlink_to(self.driver)
+        p = self.run_launcher("report", "--json", driver=link, cwd=elsewhere)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        argv, *_ = json.loads(p.stdout)
+        self.assertEqual(argv, ['retention', 'report', '--repo-root', str(self.private.parent.resolve()), '--json'])
+        code = ('import sys; sys.path.insert(0, sys.argv[1]); '
+                'import runpy; m = runpy.run_path(sys.argv[2]); print(m["_parse"](["report"]).repo_root)')
+        frozen = subprocess.run([sys.executable, '-I', '-c', code, str(self.private), str(link)],
+                                cwd=elsewhere, capture_output=True, check=True)
+        self.assertEqual(frozen.stdout.decode().strip(), str(self.private.parent.resolve()))
+
     def test_missing_and_decoys(self):
         self.binary.unlink()
         decoy = self.root / 'workflow'
@@ -146,7 +161,7 @@ class RetentionLauncherTests(unittest.TestCase):
         shutil.copy(ROOT / 'scripts/workflow_retention.py', frozen)
         for args in [('report', '--help'), ('prune', '-h'), ('archive',),
                      ('report', '--bad-option'), ('archive', 'missing', '--apply'),
-                     ('remove', 'missing', '--apply')]:
+                     ('remove', 'missing', '--apply'), ('prune',), ('prune', '--apply')]:
             launched = self.run_launcher(*args)
             original = subprocess.run([sys.executable, '-I', str(frozen), *args], cwd=self.root, capture_output=True)
             self.assertEqual((launched.returncode, launched.stdout, launched.stderr),

@@ -43,7 +43,7 @@ if __name__ == "__main__":
         if command is not None and argv and argv[0] == command:
             argv = [argv[0], "--repo-root", script_root, *argv[1:]]
 
-    spec = importlib.util.spec_from_file_location("workflow_launch", Path(__file__).with_name("workflow_launch.py"))
+    spec = importlib.util.spec_from_file_location("workflow_launch", Path(__file__).resolve().with_name("workflow_launch.py"))
     launcher = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(launcher)
     sys.exit(launcher.launch("retention", argv, root_hint))
