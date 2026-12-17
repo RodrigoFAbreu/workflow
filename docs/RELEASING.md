@@ -754,30 +754,47 @@ token.
 ### The native executable (opt-in)
 
 A package can carry the native `workflow` executable at `scripts/workflow`. It is
-opt-in and inactive: no release workflow passes it, the release source never
-commits it, and `build` without it produces the same bytes as before.
+opt-in and inactive: no release workflow passes it, the release source does not
+contain it (this tooling stages it at build time), and `build` without it
+produces the same bytes as before.
+
+Build the executable with the checkout and cargo paths remapped and the symbols
+stripped, so the file carries no path of the build machine (or build it in CI):
 
 ```bash
-version=$(python3 -c "import json; print(json.load(open('manifest.json'))['workflow_version'])")
-( cd rust && WORKFLOW_RELEASE_VERSION="$version" cargo build --locked --release -p workflow --bin workflow )
-python tools/release/release.py build --commit HEAD --out "$(mktemp -d)" --native-binary rust/target/release/workflow
+version=$(git show HEAD:manifest.json | python3 -c "import json,sys; print(json.load(sys.stdin)['workflow_version'])")
+root=$(git rev-parse --show-toplevel)
+( cd rust && RUSTFLAGS="--remap-path-prefix=$root=/src --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo -C strip=symbols" \
+    WORKFLOW_RELEASE_VERSION="$version" cargo build --locked --release -p workflow --bin workflow )
+python tools/release/release.py build --commit HEAD --out "$(mktemp -d)" \
+    --native-binary rust/target/release/workflow --native-source-commit "$(git rev-parse HEAD)"
 ```
 
 `--native-binary` stages the file into the staged release at
 `payload/scripts/workflow` with mode 0755 and adds a `distribution` artifact
 to the staged manifest: target `scripts/workflow`, rule `^scripts/workflow$`,
 its size and sha256, and `executable: true`. The manifest's counts follow, and
-`build` prints a `native=` line with the digest and size.
+`build` prints a `native=` line with the digest and size. The optional
+`--native-source-commit` names the commit the executable was built from; `build`
+prints it as `native_source_commit=` and the manifest does not record it.
 
 - **Platform.** The build host and the executable must both be linux-x86_64
-  (an x86-64 ELF). Other hosts stay on the last Python-only release.
+  (an x86-64 ELF). The Manager does not select packages by platform yet, so
+  publishing a native-carrying release first needs a selection rule or an
+  accepted platform constraint, and a stated minimum runtime for the executable.
 - **Version.** The executable's release is a build input,
-  `WORKFLOW_RELEASE_VERSION`. Without it the build reports the pinned default,
-  2.29.22, which the parity fixtures use. `build` runs the staged
-  `scripts/workflow protocol describe` and refuses unless it reports the
-  manifest's `workflow_version`. It also refuses unless
-  `scripts/workflow_protocol.py` states the same version in its
-  `WORKFLOW_RELEASE` literal.
+  `WORKFLOW_RELEASE_VERSION`. Without it the build reports the default pinned in
+  `rust/crates/workflow-core/src/protocol_constants.rs`, which the parity
+  fixtures use. `build` also requires `scripts/workflow_protocol.py` to state
+  the manifest's version in its `WORKFLOW_RELEASE` literal.
+- **Describe.** `build` executes the executable on the build host: a private
+  copy in a fresh directory, an empty working directory, no stdin, a minimal
+  environment, its own process group and a 60 s limit, with the output capped.
+  It runs `protocol describe` and refuses unless the output is byte-equal to the
+  release's own `scripts/workflow_protocol.py describe` (release, protocol
+  versions and capabilities). A different `workflow_release` is reported as such.
+- **Paths.** `build` refuses an executable that contains the absolute path of the
+  checkout or of the cargo directory.
 
 Nothing changes on a refusal. `tools/release/native_test.py` covers the staging
 and refusals. It also tests the `workflow-manager` on `PATH` against candidate
@@ -785,7 +802,8 @@ packages it builds itself: bootstrap, verify, update from the previous
 Python-only release, repair of a lost execute bit, the downgrade that drops the
 executable and the installed `describe`. Those packages come from a scratch
 directory mirror and are never published. By default the tests use a minimal ELF
-that prints a fixed describe. Set `WORKFLOW_NATIVE_BINARY` to test a real build.
+that prints the release's describe. To test a real build, make it as above and
+set `WORKFLOW_NATIVE_BINARY` to it.
 
 ## The installation check
 

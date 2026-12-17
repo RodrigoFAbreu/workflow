@@ -3,10 +3,11 @@
 
 Stdlib plus the pinned `zlib_ng`, like `release_test.py`. The staged
 executable must run, so every test needs a linux-x86_64 host. By default the
-executable is a minimal static ELF that prints a fixed `protocol describe`
-body; `WORKFLOW_NATIVE_BINARY` names a real `cargo build --locked --release`
-build instead (built with `WORKFLOW_RELEASE_VERSION` set to HEAD's manifest
-version). The Manager scenarios install candidate packages built here into
+executable is a minimal static ELF that prints the release's own
+`workflow_protocol.py describe` output, which a staged executable must
+reproduce byte for byte; `WORKFLOW_NATIVE_BINARY` names a real release build
+instead (built as `docs/RELEASING.md` describes, with
+`WORKFLOW_RELEASE_VERSION` set to HEAD's manifest version). The Manager scenarios install candidate packages built here into
 scratch repositories with the `workflow-manager` on `PATH`, offline, through
 a directory mirror (`WORKFLOW_MANAGER_RELEASE_SOURCE`) and an empty release
 cache; nothing is published.
@@ -26,6 +27,7 @@ import sys
 import tarfile
 import tempfile
 import unittest
+from unittest import mock
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
@@ -39,7 +41,23 @@ import release  # noqa: E402
 ON_NATIVE_HOST = package.host_platform() == package.NATIVE_PLATFORM
 MANAGER = shutil.which("workflow-manager")
 REAL_BINARY = os.environ.get("WORKFLOW_NATIVE_BINARY") or None
+IN_CI = bool(os.environ.get("CI") or os.environ.get("GITHUB_ACTIONS"))
 ELF_MACHINE_AARCH64 = 183
+
+
+def elf_image(code: bytes, tail: bytes = b"", machine: int = 62) -> bytes:
+    base, header = 0x400000, 64 + 56
+    total = header + len(code) + len(tail)
+    ehdr = (b"\x7fELF\x02\x01\x01\x00" + bytes(8)
+            + struct.pack("<HHIQQQIHHHHHH", 2, machine, 1, base + header, 64, 0, 0, 64, 56,
+                          1, 0, 0, 0))
+    phdr = struct.pack("<IIQQQQQQ", 1, 5, 0, base, base, total, total, 0x1000)
+    return ehdr + phdr + code + tail
+
+
+EXIT_CODE = (b"\xb8\x3c\x00\x00\x00"                     # mov eax, 60 (exit)
+             b"\x31\xff"                                 # xor edi, edi
+             b"\x0f\x05")                                # syscall
 
 
 def tiny_elf(text: bytes, machine: int = 62) -> bytes:
@@ -48,22 +66,39 @@ def tiny_elf(text: bytes, machine: int = 62) -> bytes:
             b"\xbf\x01\x00\x00\x00"                     # mov edi, 1 (stdout)
             b"\x48\x8d\x35" + struct.pack("<i", 16)     # lea rsi, [rip + 16] (text)
             + b"\xba" + struct.pack("<I", len(text))    # mov edx, len(text)
-            + b"\x0f\x05"                               # syscall
-            b"\xb8\x3c\x00\x00\x00"                     # mov eax, 60 (exit)
-            b"\x31\xff"                                 # xor edi, edi
-            b"\x0f\x05")                                # syscall
-    base, header = 0x400000, 64 + 56
-    total = header + len(code) + len(text)
-    ehdr = (b"\x7fELF\x02\x01\x01\x00" + bytes(8)
-            + struct.pack("<HHIQQQIHHHHHH", 2, machine, 1, base + header, 64, 0, 0, 64, 56,
-                          1, 0, 0, 0))
-    phdr = struct.pack("<IIQQQQQQ", 1, 5, 0, base, base, total, total, 0x1000)
-    return ehdr + phdr + code + text
+            + b"\x0f\x05" + EXIT_CODE)                  # syscall, exit(0)
+    return elf_image(code, text, machine)
 
 
-def describe_elf(version: str, machine: int = 62) -> bytes:
-    body = {"ok": True, "operation": "describe", "result": {"workflow_release": version}}
-    return tiny_elf((json.dumps(body) + "\n").encode(), machine)
+def exiting_elf(status: int) -> bytes:
+    """A static ELF64 executable that prints nothing and exits with `status`."""
+    return elf_image(b"\xb8\x3c\x00\x00\x00\xbf" + struct.pack("<I", status)
+                     + b"\x0f\x05")
+
+
+def pausing_elf() -> bytes:
+    """A static ELF64 executable that waits for a signal (`pause`)."""
+    return elf_image(b"\xb8\x22\x00\x00\x00\x0f\x05" + EXIT_CODE)
+
+
+def describe_elf(describe: bytes, machine: int = 62) -> bytes:
+    """An executable whose `protocol describe` prints `describe`."""
+    return tiny_elf(describe, machine)
+
+
+def describe_bytes(version: str | None = None, **changes) -> bytes:
+    """HEAD's describe body with `workflow_release` set to `version` and the
+    top-level `changes` applied."""
+    body = json.loads(HEAD_DESCRIBE)
+    if version is not None:
+        body["result"]["workflow_release"] = version
+    body.update(changes)
+    return (json.dumps(body) + "\n").encode()
+
+
+def python_describe_of(tree: Path) -> bytes:
+    with tempfile.TemporaryDirectory(prefix="native-describe-") as tmp:
+        return package.python_describe(tree, Path(tmp) / "python")
 
 
 def head_version() -> str:
@@ -95,7 +130,17 @@ def native_binary(scratch: Path) -> Path:
     that reports HEAD's version."""
     if REAL_BINARY:
         return Path(REAL_BINARY)
-    return write_binary(scratch / "workflow-native", describe_elf(head_version()))
+    return write_binary(scratch / "workflow-native", describe_elf(HEAD_DESCRIBE))
+
+
+def _head_describe() -> bytes:
+    if not ON_NATIVE_HOST:
+        return b"{}\n"
+    with tempfile.TemporaryDirectory(prefix="native-head-") as tmp:
+        return python_describe_of(package.stage(REPO_ROOT, "HEAD", Path(tmp) / "release"))
+
+
+HEAD_DESCRIBE = _head_describe()
 
 
 def run_cli(*argv: str) -> tuple[int, str, str]:
@@ -103,6 +148,40 @@ def run_cli(*argv: str) -> tuple[int, str, str]:
     with redirect_stdout(out), redirect_stderr(err):
         code = release.main(list(argv))
     return code, out.getvalue(), err.getvalue()
+
+
+class HostTest(unittest.TestCase):
+    @unittest.skipUnless(IN_CI, "a local run may use another host")
+    def test_the_ci_host_stages_the_executable(self):
+        self.assertTrue(ON_NATIVE_HOST, f"CI runs the staging tests on {package.NATIVE_PLATFORM},"
+                                        f" this host is {package.host_platform()}")
+
+
+class ElfPlatformTest(unittest.TestCase):
+    def test_accepts_the_linux_x86_64_executable_headers(self):
+        good = describe_elf(b"{}\n")
+        for abi in (0, 3):
+            with self.subTest(abi=abi):
+                self.assertEqual(package.elf_platform(good[:7] + bytes([abi]) + good[8:]),
+                                 "linux-x86_64")
+        self.assertEqual(package.elf_platform(good[:16] + struct.pack("<H", 3) + good[18:]),
+                         "linux-x86_64")
+
+    def test_refuses_other_headers(self):
+        good = describe_elf(b"{}\n")
+        cases = {
+            "shorter than a header": good[:63],
+            "no magic": b"\x7fELG" + good[4:],
+            "32-bit": good[:4] + b"\x01" + good[5:],
+            "big-endian": good[:5] + b"\x02" + good[6:],
+            "OS ABI 9": good[:7] + b"\x09" + good[8:],
+            "relocatable": good[:16] + struct.pack("<H", 1) + good[18:],
+            "core file": good[:16] + struct.pack("<H", 4) + good[18:],
+            "aarch64": good[:18] + struct.pack("<H", ELF_MACHINE_AARCH64) + good[20:],
+        }
+        for name, data in cases.items():
+            with self.subTest(name):
+                self.assertIsNone(package.elf_platform(data))
 
 
 @unittest.skipUnless(ON_NATIVE_HOST, f"stages a {package.NATIVE_PLATFORM} executable")
@@ -146,7 +225,7 @@ class AddNativeTest(unittest.TestCase):
                              tar.getnames())
 
     def test_stages_the_executable_and_its_record(self):
-        data = describe_elf(self.version)
+        data = describe_elf(HEAD_DESCRIBE)
         before = json.loads((self.source / package.MANIFEST_NAME).read_bytes())
         record = package.add_native(self.source, self.binary(data))
         self.assertEqual(record, {
@@ -177,7 +256,7 @@ class AddNativeTest(unittest.TestCase):
             self.assertEqual(tar.extractfile(member).read(), data)
 
     def test_build_command_opts_in(self):
-        binary = self.binary(describe_elf(self.version))
+        binary = self.binary(describe_elf(HEAD_DESCRIBE))
         code, out, err = run_cli("--repo", str(REPO_ROOT), "build", "--commit", "HEAD",
                                  "--out", str(self.tmp / "out"), "--native-binary", str(binary))
         self.assertEqual(code, release.EXIT_OK, err)
@@ -189,18 +268,18 @@ class AddNativeTest(unittest.TestCase):
         self.assertIn("scripts/workflow", [r["target_path"] for r in manifest["artifacts"]])
 
     def test_refuses_another_build_host(self):
-        self.assert_refused(self.binary(describe_elf(self.version)), "build host",
+        self.assert_refused(self.binary(describe_elf(HEAD_DESCRIBE)), "build host",
                             host="darwin-arm64")
 
     def test_refuses_another_target(self):
-        self.assert_refused(self.binary(describe_elf(self.version, ELF_MACHINE_AARCH64)),
+        self.assert_refused(self.binary(describe_elf(HEAD_DESCRIBE, ELF_MACHINE_AARCH64)),
                             "not a linux-x86_64 ELF executable")
         self.assert_refused(self.binary(b"#!/bin/sh\necho {}\n"),
                             "not a linux-x86_64 ELF executable")
 
     def test_refuses_a_describe_of_another_release(self):
-        self.assert_refused(self.binary(describe_elf("2.29.22" if self.version != "2.29.22"
-                                                     else "2.29.21")),
+        other = "2.29.22" if self.version != "2.29.22" else "2.29.21"
+        self.assert_refused(self.binary(describe_elf(describe_bytes(other))),
                             f"build it with WORKFLOW_RELEASE_VERSION={self.version}")
         self.assertFalse((self.source / package.NATIVE_LOCATION).exists())
 
@@ -215,12 +294,150 @@ class AddNativeTest(unittest.TestCase):
                 record["sha256"] = package.file_sha256(location)
                 record["size"] = location.stat().st_size
         (self.source / package.MANIFEST_NAME).write_bytes(package._manifest_text(manifest))
-        self.assert_refused(self.binary(describe_elf(self.version)),
+        self.assert_refused(self.binary(describe_elf(HEAD_DESCRIBE)),
                             "WORKFLOW_RELEASE = '0.0.1'")
 
     def test_refuses_a_second_executable(self):
-        package.add_native(self.source, self.binary(describe_elf(self.version)))
-        self.assert_refused(self.binary(describe_elf(self.version)), "already lists")
+        package.add_native(self.source, self.binary(describe_elf(HEAD_DESCRIBE)))
+        self.assert_refused(self.binary(describe_elf(HEAD_DESCRIBE)), "already lists")
+
+    def rewrite_manifest(self, change, canonical: bool = True):
+        path = self.source / package.MANIFEST_NAME
+        manifest = json.loads(path.read_bytes())
+        change(manifest)
+        if canonical:
+            path.write_bytes(package._manifest_text(manifest))
+        else:
+            path.write_text(json.dumps(manifest, indent=4) + "\n", encoding="utf-8")
+
+    def test_refuses_a_describe_that_differs_in_capabilities_only(self):
+        body = json.loads(HEAD_DESCRIBE)
+        body["result"]["capabilities"]["action_ids"] = ["only.one"]
+        self.assert_refused(self.binary(describe_elf((json.dumps(body) + "\n").encode())),
+                            "describe differs from scripts/workflow_protocol.py")
+
+    def test_refuses_a_describe_that_differs_in_protocol_only(self):
+        self.assert_refused(
+            self.binary(describe_elf(describe_bytes(protocol={"name": "workflow-orchestration",
+                                                              "version": "9.9"}))),
+            "describe differs from scripts/workflow_protocol.py")
+
+    def test_refuses_a_describe_that_differs_in_formatting_only(self):
+        compact = json.dumps(json.loads(HEAD_DESCRIBE), separators=(",", ":")) + "\n"
+        self.assert_refused(self.binary(describe_elf(compact.encode())),
+                            "describe differs from scripts/workflow_protocol.py")
+
+    def test_refuses_a_symlink_and_a_directory(self):
+        link = self.tmp / "link"
+        link.symlink_to(self.binary(describe_elf(HEAD_DESCRIBE)))
+        self.assert_refused(link, "is not a regular file")
+        self.assert_refused(self.tmp, "is not a regular file")
+        self.assert_refused(self.tmp / "missing", "is not a regular file")
+
+    def test_refuses_a_describe_that_fails(self):
+        self.assert_refused(self.binary(exiting_elf(3)), "protocol describe exited 3")
+
+    def test_refuses_a_describe_that_is_not_json(self):
+        self.assert_refused(self.binary(describe_elf(b"not json\n")), "printed no workflow_release")
+
+    def test_refuses_a_describe_without_a_release(self):
+        self.assert_refused(self.binary(describe_elf(b'{"ok": true, "result": {}}\n')),
+                            "printed no workflow_release")
+        self.assert_refused(self.binary(describe_elf(b'{"result": {"workflow_release": 7}}\n')),
+                            "printed no workflow_release")
+
+    def test_refuses_a_describe_that_does_not_finish(self):
+        with mock.patch.object(package, "NATIVE_DESCRIBE_TIMEOUT", 1):
+            self.assert_refused(self.binary(pausing_elf()), "did not finish within 1 s")
+
+    def test_refuses_a_describe_that_prints_too_much(self):
+        with mock.patch.object(package, "NATIVE_DESCRIBE_MAX_OUTPUT", 64):
+            self.assert_refused(self.binary(describe_elf(HEAD_DESCRIBE)),
+                                "printed more than 64 bytes")
+
+    def test_refuses_a_release_without_the_protocol_script(self):
+        def drop(manifest):
+            manifest["artifacts"] = [r for r in manifest["artifacts"]
+                                     if r["target_path"] != package.RELEASE_CONSTANT_TARGET]
+            manifest["counts"]["artifacts"] -= 1
+            manifest["counts"]["by_category"] = {
+                k: sum(1 for r in manifest["artifacts"] if r["category"] == k)
+                for k in manifest["counts"]["by_category"]}
+        location = self.source / "payload" / package.RELEASE_CONSTANT_TARGET
+        self.rewrite_manifest(drop)
+        location.unlink()
+        self.assert_refused(self.binary(describe_elf(HEAD_DESCRIBE)),
+                            f"ships no {package.RELEASE_CONSTANT_TARGET}")
+
+    def test_refuses_a_manifest_that_is_not_canonical(self):
+        self.rewrite_manifest(lambda manifest: None, canonical=False)
+        self.assert_refused(self.binary(describe_elf(HEAD_DESCRIBE)), "not in its canonical layout")
+
+    def test_refuses_artifacts_out_of_order(self):
+        self.rewrite_manifest(lambda manifest: manifest["artifacts"].reverse())
+        self.assert_refused(self.binary(describe_elf(HEAD_DESCRIBE)), "not in target_path order")
+
+    def test_refuses_counts_that_do_not_match(self):
+        def skew(manifest):
+            manifest["counts"]["by_category"]["distribution"] += 1
+        self.rewrite_manifest(skew)
+        self.assert_refused(self.binary(describe_elf(HEAD_DESCRIBE)), "counts do not match")
+
+    def test_rolls_back_when_the_final_check_fails(self):
+        real = package.verify_release
+        calls = []
+
+        def verify(root):
+            calls.append(root)
+            if len(calls) > 1:
+                raise package.PackageError("final check failed")
+            return real(root)
+
+        before = (self.source / package.MANIFEST_NAME).read_bytes()
+        with mock.patch.object(package, "verify_release", verify):
+            self.assert_refused(self.binary(describe_elf(HEAD_DESCRIBE)), "final check failed")
+        self.assertEqual((self.source / package.MANIFEST_NAME).read_bytes(), before)
+        self.assertFalse((self.source / package.NATIVE_LOCATION).exists())
+
+    def test_refuses_an_executable_with_the_builders_path(self):
+        builder = Path("/builder/checkout")
+        data = describe_elf(HEAD_DESCRIBE) + b"\0" + os.fsencode(builder / "src/main.rs") + b"\0"
+        self.assert_refused(self.binary(data), "contains the build path /builder/checkout",
+                            forbidden_paths=[builder])
+        record = package.add_native(self.source, self.binary(describe_elf(HEAD_DESCRIBE)),
+                                    forbidden_paths=[builder])
+        self.assertEqual(record["target_path"], package.NATIVE_TARGET)
+
+    def test_describe_runs_outside_the_staged_tree(self):
+        seen = []
+        real = package._describe_output
+
+        def spy(argv, what, cwd):
+            seen.append((argv[0], cwd))
+            return real(argv, what, cwd)
+
+        with mock.patch.object(package, "_describe_output", spy):
+            package.add_native(self.source, self.binary(describe_elf(HEAD_DESCRIBE)))
+        self.assertEqual(len(seen), 2)
+        for argv0, cwd in seen:
+            for path in (Path(argv0), cwd):
+                self.assertNotIn(self.source.resolve(), [path.resolve(), *path.resolve().parents])
+
+    def test_build_command_prints_the_source_commit(self):
+        binary = self.binary(describe_elf(HEAD_DESCRIBE))
+        commit = "0123456789abcdef0123456789abcdef01234567"
+        code, out, err = run_cli("--repo", str(REPO_ROOT), "build", "--commit", "HEAD",
+                                 "--out", str(self.tmp / "out"), "--native-binary", str(binary),
+                                 "--native-source-commit", commit)
+        self.assertEqual(code, release.EXIT_OK, err)
+        self.assertIn(f"native_source_commit={commit}", out.splitlines())
+        manifest = (self.tmp / "out" / f"workflow-{self.version}.manifest.json").read_text()
+        self.assertNotIn(commit, manifest)
+        for argv in (["--native-source-commit", commit],
+                     ["--native-binary", str(binary), "--native-source-commit", "abc"]):
+            code, out, err = run_cli("--repo", str(REPO_ROOT), "build", "--commit", "HEAD",
+                                     "--out", str(self.tmp / "bad"), *argv)
+            self.assertNotEqual(code, release.EXIT_OK)
 
     @unittest.skipUnless(REAL_BINARY, "WORKFLOW_NATIVE_BINARY names no real build")
     def test_real_build_reports_the_manifest_version(self):

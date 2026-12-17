@@ -220,7 +220,7 @@ jobs:
       - name: release_test.py
         if: ${{ !cancelled() && steps.deflate.outcome == 'success' }}
         run: python3 tools/release/release_test.py
-      - name: native_test.py (staging; Manager scenarios run where workflow-manager is on PATH)
+      - name: native_test.py
         if: ${{ !cancelled() && steps.deflate.outcome == 'success' }}
         run: python3 tools/release/native_test.py
 

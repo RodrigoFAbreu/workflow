@@ -32,9 +32,12 @@ import json
 import os
 import platform
 import re
+import resource
 import shutil
+import signal
 import struct
 import subprocess
+import sys
 import tarfile
 import tempfile
 import zlib
@@ -320,21 +323,23 @@ def check_release_constant(release_dir: Path) -> None:
 
 # -- the native executable (opt-in) ------------------------------------------------
 
-#: The native `workflow` executable a release may carry (A3a). Opt-in: a
-#: release source never commits it; `add_native` stages it into a staged
-#: release, and a build without it is unchanged.
+#: The native `workflow` executable a release may carry (A3a). Opt-in:
+#: `add_native` stages it into a staged release at build time, and a build
+#: without it is unchanged.
 NATIVE_TARGET = "scripts/workflow"
 NATIVE_LOCATION = f"payload/{NATIVE_TARGET}"
 #: The one platform a native executable is built for and staged on (`Q1`).
 NATIVE_PLATFORM = "linux-x86_64"
 NATIVE_RULE = r"^scripts/workflow$"
 NATIVE_RATIONALE = (
-    "The native workflow executable, built from rust/ with `cargo build --locked --release` "
-    "and WORKFLOW_RELEASE_VERSION set to this release, for linux-x86_64. Staged by the "
-    "release build, never committed to the release source; its protocol describe reports "
-    "this release.")
+    "The native workflow executable for linux-x86_64. Its protocol describe output is "
+    "byte-equal to the describe output of this release's scripts/workflow_protocol.py.")
 NATIVE_DESCRIBE_TIMEOUT = 60
+#: The most a describe run may print, in bytes.
+NATIVE_DESCRIBE_MAX_OUTPUT = 1 << 20
 _ELF_MACHINE_X86_64 = 62
+#: A path shorter than this is too generic to look for inside a binary.
+_MIN_PATH_LENGTH = 4
 
 
 def host_platform() -> str:
@@ -356,40 +361,107 @@ def elf_platform(data: bytes) -> str | None:
     return NATIVE_PLATFORM
 
 
+def _describe_output(argv: list[str], what: str, cwd: Path) -> bytes:
+    """Run `argv` in `cwd` and return its stdout.
+
+    The run has no stdin, a minimal environment and its own session; the
+    whole process group is killed on a timeout and when the run returns. The
+    output goes to a file whose size is capped.
+    """
+    env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LC_ALL": "C",
+           "PYTHONDONTWRITEBYTECODE": "1"}
+    cap = NATIVE_DESCRIBE_MAX_OUTPUT
+
+    def limit_output():
+        resource.setrlimit(resource.RLIMIT_FSIZE, (cap + 1, cap + 1))
+
+    out_path = cwd / ".describe-output"
+    with out_path.open("wb") as sink:
+        try:
+            proc = subprocess.Popen(argv, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
+                                    stdout=sink, stderr=subprocess.DEVNULL,
+                                    start_new_session=True, preexec_fn=limit_output)
+        except OSError as exc:
+            raise PackageError(f"cannot run {what}: {exc}") from exc
+        try:
+            try:
+                proc.wait(timeout=NATIVE_DESCRIBE_TIMEOUT)
+            except subprocess.TimeoutExpired as exc:
+                raise PackageError(f"{what} did not finish within "
+                                   f"{NATIVE_DESCRIBE_TIMEOUT} s") from exc
+        finally:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except OSError:
+                pass
+            proc.wait()
+    if out_path.stat().st_size > cap:
+        raise PackageError(f"{what} printed more than {cap} bytes")
+    if proc.returncode != 0:
+        raise PackageError(f"{what} exited {proc.returncode}")
+    return out_path.read_bytes()
+
+
+def native_describe(data: bytes, work: Path) -> bytes:
+    """`protocol describe` stdout of the executable `data`. The run uses a
+    private copy in a fresh directory `work`, with an empty directory as cwd."""
+    work.mkdir()
+    copy = work / "workflow"
+    copy.write_bytes(data)
+    copy.chmod(EXECUTABLE_MODE)
+    cwd = work / "cwd"
+    cwd.mkdir()
+    return _describe_output([str(copy), "protocol", "describe"],
+                            f"{NATIVE_TARGET} protocol describe", cwd)
+
+
+def python_describe(release_dir: Path, work: Path) -> bytes:
+    """`workflow_protocol.py describe` stdout of the release at `release_dir`,
+    run from a private copy of its `scripts` directory under `work`."""
+    work.mkdir()
+    scripts = work / "scripts"
+    shutil.copytree(Path(release_dir) / "payload" / "scripts", scripts, symlinks=False)
+    cwd = work / "cwd"
+    cwd.mkdir()
+    return _describe_output(
+        [sys.executable, "-I", "-B", str(scripts / "workflow_protocol.py"), "describe"],
+        "scripts/workflow_protocol.py describe", cwd)
+
+
+def _describe_release(body: bytes, what: str) -> str:
+    try:
+        release = json.loads(body)["result"]["workflow_release"]
+    except (ValueError, KeyError, TypeError) as exc:
+        raise PackageError(f"{what} printed no workflow_release: {exc}") from exc
+    if not isinstance(release, str):
+        raise PackageError(f"{what} printed no workflow_release")
+    return release
+
+
 def native_release(binary: Path) -> str:
     """The release `binary protocol describe` reports, run in an empty directory."""
-    with tempfile.TemporaryDirectory(prefix="workflow-describe-") as cwd:
-        env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LC_ALL": "C"}
-        try:
-            proc = subprocess.run([str(binary), "protocol", "describe"], cwd=cwd, env=env,
-                                  capture_output=True, timeout=NATIVE_DESCRIBE_TIMEOUT)
-        except (OSError, subprocess.TimeoutExpired) as exc:
-            raise PackageError(f"cannot run {NATIVE_TARGET} protocol describe: {exc}") from exc
-    if proc.returncode != 0:
-        raise PackageError(f"{NATIVE_TARGET} protocol describe exited {proc.returncode}")
-    try:
-        body = json.loads(proc.stdout)
-        release = body["result"]["workflow_release"]
-    except (ValueError, KeyError, TypeError) as exc:
-        raise PackageError(f"{NATIVE_TARGET} protocol describe printed no "
-                           f"workflow_release: {exc}") from exc
-    if not isinstance(release, str):
-        raise PackageError(f"{NATIVE_TARGET} protocol describe printed no workflow_release")
-    return release
+    with tempfile.TemporaryDirectory(prefix="workflow-describe-") as tmp:
+        body = native_describe(Path(binary).read_bytes(), Path(tmp) / "native")
+    return _describe_release(body, f"{NATIVE_TARGET} protocol describe")
 
 
 def _manifest_text(manifest: dict) -> bytes:
     return (json.dumps(manifest, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
 
 
-def add_native(release_dir: Path, binary: Path, *, host: str | None = None) -> dict:
+def add_native(release_dir: Path, binary: Path, *, host: str | None = None,
+               forbidden_paths: Iterable[Path] = ()) -> dict:
     """Stage the native `workflow` executable into the staged release at
     `release_dir` and return its new manifest record.
 
     Refuses unless the build host and the executable are both linux-x86_64,
     the release ships `scripts/workflow_protocol.py` whose `WORKFLOW_RELEASE`
     names the manifest version, the release has no `scripts/workflow` yet, and
-    the staged executable's `protocol describe` reports the manifest version.
+    the executable's `protocol describe` output is byte-equal to the release's
+    own `workflow_protocol.py describe` (a different `workflow_release` is
+    reported as such). The executable and the describe runs stay outside
+    `release_dir`, and the executable must not contain any of
+    `forbidden_paths`, as an absolute path.
     The executable goes to `payload/scripts/workflow` with mode 0755; the
     manifest gains a `distribution` record (`executable: true`) in
     `target_path` order and its counts follow. Nothing changes on a refusal.
@@ -411,6 +483,9 @@ def add_native(release_dir: Path, binary: Path, *, host: str | None = None) -> d
     check_release_constant(root)
     if NATIVE_TARGET in targets or NATIVE_LOCATION in records:
         raise PackageError(f"release {version} already lists {NATIVE_TARGET}")
+    keys = [r.get("target_path") for r in manifest["artifacts"]]
+    if keys != sorted(keys):
+        raise PackageError(f"{MANIFEST_NAME} artifacts are not in target_path order")
     if _manifest_text(manifest) != manifest_bytes:
         raise PackageError(f"{MANIFEST_NAME} is not in its canonical layout, so it cannot be "
                            f"rewritten unchanged apart from the native record")
@@ -428,23 +503,29 @@ def add_native(release_dir: Path, binary: Path, *, host: str | None = None) -> d
     target = elf_platform(data)
     if target != NATIVE_PLATFORM:
         raise PackageError(f"the native executable is not a {NATIVE_PLATFORM} ELF executable")
+    for path in forbidden_paths:
+        needle = os.fsencode(str(path))
+        if len(needle) >= _MIN_PATH_LENGTH and needle in data:
+            raise PackageError(
+                f"the native executable contains the build path {path}: build it with "
+                f"--remap-path-prefix for the checkout and the cargo directory, and strip it")
     staged = root / NATIVE_LOCATION
     if staged.exists() or staged.is_symlink():
         raise PackageError(f"{NATIVE_LOCATION} already exists in the staged release")
-    staged.write_bytes(data)
-    staged.chmod(EXECUTABLE_MODE)
-    try:
-        reported = native_release(staged)
+    with tempfile.TemporaryDirectory(prefix="workflow-describe-") as tmp:
+        native_body = native_describe(data, Path(tmp) / "native")
+        reported = _describe_release(native_body, f"{NATIVE_TARGET} protocol describe")
         if reported != version:
             raise PackageError(
                 f"{NATIVE_TARGET} protocol describe reports workflow_release {reported!r}, but "
                 f"the manifest version is {version!r}: build it with "
                 f"WORKFLOW_RELEASE_VERSION={version}")
-        if sha256_bytes(staged.read_bytes()) != sha256_bytes(data):
-            raise PackageError(f"{NATIVE_LOCATION} changed while it was being staged")
-    except BaseException:
-        staged.unlink(missing_ok=True)
-        raise
+        if native_body != python_describe(root, Path(tmp) / "python"):
+            raise PackageError(
+                f"{NATIVE_TARGET} protocol describe differs from {RELEASE_CONSTANT_TARGET} "
+                f"describe: the executable was not built from this release's source")
+    staged.write_bytes(data)
+    staged.chmod(EXECUTABLE_MODE)
     record = {"target_path": NATIVE_TARGET, "location": NATIVE_LOCATION,
               "category": "distribution", "rule": NATIVE_RULE,
               "rationale": NATIVE_RATIONALE, "sha256": sha256_bytes(data),
