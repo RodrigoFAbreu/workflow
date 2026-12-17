@@ -1,6 +1,6 @@
 """Reference implementation steps for slice A2c."""
 from step import Opt, Refusal, Step, ws
-from steps_a2a import commit_message_argv
+from steps_a2a import commit_message_argv, fp
 
 
 def entry_check(ctx):
@@ -146,6 +146,78 @@ def enter_self_review(ctx):
     return ("entered" if sha else "noop"), {"transitioned": transitioned}, sha
 
 
+def generation_item(ctx):
+    path = ctx.repo_root / ws.DEFAULT_STATE_PATH
+    ctx.state = ws._load_json(path)
+    if ctx.state is None:
+        if path.exists():
+            raise Refusal("StateMalformed",
+                          f"{ws.DEFAULT_STATE_PATH} holds JSON null, not an object holding a "
+                          "work_items object; restore it from Git")
+        ctx.state = {"work_items": {}}
+    if not isinstance(ctx.state, dict) or not isinstance(ctx.state.get("work_items"), dict):
+        raise Refusal("StateMalformed", f"{ws.DEFAULT_STATE_PATH} is not an object holding a work_items object")
+    if "--work-item" in ctx.opts:
+        ctx.work_item_id, ctx.work_item_source = ctx.opts["--work-item"], "argument"
+    else:
+        active = ctx.state.get("active_work_item_id")
+        if active is None:
+            return False
+        if not isinstance(active, str):
+            raise Refusal("StateMalformed", f"active_work_item_id is {active!r}, not a work item id")
+        ctx.work_item_id, ctx.work_item_source = active, "active"
+    if ctx.work_item_id not in ctx.state["work_items"]:
+        return False
+    if not isinstance(ctx.work_item, dict):
+        raise Refusal("StateMalformed", f"work_items[{ctx.work_item_id!r}] is not an object")
+    return True
+
+
+def stage_item(ctx):
+    if not ws.stage_scoped_state(ctx.repo_root, ctx.work_item_id):
+        stage_whole_state(ctx)
+
+
+def generation_trailers(ctx, revision, superseded):
+    trailers = [f"Workflow-Bundle-Generation-Record: {ctx.work_item_id}/{revision}", item_trailer(ctx)]
+    if superseded is not None:
+        trailers.append(f"Workflow-Supersedes: {superseded}")
+    return trailers
+
+
+def record_generation(ctx):
+    if not generation_item(ctx):
+        return "skipped", {"skipped": "no_state_entry"}, None
+    root, item = ctx.repo_root, ctx.work_item_id
+    stage, key = ctx.opts["--stage"], ctx.opts.get("--applied-pr-key")
+    fp.assert_bundle_not_rejected(root, item)
+    head = ws._head_sha(root)
+    outcome, superseded = ("ordinary", None)
+    if stage == "post-fix" and key is None:
+        outcome, superseded = ws.resolve_bundle_generation_outcome(
+            root, ctx.work_item, base_commit=ctx.work_item["base_commit"], head=head
+        )
+
+    def record(state):
+        updated = ws.record_bundle_generation(state, item, stage=stage, head=head,
+                                              now=ctx.now, outcome=outcome)
+        if key is not None:
+            updated = ws.mark_pr_key_applied(updated, item, key, ctx.now)
+        return updated
+
+    state = ws.state_transaction(root, record)
+    stage_item(ctx)
+    record = state["work_items"][item]
+    sha = commit(ctx, f"chore(workflow): bundle record-generation {item}",
+                 generation_trailers(ctx, record["implementation_revision"], superseded))
+    ws.validate_bundle_generation_record_commit(root, sha, item)
+    return "recorded", {
+        "implementation_revision": record["implementation_revision"], "phase": record["phase"],
+        "reviewed_implementation_head": record["reviewed_implementation_head"],
+        "outcome": outcome, "superseded": superseded,
+    }, sha
+
+
 STEPS = (
     Step("impl", "entry-check", {"--work-item": Opt()}, entry_check),
     Step("checkpoint", "start", {"--work-item": Opt()}, start),
@@ -166,4 +238,8 @@ STEPS = (
     Step("impl", "enter-self-review", {
         "--work-item": Opt(), "--attribution": Opt(repeat=True),
     }, enter_self_review),
+    Step("bundle", "record-generation", {
+        "--work-item": Opt(), "--stage": Opt(required=True, choices=("implementation", "post-fix")),
+        "--applied-pr-key": Opt(), "--attribution": Opt(repeat=True),
+    }, record_generation, item=False),
 )

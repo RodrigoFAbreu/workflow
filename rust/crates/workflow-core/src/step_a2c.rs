@@ -1,4 +1,5 @@
 //! Implementation steps (A2c).
+mod generation;
 use std::path::Path;
 
 use serde_json::Value;
@@ -492,5 +493,17 @@ pub static STEPS: &[StepDef] = &[
         options: &[Opt::any("--work-item"), Opt::repeated("--attribution")],
         item: true,
         run: enter_self_review,
+    },
+    StepDef {
+        noun: "bundle",
+        verb: "record-generation",
+        options: &[
+            Opt::any("--work-item"),
+            Opt::required("--stage", &["implementation", "post-fix"]),
+            Opt::any("--applied-pr-key"),
+            Opt::repeated("--attribution"),
+        ],
+        item: false,
+        run: generation::run,
     },
 ];

@@ -1,6 +1,6 @@
 [[extend]]
 id = "DIV-OQ2-RESTORE-ON-FAILED-COMMIT"
-cases = ["a2c-complete-hook-refused", "a2c-self-review-hook-refused"]
+cases = ["a2c-complete-hook-refused", "a2c-self-review-hook-refused", "a2c-generation-hook-refused", "a2c-generation-dirty-scoped-index"]
 
 [[defect]]
 id = "DIV-A2C-CHECKPOINT-STAGED-PATHS"
@@ -15,3 +15,17 @@ kind = "divergence"
 description = "Under D-009 and owner decision OQ2, enter-self-review commits a pending transition reproduced from the IMPLEMENTING state at HEAD. The frozen command sees the already advanced phase and skips the commit."
 link = ""
 cases = ["a2c-self-review-pending"]
+
+[[defect]]
+id = "DIV-OQ2-PENDING-BUNDLE-GENERATION"
+kind = "divergence"
+description = "Under D-009 and owner decision OQ2, record-generation commits an already-published generation transition when replay from HEAD reproduces it. The frozen command refuses the already advanced source phase."
+link = ""
+cases = ["a2c-generation-pending"]
+
+[[defect]]
+id = "DIV-OQ2-ALREADY-RECORDED-GENERATION"
+kind = "divergence"
+description = "Under D-009 and owner decision OQ2, record-generation returns the current valid record commit for a generation already durable at the matching phase. The frozen command refuses the already advanced source phase."
+link = ""
+cases = ["a2c-generation-already-recorded"]
