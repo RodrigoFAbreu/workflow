@@ -286,6 +286,9 @@ verdict) and the two stages belong to different groups.
     - the set of changed item keys (`keys_within`);
     - a `Resume-Confirmation:` or `Retirement-Confirmation:` body line;
     - the state file is the only path the commit changes (`state_only`).
+- A row that names an item needs exactly one `Workflow-Work-Item` trailer.
+  `policy floor-commit` and `policy adopt` name none, so a commit without
+  that trailer can still be their candidate.
 - Exactly one candidate means the commit is mapped. No candidate, or more
   than one, means `unmapped`, and the row records the candidate list and the
   reason. Merge and root commits are `unmapped`. No commit is skipped.
@@ -299,13 +302,29 @@ verdict) and the two stages belong to different groups.
   change except `state_revision` and `last_transition`.
 - Known `unmapped` classes in the lane history:
   - squash merges on `main`;
-  - the implementation REVISE entry commit (subject `chore(workflow):
-    record entry into APPLYING_REVIEW_FEEDBACK for <id>`). Its one writer
-    (ws:21240) is shared by `review record-local`, `review ingest-manual`
-    and `review apply-begin`, so it is ambiguous by design;
   - plan approvals whose record says `policy:` but whose trailers lack
     `Workflow-Gate-Satisfied-By`. Neither approval row matches;
   - a stale mark committed together with other unrelated writes.
+
+The commit that records entry into `APPLYING_REVIEW_FEEDBACK` (subject
+`chore(workflow): record entry into APPLYING_REVIEW_FEEDBACK for <id>`) has
+three writers. The source phase tells them apart (frozen `workflow_state.py`,
+cited on each row as `writer`):
+
+- `review record-local --stage implementation`: from
+  `AWAITING_LOCAL_IMPLEMENTATION_REVIEW`
+  (`record_local_implementation_review`). It also changes the review ledger,
+  the counters and the Optional findings, so its row has no key check;
+- `review ingest-manual --stage implementation`: from
+  `AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW`
+  (`record_manual_implementation_review`);
+- `review apply-begin`: from `AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW`, and
+  it changes only `phase`, `state_revision` and `last_transition`
+  (`enter_applying_review_feedback`).
+
+Each row's group is the slice that implements its reference step: the plan
+review and amendment rows are `A2b-ii` (`steps_a2bii`), the plan authoring
+chain `A2b`, the plan approval journal rows `A2b2`.
 
 ### Inputs
 
@@ -318,13 +337,14 @@ The argv is rebuilt from the commit:
   `now_source`;
 - Git dates use the committer time.
 
-A confirmation literal is used only where history records it:
+A confirmation literal is used only where history records it, and only when
+the commit itself wrote it:
 
 | Step | Where the literal is recorded |
 |---|---|
-| `gate approve` | the approval record's `user_confirmation` |
-| `impl resume`, `legacy retire` | their `*-Confirmation:` body line |
-| `policy adopt` | the adoption record's `confirmation` |
+| `gate approve` | the approval record's `user_confirmation`, when the record differs from the parent's and its `approved_review_content_id` equals the commit's approval trailer |
+| `impl resume`, `legacy retire` | their `*-Confirmation:` body line, read from a message that is valid UTF-8 |
+| `policy adopt` | the adoption record's `confirmation`, when `gate_policy_adoption` changes in the commit and its `sha256` equals the `Workflow-Gate-Policy-Adoption` trailer |
 
 `policy floor-commit` takes its item and stage from the `gate satisfy`
 commit it follows.
@@ -337,7 +357,10 @@ is missing from history:
 - `checkpoint complete`: the claim token and staged paths are not recorded;
 - the implementation-stage verdict files: they are untracked;
 - `accept finish` and `functional checklist-commit`: their staged agent work is not a recorded input;
-- a generation record from an unexpected phase.
+- a generation record from an unexpected phase;
+- a literal the commit did not write (a record it only carries, or one that
+  does not match its trailer), and a body-line confirmation in a message that
+  is not valid UTF-8 (it is never passed in a replaced form).
 
 A user-only confirmation is never made up. When both sides refuse the
 rebuilt argv as `invalid_request` (exit 2), the row is also
@@ -346,11 +369,19 @@ evidence.
 
 `not-ported` is detected from the built binary, never from a list. The
 runner calls both the binary and the reference step with the rebuilt argv
-and a missing `--repo-root`. The step is ported only when both parse that
-argv and stop at the missing root. For a row whose inputs are
-unrecoverable, a partial argv is used, and a stop at a missing required
-option also counts as ported. A later A2 slice is therefore picked up
-without an S3 change.
+and a missing `--repo-root`, and classifies the pair:
+
+- the step is ported when both parse that argv, stop at the missing root and
+  say the same. For a row whose inputs are unrecoverable, a partial argv is
+  used, and the same stop at a missing required option also counts;
+- `not-ported` only when the Rust binary returns its explicit unknown-step
+  answer: exit 2, no step, and the message `unknown step '<noun> <verb>'`.
+  A later A2 slice is therefore picked up without an S3 change;
+- when both sides refuse the argv the same way, the row is
+  `input-unrecoverable`;
+- anything else is a `DIFF`: an option one side rejects and the other accepts,
+  a different message, a panic, a signal, a timeout. Its ledger row keeps both
+  probe results in its diffs directory.
 
 ### Comparison
 
@@ -364,7 +395,7 @@ side, is `DIFF`. No DIFF is explained by a registered divergence yet.
 
 `history_match` is recorded apart from the comparison. It is true when the
 Python reference reproduces the historical child commit: the same state
-bytes, a commit with the same tree and the same `Workflow-*` trailers. A
+blob (read through Git, never through a path in the checkout), a commit with the same tree and the same `Workflow-*` trailers. A
 false value is evidence about the rebuild, not a port error. A differing
 tree lists its paths under `tree_paths`.
 
@@ -390,40 +421,55 @@ Rows are evidence only: they advance no clock, and `clock.json` is not
 touched. The summary gives, per step group (A2a to A2f), the counts mapped,
 replayed, identical, normalized, DIFF, not-ported, input-unrecoverable and
 history-match, plus `wrote` and `identical_refusal`. A replayed row's
-`reached_write` is true when the Python side exited 0 and changed its tree
-or `HEAD` against the parent. A matching refusal stays `identical`, as in
-S2a, but it is counted under `identical_refusal`, not as write evidence.
+`reached_write` is true when the Python side's tree, `HEAD` or index
+changed against the parent, whatever the exit code (an exit-4 post-commit
+wrote, and so did a refusal that left a journal behind). A matching refusal
+that changed nothing stays `identical`, as in S2a, but it is counted under
+`identical_refusal`, not as write evidence.
 The summary also lists every unmapped commit. `run-steps` exits 1 on
 a DIFF and 2 on a refusal.
 
 The shadow unit suite covers the mapping and two end-to-end replays in the
 sandbox. The mapping tests cover:
 
-- every catalogue name;
+- every catalogue name and each row's group;
 - policy and human approvals;
-- an ambiguous writer;
+- the three writers of the `APPLYING_REVIEW_FEEDBACK` entry, by source phase;
+- the floor and adoption commits, which name no work item;
 - trailerless, merge and root commits;
-- a confirmation that is not recorded and one that is.
+- a confirmation that is not recorded and one that is, including a message
+  that is not valid UTF-8 and a record the commit did not write.
 
-The two replays are a match with history and a planted DIFF.
+The replays cover a match with history, a planted DIFF, a refusal that
+reaches a write, a Rust stub that rejects an option the reference accepts, a
+panicking stub, the same rejection on both sides, and the unknown-step answer.
 
-### First replay (2026-12-17)
+### Replay at the first fix round (2026-12-17)
 
 The runs used:
 
 - the last 30 state commits on `main` and the last 30 on the other
   branches of each lane repository;
-- the `workflow` binary built from the S3 branch at `609918cc01`;
+- the `workflow` binary built from the S3 branch (the Rust code is
+  unchanged since the first replay);
 - the 2.29.22 oracle.
 
-A2b, A2d and A2f mapped no commit in the window. The index head after the last run was
-`909635e72f37bd7e4d50bc689f5e8380315cef037c08c3c673911a9bf8aff9cc`.
+A2b, A2b-ii and A2f mapped no commit in the window. The index head after the last run was
+`c8a396ffb33d7cdba2329a90ec83e628e89af21731da2203ac6f7d929484da1f`.
 
-| Repository | Commits | Unmapped (`main` / branch) | A2a mapped / identical | A2b2 mapped / identical | Wrote | Identical refusal | A2c not-ported | A2e not-ported | DIFF | History match |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| workflow-manager | 60 | 30 / 3 | 5 / 5 | 2 / 2 | 0 | 7 | 16 | 4 | 0 | 0 |
-| workflow-controller | 60 | 30 / 10 | 2 / 2 | 1 / 1 | 0 | 3 | 15 | 2 | 0 | 0 |
-| workflow | 60 | 30 / 5 | 4 / 4 | 1 / 1 | 0 | 5 | 16 | 4 | 0 | 0 |
+| Repository | Commits | Unmapped (`main` / branch) | A2a mapped / identical | A2b2 mapped / identical | Wrote | Identical refusal | A2c not-ported | A2d input-unrecoverable | A2e not-ported | DIFF | History match |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| workflow-manager | 60 | 30 / 2 | 5 / 5 | 2 / 2 | 0 | 7 | 16 | 1 | 4 | 0 | 0 |
+| workflow-controller | 60 | 26 / 0 | 2 / 2 | 2 / 2 | 0 | 4 | 18 | 10 | 2 | 0 | 0 |
+| workflow | 60 | 30 / 3 | 4 / 4 | 1 / 1 | 0 | 5 | 16 | 2 | 4 | 0 | 0 |
+
+The first replay (build `609918cc01`) mapped fewer commits: its
+`APPLYING_REVIEW_FEEDBACK` entry commits (13 on branches) were unmapped as
+ambiguous, and A2d mapped nothing. Those now map by source phase and are
+`input-unrecoverable` (the verdict file is untracked). The unmapped commits
+left are the squash merges on `main` (86), three plan approvals by policy
+whose trailers lack `Workflow-Gate-Satisfied-By`, a stale-active-item clear
+and a stale mark committed with other writes.
 
 Every replayed pair is the same refusal on both sides:
 
