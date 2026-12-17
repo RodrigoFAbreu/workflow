@@ -106,6 +106,9 @@ Python result and the expected Rust result.
   approval and family classification, Git output, sorting and PR state,
   recent retention, TTL and age, opening a symlink root, requiring a directory root, stat without following links, unavailable descriptor paths, filtering file types, output and
   argument bounds.
+  The mutations predate the review fix round and do not cover its items (the
+  glued `-h<rest>` rule, code-point name order, the root-vanish walk path).
+  `mutants.py` rewrites tracked source in place, so run it on a scratch copy.
 - `cargo fmt --all --check`, clippy with warnings denied, both workflow-core
   test configurations, the parity layout checks and the coverage ledger pass.
 
