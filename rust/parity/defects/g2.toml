@@ -3,3 +3,7 @@ id = "DIV-FLOAT"
 cases = [
   "g2-guard-float-domain",
 ]
+
+[[extend]]
+id = "DIV-NO-SIGNAL-HANDLERS"
+cases = ["g2-signal-cleanup-divergence"]

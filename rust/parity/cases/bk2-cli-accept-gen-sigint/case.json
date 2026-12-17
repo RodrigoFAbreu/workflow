@@ -1,0 +1,44 @@
+{
+  "id": "bk2-cli-accept-gen-sigint",
+  "description": "cli accept gen sigint",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "chmod +x sigint.py; exec 3>&2 2>sigint-err.txt\n\"$@\"\nrc=$?\ntail -n 1 sigint-err.txt >&3; : > sigint-err.txt\nexit \"$rc\"",
+      "sh",
+      "{PYTHON}",
+      "-P",
+      "{PARITY}/tools/bk2/launch.py",
+      "{WF}/scripts/workflow_backlog.py",
+      "accept",
+      "alpha"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "chmod +x sigint.py; exec 3>&2 2>sigint-err.txt\n\"$@\"\nrc=$?\ntail -n 1 sigint-err.txt >&3; : > sigint-err.txt\nexit \"$rc\"",
+      "sh",
+      "{RUST_TARGET}/workflow",
+      "backlog",
+      "accept",
+      "alpha"
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "Fixture\n",
+        "files": {
+          "tracked": "fixture\n"
+        }
+      }
+    ]
+  },
+  "defect": "DIV-NO-SIGNAL-HANDLERS"
+}
