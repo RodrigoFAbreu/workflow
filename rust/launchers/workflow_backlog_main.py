@@ -25,7 +25,15 @@ if __name__ == "__main__":
                 suppress_help(parser)
                 root_hint = parser.parse_args(argv).repo_root
         except SystemExit:
-            pass
+            # The full parse failed after it may have accepted --repo-root: keep that root so
+            # the root's binary reports the usage error, as the frozen script does.
+            try:
+                with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                    minimal = argparse.ArgumentParser(add_help=False)
+                    minimal.add_argument("--repo-root", default=None)
+                    root_hint = minimal.parse_known_args(argv)[0].repo_root
+            except SystemExit:
+                root_hint = None
         if not root_hint:
             root_hint = _default_root()
 

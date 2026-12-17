@@ -58,7 +58,9 @@ module.
 ## Backlog
 
 The inactive backlog main block selects the last explicit `--repo-root` accepted
-by the legacy parser, resolving relative roots from cwd. Otherwise it uses Git's
+by the legacy parser, resolving relative roots from cwd. When the full parse fails,
+it still keeps an explicit `--repo-root` so that root's binary reports the usage
+error. Otherwise it uses Git's
 worktree top level, or cwd when Git cannot supply one. The private handoff takes
 precedence. An execution failure writes one path and reason to stderr, emits no
 stdout and exits 1. The full Python module and its in-process interfaces remain
@@ -67,3 +69,5 @@ available; only the main block changes at cutover.
 Q-O3 = A: usage uses the launcher basename, including nested usage. The canonical
 `workflow_backlog.py` retains Python's program name; a renamed `.py` launcher
 uses its new basename. Direct `workflow backlog` keeps `workflow_backlog.py`.
+A launcher whose name does not end in `.py` (for example a symlink without the
+extension) prints `workflow_backlog.py`, where Python prints the invoked name.

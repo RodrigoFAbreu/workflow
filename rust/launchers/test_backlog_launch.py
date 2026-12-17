@@ -48,7 +48,7 @@ class BacklogLaunchTests(unittest.TestCase):
         self.stub(other / 'scripts/workflow', 'other')
         for flags in (('-I',), ('-B', '-E', '-s')):
             for code in (0, 1, 2):
-                for args, label in [(['status'], 'root'), (['--repo-root', str(other), 'status'], 'other'), ([f'--repo-root={other}', 'status'], 'other'), (['--repo-root', str(other), 'status', '--help'], 'other'), (['--repo-root', str(other), '--help'], 'other'), (['--repo', str(other), 'status'], 'other'), (['--repo-root', '.', '--repo-root', 'other', 'status'], 'other'), (['--', '--repo-root', str(other), 'status'], 'root'), (['--', 'status'], 'root'), (['--repo-root'], 'root')]:
+                for args, label in [(['status'], 'root'), (['--repo-root', str(other), 'status'], 'other'), ([f'--repo-root={other}', 'status'], 'other'), (['--repo-root', str(other), 'status', '--help'], 'other'), (['--repo-root', str(other), '--help'], 'other'), (['--repo', str(other), 'status'], 'other'), (['--repo-root', '.', '--repo-root', 'other', 'status'], 'other'), (['--', '--repo-root', str(other), 'status'], 'root'), (['--', 'status'], 'root'), (['--repo-root'], 'root'), (['--repo-root', str(other)], 'other'), (['--repo-root', str(other), 'accept', 'wi', '--release', 'bogus'], 'other'), (['--repo', str(other), 'nosuch'], 'other')]:
                     with self.subTest(flags=flags, code=code, args=args):
                         p = self.run_driver(*args, flags=flags, env={'EXIT': str(code)})
                         self.assertEqual(p.returncode, code, p.stderr)
