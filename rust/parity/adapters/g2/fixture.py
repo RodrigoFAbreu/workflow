@@ -44,6 +44,8 @@ def run(side, script, binary, args, *, trace=None, archive_mtime=None):
         if fault := env.get("PARITY_G2_FAULT"):
             if fault == "archive":
                 shim(tools, "tar", 'echo "tar: fixture archive failure" >&2\nexit 2\n')
+            elif fault == "signal":
+                shim(tools, "tar", 'kill -TERM "$PPID"\nexit 143\n')
             elif fault == "finalize":
                 shim(tools, "tar", 'printf "damaged archive\\n" > "$2"\n')
             elif fault == "git-diff-stat":
@@ -87,6 +89,9 @@ def run(side, script, binary, args, *, trace=None, archive_mtime=None):
                     path = current / name
                     path.unlink(missing_ok=True)
                     path.symlink_to(target)
+            if env.get("PARITY_G2_ASSUME_UNCHANGED"):
+                subprocess.run(["git", "update-index", "--assume-unchanged", "sub/f"],
+                               cwd=current, env=env, check=True)
             if env.get("PARITY_G2_RAW_BASE"):
                 subprocess.run(["git", "update-ref", b"refs/heads/base-\xff", "HEAD"],
                                cwd=current, env=env, check=True)
@@ -103,8 +108,15 @@ def run(side, script, binary, args, *, trace=None, archive_mtime=None):
                 setup.write_text("PS4='+${BASHPID}:${LINENO}: '\nset -x\n")
                 env.update(BASH_ENV=str(setup), BASH_XTRACEFD=str(trace))
                 fd = (trace,)
-            return subprocess.run(argv, executable=binary if side == "rust" else None,
+            code = subprocess.run(argv, executable=binary if side == "rust" else None,
                                   cwd=cwd, env=env, pass_fds=fd).returncode
+            if env.get("PARITY_G2_FAULT") == "signal":
+                observed = subprocess.run(["git", "status", "--short"], cwd=current,
+                                          env=env, check=True, stdout=subprocess.PIPE).stdout
+                outgoing = any(p.name.startswith("tmp.") for p in Path(env["TMPDIR"]).iterdir())
+                (current / "signal-observation.txt").write_bytes(
+                    observed + f"outgoing left: {outgoing}\n".encode())
+            return 128 - code if code < 0 else code
         finally:
             if not present and scripts.is_symlink():
                 scripts.unlink()

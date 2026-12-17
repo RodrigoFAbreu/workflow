@@ -196,6 +196,20 @@ def cases():
                fixture=fixture, norm=(date(f"{SCOPED}/current"),))
 
     fixture = repo()
+    fixture = repo()
+    fixture["commits"][0]["files"]["sub/f"] = "private\n"
+    yield spec("copy-context-unreadable", ["HEAD", "functional-review"], fixture=fixture,
+               files={".ai-review/current/CONTEXT_FILES.txt": "sub/f\n"},
+               chmod={"sub/f": "0o000"}, env={"PARITY_G2_ASSUME_UNCHANGED": "1"}, norm=(date(),))
+    fixture = repo()
+    yield spec("copy-remove-unreadable-subtree", ["HEAD", "functional-review"], fixture=fixture,
+               files={".ai-review/current/files/blocked/child": "hidden\n",
+                      ".ai-review/current/files/sibling": "remove me\n"},
+               chmod={".ai-review/current/files/blocked": "0o000"}, norm=(date(),))
+    fixture = repo()
+    fixture["untracked"] = {"untracked.txt": "new\n"}
+    yield spec("signal-cleanup-divergence", ["HEAD", "functional-review"], fixture=fixture,
+               env={"PARITY_G2_FAULT": "signal"}, defect="DIV-NO-SIGNAL-HANDLERS", norm=(date(),))
     yield spec("copy-root-is-file", ["HEAD", "functional-review"], fixture=fixture,
                files={".ai-review": "not a directory\n"})
     fixture = repo()

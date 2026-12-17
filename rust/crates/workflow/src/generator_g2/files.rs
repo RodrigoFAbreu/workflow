@@ -46,7 +46,29 @@ impl Shell<'_> {
 
     pub(super) fn remove(&mut self, path: &Path) -> Step {
         let result = match path.symlink_metadata() {
-            Ok(meta) if meta.is_dir() => fs::remove_dir_all(path),
+            Ok(meta) if meta.is_dir() => {
+                let mut failed = false;
+                match fs::read_dir(path) {
+                    Ok(entries) => {
+                        for entry in entries {
+                            match entry {
+                                Ok(entry) => failed |= self.remove(&entry.path()).is_err(),
+                                Err(error) => {
+                                    self.utility_error("rm: cannot remove ", path, &error);
+                                    failed = true;
+                                }
+                            }
+                        }
+                    }
+                    Err(error) => {
+                        return Err(self.utility_error("rm: cannot remove ", path, &error));
+                    }
+                }
+                if failed {
+                    return Err(1);
+                }
+                fs::remove_dir(path)
+            }
             Ok(_) => fs::remove_file(path),
             Err(error) => Err(error),
         };
@@ -117,8 +139,13 @@ impl Shell<'_> {
                 self.utility_error("cp: cannot create symbolic link ", dest, &error)
             });
         }
-        let mut source =
-            File::open(src).map_err(|error| self.utility_error("cp: cannot open ", src, &error))?;
+        let mut source = File::open(src).map_err(|error| {
+            self.argument_error(
+                "cp: cannot open ",
+                &quoted(src),
+                &format!(" for reading: {}", io_message(&error)),
+            )
+        })?;
         let mode = source
             .metadata()
             .map_err(|error| self.utility_error("cp: cannot stat ", src, &error))?
@@ -358,6 +385,13 @@ impl Shell<'_> {
             archive.clone()
         };
         fs::rename(&temp, &dest).map_err(|error| {
+            if dest.is_dir() {
+                self.out
+                    .stderr
+                    .extend_from_slice(b"mv: cannot overwrite directory ");
+                self.out.stderr.extend_from_slice(quoted(&dest).as_bytes());
+                return self.argument_error(" with non-directory ", &quoted(&temp), "");
+            }
             self.out.stderr.extend_from_slice(b"mv: cannot move ");
             self.out.stderr.extend_from_slice(quoted(&temp).as_bytes());
             self.argument_error(" to ", &quoted(&dest), &format!(": {}", io_message(&error)))
