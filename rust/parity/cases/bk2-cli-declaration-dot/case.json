@@ -1,0 +1,33 @@
+{
+  "id": "bk2-cli-declaration-dot",
+  "description": "cli declaration dot",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "-P",
+      "{PARITY}/tools/bk2/launch.py",
+      "{WF}/scripts/workflow_backlog.py",
+      "next"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "backlog",
+      "next"
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "Fixture\n",
+        "files": {
+          "tracked": "fixture\n"
+        }
+      }
+    ]
+  }
+}
