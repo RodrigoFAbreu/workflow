@@ -1090,5 +1090,64 @@ class Runs(unittest.TestCase):
         self.assertIn("expected index head", report["integrity"]["problems"][0])
 
 
+@unittest.skipUnless(shutil.which("bwrap"), "write replay requires bubblewrap")
+class WriteRuns(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.scripts = self.root / "scripts"
+        self.scripts.mkdir()
+        self.target = make_repo(self.root / "lane", [{"work_items": {"item": {"phase": "MILESTONE_COMPLETE"}}}])
+        self.ledger = self.root / "runs" / "lane.jsonl"
+        self.binary = self.root / "workflow"
+        self.python_body = """\
+from pathlib import Path
+
+def write_record(text):
+    record = Path(".ai-review") / "findings"
+    record.parent.mkdir()
+    record.write_text(text)
+
+def _plan_review_publication_status_cli():
+    write_record("record")
+    return 0
+"""
+        (self.scripts / "workflow_state.py").write_text(self.python_body)
+
+    def replay(self, rust_text):
+        from shadow_writes import frozen_scripts
+        self.binary.write_text(f"#!{sys.executable}\n{self.python_body}\nwrite_record({rust_text!r})\n")
+        self.binary.chmod(0o755)
+        argv = ["run-writes", "--target", str(self.target), "--rust", str(self.binary), "--build-commit", "HEAD",
+                "--scratch", str(self.root / "pairs"), "--state-dir", str(self.ledger.parent), "--last", "1",
+                "--python", sys.executable]
+        with mock.patch(f"{frozen_scripts.__module__}.frozen_scripts", return_value=self.scripts):
+            code, out, err = quiet(shadow.main, argv)
+        self.assertIn(code, (0, 1), out + err)
+        self.assertFalse((self.target / ".ai-review/findings").exists())
+        self.assertEqual((self.target / ".ai-review/item/f.md").read_text(), "source\n")
+        return code, shadow.read_ledger(self.ledger)
+
+    def test_equal_writes_from_independent_checkouts(self):
+        code, records = self.replay("record")
+        self.assertEqual(code, 0)
+        self.assertEqual([r["write"]["classification"] for r in records], ["pass", "pass"])
+        for r in records:
+            write = r["write"]
+            self.assertEqual(write["tree_after"]["python"], write["tree_after"]["rust"])
+            self.assertNotEqual(write["tree_before"], write["tree_after"]["python"])
+
+    def test_planted_tree_difference_is_port_error(self):
+        code, records = self.replay("different record")
+        self.assertEqual(code, 1)
+        for r in records:
+            self.assertEqual(r["class"], "DIFF")
+            self.assertEqual(r["write"]["classification"], "port-error")
+            self.assertIn("files: .ai-review/findings content differs", r["detail"])
+            self.assertEqual(r["exit"], {"python": 0, "rust": 0})
+            self.assertEqual(r["sha256"]["python"], r["sha256"]["rust"])
+
+
 if __name__ == "__main__":
     unittest.main()
