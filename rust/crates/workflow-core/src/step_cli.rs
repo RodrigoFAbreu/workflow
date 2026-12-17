@@ -269,6 +269,7 @@ fn definitions() -> impl DoubleEndedIterator<Item = &'static StepDef> {
         .chain(crate::step_a2b2::STEPS.iter())
         .chain(crate::step_a2c::STEPS.iter())
         .chain(crate::step_a2e::STEPS.iter())
+        .chain(crate::step_a2f::STEPS.iter())
 }
 
 /// The effective definitions of this build, in registration order.
