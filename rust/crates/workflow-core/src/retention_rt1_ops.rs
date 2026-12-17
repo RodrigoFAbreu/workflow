@@ -287,8 +287,12 @@ pub fn dispatch(
                     kwargs.get("timestamp").and_then(Value::as_f64),
                 );
                 frame(
-                    fact.map(|fact| json!({"fact": fact, "errors": errors}))
-                        .map_err(Into::into),
+                    fact.map(|fact| {
+                        let errors: std::collections::BTreeMap<_, _> =
+                            errors.into_values().collect();
+                        json!({"fact": fact, "errors": errors})
+                    })
+                    .map_err(Into::into),
                 )
             }
             "iso" => Frame::Str(retention::iso(
