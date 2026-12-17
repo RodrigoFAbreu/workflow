@@ -1,0 +1,43 @@
+{
+  "id": "bk2-cli-preflight-gen-no-shebang",
+  "description": "cli preflight gen no shebang",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "chmod +x plain-program\n\"$@\"\nrc=$?\n\nexit \"$rc\"",
+      "sh",
+      "{PYTHON}",
+      "-P",
+      "{PARITY}/tools/bk2/launch.py",
+      "{WF}/scripts/workflow_backlog.py",
+      "preflight-accept",
+      "alpha"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "chmod +x plain-program\n\"$@\"\nrc=$?\n\nexit \"$rc\"",
+      "sh",
+      "{RUST_TARGET}/workflow",
+      "backlog",
+      "preflight-accept",
+      "alpha"
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "Fixture\n",
+        "files": {
+          "tracked": "fixture\n"
+        }
+      }
+    ]
+  }
+}

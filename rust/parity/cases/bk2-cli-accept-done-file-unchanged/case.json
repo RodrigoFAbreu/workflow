@@ -1,0 +1,43 @@
+{
+  "id": "bk2-cli-accept-done-file-unchanged",
+  "description": "cli accept done file unchanged",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "before=$(stat -c %i docs/backlog.yaml)\n\"$@\"\nrc=$?\ntest \"$before\" = \"$(stat -c %i docs/backlog.yaml)\" && printf \"same inode\\n\" > identity.txt\nexit \"$rc\"",
+      "sh",
+      "{PYTHON}",
+      "-P",
+      "{PARITY}/tools/bk2/launch.py",
+      "{WF}/scripts/workflow_backlog.py",
+      "accept",
+      "alpha"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "before=$(stat -c %i docs/backlog.yaml)\n\"$@\"\nrc=$?\ntest \"$before\" = \"$(stat -c %i docs/backlog.yaml)\" && printf \"same inode\\n\" > identity.txt\nexit \"$rc\"",
+      "sh",
+      "{RUST_TARGET}/workflow",
+      "backlog",
+      "accept",
+      "alpha"
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "Fixture\n",
+        "files": {
+          "tracked": "fixture\n"
+        }
+      }
+    ]
+  }
+}

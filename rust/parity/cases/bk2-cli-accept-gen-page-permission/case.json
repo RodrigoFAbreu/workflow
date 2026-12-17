@@ -1,0 +1,47 @@
+{
+  "id": "bk2-cli-accept-gen-page-permission",
+  "description": "cli accept gen page permission",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "chmod +x generator.py\n\"$@\"\nrc=$?\n\nexit \"$rc\"",
+      "sh",
+      "{PYTHON}",
+      "-P",
+      "{PARITY}/tools/bk2/launch.py",
+      "{WF}/scripts/workflow_backlog.py",
+      "--repo-root",
+      ".",
+      "accept",
+      "alpha"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "chmod +x generator.py\n\"$@\"\nrc=$?\n\nexit \"$rc\"",
+      "sh",
+      "{RUST_TARGET}/workflow",
+      "backlog",
+      "--repo-root",
+      ".",
+      "accept",
+      "alpha"
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "Fixture\n",
+        "files": {
+          "tracked": "fixture\n"
+        }
+      }
+    ]
+  }
+}

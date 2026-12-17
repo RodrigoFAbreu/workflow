@@ -17,6 +17,8 @@ pub mod textwrap;
 use crate::pyfmt::conv::{py_int_from_str, PyInt};
 use crate::pyfmt::{is_decimal, py_repr_str};
 
+type StringValidator = fn(&str) -> Result<(), &'static str>;
+
 /// The type an option converts its argument with (`type=`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ValueType {
@@ -83,6 +85,7 @@ pub struct Arg {
     kind: Kind,
     nargs: Nargs,
     ty: ValueType,
+    validator: Option<StringValidator>,
     required: bool,
     metavar: Option<String>,
     metavars: Option<Vec<String>>,
@@ -101,6 +104,7 @@ impl Arg {
             kind: Kind::Store,
             nargs: Nargs::One,
             ty: ValueType::Str,
+            validator: None,
             required: false,
             metavar: None,
             metavars: None,
@@ -117,6 +121,20 @@ impl Arg {
         a.positional = Some(dest.into());
         a.nargs = Nargs::Optional;
         a
+    }
+
+    /// One required positional argument.
+    pub fn positional(dest: impl Into<String>) -> Self {
+        let mut arg = Self::optional_positional(dest);
+        arg.nargs = Nargs::One;
+        arg.required = true;
+        arg
+    }
+
+    /// Validate a converted string before storing it.
+    pub fn validate_string(mut self, check: StringValidator) -> Self {
+        self.validator = Some(check);
+        self
     }
 
     /// `action="store_true"`: `nargs=0`, `default=False`, `True` when given.
@@ -196,6 +214,7 @@ struct Action {
     kind: Kind,
     nargs: Nargs,
     ty: ValueType,
+    validator: Option<StringValidator>,
     required: bool,
     metavar: Option<String>,
     metavars: Option<Vec<String>>,
@@ -244,7 +263,7 @@ pub struct ArgumentParser {
     description: Option<String>,
     allow_abbrev: bool,
     raise_errors: bool,
-    is_subparser: bool,
+    usage_error_prefix: Option<&'static str>,
     /// Whether the formatter colours (`color and _colorize.can_colorize()`, decided by the
     /// caller: [`ArgumentParser::colorize`]).
     colorize: bool,
@@ -440,7 +459,7 @@ impl ArgumentParser {
             description: None,
             allow_abbrev: true,
             raise_errors: false,
-            is_subparser: false,
+            usage_error_prefix: None,
             colorize: false,
             actions: Vec::new(),
             groups: Vec::new(),
@@ -453,14 +472,6 @@ impl ArgumentParser {
     fn set_add_help(&mut self, on: bool) {
         let has = self.actions.first().is_some_and(|a| a.kind == Kind::Help);
         if on && !has {
-            assert!(
-                !self.is_subparser,
-                "a subparser with a help action is unsupported"
-            );
-            assert!(
-                self.subparsers.is_none(),
-                "help for a parser with subparsers is unsupported"
-            );
             for s in ["-h", "--help"] {
                 self.assert_new_option(s);
             }
@@ -472,6 +483,7 @@ impl ArgumentParser {
                     kind: Kind::Help,
                     nargs: Nargs::One,
                     ty: ValueType::Str,
+                    validator: None,
                     required: false,
                     metavar: None,
                     metavars: None,
@@ -513,6 +525,12 @@ impl ArgumentParser {
     /// printing the usage and exiting.
     pub fn raise_on_error(mut self) -> Self {
         self.raise_errors = true;
+        self
+    }
+
+    /// Replace the default parser error prefix.
+    pub fn usage_error_prefix(mut self, prefix: &'static str) -> Self {
+        self.usage_error_prefix = Some(prefix);
         self
     }
 
@@ -588,16 +606,19 @@ impl ArgumentParser {
                 "only one positional is supported, and not with subparsers"
             );
             assert!(
-                arg.nargs == Nargs::Optional && arg.metavars.is_none() && arg.metavar.is_none(),
-                "the positional must be nargs='?' without a metavar"
+                matches!(arg.nargs, Nargs::Optional | Nargs::One)
+                    && arg.metavars.is_none()
+                    && arg.metavar.is_none(),
+                "the positional must take zero or one string without a metavar"
             );
             self.actions.push(Action {
                 option_strings: Vec::new(),
                 dest,
                 kind: Kind::Store,
-                nargs: Nargs::Optional,
+                nargs: arg.nargs,
                 ty: arg.ty,
-                required: false,
+                validator: arg.validator,
+                required: arg.required,
                 metavar: None,
                 metavars: None,
                 choices: arg.choices,
@@ -634,6 +655,7 @@ impl ArgumentParser {
             kind: arg.kind,
             nargs: arg.nargs,
             ty: arg.ty,
+            validator: arg.validator,
             required: arg.required,
             metavar: arg.metavar,
             metavars: arg.metavars,
@@ -676,8 +698,7 @@ impl ArgumentParser {
         self
     }
 
-    /// `add_subparsers(dest=dest, required=required)` with the parser's own class: only a
-    /// raising parser without a help action (the protocol's), as its usage is never formatted.
+    /// `add_subparsers(dest=dest, required=required)` with the parser's own class.
     pub fn add_subparsers(&mut self, dest: impl Into<String>, required: bool) -> &mut Self {
         assert!(
             self.subparsers.is_none(),
@@ -687,10 +708,6 @@ impl ArgumentParser {
             !self.actions.iter().any(Action::is_positional),
             "subparsers after a positional are unsupported"
         );
-        assert!(
-            self.raise_errors && !self.actions.iter().any(|a| a.kind == Kind::Help),
-            "subparsers need a raising parser without a help action (usage of positionals is unsupported)"
-        );
         self.subparsers = Some(Subparsers {
             dest: dest.into(),
             required,
@@ -699,10 +716,8 @@ impl ArgumentParser {
         self
     }
 
-    /// `subparsers.add_parser(name)`: a raising parser with no help action (`_Parser`'s
-    /// `add_help=False`). Its `prog` is never printed. It returns a `&mut` into this parser's
-    /// subparser table, so the child is built in place and the borrow must end before the
-    /// parent is used again.
+    /// `subparsers.add_parser(name)` with this parser's help and error settings.
+    /// The child is built in place in the subparser table.
     pub fn add_parser(&mut self, name: impl Into<String>) -> &mut ArgumentParser {
         let name = name.into();
         let prog = format!("{} {name}", self.prog);
@@ -714,8 +729,10 @@ impl ArgumentParser {
             !sub.parsers.iter().any(|(n, _)| *n == name),
             "conflicting subparser: {name}"
         );
-        let mut child = ArgumentParser::new(prog).add_help(false).raise_on_error();
-        child.is_subparser = true;
+        let mut child =
+            ArgumentParser::new(prog).add_help(self.actions.iter().any(|a| a.kind == Kind::Help));
+        child.raise_errors = self.raise_errors;
+        child.usage_error_prefix = self.usage_error_prefix;
         child.colorize = self.colorize;
         sub.parsers.push((name, child));
         &mut sub.parsers.last_mut().expect("just pushed").1
@@ -776,32 +793,23 @@ impl ArgumentParser {
         if self.raise_errors {
             return ParseError::Raised(message.to_string());
         }
+        let prefix = self
+            .usage_error_prefix
+            .map_or_else(|| format!("{}: error: ", self.prog), str::to_owned);
         ParseError::Exit {
             status: 2,
             stdout: String::new(),
-            stderr: format!(
-                "{}{}: error: {message}\n",
-                self.format_usage(env),
-                self.prog
-            ),
+            stderr: format!("{}{prefix}{message}\n", self.format_usage(env)),
         }
     }
 
-    /// `format_usage()` (not for a parser with subparsers: positionals are never formatted).
+    /// `format_usage()`.
     pub fn format_usage(&self, env: &FormatEnv) -> String {
-        assert!(
-            self.subparsers.is_none(),
-            "usage of positionals is unsupported"
-        );
         format::Formatter::new(self, env.columns()).format_usage()
     }
 
-    /// `format_help()` (not for a parser with subparsers).
+    /// `format_help()`.
     pub fn format_help(&self, env: &FormatEnv) -> String {
-        assert!(
-            self.subparsers.is_none(),
-            "help of positionals is unsupported"
-        );
         format::Formatter::new(self, env.columns()).format_help()
     }
 
@@ -996,6 +1004,12 @@ impl ArgumentParser {
 
     /// `_get_value(action, arg_string)` for an optional.
     fn get_value(&self, i: usize, arg: &str) -> Result<ArgValue, ArgumentError> {
+        if let Some(check) = self.actions[i].validator {
+            check(arg).map_err(|message| ArgumentError {
+                name: Some(self.action_name(i)),
+                message: message.to_owned(),
+            })?;
+        }
         Ok(match self.actions[i].ty {
             ValueType::Str => ArgValue::Str(arg.into()),
             ValueType::Path => ArgValue::Path(arg.into()),
@@ -1213,6 +1227,8 @@ impl ArgumentParser {
                 let mut end = rest.iter().take_while(|&&c| c == PAT_DASH).count();
                 if rest.get(end) == Some(&PAT_A) {
                     end += 1;
+                } else if self.actions[pi].required {
+                    return Ok(start);
                 }
                 end += rest[end..].iter().take_while(|&&c| c == PAT_DASH).count();
                 if end == 0 && rest.first() == Some(&PAT_O) {

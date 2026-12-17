@@ -1,0 +1,41 @@
+{
+  "id": "bk2-cli-root-git-invalid-utf8",
+  "description": "cli root git invalid utf8",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "chmod +x bin/git; export PATH=\"$PWD/bin:$PATH\"\n\"$@\"\nrc=$?\n\nexit \"$rc\"",
+      "sh",
+      "{PYTHON}",
+      "-P",
+      "{PARITY}/tools/bk2/launch.py",
+      "{WF}/scripts/workflow_backlog.py",
+      "status"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "chmod +x bin/git; export PATH=\"$PWD/bin:$PATH\"\n\"$@\"\nrc=$?\n\nexit \"$rc\"",
+      "sh",
+      "{RUST_TARGET}/workflow",
+      "backlog",
+      "status"
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "Fixture\n",
+        "files": {
+          "tracked": "fixture\n"
+        }
+      }
+    ]
+  }
+}

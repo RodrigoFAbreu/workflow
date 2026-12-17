@@ -18,7 +18,7 @@ class ledger, with exemptions that state their reason. Under it a verdict means:
   case or is ported (D-004); it counts as covered under the function-level arm, read with
   the "Optimism" section below.
 - `not-ported`: the class needs a component the port has not reached (the bundle generator,
-  `workflow_backlog`, `workflow_retention`); it stays open until that component's slice
+  `workflow_retention`); it stays open until that component's slice
   lands and the class is re-verdicted.
 - `exempt-candidate`: the class checks something the port does not replace (command or
   document text, this repository's own history, the Python test harness, a comparison of
@@ -48,7 +48,7 @@ a computed verdict is not an owner decision.
      in a sentence (a source file's line) with one of these phrases, case ignored: "not mirrored", "not yet mirrored", "left for later", "waiting:", "waits for", "remain outside", "remains outside", "stays in python", "stay in python";
   3. `exempt-candidate`: a class of `workflow_test_harness_test.py` (the Python test
      harness's own tests, by module);
-  4. `not-ported`: a generator, backlog or retention class;
+  4. `not-ported`: a generator or retention class;
   5. `function-covered`: every function of a ported module the class body references as
      `alias.function` has a parity function case, matched by name (the case's Python function,
      its wrapper name less the slice prefix, or its Rust op's last segment; `main` and `run`
@@ -82,19 +82,19 @@ a computed verdict is not an owner decision.
 
 ## Optimism
 
-Read `function-covered`'s total (298 / 2106 classes / tests) as an upper bound. Each
+Read `function-covered`'s total (312 / 2223 classes / tests) as an upper bound. Each
 row names the tier it rests on; the counts (classes / tests, a class can be in more than
 one):
 
 | tier | classes / tests |
 |---|---|
-| rests partly on a function ported with no case of its own ("ported, no own case") | 54 / 514 |
-| references one function only | 72 / 353 |
+| rests partly on a function ported with no case of its own ("ported, no own case") | 64 / 597 |
+| references one function only | 79 / 403 |
 | credited only through the command-line rule (`main`, `run`) | 1 / 6 |
 
 - Command-line rule only: `workflow_protocol_test.py::TestSchema`.
 - Classes whose helpers run the unported bundle generator are `not-ported`, not
-  `function-covered`: 62 / 399 classes / tests found through the test module's and
+  `function-covered`: 59 / 378 classes / tests found through the test module's and
   the harness's helper functions (a helper is matched by name, so a lower bound of the
   classes that need the generator, and an upper bound of those that run it).
 - 20 / 116 `mirrored` classes / tests build their fixtures through such a
@@ -106,18 +106,18 @@ one):
 
 | module | classes / tests | mirrored | function-covered | not-ported | exempt-candidate | needs-verdict |
 |---|---|---|---|---|---|---|
-| acceptance_matrix | 53 / 345 | - | 2 / 3 | 47 / 322 | - | 4 / 20 |
+| acceptance_matrix | 53 / 345 | - | 5 / 26 | 43 / 298 | - | 5 / 21 |
 | fingerprint_demo | 2 / 15 | - | - | - | 2 / 15 | - |
 | fingerprint_generalization | 19 / 154 | - | 10 / 66 | 9 / 88 | - | - |
 | fingerprint | 44 / 283 | - | 34 / 211 | 4 / 61 | - | 6 / 11 |
 | gate_policy | 55 / 443 | - | 46 / 375 | 6 / 30 | 2 / 7 | 1 / 31 |
 | integration | 65 / 399 | - | 18 / 143 | 11 / 71 | 25 / 143 | 11 / 42 |
 | protocol | 55 / 344 | 39 / 232 | 8 / 68 | 5 / 31 | 2 / 5 | 1 / 8 |
-| state_completion_obligations | 31 / 322 | - | 10 / 92 | 20 / 227 | - | 1 / 3 |
+| state_completion_obligations | 31 / 322 | - | 20 / 176 | 9 / 140 | - | 2 / 6 |
 | state_demo | 7 / 47 | - | - | - | 7 / 47 | - |
-| state | 187 / 1252 | - | 170 / 1148 | 8 / 54 | 1 / 2 | 8 / 48 |
+| state | 187 / 1252 | - | 171 / 1158 | 7 / 44 | 1 / 2 | 8 / 48 |
 | test_harness | 7 / 27 | - | - | - | 7 / 27 | - |
-| **total** | 525 / 3631 | 39 / 232 | 298 / 2106 | 110 / 884 | 46 / 246 | 32 / 163 |
+| **total** | 525 / 3631 | 39 / 232 | 312 / 2223 | 94 / 763 | 46 / 246 | 34 / 167 |
 
 ## Summary by category
 
@@ -126,19 +126,19 @@ one):
 | behaviour | 336 / 2235 | 15 / 83 | 284 / 1992 | - | 6 / 28 | 31 / 132 |
 | doc-text | 45 / 296 | - | 14 / 114 | - | 30 / 151 | 1 / 31 |
 | generator | 109 / 775 | 24 / 149 | - | 84 / 621 | 1 / 5 | - |
-| backlog | 16 / 121 | - | - | 16 / 121 | - | - |
+| backlog | 16 / 121 | - | 14 / 117 | - | - | 2 / 4 |
 | retention | 10 / 142 | - | - | 10 / 142 | - | - |
 | live-repo | 9 / 62 | - | - | - | 9 / 62 | - |
-| **total** | 525 / 3631 | 39 / 232 | 298 / 2106 | 110 / 884 | 46 / 246 | 32 / 163 |
+| **total** | 525 / 3631 | 39 / 232 | 312 / 2223 | 94 / 763 | 46 / 246 | 34 / 167 |
 
 ## Needs a verdict
 
-- `workflow_acceptance_matrix_test.py`: `PlanLifecycleProduct`, `ImplementationLifecycleProduct`, `FunctionalLifecycleProduct`, `CheckpointAnchorsEarlyProduct`
+- `workflow_acceptance_matrix_test.py`: `PlanLifecycleProduct`, `ImplementationLifecycleProduct`, `FunctionalLifecycleProduct`, `CheckpointAnchorsEarlyProduct`, `BacklogUndeclared`
 - `workflow_fingerprint_test.py`: `TestCommitSourceClassification`, `TestFileModeParity`, `TestExcludedFieldWriteDoesNotAffectIdentity`, `TestRegistryAndMappingAreProtected`, `TestLedgerDocIsExcludedFromPlanStageIdentity`, `TestMutableDefaultArgumentSafety`
 - `workflow_gate_policy_test.py`: `TestCommitFloorCommand`
 - `workflow_integration_test.py`: `TestReviewPlanRefusalGoldenHash`, `TestReviewPlanStep8OwnershipGuardIsPresent`, `TestApplyImplementationReviewStep0SkipIsPhaseConditional`, `TestBundleProtectedPathCorrectionLint`, `TestReviewPlanWriteSetConsistencyLint`, `TestWorkItemTargetingContract`, `TestLifecycleDiagramMatchesTheModelItCarries`, `TestLifecycleDiagramLayout`, `TestApproveReviewLifecycleEntryTable`, `TestReviewProtocolBaselineClauses`, `TestBundleRevisionSectionsContract`
 - `workflow_protocol_test.py`: `TestCatalogueStructure`
-- `workflow_state_completion_obligations_test.py`: `TestNeverPersistedPhaseVocabulary`
+- `workflow_state_completion_obligations_test.py`: `TestNeverPersistedPhaseVocabulary`, `BacklogDeclarationConflict`
 - `workflow_state_test.py`: `TestGlobalLockOrderItem372h`, `TestPublishAtomically`, `TestProvenanceIntervalUnaffectedByReviewStageLedgerWrites`, `DeclarationSymmetryHelperTest`, `FindingTaxonomyCircuitBreakerTest`, `ReviewProtocolManualExternalCircuitBreakerScopeTest`, `TestManualVerdictIngestRecordsOptionalFindings`, `TestCommitPendingApplyingReviewFeedbackEntry`
 
 ## Classes
@@ -196,10 +196,10 @@ one):
 | `RetiredDefaultVersionProcess` | 14 | generator | not-ported | the bundle generator (run through the helpers `functional_round`, `generate_impl_bundle`, `generate_plan_bundle`, `pr_round` and more) |
 | `CheckpointAnchorsEarlyProcess` | 17 | generator | not-ported | the bundle generator |
 | `CheckpointAnchorsEarlyProduct` | 2 | behaviour | needs-verdict | references no function of a ported module |
-| `BacklogLifecycle` | 14 | backlog | not-ported | workflow_backlog |
-| `BacklogLifecycleDeclaredGenerator` | 6 | backlog | not-ported | workflow_backlog |
-| `BacklogProtectedDeclaredPath` | 3 | backlog | not-ported | workflow_backlog |
-| `BacklogUndeclared` | 1 | backlog | not-ported | workflow_backlog |
+| `BacklogLifecycle` | 14 | backlog | function-covered | case: `assert_human_acceptance_pr_approved`, `complete_work_item`, `generate_artifacts_declarations`, `record_functional_evidence`, `satisfy_acceptance_gate` |
+| `BacklogLifecycleDeclaredGenerator` | 6 | backlog | function-covered | case: `milestone_complete_gate_reachable` [tier: one function] |
+| `BacklogProtectedDeclaredPath` | 3 | backlog | function-covered | case: `generate_artifacts_declarations` [tier: one function] |
+| `BacklogUndeclared` | 1 | backlog | needs-verdict | references no function of a ported module |
 
 ### `workflow_fingerprint_demo_test.py`
 
@@ -487,17 +487,17 @@ one):
 | `TestCompleteWorkItemObligationGate` | 3 | behaviour | function-covered | case: `complete_work_item`, `resolve_own_registry_completion_status` |
 | `TestPinnedEvidenceWorktreeIsolation` | 8 | behaviour | function-covered | ported, no own case: `_materialize_pinned_worktree_at_commit`, `_remove_pinned_worktree`, `_run_named_test_in_scratch`, `_verify_pinned_worktree_clean` [tier: ported, no own case] |
 | `TestVerifyWfoLedgerCoverage` | 26 | behaviour | function-covered | case: `ledger_status_path_for_work_item`, `verify_wfo_ledger_coverage`, `wf8c_evidence_path_for_work_item` |
-| `BacklogParser` | 10 | backlog | not-ported | workflow_backlog |
-| `BacklogSchema` | 14 | backlog | not-ported | workflow_backlog |
-| `BacklogSelect` | 8 | backlog | not-ported | workflow_backlog |
-| `BacklogEdit` | 6 | backlog | not-ported | workflow_backlog |
-| `BacklogRender` | 6 | backlog | not-ported | workflow_backlog |
-| `BacklogDeclaration` | 7 | backlog | not-ported | workflow_backlog |
-| `BacklogCli` | 11 | backlog | not-ported | workflow_backlog |
-| `BacklogGenerator` | 9 | backlog | not-ported | workflow_backlog |
-| `BacklogAcceptAtomicity` | 2 | backlog | not-ported | workflow_backlog |
-| `BacklogDeclarationConflict` | 3 | backlog | not-ported | workflow_backlog |
-| `BacklogDocument` | 11 | backlog | not-ported | workflow_backlog |
+| `BacklogParser` | 10 | backlog | function-covered | ported, no own case: `parse_backlog`, `parse_backlog_bytes` [tier: ported, no own case] |
+| `BacklogSchema` | 14 | backlog | function-covered | case: `parse_and_validate`; ported, no own case: `path_problem` [tier: ported, no own case] |
+| `BacklogSelect` | 8 | backlog | function-covered | ported, no own case: `select_next` [tier: ported, no own case, one function] |
+| `BacklogEdit` | 6 | backlog | function-covered | ported, no own case: `parse_backlog`, `set_status_text` [tier: ported, no own case] |
+| `BacklogRender` | 6 | backlog | function-covered | ported, no own case: `parse_backlog`, `render_roadmap` [tier: ported, no own case] |
+| `BacklogDeclaration` | 7 | backlog | function-covered | case: `load_declaration`; ported, no own case: `declared_paths`, `protected_conflicts` [tier: ported, no own case] |
+| `BacklogCli` | 11 | backlog | function-covered | ported, no own case: `parse_backlog` [tier: ported, no own case, one function] |
+| `BacklogGenerator` | 9 | backlog | function-covered | ported, no own case: `cmd_accept` [tier: ported, no own case, one function] |
+| `BacklogAcceptAtomicity` | 2 | backlog | function-covered | ported, no own case: `cmd_accept` [tier: ported, no own case, one function] |
+| `BacklogDeclarationConflict` | 3 | backlog | needs-verdict | references no function of a ported module |
+| `BacklogDocument` | 11 | backlog | function-covered | case: `parse_and_validate` [tier: one function] |
 | `RetentionReport` | 19 | retention | not-ported | workflow_retention |
 | `RetentionReportUnreadable` | 7 | retention | not-ported | workflow_retention |
 | `RetentionArchive` | 35 | retention | not-ported | workflow_retention |
@@ -708,7 +708,7 @@ one):
 | `TestOptionalFindingsLedger` | 8 | behaviour | function-covered | case: `parse_optional_findings`, `optional_findings_errors`, `record_local_implementation_review`, `record_local_plan_review`, `record_manual_implementation_review`, `record_manual_plan_review`, `validate_state`; ported, no own case: `merge_optional_findings` [tier: ported, no own case] |
 | `TestReviewRoundCounts` | 14 | generator | not-ported | the bundle generator (run through the helpers `generate_implementation_bundle`) |
 | `TestReviewRoundCountsDowngrade` | 3 | behaviour | function-covered | case: `validate_bundle_generation_record_commit`, `verify_implementation_provenance_interval` |
-| `GeneratedDeclarationsBacklogClassificationTest` | 10 | backlog | not-ported | workflow_backlog |
+| `GeneratedDeclarationsBacklogClassificationTest` | 10 | backlog | function-covered | case: `classify_path`, `classify_path_implementation_stage`, `generate_artifacts_declarations`; ported, no own case: `protected_conflicts` [tier: ported, no own case] |
 | `TestUnclassifiedPathMessageCallers` | 5 | generator | not-ported | the bundle generator (run through the helpers `gate_case`) |
 
 ### `workflow_test_harness_test.py`
