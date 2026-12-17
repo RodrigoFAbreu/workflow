@@ -1,0 +1,54 @@
+{
+  "id": "a2c-generation-post-fix",
+  "kind": "cli",
+  "description": "generation post fix",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "\"$@\"; s=$?; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git diff-tree --no-commit-id --name-status -r HEAD; git status --porcelain=v1 --untracked-files=no; } > .a2c-git; if test -f .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json; then cp .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json .a2c-claim; fi; exit $s",
+      "sh",
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "bundle",
+      "record-generation",
+      "--stage",
+      "post-fix"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "\"$@\"; s=$?; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git diff-tree --no-commit-id --name-status -r HEAD; git status --porcelain=v1 --untracked-files=no; } > .a2c-git; if test -f .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json; then cp .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json .a2c-claim; fi; exit $s",
+      "sh",
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "bundle",
+      "record-generation",
+      "--stage",
+      "post-fix"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"APPLYING_REVIEW_FEEDBACK\",\n      \"checkpoints\": {},\n      \"current_checkpoint_id\": null,\n      \"state_revision\": 1,\n      \"amendment_history\": [],\n      \"amendment_base_commit\": null,\n      \"work_item_id\": \"w1\",\n      \"work_item_type\": \"process\",\n      \"governing_workflow_version\": \"2.2\",\n      \"base_commit\": \"v0\"\n    }\n  },\n  \"active_work_item_id\": \"w1\"\n}\n",
+          ".workflow-manager/installation.json": "{\n  \"workflow_version\": \"2.29.18\"\n}\n",
+          "a.txt": "a",
+          ".gitignore": ".ai-review/\n",
+          "docs/ai-workflow/registry/w1-registry.json": "{\"checkpoints\": [{\"id\": \"CP1\"}]}\n"
+        },
+        "message": "c0\n",
+        "tag": "v0"
+      }
+    ]
+  }
+}
