@@ -38,6 +38,7 @@ headings, one level up. In the order the slices were written:
 - [Slice A2b-ii: the plan review and amendment steps](a2bii.md)
 - [Slice BK1: pure backlog functions](bk1.md)
 - [Slice A2b2: the plan-approval journal transaction](a2b2.md)
+- [Slice A2d: implementation review and technical approval](a2d.md)
 
 ## Adding a slice
 
