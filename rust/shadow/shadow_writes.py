@@ -738,7 +738,8 @@ class WriteReplay:
         return {
             "states_checked": requested,
             "states_without_write_probes": self.empty_states,
-            "states_without_backlog": self.no_backlog_states,
+            "states_without_backlog": len(self.no_backlog_states),
+            "commits_without_backlog": self.no_backlog_states,
             "write_classifications": dict(Counter(r["write"]["classification"] for r in records)),
             "exit_pairs": dict(Counter(f"{r['exit']['python']}/{r['exit']['rust']}" for r in records)),
             "write_operations": operations,
