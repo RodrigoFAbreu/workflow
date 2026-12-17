@@ -11,7 +11,11 @@ import unittest
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-SCRIPTS = ROOT / "scripts"
+oracle_spec = importlib.util.spec_from_file_location("launcher_oracle", ROOT / "rust" / "parity" / "oracle.py")
+oracle = importlib.util.module_from_spec(oracle_spec)
+sys.modules[oracle_spec.name] = oracle
+oracle_spec.loader.exec_module(oracle)
+SCRIPTS = oracle.frozen_scripts()
 spec = importlib.util.spec_from_file_location("frozen_protocol", SCRIPTS / "workflow_protocol.py")
 frozen = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(frozen)
@@ -122,6 +126,8 @@ class LauncherTests(unittest.TestCase):
     def test_real_binary(self):
         binary = ROOT / 'rust' / 'target' / 'debug' / 'workflow'
         if not binary.exists():
+            if os.getenv('CI') == 'true' or os.getenv('GITHUB_ACTIONS') == 'true':
+                self.fail(f'missing workflow binary: {binary}')
             self.skipTest('build workflow to run integration cases')
         for args, code in [(('describe',), 0), (('invalid',), 2), (('--protocol-major', '999', 'describe'), 3)]:
             p = self.run_launcher(*args, env={'WORKFLOW_PRIVATE_EXECUTABLE': str(binary)})
