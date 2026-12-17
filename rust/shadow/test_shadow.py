@@ -1115,14 +1115,15 @@ def _plan_review_publication_status_cli():
 """
         (self.scripts / "workflow_state.py").write_text(self.python_body)
 
-    def replay(self, rust_text):
-        from shadow_writes import frozen_scripts
-        self.binary.write_text(f"#!{sys.executable}\n{self.python_body}\nwrite_record({rust_text!r})\n")
+    def replay(self, rust_text, *, findings_only=False):
+        self.binary.write_text(f"#!{sys.executable}\n{self.python_body}\nimport sys\n"
+                               f"if not {findings_only!r} or sys.argv[2] == '--write-findings-record':\n"
+                               f"    write_record({rust_text!r})\nelse:\n    write_record('record')\n")
         self.binary.chmod(0o755)
         argv = ["run-writes", "--target", str(self.target), "--rust", str(self.binary), "--build-commit", "HEAD",
                 "--scratch", str(self.root / "pairs"), "--state-dir", str(self.ledger.parent), "--last", "1",
                 "--python", sys.executable]
-        with mock.patch(f"{frozen_scripts.__module__}.frozen_scripts", return_value=self.scripts):
+        with mock.patch("shadow_writes.frozen_scripts", return_value=self.scripts):
             code, out, err = quiet(shadow.main, argv)
         self.assertIn(code, (0, 1), out + err)
         self.assertFalse((self.target / ".ai-review/findings").exists())
@@ -1147,6 +1148,89 @@ def _plan_review_publication_status_cli():
             self.assertIn("files: .ai-review/findings content differs", r["detail"])
             self.assertEqual(r["exit"], {"python": 0, "rust": 0})
             self.assertEqual(r["sha256"]["python"], r["sha256"]["rust"])
+
+    def test_registered_divergence_requires_both_pinned_results(self):
+        from shadow_writes import registered_pins
+
+        parity = shadow.parity
+        case_id, defect_id = "s2a-test-fixture", "TEST-DIVERGENCE"
+        directory = self.root / "cases" / case_id
+        directory.mkdir(parents=True)
+        register = self.root / "defects.toml"
+        register.write_text(f'[[defect]]\nid = "{defect_id}"\nkind = "divergence"\n'
+                            f'description = "Test of a pinned D-009 divergence"\ncases = ["{case_id}"]\n')
+        (directory / "case.json").write_text(json.dumps({
+            "id": case_id, "kind": "cli", "defect": defect_id,
+            "argv": {"python": ["python3", "--write-findings-record", "item"],
+                     "rust": ["workflow", "state", "--write-findings-record", "item"]},
+        }))
+        with mock.patch.object(parity, "DEFECTS_FILE", register), mock.patch.object(parity, "CASES_DIR", directory.parent):
+            self.addCleanup(registered_pins.cache_clear)
+            registered_pins.cache_clear()
+            case = parity.Case(directory)
+            for exp, text in ((case.expected, b"record"), (case.expected_rust, b"pinned")):
+                parity.write_expected(case, {**res(),
+                    "root": str(self.root), "deleted": [],
+                    "files": {".ai-review/findings": {"type": "file", "exec": False, "data": text}},
+                }, exp)
+            code, rows = self.replay("pinned", findings_only=True)
+            self.assertEqual(code, 0)
+            self.assertEqual(rows[0]["class"], "DIFF")
+            self.assertEqual(rows[0]["write"]["classification"], f"defect:{defect_id}")
+            self.assertEqual(rows[0]["write"]["case"], case_id)
+            self.assertEqual(shadow.shown_class(rows[0], {}), f"DIFF (defect:{defect_id})")
+            code, rows = self.replay("unpinned", findings_only=True)
+            self.assertEqual(code, 1)
+            self.assertEqual(rows[-2]["write"]["classification"], "port-error")
+
+    def test_generator_uses_legal_phase_and_stable_evidence(self):
+        from shadow_writes import plan
+
+        commit = "b" * 40
+        items = {
+            "review": {"phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "governing_workflow_version": "2.2"},
+            "ready": {"phase": "AWAITING_FUNCTIONAL_REVIEW", "governing_workflow_version": "2.2",
+                      "reviewed_implementation_head": "a" * 40},
+            "complete": {"phase": "MILESTONE_COMPLETE"},
+        }
+        args = (items, list(items), commit, "2026-12-17T00:00:00Z", "example/project")
+        calls = list(plan(*args))
+        self.assertEqual(calls, list(plan(*args)))
+        self.assertEqual([p.op for p in calls], [
+            "record-external-result", "--satisfy-acceptance", "record-external-result",
+            "record-external-result", "--write-findings-record", "--commit-gate-policy-floor",
+        ])
+        self.assertEqual(calls[0].verdict, ("plan", True))
+        self.assertEqual(json.loads(calls[2].payload)["head"], "a" * 40)
+        self.assertEqual(json.loads(calls[3].payload)["forge"]["queried_commit"], "a" * 40)
+
+
+class WriteClockComparison(unittest.TestCase):
+    def test_floor_commit_clock_normalization_preserves_commit_metadata(self):
+        from shadow_writes import Probe, classify, normalizer_uses
+
+        path = shadow.STATE_PATH
+
+        def floor(second, subject):
+            stamp = f"2026-12-17T00:00:0{second}Z"
+            state = json.dumps({"gate_policy_floor": {"recorded_at": stamp}}).encode()
+            blob = str(second).encode() * 40
+            head = str(second + 2).encode() * 40
+            return dict(
+                res(json.dumps({"commit": head.decode(), "recovered": False}).encode()),
+                root="/tmp/replay", repo="/repo", clock=(1797465600, 1797465602), deleted=[],
+                files={path: {"type": "file", "exec": False, "mode": 0o644, "data": state}},
+                git=(head, b"100644 " + blob + b" 0\t" + path.encode() + b"\0"),
+                floor_commit=(subject, b"100644 blob " + blob + b"\t" + path.encode() + b"\0", blob),
+            )
+
+        probe = Probe("state", "item", ("--commit-gate-policy-floor", "item"))
+        uses = normalizer_uses(shadow, probe)
+        py, rs = floor(0, b"floor"), floor(1, b"floor")
+        self.assertEqual(classify(shadow, py, rs, uses)[-1], "normalizer:utc-now")
+        self.assertEqual(classify(shadow, py, floor(1, b"wrong subject"), uses)[-1], "port-error")
+        rs["clock"] = (1797465598, 1797465599)
+        self.assertEqual(classify(shadow, py, rs, uses)[-1], "port-error")
 
 
 if __name__ == "__main__":

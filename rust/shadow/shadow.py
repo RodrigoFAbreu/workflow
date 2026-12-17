@@ -316,7 +316,7 @@ def commands(front_end, argv, clone, python, rust_dir):
     return ([python, "-B", str(Path(clone) / script), *argv], [str(Path(rust_dir) / RUST_BINARIES[front_end]), *argv])
 
 
-def run_one(cmd, cwd, home, tmp, *, extra_env=None):
+def run_one(cmd, cwd, home, tmp, *, extra_env=None, stdin=None):
     for d in (home, tmp):
         if Path(d).exists():
             shutil.rmtree(d)
@@ -324,7 +324,8 @@ def run_one(cmd, cwd, home, tmp, *, extra_env=None):
     t0 = time.monotonic()
     failure = None
     try:
-        p = subprocess.run(cmd, cwd=str(cwd), env={**call_env(home, tmp), **(extra_env or {})}, capture_output=True, timeout=CALL_TIMEOUT)
+        p = subprocess.run(cmd, cwd=str(cwd), env={**call_env(home, tmp), **(extra_env or {})},
+                           input=stdin, capture_output=True, timeout=CALL_TIMEOUT)
         out, err, code = p.stdout, p.stderr, p.returncode
     except subprocess.TimeoutExpired as exc:
         out, err, code, failure = exc.stdout or b"", exc.stderr or b"", None, "timeout"
@@ -792,7 +793,7 @@ def cmd_run(args, writes=None):
         started = append_index(state_dir, dict(common, event="started", head=head), ledger_check)
         print("%s run %s started (index head %s)" % (name, run_id, started), flush=True)
         for n, (mode, commit) in enumerate(jobs, 1):
-            checkout(clone, scratch, commit)
+            checkout(clone, scratch, commit, force=bool(writes))
             live = None
             if mode == "live":
                 _, skipped = copy_ai_review(target, clone, scratch)
@@ -837,6 +838,8 @@ def cmd_run(args, writes=None):
     print(out)
     print("index head after run %s: %s (record it outside the state dir; check it with summary --expect-head)"
           % (run_id, index_head), file=sys.stderr)
+    if writes:
+        return int(bool(summary["write_classifications"].get("port-error")))
     return 1 if summary["classes"].get("DIFF") else 0
 
 
@@ -960,6 +963,9 @@ def shown_class(rec, decisions):
     """The class, with a decided DIFF shown with its decision."""
     if rec["class"] == "DIFF" and row_key(rec) in decisions:
         return "DIFF (%s)" % decisions[row_key(rec)]["decision"]
+    classification = rec.get("write", {}).get("classification", "port-error")
+    if rec["class"] == "DIFF" and classification != "port-error":
+        return f"DIFF ({classification})"
     return rec["class"]
 
 
@@ -1071,6 +1077,13 @@ def cmd_summary(args):
                      "index_last_line_sha256": hashes[-1] if hashes else None,
                      "expected_head": args.expect_head}
     summary = summarize(records)
+    write_classes = {}
+    for r in records:
+        if "write" in r:
+            key = r["write"]["classification"]
+            write_classes[key] = write_classes.get(key, 0) + 1
+    if write_classes:
+        summary["write_classifications"] = write_classes
     summary["integrity"] = integrity
     summary["surfaces"] = surface_summary(records, clock, today, integrity)
     print(json.dumps(summary, indent=1, sort_keys=True))

@@ -1,6 +1,10 @@
 """S2a's synthetic write probes, using S1's history selection and ledger."""
+import base64
 from collections import Counter
 from dataclasses import dataclass
+from functools import lru_cache
+import datetime
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -8,6 +12,7 @@ import re
 import shutil
 import stat
 import tempfile
+import time
 
 import oracle
 import parity
@@ -38,6 +43,94 @@ except Exception as exc:
     sys.exit(1)
 """
 
+STAGE_INPUT = """
+import os, pathlib, sys
+pathlib.Path(sys.argv[1]).write_bytes(sys.stdin.buffer.read())
+os.execv(sys.argv[2], sys.argv[2:])
+"""
+
+# Build the minimum manifest and, for two-stage plan review, its matching
+# archive. Keep historical stage ledgers and binding records as committed.
+PREP_VERDICT = r"""
+import base64, gzip, io, json, sys, tarfile
+from pathlib import Path
+
+sys.path.insert(0, sys.argv[1])
+import workflow_fingerprint as fp
+import workflow_state as ws
+
+item, stage, two_stage, head = sys.argv[2:]
+root = Path.cwd()
+entry = json.loads((root / ws.DEFAULT_STATE_PATH).read_bytes())["work_items"][item]
+base = entry["base_commit"]
+stages = entry.get(stage + "_review_stages") or {}
+rcid = stages.get("review_content_id")
+bound = (entry.get("plan_review_binding") or {}).get("bound") or {}
+if stage == "plan":
+    rcid = rcid or bound.get("review_content_id")
+if not rcid and two_stage == "True":
+    if stage == "plan":
+        rcid = fp.compute_review_content_id_plan_stage_for_work_item(root, item)[0]
+    else:
+        rcid = ws.approval_review_content_id(
+            root, stage=stage, base_commit=base, head="HEAD", work_item_type=entry["work_item_type"],
+            work_item_id=item, artifacts_path=fp.artifacts_path_for_work_item(item))
+bundle = fp.resolve_bundle_dir(root, item, stage=stage)
+manifest = bundle / "MANIFEST.md"
+files = {}
+if manifest.is_file():
+    fields = fp.read_plan_stage_manifest_fields(manifest)
+    bundle_id = fields.get("bundle_id")
+    rcid = rcid or fields.get("review_content_id")
+else:
+    text = (f"# Bundle Manifest\n\nstage: {stage}\n"
+            f"work_item_id: {item}\nwork_item_type: {entry.get('work_item_type')}\n"
+            f"base_commit: {base}\ngeneration_head: {head}\n")
+    if rcid:
+        text += f"review_content_id: {rcid}\n"
+    if stage == "plan":
+        text += f"plan_revision: {entry.get('plan_revision')}\n"
+    bundle_id, _ = fp.compute_bundle_id(bundle, manifest_content_override=text.encode())
+    files[manifest.as_posix()] = (text + f"bundle_id: {bundle_id}\n").encode()
+
+archive = bundle.parent / "review-bundle.tar.gz"
+if stage == "plan" and two_stage == "True" and not archive.exists():
+    buffer = io.BytesIO()
+    paths = {p for p in bundle.rglob("*") if p.is_file()} | {manifest}
+    with tarfile.open(fileobj=buffer, mode="w") as tar:
+        for path in sorted(paths):
+            data = files.get(path.as_posix())
+            if data is None:
+                data = path.read_bytes()
+            info = tarfile.TarInfo((Path("current") / path.relative_to(bundle)).as_posix())
+            info.size = len(data)
+            info.mode = path.stat().st_mode & 0o777 if path.is_file() else 0o644
+            tar.addfile(info, io.BytesIO(data))
+    files[archive.as_posix()] = gzip.compress(buffer.getvalue(), mtime=0)
+
+fields = ["# Review Decision", "", "Status: APPROVE", f"Work item: {item}",
+          f"Reviewed base commit: {base}", f"Reviewed bundle ID: {bundle_id}"]
+if two_stage == "True":
+    fields.extend((f"Reviewer role: MANUAL_EXTERNAL_{stage.upper()}_REVIEW",
+                   f"{fp.FEEDBACK_REVIEW_CONTENT_ID_LABEL} {rcid}"))
+fields.extend(("", "## Blocking findings", "", "None.", ""))
+print(json.dumps({"payload": "\n".join(fields),
+                  "files": {p: base64.b64encode(data).decode() for p, data in files.items()}}))
+"""
+
+VERDICT_ROWS = {
+    ("AWAITING_EXTERNAL_PLAN_REVIEW", "1"): ("plan", False),
+    ("AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "2.1"): ("plan", True),
+    ("AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "2.2"): ("plan", True),
+    ("AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW", "1"): ("implementation", False),
+    ("AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW", "2.1"): ("implementation", False),
+    ("AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW", "2.2"): ("implementation", True),
+}
+SHA = re.compile(r"[0-9a-f]{40}")
+ORIGIN = re.compile(r"(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)"
+                    r"([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+?)(?:\.git)?/?")
+INPUT_ARG = "$TMPDIR/shadow-input"
+
 ACCEPTANCE_PHASES = {"AWAITING_FUNCTIONAL_REVIEW", "AWAITING_USER_ACCEPTANCE"}
 
 
@@ -46,23 +139,60 @@ class Probe:
     front_end: str
     item: str
     argv: tuple
+    payload: str | None = None
+    verdict: tuple | None = None
 
     @property
     def op(self):
         return self.argv[0]
 
 
-def plan(state_items, items):
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def external(item, kind, seed, *, payload=None, verdict=None):
+    argv = ("record-external-result", "--work-item", item, "--kind", kind, "--input", INPUT_ARG,
+            "--run-ref", f"shadow-s2a-{seed}")
+    return Probe("protocol", item, argv, payload, verdict)
+
+
+def plan(state_items, items, commit, stamp, repository):
     for item in items:
         entry = state_items[item]
         if not isinstance(entry, dict):
             continue
-        phase = entry.get("phase")
+        phase, version = entry.get("phase"), entry.get("governing_workflow_version")
         if phase in ACCEPTANCE_PHASES:
             yield Probe("state", item, ("--satisfy-acceptance", item))
         if phase == "MILESTONE_COMPLETE":
             yield Probe("state", item, ("--write-findings-record", item))
             yield Probe("state", item, ("--commit-gate-policy-floor", item))
+
+        seed = digest(json.dumps([commit, item, entry], sort_keys=True).encode())[:16]
+        row = VERDICT_ROWS.get((phase, version))
+        if row:
+            stage, two_stage = row
+            yield external(item, f"{stage}_review_verdict", seed, verdict=(stage, two_stage))
+
+        # Evidence has no phase guard. Use items with an implementation anchor,
+        # where a report is plausible even if the historical tip has moved on.
+        approval = entry.get("technical_approval")
+        approved_head = approval.get("reviewed_content_commit") if isinstance(approval, dict) else None
+        anchor = approved_head or entry.get("reviewed_implementation_head")
+        if version not in ("1", "2.1", "2.2") or not isinstance(anchor, str) or not SHA.fullmatch(anchor):
+            continue
+        functional = {"flow_id": f"shadow-s2a-{seed}", "status": "passed", "head": anchor, "ran_at": stamp,
+                      "summary": {"synthetic": True}, "log_digest": digest(seed.encode()),
+                      "run_ref": f"shadow-s2a-{seed}", "reporter": "shadow-s2a"}
+        yield external(item, "functional_evidence", seed, payload=json.dumps(functional, sort_keys=True) + "\n")
+        if repository:
+            # Offline synthetic response to the fixed query, with no associated PR.
+            raw = "[]"
+            forge = {"source": "github", "query": "pr-list-v1", "repository": repository, "queried_commit": anchor,
+                     "fetched_at": stamp, "fetched_by": {"name": "shadow-s2a", "version": "1"},
+                     "raw": raw, "raw_sha256": digest(raw.encode())}
+            yield external(item, "pr_review_result", seed, payload=json.dumps({"forge": forge}, sort_keys=True) + "\n")
 
 
 def add_parser(sub):
@@ -76,6 +206,7 @@ def add_parser(sub):
     p.add_argument("--items", choices=("changed", "all"), default="changed")
     p.add_argument("--ledger")
     p.add_argument("--python")
+    p.add_argument("--reference-python", help="CPython 3.14 for checking interpreter-dependent differences")
     p.add_argument("--clock")
     p.set_defaults(range=None, branches=None, live=False)
 
@@ -113,9 +244,22 @@ def cmd_run_writes(shadow, args):
     release = re.search(r'^pub const WORKFLOW_RELEASE: &str = "([^"]+)";', constants, re.M).group(1)
     build = {"commit": commit, "rust_release": release}
     scripts = frozen_scripts()
+    python = shutil.which(args.python or "python3")
+    if python is None:
+        raise ValueError("the requested Python interpreter was not found")
+    args.python = os.path.abspath(python)
+    reference = shutil.which(args.reference_python or "python3.14")
+    if args.reference_python and (not reference or
+            shadow.cpython_key(shadow.cpython_version(reference)) != shadow.REFERENCE_CPYTHON):
+        raise ValueError("--reference-python must name CPython 3.14")
+    reference = os.path.abspath(reference) if reference else None
     scratch.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="write-pair-", dir=scratch) as root:
-        runner = WriteReplay(shadow, target, Path(root), scripts, rust, sandbox, git, build)
+        runner = WriteReplay(shadow, target, Path(root), scripts, rust, sandbox, git, build, reference)
+        check = runner.run_side([git, "rev-parse", "--git-dir"], runner.python_clone, parity.FIXED_DATE)
+        if check["exit_code"] != 0 or check["stdout"] != b".git\n":
+            raise shadow.ShadowError("could not enter the scratch checkout with bubblewrap: "
+                                     + check["stderr"].decode("utf-8", "replace"))
         return shadow.cmd_run(args, writes=runner)
 
 
@@ -152,8 +296,10 @@ def classify(shadow, py, rs, uses):
         return "identical", {}, None, "pass"
     normalized, counts = [], Counter()
     for res in (py, rs):
-        case = shadow._Case(uses)
+        case = shadow._Case(clock_uses(res, uses))
         result, tally = parity.normalize(case, res, res["root"])
+        normalize_basis(shadow, res, result)
+        normalize_floor(shadow, res, result)
         normalized.append(result)
         counts.update({k: n for k, n in parity.tally(case, tally).items() if n})
     mismatches = failures + compare(*normalized)
@@ -162,12 +308,203 @@ def classify(shadow, py, rs, uses):
     return "DIFF", counts, "\n".join(mismatches)[:4000], "port-error"
 
 
+def normalizer_uses(shadow, probe):
+    # These are the clock fields written by the selected operation, not
+    # wildcards across historical records. Location syntax comes from parity.
+    field = f"file:{shadow.STATE_PATH}:$.work_items.{probe.item}"
+    uses = []
+    if probe.op == "--satisfy-acceptance":
+        uses.extend((f"{field}.acceptance_satisfaction.evaluated_at",
+                     f"{field}.last_transition", "stdout:$.record.evaluated_at"))
+    elif probe.op == "--commit-gate-policy-floor":
+        uses.append(f"file:{shadow.STATE_PATH}:$.gate_policy_floor.recorded_at")
+    elif probe.front_end == "protocol":
+        kind = probe.argv[4]
+        if kind == "functional_evidence":
+            flow = probe.argv[-1]
+            uses.append(f"{field}.gate_evidence.functional.{flow}.recorded_at")
+        elif kind == "pr_review_result":
+            uses.append(f"{field}.gate_evidence.pr_reported.observed_at")
+        elif probe.verdict and probe.verdict[1]:
+            stage = probe.verdict[0]
+            role = f"MANUAL_EXTERNAL_{stage.upper()}_REVIEW"
+            uses.extend((f"{field}.last_transition", f"{field}.{stage}_review_stages.{role}.completed_at",
+                         f"file:.ai-review/{probe.item}/review-baselines/{role}/BASELINE.json:$.recorded_at"))
+    return [parity.parse_use("s2a", {"name": "utc-now", "where": where}) for where in uses]
+
+
+def clock_uses(result, uses):
+    """Allow only the observed call's clock values at the declared locations."""
+    started, ended = result["clock"]
+    eligible = []
+    for use in uses:
+        target = use["target"]
+        data = (result["files"].get(use["file"], {}).get("data") if target == "file" else result[target])
+        try:
+            value = json.loads(data)
+            for key in use["mode"][2:].split("."):
+                value = value[key]
+            if isinstance(value, str) and value.endswith("Z"):
+                stamp = datetime.datetime.fromisoformat(value).timestamp()
+                if started <= stamp <= ended:
+                    eligible.append(use)
+        except (ValueError, KeyError, TypeError):
+            continue
+    return eligible
+
+
+def normalize_basis(shadow, raw, normalized):
+    """Keep comparing the full basis, including its validated state digest.
+
+    A digest over a timestamp changes when the timestamp changes. Verify it
+    against the raw state before deriving the corresponding normalized digest.
+    """
+    if raw["stdout"] == b"" or shadow.STATE_PATH not in raw["files"]:
+        return
+    original = raw["files"][shadow.STATE_PATH].get("data")
+    projected = normalized["files"][shadow.STATE_PATH].get("data")
+    if original == projected:
+        return
+    body = shadow.read_json_text(raw["stdout"])
+    result = body.get("result") if isinstance(body, dict) else None
+    basis = result.get("basis") if isinstance(result, dict) else None
+    if not isinstance(basis, dict):
+        return
+    item = basis.get("work_item_id")
+
+    def state_identity(data):
+        state = json.loads(data)
+        obj = {"schema_version": state.get("schema_version"), "work_item_id": item,
+               "work_item": state["work_items"][item]}
+        return digest(json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode())
+
+    try:
+        raw_digest, projected_digest = state_identity(original), state_identity(projected)
+    except (ValueError, KeyError, TypeError):
+        return
+    if basis.get("state_identity") == raw_digest:
+        # Use parity's JSON byte spans so all other output bytes remain intact.
+        stdout = normalized["stdout"].decode()
+        nodes = parity._select(parity._json_spans(stdout)[0], ["result", "basis", "state_identity"])
+        if len(nodes) == 1:
+            _, start, end, _ = nodes[0]
+            normalized["stdout"] = (stdout[:start] + json.dumps(projected_digest) + stdout[end:]).encode()
+
+
+def normalize_floor(shadow, raw, normalized):
+    """Compare a newly recorded floor commit modulo its normalized UTC stamp."""
+    if "floor_commit" not in raw:
+        return
+    header, tree, blob = raw["floor_commit"]
+    output = shadow.read_json_text(raw["stdout"])
+    head, index = raw["git"]
+    if not isinstance(output, dict) or output.get("commit") != head.decode():
+        return
+    if normalized["files"][shadow.STATE_PATH]["data"] == raw["files"][shadow.STATE_PATH]["data"]:
+        return
+    path = shadow.STATE_PATH.encode()
+    projected_tree, projected_index = project_blob(tree, path, blob), project_blob(index, path, blob)
+    if projected_tree is None or projected_index is None:
+        return
+    normalized["git"] = (header + b"\0" + projected_tree, projected_index)
+    stdout = normalized["stdout"].decode()
+    nodes = parity._select(parity._json_spans(stdout)[0], ["commit"])
+    if len(nodes) == 1:
+        _, start, end, _ = nodes[0]
+        normalized["stdout"] = (stdout[:start] + '"<floor-commit>"' + stdout[end:]).encode()
+
+
+def project_blob(listing, path, blob):
+    """Replace the verified state blob while preserving Git entry metadata."""
+    rows = listing.split(b"\0")
+    for i, row in enumerate(rows):
+        metadata, _, name = row.partition(b"\t")
+        keys = metadata.split()
+        if name == path and blob in keys:
+            keys[keys.index(blob)] = b"<state-blob>"
+            rows[i] = b" ".join(keys) + b"\t" + path
+            return b"\0".join(rows)
+    return None
+
+
+def write_input(clone, rel, data):
+    path = clone / rel
+    if clone not in path.resolve().parents or path.is_symlink() or path.exists():
+        raise ValueError(f"{rel}: cannot create synthetic input inside the checkout")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("xb") as file:
+        file.write(data)
+
+
+@lru_cache(maxsize=None)
+def registered_pins(op):
+    """Eligible CLI recordings from the shared divergence register."""
+    pins = []
+    for defect in parity.load_register().values():
+        if defect["kind"] != "divergence" or defect.get("example"):
+            continue
+        for case_id in defect["cases"]:
+            directory = parity.CASES_DIR / case_id
+            spec = json.loads((directory / "case.json").read_text())
+            if op not in spec.get("argv", {}).get("rust", []):
+                continue
+            case = parity.Case(directory)
+            if case.divergence:
+                pins.append((case, parity.read_expected(case), parity.read_expected(case, case.expected_rust)))
+    return pins
+
+
+def file_signature(entry):
+    if entry is None:
+        return None
+    return tuple(entry.get(k) for k in ("type", "target", "unreadable", "exec", "data"))
+
+
+def difference_signature(py, rs):
+    """The pair of streams/exits and the exact asymmetric paths/contents.
+
+    Each full tree has already been compared; paths common to both results
+    may differ from the pin's fixture without matching away a new discrepancy.
+    """
+    prefix = tuple((r["stdout"], r["stderr"], r["exit_code"]) for r in (py, rs))
+    a, b = py["files"], rs["files"]
+    files = {}
+    for path in a.keys() | b.keys():
+        left, right = file_signature(a.get(path)), file_signature(b.get(path))
+        if left != right:
+            files[path] = (left, right)
+    deleted = (set(py["deleted"]) - set(rs["deleted"]), set(rs["deleted"]) - set(py["deleted"]))
+    return prefix, files, deleted
+
+
+def match_defect(shadow, op, py, rs):
+    if any(shadow.abnormal(res, side) for side, res in (("python", py), ("rust", rs))):
+        return None
+    if py["git"] != rs["git"] or any(
+        py["files"][p]["mode"] != rs["files"][p]["mode"]
+        for p in py["files"].keys() & rs["files"].keys()
+    ):
+        return None
+    for case, want_py, want_rs in registered_pins(op):
+        norm = [parity.normalize(case, res, res["root"])[0] for res in (want_py, want_rs, py, rs)]
+        if difference_signature(*norm[:2]) == difference_signature(*norm[2:]):
+            return case.defect, case.id
+    return None
+
+
 class WriteReplay:
-    def __init__(self, shadow, target, root, scripts, rust, sandbox, git, build):
+    def __init__(self, shadow, target, root, scripts, rust, sandbox, git, build, reference):
         self.shadow, self.root, self.scripts, self.rust = shadow, root, scripts, rust
-        self.sandbox, self.build = sandbox, build
+        self.sandbox, self.build, self.reference = sandbox, build, reference
         self.python_clone = shadow.make_clone(target, root, "python")
         self.rust_clone = shadow.make_clone(target, root, "rust")
+        origin = shadow._git_read(target, "remote", "get-url", "origin", check=False)
+        match = ORIGIN.fullmatch(origin.stdout.decode("utf-8", "replace").strip())
+        self.repository = match[1] if match else None
+        for clone in (self.python_clone, self.rust_clone):
+            shadow._git_write(clone, root, "config", "core.hooksPath", "/dev/null")
+            if self.repository:
+                shadow._git_write(clone, root, "remote", "set-url", "origin", f"https://github.com/{self.repository}.git")
         self.work = root / "repo"
         self.work.mkdir()
         self.home, self.tmp = root / "home", root / "tmp"
@@ -178,7 +515,7 @@ class WriteReplay:
         self.release = oracle.load_pin().tag.removeprefix("v")
         self.empty_states = []
 
-    def run_side(self, cmd, clone, stamp):
+    def run_side(self, cmd, clone, stamp, *, stdin=None):
         # Both processes see the same absolute repo path. Only their own
         # checkout, HOME and TMPDIR are writable. Git transport is local only.
         wrapped = [self.sandbox, "--die-with-parent", "--ro-bind", "/", "/", "--dev", "/dev",
@@ -189,49 +526,97 @@ class WriteReplay:
                "GIT_AUTHOR_NAME": "Shadow Replay", "GIT_AUTHOR_EMAIL": "shadow@example.invalid",
                "GIT_COMMITTER_NAME": "Shadow Replay", "GIT_COMMITTER_EMAIL": "shadow@example.invalid",
                "GIT_AUTHOR_DATE": stamp, "GIT_COMMITTER_DATE": stamp}
-        return self.shadow.run_one(wrapped, clone, self.home, self.tmp, extra_env=env)
+        return self.shadow.run_one(wrapped, clone, self.home, self.tmp, extra_env=env, stdin=stdin)
+
+    def prepare_verdict(self, probe, python, stamp, commit):
+        stage, two_stage = probe.verdict
+        result = self.run_side([python, "-B", "-c", PREP_VERDICT, str(self.scripts),
+                                probe.item, stage, str(two_stage), commit], self.python_clone, stamp)
+        if result["exit_code"] != 0:
+            raise self.shadow.ShadowError(f"{commit}: could not synthesize {stage} review for {probe.item}: "
+                                          + result["stderr"].decode("utf-8", "replace"))
+        prepared = json.loads(result["stdout"])
+        return prepared["payload"], {p: base64.b64decode(b) for p, b in prepared["files"].items()}
+
+    def execute(self, side, probe, clone, commit, python, stamp, payload, inputs):
+        shadow = self.shadow
+        shadow.checkout(clone, self.root, commit, force=True)
+        for path, data in inputs.items():
+            write_input(clone, path, data)
+        initial = snapshot(shadow, clone)
+        script_name = shadow.PROTOCOL_SCRIPT if probe.front_end == "protocol" else shadow.STATE_SCRIPT
+        script = self.scripts / Path(script_name).name
+        prog = "workflow state" if probe.front_end == "state" else str(script)
+        argv = [str(self.tmp / "shadow-input") if a == INPUT_ARG else a for a in probe.argv]
+        cmd = ([python, "-B", "-c", PYTHON_CLI, str(script), prog, *argv] if side == "python"
+               else [str(self.rust), probe.front_end, *argv])
+        if payload is not None:
+            cmd = [python, "-B", "-c", STAGE_INPUT, str(self.tmp / "shadow-input"), *cmd]
+        stdin = payload.encode() if payload is not None else None
+        started = int(time.time())
+        res = self.run_side(cmd, clone, stamp, stdin=stdin)
+        res["clock"] = (started, time.time())
+        files, git = snapshot(shadow, clone)
+        res.update(files=files, git=git, deleted=sorted(initial[0].keys() - files.keys()),
+                   repo=str(self.work), root=str(self.tmp))
+        if probe.op == "--commit-gate-policy-floor" and initial[1][0] != git[0] and shadow.STATE_PATH in files:
+            commit_body = shadow._git_read(clone, "cat-file", "commit", "HEAD").stdout.partition(b"\n")[2]
+            commit_tree = shadow._git_read(clone, "ls-tree", "-r", "-z", "HEAD").stdout
+            state_blob = shadow._git_read(clone, "hash-object", "--no-filters", shadow.STATE_PATH).stdout.strip()
+            res["floor_commit"] = (commit_body, commit_tree, state_blob)
+        return res, initial
 
     def replay(self, meta, state, items, python, ledger, diffs):
         shadow = self.shadow
         commit = meta["commit"]
         entries = shadow.work_items(state)
-        probes = list(plan(entries, items))
+        stamp = shadow._git_read(self.python_clone, "show", "-s", "--format=%cI", commit).stdout.decode().strip()
+        utc_stamp = datetime.datetime.fromisoformat(stamp).astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        probes = list(plan(entries, items, commit, utc_stamp, self.repository))
         if not probes:
             self.empty_states.append(commit)
-        stamp = shadow._git_read(self.python_clone, "show", "-s", "--format=%cI", commit).stdout.decode().strip()
         done = []
         for probe in probes:
-            before = None
-            results = []
-            for side, clone in (("python", self.python_clone), ("rust", self.rust_clone)):
-                shadow.checkout(clone, self.root, commit, force=True)
-                initial = snapshot(shadow, clone)
-                if before is not None and before != initial:
-                    raise shadow.ShadowError(f"{commit}: scratch trees differ before {probe.op}")
-                before = initial
-                script_name = shadow.PROTOCOL_SCRIPT if probe.front_end == "protocol" else shadow.STATE_SCRIPT
-                script = self.scripts / Path(script_name).name
-                prog = "workflow state" if probe.front_end == "state" else str(script)
-                cmd = ([python, "-B", "-c", PYTHON_CLI, str(script), prog, *probe.argv] if side == "python"
-                       else [str(self.rust), probe.front_end, *probe.argv])
-                res = self.run_side(cmd, clone, stamp)
-                files, git = snapshot(shadow, clone)
-                res.update(files=files, git=git, deleted=sorted(initial[0].keys() - files.keys()),
-                           repo=str(self.work), root=str(self.tmp))
-                results.append(res)
+            payload, inputs = probe.payload, {}
+            if probe.verdict:
+                shadow.checkout(self.python_clone, self.root, commit, force=True)
+                payload, inputs = self.prepare_verdict(probe, python, stamp, commit)
+            py, before = self.execute("python", probe, self.python_clone, commit, python, stamp, payload, inputs)
+            rs, before_rust = self.execute("rust", probe, self.rust_clone, commit, python, stamp, payload, inputs)
+            if before != before_rust:
+                raise shadow.ShadowError(f"{commit}: scratch trees differ before {probe.op}")
 
-            py, rs = results
-            cls, used, detail, classification = classify(shadow, py, rs, shadow.NORMALIZER_USES[probe.front_end])
+            uses = normalizer_uses(shadow, probe)
+            cls, used, detail, classification = classify(shadow, py, rs, uses)
+            evidence = {}
+            if cls == "DIFF":
+                defect = match_defect(shadow, probe.op, py, rs)
+                if defect:
+                    classification = f"defect:{defect[0]}"
+                    evidence["case"] = defect[1]
+                elif self.reference and shadow.cpython_key(meta["cpython"]) != shadow.REFERENCE_CPYTHON:
+                    ref, ref_before = self.execute("python", probe, self.python_clone, commit, self.reference,
+                                                   stamp, payload, inputs)
+                    ref_class, ref_used, _, _ = classify(shadow, ref, rs, uses)
+                    if before == ref_before and ref_class != "DIFF":
+                        classification = "python-version"
+                        evidence["reference"] = {
+                            "cpython": shadow.cpython_version(self.reference), "class": ref_class,
+                            "normalizers": ref_used, "exit": ref["exit_code"], "sha256": shadow._digests(ref),
+                            "tree_after": tree_digest(shadow, ref["files"], ref["git"]),
+                        }
             rec = shadow.make_record(meta, probe.front_end, probe.op, probe.argv, probe.item,
                                      entries[probe.item].get("phase"), py, rs, cls, used, detail)
             rec["write"] = {
                 "classification": classification,
                 "oracle_release": self.release,
                 "rust_binary_sha256": self.binary_digest,
-                "inputs": [],
+                "inputs": ([{"path": INPUT_ARG, "sha256": digest(payload.encode())}] if payload is not None else [])
+                          + [{"path": path, "sha256": digest(data)} for path, data in sorted(inputs.items())],
                 "tree_before": tree_digest(shadow, *before),
                 "tree_after": {side: tree_digest(shadow, res["files"], res["git"])
-                               for side, res in zip(("python", "rust"), results)},
+                               for side, res in (("python", py), ("rust", rs))},
+                **evidence,
             }
             done.append(shadow.append_record(ledger, diffs, rec, py, rs))
         return done
