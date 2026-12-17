@@ -101,6 +101,16 @@ def checkpoint_takeover(ctx):
     return "taken_over", {"claim": claim}, None
 
 
+def checkpoint_observe_start(ctx):
+    item, checkpoint = explicit_item(ctx), ctx.opts["--checkpoint"]
+    observed = ws.observe_checkpoint_start_release(ctx.repo_root, item, checkpoint)
+    if observed["claim_ref"] is not None:
+        observed["confirmation_sentence"] = ws.checkpoint_start_release_confirmation(
+            item, checkpoint, observed["claim_ref"]
+        )
+    return "observed", observed, None
+
+
 STEPS = (
     Step("impl", "entry-check", {"--work-item": Opt()}, entry_check),
     Step("checkpoint", "start", {"--work-item": Opt()}, start),
@@ -112,4 +122,7 @@ STEPS = (
         "--work-item": Opt(), "--checkpoint": Opt(required=True),
         "--authorization": Opt(), "--guard-release-authorization": Opt(),
     }, checkpoint_takeover),
+    Step("checkpoint", "observe-start", {
+        "--work-item": Opt(), "--checkpoint": Opt(required=True),
+    }, checkpoint_observe_start),
 )

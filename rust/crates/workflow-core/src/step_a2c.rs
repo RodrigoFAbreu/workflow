@@ -11,12 +11,15 @@ use crate::gate_policy_history::{assert_gate_policy_fields_unchanged_or_tightene
 use crate::git::{run_text, GitEnv};
 use crate::git_transitions::{committed_checkpoint_status, head_sha};
 use crate::git_transitions_5c_claims::write_worktree_identity;
-use crate::git_transitions_5d::{owner_mutation, release_checkpoint, OwnerWindow};
+use crate::git_transitions_5d::{
+    observe_checkpoint_start_release, owner_mutation, release_checkpoint, OwnerWindow,
+};
 use crate::git_transitions_5e_claims::{
     claim_checkpoint, ownership_evidence_of, resolve_checkpoint_ownership, take_over_claim,
 };
 use crate::git_transitions_5f::implementing_entry_status;
 use crate::ids::SystemIds;
+use crate::pure_state::authorization::checkpoint_start_release_confirmation;
 use crate::pure_state::checkpoint::select_next_checkpoint;
 use crate::pure_state::checkpoint_transitions::{
     complete_checkpoint, transition_checkpoint_in_progress, SystemPreFlight,
@@ -295,6 +298,36 @@ fn checkpoint_takeover(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
     })
 }
 
+fn checkpoint_observation(observed: &Value) -> Vec<(&'static str, Value)> {
+    ["kind", "claim", "claim_ref", "guard", "running"]
+        .into_iter()
+        .map(|key| (key, observed[key].clone()))
+        .collect()
+}
+
+fn checkpoint_observe_start(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
+    let item = explicit_item(ctx)?;
+    let checkpoint = ctx.opts.get("--checkpoint").expect("required option");
+    let observed =
+        observe_checkpoint_start_release(ctx.seams.git, &ctx.repo_root, &item, checkpoint)?;
+    let mut fields = checkpoint_observation(&observed);
+    if !observed["claim_ref"].is_null() {
+        fields.push((
+            "confirmation_sentence",
+            Value::from(checkpoint_start_release_confirmation(
+                &item,
+                &Value::from(checkpoint),
+                &observed["claim_ref"],
+            )),
+        ));
+    }
+    Ok(Done {
+        result: "observed",
+        fields,
+        commit: None,
+    })
+}
+
 /// The implementation lifecycle steps.
 pub static STEPS: &[StepDef] = &[
     StepDef {
@@ -335,5 +368,12 @@ pub static STEPS: &[StepDef] = &[
         ],
         item: true,
         run: checkpoint_takeover,
+    },
+    StepDef {
+        noun: "checkpoint",
+        verb: "observe-start",
+        options: &[Opt::any("--work-item"), Opt::required_any("--checkpoint")],
+        item: true,
+        run: checkpoint_observe_start,
     },
 ];
