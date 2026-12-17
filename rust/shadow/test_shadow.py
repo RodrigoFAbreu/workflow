@@ -1104,6 +1104,20 @@ class Runs(unittest.TestCase):
         self.assertIn("expected index head", report["integrity"]["problems"][0])
 
 
+class BacklogProbes(unittest.TestCase):
+    def test_selection_and_synthetic_arguments(self):
+        from shadow_writes import backlog_probes
+        probes = backlog_probes({"present": True, "next": "ready", "refusal": "idea"})
+        self.assertEqual([p.argv for p in probes], [
+            ("status",), ("next",), ("check",),
+            ("preflight-accept", "ready"), ("accept", "ready"),
+            ("accept", "ready", "--release", "1.0.0"),
+            ("preflight-accept", "idea"), ("accept", "idea"),
+            ("accept", "idea", "--release", "1.0.0"),
+            ("generate",), ("generate", "--replace")])
+        self.assertEqual(backlog_probes({"present": False}), [])
+
+
 class WriteRunRefusals(unittest.TestCase):
     def test_missing_dependencies_refuses_without_scratch_writes(self):
         with tempfile.TemporaryDirectory() as tmp:

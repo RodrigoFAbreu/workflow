@@ -244,3 +244,14 @@ The shadow unit suite exercises independent scratch writes, a planted
 tree-only difference, and a divergence matched against both registered
 recordings. Verdict preparation and the real frozen front ends are covered only
 by replay runs, not by unit tests.
+
+### S2b. Backlog replay
+
+For states with a declared backlog file, `run-writes` also synthesizes backlog
+`accept` and `generate` calls on independent historical checkouts. It selects
+the ready item and an idea when available, with and without a release, and
+runs generation with and without `--replace`. It also probes `status`, `next`,
+`check`, and preflight for selected items. Selection uses the frozen reference;
+the declared generator runs in the sandbox. Arguments and results are recorded
+as synthetic evidence. The summary counts states without a backlog and backlog
+operation rows, tree changes, and HEAD moves. These rows never advance a clock.
