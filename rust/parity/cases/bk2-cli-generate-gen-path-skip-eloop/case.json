@@ -1,0 +1,41 @@
+{
+  "id": "bk2-cli-generate-gen-path-skip-eloop",
+  "description": "cli generate gen path skip eloop",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "chmod +x b/gen; export PATH=\"$PWD/a:$PWD/b:$PATH\"\n\"$@\"\nrc=$?\n\nexit \"$rc\"",
+      "sh",
+      "{PYTHON}",
+      "-P",
+      "{PARITY}/tools/bk2/launch.py",
+      "{WF}/scripts/workflow_backlog.py",
+      "generate"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "chmod +x b/gen; export PATH=\"$PWD/a:$PWD/b:$PATH\"\n\"$@\"\nrc=$?\n\nexit \"$rc\"",
+      "sh",
+      "{RUST_TARGET}/workflow",
+      "backlog",
+      "generate"
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "Fixture\n",
+        "files": {
+          "tracked": "fixture\n"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+version: 1
+items:
+  - id: alpha
+    title: Alpha
+    order: 1
+    status: idea
+  - id: beta
+    title: Beta
+    order: 2
+    status: next
+    depends_on: [alpha]

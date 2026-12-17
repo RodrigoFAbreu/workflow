@@ -1,0 +1,23 @@
+{
+  "id": "bk2-file-publish-mode-regular",
+  "description": "file publish mode regular",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "kind": "function",
+  "function": {
+    "python": "parity_wrappers.bk2_file",
+    "rust_op": "bk2.file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "publish-mode",
+    "target"
+  ],
+  "kwargs": {},
+  "chmod": {
+    "target": "0o751"
+  }
+}
