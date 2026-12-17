@@ -118,6 +118,45 @@ class ParityCITest(unittest.TestCase):
         report = json.loads((args.reports / "check-1.json").read_text())
         self.assertEqual(report["summary"], {"PASS": len(self.cases)})
 
+    def test_timing_records_preserve_selection_and_verdict(self):
+        target = self.cases[0].dir.parent
+        args = SimpleNamespace(shard=(1, 1), jobs=1, target=target, reports=self.temp / "reports",
+                               manifest=self.temp / "manifest.json", bytecode_proof=False)
+        for case in self.cases:
+            parity.write_expected(case, parity.run_side(case, "python"))
+        manifest = {"source": self.source, "fingerprints": {self.fingerprint["id"]: self.fingerprint["fields"]},
+                    "stamps": {case.id: {"fingerprint": self.fingerprint["id"],
+                                         "digest": case_digest(case, "sha1")} for case in self.cases}}
+        args.manifest.write_text(json.dumps(manifest))
+        touched = {self.cases[0].id}
+        out = io.StringIO()
+        with (patch.dict(os.environ, {"PARITY_BYTECODE": "0"}),
+              patch.object(parity_ci.fingerprint, "probe", return_value=self.fingerprint),
+              contextlib.redirect_stdout(out)):
+            self.assertEqual(parity_ci.run_shard(args, self.cases, self.source, "sha1", touched, False), 0)
+        reports = parity_ci.read_reports(args.reports, 1, ("both", "check"), self.source)
+        self.assertEqual(set(reports["both", "1/1"][1]), touched)
+        self.assertEqual(set(reports["check", "1/1"][1]), {case.id for case in self.cases})
+        self.assertFalse(parity_ci.verify_verdict(
+            reports, self.cases, 1, manifest, "sha1", touched, False,
+            scripts_digest=self.fingerprint["fields"]["oracle_scripts"]))
+        records = [json.loads(line) for line in (args.reports / "timing-1.jsonl").read_text().splitlines()]
+        phases = [row for row in records if row["type"] == "phase"]
+        self.assertEqual([row["phase"] for row in phases],
+                         ["live_selection", "report_writing", "both", "report_writing", "check"])
+        for row in phases:
+            self.assertEqual(row["shard"], "1/1")
+            self.assertTrue(row["start_utc"].endswith("+00:00"))
+            self.assertTrue(row["end_utc"].endswith("+00:00"))
+            self.assertGreaterEqual(row["elapsed_seconds"], 0)
+        self.assertEqual([json.loads(line.removeprefix("parity-timing "))
+                          for line in out.getvalue().splitlines() if line.startswith("parity-timing ")], phases)
+        cases = [row for row in records if row["type"] == "case"]
+        self.assertEqual({row["case_id"] for row in cases if row["command"] == "both"}, touched)
+        self.assertEqual({row["case_id"] for row in cases if row["command"] == "check"},
+                         {case.id for case in self.cases})
+        self.assertTrue(all(isinstance(row["elapsed_ms"], int) and row["elapsed_ms"] >= 0 for row in cases))
+
     def reports(self, mode):
         statuses = dict.fromkeys((case.id for case in self.cases), "PASS")
         return {("both", "1/1"): ({

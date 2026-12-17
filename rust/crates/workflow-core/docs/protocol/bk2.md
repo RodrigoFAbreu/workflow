@@ -86,7 +86,8 @@ inspects generator availability and page replaceability. Freshness checking veri
 
 `accept` validates the proposed backlog bytes before taking the snapshots.
 It writes the backlog only if its bytes changed, then publishes the roadmap.
-`generate` snapshots both paths before page generation. Both commands restore the backlog first and then the roadmap, following Python’s rollback order.
+`generate` snapshots both paths before page generation. Both commands restore the backlog first and then the roadmap, following Python’s rollback order. A Rust unit test and the
+`tools/bk2/mutants.py` restore-order mutations pin that order; no parity case does.
 Snapshots capture bytes and permission bits. Equal bytes keep the existing
 file and restore its mode if necessary. A missing original page is restored by
 clearing the path. Temporary siblings use the `.backlog-` prefix and are
@@ -99,11 +100,27 @@ two snapshotted paths. A generator may change the backlog mode on success while
 retaining its bytes. The roadmap stamp hashes the bytes outside the marker line,
 and publication keeps the marker’s original LF or EOF terminator. The parity fixtures compare the resulting bytes and permission bits as well as output and exit status.
 
-The shared process runner omits filenames for resource errnos 11, 12, 23 and
-24, which commonly originate in the parent. Since Rust does not expose whether
-the child reported an error, a child-side error with one of these errnos can
-instead lose its filename. The shared `DIV-SPAWN-PARENT-FILENAME` record
-predates this narrowing and describes the former direction of the ambiguity.
+The shared process runner (`SystemGit`) starts a bare program name the way
+CPython's `subprocess` does. It tries each `PATH` entry in order, moves on after
+any exec error, and reports the first error other than ENOENT and ENOTDIR (else
+the last entry's). The cases `generate-gen-path-*` pin skipping an entry that
+fails with EACCES, ENOEXEC or ELOOP, and the first-error report.
+
+The runner omits filenames for resource errnos 11, 12, 23 and 24, which
+originate in the parent in Python's own reports. A child-side exec error with
+one of these errnos names the program in Python; Rust cannot tell the two apart.
+`DIV-SPAWN-PARENT-FILENAME` records that ambiguity for every caller, and
+`DIV-SPAWN-INHERITED-FDS` records that Rust leaves inherited descriptors 3 and
+above open in the child where Python closes them.
+
+Temporary names are drawn at random in both implementations. The seam fixes the
+draw for the cases, so the names and paths in error text are identical; this is
+not a divergence.
+
+SIGINT while the generator runs: Python restores both files and exits 130; Rust
+has no signal handler, so it ends at once. `DIV-NO-SIGNAL-HANDLERS` records it.
+The cases `generate-gen-sigint` and `accept-gen-sigint` have the generator send
+SIGINT to its parent, which makes the delivery deterministic.
 
 ## Registered divergences
 
@@ -113,13 +130,14 @@ predates this narrowing and describes the former direction of the ambiguity.
 | `DIV-LONE-SURROGATE` | `cli-declaration-surrogate` | The Rust JSON reader refuses a lone surrogate before declaration inspection. |
 | `DIV-NESTING` | `cli-declaration-nesting` | The Rust JSON reader returns its explicit depth refusal. |
 | `DIV-NONUTF8-ARGV` | `cli-nonutf8-argv` | Rust refuses the argument before parsing. |
-| `DIV-BK2-TEMP-RANDOM-SUFFIX` | No live case | Failed temporary-file creation exposes independently random suffixes in the absolute attempted paths. |
-| `DIV-BK2-SPAWN-CHILD-FILENAME` | `generator-child-spawn-error` | A child-side resource error loses the filename because the spawn API does not expose its origin. |
+| `DIV-SPAWN-PARENT-FILENAME` | `generator-child-spawn-error` | A child-side exec error with errno 11, 12, 23 or 24 loses the filename because the spawn API does not expose its origin. Shared with every `SystemGit` caller. |
+| `DIV-SPAWN-INHERITED-FDS` | `cli-generate-gen-inherited-fd` | Rust leaves inherited descriptors 3 and above open in the generator; Python closes them. Shared. |
+| `DIV-NO-SIGNAL-HANDLERS` | `cli-generate-gen-sigint`, `cli-accept-gen-sigint` | After SIGINT Python restores the files and exits 130 with `KeyboardInterrupt`; Rust exits 130 at once, leaving the accepted item `done`. Shared. |
 
 ## Evidence
 
-- 324 cases, including 239 CLI cases. `both` and `check` each report 318 PASS,
-  6 DIVERGED and 0 FAIL. The filesystem cases include publication modes, denied
+- 332 cases, including 247 CLI cases. `both` and `check` each report 323 PASS,
+  9 DIVERGED and 0 FAIL. The filesystem cases include publication modes, denied
   reads and directory creation, wrong entry types, and injected write,
   rename and temporary-cleanup failures.
 - CPython 3.14 monitoring covers 399 of 399 function body lines and 245 of

@@ -1,0 +1,17 @@
+{
+  "code": "NOT_COMMITTED",
+  "commit": null,
+  "evidence": {
+    "guard_held": true,
+    "journal_work_item_id": "wi",
+    "last_step": null,
+    "outcome": "NOT_COMMITTED",
+    "owner_token": "<TOKEN>",
+    "target_matches": true
+  },
+  "message": "a plan-approval transaction of 'wi' is already open (owner_token <TOKEN>, outcome NOT_COMMITTED); nothing was written. Recover it with gate evidence, then gate takeover and the user's literal",
+  "ok": false,
+  "refusal": "PlanApprovalTransactionInProgressError",
+  "state_changed": false,
+  "step": "gate approve"
+}

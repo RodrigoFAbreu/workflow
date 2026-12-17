@@ -1,0 +1,31 @@
+{
+  "id": "g1-implementation-guard-nonutf8-text",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "implementation-guard",
+      ".",
+      "wi",
+      "head\udcfe",
+      "",
+      "",
+      "base"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "implementation-guard",
+      ".",
+      "wi",
+      "head\udcfe",
+      "",
+      "",
+      "base"
+    ]
+  },
+  "cwd_tree": true,
+  "defect": "DIV-G1-NONUTF8-TEXT"
+}

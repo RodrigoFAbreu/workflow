@@ -352,6 +352,33 @@ def generator_cases():
         pre = "chmod +x plain-program" if label == "no-shebang" else ""
         cli("preflight-gen-" + label, "preflight-accept", "alpha", files=fixture, prelude=pre)
         cli("generate-gen-" + label, "generate", files=fixture, prelude=pre)
+    # PATH walk: CPython skips an entry whose exec fails with anything and tries the next one.
+    walk = files_for({"file": FILE, "generator": ["gen", "ok"]})
+    path = 'export PATH="$PWD/a:$PWD/b:$PATH"'
+    for label, first, setup in [
+        ("skip-eacces", GENERATOR, "chmod +x b/gen"),
+        ("skip-enoexec", "exit 97\n", "chmod +x a/gen b/gen"),
+        ("skip-eloop", {"symlink": "gen"}, "chmod +x b/gen"),
+    ]:
+        cli("generate-gen-path-" + label, "generate",
+            files=walk | {"a/gen": first, "b/gen": GENERATOR}, prelude=setup + "; " + path)
+    cli("generate-gen-path-first-error", "generate",
+        files=files_for({"file": FILE, "generator": ["gen", "ok"]}) | {"a/gen": "exit 97\n", "b/keep": ""},
+        prelude='chmod +x a/gen; export PATH="$PWD/a:$PWD/b"')
+    cli("generate-gen-path-all-missing", "generate",
+        files=walk | {"a/keep": "", "b/keep": ""}, prelude=path)
+    cli("generate-gen-inherited-fd", "generate",
+        files=files_for({"file": FILE, "generator": ["./fds.py"]}) | {
+            "fds.py": "#!/usr/bin/env python3\nimport os\nprint(sorted(os.listdir('/proc/self/fd')))\nraise SystemExit(4)\n"},
+        prelude="chmod +x fds.py; exec 7>/dev/null", defect="DIV-SPAWN-INHERITED-FDS")
+    for command in ("generate", "accept"):
+        args = [command] if command == "generate" else [command, "alpha"]
+        cli(command + "-gen-sigint", *args,
+            files=files_for({"file": FILE, "generator": ["./sigint.py"]}) | {
+                "sigint.py": "#!/usr/bin/env python3\nimport os, signal, time\nos.kill(os.getppid(), signal.SIGINT)\ntime.sleep(2)\n"},
+            prelude="chmod +x sigint.py; exec 3>&2 2>sigint-err.txt",
+            postlude="tail -n 1 sigint-err.txt >&3; : > sigint-err.txt",
+            defect="DIV-NO-SIGNAL-HANDLERS")
     function("generator", "timeout", ".", files=generator_files("no-page"), timeout=True)
     for label, page in {"fresh": stamp("body\n") + "\nbody\n", "no-lf": "body\n" + stamp("body\n"),
                        "missing": None, "unstamped": marker(), "no-stamp": "manual",
@@ -415,7 +442,7 @@ def divergence_cases():
     function("generator", "parent-spawn-error", ".", files=generator_files("no-page"),
              parent_spawn_error=True)
     function("generator", "child-spawn-error", ".", files=generator_files("no-page"),
-             child_spawn_error=True, defect="DIV-BK2-SPAWN-CHILD-FILENAME")
+             child_spawn_error=True, defect="DIV-SPAWN-PARENT-FILENAME")
     cli("nonutf8-argv", "accept", "alpha\udcff", files=files_for(), defect="DIV-NONUTF8-ARGV")
     cli("declaration-float", "status", files=files_for() | {
         CONFIG: '{"metadata":0.5,"backlog":{"file":"docs/backlog.yaml"}}',

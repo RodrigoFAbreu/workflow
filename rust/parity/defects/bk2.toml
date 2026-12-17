@@ -14,17 +14,15 @@ cases = ["bk2-cli-declaration-nesting"]
 id = "DIV-NONUTF8-ARGV"
 cases = ["bk2-cli-nonutf8-argv"]
 
+[[extend]]
+id = "DIV-NO-SIGNAL-HANDLERS"
+cases = ["bk2-cli-generate-gen-sigint", "bk2-cli-accept-gen-sigint"]
 
-[[defect]]
-id = "DIV-BK2-SPAWN-CHILD-FILENAME"
-kind = "divergence"
-description = "D-007: Rust spawn does not identify whether resource errnos arose in the parent or child. For errno 11, 12, 23 or 24 it omits the filename, including when a child exec error would name the program in Python."
-link = ""
+[[extend]]
+id = "DIV-SPAWN-PARENT-FILENAME"
 cases = ["bk2-generator-child-spawn-error"]
 
-[[defect]]
-id = "DIV-BK2-TEMP-RANDOM-SUFFIX"
-kind = "divergence"
-description = "D-005: When temporary-file creation fails, live Python and Rust errors expose independently generated random suffixes in the absolute attempted path. A deterministic seam pins the exception and full path with a fixed suffix; live runs cannot match the random names."
-link = ""
-cases = []
+[[extend]]
+id = "DIV-SPAWN-INHERITED-FDS"
+cases = ["bk2-cli-generate-gen-inherited-fd"]
+

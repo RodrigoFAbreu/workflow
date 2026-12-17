@@ -1,0 +1,23 @@
+{
+  "id": "g1-plan-preflight-nonutf8-id",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "plan-preflight",
+      "wi\udcfe",
+      "v0",
+      "."
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "plan-preflight",
+      "wi\udcfe",
+      "v0",
+      "."
+    ]
+  }
+}

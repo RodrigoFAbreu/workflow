@@ -1,0 +1,21 @@
+{
+  "code": "human_gate",
+  "commit": null,
+  "evidence": {
+    "mode": "human",
+    "policy_digest": "1773fb995c866397779b1c44ac3928bbd87d753582fa63047e58cf3c7aafac13",
+    "requirements": [
+      {
+        "detail": "plan_approval is a human gate; a person decides it",
+        "id": "human_gate",
+        "met": false
+      }
+    ],
+    "source": "file_tightened"
+  },
+  "message": "wi/plan: the plan_approval gate is not satisfiable by policy (mode 'human'); unmet: ['human_gate: plan_approval is a human gate; a person decides it']. Nothing was written",
+  "ok": false,
+  "refusal": "GateNotSatisfiableError",
+  "state_changed": false,
+  "step": "gate satisfy"
+}

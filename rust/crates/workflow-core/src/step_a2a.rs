@@ -90,7 +90,7 @@ pub(crate) fn check_governing_version(ctx: &Ctx<'_>) -> S<()> {
     Ok(())
 }
 
-fn feedback_fields(ctx: &Ctx<'_>) -> S<Option<Value>> {
+pub(crate) fn feedback_fields(ctx: &Ctx<'_>) -> S<Option<Value>> {
     Ok(read_review_feedback(&ctx.repo_root, &ctx.work_item_id)?
         .map(|text| parse_review_feedback_binding_fields(&text).to_value()))
 }
@@ -483,6 +483,10 @@ fn pending_own_approval(
 /// satisfy-gate's implementation stage: `/approve-review implementation` steps 0 to 2 and its
 /// implementation branch of step 6, with satisfy-gate's replaced points, under one lock.
 fn gate_satisfy(ctx: &mut Ctx<'_>) -> S<Done> {
+    // the plan stage is slice A2b2's plan-approval transaction
+    if ctx.opts.get(STAGE) == Some("plan") {
+        return crate::step_a2b2::gate_satisfy_plan(ctx);
+    }
     check_governing_version(ctx)?;
     let seams = ctx.seams;
     let root = ctx.repo_root.clone();
@@ -726,7 +730,7 @@ pub static STEPS: [StepDef; 6] = [
         verb: "satisfy",
         options: &[
             Opt::any(ITEM),
-            Opt::required(STAGE, &["implementation"]),
+            Opt::required(STAGE, &["plan", "implementation"]),
             Opt::repeated("--attribution"),
         ],
         item: true,

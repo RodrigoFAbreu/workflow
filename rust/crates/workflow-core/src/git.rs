@@ -25,6 +25,8 @@
 use std::collections::BTreeMap;
 use std::ffi::OsString;
 use std::io::{Read, Write};
+use std::os::unix::ffi::{OsStrExt, OsStringExt};
+use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::Mutex;
@@ -226,7 +228,8 @@ pub trait GitRunner {
 }
 
 /// Runs the real `git` found on `PATH` (or `program`, for tests that put a
-/// fake `git` elsewhere; Python's PATH lookup is what `Command` does too).
+/// fake `git` elsewhere). A bare name is looked up the way CPython's
+/// `subprocess` does it (`spawn_with_path_walk`), not by `Command`.
 #[derive(Debug, Default, Clone)]
 pub struct SystemGit {
     program: Option<PathBuf>,
@@ -243,24 +246,29 @@ impl SystemGit {
 impl GitRunner for SystemGit {
     fn run(&self, cmd: &GitCommand) -> Result<GitOutput, RunFailure> {
         let program = self.program.as_deref().unwrap_or(Path::new("git"));
-        let mut c = Command::new(program);
-        c.args(&cmd.args);
-        if let Some(cwd) = &cmd.cwd {
-            c.current_dir(cwd);
-        }
-        for k in &cmd.env_remove {
-            c.env_remove(k);
-        }
-        for (k, v) in &cmd.env_set {
-            c.env(k, v);
-        }
-        c.stdout(Stdio::piped()).stderr(Stdio::piped());
-        c.stdin(if cmd.stdin.is_some() {
-            Stdio::piped()
-        } else {
-            Stdio::inherit()
-        });
-        let mut child = c.spawn().map_err(|e| spawn_error(program, cmd, &e))?;
+        let build = |candidate: &Path| {
+            let mut c = Command::new(candidate);
+            // argv[0] stays the name the caller gave, as `subprocess` keeps it.
+            c.arg0(program);
+            c.args(&cmd.args);
+            if let Some(cwd) = &cmd.cwd {
+                c.current_dir(cwd);
+            }
+            for k in &cmd.env_remove {
+                c.env_remove(k);
+            }
+            for (k, v) in &cmd.env_set {
+                c.env(k, v);
+            }
+            c.stdout(Stdio::piped()).stderr(Stdio::piped());
+            c.stdin(if cmd.stdin.is_some() {
+                Stdio::piped()
+            } else {
+                Stdio::inherit()
+            });
+            c
+        };
+        let mut child = spawn_with_path_walk(program, cmd, build)?;
         let writer = cmd.stdin.clone().map(|data| {
             let mut stdin = child.stdin.take().expect("piped stdin");
             std::thread::spawn(move || {
@@ -318,6 +326,73 @@ impl GitRunner for SystemGit {
             stderr: err_t.join().unwrap_or_default(),
         })
     }
+}
+
+/// The directories CPython's `os.get_exec_path(env)` returns for the child's
+/// environment: the `PATH` the caller sets, else the inherited one, else
+/// `os.defpath`; an empty entry stays empty (the current directory).
+fn exec_path(cmd: &GitCommand) -> Vec<Vec<u8>> {
+    let value: Option<OsString> =
+        if let Some((_, v)) = cmd.env_set.iter().rev().find(|(k, _)| k == "PATH") {
+            Some(OsString::from(v.clone()))
+        } else if cmd.env_remove.iter().any(|k| k == "PATH") {
+            None
+        } else {
+            std::env::var_os("PATH")
+        };
+    let raw = value.map_or_else(|| b"/bin:/usr/bin".to_vec(), OsStringExt::into_vec);
+    raw.split(|b| *b == b':').map(<[u8]>::to_vec).collect()
+}
+
+/// Starts the child the way `subprocess.Popen` does. A name with a `/` is run
+/// as given. A bare name is tried against each `PATH` entry in order; as in
+/// `_posixsubprocess.fork_exec`, ENOENT and ENOTDIR move on to the next entry,
+/// any other errno is remembered (the first one) and the walk goes on, and
+/// when every entry fails the first remembered errno is reported (else the
+/// last entry's ENOENT or ENOTDIR). The error text names `program`.
+fn spawn_with_path_walk(
+    program: &Path,
+    cmd: &GitCommand,
+    build: impl Fn(&Path) -> Command,
+) -> Result<std::process::Child, RunFailure> {
+    let fail = |errno: i32| spawn_error(program, cmd, &std::io::Error::from_raw_os_error(errno));
+    if program.as_os_str().as_bytes().contains(&b'/') {
+        return build(program)
+            .spawn()
+            .map_err(|e| spawn_error(program, cmd, &e));
+    }
+    let mut first_other: Option<i32> = None;
+    let mut last = SpawnError::ENOENT;
+    for dir in exec_path(cmd) {
+        let mut joined = dir;
+        if joined.is_empty() {
+            joined.extend_from_slice(b".");
+        }
+        joined.push(b'/');
+        joined.extend_from_slice(program.as_os_str().as_bytes());
+        let candidate = PathBuf::from(OsString::from_vec(joined));
+        match build(&candidate).spawn() {
+            Ok(child) => return Ok(child),
+            Err(e) => {
+                let errno = e.raw_os_error().unwrap_or(SpawnError::ENOENT);
+                // Parent-side resource errors end the attempt (git.rs, spawn_error).
+                if matches!(errno, 11 | 12 | 23 | 24) {
+                    return Err(spawn_error(program, cmd, &e));
+                }
+                if let Some(cwd) = &cmd.cwd {
+                    // A failing chdir is the same for every entry and is reported as such.
+                    if std::fs::metadata(cwd.join(".")).is_err() {
+                        return Err(spawn_error(program, cmd, &e));
+                    }
+                }
+                last = errno;
+                if errno != SpawnError::ENOENT && errno != SpawnError::ENOTDIR {
+                    first_other.get_or_insert(errno);
+                }
+            }
+        }
+    }
+    Err(fail(first_other.unwrap_or(last)))
 }
 
 /// Mirrors `subprocess`: a failing `chdir` (missing, not a directory, no

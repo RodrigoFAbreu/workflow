@@ -1,0 +1,12 @@
+{
+  "code": "WRITE",
+  "commit": null,
+  "evidence": {
+    "commit": "d501182cfd0ec92dcb5c725bfe7529b7b8e165ab"
+  },
+  "message": "wi: the approval commit landed at d501182cfd0ec92dcb5c725bfe7529b7b8e165ab, but docs/ai-workflow/WORKFLOW_STATE.json changed since the transaction opened, so it is not overwritten; the journal stays open. Re-run gate takeover to retry, or apply wi's entry from the commit by hand first",
+  "ok": false,
+  "refusal": "PlanApprovalMaterializeDeferred",
+  "state_changed": false,
+  "step": "gate takeover"
+}
