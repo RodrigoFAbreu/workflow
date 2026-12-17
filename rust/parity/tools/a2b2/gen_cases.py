@@ -127,10 +127,16 @@ def json_of(argv, key):
             '\'import json,sys; v=json.load(sys.stdin).get("' + key + '"); print(v if v is not None else "")\')')
 
 
-#: Takeover with the literals read from `gate evidence` at run time (the tokens are random).
-LITERALS = ('L=' + json_of(EVIDENCE_STEP, "takeover_literal") + '; R=' + json_of(EVIDENCE_STEP, "guard_release_literal")
+#: A setup that did not do what the case needs stops the wrapper with SETUP-FAILED and exit 97.
+SETUP_FAILED = "SETUP-FAILED"
+FAIL = "{ echo %s >&2; exit 97; }" % SETUP_FAILED
+#: Takeover with the literals read from `gate evidence` at run time (the tokens are random); an
+#: empty takeover literal (no open journal) is a failed setup.
+LITERALS = ('L=' + json_of(EVIDENCE_STEP, "takeover_literal") + '; [ -n "$L" ] || ' + FAIL
+            + '; R=' + json_of(EVIDENCE_STEP, "guard_release_literal")
             + '; set -- "$@" --authorization "$L"; [ -n "$R" ] && set -- "$@" --guard-release "$R"; ')
-LITERAL_ONLY = 'L=' + json_of(EVIDENCE_STEP, "takeover_literal") + '; set -- "$@" --authorization "$L"; '
+LITERAL_ONLY = ('L=' + json_of(EVIDENCE_STEP, "takeover_literal") + '; [ -n "$L" ] || ' + FAIL
+                + '; set -- "$@" --authorization "$L"; ')
 DROP_LEASE = "rm -f " + RUNTIME + "/PLAN_APPROVAL_MUTATION.lease && "
 
 
@@ -472,8 +478,6 @@ def takeover_cases(g):
 #: The lifecycle states the amendment cases start from (slice A2b-ii's committed cases, before
 #: their `amendment request`): IMPLEMENTING with human gates, and with automatic ones.
 AM_BASES = {"am": "a2bii-req-implementing", "am-auto": "a2bii-req-auto"}
-SETUP_FAILED = "SETUP-FAILED"
-FAIL = "{ echo %s >&2; exit 97; }" % SETUP_FAILED
 CLAIMS = ".git/ai-workflow/checkpoint-claims"
 REGISTRY = "docs/ai-workflow/registry/wi-registry.json"
 #: The frozen scripts the plan-stage generator runs, copied in only while it runs (slice P7's
@@ -484,12 +488,12 @@ GENERATOR_SCRIPTS = ("prepare-ai-review.sh", "workflow_fingerprint.py", "workflo
 #: The generator's two clock reads, fixed as slice P9's recorder fixes them (`protocol_p9/record.py`,
 #: DATE_WRAPPER and TAR_WRAPPER): the `generated:` line of CHANGED_FILES.txt and the archive.
 CLOCK_SHIMS = (
-    'mkdir -p .git/am-bin && for t in date tar; do r=$(command -v $t) || exit 97; '
+    'mkdir -p .git/am-bin && for t in date tar; do r=$(command -v $t) || ' + FAIL + '; '
     '{ echo "#!/bin/sh"; case $t in '
     'date) echo "[ \\"\\$*\\" = \\"-u +%Y-%m-%dT%H:%M:%SZ\\" ] && { echo 2000-01-01T00:00:00Z; exit 0; }";; '
     'tar) echo "[ \\"\\$1\\" = -czf ] && { shift; exec $r --sort=name --mtime=@946684800 --owner=0 --group=0 '
     '--numeric-owner -I \\"gzip -n\\" -cf \\"\\$@\\"; }";; esac; echo "exec $r \\"\\$@\\""; } > .git/am-bin/$t '
-    '&& chmod +x .git/am-bin/$t || exit 97; done; PATH="$PWD/.git/am-bin:$PATH"; hash -r; ')
+    '&& chmod +x .git/am-bin/$t || ' + FAIL + '; done; PATH="$PWD/.git/am-bin:$PATH"; hash -r; ')
 #: The manifest without its `worktree_root:` line, the bundle id and the archive rewritten to
 #: match: slice P9b's `strip_worktree_root`, the mechanism every P9 fixture's bundle went through
 #: (the two sides run in temporary directories of their own; the frozen check admits the legacy
@@ -535,7 +539,7 @@ AM_SETUP = (
     "sed -i 's/\"plan_revision\": 1/\"plan_revision\": 2/' " + REGISTRY + " || " + FAIL + "; "
     + setup(["plan", "publish", "--work-item", "wi", "--plan-revision", "2"], work_item="w['plan_revision'] == 2")
     + "F=$({PYTHON} {PARITY}/oracle.py scripts-dir) || " + FAIL + "; mkdir -p scripts && for m in "
-    + " ".join(GENERATOR_SCRIPTS) + "; do cp \"$F/$m\" scripts/ || exit 97; done; "
+    + " ".join(GENERATOR_SCRIPTS) + "; do cp \"$F/$m\" scripts/ || " + FAIL + "; done; "
     "echo 'scripts/' >> .git/info/exclude; "
     + setup(["bundle", "generate", "--work-item", "wi", "--stage", "plan"], expect=3)
     + "N=$(grep -o \"manifest computes '[0-9a-f]*'\" .git/am-err | grep -o '[0-9a-f]\\{64\\}' | head -n 1); "
