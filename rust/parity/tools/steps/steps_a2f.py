@@ -67,10 +67,10 @@ def preview_policy(ctx):
 
 def adopt_policy(ctx):
     root, confirmation = ctx.repo_root, ctx.opts[CONFIRMATION]
-    preview = ws.gate_policy_adoption_preview(root)
     attribution = ctx.opts.get(ATTRIBUTION, [])
     if attribution:
         # The frozen writer's transaction and validator, with the step commit paragraph.
+        preview = ws.gate_policy_adoption_preview(root)
         gp.validate_gate_policy_confirmation(confirmation, preview["digest"])
         ws._assert_index_clean_apart_from_state(root)
         ws.state_transaction(root, lambda state: ws.record_gate_policy_adoption(
@@ -86,9 +86,11 @@ def adopt_policy(ctx):
         gp.clear_caches()
     else:
         commit = ws.adopt_gate_policy(root, confirmation=confirmation, now=ctx.now)
-    effective = gp.effective_policy(root, ws._load_json(root / ws.DEFAULT_STATE_PATH) or {})
+    state = ws._load_json(root / ws.DEFAULT_STATE_PATH) or {}
+    effective = gp.effective_policy(root, state)
+    adoption = state["gate_policy_adoption"]
     return "adopted", {
-        "commit_sha": commit, "digest": preview["digest"], "lowered": preview["lowered"],
+        "commit_sha": commit, "digest": adoption["sha256"], "lowered": adoption["lowered"],
         "effective_policy": effective["policy"], "source": effective["source"],
         "adoption_merge": effective["adoption_merge"],
     }, commit

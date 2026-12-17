@@ -1,0 +1,53 @@
+{
+  "archive_preview": {
+    "generated_at": "2026-12-12T00:00:00Z",
+    "kind": "retention-archive",
+    "mode": "dry-run",
+    "pull_request": {
+      "number": 7,
+      "url": "https://github.com/o/n/pull/7"
+    },
+    "repository": "o/n",
+    "result": {
+      "archived": false
+    },
+    "review_folder": {
+      "bytes": 18,
+      "entries": [
+        {
+          "bytes": 0,
+          "path": "feedback",
+          "type": "dir"
+        },
+        {
+          "bytes": 18,
+          "path": "feedback/feedback.md",
+          "type": "file"
+        }
+      ],
+      "files": 1,
+      "path": "<CWD>/.ai-review/wi"
+    },
+    "schema_version": 1,
+    "target": {
+      "archive": "<HOME>/.local/share/workflow-archive/n/wi.tar.zst",
+      "index": "<HOME>/.local/share/workflow-archive/n/index.jsonl",
+      "temporary": "<HOME>/.local/share/workflow-archive/n/.wi.partial"
+    },
+    "work_item_id": "wi",
+    "zstd": "/usr/bin/zstd"
+  },
+  "commit": null,
+  "mode": "archive_then_remove",
+  "ok": true,
+  "remove_preview": {
+    "code": "not_archived",
+    "message": "wi has no verified archive: the archive file and its line in index.jsonl is missing",
+    "next_step": "run `archive wi --apply` first; the engine never removes a folder without an archive"
+  },
+  "result": "preview",
+  "state_changed": false,
+  "step": "archive preview",
+  "work_item_id": "wi",
+  "work_item_source": "argument"
+}

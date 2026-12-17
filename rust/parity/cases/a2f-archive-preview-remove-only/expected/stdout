@@ -1,0 +1,60 @@
+{
+  "archive_preview": {
+    "code": "already_archived",
+    "message": "wi.tar.zst exists and index.jsonl has its line",
+    "next_step": "the item is archived; nothing to do"
+  },
+  "commit": null,
+  "mode": "remove_only",
+  "ok": true,
+  "remove_preview": {
+    "archive": {
+      "bytes": 147,
+      "indexed": true,
+      "path": "<HOME>/.local/share/workflow-archive/n/wi.tar.zst"
+    },
+    "generated_at": "2026-12-12T00:00:00Z",
+    "kind": "retention-remove",
+    "mode": "dry-run",
+    "pull_request": {
+      "number": 7,
+      "url": "https://github.com/o/n/pull/7"
+    },
+    "repository": "o/n",
+    "result": {
+      "removed": false
+    },
+    "review_folder": {
+      "bytes": 18,
+      "entries": [
+        {
+          "bytes": 0,
+          "path": "feedback",
+          "type": "dir"
+        },
+        {
+          "bytes": 18,
+          "path": "feedback/feedback.md",
+          "type": "file"
+        }
+      ],
+      "files": 1,
+      "path": "<CWD>/.ai-review/wi",
+      "state": "in_place"
+    },
+    "schema_version": 1,
+    "target": {
+      "removing": "<HOME>/.local/share/workflow-archive/n/.removing/wi"
+    },
+    "verify": {
+      "matches": true
+    },
+    "work_item_id": "wi",
+    "zstd": "/usr/bin/zstd"
+  },
+  "result": "preview",
+  "state_changed": false,
+  "step": "archive preview",
+  "work_item_id": "wi",
+  "work_item_source": "argument"
+}
