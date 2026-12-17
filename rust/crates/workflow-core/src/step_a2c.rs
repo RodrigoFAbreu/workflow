@@ -13,7 +13,7 @@ use crate::git_transitions::{committed_checkpoint_status, head_sha};
 use crate::git_transitions_5c_claims::write_worktree_identity;
 use crate::git_transitions_5d::{owner_mutation, release_checkpoint, OwnerWindow};
 use crate::git_transitions_5e_claims::{
-    claim_checkpoint, ownership_evidence_of, resolve_checkpoint_ownership,
+    claim_checkpoint, ownership_evidence_of, resolve_checkpoint_ownership, take_over_claim,
 };
 use crate::git_transitions_5f::implementing_entry_status;
 use crate::ids::SystemIds;
@@ -258,6 +258,43 @@ fn checkpoint_complete(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
     })
 }
 
+fn explicit_item(ctx: &Ctx<'_>) -> Result<Value, StepError> {
+    if ctx.opts.get("--work-item").is_none() {
+        return Err(refusal(
+            "WorkItemRequired",
+            "an explicit --work-item is required",
+        ));
+    }
+    Ok(Value::from(ctx.work_item_id.as_str()))
+}
+
+fn option_value(ctx: &Ctx<'_>, name: &str) -> Value {
+    ctx.opts.get(name).map_or(Value::Null, Value::from)
+}
+
+fn checkpoint_takeover(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
+    let item = explicit_item(ctx)?;
+    let checkpoint = ctx.opts.get("--checkpoint").expect("required option");
+    let claim = take_over_claim(
+        ctx.seams.git,
+        ctx.seams.temp,
+        &SystemIds,
+        &ctx.repo_root,
+        &item,
+        checkpoint,
+        &ctx.now,
+        &option_value(ctx, "--authorization"),
+        None,
+        &option_value(ctx, "--guard-release-authorization"),
+    )
+    .map_err(claim_error)?;
+    Ok(Done {
+        result: "taken_over",
+        fields: vec![("claim", claim)],
+        commit: None,
+    })
+}
+
 /// The implementation lifecycle steps.
 pub static STEPS: &[StepDef] = &[
     StepDef {
@@ -286,5 +323,17 @@ pub static STEPS: &[StepDef] = &[
         ],
         item: true,
         run: checkpoint_complete,
+    },
+    StepDef {
+        noun: "checkpoint",
+        verb: "takeover",
+        options: &[
+            Opt::any("--work-item"),
+            Opt::required_any("--checkpoint"),
+            Opt::any("--authorization"),
+            Opt::any("--guard-release-authorization"),
+        ],
+        item: true,
+        run: checkpoint_takeover,
     },
 ];

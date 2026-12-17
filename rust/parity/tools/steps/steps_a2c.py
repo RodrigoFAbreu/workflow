@@ -80,6 +80,27 @@ def checkpoint_complete(ctx):
     }, sha
 
 
+def explicit_item(ctx):
+    if "--work-item" not in ctx.opts:
+        raise Refusal("WorkItemRequired", "an explicit --work-item is required")
+    return ctx.work_item_id
+
+
+def checkpoint_takeover(ctx):
+    item = explicit_item(ctx)
+    try:
+        claim = ws.take_over_claim(
+            ctx.repo_root, item, ctx.opts["--checkpoint"], now=ctx.now,
+            user_authorization=ctx.opts.get("--authorization"),
+            guard_release_authorization=ctx.opts.get("--guard-release-authorization"),
+        )
+    except ws.LifecycleRefusalError as exc:
+        if exc.evidence is not None:
+            raise Refusal(type(exc).__name__, str(exc), getattr(exc, "code", None), exc.evidence) from exc
+        raise
+    return "taken_over", {"claim": claim}, None
+
+
 STEPS = (
     Step("impl", "entry-check", {"--work-item": Opt()}, entry_check),
     Step("checkpoint", "start", {"--work-item": Opt()}, start),
@@ -87,4 +108,8 @@ STEPS = (
         "--work-item": Opt(), "--checkpoint": Opt(required=True), "--owner-token": Opt(required=True),
         "--stage-path": Opt(repeat=True), "--attribution": Opt(repeat=True),
     }, checkpoint_complete),
+    Step("checkpoint", "takeover", {
+        "--work-item": Opt(), "--checkpoint": Opt(required=True),
+        "--authorization": Opt(), "--guard-release-authorization": Opt(),
+    }, checkpoint_takeover),
 )
