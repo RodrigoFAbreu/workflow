@@ -266,6 +266,7 @@ pub fn steps() -> Vec<&'static StepDef> {
         .iter()
         .chain(crate::step_a2b::STEPS.iter())
         .chain(crate::step_a2bii::STEPS.iter())
+        .chain(crate::step_a2b2::STEPS.iter())
         .collect()
 }
 

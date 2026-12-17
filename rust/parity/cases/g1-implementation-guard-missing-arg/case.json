@@ -1,0 +1,21 @@
+{
+  "id": "g1-implementation-guard-missing-arg",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "implementation-guard",
+      ".",
+      "wi"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "implementation-guard",
+      ".",
+      "wi"
+    ]
+  }
+}

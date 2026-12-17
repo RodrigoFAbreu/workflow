@@ -5,6 +5,8 @@
 #   changes       Selects affected crates and their dependents.
 #   checks        Runs fmt, clippy, tests, the parity, coverage ledger and
 #                 shadow harness unit tests, and recording manifest validation.
+#                 The private trailer corpus is not run here: it has its own
+#                 workflow, trailer-corpus.yml (docs/rust-port/GOLDENS.md).
 #   parity-shim   Builds once and uploads the binaries needed by the cases.
 #   parity        Two duration-weighted LPT shards. Each checks its whole
 #                 slice against the recordings and runs live both for cases
@@ -131,6 +133,8 @@ jobs:
         working-directory: rust
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       # The parity harness and the regenerate-and-compare table tests run the
       # frozen Python: its version is the reference the cases were recorded with.
       - uses: actions/setup-python@v5

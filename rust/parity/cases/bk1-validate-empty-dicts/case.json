@@ -1,0 +1,22 @@
+{
+  "id": "bk1-validate-empty-dicts",
+  "kind": "function",
+  "description": "empty dicts",
+  "function": {
+    "python": "parity_wrappers.bk1_validate",
+    "rust_op": "bk1.validate",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {},
+    {}
+  ],
+  "kwargs": {
+    "attributes": true
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

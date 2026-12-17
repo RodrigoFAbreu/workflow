@@ -1,0 +1,23 @@
+{
+  "id": "bk1-path-lstat-permission",
+  "kind": "function",
+  "description": "lstat permission",
+  "function": {
+    "python": "parity_wrappers.bk1_path",
+    "rust_op": "bk1.path",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "docs/items/Real.md"
+  ],
+  "kwargs": {},
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "docs": "0o000"
+  }
+}

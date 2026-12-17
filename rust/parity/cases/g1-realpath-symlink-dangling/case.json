@@ -1,0 +1,22 @@
+{
+  "id": "g1-realpath-symlink-dangling",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "realpath",
+      ".",
+      "alias/tail"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "realpath",
+      ".",
+      "alias/tail"
+    ]
+  },
+  "cwd_tree": true
+}

@@ -1,0 +1,37 @@
+{
+  "id": "bk1-select-next-tie",
+  "kind": "function",
+  "description": "next tie",
+  "function": {
+    "python": "parity_wrappers.bk1_select",
+    "rust_op": "bk1.select",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "version": 1,
+      "items": [
+        {
+          "id": "b",
+          "title": "Item b",
+          "order": 2,
+          "status": "next"
+        },
+        {
+          "id": "a",
+          "title": "Item a",
+          "order": 2,
+          "status": "next"
+        }
+      ]
+    }
+  ],
+  "kwargs": {
+    "attributes": false
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

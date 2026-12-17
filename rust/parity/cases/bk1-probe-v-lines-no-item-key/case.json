@@ -1,0 +1,32 @@
+{
+  "id": "bk1-probe-v-lines-no-item-key",
+  "kind": "function",
+  "description": "bk1-probe-v-lines-no-item-key",
+  "function": {
+    "python": "parity_wrappers.bk1_validate",
+    "rust_op": "bk1.validate",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "version": 1,
+      "items": [
+        {
+          "id": "A",
+          "title": "T",
+          "status": "next",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "version": 1
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
