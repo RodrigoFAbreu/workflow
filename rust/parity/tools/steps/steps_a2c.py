@@ -119,6 +119,33 @@ def checkpoint_release_start(ctx):
     return "released", {**observed, "released": True}, None
 
 
+def stage_whole_state(ctx):
+    ws._run(["git", "add", "--", ws.DEFAULT_STATE_PATH.as_posix()], cwd=ctx.repo_root)
+
+
+def item_trailer(ctx):
+    return f"Workflow-Work-Item: {ctx.work_item_id}"
+
+
+def enter_self_review(ctx):
+    root, item, reg = ctx.repo_root, ctx.work_item_id, registry(ctx)
+    transitioned = False
+
+    def enter(state):
+        nonlocal transitioned
+        updated = ws.enter_self_reviewing_implementation(state, item, reg, now=ctx.now)
+        transitioned = updated is not state
+        return updated
+
+    ws.state_transaction(root, enter)
+    sha = None
+    if transitioned:
+        stage_whole_state(ctx)
+        sha = commit(ctx, f"chore(workflow): impl enter-self-review {item}", [item_trailer(ctx)])
+        ws.assert_gate_policy_fields_unchanged_or_tightened(root, sha)
+    return ("entered" if sha else "noop"), {"transitioned": transitioned}, sha
+
+
 STEPS = (
     Step("impl", "entry-check", {"--work-item": Opt()}, entry_check),
     Step("checkpoint", "start", {"--work-item": Opt()}, start),
@@ -136,4 +163,7 @@ STEPS = (
     Step("checkpoint", "release-start", {
         "--work-item": Opt(), "--checkpoint": Opt(required=True), "--confirmation": Opt(),
     }, checkpoint_release_start),
+    Step("impl", "enter-self-review", {
+        "--work-item": Opt(), "--attribution": Opt(repeat=True),
+    }, enter_self_review),
 )

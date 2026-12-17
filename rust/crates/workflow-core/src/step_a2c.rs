@@ -9,6 +9,7 @@ use crate::constants::{
 use crate::errors::{is_workflow_class, Attr, WorkflowError};
 use crate::gate_policy_history::{assert_gate_policy_fields_unchanged_or_tightened, Gp};
 use crate::git::{run_text, GitEnv};
+use crate::git_state::read_json_at_commit_or_empty;
 use crate::git_transitions::{committed_checkpoint_status, head_sha};
 use crate::git_transitions_5c_claims::write_worktree_identity;
 use crate::git_transitions_5d::{
@@ -23,12 +24,13 @@ use crate::ids::SystemIds;
 use crate::pure_state::authorization::checkpoint_start_release_confirmation;
 use crate::pure_state::checkpoint::select_next_checkpoint;
 use crate::pure_state::checkpoint_transitions::{
-    complete_checkpoint, transition_checkpoint_in_progress, SystemPreFlight,
+    complete_checkpoint, enter_self_reviewing_implementation, transition_checkpoint_in_progress,
+    SystemPreFlight,
 };
 use crate::pyfmt::ops::py_subscript;
 use crate::state_reader::load_json;
 use crate::step_cli::{refusal, refusal_with, Ctx, Done, Opt, StepDef, StepError};
-use crate::step_txn::{commit_argv, with_locks};
+use crate::step_txn::{commit_argv, pending_field_set, with_locks, Txn};
 use crate::wferr::Error;
 
 fn entry_check(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
@@ -352,6 +354,79 @@ fn checkpoint_release_start(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
     })
 }
 
+fn stage_whole_state(txn: &Txn<'_>) -> Result<(), Error> {
+    run_text(
+        txn.git,
+        &["git", "add", "--", DEFAULT_STATE_PATH],
+        &txn.repo_root,
+        GitEnv::Inherit,
+    )?;
+    Ok(())
+}
+
+fn item_trailer(ctx: &Ctx<'_>) -> String {
+    format!("Workflow-Work-Item: {}", ctx.work_item_id)
+}
+
+fn enter_self_review(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
+    let (git, temp, root, id) = (
+        ctx.seams.git,
+        ctx.seams.temp,
+        &ctx.repo_root,
+        &ctx.work_item_id,
+    );
+    let registry = registry(ctx)?;
+    with_locks(git, temp, root, None, |txn| {
+        let mut transitioned = false;
+        let mut pending = false;
+        txn.publish_for_commit(|state| {
+            let entered = enter_self_reviewing_implementation(state, id, &registry, &ctx.now)?;
+            transitioned = matches!(entered, std::borrow::Cow::Owned(_));
+            if !transitioned {
+                let committed =
+                    read_json_at_commit_or_empty(git, root, "HEAD", DEFAULT_STATE_PATH)?;
+                let head_item = &committed["work_items"][id];
+                let working = &state["work_items"][id];
+                if head_item["phase"] == "IMPLEMENTING"
+                    && pending_field_set(
+                        Some(head_item),
+                        working,
+                        &["phase", "state_revision", "last_transition"],
+                        &["phase", "state_revision"],
+                    )
+                {
+                    let clock = py_subscript(working, "last_transition")?
+                        .as_str()
+                        .unwrap_or_default();
+                    pending =
+                        enter_self_reviewing_implementation(&committed, id, &registry, clock)?
+                            ["work_items"][id]
+                            == *working;
+                }
+            }
+            Ok(entered.into_owned())
+        })?;
+        let commit = if transitioned || pending {
+            stage_whole_state(txn)?;
+            let argv = commit_argv(
+                &format!("chore(workflow): impl enter-self-review {id}"),
+                &ctx.opts.all("--attribution"),
+                &[item_trailer(ctx)],
+            );
+            let commit = txn.commit(&argv)?;
+            gate_policy(ctx, &commit)?;
+            Some(commit)
+        } else {
+            None
+        };
+        Ok(Done {
+            result: if commit.is_some() { "entered" } else { "noop" },
+            fields: vec![("transitioned", Value::Bool(transitioned))],
+            commit,
+        })
+    })
+}
+
 /// The implementation lifecycle steps.
 pub static STEPS: &[StepDef] = &[
     StepDef {
@@ -410,5 +485,12 @@ pub static STEPS: &[StepDef] = &[
         ],
         item: true,
         run: checkpoint_release_start,
+    },
+    StepDef {
+        noun: "impl",
+        verb: "enter-self-review",
+        options: &[Opt::any("--work-item"), Opt::repeated("--attribution")],
+        item: true,
+        run: enter_self_review,
     },
 ];
