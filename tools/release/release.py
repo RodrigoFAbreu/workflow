@@ -458,10 +458,25 @@ def cmd_check_pending(args) -> int:
 def cmd_build(args) -> int:
     commit = resolve_commit(args.repo, args.commit)
     out = Path(args.out)
+    if args.native_source_commit is not None:
+        if args.native_binary is None:
+            raise ReleaseError("--native-source-commit needs --native-binary")
+        if not re.fullmatch(r"[0-9a-f]{40}", args.native_source_commit):
+            raise ReleaseError("--native-source-commit is not a 40-digit commit id")
     with tempfile.TemporaryDirectory(prefix="workflow-build-") as tmp:
         scratch = Path(tmp)
         source = package.stage(args.repo, commit, scratch / "release")
+        native = None
+        written: list[bytes] = []
+        if args.native_binary is not None:
+            native = package.add_native(
+                source, args.native_binary,
+                forbidden_paths=[args.repo.resolve(), Path(os.environ.get(
+                    "CARGO_HOME") or os.path.expanduser("~/.cargo"))],
+                written=written)
         built = package.build(source, out)
+        if written and built.manifest.read_bytes() != written[0]:
+            raise ReleaseError("the packaged manifest is not the one add_native wrote")
         package.build(source, scratch / "again")
         for name in package.asset_names(built.version):
             if package.file_sha256(out / name) != package.file_sha256(scratch / "again" / name):
@@ -478,6 +493,11 @@ def cmd_build(args) -> int:
     print(f"tar_sha256={built.tar_sha256}")
     print(f"archive_sha256={built.archive_sha256}")
     print(f"manifest_sha256={built.manifest_sha256}")
+    if native is not None:
+        print(f"native={native['target_path']} {package.NATIVE_PLATFORM} "
+              f"sha256={native['sha256']} size={native['size']}")
+        if args.native_source_commit is not None:
+            print(f"native_source_commit={args.native_source_commit}")
     return EXIT_OK
 
 
@@ -922,6 +942,13 @@ def _parser() -> argparse.ArgumentParser:
     p = sub.add_parser("build")
     p.add_argument("--commit", required=True)
     p.add_argument("--out", required=True, type=Path)
+    p.add_argument("--native-binary", type=Path,
+                   help="opt in: stage this linux-x86_64 `workflow` build (cargo build --locked "
+                        "--release, WORKFLOW_RELEASE_VERSION set to the release) as "
+                        "scripts/workflow")
+    p.add_argument("--native-source-commit",
+                   help="the commit the --native-binary was built from; printed on the "
+                        "build's output (the manifest does not record it)")
     p.set_defaults(func=cmd_build)
 
     p = sub.add_parser("check-immutable")

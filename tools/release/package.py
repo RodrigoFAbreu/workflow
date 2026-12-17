@@ -30,12 +30,17 @@ import hashlib
 import io
 import json
 import os
+import platform
 import re
+import resource
 import shutil
+import signal
 import struct
 import subprocess
+import sys
 import tarfile
 import tempfile
+import time
 import zlib
 from collections.abc import Iterable
 from dataclasses import dataclass
@@ -315,6 +320,244 @@ def check_release_constant(release_dir: Path) -> None:
         raise PackageError(
             f"{location} states WORKFLOW_RELEASE = {found[0]!r}, but the manifest version is "
             f"{version!r}: set both to the release being built")
+
+
+# -- the native executable (opt-in) ------------------------------------------------
+
+#: The native `workflow` executable a release may carry (A3a). Opt-in:
+#: `add_native` stages it into a staged release at build time, and a build
+#: without it is unchanged.
+NATIVE_TARGET = "scripts/workflow"
+NATIVE_LOCATION = f"payload/{NATIVE_TARGET}"
+#: The one platform a native executable is built for and staged on (`Q1`).
+NATIVE_PLATFORM = "linux-x86_64"
+NATIVE_RULE = r"^scripts/workflow$"
+NATIVE_RATIONALE = (
+    "The native workflow executable for linux-x86_64. Its protocol describe output is "
+    "byte-equal to the describe output of this release's scripts/workflow_protocol.py.")
+NATIVE_DESCRIBE_TIMEOUT = 60
+#: The most a describe run may print, in bytes.
+NATIVE_DESCRIBE_MAX_OUTPUT = 1 << 20
+_ELF_MACHINE_X86_64 = 62
+#: A path shorter than this is too generic to look for inside a binary.
+_MIN_PATH_LENGTH = 4
+
+
+def host_platform() -> str:
+    """The build host as `<system>-<machine>`, lower case (`linux-x86_64`)."""
+    machine = platform.machine().lower()
+    return f"{platform.system().lower()}-{'x86_64' if machine == 'amd64' else machine}"
+
+
+def elf_platform(data: bytes) -> str | None:
+    """`linux-x86_64` for a 64-bit little-endian x86-64 ELF executable whose
+    OS ABI is System V or Linux, else None."""
+    if len(data) < 64 or data[:4] != b"\x7fELF":
+        return None
+    if data[4] != 2 or data[5] != 1 or data[7] not in (0, 3):
+        return None
+    e_type, e_machine = struct.unpack_from("<HH", data, 16)
+    if e_type not in (2, 3) or e_machine != _ELF_MACHINE_X86_64:
+        return None
+    return NATIVE_PLATFORM
+
+
+def _describe_output(argv: list[str], what: str, cwd: Path) -> bytes:
+    """Run `argv` in `cwd` and return its stdout.
+
+    The run has no stdin, a minimal environment and its own session; the
+    whole process group is killed on a timeout and when the run returns. The
+    output goes to a file whose size is capped.
+    """
+    env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LC_ALL": "C",
+           "PYTHONDONTWRITEBYTECODE": "1"}
+    cap = NATIVE_DESCRIBE_MAX_OUTPUT
+
+    def limit_output():
+        resource.setrlimit(resource.RLIMIT_FSIZE, (cap + 1, cap + 1))
+
+    with tempfile.TemporaryDirectory(prefix="workflow-describe-out-") as tmp:
+        out_path, err_path = Path(tmp) / "stdout", Path(tmp) / "stderr"
+        with out_path.open("wb") as sink, err_path.open("wb") as errors:
+            try:
+                proc = subprocess.Popen(argv, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
+                                        stdout=sink, stderr=errors, start_new_session=True,
+                                        preexec_fn=limit_output)
+            except OSError as exc:
+                raise PackageError(f"cannot run {what}: {exc}") from exc
+            try:
+                deadline = time.monotonic() + NATIVE_DESCRIBE_TIMEOUT
+                # Wait without reaping, so the group is killed while its id is ours.
+                while True:
+                    if os.waitid(os.P_PID, proc.pid,
+                                 os.WEXITED | os.WNOHANG | os.WNOWAIT) is not None:
+                        break
+                    if time.monotonic() >= deadline:
+                        raise PackageError(f"{what} did not finish within "
+                                           f"{NATIVE_DESCRIBE_TIMEOUT} s")
+                    time.sleep(0.01)
+            finally:
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except OSError:
+                    pass
+                proc.wait()
+        if out_path.stat().st_size > cap:
+            raise PackageError(f"{what} printed more than {cap} bytes")
+        if proc.returncode != 0:
+            with err_path.open("rb") as handle:
+                text = handle.read(200).decode("utf-8", "replace").strip()
+            raise PackageError(f"{what} exited {proc.returncode}" + (f": {text}" if text else ""))
+        return out_path.read_bytes()
+
+
+def native_describe(data: bytes, work: Path) -> bytes:
+    """`protocol describe` stdout of the executable `data`. The run uses a
+    private copy in a fresh directory `work`, with an empty directory as cwd."""
+    work.mkdir()
+    copy = work / "workflow"
+    copy.write_bytes(data)
+    copy.chmod(EXECUTABLE_MODE)
+    cwd = work / "cwd"
+    cwd.mkdir()
+    return _describe_output([str(copy), "protocol", "describe"],
+                            f"{NATIVE_TARGET} protocol describe", cwd)
+
+
+def python_describe(release_dir: Path, work: Path) -> bytes:
+    """`workflow_protocol.py describe` stdout of the release at `release_dir`,
+    run from a private copy of its `scripts` directory under `work`."""
+    work.mkdir()
+    scripts = work / "scripts"
+    shutil.copytree(Path(release_dir) / "payload" / "scripts", scripts, symlinks=False)
+    cwd = work / "cwd"
+    cwd.mkdir()
+    return _describe_output(
+        [sys.executable, "-I", "-B", str(scripts / "workflow_protocol.py"), "describe"],
+        "scripts/workflow_protocol.py describe", cwd)
+
+
+def _describe_release(body: bytes, what: str) -> str:
+    try:
+        release = json.loads(body)["result"]["workflow_release"]
+    except (ValueError, KeyError, TypeError) as exc:
+        raise PackageError(f"{what} printed no workflow_release: {exc}") from exc
+    if not isinstance(release, str):
+        raise PackageError(f"{what} printed no workflow_release")
+    return release
+
+
+def native_release(binary: Path) -> str:
+    """The release `binary protocol describe` reports, run in an empty directory."""
+    with tempfile.TemporaryDirectory(prefix="workflow-describe-") as tmp:
+        body = native_describe(Path(binary).read_bytes(), Path(tmp) / "native")
+    return _describe_release(body, f"{NATIVE_TARGET} protocol describe")
+
+
+def _manifest_text(manifest: dict) -> bytes:
+    return (json.dumps(manifest, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+
+
+def add_native(release_dir: Path, binary: Path, *, host: str | None = None,
+               forbidden_paths: Iterable[Path] = (),
+               written: list | None = None) -> dict:
+    """Stage the native `workflow` executable into the staged release at
+    `release_dir` and return its new manifest record.
+
+    Refuses unless the build host and the executable are both linux-x86_64,
+    the release ships `scripts/workflow_protocol.py` whose `WORKFLOW_RELEASE`
+    names the manifest version, the release has no `scripts/workflow` yet, and
+    the executable's `protocol describe` output is byte-equal to the release's
+    own `workflow_protocol.py describe` (a different `workflow_release` is
+    reported as such). The executable and the describe runs stay outside
+    `release_dir`, and the executable must not contain any of
+    `forbidden_paths`, as an absolute path. When `written` is a list, the
+    manifest bytes written are appended to it.
+    The executable goes to `payload/scripts/workflow` with mode 0755; the
+    manifest gains a `distribution` record (`executable: true`) in
+    `target_path` order and its counts follow. Nothing changes on a refusal.
+    """
+    root = Path(release_dir)
+    host = host_platform() if host is None else host
+    if host != NATIVE_PLATFORM:
+        raise PackageError(f"the native {NATIVE_TARGET} is staged only on a {NATIVE_PLATFORM} "
+                           f"build host, this one is {host}")
+    verify_release(root)
+    manifest_bytes = (root / MANIFEST_NAME).read_bytes()
+    manifest = load_manifest(root)
+    version = manifest_version(manifest)
+    records = manifest_records(manifest)
+    targets = {record["target_path"] for record in records.values()}
+    if RELEASE_CONSTANT_TARGET not in targets:
+        raise PackageError(f"release {version} ships no {RELEASE_CONSTANT_TARGET}, so it cannot "
+                           f"carry the native {NATIVE_TARGET}")
+    check_release_constant(root)
+    if NATIVE_TARGET in targets or NATIVE_LOCATION in records:
+        raise PackageError(f"release {version} already lists {NATIVE_TARGET}")
+    keys = [r.get("target_path") for r in manifest["artifacts"]]
+    if keys != sorted(keys):
+        raise PackageError(f"{MANIFEST_NAME} artifacts are not in target_path order")
+    if _manifest_text(manifest) != manifest_bytes:
+        raise PackageError(f"{MANIFEST_NAME} is not in its canonical layout, so it cannot be "
+                           f"rewritten unchanged apart from the native record")
+    counts = manifest.get("counts")
+    artifacts = manifest["artifacts"]
+    by_category = counts.get("by_category") if isinstance(counts, dict) else None
+    if not isinstance(by_category, dict) or counts.get("artifacts") != len(artifacts) \
+            or by_category.get("distribution") != sum(
+                1 for r in artifacts if r.get("category") == "distribution"):
+        raise PackageError(f"{MANIFEST_NAME} counts do not match its artifacts")
+    source = Path(binary)
+    if source.is_symlink() or not source.is_file():
+        raise PackageError(f"the native executable {source} is not a regular file")
+    data = source.read_bytes()
+    target = elf_platform(data)
+    if target != NATIVE_PLATFORM:
+        raise PackageError(f"the native executable is not a {NATIVE_PLATFORM} ELF executable")
+    for path in forbidden_paths:
+        needle = os.fsencode(str(path))
+        if len(needle) >= _MIN_PATH_LENGTH and re.search(
+                rb"(?<![A-Za-z0-9_.\-/])" + re.escape(needle) + rb"(?=/|\x00|$)", data):
+            raise PackageError(
+                f"the native executable contains the build path {path}: build it with "
+                f"--remap-path-prefix for the checkout and the cargo directory, and strip it")
+    staged = root / NATIVE_LOCATION
+    if staged.exists() or staged.is_symlink():
+        raise PackageError(f"{NATIVE_LOCATION} already exists in the staged release")
+    with tempfile.TemporaryDirectory(prefix="workflow-describe-") as tmp:
+        native_body = native_describe(data, Path(tmp) / "native")
+        reported = _describe_release(native_body, f"{NATIVE_TARGET} protocol describe")
+        if reported != version:
+            raise PackageError(
+                f"{NATIVE_TARGET} protocol describe reports workflow_release {reported!r}, but "
+                f"the manifest version is {version!r}: build it with "
+                f"WORKFLOW_RELEASE_VERSION={version}")
+        if native_body != python_describe(root, Path(tmp) / "python"):
+            raise PackageError(
+                f"{NATIVE_TARGET} protocol describe differs from {RELEASE_CONSTANT_TARGET} "
+                f"describe: the executable was not built from this release's source")
+    staged.write_bytes(data)
+    staged.chmod(EXECUTABLE_MODE)
+    record = {"target_path": NATIVE_TARGET, "location": NATIVE_LOCATION,
+              "category": "distribution", "rule": NATIVE_RULE,
+              "rationale": NATIVE_RATIONALE, "sha256": sha256_bytes(data),
+              "size": len(data), "executable": True}
+    index = next((i for i, r in enumerate(artifacts) if r["target_path"] > NATIVE_TARGET),
+                 len(artifacts))
+    artifacts.insert(index, record)
+    counts["artifacts"] += 1
+    by_category["distribution"] += 1
+    new_bytes = _manifest_text(manifest)
+    (root / MANIFEST_NAME).write_bytes(new_bytes)
+    try:
+        verify_release(root)
+    except PackageError:
+        (root / MANIFEST_NAME).write_bytes(manifest_bytes)
+        staged.unlink(missing_ok=True)
+        raise
+    if written is not None:
+        written.append(new_bytes)
+    return record
 
 
 # -- building ----------------------------------------------------------------------
