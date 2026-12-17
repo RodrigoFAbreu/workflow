@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate A2f step fixtures, deriving pending writes from the frozen side."""
 
+import copy
 import importlib.util
 import json
 import os
@@ -146,6 +147,10 @@ def policy_cases(g):
         g.case(f"policy-adopt-{name}", command, source["repo"], **options)
         if name.startswith("file-") or name in ("ok-adopted", "ok-adoption-merge"):
             g.case(f"policy-preview-{name}", preview, source["repo"], **options)
+    malformed = copy.deepcopy(repo)
+    malformed["commits"][-1]["files"][WSJ] = "{"
+    malformed = a2e.put(malformed, WSJ, a2e.a2a.working(repo, WSJ))
+    g.case("policy-adopt-malformed-head", adopt, malformed)
     g.case("policy-adopt-attribution", [*adopt, *ATTR], repo)
     path = g.case("policy-adopt-hook-refusal", adopt, repo, pre=a2e.a2a.HOOK, defect=RESTORE)
     pending = g.pending(path, repo)
@@ -159,6 +164,10 @@ def policy_cases(g):
 
 def legacy_cases(g, scratch):
     repo = legacy(scratch)
+    malformed = copy.deepcopy(repo)
+    malformed["commits"][-1]["files"][WSJ] = "{"
+    malformed = a2e.put(malformed, WSJ, a2e.a2a.working(repo, WSJ))
+    g.case("legacy-malformed-head", RETIRE, malformed, defect=RESTORE)
     g.case("legacy-retire", RETIRE, repo)
     g.case("legacy-attribution", [*RETIRE[:-1], "\twi\n retirement ", *ATTR], repo)
     g.case("legacy-guard", [*RETIRE[:-1], "wi-2 retirement"], repo)
@@ -238,6 +247,8 @@ def retention_cases(g, scratch):
     g.case("archive-prune-absent", prune, repo, pre=ORIGIN + f'mkdir -p "{ARCHIVES}" && ')
     g.case("archive-prune-recent", prune, repo,
            pre=ORIGIN + aged + f'touch -t 202612110000 "{ARCHIVES}/old.tar.zst" && ')
+    g.case("archive-prune-duplicate-then-invalid", [*prune, "--work-item", "old",
+           "--work-item", "BAD"], repo)
     g.case("archive-prune-duplicate", [*prune, "--work-item", "old"], repo)
     g.case("archive-prune-missing", prune[:2], repo)
     g.case("archive-prune-prefix-refused", [*prune, "--confirmation", "Prune the archives older."], repo)

@@ -260,12 +260,13 @@ fn adopt_policy(ctx: &mut Ctx<'_>) -> S<Done> {
     };
     transaction(ctx, |txn| {
         // Rebuild a pending adoption with the previous committed adoption as its parent.
-        let head = head_state(ctx)?;
+        let head = head_state(ctx).unwrap_or(Value::Null);
         let state = txn.publish_for_commit(|state| {
             let now = json!(ctx.now);
             let mut base = state.clone();
             let pending = &state[*adoption];
-            if pending["confirmation"] == confirmation
+            if !head.is_null()
+                && pending["confirmation"] == confirmation
                 && pending["adopted_at"].is_string()
                 && pending["sha256"] == preview["digest"]
             {
@@ -342,17 +343,19 @@ fn retire(ctx: &mut Ctx<'_>) -> S<Done> {
     let confirmation = option(ctx, "--confirmation");
     let text = json!(confirmation);
     transaction(ctx, |txn| {
-        let head = head_state(ctx)?;
+        let head = head_state(ctx).unwrap_or(Value::Null);
         let prior = &head["work_items"][id];
         let mut recovered = false;
         txn.publish_for_commit(|state| {
             let item = &state["work_items"][id];
-            if pending_field_set(
-                Some(prior),
-                item,
-                LEGACY_RETIREMENT_FIELDS,
-                &["phase", "state_revision"],
-            ) && item["last_transition"].is_string()
+            if !head.is_null()
+                && pending_field_set(
+                    Some(prior),
+                    item,
+                    LEGACY_RETIREMENT_FIELDS,
+                    &["phase", "state_revision"],
+                )
+                && item["last_transition"].is_string()
             {
                 validate_user_only_confirmation(&text, &id_value, &json!("retirement"))?;
                 let mut before = state.clone();
@@ -580,9 +583,11 @@ fn apply_archive(ctx: &mut Ctx<'_>) -> S<Done> {
 fn prune(ctx: &mut Ctx<'_>) -> S<Done> {
     use std::collections::BTreeSet;
     let ids = ctx.opts.all("--work-item");
-    let mut names = BTreeSet::new();
     for id in &ids {
         check_id(id)?;
+    }
+    let mut names = BTreeSet::new();
+    for id in &ids {
         if !names.insert(id.clone()) {
             return Err(StepError::Invalid(format!(
                 "duplicate work item id {}",
