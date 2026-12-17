@@ -93,7 +93,9 @@ def generate():
         if name == "WORKFLOW_RELEASE":
             body.append("pub const WORKFLOW_RELEASE: &str = match option_env!(\"WORKFLOW_RELEASE_VERSION\") {\n"
                         "    Some(version) => version,\n"
-                        "    None => %s,\n};\n" % g.emit_const(name, v).split(" = ", 1)[1].rstrip(";"))
+                        "    None => %s,\n};\n" % g.emit_const(name, v).split(" = ", 1)[1].rstrip(";")
+                        + "const _: () = assert!(\n    !WORKFLOW_RELEASE.is_empty(),\n"
+                        "    \"WORKFLOW_RELEASE_VERSION must not be empty\"\n);\n")
         else:
             body.append(g.emit_const(name, v) + "\n")
     text = "".join(body)

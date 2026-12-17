@@ -18,3 +18,14 @@ there is no callback. The protocol callback prints the frozen module’s
 `internal_error` envelope to stdout and returns its internal-error exit code.
 A parser failure provides no root hint, so discovery uses the current directory. Rust's release identity is set
 at build time with `WORKFLOW_RELEASE_VERSION`, defaulting to `2.29.22`.
+
+## Cutover difference
+
+Python's protocol runs the code of the script that was invoked (it imports from
+its own directory) against `--repo-root`. The launcher runs the target's
+executable, `<root>/scripts/workflow`, and never looks in its own directory. So
+`<A>/scripts/workflow_protocol.py --repo-root <B>` runs release A under Python
+and release B through the launcher. The Controller's private runs set
+`WORKFLOW_PRIVATE_EXECUTABLE`, and the Manager runs the scripts from the target
+root, so both select the same release either way. The test
+`test_explicit_root_wins_over_launcher_directory` pins this choice.

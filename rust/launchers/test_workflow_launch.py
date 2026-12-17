@@ -11,7 +11,6 @@ import unittest
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-SCRATCH = Path(os.environ.get("TMPDIR", "/home/rodrigo/Workspace/rust-port/scratch/a3a/impl/fix1"))
 SCRIPTS = ROOT / "scripts"
 spec = importlib.util.spec_from_file_location("frozen_protocol", SCRIPTS / "workflow_protocol.py")
 frozen = importlib.util.module_from_spec(spec)
@@ -20,7 +19,7 @@ spec.loader.exec_module(frozen)
 
 class LauncherTests(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory(dir=SCRATCH)
+        self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
         private = self.root / "private"
@@ -77,6 +76,19 @@ class LauncherTests(unittest.TestCase):
         with self.assertRaises(frozen._ArgumentError):
             frozen._parser().parse_args(['--repo-root', '/absent', 'bogus'])
         self.assertEqual(self.run_launcher('--repo-root', '/absent', 'bogus').returncode, 0)
+
+    def test_explicit_root_wins_over_launcher_directory(self):
+        # Python's protocol runs the invoked script's own code against --repo-root; the
+        # launcher runs the target's binary and never looks in its own directory.
+        other = self.root / 'other'
+        (other / 'scripts').mkdir(parents=True)
+        (other / 'scripts' / 'workflow').write_text('#!/bin/sh\nprintf selected-other\n')
+        (other / 'scripts' / 'workflow').chmod(0o755)
+        own = self.driver.parent / 'workflow'
+        own.write_text('#!/bin/sh\nprintf selected-own\n')
+        own.chmod(0o755)
+        p = self.run_launcher('--repo-root', str(other), 'describe', cwd=self.driver.parent)
+        self.assertEqual((p.returncode, p.stdout), (0, 'selected-other'))
 
     def test_errors_and_no_search(self):
         self.binary.unlink()

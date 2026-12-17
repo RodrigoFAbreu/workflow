@@ -14,6 +14,10 @@ pub const WORKFLOW_RELEASE: &str = match option_env!("WORKFLOW_RELEASE_VERSION")
     Some(version) => version,
     None => "2.29.22",
 };
+const _: () = assert!(
+    !WORKFLOW_RELEASE.is_empty(),
+    "WORKFLOW_RELEASE_VERSION must not be empty"
+);
 
 /// `workflow_protocol.PROTOCOL_NAME` (str).
 pub const PROTOCOL_NAME: &str = "workflow-orchestration";
