@@ -564,11 +564,12 @@ fn accept_complete(ctx: &mut Ctx<'_>) -> S<Done> {
 }
 
 fn gate_satisfy(ctx: &mut Ctx<'_>) -> S<Done> {
-    if ctx.opts.get("--stage") == Some("implementation") {
+    // A2a owns the plan (through A2b2) and implementation stages
+    if matches!(ctx.opts.get("--stage"), Some("plan" | "implementation")) {
         let pilot = crate::step_a2a::STEPS
             .iter()
             .find(|step| step.noun == "gate" && step.verb == "satisfy")
-            .expect("A2a owns implementation-stage satisfaction");
+            .expect("A2a owns plan- and implementation-stage satisfaction");
         return (pilot.run)(ctx);
     }
     backlog_preflight(ctx)?;
@@ -823,7 +824,7 @@ pub static STEPS: [StepDef; 12] = [
         verb: "satisfy",
         options: &[
             ITEM,
-            Opt::required("--stage", &["implementation", "acceptance"]),
+            Opt::required("--stage", &["plan", "implementation", "acceptance"]),
             ATTRIBUTION,
         ],
         item: true,

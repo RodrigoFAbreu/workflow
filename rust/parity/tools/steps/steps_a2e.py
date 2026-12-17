@@ -255,7 +255,7 @@ def accept_complete(ctx):
 
 
 def gate_satisfy(ctx):
-    if ctx.opts[STAGE] == "implementation":
+    if ctx.opts[STAGE] in ("plan", "implementation"):
         return satisfy_implementation(ctx)
     backlog_preflight(ctx)
     satisfied = ws.satisfy_acceptance_gate(ctx.repo_root, ctx.work_item_id, now=ctx.now, **forge_kwargs())
@@ -337,7 +337,7 @@ STEPS = (
     Step("gate", "mark-stale", {ITEM: Opt(), ATTRIBUTION: Opt(repeat=True)}, mark_stale),
     Step("accept", "preflight", {ITEM: Opt(True), "--confirmation": Opt(True)}, accept_preflight),
     Step("accept", "complete", {ITEM: Opt(True), "--confirmation": Opt(True)}, accept_complete),
-    Step("gate", "satisfy", {ITEM: Opt(), STAGE: Opt(True, choices=("implementation", "acceptance")),
+    Step("gate", "satisfy", {ITEM: Opt(), STAGE: Opt(True, choices=("plan", "implementation", "acceptance")),
                              ATTRIBUTION: Opt(repeat=True)}, gate_satisfy),
     Step("accept", "finish", {ITEM: Opt(True), "--policy": Opt(choices=("true", "false")),
                                "--release": Opt(), "--stage-path": Opt(repeat=True),
