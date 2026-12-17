@@ -336,6 +336,14 @@ def installed_release(clone):
     return None
 
 
+def rust_release_match(text):
+    """The release the Rust build ports: the literal, or the default of the build-time override
+    (`match option_env!("WORKFLOW_RELEASE_VERSION") { ..., None => "X" }`, slice A3a)."""
+    return (re.search(r'^pub const WORKFLOW_RELEASE: &str = "([^"]+)";', text, re.M)
+            or re.search(r'^pub const WORKFLOW_RELEASE: &str = match option_env!\("WORKFLOW_RELEASE_VERSION"\) \{'
+                         r'\s*Some\(version\) => version,\s*None => "([^"]+)",\s*\};', text, re.M))
+
+
 def release_key(text):
     if not isinstance(text, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", text):
         return None
@@ -1284,7 +1292,7 @@ def cmd_pin(args):
         raise ShadowError("%s failed (exit %d)" % (" ".join(cargo), p.returncode))
     if dirty() or _git_read(tree, "rev-parse", "HEAD").stdout.decode().strip() != commit:
         raise ShadowError("refused: %s changed during the build" % tree)
-    m = re.search(r'WORKFLOW_RELEASE: &str = "([^"]+)"', (tree / RUST_CONSTANTS).read_text("utf-8"))
+    m = rust_release_match((tree / RUST_CONSTANTS).read_text("utf-8"))
     sums = {}
     for name in RUST_BINARIES.values():
         src = target_dir / "release" / name
