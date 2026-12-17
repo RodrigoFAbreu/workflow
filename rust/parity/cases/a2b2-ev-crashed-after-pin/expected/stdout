@@ -1,0 +1,30 @@
+{
+  "commit": null,
+  "guard": {
+    "acquired_at": "2026-12-12T00:00:00Z",
+    "holder_owner_token": "<TOKEN>",
+    "lease_id": "<TOKEN>",
+    "stage": "plan",
+    "step": "step-6.1b-state-pin",
+    "step_class": "ordinary"
+  },
+  "guard_release_literal": "release plan-approval guard <TOKEN> step step-6.1b-state-pin class ordinary",
+  "journal_work_item_id": "wi",
+  "ok": true,
+  "outcome": "NOT_COMMITTED",
+  "owner_token": "<TOKEN>",
+  "progress": {
+    "owner_token": "<TOKEN>",
+    "step": "step-5-stage-and-pin",
+    "step_seq": 1,
+    "updated_at": "2026-12-12T00:00:00Z"
+  },
+  "result": "open",
+  "state_changed": false,
+  "step": "gate evidence",
+  "takeover_count": 0,
+  "takeover_literal": "take over wi plan-approval transaction owner <TOKEN> step_seq 1",
+  "target_matches": true,
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}

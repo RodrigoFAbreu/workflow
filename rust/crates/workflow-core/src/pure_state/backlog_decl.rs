@@ -2,7 +2,7 @@
 //! (slice 5j; D-Classify of the backlog file, workflow-2.17.0): `declared_paths` (line 814), the
 //! never-raising reader of the repository's declared backlog paths, with `load_declaration`,
 //! `_config_backlog` and `path_problem` under it, and `protected_conflicts` (824) and
-//! `_conflict_error` (850). The rest of that module is not part of this slice.
+//! `_conflict_error` (850).
 //!
 //! `declared_paths` answers `[file, roadmap]` of a valid declaration and the empty list for every
 //! other state of the config (absent, unreadable, invalid JSON, a non-object,
@@ -11,7 +11,7 @@
 //! `DIV-NESTING`).
 //!
 //! BK1 shares the full D-Declare path check with backlog validation and adds the conflict
-//! error's next step. The standalone declaration loader and its error reporting belong to BK2.
+//! error's next step. BK2 exposes the declaration diagnostics and checks the item registry.
 
 use std::ffi::OsStr;
 use std::fs;
@@ -135,53 +135,125 @@ fn config_backlog(repo_root: &Path) -> Result<Option<Value>, WorkflowError> {
     }
 }
 
-/// `declared_paths(repo_root)`: `[file, roadmap]` of a valid declaration, else `[]`. `None` is a
-/// root `Path()` cannot be made from (not a `str`): every step then fails inside the reader's own
-/// `except Exception`, and the answer is `[]`.
-pub fn declared_paths(repo_root: Option<&Path>) -> Result<Vec<String>, WorkflowError> {
-    let Some(repo_root) = repo_root else {
-        return Ok(Vec::new());
-    };
+/// A validated backlog declaration with the default roadmap already resolved.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Declaration {
+    pub file: String,
+    pub roadmap: String,
+    pub generator: Option<Vec<String>>,
+}
+
+pub(crate) fn declaration_error(message: impl Into<String>) -> WorkflowError {
+    crate::backlog::BacklogError::new(
+        "declaration_invalid",
+        message,
+        "correct the key as `docs/ai-workflow/BACKLOG_FILE.md` says, or remove it to leave the backlog",
+    )
+    .into()
+}
+
+pub fn load_declaration(repo_root: &Path) -> Result<Option<Declaration>, WorkflowError> {
     let Some(raw) = config_backlog(repo_root)? else {
-        return Ok(Vec::new());
+        return Ok(None);
     };
     let Value::Object(raw) = raw else {
-        return Ok(Vec::new());
+        return Err(declaration_error(
+            "`backlog` must be an object with `file`, and optionally `roadmap` and `generator`",
+        ));
     };
-    if raw
+    let mut unknown: Vec<_> = raw
         .keys()
-        .any(|k| !matches!(k.as_str(), "file" | "roadmap" | "generator"))
-    {
-        return Ok(Vec::new());
+        .filter(|k| !matches!(k.as_str(), "file" | "roadmap" | "generator"))
+        .map(String::as_str)
+        .collect();
+    unknown.sort_unstable();
+    if !unknown.is_empty() {
+        return Err(declaration_error(format!(
+            "`backlog` has unknown key(s): {}",
+            unknown.join(", ")
+        )));
     }
-    let Some(file) = raw.get("file") else {
-        return Ok(Vec::new());
-    };
-    let roadmap = raw
-        .get("roadmap")
-        .cloned()
-        .unwrap_or_else(|| Value::String(DEFAULT_ROADMAP.to_owned()));
-    let Value::String(file) = file else {
-        return Ok(Vec::new());
-    };
-    if path_has_problem(repo_root, file) {
-        return Ok(Vec::new());
-    }
-    let Value::String(roadmap) = &roadmap else {
-        return Ok(Vec::new());
-    };
-    if path_has_problem(repo_root, roadmap) || file == roadmap {
-        return Ok(Vec::new());
-    }
-    if let Some(generator) = raw.get("generator") {
-        let valid = generator.as_array().is_some_and(|g| {
-            !g.is_empty() && g.iter().all(|a| a.as_str().is_some_and(|s| !s.is_empty()))
-        });
-        if !valid {
-            return Ok(Vec::new());
+    let file = raw
+        .get("file")
+        .ok_or_else(|| declaration_error("`backlog.file` is required"))?;
+    let default = Value::String(DEFAULT_ROADMAP.to_owned());
+    let roadmap = raw.get("roadmap").unwrap_or(&default);
+    let path = |name, value: &Value| {
+        let value = value
+            .as_str()
+            .ok_or_else(|| declaration_error(format!("`backlog.{name}` must be a string path")))?;
+        if let Some(problem) = path_problem(repo_root, Some(value)) {
+            return Err(declaration_error(format!("`backlog.{name}`: {problem}")));
         }
+        Ok(value.to_owned())
+    };
+    let file = path("file", file)?;
+    let roadmap = path("roadmap", roadmap)?;
+    if file == roadmap {
+        return Err(declaration_error(
+            "`backlog.file` and `backlog.roadmap` must differ",
+        ));
     }
-    Ok(vec![file.clone(), roadmap.clone()])
+    let generator = raw
+        .get("generator")
+        .map(|value| {
+            value
+                .as_array()
+                .filter(|args| !args.is_empty())
+                .and_then(|args| {
+                    args.iter()
+                        .map(|arg| arg.as_str().filter(|s| !s.is_empty()).map(str::to_owned))
+                        .collect()
+                })
+                .ok_or_else(|| {
+                    declaration_error(
+                        "`backlog.generator` must be a non-empty array of non-empty strings",
+                    )
+                })
+        })
+        .transpose()?;
+    Ok(Some(Declaration {
+        file,
+        roadmap,
+        generator,
+    }))
+}
+
+/// The classifier suppresses declaration errors and preserves JSON domain refusals.
+pub fn declared_paths(repo_root: Option<&Path>) -> Result<Vec<String>, WorkflowError> {
+    match repo_root.map(load_declaration).transpose() {
+        Ok(Some(Some(d))) => Ok(vec![d.file, d.roadmap]),
+        Err(err) if err.class() != "BacklogError" => Err(err),
+        _ => Ok(Vec::new()),
+    }
+}
+
+pub fn check_declaration_conflict(
+    root: &Path,
+    declaration: &Declaration,
+    item: &str,
+) -> Result<(), WorkflowError> {
+    let directory = py_join(root, Path::new("docs/ai-workflow/registry"));
+    let path = py_join(&directory, Path::new(&format!("{item}-artifacts.json")));
+    let Ok(text) = read_text(&path) else {
+        return Ok(());
+    };
+    let artifacts = match loads(&text) {
+        Ok(value @ Value::Object(_)) => value,
+        Ok(_) | Err(LoadsError::Decode(_) | LoadsError::Value(_)) => return Ok(()),
+        Err(error) => return Err(WorkflowError::from_loads_error(&error)),
+    };
+    let paths = [
+        declaration.file.clone(),
+        declaration.roadmap.clone(),
+        REPRESENTATIVE_ITEM_PAGE.to_owned(),
+    ];
+    let conflicts = protected_conflicts(&paths, &artifacts)?;
+    if conflicts.is_empty() {
+        Ok(())
+    } else {
+        Err(conflict_error(&conflicts))
+    }
 }
 
 fn builtin(class: &'static str, message: String) -> WorkflowError {

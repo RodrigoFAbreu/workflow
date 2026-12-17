@@ -1,0 +1,37 @@
+{
+  "code": "no_review_round",
+  "commit": null,
+  "evidence": {
+    "cause": "no_review_round",
+    "inputs": {
+      "bundle_bound": "pass",
+      "bundle_bound_advisory": null,
+      "bundle_dir": ".ai-review/wi/current",
+      "current_review_content_id": "9f5b223cdd1b2b0c22fe398a502fe56695412d9c5339cee49fa8a0ad0f6ad49a",
+      "feedback_present": false,
+      "generation_check": "pass",
+      "governing_workflow_version": "2.2",
+      "latest_round_status": null,
+      "plan_review_stages": {
+        "LOCAL_MODEL_PLAN_REVIEW": {
+          "bundle_id": "61d692941ba887766cf5733981c5b7a9a852c67210c4d620c8c3297780b345f3",
+          "completed_at": "t-4",
+          "round": 4,
+          "verdict": "APPROVE"
+        },
+        "MANUAL_EXTERNAL_PLAN_REVIEW": {
+          "bundle_id": "61d692941ba887766cf5733981c5b7a9a852c67210c4d620c8c3297780b345f3",
+          "completed_at": "2026-05-06T07:08:09Z",
+          "round": 4,
+          "verdict": "APPROVE"
+        },
+        "review_content_id": "9f5b223cdd1b2b0c22fe398a502fe56695412d9c5339cee49fa8a0ad0f6ad49a"
+      }
+    }
+  },
+  "message": "wi: the plan_approval gate is not reachable (no_review_round)",
+  "ok": false,
+  "refusal": "GateNotSatisfiableError",
+  "state_changed": false,
+  "step": "gate approve"
+}
