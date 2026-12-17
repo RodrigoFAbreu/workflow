@@ -227,7 +227,9 @@ class RecordingTest(unittest.TestCase):
         self.assertIn("invalid reported fingerprint", self.stamp(expected=1))
         self.reports_green()
         (self.target / "one/untracked").write_text("uncommitted")
-        self.assertIn("worktree case digest differs from HEAD", self.stamp(expected=1))
+        error = self.stamp(expected=1)
+        self.assertIn("worktree case digest differs from HEAD", error)
+        self.assertNotIn("checkout expanded $Id$", error)
 
     def test_keep_live_leaves_checkout_transformed_case_unstamped(self):
         case_dir = self.target / "one"
@@ -243,7 +245,11 @@ class RecordingTest(unittest.TestCase):
         fixture.unlink()
         self.git("checkout", "HEAD", "--", str(fixture))
         self.assertIn("$Id: ", fixture.read_text())
-        self.assertIn("worktree case digest differs from HEAD", self.stamp(expected=1))
+        error = self.stamp(expected=1)
+        self.assertIn("worktree case digest differs from HEAD", error)
+        self.assertIn("ident.txt", error)
+        self.assertIn("checkout expanded $Id$ through the ident attribute", error)
+        self.assertIn("--keep-live one", error)
         self.assertIn("unknown --keep-live case", self.stamp(keep_live=("unknown",), expected=1))
         self.stamp(keep_live=("one",))
         self.assertEqual(self.live(), {"one": "unstamped"})

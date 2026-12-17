@@ -122,8 +122,17 @@ def report_set(args, directory, source, cases, algorithm, *, keep_live=()):
     require(not unknown, f"unknown --keep-live case(s): {sorted(unknown)}")
     for case in cases:
         if case.id not in keep_live:
-            require(committed[case.dir] == case_digest(case, algorithm),
-                    f"{case.id}: worktree case digest differs from HEAD")
+            if committed[case.dir] != case_digest(case, algorithm):
+                files = sorted(path.relative_to(args.worktree).as_posix()
+                               for path in case.dir.rglob("*") if path.is_file() or path.is_symlink())
+                attributes = git(args.worktree, "check-attr", "ident", "--", *files)
+                ident_files = [line.removesuffix(": ident: set")
+                               for line in attributes.splitlines() if line.endswith(": ident: set")]
+                message = f"{case.id}: worktree case digest differs from HEAD"
+                if ident_files:
+                    message += (f"; checkout expanded $Id$ through the ident attribute in: "
+                                f"{', '.join(ident_files)}; suggest --keep-live {case.id}")
+                require(False, message)
     red = {cid for results in (both, check) for cid, status in results.items()
            if status in {"FAIL", "ERROR"}}
     return reports, committed, red
