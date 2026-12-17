@@ -11,7 +11,7 @@ import workflow_fingerprint as fp
 import workflow_state as ws
 
 from step import Opt, Refusal, Step
-from steps_a2a import commit_message_argv, gate_satisfy as satisfy_implementation
+from steps_a2a import commit_message_argv, gate_satisfy as satisfy_a2a
 
 ITEM = "--work-item"
 ATTRIBUTION = "--attribution"
@@ -256,7 +256,7 @@ def accept_complete(ctx):
 
 def gate_satisfy(ctx):
     if ctx.opts[STAGE] in ("plan", "implementation"):
-        return satisfy_implementation(ctx)
+        return satisfy_a2a(ctx)
     backlog_preflight(ctx)
     satisfied = ws.satisfy_acceptance_gate(ctx.repo_root, ctx.work_item_id, now=ctx.now, **forge_kwargs())
     return "satisfied", {"stage": "acceptance", **satisfied}, None
