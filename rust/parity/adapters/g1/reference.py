@@ -106,6 +106,21 @@ def execute_reference(argv, *, input, env, stderr):
 
 def run(frozen_call, helper, args, execute=execute_reference):
     env = os.environ.copy()
+    if locale := env.get("PARITY_G1_LOCALE"):
+        # Build a private locale so LOCPATH and the host locale archive cannot
+        # silently change the interpreter's stdout error handler, including in CI.
+        locale_root = Path(env["HOME"]) / "g1-locales"
+        locale_dir = locale_root / locale
+        locale_root.mkdir(exist_ok=True)
+        subprocess.run(["localedef", "--no-archive", "-i", "en_US", "-f", "UTF-8",
+                        str(locale_dir)], check=True, stdout=subprocess.DEVNULL)
+        env["LOCPATH"] = str(locale_root)
+        env["LC_ALL"] = locale
+        probe = subprocess.run([sys.executable, "-I", "-c",
+                                "import sys; print(sys.stdout.encoding, sys.stdout.errors)"],
+                               env=env, check=True, capture_output=True, text=True)
+        if probe.stdout.strip().lower() != "utf-8 strict":
+            raise RuntimeError(f"strict UTF-8 stdout unavailable: {probe.stdout!r}")
     if helper == "plan-changes":
         env["TMPDIR"] = env["HOME"]
     path = Path(frozen_call)

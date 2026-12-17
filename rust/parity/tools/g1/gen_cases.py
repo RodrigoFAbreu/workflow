@@ -155,6 +155,12 @@ def guard():
         repo["unstaged"] = {STATE: simple_state(item)}
         put(helper, scenario, [".", "wi", "{{sha:HEAD}}", "older", "1", "{{sha:c0}}"], repo=repo)
         if scenario == "verified":
+            refusal_repo = deepcopy(repo)
+            declaration = json.loads(refusal_repo["commits"][1]["files"][ARTIFACTS])
+            declaration["implementation_stage"]["protected_paths"]["src/float.py"] = 1.5
+            refusal_repo["unstaged"][ARTIFACTS] = json.dumps(declaration)
+            put(helper, "verification-float", [".", "wi", "{{sha:HEAD}}", "older", "1", "{{sha:c0}}"],
+                repo=refusal_repo, defect="DIV-FLOAT")
             put(helper, "verified-fresh-step",
                 [".", "wi", "{{sha:HEAD}}", "{{sha:p}}", "0", "{{sha:c0}}"], repo=repo)
     for scenario, state in [("no-state", None), ("bad-json", "{"), ("bad-work-items", '{"work_items":[]}'),
@@ -166,6 +172,8 @@ def guard():
             files={STATE: state} if state is not None else None)
     put(helper, "noninteger", [".", "wi", "head", "old", "2.0", "base"],
         files={STATE: simple_state({"reviewed_implementation_head": "head"})})
+    put(helper, "nonutf8-previous", [".", "wi", "head", "old\udcfe", "1", "base"],
+        defect=NONUTF8, files={STATE: '{"work_items": {}}'})
     put(helper, "nonutf8-text", [".", "wi", "head\udcfe", "", "", "base"], defect=NONUTF8,
         files={STATE: simple_state({"reviewed_implementation_head": "head"})})
     put(helper, "missing-arg", [".", "wi"])
@@ -216,6 +224,8 @@ def amendments():
     helper = "plan-amendment-diff"
     args = [".", "wi", "AMENDMENT_DIFF.patch", "bundle/MANIFEST.md"]
     old = {args[2]: "stale\n"}
+    put(helper, "nonutf8-item", [".", "wi\udcfe", *args[2:]],
+        defect=NONUTF8, files=old | {STATE: simple_state({})})
     manifest = {args[3]: f"review_content_id: {'a' * 64}\n"}
     for scenario, files in [
         ("absent", {}),
@@ -240,6 +250,11 @@ def amendments():
         repo = plan_repo(amendment_history=[{"amendment_id": "a1"}], amendment_base_commit=base)
         repo["unstaged"]["docs/plan.md"] = "# Plan (Revision 3)\n\nNew content\n"
         put(helper, scenario, args, repo=repo, files=file_set)
+    null_base = plan_repo(amendment_history=[{"amendment_id": "a1"}], amendment_base_commit=None)
+    declaration = json.loads(null_base["commits"][1]["files"][ARTIFACTS])
+    declaration["plan_stage"]["protected_paths"].append(17)
+    null_base["unstaged"][ARTIFACTS] = json.dumps(declaration)
+    put(helper, "null-base-mixed-paths", args, repo=null_base, files=manifest)
     repo = plan_repo(amendment_history=[{"amendment_id": "a1"}], amendment_base_commit="HEAD~1")
     previous = repo["commits"][1]["files"]
     declaration = json.loads(previous[ARTIFACTS])
@@ -359,6 +374,9 @@ def miscellany():
         ("relative-root", "not/there", "new/path", {}),
     ]:
         put("realpath", scenario, [root, path], files=files)
+    put("realpath", "nonutf8-strict-locale", [".", "caf\udce9/file"],
+        files={b"caf\xe9/file": "raw"}, env={"PARITY_G1_LOCALE": "en_US.UTF-8"},
+        defect="DIV-G1-REALPATH-LOCALE")
     put("realpath", "missing-arg", ["."])
 
 
