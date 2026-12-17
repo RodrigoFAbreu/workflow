@@ -29,3 +29,15 @@ and release B through the launcher. The Controller's private runs set
 `WORKFLOW_PRIVATE_EXECUTABLE`, and the Manager runs the scripts from the target
 root, so both select the same release either way. The test
 `test_explicit_root_wins_over_launcher_directory` pins this choice.
+
+## State and fingerprint
+
+The inactive state and fingerprint main blocks select `scripts/workflow` under
+Git's worktree top level for the invocation directory, falling back to the
+current directory when Git cannot supply a top level. The private executable
+handoff takes precedence. An execution failure prints one path and reason on
+stderr, produces no stdout, and exits 1.
+
+At cutover the full Python modules remain available for in-process imports,
+including the Controller's functions, signatures, constants and source literals;
+only their main blocks change.
