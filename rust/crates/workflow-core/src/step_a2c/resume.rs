@@ -29,27 +29,30 @@ pub(super) fn run(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
                 enforce_claim_lifecycle(git, temp, root, id)?;
                 let working = &state["work_items"][id];
                 if working["phase"] == "IMPLEMENTING" {
-                    let head = read_json_at_commit_or_empty(git, root, "HEAD", DEFAULT_STATE_PATH)?;
-                    let committed = &head["work_items"][id];
-                    if committed["phase"] == "AWAITING_FUNCTIONAL_REVIEW"
-                        && pending_field_set(
-                            Some(committed),
-                            working,
-                            RESUME_IMPLEMENTATION_FIELDS,
-                            &["phase", "state_revision"],
-                        )
+                    if let Ok(head) =
+                        read_json_at_commit_or_empty(git, root, "HEAD", DEFAULT_STATE_PATH)
                     {
-                        if let Some(clock) = working["last_transition"].as_str() {
-                            if let Ok(rebuilt) = resume_implementation_state(
-                                git,
-                                &head,
-                                root,
-                                id,
-                                clock,
-                                &confirmation,
-                            ) {
-                                if rebuilt["work_items"][id] == *working {
-                                    return Ok(std::mem::take(state));
+                        let committed = &head["work_items"][id];
+                        if committed["phase"] == "AWAITING_FUNCTIONAL_REVIEW"
+                            && pending_field_set(
+                                Some(committed),
+                                working,
+                                RESUME_IMPLEMENTATION_FIELDS,
+                                &["phase", "state_revision"],
+                            )
+                        {
+                            if let Some(clock) = working["last_transition"].as_str() {
+                                if let Ok(rebuilt) = resume_implementation_state(
+                                    git,
+                                    &head,
+                                    root,
+                                    id,
+                                    clock,
+                                    &confirmation,
+                                ) {
+                                    if rebuilt["work_items"][id] == *working {
+                                        return Ok(std::mem::take(state));
+                                    }
                                 }
                             }
                         }

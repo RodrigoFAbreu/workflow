@@ -126,7 +126,7 @@ fn start(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
                 id,
                 token
                     .as_str()
-                    .ok_or_else(|| refusal("InvalidClaimError", "claim has no owner token"))?,
+                    .expect("validated claim requires a string owner token"),
                 &window,
                 |_| {
                     identity()?;
@@ -251,7 +251,7 @@ fn checkpoint_complete(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
                 temp,
             };
             let new_state = txn.publish_for_commit(|state| {
-                if pending_completion(ctx, state, cp, &registry, &preflight)? {
+                if pending_completion(ctx, state, cp, &registry, &preflight).unwrap_or(false) {
                     return Ok(std::mem::take(state));
                 }
                 complete_checkpoint(state, id, cp, &registry, now, root, &preflight)
@@ -420,23 +420,26 @@ fn enter_self_review(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
             let entered = enter_self_reviewing_implementation(state, id, &registry, &ctx.now)?;
             transitioned = matches!(entered, std::borrow::Cow::Owned(_));
             if !transitioned {
-                let committed =
-                    read_json_at_commit_or_empty(git, root, "HEAD", DEFAULT_STATE_PATH)?;
-                let head_item = &committed["work_items"][id];
-                let working = &state["work_items"][id];
-                if head_item["phase"] == "IMPLEMENTING"
-                    && pending_field_set(
-                        Some(head_item),
-                        working,
-                        &["phase", "state_revision", "last_transition"],
-                        &["phase", "state_revision"],
-                    )
+                if let Ok(committed) =
+                    read_json_at_commit_or_empty(git, root, "HEAD", DEFAULT_STATE_PATH)
                 {
-                    let clock = py_subscript(working, "last_transition")?
-                        .as_str()
-                        .unwrap_or_default();
-                    pending = enter_self_reviewing_implementation(&committed, id, &registry, clock)
-                        .is_ok_and(|value| value["work_items"][id] == *working);
+                    let head_item = &committed["work_items"][id];
+                    let working = &state["work_items"][id];
+                    if head_item["phase"] == "IMPLEMENTING"
+                        && pending_field_set(
+                            Some(head_item),
+                            working,
+                            &["phase", "state_revision", "last_transition"],
+                            &["phase", "state_revision"],
+                        )
+                    {
+                        if let Some(clock) = working["last_transition"].as_str() {
+                            pending = enter_self_reviewing_implementation(
+                                &committed, id, &registry, clock,
+                            )
+                            .is_ok_and(|value| value["work_items"][id] == *working);
+                        }
+                    }
                 }
             }
             Ok(entered.into_owned())

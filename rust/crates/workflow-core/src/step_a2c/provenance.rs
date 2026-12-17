@@ -71,7 +71,7 @@ pub(super) fn diagnose(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
         Ok(superseded) => ("recoverable", superseded),
         Err(error)
             if error.class_name() == "ImplementationProvenanceRecoveryNotApplicableError"
-                && stale_recovered_bundle(ctx, &head)? =>
+                && stale_recovered_bundle(ctx, &head).unwrap_or(false) =>
         {
             ("recovered_bundle_stale", head.clone())
         }

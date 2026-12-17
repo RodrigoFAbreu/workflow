@@ -62,7 +62,7 @@ temporary paths and freshly minted identifiers.
 | `a2c-diagnose-*` | 16 | Reachable phases, excluded history, missing record, protected content, merge, ambiguous record, and stale recovered bundle. |
 | `a2c-recover-*` | 12 | Confirmations, scoped supersession, pending state, commit and staging failures, and superseded record values. |
 
-Both parity modes match 133 cases byte for byte after fixture normalization and match the pinned
+Both parity modes match 141 cases byte for byte after fixture normalization and match the pinned
 outputs for 14 registered divergences.
 
 ## Registered differences

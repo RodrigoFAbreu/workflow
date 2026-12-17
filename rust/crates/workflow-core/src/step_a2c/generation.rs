@@ -262,7 +262,7 @@ pub(super) fn run(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
     let stage = ctx.opts.get("--stage").expect("required option");
     let (git, temp, root) = (ctx.seams.git, ctx.seams.temp, &ctx.repo_root);
     assert_bundle_not_rejected(root, id)?;
-    if let Some(record) = already_recorded(ctx, stage)? {
+    if let Some(record) = already_recorded(ctx, stage).unwrap_or(None) {
         return Ok(Done {
             result: "already_recorded",
             fields: fields(ctx.work_item()),
@@ -270,14 +270,17 @@ pub(super) fn run(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
         });
     }
     let observed_head = head_sha(git, root)?;
-    let observed_resolution = match pending_generation(ctx, &ctx.state, stage, &observed_head)? {
-        Some(pending) => pending,
-        None => generation_outcome(ctx, stage, ctx.work_item(), &observed_head)?,
-    };
+    let observed_resolution =
+        match pending_generation(ctx, &ctx.state, stage, &observed_head).unwrap_or(None) {
+            Some(pending) => pending,
+            None => generation_outcome(ctx, stage, ctx.work_item(), &observed_head)?,
+        };
     with_locks(git, temp, root, None, |txn| {
         let mut resolution = observed_resolution.clone();
         let state = txn.publish_for_commit(|state| {
-            if let Some(pending) = pending_generation(ctx, state, stage, &observed_head)? {
+            if let Some(pending) =
+                pending_generation(ctx, state, stage, &observed_head).unwrap_or(None)
+            {
                 resolution = pending;
                 return Ok(std::mem::take(state));
             }
