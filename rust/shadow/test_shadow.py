@@ -1227,6 +1227,20 @@ with Path(".git/config").open("a") as config:
             self.assertEqual(row["abnormal"], {"python": None, "rust": "scratch clone Git configuration changed"})
             self.assertEqual(row["write"]["tree_after"]["python"], row["write"]["tree_after"]["rust"])
 
+    def test_summary_counts_head_moves_on_either_side(self):
+        code, records = self.replay("record", rust_extra="""
+import subprocess
+subprocess.run(["git", "commit", "-qm", "test", "--allow-empty"], check=True)
+""")
+        self.assertEqual(code, 1)
+        for row in records:
+            self.assertEqual(row["write"]["head_moved"], {"python": False, "rust": True})
+        summary = json.loads(next(self.ledger.parent.glob("*.summary.json")).read_text())
+        self.assertEqual(summary["write_operations"], {
+            "--write-findings-record": {"tree_changed": 1, "head_moved": 1},
+            "--commit-gate-policy-floor": {"tree_changed": 1, "head_moved": 1},
+        })
+
     def test_planted_tree_difference_is_port_error(self):
         code, records = self.replay("different record")
         self.assertEqual(code, 1)

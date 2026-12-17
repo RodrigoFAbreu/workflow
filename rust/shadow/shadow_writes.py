@@ -295,7 +295,9 @@ def compare(py, rs):
 def classify(shadow, py, rs, uses):
     failures = [f"{side}: {why}" for side, res in (("python", py), ("rust", rs))
                 if (why := shadow.abnormal(res, side))]
-    if not failures and not compare(py, rs):
+    if failures:
+        return "DIFF", {}, "\n".join(failures), "port-error"
+    if not compare(py, rs):
         return "identical", {}, None, "pass"
     normalized, counts = [], Counter()
     case = shadow._Case(clock_uses(py, rs, uses))
@@ -305,7 +307,7 @@ def classify(shadow, py, rs, uses):
         normalize_floor(shadow, res, result)
         normalized.append(result)
         counts.update({k: n for k, n in parity.tally(case, tally).items() if n})
-    mismatches = failures + compare(*normalized)
+    mismatches = compare(*normalized)
     if not mismatches:
         return "identical-after-normalizers", counts, None, "normalizer:" + "+".join(sorted(counts))
     return "DIFF", counts, "\n".join(mismatches)[:4000], "port-error"
