@@ -31,8 +31,7 @@ class RetentionLauncherTests(unittest.TestCase):
         main = 'if __name__ == "__main__":\n    sys.exit(main())\n'
         self.assertTrue(source.endswith(main))
         self.driver.write_text(source[:-len(main)] + (HERE / 'workflow_retention_main.py').read_text())
-        self.binary = self.root / 'scripts' / 'workflow'
-        self.binary.parent.mkdir()
+        self.binary = self.private / 'workflow'
         self.binary.write_text('#!/usr/bin/python3\nimport json,os,sys\nprint(json.dumps([sys.argv[1:],os.getcwd(),sys.stdin.read(),os.getenv("WORKFLOW_PRIVATE_EXECUTABLE")]))\nprint("err",file=sys.stderr)\nsys.exit(int(os.getenv("EXIT","0")))\n')
         self.binary.chmod(0o755)
 
@@ -48,7 +47,7 @@ class RetentionLauncherTests(unittest.TestCase):
             for code in (0, 1, 2):
                 p = self.run_launcher('report', '--json', flags=flags, env={'EXIT': str(code)})
                 self.assertEqual(p.returncode, code)
-                self.assertEqual(json.loads(p.stdout), [['retention', 'report', '--json'], str(self.root), 'input', None])
+                self.assertEqual(json.loads(p.stdout), [['retention', 'report', '--repo-root', str(self.private.parent), '--json'], str(self.root), 'input', None])
                 self.assertEqual(p.stderr, b'err\n')
 
     def test_roots_and_handoff(self):
@@ -63,24 +62,14 @@ class RetentionLauncherTests(unittest.TestCase):
                 self.assertEqual((p.returncode, p.stdout), (0, b'selected'), (cmd, opt, p.stderr))
         p = self.run_launcher('report', '--repo-root', str(other), env={'WORKFLOW_PRIVATE_EXECUTABLE': str(self.binary)})
         self.assertIsNone(json.loads(p.stdout)[-1])
+        p = self.run_launcher('report', env={'WORKFLOW_PRIVATE_EXECUTABLE': str(self.binary)})
+        self.assertEqual(json.loads(p.stdout)[0], ['retention', 'report', '--repo-root', str(self.private.parent)])
         p = self.run_launcher('report', env={'WORKFLOW_PRIVATE_EXECUTABLE': '/absent'})
         self.assertEqual((p.returncode, p.stdout), (1, b''))
         self.assertIn(b'/absent', p.stderr)
         self.assertEqual(self.run_launcher('report', '--repo-root', str(other), '--help').stdout, b'selected')
         self.assertEqual(self.run_launcher('report', '--', '--repo-root', str(other)).returncode, 0)
         self.assertEqual(self.run_launcher('--repo-root', str(other), 'report').returncode, 0)
-
-    def test_git_and_fallback(self):
-        subprocess.run(['git', 'init', '-q', str(self.root)], check=True)
-        sub = self.root / 'sub'
-        sub.mkdir()
-        self.assertEqual(json.loads(self.run_launcher('report', cwd=sub).stdout)[1], str(sub))
-        outside = self.root.parent / (self.root.name + '-outside')
-        outside.mkdir()
-        self.addCleanup(outside.rmdir)
-        p = self.run_launcher('report', cwd=outside)
-        self.assertEqual(p.returncode, 1)
-        self.assertIn(os.fsencode(outside / 'scripts' / 'workflow'), p.stderr)
 
     def test_absolute_launcher_cutover_default(self):
         outside = self.root / 'unrelated'
@@ -89,21 +78,26 @@ class RetentionLauncherTests(unittest.TestCase):
         chosen = outside / 'scripts' / 'workflow'
         chosen.write_text('#!/bin/sh\nprintf cwd-repo\n')
         chosen.chmod(0o755)
-        own = self.private / 'workflow'
-        own.write_text('#!/bin/sh\nprintf script-repo\n')
-        own.chmod(0o755)
         code = ('import sys; sys.path.insert(0, sys.argv[1]); '
                 'import workflow_retention as r; print(r._parse(["report"]).repo_root)')
         frozen = subprocess.run([sys.executable, '-I', '-c', code, str(self.private)],
                                 cwd=outside, capture_output=True, check=True)
         self.assertEqual(frozen.stdout.decode().strip(), str(self.private.parent))
-        self.assertEqual(self.run_launcher('report', cwd=outside).stdout, b'cwd-repo')
-        self.assertEqual(self.run_launcher('report', '--repo-root', str(self.private.parent), cwd=outside).stdout,
-                         b'script-repo')
+        p = self.run_launcher('report', cwd=outside)
+        self.assertEqual(json.loads(p.stdout)[0], ['retention', 'report', '--repo-root', str(self.private.parent)])
+        self.assertEqual(self.run_launcher('report', '--repo-root', str(outside), cwd=outside).stdout, b'cwd-repo')
+
+    def test_probe_exception_uses_script_root(self):
+        source = self.driver.read_text()
+        marker = 'if __name__ == "__main__":\n'
+        self.driver.write_text(source.replace(marker, 'def _parse(argv):\n    raise ValueError("probe failed")\n\n' + marker))
+        result = self.run_launcher('report')
+        self.assertEqual(json.loads(result.stdout)[0], ['retention', 'report'])
+        self.assertEqual(result.returncode, 0)
 
     def test_missing_and_decoys(self):
         self.binary.unlink()
-        decoy = self.private / 'workflow'
+        decoy = self.root / 'workflow'
         decoy.write_text('#!/bin/sh\nexit 0\n')
         decoy.chmod(0o755)
         for present in (False, True):
@@ -143,10 +137,20 @@ class RetentionLauncherTests(unittest.TestCase):
             self.skipTest('build workflow to run integration cases')
         self.binary.unlink()
         shutil.copy(binary, self.binary)
-        for args in [('--help',), ('report',), ('report', '--json'), ('report', '--json', '--repo-root', str(self.root)), ('archive',), ('archive', 'missing', '--apply'), ('remove', 'missing', '--apply')]:
+        for args in [('--help',), ('report',), ('report', '--json'), ('report', '--json', '--repo-root', str(self.private.parent)), ('archive',), ('archive', 'missing', '--apply'), ('remove', 'missing', '--apply')]:
             launched = self.run_launcher(*args, flags=('-I', '-B'))
-            direct = subprocess.run([str(self.driver), 'retention', *args], executable=str(self.binary), cwd=self.root, input=b'input', capture_output=True)
+            forwarded = [args[0], '--repo-root', str(self.private.parent), *args[1:]] if (args[0] == 'report' or (args[0] in ('archive', 'remove') and len(args) > 1)) and '--repo-root' not in args else list(args)
+            direct = subprocess.run([str(self.driver), 'retention', *forwarded], executable=str(self.binary), cwd=self.root, input=b'input', capture_output=True)
             self.assertEqual((launched.returncode, launched.stdout, launched.stderr), (direct.returncode, direct.stdout, direct.stderr), args)
+        frozen = self.private / 'frozen.py'
+        shutil.copy(ROOT / 'scripts/workflow_retention.py', frozen)
+        for args in [('report', '--help'), ('prune', '-h'), ('archive',),
+                     ('report', '--bad-option'), ('archive', 'missing', '--apply'),
+                     ('remove', 'missing', '--apply')]:
+            launched = self.run_launcher(*args)
+            original = subprocess.run([sys.executable, '-I', str(frozen), *args], cwd=self.root, capture_output=True)
+            self.assertEqual((launched.returncode, launched.stdout, launched.stderr),
+                             (original.returncode, original.stdout, original.stderr), args)
         for name in ('workflow_retention.py', 'renamed.py'):
             driver = self.private / name
             if driver != self.driver:
@@ -171,6 +175,10 @@ class RetentionLauncherTests(unittest.TestCase):
             env = os.environ.copy()
             env.update(PATH=gh_dir + os.pathsep + env.get('PATH', ''), TMPDIR=str(self.root))
             env.pop('WORKFLOW_PRIVATE_EXECUTABLE', None)
+            outside = self.root / 'unrelated'
+            outside.mkdir()
+            subprocess.run(['git', 'init', '-q', str(outside)], check=True)
+            before = sorted(str(p.relative_to(outside)) for p in outside.rglob('*'))
             fixture = ROOT / 'rust/parity/cases/rt3-archive-apply-new/input/repo'
             roots = [self.root / name / 'repo' for name in ('launcher', 'direct', 'python')]
             for root in roots:
@@ -180,12 +188,17 @@ class RetentionLauncherTests(unittest.TestCase):
                                 'https://github.com/owner/project.git'], check=True)
                 (root / 'scripts').mkdir()
                 shutil.copy(binary, root / 'scripts/workflow')
+                for script in self.private.glob('*.py'):
+                    shutil.copy(script, root / 'scripts' / script.name)
+                if root == roots[2]:
+                    shutil.copy(ROOT / 'scripts/workflow_retention.py', root / 'scripts/workflow_retention.py')
             def run(root, kind, args):
-                cmd = ([sys.executable, '-I', str(self.driver)] if kind == 'launcher' else
+                cmd = ([sys.executable, '-I', str(root / 'scripts/workflow_retention.py')] if kind == 'launcher' else
                        [str(root / 'scripts/workflow'), 'retention'] if kind == 'direct' else
-                       [sys.executable, '-I', str(ROOT / 'scripts/workflow_retention.py')])
-                return subprocess.run([*cmd, *args, '--repo-root', str(root), '--archive-root', str(root.parent / 'archives')],
-                                      cwd=root, env=env, capture_output=True)
+                       [sys.executable, '-I', str(root / 'scripts/workflow_retention.py')])
+                return subprocess.run([*cmd, *args, *(['--repo-root', str(root)] if kind == 'direct' else []),
+                                       '--archive-root', str(root.parent / 'archives')],
+                                      cwd=outside, env=env, capture_output=True)
             def normalize(data, root):
                 data = data.replace(os.fsencode(root.parent), b'<ROOT>')
                 return re.sub(rb'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|\+00:00)', b'<TIME>', data)
@@ -216,6 +229,7 @@ class RetentionLauncherTests(unittest.TestCase):
                     self.assertEqual(results[2].returncode, 0, (args, results[2].stderr, results[2].stdout))
                     self.assertEqual(tree(roots[0]), tree(roots[1]), args)
                     self.assertEqual(tree(roots[1]), tree(roots[2]), args)
+                    self.assertEqual(before, sorted(str(p.relative_to(outside)) for p in outside.rglob('*')))
 
 
 if __name__ == '__main__':

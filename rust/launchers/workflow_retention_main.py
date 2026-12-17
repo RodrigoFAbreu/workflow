@@ -2,13 +2,14 @@
 import contextlib
 import importlib.util
 import io
-import subprocess
 
 if __name__ == "__main__":
     argv = sys.argv[1:]
     # Use the frozen grammar, but leave semantic validation to the executable.
     _original_ttl_of = _ttl_of
     _original_file = __file__
+    script_root = str(Path(_original_file).resolve().parent.parent)
+    command = None
     try:
         _ttl_of = lambda value: value
         __file__ = str(Path.cwd() / ".workflow-retention-root-hint" / "scripts" / "launcher.py")
@@ -29,21 +30,18 @@ if __name__ == "__main__":
                     raise
                 args = _parse(probe + ["__launcher_probe_id__"])
         default_root = str(Path(__file__).resolve().parent.parent)
+        command = args.command
         root_hint = args.repo_root if args.repo_root != default_root else None
-    except (RetentionError, SystemExit):
+    except (Exception, SystemExit):
         root_hint = None
     finally:
         _ttl_of = _original_ttl_of
         __file__ = _original_file
 
     if root_hint is None:
-        try:
-            result = subprocess.run(["git", "rev-parse", "--show-toplevel"],
-                                    stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-                                    check=True)
-            root_hint = os.fsdecode(result.stdout.rstrip(b"\n")) or os.getcwd()
-        except (OSError, subprocess.SubprocessError):
-            root_hint = os.getcwd()
+        root_hint = script_root
+        if command is not None and argv and argv[0] == command:
+            argv = [argv[0], "--repo-root", script_root, *argv[1:]]
 
     spec = importlib.util.spec_from_file_location("workflow_launch", Path(__file__).with_name("workflow_launch.py"))
     launcher = importlib.util.module_from_spec(spec)
