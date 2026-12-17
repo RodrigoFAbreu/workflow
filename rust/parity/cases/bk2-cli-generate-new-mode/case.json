@@ -1,0 +1,41 @@
+{
+  "id": "bk2-cli-generate-new-mode",
+  "description": "cli generate new mode",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "umask 027\n\"$@\"\nrc=$?\nstat -c '%a %n' docs/backlog.yaml docs/ROADMAP.md > modes.txt\nexit \"$rc\"",
+      "sh",
+      "{PYTHON}",
+      "-P",
+      "{PARITY}/tools/bk2/launch.py",
+      "{WF}/scripts/workflow_backlog.py",
+      "generate"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "umask 027\n\"$@\"\nrc=$?\nstat -c '%a %n' docs/backlog.yaml docs/ROADMAP.md > modes.txt\nexit \"$rc\"",
+      "sh",
+      "{RUST_TARGET}/workflow",
+      "backlog",
+      "generate"
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "Fixture\n",
+        "files": {
+          "tracked": "fixture\n"
+        }
+      }
+    ]
+  }
+}

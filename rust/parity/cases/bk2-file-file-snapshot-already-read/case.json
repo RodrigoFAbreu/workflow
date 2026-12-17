@@ -1,0 +1,27 @@
+{
+  "id": "bk2-file-file-snapshot-already-read",
+  "description": "file file snapshot already read",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "kind": "function",
+  "function": {
+    "python": "parity_wrappers.bk2_file",
+    "rust_op": "bk2.file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "file-snapshot",
+    "target"
+  ],
+  "kwargs": {
+    "raw": {
+      "b64": "bmV3"
+    }
+  },
+  "chmod": {
+    "target": "0o750"
+  }
+}
