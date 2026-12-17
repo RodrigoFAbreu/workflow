@@ -1,13 +1,14 @@
 # Bundle Manifest
 
 stage: implementation
-bundle_id: 0e8573d14edc4bfcff7008c557216f594821178a3b0f699297d4f2c8e9fb2cf3
+bundle_id: 554810d9d9ff6a2b186f3a0634f7e3ad57fe808acf2362a67ccf8d16e69f02df
 review_content_id: dce1737adf77eada4098def921eb831de18ad5a3c0d451c1fccc5607d8d2ac10
 work_item_id: wi
 work_item_type: process
 base_commit: 4fa4d39cf8660ad6a61000637604b9b834c8f80f
 reviewed_implementation_head: 26ef71453c3e318360b3496c6d5f2f4b56741957
 implementation_revision: 1
+worktree_root: /proc/self/cwd
 generation_head: c17696ff48ccab36604171ce55333cb3c79947cf
 
 ## Protected paths

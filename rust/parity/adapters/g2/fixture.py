@@ -42,7 +42,9 @@ def run(side, script, binary, args, *, trace=None, archive_mtime=None):
                 '  echo /proc/self/cwd; exit 0\nfi\n'
             )
         if fault := env.get("PARITY_G2_FAULT"):
-            if fault == "archive":
+            if fault == "stable-archive":
+                shim(tools, "tar", 'file="$4/current/CHANGED_FILES.txt"\nsed -i "s/^generated:.*/generated: 2000-01-01T00:00:00Z/" "$file"\n' + f'exec {shutil.which("tar")!r} --mtime=@946684800 "$@"\n')
+            elif fault == "archive":
                 shim(tools, "tar", 'echo "tar: fixture archive failure" >&2\nexit 2\n')
             elif fault == "signal":
                 shim(tools, "tar", 'kill -TERM "$PPID"\nexit 143\n')
@@ -71,18 +73,19 @@ def run(side, script, binary, args, *, trace=None, archive_mtime=None):
                 special.unlink()
                 os.mkfifo(special)
             if env.get("PARITY_G2_CONTAINMENT"):
-                home = Path(env["HOME"])
+                home = Path(env["HOME"]).parent / "outside-fixture"
+                home.mkdir(exist_ok=True)
                 (home / "outside").write_text("outside fixture data\n")
                 (home / "keep.txt").write_text("outside fixture data\n")
                 fixture_parent = current / "context-parent"
                 shutil.rmtree(fixture_parent)
-                fixture_parent.symlink_to("../home")
+                fixture_parent.symlink_to("../outside-fixture")
                 with exclude.open("a") as out:
                     out.write("\n/context-parent\n")
                 subprocess.run(["git", "add", "-f", "--", ".ai-review/source/proposal"],
                                cwd=current, env=env, check=True)
                 for name, target in {
-                    "escape": "../home/outside", "index": ".git/config",
+                    "escape": "../outside-fixture/outside", "index": ".git/config",
                     "target-link": "same.txt", "untracked-link": "new.txt",
                     "ignored-link": ".ai-review/current/CONTEXT_FILES.txt",
                 }.items():
@@ -96,7 +99,9 @@ def run(side, script, binary, args, *, trace=None, archive_mtime=None):
                 subprocess.run(["git", "update-ref", b"refs/heads/base-\xff", "HEAD"],
                                cwd=current, env=env, check=True)
             cwd = current / env.get("PARITY_G2_SUBDIR", ".")
-            launcher = Path(env["HOME"]) / script.name
+            launcher_dir = Path(env["HOME"]).parent / "launcher"
+            launcher_dir.mkdir(exist_ok=True)
+            launcher = launcher_dir / script.name
             if not launcher.is_symlink():
                 launcher.symlink_to(script)
             prog = os.path.relpath(launcher, cwd)

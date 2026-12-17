@@ -33,11 +33,6 @@ pub(super) fn run(argv0: Option<&OsStr>, args: &[OsString], cwd: Option<&Path>) 
         cwd: cwd.map(Path::to_path_buf),
         prog,
     };
-    // This is a top-level CLI entry point. Apply the script's unset before starting Git
-    // or the in-process Python ports, which also read the inherited environment.
-    for name in CONFLICTING_PATHSPEC_ENV {
-        std::env::remove_var(name);
-    }
     shell.out.status = shell.generate(args).err().unwrap_or(0);
     shell.out
 }
@@ -630,7 +625,10 @@ impl Shell<'_> {
             args: args.iter().map(|arg| (*arg).into()).collect(),
             cwd: self.cwd.clone(),
             cwd_repr: CwdRepr::Str,
-            env_remove: Vec::new(),
+            env_remove: CONFLICTING_PATHSPEC_ENV
+                .iter()
+                .map(|name| (*name).into())
+                .collect(),
             env_set: Vec::new(),
             stdin: input,
             timeout: None,

@@ -2,7 +2,7 @@
 
 use super::{
     io_message, is_link, nul_fields, status, substitution, Review, Shell, Step, AMENDMENT, ARCHIVE,
-    CHANGES,
+    CHANGES, CONFLICTING_PATHSPEC_ENV,
 };
 use std::ffi::{OsStr, OsString};
 use std::fs::{self, DirBuilder, File, OpenOptions};
@@ -335,6 +335,9 @@ impl Shell<'_> {
         let archive = review.archive_root.join(ARCHIVE);
         let temp = review.archive_root.join("review-bundle.tar.gz.tmp");
         let mut tar = Command::new("tar");
+        for name in CONFLICTING_PATHSPEC_ENV {
+            tar.env_remove(name);
+        }
         tar.arg("-czf")
             .arg(&temp)
             .arg("-C")
