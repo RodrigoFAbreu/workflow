@@ -1,0 +1,42 @@
+{
+  "id": "bk1-validate-detail-not-string",
+  "kind": "function",
+  "description": "detail not string",
+  "function": {
+    "python": "parity_wrappers.bk1_validate",
+    "rust_op": "bk1.validate",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "version": 1,
+      "items": [
+        {
+          "id": "a",
+          "title": "Item a",
+          "order": 1,
+          "status": "next",
+          "detail": 0
+        }
+      ]
+    },
+    {
+      "item": [
+        {
+          "_item": 3,
+          "depends_on": 7
+        }
+      ],
+      "version": 1,
+      "items": 2
+    }
+  ],
+  "kwargs": {
+    "attributes": true
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

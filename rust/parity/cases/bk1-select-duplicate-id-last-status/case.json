@@ -1,0 +1,46 @@
+{
+  "id": "bk1-select-duplicate-id-last-status",
+  "kind": "function",
+  "description": "duplicate id last status",
+  "function": {
+    "python": "parity_wrappers.bk1_select",
+    "rust_op": "bk1.select",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "version": 1,
+      "items": [
+        {
+          "id": "a",
+          "title": "Item a",
+          "order": 1,
+          "status": "in-progress",
+          "depends_on": [
+            "b"
+          ]
+        },
+        {
+          "id": "b",
+          "title": "Item b",
+          "order": 2,
+          "status": "idea"
+        },
+        {
+          "id": "b",
+          "title": "Item b",
+          "order": 3,
+          "status": "done"
+        }
+      ]
+    }
+  ],
+  "kwargs": {
+    "attributes": false
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

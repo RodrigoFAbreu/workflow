@@ -1,0 +1,45 @@
+{
+  "deleted": [],
+  "entries": {
+    "docs": {
+      "type": "dir"
+    },
+    "docs/items": {
+      "type": "dir"
+    },
+    "docs/items/Real.md": {
+      "exec": false,
+      "sha256": "8a3155eed41746cfdbd2f92b8edb3efde0dacf10c1f627b8358e15138720fadc",
+      "type": "file"
+    },
+    "docs/items/broken.md": {
+      "target": "none.md",
+      "type": "symlink"
+    },
+    "docs/items/dir": {
+      "type": "dir"
+    },
+    "docs/items/dir/page.md": {
+      "exec": false,
+      "sha256": "74f9052e0ced72a79007b1d0c539101f93eab0e791dd5ae9e88450bcac580d09",
+      "type": "file"
+    },
+    "docs/items/link-dir": {
+      "target": "dir",
+      "type": "symlink"
+    },
+    "docs/items/link.md": {
+      "target": "Real.md",
+      "type": "symlink"
+    },
+    "docs/items/outside.md": {
+      "target": "../../../../escape.md",
+      "type": "symlink"
+    },
+    "other.md": {
+      "exec": false,
+      "sha256": "7e4fa2eb8c7ac089739d5defc4489fad68a100d92082ca35c6b40a4524821f87",
+      "type": "file"
+    }
+  }
+}

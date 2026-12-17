@@ -1,0 +1,65 @@
+{
+  "id": "bk1-select-warn-and-choose",
+  "kind": "function",
+  "description": "warn and choose",
+  "function": {
+    "python": "parity_wrappers.bk1_select",
+    "rust_op": "bk1.select",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "version": 1,
+      "items": [
+        {
+          "id": "a",
+          "title": "Item a",
+          "order": 1,
+          "status": "in-progress",
+          "depends_on": [
+            "d",
+            "x"
+          ]
+        },
+        {
+          "id": "b",
+          "title": "Item b",
+          "order": 2,
+          "status": "in-progress",
+          "depends_on": [
+            "x"
+          ]
+        },
+        {
+          "id": "c",
+          "title": "Item c",
+          "order": 3,
+          "status": "next",
+          "size": 1,
+          "detail": "docs/items/Real.md",
+          "release": "secret"
+        },
+        {
+          "id": "d",
+          "title": "Item d",
+          "order": 5,
+          "status": "idea"
+        },
+        {
+          "id": "x",
+          "title": "Item x",
+          "order": 4,
+          "status": "idea"
+        }
+      ]
+    }
+  ],
+  "kwargs": {
+    "attributes": false
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

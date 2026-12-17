@@ -1,0 +1,42 @@
+{
+  "id": "bk1-edit-missing-value-span",
+  "kind": "function",
+  "description": "missing value span",
+  "function": {
+    "python": "parity_wrappers.bk1_edit",
+    "rust_op": "bk1.edit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "version: 1\nitems:\n  - id: alpha\n    title: Alpha\n    order: 1\n    state: next",
+    "alpha",
+    "done"
+  ],
+  "kwargs": {
+    "parsed": [
+      {
+        "version": 1,
+        "items": [
+          {
+            "id": "alpha",
+            "title": "Item alpha",
+            "order": 1,
+            "status": "next"
+          }
+        ]
+      },
+      {
+        "item": [
+          {
+            "status": 6
+          }
+        ]
+      }
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

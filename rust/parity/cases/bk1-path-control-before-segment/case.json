@@ -1,0 +1,20 @@
+{
+  "id": "bk1-path-control-before-segment",
+  "kind": "function",
+  "description": "control before segment",
+  "function": {
+    "python": "parity_wrappers.bk1_path",
+    "rust_op": "bk1.path",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "a//b"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,21 @@
+{
+  "id": "bk1-parse-bytes-ok",
+  "kind": "function",
+  "description": "bytes ok",
+  "function": {
+    "python": "parity_wrappers.bk1_parse",
+    "rust_op": "bk1.parse",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "b64": "dmVyc2lvbjogMQppdGVtczoKICAtIGlkOiBhbHBoYQogICAgdGl0bGU6IEFscGhhCiAgICBvcmRlcjogMQogICAgc3RhdHVzOiBuZXh0"
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

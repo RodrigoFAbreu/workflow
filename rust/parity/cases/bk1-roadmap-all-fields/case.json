@@ -1,0 +1,66 @@
+{
+  "id": "bk1-roadmap-all-fields",
+  "kind": "function",
+  "description": "all fields",
+  "function": {
+    "python": "parity_wrappers.bk1_roadmap",
+    "rust_op": "bk1.roadmap",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "version": 1,
+      "items": [
+        {
+          "id": "c",
+          "title": "A \\ | [ ] < > ` 🦀",
+          "order": 3,
+          "status": "done",
+          "release": "r1.2",
+          "size": 5,
+          "depends_on": [
+            "a",
+            "b"
+          ],
+          "detail": "docs/items/a.md"
+        },
+        {
+          "id": "a",
+          "title": "Item a",
+          "order": 1,
+          "status": "idea"
+        },
+        {
+          "id": "d",
+          "title": "Item d",
+          "order": 4,
+          "status": "done"
+        },
+        {
+          "id": "b",
+          "title": "Item b",
+          "order": 2,
+          "status": "in-progress"
+        },
+        {
+          "id": "e",
+          "title": "Item e",
+          "order": 5,
+          "status": "next",
+          "detail": "",
+          "release": "ignored"
+        }
+      ]
+    },
+    "docs/backlog.yaml",
+    "docs/pages/ROADMAP.md"
+  ],
+  "kwargs": {
+    "attributes": false
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

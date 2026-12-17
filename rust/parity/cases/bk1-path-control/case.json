@@ -1,0 +1,20 @@
+{
+  "id": "bk1-path-control",
+  "kind": "function",
+  "description": "control",
+  "function": {
+    "python": "parity_wrappers.bk1_path",
+    "rust_op": "bk1.path",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "x\u0000"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

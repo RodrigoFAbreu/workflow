@@ -1,0 +1,24 @@
+{
+  "id": "bk1-edit-insert-before-title",
+  "kind": "function",
+  "description": "insert before title",
+  "function": {
+    "python": "parity_wrappers.bk1_edit",
+    "rust_op": "bk1.edit",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "version: 1\nitems:\n  - status: next\n    title: Other\n    id: alpha",
+    "alpha",
+    "done",
+    "v2"
+  ],
+  "kwargs": {
+    "attributes": false
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

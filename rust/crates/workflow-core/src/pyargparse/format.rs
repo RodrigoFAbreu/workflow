@@ -246,6 +246,13 @@ impl<'a> Formatter<'a> {
         }
     }
 
+    fn subparser_metavar(&self) -> Option<String> {
+        self.parser.subparsers.as_ref().map(|sub| {
+            let names: Vec<_> = sub.parsers.iter().map(|(name, _)| name.as_str()).collect();
+            format!("{{{}}}", names.join(","))
+        })
+    }
+
     /// `_get_actions_usage_parts`: the parts and the index where the positional's begin (the
     /// positional is never in a group).
     fn usage_parts(&self) -> (Vec<String>, usize) {
@@ -322,6 +329,9 @@ impl<'a> Formatter<'a> {
                 Self::format_args(&actions[i]),
                 t.reset
             ));
+        }
+        if let Some(metavar) = self.subparser_metavar() {
+            parts.push(format!("{}{metavar} ...{}", t.summary_action, t.reset));
         }
         (parts, pos_start)
     }
@@ -473,11 +483,17 @@ impl<'a> Formatter<'a> {
     /// (the one positional, when there is one) and the `options` section.
     pub(super) fn format_help(&self) -> String {
         let section_indent = INDENT_INCREMENT;
+        let subparser_metavar = self.subparser_metavar();
         let action_max_length = self
             .parser
             .actions
             .iter()
             .map(|a| self.dlen(&self.invocation(a)) + section_indent)
+            .chain(
+                subparser_metavar
+                    .iter()
+                    .map(|name| len(name) + section_indent),
+            )
             .max()
             .unwrap_or(0);
         let mut help = self.usage();
@@ -486,13 +502,16 @@ impl<'a> Formatter<'a> {
         }
         let t = self.theme;
         for (heading, positional) in [("positional arguments", true), ("options", false)] {
-            let items: String = self
+            let mut items: String = self
                 .parser
                 .actions
                 .iter()
                 .filter(|a| a.is_positional() == positional)
                 .map(|a| self.action(a, section_indent, action_max_length))
                 .collect();
+            if let Some(name) = subparser_metavar.as_ref().filter(|_| positional) {
+                items.push_str(&format!("  {}{name}{}\n", t.action, t.reset));
+            }
             if !items.is_empty() {
                 help.push_str(&format!("\n{}{heading}:{}\n{items}\n", t.heading, t.reset));
             }

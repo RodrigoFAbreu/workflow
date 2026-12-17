@@ -1,0 +1,22 @@
+{
+  "id": "g1-realpath-symlink-to-dotgit",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "realpath",
+      ".",
+      "alias/file"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "realpath",
+      ".",
+      "alias/file"
+    ]
+  },
+  "cwd_tree": true
+}

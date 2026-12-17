@@ -1,0 +1,19 @@
+{
+  "id": "bk1-parse-crlf",
+  "kind": "function",
+  "description": "crlf",
+  "function": {
+    "python": "parity_wrappers.bk1_parse",
+    "rust_op": "bk1.parse",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "version: 1\r\nitems:\r\n  - id: alpha\r\n    title: Alpha\r\n    order: 1\r\n    status: next"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

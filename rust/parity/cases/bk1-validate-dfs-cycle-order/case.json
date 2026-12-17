@@ -1,0 +1,69 @@
+{
+  "id": "bk1-validate-dfs-cycle-order",
+  "kind": "function",
+  "description": "dfs cycle order",
+  "function": {
+    "python": "parity_wrappers.bk1_validate",
+    "rust_op": "bk1.validate",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "version": 1,
+      "items": [
+        {
+          "id": "a",
+          "title": "Item a",
+          "order": 1,
+          "status": "next",
+          "depends_on": [
+            "c",
+            "b"
+          ]
+        },
+        {
+          "id": "b",
+          "title": "Item b",
+          "order": 2,
+          "status": "next",
+          "depends_on": [
+            "a"
+          ]
+        },
+        {
+          "id": "c",
+          "title": "Item c",
+          "order": 3,
+          "status": "next",
+          "depends_on": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "item": [
+        {
+          "_item": 3,
+          "depends_on": 7
+        },
+        {
+          "_item": 8,
+          "depends_on": 12
+        },
+        {
+          "_item": 13,
+          "depends_on": 17
+        }
+      ],
+      "version": 1,
+      "items": 2
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

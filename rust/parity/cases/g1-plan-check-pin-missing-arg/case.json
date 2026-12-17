@@ -1,0 +1,21 @@
+{
+  "id": "g1-plan-check-pin-missing-arg",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "plan-check-pin",
+      ".",
+      "wi"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "plan-check-pin",
+      ".",
+      "wi"
+    ]
+  }
+}

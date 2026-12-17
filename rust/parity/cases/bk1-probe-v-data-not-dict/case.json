@@ -1,0 +1,24 @@
+{
+  "id": "bk1-probe-v-data-not-dict",
+  "kind": "function",
+  "description": "bk1-probe-v-data-not-dict",
+  "function": {
+    "python": "parity_wrappers.bk1_validate",
+    "rust_op": "bk1.validate",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      1
+    ],
+    {
+      "item": []
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

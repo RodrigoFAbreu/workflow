@@ -124,7 +124,7 @@ fn subcommand_parser(command: &str, repo_default: &str, colorize: bool) -> Argum
         } else {
             "work_item_id"
         };
-        report.add_argument(Arg::positional(dest, "work_item_id", multiple));
+        report.add_argument(Arg::positional_with(dest, "work_item_id", multiple));
         let help = match command {
             "archive" => "write the archive and its index line",
             "remove" => "verify against the archive, then remove the folder",

@@ -1,0 +1,55 @@
+# The private trailer corpus test (docs/rust-port/GOLDENS.md). It runs after a merge to main, on
+# a weekly schedule and on a manual dispatch, never on a pull request: its secret is an
+# ENVIRONMENT secret of the `trailer-corpus` environment, whose deployment-branch policy allows
+# only `main`, so GitHub itself refuses the secret to any other ref.
+#
+# There is deliberately no pull_request or pull_request_target trigger. Before a merge, lanes
+# run `cargo test -p workflow-core --test trailer_corpus` locally against the private copy.
+#
+# This job assumes GitHub-hosted, ephemeral runners: the decrypted corpus lives under
+# RUNNER_TEMP until the script's exit trap removes it, and a cancelled or timed-out step could
+# leave it behind on a runner that outlives the job. Never point it at a self-hosted runner.
+#
+# Nothing here caches or uploads anything, and the secret is in the decrypt step's env only.
+name: Trailer corpus
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/trailer-corpus.yml"
+      - "rust/ci/run_trailer_corpus.sh"
+      - "rust/crates/**"
+      - "rust/Cargo.lock"
+      - "rust/rust-toolchain.toml"
+  schedule:
+    - cron: "43 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  trailer-corpus:
+    runs-on: ubuntu-latest
+    environment: trailer-corpus
+    permissions:
+      contents: read
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # `rustup toolchain install` with no argument reads rust-toolchain.toml.
+      - name: Install the pinned toolchain
+        run: |
+          rustup toolchain install --profile minimal
+          cargo --version
+      - name: Trailer corpus
+        env:
+          TRAILER_CORPUS_PASSPHRASE: ${{ secrets.TRAILER_CORPUS_PASSPHRASE }}
+        run: ci/run_trailer_corpus.sh

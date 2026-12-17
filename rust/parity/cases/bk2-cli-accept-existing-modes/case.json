@@ -1,0 +1,43 @@
+{
+  "id": "bk2-cli-accept-existing-modes",
+  "description": "cli accept existing modes",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "chmod 751 docs/backlog.yaml; chmod 640 docs/ROADMAP.md; umask 077\n\"$@\"\nrc=$?\nstat -c '%a %n' docs/backlog.yaml docs/ROADMAP.md > modes.txt\nexit \"$rc\"",
+      "sh",
+      "{PYTHON}",
+      "-P",
+      "{PARITY}/tools/bk2/launch.py",
+      "{WF}/scripts/workflow_backlog.py",
+      "accept",
+      "alpha"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "chmod 751 docs/backlog.yaml; chmod 640 docs/ROADMAP.md; umask 077\n\"$@\"\nrc=$?\nstat -c '%a %n' docs/backlog.yaml docs/ROADMAP.md > modes.txt\nexit \"$rc\"",
+      "sh",
+      "{RUST_TARGET}/workflow",
+      "backlog",
+      "accept",
+      "alpha"
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "Fixture\n",
+        "files": {
+          "tracked": "fixture\n"
+        }
+      }
+    ]
+  }
+}
