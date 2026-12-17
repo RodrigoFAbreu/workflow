@@ -1,7 +1,7 @@
 {
-  "id": "a2c-g1b-generation-recorded-head-malformed",
+  "id": "a2c-generation-recorded-ambiguous-trailer",
   "kind": "cli",
-  "description": "G1b generation recorded head malformed",
+  "description": "Bundle generation record when two commits carry the same record trailer",
   "argv": {
     "python": [
       "sh",
@@ -50,15 +50,19 @@
         "tag": "v0"
       },
       {
-        "id": "c1",
-        "message": "break\n",
+        "id": "t",
+        "message": "record\n\nWorkflow-Bundle-Generation-Record: w1/1\nWorkflow-Work-Item: w1\n",
         "files": {
-          "docs/ai-workflow/WORKFLOW_STATE.json": "{ this is not json\n"
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"AWAITING_LOCAL_IMPLEMENTATION_REVIEW\",\n      \"checkpoints\": {},\n      \"current_checkpoint_id\": null,\n      \"state_revision\": 2,\n      \"amendment_history\": [],\n      \"amendment_base_commit\": null,\n      \"work_item_id\": \"w1\",\n      \"work_item_type\": \"process\",\n      \"governing_workflow_version\": \"2.2\",\n      \"base_commit\": \"v0\",\n      \"reviewed_implementation_head\": \"1cfd75a62dbbe44943df0108efb97f92f8c36d57\",\n      \"implementation_revision\": 1,\n      \"last_transition\": \"2026-12-12T00:00:00Z\"\n    }\n  },\n  \"active_work_item_id\": \"w1\"\n}\n"
+        }
+      },
+      {
+        "id": "t2",
+        "message": "record\n\nWorkflow-Bundle-Generation-Record: w1/1\nWorkflow-Work-Item: w1\n",
+        "files": {
+          "a.txt": "b"
         }
       }
-    ],
-    "unstaged": {
-      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"AWAITING_LOCAL_IMPLEMENTATION_REVIEW\",\n      \"checkpoints\": {},\n      \"current_checkpoint_id\": null,\n      \"state_revision\": 2,\n      \"amendment_history\": [],\n      \"amendment_base_commit\": null,\n      \"work_item_id\": \"w1\",\n      \"work_item_type\": \"process\",\n      \"governing_workflow_version\": \"2.2\",\n      \"base_commit\": \"v0\",\n      \"reviewed_implementation_head\": \"1cfd75a62dbbe44943df0108efb97f92f8c36d57\",\n      \"implementation_revision\": 1,\n      \"last_transition\": \"2026-12-12T00:00:00Z\"\n    }\n  },\n  \"active_work_item_id\": \"w1\"\n}\n"
-    }
+    ]
   }
 }

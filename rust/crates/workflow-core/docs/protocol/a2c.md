@@ -52,14 +52,14 @@ temporary paths and freshly minted identifiers.
 |---|---:|---|
 | `a2c-entry-*` | 4 | Reachable entry and all three refusal causes. |
 | `a2c-start-*` | 23 | Four outcomes, adoption, durable completion release, blocked selection, identity and claim disagreements, lifecycle refusals. |
-| `a2c-complete-*` | 17 | Last and non-last checkpoint, full state staging, fenced commit, approval-policy validation, obligations, durability, failed hooks, and pending completion. |
+| `a2c-complete-*` | 18 | Last and non-last checkpoint, full state staging, fenced commit, approval-policy validation, obligations, durability, failed hooks, pending completion, and a committed state that is not JSON. |
 | `a2c-takeover-*` | 9 | Absent and foreign claims, accepted and refused literals, ordinary and destructive guards. |
 | `a2c-observe-*` | 9 | Entry, baseline, already released, live guard, and conflicting state and claim observations. |
 | `a2c-release-*` | 10 | Both baselines, repeated release, missing and stale confirmations, live guard, foreign claim, and a commit after start. |
-| `a2c-self-review-*` | 8 | Transition, no-op, pending transition, outstanding checkpoint, wrong phase, and commit and validator failures. |
-| `a2c-generation-*` | 21 | Both stages, legacy version, PR key, ordinary and same-content rounds, scoped staging, source and interval refusals, both retry windows. |
+| `a2c-self-review-*` | 10 | Transition, no-op, pending transition, outstanding checkpoint, wrong phase, commit and validator failures, a missing `last_transition`, and a committed state that is not JSON. |
+| `a2c-generation-*` | 25 | Both stages, legacy version, PR key, ordinary and same-content rounds, scoped staging, source and interval refusals, both retry windows, a committed state that is not JSON, a missing base commit, and a duplicated record trailer. |
 | `a2c-resume-*` | 18 | Confirmations, lifecycle and registry refusals, stale approval, scoped commit, pending resume, and rollback. |
-| `a2c-diagnose-*` | 16 | Reachable phases, excluded history, missing record, protected content, merge, ambiguous record, and stale recovered bundle. |
+| `a2c-diagnose-*` | 17 | Reachable phases, excluded history, missing record, protected content, merge, ambiguous record, stale recovered bundle, and a recovery commit that changes another path. |
 | `a2c-recover-*` | 12 | Confirmations, scoped supersession, pending state, commit and staging failures, and superseded record values. |
 
 Both parity modes match 141 cases byte for byte after fixture normalization and match the pinned
