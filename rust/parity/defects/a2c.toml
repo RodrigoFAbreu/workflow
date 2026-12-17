@@ -50,3 +50,10 @@ kind = "divergence"
 description = "Under D-009, provenance-recover re-verifies the current record under the state lock and binds it to the supplied superseded commit. The frozen command applies after its earlier confirmation without that recheck. The cases pin disagreement with the supplied commit and a record that changes between the initial read and the locked write."
 link = ""
 cases = ["a2c-recover-superseded-mismatch", "a2c-recover-superseded-race"]
+
+[[defect]]
+id = "DIV-OQ2-PENDING-CHECKPOINT-COMPLETION"
+kind = "divergence"
+description = "Under D-009 and owner decision OQ2, checkpoint complete commits a pending completion when replay from HEAD reproduces the working item, including the checkpoint start when that start is also uncommitted. The frozen completion writer bumps the revision again when invoked on the pending state."
+link = ""
+cases = ["a2c-complete-pending", "a2c-complete-pending-start-uncommitted"]

@@ -7,14 +7,15 @@ use std::path::Path;
 use serde_json::Value;
 
 use crate::constants::{
-    CONTINUE_CLAIM, DEFAULT_STATE_PATH, DESTRUCTIVE, FRESH, WORKTREE_IDENTITY_PATH,
+    CONTINUE_CLAIM, DEFAULT_STATE_PATH, DESTRUCTIVE, FRESH, NO_CHECKPOINT, RESUME,
+    WORKTREE_IDENTITY_PATH,
 };
 use crate::errors::{is_workflow_class, Attr, WorkflowError};
 use crate::gate_policy_history::{assert_gate_policy_fields_unchanged_or_tightened, Gp};
-use crate::git::{run_text, GitEnv};
+use crate::git::{run_text, GitEnv, SystemGit};
 use crate::git_state::read_json_at_commit_or_empty;
-use crate::git_transitions::{committed_checkpoint_status, head_sha};
-use crate::git_transitions_5c_claims::write_worktree_identity;
+use crate::git_transitions::{committed_checkpoint_status, head_sha, system_python_program};
+use crate::git_transitions_5c_claims::{resolve_claim, write_worktree_identity};
 use crate::git_transitions_5d::{
     observe_checkpoint_start_release, owner_mutation, release_checkpoint, OwnerWindow,
 };
@@ -28,7 +29,7 @@ use crate::pure_state::authorization::checkpoint_start_release_confirmation;
 use crate::pure_state::checkpoint::select_next_checkpoint;
 use crate::pure_state::checkpoint_transitions::{
     complete_checkpoint, enter_self_reviewing_implementation, transition_checkpoint_in_progress,
-    SystemPreFlight,
+    CompletionPreFlight, SystemPreFlight,
 };
 use crate::pyfmt::ops::py_subscript;
 use crate::state_reader::load_json;
@@ -83,6 +84,7 @@ fn start(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
         &ctx.now,
     );
     let selected = select_next_checkpoint(ctx.work_item(), &registry(ctx)?)?;
+    let claim_existed = resolve_claim(git, root, id)?.is_some();
     let (outcome, checkpoint, mut token) = resolve_checkpoint_ownership(
         git,
         temp,
@@ -94,9 +96,9 @@ fn start(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
         now,
     )
     .map_err(claim_error)?;
-    let mut start_commit = ctx.work_item()["checkpoints"][checkpoint.as_str().unwrap_or_default()]
-        ["start_commit"]
-        .clone();
+    let mut start_commit = checkpoint.as_str().map_or(Value::Null, |cp| {
+        ctx.work_item()["checkpoints"][cp]["start_commit"].clone()
+    });
     if matches!(outcome, FRESH | CONTINUE_CLAIM) {
         let cp = checkpoint
             .as_str()
@@ -136,14 +138,21 @@ fn start(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
             .map_err(claim_error)
         })?;
     }
+    let mut fields = vec![
+        ("outcome", Value::from(outcome)),
+        ("checkpoint_id", checkpoint),
+        ("owner_token", token),
+        ("start_commit", start_commit),
+    ];
+    if outcome == RESUME && !claim_existed {
+        fields.push(("adopted_claim", Value::Bool(true)));
+    }
+    if matches!(outcome, FRESH | NO_CHECKPOINT) && claim_existed {
+        fields.push(("released_claim", Value::Bool(true)));
+    }
     Ok(Done {
         result: outcome,
-        fields: vec![
-            ("outcome", Value::from(outcome)),
-            ("checkpoint_id", checkpoint),
-            ("owner_token", token),
-            ("start_commit", start_commit),
-        ],
+        fields,
         commit: None,
     })
 }
@@ -154,6 +163,62 @@ fn gate_policy(ctx: &Ctx<'_>, commit: &str) -> Result<(), Error> {
         &ctx.repo_root,
         &Value::from(commit),
     )
+}
+
+/// A completion can follow an uncommitted start. Rebuild both transitions in that
+/// case and compare the entire item before using the pending write.
+fn pending_completion(
+    ctx: &Ctx<'_>,
+    state: &Value,
+    checkpoint: &str,
+    registry: &Value,
+    preflight: &dyn CompletionPreFlight,
+) -> Result<bool, Error> {
+    let (git, root, id) = (ctx.seams.git, &ctx.repo_root, &ctx.work_item_id);
+    let item = &state["work_items"][id];
+    let entry = &item["checkpoints"][checkpoint];
+    if entry["status"] != "COMPLETE" || item["last_completed_checkpoint_id"] != checkpoint {
+        return Ok(false);
+    }
+    let Some(clock) = item["last_transition"].as_str() else {
+        return Ok(false);
+    };
+    let head = read_json_at_commit_or_empty(git, root, "HEAD", DEFAULT_STATE_PATH)?;
+    let parent = &head["work_items"][id];
+    let status = parent["checkpoints"][checkpoint]["status"].as_str();
+    if status == Some("COMPLETE")
+        || !pending_field_set(
+            Some(parent),
+            item,
+            &[
+                "checkpoints",
+                "phase",
+                "current_checkpoint_id",
+                "state_revision",
+                "last_completed_checkpoint_id",
+                "last_transition",
+            ],
+            &["checkpoints", "state_revision"],
+        )
+    {
+        return Ok(false);
+    }
+    let start = if status == Some("IN_PROGRESS") {
+        head
+    } else {
+        let Some(start_commit) = entry["start_commit"].as_str() else {
+            return Ok(false);
+        };
+        match transition_checkpoint_in_progress(&head, id, checkpoint, start_commit, clock) {
+            Ok(state) => state,
+            Err(error) if error.class_name() == "IllegalCheckpointStartPhaseError" => {
+                return Ok(false)
+            }
+            Err(error) => return Err(error),
+        }
+    };
+    let rebuilt = complete_checkpoint(&start, id, checkpoint, registry, clock, root, preflight)?;
+    Ok(rebuilt["work_items"][id] == *item)
 }
 
 fn checkpoint_complete(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
@@ -205,20 +270,17 @@ fn checkpoint_complete(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
                     ),
                 ));
             }
+            let python = SystemGit::with_program(system_python_program());
+            let preflight = SystemPreFlight {
+                git,
+                python: &python,
+                temp,
+            };
             let new_state = txn.publish_for_commit(|state| {
-                complete_checkpoint(
-                    state,
-                    id,
-                    cp,
-                    &registry,
-                    now,
-                    root,
-                    &SystemPreFlight {
-                        git,
-                        python: git,
-                        temp,
-                    },
-                )
+                if pending_completion(ctx, state, cp, &registry, &preflight)? {
+                    return Ok(std::mem::take(state));
+                }
+                complete_checkpoint(state, id, cp, &registry, now, root, &preflight)
             })?;
             let mut add = vec![
                 "git",

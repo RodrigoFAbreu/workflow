@@ -17,6 +17,7 @@ def registry(ctx):
 def start(ctx):
     root, item, now = ctx.repo_root, ctx.work_item_id, ctx.now
     selected = ws.select_next_checkpoint(ctx.work_item, registry(ctx))
+    claim_existed = ws.resolve_claim(root, item) is not None
     try:
         outcome, checkpoint, token = ws.resolve_checkpoint_ownership(
             root, ctx.work_item, item, selected, now=now
@@ -40,10 +41,15 @@ def start(ctx):
         if evidence is not None and type(exc).__module__ == ws.__name__:
             raise Refusal(type(exc).__name__, str(exc), getattr(exc, "code", None), evidence) from exc
         raise
-    return outcome, {
+    fields = {
         "outcome": outcome, "checkpoint_id": checkpoint, "owner_token": token,
         "start_commit": start_commit,
-    }, None
+    }
+    if outcome == ws.RESUME and not claim_existed:
+        fields["adopted_claim"] = True
+    if outcome in (ws.FRESH, ws.NO_CHECKPOINT) and claim_existed:
+        fields["released_claim"] = True
+    return outcome, fields, None
 
 
 def commit(ctx, subject, trailers, body=None):
@@ -174,8 +180,7 @@ def generation_item(ctx):
 
 
 def stage_item(ctx):
-    if not ws.stage_scoped_state(ctx.repo_root, ctx.work_item_id):
-        stage_whole_state(ctx)
+    ws._stage_state_for_commit(ctx.repo_root, ctx.work_item_id)
 
 
 def generation_trailers(ctx, revision, superseded):

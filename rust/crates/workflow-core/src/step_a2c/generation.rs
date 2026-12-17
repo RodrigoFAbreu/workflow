@@ -1,13 +1,13 @@
 use serde_json::{Map, Value};
 
-use super::{item_trailer, stage_whole_state};
+use super::item_trailer;
 use crate::constants::{
     DEFAULT_STATE_PATH, ORDINARY_BUNDLE_GENERATION_RECORD_FIELDS,
     RECOVERED_BUNDLE_GENERATION_RECORD_FIELDS,
 };
 use crate::fingerprint_io::assert_bundle_not_rejected;
-use crate::git_state::{read_json_at_commit_or_empty, stage_scoped_state, Scope};
-use crate::git_transitions::head_sha;
+use crate::git_state::{read_json_at_commit_or_empty, Scope};
+use crate::git_transitions::{head_sha, stage_state_for_commit};
 use crate::git_transitions_5c::validate_bundle_generation_record_commit;
 use crate::git_transitions_5d::discover_current_bundle_generation_record_commit;
 use crate::git_transitions_5f::resolve_bundle_generation_outcome;
@@ -23,10 +23,7 @@ use crate::step_txn::{commit_argv, pending_field_set, with_locks, Txn};
 use crate::wferr::Error;
 
 pub(super) fn stage_item(txn: &Txn<'_>, id: &str) -> Result<(), Error> {
-    if !stage_scoped_state(txn.git, &txn.repo_root, &Scope::WorkItem(id.to_owned()))? {
-        stage_whole_state(txn)?;
-    }
-    Ok(())
+    stage_state_for_commit(txn.git, &txn.repo_root, &Scope::WorkItem(id.to_owned()))
 }
 
 pub(super) fn generation_trailers(
