@@ -1,7 +1,9 @@
+import importlib.util
 import json
 import os
 from pathlib import Path
 import signal
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -9,7 +11,11 @@ import unittest
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-SCRATCH = Path(os.environ.get("TMPDIR", "/tmp"))
+SCRATCH = Path(os.environ.get("TMPDIR", "/home/rodrigo/Workspace/rust-port/scratch/a3a/impl/fix1"))
+SCRIPTS = ROOT / "scripts"
+spec = importlib.util.spec_from_file_location("frozen_protocol", SCRIPTS / "workflow_protocol.py")
+frozen = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(frozen)
 
 
 class LauncherTests(unittest.TestCase):
@@ -17,8 +23,17 @@ class LauncherTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory(dir=SCRATCH)
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
-        self.driver = self.root / "driver.py"
-        self.driver.write_text("import sys\nsys.path.insert(0, %r)\nimport workflow_launch\nsys.exit(workflow_launch.launch_protocol('2.29.23'))\n" % str(HERE))
+        private = self.root / "private"
+        private.mkdir()
+        for source in SCRIPTS.glob("*.py"):
+            if source.name != "workflow_protocol.py":
+                shutil.copy(source, private / source.name)
+        shutil.copy(HERE / "workflow_launch.py", private / "workflow_launch.py")
+        self.driver = private / "workflow_protocol.py"
+        source = (SCRIPTS / "workflow_protocol.py").read_text()
+        main = 'if __name__ == "__main__":\n    sys.exit(main())\n'
+        self.assertTrue(source.endswith(main))
+        self.driver.write_text(source[:-len(main)] + (HERE / "workflow_protocol_main.py").read_text())
         self.binary = self.root / "scripts" / "workflow"
         self.binary.parent.mkdir()
         self.binary.write_text("#!/usr/bin/python3\nimport json,os,signal,sys\nprint(json.dumps([sys.argv,os.getcwd(),sys.stdin.read(),os.getenv('MARK'),os.getenv('WORKFLOW_PRIVATE_EXECUTABLE')]))\nif os.getenv('SIGNAL'): os.kill(os.getpid(),signal.SIGTERM)\nsys.exit(int(os.getenv('EXIT','0')))\n")
@@ -49,21 +64,25 @@ class LauncherTests(unittest.TestCase):
         (other / 'scripts').mkdir(parents=True)
         (other / 'scripts' / 'workflow').write_text('#!/bin/sh\nprintf selected-other\n')
         (other / 'scripts' / 'workflow').chmod(0o755)
-        for args in [('--repo-root', str(other), 'describe'), ('--repo-r='+str(other), 'describe'),
+        for args in [('--repo-root', str(other), 'describe'), ('--repo-root='+str(other), 'describe'), ('--repo-r='+str(other), 'describe'),
                      ('--repo-root', '/absent', '--repo-root', str(other), 'describe')]:
+            expected = frozen._parser().parse_args(args).repo_root.resolve()
+            self.assertEqual(expected, other)
             p = self.run_launcher(*args)
             self.assertEqual((p.returncode, p.stdout), (0, 'selected-other'))
         p = self.run_launcher('--repo-root', str(other), 'describe', env={'WORKFLOW_PRIVATE_EXECUTABLE': str(self.binary)})
         self.assertEqual(json.loads(p.stdout)[-1], None)
         self.assertEqual(self.run_launcher('describe', env={'WORKFLOW_PRIVATE_EXECUTABLE': '/absent'}).returncode, 1)
         self.assertEqual(self.run_launcher('--repo-root', str(other), '--', 'describe').stdout, 'selected-other')
+        with self.assertRaises(frozen._ArgumentError):
+            frozen._parser().parse_args(['--repo-root', '/absent', 'bogus'])
         self.assertEqual(self.run_launcher('--repo-root', '/absent', 'bogus').returncode, 0)
 
     def test_errors_and_no_search(self):
         self.binary.unlink()
-        decoy = self.driver.parent / 'workflow'
-        decoy.write_text('#!/bin/sh\nexit 0\n')
-        decoy.chmod(0o755)
+        for decoy in (self.driver.parent / 'workflow', self.root / 'workflow'):
+            decoy.write_text('#!/bin/sh\nexit 0\n')
+            decoy.chmod(0o755)
         for make in (False, True):
             if make:
                 self.binary.write_text('not executable')
@@ -72,8 +91,14 @@ class LauncherTests(unittest.TestCase):
             self.assertEqual(p.returncode, 1)
             self.assertEqual(len(p.stderr.splitlines()), 1)
             self.assertIn(str(self.binary), p.stderr)
-            body = json.loads(p.stdout)
-            self.assertEqual((body['error']['code'], body['operation'], body['workflow_release']), ('internal_error', 'describe', '2.29.23'))
+            try:
+                if make:
+                    raise PermissionError(13, os.strerror(13), str(self.binary))
+                raise FileNotFoundError(2, os.strerror(2), str(self.binary))
+            except OSError as exc:
+                error = frozen.ProtocolError('internal_error', f'{type(exc).__name__}: {exc}')
+            expected = json.dumps(frozen.envelope(frozen._operation_hint(['describe']), error=error), sort_keys=True, ensure_ascii=False) + '\n'
+            self.assertEqual(p.stdout.encode(), expected.encode())
         self.binary.unlink()
         self.binary.mkdir()
         self.assertEqual(self.run_launcher('describe').returncode, 1)

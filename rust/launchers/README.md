@@ -12,7 +12,9 @@ protocol parser, then the current directory. Root candidates use
 no directory or PATH search. Relative paths use the invocation directory.
 
 A successful exec preserves streams, working directory, exit status and signal
-termination. A failed exec exits 1, prints one diagnostic to stderr and writes
-an `internal_error` protocol envelope to stdout. The caller supplies the
-packaged Python release literal to the launcher. Rust's release identity is set
+termination. On failure the generic launcher prints one diagnostic with the selected path
+and OS reason to stderr, then returns the failure callback’s result, or 1 if
+there is no callback. The protocol callback prints the frozen module’s
+`internal_error` envelope to stdout and returns its internal-error exit code.
+A parser failure provides no root hint, so discovery uses the current directory. Rust's release identity is set
 at build time with `WORKFLOW_RELEASE_VERSION`, defaulting to `2.29.22`.
