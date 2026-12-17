@@ -96,7 +96,7 @@ pub(crate) fn feedback_fields(ctx: &Ctx<'_>) -> S<Option<Value>> {
 }
 
 /// REVIEW_PROTOCOL.md's implementation-stage entry point (`approval_review_content_id`).
-fn implementation_content_id(ctx: &Ctx<'_>, item: &Value) -> S<String> {
+pub(crate) fn implementation_content_id(ctx: &Ctx<'_>, item: &Value) -> S<String> {
     let artifacts = artifacts_path_for_work_item(&ctx.work_item_id)?;
     Ok(approval_review_content_id(
         ctx.seams.git,
@@ -344,7 +344,7 @@ fn gate_check(ctx: &mut Ctx<'_>) -> S<Done> {
     })
 }
 
-fn unreachable_refusal(ctx: &Ctx<'_>, item: &Value, status: &Value) -> S<StepError> {
+pub(crate) fn unreachable_refusal(ctx: &Ctx<'_>, item: &Value, status: &Value) -> S<StepError> {
     let cause = py_str_value(&status["cause"]);
     let mut message = format!(
         "{}: the technical_approval gate is not reachable ({cause})",

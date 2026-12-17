@@ -115,14 +115,14 @@ pub(crate) fn with_evidence(e: Error) -> StepError {
 }
 
 /// `<feedback_dir>/REVIEW_FEEDBACK.md`, repository-relative.
-fn feedback_rel(ctx: &Ctx<'_>) -> S<String> {
+pub(crate) fn feedback_rel(ctx: &Ctx<'_>) -> S<String> {
     let dir = resolve_feedback_dir(&ctx.repo_root, &ctx.work_item_id)?;
     Ok(path_text(&py_join(&dir, Path::new(FEEDBACK_FILE))))
 }
 
 /// The text of an input file the step reads, relative to the repository root; absent is an
 /// invalid request.
-fn read_text_input(ctx: &Ctx<'_>, name: &str) -> S<String> {
+pub(crate) fn read_text_input(ctx: &Ctx<'_>, name: &str) -> S<String> {
     let given = ctx.opts.get(name).unwrap_or_default();
     let path = py_join(&ctx.repo_root, Path::new(given));
     if !py_is_file(&path) {
@@ -143,7 +143,7 @@ fn read_file_text(path: &Path) -> S<String> {
     })
 }
 
-fn feedback_missing(ctx: &Ctx<'_>) -> S<StepError> {
+pub(crate) fn feedback_missing(ctx: &Ctx<'_>) -> S<StepError> {
     let path = feedback_rel(ctx)?;
     let mut evidence = Map::new();
     evidence.insert("feedback_path".into(), s(&path));
@@ -161,7 +161,7 @@ fn feedback_missing(ctx: &Ctx<'_>) -> S<StepError> {
 
 /// OQ6: the round a local review of `stage` records, `review_round_counts` plus one (1 while the
 /// counter is absent, malformed or not kept for the stage).
-fn local_round(work_item: &Value, stage: &str) -> Value {
+pub(crate) fn local_round(work_item: &Value, stage: &str) -> Value {
     let counts = get(work_item, REVIEW_ROUND_COUNTS_KEY);
     if !review_round_counts_errors(&counts).is_empty() {
         return Value::from(1);
@@ -236,6 +236,9 @@ fn plan_review_guards(ctx: &Ctx<'_>) -> S<Guarded> {
 
 /// review-plan steps 1 to 5 and step 7's inputs, read-only.
 fn review_context(ctx: &mut Ctx<'_>) -> S<Done> {
+    if ctx.opts.get(STAGE) == Some("implementation") {
+        return crate::step_a2d::review_context(ctx); // slice A2d
+    }
     let guarded = plan_review_guards(ctx)?;
     let root = ctx.repo_root.clone();
     let gate = review_stage_gate_context(
@@ -286,6 +289,9 @@ fn review_context(ctx: &mut Ctx<'_>) -> S<Done> {
 /// the ownership guard, then one transaction recording the verdict whose `before_publish` stores
 /// the verdict file (A2-INV default D7).
 fn review_record_local(ctx: &mut Ctx<'_>) -> S<Done> {
+    if ctx.opts.get(STAGE) == Some("implementation") {
+        return crate::step_a2d::review_record_local(ctx); // slice A2d
+    }
     let text = read_text_input(ctx, VERDICT_FILE)?;
     let guarded = plan_review_guards(ctx)?;
     let (git, temp) = (ctx.seams.git, ctx.seams.temp);
@@ -359,6 +365,9 @@ fn review_record_local(ctx: &mut Ctx<'_>) -> S<Done> {
 /// record-manual-plan-review's one call: `ingest_manual_review_verdict` with the pasted file's
 /// text (or `--verdict-file`'s), `--two-stage-only` and the body's `run_ref`.
 fn review_ingest_manual(ctx: &mut Ctx<'_>) -> S<Done> {
+    if ctx.opts.get(STAGE) == Some("implementation") {
+        return crate::step_a2d::review_ingest_manual(ctx); // slice A2d
+    }
     let root = ctx.repo_root.clone();
     let wi = ctx.work_item_id.clone();
     let path = feedback_rel(ctx)?;
@@ -764,13 +773,16 @@ fn amendment_clear_resolution(ctx: &mut Ctx<'_>) -> S<Done> {
 
 /// The stages a review step admits; slice A2d adds `implementation` to the first three.
 const PLAN: &[&str] = &["plan"];
+/// The stages `review context`, `record-local` and `ingest-manual` admit (slice A2d added the
+/// implementation stage, `step_a2d`).
+const REVIEW_STAGES: &[&str] = &["plan", "implementation"];
 
 /// Slice A2b-ii's steps.
 pub static STEPS: [StepDef; 7] = [
     StepDef {
         noun: "review",
         verb: "context",
-        options: &[Opt::any(ITEM), Opt::required(STAGE, PLAN)],
+        options: &[Opt::any(ITEM), Opt::required(STAGE, REVIEW_STAGES)],
         item: true,
         run: review_context,
     },
@@ -779,8 +791,9 @@ pub static STEPS: [StepDef; 7] = [
         verb: "record-local",
         options: &[
             Opt::any(ITEM),
-            Opt::required(STAGE, PLAN),
+            Opt::required(STAGE, REVIEW_STAGES),
             Opt::required_any(VERDICT_FILE),
+            Opt::repeated("--attribution"),
         ],
         item: true,
         run: review_record_local,
@@ -790,10 +803,11 @@ pub static STEPS: [StepDef; 7] = [
         verb: "ingest-manual",
         options: &[
             Opt::any(ITEM),
-            Opt::required(STAGE, PLAN),
+            Opt::required(STAGE, REVIEW_STAGES),
             Opt::any(VERDICT_FILE),
             Opt::choice("--two-stage-only", &["true", "false"]),
             Opt::any("--run-ref"),
+            Opt::repeated("--attribution"),
         ],
         item: true,
         run: review_ingest_manual,

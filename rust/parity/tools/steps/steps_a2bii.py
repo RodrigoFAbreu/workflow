@@ -84,6 +84,9 @@ def plan_review_guards(ctx):
 def review_context(ctx):
     """review-plan steps 1 to 5 and step 7's inputs, read-only: what the agent needs to review and
     to write the verdict's header."""
+    if ctx.opts[STAGE] == "implementation":  # slice A2d
+        import steps_a2d
+        return steps_a2d.review_context(ctx)
     repo_root, wi, item = ctx.repo_root, ctx.work_item_id, ctx.work_item
     guarded = plan_review_guards(ctx)
     gate = ws.review_stage_gate_context(repo_root, ctx.state, wi, "plan")
@@ -101,6 +104,9 @@ def review_record_local(ctx):
     """review-plan steps 2 to 8: the guards again, the verdict's shape, the second REJECTED refusal,
     the ownership guard, then one transaction recording the verdict, whose `before_publish` stores
     the verdict file (A2-INV default D7)."""
+    if ctx.opts[STAGE] == "implementation":  # slice A2d
+        import steps_a2d
+        return steps_a2d.review_record_local(ctx)
     repo_root, wi, now = ctx.repo_root, ctx.work_item_id, ctx.now
     text = read_text_input(ctx, "--verdict-file")
     guarded = plan_review_guards(ctx)
@@ -135,6 +141,9 @@ def review_ingest_manual(ctx):
     """record-manual-plan-review's one call: `ingest_manual_review_verdict` with the pasted file's
     text (or `--verdict-file`'s), the body's governing-version guard (`--two-stage-only true`) and
     its `run_ref` (`session:local` and the resolved paste path)."""
+    if ctx.opts[STAGE] == "implementation":  # slice A2d
+        import steps_a2d
+        return steps_a2d.review_ingest_manual(ctx)
     repo_root, wi = ctx.repo_root, ctx.work_item_id
     path = feedback_rel(ctx)
     if "--verdict-file" in ctx.opts:
@@ -242,12 +251,16 @@ def amendment_clear(fn):
     return run
 
 
+#: The stages the review steps admit; slice A2d added the implementation stage (`steps_a2d`).
+REVIEW_STAGES = ("plan", "implementation")
 STEPS = (
-    Step("review", "context", {ITEM: Opt(), STAGE: Opt(True, choices=("plan",))}, review_context),
-    Step("review", "record-local", {ITEM: Opt(), STAGE: Opt(True, choices=("plan",)), "--verdict-file": Opt(True)},
+    Step("review", "context", {ITEM: Opt(), STAGE: Opt(True, choices=REVIEW_STAGES)}, review_context),
+    Step("review", "record-local", {ITEM: Opt(), STAGE: Opt(True, choices=REVIEW_STAGES), "--verdict-file": Opt(True),
+                                    "--attribution": Opt(repeat=True)},
          review_record_local),
-    Step("review", "ingest-manual", {ITEM: Opt(), STAGE: Opt(True, choices=("plan",)), "--verdict-file": Opt(),
-                                     "--two-stage-only": Opt(choices=("true", "false")), "--run-ref": Opt()},
+    Step("review", "ingest-manual", {ITEM: Opt(), STAGE: Opt(True, choices=REVIEW_STAGES), "--verdict-file": Opt(),
+                                     "--two-stage-only": Opt(choices=("true", "false")), "--run-ref": Opt(),
+                                     "--attribution": Opt(repeat=True)},
          review_ingest_manual),
     Step("review", "apply-check", {ITEM: Opt(), STAGE: Opt(True, choices=("plan",))}, review_apply_check),
     Step("amendment", "request", {ITEM: Opt(True), "--confirmation": Opt(True), "--reason": Opt(True),
