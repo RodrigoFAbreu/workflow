@@ -1,0 +1,22 @@
+{
+  "id": "g1-realpath-file-followed-by-parent",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "realpath",
+      ".",
+      "file/../end"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "realpath",
+      ".",
+      "file/../end"
+    ]
+  },
+  "cwd_tree": true
+}

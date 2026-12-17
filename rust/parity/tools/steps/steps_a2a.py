@@ -163,7 +163,11 @@ def commit_message_argv(subject, trailers, attribution):
 
 def gate_satisfy(ctx):
     """satisfy-gate's implementation stage (`/approve-review implementation` steps 0 to 2 and
-    its implementation branch of step 6, with satisfy-gate's replaced points)."""
+    its implementation branch of step 6, with satisfy-gate's replaced points). The plan stage is
+    slice A2b2's plan-approval transaction (`steps_a2b2.gate_satisfy_plan`)."""
+    if ctx.opts[STAGE] == "plan":
+        from steps_a2b2 import gate_satisfy_plan
+        return gate_satisfy_plan(ctx)
     wi, repo_root, now = ctx.work_item_id, ctx.repo_root, ctx.now
     check_governing_version(ctx)
     # step 1: the durable BLOCK pin, then the one gate call on the state re-read after it
@@ -246,7 +250,7 @@ STEPS = (
     Step("bundle", "inputs-context", {ITEM: Opt(), STAGE: Opt(True, choices=("plan",) + IMPL_STAGES)},
          bundle_inputs_context),
     Step("gate", "check", {ITEM: Opt(), STAGE: Opt(True, choices=("plan", "implementation"))}, gate_check),
-    Step("gate", "satisfy", {ITEM: Opt(), STAGE: Opt(True, choices=("implementation",)),
+    Step("gate", "satisfy", {ITEM: Opt(), STAGE: Opt(True, choices=("plan", "implementation")),
                              "--attribution": Opt(repeat=True)}, gate_satisfy),
     Step("policy", "floor-commit", {ITEM: Opt(), STAGE: Opt(True, choices=("plan", "implementation",
                                                                               "acceptance"))},
