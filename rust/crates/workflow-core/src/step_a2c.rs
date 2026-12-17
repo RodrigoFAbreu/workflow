@@ -1,5 +1,6 @@
 //! Implementation steps (A2c).
 mod generation;
+mod resume;
 use std::path::Path;
 
 use serde_json::Value;
@@ -505,5 +506,16 @@ pub static STEPS: &[StepDef] = &[
         ],
         item: false,
         run: generation::run,
+    },
+    StepDef {
+        noun: "impl",
+        verb: "resume",
+        options: &[
+            Opt::any("--work-item"),
+            Opt::any("--confirmation"),
+            Opt::repeated("--attribution"),
+        ],
+        item: true,
+        run: resume::run,
     },
 ];

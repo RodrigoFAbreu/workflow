@@ -1,5 +1,5 @@
 """Reference implementation steps for slice A2c."""
-from step import Opt, Refusal, Step, ws
+from step import InvalidRequest, Opt, Refusal, Step, ws
 from steps_a2a import commit_message_argv, fp
 
 
@@ -218,6 +218,27 @@ def record_generation(ctx):
     }, sha
 
 
+def resume(ctx):
+    item, root = explicit_item(ctx), ctx.repo_root
+    text = ctx.opts.get("--confirmation")
+    ws.validate_user_only_confirmation(text, work_item_id=item, stage="resumption")
+    if "\n" in text or "\r" in text:
+        raise InvalidRequest(None, "--confirmation must be one line")
+    try:
+        ws.resume_implementation(root, item, ctx.now, text)
+    except ws.LifecycleRefusalError as exc:
+        if exc.evidence is not None:
+            raise Refusal(type(exc).__name__, str(exc), getattr(exc, "code", None), exc.evidence) from exc
+        raise
+    stage_item(ctx)
+    sha = commit(ctx, f"chore(workflow): impl resume {item}", [item_trailer(ctx)],
+                 body=f"Resume-Confirmation: {text}")
+    ws.assert_gate_policy_fields_unchanged_or_tightened(root, sha)
+    return "resumed", {
+        "from": "AWAITING_FUNCTIONAL_REVIEW", "to": "IMPLEMENTING", "technical_approval": "STALE",
+    }, sha
+
+
 STEPS = (
     Step("impl", "entry-check", {"--work-item": Opt()}, entry_check),
     Step("checkpoint", "start", {"--work-item": Opt()}, start),
@@ -242,4 +263,7 @@ STEPS = (
         "--work-item": Opt(), "--stage": Opt(required=True, choices=("implementation", "post-fix")),
         "--applied-pr-key": Opt(), "--attribution": Opt(repeat=True),
     }, record_generation, item=False),
+    Step("impl", "resume", {
+        "--work-item": Opt(), "--confirmation": Opt(), "--attribution": Opt(repeat=True),
+    }, resume),
 )

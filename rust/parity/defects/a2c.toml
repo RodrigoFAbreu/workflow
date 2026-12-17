@@ -1,6 +1,6 @@
 [[extend]]
 id = "DIV-OQ2-RESTORE-ON-FAILED-COMMIT"
-cases = ["a2c-complete-hook-refused", "a2c-self-review-hook-refused", "a2c-generation-hook-refused", "a2c-generation-dirty-scoped-index"]
+cases = ["a2c-complete-hook-refused", "a2c-self-review-hook-refused", "a2c-generation-hook-refused", "a2c-generation-dirty-scoped-index", "a2c-resume-hook-refused"]
 
 [[defect]]
 id = "DIV-A2C-CHECKPOINT-STAGED-PATHS"
@@ -29,3 +29,10 @@ kind = "divergence"
 description = "Under D-009 and owner decision OQ2, record-generation returns the current valid record commit for a generation already durable at the matching phase. The frozen command refuses the already advanced source phase."
 link = ""
 cases = ["a2c-generation-already-recorded"]
+
+[[defect]]
+id = "DIV-OQ2-PENDING-IMPLEMENTATION-RESUME"
+kind = "divergence"
+description = "Under D-009 and owner decision OQ2, impl resume commits a published, uncommitted resume when a replay from HEAD reproduces it. The supplied literal is still required. The frozen command refuses the already advanced source phase."
+link = ""
+cases = ["a2c-resume-pending"]
