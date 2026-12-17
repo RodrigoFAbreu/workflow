@@ -1,0 +1,24 @@
+{
+  "id": "g1-plan-seed-inputs-nonutf8-path",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "plan-seed-inputs",
+      ".",
+      "wi",
+      "bundl\udcfe"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "plan-seed-inputs",
+      ".",
+      "wi",
+      "bundl\udcfe"
+    ]
+  },
+  "cwd_tree": true
+}

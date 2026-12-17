@@ -1,0 +1,22 @@
+{
+  "id": "g1-realpath-normal",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "realpath",
+      ".",
+      "file"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "realpath",
+      ".",
+      "file"
+    ]
+  },
+  "cwd_tree": true
+}

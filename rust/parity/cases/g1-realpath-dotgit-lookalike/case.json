@@ -1,0 +1,21 @@
+{
+  "id": "g1-realpath-dotgit-lookalike",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "realpath",
+      ".",
+      "d/.gitish/config"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "realpath",
+      ".",
+      "d/.gitish/config"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "g1-realpath-relative-root",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "realpath",
+      "not/there",
+      "new/path"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "realpath",
+      "not/there",
+      "new/path"
+    ]
+  }
+}

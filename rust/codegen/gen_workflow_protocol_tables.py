@@ -90,7 +90,14 @@ def generate():
         if isinstance(v, g.OSet) or g.has_set(v):
             body.append("/// A Python set: its iteration order is hash-seeded, so callers must not depend on the\n"
                        "/// order of these elements (source order is kept only to keep the file stable).\n")
-        body.append(g.emit_const(name, v) + "\n")
+        if name == "WORKFLOW_RELEASE":
+            body.append("pub const WORKFLOW_RELEASE: &str = match option_env!(\"WORKFLOW_RELEASE_VERSION\") {\n"
+                        "    Some(version) => version,\n"
+                        "    None => %s,\n};\n" % g.emit_const(name, v).split(" = ", 1)[1].rstrip(";")
+                        + "const _: () = assert!(\n    !WORKFLOW_RELEASE.is_empty(),\n"
+                        "    \"WORKFLOW_RELEASE_VERSION must not be empty\"\n);\n")
+        else:
+            body.append(g.emit_const(name, v) + "\n")
     text = "".join(body)
     # Import only what the emitted constants use (clippy -D warnings rejects an unused import).
     names = [n for n in ("Lit", "PyRegex") if n + "::" in text or ": " + n in text or n + " {" in text]
