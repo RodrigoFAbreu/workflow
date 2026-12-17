@@ -617,6 +617,24 @@ mod tests {
 
     #[test]
     fn checkpoint_start_refuses_a_lifecycle_lock_held_by_the_caller() {
+        // Use a separate process because the lock-order registry is shared by all threads.
+        const CHILD: &str = "WORKFLOW_A2C_LOCK_ORDER_TEST_CHILD";
+        if std::env::var_os(CHILD).is_none() {
+            let child = std::process::Command::new(std::env::current_exe().unwrap())
+                .args([
+                    "--exact",
+                    "step_a2c::tests::checkpoint_start_refuses_a_lifecycle_lock_held_by_the_caller",
+                ])
+                .env(CHILD, "1")
+                .output()
+                .unwrap();
+            assert!(
+                child.status.success(),
+                "{}",
+                String::from_utf8_lossy(&child.stdout)
+            );
+            return;
+        }
         let root = TestDir::new("a2c-start-lifecycle-order");
         let git = SystemGit::default();
         let temp = SystemTempRoot;
