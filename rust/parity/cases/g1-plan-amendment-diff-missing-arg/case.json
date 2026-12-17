@@ -1,0 +1,23 @@
+{
+  "id": "g1-plan-amendment-diff-missing-arg",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "plan-amendment-diff",
+      ".",
+      "wi",
+      "AMENDMENT_DIFF.patch"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "plan-amendment-diff",
+      ".",
+      "wi",
+      "AMENDMENT_DIFF.patch"
+    ]
+  }
+}
