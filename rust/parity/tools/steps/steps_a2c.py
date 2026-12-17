@@ -239,6 +239,27 @@ def resume(ctx):
     }, sha
 
 
+def verify_provenance(ctx, head):
+    return ws.verify_implementation_provenance_recovery(
+        ctx.repo_root, ctx.work_item, base_commit=ctx.work_item["base_commit"], head=head,
+    )
+
+
+def provenance_diagnose(ctx):
+    root, item = ctx.repo_root, ctx.work_item
+    head = ws._head_sha(root)
+    superseded = verify_provenance(ctx, head)
+    excluded = [
+        {"sha": sha, "subject": ws._run(["git", "log", "-1", "--format=%s", sha], cwd=root).strip()}
+        for sha in ws._generation_record_interval_first_parent_members(root, superseded, head)
+    ]
+    return "recoverable", {
+        "t": superseded, "head": head, "excluded_commits": excluded,
+        "reviewed_implementation_head": item["reviewed_implementation_head"],
+        "implementation_revision": item["implementation_revision"],
+    }, None
+
+
 STEPS = (
     Step("impl", "entry-check", {"--work-item": Opt()}, entry_check),
     Step("checkpoint", "start", {"--work-item": Opt()}, start),
@@ -266,4 +287,5 @@ STEPS = (
     Step("impl", "resume", {
         "--work-item": Opt(), "--confirmation": Opt(), "--attribution": Opt(repeat=True),
     }, resume),
+    Step("impl", "provenance-diagnose", {"--work-item": Opt()}, provenance_diagnose),
 )

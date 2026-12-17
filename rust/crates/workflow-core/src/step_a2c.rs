@@ -1,5 +1,6 @@
 //! Implementation steps (A2c).
 mod generation;
+mod provenance;
 mod resume;
 use std::path::Path;
 
@@ -517,5 +518,12 @@ pub static STEPS: &[StepDef] = &[
         ],
         item: true,
         run: resume::run,
+    },
+    StepDef {
+        noun: "impl",
+        verb: "provenance-diagnose",
+        options: &[Opt::any("--work-item")],
+        item: true,
+        run: provenance::diagnose,
     },
 ];

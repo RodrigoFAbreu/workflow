@@ -36,3 +36,10 @@ kind = "divergence"
 description = "Under D-009 and owner decision OQ2, impl resume commits a published, uncommitted resume when a replay from HEAD reproduces it. The supplied literal is still required. The frozen command refuses the already advanced source phase."
 link = ""
 cases = ["a2c-resume-pending"]
+
+[[defect]]
+id = "DIV-OQ2-RECOVERED-BUNDLE-STALE"
+kind = "divergence"
+description = "Under D-009 and owner decision OQ2, provenance-diagnose returns recovered_bundle_stale when the current record is a valid supersession at HEAD and the manifest still names an older generation head. The frozen command refuses with nothing to recover, so the caller must identify the separate bundle-generation retry."
+link = ""
+cases = ["a2c-diagnose-recovered-bundle-stale"]
