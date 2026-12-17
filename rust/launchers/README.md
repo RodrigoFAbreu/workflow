@@ -38,3 +38,8 @@ or under the current directory outside a worktree. The selected path is final;
 a failure prints one diagnostic to stderr and exits 1. The exec preserves the
 original launcher spelling for usage; direct invocation prints `workflow
 prepare-review`. The generator declaration `# state_writer: false` is retained.
+
+Outside a worktree, or when the binary is missing, the launcher's one-line
+failure replaces the frozen script's usage and not-a-repository messages (exit 1
+either way). If the binary exists but cannot be executed, Bash prints its own
+diagnostic, also with exit 1.
