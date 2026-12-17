@@ -37,6 +37,7 @@ use std::path::Path;
 use std::process::ExitCode;
 
 use dispatch::Command;
+use workflow_core::generator_g1;
 
 /// What the process writes and exits with. Built whole before anything is written.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -55,17 +56,20 @@ const PANIC_STATUS: i32 = 1;
 
 /// Run `body` and map a panic to [`PANIC_STATUS`] with empty stdout and stderr (the default
 /// panic hook has already written its message to stderr).
-fn guard(body: impl FnOnce() -> Outcome) -> Outcome {
-    catch_unwind(AssertUnwindSafe(body)).unwrap_or_else(|_| Outcome {
-        stdout: String::new(),
-        stderr: String::new(),
+fn guard(body: impl FnOnce() -> generator_g1::Output) -> generator_g1::Output {
+    catch_unwind(AssertUnwindSafe(body)).unwrap_or_else(|_| generator_g1::Output {
         status: PANIC_STATUS,
+        ..generator_g1::Output::default()
     })
 }
 
 /// The outcome of one invocation: `argv0` is the process's `argv[0]`, `args` the rest.
-fn run(argv0: Option<&std::ffi::OsStr>, args: Vec<OsString>, cwd: Option<&Path>) -> Outcome {
-    match dispatch::parse(args) {
+fn run(
+    argv0: Option<&std::ffi::OsStr>,
+    args: Vec<OsString>,
+    cwd: Option<&Path>,
+) -> generator_g1::Output {
+    let output = match dispatch::parse(args) {
         Command::Version => Outcome {
             stdout: format!("{}\n", version()),
             stderr: String::new(),
@@ -86,7 +90,13 @@ fn run(argv0: Option<&std::ffi::OsStr>, args: Vec<OsString>, cwd: Option<&Path>)
         Command::Fingerprint(rest) => {
             fingerprint::run(&dispatch::prog_for(argv0, "fingerprint"), rest, cwd)
         }
+        Command::Generator(args) => return generator_g1::run(&args),
         Command::Step(args) => steps::run(args, cwd),
+    };
+    generator_g1::Output {
+        stdout: output.stdout.into_bytes(),
+        stderr: output.stderr.into_bytes(),
+        status: output.status,
     }
 }
 
@@ -95,12 +105,12 @@ fn version() -> String {
     workflow_core::version_line(env!("CARGO_PKG_NAME"), env!("CARGO_PKG_VERSION"))
 }
 
-fn emit(out: &Outcome) -> ExitCode {
+fn emit(out: &generator_g1::Output) -> ExitCode {
     let mut stdout = std::io::stdout().lock();
-    let _ = stdout.write_all(out.stdout.as_bytes());
+    let _ = stdout.write_all(&out.stdout);
     let _ = stdout.flush();
     let mut stderr = std::io::stderr().lock();
-    let _ = stderr.write_all(out.stderr.as_bytes());
+    let _ = stderr.write_all(&out.stderr);
     let _ = stderr.flush();
     ExitCode::from(u8::try_from(out.status).unwrap_or(1))
 }
@@ -127,9 +137,9 @@ mod tests {
         let out = guard(|| panic!("boom"));
         assert_eq!(
             out,
-            Outcome {
-                stdout: String::new(),
-                stderr: String::new(),
+            generator_g1::Output {
+                stdout: Vec::new(),
+                stderr: Vec::new(),
                 status: 1
             }
         );
@@ -137,9 +147,9 @@ mod tests {
 
     #[test]
     fn a_normal_outcome_passes_through_the_guard() {
-        let want = Outcome {
-            stdout: "x\n".into(),
-            stderr: "y".into(),
+        let want = generator_g1::Output {
+            stdout: b"x\n".to_vec(),
+            stderr: b"y".to_vec(),
             status: 3,
         };
         assert_eq!(guard(|| want.clone()), want);
@@ -149,22 +159,23 @@ mod tests {
     fn bare_and_version_print_the_version_line() {
         for args in [vec![], vec![OsString::from("--version")]] {
             let out = run(Some("workflow".as_ref()), args, None);
-            assert_eq!(out.stdout, "workflow 0.0.0\n");
-            assert_eq!((out.stderr.as_str(), out.status), ("", 0));
+            assert_eq!(out.stdout, b"workflow 0.0.0\n");
+            assert!(out.stderr.is_empty());
+            assert_eq!(out.status, 0);
         }
     }
 
     #[test]
     fn an_unknown_subcommand_is_a_usage_error() {
         let out = run(None, vec![OsString::from("bogus")], None);
-        assert_eq!(out.stdout, "");
+        assert!(out.stdout.is_empty());
         assert_eq!(out.status, 2);
         assert_eq!(
             out.stderr,
             format!(
                 "{}workflow: error: unknown subcommand \"bogus\" (choose from 'protocol', 'state')\n",
                 dispatch::USAGE
-            )
+            ).into_bytes()
         );
     }
 }

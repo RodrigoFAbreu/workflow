@@ -1,0 +1,30 @@
+{
+  "id": "g1-implementation-guard-step-refusal",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "implementation-guard",
+      ".",
+      "wi",
+      "head",
+      "old",
+      "2",
+      "base"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "implementation-guard",
+      ".",
+      "wi",
+      "head",
+      "old",
+      "2",
+      "base"
+    ]
+  },
+  "cwd_tree": true
+}

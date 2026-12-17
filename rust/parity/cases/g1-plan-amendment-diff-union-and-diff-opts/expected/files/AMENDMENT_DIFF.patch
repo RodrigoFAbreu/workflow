@@ -1,0 +1,38 @@
+# AMENDMENT_DIFF.patch -- reviewer convenience only: outside bundle_id and
+# review_content_id. Plan-stage protected design set, amendment base ->
+# working tree.
+# work_item_id: wi
+# amendment_id: a1
+# amendment_base_commit: HEAD~1
+# plan_revision: 3
+# review_content_id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+diff --git a/docs/ai-workflow/registry/wi-artifacts.json b/docs/ai-workflow/registry/wi-artifacts.json
+index 5f39abd..6d4e866 100644
+--- a/docs/ai-workflow/registry/wi-artifacts.json
++++ b/docs/ai-workflow/registry/wi-artifacts.json
+@@ -1 +1 @@
+-{"work_item_id": "wi", "schema_version": 2, "plan_stage": {"protected_paths": ["docs/plan.md", "docs/registry.json", "docs/mapping.json", "docs/old-only.md"], "excluded_paths": {"docs/ai-workflow/WORKFLOW_STATE.json": "state", "docs/other.md": "other"}, "excluded_prefixes": {"docs/ai-workflow/registry/": "declarations", ".ai-review/": "bundles", "src/": "product"}}, "implementation_stage": {"protected_paths": {"src/a.py": "code"}, "protected_prefixes": {"src/": "code"}, "excluded_paths": {"docs/x.md": "doc"}, "excluded_prefixes": {"docs/": "docs", ".ai-review/": "bundles"}}}
++{"work_item_id": "wi", "schema_version": 2, "plan_stage": {"protected_paths": ["docs/plan.md", "docs/registry.json", "docs/mapping.json", "docs/new-only.md"], "excluded_paths": {"docs/ai-workflow/WORKFLOW_STATE.json": "state", "docs/other.md": "other"}, "excluded_prefixes": {"docs/ai-workflow/registry/": "declarations", ".ai-review/": "bundles", "src/": "product"}}, "implementation_stage": {"protected_paths": {"src/a.py": "code"}, "protected_prefixes": {"src/": "code"}, "excluded_paths": {"docs/x.md": "doc"}, "excluded_prefixes": {"docs/": "docs", ".ai-review/": "bundles"}}}
+diff --git a/docs/new-only.md b/docs/new-only.md
+index b51c890..b049c64 100644
+--- a/docs/new-only.md
++++ b/docs/new-only.md
+@@ -1,5 +1,5 @@
+ first context line
+ second context line
+-old
++replacement
+ two context lines
+ end
+diff --git a/docs/old-only.md b/docs/old-only.md
+index b51c890..b049c64 100644
+--- a/docs/old-only.md
++++ b/docs/old-only.md
+@@ -1,5 +1,5 @@
+ first context line
+ second context line
+-old
++replacement
+ two context lines
+ end

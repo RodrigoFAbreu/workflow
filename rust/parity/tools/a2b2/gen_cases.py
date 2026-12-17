@@ -46,13 +46,13 @@ PLAN_DOC = "docs/ai-workflow/WORKFLOW_V2_PLAN.md"
 SED = 'sed -E "s#$PWD#<CWD>#g; s/\\b[0-9a-f]{32}\\b/<TOKEN>/g"'
 #: The evidence of a case: the step's output with the worktree path and the tokens written as
 #: placeholders, then the commit, the index, the state file's blob and the runtime directory (the
-#: journal's identity fields, the lease, the progress records), which is then removed so the files
+#: whole journal, the lease, the progress records), which is then removed so the files
 #: snapshot holds no random name.
 EVIDENCE = (
     '"$@" > .git/a2b2-out 2> .git/a2b2-err; s=$?; ' + SED + ' .git/a2b2-out; ' + SED
     + ' .git/a2b2-err >&2; rm -f .git/a2b2-out .git/a2b2-err; { git rev-parse HEAD; '
     'git log -1 --format="%T%n%B"; git status --porcelain=v1 --untracked-files=no; git hash-object ' + WSJ
-    + '; ls ' + RUNTIME + ' 2>&1; grep -E \'"(owner_token|takeover_count|work_item_id)"|^    "\' ' + RUNTIME
+    + '; ls ' + RUNTIME + ' 2>&1; cat ' + RUNTIME
     + '/PLAN_APPROVAL_JOURNAL.json 2>/dev/null; cat ' + RUNTIME + '/PLAN_APPROVAL_MUTATION.lease 2>/dev/null; '
     'for f in ' + RUNTIME + '/PLAN_APPROVAL_OWNER.*.json; do [ -f "$f" ] && tr -d "\\n" < "$f" && echo; done | '
     + SED + ' | sort; } 2>&1 | ' + SED + ' > .a2a-git; rm -rf ' + RUNTIME
@@ -297,6 +297,9 @@ def window_cases(g):
     c("ap-journal-unreadable", "a journal that does not parse: PlanApprovalJournalUnavailableError", APPROVE, repo=r)
     c("ap-stage-fails", "step 5's staging fails: rolled back (the index reset, the journal closed), the failure reported",
       APPROVE, repo=b("h22"), pre=gitw("*'literal-pathspecs add'*", REFUSE))
+    c("ap-rerun-after-pin", "killed just after 6.2's pin: a re-run stops at 4a (DirtyIndexBeforeStagingError, the pinned "
+      "index is dirty), before it reads the journal", APPROVE, repo=b("h22"),
+      pre=crashed("update-index*", True))
     c("ap-pin-fails", "6.2's pin fails: rolled back", APPROVE, repo=b("h22"),
       pre=gitw("update-index*", REFUSE))
     c("ap-cas-stale", "the state file changes between the journal and 6.2: PlanApprovalStateStale, rolled back",
@@ -419,6 +422,8 @@ def takeover_cases(g):
     c("to-satisfy", "a crashed automatic approval needs the user's takeover too: completed (POLICY_SATISFIED)",
       TAKEOVER, repo=b("auto"), pre=crashed("'interpret-trailers --parse'*", False, argv=SATISFY) + LITERAL_ONLY)
 
+    c("ev-crashed-after-pin", "a run killed just after 6.2's pin: gate evidence still reports the open journal",
+      EVIDENCE_STEP, repo=b("h22"), pre=crashed("update-index*", True))
     c("ev-ordinary-guard", "a run killed inside step 5's window: an ordinary guard and its release literal",
       EVIDENCE_STEP, repo=b("h22"), pre=crashed("*'literal-pathspecs add'*", False))
     c("to-between-windows", "killed between 6.2 and 6.3a, outside a window: no guard, rolled back", TAKEOVER,

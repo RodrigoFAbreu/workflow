@@ -1,0 +1,28 @@
+{
+  "id": "g1-implementation-changes-unicode-digit",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "implementation-changes",
+      ".",
+      "wi",
+      "changes",
+      "outgoing",
+      "new"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "implementation-changes",
+      ".",
+      "wi",
+      "changes",
+      "outgoing",
+      "new"
+    ]
+  },
+  "cwd_tree": true
+}

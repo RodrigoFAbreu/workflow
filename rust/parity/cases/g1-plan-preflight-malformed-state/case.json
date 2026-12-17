@@ -1,0 +1,24 @@
+{
+  "id": "g1-plan-preflight-malformed-state",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "plan-preflight",
+      "wi",
+      "v0",
+      "."
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "plan-preflight",
+      "wi",
+      "v0",
+      "."
+    ]
+  },
+  "cwd_tree": true
+}
