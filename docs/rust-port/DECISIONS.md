@@ -176,6 +176,7 @@ One entry per decision: id, question, both positions, outcome and who decided. T
   - Every crate root denies `unsafe_code` and `clippy::undocumented_unsafe_blocks`, and only that module allows it, so no other `unsafe` can appear silently.
   - Unit tests cover an executable file, a non-executable file, a directory, a missing path, a NUL path and symlinks.
   - If the owner objects, the fallback is the mode-bit emulation with a divergence entry.
+  - Not `unsafe` today: slice G2's CLI entry calls `std::env::remove_var` once, before any thread, child process or in-process helper starts, to apply `prepare-ai-review.sh`'s process-wide unset of the Git pathspec variables to every child, including the in-process fingerprint and generator helpers (pinned by `g2-plan-success-pathspec-env`). The call is safe on edition 2021. Edition 2024 makes it `unsafe`, so an edition move must either route it through this audited module or pass the unset to every spawned Git explicitly.
 - Decided by: both lanes (2026-12-05); the owner informed.
 
 ## D-021: step 6 to the Manager lane, AGREED (joint)

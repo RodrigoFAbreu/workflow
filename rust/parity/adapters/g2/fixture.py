@@ -98,6 +98,10 @@ def run(side, script, binary, args, *, trace=None, archive_mtime=None):
             if env.get("PARITY_G2_RAW_BASE"):
                 subprocess.run(["git", "update-ref", b"refs/heads/base-\xff", "HEAD"],
                                cwd=current, env=env, check=True)
+            if env.get("PARITY_G2_PATHSPEC_ENV"):
+                # Set after the fixture's own Git setup: the script must unset them itself.
+                env["GIT_LITERAL_PATHSPECS"] = "1"
+                env["GIT_ICASE_PATHSPECS"] = "1"
             cwd = current / env.get("PARITY_G2_SUBDIR", ".")
             launcher_dir = Path(env["HOME"]).parent / "launcher"
             launcher_dir.mkdir(exist_ok=True)
