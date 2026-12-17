@@ -1116,6 +1116,7 @@ class WriteRunRefusals(unittest.TestCase):
             with mock.patch("shutil.which", return_value=None):
                 code, _, err = quiet(shadow.main, argv)
             self.assertEqual(code, 2, err)
+            self.assertIn("requires bubblewrap and git", err)
             self.assertEqual(list(scratch.iterdir()), [])
 
 
