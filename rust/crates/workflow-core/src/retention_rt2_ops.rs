@@ -66,14 +66,27 @@ fn byte_option(value: &Value) -> Option<Vec<u8>> {
     (!value.is_null()).then(|| bytes(value))
 }
 
+/// A probe timestamp in nanoseconds: absent is 0, and the whole range a signed or unsigned 64-bit
+/// JSON integer holds is kept; anything else is refused instead of read as 0.
+fn nanoseconds(value: &Value) -> i128 {
+    if value.is_null() {
+        return 0;
+    }
+    value
+        .as_i64()
+        .map(i128::from)
+        .or_else(|| value.as_u64().map(i128::from))
+        .unwrap_or_else(|| panic!("workflow-core: probe timestamp {value} is not a 64-bit integer"))
+}
+
 fn record(spec: &Value) -> Record {
     Record {
         path: bytes(&spec["path"]),
         kind: kind(&spec["kind"]),
         mode: spec["mode"].as_u64().unwrap_or(0) as u32,
         size: spec["size"].as_u64().unwrap_or(0),
-        mtime_ns: i128::from(spec["mtime_ns"].as_i64().unwrap_or(0)),
-        ctime_ns: i128::from(spec["ctime_ns"].as_i64().unwrap_or(0)),
+        mtime_ns: nanoseconds(&spec["mtime_ns"]),
+        ctime_ns: nanoseconds(&spec["ctime_ns"]),
         target: byte_option(&spec["target"]),
         sha256: spec["sha256"].as_str().map(str::to_owned),
     }

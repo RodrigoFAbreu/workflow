@@ -122,6 +122,7 @@ def prepare():
                            "mtime_ns": (8**11 - 1) * 10**9},
         "numeric-pax": {"name": "item", "size": 8**11, "uid": 8**7, "gid": -1,
                         "mtime_ns": 8**11 * 10**9, "uname": "n" * 33, "gname": "Grüp"},
+        "mtime-above-i64": {"name": "item", "mtime_ns": 9634176639469516898},
         "text-32": {"name": "item", "uname": "n" * 32, "gname": "g" * 32},
         "pax-full-block": {"name": "a" * 502},
         "pax-length-carry": {"name": "a" * 1000, "kind": "symlink", "linkname": "z" * 990},
@@ -139,6 +140,7 @@ def prepare():
     config("pack", "empty", dirs=["item"], stamp=stamped("item"), mode=[["item", 0o751]])
     config("pack", "boundaries", {f"item/{n:05}": b"x" * n for n in (0, 1, 511, 512, 513, 16383, 16384, 16385)},
            stamp=stamped("item", *(f"item/{n:05}" for n in (0, 1, 511, 512, 513, 16383, 16384, 16385))))
+    config("pack", "year-2400", {"item/a": b"x"}, stamp=stamped("item", "item/a", stamp="13569465600.5"))
     config("pack", "trailer-record-boundary", {"item/a": b"x" * (17 * 512)},
            stamp=stamped("item", "item/a"))
     long_path = raw(b"item/" + b"n" * 108)
