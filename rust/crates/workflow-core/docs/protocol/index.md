@@ -40,6 +40,7 @@ headings, one level up. In the order the slices were written:
 - [Slice A2b2: the plan-approval journal transaction](a2b2.md)
 - [Slice G1: the generator Python helpers](g1.md)
 - [Slice RT1 — the read-only retention report](rt1.md)
+- [Slice BK2: backlog IO and command line](bk2.md)
 
 ## Adding a slice
 

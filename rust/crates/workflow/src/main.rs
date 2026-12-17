@@ -24,6 +24,7 @@
 #![deny(unsafe_code)]
 #![deny(clippy::undocumented_unsafe_blocks)]
 
+mod backlog;
 mod dispatch;
 mod fingerprint;
 mod protocol;
@@ -90,6 +91,7 @@ fn run(
         Command::Fingerprint(rest) => {
             fingerprint::run(&dispatch::prog_for(argv0, "fingerprint"), rest, cwd)
         }
+        Command::Backlog(rest) => backlog::run(rest),
         Command::Generator(args) => return generator_g1::run(&args),
         Command::Step(args) => steps::run(args, cwd),
     };

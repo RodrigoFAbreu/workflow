@@ -155,7 +155,7 @@ fn matches_name(s: &str, max: usize, first: fn(u8) -> bool, rest: fn(u8) -> bool
     s.len() <= max && bytes.next().is_some_and(first) && bytes.all(rest)
 }
 
-fn valid_release(release: &str) -> bool {
+pub(crate) fn valid_release(release: &str) -> bool {
     matches_name(
         release,
         40,

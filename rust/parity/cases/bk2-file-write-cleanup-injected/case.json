@@ -1,0 +1,25 @@
+{
+  "id": "bk2-file-write-cleanup-injected",
+  "description": "file write cleanup injected",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "kind": "function",
+  "function": {
+    "python": "parity_wrappers.bk2_file",
+    "rust_op": "bk2.file",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "write",
+    "target"
+  ],
+  "kwargs": {
+    "raw": {
+      "b64": "bmV3"
+    },
+    "inject": "unlink-temp"
+  }
+}
