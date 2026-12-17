@@ -1,0 +1,33 @@
+{
+  "id": "a2b2-argv-approve-stage-missing",
+  "kind": "cli",
+  "description": "gate approve needs --stage",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "gate",
+      "approve",
+      "--work-item",
+      "wi",
+      "--confirmation",
+      "I approve wi at the plan stage"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "gate",
+      "approve",
+      "--work-item",
+      "wi",
+      "--confirmation",
+      "I approve wi at the plan stage"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

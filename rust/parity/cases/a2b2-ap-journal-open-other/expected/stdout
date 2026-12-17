@@ -1,0 +1,17 @@
+{
+  "code": "AMBIGUOUS",
+  "commit": null,
+  "evidence": {
+    "guard_held": false,
+    "journal_work_item_id": "other",
+    "last_step": null,
+    "outcome": "AMBIGUOUS",
+    "owner_token": "<TOKEN>",
+    "target_matches": false
+  },
+  "message": "a plan-approval transaction of 'other' is already open (owner_token <TOKEN>, outcome AMBIGUOUS); nothing was written. It is not 'wi''s: re-run targeting 'other'; never take it over under this one",
+  "ok": false,
+  "refusal": "PlanApprovalTransactionInProgressError",
+  "state_changed": false,
+  "step": "gate approve"
+}
