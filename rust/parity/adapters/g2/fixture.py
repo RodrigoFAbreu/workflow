@@ -33,7 +33,7 @@ def run(side, script, binary, args, *, trace=None, archive_mtime=None):
         tools = Path(tools)
         env["PATH"] = str(tools) + ":" + env["PATH"]
         if archive_mtime is not None:
-            env["TAR_OPTIONS"] = f"--mtime=@{archive_mtime}"
+            env["TAR_OPTIONS"] = f"--mtime=@{archive_mtime} --sort=name"
         git_setup = ""
         if env.get("PARITY_G2_STABLE_ROOT"):
             git_setup += (
@@ -43,7 +43,7 @@ def run(side, script, binary, args, *, trace=None, archive_mtime=None):
             )
         if fault := env.get("PARITY_G2_FAULT"):
             if fault == "stable-archive":
-                shim(tools, "tar", 'file="$4/current/CHANGED_FILES.txt"\nsed -i "s/^generated:.*/generated: 2000-01-01T00:00:00Z/" "$file"\n' + f'exec {shutil.which("tar")!r} --mtime=@946684800 "$@"\n')
+                shim(tools, "tar", 'file="$4/current/CHANGED_FILES.txt"\nsed -i "s/^generated:.*/generated: 2000-01-01T00:00:00Z/" "$file"\n' + f'exec {shutil.which("tar")!r} --mtime=@946684800 --sort=name "$@"\n')
             elif fault == "archive":
                 shim(tools, "tar", 'echo "tar: fixture archive failure" >&2\nexit 2\n')
             elif fault == "signal":
