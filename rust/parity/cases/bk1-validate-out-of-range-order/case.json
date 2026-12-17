@@ -1,0 +1,39 @@
+{
+  "id": "bk1-validate-out-of-range-order",
+  "kind": "function",
+  "description": "out of range order",
+  "function": {
+    "python": "parity_wrappers.bk1_validate",
+    "rust_op": "bk1.validate",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "version": 1,
+      "items": [
+        {
+          "id": "a",
+          "title": "Item a",
+          "order": 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+          "status": "next"
+        }
+      ]
+    },
+    {
+      "item": [
+        {
+          "_item": 3,
+          "depends_on": 7
+        }
+      ],
+      "version": 1,
+      "items": 2
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

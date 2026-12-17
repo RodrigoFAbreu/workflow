@@ -1,0 +1,20 @@
+{
+  "id": "bk1-path-ancestor-symlink",
+  "kind": "function",
+  "description": "ancestor symlink",
+  "function": {
+    "python": "parity_wrappers.bk1_path",
+    "rust_op": "bk1.path",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "docs/items/link-dir/page.md"
+  ],
+  "kwargs": {},
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

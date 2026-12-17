@@ -1,0 +1,31 @@
+{
+  "id": "bk1-probe-x-roadmap-noid-detail-int",
+  "kind": "function",
+  "description": "bk1-probe-x-roadmap-noid-detail-int",
+  "function": {
+    "python": "parity_wrappers.bk1_roadmap",
+    "rust_op": "bk1.roadmap",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "items": [
+        {
+          "title": "T",
+          "status": "next",
+          "order": 1,
+          "detail": 5
+        }
+      ]
+    },
+    "docs/backlog.yaml",
+    "docs/ROADMAP.md"
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "defect": "DIV-BK1-NONPARSER"
+}

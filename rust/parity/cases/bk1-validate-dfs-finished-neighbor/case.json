@@ -1,0 +1,53 @@
+{
+  "id": "bk1-validate-dfs-finished-neighbor",
+  "kind": "function",
+  "description": "dfs finished neighbor",
+  "function": {
+    "python": "parity_wrappers.bk1_validate",
+    "rust_op": "bk1.validate",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "version": 1,
+      "items": [
+        {
+          "id": "a",
+          "title": "Item a",
+          "order": 1,
+          "status": "next"
+        },
+        {
+          "id": "b",
+          "title": "Item b",
+          "order": 2,
+          "status": "next",
+          "depends_on": [
+            "a",
+            "missing"
+          ]
+        }
+      ]
+    },
+    {
+      "item": [
+        {
+          "_item": 3,
+          "depends_on": 7
+        },
+        {
+          "_item": 8,
+          "depends_on": 12
+        }
+      ],
+      "version": 1,
+      "items": 2
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

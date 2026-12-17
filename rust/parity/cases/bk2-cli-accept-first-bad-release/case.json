@@ -1,0 +1,41 @@
+{
+  "id": "bk2-cli-accept-first-bad-release",
+  "description": "cli accept first bad release",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "-P",
+      "{PARITY}/tools/bk2/launch.py",
+      "{WF}/scripts/workflow_backlog.py",
+      "accept",
+      "alpha",
+      "--release",
+      "?",
+      "--release=ok"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "backlog",
+      "accept",
+      "alpha",
+      "--release",
+      "?",
+      "--release=ok"
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "Fixture\n",
+        "files": {
+          "tracked": "fixture\n"
+        }
+      }
+    ]
+  }
+}

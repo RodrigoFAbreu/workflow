@@ -1,0 +1,18 @@
+{
+  "code": "plan_review_bundle_unbound",
+  "commit": null,
+  "evidence": {
+    "cause": "plan_review_bundle_unbound",
+    "inputs": {
+      "bundle_bound": "ReviewedContentDriftError: the worktree's fresh plan-stage review_content_id is '1bc7bc6433b16bed4e2709899a17d40f2aa7b95a0ced009e36d7969e3e8168af', not the bound '9f5b223cdd1b2b0c22fe398a502fe56695412d9c5339cee49fa8a0ad0f6ad49a' (row 4a). Remedy: restore the bound bytes from .ai-review/wi/current/files/<path> (and the plan's (Revision N) title), which returns to row 2; or withdraw with /milestone-plan wi (it consumes this content and discards both recorded stages) and take the normal path",
+      "bundle_dir": ".ai-review/wi/current",
+      "generation_check": "pass",
+      "governing_workflow_version": "2.2"
+    }
+  },
+  "message": "wi: the plan_approval gate is not reachable (plan_review_bundle_unbound)",
+  "ok": false,
+  "refusal": "GateNotSatisfiableError",
+  "state_changed": false,
+  "step": "gate approve"
+}

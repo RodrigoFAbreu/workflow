@@ -1,0 +1,50 @@
+{
+  "id": "bk1-select-waiting",
+  "kind": "function",
+  "description": "waiting",
+  "function": {
+    "python": "parity_wrappers.bk1_select",
+    "rust_op": "bk1.select",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "version": 1,
+      "items": [
+        {
+          "id": "a",
+          "title": "Item a",
+          "order": 2,
+          "status": "next",
+          "depends_on": [
+            "c",
+            "b"
+          ]
+        },
+        {
+          "id": "b",
+          "title": "Item b",
+          "order": 1,
+          "status": "in-progress",
+          "depends_on": [
+            "c"
+          ]
+        },
+        {
+          "id": "c",
+          "title": "Item c",
+          "order": 3,
+          "status": "idea"
+        }
+      ]
+    }
+  ],
+  "kwargs": {
+    "attributes": true
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

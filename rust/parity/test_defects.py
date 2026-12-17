@@ -31,8 +31,12 @@ PRE_B2 = HERE / "tools" / "refactor_b2" / "defects_pre_b2.toml"
 #: hash and fails the test until the hash here is updated with it.
 DESCRIPTION_EDITED_AFTER_B2 = {
     "DIV-NONUTF8-ARGV": "aaf21f7a61baa544071540cf3c27a7f7cbc979e12e418152c4cd004e03c15ca9",
+    "DIV-SPAWN-PARENT-FILENAME": "12c5e4f074dab7660137caa46350ac974b74bf454b4c5f805dd09b649b0cce47",
     "DIV-TAR-SUBSET": "b0432738195a1f9bdefbe89ba18d264042e2dc36bd8635db50129e2479426f7b",
 }
+#: Entries a later slice added to a B2 file (slice BK2: shared spawn and signal records); their
+#: cases come from `[[extend]]` tables in the slice's own file.
+ADDED_AFTER_B2 = ("DIV-SPAWN-INHERITED-FDS", "DIV-NO-SIGNAL-HANDLERS")
 
 
 def normalized(entries):
@@ -49,7 +53,7 @@ def normalized(entries):
 class MergedViewTest(unittest.TestCase):
     def test_b2s_files_merge_to_the_register_before_the_split(self):
         files = [("defects/" + n, (HERE / "defects" / n).read_text("utf-8")) for n in B2_FILES]
-        merged = parity.merge_register(files)["defect"]
+        merged = [d for d in parity.merge_register(files)["defect"] if d["id"] not in ADDED_AFTER_B2]
         before = tomllib.loads(PRE_B2.read_text("utf-8"))
         self.assertEqual(set(before), {"defect"})
 

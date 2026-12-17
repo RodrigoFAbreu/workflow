@@ -1,0 +1,8 @@
+{
+  "commit": null,
+  "message": "'wi' has an outstanding checkpoint claim (checkpoint 'CP1', worktree '/gone-claim') -- /request-plan-amendment refuses while a checkpoint start is in flight, even though WORKFLOW_STATE.json may not show it IN_PROGRESS yet. If the checkpoint's own approved plan forbids completing it and its start was never committed, stop its owner session and run the user-only /release-checkpoint-start wi CP1 from the worktree that holds the claim",
+  "ok": false,
+  "refusal": "AmendmentCheckpointActiveError",
+  "state_changed": false,
+  "step": "amendment request"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "g1-plan-seed-inputs-bad-id",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g1/reference.py",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "plan-seed-inputs",
+      ".",
+      "",
+      ""
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "generator",
+      "plan-seed-inputs",
+      ".",
+      "",
+      ""
+    ]
+  }
+}

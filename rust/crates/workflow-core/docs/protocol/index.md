@@ -35,6 +35,11 @@ headings, one level up. In the order the slices were written:
 - [Slice FG2: the changes since review and the stage baseline reader](fg2.md)
 - [Slice A2b-i: the plan authoring steps](a2b.md)
 - [Slice FG3: the fingerprint command line, `workflow fingerprint`](fg3.md)
+- [Slice A2b-ii: the plan review and amendment steps](a2bii.md)
+- [Slice BK1: pure backlog functions](bk1.md)
+- [Slice A2b2: the plan-approval journal transaction](a2b2.md)
+- [Slice G1: the generator Python helpers](g1.md)
+- [Slice BK2: backlog IO and command line](bk2.md)
 - [Slice RT1 — the read-only retention report](rt1.md)
 - [Slice RT2: the retention tar writer and archive verification](rt2.md)
 
@@ -52,6 +57,9 @@ written `_`: `p5b1`, `refactor_b1`) creates:
 | Its catalogue rows, if it ports `next-action` rows | `rust/crates/workflow-core/src/protocol_rows_<s>.rs` (`ROWS`) | `ROW_TABLES` in `protocol_rows.rs` |
 | Its generators and analysis tools | `rust/parity/tools/<s>/` | none |
 | Its cases | `rust/parity/cases/<s>-*/` (ids never change once recorded) | none |
+
+G1 uses `adapters/g1/reference.py` for its extracted shell heredocs instead of
+a function wrapper module.
 
 The rule: a slice never edits another slice's files. It adds cases to an
 entry another file defines only through an `[[extend]]` table in its own
@@ -75,7 +83,8 @@ The files the next slices create:
 | FG1, FG2, FG3 | `wrappers/fg1.py`, `fg2.py`, `fg3.py` | `defects/fg1.toml`, `fg2.toml`, `fg3.toml` | `protocol/fg1.md`, `fg2.md`, `fg3.md` |
 | BK1, BK2 | `wrappers/bk1.py`, `bk2.py` | `defects/bk1.toml`, `bk2.toml` | `protocol/bk1.md`, `bk2.md` |
 | RT1, RT2, RT3 | `wrappers/rt1.py`, `rt2.py`, `rt3.py` | `defects/rt1.toml`, `rt2.toml`, `rt3.toml` | `protocol/rt1.md`, `rt2.md`, `rt3.md` |
-| G1, G2 | `wrappers/g1.py`, `g2.py` | `defects/g1.toml`, `g2.toml` | `protocol/g1.md`, `g2.md` |
+| G1 | `adapters/g1/reference.py` | `defects/g1.toml` | `protocol/g1.md` |
+| G2 | `wrappers/g2.py` | `defects/g2.toml` | `protocol/g2.md` |
 
 The step slices of the `workflow` command line, each with its own three files
 (the Manager's lane writes A2a to A2d, the Controller's lane A2e and A2f):
@@ -83,7 +92,7 @@ The step slices of the `workflow` command line, each with its own three files
 | Slice | Wrapper module | Defects file | Record |
 | --- | --- | --- | --- |
 | A2a | `wrappers/a2a.py` | `defects/a2a.toml` | `protocol/a2a.md`, and the frozen `protocol/step-conventions.md` |
-| A2b | `wrappers/a2b.py` | `defects/a2b.toml` | `protocol/a2b.md` |
+| A2b (A2b-i; A2b-ii shares its defects file) | `wrappers/a2b.py` | `defects/a2b.toml` | `protocol/a2b.md` (A2b-i), `protocol/a2bii.md` (A2b-ii) |
 | A2b2 | `wrappers/a2b2.py` | `defects/a2b2.toml` | `protocol/a2b2.md` |
 | A2c | `wrappers/a2c.py` | `defects/a2c.toml` | `protocol/a2c.md` |
 | A2d | `wrappers/a2d.py` | `defects/a2d.toml` | `protocol/a2d.md` |

@@ -409,6 +409,8 @@ pub fn dispatch(
                 Frame::Bytes,
             )
         }
+        _ if op.starts_with("bk1.") => return crate::backlog_bk1_ops::dispatch(op, args, kwargs),
+        _ if op.starts_with("bk2.") => return crate::backlog_bk2_ops::dispatch(op, args, kwargs),
         _ if op.starts_with("rt2.") => return crate::retention_rt2_ops::dispatch(op, args, kwargs),
         _ if op.starts_with("rt1.") => {
             return crate::retention_rt1_ops::dispatch(op, args, kwargs).map_err(BadRequest)

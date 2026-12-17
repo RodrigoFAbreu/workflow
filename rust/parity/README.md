@@ -76,6 +76,19 @@ selecting live cases on each shard. Each shard installs the binaries, runs
 its selected `both` cases and its full `check` slice, then uploads both
 reports. Verdict independently verifies coverage and reasons.
 
+Each shard logs `parity-timing ` followed by a JSON phase record and uploads
+`timing-I.jsonl` alongside its reports. Phase records contain `shard`, `phase`,
+`start_utc`, `end_utc` and monotonic `elapsed_seconds`. `setup_oracle` covers
+case discovery, oracle verification and source setup within the shard command;
+the separate CI oracle cache and ensure steps are outside it. `selection_inputs` covers diff, manifest and audit preparation; `live_selection`
+covers shard assignment, fingerprint probing and selection. `both` and `check`
+cover each suite invocation, including its `report_writing` phase, which is
+also logged separately. Bytecode proof runs produce additional records marked
+`bytecode`. The JSONL also contains `case` records with `command`, `case_id`,
+`bytecode` and `elapsed_ms`, derived from the existing per-case report times
+(rounded to milliseconds). Case times are worker durations and can overlap.
+Timing records do not participate in selection or verdict verification.
+
 ### Refreshing the duration estimates
 
 `shard-costs.json` records per-case worker milliseconds. For each successful

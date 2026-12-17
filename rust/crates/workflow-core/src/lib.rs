@@ -3,6 +3,12 @@
 #![deny(unsafe_code)]
 #![deny(clippy::undocumented_unsafe_blocks)]
 
+pub mod backlog;
+pub mod backlog_bk1_ops;
+pub mod backlog_bk2_ops;
+pub mod backlog_cli;
+pub mod backlog_commands;
+mod backlog_io;
 pub mod claims_io;
 pub mod clock;
 pub(crate) mod entropy;
@@ -32,6 +38,7 @@ pub mod gate_policy_evidence_git_ops;
 pub mod gate_policy_history;
 pub mod gate_policy_history_ops;
 pub mod gate_policy_ops;
+pub mod generator_g1;
 pub mod git;
 pub mod git_fingerprint;
 pub mod git_state;
@@ -118,6 +125,8 @@ pub mod state_io_ops;
 pub mod state_reader;
 pub mod step_a2a;
 pub mod step_a2b;
+pub mod step_a2b2;
+pub mod step_a2bii;
 pub mod step_cli;
 pub mod step_txn;
 #[allow(unsafe_code)]
