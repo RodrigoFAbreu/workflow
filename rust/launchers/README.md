@@ -29,3 +29,12 @@ and release B through the launcher. The Controller's private runs set
 `WORKFLOW_PRIVATE_EXECUTABLE`, and the Manager runs the scripts from the target
 root, so both select the same release either way. The test
 `test_explicit_root_wins_over_launcher_directory` pins this choice.
+
+## Prepare-review launcher
+
+The inactive `prepare-ai-review.sh` selects `WORKFLOW_PRIVATE_EXECUTABLE` first
+and consumes it, otherwise `scripts/workflow` under Git's worktree top level,
+or under the current directory outside a worktree. The selected path is final;
+a failure prints one diagnostic to stderr and exits 1. The exec preserves the
+original launcher spelling for usage; direct invocation prints `workflow
+prepare-review`. The generator declaration `# state_writer: false` is retained.
