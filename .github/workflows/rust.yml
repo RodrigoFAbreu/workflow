@@ -189,6 +189,11 @@ jobs:
       - name: Parity harness tests
         working-directory: .
         run: python3 -m unittest discover -s rust/parity -p 'test_*.py'
+      - name: Build workflow for launcher tests
+        run: cargo build --locked --bin workflow
+      - name: Launcher tests
+        working-directory: .
+        run: python3 -m unittest discover -s rust/launchers -p 'test_*.py'
       - name: Validate recording stamps
         working-directory: .
         env:

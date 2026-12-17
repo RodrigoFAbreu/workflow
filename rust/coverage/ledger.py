@@ -17,7 +17,7 @@ of precedence:
    sentence: not inside a "Not mirrored" list, not in a sentence that leaves it for later (the
    files are cited);
 3. `exempt-candidate`: the test harness's own tests (by module);
-4. `not-ported`: a generator, backlog or retention class (the generator also through the test
+4. `not-ported`: a generator or retention class (the generator also through the test
    module's or the harness's helpers), or a class whose only functions without a parity case are
    the fingerprint generator half;
 5. `function-covered`: every function of a ported module the class references has a parity case
@@ -744,9 +744,8 @@ def _computed_verdict(row, named, not_mirrored, case_fns, cli_modules, rust_fns,
             "which the port does not replace"
         )
     cat = row["category"]
-    if cat in ("generator", "backlog", "retention"):
-        component = {"generator": "the bundle generator", "backlog": "workflow_backlog",
-                     "retention": "workflow_retention"}[cat]
+    if cat in ("generator", "retention"):
+        component = {"generator": "the bundle generator", "retention": "workflow_retention"}[cat]
         if cat == "generator" and row["generator_via"]:
             component += " (run through the helpers " + ", ".join(
                 f"`{h}`" for h in row["generator_via"][:MAX_CITED]
@@ -907,7 +906,7 @@ def render(rows, inherited=None):
         "  case or is ported (D-004); it counts as covered under the function-level arm, read with",
         "  the \"Optimism\" section below.",
         "- `not-ported`: the class needs a component the port has not reached (the bundle generator,",
-        "  `workflow_backlog`, `workflow_retention`); it stays open until that component's slice",
+        "  `workflow_retention`); it stays open until that component's slice",
         "  lands and the class is re-verdicted.",
         "- `exempt-candidate`: the class checks something the port does not replace (command or",
         "  document text, this repository's own history, the Python test harness, a comparison of",
@@ -938,7 +937,7 @@ def render(rows, inherited=None):
         + ", ".join(f"\"{p}\"" for p in NEGATIVE_PHRASES) + ";",
         "  3. `exempt-candidate`: a class of `" + HARNESS_TEST_MODULE + "` (the Python test",
         "     harness's own tests, by module);",
-        "  4. `not-ported`: a generator, backlog or retention class;",
+        "  4. `not-ported`: a generator or retention class;",
         "  5. `function-covered`: every function of a ported module the class body references as",
         "     `alias.function` has a parity function case, matched by name (the case's Python function,",
         "     its wrapper name less the slice prefix, or its Rust op's last segment; `main` and `run`",
