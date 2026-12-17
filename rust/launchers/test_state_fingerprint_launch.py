@@ -13,7 +13,11 @@ from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-SCRIPTS = ROOT / 'scripts'
+oracle_spec = importlib.util.spec_from_file_location('state_launcher_oracle', ROOT / 'rust' / 'parity' / 'oracle.py')
+oracle = importlib.util.module_from_spec(oracle_spec)
+sys.modules[oracle_spec.name] = oracle
+oracle_spec.loader.exec_module(oracle)
+SCRIPTS = oracle.frozen_scripts()
 
 INTERFACES = {
     'state': {
@@ -68,8 +72,10 @@ class StateFingerprintLaunchTests(unittest.TestCase):
 
     def run_driver(self, word, *args, cwd=None, env=None, flags=('-I',)):
         e = os.environ.copy()
-        e.pop('WORKFLOW_PRIVATE_EXECUTABLE', None)
+        for name in ('WORKFLOW_PRIVATE_EXECUTABLE', 'GIT_DIR', 'GIT_WORK_TREE'):
+            e.pop(name, None)
         e.update(env or {})
+        e['GIT_CEILING_DIRECTORIES'] = str(self.root.parent)
         command = [sys.executable, *flags, str(self.drivers[word]), *args]
         if flags == ('-I',):
             command = [sys.executable, *flags, '-c',
@@ -102,6 +108,21 @@ class StateFingerprintLaunchTests(unittest.TestCase):
             self.assertEqual((p.returncode, p.stdout), (1, ''))
             self.assertIn(str(missing), p.stderr)
 
+    def test_handoff_does_not_consult_git(self):
+        stub = self.root / 'git'
+        marker = self.root / 'git-called'
+        stub.write_text('#!/bin/sh\ntouch "$(dirname "$0")/git-called"\nexit 1\n')
+        stub.chmod(0o755)
+        env = {'PATH': str(self.root) + os.pathsep + os.environ.get('PATH', '')}
+        for word in INTERFACES:
+            with self.subTest(word=word):
+                marker.unlink(missing_ok=True)
+                p = self.run_driver(word, env={**env, 'WORKFLOW_PRIVATE_EXECUTABLE': str(self.binary)})
+                self.assertEqual(p.returncode, 0, p.stderr)
+                self.assertFalse(marker.exists())
+                self.run_driver(word, env=env)
+                self.assertTrue(marker.exists())
+
     def test_failure_and_decoys(self):
         self.binary.unlink()
         for decoy in (self.private / 'workflow', self.root / 'workflow'):
@@ -126,8 +147,12 @@ class StateFingerprintLaunchTests(unittest.TestCase):
                 for name, params in names.items():
                     self.assertEqual(list(inspect.signature(getattr(module, name)).parameters), params.split(), name)
                 if word == 'state':
-                    for name in ('KNOWN_PHASES', 'TERMINAL_PHASES', 'PLAN_REVIEW_READY_PHASES', 'PLAN_REVIEW_NON_READY_PHASES', 'PlanReviewBindingInconsistentError'):
-                        self.assertTrue(hasattr(module, name), name)
+                    frozen_spec = importlib.util.spec_from_file_location('frozen_state', SCRIPTS / 'workflow_state.py')
+                    frozen = importlib.util.module_from_spec(frozen_spec)
+                    frozen_spec.loader.exec_module(frozen)
+                    for name in ('KNOWN_PHASES', 'TERMINAL_PHASES', 'PLAN_REVIEW_READY_PHASES', 'PLAN_REVIEW_NON_READY_PHASES'):
+                        self.assertEqual(getattr(module, name), getattr(frozen, name), name)
+                    self.assertTrue(hasattr(module, 'PlanReviewBindingInconsistentError'))
         literals = {'_LEFTOVER_STAGING_PREFIXES': ('current.staging-', '.pin.staging-', 'current.old-', '.pin.old-'),
                     'CHANGES_SINCE_REVIEW_FILE': 'CHANGES_SINCE_REVIEW.md', 'STAGE_BASELINE_DIR': 'review-baselines'}
         tree = ast.parse(self.drivers['fingerprint'].read_text())
@@ -142,6 +167,8 @@ class StateFingerprintLaunchTests(unittest.TestCase):
     def test_real_binary(self):
         binary = ROOT / 'rust' / 'target' / 'debug' / 'workflow'
         if not binary.exists():
+            if os.getenv('CI') == 'true' or os.getenv('GITHUB_ACTIONS') == 'true':
+                self.fail(f'missing workflow binary: {binary}')
             self.skipTest('build workflow to run integration cases')
         for word in INTERFACES:
             p = self.run_driver(word, '--help', env={'WORKFLOW_PRIVATE_EXECUTABLE': str(binary)})

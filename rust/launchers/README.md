@@ -38,6 +38,11 @@ current directory when Git cannot supply a top level. The private executable
 handoff takes precedence. An execution failure prints one path and reason on
 stderr, produces no stdout, and exits 1.
 
+Python runs the invoked script's own code. The cutover block runs
+`<Git top level or cwd>/scripts/workflow`. For example, `--help` from a
+directory outside any Git repository without a `scripts/workflow` prints usage
+under Python but exits 1 through the launcher.
+
 At cutover the full Python modules remain available for in-process imports,
 including the Controller's functions, signatures, constants and source literals;
 only their main blocks change. Git is not consulted when the private handoff is
