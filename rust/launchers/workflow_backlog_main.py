@@ -38,7 +38,7 @@ if __name__ == "__main__":
             root_hint = _default_root()
 
     spec = importlib.util.spec_from_file_location(
-        "workflow_launch", Path(__file__).with_name("workflow_launch.py")
+        "workflow_launch", Path(__file__).resolve().with_name("workflow_launch.py")
     )
     launcher = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(launcher)
