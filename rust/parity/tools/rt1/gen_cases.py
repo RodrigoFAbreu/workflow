@@ -200,11 +200,13 @@ for label, denied in (("silent", False), ("failed", True)):
     chmod = {base + "z-blocked": "0o000"}
     if denied:
         chmod[base + "y-target"] = "0o000"
-    report("review-same-name-" + label, ITEMS, settings=MERGED, chmod=chmod, files={
+    report("review-same-name-" + label, ITEMS, settings={**MERGED, "sorted_walk": True}, chmod=chmod, files={
         base + "a-branch/z-blocked": {"symlink": "../y-target"},
         base + "y-target/evidence": "unchanged",
         base + "z-blocked/evidence": "unreadable",
     })
+report("missing-proc", ITEMS, settings={**MERGED, "missing_proc": True},
+       files={REVIEW + "old/evidence": "present"}, defect="DIV-RT1-PROCFS")
 report("review-pending-other-name", ITEMS, settings=MERGED, chmod={REVIEW + "old/z-blocked": "0o000"},
        files={REVIEW + "old/a-branch/other-link": {"symlink": "../y-target"},
               REVIEW + "old/y-target/evidence": "unchanged", REVIEW + "old/z-blocked/evidence": "unreadable"})
@@ -276,6 +278,9 @@ for name, when in {
     "future": NOW + DAY, "negative-epoch": -999_999,
 }.items():
     add("archive", name, ["file"], files={"file": "archive"}, setup=[{"mtime": "file", "us": when}], now=NOW)
+for name, timestamp in (("year-high", 300_000_000_000), ("year-low", -100_000_000_000), ("calendar-overflow", 10**17), ("time-overflow", 2**63)):
+    add("archive", name, ["file"], files={"file": "archive"}, timestamp=timestamp, now=NOW)
+add("archive", "rounded-day", ["file"], files={"file": "archive"}, timestamp=0, now=34_559_999_999_999_999)
 add("archive", "missing", ["file"], now=NOW)
 add("archive", "link", ["file"], now=NOW, files={"target": "abc"}, setup=[{"symlink": "file", "to": "target"}])
 add("archive", "directory", ["file"], now=NOW, files={"file/child": ""})

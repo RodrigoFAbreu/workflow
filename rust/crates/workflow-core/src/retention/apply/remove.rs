@@ -510,7 +510,7 @@ fn compare(
     let (diffs, count) = tar::differences(&table, &records, leftover);
     *missing = Some(count);
     if !diffs.is_empty() {
-        return Err(tar::mismatch(&diffs, count, &path_text(archive)).into());
+        return Err(tar::mismatch(&diffs, count, archive.as_os_str()).into());
     }
     Ok(records)
 }
@@ -692,7 +692,7 @@ fn flow(
                         error.next_step.push_str("; ");
                         error
                             .next_step
-                            .push_str(&tar::incomplete_note(count, &path_text(archive)));
+                            .push_str(&path_text(Path::new(OsStr::from_bytes(&tar::incomplete_note(count, archive.as_os_str())))));
                     }
                 }
             }

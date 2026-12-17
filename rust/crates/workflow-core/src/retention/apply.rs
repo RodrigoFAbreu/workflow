@@ -69,7 +69,7 @@ impl From<tar::Error> for Failure {
     fn from(error: tar::Error) -> Self {
         match error {
             tar::Error::Io(error) => Self::Io(error),
-            tar::Error::Refused(error) => refuse(error.code, error.message, error.next_step),
+            tar::Error::Refused(error) => refuse(error.code, path_text(Path::new(OsStr::from_bytes(&error.message))), path_text(Path::new(OsStr::from_bytes(&error.next_step)))),
         }
     }
 }
