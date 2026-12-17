@@ -1,5 +1,6 @@
 """Reference implementation steps for slice A2c."""
 from step import Opt, Refusal, Step, ws
+from steps_a2a import commit_message_argv
 
 
 def entry_check(ctx):
@@ -45,7 +46,45 @@ def start(ctx):
     }, None
 
 
+def commit(ctx, subject, trailers, body=None):
+    argv = commit_message_argv(subject, trailers, ctx.opts.get("--attribution", []))
+    if body is not None:
+        argv[5:5] = ["-m", body]
+    ws._run(argv, cwd=ctx.repo_root)
+    return ws._head_sha(ctx.repo_root)
+
+
+def checkpoint_complete(ctx):
+    root, item, now = ctx.repo_root, ctx.work_item_id, ctx.now
+    checkpoint, token = ctx.opts["--checkpoint"], ctx.opts["--owner-token"]
+    reg = registry(ctx)
+    with ws.owner_mutation(
+        root, item, token, checkpoint_id=checkpoint,
+        step="1f-commit", step_class=ws.DESTRUCTIVE, now=now
+    ):
+        state = ws.state_transaction(root, lambda state: ws.complete_checkpoint(
+            state, item, checkpoint, reg, now=now, repo_root=root
+        ))
+        ws._run(["git", "--literal-pathspecs", "add", "--", ws.DEFAULT_STATE_PATH.as_posix(),
+                 *ctx.opts.get("--stage-path", [])], cwd=root)
+        sha = commit(ctx, f"chore(workflow): checkpoint complete {item}", [
+            f"Workflow-Checkpoint: {checkpoint}", f"Workflow-Work-Item: {item}",
+        ])
+        ws.assert_gate_policy_fields_unchanged_or_tightened(root, sha)
+    if ws.committed_checkpoint_status(root, item, checkpoint) != "COMPLETE":
+        raise Refusal("CompletionNotDurableError",
+                      f"checkpoint {checkpoint} of {item} is not COMPLETE in committed state")
+    ws.release_checkpoint(root, item, checkpoint, owner_token=token, now=now)
+    return "completed", {
+        "checkpoint_id": checkpoint, "released": True, "phase": state["work_items"][item]["phase"],
+    }, sha
+
+
 STEPS = (
     Step("impl", "entry-check", {"--work-item": Opt()}, entry_check),
     Step("checkpoint", "start", {"--work-item": Opt()}, start),
+    Step("checkpoint", "complete", {
+        "--work-item": Opt(), "--checkpoint": Opt(required=True), "--owner-token": Opt(required=True),
+        "--stage-path": Opt(repeat=True), "--attribution": Opt(repeat=True),
+    }, checkpoint_complete),
 )

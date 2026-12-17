@@ -3,22 +3,28 @@ use std::path::Path;
 
 use serde_json::Value;
 
-use crate::constants::{CONTINUE_CLAIM, DESTRUCTIVE, FRESH, WORKTREE_IDENTITY_PATH};
+use crate::constants::{
+    CONTINUE_CLAIM, DEFAULT_STATE_PATH, DESTRUCTIVE, FRESH, WORKTREE_IDENTITY_PATH,
+};
 use crate::errors::{is_workflow_class, Attr, WorkflowError};
+use crate::gate_policy_history::{assert_gate_policy_fields_unchanged_or_tightened, Gp};
 use crate::git::{run_text, GitEnv};
+use crate::git_transitions::{committed_checkpoint_status, head_sha};
 use crate::git_transitions_5c_claims::write_worktree_identity;
-use crate::git_transitions_5d::{owner_mutation, OwnerWindow};
+use crate::git_transitions_5d::{owner_mutation, release_checkpoint, OwnerWindow};
 use crate::git_transitions_5e_claims::{
     claim_checkpoint, ownership_evidence_of, resolve_checkpoint_ownership,
 };
 use crate::git_transitions_5f::implementing_entry_status;
 use crate::ids::SystemIds;
 use crate::pure_state::checkpoint::select_next_checkpoint;
-use crate::pure_state::checkpoint_transitions::transition_checkpoint_in_progress;
+use crate::pure_state::checkpoint_transitions::{
+    complete_checkpoint, transition_checkpoint_in_progress, SystemPreFlight,
+};
 use crate::pyfmt::ops::py_subscript;
 use crate::state_reader::load_json;
-use crate::step_cli::{refusal_with, Ctx, Done, Opt, StepDef, StepError};
-use crate::step_txn::with_locks;
+use crate::step_cli::{refusal, refusal_with, Ctx, Done, Opt, StepDef, StepError};
+use crate::step_txn::{commit_argv, with_locks};
 use crate::wferr::Error;
 
 fn entry_check(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
@@ -57,17 +63,6 @@ fn claim_error(error: Error) -> StepError {
         return refusal_with(error.class_name(), error.message(), code, Some(evidence));
     }
     error.into()
-}
-
-fn head(ctx: &Ctx<'_>) -> Result<String, Error> {
-    Ok(run_text(
-        ctx.seams.git,
-        &["git", "rev-parse", "HEAD"],
-        &ctx.repo_root,
-        GitEnv::Inherit,
-    )?
-    .trim_end()
-    .to_owned())
 }
 
 fn start(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
@@ -122,7 +117,7 @@ fn start(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
                 &window,
                 |_| {
                     identity()?;
-                    let start_commit = head(ctx)?;
+                    let start_commit = head_sha(git, root)?;
                     txn.publish(|state| {
                         transition_checkpoint_in_progress(state, id, cp, &start_commit, now)
                     })?;
@@ -144,6 +139,125 @@ fn start(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
     })
 }
 
+fn gate_policy(ctx: &Ctx<'_>, commit: &str) -> Result<(), Error> {
+    assert_gate_policy_fields_unchanged_or_tightened(
+        Gp::new(ctx.seams.git, ctx.seams.cache),
+        &ctx.repo_root,
+        &Value::from(commit),
+    )
+}
+
+fn checkpoint_complete(ctx: &mut Ctx<'_>) -> Result<Done, StepError> {
+    let (git, temp, root, id, now) = (
+        ctx.seams.git,
+        ctx.seams.temp,
+        &ctx.repo_root,
+        &ctx.work_item_id,
+        &ctx.now,
+    );
+    let cp = ctx.opts.get("--checkpoint").expect("required option");
+    let token = ctx.opts.get("--owner-token").expect("required option");
+    let registry = registry(ctx)?;
+    let window = OwnerWindow {
+        checkpoint_id: Some(cp),
+        step: "1f-commit",
+        step_class: DESTRUCTIVE,
+        now,
+    };
+    let mut completion = None;
+    owner_mutation(git, temp, &SystemIds, root, id, token, &window, |_| {
+        completion = Some(with_locks(git, temp, root, None, |txn| {
+            let paths = ctx.opts.all("--stage-path");
+            let staged = run_text(
+                git,
+                &["git", "diff", "--cached", "--name-only", "-z", "HEAD"],
+                root,
+                GitEnv::Inherit,
+            )?;
+            let unrelated: Vec<_> = staged
+                .split_terminator('\0')
+                .filter(|path| {
+                    *path != DEFAULT_STATE_PATH
+                        && !paths.iter().any(|arg| {
+                            let arg = arg.trim_start_matches("./").trim_end_matches('/');
+                            *path == arg
+                                || path
+                                    .strip_prefix(arg)
+                                    .is_some_and(|tail| tail.starts_with('/'))
+                        })
+                })
+                .collect();
+            if !unrelated.is_empty() {
+                return Err(refusal(
+                    "DirtyIndexBeforeStagingError",
+                    format!(
+                        "index contains paths outside checkpoint completion: {}",
+                        unrelated.join(", ")
+                    ),
+                ));
+            }
+            let new_state = txn.publish_for_commit(|state| {
+                complete_checkpoint(
+                    state,
+                    id,
+                    cp,
+                    &registry,
+                    now,
+                    root,
+                    &SystemPreFlight {
+                        git,
+                        python: git,
+                        temp,
+                    },
+                )
+            })?;
+            let mut add = vec![
+                "git",
+                "--literal-pathspecs",
+                "add",
+                "--",
+                DEFAULT_STATE_PATH,
+            ];
+            add.extend(paths.iter().map(String::as_str));
+            run_text(git, &add, root, GitEnv::Inherit)?;
+            let argv = commit_argv(
+                &format!("chore(workflow): checkpoint complete {id}"),
+                &ctx.opts.all("--attribution"),
+                &[
+                    format!("Workflow-Checkpoint: {cp}"),
+                    format!("Workflow-Work-Item: {id}"),
+                ],
+            );
+            let commit = txn.commit(&argv)?;
+            gate_policy(ctx, &commit)?;
+            Ok((commit, new_state["work_items"][id]["phase"].clone()))
+        }));
+        Ok(())
+    })
+    .map_err(claim_error)?;
+    let (commit, phase) = completion.expect("the owner window ran")?;
+    if committed_checkpoint_status(git, root, id, cp, None)?
+        .as_ref()
+        .and_then(Value::as_str)
+        != Some("COMPLETE")
+    {
+        return Err(refusal(
+            "CompletionNotDurableError",
+            format!("checkpoint {cp} of {id} is not COMPLETE in committed state"),
+        ));
+    }
+    release_checkpoint(git, temp, &SystemIds, root, id, cp, token, now).map_err(claim_error)?;
+    Ok(Done {
+        result: "completed",
+        fields: vec![
+            ("checkpoint_id", Value::from(cp)),
+            ("phase", phase),
+            ("released", Value::Bool(true)),
+        ],
+        commit: Some(commit),
+    })
+}
+
 /// The implementation lifecycle steps.
 pub static STEPS: &[StepDef] = &[
     StepDef {
@@ -159,5 +273,18 @@ pub static STEPS: &[StepDef] = &[
         options: &[Opt::any("--work-item")],
         item: true,
         run: start,
+    },
+    StepDef {
+        noun: "checkpoint",
+        verb: "complete",
+        options: &[
+            Opt::any("--work-item"),
+            Opt::required_any("--checkpoint"),
+            Opt::required_any("--owner-token"),
+            Opt::repeated("--stage-path"),
+            Opt::repeated("--attribution"),
+        ],
+        item: true,
+        run: checkpoint_complete,
     },
 ];

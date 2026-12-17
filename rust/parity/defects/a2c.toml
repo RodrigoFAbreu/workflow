@@ -1,0 +1,10 @@
+[[extend]]
+id = "DIV-OQ2-RESTORE-ON-FAILED-COMMIT"
+cases = ["a2c-complete-hook-refused"]
+
+[[defect]]
+id = "DIV-A2C-CHECKPOINT-STAGED-PATHS"
+kind = "divergence"
+description = "Checkpoint completion refuses unrelated staged paths before writing state. The frozen workflow commits the entire index, including unrelated changes. D-009 and owner decision OQ8 limit the step's commit to the state file and the paths the caller supplies."
+link = ""
+cases = ["a2c-complete-unrelated-staged"]
