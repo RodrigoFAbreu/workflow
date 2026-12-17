@@ -389,7 +389,11 @@ Each row also carries one `step` object:
 Rows are evidence only: they advance no clock, and `clock.json` is not
 touched. The summary gives, per step group (A2a to A2f), the counts mapped,
 replayed, identical, normalized, DIFF, not-ported, input-unrecoverable and
-history-match. It also lists every unmapped commit. `run-steps` exits 1 on
+history-match, plus `wrote` and `identical_refusal`. A replayed row's
+`reached_write` is true when the Python side exited 0 and changed its tree
+or `HEAD` against the parent. A matching refusal stays `identical`, as in
+S2a, but it is counted under `identical_refusal`, not as write evidence.
+The summary also lists every unmapped commit. `run-steps` exits 1 on
 a DIFF and 2 on a refusal.
 
 The shadow unit suite covers the mapping and two end-to-end replays in the
@@ -415,11 +419,11 @@ The runs used:
 A2b, A2d and A2f mapped no commit in the window. The index head after the last run was
 `909635e72f37bd7e4d50bc689f5e8380315cef037c08c3c673911a9bf8aff9cc`.
 
-| Repository | Commits | Unmapped (`main` / branch) | A2a mapped / identical | A2b2 mapped / identical | A2c not-ported | A2e not-ported | DIFF | History match |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| workflow-manager | 60 | 30 / 3 | 5 / 5 | 2 / 2 | 16 | 4 | 0 | 0 |
-| workflow-controller | 60 | 30 / 10 | 2 / 2 | 1 / 1 | 15 | 2 | 0 | 0 |
-| workflow | 60 | 30 / 5 | 4 / 4 | 1 / 1 | 16 | 4 | 0 | 0 |
+| Repository | Commits | Unmapped (`main` / branch) | A2a mapped / identical | A2b2 mapped / identical | Wrote | Identical refusal | A2c not-ported | A2e not-ported | DIFF | History match |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| workflow-manager | 60 | 30 / 3 | 5 / 5 | 2 / 2 | 0 | 7 | 16 | 4 | 0 | 0 |
+| workflow-controller | 60 | 30 / 10 | 2 / 2 | 1 / 1 | 0 | 3 | 15 | 2 | 0 | 0 |
+| workflow | 60 | 30 / 5 | 4 / 4 | 1 / 1 | 0 | 5 | 16 | 4 | 0 | 0 |
 
 Every replayed pair is the same refusal on both sides:
 
@@ -432,3 +436,7 @@ whole file. The parent commit therefore has neither the item's review
 records nor its untracked `.ai-review/` bundle, so `history_match` is 0.
 Replaying past these preconditions needs the step's own working tree,
 captured live (when the A2 binary runs in the lanes), not history.
+
+For the same reason, history replay cannot feed a step clock. That needs
+live capture when the A2 binary runs in the lanes, which is a later
+decision.

@@ -1473,6 +1473,8 @@ if root == "/nonexistent-shadow-probe":
     if name == "gate satisfy":
         out({"ok": False, "step": name, "message": "--repo-root " + root + " is not a directory"}, 2)
     out({"ok": False, "step": None, "message": "unknown step " + repr(name)}, 2)
+if PHASE == "REFUSE":
+    out({"ok": False, "step": name, "refusal": "GateNotSatisfiableError", "message": "not reachable"}, 3)
 path = os.path.join(root, "docs/ai-workflow/WORKFLOW_STATE.json")
 state = json.load(open(path))
 item = state["work_items"]["wi"]
@@ -1521,10 +1523,10 @@ class StepRuns(unittest.TestCase):
         git(self.target, "add", "--", shadow.STATE_PATH, *(["src.txt"] if (self.target / "src.txt").exists() else []))
         git(self.target, "commit", "-q", "-m", subject, *(["-m", trailers] if trailers else []))
 
-    def replay(self, rust_phase):
+    def replay(self, rust_phase, python_phase="AWAITING_FUNCTIONAL_REVIEW"):
         steps = self.root / "parity" / "tools" / "steps"
         steps.mkdir(parents=True, exist_ok=True)
-        (steps / "step.py").write_text("PHASE = 'AWAITING_FUNCTIONAL_REVIEW'\n" + FAKE_STEP)
+        (steps / "step.py").write_text(f"PHASE = {python_phase!r}\n" + FAKE_STEP)
         binary = self.root / "workflow"
         binary.write_text(f"#!{sys.executable}\nPHASE = {rust_phase!r}\n" + FAKE_STEP)
         binary.chmod(0o755)
@@ -1553,9 +1555,19 @@ class StepRuns(unittest.TestCase):
         self.assertEqual([u["subject"] for u in summary["unmapped_commits"]], ["feat: the squash merge (#1)"])
         a2a = summary["step_groups"]["A2a"]
         self.assertEqual((a2a["mapped"], a2a["replayed"], a2a["identical"], a2a["history-match"]), (1, 1, 1, 1))
+        self.assertTrue(satisfy["reached_write"])
+        self.assertEqual((a2a["wrote"], a2a["identical_refusal"]), (1, 0))
         self.assertEqual(summary["step_groups"]["A2c"]["not-ported"], 1)
         self.assertTrue(all(r["mode"] == "step-replay" for r in rows))
         self.assertEqual(shadow.evidence_reason(rows[0], {}, None), "step-replay")
+
+    def test_matching_refusal_is_identical_but_not_a_write(self):
+        code, rows, summary, log = self.replay("REFUSE", python_phase="REFUSE")
+        self.assertEqual(code, 0, log)
+        satisfy = next(r for r in rows if r["op"] == "gate satisfy --stage implementation")["step"]
+        self.assertEqual((satisfy["classification"], satisfy["reached_write"]), ("identical", False))
+        a2a = summary["step_groups"]["A2a"]
+        self.assertEqual((a2a["identical"], a2a["wrote"], a2a["identical_refusal"]), (1, 0, 1))
 
     def test_planted_difference_is_a_diff(self):
         code, rows, summary, log = self.replay("IMPLEMENTING")

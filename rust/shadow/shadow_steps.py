@@ -326,7 +326,7 @@ class StepReplay(writes.WriteReplay):
                 "inventory": row["inventory"] if row else None, "candidates": candidates, "reason": reason,
                 "parent": commit.parents[0] if len(commit.parents) == 1 else None,
                 "trailers": [f"{k}: {v}" for k, v in commit.workflow_trailers()],
-                "now": None, "now_source": None, "history_match": None,
+                "now": None, "now_source": None, "history_match": None, "reached_write": None,
                 "oracle_release": self.release, "rust_binary_sha256": self.binary_digest}
         argv, py, rs, cls, used, detail = [], None, None, "not-ported", {}, None
         phase = None
@@ -365,6 +365,8 @@ class StepReplay(writes.WriteReplay):
                     # Both sides refused the reconstructed argv: a reconstruction gap, not parity evidence.
                     info.update(classification="input-unrecoverable",
                                 reason="the reconstructed argv is refused as invalid_request")
+                info["reached_write"] = py["exit_code"] == 0 and (
+                    py["files"] != before[0] or py["git"] != before[1])
                 info["tree_before"] = writes.tree_digest(shadow, *before)
                 info["tree_after"] = {side: writes.tree_digest(shadow, res["files"], res["git"])
                                       for side, res in (("python", py), ("rust", rs))}
@@ -387,8 +389,10 @@ class StepReplay(writes.WriteReplay):
             if info["classification"] in ("identical", "normalized", "DIFF"):
                 counts["replayed"] += 1
                 counts["history-match"] += bool(info["history_match"]["match"])
+                counts["wrote"] += bool(info.get("reached_write"))
+                counts["identical_refusal"] += info["classification"] == "identical" and not info.get("reached_write")
         keys = ("mapped", "replayed", "identical", "normalized", "DIFF", "not-ported", "input-unrecoverable",
-                "history-match")
+                "history-match", "wrote", "identical_refusal")
         return {"commits_checked": requested, "unmapped": len(unmapped), "unmapped_commits": unmapped,
                 "step_groups": {g: {k: c[k] for k in keys} for g, c in groups.items()},
                 "step_classifications": dict(Counter(r["step"]["classification"] for r in records))}
