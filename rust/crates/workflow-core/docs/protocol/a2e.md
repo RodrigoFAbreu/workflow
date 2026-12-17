@@ -109,6 +109,8 @@ uses the empty-object default. `a2e-finish-cleared-active-dirty-index` pins the
 
 The 101 A2e cases compare the frozen and Rust envelopes, files and Git effects. The parity
 suite reports 100 PASS and one registered DIVERGED case under both `both` and `check`.
+`tools/a2e/gen_cases.py` generates all but two of them: `a2e-finish-hook-stages` and
+`a2e-satisfy-forge-undecidable` are committed by hand, so a regeneration must keep them.
 The Python monitoring run observed 512 of 545 lines and 183 of 232 branch directions across
 the reference steps and the selected frozen functions. Unobserved branches include injected
 I/O failures and additional malformed input shapes. The mutation run killed all 14 mutations,
