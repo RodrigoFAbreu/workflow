@@ -40,4 +40,12 @@ stderr, produces no stdout, and exits 1.
 
 At cutover the full Python modules remain available for in-process imports,
 including the Controller's functions, signatures, constants and source literals;
-only their main blocks change.
+only their main blocks change. Git is not consulted when the private handoff is
+set.
+
+`python3 -I scripts/workflow_state.py` fails with `ModuleNotFoundError` before
+any main block runs, because the module imports `workflow_fingerprint` from its
+own directory and isolated mode leaves that directory off `sys.path`. The frozen
+script behaves the same, and the cutover leaves the module body unchanged. The
+`-I` tests therefore put the copied directory on `sys.path` before running the
+module.

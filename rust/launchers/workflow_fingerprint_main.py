@@ -6,13 +6,15 @@ import importlib.util
 import subprocess
 
 if __name__ == "__main__":
-    try:
-        root_hint = subprocess.run(
-            ["git", "rev-parse", "--show-toplevel"],
-            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=True,
-        ).stdout.decode().strip() or os.getcwd()
-    except (OSError, subprocess.CalledProcessError, UnicodeError):
-        root_hint = os.getcwd()
+    root_hint = None
+    if "WORKFLOW_PRIVATE_EXECUTABLE" not in os.environ:
+        try:
+            root_hint = subprocess.run(
+                ["git", "rev-parse", "--show-toplevel"],
+                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=True,
+            ).stdout.decode().strip() or os.getcwd()
+        except (OSError, subprocess.CalledProcessError, UnicodeError):
+            root_hint = os.getcwd()
 
     spec = importlib.util.spec_from_file_location(
         "workflow_launch", Path(__file__).with_name("workflow_launch.py")
