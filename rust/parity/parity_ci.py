@@ -1,5 +1,7 @@
 """Run and verify fingerprint-gated parity shards and bytecode proofs."""
 import argparse
+import contextlib
+import json
 import os
 import subprocess
 import sys
@@ -7,6 +9,7 @@ import sysconfig
 import tempfile
 import time
 import traceback
+from datetime import datetime, timezone
 from pathlib import Path
 
 import fingerprint
@@ -17,6 +20,66 @@ from recordings import (EMPTY, MANIFEST, SHA, audit_reason, case_digest, live_re
 
 GREEN = {"PASS", "DIVERGED"}
 STATUSES = GREEN | {"FAIL", "ERROR", "SKIP"}
+
+
+class ShardTimings:
+    """Append independent JSON records without feeding them to verdict report readers."""
+
+    def __init__(self, directory, shard):
+        self.path = directory / f"timing-{shard[0]}.jsonl"
+        self.shard = f"{shard[0]}/{shard[1]}"
+        try:
+            directory.mkdir(parents=True, exist_ok=True)
+            self.path.write_text("", encoding="utf-8")
+        except OSError as exc:
+            print(f"WARNING: cannot initialize shard timings: {exc}", file=sys.stderr)
+
+    def emit(self, record):
+        record = {"shard": self.shard, **record}
+        line = json.dumps(record, sort_keys=True)
+        if record["type"] == "phase":
+            print(f"parity-timing {line}", flush=True)
+        try:
+            with self.path.open("a", encoding="utf-8") as stream:
+                stream.write(line + "\n")
+        except OSError as exc:
+            print(f"WARNING: cannot write shard timings: {exc}", file=sys.stderr)
+
+    @contextlib.contextmanager
+    def phase(self, name, **fields):
+        start_utc = datetime.now(timezone.utc).isoformat()
+        start = time.monotonic()
+        try:
+            yield
+        finally:
+            elapsed = time.monotonic() - start
+            self.emit({"type": "phase", "phase": name, "start_utc": start_utc,
+                       "end_utc": datetime.now(timezone.utc).isoformat(),
+                       "elapsed_seconds": elapsed, **fields})
+
+    @contextlib.contextmanager
+    def capture_reports(self):
+        original = parity.write_report
+
+        def write(path, command, target, shard, rows, counts, code, seconds, metadata):
+            with self.phase("report_writing", command=command,
+                            bytecode=metadata.get("bytecode", False)):
+                original(path, command, target, shard, rows, counts, code, seconds, metadata)
+            try:
+                with self.path.open("a", encoding="utf-8") as stream:
+                    for case_id, _status, elapsed in rows:
+                        record = {"type": "case", "shard": self.shard, "command": command,
+                                  "bytecode": metadata.get("bytecode", False),
+                                  "case_id": case_id, "elapsed_ms": round(elapsed * 1000)}
+                        stream.write(json.dumps(record, sort_keys=True) + "\n")
+            except OSError as exc:
+                print(f"WARNING: cannot write case timings: {exc}", file=sys.stderr)
+
+        parity.write_report = write
+        try:
+            yield
+        finally:
+            parity.write_report = original
 
 
 def git(repo, *args):
@@ -69,13 +132,15 @@ def prepare_bytecode():
     os.environ["PYTHONPYCACHEPREFIX"] = str(prefix)
 
 
-def run_shard(args, cases, source, algorithm, touched, full, *, audit=None, output=None):
+def run_shard(args, cases, source, algorithm, touched, full, *, audit=None, output=None, timings=None):
     shard = args.shard
-    cases = parity.select_shard(cases, shard)
-    current = fingerprint.probe()
-    manifest = load_for_selection(args.manifest)
-    live = live_reasons(cases, manifest, current, algorithm, touched=touched, force_full=full, audit=audit)
-    selected = [case for case in cases if case.id in live]
+    timings = timings or ShardTimings(args.reports, shard)
+    with timings.phase("live_selection"):
+        cases = parity.select_shard(cases, shard)
+        current = fingerprint.probe()
+        manifest = load_for_selection(args.manifest)
+        live = live_reasons(cases, manifest, current, algorithm, touched=touched, force_full=full, audit=audit)
+        selected = [case for case in cases if case.id in live]
     if output:
         with output.open("a", encoding="utf-8") as stream:
             print(f"full={str(len(selected) == len(cases)).lower()}", file=stream)
@@ -99,8 +164,9 @@ def run_shard(args, cases, source, algorithm, touched, full, *, audit=None, outp
                 info["trees"] = {case.id: case_digest(case, algorithm) for case in chosen}
         start = time.monotonic()
         try:
-            status |= parity.run_suite(command, str(args.target), chosen, shard, args.jobs, True,
-                                       report, info, proof=args.bytecode_proof and command == "both")
+            with timings.phase(command, bytecode=bytecode), timings.capture_reports():
+                status |= parity.run_suite(command, str(args.target), chosen, shard, args.jobs, True,
+                                           report, info, proof=args.bytecode_proof and command == "both")
         except Exception:
             # A command-level abort still leaves the other command to run.
             traceback.print_exc()
@@ -110,11 +176,12 @@ def run_shard(args, cases, source, algorithm, touched, full, *, audit=None, outp
         os.environ["PARITY_BYTECODE"] = "1"
         prepare_bytecode()
         report = args.reports / "bytecode" / f"both-{shard[0]}.json"
-        status |= parity.run_suite(
-            "both", str(args.target), cases, shard, args.jobs, True, report,
-            {**metadata, "live": live, "bytecode": True,
-             "trees": {case.id: case_digest(case, algorithm) for case in cases}}, proof=True,
-        )
+        with timings.phase("both", bytecode=True), timings.capture_reports():
+            status |= parity.run_suite(
+                "both", str(args.target), cases, shard, args.jobs, True, report,
+                {**metadata, "live": live, "bytecode": True,
+                 "trees": {case.id: case_digest(case, algorithm) for case in cases}}, proof=True,
+            )
     return status
 
 
@@ -252,24 +319,28 @@ def main(argv=None):
     parser.add_argument("--bytecode-proof", action="store_true")
     parser.add_argument("--warmed", type=Path, help="bytecode reports for compare")
     args = parser.parse_args(argv)
+    timings = ShardTimings(args.reports, args.shard) if args.command == "shard" and args.shard else None
     try:
-        cases = parity.discover(str(args.target))
+        with timings.phase("setup_oracle") if timings else contextlib.nullcontext():
+            cases = parity.discover(str(args.target))
+            if args.command != "compare":
+                scripts = parity.python_scripts()
+                source = run_source(parity.REPO)
+                algorithm = git(parity.REPO, "rev-parse", "--show-object-format")
         if args.command == "compare":
             require(args.warmed is not None, "compare requires --warmed")
             compare_proof(read_reports(args.reports, args.shards, ("both",), ignore_check=True),
                           read_reports(args.warmed, args.shards, ("both",)), cases)
             return 0
-        scripts = parity.python_scripts()
-        source = run_source(parity.REPO)
-        algorithm = git(parity.REPO, "rev-parse", "--show-object-format")
-        full = is_full(source["event"], args.force_full, args.bytecode_proof)
-        touched = set() if full else touched_cases(args.target, cases, source["event"])
-        manifest = load_for_selection(args.manifest)
-        audit = audit_reason(args.audit, manifest)
+        with timings.phase("selection_inputs") if timings else contextlib.nullcontext():
+            full = is_full(source["event"], args.force_full, args.bytecode_proof)
+            touched = set() if full else touched_cases(args.target, cases, source["event"])
+            manifest = load_for_selection(args.manifest)
+            audit = audit_reason(args.audit, manifest)
         output = Path(os.environ["GITHUB_OUTPUT"]) if os.getenv("GITHUB_OUTPUT") else None
         if args.command == "shard":
             require(args.shard is not None, "shard requires --shard I/N")
-            return run_shard(args, cases, source, algorithm, touched, full, audit=audit, output=output)
+            return run_shard(args, cases, source, algorithm, touched, full, audit=audit, output=output, timings=timings)
         reports = read_reports(args.reports, args.shards, ("both", "check"), source)
         complete = verify_verdict(reports, cases, args.shards, manifest, algorithm, touched, full, audit=audit,
                                   scripts_digest=oracle.scripts_digest(
