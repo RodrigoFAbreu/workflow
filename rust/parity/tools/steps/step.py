@@ -35,6 +35,7 @@ sys.modules.setdefault("step", sys.modules[__name__])
 
 #: The step modules, in the order the slices were added. Each defines `STEPS`.
 SLICES = ("steps_a2a", "steps_a2b", "steps_a2bii", "steps_a2b2")
+SLICES += ("steps_a2c",)
 
 #: The step nouns of the grammar (A2-INV section 1.1). A noun with no verb yet is still a noun.
 NOUNS = ("plan", "review", "bundle", "gate", "amendment", "checkpoint", "impl", "functional",
