@@ -230,7 +230,7 @@ def frozen_scripts():
         del os.environ[oracle.SCRIPTS_ENV]
 
 
-def cmd_run_writes(shadow, args):
+def cmd_run_writes(shadow, args, replay_class=None):
     scratch, target = Path(args.scratch).resolve(), Path(args.target).resolve()
     shadow.check_scratch(target, scratch)
     sandbox, git = shutil.which("bwrap"), shutil.which("git")
@@ -242,7 +242,10 @@ def cmd_run_writes(shadow, args):
     source = shadow.HERE.parents[1]
     commit = shadow._git_read(source, "rev-parse", "--verify", args.build_commit + "^{commit}").stdout.decode().strip()
     constants = shadow._git_read(source, "show", f"{commit}:{shadow.RUST_CONSTANTS}").stdout.decode()
-    release = re.search(r'^pub const WORKFLOW_RELEASE: &str = "([^"]+)";', constants, re.M).group(1)
+    match = shadow.rust_release_match(constants)
+    if match is None:
+        raise ValueError(f"{shadow.RUST_CONSTANTS}: no WORKFLOW_RELEASE at {commit}")
+    release = match.group(1)
     build = {"commit": commit, "rust_release": release}
     scripts = frozen_scripts()
     python = shutil.which(args.python or "python3")
@@ -256,8 +259,8 @@ def cmd_run_writes(shadow, args):
     reference = os.path.abspath(reference) if reference else None
     scratch.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="write-pair-", dir=scratch) as root:
-        runner = WriteReplay(shadow, target, Path(root), scripts, rust, sandbox, git, build, reference,
-                             args.python)
+        runner = (replay_class or WriteReplay)(shadow, target, Path(root), scripts, rust, sandbox, git, build,
+                                               reference, args.python)
         check = runner.run_side([git, "rev-parse", "--git-dir"], runner.python_clone, parity.FIXED_DATE)
         if check["failure"] or check["exit_code"] != 0 or check["stdout"] != b".git\n":
             raise shadow.ShadowError("could not enter the scratch checkout with bubblewrap: "
@@ -535,14 +538,16 @@ class WriteReplay:
         self.release = oracle.load_pin().tag.removeprefix("v")
         self.empty_states = []
 
-    def run_side(self, cmd, clone, stamp, *, stdin=None):
+    mode = "synthetic-write"
+
+    def run_side(self, cmd, clone, stamp, *, stdin=None, env=None):
         before = self.shadow.clone_config(clone)
         if before is None:
             raise self.shadow.CloneConfigChanged("scratch clone Git configuration is unavailable")
         env = {"PATH": str(self.bin), "GIT_ALLOW_PROTOCOL": "file",
                "GIT_AUTHOR_NAME": "Shadow Replay", "GIT_AUTHOR_EMAIL": "shadow@example.invalid",
                "GIT_COMMITTER_NAME": "Shadow Replay", "GIT_COMMITTER_EMAIL": "shadow@example.invalid",
-               "GIT_AUTHOR_DATE": stamp, "GIT_COMMITTER_DATE": stamp}
+               "GIT_AUTHOR_DATE": stamp, "GIT_COMMITTER_DATE": stamp, **(env or {})}
         with tempfile.TemporaryFile(dir=self.root) as info:
             fd = info.fileno()
             wrapped = [self.sandbox, *self.profile, "--info-fd", str(fd),
@@ -670,6 +675,9 @@ class WriteReplay:
             }
             done.append(shadow.append_record(ledger, diffs, rec, py, rs))
         return done
+
+    def exit_status(self, summary):
+        return int(bool(summary["write_classifications"].get("port-error")))
 
     def summary(self, records, requested):
         operations = {}
