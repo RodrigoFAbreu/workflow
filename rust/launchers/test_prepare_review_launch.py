@@ -50,11 +50,14 @@ class PrepareReviewLaunchTests(unittest.TestCase):
         sub = self.root / 'sub'
         sub.mkdir()
         self.assertEqual(self.run_launch(cwd=sub).returncode, 0)
-        self.assertEqual(self.run_launch(cwd=sub, env={'WORKFLOW_PRIVATE_EXECUTABLE': str(self.binary)}).returncode, 0)
+        p = self.run_launch(cwd=sub, env={'WORKFLOW_PRIVATE_EXECUTABLE': str(self.binary)})
+        self.assertEqual(p.returncode, 0)
+        self.assertIn('|unset|', p.stdout)
         p = self.run_launch(cwd=sub, env={'WORKFLOW_PRIVATE_EXECUTABLE': str(self.root / 'missing')})
         self.assertEqual((p.returncode, p.stdout), (1, ''))
-        self.assertIn('missing', p.stderr)
-        self.assertEqual(len(p.stderr.splitlines()), 1)
+        self.assertEqual(p.stderr, f"{self.root / 'missing'}: No such file or directory\n")
+        p = self.run_launch(cwd=sub, env={'WORKFLOW_PRIVATE_EXECUTABLE': str(sub)})
+        self.assertEqual((p.returncode, p.stdout, p.stderr), (1, '', f'{sub}: Not a regular file\n'))
 
     def test_missing_and_nonexecutable(self):
         self.binary.unlink()
@@ -71,8 +74,8 @@ class PrepareReviewLaunchTests(unittest.TestCase):
                 self.binary.chmod(0o644)
             p = self.run_launch(launcher=copied, env={'PATH': str(self.root) + ':' + os.environ['PATH']})
             self.assertEqual((p.returncode, p.stdout), (1, ''))
-            self.assertIn(str(self.binary), p.stderr)
-            self.assertEqual(len(p.stderr.splitlines()), 1)
+            reason = 'Permission denied' if exists else 'No such file or directory'
+            self.assertEqual(p.stderr, f'{self.binary}: {reason}\n')
 
     def test_signal_same_pid(self):
         self.binary.write_text('#!/bin/bash\nprintf "%s\\n" "$$"\nkill -TERM "$$"\n')

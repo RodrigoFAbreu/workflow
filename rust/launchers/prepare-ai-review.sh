@@ -14,7 +14,11 @@ if [[ ! -e $bin ]]; then
   printf '%s: No such file or directory\n' "$bin" >&2
   exit 1
 fi
-if [[ ! -f $bin || ! -x $bin ]]; then
+if [[ ! -f $bin ]]; then
+  printf '%s: Not a regular file\n' "$bin" >&2
+  exit 1
+fi
+if [[ ! -x $bin ]]; then
   printf '%s: Permission denied\n' "$bin" >&2
   exit 1
 fi
