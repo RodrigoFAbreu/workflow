@@ -197,6 +197,10 @@ def prepare():
                **({"records": [root_record, large_rec]} if op == "verify" else {}))
 
     config("verify", "missing-member", sample(root), records=[root_record, a_record])
+    config("verify", "raw-refusal", sample(root, ("item/a\udcff\udcc3", f, b"abc")),
+           records=[root_record, {**a_record, "path": raw(b"a\xfe")}], raw_refusal=True)
+    config("archive_table", "raw-refusal", None,
+           archive=raw(b"arc\xff.zst"), raw_refusal=True)
     config("verify", "wrong-name", sample(root, ("item/b", f, b"abc")), records=[root_record, a_record])
     config("verify", "inherited-stderr-refusal",
            {**sample(root, ("item/b", f, b"abc")),
