@@ -274,46 +274,81 @@ STEP_GLOBALS = ("--repo-root", "--now")
 STEP_RECOMPOSED = frozenset({"state_transaction", "_run", "commit_gate_policy_floor"})
 
 
-def step_functions():
+def step_functions(base=None):
     """{(noun, verb): the frozen functions its reference step calls}, from the `steps_*.py`
     modules' AST: the `alias.function(...)` calls of the step's `run` function and of every
-    module function it names, transitively."""
+    module function it names, transitively. A name registered twice is run by its last
+    definition (the registry's `find_step`), so only the last definition's calls count, plus
+    those of an earlier definition the last one delegates to: a function it references by
+    name, directly or through its module helpers, as the same module or a `from steps_x import
+    name [as alias]` import."""
     out = {}
-    base = os.path.join(ROOT, STEPS_DIR)
+    base = base or os.path.join(ROOT, STEPS_DIR)
     if not os.path.isdir(base):
         return out
+    #: (module, function) -> the frozen functions it calls, transitively through its helpers
+    calls = {}
+    #: (module, function) -> the (module, function) pairs it references by name, transitively
+    delegates = {}
+    #: step key -> definitions in registry order, each a (module, function)
+    registered = {}
     for name in sorted(os.listdir(base)):
         if not (name.startswith("steps_") and name.endswith(".py")):
             continue
+        module = name[:-3]
         with open(os.path.join(base, name), encoding="utf-8") as fh:
             tree = ast.parse(fh.read())
         defs = {n.name: n for n in tree.body if isinstance(n, ast.FunctionDef)}
-        frozen, local = {}, {}
+        imported = {}
+        for n in tree.body:
+            if isinstance(n, ast.ImportFrom) and n.module and n.module.startswith("steps_"):
+                for alias in n.names:
+                    imported[alias.asname or alias.name] = (n.module, alias.name)
+        frozen, local, refs = {}, {}, {}
         for fname, node in defs.items():
-            frozen[fname], local[fname] = set(), set()
+            frozen[fname], local[fname], refs[fname] = set(), set(), set()
             for sub in ast.walk(node):
                 if isinstance(sub, ast.Call) and isinstance(sub.func, ast.Attribute) \
                         and isinstance(sub.func.value, ast.Name) and sub.func.value.id in STEP_ALIASES:
                     frozen[fname].add(sub.func.attr)
                 elif isinstance(sub, ast.Name) and sub.id in defs and sub.id != fname:
                     local[fname].add(sub.id)
+                elif isinstance(sub, ast.Name) and sub.id in imported:
+                    refs[fname].add(imported[sub.id])
 
         def closure(fname, seen):
             if fname in seen:
-                return set()
+                return set(), set()
             seen.add(fname)
-            got = set(frozen.get(fname, ()))
+            got, ref = set(frozen.get(fname, ())), set(refs.get(fname, ()))
             for callee in local.get(fname, ()):
-                got |= closure(callee, seen)
-            return got
+                more, more_refs = closure(callee, seen)
+                got |= more
+                ref |= more_refs
+            return got, ref
+
+        for fname in defs:
+            calls[(module, fname)], delegates[(module, fname)] = closure(fname, set())
 
         for node in ast.walk(tree):
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "Step" \
                     and len(node.args) >= 4 and all(isinstance(a, ast.Constant) for a in node.args[:2]) \
                     and isinstance(node.args[3], ast.Name):
                 key = (node.args[0].value, node.args[1].value)
-                # Later definitions can delegate a stage to an earlier definition.
-                out.setdefault(key, set()).update(closure(node.args[3].id, set()))
+                registered.setdefault(key, []).append((module, node.args[3].id))
+    for key, definitions in registered.items():
+        winner = definitions[-1]
+        used = {winner}
+        pending = [winner]
+        while pending:
+            for target in delegates.get(pending.pop(), ()):
+                if target not in used:
+                    used.add(target)
+                    pending.append(target)
+        out[key] = set()
+        for definition in definitions:
+            if definition in used:
+                out[key] |= calls.get(definition, set())
     return out
 
 

@@ -1,4 +1,5 @@
 //! Exercise A2e's normal step dispatcher with fixed forge responses.
+// Parity-only: reads a canned forge fixture from the environment and panics on malformed input.
 
 use std::process::ExitCode;
 

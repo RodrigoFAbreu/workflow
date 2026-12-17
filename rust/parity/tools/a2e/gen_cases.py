@@ -252,8 +252,8 @@ def remediation(g, repo):
     c("stale-no-record", "Missing technical approval refuses", stale, item(repo, technical_approval=None))
     c("stale-scoped", "An unrelated uncommitted item is left in the worktree", stale,
       extra_item(repo, "other", phase="PLANNING"))
-    c("stale-dirty-index", "An unrelated staged path cannot enter a Rust state-only commit", stale,
-      put(repo, "README.md", "preserve\n", "staged"), defect="DIV-OQ1-A2E-STALE-INDEX")
+    c("stale-dirty-index", "Mark-stale with another path staged", stale,
+      put(repo, "README.md", "preserve\n", "staged"))
     c("stale-restore", "Rust restores state and index when the commit fails", stale, repo, hook=True,
       defect="DIV-OQ2-RESTORE-ON-FAILED-COMMIT")
 
@@ -364,9 +364,8 @@ def acceptance(g, cases, repo):
     foreign["staged"] = {"README.md": "Unrelated staged edit.\n",
                          "foreign.txt": "Unrelated new file.\n"}
     foreign["unstaged"]["README.md"] = "Unrelated unstaged edit.\n"
-    c("finish-foreign-index", "Only completion paths enter the commit and foreign entries stay staged",
-      FINISH + ["--stage-path", MILESTONE, "--stage-path", "docs/copied-plan.md"], foreign,
-      defect="DIV-OQ1-A2E-FINISH-INDEX")
+    c("finish-foreign-index", "Accept finish with other paths staged",
+      FINISH + ["--stage-path", MILESTONE, "--stage-path", "docs/copied-plan.md"], foreign)
     c("finish-backlog", "Declared backlog paths are committed along with completion",
       FINISH + ["--release", "v2.3"], backlog_repo(cases, terminal))
     c("finish-child", "Child completion skips backlog writes", FINISH,

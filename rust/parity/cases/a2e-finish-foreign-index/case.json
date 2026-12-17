@@ -1,7 +1,7 @@
 {
   "id": "a2e-finish-foreign-index",
   "kind": "cli",
-  "description": "Only completion paths enter the commit and foreign entries stay staged",
+  "description": "Accept finish with other paths staged",
   "cwd_tree": false,
   "argv": {
     "python": [
@@ -62,7 +62,7 @@
       }
     ],
     "unstaged": {
-      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"active_work_item_id\": null,\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_id\": \"wi\",\n      \"work_item_type\": \"process\",\n      \"work_item_kind\": \"process\",\n      \"phase\": \"MILESTONE_COMPLETE\",\n      \"governing_workflow_version\": \"2.2\",\n      \"feedback_layout\": \"scoped\",\n      \"base_commit\": \"a842c20107bd80d2d038883de54b7e73477d2efc\",\n      \"implementation_revision\": 1,\n      \"state_revision\": 3,\n      \"technical_approval\": {\n        \"status\": \"CURRENT\"\n      },\n      \"optional_findings\": {\n        \"F-b\": {\n          \"text\": \"second finding\\nmore\",\n          \"raised\": [\n            {\n              \"stage\": \"plan\",\n              \"role\": \"local\",\n              \"round\": 1,\n              \"review_content_id\": \"rc\",\n              \"verdict\": \"REVISE\",\n              \"at\": \"t\"\n            }\n          ]\n        },\n        \"F-a\": {\n          \"text\": \"first é finding\",\n          \"raised\": [\n            {\n              \"stage\": \"implementation\",\n              \"role\": \"external\",\n              \"round\": 2,\n              \"review_content_id\": \"rc\",\n              \"verdict\": \"REVISE\",\n              \"at\": \"t\"\n            }\n          ]\n        }\n      }\n    },\n    \"other\": {\n      \"phase\": \"PLANNING\"\n    }\n  }\n}\n",
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"active_work_item_id\": null,\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_id\": \"wi\",\n      \"work_item_type\": \"process\",\n      \"work_item_kind\": \"process\",\n      \"phase\": \"MILESTONE_COMPLETE\",\n      \"governing_workflow_version\": \"2.2\",\n      \"feedback_layout\": \"scoped\",\n      \"base_commit\": \"a842c20107bd80d2d038883de54b7e73477d2efc\",\n      \"implementation_revision\": 1,\n      \"state_revision\": 3,\n      \"technical_approval\": {\n        \"status\": \"CURRENT\"\n      },\n      \"optional_findings\": {\n        \"F-b\": {\n          \"text\": \"second finding\\nmore\",\n          \"raised\": [\n            {\n              \"stage\": \"plan\",\n              \"role\": \"local\",\n              \"round\": 1,\n              \"review_content_id\": \"rc\",\n              \"verdict\": \"REVISE\",\n              \"at\": \"t\"\n            }\n          ]\n        },\n        \"F-a\": {\n          \"text\": \"first \u00e9 finding\",\n          \"raised\": [\n            {\n              \"stage\": \"implementation\",\n              \"role\": \"external\",\n              \"round\": 2,\n              \"review_content_id\": \"rc\",\n              \"verdict\": \"REVISE\",\n              \"at\": \"t\"\n            }\n          ]\n        }\n      }\n    },\n    \"other\": {\n      \"phase\": \"PLANNING\"\n    }\n  }\n}\n",
       "docs/ACTIVE_MILESTONE.md": "Accepted.\n",
       "README.md": "Unrelated unstaged edit.\n"
     },
@@ -74,6 +74,5 @@
       "README.md": "Unrelated staged edit.\n",
       "foreign.txt": "Unrelated new file.\n"
     }
-  },
-  "defect": "DIV-OQ1-A2E-FINISH-INDEX"
+  }
 }

@@ -81,8 +81,8 @@ uses the empty-object default. `a2e-finish-cleared-active-dirty-index` pins the
 - Finish requires an uncommitted completed item. It can reuse the scoped index entry left by a
   failed commit. It writes the BK2 backlog and the findings record, stages those paths and
   any explicit `--stage-path` values, and scopes the state to the item and its cleared active
-  pointer. It commits those staged blobs through a private index, so unrelated entries stay
-  staged in the real index. A remediation child skips backlog writes. The final paragraph
+  pointer. It commits through the shared transaction runner on the real index, as the frozen step does.
+  A remediation child skips backlog writes. The final paragraph
   carries the work item trailer and, with `--policy true`, the policy digest trailer.
 
 ## Shared changes
@@ -94,7 +94,8 @@ uses the empty-object default. `a2e-finish-cleared-active-dirty-index` pins the
 - The dispatcher accepts the remediation step's `--parent` spelling through the common item
   resolver. The step seams accept a canned forge for parity runs, while the production CLI
   uses the ported default resolver and runner.
-- The coverage ledger keeps the call sets of both registry definitions. Its AST scan credits
+- The coverage ledger keeps the call sets of the winning definition and of an earlier
+  definition it delegates to by name. Its AST scan credits
   direct calls through the backlog alias. In A2e, `run_backlog` receives `cmd_accept` and
   `cmd_preflight_accept` as function values, so the step cases do not credit those calls in
   the ledger.
@@ -103,20 +104,15 @@ uses the empty-object default. `a2e-finish-cleared-active-dirty-index` pins the
 
 - `DIV-OQ2-RESTORE-ON-FAILED-COMMIT` — `a2e-stale-restore` compares the frozen
   published and staged state on hook failure with Rust's restored state and index.
-- `DIV-OQ1-A2E-STALE-INDEX` — `a2e-stale-dirty-index` compares the frozen whole-index
-  commit with Rust's refusal before publish when an unrelated path is staged.
-- `DIV-OQ1-A2E-FINISH-INDEX` — `a2e-finish-foreign-index` pins both commit trees and
-  the remaining index. The frozen finish commit includes unrelated entries. Rust leaves the
-  staged README edit and added file in the index while committing the scoped completion.
 
 ## Verification
 
-The 99 A2e cases compare the frozen and Rust envelopes, files and Git effects. The parity
-suite reports 96 PASS and three registered DIVERGED cases under both `both` and `check`.
+The 101 A2e cases compare the frozen and Rust envelopes, files and Git effects. The parity
+suite reports 100 PASS and one registered DIVERGED case under both `both` and `check`.
 The Python monitoring run observed 512 of 545 lines and 183 of 232 branch directions across
 the reference steps and the selected frozen functions. Unobserved branches include injected
-I/O failures and additional malformed input shapes. The mutation run killed all 15 mutations,
-including committing the whole index, bypassing either malformed-input check, and overwriting a
+I/O failures and additional malformed input shapes. The mutation run killed all 14 mutations,
+including bypassing either malformed-input check, and overwriting a
 conflicting staged state. The mutation tool verified the restored source bytes after each build.
 Both tools live under `rust/parity/tools/a2e/`.
 

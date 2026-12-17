@@ -15,16 +15,11 @@ use crate::fingerprint_io::{
 };
 use crate::forge::{DefaultRun, Forge, SystemEnviron};
 use crate::gate_policy_history::Gp;
-use crate::git::{
-    run_bytes, run_text, run_with_input, GitCommand, GitEnv, GitOutput, GitRunner, RunFailure,
-    SystemGit,
-};
+use crate::git::{run_text, run_with_input, GitEnv, GitRunner, SystemGit};
 use crate::git_state::{
     blob_mode_and_sha_at_commit, read_json_at_commit_or_empty, scoped_state_from, Scope,
 };
-use crate::git_transitions::{
-    assert_index_clean_apart_from_state, head_sha, stage_state_for_commit, system_python_program,
-};
+use crate::git_transitions::{head_sha, stage_state_for_commit, system_python_program};
 use crate::git_transitions_5c_claims::load_config;
 use crate::git_transitions_5d::discover_current_functional_checklist_evidence;
 use crate::git_transitions_5f::promote_legacy_work_item;
@@ -385,7 +380,6 @@ fn mark_stale(ctx: &mut Ctx<'_>) -> S<Done> {
     let seams = ctx.seams;
     let id = &ctx.work_item_id;
     with_locks(seams.git, seams.temp, root, None, |txn| {
-        assert_index_clean_apart_from_state(seams.git, root)?;
         let state =
             txn.publish_for_commit(|state| mark_technical_approval_stale(state, id, &ctx.now))?;
         stage_state_for_commit(seams.git, root, &Scope::WorkItem(id.clone()))?;
@@ -454,16 +448,16 @@ fn acceptance_error(error: crate::wferr::Error) -> StepError {
     }
     // Forge exceptions carry their code as a Python class attribute.
     let class = error.class_name();
-    let mut code = String::new();
-    for letter in class.strip_suffix("Error").unwrap_or(class).chars() {
-        if letter.is_ascii_uppercase() && !code.is_empty() {
-            code.push('_');
-        }
-        code.push(letter.to_ascii_lowercase());
+    let code = match class {
+        "ForgeUnavailableError" => "forge_unavailable",
+        "ForgeUndecidableError" => "forge_undecidable",
+        "ForgeProvenanceRequiredError" => "forge_provenance_required",
+        "ForgeDigestMismatchError" => "forge_digest_mismatch",
+        "ForgeRepositoryMismatchError" => "forge_repository_mismatch",
+        "ForgeUnparseableError" => "forge_unparseable",
+        _ => "forge_error",
     }
-    if code == "forge" {
-        code.push_str("_error");
-    }
+    .to_owned();
     refusal_with(class, error.message(), Some(code), None)
 }
 
@@ -671,112 +665,6 @@ fn stage_completion(ctx: &Ctx<'_>, head: &Value, scope: &Scope) -> S<()> {
     Ok(())
 }
 
-struct CompletionIndex<'a> {
-    git: &'a dyn GitRunner,
-    index: &'a Path,
-}
-
-impl GitRunner for CompletionIndex<'_> {
-    fn run(&self, cmd: &GitCommand) -> Result<GitOutput, RunFailure> {
-        let mut cmd = cmd.clone();
-        cmd.env_set
-            .push(("GIT_INDEX_FILE".into(), path_text(self.index)));
-        self.git.run(&cmd)
-    }
-}
-
-fn commit_completion(ctx: &Ctx<'_>, paths: &[String], argv: &[String]) -> S<String> {
-    let root = &ctx.repo_root;
-    let index = git(
-        ctx,
-        &[
-            "git",
-            "rev-parse",
-            "--path-format=absolute",
-            "--git-path",
-            "index",
-        ],
-    )?;
-    let index = Path::new(index.strip_suffix('\n').unwrap_or(&index));
-    let (temporary, file) = ctx
-        .seams
-        .temp
-        .make_file(index.parent(), ".accept-finish-", ".index")
-        .map_err(|error| crate::pyfmt::os::oserror(&error, None, None))?;
-    drop(file);
-    let result = (|| {
-        // Start from the staged blobs, including the scoped state. Hooks see only the
-        // completion index, and a failed commit leaves the real index available for retry.
-        std::fs::copy(index, &temporary)
-            .map_err(|error| crate::pyfmt::os::oserror(&error, Some(index), Some(&temporary)))?;
-        let git = CompletionIndex {
-            git: ctx.seams.git,
-            index: &temporary,
-        };
-        let diff_args = [
-            "git",
-            "--literal-pathspecs",
-            "diff",
-            "--cached",
-            "--raw",
-            "--no-abbrev",
-            "--no-renames",
-            "--ignore-submodules=none",
-            "-z",
-            "--",
-        ];
-        let diff = |args: &[&str]| run_bytes(&git, args, root, GitEnv::LiteralPathspec, None);
-        let mut scoped_args = diff_args.to_vec();
-        scoped_args.extend(paths.iter().map(String::as_str));
-        let scoped = diff(&scoped_args)?;
-        if diff(&diff_args)? != scoped {
-            let source = match head_sha(&git, root) {
-                Ok(head) => head,
-                Err(_) => py_strip(&run_with_input(
-                    &git,
-                    &["git", "hash-object", "-t", "tree", "-w", "--stdin"],
-                    root,
-                    b"",
-                )?)
-                .to_owned(),
-            };
-            let excluded: Vec<_> = paths
-                .iter()
-                .map(|path| format!(":(exclude,literal){path}"))
-                .collect();
-            let mut restore = vec![
-                "git",
-                "--no-literal-pathspecs",
-                "restore",
-                "--source",
-                &source,
-                "--staged",
-                "--ignore-skip-worktree-bits",
-                "--",
-                ".",
-            ];
-            restore.extend(excluded.iter().map(String::as_str));
-            run_text(&git, &restore, root, GitEnv::LiteralPathspec)?;
-            if diff(&diff_args)? != scoped {
-                return Err(crate::errors::WorkflowError::builtin(
-                    "RuntimeError",
-                    "could not isolate staged acceptance completion paths",
-                )
-                .into());
-            }
-        }
-        with_locks(
-            &git,
-            ctx.seams.temp,
-            root,
-            None,
-            |txn| Ok(txn.commit(argv)?),
-        )
-    })();
-    let _ = std::fs::remove_file(temporary);
-    result
-}
-
 fn accept_finish(ctx: &mut Ctx<'_>) -> S<Done> {
     let root = &ctx.repo_root;
     let id = &ctx.work_item_id;
@@ -830,14 +718,16 @@ fn accept_finish(ctx: &mut Ctx<'_>) -> S<Done> {
         &ctx.opts.all("--attribution"),
         &trailers,
     );
-    if !paths.is_empty() {
-        let mut add = vec!["git", "--literal-pathspecs", "add", "--"];
-        add.extend(paths.iter().map(String::as_str));
-        git(ctx, &add)?;
-    }
-    stage_completion(ctx, &head, &scope)?;
+    let sha = with_locks(ctx.seams.git, ctx.seams.temp, root, None, |txn| {
+        if !paths.is_empty() {
+            let mut add = vec!["git", "--literal-pathspecs", "add", "--"];
+            add.extend(paths.iter().map(String::as_str));
+            git(ctx, &add)?;
+        }
+        stage_completion(ctx, &head, &scope)?;
+        Ok(txn.commit(&argv)?)
+    })?;
     paths.insert(0, DEFAULT_STATE_PATH.into());
-    let sha = commit_completion(ctx, &paths, &argv)?;
     Ok(Done {
         result: "finished",
         fields: vec![

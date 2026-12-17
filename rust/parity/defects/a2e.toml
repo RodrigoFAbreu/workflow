@@ -1,17 +1,3 @@
 [[extend]]
 id = "DIV-OQ2-RESTORE-ON-FAILED-COMMIT"
 cases = ["a2e-stale-restore"]
-
-[[defect]]
-id = "DIV-OQ1-A2E-STALE-INDEX"
-kind = "divergence"
-description = "D-009 / A2-INV OQ1: the frozen stale-approval commit takes the whole index, including unrelated staged paths. Rust refuses before writing when the index contains a path other than the state file."
-link = "rust/crates/workflow-core/docs/protocol/a2e.md"
-cases = ["a2e-stale-dirty-index"]
-
-[[defect]]
-id = "DIV-OQ1-A2E-FINISH-INDEX"
-kind = "divergence"
-description = "D-009 / A2-INV OQ1 and row 51: frozen acceptance finish commits the whole index. Rust commits only the scoped state, findings, backlog and explicit stage paths, leaving unrelated entries staged."
-link = "rust/crates/workflow-core/docs/protocol/a2e.md"
-cases = ["a2e-finish-foreign-index"]
