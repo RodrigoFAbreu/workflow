@@ -18,7 +18,7 @@ compare the envelope, stderr, status, files, and Git commit evidence.
 | `impl enter-self-review` | Repeatable `--attribution` | Writes the self-review phase once the registry is complete. Commits the whole state file with the item trailer. A pending phase transition can also be committed. |
 | `bundle record-generation` | `--stage implementation\|post-fix`, optional `--applied-pr-key`, repeatable `--attribution` | Records an ordinary round or a same-content supersession and validates the item-scoped commit. The PR remediation form records an ordinary round and marks the key in the same transaction. An item without a state entry is skipped. |
 | `impl resume` | `--confirmation`, repeatable `--attribution` | Commits the return to `IMPLEMENTING` and the stale technical approval. The message carries the one-line `Resume-Confirmation:` body, a separate attribution paragraph when supplied, and the final item trailer. |
-| `impl provenance-diagnose` | | Reports the superseded record and the first-parent interval with commit subjects. A recoverable commit followed by a stale manifest can be distinguished from an already current generation. |
+| `impl provenance-diagnose` | | Reports the superseded record and the first-parent interval with commit subjects. Reports a stale manifest after a committed recovery. |
 | `impl provenance-recover` | `--superseded`, `--confirmation`, repeatable `--attribution` | Writes an item-scoped supersession commit that retains the implementation revision and reviewed head. Bundle generation is a separate step. |
 
 Takeover, checkpoint observation and release, resume, and provenance recovery require an explicit
@@ -37,7 +37,8 @@ reads the generation record again under the state lock.
 
 Checkpoint completion keeps the owner's guard across state publication, staging, the commit, and
 its gate-policy check. The state lock is free while the commit hook runs. The live-guard and commit
-hook cases exercise both lock scopes. The guarded refusal leaves the claim available for the owning
+hook cases exercise both lock scopes. A Rust test calls checkpoint start while the caller already
+holds the lifecycle lock and verifies that the command refuses before it publishes a claim. The guarded refusal leaves the claim available for the owning
 session to retry. The commit validator cases also pin the exit-4 envelope when a commit has landed.
 
 Scoped commits use the existing state staging helper. Every case that writes a commit records its
@@ -50,7 +51,7 @@ temporary paths and freshly minted identifiers.
 | Group | Cases | Coverage |
 |---|---:|---|
 | `a2c-entry-*` | 4 | Reachable entry and all three refusal causes. |
-| `a2c-start-*` | 20 | Four outcomes, adoption, durable completion release, blocked selection, identity and claim disagreements, lifecycle refusals. |
+| `a2c-start-*` | 23 | Four outcomes, adoption, durable completion release, blocked selection, identity and claim disagreements, lifecycle refusals. |
 | `a2c-complete-*` | 16 | Last and non-last checkpoint, full state staging, fenced commit, approval-policy validation, obligations, durability, failed hooks, and pending completion. |
 | `a2c-takeover-*` | 9 | Absent and foreign claims, accepted and refused literals, ordinary and destructive guards. |
 | `a2c-observe-*` | 9 | Entry, baseline, already released, live guard, and conflicting state and claim observations. |
@@ -61,7 +62,7 @@ temporary paths and freshly minted identifiers.
 | `a2c-diagnose-*` | 16 | Reachable phases, excluded history, missing record, protected content, merge, ambiguous record, and stale recovered bundle. |
 | `a2c-recover-*` | 12 | Confirmations, scoped supersession, pending state, commit and staging failures, mismatched record, and an under-lock record change. |
 
-Both parity modes match 123 cases byte for byte after fixture normalization and match the pinned
+Both parity modes match 126 cases byte for byte after fixture normalization and match the pinned
 outputs for 17 registered divergences.
 
 ## Registered differences

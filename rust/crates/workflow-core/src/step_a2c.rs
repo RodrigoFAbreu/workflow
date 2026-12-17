@@ -601,3 +601,82 @@ pub static STEPS: &[StepDef] = &[
         run: provenance::recover,
     },
 ];
+
+#[cfg(test)]
+mod tests {
+    use serde_json::json;
+
+    use super::*;
+    use crate::clock::FixedClock;
+    use crate::gate_policy_history::GpCache;
+    use crate::git_transitions_5b::claim_path;
+    use crate::git_transitions_5c_claims::lifecycle_lock;
+    use crate::step_cli::{run, StepSeams, EXIT_REFUSED};
+    use crate::temp::SystemTempRoot;
+    use crate::testdir::TestDir;
+
+    #[test]
+    fn checkpoint_start_refuses_a_lifecycle_lock_held_by_the_caller() {
+        let root = TestDir::new("a2c-start-lifecycle-order");
+        let git = SystemGit::default();
+        let temp = SystemTempRoot;
+        run_text(
+            &git,
+            &["git", "init", "-q", "-b", "main"],
+            &root,
+            GitEnv::Inherit,
+        )
+        .unwrap();
+        let registry = root.join("docs/ai-workflow/registry/wi-registry.json");
+        std::fs::create_dir_all(registry.parent().unwrap()).unwrap();
+        std::fs::write(registry, r#"{"checkpoints":[{"id":"CP1"}]}"#).unwrap();
+        let state = json!({
+            "active_work_item_id": "wi",
+            "work_items": {"wi": {"phase": "IMPLEMENTING", "checkpoints": {}}},
+        });
+        let state_path = root.join(DEFAULT_STATE_PATH);
+        let before = state.to_string();
+        std::fs::write(&state_path, &before).unwrap();
+        run_text(&git, &["git", "add", "--", "."], &root, GitEnv::Inherit).unwrap();
+        run_text(
+            &git,
+            &[
+                "git",
+                "-c",
+                "user.name=Test",
+                "-c",
+                "user.email=test@example.invalid",
+                "commit",
+                "-qm",
+                "base",
+            ],
+            &root,
+            GitEnv::Inherit,
+        )
+        .unwrap();
+        let seams = StepSeams {
+            git: &git,
+            temp: &temp,
+            clock: &FixedClock(0),
+            cache: &GpCache::new(),
+        };
+
+        let result = lifecycle_lock(&git, &root, "wi", || {
+            Ok(run(
+                &seams,
+                ["checkpoint", "start"]
+                    .into_iter()
+                    .map(Into::into)
+                    .collect(),
+                Some(&root),
+            ))
+        })
+        .unwrap();
+        let stdout: Value = serde_json::from_str(&result.stdout).unwrap();
+        assert_eq!(result.status, EXIT_REFUSED, "{}", result.stderr);
+        assert_eq!(stdout["refusal"], "LifecycleLockOrderError");
+        assert_eq!(stdout["state_changed"], false);
+        assert!(!claim_path(&git, &root, "wi").unwrap().exists());
+        assert_eq!(std::fs::read_to_string(state_path).unwrap(), before);
+    }
+}
