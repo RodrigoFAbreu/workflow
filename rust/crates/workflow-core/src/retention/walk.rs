@@ -40,7 +40,6 @@ pub(super) fn fd_path(dir: &File) -> PathBuf {
     } else {
         PathBuf::from(format!("/proc/self/fd/{}", dir.as_raw_fd()))
     }
-
 }
 
 pub(super) fn child_path(dir: &Path, name: &OsStr) -> io::Result<PathBuf> {

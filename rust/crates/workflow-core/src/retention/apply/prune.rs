@@ -21,7 +21,7 @@ fn fingerprint(info: &Metadata) -> (u64, i64, i64) {
 fn seen_by_report(entry: &Value, info: &Metadata) -> bool {
     info.is_file()
         && entry["bytes"] == info.size()
-        && entry["modified"] == iso(modified_micros(info))
+        && modified_micros(info).is_some_and(|modified| entry["modified"] == iso(modified))
 }
 
 fn interrupted(dest: &Destination, id: &str, initial: bool) -> Failure {

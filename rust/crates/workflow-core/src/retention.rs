@@ -495,10 +495,12 @@ fn absent_archive(readable: bool) -> Value {
     json!({"present": false, "readable": readable, "bytes": null, "modified": null, "age_days": null, "prunable": false})
 }
 
-fn modified_micros(info: &fs::Metadata) -> i64 {
+fn modified_micros(info: &fs::Metadata) -> Option<i64> {
     let timestamp = info.mtime() as f64 + info.mtime_nsec() as f64 * 1e-9;
     let seconds = timestamp.floor();
-    seconds as i64 * 1_000_000 + ((timestamp - seconds) * 1e6).round_ties_even() as i64
+    (seconds as i64)
+        .checked_mul(1_000_000)?
+        .checked_add(((timestamp - seconds) * 1e6).round_ties_even() as i64)
 }
 
 // Correctly rounded integer-ratio conversion, matching Python's true division.
@@ -596,7 +598,6 @@ pub fn archive_fact_with_timestamp(
             Ok(
                 json!({"present": true, "readable": true, "bytes": info.size(), "modified": iso(modified), "age_days": age, "prunable": age > i128::from(ttl_days)}),
             )
-
         }
         Ok(_) => Ok(absent_archive(true)),
         Err(error) if walk::absent(&error) => Ok(absent_archive(true)),

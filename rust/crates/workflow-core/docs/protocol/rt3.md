@@ -63,22 +63,23 @@ that the FIFO survives before removing it for the regular-file tree snapshot.
 
 ## Evidence
 
-RT3 has 226 cases, with 219 fixture calls and seven executable calls. Both
-`parity.py both` and `parity.py check` with `--require-rust` recorded 222 PASS
-and four DIVERGED. The inherited RT1 and RT2 live run recorded 264 PASS and
-seven existing DIVERGED. Formatting, both workspace test configurations, the
-parity layout checks and the coverage ledger passed. Strict all-target Clippy
-flags two inherited RT2 test lints, `items_after_test_module` and
-`type_complexity`. The workspace Clippy run passed with those two lints allowed
-on the command line.
+RT3 replaces RT1's temporary refusal of archive, remove and prune with the
+implemented commands. The RT1 unit test asserting that refusal was removed;
+RT3's command cases exercise those paths instead.
+
+Both live and recorded parity runs covered 226 RT3 cases: 222 PASS and four registered
+DIVERGED. RT1 had 169 PASS and seven DIVERGED; RT2 had 110 PASS and two
+DIVERGED. The inherited reader selection had 2,247 PASS and 66 DIVERGED.
+Formatting, strict workspace Clippy, workspace tests, parity layout checks and
+the coverage ledger were checked as described in the RT3b report.
 
 `tools/rt3/arcs.py` recorded 893 of 969 frozen Python body lines and 552 of
 714 branch arcs over the 219 fixture calls. The remaining arcs include rare
 descriptor failures, combinations of filesystem errors and the RT1 report
 body within the shared command function.
 
-Before the review fixes, `tools/rt3/mutants.py` killed all 23 hand-written Rust mutations and checked
-the original bytes after each replacement. The mutations cover selection,
+`tools/rt3/mutants.py` killed all 23 hand-written Rust mutations and verified
+the original bytes were restored after each replacement. The mutations cover selection,
 archive placement and rollback, leftover handling, restoration, and prune's
 age, fingerprint and progress checks.
 

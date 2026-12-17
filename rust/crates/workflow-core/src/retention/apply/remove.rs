@@ -692,7 +692,9 @@ fn flow(
                         error.next_step.push_str("; ");
                         error
                             .next_step
-                            .push_str(&path_text(Path::new(OsStr::from_bytes(&tar::incomplete_note(count, archive.as_os_str())))));
+                            .push_str(&path_text(Path::new(OsStr::from_bytes(
+                                &tar::incomplete_note(count, archive.as_os_str()),
+                            ))));
                     }
                 }
             }

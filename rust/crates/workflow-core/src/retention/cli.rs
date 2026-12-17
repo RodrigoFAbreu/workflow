@@ -202,11 +202,6 @@ pub fn retention_command(
                 py_repr_str(value)
             ))));
         }
-        if COMMANDS[1..].contains(&arg.as_str()) {
-            return Ok(refusal(usage(format!(
-                "{arg} is unavailable in this build until RT3"
-            ))));
-        }
         if arg == "--" || !arg.starts_with('-') || arg == "-" {
             break;
         }
