@@ -1,0 +1,35 @@
+{
+  "id": "bk2-cli-accept-page-generated-prefix",
+  "description": "cli accept page generated prefix",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "-P",
+      "{PARITY}/tools/bk2/launch.py",
+      "{WF}/scripts/workflow_backlog.py",
+      "accept",
+      "alpha"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "backlog",
+      "accept",
+      "alpha"
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "Fixture\n",
+        "files": {
+          "tracked": "fixture\n"
+        }
+      }
+    ]
+  }
+}

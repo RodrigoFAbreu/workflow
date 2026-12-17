@@ -1,0 +1,35 @@
+{
+  "id": "bk2-cli-unknown-option",
+  "description": "cli unknown option",
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "-P",
+      "{PARITY}/tools/bk2/launch.py",
+      "{WF}/scripts/workflow_backlog.py",
+      "--unknown",
+      "status"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "backlog",
+      "--unknown",
+      "status"
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "Fixture\n",
+        "files": {
+          "tracked": "fixture\n"
+        }
+      }
+    ]
+  }
+}

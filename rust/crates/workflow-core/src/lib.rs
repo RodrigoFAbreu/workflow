@@ -5,6 +5,10 @@
 
 pub mod backlog;
 pub mod backlog_bk1_ops;
+pub mod backlog_bk2_ops;
+pub mod backlog_cli;
+pub mod backlog_commands;
+mod backlog_io;
 pub mod claims_io;
 pub mod clock;
 pub(crate) mod entropy;
