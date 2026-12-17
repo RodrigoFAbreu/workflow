@@ -730,7 +730,7 @@ fn leftover(ctx: &Ctx<'_>, journal: &Value) -> S<Value> {
 /// What 6a and the branches after it end in.
 enum Completed {
     RolledBack(Vec<(&'static str, Value)>),
-    Done(String, Vec<(&'static str, Value)>),
+    Done(Option<String>, Vec<(&'static str, Value)>),
 }
 
 /// 6a, then 6a1, 6b, 6c, 6c1 and 6d as the outcome says.
@@ -766,24 +766,28 @@ fn complete(
         &py_str_value(py_subscript(journal, "base_commit")?),
         "HEAD",
     )?;
-    let mut commit = found.unwrap_or_default();
+    // Python carries `None` here; the git argument it would format is "None".
+    let mut commit = found;
+    let named = |c: &Option<String>| c.clone().unwrap_or_else(|| "None".to_owned());
     let mut amended = false;
     let cx = Gp::new(git, ctx.seams.cache);
-    if let Err(e) = verify_plan_approval_commit(cx, root, journal, &commit, DEFAULT_STATE_PATH) {
+    if let Err(e) =
+        verify_plan_approval_commit(cx, root, journal, &named(&commit), DEFAULT_STATE_PATH)
+    {
         if classify_post_commit_verification_failure(&e) != POST_COMMIT_FAILURE_TREE_CONTENT {
             return Err(StepError::Raised(e));
         }
-        commit = amend_recovery(ctx, txn, journal, token)?;
+        commit = Some(amend_recovery(ctx, txn, journal, token)?);
         amended = true;
     }
-    let target = materialize(ctx, journal, token, &commit)?;
+    let target = materialize(ctx, journal, token, &named(&commit))?;
     advance_amendment_witness(
         git,
         ctx.seams.temp,
         root,
         &s(wi),
         Some(journal),
-        Some(&commit),
+        commit.as_deref(),
     )
     .map_err(with_evidence)?;
     guarded(
@@ -824,7 +828,7 @@ fn complete(
             py_subscript(journal, "expected_bundle_id")?.clone(),
         ),
         ("reconciliation_outcome", reconciliation),
-        ("approval_commit", s(&commit)),
+        ("approval_commit", commit.as_deref().map_or(Value::Null, s)),
         ("materialize", s(target)),
         ("amended", Value::Bool(amended)),
         ("resumed", Value::Bool(resumed)),
@@ -868,7 +872,7 @@ fn plan_transaction(ctx: &mut Ctx<'_>, policy: bool) -> S<Done> {
                 Completed::Done(commit, fields) => Done {
                     result: if policy { "satisfied" } else { "approved" },
                     fields,
-                    commit: Some(commit),
+                    commit,
                 },
             },
         )
@@ -972,7 +976,7 @@ fn gate_takeover(ctx: &mut Ctx<'_>) -> S<Done> {
                 Done {
                     result: "completed",
                     fields,
-                    commit: amended.then_some(commit),
+                    commit: if amended { commit } else { None },
                 }
             }
         })
