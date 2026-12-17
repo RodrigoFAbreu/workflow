@@ -2,6 +2,9 @@ import importlib.util
 import inspect
 import json
 import os
+import re
+import tarfile
+import io
 from pathlib import Path
 import shutil
 import subprocess
@@ -124,8 +127,14 @@ class RetentionLauncherTests(unittest.TestCase):
         original = load('retention_original', ROOT / 'scripts' / 'workflow_retention.py')
         copied = load('retention_copy', self.driver)
         for name, value in vars(original).items():
-            if inspect.isfunction(value) and value.__module__ == original.__name__:
-                self.assertEqual(list(inspect.signature(value).parameters), list(inspect.signature(getattr(copied, name)).parameters), name)
+            if (inspect.isfunction(value) or inspect.isclass(value)) and value.__module__ == original.__name__:
+                expected = inspect.signature(value)
+                actual = inspect.signature(getattr(copied, name))
+                # Function defaults are recreated by the second import.
+                params = [p.replace(default=getattr(original, p.default.__name__))
+                          if inspect.isfunction(p.default) and p.default.__module__ == copied.__name__
+                          else p for p in actual.parameters.values()]
+                self.assertEqual(expected, actual.replace(parameters=params), name)
             self.assertTrue(hasattr(copied, name), name)
 
     def test_real_binary(self):
@@ -144,6 +153,69 @@ class RetentionLauncherTests(unittest.TestCase):
                 shutil.copy(self.driver, driver)
             p = self.run_launcher('archive', '--help', driver=driver)
             self.assertIn(('usage: ' + name + ' archive').encode(), p.stdout)
+
+    def test_real_binary_apply_parity(self):
+        binary = ROOT / 'rust' / 'target' / 'debug' / 'workflow'
+        if not binary.exists():
+            self.skipTest('build workflow to run integration cases')
+        if not shutil.which('zstd'):
+            self.skipTest('zstd is required for archive and remove integration')
+        # The forge resolver requires gh outside both the fixture and temp roots.
+        with tempfile.TemporaryDirectory(dir=ROOT, prefix='.retention-gh-') as gh_dir:
+            gh = Path(gh_dir) / 'gh'
+            gh.write_text("#!/usr/bin/python3\nimport json,sys\n"
+                          "print(json.dumps({'isInOrganization': False} if sys.argv[1:3] == ['repo', 'view'] else "
+                          "[{'state': 'MERGED', 'headRefOid': sys.argv[sys.argv.index('--search')+1], "
+                          "'number': 4, 'url': 'https://example.invalid/pr/4'}]))\n")
+            gh.chmod(0o755)
+            env = os.environ.copy()
+            env.update(PATH=gh_dir + os.pathsep + env.get('PATH', ''), TMPDIR=str(self.root))
+            env.pop('WORKFLOW_PRIVATE_EXECUTABLE', None)
+            fixture = ROOT / 'rust/parity/cases/rt3-archive-apply-new/input/repo'
+            roots = [self.root / name / 'repo' for name in ('launcher', 'direct', 'python')]
+            for root in roots:
+                shutil.copytree(fixture, root)
+                subprocess.run(['git', 'init', '-q', str(root)], check=True)
+                subprocess.run(['git', '-C', str(root), 'remote', 'add', 'origin',
+                                'https://github.com/owner/project.git'], check=True)
+                (root / 'scripts').mkdir()
+                shutil.copy(binary, root / 'scripts/workflow')
+            def run(root, kind, args):
+                cmd = ([sys.executable, '-I', str(self.driver)] if kind == 'launcher' else
+                       [str(root / 'scripts/workflow'), 'retention'] if kind == 'direct' else
+                       [sys.executable, '-I', str(ROOT / 'scripts/workflow_retention.py')])
+                return subprocess.run([*cmd, *args, '--repo-root', str(root), '--archive-root', str(root.parent / 'archives')],
+                                      cwd=root, env=env, capture_output=True)
+            def normalize(data, root):
+                data = data.replace(os.fsencode(root.parent), b'<ROOT>')
+                return re.sub(rb'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|\+00:00)', b'<TIME>', data)
+            def tree(root):
+                result = {}
+                for path in sorted(root.parent.rglob('*')):
+                    rel = path.relative_to(root.parent)
+                    if len(rel.parts) > 1 and rel.parts[0] == 'repo' and rel.parts[1] in ('.git', 'scripts'):
+                        continue
+                    if path.is_dir():
+                        result[str(rel)] = 'dir'
+                    elif path.name.endswith('.tar.zst'):
+                        raw = subprocess.check_output(['zstd', '-dc', str(path)])
+                        with tarfile.open(fileobj=io.BytesIO(raw)) as archive:
+                            result[str(rel)] = [(m.name, m.type, archive.extractfile(m).read() if m.isfile() else None)
+                                                for m in archive.getmembers()]
+                    else:
+                        result[str(rel)] = normalize(path.read_bytes(), root)
+                return result
+            for args in [('report',), ('report', '--json'), ('archive', 'item', '--apply'),
+                         ('remove', 'item', '--apply')]:
+                results = [run(root, kind, args) for root, kind in zip(roots, ('launcher', 'direct', 'python'))]
+                for result in results[:2]:
+                    self.assertEqual(result.returncode, 0, (args, result.stderr, result.stdout))
+                self.assertEqual((normalize(results[0].stdout, roots[0]), normalize(results[0].stderr, roots[0])),
+                                 (normalize(results[1].stdout, roots[1]), normalize(results[1].stderr, roots[1])), args)
+                if args[0] in ('archive', 'remove'):
+                    self.assertEqual(results[2].returncode, 0, (args, results[2].stderr, results[2].stdout))
+                    self.assertEqual(tree(roots[0]), tree(roots[1]), args)
+                    self.assertEqual(tree(roots[1]), tree(roots[2]), args)
 
 
 if __name__ == '__main__':
