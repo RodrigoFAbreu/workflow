@@ -409,10 +409,11 @@ The runs used:
 
 - the last 30 state commits on `main` and the last 30 on the other
   branches of each lane repository;
-- the `workflow` binary built from the S3 branch;
+- the `workflow` binary built from the S3 branch at `609918cc01`;
 - the 2.29.22 oracle.
 
-A2b, A2d and A2f mapped no commit in the window.
+A2b, A2d and A2f mapped no commit in the window. The index head after the last run was
+`909635e72f37bd7e4d50bc689f5e8380315cef037c08c3c673911a9bf8aff9cc`.
 
 | Repository | Commits | Unmapped (`main` / branch) | A2a mapped / identical | A2b2 mapped / identical | A2c not-ported | A2e not-ported | DIFF | History match |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
