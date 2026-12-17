@@ -1,0 +1,18 @@
+{
+  "code": "plan_review_bundle_unbound",
+  "commit": null,
+  "evidence": {
+    "cause": "plan_review_bundle_unbound",
+    "inputs": {
+      "bundle_bound": "PlanReviewBundleUnverifiedError: 'wi''s plan-review bundle (.ai-review/wi/current) does not verify: the bundle is REJECTED (wi's current bundle is REJECTED (.ai-review/wi/REJECTED: x) -- refusing before this operation's first durable write, read, or report; a fresh, successful generation is required before this work item's bundle is reviewable, ingestible, or approvable again) (row 4b). Remedy: regenerate the bundle (./scripts/prepare-ai-review.sh <base> plan wi); the content is unchanged, so row 2 then matches and the new bundle_id is advisory; or withdraw with /milestone-plan wi (it consumes this content and discards both recorded stages)",
+      "bundle_dir": ".ai-review/wi/current",
+      "generation_check": "pass",
+      "governing_workflow_version": "2.2"
+    }
+  },
+  "message": "wi: the plan_approval gate is not reachable (plan_review_bundle_unbound)",
+  "ok": false,
+  "refusal": "GateNotSatisfiableError",
+  "state_changed": false,
+  "step": "gate satisfy"
+}

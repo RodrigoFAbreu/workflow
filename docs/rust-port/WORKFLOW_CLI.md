@@ -314,3 +314,24 @@ line to stderr and exit 1.
 
 See the [BK2 slice record](../../rust/crates/workflow-core/docs/protocol/bk2.md)
 for generator behavior, recovery and parity evidence.
+
+## Slice G1 — `workflow generator`
+
+`workflow generator <helper> <operands...>` runs one generator helper.
+The helper names are `plan-preflight`, `plan-check-pin`,
+`implementation-guard`, `plan-seed-inputs`, `plan-refresh-pin`,
+`plan-amendment-diff`, `plan-changes`, `implementation-changes`, `token`,
+and `realpath`.
+
+Operands are positional and retain the frozen shell call's order. Paths use
+the current directory wherever the corresponding Python body uses a relative
+path. An empty operand stays an empty operand. A missing operand in an
+existing helper follows that body's exit-1 error path. A missing or
+unrecognized helper name is a dispatcher error on stderr with status 2.
+
+Preflight and the implementation guard return line-oriented results on stdout
+for the shell to interpret. The realpath helper writes a path or refusal
+without a final newline, preserving filesystem bytes. The token helper emits
+32 lowercase hex digits and one newline. The file writers can emit warnings
+on stderr. See the [G1 record](../../rust/crates/workflow-core/docs/protocol/g1.md)
+for the call-site operands, exit behavior, reuse, and parity evidence.
