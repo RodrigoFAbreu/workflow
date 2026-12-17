@@ -1375,7 +1375,8 @@ GSB = ("Workflow-Gate-Satisfied-By", "policy:abc")
 
 def approval(record_key, confirmation, phase="AWAITING_FUNCTIONAL_REVIEW"):
     return items(wi={"phase": phase, "last_transition": "2026-12-01T09:00:00Z",
-                     record_key: {"user_confirmation": confirmation}})
+                     record_key: {"user_confirmation": confirmation,
+                                  "approved_review_content_id": ("b" if record_key == "plan_approval" else "a") * 64}})
 
 
 class StepMapping(unittest.TestCase):
@@ -1418,14 +1419,55 @@ class StepMapping(unittest.TestCase):
         self.assertEqual(candidates, [])
         self.assertIn("Workflow-Plan-Approval", reason)
 
-    def test_ambiguous_writer_is_unmapped_with_candidates(self):
-        commit = FakeCommit([WI], items(wi={"phase": "APPLYING_REVIEW_FEEDBACK"}),
-                            items(wi={"phase": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW"}))
-        label, _, candidates, reason = self.mapped(commit)
-        self.assertIsNone(label)
-        self.assertEqual(sorted(candidates), ["review apply-begin", "review ingest-manual --stage implementation",
-                                              "review record-local --stage implementation"])
-        self.assertIn("ambiguous", reason)
+    def test_applying_review_feedback_entry_is_told_apart_by_source_phase(self):
+        entered = items(wi={"phase": "APPLYING_REVIEW_FEEDBACK", "state_revision": 4, "last_transition": "t2"})
+        for source, step in (("AWAITING_LOCAL_IMPLEMENTATION_REVIEW", "review record-local --stage implementation"),
+                             ("AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW",
+                              "review ingest-manual --stage implementation"),
+                             ("AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW", "review apply-begin")):
+            commit = FakeCommit([WI], entered, items(wi={"phase": source, "state_revision": 3, "last_transition": "t1"}))
+            self.assertEqual(self.mapped(commit)[:3], (step, "wi", [step]), source)
+        other = FakeCommit([WI], entered, items(wi={"phase": "IMPLEMENTING"}))
+        self.assertIsNone(self.mapped(other)[0])
+
+    def test_apply_begin_changes_only_phase_revision_and_transition(self):
+        parent = {"phase": "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW", "state_revision": 3, "last_transition": "t1"}
+        entered = dict(parent, phase="APPLYING_REVIEW_FEEDBACK", state_revision=4, last_transition="t2")
+        self.assertEqual(self.mapped(FakeCommit([WI], items(wi=entered), items(wi=parent)))[0],
+                         "review apply-begin")
+        wider = FakeCommit([WI], items(wi=dict(entered, optional_findings=[{"id": "x"}])), items(wi=parent))
+        self.assertIsNone(self.mapped(wider)[0])
+        # A REVISE record also changes the review ledger and counters, so record-local carries no key check.
+        local_parent = dict(parent, phase="AWAITING_LOCAL_IMPLEMENTATION_REVIEW")
+        revise = FakeCommit([WI], items(wi=dict(entered, optional_findings=[{"id": "x"}],
+                                                review_round_counts={"implementation": {"local": 1}})),
+                            items(wi=local_parent))
+        self.assertEqual(self.mapped(revise)[0], "review record-local --stage implementation")
+
+    def test_floor_and_adoption_commits_name_no_work_item(self):
+        floor = FakeCommit([("Workflow-Gate-Policy-Floor", "f" * 64)], {"gate_policy_floor": {"sha256": "f" * 64}},
+                           {})
+        self.assertEqual(self.mapped(floor)[:2], ("policy floor-commit", None))
+        adoption = FakeCommit([("Workflow-Gate-Policy-Adoption", "d" * 64)],
+                              {"gate_policy_adoption": {"sha256": "d" * 64}}, {})
+        self.assertEqual(self.mapped(adoption)[:2], ("policy adopt", None))
+        wider = FakeCommit([("Workflow-Gate-Policy-Floor", "f" * 64)], {}, {}, paths=(shadow.STATE_PATH, "x"))
+        self.assertIsNone(self.mapped(wider)[0])
+
+    def test_a_row_naming_an_item_needs_exactly_one(self):
+        twice = FakeCommit([("Workflow-Checkpoint", "CP1"), WI, ("Workflow-Work-Item", "other")])
+        self.assertIsNone(self.mapped(twice)[0])
+
+    def test_groups_follow_the_reference_step_modules(self):
+        # Where each step is implemented: steps_a2bii holds the plan review and amendment steps.
+        groups = {(r["name"], r.get("stage")): r["group"] for r in self.table}
+        for name in ("review context", "review apply-check", "amendment request", "amendment clear-witness",
+                     "amendment clear-resolution"):
+            self.assertEqual(groups[(name, None)], "A2b-ii", name)
+        for name in ("review record-local", "review ingest-manual"):
+            self.assertEqual(groups[(name, "plan")], "A2b-ii", name)
+        self.assertEqual(groups[("plan entry", None)], "A2b")
+        self.assertEqual(groups[("gate approve", "plan")], "A2b2")
 
     def test_no_trailers_merges_and_roots_are_unmapped(self):
         squash = FakeCommit([], items(wi={"phase": "MILESTONE_COMPLETE"}), items(wi={"phase": "IMPLEMENTING"}),
@@ -1459,6 +1501,44 @@ class StepMapping(unittest.TestCase):
         self.assertEqual(shadow_steps.reconstruct(shadow, None, commit, row, "wi", self.table)[0],
                          ["impl", "resume", "--work-item", "wi", "--confirmation", "resume wi resumption"])
 
+    def test_non_utf8_message_makes_a_body_confirmation_unrecoverable(self):
+        message = "resume\n\nResume-Confirmation: resume wi \ufffd\n\nWorkflow-Work-Item: wi\n"
+        commit = FakeCommit([WI], items(wi={"phase": "IMPLEMENTING"}), items(wi={"phase": "AWAITING_PLAN_APPROVAL"}),
+                            message=message)
+        commit.valid_utf8 = False
+        row = shadow_steps.map_commit(commit, self.table)[0]
+        argv, why = shadow_steps.reconstruct(shadow, None, commit, row, "wi", self.table)
+        self.assertIsNone(argv)
+        self.assertIn("not valid UTF-8", why)
+
+    def test_approval_literal_is_used_only_when_the_commit_wrote_it(self):
+        record = {"user_confirmation": "approve wi plan", "approved_review_content_id": "b" * 64}
+        written = FakeCommit([PA, WI], items(wi={"phase": "IMPLEMENTING", "plan_approval": record}), items(wi={}))
+        row = shadow_steps.map_commit(written, self.table)[0]
+        self.assertIsNotNone(shadow_steps.reconstruct(shadow, None, written, row, "wi", self.table)[0])
+        carried = FakeCommit([PA, WI], items(wi={"phase": "IMPLEMENTING", "plan_approval": record}),
+                             items(wi={"phase": "AWAITING_PLAN_APPROVAL", "plan_approval": record}))
+        self.assertEqual(shadow_steps.reconstruct(shadow, None, carried, row, "wi", self.table)[0], None)
+        other = dict(record, approved_review_content_id="c" * 64)
+        mismatch = FakeCommit([PA, WI], items(wi={"phase": "IMPLEMENTING", "plan_approval": other}), items(wi={}))
+        argv, why = shadow_steps.reconstruct(shadow, None, mismatch, row, "wi", self.table)
+        self.assertIsNone(argv)
+        self.assertIn("not written by this commit", why)
+
+    def test_adoption_literal_is_used_only_when_the_commit_wrote_it(self):
+        record = {"sha256": "d" * 64, "confirmation": "gate_policy dddddddd"}
+        adopt = FakeCommit([("Workflow-Gate-Policy-Adoption", "d" * 64)], {"gate_policy_adoption": record}, {})
+        row = shadow_steps.map_commit(adopt, self.table)[0]
+        self.assertEqual(shadow_steps.reconstruct(shadow, None, adopt, row, None, self.table)[0],
+                         ["policy", "adopt", "--confirmation", "gate_policy dddddddd"])
+        same = FakeCommit([("Workflow-Gate-Policy-Adoption", "d" * 64)], {"gate_policy_adoption": record},
+                          {"gate_policy_adoption": record})
+        self.assertIsNone(shadow_steps.reconstruct(shadow, None, same, row, None, self.table)[0])
+        other = FakeCommit([("Workflow-Gate-Policy-Adoption", "e" * 64)], {"gate_policy_adoption": record}, {})
+        argv, why = shadow_steps.reconstruct(shadow, None, other, row, None, self.table)
+        self.assertIsNone(argv)
+        self.assertIn("its trailer names", why)
+
 
 FAKE_STEP = r"""
 import json, os, subprocess, sys
@@ -1470,9 +1550,16 @@ name = " ".join(rest[:2])
 def out(body, code):
     print(json.dumps(body, sort_keys=True, indent=2)); sys.exit(code)
 if root == "/nonexistent-shadow-probe":
+    if name == "gate satisfy" and PROBE == "reject-option":
+        out({"ok": False, "step": name, "message": "unknown option '--confirmation'"}, 2)
+    if name == "gate satisfy" and PROBE == "panic":
+        sys.stderr.write("thread 'main' panicked at src/main.rs:1:1\\n"); sys.exit(101)
     if name == "gate satisfy":
         out({"ok": False, "step": name, "message": "--repo-root " + root + " is not a directory"}, 2)
     out({"ok": False, "step": None, "message": "unknown step " + repr(name)}, 2)
+if PHASE == "REFUSE_WITH_JOURNAL":
+    open(os.path.join(root, "journal.tmp"), "w").write("left behind")
+    out({"ok": False, "step": name, "refusal": "GateNotSatisfiableError", "message": "not reachable"}, 3)
 if PHASE == "REFUSE":
     out({"ok": False, "step": name, "refusal": "GateNotSatisfiableError", "message": "not reachable"}, 3)
 path = os.path.join(root, "docs/ai-workflow/WORKFLOW_STATE.json")
@@ -1523,12 +1610,12 @@ class StepRuns(unittest.TestCase):
         git(self.target, "add", "--", shadow.STATE_PATH, *(["src.txt"] if (self.target / "src.txt").exists() else []))
         git(self.target, "commit", "-q", "-m", subject, *(["-m", trailers] if trailers else []))
 
-    def replay(self, rust_phase, python_phase="AWAITING_FUNCTIONAL_REVIEW"):
+    def replay(self, rust_phase, python_phase="AWAITING_FUNCTIONAL_REVIEW", rust_probe="ok", python_probe="ok"):
         steps = self.root / "parity" / "tools" / "steps"
         steps.mkdir(parents=True, exist_ok=True)
-        (steps / "step.py").write_text(f"PHASE = {python_phase!r}\n" + FAKE_STEP)
+        (steps / "step.py").write_text(f"PHASE = {python_phase!r}\nPROBE = {python_probe!r}\n" + FAKE_STEP)
         binary = self.root / "workflow"
-        binary.write_text(f"#!{sys.executable}\nPHASE = {rust_phase!r}\n" + FAKE_STEP)
+        binary.write_text(f"#!{sys.executable}\nPHASE = {rust_phase!r}\nPROBE = {rust_probe!r}\n" + FAKE_STEP)
         binary.chmod(0o755)
         state_dir = self.root / "runs"
         argv = ["run-steps", "--target", str(self.target), "--rust", str(binary), "--build-commit", "HEAD",
@@ -1568,6 +1655,45 @@ class StepRuns(unittest.TestCase):
         self.assertEqual((satisfy["classification"], satisfy["reached_write"]), ("identical", False))
         a2a = summary["step_groups"]["A2a"]
         self.assertEqual((a2a["identical"], a2a["wrote"], a2a["identical_refusal"]), (1, 0, 1))
+
+    def test_refusal_that_leaves_a_journal_is_a_write(self):
+        code, rows, summary, log = self.replay("REFUSE_WITH_JOURNAL", python_phase="REFUSE_WITH_JOURNAL")
+        self.assertEqual(code, 0, log)
+        satisfy = next(r for r in rows if r["op"] == "gate satisfy --stage implementation")["step"]
+        self.assertEqual((satisfy["classification"], satisfy["reached_write"]), ("identical", True))
+        a2a = summary["step_groups"]["A2a"]
+        self.assertEqual((a2a["wrote"], a2a["identical_refusal"]), (1, 0))
+
+    def test_rust_rejecting_an_option_the_reference_accepts_is_a_diff(self):
+        code, rows, summary, log = self.replay("AWAITING_FUNCTIONAL_REVIEW", rust_probe="reject-option")
+        self.assertEqual(code, 1, log)
+        row = next(r for r in rows if r["op"] == "gate satisfy --stage implementation")
+        self.assertEqual((row["class"], row["step"]["classification"]), ("DIFF", "DIFF"))
+        self.assertIn("unknown option", row["step"]["reason"])
+        self.assertEqual(summary["step_groups"]["A2a"]["DIFF"], 1)
+        self.assertEqual(summary["step_groups"]["A2a"]["replayed"], 0)
+        self.assertTrue(list((self.root / "runs" / "lane-diffs").iterdir()))
+
+    def test_rust_panic_while_parsing_is_a_diff(self):
+        code, rows, summary, log = self.replay("AWAITING_FUNCTIONAL_REVIEW", rust_probe="panic")
+        self.assertEqual(code, 1, log)
+        row = next(r for r in rows if r["op"] == "gate satisfy --stage implementation")
+        self.assertEqual(row["step"]["classification"], "DIFF")
+        self.assertIn("panic", row["step"]["reason"])
+
+    def test_both_sides_rejecting_the_argv_alike_is_input_unrecoverable(self):
+        code, rows, summary, log = self.replay("AWAITING_FUNCTIONAL_REVIEW", rust_probe="reject-option",
+                                               python_probe="reject-option")
+        self.assertEqual(code, 0, log)
+        row = next(r for r in rows if r["op"] == "gate satisfy --stage implementation")
+        self.assertEqual(row["step"]["classification"], "input-unrecoverable")
+        self.assertEqual(summary["step_groups"]["A2a"]["input-unrecoverable"], 1)
+
+    def test_only_the_unknown_step_answer_is_not_ported(self):
+        code, rows, summary, log = self.replay("AWAITING_FUNCTIONAL_REVIEW")
+        row = next(r for r in rows if r["op"] == "checkpoint complete")["step"]
+        self.assertEqual(row["classification"], "not-ported")
+        self.assertIn("unknown step 'checkpoint complete'", row["reason"])
 
     def test_planted_difference_is_a_diff(self):
         code, rows, summary, log = self.replay("IMPLEMENTING")

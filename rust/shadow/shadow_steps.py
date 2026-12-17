@@ -21,7 +21,7 @@ STATE_PATH = "docs/ai-workflow/WORKFLOW_STATE.json"
 STAMP = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ")
 STAMP_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 CLASSIFICATIONS = ("identical", "normalized", "DIFF", "unmapped", "not-ported", "input-unrecoverable")
-GROUPS = ("A2a", "A2b", "A2b2", "A2c", "A2d", "A2e", "A2f")
+GROUPS = ("A2a", "A2b", "A2b-ii", "A2b2", "A2c", "A2d", "A2e", "A2f")
 STAGE_OF_RECORD = {"plan": "plan_approval", "implementation": "technical_approval"}
 
 
@@ -47,11 +47,18 @@ def label(row):
 class Commit:
     """What the mapping reads: the message, the Workflow-* trailers, the paths and both states."""
 
+    valid_utf8 = True   # False when the message holds bytes that are not UTF-8 (`message` then has replacements)
+
     def __init__(self, shadow, clone, sha):
         read = lambda *a, **k: shadow._git_read(clone, *a, scratch_clone=True, **k)  # noqa: E731
         self.sha = sha
         self.parents = read("rev-list", "--parents", "-n", "1", sha).stdout.decode().split()[1:]
-        self.message = read("show", "-s", "--format=%B", sha).stdout.decode("utf-8", "replace")
+        raw = read("show", "-s", "--format=%B", sha).stdout
+        self.message = raw.decode("utf-8", "replace")
+        try:
+            raw.decode("utf-8")
+        except UnicodeDecodeError:
+            self.valid_utf8 = False
         self.subject = self.message.split("\n", 1)[0]
         self.committed_at = read("show", "-s", "--format=%cI", sha).stdout.decode().strip()
         raw = read("show", "-s", "--format=%(trailers:only,unfold)", sha).stdout.decode("utf-8", "replace")
@@ -151,8 +158,8 @@ def map_commit(commit, table):
         if not rule or keys not in [sorted(t) for t in rule["trailers"]]:
             continue
         wi = subject_item(commit, row)
-        if rule["trailers"] != [[]] and wi is None:
-            continue
+        if wi is None and "Workflow-Work-Item" in keys:
+            continue   # a row that names an item needs exactly one; the floor and adoption rows name none
         if all(check(commit, wi, c) for c in rule["checks"]):
             candidates.append((row, wi))
     names = [label(r) for r, _ in candidates]
@@ -193,11 +200,19 @@ def reconstruct(shadow, clone, commit, row, wi, table):
     if rule == "approval":
         argv = [*noun_verb, "--work-item", wi, *stage]
         if row["name"] == "gate approve":
-            record = commit.item(commit.state, wi)[STAGE_OF_RECORD[row["stage"]]]
+            key = STAGE_OF_RECORD[row["stage"]]
+            record = commit.item(commit.state, wi)[key]
+            earlier = (commit.item(commit.parent_state, wi) or {}).get(key)
+            trailer = commit.values("Workflow-" + ("Plan" if row["stage"] == "plan" else "Technical") + "-Approval")
+            if record == earlier or trailer != [record.get("approved_review_content_id")]:
+                return None, (f"the {key} record is not written by this commit (it equals the parent's or does not "
+                              f"match the commit's approval trailer), so its confirmation is not this step's input")
             argv += ["--confirmation", record["user_confirmation"]]
         return argv, None
     if rule.startswith("body_confirmation:"):
         prefix = rule.partition(":")[2] + ":"
+        if not commit.valid_utf8:
+            return None, "the commit message is not valid UTF-8, so the confirmation line cannot be read exactly"
         line = next(line for line in commit.message.splitlines() if line.startswith(prefix))
         return [*noun_verb, "--work-item", wi, "--confirmation", line[len(prefix):].strip()], None
     if rule == "record_generation":
@@ -211,6 +226,10 @@ def reconstruct(shadow, clone, commit, row, wi, table):
         confirmation = record.get("confirmation") if isinstance(record, dict) else None
         if not isinstance(confirmation, str) or not confirmation:
             return None, "the adoption record holds no confirmation"
+        earlier = (commit.parent_state or {}).get("gate_policy_adoption")
+        if record == earlier or commit.values("Workflow-Gate-Policy-Adoption") != [record.get("sha256")]:
+            return None, ("gate_policy_adoption is not changed by this commit to the digest its trailer names, so "
+                          "its confirmation is not this step's input")
         return [*noun_verb, "--confirmation", confirmation], None
     if rule == "floor":
         # satisfy-gate step 5 runs right after the satisfy commit: the item and stage are its.
@@ -266,22 +285,52 @@ class StepReplay(writes.WriteReplay):
                 [str(self.rust), *head, *argv])
 
     def probe(self, argv, stamp, *, complete=True):
-        """Ported when both the Rust binary and the reference parse this argv and stop only at the
-        missing repository root: never a hard-coded list. An incomplete argv (the inputs are
-        unrecoverable) may also stop at a missing required option of the same step."""
+        """Call both sides with this argv and a missing repository root, and classify the pair. Never a
+        hard-coded list of ported steps.
+
+        - `ported`: both parse the argv and stop only at the missing root (an incomplete argv, whose
+          inputs are unrecoverable, may instead stop at the same missing required option);
+        - `not-ported`: the Rust binary returns its explicit unknown-step answer (exit 2, no step,
+          `unknown step '<noun> <verb>'`), nothing else;
+        - `rejected`: both sides refuse the argv the same way (a gap in the rebuild, not a port result);
+        - `DIFF`: anything else, an asymmetric parse, a failure, a panic, a signal or a timeout."""
         key = (tuple(argv), complete)
         if key not in self.ported:
-            why = []
-            for side, cmd in zip(("python", "rust"), self.commands(argv, None, PROBE_ROOT)):
-                res = self.run_side(cmd, self.python_clone, stamp, env=self.env)
-                body = self.shadow.read_json_text(res["stdout"]) or {}
-                message = body.get("message") if isinstance(body.get("message"), str) else ""
-                parsed = message == f"--repo-root {PROBE_ROOT} is not a directory" or (
-                    not complete and message.startswith("missing required option "))
-                if res["failure"] or body.get("step") != " ".join(argv[:2]) or not parsed:
-                    why.append(f"{side}: {message or res['failure'] or 'no envelope'}")
-            self.ported[key] = "; ".join(why) or None
+            self.ported[key] = self._probe(argv, stamp, complete)
         return self.ported[key]
+
+    def _probe(self, argv, stamp, complete):
+        name = " ".join(argv[:2])
+        res = {side: self.run_side(cmd, self.python_clone, stamp, env=self.env)
+               for side, cmd in zip(("python", "rust"), self.commands(argv, None, PROBE_ROOT))}
+        found = {"py": res["python"], "rs": res["rust"]}
+        refusal = lambda why: dict(found, status="DIFF", why=why)  # noqa: E731
+        failures = [f"{side}: {why}" for side, r in res.items() if (why := self.shadow.abnormal(r, side))]
+        if failures:
+            return refusal("; ".join(failures))
+        body = {side: self.shadow.read_json_text(r["stdout"]) or {} for side, r in res.items()}
+        message = {side: b.get("message") if isinstance(b.get("message"), str) else "" for side, b in body.items()}
+
+        def refused(side):
+            return res[side]["exit_code"] == 2 and body[side].get("ok") is False
+
+        rust = body["rust"]
+        if refused("rust") and rust.get("step") is None and message["rust"] == f"unknown step {name!r}":
+            return dict(found, status="not-ported", why=f"the Rust binary answers: {message['rust']}")
+
+        def parsed(side):
+            text = message[side]
+            return refused(side) and body[side].get("step") == name and (
+                text == f"--repo-root {PROBE_ROOT} is not a directory" or (
+                    not complete and text.startswith("missing required option ")))
+
+        if parsed("python") and parsed("rust") and message["python"] == message["rust"]:
+            return dict(found, status="ported", why=None)
+        if refused("python") and refused("rust") and res["python"]["stdout"] == res["rust"]["stdout"] \
+                and res["python"]["stderr"] == res["rust"]["stderr"]:
+            return dict(found, status="rejected", why=f"both sides refuse it: {message['rust']}")
+        return refusal("; ".join(f"{side}: exit {res[side]['exit_code']}, {message[side] or 'no envelope'}"
+                                 for side in res))
 
     def run_step(self, side, cmd, clone, parent, stamp):
         shadow = self.shadow
@@ -299,18 +348,25 @@ class StepReplay(writes.WriteReplay):
 
     def history_match(self, commit, parent):
         """Does the Python reference reproduce the historical commit (state bytes, tree, Workflow trailers)?"""
-        read = lambda *a: self.shadow._git_read(self.python_clone, *a, scratch_clone=True).stdout.strip()  # noqa
-        state = self.python_clone / STATE_PATH
-        child = self.shadow._git_read(self.python_clone, "show", f"{commit.sha}:{STATE_PATH}",
-                                      scratch_clone=True, check=False).stdout
-        out = {"state": state.is_file() and state.read_bytes() == child, "committed": False, "tree": None,
-               "trailers": None}
-        head = read("rev-parse", "HEAD").decode()
+        read = lambda *a, **k: self.shadow._git_read(self.python_clone, *a, scratch_clone=True, **k)  # noqa: E731
+        child = read("rev-parse", "--verify", "-q", f"{commit.sha}:{STATE_PATH}", check=False).stdout.strip()
+        head = read("rev-parse", "HEAD").stdout.strip().decode()
+        out = {"state": False, "committed": False, "tree": None, "trailers": None}
+        if head != parent:
+            out["state"] = bool(child) and read("rev-parse", "--verify", "-q", f"HEAD:{STATE_PATH}",
+                                                check=False).stdout.strip() == child
+        else:
+            # Not committed: the index entry (a regular file) and the working-tree file, both through Git.
+            entry = read("ls-files", "--stage", "-z", "--", STATE_PATH).stdout.split(b"\0")[0].split()
+            out["state"] = bool(child) and len(entry) >= 3 and entry[0] == b"100644" and entry[2] == b"0" \
+                and entry[1] == child and read("diff", "--quiet", "--", STATE_PATH, check=False).returncode == 0
         if head != parent:
             out["committed"] = True
-            out["tree"] = read("rev-parse", "HEAD^{tree}") == read("rev-parse", f"{commit.sha}^{{tree}}")
+            out["tree"] = read("rev-parse", "HEAD^{tree}").stdout.strip() == read(
+                "rev-parse", f"{commit.sha}^{{tree}}").stdout.strip()
             if not out["tree"]:
-                paths = read("diff", "--name-only", "--no-renames", "-z", "HEAD", commit.sha).decode("utf-8", "replace")
+                paths = read("diff", "--name-only", "--no-renames", "-z", "HEAD",
+                             commit.sha).stdout.decode("utf-8", "replace")
                 out["tree_paths"] = sorted(p for p in paths.split("\0") if p)[:20]
             replayed = Commit(self.shadow, self.python_clone, head)
             out["trailers"] = replayed.workflow_trailers() == commit.workflow_trailers()
@@ -338,16 +394,24 @@ class StepReplay(writes.WriteReplay):
             stamp = commit.committed_at
             if argv is None:
                 shape = row["name"].split() + (["--work-item", wi] if wi else [])
-                missing = self.probe(shape + (["--stage", row["stage"]] if row.get("stage") else []), stamp,
-                                     complete=False)
+                found = self.probe(shape + (["--stage", row["stage"]] if row.get("stage") else []), stamp,
+                                   complete=False)
             else:
-                missing = self.probe(argv, stamp)
-            if missing:
-                info.update(classification="not-ported", reason=missing)
+                found = self.probe(argv, stamp)
+            if found["status"] == "DIFF":
+                py, rs, cls, detail = found["py"], found["rs"], "DIFF", found["why"]
+                info.update(classification="DIFF", reason="the probe of the step's argv differs: " + detail,
+                            outcome={side: outcome(res) for side, res in (("python", py), ("rust", rs))})
+                argv = argv or []
+            elif found["status"] == "not-ported":
+                info.update(classification="not-ported", reason=found["why"])
                 argv = argv or []
             elif argv is None:
                 info.update(classification="input-unrecoverable", reason=why)
                 argv = []
+            elif found["status"] == "rejected":
+                info.update(classification="input-unrecoverable", reason="the reconstructed argv is refused: "
+                            + found["why"])
             else:
                 now, info["now_source"] = replay_now(commit, wi)
                 info["now"] = now
@@ -365,8 +429,8 @@ class StepReplay(writes.WriteReplay):
                     # Both sides refused the reconstructed argv: a reconstruction gap, not parity evidence.
                     info.update(classification="input-unrecoverable",
                                 reason="the reconstructed argv is refused as invalid_request")
-                info["reached_write"] = py["exit_code"] == 0 and (
-                    py["files"] != before[0] or py["git"] != before[1])
+                # Whatever the exit code: a refusal that left a journal behind, or an exit-4 post-commit, wrote.
+                info["reached_write"] = py["files"] != before[0] or py["git"] != before[1]
                 info["tree_before"] = writes.tree_digest(shadow, *before)
                 info["tree_after"] = {side: writes.tree_digest(shadow, res["files"], res["git"])
                                       for side, res in (("python", py), ("rust", rs))}
@@ -386,9 +450,9 @@ class StepReplay(writes.WriteReplay):
             counts = groups[info["group"]]
             counts["mapped"] += 1
             counts[info["classification"]] += 1
-            if info["classification"] in ("identical", "normalized", "DIFF"):
+            if info["classification"] in ("identical", "normalized", "DIFF") and info["now"]:
                 counts["replayed"] += 1
-                counts["history-match"] += bool(info["history_match"]["match"])
+                counts["history-match"] += bool((info["history_match"] or {}).get("match"))
                 counts["wrote"] += bool(info.get("reached_write"))
                 counts["identical_refusal"] += info["classification"] == "identical" and not info.get("reached_write")
         keys = ("mapped", "replayed", "identical", "normalized", "DIFF", "not-ported", "input-unrecoverable",
