@@ -36,6 +36,8 @@ pub(crate) enum Command {
     State(Vec<OsString>),
     /// `fingerprint`, with the arguments after it (slice FG3).
     Fingerprint(Vec<OsString>),
+    /// Review bundle generation (slice G2).
+    PrepareReview(Vec<OsString>),
     /// `backlog`, with the arguments after it (slice BK2).
     Backlog(Vec<OsString>),
     /// Standalone generator helpers (slice G1).
@@ -74,6 +76,7 @@ pub(crate) fn parse(args: Vec<OsString>) -> Command {
         Some("protocol") => Command::Protocol(rest),
         Some("state") => Command::State(rest),
         Some("fingerprint") => Command::Fingerprint(rest),
+        Some("prepare-review") => Command::PrepareReview(rest),
         Some("backlog") => Command::Backlog(rest),
         Some("generator") => Command::Generator(rest),
         Some(flag @ ("--version" | "-h" | "--help")) => {

@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""Build prepare-review cases from the P7 histories and targeted fixture edits."""
+
+import json
+from pathlib import Path
+import sys
+
+PARITY = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PARITY))
+from parity import store_tree
+
+CASES = PARITY / "cases"
+STATE = "docs/ai-workflow/WORKFLOW_STATE.json"
+SCOPED = ".ai-review/wi"
+PLAN_UUID = {"name": "uuid-hex", "where": "stdout:re:^(pinned snapshot:|wrote:)"}
+
+
+def source_case(name):
+    return json.loads((CASES / name / "case.json").read_text())
+
+
+def p7(name):
+    fixtures = json.loads((PARITY / "tools/protocol_p7/fixtures.json").read_text())
+    fixture = fixtures[name]
+    return fixture["repo"], fixture["ids"]["base"]
+
+
+def repo():
+    return {"commits": [
+        {"id": "base", "message": "base", "files": {
+            ".gitignore": "/.ai-review/\n", "old.txt": "old\n", "same.txt": "same\n",
+            "rename.txt": "unchanged renamed bytes\n", "fifo": "was a regular file\n",
+            "directory/keep.txt": "kept\n", "script.sh": "old script\n",
+        }},
+        {"id": "tip", "message": "tip", "files": {
+            "old.txt": None, "rename.txt": None, "renamed.txt": "unchanged renamed bytes\n",
+        }},
+    ]}
+
+
+def spec(name, args, *, fixture=None, files=None, norm=(), env=None, chmod=None, defect=None):
+    case_id = f"g2-{name}"
+    prefix = ["{PYTHON}", "{PARITY}/adapters/g2/fixture.py"]
+    script = "{WF}/scripts/prepare-ai-review.sh"
+    case = {"id": case_id, "kind": "cli", "argv": {
+        "python": [*prefix, "python", script, "-", *args],
+        "rust": [*prefix, "rust", script, "{RUST_TARGET}/workflow", *args],
+    }}
+    if defect:
+        case["defect"] = defect
+    if files:
+        case["cwd_tree"] = True
+    if fixture is not None:
+        case["repo"] = fixture
+    if norm:
+        case["normalize"] = list(norm)
+    if env:
+        case["env"] = env
+    if chmod:
+        case["chmod"] = chmod
+    return case, files
+
+
+def date(path=".ai-review/current"):
+    return {"name": "utc-now", "where": f"file:{path}/CHANGED_FILES.txt:re:^generated:"}
+
+
+def edit_item(fixture, **changes):
+    raw = json.loads(fixture["unstaged"][STATE])
+    raw["work_items"]["wi"].update(changes)
+    fixture["unstaged"][STATE] = json.dumps(raw) + "\n"
+
+
+def containment():
+    fixture = repo()
+    fixture["commits"][0]["files"].update({
+        "escape": "old regular bytes\n", "index": "old regular bytes\n",
+        "target-link": "old regular bytes\n", "untracked-link": "old regular bytes\n",
+        "x\udcff": "old\n", "nested\n/name.txt": "old\n",
+    })
+    fixture["unstaged"] = {
+        "x\udcff": "changed bytes\n", "script.sh": "#!/bin/sh\n",
+        "same.txt": "changed\n", "nested\n/name.txt": "changed\n",
+    }
+    # The fixture's second commit is the last tracked version of these paths.
+    # Convert them to links in fixture.py after the parity repo builder runs.
+    return fixture
+
+
+def cases():
+    yield spec("args-empty", [])
+    yield spec("args-too-many", ["HEAD", "implementation", "wi", "extra"])
+    yield spec("args-unknown-stage", ["HEAD", "review"])
+    yield spec("args-plan-no-id", ["HEAD", "plan"])
+    yield spec("args-plan-empty-id", ["HEAD", "plan", ""])
+    yield spec("args-invalid-id", ["HEAD", "post-fix", "Mixed"])
+    yield spec("args-invalid-id-64", ["HEAD", "post-fix", "a" * 65])
+    yield spec("args-no-repo", ["HEAD", "implementation"])
+    yield spec("args-bad-base", ["missing", "implementation"], fixture=repo())
+    yield spec("args-unborn", ["HEAD", "implementation"], fixture={"commits": []})
+
+    fixture = repo()
+    yield spec("args-nonutf8-base-ref", ["base-\udcff", "implementation"], fixture=fixture,
+               env={"PARITY_G2_RAW_BASE": "1", "PARITY_G2_FAULT": "archive"}, norm=(date(),))
+
+    fixture, base = p7("plan-2.2")
+    yield spec("plan-wrong-base", ["HEAD", "plan", "wi"], fixture=fixture)
+    yield spec("plan-missing-item", [base, "plan", "other"], fixture=fixture)
+    fixture, base = p7("plan-2.2")
+    edit_item(fixture, plan_revision=99)
+    yield spec("plan-revision-mirror", [base, "plan", "wi"], fixture=fixture)
+    fixture, base = p7("plan-2.2")
+    fixture["unstaged"][STATE] = "{"
+    yield spec("plan-state-invalid", [base, "plan", "wi"], fixture=fixture)
+    for reason in ("anchors-missing", "anchors-malformed", "anchor-id-shape", "registry-malformed", "sweep", "declaration"):
+        source = source_case(f"a2b-publish-{reason}")
+        yield spec(f"plan-{reason}", ["ed57fb172d80be8ff97ad8e02cb6cb640c865b2e", "plan", "wi"], fixture=source["repo"],
+                   norm=(PLAN_UUID,), env={"PARITY_G2_STABLE_ROOT": "1"})
+
+    fixture, base = p7("plan-2.2")
+    fixture["deleted"] = ["docs/ai-workflow/requirements/wi-mapping.json"]
+    yield spec("plan-protected-path-absent", [base, "plan", "wi"], fixture=fixture)
+    fixture, base = p7("plan-2.2")
+    yield spec("finalize-plan-damaged-archive", [base, "plan", "wi"], fixture=fixture,
+               env={"PARITY_G2_FAULT": "finalize", "PARITY_G2_STABLE_ROOT": "1"},
+               norm=(PLAN_UUID,), files={
+                   f"{SCOPED}/current.staging-leftover/marker": "interrupted\n",
+                   f"{SCOPED}/.pin.staging-leftover/marker": "interrupted\n",
+                   f"{SCOPED}/current.old-leftover/marker": "interrupted\n",
+                   f"{SCOPED}/.pin.old-leftover/marker": "interrupted\n",
+               })
+    fixture, base = p7("plan-2.2")
+    yield spec("finalize-plan-tar-failure", [base, "plan", "wi"], fixture=fixture,
+               env={"PARITY_G2_FAULT": "archive", "PARITY_G2_STABLE_ROOT": "1"}, norm=(PLAN_UUID,))
+    fixture, base = p7("impl-2.2")
+    edit_item(fixture, reviewed_implementation_head="stale")
+    yield spec("guard-head-mismatch", [base, "implementation", "wi"], fixture=fixture)
+    fixture, base = p7("impl-2.2")
+    edit_item(fixture, implementation_revision=9)
+    yield spec("guard-same-head-revision", [base, "post-fix", "wi"], fixture=fixture)
+    fixture, base = p7("impl-2.2")
+    manifest = f"{SCOPED}/current/MANIFEST.md"
+    revision = json.loads(fixture["unstaged"][STATE])["work_items"]["wi"]["implementation_revision"]
+    fixture["untracked"][manifest] = f"reviewed_implementation_head: earlier\nimplementation_revision: {revision + 2}\n"
+    yield spec("guard-old-manifest-fallback", [base, "implementation", "wi"], fixture=fixture)
+
+    yield spec("copy-git-stat-failure", ["{{sha:base}}", "implementation"], fixture=repo(),
+               env={"PARITY_G2_FAULT": "git-diff-stat"}, norm=(date(),))
+    fixture = repo()
+    fixture["untracked"] = {"untracked.txt": "new\n"}
+    yield spec("copy-intent-failure", ["{{sha:base}}", "implementation"], fixture=fixture,
+               env={"PARITY_G2_FAULT": "git-add"})
+    fixture = repo()
+    fixture["checkout"] = "tip"
+    fixture["untracked"] = {"*.md": "literal wildcard path\n", ":x": "literal colon path\n",
+                            "untracked\udcff": "non-UTF-8\n", "sub/added.txt": "nested\n"}
+    fixture["unstaged"] = {"script.sh": "#!/bin/sh\n"}
+    yield spec("copy-rename-detached-modes", ["{{sha:base}}", "functional-review"],
+               fixture=fixture, chmod={"script.sh": "0o751"}, norm=(date(),),
+               files={".ai-review/current/empty/.keep": ""},
+               env={"PARITY_G2_FAULT": "archive", "PARITY_G2_SUBDIR": "sub"})
+
+    paths = ["", ".ai-review/source/proposal", "/etc/hosts", "~user/file", "../escape",
+             "docs/.git/file", "./same.txt", "directory//keep.txt", "same.txt/",
+             "context-parent/keep.txt", "escape", "directory", "does-not-exist", "new.txt", "directory/keep.txt",
+             "x\udcff", "ignored-without-newline"]
+    fixture = containment()
+    del fixture["commits"][0]["files"]["nested\n/name.txt"]
+    del fixture["unstaged"]["nested\n/name.txt"]
+    fixture["commits"][0]["files"]["context-parent/keep.txt"] = "previous data\n"
+    fixture["untracked"] = {"new.txt": "untracked\n"}
+    yield spec("copy-containment", ["{{sha:base}}", "implementation"], fixture=fixture,
+               norm=(date(),), env={"PARITY_G2_FAULT": "archive",
+                                    "PARITY_G2_CONTAINMENT": "1"},
+               files={".ai-review/current/CONTEXT_FILES.txt": "\n".join(paths).encode("utf-8", "surrogateescape"),
+                      ".ai-review/source/proposal": "excluded even when tracked\n"})
+
+    yield spec("copy-special-file", ["{{sha:base}}", "implementation"], fixture=repo(),
+               norm=(date(),), env={"PARITY_G2_SPECIAL": "1"})
+    fixture = containment()
+    yield spec("copy-newline-parent", ["{{sha:base}}", "post-fix"], fixture=fixture,
+               norm=(date(),))
+
+    fixture, base = p7("plan-2.2")
+    fixture["untracked"][f"{SCOPED}/current/REVIEW_REQUEST.md"] = "unbound\n"
+    yield spec("manifest-plan-request-missing-id", [base, "plan", "wi"], fixture=fixture,
+               norm=(PLAN_UUID, {"name": "uuid-hex", "where": "stderr:re:^MissingReviewContentIdStatementError:"}),
+               env={"PARITY_G2_STABLE_ROOT": "1"})
+    fixture = repo()
+    fixture["unstaged"] = {STATE: '{"work_items":{"wi":{"implementation_revision":1.5,"reviewed_implementation_head":"stale"}}}\n'}
+    yield spec("guard-float-domain", ["{{sha:base}}", "implementation", "wi"],
+               fixture=fixture, defect="DIV-FLOAT")
+    fixture = repo()
+    fixture["unstaged"] = {STATE: '{"work_items":{}}\n'}
+    yield spec("manifest-implementation-unknown-item", ["{{sha:base}}", "implementation", "wi"],
+               fixture=fixture, norm=(date(f"{SCOPED}/current"),))
+
+    fixture = repo()
+    fixture = repo()
+    fixture["commits"][0]["files"]["sub/f"] = "private\n"
+    yield spec("copy-context-unreadable", ["HEAD", "functional-review"], fixture=fixture,
+               files={".ai-review/current/CONTEXT_FILES.txt": "sub/f\n"},
+               chmod={"sub/f": "0o000"}, env={"PARITY_G2_ASSUME_UNCHANGED": "1"}, norm=(date(),))
+    fixture = repo()
+    yield spec("copy-remove-unreadable-subtree", ["HEAD", "functional-review"], fixture=fixture,
+               files={".ai-review/current/files/blocked/child": "hidden\n",
+                      ".ai-review/current/files/sibling": "remove me\n"},
+               chmod={".ai-review/current/files/blocked": "0o000"}, norm=(date(),))
+    fixture = repo()
+    fixture["untracked"] = {"untracked.txt": "new\n"}
+    yield spec("signal-cleanup-divergence", ["HEAD", "functional-review"], fixture=fixture,
+               env={"PARITY_G2_FAULT": "signal"}, defect="DIV-NO-SIGNAL-HANDLERS", norm=(date(),))
+    yield spec("copy-root-is-file", ["HEAD", "functional-review"], fixture=fixture,
+               files={".ai-review": "not a directory\n"})
+    fixture = repo()
+    yield spec("copy-stub-is-directory", ["HEAD", "functional-review"], fixture=fixture,
+               files={".ai-review/current/REVIEW_REQUEST.md/marker": ""})
+
+
+def main():
+    directory = Path(sys.argv[1])
+    ids = []
+    for case, files in cases():
+        folder = directory / case["id"]
+        folder.mkdir(parents=True, exist_ok=True)
+        if files:
+            store_tree(folder / "input", files)
+        (folder / "case.json").write_text(json.dumps(case, indent=2) + "\n")
+        ids.append(case["id"])
+    print("\n".join(sorted(ids)))
+
+
+if __name__ == "__main__":
+    main()
