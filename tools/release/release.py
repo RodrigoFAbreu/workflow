@@ -461,6 +461,9 @@ def cmd_build(args) -> int:
     with tempfile.TemporaryDirectory(prefix="workflow-build-") as tmp:
         scratch = Path(tmp)
         source = package.stage(args.repo, commit, scratch / "release")
+        native = None
+        if args.native_binary is not None:
+            native = package.add_native(source, args.native_binary)
         built = package.build(source, out)
         package.build(source, scratch / "again")
         for name in package.asset_names(built.version):
@@ -478,6 +481,9 @@ def cmd_build(args) -> int:
     print(f"tar_sha256={built.tar_sha256}")
     print(f"archive_sha256={built.archive_sha256}")
     print(f"manifest_sha256={built.manifest_sha256}")
+    if native is not None:
+        print(f"native={native['target_path']} {package.NATIVE_PLATFORM} "
+              f"sha256={native['sha256']} size={native['size']}")
     return EXIT_OK
 
 
@@ -922,6 +928,10 @@ def _parser() -> argparse.ArgumentParser:
     p = sub.add_parser("build")
     p.add_argument("--commit", required=True)
     p.add_argument("--out", required=True, type=Path)
+    p.add_argument("--native-binary", type=Path,
+                   help="opt in: stage this linux-x86_64 `workflow` build (cargo build --locked "
+                        "--release, WORKFLOW_RELEASE_VERSION set to the release) as "
+                        "scripts/workflow")
     p.set_defaults(func=cmd_build)
 
     p = sub.add_parser("check-immutable")

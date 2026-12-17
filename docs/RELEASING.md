@@ -751,6 +751,42 @@ A token without write access does not see drafts, so locally a draft is
 invisible to `next-release`; `Build and publish`'s `release` job saves the list with its write
 token.
 
+### The native executable (opt-in)
+
+A package can carry the native `workflow` executable at `scripts/workflow`. It is
+opt-in and inactive: no release workflow passes it, the release source never
+commits it, and `build` without it produces the same bytes as before.
+
+```bash
+version=$(python3 -c "import json; print(json.load(open('manifest.json'))['workflow_version'])")
+( cd rust && WORKFLOW_RELEASE_VERSION="$version" cargo build --locked --release -p workflow --bin workflow )
+python tools/release/release.py build --commit HEAD --out "$(mktemp -d)" --native-binary rust/target/release/workflow
+```
+
+`--native-binary` stages the file into the staged release at
+`payload/scripts/workflow` with mode 0755 and adds a `distribution` artifact
+to the staged manifest: target `scripts/workflow`, rule `^scripts/workflow$`,
+its size and sha256, and `executable: true`. The manifest's counts follow, and
+`build` prints a `native=` line with the digest and size.
+
+- **Platform.** The build host and the executable must both be linux-x86_64
+  (an x86-64 ELF). Other hosts stay on the last Python-only release.
+- **Version.** The executable's release is a build input,
+  `WORKFLOW_RELEASE_VERSION`. Without it the build reports the pinned default,
+  2.29.22, which the parity fixtures use. `build` runs the staged
+  `scripts/workflow protocol describe` and refuses unless it reports the
+  manifest's `workflow_version`. It also refuses unless
+  `scripts/workflow_protocol.py` states the same version in its
+  `WORKFLOW_RELEASE` literal.
+
+Nothing changes on a refusal. `tools/release/native_test.py` covers the staging
+and refusals. It also tests the `workflow-manager` on `PATH` against candidate
+packages it builds itself: bootstrap, verify, update from the previous
+Python-only release, repair of a lost execute bit, the downgrade that drops the
+executable and the installed `describe`. Those packages come from a scratch
+directory mirror and are never published. By default the tests use a minimal ELF
+that prints a fixed describe. Set `WORKFLOW_NATIVE_BINARY` to test a real build.
+
 ## The installation check
 
 This repository's installation must stay exactly the published Workflow

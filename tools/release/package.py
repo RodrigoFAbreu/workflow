@@ -30,6 +30,7 @@ import hashlib
 import io
 import json
 import os
+import platform
 import re
 import shutil
 import struct
@@ -315,6 +316,152 @@ def check_release_constant(release_dir: Path) -> None:
         raise PackageError(
             f"{location} states WORKFLOW_RELEASE = {found[0]!r}, but the manifest version is "
             f"{version!r}: set both to the release being built")
+
+
+# -- the native executable (opt-in) ------------------------------------------------
+
+#: The native `workflow` executable a release may carry (A3a). Opt-in: a
+#: release source never commits it; `add_native` stages it into a staged
+#: release, and a build without it is unchanged.
+NATIVE_TARGET = "scripts/workflow"
+NATIVE_LOCATION = f"payload/{NATIVE_TARGET}"
+#: The one platform a native executable is built for and staged on (`Q1`).
+NATIVE_PLATFORM = "linux-x86_64"
+NATIVE_RULE = r"^scripts/workflow$"
+NATIVE_RATIONALE = (
+    "The native workflow executable, built from rust/ with `cargo build --locked --release` "
+    "and WORKFLOW_RELEASE_VERSION set to this release, for linux-x86_64. Staged by the "
+    "release build, never committed to the release source; its protocol describe reports "
+    "this release.")
+NATIVE_DESCRIBE_TIMEOUT = 60
+_ELF_MACHINE_X86_64 = 62
+
+
+def host_platform() -> str:
+    """The build host as `<system>-<machine>`, lower case (`linux-x86_64`)."""
+    machine = platform.machine().lower()
+    return f"{platform.system().lower()}-{'x86_64' if machine == 'amd64' else machine}"
+
+
+def elf_platform(data: bytes) -> str | None:
+    """`linux-x86_64` for a 64-bit little-endian x86-64 ELF executable whose
+    OS ABI is System V or Linux, else None."""
+    if len(data) < 64 or data[:4] != b"\x7fELF":
+        return None
+    if data[4] != 2 or data[5] != 1 or data[7] not in (0, 3):
+        return None
+    e_type, e_machine = struct.unpack_from("<HH", data, 16)
+    if e_type not in (2, 3) or e_machine != _ELF_MACHINE_X86_64:
+        return None
+    return NATIVE_PLATFORM
+
+
+def native_release(binary: Path) -> str:
+    """The release `binary protocol describe` reports, run in an empty directory."""
+    with tempfile.TemporaryDirectory(prefix="workflow-describe-") as cwd:
+        env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LC_ALL": "C"}
+        try:
+            proc = subprocess.run([str(binary), "protocol", "describe"], cwd=cwd, env=env,
+                                  capture_output=True, timeout=NATIVE_DESCRIBE_TIMEOUT)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise PackageError(f"cannot run {NATIVE_TARGET} protocol describe: {exc}") from exc
+    if proc.returncode != 0:
+        raise PackageError(f"{NATIVE_TARGET} protocol describe exited {proc.returncode}")
+    try:
+        body = json.loads(proc.stdout)
+        release = body["result"]["workflow_release"]
+    except (ValueError, KeyError, TypeError) as exc:
+        raise PackageError(f"{NATIVE_TARGET} protocol describe printed no "
+                           f"workflow_release: {exc}") from exc
+    if not isinstance(release, str):
+        raise PackageError(f"{NATIVE_TARGET} protocol describe printed no workflow_release")
+    return release
+
+
+def _manifest_text(manifest: dict) -> bytes:
+    return (json.dumps(manifest, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+
+
+def add_native(release_dir: Path, binary: Path, *, host: str | None = None) -> dict:
+    """Stage the native `workflow` executable into the staged release at
+    `release_dir` and return its new manifest record.
+
+    Refuses unless the build host and the executable are both linux-x86_64,
+    the release ships `scripts/workflow_protocol.py` whose `WORKFLOW_RELEASE`
+    names the manifest version, the release has no `scripts/workflow` yet, and
+    the staged executable's `protocol describe` reports the manifest version.
+    The executable goes to `payload/scripts/workflow` with mode 0755; the
+    manifest gains a `distribution` record (`executable: true`) in
+    `target_path` order and its counts follow. Nothing changes on a refusal.
+    """
+    root = Path(release_dir)
+    host = host_platform() if host is None else host
+    if host != NATIVE_PLATFORM:
+        raise PackageError(f"the native {NATIVE_TARGET} is staged only on a {NATIVE_PLATFORM} "
+                           f"build host, this one is {host}")
+    verify_release(root)
+    manifest_bytes = (root / MANIFEST_NAME).read_bytes()
+    manifest = load_manifest(root)
+    version = manifest_version(manifest)
+    records = manifest_records(manifest)
+    targets = {record["target_path"] for record in records.values()}
+    if RELEASE_CONSTANT_TARGET not in targets:
+        raise PackageError(f"release {version} ships no {RELEASE_CONSTANT_TARGET}, so it cannot "
+                           f"carry the native {NATIVE_TARGET}")
+    check_release_constant(root)
+    if NATIVE_TARGET in targets or NATIVE_LOCATION in records:
+        raise PackageError(f"release {version} already lists {NATIVE_TARGET}")
+    if _manifest_text(manifest) != manifest_bytes:
+        raise PackageError(f"{MANIFEST_NAME} is not in its canonical layout, so it cannot be "
+                           f"rewritten unchanged apart from the native record")
+    counts = manifest.get("counts")
+    artifacts = manifest["artifacts"]
+    by_category = counts.get("by_category") if isinstance(counts, dict) else None
+    if not isinstance(by_category, dict) or counts.get("artifacts") != len(artifacts) \
+            or by_category.get("distribution") != sum(
+                1 for r in artifacts if r.get("category") == "distribution"):
+        raise PackageError(f"{MANIFEST_NAME} counts do not match its artifacts")
+    source = Path(binary)
+    if source.is_symlink() or not source.is_file():
+        raise PackageError(f"the native executable {source} is not a regular file")
+    data = source.read_bytes()
+    target = elf_platform(data)
+    if target != NATIVE_PLATFORM:
+        raise PackageError(f"the native executable is not a {NATIVE_PLATFORM} ELF executable")
+    staged = root / NATIVE_LOCATION
+    if staged.exists() or staged.is_symlink():
+        raise PackageError(f"{NATIVE_LOCATION} already exists in the staged release")
+    staged.write_bytes(data)
+    staged.chmod(EXECUTABLE_MODE)
+    try:
+        reported = native_release(staged)
+        if reported != version:
+            raise PackageError(
+                f"{NATIVE_TARGET} protocol describe reports workflow_release {reported!r}, but "
+                f"the manifest version is {version!r}: build it with "
+                f"WORKFLOW_RELEASE_VERSION={version}")
+        if sha256_bytes(staged.read_bytes()) != sha256_bytes(data):
+            raise PackageError(f"{NATIVE_LOCATION} changed while it was being staged")
+    except BaseException:
+        staged.unlink(missing_ok=True)
+        raise
+    record = {"target_path": NATIVE_TARGET, "location": NATIVE_LOCATION,
+              "category": "distribution", "rule": NATIVE_RULE,
+              "rationale": NATIVE_RATIONALE, "sha256": sha256_bytes(data),
+              "size": len(data), "executable": True}
+    index = next((i for i, r in enumerate(artifacts) if r["target_path"] > NATIVE_TARGET),
+                 len(artifacts))
+    artifacts.insert(index, record)
+    counts["artifacts"] += 1
+    by_category["distribution"] += 1
+    (root / MANIFEST_NAME).write_bytes(_manifest_text(manifest))
+    try:
+        verify_release(root)
+    except PackageError:
+        (root / MANIFEST_NAME).write_bytes(manifest_bytes)
+        staged.unlink(missing_ok=True)
+        raise
+    return record
 
 
 # -- building ----------------------------------------------------------------------
