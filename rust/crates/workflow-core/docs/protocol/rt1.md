@@ -15,26 +15,26 @@ exercise several functions together.
 
 | Python name and line | Rust name under `retention` | Case family and count |
 | --- | --- | --- |
-| `RetentionError` 102 | `RetentionError` | `load-*` (17), `tracked-*` (7), `report-*` (40), `main-*` (56) |
-| `_Parser.error` 113, `_parse` 2280 | `cli::usage`, parser in `report_command` | `main-*` (56), `cli-*` (4) |
-| `_iso` 117 | `iso` | `iso-*` (5), `archive-*` (18), `report-*` (40) |
-| `_load_state` 121 | `load_state` | `load-*` (17), `report-*` (40) |
-| `_anchor` 143 | `anchor` | `anchor-*` (12), `report-*` (40) |
-| `_tracked_counts` 156 | `tracked_counts` | `tracked-*` (7), `report-*` (40) |
-| `_unreadable` 181, `_absent` 186 | `walk::{unreadable, absent}` | `archive-*` (18), `report-*` (40) |
-| `_platform_ok` 190 | `platform_ok` and `ReportContext::platform_ok` | `report-*` (40), `main-*` (56) |
-| `_open_review_root` 197 | `open_review_root` | `report-*` (40) |
-| `_can_fail_walk` 217, `_is_link` 239 | `walk::pending_kind` | `report-*` (40) |
-| `_guard_walk` 246, `_review_folder` 258 | `walk::Review::{walk, top_failed, walk_failed}`, `walk::review_folder` | `report-*` (40), `main-*` (56) |
-| `_archive_fact` 352 | `archive_fact` | `archive-*` (18), `report-*` (40) |
-| `_query` 371 | `query` | `query-*` (13), `report-*` (40) |
-| `build_report` 386 | `build_report`, `classify` | `report-*` (40), `main-*` (56) |
-| `_removing_ids` 474 | `walk::removing_ids` | `report-*` (40), `main-*` (56) |
-| `_assemble` 499 | `Assembly::assemble` | `report-*` (40), `main-*` (56) |
-| `_size` 2163 | `size` | `sizes-*` (1), `text-*` (1), `main-*` (56) |
-| `render_text` 2172 | `render_text` | `text-*` (1), `main-*` (56) |
-| `_ttl_of` 2273 | `cli::ttl_of` | `main-*` (56), `cli-*` (4) |
-| `main` 2318, report path | `report_command` and binary output | `main-*` (56), `cli-*` (4) |
+| `RetentionError` 102 | `RetentionError` | `load-*` (17), `tracked-*` (7), `report-*` (41), `main-*` (58) |
+| `_Parser.error` 113, `_parse` 2280 | `cli::usage`, parser in `report_command` | `main-*` (58), `cli-*` (7) |
+| `_iso` 117 | `iso` | `iso-*` (5), `archive-*` (19), `report-*` (41) |
+| `_load_state` 121 | `load_state` | `load-*` (17), `report-*` (41) |
+| `_anchor` 143 | `anchor` | `anchor-*` (12), `report-*` (41) |
+| `_tracked_counts` 156 | `tracked_counts` | `tracked-*` (7), `report-*` (41) |
+| `_unreadable` 181, `_absent` 186 | `walk::{unreadable, absent}` | `archive-*` (19), `report-*` (41) |
+| `_platform_ok` 190 | `platform_ok` and `ReportContext::platform_ok` | `report-*` (41), `main-*` (58) |
+| `_open_review_root` 197 | `open_review_root` | `report-*` (41) |
+| `_can_fail_walk` 217, `_is_link` 239 | `walk::pending_kind` | `report-*` (41) |
+| `_guard_walk` 246, `_review_folder` 258 | `walk::Review::{walk, top_failed, walk_failed}`, `walk::review_folder` | `report-*` (41), `main-*` (58) |
+| `_archive_fact` 352 | `archive_fact` | `archive-*` (19), `report-*` (41) |
+| `_query` 371 | `query` | `query-*` (13), `report-*` (41) |
+| `build_report` 386 | `build_report`, `classify` | `report-*` (41), `main-*` (58) |
+| `_removing_ids` 474 | `walk::removing_ids` | `report-*` (41), `main-*` (58) |
+| `_assemble` 499 | `Assembly::assemble` | `report-*` (41), `main-*` (58) |
+| `_size` 2163 | `size` | `sizes-*` (1), `text-*` (1), `main-*` (58) |
+| `render_text` 2172 | `render_text` | `text-*` (1), `main-*` (58) |
+| `_ttl_of` 2273 | `cli::ttl_of` | `main-*` (58), `cli-*` (7) |
+| `main` 2318, report path | `report_command` and binary output | `main-*` (58), `cli-*` (7) |
 
 ## Reuse and fixtures
 
@@ -65,7 +65,7 @@ exercise several functions together.
 - The Rust unit tests cover anchor precedence, UTC formatting, Git
   invocation order, a borrowed review descriptor after a rename, a missing
   descriptor path, single-component names, and the first-yield distinction
-  for a disappearing item and propagation of an injected nested scan failure.
+  for a disappearing item, an item root that vanishes before its first listing (`top_failed`: `ENOENT` leaves it absent and records nothing, other errors are recorded) and propagation of an injected nested scan failure.
 - Unset `HOME` uses the standard library's account lookup. A present but
   empty `HOME` expands `~` to `/`, as Python does. The `report-home-empty`
   case pins this distinction.
@@ -73,14 +73,15 @@ exercise several functions together.
 ## Divergences
 
 `rust/parity/defects/rt1.toml` extends four existing entries and registers the
-named-home lookup and procfs differences. Each affected case carries both the frozen
+named-home lookup, procfs and non-UTF-8 text differences. Each affected case carries both the frozen
 Python result and the expected Rust result.
 
 | Entry | Case | Difference |
 | --- | --- | --- |
 | `DIV-FLOAT` (D-007) | `rt1-load-float` | The state reader rejects a JSON float with its domain refusal. |
 | `DIV-LONE-SURROGATE` (D-006) | `rt1-load-lone-surrogate` | The state reader rejects a lone surrogate at decode. The Python function completes the read and its parity frame fails to encode the surrogate. |
-| `DIV-NONUTF8-PATH-STR` (D-007) | `rt1-main-raw-archive-name` | Python's ASCII JSON writer escapes native surrogate code points. Rust represents those path bytes with the existing literal surrogate escape spelling. |
+| `DIV-NONUTF8-PATH-STR` (D-007) | `rt1-main-raw-archive-name`, `rt1-main-raw-name-order` | Python's ASCII JSON writer escapes native surrogate code points. Rust represents those path bytes with the existing literal surrogate escape spelling. Archive, `.removing` and `read_errors` order is by code point, as Python sorts the surrogate-escaped `str`, and `raw-name-order` pins it. |
+| `DIV-RT1-NONUTF8-TEXT` (D-007) | `rt1-main-raw-name-text` | In text mode, Python raises `UnicodeEncodeError` (exit 1) under a UTF-8 locale and writes the raw byte under the C locale; Rust prints the literal escape text and exits 0, because the crate does not model the locale's stdout encoding. |
 | `DIV-NONUTF8-ARGV` (D-007) | `rt1-cli-nonutf8-help` | Rust refuses the non-UTF-8 argument before parsing. Python prints help. |
 | `DIV-RT1-PLATFORM` (D-020) | `rt1-report-unsupported-rust` | On other capable Unix targets Python can proceed while Rust refuses; the fixture simulates the Rust gate. |
 | `DIV-RT1-PROCFS` (D-020) | `rt1-report-missing-proc` | Without procfs, Python walks the descriptor directly; Rust records an unreadable walk error. The fixture simulates the missing descriptor path. |
@@ -88,7 +89,7 @@ Python result and the expected Rust result.
 
 ## Evidence
 
-- 174 cases, including 170 function cases and four executable cases. The
+- 181 cases, including 174 function cases and seven executable cases. The
   synthetic archive timestamps pin Python 3.14 range errors and a rounded day boundary. The
   same-name walk fixtures inject sorted directory iteration on both sides to pin
   the order-dependent diagnostic paths. Production retains filesystem order.
@@ -105,6 +106,9 @@ Python result and the expected Rust result.
   approval and family classification, Git output, sorting and PR state,
   recent retention, TTL and age, opening a symlink root, requiring a directory root, stat without following links, unavailable descriptor paths, filtering file types, output and
   argument bounds.
+  The mutations predate the review fix round and do not cover its items (the
+  glued `-h<rest>` rule, code-point name order, the root-vanish walk path).
+  `mutants.py` rewrites tracked source in place, so run it on a scratch copy.
 - `cargo fmt --all --check`, clippy with warnings denied, both workflow-core
   test configurations, the parity layout checks and the coverage ledger pass.
 
