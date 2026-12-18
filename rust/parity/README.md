@@ -191,7 +191,8 @@ changes land.
    entries select the affected cases for live parity. A source change
    selects all cases stamped under either source. Remove an old stamp when
    changing or deleting a stamped case. A re-recorded case gets a new stamp
-   after the next full green main run.
+   after the next full green main run. Removing the last stamp also resets
+   `source` to null.
 
 CI runs every case live when a scheduled or explicit full main audit newer
 than the stamped source fails, or when the Actions audit lookup is unavailable.
