@@ -1,0 +1,37 @@
+{
+  "id": "a2d-argv-record-attribution-bad",
+  "kind": "cli",
+  "description": "the implementation stage's REVISE commit takes attribution lines in shape",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "review",
+      "record-local",
+      "--stage",
+      "implementation",
+      "--verdict-file",
+      ".ai-review/verdict.md",
+      "--attribution",
+      "Co-Authored-By X"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "review",
+      "record-local",
+      "--stage",
+      "implementation",
+      "--verdict-file",
+      ".ai-review/verdict.md",
+      "--attribution",
+      "Co-Authored-By X"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
