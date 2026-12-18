@@ -275,6 +275,10 @@ class AdapterSelectionTest(unittest.TestCase):
 
     def test_aliased_getattr_and_attrgetter_fail_closed(self):
         cases = (
+            ("from operator import attrgetter as ag\nf = ag(name)\n", "import(alias attrgetter)"),
+            ("import operator as op\nf = op.attrgetter(name)\n", "import(alias operator)"),
+            ("import builtins as b\nvalue = b.getattr(sys, name)\n", "import(alias builtins)"),
+            ("from builtins import getattr as g\nvalue = g(sys, name)\n", "import(alias getattr)"),
             ("import builtins\nvalue = builtins.getattr(obj, name)\n", "getattr(computed)"),
             ("getattr\n", "getattr(alias)"),
             ("g = getattr\n", "getattr(alias)"),
@@ -294,6 +298,7 @@ class AdapterSelectionTest(unittest.TestCase):
 
         followed = (
             ("import builtins\nvalue = builtins.getattr(obj, 'name')\n", {"builtins"}),
+            ("from builtins import getattr\nvalue = getattr(obj, 'name')\n", {"builtins"}),
             ("import operator\nf = operator.attrgetter('name', 'child.value')\n", {"operator"}),
             ("from operator import attrgetter\nf = attrgetter('name')\n", {"operator"}),
         )

@@ -1833,7 +1833,10 @@ def _dynamic_uses(tree, module):
     found = set()
     parents = {c: n for n in ast.walk(tree) for c in ast.iter_child_nodes(n)}
     for node in ast.walk(tree):
-        if isinstance(node, ast.Attribute) and node.attr == "modules":
+        renamed = [label for label in _renamed_imports(node) if label]
+        if renamed:
+            found.update(renamed)
+        elif isinstance(node, ast.Attribute) and node.attr == "modules":
             # `sys.modules["other"]` / `.get("other")` reach another module, not this one's names.
             key = _modules_key(node, parents)
             # Any component, not only the first: `adapters.parity_wrappers` is this module too.
@@ -2107,6 +2110,27 @@ def _attrgetter_alias(node, parents):
             isinstance(node.value, ast.Name) and node.value.id == "operator" and
             not (isinstance(parents.get(node), ast.Call) and parents[node].func is node))
 
+
+def _renamed_import(alias, module=None):
+    """Return a dynamic-use label for renamed getattr/attrgetter imports."""
+    if module is None:
+        if alias.name in ("builtins", "operator") and alias.asname and alias.asname != alias.name:
+            return "import(alias %s)" % alias.name
+    elif ((module == "builtins" and alias.name == "getattr") or
+          (module == "operator" and alias.name == "attrgetter")):
+        if alias.asname and alias.asname != alias.name:
+            return "import(alias %s)" % alias.name
+    return None
+
+
+def _renamed_imports(node):
+    if isinstance(node, ast.Import):
+        return [_renamed_import(alias) for alias in node.names]
+    if isinstance(node, ast.ImportFrom):
+        return [_renamed_import(alias, node.module) for alias in node.names]
+    return []
+
+
 def _modules_key(node, parents):
     """The constant str key an `<x>.modules` attribute `node` is used with, or None.
 
@@ -2142,7 +2166,9 @@ def adapter_imports(sources):
         names = set()
         parents = {c: n for n in ast.walk(tree) for c in ast.iter_child_nodes(n)}
         for node in ast.walk(tree):
-            if isinstance(node, ast.Attribute) and node.attr == "modules":
+            if any(_renamed_imports(node)):
+                return None
+            elif isinstance(node, ast.Attribute) and node.attr == "modules":
                 key = _modules_key(node, parents)
                 if key is None:
                     return None
