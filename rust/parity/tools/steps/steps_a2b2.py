@@ -371,6 +371,9 @@ def plan_transaction(ctx, policy):
 
 
 def gate_approve(ctx):
+    if ctx.opts[STAGE] == "implementation":  # slice A2d
+        import steps_a2d
+        return steps_a2d.gate_approve(ctx)
     return plan_transaction(ctx, policy=False)
 
 
@@ -412,7 +415,8 @@ def gate_takeover(ctx):
 
 ATTR = "--attribution"
 STEPS = (
-    Step("gate", "approve", {ITEM: Opt(True), STAGE: Opt(True, choices=("plan",)), "--confirmation": Opt(True),
+    Step("gate", "approve", {ITEM: Opt(True), STAGE: Opt(True, choices=("plan", "implementation")),
+                             "--confirmation": Opt(True),
                              ATTR: Opt(repeat=True)}, gate_approve),
     Step("gate", "evidence", {ITEM: Opt()}, gate_evidence),
     Step("gate", "takeover", {ITEM: Opt(True), "--authorization": Opt(True), "--guard-release": Opt()},
