@@ -1,0 +1,20 @@
+{
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_retention.py",
+      "remove",
+      "Bad"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-retention-cli",
+      "remove",
+      "Bad"
+    ]
+  },
+  "id": "rt3-exec-remove-invalid-id",
+  "description": "remove invalid id",
+  "cwd_tree": true,
+  "env": {}
+}

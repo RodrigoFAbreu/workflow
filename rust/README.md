@@ -24,8 +24,10 @@ changed plus their dependents (everything when a workspace file changes);
 the workflow runs `cargo fmt`, `cargo clippy` and `cargo test` for them, then
 `cargo deny` and `cargo audit`; side by side, it builds the parity shim once and
 runs parity in two duration-weighted shards. The shards run `check` on the
-full corpus and live `both` on untrusted or PR-touched cases. The weekly main
-audit and a `force_full` dispatch run both commands over the whole corpus.
+full corpus. PRs select live `both` by changed case directories. Main pushes
+select it by the broader diff, recording stamps and shard fingerprints. The
+weekly main audit and `force_full` dispatches run both commands over the
+whole corpus, including the dispatch for the integrated merge-queue candidate.
 See [Trusted recordings and live runs](parity/README.md#trusted-recordings-and-live-runs).
 Run the Rust tests locally with `cd rust && cargo test --locked`.
 
