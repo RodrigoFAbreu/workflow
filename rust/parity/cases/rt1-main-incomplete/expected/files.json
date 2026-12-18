@@ -1,0 +1,69 @@
+{
+  "deleted": [],
+  "entries": {
+    ".ai-review": {
+      "type": "dir"
+    },
+    ".ai-review/new-a": {
+      "type": "dir"
+    },
+    ".ai-review/new-a/x": {
+      "exec": false,
+      "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437",
+      "type": "file"
+    },
+    ".ai-review/new-file": {
+      "exec": false,
+      "sha256": "0312705d12479262765ae80769daa499876d5e6b1e471610404ed5d56822d4dc",
+      "type": "file"
+    },
+    ".ai-review/new-link": {
+      "target": "old",
+      "type": "symlink"
+    },
+    ".ai-review/old": {
+      "type": "dir"
+    },
+    ".ai-review/old/dangling": {
+      "target": "absent",
+      "type": "symlink"
+    },
+    ".ai-review/old/file-link": {
+      "target": "plain",
+      "type": "symlink"
+    },
+    ".ai-review/old/plain": {
+      "exec": false,
+      "sha256": "3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3",
+      "type": "file"
+    },
+    ".ai-review/old/sub": {
+      "mode": "0o0",
+      "type": "dir",
+      "unreadable": true
+    },
+    ".ai-review/old/sub-link": {
+      "target": "sub",
+      "type": "symlink"
+    },
+    "archives": {
+      "type": "dir"
+    },
+    "archives/project": {
+      "mode": "0o0",
+      "type": "dir",
+      "unreadable": true
+    },
+    "docs": {
+      "type": "dir"
+    },
+    "docs/ai-workflow": {
+      "type": "dir"
+    },
+    "docs/ai-workflow/WORKFLOW_STATE.json": {
+      "exec": false,
+      "sha256": "ae4f815c427064e29488fe4b4624bf48ccb55e8f199821aed1d0f8ad968ec2d8",
+      "type": "file"
+    }
+  }
+}

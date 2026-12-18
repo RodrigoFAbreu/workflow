@@ -1,0 +1,18 @@
+{
+  "id": "rt1-cli-no-command",
+  "kind": "cli",
+  "description": "no-command",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "-I",
+      "{WF}/scripts/workflow_retention.py"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-retention-cli"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

@@ -29,3 +29,28 @@ and release B through the launcher. The Controller's private runs set
 `WORKFLOW_PRIVATE_EXECUTABLE`, and the Manager runs the scripts from the target
 root, so both select the same release either way. The test
 `test_explicit_root_wins_over_launcher_directory` pins this choice.
+
+## State and fingerprint
+
+The inactive state and fingerprint main blocks select `scripts/workflow` under
+Git's worktree top level for the invocation directory, falling back to the
+current directory when Git cannot supply a top level. The private executable
+handoff takes precedence. An execution failure prints one path and reason on
+stderr, produces no stdout, and exits 1.
+
+Python runs the invoked script's own code. The cutover block runs
+`<Git top level or cwd>/scripts/workflow`. For example, `--help` from a
+directory outside any Git repository without a `scripts/workflow` prints usage
+under Python but exits 1 through the launcher.
+
+At cutover the full Python modules remain available for in-process imports,
+including the Controller's functions, signatures, constants and source literals;
+only their main blocks change. Git is not consulted when the private handoff is
+set.
+
+`python3 -I scripts/workflow_state.py` fails with `ModuleNotFoundError` before
+any main block runs, because the module imports `workflow_fingerprint` from its
+own directory and isolated mode leaves that directory off `sys.path`. The frozen
+script behaves the same, and the cutover leaves the module body unchanged. The
+`-I` tests therefore put the copied directory on `sys.path` before running the
+module.

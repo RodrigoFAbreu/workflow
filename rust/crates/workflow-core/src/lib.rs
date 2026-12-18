@@ -116,6 +116,8 @@ pub mod pyconst;
 pub mod pyfmt;
 pub mod pyjson;
 pub mod pytables;
+pub mod retention;
+pub mod retention_rt1_ops;
 pub mod state_io;
 pub mod state_io_ops;
 pub mod state_reader;
@@ -123,6 +125,8 @@ pub mod step_a2a;
 pub mod step_a2b;
 pub mod step_a2b2;
 pub mod step_a2bii;
+pub mod step_a2c;
+pub mod step_a2e;
 pub mod step_cli;
 pub mod step_txn;
 #[allow(unsafe_code)]

@@ -1,0 +1,57 @@
+{
+  "id": "a2c-start-resolution-conflict",
+  "kind": "cli",
+  "description": "start resolution conflict",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "mkdir -p .git/ai-workflow/checkpoint-claims && cat > .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.amendment.json <<EOF\n{\"schema_version\": 1, \"work_item_id\": \"w1\", \"amendment_seq\": 1, \"status\": \"RESOLVED\", \"amendment_base_commit\": null, \"requester_worktree_root\": null, \"requester_worktree_git_dir\": null, \"requester_branch\": null, \"state_revision\": 1, \"requested_at\": \"2026-01-01T00:00:00Z\", \"request_projection_sha256\": \"55aac55411d2e31bdbdc06b286f059d09bc2a7a0cf4f4df8f5f856988c8215a8\", \"resolved_at_plan_revision\": 3, \"resolved_commit\": \"abc\", \"resolution_projection_sha256\": \"a1db7140c46adef3b79047340020c9b2163671a196635c5025d2727ee7ca62cf\", \"resolution_reservation\": null, \"previous\": null}\nEOF\n\"$@\"; s=$?; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git diff-tree --no-commit-id --name-status -r HEAD; git status --porcelain=v1 --untracked-files=no; } > .a2c-git; if test -f .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json; then cp .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json .a2c-claim; fi; exit $s",
+      "sh",
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "checkpoint",
+      "start",
+      "--work-item",
+      "w1"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "mkdir -p .git/ai-workflow/checkpoint-claims && cat > .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.amendment.json <<EOF\n{\"schema_version\": 1, \"work_item_id\": \"w1\", \"amendment_seq\": 1, \"status\": \"RESOLVED\", \"amendment_base_commit\": null, \"requester_worktree_root\": null, \"requester_worktree_git_dir\": null, \"requester_branch\": null, \"state_revision\": 1, \"requested_at\": \"2026-01-01T00:00:00Z\", \"request_projection_sha256\": \"55aac55411d2e31bdbdc06b286f059d09bc2a7a0cf4f4df8f5f856988c8215a8\", \"resolved_at_plan_revision\": 3, \"resolved_commit\": \"abc\", \"resolution_projection_sha256\": \"a1db7140c46adef3b79047340020c9b2163671a196635c5025d2727ee7ca62cf\", \"resolution_reservation\": null, \"previous\": null}\nEOF\n\"$@\"; s=$?; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git diff-tree --no-commit-id --name-status -r HEAD; git status --porcelain=v1 --untracked-files=no; } > .a2c-git; if test -f .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json; then cp .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json .a2c-claim; fi; exit $s",
+      "sh",
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "checkpoint",
+      "start",
+      "--work-item",
+      "w1"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "file:.ai-review/runtime/WORKTREE_IDENTITY.json:re:.*"
+    }
+  ],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {},\n      \"current_checkpoint_id\": null,\n      \"state_revision\": 1,\n      \"amendment_history\": [\n        {\n          \"requested_at\": \"2026-01-01T00:00:00Z\",\n          \"reason\": \"other\",\n          \"resolved_at_plan_revision\": 3,\n          \"reconciliation_outcome\": \"ok\",\n          \"resolved_review_content_id\": \"rc1\"\n        }\n      ],\n      \"amendment_base_commit\": null\n    }\n  }\n}\n",
+          ".workflow-manager/installation.json": "{\n  \"workflow_version\": \"2.29.18\"\n}\n",
+          "a.txt": "a",
+          "docs/ai-workflow/registry/w1-registry.json": "{\"checkpoints\":[{\"id\":\"CP1\"}]}\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

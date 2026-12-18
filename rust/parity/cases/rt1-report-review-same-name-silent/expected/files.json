@@ -1,0 +1,42 @@
+{
+  "deleted": [],
+  "entries": {
+    ".ai-review": {
+      "type": "dir"
+    },
+    ".ai-review/old": {
+      "type": "dir"
+    },
+    ".ai-review/old/a-branch": {
+      "type": "dir"
+    },
+    ".ai-review/old/a-branch/z-blocked": {
+      "target": "../y-target",
+      "type": "symlink"
+    },
+    ".ai-review/old/y-target": {
+      "type": "dir"
+    },
+    ".ai-review/old/y-target/evidence": {
+      "exec": false,
+      "sha256": "aaa8d3c8d74ad3e8f6b1772aa9c7e0eaa528cb42fc93599ce2f125b00d4c424c",
+      "type": "file"
+    },
+    ".ai-review/old/z-blocked": {
+      "mode": "0o0",
+      "type": "dir",
+      "unreadable": true
+    },
+    "docs": {
+      "type": "dir"
+    },
+    "docs/ai-workflow": {
+      "type": "dir"
+    },
+    "docs/ai-workflow/WORKFLOW_STATE.json": {
+      "exec": false,
+      "sha256": "c665d44bef1a70538b2cbe677257f9564e6a18d2050827e0ded7d9c5b773b653",
+      "type": "file"
+    }
+  }
+}

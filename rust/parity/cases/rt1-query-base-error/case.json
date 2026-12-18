@@ -1,0 +1,28 @@
+{
+  "id": "rt1-query-base-error",
+  "kind": "function",
+  "description": "base-error",
+  "function": {
+    "python": "parity_wrappers.rt1_query",
+    "rust_op": "rt1.query",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  ],
+  "kwargs": {
+    "settings": {
+      "pulls": {
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+          "error": "ForgeError"
+        }
+      }
+    }
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
