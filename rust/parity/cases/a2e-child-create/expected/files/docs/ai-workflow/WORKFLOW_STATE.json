@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "active_work_item_id": "wi",
+  "work_items": {
+    "wi": {
+      "work_item_id": "wi",
+      "work_item_type": "process",
+      "work_item_kind": "process",
+      "phase": "AWAITING_FUNCTIONAL_REVIEW",
+      "governing_workflow_version": "2.2",
+      "feedback_layout": "scoped",
+      "base_commit": "a842c20107bd80d2d038883de54b7e73477d2efc",
+      "implementation_revision": 1,
+      "state_revision": 3,
+      "technical_approval": {
+        "status": "CURRENT"
+      }
+    },
+    "wi-remediation-1": {
+      "work_item_type": "process",
+      "work_item_kind": "process",
+      "work_item_id": "wi-remediation-1",
+      "parent_work_item_id": "wi",
+      "plan_path": "docs/new-plan.md",
+      "registry_path": "docs/ai-workflow/registry/wi-remediation-1-registry.json",
+      "mapping_path": null,
+      "governing_workflow_version": "2.2",
+      "phase": "PLANNING",
+      "plan_revision": 1,
+      "implementation_revision": null,
+      "functional_review_round": null,
+      "base_commit": "d2ee4f9f37543c3e0b534cd30b2257e92e24ab1a",
+      "reviewed_implementation_head": null,
+      "current_checkpoint_id": null,
+      "last_completed_checkpoint_id": null,
+      "checkpoints": {},
+      "current_bundle_id": null,
+      "plan_approval": null,
+      "technical_approval": null,
+      "technical_review_block_pins": [],
+      "plan_review_stages": null,
+      "functional_acceptance_status": null,
+      "blocking_decisions": [],
+      "review_round_counts": {
+        "plan": {
+          "local": 0,
+          "external": 0
+        },
+        "implementation": {
+          "local": 0,
+          "external": 0
+        }
+      },
+      "state_revision": 1,
+      "last_transition": "2026-12-12T00:00:00Z",
+      "feedback_layout": "scoped"
+    }
+  }
+}
