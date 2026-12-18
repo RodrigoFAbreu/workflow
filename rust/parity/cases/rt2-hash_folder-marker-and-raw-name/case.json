@@ -1,0 +1,28 @@
+{
+  "id": "rt2-hash_folder-marker-and-raw-name",
+  "kind": "function",
+  "description": "marker-and-raw-name",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "function": {
+    "python": "parity_wrappers.rt2_hash_folder",
+    "rust_op": "rt2.hash_folder",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "hard": [
+        [
+          {
+            "hex": "6974656d2ff3b08080f3b087bfff"
+          },
+          "item/target"
+        ]
+      ],
+      "raw_refusal": true
+    }
+  ]
+}

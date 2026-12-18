@@ -1,0 +1,5 @@
+#!/bin/sh
+[ "$*" = "-q -T1 -c" ] || exit 77
+printf " closed  \n" >&2
+exec 0<&-
+exit 9

@@ -1,0 +1,25 @@
+{
+  "id": "rt2-differences-mismatch-single",
+  "kind": "function",
+  "description": "mismatch-single",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "function": {
+    "python": "parity_wrappers.rt2_differences",
+    "rust_op": "rt2.differences",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [],
+    [
+      {
+        "kind": "dir"
+      }
+    ],
+    false,
+    "archive.zst"
+  ]
+}
