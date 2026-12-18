@@ -1841,6 +1841,8 @@ def _dynamic_uses(tree, module):
                 found.add(".modules")
         elif _getattr_modules(node):
             found.add("getattr(.modules)")
+        elif _getattr_computed(node):
+            found.add("getattr(computed)")
         elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
             if node.func.id in _DYNAMIC_CALLS or (node.func.id in _SCOPE_CALLS and not node.args):
                 found.add(node.func.id + "()")
@@ -2055,6 +2057,13 @@ def _getattr_modules(node):
             and len(node.args) >= 2 and isinstance(node.args[1], ast.Constant) and node.args[1].value == "modules")
 
 
+
+def _getattr_computed(node):
+    """Whether `getattr` has an unknown attribute name or unpacked arguments."""
+    return (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "getattr"
+            and (any(isinstance(arg, ast.Starred) for arg in node.args) or len(node.args) < 2
+                 or not (isinstance(node.args[1], ast.Constant) and isinstance(node.args[1].value, str))))
+
 def _modules_key(node, parents):
     """The constant str key an `<x>.modules` attribute `node` is used with, or None.
 
@@ -2095,7 +2104,7 @@ def adapter_imports(sources):
                 if key is None:
                     return None
                 names.add(key.split(".")[0])
-            elif _getattr_modules(node):
+            elif _getattr_modules(node) or _getattr_computed(node):
                 return None
             elif isinstance(node, ast.Import):
                 names |= {a.name.split(".")[0] for a in node.names}

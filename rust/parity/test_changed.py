@@ -260,6 +260,19 @@ class AdapterSelectionTest(unittest.TestCase):
             with self.subTest(src=src):
                 self.assertIsNone(parity.adapter_imports({"parity_wrappers": src}))
 
+    def test_computed_getattr_fails_closed_in_both_analyses(self):
+        for call in ("getattr(sys, name)", "getattr(sys, f'{name}')",
+                     "getattr(sys, attribute())", "getattr(*args)",
+                     "getattr(sys, 'other', *args)", "getattr(sys)", "getattr()",
+                     "getattr(sys, 42)"):
+            with self.subTest(call=call):
+                src = "import sys\nvalue = %s\n" % call
+                self.assertIsNone(parity.adapter_imports({"w": src}))
+                self.assertIn("getattr(computed)", parity._dynamic_uses(ast.parse(src), "w"))
+        src = "import sys\nvalue = getattr(sys, 'other')\n"
+        self.assertEqual(parity.adapter_imports({"w": src}), {"w": {"sys"}})
+        self.assertEqual(parity._dynamic_uses(ast.parse(src), "w"), [])
+
     def test_any_other_change_selects_every_case_of_the_module(self):
         self.assertEqual(self.select("parity_wrappers.py", BASE, BASE + "\nws.x = 1\n"), {"c-a", "c-b1", "c-b2", "c-fp"})
         self.assertEqual(self.select("other_wrappers.py", "", "def f():\n    pass\n"), {"c-o"})
