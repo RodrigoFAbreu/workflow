@@ -75,7 +75,7 @@ fn open_walk_dir(parent: &File, name: &OsStr, top: bool) -> io::Result<Option<Fi
     Ok(((opened.dev(), opened.ino()) == (listed.dev(), listed.ino())).then_some(fd))
 }
 
-fn kind_of(stat: &Metadata) -> Option<Kind> {
+pub(crate) fn kind_of(stat: &Metadata) -> Option<Kind> {
     if stat.is_dir() {
         Some(Kind::Directory)
     } else if stat.is_file() {
@@ -111,7 +111,12 @@ pub(crate) fn tarinfo<'a>(name: &'a [u8], record: &'a Record) -> TarInfo<'a> {
     }
 }
 
-fn record(path: Vec<u8>, kind: Kind, stat: &Metadata, target: Option<Vec<u8>>) -> Record {
+pub(crate) fn record(
+    path: Vec<u8>,
+    kind: Kind,
+    stat: &Metadata,
+    target: Option<Vec<u8>>,
+) -> Record {
     Record {
         path,
         kind,
@@ -160,19 +165,17 @@ struct Walker<'a, W> {
     item: &'a [u8],
     tar: Option<&'a mut TarWriter<W>>,
     records: Vec<Record>,
+    command: &'static str,
+    stat_only: bool,
 }
 
 impl<W: Write> Walker<'_, W> {
     fn command(&self) -> &'static str {
-        if self.tar.is_some() {
-            "archive"
-        } else {
-            "remove"
-        }
+        self.command
     }
 
     fn leave_step(&self) -> &'static str {
-        if self.tar.is_some() {
+        if self.command == "archive" {
             "leave the item unarchived"
         } else {
             "leave the review folder where it is"
@@ -343,6 +346,8 @@ impl<W: Write> Walker<'_, W> {
             if kind == Kind::Symlink {
                 let target = read_target(dir, &name, &path)?;
                 self.add(record(path, kind, &stat, Some(target)))?;
+            } else if self.stat_only {
+                self.add(record(path, kind, &stat, None))?;
             } else {
                 self.file(dir, &name, path, &stat)?;
             }
@@ -363,6 +368,21 @@ pub(super) fn walk<W: Write>(
     item: &OsStr,
     tar: Option<&mut TarWriter<W>>,
 ) -> Result<Vec<Record>, Error> {
+    let command = if tar.is_some() { "archive" } else { "remove" };
+    walk_records(root, item, tar, command, false)
+}
+
+pub(crate) fn scan(root: &File, item: &OsStr, command: &'static str) -> Result<Vec<Record>, Error> {
+    walk_records::<io::Sink>(root, item, None, command, true)
+}
+
+fn walk_records<W: Write>(
+    root: &File,
+    item: &OsStr,
+    tar: Option<&mut TarWriter<W>>,
+    command: &'static str,
+    stat_only: bool,
+) -> Result<Vec<Record>, Error> {
     let meta = child_path(root, item)
         .and_then(fs::symlink_metadata)
         .map_err(|err| {
@@ -379,6 +399,8 @@ pub(super) fn walk<W: Write>(
         item: item.as_bytes(),
         tar,
         records: Vec::new(),
+        command,
+        stat_only,
     };
     let dir = open_walk_dir(root, item, true)
         .map_err(|error| walker.walk_error(item.as_bytes(), &error))?
@@ -470,6 +492,8 @@ mod tests {
             let mut walker = Walker {
                 item: b"item",
                 records: Vec::new(),
+                command: if tar.is_some() { "archive" } else { "remove" },
+                stat_only: false,
                 tar,
             };
             let error = walker
