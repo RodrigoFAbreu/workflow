@@ -1,0 +1,29 @@
+{
+  "id": "rt2-pack-trailer-record-boundary",
+  "kind": "function",
+  "description": "trailer-record-boundary",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "function": {
+    "python": "parity_wrappers.rt2_pack",
+    "rust_op": "rt2.pack",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "stamp": [
+        [
+          "item",
+          "1700000000.123456789"
+        ],
+        [
+          "item/a",
+          "1700000000.123456789"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "rt2-pack-empty",
+  "kind": "function",
+  "description": "empty",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "function": {
+    "python": "parity_wrappers.rt2_pack",
+    "rust_op": "rt2.pack",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "dirs": [
+        "item"
+      ],
+      "stamp": [
+        [
+          "item",
+          "1700000000.123456789"
+        ]
+      ],
+      "mode": [
+        [
+          "item",
+          489
+        ]
+      ]
+    }
+  ]
+}

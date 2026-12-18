@@ -1,0 +1,23 @@
+{
+  "id": "rt2-pack_to-real-pipe",
+  "kind": "cli",
+  "description": "real-pipe",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/py_call.py",
+      "--path",
+      "{WF}/scripts",
+      "--path",
+      "{PARITY}/adapters",
+      "parity_wrappers.rt2_pack_to"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"rt2.pack_to\", \"args\": [{\"links\": [[\"item/dir-link\", \"sub\"], [{\"hex\": \"6974656d2f6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e\"}, {\"hex\": \"fe\"}], [\"item/broken\", \"missing\"]], \"stamp\": [[\"item\", \"-0.5\"], [\"item/sub\", \"-0.5\"], [\"item/z\", \"-0.5\"], [\"item/sub/a\", \"-0.5\"], [{\"hex\": \"6974656d2fff\"}, \"-0.5\"], [\"item/\\u00e9\", \"-0.5\"], [\"item/dir-link\", \"-0.5\"], [{\"hex\": \"6974656d2f6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e\"}, \"-0.5\"], [\"item/broken\", \"-0.5\"]], \"mode\": [[\"item/z\", 2537], [\"item/sub\", 1517]]}]}"
+}
