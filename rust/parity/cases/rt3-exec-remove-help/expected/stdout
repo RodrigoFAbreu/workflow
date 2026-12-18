@@ -1,0 +1,14 @@
+usage: workflow_retention.py remove [-h] [--apply] [--json]
+                                    [--archive-root ARCHIVE_ROOT]
+                                    [--repo-root REPO_ROOT]
+                                    work_item_id
+
+positional arguments:
+  work_item_id
+
+options:
+  -h, --help            show this help message and exit
+  --apply               verify against the archive, then remove the folder
+  --json                print one JSON object
+  --archive-root ARCHIVE_ROOT
+  --repo-root REPO_ROOT

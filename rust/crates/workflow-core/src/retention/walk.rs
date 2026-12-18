@@ -41,7 +41,7 @@ pub(crate) fn fixture_controls(sorted: bool, missing_proc: bool) -> FixtureContr
     FixtureControls(FIXTURE.replace((sorted, missing_proc)))
 }
 
-fn fd_path(dir: &File) -> PathBuf {
+pub(super) fn fd_path(dir: &File) -> PathBuf {
     if FIXTURE.get().1 {
         PathBuf::from("/proc/self/fd/-1")
     } else {
@@ -49,12 +49,19 @@ fn fd_path(dir: &File) -> PathBuf {
     }
 }
 
-fn child_path(dir: &Path, name: &OsStr) -> io::Result<PathBuf> {
+pub(super) fn child_path(dir: &Path, name: &OsStr) -> io::Result<PathBuf> {
     let bytes = name.as_bytes();
     if matches!(bytes, b"" | b"." | b"..") || bytes.contains(&b'/') || bytes.contains(&0) {
         return Err(io::Error::from_raw_os_error(22)); // EINVAL
     }
     Ok(dir.join(name))
+}
+
+pub(super) fn open_directory(path: &Path) -> io::Result<File> {
+    OpenOptions::new()
+        .read(true)
+        .custom_flags(O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
+        .open(path)
 }
 
 fn open_at(dir: &Path, name: &OsStr) -> io::Result<File> {
