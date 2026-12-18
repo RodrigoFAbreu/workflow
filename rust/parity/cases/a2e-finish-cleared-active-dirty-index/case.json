@@ -1,0 +1,63 @@
+{
+  "id": "a2e-finish-cleared-active-dirty-index",
+  "kind": "cli",
+  "description": "A conflicting staged state survives the refusal",
+  "cwd_tree": false,
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "export TMPDIR=\"${PWD%/*}\"; \"$@\" > .git/a2e-out 2> .git/a2e-err; s=$?; sed \"s#$PWD#<CWD>#g\" .git/a2e-out; sed \"s#$PWD#<CWD>#g\" .git/a2e-err >&2; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git status --porcelain=v1 --untracked-files=no; git ls-files --stage; } > .a2a-git; exit $s",
+      "sh",
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "accept",
+      "finish",
+      "--work-item",
+      "wi"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "export TMPDIR=\"${PWD%/*}\"; \"$@\" > .git/a2e-out 2> .git/a2e-err; s=$?; sed \"s#$PWD#<CWD>#g\" .git/a2e-out; sed \"s#$PWD#<CWD>#g\" .git/a2e-err >&2; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git status --porcelain=v1 --untracked-files=no; git ls-files --stage; } > .a2a-git; exit $s",
+      "sh",
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "accept",
+      "finish",
+      "--work-item",
+      "wi"
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "base\n",
+        "files": {
+          "README.md": "Base\n",
+          "docs/ACTIVE_MILESTONE.md": "# Functional review checklist\n\n1. Run the tests.\n"
+        }
+      },
+      {
+        "id": "state",
+        "message": "record item\n",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"active_work_item_id\": \"wi\",\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_id\": \"wi\",\n      \"work_item_type\": \"process\",\n      \"work_item_kind\": \"process\",\n      \"phase\": \"AWAITING_FUNCTIONAL_REVIEW\",\n      \"governing_workflow_version\": \"2.2\",\n      \"feedback_layout\": \"scoped\",\n      \"base_commit\": \"a842c20107bd80d2d038883de54b7e73477d2efc\",\n      \"implementation_revision\": 1,\n      \"state_revision\": 3,\n      \"technical_approval\": {\n        \"status\": \"CURRENT\"\n      }\n    }\n  }\n}\n",
+          "docs/ai-workflow/WORKFLOW_CONFIG.json": "{\n  \"schema_version\": 1,\n  \"default_workflow_version\": \"2.2\",\n  \"supported_versions\": [\n    \"1\",\n    \"2.1\",\n    \"2.2\"\n  ]\n}\n"
+        }
+      }
+    ],
+    "unstaged": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"active_work_item_id\": null,\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_id\": \"wi\",\n      \"work_item_type\": \"process\",\n      \"work_item_kind\": \"process\",\n      \"phase\": \"MILESTONE_COMPLETE\",\n      \"governing_workflow_version\": \"2.2\",\n      \"feedback_layout\": \"scoped\",\n      \"base_commit\": \"a842c20107bd80d2d038883de54b7e73477d2efc\",\n      \"implementation_revision\": 1,\n      \"state_revision\": 3,\n      \"technical_approval\": {\n        \"status\": \"CURRENT\"\n      }\n    }\n  }\n}\n"
+    },
+    "staged": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"active_work_item_id\": \"wi\",\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_id\": \"wi\",\n      \"work_item_type\": \"process\",\n      \"work_item_kind\": \"process\",\n      \"phase\": \"AWAITING_FUNCTIONAL_REVIEW\",\n      \"governing_workflow_version\": \"2.2\",\n      \"feedback_layout\": \"scoped\",\n      \"base_commit\": \"a842c20107bd80d2d038883de54b7e73477d2efc\",\n      \"implementation_revision\": 1,\n      \"state_revision\": 3,\n      \"technical_approval\": {\n        \"status\": \"CURRENT\"\n      }\n    },\n    \"other\": {\n      \"phase\": \"PLANNING\"\n    }\n  }\n}\n"
+    }
+  }
+}

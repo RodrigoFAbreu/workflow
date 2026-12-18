@@ -105,7 +105,7 @@ Each index line holds the sha256 of the line before it. Runs of several targets 
 **A partial last row.** A writer killed inside a row (a row longer than the 8 KiB write buffer is written in pieces) leaves a last line without its newline, and abandon refuses the ledger. Cut only that incomplete final line, the bytes after the last newline, and nothing else:
 
 ```bash
-python3 -c 'import sys; p = sys.argv[1]; d = open(p, "rb").read(); open(p, "wb").write(d[:d.rfind(b"\n") + 1])' <ledger>
+python3 -P -c 'import sys; p = sys.argv[1]; d = open(p, "rb").read(); open(p, "wb").write(d[:d.rfind(b"\n") + 1])' <ledger>
 ```
 
 Never cut whole rows (for example `head -n <rows_before>` to "drop the failed run"): the run's complete rows are its evidence, and each DIFF among them must stay to be decided. A cut that removes a DIFF row whose directory exists is refused. The partial row itself has no directory (the directory is written after the row), so cutting it loses no recorded DIFF.
@@ -134,3 +134,113 @@ A decision is refused for: a row that is not a DIFF; a ledger the run index does
 ## Tests
 
 `python3 -m unittest rust/shadow/test_shadow.py` (stdlib, no network, no Rust build): the classifier on synthetic pairs (the abnormal results at every release, the raw release check, `older-release`, no automatic `python-version`), the ledger schema, the live-mode copy and its symlinks, the uncommitted flag, the clone snapshot, the write refusals, the state dir and ledger refused inside the target, the branch commits, `pin` with a stub cargo and the refused pins (including a stub that honours only `CARGO_TARGET_DIR`), an end-to-end run with stub front ends and its run index, the counted and evidence-only rows, the repository identity, the clock status (including the undecided DIFF before a reset), the decisions, their refusals and their row key, the run index checks, the interrupted run and its acknowledgement, the diffs directories against the DIFF rows (rows cut or deleted below them, a partial last row over 8 KiB, a last DIFF row without its directory), and `--expect-head` and its format.
+
+## S2a. Synthetic write replay
+
+`run-writes` generates synthetic invocations from real historical
+`WORKFLOW_STATE.json` snapshots and their Git checkouts. It uses S1's
+`--last` history selection and defaults to the changed and active items in
+each snapshot. Use `--items all` to probe every item. Replay of real
+invocations comes later, when the shadow phase captures them during lane use.
+
+| Operation | When generated | Synthetic input |
+|---|---|---|
+| `protocol record-external-result` with a plan or implementation verdict | The manual verdict row for the item's phase and governing version | An approval bound to the item's review fields. Missing review manifests and plan archives are synthesized in scratch. |
+| `protocol record-external-result` with functional evidence or a reported PR fact | An item with an implementation anchor and a supported governing version. The PR probe also requires a recognized origin. | A functional result for the anchor or an offline, empty PR query response for it. |
+| `state --satisfy-acceptance` | `AWAITING_FUNCTIONAL_REVIEW` or `AWAITING_USER_ACCEPTANCE` | Item ID. Forge queries are unavailable during replay. |
+| `state --write-findings-record`, `state --commit-gate-policy-floor` | `MILESTONE_COMPLETE` | Item ID and the checkout's committed inputs. |
+
+The history run used the latest 30 state commits each from workflow-manager,
+workflow-controller and the Workflow evidence repository. Supplemental runs
+used four P7 fixtures. Counts are rows that changed the checkout snapshot
+and rows that moved HEAD, respectively.
+
+| Operation | History tree changed / HEAD moved | Fixtures tree changed / HEAD moved |
+|---|---:|---:|
+| Functional evidence | 88 / 0 | 2 / 0 |
+| PR result | 88 / 0 | 0 / 0 |
+| Findings-record | 0 / 0 | 0 / 0 |
+| Gate-policy floor | 0 / 0 | 0 / 0 |
+| Plan review verdict | 0 / 0 | 2 / 0 |
+| Implementation review verdict | 0 / 0 | 1 / 0 |
+| Satisfy acceptance | 0 / 0 | 1 / 0 |
+
+Findings-record and gate-policy floor returned matching no-op results in
+history. The acceptance fixture returned a matching refusal.
+
+The probe inputs and run references are derived from the commit and the
+stored item. The runner preserves committed review inputs and state. Each
+probe starts from two independent scratch checkouts of the same commit, with
+identical synthesized inputs. The runner requires Linux Bubblewrap and Git and
+uses Bubblewrap to give both invocations the same absolute checkout path.
+For synthetic writes, the replay runs with a private HOME and namespace and does not trust the clone's Git configuration.
+It refuses with exit 2 if either dependency is missing or the trial call fails.
+A sandbox launch failure on a probe is a port error even when both sides fail.
+Both front ends get the same Git
+identity and dates. The Python side uses the verified
+`oracle.frozen_scripts()` tree and the FG3 traceback convention. The Rust
+side runs the unified `workflow` binary.
+
+```bash
+build_commit=$(git rev-parse HEAD)
+(cd rust && CARGO_BUILD_JOBS=4 cargo build --locked --bin workflow)
+PARITY_FROZEN_SCRIPTS=/path/to/verified/frozen/scripts \
+python3.14 -B rust/shadow/shadow.py run-writes --target /path/to/lane \
+  --rust rust/target/debug/workflow --build-commit "$build_commit" \
+  --scratch /path/to/scratch --state-dir /path/to/replay-state --last 30
+```
+
+The runner uses a locally provisioned oracle. See
+[Which Python tree](../../rust/parity/README.md#which-python-tree) for the
+release pin and cache. `--build-commit` is the caller's declaration of the
+source commit used for the build. The ledger records the actual binary hash.
+
+The comparison covers stdout, stderr, exit status, and every working-tree
+entry, including ignored files, deletions, symlink targets, and file modes.
+It compares Git HEAD and staged entries separately from the worktree.
+Matching refusals are passes. Scoped `utc-now` normalizers apply to the
+fields written by the selected operation when both values have the same
+format and each falls within its invocation's observed time window.
+The replay verifies any dependent state digest or Git commit before
+comparing its normalized form. A registered divergence must match a CLI
+pin's Python and Rust streams, exit codes, and asymmetric tree changes.
+Matching is fixture-exact: the whole-file bytes of each asymmetric path must
+match the recorded fixture. An unmatched registered divergence is reported as
+`port-error` (fails loud) and needs an S1 `decide` rerun decision.
+With a non-reference interpreter, `python-version` requires a matching
+rerun on CPython 3.14. The runner finds `python3.14` on PATH or uses
+`--reference-python`.
+
+Write rows use the S1 index and schema 3 with `mode: synthetic-write` and
+one additional `write` object:
+
+- `classification` is `pass`, `normalizer:<name>`, `defect:<id>`,
+  `python-version`, or `port-error`. The top-level `class` preserves S1's
+  raw result classes, including `DIFF` for explained differences.
+- `oracle_release` and `rust_binary_sha256` identify the two executables.
+- `inputs` lists paths and SHA-256 digests of synthesized files. The
+  `$TMPDIR/shadow-input` argument is expanded inside the scratch invocation.
+- `tree_before` and `tree_after` hash the raw checkout snapshots, Git HEAD and
+  index. `tree_after` contains a separate digest for each implementation.
+  These digests describe the writes, while `clone_changed` retains S1's
+  meaning of an unexpected write.
+- `head_moved` records whether Git HEAD changed on each side.
+- `case` records the divergence pin when matched. `reference` records
+  the confirming CPython version, comparison class, normalizer counts, exit
+  code, output digests and tree digest for a `python-version` result.
+
+Synthetic write rows never advance S1's clock; they are reported under evidence-only.
+The `summary` top-level counters include synthetic rows. The surface counters track clock evidence.
+Use a separate `--ledger` for synthetic runs to keep summaries tidy.
+`run-writes` exits 1 for a port error and 2 for a runner refusal. Its summary
+includes the states checked, states with no eligible probes, exit pairs, and
+write classifications. Under `write_operations`, a row counts toward
+`tree_changed` if either side's checkout snapshot digest changed and toward
+`head_moved` if either side moved HEAD. External-result counts are grouped
+by result kind.
+Generator, backlog and retention write replay belong to later slices.
+
+The shadow unit suite exercises independent scratch writes, a planted
+tree-only difference, and a divergence matched against both registered
+recordings. Verdict preparation and the real frozen front ends are covered only
+by replay runs, not by unit tests.
