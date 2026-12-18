@@ -290,7 +290,10 @@ def cmd_run_writes(shadow, args):
     source = shadow.HERE.parents[1]
     commit = shadow._git_read(source, "rev-parse", "--verify", args.build_commit + "^{commit}").stdout.decode().strip()
     constants = shadow._git_read(source, "show", f"{commit}:{shadow.RUST_CONSTANTS}").stdout.decode()
-    release = re.search(r'^pub const WORKFLOW_RELEASE: &str = "([^"]+)";', constants, re.M).group(1)
+    match = shadow.rust_release_match(constants)
+    if match is None:
+        raise ValueError(f"{shadow.RUST_CONSTANTS}: no WORKFLOW_RELEASE at {commit}")
+    release = match.group(1)
     build = {"commit": commit, "rust_release": release}
     scripts = frozen_scripts()
     python = shutil.which(args.python or "python3")
