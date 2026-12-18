@@ -420,7 +420,7 @@ fn select_finished(
         let shown = path_text(&root.join(".ai-review"));
         if errors
             .values()
-            .any(|why| matches!(why.as_str(), "symlink: not followed" | "not a directory"))
+            .any(|(_, why)| matches!(why.as_str(), "symlink: not followed" | "not a directory"))
         {
             return Err(refuse(
                 concat!("path_un", "safe"),
