@@ -197,6 +197,16 @@ fn detect_encoding(b: &[u8]) -> Detected {
 /// refused only when the text otherwise parses (DIV-LONE-SURROGATE): a decode
 /// error or a syntax error elsewhere is Python's own.
 pub fn loads_bytes(bytes: &[u8]) -> Result<Value, LoadsBytesError> {
+    loads_bytes_impl(bytes, false)
+}
+
+/// Read an object whose consumers use only its keys and string values.
+/// Floating-point and non-finite numbers are represented by null.
+pub(crate) fn loads_bytes_without_floats(bytes: &[u8]) -> Result<Value, LoadsBytesError> {
+    loads_bytes_impl(bytes, true)
+}
+
+fn loads_bytes_impl(bytes: &[u8], ignore_floats: bool) -> Result<Value, LoadsBytesError> {
     let (text, lone) = match detect_encoding(bytes) {
         Detected::Utf16 { skip, big_endian } => {
             crate::pyfmt::decode_utf16_surrogatepass(bytes, skip, big_endian)
@@ -208,7 +218,10 @@ pub fn loads_bytes(bytes: &[u8]) -> Result<Value, LoadsBytesError> {
         }
         Detected::Utf8 => decode_utf8_sig(bytes)?,
     };
-    let value = read(&text, false)
+    let mut parser = Parser::new(&text, false);
+    parser.ignore_floats = ignore_floats;
+    let value = parser
+        .run()
         .map_err(LoadsError::from)
         .map_err(LoadsBytesError::Loads)?;
     if lone {
@@ -290,6 +303,7 @@ struct Parser<'a> {
     text: &'a str,
     b: &'a [u8],
     check_bom: bool,
+    ignore_floats: bool,
     /// The first refusal of a value Python reads (reported if the scan ends cleanly).
     pending: Option<JsonError>,
 }
@@ -300,6 +314,7 @@ impl<'a> Parser<'a> {
             text,
             b: text.as_bytes(),
             check_bom,
+            ignore_floats: false,
             pending: None,
         }
     }
@@ -494,7 +509,9 @@ impl<'a> Parser<'a> {
     }
 
     fn non_finite(&mut self, token: &str) -> Value {
-        self.refuse(|_| JsonError::FloatRefused(token.to_string()));
+        if !self.ignore_floats {
+            self.refuse(|_| JsonError::FloatRefused(token.to_string()));
+        }
         Value::Null
     }
 
@@ -538,8 +555,7 @@ impl<'a> Parser<'a> {
         }
         let token = &self.text[start..i];
         if is_float {
-            self.refuse(|_| JsonError::FloatRefused(token.to_string()));
-            return Ok((Value::Null, i));
+            return Ok((self.non_finite(token), i));
         }
         let digits = int_end - start - usize::from(b[start] == b'-');
         if digits > MAX_INT_DIGITS {

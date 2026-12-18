@@ -1,0 +1,105 @@
+{
+  "kind": "function",
+  "function": {
+    "python": "parity_wrappers.rt3_main",
+    "rust_op": "rt3.main",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "argv": [
+        "prune",
+        "--repo-root",
+        "repo",
+        "--archive-root",
+        "archives",
+        "--apply",
+        "--json",
+        "history",
+        "old"
+      ],
+      "now": 1767225600000000,
+      "setup": [
+        {
+          "mtime": "archives/project/old.tar.zst",
+          "us": 1764547200000000
+        },
+        {
+          "mtime": "archives/project/history.tar.zst",
+          "us": 1764547200000000
+        },
+        {
+          "mtime": "archives/project/item.tar.zst",
+          "us": 1764547200000000
+        }
+      ],
+      "settings": {
+        "pulls": {
+          "0000000000000000000000000000000000000000": [
+            {
+              "state": "MERGED",
+              "headRefOid": "0000000000000000000000000000000000000000",
+              "number": 1,
+              "url": "https://example.invalid/pr/1"
+            }
+          ],
+          "0000000000000000000000000000000000000001": [
+            {
+              "state": "MERGED",
+              "headRefOid": "0000000000000000000000000000000000000001",
+              "number": 2,
+              "url": "https://example.invalid/pr/2"
+            }
+          ],
+          "0000000000000000000000000000000000000002": [
+            {
+              "state": "MERGED",
+              "headRefOid": "0000000000000000000000000000000000000002",
+              "number": 3,
+              "url": "https://example.invalid/pr/3"
+            }
+          ],
+          "0000000000000000000000000000000000000003": [
+            {
+              "state": "MERGED",
+              "headRefOid": "0000000000000000000000000000000000000003",
+              "number": 4,
+              "url": "https://example.invalid/pr/4"
+            }
+          ],
+          "0000000000000000000000000000000000000004": [
+            {
+              "state": "MERGED",
+              "headRefOid": "0000000000000000000000000000000000000004",
+              "number": 5,
+              "url": "https://example.invalid/pr/5"
+            }
+          ],
+          "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": [
+            {
+              "state": "OPEN",
+              "headRefOid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "number": 45
+            }
+          ],
+          "cccccccccccccccccccccccccccccccccccccccc": {
+            "error": "ForgeUnavailableError"
+          }
+        }
+      },
+      "zstd": "zstd",
+      "fault": {
+        "point": "prune.unlink",
+        "at": 2,
+        "errno": 5,
+        "actions": []
+      }
+    }
+  ],
+  "id": "rt3-prune-fault-prune-unlink-2",
+  "description": "fault prune unlink 2",
+  "cwd_tree": true,
+  "env": {}
+}
