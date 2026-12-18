@@ -1,0 +1,24 @@
+{
+  "id": "rt1-archive-denied",
+  "kind": "function",
+  "description": "denied",
+  "function": {
+    "python": "parity_wrappers.rt1_archive",
+    "rust_op": "rt1.archive",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "dir/file"
+  ],
+  "kwargs": {
+    "now": 1767225600000000
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    "dir": "0o000"
+  }
+}

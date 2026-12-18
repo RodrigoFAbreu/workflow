@@ -74,6 +74,32 @@ class TestStepCases(unittest.TestCase):
         credited = set().union(*steps.values()) - ledger.STEP_RECOMPOSED
         self.assertFalse(credited & ledger.STEP_RECOMPOSED)
 
+    def test_a_replaced_step_keeps_only_the_calls_of_a_definition_it_delegates_to(self):
+        def write(root, name, text):
+            with open(os.path.join(root, name), "w", encoding="utf-8") as fh:
+                fh.write(textwrap.dedent(text))
+
+        with tempfile.TemporaryDirectory() as root:
+            write(root, "steps_a.py", """
+                def old_run(ctx):
+                    ws.stale_call()
+                def other_run(ctx):
+                    ws.delegated_call()
+                S = [Step("n", "old", {}, old_run), Step("n", "other", {}, other_run)]
+                """)
+            write(root, "steps_b.py", """
+                from steps_a import other_run as inner
+                def new_old(ctx):
+                    ws.fresh_call()
+                def new_other(ctx):
+                    ws.fresh_call()
+                    return inner(ctx)
+                S = [Step("n", "old", {}, new_old), Step("n", "other", {}, new_other)]
+                """)
+            steps = ledger.step_functions(root)
+        self.assertEqual(steps[("n", "old")], {"fresh_call"})  # replaced, not delegated
+        self.assertEqual(steps[("n", "other")], {"fresh_call", "delegated_call"})
+
     def test_the_step_is_read_past_the_global_options(self):
         argv = ["sh", "-c", "x", "sh", "{PYTHON}", "{PARITY}/tools/steps/step.py",
                 "--now", "t", "--repo-root", ".", "gate", "check", "--stage", "plan"]

@@ -1,0 +1,20 @@
+{
+  "id": "rt1-load-lone-surrogate",
+  "kind": "function",
+  "description": "lone-surrogate",
+  "function": {
+    "python": "parity_wrappers.rt1_load",
+    "rust_op": "rt1.load",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "defect": "DIV-LONE-SURROGATE"
+}

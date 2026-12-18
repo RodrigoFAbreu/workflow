@@ -1,0 +1,28 @@
+{
+  "id": "rt1-query-unparseable",
+  "kind": "function",
+  "description": "unparseable",
+  "function": {
+    "python": "parity_wrappers.rt1_query",
+    "rust_op": "rt1.query",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  ],
+  "kwargs": {
+    "settings": {
+      "pulls": {
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+          "raw": "broken json"
+        }
+      }
+    }
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

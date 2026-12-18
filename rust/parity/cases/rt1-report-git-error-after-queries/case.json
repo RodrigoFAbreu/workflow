@@ -1,0 +1,38 @@
+{
+  "id": "rt1-report-git-error-after-queries",
+  "kind": "function",
+  "description": "git-error-after-queries",
+  "function": {
+    "python": "parity_wrappers.rt1_report",
+    "rust_op": "rt1.report",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "archives"
+  ],
+  "kwargs": {
+    "now": 1767225600000000,
+    "settings": {
+      "pulls": {
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": [
+          {
+            "state": "MERGED",
+            "headRefOid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "number": 1,
+            "url": "https://example.invalid/pr/1"
+          }
+        ]
+      },
+      "tracked": {
+        "status": 1,
+        "stderr": " index \n"
+      }
+    }
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

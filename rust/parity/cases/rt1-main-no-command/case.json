@@ -1,0 +1,21 @@
+{
+  "id": "rt1-main-no-command",
+  "kind": "function",
+  "description": "no-command",
+  "function": {
+    "python": "parity_wrappers.rt1_main",
+    "rust_op": "rt1.main",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    []
+  ],
+  "kwargs": {
+    "now": 1767225600000000
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

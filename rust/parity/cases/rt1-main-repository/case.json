@@ -1,0 +1,32 @@
+{
+  "id": "rt1-main-repository",
+  "kind": "function",
+  "description": "repository",
+  "function": {
+    "python": "parity_wrappers.rt1_main",
+    "rust_op": "rt1.main",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "report",
+      "--repo-root",
+      ".",
+      "--archive-root",
+      "archives"
+    ]
+  ],
+  "kwargs": {
+    "now": 1767225600000000,
+    "settings": {
+      "origin": {
+        "stdout": "other"
+      }
+    }
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}
