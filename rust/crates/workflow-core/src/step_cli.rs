@@ -246,6 +246,7 @@ pub struct StepSeams<'a> {
 /// The run of one step.
 pub struct Ctx<'a> {
     pub seams: &'a StepSeams<'a>,
+    pub(crate) acceptance_forge: Option<crate::git_transitions_5f_policy::PrForge<'a>>,
     pub repo_root: PathBuf,
     pub now: String,
     pub opts: Opts,
@@ -277,8 +278,7 @@ impl StepDef {
     }
 }
 
-/// Every step of this build, slice by slice.
-pub fn steps() -> Vec<&'static StepDef> {
+fn definitions() -> impl DoubleEndedIterator<Item = &'static StepDef> {
     crate::step_a2a::STEPS
         .iter()
         .chain(crate::step_a2b::STEPS.iter())
@@ -286,13 +286,29 @@ pub fn steps() -> Vec<&'static StepDef> {
         .chain(crate::step_a2b2::STEPS.iter())
         .chain(crate::step_a2c::STEPS.iter())
         .chain(crate::step_a2d::STEPS.iter())
+        .chain(crate::step_a2e::STEPS.iter())
+}
+
+/// The effective definitions of this build, in registration order.
+pub fn steps() -> Vec<&'static StepDef> {
+    definitions()
+        .filter(|definition| {
+            find_step(definition.noun, definition.verb)
+                .is_some_and(|winner| std::ptr::eq(*definition, winner))
+        })
         .collect()
 }
 
 fn find_step(noun: &str, verb: &str) -> Option<&'static StepDef> {
-    steps()
-        .into_iter()
-        .find(|s| s.noun == noun && s.verb == verb)
+    find_step_in(definitions(), noun, verb)
+}
+
+fn find_step_in<'a>(
+    steps: impl DoubleEndedIterator<Item = &'a StepDef>,
+    noun: &str,
+    verb: &str,
+) -> Option<&'a StepDef> {
+    steps.rev().find(|s| s.noun == noun && s.verb == verb)
 }
 
 /// An invalid request: the message and the step found so far.
@@ -532,7 +548,11 @@ fn resolve_work_item(ctx: &mut Ctx<'_>) -> Result<(), StepError> {
             format!("{DEFAULT_STATE_PATH} is not an object holding a work_items object"),
         ));
     }
-    let (id, source) = match ctx.opts.get("--work-item") {
+    let (id, source) = match ctx
+        .opts
+        .get("--work-item")
+        .or_else(|| ctx.opts.get("--parent"))
+    {
         Some(given) => (given.to_owned(), "argument"),
         None => match state.get("active_work_item_id") {
             None | Some(Value::Null) => {
@@ -645,6 +665,15 @@ fn classify(e: &Error) -> (String, String, Option<String>, i32) {
 /// Run one step call: `args` are the arguments after the program name, `cwd` the working
 /// directory (`None` when it was removed).
 pub fn run(seams: &StepSeams<'_>, args: Vec<OsString>, cwd: Option<&Path>) -> StepOutcome {
+    run_with_acceptance_forge(seams, args, cwd, None)
+}
+
+pub(crate) fn run_with_acceptance_forge<'a>(
+    seams: &'a StepSeams<'a>,
+    args: Vec<OsString>,
+    cwd: Option<&Path>,
+    acceptance_forge: Option<crate::git_transitions_5f_policy::PrForge<'a>>,
+) -> StepOutcome {
     let call = match parse(args) {
         Ok(call) => call,
         Err(inv) => return invalid_outcome(inv.step, &inv.message),
@@ -665,6 +694,7 @@ pub fn run(seams: &StepSeams<'_>, args: Vec<OsString>, cwd: Option<&Path>) -> St
             };
             let mut ctx = Ctx {
                 seams,
+                acceptance_forge,
                 repo_root: root,
                 now,
                 opts: call.opts.clone(),
@@ -796,6 +826,37 @@ mod tests {
             Err(i) => i,
             Ok(call) => panic!("parsed: {}", call.step.name()),
         }
+    }
+
+    #[test]
+    fn later_step_definition_overrides_an_earlier_one() {
+        let earlier = &crate::step_a2a::STEPS[0];
+        let later = StepDef {
+            noun: earlier.noun,
+            verb: earlier.verb,
+            options: earlier.options,
+            item: earlier.item,
+            run: earlier.run,
+        };
+        let found =
+            find_step_in([earlier, &later].into_iter(), earlier.noun, earlier.verb).unwrap();
+        assert!(std::ptr::eq(found, &later));
+    }
+
+    #[test]
+    fn only_a2e_overrides_a_registered_step() {
+        let definitions: Vec<_> = definitions().collect();
+        let duplicates: Vec<_> = definitions
+            .iter()
+            .enumerate()
+            .filter(|(index, definition)| {
+                definitions[index + 1..]
+                    .iter()
+                    .any(|later| later.noun == definition.noun && later.verb == definition.verb)
+            })
+            .map(|(_, definition)| (definition.noun, definition.verb))
+            .collect();
+        assert_eq!(duplicates, [crate::step_a2e::OVERRIDE]);
     }
 
     #[test]

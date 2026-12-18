@@ -1164,6 +1164,7 @@ mod tests {
             state: Value::Null,
             work_item_id: wi.into(),
             work_item_source: "argument",
+            acceptance_forge: None,
         }
     }
 
