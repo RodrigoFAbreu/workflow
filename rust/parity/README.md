@@ -112,14 +112,22 @@ successful full-mode runs with both reports from every shard.
 ## Trusted recordings and live runs
 
 Every Rust parity run checks the whole corpus against the recorded outputs.
-On PRs and main pushes, a case can skip live `both` when its whole tree matches
-its stamp in `recording-env.json`, the shard fingerprint matches the stamp,
-and the PR or main-push diff leaves the case untouched. Unstamped cases, changed trees,
-fingerprint mismatches and touched cases run live. If fingerprint collection
-fails, or the shard's fingerprint matches no stamp, the shard runs its
-entire slice live. A diff that cannot be computed selects the full corpus.
-The initial manifest is empty, so every case runs live until the first set
-of stamps lands.
+On a PR, live `both` runs for each case with a changed path inside its own
+directory in `HEAD^1..HEAD` of the PR merge ref. Case discovery is recursive
+under `rust/parity/cases/`, and any file inside the directory counts. A
+deleted case has no live run. When a case is renamed, the new case runs.
+Shared inputs such as files outside case directories, adapters, step tools,
+the oracle pin, the defect register, stamps and workflows are covered by
+full `check` on the PR and full `both` at the merge queue.
+
+On a main push, a case can skip live `both` when its whole tree matches its
+stamp in `recording-env.json`, the shard fingerprint matches the stamp and
+the broader main-push diff leaves the case untouched. Unstamped cases,
+changed trees, fingerprint mismatches and touched cases run live. If
+fingerprint collection fails, or the shard's fingerprint matches no stamp,
+the shard runs its entire slice live. An empty manifest selects every case
+live on main. On PRs and main pushes, a diff failure selects the full
+corpus. The main audit override described below applies to both events.
 
 The fingerprint includes CPython version, build, resolved executable and
 stdlib directory, site-packages paths and content digest, Git version,
@@ -133,16 +141,29 @@ Each stamp records that hash and the case's Git tree digest, including all
 inputs, fixtures, and `expected/` and `expected-rust/` outputs.
 
 Each shard writes its fingerprint to both reports. The `both` report lists
-which cases ran live and their reasons. Verdict replays the selection from
-the manifest, first-parent diff, shared audit result and each shard's
-reported fingerprint. It checks
-that `check` covered the whole corpus and `both` covered exactly the selected
-cases, each once on its assigned shard.
+which cases ran live and their reasons. Verdict replays the event's selection
+using the same inputs and checks the reported fingerprints against the verified
+oracle. It checks that `check` covered the whole corpus and `both` covered
+exactly the selected cases, each once on its assigned shard.
 
 ### Full runs and stamping
 
+The merge queue requires full live `both` on the integrated candidate before
+merge. After merging `origin/main` into the PR branch, dispatch `Rust` from
+that branch tip.
+
+```bash
+gh workflow run rust.yml --ref "$PR_BRANCH" -f force_full=true
+```
+
+The Actions run must have `event=workflow_dispatch`, `path=.github/workflows/rust.yml`
+and `head_sha` equal to the integrated candidate SHA. In the run's jobs, the
+`changes` step **Record explicit full parity request** and the `verdict` step
+**Record verified full parity coverage** both report `success` for a green
+queue dispatch. The `verdict` job must also conclude `success`.
+
 The weekly schedule runs full `both` and `check` on main. A new runner image
-triggers full live parity when first observed without matching stamps. Use
+triggers full live parity on main when first observed without matching stamps. Use
 `force_full=true` to dispatch a main audit immediately when an image change
 is announced. R1, cutover and releases require a green full main audit. The
 S1 shadow clock runs independently. The history replay found "no counter-example"
@@ -169,7 +190,7 @@ new green full main run is stamped.
    both commands. Use `--offline-reports` only with test fixtures.
 3. Commit the manifest in a `ci(rust): ...` PR. CI verifies the full source
    run and recomputes each stamped tree digest and fingerprint ID.
-   Offline `--check` checks self-consistency only. On a PR and a main push,
+   Offline `--check` checks self-consistency only. On a main push,
    added, changed or removed stamp entries and changes to their fingerprint
    entries select the affected cases for live parity. A source change
    selects all cases stamped under either source. Remove an old stamp when
@@ -209,10 +230,11 @@ resulting file before enabling bytecode. To compare downloaded reports offline, 
 at the normal report directory. From a checkout of the tested corpus, run
 `python3 rust/parity/parity_ci.py compare CONTROL --warmed WARMED`.
 
-### What the PR diff touches
+### Broad diff selection for main pushes and `parity.py changed`
 
-`changed` (`EVERY_CASE_INPUTS` and `select_changed` in `parity.py`) selects,
-for HEAD^1..HEAD on a pull request's merge ref or main push:
+The standalone `changed` command (`EVERY_CASE_INPUTS` and `select_changed`
+in `parity.py`) selects the following cases. Main-push CI uses the same
+selector for `HEAD^1..HEAD`.
 
 - every case whose directory holds a changed file: `case.json`, `expected/`,
   `expected-rust/`, `input/`, anything. A deleted case is dropped.
@@ -705,8 +727,8 @@ generated file or Rust test; `test_frozen_readers.py` fails when a direct read
 of the installed tree comes back. A change to `scripts/` still selects the
 Rust crate checks above and their dependents. It selects zero
 cases in `parity.py changed` on its own. The Rust CI shards still run `check`
-against the recorded outputs, and the recording stamps control which cases
-also run `both`. A change to the oracle pin selects every case for live parity.
+against the recorded outputs. A change to the oracle pin selects every case
+in the broad selector used on main pushes and by `parity.py changed`.
 The Rust cutover re-pins the oracle. The parity fingerprint includes the
 scripts digest and the pin file as well as the release source `payload/`.
 
