@@ -1,0 +1,56 @@
+# Protocol launcher
+
+This is the protocol half of the launcher mechanism. It is inactive until the
+release cutover; the scripts in `scripts/` remain the shipped implementation.
+The cutover must package the helper and include it in private copies, and use
+`workflow_protocol_main.py` as the module's main block.
+
+The executable is selected in order: `WORKFLOW_PRIVATE_EXECUTABLE` (consumed
+before execution), the last explicit root accepted by the complete legacy
+protocol parser, then the current directory. Root candidates use
+`scripts/workflow` beneath the root. The selected candidate is final; there is
+no directory or PATH search. Relative paths use the invocation directory.
+
+A successful exec preserves streams, working directory, exit status and signal
+termination. On failure the generic launcher prints one diagnostic with the selected path
+and OS reason to stderr, then returns the failure callback’s result, or 1 if
+there is no callback. The protocol callback prints the frozen module’s
+`internal_error` envelope to stdout and returns its internal-error exit code.
+A parser failure provides no root hint, so discovery uses the current directory. Rust's release identity is set
+at build time with `WORKFLOW_RELEASE_VERSION`, defaulting to `2.29.22`.
+
+## Cutover difference
+
+Python's protocol runs the code of the script that was invoked (it imports from
+its own directory) against `--repo-root`. The launcher runs the target's
+executable, `<root>/scripts/workflow`, and never looks in its own directory. So
+`<A>/scripts/workflow_protocol.py --repo-root <B>` runs release A under Python
+and release B through the launcher. The Controller's private runs set
+`WORKFLOW_PRIVATE_EXECUTABLE`, and the Manager runs the scripts from the target
+root, so both select the same release either way. The test
+`test_explicit_root_wins_over_launcher_directory` pins this choice.
+
+## State and fingerprint
+
+The inactive state and fingerprint main blocks select `scripts/workflow` under
+Git's worktree top level for the invocation directory, falling back to the
+current directory when Git cannot supply a top level. The private executable
+handoff takes precedence. An execution failure prints one path and reason on
+stderr, produces no stdout, and exits 1.
+
+Python runs the invoked script's own code. The cutover block runs
+`<Git top level or cwd>/scripts/workflow`. For example, `--help` from a
+directory outside any Git repository without a `scripts/workflow` prints usage
+under Python but exits 1 through the launcher.
+
+At cutover the full Python modules remain available for in-process imports,
+including the Controller's functions, signatures, constants and source literals;
+only their main blocks change. Git is not consulted when the private handoff is
+set.
+
+`python3 -I scripts/workflow_state.py` fails with `ModuleNotFoundError` before
+any main block runs, because the module imports `workflow_fingerprint` from its
+own directory and isolated mode leaves that directory off `sys.path`. The frozen
+script behaves the same, and the cutover leaves the module body unchanged. The
+`-I` tests therefore put the copied directory on `sys.path` before running the
+module.
