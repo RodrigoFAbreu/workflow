@@ -1,0 +1,29 @@
+{
+  "id": "a2d-argv-apply-stage-plan",
+  "kind": "cli",
+  "description": "review apply-begin admits the implementation stage only",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "review",
+      "apply-begin",
+      "--stage",
+      "plan"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "review",
+      "apply-begin",
+      "--stage",
+      "plan"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

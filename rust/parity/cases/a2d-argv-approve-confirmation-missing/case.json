@@ -1,0 +1,33 @@
+{
+  "id": "a2d-argv-approve-confirmation-missing",
+  "kind": "cli",
+  "description": "gate approve is user-only: --confirmation is required",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "gate",
+      "approve",
+      "--stage",
+      "implementation",
+      "--work-item",
+      "wi"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "gate",
+      "approve",
+      "--stage",
+      "implementation",
+      "--work-item",
+      "wi"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
