@@ -1,0 +1,62 @@
+{
+  "id": "a2c-start-malformed-witness",
+  "kind": "cli",
+  "description": "start malformed witness",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "mkdir -p .git/ai-workflow/checkpoint-claims && echo broken > .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.amendment.json && \"$@\"; s=$?; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git diff-tree --no-commit-id --name-status -r HEAD; git status --porcelain=v1 --untracked-files=no; } > .a2c-git; if test -f .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json; then cp .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json .a2c-claim; fi; exit $s",
+      "sh",
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "checkpoint",
+      "start"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "mkdir -p .git/ai-workflow/checkpoint-claims && echo broken > .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.amendment.json && \"$@\"; s=$?; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git diff-tree --no-commit-id --name-status -r HEAD; git status --porcelain=v1 --untracked-files=no; } > .a2c-git; if test -f .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json; then cp .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json .a2c-claim; fi; exit $s",
+      "sh",
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "checkpoint",
+      "start"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "file:.ai-review/runtime/WORKTREE_IDENTITY.json:re:.*"
+    },
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:.*"
+    },
+    {
+      "name": "tmp-paths",
+      "where": "stderr:re:.*"
+    }
+  ],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {},\n      \"current_checkpoint_id\": null,\n      \"state_revision\": 1,\n      \"amendment_history\": [],\n      \"amendment_base_commit\": null\n    }\n  },\n  \"active_work_item_id\": \"w1\"\n}\n",
+          ".workflow-manager/installation.json": "{\n  \"workflow_version\": \"2.29.18\"\n}\n",
+          "a.txt": "a",
+          ".gitignore": ".ai-review/\n",
+          "docs/ai-workflow/registry/w1-registry.json": "{\"checkpoints\": [{\"id\": \"CP1\"}]}\n"
+        },
+        "message": "c0\n"
+      }
+    ]
+  }
+}

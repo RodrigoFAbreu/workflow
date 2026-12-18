@@ -335,3 +335,5 @@ without a final newline, preserving filesystem bytes. The token helper emits
 32 lowercase hex digits and one newline. The file writers can emit warnings
 on stderr. See the [G1 record](../../rust/crates/workflow-core/docs/protocol/g1.md)
 for the call-site operands, exit behavior, reuse, and parity evidence.
+
+The inactive protocol launcher and cutover entry point are documented in [launchers/README.md](../../rust/launchers/README.md).
