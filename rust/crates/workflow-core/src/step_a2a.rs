@@ -49,7 +49,7 @@ use crate::pyfmt::{
 };
 use crate::state_reader::load_json;
 use crate::step_cli::{refusal, refusal_with, Ctx, Done, Opt, StepDef, StepError};
-use crate::step_txn::{commit_argv, pending_field_set, with_locks, Txn};
+use crate::step_txn::{commit_argv, pending_field_set, reset_pending_write, with_locks, Txn};
 use crate::wferr::Error;
 
 type S<T> = Result<T, StepError>;
@@ -96,7 +96,7 @@ pub(crate) fn feedback_fields(ctx: &Ctx<'_>) -> S<Option<Value>> {
 }
 
 /// REVIEW_PROTOCOL.md's implementation-stage entry point (`approval_review_content_id`).
-fn implementation_content_id(ctx: &Ctx<'_>, item: &Value) -> S<String> {
+pub(crate) fn implementation_content_id(ctx: &Ctx<'_>, item: &Value) -> S<String> {
     let artifacts = artifacts_path_for_work_item(&ctx.work_item_id)?;
     Ok(approval_review_content_id(
         ctx.seams.git,
@@ -344,7 +344,7 @@ fn gate_check(ctx: &mut Ctx<'_>) -> S<Done> {
     })
 }
 
-fn unreachable_refusal(ctx: &Ctx<'_>, item: &Value, status: &Value) -> S<StepError> {
+pub(crate) fn unreachable_refusal(ctx: &Ctx<'_>, item: &Value, status: &Value) -> S<StepError> {
     let cause = py_str_value(&status["cause"]);
     let mut message = format!(
         "{}: the technical_approval gate is not reachable ({cause})",
@@ -437,34 +437,12 @@ fn pending_own_approval(
     ) else {
         return false;
     };
-    let mut reset = state.clone();
-    let Some(Value::Object(work)) = reset
-        .get_mut("work_items")
-        .and_then(|items| items.get_mut(work_item_id))
-    else {
-        return false;
-    };
-    for field in APPROVAL_WRITE_FIELDS {
-        match head.get(field) {
-            Some(v) => work.insert(field.to_owned(), v.clone()),
-            None => work.remove(field),
-        };
-    }
     // the write steps the revision once (`last_transition` is overwritten by it): the revision
     // before it is the published one less one, which may stand above `HEAD`'s when other
     // uncommitted writes preceded it
-    // and it stands above `HEAD`'s (the write always steps it)
-    let head_revision = head
-        .get("state_revision")
-        .and_then(Value::as_i64)
-        .unwrap_or(1);
-    let Some(revision) = item["state_revision"]
-        .as_i64()
-        .filter(|r| *r > head_revision)
-    else {
+    let Some(reset) = reset_pending_write(state, head, work_item_id, &APPROVAL_WRITE_FIELDS) else {
         return false;
     };
-    work.insert("state_revision".to_owned(), Value::from(revision - 1));
     let rebuilt = (|| -> R<Value> {
         let record = build_policy_approval_record(
             cx,

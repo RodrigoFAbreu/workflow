@@ -340,6 +340,26 @@ class SelectChangedTest(unittest.TestCase):
         self.assertFalse(parity.argv_names_step_tools({"argv": {"rust": ["{PARITY}/tools/steps/step.py"]}}))
         self.assertFalse(parity.argv_names_step_tools({"kind": "function", "function": {}}))
 
+    def test_a_side_that_runs_the_reference_steps_as_setup_gets_the_verified_oracle(self):
+        # the Rust side's wrapper may run a reference step to leave a state behind (slice A2d): either
+        # side's own argv decides, so the setup builds the same fixture on both sides
+        spec = {"argv": {"python": ["sh", "-c", "x", "sh", "{PYTHON}", "{PARITY}/tools/steps/step.py"],
+                         "rust": ["sh", "-c", "y", "sh", "{PYTHON}", "{PARITY}/tools/steps/step.py",
+                                  "{RUST_TARGET}/workflow"]}}
+        self.assertTrue(parity.side_names_step_tools(spec, "python"))
+        self.assertTrue(parity.side_names_step_tools(spec, "rust"))
+        plain = {"argv": {"python": ["{PARITY}/tools/steps/step.py"], "rust": ["{RUST_TARGET}/workflow"]}}
+        self.assertTrue(parity.side_names_step_tools(plain, "python"))
+        self.assertFalse(parity.side_names_step_tools(plain, "rust"))
+        self.assertFalse(parity.side_names_step_tools({"kind": "function", "function": {}}, "python"))
+
+    def test_a_run_with_the_setup_failure_sentinel_is_never_a_recording(self):
+        ok = {"exit_code": 0, "stdout": b"{}", "stderr": b""}
+        self.assertFalse(parity.setup_failed(ok))
+        self.assertTrue(parity.setup_failed(dict(ok, exit_code=97)))
+        self.assertTrue(parity.setup_failed(dict(ok, stderr=b"SETUP-FAILED\n")))
+        self.assertTrue(parity.setup_failed(dict(ok, stdout="x SETUP-FAILED")))
+
     def test_a_changed_defects_entry_selects_the_cases_it_lists_on_either_side(self):
         base = {"defect": [{"id": "D1", "cases": ["a"]}, {"id": "D2", "cases": ["b"]}, {"id": "D3", "cases": ["gone"]}]}
         head = {"defect": [{"id": "D1", "cases": ["a"]}, {"id": "D2", "cases": ["c"]}, {"id": "D4", "cases": ["d"]}]}

@@ -128,6 +128,7 @@ pub mod step_a2b;
 pub mod step_a2b2;
 pub mod step_a2bii;
 pub mod step_a2c;
+pub mod step_a2d;
 pub mod step_a2e;
 pub mod step_cli;
 pub mod step_txn;
