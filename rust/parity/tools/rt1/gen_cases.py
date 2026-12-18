@@ -200,11 +200,13 @@ for label, denied in (("silent", False), ("failed", True)):
     chmod = {base + "z-blocked": "0o000"}
     if denied:
         chmod[base + "y-target"] = "0o000"
-    report("review-same-name-" + label, ITEMS, settings=MERGED, chmod=chmod, files={
+    report("review-same-name-" + label, ITEMS, settings={**MERGED, "sorted_walk": True}, chmod=chmod, files={
         base + "a-branch/z-blocked": {"symlink": "../y-target"},
         base + "y-target/evidence": "unchanged",
         base + "z-blocked/evidence": "unreadable",
     })
+report("missing-proc", ITEMS, settings={**MERGED, "missing_proc": True},
+       files={REVIEW + "old/evidence": "present"}, defect="DIV-RT1-PROCFS")
 report("review-pending-other-name", ITEMS, settings=MERGED, chmod={REVIEW + "old/z-blocked": "0o000"},
        files={REVIEW + "old/a-branch/other-link": {"symlink": "../y-target"},
               REVIEW + "old/y-target/evidence": "unchanged", REVIEW + "old/z-blocked/evidence": "unreadable"})
@@ -234,6 +236,17 @@ main_case("raw-archive-name", CLI + ["--json"], files={
 }, setup=[{"mtime": ARCHIVE + "source", "us": NOW},
           {"link_bytes": ARCHIVE + "odd-\u00ff.tar.zst", "from": ARCHIVE + "source"}],
           defect="DIV-NONUTF8-PATH-STR")
+main_case("raw-name-order", CLI + ["--json"], files={
+    **state(), "archives/project/source": "x",
+    b"archives/project/.removing/a\xff/x": "y", "archives/project/.removing/a/x": "y",
+}, setup=[{"mtime": ARCHIVE + "source", "us": NOW},
+          {"link_bytes": ARCHIVE + "ab.tar.zst", "from": ARCHIVE + "source"},
+          {"link_bytes": ARCHIVE + "a\u00ff.tar.zst", "from": ARCHIVE + "source"}],
+          defect="DIV-NONUTF8-PATH-STR")
+main_case("raw-name-text", CLI, files={**state(), "archives/project/source": "x"},
+          setup=[{"mtime": ARCHIVE + "source", "us": NOW - 40 * DAY},
+                 {"link_bytes": ARCHIVE + "odd-\u00ff.tar.zst", "from": ARCHIVE + "source"}],
+          defect="DIV-RT1-NONUTF8-TEXT")
 main_case("default-clock-and-repo", ["report", "--json", "--archive-root", "archives"],
           files=state(), default_clock=True, default_repo=True)
 for columns in ("25", "45", "100"):
@@ -276,6 +289,9 @@ for name, when in {
     "future": NOW + DAY, "negative-epoch": -999_999,
 }.items():
     add("archive", name, ["file"], files={"file": "archive"}, setup=[{"mtime": "file", "us": when}], now=NOW)
+for name, timestamp in (("year-high", 300_000_000_000), ("year-low", -100_000_000_000), ("calendar-overflow", 10**17), ("time-overflow", 2**63)):
+    add("archive", name, ["file"], files={"file": "archive"}, timestamp=timestamp, now=NOW)
+add("archive", "rounded-day", ["file"], files={"file": "archive"}, timestamp=0, now=34_559_999_999_999_999)
 add("archive", "missing", ["file"], now=NOW)
 add("archive", "link", ["file"], now=NOW, files={"target": "abc"}, setup=[{"symlink": "file", "to": "target"}])
 add("archive", "directory", ["file"], now=NOW, files={"file/child": ""})
@@ -322,6 +338,9 @@ def cli(name, *argv, defect=None):
 cli("report-help", "report", "--help")
 cli("bad-ttl", "report", "--ttl-days=0")
 cli("no-command")
+cli("root-help-glued-h", "-hh")
+cli("root-help-glued-value", "-hx=1")
+cli("root-help-glued-after-unknown", "-x", "-hh")
 cli("nonutf8-help", "-h", "\udcff", defect="DIV-NONUTF8-ARGV")
 
 def main():

@@ -1,0 +1,15 @@
+{
+  "commit": null,
+  "evidence": {
+    "holder": "worktree /tmp/parity-a2c-recorded/side-fixture/cwd (branch 'main') holds amendment seq 1 in its working tree",
+    "requester_branch": "main",
+    "requester_worktree": "/tmp/parity-a2c-recorded/side-fixture/cwd",
+    "seq": 1,
+    "skipped_worktrees": []
+  },
+  "message": "'w1': amendment seq 1 is open (requested from worktree '/tmp/parity-a2c-recorded/side-fixture/cwd', branch 'main'): worktree /tmp/parity-a2c-recorded/side-fixture/cwd (branch 'main') holds amendment seq 1 in its working tree -- a checkpoint cannot start until it is resolved",
+  "ok": false,
+  "refusal": "AmendmentInFlightError",
+  "state_changed": false,
+  "step": "checkpoint start"
+}

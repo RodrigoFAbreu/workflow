@@ -1,7 +1,7 @@
 //! The read-only retention report from the frozen workflow_retention.py.
 
 mod cli;
-mod walk;
+pub(crate) mod walk;
 
 pub use cli::{render_text, report_command, size, CommandOutput};
 pub use walk::{open_review_root, ReadErrors};
@@ -15,6 +15,7 @@ use std::path::{Path, PathBuf};
 
 use serde_json::{json, Map, Value};
 
+use crate::fingerprint::BundleKey;
 use crate::forge::{self, Forge, GhRunner, Resolve};
 use crate::git::{self, Captured, CwdRepr, GitEnv, GitError, GitRunner, SubprocessCall};
 use crate::pyfmt::os::{oserror_text, path_text, py_normalize};
@@ -481,21 +482,107 @@ fn absent_archive(readable: bool) -> Value {
     json!({"present": false, "readable": readable, "bytes": null, "modified": null, "age_days": null, "prunable": false})
 }
 
-pub fn archive_fact(path: &Path, now: i64, ttl_days: i64, errors: &mut ReadErrors) -> Value {
+// Correctly rounded integer-ratio conversion, matching Python's true division.
+fn microseconds_to_seconds(micros: u128) -> f64 {
+    if micros == 0 {
+        return 0.0;
+    }
+    let mut exponent = (127 - micros.leading_zeros()) as i32 - 20;
+    if exponent >= 0 {
+        if micros < (1_000_000_u128 << exponent) {
+            exponent -= 1;
+        }
+    } else if (micros << -exponent) < 1_000_000 {
+        exponent -= 1;
+    }
+    let shift = (52 - exponent) as u32;
+    let numerator = micros << shift;
+    let mut significand = numerator / 1_000_000;
+    let remainder = numerator % 1_000_000;
+    if remainder > 500_000 || (remainder == 500_000 && significand % 2 == 1) {
+        significand += 1;
+    }
+    (significand as f64) * 2_f64.powi(exponent - 52)
+}
+
+pub fn archive_fact(
+    path: &Path,
+    now: i64,
+    ttl_days: i64,
+    errors: &mut ReadErrors,
+) -> Result<Value, Error> {
+    archive_fact_with_timestamp(path, now, ttl_days, errors, None)
+}
+
+#[doc(hidden)]
+pub fn archive_fact_with_timestamp(
+    path: &Path,
+    now: i64,
+    ttl_days: i64,
+    errors: &mut ReadErrors,
+    timestamp_override: Option<f64>,
+) -> Result<Value, Error> {
     match fs::symlink_metadata(path) {
         Ok(info) if info.is_file() => {
-            let timestamp = info.mtime() as f64 + info.mtime_nsec() as f64 / 1e9;
+            let timestamp = timestamp_override
+                .unwrap_or_else(|| info.mtime() as f64 + info.mtime_nsec() as f64 * 1e-9);
             let seconds = timestamp.floor();
-            let modified =
-                seconds as i64 * 1_000_000 + ((timestamp - seconds) * 1e6).round_ties_even() as i64;
-            let age = ((now - modified).max(0)) / 86_400_000_000;
-            json!({"present": true, "readable": true, "bytes": info.size(), "modified": iso(modified), "age_days": age, "prunable": age > ttl_days})
+            if seconds >= 9_223_372_036_854_775_808.0 || seconds < -9_223_372_036_854_775_808.0 {
+                return Err(Error::builtin(
+                    "OverflowError",
+                    "timestamp out of range for platform time_t",
+                ));
+            }
+            let second = seconds as i64;
+            let stamp = crate::clock::format_utc_stamp(second);
+            let year: i64 = stamp
+                .rsplit_once('-')
+                .and_then(|(p, _)| p.rsplit_once('-'))
+                .and_then(|(y, _)| y.parse().ok())
+                .unwrap_or(0);
+            if year - 1900 < i64::from(i32::MIN) || year - 1900 > i64::from(i32::MAX) {
+                return Err(Error::builtin(
+                    "OSError",
+                    "[Errno 75] Value too large for defined data type",
+                ));
+            }
+            if !(-62_135_596_800..253_402_300_800).contains(&second) {
+                let stamp = crate::clock::format_utc_stamp(second);
+                let year = stamp
+                    .rsplit_once('-')
+                    .and_then(|(p, _)| p.rsplit_once('-'))
+                    .map(|(y, _)| y)
+                    .unwrap_or("0");
+                return Err(Error::builtin(
+                    "ValueError",
+                    format!("year must be in 1..9999, not {year}"),
+                ));
+            }
+            let modified = second
+                .checked_mul(1_000_000)
+                .and_then(|v| v.checked_add(((timestamp - seconds) * 1e6).round_ties_even() as i64))
+                .ok_or_else(|| {
+                    Error::builtin(
+                        "OverflowError",
+                        "timestamp out of range for platform time_t",
+                    )
+                })?;
+            let elapsed = (i128::from(now) - i128::from(modified)).max(0);
+            // Python converts timedelta's integer microsecond ratio directly to float.
+            let seconds = microseconds_to_seconds(elapsed as u128);
+            let remainder = seconds % 86_400.0;
+            let quotient = (seconds - remainder) / 86_400.0;
+            let floor = quotient.floor();
+            let age = (floor + f64::from(quotient - floor > 0.5)) as i128;
+            Ok(
+                json!({"present": true, "readable": true, "bytes": info.size(), "modified": iso(modified), "age_days": age, "prunable": age > i128::from(ttl_days)}),
+            )
         }
-        Ok(_) => absent_archive(true),
-        Err(error) if walk::absent(&error) => absent_archive(true),
+        Ok(_) => Ok(absent_archive(true)),
+        Err(error) if walk::absent(&error) => Ok(absent_archive(true)),
         Err(error) => {
             walk::unreadable(errors, path, &error);
-            absent_archive(false)
+            Ok(absent_archive(false))
         }
     }
 }
@@ -550,7 +637,7 @@ impl Assembly<'_> {
                         self.options.now,
                         self.options.ttl_days,
                         &mut self.errors,
-                    )
+                    )?
                 };
                 finished.push(record);
             }
@@ -568,6 +655,7 @@ impl Assembly<'_> {
         })
         .collect();
         let mut archives = Vec::new();
+        let mut keyed = Vec::new();
         let mut removing = Vec::new();
         if !linked {
             for name in walk::archive_names(self.archive_dir, &mut self.errors) {
@@ -581,8 +669,9 @@ impl Assembly<'_> {
                     self.options.now,
                     self.options.ttl_days,
                     &mut self.errors,
-                );
+                )?;
                 if fact["present"] == true {
+                    let key = BundleKey::from_os_bytes(name.as_bytes());
                     let name = path_text(Path::new(&name));
                     let stem = name
                         .strip_suffix(ARCHIVE_SUFFIX)
@@ -593,10 +682,12 @@ impl Assembly<'_> {
                     fields.insert("name".into(), json!(name));
                     fields.insert("work_item_id".into(), json!(stem));
                     fields.insert("item".into(), json!(classes.get(stem).unwrap_or(&"other")));
-                    archives.push(fact);
+                    keyed.push((key, fact));
                 }
             }
-            archives.sort_by(|a, b| a["name"].as_str().cmp(&b["name"].as_str()));
+            // Python sorts the archive names as `str`, by code point.
+            keyed.sort_by(|a, b| a.0.cmp(&b.0));
+            archives = keyed.into_iter().map(|(_, fact)| fact).collect();
             removing = walk::removing_ids(self.archive_dir, &mut self.errors);
         }
         let bytes: u128 = finished
@@ -613,7 +704,7 @@ impl Assembly<'_> {
         let read_errors: Vec<_> = self
             .errors
             .into_iter()
-            .map(|(path, error)| json!({"path": path, "error": error}))
+            .map(|(_, (path, error))| json!({"path": path, "error": error}))
             .collect();
         Ok(json!({
             "schema_version": 1, "kind": "retention-report", "generated_at": iso(self.options.now),
@@ -706,6 +797,34 @@ mod tests {
             }),
             platform_ok: true,
         };
+        // Fixture controls must be restored even when dispatch exits early with an error.
+        let settings = json!({"settings": {"missing_proc": true, "sorted_walk": true}})
+            .as_object()
+            .unwrap()
+            .clone();
+        assert!(crate::retention_rt1_ops::dispatch("rt1.iso", &[], &settings).is_err());
+        assert!(crate::retention_rt1_ops::dispatch("rt1.iso", &[json!(0)], &settings).is_ok());
+        for command in ["archive", "remove", "prune"] {
+            for tail in [vec!["foo", "--apply"], vec!["--help"]] {
+                let argv = std::iter::once(command)
+                    .chain(tail)
+                    .map(str::to_owned)
+                    .collect::<Vec<_>>();
+                let output = report_command(
+                    &context,
+                    &argv,
+                    ".",
+                    0,
+                    &crate::pyargparse::FormatEnv::default(),
+                    false,
+                )
+                .unwrap();
+                assert_eq!(output.status, 2);
+                assert!(output
+                    .stderr
+                    .contains(&format!("{command} is unavailable in this build until RT3")));
+            }
+        }
         let report = build_report(
             &context,
             &root,
@@ -718,6 +837,7 @@ mod tests {
         )
         .unwrap();
         assert_eq!(report["not_finished"][0]["reason"], "no_pull_request");
+        assert_eq!(report["read_errors"], json!([]));
         let calls = git.calls();
         assert_eq!(calls.len(), 3);
         assert_eq!(calls[0].args, ["remote", "get-url", "origin"]);

@@ -9,17 +9,44 @@ use std::path::{Path, PathBuf};
 
 use serde_json::{json, Value};
 
-use crate::pyfmt::os::{oserror_class, path_text, strerror, ELOOP, O_NOFOLLOW};
+use crate::fingerprint::BundleKey;
+use crate::pyfmt::os::{oserror_class, path_text, py_normalize, strerror, ELOOP, O_NOFOLLOW};
 
-pub type ReadErrors = BTreeMap<String, String>;
+/// Read errors keyed as Python's `str(path)` orders (by code point); the value is the path text
+/// and the message.
+pub type ReadErrors = BTreeMap<BundleKey, (String, String)>;
+
+fn code_point_key(name: &OsStr) -> BundleKey {
+    BundleKey::from_os_bytes(name.as_bytes())
+}
 
 // Linux x86_64 open flags.
 const O_NONBLOCK: i32 = 0o4000;
 const O_DIRECTORY: i32 = 0o200000;
 const O_CLOEXEC: i32 = 0o2000000;
 
+thread_local! {
+    static FIXTURE: std::cell::Cell<(bool, bool)> = const { std::cell::Cell::new((false, false)) };
+}
+
+pub(crate) struct FixtureControls((bool, bool));
+
+impl Drop for FixtureControls {
+    fn drop(&mut self) {
+        FIXTURE.set(self.0);
+    }
+}
+
+pub(crate) fn fixture_controls(sorted: bool, missing_proc: bool) -> FixtureControls {
+    FixtureControls(FIXTURE.replace((sorted, missing_proc)))
+}
+
 fn fd_path(dir: &File) -> PathBuf {
-    PathBuf::from(format!("/proc/self/fd/{}", dir.as_raw_fd()))
+    if FIXTURE.get().1 {
+        PathBuf::from("/proc/self/fd/-1")
+    } else {
+        PathBuf::from(format!("/proc/self/fd/{}", dir.as_raw_fd()))
+    }
 }
 
 fn child_path(dir: &Path, name: &OsStr) -> io::Result<PathBuf> {
@@ -55,8 +82,8 @@ pub(super) fn absent(error: &io::Error) -> bool {
 
 pub(super) fn note(errors: &mut ReadErrors, path: &Path, message: impl Into<String>) {
     errors
-        .entry(path_text(path))
-        .or_insert_with(|| message.into());
+        .entry(code_point_key(py_normalize(path).as_os_str()))
+        .or_insert_with(|| (path_text(path), message.into()));
 }
 
 pub(super) fn unreadable(errors: &mut ReadErrors, path: &Path, error: &io::Error) {
@@ -134,6 +161,8 @@ struct Review<'a> {
     complete: bool,
     yielded: bool,
     pending: Vec<Pending>,
+    #[cfg(test)]
+    fail_scan: Option<(OsString, i32)>,
 }
 
 impl Review<'_> {
@@ -224,8 +253,29 @@ impl Review<'_> {
         let mut names = Vec::new();
         let held = fd_path(&dir);
         // Keep the filesystem's directory order, as fwalk does.
-        for entry in fs::read_dir(&held)? {
-            let entry = entry?;
+        let scan = fs::read_dir(&held);
+        #[cfg(test)]
+        let scan = match &self.fail_scan {
+            Some((target, errno)) if target == name => Err(io::Error::from_raw_os_error(*errno)),
+            _ => scan,
+        };
+        // A failure before the first yield is `fwalk`'s `top_failed`, which an `ENOENT` turns
+        // into "not present" and records nothing.
+        let mut entries = Vec::new();
+        let collected = scan.and_then(|scan| {
+            for entry in scan {
+                entries.push(entry?);
+            }
+            Ok(())
+        });
+        if let Err(error) = collected {
+            if self.yielded {
+                return Err(error);
+            }
+            self.top_failed(&error);
+            return Ok(());
+        }
+        for entry in entries {
             let name = entry.file_name();
             let kind = entry.file_type();
             if kind.as_ref().is_ok_and(|kind| kind.is_dir()) {
@@ -244,6 +294,10 @@ impl Review<'_> {
             } else {
                 names.push(name);
             }
+        }
+        if FIXTURE.get().0 {
+            dirs.sort_by_cached_key(|name| code_point_key(name));
+            names.sort_by_cached_key(|name| code_point_key(name));
         }
         self.yielded = true;
         if let Some(index) = self.pending.iter().position(|entry| entry.path == path) {
@@ -298,6 +352,8 @@ pub(super) fn review_folder(
         complete: true,
         yielded: false,
         pending: Vec::new(),
+        #[cfg(test)]
+        fail_scan: None,
     };
     if let Some(fd) = ai_fd {
         review.inspect(&fd_path(fd), item_id);
@@ -349,7 +405,7 @@ pub(super) fn removing_ids(archive_dir: &Path, errors: &mut ReadErrors) -> Vec<S
         Ok(info) if !info.is_dir() => note(errors, &path, "not a directory"),
         Ok(_) => match list(&path, true) {
             Ok(mut names) => {
-                names.sort();
+                names.sort_by_cached_key(|name| code_point_key(name));
                 return names
                     .iter()
                     .map(|name| path_text(Path::new(name)))
@@ -390,7 +446,7 @@ mod tests {
         assert!(fd.metadata().unwrap().is_dir());
         assert!(open_review_root(&repo, &mut errors).is_none());
         assert_eq!(
-            errors[&path_text(&repo.join(".ai-review"))],
+            errors[&code_point_key(&repo.join(".ai-review").into_os_string())].1,
             "symlink: not followed"
         );
     }
@@ -410,14 +466,39 @@ mod tests {
             complete: true,
             yielded: false,
             pending: vec![],
+            fail_scan: None,
         };
         state.inspect(Path::new("/proc/self/fd/-1"), "item");
         assert!(!state.present);
         assert!(!state.complete);
         assert_eq!(
-            state.errors[&path_text(&root)],
+            state.errors[&code_point_key(root.as_os_str())].1,
             "FileNotFoundError: No such file or directory"
         );
+    }
+
+    #[test]
+    fn nested_scan_failure_propagates() {
+        let repo = crate::testdir::TestDir::new("rt1-scan-failure");
+        fs::create_dir_all(repo.join("item/bad")).unwrap();
+        let root = repo.join("item");
+        let mut errors = ReadErrors::new();
+        let mut state = Review {
+            base: &repo,
+            root: &root,
+            errors: &mut errors,
+            files: 0,
+            size: 0,
+            present: true,
+            complete: true,
+            yielded: false,
+            pending: vec![],
+            fail_scan: Some((OsString::from("bad"), 13)),
+        };
+        let error = state
+            .walk(&repo, OsStr::new("item"), Path::new("item"), true)
+            .unwrap_err();
+        assert_eq!(error.raw_os_error(), Some(13));
     }
 
     #[test]
@@ -449,6 +530,7 @@ mod tests {
             complete: true,
             yielded: false,
             pending: vec![],
+            fail_scan: None,
         };
         state
             .walk(&fd_path(&fd), OsStr::new("item"), Path::new("item"), true)
@@ -465,8 +547,46 @@ mod tests {
         assert!(state.present);
         assert!(!state.complete);
         assert_eq!(
-            state.errors[&path_text(&root)],
+            state.errors[&code_point_key(root.as_os_str())].1,
             "FileNotFoundError: No such file or directory"
+        );
+    }
+
+    #[test]
+    fn root_removed_before_the_first_listing_is_absent() {
+        let repo = crate::testdir::TestDir::new("rt1-removed-root");
+        fs::create_dir_all(repo.join("item")).unwrap();
+        let root = repo.join("item");
+        let mut errors = ReadErrors::new();
+        let mut state = Review {
+            base: &repo,
+            root: &root,
+            errors: &mut errors,
+            files: 0,
+            size: 0,
+            present: true,
+            complete: true,
+            yielded: false,
+            pending: vec![],
+            fail_scan: Some((OsString::from("item"), 2)),
+        };
+        state
+            .walk(&repo, OsStr::new("item"), Path::new("item"), true)
+            .unwrap();
+        assert!(!state.present);
+        assert!(state.complete);
+        assert!(state.errors.is_empty());
+
+        state.fail_scan = Some((OsString::from("item"), 13));
+        state.present = true;
+        state
+            .walk(&repo, OsStr::new("item"), Path::new("item"), true)
+            .unwrap();
+        assert!(state.present);
+        assert!(!state.complete);
+        assert_eq!(
+            state.errors[&code_point_key(root.as_os_str())].1,
+            "PermissionError: Permission denied"
         );
     }
 }

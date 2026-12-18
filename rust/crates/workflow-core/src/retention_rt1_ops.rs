@@ -187,6 +187,10 @@ pub fn dispatch(
     let a = Call { args, kwargs };
     let _cleanup = setup(kwargs.get("setup"))?;
     let fixture = Fixture(kwargs.get("settings").unwrap_or(&Value::Null));
+    let _controls = retention::walk::fixture_controls(
+        fixture.0["sorted_walk"] == true,
+        fixture.0["missing_proc"] == true,
+    );
     let resolve = |_: &Path| {
         Ok(GhLocation {
             path: "/fixture/gh".into(),
@@ -202,7 +206,8 @@ pub fn dispatch(
         run: &fixture,
         resolve: Some(&resolve),
         platform_ok: kwargs.get("platform") != Some(&Value::Bool(false))
-            && retention::platform_ok(),
+            && retention::platform_ok()
+            && fixture.0["unsupported_rust"] != true,
     };
     let now = || {
         kwargs
@@ -274,8 +279,21 @@ pub fn dispatch(
             ),
             "archive" => {
                 let mut errors = retention::ReadErrors::new();
-                let fact = retention::archive_fact(path(0, "path")?, now()?, ttl, &mut errors);
-                frame(Ok(json!({"fact": fact, "errors": errors})))
+                let fact = retention::archive_fact_with_timestamp(
+                    path(0, "path")?,
+                    now()?,
+                    ttl,
+                    &mut errors,
+                    kwargs.get("timestamp").and_then(Value::as_f64),
+                );
+                frame(
+                    fact.map(|fact| {
+                        let errors: std::collections::BTreeMap<_, _> =
+                            errors.into_values().collect();
+                        json!({"fact": fact, "errors": errors})
+                    })
+                    .map_err(Into::into),
+                )
             }
             "iso" => Frame::Str(retention::iso(
                 a.value(Some(0), "now")?

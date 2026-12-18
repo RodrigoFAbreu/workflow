@@ -163,10 +163,22 @@ pub fn report_command(
             });
         }
         if let Some(value) = arg.strip_prefix("-h").filter(|value| !value.is_empty()) {
-            let value = value.strip_prefix('=').unwrap_or(value);
+            // Only `-h=...` and `-h-...` are refused; any other `-h<rest>` runs help.
+            if value.starts_with(['=', '-']) {
+                let value = value.strip_prefix('=').unwrap_or(value);
+                return Ok(refusal(usage(format!(
+                    "argument -h/--help: ignored explicit argument {}",
+                    py_repr_str(value)
+                ))));
+            }
+            return Ok(CommandOutput {
+                stdout: root_help(env),
+                ..CommandOutput::default()
+            });
+        }
+        if COMMANDS[1..].contains(&arg.as_str()) {
             return Ok(refusal(usage(format!(
-                "argument -h/--help: ignored explicit argument {}",
-                py_repr_str(value)
+                "{arg} is unavailable in this build until RT3"
             ))));
         }
         if arg == "--" || !arg.starts_with('-') || arg == "-" {
@@ -209,7 +221,7 @@ pub fn report_command(
         Some("report") => {}
         Some(command) => {
             return Ok(refusal(usage(format!(
-                "{command} is unavailable in this build"
+                "{command} is unavailable in this build until RT3"
             ))))
         }
     }
