@@ -35,6 +35,18 @@ class BacklogLaunchTests(unittest.TestCase):
         path.write_text('#!/usr/bin/python3\nimport json,os,sys\nprint(json.dumps([' + repr(label) + ',sys.argv[1:],os.getcwd(),sys.stdin.read(),os.getenv("WORKFLOW_PRIVATE_EXECUTABLE")]))\nprint("err",file=sys.stderr)\nsys.exit(int(os.getenv("EXIT", "0")))\n')
         path.chmod(0o755)
 
+    def test_symlinked_launcher_resolves_repository_and_argv(self):
+        elsewhere = self.root / 'elsewhere'
+        elsewhere.mkdir()
+        self.stub(elsewhere / 'scripts' / 'workflow', 'elsewhere')
+        link = elsewhere / 'workflow_backlog.py'
+        link.symlink_to(self.driver)
+        direct = self.run_driver('status', cwd=elsewhere)
+        linked = self.run_driver('status', cwd=elsewhere, driver=link)
+        self.assertEqual(direct.returncode, 0, direct.stderr)
+        self.assertEqual(linked.returncode, 0, linked.stderr)
+        self.assertEqual(json.loads(linked.stdout)[1:3], json.loads(direct.stdout)[1:3])
+
     def run_driver(self, *args, cwd=None, env=None, flags=('-I',), driver=None):
         e = os.environ.copy()
         for k in ('WORKFLOW_PRIVATE_EXECUTABLE', 'GIT_DIR', 'GIT_WORK_TREE'):
