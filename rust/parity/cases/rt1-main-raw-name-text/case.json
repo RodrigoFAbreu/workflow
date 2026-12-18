@@ -1,0 +1,38 @@
+{
+  "id": "rt1-main-raw-name-text",
+  "kind": "function",
+  "description": "raw-name-text",
+  "function": {
+    "python": "parity_wrappers.rt1_main",
+    "rust_op": "rt1.main",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "report",
+      "--repo-root",
+      ".",
+      "--archive-root",
+      "archives"
+    ]
+  ],
+  "kwargs": {
+    "now": 1767225600000000,
+    "setup": [
+      {
+        "mtime": "archives/project/source",
+        "us": 1763769600000000
+      },
+      {
+        "link_bytes": "archives/project/odd-ÿ.tar.zst",
+        "from": "archives/project/source"
+      }
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "defect": "DIV-RT1-NONUTF8-TEXT"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "rt1-report-query-reasons",
+  "kind": "function",
+  "description": "query-reasons",
+  "function": {
+    "python": "parity_wrappers.rt1_report",
+    "rust_op": "rt1.report",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "archives"
+  ],
+  "kwargs": {
+    "now": 1767225600000000,
+    "settings": {
+      "pulls": {
+        "1111111111111111111111111111111111111111": [
+          {
+            "state": "OPEN",
+            "headRefOid": "1111111111111111111111111111111111111111",
+            "number": 1,
+            "url": "https://example.invalid/pr/1"
+          }
+        ],
+        "2222222222222222222222222222222222222222": [
+          {
+            "state": "CLOSED",
+            "headRefOid": "2222222222222222222222222222222222222222",
+            "number": 1,
+            "url": "https://example.invalid/pr/1"
+          }
+        ],
+        "3333333333333333333333333333333333333333": {
+          "error": "ForgeUnavailableError"
+        },
+        "4444444444444444444444444444444444444444": {
+          "error": "RuntimeError"
+        }
+      }
+    }
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

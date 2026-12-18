@@ -1,0 +1,73 @@
+{
+  "id": "a2c-complete-wrong-token",
+  "kind": "cli",
+  "description": "complete wrong token",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "mkdir -p .git/ai-workflow/checkpoint-claims && cat > .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json <<EOF\n{\n  \"adopted\": false,\n  \"checkpoint_id\": \"CP1\",\n  \"claimed_at\": \"2026-12-12T00:00:00Z\",\n  \"git_common_dir\": \"$PWD/.git\",\n  \"owner_token\": \"10000000000040008000000000000001\",\n  \"previous_owner_tokens\": [],\n  \"repo_root\": \"$PWD\",\n  \"schema_version\": 3,\n  \"takeover_count\": 0,\n  \"work_item_id\": \"w1\",\n  \"worktree_git_dir\": \"$PWD/.git\",\n  \"worktree_root\": \"$PWD\"\n}\nEOF\nmkdir -p .ai-review/runtime && cat > .ai-review/runtime/WORKTREE_IDENTITY.json <<EOF\n{\n  \"expected_dirty_paths_by_work_item\": {\n    \"w1\": []\n  },\n  \"generated_at\": \"2026-12-12T00:00:00Z\",\n  \"git_common_dir\": \"$PWD/.git\",\n  \"repo_root\": \"$PWD\",\n  \"worktree_root\": \"$PWD\"\n}\nEOF\n\"$@\"; s=$?; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git diff-tree --no-commit-id --name-status -r HEAD; git status --porcelain=v1 --untracked-files=no; } > .a2c-git; if test -f .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json; then cp .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json .a2c-claim; fi; exit $s",
+      "sh",
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "checkpoint",
+      "complete",
+      "--checkpoint",
+      "CP1",
+      "--owner-token",
+      "wrong"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "mkdir -p .git/ai-workflow/checkpoint-claims && cat > .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json <<EOF\n{\n  \"adopted\": false,\n  \"checkpoint_id\": \"CP1\",\n  \"claimed_at\": \"2026-12-12T00:00:00Z\",\n  \"git_common_dir\": \"$PWD/.git\",\n  \"owner_token\": \"10000000000040008000000000000001\",\n  \"previous_owner_tokens\": [],\n  \"repo_root\": \"$PWD\",\n  \"schema_version\": 3,\n  \"takeover_count\": 0,\n  \"work_item_id\": \"w1\",\n  \"worktree_git_dir\": \"$PWD/.git\",\n  \"worktree_root\": \"$PWD\"\n}\nEOF\nmkdir -p .ai-review/runtime && cat > .ai-review/runtime/WORKTREE_IDENTITY.json <<EOF\n{\n  \"expected_dirty_paths_by_work_item\": {\n    \"w1\": []\n  },\n  \"generated_at\": \"2026-12-12T00:00:00Z\",\n  \"git_common_dir\": \"$PWD/.git\",\n  \"repo_root\": \"$PWD\",\n  \"worktree_root\": \"$PWD\"\n}\nEOF\n\"$@\"; s=$?; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git diff-tree --no-commit-id --name-status -r HEAD; git status --porcelain=v1 --untracked-files=no; } > .a2c-git; if test -f .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json; then cp .git/ai-workflow/checkpoint-claims/60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf.json .a2c-claim; fi; exit $s",
+      "sh",
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "checkpoint",
+      "complete",
+      "--checkpoint",
+      "CP1",
+      "--owner-token",
+      "wrong"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "file:.ai-review/runtime/WORKTREE_IDENTITY.json:re:.*"
+    },
+    {
+      "name": "tmp-paths",
+      "where": "file:.a2c-claim:re:.*"
+    }
+  ],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {},\n      \"current_checkpoint_id\": null,\n      \"state_revision\": 1,\n      \"amendment_history\": [],\n      \"amendment_base_commit\": null\n    }\n  },\n  \"active_work_item_id\": \"w1\"\n}\n",
+          ".workflow-manager/installation.json": "{\n  \"workflow_version\": \"2.29.18\"\n}\n",
+          "a.txt": "a",
+          ".gitignore": ".ai-review/\n",
+          "docs/ai-workflow/registry/w1-registry.json": "{\"checkpoints\": [{\"id\": \"CP1\"}]}\n"
+        },
+        "message": "c0\n"
+      },
+      {
+        "id": "c1",
+        "message": "checkpoint state\n",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"work_items\": {\n    \"w1\": {\n      \"phase\": \"IMPLEMENTING\",\n      \"checkpoints\": {\n        \"CP1\": {\n          \"status\": \"IN_PROGRESS\",\n          \"start_commit\": \"{GIT:c0}\"\n        }\n      },\n      \"current_checkpoint_id\": \"CP1\",\n      \"state_revision\": 1,\n      \"amendment_history\": [],\n      \"amendment_base_commit\": null\n    }\n  },\n  \"active_work_item_id\": \"w1\"\n}\n"
+        }
+      }
+    ]
+  }
+}

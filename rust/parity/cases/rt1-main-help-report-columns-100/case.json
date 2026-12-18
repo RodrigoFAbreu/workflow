@@ -1,0 +1,25 @@
+{
+  "id": "rt1-main-help-report-columns-100",
+  "kind": "function",
+  "description": "help-report-columns-100",
+  "function": {
+    "python": "parity_wrappers.rt1_main",
+    "rust_op": "rt1.main",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "report",
+      "-h"
+    ]
+  ],
+  "kwargs": {
+    "now": 1767225600000000,
+    "columns": "100"
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

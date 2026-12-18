@@ -1,0 +1,25 @@
+{
+  "id": "rt1-main-missing-archive",
+  "kind": "function",
+  "description": "missing-archive",
+  "function": {
+    "python": "parity_wrappers.rt1_main",
+    "rust_op": "rt1.main",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "report",
+      "--archive-root",
+      "--json"
+    ]
+  ],
+  "kwargs": {
+    "now": 1767225600000000
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
