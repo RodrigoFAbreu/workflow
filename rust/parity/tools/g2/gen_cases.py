@@ -210,8 +210,8 @@ def cases():
     fixture["untracked"] = {"untracked.txt": "new\n"}
     yield spec("signal-cleanup-divergence", ["HEAD", "functional-review"], fixture=fixture,
                env={"PARITY_G2_FAULT": "signal"}, defect="DIV-NO-SIGNAL-HANDLERS", norm=(date(),))
-    yield spec("copy-root-is-file", ["HEAD", "functional-review"], fixture=fixture,
-               files={".ai-review": "not a directory\n"})
+    yield spec("copy-files-dir-is-file", ["HEAD", "functional-review"], fixture=fixture,
+               files={".ai-review/current/files": "not a directory\n"})
     fixture = repo()
     yield spec("copy-stub-is-directory", ["HEAD", "functional-review"], fixture=fixture,
                files={".ai-review/current/REVIEW_REQUEST.md/marker": ""})
