@@ -1,0 +1,23 @@
+{
+  "id": "rt2-header-plain",
+  "kind": "function",
+  "description": "plain",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "function": {
+    "python": "parity_wrappers.rt2_header",
+    "rust_op": "rt2.header",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "name": "item/a",
+      "mode": 35305,
+      "mtime_ns": 10999999999,
+      "size": 512
+    }
+  ]
+}

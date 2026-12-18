@@ -1,0 +1,5 @@
+#!/bin/sh
+[ "$*" = "-q -T1 -c" ] || exit 77
+cat >/dev/null
+printf "󰀀󰇿" >&2
+exit 9

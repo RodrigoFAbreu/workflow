@@ -1,0 +1,20 @@
+{
+  "id": "rt2-verify-empty-archive",
+  "kind": "function",
+  "description": "empty-archive",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "function": {
+    "python": "parity_wrappers.rt2_verify",
+    "rust_op": "rt2.verify",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "records": []
+    }
+  ]
+}

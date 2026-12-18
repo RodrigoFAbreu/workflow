@@ -1,0 +1,35 @@
+{
+  "id": "rt2-verify-truncated-member",
+  "kind": "function",
+  "description": "truncated-member",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "function": {
+    "python": "parity_wrappers.rt2_verify",
+    "rust_op": "rt2.verify",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "records": [
+        {
+          "kind": "dir"
+        },
+        {
+          "kind": "file",
+          "path": "a",
+          "size": 3,
+          "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        },
+        {
+          "kind": "symlink",
+          "path": "link",
+          "target": "a"
+        }
+      ]
+    }
+  ]
+}

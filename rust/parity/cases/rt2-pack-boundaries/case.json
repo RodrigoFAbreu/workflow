@@ -1,0 +1,57 @@
+{
+  "id": "rt2-pack-boundaries",
+  "kind": "function",
+  "description": "boundaries",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "function": {
+    "python": "parity_wrappers.rt2_pack",
+    "rust_op": "rt2.pack",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "stamp": [
+        [
+          "item",
+          "1700000000.123456789"
+        ],
+        [
+          "item/00000",
+          "1700000000.123456789"
+        ],
+        [
+          "item/00001",
+          "1700000000.123456789"
+        ],
+        [
+          "item/00511",
+          "1700000000.123456789"
+        ],
+        [
+          "item/00512",
+          "1700000000.123456789"
+        ],
+        [
+          "item/00513",
+          "1700000000.123456789"
+        ],
+        [
+          "item/16383",
+          "1700000000.123456789"
+        ],
+        [
+          "item/16384",
+          "1700000000.123456789"
+        ],
+        [
+          "item/16385",
+          "1700000000.123456789"
+        ]
+      ]
+    }
+  ]
+}

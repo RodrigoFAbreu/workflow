@@ -1,0 +1,22 @@
+{
+  "id": "rt2-header-utf8",
+  "kind": "function",
+  "description": "utf8",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "function": {
+    "python": "parity_wrappers.rt2_header",
+    "rust_op": "rt2.header",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "name": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé☃",
+      "kind": "symlink",
+      "linkname": "é"
+    }
+  ]
+}
