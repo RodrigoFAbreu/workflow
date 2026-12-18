@@ -43,6 +43,7 @@ headings, one level up. In the order the slices were written:
 - [Slice G2: review bundle generation](g2.md)
 - [Slice RT1 — the read-only retention report](rt1.md)
 - [Slice BK2: backlog IO and command line](bk2.md)
+- [Slice A2e: functional review and acceptance steps](a2e.md)
 
 ## Adding a slice
 
