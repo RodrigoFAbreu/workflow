@@ -218,6 +218,8 @@ The owner chose option A. Pull requests that run Rust parity run recorded
 changed in the first-parent diff of the PR merge ref. Case directories are
 discovered recursively. A failed diff, a red main audit newer than the
 recording source, or an unavailable audit lookup selects the full live corpus.
+While main's audit is red or unavailable, a pull request's parity run therefore
+takes as long as a full run, about 100 minutes.
 
 The merge queue requires one full live `both` run per merge on the integrated
 candidate, the tip of the PR branch after merging `origin/main` into it. Main
