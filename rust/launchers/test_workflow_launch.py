@@ -42,12 +42,27 @@ class LauncherTests(unittest.TestCase):
         self.binary.write_text("#!/usr/bin/python3\nimport json,os,signal,sys\nprint(json.dumps([sys.argv,os.getcwd(),sys.stdin.read(),os.getenv('MARK'),os.getenv('WORKFLOW_PRIVATE_EXECUTABLE')]))\nif os.getenv('SIGNAL'): os.kill(os.getpid(),signal.SIGTERM)\nsys.exit(int(os.getenv('EXIT','0')))\n")
         self.binary.chmod(0o755)
 
-    def run_launcher(self, *args, cwd=None, env=None, flags=('-I',)):
+    def run_launcher(self, *args, cwd=None, env=None, flags=('-I',), driver=None):
         e = os.environ.copy()
         e.pop('WORKFLOW_PRIVATE_EXECUTABLE', None)
         e.update(env or {})
-        return subprocess.run([sys.executable, *flags, str(self.driver), *args], cwd=cwd or self.root,
+        return subprocess.run([sys.executable, *flags, str(driver or self.driver), *args], cwd=cwd or self.root,
                               env=e, input='input', text=True, capture_output=True)
+
+    def test_symlinked_launcher_names_resolved_repository(self):
+        elsewhere = self.root / 'elsewhere'
+        elsewhere.mkdir()
+        (elsewhere / 'scripts').mkdir()
+        (elsewhere / 'scripts' / 'workflow').symlink_to(self.binary)
+        link = elsewhere / 'workflow_protocol.py'
+        link.symlink_to(self.driver)
+        direct = self.run_launcher('describe', cwd=elsewhere)
+        linked = self.run_launcher('describe', cwd=elsewhere, driver=link)
+        self.assertEqual(direct.returncode, 0, direct.stderr)
+        self.assertEqual(linked.returncode, 0, linked.stderr)
+        argv, *_ = json.loads(direct.stdout)
+        linked_argv, *_ = json.loads(linked.stdout)
+        self.assertEqual(linked_argv, argv)
 
     def test_forwarding_and_exit_codes(self):
         for code in range(4):

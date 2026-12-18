@@ -1104,6 +1104,31 @@ class Runs(unittest.TestCase):
         self.assertIn("expected index head", report["integrity"]["problems"][0])
 
 
+class BacklogProbes(unittest.TestCase):
+    def test_selection_and_synthetic_arguments(self):
+        from shadow_writes import backlog_probes
+        probes = backlog_probes({"present": True, "next": "ready", "refusal": "idea"})
+        self.assertEqual([p.argv for p in probes], [
+            ("status",), ("next",), ("check",),
+            ("preflight-accept", "ready"), ("accept", "ready"),
+            ("accept", "ready", "--release", "1.0.0"),
+            ("preflight-accept", "idea"), ("accept", "idea"),
+            ("accept", "idea", "--release", "1.0.0"),
+            ("generate",), ("generate", "--replace")])
+        self.assertEqual(backlog_probes({"present": False}), [])
+
+    def test_stale_roadmap_probe(self):
+        from shadow_writes import backlog_probes, digest
+        import base64
+        probes = backlog_probes({"present": True, "next": None, "refusal": None,
+                                 "roadmap": "docs/ROADMAP.md",
+                                 "page": base64.b64encode(b"current\n").decode()})
+        probe = probes[-1]
+        self.assertEqual(probe.argv, ("generate", "--replace"))
+        self.assertEqual(probe.stale_roadmap[0], "docs/ROADMAP.md")
+        self.assertNotEqual(digest(probe.stale_roadmap[1]), digest(b"current\n"))
+
+
 class WriteRunRefusals(unittest.TestCase):
     def test_missing_dependencies_refuses_without_scratch_writes(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -1171,6 +1196,65 @@ def _plan_review_publication_status_cli():
         self.assertFalse((self.target / ".ai-review/findings").exists())
         self.assertEqual((self.target / ".ai-review/item/f.md").read_text(), "source\n")
         return code, shadow.read_ledger(self.ledger)
+
+    def test_backlog_writes_and_refusal(self):
+        bwrap = shutil.which("bwrap")
+        if not bwrap:
+            self.skipTest("write replay requires bubblewrap")
+        trial = subprocess.run([bwrap, "--unshare-all", "--new-session", "--ro-bind", "/", "/",
+                                "--", shutil.which("true")], capture_output=True)
+        if trial.returncode:
+            self.skipTest("bubblewrap namespaces unavailable: " + trial.stderr.decode().strip())
+        body = """
+import sys
+from pathlib import Path
+class BacklogError(Exception): pass
+def load_declaration(root): return {"file": "backlog", "roadmap": "roadmap"}
+def _read_backlog(root, decl):
+    return b'', {"items": [{"id": "ready", "status": "next"}, {"id": "idea", "status": "idea"}]}, {}
+def select_next(data): return {"item": {"id": "ready"}}
+def cli(args):
+    if args[0] == "accept" and args[1] == "idea":
+        print("refused", file=sys.stderr); return 1
+    if args[0] == "accept" or args == ["generate", "--replace"]:
+        Path("result").write_text("same")
+    print("ok"); return 0
+"""
+        (self.scripts / "workflow_backlog.py").write_text(body +
+            '\nif __name__ == "__main__": sys.exit(cli(sys.argv[1:]))\n')
+        (self.target / "backlog").write_text("historical")
+        (self.target / shadow.STATE_PATH).write_text(json.dumps({"work_items": {}}))
+        git(self.target, "add", "backlog", shadow.STATE_PATH)
+        git(self.target, "commit", "-qm", "backlog")
+        for planted in (False, True):
+            self.binary.write_text(f"#!{sys.executable}\n" +
+                (body.replace('write_text("same")', 'write_text("different")') if planted else body) +
+                '\nsys.exit(cli(sys.argv[2:]))\n')
+            self.binary.chmod(0o755)
+            state_dir = self.root / ("planted" if planted else "matching")
+            argv = ["run-writes", "--target", str(self.target), "--rust", str(self.binary),
+                    "--build-commit", "HEAD", "--scratch", str(self.root / "pairs"),
+                    "--state-dir", str(state_dir), "--last", "1", "--python", sys.executable]
+            with mock.patch("shadow_writes.frozen_scripts", return_value=self.scripts):
+                code, out, err = quiet(shadow.main, argv)
+            self.assertEqual(code, int(planted), out + err)
+            rows = [r for r in shadow.read_ledger(state_dir / "lane.jsonl") if r["front_end"] == "backlog"]
+            accepts = [r for r in rows if r["op"] == "accept"]
+            self.assertEqual(len(accepts), 4)
+            self.assertTrue(all(r["exit"] == {"python": 1, "rust": 1} and r["class"] == "identical"
+                                for r in accepts if r["item"] == "idea"))
+            self.assertTrue(all(r["write"]["classification"] == ("port-error" if planted else "pass")
+                                for r in accepts if r["item"] == "ready"))
+            replacements = [r for r in rows if r["argv"] == ["generate", "--replace"]]
+            self.assertEqual(len(replacements), 2)
+            self.assertTrue(all(r["write"]["classification"] == ("port-error" if planted else "pass") for r in replacements))
+            from shadow_writes import digest
+            self.assertEqual(replacements[-1]["write"]["inputs"], [{
+                "path": "roadmap", "sha256": digest(b"\n<!-- shadow stale roadmap -->\n")}])
+            self.assertNotEqual(replacements[-1]["write"]["tree_before"],
+                                replacements[-1]["write"]["tree_after"]["python"])
+            summary = json.loads(next(state_dir.glob("*.summary.json")).read_text())
+            self.assertEqual(summary["write_operations"]["generate"]["tree_changed"], 2)
 
     def test_equal_writes_from_independent_checkouts(self):
         code, records = self.replay("record")

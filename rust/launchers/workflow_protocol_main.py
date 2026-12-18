@@ -19,7 +19,7 @@ if __name__ == "__main__":
         sys.stdout.write(json.dumps(body, sort_keys=True, ensure_ascii=False) + "\n")
         return exit_code_for("internal_error")
 
-    spec = importlib.util.spec_from_file_location("workflow_launch", Path(__file__).with_name("workflow_launch.py"))
+    spec = importlib.util.spec_from_file_location("workflow_launch", Path(__file__).resolve().with_name("workflow_launch.py"))
     launcher = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(launcher)
     sys.exit(launcher.launch("protocol", argv, root_hint, on_failure))
