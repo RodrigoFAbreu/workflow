@@ -1,0 +1,27 @@
+{
+  "id": "rt1-report-bad-origin",
+  "kind": "function",
+  "description": "bad-origin",
+  "function": {
+    "python": "parity_wrappers.rt1_report",
+    "rust_op": "rt1.report",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "archives"
+  ],
+  "kwargs": {
+    "now": 1767225600000000,
+    "settings": {
+      "origin": {
+        "stdout": "git@example.invalid:owner/project.git"
+      }
+    }
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,28 @@
+{
+  "id": "rt1-report-missing-origin",
+  "kind": "function",
+  "description": "missing-origin",
+  "function": {
+    "python": "parity_wrappers.rt1_report",
+    "rust_op": "rt1.report",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "archives"
+  ],
+  "kwargs": {
+    "now": 1767225600000000,
+    "settings": {
+      "origin": {
+        "status": 2,
+        "stderr": "  error: No such remote 'origin'\n"
+      }
+    }
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

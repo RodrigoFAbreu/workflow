@@ -1,0 +1,17 @@
+usage: workflow_retention.py [-h] {report,archive,remove,prune} ...
+
+The retention report (workflow-2.20.0, `retention-report`, D-Surface,
+D-Finished, D-Report, D-Output, D-Writes).
+
+positional arguments:
+  {report,archive,remove,prune}
+    report              print the retention report (writes nothing)
+    archive             pack a finished item's review folder (a dry run
+                        without --apply)
+    remove              remove an archived finished item's review folder (a
+                        dry run without --apply)
+    prune               remove archives past the time to live (a dry run
+                        without --apply)
+
+options:
+  -h, --help            show this help message and exit

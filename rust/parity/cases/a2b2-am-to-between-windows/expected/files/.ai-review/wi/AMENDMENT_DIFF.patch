@@ -1,0 +1,29 @@
+# AMENDMENT_DIFF.patch -- reviewer convenience only: outside bundle_id and
+# review_content_id. Plan-stage protected design set, amendment base ->
+# working tree.
+# work_item_id: wi
+# amendment_id: 0
+# amendment_base_commit: 1856635364bd318be24bceb435c0b1b91280b5f3
+# plan_revision: 2
+# review_content_id: 6f85d810362990c798d351a5e562c9dcb030907fd411ee78637dfa99ea8b45e4
+
+diff --git a/docs/ai-workflow/WORKFLOW_V2_PLAN.md b/docs/ai-workflow/WORKFLOW_V2_PLAN.md
+index 5d062c8..87fbf0e 100644
+--- a/docs/ai-workflow/WORKFLOW_V2_PLAN.md
++++ b/docs/ai-workflow/WORKFLOW_V2_PLAN.md
+@@ -1,6 +1,6 @@
+-# Plan (Revision 1)
++# Plan (Revision 2)
+ 
+-plan v1
++plan v2 amended
+ 
+ <!-- CP1 -->
+ CP1 -- CP1.
+diff --git a/docs/ai-workflow/registry/wi-registry.json b/docs/ai-workflow/registry/wi-registry.json
+index 6f04f10..4eb8605 100644
+--- a/docs/ai-workflow/registry/wi-registry.json
++++ b/docs/ai-workflow/registry/wi-registry.json
+@@ -1 +1 @@
+-{"schema_version": 1, "work_item_id": "wi", "plan_revision": 1, "checkpoints": [{"id": "CP1", "depends_on": []}, {"id": "CP2", "depends_on": ["CP1"]}]}
++{"schema_version": 1, "work_item_id": "wi", "plan_revision": 2, "checkpoints": [{"id": "CP1", "depends_on": []}, {"id": "CP2", "depends_on": ["CP1"]}]}
