@@ -1,0 +1,20 @@
+{
+  "id": "rt1-cli-root-help-glued-value",
+  "kind": "cli",
+  "description": "root-help-glued-value",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "-I",
+      "{WF}/scripts/workflow_retention.py",
+      "-hx=1"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-retention-cli",
+      "-hx=1"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

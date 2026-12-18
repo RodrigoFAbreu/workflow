@@ -1,0 +1,22 @@
+{
+  "id": "rt1-archive-rounded-down",
+  "kind": "function",
+  "description": "rounded-down",
+  "function": {
+    "python": "parity_wrappers.rt1_archive",
+    "rust_op": "rt1.archive",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "file"
+  ],
+  "kwargs": {
+    "timestamp": 0,
+    "now": 9007199999999999
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

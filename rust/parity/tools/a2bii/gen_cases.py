@@ -304,7 +304,7 @@ def with_feedback(repo, text):
 def argv_cases(g):
     c, b = g.case, g.base
     c("argv-context-stage-missing", "review context needs --stage", ["review", "context"])
-    c("argv-context-stage-implementation", "the implementation stage is not admitted yet (slice A2d)",
+    c("argv-context-stage-implementation", "the implementation stage is admitted since slice A2d: the call parses and stops at the repository root",
       ["review", "context", "--stage", "implementation"])
     c("argv-record-verdict-missing", "review record-local needs --verdict-file", ["review", "record-local",
                                                                                  "--stage", "plan"])
@@ -327,7 +327,7 @@ def argv_cases(g):
       ["amendment", "clear-witness", "--work-item", "wi"])
     c("argv-clear-resolution-work-item-missing", "clear-resolution needs --work-item",
       ["amendment", "clear-resolution", "--authorization", "x"])
-    c("argv-record-attribution", "no review step commits: --attribution is unknown",
+    c("argv-record-attribution", "no plan review step commits: --attribution is unknown",
       RECORD + ["--attribution", "Co-Authored-By: A <a@x>"])
 
 

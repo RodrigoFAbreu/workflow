@@ -1,0 +1,23 @@
+{
+  "id": "rt1-cli-nonutf8-help",
+  "kind": "cli",
+  "description": "nonutf8-help",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "-I",
+      "{WF}/scripts/workflow_retention.py",
+      "-h",
+      "\udcff"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-retention-cli",
+      "-h",
+      "\udcff"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": [],
+  "defect": "DIV-NONUTF8-ARGV"
+}

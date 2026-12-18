@@ -1,0 +1,25 @@
+{
+  "id": "rt1-report-home-default",
+  "kind": "function",
+  "description": "home-default",
+  "function": {
+    "python": "parity_wrappers.rt1_report",
+    "rust_op": "rt1.report",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "~/archives"
+  ],
+  "kwargs": {
+    "now": 1767225600000000,
+    "settings": {
+      "home": "home"
+    }
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

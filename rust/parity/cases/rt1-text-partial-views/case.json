@@ -1,0 +1,78 @@
+{
+  "id": "rt1-text-partial-views",
+  "kind": "function",
+  "description": "partial-views",
+  "function": {
+    "python": "parity_wrappers.rt1_text",
+    "rust_op": "rt1.text",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "repository": "owner/project",
+      "generated_at": "1970-01-01T00:00:00Z",
+      "archive_dir": "archives/project",
+      "ttl_days": 30,
+      "keep_recent": 3,
+      "complete": false,
+      "archives": [],
+      "not_finished": [],
+      "kept_recent": [],
+      "removing": [
+        "move"
+      ],
+      "read_errors": [
+        {
+          "path": "foo",
+          "error": "PermissionError: x"
+        }
+      ],
+      "finished": [
+        {
+          "work_item_id": "gone",
+          "review_folder": {
+            "present": false,
+            "complete": false,
+            "tracked_files": 0
+          },
+          "archive": {
+            "present": false,
+            "readable": false
+          }
+        },
+        {
+          "work_item_id": "partial",
+          "review_folder": {
+            "present": true,
+            "complete": false,
+            "bytes": 1048576,
+            "files": 4,
+            "tracked_files": 0
+          },
+          "archive": {
+            "present": false
+          }
+        },
+        {
+          "work_item_id": "move",
+          "review_folder": {
+            "present": false,
+            "tracked_files": 4
+          },
+          "archive": {
+            "present": true,
+            "bytes": 1073741824,
+            "age_days": 31,
+            "prunable": true
+          }
+        }
+      ]
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
