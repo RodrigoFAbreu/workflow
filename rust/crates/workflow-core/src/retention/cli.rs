@@ -224,7 +224,7 @@ pub fn retention_command_with_prog(
                 ))));
             }
             return Ok(CommandOutput {
-                stdout: root_help(env),
+                stdout: root_help(env, prog),
                 ..CommandOutput::default()
             });
         }
