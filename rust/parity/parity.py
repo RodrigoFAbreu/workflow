@@ -1843,6 +1843,12 @@ def _dynamic_uses(tree, module):
             found.add("getattr(.modules)")
         elif _getattr_computed(node):
             found.add("getattr(computed)")
+        elif _getattr_alias(node, parents):
+            found.add("getattr(alias)")
+        elif _attrgetter_unfollowable(node):
+            found.add("attrgetter(computed)")
+        elif _attrgetter_alias(node, parents):
+            found.add("attrgetter(alias)")
         elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
             if node.func.id in _DYNAMIC_CALLS or (node.func.id in _SCOPE_CALLS and not node.args):
                 found.add(node.func.id + "()")
@@ -2053,16 +2059,53 @@ _IMPORTING_NAMES = {"__import__", "eval", "exec", "compile", "import_module", "m
 def _getattr_modules(node):
     """Whether `node` is `getattr(<x>, "modules", ...)`, which reaches `sys.modules`
     without an `.modules` attribute and so is never followed."""
-    return (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "getattr"
+    return (isinstance(node, ast.Call) and _is_getattr_func(node.func)
             and len(node.args) >= 2 and isinstance(node.args[1], ast.Constant) and node.args[1].value == "modules")
 
 
 
 def _getattr_computed(node):
-    """Whether `getattr` has an unknown attribute name or unpacked arguments."""
-    return (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "getattr"
+    """Whether getattr has an unknown attribute name or unpacked arguments."""
+    return (isinstance(node, ast.Call) and _is_getattr_func(node.func)
             and (any(isinstance(arg, ast.Starred) for arg in node.args) or len(node.args) < 2
                  or not (isinstance(node.args[1], ast.Constant) and isinstance(node.args[1].value, str))))
+
+
+def _is_getattr_func(func):
+    return ((isinstance(func, ast.Name) and func.id == "getattr") or
+            (isinstance(func, ast.Attribute) and func.attr == "getattr" and
+             isinstance(func.value, ast.Name) and func.value.id == "builtins"))
+
+
+def _getattr_alias(node, parents):
+    if isinstance(node, ast.Name) and node.id == "getattr":
+        parent = parents.get(node)
+        return not (isinstance(parent, ast.Call) and parent.func is node)
+    return (isinstance(node, ast.Attribute) and node.attr == "getattr" and
+            isinstance(node.value, ast.Name) and node.value.id == "builtins" and
+            not (isinstance(parents.get(node), ast.Call) and parents[node].func is node))
+
+
+def _is_attrgetter_func(func):
+    return ((isinstance(func, ast.Name) and func.id == "attrgetter") or
+            (isinstance(func, ast.Attribute) and func.attr == "attrgetter" and
+             isinstance(func.value, ast.Name) and func.value.id == "operator"))
+
+
+def _attrgetter_unfollowable(node):
+    if not (isinstance(node, ast.Call) and _is_attrgetter_func(node.func)):
+        return False
+    return bool(node.keywords) or any(not isinstance(arg, ast.Constant) or not isinstance(arg.value, str) or
+               "modules" in arg.value.split(".") for arg in node.args) or not node.args
+
+
+def _attrgetter_alias(node, parents):
+    if isinstance(node, ast.Name) and node.id == "attrgetter":
+        parent = parents.get(node)
+        return not (isinstance(parent, ast.Call) and parent.func is node)
+    return (isinstance(node, ast.Attribute) and node.attr == "attrgetter" and
+            isinstance(node.value, ast.Name) and node.value.id == "operator" and
+            not (isinstance(parents.get(node), ast.Call) and parents[node].func is node))
 
 def _modules_key(node, parents):
     """The constant str key an `<x>.modules` attribute `node` is used with, or None.
@@ -2104,7 +2147,9 @@ def adapter_imports(sources):
                 if key is None:
                     return None
                 names.add(key.split(".")[0])
-            elif _getattr_modules(node) or _getattr_computed(node):
+            elif (_getattr_modules(node) or _getattr_computed(node) or _attrgetter_unfollowable(node)):
+                return None
+            elif _getattr_alias(node, parents) or _attrgetter_alias(node, parents):
                 return None
             elif isinstance(node, ast.Import):
                 names |= {a.name.split(".")[0] for a in node.names}
