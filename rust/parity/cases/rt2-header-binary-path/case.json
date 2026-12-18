@@ -1,0 +1,23 @@
+{
+  "id": "rt2-header-binary-path",
+  "kind": "function",
+  "description": "binary-path",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "function": {
+    "python": "parity_wrappers.rt2_header",
+    "rust_op": "rt2.header",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "name": {
+        "hex": "6974656d2fff"
+      },
+      "mtime_ns": -1
+    }
+  ]
+}

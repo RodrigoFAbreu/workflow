@@ -1,0 +1,93 @@
+{
+  "id": "rt2-differences-mismatch-with-missing",
+  "kind": "function",
+  "description": "mismatch-with-missing",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "function": {
+    "python": "parity_wrappers.rt2_differences",
+    "rust_op": "rt2.differences",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      [
+        "",
+        "dir",
+        100,
+        null,
+        null
+      ],
+      [
+        "a",
+        "file",
+        3,
+        null,
+        "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+      ],
+      [
+        "link",
+        "symlink",
+        99,
+        "a",
+        null
+      ],
+      [
+        "not-here",
+        "file",
+        3,
+        null,
+        "hash"
+      ],
+      [
+        "k",
+        "dir",
+        0,
+        null,
+        null
+      ],
+      [
+        "other",
+        "file",
+        3,
+        null,
+        "orig"
+      ]
+    ],
+    [
+      {
+        "kind": "dir"
+      },
+      {
+        "kind": "file",
+        "path": "a",
+        "size": 4,
+        "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+      },
+      {
+        "kind": "symlink",
+        "path": "link",
+        "target": "b"
+      },
+      {
+        "kind": "file",
+        "path": "k"
+      },
+      {
+        "kind": "file",
+        "path": "other",
+        "size": 3,
+        "sha256": "new"
+      },
+      {
+        "kind": "dir",
+        "path": "new"
+      }
+    ],
+    true,
+    "archive.zst"
+  ]
+}

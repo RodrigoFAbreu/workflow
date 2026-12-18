@@ -1,0 +1,25 @@
+{
+  "id": "rt2-archive_table-symlink-input",
+  "kind": "function",
+  "description": "symlink-input",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "function": {
+    "python": "parity_wrappers.rt2_archive_table",
+    "rust_op": "rt2.archive_table",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "links": [
+        [
+          "arc.zst",
+          "elsewhere"
+        ]
+      ]
+    }
+  ]
+}

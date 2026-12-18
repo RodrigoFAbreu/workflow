@@ -1,0 +1,23 @@
+{
+  "id": "rt2-archive_table-missing-zstd",
+  "kind": "cli",
+  "description": "missing-zstd",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/py_call.py",
+      "--path",
+      "{WF}/scripts",
+      "--path",
+      "{PARITY}/adapters",
+      "parity_wrappers.rt2_archive_table"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"rt2.archive_table\", \"args\": [{\"zstd\": \"./no-zstd\"}]}"
+}

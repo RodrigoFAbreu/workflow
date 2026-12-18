@@ -216,3 +216,9 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 
 - `DIV-NONUTF8-PATH-STR` (the plain `str()` form of a message with a non-UTF-8 path byte; `repr` is exact) is pinned by the unit test `non_utf8_path_bytes_show_as_surrogateescape` until the harness can pass raw-byte arguments; it becomes a parity case then.
   - Note 2026-12-09: since #384 an archive carries such a name: `fp-bundle-id-nonutf8-symlink-byte-name-str-divergence` pins the `str()` form, and the other `fp-bundle-id-nonutf8-*` cases pin that the bundle id is Python's (`rust/parity/defects.toml`).
+
+## D-024: the retention tar writer (Q-L5), AGREED (joint)
+
+- Context: RT2 needs the Python retention writer's tar subset and must preserve the existing reader's behavior without adding a dependency.
+- Outcome: use a separate `tar_writer.rs` and move shared tar header formatting and checksum helpers into a small common module. Run external `zstd -q -T1 -c`, as Python does. The reader refactor must leave every existing reader case byte-identical without re-recording; both and check before and after each ran 2,322 cases (2,255 PASS, 67 existing DIVERGED).
+- Decided by: both lanes.

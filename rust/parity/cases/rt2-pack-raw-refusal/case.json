@@ -1,0 +1,30 @@
+{
+  "id": "rt2-pack-raw-refusal",
+  "kind": "function",
+  "description": "raw-refusal",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "function": {
+    "python": "parity_wrappers.rt2_pack",
+    "rust_op": "rt2.pack",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "hard": [
+        [
+          {
+            "hex": "6974656d2fff"
+          },
+          {
+            "hex": "6974656d2ffe"
+          }
+        ]
+      ],
+      "raw_refusal": true
+    }
+  ]
+}

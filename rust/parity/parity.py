@@ -867,14 +867,16 @@ def run_side(case, side):
         if case.cwd_tree and (case.dir / "input").is_dir():
             materialise_tree(case.dir / "input", cwd)
         env = hermetic_env(case, home, {"GIT_CEILING_DIRECTORIES": str(tmp)})
-        if side == "python" and argv_names_step_tools(case.spec):
+        if side_names_step_tools(case.spec, side):
             # The reference steps import the frozen Python; their hermetic env has no cache root.
+            # A Rust-side case whose setup prefix runs a reference step (to leave a state behind) gets
+            # the same verified path, so its setup builds the same fixture as the Python side's.
             env[oracle.SCRIPTS_ENV] = str(python_scripts())
             # The child re-validates the mode and the CI refusal, so it needs the same inputs.
             for name in ("PARITY_PYTHON_TREE", "GITHUB_ACTIONS", "CI"):
                 if name in os.environ:
                     env[name] = os.environ[name]
-        if side == "python" and os.environ.get("PARITY_BYTECODE") == "1":
+        if (side == "python" or side_names_step_tools(case.spec, side)) and os.environ.get("PARITY_BYTECODE") == "1":
             prefix = os.environ.get("PYTHONPYCACHEPREFIX")
             if not prefix or not Path(prefix).is_absolute() or not Path(prefix).is_dir():
                 raise HarnessError("PARITY_BYTECODE=1 requires a compiled PYTHONPYCACHEPREFIX")
@@ -1331,6 +1333,19 @@ def root_skip(case):
     return None
 
 
+#: What a case wrapper's setup prints and exits with when it did not leave the state it asserts.
+SETUP_FAILED_MARK, SETUP_FAILED_EXIT = b"SETUP-FAILED", 97
+
+
+def setup_failed(result):
+    """True when a run's output carries the setup-failure sentinel or its exit status: such a run is
+    never a recording."""
+    def raw(v):
+        return v if isinstance(v, bytes) else str(v).encode("utf-8", "replace")
+    return (result["exit_code"] == SETUP_FAILED_EXIT
+            or SETUP_FAILED_MARK in raw(result["stdout"]) or SETUP_FAILED_MARK in raw(result["stderr"]))
+
+
 def cmd_record(case):
     if root_skip(case):
         return root_skip(case)
@@ -1348,6 +1363,8 @@ def cmd_record(case):
     if drift:
         return "ERROR", ("python side is not deterministic outside the declared normalizer locations:\n"
                          + "\n".join(drift)), {}
+    if setup_failed(first):
+        return "ERROR", "the run carries the setup-failure sentinel (SETUP-FAILED or exit 97): not recorded", {}
     write_expected(case, first)
     return "RECORDED", "exit %d, stdout %d B, stderr %d B, %d files" % (
         first["exit_code"], len(first["stdout"]), len(first["stderr"]), len(first["files"])), tally(case, c1)
@@ -1469,6 +1486,8 @@ def cmd_record_rust(case):
     problems, _ = diff_pair(case, py, first, "python-expected", "rust")
     if not problems:
         return "ERROR", "rust output equals the Python output: this is not a divergence; nothing written", {}
+    if setup_failed(first):
+        return "ERROR", "the run carries the setup-failure sentinel (SETUP-FAILED or exit 97): not recorded", {}
     write_expected(case, first, case.expected_rust)
     return "RECORDED", "expected-rust/ written; differences from the Python side:\n" + "\n".join(problems), {}
 
@@ -2243,6 +2262,14 @@ def argv_names_step_tools(spec):
     argv = spec.get("argv") if isinstance(spec, dict) else None
     python = argv.get("python") if isinstance(argv, dict) else None
     return isinstance(python, list) and any(isinstance(a, str) and STEP_TOOLS_ARGV in a for a in python)
+
+
+def side_names_step_tools(spec, side):
+    """True when `side`'s argv of a parsed case.json names the reference steps (`STEP_TOOLS_ARGV`):
+    the Python side runs them as the step under test, either side's wrapper may run them as setup."""
+    argv = spec.get("argv") if isinstance(spec, dict) else None
+    side_argv = argv.get(side) if isinstance(argv, dict) else None
+    return isinstance(side_argv, list) and any(isinstance(a, str) and STEP_TOOLS_ARGV in a for a in side_argv)
 
 
 def _step_cases_at(repo, rev, head_dirs):

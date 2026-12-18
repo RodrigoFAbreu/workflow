@@ -1,0 +1,22 @@
+{
+  "id": "rt2-header-directory",
+  "kind": "function",
+  "description": "directory",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "function": {
+    "python": "parity_wrappers.rt2_header",
+    "rust_op": "rt2.header",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "name": "item",
+      "kind": "dir",
+      "mode": 1512
+    }
+  ]
+}
