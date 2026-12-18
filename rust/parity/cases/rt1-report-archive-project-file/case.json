@@ -1,0 +1,22 @@
+{
+  "id": "rt1-report-archive-project-file",
+  "kind": "function",
+  "description": "archive-project-file",
+  "function": {
+    "python": "parity_wrappers.rt1_report",
+    "rust_op": "rt1.report",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "archives"
+  ],
+  "kwargs": {
+    "now": 1767225600000000
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}
