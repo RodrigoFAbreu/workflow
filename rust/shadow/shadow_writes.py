@@ -44,6 +44,35 @@ except Exception as exc:
     sys.exit(1)
 """
 
+BACKLOG_PLAN = r"""
+import base64, json, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+import workflow_backlog as b
+root = Path.cwd()
+try:
+    decl = b.load_declaration(root)
+    if not decl or not (root / decl["file"]).is_file():
+        print(json.dumps({"present": False}))
+    else:
+        page = root / decl["roadmap"]
+        result = {"present": True, "next": None, "refusal": None,
+                  "roadmap": decl["roadmap"],
+                  "page": base64.b64encode(page.read_bytes() if page.is_file() else b"").decode()}
+        try:
+            _, data, _ = b._read_backlog(root, decl)
+            try:
+                result["next"] = b.select_next(data)["item"]["id"]
+            except b.BacklogError:
+                pass
+            result["refusal"] = next((i["id"] for i in sorted(data["items"], key=lambda i: i["id"]) if i["status"] == "idea"), None)
+        except b.BacklogError:
+            pass
+        print(json.dumps(result))
+except b.BacklogError:
+    print(json.dumps({"present": False}))
+"""
+
 STAGE_INPUT = """
 import os, pathlib, sys
 pathlib.Path(sys.argv[1]).write_bytes(sys.stdin.buffer.read())
@@ -142,6 +171,7 @@ class Probe:
     argv: tuple
     payload: str | None = None
     verdict: tuple | None = None
+    stale_roadmap: tuple | None = None
 
     @property
     def op(self):
@@ -194,6 +224,24 @@ def plan(state_items, items, commit, stamp, repository):
                      "fetched_at": stamp, "fetched_by": {"name": "shadow-s2a", "version": "1"},
                      "raw": raw, "raw_sha256": digest(raw.encode())}
             yield external(item, "pr_review_result", seed, payload=json.dumps({"forge": forge}, sort_keys=True) + "\n")
+
+
+def backlog_probes(selected):
+    if not selected["present"]:
+        return []
+    probes = [Probe("backlog", "", (op,)) for op in ("status", "next", "check")]
+    for item in (selected["next"], selected["refusal"]):
+        if item:
+            probes.append(Probe("backlog", item, ("preflight-accept", item)))
+            for suffix in ((), ("--release", "1.0.0")):
+                probes.append(Probe("backlog", item, ("accept", item, *suffix)))
+    for suffix in ((), ("--replace",)):
+        probes.append(Probe("backlog", "", ("generate", *suffix)))
+    if "roadmap" in selected:
+        stale = base64.b64decode(selected["page"]) + b"\n<!-- shadow stale roadmap -->\n"
+        probes.append(Probe("backlog", "", ("generate", "--replace"),
+                            stale_roadmap=(selected["roadmap"], stale)))
+    return probes
 
 
 def add_parser(sub):
@@ -442,12 +490,12 @@ def project_blob(listing, path, blob):
     return None
 
 
-def write_input(clone, rel, data):
+def write_input(clone, rel, data, *, replace=False):
     path = clone / rel
-    if clone not in path.resolve().parents or path.is_symlink() or path.exists():
+    if clone not in path.resolve().parents or path.is_symlink() or (path.exists() and (not replace or not path.is_file())):
         raise ValueError(f"{rel}: cannot create synthetic input inside the checkout")
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("xb") as file:
+    with path.open("wb" if replace else "xb") as file:
         file.write(data)
 
 
@@ -526,7 +574,7 @@ class WriteReplay:
         account_home = Path(pwd.getpwuid(os.getuid()).pw_dir).resolve()
         self.profile = ["--unshare-all", "--new-session", "--die-with-parent",
                         "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc",
-                        "--tmpfs", str(account_home)]
+                        "--tmpfs", "/tmp", "--tmpfs", str(account_home)]
         runtime = Path("/run/user") / str(os.getuid())
         if runtime.is_dir():
             self.profile.extend(("--tmpfs", str(runtime)))
@@ -537,6 +585,7 @@ class WriteReplay:
         self.binary_digest = oracle.file_digest(rust)
         self.release = oracle.load_pin().tag.removeprefix("v")
         self.empty_states = []
+        self.no_backlog_states = []
 
     mode = "synthetic-write"
 
@@ -587,9 +636,10 @@ class WriteReplay:
         shadow = self.shadow
         shadow.checkout(clone, self.root, commit, force=True)
         for path, data in inputs.items():
-            write_input(clone, path, data)
+            write_input(clone, path, data, replace=probe.stale_roadmap is not None)
         initial = snapshot(shadow, clone)
-        script_name = shadow.PROTOCOL_SCRIPT if probe.front_end == "protocol" else shadow.STATE_SCRIPT
+        script_name = (shadow.PROTOCOL_SCRIPT if probe.front_end == "protocol" else
+                       "workflow_backlog.py" if probe.front_end == "backlog" else shadow.STATE_SCRIPT)
         script = self.scripts / Path(script_name).name
         prog = "workflow state" if probe.front_end == "state" else str(script)
         argv = [str(self.tmp / "shadow-input") if a == INPUT_ARG else a for a in probe.argv]
@@ -625,11 +675,23 @@ class WriteReplay:
         stamp = stamp.stdout.decode().strip()
         utc_stamp = datetime.datetime.fromisoformat(stamp).astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         probes = list(plan(entries, items, commit, utc_stamp, self.repository))
+        if (self.scripts / "workflow_backlog.py").is_file():
+            selection = self.run_side([python, "-B", "-P", "-c", BACKLOG_PLAN, str(self.scripts)],
+                                      self.python_clone, stamp)
+            if selection["failure"] or selection["exit_code"]:
+                raise shadow.ShadowError(f"{commit}: backlog selection failed: " +
+                    (selection["failure"] or selection["stderr"].decode("utf-8", "replace")))
+            selected = json.loads(selection["stdout"])
+            probes.extend(backlog_probes(selected))
+            if not selected["present"]:
+                self.no_backlog_states.append(commit)
         if not probes:
             self.empty_states.append(commit)
         done = []
         for probe in probes:
             payload, inputs = probe.payload, {}
+            if probe.stale_roadmap:
+                inputs = dict([probe.stale_roadmap])
             if probe.verdict:
                 shadow.checkout(self.python_clone, self.root, commit, force=True)
                 payload, inputs = self.prepare_verdict(probe, python, stamp, commit)
@@ -659,7 +721,7 @@ class WriteReplay:
                             "tree_after": tree_digest(shadow, ref["files"], ref["git"]),
                         }
             rec = shadow.make_record(meta, probe.front_end, probe.op, probe.argv, probe.item,
-                                     entries[probe.item].get("phase"), py, rs, cls, used, detail)
+                                     entries.get(probe.item, {}).get("phase"), py, rs, cls, used, detail)
             rec["write"] = {
                 "classification": classification,
                 "oracle_release": self.release,
@@ -686,12 +748,16 @@ class WriteReplay:
             if op == "record-external-result":
                 op = f"{op}/{record['argv'][4]}"
             counts = operations.setdefault(op, {"tree_changed": 0, "head_moved": 0})
+            if record["front_end"] == "backlog":
+                counts["rows"] = counts.get("rows", 0) + 1
             write = record["write"]
             counts["tree_changed"] += any(d != write["tree_before"] for d in write["tree_after"].values())
             counts["head_moved"] += any(write["head_moved"].values())
         return {
             "states_checked": requested,
             "states_without_write_probes": self.empty_states,
+            "states_without_backlog": len(self.no_backlog_states),
+            "commits_without_backlog": self.no_backlog_states,
             "write_classifications": dict(Counter(r["write"]["classification"] for r in records)),
             "exit_pairs": dict(Counter(f"{r['exit']['python']}/{r['exit']['rust']}" for r in records)),
             "write_operations": operations,

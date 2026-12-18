@@ -81,7 +81,7 @@ LEDGER_KEYS = ("schema", "run", "target", "root_commits", "mode", "commit", "ins
 CLOCK_FILE = HERE / "clock.json"
 # The clock surfaces (owner decision Q-O4): a ledger row belongs to one by its front end, or, for a
 # not-ported row, by the tool its op names.
-SURFACE_OF_FRONT_END = {"protocol": "protocol", "state": "state-cli"}
+SURFACE_OF_FRONT_END = {"protocol": "protocol", "state": "state-cli", "backlog": "backlog"}
 SURFACE_OF_TOOL = {"backlog": "backlog", "retention": "retention", "fingerprint": "fingerprint-cli"}
 CLONE_MARKER = "shadow-clone"  # a file in a scratch clone's git dir holding the clone's own path
 

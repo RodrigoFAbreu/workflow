@@ -1,0 +1,25 @@
+{
+  "id": "rt2-hashing-os-error",
+  "kind": "function",
+  "description": "os-error",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "function": {
+    "python": "parity_wrappers.rt2_hashing",
+    "rust_op": "rt2.hashing",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "input",
+    3,
+    [
+      0,
+      3,
+      -1
+    ],
+    true
+  ]
+}

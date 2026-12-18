@@ -19,18 +19,20 @@
 //! round-trips bytes, so every operation on a name is a byte operation).
 
 use std::fs;
-use std::io;
+use std::io::{self, BufReader, Read};
 use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::os::unix::fs::{symlink, OpenOptionsExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 
 use super::gzip::{GzFail, GzFile};
-use super::os::{oserror_class, py_realpath_allow_missing, read_bytes, str_units, strerror};
+use super::os::{
+    oserror, oserror_class, py_realpath_allow_missing, read_bytes, str_units, strerror,
+};
 use super::posixpath::{dirname, join, normpath, split};
 use super::text::{py_repr_code_points, py_repr_str};
 use crate::errors::WorkflowError;
 
-const BLOCKSIZE: usize = 512;
+use crate::tar_header::{checksums, nts, number, BLOCKSIZE, RECORDSIZE};
 
 fn read_error(message: impl Into<String>) -> WorkflowError {
     WorkflowError::stdlib("ReadError", message)
@@ -46,11 +48,31 @@ fn unsupported(what: &str) -> WorkflowError {
 enum File<'a> {
     Plain { data: &'a [u8], pos: usize },
     Gz(GzFile<'a>),
+    Stream(StreamFile<'a>),
+}
+
+struct StreamFile<'a> {
+    input: BufReader<&'a mut dyn Read>,
+    pos: usize,
+}
+
+impl Read for StreamFile<'_> {
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+        let n = self.input.read(buf)?;
+        self.pos += n;
+        Ok(n)
+    }
+}
+
+enum FileFail {
+    Gzip(GzFail),
+    Io(io::Error),
+    BackwardSeek,
 }
 
 impl File<'_> {
     /// `fileobj.read(n)`: a short result at the end of the file, the failure the stream raises.
-    fn read(&mut self, n: usize) -> Result<Vec<u8>, GzFail> {
+    fn read(&mut self, n: usize) -> Result<Vec<u8>, FileFail> {
         match self {
             File::Plain { data, pos } => {
                 let start = (*pos).min(data.len());
@@ -60,18 +82,32 @@ impl File<'_> {
                 }
                 Ok(data[start..end].to_vec())
             }
-            File::Gz(g) => g.read(n),
+            File::Gz(g) => g.read(n).map_err(FileFail::Gzip),
+            File::Stream(s) => {
+                let mut out = Vec::new();
+                s.take(n as u64)
+                    .read_to_end(&mut out)
+                    .map_err(FileFail::Io)?;
+                Ok(out)
+            }
         }
     }
 
     /// `fileobj.seek(target)`.
-    fn seek(&mut self, target: u64) -> Result<(), GzFail> {
+    fn seek(&mut self, target: u64) -> Result<(), FileFail> {
         match self {
             File::Plain { pos, .. } => {
                 *pos = usize::try_from(target).unwrap_or(usize::MAX);
                 Ok(())
             }
-            File::Gz(g) => g.seek(target),
+            File::Gz(g) => g.seek(target).map_err(FileFail::Gzip),
+            File::Stream(s) => {
+                let left = target
+                    .checked_sub(s.pos as u64)
+                    .ok_or(FileFail::BackwardSeek)?;
+                io::copy(&mut s.take(left), &mut io::sink()).map_err(FileFail::Io)?;
+                Ok(())
+            }
         }
     }
 
@@ -80,26 +116,31 @@ impl File<'_> {
         match self {
             File::Plain { pos, .. } => *pos,
             File::Gz(g) => usize::try_from(g.tell()).unwrap_or(usize::MAX),
+            File::Stream(s) => s.pos,
         }
     }
 }
 
 /// The exception a failed stream read raises outside `TarFile.next()`'s own `try`.
-fn raw(f: &GzFail) -> WorkflowError {
+fn raw(f: &FileFail) -> WorkflowError {
     match f {
-        GzFail::BadGzipFile(m) => WorkflowError::stdlib("BadGzipFile", m.clone()),
-        GzFail::Eof => WorkflowError::builtin(
+        FileFail::Gzip(GzFail::BadGzipFile(m)) => WorkflowError::stdlib("BadGzipFile", m.clone()),
+        FileFail::Gzip(GzFail::Eof) => WorkflowError::builtin(
             "EOFError",
             "Compressed file ended before the end-of-stream marker was reached",
         ),
-        GzFail::Zlib(_) => WorkflowError::stdlib("error", f.message()),
+        FileFail::Gzip(z @ GzFail::Zlib(_)) => WorkflowError::stdlib("error", z.message()),
+        FileFail::Io(error) => oserror(error, None, None),
+        FileFail::BackwardSeek => {
+            WorkflowError::stdlib("StreamError", "seeking backwards is not allowed")
+        }
     }
 }
 
 /// The same inside `TarFile.next()`: a `zlib.error` becomes a `ReadError`.
-fn in_next(f: &GzFail) -> WorkflowError {
+fn in_next(f: &FileFail) -> WorkflowError {
     match f {
-        GzFail::Zlib(_) => read_error(format!("zlib error: {}", f.message())),
+        FileFail::Gzip(z @ GzFail::Zlib(_)) => read_error(format!("zlib error: {}", z.message())),
         other => raw(other),
     }
 }
@@ -170,61 +211,8 @@ impl Member {
     }
 }
 
-/// `nts(s)`: the bytes up to the first NUL.
-fn nts(s: &[u8]) -> &[u8] {
-    s.split(|b| *b == 0).next().unwrap_or(&[])
-}
-
-/// `int(text, 8)` after `str.strip()`, an empty text being `0`: `None` is `ValueError`.
-fn int_base8(text: &str) -> Option<i128> {
-    let t = super::text::py_strip(text);
-    let t = if t.is_empty() { "0" } else { t };
-    let (neg, rest) = match t.as_bytes().first() {
-        Some(b'-') => (true, &t[1..]),
-        Some(b'+') => (false, &t[1..]),
-        _ => (false, t),
-    };
-    let rest = rest
-        .strip_prefix("0o")
-        .or_else(|| rest.strip_prefix("0O"))
-        .unwrap_or(rest);
-    if rest.is_empty() || rest.starts_with('_') || rest.ends_with('_') || rest.contains("__") {
-        return None;
-    }
-    let mut n: i128 = 0;
-    for c in rest.bytes().filter(|b| *b != b'_') {
-        if !(b'0'..=b'7').contains(&c) {
-            return None;
-        }
-        n = n.saturating_mul(8).saturating_add(i128::from(c - b'0'));
-    }
-    Some(if neg { -n } else { n })
-}
-
-/// `nti(s)`: a number field, octal text or the base-256 form.
 fn nti(s: &[u8]) -> Result<i128, Hdr> {
-    if s[0] == 0o200 || s[0] == 0o377 {
-        let mut n: i128 = 0;
-        for b in &s[1..] {
-            n = n
-                .checked_mul(256)
-                .and_then(|x| x.checked_add(i128::from(*b)))
-                .unwrap_or(i128::MAX);
-        }
-        if s[0] == 0o377 {
-            let span = 1i128
-                .checked_shl(8 * (s.len() as u32 - 1))
-                .unwrap_or(i128::MAX);
-            n = -(span.saturating_sub(n));
-        }
-        return Ok(n);
-    }
-    let t = nts(s);
-    if !t.is_ascii() {
-        return Err(invalid());
-    }
-    let text = std::str::from_utf8(t).expect("ascii");
-    int_base8(text).ok_or_else(invalid)
+    number(s).ok_or_else(invalid)
 }
 
 fn block(count: i128) -> Result<i128, Hdr> {
@@ -328,17 +316,8 @@ impl<'a> TarFile<'a> {
             return Err(Hdr::EofHeader);
         }
         let chksum = nti(&buf[148..156])?;
-        let rest: i128 = buf[..148].iter().map(|b| i128::from(*b)).sum::<i128>()
-            + buf[156..].iter().map(|b| i128::from(*b)).sum::<i128>();
-        let signed: i128 = buf[..148]
-            .iter()
-            .map(|b| i128::from(*b as i8))
-            .sum::<i128>()
-            + buf[156..]
-                .iter()
-                .map(|b| i128::from(*b as i8))
-                .sum::<i128>();
-        if chksum != 256 + rest && chksum != 256 + signed {
+        let (unsigned, signed) = checksums(buf);
+        if chksum != unsigned && chksum != signed {
             return Err(Hdr::Invalid("bad checksum".to_owned()));
         }
         let mut name = nts(&buf[0..100]).to_vec();
@@ -515,10 +494,80 @@ impl<'a> TarFile<'a> {
             Err(_) => None,
         };
         match &found {
-            Some(m) => self.members.push(m.clone()),
+            Some(m) if !matches!(self.file, File::Stream(_)) => self.members.push(m.clone()),
+            Some(_) => {}
             None => self.loaded = true,
         }
         Ok(found)
+    }
+}
+
+/// A member of a forward-only tar stream, without extracting anything to disk.
+pub(crate) struct StreamMember(Member);
+
+impl StreamMember {
+    pub fn name(&self) -> &[u8] {
+        &self.0.name
+    }
+
+    pub fn linkname(&self) -> &[u8] {
+        &self.0.linkname
+    }
+
+    pub fn size(&self) -> i128 {
+        self.0.size
+    }
+
+    pub fn is_dir(&self) -> bool {
+        self.0.is_dir()
+    }
+
+    pub fn is_sym(&self) -> bool {
+        self.0.is_sym()
+    }
+
+    pub fn is_reg(&self) -> bool {
+        self.0.is_reg()
+    }
+}
+
+/// The uncompressed `r|` path used over the output of the external decompressor.
+pub(crate) struct StreamArchive<'a> {
+    tar: TarFile<'a>,
+    first: Option<Member>,
+}
+
+impl<'a> StreamArchive<'a> {
+    pub fn new(input: &'a mut dyn Read) -> Result<Self, WorkflowError> {
+        let mut tar = TarFile {
+            file: File::Stream(StreamFile {
+                input: BufReader::with_capacity(RECORDSIZE, input),
+                pos: 0,
+            }),
+            offset: 0,
+            pax: Vec::new(),
+            members: Vec::new(),
+            loaded: false,
+        };
+        let first = tar.next()?;
+        Ok(Self { tar, first })
+    }
+
+    pub fn next_member(&mut self) -> Result<Option<StreamMember>, WorkflowError> {
+        if let Some(first) = self.first.take() {
+            return Ok(Some(StreamMember(first)));
+        }
+        if self.tar.loaded {
+            return Ok(None);
+        }
+        self.tar.next().map(|member| member.map(StreamMember))
+    }
+
+    pub fn contents(&mut self, member: &StreamMember) -> impl Read + '_ + use<'_, 'a> {
+        let File::Stream(input) = &mut self.tar.file else {
+            unreachable!("stream archive always reads a stream");
+        };
+        input.take(u64::try_from(member.size()).unwrap_or(0))
     }
 }
 
@@ -1101,14 +1150,16 @@ mod tests {
 
     #[test]
     fn octal_fields() {
-        assert_eq!(int_base8("0000644"), Some(0o644));
-        assert_eq!(int_base8(" 17 "), Some(0o17));
-        assert_eq!(int_base8(""), Some(0));
-        assert_eq!(int_base8("0o17"), Some(0o17));
-        assert_eq!(int_base8("1_7"), Some(0o17));
-        assert_eq!(int_base8("18"), None);
-        assert_eq!(int_base8("1__7"), None);
-        assert_eq!(int_base8("-7"), Some(-7));
+        assert_eq!(number(b"0000644"), Some(0o644));
+        assert_eq!(number(b" 17 "), Some(0o17));
+        assert_eq!(number(b""), Some(0));
+        assert_eq!(number(b"0o17"), Some(0o17));
+        assert_eq!(number(b"0o_644"), Some(0o644));
+        assert_eq!(number(b"0o__644"), None);
+        assert_eq!(number(b"1_7"), Some(0o17));
+        assert_eq!(number(b"18"), None);
+        assert_eq!(number(b"1__7"), None);
+        assert_eq!(number(b"-7"), Some(-7));
     }
 
     #[test]

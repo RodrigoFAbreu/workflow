@@ -1,0 +1,23 @@
+{
+  "id": "rt2-archive_table-raw-refusal",
+  "kind": "function",
+  "description": "raw-refusal",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "function": {
+    "python": "parity_wrappers.rt2_archive_table",
+    "rust_op": "rt2.archive_table",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "archive": {
+        "hex": "617263ff2e7a7374"
+      },
+      "raw_refusal": true
+    }
+  ]
+}

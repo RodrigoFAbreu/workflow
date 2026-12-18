@@ -188,7 +188,7 @@ def argv_cases(g):
       ["gate", "approve", "--stage", "plan", "--work-item", "wi"])
     c("argv-approve-stage-missing", "gate approve needs --stage", ["gate", "approve", "--work-item", "wi",
                                                                     "--confirmation", CONFIRM])
-    c("argv-approve-stage-implementation", "the implementation stage is not admitted yet (slice A2d)",
+    c("argv-approve-stage-implementation", "the implementation stage is admitted since slice A2d: the call parses and stops at the repository root",
       ["gate", "approve", "--stage", "implementation", "--work-item", "wi", "--confirmation", CONFIRM])
     c("argv-approve-attribution", "an --attribution that is not one 'Key: value' line",
       APPROVE + ["--attribution", "Co-Authored-By X"])

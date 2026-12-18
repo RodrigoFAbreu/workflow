@@ -1,0 +1,28 @@
+{
+  "id": "rt2-pack-child-folder-denied",
+  "kind": "function",
+  "description": "child-folder-denied",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "function": {
+    "python": "parity_wrappers.rt2_pack",
+    "rust_op": "rt2.pack",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "dirs": [
+        "item/sub"
+      ],
+      "mode": [
+        [
+          "item/sub",
+          0
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "code": "review_ledger_stale",
+  "commit": null,
+  "evidence": {
+    "cause": "review_ledger_stale",
+    "inputs": {
+      "bundle_dir": ".ai-review/wi/current",
+      "bundle_id": "63ecb5548b131d8a93acca4e815acb31a53c84f70a059d6299e1f0d6bccd8d23",
+      "current_review_content_id": "e48666ea7949b5b18b290c47fb64431f1ecf038037efb8f072aa300b6aa217ee",
+      "feedback_present": true,
+      "generation_check": "pass",
+      "governing_workflow_version": "2.2",
+      "head_matches_reviewed_implementation_head": true,
+      "implementation_review_stages": {
+        "LOCAL_MODEL_IMPLEMENTATION_REVIEW": {
+          "bundle_id": "63ecb5548b131d8a93acca4e815acb31a53c84f70a059d6299e1f0d6bccd8d23",
+          "completed_at": "t-13",
+          "round": 13,
+          "verdict": "APPROVE"
+        },
+        "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW": null,
+        "review_content_id": "e48666ea7949b5b18b290c47fb64431f1ecf038037efb8f072aa300b6aa217ee"
+      },
+      "latest_round_status": "APPROVE",
+      "pinned_block": false,
+      "protected_path_dirty": false
+    }
+  },
+  "message": "wi: the technical_approval gate is not reachable (review_ledger_stale)",
+  "ok": false,
+  "refusal": "GateNotSatisfiableError",
+  "state_changed": false,
+  "step": "gate approve"
+}

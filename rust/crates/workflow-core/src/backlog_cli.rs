@@ -26,7 +26,11 @@ pub(crate) fn release_arg(value: &str) -> std::result::Result<(), &'static str> 
 }
 
 pub fn build_parser() -> ArgumentParser {
-    let mut parser = ArgumentParser::new(PROG)
+    build_parser_with_prog(PROG)
+}
+
+fn build_parser_with_prog(prog: &str) -> ArgumentParser {
+    let mut parser = ArgumentParser::new(prog)
         .description("The structured backlog file (workflow-2.17.0).")
         .usage_error_prefix("error: usage: ");
     parser.add_argument(Arg::new(["--repo-root"]).help(
@@ -105,7 +109,21 @@ pub fn backlog_cli(
     env: &FormatEnv,
     colorize: bool,
 ) -> CliOutcome {
-    let args = match build_parser().colorize(colorize).parse_args(argv, env) {
+    backlog_cli_with_prog(seams, git, argv, env, colorize, PROG)
+}
+
+pub fn backlog_cli_with_prog(
+    seams: &BacklogSeams<'_>,
+    git: &dyn GitRunner,
+    argv: &[String],
+    env: &FormatEnv,
+    colorize: bool,
+    prog: &str,
+) -> CliOutcome {
+    let args = match build_parser_with_prog(prog)
+        .colorize(colorize)
+        .parse_args(argv, env)
+    {
         Ok(args) => args,
         Err(ParseError::Exit {
             stdout,
