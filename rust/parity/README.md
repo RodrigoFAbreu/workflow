@@ -129,7 +129,8 @@ It also includes digests of the frozen payload, the oracle scripts tree, adapter
 and wrappers, parity and its normalizers, shared fixtures, harness and gate
 code, and the defect register. The Rust toolchain file and `rustc -V` complete
 the fingerprint. The manifest stores the canonical fields keyed by their hash.
-Each stamp records that hash and the case's Git tree digest, including all
+The JSON manifest keeps stamps sorted by case ID, with each compact stamp on one line
+so refreshes produce small diffs. Each stamp records that hash and the case's Git tree digest, including all
 inputs, fixtures, and `expected/` and `expected-rust/` outputs.
 
 Each shard writes its fingerprint to both reports. The `both` report lists

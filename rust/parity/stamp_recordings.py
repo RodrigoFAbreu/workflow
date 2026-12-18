@@ -17,7 +17,7 @@ from actions_runs import Actions, ActionsUnavailable, FULL_MARKER, PROOF_MARKER
 from fingerprint import reported_id
 from parity_ci import GREEN, compare_proof, full_coverage, git, read_reports
 from recordings import (MANIFEST, PROOF, case_digest, load_manifest, read_json, require,
-                        validate_manifest, validate_proof, validate_source)
+                        validate_manifest, validate_proof, validate_source, write_manifest)
 
 
 def committed_cases(repo, target, head):
@@ -147,7 +147,7 @@ def stamp(args, manifest, cases, algorithm, directory, source, conclusion):
         used = {stamp["fingerprint"] for stamp in stamps.values()}
         data = {**manifest, "stamps": stamps,
                 "fingerprints": {fid: manifest["fingerprints"][fid] for fid in used}}
-        write_json(args.manifest, validate_manifest(data))
+        write_manifest(args.manifest, validate_manifest(data))
         raise ValueError(f"source run is red; removed {len(red & previous.keys())} stamp(s), issued none")
     table, stamps = {}, {}
     by_id = {case.id: case for case in cases}
@@ -165,7 +165,7 @@ def stamp(args, manifest, cases, algorithm, directory, source, conclusion):
                 table[fid] = recorded["fields"]
                 stamps[cid] = {"fingerprint": fid, "digest": committed[by_id[cid].dir]}
     data = {"source": source, "fingerprints": table, "stamps": stamps}
-    write_json(args.manifest, validate_manifest(data))
+    write_manifest(args.manifest, validate_manifest(data))
     print(f"recording manifest: stamped {len(stamps)} green cases from run {source['run_id']}")
     if keep_live:
         print(f"recording manifest: left unstamped at operator request: {', '.join(sorted(keep_live))}")
