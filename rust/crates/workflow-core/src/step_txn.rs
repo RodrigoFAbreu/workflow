@@ -108,7 +108,7 @@ impl<'a> Txn<'a> {
 
     /// OQ2, the recovered write: under the state lock, arm the restore on the file as it stands
     /// when it is still exactly `verified` (the bytes the recogniser checked), and return git's
-    /// blob hash of it. `None`: another writer changed the file since, so nothing may be
+    /// blob hash of those bytes (hashed from the verified bytes themselves). `None`: another writer changed the file since, so nothing may be
     /// committed on the strength of the verification.
     pub fn adopt_for_commit(&mut self, verified: &[u8]) -> R<Option<String>> {
         let _lock = acquire_state_lock(&self.repo_root, Path::new(STATE_LOCK_PATH))?;
@@ -116,15 +116,10 @@ impl<'a> Txn<'a> {
         if snap.bytes.as_deref() != Some(verified) {
             return Ok(None);
         }
-        let blob = run_text(
-            self.git,
-            &["git", "hash-object", "--", DEFAULT_STATE_PATH],
-            &self.repo_root,
-            GitEnv::Inherit,
-        )?;
+        let blob = crate::git_state::hash_object(self.git, &self.repo_root, verified)?;
         self.armed = Some(snap);
         self.published = Some(verified.to_vec());
-        Ok(Some(py_strip(&blob).to_owned()))
+        Ok(Some(blob))
     }
 
     /// Whether the index now holds `blob` for the state file (after the `git add`).
@@ -335,6 +330,41 @@ pub fn pending_field_set(
     !diff.is_empty()
         && diff.iter().all(|f| allowed.contains(&f.as_str()))
         && required.iter().all(|r| diff.iter().any(|f| f == r))
+}
+
+/// The pending-write recogniser's rebuild input (OQ2): `state` with the work item's `fields` put
+/// back at `head`'s values (absent there: removed) and its `state_revision` one step below the
+/// published one. `None` when the item is missing or the published revision does not stand above
+/// `HEAD`'s (the write always steps it).
+pub fn reset_pending_write(
+    state: &Value,
+    head: &Map<String, Value>,
+    work_item_id: &str,
+    fields: &[&str],
+) -> Option<Value> {
+    let published = state["work_items"][work_item_id]["state_revision"].as_i64()?;
+    let head_revision = head
+        .get("state_revision")
+        .and_then(Value::as_i64)
+        .unwrap_or(1);
+    if published <= head_revision {
+        return None;
+    }
+    let mut reset = state.clone();
+    let Some(Value::Object(work)) = reset
+        .get_mut("work_items")
+        .and_then(|items| items.get_mut(work_item_id))
+    else {
+        return None;
+    };
+    for field in fields {
+        match head.get(*field) {
+            Some(v) => work.insert((*field).to_owned(), v.clone()),
+            None => work.remove(*field),
+        };
+    }
+    work.insert("state_revision".to_owned(), Value::from(published - 1));
+    Some(reset)
 }
 
 #[cfg(test)]

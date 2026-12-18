@@ -600,6 +600,20 @@ class Clock(unittest.TestCase):
         self.assertEqual(shadow.surface_of(self.rec("none", "fingerprint --resolve-feedback-path", "not-ported")),
                          "fingerprint-cli")
 
+    def test_synthetic_write_is_evidence_only_and_does_not_dirty_clock(self):
+        counted = self.rec("protocol", "verify", "identical")
+        synthetic = self.rec("protocol", "verify", "DIFF", mode="synthetic-write")
+        synthetic["write"] = {"classification": "port-error"}
+        clock = shadow.load_clock(self.clock)
+        self.assertIsNone(shadow.evidence_reason(counted, clock["clock_repositories"], "2026-12-11"))
+        self.assertEqual(shadow.evidence_reason(synthetic, clock["clock_repositories"], "2026-12-11"),
+                         "synthetic-write")
+        surface = shadow.surface_summary([counted, synthetic], clock, datetime.date(2026, 12, 25),
+                                         {"ok": True})["protocol"]
+        self.assertEqual(surface["status"], "clean")
+        self.assertEqual(surface["counted"]["classes"], {"identical": 1})
+        self.assertEqual(surface["evidence_only"]["reasons"]["synthetic-write"], {"DIFF": 1})
+
     def test_only_ported_release_rows_count(self):
         recs = [self.rec("protocol", "next-action --work-item", "identical", "a", "IMPLEMENTING", mode="live"),
                 self.rec("protocol", "next-action --work-item", "identical", "a", "MILESTONE_COMPLETE"),
@@ -1088,6 +1102,249 @@ class Runs(unittest.TestCase):
         code, report = self.summary("--expect-head", head2)
         self.assertEqual((code, report["integrity"]["ok"]), (1, False))
         self.assertIn("expected index head", report["integrity"]["problems"][0])
+
+
+class WriteRunRefusals(unittest.TestCase):
+    def test_missing_dependencies_refuses_without_scratch_writes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            scratch = root / "scratch"
+            scratch.mkdir()
+            argv = ["run-writes", "--target", str(root / "target"), "--rust", str(root / "workflow"),
+                    "--build-commit", "HEAD", "--scratch", str(scratch), "--state-dir", str(root / "state"),
+                    "--last", "1"]
+            with mock.patch("shutil.which", return_value=None):
+                code, _, err = quiet(shadow.main, argv)
+            self.assertEqual(code, 2, err)
+            self.assertIn("requires bubblewrap and git", err)
+            self.assertEqual(list(scratch.iterdir()), [])
+
+
+class WriteRuns(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.scripts = self.root / "scripts"
+        self.scripts.mkdir()
+        self.target = make_repo(self.root / "lane", [{"work_items": {"item": {"phase": "MILESTONE_COMPLETE"}}}])
+        self.ledger = self.root / "runs" / "lane.jsonl"
+        self.binary = self.root / "workflow"
+        self.python_body = """\
+from pathlib import Path
+
+def write_record(text):
+    record = Path(".ai-review") / "findings"
+    record.parent.mkdir()
+    record.write_text(text)
+
+def _plan_review_publication_status_cli():
+    write_record("record")
+    return 0
+"""
+        (self.scripts / "workflow_state.py").write_text(self.python_body)
+
+    def replay(self, rust_text, *, findings_only=False, sandbox=None, rust_extra=""):
+        if sandbox is None:
+            bwrap = shutil.which("bwrap")
+            if not bwrap:
+                self.skipTest("write replay requires bubblewrap")
+            trial = subprocess.run([bwrap, "--unshare-all", "--new-session", "--ro-bind", "/", "/",
+                                    "--", shutil.which("true")],
+                                   stdin=subprocess.DEVNULL, capture_output=True, check=False)
+            if trial.returncode:
+                self.skipTest("bubblewrap namespaces unavailable: " + trial.stderr.decode().strip())
+        self.binary.write_text(f"#!{sys.executable}\n{self.python_body}\nimport sys\n"
+                               f"if not {findings_only!r} or sys.argv[2] == '--write-findings-record':\n"
+                               f"    write_record({rust_text!r})\nelse:\n    write_record('record')\n"
+                               + rust_extra)
+        self.binary.chmod(0o755)
+        argv = ["run-writes", "--target", str(self.target), "--rust", str(self.binary), "--build-commit", "HEAD",
+                "--scratch", str(self.root / "pairs"), "--state-dir", str(self.ledger.parent), "--last", "1",
+                "--python", sys.executable]
+        which = shutil.which
+        with (mock.patch("shadow_writes.frozen_scripts", return_value=self.scripts),
+              mock.patch("shadow_writes.shutil.which",
+                         side_effect=lambda name: str(sandbox) if sandbox and name == "bwrap" else which(name))):
+            code, out, err = quiet(shadow.main, argv)
+        self.assertIn(code, (0, 1), out + err)
+        self.assertFalse((self.target / ".ai-review/findings").exists())
+        self.assertEqual((self.target / ".ai-review/item/f.md").read_text(), "source\n")
+        return code, shadow.read_ledger(self.ledger)
+
+    def test_equal_writes_from_independent_checkouts(self):
+        code, records = self.replay("record")
+        self.assertEqual(code, 0)
+        self.assertEqual([r["write"]["classification"] for r in records], ["pass", "pass"])
+        for r in records:
+            write = r["write"]
+            self.assertEqual(write["tree_after"]["python"], write["tree_after"]["rust"])
+            self.assertNotEqual(write["tree_before"], write["tree_after"]["python"])
+            self.assertEqual(write["head_moved"], {"python": False, "rust": False})
+        summary = json.loads(next(self.ledger.parent.glob("*.summary.json")).read_text())
+        self.assertEqual(summary["write_operations"], {
+            "--write-findings-record": {"tree_changed": 1, "head_moved": 0},
+            "--commit-gate-policy-floor": {"tree_changed": 1, "head_moved": 0},
+        })
+
+    def test_sandbox_failure_on_both_sides_is_a_diff(self):
+        sandbox = self.root / "bwrap"
+        for label, probe in {
+            "bubblewrap failed": 'start(); sys.exit("bwrap: launch failed")',
+            "bubblewrap did not report a child start": "sys.exit(0)",
+        }.items():
+            with self.subTest(label=label):
+                sandbox.write_text(f"""#!{sys.executable}
+import os
+import sys
+
+def start():
+    fd = int(sys.argv[sys.argv.index("--info-fd") + 1])
+    os.write(fd, b'{{"child-pid": 123}}')
+
+if sys.argv[-2:] == ["rev-parse", "--git-dir"]:
+    start()
+    print(".git")
+else:
+    {probe}
+""")
+                sandbox.chmod(0o755)
+                code, rows = self.replay("record", sandbox=sandbox)
+                self.assertEqual(code, 1)
+                for row in rows[-2:]:
+                    self.assertEqual(row["class"], "DIFF")
+                    self.assertEqual(row["write"]["classification"], "port-error")
+                    self.assertEqual(row["abnormal"], {"python": label, "rust": label})
+
+    def test_git_config_change_is_a_diff(self):
+        code, records = self.replay("record", rust_extra="""
+with Path(".git/config").open("a") as config:
+    config.write("\\n[shadow]\\n    replay = true\\n")
+""")
+        self.assertEqual(code, 1)
+        for row in records:
+            self.assertEqual(row["write"]["classification"], "port-error")
+            self.assertEqual(row["abnormal"], {"python": None, "rust": "scratch clone Git configuration changed"})
+            self.assertEqual(row["write"]["tree_after"]["python"], row["write"]["tree_after"]["rust"])
+
+    def test_summary_counts_head_moves_on_either_side(self):
+        code, records = self.replay("record", rust_extra="""
+import subprocess
+subprocess.run(["git", "commit", "-qm", "test", "--allow-empty"], check=True)
+""")
+        self.assertEqual(code, 1)
+        for row in records:
+            self.assertEqual(row["write"]["head_moved"], {"python": False, "rust": True})
+        summary = json.loads(next(self.ledger.parent.glob("*.summary.json")).read_text())
+        self.assertEqual(summary["write_operations"], {
+            "--write-findings-record": {"tree_changed": 1, "head_moved": 1},
+            "--commit-gate-policy-floor": {"tree_changed": 1, "head_moved": 1},
+        })
+
+    def test_planted_tree_difference_is_port_error(self):
+        code, records = self.replay("different record")
+        self.assertEqual(code, 1)
+        for r in records:
+            self.assertEqual(r["class"], "DIFF")
+            self.assertEqual(r["write"]["classification"], "port-error")
+            self.assertIn("files: .ai-review/findings content differs", r["detail"])
+            self.assertEqual(r["exit"], {"python": 0, "rust": 0})
+            self.assertEqual(r["sha256"]["python"], r["sha256"]["rust"])
+
+    def test_registered_divergence_requires_both_pinned_results(self):
+        from shadow_writes import registered_pins
+
+        parity = shadow.parity
+        case_id, defect_id = "s2a-test-fixture", "TEST-DIVERGENCE"
+        directory = self.root / "cases" / case_id
+        directory.mkdir(parents=True)
+        register = self.root / "defects.toml"
+        register.write_text(f'[[defect]]\nid = "{defect_id}"\nkind = "divergence"\n'
+                            f'description = "Test of a pinned D-009 divergence"\ncases = ["{case_id}"]\n')
+        (directory / "case.json").write_text(json.dumps({
+            "id": case_id, "kind": "cli", "defect": defect_id,
+            "argv": {"python": ["python3", "--write-findings-record", "item"],
+                     "rust": ["workflow", "state", "--write-findings-record", "item"]},
+        }))
+        with mock.patch.object(parity, "DEFECTS_FILE", register), mock.patch.object(parity, "CASES_DIR", directory.parent):
+            self.addCleanup(registered_pins.cache_clear)
+            registered_pins.cache_clear()
+            case = parity.Case(directory)
+            for exp, text in ((case.expected, b"record"), (case.expected_rust, b"pinned")):
+                parity.write_expected(case, {**res(),
+                    "root": str(self.root), "deleted": [],
+                    "files": {".ai-review/findings": {"type": "file", "exec": False, "data": text}},
+                }, exp)
+            code, rows = self.replay("pinned", findings_only=True)
+            self.assertEqual(code, 0)
+            self.assertEqual(rows[0]["class"], "DIFF")
+            self.assertEqual(rows[0]["write"]["classification"], f"defect:{defect_id}")
+            self.assertEqual(rows[0]["write"]["case"], case_id)
+            self.assertEqual(shadow.shown_class(rows[0], {}), f"DIFF (defect:{defect_id})")
+            code, rows = self.replay("unpinned", findings_only=True)
+            self.assertEqual(code, 1)
+            self.assertEqual(rows[-2]["write"]["classification"], "port-error")
+
+    def test_generator_uses_legal_phase_and_stable_evidence(self):
+        from shadow_writes import plan
+
+        commit = "b" * 40
+        items = {
+            "review": {"phase": "AWAITING_MANUAL_EXTERNAL_PLAN_REVIEW", "governing_workflow_version": "2.2"},
+            "ready": {"phase": "AWAITING_FUNCTIONAL_REVIEW", "governing_workflow_version": "2.2",
+                      "reviewed_implementation_head": "a" * 40},
+            "complete": {"phase": "MILESTONE_COMPLETE"},
+        }
+        args = (items, list(items), commit, "2026-12-17T00:00:00Z", "example/project")
+        calls = list(plan(*args))
+        self.assertEqual(calls, list(plan(*args)))
+        self.assertEqual([p.op for p in calls], [
+            "record-external-result", "--satisfy-acceptance", "record-external-result",
+            "record-external-result", "--write-findings-record", "--commit-gate-policy-floor",
+        ])
+        self.assertEqual(calls[0].verdict, ("plan", True))
+        self.assertEqual(json.loads(calls[2].payload)["head"], "a" * 40)
+        self.assertEqual(json.loads(calls[3].payload)["forge"]["queried_commit"], "a" * 40)
+
+
+class WriteClockComparison(unittest.TestCase):
+    def test_clock_precision_difference_is_a_diff(self):
+        from shadow_writes import classify
+
+        def result(stamp):
+            return dict(res(json.dumps({"time": stamp}).encode()), clock=(1797465600, 1797465602),
+                        root="/replay", repo="/repo", deleted=[], files={}, git=(b"head", b"index"))
+
+        use = shadow.parity.parse_use("s2a", {"name": "utc-now", "where": "stdout:$.time"})
+        py = result("2026-12-17T00:00:00Z")
+        rs = result("2026-12-17T00:00:00.123456Z")
+        self.assertEqual(classify(shadow, py, rs, [use])[0], "DIFF")
+
+    def test_floor_commit_clock_normalization_preserves_commit_metadata(self):
+        from shadow_writes import Probe, classify, normalizer_uses
+
+        path = shadow.STATE_PATH
+
+        def floor(second, subject):
+            stamp = f"2026-12-17T00:00:0{second}Z"
+            state = json.dumps({"gate_policy_floor": {"recorded_at": stamp}}).encode()
+            blob = str(second).encode() * 40
+            head = str(second + 2).encode() * 40
+            return dict(
+                res(json.dumps({"commit": head.decode(), "recovered": False}).encode()),
+                root="/tmp/replay", repo="/repo", clock=(1797465600, 1797465602), deleted=[],
+                files={path: {"type": "file", "exec": False, "mode": 0o644, "data": state}},
+                git=(head, b"100644 " + blob + b" 0\t" + path.encode() + b"\0"),
+                floor_commit=(subject, b"100644 blob " + blob + b"\t" + path.encode() + b"\0", blob),
+            )
+
+        probe = Probe("state", "item", ("--commit-gate-policy-floor", "item"))
+        uses = normalizer_uses(shadow, probe)
+        py, rs = floor(0, b"floor"), floor(1, b"floor")
+        self.assertEqual(classify(shadow, py, rs, uses)[-1], "normalizer:utc-now")
+        self.assertEqual(classify(shadow, py, floor(1, b"wrong subject"), uses)[-1], "port-error")
+        rs["clock"] = (1797465598, 1797465599)
+        self.assertEqual(classify(shadow, py, rs, uses)[-1], "port-error")
 
 
 if __name__ == "__main__":
