@@ -42,7 +42,6 @@ headings, one level up. In the order the slices were written:
 - [Slice G1: the generator Python helpers](g1.md)
 - [Slice RT1 — the read-only retention report](rt1.md)
 - [Slice BK2: backlog IO and command line](bk2.md)
-- [Slice RT1 — the read-only retention report](rt1.md)
 - [Slice RT2: the retention tar writer and archive verification](rt2.md)
 - [Slice RT3: retention apply and the retention command line](rt3.md)
 - [Slice A2e: functional review and acceptance steps](a2e.md)

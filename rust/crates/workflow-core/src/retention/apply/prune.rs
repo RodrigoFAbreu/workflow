@@ -260,7 +260,7 @@ impl<'a> Preview<'a> {
                     return Err(interrupted(&self.dest, id, false));
                 }
             }
-            if let Some((path, why)) = errors.first_key_value() {
+            if let Some((_, (path, why))) = errors.first_key_value() {
                 return Err(refuse(
                     "unreadable",
                     format!("{path} cannot be read ({why})"),
