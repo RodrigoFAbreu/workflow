@@ -724,7 +724,8 @@ verified scripts for Python-side `{WF}/scripts` and adapter imports. CI restores
 the cache by the pin file's SHA-256 and runs verification before the parity
 tests, shards and verdict. `PARITY_PYTHON_TREE=repo` selects the checkout's
 installed `scripts/` for local debugging. GitHub Actions and any environment
-with `CI=true` reject this setting. In oracle mode the fingerprint's
+with `CI=true` reject this setting. In repo mode, `record` and `record-rust`
+require the installed scripts tree to match the pinned digest. In oracle mode the fingerprint's
 `oracle_scripts` field is the pinned tree digest, which `ensure()` has
 verified against the extracted tree before any case runs.
 

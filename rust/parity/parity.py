@@ -2547,6 +2547,12 @@ def main(argv=None):
             print("ERROR: %s" % exc, file=sys.stderr)
             return 2
     try:
+        if args.command in ("record", "record-rust") and oracle.python_tree_mode() == "repo":
+            installed = oracle.scripts_digest(oracle.REPO / "scripts", ignore_bytecode=True)
+            pinned = oracle.load_pin().scripts_sha256
+            if installed != pinned:
+                raise HarnessError(f"installed scripts SHA-256 {installed} differs from pinned {pinned}; "
+                                   "recordings must come from the pinned oracle")
         cases = discover(args.target)
         if args.cases_from is not None:
             cases = select_listed(cases, read_cases_from(args.cases_from), args.cases_from, args.target)
@@ -2554,7 +2560,7 @@ def main(argv=None):
         cases = select_shard(cases, args.shard)
         if args.command in ("both", "record") or (args.command == "check" and any(c.divergence for c in cases)):
             python_scripts()
-    except HarnessError as exc:
+    except (HarnessError, OSError, ValueError) as exc:
         print("ERROR: %s" % exc, file=sys.stderr)
         return 2
     metadata = {}
