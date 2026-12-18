@@ -1,0 +1,39 @@
+{
+  "code": "review_block_pinned",
+  "commit": null,
+  "evidence": {
+    "cause": "review_block_pinned",
+    "inputs": {
+      "bundle_dir": ".ai-review/wi/current",
+      "bundle_id": "9e437961fa6febc3269a6c9936f930c48195a1fc8c66edd0414528079b1471e6",
+      "current_review_content_id": "cb9143f275ef308308939320a7f551be6d8c9ec459cf1bec6bde9b2e3f2b0e8a",
+      "feedback_present": true,
+      "generation_check": "pass",
+      "governing_workflow_version": "2.2",
+      "head_matches_reviewed_implementation_head": true,
+      "implementation_review_stages": {
+        "LOCAL_MODEL_IMPLEMENTATION_REVIEW": {
+          "bundle_id": "9e437961fa6febc3269a6c9936f930c48195a1fc8c66edd0414528079b1471e6",
+          "completed_at": "t-14",
+          "round": 14,
+          "verdict": "APPROVE"
+        },
+        "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW": {
+          "bundle_id": "9e437961fa6febc3269a6c9936f930c48195a1fc8c66edd0414528079b1471e6",
+          "completed_at": "2026-05-06T07:08:09Z",
+          "round": 14,
+          "verdict": "APPROVE"
+        },
+        "review_content_id": "cb9143f275ef308308939320a7f551be6d8c9ec459cf1bec6bde9b2e3f2b0e8a"
+      },
+      "latest_round_status": "BLOCK",
+      "pinned_block": true,
+      "protected_path_dirty": false
+    }
+  },
+  "message": "wi: the technical_approval gate is not reachable (review_block_pinned)",
+  "ok": false,
+  "refusal": "GateNotSatisfiableError",
+  "state_changed": true,
+  "step": "gate approve"
+}

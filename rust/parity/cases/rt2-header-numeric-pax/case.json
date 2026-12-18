@@ -1,0 +1,26 @@
+{
+  "id": "rt2-header-numeric-pax",
+  "kind": "function",
+  "description": "numeric-pax",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "function": {
+    "python": "parity_wrappers.rt2_header",
+    "rust_op": "rt2.header",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "name": "item",
+      "size": 8589934592,
+      "uid": 2097152,
+      "gid": -1,
+      "mtime_ns": 8589934592000000000,
+      "uname": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+      "gname": "Grüp"
+    }
+  ]
+}

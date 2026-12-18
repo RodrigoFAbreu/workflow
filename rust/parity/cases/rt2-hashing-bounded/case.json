@@ -1,0 +1,26 @@
+{
+  "id": "rt2-hashing-bounded",
+  "kind": "function",
+  "description": "bounded",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "function": {
+    "python": "parity_wrappers.rt2_hashing",
+    "rust_op": "rt2.hashing",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "input",
+    4,
+    [
+      2,
+      0,
+      null,
+      100,
+      -1
+    ]
+  ]
+}

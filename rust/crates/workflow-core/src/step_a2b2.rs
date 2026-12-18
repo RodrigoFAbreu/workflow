@@ -880,6 +880,9 @@ fn plan_transaction(ctx: &mut Ctx<'_>, policy: bool) -> S<Done> {
 }
 
 fn gate_approve(ctx: &mut Ctx<'_>) -> S<Done> {
+    if ctx.opts.get(STAGE) == Some("implementation") {
+        return crate::step_a2d::gate_approve(ctx); // slice A2d
+    }
     plan_transaction(ctx, false)
 }
 
@@ -990,7 +993,7 @@ pub static STEPS: [StepDef; 3] = [
         verb: "approve",
         options: &[
             Opt::required_any(ITEM),
-            Opt::required(STAGE, &["plan"]),
+            Opt::required(STAGE, &["plan", "implementation"]),
             Opt::required_any("--confirmation"),
             Opt::repeated(ATTR),
         ],
