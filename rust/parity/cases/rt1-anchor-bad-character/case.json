@@ -1,0 +1,23 @@
+{
+  "id": "rt1-anchor-bad-character",
+  "kind": "function",
+  "description": "bad-character",
+  "function": {
+    "python": "parity_wrappers.rt1_anchor",
+    "rust_op": "rt1.anchor",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "phase": "MILESTONE_COMPLETE",
+      "reviewed_implementation_head": "gaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "last_transition": "2025-01-01"
+    }
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

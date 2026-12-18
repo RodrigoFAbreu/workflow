@@ -1,0 +1,22 @@
+{
+  "id": "rt1-archive-time-overflow",
+  "kind": "function",
+  "description": "time-overflow",
+  "function": {
+    "python": "parity_wrappers.rt1_archive",
+    "rust_op": "rt1.archive",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "file"
+  ],
+  "kwargs": {
+    "timestamp": 9223372036854775808,
+    "now": 1767225600000000
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}
