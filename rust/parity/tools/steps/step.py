@@ -35,7 +35,8 @@ sys.modules.setdefault("step", sys.modules[__name__])
 
 #: The step modules, in the order the slices were added. Each defines `STEPS`.
 SLICES = ("steps_a2a", "steps_a2b", "steps_a2bii", "steps_a2b2")
-SLICES += ("steps_a2c",)
+SLICES += ("steps_a2c", "steps_a2d")
+SLICES += ("steps_a2e",)
 
 #: The step nouns of the grammar (A2-INV section 1.1). A noun with no verb yet is still a noun.
 NOUNS = ("plan", "review", "bundle", "gate", "amendment", "checkpoint", "impl", "functional",
@@ -49,10 +50,11 @@ EXIT_OK, EXIT_INTERNAL, EXIT_INVALID, EXIT_REFUSED, EXIT_AFTER_COMMIT = 0, 1, 2,
 
 
 class Opt:
-    """One step option: `required`, `repeat` (a list), `choices` (admitted values)."""
+    """One step option: `required`, `repeat` (a list), `choices` (admitted values), `only_stage` (the
+    option is unknown unless `--stage` has this value)."""
 
-    def __init__(self, required=False, repeat=False, choices=None):
-        self.required, self.repeat, self.choices = required, repeat, choices
+    def __init__(self, required=False, repeat=False, choices=None, only_stage=None):
+        self.required, self.repeat, self.choices, self.only_stage = required, repeat, choices, only_stage
 
 
 class Step:
@@ -160,6 +162,9 @@ def parse(argv, steps):
             opts[arg] = value
         i += 2
     for name, spec in step.options.items():
+        if spec.only_stage is not None and name in opts and opts.get("--stage") != spec.only_stage:
+            raise InvalidRequest(step, f"unknown option {repr_str(name)}")
+    for name, spec in step.options.items():
         if spec.required and name not in opts:
             raise InvalidRequest(step, f"missing required option {name}")
         if spec.choices is not None and name in opts and opts[name] not in spec.choices:
@@ -191,7 +196,7 @@ def resolve_work_item(ctx):
         raise Refusal("StateMissing", f"{ws.DEFAULT_STATE_PATH} does not exist")
     if not isinstance(state, dict) or not isinstance(state.get("work_items"), dict):
         raise Refusal("StateMalformed", f"{ws.DEFAULT_STATE_PATH} is not an object holding a work_items object")
-    given = ctx.opts.get("--work-item")
+    given = ctx.opts.get("--work-item", ctx.opts.get("--parent"))
     if given is not None:
         work_item_id, source = given, "argument"
     else:
