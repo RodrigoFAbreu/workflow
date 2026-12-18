@@ -1,0 +1,27 @@
+{
+  "commit": null,
+  "evidence": {
+    "claim": {
+      "adopted": false,
+      "checkpoint_id": "CP1",
+      "claimed_at": "2026-12-12T00:00:00Z",
+      "git_common_dir": "/tmp/parity-a2c-recorded/side-fixture/cwd/.git",
+      "owner_token": "10000000000040008000000000000001",
+      "previous_owner_tokens": [],
+      "repo_root": "/tmp/parity-a2c-recorded/side-fixture/cwd",
+      "schema_version": 3,
+      "takeover_count": 0,
+      "work_item_id": "w1",
+      "worktree_git_dir": "/tmp/parity-a2c-recorded/side-fixture/cwd/other/.git",
+      "worktree_root": "/tmp/parity-a2c-recorded/side-fixture/cwd/other"
+    },
+    "claimed_checkpoint": "CP1",
+    "escape": "'w1' checkpoint 'CP1' is claimed by worktree '/tmp/parity-a2c-recorded/side-fixture/cwd/other'; resume it there, or take the claim over explicitly (take_over_claim) after reviewing the takeover evidence",
+    "holder": "/tmp/parity-a2c-recorded/side-fixture/cwd/other"
+  },
+  "message": "'w1' checkpoint 'CP1' is claimed by worktree '/tmp/parity-a2c-recorded/side-fixture/cwd/other'",
+  "ok": false,
+  "refusal": "CheckpointOwnedByOtherWorktreeError",
+  "state_changed": false,
+  "step": "checkpoint start"
+}

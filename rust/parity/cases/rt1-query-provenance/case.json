@@ -1,0 +1,28 @@
+{
+  "id": "rt1-query-provenance",
+  "kind": "function",
+  "description": "provenance",
+  "function": {
+    "python": "parity_wrappers.rt1_query",
+    "rust_op": "rt1.query",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  ],
+  "kwargs": {
+    "settings": {
+      "pulls": {
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+          "error": "ForgeProvenanceRequiredError"
+        }
+      }
+    }
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

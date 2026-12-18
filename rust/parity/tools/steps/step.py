@@ -35,6 +35,8 @@ sys.modules.setdefault("step", sys.modules[__name__])
 
 #: The step modules, in the order the slices were added. Each defines `STEPS`.
 SLICES = ("steps_a2a", "steps_a2b", "steps_a2bii", "steps_a2b2")
+SLICES += ("steps_a2c",)
+SLICES += ("steps_a2e",)
 
 #: The step nouns of the grammar (A2-INV section 1.1). A noun with no verb yet is still a noun.
 NOUNS = ("plan", "review", "bundle", "gate", "amendment", "checkpoint", "impl", "functional",
@@ -190,7 +192,7 @@ def resolve_work_item(ctx):
         raise Refusal("StateMissing", f"{ws.DEFAULT_STATE_PATH} does not exist")
     if not isinstance(state, dict) or not isinstance(state.get("work_items"), dict):
         raise Refusal("StateMalformed", f"{ws.DEFAULT_STATE_PATH} is not an object holding a work_items object")
-    given = ctx.opts.get("--work-item")
+    given = ctx.opts.get("--work-item", ctx.opts.get("--parent"))
     if given is not None:
         work_item_id, source = given, "argument"
     else:

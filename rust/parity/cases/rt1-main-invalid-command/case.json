@@ -1,0 +1,23 @@
+{
+  "id": "rt1-main-invalid-command",
+  "kind": "function",
+  "description": "invalid-command",
+  "function": {
+    "python": "parity_wrappers.rt1_main",
+    "rust_op": "rt1.main",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "reports"
+    ]
+  ],
+  "kwargs": {
+    "now": 1767225600000000
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

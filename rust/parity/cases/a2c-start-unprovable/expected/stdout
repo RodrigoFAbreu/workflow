@@ -1,0 +1,27 @@
+{
+  "commit": null,
+  "evidence": {
+    "claim": null,
+    "claim_state": "absent",
+    "claimed_checkpoint": null,
+    "escape": "no claim exists for 'w1' -- the escape for a locally IN_PROGRESS checkpoint this worktree cannot prove it originated is the explicit takeover (take_over_claim)",
+    "holder": null,
+    "local_identity": {
+      "identity_observation_id": "<identity-digest>",
+      "path": "/tmp/parity-a2c-recorded/side-fixture/cwd/.ai-review/runtime/WORKTREE_IDENTITY.json",
+      "state": "valid"
+    },
+    "origination": {
+      "commit": "ad5b0a3aeef19f18e8d81b739a65a47e9ad7227e",
+      "examined_commits": 2,
+      "route": "observed",
+      "state_rel_path": "docs/ai-workflow/WORKFLOW_STATE.json",
+      "status": "IN_PROGRESS"
+    }
+  },
+  "message": "'w1' checkpoint 'CP1' is IN_PROGRESS at commit ad5b0a3aeef19f18e8d81b739a65a47e9ad7227e in the origination reference -- a checkout, merge, or reset could have supplied this worktree's own IN_PROGRESS state, so automatic resume cannot be trusted (D-Checkpoint-Ownership's explicit-takeover escape is not yet implemented -- stop and reconcile manually)",
+  "ok": false,
+  "refusal": "CheckpointOriginationUnprovableError",
+  "state_changed": false,
+  "step": "checkpoint start"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "rt1-archive-link",
+  "kind": "function",
+  "description": "link",
+  "function": {
+    "python": "parity_wrappers.rt1_archive",
+    "rust_op": "rt1.archive",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "file"
+  ],
+  "kwargs": {
+    "now": 1767225600000000,
+    "setup": [
+      {
+        "symlink": "file",
+        "to": "target"
+      }
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}
