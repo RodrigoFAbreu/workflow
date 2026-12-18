@@ -22,6 +22,7 @@ use std::path::{Path, PathBuf};
 
 use serde_json::{json, Map, Value};
 
+use crate::fingerprint::BundleKey;
 use crate::forge::{self, Forge, GhRunner, Resolve};
 use crate::git::{self, Captured, CwdRepr, GitEnv, GitError, GitRunner, SubprocessCall};
 use crate::pyfmt::os::{oserror_text, path_text, py_normalize};
@@ -676,6 +677,7 @@ impl Assembly<'_> {
         })
         .collect();
         let mut archives = Vec::new();
+        let mut keyed = Vec::new();
         let mut removing = Vec::new();
         if !linked {
             for name in walk::archive_names(self.archive_dir, &mut self.errors) {
@@ -691,6 +693,7 @@ impl Assembly<'_> {
                     &mut self.errors,
                 )?;
                 if fact["present"] == true {
+                    let key = BundleKey::from_os_bytes(name.as_bytes());
                     let name = path_text(Path::new(&name));
                     let stem = name
                         .strip_suffix(ARCHIVE_SUFFIX)
@@ -701,10 +704,12 @@ impl Assembly<'_> {
                     fields.insert("name".into(), json!(name));
                     fields.insert("work_item_id".into(), json!(stem));
                     fields.insert("item".into(), json!(classes.get(stem).unwrap_or(&"other")));
-                    archives.push(fact);
+                    keyed.push((key, fact));
                 }
             }
-            archives.sort_by(|a, b| a["name"].as_str().cmp(&b["name"].as_str()));
+            // Python sorts the archive names as `str`, by code point.
+            keyed.sort_by(|a, b| a.0.cmp(&b.0));
+            archives = keyed.into_iter().map(|(_, fact)| fact).collect();
             removing = walk::removing_ids(self.archive_dir, &mut self.errors);
         }
         let bytes: u128 = finished
@@ -721,7 +726,7 @@ impl Assembly<'_> {
         let read_errors: Vec<_> = self
             .errors
             .into_iter()
-            .map(|(path, error)| json!({"path": path, "error": error}))
+            .map(|(_, (path, error))| json!({"path": path, "error": error}))
             .collect();
         Ok(json!({
             "schema_version": 1, "kind": "retention-report", "generated_at": iso(self.options.now),

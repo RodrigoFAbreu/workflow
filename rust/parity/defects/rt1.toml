@@ -15,7 +15,14 @@ cases = ["rt1-load-lone-surrogate"]
 
 [[extend]]
 id = "DIV-NONUTF8-PATH-STR"
-cases = ["rt1-main-raw-archive-name"]
+cases = ["rt1-main-raw-archive-name", "rt1-main-raw-name-order"]
+
+[[defect]]
+id = "DIV-RT1-NONUTF8-TEXT"
+kind = "divergence"
+description = "D-007: the RT1 text report (report without --json) with a non-UTF-8 archive or read_errors name. Python writes the name through sys.stdout.write: under a UTF-8 locale it raises UnicodeEncodeError (exit 1), and under the C or C.UTF-8 locale it writes the raw byte. Rust prints the literal text \\udcXX and exits 0, because matching needs the locale's stdout encoding, which the crate does not model. The pin records the harness Python's UnicodeEncodeError and the Rust text. The JSON spelling and the sort order of such names are covered by DIV-NONUTF8-PATH-STR and parity."
+link = ""
+cases = ["rt1-main-raw-name-text"]
 
 [[extend]]
 id = "DIV-NONUTF8-ARGV"
