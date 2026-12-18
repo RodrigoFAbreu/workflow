@@ -1,0 +1,23 @@
+#str
+Retention report for owner/project (1970-01-01T00:00:00Z)
+Archive directory: archives/project
+Time to live: 30 days; the 3 most recent merged items are kept
+
+Finished (3):
+  gone: review folder unreadable; archive unreadable
+  partial: at least 1.0 MiB in 4 files (partly unreadable); no archive
+  move: review folder in .removing; archive 1.0 GiB, 31 days old, prunable
+    4 tracked file(s) under .ai-review/move/
+
+Interrupted removals (1): move, finish them with `remove <id> --apply`
+
+Kept as recent (0): none
+
+Not finished (0):
+  none
+
+Archives (0), prunable (0):
+  none prunable
+
+INCOMPLETE: 1 path(s) could not be read; the sizes, archives and absences above are not reliable for them:
+  foo: PermissionError: x

@@ -1,0 +1,32 @@
+{
+  "id": "rt1-main-repeat",
+  "kind": "function",
+  "description": "repeat",
+  "function": {
+    "python": "parity_wrappers.rt1_main",
+    "rust_op": "rt1.main",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "report",
+      "--repo-root",
+      ".",
+      "--archive-root",
+      "archives",
+      "--ttl-days",
+      "1",
+      "--ttl-days=3650",
+      "--json",
+      "--json"
+    ]
+  ],
+  "kwargs": {
+    "now": 1767225600000000
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

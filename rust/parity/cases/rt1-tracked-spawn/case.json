@@ -1,0 +1,25 @@
+{
+  "id": "rt1-tracked-spawn",
+  "kind": "function",
+  "description": "spawn",
+  "function": {
+    "python": "parity_wrappers.rt1_tracked",
+    "rust_op": "rt1.tracked",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "settings": {
+      "tracked": {
+        "errno": 2
+      }
+    }
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

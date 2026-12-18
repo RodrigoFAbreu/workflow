@@ -339,3 +339,5 @@ for the call-site operands, exit behavior, reuse, and parity evidence.
 The inactive protocol launcher and cutover entry point are documented in [launchers/README.md](../../rust/launchers/README.md).
 
 Signal cleanup for `prepare-review` differs from the Bash launcher: Rust installs no signal handler (DIV-NO-SIGNAL-HANDLERS). The flat-layout signal case pins intent-to-add index entries left by Rust and reset by Bash. Rust buffers output until exit, so stderr emitted by Bash before the signal can be lost.
+
+The inactive protocol launcher and cutover entry point are documented in [launchers/README.md](../../rust/launchers/README.md).

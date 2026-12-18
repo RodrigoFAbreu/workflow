@@ -1,0 +1,23 @@
+{
+  "id": "rt1-tracked-empty",
+  "kind": "function",
+  "description": "empty",
+  "function": {
+    "python": "parity_wrappers.rt1_tracked",
+    "rust_op": "rt1.tracked",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {
+    "settings": {
+      "tracked": {}
+    }
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

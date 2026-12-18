@@ -1,0 +1,20 @@
+{
+  "id": "rt1-iso-old-year",
+  "kind": "function",
+  "description": "old-year",
+  "function": {
+    "python": "parity_wrappers.rt1_iso",
+    "rust_op": "rt1.iso",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    -62135596800000000,
+    0
+  ],
+  "kwargs": {},
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

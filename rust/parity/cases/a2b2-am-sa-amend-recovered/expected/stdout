@@ -1,0 +1,118 @@
+{
+  "amended": true,
+  "approval_commit": "e777fd1445a92fbec530611df4c36c15c93df90e",
+  "basis": "POLICY_SATISFIED",
+  "bundle_id": "d38b76532d4d76253d8e9f4465b1c144e0363634d60a5704af483b90d3eb7dee",
+  "commit": "e777fd1445a92fbec530611df4c36c15c93df90e",
+  "journal_closed": true,
+  "leftover": {
+    "members": [],
+    "staged": []
+  },
+  "materialize": "WRITE",
+  "ok": true,
+  "outcome": "COMMITTED",
+  "phase": "IMPLEMENTING",
+  "reconciliation_outcome": {
+    "CP1": "retained",
+    "CP2": "retained"
+  },
+  "record": {
+    "approved_review_content_id": "a4c6386891ae9b12d3d6ea5b376c195020460204c8545cc0d25ade0af348e8ee",
+    "basis": "POLICY_SATISFIED",
+    "legacy_evidence": null,
+    "policy_evidence": {
+      "adopted_at": null,
+      "adopted_digest": null,
+      "evaluated_at": "2026-12-12T00:00:00Z",
+      "file_digest": null,
+      "floor_digest": null,
+      "inputs": {
+        "gate_status_digest": "208019226c6b1f204dc9cf40421b18bfb7dcdd87f3fee052ed0d7e6aa156165f",
+        "ledger": {
+          "local": {
+            "bundle_id": "d38b76532d4d76253d8e9f4465b1c144e0363634d60a5704af483b90d3eb7dee",
+            "ledger_entry_sha256": "6f55a1b5d7f674a6e012c153d6b14cbffebeb3c35cbe9067f5491ef9e5c5410b",
+            "reviewer_model": "anthropic/claude-opus-5-5",
+            "round": 2,
+            "run_ref": "session:local .ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+            "verdict": "APPROVE",
+            "verdict_sha256": "3fa55a2317ce23f680e9599d549114795e7e262da3d109d0fd07ca06fa467b59"
+          },
+          "manual": {
+            "bundle_id": "d38b76532d4d76253d8e9f4465b1c144e0363634d60a5704af483b90d3eb7dee",
+            "ledger_entry_sha256": "bd8251d274d5c5b4a46ba8ff650b3752233e9949b233e2f8499bb27bc5f625d8",
+            "reviewer_model": "openai/gpt-6",
+            "round": 2,
+            "run_ref": "session:local .ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+            "verdict": "APPROVE",
+            "verdict_sha256": "ade68b07dc0d7b29bfbc36484ade904bdb487cf476fb601bb2b80030c9cfe29a"
+          }
+        },
+        "review_content_id": "a4c6386891ae9b12d3d6ea5b376c195020460204c8545cc0d25ade0af348e8ee"
+      },
+      "policy_digest": "bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+      "policy_source": "default",
+      "requirements": [
+        {
+          "detail": "the approval gate is reachable",
+          "id": "gate_reachable",
+          "met": true
+        },
+        {
+          "detail": "the latest verdict is APPROVE and names the current bundle",
+          "id": "verdict_approve_bound",
+          "met": true
+        },
+        {
+          "detail": "families 'anthropic' and 'openai' differ",
+          "id": "distinct_reviewer_models",
+          "met": true
+        },
+        {
+          "detail": "both stages carry the audit keys",
+          "id": "review_evidence_audited",
+          "met": true
+        }
+      ],
+      "trust": {
+        "review_verdicts": "orchestrator"
+      },
+      "workflow_release": "2.29.22"
+    },
+    "recorded_at": "2026-12-12T00:00:00Z",
+    "review_content_manifest": [
+      {
+        "blob": "068dc7920a3c0a894cac30890815ee2d47cc8f0e",
+        "exists": true,
+        "mode": "100644",
+        "path": "docs/ai-workflow/WORKFLOW_V2_PLAN.md"
+      },
+      {
+        "blob": "4eb8605b69a8ae81277c651aeee4a1a717a93e37",
+        "exists": true,
+        "mode": "100644",
+        "path": "docs/ai-workflow/registry/wi-registry.json"
+      },
+      {
+        "blob": "0cc6dadccce429a201e95e85c20a78bbec7bfa23",
+        "exists": true,
+        "mode": "100644",
+        "path": "docs/ai-workflow/requirements/wi-mapping.json"
+      }
+    ],
+    "reviewed_bundle_id": "d38b76532d4d76253d8e9f4465b1c144e0363634d60a5704af483b90d3eb7dee",
+    "reviewed_content_commit": null,
+    "status": "CURRENT",
+    "user_confirmation": "policy:bae758b4f4ce132042f656ca8ff42d47634c2abae3b005efbb3aa2c9513e56a3",
+    "waived_guarantees": []
+  },
+  "result": "satisfied",
+  "resumed": false,
+  "review_content_id": "a4c6386891ae9b12d3d6ea5b376c195020460204c8545cc0d25ade0af348e8ee",
+  "stage": "plan",
+  "state_changed": true,
+  "step": "gate satisfy",
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}
