@@ -70,19 +70,34 @@ class StateFingerprintLaunchTests(unittest.TestCase):
         self.binary.write_text("#!/usr/bin/python3\nimport json,os,sys\nprint(json.dumps([sys.argv[1:],os.getcwd(),sys.stdin.read(),os.getenv('MARK'),os.getenv('WORKFLOW_PRIVATE_EXECUTABLE')]))\nprint('fixture stderr',file=sys.stderr)\nsys.exit(int(os.getenv('EXIT','0')))\n")
         self.binary.chmod(0o755)
 
-    def run_driver(self, word, *args, cwd=None, env=None, flags=('-I',)):
+    def run_driver(self, word, *args, cwd=None, env=None, flags=('-I',), driver=None):
         e = os.environ.copy()
         for name in ('WORKFLOW_PRIVATE_EXECUTABLE', 'GIT_DIR', 'GIT_WORK_TREE'):
             e.pop(name, None)
         e.update(env or {})
         e['GIT_CEILING_DIRECTORIES'] = str(self.root.parent)
-        command = [sys.executable, *flags, str(self.drivers[word]), *args]
+        command = [sys.executable, *flags, str(driver or self.drivers[word]), *args]
         if flags == ('-I',):
             command = [sys.executable, *flags, '-c',
                        'import runpy,sys; sys.path.insert(0,sys.argv[1]); sys.argv=sys.argv[2:]; runpy.run_path(sys.argv[0],run_name="__main__")',
-                       str(self.private), str(self.drivers[word]), *args]
+                       str(self.private), str(driver or self.drivers[word]), *args]
         return subprocess.run(command, cwd=cwd or self.root,
                               env=e, input='input', text=True, capture_output=True)
+
+    def test_symlinked_launchers_resolve_repository_and_argv(self):
+        elsewhere = self.root / 'elsewhere'
+        elsewhere.mkdir()
+        (elsewhere / 'scripts').mkdir()
+        (elsewhere / 'scripts' / 'workflow').symlink_to(self.binary)
+        for word in INTERFACES:
+            with self.subTest(word=word):
+                link = elsewhere / f'workflow_{word}.py'
+                link.symlink_to(self.drivers[word])
+                direct = self.run_driver(word, 'example', cwd=elsewhere)
+                linked = self.run_driver(word, 'example', cwd=elsewhere, driver=link)
+                self.assertEqual(direct.returncode, 0, direct.stderr)
+                self.assertEqual(linked.returncode, 0, linked.stderr)
+                self.assertEqual(json.loads(linked.stdout)[:2], json.loads(direct.stdout)[:2])
 
     def test_forwarding_and_fallback(self):
         for word in INTERFACES:

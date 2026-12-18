@@ -170,26 +170,42 @@ S1 shadow clock runs independently. The history replay found "no counter-example
 in 8 days of history (December 4-11), with the weekly full
 `both` as the safety net.
 
-Refreshing the stamps is routine after the weekly green audit. Changes to
-fingerprinted harness, CI or shard cost files invalidate every stamp until a
-new green full main run is stamped.
+The maintainer reviewing the weekly parity audit prepares the stamp refresh
+PR while the reports are available. The schedule produces the evidence and
+the Rust checks job validates the committed manifest.
 
-1. Choose a completed green full run on `refs/heads/main` from a push,
-   schedule or manual dispatch. For an on-demand run, dispatch `Rust` on main
-   with `force_full=true`. Note the run ID and head SHA.
+For the first refresh, or after changes to fingerprinted inputs such as the
+shard cost table, use a full run on main that includes those changes. An
+earlier run can have green results for the same cases and still have a
+different fingerprint. Use the next weekly audit or dispatch a run after the
+changes land.
+
+1. Choose a completed green run on `refs/heads/main` from a push, schedule or
+   manual dispatch that covered the whole corpus in both commands. The
+   verdict job records `Record verified full parity coverage` when it
+   verifies that coverage. For an on-demand run, use
+   `gh workflow run rust.yml --ref main -f force_full=true`. Note the run ID
+   and head SHA after it completes.
 2. In a clean worktree at the exact run SHA, run the stamping tool within
    seven days, while the report artifacts are available. The tool uses
    `GITHUB_TOKEN` or `gh auth` to verify the run and fetch its artifacts.
 
    ```bash
-   python3 rust/parity/stamp_recordings.py --worktree "$WORKTREE" --run-id "$RUN_ID"
+   git worktree add -b "$REFRESH_BRANCH" "$WORKTREE" "$HEAD_SHA"
+   python3 rust/parity/stamp_recordings.py --worktree "$WORKTREE" --run-id "$RUN_ID" \
+     --keep-live fg-wsnap-file-attr-ident \
+     --keep-live protocol-p5f-decide-checklist-filter-normalizes
    python3 rust/parity/stamp_recordings.py --check --worktree "$WORKTREE"
    ```
 
-   The tool verifies full coverage and issues stamps for cases green in
-   both commands. Use `--offline-reports` only with test fixtures.
-3. Commit the manifest in a `ci(rust): ...` PR. CI verifies the full source
-   run and recomputes each stamped tree digest and fingerprint ID.
+   The two listed fixtures use Git's `ident` attribute, which expands
+   `$Id$` on checkout. Their on-disk case trees differ from their committed
+   tree digests. `--keep-live` leaves those cases unstamped. The tool still
+   requires complete reports from both commands, and a failure in one of
+   those cases still prevents issuing stamps. Use `--offline-reports` only
+   with test fixtures.
+3. Commit `rust/parity/recording-env.json` in a `ci(rust): ...` PR. CI verifies
+   the full source run and recomputes each stamped tree digest and fingerprint ID.
    Offline `--check` checks self-consistency only. On a main push,
    added, changed or removed stamp entries and changes to their fingerprint
    entries select the affected cases for live parity. A source change

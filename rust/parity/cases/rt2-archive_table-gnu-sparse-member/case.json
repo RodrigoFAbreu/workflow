@@ -1,0 +1,21 @@
+{
+  "id": "rt2-archive_table-gnu-sparse-member",
+  "kind": "function",
+  "description": "gnu-sparse-member",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "function": {
+    "python": "parity_wrappers.rt2_archive_table",
+    "rust_op": "rt2.archive_table",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "item": "current"
+    }
+  ],
+  "defect": "DIV-TAR-SUBSET"
+}

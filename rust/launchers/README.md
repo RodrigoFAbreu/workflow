@@ -3,7 +3,8 @@
 This is the protocol half of the launcher mechanism. It is inactive until the
 release cutover; the scripts in `scripts/` remain the shipped implementation.
 The cutover must package the helper and include it in private copies, and use
-`workflow_protocol_main.py` as the module's main block.
+`workflow_protocol_main.py` as the module's main block. Launchers resolve their
+own path before loading the helper so symlinked launchers find the packaged file.
 
 The executable is selected in order: `WORKFLOW_PRIVATE_EXECUTABLE` (consumed
 before execution), the last explicit root accepted by the complete legacy
@@ -54,3 +55,20 @@ own directory and isolated mode leaves that directory off `sys.path`. The frozen
 script behaves the same, and the cutover leaves the module body unchanged. The
 `-I` tests therefore put the copied directory on `sys.path` before running the
 module.
+
+## Backlog
+
+The inactive backlog main block selects the last explicit `--repo-root` accepted
+by the legacy parser, resolving relative roots from cwd. When the full parse fails,
+it still keeps an explicit `--repo-root` so that root's binary reports the usage
+error. Otherwise it uses Git's
+worktree top level, or cwd when Git cannot supply one. The private handoff takes
+precedence. An execution failure writes one path and reason to stderr, emits no
+stdout and exits 1. The full Python module and its in-process interfaces remain
+available; only the main block changes at cutover.
+
+Q-O3 = A: usage uses the launcher basename, including nested usage. The canonical
+`workflow_backlog.py` retains Python's program name; a renamed `.py` launcher
+uses its new basename. Direct `workflow backlog` keeps `workflow_backlog.py`.
+A launcher whose name does not end in `.py` (for example a symlink without the
+extension) prints `workflow_backlog.py`, where Python prints the invoked name.

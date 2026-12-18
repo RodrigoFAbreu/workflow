@@ -1,0 +1,4 @@
+#!/bin/sh
+[ "$*" = "-dc" ] || exit 77
+sleep 10 </dev/null >/dev/null &
+zstd -dc

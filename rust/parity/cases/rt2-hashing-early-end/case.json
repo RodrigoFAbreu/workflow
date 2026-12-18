@@ -1,0 +1,23 @@
+{
+  "id": "rt2-hashing-early-end",
+  "kind": "function",
+  "description": "early-end",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "function": {
+    "python": "parity_wrappers.rt2_hashing",
+    "rust_op": "rt2.hashing",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "input",
+    7,
+    [
+      -1,
+      null
+    ]
+  ]
+}

@@ -73,7 +73,7 @@ class RecordingTest(unittest.TestCase):
         for command in ("both", "check"):
             self.report(command, {"one": "PASS", "two": "PASS"})
 
-    def stamp(self, *, check=False, source=None, expected=0, online=False, proof=False):
+    def stamp(self, *, check=False, source=None, expected=0, online=False, proof=False, keep_live=()):
         source = source or self.source
         args = ["--worktree", str(self.repo)]
         if check:
@@ -85,6 +85,8 @@ class RecordingTest(unittest.TestCase):
                          "--event", source["event"], "--ref", source["ref"]]
             if proof:
                 args += ["--record-bytecode-proof"]
+        for cid in keep_live:
+            args += ["--keep-live", cid]
         out = io.StringIO()
         with contextlib.redirect_stderr(out), contextlib.redirect_stdout(out):
             self.assertEqual(stamp_recordings.main(args), expected, out.getvalue())
@@ -227,7 +229,41 @@ class RecordingTest(unittest.TestCase):
         self.assertIn("invalid reported fingerprint", self.stamp(expected=1))
         self.reports_green()
         (self.target / "one/untracked").write_text("uncommitted")
-        self.assertIn("worktree case digest differs from HEAD", self.stamp(expected=1))
+        error = self.stamp(expected=1)
+        self.assertIn("worktree case digest differs from HEAD", error)
+        self.assertNotIn("checkout expanded $Id$", error)
+
+    def test_keep_live_leaves_checkout_transformed_case_unstamped(self):
+        case_dir = self.target / "one"
+        fixture = case_dir / "ident.txt"
+        (case_dir / ".gitattributes").write_text("ident.txt ident\n")
+        fixture.write_text("$Id$\n")
+        self.commit()
+        self.source["head_sha"] = self.git("rev-parse", "HEAD")
+        self.reports_green()
+        self.stamp()
+        self.assertIn("one", recordings.load_manifest(self.path)["stamps"])
+
+        fixture.unlink()
+        self.git("checkout", "HEAD", "--", str(fixture))
+        self.assertIn("$Id: ", fixture.read_text())
+        error = self.stamp(expected=1)
+        self.assertIn("worktree case digest differs from HEAD", error)
+        self.assertIn("ident.txt", error)
+        self.assertIn("checkout expanded $Id$ through the ident attribute", error)
+        self.assertIn("--keep-live one", error)
+        self.assertIn("unknown --keep-live case", self.stamp(keep_live=("unknown",), expected=1))
+        self.stamp(keep_live=("one",))
+        self.assertEqual(self.live(), {"one": "unstamped"})
+        self.stamp(check=True)
+
+        self.report("both", {"two": "PASS"})
+        self.assertIn("missing ['one']", self.stamp(keep_live=("one",), expected=1))
+        self.report("both", {"one": "FAIL", "two": "PASS"})
+        self.assertIn("source run is red", self.stamp(keep_live=("one",), expected=1))
+        self.assertEqual(self.live(), {"one": "unstamped"})
+        self.assertIn("only for stamp refreshes", self.stamp(check=True, keep_live=("one",), expected=1))
+        self.assertIn("only for stamp refreshes", self.stamp(proof=True, keep_live=("one",), expected=1))
 
     def test_manifest_check_rejects_hand_edits_missing_provenance_and_duplicate_keys(self):
         self.reports_green()

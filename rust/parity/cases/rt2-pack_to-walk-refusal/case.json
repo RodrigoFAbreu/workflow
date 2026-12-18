@@ -1,0 +1,23 @@
+{
+  "id": "rt2-pack_to-walk-refusal",
+  "kind": "cli",
+  "description": "walk-refusal",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/py_call.py",
+      "--path",
+      "{WF}/scripts",
+      "--path",
+      "{PARITY}/adapters",
+      "parity_wrappers.rt2_pack_to"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "stdin": "{\"op\": \"rt2.pack_to\", \"args\": [{\"zstd\": \"zstd\"}]}"
+}

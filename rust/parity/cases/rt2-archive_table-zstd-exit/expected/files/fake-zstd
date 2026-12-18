@@ -1,0 +1,5 @@
+#!/bin/sh
+[ "$*" = "-dc" ] || exit 77
+zstd -dc
+printf " status text  \n" >&2
+exit 13
