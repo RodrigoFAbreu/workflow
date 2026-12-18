@@ -1,0 +1,19 @@
+{
+  "id": "rt1-load-bom",
+  "kind": "function",
+  "description": "bom",
+  "function": {
+    "python": "parity_wrappers.rt1_load",
+    "rust_op": "rt1.load",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    "."
+  ],
+  "kwargs": {},
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

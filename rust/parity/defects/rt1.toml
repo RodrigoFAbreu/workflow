@@ -1,0 +1,43 @@
+[[defect]]
+id = "DIV-RT1-NSS-HOME"
+kind = "divergence"
+description = "RT1 archive-root expansion for ~user reads /etc/passwd under D-020. Python queries NSS by name, so it can also resolve accounts supplied by sources such as LDAP or sssd and respect the configured NSS lookup order. If /etc/passwd is unreadable, Rust fails even when Python can resolve the name through NSS. If a name has no local passwd entry, Rust raises the same RuntimeError as for an unknown account. The pin supplies a deterministic NSS-only entry on the Python side."
+link = ""
+cases = ["rt1-report-home-nss"]
+
+[[extend]]
+id = "DIV-FLOAT"
+cases = ["rt1-load-float"]
+
+[[extend]]
+id = "DIV-LONE-SURROGATE"
+cases = ["rt1-load-lone-surrogate"]
+
+[[extend]]
+id = "DIV-NONUTF8-PATH-STR"
+cases = ["rt1-main-raw-archive-name", "rt1-main-raw-name-order"]
+
+[[defect]]
+id = "DIV-RT1-NONUTF8-TEXT"
+kind = "divergence"
+description = "D-007: the RT1 text report (report without --json) with a non-UTF-8 archive or read_errors name. Python writes the name through sys.stdout.write: under a UTF-8 locale it raises UnicodeEncodeError (exit 1), and under the C or C.UTF-8 locale it writes the raw byte. Rust prints the literal text \\udcXX and exits 0, because matching needs the locale's stdout encoding, which the crate does not model. The pin records the harness Python's UnicodeEncodeError and the Rust text. The JSON spelling and the sort order of such names are covered by DIV-NONUTF8-PATH-STR and parity."
+link = ""
+cases = ["rt1-main-raw-name-text"]
+
+[[extend]]
+id = "DIV-NONUTF8-ARGV"
+cases = ["rt1-cli-nonutf8-help"]
+
+[[defect]]
+id = "DIV-RT1-PROCFS"
+kind = "divergence"
+description = "Under D-020, on Linux without procfs, Python traverses the borrowed directory descriptor directly, while Rust's safe descriptor-relative traversal uses /proc/self/fd and records an unreadable walk error. The case simulates an unavailable descriptor path on Rust and pins both outcomes."
+link = ""
+cases = ["rt1-report-missing-proc"]
+
+[[defect]]
+id = "DIV-RT1-PLATFORM"
+kind = "divergence"
+description = "Under D-020 Rust supports only x86-64 Linux: its safe descriptor traversal depends on Linux procfs and x86-64 open flag constants. Python accepts other Unix platforms with the required descriptor-relative operations. The fixture simulates Rust's unsupported-platform gate while Python runs with descriptor support; it pins both outcomes."
+link = ""
+cases = ["rt1-report-unsupported-rust"]
