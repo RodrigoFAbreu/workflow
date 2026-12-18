@@ -16,6 +16,7 @@ import parity
 import parity_ci
 import recordings
 from recordings import case_digest
+from test_changed import git
 from test_fingerprint import example_fingerprint
 
 
@@ -24,15 +25,43 @@ class ParityCITest(unittest.TestCase):
         self.temp = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.source = {"run_id": "42", "head_sha": "a" * 40, "event": "push", "ref": "refs/heads/main"}
         self.fingerprint = example_fingerprint()
-        case_root = self.temp / "cases"
+        self.target = self.temp / "rust/parity/cases"
         for name in ("alpha", "beta", "gamma", "delta"):
-            path = case_root / name
+            path = self.target / name
             path.mkdir(parents=True)
             (path / "case.json").write_text(json.dumps({
                 "id": name, "kind": "cli",
                 "argv": {"python": ["{PYTHON}", "-c", "pass"], "rust": ["{PYTHON}", "-c", "pass"]},
             }))
-        self.cases = parity.discover(str(case_root))
+        self.cases = parity.discover(str(self.target))
+
+    def commit(self, message):
+        git(self.temp, "add", "-A")
+        git(self.temp, "commit", "-qm", message)
+
+    def write_recordings(self):
+        for case in self.cases:
+            parity.write_expected(case, parity.run_side(case, "python"))
+
+    def run_ci(self, command, event, ref, *flags, error=None):
+        head = parity_ci.git(self.temp, "rev-parse", "HEAD")
+        output = self.temp / "output"
+        stderr = io.StringIO()
+        argv = [command, str(self.temp / "reports"), "--target", str(self.target),
+                "--shards", "1", "--audit", "0", "--manifest", str(self.temp / "manifest.json"), *flags]
+        (self.temp / "manifest.json").write_text(json.dumps(recordings.EMPTY))
+        with (patch.dict(os.environ, {"GITHUB_SHA": head, "GITHUB_REF": ref, "GITHUB_EVENT_NAME": event,
+                                      "GITHUB_RUN_ID": "42", "GITHUB_OUTPUT": str(output), "PARITY_BYTECODE": "0"}),
+              patch.object(parity, "REPO", self.temp),
+              patch.object(parity, "python_scripts", return_value=self.temp / "scripts"),
+              patch.object(parity_ci.oracle, "scripts_digest", return_value=self.fingerprint["fields"]["oracle_scripts"]),
+              patch.object(parity_ci.fingerprint, "probe", return_value=self.fingerprint),
+              contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(stderr)):
+            code = parity_ci.main(argv)
+        self.assertEqual(code, int(error is not None), stderr.getvalue())
+        if error is not None:
+            self.assertIn(error, stderr.getvalue())
+        return head
 
     def test_schedule_dispatch_and_routine_modes(self):
         self.assertTrue(parity_ci.is_full("schedule", False, False))
@@ -40,6 +69,119 @@ class ParityCITest(unittest.TestCase):
         self.assertTrue(parity_ci.is_full("workflow_dispatch", False, True))
         for event in ("push", "pull_request", "workflow_dispatch"):
             self.assertFalse(parity_ci.is_full(event, False, False))
+        full = {case.id: "forced-full" for case in self.cases}
+        unstamped = dict.fromkeys(full, "unstamped")
+        for event, force, proof, expected in (
+            ("schedule", False, False, full),
+            ("workflow_dispatch", True, False, full),
+            ("workflow_dispatch", False, True, full),
+            ("workflow_dispatch", False, False, unstamped),
+        ):
+            with self.subTest(event=event, force=force, proof=proof):
+                changed = parity_ci.diff_cases(self.target, self.cases, event)
+                self.assertEqual(changed, set())
+                self.assertEqual(parity_ci.select_live(
+                    self.cases, recordings.EMPTY, self.fingerprint, "sha1", changed,
+                    parity_ci.is_full(event, force, proof), event=event, audit=None), expected)
+
+    def test_pr_diff_uses_discovered_directories_and_drops_deleted_ids(self):
+        nested = self.target / "group/deeper/gamma"
+        nested.parent.mkdir(parents=True)
+        (self.target / "gamma").rename(nested)
+        (self.target / "alpha/input").mkdir()
+        (self.target / "alpha/input/file").write_text("same file through the rename\n")
+        git(self.temp, "init", "-q")
+        self.commit("base")
+
+        (self.target / "alpha").rename(self.target / "alpha-renamed")
+        spec_path = self.target / "alpha-renamed/case.json"
+        spec = json.loads(spec_path.read_text())
+        spec["id"] = "alpha-renamed"
+        spec_path.write_text(json.dumps(spec))
+        git(self.temp, "rm", "-qr", str(self.target / "beta"))
+        (nested / "expected").mkdir()
+        (nested / "expected/out").write_text("updated\n")
+        (self.target / "group/shared").write_text("outside the nested case\n")
+        self.commit("rename, delete and change a nested recording")
+
+        cases = parity.discover(str(self.target))
+        self.assertEqual({case.id for case in cases}, {"alpha-renamed", "delta", "gamma"})
+        self.assertEqual(parity_ci.diff_cases(self.target, cases, "pull_request"), {"alpha-renamed", "gamma"})
+
+    def test_pr_global_changes_select_nothing_live(self):
+        self.write_recordings()
+        git(self.temp, "init", "-q")
+        self.commit("base")
+        for relative in ("rust/parity/cases/shared.txt", "rust/parity/adapters/wrapper.py",
+                         "rust/parity/tools/steps/step.py", "rust/parity/defects/entry.toml",
+                         "rust/parity/recording-env.json", ".github/workflows/rust.yml",
+                         "rust/parity/oracle.json"):
+            with self.subTest(path=relative):
+                path = self.temp / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("updated\n")
+                self.commit(relative)
+                self.assertEqual(parity_ci.diff_cases(self.target, self.cases, "pull_request"), set())
+        event, ref = "pull_request", "refs/pull/42/merge"
+        self.run_ci("shard", event, ref, "--shard", "1/1")
+        self.run_ci("verdict", event, ref)
+        report = json.loads((self.temp / "reports/both-1.json").read_text())
+        self.assertEqual(report["live"], {})
+        with contextlib.redirect_stdout(io.StringIO()):
+            changed = parity_ci.diff_cases(self.target, self.cases, "push")
+        self.assertEqual(changed, {case.id for case in self.cases})
+        self.assertEqual(parity_ci.select_live(
+            self.cases, recordings.EMPTY, self.fingerprint, "sha1", changed, False, event="push", audit=None),
+            dict.fromkeys(changed, "touched"))
+
+    def test_pr_verdict_requires_exact_own_directory_coverage(self):
+        self.write_recordings()
+        git(self.temp, "init", "-q")
+        self.commit("base")
+        (self.target / "alpha/notes.txt").write_text("updated\n")
+        self.commit("one changed case")
+        event, ref = "pull_request", "refs/pull/42/merge"
+        self.run_ci("shard", event, ref, "--shard", "1/1")
+        self.run_ci("verdict", event, ref)
+
+        path = self.temp / "reports/both-1.json"
+        original = json.loads(path.read_text())
+        self.assertEqual(original["live"], {"alpha": "own-directory"})
+        self.assertIn("full=false", (self.temp / "output").read_text().splitlines())
+        for extra, error in ((False, "missing ['alpha']"), (True, "unexpected ['beta']")):
+            with self.subTest(error=error):
+                report = copy.deepcopy(original)
+                if extra:
+                    report["live"]["beta"] = "own-directory"
+                    report["cases"].append(["beta", "PASS", 0])
+                    report["summary"]["PASS"] += 1
+                else:
+                    report.update(live={}, cases=[], summary={})
+                path.write_text(json.dumps(report))
+                self.run_ci("verdict", event, ref, error=error)
+
+    def test_pr_diff_failure_selects_full_corpus(self):
+        self.write_recordings()
+        git(self.temp, "init", "-q")
+        self.commit("base without a parent")
+        event, ref = "pull_request", "refs/pull/42/merge"
+        self.run_ci("shard", event, ref, "--shard", "1/1")
+        self.run_ci("verdict", event, ref)
+        report = json.loads((self.temp / "reports/both-1.json").read_text())
+        self.assertEqual(report["live"], {case.id: "diff-unavailable" for case in self.cases})
+
+    def test_force_full_dispatch_verifies_non_main_branch_tip(self):
+        self.write_recordings()
+        git(self.temp, "init", "-qb", "parity-candidate")
+        self.commit("candidate")
+        event, ref = "workflow_dispatch", "refs/heads/parity-candidate"
+        self.run_ci("shard", event, ref, "--shard", "1/1", "--force-full")
+        head = self.run_ci("verdict", event, ref, "--force-full")
+        self.assertEqual(head, parity_ci.git(self.temp, "rev-parse", ref))
+        report = json.loads((self.temp / "reports/both-1.json").read_text())
+        self.assertEqual(report["source"], {"head_sha": head, "event": event, "ref": ref, "run_id": "42"})
+        self.assertEqual(report["live"], {case.id: "forced-full" for case in self.cases})
+        self.assertEqual((self.temp / "output").read_text().splitlines()[-2:], ["full=true", "proof=false"])
 
     def test_verdict_replays_each_shards_fingerprint_and_checks_exact_coverage(self):
         manifest = {"source": self.source, "fingerprints": {self.fingerprint["id"]: self.fingerprint["fields"]},
@@ -61,7 +203,7 @@ class ParityCITest(unittest.TestCase):
 
         def verify(data):
             parity_ci.verify_verdict(data, self.cases, 2, manifest, "sha1", {changed}, False,
-                                     scripts_digest=fields["oracle_scripts"])
+                                     event="push", scripts_digest=fields["oracle_scripts"])
 
         with contextlib.redirect_stdout(io.StringIO()):
             verify(reports)
@@ -139,7 +281,7 @@ class ParityCITest(unittest.TestCase):
         self.assertEqual(set(reports["check", "1/1"][1]), {case.id for case in self.cases})
         self.assertFalse(parity_ci.verify_verdict(
             reports, self.cases, 1, manifest, "sha1", touched, False,
-            scripts_digest=self.fingerprint["fields"]["oracle_scripts"]))
+            event="push", scripts_digest=self.fingerprint["fields"]["oracle_scripts"]))
         records = [json.loads(line) for line in (args.reports / "timing-1.jsonl").read_text().splitlines()]
         phases = [row for row in records if row["type"] == "phase"]
         self.assertEqual([row["phase"] for row in phases],
@@ -291,18 +433,21 @@ class ParityCITest(unittest.TestCase):
             parity.write_expected(case, parity.run_side(case, "python"))
             manifest["stamps"][case.id]["digest"] = case_digest(case, "sha1")
         args.manifest.write_text(json.dumps(manifest))
-        for status, reason in (("43", "audit-red"), ("unavailable", "audit-unavailable"),
-                               ("41", None), ("0", None)):
-            with (self.subTest(status=status), patch.dict(os.environ, {"PARITY_BYTECODE": "0"}),
+        for event, status, reason in (("push", "43", "audit-red"), ("push", "unavailable", "audit-unavailable"),
+                                      ("push", "41", None), ("push", "0", None),
+                                      ("pull_request", "43", "audit-red"),
+                                      ("pull_request", "unavailable", "audit-unavailable")):
+            source = dict(self.source, event=event)
+            with (self.subTest(event=event, status=status), patch.dict(os.environ, {"PARITY_BYTECODE": "0"}),
                   patch.object(parity_ci.fingerprint, "probe", return_value=self.fingerprint),
                   contextlib.redirect_stdout(io.StringIO())):
                 audit = recordings.audit_reason(status, manifest)
                 self.assertEqual(audit, reason)
-                self.assertEqual(parity_ci.run_shard(args, self.cases, self.source, "sha1", set(), False,
+                self.assertEqual(parity_ci.run_shard(args, self.cases, source, "sha1", set(), False,
                                                     audit=audit), 0)
-                reports = parity_ci.read_reports(args.reports, 1, ("both", "check"), self.source)
+                reports = parity_ci.read_reports(args.reports, 1, ("both", "check"), source)
                 self.assertEqual(reports["both", "1/1"][0]["live"],
                                  {case.id: reason for case in self.cases} if reason else {})
                 self.assertEqual(parity_ci.verify_verdict(
-                    reports, self.cases, 1, manifest, "sha1", set(), False, audit=audit,
+                    reports, self.cases, 1, manifest, "sha1", set(), False, event=event, audit=audit,
                     scripts_digest=self.fingerprint["fields"]["oracle_scripts"]), bool(reason))
