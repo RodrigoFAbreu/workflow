@@ -1,0 +1,124 @@
+{
+  "id": "rt1-main-incomplete-json",
+  "kind": "function",
+  "description": "incomplete-json",
+  "function": {
+    "python": "parity_wrappers.rt1_main",
+    "rust_op": "rt1.main",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "report",
+      "--repo-root",
+      ".",
+      "--archive-root",
+      "archives",
+      "--json"
+    ]
+  ],
+  "kwargs": {
+    "now": 1767225600000000,
+    "settings": {
+      "pulls": {
+        "0000000000000000000000000000000000000000": [
+          {
+            "state": "MERGED",
+            "headRefOid": "0000000000000000000000000000000000000000",
+            "number": 1,
+            "url": "https://example.invalid/pr/1"
+          }
+        ],
+        "0000000000000000000000000000000000000001": [
+          {
+            "state": "MERGED",
+            "headRefOid": "0000000000000000000000000000000000000001",
+            "number": 2,
+            "url": "https://example.invalid/pr/1"
+          }
+        ],
+        "0000000000000000000000000000000000000002": [
+          {
+            "state": "MERGED",
+            "headRefOid": "0000000000000000000000000000000000000002",
+            "number": 3,
+            "url": "https://example.invalid/pr/1"
+          }
+        ],
+        "0000000000000000000000000000000000000003": [
+          {
+            "state": "MERGED",
+            "headRefOid": "0000000000000000000000000000000000000003",
+            "number": 4,
+            "url": "https://example.invalid/pr/1"
+          }
+        ],
+        "0000000000000000000000000000000000000004": [
+          {
+            "state": "MERGED",
+            "headRefOid": "0000000000000000000000000000000000000004",
+            "number": 5,
+            "url": "https://example.invalid/pr/1"
+          }
+        ],
+        "0000000000000000000000000000000000000005": [
+          {
+            "state": "MERGED",
+            "headRefOid": "0000000000000000000000000000000000000005",
+            "number": 6,
+            "url": "https://example.invalid/pr/1"
+          }
+        ],
+        "0000000000000000000000000000000000000006": [
+          {
+            "state": "MERGED",
+            "headRefOid": "0000000000000000000000000000000000000006",
+            "number": 7,
+            "url": "https://example.invalid/pr/1"
+          }
+        ],
+        "0000000000000000000000000000000000000007": [
+          {
+            "state": "MERGED",
+            "headRefOid": "0000000000000000000000000000000000000007",
+            "number": 8,
+            "url": "https://example.invalid/pr/1"
+          }
+        ]
+      },
+      "tracked": {
+        "stdout": ".ai-review/old/sub/x\u0000.ai-review/old/staged\u0000.ai-review/missing/staged\u0000"
+      }
+    },
+    "setup": [
+      {
+        "mtime": "archives/project/old.tar.zst",
+        "us": 1764547200000000
+      },
+      {
+        "mtime": "archives/project/new-a.tar.zst",
+        "us": 1764633600000000
+      },
+      {
+        "mtime": "archives/project/open.tar.zst",
+        "us": 1764547200000001
+      },
+      {
+        "mtime": "archives/project/unrelated.tar.zst",
+        "us": 1764547199999999
+      },
+      {
+        "mtime": "archives/project/future.tar.zst",
+        "us": 1775865600000000
+      }
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "chmod": {
+    ".ai-review/old": "0o000"
+  }
+}

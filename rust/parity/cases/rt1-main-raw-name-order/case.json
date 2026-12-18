@@ -1,0 +1,43 @@
+{
+  "id": "rt1-main-raw-name-order",
+  "kind": "function",
+  "description": "raw-name-order",
+  "function": {
+    "python": "parity_wrappers.rt1_main",
+    "rust_op": "rt1.main",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "report",
+      "--repo-root",
+      ".",
+      "--archive-root",
+      "archives",
+      "--json"
+    ]
+  ],
+  "kwargs": {
+    "now": 1767225600000000,
+    "setup": [
+      {
+        "mtime": "archives/project/source",
+        "us": 1767225600000000
+      },
+      {
+        "link_bytes": "archives/project/ab.tar.zst",
+        "from": "archives/project/source"
+      },
+      {
+        "link_bytes": "archives/project/aÿ.tar.zst",
+        "from": "archives/project/source"
+      }
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "defect": "DIV-NONUTF8-PATH-STR"
+}

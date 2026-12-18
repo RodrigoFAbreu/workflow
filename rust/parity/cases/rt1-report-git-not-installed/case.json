@@ -1,0 +1,27 @@
+{
+  "id": "rt1-report-git-not-installed",
+  "kind": "function",
+  "description": "git-not-installed",
+  "function": {
+    "python": "parity_wrappers.rt1_report",
+    "rust_op": "rt1.report",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "archives"
+  ],
+  "kwargs": {
+    "now": 1767225600000000,
+    "settings": {
+      "origin": {
+        "errno": 2
+      }
+    }
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,33 @@
+{
+  "id": "rt1-query-merged",
+  "kind": "function",
+  "description": "merged",
+  "function": {
+    "python": "parity_wrappers.rt1_query",
+    "rust_op": "rt1.query",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  ],
+  "kwargs": {
+    "settings": {
+      "pulls": {
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": [
+          {
+            "state": "MERGED",
+            "headRefOid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "number": 1,
+            "url": "https://example.invalid/pr/1"
+          }
+        ]
+      }
+    }
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

@@ -1,0 +1,27 @@
+{
+  "id": "rt1-report-project-dot-dot",
+  "kind": "function",
+  "description": "project-dot-dot",
+  "function": {
+    "python": "parity_wrappers.rt1_report",
+    "rust_op": "rt1.report",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "archives"
+  ],
+  "kwargs": {
+    "now": 1767225600000000,
+    "settings": {
+      "origin": {
+        "stdout": "https://github.com/owner/.."
+      }
+    }
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}

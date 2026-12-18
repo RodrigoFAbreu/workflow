@@ -1,0 +1,28 @@
+{
+  "id": "rt1-main-default-clock-and-repo",
+  "kind": "function",
+  "description": "default-clock-and-repo",
+  "function": {
+    "python": "parity_wrappers.rt1_main",
+    "rust_op": "rt1.main",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      "report",
+      "--json",
+      "--archive-root",
+      "archives"
+    ]
+  ],
+  "kwargs": {
+    "now": 1767225600000000,
+    "default_clock": true,
+    "default_repo": true
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}
