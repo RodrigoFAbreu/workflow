@@ -1,0 +1,28 @@
+{
+  "id": "rt2-pack-root-symlink",
+  "kind": "function",
+  "description": "root-symlink",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "function": {
+    "python": "parity_wrappers.rt2_pack",
+    "rust_op": "rt2.pack",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "dirs": [
+        "elsewhere"
+      ],
+      "links": [
+        [
+          "item",
+          "elsewhere"
+        ]
+      ]
+    }
+  ]
+}

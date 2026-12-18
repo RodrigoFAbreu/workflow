@@ -1,0 +1,29 @@
+{
+  "id": "rt2-verify-wrong-link-kind",
+  "kind": "function",
+  "description": "wrong-link-kind",
+  "cwd_tree": true,
+  "env": {},
+  "normalize": [],
+  "function": {
+    "python": "parity_wrappers.rt2_verify",
+    "rust_op": "rt2.verify",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "records": [
+        {
+          "kind": "dir"
+        },
+        {
+          "kind": "symlink",
+          "path": "link",
+          "target": "a"
+        }
+      ]
+    }
+  ]
+}

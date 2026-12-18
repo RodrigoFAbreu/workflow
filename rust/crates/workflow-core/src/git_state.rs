@@ -1039,6 +1039,35 @@ pub(crate) fn scoped_state_from(
     Ok(Value::Object(scoped))
 }
 
+/// The blob `stage_scoped_state` would stage for `working` over `head` (OQ2: what a recovered
+/// write's commit is checked against): git's hash of the scoped state's canonical bytes, `None`
+/// when scoped staging would not stage (no `HEAD` state, a non-object, or nothing outside the scope
+/// differs).
+pub(crate) fn scoped_stage_blob(
+    git: &dyn GitRunner,
+    repo_root: &Path,
+    head: &Value,
+    working: &Value,
+    scope: &Scope,
+) -> Result<Option<String>, Error> {
+    if !py_truthy(head) || !matches!(working, Value::Object(_)) {
+        return Ok(None);
+    }
+    if scope_outside_equal(head, working, scope)? {
+        return Ok(None);
+    }
+    let scoped = scoped_state_from(head, working, scope)?;
+    let bytes = canonical_state_bytes(&scoped).map_err(|e| {
+        crate::wferr::Error::Workflow(crate::errors::WorkflowError::from_json_error(&e))
+    })?;
+    Ok(Some(hash_object_stdin(
+        git,
+        repo_root,
+        &["git", "hash-object", "--stdin"],
+        &bytes,
+    )?))
+}
+
 /// `stage_scoped_state(repo_root, scope)` (workflow_state.py:20988): item- or
 /// top-level-scoped staging of `WORKFLOW_STATE.json`. Returns whether it staged.
 pub fn stage_scoped_state(
