@@ -116,6 +116,8 @@ pub mod pyconst;
 pub mod pyfmt;
 pub mod pyjson;
 pub mod pytables;
+pub mod retention;
+pub mod retention_rt1_ops;
 pub mod state_io;
 pub mod state_io_ops;
 pub mod state_reader;

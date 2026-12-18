@@ -1,0 +1,22 @@
+{
+  "id": "rt1-cli-bad-ttl",
+  "kind": "cli",
+  "description": "bad-ttl",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "-I",
+      "{WF}/scripts/workflow_retention.py",
+      "report",
+      "--ttl-days=0"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-retention-cli",
+      "report",
+      "--ttl-days=0"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

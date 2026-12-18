@@ -1,0 +1,28 @@
+{
+  "id": "rt1-report-removing-sorted",
+  "kind": "function",
+  "description": "removing-sorted",
+  "function": {
+    "python": "parity_wrappers.rt1_report",
+    "rust_op": "rt1.report",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-core-parity-shim"
+    ]
+  },
+  "args": [
+    ".",
+    "archives"
+  ],
+  "kwargs": {
+    "now": 1767225600000000,
+    "setup": [
+      {
+        "symlink": "archives/project/.removing/link",
+        "to": "z"
+      }
+    ]
+  },
+  "cwd_tree": true,
+  "env": {},
+  "normalize": []
+}
