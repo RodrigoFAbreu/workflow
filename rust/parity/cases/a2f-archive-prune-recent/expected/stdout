@@ -1,0 +1,12 @@
+{
+  "code": "not_prunable",
+  "commit": null,
+  "evidence": {
+    "next_step": "it becomes prunable when it is older than the time to live"
+  },
+  "message": "old.tar.zst is 1 days old, not above the time to live of 30 days",
+  "ok": false,
+  "refusal": "RetentionError",
+  "state_changed": false,
+  "step": "archive prune"
+}

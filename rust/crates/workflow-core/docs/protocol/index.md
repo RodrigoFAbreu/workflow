@@ -47,6 +47,8 @@ headings, one level up. In the order the slices were written:
 - [Slice A2e: functional review and acceptance steps](a2e.md)
 - [Slice RT2: the retention tar writer and archive verification](rt2.md)
 - [Slice RT3: retention apply and the retention command line](rt3.md)
+- [Slice A2e: functional review and acceptance steps](a2e.md)
+- [Slice A2f: PR review, policy adoption, retention and legacy retirement](a2f.md)
 
 ## Adding a slice
 

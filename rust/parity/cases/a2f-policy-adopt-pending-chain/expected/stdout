@@ -1,0 +1,48 @@
+{
+  "adoption_merge": null,
+  "commit": "d25c5b8c41f3381218ce9a736567cda7c03ba5c3",
+  "commit_sha": "d25c5b8c41f3381218ce9a736567cda7c03ba5c3",
+  "digest": "0bf5afeb7ec76d03efa285eb84108ff4b93bbaa213c5c0a888c371b4f74d5cc3",
+  "effective_policy": {
+    "acceptance": {
+      "human": false,
+      "require_ci": true,
+      "required_flows": [
+        "smoke"
+      ],
+      "requires_pr_approved": false
+    },
+    "plan_approval": {
+      "human": false,
+      "require": [
+        "distinct_reviewer_models"
+      ]
+    },
+    "pr_review": {
+      "enabled": true,
+      "reopen_on": [
+        "changes_requested",
+        "checks_failed"
+      ]
+    },
+    "technical_approval": {
+      "human": false,
+      "require": [
+        "distinct_reviewer_models"
+      ]
+    }
+  },
+  "lowered": [
+    "plan_approval.human",
+    "technical_approval.human",
+    "acceptance.human"
+  ],
+  "ok": true,
+  "recovered": false,
+  "result": "adopted",
+  "source": "adopted",
+  "state_changed": true,
+  "step": "policy adopt",
+  "work_item_id": null,
+  "work_item_source": null
+}

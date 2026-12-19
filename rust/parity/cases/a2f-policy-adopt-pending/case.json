@@ -1,0 +1,53 @@
+{
+  "id": "a2f-policy-adopt-pending",
+  "kind": "cli",
+  "description": "policy adopt pending",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "export TMPDIR=\"${PWD%/*}\"; \"$@\" > .git/a2e-out 2> .git/a2e-err; s=$?; sed -e \"s#$PWD#<CWD>#g\" -e \"s#$HOME#<HOME>#g\" .git/a2e-out; sed -e \"s#$PWD#<CWD>#g\" -e \"s#$HOME#<HOME>#g\" .git/a2e-err >&2; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git status --porcelain=v1 --untracked-files=no; git ls-files --stage; } > .a2f-git; if test -d \"$HOME/.local/share/workflow-archive/n\"; then cp -a \"$HOME/.local/share/workflow-archive/n\" .a2f-archives; fi; exit $s",
+      "sh",
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "policy",
+      "adopt",
+      "--confirmation",
+      "gate_policy 0bf5afeb7ec7"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "export TMPDIR=\"${PWD%/*}\"; \"$@\" > .git/a2e-out 2> .git/a2e-err; s=$?; sed -e \"s#$PWD#<CWD>#g\" -e \"s#$HOME#<HOME>#g\" .git/a2e-out; sed -e \"s#$PWD#<CWD>#g\" -e \"s#$HOME#<HOME>#g\" .git/a2e-err >&2; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git status --porcelain=v1 --untracked-files=no; git ls-files --stage; } > .a2f-git; if test -d \"$HOME/.local/share/workflow-archive/n\"; then cp -a \"$HOME/.local/share/workflow-archive/n\" .a2f-archives; fi; exit $s",
+      "sh",
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "policy",
+      "adopt",
+      "--confirmation",
+      "gate_policy 0bf5afeb7ec7"
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "default_branch": "main",
+    "commits": [
+      {
+        "id": "c0",
+        "files": {
+          "docs/ai-workflow/GATE_POLICY.json": "{\n  \"gates\": {\n    \"acceptance\": {\n      \"require_ci\": true,\n      \"required_flows\": [\n        \"smoke\"\n      ],\n      \"requires_pr_approved\": false\n    },\n    \"plan_approval\": {\n      \"require\": [\n        \"distinct_reviewer_models\"\n      ]\n    },\n    \"technical_approval\": {\n      \"require\": [\n        \"distinct_reviewer_models\"\n      ]\n    }\n  },\n  \"human_approval\": false,\n  \"pr_review\": {\n    \"enabled\": true,\n    \"reopen_on\": [\n      \"changes_requested\",\n      \"checks_failed\"\n    ]\n  },\n  \"schema_version\": 1\n}\n"
+        },
+        "message": "c0\n"
+      }
+    ],
+    "untracked": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"gate_policy_adoption\": {\n    \"sha256\": \"0bf5afeb7ec76d03efa285eb84108ff4b93bbaa213c5c0a888c371b4f74d5cc3\",\n    \"adopted_at\": \"2026-12-12T00:00:00Z\",\n    \"confirmation\": \"gate_policy 0bf5afeb7ec7\",\n    \"policy\": {\n      \"gates\": {\n        \"acceptance\": {\n          \"require_ci\": true,\n          \"required_flows\": [\n            \"smoke\"\n          ],\n          \"requires_pr_approved\": false\n        },\n        \"plan_approval\": {\n          \"require\": [\n            \"distinct_reviewer_models\"\n          ]\n        },\n        \"technical_approval\": {\n          \"require\": [\n            \"distinct_reviewer_models\"\n          ]\n        }\n      },\n      \"human_approval\": false,\n      \"pr_review\": {\n        \"enabled\": true,\n        \"reopen_on\": [\n          \"changes_requested\",\n          \"checks_failed\"\n        ]\n      },\n      \"schema_version\": 1\n    },\n    \"history\": [],\n    \"lowered\": []\n  },\n  \"gate_policy_floor\": {\n    \"policy\": {\n      \"plan_approval\": {\n        \"human\": false,\n        \"require\": [\n          \"distinct_reviewer_models\"\n        ]\n      },\n      \"technical_approval\": {\n        \"human\": false,\n        \"require\": [\n          \"distinct_reviewer_models\"\n        ]\n      },\n      \"acceptance\": {\n        \"human\": false,\n        \"require_ci\": true,\n        \"required_flows\": [\n          \"smoke\"\n        ],\n        \"requires_pr_approved\": false\n      },\n      \"pr_review\": {\n        \"enabled\": true,\n        \"reopen_on\": [\n          \"changes_requested\",\n          \"checks_failed\"\n        ]\n      }\n    },\n    \"digest\": \"8fd2aaf6e3e99eafb5515ebe200d303bd2a1ccde50b77eedce064ea5d09d1f47\",\n    \"recorded_at\": \"2026-12-12T00:00:00Z\",\n    \"observed\": [\n      \"0bf5afeb7ec76d03efa285eb84108ff4b93bbaa213c5c0a888c371b4f74d5cc3\"\n    ]\n  }\n}\n"
+    }
+  },
+  "defect": "DIV-OQ2-PENDING-POLICY-ADOPTION"
+}
