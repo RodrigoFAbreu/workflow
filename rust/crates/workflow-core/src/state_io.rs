@@ -260,33 +260,22 @@ pub(crate) fn replace(src: &Path, dst: &Path) -> Result<(), WorkflowError> {
 /// `os.link(src, dst)`: the error names both paths. A NUL in either path is the path
 /// converter's `ValueError` (`link: embedded null character in src` / `dst`) before any system
 /// call; the source is converted first (CPython 3.14).
-#[allow(unsafe_code)] // linkat is required for Python's source-symlink semantics.
 pub(crate) fn link(src: &Path, dst: &Path) -> Result<(), WorkflowError> {
+    let mut c_paths = Vec::with_capacity(2);
     for (path, name) in [(src, "src"), (dst, "dst")] {
-        if path.as_os_str().as_encoded_bytes().contains(&0) {
-            return Err(WorkflowError::builtin(
-                "ValueError",
-                format!("link: embedded null character in {name}"),
-            ));
+        match std::ffi::CString::new(path.as_os_str().as_encoded_bytes()) {
+            Ok(c_path) => c_paths.push(c_path),
+            Err(_) => {
+                return Err(WorkflowError::builtin(
+                    "ValueError",
+                    format!("link: embedded null character in {name}"),
+                ))
+            }
         }
     }
-    let src_c = std::ffi::CString::new(src.as_os_str().as_encoded_bytes()).unwrap();
-    let dst_c = std::ffi::CString::new(dst.as_os_str().as_encoded_bytes()).unwrap();
-    // SAFETY: both C strings are NUL-terminated and remain alive for the call.
-    let rc = unsafe {
-        libc::linkat(
-            libc::AT_FDCWD,
-            src_c.as_ptr(),
-            libc::AT_FDCWD,
-            dst_c.as_ptr(),
-            libc::AT_SYMLINK_FOLLOW,
-        )
-    };
-    if rc == 0 {
-        Ok(())
-    } else {
-        Err(oserror(&io::Error::last_os_error(), Some(src), Some(dst)))
-    }
+    // CPython's default `follow_symlinks=True`: a symlink source links its target (D-020).
+    crate::sys_access::link_follow(&c_paths[0], &c_paths[1])
+        .map_err(|e| oserror(&e, Some(src), Some(dst)))
 }
 
 /// `dir_fd = os.open(dir, O_RDONLY); os.fsync(dir_fd); os.close(dir_fd)`.
@@ -838,6 +827,11 @@ mod tests {
                 missing_dest.display()
             )
         );
+        let e = link(Path::new("a\0b"), &missing_dest).unwrap_err();
+        assert_eq!(e.class(), "ValueError");
+        assert_eq!(e.message(), "link: embedded null character in src");
+        let e = link(&target, Path::new("a\0b")).unwrap_err();
+        assert_eq!(e.message(), "link: embedded null character in dst");
         std::fs::remove_dir_all(root).unwrap();
     }
 
