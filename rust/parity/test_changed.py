@@ -260,6 +260,53 @@ class AdapterSelectionTest(unittest.TestCase):
             with self.subTest(src=src):
                 self.assertIsNone(parity.adapter_imports({"parity_wrappers": src}))
 
+    def test_computed_getattr_fails_closed_in_both_analyses(self):
+        for call in ("getattr(sys, name)", "getattr(sys, f'{name}')",
+                     "getattr(sys, attribute())", "getattr(*args)",
+                     "getattr(sys, 'other', *args)", "getattr(sys)", "getattr()",
+                     "getattr(sys, 42)"):
+            with self.subTest(call=call):
+                src = "import sys\nvalue = %s\n" % call
+                self.assertIsNone(parity.adapter_imports({"w": src}))
+                self.assertIn("getattr(computed)", parity._dynamic_uses(ast.parse(src), "w"))
+        src = "import sys\nvalue = getattr(sys, 'other')\n"
+        self.assertEqual(parity.adapter_imports({"w": src}), {"w": {"sys"}})
+        self.assertEqual(parity._dynamic_uses(ast.parse(src), "w"), [])
+
+    def test_aliased_getattr_and_attrgetter_fail_closed(self):
+        cases = (
+            ("from operator import attrgetter as ag\nf = ag(name)\n", "import(alias attrgetter)"),
+            ("import operator as op\nf = op.attrgetter(name)\n", "import(alias operator)"),
+            ("import builtins as b\nvalue = b.getattr(sys, name)\n", "import(alias builtins)"),
+            ("from builtins import getattr as g\nvalue = g(sys, name)\n", "import(alias getattr)"),
+            ("import builtins\nvalue = builtins.getattr(obj, name)\n", "getattr(computed)"),
+            ("getattr\n", "getattr(alias)"),
+            ("g = getattr\n", "getattr(alias)"),
+            ("f(getattr)\n", "getattr(alias)"),
+            ("import builtins\ng = builtins.getattr\n", "getattr(alias)"),
+            ("import operator\nf = operator.attrgetter(name)\n", "attrgetter(computed)"),
+            ("from operator import attrgetter\nf = attrgetter(name)\n", "attrgetter(computed)"),
+            ("import operator\nf = operator.attrgetter('modules')\n", "attrgetter(computed)"),
+            ("from operator import attrgetter\nf = attrgetter('a.modules.b')\n", "attrgetter(computed)"),
+            ("from operator import attrgetter\ng = attrgetter\n", "attrgetter(alias)"),
+            ("import operator\ng = operator.attrgetter\n", "attrgetter(alias)"),
+        )
+        for src, label in cases:
+            with self.subTest(src=src):
+                self.assertIsNone(parity.adapter_imports({"w": src}))
+                self.assertIn(label, parity._dynamic_uses(ast.parse(src), "w"))
+
+        followed = (
+            ("import builtins\nvalue = builtins.getattr(obj, 'name')\n", {"builtins"}),
+            ("from builtins import getattr\nvalue = getattr(obj, 'name')\n", {"builtins"}),
+            ("import operator\nf = operator.attrgetter('name', 'child.value')\n", {"operator"}),
+            ("from operator import attrgetter\nf = attrgetter('name')\n", {"operator"}),
+        )
+        for src, imports in followed:
+            with self.subTest(src=src):
+                self.assertEqual(parity.adapter_imports({"w": src}), {"w": imports})
+                self.assertEqual(parity._dynamic_uses(ast.parse(src), "w"), [])
+
     def test_any_other_change_selects_every_case_of_the_module(self):
         self.assertEqual(self.select("parity_wrappers.py", BASE, BASE + "\nws.x = 1\n"), {"c-a", "c-b1", "c-b2", "c-fp"})
         self.assertEqual(self.select("other_wrappers.py", "", "def f():\n    pass\n"), {"c-o"})
@@ -339,6 +386,26 @@ class SelectChangedTest(unittest.TestCase):
         self.assertFalse(parity.argv_names_step_tools({"argv": {"python": ["{PARITY}/tools/p1/x.py"]}}))
         self.assertFalse(parity.argv_names_step_tools({"argv": {"rust": ["{PARITY}/tools/steps/step.py"]}}))
         self.assertFalse(parity.argv_names_step_tools({"kind": "function", "function": {}}))
+
+    def test_a_side_that_runs_the_reference_steps_as_setup_gets_the_verified_oracle(self):
+        # the Rust side's wrapper may run a reference step to leave a state behind (slice A2d): either
+        # side's own argv decides, so the setup builds the same fixture on both sides
+        spec = {"argv": {"python": ["sh", "-c", "x", "sh", "{PYTHON}", "{PARITY}/tools/steps/step.py"],
+                         "rust": ["sh", "-c", "y", "sh", "{PYTHON}", "{PARITY}/tools/steps/step.py",
+                                  "{RUST_TARGET}/workflow"]}}
+        self.assertTrue(parity.side_names_step_tools(spec, "python"))
+        self.assertTrue(parity.side_names_step_tools(spec, "rust"))
+        plain = {"argv": {"python": ["{PARITY}/tools/steps/step.py"], "rust": ["{RUST_TARGET}/workflow"]}}
+        self.assertTrue(parity.side_names_step_tools(plain, "python"))
+        self.assertFalse(parity.side_names_step_tools(plain, "rust"))
+        self.assertFalse(parity.side_names_step_tools({"kind": "function", "function": {}}, "python"))
+
+    def test_a_run_with_the_setup_failure_sentinel_is_never_a_recording(self):
+        ok = {"exit_code": 0, "stdout": b"{}", "stderr": b""}
+        self.assertFalse(parity.setup_failed(ok))
+        self.assertTrue(parity.setup_failed(dict(ok, exit_code=97)))
+        self.assertTrue(parity.setup_failed(dict(ok, stderr=b"SETUP-FAILED\n")))
+        self.assertTrue(parity.setup_failed(dict(ok, stdout="x SETUP-FAILED")))
 
     def test_a_changed_defects_entry_selects_the_cases_it_lists_on_either_side(self):
         base = {"defect": [{"id": "D1", "cases": ["a"]}, {"id": "D2", "cases": ["b"]}, {"id": "D3", "cases": ["gone"]}]}

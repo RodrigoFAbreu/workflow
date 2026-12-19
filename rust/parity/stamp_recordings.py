@@ -13,11 +13,12 @@ import tempfile
 from pathlib import Path
 
 import parity
+import recordings
 from actions_runs import Actions, ActionsUnavailable, FULL_MARKER, PROOF_MARKER
 from fingerprint import reported_id
 from parity_ci import GREEN, compare_proof, full_coverage, git, read_reports
 from recordings import (MANIFEST, PROOF, case_digest, load_manifest, read_json, require,
-                        validate_manifest, validate_proof, validate_source)
+                        validate_manifest, validate_proof, validate_source, write_manifest)
 
 
 def committed_cases(repo, target, head):
@@ -112,29 +113,44 @@ def check(args, manifest, cases, algorithm):
     return 0
 
 
-def report_set(args, directory, source, cases, algorithm):
+def report_set(args, directory, source, cases, algorithm, *, keep_live=()):
     reports = read_reports(directory, args.shards, ("both", "check"), source)
     both = full_coverage(reports, cases, "both", allow_red=True)
     check = full_coverage(reports, cases, "check", allow_red=True)
     committed = committed_cases(args.worktree, args.target, source["head_sha"])
     require(committed.keys() == {case.dir for case in cases}, "worktree corpus differs from HEAD")
+    unknown = set(keep_live) - both.keys()
+    require(not unknown, f"unknown --keep-live case(s): {sorted(unknown)}")
     for case in cases:
-        require(committed[case.dir] == case_digest(case, algorithm),
-                f"{case.id}: worktree case digest differs from HEAD")
+        if case.id not in keep_live:
+            if committed[case.dir] != case_digest(case, algorithm):
+                files = sorted(path.relative_to(args.worktree).as_posix()
+                               for path in case.dir.rglob("*") if path.is_file() or path.is_symlink())
+                attributes = git(args.worktree, "check-attr", "ident", "--", *files)
+                ident_files = [line.removesuffix(": ident: set")
+                               for line in attributes.splitlines() if line.endswith(": ident: set")]
+                message = f"{case.id}: worktree case digest differs from HEAD"
+                if ident_files:
+                    message += (f"; checkout expanded $Id$ through the ident attribute in: "
+                                f"{', '.join(ident_files)}; suggest --keep-live {case.id}")
+                require(False, message)
     red = {cid for results in (both, check) for cid, status in results.items()
            if status in {"FAIL", "ERROR"}}
     return reports, committed, red
 
 
 def stamp(args, manifest, cases, algorithm, directory, source, conclusion):
-    reports, committed, red = report_set(args, directory, source, cases, algorithm)
+    keep_live = set(args.keep_live)
+    reports, committed, red = report_set(args, directory, source, cases, algorithm, keep_live=keep_live)
     if red or conclusion != "success":
         previous = manifest["stamps"]
         stamps = {cid: stamp for cid, stamp in previous.items() if cid not in red}
         used = {stamp["fingerprint"] for stamp in stamps.values()}
         data = {**manifest, "stamps": stamps,
                 "fingerprints": {fid: manifest["fingerprints"][fid] for fid in used}}
-        write_json(args.manifest, validate_manifest(data))
+        if not stamps:
+            data = recordings.EMPTY
+        write_manifest(args.manifest, validate_manifest(data))
         raise ValueError(f"source run is red; removed {len(red & previous.keys())} stamp(s), issued none")
     table, stamps = {}, {}
     by_id = {case.id: case for case in cases}
@@ -148,12 +164,14 @@ def stamp(args, manifest, cases, algorithm, directory, source, conclusion):
         fid = reported_id(recorded)
         require(fid is not None, f"{shard}: missing CI fingerprint")
         for cid, status in statuses.items():
-            if status in GREEN:
+            if status in GREEN and cid not in keep_live:
                 table[fid] = recorded["fields"]
                 stamps[cid] = {"fingerprint": fid, "digest": committed[by_id[cid].dir]}
     data = {"source": source, "fingerprints": table, "stamps": stamps}
-    write_json(args.manifest, validate_manifest(data))
+    write_manifest(args.manifest, validate_manifest(data))
     print(f"recording manifest: stamped {len(stamps)} green cases from run {source['run_id']}")
+    if keep_live:
+        print(f"recording manifest: left unstamped at operator request: {', '.join(sorted(keep_live))}")
     return 0
 
 
@@ -223,11 +241,15 @@ def main(argv=None):
     parser.add_argument("--event")
     parser.add_argument("--ref")
     parser.add_argument("--shards", type=parity.positive_int, default=2)
+    parser.add_argument("--keep-live", action="append", default=[], metavar="CASE_ID",
+                        help="leave a case unstamped while still requiring full green reports (repeatable)")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--check", action="store_true")
     modes.add_argument("--record-bytecode-proof", action="store_true")
     args = parser.parse_args(argv)
     try:
+        require(not args.keep_live or not (args.check or args.record_bytecode_proof),
+                "--keep-live is only for stamp refreshes")
         args.worktree = args.worktree.resolve()
         args.manifest = args.worktree / MANIFEST.relative_to(parity.REPO)
         args.proof_path = args.worktree / PROOF.relative_to(parity.REPO)

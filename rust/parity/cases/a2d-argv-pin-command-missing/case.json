@@ -1,0 +1,25 @@
+{
+  "id": "a2d-argv-pin-command-missing",
+  "kind": "cli",
+  "description": "review pin-block needs --command",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "review",
+      "pin-block"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "review",
+      "pin-block"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}

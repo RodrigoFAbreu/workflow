@@ -252,6 +252,9 @@ def retention_cases(g, scratch):
              "--confirmation", "Archive and remove the review folder of WI."]
     remove = [*apply[:5], "remove_only", *apply[6:]]
     prune = ["archive", "prune", "--work-item", "old"]
+    pin_zstd = ('mkdir -p .git/parity-bin && '
+                'ln -sf "$(command -v zstd)" .git/parity-bin/zstd && '
+                'export PATH="$PWD/.git/parity-bin:$PATH" && ')
     pack = (f'mkdir -p "{ARCHIVES}" && '
             'tar --format=ustar --sort=name --mtime=@0 --owner=0 --group=0 -cf .git/a2f.tar '
             '-C .ai-review wi && '
@@ -259,22 +262,22 @@ def retention_cases(g, scratch):
             f"printf '%s\\n' '{{\"work_item_id\":\"wi\"}}' > \"{ARCHIVES}/index.jsonl\" && ")
     aged = (f'mkdir -p "{ARCHIVES}" && printf "archive" > "{ARCHIVES}/old.tar.zst" && '
             f'touch -t 200001010000 "{ARCHIVES}/old.tar.zst" && ')
-    g.case("archive-preview-ready", preview, finished, forge=canned)
+    g.case("archive-preview-ready", preview, finished, forge=canned, pre=pin_zstd)
     g.case("archive-preview-open", preview, repo, pre=ORIGIN)
     g.case("archive-preview-unknown", [*preview[:3], "unknown"], repo, pre=ORIGIN)
     g.case("archive-preview-origin-missing", preview, repo)
     g.case("archive-preview-invalid-id", [*preview[:3], "../wi"], repo)
     g.case("archive-preview-missing-id", preview[:2], repo)
     g.case("archive-preview-invalid-clock", preview, repo, now="yesterday")
-    g.case("archive-preview-remove-only", preview, finished, forge=canned, pre=pack)
+    g.case("archive-preview-remove-only", preview, finished, forge=canned, pre=pin_zstd + pack)
     fixed_times = "find .ai-review/wi -exec touch -t 200001010000 {} + && "
-    g.case("archive-apply-ready", apply, finished, forge=canned, pre=fixed_times)
-    g.case("archive-apply-remove-only", remove, finished, forge=canned, pre=pack)
+    g.case("archive-apply-ready", apply, finished, forge=canned, pre=pin_zstd + fixed_times)
+    g.case("archive-apply-remove-only", remove, finished, forge=canned, pre=pin_zstd + pack)
     leftover = (pack + f'mkdir "{ARCHIVES}/.removing" && '
                 f'mv .ai-review/wi "{ARCHIVES}/.removing/wi" && '
                 f'rm "{ARCHIVES}/.removing/wi/feedback/feedback.md" && ')
-    g.case("archive-preview-leftover", preview, finished, forge=canned, pre=leftover)
-    g.case("archive-apply-leftover", remove, finished, forge=canned, pre=leftover)
+    g.case("archive-preview-leftover", preview, finished, forge=canned, pre=pin_zstd + leftover)
+    g.case("archive-apply-leftover", remove, finished, forge=canned, pre=pin_zstd + leftover)
     g.case("archive-apply-missing-archive", remove, finished, forge=canned)
     g.case("archive-apply-guard", [*apply[:-1], apply[-1][:-1] + "-2."], finished, forge=canned)
     g.case("archive-apply-bad-mode", [*apply[:5], "invalid", *apply[6:]], repo)

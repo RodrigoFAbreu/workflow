@@ -78,6 +78,8 @@ pub struct Opt {
     pub repeat: bool,
     /// The values the step admits; `None` admits any.
     pub choices: Option<&'static [&'static str]>,
+    /// Admitted only when `--stage` is this value; any other call finds the option unknown.
+    pub only_stage: Option<&'static str>,
 }
 
 impl Opt {
@@ -87,6 +89,7 @@ impl Opt {
             required: false,
             repeat: false,
             choices: None,
+            only_stage: None,
         }
     }
     pub const fn required(name: &'static str, choices: &'static [&'static str]) -> Self {
@@ -95,6 +98,7 @@ impl Opt {
             required: true,
             repeat: false,
             choices: Some(choices),
+            only_stage: None,
         }
     }
     /// A required option that admits any value.
@@ -104,6 +108,7 @@ impl Opt {
             required: true,
             repeat: false,
             choices: None,
+            only_stage: None,
         }
     }
     /// An optional option that admits only `choices`.
@@ -113,6 +118,17 @@ impl Opt {
             required: false,
             repeat: false,
             choices: Some(choices),
+            only_stage: None,
+        }
+    }
+    /// A repeatable option admitted only with `--stage <stage>`.
+    pub const fn repeated_for_stage(name: &'static str, stage: &'static str) -> Self {
+        Opt {
+            name,
+            required: false,
+            repeat: true,
+            choices: None,
+            only_stage: Some(stage),
         }
     }
     pub const fn repeated(name: &'static str) -> Self {
@@ -121,6 +137,7 @@ impl Opt {
             required: false,
             repeat: true,
             choices: None,
+            only_stage: None,
         }
     }
 }
@@ -268,6 +285,7 @@ fn definitions() -> impl DoubleEndedIterator<Item = &'static StepDef> {
         .chain(crate::step_a2bii::STEPS.iter())
         .chain(crate::step_a2b2::STEPS.iter())
         .chain(crate::step_a2c::STEPS.iter())
+        .chain(crate::step_a2d::STEPS.iter())
         .chain(crate::step_a2e::STEPS.iter())
         .chain(crate::step_a2f::STEPS.iter())
 }
@@ -417,6 +435,16 @@ pub fn parse(args: Vec<OsString>) -> Result<Call, Invalid> {
         }
         opts.values.push((spec.name, argv[i + 1].clone()));
         i += 2;
+    }
+    for spec in step.options {
+        if let (Some(stage), true) = (spec.only_stage, opts.has(spec.name)) {
+            if opts.get("--stage") != Some(stage) {
+                return Err(invalid(
+                    Some(step),
+                    format!("unknown option {}", py_repr_str(spec.name)),
+                ));
+            }
+        }
     }
     for spec in step.options {
         if spec.required && !opts.has(spec.name) {

@@ -28,6 +28,7 @@ mod backlog;
 mod dispatch;
 mod fingerprint;
 mod protocol;
+mod retention;
 mod state;
 mod steps;
 
@@ -91,7 +92,20 @@ fn run(
         Command::Fingerprint(rest) => {
             fingerprint::run(&dispatch::prog_for(argv0, "fingerprint"), rest, cwd)
         }
-        Command::Backlog(rest) => backlog::run(rest),
+        Command::Backlog(rest) => {
+            let prog = dispatch::prog_for(argv0, "backlog");
+            backlog::run(
+                if prog.ends_with(".py") {
+                    &prog
+                } else {
+                    "workflow_backlog.py"
+                },
+                rest,
+            )
+        }
+        Command::Retention(rest) => {
+            retention::run(&dispatch::prog_for(argv0, "retention"), rest, cwd)
+        }
         Command::Generator(args) => return generator_g1::run(&args),
         Command::Step(args) => steps::run(args, cwd),
     };

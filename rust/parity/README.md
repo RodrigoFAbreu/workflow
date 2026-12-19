@@ -112,14 +112,22 @@ successful full-mode runs with both reports from every shard.
 ## Trusted recordings and live runs
 
 Every Rust parity run checks the whole corpus against the recorded outputs.
-On PRs and main pushes, a case can skip live `both` when its whole tree matches
-its stamp in `recording-env.json`, the shard fingerprint matches the stamp,
-and the PR or main-push diff leaves the case untouched. Unstamped cases, changed trees,
-fingerprint mismatches and touched cases run live. If fingerprint collection
-fails, or the shard's fingerprint matches no stamp, the shard runs its
-entire slice live. A diff that cannot be computed selects the full corpus.
-The initial manifest is empty, so every case runs live until the first set
-of stamps lands.
+On a PR, live `both` runs for each case with a changed path inside its own
+directory in `HEAD^1..HEAD` of the PR merge ref. Case discovery is recursive
+under `rust/parity/cases/`, and any file inside the directory counts. A
+deleted case has no live run. When a case is renamed, the new case runs.
+Shared inputs such as files outside case directories, adapters, step tools,
+the oracle pin, the defect register, stamps and workflows are covered by
+full `check` on the PR and full `both` at the merge queue.
+
+On a main push, a case can skip live `both` when its whole tree matches its
+stamp in `recording-env.json`, the shard fingerprint matches the stamp and
+the broader main-push diff leaves the case untouched. Unstamped cases,
+changed trees, fingerprint mismatches and touched cases run live. If
+fingerprint collection fails, or the shard's fingerprint matches no stamp,
+the shard runs its entire slice live. An empty manifest selects every case
+live on main. On PRs and main pushes, a diff failure selects the full
+corpus. The main audit override described below applies to both events.
 
 The fingerprint includes CPython version, build, resolved executable and
 stdlib directory, site-packages paths and content digest, Git version,
@@ -129,52 +137,83 @@ It also includes digests of the frozen payload, the oracle scripts tree, adapter
 and wrappers, parity and its normalizers, shared fixtures, harness and gate
 code, and the defect register. The Rust toolchain file and `rustc -V` complete
 the fingerprint. The manifest stores the canonical fields keyed by their hash.
-Each stamp records that hash and the case's Git tree digest, including all
+The JSON manifest keeps stamps sorted by case ID, with each compact stamp on one line
+so refreshes produce small diffs. Each stamp records that hash and the case's Git tree digest, including all
 inputs, fixtures, and `expected/` and `expected-rust/` outputs.
 
 Each shard writes its fingerprint to both reports. The `both` report lists
-which cases ran live and their reasons. Verdict replays the selection from
-the manifest, first-parent diff, shared audit result and each shard's
-reported fingerprint. It checks
-that `check` covered the whole corpus and `both` covered exactly the selected
-cases, each once on its assigned shard.
+which cases ran live and their reasons. Verdict replays the event's selection
+using the same inputs and checks the reported fingerprints against the verified
+oracle. It checks that `check` covered the whole corpus and `both` covered
+exactly the selected cases, each once on its assigned shard.
 
 ### Full runs and stamping
 
+The merge queue requires full live `both` on the integrated candidate before
+merge. After merging `origin/main` into the PR branch, dispatch `Rust` from
+that branch tip.
+
+```bash
+gh workflow run rust.yml --ref "$PR_BRANCH" -f force_full=true
+```
+
+The Actions run must have `event=workflow_dispatch`, `path=.github/workflows/rust.yml`
+and `head_sha` equal to the integrated candidate SHA. In the run's jobs, the
+`changes` step **Record explicit full parity request** and the `verdict` step
+**Record verified full parity coverage** both report `success` for a green
+queue dispatch. The `verdict` job must also conclude `success`.
+
 The weekly schedule runs full `both` and `check` on main. A new runner image
-triggers full live parity when first observed without matching stamps. Use
+triggers full live parity on main when first observed without matching stamps. Use
 `force_full=true` to dispatch a main audit immediately when an image change
 is announced. R1, cutover and releases require a green full main audit. The
 S1 shadow clock runs independently. The history replay found "no counter-example"
 in 8 days of history (December 4-11), with the weekly full
 `both` as the safety net.
 
-Refreshing the stamps is routine after the weekly green audit. Changes to
-fingerprinted harness, CI or shard cost files invalidate every stamp until a
-new green full main run is stamped.
+The maintainer reviewing the weekly parity audit prepares the stamp refresh
+PR while the reports are available. The schedule produces the evidence and
+the Rust checks job validates the committed manifest.
 
-1. Choose a completed green full run on `refs/heads/main` from a push,
-   schedule or manual dispatch. For an on-demand run, dispatch `Rust` on main
-   with `force_full=true`. Note the run ID and head SHA.
+For the first refresh, or after changes to fingerprinted inputs such as the
+shard cost table, use a full run on main that includes those changes. An
+earlier run can have green results for the same cases and still have a
+different fingerprint. Use the next weekly audit or dispatch a run after the
+changes land.
+
+1. Choose a completed green run on `refs/heads/main` from a push, schedule or
+   manual dispatch that covered the whole corpus in both commands. The
+   verdict job records `Record verified full parity coverage` when it
+   verifies that coverage. For an on-demand run, use
+   `gh workflow run rust.yml --ref main -f force_full=true`. Note the run ID
+   and head SHA after it completes.
 2. In a clean worktree at the exact run SHA, run the stamping tool within
    seven days, while the report artifacts are available. The tool uses
    `GITHUB_TOKEN` or `gh auth` to verify the run and fetch its artifacts.
 
    ```bash
-   python3 rust/parity/stamp_recordings.py --worktree "$WORKTREE" --run-id "$RUN_ID"
+   git worktree add -b "$REFRESH_BRANCH" "$WORKTREE" "$HEAD_SHA"
+   python3 rust/parity/stamp_recordings.py --worktree "$WORKTREE" --run-id "$RUN_ID" \
+     --keep-live fg-wsnap-file-attr-ident \
+     --keep-live protocol-p5f-decide-checklist-filter-normalizes
    python3 rust/parity/stamp_recordings.py --check --worktree "$WORKTREE"
    ```
 
-   The tool verifies full coverage and issues stamps for cases green in
-   both commands. Use `--offline-reports` only with test fixtures.
-3. Commit the manifest in a `ci(rust): ...` PR. CI verifies the full source
-   run and recomputes each stamped tree digest and fingerprint ID.
-   Offline `--check` checks self-consistency only. On a PR and a main push,
+   The two listed fixtures use Git's `ident` attribute, which expands
+   `$Id$` on checkout. Their on-disk case trees differ from their committed
+   tree digests. `--keep-live` leaves those cases unstamped. The tool still
+   requires complete reports from both commands, and a failure in one of
+   those cases still prevents issuing stamps. Use `--offline-reports` only
+   with test fixtures.
+3. Commit `rust/parity/recording-env.json` in a `ci(rust): ...` PR. CI verifies
+   the full source run and recomputes each stamped tree digest and fingerprint ID.
+   Offline `--check` checks self-consistency only. On a main push,
    added, changed or removed stamp entries and changes to their fingerprint
    entries select the affected cases for live parity. A source change
    selects all cases stamped under either source. Remove an old stamp when
    changing or deleting a stamped case. A re-recorded case gets a new stamp
-   after the next full green main run.
+   after the next full green main run. Removing the last stamp also resets
+   `source` to null.
 
 CI runs every case live when a scheduled or explicit full main audit newer
 than the stamped source fails, or when the Actions audit lookup is unavailable.
@@ -209,10 +248,11 @@ resulting file before enabling bytecode. To compare downloaded reports offline, 
 at the normal report directory. From a checkout of the tested corpus, run
 `python3 rust/parity/parity_ci.py compare CONTROL --warmed WARMED`.
 
-### What the PR diff touches
+### Broad diff selection for main pushes and `parity.py changed`
 
-`changed` (`EVERY_CASE_INPUTS` and `select_changed` in `parity.py`) selects,
-for HEAD^1..HEAD on a pull request's merge ref or main push:
+The standalone `changed` command (`EVERY_CASE_INPUTS` and `select_changed`
+in `parity.py`) selects the following cases. Main-push CI uses the same
+selector for `HEAD^1..HEAD`.
 
 - every case whose directory holds a changed file: `case.json`, `expected/`,
   `expected-rust/`, `input/`, anything. A deleted case is dropped.
@@ -250,6 +290,11 @@ for HEAD^1..HEAD on a pull request's merge ref or main push:
   `importlib`, `__import__`, `eval`, or a use of `sys.modules` other than a
   constant-string subscript or `.get("name", ...)`, which count as importing
   `name`'s top-level module), or that does not parse, selects every case.
+  Computed `getattr` or `operator.attrgetter` calls, aliases of either
+  function, and renamed imports of `builtins`, `operator`, `getattr` or
+  `attrgetter` also make adapter imports unfollowable. This detection is a
+  best-effort check of our own reviewed adapter code, not a defence against
+  adversarial code; other aliasing forms are not detected.
 - every case, for a change to `rust/parity/oracle.json` (the published Python pin),
   `.github/workflows/rust.yml` (the Python version and the shard commands),
   `rust/crates/workflow-pyast/tools/gen_parity_cases.py` (writes the `pyast-*`
@@ -705,8 +750,8 @@ generated file or Rust test; `test_frozen_readers.py` fails when a direct read
 of the installed tree comes back. A change to `scripts/` still selects the
 Rust crate checks above and their dependents. It selects zero
 cases in `parity.py changed` on its own. The Rust CI shards still run `check`
-against the recorded outputs, and the recording stamps control which cases
-also run `both`. A change to the oracle pin selects every case for live parity.
+against the recorded outputs. A change to the oracle pin selects every case
+in the broad selector used on main pushes and by `parity.py changed`.
 The Rust cutover re-pins the oracle. The parity fingerprint includes the
 scripts digest and the pin file as well as the release source `payload/`.
 

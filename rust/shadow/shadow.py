@@ -17,6 +17,13 @@ cutover. Stdlib only. Read-only on the target: it is cloned, never written.
         target's HEAD plus a copy of its untracked .ai-review/; every run is
         recorded in D's run index (a started line before its first row, a
         finished line after its last); prints the index's new head
+    shadow.py run-writes --target REPO --rust BINARY --scratch S --state-dir D
+                         --last N [--items changed|all] [--ledger FILE]
+        replay synthetic S2a writes against independent historical checkouts
+    shadow.py run-steps --target REPO --rust BINARY --build-commit C --scratch S --state-dir D
+                        [--last N] [--branches N] [--ledger FILE]
+        map each state commit to the A2 step that wrote it and replay that step on the parent
+        with the Python reference step and the Rust binary (S3, evidence only)
     shadow.py summary --state-dir D [--clock FILE] [--expect-head SHA256]
     shadow.py summary LEDGER... [--clock FILE]
         the counters, overall and per clock surface; only the first form
@@ -41,6 +48,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -73,7 +81,7 @@ LEDGER_KEYS = ("schema", "run", "target", "root_commits", "mode", "commit", "ins
 CLOCK_FILE = HERE / "clock.json"
 # The clock surfaces (owner decision Q-O4): a ledger row belongs to one by its front end, or, for a
 # not-ported row, by the tool its op names.
-SURFACE_OF_FRONT_END = {"protocol": "protocol", "state": "state-cli"}
+SURFACE_OF_FRONT_END = {"protocol": "protocol", "state": "state-cli", "backlog": "backlog"}
 SURFACE_OF_TOOL = {"backlog": "backlog", "retention": "retention", "fingerprint": "fingerprint-cli"}
 CLONE_MARKER = "shadow-clone"  # a file in a scratch clone's git dir holding the clone's own path
 
@@ -98,6 +106,10 @@ class ShadowError(Exception):
     pass
 
 
+class CloneConfigChanged(ShadowError):
+    pass
+
+
 def sha256(data):
     return hashlib.sha256(data if isinstance(data, bytes) else data.encode("utf-8")).hexdigest()
 
@@ -108,10 +120,50 @@ def utc_today():
 
 # --------------------------------------------------------------------- git
 
-def _git_read(repo, *args, check=True):
+def clone_config(clone):
+    config = Path(clone) / ".git" / "config"
+    if config.parent.is_symlink() or config.is_symlink() or not config.is_file():
+        return None
+    return config.read_bytes()
+
+
+def restore_clone_config(clone, original):
+    git_dir = Path(clone) / ".git"
+    if git_dir.is_symlink() or not git_dir.is_dir():
+        raise CloneConfigChanged("scratch clone Git directory changed")
+    with tempfile.TemporaryDirectory(dir=git_dir) as tmp:
+        saved = Path(tmp) / "config"
+        saved.write_bytes(original)
+        saved.replace(git_dir / "config")
+
+
+def _clone_git_env():
+    return {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
+
+
+CLONE_GIT_OPTIONS = ("-c", "core.fsmonitor=false", "-c", f"core.hooksPath={os.devnull}")
+
+
+def _git_in_clone(clone, *args):
+    before = clone_config(clone)
+    if before is None:
+        raise CloneConfigChanged("scratch clone Git configuration is unavailable")
+    try:
+        return subprocess.run(["git", *CLONE_GIT_OPTIONS, "-C", str(clone), *args],
+                              env=_clone_git_env(), capture_output=True, timeout=CALL_TIMEOUT)
+    finally:
+        if clone_config(clone) != before:
+            restore_clone_config(clone, before)
+            raise CloneConfigChanged("scratch clone Git configuration changed")
+
+
+def _git_read(repo, *args, check=True, scratch_clone=False):
     """A git command that only reads (log, show, rev-parse, status without
     optional locks); never used to write."""
-    p = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, timeout=CALL_TIMEOUT)
+    if scratch_clone:
+        p = _git_in_clone(repo, *args)
+    else:
+        p = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, timeout=CALL_TIMEOUT)
     if check and p.returncode != 0:
         raise ShadowError("git %s failed in %s: %s" % (" ".join(args), repo, p.stderr.decode("utf-8", "replace").strip()))
     return p
@@ -133,7 +185,7 @@ def _git_write(clone, scratch, *args):
     """Every git command that writes goes through here, and only into a scratch clone."""
     if not is_scratch_clone(clone, scratch):
         raise ShadowError("refused: %s is not a scratch clone under %s (git %s)" % (clone, scratch, " ".join(args)))
-    p = subprocess.run(["git", "-C", str(clone), *args], capture_output=True, timeout=CALL_TIMEOUT)
+    p = _git_in_clone(clone, *args)
     if p.returncode != 0:
         raise ShadowError("git %s failed in %s: %s" % (" ".join(args), clone, p.stderr.decode("utf-8", "replace").strip()))
     return p
@@ -152,7 +204,7 @@ def check_outside(path, target, what):
         raise ShadowError("refused: the %s %s is inside the target %s" % (what, path, target))
 
 
-def make_clone(target, scratch, name):
+def make_clone(target, scratch, name, *, origin=None):
     """Clone target into scratch/name (objects copied, no hardlinks); the target is only read."""
     check_scratch(target, scratch)
     scratch = Path(scratch).resolve()
@@ -162,16 +214,20 @@ def make_clone(target, scratch, name):
             raise ShadowError("refused: %s exists and is not a scratch clone" % dest)
         shutil.rmtree(dest)
     scratch.mkdir(parents=True, exist_ok=True)
-    p = subprocess.run(["git", "clone", "-q", "--no-hardlinks", "--no-checkout", str(Path(target).resolve()), str(dest)],
-                       capture_output=True, timeout=600)
+    local = str(Path(target).resolve())
+    options = ["-c", f"url.{local}.insteadOf={origin}"] if origin else []
+    p = subprocess.run(["git", *CLONE_GIT_OPTIONS, *options, "clone", "-q", "--no-hardlinks",
+                        "--no-checkout", "--config", f"core.hooksPath={os.devnull}", origin or local, str(dest)],
+                       env={**_clone_git_env(), "GIT_ALLOW_PROTOCOL": "file"}, capture_output=True, timeout=600)
     if p.returncode != 0:
         raise ShadowError("git clone failed: %s" % p.stderr.decode("utf-8", "replace").strip())
     (dest / ".git" / CLONE_MARKER).write_text(str(dest) + "\n", "utf-8")
     return dest
 
 
-def checkout(clone, scratch, commit):
-    _git_write(clone, scratch, "checkout", "-q", "--detach", commit)
+def checkout(clone, scratch, commit, *, force=False):
+    flags = ["--force"] if force else []
+    _git_write(clone, scratch, "checkout", "-q", "--detach", *flags, commit)
     _git_write(clone, scratch, "clean", "-qffdx")
 
 
@@ -221,7 +277,7 @@ def clone_snapshot(clone):
     """A digest of the clone's working tree as git sees it (every untracked and
     ignored file listed) plus each listed path's size and mtime."""
     out = _git_read(clone, "--no-optional-locks", "status", "--porcelain=v1", "-z", "--ignored",
-                    "--untracked-files=all").stdout
+                    "--untracked-files=all", scratch_clone=True).stdout
     h = hashlib.sha256(out)
     for e in out.split(b"\0"):
         if len(e) > 3:
@@ -236,7 +292,7 @@ def clone_snapshot(clone):
 def state_commits(clone, ref, last=None, rng=None):
     """The commits touching the state file, oldest first."""
     spec = [rng] if rng else ["-n", str(last), ref]
-    out = _git_read(clone, "log", "--format=%H", *spec, "--", STATE_PATH).stdout.decode()
+    out = _git_read(clone, "log", "--format=%H", *spec, "--", STATE_PATH, scratch_clone=True).stdout.decode()
     return list(reversed(out.split()))
 
 
@@ -244,7 +300,7 @@ def branch_commits(clone, head, last):
     """The last commits touching the state file on the target's other branches
     (the clone's origin/* refs), not reachable from its HEAD, oldest first."""
     out = _git_read(clone, "log", "--format=%H", "-n", str(last), "--remotes", "--not", head, "--",
-                    STATE_PATH).stdout.decode()
+                    STATE_PATH, scratch_clone=True).stdout.decode()
     return list(reversed(out.split()))
 
 
@@ -284,6 +340,14 @@ def installed_release(clone):
     return None
 
 
+def rust_release_match(text):
+    """The release the Rust build ports: the literal, or the default of the build-time override
+    (`match option_env!("WORKFLOW_RELEASE_VERSION") { ..., None => "X" }`, slice A3a)."""
+    return (re.search(r'^pub const WORKFLOW_RELEASE: &str = "([^"]+)";', text, re.M)
+            or re.search(r'^pub const WORKFLOW_RELEASE: &str = match option_env!\("WORKFLOW_RELEASE_VERSION"\) \{'
+                         r'\s*Some\(version\) => version,\s*None => "([^"]+)",\s*\};', text, re.M))
+
+
 def release_key(text):
     if not isinstance(text, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", text):
         return None
@@ -312,7 +376,7 @@ def commands(front_end, argv, clone, python, rust_dir):
     return ([python, "-B", str(Path(clone) / script), *argv], [str(Path(rust_dir) / RUST_BINARIES[front_end]), *argv])
 
 
-def run_one(cmd, cwd, home, tmp):
+def run_one(cmd, cwd, home, tmp, *, extra_env=None, stdin=None, pass_fds=()):
     for d in (home, tmp):
         if Path(d).exists():
             shutil.rmtree(d)
@@ -320,7 +384,9 @@ def run_one(cmd, cwd, home, tmp):
     t0 = time.monotonic()
     failure = None
     try:
-        p = subprocess.run(cmd, cwd=str(cwd), env=call_env(home, tmp), capture_output=True, timeout=CALL_TIMEOUT)
+        p = subprocess.run(cmd, cwd=str(cwd), env={**call_env(home, tmp), **(extra_env or {})},
+                           input=stdin, stdin=subprocess.DEVNULL if stdin is None else None,
+                           pass_fds=pass_fds, capture_output=True, timeout=CALL_TIMEOUT)
         out, err, code = p.stdout, p.stderr, p.returncode
     except subprocess.TimeoutExpired as exc:
         out, err, code, failure = exc.stdout or b"", exc.stderr or b"", None, "timeout"
@@ -487,26 +553,7 @@ def replay_checkout(meta, clone, scratch, items, phases, python, rust_dir, ledge
             rs["clone_changed"] = snap != after_py
             cls, used, detail = classify(py, rs, front_end, ctx)
         rec = make_record(meta, front_end or "none", op, argv, item, phases.get(item), py, rs, cls, used, detail)
-        line = json.dumps(rec, sort_keys=False)
-        ledger.write(line + "\n")
-        ledger.flush()
-        done.append(dict(rec, _sha=sha256(line)))
-        if cls == "DIFF" and diffs is not None:
-            # The row first, then its directory, written under a temporary name
-            # outside every *-diffs dir and renamed into place: a directory is
-            # complete or absent, and a stopped writer leaves at most its last
-            # DIFF row without one.
-            Path(diffs).mkdir(parents=True, exist_ok=True)
-            name = "%s-%04d" % (meta["run"], len(list(Path(diffs).iterdir())))
-            tmp = Path(diffs).parent / (".partial-" + name)
-            if tmp.exists():
-                shutil.rmtree(tmp)
-            tmp.mkdir()
-            (tmp / "record.json").write_text(json.dumps(rec, indent=1) + "\n")
-            for side, res in (("python", py), ("rust", rs)):
-                (tmp / (side + ".stdout")).write_bytes(res["stdout"])
-                (tmp / (side + ".stderr")).write_bytes(res["stderr"])
-            tmp.rename(Path(diffs) / name)
+        done.append(append_record(ledger, diffs, rec, py, rs))
         if op == "describe" and kinds is None:
             kinds = artifact_kinds(py) or artifact_kinds(rs) or []
             # the per-item calls once the kinds are known
@@ -514,8 +561,31 @@ def replay_checkout(meta, clone, scratch, items, phases, python, rust_dir, ledge
     return done
 
 
+def append_record(ledger, diffs, rec, py, rs):
+    line = json.dumps(rec, sort_keys=False)
+    ledger.write(line + "\n")
+    ledger.flush()
+    if rec["class"] == "DIFF" and diffs is not None:
+        # The row first, then its directory, written under a temporary name
+        # outside every *-diffs dir and renamed into place: a directory is
+        # complete or absent, and a stopped writer leaves at most its last
+        # DIFF row without one.
+        Path(diffs).mkdir(parents=True, exist_ok=True)
+        name = "%s-%04d" % (rec["run"], len(list(Path(diffs).iterdir())))
+        tmp = Path(diffs).parent / (".partial-" + name)
+        if tmp.exists():
+            shutil.rmtree(tmp)
+        tmp.mkdir()
+        (tmp / "record.json").write_text(json.dumps(rec, indent=1) + "\n")
+        for side, res in (("python", py), ("rust", rs)):
+            (tmp / (side + ".stdout")).write_bytes(res["stdout"])
+            (tmp / (side + ".stderr")).write_bytes(res["stderr"])
+        tmp.rename(Path(diffs) / name)
+    return dict(rec, _sha=sha256(line))
+
+
 def cpython_version(python):
-    p = subprocess.run([python, "-c", "import sys; print('%d.%d.%d' % sys.version_info[:3])"],
+    p = subprocess.run([python, "-P", "-c", "import sys; print('%d.%d.%d' % sys.version_info[:3])"],
                        capture_output=True, text=True, timeout=60, check=True)
     return p.stdout.strip()
 
@@ -740,12 +810,12 @@ def root_commits(repo):
 
 # ------------------------------------------------------------------- run
 
-def cmd_run(args):
+def cmd_run(args, writes=None):
     target, scratch = Path(args.target).resolve(), Path(args.scratch).resolve()
     check_scratch(target, scratch)
     state_dir = state_dir_of(args)
     check_outside(state_dir, target, "state dir")
-    build = load_build(args.rust)
+    build = writes.build if writes else load_build(args.rust)
     clock = load_clock(args.clock)
     python = args.python or shutil.which("python3")
     cpython = cpython_version(python)
@@ -770,7 +840,7 @@ def cmd_run(args):
     head = _git_read(target, "rev-parse", "HEAD").stdout.decode().strip()
     records, t0 = [], time.monotonic()
     ledger_path.parent.mkdir(parents=True, exist_ok=True)
-    clone = make_clone(target, scratch, "clone-" + name)
+    clone = writes.python_clone if writes else make_clone(target, scratch, "clone-" + name)
     jobs = []
     if args.last or args.range:
         jobs += [("history", c) for c in state_commits(clone, head, args.last, args.range)]
@@ -784,21 +854,25 @@ def cmd_run(args):
         started = append_index(state_dir, dict(common, event="started", head=head), ledger_check)
         print("%s run %s started (index head %s)" % (name, run_id, started), flush=True)
         for n, (mode, commit) in enumerate(jobs, 1):
-            checkout(clone, scratch, commit)
+            checkout(clone, scratch, commit, force=bool(writes))
             live = None
             if mode == "live":
                 _, skipped = copy_ai_review(target, clone, scratch)
                 live = {"uncommitted": target_uncommitted(target), "skipped_links": skipped}
             state_file = clone / STATE_PATH
             state = read_json_text(state_file.read_bytes()) if state_file.is_file() else None
-            parent = _git_read(clone, "show", "%s^:%s" % (commit, STATE_PATH), check=False)
+            parent = _git_read(clone, "show", "%s^:%s" % (commit, STATE_PATH), check=False, scratch_clone=True)
             parent_state = read_json_text(parent.stdout) if parent.returncode == 0 else None
             items = sorted(work_items(state)) if (mode == "live" or args.items == "all") else changed_items(state, parent_state)
             phases = {i: v.get("phase") if isinstance(v, dict) else None for i, v in work_items(state).items()}
-            meta = {"run": run_id, "target": name, "root_commits": roots, "mode": mode, "commit": commit,
+            meta = {"run": run_id, "target": name, "root_commits": roots,
+                    "mode": writes.mode if writes else mode, "selection": mode, "commit": commit,
                     "installed_release": installed_release(clone), "rust_build_commit": build["commit"],
                     "rust_release": build["rust_release"], "cpython": cpython, "live": live}
-            recs = replay_checkout(meta, clone, scratch, items, phases, python, args.rust, ledger, diffs)
+            if writes:
+                recs = writes.replay(meta, state, items, python, ledger, diffs)
+            else:
+                recs = replay_checkout(meta, clone, scratch, items, phases, python, args.rust, ledger, diffs)
             records += recs
             print("%s %d/%d %s %s items=%d calls=%d" % (name, n, len(jobs), mode, commit[:10], len(items), len(recs)),
                   flush=True)
@@ -814,6 +888,8 @@ def cmd_run(args):
         diff_lines=[rows_before + k + 1 for k, r in enumerate(records) if r["class"] == "DIFF"]))
     summary = summarize(records)
     summary["surfaces"] = surface_summary(records, clock, utc_today(), None)
+    if writes:
+        summary.update(writes.summary(records, len(jobs)))
     summary["wall_seconds"] = round(time.monotonic() - t0, 1)
     summary["ledger"] = str(ledger_path)
     summary["run"] = run_id
@@ -823,6 +899,8 @@ def cmd_run(args):
     print(out)
     print("index head after run %s: %s (record it outside the state dir; check it with summary --expect-head)"
           % (run_id, index_head), file=sys.stderr)
+    if writes:
+        return writes.exit_status(summary)
     return 1 if summary["classes"].get("DIFF") else 0
 
 
@@ -920,6 +998,8 @@ def evidence_reason(rec, clock_repos, start):
     clock start, with the target's installed release equal to the release the
     Rust build ports, and on the reference CPython. A clock repository is
     known by its name and its pinned root commit."""
+    if rec["mode"] in ("synthetic-write", "step-replay"):
+        return rec["mode"]
     if rec["target"] not in clock_repos:
         return "evidence-repository"
     if clock_repos[rec["target"]]["root_commit"] not in (rec.get("root_commits") or []):
@@ -944,6 +1024,9 @@ def shown_class(rec, decisions):
     """The class, with a decided DIFF shown with its decision."""
     if rec["class"] == "DIFF" and row_key(rec) in decisions:
         return "DIFF (%s)" % decisions[row_key(rec)]["decision"]
+    classification = rec.get("write", {}).get("classification", "port-error")
+    if rec["class"] == "DIFF" and classification != "port-error":
+        return f"DIFF ({classification})"
     return rec["class"]
 
 
@@ -1055,6 +1138,13 @@ def cmd_summary(args):
                      "index_last_line_sha256": hashes[-1] if hashes else None,
                      "expected_head": args.expect_head}
     summary = summarize(records)
+    write_classes = {}
+    for r in records:
+        if "write" in r:
+            key = r["write"]["classification"]
+            write_classes[key] = write_classes.get(key, 0) + 1
+    if write_classes:
+        summary["write_classifications"] = write_classes
     summary["integrity"] = integrity
     summary["surfaces"] = surface_summary(records, clock, today, integrity)
     print(json.dumps(summary, indent=1, sort_keys=True))
@@ -1206,7 +1296,7 @@ def cmd_pin(args):
         raise ShadowError("%s failed (exit %d)" % (" ".join(cargo), p.returncode))
     if dirty() or _git_read(tree, "rev-parse", "HEAD").stdout.decode().strip() != commit:
         raise ShadowError("refused: %s changed during the build" % tree)
-    m = re.search(r'WORKFLOW_RELEASE: &str = "([^"]+)"', (tree / RUST_CONSTANTS).read_text("utf-8"))
+    m = rust_release_match((tree / RUST_CONSTANTS).read_text("utf-8"))
     sums = {}
     for name in RUST_BINARIES.values():
         src = target_dir / "release" / name
@@ -1242,6 +1332,10 @@ def main(argv=None):
     p.add_argument("--ledger", default=None)
     p.add_argument("--python", default=None, help="the interpreter (default: python3 on PATH)")
     p.add_argument("--clock", default=None, help="the clock file (default: rust/shadow/clock.json)")
+    from shadow_writes import add_parser, cmd_run_writes
+    import shadow_steps
+    add_parser(sub)
+    shadow_steps.add_parser(sub)
     p = sub.add_parser("summary")
     p.add_argument("ledger", nargs="*")
     p.add_argument("--state-dir", default=None)
@@ -1264,9 +1358,11 @@ def main(argv=None):
         p.add_argument("--clock", default=None)
     args = ap.parse_args(argv)
     try:
-        return {"pin": cmd_pin, "run": cmd_run, "summary": cmd_summary, "decide": cmd_decide,
+        return {"pin": cmd_pin, "run": cmd_run, "run-writes": lambda a: cmd_run_writes(sys.modules[__name__], a),
+                "run-steps": lambda a: shadow_steps.cmd_run_steps(sys.modules[__name__], a),
+                "summary": cmd_summary, "decide": cmd_decide,
                 "reset": cmd_reset}[args.cmd](args)
-    except (ShadowError, ValueError, KeyError) as exc:
+    except (ShadowError, parity.HarnessError, ValueError, KeyError) as exc:
         print("shadow.py: %s" % exc, file=sys.stderr)
         return 2
 
