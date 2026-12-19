@@ -1,0 +1,64 @@
+{
+  "id": "a2f-legacy-active",
+  "kind": "cli",
+  "description": "legacy active",
+  "cwd_tree": true,
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "export TMPDIR=\"${PWD%/*}\"; \"$@\" > .git/a2e-out 2> .git/a2e-err; s=$?; sed -e \"s#$PWD#<CWD>#g\" -e \"s#$HOME#<HOME>#g\" .git/a2e-out; sed -e \"s#$PWD#<CWD>#g\" -e \"s#$HOME#<HOME>#g\" .git/a2e-err >&2; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git status --porcelain=v1 --untracked-files=no; git ls-files --stage; } > .a2f-git; if test -d \"$HOME/.local/share/workflow-archive/n\"; then cp -a \"$HOME/.local/share/workflow-archive/n\" .a2f-archives; fi; exit $s",
+      "sh",
+      "{PYTHON}",
+      "{PARITY}/tools/steps/step.py",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "legacy",
+      "retire",
+      "--work-item",
+      "wi",
+      "--confirmation",
+      "wi retirement"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "export TMPDIR=\"${PWD%/*}\"; \"$@\" > .git/a2e-out 2> .git/a2e-err; s=$?; sed -e \"s#$PWD#<CWD>#g\" -e \"s#$HOME#<HOME>#g\" .git/a2e-out; sed -e \"s#$PWD#<CWD>#g\" -e \"s#$HOME#<HOME>#g\" .git/a2e-err >&2; { git rev-parse HEAD; git log -1 --format=\"%T%n%B\"; git status --porcelain=v1 --untracked-files=no; git ls-files --stage; } > .a2f-git; if test -d \"$HOME/.local/share/workflow-archive/n\"; then cp -a \"$HOME/.local/share/workflow-archive/n\" .a2f-archives; fi; exit $s",
+      "sh",
+      "{RUST_TARGET}/workflow",
+      "--now",
+      "2026-12-12T00:00:00Z",
+      "legacy",
+      "retire",
+      "--work-item",
+      "wi",
+      "--confirmation",
+      "wi retirement"
+    ]
+  },
+  "env": {},
+  "normalize": [],
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "base\n",
+        "files": {
+          "README.md": "Base\n",
+          "docs/ACTIVE_MILESTONE.md": "# Functional review checklist\n\n1. Run the tests.\n"
+        }
+      },
+      {
+        "id": "state",
+        "message": "record item\n",
+        "files": {
+          "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"active_work_item_id\": null,\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_id\": \"wi\",\n      \"work_item_type\": \"process\",\n      \"work_item_kind\": \"process\",\n      \"phase\": \"LEGACY_READY\",\n      \"governing_workflow_version\": \"1\",\n      \"feedback_layout\": \"scoped\",\n      \"base_commit\": \"a842c20107bd80d2d038883de54b7e73477d2efc\",\n      \"implementation_revision\": 1,\n      \"state_revision\": 3,\n      \"technical_approval\": {\n        \"status\": \"CURRENT\",\n        \"basis\": \"LEGACY_V1\"\n      }\n    }\n  }\n}\n",
+          "docs/ai-workflow/WORKFLOW_CONFIG.json": "{\n  \"schema_version\": 1,\n  \"default_workflow_version\": \"2.2\",\n  \"supported_versions\": [\n    \"1\",\n    \"2.1\",\n    \"2.2\"\n  ]\n}\n"
+        }
+      }
+    ],
+    "unstaged": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\n  \"schema_version\": 1,\n  \"active_work_item_id\": \"wi\",\n  \"work_items\": {\n    \"wi\": {\n      \"work_item_id\": \"wi\",\n      \"work_item_type\": \"process\",\n      \"work_item_kind\": \"process\",\n      \"phase\": \"LEGACY_READY\",\n      \"governing_workflow_version\": \"1\",\n      \"feedback_layout\": \"scoped\",\n      \"base_commit\": \"a842c20107bd80d2d038883de54b7e73477d2efc\",\n      \"implementation_revision\": 1,\n      \"state_revision\": 3,\n      \"technical_approval\": {\n        \"status\": \"CURRENT\",\n        \"basis\": \"LEGACY_V1\"\n      }\n    }\n  }\n}\n"
+    }
+  }
+}
