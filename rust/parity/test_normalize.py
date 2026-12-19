@@ -252,6 +252,27 @@ class EnvironmentNormalizerTest(unittest.TestCase):
         self.assertEqual(out, "GIT binary patch\nliteral 256\n<zlib-payload>\n\nzcmZ is plain text\n")
         self.assertNotEqual(self.norm("git-binary-payload", t.replace("256", "257"))[0], out)
 
+    def test_host_mkdir_error_masks_only_the_host_wording(self):
+        # D-025: GNU coreutils and the ubuntu-26.04 runner's mkdir word the same failure differently
+        where = "stdout:re:^mkdir: "
+        gnu = "mkdir: cannot create directory \u2018.ai-review/current/files\u2019: File exists\n".encode().decode("latin-1")
+        other = "mkdir: Already exists\n"
+        a, ca = self.norm("host-mkdir-error", gnu, where)
+        b, cb = self.norm("host-mkdir-error", other, where)
+        self.assertEqual((a, ca), ("mkdir: <host-mkdir-error>\n", [1]))
+        self.assertEqual((b, cb), (a, [1]))
+        # the prefix, other tools and other lines stay compared
+        self.assertEqual(self.norm("host-mkdir-error", "rm: Already exists\n", where), ("rm: Already exists\n", [0]))
+        self.assertNotEqual(self.norm("host-mkdir-error", "x\n" + other, where)[0], a)
+        # a masked line stays a line, so a side with a missing or extra mkdir line still differs
+        two, n = self.norm("host-mkdir-error", other + other, where)
+        self.assertEqual(n, [2])
+        self.assertNotEqual(two, a)
+
+    def test_host_mkdir_error_is_line_only(self):
+        with self.assertRaises(parity.HarnessError):
+            parity.parse_use("c", {"name": "host-mkdir-error", "where": "stdout:$.x"})
+
     def test_workflow_release_only_at_the_envelope_key(self):
         use = {"name": "workflow-release", "where": "stdout:$.workflow_release"}
         a, ca = self.norm("workflow-release", '{"ok": true, "result": {"workflow_release": "2.29.20"}, "workflow_release": "2.29.20"}',
