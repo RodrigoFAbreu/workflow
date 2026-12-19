@@ -27,6 +27,7 @@
 mod backlog;
 mod dispatch;
 mod fingerprint;
+mod generator_g2;
 mod protocol;
 mod retention;
 mod state;
@@ -92,6 +93,7 @@ fn run(
         Command::Fingerprint(rest) => {
             fingerprint::run(&dispatch::prog_for(argv0, "fingerprint"), rest, cwd)
         }
+        Command::PrepareReview(args) => return generator_g2::run(argv0, &args, cwd),
         Command::Backlog(rest) => {
             let prog = dispatch::prog_for(argv0, "backlog");
             backlog::run(

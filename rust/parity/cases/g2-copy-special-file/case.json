@@ -1,0 +1,59 @@
+{
+  "id": "g2-copy-special-file",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g2/fixture.py",
+      "python",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "-",
+      "{{sha:base}}",
+      "implementation"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g2/fixture.py",
+      "rust",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "{RUST_TARGET}/workflow",
+      "{{sha:base}}",
+      "implementation"
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "base",
+        "files": {
+          ".gitignore": "/.ai-review/\n",
+          "old.txt": "old\n",
+          "same.txt": "same\n",
+          "rename.txt": "unchanged renamed bytes\n",
+          "fifo": "was a regular file\n",
+          "directory/keep.txt": "kept\n",
+          "script.sh": "old script\n"
+        }
+      },
+      {
+        "id": "tip",
+        "message": "tip",
+        "files": {
+          "old.txt": null,
+          "rename.txt": null,
+          "renamed.txt": "unchanged renamed bytes\n"
+        }
+      }
+    ]
+  },
+  "normalize": [
+    {
+      "name": "utc-now",
+      "where": "file:.ai-review/current/CHANGED_FILES.txt:re:^generated:"
+    }
+  ],
+  "env": {
+    "PARITY_G2_SPECIAL": "1"
+  }
+}

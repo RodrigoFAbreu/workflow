@@ -533,6 +533,7 @@ A closed set of named normalizers; each use in `case.json` is
 | `py-stdlib-path` | the stdlib directory prefix, `.../lib/python3.N`, replaced by `<stdlib>`; the rest of the path, the line number and the source line stay compared. Line-regex locations only |
 | `git-binary-payload` | the base85 payload block of a `GIT binary patch` hunk (after its `literal N`/`delta N` header, up to the blank line), collapsed to one `<zlib-payload>` line; the header stays. Line-regex locations only |
 | `workflow-release` | a release number of ASCII digits `N.N.N`, replaced by `<workflow-release>`; only at `stdout:$.workflow_release` (the top-level key of a `workflow_protocol.py` envelope, or of an `op_describe` function case's `#json` output) or `stdout:$.result.workflow_release` (the `result` of the `describe` envelope), D-022; every other location is refused at load |
+| `host-mkdir-error` | the host `mkdir`'s wording after its `mkdir: ` prefix, replaced by `<host-mkdir-error>`; the prefix and the line stay, so a missing or extra `mkdir` line still differs. Line-regex locations only. Removed when #453 lands (D-025) |
 | `py-runtime-exception` | see below |
 
 `where` is `stdout:$.json.path`, `file:PATH:$.json.path` (path segments are keys,

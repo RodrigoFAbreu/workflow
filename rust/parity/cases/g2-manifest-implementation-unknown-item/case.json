@@ -1,0 +1,61 @@
+{
+  "id": "g2-manifest-implementation-unknown-item",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g2/fixture.py",
+      "python",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "-",
+      "{{sha:base}}",
+      "implementation",
+      "wi"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g2/fixture.py",
+      "rust",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "{RUST_TARGET}/workflow",
+      "{{sha:base}}",
+      "implementation",
+      "wi"
+    ]
+  },
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "base",
+        "files": {
+          ".gitignore": "/.ai-review/\n",
+          "old.txt": "old\n",
+          "same.txt": "same\n",
+          "rename.txt": "unchanged renamed bytes\n",
+          "fifo": "was a regular file\n",
+          "directory/keep.txt": "kept\n",
+          "script.sh": "old script\n"
+        }
+      },
+      {
+        "id": "tip",
+        "message": "tip",
+        "files": {
+          "old.txt": null,
+          "rename.txt": null,
+          "renamed.txt": "unchanged renamed bytes\n"
+        }
+      }
+    ],
+    "unstaged": {
+      "docs/ai-workflow/WORKFLOW_STATE.json": "{\"work_items\":{}}\n"
+    }
+  },
+  "normalize": [
+    {
+      "name": "utc-now",
+      "where": "file:.ai-review/wi/current/CHANGED_FILES.txt:re:^generated:"
+    }
+  ]
+}

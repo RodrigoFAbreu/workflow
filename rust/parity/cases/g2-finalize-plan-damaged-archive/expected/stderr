@@ -1,0 +1,9 @@
+error: bundle generation did not finalize cleanly:
+status: failed
+message: ReadError: file could not be opened successfully:
+- method gz: ReadError('not a gzip file')
+- method bz2: ReadError('not a bzip2 file')
+- method xz: ReadError('not an lzma file')
+- method zst: ReadError('not a zstd file')
+- method tar: ReadError('truncated header')
+note: staging discarded; the previous current/, archive and .pin are unchanged; no REJECTED marker written

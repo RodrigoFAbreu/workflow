@@ -1,0 +1,48 @@
+diff --git a/*.md b/*.md
+new file mode 100644
+index 0000000..2d7581d
+--- /dev/null
++++ b/*.md
+@@ -0,0 +1 @@
++literal wildcard path
+diff --git a/:x b/:x
+new file mode 100644
+index 0000000..74bc71a
+--- /dev/null
++++ b/:x
+@@ -0,0 +1 @@
++literal colon path
+diff --git a/old.txt b/old.txt
+deleted file mode 100644
+index 3367afd..0000000
+--- a/old.txt
++++ /dev/null
+@@ -1 +0,0 @@
+-old
+diff --git a/rename.txt b/renamed.txt
+similarity index 100%
+rename from rename.txt
+rename to renamed.txt
+diff --git a/script.sh b/script.sh
+old mode 100644
+new mode 100755
+index 4b47280..1a24852
+--- a/script.sh
++++ b/script.sh
+@@ -1 +1 @@
+-old script
++#!/bin/sh
+diff --git a/sub/added.txt b/sub/added.txt
+new file mode 100644
+index 0000000..79c5395
+--- /dev/null
++++ b/sub/added.txt
+@@ -0,0 +1 @@
++nested
+diff --git "a/untracked\377" "b/untracked\377"
+new file mode 100644
+index 0000000..ad5b4e4
+--- /dev/null
++++ "b/untracked\377"
+@@ -0,0 +1 @@
++non-UTF-8

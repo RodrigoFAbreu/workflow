@@ -176,6 +176,7 @@ One entry per decision: id, question, both positions, outcome and who decided. T
   - Every crate root denies `unsafe_code` and `clippy::undocumented_unsafe_blocks`, and only that module allows it, so no other `unsafe` can appear silently.
   - Unit tests cover an executable file, a non-executable file, a directory, a missing path, a NUL path and symlinks.
   - If the owner objects, the fallback is the mode-bit emulation with a divergence entry.
+  - Not `unsafe` today: slice G2's CLI entry calls `std::env::remove_var` once, before any thread, child process or in-process helper starts, to apply `prepare-ai-review.sh`'s process-wide unset of the Git pathspec variables to every child, including the in-process fingerprint and generator helpers (pinned by `g2-plan-success-pathspec-env`). The call is safe on edition 2021. Edition 2024 makes it `unsafe`, so an edition move must either route it through this audited module or pass the unset to every spawned Git explicitly.
 - Decided by: both lanes (2026-12-05); the owner informed.
 
 ## D-021: step 6 to the Manager lane, AGREED (joint)
@@ -235,4 +236,11 @@ their existing parity selection.
 
 - Context: RT2 needs the Python retention writer's tar subset and must preserve the existing reader's behavior without adding a dependency.
 - Outcome: use a separate `tar_writer.rs` and move shared tar header formatting and checksum helpers into a small common module. Run external `zstd -q -T1 -c`, as Python does. The reader refactor must leave every existing reader case byte-identical without re-recording; both and check before and after each ran 2,322 cases (2,255 PASS, 67 existing DIVERGED).
+- Decided by: both lanes.
+
+## D-025: the `host-mkdir-error` normalizer, AGREED (joint)
+
+- Context: `prepare-ai-review.sh` creates directories with the host's `mkdir -p`, so its error wording comes from the host tool. GNU coreutils prints `mkdir: cannot create directory ‘.ai-review/current/files’: File exists`. The `mkdir` on the ubuntu-26.04 CI runner prints `mkdir: Already exists` for the same failure. The Rust generator prints the GNU wording, so `g2-copy-files-dir-is-file` passed against its recording and failed live on the runner. A full live run of every case on ubuntu-26.04 passed, and every other G2 case that prints `tar`, `cp` or `rm` text passed live there. `mkdir` is the only affected tool.
+- Outcome: a new normalizer `host-mkdir-error`, declared per case (D-005) and only on `g2-copy-files-dir-is-file`. It is line-only, declared as `stderr:re:^mkdir: `, and replaces the text after the `mkdir: ` prefix with `<host-mkdir-error>` on both sides. The prefix, the exit code and every other line stay compared. A masked line stays a line, so a missing or extra `mkdir` line on one side still differs. It is counted and FAILs when stale. Expected outputs stay raw.
+- Removal: the real gap is #453. Rust should take its `mkdir` error text from the host, as the script does. When #453 lands, the normalizer and its declaration are removed.
 - Decided by: both lanes.

@@ -1,0 +1,3 @@
+error: WORKFLOW_STATE.json work_items['wi'] round identity does not agree with this generation (GPT-R42-001/GPT-R43-001) -- call workflow_state.record_bundle_generation(..., stage=..., head='c17696ff48ccab36604171ce55333cb3c79947cf') and persist the result to the working tree BEFORE regenerating this bundle. No file under .ai-review/wi/current was written by this run:
+status: mismatch
+reason: new generation head 'c17696ff48ccab36604171ce55333cb3c79947cf' (previous bundle was 'earlier') requires implementation_revision to stay at 3 (a same-content republication or provenance recovery) or advance by exactly one to 4 (a fresh round), got 1 (GPT-R43-001)
