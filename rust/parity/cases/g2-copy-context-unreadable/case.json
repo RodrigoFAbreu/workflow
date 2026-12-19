@@ -1,0 +1,64 @@
+{
+  "id": "g2-copy-context-unreadable",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g2/fixture.py",
+      "python",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "-",
+      "HEAD",
+      "functional-review"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g2/fixture.py",
+      "rust",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "{RUST_TARGET}/workflow",
+      "HEAD",
+      "functional-review"
+    ]
+  },
+  "cwd_tree": true,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "base",
+        "files": {
+          ".gitignore": "/.ai-review/\n",
+          "old.txt": "old\n",
+          "same.txt": "same\n",
+          "rename.txt": "unchanged renamed bytes\n",
+          "fifo": "was a regular file\n",
+          "directory/keep.txt": "kept\n",
+          "script.sh": "old script\n",
+          "sub/f": "private\n"
+        }
+      },
+      {
+        "id": "tip",
+        "message": "tip",
+        "files": {
+          "old.txt": null,
+          "rename.txt": null,
+          "renamed.txt": "unchanged renamed bytes\n"
+        }
+      }
+    ]
+  },
+  "env": {
+    "PARITY_G2_ASSUME_UNCHANGED": "1"
+  },
+  "chmod": {
+    "sub/f": "0o000"
+  },
+  "normalize": [
+    {
+      "name": "utc-now",
+      "where": "file:.ai-review/current/CHANGED_FILES.txt:re:^generated:"
+    }
+  ]
+}

@@ -161,6 +161,9 @@ ALLOWED = {
         _MUTANT_COPY,
     ("parity/tools/protocol_p7/build_fixtures.py", 'scripts = repo.root / "scripts"'): _FIXTURE_DIR,
     ("parity/tools/protocol_p9b/recorder.py", 'scripts = repo.root / "scripts"'): _FIXTURE_DIR,
+    ('parity/parity.py',
+     'installed = oracle.scripts_digest(oracle.REPO / "scripts", ignore_bytecode=True)'):
+        _REPO_MODE,
     ('parity/fingerprint.py',
      '"oracle_scripts": (oracle.scripts_digest(repo / "scripts", ignore_bytecode=True)'):
         _REPO_MODE,
