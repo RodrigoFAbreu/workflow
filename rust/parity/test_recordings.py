@@ -27,7 +27,7 @@ class RecordingTest(unittest.TestCase):
         self.reports.mkdir()
         self.fingerprint = example_fingerprint()
         self.path.parent.mkdir(parents=True)
-        self.write(self.path, recordings.EMPTY)
+        recordings.write_manifest(self.path, recordings.EMPTY)
         for cid in ("one", "two"):
             directory = self.target / cid
             directory.mkdir(parents=True)
@@ -97,6 +97,21 @@ class RecordingTest(unittest.TestCase):
             manifest = recordings.load_manifest(self.path)
         return parity_ci.select_live(self.cases, manifest, self.fingerprint if fp is True else fp,
                                      "sha1", touched, full, event=event, audit=None)
+
+    def test_manifest_serialization(self):
+        data = {"stamps": {"z\ncase": {"z": 1, "a": [2, 3]}, "a": {"digest": "x"}},
+                "source": None, "fingerprints": {"f": {"value": 1}}}
+        recordings.write_manifest(self.path, data)
+        first = self.path.read_bytes()
+        self.assertEqual(json.loads(first), data)
+        lines = first.decode().splitlines()
+        stamp_lines = lines[lines.index('  "stamps": {') + 1:-2]
+        self.assertEqual(stamp_lines, ['    "a": {"digest":"x"},',
+                                       '    "z\\ncase": {"a":[2,3],"z":1}'])
+        recordings.write_manifest(self.path, json.loads(first))
+        self.assertEqual(self.path.read_bytes(), first)
+        recordings.write_manifest(self.path, recordings.EMPTY)
+        self.assertEqual(json.loads(self.path.read_bytes()), recordings.EMPTY)
 
     def test_empty_manifest_and_full_green_main_stamp_use_reported_fingerprint(self):
         self.assertEqual(self.live(), {"one": "unstamped", "two": "unstamped"})
@@ -272,16 +287,22 @@ class RecordingTest(unittest.TestCase):
         for key in ("run_id", "head_sha"):
             altered = copy.deepcopy(original)
             altered["source"].pop(key)
-            self.write(self.path, altered)
+            recordings.write_manifest(self.path, altered)
             self.assertIn("source", self.stamp(check=True, expected=1))
         altered = copy.deepcopy(original)
         altered["fingerprints"][self.fingerprint["id"]]["python_build"] = "hand edit"
-        self.write(self.path, altered)
+        recordings.write_manifest(self.path, altered)
         self.assertIn("does not match its fields", self.stamp(check=True, expected=1))
         altered = copy.deepcopy(original)
         altered["stamps"]["one"]["digest"] = "f" * 40
-        self.write(self.path, altered)
+        recordings.write_manifest(self.path, altered)
         self.assertIn("stale recording stamp", self.stamp(check=True, expected=1))
+        recordings.write_manifest(self.path, {"source": original["source"],
+                                              "fingerprints": {}, "stamps": {}})
+        error = self.stamp(check=True, expected=1)
+        self.assertIn("manifest cites source run 42 but has no stamps", error)
+        recordings.write_manifest(self.path, recordings.EMPTY)
+        self.assertEqual(recordings.load_manifest(self.path), recordings.EMPTY)
         self.path.write_text('{"source": null, "stamps": {}, "stamps": {}, "fingerprints": {}}')
         self.assertIn("duplicate JSON key", self.stamp(check=True, expected=1))
 
@@ -298,6 +319,15 @@ class RecordingTest(unittest.TestCase):
             self.assertEqual(now["source"]["run_id"], prior["source"]["run_id"])
             self.assertEqual(now["stamps"], {"two": prior["stamps"]["two"]})
             self.assertEqual(self.live(), {"one": "unstamped"})
+
+    def test_red_source_removing_last_stamp_resets_manifest_to_empty(self):
+        self.reports_green()
+        self.stamp()
+        self.source["run_id"] = str(int(self.source["run_id"]) + 1)
+        for command in ("both", "check"):
+            self.report(command, {"one": "FAIL", "two": "FAIL"})
+        self.assertIn("removed 2 stamp(s), issued none", self.stamp(expected=1))
+        self.assertEqual(recordings.load_manifest(self.path), recordings.EMPTY)
 
 
     def run_metadata(self, source=None, **changes):
@@ -323,7 +353,7 @@ class RecordingTest(unittest.TestCase):
         self.stamp(expected=1)
         self.commit()
         self.assertIn("self-consistency only", self.stamp(check=True))
-        self.write(self.path, good)
+        recordings.write_manifest(self.path, good)
         self.commit()
         touched = parity_ci.diff_cases(self.target, self.cases, "push")
         self.assertEqual(touched, {"one"})
@@ -336,20 +366,20 @@ class RecordingTest(unittest.TestCase):
         self.commit()
         current = recordings.load_manifest(self.path)
         current["stamps"]["one"]["digest"] = "c" * 40
-        self.write(self.path, current)
+        recordings.write_manifest(self.path, current)
         self.commit()
         self.assertEqual(parity_ci.diff_cases(self.target, self.cases, "push"), {"one"})
         current["stamps"].pop("one")
-        self.write(self.path, current)
+        recordings.write_manifest(self.path, current)
         self.commit()
         self.assertEqual(parity_ci.diff_cases(self.target, self.cases, "push"), {"one"})
         current["fingerprints"][self.fingerprint["id"]]["python_build"] = "hand edit"
-        self.write(self.path, current)
+        recordings.write_manifest(self.path, current)
         self.commit()
         self.assertEqual(parity_ci.diff_cases(self.target, self.cases, "push"), {"two"})
         self.assertEqual(parity_ci.diff_cases(self.target, self.cases, "pull_request"), set())
         current["source"]["run_id"] = "43"
-        self.write(self.path, current)
+        recordings.write_manifest(self.path, current)
         self.commit()
         self.assertEqual(parity_ci.diff_cases(self.target, self.cases, "push"), {"two"})
         self.assertEqual(parity_ci.diff_cases(self.target, self.cases, "pull_request"), set())
@@ -385,7 +415,7 @@ class RecordingTest(unittest.TestCase):
         self.stamp()
         manifest = recordings.load_manifest(self.path)
         manifest["source"].update(run_id="1", head_sha="a" * 40)
-        self.write(self.path, manifest)
+        recordings.write_manifest(self.path, manifest)
         self.assertIn("offline: self-consistency only", self.stamp(check=True))
         with (patch.dict(os.environ, {"GITHUB_TOKEN": "mock"}),
               patch.object(actions_runs.Actions, "api", side_effect=ValueError("HTTP 404")) as api):
@@ -474,7 +504,7 @@ class RecordingTest(unittest.TestCase):
         manifest = recordings.load_manifest(self.path)
         extra = example_fingerprint("unused")
         manifest["fingerprints"][extra["id"]] = extra["fields"]
-        self.write(self.path, manifest)
+        recordings.write_manifest(self.path, manifest)
         self.assertIn("unreferenced fingerprint", self.stamp(check=True, expected=1))
 
     def test_proof_writer_requires_completed_green_comparison_output(self):

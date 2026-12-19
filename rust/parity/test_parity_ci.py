@@ -242,7 +242,7 @@ class ParityCITest(unittest.TestCase):
             shard=(1, 1), jobs=1, target=self.cases[0].dir.parent, reports=self.temp / "reports",
             manifest=self.temp / "recording-env.json", bytecode_proof=False,
         )
-        args.manifest.write_text(json.dumps({"source": None, "fingerprints": {}, "stamps": {}}))
+        recordings.write_manifest(args.manifest, recordings.EMPTY)
         for case in self.cases:
             parity.write_expected(case, parity.run_side(case, "python"))
         original = parity.run_suite
@@ -269,7 +269,7 @@ class ParityCITest(unittest.TestCase):
         manifest = {"source": self.source, "fingerprints": {self.fingerprint["id"]: self.fingerprint["fields"]},
                     "stamps": {case.id: {"fingerprint": self.fingerprint["id"],
                                          "digest": case_digest(case, "sha1")} for case in self.cases}}
-        args.manifest.write_text(json.dumps(manifest))
+        recordings.write_manifest(args.manifest, manifest)
         touched = {self.cases[0].id}
         out = io.StringIO()
         with (patch.dict(os.environ, {"PARITY_BYTECODE": "0"}),
@@ -389,7 +389,7 @@ class ParityCITest(unittest.TestCase):
         args = SimpleNamespace(shard=(1, 1), jobs=1, target=target, reports=self.temp / "reports",
                                manifest=self.temp / "manifest.json", bytecode_proof=False)
         proof = self.temp / "bytecode-proof.json"
-        args.manifest.write_text(json.dumps(recordings.EMPTY))
+        recordings.write_manifest(args.manifest, recordings.EMPTY)
 
         def git(*args):
             subprocess.run(["git", "-C", str(self.temp), *args], check=True, capture_output=True)
@@ -428,11 +428,11 @@ class ParityCITest(unittest.TestCase):
         manifest = {"source": self.source, "fingerprints": {self.fingerprint["id"]: self.fingerprint["fields"]},
                     "stamps": {case.id: {"fingerprint": self.fingerprint["id"], "digest": case_digest(case, "sha1")}
                                for case in self.cases}}
-        args.manifest.write_text(json.dumps(manifest))
+        recordings.write_manifest(args.manifest, manifest)
         for case in self.cases:
             parity.write_expected(case, parity.run_side(case, "python"))
             manifest["stamps"][case.id]["digest"] = case_digest(case, "sha1")
-        args.manifest.write_text(json.dumps(manifest))
+        recordings.write_manifest(args.manifest, manifest)
         for event, status, reason in (("push", "43", "audit-red"), ("push", "unavailable", "audit-unavailable"),
                                       ("push", "41", None), ("push", "0", None),
                                       ("pull_request", "43", "audit-red"),
