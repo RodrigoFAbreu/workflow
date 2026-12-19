@@ -1,0 +1,32 @@
+branch: (detached)
+base: 3b3138b47863896272a0523cd3106c831333d64b
+head: 9c63abeab276b9c6671d302c1d2db21e2fb8b621
+stage: functional-review
+work_item_id: (none -- flat compatibility layout)
+generated: 2026-12-13T23:38:25Z
+
+## Diff stat (base -> working tree)
+ *.md                      | 1 +
+ :x                        | 1 +
+ old.txt                   | 1 -
+ rename.txt => renamed.txt | 0
+ script.sh                 | 2 +-
+ sub/added.txt             | 1 +
+ "untracked\377"           | 1 +
+ 7 files changed, 5 insertions(+), 2 deletions(-)
+
+## Changed files (name-status, base -> working tree)
+A	*.md
+A	:x
+D	old.txt
+R100	rename.txt	renamed.txt
+M	script.sh
+A	sub/added.txt
+A	"untracked\377"
+
+## Working tree status (git status --short)
+ M script.sh
+?? *.md
+?? :x
+?? sub/
+?? "untracked\377"

@@ -137,7 +137,8 @@ It also includes digests of the frozen payload, the oracle scripts tree, adapter
 and wrappers, parity and its normalizers, shared fixtures, harness and gate
 code, and the defect register. The Rust toolchain file and `rustc -V` complete
 the fingerprint. The manifest stores the canonical fields keyed by their hash.
-Each stamp records that hash and the case's Git tree digest, including all
+The JSON manifest keeps stamps sorted by case ID, with each compact stamp on one line
+so refreshes produce small diffs. Each stamp records that hash and the case's Git tree digest, including all
 inputs, fixtures, and `expected/` and `expected-rust/` outputs.
 
 Each shard writes its fingerprint to both reports. The `both` report lists
@@ -211,7 +212,8 @@ changes land.
    entries select the affected cases for live parity. A source change
    selects all cases stamped under either source. Remove an old stamp when
    changing or deleting a stamped case. A re-recorded case gets a new stamp
-   after the next full green main run.
+   after the next full green main run. Removing the last stamp also resets
+   `source` to null.
 
 CI runs every case live when a scheduled or explicit full main audit newer
 than the stamped source fails, or when the Actions audit lookup is unavailable.
@@ -288,6 +290,11 @@ selector for `HEAD^1..HEAD`.
   `importlib`, `__import__`, `eval`, or a use of `sys.modules` other than a
   constant-string subscript or `.get("name", ...)`, which count as importing
   `name`'s top-level module), or that does not parse, selects every case.
+  Computed `getattr` or `operator.attrgetter` calls, aliases of either
+  function, and renamed imports of `builtins`, `operator`, `getattr` or
+  `attrgetter` also make adapter imports unfollowable. This detection is a
+  best-effort check of our own reviewed adapter code, not a defence against
+  adversarial code; other aliasing forms are not detected.
 - every case, for a change to `rust/parity/oracle.json` (the published Python pin),
   `.github/workflows/rust.yml` (the Python version and the shard commands),
   `rust/crates/workflow-pyast/tools/gen_parity_cases.py` (writes the `pyast-*`
@@ -526,6 +533,7 @@ A closed set of named normalizers; each use in `case.json` is
 | `py-stdlib-path` | the stdlib directory prefix, `.../lib/python3.N`, replaced by `<stdlib>`; the rest of the path, the line number and the source line stay compared. Line-regex locations only |
 | `git-binary-payload` | the base85 payload block of a `GIT binary patch` hunk (after its `literal N`/`delta N` header, up to the blank line), collapsed to one `<zlib-payload>` line; the header stays. Line-regex locations only |
 | `workflow-release` | a release number of ASCII digits `N.N.N`, replaced by `<workflow-release>`; only at `stdout:$.workflow_release` (the top-level key of a `workflow_protocol.py` envelope, or of an `op_describe` function case's `#json` output) or `stdout:$.result.workflow_release` (the `result` of the `describe` envelope), D-022; every other location is refused at load |
+| `host-mkdir-error` | the host `mkdir`'s wording after its `mkdir: ` prefix, replaced by `<host-mkdir-error>`; the prefix and the line stay, so a missing or extra `mkdir` line still differs. Line-regex locations only. Removed when #453 lands (D-025) |
 | `py-runtime-exception` | see below |
 
 `where` is `stdout:$.json.path`, `file:PATH:$.json.path` (path segments are keys,

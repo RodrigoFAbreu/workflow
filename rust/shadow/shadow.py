@@ -20,6 +20,10 @@ cutover. Stdlib only. Read-only on the target: it is cloned, never written.
     shadow.py run-writes --target REPO --rust BINARY --scratch S --state-dir D
                          --last N [--items changed|all] [--ledger FILE]
         replay synthetic S2a writes against independent historical checkouts
+    shadow.py run-steps --target REPO --rust BINARY --build-commit C --scratch S --state-dir D
+                        [--last N] [--branches N] [--ledger FILE]
+        map each state commit to the A2 step that wrote it and replay that step on the parent
+        with the Python reference step and the Rust binary (S3, evidence only)
     shadow.py summary --state-dir D [--clock FILE] [--expect-head SHA256]
     shadow.py summary LEDGER... [--clock FILE]
         the counters, overall and per clock surface; only the first form
@@ -862,7 +866,7 @@ def cmd_run(args, writes=None):
             items = sorted(work_items(state)) if (mode == "live" or args.items == "all") else changed_items(state, parent_state)
             phases = {i: v.get("phase") if isinstance(v, dict) else None for i, v in work_items(state).items()}
             meta = {"run": run_id, "target": name, "root_commits": roots,
-                    "mode": "synthetic-write" if writes else mode, "commit": commit,
+                    "mode": writes.mode if writes else mode, "selection": mode, "commit": commit,
                     "installed_release": installed_release(clone), "rust_build_commit": build["commit"],
                     "rust_release": build["rust_release"], "cpython": cpython, "live": live}
             if writes:
@@ -896,7 +900,7 @@ def cmd_run(args, writes=None):
     print("index head after run %s: %s (record it outside the state dir; check it with summary --expect-head)"
           % (run_id, index_head), file=sys.stderr)
     if writes:
-        return int(bool(summary["write_classifications"].get("port-error")))
+        return writes.exit_status(summary)
     return 1 if summary["classes"].get("DIFF") else 0
 
 
@@ -994,8 +998,8 @@ def evidence_reason(rec, clock_repos, start):
     clock start, with the target's installed release equal to the release the
     Rust build ports, and on the reference CPython. A clock repository is
     known by its name and its pinned root commit."""
-    if rec["mode"] == "synthetic-write":
-        return "synthetic-write"
+    if rec["mode"] in ("synthetic-write", "step-replay"):
+        return rec["mode"]
     if rec["target"] not in clock_repos:
         return "evidence-repository"
     if clock_repos[rec["target"]]["root_commit"] not in (rec.get("root_commits") or []):
@@ -1329,7 +1333,9 @@ def main(argv=None):
     p.add_argument("--python", default=None, help="the interpreter (default: python3 on PATH)")
     p.add_argument("--clock", default=None, help="the clock file (default: rust/shadow/clock.json)")
     from shadow_writes import add_parser, cmd_run_writes
+    import shadow_steps
     add_parser(sub)
+    shadow_steps.add_parser(sub)
     p = sub.add_parser("summary")
     p.add_argument("ledger", nargs="*")
     p.add_argument("--state-dir", default=None)
@@ -1353,6 +1359,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     try:
         return {"pin": cmd_pin, "run": cmd_run, "run-writes": lambda a: cmd_run_writes(sys.modules[__name__], a),
+                "run-steps": lambda a: shadow_steps.cmd_run_steps(sys.modules[__name__], a),
                 "summary": cmd_summary, "decide": cmd_decide,
                 "reset": cmd_reset}[args.cmd](args)
     except (ShadowError, parity.HarnessError, ValueError, KeyError) as exc:

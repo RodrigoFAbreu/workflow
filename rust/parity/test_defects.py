@@ -30,6 +30,7 @@ PRE_B2 = HERE / "tools" / "refactor_b2" / "defects_pre_b2.toml"
 #: #406's review, names slice A1's cases and the step parser; slice FG3 adds its own sentence. DIV-TAR-SUBSET: slice RT2 adds the retention sentence. A later edit of the text changes the
 #: hash and fails the test until the hash here is updated with it.
 DESCRIPTION_EDITED_AFTER_B2 = {
+    "DIV-FLOAT": "87988adc560e080deb10baf878196290d0427ae693ca0c85f8122b8b6cf25631",
     "DIV-NONUTF8-ARGV": "aaf21f7a61baa544071540cf3c27a7f7cbc979e12e418152c4cd004e03c15ca9",
     "DIV-SPAWN-PARENT-FILENAME": "12c5e4f074dab7660137caa46350ac974b74bf454b4c5f805dd09b649b0cce47",
     "DIV-TAR-SUBSET": "b0432738195a1f9bdefbe89ba18d264042e2dc36bd8635db50129e2479426f7b",
