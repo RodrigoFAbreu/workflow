@@ -29,6 +29,7 @@ mod dispatch;
 mod fingerprint;
 mod generator_g2;
 mod protocol;
+mod retention;
 mod state;
 mod steps;
 
@@ -103,6 +104,9 @@ fn run(
                 },
                 rest,
             )
+        }
+        Command::Retention(rest) => {
+            retention::run(&dispatch::prog_for(argv0, "retention"), rest, cwd)
         }
         Command::Generator(args) => return generator_g1::run(&args),
         Command::Step(args) => steps::run(args, cwd),

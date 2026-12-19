@@ -137,7 +137,8 @@ It also includes digests of the frozen payload, the oracle scripts tree, adapter
 and wrappers, parity and its normalizers, shared fixtures, harness and gate
 code, and the defect register. The Rust toolchain file and `rustc -V` complete
 the fingerprint. The manifest stores the canonical fields keyed by their hash.
-Each stamp records that hash and the case's Git tree digest, including all
+The JSON manifest keeps stamps sorted by case ID, with each compact stamp on one line
+so refreshes produce small diffs. Each stamp records that hash and the case's Git tree digest, including all
 inputs, fixtures, and `expected/` and `expected-rust/` outputs.
 
 Each shard writes its fingerprint to both reports. The `both` report lists
@@ -211,7 +212,8 @@ changes land.
    entries select the affected cases for live parity. A source change
    selects all cases stamped under either source. Remove an old stamp when
    changing or deleting a stamped case. A re-recorded case gets a new stamp
-   after the next full green main run.
+   after the next full green main run. Removing the last stamp also resets
+   `source` to null.
 
 CI runs every case live when a scheduled or explicit full main audit newer
 than the stamped source fails, or when the Actions audit lookup is unavailable.

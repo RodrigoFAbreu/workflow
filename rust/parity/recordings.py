@@ -2,6 +2,7 @@
 import json
 import re
 import subprocess
+import tempfile
 from pathlib import Path
 
 from fingerprint import fingerprint_id, git_entry, reported_id
@@ -25,6 +26,40 @@ def unique_object(pairs):
 
 def read_json(path):
     return json.loads(path.read_text("utf-8"), object_pairs_hook=unique_object)
+
+
+def write_manifest(path, data):
+    """Atomically write canonical JSON with one compact line per stamp."""
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n",
+                                     dir=path.parent, delete=False) as stream:
+        pending = Path(stream.name)
+        try:
+            stream.write("{\n")
+            keys = sorted(data)
+            for i, key in enumerate(keys):
+                stream.write("  " + json.dumps(key) + ": ")
+                if key == "stamps":
+                    stamps = data[key]
+                    if stamps:
+                        stream.write("{\n")
+                        items = sorted(stamps.items())
+                        for j, (cid, stamp) in enumerate(items):
+                            stream.write("    " + json.dumps(cid) + ": "
+                                         + json.dumps(stamp, sort_keys=True, separators=(",", ":"))
+                                         + ("," if j + 1 < len(items) else "") + "\n")
+                        stream.write("  }")
+                    else:
+                        stream.write("{}")
+                else:
+                    value = json.dumps(data[key], indent=2, sort_keys=True)
+                    stream.write(value.replace("\n", "\n  "))
+                stream.write(("," if i + 1 < len(keys) else "") + "\n")
+            stream.write("}\n")
+            stream.close()
+            pending.chmod(0o644)
+            pending.replace(path)
+        finally:
+            pending.unlink(missing_ok=True)
 
 
 def matches(pattern, value):
@@ -68,6 +103,11 @@ def validate_manifest(data):
     require(isinstance(table, dict) and isinstance(stamps, dict), "invalid fingerprint or stamp table")
     if data == EMPTY:
         return data
+    if not stamps:
+        source = data["source"]
+        run_id = source.get("run_id") if isinstance(source, dict) else "unknown"
+        require(source is None,
+                f"manifest cites source run {run_id} but has no stamps; reset it to the empty manifest")
     validate_source(data["source"])
     for fid, fields in table.items():
         require(fid == fingerprint_id(fields), f"fingerprint {fid}: id does not match its fields")
