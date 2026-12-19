@@ -72,6 +72,8 @@ enum Nargs {
     One,
     /// `nargs='?'` (the positional only).
     Optional,
+    /// `nargs='+'` (a required positional list).
+    Plus,
     /// An integer `nargs` of 1 or more (optionals only): a list of that many values.
     Exactly(usize),
 }
@@ -128,6 +130,15 @@ impl Arg {
         let mut arg = Self::optional_positional(dest);
         arg.nargs = Nargs::One;
         arg.required = true;
+        arg
+    }
+
+    /// One required positional with a metavar, or a required list when `multiple` is set.
+    pub fn positional_with(dest: impl Into<String>, metavar: &str, multiple: bool) -> Self {
+        let mut arg = Self::positional(dest).metavar(metavar);
+        if multiple {
+            arg.nargs = Nargs::Plus;
+        }
         arg
     }
 
@@ -606,10 +617,14 @@ impl ArgumentParser {
                 "only one positional is supported, and not with subparsers"
             );
             assert!(
-                matches!(arg.nargs, Nargs::Optional | Nargs::One)
-                    && arg.metavars.is_none()
-                    && arg.metavar.is_none(),
-                "the positional must take zero or one string without a metavar"
+                arg.metavars.is_none()
+                    && match arg.nargs {
+                        Nargs::Optional => arg.metavar.is_none(),
+                        Nargs::One => true,
+                        Nargs::Plus => arg.required && arg.default.is_none(),
+                        Nargs::Exactly(_) => false,
+                    },
+                "expected an optional positional, a single value, or a required list without a default"
             );
             self.actions.push(Action {
                 option_strings: Vec::new(),
@@ -619,7 +634,7 @@ impl ArgumentParser {
                 ty: arg.ty,
                 validator: arg.validator,
                 required: arg.required,
-                metavar: None,
+                metavar: arg.metavar,
                 metavars: None,
                 choices: arg.choices,
                 default: arg.default,
@@ -830,7 +845,7 @@ impl ArgumentParser {
     fn action_name(&self, i: usize) -> String {
         let a = &self.actions[i];
         if a.is_positional() {
-            return a.dest.clone();
+            return a.metavar.clone().unwrap_or_else(|| a.dest.clone());
         }
         a.option_strings.join("/")
     }
@@ -940,7 +955,7 @@ impl ArgumentParser {
                 pattern.len() >= n && pattern[..n].iter().all(|&c| c != PAT_DASH),
                 n,
             ),
-            Nargs::Optional => unreachable!("nargs='?' is the positional's only"),
+            Nargs::Optional | Nargs::Plus => unreachable!("positional nargs"),
         };
         if ok {
             return Ok(count);
@@ -989,7 +1004,7 @@ impl ArgumentParser {
                 self.check_value(i, &values[0])?;
                 Ok(Some(v))
             }
-            Nargs::Exactly(_) => {
+            Nargs::Exactly(_) | Nargs::Plus => {
                 let mut out = Vec::with_capacity(values.len());
                 for v in values {
                     out.push(self.get_value(i, v)?);
@@ -1207,7 +1222,8 @@ impl ArgumentParser {
         };
 
         // `consume_positionals(start_index)`: the only positional is the subparsers action,
-        // `nargs=PARSER`, pattern `(-*A[-AO]*)`, or one `nargs='?'` store, `(-*A?-*)`.
+        // `nargs=PARSER`, pattern `(-*A[-AO]*)`, or a store action taking one, zero or one,
+        // or one or more values.
         let consume_positionals = |start: usize,
                                    ns: &mut Namespace,
                                    positional_left: &mut bool,
@@ -1221,16 +1237,21 @@ impl ArgumentParser {
             }
             let rest = &pattern[start.min(pattern.len())..];
             if let Some(pi) = positional {
-                // `_match_arguments_partial([action], rest)` with `(-*A?-*)`, which always
-                // matches; a zero-length match followed by an option is dropped (the
-                // positional stays for later).
+                // Match the positional before the next option. A zero-length optional match
+                // followed by an option leaves the positional available for later arguments.
                 let mut end = rest.iter().take_while(|&&c| c == PAT_DASH).count();
-                if rest.get(end) == Some(&PAT_A) {
-                    end += 1;
-                } else if self.actions[pi].required {
+                let action = &self.actions[pi];
+                if action.required && rest.get(end) != Some(&PAT_A) {
                     return Ok(start);
                 }
-                end += rest[end..].iter().take_while(|&&c| c == PAT_DASH).count();
+                if action.nargs == Nargs::Plus {
+                    end = rest.iter().take_while(|&&c| c != PAT_O).count();
+                } else {
+                    if rest.get(end) == Some(&PAT_A) {
+                        end += 1;
+                    }
+                    end += rest[end..].iter().take_while(|&&c| c == PAT_DASH).count();
+                }
                 if end == 0 && rest.first() == Some(&PAT_O) {
                     return Ok(start);
                 }

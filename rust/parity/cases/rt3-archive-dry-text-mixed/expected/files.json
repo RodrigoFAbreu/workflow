@@ -1,0 +1,42 @@
+{
+  "deleted": [],
+  "entries": {
+    "repo": {
+      "type": "dir"
+    },
+    "repo/.ai-review": {
+      "type": "dir"
+    },
+    "repo/.ai-review/item": {
+      "type": "dir"
+    },
+    "repo/.ai-review/item/a": {
+      "exec": false,
+      "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "type": "file"
+    },
+    "repo/.ai-review/item/nested": {
+      "type": "dir"
+    },
+    "repo/.ai-review/item/nested/z": {
+      "exec": false,
+      "sha256": "4a60bf7d4bc1e485744cf7e8d0860524752fca1ce42331be7c439fd23043f151",
+      "type": "file"
+    },
+    "repo/.ai-review/item/via": {
+      "target": "nested",
+      "type": "symlink"
+    },
+    "repo/docs": {
+      "type": "dir"
+    },
+    "repo/docs/ai-workflow": {
+      "type": "dir"
+    },
+    "repo/docs/ai-workflow/WORKFLOW_STATE.json": {
+      "exec": false,
+      "sha256": "3cc997661ccb4ed4227a74664bac7b91aee4c5efec3ca658aa073b49849732ac",
+      "type": "file"
+    }
+  }
+}

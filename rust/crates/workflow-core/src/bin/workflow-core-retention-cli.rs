@@ -1,4 +1,4 @@
-//! Local read-only entry point for the retention report. The default repository is two
+//! Local entry point for the retention engine. The default repository is two
 //! path components above the resolved executable, as it is for the frozen script.
 
 use std::io::{self, Write};
@@ -9,7 +9,7 @@ use workflow_core::forge::{DefaultRun, Forge, SystemEnviron};
 use workflow_core::git::SystemGit;
 use workflow_core::pyargparse::{can_colorize_stdout, FormatEnv};
 use workflow_core::retention::{
-    platform_ok, report_command, CommandOutput, ReportContext, ReportError,
+    platform_ok, retention_command, CommandOutput, ReportContext, ReportError,
 };
 use workflow_core::temp::SystemTempRoot;
 
@@ -54,23 +54,20 @@ fn main() -> ExitCode {
         .and_then(std::path::Path::parent)
         .and_then(std::path::Path::to_str)
         .unwrap_or(".");
-    let output = report_command(
+    let output = retention_command(
         &context,
         &argv,
         default_root,
         now,
         &FormatEnv::from_process(),
         can_colorize_stdout(),
+        None,
     );
     match output {
         Ok(output) => emit(output),
         Err(ReportError::Python(error)) => emit(CommandOutput {
             status: 1,
-            stderr: format!(
-                "Traceback (most recent call last):\n{}: {}\n",
-                error.class_name(),
-                error.message()
-            ),
+            stderr: workflow_core::protocol_cli::traceback_text(&error),
             ..CommandOutput::default()
         }),
         Err(ReportError::Refused(error)) => emit(CommandOutput {

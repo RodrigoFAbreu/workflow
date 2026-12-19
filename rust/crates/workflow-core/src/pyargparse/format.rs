@@ -185,6 +185,10 @@ impl<'a> Formatter<'a> {
         match action.nargs {
             Nargs::One => Self::metavar(action),
             Nargs::Optional => format!("[{}]", Self::metavar(action)),
+            Nargs::Plus => {
+                let name = Self::metavar(action);
+                format!("{name} [{name} ...]")
+            }
             Nargs::Exactly(n) => match &action.metavars {
                 Some(m) => m.join(" "),
                 None => vec![Self::metavar(action); n].join(" "),

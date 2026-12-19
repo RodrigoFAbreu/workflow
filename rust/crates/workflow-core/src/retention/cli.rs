@@ -1,4 +1,5 @@
 use std::collections::BTreeMap;
+use std::ffi::OsStr;
 use std::fmt::Write;
 use std::path::Path;
 
@@ -7,8 +8,10 @@ use serde_json::Value;
 use crate::pyargparse::{Arg, ArgValue, ArgumentParser, FormatEnv, ParseError};
 use crate::pyfmt::{py_repr_str, py_truthy};
 
+use super::apply::archive_item_with_warning;
 use super::{
-    build_report, ReportContext, ReportError, ReportOptions, RetentionError, DEFAULT_ARCHIVE_ROOT,
+    build_report, prune_archives, remove_item, ApplyOptions, ReportContext, ReportError,
+    ReportOptions, RetentionError, DEFAULT_ARCHIVE_ROOT,
 };
 
 const PROG: &str = "workflow_retention.py";
@@ -23,11 +26,11 @@ const COMMAND_HELP: [&str; 4] = [
     "remove archives past the time to live (a dry run without --apply)",
 ];
 
-fn root_help(env: &FormatEnv) -> String {
+fn root_help(env: &FormatEnv, prog: &str) -> String {
     use crate::pyargparse::textwrap::{fill, wrap};
 
     let width = env.columns() - 2;
-    let prefix = format!("usage: {PROG}");
+    let prefix = format!("usage: {prog}");
     let positional = format!("{CHOICES} ...");
     let full = format!("{prefix} [-h] {positional}");
     let mut out = if full.len() as i64 <= width {
@@ -110,17 +113,39 @@ pub(super) fn ttl_of(text: &str) -> Result<i64, RetentionError> {
     ))
 }
 
-fn report_parser(repo_default: &str, colorize: bool) -> ArgumentParser {
-    let mut report = ArgumentParser::new(format!("{PROG} report"))
+fn subcommand_parser(
+    command: &str,
+    repo_default: &str,
+    colorize: bool,
+    prog: &str,
+) -> ArgumentParser {
+    let mut report = ArgumentParser::new(format!("{prog} {command}"))
         .raise_on_error()
         .colorize(colorize);
+    if command != "report" {
+        let multiple = command == "prune";
+        let dest = if multiple {
+            "work_item_ids"
+        } else {
+            "work_item_id"
+        };
+        report.add_argument(Arg::positional_with(dest, "work_item_id", multiple));
+        let help = match command {
+            "archive" => "write the archive and its index line",
+            "remove" => "verify against the archive, then remove the folder",
+            _ => "remove the named archives",
+        };
+        report.add_argument(Arg::new(["--apply"]).store_true().help(help));
+    }
     report.add_argument(
         Arg::new(["--json"])
             .store_true()
             .help("print one JSON object"),
     );
     report.add_argument(Arg::new(["--archive-root"]).default(DEFAULT_ARCHIVE_ROOT));
-    report.add_argument(Arg::new(["--ttl-days"]).default("30"));
+    if matches!(command, "report" | "prune") {
+        report.add_argument(Arg::new(["--ttl-days"]).default("30"));
+    }
     report.add_argument(Arg::new(["--repo-root"]).default(repo_default));
     report
 }
@@ -145,6 +170,33 @@ pub fn report_command(
     env: &FormatEnv,
     colorize: bool,
 ) -> Result<CommandOutput, ReportError> {
+    retention_command(context, argv, repo_default, now, env, colorize, None)
+}
+
+/// Parse and dispatch all retention commands. The clock and zstd path can be supplied by callers.
+pub fn retention_command(
+    context: &ReportContext<'_>,
+    argv: &[String],
+    repo_default: &str,
+    now: i64,
+    env: &FormatEnv,
+    colorize: bool,
+    zstd: Option<&OsStr>,
+) -> Result<CommandOutput, ReportError> {
+    retention_command_with_prog(context, argv, repo_default, now, env, colorize, zstd, PROG)
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn retention_command_with_prog(
+    context: &ReportContext<'_>,
+    argv: &[String],
+    repo_default: &str,
+    now: i64,
+    env: &FormatEnv,
+    colorize: bool,
+    zstd: Option<&OsStr>,
+    prog: &str,
+) -> Result<CommandOutput, ReportError> {
     // The shared argument parser supports raising subcommands. Its root formatter has no
     // subcommand help, so the root's help action is handled before parsing.
     for arg in argv {
@@ -158,7 +210,7 @@ pub fn report_command(
         }
         if matches!(arg.as_str(), "-h" | "--h" | "--he" | "--hel" | "--help") {
             return Ok(CommandOutput {
-                stdout: root_help(env),
+                stdout: root_help(env, prog),
                 ..CommandOutput::default()
             });
         }
@@ -172,24 +224,18 @@ pub fn report_command(
                 ))));
             }
             return Ok(CommandOutput {
-                stdout: root_help(env),
+                stdout: root_help(env, prog),
                 ..CommandOutput::default()
             });
-        }
-        if COMMANDS[1..].contains(&arg.as_str()) {
-            return Ok(refusal(usage(format!(
-                "{arg} is unavailable in this build until RT3"
-            ))));
         }
         if arg == "--" || !arg.starts_with('-') || arg == "-" {
             break;
         }
     }
-    let mut parser = ArgumentParser::new(PROG).add_help(false).raise_on_error();
+    let mut parser = ArgumentParser::new(prog).add_help(false).raise_on_error();
     parser.add_subparsers("command", false);
-    *parser.add_parser(COMMANDS[0]) = report_parser(repo_default, colorize);
-    for command in &COMMANDS[1..] {
-        parser.add_parser(*command);
+    for command in COMMANDS {
+        *parser.add_parser(command) = subcommand_parser(command, repo_default, colorize, prog);
     }
     let parsed = match parser.parse_args(argv, env) {
         Ok(parsed) => parsed,
@@ -210,48 +256,82 @@ pub fn report_command(
         Some(ArgValue::Str(value)) => Some(value.as_str()),
         _ => None,
     };
-    match string("command") {
-        None => {
-            return Ok(refusal(RetentionError::new(
-                "usage",
-                "a command is required",
-                "run `workflow_retention.py report`, `archive`, `remove` or `prune`",
-            )))
-        }
-        Some("report") => {}
-        Some(command) => {
-            return Ok(refusal(usage(format!(
-                "{command} is unavailable in this build until RT3"
-            ))))
-        }
-    }
+    let Some(command) = string("command") else {
+        return Ok(refusal(RetentionError::new(
+            "usage",
+            "a command is required",
+            "run `workflow_retention.py report`, `archive`, `remove` or `prune`",
+        )));
+    };
+
     let ttl_days = match ttl_of(string("ttl_days").unwrap_or("30")) {
         Ok(days) => days,
         Err(error) => return Ok(refusal(error)),
     };
-    let options = ReportOptions {
-        archive_root: Path::new(string("archive_root").unwrap_or(DEFAULT_ARCHIVE_ROOT)),
-        ttl_days,
+    let archive_root = Path::new(string("archive_root").unwrap_or(DEFAULT_ARCHIVE_ROOT));
+    let repo = Path::new(string("repo_root").unwrap_or(repo_default));
+    let options = ApplyOptions {
+        archive_root,
         now,
-        review_root: None,
+        apply: parsed.get("apply") == Some(&ArgValue::Bool(true)),
+        zstd,
     };
-    let report = match build_report(
-        context,
-        Path::new(string("repo_root").unwrap_or(repo_default)),
-        &options,
-    ) {
+    let id = string("work_item_id").unwrap_or_default();
+    let mut warnings = String::new();
+    let result = match command {
+        "archive" => {
+            archive_item_with_warning(context, repo, id, &options, |warning| warnings = warning)
+        }
+        "remove" => remove_item(context, repo, id, &options),
+        "prune" => {
+            let Some(ArgValue::List(ids)) = parsed.get("work_item_ids") else {
+                unreachable!("required ids")
+            };
+            let ids: Vec<_> = ids
+                .iter()
+                .map(|value| match value {
+                    ArgValue::Str(id) => id.clone(),
+                    _ => unreachable!("string ids"),
+                })
+                .collect();
+            prune_archives(context, repo, &ids, ttl_days, &options)
+        }
+        _ => build_report(
+            context,
+            repo,
+            &ReportOptions {
+                archive_root,
+                ttl_days,
+                now,
+                review_root: None,
+            },
+        ),
+    };
+    let report = match result {
         Ok(report) => report,
-        Err(ReportError::Refused(error)) => return Ok(refusal(error)),
-        Err(error) => return Err(error),
+        Err(ReportError::Refused(error)) => {
+            let mut output = refusal(error);
+            output.stderr.insert_str(0, &warnings);
+            return Ok(output);
+        }
+        Err(error) => {
+            eprint!("{warnings}");
+            return Err(error);
+        }
     };
     let stdout = if parsed.get("json") == Some(&ArgValue::Bool(true)) {
         let text = crate::git_transitions_5g3::dumps_sorted_default(&report)
             .map_err(crate::wferr::Error::from)?;
         format!("{text}\n")
     } else {
-        render_text(&report)
+        match command {
+            "archive" => super::render_archive_text(&report),
+            "remove" => super::render_remove_text(&report),
+            "prune" => super::render_prune_text(&report),
+            _ => render_text(&report),
+        }
     };
-    let stderr = if report["complete"] == false {
+    let stderr = if command == "report" && report["complete"] == false {
         format!("warning: incomplete: {} path(s) could not be read (see read_errors); a missing size or archive may be unreadable, not absent\n",
             array(&report["read_errors"]).len())
     } else {
@@ -278,15 +358,15 @@ pub fn size(count: f64) -> String {
     unreachable!("the GiB unit is unconditional")
 }
 
-fn array(value: &Value) -> &[Value] {
+pub(super) fn array(value: &Value) -> &[Value] {
     value.as_array().map_or(&[], Vec::as_slice)
 }
 
-fn text(value: &Value) -> &str {
+pub(super) fn text(value: &Value) -> &str {
     value.as_str().unwrap_or_default()
 }
 
-fn sized(value: &Value) -> String {
+pub(super) fn sized(value: &Value) -> String {
     size(value.as_f64().unwrap_or_default())
 }
 

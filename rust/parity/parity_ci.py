@@ -1,4 +1,4 @@
-"""Run and verify fingerprint-gated parity shards and bytecode proofs."""
+"""Run and verify parity shards and bytecode proofs."""
 import argparse
 import contextlib
 import json
@@ -97,17 +97,30 @@ def is_full(event, force_full, proof):
     return event == "schedule" or force_full or proof
 
 
-def touched_cases(target, cases, event):
+def diff_cases(target, cases, event):
+    """Return case IDs from the event's diff, or None if the PR diff failed."""
     if event not in {"pull_request", "push"}:
         return set()
     try:
+        if event == "pull_request":
+            return parity.changed_own_cases(target, cases, "HEAD^1", "HEAD")
         _, reasons, ids, _ = parity.changed_cases(target, "HEAD^1", "HEAD")
         for reason in reasons:
             print(reason)
         return set(ids)
     except (OSError, ValueError, parity.HarnessError) as exc:
         print(f"WARNING: parity diff unavailable: {exc}", file=sys.stderr)
+        if event == "pull_request":
+            return None
         return {case.id for case in cases}
+
+
+def select_live(cases, manifest, current, algorithm, changed, full, *, event, audit):
+    if event == "pull_request" and not (full or audit):
+        if changed is None:
+            return {case.id: "diff-unavailable" for case in cases}
+        return {case.id: "own-directory" for case in cases if case.id in changed}
+    return live_reasons(cases, manifest, current, algorithm, touched=changed, force_full=full, audit=audit)
 
 
 def load_for_selection(path):
@@ -132,14 +145,15 @@ def prepare_bytecode():
     os.environ["PYTHONPYCACHEPREFIX"] = str(prefix)
 
 
-def run_shard(args, cases, source, algorithm, touched, full, *, audit=None, output=None, timings=None):
+def run_shard(args, cases, source, algorithm, changed, full, *, audit=None, output=None, timings=None):
     shard = args.shard
     timings = timings or ShardTimings(args.reports, shard)
     with timings.phase("live_selection"):
         cases = parity.select_shard(cases, shard)
         current = fingerprint.probe()
         manifest = load_for_selection(args.manifest)
-        live = live_reasons(cases, manifest, current, algorithm, touched=touched, force_full=full, audit=audit)
+        live = select_live(cases, manifest, current, algorithm, changed, full,
+                           event=source["event"], audit=audit)
         selected = [case for case in cases if case.id in live]
     if output:
         with output.open("a", encoding="utf-8") as stream:
@@ -217,7 +231,8 @@ def read_reports(directory, shards, commands, source=None, *, ignore_check=False
         if key[0] == "both":
             live = report["live"]
             require(isinstance(live, dict) and live.keys() == statuses.keys() and all(
-                reason in {"unstamped", "digest", "fingerprint", "touched", "forced-full", "audit-red", "audit-unavailable"}
+                reason in {"unstamped", "digest", "fingerprint", "touched", "forced-full", "audit-red",
+                           "audit-unavailable", "own-directory", "diff-unavailable"}
                 for reason in live.values()
             ), f"{path}: invalid live reasons")
         reports[key] = report, statuses
@@ -247,7 +262,8 @@ def full_coverage(reports, cases, command, *, allow_red=False):
     return combined
 
 
-def verify_verdict(reports, cases, shards, manifest, algorithm, touched, full, *, scripts_digest, audit=None):
+def verify_verdict(reports, cases, shards, manifest, algorithm, changed, full, *,
+                   scripts_digest, event, audit=None):
     full_coverage(reports, cases, "check")
     count = 0
     for i in range(1, shards + 1):
@@ -261,8 +277,7 @@ def verify_verdict(reports, cases, shards, manifest, algorithm, touched, full, *
                     f"{shard}: reported scripts digest differs from the verified Python tree")
         owned = parity.select_shard(cases, (i, shards))
         require_coverage(check_statuses, owned, f"check {shard}")
-        live = live_reasons(owned, manifest, reported, algorithm,
-                            touched=touched, force_full=full, audit=audit)
+        live = select_live(owned, manifest, reported, algorithm, changed, full, event=event, audit=audit)
         require_coverage(live_statuses, [case for case in owned if case.id in live], f"both {shard}")
         require(both["live"] == live, f"{shard}: live reasons differ from selection")
         count += len(live)
@@ -334,16 +349,16 @@ def main(argv=None):
             return 0
         with timings.phase("selection_inputs") if timings else contextlib.nullcontext():
             full = is_full(source["event"], args.force_full, args.bytecode_proof)
-            touched = set() if full else touched_cases(args.target, cases, source["event"])
+            changed = set() if full else diff_cases(args.target, cases, source["event"])
             manifest = load_for_selection(args.manifest)
             audit = audit_reason(args.audit, manifest)
         output = Path(os.environ["GITHUB_OUTPUT"]) if os.getenv("GITHUB_OUTPUT") else None
         if args.command == "shard":
             require(args.shard is not None, "shard requires --shard I/N")
-            return run_shard(args, cases, source, algorithm, touched, full, audit=audit, output=output, timings=timings)
+            return run_shard(args, cases, source, algorithm, changed, full, audit=audit, output=output, timings=timings)
         reports = read_reports(args.reports, args.shards, ("both", "check"), source)
-        complete = verify_verdict(reports, cases, args.shards, manifest, algorithm, touched, full, audit=audit,
-                                  scripts_digest=oracle.scripts_digest(
+        complete = verify_verdict(reports, cases, args.shards, manifest, algorithm, changed, full,
+                                  event=source["event"], audit=audit, scripts_digest=oracle.scripts_digest(
                                       scripts, ignore_bytecode=oracle.python_tree_mode() == "repo"))
         if args.bytecode_proof:
             require(args.warmed is not None, "bytecode proof requires --warmed")

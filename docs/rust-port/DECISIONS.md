@@ -211,6 +211,21 @@ One entry per decision: id, question, both positions, outcome and who decided. T
   - P5f (functional review and completion) goes to whichever lane is free first after P5c merges.
   - An item that touches files in the other lane's in-flight slice waits for it, or goes to that lane. Each slice re-chains the shim ops at the end of the chain. Every pull request gets one cross-review from the other lane and merges on green.
 
+## D-024 — PR and merge-queue parity coverage, DECIDED (owner, 2026-12-18)
+
+The owner chose option A. Pull requests that run Rust parity run recorded
+`check` on the full corpus and live `both` on cases whose own directories
+changed in the first-parent diff of the PR merge ref. Case directories are
+discovered recursively. A failed diff, a red main audit newer than the
+recording source, or an unavailable audit lookup selects the full live corpus.
+While main's audit is red or unavailable, a pull request's parity run therefore
+takes as long as a full run, about 100 minutes.
+
+The merge queue requires one full live `both` run per merge on the integrated
+candidate, the tip of the PR branch after merging `origin/main` into it. Main
+pushes, schedules and `force_full` and `bytecode_proof` dispatches retain
+their existing parity selection.
+
 ## Notes
 
 - `DIV-NONUTF8-PATH-STR` (the plain `str()` form of a message with a non-UTF-8 path byte; `repr` is exact) is pinned by the unit test `non_utf8_path_bytes_show_as_surrogateescape` until the harness can pass raw-byte arguments; it becomes a parity case then.
