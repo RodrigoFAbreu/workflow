@@ -9,18 +9,20 @@
 #                 workflow, trailer-corpus.yml (docs/rust-port/GOLDENS.md).
 #   parity-shim   Builds once and uploads the binaries needed by the cases.
 #   parity        Two duration-weighted LPT shards. Each checks its whole
-#                 slice against the recordings and runs live both for cases
-#                 without a current stamp or touched by a PR or push. Each shard
-#                 verifies the published Python oracle in rust/parity/oracle.json
-#                 and fingerprints its environment after setup. A new runner
-#                 image without matching stamps triggers full live parity.
-#                 Schedules and force_full dispatches run both everywhere.
+#                 slice against the recordings. PRs run live both for cases
+#                 whose own directories changed. Main pushes select live cases
+#                 by the broader diff, stamps and shard fingerprints. A failed
+#                 diff or a red or unavailable main audit can select every case.
+#                 Each shard verifies the pinned Python oracle and fingerprints
+#                 its environment. Schedules and force_full dispatches run both
+#                 everywhere, including dispatches on integrated PR branches
+#                 for the merge queue.
 #                 bytecode_proof dispatches also repeat both with checked-hash
 #                 bytecode. Bytecode is off by default.
 #   supply-chain  Checks cargo-deny and cargo-audit after checks.
 #   verdict       Requires the jobs above and verifies exact check and live
 #                 coverage using the verified oracle, shard fingerprints,
-#                 manifest and PR diff.
+#                 and event-specific selection inputs.
 #                 On proof dispatches it verifies output equality as well.
 #
 # rust-parity-alert.yml files rust-parity-red issues for failed scheduled runs.
@@ -78,7 +80,7 @@ jobs:
       audit: ${{ steps.audit.outputs.red }}
     steps:
       - name: Record explicit full parity request
-        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && (inputs.force_full || inputs.bytecode_proof)
+        if: github.event_name == 'workflow_dispatch' && (inputs.force_full || (github.ref == 'refs/heads/main' && inputs.bytecode_proof))
         run: echo 'Full parity requested'
       # Two commits: on a pull request's merge ref, HEAD and its first parent, the base tip.
       - uses: actions/checkout@v4
@@ -274,7 +276,7 @@ jobs:
       matrix:
         shard: [1, 2]
     steps:
-      # Two commits: on a pull request's merge ref, `parity.py changed HEAD^1 HEAD`.
+      # On a pull request's merge ref, HEAD^1 is the base tip for case selection.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
@@ -322,7 +324,7 @@ jobs:
           python3 rust/parity/parity_ci.py shard "$RUNNER_TEMP/parity-reports" \
             --shard "$SHARD/$SHARDS" --jobs "$(nproc)" --audit "$AUDIT" "${flags[@]}"
       - name: Record full parity shard selection
-        if: always() && github.ref == 'refs/heads/main' && steps.shard.outputs.full == 'true'
+        if: always() && steps.shard.outputs.full == 'true' && (github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && inputs.force_full))
         run: echo 'Full shard selected'
       - uses: actions/upload-artifact@v4
         if: always()
@@ -439,7 +441,7 @@ jobs:
           if [ "$BYTECODE_PROOF" = true ]; then flags+=(--bytecode-proof --warmed "$reports/bytecode"); fi
           python3 rust/parity/parity_ci.py verdict "$reports" --audit "$AUDIT" "${flags[@]}"
       - name: Record verified full parity coverage
-        if: github.ref == 'refs/heads/main' && steps.coverage.outputs.full == 'true'
+        if: steps.coverage.outputs.full == 'true' && (github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && inputs.force_full))
         run: echo 'Full parity coverage verified'
       - name: Record verified bytecode comparison
         if: github.ref == 'refs/heads/main' && steps.coverage.outputs.proof == 'true'
