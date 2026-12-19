@@ -290,6 +290,11 @@ selector for `HEAD^1..HEAD`.
   `importlib`, `__import__`, `eval`, or a use of `sys.modules` other than a
   constant-string subscript or `.get("name", ...)`, which count as importing
   `name`'s top-level module), or that does not parse, selects every case.
+  Computed `getattr` or `operator.attrgetter` calls, aliases of either
+  function, and renamed imports of `builtins`, `operator`, `getattr` or
+  `attrgetter` also make adapter imports unfollowable. This detection is a
+  best-effort check of our own reviewed adapter code, not a defence against
+  adversarial code; other aliasing forms are not detected.
 - every case, for a change to `rust/parity/oracle.json` (the published Python pin),
   `.github/workflows/rust.yml` (the Python version and the shard commands),
   `rust/crates/workflow-pyast/tools/gen_parity_cases.py` (writes the `pyast-*`
