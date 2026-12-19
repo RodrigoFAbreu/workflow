@@ -1,0 +1,6 @@
+#!/bin/sh
+case "$*" in
+ "-q -T1 -c") cat >/dev/null; echo garbage;;
+ "-dc") cat;;
+ *) exit 77;;
+esac

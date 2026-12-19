@@ -1,0 +1,20 @@
+{
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_retention.py",
+      "prune",
+      "--help"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-retention-cli",
+      "prune",
+      "--help"
+    ]
+  },
+  "id": "rt3-exec-prune-help",
+  "description": "prune help",
+  "cwd_tree": true,
+  "env": {}
+}
