@@ -260,6 +260,7 @@ pub(crate) fn replace(src: &Path, dst: &Path) -> Result<(), WorkflowError> {
 /// `os.link(src, dst)`: the error names both paths. A NUL in either path is the path
 /// converter's `ValueError` (`link: embedded null character in src` / `dst`) before any system
 /// call; the source is converted first (CPython 3.14).
+#[allow(unsafe_code)] // linkat is required for Python's source-symlink semantics.
 pub(crate) fn link(src: &Path, dst: &Path) -> Result<(), WorkflowError> {
     for (path, name) in [(src, "src"), (dst, "dst")] {
         if path.as_os_str().as_encoded_bytes().contains(&0) {
@@ -269,7 +270,23 @@ pub(crate) fn link(src: &Path, dst: &Path) -> Result<(), WorkflowError> {
             ));
         }
     }
-    std::fs::hard_link(src, dst).map_err(|e| oserror(&e, Some(src), Some(dst)))
+    let src_c = std::ffi::CString::new(src.as_os_str().as_encoded_bytes()).unwrap();
+    let dst_c = std::ffi::CString::new(dst.as_os_str().as_encoded_bytes()).unwrap();
+    // SAFETY: both C strings are NUL-terminated and remain alive for the call.
+    let rc = unsafe {
+        libc::linkat(
+            libc::AT_FDCWD,
+            src_c.as_ptr(),
+            libc::AT_FDCWD,
+            dst_c.as_ptr(),
+            libc::AT_SYMLINK_FOLLOW,
+        )
+    };
+    if rc == 0 {
+        Ok(())
+    } else {
+        Err(oserror(&io::Error::last_os_error(), Some(src), Some(dst)))
+    }
 }
 
 /// `dir_fd = os.open(dir, O_RDONLY); os.fsync(dir_fd); os.close(dir_fd)`.
@@ -782,6 +799,46 @@ mod tests {
         SystemTempRoot
             .make_dir(&format!("wc-state-io-{tag}-"))
             .unwrap()
+    }
+
+    #[test]
+    fn link_follows_source_and_preserves_errors() {
+        use std::os::unix::fs::{symlink, MetadataExt};
+        let root = scratch("link");
+        let target = root.join("target");
+        let source = root.join("source");
+        let dest = root.join("dest");
+        std::fs::write(&target, b"journal").unwrap();
+        symlink(&target, &source).unwrap();
+        link(&source, &dest).unwrap();
+        assert!(!std::fs::symlink_metadata(&dest)
+            .unwrap()
+            .file_type()
+            .is_symlink());
+        assert_eq!(
+            std::fs::metadata(&dest).unwrap().ino(),
+            std::fs::metadata(&target).unwrap().ino()
+        );
+        let regular = root.join("regular");
+        link(&target, &regular).unwrap();
+        assert_eq!(
+            std::fs::metadata(&regular).unwrap().ino(),
+            std::fs::metadata(&target).unwrap().ino()
+        );
+        let dangling = root.join("dangling");
+        let missing_dest = root.join("missing-dest");
+        symlink(root.join("missing"), &dangling).unwrap();
+        let e = link(&dangling, &missing_dest).unwrap_err();
+        assert_eq!(e.class(), "FileNotFoundError");
+        assert_eq!(
+            e.message(),
+            format!(
+                "[Errno 2] No such file or directory: '{}' -> '{}'",
+                dangling.display(),
+                missing_dest.display()
+            )
+        );
+        std::fs::remove_dir_all(root).unwrap();
     }
 
     #[test]

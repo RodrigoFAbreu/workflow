@@ -409,6 +409,13 @@ def takeover_cases(g):
 
     c("to-committed", "killed after the commit, outside a window: taken over, COMMITTED, materialized, completed",
       TAKEOVER, repo=b("h22"), pre=crashed("'interpret-trailers --parse'*", False) + LITERAL_ONLY)
+    symlink_journal = ("mv " + RUNTIME + "/PLAN_APPROVAL_JOURNAL.json " + RUNTIME + "/journal-target && "
+                       "ln -s journal-target " + RUNTIME + "/PLAN_APPROVAL_JOURNAL.json && ")
+    claim_type = ('for f in ' + RUNTIME + '/PLAN_APPROVAL_JOURNAL.claim.*; do '
+                  '[ -L "$f" ] && echo "claim: symlink" || { [ -f "$f" ] && echo "claim: regular file"; }; done; ')
+    c("to-symlinked-journal-takeover", "takeover claims the target of a symlinked journal", TAKEOVER,
+      repo=b("h22"), pre=crashed("'interpret-trailers --parse'*", False, extra=symlink_journal) + LITERAL_ONLY,
+      evidence=EVIDENCE.replace('ls ' + RUNTIME + ' 2>&1;', claim_type + 'ls ' + RUNTIME + ' 2>&1;'))
     c("to-committed-guard-gone", "killed inside the commit window after the commit, the lease removed by hand: "
       "completed", TAKEOVER, repo=b("h22"), pre=crashed("'commit -q'*", True, extra=DROP_LEASE) + LITERAL_ONLY)
     c("to-not-committed", "killed inside the commit window before the commit, the lease removed by hand: "
