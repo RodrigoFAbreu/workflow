@@ -1,0 +1,28 @@
+{
+  "id": "g2-args-too-many",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g2/fixture.py",
+      "python",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "-",
+      "HEAD",
+      "implementation",
+      "wi",
+      "extra"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{PARITY}/adapters/g2/fixture.py",
+      "rust",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "{RUST_TARGET}/workflow",
+      "HEAD",
+      "implementation",
+      "wi",
+      "extra"
+    ]
+  }
+}

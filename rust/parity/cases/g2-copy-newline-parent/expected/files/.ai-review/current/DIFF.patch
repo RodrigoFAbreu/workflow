@@ -1,0 +1,39 @@
+diff --git "a/nested\n/name.txt" "b/nested\n/name.txt"
+index 3367afd..5ea2ed4 100644
+--- "a/nested\n/name.txt"
++++ "b/nested\n/name.txt"
+@@ -1 +1 @@
+-old
++changed
+diff --git a/old.txt b/old.txt
+deleted file mode 100644
+index 3367afd..0000000
+--- a/old.txt
++++ /dev/null
+@@ -1 +0,0 @@
+-old
+diff --git a/rename.txt b/renamed.txt
+similarity index 100%
+rename from rename.txt
+rename to renamed.txt
+diff --git a/same.txt b/same.txt
+index 1275430..5ea2ed4 100644
+--- a/same.txt
++++ b/same.txt
+@@ -1 +1 @@
+-same
++changed
+diff --git a/script.sh b/script.sh
+index 4b47280..1a24852 100644
+--- a/script.sh
++++ b/script.sh
+@@ -1 +1 @@
+-old script
++#!/bin/sh
+diff --git "a/x\377" "b/x\377"
+index 3367afd..7ee2fb9 100644
+--- "a/x\377"
++++ "b/x\377"
+@@ -1 +1 @@
+-old
++changed bytes

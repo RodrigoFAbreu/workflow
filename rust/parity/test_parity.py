@@ -1,11 +1,13 @@
 import contextlib
 import io
 import json
+import os
 import sys
 import tempfile
 import textwrap
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import parity  # noqa: E402
@@ -51,6 +53,37 @@ class ParityTest(unittest.TestCase):
         spec.update(extra or {})
         (d / "case.json").write_text(json.dumps(spec))
         return d
+
+    def test_recording_requires_pinned_repo_scripts(self):
+        scripts = self.tmp / "scripts"
+        scripts.mkdir()
+        (scripts / "local.py").write_text("local edit")
+        digest = parity.oracle.scripts_digest(scripts, ignore_bytecode=True)
+        env = {"PARITY_PYTHON_TREE": "repo", "GITHUB_ACTIONS": "false", "CI": "false"}
+        for command in ("record", "record-rust"):
+            with self.subTest(command=command), patch.dict(os.environ, env), \
+                    patch.object(parity.oracle, "REPO", self.tmp), \
+                    patch.object(parity.oracle, "load_pin") as pin, \
+                    patch.object(parity, "discover", return_value=[]) as discover, \
+                    patch.object(parity, "python_scripts"), \
+                    patch.object(parity, "run_suite", return_value=0) as suite:
+                pin.return_value.scripts_sha256 = "0" * 64
+                code, out = run(command, "unused")
+                self.assertNotEqual(code, 0)
+                self.assertEqual(len(out.splitlines()), 1)
+                self.assertIn(digest, out)
+                self.assertIn("0" * 64, out)
+                self.assertIn("recordings must come from the pinned oracle", out)
+                discover.assert_not_called()
+                suite.assert_not_called()
+                pin.return_value.scripts_sha256 = digest
+                self.assertEqual(run(command, "unused")[0], 0)
+                suite.assert_called_once()
+                suite.reset_mock()
+                os.environ["PARITY_PYTHON_TREE"] = "oracle"
+                with patch.object(parity.oracle, "scripts_digest", side_effect=AssertionError("unexpected digest")):
+                    self.assertEqual(run(command, "unused")[0], 0)
+                suite.assert_called_once()
 
     def test_record_writes_expected(self):
         d = self.make("c1")

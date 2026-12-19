@@ -927,6 +927,10 @@ _PATTERNS = {
     # the freshness test of the generated `protocol_constants.rs`. ASCII digits only (`\d` also
     # matches the digits of other scripts).
     "workflow-release": r"[0-9]+\.[0-9]+\.[0-9]+",
+    # D-025: the host mkdir's own wording after its "mkdir: " prefix (GNU coreutils and the
+    # ubuntu-26.04 runner's mkdir word the same failure differently). Line-only, so the prefix,
+    # the line itself and every other line stay compared. Removed when #453 lands.
+    "host-mkdir-error": r"(?<=^mkdir: ).+",
 }
 
 
@@ -946,12 +950,12 @@ _PATTERNS["py-stdlib-path"] = _stdlib_pattern()
 _PLACEHOLDER = {"utc-now": "<utc-now>", "uuid-hex": "<uuid-hex>", "pid": "<pid>",
                 "tmp-paths": "<ROOT>", "abs-repo-root": "<REPO>",
                 "py-stdlib-path": "<stdlib>", "git-binary-payload": "<zlib-payload>",
-                "workflow-release": "<workflow-release>"}
+                "workflow-release": "<workflow-release>", "host-mkdir-error": "<host-mkdir-error>"}
 # D-022: workflow-release applies only to the envelope's top-level key and to the `result` of
 # `describe`, nowhere else (exactly these two paths; anything else is refused at load)
 _ONLY_AT = {"workflow-release": ("stdout:$.workflow_release", "stdout:$.result.workflow_release")}
 # line-based only: declared with where stdout:re:... / stderr:re:... / file:F:re:...
-_LINE_ONLY = {"py-stdlib-path", "git-binary-payload"}
+_LINE_ONLY = {"py-stdlib-path", "git-binary-payload", "host-mkdir-error"}
 # a `GIT binary patch` payload line: base85 length char A-Za-z, then base85 data
 _B85_LINE = re.compile(r"^[A-Za-z][0-9A-Za-z!#$%&()*+\-;<=>?@^_`{|}~]*$")
 NORMALIZERS = set(_PLACEHOLDER) | {"py-runtime-exception"}
@@ -2627,6 +2631,12 @@ def main(argv=None):
             print("ERROR: %s" % exc, file=sys.stderr)
             return 2
     try:
+        if args.command in ("record", "record-rust") and oracle.python_tree_mode() == "repo":
+            installed = oracle.scripts_digest(oracle.REPO / "scripts", ignore_bytecode=True)
+            pinned = oracle.load_pin().scripts_sha256
+            if installed != pinned:
+                raise HarnessError(f"installed scripts SHA-256 {installed} differs from pinned {pinned}; "
+                                   "recordings must come from the pinned oracle")
         cases = discover(args.target)
         if args.cases_from is not None:
             cases = select_listed(cases, read_cases_from(args.cases_from), args.cases_from, args.target)
@@ -2634,7 +2644,7 @@ def main(argv=None):
         cases = select_shard(cases, args.shard)
         if args.command in ("both", "record") or (args.command == "check" and any(c.divergence for c in cases)):
             python_scripts()
-    except HarnessError as exc:
+    except (HarnessError, OSError, ValueError) as exc:
         print("ERROR: %s" % exc, file=sys.stderr)
         return 2
     metadata = {}

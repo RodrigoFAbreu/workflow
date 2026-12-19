@@ -1,0 +1,29 @@
+branch: main
+base: 29e503b03398abdd38a3ff308f9167d658031202
+head: d25c0b29ca9edff72417608f974d077c5ea3206d
+stage: post-fix
+work_item_id: (none -- flat compatibility layout)
+generated: 2026-12-13T23:38:25Z
+
+## Diff stat (base -> working tree)
+ "nested\n/name.txt"       | 2 +-
+ old.txt                   | 1 -
+ rename.txt => renamed.txt | 0
+ same.txt                  | 2 +-
+ script.sh                 | 2 +-
+ "x\377"                   | 2 +-
+ 6 files changed, 4 insertions(+), 5 deletions(-)
+
+## Changed files (name-status, base -> working tree)
+M	"nested\n/name.txt"
+D	old.txt
+R100	rename.txt	renamed.txt
+M	same.txt
+M	script.sh
+M	"x\377"
+
+## Working tree status (git status --short)
+ M "nested\n/name.txt"
+ M same.txt
+ M script.sh
+ M "x\377"

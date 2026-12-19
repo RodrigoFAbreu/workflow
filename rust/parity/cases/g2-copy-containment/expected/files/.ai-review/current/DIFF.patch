@@ -1,0 +1,121 @@
+diff --git a/.ai-review/source/proposal b/.ai-review/source/proposal
+new file mode 100644
+index 0000000..0041f22
+--- /dev/null
++++ b/.ai-review/source/proposal
+@@ -0,0 +1 @@
++excluded even when tracked
+diff --git a/context-parent/keep.txt b/context-parent/keep.txt
+deleted file mode 100644
+index c6d2ace..0000000
+--- a/context-parent/keep.txt
++++ /dev/null
+@@ -1 +0,0 @@
+-previous data
+diff --git a/escape b/escape
+deleted file mode 100644
+index df41022..0000000
+--- a/escape
++++ /dev/null
+@@ -1 +0,0 @@
+-old regular bytes
+diff --git a/escape b/escape
+new file mode 120000
+index 0000000..79b254a
+--- /dev/null
++++ b/escape
+@@ -0,0 +1 @@
++../outside-fixture/outside
+\ No newline at end of file
+diff --git a/ignored-link b/ignored-link
+new file mode 120000
+index 0000000..9f2c790
+--- /dev/null
++++ b/ignored-link
+@@ -0,0 +1 @@
++.ai-review/current/CONTEXT_FILES.txt
+\ No newline at end of file
+diff --git a/index b/index
+deleted file mode 100644
+index df41022..0000000
+--- a/index
++++ /dev/null
+@@ -1 +0,0 @@
+-old regular bytes
+diff --git a/index b/index
+new file mode 120000
+index 0000000..74a16c5
+--- /dev/null
++++ b/index
+@@ -0,0 +1 @@
++.git/config
+\ No newline at end of file
+diff --git a/new.txt b/new.txt
+new file mode 100644
+index 0000000..5a72eb2
+--- /dev/null
++++ b/new.txt
+@@ -0,0 +1 @@
++untracked
+diff --git a/old.txt b/old.txt
+deleted file mode 100644
+index 3367afd..0000000
+--- a/old.txt
++++ /dev/null
+@@ -1 +0,0 @@
+-old
+diff --git a/rename.txt b/renamed.txt
+similarity index 100%
+rename from rename.txt
+rename to renamed.txt
+diff --git a/same.txt b/same.txt
+index 1275430..5ea2ed4 100644
+--- a/same.txt
++++ b/same.txt
+@@ -1 +1 @@
+-same
++changed
+diff --git a/script.sh b/script.sh
+index 4b47280..1a24852 100644
+--- a/script.sh
++++ b/script.sh
+@@ -1 +1 @@
+-old script
++#!/bin/sh
+diff --git a/target-link b/target-link
+deleted file mode 100644
+index df41022..0000000
+--- a/target-link
++++ /dev/null
+@@ -1 +0,0 @@
+-old regular bytes
+diff --git a/target-link b/target-link
+new file mode 120000
+index 0000000..0e45b60
+--- /dev/null
++++ b/target-link
+@@ -0,0 +1 @@
++same.txt
+\ No newline at end of file
+diff --git a/untracked-link b/untracked-link
+deleted file mode 100644
+index df41022..0000000
+--- a/untracked-link
++++ /dev/null
+@@ -1 +0,0 @@
+-old regular bytes
+diff --git a/untracked-link b/untracked-link
+new file mode 120000
+index 0000000..c0528fd
+--- /dev/null
++++ b/untracked-link
+@@ -0,0 +1 @@
++new.txt
+\ No newline at end of file
+diff --git "a/x\377" "b/x\377"
+index 3367afd..7ee2fb9 100644
+--- "a/x\377"
++++ "b/x\377"
+@@ -1 +1 @@
+-old
++changed bytes

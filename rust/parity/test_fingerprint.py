@@ -75,7 +75,8 @@ class FingerprintTest(unittest.TestCase):
                 "rustc -V": "rustc test",
             }
             with (patch.dict(os.environ, {"ImageOS": "ubuntu", "ImageVersion": "123", "TZ": "UTC",
-                                             "PARITY_PYTHON_TREE": "oracle"}),
+                                             "PARITY_PYTHON_TREE": "oracle",
+                                             "GITHUB_ACTIONS": "false", "CI": "false"}),
                   patch.object(fingerprint, "resolved_executable", return_value="/usr/bin/git"),
                   patch.object(fingerprint, "output", side_effect=lambda argv, **_: commands[" ".join(argv)]),
                   patch.object(fingerprint, "git_compression", return_value="zlib 1.3"),
@@ -97,6 +98,15 @@ class FingerprintTest(unittest.TestCase):
                 scripts.mkdir()
                 (scripts / "local.py").write_text("local edit")
                 self.assertEqual(fingerprint.collect(repo), collected)
+                with patch.dict(os.environ, {"PARITY_PYTHON_TREE": "repo"}):
+                    local = fingerprint.collect(repo)
+                    self.assertEqual(local["fields"]["oracle_scripts"],
+                                     oracle.scripts_digest(scripts, ignore_bytecode=True))
+                    self.assertNotEqual(local["fields"]["oracle_scripts"], pinned)
+                    self.assertNotEqual(local["id"], collected["id"])
+                    (scripts / "__pycache__").mkdir()
+                    (scripts / "__pycache__" / "local.pyc").write_bytes(b"bytecode")
+                    self.assertEqual(fingerprint.collect(repo), local)
                 pin = json.loads(pin_path.read_text())
                 pin["scripts_sha256"] = "0" * 64
                 pin_path.write_text(json.dumps(pin))
