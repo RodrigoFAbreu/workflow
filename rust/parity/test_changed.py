@@ -260,6 +260,53 @@ class AdapterSelectionTest(unittest.TestCase):
             with self.subTest(src=src):
                 self.assertIsNone(parity.adapter_imports({"parity_wrappers": src}))
 
+    def test_computed_getattr_fails_closed_in_both_analyses(self):
+        for call in ("getattr(sys, name)", "getattr(sys, f'{name}')",
+                     "getattr(sys, attribute())", "getattr(*args)",
+                     "getattr(sys, 'other', *args)", "getattr(sys)", "getattr()",
+                     "getattr(sys, 42)"):
+            with self.subTest(call=call):
+                src = "import sys\nvalue = %s\n" % call
+                self.assertIsNone(parity.adapter_imports({"w": src}))
+                self.assertIn("getattr(computed)", parity._dynamic_uses(ast.parse(src), "w"))
+        src = "import sys\nvalue = getattr(sys, 'other')\n"
+        self.assertEqual(parity.adapter_imports({"w": src}), {"w": {"sys"}})
+        self.assertEqual(parity._dynamic_uses(ast.parse(src), "w"), [])
+
+    def test_aliased_getattr_and_attrgetter_fail_closed(self):
+        cases = (
+            ("from operator import attrgetter as ag\nf = ag(name)\n", "import(alias attrgetter)"),
+            ("import operator as op\nf = op.attrgetter(name)\n", "import(alias operator)"),
+            ("import builtins as b\nvalue = b.getattr(sys, name)\n", "import(alias builtins)"),
+            ("from builtins import getattr as g\nvalue = g(sys, name)\n", "import(alias getattr)"),
+            ("import builtins\nvalue = builtins.getattr(obj, name)\n", "getattr(computed)"),
+            ("getattr\n", "getattr(alias)"),
+            ("g = getattr\n", "getattr(alias)"),
+            ("f(getattr)\n", "getattr(alias)"),
+            ("import builtins\ng = builtins.getattr\n", "getattr(alias)"),
+            ("import operator\nf = operator.attrgetter(name)\n", "attrgetter(computed)"),
+            ("from operator import attrgetter\nf = attrgetter(name)\n", "attrgetter(computed)"),
+            ("import operator\nf = operator.attrgetter('modules')\n", "attrgetter(computed)"),
+            ("from operator import attrgetter\nf = attrgetter('a.modules.b')\n", "attrgetter(computed)"),
+            ("from operator import attrgetter\ng = attrgetter\n", "attrgetter(alias)"),
+            ("import operator\ng = operator.attrgetter\n", "attrgetter(alias)"),
+        )
+        for src, label in cases:
+            with self.subTest(src=src):
+                self.assertIsNone(parity.adapter_imports({"w": src}))
+                self.assertIn(label, parity._dynamic_uses(ast.parse(src), "w"))
+
+        followed = (
+            ("import builtins\nvalue = builtins.getattr(obj, 'name')\n", {"builtins"}),
+            ("from builtins import getattr\nvalue = getattr(obj, 'name')\n", {"builtins"}),
+            ("import operator\nf = operator.attrgetter('name', 'child.value')\n", {"operator"}),
+            ("from operator import attrgetter\nf = attrgetter('name')\n", {"operator"}),
+        )
+        for src, imports in followed:
+            with self.subTest(src=src):
+                self.assertEqual(parity.adapter_imports({"w": src}), {"w": imports})
+                self.assertEqual(parity._dynamic_uses(ast.parse(src), "w"), [])
+
     def test_any_other_change_selects_every_case_of_the_module(self):
         self.assertEqual(self.select("parity_wrappers.py", BASE, BASE + "\nws.x = 1\n"), {"c-a", "c-b1", "c-b2", "c-fp"})
         self.assertEqual(self.select("other_wrappers.py", "", "def f():\n    pass\n"), {"c-o"})
