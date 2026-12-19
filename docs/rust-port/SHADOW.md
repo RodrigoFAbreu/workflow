@@ -69,7 +69,7 @@ The summary counts the commits (checkouts), the calls, the items seen, the items
 ## What it does not cover
 
 - Write operations (`record-external-result`, `reconcile`, the state CLI's `--satisfy-acceptance`, `--write-findings-record` and `--commit-gate-policy-floor`, the generator, `backlog accept`, `retention ... --apply`): slice S2.
-- In-process library calls the agents make through `state_transaction`: slice S3.
+- In-process library calls the agents make through `state_transaction`: covered per step by S3 (see S3. Step replay).
 - Forge reads run without credentials.
 - CI: the tests are not wired into CI yet (that needs a shared workflow file).
 
@@ -266,3 +266,245 @@ In three 30-state history replays, the manager, controller, and Workflow
 repositories had respectively 6, 90, and 6 generate rows, of which 2, 30,
 and 2 changed the tree. All 752 rows matched, including 14 after
 normalization; no HEAD moved.
+
+## S3. Step replay
+
+`run-steps` maps each state commit to the A2 step that writes it (A2-INV
+section 2.1). It then replays that step on the parent commit twice: once
+with the Python reference step (`rust/parity/tools/steps/step.py`) and once
+with the Rust `workflow` binary. It reuses S1's history and branch
+selection, run index and ledger, and S2a's sandbox, independent checkouts,
+Git identity, config pinning, abnormal-row rules and comparison.
+
+```bash
+python3 -B rust/shadow/shadow.py run-steps --target /path/to/lane \
+  --rust rust/target/debug/workflow --build-commit "$build_commit" \
+  --scratch /path/to/scratch --state-dir /path/to/step-state --last 30 --branches 30
+```
+
+`--last N` takes the last N state commits on the target's `HEAD`.
+`--branches N` takes the last N state commits on its other branches. Lane
+`main` branches are squash-merged, so their state commits carry no Workflow
+trailers. The step commits are on the milestone branches.
+
+### Mapping
+
+The table is data: `rust/shadow/step_map.json`. It has one row per
+catalogue entry, 56 step names in all, and each row cites its A2-INV 2.1
+entry. Both `review record-local` and `review ingest-manual` have two rows,
+one per stage, because only the implementation stage commits (a REVISE
+verdict) and the two stages belong to different groups.
+
+- A row with `commits: false` never writes a commit, so it is never a candidate.
+- A committing row matches when two things hold:
+  - the commit's set of `Workflow-*` trailer keys equals one of the row's
+    sets (other trailers, such as attribution, are ignored);
+  - every check on the row holds. The checks read the item the
+    `Workflow-Work-Item` trailer names:
+    - phase before and after (`phase_from`, `phase_to`, `phase_unchanged`);
+    - whether the approval record's `user_confirmation` is `policy:...`
+      (`policy_record`) or a person's text (`human_record`);
+    - `implementation_revision` changed or unchanged;
+    - the set of changed item keys (`keys_within`);
+    - a `Resume-Confirmation:` or `Retirement-Confirmation:` body line;
+    - the state file is the only path the commit changes (`state_only`).
+- A row that names an item needs exactly one `Workflow-Work-Item` trailer.
+  `policy floor-commit` and `policy adopt` name none, so a commit without
+  that trailer can still be their candidate.
+- Exactly one candidate means the commit is mapped. No candidate, or more
+  than one, means `unmapped`, and the row records the candidate list and the
+  reason. Merge and root commits are `unmapped`. No commit is skipped.
+- `gate takeover` is not a separate candidate. It finishes the transaction
+  that `gate approve` or `gate satisfy --stage plan` opened, and its commit
+  is that transaction's commit (#23: "as #20"). The replay re-runs the
+  opening step.
+- A trailerless commit maps only to `gate mark-stale` (#47). The state file
+  must be the only changed path, one item must change, its
+  `technical_approval` must become `STALE`, and no other item key may
+  change except `state_revision` and `last_transition`.
+- Known `unmapped` classes in the lane history:
+  - squash merges on `main`;
+  - plan approvals whose record says `policy:` but whose trailers lack
+    `Workflow-Gate-Satisfied-By`. Neither approval row matches;
+  - a stale mark committed together with other unrelated writes.
+
+The commit that records entry into `APPLYING_REVIEW_FEEDBACK` (subject
+`chore(workflow): record entry into APPLYING_REVIEW_FEEDBACK for <id>`) has
+three writers. The source phase tells them apart (frozen `workflow_state.py`,
+cited on each row as `writer`):
+
+- `review record-local --stage implementation`: from
+  `AWAITING_LOCAL_IMPLEMENTATION_REVIEW`
+  (`record_local_implementation_review`). It also changes the review ledger,
+  the counters and the Optional findings, so its row has no key check;
+- `review ingest-manual --stage implementation`: from
+  `AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW`
+  (`record_manual_implementation_review`);
+- `review apply-begin`: from `AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW`, and
+  it changes only `phase`, `state_revision` and `last_transition`
+  (`enter_applying_review_feedback`).
+
+Each row's group is the slice that implements its reference step: the plan
+review and amendment rows are `A2b-ii` (`steps_a2bii`), the plan authoring
+chain `A2b`, the plan approval journal rows `A2b2`.
+
+### Inputs
+
+The argv is rebuilt from the commit:
+
+- the item comes from `Workflow-Work-Item`;
+- the stage comes from the row;
+- `--now` is the item's `last_transition` when the commit changed it, or
+  else the committer time in UTC. The row records which one, under
+  `now_source`;
+- Git dates use the committer time.
+
+A confirmation literal is used only where history records it, and only when
+the commit itself wrote it:
+
+| Step | Where the literal is recorded |
+|---|---|
+| `gate approve` | the approval record's `user_confirmation`, when the record differs from the parent's and its `approved_review_content_id` equals the commit's approval trailer |
+| `impl resume`, `legacy retire` | their `*-Confirmation:` body line, read from a message that is valid UTF-8 |
+| `policy adopt` | the adoption record's `confirmation`, when `gate_policy_adoption` changes in the commit and its `sha256` equals the `Workflow-Gate-Policy-Adoption` trailer |
+
+`policy floor-commit` takes its item and stage from the `gate satisfy`
+commit it follows.
+
+The row is `input-unrecoverable`, counted and not replayed, when an input
+is missing from history:
+
+- `amendment request`: the user's literal is not recorded;
+- `impl provenance-recover`: the literal is not recorded;
+- `checkpoint complete`: the claim token and staged paths are not recorded;
+- the implementation-stage verdict files: they are untracked;
+- `accept finish` and `functional checklist-commit`: their staged agent work is not a recorded input;
+- a generation record from an unexpected phase;
+- a literal the commit did not write (a record it only carries, or one that
+  does not match its trailer), and a body-line confirmation in a message that
+  is not valid UTF-8 (it is never passed in a replaced form).
+
+A user-only confirmation is never made up. When both sides refuse the
+rebuilt argv as `invalid_request` (exit 2), the row is also
+`input-unrecoverable`. That outcome is a gap in the rebuild, not parity
+evidence.
+
+`not-ported` is detected from the built binary, never from a list. The
+runner calls both the binary and the reference step with the rebuilt argv
+and a missing `--repo-root`, and classifies the pair:
+
+- the step is ported when both parse that argv, stop at the missing root and
+  say the same. For a row whose inputs are unrecoverable, a partial argv is
+  used, and the same stop at a missing required option also counts;
+- `not-ported` only when the Rust binary returns its explicit unknown-step
+  answer: exit 2, no step, and the message `unknown step '<noun> <verb>'`.
+  A later A2 slice is therefore picked up without an S3 change;
+- when both sides refuse the argv the same way, the row is
+  `input-unrecoverable`;
+- anything else is a `DIFF`: an option one side rejects and the other accepts,
+  a different message, a panic, a signal, a timeout. Its ledger row keeps both
+  probe results in its diffs directory.
+
+### Comparison
+
+The comparison takes the Python side's result and the Rust side's result
+on independent checkouts of the parent. It covers stdout, stderr, the exit
+status, every working-tree entry with its mode, `HEAD` and the index. Since
+`HEAD` holds the commit id, that one value also covers the tree, the
+trailers and the subject (OQ3). With `--now` and the Git dates pinned, no
+normalizer is needed, so none is used. A pair that differs, or any abnormal
+side, is `DIFF`. No DIFF is explained by a registered divergence yet.
+
+`history_match` is recorded apart from the comparison. It is true when the
+Python reference reproduces the historical child commit: the same state
+blob (read through Git, never through a path in the checkout), a commit with the same tree and the same `Workflow-*` trailers. A
+false value is evidence about the rebuild, not a port error. A differing
+tree lists its paths under `tree_paths`.
+
+### Ledger and summary
+
+Rows have `mode: step-replay`, `front_end: step` and `op`: the step and
+stage, or `unmapped`. A row that ran nothing has the S1 class `not-ported`.
+Each row also carries one `step` object:
+
+- `classification`: one of
+  - `identical`, `normalized`, `DIFF` (the step ran);
+  - `unmapped`, `not-ported`, `input-unrecoverable` (it did not);
+- the group, the inventory entry, the candidates and the reason;
+- the subject, the parent, the `Workflow-*` trailers and `selection`
+  (`history` or `branch`);
+- `now` and its source;
+- each side's named result or refusal (`outcome`);
+- `history_match`;
+- the tree digests;
+- the oracle release and the binary's sha256.
+
+Rows are evidence only: they advance no clock, and `clock.json` is not
+touched. The summary gives, per step group (A2a to A2f), the counts mapped,
+replayed, identical, normalized, DIFF, not-ported, input-unrecoverable and
+history-match, plus `wrote` and `identical_refusal`. A replayed row's
+`reached_write` is true when the Python side's tree, `HEAD` or index
+changed against the parent, whatever the exit code (an exit-4 post-commit
+wrote, and so did a refusal that left a journal behind). A matching refusal
+that changed nothing stays `identical`, as in S2a, but it is counted under
+`identical_refusal`, not as write evidence.
+The summary also lists every unmapped commit. `run-steps` exits 1 on
+a DIFF and 2 on a refusal.
+
+The shadow unit suite covers the mapping and two end-to-end replays in the
+sandbox. The mapping tests cover:
+
+- every catalogue name and each row's group;
+- policy and human approvals;
+- the three writers of the `APPLYING_REVIEW_FEEDBACK` entry, by source phase;
+- the floor and adoption commits, which name no work item;
+- trailerless, merge and root commits;
+- a confirmation that is not recorded and one that is, including a message
+  that is not valid UTF-8 and a record the commit did not write.
+
+The replays cover a match with history, a planted DIFF, a refusal that
+reaches a write, a Rust stub that rejects an option the reference accepts, a
+panicking stub, the same rejection on both sides, and the unknown-step answer.
+
+### Replay at the first fix round (2026-12-17)
+
+The runs used:
+
+- the last 30 state commits on `main` and the last 30 on the other
+  branches of each lane repository;
+- the `workflow` binary built from the S3 branch (the Rust code is
+  unchanged since the first replay);
+- the 2.29.22 oracle.
+
+A2b, A2b-ii and A2f mapped no commit in the window. The index head after the last run was
+`c8a396ffb33d7cdba2329a90ec83e628e89af21731da2203ac6f7d929484da1f`.
+
+| Repository | Commits | Unmapped (`main` / branch) | A2a mapped / identical | A2b2 mapped / identical | Wrote | Identical refusal | A2c not-ported | A2d input-unrecoverable | A2e not-ported | DIFF | History match |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| workflow-manager | 60 | 30 / 2 | 5 / 5 | 2 / 2 | 0 | 7 | 16 | 1 | 4 | 0 | 0 |
+| workflow-controller | 60 | 26 / 0 | 2 / 2 | 2 / 2 | 0 | 4 | 18 | 10 | 2 | 0 | 0 |
+| workflow | 60 | 30 / 3 | 4 / 4 | 1 / 1 | 0 | 5 | 16 | 2 | 4 | 0 | 0 |
+
+The first replay (build `609918cc01`) mapped fewer commits: its
+`APPLYING_REVIEW_FEEDBACK` entry commits (13 on branches) were unmapped as
+ambiguous, and A2d mapped nothing. Those now map by source phase and are
+`input-unrecoverable` (the verdict file is untracked). The unmapped commits
+left are the squash merges on `main` (86), three plan approvals by policy
+whose trailers lack `Workflow-Gate-Satisfied-By`, a stale-active-item clear
+and a stale mark committed with other writes.
+
+Every replayed pair is the same refusal on both sides:
+
+- `gate satisfy --stage implementation` stops at `bundle_unverified`;
+- `gate satisfy --stage plan` stops at `UnknownWorkItem`.
+
+The reason is the same in each case. A plan is built, and its reviews are
+recorded, as uncommitted publishes; the approval commit then commits the
+whole file. The parent commit therefore has neither the item's review
+records nor its untracked `.ai-review/` bundle, so `history_match` is 0.
+Replaying past these preconditions needs the step's own working tree,
+captured live (when the A2 binary runs in the lanes), not history.
+
+For the same reason, history replay cannot feed a step clock. That needs
+live capture when the A2 binary runs in the lanes, which is a later
+decision.

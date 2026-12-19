@@ -1698,10 +1698,8 @@ def cmd_binaries(args):
 
 
 # ------------------------------------------------------- changed-case selection
-# A pull request runs `check` over the whole corpus but `both` (the live Python)
-# only over the cases it adds or changes, unless it changes something the live
-# Python side or the harness reads, which runs `both` over every case. `main`
-# always runs `both` over every case (README.md, "Sharding").
+# PR CI selects by case directory. Main pushes and the standalone `changed`
+# command also look at shared inputs (README.md, "Trusted recordings and live runs").
 
 #: Paths, relative to the repository root, whose change runs `both` over every case:
 #: a key ending in `/` is a directory prefix, any other an exact path. The harness's
@@ -2379,11 +2377,8 @@ def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapter
                                   | (step_cases & set(case_of.values()) if from_steps else set()))
 
 
-def changed_cases(target, base, head):
-    """(every, reasons, ids, corpus size): `select_changed` for the change from the
-    revision `base` to `head` of the git work tree holding the cases directory
-    `target`. Git inputs come from those revisions. Adapter shadowing checks
-    use the configured Python oracle."""
+def _case_diff(target, base, head):
+    """Locate the cases directory and read both sides of any renamed paths."""
     target = Path(target).resolve()
     if not target.is_dir():
         raise HarnessError("no such directory: %s" % target)
@@ -2393,6 +2388,30 @@ def changed_cases(target, base, head):
         raise HarnessError("%s is the repository root, not a directory of cases" % target)
     paths = [p for p in _git_out(repo, "diff", "-z", "--name-only", "--no-renames", base, head)
              .decode("utf-8", "surrogateescape").split("\0") if p]
+    return repo, cases_rel, paths
+
+
+def changed_own_cases(target, cases, base, head):
+    """Select discovered cases with a changed path inside their own directory."""
+    repo, cases_rel, paths = _case_diff(target, base, head)
+    case_of = {case.dir.relative_to(repo).as_posix(): case.id for case in cases}
+    selected = set()
+    for path in paths:
+        if path.startswith(cases_rel + "/"):
+            parent = path
+            while parent != cases_rel:
+                parent = parent.rsplit("/", 1)[0]
+                if parent in case_of:
+                    selected.add(case_of[parent])
+    return selected
+
+
+def changed_cases(target, base, head):
+    """(every, reasons, ids, corpus size): `select_changed` for the change from the
+    revision `base` to `head` of the git work tree holding the cases directory
+    `target`. Git inputs come from those revisions. Adapter shadowing checks
+    use the configured Python oracle."""
+    repo, cases_rel, paths = _case_diff(target, base, head)
     head_dirs = _case_dirs_at(repo, head, cases_rel)
     base_dirs = _case_dirs_at(repo, base, cases_rel)
     harness = cases_rel.rsplit("/", 1)[0] + "/" if "/" in cases_rel else ""
