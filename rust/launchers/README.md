@@ -3,7 +3,8 @@
 This is the protocol half of the launcher mechanism. It is inactive until the
 release cutover; the scripts in `scripts/` remain the shipped implementation.
 The cutover must package the helper and include it in private copies, and use
-`workflow_protocol_main.py` as the module's main block.
+`workflow_protocol_main.py` as the module's main block. Launchers resolve their
+own path before loading the helper so symlinked launchers find the packaged file.
 
 The executable is selected in order: `WORKFLOW_PRIVATE_EXECUTABLE` (consumed
 before execution), the last explicit root accepted by the complete legacy

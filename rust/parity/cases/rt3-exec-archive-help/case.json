@@ -1,0 +1,20 @@
+{
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_retention.py",
+      "archive",
+      "--help"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-retention-cli",
+      "archive",
+      "--help"
+    ]
+  },
+  "id": "rt3-exec-archive-help",
+  "description": "archive help",
+  "cwd_tree": true,
+  "env": {}
+}

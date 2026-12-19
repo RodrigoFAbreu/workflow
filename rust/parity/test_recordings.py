@@ -73,7 +73,7 @@ class RecordingTest(unittest.TestCase):
         for command in ("both", "check"):
             self.report(command, {"one": "PASS", "two": "PASS"})
 
-    def stamp(self, *, check=False, source=None, expected=0, online=False, proof=False):
+    def stamp(self, *, check=False, source=None, expected=0, online=False, proof=False, keep_live=()):
         source = source or self.source
         args = ["--worktree", str(self.repo)]
         if check:
@@ -85,16 +85,18 @@ class RecordingTest(unittest.TestCase):
                          "--event", source["event"], "--ref", source["ref"]]
             if proof:
                 args += ["--record-bytecode-proof"]
+        for cid in keep_live:
+            args += ["--keep-live", cid]
         out = io.StringIO()
         with contextlib.redirect_stderr(out), contextlib.redirect_stdout(out):
             self.assertEqual(stamp_recordings.main(args), expected, out.getvalue())
         return out.getvalue()
 
-    def live(self, *, manifest=None, fp=True, touched=(), full=False):
+    def live(self, *, manifest=None, fp=True, touched=(), full=False, event="push"):
         if manifest is None:
             manifest = recordings.load_manifest(self.path)
-        return recordings.live_reasons(self.cases, manifest, self.fingerprint if fp is True else fp,
-                                       "sha1", touched=touched, force_full=full)
+        return parity_ci.select_live(self.cases, manifest, self.fingerprint if fp is True else fp,
+                                     "sha1", touched, full, event=event, audit=None)
 
     def test_empty_manifest_and_full_green_main_stamp_use_reported_fingerprint(self):
         self.assertEqual(self.live(), {"one": "unstamped", "two": "unstamped"})
@@ -128,9 +130,9 @@ class RecordingTest(unittest.TestCase):
         self.commit()
         self.assertEqual(self.live(), {"one": "digest"})
         self.assertIn("stale recording stamp(s): ['one']", self.stamp(check=True, expected=1))
-        touched = parity_ci.touched_cases(self.target, self.cases, "pull_request")
+        touched = parity_ci.diff_cases(self.target, self.cases, "pull_request")
         self.assertEqual(touched, {"one"})
-        self.assertEqual(self.live(touched=touched), {"one": "touched"})
+        self.assertEqual(self.live(touched=touched, event="pull_request"), {"one": "own-directory"})
         self.source.update(head_sha=self.git("rev-parse", "HEAD"), event="pull_request", ref="refs/pull/42/merge")
         self.reports_green()
         self.stamp(expected=1)
@@ -183,13 +185,13 @@ class RecordingTest(unittest.TestCase):
         with patch.object(recordings, "case_digest", side_effect=PermissionError("unreadable")):
             self.assertEqual(self.live(), {"one": "digest", "two": "digest"})
         with patch.object(parity, "changed_cases", side_effect=parity.HarnessError("unreadable")):
-            self.assertEqual(self.live(touched=parity_ci.touched_cases(self.target, self.cases, "pull_request")),
+            self.assertEqual(self.live(touched=parity_ci.diff_cases(self.target, self.cases, "push")),
                              {"one": "touched", "two": "touched"})
         self.path.unlink()
         self.assertEqual(self.live(manifest=parity_ci.load_for_selection(self.path)),
                          {"one": "unstamped", "two": "unstamped"})
 
-    def test_live_only_drift_is_caught_by_fingerprint_or_pr_touch(self):
+    def test_live_only_drift_is_caught_by_push_fingerprint_or_pr_case_change(self):
         for case in self.cases:
             parity.write_expected(case, parity.run_side(case, "python"))
             (case.expected / "files").rmdir()
@@ -201,8 +203,10 @@ class RecordingTest(unittest.TestCase):
         case.spec["argv"]["python"] = ["{PYTHON}", "-c", "print('drift')"]
         self.assertEqual(parity.cmd_check(case)[0], "PASS")
         self.assertEqual(parity.cmd_both(case)[0], "FAIL")
-        self.assertEqual(self.live(fp=example_fingerprint("live drift"))[case.id], "fingerprint")
-        self.assertEqual(self.live(touched={case.id})[case.id], "touched")
+        drift = example_fingerprint("live drift")
+        self.assertEqual(self.live(fp=drift)[case.id], "fingerprint")
+        self.assertEqual(self.live(fp=drift, event="pull_request"), {})
+        self.assertEqual(self.live(fp=drift, touched={case.id}, event="pull_request"), {case.id: "own-directory"})
         self.assertEqual(self.live(full=True)[case.id], "forced-full")
 
     def test_stamp_refuses_wrong_head_run_id_ref_pr_and_partial_coverage(self):
@@ -225,7 +229,41 @@ class RecordingTest(unittest.TestCase):
         self.assertIn("invalid reported fingerprint", self.stamp(expected=1))
         self.reports_green()
         (self.target / "one/untracked").write_text("uncommitted")
-        self.assertIn("worktree case digest differs from HEAD", self.stamp(expected=1))
+        error = self.stamp(expected=1)
+        self.assertIn("worktree case digest differs from HEAD", error)
+        self.assertNotIn("checkout expanded $Id$", error)
+
+    def test_keep_live_leaves_checkout_transformed_case_unstamped(self):
+        case_dir = self.target / "one"
+        fixture = case_dir / "ident.txt"
+        (case_dir / ".gitattributes").write_text("ident.txt ident\n")
+        fixture.write_text("$Id$\n")
+        self.commit()
+        self.source["head_sha"] = self.git("rev-parse", "HEAD")
+        self.reports_green()
+        self.stamp()
+        self.assertIn("one", recordings.load_manifest(self.path)["stamps"])
+
+        fixture.unlink()
+        self.git("checkout", "HEAD", "--", str(fixture))
+        self.assertIn("$Id: ", fixture.read_text())
+        error = self.stamp(expected=1)
+        self.assertIn("worktree case digest differs from HEAD", error)
+        self.assertIn("ident.txt", error)
+        self.assertIn("checkout expanded $Id$ through the ident attribute", error)
+        self.assertIn("--keep-live one", error)
+        self.assertIn("unknown --keep-live case", self.stamp(keep_live=("unknown",), expected=1))
+        self.stamp(keep_live=("one",))
+        self.assertEqual(self.live(), {"one": "unstamped"})
+        self.stamp(check=True)
+
+        self.report("both", {"two": "PASS"})
+        self.assertIn("missing ['one']", self.stamp(keep_live=("one",), expected=1))
+        self.report("both", {"one": "FAIL", "two": "PASS"})
+        self.assertIn("source run is red", self.stamp(keep_live=("one",), expected=1))
+        self.assertEqual(self.live(), {"one": "unstamped"})
+        self.assertIn("only for stamp refreshes", self.stamp(check=True, keep_live=("one",), expected=1))
+        self.assertIn("only for stamp refreshes", self.stamp(proof=True, keep_live=("one",), expected=1))
 
     def test_manifest_check_rejects_hand_edits_missing_provenance_and_duplicate_keys(self):
         self.reports_green()
@@ -275,7 +313,7 @@ class RecordingTest(unittest.TestCase):
 
         shutil.copytree(self.reports, directory, dirs_exist_ok=True)
 
-    def test_p1_restored_stamp_runs_live_on_pr_and_push(self):
+    def test_p1_restored_stamp_selects_live_on_push(self):
         self.reports_green()
         self.stamp()
         good = recordings.load_manifest(self.path)
@@ -287,10 +325,10 @@ class RecordingTest(unittest.TestCase):
         self.assertIn("self-consistency only", self.stamp(check=True))
         self.write(self.path, good)
         self.commit()
-        for event in ("pull_request", "push"):
-            touched = parity_ci.touched_cases(self.target, self.cases, event)
-            self.assertEqual(touched, {"one"})
-            self.assertEqual(self.live(touched=touched), {"one": "touched"})
+        touched = parity_ci.diff_cases(self.target, self.cases, "push")
+        self.assertEqual(touched, {"one"})
+        self.assertEqual(self.live(touched=touched), {"one": "touched"})
+        self.assertEqual(parity_ci.diff_cases(self.target, self.cases, "pull_request"), set())
 
     def test_manifest_stamp_changes_and_fingerprint_table_edits_are_touched(self):
         self.reports_green()
@@ -300,19 +338,21 @@ class RecordingTest(unittest.TestCase):
         current["stamps"]["one"]["digest"] = "c" * 40
         self.write(self.path, current)
         self.commit()
-        self.assertEqual(parity_ci.touched_cases(self.target, self.cases, "push"), {"one"})
+        self.assertEqual(parity_ci.diff_cases(self.target, self.cases, "push"), {"one"})
         current["stamps"].pop("one")
         self.write(self.path, current)
         self.commit()
-        self.assertEqual(parity_ci.touched_cases(self.target, self.cases, "push"), {"one"})
+        self.assertEqual(parity_ci.diff_cases(self.target, self.cases, "push"), {"one"})
         current["fingerprints"][self.fingerprint["id"]]["python_build"] = "hand edit"
         self.write(self.path, current)
         self.commit()
-        self.assertEqual(parity_ci.touched_cases(self.target, self.cases, "pull_request"), {"two"})
+        self.assertEqual(parity_ci.diff_cases(self.target, self.cases, "push"), {"two"})
+        self.assertEqual(parity_ci.diff_cases(self.target, self.cases, "pull_request"), set())
         current["source"]["run_id"] = "43"
         self.write(self.path, current)
         self.commit()
-        self.assertEqual(parity_ci.touched_cases(self.target, self.cases, "pull_request"), {"two"})
+        self.assertEqual(parity_ci.diff_cases(self.target, self.cases, "push"), {"two"})
+        self.assertEqual(parity_ci.diff_cases(self.target, self.cases, "pull_request"), set())
 
     def test_p2_older_green_run_cannot_restore_revoked_case(self):
         self.reports_green()

@@ -47,5 +47,11 @@
         }
       }
     ]
-  }
+  },
+  "normalize": [
+    {
+      "name": "host-mkdir-error",
+      "where": "stderr:re:^mkdir: "
+    }
+  ]
 }

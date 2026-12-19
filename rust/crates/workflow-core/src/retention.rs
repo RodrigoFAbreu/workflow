@@ -1,12 +1,19 @@
 //! The read-only retention report from the frozen workflow_retention.py.
 
+mod apply;
+mod apply_text;
 mod cli;
+pub use apply_text::{render_archive_text, render_prune_text, render_remove_text};
+
+pub(crate) use apply::with_probe;
+pub use apply::{archive_item, prune_archives, remove_item, ApplyOptions};
 pub(crate) mod walk;
 
-pub use cli::{render_text, report_command, size, CommandOutput};
+pub use cli::{render_text, report_command, retention_command, size, CommandOutput};
 pub use walk::{open_review_root, ReadErrors};
 
 use std::collections::{BTreeMap, HashMap};
+use std::ffi::OsString;
 use std::fmt;
 use std::fs;
 use std::os::unix::ffi::{OsStrExt, OsStringExt};
@@ -32,17 +39,21 @@ pub const DEFAULT_ARCHIVE_ROOT: &str = "~/.local/share/workflow-archive";
 /// Python's coded refusal. Its exception text is the message alone.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RetentionError {
-    pub code: &'static str,
+    pub code: String,
     pub message: String,
-    pub next_step: &'static str,
+    pub next_step: String,
 }
 
 impl RetentionError {
-    fn new(code: &'static str, message: impl Into<String>, next_step: &'static str) -> Self {
+    fn new(
+        code: impl Into<String>,
+        message: impl Into<String>,
+        next_step: impl Into<String>,
+    ) -> Self {
         Self {
-            code,
+            code: code.into(),
             message: message.into(),
-            next_step,
+            next_step: next_step.into(),
         }
     }
 }
@@ -380,9 +391,12 @@ fn named_home(user: &str) -> Option<PathBuf> {
 }
 
 fn expanduser(path: &Path, context: &ReportContext<'_>) -> Result<PathBuf, Error> {
-    let text = path_text(path);
-    let first = text.split('/').next().unwrap_or("");
-    let Some(user) = first.strip_prefix('~') else {
+    let raw = path.as_os_str().as_bytes();
+    let end = raw
+        .iter()
+        .position(|&byte| byte == b'/')
+        .unwrap_or(raw.len());
+    let Some(user) = raw[..end].strip_prefix(b"~") else {
         return Ok(path.to_owned());
     };
     let home = if user.is_empty() {
@@ -393,21 +407,21 @@ fn expanduser(path: &Path, context: &ReportContext<'_>) -> Result<PathBuf, Error
             .map(PathBuf::from)
             .or_else(std::env::home_dir)
     } else {
-        named_home(user)
+        std::str::from_utf8(user).ok().and_then(named_home)
     };
     home.map(|home| {
-        if let Some((_, rest)) = text.split_once('/') {
-            let home = if home.as_os_str().is_empty() {
-                Path::new("/")
-            } else {
-                &home
-            };
-            home.join(rest)
-        } else if home.as_os_str().is_empty() {
-            PathBuf::from("/")
-        } else {
-            home
+        let mut bytes = home.into_os_string().into_vec();
+        bytes.truncate(
+            bytes
+                .iter()
+                .rposition(|&byte| byte != b'/')
+                .map_or(0, |i| i + 1),
+        );
+        bytes.extend_from_slice(&raw[end..]);
+        if bytes.is_empty() {
+            bytes.push(b'/');
         }
+        PathBuf::from(OsString::from_vec(bytes))
     })
     .ok_or_else(|| Error::builtin("RuntimeError", "Could not determine home directory."))
 }
@@ -480,6 +494,14 @@ pub fn build_report(
 
 fn absent_archive(readable: bool) -> Value {
     json!({"present": false, "readable": readable, "bytes": null, "modified": null, "age_days": null, "prunable": false})
+}
+
+fn modified_micros(info: &fs::Metadata) -> Option<i64> {
+    let timestamp = info.mtime() as f64 + info.mtime_nsec() as f64 * 1e-9;
+    let seconds = timestamp.floor();
+    (seconds as i64)
+        .checked_mul(1_000_000)?
+        .checked_add(((timestamp - seconds) * 1e6).round_ties_even() as i64)
 }
 
 // Correctly rounded integer-ratio conversion, matching Python's true division.
@@ -804,27 +826,6 @@ mod tests {
             .clone();
         assert!(crate::retention_rt1_ops::dispatch("rt1.iso", &[], &settings).is_err());
         assert!(crate::retention_rt1_ops::dispatch("rt1.iso", &[json!(0)], &settings).is_ok());
-        for command in ["archive", "remove", "prune"] {
-            for tail in [vec!["foo", "--apply"], vec!["--help"]] {
-                let argv = std::iter::once(command)
-                    .chain(tail)
-                    .map(str::to_owned)
-                    .collect::<Vec<_>>();
-                let output = report_command(
-                    &context,
-                    &argv,
-                    ".",
-                    0,
-                    &crate::pyargparse::FormatEnv::default(),
-                    false,
-                )
-                .unwrap();
-                assert_eq!(output.status, 2);
-                assert!(output
-                    .stderr
-                    .contains(&format!("{command} is unavailable in this build until RT3")));
-            }
-        }
         let report = build_report(
             &context,
             &root,

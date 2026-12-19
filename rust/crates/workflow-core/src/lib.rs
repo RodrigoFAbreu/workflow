@@ -120,6 +120,7 @@ pub mod retention;
 pub mod retention_archive;
 pub mod retention_rt1_ops;
 pub mod retention_rt2_ops;
+mod retention_rt3_ops;
 pub mod state_io;
 pub mod state_io_ops;
 pub mod state_reader;

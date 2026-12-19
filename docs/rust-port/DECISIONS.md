@@ -212,6 +212,21 @@ One entry per decision: id, question, both positions, outcome and who decided. T
   - P5f (functional review and completion) goes to whichever lane is free first after P5c merges.
   - An item that touches files in the other lane's in-flight slice waits for it, or goes to that lane. Each slice re-chains the shim ops at the end of the chain. Every pull request gets one cross-review from the other lane and merges on green.
 
+## D-024 — PR and merge-queue parity coverage, DECIDED (owner, 2026-12-18)
+
+The owner chose option A. Pull requests that run Rust parity run recorded
+`check` on the full corpus and live `both` on cases whose own directories
+changed in the first-parent diff of the PR merge ref. Case directories are
+discovered recursively. A failed diff, a red main audit newer than the
+recording source, or an unavailable audit lookup selects the full live corpus.
+While main's audit is red or unavailable, a pull request's parity run therefore
+takes as long as a full run, about 100 minutes.
+
+The merge queue requires one full live `both` run per merge on the integrated
+candidate, the tip of the PR branch after merging `origin/main` into it. Main
+pushes, schedules and `force_full` and `bytecode_proof` dispatches retain
+their existing parity selection.
+
 ## Notes
 
 - `DIV-NONUTF8-PATH-STR` (the plain `str()` form of a message with a non-UTF-8 path byte; `repr` is exact) is pinned by the unit test `non_utf8_path_bytes_show_as_surrogateescape` until the harness can pass raw-byte arguments; it becomes a parity case then.
@@ -221,4 +236,11 @@ One entry per decision: id, question, both positions, outcome and who decided. T
 
 - Context: RT2 needs the Python retention writer's tar subset and must preserve the existing reader's behavior without adding a dependency.
 - Outcome: use a separate `tar_writer.rs` and move shared tar header formatting and checksum helpers into a small common module. Run external `zstd -q -T1 -c`, as Python does. The reader refactor must leave every existing reader case byte-identical without re-recording; both and check before and after each ran 2,322 cases (2,255 PASS, 67 existing DIVERGED).
+- Decided by: both lanes.
+
+## D-025: the `host-mkdir-error` normalizer, AGREED (joint)
+
+- Context: `prepare-ai-review.sh` creates directories with the host's `mkdir -p`, so its error wording comes from the host tool. GNU coreutils prints `mkdir: cannot create directory ‘.ai-review/current/files’: File exists`. The `mkdir` on the ubuntu-26.04 CI runner prints `mkdir: Already exists` for the same failure. The Rust generator prints the GNU wording, so `g2-copy-files-dir-is-file` passed against its recording and failed live on the runner. A full live run of every case on ubuntu-26.04 passed, and every other G2 case that prints `tar`, `cp` or `rm` text passed live there. `mkdir` is the only affected tool.
+- Outcome: a new normalizer `host-mkdir-error`, declared per case (D-005) and only on `g2-copy-files-dir-is-file`. It is line-only, declared as `stderr:re:^mkdir: `, and replaces the text after the `mkdir: ` prefix with `<host-mkdir-error>` on both sides. The prefix, the exit code and every other line stay compared. A masked line stays a line, so a missing or extra `mkdir` line on one side still differs. It is counted and FAILs when stale. Expected outputs stay raw.
+- Removal: the real gap is #453. Rust should take its `mkdir` error text from the host, as the script does. When #453 lands, the normalizer and its declaration are removed.
 - Decided by: both lanes.
