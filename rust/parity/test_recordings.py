@@ -297,6 +297,12 @@ class RecordingTest(unittest.TestCase):
         altered["stamps"]["one"]["digest"] = "f" * 40
         recordings.write_manifest(self.path, altered)
         self.assertIn("stale recording stamp", self.stamp(check=True, expected=1))
+        recordings.write_manifest(self.path, {"source": original["source"],
+                                              "fingerprints": {}, "stamps": {}})
+        error = self.stamp(check=True, expected=1)
+        self.assertIn("manifest cites source run 42 but has no stamps", error)
+        recordings.write_manifest(self.path, recordings.EMPTY)
+        self.assertEqual(recordings.load_manifest(self.path), recordings.EMPTY)
         self.path.write_text('{"source": null, "stamps": {}, "stamps": {}, "fingerprints": {}}')
         self.assertIn("duplicate JSON key", self.stamp(check=True, expected=1))
 
@@ -313,6 +319,15 @@ class RecordingTest(unittest.TestCase):
             self.assertEqual(now["source"]["run_id"], prior["source"]["run_id"])
             self.assertEqual(now["stamps"], {"two": prior["stamps"]["two"]})
             self.assertEqual(self.live(), {"one": "unstamped"})
+
+    def test_red_source_removing_last_stamp_resets_manifest_to_empty(self):
+        self.reports_green()
+        self.stamp()
+        self.source["run_id"] = str(int(self.source["run_id"]) + 1)
+        for command in ("both", "check"):
+            self.report(command, {"one": "FAIL", "two": "FAIL"})
+        self.assertIn("removed 2 stamp(s), issued none", self.stamp(expected=1))
+        self.assertEqual(recordings.load_manifest(self.path), recordings.EMPTY)
 
 
     def run_metadata(self, source=None, **changes):

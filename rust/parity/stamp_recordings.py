@@ -13,6 +13,7 @@ import tempfile
 from pathlib import Path
 
 import parity
+import recordings
 from actions_runs import Actions, ActionsUnavailable, FULL_MARKER, PROOF_MARKER
 from fingerprint import reported_id
 from parity_ci import GREEN, compare_proof, full_coverage, git, read_reports
@@ -147,6 +148,8 @@ def stamp(args, manifest, cases, algorithm, directory, source, conclusion):
         used = {stamp["fingerprint"] for stamp in stamps.values()}
         data = {**manifest, "stamps": stamps,
                 "fingerprints": {fid: manifest["fingerprints"][fid] for fid in used}}
+        if not stamps:
+            data = recordings.EMPTY
         write_manifest(args.manifest, validate_manifest(data))
         raise ValueError(f"source run is red; removed {len(red & previous.keys())} stamp(s), issued none")
     table, stamps = {}, {}

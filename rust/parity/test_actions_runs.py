@@ -8,15 +8,20 @@ from unittest.mock import patch
 
 from actions_runs import (Actions, ActionsUnavailable, CI_PATH, FORCE_MARKER, FULL_SHARD_MARKER,
                           RUST_PATH, audit_snapshot, failed_jobs)
+from test_fingerprint import example_fingerprint
 
 
 class ActionsTest(unittest.TestCase):
     def setUp(self):
         self.actions = Actions("owner/repo")
         self.path = Path(self.enterContext(tempfile.TemporaryDirectory())) / "recording-env.json"
-        recordings.write_manifest(self.path, {"source": {"run_id": "42", "head_sha": "a" * 40,
-                                                    "event": "schedule", "ref": "refs/heads/main"},
-                                         "fingerprints": {}, "stamps": {}})
+        fp = example_fingerprint()
+        recordings.write_manifest(self.path, {
+            "source": {"run_id": "42", "head_sha": "a" * 40,
+                       "event": "schedule", "ref": "refs/heads/main"},
+            "fingerprints": {fp["id"]: fp["fields"]},
+            "stamps": {"case": {"fingerprint": fp["id"], "digest": "b" * 40}},
+        })
 
     @staticmethod
     def run_data(run_id, conclusion="failure", event="schedule", **fields):

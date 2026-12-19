@@ -103,6 +103,11 @@ def validate_manifest(data):
     require(isinstance(table, dict) and isinstance(stamps, dict), "invalid fingerprint or stamp table")
     if data == EMPTY:
         return data
+    if not stamps:
+        source = data["source"]
+        run_id = source.get("run_id") if isinstance(source, dict) else "unknown"
+        require(source is None,
+                f"manifest cites source run {run_id} but has no stamps; reset it to the empty manifest")
     validate_source(data["source"])
     for fid, fields in table.items():
         require(fid == fingerprint_id(fields), f"fingerprint {fid}: id does not match its fields")
