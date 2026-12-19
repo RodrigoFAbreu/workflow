@@ -1,5 +1,6 @@
 """Actions audit tests with mocked API responses."""
 import json
+import recordings
 import tempfile
 import unittest
 from pathlib import Path
@@ -13,9 +14,9 @@ class ActionsTest(unittest.TestCase):
     def setUp(self):
         self.actions = Actions("owner/repo")
         self.path = Path(self.enterContext(tempfile.TemporaryDirectory())) / "recording-env.json"
-        self.path.write_text(json.dumps({"source": {"run_id": "42", "head_sha": "a" * 40,
+        recordings.write_manifest(self.path, {"source": {"run_id": "42", "head_sha": "a" * 40,
                                                     "event": "schedule", "ref": "refs/heads/main"},
-                                         "fingerprints": {}, "stamps": {}}))
+                                         "fingerprints": {}, "stamps": {}})
 
     @staticmethod
     def run_data(run_id, conclusion="failure", event="schedule", **fields):
@@ -38,7 +39,9 @@ class ActionsTest(unittest.TestCase):
         self.assertEqual(self.audit(self.run_data(41)), "0")
         self.assertEqual(self.audit(self.run_data(45, "success")), "0")
         self.assertEqual(self.audit(self.run_data(45, "success"), self.run_data(43)), "43")
-        self.path.write_text(self.path.read_text().replace('"42"', '"45"'))
+        data = json.loads(self.path.read_text())
+        data["source"]["run_id"] = "45"
+        recordings.write_manifest(self.path, data)
         self.assertEqual(self.audit(self.run_data(45, "success"), self.run_data(43)), "0")
 
     def test_force_full_red_dispatch_is_identified_from_its_recorded_input(self):
