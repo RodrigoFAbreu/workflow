@@ -85,7 +85,8 @@ class ActionsTest(unittest.TestCase):
              "steps": [step(FORCE_MARKER, "success")]},
             {"name": "caller / checks", "conclusion": "success",
              "steps": [step("Validate recording stamps", "success")]},
-            *[{"name": f"caller / parity ({shard})", "conclusion": "success", "steps": []}
+            *[{"name": f"caller / parity ({shard})", "conclusion": "success",
+               "steps": [step(FULL_SHARD_MARKER, "success")]}
               for shard in (1, 2)],
             {"name": "caller / supply-chain", "conclusion": "failure", "steps": []},
             {"name": "caller / verdict", "conclusion": "failure", "steps": [
@@ -100,10 +101,9 @@ class ActionsTest(unittest.TestCase):
             self.assertEqual(self.audit(self.run_data(44)), "0")
             jobs.assert_called_once()
 
-    def test_skip_unrelated_forced_dispatch_failure(self):
-        with patch.object(self.actions, "jobs", return_value=self.unrelated_failure_jobs()) as jobs:
-            self.assertEqual(self.audit(self.run_data(44, event="workflow_dispatch")), "0")
-            jobs.assert_called_once()
+    def test_forced_dispatch_stays_red_as_its_bytecode_proof_may_be_unchecked(self):
+        with patch.object(self.actions, "jobs", return_value=self.unrelated_failure_jobs()):
+            self.assertEqual(self.audit(self.run_data(44, event="workflow_dispatch")), "44")
 
     def test_older_parity_red_behind_unrelated_failure(self):
         jobs = self.unrelated_failure_jobs()
@@ -114,8 +114,10 @@ class ActionsTest(unittest.TestCase):
 
     def test_uncertain_or_parity_failure_stays_red(self):
         for case in ("failed shard", "cancelled shard", "missing shard", "duplicate shard",
+                     "duplicate failed shard",
                      "failed validation", "skipped validation", "failed proof", "missing verdict",
-                     "extra shard", "duplicate proof", "passed job check"):
+                     "extra shard", "missing full marker",
+                     "skipped full marker", "duplicate proof", "passed job check"):
             with self.subTest(case=case):
                 jobs = self.unrelated_failure_jobs()
                 if case == "failed shard":
@@ -126,12 +128,18 @@ class ActionsTest(unittest.TestCase):
                     jobs.pop(2)
                 elif case == "duplicate shard":
                     jobs.append(copy.deepcopy(jobs[2]))
+                elif case == "duplicate failed shard":
+                    jobs.insert(0, {"name": "parity (1)", "conclusion": "failure", "steps": []})
                 elif case in ("failed validation", "skipped validation"):
                     jobs[1]["steps"][0]["conclusion"] = "failure" if case.startswith("failed") else "skipped"
                 elif case == "failed proof":
                     jobs[-1]["steps"][1]["conclusion"] = "failure"
                 elif case == "missing verdict":
                     jobs.pop()
+                elif case == "missing full marker":
+                    jobs[2]["steps"].clear()
+                elif case == "skipped full marker":
+                    jobs[3]["steps"][0]["conclusion"] = "skipped"
                 elif case == "extra shard":
                     jobs.append({"name": "caller / parity (3)", "conclusion": "success", "steps": []})
                 elif case == "duplicate proof":

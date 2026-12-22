@@ -89,18 +89,21 @@ class Actions:
 
     @staticmethod
     def unrelated_to_parity(jobs):
-        """Whether a red run's jobs prove that parity and the stamps passed.
+        """Whether a red scheduled run's jobs prove that parity and the stamps passed.
 
-        When "Require every job" fails, the verdict's later steps are skipped.
+        When "Require every job" fails, the verdict's later steps are skipped, so
+        only the shards' own markers show that they ran the whole corpus. A
+        bytecode proof is compared in those steps too, so a dispatch never qualifies.
         Anything missing, repeated or different leaves the run red.
         """
         def results(name, step):
             return [entry.get("conclusion") for job in jobs if job["name"].rsplit(" / ", 1)[-1] == name
                     for entry in job.get("steps", []) if entry["name"] == step]
 
-        shards = sorted((job["name"].rsplit(" / ", 1)[-1], str(job.get("conclusion"))) for job in jobs)
-        return ([shard for shard in shards if shard[0].startswith("parity (")]
-                == [("parity (1)", "success"), ("parity (2)", "success")]
+        named = [(job["name"].rsplit(" / ", 1)[-1], str(job.get("conclusion"))) for job in jobs]
+        shards = sorted(job for job in named if job[0].startswith("parity ("))
+        return (shards == [("parity (1)", "success"), ("parity (2)", "success")]
+                and all(results(name, FULL_SHARD_MARKER) == ["success"] for name, _ in shards)
                 and results("checks", "Validate recording stamps") == ["success"]
                 and results("verdict", "Require every job") == ["failure"]
                 and results("verdict", "Verify parity coverage and proof") == ["skipped"])
@@ -130,13 +133,13 @@ class Actions:
                         and run["conclusion"], "invalid completed Actions run")
                 if run["conclusion"] == "success" or not self.main_rust_run(run):
                     continue
-                # A new stamp's source stays strict: any red schedule after it counts.
-                jobs = [] if stamping and event == "schedule" else self.jobs(run)
-                if not stamping and self.unrelated_to_parity(jobs):
-                    continue
                 if event == "schedule":
+                    # A new stamp's source stays strict: any red schedule after it counts.
+                    if not stamping and self.unrelated_to_parity(self.jobs(run)):
+                        continue
                     latest = run_id
                     break
+                jobs = self.jobs(run)
                 if self.has_marker(jobs, "changes", FORCE_MARKER) or (stamping and (
                         self.has_marker(jobs, "verdict", FULL_MARKER) or all(
                             self.has_marker(jobs, f"parity ({shard})", FULL_SHARD_MARKER)
