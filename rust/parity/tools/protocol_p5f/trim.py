@@ -68,9 +68,9 @@ def main(directory, arcs_path, mutants_path, kept_path):
         if case.get("defect") or case.get("chmod") or VALUE_LEVEL.search(label) or odd_input(directory / cid, case):
             kept.add(cid)
     by_rule = len(kept)
-    # a `.gitattributes` in a case's input tree would also apply to the recorded input in this
-    # repository: such a case stays in the full set only (none does: an attribute the fixture
-    # needs travels in its repository spec)
+    # Historical exclusion: portable case paths now encode `.gitattributes`, so it is no
+    # longer needed for Git safety. No case here needs it in input; fixture attributes travel
+    # in the repository spec.
     uncommittable = {cid for cid in ids if (directory / cid / "input/.gitattributes").exists()}
     assert not kept & uncommittable
     assert set(arcs) <= ids

@@ -557,7 +557,8 @@ def _reserved(text):
 def portable_classes(name):
     """The portability classes one path component (bytes) falls into by itself: `non-utf8`,
     `control` (a byte below 0x20), `windows-char` (one of <>:"|?*\\), `trailing-dot-space`,
-    `reserved` (CON, PRN, AUX, NUL, COM0-9, LPT0-9, CONIN$, CONOUT$, with any extension)."""
+    `reserved` (CON, PRN, AUX, NUL, COM0-9, LPT0-9, CONIN$, CONOUT$, with any extension), and
+    `git-attributes` (.gitattributes in any case, which git would apply to its siblings)."""
     out = []
     try:
         text = name.decode("utf-8")
@@ -572,6 +573,8 @@ def portable_classes(name):
         out.append("trailing-dot-space")
     if _reserved(text):
         out.append("reserved")
+    if name.lower() == b".gitattributes":
+        out.append("git-attributes")
     return out
 
 
@@ -584,16 +587,16 @@ def encode_component(name, fold=False):
     `portable_classes`) and does not start with PORTABLE_MARK stays as it is. Otherwise it is
     PORTABLE_MARK plus the name with these characters written as the `%XX` escapes of their
     bytes: `%`, a control byte, one of <>:"|?*\\, a byte that is not UTF-8, a trailing dot or
-    space (the last character), and the first character of a reserved name. `fold` (the name
-    collides with a sibling when case and Unicode normalization are ignored) also escapes
-    every character that is not ASCII or that case folding changes."""
+    space (the last character), and the first character of a reserved name or .gitattributes.
+    `fold` (the name collides with a sibling when case and Unicode normalization are ignored) also
+    escapes every character that is not ASCII or that case folding changes."""
     text = name.decode("utf-8", "surrogateescape")
-    reserved = _reserved(text)
+    escape_first = _reserved(text) or name.lower() == b".gitattributes"
     body = []
     for i, ch in enumerate(text):
         o = ord(ch)
         escape = (ch == "%" or o < 0x20 or ch in '<>:"|?*\\' or 0xDC80 <= o <= 0xDCFF
-                  or (i == len(text) - 1 and ch in ". ") or (i == 0 and reserved)
+                  or (i == len(text) - 1 and ch in ". ") or (i == 0 and escape_first)
                   or (fold and (o > 0x7F or ch.casefold() != ch)))
         body.append("".join("%%%02X" % b for b in ch.encode("utf-8", "surrogateescape")) if escape else ch)
     escaped = "".join(body)
@@ -700,7 +703,9 @@ def portable_problems(paths, prefix=CHECKOUT_PREFIX):
         for i, n in enumerate(parts):
             children.setdefault(b"/".join(parts[:i]), set()).add(n)
             for c in portable_classes(n):
-                out.setdefault(c, []).append(p)
+                # an attributes file matters only inside a case's trees: rust/parity/cases/<id>/<tree>/...
+                if c != "git-attributes" or (parts[:3] == [b"rust", b"parity", b"cases"] and i >= 5):
+                    out.setdefault(c, []).append(p)
         if prefix + len(p.decode("utf-8", "surrogateescape")) > MAX_PATH:
             out.setdefault("long-path", []).append(p)
     for parent, names in children.items():
