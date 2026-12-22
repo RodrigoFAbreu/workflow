@@ -927,10 +927,6 @@ _PATTERNS = {
     # the freshness test of the generated `protocol_constants.rs`. ASCII digits only (`\d` also
     # matches the digits of other scripts).
     "workflow-release": r"[0-9]+\.[0-9]+\.[0-9]+",
-    # D-025: the host mkdir's own wording after its "mkdir: " prefix (GNU coreutils and the
-    # ubuntu-26.04 runner's mkdir word the same failure differently). Line-only, so the prefix,
-    # the line itself and every other line stay compared. Removed when #453 lands.
-    "host-mkdir-error": r"(?<=^mkdir: ).+",
 }
 
 
@@ -950,12 +946,12 @@ _PATTERNS["py-stdlib-path"] = _stdlib_pattern()
 _PLACEHOLDER = {"utc-now": "<utc-now>", "uuid-hex": "<uuid-hex>", "pid": "<pid>",
                 "tmp-paths": "<ROOT>", "abs-repo-root": "<REPO>",
                 "py-stdlib-path": "<stdlib>", "git-binary-payload": "<zlib-payload>",
-                "workflow-release": "<workflow-release>", "host-mkdir-error": "<host-mkdir-error>"}
+                "workflow-release": "<workflow-release>"}
 # D-022: workflow-release applies only to the envelope's top-level key and to the `result` of
 # `describe`, nowhere else (exactly these two paths; anything else is refused at load)
 _ONLY_AT = {"workflow-release": ("stdout:$.workflow_release", "stdout:$.result.workflow_release")}
 # line-based only: declared with where stdout:re:... / stderr:re:... / file:F:re:...
-_LINE_ONLY = {"py-stdlib-path", "git-binary-payload", "host-mkdir-error"}
+_LINE_ONLY = {"py-stdlib-path", "git-binary-payload"}
 # a `GIT binary patch` payload line: base85 length char A-Za-z, then base85 data
 _B85_LINE = re.compile(r"^[A-Za-z][0-9A-Za-z!#$%&()*+\-;<=>?@^_`{|}~]*$")
 NORMALIZERS = set(_PLACEHOLDER) | {"py-runtime-exception"}

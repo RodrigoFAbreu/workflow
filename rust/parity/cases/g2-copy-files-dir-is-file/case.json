@@ -3,6 +3,10 @@
   "kind": "cli",
   "argv": {
     "python": [
+      "sh",
+      "-c",
+      "REAL_MKDIR=\"$(command -v mkdir)\"; export REAL_MKDIR; mkdir -p .git/parity-bin; printf %s '#!/bin/sh\nif [ \"$1\" = -p ] && [ \"$2\" = .ai-review/current/files ]; then\n  echo '\"'\"'mkdir: pinned fixture failure'\"'\"' >&2\n  exit 42\nfi\nexec \"$REAL_MKDIR\" \"$@\"\n' > .git/parity-bin/mkdir; chmod +x .git/parity-bin/mkdir; export PATH=\"$PWD/.git/parity-bin:$PATH\"; exec \"$@\"",
+      "sh",
       "{PYTHON}",
       "{PARITY}/adapters/g2/fixture.py",
       "python",
@@ -12,6 +16,10 @@
       "functional-review"
     ],
     "rust": [
+      "sh",
+      "-c",
+      "REAL_MKDIR=\"$(command -v mkdir)\"; export REAL_MKDIR; mkdir -p .git/parity-bin; printf %s '#!/bin/sh\nif [ \"$1\" = -p ] && [ \"$2\" = .ai-review/current/files ]; then\n  echo '\"'\"'mkdir: pinned fixture failure'\"'\"' >&2\n  exit 42\nfi\nexec \"$REAL_MKDIR\" \"$@\"\n' > .git/parity-bin/mkdir; chmod +x .git/parity-bin/mkdir; export PATH=\"$PWD/.git/parity-bin:$PATH\"; exec \"$@\"",
+      "sh",
       "{PYTHON}",
       "{PARITY}/adapters/g2/fixture.py",
       "rust",
@@ -47,11 +55,5 @@
         }
       }
     ]
-  },
-  "normalize": [
-    {
-      "name": "host-mkdir-error",
-      "where": "stderr:re:^mkdir: "
-    }
-  ]
+  }
 }
