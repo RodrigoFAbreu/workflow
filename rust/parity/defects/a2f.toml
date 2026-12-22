@@ -1,0 +1,17 @@
+[[extend]]
+id = "DIV-OQ2-RESTORE-ON-FAILED-COMMIT"
+cases = ["a2f-legacy-hook-refusal", "a2f-policy-adopt-hook-refusal", "a2f-legacy-malformed-head"]
+
+[[defect]]
+id = "DIV-OQ2-PENDING-LEGACY-RETIREMENT"
+kind = "divergence"
+description = "D-009 / OQ2. A pending retirement that the frozen mutator reconstructs from HEAD's item and the recorded transition clock can be committed as-is. The frozen command refuses the already published phase."
+link = ""
+cases = ["a2f-legacy-pending", "a2f-legacy-pending-staged", "a2f-legacy-pending-stored-clock"]
+
+[[defect]]
+id = "DIV-OQ2-PENDING-POLICY-ADOPTION"
+kind = "divergence"
+description = "D-009 / OQ2. A pending adoption that the frozen mutator reconstructs from HEAD's adoption and floor, the current confirmation, and the recorded clock is committed as-is. The frozen command adds the pending record's digest to its history."
+link = ""
+cases = ["a2f-policy-adopt-pending", "a2f-policy-adopt-pending-stored-clock", "a2f-policy-adopt-pending-staged", "a2f-policy-adopt-pending-chain"]
