@@ -41,7 +41,7 @@ subcommands:
   generator       one helper of the review bundle generator
 
 steps ([--repo-root PATH] [--now ISO8601] <noun> <verb> [--option value ...]):
-  plan, review, bundle, gate, amendment, checkpoint, impl
+  plan, review, bundle, gate, amendment, checkpoint, impl,
   functional, remediation, accept, pr, policy, legacy, archive
 
 options:

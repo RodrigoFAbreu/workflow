@@ -164,12 +164,13 @@ pub(crate) fn help() -> String {
     for (word, about, _) in WORDS {
         commands.push_str(&format!("  {word:<16}{about}\n"));
     }
-    let mut steps = String::new();
-    for nouns in workflow_core::step_cli::NOUNS.chunks(7) {
-        steps.push_str(&format!("  {}\n", nouns.join(", ")));
-    }
+    let steps: Vec<_> = workflow_core::step_cli::NOUNS
+        .chunks(7)
+        .map(|nouns| nouns.join(", "))
+        .collect();
+    let steps = steps.join(",\n  ");
     format!(
-        "{}\nThe Workflow's command line.\n\nsubcommands:\n{commands}\nsteps ([--repo-root PATH] [--now ISO8601] <noun> <verb> [--option value ...]):\n{steps}\noptions:\n  -h, --help  show this help message and exit\n  --version   print the version line and exit\n",
+        "{}\nThe Workflow's command line.\n\nsubcommands:\n{commands}\nsteps ([--repo-root PATH] [--now ISO8601] <noun> <verb> [--option value ...]):\n  {steps}\n\noptions:\n  -h, --help  show this help message and exit\n  --version   print the version line and exit\n",
         usage()
     )
 }

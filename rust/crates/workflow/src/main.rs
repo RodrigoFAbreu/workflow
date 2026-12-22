@@ -1,5 +1,5 @@
-//! The `workflow` binary (step 7, slice A1): the version line, and the two pass-through
-//! subcommands of the Python Workflow's command lines.
+//! The `workflow` binary (step 7): the version line, the pass-through subcommands of the Python
+//! Workflow's command lines, and the step subcommands. `dispatch::WORDS` lists the former.
 //!
 //! - `workflow` and `workflow --version` print the version line.
 //! - `workflow -h` and `workflow --help` print the usage.
