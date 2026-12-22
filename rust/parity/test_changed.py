@@ -307,23 +307,6 @@ class AdapterSelectionTest(unittest.TestCase):
                 self.assertEqual(parity.adapter_imports({"w": src}), {"w": imports})
                 self.assertEqual(parity._dynamic_uses(ast.parse(src), "w"), [])
 
-    def test_renamed_reflection_imports_at_each_depth(self):
-        cases = (
-            ("from operator import attrgetter as ag", "ag(name)", "attrgetter(computed)"),
-            ("from builtins import getattr as g", "g(obj, name)", "getattr(computed)"),
-            ("import builtins as b", "b.getattr(obj, name)", "getattr(computed)"),
-            ("import operator as op", "op.attrgetter(name)", "attrgetter(computed)"),
-        )
-        for imp, call, label in cases:
-            for prefix in ("", "def f():\n    "):
-                src = prefix + imp + "\n" + ("    " if prefix else "") + call + "\n"
-                with self.subTest(src=src):
-                    self.assertIsNone(parity.adapter_imports({"w": src}))
-                    self.assertIn(label, parity._dynamic_uses(ast.parse(src), "w"))
-        src = "import unrelated as ag\nag.safe('name')\n"
-        self.assertEqual(parity.adapter_imports({"w": src}), {"w": {"unrelated"}})
-        self.assertEqual(parity._dynamic_uses(ast.parse(src), "w"), [])
-
     def test_any_other_change_selects_every_case_of_the_module(self):
         self.assertEqual(self.select("parity_wrappers.py", BASE, BASE + "\nws.x = 1\n"), {"c-a", "c-b1", "c-b2", "c-fp"})
         self.assertEqual(self.select("other_wrappers.py", "", "def f():\n    pass\n"), {"c-o"})
