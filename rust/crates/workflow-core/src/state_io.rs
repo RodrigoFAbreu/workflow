@@ -261,15 +261,21 @@ pub(crate) fn replace(src: &Path, dst: &Path) -> Result<(), WorkflowError> {
 /// converter's `ValueError` (`link: embedded null character in src` / `dst`) before any system
 /// call; the source is converted first (CPython 3.14).
 pub(crate) fn link(src: &Path, dst: &Path) -> Result<(), WorkflowError> {
+    let mut c_paths = Vec::with_capacity(2);
     for (path, name) in [(src, "src"), (dst, "dst")] {
-        if path.as_os_str().as_encoded_bytes().contains(&0) {
-            return Err(WorkflowError::builtin(
-                "ValueError",
-                format!("link: embedded null character in {name}"),
-            ));
+        match std::ffi::CString::new(path.as_os_str().as_encoded_bytes()) {
+            Ok(c_path) => c_paths.push(c_path),
+            Err(_) => {
+                return Err(WorkflowError::builtin(
+                    "ValueError",
+                    format!("link: embedded null character in {name}"),
+                ))
+            }
         }
     }
-    std::fs::hard_link(src, dst).map_err(|e| oserror(&e, Some(src), Some(dst)))
+    // CPython's default `follow_symlinks=True`: a symlink source links its target (D-020).
+    crate::sys_access::link_follow(&c_paths[0], &c_paths[1])
+        .map_err(|e| oserror(&e, Some(src), Some(dst)))
 }
 
 /// `dir_fd = os.open(dir, O_RDONLY); os.fsync(dir_fd); os.close(dir_fd)`.
@@ -782,6 +788,51 @@ mod tests {
         SystemTempRoot
             .make_dir(&format!("wc-state-io-{tag}-"))
             .unwrap()
+    }
+
+    #[test]
+    fn link_follows_source_and_preserves_errors() {
+        use std::os::unix::fs::{symlink, MetadataExt};
+        let root = scratch("link");
+        let target = root.join("target");
+        let source = root.join("source");
+        let dest = root.join("dest");
+        std::fs::write(&target, b"journal").unwrap();
+        symlink(&target, &source).unwrap();
+        link(&source, &dest).unwrap();
+        assert!(!std::fs::symlink_metadata(&dest)
+            .unwrap()
+            .file_type()
+            .is_symlink());
+        assert_eq!(
+            std::fs::metadata(&dest).unwrap().ino(),
+            std::fs::metadata(&target).unwrap().ino()
+        );
+        let regular = root.join("regular");
+        link(&target, &regular).unwrap();
+        assert_eq!(
+            std::fs::metadata(&regular).unwrap().ino(),
+            std::fs::metadata(&target).unwrap().ino()
+        );
+        let dangling = root.join("dangling");
+        let missing_dest = root.join("missing-dest");
+        symlink(root.join("missing"), &dangling).unwrap();
+        let e = link(&dangling, &missing_dest).unwrap_err();
+        assert_eq!(e.class(), "FileNotFoundError");
+        assert_eq!(
+            e.message(),
+            format!(
+                "[Errno 2] No such file or directory: '{}' -> '{}'",
+                dangling.display(),
+                missing_dest.display()
+            )
+        );
+        let e = link(Path::new("a\0b"), &missing_dest).unwrap_err();
+        assert_eq!(e.class(), "ValueError");
+        assert_eq!(e.message(), "link: embedded null character in src");
+        let e = link(&target, Path::new("a\0b")).unwrap_err();
+        assert_eq!(e.message(), "link: embedded null character in dst");
+        std::fs::remove_dir_all(root).unwrap();
     }
 
     #[test]
