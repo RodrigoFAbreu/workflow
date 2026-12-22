@@ -453,7 +453,7 @@ impl Shell<'_> {
     }
 
     fn utility_error(&mut self, prefix: &str, path: &Path, error: &io::Error) -> i32 {
-        let path = if prefix.starts_with("mkdir:") || prefix.starts_with("mktemp:") {
+        let path = if prefix.starts_with("mktemp:") {
             locale_quoted(path)
         } else {
             quoted(path)
