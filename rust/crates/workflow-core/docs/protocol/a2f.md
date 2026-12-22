@@ -66,12 +66,14 @@ disables recovery, because Python never reads HEAD in these steps.
 
 ## Evidence
 
-The 105 A2f cases produced 95 exact matches and ten registered divergences
+The 106 A2f cases produced 96 exact matches and ten registered divergences
 in both parity modes. The archive cases include a partially removed review
 folder and a busy prune lock. The PR cases include the forge refusal codes
 `forge_unavailable`, `forge_provenance_required`, `forge_digest_mismatch`,
 `forge_repository_mismatch`, `forge_unparseable` and the `forge_error`
-fallback.
+fallback. The mark-applied cases cover an unknown work item; an absent
+`gate_evidence` is initialized and applied by the existing success case,
+so it does not produce a separate refusal.
 
 `tools/a2f/arcs.py` measured 480 of 554 lines and 240 of 320 branch
 directions in the selected frozen functions and the A2f reference steps.
