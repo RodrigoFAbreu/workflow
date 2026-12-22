@@ -90,7 +90,8 @@ def containment():
 
 def pin_mkdir(case):
     # Install the shim after the repository is built, outside the snapshot.
-    stub = "#!/bin/sh\nif [ \"$1\" = -p ] && [ \"$2\" = .ai-review/current/files ]; then\n  echo 'mkdir: pinned fixture failure' >&2\n  exit 42\nfi\nexec \"$REAL_MKDIR\" \"$@\"\n"
+    # It runs the real mkdir and rewrites only the text and status of its failure.
+    stub = "#!/bin/sh\nif [ \"$1\" = -p ] && [ \"$2\" = .ai-review/current/files ]; then\n  \"$REAL_MKDIR\" \"$@\" 2>/dev/null && exit 0\n  echo 'mkdir: pinned fixture failure' >&2\n  exit 42\nfi\nexec \"$REAL_MKDIR\" \"$@\"\n"
     setup = ('REAL_MKDIR="$(command -v mkdir)"; export REAL_MKDIR; '
              'mkdir -p .git/parity-bin; printf %s ' + shlex.quote(stub) +
              ' > .git/parity-bin/mkdir; chmod +x .git/parity-bin/mkdir; '
