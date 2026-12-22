@@ -1824,6 +1824,8 @@ def _wrapper_modules_at(repo, rev, head_dirs):
 _DYNAMIC_CALLS = {"eval", "exec", "compile", "__import__"}
 #: The same with no argument: the calling scope's names (at module level, the module's).
 _SCOPE_CALLS = {"vars", "dir", "locals"}
+#: The builtins above and `globals`, whose plain call is followed (`appended_names`).
+_LOOKUP_BUILTINS = _DYNAMIC_CALLS | _SCOPE_CALLS | {"globals"}
 #: Attributes through which a module reaches itself or another scope's globals.
 _DYNAMIC_ATTRS = {"modules", "f_globals", "import_module", "getmodule", "getmembers"}
 
@@ -1832,6 +1834,10 @@ def _dynamic_uses(tree, module):
     """How a module may reach its own names without spelling them (sorted list)."""
     found = set()
     parents = {c: n for n in ast.walk(tree) for c in ast.iter_child_nodes(n)}
+    # A parameter or variable named `dir` is not the builtin. Only alias uses skip these names:
+    # a call by the builtin's name always counts.
+    bound = ({n.arg for n in ast.walk(tree) if isinstance(n, ast.arg)}
+             | {n.id for n in ast.walk(tree) if isinstance(n, ast.Name) and not isinstance(n.ctx, ast.Load)})
     for node in ast.walk(tree):
         renamed = [label for label in _renamed_imports(node) if label]
         if renamed:
@@ -1852,9 +1858,20 @@ def _dynamic_uses(tree, module):
             found.add("attrgetter(computed)")
         elif _attrgetter_alias(node, parents):
             found.add("attrgetter(alias)")
-        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
-            if node.func.id in _DYNAMIC_CALLS or (node.func.id in _SCOPE_CALLS and not node.args):
-                found.add(node.func.id + "()")
+        elif isinstance(node, ast.ImportFrom) and node.module == "sys" and any(
+                alias.name == "modules" for alias in node.names):
+            found.add("from sys import modules")
+        elif ((isinstance(node, ast.Name) and node.id in _LOOKUP_BUILTINS) or
+              (isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) and
+               node.value.id == "builtins" and node.attr in _LOOKUP_BUILTINS)):
+            name = node.id if isinstance(node, ast.Name) else node.attr
+            parent = parents.get(node)
+            if not (isinstance(parent, ast.Call) and parent.func is node):
+                if isinstance(node, ast.Attribute) or name not in bound:
+                    found.add(name + "(alias)")
+            elif name in _DYNAMIC_CALLS or (name in _SCOPE_CALLS and not parent.args) or (
+                    name == "globals" and isinstance(node, ast.Attribute)):
+                found.add(name + "()")
         elif isinstance(node, ast.Attribute) and node.attr in _DYNAMIC_ATTRS - {"modules"}:
             found.add("." + node.attr)
         elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name in ("__getattr__", "__dir__"):
@@ -2112,11 +2129,11 @@ def _attrgetter_alias(node, parents):
 
 
 def _renamed_import(alias, module=None):
-    """Return a dynamic-use label for renamed getattr/attrgetter imports."""
+    """Return a dynamic-use label for imports that hide a checked name."""
     if module is None:
         if alias.name in ("builtins", "operator") and alias.asname and alias.asname != alias.name:
             return "import(alias %s)" % alias.name
-    elif ((module == "builtins" and alias.name == "getattr") or
+    elif ((module == "builtins" and alias.name in _LOOKUP_BUILTINS | {"getattr"}) or
           (module == "operator" and alias.name == "attrgetter")):
         if alias.asname and alias.asname != alias.name:
             return "import(alias %s)" % alias.name
