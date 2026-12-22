@@ -22,20 +22,27 @@ workflow state <argv...>       scripts/workflow_state.py <argv...>
 - The grammar's global options (`--repo-root`, `--now`) belong before a step noun. A1 has no step noun, and a pass-through word takes
   its legacy options after the word (`workflow protocol --repo-root P describe`), so an option before the word is a usage error.
 - The words are case-sensitive. The words of later slices (`fingerprint`, `backlog`, `retention`, `prepare-review` and the step nouns)
-  are unknown subcommands until their slice lands.
+  are dispatched by their respective slices.
 
 The help (`-h` or `--help`), exactly, with a newline after the last line:
 
 ```
-usage: workflow [-h] [--version] {protocol,state} ...
+usage: workflow [-h] [--version] {protocol,state,fingerprint,backlog,retention,prepare-review,generator,plan,review,bundle,gate,amendment,checkpoint,impl,functional,remediation,accept,pr,policy,legacy,archive} ...
 
 The Workflow's command line.
 
 subcommands:
-  protocol    scripts/workflow_protocol.py's command line: the same arguments, output and
-              exit status (0, 1, 2 or 3)
-  state       scripts/workflow_state.py's command line: the same arguments, output and exit
-              status (0, 1 or 2)
+  protocol        scripts/workflow_protocol.py's command line
+  state           scripts/workflow_state.py's command line
+  fingerprint     scripts/workflow_fingerprint.py's command line
+  backlog         scripts/workflow_backlog.py's command line
+  retention       scripts/workflow_retention.py's command line
+  prepare-review  scripts/prepare-ai-review.sh's command line
+  generator       one helper of the review bundle generator
+
+steps ([--repo-root PATH] [--now ISO8601] <noun> <verb> [--option value ...]):
+  plan, review, bundle, gate, amendment, checkpoint, impl
+  functional, remediation, accept, pr, policy, legacy, archive
 
 options:
   -h, --help  show this help message and exit
@@ -53,13 +60,13 @@ version is the placeholder. A release that stamps a version changes `wcli-top-ba
 A usage error writes nothing on stdout and two lines on stderr, in argparse's layout, and exits with status 2:
 
 ```
-usage: workflow [-h] [--version] {protocol,state} ...
+usage: workflow [-h] [--version] {protocol,state,fingerprint,backlog,retention,prepare-review,generator,plan,review,bundle,gate,amendment,checkpoint,impl,functional,remediation,accept,pr,policy,legacy,archive} ...
 workflow: error: <message>
 ```
 
 | input | message |
 |---|---|
-| a word that is not a subcommand | `unknown subcommand "<word>" (choose from 'protocol', 'state')` |
+| a word that is not a subcommand | `unknown subcommand "<word>" (choose from 'protocol', 'state', 'fingerprint', 'backlog', 'retention', 'prepare-review', 'generator', 'plan', 'review', 'bundle', 'gate', 'amendment', 'checkpoint', 'impl', 'functional', 'remediation', 'accept', 'pr', 'policy', 'legacy', 'archive')` |
 | an option before the word | `unrecognized option "<option>"` |
 | `--version`, `-h` or `--help` followed by anything | `<flag> takes no arguments (got "<next argument>")` |
 
@@ -221,11 +228,8 @@ workflow [--repo-root PATH] [--now ISO8601] <noun> <verb> [--option value ...]
   envelope, the exit statuses, the transaction runner and the commit writer are
   `rust/crates/workflow-core/docs/protocol/step-conventions.md`; the steps of this slice are
   `a2a.md` beside it.
-- Everything else is slice A1's dispatch above, byte for byte, so its ten `wcli-top-*` cases are
-  unchanged: `workflow`, `--version`, `--help` (which still lists the pass-through words only), an
-  unknown first word (`unknown subcommand "bogus" (choose from 'protocol', 'state')`), and a
-  global option before a pass-through word or before nothing (`unrecognized option
-  "--repo-root"`).
+- Other dispatch behavior remains as in A1. Help and usage errors list all dispatched words;
+  a global option before a pass-through word remains an unrecognized option.
 - Of the agreed direction above, the first bullet holds (an invalid request after a step noun is
   the JSON envelope). The second (an unknown first word as the envelope with `"step": null`), and
   with it the third's "only", are not taken in this slice: an unknown first word keeps A1's text,
@@ -243,11 +247,7 @@ workflow fingerprint <argv...>    scripts/workflow_fingerprint.py <argv...>
   the frozen script's own parser, unchanged (`rust/crates/workflow-core/docs/protocol/fg3.md` is
   the port's record). The word is case-sensitive, and a global option before it is A1's usage error
   (`unrecognized option "--repo-root"`).
-- **The help and the usage error are unchanged.** `workflow --help` and the `unknown subcommand`
-  message still name `protocol` and `state` only, so the ten `wcli-top-*` cases keep their bytes.
-  The one exception is `wcli-top-reserved-word`, which now pins `workflow retention-apply-later`
-  as an unknown subcommand. Listing `fingerprint` (and the later words) in the help is left to the
-  lanes, in one change that re-records the `wcli-top-*` help and usage cases.
+- **Help and usage errors** list `fingerprint` alongside the other dispatched words.
 - **`prog`** follows the invocation, as `workflow state`'s does (Q-O3 = A, applied to this word):
   the last component of `argv[0]` when it ends in `.py` (the launcher,
   `os.execv(binary, [sys.argv[0], "fingerprint"] + sys.argv[1:])` from

@@ -190,10 +190,11 @@ mod tests {
         assert_eq!(out.status, 2);
         assert_eq!(
             out.stderr,
-            format!(
-                "{}workflow: error: unknown subcommand \"bogus\" (choose from 'protocol', 'state')\n",
-                dispatch::USAGE
-            ).into_bytes()
+            dispatch::usage_error(&format!(
+                "unknown subcommand \"bogus\" (choose from {})",
+                dispatch::choices()
+            ))
+            .into_bytes()
         );
     }
 }

@@ -1,12 +1,19 @@
-usage: workflow [-h] [--version] {protocol,state} ...
+usage: workflow [-h] [--version] {protocol,state,fingerprint,backlog,retention,prepare-review,generator,plan,review,bundle,gate,amendment,checkpoint,impl,functional,remediation,accept,pr,policy,legacy,archive} ...
 
 The Workflow's command line.
 
 subcommands:
-  protocol    scripts/workflow_protocol.py's command line: the same arguments, output and
-              exit status (0, 1, 2 or 3)
-  state       scripts/workflow_state.py's command line: the same arguments, output and exit
-              status (0, 1 or 2)
+  protocol        scripts/workflow_protocol.py's command line
+  state           scripts/workflow_state.py's command line
+  fingerprint     scripts/workflow_fingerprint.py's command line
+  backlog         scripts/workflow_backlog.py's command line
+  retention       scripts/workflow_retention.py's command line
+  prepare-review  scripts/prepare-ai-review.sh's command line
+  generator       one helper of the review bundle generator
+
+steps ([--repo-root PATH] [--now ISO8601] <noun> <verb> [--option value ...]):
+  plan, review, bundle, gate, amendment, checkpoint, impl
+  functional, remediation, accept, pr, policy, legacy, archive
 
 options:
   -h, --help  show this help message and exit
