@@ -1,4 +1,5 @@
 """Actions audit tests with mocked API responses."""
+import copy
 import json
 import recordings
 import tempfile
@@ -40,6 +41,7 @@ class ActionsTest(unittest.TestCase):
             return audit_snapshot(self.actions, self.path)
 
     def test_red_newer_red_older_and_green_newer(self):
+        self.enterContext(patch.object(self.actions, "jobs", return_value=[]))
         self.assertEqual(self.audit(self.run_data(43)), "43")
         self.assertEqual(self.audit(self.run_data(41)), "0")
         self.assertEqual(self.audit(self.run_data(45, "success")), "0")
@@ -73,6 +75,81 @@ class ActionsTest(unittest.TestCase):
             self.assertEqual(self.actions.latest_red(42), 0)
             jobs.pop()
             self.assertEqual(self.actions.latest_red(42, stamping=True), 0)
+
+    @staticmethod
+    def unrelated_failure_jobs():
+        def step(name, conclusion):
+            return {"name": name, "conclusion": conclusion}
+        return [
+            {"name": "caller / changes", "conclusion": "success",
+             "steps": [step(FORCE_MARKER, "success")]},
+            {"name": "caller / checks", "conclusion": "success",
+             "steps": [step("Validate recording stamps", "success")]},
+            *[{"name": f"caller / parity ({shard})", "conclusion": "success", "steps": []}
+              for shard in (1, 2)],
+            {"name": "caller / supply-chain", "conclusion": "failure", "steps": []},
+            {"name": "caller / verdict", "conclusion": "failure", "steps": [
+                step("Require every job", "failure"),
+                step("Verify parity coverage and proof", "skipped"),
+                step("Record verified full parity coverage", "skipped"),
+                step("Record verified bytecode comparison", "skipped")]},
+        ]
+
+    def test_skip_unrelated_scheduled_failure(self):
+        with patch.object(self.actions, "jobs", return_value=self.unrelated_failure_jobs()) as jobs:
+            self.assertEqual(self.audit(self.run_data(44)), "0")
+            jobs.assert_called_once()
+
+    def test_skip_unrelated_forced_dispatch_failure(self):
+        with patch.object(self.actions, "jobs", return_value=self.unrelated_failure_jobs()) as jobs:
+            self.assertEqual(self.audit(self.run_data(44, event="workflow_dispatch")), "0")
+            jobs.assert_called_once()
+
+    def test_older_parity_red_behind_unrelated_failure(self):
+        jobs = self.unrelated_failure_jobs()
+        older = copy.deepcopy(jobs)
+        older[2]["conclusion"] = "failure"
+        with patch.object(self.actions, "jobs", side_effect=[jobs, older]):
+            self.assertEqual(self.audit(self.run_data(45), self.run_data(44)), "44")
+
+    def test_uncertain_or_parity_failure_stays_red(self):
+        for case in ("failed shard", "cancelled shard", "missing shard", "duplicate shard",
+                     "failed validation", "skipped validation", "failed proof", "missing verdict",
+                     "extra shard", "duplicate proof", "passed job check"):
+            with self.subTest(case=case):
+                jobs = self.unrelated_failure_jobs()
+                if case == "failed shard":
+                    jobs[2]["conclusion"] = "failure"
+                elif case == "cancelled shard":
+                    jobs[2]["conclusion"] = "cancelled"
+                elif case == "missing shard":
+                    jobs.pop(2)
+                elif case == "duplicate shard":
+                    jobs.append(copy.deepcopy(jobs[2]))
+                elif case in ("failed validation", "skipped validation"):
+                    jobs[1]["steps"][0]["conclusion"] = "failure" if case.startswith("failed") else "skipped"
+                elif case == "failed proof":
+                    jobs[-1]["steps"][1]["conclusion"] = "failure"
+                elif case == "missing verdict":
+                    jobs.pop()
+                elif case == "extra shard":
+                    jobs.append({"name": "caller / parity (3)", "conclusion": "success", "steps": []})
+                elif case == "duplicate proof":
+                    jobs[-1]["steps"].append(copy.deepcopy(jobs[-1]["steps"][1]))
+                else:
+                    jobs[-1]["steps"][0]["conclusion"] = "success"
+                with patch.object(self.actions, "jobs", return_value=jobs):
+                    self.assertEqual(self.audit(self.run_data(44)), "44")
+
+    def test_stamping_keeps_unrelated_scheduled_failure_red(self):
+        run = self.run_data(44)
+        with patch.object(self.actions, "api", side_effect=lambda path, **params: {
+                "workflow_runs": [run] if params["event"] == "schedule" else []}):
+            self.assertEqual(self.actions.latest_red(42, stamping=True), 44)
+
+    def test_jobs_query_error_makes_audit_unavailable(self):
+        with patch.object(self.actions, "jobs", side_effect=ActionsUnavailable("timeout")):
+            self.assertEqual(self.audit(self.run_data(44)), "unavailable")
 
     def test_api_unavailable(self):
         with patch.object(self.actions, "api", side_effect=ActionsUnavailable("timeout")):
