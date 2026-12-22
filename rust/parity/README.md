@@ -193,18 +193,13 @@ changes land.
 
    ```bash
    git worktree add -b "$REFRESH_BRANCH" "$WORKTREE" "$HEAD_SHA"
-   python3 rust/parity/stamp_recordings.py --worktree "$WORKTREE" --run-id "$RUN_ID" \
-     --keep-live fg-wsnap-file-attr-ident \
-     --keep-live protocol-p5f-decide-checklist-filter-normalizes
+   python3 rust/parity/stamp_recordings.py --worktree "$WORKTREE" --run-id "$RUN_ID"
    python3 rust/parity/stamp_recordings.py --check --worktree "$WORKTREE"
    ```
 
-   The two listed fixtures use Git's `ident` attribute, which expands
-   `$Id$` on checkout. Their on-disk case trees differ from their committed
-   tree digests. `--keep-live` leaves those cases unstamped. The tool still
-   requires complete reports from both commands, and a failure in one of
-   those cases still prevents issuing stamps. Use `--offline-reports` only
-   with test fixtures.
+   No case needs `--keep-live CASE_ID` today. It leaves a case unstamped when
+   its checked-out tree differs from its committed digest; the tool suggests it
+   when it finds one. Use `--offline-reports` only with test fixtures.
 3. Commit `rust/parity/recording-env.json` in a `ci(rust): ...` PR. CI verifies
    the full source run and recomputes each stamped tree digest and fingerprint ID.
    Offline `--check` checks self-consistency only. On a main push,
