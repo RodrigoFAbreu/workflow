@@ -1,0 +1,81 @@
+{
+  "audit": null,
+  "bundle_id": "976a6cbe90bd4827400b49a249e882d44b1fc8a4e4800d5af0f7a9a5882fe31e",
+  "commit": null,
+  "feedback_path": ".ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+  "ok": true,
+  "phase": "AWAITING_MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW",
+  "result": "recorded",
+  "review_content_id": "c77e9beb9934873dc251ab770834ce4cf3d435ea9d64e74def9d8d0843747048",
+  "round": 1,
+  "stage": "implementation",
+  "state_changed": true,
+  "step": "review record-local",
+  "verdict": "APPROVE",
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}
+{
+  "advisory": null,
+  "bundle_id": "976a6cbe90bd4827400b49a249e882d44b1fc8a4e4800d5af0f7a9a5882fe31e",
+  "commit": null,
+  "feedback_path": ".ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+  "feedback_written": true,
+  "ok": true,
+  "result": "ingested",
+  "review_content_id": "c77e9beb9934873dc251ab770834ce4cf3d435ea9d64e74def9d8d0843747048",
+  "round": 1,
+  "run_ref": "session:local .ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+  "stage": "implementation",
+  "state_changed": true,
+  "step": "review ingest-manual",
+  "verdict": "APPROVE",
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}
+{
+  "bundle_id": "976a6cbe90bd4827400b49a249e882d44b1fc8a4e4800d5af0f7a9a5882fe31e",
+  "cause": null,
+  "commit": null,
+  "feedback": {
+    "reviewed_base_commit": "ed57fb172d80be8ff97ad8e02cb6cb640c865b2e",
+    "reviewed_bundle_id": "976a6cbe90bd4827400b49a249e882d44b1fc8a4e4800d5af0f7a9a5882fe31e",
+    "status": "APPROVE",
+    "work_item": "wi"
+  },
+  "inputs": {
+    "bundle_dir": ".ai-review/wi/current",
+    "bundle_id": "976a6cbe90bd4827400b49a249e882d44b1fc8a4e4800d5af0f7a9a5882fe31e",
+    "current_review_content_id": "c77e9beb9934873dc251ab770834ce4cf3d435ea9d64e74def9d8d0843747048",
+    "feedback_present": true,
+    "generation_check": "pass",
+    "governing_workflow_version": "2.2",
+    "head_matches_reviewed_implementation_head": true,
+    "implementation_review_stages": {
+      "LOCAL_MODEL_IMPLEMENTATION_REVIEW": {
+        "bundle_id": "976a6cbe90bd4827400b49a249e882d44b1fc8a4e4800d5af0f7a9a5882fe31e",
+        "completed_at": "2026-12-12T00:00:00Z",
+        "round": 1,
+        "verdict": "APPROVE"
+      },
+      "MANUAL_EXTERNAL_IMPLEMENTATION_REVIEW": {
+        "bundle_id": "976a6cbe90bd4827400b49a249e882d44b1fc8a4e4800d5af0f7a9a5882fe31e",
+        "completed_at": "2026-12-12T00:00:00Z",
+        "round": 1,
+        "verdict": "APPROVE"
+      },
+      "review_content_id": "c77e9beb9934873dc251ab770834ce4cf3d435ea9d64e74def9d8d0843747048"
+    },
+    "latest_round_status": "APPROVE",
+    "pinned_block": false,
+    "protected_path_dirty": false
+  },
+  "ok": true,
+  "result": "reachable",
+  "review_content_id": "c77e9beb9934873dc251ab770834ce4cf3d435ea9d64e74def9d8d0843747048",
+  "stage": "implementation",
+  "state_changed": false,
+  "step": "gate check",
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}
