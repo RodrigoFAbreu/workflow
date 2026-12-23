@@ -384,11 +384,17 @@ class SelectChangedTest(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertTrue(self.select([path])[0])
 
+    def test_the_ci_files_of_the_run_rule_select_every_case(self):
+        for path in (".github/workflows/rust.yml", ".github/workflows/ci.yml", "rust/ci/affected_crates.py"):
+            with self.subTest(path=path):
+                self.assertTrue(self.select([path])[0])
+
     def test_files_that_change_no_result_select_nothing(self):
         for path in ("rust/parity/README.md", "rust/parity/test_shard.py", "rust/parity/tools/protocol_p1/arcs.py",
                      "rust/codegen/gen_workflow_state_tables.py", "rust/crates/workflow-core/src/lib.rs",
                      "rust/crates/workflow-pyast/tools/oracle.py",
-                     "docs/x.md", "scripts/workflow_state.py", "payload/scripts/workflow_state.py", ".github/workflows/ci.yml"):
+                     "docs/x.md", "scripts/workflow_state.py", "payload/scripts/workflow_state.py", ".github/workflows/tests.yml",
+                     "rust/ci/affected_crates_test.py"):
             with self.subTest(path=path):
                 self.assertEqual(self.select([path])[0::2], (False, []))
 

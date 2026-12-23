@@ -86,8 +86,11 @@ class CodecTest(unittest.TestCase):
 
     def test_attributes_path_guard_is_limited_to_cases(self):
         inside = b"rust/parity/cases/c/input/.GitAttributes"
-        outside = b"rust/parity/.gitattributes"
-        self.assertEqual(parity.portable_problems([inside, outside], 0), {"git-attributes": [inside]})
+        component = b"rust/parity/components/x/cases/c/input/.gitattributes"
+        outside = [b"rust/parity/.gitattributes", b"rust/parity/components/x/.gitattributes",
+                   b"rust/parity/components/x/fixtures/cases/c/input/.gitattributes"]
+        self.assertEqual(parity.portable_problems([inside, component, *outside], 0),
+                         {"git-attributes": [inside, component]})
 
     @unittest.skipUnless(shutil.which("git"), "git is required")
     def test_recorded_attributes_do_not_rewrite_siblings_in_git(self):
@@ -214,12 +217,14 @@ class GuardTest(unittest.TestCase):
         trees = {}
         for p in tracked():
             parts = p.split(b"/")
-            if parts[:3] != [b"rust", b"parity", b"cases"] or len(parts) < 6:
+            top = 4 if parts[2:3] == [b"components"] else 2  # rust/parity/, or a component's folder
+            if parts[:2] != [b"rust", b"parity"] or parts[top:top + 1] != [b"cases"] or len(parts) < top + 4:
                 continue
-            if parts[4] == b"input":
-                root = 5
-            elif parts[4].startswith(b"expected") and parts[5] == b"files" and len(parts) > 6:
-                root = 6
+            tree = top + 2
+            if parts[tree] == b"input":
+                root = tree + 1
+            elif parts[tree].startswith(b"expected") and parts[tree + 1] == b"files" and len(parts) > tree + 2:
+                root = tree + 2
             else:
                 continue
             trees.setdefault(b"/".join(parts[:root]), []).append(b"/".join(parts[root:]))

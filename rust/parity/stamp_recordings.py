@@ -1,5 +1,7 @@
 """Refresh stamps from authenticated main parity reports, or record a bytecode proof.
 
+Each component has its own manifest: a refresh stamps one, --check validates all.
+
 Offline --check checks self-consistency only. CI also authenticates the source
 run, and PR/push selection independently runs live for changed stamp entries.
 """
@@ -12,12 +14,13 @@ import sys
 import tempfile
 from pathlib import Path
 
+import components
 import parity
 import recordings
 from actions_runs import Actions, ActionsUnavailable, FULL_MARKER, PROOF_MARKER
 from fingerprint import reported_id
 from parity_ci import GREEN, compare_proof, full_coverage, git, read_reports
-from recordings import (MANIFEST, PROOF, case_digest, load_manifest, read_json, require,
+from recordings import (PROOF, case_digest, load_manifest, read_json, require,
                         validate_manifest, validate_proof, validate_source, write_manifest)
 
 
@@ -77,20 +80,25 @@ def repository(worktree):
     return match[1].removesuffix(".git")
 
 
-def require_verified(actions, source, marker):
+def require_verified(actions, source, marker, component):
     run, actual = actions.source_run(source["run_id"])
     require(source == actual, "recorded source head SHA, event or ref differs from Actions")
     require(run["conclusion"] == "success", "recorded source run did not succeed")
     jobs = actions.jobs(run)
     verified = actions.has_marker(jobs, "verdict", marker)
     if not verified and marker == FULL_MARKER:
-        verified = actions.reported_full(run, jobs)
+        verified = actions.reported_full(run, jobs, component)
     require(verified, f"source run has no evidence of {marker.lower()}")
+    require(component.is_workflow or actions.ran_full(jobs, component),
+            f"source run has no full shards of {component.name}")
 
 
 def check(args, manifest, cases, algorithm):
+    """Validate one component's stamps, and the Workflow's bytecode proof with its own."""
+    component = args.component
+    label = "recording manifest" + ("" if component.is_workflow else f" ({component.name})")
     check_manifest(manifest, cases, algorithm)
-    proof = validate_proof(read_json(args.proof_path)) if args.proof_path.exists() else None
+    proof = validate_proof(read_json(args.proof_path)) if component.is_workflow and args.proof_path.exists() else None
     # On GitHub Actions a cited source run (or proof) must be verified: an unavailable API or a
     # missing token is an error there, never a fall back to the offline self-consistency check.
     strict = os.getenv("GITHUB_ACTIONS") == "true" and bool(manifest["source"] or proof)
@@ -100,21 +108,22 @@ def check(args, manifest, cases, algorithm):
         try:
             actions = Actions(repository(args.worktree))
             if manifest["source"]:
-                require_verified(actions, manifest["source"], FULL_MARKER)
+                require_verified(actions, manifest["source"], FULL_MARKER, component)
             if proof:
-                require_verified(actions, proof, PROOF_MARKER)
-            print(f"recording manifest: {len(manifest['stamps'])} current stamps (Actions sources verified)")
+                require_verified(actions, proof, PROOF_MARKER, component)
+            print(f"{label}: {len(manifest['stamps'])} current stamps (Actions sources verified)")
             return 0
         except ActionsUnavailable as exc:
             if proof or strict:
                 raise
             print(f"WARNING: {exc}", file=sys.stderr)
-    print(f"recording manifest: {len(manifest['stamps'])} current stamps (offline: self-consistency only)")
+    print(f"{label}: {len(manifest['stamps'])} current stamps (offline: self-consistency only)")
     return 0
 
 
 def report_set(args, directory, source, cases, algorithm, *, keep_live=()):
-    reports = read_reports(directory, args.shards, ("both", "check"), source)
+    reports = read_reports(directory, args.shards, ("both", "check"), source,
+                           component=args.component.name, known=args.known)
     both = full_coverage(reports, cases, "both", allow_red=True)
     check = full_coverage(reports, cases, "check", allow_red=True)
     committed = committed_cases(args.worktree, args.target, source["head_sha"])
@@ -189,7 +198,7 @@ def record_proof(args, cases, algorithm, directory, source, conclusion):
             shard.mkdir()
             for report in folder.glob("*.json"):
                 (shard / report.name).write_bytes(report.read_bytes())
-        compare_proof(control, read_reports(warmed, args.shards, ("both",), source), cases)
+        compare_proof(control, read_reports(warmed, args.shards, ("both",), source, known=args.known), cases)
     trees = {case.id: committed[case.dir] for case in cases}
     require(all(trees[cid] == digest for report, _ in control.values()
                 for cid, digest in report["trees"].items()), "bytecode proof case trees differ from HEAD")
@@ -213,10 +222,10 @@ def refresh(args, manifest, cases, algorithm):
     run, source = actions.source_run(args.run_id)
     require(source["head_sha"] == head, "source head SHA differs from worktree HEAD")
     if args.record_bytecode_proof:
-        require_verified(actions, source, PROOF_MARKER)
+        require_verified(actions, source, PROOF_MARKER, args.component)
     else:
         ensure_new_enough(manifest, source)
-        require(not actions.latest_red(int(source["run_id"]), stamping=True),
+        require(not actions.latest_red(int(source["run_id"]), stamping=True, component=args.component),
                 "a later red full main run supersedes the source run")
     with tempfile.TemporaryDirectory() as tmp:
         directory = Path(tmp)
@@ -232,6 +241,15 @@ def ensure_new_enough(manifest, source):
             "source run is older than the manifest's source run")
 
 
+def inputs(args):
+    """The manifest and cases of `args.component` in the worktree."""
+    args.manifest, args.target = args.component.manifest, args.component.cases
+    manifest = load_manifest(args.manifest)
+    cases = (parity.discover(str(args.target), None if args.component.is_workflow else args.component)
+             if manifest["stamps"] or not args.check else [])
+    return manifest, cases
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--offline-reports", type=Path, help="test fixtures only, never for real stamping")
@@ -240,7 +258,8 @@ def main(argv=None):
     parser.add_argument("--head-sha")
     parser.add_argument("--event")
     parser.add_argument("--ref")
-    parser.add_argument("--shards", type=parity.positive_int, default=2)
+    parser.add_argument("--component", help="the component to refresh (default workflow); --check covers every one")
+    parser.add_argument("--shards", type=parity.positive_int, help="default: the component's shard count")
     parser.add_argument("--keep-live", action="append", default=[], metavar="CASE_ID",
                         help="leave a case unstamped while still requiring full green reports (repeatable)")
     modes = parser.add_mutually_exclusive_group()
@@ -250,17 +269,24 @@ def main(argv=None):
     try:
         require(not args.keep_live or not (args.check or args.record_bytecode_proof),
                 "--keep-live is only for stamp refreshes")
+        require(not args.check or args.component is None, "--check covers every component")
         args.worktree = args.worktree.resolve()
-        args.manifest = args.worktree / MANIFEST.relative_to(parity.REPO)
         args.proof_path = args.worktree / PROOF.relative_to(parity.REPO)
-        args.target = args.worktree / parity.CASES_DIR.relative_to(parity.REPO)
-        manifest = load_manifest(args.manifest)
-        cases = parity.discover(str(args.target)) if manifest["stamps"] or not args.check else []
         algorithm = git(args.worktree, "rev-parse", "--show-object-format")
+        found = components.discover(args.worktree / components.HARNESS)
+        args.known = found.keys()
+        name = args.component or components.WORKFLOW
+        require(name in found, f"unknown component: {name}")
+        require(name == components.WORKFLOW or not args.record_bytecode_proof,
+                "the bytecode proof is the workflow's")
         if args.check:
             require(args.offline_reports is None, "--check does not accept report fixtures")
-            return check(args, manifest, cases, algorithm)
-        return refresh(args, manifest, cases, algorithm)
+            for args.component in found.values():
+                check(args, *inputs(args), algorithm)
+            return 0
+        args.component = found[name]
+        args.shards = args.shards or args.component.shards
+        return refresh(args, *inputs(args), algorithm)
     except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError, parity.HarnessError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1

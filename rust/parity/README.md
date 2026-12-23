@@ -21,6 +21,9 @@ python3 rust/parity/parity.py scrub-meta <dir>    # strip absolute paths from re
 python3 -m unittest discover -s rust/parity -p 'test_*.py'   # the harness self-tests
 ```
 
+Everything below describes the Workflow's corpus. A second product with its own
+corpus is a component ("Components", below).
+
 `record`, `record-rust`, `check` and `both` also take `--shard I/N`,
 `--jobs P`, `--report FILE`, `--require-rust` and `--cases-from FILE` (see Sharding); `--jobs "$(nproc)"` is the
 quick way to run the whole corpus locally.
@@ -69,15 +72,16 @@ CI (`.github/workflows/rust.yml`) splits the corpus over parallel jobs:
   (below), prints `all` (every case) or `changed` (a subset), and the reasons
   on stderr. It reads only those two revisions, never the work tree.
 
-CI's `parity-shim` job builds exactly the binaries `binaries` names and hands
-them to the shards as one artifact, so a case that runs a new `[[bin]]` needs
-no workflow edit. The two shards assign the full corpus by LPT before
+CI's `parity-shim` job builds exactly the binaries the cases of every component
+run (`components.py binaries`) and hands them to the shards as one artifact, so
+a case that runs a new `[[bin]]` needs no workflow edit. The Workflow's two
+shards, and those of any other component, assign their corpus by LPT before
 selecting live cases on each shard. Each shard installs the binaries, runs
 its selected `both` cases and its full `check` slice, then uploads both
 reports. Verdict independently verifies coverage and reasons.
 
 Each shard logs `parity-timing ` followed by a JSON phase record and uploads
-`timing-I.jsonl` alongside its reports. Phase records contain `shard`, `phase`,
+`timing-I.jsonl` alongside its reports. Phase records contain `component`, `shard`, `phase`,
 `start_utc`, `end_utc` and monotonic `elapsed_seconds`. `setup_oracle` covers
 case discovery, oracle verification and source setup within the shard command;
 the separate CI oracle cache and ensure steps are outside it. `selection_inputs` covers diff, manifest and audit preparation; `live_selection`
@@ -112,17 +116,20 @@ successful full-mode runs with both reports from every shard.
 ## Trusted recordings and live runs
 
 Every Rust parity run checks the whole corpus against the recorded outputs.
-On a PR, live `both` runs for each case with a changed path inside its own
-directory in `HEAD^1..HEAD` of the PR merge ref. Case discovery is recursive
-under `rust/parity/cases/`, and any file inside the directory counts. A
-deleted case has no live run. When a case is renamed, the new case runs.
-Shared inputs such as files outside case directories, adapters, step tools,
-the oracle pin, the defect register, stamps and workflows are covered by
-full `check` on the PR and full `both` at the merge queue.
+On a PR, live `both` runs for every case that `parity.py changed` selects for
+`HEAD^1..HEAD` of the PR merge ref ("Broad diff selection", below): a changed
+file in its own directory, or a changed adapter, step tool, defect entry or
+stamp that it uses. A deleted case has no live run. When a case is renamed, the
+new case runs. When the selector says `all` for the Workflow (a change to
+`parity.py`, the oracle pin, `rust.yml` or `ci.yml`, for example), the PR runs
+live only the cases whose own directory changed. The verdict then names the
+paths in a warning and in the job summary, and does not fail: a `force_full` run
+on the integrated candidate is needed before the merge. Any other component runs
+its whole corpus live on the PR instead, so it never needs that dispatch.
 
 On a main push, a case can skip live `both` when its whole tree matches its
 stamp in `recording-env.json`, the shard fingerprint matches the stamp and
-the broader main-push diff leaves the case untouched. Unstamped cases,
+the same diff selection leaves the case untouched. Unstamped cases,
 changed trees, fingerprint mismatches and touched cases run live. If
 fingerprint collection fails, or the shard's fingerprint matches no stamp,
 the shard runs its entire slice live. An empty manifest selects every case
@@ -149,9 +156,12 @@ exactly the selected cases, each once on its assigned shard.
 
 ### Full runs and stamping
 
-The merge queue requires full live `both` on the integrated candidate before
-merge. After merging `origin/main` into the PR branch, dispatch `Rust` from
-that branch tip.
+A merge needs a full live `both` on the integrated candidate only when
+`python3 rust/parity/parity.py changed <main> <candidate> --out FILE` prints
+`all` or selects a case the PR did not run live. That covers the CI files that
+D-024 names (`CI_INPUTS` in `components.py`). In that case, merge
+`origin/main` into the PR branch and dispatch `Rust` from that branch tip. The
+dispatch always covers every component.
 
 ```bash
 gh workflow run rust.yml --ref "$PR_BRANCH" -f force_full=true
@@ -160,8 +170,8 @@ gh workflow run rust.yml --ref "$PR_BRANCH" -f force_full=true
 The Actions run must have `event=workflow_dispatch`, `path=.github/workflows/rust.yml`
 and `head_sha` equal to the integrated candidate SHA. In the run's jobs, the
 `changes` step **Record explicit full parity request** and the `verdict` step
-**Record verified full parity coverage** both report `success` for a green
-queue dispatch. The `verdict` job must also conclude `success`.
+**Record verified full parity coverage** (every component ran in full) both
+report `success` for a green queue dispatch. The `verdict` job must also conclude `success`.
 
 The weekly schedule runs full `both` and `check` on main. A new runner image
 triggers full live parity on main when first observed without matching stamps. Use
@@ -210,14 +220,23 @@ changes land.
    after the next full green main run. Removing the last stamp also resets
    `source` to null.
 
-CI runs every case live when a scheduled or explicit full main audit newer
-than the stamped source fails, or when the Actions audit lookup is unavailable.
-A red scheduled run is ignored only when its jobs prove that both parity shards
-ran the whole corpus and passed, and that the stamp validation passed; missing or
-unclear evidence counts as red. A red forced dispatch always counts, because its
-bytecode proof may not have been compared. Choosing the source of new stamps is
-stricter: there every red scheduled run counts.
-The override lasts until a newer green full main run is stamped. Each scheduled
+CI runs every case of a component live when a scheduled run, an explicit full
+dispatch or a push on main that is newer than the component's stamped source
+fails, or when the Actions audit lookup is unavailable. A red run is ignored for
+a component only when its jobs prove that the component's parity passed; missing
+or unclear evidence counts as red, and another component's shards do not matter:
+
+- a scheduled run: every shard of the component ran its whole corpus and passed,
+  the stamp validation passed, and the verdict failed in "Require every job";
+- a main push: every shard of the component passed, and the verdict verified the
+  coverage, or failed in "Require every job" because of another job;
+- a forced dispatch always counts, because its bytecode proof may not have been
+  compared.
+
+Choosing the source of new stamps is stricter: there every red scheduled run
+counts.
+The override lasts until a newer green full main run is stamped, or until a
+rerun of the failed jobs turns the red run green. Each scheduled
 failure is recorded on the open “Scheduled Rust parity is red” issue with its
 run URL and the failed jobs. If both complete report sets are available from
 a failed run, the stamping tool can also remove the red cases' stamps.
@@ -248,10 +267,10 @@ resulting file before enabling bytecode. To compare downloaded reports offline, 
 at the normal report directory. From a checkout of the tested corpus, run
 `python3 rust/parity/parity_ci.py compare CONTROL --warmed WARMED`.
 
-### Broad diff selection for main pushes and `parity.py changed`
+### Broad diff selection for PRs, main pushes and `parity.py changed`
 
 The standalone `changed` command (`EVERY_CASE_INPUTS` and `select_changed`
-in `parity.py`) selects the following cases. Main-push CI uses the same
+in `parity.py`) selects the following cases. PR and main-push CI use the same
 selector for `HEAD^1..HEAD`.
 
 - every case whose directory holds a changed file: `case.json`, `expected/`,
@@ -296,7 +315,8 @@ selector for `HEAD^1..HEAD`.
   best-effort check of our own reviewed adapter code, not a defence against
   adversarial code; other aliasing forms are not detected.
 - every case, for a change to `rust/parity/oracle.json` (the published Python pin),
-  `.github/workflows/rust.yml` (the Python version and the shard commands),
+  the CI files of `CI_INPUTS` in `components.py` (`rust.yml`, `ci.yml` and
+  `rust/ci/affected_crates.py`),
   `rust/crates/workflow-pyast/tools/gen_parity_cases.py` (writes the `pyast-*`
   cases), a file under `cases/` that belongs to no case (`_sio/runner.py`,
   `.gitignore`), and anything else in this directory (`parity.py`,
@@ -305,6 +325,8 @@ selector for `HEAD^1..HEAD`.
   slice analysis tools read the recordings and never write them). The exception is
   `tools/steps/`, the Python reference steps the step cases run: a change under it runs
   `both` over the cases whose Python argv names `{PARITY}/tools/steps/`.
+- nothing for a file in another component's folder ("Components", below), but every
+  case for any other file under `components/`.
 - nothing for anything else. Notably `rust/codegen/`: the generators write
   Rust tables only, never a recording; `check`, the table-freshness tests and
   the Rust tests cover those tables, and a generator change that alters a
@@ -370,7 +392,8 @@ cases/<id>/
 The argv placeholders are `{PYTHON}` for the running interpreter, `{WF}`
 for the Python oracle root on the Python side and the checkout on the Rust side,
 `{PARITY}` for this directory, and `{RUST_TARGET}` for `$PARITY_RUST_TARGET`
-(default `rust/target/debug`).
+(default `rust/target/debug`). `{COMPONENT}` is the folder of the case's
+component and `{ORACLE}` its verified Python tree ("Components", below).
 
 `expected/files.json` is the snapshot of the cwd tree after the run:
 `entries` (path to `{type: file|dir|symlink, sha256, exec, target}`) and
@@ -608,7 +631,9 @@ framed result to stdout, exit 0 for every frame; the first line names the frame:
 
 The exception frame is compared as bytes, so a Rust shim must reproduce the
 Python class name and message text (or the case carries a `defect`). An unknown
-op should exit 2 with a message on stderr and no frame.
+op should exit 2 with a message on stderr and no frame. `record` and `record-rust`
+refuse a function case that exits with another status than 0 or writes no frame.
+A component's own adapter may also write a `#refusal` frame, which its README describes.
 
 The Rust shim writes a `#json` frame with the compact writer, which keeps
 D-008's 127-level limit, so an op returning a value nested 128 to 1000 levels
@@ -756,9 +781,60 @@ of the installed tree comes back. A change to `scripts/` still selects the
 Rust crate checks above and their dependents. It selects zero
 cases in `parity.py changed` on its own. The Rust CI shards still run `check`
 against the recorded outputs. A change to the oracle pin selects every case
-in the broad selector used on main pushes and by `parity.py changed`.
+in the broad selector used on PRs, main pushes and by `parity.py changed`.
 The Rust cutover re-pins the oracle. The parity fingerprint includes the
 scripts digest and the pin file as well as the release source `payload/`.
+
+## Components
+
+A component is one product's corpus with everything only that corpus uses. The
+Workflow is the component `workflow`: its folder is this directory. Any other
+component is a folder `components/<name>/`, and adding or changing one edits no
+shared file, voids no other component's stamps and selects none of its cases.
+`components.py` discovers and validates the folders; CI derives its jobs from it.
+
+```
+components/<name>/         a name matches [a-z][a-z0-9-]*; `workflow` is reserved
+  component.json           {"shards": N, "crates": ["crate", ...]}, 1 to 8 shards
+  oracle.json              the pin of its published wheel
+  recording-env.json       its stamps; start from
+                           {"source": null, "fingerprints": {}, "stamps": {}}
+  cases/                   as above; ids are unique within the component
+  adapters/ defects/ fixtures/ tools/ shard-costs.json     optional, as above
+  normalizers.py           optional: NORMALIZERS = {name: rule}
+  test_*.py, README.md     optional; the tests run with `components.py test`
+```
+
+A stray file in `components/`, an unknown key or a missing file is an error.
+
+- `crates` must name the crate of every `{RUST_TARGET}` binary its cases run
+  (`components.py binaries` checks it).
+- Cases use `{COMPONENT}` for the component's folder and `{ORACLE}` for the
+  extracted wheel. `{PARITY}` and `{WF}` are the Workflow's and are refused. A
+  function case needs the component's own `adapters/py_call.py`.
+- The pin is `{"kind": "wheel", "repository": "owner/repo", "tag": "vX.Y.Z",
+  "assets": {"SHA256SUMS": sha256, "<wheel>": sha256}, "tree_sha256": digest}`.
+  The whole wheel is extracted. Only regular files and directories at plain
+  relative paths are accepted, up to 256 MiB in total. `oracle.py ensure` covers
+  every component, `--component <name>` one. `PARITY_PYTHON_TREE=repo` applies
+  to the Workflow only.
+- A rule in `normalizers.py` is a regex, whose matches become `<name>`, or a
+  function from text to `(text, replacements)`. It cannot replace a shared one.
+- The fingerprint covers the shared harness code, `rust.yml`, the toolchain and
+  the component's own folder, never another component's.
+- Selection: a changed case selects itself, changed stamps select their cases,
+  and any other file of the folder selects the component's whole corpus, except
+  `README.md` and `test_*.py`. A change to shared harness code or a `CI_INPUTS` file
+  selects every case of every component. A crate change selects none; `check`
+  still covers the whole corpus.
+- CI jobs are `parity (<name> <i>)` and reports
+  `parity-report-<name>-<i>/both-<name>-<i>.json`. The Workflow keeps
+  `parity (1)`, `parity (2)` and `both-<i>.json`. The verdict requires every
+  report of every component, and the main audit is judged per component.
+- `stamp_recordings.py` and `regenerate_shard_costs.py` take `--component <name>`
+  (default `workflow`); `stamp_recordings.py --check` covers every component.
+  The bytecode proof is the Workflow's only: in a proof dispatch the others do
+  an ordinary full run.
 
 ## Plugging in a Rust crate
 

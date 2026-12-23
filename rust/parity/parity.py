@@ -48,6 +48,7 @@ import unicodedata
 from pathlib import Path
 from statistics import median
 
+import components
 import fingerprint
 import oracle
 
@@ -74,11 +75,35 @@ def python_scripts():
         raise HarnessError(f"parity oracle: {exc}") from exc
 
 
+def python_tree(component):
+    """The verified Python tree a component's cases run (`{ORACLE}`)."""
+    if component.is_workflow:
+        return python_scripts()
+    try:
+        return oracle.component_tree(component)
+    except (OSError, ValueError, tarfile.TarError) as exc:
+        raise HarnessError(f"parity oracle ({component.name}): {exc}") from exc
+
+
+def component_folder(component):
+    """`{COMPONENT}`: the folder holding the component's cases, adapters and fixtures."""
+    return HERE if component.is_workflow else component.root
+
+
+def owner(directory):
+    """`components.owner`, with its errors as HarnessError."""
+    try:
+        return components.owner(directory)
+    except (OSError, ValueError) as exc:
+        raise HarnessError(f"parity components: {exc}") from exc
+
+
 # --------------------------------------------------------------------- cases
 
 class Case:
-    def __init__(self, directory):
+    def __init__(self, directory, component=None):
         self.dir = Path(directory).resolve()
+        self.component = component or owner(self.dir)
         try:
             self.spec = json.loads((self.dir / "case.json").read_text("utf-8"))
         except (OSError, ValueError) as exc:
@@ -96,7 +121,7 @@ class Case:
             if not k.startswith(ALLOWED_ENV_PREFIXES):
                 raise HarnessError("%s: env %s not allowlisted (prefixes %s)" % (self.id, k, ALLOWED_ENV_PREFIXES))
         self.defect = s.get("defect")
-        self.normalize = [parse_use(self.id, u) for u in s.get("normalize", [])]
+        self.normalize = [parse_use(self.id, u, self.component) for u in s.get("normalize", [])]
         self.runtime_exception = any(u["name"] == "py-runtime-exception" for u in self.normalize)
         if self.runtime_exception and not (s.get("defect") or s.get("runtime_exception_note")):
             raise HarnessError("%s: py-runtime-exception needs a defect id or runtime_exception_note" % self.id)
@@ -104,7 +129,7 @@ class Case:
         self.stdin = s.get("stdin", "")
         self.divergence = False
         if self.defect is not None:
-            self.divergence = check_defect(self.id, self.defect)["kind"] == "divergence"
+            self.divergence = check_defect(self.id, self.defect, self.component)["kind"] == "divergence"
         self.note = s.get("note")
         self.chmod = parse_chmod(self.id, s.get("chmod", {}))
         self.repo = parse_repo(self.id, s.get("repo"))
@@ -112,9 +137,23 @@ class Case:
         self.expand_parity = s.get("expand_parity", False)
         if self.expand_parity not in (True, False) or (self.expand_parity and self.kind != "function"):
             raise HarnessError("%s: expand_parity must be true or false, and true only in a function case" % self.id)
+        if not self.component.is_workflow:
+            self.check_self_contained()
         if self.expected_rust.exists() and not self.divergence:
             raise HarnessError("%s: expected-rust/ exists but the case does not name a divergence id "
                                "(reproduce cases and plain cases have no expected-rust/)" % self.id)
+
+    def check_self_contained(self):
+        """A component's case may not read the Workflow's own files: neither its fingerprint nor
+        the change selection of the component covers them."""
+        s, fn = self.spec, self.spec.get("function") or {}
+        texts = [s.get("argv"), fn.get("rust_shim")] + ([s.get("args"), s.get("kwargs")] if self.expand_parity else [])
+        for placeholder in ("{PARITY}", "{WF}"):
+            if placeholder in json.dumps(texts):
+                raise HarnessError("%s: %s names the Workflow's files; use {COMPONENT} or {ORACLE}"
+                                   % (self.id, placeholder))
+        if self.kind == "function" and not (self.component.adapters / "py_call.py").is_file():
+            raise HarnessError("%s: a function case needs the component's own adapters/py_call.py" % self.id)
 
     @property
     def expected(self):
@@ -134,21 +173,22 @@ class Case:
             argv = s.get("argv", {}).get(side)
             if argv is None:
                 return None
-            return substitute_shas([expand(a, side=side) for a in argv], shas), substitute_shas(self.stdin, shas).encode("utf-8")
+            return substitute_shas([expand(a, side=side, component=self.component) for a in argv], shas), substitute_shas(self.stdin, shas).encode("utf-8")
         fn = s.get("function", {})
         body = {"args": substitute_shas(s.get("args", []), shas),
                 "kwargs": substitute_shas(s.get("kwargs", {}), shas)}
         if self.expand_parity:
-            body = expand_parity(body)
+            body = expand_parity(body, self.component)
         if side == "python":
-            argv = [expand("{PYTHON}"), str(HERE / "adapters" / "py_call.py"),
-                    "--path", str(python_scripts()), "--path", str(HERE / "adapters"), fn["python"]]
+            adapters = component_folder(self.component) / "adapters"
+            argv = [expand("{PYTHON}"), str(adapters / "py_call.py"),
+                    "--path", str(python_tree(self.component)), "--path", str(adapters), fn["python"]]
             return argv, json.dumps(body).encode("utf-8")
         shim = fn.get("rust_shim")
         if shim is None:
             return None
         body["op"] = fn["rust_op"]
-        return [expand(a) for a in shim], json.dumps(body).encode("utf-8")
+        return [expand(a, component=self.component) for a in shim], json.dumps(body).encode("utf-8")
 
 
 # ------------------------------------------------------------ repo fixtures
@@ -267,15 +307,18 @@ def substitute_shas(obj, shas):
     return obj
 
 
-def expand_parity(obj):
-    """Replace `{PARITY}` (this directory, absolute) inside every string of obj: the args and
-    kwargs of a function case that sets `expand_parity`. Other cases keep the text as it is."""
+def expand_parity(obj, component=None):
+    """Replace `{PARITY}` (this directory, absolute), and for a component other than the Workflow
+    `{COMPONENT}` and `{ORACLE}`, inside every string of obj: the args and kwargs of a function
+    case that sets `expand_parity`. Other cases keep the text as it is."""
     if isinstance(obj, str):
+        if component is not None and not component.is_workflow:
+            return expand_component(obj, component)
         return obj.replace("{PARITY}", str(HERE))
     if isinstance(obj, list):
-        return [expand_parity(x) for x in obj]
+        return [expand_parity(x, component) for x in obj]
     if isinstance(obj, dict):
-        return {k: expand_parity(v) for k, v in obj.items()}
+        return {k: expand_parity(v, component) for k, v in obj.items()}
     return obj
 
 
@@ -375,7 +418,14 @@ def sha_labels(built):
     return labels
 
 
-def expand(arg, *, side="rust"):
+def expand_component(arg, component):
+    if "{ORACLE}" in arg:
+        arg = arg.replace("{ORACLE}", str(python_tree(component)))
+    return arg.replace("{COMPONENT}", str(component_folder(component)))
+
+
+def expand(arg, *, side="rust", component=None):
+    arg = expand_component(arg, component or components.workflow())
     if "{WF}" in arg:
         # {WF}/scripts is the frozen Python on both sides: a Rust case that symlinks or copies it
         # must not pick up the installed tree, which moves with each Workflow install.
@@ -471,11 +521,16 @@ def merge_register(files):
     return {"defect": [d for _, d in entries.values()]}
 
 
-def register_files():
-    """[(name, text)] of the defect register: DEFECTS_FILE when it is set, else every
-    `defects/*.toml` in name order. A `defects.toml` beside the directory is refused (the
-    register moved to defects/ in Refactor B2)."""
+def register_files(component=None):
+    """[(name, text)] of a component's defect register (default: the Workflow's): DEFECTS_FILE
+    when it is set, else every `defects/*.toml` in name order. A `defects.toml` beside the
+    directory is refused (the register moved to defects/ in Refactor B2)."""
     try:
+        if component is not None and not component.is_workflow:
+            files = sorted(component.defects.glob("*.toml"))
+            if not files:
+                raise HarnessError("no defect register under %s" % component.defects)
+            return [("defects/" + p.name, p.read_text("utf-8")) for p in files]
         if DEFECTS_FILE is not None:
             return [(Path(DEFECTS_FILE).name, Path(DEFECTS_FILE).read_text("utf-8"))]
         if (HERE / "defects.toml").exists():
@@ -488,12 +543,12 @@ def register_files():
         raise HarnessError("cannot read defect register: %s" % exc)
 
 
-def load_register():
-    """The defect register as {id: entry}, the merged view of its files
+def load_register(component=None):
+    """A component's defect register as {id: entry}, the merged view of its files
     (`merge_register`). Every entry has a kind (default "reproduce"); a "divergence"
     entry must cite a decision id (D-0nn)."""
     out = {}
-    for d in merge_register(register_files())["defect"]:
+    for d in merge_register(register_files(component))["defect"]:
         d.setdefault("kind", "reproduce")
         if d["kind"] not in ("reproduce", "divergence"):
             raise HarnessError("defect register: %s has unknown kind %r" % (d.get("id"), d["kind"]))
@@ -504,8 +559,8 @@ def load_register():
     return out
 
 
-def check_defect(case_id, defect_id):
-    d = load_register().get(defect_id)
+def check_defect(case_id, defect_id, component=None):
+    d = load_register(component).get(defect_id)
     if d is None:
         raise HarnessError("%s: defect %s is not in the defect register" % (case_id, defect_id))
     if d.get("example"):
@@ -515,19 +570,23 @@ def check_defect(case_id, defect_id):
     return d
 
 
-def discover(target):
-    """A case dir, a bare case id under cases/, or a dir containing cases."""
+def discover(target, component=None):
+    """The cases of one component: a case dir, a bare case id under cases/, or a dir containing
+    cases. `component` names their owner when they are in another work tree."""
     p = Path(target)
     if not p.exists() and (CASES_DIR / target).exists():
         p = CASES_DIR / target
     if not p.exists():
         raise HarnessError("no such case or directory: %s" % target)
     if (p / "case.json").is_file():
-        return [Case(p)]
+        return [Case(p, component)]
     found = sorted(c.parent for c in p.rglob("case.json"))
     if not found:
         raise HarnessError("no case.json under %s" % p)
-    return [Case(d) for d in found]
+    cases = [Case(d, component) for d in found]
+    if len({c.component.name for c in cases}) > 1:
+        raise HarnessError("%s holds the cases of several components; name one cases directory" % p)
+    return cases
 
 
 # ------------------------------------------------------- portable case paths
@@ -700,11 +759,13 @@ def portable_problems(paths, prefix=CHECKOUT_PREFIX):
     out, children = {}, {}
     for p in paths:
         parts = p.split(b"/")
+        top = 4 if parts[:3] == [b"rust", b"parity", b"components"] else 2
+        in_tree = top + 3 if parts[:2] == [b"rust", b"parity"] and parts[top:top + 1] == [b"cases"] else len(parts)
         for i, n in enumerate(parts):
             children.setdefault(b"/".join(parts[:i]), set()).add(n)
             for c in portable_classes(n):
-                # an attributes file matters only inside a case's trees: rust/parity/cases/<id>/<tree>/...
-                if c != "git-attributes" or (parts[:3] == [b"rust", b"parity", b"cases"] and i >= 5):
+                # an attributes file matters only inside a case's trees: <component>/cases/<id>/<tree>/...
+                if c != "git-attributes" or i >= in_tree:
                     out.setdefault(c, []).append(p)
         if prefix + len(p.decode("utf-8", "surrogateescape")) > MAX_PATH:
             out.setdefault("long-path", []).append(p)
@@ -964,11 +1025,57 @@ _WHERE = (re.compile(r"^(?P<t>stdout|stderr)(?::(?P<m>\$.*|re:.*))?$"),
           re.compile(r"^file:(?P<f>.+?):(?P<m>\$.*|re:.*)$"))
 
 
-def parse_use(case_id, use):
+_NORMALIZER_NAME = re.compile(r"[a-z][a-z0-9-]*")
+
+
+@functools.lru_cache(maxsize=None)
+def component_normalizers(component):
+    """The extra normalizers of a component's normalizers.py: its `NORMALIZERS`, {name: rule}.
+    A rule is a regex, whose matches become `<name>` exactly as for the shared patterns, or a
+    function `rule(text)` returning (new text, replacements) for each matched line, or for the
+    raw JSON text of each matched leaf. A shared normalizer cannot be redefined."""
+    path = component.root / "normalizers.py"
+    if component.is_workflow or not path.exists():
+        return {}
+    namespace = {"__name__": "parity_normalizers", "__file__": str(path)}
+    try:
+        exec(compile(path.read_bytes(), str(path), "exec"), namespace)  # noqa: S102 (our reviewed code)
+        rules = namespace["NORMALIZERS"]
+        if not isinstance(rules, dict):
+            raise ValueError("NORMALIZERS must be a dict")
+        for name, rule in rules.items():
+            if not isinstance(name, str) or not _NORMALIZER_NAME.fullmatch(name):
+                raise ValueError("bad normalizer name %r" % (name,))
+            if name in NORMALIZERS:
+                raise ValueError("%s is a shared normalizer" % name)
+            if not callable(rule):
+                re.compile(rule)
+    except Exception as exc:
+        raise HarnessError("%s: %s: %s" % (path, type(exc).__name__, exc)) from exc
+    return rules
+
+
+def _apply_rule(name, rule, text, whole):
+    """Apply a component's rule to a line, or to a whole JSON leaf: (new text, replacements)."""
+    if not callable(rule):
+        if whole:
+            value = json.loads(text)
+            if isinstance(value, bool) or not isinstance(value, (str, int)) or not re.fullmatch(rule, str(value)):
+                return text, 0
+            return json.dumps("<%s>" % name), 1
+        return re.subn(rule, lambda _: "<%s>" % name, text)
+    result = rule(text)
+    if (not isinstance(result, tuple) or len(result) != 2 or not isinstance(result[0], str)
+            or type(result[1]) is not int or result[1] < 0 or (result[1] == 0 and result[0] != text)):
+        raise HarnessError("normalizer %s must return (text, replacements)" % name)
+    return result
+
+
+def parse_use(case_id, use, component=None):
     if not isinstance(use, dict) or set(use) != {"name", "where"}:
         raise HarnessError('%s: normalize entries are {"name", "where"} objects' % case_id)
     name, where = use["name"], use["where"]
-    if name not in NORMALIZERS:
+    if name not in NORMALIZERS and (component is None or name not in component_normalizers(component)):
         raise HarnessError("%s: unknown normalizer %r" % (case_id, name))
     if name in _ONLY_AT and where not in _ONLY_AT[name]:
         raise HarnessError("%s: %s must be declared with where %s" % (case_id, name, " or ".join(map(repr, _ONLY_AT[name]))))
@@ -1058,6 +1165,9 @@ def _select(node, segs):
 
 def _leaf_sub(name, raw, value, ctx):
     """New raw text for a JSON leaf, or None when it does not match."""
+    if name in ctx["rules"]:
+        new, n = _apply_rule(name, ctx["rules"][name], raw, True)
+        return (new, n) if n else None
     if name in ("tmp-paths", "abs-repo-root"):
         needle = ctx["root"] if name == "tmp-paths" else ctx["repo"]
         if isinstance(value, str) and needle in raw:
@@ -1128,6 +1238,9 @@ def _norm_lines(name, data, line_re, ctx):
                 needle = ctx["root"] if name == "tmp-paths" else ctx["repo"]
                 k = line.count(needle)
                 line, n = line.replace(needle, _PLACEHOLDER[name]), n + k
+            elif name in ctx["rules"]:
+                line, k = _apply_rule(name, ctx["rules"][name], line, False)
+                n += k
             else:
                 line, k = re.subn(_PATTERNS[name], _PLACEHOLDER[name], line)
                 n += k
@@ -1139,7 +1252,7 @@ def normalize(case, res, root):
     """Apply the case's normalizers to a copy of a raw result. Returns
     (normalized result, counts) where counts[i] is the number of values the
     i-th declared use replaced (0 means the declaration is stale)."""
-    ctx = {"root": root, "repo": res["repo"]}
+    ctx = {"root": root, "repo": res["repo"], "rules": component_normalizers(case.component)}
     res = {**res, "files": {k: dict(v) for k, v in res["files"].items()}}
     counts = []
     for use in case.normalize:
@@ -1351,6 +1464,24 @@ def setup_failed(result):
             or SETUP_FAILED_MARK in raw(result["stdout"]) or SETUP_FAILED_MARK in raw(result["stderr"]))
 
 
+#: The frames of "Function cases" (README.md). `#refusal` is written only by a component's own adapter.
+FRAMES = (b"#bytes", b"#str", b"#json", b"#exception", b"#refusal")
+
+
+def frame_problem(case, result):
+    """Why a function case's run is not a recording, or None: its adapter or shim exits 0 and names
+    a frame on the first line. Without this a case whose adapter failed is recorded, and with
+    `rust_shim: null` it only ever shows as SKIP."""
+    if case.kind != "function":
+        return None
+    head, newline, _ = result["stdout"].partition(b"\n")
+    if result["exit_code"] == 0 and newline and head in FRAMES:
+        return None
+    return ("the function case has no result: exit %d, %s; not recorded\n%s" % (
+        result["exit_code"], "a frame" if newline and head in FRAMES else "no frame on stdout",
+        result["stderr"].decode("utf-8", "replace"))).rstrip()
+
+
 def cmd_record(case):
     if root_skip(case):
         return root_skip(case)
@@ -1370,6 +1501,8 @@ def cmd_record(case):
                          + "\n".join(drift)), {}
     if setup_failed(first):
         return "ERROR", "the run carries the setup-failure sentinel (SETUP-FAILED or exit 97): not recorded", {}
+    if frame_problem(case, first):
+        return "ERROR", frame_problem(case, first), {}
     write_expected(case, first)
     return "RECORDED", "exit %d, stdout %d B, stderr %d B, %d files" % (
         first["exit_code"], len(first["stdout"]), len(first["stderr"]), len(first["files"])), tally(case, c1)
@@ -1493,6 +1626,8 @@ def cmd_record_rust(case):
         return "ERROR", "rust output equals the Python output: this is not a divergence; nothing written", {}
     if setup_failed(first):
         return "ERROR", "the run carries the setup-failure sentinel (SETUP-FAILED or exit 97): not recorded", {}
+    if frame_problem(case, first):
+        return "ERROR", frame_problem(case, first), {}
     write_expected(case, first, case.expected_rust)
     return "RECORDED", "expected-rust/ written; differences from the Python side:\n" + "\n".join(problems), {}
 
@@ -1542,13 +1677,17 @@ SHARD_COSTS_FILE = HERE / "shard-costs.json"
 SHARD_HELP = "select shard I of N using historical case durations"
 
 
-def _read_shard_costs():
+def _read_shard_costs(component):
+    """A component's cost table; without one, every case of a component weighs the same."""
+    path = SHARD_COSTS_FILE if component.is_workflow else component.costs
+    if not component.is_workflow and not os.path.lexists(path):
+        return {}
     try:
-        costs = json.loads(SHARD_COSTS_FILE.read_text("utf-8"))
+        costs = json.loads(path.read_text("utf-8"))
     except (OSError, ValueError) as exc:
-        raise HarnessError(f"cannot read {SHARD_COSTS_FILE}: {exc}") from exc
+        raise HarnessError(f"cannot read {path}: {exc}") from exc
     if not isinstance(costs, dict) or not costs or any(type(ms) is not int or ms < 1 for ms in costs.values()):
-        raise HarnessError(f"{SHARD_COSTS_FILE}: expected case ids with positive millisecond costs")
+        raise HarnessError(f"{path}: expected case ids with positive millisecond costs")
     return costs
 
 
@@ -1563,8 +1702,8 @@ def select_shard(cases, shard, costs=None):
     if not cases or n == 1:
         return sorted(cases, key=lambda c: c.id)
     if costs is None:
-        costs = _read_shard_costs()
-    fallback = median(costs.values())
+        costs = _read_shard_costs(cases[0].component)
+    fallback = median(costs.values()) if costs else 1
     ordered = sorted(cases, key=lambda c: (-costs.get(c.id, fallback), c.id))
     loads = [(0, index) for index in range(min(n, len(ordered)))]
     selected = []
@@ -1714,7 +1853,7 @@ def cmd_binaries(args):
 EVERY_CASE_INPUTS = (
     "rust/parity/oracle.json",             # the published Python the live side runs
     "rust/crates/workflow-pyast/tools/gen_parity_cases.py",  # writes the pyast-* cases
-    ".github/workflows/rust.yml",          # the Python version, the runner and the shard commands
+    *components.CI_INPUTS,
 )
 #: Inside the harness directory, the files that cannot change any result: they run
 #: `both` over no case. `tools/` holds analysis tools (branch arcs, fuzzing, mutants)
@@ -2397,7 +2536,50 @@ def _step_cases_at(repo, rev, head_dirs):
     return found
 
 
-def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapters=None, stamps=None, step_cases=None):
+def _case_directory(path, cases_rel, head_dirs, base_dirs):
+    """The case directory holding a path under the cases directory; `cases_rel` when none does."""
+    parent = path.rsplit("/", 1)[0]
+    while parent != cases_rel and parent not in head_dirs and parent not in base_dirs:
+        parent = parent.rsplit("/", 1)[0]
+    return parent
+
+
+def select_component_changed(paths, cases_rel, head_dirs, base_dirs, stamps=None, known=()):
+    """`select_changed` for a component other than the Workflow: its own case files select their
+    cases, a changed manifest the cases of its changed stamps, and anything else in its folder
+    every case (README.md and test_*.py: none). `known` names the component folders: a path in
+    another one, or one the Workflow owns, selects nothing. Any other file of the harness
+    directory (but its README.md and test_*.py) and `components.CI_INPUTS` select every case."""
+    folder = cases_rel.rsplit("/", 1)[0] + "/"
+    harness = folder[:-1].rsplit("/", 2)[0] + "/"
+    case_of = {d: d.rsplit("/", 1)[-1] for d in head_dirs}
+    every, ids, from_stamps = [], set(), set()
+    for path in paths:
+        inside = path.startswith(folder)
+        rest = path[len(folder if inside else harness):]
+        if path in components.CI_INPUTS:
+            every.append(path)
+        elif path.startswith(cases_rel + "/"):
+            parent = _case_directory(path, cases_rel, head_dirs, base_dirs)
+            if parent == cases_rel:
+                every.append(path)
+            elif parent in head_dirs:
+                ids.add(case_of[parent])
+        elif inside and rest == "recording-env.json" and stamps is not None:
+            from_stamps = stamps & set(case_of.values())
+        elif path.startswith(harness) and rest != "README.md" and not HARNESS_INERT_RX.fullmatch(rest):
+            if inside or components.path_owner(path, known, harness) is None:
+                every.append(path)
+    if every:
+        return True, ["%s changes what every case runs" % p for p in every], sorted(case_of.values())
+    reasons = ["%d case(s) whose own files changed" % len(ids)]
+    if from_stamps:
+        reasons.append("%d case(s) with changed recording stamps" % len(from_stamps))
+    return False, reasons, sorted(ids | from_stamps)
+
+
+def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapters=None, stamps=None, step_cases=None,
+                   known=()):
     """The cases `both` must run for a change to `paths` (repository-relative):
     (every, reasons, ids). `every` is True when a path the live Python side or the
     harness reads changed; otherwise `ids` are the cases whose directory holds a
@@ -2409,7 +2591,9 @@ def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapter
     `adapters` maps a changed adapters/ path to (cases, why) from
     `adapter_selection`; a path it lacks, or maps to (None, why), affects every case.
     `step_cases` is the set of ids of the cases whose Python argv names the reference steps
-    (`_step_cases_at`): a path under `tools/steps/` selects them, and every case when it is None."""
+    (`_step_cases_at`): a path under `tools/steps/` selects them, and every case when it is None.
+    `known` names the other components' folders (`components.known_at`): a path inside one selects
+    nothing, any other path under components/ every case."""
     harness = cases_rel.rsplit("/", 1)[0] + "/" if "/" in cases_rel else ""
     defects_rel, defects_dir, register_done = harness + "defects.toml", harness + "defects/", False
     adapters = adapters or {}
@@ -2422,14 +2606,16 @@ def select_changed(paths, cases_rel, head_dirs, base_dirs, defects=None, adapter
             every.append(path)
             continue
         if path.startswith(cases_rel + "/"):
-            parent = path.rsplit("/", 1)[0]
-            while parent != cases_rel and parent not in head_dirs and parent not in base_dirs:
-                parent = parent.rsplit("/", 1)[0]
+            parent = _case_directory(path, cases_rel, head_dirs, base_dirs)
             if parent in head_dirs:
                 ids.add(case_of[parent])
             elif parent == cases_rel:
                 every.append(path)  # not a case's file: a helper the cases share (_sio/), .gitignore
             # else: a file of a case the change deletes: nothing to run
+            continue
+        if harness and path.startswith(harness + components.FOLDER + "/"):
+            if components.path_owner(path, known, harness) is None:
+                every.append(path)
             continue
         if path == defects_rel or (path.startswith(defects_dir) and path.endswith(".toml")
                                    and "/" not in path[len(defects_dir):]):
@@ -2508,15 +2694,38 @@ def changed_own_cases(target, cases, base, head):
     return selected
 
 
+def _changed_stamps_at(repo, base, head, harness, paths):
+    """The cases whose recording stamps differ between two revisions; None when the manifest
+    beside the cases did not change, or cannot be read."""
+    manifest = harness + "recording-env.json"
+    if manifest not in paths:
+        return None
+    from recordings import changed_stamps
+
+    return changed_stamps(_text_at(repo, base, manifest), _text_at(repo, head, manifest))
+
+
 def changed_cases(target, base, head):
     """(every, reasons, ids, corpus size): `select_changed` for the change from the
     revision `base` to `head` of the git work tree holding the cases directory
     `target`. Git inputs come from those revisions. Adapter shadowing checks
     use the configured Python oracle."""
+    component = owner(Path(target).resolve())
     repo, cases_rel, paths = _case_diff(target, base, head)
     head_dirs = _case_dirs_at(repo, head, cases_rel)
     base_dirs = _case_dirs_at(repo, base, cases_rel)
     harness = cases_rel.rsplit("/", 1)[0] + "/" if "/" in cases_rel else ""
+    shared = harness if component.is_workflow else harness[:-1].rsplit("/", 2)[0] + "/"
+    known = set()
+    if shared and any(p.startswith(shared + components.FOLDER + "/") for p in paths):
+        try:
+            known = components.known_at(repo, (base, head), shared)
+        except ValueError as exc:
+            raise HarnessError(str(exc)) from exc
+    if not component.is_workflow:
+        every, reasons, ids = select_component_changed(
+            paths, cases_rel, head_dirs, base_dirs, _changed_stamps_at(repo, base, head, harness, paths), known)
+        return every, reasons, ids, len(head_dirs)
     defects = None
     if any(p == harness + "defects.toml" or p.startswith(harness + "defects/") for p in paths):
         defects = (_register_at(repo, base, harness), _register_at(repo, head, harness))
@@ -2550,16 +2759,11 @@ def changed_cases(target, base, head):
                     adapters[p] = registered
                     continue
             adapters[p] = adapter_selection(rest, base_src, head_src, modules, script_names, imports)
-    stamps = None
-    manifest = harness + "recording-env.json"
-    if manifest in paths:
-        from recordings import changed_stamps
-
-        stamps = changed_stamps(_text_at(repo, base, manifest), _text_at(repo, head, manifest))
+    stamps = _changed_stamps_at(repo, base, head, harness, paths)
     step_cases = _step_cases_at(repo, head, head_dirs) if any(
         p.startswith(harness + STEP_TOOLS) for p in paths) else None
     every, reasons, ids = select_changed(paths, cases_rel, head_dirs, base_dirs, defects, adapters, stamps,
-                                         step_cases)
+                                         step_cases, known)
     return every, reasons, ids, len(head_dirs)
 
 
@@ -2656,18 +2860,19 @@ def main(argv=None):
                 raise HarnessError(f"installed scripts SHA-256 {installed} differs from pinned {pinned}; "
                                    "recordings must come from the pinned oracle")
         cases = discover(args.target)
+        component = cases[0].component if cases else components.workflow()
         if args.cases_from is not None:
             cases = select_listed(cases, read_cases_from(args.cases_from), args.cases_from, args.target)
             print("--cases-from %s: %d case(s)" % (args.cases_from, len(cases)))
         cases = select_shard(cases, args.shard)
         if args.command in ("both", "record") or (args.command == "check" and any(c.divergence for c in cases)):
-            python_scripts()
+            python_tree(component)
     except (HarnessError, OSError, ValueError) as exc:
         print("ERROR: %s" % exc, file=sys.stderr)
         return 2
-    metadata = {}
+    metadata = {"component": component.name}
     if args.command == "both" and args.report:
-        metadata["fingerprint"] = fingerprint.probe()
+        metadata["fingerprint"] = fingerprint.probe(component=component)
         metadata["live"] = dict.fromkeys((case.id for case in cases), "forced-full")
     return run_suite(args.command, args.target, cases, args.shard, args.jobs, args.require_rust,
                      args.report, metadata)
