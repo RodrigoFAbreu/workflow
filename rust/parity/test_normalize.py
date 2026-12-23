@@ -10,6 +10,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import components  # noqa: E402
 import parity  # noqa: E402
 
 PY = sys.executable
@@ -325,5 +326,6 @@ class EnvironmentNormalizerTest(unittest.TestCase):
 
 def mock_case(uses):
     class C:
+        component = components.workflow()
         normalize = [parity.parse_use("t", u) for u in uses]
     return C()

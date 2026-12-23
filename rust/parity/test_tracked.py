@@ -19,27 +19,29 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import components  # noqa: E402
 import parity  # noqa: E402
 
 CASES = Path(__file__).resolve().parent / "cases"
+CORPORA = [component.cases for component in components.discover().values()]
 EXPECTED = re.compile(r"^[^/]+/expected[^/]*/")
 
 
-def git_paths(*args):
-    out = subprocess.run(["git", "ls-files", "-z", *args, "--", "."], cwd=CASES,
+def git_paths(*args, cases=CASES):
+    out = subprocess.run(["git", "ls-files", "-z", *args, "--", "."], cwd=cases,
                          capture_output=True, check=True).stdout
     return [p for p in out.decode("utf-8", "surrogateescape").split("\0") if p]
 
 
 def untracked_expected():
     # without --exclude-standard, --others lists ignored files too
-    return sorted(p for p in git_paths("--others") if EXPECTED.match(p))
+    return sorted(p for cases in CORPORA for p in git_paths("--others", cases=cases) if EXPECTED.match(p))
 
 
-def listed_but_untracked(tracked):
+def listed_but_untracked(cases, tracked):
     missing = []
-    for fj in sorted(CASES.glob("*/expected*/files.json")):
-        base = fj.parent.relative_to(CASES).as_posix() + "/files/"
+    for fj in sorted(cases.glob("*/expected*/files.json")):
+        base = fj.parent.relative_to(cases).as_posix() + "/files/"
         entries = json.loads(fj.read_bytes())["entries"]
         # the recorded files are stored under their portable names (README.md, "Portable case paths")
         stored = parity.stored_paths(rel for rel, e in entries.items() if e.get("type") == "file" and not e.get("unreadable"))
@@ -80,7 +82,7 @@ class RecordedOutputsTrackedTest(unittest.TestCase):
                          % (len(hits), self.FIX, "\n".join(hits[:20])))
 
     def test_every_listed_file_is_tracked(self):
-        hits = listed_but_untracked(set(git_paths()))
+        hits = [hit for cases in CORPORA for hit in listed_but_untracked(cases, set(git_paths(cases=cases)))]
         self.assertEqual(hits, [], "%d files listed in files.json are not tracked (%s):\n%s"
                          % (len(hits), self.FIX, "\n".join(hits[:20])))
 
