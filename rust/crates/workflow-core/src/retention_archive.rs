@@ -3,6 +3,8 @@
 mod process;
 mod walk;
 pub(crate) use walk::{kind_of, record, scan, tarinfo};
+#[cfg(test)]
+pub(crate) use walk::{ReadlinkHook, AFTER_READLINK};
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::ffi::OsStr;

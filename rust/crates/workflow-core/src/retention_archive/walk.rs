@@ -18,10 +18,16 @@ const O_NOATIME: i32 = 0o1000000;
 
 #[cfg(test)]
 type OpenHook = Option<Box<dyn FnOnce(&mut File)>>;
+#[cfg(test)]
+pub(crate) type ReadlinkHook = Box<dyn FnMut(&OsStr) -> io::Result<()>>;
 
 #[cfg(test)]
 thread_local! {
     static AFTER_OPEN: std::cell::RefCell<OpenHook> = std::cell::RefCell::new(None);
+    /// Called after each `readlink` of a walk with the entry's name; an error it answers replaces
+    /// the call's result.
+    pub(crate) static AFTER_READLINK: std::cell::RefCell<Option<ReadlinkHook>> =
+        std::cell::RefCell::new(None);
 }
 
 pub(super) enum OpenKind {
@@ -150,7 +156,13 @@ fn no_directory() -> Error {
 }
 
 fn read_target(dir: &File, name: &OsStr, path: &[u8]) -> Result<Vec<u8>, Error> {
-    fs::read_link(child_path(dir, name)?)
+    let read = fs::read_link(child_path(dir, name)?);
+    #[cfg(test)]
+    let read = AFTER_READLINK.with(|hook| match hook.borrow_mut().as_mut() {
+        Some(hook) => hook(name).and(read),
+        None => read,
+    });
+    read
         .map(|target| target.as_os_str().as_bytes().to_vec())
         .map_err(|error| {
             let why = why(&error);
@@ -413,6 +425,94 @@ fn walk_records<W: Write>(
 mod tests {
     use super::*;
     use crate::testdir::TestDir;
+
+    /// `test_w37_t1` of `RetentionReport`: the whole text of each refusal, by errno.
+    #[test]
+    fn a_link_target_is_read_or_refused_by_errno() {
+        struct Clear;
+        impl Drop for Clear {
+            fn drop(&mut self) {
+                AFTER_READLINK.with(|hook| hook.replace(None));
+            }
+        }
+        let root = TestDir::new("read-target");
+        std::os::unix::fs::symlink("a.txt", root.join("ln")).unwrap();
+        fs::write(root.join("file"), "x").unwrap();
+        let dir = File::open(&*root).unwrap();
+        let read = |name: &str| read_target(&dir, OsStr::new(name), b"sub/ln");
+        let refusal = |name: &str| match read(name).unwrap_err() {
+            Error::Refused(error) => (
+                error.code,
+                String::from_utf8(error.message).unwrap(),
+                String::from_utf8(error.next_step).unwrap(),
+            ),
+            other => panic!("not a refusal: {other:?}"),
+        };
+        let again = "run it again when nothing writes to the review folder";
+        let access = "grant read access to the review folder, then run it again; the engine does not act from a partial view";
+        assert_eq!(read("ln").unwrap(), b"a.txt");
+        // the two errors a swap gives, from the system itself
+        for (name, why) in [
+            ("gone", "No such file or directory"),
+            ("file", "Invalid argument"),
+        ] {
+            let message = format!("sub/ln changed while it was read ({why})");
+            assert_eq!(refusal(name), ("folder_changed", message, again.into()));
+        }
+        let _clear = Clear;
+        for (errno, code, phrase, why, step) in [
+            (
+                2,
+                "folder_changed",
+                "changed while it was read",
+                "No such file or directory",
+                again,
+            ),
+            (
+                22,
+                "folder_changed",
+                "changed while it was read",
+                "Invalid argument",
+                again,
+            ),
+            (
+                13,
+                "unreadable",
+                "cannot be read",
+                "Permission denied",
+                access,
+            ),
+            (
+                5,
+                "unreadable",
+                "cannot be read",
+                "Input/output error",
+                access,
+            ),
+            (
+                40,
+                "unreadable",
+                "cannot be read",
+                "Too many levels of symbolic links",
+                access,
+            ),
+            (
+                36,
+                "unreadable",
+                "cannot be read",
+                "File name too long",
+                access,
+            ),
+        ] {
+            AFTER_READLINK.with(|hook| {
+                hook.replace(Some(Box::new(move |_| {
+                    Err(io::Error::from_raw_os_error(errno))
+                })))
+            });
+            let message = format!("sub/ln {phrase} ({why})");
+            assert_eq!(refusal("ln"), (code, message, step.into()), "errno {errno}");
+        }
+    }
 
     #[test]
     fn both_walks_detect_changes_and_source_read_errors_after_open() {
