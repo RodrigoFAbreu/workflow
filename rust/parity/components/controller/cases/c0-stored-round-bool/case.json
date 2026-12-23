@@ -1,11 +1,12 @@
 {
   "id": "c0-stored-round-bool",
   "kind": "function",
-  "note": "No Rust side yet: the slice that ports the function sets rust_shim. True is not a round.",
   "function": {
     "python": "controller.review_rounds.stored_round",
     "rust_op": "review_rounds.stored_round",
-    "rust_shim": null
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
   },
   "args": [
     {
