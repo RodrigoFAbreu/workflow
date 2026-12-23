@@ -4,7 +4,7 @@
 
 use serde_json::Value as Json;
 
-use crate::value::Value;
+use workflow_pyvalue::value::Value;
 
 /// The key that marks a float: `{"__float__": "<Python repr>"}`.
 const FLOAT_KEY: &str = "__float__";
@@ -205,6 +205,7 @@ fn encode(value: &Value, out: &mut String) {
             }
             out.push('}');
         }
+        Value::Temporal(_) => unreachable!("only a TOML reader makes a date"),
     }
 }
 

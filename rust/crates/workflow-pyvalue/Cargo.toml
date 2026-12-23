@@ -1,0 +1,13 @@
+[package]
+name = "workflow-pyvalue"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "Python's JSON values and number formatting, with floats, for the Manager and the Controller"
+license-file = "LICENSE-PSF"
+
+[dependencies]
+workflow-core = { path = "../workflow-core" }
+
+[dev-dependencies]
+serde_json.workspace = true

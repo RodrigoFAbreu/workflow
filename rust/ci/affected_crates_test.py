@@ -26,8 +26,9 @@ class AffectedCratesTest(unittest.TestCase):
 
     def test_the_real_workspace_graph(self):
         self.assertEqual(DEPS["workflow-core"], {"workflow-pyast"})
-        for name in ("workflow", "workflow-manager", "workflow-controller"):
+        for name in ("workflow", "workflow-controller", "workflow-pyvalue"):
             self.assertEqual(DEPS[name], {"workflow-core"})
+        self.assertEqual(DEPS["workflow-manager"], {"workflow-core", "workflow-pyvalue"})
         self.assertEqual(DEPS["workflow-pyast"], set())
         self.assertEqual(DIRS["workflow-core"], "rust/crates/workflow-core")
 
@@ -37,7 +38,8 @@ class AffectedCratesTest(unittest.TestCase):
 
     def test_core_pulls_in_its_dependents(self):
         self.assertEqual(self.run_for("rust/crates/workflow-core/src/lib.rs")["crates"],
-                         ["workflow", "workflow-controller", "workflow-core", "workflow-manager"])
+                         ["workflow", "workflow-controller", "workflow-core", "workflow-manager",
+                          "workflow-pyvalue"])
 
     def test_pyast_pulls_in_core_and_its_dependents(self):
         # workflow-core depends on workflow-pyast (the pyast parity ops, D-017).
