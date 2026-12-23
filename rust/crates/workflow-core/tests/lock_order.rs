@@ -1,5 +1,6 @@
 //! `TestGlobalLockOrderItem372h` of `workflow_state_test.py`: the global lock order (item 372(h) of
-//! `WORKFLOW_V2_PLAN.md`), over every place of the workspace where the Rust takes a lock.
+//! `WORKFLOW_V2_PLAN.md`), over every place where the `workflow` product takes a lock, in the
+//! crates of [`CRATES`]. The other products have locks of their own, which are no part of this order.
 //!
 //! The Python test reads `workflow_state.py` with two scripts, and this one reads the Rust sources
 //! the same way, with a small tokenizer. Test code is left out, and so are the `*_ops` files (the
@@ -10,6 +11,7 @@
 //! - Graph: for each stretch of code that runs while a primitive is held, every primitive reachable
 //!   from it by calls is an edge. The edges must be exactly [`CODE_DERIVABLE`], a part of the
 //!   sixteen edges of the plan's own table, whose blocking part has no cycle.
+//! - Crates: [`CRATES`] are all the local crates `workflow` is built from, by `Cargo.lock`.
 //! - Single attempt: a publication by `link` does not block only while nothing retries it.
 //! - The checks can fail: sources changed in memory give the failure they must.
 //!
@@ -170,7 +172,41 @@ fn crates_dir() -> PathBuf {
         .to_owned()
 }
 
-/// Every product source of the workspace's crates.
+/// The local crates the `workflow` binary is built from.
+const CRATES: &[&str] = &["workflow", "workflow-core", "workflow-pyast"];
+
+/// The local crates (packages without a `source`) that `workflow` reaches in a `Cargo.lock`. A
+/// lock file does not tell a development dependency from the others, so it counts too.
+fn linked_crates(lock: &str) -> BTreeSet<String> {
+    let mut local = BTreeMap::new();
+    for package in lock.split("[[package]]").skip(1) {
+        if package.contains("\nsource = ") {
+            continue;
+        }
+        // the first quoted text is the name; each dependency is "name" or "name version"
+        let quoted = |text: &str| -> Vec<String> {
+            let words = text.split('"').skip(1).step_by(2);
+            words
+                .map(|word| word.split(' ').next().unwrap().to_owned())
+                .collect()
+        };
+        let dependencies = package.split_once("\ndependencies = [");
+        let dependencies = dependencies.map_or_else(Vec::new, |(_, list)| quoted(list));
+        local.insert(quoted(package).remove(0), dependencies);
+    }
+    let mut found = BTreeSet::new();
+    let mut queue = vec!["workflow".to_owned()];
+    while let Some(name) = queue.pop() {
+        if let Some(dependencies) = local.get(&name) {
+            if found.insert(name) {
+                queue.extend(dependencies.iter().cloned());
+            }
+        }
+    }
+    found
+}
+
+/// Every product source of [`CRATES`].
 fn sources() -> Sources {
     fn walk(dir: &Path, out: &mut Sources) {
         for entry in fs::read_dir(dir).unwrap() {
@@ -184,11 +220,8 @@ fn sources() -> Sources {
         }
     }
     let mut out = Sources::new();
-    for entry in fs::read_dir(crates_dir()).unwrap() {
-        let src = entry.unwrap().path().join("src");
-        if src.is_dir() {
-            walk(&src, &mut out);
-        }
+    for name in CRATES {
+        walk(&crates_dir().join(name).join("src"), &mut out);
     }
     out
 }
@@ -1337,6 +1370,29 @@ fn every_lock_is_declared_and_taken_in_the_global_order() {
     let analysis = Analysis::new(parse_all(&sources()));
     let failures = analysis.failures();
     assert!(failures.is_empty(), "{}", failures.join("\n"));
+}
+
+/// A new local crate of the `workflow` binary must be added to [`CRATES`], or its locks would go
+/// unread.
+#[test]
+fn every_local_crate_of_the_product_is_read() {
+    let lock = fs::read_to_string(crates_dir().join("../Cargo.lock")).unwrap();
+    let listed: BTreeSet<String> = CRATES.iter().map(|&name| name.to_owned()).collect();
+    assert_eq!(linked_crates(&lock), listed);
+    // the check sees a new one, of `workflow` or further down
+    for of in ["workflow", "workflow-core"] {
+        let entry = format!("name = \"{of}\"\nversion = \"0.0.0\"\ndependencies = [\n");
+        assert!(lock.contains(&entry));
+        let changed = lock.replace(&entry, &format!("{entry} \"workflow-new\",\n"))
+            + "\n[[package]]\nname = \"workflow-new\"\nversion = \"0.0.0\"\n";
+        let mut expected = listed.clone();
+        expected.insert("workflow-new".into());
+        assert_eq!(linked_crates(&changed), expected, "a dependency of {of}");
+    }
+    // but not a crate that only another product uses
+    let other = lock.clone()
+        + "\n[[package]]\nname = \"another-product\"\nversion = \"0.0.0\"\ndependencies = [\n \"workflow-core\",\n]\n";
+    assert_eq!(linked_crates(&other), listed);
 }
 
 /// The declared edges are the plan's sixteen, nine of them blocking, in an order without a cycle.
