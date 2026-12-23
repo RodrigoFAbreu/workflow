@@ -10,18 +10,18 @@ in its own setting, so it needs its own verdict.
 
 | Verdict | Classes | Tests | Meaning |
 |---|---:|---:|---|
-| `mirrored` | 0 | 0 | Rust tests or parity cases cover the class's scenarios (cited) |
+| `mirrored` | 3 | 14 | Rust tests or parity cases cover the class's scenarios (cited) |
 | `function-covered` | 0 | 0 | every ported function the class uses has a parity case (cited) |
 | `exempt-candidate` | 146 | 643 | it checks something the port does not replace; an exemption is the owner's decision |
-| `not-ported` | 257 | 1580 | open: its slice has not landed, or left it for later |
+| `not-ported` | 254 | 1566 | open: its slice has not landed, or left it for later |
 | Total | 403 | 2223 | 37 modules |
 
 | Module | Class | Own | Inherited | Verdict | Reason and evidence |
 |---|---|---:|---:|---|---|
 | `test_bootstrap.py` | `TestBootstrapDoesNotClobberTheRepositorysOwnFiles` | 10 | 0 | `not-ported` | not yet mirrored |
 | `test_bootstrap.py` | `TestBootstrapIsDeterministic` | 1 | 0 | `not-ported` | not yet mirrored |
-| `test_bootstrap.py` | `TestDriftDetection` | 13 | 0 | `not-ported` | not yet mirrored |
-| `test_bootstrap.py` | `TestInstallationRecord` | 3 | 0 | `not-ported` | not yet mirrored |
+| `test_bootstrap.py` | `TestDriftDetection` | 13 | 0 | `not-ported` | Installation.write is not ported yet, nor is install.py |
+| `test_bootstrap.py` | `TestInstallationRecord` | 3 | 0 | `mirrored` | the refused schema, the lossless round trip and the default provenance: the m1-record-from-*, m1-record-rewritten-* and m1-record-to-dict-* cases `rust/parity/components/manager/tools/gen_m1_cases.py`, `rust/crates/workflow-manager/src/installation.rs` |
 | `test_bootstrap.py` | `TestInstalledLayout` | 10 | 0 | `not-ported` | not yet mirrored |
 | `test_bootstrap.py` | `TestInterruptedOperationsAreRerunnable` | 3 | 0 | `not-ported` | not yet mirrored |
 | `test_bootstrap.py` | `TestManagerRootAlias` | 4 | 0 | `not-ported` | not yet mirrored |
@@ -29,12 +29,12 @@ in its own setting, so it needs its own verdict.
 | `test_bootstrap.py` | `TestPreExistingRepositoryContentIsRespected` | 5 | 0 | `not-ported` | not yet mirrored |
 | `test_bootstrap.py` | `TestRecognition` | 5 | 0 | `not-ported` | not yet mirrored |
 | `test_bootstrap.py` | `TestReleaseContentIsCheckedBeforeItIsInstalled` | 4 | 0 | `not-ported` | not yet mirrored |
-| `test_bootstrap.py` | `TestReleaseResolution` | 17 | 0 | `not-ported` | not yet mirrored |
+| `test_bootstrap.py` | `TestReleaseResolution` | 17 | 0 | `not-ported` | Installation.write is not ported yet, nor are install.py, source.py and cli.py |
 | `test_bootstrap.py` | `TestReleaseToReleaseUpdate` | 8 | 0 | `not-ported` | not yet mirrored |
-| `test_bootstrap.py` | `TestSourceRecord` | 3 | 0 | `not-ported` | not yet mirrored |
+| `test_bootstrap.py` | `TestSourceRecord` | 3 | 0 | `mirrored` | a record with and without a source is read and serialized unchanged, and a wrong source is a corrupt record: the m1-record-rewritten-* and m1-record-read-source-* cases `rust/parity/components/manager/tools/gen_m1_cases.py`, `rust/crates/workflow-manager/src/installation.rs` |
 | `test_bootstrap.py` | `TestStatusNeverClaimsCleanWithoutLooking` | 2 | 0 | `not-ported` | not yet mirrored |
 | `test_bootstrap.py` | `TestTheConformanceCiIsReleaseOwned` | 7 | 0 | `not-ported` | not yet mirrored |
-| `test_bootstrap.py` | `TestTheInstallationRecordSurvivesInterruption` | 4 | 0 | `not-ported` | not yet mirrored |
+| `test_bootstrap.py` | `TestTheInstallationRecordSurvivesInterruption` | 4 | 0 | `not-ported` | Installation.write is not ported yet |
 | `test_bootstrap.py` | `TestUninstall` | 3 | 0 | `not-ported` | not yet mirrored |
 | `test_bootstrap.py` | `TestUpdate` | 9 | 0 | `not-ported` | not yet mirrored |
 | `test_bootstrap_e2e.py` | `TestBootstrappedRepositorySatisfiesTheFrozenSuite` | 0 | 7 | `not-ported` | not yet mirrored |
@@ -241,7 +241,7 @@ in its own setting, so it needs its own verdict.
 | `test_release_metadata.py` | `TestCrossedVersionCoverage` | 7 | 0 | `not-ported` | not yet mirrored |
 | `test_release_metadata.py` | `TestMinManagerVersion` | 13 | 0 | `not-ported` | not yet mirrored |
 | `test_release_metadata.py` | `TestReportsFromTheBlock` | 10 | 0 | `not-ported` | not yet mirrored |
-| `test_release_metadata.py` | `TestTheBlockReader` | 8 | 0 | `not-ported` | not yet mirrored |
+| `test_release_metadata.py` | `TestTheBlockReader` | 8 | 0 | `mirrored` | the manager block's shapes, defaults, refusals and missing items, and the minimum version comparison: the m1-block-*, m1-missing-items-* and m1-version-ok-* cases `rust/parity/components/manager/tools/gen_m1_cases.py`, `rust/crates/workflow-manager/src/release.rs` |
 | `test_release_metadata.py` | `TestTheDeclarativeDetectors` | 3 | 0 | `not-ported` | not yet mirrored |
 | `test_release_metadata.py` | `TestTheDocs` | 2 | 0 | `not-ported` | not yet mirrored |
 | `test_release_metadata.py` | `TestTheLatestFilterKeepsTheDefault` | 5 | 0 | `not-ported` | not yet mirrored |

@@ -1,0 +1,28 @@
+# release.py and installation.py.
+
+["test_release_metadata.py::TestTheBlockReader"]
+verdict = "mirrored"
+reason = "the manager block's shapes, defaults, refusals and missing items, and the minimum version comparison: the m1-block-*, m1-missing-items-* and m1-version-ok-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m1_cases.py", "rust/crates/workflow-manager/src/release.rs"]
+
+["test_bootstrap.py::TestInstallationRecord"]
+verdict = "mirrored"
+reason = "the refused schema, the lossless round trip and the default provenance: the m1-record-from-*, m1-record-rewritten-* and m1-record-to-dict-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m1_cases.py", "rust/crates/workflow-manager/src/installation.rs"]
+
+["test_bootstrap.py::TestSourceRecord"]
+verdict = "mirrored"
+reason = "a record with and without a source is read and serialized unchanged, and a wrong source is a corrupt record: the m1-record-rewritten-* and m1-record-read-source-* cases"
+evidence = ["rust/parity/components/manager/tools/gen_m1_cases.py", "rust/crates/workflow-manager/src/installation.rs"]
+
+["test_bootstrap.py::TestTheInstallationRecordSurvivesInterruption"]
+verdict = "not-ported"
+reason = "Installation.write is not ported yet"
+
+["test_bootstrap.py::TestDriftDetection"]
+verdict = "not-ported"
+reason = "Installation.write is not ported yet, nor is install.py"
+
+["test_bootstrap.py::TestReleaseResolution"]
+verdict = "not-ported"
+reason = "Installation.write is not ported yet, nor are install.py, source.py and cli.py"
