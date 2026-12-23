@@ -228,6 +228,29 @@ candidate, the tip of the PR branch after merging `origin/main` into it. Main
 pushes, schedules and `force_full` and `bytecode_proof` dispatches retain
 their existing parity selection.
 
+Amendment (owner, 2026-12-23; wording agreed by both lanes): a full live run
+is no longer required for every merge. Every pull request that runs Rust parity
+checks Rust against all recordings and runs live the cases whose own directory
+changed. A full live run on the integrated candidate is needed before a merge
+only when:
+
+1. `parity.py changed <main> <candidate>` prints `all`, or selects a case that
+   the pull request did not run live;
+2. the Python reference, the interpreter, the runner image setting, `ci.yml`,
+   `rust.yml` or `affected_crates.py` changes; a new Python reference also
+   regenerates the affected recordings;
+3. a release or a switchover is due. That one is a full run on `main`.
+
+The weekly full run on `main` stays. After each merge, the push to `main` keeps
+its selection: everything runs live unless stamps and fingerprint match. If
+parity fails in a `main` push, nothing else merges until the cause is known and
+fixed, or shown to be unrelated to parity. A red or unavailable `main` audit
+still sends pull requests back to the full live corpus.
+
+Reason: Python is frozen, so a live run before the merge mostly repeats known
+results. Accepted risk: a changed host tool or a flaky case may show after the
+merge instead of before it.
+
 ## Notes
 
 - `DIV-NONUTF8-PATH-STR` (the plain `str()` form of a message with a non-UTF-8 path byte; `repr` is exact) is pinned by the unit test `non_utf8_path_bytes_show_as_surrogateescape` until the harness can pass raw-byte arguments; it becomes a parity case then.
@@ -260,7 +283,7 @@ their existing parity selection.
 
 ## D-028: one shared full run for #473, #474 and #475, DECIDED (owner, 2026-12-23)
 
-- Outcome: the three stacked pull requests are verified by one full live run on the top of the stack, after `main` is merged into it, and then merge in order. This is the only exception to D-024's one full run per merge. Another one needs the owner.
+- Outcome: the three stacked pull requests are verified by one full live run on the top of the stack, after `main` is merged into it, and then merge in order. They change the shared harness, so D-024 as amended still requires a full run; this entry lets the three share it. Another exception needs the owner.
 
 ## D-029: shadowing starts after the Controller port, DECIDED (owner, 2026-12-23)
 
@@ -277,8 +300,8 @@ their existing parity selection.
 
 ## D-031: scope and dependencies of the Manager and Controller ports, DECIDED (owner, 2026-12-23)
 
-- HTTPS: Rust uses a Rust HTTPS library, not `curl`, because the owner chose the more robust option over the cheaper one. It trusts the system's certificate store, as Python does by default. The lanes compare the candidates; the owner approves the exact crates before any is added. The `workflow` binary does not depend on them.
-- Parity runs: once each component has its own corpus, a pull request that changes only the Manager or only the Controller skips the live Python rerun of the Workflow corpus. The changed component's own corpus still runs live, and Rust is still checked against every recorded result. A change to `workflow-core` or to the shared harness, and the weekly audit on `main`, still run everything. Until that harness change merges, D-024 applies in full.
+- HTTPS: Rust uses a Rust HTTPS library, not `curl`, because the owner chose the more robust option over the cheaper one. It trusts the system's certificate store, as Python does by default. The owner approved `ureq` 3.6.0, `rustls` 0.23.49, `aws-lc-rs` 1.20.0 and `rustls-native-certs` 0.8.5 with their dependencies: 27 new crates in the Linux build. Another new crate needs the owner again. A build needs a C compiler, and a security fix in these crates needs a release of ours. The `workflow` binary does not depend on them.
+- Parity runs: each component gets its own corpus. D-024 as amended decides for each corpus whether a full live run is needed. Rust is still checked against every recorded result, in every corpus. The weekly run on `main` covers all of them. This starts when that harness change merges.
 - Dropped requirement: the Controller's legacy mode, which serves only Workflow 2.5.1 and 2.6.0, is not ported. The Rust Controller refuses those releases by name. The owner's condition is that no repository in use depends on them: none of the active repositories checked on 2026-12-23 does. The check is repeated before the Controller's cutover.
 - Not decided here: switchovers, releases, Rust acting on a real repository, and whether the Manager's `package build` is ported.
 
