@@ -124,6 +124,5 @@ error.
 - The parity `changed` selection runs `both` over the cases whose Python argv names
   `{PARITY}/tools/steps/` when a file under `tools/steps/` changes (the live Python side of every
   step case); the rest of `tools/` stays analysis tools that select nothing.
-- A1's unknown first word and its help stay as they were (the ten `wcli-top-*` cases unchanged):
-  `workflow bogus` is A1's text usage error, and the help lists the pass-through words.
-  `WORKFLOW_CLI.md` records this.
+- An unknown first word remains a text usage error. Help lists all dispatched words;
+  `WORKFLOW_CLI.md` records the current output.

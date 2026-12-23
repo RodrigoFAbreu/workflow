@@ -65,13 +65,67 @@ class CodecTest(unittest.TestCase):
                     stored.decode("utf-8")
 
     def test_safe_names_stay_plain_and_encoded_ones_carry_the_mark(self):
-        for name in (b"ok", b"a%b", b"100%", b"README.md", b".gitignore"):
+        for name in (b"ok", b"a%b", b"100%", b"README.md", b".gitignore", b"gitattributes", b".gitattributes2"):
             self.assertEqual(parity.encode_component(name), name)
         self.assertEqual(parity.encode_component(b'q"uote.txt'), b"%%q%22uote.txt")
         self.assertEqual(parity.encode_component(b"plan.md "), b"%%plan.md%20")
         self.assertEqual(parity.encode_component(b"con.txt"), b"%%%63on.txt")
         self.assertEqual(parity.encode_component(b"%%x"), b"%%%25%25x")  # a plain name never looks encoded
         self.assertEqual(parity.encode_component(b"\xff"), b"%%%FF")
+
+    def test_attributes_names_round_trip(self):
+        for path in (b".gitattributes", b".GITATTRIBUTES", b"a/.gitattributes/b",
+                     b"gitattributes", b".gitattributes2", b".gitignore"):
+            stored = parity.stored_paths([path])[path]
+            self.assertEqual(b"/".join(parity.decode_component(c) for c in stored.split(b"/")), path)
+            if b".gitattributes" in path.lower().split(b"/"):
+                self.assertIn(b"%%%2E", stored)
+            else:
+                self.assertEqual(stored, path)
+        self.assertEqual(parity.encode_component(b".gitattributes"), b"%%%2Egitattributes")
+
+    def test_attributes_path_guard_is_limited_to_cases(self):
+        inside = b"rust/parity/cases/c/input/.GitAttributes"
+        component = b"rust/parity/components/x/cases/c/input/.gitattributes"
+        outside = [b"rust/parity/.gitattributes", b"rust/parity/components/x/.gitattributes",
+                   b"rust/parity/components/x/fixtures/cases/c/input/.gitattributes"]
+        self.assertEqual(parity.portable_problems([inside, component, *outside], 0),
+                         {"git-attributes": [inside, component]})
+
+    @unittest.skipUnless(shutil.which("git"), "git is required")
+    def test_recorded_attributes_do_not_rewrite_siblings_in_git(self):
+        files = {b".gitattributes": b"* text eol=lf\n", b"sibling": b"one\r\ntwo\r\n"}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for encoded in (False, True):
+                repo = root / str(encoded)
+                repo.mkdir()
+                def git(*args):
+                    return subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True)
+                git("init", "-q")
+                git("config", "user.name", "Test")
+                git("config", "user.email", "test@example.com")
+                tree = repo / "recorded"
+                if encoded:
+                    parity.store_tree(tree, files)
+                else:
+                    tree.mkdir()
+                    for name, data in files.items():
+                        (tree / os.fsdecode(name)).write_bytes(data)
+                git("add", ".")
+                git("commit", "-qm", "record")
+                clone = root / (str(encoded) + "-clone")
+                subprocess.run(["git", "clone", "-q", "--no-local", str(repo), str(clone)],
+                               check=True, capture_output=True)
+                actual = (clone / "recorded" / "sibling").read_bytes()
+                if encoded:
+                    self.assertEqual(actual, files[b"sibling"])
+                    out = root / "materialised"
+                    parity.materialise_tree(clone / "recorded", out)
+                    self.assertEqual((out / ".gitattributes").read_bytes(), files[b".gitattributes"])
+                else:
+                    self.assertNotEqual(actual, files[b"sibling"])
+                    self.assertEqual(actual, b"one\ntwo\n")
 
     def test_siblings_that_differ_only_in_case_or_normalization_are_stored_apart(self):
         nfc, nfd = "\u00e9.txt", "e\u0301.txt"
@@ -163,12 +217,14 @@ class GuardTest(unittest.TestCase):
         trees = {}
         for p in tracked():
             parts = p.split(b"/")
-            if parts[:3] != [b"rust", b"parity", b"cases"] or len(parts) < 6:
+            top = 4 if parts[2:3] == [b"components"] else 2  # rust/parity/, or a component's folder
+            if parts[:2] != [b"rust", b"parity"] or parts[top:top + 1] != [b"cases"] or len(parts) < top + 4:
                 continue
-            if parts[4] == b"input":
-                root = 5
-            elif parts[4].startswith(b"expected") and parts[5] == b"files" and len(parts) > 6:
-                root = 6
+            tree = top + 2
+            if parts[tree] == b"input":
+                root = tree + 1
+            elif parts[tree].startswith(b"expected") and parts[tree + 1] == b"files" and len(parts) > tree + 2:
+                root = tree + 2
             else:
                 continue
             trees.setdefault(b"/".join(parts[:root]), []).append(b"/".join(parts[root:]))

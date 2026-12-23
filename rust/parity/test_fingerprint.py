@@ -19,7 +19,7 @@ REQUIRED_INPUTS = {
     "harness_and_gate": (
         "rust/parity/fingerprint.py", "rust/parity/recordings.py",
         "rust/parity/parity_ci.py", "rust/parity/stamp_recordings.py", "rust/parity/actions_runs.py",
-        "rust/parity/oracle.py", "rust/parity/oracle.json",
+        "rust/parity/oracle.py", "rust/parity/components.py", "rust/parity/oracle.json",
         "rust/parity/shard-costs.json", "rust/ci/affected_crates.py",
         ".github/workflows/rust.yml", ".github/workflows/ci.yml",
     ),

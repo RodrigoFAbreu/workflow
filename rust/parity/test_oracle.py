@@ -9,6 +9,8 @@ import tarfile
 import contextlib
 import tempfile
 import unittest
+import warnings
+import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
@@ -347,3 +349,162 @@ class PublishedOracleTest(unittest.TestCase):
         scripts = oracle.ensure()
         self.assertEqual(oracle.scripts_digest(installed, ignore_bytecode=True),
                          oracle.scripts_digest(scripts))
+
+
+class WheelTest(unittest.TestCase):
+    """The pin and the extraction of a component's published wheel."""
+
+    NAME = "tool-1.2.3-py3-none-any.whl"
+
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.assets, self.cache = self.root / "assets", self.root / "cache"
+        self.assets.mkdir()
+        self.wheel = self.assets / self.NAME
+        self.pin_path = self.root / "oracle.json"
+
+    def build(self, *members):
+        """Write the wheel; a member is (name or ZipInfo, data)."""
+        with warnings.catch_warnings(), zipfile.ZipFile(self.wheel, "w", zipfile.ZIP_DEFLATED) as out:
+            warnings.simplefilter("ignore")  # duplicate names
+            for name, data in members:
+                out.writestr(name, data)
+
+    def extract(self):
+        tree = Path(tempfile.mkdtemp(dir=self.root)) / "stage/tree"
+        oracle.extract_wheel(self.wheel, tree)
+        return tree
+
+    def pin(self, **changes):
+        sums = self.assets / "SHA256SUMS"
+        sums.write_text(f"{oracle.file_digest(self.wheel)}  {self.NAME}\n{'0' * 64}  tool-1.2.3.tar.gz\n")
+        pin = {"kind": "wheel", "repository": "owner/tool", "tag": "v1.2.3",
+               "assets": {p.name: oracle.file_digest(p) for p in (self.wheel, sums)},
+               "tree_sha256": oracle.scripts_digest(self.extract()), **changes}
+        self.pin_path.write_text(json.dumps(pin))
+        return pin
+
+    def ensure(self, **source):
+        with contextlib.redirect_stderr(io.StringIO()) as self.stderr:
+            return oracle.ensure(pin_path=self.pin_path, cache=self.cache, **source)
+
+    @staticmethod
+    def info(name, mode=0o100644, **fields):
+        info = zipfile.ZipInfo(name)
+        info.external_attr = mode << 16
+        for key, value in fields.items():
+            setattr(info, key, value)
+        return info
+
+    def test_whole_wheel_is_extracted_verified_and_reused(self):
+        self.build((self.info("tool/", 0o040755), ""), ("tool/__init__.py", "x = 1\n"),
+                   (self.info("tool/run", 0o100755), "#!\n"), ("tool-1.2.3.dist-info/RECORD", "r"))
+        self.pin()
+        tree = self.ensure(from_dir=self.assets)
+        self.assertEqual(sorted(p.relative_to(tree).as_posix() for p in tree.rglob("*") if p.is_file()),
+                         ["tool-1.2.3.dist-info/RECORD", "tool/__init__.py", "tool/run"])
+        self.assertTrue(os.access(tree / "tool/run", os.X_OK))
+        self.assertFalse(os.access(tree / "tool/__init__.py", os.X_OK))
+        with patch.object(oracle, "fetch_asset", side_effect=AssertionError("unexpected download")):
+            self.assertEqual(self.ensure(), tree)
+        (tree / "tool/__init__.py").write_text("tampered")
+        self.assertEqual(self.ensure(from_dir=self.assets), tree)
+        self.assertIn("evicting bad cache entry", self.stderr.getvalue())
+        self.assertEqual((tree / "tool/__init__.py").read_text(), "x = 1\n")
+
+    def test_unsafe_members_write_nothing_outside(self):
+        for name in ("../evil", "a/../../evil", "/evil", "a//evil", "./evil", "a/./evil", "..\\evil", "a\\b",
+                     "C:\\evil", "a/..", "/", ""):
+            with self.subTest(name=name):
+                self.build(("ok.py", "x"), (self.info(name), "x"))
+                before = sorted(self.root.rglob("evil"))
+                with self.assertRaisesRegex(ValueError, "unsafe member|unsupported member"):
+                    self.extract()
+                self.assertEqual(sorted(self.root.rglob("evil")), before)
+
+    def test_nul_in_a_name_is_refused(self):
+        self.build(("ok.pyXevil", "x"))
+        self.wheel.write_bytes(self.wheel.read_bytes().replace(b"ok.pyXevil", b"ok.py\0evil"))
+        with self.assertRaisesRegex(ValueError, "unsafe member"):
+            self.extract()
+
+    def test_only_plain_files_and_directories(self):
+        for info in (self.info("link", 0o120777), self.info("fifo", 0o010644), self.info("dev", 0o020644),
+                     self.info("dir-as-file", 0o040755), self.info("file-as-dir/", 0o100644),
+                     self.info("lzma", compress_type=zipfile.ZIP_LZMA)):
+            with self.subTest(info.filename):
+                self.build((info, "" if info.is_dir() else "target"))
+                with self.assertRaisesRegex(ValueError, "unsupported member"):
+                    self.extract()
+
+    def test_encrypted_member_is_refused(self):
+        self.build(("secret", "x"))
+        data = bytearray(self.wheel.read_bytes())
+        data[data.index(b"PK\x01\x02") + 8] |= 1  # the central directory's flag bits
+        self.wheel.write_bytes(data)
+        with self.assertRaisesRegex(ValueError, "unsupported member"):
+            self.extract()
+
+    def test_duplicates_and_file_directory_conflicts(self):
+        for members in ((("a", "1"), ("a", "2")), (("a", "1"), ("a/b", "2")), (("a/b", "2"), ("a", "1")),
+                        (("a", "1"), ("a/", ""))):
+            with self.subTest(members=members):
+                self.build(*members)
+                with self.assertRaisesRegex(ValueError, "duplicate member"):
+                    self.extract()
+
+    def test_total_size_is_capped_whatever_the_wheel_declares(self):
+        self.build(("a", "x" * 60), ("b", "x" * 60))
+        with patch.object(oracle, "MAX_TREE_BYTES", 100), self.assertRaisesRegex(ValueError, "more than 100 bytes"):
+            self.extract()
+        # A size that lies: the central directory declares one byte for each.
+        data = bytearray(self.wheel.read_bytes())
+        at = 0
+        while (at := data.find(b"PK\x01\x02", at)) >= 0:
+            data[at + 24:at + 28] = (1).to_bytes(4, "little")
+            at += 4
+        self.wheel.write_bytes(data)
+        with patch.object(oracle, "MAX_TREE_BYTES", 100), self.assertRaises(ValueError):
+            self.extract()
+
+    def test_damaged_wheel_is_a_plain_error(self):
+        self.build(("a", "x" * 1000))
+        data = bytearray(self.wheel.read_bytes())
+        data[len("PK..") + 30] ^= 0xFF
+        for damaged in (b"not a zip", bytes(data)):
+            self.wheel.write_bytes(damaged)
+            with self.assertRaisesRegex(ValueError, "unreadable wheel"):
+                self.extract()
+
+    def test_mismatches_publish_no_cache_entry(self):
+        self.build(("a.py", "x"))
+        pin = self.pin(tree_sha256="0" * 64)
+        with self.assertRaisesRegex(ValueError, "tree SHA-256 mismatch"):
+            self.ensure(from_dir=self.assets)
+        sums = self.assets / "SHA256SUMS"
+        for text in ("", f"{'0' * 64}  {self.NAME}\n", sums.read_text() * 2):
+            sums.write_text(text)
+            pin["assets"]["SHA256SUMS"] = oracle.file_digest(sums)
+            self.pin_path.write_text(json.dumps(pin))
+            with self.assertRaisesRegex(ValueError, "entries differ from the oracle pin"):
+                self.ensure(from_dir=self.assets)
+        self.wheel.write_bytes(self.wheel.read_bytes() + b"x")
+        with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+            self.ensure(from_dir=self.assets)
+        self.assertEqual(list(self.cache.iterdir()), [])
+
+    def test_invalid_pins(self):
+        self.build(("a.py", "x"))
+        good = self.pin()
+        self.assertEqual(oracle.read_pin(self.pin_path).releases, "https://github.com/owner/tool/releases/download")
+        digest = "0" * 64
+        for changes in ({"kind": "sdist"}, {"repository": "owner"}, {"repository": "owner/../x"},
+                        {"repository": "owner/.."}, {"tag": "1.2.3"}, {"tag": "v1.2.3/.."}, {"extra": 1},
+                        {"tree_sha256": "x"}, {"assets": []}, {"assets": {"SHA256SUMS": digest}},
+                        {"assets": {"SHA256SUMS": digest, "../tool-1.2.3-py3-none-any.whl": digest}},
+                        {"assets": {"SHA256SUMS": digest, "tool-1.2.4-py3-none-any.whl": digest}},
+                        {"assets": {**good["assets"], self.NAME: "x"}}):
+            with self.subTest(changes=changes):
+                self.pin_path.write_text(json.dumps({**good, **changes}))
+                with self.assertRaisesRegex(ValueError, "invalid wheel"):
+                    oracle.read_pin(self.pin_path)

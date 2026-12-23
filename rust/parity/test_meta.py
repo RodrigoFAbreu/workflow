@@ -9,9 +9,10 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import components  # noqa: E402
 import parity  # noqa: E402
 
-CASES = Path(__file__).resolve().parent / "cases"
+CORPORA = [component.cases for component in components.discover().values()]
 
 # Deny rule: a committed case file must not hold a path that only exists on one
 # machine. /tmp/ is deliberately NOT denied: recorded outputs legitimately hold
@@ -28,7 +29,7 @@ def case_dir(path):
     for d in path.parents:
         if (d / "case.json").is_file():
             return d
-        if d == CASES:
+        if d in CORPORA:
             break
     return None
 
@@ -98,7 +99,7 @@ class NoLocalPathsTest(unittest.TestCase):
         return hits
 
     def test_cases_hold_no_machine_specific_paths(self):
-        hits = self.scan(CASES)
+        hits = [hit for cases in CORPORA for hit in self.scan(cases)]
         self.assertEqual(hits, [], "machine-specific absolute paths in committed cases (%s):\n%s"
                          % (FIX, "\n".join(hits[:20])))
 
