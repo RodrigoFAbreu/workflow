@@ -1,0 +1,16 @@
+{
+  "id": "m1-record-serialize-empty-source",
+  "kind": "function",
+  "function": {
+    "python": "manager_wrappers.installation_serialize",
+    "rust_op": "installation.serialize",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "source": {}
+    }
+  ]
+}

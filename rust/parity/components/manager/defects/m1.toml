@@ -1,0 +1,33 @@
+# Differences between the Manager's release.py and installation.py and their port
+# (rust/parity/README.md, "Defect register").
+
+[[defect]]
+id = "DIV-LONE-SURROGATE"
+kind = "divergence"
+description = "A manifest or an installation record that holds a lone surrogate, such as the escape \\ud800, is refused at read with a ValueError (D-006). Python reads it and fails only when it writes or prints the text. No Manager writes one."
+link = ""
+cases = [
+  "m1-manifest-lone-surrogate",
+  "m1-release-manifest-lone-surrogate",
+  "m1-record-read-lone-surrogate",
+]
+
+[[defect]]
+id = "DIV-NESTING"
+kind = "divergence"
+description = "A manifest or an installation record that nests deeper than 1,000 levels is refused with a ValueError (D-011). Python reads it up to a depth that depends on the size of its stack."
+link = ""
+cases = [
+  "m1-manifest-deep",
+  "m1-release-manifest-deep",
+  "m1-record-read-deep",
+]
+
+[[defect]]
+id = "DIV-NONSTR-KEYS"
+kind = "divergence"
+description = "A record's managed, generated or merged map given as a list of pairs whose key is a number, a boolean or null is refused with a ValueError (D-007). Python makes a dict with that key. The Manager writes these maps as objects, so only an edited record has one."
+link = ""
+cases = [
+  "m1-record-rewritten-number-key",
+]

@@ -1,0 +1,16 @@
+{
+  "id": "m1-missing-items-all",
+  "kind": "function",
+  "function": {
+    "python": "manager_wrappers.manager_missing_items",
+    "rust_op": "release.missing_items",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1
+    }
+  ]
+}

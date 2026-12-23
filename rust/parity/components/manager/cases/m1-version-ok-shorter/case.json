@@ -1,0 +1,15 @@
+{
+  "id": "m1-version-ok-shorter",
+  "kind": "function",
+  "function": {
+    "python": "workflow_manager.release.manager_version_ok",
+    "rust_op": "release.manager_version_ok",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "1.2.0",
+    "1.2"
+  ]
+}

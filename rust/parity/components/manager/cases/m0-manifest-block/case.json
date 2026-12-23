@@ -1,11 +1,12 @@
 {
   "id": "m0-manifest-block",
   "kind": "function",
-  "note": "No Rust side yet: the slice that ports the function sets rust_shim.",
   "function": {
     "python": "manager_wrappers.parse_manifest_manager",
     "rust_op": "release.parse_manifest_manager",
-    "rust_shim": null
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
   },
   "args": [
     "{\"manager\": {\"schema_version\": 1, \"min_manager_version\": \"1.13.0\", \"downgrade_boundary\": {\"posture\": \"p\", \"signals\": [{\"name\": \"a-key\", \"label\": \"l\", \"detect\": {\"kind\": \"state-value\", \"key\": \"k\", \"value\": 2}}]}}}"

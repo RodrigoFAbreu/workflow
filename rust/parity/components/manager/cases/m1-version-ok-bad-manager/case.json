@@ -1,0 +1,15 @@
+{
+  "id": "m1-version-ok-bad-manager",
+  "kind": "function",
+  "function": {
+    "python": "workflow_manager.release.manager_version_ok",
+    "rust_op": "release.manager_version_ok",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "9.0.0",
+    "1.0+local"
+  ]
+}

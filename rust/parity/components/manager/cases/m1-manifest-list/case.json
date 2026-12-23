@@ -1,0 +1,14 @@
+{
+  "id": "m1-manifest-list",
+  "kind": "function",
+  "function": {
+    "python": "manager_wrappers.parse_manifest_manager",
+    "rust_op": "release.parse_manifest_manager",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "[]"
+  ]
+}

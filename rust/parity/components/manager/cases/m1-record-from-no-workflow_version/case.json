@@ -1,0 +1,46 @@
+{
+  "id": "m1-record-from-no-workflow_version",
+  "kind": "function",
+  "function": {
+    "python": "workflow_manager.installation.Installation.from_dict",
+    "rust_op": "installation.from_dict",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "profile": "full",
+      "upstream": {
+        "tag": "v7"
+      },
+      "provenance": {
+        "origin": "authored"
+      },
+      "source": {
+        "kind": "local"
+      },
+      "installed_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-02T00:00:00Z",
+      "managed": {
+        "b": {
+          "sha256": "x",
+          "executable": false
+        },
+        "a": {}
+      },
+      "generated": {
+        "c": {
+          "sha256": "y",
+          "source": "template"
+        }
+      },
+      "merged": {
+        ".gitignore": {
+          "action": "created"
+        }
+      }
+    }
+  ]
+}

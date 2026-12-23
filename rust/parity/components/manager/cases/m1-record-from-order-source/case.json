@@ -1,0 +1,18 @@
+{
+  "id": "m1-record-from-order-source",
+  "kind": "function",
+  "function": {
+    "python": "workflow_manager.installation.Installation.from_dict",
+    "rust_op": "installation.from_dict",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "schema_version": 1,
+      "source": 1,
+      "workflow_version": []
+    }
+  ]
+}

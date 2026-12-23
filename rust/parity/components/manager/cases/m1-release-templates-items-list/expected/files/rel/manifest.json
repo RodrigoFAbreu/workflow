@@ -1,0 +1,52 @@
+{
+ "workflow_version": "7.0.1",
+ "upstream": {
+  "tag": "v7",
+  "n": [
+   1,
+   2.5
+  ]
+ },
+ "artifacts": [
+  {
+   "target_path": "a.md",
+   "location": "payload/a.md",
+   "category": "distribution",
+   "sha256": "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7",
+   "size": 2,
+   "executable": false
+  },
+  {
+   "target_path": "run.sh",
+   "location": "payload/run.sh",
+   "category": "distribution",
+   "sha256": "a8076d3d28d21e02012b20eaf7dbf75409a6277134439025f282e368e3305abf",
+   "size": 10,
+   "executable": true
+  },
+  {
+   "target_path": "test.py",
+   "location": "payload/test.py",
+   "category": "conformance",
+   "sha256": "9f56e761d79bfdb34304a012586cb04d16b435ef6130091a97702e559260a2f2",
+   "size": 5,
+   "executable": false
+  },
+  {
+   "target_path": "host.md",
+   "location": "fixtures/host.md",
+   "category": "host-evidence",
+   "sha256": "91ee5e9f42ba3d34e414443b36a27b797a56a47aad6bb1e4c1769e69c77ce0ca",
+   "size": 2,
+   "executable": false
+  }
+ ],
+ "templates": [
+  [
+   1
+  ]
+ ],
+ "manager": {
+  "schema_version": 1
+ }
+}

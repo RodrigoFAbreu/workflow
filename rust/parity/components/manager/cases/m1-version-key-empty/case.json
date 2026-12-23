@@ -1,0 +1,14 @@
+{
+  "id": "m1-version-key-empty",
+  "kind": "function",
+  "function": {
+    "python": "workflow_manager.release._version_key",
+    "rust_op": "release.version_key",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    ""
+  ]
+}
