@@ -1,0 +1,67 @@
+{
+  "id": "g2-copy-symlinked-directory",
+  "kind": "cli",
+  "argv": {
+    "python": [
+      "sh",
+      "-c",
+      "mkdir ../outside-fixture && printf 'outside fixture data\\n' > ../outside-fixture/f && rm -r sub && ln -s ../outside-fixture sub && ln -s ../outside-fixture dirlink && echo /sub >> .git/info/exclude && exec \"$@\"",
+      "sh",
+      "{PYTHON}",
+      "{PARITY}/adapters/g2/fixture.py",
+      "python",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "-",
+      "{{sha:base}}",
+      "implementation"
+    ],
+    "rust": [
+      "sh",
+      "-c",
+      "mkdir ../outside-fixture && printf 'outside fixture data\\n' > ../outside-fixture/f && rm -r sub && ln -s ../outside-fixture sub && ln -s ../outside-fixture dirlink && echo /sub >> .git/info/exclude && exec \"$@\"",
+      "sh",
+      "{PYTHON}",
+      "{PARITY}/adapters/g2/fixture.py",
+      "rust",
+      "{WF}/scripts/prepare-ai-review.sh",
+      "{RUST_TARGET}/workflow",
+      "{{sha:base}}",
+      "implementation"
+    ]
+  },
+  "cwd_tree": true,
+  "repo": {
+    "commits": [
+      {
+        "id": "base",
+        "message": "base",
+        "files": {
+          ".gitignore": "/.ai-review/\n",
+          "kept.md": "kept\n",
+          "glob/x.md": "glob target\n"
+        }
+      },
+      {
+        "id": "tip",
+        "message": "tip",
+        "files": {
+          "sub/f": "tracked\n"
+        }
+      }
+    ],
+    "untracked": {
+      "glob/[x].md": "untracked glob name\n"
+    }
+  },
+  "env": {
+    "PARITY_G2_FAULT": "archive",
+    "PARITY_G2_ASSUME_UNCHANGED": "1"
+  },
+  "description": "a changed tracked file below a symlinked directory that leaves the repository is not copied",
+  "normalize": [
+    {
+      "name": "utc-now",
+      "where": "file:.ai-review/current/CHANGED_FILES.txt:re:^generated:"
+    }
+  ]
+}

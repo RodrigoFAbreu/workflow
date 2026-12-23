@@ -1,0 +1,714 @@
+== the early anchors check
+$ workflow plan route --work-item milestone-9 --work-item-type product --work-item-kind product --plan-path docs/milestones/milestone-9-plan.md --registry-path docs/ai-workflow/registry/milestone-9-registry.json --mapping-path docs/ai-workflow/requirements/milestone-9-mapping.json --plan-revision 1 --base-commit 3bb3a461eb44ccba92c317392df2284564f1f887
+{
+  "active_work_item_id": "milestone-9",
+  "commit": null,
+  "created": true,
+  "governing_workflow_version": "2.2",
+  "ok": true,
+  "phase": "PLANNING",
+  "plan_revision": 1,
+  "result": "routed",
+  "state_changed": true,
+  "state_revision": 1,
+  "step": "plan route",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ workflow plan sync-registry --work-item milestone-9 --checkpoints-file .ai-review/checkpoints.json --requirements-file .ai-review/requirements.json --plan-revision 1 --artifacts write
+exit 0
+$ workflow plan publish --work-item milestone-9 --plan-revision 1
+{
+  "commit": null,
+  "message": "milestone-9 plan revision 1: CP1 has no well-formed anchor pair in the plan document being approved -- every registry checkpoint id must have at least one -- give every registry checkpoint an id of the shape `CP<digits>[A-Z]?` and a well-formed `<!-- CPn -->` ... `<!-- /CPn -->` pair around its section of the plan document, then run the command again",
+  "ok": false,
+  "refusal": "AmendmentAnchorCoverageError",
+  "state_changed": false,
+  "step": "plan publish"
+}
+stderr: error: AmendmentAnchorCoverageError: milestone-9 plan revision 1: CP1 has no well-formed anchor pair in the plan document being approved -- every registry checkpoint id must have at least one -- give every registry checkpoint an id of the shape `CP<digits>[A-Z]?` and a well-formed `<!-- CPn -->` ... `<!-- /CPn -->` pair around its section of the plan document, then run the command again
+exit 3
+$ workflow plan publish --work-item milestone-9 --plan-revision 1
+{
+  "advisories": {
+    "plan_files": "warning: CP1 names no files, so its paths are not checked",
+    "plan_size": null
+  },
+  "commit": null,
+  "ok": true,
+  "phase": "PLANNING",
+  "plan_revision": 1,
+  "record": {
+    "at": "2026-12-12T00:00:00Z",
+    "bound": null,
+    "consumed": null,
+    "published": {
+      "plan_revision": 1,
+      "review_content_id": "34eeecb3c6d84dc4231adef5e040d8082621f681957476d86764d807e1745bba"
+    },
+    "status": "PUBLISHED"
+  },
+  "result": "published",
+  "review_content_id": "34eeecb3c6d84dc4231adef5e040d8082621f681957476d86764d807e1745bba",
+  "state_changed": true,
+  "step": "plan publish",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ workflow bundle inputs-context --stage plan --work-item milestone-9
+{
+  "commit": null,
+  "gate": {
+    "automatic": false,
+    "gate": "plan_approval",
+    "requires_distinct": false
+  },
+  "head": "3bb3a461eb44ccba92c317392df2284564f1f887",
+  "inputs_dir": ".ai-review/milestone-9/plan-inputs",
+  "ok": true,
+  "plan_revision": 1,
+  "result": "context",
+  "review_content_id": "df37dd98345bb1be9ca1f76b386dfde6ad75d7b6ffb3fae59e0f920f499c926a",
+  "stage": "plan",
+  "state_changed": false,
+  "step": "bundle inputs-context",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ prepare-ai-review plan milestone-9
+=== derived plan-stage document (WFR-67) ===
+work_item_id: milestone-9
+error: AmendmentAnchorCoverageError: milestone-9 plan revision 1: CP1 has no well-formed anchor pair in the plan document being approved -- every registry checkpoint id must have at least one -- give every registry checkpoint an id of the shape `CP<digits>[A-Z]?` and a well-formed `<!-- CPn -->` ... `<!-- /CPn -->` pair around its section of the plan document, then run the command again
+exit 1
+-- refused by the generator
+type: product phase: PLANNING plan_revision: 1 implementation_revision: None
+last commit: base: repository before this work item
+files: ['.gitignore', 'app/src/main/kotlin/Existing.kt', 'docs/ACTIVE_MILESTONE.md', 'docs/ROADMAP.md', 'docs/ai-workflow/GATE_POLICY.json', 'docs/ai-workflow/WORKFLOW_CONFIG.json', 'docs/ai-workflow/WORKFLOW_STATE.json']
+$ workflow bundle inputs-context --stage plan --work-item milestone-9
+{
+  "commit": null,
+  "gate": {
+    "automatic": false,
+    "gate": "plan_approval",
+    "requires_distinct": false
+  },
+  "head": "3bb3a461eb44ccba92c317392df2284564f1f887",
+  "inputs_dir": ".ai-review/milestone-9/plan-inputs",
+  "ok": true,
+  "plan_revision": 1,
+  "result": "context",
+  "review_content_id": "34eeecb3c6d84dc4231adef5e040d8082621f681957476d86764d807e1745bba",
+  "stage": "plan",
+  "state_changed": false,
+  "step": "bundle inputs-context",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ prepare-ai-review plan milestone-9
+=== derived plan-stage document (WFR-67) ===
+work_item_id: milestone-9
+=== wrote MANIFEST.md (stage: plan) ===
+work_item_id: milestone-9
+review_content_id (write -> recompute -> equal): 34eeecb3c6d84dc4231adef5e040d8082621f681957476d86764d807e1745bba
+bundle_id (write -> recompute -> equal): b60ebc17ea5b1c66edc2a5198dfbf180456c5499cccef14bc9ed7988b11f015f
+Bundle ready:
+  stage:        plan
+  work_item_id: milestone-9
+  branch:       main
+  base:         3bb3a461eb44ccba92c317392df2284564f1f887
+  head:         3bb3a461eb44ccba92c317392df2284564f1f887
+  bundle:       .ai-review/milestone-9/current
+  archive:      .ai-review/milestone-9/review-bundle.tar.gz
+exit 0
+$ workflow plan bind --work-item milestone-9
+{
+  "binding": {
+    "bundle_id": "b60ebc17ea5b1c66edc2a5198dfbf180456c5499cccef14bc9ed7988b11f015f",
+    "plan_revision": 1,
+    "review_content_id": "34eeecb3c6d84dc4231adef5e040d8082621f681957476d86764d807e1745bba"
+  },
+  "commit": null,
+  "current_bundle_id": "b60ebc17ea5b1c66edc2a5198dfbf180456c5499cccef14bc9ed7988b11f015f",
+  "ok": true,
+  "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+  "result": "bound",
+  "state_changed": true,
+  "step": "plan bind",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+-- bound
+type: product phase: AWAITING_LOCAL_PLAN_REVIEW plan_revision: 1 implementation_revision: None
+last commit: base: repository before this work item
+files: ['.gitignore', 'app/src/main/kotlin/Existing.kt', 'docs/ACTIVE_MILESTONE.md', 'docs/ROADMAP.md', 'docs/ai-workflow/GATE_POLICY.json', 'docs/ai-workflow/WORKFLOW_CONFIG.json', 'docs/ai-workflow/WORKFLOW_STATE.json']
+== revision 2 after a local REVISE
+$ workflow review record-local --work-item milestone-9 --stage plan --verdict-file .ai-review/verdict.md
+{
+  "advisory": null,
+  "audit": null,
+  "bundle_id": "b60ebc17ea5b1c66edc2a5198dfbf180456c5499cccef14bc9ed7988b11f015f",
+  "commit": null,
+  "feedback_path": ".ai-review/milestone-9/feedback/REVIEW_FEEDBACK.md",
+  "ok": true,
+  "phase": "REVISING_PLAN",
+  "result": "recorded",
+  "review_content_id": "34eeecb3c6d84dc4231adef5e040d8082621f681957476d86764d807e1745bba",
+  "round": 1,
+  "stage": "plan",
+  "state_changed": true,
+  "step": "review record-local",
+  "verdict": "REVISE",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+-- a checkpoint added without its pair is refused at publish
+$ workflow plan sync-registry --work-item milestone-9 --checkpoints-file .ai-review/checkpoints.json --requirements-file .ai-review/requirements.json --plan-revision 2 --artifacts write
+exit 0
+$ workflow plan publish --work-item milestone-9 --plan-revision 2
+{
+  "commit": null,
+  "message": "milestone-9 plan revision 2: CP2 has no well-formed anchor pair in the plan document being approved -- every registry checkpoint id must have at least one -- give every registry checkpoint an id of the shape `CP<digits>[A-Z]?` and a well-formed `<!-- CPn -->` ... `<!-- /CPn -->` pair around its section of the plan document, then run the command again",
+  "ok": false,
+  "refusal": "AmendmentAnchorCoverageError",
+  "state_changed": false,
+  "step": "plan publish"
+}
+stderr: error: AmendmentAnchorCoverageError: milestone-9 plan revision 2: CP2 has no well-formed anchor pair in the plan document being approved -- every registry checkpoint id must have at least one -- give every registry checkpoint an id of the shape `CP<digits>[A-Z]?` and a well-formed `<!-- CPn -->` ... `<!-- /CPn -->` pair around its section of the plan document, then run the command again
+exit 3
+$ workflow plan publish --work-item milestone-9 --plan-revision 2
+{
+  "advisories": {
+    "plan_files": "warning: CP1 names no files, so its paths are not checked\nwarning: CP2 names no files, so its paths are not checked",
+    "plan_size": null
+  },
+  "commit": null,
+  "ok": true,
+  "phase": "REVISING_PLAN",
+  "plan_revision": 2,
+  "record": {
+    "at": "2026-12-12T00:00:00Z",
+    "bound": null,
+    "consumed": {
+      "legacy": false,
+      "plan_revision": 1,
+      "review_content_id": "34eeecb3c6d84dc4231adef5e040d8082621f681957476d86764d807e1745bba"
+    },
+    "published": {
+      "plan_revision": 2,
+      "review_content_id": "cbc94bc36c6c40037805d1ed3836d43a587909aa72302caf283ebd02a9e2fc09"
+    },
+    "status": "PUBLISHED"
+  },
+  "result": "published",
+  "review_content_id": "cbc94bc36c6c40037805d1ed3836d43a587909aa72302caf283ebd02a9e2fc09",
+  "state_changed": true,
+  "step": "plan publish",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ workflow bundle inputs-context --stage plan --work-item milestone-9
+{
+  "commit": null,
+  "gate": {
+    "automatic": false,
+    "gate": "plan_approval",
+    "requires_distinct": false
+  },
+  "head": "3bb3a461eb44ccba92c317392df2284564f1f887",
+  "inputs_dir": ".ai-review/milestone-9/plan-inputs",
+  "ok": true,
+  "plan_revision": 2,
+  "result": "context",
+  "review_content_id": "cbc94bc36c6c40037805d1ed3836d43a587909aa72302caf283ebd02a9e2fc09",
+  "stage": "plan",
+  "state_changed": false,
+  "step": "bundle inputs-context",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ prepare-ai-review plan milestone-9
+=== derived plan-stage document (WFR-67) ===
+work_item_id: milestone-9
+=== wrote MANIFEST.md (stage: plan) ===
+work_item_id: milestone-9
+review_content_id (write -> recompute -> equal): cbc94bc36c6c40037805d1ed3836d43a587909aa72302caf283ebd02a9e2fc09
+bundle_id (write -> recompute -> equal): 4cb2537237d9120c818d9b8ec2394c52f03aa32846620f009dc3130e954de5ef
+Bundle ready:
+  stage:        plan
+  work_item_id: milestone-9
+  branch:       main
+  base:         3bb3a461eb44ccba92c317392df2284564f1f887
+  head:         3bb3a461eb44ccba92c317392df2284564f1f887
+  bundle:       .ai-review/milestone-9/current
+  archive:      .ai-review/milestone-9/review-bundle.tar.gz
+exit 0
+$ workflow plan bind --work-item milestone-9
+{
+  "binding": {
+    "bundle_id": "4cb2537237d9120c818d9b8ec2394c52f03aa32846620f009dc3130e954de5ef",
+    "plan_revision": 2,
+    "review_content_id": "cbc94bc36c6c40037805d1ed3836d43a587909aa72302caf283ebd02a9e2fc09"
+  },
+  "commit": null,
+  "current_bundle_id": "4cb2537237d9120c818d9b8ec2394c52f03aa32846620f009dc3130e954de5ef",
+  "ok": true,
+  "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+  "result": "bound",
+  "state_changed": true,
+  "step": "plan bind",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+-- bound
+type: product phase: AWAITING_LOCAL_PLAN_REVIEW plan_revision: 2 implementation_revision: None
+last commit: base: repository before this work item
+files: ['.gitignore', 'app/src/main/kotlin/Existing.kt', 'docs/ACTIVE_MILESTONE.md', 'docs/ROADMAP.md', 'docs/ai-workflow/GATE_POLICY.json', 'docs/ai-workflow/WORKFLOW_CONFIG.json', 'docs/ai-workflow/WORKFLOW_STATE.json']
+== revision 3 after a manual REVISE, which returns to the local stage
+$ workflow review record-local --work-item milestone-9 --stage plan --verdict-file .ai-review/verdict.md
+exit 0
+$ workflow review ingest-manual --work-item milestone-9 --stage plan --verdict-file .ai-review/verdict.md
+{
+  "advisory": null,
+  "bundle_id": "4cb2537237d9120c818d9b8ec2394c52f03aa32846620f009dc3130e954de5ef",
+  "commit": null,
+  "feedback_path": ".ai-review/milestone-9/feedback/REVIEW_FEEDBACK.md",
+  "feedback_written": true,
+  "ok": true,
+  "result": "ingested",
+  "review_content_id": "cbc94bc36c6c40037805d1ed3836d43a587909aa72302caf283ebd02a9e2fc09",
+  "round": 2,
+  "run_ref": "session:local .ai-review/milestone-9/feedback/REVIEW_FEEDBACK.md",
+  "stage": "plan",
+  "state_changed": true,
+  "step": "review ingest-manual",
+  "verdict": "REVISE",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+-- a checkpoint removed with its pair is not refused
+$ workflow plan sync-registry --work-item milestone-9 --checkpoints-file .ai-review/checkpoints.json --requirements-file .ai-review/requirements.json --plan-revision 3 --artifacts write
+exit 0
+$ workflow plan publish --work-item milestone-9 --plan-revision 3
+{
+  "advisories": {
+    "plan_files": "warning: CP1 names no files, so its paths are not checked",
+    "plan_size": null
+  },
+  "commit": null,
+  "ok": true,
+  "phase": "REVISING_PLAN",
+  "plan_revision": 3,
+  "record": {
+    "at": "2026-12-12T00:00:00Z",
+    "bound": null,
+    "consumed": {
+      "legacy": false,
+      "plan_revision": 2,
+      "review_content_id": "cbc94bc36c6c40037805d1ed3836d43a587909aa72302caf283ebd02a9e2fc09"
+    },
+    "published": {
+      "plan_revision": 3,
+      "review_content_id": "7b348b65e12bb3b3ca4d42cffb5577809495d8f992c5c8fa770cde41a0a09df1"
+    },
+    "status": "PUBLISHED"
+  },
+  "result": "published",
+  "review_content_id": "7b348b65e12bb3b3ca4d42cffb5577809495d8f992c5c8fa770cde41a0a09df1",
+  "state_changed": true,
+  "step": "plan publish",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ workflow bundle inputs-context --stage plan --work-item milestone-9
+{
+  "commit": null,
+  "gate": {
+    "automatic": false,
+    "gate": "plan_approval",
+    "requires_distinct": false
+  },
+  "head": "3bb3a461eb44ccba92c317392df2284564f1f887",
+  "inputs_dir": ".ai-review/milestone-9/plan-inputs",
+  "ok": true,
+  "plan_revision": 3,
+  "result": "context",
+  "review_content_id": "7b348b65e12bb3b3ca4d42cffb5577809495d8f992c5c8fa770cde41a0a09df1",
+  "stage": "plan",
+  "state_changed": false,
+  "step": "bundle inputs-context",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ prepare-ai-review plan milestone-9
+=== derived plan-stage document (WFR-67) ===
+work_item_id: milestone-9
+=== wrote MANIFEST.md (stage: plan) ===
+work_item_id: milestone-9
+review_content_id (write -> recompute -> equal): 7b348b65e12bb3b3ca4d42cffb5577809495d8f992c5c8fa770cde41a0a09df1
+bundle_id (write -> recompute -> equal): 694b599260018f4ae19f2ea5ffc23a6ebef3cdfe120782304bb58b53e5da9a57
+Bundle ready:
+  stage:        plan
+  work_item_id: milestone-9
+  branch:       main
+  base:         3bb3a461eb44ccba92c317392df2284564f1f887
+  head:         3bb3a461eb44ccba92c317392df2284564f1f887
+  bundle:       .ai-review/milestone-9/current
+  archive:      .ai-review/milestone-9/review-bundle.tar.gz
+exit 0
+$ workflow plan bind --work-item milestone-9
+{
+  "binding": {
+    "bundle_id": "694b599260018f4ae19f2ea5ffc23a6ebef3cdfe120782304bb58b53e5da9a57",
+    "plan_revision": 3,
+    "review_content_id": "7b348b65e12bb3b3ca4d42cffb5577809495d8f992c5c8fa770cde41a0a09df1"
+  },
+  "commit": null,
+  "current_bundle_id": "694b599260018f4ae19f2ea5ffc23a6ebef3cdfe120782304bb58b53e5da9a57",
+  "ok": true,
+  "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+  "result": "bound",
+  "state_changed": true,
+  "step": "plan bind",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+-- bound
+type: product phase: AWAITING_LOCAL_PLAN_REVIEW plan_revision: 3 implementation_revision: None
+last commit: base: repository before this work item
+files: ['.gitignore', 'app/src/main/kotlin/Existing.kt', 'docs/ACTIVE_MILESTONE.md', 'docs/ROADMAP.md', 'docs/ai-workflow/GATE_POLICY.json', 'docs/ai-workflow/WORKFLOW_CONFIG.json', 'docs/ai-workflow/WORKFLOW_STATE.json']
+$ workflow review record-local --work-item milestone-9 --stage plan --verdict-file .ai-review/verdict.md
+exit 0
+$ workflow review ingest-manual --work-item milestone-9 --stage plan --verdict-file .ai-review/verdict.md
+exit 0
+$ workflow gate approve --work-item milestone-9 --stage plan --confirmation I approve milestone-9 at the plan stage
+{
+  "amended": false,
+  "approval_commit": "b0dbf2873461ad8c08274ad65626459f1a54fdc2",
+  "basis": "EXTERNAL_APPROVE",
+  "bundle_id": "694b599260018f4ae19f2ea5ffc23a6ebef3cdfe120782304bb58b53e5da9a57",
+  "commit": "b0dbf2873461ad8c08274ad65626459f1a54fdc2",
+  "journal_closed": true,
+  "leftover": {
+    "members": [],
+    "staged": []
+  },
+  "materialize": "WRITE",
+  "ok": true,
+  "outcome": "COMMITTED",
+  "phase": "IMPLEMENTING",
+  "reconciliation_outcome": null,
+  "record": {
+    "approved_review_content_id": "7b348b65e12bb3b3ca4d42cffb5577809495d8f992c5c8fa770cde41a0a09df1",
+    "basis": "EXTERNAL_APPROVE",
+    "legacy_evidence": null,
+    "recorded_at": "2026-12-12T00:00:00Z",
+    "review_content_manifest": [
+      {
+        "blob": "2217e442664f3798ac513dcde08ab1895c80e60d",
+        "exists": true,
+        "mode": "100644",
+        "path": "docs/ai-workflow/registry/milestone-9-registry.json"
+      },
+      {
+        "blob": "5826c7551e4b1914180e995c0116e1883a4d57fb",
+        "exists": true,
+        "mode": "100644",
+        "path": "docs/ai-workflow/requirements/milestone-9-mapping.json"
+      },
+      {
+        "blob": "f00932ff4bd10774d3a201cfe3d0baec8faa77f4",
+        "exists": true,
+        "mode": "100644",
+        "path": "docs/milestones/milestone-9-plan.md"
+      }
+    ],
+    "reviewed_bundle_id": "694b599260018f4ae19f2ea5ffc23a6ebef3cdfe120782304bb58b53e5da9a57",
+    "reviewed_content_commit": null,
+    "status": "CURRENT",
+    "user_confirmation": "I approve milestone-9 at the plan stage",
+    "waived_guarantees": []
+  },
+  "result": "approved",
+  "resumed": false,
+  "review_content_id": "7b348b65e12bb3b3ca4d42cffb5577809495d8f992c5c8fa770cde41a0a09df1",
+  "stage": "plan",
+  "state_changed": true,
+  "step": "gate approve",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+-- approved
+type: product phase: IMPLEMENTING plan_revision: 3 implementation_revision: None
+last commit: chore(workflow): gate approve milestone-9
+
+Workflow-Plan-Approval: 7b348b65e12bb3b3ca4d42cffb5577809495d8f992c5c8fa770cde41a0a09df1
+Workflow-Work-Item: milestone-9
+files: ['docs/ai-workflow/WORKFLOW_STATE.json', 'docs/ai-workflow/registry/milestone-9-artifacts.json', 'docs/ai-workflow/registry/milestone-9-registry.json', 'docs/ai-workflow/requirements/milestone-9-mapping.json', 'docs/milestones/milestone-9-plan.md']
+protected paths: ['build.gradle.kts', 'docs/DOMAIN_GLOSSARY.md', 'docs/UX_FLOWS.md', 'docs/ai-workflow/registry/milestone-9-artifacts.json', 'gradle.properties', 'gradlew', 'gradlew.bat', 'settings.gradle.kts']
+protected prefixes: ['app/', 'config/', 'docs/adr/', 'gradle/']
+== an amendment that adds a checkpoint
+$ workflow checkpoint start --work-item milestone-9
+{
+  "checkpoint_id": "CP1",
+  "commit": null,
+  "ok": true,
+  "outcome": "FRESH",
+  "owner_token": "<token>",
+  "result": "FRESH",
+  "start_commit": "b0dbf2873461ad8c08274ad65626459f1a54fdc2",
+  "state_changed": true,
+  "step": "checkpoint start",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ workflow checkpoint complete --work-item milestone-9 --checkpoint CP1 --owner-token <token> --stage-path app/src/main/kotlin/Feature.kt
+{
+  "checkpoint_id": "CP1",
+  "commit": "513bc02ae5e6771c02901e8bc429aea14e610272",
+  "ok": true,
+  "phase": "SELF_REVIEWING_IMPLEMENTATION",
+  "released": true,
+  "result": "completed",
+  "state_changed": true,
+  "step": "checkpoint complete",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ workflow amendment request --work-item milestone-9 --confirmation I request the amendment of milestone-9 --reason a plan correction
+{
+  "amendment_base_commit": "513bc02ae5e6771c02901e8bc429aea14e610272",
+  "amendment_id": "0",
+  "amendment_seq": 1,
+  "commit": "bc07bebe461f1303794231db92a10eabcdeb56bf",
+  "ok": true,
+  "phase": "AMENDING_PLAN",
+  "pre_amendment_approval_commit": "b0dbf2873461ad8c08274ad65626459f1a54fdc2",
+  "recovered": false,
+  "result": "requested",
+  "state_changed": true,
+  "step": "amendment request",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ workflow plan sync-registry --work-item milestone-9 --checkpoints-file .ai-review/checkpoints.json --requirements-file .ai-review/requirements.json --plan-revision 4 --artifacts write
+exit 0
+$ workflow plan publish --work-item milestone-9 --plan-revision 4
+{
+  "commit": null,
+  "message": "milestone-9 plan revision 4 (amendment open): CP2 has no well-formed anchor pair in the plan document being approved -- every registry checkpoint id must have at least one -- give every registry checkpoint an id of the shape `CP<digits>[A-Z]?` and a well-formed `<!-- CPn -->` ... `<!-- /CPn -->` pair around its section of the plan document, then run the command again",
+  "ok": false,
+  "refusal": "AmendmentAnchorCoverageError",
+  "state_changed": false,
+  "step": "plan publish"
+}
+stderr: error: AmendmentAnchorCoverageError: milestone-9 plan revision 4 (amendment open): CP2 has no well-formed anchor pair in the plan document being approved -- every registry checkpoint id must have at least one -- give every registry checkpoint an id of the shape `CP<digits>[A-Z]?` and a well-formed `<!-- CPn -->` ... `<!-- /CPn -->` pair around its section of the plan document, then run the command again
+exit 3
+$ workflow plan publish --work-item milestone-9 --plan-revision 4
+{
+  "commit": null,
+  "message": "milestone-9 plan revision 4 (amendment open): CP9: <!-- /CP9 --> with no preceding matching <!-- CP9 --> -- give every registry checkpoint an id of the shape `CP<digits>[A-Z]?` and a well-formed `<!-- CPn -->` ... `<!-- /CPn -->` pair around its section of the plan document, then run the command again",
+  "ok": false,
+  "refusal": "AmendmentAnchorMalformedError",
+  "state_changed": false,
+  "step": "plan publish"
+}
+stderr: error: AmendmentAnchorMalformedError: milestone-9 plan revision 4 (amendment open): CP9: <!-- /CP9 --> with no preceding matching <!-- CP9 --> -- give every registry checkpoint an id of the shape `CP<digits>[A-Z]?` and a well-formed `<!-- CPn -->` ... `<!-- /CPn -->` pair around its section of the plan document, then run the command again
+exit 3
+-- still amending
+type: product phase: AMENDING_PLAN plan_revision: 3 implementation_revision: None
+last commit: chore(workflow): amendment request milestone-9
+
+Workflow-Work-Item: milestone-9
+files: ['docs/ai-workflow/WORKFLOW_STATE.json']
+$ workflow plan publish --work-item milestone-9 --plan-revision 4
+{
+  "advisories": {
+    "plan_files": "warning: CP1 names no files, so its paths are not checked\nwarning: CP2 names no files, so its paths are not checked",
+    "plan_size": null
+  },
+  "commit": null,
+  "ok": true,
+  "phase": "AMENDING_PLAN",
+  "plan_revision": 4,
+  "record": {
+    "at": "2026-12-12T00:00:00Z",
+    "bound": null,
+    "consumed": {
+      "legacy": false,
+      "plan_revision": 3,
+      "review_content_id": "7b348b65e12bb3b3ca4d42cffb5577809495d8f992c5c8fa770cde41a0a09df1"
+    },
+    "published": {
+      "plan_revision": 4,
+      "review_content_id": "7351734ad015ef326cef063668290d82b28bc050e958e318f2a75944bb6e11fb"
+    },
+    "status": "PUBLISHED"
+  },
+  "result": "published",
+  "review_content_id": "7351734ad015ef326cef063668290d82b28bc050e958e318f2a75944bb6e11fb",
+  "state_changed": true,
+  "step": "plan publish",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ workflow bundle inputs-context --stage plan --work-item milestone-9
+{
+  "commit": null,
+  "gate": {
+    "automatic": false,
+    "gate": "plan_approval",
+    "requires_distinct": false
+  },
+  "head": "bc07bebe461f1303794231db92a10eabcdeb56bf",
+  "inputs_dir": ".ai-review/milestone-9/plan-inputs",
+  "ok": true,
+  "plan_revision": 4,
+  "result": "context",
+  "review_content_id": "7351734ad015ef326cef063668290d82b28bc050e958e318f2a75944bb6e11fb",
+  "stage": "plan",
+  "state_changed": false,
+  "step": "bundle inputs-context",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ prepare-ai-review plan milestone-9
+=== derived plan-stage document (WFR-67) ===
+work_item_id: milestone-9
+=== wrote MANIFEST.md (stage: plan) ===
+work_item_id: milestone-9
+review_content_id (write -> recompute -> equal): 7351734ad015ef326cef063668290d82b28bc050e958e318f2a75944bb6e11fb
+bundle_id (write -> recompute -> equal): 7bd687980174450975f9224f640957fa9518ce71b505210a0f3a8f9d743483c7
+Bundle ready:
+  stage:        plan
+  work_item_id: milestone-9
+  branch:       main
+  base:         3bb3a461eb44ccba92c317392df2284564f1f887
+  head:         bc07bebe461f1303794231db92a10eabcdeb56bf
+  bundle:       .ai-review/milestone-9/current
+  archive:      .ai-review/milestone-9/review-bundle.tar.gz
+exit 0
+$ workflow plan bind --work-item milestone-9
+{
+  "binding": {
+    "bundle_id": "7bd687980174450975f9224f640957fa9518ce71b505210a0f3a8f9d743483c7",
+    "plan_revision": 4,
+    "review_content_id": "7351734ad015ef326cef063668290d82b28bc050e958e318f2a75944bb6e11fb"
+  },
+  "commit": null,
+  "current_bundle_id": "7bd687980174450975f9224f640957fa9518ce71b505210a0f3a8f9d743483c7",
+  "ok": true,
+  "phase": "AWAITING_LOCAL_PLAN_REVIEW",
+  "result": "bound",
+  "state_changed": true,
+  "step": "plan bind",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+$ workflow review record-local --work-item milestone-9 --stage plan --verdict-file .ai-review/verdict.md
+exit 0
+$ workflow review ingest-manual --work-item milestone-9 --stage plan --verdict-file .ai-review/verdict.md
+exit 0
+$ workflow gate approve --work-item milestone-9 --stage plan --confirmation I approve milestone-9 at the plan stage
+{
+  "amended": false,
+  "approval_commit": "e0750fd5a38d0736d48269ef9a78d6f051a15601",
+  "basis": "EXTERNAL_APPROVE",
+  "bundle_id": "7bd687980174450975f9224f640957fa9518ce71b505210a0f3a8f9d743483c7",
+  "commit": "e0750fd5a38d0736d48269ef9a78d6f051a15601",
+  "journal_closed": true,
+  "leftover": {
+    "members": [],
+    "staged": []
+  },
+  "materialize": "WRITE",
+  "ok": true,
+  "outcome": "COMMITTED",
+  "phase": "IMPLEMENTING",
+  "reconciliation_outcome": {
+    "CP1": "retained",
+    "CP2": "new"
+  },
+  "record": {
+    "approved_review_content_id": "7351734ad015ef326cef063668290d82b28bc050e958e318f2a75944bb6e11fb",
+    "basis": "EXTERNAL_APPROVE",
+    "legacy_evidence": null,
+    "recorded_at": "2026-12-12T00:00:00Z",
+    "review_content_manifest": [
+      {
+        "blob": "e04eb05d97fc5932a1f907e069886cdca2434455",
+        "exists": true,
+        "mode": "100644",
+        "path": "docs/ai-workflow/registry/milestone-9-registry.json"
+      },
+      {
+        "blob": "fc761cabaeb9c65d97d5c39d51a1e26aac99059d",
+        "exists": true,
+        "mode": "100644",
+        "path": "docs/ai-workflow/requirements/milestone-9-mapping.json"
+      },
+      {
+        "blob": "4489369630714c7740827d5dc087f71990d9633b",
+        "exists": true,
+        "mode": "100644",
+        "path": "docs/milestones/milestone-9-plan.md"
+      }
+    ],
+    "reviewed_bundle_id": "7bd687980174450975f9224f640957fa9518ce71b505210a0f3a8f9d743483c7",
+    "reviewed_content_commit": null,
+    "status": "CURRENT",
+    "user_confirmation": "I approve milestone-9 at the plan stage",
+    "waived_guarantees": []
+  },
+  "result": "approved",
+  "resumed": false,
+  "review_content_id": "7351734ad015ef326cef063668290d82b28bc050e958e318f2a75944bb6e11fb",
+  "stage": "plan",
+  "state_changed": true,
+  "step": "gate approve",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0
+-- approved again
+type: product phase: IMPLEMENTING plan_revision: 4 implementation_revision: None
+last commit: chore(workflow): gate approve milestone-9
+
+Workflow-Plan-Approval: 7351734ad015ef326cef063668290d82b28bc050e958e318f2a75944bb6e11fb
+Workflow-Work-Item: milestone-9
+files: ['docs/ai-workflow/WORKFLOW_STATE.json', 'docs/ai-workflow/registry/milestone-9-registry.json', 'docs/ai-workflow/requirements/milestone-9-mapping.json', 'docs/milestones/milestone-9-plan.md']
+reconciliation: {'CP1': 'retained', 'CP2': 'new'}
+$ workflow checkpoint start --work-item milestone-9
+{
+  "checkpoint_id": "CP2",
+  "commit": null,
+  "ok": true,
+  "outcome": "FRESH",
+  "owner_token": "<token>",
+  "result": "FRESH",
+  "start_commit": "e0750fd5a38d0736d48269ef9a78d6f051a15601",
+  "state_changed": true,
+  "step": "checkpoint start",
+  "work_item_id": "milestone-9",
+  "work_item_source": "argument"
+}
+exit 0

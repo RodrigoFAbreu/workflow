@@ -1,0 +1,174 @@
+== governing version 2.1
+== round 1: the entry is committed, then the round regenerates
+$ workflow review apply-begin --stage implementation
+{
+  "binding": {
+    "advisory": null,
+    "binding": "bundle",
+    "bundle_id": "976a6cbe90bd4827400b49a249e882d44b1fc8a4e4800d5af0f7a9a5882fe31e",
+    "review_content_id": null
+  },
+  "commit": "6a685d81935b6c36a589fe8ff18b3ebaa0c04052",
+  "entered": true,
+  "entry_commit": "6a685d81935b6c36a589fe8ff18b3ebaa0c04052",
+  "feedback_path": ".ai-review/wi/feedback/REVIEW_FEEDBACK.md",
+  "ok": true,
+  "pin_commit": null,
+  "pin_recorded": false,
+  "recovered": false,
+  "result": "begun",
+  "stage": "implementation",
+  "state_changed": true,
+  "status": "REVISE",
+  "step": "review apply-begin",
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}
+exit 0
+-- entered
+head: 6a685d81935b6c36a589fe8ff18b3ebaa0c04052 commits: 11
+chore(workflow): record entry into APPLYING_REVIEW_FEEDBACK for wi
+
+Workflow-Work-Item: wi
+staged: []
+status: []
+HEAD: phase=APPLYING_REVIEW_FEEDBACK implementation_revision=1 reviews=[] items=['wi']
+index: phase=APPLYING_REVIEW_FEEDBACK implementation_revision=1 reviews=[] items=['wi']
+worktree: phase=APPLYING_REVIEW_FEEDBACK implementation_revision=1 reviews=[] items=['wi']
+$ workflow bundle record-generation --stage post-fix
+{
+  "commit": "9e27a5bae8842c919f4ea50840c49c21db09aebd",
+  "implementation_revision": 2,
+  "ok": true,
+  "outcome": "ordinary",
+  "phase": "AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW",
+  "result": "recorded",
+  "reviewed_implementation_head": "ce6d4a0049e3808c52ed4829952ee486d6344fd1",
+  "state_changed": true,
+  "step": "bundle record-generation",
+  "superseded": null,
+  "work_item_id": "wi",
+  "work_item_source": "active"
+}
+exit 0
+$ workflow bundle inputs-context --stage post-fix --work-item wi
+{
+  "commit": null,
+  "gate": {
+    "automatic": false,
+    "gate": "technical_approval",
+    "requires_distinct": false
+  },
+  "head": "9e27a5bae8842c919f4ea50840c49c21db09aebd",
+  "implementation_revision": 2,
+  "inputs_dir": ".ai-review/wi/current",
+  "ok": true,
+  "result": "context",
+  "review_content_id": "577096397becacf654c19aeec3fa58b27751cb165b3ef1b0b4fa0b4794f6605d",
+  "stage": "post-fix",
+  "state_changed": false,
+  "step": "bundle inputs-context",
+  "work_item_id": "wi",
+  "work_item_source": "argument"
+}
+exit 0
+$ prepare-ai-review post-fix wi
+=== wrote MANIFEST.md (stage: implementation) ===
+work_item_id: wi
+review_content_id (write -> recompute -> equal): 577096397becacf654c19aeec3fa58b27751cb165b3ef1b0b4fa0b4794f6605d
+bundle_id (write -> recompute -> equal): a6b78e281944bd9b5dc1d7245813cf8d98e53ac13ffaf63ab3ef6213f4793022
+Bundle ready:
+  stage:        post-fix
+  work_item_id: wi
+  branch:       master
+  base:         ed57fb172d80be8ff97ad8e02cb6cb640c865b2e
+  head:         9e27a5bae8842c919f4ea50840c49c21db09aebd
+  bundle:       .ai-review/wi/current
+  archive:      .ai-review/wi/review-bundle.tar.gz
+exit 0
+-- regenerated
+head: 9e27a5bae8842c919f4ea50840c49c21db09aebd commits: 13
+chore(workflow): bundle record-generation wi
+
+Workflow-Bundle-Generation-Record: wi/2
+Workflow-Work-Item: wi
+staged: []
+status: []
+HEAD: phase=AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW implementation_revision=2 reviews=[] items=['wi']
+index: phase=AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW implementation_revision=2 reviews=[] items=['wi']
+worktree: phase=AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW implementation_revision=2 reviews=[] items=['wi']
+== round 2: the entry is left uncommitted (the feedback still names the old bundle)
+$ workflow review apply-begin --stage implementation
+{
+  "commit": null,
+  "evidence": {
+    "binding": "bundle",
+    "bundle_id": "a6b78e281944bd9b5dc1d7245813cf8d98e53ac13ffaf63ab3ef6213f4793022"
+  },
+  "message": "feedback reviewed bundle_id '976a6cbe90bd4827400b49a249e882d44b1fc8a4e4800d5af0f7a9a5882fe31e', current bundle_id is 'a6b78e281944bd9b5dc1d7245813cf8d98e53ac13ffaf63ab3ef6213f4793022'",
+  "ok": false,
+  "refusal": "FeedbackBundleMismatchError",
+  "state_changed": true,
+  "step": "review apply-begin"
+}
+stderr: error: FeedbackBundleMismatchError: feedback reviewed bundle_id '976a6cbe90bd4827400b49a249e882d44b1fc8a4e4800d5af0f7a9a5882fe31e', current bundle_id is 'a6b78e281944bd9b5dc1d7245813cf8d98e53ac13ffaf63ab3ef6213f4793022'
+exit 3
+-- uncommitted entry
+head: 9e27a5bae8842c919f4ea50840c49c21db09aebd commits: 13
+chore(workflow): bundle record-generation wi
+
+Workflow-Bundle-Generation-Record: wi/2
+Workflow-Work-Item: wi
+staged: []
+status: [' M docs/ai-workflow/WORKFLOW_STATE.json']
+HEAD: phase=AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW implementation_revision=2 reviews=[] items=['wi']
+index: phase=AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW implementation_revision=2 reviews=[] items=['wi']
+worktree: phase=APPLYING_REVIEW_FEEDBACK implementation_revision=2 reviews=[] items=['wi']
+$ workflow bundle record-generation --stage post-fix
+{
+  "commit": "b005cb4ac2678c45ef369598b5f00b850f98b653",
+  "message": "b005cb4ac2678c45ef369598b5f00b850f98b653's own 'wi' field changes ['implementation_revision', 'reviewed_implementation_head', 'state_revision'] do not include 'phase' -- an ordinary bundle-generation-record commit must always transition phase (OPUS-R101-001)",
+  "ok": false,
+  "refusal": "MalformedBundleGenerationRecordCommitError",
+  "state_changed": true,
+  "step": "bundle record-generation"
+}
+stderr: error: MalformedBundleGenerationRecordCommitError: b005cb4ac2678c45ef369598b5f00b850f98b653's own 'wi' field changes ['implementation_revision', 'reviewed_implementation_head', 'state_revision'] do not include 'phase' -- an ordinary bundle-generation-record commit must always transition phase (OPUS-R101-001)
+exit 4
+$ workflow bundle inputs-context --stage post-fix --work-item wi
+{
+  "commit": null,
+  "gate": {
+    "automatic": false,
+    "gate": "technical_approval",
+    "requires_distinct": false
+  },
+  "head": "b005cb4ac2678c45ef369598b5f00b850f98b653",
+  "implementation_revision": 3,
+  "inputs_dir": ".ai-review/wi/current",
+  "ok": true,
+  "result": "context",
+  "review_content_id": "a812c279f8b20017561203081d427b534e078a11877896df9cd9936dc0489e90",
+  "stage": "post-fix",
+  "state_changed": false,
+  "step": "bundle inputs-context",
+  "work_item_id": "wi",
+  "work_item_source": "argument"
+}
+exit 0
+$ prepare-ai-review post-fix wi
+error: WORKFLOW_STATE.json work_items['wi'] round identity does not agree with this generation (GPT-R42-001/GPT-R43-001) -- call workflow_state.record_bundle_generation(..., stage=..., head='b005cb4ac2678c45ef369598b5f00b850f98b653') and persist the result to the working tree BEFORE regenerating this bundle. No file under .ai-review/wi/current was written by this run:
+status: mismatch
+reason: reviewed_implementation_head '2bf9f0f661db39289ea1b2759ec2db89825504e3' does not match this generation's head 'b005cb4ac2678c45ef369598b5f00b850f98b653' (GPT-R42-001), and no valid provenance interval reaches it either: b005cb4ac2678c45ef369598b5f00b850f98b653's own 'wi' field changes ['implementation_revision', 'reviewed_implementation_head', 'state_revision'] do not include 'phase' -- an ordinary bundle-generation-record commit must always transition phase (OPUS-R101-001)
+exit 1
+-- refused
+head: b005cb4ac2678c45ef369598b5f00b850f98b653 commits: 15
+chore(workflow): bundle record-generation wi
+
+Workflow-Bundle-Generation-Record: wi/3
+Workflow-Work-Item: wi
+staged: []
+status: []
+HEAD: phase=AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW implementation_revision=3 reviews=[] items=['wi']
+index: phase=AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW implementation_revision=3 reviews=[] items=['wi']
+worktree: phase=AWAITING_EXTERNAL_IMPLEMENTATION_REVIEW implementation_revision=3 reviews=[] items=['wi']

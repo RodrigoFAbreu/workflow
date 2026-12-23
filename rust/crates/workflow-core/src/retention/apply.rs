@@ -86,6 +86,19 @@ thread_local! {
     static APPLY_PROBE: RefCell<Option<Probe>> = const { RefCell::new(None) };
 }
 
+#[cfg(test)]
+type StatHook = Box<dyn FnMut(&str) -> Option<i32>>;
+#[cfg(test)]
+type SyncHook = Box<dyn FnMut(&File)>;
+
+#[cfg(test)]
+thread_local! {
+    /// The errno the `lstat_at` of a name fails with, asked at each call.
+    static STAT_FAULT: RefCell<Option<StatHook>> = const { RefCell::new(None) };
+    /// Sees the descriptor of each `sync`, before the sync.
+    static BEFORE_SYNC: RefCell<Option<SyncHook>> = const { RefCell::new(None) };
+}
+
 /// Install a fixture hook for one call in the parity shim. Production callers
 /// have no hook. The guard clears the slot even when the caller unwinds.
 pub(crate) fn with_probe<T>(probe: Probe, action: impl FnOnce() -> T) -> T {
@@ -171,6 +184,12 @@ fn lstat_raw_with(
 }
 
 fn lstat_at(dir: &File, name: &str, shown: &Path, code: &str, after: &str) -> R<Option<Metadata>> {
+    #[cfg(test)]
+    if let Some(errno) = STAT_FAULT.with(|hook| hook.borrow_mut().as_mut().and_then(|h| h(name))) {
+        return lstat_at_with(dir, name, shown, code, after, |_| {
+            Err(io::Error::from_raw_os_error(errno))
+        });
+    }
     lstat_at_with(dir, name, shown, code, after, fs::symlink_metadata)
 }
 
@@ -198,6 +217,12 @@ fn is_real_dir(dir: Option<&File>, id: &str) -> bool {
 }
 
 fn sync(file: &File, what: &str, code: &str, where_: &str, step: &str) -> R<()> {
+    #[cfg(test)]
+    BEFORE_SYNC.with(|hook| {
+        if let Some(hook) = hook.borrow_mut().as_mut() {
+            hook(file);
+        }
+    });
     probe(step).and_then(|()| file.sync_all()).map_err(|error| {
         refuse(
             code,

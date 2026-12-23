@@ -238,15 +238,15 @@ reason = "cases fg-cid-unclassified (commit source), fg-wcid-unclassified-before
 
 ["workflow_fingerprint_test.py::TestFileModeParity"]
 verdict = "mirrored"
-reason = "cases fg-wcid-exec-protected-filemode-false (100644), fg-wimc-exec-file and fg-manifest-tree-exec (100755), and a_regular_file_asks_git_for_the_file_mode_then_hashes_the_path (tests/fingerprint_worktree_calls.rs); no case compares ids under both settings without a chmod"
+reason = "cases fg-wcid-exec-protected-filemode-false (100644), fg-wimc-exec-file and fg-manifest-tree-exec (100755), a_regular_file_asks_git_for_the_file_mode_then_hashes_the_path (tests/fingerprint_worktree_calls.rs), and fg-wfwi-filemode-true and fg-wfwi-filemode-false, which record one id for the unchanged tree under both settings"
 
 ["workflow_fingerprint_test.py::TestExcludedFieldWriteDoesNotAffectIdentity"]
 verdict = "mirrored"
-reason = "cases fg-cid-ok, fg-fwi-state-changes-after-commit and fg-wfwi-ambient-excluded give the same digest across a state file rewrite and an excluded file; none leaves the state file rewritten but unstaged"
+reason = "cases fg-cid-ok, fg-fwi-state-changes-after-commit and fg-wfwi-ambient-excluded give the same digest across a state file rewrite and an excluded file, and fg-wfwi-state-rewritten-unstaged records that digest with the state file rewritten and unstaged"
 
 ["workflow_fingerprint_test.py::TestRegistryAndMappingAreProtected"]
 verdict = "mirrored"
-reason = "constants_equal_the_live_module (tests/fingerprint_tables.rs) pins the plan-stage protected list, and case fg-fwi-protected-change shows a protected edit changing the digest; no case edits the registry or mapping file itself"
+reason = "constants_equal_the_live_module (tests/fingerprint_tables.rs) pins the plan-stage protected list, case fg-fwi-protected-change shows a protected edit changing the digest, and fg-wfwi-registry-edited and fg-wfwi-mapping-edited record digests that differ from fg-wfwi-ambient-excluded's"
 
 ["workflow_fingerprint_test.py::TestLedgerDocIsExcludedFromPlanStageIdentity"]
 verdict = "mirrored"
@@ -262,11 +262,11 @@ reason = "cases bk2-cli-conflict-protected, bk2-cli-conflict-protected-prefix, b
 
 ["workflow_state_completion_obligations_test.py::RetentionCrossDeviceWording"]
 verdict = "mirrored"
-reason = "cases rt3-remove-cross-device-selection and rt3-remove-cross-device-rename record the exact next-step text; the selection case is the preview only"
+reason = "cases rt3-remove-cross-device-selection, rt3-remove-cross-device-selection-apply and rt3-remove-cross-device-rename record the exact next-step text for the preview, the apply at the selection and the rename"
 
 ["workflow_state_test.py::TestProvenanceIntervalUnaffectedByReviewStageLedgerWrites"]
 verdict = "mirrored"
-reason = "case git5f-interval-reachable-ok for the reachable interval, and the ps5o-local- and ps-record-manual-implementation-review- cases for the two ledger writes, which are pure and take no repository; no single case chains them"
+reason = "cases git5f-interval-reachable-ok, the ps5o-local- and ps-record-manual-implementation-review- cases for the two ledger writes, and a2d-rec-then-ing-gate-check, which chains record-local, ingest-manual and the gate check that reads the interval"
 
 ["workflow_acceptance_matrix_test.py::BacklogUndeclared"]
 verdict = "mirrored"
@@ -368,6 +368,66 @@ reason = "the Python test harness: how its worker process publishes a ready file
 verdict = "exempt"
 reason = "reads the syntax tree of workflow_state.py and the markers in MILESTONE_WORKFLOW.md; the one check of a value, that KNOWN_PHASES keeps the four phases, is a ported constant"
 
+# -- Classes whose missing behaviour the rust/parity/tools/w4a cases added.
+
+["workflow_state_test.py::TestCommitPendingApplyingReviewFeedbackEntry"]
+verdict = "mirrored"
+reason = "the git5c-commit-pending-review-entry- cases, among them version-2-1-local-head-refused, version-2-1-terminal-head-commits, version-2-2-terminal-head-commits, own-ledgers-ride-in and staged-scoped-state-resumes"
+
+["workflow_state_test.py::TestManualVerdictIngestRecordsOptionalFindings"]
+verdict = "mirrored"
+reason = "cases git5g3-ing-plan-ok-empty-reviewed-bundle-optional-human (plan APPROVE), a2bii-ing-revise-optional, a2d-ing-approve-optional, a2d-ing-revise-optional, and the refusals a2bii-ing-approve-blocking and a2d-ing-approve-blocking"
+
+["workflow_fingerprint_generalization_test.py::TestPrepareAiReviewShCopyContainment"]
+verdict = "mirrored"
+reason = "cases g2-copy-containment (listed paths and changed symlinks) and g2-copy-symlinked-directory (a tracked file below a symlinked directory, a link to a directory, a listed glob name)"
+
+["workflow_integration_test.py::TestGoverningVersionSweepEarlyCommandConformance"]
+verdict = "mirrored"
+reason = "the generator's checks: cases g2-plan-anchors-missing, g2-plan-sweep and g2-plan-anchors-before-sweep (the order); its other methods check command and document text, which no case covers"
+
+["workflow_integration_test.py::TestDeclarationCoverageEarlyCommandConformance"]
+verdict = "mirrored"
+reason = "the generator's checks: cases g2-plan-declaration and g2-plan-sweep-before-declaration (the order); its other methods check command and document text, which no case covers"
+
+# -- Sequences, locks and the retention archive, recorded or tested one by one.
+
+["workflow_acceptance_matrix_test.py::PlanLifecycleProduct"]
+verdict = "mirrored"
+reason = "w4b-product-plan-lifecycle runs a product item's plan stage from route to approval with local and manual REVISE rounds"
+
+["workflow_acceptance_matrix_test.py::ImplementationLifecycleProduct"]
+verdict = "mirrored"
+reason = "w4b-product-implementation-to-acceptance runs a product item's rounds, same-content chain and provenance recovery"
+
+["workflow_acceptance_matrix_test.py::FunctionalLifecycleProduct"]
+verdict = "mirrored"
+reason = "w4b-product-implementation-to-acceptance runs a product item's functional fix round and acceptance"
+
+["workflow_acceptance_matrix_test.py::ReviewStageWriteDurabilityProcess"]
+verdict = "mirrored"
+reason = "the w4b-durability-* cases run the review-write, commit and regeneration chains with their interruptions; the a2d, git5c and git5f cases cover the gate and nothing-to-commit rows"
+
 ["workflow_acceptance_matrix_test.py::CheckpointAnchorsEarlyProduct"]
 verdict = "exempt"
 reason = "its own two tests only skip (the stand-in pin runs once, on the process item); the scenarios it inherits are counted at CheckpointAnchorsEarlyProcess"
+
+["workflow_protocol_test.py::TestCommandAgreement"]
+verdict = "mirrored"
+reason = "the w4b-guards-automatic-rows cases walk each automatic row and run its command guard; the other three tests check the test's own table and the command text"
+
+["workflow_gate_policy_test.py::TestCommitFloorCommand"]
+verdict = "mirrored"
+reason = "git_transitions_5f_policy::tests::a_waiting_floor_looser_than_heads_is_refused_before_anything_is_staged; no public input reaches the refusal, so it replaces virtual_floor as the Python test does"
+
+["workflow_state_completion_obligations_test.py::RetentionReport"]
+verdict = "mirrored"
+reason = "the rt1-* and rt3-report-* cases, retention::tests::the_report_queries_each_candidate_once_and_the_newest_first, retention_archive::walk::tests::a_link_target_is_read_or_refused_by_errno and, for the refusal the caller builds, retention::apply::remove::tests::an_unreadable_link_stops_the_deletion_with_its_count; test_t9 is about Python bytecode and has no Rust counterpart"
+
+["workflow_state_completion_obligations_test.py::RetentionArchive"]
+verdict = "mirrored"
+reason = "the rt3-archive-* cases and the unit tests of retention::apply::archive::tests (faults, swaps, order of syncs, two runs); test_a18 tests the Python test's own write guard and the bytecode half of test_a9 is about the Python interpreter, neither has a Rust counterpart"
+
+["workflow_state_test.py::TestGlobalLockOrderItem372h"]
+verdict = "mirrored"
+reason = "tests/lock_order.rs reads every Rust lock site and compares the order with the plan's table, and its regressions change the sources in memory; step_txn_lock_order.rs shows the step runner's order at run time"

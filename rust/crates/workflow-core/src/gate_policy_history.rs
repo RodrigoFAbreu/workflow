@@ -1235,6 +1235,14 @@ fn state_or_empty_get(state: &Value, key: &str) -> R<Value> {
     Ok(py_get(state, key)?.cloned().unwrap_or(Value::Null))
 }
 
+#[cfg(test)]
+thread_local! {
+    /// What `virtual_floor` answers instead, as the Python tests patch `_virtual_floor`: a real
+    /// one is never looser than `HEAD`'s floor.
+    pub(crate) static VIRTUAL_FLOOR: std::cell::RefCell<Option<Value>> =
+        const { std::cell::RefCell::new(None) };
+}
+
 /// `_virtual_floor(repo_root, state, history, base, *, include_working=True)` (line 965): the
 /// field-wise stricter of the committed floor (else `base`), a valid working-tree floor and every
 /// observed file version, with the sorted observed digests; `(None, [])` when it is no stricter
@@ -1247,6 +1255,10 @@ pub fn virtual_floor(
     base: &Value,
     include_working: bool,
 ) -> R<(Option<Value>, Vec<String>)> {
+    #[cfg(test)]
+    if let Some(floor) = VIRTUAL_FLOOR.with(|v| v.borrow().clone()) {
+        return Ok((Some(floor), Vec::new()));
+    }
     let (_, committed) = committed_gp(cx, h)?;
     let floor = gp::floor_resolved(&committed);
     let mut candidates: Vec<Value> = Vec::new();

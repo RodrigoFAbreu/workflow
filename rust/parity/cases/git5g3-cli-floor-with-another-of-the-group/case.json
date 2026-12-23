@@ -1,0 +1,25 @@
+{
+  "id": "git5g3-cli-floor-with-another-of-the-group",
+  "kind": "cli",
+  "description": "--commit-gate-policy-floor is exclusive with the other options of the group",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{WF}/scripts/workflow_state.py",
+      "--commit-gate-policy-floor",
+      "a",
+      "--acceptance-gate",
+      "b"
+    ],
+    "rust": [
+      "{RUST_TARGET}/workflow-core-state-cli",
+      "--commit-gate-policy-floor",
+      "a",
+      "--acceptance-gate",
+      "b"
+    ]
+  },
+  "cwd_tree": false,
+  "env": {},
+  "normalize": []
+}
