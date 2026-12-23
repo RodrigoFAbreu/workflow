@@ -1,0 +1,17 @@
+{
+ "setup": [
+  {"land": "one", "as": "a", "version": "1.0.0"},
+  {"land": "two", "as": "b", "version": "1.0.0"},
+  {"tag": "v1.0.0", "at": "$b"},
+  {"land": "three", "as": "c", "version": "1.1.0"},
+  {"release": "v1.1.0", "at": "$c"},
+  {"land": "four", "as": "d", "version": "1.2.0"},
+  {"release": "v1.2.0", "at": "$d", "draft": true}],
+ "calls": [
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"]},
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "before": [{"release": "v1.0.0", "at": "$b"}]},
+  {"call": "classify", "args": ["$root/repo", "$c", "$c"]},
+  {"call": "classify", "args": ["$root/repo", "$d", "$d"]},
+  {"call": "publish", "args": ["$root/repo", "$c", "$c", "$c"]},
+  {"call": "publish", "args": ["$root/repo", "$a", "$a", "$a"]}]
+}

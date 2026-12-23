@@ -1,0 +1,18 @@
+{
+ "setup": [
+  {"land": "one", "as": "a", "version": "1.0.0"},
+  {"land": "feat: b", "as": "b"}],
+ "calls": [
+  {"call": "build_version", "args": ["$root/repo", "$a", "$a", null]},
+  {"call": "build_version", "args": ["$root/repo", "$a", "$a", ""]},
+  {"call": "build_version", "args": ["$root/repo", "$a", "$a", "1.0.0"]},
+  {"call": "build_version", "args": ["$root/repo", "$a", "$a", "2.0.0"]},
+  {"call": "build_version", "args": ["$root/repo", "$a", "$a", "v1"]},
+  {"call": "build_version", "args": ["$root/repo", "$a", "$a", "01.0.0"]},
+  {"call": "build_version", "args": ["$root/repo", "$b", "$b", null]},
+  {"call": "build_version", "args": ["$root/repo", "$b", "$b", ""]},
+  {"call": "build_version", "args": ["$root/repo", "$b", "$b", "1.0.0"]},
+  {"call": "build_version", "args": ["$root/repo", "$b", "$b", "2.0.0"]},
+  {"call": "build_version", "args": ["$root/repo", "$b", "$b", "v1"]},
+  {"call": "build_version", "args": ["$root/repo", "$b", "$b", "01.0.0"]}]
+}

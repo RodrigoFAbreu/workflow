@@ -1,0 +1,29 @@
+{
+  "id": "c15a-covering-tag",
+  "kind": "cli",
+  "note": "The lowest release tag after a commit on the trunk, never the commit's own, a side branch's or an odd name's.",
+  "cwd_tree": true,
+  "timeout": 300,
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/release_wrappers.py",
+      "scene.json",
+      "--",
+      "{PYTHON}",
+      "{COMPONENT}/adapters/py_call.py",
+      "--path",
+      "{ORACLE}",
+      "--path",
+      "{COMPONENT}/adapters",
+      "release_wrappers.call"
+    ],
+    "rust": [
+      "{PYTHON}",
+      "{COMPONENT}/adapters/release_wrappers.py",
+      "scene.json",
+      "--",
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  }
+}

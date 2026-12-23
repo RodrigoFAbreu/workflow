@@ -1,0 +1,45 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+theirs = 3c7e8a9f0bf4e759af58ab35b5659e0930bcd2a8
+ours = ba1b18f13797754172385f392077751a85383314
+later = 2d4e7eedde96b74eecc9b4f4ed60c4867370d4d8
+== push_branch ["repo", "origin", "main"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git push failed (exit 1): <stderr of git push>","evidence":{"argv":["git","-C","repo","push","--porcelain","--","origin","refs/heads/main:refs/heads/main"],"exit_code":1,"stderr":"<stderr of git push>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/main^{commit}"] stdin=null
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "repo", "merge-base", "--is-ancestor", "4a4e43ab05a2d6712ee75f46a592e617fa85e497", "ba1b18f13797754172385f392077751a85383314"] stdin=null
+   git ["-C", "repo", "push", "--porcelain", "--", "origin", "refs/heads/main:refs/heads/main"] stdin=null
+   -origin.git: ref refs/heads/main 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+   +origin.git: ref refs/heads/main 3c7e8a9f0bf4e759af58ab35b5659e0930bcd2a8
+   -other: ref refs/remotes/origin/HEAD 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+   -other: ref refs/remotes/origin/main 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+   +other: ref refs/remotes/origin/HEAD 3c7e8a9f0bf4e759af58ab35b5659e0930bcd2a8
+   +other: ref refs/remotes/origin/main 3c7e8a9f0bf4e759af58ab35b5659e0930bcd2a8
+== push_branch ["repo", "origin", "new"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git push failed (exit 1): <stderr of git push>","evidence":{"argv":["git","-C","repo","push","--porcelain","--","origin","refs/heads/new:refs/heads/new"],"exit_code":1,"stderr":"<stderr of git push>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/new^{commit}"] stdin=null
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/heads/new", "refs/heads/new^{}"] stdin=null
+   git ["-C", "repo", "push", "--porcelain", "--", "origin", "refs/heads/new:refs/heads/new"] stdin=null
+   +origin.git: ref refs/heads/new 3c7e8a9f0bf4e759af58ab35b5659e0930bcd2a8
+   +other: ref refs/remotes/origin/new 3c7e8a9f0bf4e759af58ab35b5659e0930bcd2a8
+== push_branch ["repo", "origin", "main"]
+#str ba1b18f13797754172385f392077751a85383314
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/main^{commit}"] stdin=null
+   git ["-C", "repo", "ls-remote", "--", "origin", "refs/heads/main", "refs/heads/main^{}"] stdin=null
+   git ["-C", "repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "repo", "merge-base", "--is-ancestor", "4a4e43ab05a2d6712ee75f46a592e617fa85e497", "ba1b18f13797754172385f392077751a85383314"] stdin=null
+   git ["-C", "repo", "push", "--porcelain", "--", "origin", "refs/heads/main:refs/heads/main"] stdin=null
+   -origin.git: ref refs/heads/main 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+   +origin.git: ref refs/heads/main 2d4e7eedde96b74eecc9b4f4ed60c4867370d4d8
+   -repo: ref refs/heads/late 2d4e7eedde96b74eecc9b4f4ed60c4867370d4d8
+   -repo: ref refs/heads/main ba1b18f13797754172385f392077751a85383314
+   +repo: ref refs/heads/late ba1b18f13797754172385f392077751a85383314
+   +repo: ref refs/heads/main 2d4e7eedde96b74eecc9b4f4ed60c4867370d4d8
+   -repo: ref refs/remotes/origin/main 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+   +repo: ref refs/remotes/origin/main 2d4e7eedde96b74eecc9b4f4ed60c4867370d4d8
+   +repo: status 'D  l.txt'

@@ -1,0 +1,17 @@
+{
+  "setup": [
+    {"commit": "repo", "as": "one", "files": {"a.txt": "a\n", "b.txt": "b\n", ".gitignore": "ign/\n"}}
+  ],
+  "calls": [
+    {"call": "status_counts", "args": ["repo"]},
+    {"before": [{"write": "repo/a.txt", "text": "changed\n"}, {"write": "repo/new dir/x.txt", "text": "x\n"}, {"write": "repo/new dir/y.txt", "text": "y\n"}, {"write": "repo/ign/z.txt", "text": "z\n"}, ["git", "repo", "mv", "b.txt", "c.txt"]], "call": "status_counts", "args": ["repo"]},
+    {"call": "status_counts", "args": ["nowhere"]},
+    {"call": "status_counts", "args": ["repo"], "options": {"config": ["-c", "bad"]}},
+    {"call": "status_counts", "args": ["repo"], "replies": [{"out": " M a\u0000?? b\u0000!! c\u0000UU d\u0000"}]},
+    {"call": "status_counts", "args": ["repo"], "replies": [{"out": "M  \u0000"}]},
+    {"call": "status_counts", "args": ["repo"], "replies": [{"out": "MMxa\u0000"}]},
+    {"call": "status_counts", "args": ["repo"], "replies": [{"out": "éé é\u0000"}]},
+    {"before": [["git", "repo", "reset", "-q", "--hard"], ["git", "repo", "clean", "-qfdx"], {"commit": "repo", "as": "attributes", "files": {".gitattributes": "a.txt filter=plant\n"}}, {"write": "repo/.git/info/exclude", "text": "filter-ran\n"}, ["git", "repo", "config", "filter.plant.clean", "test -n \"$SCENE_ITSELF\" || touch filter-ran; cat"], {"remove": "repo/a.txt"}, {"write": "repo/a.txt", "text": "a\n"}], "call": "status_counts", "args": ["repo"], "options": {"config": ["-c", "filter.plant.process=", "-c", "filter.plant.clean=", "-c", "filter.plant.smudge=", "-c", "filter.plant.required=false"]}},
+    {"call": "status_counts", "args": ["repo"]}
+  ]
+}

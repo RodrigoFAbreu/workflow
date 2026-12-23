@@ -1,0 +1,9 @@
+{
+ "setup": [
+  {"land": "feat: a", "as": "a"},
+  {"land": "docs: b", "as": "b"},
+  {"write": "repo/dist/pkg-0.1.0.txt", "text": "pkg 0.1.0 built from $b\nnonce local\n"}],
+ "calls": [
+  {"call": "publish", "args": ["$root/repo", "$b", "$b", "$b"], "on": [{"at": ["git", "push"], "nth": 1, "do": [["git", "origin.git", "-c", "user.name=O", "-c", "user.email=o@example.invalid", "tag", "-a", "-m", "theirs\n", "v0.1.0", "$b"]]}]},
+  {"call": "classify", "args": ["$root/repo", "$b", "$b"]}]
+}

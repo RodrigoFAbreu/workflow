@@ -1,0 +1,12 @@
+{
+ "setup": [
+  {"land": "feat: a", "as": "a"},
+  {"land": "feat: b", "as": "b", "raw": "{torn"},
+  {"land": "fix: c", "as": "c"}],
+ "calls": [
+  {"call": "classify", "args": ["$root/repo", "$c", "$c"]},
+  {"call": "classify", "args": ["$root/repo", "$d", "$d"], "before": [{"land": "chore: d", "as": "d", "edit": [[["release", "bump_overrides"], {"$b": "minor"}]]}]},
+  {"call": "classify", "args": ["$root/repo", "$f", "$f"], "before": [{"land": "chore: e", "as": "e", "raw": "{\"schema_version\": 99}"}, {"land": "fix: f", "as": "f"}]},
+  {"call": "classify", "args": ["$root/repo", "$d", "$d"], "on": [{"at": ["git", "ls-tree", "$b"], "exit": 128, "err": "broken\n"}]},
+  {"call": "classify", "args": ["$root/repo", "$d", "$d"], "on": [{"at": ["git", "ls-tree", "$b"], "do": [], "hang": 0, "exit": 0, "out": "odd"}]}]
+}

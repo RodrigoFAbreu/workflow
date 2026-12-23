@@ -1,0 +1,19 @@
+{
+ "setup": [
+  {"land": "one", "as": "a", "version": "1.9.0"},
+  {"tag": "v1.9.0", "at": "$a", "light": true},
+  {"release": "v1.9.0", "at": "$a"},
+  {"tag": "v01.0.0", "at": "$a"},
+  {"tag": "1.0.0", "at": "$a"},
+  {"tag": "v1.2", "at": "$a"},
+  {"tag": "nightly", "at": "$a"},
+  ["git", "repo", "checkout", "-q", "-b", "side"],
+  {"land": "side", "as": "s", "version": "3.0.0", "push": false},
+  {"tag": "v3.0.0", "at": "$s"},
+  ["git", "repo", "checkout", "-q", "main"],
+  {"land": "ten", "as": "b", "version": "1.10.0"},
+  {"land": "three", "as": "c", "version": "3.0.0"}],
+ "calls": [
+  {"call": "classify", "args": ["$root/repo", "$b", "$b"]},
+  {"call": "classify", "args": ["$root/repo", "$c", "$c"]}]
+}

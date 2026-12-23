@@ -1,0 +1,21 @@
+{
+  "calls": [
+    ["release_notes.constants"],
+    ["release_notes.digest", ""],
+    ["release_notes.digest", "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job."],
+    ["release_notes.digest", "é\n"],
+    ["release_notes.digest", "x\r\n"],
+    ["release_notes.start_marker", "demo-milestone", "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job."],
+    ["release_notes.start_marker", "{digest}", ""],
+    ["release_notes.start_marker", "a b", "x"],
+    ["release_notes.render_block", "demo-milestone", "The settings file arrives.\n\n- `settings show` prints it.\n- Telemetry v0 records each job."],
+    ["release_notes.render_block", "a", ""],
+    ["release_notes.render_block", "a", "x\n"],
+    ["release_notes.render_block", "é", "ü %s {0}"],
+    ["release_notes.render_text", []],
+    ["release_notes.render_text", [["a", "A."]]],
+    ["release_notes.render_text", [["a", null]]],
+    ["release_notes.render_text", [["b", "B."], ["a", "A.\n\nx"]]],
+    ["release_notes.render_text", [["a", null], ["b", ""]]]
+  ]
+}

@@ -1,0 +1,126 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+one = f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f
+side = 5587c53eeeb6882ce2f37e631266dc37544103a3
+two = 876076637bc05ab13efa3e5318d1cdcc2044ec3a
+lone = bbf54a1f73072feae8b46d276f686ba4b55fb5a7
+== ref_commit ["repo", "refs/heads/main"]
+#str 876076637bc05ab13efa3e5318d1cdcc2044ec3a
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/main^{commit}"] stdin=null
+== ref_commit ["repo", "refs/heads/nope"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/nope^{commit}"] stdin=null
+== ref_commit ["repo", "v1"]
+#str f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "v1^{commit}"] stdin=null
+== ref_commit ["repo", "4a4e43ab05a2d6712ee75f46a592e617fa85e497^{tree}"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git rev-parse failed (exit 1): <stderr of git rev-parse>","evidence":{"argv":["git","-C","repo","rev-parse","-q","--verify","--end-of-options","4a4e43ab05a2d6712ee75f46a592e617fa85e497^{tree}^{commit}"],"exit_code":1,"stderr":"<stderr of git rev-parse>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "4a4e43ab05a2d6712ee75f46a592e617fa85e497^{tree}^{commit}"] stdin=null
+== ref_commit ["repo", "--all"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "--all^{commit}"] stdin=null
+== ref_commit ["repo", "HEAD"]
+   {"no_optional_locks": true}
+#str 876076637bc05ab13efa3e5318d1cdcc2044ec3a
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+== tag_commit ["repo", "v1"]
+#str f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/v1^{commit}"] stdin=null
+== tag_commit ["repo", "light"]
+#str f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/light^{commit}"] stdin=null
+== tag_commit ["repo", "none"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/tags/none^{commit}"] stdin=null
+== is_ancestor ["repo", "4a4e43ab05a2d6712ee75f46a592e617fa85e497", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f"]
+#json true
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "merge-base", "--is-ancestor", "4a4e43ab05a2d6712ee75f46a592e617fa85e497", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f"] stdin=null
+== is_ancestor ["repo", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f", "4a4e43ab05a2d6712ee75f46a592e617fa85e497"]
+#json false
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "merge-base", "--is-ancestor", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f", "4a4e43ab05a2d6712ee75f46a592e617fa85e497"] stdin=null
+== is_ancestor ["repo", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f"]
+#json true
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "merge-base", "--is-ancestor", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f"] stdin=null
+== is_ancestor ["repo", "0000000000000000000000000000000000000000", "4a4e43ab05a2d6712ee75f46a592e617fa85e497"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"cannot decide whether 0000000000000000000000000000000000000000 is an ancestor of 4a4e43ab05a2d6712ee75f46a592e617fa85e497","evidence":{"argv":["git","-C","repo","merge-base","--is-ancestor","0000000000000000000000000000000000000000","4a4e43ab05a2d6712ee75f46a592e617fa85e497"],"exit_code":128,"stderr":"<stderr of git merge-base>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "merge-base", "--is-ancestor", "0000000000000000000000000000000000000000", "4a4e43ab05a2d6712ee75f46a592e617fa85e497"] stdin=null
+== is_ancestor ["repo", "a", "b"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"cannot decide whether a is an ancestor of b","evidence":{"argv":["git","-C","repo","merge-base","--is-ancestor","a","b"],"exit_code":1,"stderr":"warning: odd"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "merge-base", "--is-ancestor", "a", "b"] stdin=null
+== is_ancestor ["repo", "a", "b"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"cannot decide whether a is an ancestor of b","evidence":{"argv":["git","-C","repo","merge-base","--is-ancestor","a","b"],"exit_code":0,"stderr":"warning: odd"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "merge-base", "--is-ancestor", "a", "b"] stdin=null
+== ahead_behind ["repo", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f", "4a4e43ab05a2d6712ee75f46a592e617fa85e497"]
+#json [1,0]
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-list", "--left-right", "--count", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f...4a4e43ab05a2d6712ee75f46a592e617fa85e497"] stdin=null
+== ahead_behind ["repo", "5587c53eeeb6882ce2f37e631266dc37544103a3", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f"]
+#json [1,1]
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-list", "--left-right", "--count", "5587c53eeeb6882ce2f37e631266dc37544103a3...f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f"] stdin=null
+== ahead_behind ["repo", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f", "nope"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git rev-list failed (exit 128): <stderr of git rev-list>","evidence":{"argv":["git","-C","repo","rev-list","--left-right","--count","f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f...nope"],"exit_code":128,"stderr":"<stderr of git rev-list>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-list", "--left-right", "--count", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f...nope"] stdin=null
+== ahead_behind ["repo", "a", "b"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git rev-list --count returned '1\\n'","evidence":{"stdout":"1\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-list", "--left-right", "--count", "a...b"] stdin=null
+== ahead_behind ["repo", "a", "b"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git rev-list --count returned '1\\t-2\\n'","evidence":{"stdout":"1\t-2\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-list", "--left-right", "--count", "a...b"] stdin=null
+== ahead_behind ["repo", "a", "b"]
+#json [7,3]
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-list", "--left-right", "--count", "a...b"] stdin=null
+== ahead_behind ["repo", "a", "b"]
+#exception ValueError: invalid literal for int() with base 10: '²'
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-list", "--left-right", "--count", "a...b"] stdin=null
+== ahead_behind ["repo", "a", "b"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git rev-list --count returned unexpected output: '1\\t2\\n3\\t4\\n'","evidence":{"argv":"git rev-list --count","stdout":"1\t2\n3\t4\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-list", "--left-right", "--count", "a...b"] stdin=null
+== merge_base ["repo", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f", "5587c53eeeb6882ce2f37e631266dc37544103a3"]
+#str 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "merge-base", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f", "5587c53eeeb6882ce2f37e631266dc37544103a3"] stdin=null
+== merge_base ["repo", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f", "bbf54a1f73072feae8b46d276f686ba4b55fb5a7"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "merge-base", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f", "bbf54a1f73072feae8b46d276f686ba4b55fb5a7"] stdin=null
+== merge_base ["repo", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f", "nope"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git merge-base failed (exit 128): <stderr of git merge-base>","evidence":{"argv":["git","-C","repo","merge-base","f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f","nope"],"exit_code":128,"stderr":"<stderr of git merge-base>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "merge-base", "f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f", "nope"] stdin=null
+== merge_base ["repo", "a", "b"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git merge-base returned unexpected output: 'x\\ny\\n'","evidence":{"argv":"git merge-base","stdout":"x\ny\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "merge-base", "a", "b"] stdin=null
+== first_parent_log ["repo", "4a4e43ab05a2d6712ee75f46a592e617fa85e497", "main"]
+#json ["f0cf5bb2b9bde10ad97b3a1606545dd65cb7bf8f","876076637bc05ab13efa3e5318d1cdcc2044ec3a"]
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-list", "--first-parent", "--reverse", "4a4e43ab05a2d6712ee75f46a592e617fa85e497..main"] stdin=null
+== first_parent_log ["repo", "main", "main"]
+#json []
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-list", "--first-parent", "--reverse", "main..main"] stdin=null
+== first_parent_log ["repo", "4a4e43ab05a2d6712ee75f46a592e617fa85e497", "nope"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git rev-list failed (exit 128): <stderr of git rev-list>","evidence":{"argv":["git","-C","repo","rev-list","--first-parent","--reverse","4a4e43ab05a2d6712ee75f46a592e617fa85e497..nope"],"exit_code":128,"stderr":"<stderr of git rev-list>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-list", "--first-parent", "--reverse", "4a4e43ab05a2d6712ee75f46a592e617fa85e497..nope"] stdin=null

@@ -1,0 +1,149 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+== forge.view_release ["v1.0.0"]
+#json {"tag":"v1.0.0","is_draft":false,"url":"https://github.com/owner/name/releases/tag/v1.0.0","assets":[{"name":"pkg.whl","size":11},{"name":"SHA256SUMS","size":4}]}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#json {"tag":"v1.0.0","is_draft":true,"url":"https://github.com/owner/name/releases/tag/v1.0.0","assets":[]}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release view v1.0.0 returned v1.0.1","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release view v1.0.0 returned V1.0.0","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release view v1.0.0 failed (exit 1)","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"exit_code":1,"stderr":"release not found","stdout":"x"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release view v1.0.0 failed (exit 2)","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"exit_code":2,"stderr":"release not found","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not JSON","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release view v1.0.0 failed (exit 1)","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"exit_code":1,"stderr":"Release not found","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release view v1.0.0 failed (exit 1)","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"exit_code":1,"stderr":"HTTP 404: Not Found (https://api.github.com/repos/owner/name/releases/tags/v1.0.0)","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release view v1.0.0 failed (exit -1)","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"exit_code":-1,"stderr":"release not found","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release view v1.0.0 failed (exit 4)","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"exit_code":4,"stderr":"To get started with GitHub CLI, please run:  gh auth login","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release view v1.0.0 failed (exit 1)","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"exit_code":1,"stderr":"error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release view v1.0.0 failed (exit 1)","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"exit_code":1,"stderr":"HTTP 500: Internal Server Error (https://api.github.com/graphql)","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not JSON","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"stdout":"<html>not json</html>\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not a JSON dict","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"stdout":"[]"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not JSON","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh release view v1.0.0 failed (exit 1)","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"exit_code":1,"stderr":"","stdout":"{\"tagName\": \"v1.0.0\", \"isDraft\": false, \"url\": \"https://github.com/owner/name/releases/tag/v1.0.0\", \"assets\": [{\"name\": \"pkg.whl\", \"size\": 11}, {\"name\": \"SHA256SUMS\", \"size\": 4}]}\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output lacks 'tagName'","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"record":{"isDraft":false,"url":"https://github.com/owner/name/releases/tag/v1.0.0","assets":[{"name":"pkg.whl","size":11},{"name":"SHA256SUMS","size":4}]}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output lacks 'isDraft'","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"record":{"tagName":"v1.0.0","url":"https://github.com/owner/name/releases/tag/v1.0.0","assets":[{"name":"pkg.whl","size":11},{"name":"SHA256SUMS","size":4}]}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output lacks 'assets'","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"record":{"tagName":"v1.0.0","isDraft":false,"url":"https://github.com/owner/name/releases/tag/v1.0.0"}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output lacks 'url'","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"record":{"tagName":"v1.0.0","isDraft":false,"assets":[{"name":"pkg.whl","size":11},{"name":"SHA256SUMS","size":4}]}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output has 'assets' = None, not <class 'list'>","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"record":{"tagName":"v1.0.0","isDraft":false,"url":"https://github.com/owner/name/releases/tag/v1.0.0","assets":null}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output has 'assets' = {}, not <class 'list'>","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"record":{"tagName":"v1.0.0","isDraft":false,"url":"https://github.com/owner/name/releases/tag/v1.0.0","assets":{}}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output lacks 'name'","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"record":1}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output lacks 'size'","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"record":{"name":"a"}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output lacks 'name'","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"record":{"size":1}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output has 'size' = True, not <class 'int'>","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"record":{"name":"a","size":true}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output has 'size' = 1.0, not <class 'int'>","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"record":{"name":"a","size":{"__float__":"1.0"}}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#json {"tag":"v1.0.0","is_draft":false,"url":"https://github.com/owner/name/releases/tag/v1.0.0","assets":[{"name":"a","size":-1}]}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output has 'tagName' = 1, not <class 'str'>","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"record":{"tagName":1,"isDraft":false,"url":"https://github.com/owner/name/releases/tag/v1.0.0","assets":[{"name":"pkg.whl","size":11},{"name":"SHA256SUMS","size":4}]}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output has 'isDraft' = 0, not <class 'bool'>","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"record":{"tagName":"v1.0.0","isDraft":0,"url":"https://github.com/owner/name/releases/tag/v1.0.0","assets":[{"name":"pkg.whl","size":11},{"name":"SHA256SUMS","size":4}]}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output has 'url' = None, not <class 'str'>","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"record":{"tagName":"v1.0.0","isDraft":false,"url":null,"assets":[{"name":"pkg.whl","size":11},{"name":"SHA256SUMS","size":4}]}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output has 'assets' = 5, not <class 'list'>","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"record":{"tagName":5,"isDraft":false,"url":"https://github.com/owner/name/releases/tag/v1.0.0","assets":5}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output has 'url' = None, not <class 'str'>","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"],"record":{"tagName":"x","isDraft":false,"url":null,"assets":[{"name":"pkg.whl","size":11},{"name":"SHA256SUMS","size":4}]}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== forge.view_release [""]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null

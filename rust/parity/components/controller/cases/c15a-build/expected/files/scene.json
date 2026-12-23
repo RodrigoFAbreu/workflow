@@ -1,0 +1,17 @@
+{
+ "setup": [
+  {"land": "one", "as": "a", "version": "1.0.0"},
+  {"land": "feat: b", "as": "b"}],
+ "calls": [
+  {"call": "build", "args": ["$root/repo", "$b", "$b", "1.1.0"]},
+  {"call": "build", "args": ["$root/repo", "$b", "$b", "1.2.0"], "on": [{"at": ["tool", "build"], "exit": 0}]},
+  {"call": "build", "args": ["$root/repo", "$b", "$b", "1.1.0"], "on": [{"at": ["tool", "build"], "exit": 4, "err": "broken\n"}]},
+  {"call": "build", "args": ["$root/repo", "$a", "$a", null]},
+  {"call": "build", "args": ["$root/repo", "$b", "$b", null]},
+  {"call": "build", "args": ["$root/repo", "$b", "$b", ""]},
+  {"call": "build", "args": ["$root/repo", "$b", "$b", "1.1"]},
+  {"call": "build", "args": ["$root/repo", "$a", "$a", null], "before": [["git", "repo", "checkout", "-q", "$a"]]},
+  {"call": "build", "args": ["$root/repo", "$a", "HEAD", "1.0.0"]},
+  {"call": "build", "args": ["$root/repo", "$a", "$a", "1.0.1"]},
+  {"call": "build", "args": ["$root/repo", "$a", "nothing", null]}]
+}

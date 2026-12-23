@@ -1,0 +1,53 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+== git_version ["repo"]
+#json [2,37,1]
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "version"] stdin=null
+== git_version ["repo"]
+#json [2,45,0]
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "version"] stdin=null
+== git_version ["repo"]
+#json [2,39,2]
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "version"] stdin=null
+== git_version ["repo"]
+#json [2,50,0]
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "version"] stdin=null
+== git_version ["repo"]
+#json [2,50,0]
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "version"] stdin=null
+== git_version ["repo"]
+#json [2,7,0]
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "version"] stdin=null
+== git_version ["repo"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git version returned 'git version 2.\\n'","evidence":{"stdout":"git version 2.\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "version"] stdin=null
+== git_version ["repo"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git version returned 'git version x.1\\n'","evidence":{"stdout":"git version x.1\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "version"] stdin=null
+== git_version ["repo"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git version returned 'hg 6\\n'","evidence":{"stdout":"hg 6\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "version"] stdin=null
+== git_version ["repo"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git version returned ''","evidence":{"stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "version"] stdin=null
+== git_version ["repo"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git version returned ' git version 2.1.0\\n'","evidence":{"stdout":" git version 2.1.0\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "version"] stdin=null
+== git_version ["repo"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git version returned 'git version ٢.1.0\\n'","evidence":{"stdout":"git version ٢.1.0\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "version"] stdin=null
+== git_version ["repo"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git version failed (exit 3): no","evidence":{"argv":["git","-C","repo","version"],"exit_code":3,"stderr":"no"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "version"] stdin=null

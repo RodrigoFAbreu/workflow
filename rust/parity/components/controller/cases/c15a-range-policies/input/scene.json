@@ -1,0 +1,15 @@
+{
+ "setup": [
+  {"land": "anything", "as": "a", "version": "1.0.0"},
+  {"land": "feat!: no policy", "as": "n", "raw": null},
+  {"land": "feat: b", "as": "b"},
+  {"land": "perf: c", "as": "c", "edit": [[["release", "change_types", "perf"], "minor"]]},
+  {"land": "chore: d", "as": "d", "edit": [[["release", "change_types", "perf"]]]}],
+ "calls": [
+  {"call": "classify", "args": ["$root/repo", "$b", "$n"]},
+  {"call": "classify", "args": ["$root/repo", "$b", "$b"]},
+  {"call": "classify", "args": ["$root/repo", "$d", "$d"]},
+  {"call": "classify", "args": ["$root/repo", "$e", "$e"], "before": [{"land": "chore: e", "as": "e", "edit": [[["release", "bump_overrides"], {"$a": "major"}]]}]},
+  {"call": "classify", "args": ["$root/repo", "$f", "$f"], "before": [{"land": "chore: f", "as": "f", "edit": [[["release", "bump_overrides"], {"$n": "none"}]]}]},
+  {"call": "classify", "args": ["$root/repo", "$g", "$g"], "before": [{"land": "chore: g", "as": "g", "edit": [[["release", "bump_overrides"], {"$c": "patch"}]]}]}]
+}

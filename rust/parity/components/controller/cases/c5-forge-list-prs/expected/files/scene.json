@@ -1,0 +1,26 @@
+{
+  "setup": [],
+  "calls": [
+    {"call": "forge.list_prs", "args": ["milestone/wi-1"], "gh": [{"out": "[]\n"}]},
+    {"call": "forge.list_prs", "args": ["milestone/wi-1"], "gh": [{"like": "pr", "each": [{}, {"number": 4, "state": "MERGED", "isDraft": false, "mergedAt": "2026-09-01T00:00:00Z", "mergeCommit": {"oid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}, "mergeStateStatus": "UNKNOWN"}, {"number": 3, "state": "CLOSED", "baseRefName": "other", "isCrossRepository": true}]}]},
+    {"call": "forge.list_prs", "args": ["milestone/wi-1"], "gh": [{"like": "pr", "each": [{}, {"headRefName": "milestone/wi-10"}]}]},
+    {"call": "forge.list_prs", "args": ["milestone/wi-1"], "gh": [{"like": "pr", "each": [{"headRefName": "other"}, {"url": null}]}]},
+    {"call": "forge.list_prs", "args": ["milestone/wi-1"], "gh": [{"like": "pr", "each": [{"state": "open"}]}]},
+    {"call": "forge.list_prs", "args": ["milestone/wi-1"], "gh": [{"like": "pr", "times": 200}]},
+    {"call": "forge.list_prs", "args": ["milestone/wi-1"], "options": {"pr_list_limit": 2}, "gh": [{"like": "pr", "times": 2}]},
+    {"call": "forge.list_prs", "args": ["milestone/wi-1"], "options": {"pr_list_limit": 2}, "gh": [{"like": "pr", "times": 3}]},
+    {"call": "forge.list_prs", "args": ["milestone/wi-1"], "options": {"pr_list_limit": 2}, "gh": [{"like": "pr", "times": 1}]},
+    {"call": "forge.list_prs", "args": ["milestone/wi-1"], "options": {"pr_list_limit": 2}, "gh": [{"out": "[1, 2]"}]},
+    {"call": "forge.list_prs", "args": ["milestone/wi-1"], "gh": [{"out": "[1]"}]},
+    {"call": "forge.list_prs", "args": ["milestone/wi-1"], "gh": [{"out": "[null]"}]},
+    {"call": "forge.list_prs", "args": ["milestone/wi-1"], "gh": [{"out": "[[]]"}]},
+    {"call": "forge.list_prs", "args": ["milestone/wi-1"], "gh": [{"like": "pr"}]},
+    {"call": "forge.list_prs", "args": ["milestone/wi-1"], "gh": [{"out": ""}]},
+    {"call": "forge.list_prs", "args": ["milestone/wi-1"], "gh": [{"out": "<html>not json</html>\n"}]},
+    {"call": "forge.list_prs", "args": ["milestone/wi-1"], "gh": [{"exit": 1, "err": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com\n"}]},
+    {"call": "forge.list_prs", "args": ["milestone/wi-1"], "gh": [{"exit": 1, "like": "pr", "each": [{}]}]},
+    {"call": "forge.list_prs", "args": [""], "gh": [{"out": "[]"}]},
+    {"call": "forge.list_prs", "args": ["--web"], "gh": [{"out": "[]"}]},
+    {"call": "forge.list_prs", "args": ["ünï\nx y"], "gh": [{"exit": 1, "err": "error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com\n"}]}
+  ]
+}

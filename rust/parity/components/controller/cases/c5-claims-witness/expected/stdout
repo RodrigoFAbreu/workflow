@@ -1,0 +1,200 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+first = 9cf1e26cb1a94643ccc8636ceeb12c8721e5292c
+== checkpoint_claims.check ["repo", "wi-1"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", ".workflow-manager/installation.json"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", ".workflow-manager/installation.json"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", ".workflow-manager/installation.json"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_open: an amendment of wi-1 is open in this repository (sequence 1); finish the amendment (`/milestone-plan`, review, `/approve-review plan`) and merge its approval into this branch, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","status":"OPEN","cause":"managed_amendment_open"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_open: an amendment of wi-1 is resolving in this repository (sequence 2); finish the amendment (`/milestone-plan`, review, `/approve-review plan`) and merge its approval into this branch, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","status":"RESOLVING","cause":"managed_amendment_open"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_open: an amendment of wi-1 is open in this repository (sequence 1000000000000000000000000000000); finish the amendment (`/milestone-plan`, review, `/approve-review plan`) and merge its approval into this branch, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","status":"OPEN","cause":"managed_amendment_open"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is RESOLVED without a positive amendment_seq or a resolution projection; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is RESOLVED without a positive amendment_seq or a resolution projection; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#exception TypeError: cannot use 'list' as a set element (unhashable type: 'list')
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#exception TypeError: cannot use 'dict' as a set element (unhashable type: 'dict')
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_open: an amendment of wi-1 is open in this repository (sequence 1); finish the amendment (`/milestone-plan`, review, `/approve-review plan`) and merge its approval into this branch, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","status":"OPEN","cause":"managed_amendment_open"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_open: an amendment of wi-1 is open in this repository (sequence 3); finish the amendment (`/milestone-plan`, review, `/approve-review plan`) and merge its approval into this branch, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","status":"OPEN","cause":"managed_amendment_open"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_open: an amendment of wi-1 is open in this repository (sequence 1); finish the amendment (`/milestone-plan`, review, `/approve-review plan`) and merge its approval into this branch, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","status":"OPEN","cause":"managed_amendment_open"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json cannot be read (not a regular file); inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json cannot be read (not a regular file); inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json cannot be read (too large); inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json is torn, of another schema or item, or has an unknown status; inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the amendment witness <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json cannot be read (not a regular file); inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.amendment.json","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null

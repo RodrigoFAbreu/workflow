@@ -1,0 +1,114 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+a = 6f705cb88f2f6ab8e56439afa5990b6c3c2931b3
+b = 88da7d679a7d66cccdc163c2fe543bf15c2d5bf3
+== resumed_tag_notes ["$root/repo", "$b", "v0.1.0", "0.1.0", "$a"]
+#json ["pkg v0.1.0\n\nFirst.",{"text":"First.","used":[{"commit":"6f705cb88f2f6ab8e56439afa5990b6c3c2931b3","block":{"work_item_id":"one","digest":"6ccbae3c549451073bfcd5d56254fc65cba81b7c44192ef9fb4e68b91872d342","notes":"First.","problem":null}}],"superseded":[],"summary":"included one (6f705cb88f2f6ab8e56439afa5990b6c3c2931b3)"}]
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "87ce8e2b9dbfdca7ac28e913efceb6ea7fb6ecaf"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "cat-file", "-t", "refs/tags/v0.1.0"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "tag", "refs/tags/v0.1.0"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3", "6f705cb88f2f6ab8e56439afa5990b6c3c2931b3"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3", "6f705cb88f2f6ab8e56439afa5990b6c3c2931b3"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "6f705cb88f2f6ab8e56439afa5990b6c3c2931b3"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "9e4d13c5d692745c913315b365ac5d127f4b85a8"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "6f705cb88f2f6ab8e56439afa5990b6c3c2931b3"] stdin=null
+== resumed_tag_notes ["$root/repo", "$b", "v0.1.0", "0.1.0", "$a"]
+   {"remote": true}
+#json ["pkg v0.1.0\n\nFirst.",{"text":"First.","used":[{"commit":"6f705cb88f2f6ab8e56439afa5990b6c3c2931b3","block":{"work_item_id":"one","digest":"6ccbae3c549451073bfcd5d56254fc65cba81b7c44192ef9fb4e68b91872d342","notes":"First.","problem":null}}],"superseded":[],"summary":"included one (6f705cb88f2f6ab8e56439afa5990b6c3c2931b3)"}]
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "87ce8e2b9dbfdca7ac28e913efceb6ea7fb6ecaf"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/tags/v0.1.0"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/v0.1.0"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "-t", "d1b0a2fd3cf8e2a69ad8e02755bd2fc3b1b87b7e"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "tag", "d1b0a2fd3cf8e2a69ad8e02755bd2fc3b1b87b7e"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3", "6f705cb88f2f6ab8e56439afa5990b6c3c2931b3"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3", "6f705cb88f2f6ab8e56439afa5990b6c3c2931b3"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "6f705cb88f2f6ab8e56439afa5990b6c3c2931b3"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "9e4d13c5d692745c913315b365ac5d127f4b85a8"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "6f705cb88f2f6ab8e56439afa5990b6c3c2931b3"] stdin=null
+== resumed_tag_notes ["$root/repo", "$b", "v0.1.1", "0.1.1", "$b"]
+#json ["pkg v0.1.1\n\nSecond.",{"text":"Second.","used":[{"commit":"88da7d679a7d66cccdc163c2fe543bf15c2d5bf3","block":{"work_item_id":"two","digest":"1e8bbbab2a0b0e51cce5a6867182b081c60b35e2512744847021b624729a8218","notes":"Second.","problem":null}}],"superseded":[],"summary":"included two (88da7d679a7d66cccdc163c2fe543bf15c2d5bf3)"}]
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "87ce8e2b9dbfdca7ac28e913efceb6ea7fb6ecaf"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "cat-file", "-t", "refs/tags/v0.1.1"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "tag", "refs/tags/v0.1.1"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "6f705cb88f2f6ab8e56439afa5990b6c3c2931b3", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "6f705cb88f2f6ab8e56439afa5990b6c3c2931b3..88da7d679a7d66cccdc163c2fe543bf15c2d5bf3"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3"] stdin=null
+== resumed_tag_notes ["$root/repo", "$b", "v0.1.1", "0.1.1", "$b"]
+   {"remote": true}
+#json ["pkg v0.1.1\n\nSecond.",{"text":"Second.","used":[{"commit":"88da7d679a7d66cccdc163c2fe543bf15c2d5bf3","block":{"work_item_id":"two","digest":"1e8bbbab2a0b0e51cce5a6867182b081c60b35e2512744847021b624729a8218","notes":"Second.","problem":null}}],"superseded":[],"summary":"included two (88da7d679a7d66cccdc163c2fe543bf15c2d5bf3)"}]
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "87ce8e2b9dbfdca7ac28e913efceb6ea7fb6ecaf"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/tags/v0.1.1"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/v0.1.1"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "-t", "b1fb2b7571f715f1122610073e532df94aaa9e3d"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "tag", "b1fb2b7571f715f1122610073e532df94aaa9e3d"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "6f705cb88f2f6ab8e56439afa5990b6c3c2931b3", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "6f705cb88f2f6ab8e56439afa5990b6c3c2931b3..88da7d679a7d66cccdc163c2fe543bf15c2d5bf3"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "commit", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3"] stdin=null
+== resumed_tag_notes ["$root/repo", "$b", "v0.2.0", "0.2.0", "$b"]
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"the release notes of v0.2.0 are missing: no commit of the release range carries a release-notes block; fix: supply the notes in a later trunk commit, which the publish then releases, whose message carries a release-notes block for each milestone of the range: the merged pull request's block copied verbatim, or one printed by `python3 tools/release.py notes-block --work-item <id> <file>`; or opt out for this release: a trunk commit that removes {release_notes} from release.publication.notes in .workflow-controller/policy.json makes the publish render the fixed text","evidence":{"notes_outcome":"missing","notes_problems":["no commit of the release range carries a release-notes block"],"release_range":["88da7d679a7d66cccdc163c2fe543bf15c2d5bf3","88da7d679a7d66cccdc163c2fe543bf15c2d5bf3"]}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "87ce8e2b9dbfdca7ac28e913efceb6ea7fb6ecaf"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "cat-file", "-t", "refs/tags/v0.2.0"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "tag", "refs/tags/v0.2.0"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "6f705cb88f2f6ab8e56439afa5990b6c3c2931b3", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3..88da7d679a7d66cccdc163c2fe543bf15c2d5bf3"] stdin=null
+== resumed_tag_notes ["$root/repo", "$b", "v0.2.0", "0.2.0", "$b"]
+   {"remote": true}
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"the release notes of v0.2.0 are missing: no commit of the release range carries a release-notes block; fix: supply the notes in a later trunk commit, which the publish then releases, whose message carries a release-notes block for each milestone of the range: the merged pull request's block copied verbatim, or one printed by `python3 tools/release.py notes-block --work-item <id> <file>`; or opt out for this release: a trunk commit that removes {release_notes} from release.publication.notes in .workflow-controller/policy.json makes the publish render the fixed text","evidence":{"notes_outcome":"missing","notes_problems":["no commit of the release range carries a release-notes block"],"release_range":["88da7d679a7d66cccdc163c2fe543bf15c2d5bf3","88da7d679a7d66cccdc163c2fe543bf15c2d5bf3"]}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "87ce8e2b9dbfdca7ac28e913efceb6ea7fb6ecaf"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/tags/v0.2.0"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/v0.2.0"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "-t", "ccd6408c7f6d7a97a035443cf710812529299146"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "tag", "ccd6408c7f6d7a97a035443cf710812529299146"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "6f705cb88f2f6ab8e56439afa5990b6c3c2931b3", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3..88da7d679a7d66cccdc163c2fe543bf15c2d5bf3"] stdin=null
+== resumed_tag_notes ["$root/repo", "$b", "v0.3.0", "0.3.0", "$b"]
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"the release notes of v0.3.0 are unreadable: reading the tag failed (git cat-file failed (exit 128): <stderr of git cat-file>); fix: rerun the publish, or create the release for v0.3.0 by hand, with the right notes","evidence":{"tag":"v0.3.0","notes_outcome":"unreadable","git":{"argv":["git","-C","<ROOT>/repo","cat-file","-t","refs/tags/v0.3.0"],"exit_code":128,"stderr":"<stderr of git cat-file>"}}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "87ce8e2b9dbfdca7ac28e913efceb6ea7fb6ecaf"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "cat-file", "-t", "refs/tags/v0.3.0"] stdin=null
+== resumed_tag_notes ["$root/repo", "$b", "v0.3.0", "0.3.0", "$b"]
+   {"remote": true}
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"the release notes of v0.3.0 are unreadable: reading the tag failed (origin has no single tag v0.3.0 to read); fix: rerun the publish, or create the release for v0.3.0 by hand, with the right notes","evidence":{"tag":"v0.3.0","notes_outcome":"unreadable","git":{"tag":"v0.3.0","remote":"origin","stdout":""}}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "87ce8e2b9dbfdca7ac28e913efceb6ea7fb6ecaf"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "ls-remote", "--", "origin", "refs/tags/v0.3.0"] stdin=null
+== resumed_tag_notes ["$root/repo", "$b", "v0.1.1", "0.1.1", "$b"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git ls-remote failed (exit 128): no route","evidence":{"argv":["git","-C","<ROOT>/repo","ls-remote","--tags","--","origin"],"exit_code":128,"stderr":"no route"}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "88da7d679a7d66cccdc163c2fe543bf15c2d5bf3", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "87ce8e2b9dbfdca7ac28e913efceb6ea7fb6ecaf"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "cat-file", "-t", "refs/tags/v0.1.1"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "tag", "refs/tags/v0.1.1"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null

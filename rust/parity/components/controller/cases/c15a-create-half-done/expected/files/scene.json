@@ -1,0 +1,9 @@
+{
+ "setup": [
+  {"land": "one", "as": "a", "version": "1.0.0"},
+  {"write": "repo/dist/pkg-1.0.0.txt", "text": "pkg 1.0.0 built from $a\nnonce local\n"}],
+ "calls": [
+  {"call": "publish", "args": ["$root/repo", "$a", "$a", "$a"], "on": [{"at": ["gh", "create"], "exit": 1, "err": "HTTP 500\n", "do": [{"release": "v1.0.0", "at": "$a", "draft": true, "assets": {"pkg-1.0.0.txt": "pkg 1.0.0 built from $a\nnonce seed\n"}}]}]},
+  {"call": "publish", "args": ["$root/repo", "$a", "$a", "$a"]},
+  {"call": "publish", "args": ["$root/repo", "$a", "$a", "$a"]}]
+}

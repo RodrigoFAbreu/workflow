@@ -1,0 +1,24 @@
+{
+  "setup": [
+    ["git", "repo", "switch", "-q", "-c", "in-the-way"],
+    {"commit": "repo", "as": "way", "files": {"w.txt": "w\n"}},
+    ["git", "repo", "switch", "-q", "-c", "conflict", "$base"],
+    {"commit": "repo", "as": "conflict", "files": {"README.md": "branch side\n", "é.txt": "ours\n"}},
+    ["git", "repo", "switch", "-q", "-c", "topic", "$base"],
+    {"commit": "repo", "as": "topic", "files": {"branch.txt": "b\n"}},
+    ["git", ".", "clone", "-q", "origin.git", "other"],
+    ["git", "other", "remote", "set-url", "origin", "../origin.git"],
+    {"commit": "other", "as": "trunk", "files": {"README.md": "trunk side\n", "é.txt": "theirs\n", "trunk.txt": "t\n"}},
+    ["git", "other", "push", "-q", "origin", "main"],
+    ["git", "repo", "fetch", "-q", "--no-write-fetch-head", "origin", "main:refs/remotes/origin/main"]
+  ],
+  "calls": [
+    {"before": [{"write": "repo/branch.txt", "text": "edited\n"}], "call": "merge_trunk", "args": ["repo", "origin", "main"]},
+    {"before": [["git", "repo", "checkout", "-q", "--", "."]], "call": "merge_trunk", "args": ["repo", "origin", "main"]},
+    {"call": "merge_trunk", "args": ["repo", "origin", "main"]},
+    {"call": "merge_trunk", "args": ["repo", "origin", "absent"]},
+    {"before": [["git", "repo", "switch", "-q", "conflict"], {"write": "repo/kept.txt", "text": "untracked\n"}], "call": "merge_trunk", "args": ["repo", "origin", "main"]},
+    {"before": [["git", "repo", "switch", "-q", "in-the-way"], {"write": "repo/trunk.txt", "text": "untracked\n"}], "call": "merge_trunk", "args": ["repo", "origin", "main"]},
+    {"before": [{"remove": "repo/trunk.txt"}, ["git", "repo", "switch", "-q", "conflict"]], "call": "merge_trunk", "args": ["repo", "origin", "main"], "replies": [null, null, null, null, {"exit": 128, "err": "fatal: no\n"}]}
+  ]
+}

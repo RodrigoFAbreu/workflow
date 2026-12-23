@@ -7,9 +7,12 @@
 #![deny(clippy::undocumented_unsafe_blocks)]
 
 pub mod buildinfo;
+pub mod checkpoint_claims;
 pub mod conventional_commit;
 pub mod decision;
 pub mod errors;
+pub mod forge;
+pub mod gitrepo;
 pub mod handoff;
 pub mod harness;
 pub mod identity;
@@ -18,6 +21,9 @@ pub mod parity_ops;
 pub mod pr_report;
 pub mod protocol_schema;
 pub mod pytoml;
+pub mod release_notes;
+pub mod release_txn;
+pub mod repo_policy;
 pub mod review_rounds;
 pub mod route_select;
 pub mod routing;

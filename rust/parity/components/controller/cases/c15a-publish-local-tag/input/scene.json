@@ -1,0 +1,11 @@
+{
+ "setup": [
+  {"land": "feat: a", "as": "a"},
+  {"land": "docs: b", "as": "b"},
+  {"write": "repo/dist/pkg-0.1.0.txt", "text": "pkg 0.1.0 built from $b\nnonce local\n"},
+  {"tag": "v0.1.0", "at": "$b", "push": false, "message": "pkg v0.1.0\n"}],
+ "calls": [
+  {"call": "publish", "args": ["$root/repo", "$b", "$b", "$b"]},
+  {"call": "publish", "args": ["$root/repo", "$b", "$b", "$b"], "before": [["git", "repo", "update-ref", "-d", "refs/tags/v0.1.0"], ["git", "repo", "tag", "v0.1.0", "$b"]]},
+  {"call": "publish", "args": ["$root/repo", "$b", "$b", "$b"], "before": [["git", "repo", "update-ref", "refs/tags/v0.1.0", "$a"]]}]
+}

@@ -1,0 +1,18 @@
+{
+  "setup": [],
+  "calls": [
+    {"call": "fetch", "args": ["repo", "origin", []]},
+    {"call": "fetch", "args": ["repo", "origin", ["+refs/heads/main:refs/remotes/origin/main"]]},
+    {"call": "fetch", "args": ["repo", "origin", ["refs/heads/main:refs/heads/main"]]},
+    {"call": "fetch", "args": ["repo", "origin", ["refs/heads/main"]]},
+    {"call": "fetch", "args": ["repo", "origin", ["refs/tags/v1:refs/tags/v1"]]},
+    {"call": "fetch", "args": ["repo", "origin", ["+refs/tags/*:refs/tags/*"]]},
+    {"call": "fetch", "args": ["repo", "origin", ["refs/heads/main:refs/remotes/other/main"]]},
+    {"call": "fetch", "args": ["repo", "origin", ["main:refs/remotes/origin/main"]]},
+    {"call": "fetch", "args": ["repo", "origin", [""]]},
+    {"call": "fetch", "args": ["repo", "origin", [":"]]},
+    {"call": "fetch", "args": ["repo", "origin", ["refs/heads/main:refs/remotes/origin/main", "refs/heads/it's:x"]]},
+    {"call": "fetch", "args": ["repo", "origin", ["refs/heads/main:refs/remotes/origin/a:b"]]},
+    {"call": "fetch", "args": ["repo", "origin", ["refs/heads/x:refs/remotes/origin"]]}
+  ]
+}

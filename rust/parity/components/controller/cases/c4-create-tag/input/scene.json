@@ -1,0 +1,22 @@
+{
+  "setup": [
+    {"commit": "repo", "as": "one", "files": {"a.txt": "a\n"}},
+    ["git", "repo", "tag", "light", "$base"],
+    ["git", "repo", "config", "tag.gpgSign", "true"]
+  ],
+  "calls": [
+    {"call": "create_annotated_tag", "args": ["repo", "v1", "$base", "Release 1"]},
+    {"call": "tag_message", "args": ["repo", "v1"]},
+    {"call": "create_annotated_tag", "args": ["repo", "v1", "$one", "again"]},
+    {"call": "create_annotated_tag", "args": ["repo", "v2", "$one", "# Heading\n\n  kept  \n\n\n"], "options": {"tagger": ["github-actions[bot]", "1+bot@example.invalid"]}},
+    {"call": "tag_message", "args": ["repo", "v2"]},
+    {"call": "create_annotated_tag", "args": ["repo", "v3", "$one", ""]},
+    {"call": "tag_message", "args": ["repo", "v3"]},
+    {"call": "create_annotated_tag", "args": ["repo", "bad..name", "$one", "m"]},
+    {"call": "create_annotated_tag", "args": ["repo", "v4", "nope", "m"]},
+    {"call": "create_annotated_tag", "args": ["repo", "v4", "nope", "m"], "options": {"tagger": ["a", "b"]}},
+    {"call": "create_annotated_tag", "args": ["repo", "light", "$one", "m"]},
+    {"call": "create_annotated_tag", "args": ["repo", "v5", "$one", "m"], "race": {"at": "tag", "do": [["git", "repo", "update-ref", "refs/tags/v5", "$base"]]}},
+    {"call": "create_annotated_tag", "args": ["repo", "v6", "$one", "nul \u0000 inside"]}
+  ]
+}

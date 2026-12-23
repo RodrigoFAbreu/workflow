@@ -1,0 +1,19 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+== write_checksums ["$root/out", {"b": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "a": "1111111111111111111111111111111111111111111111111111111111111111"}, "SHA256SUMS"]
+#str <ROOT>/out/SHA256SUMS
+== sha256_file ["$root/out/SHA256SUMS"]
+#str d8590825e30ce37031026c0e0196ae163e56dcfeb7398d5c6e2bbf697cf578b1
+== sha256_file ["$root/empty"]
+#str e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+== sha256_file ["$root/none"]
+#exception FileNotFoundError: [Errno 2] No such file or directory: '<ROOT>/none'
+== sha256_file ["$root/out"]
+#exception IsADirectoryError: [Errno 21] Is a directory: '<ROOT>/out'
+== write_checksums ["$root/out", {}, "../escaped"]
+#refusal {"class":"RuntimeContainmentError","code":"RUNTIME_CONTAINMENT_VIOLATION","message":"refusing to write <ROOT>/out/../escaped -- it is outside the permitted root <ROOT>/out","evidence":{"path":"<ROOT>/out/../escaped","root":"<ROOT>/out"}}
+== write_checksums ["$root/out", {}, "link"]
+#refusal {"class":"RuntimeContainmentError","code":"RUNTIME_CONTAINMENT_VIOLATION","message":"refusing to write <ROOT>/out/link -- it is outside the permitted root <ROOT>/out","evidence":{"path":"<ROOT>/out/link","root":"<ROOT>/out"}}
+== write_checksums ["$root/none", {}, "SHA256SUMS"]
+#exception FileNotFoundError: [Errno 2] No such file or directory: '<ROOT>/none/SHA256SUMS'
+== write_checksums ["$root/blocked", {}, "SHA256SUMS"]
+#exception NotADirectoryError: [Errno 20] Not a directory: '<ROOT>/blocked/SHA256SUMS'

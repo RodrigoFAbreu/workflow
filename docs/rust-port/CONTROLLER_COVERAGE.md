@@ -10,10 +10,10 @@ in its own setting, so it needs its own verdict.
 
 | Verdict | Classes | Tests | Meaning |
 |---|---:|---:|---|
-| `mirrored` | 44 | 207 | Rust tests or parity cases cover the class's scenarios (cited) |
+| `mirrored` | 86 | 491 | Rust tests or parity cases cover the class's scenarios (cited) |
 | `function-covered` | 0 | 0 | every ported function the class uses has a parity case (cited) |
 | `exempt-candidate` | 0 | 0 | it checks something the port does not replace; an exemption is the owner's decision |
-| `not-ported` | 1295 | 6787 | open: its slice has not landed, or left it for later |
+| `not-ported` | 1253 | 6503 | open: its slice has not landed, or left it for later |
 | Total | 1339 | 6994 | 151 modules |
 
 | Module | Class | Own | Inherited | Verdict | Reason and evidence |
@@ -41,11 +41,11 @@ in its own setting, so it needs its own verdict.
 | `test_checklist_corrections.py` | `FunctionalReviewPreconditionTest` | 1 | 0 | `not-ported` |  |
 | `test_checklist_corrections.py` | `InspectJsonPayloadTest` | 2 | 0 | `not-ported` |  |
 | `test_checklist_corrections.py` | `JsonPlacementTest` | 2 | 0 | `not-ported` |  |
-| `test_checkpoint_claims.py` | `ClaimTest` | 10 | 0 | `not-ported` |  |
+| `test_checkpoint_claims.py` | `ClaimTest` | 10 | 0 | `mirrored` | every kind of file in the claim's and the directory's place, and a claim seen from a linked worktree `rust/parity/components/controller/cases/c5-claims-claim`, `rust/parity/components/controller/cases/c5-claims-directory`, `rust/crates/workflow-controller/tests/checkpoint_claims.rs` |
 | `test_checkpoint_claims.py` | `LaggingAgreementTest` | 1 | 0 | `not-ported` |  |
-| `test_checkpoint_claims.py` | `LaggingWorktreeTest` | 5 | 0 | `not-ported` |  |
+| `test_checkpoint_claims.py` | `LaggingWorktreeTest` | 5 | 0 | `mirrored` | the releases that lag, amendments with and without a record, and unreadable state `rust/parity/components/controller/cases/c5-claims-lagging`, `rust/parity/components/controller/cases/c5-claims-lagging-shared`, `rust/parity/components/controller/cases/c5-claims-release-order`, `rust/parity/components/controller/cases/c5-claims-worktree-state`, `rust/parity/components/controller/cases/c5-claims-worktree-list`, `rust/crates/workflow-controller/tests/checkpoint_claims.rs` |
 | `test_checkpoint_claims.py` | `PinTest` | 1 | 0 | `not-ported` |  |
-| `test_checkpoint_claims.py` | `WitnessTest` | 10 | 0 | `not-ported` |  |
+| `test_checkpoint_claims.py` | `WitnessTest` | 10 | 0 | `mirrored` | every status and wrong shape, and a resolved witness against each kind of committed state `rust/parity/components/controller/cases/c5-claims-witness`, `rust/parity/components/controller/cases/c5-claims-resolved` |
 | `test_ci_changes.py` | `ClassifyTests` | 6 | 0 | `not-ported` |  |
 | `test_ci_changes.py` | `DetectRepoTests` | 12 | 0 | `not-ported` |  |
 | `test_ci_changes.py` | `DraftDetectTests` | 11 | 0 | `not-ported` |  |
@@ -368,17 +368,17 @@ in its own setting, so it needs its own verdict.
 | `test_fixtures_git_hygiene.py` | `GuardSelfTest` | 4 | 0 | `not-ported` |  |
 | `test_fixtures_git_hygiene.py` | `QuietMaintenanceReadBackTest` | 1 | 0 | `not-ported` |  |
 | `test_fixtures_git_hygiene.py` | `RepositoryCreationGuardTest` | 2 | 0 | `not-ported` |  |
-| `test_forge.py` | `ChecksTest` | 5 | 0 | `not-ported` |  |
-| `test_forge.py` | `EditTest` | 5 | 0 | `not-ported` |  |
+| `test_forge.py` | `ChecksTest` | 5 | 0 | `mirrored` | every documented exit status and bucket, and each mixture that means nothing `rust/parity/components/controller/cases/c5-forge-checks`, `rust/crates/workflow-controller/tests/forge.rs` |
+| `test_forge.py` | `EditTest` | 5 | 0 | `mirrored` | the exact edit, the read after it, and the refusals when they differ or the read fails `rust/parity/components/controller/cases/c5-forge-edit-pr`, `rust/parity/components/controller/cases/c5-forge-view-pr`, `rust/parity/components/controller/cases/c5-forge-constants` |
 | `test_forge.py` | `MergeTest` | 10 | 0 | `not-ported` |  |
-| `test_forge.py` | `NoMergeOperationTest` | 1 | 0 | `not-ported` |  |
-| `test_forge.py` | `PullRequestTest` | 6 | 0 | `not-ported` |  |
-| `test_forge.py` | `ReleaseTest` | 4 | 0 | `not-ported` |  |
-| `test_forge.py` | `RepositoryTest` | 3 | 0 | `not-ported` |  |
-| `test_forge.py` | `RunsTest` | 4 | 0 | `not-ported` |  |
-| `test_forge.py` | `UndecidableTest` | 3 | 0 | `not-ported` |  |
+| `test_forge.py` | `NoMergeOperationTest` | 1 | 0 | `mirrored` | the same names are looked for in the source of the module `rust/crates/workflow-controller/tests/forge.rs` |
+| `test_forge.py` | `PullRequestTest` | 6 | 0 | `mirrored` | creation, lists, views and the merge states, with every wrong field and the refusals that gh gives `rust/parity/components/controller/cases/c5-forge-create-pr`, `rust/parity/components/controller/cases/c5-forge-list-prs`, `rust/parity/components/controller/cases/c5-forge-view-pr`, `rust/parity/components/controller/cases/c5-forge-record-fields`, `rust/parity/components/controller/cases/c5-forge-failures` |
+| `test_forge.py` | `ReleaseTest` | 4 | 0 | `mirrored` | absent, draft and published releases; the exact writes, and each refusal of gh `rust/parity/components/controller/cases/c5-forge-view-release`, `rust/parity/components/controller/cases/c5-forge-release-writes`, `rust/parity/components/controller/cases/c5-forge-failures` |
+| `test_forge.py` | `RepositoryTest` | 3 | 0 | `mirrored` | the name and address, another repository, and the repository on every call `rust/parity/components/controller/cases/c5-forge-repository`, `rust/parity/components/controller/cases/c5-forge-failures`, `rust/crates/workflow-controller/tests/forge.rs` |
+| `test_forge.py` | `RunsTest` | 4 | 0 | `mirrored` | the exact call, whose filters gh applies, the records, a full page and malformed records `rust/parity/components/controller/cases/c5-forge-runs`, `rust/crates/workflow-controller/tests/forge.rs` |
+| `test_forge.py` | `UndecidableTest` | 3 | 0 | `mirrored` | every method with every failure, a missing and a slow gh, and a full page `rust/parity/components/controller/cases/c5-forge-failures`, `rust/parity/components/controller/cases/c5-forge-cannot-run`, `rust/parity/components/controller/cases/c5-forge-list-prs`, `rust/crates/workflow-controller/tests/forge.rs` |
 | `test_forge_adapter.py` | `ContextForgeTest` | 3 | 0 | `not-ported` |  |
-| `test_forge_adapter.py` | `ForgeRegistryTest` | 4 | 0 | `not-ported` |  |
+| `test_forge_adapter.py` | `ForgeRegistryTest` | 4 | 0 | `mirrored` | the registry, its capabilities, an unknown kind, and the same kinds as the policy allows `rust/crates/workflow-controller/tests/forge.rs`, `rust/crates/workflow-controller/tests/repo_policy.rs`, `rust/parity/components/controller/cases/c5-forge-constants` |
 | `test_functional_codex_route.py` | `CodexRouteTest` | 7 | 0 | `not-ported` |  |
 | `test_functional_codex_route.py` | `ReconcileTest` | 3 | 0 | `not-ported` |  |
 | `test_functional_codex_route.py` | `UsageAndTelemetryTest` | 5 | 0 | `not-ported` |  |
@@ -433,18 +433,18 @@ in its own setting, so it needs its own verdict.
 | `test_generator_run.py` | `CheckTreeTest` | 6 | 0 | `not-ported` |  |
 | `test_generator_run.py` | `NativeExecutableTest` | 4 | 0 | `not-ported` |  |
 | `test_generator_run.py` | `RunTest` | 14 | 0 | `not-ported` |  |
-| `test_gitrepo.py` | `BranchTest` | 3 | 0 | `not-ported` |  |
-| `test_gitrepo.py` | `DiffRawTest` | 3 | 0 | `not-ported` |  |
-| `test_gitrepo.py` | `FetchTest` | 3 | 0 | `not-ported` |  |
-| `test_gitrepo.py` | `FilterAndStatusTest` | 18 | 0 | `not-ported` |  |
-| `test_gitrepo.py` | `LandingWritesTest` | 8 | 0 | `not-ported` |  |
-| `test_gitrepo.py` | `MergeTrunkTest` | 4 | 0 | `not-ported` |  |
-| `test_gitrepo.py` | `PushBranchTest` | 2 | 0 | `not-ported` |  |
-| `test_gitrepo.py` | `ReadTest` | 15 | 0 | `not-ported` |  |
-| `test_gitrepo.py` | `RunnerTest` | 2 | 0 | `not-ported` |  |
-| `test_gitrepo.py` | `SquashReadTest` | 4 | 0 | `not-ported` |  |
-| `test_gitrepo.py` | `TagTest` | 5 | 0 | `not-ported` |  |
-| `test_gitrepo.py` | `TrackedChangeDigestsTest` | 11 | 0 | `not-ported` |  |
+| `test_gitrepo.py` | `BranchTest` | 3 | 0 | `mirrored` | creation, switches and fast-forwards with their refusals and the state afterwards `rust/parity/components/controller/cases/c4-branches`, `rust/parity/components/controller/cases/c4-branch-races`, `rust/crates/workflow-controller/tests/gitrepo.rs` |
+| `test_gitrepo.py` | `DiffRawTest` | 3 | 0 | `mirrored` | the raw records of a range with modes, links and spaces, and the ids that are refused `rust/parity/components/controller/cases/c4-range-diffs` |
+| `test_gitrepo.py` | `FetchTest` | 3 | 0 | `mirrored` | remote-tracking and tag fetches, a differing local tag, and the refspecs refused before any Git call `rust/parity/components/controller/cases/c4-fetch`, `rust/parity/components/controller/cases/c4-fetch-refused` |
+| `test_gitrepo.py` | `FilterAndStatusTest` | 18 | 0 | `mirrored` | the named filters of every scope, that a disabled one does not run, and the counts; a conditional include needs Git 2.36 and is a Rust test `rust/parity/components/controller/cases/c4-filter-config`, `rust/parity/components/controller/cases/c4-filter-worktrees`, `rust/parity/components/controller/cases/c4-status-counts`, `rust/crates/workflow-controller/tests/gitrepo.rs` |
+| `test_gitrepo.py` | `LandingWritesTest` | 8 | 0 | `mirrored` | the refspec check, the hardened options of the three writes with hooks planted, and the reads of the clone `rust/parity/components/controller/cases/c4-landing-refspec`, `rust/parity/components/controller/cases/c4-landing`, `rust/parity/components/controller/cases/c4-clone-reads`, `rust/parity/components/controller/cases/c4-constants`, `rust/crates/workflow-controller/tests/gitrepo.rs` |
+| `test_gitrepo.py` | `MergeTrunkTest` | 4 | 0 | `mirrored` | clean, conflicting, dirty and failing merges; the search for callers is made over the Rust sources `rust/parity/components/controller/cases/c4-merge-trunk`, `rust/crates/workflow-controller/tests/gitrepo.rs` |
+| `test_gitrepo.py` | `PushBranchTest` | 2 | 0 | `mirrored` | new, fast-forward, diverged and rejected pushes, and a remote that moves before the push `rust/parity/components/controller/cases/c4-push-branch`, `rust/parity/components/controller/cases/c4-push-branch-race`, `rust/crates/workflow-controller/tests/gitrepo.rs` |
+| `test_gitrepo.py` | `ReadTest` | 15 | 0 | `mirrored` | each read has a case, with unborn, detached, absent and failing variants; a real worktree listing needs Git 2.36 and is a Rust test `rust/parity/components/controller/cases/c4-head-state`, `rust/parity/components/controller/cases/c4-ref-reads`, `rust/parity/components/controller/cases/c4-commit-reads`, `rust/parity/components/controller/cases/c4-status-reads`, `rust/parity/components/controller/cases/c4-quiet-hooks`, `rust/parity/components/controller/cases/c4-private-clone`, `rust/parity/components/controller/cases/c4-show`, `rust/parity/components/controller/cases/c4-trailers`, `rust/parity/components/controller/cases/c4-ls-remote`, `rust/parity/components/controller/cases/c4-directories`, `rust/crates/workflow-controller/tests/gitrepo.rs` |
+| `test_gitrepo.py` | `RunnerTest` | 2 | 0 | `mirrored` | a missing Git and a timeout, with a given runner and with the real one `rust/parity/components/controller/cases/c4-cannot-run`, `rust/crates/workflow-controller/tests/gitrepo.rs` |
+| `test_gitrepo.py` | `SquashReadTest` | 4 | 0 | `mirrored` | commit reads and merge drivers with real Git, versions and merge-tree answers scripted; a real merge-tree needs Git 2.38 and is a Rust test `rust/parity/components/controller/cases/c4-commit-reads`, `rust/parity/components/controller/cases/c4-git-version`, `rust/parity/components/controller/cases/c4-merge-reads`, `rust/crates/workflow-controller/tests/gitrepo.rs` |
+| `test_gitrepo.py` | `TagTest` | 5 | 0 | `mirrored` | tag creation, tagger, refusals, pushes, and a remote tag's message read without writing a ref `rust/parity/components/controller/cases/c4-create-tag`, `rust/parity/components/controller/cases/c4-push-tag`, `rust/parity/components/controller/cases/c4-messages` |
+| `test_gitrepo.py` | `TrackedChangeDigestsTest` | 11 | 0 | `mirrored` | every kind of change, renames, literal and undecodable names, unmerged and unreadable paths `rust/parity/components/controller/cases/c4-digests`, `rust/parity/components/controller/cases/c4-digests-odd` |
 | `test_golden_plan_stage_decisions.py` | `NormaliseTest` | 5 | 0 | `not-ported` |  |
 | `test_golden_plan_stage_decisions.py` | `PlanStageDecisionGoldenTest` | 6 | 0 | `not-ported` |  |
 | `test_handoff.py` | `ClassifyJobsTest` | 2 | 0 | `not-ported` |  |
@@ -829,12 +829,12 @@ in its own setting, so it needs its own verdict.
 | `test_pull_request_lifecycle.py` | `SupersededReleaseTest` | 7 | 0 | `not-ported` |  |
 | `test_pull_request_lifecycle.py` | `VerifiedSquashTest` | 12 | 0 | `not-ported` |  |
 | `test_pull_request_lifecycle.py` | `WaitingPreflightTest` | 8 | 0 | `not-ported` |  |
-| `test_release_notes.py` | `LineRuleTest` | 5 | 0 | `not-ported` |  |
+| `test_release_notes.py` | `LineRuleTest` | 5 | 0 | `mirrored` | each line rule at its limit, their order and their remedies `rust/parity/components/controller/cases/c7-notes-lines`, `rust/crates/workflow-controller/tests/release_notes.rs` |
 | `test_release_notes.py` | `NotesBlockToolTest` | 2 | 0 | `not-ported` |  |
-| `test_release_notes.py` | `ParseMessageTest` | 9 | 0 | `not-ported` |  |
-| `test_release_notes.py` | `ResolveTest` | 4 | 0 | `not-ported` |  |
-| `test_release_notes.py` | `SectionTest` | 3 | 0 | `not-ported` |  |
-| `test_release_notes.py` | `TrailerRuleTest` | 6 | 0 | `not-ported` |  |
+| `test_release_notes.py` | `ParseMessageTest` | 9 | 0 | `mirrored` | sound, wrapped, damaged, doubled and unnamed blocks, and messages that are not UTF-8 `rust/parity/components/controller/cases/c7-notes-messages`, `rust/parity/components/controller/cases/c7-notes-wrapped`, `rust/crates/workflow-controller/tests/release_notes.rs` |
+| `test_release_notes.py` | `ResolveTest` | 4 | 0 | `mirrored` | the block used for each work item, the rendered text, and each refusal `rust/parity/components/controller/cases/c7-notes-resolve`, `rust/crates/workflow-controller/tests/release_notes.rs` |
+| `test_release_notes.py` | `SectionTest` | 3 | 0 | `mirrored` | the section's start, end and trimming, and the block byte for byte `rust/parity/components/controller/cases/c7-notes-section`, `rust/parity/components/controller/cases/c7-notes-block`, `rust/crates/workflow-controller/tests/release_notes.rs` |
+| `test_release_notes.py` | `TrailerRuleTest` | 6 | 0 | `mirrored` | the real Git's verdict on each paragraph, its exact call, the length limit, and Git settings that must not matter `rust/parity/components/controller/cases/c7-notes-paragraphs`, `rust/parity/components/controller/cases/c7-notes-paragraph-rule`, `rust/parity/components/controller/cases/c7-notes-paragraph-git`, `rust/crates/workflow-controller/tests/release_notes.rs` |
 | `test_release_tools.py` | `CheckTitleTest` | 5 | 0 | `not-ported` |  |
 | `test_release_tools.py` | `CheckedOutVersionTest` | 1 | 0 | `not-ported` |  |
 | `test_release_tools.py` | `ChecksumsTest` | 2 | 0 | `not-ported` |  |
@@ -843,22 +843,22 @@ in its own setting, so it needs its own verdict.
 | `test_release_tools.py` | `RetiredSubcommandsTest` | 2 | 0 | `not-ported` |  |
 | `test_release_tools.py` | `VerifyWheelTest` | 16 | 0 | `not-ported` |  |
 | `test_release_tools.py` | `VersionCommandTest` | 4 | 0 | `not-ported` |  |
-| `test_release_txn.py` | `ClassificationTest` | 23 | 0 | `not-ported` |  |
-| `test_release_txn.py` | `ConventionalClassificationTest` | 18 | 0 | `not-ported` |  |
-| `test_release_txn.py` | `ConventionalTransactionTest` | 2 | 10 | `not-ported` |  |
+| `test_release_txn.py` | `ClassificationTest` | 23 | 0 | `mirrored` | every state under the version trigger with its target and text, the lower tags, the retry delays, the covering tag and the reads that fail `rust/parity/components/controller/cases/c15a-constants`, `rust/parity/components/controller/cases/c15a-version-first`, `rust/parity/components/controller/cases/c15a-version-later`, `rust/parity/components/controller/cases/c15a-version-odd-tags`, `rust/parity/components/controller/cases/c15a-elsewhere`, `rust/parity/components/controller/cases/c15a-abandoned`, `rust/parity/components/controller/cases/c15a-baseline`, `rust/parity/components/controller/cases/c15a-published-assets`, `rust/parity/components/controller/cases/c15a-tag-retry`, `rust/parity/components/controller/cases/c15a-covering-tag`, `rust/parity/components/controller/cases/c15a-classify-refusals`, `rust/parity/components/controller/cases/c15a-asset-set`, `rust/crates/workflow-controller/tests/release_txn.rs` |
+| `test_release_txn.py` | `ConventionalClassificationTest` | 18 | 0 | `mirrored` | the version of each kind of range, invalid subjects, overrides, and policies in the range that are old, missing or unreadable `rust/parity/components/controller/cases/c15a-conventional-bumps`, `rust/parity/components/controller/cases/c15a-conventional-unreleased-base`, `rust/parity/components/controller/cases/c15a-invalid-subjects`, `rust/parity/components/controller/cases/c15a-range-policies`, `rust/parity/components/controller/cases/c15a-range-unreadable-policy`, `rust/crates/workflow-controller/tests/release_txn.rs` |
+| `test_release_txn.py` | `ConventionalTransactionTest` | 2 | 10 | `mirrored` | the same transaction tests under the other trigger, and the version that a build and a verification carry `rust/parity/components/controller/cases/c15a-publish-conventional`, `rust/parity/components/controller/cases/c15a-publish-race`, `rust/parity/components/controller/cases/c15a-build`, `rust/parity/components/controller/cases/c15a-build-version`, `rust/parity/components/controller/cases/c15a-verify`, `rust/parity/components/controller/cases/c15a-stop-newer-commit`, `rust/crates/workflow-controller/tests/release_txn.rs` |
 | `test_release_txn.py` | `ReleaseNotesTransactionTest` | 23 | 0 | `not-ported` |  |
-| `test_release_txn.py` | `ReleaseRangeTest` | 2 | 0 | `not-ported` |  |
-| `test_release_txn.py` | `TransactionTest` | 10 | 0 | `not-ported` |  |
+| `test_release_txn.py` | `ReleaseRangeTest` | 2 | 0 | `mirrored` | the range of each due release under both triggers, and none in every other state `rust/parity/components/controller/cases/c15a-version-first`, `rust/parity/components/controller/cases/c15a-version-later`, `rust/parity/components/controller/cases/c15a-version-odd-tags`, `rust/parity/components/controller/cases/c15a-conventional-bumps`, `rust/parity/components/controller/cases/c15a-conventional-unreleased-base`, `rust/crates/workflow-controller/tests/release_txn.rs` |
+| `test_release_txn.py` | `TransactionTest` | 10 | 0 | `mirrored` | each path of a publish with every process in order, a stop after any one of them with what the next run does, drafts, and lost races `rust/parity/components/controller/cases/c15a-publish-version`, `rust/parity/components/controller/cases/c15a-publish-refusals`, `rust/parity/components/controller/cases/c15a-publish-draft`, `rust/parity/components/controller/cases/c15a-publish-bad-draft`, `rust/parity/components/controller/cases/c15a-publish-resume-tag`, `rust/parity/components/controller/cases/c15a-publish-race`, `rust/parity/components/controller/cases/c15a-publish-race-lost`, `rust/parity/components/controller/cases/c15a-publish-race-unknown-commit`, `rust/parity/components/controller/cases/c15a-publish-remote-tag`, `rust/parity/components/controller/cases/c15a-publish-local-tag`, `rust/parity/components/controller/cases/c15a-publish-after-check`, `rust/parity/components/controller/cases/c15a-create-half-done`, `rust/parity/components/controller/cases/c15a-stop-version`, `rust/parity/components/controller/cases/c15a-stop-draft`, `rust/parity/components/controller/cases/c15a-missing-programs`, `rust/crates/workflow-controller/tests/release_txn.rs` |
 | `test_repo_policy.py` | `AutoMergePolicyTest` | 8 | 0 | `not-ported` |  |
-| `test_repo_policy.py` | `CommittedTreeReaderTest` | 9 | 0 | `not-ported` |  |
-| `test_repo_policy.py` | `ConventionalTriggerTest` | 7 | 0 | `not-ported` |  |
-| `test_repo_policy.py` | `LegacyPolicyMeaningTest` | 2 | 0 | `not-ported` |  |
-| `test_repo_policy.py` | `MergeMethodTest` | 2 | 0 | `not-ported` |  |
-| `test_repo_policy.py` | `ReadVersionUnderConventionalCommitTest` | 2 | 0 | `not-ported` |  |
+| `test_repo_policy.py` | `CommittedTreeReaderTest` | 9 | 0 | `mirrored` | real commits, uncommitted edits, other kinds of entries, unreadable repositories, and every odd answer of Git `rust/parity/components/controller/cases/c7-policy-committed`, `rust/parity/components/controller/cases/c7-policy-odd-listing`, `rust/parity/components/controller/cases/c7-policy-committed-version`, `rust/crates/workflow-controller/tests/repo_policy.rs` |
+| `test_repo_policy.py` | `ConventionalTriggerTest` | 7 | 0 | `mirrored` | the keys of the trigger, and both tables with every wrong key and value `rust/parity/components/controller/cases/c7-policy-triggers`, `rust/parity/components/controller/cases/c7-policy-keys`, `rust/crates/workflow-controller/tests/repo_policy.rs` |
+| `test_repo_policy.py` | `LegacyPolicyMeaningTest` | 2 | 0 | `mirrored` | each older policy with the value of every key it leaves out, and the newer keys it does not take `rust/parity/components/controller/cases/c7-policy-accepted`, `rust/parity/components/controller/cases/c7-policy-keys`, `rust/crates/workflow-controller/tests/repo_policy.rs` |
+| `test_repo_policy.py` | `MergeMethodTest` | 2 | 0 | `mirrored` | the methods, the default, and the rule across the two sections with either switch off `rust/parity/components/controller/cases/c7-policy-pull-request`, `rust/parity/components/controller/cases/c7-policy-triggers`, `rust/parity/components/controller/cases/c7-policy-accepted`, `rust/crates/workflow-controller/tests/repo_policy.rs` |
+| `test_repo_policy.py` | `ReadVersionUnderConventionalCommitTest` | 2 | 0 | `mirrored` | both reads refuse and name the trigger, the second without a Git call `rust/parity/components/controller/cases/c7-policy-methods`, `rust/parity/components/controller/cases/c7-policy-committed-version`, `rust/crates/workflow-controller/tests/repo_policy.rs` |
 | `test_repo_policy.py` | `ReferencePolicyTest` | 5 | 0 | `not-ported` |  |
-| `test_repo_policy.py` | `ReleaseNotesPolicyTest` | 4 | 0 | `not-ported` |  |
-| `test_repo_policy.py` | `SwitchesTest` | 2 | 0 | `not-ported` |  |
-| `test_repo_policy.py` | `ValidationRefusalTest` | 26 | 0 | `not-ported` |  |
+| `test_repo_policy.py` | `ReleaseNotesPolicyTest` | 4 | 0 | `mirrored` | accepted and refused paths and headings, and where the notes placeholder is admitted `rust/parity/components/controller/cases/c7-policy-pull-request`, `rust/parity/components/controller/cases/c7-policy-artifacts`, `rust/crates/workflow-controller/tests/repo_policy.rs` |
+| `test_repo_policy.py` | `SwitchesTest` | 2 | 0 | `mirrored` | both switches without a policy, and each one off alone `rust/parity/components/controller/cases/c7-policy-constants`, `rust/parity/components/controller/cases/c7-policy-accepted`, `rust/crates/workflow-controller/tests/repo_policy.rs` |
+| `test_repo_policy.py` | `ValidationRefusalTest` | 26 | 0 | `mirrored` | every rule with its refusal, the accepted variants beside it, and which refusal wins `rust/parity/components/controller/cases/c7-policy-json`, `rust/parity/components/controller/cases/c7-policy-keys`, `rust/parity/components/controller/cases/c7-policy-schema-version`, `rust/parity/components/controller/cases/c7-policy-templates`, `rust/parity/components/controller/cases/c7-policy-trunk-forge`, `rust/parity/components/controller/cases/c7-policy-branch-format`, `rust/parity/components/controller/cases/c7-policy-pull-request`, `rust/parity/components/controller/cases/c7-policy-tags`, `rust/parity/components/controller/cases/c7-policy-commands`, `rust/parity/components/controller/cases/c7-policy-artifacts`, `rust/parity/components/controller/cases/c7-policy-order`, `rust/parity/components/controller/cases/c7-policy-methods`, `rust/parity/components/controller/cases/c7-policy-git-calls`, `rust/crates/workflow-controller/tests/repo_policy.rs` |
 | `test_resume.py` | `AbandonBeyondPreMilestoneRecordsTest` | 7 | 0 | `not-ported` |  |
 | `test_resume.py` | `AbandonWithAnOrphanedAnchorTest` | 1 | 0 | `not-ported` |  |
 | `test_resume.py` | `BaseVersionRecordShapeTest` | 1 | 0 | `not-ported` |  |

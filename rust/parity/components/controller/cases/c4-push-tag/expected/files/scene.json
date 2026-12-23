@@ -1,0 +1,26 @@
+{
+  "setup": [
+    {"commit": "repo", "as": "one", "files": {"a.txt": "a\n"}},
+    ["git", "repo", "tag", "-a", "-m", "v1", "v1", "$one"],
+    ["git", "repo", "tag", "-a", "-m", "moved", "moved", "$one"],
+    ["git", "repo", "tag", "-a", "-m", "late", "late", "$one"],
+    ["git", "repo", "tag", "-a", "-m", "last", "last", "$one"],
+    ["git", "repo", "tag", "light"],
+    ["git", ".", "clone", "-q", "origin.git", "other"],
+    ["git", "other", "remote", "set-url", "origin", "../origin.git"],
+    ["git", "other", "tag", "moved"],
+    ["git", "other", "tag", "-a", "-m", "theirs", "late"],
+    ["git", "other", "push", "-q", "origin", "moved"]
+  ],
+  "calls": [
+    {"call": "push_tag", "args": ["repo", "origin", "v1"]},
+    {"call": "push_tag", "args": ["repo", "origin", "v1"]},
+    {"call": "push_tag", "args": ["repo", "origin", "moved"]},
+    {"call": "push_tag", "args": ["repo", "origin", "none"]},
+    {"call": "push_tag", "args": ["repo", "nowhere", "v1"]},
+    {"call": "push_tag", "args": ["repo", "origin", "light"]},
+    {"call": "push_tag", "args": ["repo", "origin", "late"], "race": {"at": "push", "do": [["git", "other", "push", "-q", "origin", "late"]]}},
+    {"before": [{"write": "origin.git/hooks/pre-receive", "text": "#!/bin/sh\nexit 1\n", "mode": "755"}], "call": "push_tag", "args": ["repo", "origin", "last"]},
+    {"call": "push_tag", "args": ["repo", "origin", "last"], "replies": [null, null, {"exit": 1, "err": "rejected\n"}, {"exit": 128, "err": "fatal: gone\n"}]}
+  ]
+}

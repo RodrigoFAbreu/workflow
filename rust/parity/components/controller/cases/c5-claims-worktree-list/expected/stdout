@@ -1,0 +1,127 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+first = 9cf1e26cb1a94643ccc8636ceeb12c8721e5292c
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the repository's worktrees cannot be listed (git worktree failed (exit 128): fatal: x); inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"argv":["git","-C","repo","worktree","list","--porcelain","-z"],"exit_code":128,"stderr":"fatal: x","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the repository's worktrees cannot be listed (git worktree list returned a record without a path: {'HEAD': 'x'}); inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"stdout":"HEAD x\u0000\u0000","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the repository's worktrees cannot be listed (worktree <ROOT>/repo is on refs/x); inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"stdout":"worktree <ROOT>/repo\u0000branch refs/x\u0000\u0000","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+   {"timeout": 3}
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the repository's worktrees cannot be listed (git worktree could not run: Command '['git', '-C', 'repo', 'worktree', 'list', '--porcelain', '-z']' timed out after 3 seconds); inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"argv":["git","-C","repo","worktree","list","--porcelain","-z"],"cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/alias", "ls-tree", "-z", "--end-of-options", "HEAD", "--", ".workflow-manager/installation.json"] stdin=null
+a = 10f0eac0aa39b4f6921e4049f761488006d91c64
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_lagging: worktree <ROOT>/linked (installed Workflow 2.5.1) holds an unresolved amendment 1 of wi-1 in its working tree that the repository's amendment witness does not record; finish or discard the amendment in that worktree, or merge the Workflow update into its branch, or route the role to `claude-code`","evidence":{"worktree":"<ROOT>/linked","installed_version":"2.5.1","seq":1,"cause":"managed_amendment_lagging"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/linked", "ls-tree", "-z", "--end-of-options", "HEAD", "--", ".workflow-manager/installation.json"] stdin=null
+   git ["-C", "<ROOT>/linked", "cat-file", "blob", "88a6eda92eb3cb2e8a9046ad116d60cc14da74e0"] stdin=null
+   git ["-C", "<ROOT>/linked", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/linked", "cat-file", "blob", "a6e71c440786fc9a355fcec978a2d6102162d9ba"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_lagging: worktree <ROOT>/linked (installed Workflow 2.5.1) holds an unresolved amendment 1 of wi-1 in its working tree that the repository's amendment witness does not record; finish or discard the amendment in that worktree, or merge the Workflow update into its branch, or route the role to `claude-code`","evidence":{"worktree":"<ROOT>/linked","installed_version":"2.5.1","seq":1,"cause":"managed_amendment_lagging"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/linked", "ls-tree", "-z", "--end-of-options", "HEAD", "--", ".workflow-manager/installation.json"] stdin=null
+   git ["-C", "<ROOT>/linked", "cat-file", "blob", "88a6eda92eb3cb2e8a9046ad116d60cc14da74e0"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", ".workflow-manager/installation.json"] stdin=null
+   git ["-C", "<ROOT>/linked", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/linked", "cat-file", "blob", "a6e71c440786fc9a355fcec978a2d6102162d9ba"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "8b38f0a0e957b2fa98d75b26c1c4272be329f016"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_lagging: worktree <ROOT>/linked (installed Workflow None) holds an unresolved amendment 1 of wi-1 in its working tree that the repository's amendment witness does not record; finish or discard the amendment in that worktree, or merge the Workflow update into its branch, or route the role to `claude-code`","evidence":{"worktree":"<ROOT>/linked","installed_version":"None","seq":1,"cause":"managed_amendment_lagging"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", ".workflow-manager/installation.json"] stdin=null
+   git ["-C", "<ROOT>/linked", "ls-tree", "-z", "--end-of-options", "HEAD", "--", ".workflow-manager/installation.json"] stdin=null
+   git ["-C", "<ROOT>/linked", "cat-file", "blob", "88a6eda92eb3cb2e8a9046ad116d60cc14da74e0"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "8b38f0a0e957b2fa98d75b26c1c4272be329f016"] stdin=null
+   git ["-C", "<ROOT>/linked", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/linked", "cat-file", "blob", "a6e71c440786fc9a355fcec978a2d6102162d9ba"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the state of worktree <ROOT>/linked (HEAD) cannot be read (git ls-tree failed (exit 128): fatal: b); inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/linked","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/linked", "ls-tree", "-z", "--end-of-options", "HEAD", "--", ".workflow-manager/installation.json"] stdin=null
+   git ["-C", "<ROOT>/linked", "cat-file", "blob", "88a6eda92eb3cb2e8a9046ad116d60cc14da74e0"] stdin=null
+   git ["-C", "<ROOT>/linked", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the state of worktree <ROOT>/linked (HEAD) cannot be read (cannot read docs/ai-workflow/WORKFLOW_STATE.json (a6e71c440786fc9a355fcec978a2d6102162d9ba) at HEAD); inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/linked","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/linked", "ls-tree", "-z", "--end-of-options", "HEAD", "--", ".workflow-manager/installation.json"] stdin=null
+   git ["-C", "<ROOT>/linked", "cat-file", "blob", "88a6eda92eb3cb2e8a9046ad116d60cc14da74e0"] stdin=null
+   git ["-C", "<ROOT>/linked", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/linked", "cat-file", "blob", "a6e71c440786fc9a355fcec978a2d6102162d9ba"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_lagging: worktree <ROOT>/linked (installed Workflow None) holds an unresolved amendment 1 of wi-1 in its working tree that the repository's amendment witness does not record; finish or discard the amendment in that worktree, or merge the Workflow update into its branch, or route the role to `claude-code`","evidence":{"worktree":"<ROOT>/linked","installed_version":"None","seq":1,"cause":"managed_amendment_lagging"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/linked", "ls-tree", "-z", "--end-of-options", "HEAD", "--", ".workflow-manager/installation.json"] stdin=null
+   git ["-C", "<ROOT>/linked", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/linked", "cat-file", "blob", "a6e71c440786fc9a355fcec978a2d6102162d9ba"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#exception IndexError: list index out of range
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/linked", "ls-tree", "-z", "--end-of-options", "HEAD", "--", ".workflow-manager/installation.json"] stdin=null
+== checkpoint_claims.check ["linked", "wi-1"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "linked", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "linked", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", ".workflow-manager/installation.json"] stdin=null
+   git ["-C", "<ROOT>/linked", "ls-tree", "-z", "--end-of-options", "HEAD", "--", ".workflow-manager/installation.json"] stdin=null
+   git ["-C", "<ROOT>/linked", "cat-file", "blob", "88a6eda92eb3cb2e8a9046ad116d60cc14da74e0"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "8b38f0a0e957b2fa98d75b26c1c4272be329f016"] stdin=null
+   git ["-C", "<ROOT>/linked", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null
+   git ["-C", "<ROOT>/linked", "cat-file", "blob", "a6e71c440786fc9a355fcec978a2d6102162d9ba"] stdin=null
+== checkpoint_claims.check ["linked", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_claim_present: <ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json holds a checkpoint claim for wi-1; resume or release the claim with the Workflow's commands on the managed tree, or route the role to `claude-code`","evidence":{"path":"<ROOT>/repo/.git/ai-workflow/checkpoint-claims/74a246ca37e23fc4b8eb7699b10c5368161c2e829fb121b27242542e6cfe5bb4.json","cause":"managed_claim_present"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "linked", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== checkpoint_claims.check ["repo", "wi-1"]
+#refusal {"class":"ManagedStateRefused","code":"ManagedStateRefused","message":"managed_amendment_unreadable: the state of worktree <ROOT>/bare (HEAD) cannot be read (git ls-tree failed (exit 128): <stderr of git ls-tree>); inspect and repair the amendment witness, or the committed state, by hand, or route the role to `claude-code`","evidence":{"path":"<ROOT>/bare","cause":"managed_amendment_unreadable"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+   git ["-C", "<ROOT>/bare", "ls-tree", "-z", "--end-of-options", "HEAD", "--", ".workflow-manager/installation.json"] stdin=null
+   git ["-C", "<ROOT>/bare", "ls-tree", "-z", "--end-of-options", "HEAD", "--", "docs/ai-workflow/WORKFLOW_STATE.json"] stdin=null

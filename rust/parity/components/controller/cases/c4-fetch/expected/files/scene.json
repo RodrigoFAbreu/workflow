@@ -1,0 +1,22 @@
+{
+  "setup": [
+    ["git", ".", "clone", "-q", "origin.git", "other"],
+    ["git", "other", "remote", "set-url", "origin", "../origin.git"],
+    {"commit": "other", "as": "theirs", "files": {"o.txt": "o\n"}},
+    ["git", "other", "tag", "v1"],
+    ["git", "other", "tag", "v2"],
+    ["git", "other", "branch", "topic"],
+    ["git", "other", "push", "-q", "origin", "main", "topic", "v1", "v2"],
+    ["git", "repo", "tag", "v1"]
+  ],
+  "calls": [
+    {"call": "fetch_branch", "args": ["repo", "origin", "main"]},
+    {"call": "fetch_branch", "args": ["repo", "origin", "absent"]},
+    {"call": "fetch_branch", "args": ["repo", "nowhere", "main"]},
+    {"call": "fetch", "args": ["repo", "origin", ["refs/tags/*:refs/tags/*"]]},
+    {"call": "fetch", "args": ["repo", "origin", ["refs/tags/*:refs/tags/*"]]},
+    {"call": "fetch", "args": ["repo", "origin", ["refs/heads/main:refs/remotes/origin/main", "refs/heads/topic:refs/remotes/origin/topic"]]},
+    {"call": "fetch_branch", "args": ["repo", "origin", "main"], "replies": [{}, {"exit": 1}]},
+    {"before": [["git", "other", "commit", "-q", "--amend", "-m", "rewritten"], ["git", "other", "push", "-q", "-f", "origin", "main"]], "call": "fetch_branch", "args": ["repo", "origin", "main"]}
+  ]
+}

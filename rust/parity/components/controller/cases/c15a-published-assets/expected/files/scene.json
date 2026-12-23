@@ -1,0 +1,18 @@
+{
+ "setup": [
+  {"land": "one", "as": "a", "version": "1.0.0"},
+  {"tag": "v1.0.0", "at": "$a"}],
+ "calls": [
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "before": [{"forget": "v1.0.0"}, {"release": "v1.0.0", "at": "$a", "assets": {}}]},
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "before": [{"forget": "v1.0.0"}, {"release": "v1.0.0", "at": "$a", "assets": {"pkg-1.0.0.txt": "pkg 1.0.0 built from $a\nnonce seed\n", "z": "?"}}]},
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "before": [{"forget": "v1.0.0"}, {"release": "v1.0.0", "at": "$a", "assets": {"pkg-1.0.0.txt": "pkg 1.0.0 built from elsewhere\n", "SHA256SUMS": {"sums": {"pkg-1.0.0.txt": "pkg 1.0.0 built from elsewhere\n"}}}}]},
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "before": [{"forget": "v1.0.0"}, {"release": "v1.0.0", "at": "$a", "assets": {"pkg-1.0.0.txt": "pkg 1.0.0 built from elsewhere\n", "SHA256SUMS": "torn"}}]},
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "options": {"verify_assets": false}, "before": [{"forget": "v1.0.0"}, {"release": "v1.0.0", "at": "$a", "assets": {"pkg-1.0.0.txt": "pkg 1.0.0 built from elsewhere\n", "SHA256SUMS": {"sums": {"pkg-1.0.0.txt": "pkg 1.0.0 built from elsewhere\n"}}}}]},
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "before": [{"forget": "v1.0.0"}, {"release": "v1.0.0", "at": "$a", "assets": {"pkg-1.0.0.txt": "pkg 1.0.0 built from elsewhere\n", "SHA256SUMS": {"sums": {"pkg-1.0.0.txt": "other"}}}}], "on": [{"at": ["gh", "download"], "exit": 0}]},
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "before": [{"forget": "v1.0.0"}, {"release": "v1.0.0", "at": "$a", "assets": {"pkg-1.0.0.txt": "pkg 1.0.0 built from elsewhere\n"}}], "on": [{"at": ["gh", "view"], "out": "{\"tagName\": \"v1.0.0\", \"isDraft\": false, \"url\": \"u\", \"assets\": [{\"name\": \"x\", \"size\": 1}, {\"name\": \"x\", \"size\": 1}]}"}]},
+  {"call": "classify", "args": ["$root/repo", "$a", "$a"], "before": [{"forget": "v1.0.0"}, {"release": "v1.0.0", "at": "$a", "assets": {"pkg-1.0.0.txt": "pkg 1.0.0 built from elsewhere\n"}}], "on": [{"at": ["gh", "download"], "exit": 1, "err": "HTTP 500\n"}]},
+  {"call": "verify_published", "args": ["$root/repo", "$a", "v1.0.0", "1.0.0", "$a"]},
+  {"call": "verify_published", "args": ["$root/repo", "$a", "v1.0.0", "1.0.0", "$a"], "before": [{"forget": "v1.0.0"}]},
+  {"call": "verify_published", "args": ["$root/repo", "$a", "v1.0.0", "1.0.0", "$a"], "before": [{"release": "v1.0.0", "at": "$a", "draft": true}]},
+  {"call": "verify_published", "args": ["$root/repo", "$a", "v1.0.0", "1.0.0", "$a"], "before": [{"forget": "v1.0.0"}, {"release": "v1.0.0", "at": "$a"}]}]
+}

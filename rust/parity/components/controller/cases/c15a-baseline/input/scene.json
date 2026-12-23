@@ -1,0 +1,20 @@
+{
+ "setup": [
+  {"land": "a", "as": "a", "version": "0.10.0"},
+  {"tag": "v0.10.0", "at": "$a"},
+  {"land": "b", "as": "b", "version": "0.9.0"},
+  {"tag": "v0.9.0", "at": "$b"},
+  {"land": "c", "as": "c", "version": "0.2.0"},
+  {"tag": "v0.2.0", "at": "$c"},
+  {"land": "d", "as": "d", "version": "0.3.0"},
+  {"tag": "v0.3.0", "at": "$d"},
+  {"release": "v0.9.0", "at": "$b", "draft": true},
+  {"release": "v0.3.0", "at": "$d"},
+  {"land": "e", "as": "e", "version": "1.0.0"},
+  {"land": "f", "as": "f", "version": "1.0.0", "edit": [[["release", "abandoned_tags"], ["v0.10.0", "v0.9.0", "v0.2.0"]]]}],
+ "calls": [
+  {"call": "classify", "args": ["$root/repo", "$e", "$e"]},
+  {"call": "classify", "args": ["$root/repo", "$f", "$f"]},
+  {"call": "publish", "args": ["$root/repo", "$e", "$e", "$e"]},
+  {"call": "classify", "args": ["$root/repo", "$g", "$g"], "before": [{"tag": "v1.0.0", "at": "$f"}, {"land": "g", "as": "g", "version": "1.0.0", "edit": [[["release", "abandoned_tags"], ["v0.10.0"]]]}]}]
+}

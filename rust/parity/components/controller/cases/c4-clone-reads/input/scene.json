@@ -1,0 +1,39 @@
+{
+  "setup": [
+    {"commit": "repo", "as": "one", "files": {"a.txt": "a\n"}},
+    ["git", "repo", "switch", "-q", "-c", "side"],
+    {"commit": "repo", "as": "side", "files": {"s.txt": "s\n"}},
+    ["git", "repo", "switch", "-q", "main"],
+    {"commit": "repo", "as": "two", "files": {"b.txt": "b\n"}},
+    ["git", "repo", "merge", "-q", "--no-ff", "-m", "Merge", "side"],
+    {"commit": "repo", "as": "merge", "files": {}},
+    ["git", "repo", "update-index", "--add", "--cacheinfo", "160000,$one,sub"],
+    {"mkdir": "repo/sub"},
+    {"commit": "repo", "as": "link", "files": {}},
+    {"commit": "repo", "as": "modules", "files": {".gitmodules": "[submodule \"sub\"]\n\tpath = sub\n\tignore = all\n"}},
+    {"commit": "repo", "as": "nested", "files": {"d/.gitmodules": "x\n"}}
+  ],
+  "calls": [
+    {"call": "clone_refs", "args": ["repo"]},
+    {"call": "clone_refs", "args": ["nowhere"]},
+    {"call": "clone_refs", "args": ["repo"], "replies": [{"out": "refs/b\n\nrefs/é\nrefs/a\n"}]},
+    {"call": "strict_descendant", "args": ["repo", "$base", "$two"]},
+    {"call": "strict_descendant", "args": ["repo", "$two", "$two"]},
+    {"call": "strict_descendant", "args": ["repo", "$two", "$base"]},
+    {"call": "strict_descendant", "args": ["repo", "nope", "$base"]},
+    {"call": "strict_descendant", "args": ["repo", "a", "b"], "replies": [{"exit": 1, "err": "x"}]},
+    {"call": "range_commits", "args": ["repo", "$base", "$merge", 10]},
+    {"call": "range_commits", "args": ["repo", "$base", "$merge", 1]},
+    {"call": "range_commits", "args": ["repo", "$merge", "$merge", 5]},
+    {"call": "range_commits", "args": ["repo", "nope", "$merge", 5]},
+    {"call": "range_commits", "args": ["repo", "$base", "$merge", -1]},
+    {"call": "range_commits", "args": ["repo", "a", "b", 5], "replies": [{"out": "a b c\n \nd\n"}]},
+    {"call": "commit_touches_submodule", "args": ["repo", "$two", "$one"]},
+    {"call": "commit_touches_submodule", "args": ["repo", "$link", "$merge"]},
+    {"call": "commit_touches_submodule", "args": ["repo", "$modules", "$link"]},
+    {"call": "commit_touches_submodule", "args": ["repo", "$nested", "$modules"]},
+    {"call": "commit_touches_submodule", "args": ["repo", "nope", "$base"]},
+    {"call": "commit_touches_submodule", "args": ["repo", "a", "b"], "replies": [{"out": ":100644 100644 160000 b M\u0000x\u0000junk\u0000.gitmodules\u0000"}]},
+    {"call": "commit_touches_submodule", "args": ["repo", "a", "b"], "replies": [{"out": "::160000 1 2 3 M\u0000x\u0000:1 160000 2 3 A\u0000"}]}
+  ]
+}

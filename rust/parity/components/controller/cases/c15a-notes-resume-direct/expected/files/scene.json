@@ -1,0 +1,18 @@
+{
+ "setup": [
+  {"land": {"join": ["feat: a\n\n", {"block": "one", "notes": "First."}, "\n\n"]}, "as": "a", "edit": [[["release", "publication", "notes"], "pkg {tag}\n\n{release_notes}\n"]]},
+  {"tag": "v0.1.0", "at": "$a", "message": "pkg v0.1.0\n\nFirst.\n"},
+  {"land": {"join": ["fix: b\n\n", {"block": "two", "notes": "Second."}, "\n\n"]}, "as": "b"},
+  {"tag": "v0.1.1", "at": "$b", "message": "pkg v0.1.1\n\nSecond.\n"},
+  {"tag": "v0.2.0", "at": "$b"}],
+ "calls": [
+  {"call": "resumed_tag_notes", "args": ["$root/repo", "$b", "v0.1.0", "0.1.0", "$a"]},
+  {"call": "resumed_tag_notes", "args": ["$root/repo", "$b", "v0.1.0", "0.1.0", "$a"], "options": {"remote": true}},
+  {"call": "resumed_tag_notes", "args": ["$root/repo", "$b", "v0.1.1", "0.1.1", "$b"]},
+  {"call": "resumed_tag_notes", "args": ["$root/repo", "$b", "v0.1.1", "0.1.1", "$b"], "options": {"remote": true}},
+  {"call": "resumed_tag_notes", "args": ["$root/repo", "$b", "v0.2.0", "0.2.0", "$b"]},
+  {"call": "resumed_tag_notes", "args": ["$root/repo", "$b", "v0.2.0", "0.2.0", "$b"], "options": {"remote": true}},
+  {"call": "resumed_tag_notes", "args": ["$root/repo", "$b", "v0.3.0", "0.3.0", "$b"]},
+  {"call": "resumed_tag_notes", "args": ["$root/repo", "$b", "v0.3.0", "0.3.0", "$b"], "options": {"remote": true}},
+  {"call": "resumed_tag_notes", "args": ["$root/repo", "$b", "v0.1.1", "0.1.1", "$b"], "on": [{"at": ["git", "ls-remote"], "exit": 128, "err": "no route\n"}]}]
+}

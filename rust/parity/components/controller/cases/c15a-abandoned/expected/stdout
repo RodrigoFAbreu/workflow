@@ -1,0 +1,118 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+a = 33ac9198dd5d5adf0c60bf4786ccea337e529da5
+== classify ["$root/repo", "$a", "$a"]
+#json {"state":"ABANDONED_TAG_INCONSISTENT","version":"1.0.0","tag":"v1.0.0","commit":"33ac9198dd5d5adf0c60bf4786ccea337e529da5","target":"33ac9198dd5d5adf0c60bf4786ccea337e529da5","tag_commit":null,"release":null,"detail":"v1.0.0 is in abandoned_tags, but the tag does not exist","unsettled":[],"problems":[],"release_range":null,"succeeded":false,"publishes":false,"outputs":{"state":"ABANDONED_TAG_INCONSISTENT","version":"1.0.0","tag":"v1.0.0","commit":"33ac9198dd5d5adf0c60bf4786ccea337e529da5"}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "33ac9198dd5d5adf0c60bf4786ccea337e529da5", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "f891008b3e51059bc79ffd7b06ca7bb0243abfde"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "33ac9198dd5d5adf0c60bf4786ccea337e529da5^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "33ac9198dd5d5adf0c60bf4786ccea337e529da5", "33ac9198dd5d5adf0c60bf4786ccea337e529da5"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "33ac9198dd5d5adf0c60bf4786ccea337e529da5", "--", "pyproject.toml"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "aaca48e86c7d1b5c6fdcf2647c90f41b31192849"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   env of gh: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== classify ["$root/repo", "$a", "$a"]
+#json {"state":"ABANDONED_VERSION","version":"1.0.0","tag":"v1.0.0","commit":"33ac9198dd5d5adf0c60bf4786ccea337e529da5","target":"33ac9198dd5d5adf0c60bf4786ccea337e529da5","tag_commit":"33ac9198dd5d5adf0c60bf4786ccea337e529da5","release":null,"detail":"v1.0.0 is acknowledged in abandoned_tags; no release","unsettled":[],"problems":[],"release_range":null,"succeeded":true,"publishes":false,"outputs":{"state":"ABANDONED_VERSION","version":"1.0.0","tag":"v1.0.0","commit":"33ac9198dd5d5adf0c60bf4786ccea337e529da5"}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "33ac9198dd5d5adf0c60bf4786ccea337e529da5", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "f891008b3e51059bc79ffd7b06ca7bb0243abfde"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "33ac9198dd5d5adf0c60bf4786ccea337e529da5^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "33ac9198dd5d5adf0c60bf4786ccea337e529da5", "33ac9198dd5d5adf0c60bf4786ccea337e529da5"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "33ac9198dd5d5adf0c60bf4786ccea337e529da5", "--", "pyproject.toml"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "aaca48e86c7d1b5c6fdcf2647c90f41b31192849"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "33ac9198dd5d5adf0c60bf4786ccea337e529da5", "33ac9198dd5d5adf0c60bf4786ccea337e529da5"] stdin=null
+   env of gh: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== classify ["$root/repo", "$a", "$a"]
+#json {"state":"ABANDONED_TAG_INCONSISTENT","version":"1.0.0","tag":"v1.0.0","commit":"33ac9198dd5d5adf0c60bf4786ccea337e529da5","target":"33ac9198dd5d5adf0c60bf4786ccea337e529da5","tag_commit":"33ac9198dd5d5adf0c60bf4786ccea337e529da5","release":{"tag":"v1.0.0","is_draft":true,"url":"https://github.com/owner/name/releases/tag/v1.0.0","assets":[{"name":"SHA256SUMS","size":80},{"name":"pkg-1.0.0.txt","size":73}]},"detail":"v1.0.0 is in abandoned_tags, but a release exists for it","unsettled":[],"problems":[],"release_range":null,"succeeded":false,"publishes":false,"outputs":{"state":"ABANDONED_TAG_INCONSISTENT","version":"1.0.0","tag":"v1.0.0","commit":"33ac9198dd5d5adf0c60bf4786ccea337e529da5"}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "33ac9198dd5d5adf0c60bf4786ccea337e529da5", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "f891008b3e51059bc79ffd7b06ca7bb0243abfde"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "33ac9198dd5d5adf0c60bf4786ccea337e529da5^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "33ac9198dd5d5adf0c60bf4786ccea337e529da5", "33ac9198dd5d5adf0c60bf4786ccea337e529da5"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "33ac9198dd5d5adf0c60bf4786ccea337e529da5", "--", "pyproject.toml"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "aaca48e86c7d1b5c6fdcf2647c90f41b31192849"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "33ac9198dd5d5adf0c60bf4786ccea337e529da5", "33ac9198dd5d5adf0c60bf4786ccea337e529da5"] stdin=null
+   env of gh: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== classify ["$root/repo", "$a", "$a"]
+#json {"state":"ABANDONED_TAG_INCONSISTENT","version":"1.0.0","tag":"v1.0.0","commit":"33ac9198dd5d5adf0c60bf4786ccea337e529da5","target":"33ac9198dd5d5adf0c60bf4786ccea337e529da5","tag_commit":"33ac9198dd5d5adf0c60bf4786ccea337e529da5","release":{"tag":"v1.0.0","is_draft":false,"url":"https://github.com/owner/name/releases/tag/v1.0.0","assets":[{"name":"SHA256SUMS","size":80},{"name":"pkg-1.0.0.txt","size":73}]},"detail":"v1.0.0 is in abandoned_tags, but a release exists for it","unsettled":[],"problems":[],"release_range":null,"succeeded":false,"publishes":false,"outputs":{"state":"ABANDONED_TAG_INCONSISTENT","version":"1.0.0","tag":"v1.0.0","commit":"33ac9198dd5d5adf0c60bf4786ccea337e529da5"}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "33ac9198dd5d5adf0c60bf4786ccea337e529da5", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "f891008b3e51059bc79ffd7b06ca7bb0243abfde"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "33ac9198dd5d5adf0c60bf4786ccea337e529da5^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "33ac9198dd5d5adf0c60bf4786ccea337e529da5", "33ac9198dd5d5adf0c60bf4786ccea337e529da5"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "33ac9198dd5d5adf0c60bf4786ccea337e529da5", "--", "pyproject.toml"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "aaca48e86c7d1b5c6fdcf2647c90f41b31192849"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "33ac9198dd5d5adf0c60bf4786ccea337e529da5", "33ac9198dd5d5adf0c60bf4786ccea337e529da5"] stdin=null
+   env of gh: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+b = f4809735a795afe779c0eb50a7d6b28f6319fa4f
+== classify ["$root/repo", "$b", "$b"]
+#json {"state":"RELEASE_DUE","version":"1.1.0","tag":"v1.1.0","commit":"f4809735a795afe779c0eb50a7d6b28f6319fa4f","target":"f4809735a795afe779c0eb50a7d6b28f6319fa4f","tag_commit":null,"release":null,"detail":"1.1.0 has no tag and no release","unsettled":[],"problems":[],"release_range":["33ac9198dd5d5adf0c60bf4786ccea337e529da5","f4809735a795afe779c0eb50a7d6b28f6319fa4f"],"succeeded":true,"publishes":true,"outputs":{"state":"RELEASE_DUE","version":"1.1.0","tag":"v1.1.0","commit":"f4809735a795afe779c0eb50a7d6b28f6319fa4f"}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "f4809735a795afe779c0eb50a7d6b28f6319fa4f", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "f891008b3e51059bc79ffd7b06ca7bb0243abfde"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "f4809735a795afe779c0eb50a7d6b28f6319fa4f^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "f4809735a795afe779c0eb50a7d6b28f6319fa4f", "f4809735a795afe779c0eb50a7d6b28f6319fa4f"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "f4809735a795afe779c0eb50a7d6b28f6319fa4f", "--", "pyproject.toml"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "31ee279f47f4ffb80390c003582983b72362b126"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "33ac9198dd5d5adf0c60bf4786ccea337e529da5", "f4809735a795afe779c0eb50a7d6b28f6319fa4f"] stdin=null
+   env of gh: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.1.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+== publish ["$root/repo", "$a", "$a", "$a"]
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"ABANDONED_VERSION: v1.0.0 is acknowledged in abandoned_tags; no release; nothing to publish","evidence":{"state":"ABANDONED_VERSION","tag":"v1.0.0"}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "33ac9198dd5d5adf0c60bf4786ccea337e529da5", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "f891008b3e51059bc79ffd7b06ca7bb0243abfde"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "33ac9198dd5d5adf0c60bf4786ccea337e529da5^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "33ac9198dd5d5adf0c60bf4786ccea337e529da5^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "33ac9198dd5d5adf0c60bf4786ccea337e529da5^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "33ac9198dd5d5adf0c60bf4786ccea337e529da5", "f4809735a795afe779c0eb50a7d6b28f6319fa4f"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "33ac9198dd5d5adf0c60bf4786ccea337e529da5", "--", "pyproject.toml"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "aaca48e86c7d1b5c6fdcf2647c90f41b31192849"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "33ac9198dd5d5adf0c60bf4786ccea337e529da5", "33ac9198dd5d5adf0c60bf4786ccea337e529da5"] stdin=null
+   env of gh: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v1.0.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null

@@ -1,0 +1,19 @@
+{
+ "setup": [
+  {"land": "feat: a", "as": "a", "edit": [[["release", "artifacts", "paths"], ["dist/pkg-{version}.txt", "other/{version}/b.txt"]]]},
+  {"land": "feat: b", "as": "b", "edit": [[["release", "artifacts", "paths"], ["x/pkg-{version}", "y/pkg-1.0.0"]]]},
+  {"land": "feat: c", "as": "c", "edit": [[["release", "artifacts", "paths"], ["x/{version}"]], [["release", "artifacts", "checksums"], "1.0.0"]]}],
+ "calls": [
+  {"call": "artifact_paths", "args": ["$root/repo", "$a", "1.0.0"]},
+  {"call": "artifact_paths", "args": ["$root/repo", "$a", "2.0.0"]},
+  {"call": "asset_names", "args": ["$root/repo", "$a", "1.0.0"]},
+  {"call": "asset_names", "args": ["$root/repo", "$a", "2.0.0"]},
+  {"call": "artifact_paths", "args": ["$root/repo", "$b", "1.0.0"]},
+  {"call": "artifact_paths", "args": ["$root/repo", "$b", "2.0.0"]},
+  {"call": "asset_names", "args": ["$root/repo", "$b", "1.0.0"]},
+  {"call": "asset_names", "args": ["$root/repo", "$b", "2.0.0"]},
+  {"call": "artifact_paths", "args": ["$root/repo", "$c", "1.0.0"]},
+  {"call": "artifact_paths", "args": ["$root/repo", "$c", "2.0.0"]},
+  {"call": "asset_names", "args": ["$root/repo", "$c", "1.0.0"]},
+  {"call": "asset_names", "args": ["$root/repo", "$c", "2.0.0"]}]
+}

@@ -1,0 +1,57 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+== forge.query_pull_requests ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+#str [{"number": 1}]
+
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--repo", "owner/name", "--state", "all", "--search", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"] stdin=null
+== forge.query_pull_requests ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+#str b''
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--repo", "owner/name", "--state", "all", "--search", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"] stdin=null
+== forge.query_pull_requests ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+#str b'not json \r\n\n'
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--repo", "owner/name", "--state", "all", "--search", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"] stdin=null
+== forge.query_pull_requests ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+#str [�]
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--repo", "owner/name", "--state", "all", "--search", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"] stdin=null
+== forge.query_pull_requests ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+#str []
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--repo", "owner/name", "--state", "all", "--search", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"] stdin=null
+== forge.query_pull_requests ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr list failed (exit 1)","evidence":{"argv":["gh","pr","list","--repo","owner/name","--state","all","--search","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--limit","200","--json","number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"],"exit_code":1,"stderr":"x","stdout":"[]"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--repo", "owner/name", "--state", "all", "--search", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"] stdin=null
+== forge.query_pull_requests ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr list failed (exit 4)","evidence":{"argv":["gh","pr","list","--repo","owner/name","--state","all","--search","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--limit","200","--json","number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"],"exit_code":4,"stderr":"To get started with GitHub CLI, please run:  gh auth login","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--repo", "owner/name", "--state", "all", "--search", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"] stdin=null
+== forge.query_pull_requests ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+   {"pr_list_limit": 50}
+#str []
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--repo", "owner/name", "--state", "all", "--search", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"] stdin=null
+== forge.query_pull_requests ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+   {"repository": "Other/repo"}
+#str []
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--repo", "Other/repo", "--state", "all", "--search", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"] stdin=null
+== forge.query_pull_requests ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr list failed (exit -9)","evidence":{"argv":["gh","pr","list","--repo","owner/name","--state","all","--search","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--limit","200","--json","number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"],"exit_code":-9,"stderr":"","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--repo", "owner/name", "--state", "all", "--search", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"] stdin=null
+== forge.query_pull_requests ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+   {"timeout": 3}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: Command '['gh', 'pr', 'list', '--repo', 'owner/name', '--state', 'all', '--search', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', '--limit', '200', '--json', 'number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup']' timed out after 3 seconds","evidence":{"argv":["gh","pr","list","--repo","owner/name","--state","all","--search","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--limit","200","--json","number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--repo", "owner/name", "--state", "all", "--search", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"] stdin=null
+== forge.query_pull_requests ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 2] No such file or directory: 'gh'","evidence":{"argv":["gh","pr","list","--repo","owner/name","--state","all","--search","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--limit","200","--json","number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]}}
+== forge.query_pull_requests [""]
+#str []
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "list", "--repo", "owner/name", "--state", "all", "--search", "", "--limit", "200", "--json", "number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"] stdin=null
+== forge.query_pull_requests ["a\u0000"]
+#exception ValueError: embedded null byte

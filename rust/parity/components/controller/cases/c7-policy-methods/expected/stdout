@@ -1,0 +1,96 @@
+== ["policy.read_version", {"policy": "legacy", "edit": []}, "[project]\nname = \"x\"\nversion = \"1.2.3\"\n"]
+   {"ok": "1.2.3"}
+== ["policy.read_version", {"policy": "legacy", "edit": []}, "[project]\nname = \"x\"\ndynamic = [\"version\"]\n"]
+   {"raised": "ValueError: pyproject.toml declares a dynamic version; the pyproject version source requires a static [project].version"}
+== ["policy.read_version", {"policy": "legacy", "edit": []}, "[project]\nname = \"x\"\nversion = \"1.0.0\"\ndynamic = [\"version\"]\n"]
+   {"raised": "ValueError: pyproject.toml declares a dynamic version; the pyproject version source requires a static [project].version"}
+== ["policy.read_version", {"policy": "legacy", "edit": []}, "[project]\nname = \"x\"\nversion = \"1.0.0\"\ndynamic = [\"readme\"]\n"]
+   {"ok": "1.0.0"}
+== ["policy.read_version", {"policy": "legacy", "edit": []}, "[project]\nname = \"x\"\nversion = \"1.0.0\"\ndynamic = \"x\"\n"]
+   {"raised": "ValueError: pyproject.toml declares a dynamic version; the pyproject version source requires a static [project].version"}
+== ["policy.read_version", {"policy": "legacy", "edit": []}, "[project]\nname = \"x\"\n"]
+   {"raised": "ValueError: pyproject.toml declares no static [project].version"}
+== ["policy.read_version", {"policy": "legacy", "edit": []}, "[project]\nname = \"x\"\nversion = 1\n"]
+   {"raised": "ValueError: pyproject.toml declares no static [project].version"}
+== ["policy.read_version", {"policy": "legacy", "edit": []}, "[tool.x]\nversion = \"1.0.0\"\n"]
+   {"raised": "ValueError: pyproject.toml has no [project] table"}
+== ["policy.read_version", {"policy": "legacy", "edit": []}, "project = 1\n"]
+   {"raised": "ValueError: pyproject.toml has no [project] table"}
+== ["policy.read_version", {"policy": "legacy", "edit": []}, ""]
+   {"raised": "ValueError: pyproject.toml has no [project] table"}
+== ["policy.read_version", {"policy": "legacy", "edit": []}, "[project]\nversion = \"1.0\"\n"]
+   {"raised": "ValueError: '1.0' is not MAJOR.MINOR.PATCH"}
+== ["policy.read_version", {"policy": "legacy", "edit": []}, "[project]\nversion = \"1.0.0\\n\"\n"]
+   {"raised": "ValueError: '1.0.0\\n' is not MAJOR.MINOR.PATCH"}
+== ["policy.read_version", {"policy": "legacy", "edit": []}, "[project\n"]
+   {"raised": "ValueError: pyproject.toml is not valid TOML: Expected ']' at the end of a table declaration (at line 1, column 9)"}
+== ["policy.read_version", {"policy": "legacy", "edit": []}, "[project]\r\nversion = \"2.3.4\"\r\n"]
+   {"ok": "2.3.4"}
+== ["policy.read_version", {"policy": "legacy", "edit": []}, "a = 1\na = 2\n"]
+   {"raised": "ValueError: pyproject.toml is not valid TOML: Cannot overwrite a value (at line 2, column 6)"}
+== ["policy.read_version", {"policy": "legacy", "edit": []}, "[project]\nversion = \"1.2٣.0\"\n"]
+   {"ok": "1.2٣.0"}
+== ["policy.read_version", {"policy": "legacy", "edit": []}, {"join": ["a = ", {"repeat": "1", "times": 4301}, "\n"]}]
+   {"raised": "ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"}
+== ["policy.read_version", {"policy": "conventional", "edit": []}, "[project"]
+   {"raised": "ValueError: the release trigger is 'conventional_commit': the version is derived from the release tags, not read from a version source"}
+== ["policy.read_version", {"policy": "legacy", "edit": []}, {"join": ["[project]\nversion = \"1.1.", {"repeat": "1", "times": 4301}, "\"\n"]}]
+   {"raised": "ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"}
+== ["policy.version_key", {"policy": "legacy", "edit": []}, "0.0.1"]
+   {"ok": [0, 0, 1]}
+== ["policy.version_key", {"policy": "legacy", "edit": []}, "1.10.0"]
+   {"ok": [1, 10, 0]}
+== ["policy.version_key", {"policy": "legacy", "edit": []}, "10.2٣.0"]
+   {"ok": [10, 23, 0]}
+== ["policy.version_key", {"policy": "legacy", "edit": []}, "123456789012345678901234567890.0.0"]
+   {"ok": [123456789012345678901234567890, 0, 0]}
+== ["policy.version_key", {"policy": "legacy", "edit": []}, "01.0.0"]
+   {"raised": "ValueError: '01.0.0' is not MAJOR.MINOR.PATCH"}
+== ["policy.version_key", {"policy": "legacy", "edit": []}, "1.0"]
+   {"raised": "ValueError: '1.0' is not MAJOR.MINOR.PATCH"}
+== ["policy.version_key", {"policy": "legacy", "edit": []}, "1.0.0\n"]
+   {"raised": "ValueError: '1.0.0\\n' is not MAJOR.MINOR.PATCH"}
+== ["policy.version_key", {"policy": "legacy", "edit": []}, ""]
+   {"raised": "ValueError: '' is not MAJOR.MINOR.PATCH"}
+== ["policy.version_key", {"policy": "legacy", "edit": []}, "1.0.0-rc1"]
+   {"raised": "ValueError: '1.0.0-rc1' is not MAJOR.MINOR.PATCH"}
+== ["policy.version_key", {"policy": "legacy", "edit": []}, " 1.0.0"]
+   {"raised": "ValueError: ' 1.0.0' is not MAJOR.MINOR.PATCH"}
+== ["policy.tag_for", {"policy": "legacy", "edit": []}, "1.2.3"]
+   {"ok": "v1.2.3"}
+== ["policy.tag_for", {"policy": "legacy", "edit": [[["release", "tag_format"], "r-{version}-f"], [["release", "abandoned_tags"]]]}, "é"]
+   {"ok": "r-é-f"}
+== ["policy.version_of_tag", {"policy": "legacy", "edit": [[["release", "tag_format"], "r-{version}-f"], [["release", "abandoned_tags"]]]}, "r-2.0.1-f"]
+   {"ok": "2.0.1"}
+== ["policy.version_of_tag", {"policy": "legacy", "edit": [[["release", "tag_format"], "r-{version}-f"], [["release", "abandoned_tags"]]]}, "r-2.0.1"]
+   {"ok": null}
+== ["policy.version_of_tag", {"policy": "legacy", "edit": [[["release", "tag_format"], "r-{version}-f"], [["release", "abandoned_tags"]]]}, "v2.0.1"]
+   {"ok": null}
+== ["policy.version_of_tag", {"policy": "legacy", "edit": [[["release", "tag_format"], "r-{version}-f"], [["release", "abandoned_tags"]]]}, "r--f"]
+   {"ok": null}
+== ["policy.version_of_tag", {"policy": "legacy", "edit": [[["release", "tag_format"], "r-{version}-f"], [["release", "abandoned_tags"]]]}, "r-f"]
+   {"ok": null}
+== ["policy.version_of_tag", {"policy": "legacy", "edit": [[["release", "tag_format"], "r-{version}-f"], [["release", "abandoned_tags"]]]}, "r-2.0-f"]
+   {"ok": null}
+== ["policy.version_of_tag", {"policy": "legacy", "edit": [[["release", "tag_format"], "r-{version}-f"], [["release", "abandoned_tags"]]]}, "r-2.0.1-f\n"]
+   {"ok": null}
+== ["policy.version_of_tag", {"policy": "legacy", "edit": [[["release", "tag_format"], "r-{version}-f"], [["release", "abandoned_tags"]]]}, ""]
+   {"ok": null}
+== ["policy.version_of_tag", {"policy": "legacy", "edit": []}, {"join": ["v1.1.", {"repeat": "1", "times": 4300}]}]
+   {"ok": "1.1.<4300 times 1>"}
+== ["policy.version_of_tag", {"policy": "legacy", "edit": []}, {"join": ["v1.1.", {"repeat": "1", "times": 4301}]}]
+   {"ok": null}
+== ["policy.branch_name", {"policy": "legacy", "edit": []}, "some-item"]
+   {"ok": "milestone/some-item"}
+== ["policy.branch_name", {"policy": "legacy", "edit": []}, "{tag}"]
+   {"ok": "milestone/{tag}"}
+== ["policy.path_for", {"policy": "conventional", "edit": [[["milestone_branches", "pull_request", "release_notes"], {"path": "docs/{work_item_id}/{work_item_id}.md", "heading": " Release notes "}], [["milestone_branches", "pull_request", "auto_merge"], true], [["milestone_branches", "pull_request", "release_workflow"], "ci.yml"], [["release", "bump_overrides"], {"0123456789abcdef0123456789abcdef01234567": "major", "76543210fedcba9876543210fedcba9876543210": "none"}], [["release", "publication", "notes"], "name {tag}\n\n{release_notes}"]]}, "c3"]
+   {"ok": "docs/c3/c3.md"}
+== ["policy.build", {"policy": "legacy", "edit": []}, {"tag": "v1", "version": "1", "commit": "c"}]
+   {"ok": [["python", "-m", "pip", "wheel", "."], {"RELEASE_TAG": "v1"}]}
+== ["policy.verify", {"policy": "legacy", "edit": []}, {"tag": "v1", "artifact": "a b"}]
+   {"raised": "KeyError: 'commit'"}
+== ["policy.verify", {"policy": "legacy", "edit": []}, {"artifact": "{tag}", "tag": "v1", "commit": "c"}]
+   {"ok": [["verify", "{tag}", "--tag", "v1", "--commit", "c"], {}]}
+== ["policy.build", {"policy": "legacy", "edit": []}, {}]
+   {"raised": "KeyError: 'tag'"}

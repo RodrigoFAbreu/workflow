@@ -1,0 +1,18 @@
+{
+  "setup": [],
+  "calls": [
+    {"call": "git_version", "args": ["repo"], "replies": [{"out": "git version 2.37.1\n"}]},
+    {"call": "git_version", "args": ["repo"], "replies": [{"out": "git version 2.45.0.windows.1\n"}]},
+    {"call": "git_version", "args": ["repo"], "replies": [{"out": "git version 2.39.2 (Apple Git-143)\n"}]},
+    {"call": "git_version", "args": ["repo"], "replies": [{"out": "git version 2.50\n"}]},
+    {"call": "git_version", "args": ["repo"], "replies": [{"out": "git version 2.50.rc1\n"}]},
+    {"call": "git_version", "args": ["repo"], "replies": [{"out": "git version 02.007.x"}]},
+    {"call": "git_version", "args": ["repo"], "replies": [{"out": "git version 2.\n"}]},
+    {"call": "git_version", "args": ["repo"], "replies": [{"out": "git version x.1\n"}]},
+    {"call": "git_version", "args": ["repo"], "replies": [{"out": "hg 6\n"}]},
+    {"call": "git_version", "args": ["repo"], "replies": [{"out": ""}]},
+    {"call": "git_version", "args": ["repo"], "replies": [{"out": " git version 2.1.0\n"}]},
+    {"call": "git_version", "args": ["repo"], "replies": [{"out": "git version ٢.1.0\n"}]},
+    {"call": "git_version", "args": ["repo"], "replies": [{"exit": 3, "err": "  no\n\n"}]}
+  ]
+}

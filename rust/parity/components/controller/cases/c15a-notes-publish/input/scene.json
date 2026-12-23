@@ -1,0 +1,10 @@
+{
+ "setup": [
+  {"land": {"join": ["feat: a\n\n", {"block": "one", "notes": "First."}, "\n\n"]}, "as": "a", "edit": [[["release", "publication", "notes"], "pkg {tag}\n\n{release_notes}\n"]]},
+  {"write": "repo/dist/pkg-0.1.0.txt", "text": "pkg 0.1.0 built from $a\nnonce local\n"}],
+ "calls": [
+  {"call": "publish", "args": ["$root/repo", "$a", "$a", "$a"], "options": {"tagger": ["Release Bot", "bot@example.invalid"]}},
+  {"call": "publish", "args": ["$root/repo", "$b", "$b", "$b"], "before": [{"land": "feat: b", "as": "b"}, {"write": "repo/dist/pkg-0.2.0.txt", "text": "pkg 0.2.0 built from $b\nnonce local\n"}]},
+  {"call": "publish", "args": ["$root/repo", "$c", "$c", "$c"], "before": [{"land": {"join": ["docs: c\n\n", {"block": "two", "notes": "Second."}, "\n\n", {"block": "one", "notes": "Again."}, "\n\n"]}, "as": "c"}, {"write": "repo/dist/pkg-0.2.0.txt", "text": "pkg 0.2.0 built from $c\nnonce local\n"}]},
+  {"call": "publish", "args": ["$root/repo", "$c", "$c", "$c"]}]
+}

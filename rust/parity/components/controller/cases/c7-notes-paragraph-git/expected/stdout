@@ -1,0 +1,35 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+== ["release_notes.paragraph_problem", "one\ntwo\n\nFixes: é\nmore: x\n\nthree"]
+   {"ok": {"rule": "the paragraph parses as a Git trailer block", "line": null, "excerpt": "Fixes: é", "remedy": "reword the paragraph or join it to its neighbour", "describe": "'Fixes: é': the paragraph parses as a Git trailer block; reword the paragraph or join it to its neighbour"}}
+   env GIT_CEILING_DIRECTORIES=<ROOT>/tmp GIT_CONFIG_GLOBAL=/dev/null LC_ALL=C -GIT_AUTHOR_DATE -GIT_AUTHOR_EMAIL -GIT_AUTHOR_NAME -GIT_COMMITTER_DATE -GIT_COMMITTER_EMAIL -GIT_COMMITTER_NAME
+   git ["interpret-trailers", "--parse"] stdin=b'\none\ntwo\n' (in <ROOT>/tmp/trailer-parse-XXXXXXXX)
+   git ["interpret-trailers", "--parse"] stdin=b'\nFixes: \xc3\xa9\nmore: x\n' (in <ROOT>/tmp/trailer-parse-XXXXXXXX)
+== ["release_notes.paragraph_problem", "\n \n"]
+   {"ok": null}
+== ["release_notes.block_problem", "demo", "x"]
+   {"ok": null}
+   env GIT_CEILING_DIRECTORIES=<ROOT>/tmp GIT_CONFIG_GLOBAL=/dev/null LC_ALL=C -GIT_AUTHOR_DATE -GIT_AUTHOR_EMAIL -GIT_AUTHOR_NAME -GIT_COMMITTER_DATE -GIT_COMMITTER_EMAIL -GIT_COMMITTER_NAME
+   git ["interpret-trailers", "--parse"] stdin=b'\n<!-- workflow-controller: release-notes work_item=demo sha256=2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881 -->\nx\n<!-- workflow-controller: release-notes end -->\n' (in <ROOT>/tmp/trailer-parse-XXXXXXXX)
+== ["release_notes.block_problem", "demo", "x "]
+   {"ok": {"rule": "the line ends in a space", "line": 1, "excerpt": "x ", "remedy": "remove the trailing space", "describe": "line 1 'x ': the line ends in a space; remove the trailing space"}}
+== ["release_notes.paragraph_problem", {"repeat": "x", "times": 65537}]
+   {"ok": {"rule": "the text holds 65537 characters, over GitHub's limit of 65536", "line": null, "excerpt": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "remedy": "shorten the notes", "describe": "'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx': the text holds 65537 characters, over GitHub's limit of 65536; shorten the notes"}}
+== ["release_notes.paragraph_problem", "one\n\ntwo"]
+   {"ok": {"rule": "the paragraph parses as a Git trailer block", "line": null, "excerpt": "two", "remedy": "reword the paragraph or join it to its neighbour", "describe": "'two': the paragraph parses as a Git trailer block; reword the paragraph or join it to its neighbour"}}
+   env GIT_CEILING_DIRECTORIES=<ROOT>/tmp GIT_CONFIG_GLOBAL=/dev/null LC_ALL=C -GIT_AUTHOR_DATE -GIT_AUTHOR_EMAIL -GIT_AUTHOR_NAME -GIT_COMMITTER_DATE -GIT_COMMITTER_EMAIL -GIT_COMMITTER_NAME
+   git ["interpret-trailers", "--parse"] stdin=b'\none\n' (in <ROOT>/tmp/trailer-parse-XXXXXXXX)
+   git ["interpret-trailers", "--parse"] stdin=b'\ntwo\n' (in <ROOT>/tmp/trailer-parse-XXXXXXXX)
+== ["release_notes.paragraph_problem", "one"]
+   {"ok": {"rule": "the paragraph parses as a Git trailer block", "line": null, "excerpt": "one", "remedy": "reword the paragraph or join it to its neighbour", "describe": "'one': the paragraph parses as a Git trailer block; reword the paragraph or join it to its neighbour"}}
+   env GIT_CEILING_DIRECTORIES=<ROOT>/tmp GIT_CONFIG_GLOBAL=/dev/null LC_ALL=C -GIT_AUTHOR_DATE -GIT_AUTHOR_EMAIL -GIT_AUTHOR_NAME -GIT_COMMITTER_DATE -GIT_COMMITTER_EMAIL -GIT_COMMITTER_NAME
+   git ["interpret-trailers", "--parse"] stdin=b'\none\n' (in <ROOT>/tmp/trailer-parse-XXXXXXXX)
+== ["release_notes.paragraph_problem", "one"]
+   {"ok": null}
+   env GIT_CEILING_DIRECTORIES=<ROOT>/tmp GIT_CONFIG_GLOBAL=/dev/null LC_ALL=C -GIT_AUTHOR_DATE -GIT_AUTHOR_EMAIL -GIT_AUTHOR_NAME -GIT_COMMITTER_DATE -GIT_COMMITTER_EMAIL -GIT_COMMITTER_NAME
+   git ["interpret-trailers", "--parse"] stdin=b'\none\n' (in <ROOT>/tmp/trailer-parse-XXXXXXXX)
+== ["release_notes.paragraph_problem", "one\n\ntwo"]
+   {"refused": {"class": "GitOperationError", "code": "GIT_OPERATION_FAILED", "message": "git interpret-trailers failed (exit 1): bad", "evidence": {"argv": ["git", "interpret-trailers", "--parse"], "exit_code": 1, "stderr": "bad"}}}
+   env GIT_CEILING_DIRECTORIES=<ROOT>/tmp GIT_CONFIG_GLOBAL=/dev/null LC_ALL=C -GIT_AUTHOR_DATE -GIT_AUTHOR_EMAIL -GIT_AUTHOR_NAME -GIT_COMMITTER_DATE -GIT_COMMITTER_EMAIL -GIT_COMMITTER_NAME
+   git ["interpret-trailers", "--parse"] stdin=b'\none\n' (in <ROOT>/tmp/trailer-parse-XXXXXXXX)
+== ["release_notes.paragraph_problem", "one"]
+   {"refused": {"class": "GitOperationError", "code": "GIT_OPERATION_FAILED", "message": "git interpret-trailers could not run: [Errno 2] No such file or directory: 'git'", "evidence": {"argv": ["git", "interpret-trailers", "--parse"]}}}

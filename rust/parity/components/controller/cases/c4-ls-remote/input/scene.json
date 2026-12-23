@@ -1,0 +1,28 @@
+{
+  "setup": [
+    {"commit": "repo", "as": "one", "files": {"a.txt": "a\n"}},
+    ["git", "repo", "tag", "-a", "-m", "v", "v1", "$base"],
+    ["git", "repo", "tag", "light", "$one"],
+    ["git", "repo", "tag", "local"],
+    ["git", "repo", "update-ref", "refs/heads/x/refs/heads/main", "$one"],
+    ["git", "repo", "push", "-q", "origin", "refs/tags/v1", "refs/tags/light", "refs/heads/x/refs/heads/main"]
+  ],
+  "calls": [
+    {"call": "ls_remote", "args": ["repo", "origin", ["refs/tags/v1", "refs/heads/main", "refs/heads/absent", "refs/heads/main"]]},
+    {"call": "ls_remote", "args": ["repo", "origin", []]},
+    {"call": "ls_remote", "args": ["repo", "origin", ["main"]]},
+    {"call": "ls_remote", "args": ["repo", "origin", ["refs/heads/main", "it's"]]},
+    {"call": "ls_remote", "args": ["repo", "nowhere", ["refs/heads/main"]]},
+    {"call": "ls_remote_tags", "args": ["repo", "origin"]},
+    {"call": "ls_remote_tags", "args": ["repo", "nowhere"]},
+    {"call": "remote_tag_commit", "args": ["repo", "origin", "v1"]},
+    {"call": "remote_tag_commit", "args": ["repo", "origin", "light"]},
+    {"call": "remote_tag_commit", "args": ["repo", "origin", "none"]},
+    {"call": "ls_remote", "args": ["repo", "origin", ["refs/x"]], "replies": [{"out": "0000000000000000000000000000000000000000\trefs/x^{}\n"}]},
+    {"call": "ls_remote", "args": ["repo", "origin", ["refs/x", "refs/y"]], "replies": [{"out": "0000000000000000000000000000000000000000\trefs/y\n1111111111111111111111111111111111111111\trefs/x\n2222222222222222222222222222222222222222222222222222222222222222\trefs/y\n3333333333333333333333333333333333333333\trefs/x^{}\n"}]},
+    {"call": "ls_remote", "args": ["repo", "origin", ["refs/x"]], "replies": [{"out": "abc\trefs/x\n"}]},
+    {"call": "ls_remote", "args": ["repo", "origin", ["refs/x"]], "replies": [{"out": "0000000000000000000000000000000000000000 refs/x\n"}]},
+    {"call": "ls_remote", "args": ["repo", "origin", ["refs/x"]], "replies": [{"out": "0000000000000000000000000000000000000000\trefs/x\n\n"}]},
+    {"call": "ls_remote_tags", "args": ["repo", "origin"], "replies": [{"out": "0000000000000000000000000000000000000000\trefs/heads/x\n"}]}
+  ]
+}

@@ -1,0 +1,36 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+== forge.constants []
+#json {"PR_FIELDS":"number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","RELEASE_FIELDS":"tagName,isDraft,assets,url","CHECK_FIELDS":"name,state,bucket","RUN_FIELDS":"databaseId,workflowName,status,conclusion,attempt,url","REPORT_QUERY_FIELDS":"number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup","REPORT_QUERY_LIMIT":200,"PR_LIST_LIMIT":200,"pr_list_limit":200,"CHECK_BUCKETS":["cancel","fail","pass","pending","skipping"],"PR_STATES":["CLOSED","MERGED","OPEN"],"GH_EXIT_CHECKS_PENDING":8,"FORGES":["github"]}
+== forge.constants []
+   {"pr_list_limit": 50}
+#json {"PR_FIELDS":"number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","RELEASE_FIELDS":"tagName,isDraft,assets,url","CHECK_FIELDS":"name,state,bucket","RUN_FIELDS":"databaseId,workflowName,status,conclusion,attempt,url","REPORT_QUERY_FIELDS":"number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup","REPORT_QUERY_LIMIT":200,"PR_LIST_LIMIT":200,"pr_list_limit":50,"CHECK_BUCKETS":["cancel","fail","pass","pending","skipping"],"PR_STATES":["CLOSED","MERGED","OPEN"],"GH_EXIT_CHECKS_PENDING":8,"FORGES":["github"]}
+== forge.same_text ["a\r\nb\r\n", "a\nb\n"]
+#json true
+== forge.same_text ["a\nb", "a\nb\n"]
+#json true
+== forge.same_text ["a\nb", "a\nc"]
+#json false
+== forge.same_text ["a\r", "a"]
+#json false
+== forge.same_text ["a\r\n\r\n", "a"]
+#json true
+== forge.same_text ["a\n ", "a"]
+#json false
+== forge.same_text ["", "\r\n\n"]
+#json true
+== forge.same_text ["\r\r\n", "\r\n"]
+#json false
+== forge.same_text ["a\r\r\n", "a\r"]
+#json true
+== forge.same_text [" a", "a"]
+#json false
+== forge.adapter_for ["github"]
+#json {"kind":"github","repository":"owner/name","capabilities":{"pull_requests":true,"draft_pull_requests":true,"squash_merge":true,"check_reports":true,"releases_with_assets":true}}
+== forge.adapter_for ["gitlab"]
+#refusal {"class":"ForgeKindUnregisteredError","code":"FORGE_KIND_UNREGISTERED","message":"no git host adapter is registered for forge kind 'gitlab'; registered: ['github']","evidence":{"kind":"gitlab","registered":["github"]}}
+== forge.adapter_for ["GitHub"]
+#refusal {"class":"ForgeKindUnregisteredError","code":"FORGE_KIND_UNREGISTERED","message":"no git host adapter is registered for forge kind 'GitHub'; registered: ['github']","evidence":{"kind":"GitHub","registered":["github"]}}
+== forge.adapter_for ["it's\n"]
+#refusal {"class":"ForgeKindUnregisteredError","code":"FORGE_KIND_UNREGISTERED","message":"no git host adapter is registered for forge kind \"it's\\n\"; registered: ['github']","evidence":{"kind":"it's\n","registered":["github"]}}
+== forge.adapter_for [""]
+#refusal {"class":"ForgeKindUnregisteredError","code":"FORGE_KIND_UNREGISTERED","message":"no git host adapter is registered for forge kind ''; registered: ['github']","evidence":{"kind":"","registered":["github"]}}

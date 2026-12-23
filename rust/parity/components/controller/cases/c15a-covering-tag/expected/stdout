@@ -1,0 +1,87 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+a = 512edeb24b9235a74f1208b1be7a997db5658e5f
+b = 19d76f912bdede97db24fa3a724d0d87c1da91cd
+c = f540cf0a09b54bebd8b307ddaccdee49897106ab
+d = 2a322886f45f1ef456923cb888ad3333cce6d3ba
+s = a3e1c8cef1849a89e5ca93d02d052d9e21c75e26
+== covering_tag ["$root/repo", "$a", "$a"]
+#json ["v0.1.0","0.1.0","19d76f912bdede97db24fa3a724d0d87c1da91cd"]
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "512edeb24b9235a74f1208b1be7a997db5658e5f", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "512edeb24b9235a74f1208b1be7a997db5658e5f", "a3e1c8cef1849a89e5ca93d02d052d9e21c75e26"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "a3e1c8cef1849a89e5ca93d02d052d9e21c75e26", "2a322886f45f1ef456923cb888ad3333cce6d3ba"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "512edeb24b9235a74f1208b1be7a997db5658e5f", "19d76f912bdede97db24fa3a724d0d87c1da91cd"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "19d76f912bdede97db24fa3a724d0d87c1da91cd", "2a322886f45f1ef456923cb888ad3333cce6d3ba"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "512edeb24b9235a74f1208b1be7a997db5658e5f", "f540cf0a09b54bebd8b307ddaccdee49897106ab"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "f540cf0a09b54bebd8b307ddaccdee49897106ab", "2a322886f45f1ef456923cb888ad3333cce6d3ba"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "512edeb24b9235a74f1208b1be7a997db5658e5f", "2a322886f45f1ef456923cb888ad3333cce6d3ba"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "2a322886f45f1ef456923cb888ad3333cce6d3ba", "2a322886f45f1ef456923cb888ad3333cce6d3ba"] stdin=null
+== covering_tag ["$root/repo", "$a", "$b"]
+#json ["v0.9.0","0.9.0","2a322886f45f1ef456923cb888ad3333cce6d3ba"]
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "512edeb24b9235a74f1208b1be7a997db5658e5f", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "19d76f912bdede97db24fa3a724d0d87c1da91cd", "a3e1c8cef1849a89e5ca93d02d052d9e21c75e26"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "19d76f912bdede97db24fa3a724d0d87c1da91cd", "f540cf0a09b54bebd8b307ddaccdee49897106ab"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "f540cf0a09b54bebd8b307ddaccdee49897106ab", "2a322886f45f1ef456923cb888ad3333cce6d3ba"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "19d76f912bdede97db24fa3a724d0d87c1da91cd", "2a322886f45f1ef456923cb888ad3333cce6d3ba"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "2a322886f45f1ef456923cb888ad3333cce6d3ba", "2a322886f45f1ef456923cb888ad3333cce6d3ba"] stdin=null
+== covering_tag ["$root/repo", "$a", "$c"]
+#json ["v0.9.0","0.9.0","2a322886f45f1ef456923cb888ad3333cce6d3ba"]
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "512edeb24b9235a74f1208b1be7a997db5658e5f", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "f540cf0a09b54bebd8b307ddaccdee49897106ab", "a3e1c8cef1849a89e5ca93d02d052d9e21c75e26"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "f540cf0a09b54bebd8b307ddaccdee49897106ab", "19d76f912bdede97db24fa3a724d0d87c1da91cd"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "f540cf0a09b54bebd8b307ddaccdee49897106ab", "2a322886f45f1ef456923cb888ad3333cce6d3ba"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "2a322886f45f1ef456923cb888ad3333cce6d3ba", "2a322886f45f1ef456923cb888ad3333cce6d3ba"] stdin=null
+== covering_tag ["$root/repo", "$a", "$d"]
+#json null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "512edeb24b9235a74f1208b1be7a997db5658e5f", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "2a322886f45f1ef456923cb888ad3333cce6d3ba", "a3e1c8cef1849a89e5ca93d02d052d9e21c75e26"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "2a322886f45f1ef456923cb888ad3333cce6d3ba", "19d76f912bdede97db24fa3a724d0d87c1da91cd"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "2a322886f45f1ef456923cb888ad3333cce6d3ba", "f540cf0a09b54bebd8b307ddaccdee49897106ab"] stdin=null
+== covering_tag ["$root/repo", "$a", "nothing"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"cannot decide whether nothing is an ancestor of a3e1c8cef1849a89e5ca93d02d052d9e21c75e26","evidence":{"argv":["git","-C","<ROOT>/repo","merge-base","--is-ancestor","nothing","a3e1c8cef1849a89e5ca93d02d052d9e21c75e26"],"exit_code":128,"stderr":"<stderr of git merge-base>"}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "512edeb24b9235a74f1208b1be7a997db5658e5f", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "nothing", "a3e1c8cef1849a89e5ca93d02d052d9e21c75e26"] stdin=null
+== covering_tag ["$root/repo", "$a", "$a"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git ls-remote failed (exit 128): no route","evidence":{"argv":["git","-C","<ROOT>/repo","ls-remote","--tags","--","origin"],"exit_code":128,"stderr":"no route"}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "512edeb24b9235a74f1208b1be7a997db5658e5f", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null

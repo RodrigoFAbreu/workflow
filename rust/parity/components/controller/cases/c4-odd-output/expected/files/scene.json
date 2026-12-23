@@ -1,0 +1,17 @@
+{
+  "setup": [],
+  "calls": [
+    {"call": "tree_of", "args": ["repo", "x"], "replies": [{"exit": 128, "err_hex": "200966ffe282c3a90a1c0a"}]},
+    {"call": "tree_of", "args": ["repo", "x"], "replies": [{"exit": 128, "err": "  two\r\nlines\r\n"}]},
+    {"call": "tree_of", "args": ["repo", "x"], "replies": [{"exit": 1}]},
+    {"call": "tree_of", "args": ["repo", "x"], "replies": [{"signal": 9}]},
+    {"call": "tree_of", "args": ["repo", "x"], "replies": [{"signal": 15, "out": "partial"}]},
+    {"call": "tree_of", "args": ["repo", "x"], "replies": [{"out": "abc\r\n", "err": "warning\n"}]},
+    {"call": "tree_of", "args": ["repo", "x"], "replies": [{"out": "a\rb\n"}]},
+    {"call": "tree_of", "args": ["repo", "x"], "replies": [{"out": "a"}]},
+    {"call": "tree_of", "args": ["repo", "x"], "replies": [{"out_hex": "c3"}]},
+    {"call": "tree_of", "args": ["repo", "x"], "replies": [{"out": "it's \"q\"\t\\​\n\n"}]},
+    {"call": "ref_commit", "args": ["repo", "x"], "replies": [{"exit": 1, "err": "　\u001f\n"}]},
+    {"call": "ref_commit", "args": ["repo", "x"], "replies": [{"exit": 1, "err_hex": "ff"}]}
+  ]
+}

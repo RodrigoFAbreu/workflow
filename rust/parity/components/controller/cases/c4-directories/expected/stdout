@@ -1,0 +1,77 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+== common_dir ["repo"]
+#str <ROOT>/repo/.git
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== common_dir ["linked"]
+#str <ROOT>/repo/.git
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "linked", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== common_dir ["nowhere"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git rev-parse failed (exit 128): <stderr of git rev-parse>","evidence":{"argv":["git","-C","nowhere","rev-parse","--path-format=absolute","--git-common-dir"],"exit_code":128,"stderr":"<stderr of git rev-parse>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "nowhere", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== common_dir ["repo"]
+#str /a/b/c
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== common_dir ["repo"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git rev-parse --git-common-dir returned unexpected output: '\\n'","evidence":{"argv":"git rev-parse --git-common-dir","stdout":"\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--path-format=absolute", "--git-common-dir"] stdin=null
+== worktree_branches ["repo"]
+#json {"/a b":"m/é","/c":null}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+== worktree_branches ["repo"]
+#json {"/a":"two"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+== worktree_branches ["repo"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git worktree list returned a record without a path: {'HEAD': 'x', 'branch': \"refs/heads/it's\"}","evidence":{"stdout":"HEAD x\u0000branch refs/heads/it's\u0000\u0000"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+== worktree_branches ["repo"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"worktree /a is on refs/bisect/x","evidence":{"stdout":"worktree /a\u0000branch refs/bisect/x\u0000\u0000"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+== worktree_branches ["repo"]
+#json {}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+== worktree_branches ["repo"]
+#json {}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+== worktree_branches ["repo"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git worktree failed (exit 129): usage","evidence":{"argv":["git","-C","repo","worktree","list","--porcelain","-z"],"exit_code":129,"stderr":"usage"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "worktree", "list", "--porcelain", "-z"] stdin=null
+== remote_url ["repo", "origin"]
+#str ../origin.git
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "remote", "get-url", "--", "origin"] stdin=null
+== remote_url ["repo", "upstream"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "remote", "get-url", "--", "upstream"] stdin=null
+== remote_url ["nowhere", "origin"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git remote failed (exit 128): <stderr of git remote>","evidence":{"argv":["git","-C","nowhere","remote","get-url","--","origin"],"exit_code":128,"stderr":"<stderr of git remote>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "nowhere", "remote", "get-url", "--", "origin"] stdin=null
+== remote_url ["repo", "x"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git remote failed (exit 2): error: No such remote 'x'","evidence":{"argv":["git","-C","repo","remote","get-url","--","x"],"exit_code":2,"stderr":"error: No such remote 'x'"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "remote", "get-url", "--", "x"] stdin=null
+== remote_url ["repo", "x"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git remote failed (exit 1): error: No such remote 'x'","evidence":{"argv":["git","-C","repo","remote","get-url","--","x"],"exit_code":1,"stderr":"error: No such remote 'x'"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "remote", "get-url", "--", "x"] stdin=null
+== remote_url ["repo", "x"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git remote failed (exit 2): ","evidence":{"argv":["git","-C","repo","remote","get-url","--","x"],"exit_code":2,"stderr":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "remote", "get-url", "--", "x"] stdin=null
+== remote_url ["repo", "x"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git remote get-url returned unexpected output: 'a\\nb\\n'","evidence":{"argv":"git remote get-url","stdout":"a\nb\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "remote", "get-url", "--", "x"] stdin=null

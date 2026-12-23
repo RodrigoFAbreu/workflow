@@ -1,0 +1,8 @@
+{
+ "setup": [
+  {"land": "feat: a", "as": "a"},
+  {"write": "repo/dist/pkg-0.1.0.txt", "text": "pkg 0.1.0 built from $a\nnonce local\n"}],
+ "calls": [
+  {"call": "publish", "args": ["$root/repo", "$a", "$a", "$a"], "on": [{"at": ["git", "ls-remote"], "nth": 3, "out": ""}]},
+  {"call": "publish", "args": ["$root/repo", "$a", "$a", "$a"], "before": [["git", "repo", "update-ref", "-d", "refs/tags/v0.1.0"], ["git", "origin.git", "update-ref", "-d", "refs/tags/v0.1.0"]], "on": [{"at": ["git", "push"], "exit": 0, "late": true, "out": "", "do": []}, {"at": ["gh", "create"], "exit": 1, "err": "HTTP 500\n"}]}]
+}

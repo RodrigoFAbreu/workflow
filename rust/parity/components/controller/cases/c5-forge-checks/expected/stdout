@@ -1,0 +1,177 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+== forge.pr_checks [7]
+#json {"outcome":"checks","checks":[{"name":"build","state":"SUCCESS","bucket":"pass"}]}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#json {"outcome":"checks","checks":[{"name":"c","state":"IN_PROGRESS","bucket":"pending"}]}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#json {"outcome":"checks","checks":[{"name":"b","state":"FAILURE","bucket":"fail"},{"name":"c","state":"IN_PROGRESS","bucket":"pending"}]}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#json {"outcome":"checks","checks":[{"name":"b","state":"FAILURE","bucket":"fail"}]}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#json {"outcome":"checks","checks":[]}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#json {"outcome":"checks","checks":[]}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#json {"outcome":"checks","checks":[]}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#json {"outcome":"checks","checks":[{"name":"cancel","state":"X","bucket":"cancel"},{"name":"fail","state":"X","bucket":"fail"},{"name":"pass","state":"X","bucket":"pass"},{"name":"pending","state":"X","bucket":"pending"},{"name":"skipping","state":"X","bucket":"skipping"}]}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#json {"outcome":"no_checks","checks":[]}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#json {"outcome":"no_checks","checks":[]}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 7 is undecidable (exit 1)","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":1,"stderr":"","stdout":"\u001c"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 7 is undecidable (exit 0)","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":0,"stderr":"no checks reported on the 'x' branch","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 7 is undecidable (exit 8)","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":8,"stderr":"no checks reported","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 7 is undecidable (exit 2)","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":2,"stderr":"no checks reported","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 7 is undecidable (exit 1)","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":1,"stderr":"No checks reported","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 7 is undecidable (exit 1)","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":1,"stderr":"no checks reported","stdout":"x"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 7 is undecidable (exit 1)","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":1,"stderr":"no checks reported","stdout":"{}"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"check 'build' has the undocumented bucket 'neutral'","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":0,"stderr":"","stdout":"[{\"name\": \"build\", \"state\": \"SUCCESS\", \"bucket\": \"neutral\"}]\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"check 'build' has the undocumented bucket 'Pass'","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":8,"stderr":"","stdout":"[{\"name\": \"build\", \"state\": \"SUCCESS\", \"bucket\": \"Pass\"}]\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"check 'build' has the undocumented bucket ''","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":0,"stderr":"","stdout":"[{\"name\": \"build\", \"state\": \"SUCCESS\", \"bucket\": \"\"}]\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"check \"it's\" has the undocumented bucket 'x\\n'","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":0,"stderr":"","stdout":"[{\"name\": \"build\", \"state\": \"SUCCESS\", \"bucket\": \"pass\"}, {\"name\": \"it's\", \"state\": \"SUCCESS\", \"bucket\": \"x\\n\"}, {\"name\": null, \"state\": \"SUCCESS\", \"bucket\": \"pass\"}]\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output has 'name' = None, not <class 'str'>","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"record":{"name":null,"state":"SUCCESS","bucket":"pass"}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output lacks 'bucket'","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"record":{"name":"a","state":"X"}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output lacks 'name'","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"record":{"state":"X"}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output has 'state' = 3, not <class 'str'>","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"record":{"name":"build","state":3,"bucket":"pass"}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output has 'bucket' = None, not <class 'str'>","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"record":{"name":"build","state":"SUCCESS","bucket":null}}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output lacks 'name'","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"record":5}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 7 is undecidable (exit 2)","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":2,"stderr":"","stdout":"[{\"name\": \"build\", \"state\": \"SUCCESS\", \"bucket\": \"pass\"}]\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 7 is undecidable (exit 4)","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":4,"stderr":"","stdout":"[{\"name\": \"build\", \"state\": \"SUCCESS\", \"bucket\": \"pass\"}]\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 7 is undecidable (exit 255)","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":255,"stderr":"","stdout":"[{\"name\": \"build\", \"state\": \"SUCCESS\", \"bucket\": \"pass\"}]\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 7 is undecidable (exit -15)","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":-15,"stderr":"","stdout":"[{\"name\": \"build\", \"state\": \"SUCCESS\", \"bucket\": \"pass\"}]\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 7 is undecidable (exit 0)","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":0,"stderr":"","stdout":"{}"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 7 is undecidable (exit 0)","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":0,"stderr":"","stdout":"null"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 7 is undecidable (exit 0)","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":0,"stderr":"","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 7 is undecidable (exit 0)","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":0,"stderr":"","stdout":"<html>not json</html>\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 7 is undecidable (exit 8)","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":8,"stderr":"","stdout":"<html>not json</html>\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 7 is undecidable (exit 1)","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":1,"stderr":"","stdout":"<html>not json</html>\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 7 is undecidable (exit 8)","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":8,"stderr":"","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 7 is undecidable (exit 1)","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":1,"stderr":"","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 7 is undecidable (exit 4)","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":4,"stderr":"To get started with GitHub CLI, please run:  gh auth login","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 7 is undecidable (exit 1)","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":1,"stderr":"error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 7 is undecidable (exit 1)","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":1,"stderr":"HTTP 500: Internal Server Error (https://api.github.com/graphql)","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 7 is undecidable (exit 1)","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":1,"stderr":"e","stdout":"<2000 times z>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr checks 7 is undecidable (exit 1)","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"],"exit_code":1,"stderr":"no checks reported","stdout":"�"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null

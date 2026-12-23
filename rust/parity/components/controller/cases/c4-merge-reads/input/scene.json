@@ -1,0 +1,19 @@
+{
+  "setup": [],
+  "calls": [
+    {"call": "merge_drivers", "args": ["repo"]},
+    {"before": [["git", "repo", "config", "merge.ours-please.driver", "true %A"], ["git", "repo", "config", "merge.other.name", "no driver"], ["git", "repo", "config", "merge.With Space.driver", "x"]], "call": "merge_drivers", "args": ["repo"]},
+    {"call": "merge_drivers", "args": ["repo"], "replies": [{"exit": 2, "err": "bad\n"}]},
+    {"call": "merge_tree", "args": ["repo", "$base", "$base"], "replies": [{"out": "0000000000000000000000000000000000000000\n"}]},
+    {"call": "merge_tree", "args": ["repo", "a", "b"], "replies": [{"out": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"}]},
+    {"call": "merge_tree", "args": ["repo", "a", "b"], "replies": [{"out": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"}]},
+    {"call": "merge_tree", "args": ["repo", "a", "b"], "replies": [{"exit": 1, "out": "0000000000000000000000000000000000000000\n100644 x 1\tREADME.md\n"}]},
+    {"call": "merge_tree", "args": ["repo", "a", "b"], "replies": [{"exit": 1, "out": "0000000000000000000000000000000000000000\n"}]},
+    {"call": "merge_tree", "args": ["repo", "a", "b"], "replies": [{"exit": 1, "err": "merge-tree: nope - not something we can merge\n"}]},
+    {"call": "merge_tree", "args": ["repo", "a", "b"], "replies": [{"exit": 0, "out": "0000000000000000000000000000000000000000\nmore\n"}]},
+    {"call": "merge_tree", "args": ["repo", "a", "b"], "replies": [{"exit": 0, "out": "0000000000000000000000000000000000000000\n", "err": "warning: 'q' \"d\"\n"}]},
+    {"call": "merge_tree", "args": ["repo", "a", "b"], "replies": [{"exit": 0, "out": "not a tree\n"}]},
+    {"call": "merge_tree", "args": ["repo", "a", "b"], "replies": [{"exit": 0, "out": ""}]},
+    {"call": "merge_tree", "args": ["repo", "a", "b"], "replies": [{"exit": 129, "err": "usage\n"}]}
+  ]
+}

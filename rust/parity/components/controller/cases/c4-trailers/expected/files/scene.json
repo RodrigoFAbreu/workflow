@@ -1,0 +1,21 @@
+{
+  "setup": [
+    {"commit": "repo", "as": "one", "files": {"a.txt": "a\n"}, "message": "Subject\n\nNot-A: trailer here\n\nWorkflow-Checkpoint: CP3\nWorkflow-Work-Item: wi-1\n  more\n"},
+    ["git", "repo", "config", "trailer.separators", "=:"]
+  ],
+  "calls": [
+    {"call": "commit_trailers", "args": ["repo", "$one"]},
+    {"call": "commit_trailers", "args": ["repo", "$base"]},
+    {"call": "commit_trailers", "args": ["repo", "nope"]},
+    {"call": "commit_trailers", "args": ["repo", "x"], "replies": [{"out": "A:b:c\n\n é : x  no colon\n"}]},
+    {"call": "commit_trailers", "args": ["repo", "x"], "replies": [{"out": " A\t:\n"}]},
+    {"call": "parse_trailers", "args": ["Key: value\nOther-Key: a\n  folded"]},
+    {"call": "parse_trailers", "args": ["just prose\nover two lines"]},
+    {"call": "parse_trailers", "args": [""]},
+    {"call": "parse_trailers", "args": ["Key: café\nKey: two\n"]},
+    {"call": "parse_trailers", "args": ["Key= value"]},
+    {"call": "parse_trailers", "args": ["K: v"], "replies": [{"exit": 5, "err": "fatal: é\n"}]},
+    {"call": "parse_trailers", "args": ["K: v"], "git": "missing"},
+    {"call": "parse_trailers", "args": ["K: v"], "options": {"timeout": {"__float__": "0.3"}}, "replies": [{"hang": 20}]}
+  ]
+}

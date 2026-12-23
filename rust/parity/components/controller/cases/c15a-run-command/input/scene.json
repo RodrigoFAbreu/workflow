@@ -1,0 +1,17 @@
+{
+ "setup": [
+  {"mkdir": "work dir"},
+  {"write": "plain", "text": "no program\n"},
+  {"write": "work dir/here", "text": "#!/bin/sh\necho here $1\n", "mode": "755"}],
+ "calls": [
+  {"call": "run_command", "args": [["tool", "a b", "$(x)", ""], {"NEW": "1", "GIT_TERMINAL_PROMPT": "changed", "EMPTY": ""}, "$root/work dir"], "on": [{"at": ["tool"], "exit": 3, "out": "out\n", "err": "err\n"}]},
+  {"call": "run_command", "args": [["./here", "x"], {}, "$root/work dir"]},
+  {"call": "run_command", "args": [["$root/plain"], {}, "$root"]},
+  {"call": "run_command", "args": [["nothing-here"], {}, "$root"]},
+  {"call": "run_command", "args": [["tool"], {"PATH": "$root/none"}, "$root"]},
+  {"call": "run_command", "args": [["tool"], {}, "$root/none"]},
+  {"call": "run_command", "args": [["tool"], {}, "$root/plain"]},
+  {"call": "run_command", "args": [["nothing-here"], {}, "$root/none"]},
+  {"call": "run_command", "args": [["tool", "slow"], {}, "$root"], "options": {"timeout": 1}, "on": [{"at": ["tool"], "hang": 4, "exit": 0}]},
+  {"call": "run_command", "args": [["tool", "slow"], {}, "$root"], "options": {"timeout": {"__float__": "0.5"}}, "on": [{"at": ["tool"], "hang": 4, "exit": 0}]}]
+}

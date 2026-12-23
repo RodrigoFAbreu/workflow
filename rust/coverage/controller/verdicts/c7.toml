@@ -1,0 +1,151 @@
+# Slice C7: the repository policy, `controller/repo_policy.py`, and the release notes,
+# `controller/release_notes.py`. The `c7-*` parity cases compare every value, refusal and order of
+# checks, and the exact Git calls.
+#
+# Left without a verdict:
+# - test_repo_policy.py::ReferencePolicyTest: three tests are in tests/repo_policy.rs. The two that
+#   compare policies with the Controller's own plan documents check files that only its repository
+#   has.
+# - test_repo_policy.py::AutoMergePolicyTest: open are the predicates over a binding's snapshot,
+#   which need `milestone_branch.py`, and the look at the Controller repository's own CI workflows.
+#   The other tests are in tests/repo_policy.rs.
+# - test_release_notes.py::NotesBlockToolTest: needs `tools/release.py`. The checks that the tool
+#   calls are ported (`c7-notes-paragraph-rule`).
+
+["test_repo_policy.py::ValidationRefusalTest"]
+verdict = "mirrored"
+reason = "every rule with its refusal, the accepted variants beside it, and which refusal wins"
+evidence = [
+    "rust/parity/components/controller/cases/c7-policy-json",
+    "rust/parity/components/controller/cases/c7-policy-keys",
+    "rust/parity/components/controller/cases/c7-policy-schema-version",
+    "rust/parity/components/controller/cases/c7-policy-templates",
+    "rust/parity/components/controller/cases/c7-policy-trunk-forge",
+    "rust/parity/components/controller/cases/c7-policy-branch-format",
+    "rust/parity/components/controller/cases/c7-policy-pull-request",
+    "rust/parity/components/controller/cases/c7-policy-tags",
+    "rust/parity/components/controller/cases/c7-policy-commands",
+    "rust/parity/components/controller/cases/c7-policy-artifacts",
+    "rust/parity/components/controller/cases/c7-policy-order",
+    "rust/parity/components/controller/cases/c7-policy-methods",
+    "rust/parity/components/controller/cases/c7-policy-git-calls",
+    "rust/crates/workflow-controller/tests/repo_policy.rs",
+]
+
+["test_repo_policy.py::SwitchesTest"]
+verdict = "mirrored"
+reason = "both switches without a policy, and each one off alone"
+evidence = [
+    "rust/parity/components/controller/cases/c7-policy-constants",
+    "rust/parity/components/controller/cases/c7-policy-accepted",
+    "rust/crates/workflow-controller/tests/repo_policy.rs",
+]
+
+["test_repo_policy.py::CommittedTreeReaderTest"]
+verdict = "mirrored"
+reason = "real commits, uncommitted edits, other kinds of entries, unreadable repositories, and every odd answer of Git"
+evidence = [
+    "rust/parity/components/controller/cases/c7-policy-committed",
+    "rust/parity/components/controller/cases/c7-policy-odd-listing",
+    "rust/parity/components/controller/cases/c7-policy-committed-version",
+    "rust/crates/workflow-controller/tests/repo_policy.rs",
+]
+
+["test_repo_policy.py::LegacyPolicyMeaningTest"]
+verdict = "mirrored"
+reason = "each older policy with the value of every key it leaves out, and the newer keys it does not take"
+evidence = [
+    "rust/parity/components/controller/cases/c7-policy-accepted",
+    "rust/parity/components/controller/cases/c7-policy-keys",
+    "rust/crates/workflow-controller/tests/repo_policy.rs",
+]
+
+["test_repo_policy.py::ConventionalTriggerTest"]
+verdict = "mirrored"
+reason = "the keys of the trigger, and both tables with every wrong key and value"
+evidence = [
+    "rust/parity/components/controller/cases/c7-policy-triggers",
+    "rust/parity/components/controller/cases/c7-policy-keys",
+    "rust/crates/workflow-controller/tests/repo_policy.rs",
+]
+
+["test_repo_policy.py::MergeMethodTest"]
+verdict = "mirrored"
+reason = "the methods, the default, and the rule across the two sections with either switch off"
+evidence = [
+    "rust/parity/components/controller/cases/c7-policy-pull-request",
+    "rust/parity/components/controller/cases/c7-policy-triggers",
+    "rust/parity/components/controller/cases/c7-policy-accepted",
+    "rust/crates/workflow-controller/tests/repo_policy.rs",
+]
+
+["test_repo_policy.py::ReleaseNotesPolicyTest"]
+verdict = "mirrored"
+reason = "accepted and refused paths and headings, and where the notes placeholder is admitted"
+evidence = [
+    "rust/parity/components/controller/cases/c7-policy-pull-request",
+    "rust/parity/components/controller/cases/c7-policy-artifacts",
+    "rust/crates/workflow-controller/tests/repo_policy.rs",
+]
+
+["test_repo_policy.py::ReadVersionUnderConventionalCommitTest"]
+verdict = "mirrored"
+reason = "both reads refuse and name the trigger, the second without a Git call"
+evidence = [
+    "rust/parity/components/controller/cases/c7-policy-methods",
+    "rust/parity/components/controller/cases/c7-policy-committed-version",
+    "rust/crates/workflow-controller/tests/repo_policy.rs",
+]
+
+["test_release_notes.py::SectionTest"]
+verdict = "mirrored"
+reason = "the section's start, end and trimming, and the block byte for byte"
+evidence = [
+    "rust/parity/components/controller/cases/c7-notes-section",
+    "rust/parity/components/controller/cases/c7-notes-block",
+    "rust/crates/workflow-controller/tests/release_notes.rs",
+]
+
+["test_release_notes.py::LineRuleTest"]
+verdict = "mirrored"
+reason = "each line rule at its limit, their order and their remedies"
+evidence = [
+    "rust/parity/components/controller/cases/c7-notes-lines",
+    "rust/crates/workflow-controller/tests/release_notes.rs",
+]
+
+["test_release_notes.py::TrailerRuleTest"]
+verdict = "mirrored"
+reason = "the real Git's verdict on each paragraph, its exact call, the length limit, and Git settings that must not matter"
+evidence = [
+    "rust/parity/components/controller/cases/c7-notes-paragraphs",
+    "rust/parity/components/controller/cases/c7-notes-paragraph-rule",
+    "rust/parity/components/controller/cases/c7-notes-paragraph-git",
+    "rust/crates/workflow-controller/tests/release_notes.rs",
+]
+
+["test_release_notes.py::ParseMessageTest"]
+verdict = "mirrored"
+reason = "sound, wrapped, damaged, doubled and unnamed blocks, and messages that are not UTF-8"
+evidence = [
+    "rust/parity/components/controller/cases/c7-notes-messages",
+    "rust/parity/components/controller/cases/c7-notes-wrapped",
+    "rust/crates/workflow-controller/tests/release_notes.rs",
+]
+
+["test_release_notes.py::ResolveTest"]
+verdict = "mirrored"
+reason = "the block used for each work item, the rendered text, and each refusal"
+evidence = [
+    "rust/parity/components/controller/cases/c7-notes-resolve",
+    "rust/crates/workflow-controller/tests/release_notes.rs",
+]
+
+["test_forge_adapter.py::ForgeRegistryTest"]
+verdict = "mirrored"
+reason = "the registry, its capabilities, an unknown kind, and the same kinds as the policy allows"
+evidence = [
+    "rust/crates/workflow-controller/tests/forge.rs",
+    "rust/crates/workflow-controller/tests/repo_policy.rs",
+    "rust/parity/components/controller/cases/c5-forge-constants",
+]

@@ -1,0 +1,49 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+== tree_of ["repo", "x"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git rev-parse failed (exit 128): f��é","evidence":{"argv":["git","-C","repo","rev-parse","--verify","--end-of-options","x^{tree}"],"exit_code":128,"stderr":"f��é"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--verify", "--end-of-options", "x^{tree}"] stdin=null
+== tree_of ["repo", "x"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git rev-parse failed (exit 128): two\r\nlines","evidence":{"argv":["git","-C","repo","rev-parse","--verify","--end-of-options","x^{tree}"],"exit_code":128,"stderr":"two\r\nlines"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--verify", "--end-of-options", "x^{tree}"] stdin=null
+== tree_of ["repo", "x"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git rev-parse failed (exit 1): ","evidence":{"argv":["git","-C","repo","rev-parse","--verify","--end-of-options","x^{tree}"],"exit_code":1,"stderr":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--verify", "--end-of-options", "x^{tree}"] stdin=null
+== tree_of ["repo", "x"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git rev-parse failed (exit -9): ","evidence":{"argv":["git","-C","repo","rev-parse","--verify","--end-of-options","x^{tree}"],"exit_code":-9,"stderr":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--verify", "--end-of-options", "x^{tree}"] stdin=null
+== tree_of ["repo", "x"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git rev-parse failed (exit -15): ","evidence":{"argv":["git","-C","repo","rev-parse","--verify","--end-of-options","x^{tree}"],"exit_code":-15,"stderr":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--verify", "--end-of-options", "x^{tree}"] stdin=null
+== tree_of ["repo", "x"]
+#str abc
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--verify", "--end-of-options", "x^{tree}"] stdin=null
+== tree_of ["repo", "x"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git rev-parse ^{tree} returned unexpected output: 'a\\rb\\n'","evidence":{"argv":"git rev-parse ^{tree}","stdout":"a\rb\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--verify", "--end-of-options", "x^{tree}"] stdin=null
+== tree_of ["repo", "x"]
+#str a
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--verify", "--end-of-options", "x^{tree}"] stdin=null
+== tree_of ["repo", "x"]
+#str �
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--verify", "--end-of-options", "x^{tree}"] stdin=null
+== tree_of ["repo", "x"]
+#refusal b'{"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git rev-parse ^{tree} returned unexpected output: \'it\\\\\'s \\"q\\"\\\\t\\\\\\\\\\\\u200b\\\\n\\\\n\'","evidence":{"argv":"git rev-parse ^{tree}","stdout":"it\'s \\"q\\"\\t\\\\\xe2\x80\x8b\\n\\n"}}'
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "--verify", "--end-of-options", "x^{tree}"] stdin=null
+== ref_commit ["repo", "x"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "x^{commit}"] stdin=null
+== ref_commit ["repo", "x"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git rev-parse failed (exit 1): �","evidence":{"argv":["git","-C","repo","rev-parse","-q","--verify","--end-of-options","x^{commit}"],"exit_code":1,"stderr":"�"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "x^{commit}"] stdin=null

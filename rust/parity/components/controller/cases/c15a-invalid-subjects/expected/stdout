@@ -1,0 +1,165 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+a = 512edeb24b9235a74f1208b1be7a997db5658e5f
+b = 25ff8d0331d1bbe661e4d23ed0a27af1a2725f0c
+c = 6df00fae6a509f16990a99bdfc343dea06da54ce
+d = dfc1480b07d28baad34d4c88f0df3e323dd13595
+== classify ["$root/repo", "$d", "$d"]
+#json {"state":"INVALID_SUBJECT","version":"0.0.0","tag":"v0.0.0","commit":"dfc1480b07d28baad34d4c88f0df3e323dd13595","target":"dfc1480b07d28baad34d4c88f0df3e323dd13595","tag_commit":null,"release":null,"detail":"2 commit(s) since the start of history have no Conventional Commit subject the policy classifies: 25ff8d0331d1bbe661e4d23ed0a27af1a2725f0c 'wip it\\'s \"b\"': 'wip it\\'s \"b\"' is not a Conventional Commit title: expected 'type(scope)!: description': a lowercase type, an optional lowercase scope in parentheses, an optional '!', then ': ' and a description; 6df00fae6a509f16990a99bdfc343dea06da54ce 'perf: c': 'perf: c' has the unknown type 'perf'; the allowed types are ['chore', 'docs', 'feat', 'fix']; add each to release.bump_overrides in .workflow-controller/policy.json in a pull request","unsettled":[],"problems":["25ff8d0331d1bbe661e4d23ed0a27af1a2725f0c 'wip it\\'s \"b\"': 'wip it\\'s \"b\"' is not a Conventional Commit title: expected 'type(scope)!: description': a lowercase type, an optional lowercase scope in parentheses, an optional '!', then ': ' and a description","6df00fae6a509f16990a99bdfc343dea06da54ce 'perf: c': 'perf: c' has the unknown type 'perf'; the allowed types are ['chore', 'docs', 'feat', 'fix']"],"release_range":null,"succeeded":false,"publishes":false,"outputs":{"state":"INVALID_SUBJECT","version":"0.0.0","tag":"v0.0.0","commit":"dfc1480b07d28baad34d4c88f0df3e323dd13595"}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "dfc1480b07d28baad34d4c88f0df3e323dd13595", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "dfc1480b07d28baad34d4c88f0df3e323dd13595^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "dfc1480b07d28baad34d4c88f0df3e323dd13595", "dfc1480b07d28baad34d4c88f0df3e323dd13595"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "dfc1480b07d28baad34d4c88f0df3e323dd13595"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "9e4d13c5d692745c913315b365ac5d127f4b85a8", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "512edeb24b9235a74f1208b1be7a997db5658e5f", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "25ff8d0331d1bbe661e4d23ed0a27af1a2725f0c", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "6df00fae6a509f16990a99bdfc343dea06da54ce", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "dfc1480b07d28baad34d4c88f0df3e323dd13595", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+== publish ["$root/repo", "$d", "$d", "$d"]
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"INVALID_SUBJECT: 2 commit(s) since the start of history have no Conventional Commit subject the policy classifies: 25ff8d0331d1bbe661e4d23ed0a27af1a2725f0c 'wip it\\'s \"b\"': 'wip it\\'s \"b\"' is not a Conventional Commit title: expected 'type(scope)!: description': a lowercase type, an optional lowercase scope in parentheses, an optional '!', then ': ' and a description; 6df00fae6a509f16990a99bdfc343dea06da54ce 'perf: c': 'perf: c' has the unknown type 'perf'; the allowed types are ['chore', 'docs', 'feat', 'fix']; add each to release.bump_overrides in .workflow-controller/policy.json in a pull request; nothing to publish","evidence":{"state":"INVALID_SUBJECT","tag":"v0.0.0"}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "dfc1480b07d28baad34d4c88f0df3e323dd13595", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "dfc1480b07d28baad34d4c88f0df3e323dd13595^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "dfc1480b07d28baad34d4c88f0df3e323dd13595^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "dfc1480b07d28baad34d4c88f0df3e323dd13595^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "dfc1480b07d28baad34d4c88f0df3e323dd13595", "dfc1480b07d28baad34d4c88f0df3e323dd13595"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "dfc1480b07d28baad34d4c88f0df3e323dd13595"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "9e4d13c5d692745c913315b365ac5d127f4b85a8", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "512edeb24b9235a74f1208b1be7a997db5658e5f", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "25ff8d0331d1bbe661e4d23ed0a27af1a2725f0c", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "6df00fae6a509f16990a99bdfc343dea06da54ce", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "dfc1480b07d28baad34d4c88f0df3e323dd13595", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+e = 58fb2d339afa32af8f713cc473b72de3c5fd4564
+== classify ["$root/repo", "$e", "$e"]
+#json {"state":"INVALID_SUBJECT","version":"0.0.0","tag":"v0.0.0","commit":"58fb2d339afa32af8f713cc473b72de3c5fd4564","target":"58fb2d339afa32af8f713cc473b72de3c5fd4564","tag_commit":null,"release":null,"detail":"1 commit(s) since the start of history have no Conventional Commit subject the policy classifies: 6df00fae6a509f16990a99bdfc343dea06da54ce 'perf: c': 'perf: c' has the unknown type 'perf'; the allowed types are ['chore', 'docs', 'feat', 'fix']; add each to release.bump_overrides in .workflow-controller/policy.json in a pull request","unsettled":[],"problems":["6df00fae6a509f16990a99bdfc343dea06da54ce 'perf: c': 'perf: c' has the unknown type 'perf'; the allowed types are ['chore', 'docs', 'feat', 'fix']"],"release_range":null,"succeeded":false,"publishes":false,"outputs":{"state":"INVALID_SUBJECT","version":"0.0.0","tag":"v0.0.0","commit":"58fb2d339afa32af8f713cc473b72de3c5fd4564"}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "58fb2d339afa32af8f713cc473b72de3c5fd4564", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "6b53de895e0802434f741de40119e5a5e3688ce7"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "58fb2d339afa32af8f713cc473b72de3c5fd4564^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "58fb2d339afa32af8f713cc473b72de3c5fd4564", "58fb2d339afa32af8f713cc473b72de3c5fd4564"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "58fb2d339afa32af8f713cc473b72de3c5fd4564"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "9e4d13c5d692745c913315b365ac5d127f4b85a8", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "512edeb24b9235a74f1208b1be7a997db5658e5f", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "25ff8d0331d1bbe661e4d23ed0a27af1a2725f0c", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "6df00fae6a509f16990a99bdfc343dea06da54ce", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "dfc1480b07d28baad34d4c88f0df3e323dd13595", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "58fb2d339afa32af8f713cc473b72de3c5fd4564", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "6b53de895e0802434f741de40119e5a5e3688ce7"] stdin=other
+f = 7f3e12f78564e24c28f43848df164db77b62d444
+== classify ["$root/repo", "$f", "$f"]
+#json {"state":"RELEASE_DUE","version":"0.1.0","tag":"v0.1.0","commit":"7f3e12f78564e24c28f43848df164db77b62d444","target":"7f3e12f78564e24c28f43848df164db77b62d444","tag_commit":null,"release":null,"detail":"0.1.0 has no tag and no release","unsettled":[],"problems":[],"release_range":[null,"7f3e12f78564e24c28f43848df164db77b62d444"],"succeeded":true,"publishes":true,"outputs":{"state":"RELEASE_DUE","version":"0.1.0","tag":"v0.1.0","commit":"7f3e12f78564e24c28f43848df164db77b62d444"}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "7f3e12f78564e24c28f43848df164db77b62d444", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "0906a1d804a0a9ee9188f55466d4b807c7015a69"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "7f3e12f78564e24c28f43848df164db77b62d444^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "7f3e12f78564e24c28f43848df164db77b62d444", "7f3e12f78564e24c28f43848df164db77b62d444"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "7f3e12f78564e24c28f43848df164db77b62d444"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "9e4d13c5d692745c913315b365ac5d127f4b85a8", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "512edeb24b9235a74f1208b1be7a997db5658e5f", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "25ff8d0331d1bbe661e4d23ed0a27af1a2725f0c", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "6df00fae6a509f16990a99bdfc343dea06da54ce", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "dfc1480b07d28baad34d4c88f0df3e323dd13595", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "58fb2d339afa32af8f713cc473b72de3c5fd4564", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "6b53de895e0802434f741de40119e5a5e3688ce7"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "7f3e12f78564e24c28f43848df164db77b62d444", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "0906a1d804a0a9ee9188f55466d4b807c7015a69"] stdin=other
+   env of gh: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v0.1.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+g = 6dec415f41dff85e318091b031355077863a25c8
+== classify ["$root/repo", "$g", "$g"]
+#refusal {"class":"ReleaseTransactionError","code":"RELEASE_TRANSACTION_REFUSED","message":"release.bump_overrides names dfc1480b07d28baad34d4c88f0df3e323dd13595 ('fix: d'), which is already classified: patch by its subject; remove the entry in a pull request","evidence":{"commit":"dfc1480b07d28baad34d4c88f0df3e323dd13595","subject":"fix: d","classification":"patch by its subject"}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "6dec415f41dff85e318091b031355077863a25c8", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "7d9e4815d899bf09bf03a4625d27679a1b5e3f50"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "6dec415f41dff85e318091b031355077863a25c8^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "6dec415f41dff85e318091b031355077863a25c8", "6dec415f41dff85e318091b031355077863a25c8"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "6dec415f41dff85e318091b031355077863a25c8"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "9e4d13c5d692745c913315b365ac5d127f4b85a8", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "512edeb24b9235a74f1208b1be7a997db5658e5f", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "25ff8d0331d1bbe661e4d23ed0a27af1a2725f0c", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "6df00fae6a509f16990a99bdfc343dea06da54ce", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "dfc1480b07d28baad34d4c88f0df3e323dd13595", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+h = 66d1b0c468593b63039ed5a5c53fd4a0e3873a2a
+== classify ["$root/repo", "$h", "$h"]
+#json {"state":"INVALID_SUBJECT","version":"0.1.0","tag":"v0.1.0","commit":"66d1b0c468593b63039ed5a5c53fd4a0e3873a2a","target":"512edeb24b9235a74f1208b1be7a997db5658e5f","tag_commit":"512edeb24b9235a74f1208b1be7a997db5658e5f","release":null,"detail":"1 commit(s) since v0.1.0 have no Conventional Commit subject the policy classifies: 6df00fae6a509f16990a99bdfc343dea06da54ce 'perf: c': 'perf: c' has the unknown type 'perf'; the allowed types are ['chore', 'docs', 'feat', 'fix']; add each to release.bump_overrides in .workflow-controller/policy.json in a pull request","unsettled":[],"problems":["6df00fae6a509f16990a99bdfc343dea06da54ce 'perf: c': 'perf: c' has the unknown type 'perf'; the allowed types are ['chore', 'docs', 'feat', 'fix']"],"release_range":null,"succeeded":false,"publishes":false,"outputs":{"state":"INVALID_SUBJECT","version":"0.1.0","tag":"v0.1.0","commit":"512edeb24b9235a74f1208b1be7a997db5658e5f"}}
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "66d1b0c468593b63039ed5a5c53fd4a0e3873a2a", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "0bfca5d08043e4b2a391d6add54eef4cd1752ceb"] stdin=other
+   env of git: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "66d1b0c468593b63039ed5a5c53fd4a0e3873a2a^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/heads/main:refs/remotes/origin/main"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/remotes/origin/main^{commit}"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "66d1b0c468593b63039ed5a5c53fd4a0e3873a2a", "66d1b0c468593b63039ed5a5c53fd4a0e3873a2a"] stdin=null
+   git ["-C", "<ROOT>/repo", "fetch", "--no-tags", "--no-write-fetch-head", "--", "origin", "refs/tags/*:refs/tags/*"] stdin=null
+   git ["-C", "<ROOT>/repo", "ls-remote", "--tags", "--", "origin"] stdin=null
+   git ["-C", "<ROOT>/repo", "merge-base", "--is-ancestor", "512edeb24b9235a74f1208b1be7a997db5658e5f", "66d1b0c468593b63039ed5a5c53fd4a0e3873a2a"] stdin=null
+   env of gh: GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["release", "view", "v0.1.0", "--json", "tagName,isDraft,assets,url", "--repo", "owner/name"] stdin=null
+   git ["-C", "<ROOT>/repo", "rev-list", "--first-parent", "--reverse", "--format=%H%x00%s", "--end-of-options", "512edeb24b9235a74f1208b1be7a997db5658e5f..66d1b0c468593b63039ed5a5c53fd4a0e3873a2a"] stdin=null
+   env of git: unchanged
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "25ff8d0331d1bbe661e4d23ed0a27af1a2725f0c", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "6df00fae6a509f16990a99bdfc343dea06da54ce", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "dfc1480b07d28baad34d4c88f0df3e323dd13595", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "ac31cafa8c4ffe8489706761eacd22d362fe72d8"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "58fb2d339afa32af8f713cc473b72de3c5fd4564", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "6b53de895e0802434f741de40119e5a5e3688ce7"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "7f3e12f78564e24c28f43848df164db77b62d444", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "0906a1d804a0a9ee9188f55466d4b807c7015a69"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "6dec415f41dff85e318091b031355077863a25c8", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "7d9e4815d899bf09bf03a4625d27679a1b5e3f50"] stdin=other
+   git ["-C", "<ROOT>/repo", "ls-tree", "-z", "66d1b0c468593b63039ed5a5c53fd4a0e3873a2a", "--", ".workflow-controller/policy.json"] stdin=other
+   git ["-C", "<ROOT>/repo", "cat-file", "blob", "0bfca5d08043e4b2a391d6add54eef4cd1752ceb"] stdin=other

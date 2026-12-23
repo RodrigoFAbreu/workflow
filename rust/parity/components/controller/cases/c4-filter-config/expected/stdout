@@ -1,0 +1,25 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+== filter_disabling_config ["repo"]
+#json []
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "config", "--includes", "--name-only", "--list", "-z"] stdin=null
+== filter_disabling_config ["repo"]
+#json ["-c","filter.a b;c.process=","-c","filter.a b;c.clean=","-c","filter.a b;c.smudge=","-c","filter.a b;c.required=false","-c","filter.dotted.name.process=","-c","filter.dotted.name.clean=","-c","filter.dotted.name.smudge=","-c","filter.dotted.name.required=false","-c","filter.inc.process=","-c","filter.inc.clean=","-c","filter.inc.smudge=","-c","filter.inc.required=false","-c","filter.lfs.process=","-c","filter.lfs.clean=","-c","filter.lfs.smudge=","-c","filter.lfs.required=false"]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "config", "--includes", "--name-only", "--list", "-z"] stdin=null
+== filter_disabling_config ["repo"]
+#json ["-c","filter.a b;c.process=","-c","filter.a b;c.clean=","-c","filter.a b;c.smudge=","-c","filter.a b;c.required=false","-c","filter.dotted.name.process=","-c","filter.dotted.name.clean=","-c","filter.dotted.name.smudge=","-c","filter.dotted.name.required=false","-c","filter.inc.process=","-c","filter.inc.clean=","-c","filter.inc.smudge=","-c","filter.inc.required=false","-c","filter.lfs.process=","-c","filter.lfs.clean=","-c","filter.lfs.smudge=","-c","filter.lfs.required=false","-c","filter.wt.process=","-c","filter.wt.clean=","-c","filter.wt.smudge=","-c","filter.wt.required=false"]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "config", "--includes", "--name-only", "--list", "-z"] stdin=null
+== filter_disabling_config ["repo"]
+#json ["-c","filter...process=","-c","filter...clean=","-c","filter...smudge=","-c","filter...required=false","-c","filter.c.process=","-c","filter.c.clean=","-c","filter.c.smudge=","-c","filter.c.required=false","-c","filter.f.process=","-c","filter.f.clean=","-c","filter.f.smudge=","-c","filter.f.required=false","-c","filter.é.process=","-c","filter.é.clean=","-c","filter.é.smudge=","-c","filter.é.required=false"]
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "config", "--includes", "--name-only", "--list", "-z"] stdin=null
+== filter_disabling_config ["repo"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git config failed (exit 128): <stderr of git config>","evidence":{"argv":["git","-C","repo","-c","core.fsmonitor=false","config","--includes","--name-only","--list","-z"],"exit_code":128,"stderr":"<stderr of git config>"}}
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "-c", "core.fsmonitor=false", "config", "--includes", "--name-only", "--list", "-z"] stdin=null
+== filter_disabling_config ["nowhere"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git config failed (exit 128): <stderr of git config>","evidence":{"argv":["git","-C","nowhere","-c","core.fsmonitor=false","config","--includes","--name-only","--list","-z"],"exit_code":128,"stderr":"<stderr of git config>"}}
+   env GH_PROMPT_DISABLED=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "nowhere", "-c", "core.fsmonitor=false", "config", "--includes", "--name-only", "--list", "-z"] stdin=null

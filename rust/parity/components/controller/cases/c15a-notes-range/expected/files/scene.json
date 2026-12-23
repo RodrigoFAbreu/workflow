@@ -1,0 +1,24 @@
+{
+ "setup": [
+  {"land": {"join": ["feat: a\n\n", {"block": "one", "notes": "First."}, "\n\n"]}, "as": "a"},
+  {"land": {"join": ["fix: b\n\n", {"block": "two", "notes": "Second.\n\n- x"}, "\n\n"]}, "as": "b"},
+  {"land": {"join": ["feat: c\n\n", {"block": "one", "notes": "First, better."}, "\n\n"]}, "as": "c"},
+  {"land": "docs: d", "as": "d"},
+  {"land": {"join": ["feat: e\n\n", {"block": "three", "notes": "Bad.", "digest": "0000000000000000000000000000000000000000000000000000000000000000"}, "\n\n"]}, "as": "e"},
+  {"land": {"join": ["fix: f\n\n", {"block": "three", "notes": "Good."}, "\n\n"]}, "as": "f"},
+  {"land": {"hex": "646f63733a206720ff0a"}, "as": "g"}],
+ "calls": [
+  {"call": "range_notes", "args": ["$root/repo", "$a", [null, "$a"], "v9"]},
+  {"call": "range_notes", "args": ["$root/repo", "$a", [null, "$c"], "v9"]},
+  {"call": "range_notes", "args": ["$root/repo", "$a", ["$a", "$b"], "v9"]},
+  {"call": "range_notes", "args": ["$root/repo", "$a", ["$b", "$b"], "v9"]},
+  {"call": "range_notes", "args": ["$root/repo", "$a", ["$c", "$d"], "v9"]},
+  {"call": "range_notes", "args": ["$root/repo", "$a", ["$d", "$e"], "v9"]},
+  {"call": "range_notes", "args": ["$root/repo", "$a", ["$d", "$f"], "v9"]},
+  {"call": "range_notes", "args": ["$root/repo", "$a", ["$f", "$g"], "v9"]},
+  {"call": "range_notes", "args": ["$root/repo", "$a", [null, "$g"], "v9"]},
+  {"call": "range_notes", "args": ["$root/repo", "$a", ["$a", "nothing"], "v9"]},
+  {"call": "range_notes", "args": ["$root/repo", "$a", [null, "$b"], "v9"], "on": [{"at": ["git", "cat-file", "commit", "$b"], "exit": 128, "err": "broken\n"}]},
+  {"call": "range_notes", "args": ["$root/repo", "$a", [null, "$b"], "v9"], "on": [{"at": ["git", "rev-list"], "exit": 128, "err": "broken\n"}]},
+  {"call": "range_notes", "args": ["$root/repo", "$a", [null, "$b"], "v9"], "on": [{"at": ["git", "rev-list"], "out": "odd\n"}]}]
+}

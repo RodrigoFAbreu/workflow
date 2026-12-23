@@ -1,0 +1,69 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+== forge.repository_identity []
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 2] No such file or directory: 'gh'","evidence":{"argv":["gh","repo","view","owner/name","--json","nameWithOwner,url"]}}
+== forge.list_prs ["milestone/wi-1"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 2] No such file or directory: 'gh'","evidence":{"argv":["gh","pr","list","--head","milestone/wi-1","--state","all","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--limit","200","--repo","owner/name"]}}
+== forge.view_pr [1]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 2] No such file or directory: 'gh'","evidence":{"argv":["gh","pr","view","1","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"]}}
+== forge.create_draft_pr ["milestone/wi-1", "main", "t", "b"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 2] No such file or directory: 'gh'","evidence":{"argv":["gh","pr","create","--draft","--head","milestone/wi-1","--base","main","--title","t","--body","b","--repo","owner/name"]}}
+== forge.mark_ready [1]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 2] No such file or directory: 'gh'","evidence":{"argv":["gh","pr","ready","1","--repo","owner/name"]}}
+== forge.edit_pr [1]
+   {"title": "t"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 2] No such file or directory: 'gh'","evidence":{"argv":["gh","pr","edit","1","--title","t","--repo","owner/name"]}}
+== forge.merge_squash [1]
+   {"head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "subject": "s", "body": "b"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 2] No such file or directory: 'gh'","evidence":{"argv":["gh","pr","merge","1","--squash","--match-head-commit","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--subject","s","--body","b","--repo","owner/name"]}}
+== forge.pr_checks [1]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 2] No such file or directory: 'gh'","evidence":{"argv":["gh","pr","checks","1","--json","name,state,bucket","--repo","owner/name"]}}
+== forge.query_pull_requests ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 2] No such file or directory: 'gh'","evidence":{"argv":["gh","pr","list","--repo","owner/name","--state","all","--search","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--limit","200","--json","number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]}}
+== forge.commit_runs ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "main", "main.yml"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 2] No such file or directory: 'gh'","evidence":{"argv":["gh","run","list","--commit","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--branch","main","--event","push","--workflow","main.yml","--json","databaseId,workflowName,status,conclusion,attempt,url","--limit","200","--repo","owner/name"]}}
+== forge.view_release ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 2] No such file or directory: 'gh'","evidence":{"argv":["gh","release","view","v1.0.0","--json","tagName,isDraft,assets,url","--repo","owner/name"]}}
+== forge.create_release ["v1.0.0", [], "t", "n"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 2] No such file or directory: 'gh'","evidence":{"argv":["gh","release","create","v1.0.0","--verify-tag","--title","t","--notes","n","--repo","owner/name"]}}
+== forge.publish_draft ["v1.0.0"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 2] No such file or directory: 'gh'","evidence":{"argv":["gh","release","edit","v1.0.0","--draft=false","--repo","owner/name"]}}
+== forge.download_assets ["v1.0.0", "out"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 2] No such file or directory: 'gh'","evidence":{"argv":["gh","release","download","v1.0.0","--dir","out","--repo","owner/name"]}}
+== forge.view_pr [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 13] Permission denied: 'gh'","evidence":{"argv":["gh","pr","view","7","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"]}}
+== forge.view_pr [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 8] Exec format error: 'gh'","evidence":{"argv":["gh","pr","view","7","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"]}}
+== forge.view_pr [7]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 2] No such file or directory: 'gh'","evidence":{"argv":["gh","pr","view","7","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"]}}
+== forge.query_pull_requests ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 13] Permission denied: 'gh'","evidence":{"argv":["gh","pr","list","--repo","owner/name","--state","all","--search","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","--limit","200","--json","number,url,state,headRefOid,reviewDecision,reviews,statusCheckRollup"]}}
+== forge.view_pr [7]
+   {"gh": "./nothing"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 2] No such file or directory: './nothing'","evidence":{"argv":["./nothing","pr","view","7","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"]}}
+== forge.view_pr [7]
+   {"gh": "it's"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 2] No such file or directory: \"it's\"","evidence":{"argv":["it's","pr","view","7","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"]}}
+== forge.view_pr [7]
+   {"timeout": {"__float__": "2.5"}}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: Command '['gh', 'pr', 'view', '7', '--json', 'number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus', '--repo', 'owner/name']' timed out after 2.5 seconds","evidence":{"argv":["gh","pr","view","7","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.mark_ready [7]
+   {"timeout": 3}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: Command '['gh', 'pr', 'ready', '7', '--repo', 'owner/name']' timed out after 3 seconds","evidence":{"argv":["gh","pr","ready","7","--repo","owner/name"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "ready", "7", "--repo", "owner/name"] stdin=null
+== forge.pr_checks [7]
+   {"timeout": 3}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: Command '['gh', 'pr', 'checks', '7', '--json', 'name,state,bucket', '--repo', 'owner/name']' timed out after 3 seconds","evidence":{"argv":["gh","pr","checks","7","--json","name,state,bucket","--repo","owner/name"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "checks", "7", "--json", "name,state,bucket", "--repo", "owner/name"] stdin=null
+== forge.list_prs ["a\u0000b"]
+#exception ValueError: embedded null byte
+== forge.view_release ["\u0000"]
+#exception ValueError: embedded null byte
+== forge.repository_identity []
+   {"repository": "a\u0000"}
+#exception ValueError: embedded null byte
+== forge.list_prs ["<200000 times x>"]
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 7] Argument list too long: 'gh'","evidence":{"argv":["gh","pr","list","--head","<200000 times x>","--state","all","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--limit","200","--repo","owner/name"]}}

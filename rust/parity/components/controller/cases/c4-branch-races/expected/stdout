@@ -1,0 +1,43 @@
+base = 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+ahead = 33aa2cda8bc1bda5f704061d80adfb62394d3c0d
+== create_and_switch ["repo", "new"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git switch failed (exit 128): <stderr of git switch>","evidence":{"argv":["git","-C","repo","switch","-c","new"],"exit_code":128,"stderr":"<stderr of git switch>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/new^{commit}"] stdin=null
+   git ["-C", "repo", "switch", "-c", "new"] stdin=null
+   +repo: ref refs/heads/new 33aa2cda8bc1bda5f704061d80adfb62394d3c0d
+== switch_at_head ["repo", "same"]
+#json null
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "refs/heads/same^{commit}"] stdin=null
+   git ["-C", "repo", "switch", "--no-guess", "same"] stdin=null
+   -repo: HEAD refs/heads/main
+   +repo: HEAD refs/heads/same
+   -repo: ref refs/heads/same 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+   +repo: ref refs/heads/same 33aa2cda8bc1bda5f704061d80adfb62394d3c0d
+   +repo: index '100644 78981922613b2afb6025042ff6bd878ac1994e85 0\ta.txt'
+   +repo: file b'a.txt' - 87428fc522803d31
+== switch ["repo", "main"]
+#refusal {"class":"GitOperationError","code":"GIT_OPERATION_FAILED","message":"git switch failed (exit 1): <stderr of git switch>","evidence":{"argv":["git","-C","repo","switch","--no-guess","main"],"exit_code":1,"stderr":"<stderr of git switch>"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "status", "--porcelain", "--untracked-files=no", "-z"] stdin=null
+   git ["-C", "repo", "switch", "--no-guess", "main"] stdin=null
+   +repo: status ' M a.txt'
+   -repo: file b'a.txt' - 87428fc522803d31
+   +repo: file b'a.txt' - 68f01b289aedcf28
+== fast_forward ["repo", "main", "ahead"]
+#str 33aa2cda8bc1bda5f704061d80adfb62394d3c0d
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   git ["-C", "repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   git ["-C", "repo", "merge", "--ff-only", "--no-edit", "ahead"] stdin=null
+   git ["-C", "repo", "symbolic-ref", "-q", "HEAD"] stdin=null
+   git ["-C", "repo", "rev-parse", "-q", "--verify", "--end-of-options", "HEAD^{commit}"] stdin=null
+   -repo: HEAD refs/heads/main
+   +repo: HEAD refs/heads/other
+   -repo: ref refs/heads/other 4a4e43ab05a2d6712ee75f46a592e617fa85e497
+   +repo: ref refs/heads/other 33aa2cda8bc1bda5f704061d80adfb62394d3c0d
+   +repo: index '100644 78981922613b2afb6025042ff6bd878ac1994e85 0\ta.txt'
+   +repo: file b'a.txt' - 87428fc522803d31

@@ -1,0 +1,141 @@
+base = 9e4d13c5d692745c913315b365ac5d127f4b85a8
+== forge.edit_pr [7]
+   {"title": "fix: new", "body": "new body\n"}
+#json {"number":7,"state":"OPEN","is_draft":true,"head_ref":"milestone/wi-1","head_oid":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base_ref":"main","is_cross_repository":false,"url":"https://github.com/owner/name/pull/7","merged_at":null,"merge_commit":null,"title":"fix: new","body":"new body\r\n","merge_state":"CLEAN"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "7", "--title", "fix: new", "--body", "new body\n", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [7]
+   {"title": "docs: only"}
+#json {"number":7,"state":"OPEN","is_draft":true,"head_ref":"milestone/wi-1","head_oid":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base_ref":"main","is_cross_repository":false,"url":"https://github.com/owner/name/pull/7","merged_at":null,"merge_commit":null,"title":"docs: only","body":"the body\n","merge_state":"CLEAN"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "7", "--title", "docs: only", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [7]
+   {"body": "x\n\n"}
+#json {"number":7,"state":"OPEN","is_draft":true,"head_ref":"milestone/wi-1","head_oid":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base_ref":"main","is_cross_repository":false,"url":"https://github.com/owner/name/pull/7","merged_at":null,"merge_commit":null,"title":"feat: a title","body":"x","merge_state":"CLEAN"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "7", "--body", "x\n\n", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [7]
+   {"title": "", "body": ""}
+#json {"number":7,"state":"OPEN","is_draft":true,"head_ref":"milestone/wi-1","head_oid":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base_ref":"main","is_cross_repository":false,"url":"https://github.com/owner/name/pull/7","merged_at":null,"merge_commit":null,"title":"","body":"","merge_state":"CLEAN"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "7", "--title", "", "--body", "", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [7]
+#exception ValueError: edit_pr needs a title or a body
+== forge.edit_pr [7]
+   {"title": null, "body": null}
+#exception ValueError: edit_pr needs a title or a body
+== forge.edit_pr [7]
+   {"title": "fix: x"}
+#refusal {"class":"ForgeError","code":"FORGE_ERROR","message":"gh pr edit 7 did not take: the re-read pull request shows other values","evidence":{"argv":["gh","pr","edit","7","--title","fix: x","--repo","owner/name"],"title":"feat: a title","body":"the body\n","expected_title":"fix: x","expected_body":null}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "7", "--title", "fix: x", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [7]
+   {"body": "other"}
+#refusal {"class":"ForgeError","code":"FORGE_ERROR","message":"gh pr edit 7 did not take: the re-read pull request shows other values","evidence":{"argv":["gh","pr","edit","7","--body","other","--repo","owner/name"],"title":"feat: a title","body":"the body\n","expected_title":null,"expected_body":"other"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "7", "--body", "other", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [7]
+   {"title": "fix: x", "body": "other"}
+#refusal {"class":"ForgeError","code":"FORGE_ERROR","message":"gh pr edit 7 did not take: the re-read pull request shows other values","evidence":{"argv":["gh","pr","edit","7","--title","fix: x","--body","other","--repo","owner/name"],"title":"feat: a title","body":"other","expected_title":"fix: x","expected_body":"other"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "7", "--title", "fix: x", "--body", "other", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [7]
+   {"title": "fix: x", "body": "other"}
+#refusal {"class":"ForgeError","code":"FORGE_ERROR","message":"gh pr edit 7 did not take: the re-read pull request shows other values","evidence":{"argv":["gh","pr","edit","7","--title","fix: x","--body","other","--repo","owner/name"],"title":"fix: x","body":"the body\n","expected_title":"fix: x","expected_body":"other"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "7", "--title", "fix: x", "--body", "other", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [7]
+   {"title": "fix: x"}
+#refusal {"class":"ForgeError","code":"FORGE_ERROR","message":"gh pr edit 7 did not take: the re-read pull request shows other values","evidence":{"argv":["gh","pr","edit","7","--title","fix: x","--repo","owner/name"],"title":"fix: x ","body":"the body\n","expected_title":"fix: x","expected_body":null}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "7", "--title", "fix: x", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [7]
+   {"title": "a\nb"}
+#refusal {"class":"ForgeError","code":"FORGE_ERROR","message":"gh pr edit 7 did not take: the re-read pull request shows other values","evidence":{"argv":["gh","pr","edit","7","--title","a\nb","--repo","owner/name"],"title":"a\r\nb","body":"the body\n","expected_title":"a\nb","expected_body":null}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "7", "--title", "a\nb", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [7]
+   {"title": "fix: x"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr edit failed (exit 1)","evidence":{"argv":["gh","pr","edit","7","--title","fix: x","--repo","owner/name"],"exit_code":1,"stderr":"Pull request #7 is closed","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "7", "--title", "fix: x", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [7]
+   {"title": "fix: x"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr view failed (exit 1)","evidence":{"argv":["gh","pr","view","7","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"],"exit_code":1,"stderr":"error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "7", "--title", "fix: x", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [7]
+   {"title": "fix: x"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr view failed (exit 4)","evidence":{"argv":["gh","pr","view","7","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"],"exit_code":4,"stderr":"To get started with GitHub CLI, please run:  gh auth login","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "7", "--title", "fix: x", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [7]
+   {"title": "fix: x"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not JSON","evidence":{"argv":["gh","pr","view","7","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"],"stdout":"<html>not json</html>\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "7", "--title", "fix: x", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [7]
+   {"title": "fix: x"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh output is not JSON","evidence":{"argv":["gh","pr","view","7","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"],"stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "7", "--title", "fix: x", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [7]
+   {"title": "fix: x"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr view failed (exit 1)","evidence":{"argv":["gh","pr","view","7","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"],"exit_code":1,"stderr":"","stdout":"{\"number\": 7, \"state\": \"OPEN\", \"isDraft\": true, \"headRefName\": \"milestone/wi-1\", \"headRefOid\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"baseRefName\": \"main\", \"isCrossRepository\": false, \"url\": \"https://github.com/owner/name/pull/7\", \"mergedAt\": null, \"mergeCommit\": null, \"title\": \"feat: a title\", \"body\": \"the body\\n\", \"mergeStateStatus\": \"CLEAN\"}\n"}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "7", "--title", "fix: x", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [7]
+   {"title": "fix: x"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr view failed (exit -9)","evidence":{"argv":["gh","pr","view","7","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"],"exit_code":-9,"stderr":"","stdout":""}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "7", "--title", "fix: x", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [7]
+   {"title": "fix: x"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: [Errno 2] No such file or directory: 'gh'","evidence":{"argv":["gh","pr","view","7","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "7", "--title", "fix: x", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [7]
+   {"title": "fix: x"}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh pr view 7 returned #8","evidence":{"argv":["gh","pr","view","7","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "7", "--title", "fix: x", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [7]
+   {"title": "fix: x", "timeout": 4}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: Command '['gh', 'pr', 'view', '7', '--json', 'number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus', '--repo', 'owner/name']' timed out after 4 seconds","evidence":{"argv":["gh","pr","view","7","--json","number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus","--repo","owner/name"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "7", "--title", "fix: x", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [7]
+   {"title": "fix: x", "timeout": 4}
+#refusal {"class":"ForgeUndecidableError","code":"FORGE_UNDECIDABLE","message":"gh could not run: Command '['gh', 'pr', 'edit', '7', '--title', 'fix: x', '--repo', 'owner/name']' timed out after 4 seconds","evidence":{"argv":["gh","pr","edit","7","--title","fix: x","--repo","owner/name"]}}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "7", "--title", "fix: x", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [7]
+   {"title": "fix: x"}
+#json {"number":7,"state":"MERGED","is_draft":true,"head_ref":"milestone/wi-1","head_oid":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base_ref":"main","is_cross_repository":false,"url":"https://github.com/owner/name/pull/7","merged_at":null,"merge_commit":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","title":"fix: x","body":"the body\n","merge_state":"CLEAN"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "7", "--title", "fix: x", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
+== forge.edit_pr [7]
+   {"title": "--web", "body": "é"}
+#json {"number":7,"state":"OPEN","is_draft":true,"head_ref":"milestone/wi-1","head_oid":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base_ref":"main","is_cross_repository":false,"url":"https://github.com/owner/name/pull/7","merged_at":null,"merge_commit":null,"title":"--web","body":"é","merge_state":"CLEAN"}
+   env GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0 LC_ALL=C
+   gh ["pr", "edit", "7", "--title", "--web", "--body", "é", "--repo", "owner/name"] stdin=null
+   gh ["pr", "view", "7", "--json", "number,state,isDraft,headRefName,headRefOid,baseRefName,isCrossRepository,url,mergedAt,mergeCommit,title,body,mergeStateStatus", "--repo", "owner/name"] stdin=null
