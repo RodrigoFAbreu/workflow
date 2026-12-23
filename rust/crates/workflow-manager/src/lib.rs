@@ -1,0 +1,27 @@
+//! The Rust port of the Workflow Manager (reference: v1.23.2).
+//!
+//! One Rust module per Python module of `workflow_manager/`, with the same name. `value` holds
+//! Python's JSON values and `parity_ops` is the parity harness's way in.
+
+#![deny(unsafe_code)]
+#![deny(clippy::undocumented_unsafe_blocks)]
+
+pub mod advice;
+pub mod cli;
+pub mod compatibility;
+pub mod coverage;
+pub mod install;
+pub mod installation;
+pub mod package;
+pub mod parity_ops;
+pub mod release;
+pub mod retention;
+pub mod retention_alert;
+pub mod retention_alert_json;
+pub mod retention_cleanup;
+pub mod retention_policy;
+pub mod retention_prune;
+pub mod retention_run;
+pub mod retention_unattended;
+pub mod source;
+pub mod value;
