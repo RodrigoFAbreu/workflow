@@ -313,3 +313,31 @@ merge instead of before it.
 - TOML: Python's `tomllib` is ported into the Controller crate. No dependency is added.
 - Floats: the Controller gets a separate JSON reader and value type with Python's exact float text. The Workflow's readers keep refusing floats, and D-008 does not change.
 - Self-restart: Python re-executes a snapshot of its own source. The Rust Controller copies and hashes its running executable instead. This is a registered divergence.
+
+## D-033: the test classes that need no Rust version, DECIDED (owner, 2026-12-23)
+
+- Question: which test classes in the coverage ledger need no Rust version? The owner decided this in three parts: the 46 exemption candidates, then the 48 classes without a verdict, then one more class of those.
+- Outcome of the first part: 37 classes are exempt (`exempt` in `rust/coverage/verdicts.toml`, each with its reason). The other 9, the live-repository classes of the two demo suites, are `function-covered`: they run ported functions on this repository's own commits.
+- Outcome of the second part: 23 more classes are exempt. Ten are `mirrored`, with the evidence named in `verdicts.toml`. The other 15 stayed `needs-verdict`, until Rust tests or parity cases close their gaps.
+- Outcome of the third part: one of those 15, `CheckpointAnchorsEarlyProduct` in `workflow_acceptance_matrix_test.py`, is exempt too. Its two own tests only skip, and the scenarios it inherits are counted at `CheckpointAnchorsEarlyProcess`. That makes 61 exempt classes and leaves 14 without a verdict.
+- An exemption can be reversed.
+- Cutover requirement: the exemption covers the Rust port, not the wording these classes check. The Python tests may be deleted only when something else makes these checks on the command and document texts:
+  - All of the 24 text classes of the first part and the 14 of the second part, listed below.
+  - The text part of `TestReviewImplementationCommandStaticConformance`, `TestRetiredScopedRemediationLeavesNoLiveSurface` and `TestResumeImplementationCommandFile`.
+  - The command and document text checks of `TestGoverningVersionSweepEarlyCommandConformance`, `TestDeclarationCoverageEarlyCommandConformance` and `TestCommitFloorCommand`. Parity cases cover only what their tests run.
+  - The two command document checks of `TestCommandAgreement`: `test_each_command_document_names_its_guards` and `test_neither_apply_command_binds_with_assert_feedback_matches_bundle_itself`.
+  - The two `REVIEW_PROTOCOL.md` checks of `TestGenerationDiagnosticMetadataCallerWordingConformance`: `test_review_protocol_names_all_live_callers` and `test_review_protocol_states_the_leading_trailing_and_wrapping_placeholder_rule`.
+- The 24 text classes:
+  - `workflow_gate_policy_test.py`: `TestCommandSentences`, `TestAcceptanceCommandText`.
+  - `workflow_integration_test.py`: `TestBootstrapCommandStaticConformance`, `TestReviewFunctionalCommandStaticConformance`, `TestVersion21OnlyCommandsRefuseCleanlyForV1`, `TestGenerationCommandsNameTheCompleteAuthorInputSet`, `TestFindingDispositionsCommandConformance`, `TestGoldenCommandFileHashes`, `TestUserOnlyCommandLineWidth`, `TestCheckpointAnchorsEarlyCommandConformance`, `TestRetiredDefaultCommandConformance`, `TestReviewStageWriteCommitRuleConformance`, `TestReconciliationOutcomeReportingConformance`, `TestPlanApprovalCommitTrailerFinalParagraphConformance`, `TestReleaseCheckpointStartCommandFile`, `TestUserOnlyCommandListings`, `TestTrailerParagraphWordingConformance`, `TestRequirementsMappingTableConformance`, `TestBacklogCommandConformance`, `TestCommandFilesContractDocument`, `TestHarnessNeutralCommandBodies`, `TestCommandWordingPins`.
+  - `workflow_protocol_test.py`: `TestSpecificationWording`, `TestOperatorDocuments`.
+- The 14 text classes of the second part:
+  - `workflow_integration_test.py`: `TestRevertingTheAuthoringInstructionsFailsConformance`, `TestFunctionalFixCommitOrderConformance`, `TestGoldenV1BehaviorAgainstPreV21BaseCommit`, `TestReviewPlanRefusalGoldenHash`, `TestReviewPlanStep8OwnershipGuardIsPresent`, `TestApplyImplementationReviewStep0SkipIsPhaseConditional`, `TestReviewPlanWriteSetConsistencyLint`, `TestWorkItemTargetingContract`, `TestLifecycleDiagramMatchesTheModelItCarries`, `TestLifecycleDiagramLayout`, `TestApproveReviewLifecycleEntryTable`, `TestReviewProtocolBaselineClauses`, `TestBundleRevisionSectionsContract`.
+  - `workflow_state_test.py`: `ReviewProtocolManualExternalCircuitBreakerScopeTest`.
+  - `TestWorkItemTargetingContract` reads the list of phase-writing functions from the Python source. Its replacement needs that list from the Rust code.
+- The text checks to keep from the mixed classes of the second part:
+  - `TestDualModeBranchConformance`: everything but the check that `prepare-ai-review.sh` does not name `governing_workflow_version`.
+  - `TestAssertLocalGenerationMatchesCallSiteConformance`: which command files call `assert_local_generation_matches`.
+  - `FindingTaxonomyCircuitBreakerTest`: `test_resolve_or_reject_rule_is_unaffected_by_tag_or_its_absence`.
+  - `TestNeverPersistedPhaseVocabulary`: `test_the_document_marks_every_one_of_them_and_no_other`.
+  - `TestASyntheticGenerationDriverCannotEscapeTheAuthoringContract` tests the checker that `TestRevertingTheAuthoringInstructionsFailsConformance` uses, on made-up text. It stays for as long as that checker does.

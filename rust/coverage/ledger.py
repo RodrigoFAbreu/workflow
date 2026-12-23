@@ -50,7 +50,10 @@ SCRIPTS_DIR = "scripts"  # its name in the ledger text; the files are read from 
 # Where a test class counts as "named" (git-tracked files under these roots). One constant, so
 # that refactor B2's document split is a one-line change here.
 EVIDENCE_ROOTS = ("rust", "docs/rust-port")
-EVIDENCE_EXCLUDE_PREFIXES = (CASES_DIR + "/", "rust/coverage/", LEDGER_PATH)
+# The decision log names classes to decide about them (D-033 lists the exempt ones), never to say
+# that a slice mirrors them.
+DECISIONS_PATH = "docs/rust-port/DECISIONS.md"
+EVIDENCE_EXCLUDE_PREFIXES = (CASES_DIR + "/", "rust/coverage/", LEDGER_PATH, DECISIONS_PATH)
 EVIDENCE_SUFFIXES = (".rs", ".md", ".py", ".toml")
 MAX_EVIDENCE_BYTES = 5_000_000
 MAX_CITED = 4
@@ -84,7 +87,7 @@ LIVE_MODULE_SUFFIX = "_demo_test.py"
 HARNESS_TEST_MODULE = "workflow_test_harness_test.py"
 HARNESS_MODULE = "workflow_test_harness"
 CATEGORIES = ("behaviour", "doc-text", "generator", "backlog", "retention", "live-repo")
-VERDICTS = ("mirrored", "function-covered", "not-ported", "exempt-candidate", "needs-verdict")
+VERDICTS = ("mirrored", "function-covered", "not-ported", "exempt", "exempt-candidate", "needs-verdict")
 # Category -> component explanation; add entries only for components that have not landed.
 UNPORTED_COMPONENTS = {}
 NOT_MIRRORED_START = re.compile(r"^\s*(?:-\s+)?Not mirrored, and why:")
@@ -952,8 +955,11 @@ def render(rows, inherited=None):
         "  lands and the class is re-verdicted.",
         "- `exempt-candidate`: the class checks something the port does not replace (command or",
         "  document text, this repository's own history, the Python test harness, a comparison of",
-        "  Python with an older Python release). It becomes an exemption only once its",
-        "  class-specific reason is confirmed; until then it is open.",
+        "  Python with an older Python release), but its class-specific reason is not confirmed. It",
+        "  is open.",
+        "- `exempt`: an exemption the owner accepted, with a confirmed class-specific reason",
+        "  (D-033). Only a manual verdict sets it. Some of these classes check command or document",
+        "  wording, which something must still check at cutover: D-033 lists them.",
         "- `needs-verdict`: no rule applies; it must reach zero before the criterion is met.",
         "",
         "The ledger records the evidence per test class. It does not declare the criterion met, and",
@@ -973,8 +979,8 @@ def render(rows, inherited=None):
         "     computed one is kept in the evidence). A manual `function-covered` still passes the",
         "     function check of rule 5, or the generator fails;",
         "  2. `mirrored`: the class name appears in a git-tracked `.rs`, `.md`, `.py` or `.toml` file",
-        "     under " + ", ".join(f"`{p}/`" for p in EVIDENCE_ROOTS) + " (the cases and this ledger",
-        "     excluded) in a positive sentence: not inside a \"Not mirrored, and why:\" list, and not",
+        "     under " + ", ".join(f"`{p}/`" for p in EVIDENCE_ROOTS) + " (the cases, this ledger",
+        "     and the decision log excluded) in a positive sentence: not inside a \"Not mirrored, and why:\" list, and not",
         "     in a sentence (a source file's line) with one of these phrases, case ignored: "
         + ", ".join(f"\"{p}\"" for p in NEGATIVE_PHRASES) + ";",
         "  3. `exempt-candidate`: a class of `" + HARNESS_TEST_MODULE + "` (the Python test",
