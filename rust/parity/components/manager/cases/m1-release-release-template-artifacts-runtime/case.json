@@ -1,0 +1,17 @@
+{
+  "id": "m1-release-release-template-artifacts-runtime",
+  "kind": "function",
+  "function": {
+    "python": "manager_wrappers.release_call",
+    "rust_op": "release.call",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "rel",
+    "release_template_artifacts",
+    "runtime"
+  ],
+  "cwd_tree": true
+}

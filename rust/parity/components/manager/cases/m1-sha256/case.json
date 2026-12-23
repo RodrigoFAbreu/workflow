@@ -1,0 +1,14 @@
+{
+  "id": "m1-sha256",
+  "kind": "function",
+  "function": {
+    "python": "manager_wrappers.release_sha256",
+    "rust_op": "release.sha256",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "aé\n"
+  ]
+}

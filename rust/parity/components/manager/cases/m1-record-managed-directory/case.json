@@ -1,0 +1,15 @@
+{
+  "id": "m1-record-managed-directory",
+  "kind": "function",
+  "function": {
+    "python": "workflow_manager.installation.is_managed",
+    "rust_op": "installation.is_managed",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "target"
+  ],
+  "cwd_tree": true
+}

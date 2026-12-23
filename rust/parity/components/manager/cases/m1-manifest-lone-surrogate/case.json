@@ -1,0 +1,15 @@
+{
+  "id": "m1-manifest-lone-surrogate",
+  "kind": "function",
+  "function": {
+    "python": "manager_wrappers.parse_manifest_manager",
+    "rust_op": "release.parse_manifest_manager",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"a\": \"\\ud800\"}"
+  ],
+  "defect": "DIV-LONE-SURROGATE"
+}

@@ -1,7 +1,7 @@
 //! The Rust port of the Workflow Manager (reference: v1.23.2).
 //!
 //! One Rust module per Python module of `workflow_manager/`, with the same name.
-//! `parity_ops` is the parity harness's way in.
+//! `parity_ops` is the parity harness's way in; `pyops` holds the Python operators they share.
 
 #![deny(unsafe_code)]
 #![deny(clippy::undocumented_unsafe_blocks)]
@@ -14,6 +14,8 @@ pub mod install;
 pub mod installation;
 pub mod package;
 pub mod parity_ops;
+mod parity_release;
+mod pyops;
 pub mod release;
 pub mod retention;
 pub mod retention_alert;

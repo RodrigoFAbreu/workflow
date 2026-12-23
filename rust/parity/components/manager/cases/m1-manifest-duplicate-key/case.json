@@ -1,0 +1,14 @@
+{
+  "id": "m1-manifest-duplicate-key",
+  "kind": "function",
+  "function": {
+    "python": "manager_wrappers.parse_manifest_manager",
+    "rust_op": "release.parse_manifest_manager",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "{\"manager\": 1, \"a\": NaN, \"manager\": {\"schema_version\": 1, \"new_work_only\": [\"\\u00e9\"]}}"
+  ]
+}

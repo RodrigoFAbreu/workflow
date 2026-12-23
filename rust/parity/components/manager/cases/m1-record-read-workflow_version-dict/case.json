@@ -1,0 +1,15 @@
+{
+  "id": "m1-record-read-workflow_version-dict",
+  "kind": "function",
+  "function": {
+    "python": "manager_wrappers.installation_read",
+    "rust_op": "installation.read",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "target"
+  ],
+  "cwd_tree": true
+}

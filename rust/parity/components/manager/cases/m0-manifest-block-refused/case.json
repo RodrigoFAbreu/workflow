@@ -1,11 +1,12 @@
 {
   "id": "m0-manifest-block-refused",
   "kind": "function",
-  "note": "No Rust side yet: the slice that ports the function sets rust_shim.",
   "function": {
     "python": "manager_wrappers.parse_manifest_manager",
     "rust_op": "release.parse_manifest_manager",
-    "rust_shim": null
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
   },
   "args": [
     "{\"manager\": {\"schema_version\": 2}}"

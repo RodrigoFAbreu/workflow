@@ -1,0 +1,19 @@
+{
+  "id": "m1-release-verify-unreadable",
+  "kind": "function",
+  "function": {
+    "python": "manager_wrappers.release_call",
+    "rust_op": "release.call",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    "rel",
+    "verify"
+  ],
+  "cwd_tree": true,
+  "chmod": {
+    "rel/payload/a.md": "0o000"
+  }
+}
