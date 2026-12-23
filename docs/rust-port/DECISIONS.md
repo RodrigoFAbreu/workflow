@@ -233,8 +233,9 @@ their existing parity selection.
 - `DIV-NONUTF8-PATH-STR` (the plain `str()` form of a message with a non-UTF-8 path byte; `repr` is exact) is pinned by the unit test `non_utf8_path_bytes_show_as_surrogateescape` until the harness can pass raw-byte arguments; it becomes a parity case then.
   - Note 2026-12-09: since #384 an archive carries such a name: `fp-bundle-id-nonutf8-symlink-byte-name-str-divergence` pins the `str()` form, and the other `fp-bundle-id-nonutf8-*` cases pin that the bundle id is Python's (`rust/parity/defects.toml`).
 
-## D-024: the retention tar writer (Q-L5), AGREED (joint)
+## D-026: the retention tar writer (Q-L5), AGREED (joint)
 
+- Numbering: this entry was first logged as a second D-024. It was renumbered on 2026-12-23; D-024 is the parity coverage decision.
 - Context: RT2 needs the Python retention writer's tar subset and must preserve the existing reader's behavior without adding a dependency.
 - Outcome: use a separate `tar_writer.rs` and move shared tar header formatting and checksum helpers into a small common module. Run external `zstd -q -T1 -c`, as Python does. The reader refactor must leave every existing reader case byte-identical without re-recording; both and check before and after each ran 2,322 cases (2,255 PASS, 67 existing DIVERGED).
 - Decided by: both lanes.
@@ -246,3 +247,45 @@ their existing parity selection.
 - Removal: the real gap is #453. Rust should take its `mkdir` error text from the host, as the script does. When #453 lands, the normalizer and its declaration are removed.
 - Update: #453 made Rust run the host `mkdir`. Issue #472 removed the normalizer and its declaration; the case now pins the error with a shared PATH stub, preserving the original decision above as history.
 - Decided by: both lanes.
+
+## D-027: how the two lanes run the rest of the port, DECIDED (owner, 2026-12-23)
+
+- Lanes: the Controller lane owns the Controller port and the Manager lane the Manager port. The lanes debate a question for at most three rounds, then agree or escalate. Only the Controller lane talks to the owner.
+- Workers: each lane runs one worker at a time, in its own worktree, in parallel with the orchestrator. The limit on items in flight does not change.
+- Models: a design choice, locking, transactions, git writes, approvals, credentials, process execution, `unsafe`, releases, the parity harness and exact parsers or serializers go to the stronger model and get a review of the same strength. After two failed reviews an item moves up. The Controller lane may give small, well-specified items to one Codex worker. Codex writes and does not review.
+- Review: both lanes approve every pull request before it merges. An approval covers one exact commit. A later commit that is only an unmodified merge of `main` or a stamp removal needs a short delta review; any other commit needs a full one.
+- Labels: `rust-port` marks work needed during the port and `rust-post-port` work left for after it (D-018). Both take one `component:` label.
+- Status: one pinned issue (#477), rewritten in place.
+- Always the owner's decision: a switchover, a release, a severe Python fix, a new dependency, a change to the branch rules, dropping a parity requirement, resetting or restarting the shadow clock, how a security finding is handled, and an exception to the full-run rule. This replaces the part of the owner decisions above that lets the lanes add a dependency by joint decision.
+
+## D-028: one shared full run for #473, #474 and #475, DECIDED (owner, 2026-12-23)
+
+- Outcome: the three stacked pull requests are verified by one full live run on the top of the stack, after `main` is merged into it, and then merge in order. This is the only exception to D-024's one full run per merge. Another one needs the owner.
+
+## D-029: shadowing starts after the Controller port, DECIDED (owner, 2026-12-23)
+
+- Outcome: no shadow run is expected before the Controller is ported. The conditions for a cutover do not change.
+- Effect on question Q-O4: its start date, 2026-12-11, stays in `rust/shadow/clock.json` as a record. The time until shadowing really starts is not evidence of clean shadowing. The owner sets the new start then.
+- Method for the Controller, agreed by both lanes: Python acts, and Rust computes the same decision from the same snapshot; Rust then checks the finished step read-only; recorded jobs are replayed into a copied runtime root. Real actions come last and need the owner. The plan for `job.py` must therefore keep deciding and checking separable from acting.
+
+## D-030: references for the Manager and the Controller, AGREED (joint)
+
+- Manager: v1.23.2, as in the owner decisions above; commit `4480f79a48ff7bc662dc15c9329add2f086102da`, wheel sha256 `d350bd1f4d34984914cca8c330d95f0169c8741ab5198aae95cf6b45e034af4a`.
+- Controller: v1.35.0, commit `2cdbcc94eb8202341260f6f401b8341b25738d04`, wheel sha256 `a00751f2c28b1000feaf4bf7816c23e206a1ac19a4a0ff4a56957fd4ead06d99`. It is the first release that can run the native `workflow` executable, which the cutover needs. From here on only severe hotfixes move it, as in D-019.
+- The commit and the digest are the pin, because a tag or a release asset can be replaced.
+- Interpreter: CPython 3.14.10 for both.
+
+## D-031: scope and dependencies of the Manager and Controller ports, DECIDED (owner, 2026-12-23)
+
+- Parity runs: once each component has its own corpus, a pull request that changes only the Manager or only the Controller skips the live Python rerun of the Workflow corpus. The changed component's own corpus still runs live, and Rust is still checked against every recorded result. A change to `workflow-core` or to the shared harness, and the weekly audit on `main`, still run everything. Until that harness change merges, D-024 applies in full.
+- Dropped requirement: the Controller's legacy mode, which serves only Workflow 2.5.1 and 2.6.0, is not ported. The Rust Controller refuses those releases by name. The owner's condition is that no repository in use depends on them: none of the active repositories checked on 2026-12-23 does. The check is repeated before the Controller's cutover.
+- Not decided here: how Rust makes HTTPS requests (`curl` or a TLS crate; open with the owner), switchovers, releases, Rust acting on a real repository, and whether the Manager's `package build` is ported.
+
+## D-032: technical choices for the Controller port, AGREED (joint)
+
+- Process control: a small audited `unsafe` module of our own, in a crate that the `workflow` binary does not use. No code of ours runs between fork and exec, and a signal handler only sets a flag or writes to a pipe. This adds a second module to D-020's rule that only `sys_access.rs` may allow `unsafe`; every other module still denies it.
+- Interrupts: open. How the Rust Controller matches Python's clean-up on Ctrl-C, including a second one during the clean-up, is settled before that module is written.
+- Target scripts: they run with the `python3` found on `PATH`, with a clear refusal when it is missing or too old. This is a registered divergence, and it also holds for the Manager's retention script.
+- TOML: Python's `tomllib` is ported into the Controller crate. No dependency is added.
+- Floats: the Controller gets a separate JSON reader and value type with Python's exact float text. The Workflow's readers keep refusing floats, and D-008 does not change.
+- Self-restart: Python re-executes a snapshot of its own source. The Rust Controller copies and hashes its running executable instead. This is a registered divergence.
