@@ -412,7 +412,7 @@ None.
 
 | class | tests | category | verdict | evidence |
 |---|---|---|---|---|
-| `TestSchema` | 6 | behaviour | function-covered | case: `run`; named only negatively in `docs/rust-port/MANAGER_COVERAGE.md` [tier: one function, command-line rule only] |
+| `TestSchema` | 6 | behaviour | function-covered | case: `run` [tier: one function, command-line rule only] |
 | `TestEnvelope` | 7 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p8.md` |
 | `TestWorkflowExceptionDomain` | 15 | behaviour | function-covered | case: `code_for_workflow_exception`, `is_workflow_exception`; ported, no own case: `state_lock_path` [tier: ported, no own case] |
 | `TestDescribe` | 4 | behaviour | mirrored | named in `rust/crates/workflow-core/docs/protocol/p8.md` |
