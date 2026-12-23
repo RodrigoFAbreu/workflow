@@ -274,8 +274,8 @@ merge instead of before it.
 ## D-027: how the two lanes run the rest of the port, DECIDED (owner, 2026-12-23)
 
 - Lanes: the Controller lane owns the Controller port and the Manager lane the Manager port. The lanes debate a question for at most three rounds, then agree or escalate. Only the Controller lane talks to the owner.
-- Workers: each lane runs one worker at a time, in its own worktree, in parallel with the orchestrator. The limit on items in flight does not change.
-- Models: a design choice, locking, transactions, git writes, approvals, credentials, process execution, `unsafe`, releases, the parity harness and exact parsers or serializers go to the stronger model and get a review of the same strength. After two failed reviews an item moves up. The Controller lane may give small, well-specified items to one Codex worker. Codex writes and does not review.
+- Workers: each lane runs up to two workers at a time, in parallel with the orchestrator, plus one Codex worker in the Controller lane. Each has its own worktree, and no two change the same files. This replaces the limit on items in flight in the owner decisions above.
+- Models: a design choice, locking, transactions, git writes, approvals, credentials, process execution, `unsafe`, releases, the parity harness and exact parsers or serializers go to the stronger model and get a review of the same strength. After two failed reviews an item moves up. The Codex worker gets small, well-specified items. Codex writes and does not review.
 - Review: both lanes approve every pull request before it merges. An approval covers one exact commit. A later commit that is only an unmodified merge of `main` or a stamp removal needs a short delta review; any other commit needs a full one.
 - Labels: `rust-port` marks work needed during the port and `rust-post-port` work left for after it (D-018). Both take one `component:` label.
 - Status: one pinned issue (#477), rewritten in place.
