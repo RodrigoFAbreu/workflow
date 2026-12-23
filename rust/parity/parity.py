@@ -759,11 +759,13 @@ def portable_problems(paths, prefix=CHECKOUT_PREFIX):
     out, children = {}, {}
     for p in paths:
         parts = p.split(b"/")
+        top = 4 if parts[:3] == [b"rust", b"parity", b"components"] else 2
+        in_tree = top + 3 if parts[:2] == [b"rust", b"parity"] and parts[top:top + 1] == [b"cases"] else len(parts)
         for i, n in enumerate(parts):
             children.setdefault(b"/".join(parts[:i]), set()).add(n)
             for c in portable_classes(n):
-                # an attributes file matters only inside a case's trees: rust/parity/cases/<id>/<tree>/...
-                if c != "git-attributes" or (parts[:3] == [b"rust", b"parity", b"cases"] and i >= 5):
+                # an attributes file matters only inside a case's trees: <component>/cases/<id>/<tree>/...
+                if c != "git-attributes" or i >= in_tree:
                     out.setdefault(c, []).append(p)
         if prefix + len(p.decode("utf-8", "surrogateescape")) > MAX_PATH:
             out.setdefault("long-path", []).append(p)

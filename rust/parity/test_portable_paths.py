@@ -86,8 +86,11 @@ class CodecTest(unittest.TestCase):
 
     def test_attributes_path_guard_is_limited_to_cases(self):
         inside = b"rust/parity/cases/c/input/.GitAttributes"
-        outside = b"rust/parity/.gitattributes"
-        self.assertEqual(parity.portable_problems([inside, outside], 0), {"git-attributes": [inside]})
+        component = b"rust/parity/components/x/cases/c/input/.gitattributes"
+        outside = [b"rust/parity/.gitattributes", b"rust/parity/components/x/.gitattributes",
+                   b"rust/parity/components/x/fixtures/cases/c/input/.gitattributes"]
+        self.assertEqual(parity.portable_problems([inside, component, *outside], 0),
+                         {"git-attributes": [inside, component]})
 
     @unittest.skipUnless(shutil.which("git"), "git is required")
     def test_recorded_attributes_do_not_rewrite_siblings_in_git(self):
