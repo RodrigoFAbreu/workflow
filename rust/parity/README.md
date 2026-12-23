@@ -193,18 +193,13 @@ changes land.
 
    ```bash
    git worktree add -b "$REFRESH_BRANCH" "$WORKTREE" "$HEAD_SHA"
-   python3 rust/parity/stamp_recordings.py --worktree "$WORKTREE" --run-id "$RUN_ID" \
-     --keep-live fg-wsnap-file-attr-ident \
-     --keep-live protocol-p5f-decide-checklist-filter-normalizes
+   python3 rust/parity/stamp_recordings.py --worktree "$WORKTREE" --run-id "$RUN_ID"
    python3 rust/parity/stamp_recordings.py --check --worktree "$WORKTREE"
    ```
 
-   The two listed fixtures use Git's `ident` attribute, which expands
-   `$Id$` on checkout. Their on-disk case trees differ from their committed
-   tree digests. `--keep-live` leaves those cases unstamped. The tool still
-   requires complete reports from both commands, and a failure in one of
-   those cases still prevents issuing stamps. Use `--offline-reports` only
-   with test fixtures.
+   No case needs `--keep-live CASE_ID` today. It leaves a case unstamped when
+   its checked-out tree differs from its committed digest; the tool suggests it
+   when it finds one. Use `--offline-reports` only with test fixtures.
 3. Commit `rust/parity/recording-env.json` in a `ci(rust): ...` PR. CI verifies
    the full source run and recomputes each stamped tree digest and fingerprint ID.
    Offline `--check` checks self-consistency only. On a main push,
@@ -217,6 +212,11 @@ changes land.
 
 CI runs every case live when a scheduled or explicit full main audit newer
 than the stamped source fails, or when the Actions audit lookup is unavailable.
+A red scheduled run is ignored only when its jobs prove that both parity shards
+ran the whole corpus and passed, and that the stamp validation passed; missing or
+unclear evidence counts as red. A red forced dispatch always counts, because its
+bytecode proof may not have been compared. Choosing the source of new stamps is
+stricter: there every red scheduled run counts.
 The override lasts until a newer green full main run is stamped. Each scheduled
 failure is recorded on the open “Scheduled Rust parity is red” issue with its
 run URL and the failed jobs. If both complete report sets are available from
@@ -396,6 +396,9 @@ harness gives both sides the original bytes:
   collide. Siblings that are one name once case and Unicode normalization are
   ignored (`Z.py` and `z.py`) also escape every character that is not ASCII
   or that case folding changes, in each of them: `src/%%%5A.py`, `src/z.py`.
+- `.gitattributes`, in any case, is stored encoded too (`%%%2Egitattributes`):
+  under its own name git would apply it to the recorded files next to it, and
+  rewrite them on `git add` or checkout.
 - Decoding happens in one place: `materialise_tree` copies `input/` into the
   run's cwd as `shutil.copytree(..., symlinks=True)` did, with every name
   decoded. `write_expected` and `read_expected` reach a recorded file through
@@ -410,7 +413,8 @@ harness gives both sides the original bytes:
   or Unicode normalization is ignored, a name that is not UTF-8, a path longer
   than 260 characters with a 43-character Windows checkout prefix before it;
   the five existing paths of that length are listed and need `core.longpaths`), or
-  when a case tree is not stored in its canonical form.
+  when a case tree contains a plain `.gitattributes` or is not stored in its
+  canonical form.
 - Case directory names were all portable, so case ids did not change.
 - What reads a case tree without the harness sees the stored names: the
   analysis tools under `tools/` call `materialise_tree`, and the Rust unit
@@ -533,7 +537,6 @@ A closed set of named normalizers; each use in `case.json` is
 | `py-stdlib-path` | the stdlib directory prefix, `.../lib/python3.N`, replaced by `<stdlib>`; the rest of the path, the line number and the source line stay compared. Line-regex locations only |
 | `git-binary-payload` | the base85 payload block of a `GIT binary patch` hunk (after its `literal N`/`delta N` header, up to the blank line), collapsed to one `<zlib-payload>` line; the header stays. Line-regex locations only |
 | `workflow-release` | a release number of ASCII digits `N.N.N`, replaced by `<workflow-release>`; only at `stdout:$.workflow_release` (the top-level key of a `workflow_protocol.py` envelope, or of an `op_describe` function case's `#json` output) or `stdout:$.result.workflow_release` (the `result` of the `describe` envelope), D-022; every other location is refused at load |
-| `host-mkdir-error` | the host `mkdir`'s wording after its `mkdir: ` prefix, replaced by `<host-mkdir-error>`; the prefix and the line stay, so a missing or extra `mkdir` line still differs. Line-regex locations only. Removed when #453 lands (D-025) |
 | `py-runtime-exception` | see below |
 
 `where` is `stdout:$.json.path`, `file:PATH:$.json.path` (path segments are keys,

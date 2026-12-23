@@ -87,6 +87,27 @@ class Actions:
                    and any(step["name"] == marker and step["conclusion"] == "success"
                            for step in job.get("steps", [])) for job in jobs)
 
+    @staticmethod
+    def unrelated_to_parity(jobs):
+        """Whether a red scheduled run's jobs prove that parity and the stamps passed.
+
+        When "Require every job" fails, the verdict's later steps are skipped, so
+        only the shards' own markers show that they ran the whole corpus. A
+        bytecode proof is compared in those steps too, so a dispatch never qualifies.
+        Anything missing, repeated or different leaves the run red.
+        """
+        def results(name, step):
+            return [entry.get("conclusion") for job in jobs if job["name"].rsplit(" / ", 1)[-1] == name
+                    for entry in job.get("steps", []) if entry["name"] == step]
+
+        named = [(job["name"].rsplit(" / ", 1)[-1], str(job.get("conclusion"))) for job in jobs]
+        shards = sorted(job for job in named if job[0].startswith("parity ("))
+        return (shards == [("parity (1)", "success"), ("parity (2)", "success")]
+                and all(results(name, FULL_SHARD_MARKER) == ["success"] for name, _ in shards)
+                and results("checks", "Validate recording stamps") == ["success"]
+                and results("verdict", "Require every job") == ["failure"]
+                and results("verdict", "Verify parity coverage and proof") == ["skipped"])
+
     def download_reports(self, run_id, directory):
         self.gh("run", "download", run_id, "--repo", self.repository,
                 "--pattern", "parity-report-*", "--dir", str(directory))
@@ -113,6 +134,9 @@ class Actions:
                 if run["conclusion"] == "success" or not self.main_rust_run(run):
                     continue
                 if event == "schedule":
+                    # A new stamp's source stays strict: any red schedule after it counts.
+                    if not stamping and self.unrelated_to_parity(self.jobs(run)):
+                        continue
                     latest = run_id
                     break
                 jobs = self.jobs(run)

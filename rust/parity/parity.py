@@ -557,7 +557,8 @@ def _reserved(text):
 def portable_classes(name):
     """The portability classes one path component (bytes) falls into by itself: `non-utf8`,
     `control` (a byte below 0x20), `windows-char` (one of <>:"|?*\\), `trailing-dot-space`,
-    `reserved` (CON, PRN, AUX, NUL, COM0-9, LPT0-9, CONIN$, CONOUT$, with any extension)."""
+    `reserved` (CON, PRN, AUX, NUL, COM0-9, LPT0-9, CONIN$, CONOUT$, with any extension), and
+    `git-attributes` (.gitattributes in any case, which git would apply to its siblings)."""
     out = []
     try:
         text = name.decode("utf-8")
@@ -572,6 +573,8 @@ def portable_classes(name):
         out.append("trailing-dot-space")
     if _reserved(text):
         out.append("reserved")
+    if name.lower() == b".gitattributes":
+        out.append("git-attributes")
     return out
 
 
@@ -584,16 +587,16 @@ def encode_component(name, fold=False):
     `portable_classes`) and does not start with PORTABLE_MARK stays as it is. Otherwise it is
     PORTABLE_MARK plus the name with these characters written as the `%XX` escapes of their
     bytes: `%`, a control byte, one of <>:"|?*\\, a byte that is not UTF-8, a trailing dot or
-    space (the last character), and the first character of a reserved name. `fold` (the name
-    collides with a sibling when case and Unicode normalization are ignored) also escapes
-    every character that is not ASCII or that case folding changes."""
+    space (the last character), and the first character of a reserved name or .gitattributes.
+    `fold` (the name collides with a sibling when case and Unicode normalization are ignored) also
+    escapes every character that is not ASCII or that case folding changes."""
     text = name.decode("utf-8", "surrogateescape")
-    reserved = _reserved(text)
+    escape_first = _reserved(text) or name.lower() == b".gitattributes"
     body = []
     for i, ch in enumerate(text):
         o = ord(ch)
         escape = (ch == "%" or o < 0x20 or ch in '<>:"|?*\\' or 0xDC80 <= o <= 0xDCFF
-                  or (i == len(text) - 1 and ch in ". ") or (i == 0 and reserved)
+                  or (i == len(text) - 1 and ch in ". ") or (i == 0 and escape_first)
                   or (fold and (o > 0x7F or ch.casefold() != ch)))
         body.append("".join("%%%02X" % b for b in ch.encode("utf-8", "surrogateescape")) if escape else ch)
     escaped = "".join(body)
@@ -700,7 +703,9 @@ def portable_problems(paths, prefix=CHECKOUT_PREFIX):
         for i, n in enumerate(parts):
             children.setdefault(b"/".join(parts[:i]), set()).add(n)
             for c in portable_classes(n):
-                out.setdefault(c, []).append(p)
+                # an attributes file matters only inside a case's trees: rust/parity/cases/<id>/<tree>/...
+                if c != "git-attributes" or (parts[:3] == [b"rust", b"parity", b"cases"] and i >= 5):
+                    out.setdefault(c, []).append(p)
         if prefix + len(p.decode("utf-8", "surrogateescape")) > MAX_PATH:
             out.setdefault("long-path", []).append(p)
     for parent, names in children.items():
@@ -927,10 +932,6 @@ _PATTERNS = {
     # the freshness test of the generated `protocol_constants.rs`. ASCII digits only (`\d` also
     # matches the digits of other scripts).
     "workflow-release": r"[0-9]+\.[0-9]+\.[0-9]+",
-    # D-025: the host mkdir's own wording after its "mkdir: " prefix (GNU coreutils and the
-    # ubuntu-26.04 runner's mkdir word the same failure differently). Line-only, so the prefix,
-    # the line itself and every other line stay compared. Removed when #453 lands.
-    "host-mkdir-error": r"(?<=^mkdir: ).+",
 }
 
 
@@ -950,12 +951,12 @@ _PATTERNS["py-stdlib-path"] = _stdlib_pattern()
 _PLACEHOLDER = {"utc-now": "<utc-now>", "uuid-hex": "<uuid-hex>", "pid": "<pid>",
                 "tmp-paths": "<ROOT>", "abs-repo-root": "<REPO>",
                 "py-stdlib-path": "<stdlib>", "git-binary-payload": "<zlib-payload>",
-                "workflow-release": "<workflow-release>", "host-mkdir-error": "<host-mkdir-error>"}
+                "workflow-release": "<workflow-release>"}
 # D-022: workflow-release applies only to the envelope's top-level key and to the `result` of
 # `describe`, nowhere else (exactly these two paths; anything else is refused at load)
 _ONLY_AT = {"workflow-release": ("stdout:$.workflow_release", "stdout:$.result.workflow_release")}
 # line-based only: declared with where stdout:re:... / stderr:re:... / file:F:re:...
-_LINE_ONLY = {"py-stdlib-path", "git-binary-payload", "host-mkdir-error"}
+_LINE_ONLY = {"py-stdlib-path", "git-binary-payload"}
 # a `GIT binary patch` payload line: base85 length char A-Za-z, then base85 data
 _B85_LINE = re.compile(r"^[A-Za-z][0-9A-Za-z!#$%&()*+\-;<=>?@^_`{|}~]*$")
 NORMALIZERS = set(_PLACEHOLDER) | {"py-runtime-exception"}
@@ -1828,6 +1829,8 @@ def _wrapper_modules_at(repo, rev, head_dirs):
 _DYNAMIC_CALLS = {"eval", "exec", "compile", "__import__"}
 #: The same with no argument: the calling scope's names (at module level, the module's).
 _SCOPE_CALLS = {"vars", "dir", "locals"}
+#: The builtins above and `globals`, whose plain call is followed (`appended_names`).
+_LOOKUP_BUILTINS = _DYNAMIC_CALLS | _SCOPE_CALLS | {"globals"}
 #: Attributes through which a module reaches itself or another scope's globals.
 _DYNAMIC_ATTRS = {"modules", "f_globals", "import_module", "getmodule", "getmembers"}
 
@@ -1836,6 +1839,10 @@ def _dynamic_uses(tree, module):
     """How a module may reach its own names without spelling them (sorted list)."""
     found = set()
     parents = {c: n for n in ast.walk(tree) for c in ast.iter_child_nodes(n)}
+    # A parameter or variable named `dir` is not the builtin. Only alias uses skip these names:
+    # a call by the builtin's name always counts.
+    bound = ({n.arg for n in ast.walk(tree) if isinstance(n, ast.arg)}
+             | {n.id for n in ast.walk(tree) if isinstance(n, ast.Name) and not isinstance(n.ctx, ast.Load)})
     for node in ast.walk(tree):
         renamed = [label for label in _renamed_imports(node) if label]
         if renamed:
@@ -1856,9 +1863,20 @@ def _dynamic_uses(tree, module):
             found.add("attrgetter(computed)")
         elif _attrgetter_alias(node, parents):
             found.add("attrgetter(alias)")
-        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
-            if node.func.id in _DYNAMIC_CALLS or (node.func.id in _SCOPE_CALLS and not node.args):
-                found.add(node.func.id + "()")
+        elif isinstance(node, ast.ImportFrom) and node.module == "sys" and any(
+                alias.name == "modules" for alias in node.names):
+            found.add("from sys import modules")
+        elif ((isinstance(node, ast.Name) and node.id in _LOOKUP_BUILTINS) or
+              (isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) and
+               node.value.id == "builtins" and node.attr in _LOOKUP_BUILTINS)):
+            name = node.id if isinstance(node, ast.Name) else node.attr
+            parent = parents.get(node)
+            if not (isinstance(parent, ast.Call) and parent.func is node):
+                if isinstance(node, ast.Attribute) or name not in bound:
+                    found.add(name + "(alias)")
+            elif name in _DYNAMIC_CALLS or (name in _SCOPE_CALLS and not parent.args) or (
+                    name == "globals" and isinstance(node, ast.Attribute)):
+                found.add(name + "()")
         elif isinstance(node, ast.Attribute) and node.attr in _DYNAMIC_ATTRS - {"modules"}:
             found.add("." + node.attr)
         elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name in ("__getattr__", "__dir__"):
@@ -2116,11 +2134,11 @@ def _attrgetter_alias(node, parents):
 
 
 def _renamed_import(alias, module=None):
-    """Return a dynamic-use label for renamed getattr/attrgetter imports."""
+    """Return a dynamic-use label for imports that hide a checked name."""
     if module is None:
         if alias.name in ("builtins", "operator") and alias.asname and alias.asname != alias.name:
             return "import(alias %s)" % alias.name
-    elif ((module == "builtins" and alias.name == "getattr") or
+    elif ((module == "builtins" and alias.name in _LOOKUP_BUILTINS | {"getattr"}) or
           (module == "operator" and alias.name == "attrgetter")):
         if alias.asname and alias.asname != alias.name:
             return "import(alias %s)" % alias.name
