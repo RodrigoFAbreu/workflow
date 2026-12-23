@@ -275,95 +275,95 @@ reason = "cases bk2-cli-next-undeclared, bk2-cli-preflight-accept-undeclared and
 # -- Command, document and diagram text.
 
 ["workflow_integration_test.py::TestDualModeBranchConformance"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "command text for both governing versions, and that prepare-ai-review.sh never names governing_workflow_version"
 
 ["workflow_integration_test.py::TestRevertingTheAuthoringInstructionsFailsConformance"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "the test file's own checker over command text and mutated copies of it"
 
 ["workflow_integration_test.py::TestASyntheticGenerationDriverCannotEscapeTheAuthoringContract"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "the Python test harness: its command-text checker on synthetic command text"
 
 ["workflow_integration_test.py::TestFunctionalFixCommitOrderConformance"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "command text: the order of the commits apply-functional-review.md states"
 
 ["workflow_integration_test.py::TestAssertLocalGenerationMatchesCallSiteConformance"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "a static census of where command files and Python sources call assert_local_generation_matches"
 
 ["workflow_integration_test.py::TestGoldenV1BehaviorAgainstPreV21BaseCommit"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "command text: milestone-plan.md and apply-plan-review.md step text against hashes of the pre-2.1 files and the added sentences"
 
 ["workflow_integration_test.py::TestReviewPlanRefusalGoldenHash"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "command text: a hash of the governing-version guard in review-plan.md"
 
 ["workflow_integration_test.py::TestReviewPlanStep8OwnershipGuardIsPresent"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "command text: review-plan.md step 8 names the ownership guard before the first write"
 
 ["workflow_integration_test.py::TestApplyImplementationReviewStep0SkipIsPhaseConditional"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "command text: one sentence of apply-implementation-review.md step 0"
 
 ["workflow_integration_test.py::TestBundleProtectedPathCorrectionLint"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "the Python test harness: a lint helper defined in the test file, on synthetic strings"
 
 ["workflow_integration_test.py::TestReviewPlanWriteSetConsistencyLint"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "document text: two items and the transition table of WORKFLOW_V2_PLAN.md agree"
 
 ["workflow_integration_test.py::TestWorkItemTargetingContract"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "command text: argument hints and targeting sentences, with the list of phase writers read from the Python source"
 
 ["workflow_integration_test.py::TestLifecycleDiagramMatchesTheModelItCarries"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "diagram text: the lifecycle SVG matches the drawio model embedded in it"
 
 ["workflow_integration_test.py::TestLifecycleDiagramLayout"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "diagram text: the layout of the lifecycle SVG"
 
 ["workflow_integration_test.py::TestApproveReviewLifecycleEntryTable"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "command text: the step order and entry table of approve-review.md"
 
 ["workflow_integration_test.py::TestReviewProtocolBaselineClauses"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "document text: four sentences of REVIEW_PROTOCOL.md; no code runs"
 
 ["workflow_integration_test.py::TestBundleRevisionSectionsContract"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "command and document text: the form of the revision section"
 
 ["workflow_state_test.py::ReviewProtocolManualExternalCircuitBreakerScopeTest"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "document text: the circuit breaker section of REVIEW_PROTOCOL.md makes no claim for manual external rounds"
 
 ["workflow_state_test.py::FindingTaxonomyCircuitBreakerTest"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "a circuit breaker rule implemented only in the test file, and two sentences of REVIEW_PROTOCOL.md"
 
 # -- Python-only subjects: the test harness, or Python source and objects.
 
 ["workflow_fingerprint_test.py::TestMutableDefaultArgumentSafety"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "Python object types: module constants used as defaults are immutable; the Rust constants are const and cannot be mutated"
 
 ["workflow_state_test.py::DeclarationSymmetryHelperTest"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "the Python test harness: find_declaration_symmetry_gaps, a helper defined in the test file, on synthetic declarations"
 
 ["workflow_state_test.py::TestPublishAtomically"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "the Python test harness: how its worker process publishes a ready file"
 
 ["workflow_state_completion_obligations_test.py::TestNeverPersistedPhaseVocabulary"]
-verdict = "exempt-candidate"
+verdict = "exempt"
 reason = "reads the syntax tree of workflow_state.py and the markers in MILESTONE_WORKFLOW.md; the one check of a value, that KNOWN_PHASES keeps the four phases, is a ported constant"
