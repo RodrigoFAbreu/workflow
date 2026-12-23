@@ -1,9 +1,33 @@
-//! The parity harness's entry point into the Controller port. It is never released.
+//! The parity harness's entry point into the Controller port: reads `{"op", "args", "kwargs"}`
+//! on stdin and writes one framed result. A bad request exits 2 without a frame. It is never
+//! released.
 
 #![deny(unsafe_code)]
 #![deny(clippy::undocumented_unsafe_blocks)]
 
-fn main() {
-    eprintln!("workflow-controller-parity-shim: no operation is ported yet");
-    std::process::exit(2);
+use std::io::{Read, Write};
+use std::process::ExitCode;
+
+use workflow_controller::parity_ops::respond;
+
+fn main() -> ExitCode {
+    match run() {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(message) => {
+            eprintln!("workflow-controller-parity-shim: {message}");
+            ExitCode::from(2)
+        }
+    }
+}
+
+fn run() -> Result<(), String> {
+    let mut request = Vec::new();
+    std::io::stdin()
+        .read_to_end(&mut request)
+        .map_err(|e| e.to_string())?;
+    let frame = respond(&request).map_err(|e| e.0)?;
+    let mut out = std::io::stdout().lock();
+    out.write_all(&frame)
+        .and_then(|()| out.flush())
+        .map_err(|e| e.to_string())
 }
