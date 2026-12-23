@@ -126,6 +126,7 @@ def pr_cases(g, scratch):
                 g.case(f"pr-begin-forge-{code}", begin, repo, forge=broken)
     mark = ["pr", "mark-applied", "--work-item", "wi", "--key", "changes_requested:fixture"]
     g.case("pr-mark-applied", mark, basic)
+    g.case("pr-mark-unknown-item", [*mark[:3], "missing", *mark[4:]], basic)
     g.case("pr-mark-missing-key", mark[:4], basic)
     already = a2e.item(basic, gate_evidence={"pr": None, "pr_keys": {
         "applied": [mark[-1]], "reopened_for": [mark[-1]],
