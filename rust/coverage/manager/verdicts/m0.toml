@@ -1,0 +1,106 @@
+# Exemption candidates found while the ledger was set up. Each is a proposal: the owner decides.
+# A class that also checks what the Manager does stays not-ported, even when most of it is tooling.
+
+# -- The Manager repository's own test runner.
+
+["test_parallel_runner.py"]
+verdict = "exempt-candidate"
+reason = "tests tests/parallel/, the runner that shards the Manager's own Python tests in its CI; no Manager command uses it"
+
+["test_orphan_processes.py"]
+verdict = "exempt-candidate"
+reason = "tests the runner's process reaper and the Git setup of the Python tests, so that no test leaves a process behind; not Manager code"
+
+["test_tested_releases.py"]
+verdict = "exempt-candidate"
+reason = "tests tests/tested_releases.json, the list of releases the Python tests and the nightly run use, and its tool; the Manager does not read it"
+
+["test_read_only.py::TestTheAuditHookSeesWhatItExcludes"]
+verdict = "exempt-candidate"
+reason = "tests tests/audit_hook.py, the Python audit hook the read-only tests observe writes with"
+
+["test_update_path.py::TestTheRealPinsDefineAnUpdatePath"]
+verdict = "exempt-candidate"
+reason = "checks that the Python test matrix has two pinned releases and an updated class"
+
+# -- fixture.py: in the package, but only tests import it.
+
+["test_disposable_repo_fixtures.py"]
+verdict = "exempt-candidate"
+reason = "tests workflow_manager/fixture.py, which only tests import; the port plan does not port it"
+
+["test_conformance_suite.py::TestConformanceFixture"]
+verdict = "exempt-candidate"
+reason = "runs a published Workflow release's own suites in a repository that fixture.py assembles, without the Manager's install code"
+
+["test_conformance_suite.py::TestAuthoredReleaseCiTemplateSuiteNames"]
+verdict = "exempt-candidate"
+reason = "compares published Workflow releases with the suite counts recorded in tests/support.py"
+
+["test_conformance_suite.py::TestPinnedVersionsCarryTheirRecords"]
+verdict = "exempt-candidate"
+reason = "checks that the pins, the suite counts and tests/portability_exceptions.json name the same releases"
+
+["test_conformance_suite.py::TestPortabilityExceptions250RequiredEmptyEntry"]
+verdict = "exempt-candidate"
+reason = "checks entries of tests/portability_exceptions.json, a record of the Python tests"
+
+# -- Releasing the Manager itself (tools/release/, its GitHub workflows).
+
+["test_release_versioning.py"]
+verdict = "exempt-candidate"
+reason = "tests tools/release/release.py: pull-request titles, tags and the next Manager version; the Rust packaging needs its own checks"
+
+["test_release_workflows.py"]
+verdict = "exempt-candidate"
+reason = "checks the Manager repository's GitHub workflows, its settings and the full-plan check of its release tool"
+
+["test_manager_version.py::PackageCopySetTest"]
+verdict = "exempt-candidate"
+reason = "tests which files tools/release/package.py copies into the wheel and the sdist"
+
+["test_manager_version.py::Sha256SumsTest"]
+verdict = "exempt-candidate"
+reason = "tests the SHA256SUMS that tools/release/package.py writes for the Manager's own assets; the product's writer has its own class, TestSha256Sums"
+
+["test_manager_version.py::VersionOutputCheckTest"]
+verdict = "exempt-candidate"
+reason = "tests the smoke check that tools/release/package.py runs on a built wheel's --version and releases output"
+
+["test_manager_version.py::PackageCliTest"]
+verdict = "exempt-candidate"
+reason = "tests the command line of tools/release/package.py"
+
+# -- Documentation and source text.
+
+["test_docs.py"]
+verdict = "exempt-candidate"
+reason = "tests tools/check_docs.py and runs it over the documentation; something must still run it if the Python tests go"
+
+["test_operator_ux_docs.py"]
+verdict = "exempt-candidate"
+reason = "compares the documentation pages with the messages the Manager prints; needed at the switchover against the Rust binary, not as a Rust test"
+
+["test_internal_references.py"]
+verdict = "exempt-candidate"
+reason = "scans the text of published Workflow releases, of the documentation and of the Python tests for stale names and paths"
+
+["test_retention_alert.py::TestDocs"]
+verdict = "exempt-candidate"
+reason = "checks the wording of the documentation pages about the retention alert"
+
+["test_retention_alert_json.py::TestPages"]
+verdict = "exempt-candidate"
+reason = "checks that the documentation pages describe every key and rule of the JSON alert"
+
+["test_retention_run.py::TestDocsSayExitCodes"]
+verdict = "exempt-candidate"
+reason = "checks the wording of the documentation and of Python source text about one exit-code rule; the rule has behaviour tests of its own"
+
+["test_retention_cleanup.py::TestCommandNameIsNotAnInternalId"]
+verdict = "exempt-candidate"
+reason = "tests one rule of tools/check_docs.py"
+
+["test_retention_cleanup.py::TestNoPrivateCrossUse"]
+verdict = "exempt-candidate"
+reason = "scans the Python source for the use of another module's private names; Rust's visibility rules replace it"

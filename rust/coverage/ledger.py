@@ -53,7 +53,10 @@ EVIDENCE_ROOTS = ("rust", "docs/rust-port")
 # The decision log names classes to decide about them (D-033 lists the exempt ones), never to say
 # that a slice mirrors them.
 DECISIONS_PATH = "docs/rust-port/DECISIONS.md"
-EVIDENCE_EXCLUDE_PREFIXES = (CASES_DIR + "/", "rust/coverage/", LEDGER_PATH, DECISIONS_PATH)
+# The other programs' ports have test classes of the same names, and ledgers of their own.
+EVIDENCE_EXCLUDE_PREFIXES = (CASES_DIR + "/", "rust/coverage/", LEDGER_PATH, DECISIONS_PATH, "rust/parity/components/",
+                             "rust/crates/workflow-controller/", "rust/crates/workflow-manager/",
+                             "docs/rust-port/CONTROLLER_COVERAGE.md", "docs/rust-port/MANAGER_COVERAGE.md")
 EVIDENCE_SUFFIXES = (".rs", ".md", ".py", ".toml")
 MAX_EVIDENCE_BYTES = 5_000_000
 MAX_CITED = 4

@@ -1,0 +1,20 @@
+{
+  "id": "m0-cli-version",
+  "kind": "cli",
+  "note": "No Rust side yet: the slice that ports the command sets argv.rust.",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "--version"
+    ],
+    "rust": null
+  }
+}

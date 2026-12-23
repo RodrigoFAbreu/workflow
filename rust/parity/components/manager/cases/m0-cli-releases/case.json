@@ -1,0 +1,32 @@
+{
+  "id": "m0-cli-releases",
+  "kind": "cli",
+  "note": "No Rust side yet: the slice that ports the command sets argv.rust.",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--source",
+      "90.1.0",
+      "--source",
+      "90.2.0",
+      "--cache",
+      "90.1.0",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "{ORACLE}",
+      "releases"
+    ],
+    "rust": null
+  },
+  "normalize": [
+    {
+      "name": "tmp-paths",
+      "where": "stdout:re:discovered"
+    }
+  ]
+}

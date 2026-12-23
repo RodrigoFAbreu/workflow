@@ -1,0 +1,29 @@
+{
+  "id": "m0-cli-releases-pinned",
+  "kind": "cli",
+  "note": "No Rust side yet: the slice that ports the command sets argv.rust.",
+  "argv": {
+    "python": [
+      "{PYTHON}",
+      "{COMPONENT}/fixtures/run_case.py",
+      "--source",
+      "90.1.0",
+      "--source",
+      "90.2.0",
+      "--",
+      "{PYTHON}",
+      "-s",
+      "-S",
+      "-B",
+      "{COMPONENT}/adapters/manager_cli.py",
+      "--pins",
+      "{COMPONENT}/fixtures/pins.json",
+      "{ORACLE}",
+      "releases"
+    ],
+    "rust": null
+  },
+  "env": {
+    "WORKFLOW_MANAGER_PINNED_ONLY": "1"
+  }
+}

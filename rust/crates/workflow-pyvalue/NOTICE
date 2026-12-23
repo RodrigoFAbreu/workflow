@@ -1,0 +1,15 @@
+workflow-pyvalue: Python's JSON values and number formatting in Rust.
+
+This crate contains code derived from CPython, Copyright (c) 2001 Python
+Software Foundation; All Rights Reserved. It is used under the PYTHON SOFTWARE
+FOUNDATION LICENSE VERSION 2, whose full text, with the history of the software
+and the other licenses it carries, is in LICENSE-PSF (a copy of CPython's
+LICENSE file).
+
+Reference: CPython tag v3.14.10, commit b703b2c5e704341d61e367b9b940b77ed11dded0.
+
+Derived files:
+
+  src/pynum.rs
+      the compensated summation of sum() (Python/bltinmodule.c) and of
+      math.fsum (Modules/mathmodule.c), as their behaviour is observed
