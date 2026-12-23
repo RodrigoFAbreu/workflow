@@ -1,0 +1,20 @@
+{
+  "id": "c0-echo-keyword",
+  "kind": "function",
+  "note": "An argument passed by name.",
+  "function": {
+    "python": "controller_wrappers.parity_echo",
+    "rust_op": "parity.echo",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "value": {
+      "nested": {
+        "__float__": "2.5"
+      }
+    }
+  }
+}

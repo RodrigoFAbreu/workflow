@@ -1,0 +1,31 @@
+{
+  "id": "c0-echo-dict-order",
+  "kind": "function",
+  "note": "Dicts keep insertion order at every level.",
+  "function": {
+    "python": "controller_wrappers.parity_echo",
+    "rust_op": "parity.echo",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    {
+      "z": 1,
+      "a": {
+        "b": [],
+        "A": {}
+      },
+      "é": null,
+      "10": [
+        [
+          1
+        ],
+        {
+          "y": 2,
+          "x": 3
+        }
+      ]
+    }
+  ]
+}

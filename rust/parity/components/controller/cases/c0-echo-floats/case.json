@@ -1,0 +1,52 @@
+{
+  "id": "c0-echo-floats",
+  "kind": "function",
+  "note": "Floats by their Python repr, at the points where repr changes form.",
+  "function": {
+    "python": "controller_wrappers.parity_echo",
+    "rust_op": "parity.echo",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      {
+        "__float__": "0.1"
+      },
+      {
+        "__float__": "-0.0"
+      },
+      {
+        "__float__": "1.0"
+      },
+      {
+        "__float__": "1e-05"
+      },
+      {
+        "__float__": "0.0001"
+      },
+      {
+        "__float__": "1e+16"
+      },
+      {
+        "__float__": "9999999999999998.0"
+      },
+      {
+        "__float__": "5e-324"
+      },
+      {
+        "__float__": "1.7976931348623157e+308"
+      },
+      {
+        "__float__": "nan"
+      },
+      {
+        "__float__": "inf"
+      },
+      {
+        "__float__": "-inf"
+      }
+    ]
+  ]
+}

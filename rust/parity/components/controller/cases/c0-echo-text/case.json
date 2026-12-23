@@ -1,0 +1,15 @@
+{
+  "id": "c0-echo-text",
+  "kind": "function",
+  "note": "A str result is its own frame, without quoting.",
+  "function": {
+    "python": "controller_wrappers.parity_echo",
+    "rust_op": "parity.echo",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-controller-parity-shim"
+    ]
+  },
+  "args": [
+    "café 日本 😀\nsecond line\n"
+  ]
+}
