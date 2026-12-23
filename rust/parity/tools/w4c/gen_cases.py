@@ -83,9 +83,13 @@ def cases():
 
     # -- the pack (test_a5_*) ------------------------------------------------------------------------
     # a file that arrives after the selection scan is archived and counted
-    command("archive", "late-file-is-counted", apply=True, setup=stamps, fault=failure(
-        "partial.open", None, actions=[{"write": ITEM + "late", "text": "late arrival\n"},
-                                       rt3.stamp(ITEM + "late"), rt3.stamp(ITEM)]))
+    # (moved in from the fixture: the harness sets its mode, which goes into the archive, where a file
+    # the action writes would have the umask's)
+    command("archive", "late-file-is-counted", apply=True, setup=stamps,
+            files=fixture(**{"outside/late": "late arrival\n"}),
+            fault=failure("partial.open", None, actions=[
+                {"link": ITEM + "late", "from": "outside/late"}, {"unlink": "outside/late"},
+                rt3.stamp(ITEM + "late"), rt3.stamp(ITEM)]))
     command("archive", "unreadable-file", apply=True, chmod={ITEM + "a": "0o000"},
             files=fixture(**{DIR + "keep": ""}))
     for name, pack in {

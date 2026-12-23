@@ -90,8 +90,11 @@
         "at": 1,
         "actions": [
           {
-            "write": "repo/.ai-review/item/late",
-            "text": "late arrival\n"
+            "link": "repo/.ai-review/item/late",
+            "from": "outside/late"
+          },
+          {
+            "unlink": "outside/late"
           },
           {
             "mtime": "repo/.ai-review/item/late",
