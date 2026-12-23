@@ -1,0 +1,15 @@
+{
+  "id": "m0-echo-text",
+  "kind": "function",
+  "function": {
+    "python": "manager_wrappers.parity_echo",
+    "rust_op": "parity.echo",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [],
+  "kwargs": {
+    "value": "two lines\nno newline added"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "m0-echo-values",
+  "kind": "function",
+  "function": {
+    "python": "manager_wrappers.parity_echo",
+    "rust_op": "parity.echo",
+    "rust_shim": [
+      "{RUST_TARGET}/workflow-manager-parity-shim"
+    ]
+  },
+  "args": [
+    [
+      null,
+      true,
+      false,
+      0,
+      -7,
+      1000000000000000000000000000000,
+      "é😀\"\\\n\t\u0001/",
+      {
+        "z": 1,
+        "a": {
+          "b": []
+        },
+        "___float__": "kept"
+      },
+      {
+        "__float__": "0.1"
+      },
+      {
+        "__float__": "-0.0"
+      },
+      {
+        "__float__": "1e+16"
+      },
+      {
+        "__float__": "nan"
+      },
+      {
+        "__float__": "-inf"
+      }
+    ]
+  ]
+}
